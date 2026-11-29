@@ -1,5 +1,5 @@
 /* Dầu khí · khung chuẩn Điện 4 tab (28/11/2026, DASHBOARD_WORKFLOW.md §42; thay khung 5 tab 26/11/2026).
-   Tab lớn: Tổng quan ngành (.ov-nav: 00 Bản đồ ngành · 01 Chuỗi giá trị)
+   Tab lớn: Tổng quan ngành (.ov-nav: 00 Bản đồ ngành · 01 Triển vọng; Chuỗi giá trị bỏ 29/11/2026)
           · Bức tranh ngành (.pp-nav: 01 Dầu thô toàn cầu · 02 Thượng nguồn VN · 03 Khí & LNG · 04 Lọc dầu · 05 Phân phối xăng dầu
             · 06 Vận tải & dòng chảy · 07 Chính sách (thanh con .pp-subnav: Luật Dầu khí 2026 · Kinh doanh xăng dầu & điều hành giá
             · Thuế xăng dầu · Xăng sinh học E10 · Quy hoạch điện VIII & LNG · Mới duyệt gần đây) — buildPicture(), cây PICT)
@@ -24,7 +24,9 @@ const TREE = {
   // Không có khối triển vọng (02 vị trí chu kỳ, 14 chế độ thị trường đã bỏ 26/11/2026) nên không có thẻ 02 Triển vọng. `sm` = dòng phụ trên thẻ.
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dầu khí', intro: 'Nhìn để hiểu ngành: chuỗi giá trị → cơ chế lợi nhuận từng khâu.', ov: true, subs: [
     {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Thượng – trung – hạ nguồn, mã niêm yết', d: 'Thượng nguồn → trung nguồn → hạ nguồn, mỗi khâu gắn mã niêm yết.', sel: ['.research-roadmap'], ids: ['dau-khi-01']},
-    {k: 'chain', n: '01', t: 'Chuỗi giá trị', sm: 'Năm kênh giá dầu vào lợi nhuận', d: 'Giá dầu đi vào lợi nhuận từng khâu qua năm kênh.', ids: ['dau-khi-38'], rest: true},
+    // 29/11/2026 (người dùng): bỏ sub-tab 01 Chuỗi giá trị (thẻ năm kênh dau-khi-38 vào "Nội dung khác" ẩn, không xóa), thay bằng 01 Triển vọng
+    // cùng khuôn Bán lẻ: ba biến, số mới nhất lấy từ dữ liệu trên trang (outlook()).
+    {k: 'outlook', n: '01', t: 'Triển vọng', sm: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, mốc cần kiểm tiếp.', ids: [], rest: true},
   ]},
   mt2: {label: 'Bức tranh ngành', title: 'Bức tranh ngành', intro: 'Theo khâu: dầu thô toàn cầu → thượng nguồn Việt Nam → khí & LNG → lọc dầu → phân phối → vận tải & dòng chảy.', subs: [
     {k: 'crude', n: '01', t: 'Dầu thô toàn cầu', d: 'Cung OPEC+ và ngoài OPEC, cầu, tồn kho, Brent/WTI, đường cong kỳ hạn, vị thế quỹ.', ids: ['dau-khi-05', 'dau-khi-12', 'dau-khi-23', 'dau-khi-24', 'dau-khi-25', 'dau-khi-11', 'dau-khi-06', 'dau-khi-07', 'dau-khi-08', 'dau-khi-09', 'dau-khi-10', 'dau-khi-13'], canv: ['chFastPrice'], sel: ['.opec-drivers', '.inventory-group'], kpis: true},
@@ -54,7 +56,7 @@ const ALIAS = {mt3: 'mt2', mt5: 'mt1', mt6: 'mt1', mt8: 'mt1', mt10: 'mt2'};
 const POL = ['law', 'price', 'tax', 'e10', 'plan', 'docs'];
 const POL_ALIAS = {lng: 'plan'};  // khóa cũ §35 "Quy hoạch khí & LNG"
 // Khóa sub-tab cũ → [tab lớn, sub-tab mới] (link ?sub= của khung 5 tab).
-const SUB_ROUTE = {mt1: {listed: ['mt14', 'listed'], outlook: ['mt1', 'map']}, mt14: {total: ['mt14', 'fin'], compare: ['mt14', 'listed']}};
+const SUB_ROUTE = {mt1: {listed: ['mt14', 'listed'], chain: ['mt1', 'map']},mt14: {total: ['mt14', 'fin'], compare: ['mt14', 'listed']}};
 // Đường đi chuẩn từ (hash, ?sub=, ?pol=) cũ hoặc mới → {key, sub, pol}.
 function route(raw, sub, pol) {
   let key = ALIAS[raw] || raw; if (!ROUTES.some(r => r[0] === key)) key = 'mt1';
@@ -884,6 +886,37 @@ function contribCharts() {
   const sup = build(S?.top_producers, 'of-contrib-supply', 'cung'), dem = build(S?.world_demand, 'of-contrib-demand', 'cầu');
   if (sup) anchor.after(sup); if (dem) (sup || anchor).after(dem);
 }
+// Tổng quan › 01 Triển vọng (29/11/2026, khuôn Bán lẻ): ba biến; số mới nhất lấy từ đúng chuỗi dữ liệu các chart trên trang (SECTOR_DAILY).
+function outlook() {
+  const body = $('#of-mt1-outlook .of-body'); if (!body || body.querySelector('.ol3')) return;
+  const S = window.SECTOR_DAILY?.sources || {}, last = k => S[k]?.records?.at(-1), dm = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+  const yago = (k, r) => { if (!r) return null; const t = Date.parse(r.date) - 365 * 864e5; const p = (S[k]?.records || []).filter(x => Date.parse(x.date) <= t).at(-1); return p ? (r.value / p.value - 1) * 100 : null; };
+  const sg = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + nfv(Math.abs(v), 0);
+  const br = last('brent'), brY = yago('brent', br), curve = S.wti_curve?.records || [], cFar = curve.at(-1), wb = (S.world_balance?.records || []).filter(r => r.year >= 2026);
+  const ck = last('singapore_cracks'), rf = last('retail_fuel'), jkm = last('lng_jkm_history') || last('lng_jkm');
+  const V = [
+    ['Giá dầu và cân đối cung cầu 2027', [br && `Brent ${dm(br.date)}: ${nfv(br.value, 1)} USD/thùng, ${sg(brY)}% so cùng kỳ`,
+        cFar && `WTI kỳ hạn ${cFar.maturity.slice(5)}/${cFar.maturity.slice(0, 4)}: ${nfv(cFar.value, 1)} USD/thùng`,
+        ...wb.map(r => `EIA STEO ${r.year}${r.estimate ? ' (dự báo)' : ''}: ${r.balance >= 0 ? 'dư' : 'thiếu'} ${nfv(Math.abs(r.balance), 2)} triệu thùng/ngày`)],
+      'Giá dầu cao đang đỡ giá bán khí (neo giá dầu) và dòng tiền thượng nguồn; nhưng giá kỳ hạn xa thấp hơn giá giao ngay và EIA dự báo dư cung — rủi ro giảm giá dầu cho GAS, PVS, PVD nếu dư cung thành hiện thực.',
+      'EIA STEO kỳ tới, tồn kho Mỹ hằng tuần', ['mt2', 'crude'], 'Dầu thô toàn cầu'],
+    ['Biên lọc dầu và giá bán lẻ từ 2027', [ck && `Crack dầu diesel Singapore ${dm(ck.date)}: ${nfv(ck.gasoil_crack, 1)} USD/thùng; xăng: ${nfv(ck.gasoline_crack, 1)} USD/thùng`,
+        rf && `Giá bán lẻ ${dm(rf.date)}: E10 RON95 ${nfv(rf.ron95)} đ/lít, diesel ${nfv(rf.diesel)} đ/lít`, 'Thuế BVMT 0 đồng và miễn GTGT xăng dầu hết 31/12/2026'],
+      'BSR hưởng lợi khi crack diesel cao; với PLX, OIL, nếu giảm thuế không được gia hạn thì giá bán lẻ có thể tăng ở kỳ điều hành đầu 2027, kèm nghị định kinh doanh xăng dầu thay NĐ 83/2014 đang trình.',
+      'quyết định gia hạn thuế trước 31/12/2026, kỳ điều hành giá đầu tháng 1/2027', ['mt2', 'refining'], 'Lọc dầu'],
+    ['Đầu tư thượng nguồn và giá LNG', [jkm && `LNG JKM ${dm(jkm.date)}: ${nfv(jkm.value, 2)} USD/MMBtu`, 'Luật Dầu khí 10/2026/QH16 hiệu lực 01/03/2027'],
+      'Phân cấp cho Petrovietnam và nâng trần thu hồi chi phí mỏ cận biên giúp ra quyết định đầu tư nhanh hơn: PVD, PVS có hợp đồng mới trước; GAS hưởng sau khi dòng khí mới vào bờ. LNG nhập khẩu đắt làm giá điện khí cao, ảnh hưởng nhu cầu khí phát điện.',
+      'nghị định hướng dẫn Luật Dầu khí, mốc dòng khí đầu tiên các dự án', ['mt2', 'upstream'], 'Thượng nguồn VN'],
+  ];
+  const box = el('div', 'ol3 of-wide');
+  box.innerHTML = V.map(([t, nums, imp, next, to, lab], i) => `<article class="card ol3-c"><h4><span>${i + 1}</span>${t}</h4><p class="ol3-num">${nums.filter(Boolean).map(x => `<span>${x}</span>`).join('')}</p><p><b>Hàm ý:</b> ${imp}</p><p class="ol3-next"><b>Kiểm tiếp:</b> ${next} · <a href="?sub=${to[1]}#${to[0]}" data-ol-key="${to[0]}" data-ol-sub="${to[1]}">${lab} →</a></p></article>`).join('')
+    + `<p class="pw-src ol3-src">Nguồn: EIA (Brent, STEO), Yahoo Finance (WTI kỳ hạn, JKM; không chính thức), KNOC Opinet (crack Singapore), Petrolimex (giá bán lẻ); văn bản ở Bức tranh ngành › 07 Chính sách. Số lấy từ cùng chuỗi dữ liệu với chart trên trang.</p>`;
+  body.querySelectorAll(':scope > .of-gap').forEach(g => g.remove());
+  body.prepend(box);
+  box.addEventListener('click', e => { const a = e.target.closest('a[data-ol-key]'); if (!a) return; e.preventDefault(); window.OilFrame?.go(a.dataset.olKey, a.dataset.olSub, null, true); window.scrollTo({top: 0, behavior: 'smooth'}); });
+  if (!$('#ol3-style')) { const st = el('style'); st.id = 'ol3-style'; st.textContent = `.ol3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ol3-c{padding:16px}.ol3-c h4{display:flex;gap:8px;align-items:center;margin:0 0 10px;font:700 15px/1.3 Inter,sans-serif;color:#1F2A5C}.ol3-c h4 span{flex:none;width:24px;height:24px;border-radius:50%;background:#2938A8;color:#fff;display:grid;place-items:center;font-size:12.5px}
+.ol3-num{display:flex;flex-direction:column;gap:4px;margin:0 0 10px;padding:10px;border-radius:8px;background:#F6F8FE}.ol3-num span{font:600 13px/1.45 Inter,sans-serif;color:#2938A8}.ol3-c p{font-size:13.5px;line-height:1.55;margin:0 0 8px}.ol3-next{color:#6B7392}.ol3-src{grid-column:1/-1;margin:0}@media(max-width:900px){.ol3{grid-template-columns:1fr}}`; document.head.append(st); }
+}
 function run() {
   if (document.body.dataset.oilFrame) return; document.body.dataset.oilFrame = '1';
   style();
@@ -891,7 +924,7 @@ function run() {
   gasTimeline();
   stickySub();
   // Hormuz: thẻ đang nằm trong chủ đề "Hormuz · dòng chảy & tác động" ở Chủ đề nóng → Bức tranh ngành › 06.
-  ['mt1', 'mt2', 'mt4'].forEach(buildTab);  // mt1: Tổng quan (.ov-nav); mt2, mt4: khung tạm cho các hàm thêm chart bên dưới
+  ['mt1', 'mt2', 'mt4'].forEach(buildTab); outlook();  // mt1: Tổng quan (.ov-nav); mt2, mt4: khung tạm cho các hàm thêm chart bên dưới
   open('mt1', 'map');
   // Thẻ truyền dẫn dau-khi-38 nằm cùng chủ đề Hormuz; đã dời sang Tổng quan › 01. Chủ đề rỗng thì ẩn.
   // 28/11/2026: Chủ đề nóng là luồng tin như Điện (app/oil-news.js); chủ đề Hormuz nằm trong "Chủ đề đang theo dõi"
@@ -899,7 +932,7 @@ function run() {
   // (research-editorial.js khi đó vẫn gói tab thành chủ đề Hormuz): thêm đường dẫn tới số liệu đã chuyển.
   $$('.majorpane[data-tab="mt7"] .research-topic').forEach(t => {
     if (!/Hormuz/.test(t.textContent) || t.querySelector('.of-moved')) return;
-    const a = el('p', 'research-caption of-moved', 'Biểu đồ Hormuz, Bab el-Mandeb và xuất khẩu dầu Trung Đông đã chuyển sang <a href="#of-mt2-flows">Bức tranh ngành › 06 Vận tải & dòng chảy</a>; năm kênh truyền dẫn ở <a href="#of-mt1-chain">Tổng quan › 01 Chuỗi giá trị</a>.');
+    const a = el('p', 'research-caption of-moved', 'Biểu đồ Hormuz, Bab el-Mandeb và xuất khẩu dầu Trung Đông đã chuyển sang <a href="#of-mt2-flows">Bức tranh ngành › 06 Vận tải & dòng chảy</a>.');
     (t.querySelector('details.research-fold > :not(summary)') || t).prepend(a);
   });
   topExporters();

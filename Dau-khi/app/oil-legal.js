@@ -81,11 +81,8 @@ function recent() {
     `<tr><td>${d}</td><td><b>${v}</b></td><td>${n}</td><td>${link('Xem sub-tab →', k)}</td></tr>`).join('')}</tbody></table></div><p class="note">Nguồn từng văn bản ở sub-tab chi tiết. Văn bản 10747/VPCP-CN và nghị định thay thế NĐ 83/2014 là dự thảo, chưa ban hành.</p>`));
 }
 function overview() {
-  const host = $('#of-mt1-map .of-body'); if (!host || host.querySelector('.re-legal-map')) return;
-  // 27/11/2026 (người dùng: "connect 2 phần này"): bỏ lưới khâu riêng; luật gắn thẳng lên sơ đồ chuỗi giá trị (linkChain).
-  host.append(el('div', 'card of-wide re-legal-map', `<h3>Khung pháp lý chính</h3><p class="chart-sub">Nhãn màu trên sơ đồ chuỗi giá trị phía trên cho biết văn bản nào quy định khâu nào · rê chuột để làm nổi khâu hoặc văn bản · bấm nhãn hoặc tên văn bản để xem chi tiết</p>
-    <div class="tablewrap"><table class="lg-tbl"><thead><tr><th>Văn bản</th><th>Số hiệu</th><th>Hiệu lực</th><th>Quy định gì</th><th>Khâu</th><th>Mã liên quan</th><th>Trạng thái</th></tr></thead><tbody>${LAWS.map(([n, so, eff, what, stage, st, k, who]) =>
-      `<tr data-law="${k}"><td>${link(`<b>${n}</b>`, k)}</td><td>${so}</td><td>${eff}</td><td>${what}</td><td>${stage}</td><td>${who}</td><td><span class="re-st ${ST[st][1]}">${ST[st][0]}</span></td></tr>`).join('')}</tbody></table></div>`));
+  // 29/11/2026 (người dùng): bỏ card bảng "Khung pháp lý chính" ở Tổng quan; chỉ giữ nhãn văn bản trên sơ đồ chuỗi giá trị + chú giải.
+  // Chi tiết từng văn bản vẫn ở Bức tranh ngành › 07 Chính sách.
   linkChain();
 }
 // Khâu trên sơ đồ (data-id của value-chain.js) → văn bản quy định khâu đó.
@@ -94,10 +91,10 @@ const NODE_LAWS = {importgas: ['plan'], domestic: ['law'], importoil: ['tax'], g
 const LAW_NAME = Object.fromEntries(LAWS.map(r => [r[6], r[0]]));
 const LAW_TAG = {law: {s: 'Luật DK', c: '#2938A8'}, price: {s: 'KD xăng dầu', c: '#861C52'}, tax: {s: 'Thuế', c: '#B07D00'}, e10: {s: 'E10', c: '#1E9C82'}, plan: {s: 'QHĐ8', c: '#D1583F'}};
 function linkChain(tries = 0) {
-  const svg = $('#of-mt1-map svg.vc2'), tbl = $('.re-legal-map .lg-tbl');
-  if (!svg || !tbl) { if (tries < 20) setTimeout(() => linkChain(tries + 1), 300); return; }
+  const svg = $('#of-mt1-map svg.vc2');
+  if (!svg) { if (tries < 20) setTimeout(() => linkChain(tries + 1), 300); return; }
   if (svg.dataset.lg) return; svg.dataset.lg = '1';
-  const NS = 'http://www.w3.org/2000/svg', rows = [...tbl.querySelectorAll('tr[data-law]')];
+  const NS = 'http://www.w3.org/2000/svg';
   // 27/11/2026 (người dùng: "nhìn được sự kết nối luôn thay vì rê chuột"): nhãn văn bản có màu gắn thẳng lên mép dưới từng khâu;
   // cùng màu, cùng tên ngắn ở đầu mỗi dòng bảng → nhìn màu là nối được sơ đồ với bảng.
   svg.querySelectorAll('.vc-node').forEach(n => { const ks = NODE_LAWS[n.dataset.id]; const r = n.querySelector('rect.card'); if (!ks || !r) return;
@@ -108,13 +105,10 @@ function linkChain(tries = 0) {
       n.append(g); x += w + 5; }); });
   // 27/11/2026: bỏ nhãn màu ở đầu dòng bảng (người dùng: chú giải trên sơ đồ đã đủ).
   const card = svg.closest('.card'); if (card && !card.querySelector('.lg-legend')) svg.insertAdjacentHTML('beforebegin', `<div class="lg-legend"><span>Văn bản pháp lý:</span>${LAWS.map(r => `<a href="#mt4" class="re-lg-go" data-go="${r[6]}"><i style="background:${LAW_TAG[r[6]].c}"></i>${r[0]}</a>`).join('')}</div>`);
-  const clear = () => { svg.classList.remove('lg-focus'); tbl.classList.remove('lg-focus'); svg.querySelectorAll('.lg-on').forEach(x => x.classList.remove('lg-on')); rows.forEach(r => r.classList.remove('lg-on')); };
-  const showLaw = k => { clear(); svg.classList.add('lg-focus'); tbl.classList.add('lg-focus');
-    svg.querySelectorAll('.vc-node').forEach(n => n.classList.toggle('lg-on', (NODE_LAWS[n.dataset.id] || []).includes(k))); rows.forEach(r => r.classList.toggle('lg-on', r.dataset.law === k)); };
-  const showNode = id => { const ks = NODE_LAWS[id]; if (!ks) return; clear(); tbl.classList.add('lg-focus'); rows.forEach(r => r.classList.toggle('lg-on', ks.includes(r.dataset.law))); };
-  rows.forEach(r => { r.addEventListener('mouseenter', () => showLaw(r.dataset.law)); r.addEventListener('mouseleave', clear); });
-  svg.querySelectorAll('.vc-node').forEach(n => { n.addEventListener('mouseenter', () => showNode(n.dataset.id)); n.addEventListener('mouseleave', clear); });
-  // Bấm huy hiệu: cuộn xuống bảng, giữ các dòng văn bản của khâu đó sáng 2 giây.
+  // Rê chuột vào nhãn hoặc chú giải: làm nổi các khâu do văn bản đó quy định.
+  const clear = () => { svg.classList.remove('lg-focus'); svg.querySelectorAll('.lg-on').forEach(x => x.classList.remove('lg-on')); };
+  const showLaw = k => { clear(); svg.classList.add('lg-focus');
+    svg.querySelectorAll('.vc-node').forEach(n => n.classList.toggle('lg-on', (NODE_LAWS[n.dataset.id] || []).includes(k))); };
   // Bấm nhãn trên sơ đồ: sang thẳng sub-tab của văn bản đó ở tab Chính sách.
   svg.querySelectorAll('.lg-badge').forEach(b => { b.addEventListener('click', e => { e.stopPropagation(); go(b.dataset.law); });
     b.addEventListener('mouseenter', e => { e.stopPropagation(); showLaw(b.dataset.law); }); b.addEventListener('mouseleave', clear); });

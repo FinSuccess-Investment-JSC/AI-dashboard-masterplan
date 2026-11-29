@@ -8886,6 +8886,22 @@
    "note": "Cập nhật khi doanh nghiệp công bố công suất/nhà máy mới hoặc thay đổi cơ chế giá khí; sửa data/fertilizer/plants.json rồi chạy build_fertilizer.py; bản đồ khí: sửa data/fertilizer/gas-system.json khi có mỏ/đường ống/kho LNG mới hoặc hợp đồng khí DPM, DCM thay đổi, rồi chạy build_fertilizer.py; Chủ đề nóng (#mt7): thêm bài đã mở vào data/fertilizer/news.json (bài gốc → sự kiện → chủ đề) rồi chạy scripts/build_fertilizer_news.py"
   },
   {
+   "id": "oil.gasmap.static",
+   "tier": "static",
+   "title": "Dầu khí: bản đồ hệ thống cung cấp khí Việt Nam và so sánh đường ống theo bể (Tổng quan › 00 Bản đồ ngành), chép từ Phân bón, cùng dữ liệu data/fertilizer/gas-system.json",
+   "schedule": {
+    "type": "none"
+   },
+   "where": {
+    "page": "Dau-khi/index.html",
+    "blocks": [
+     "dau-khi-gas-map",
+     "dau-khi-gas-pipes"
+    ]
+   },
+   "note": "Đọc thẳng data/fertilizer/gas-system.json (nhập tay có nguồn từng đối tượng): sửa file đó là cả Phân bón và Dầu khí cùng cập nhật. Code Dau-khi/app/gas-map.js là bản sao Phan-bon/app/fertilizer-gasmap.js (bỏ chế độ DPM/DCM): sửa logic ở Phân bón thì chép lại."
+  },
+  {
    "id": "rubber.public.markets",
    "tier": "A",
    "title": "Giá cao su: TSR 20, RSS 3 (World Bank); SVR 10, STR 20, SIR 20, SMR 20, TSR 20, RSS 3 (ARBC ngày); SHFE RU, INE NR, SHFE BR; tỷ giá CNY/USD",
