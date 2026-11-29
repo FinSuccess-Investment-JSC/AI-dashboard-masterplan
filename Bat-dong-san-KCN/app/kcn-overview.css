@@ -266,3 +266,32 @@ table.vc-ht{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:1
 body[data-sector=industrial] #pane-mt4 .pp-concl,body[data-sector=industrial] .cr-verdict,body[data-sector=industrial] .cr-score-wrap,body[data-sector=industrial] .cr-state,
 body[data-sector=industrial] .thesis-state,body[data-sector=industrial] .thesis-impact,body[data-sector=industrial] .thesis-condition,body[data-sector=industrial] .thesis-howto,
 body[data-sector=industrial] .thesis-limitation,body[data-sector=industrial] .thesis-assumption,body[data-sector=industrial] .thesis-notice,body[data-sector=industrial] .ov-note{display:none!important}
+
+/* 0.1 Chuỗi giá trị FISC (thẻ kcn-04), 29/11/2026: Đầu vào → Đầu tư dự án KCN → Đầu ra, dựng lại từ slide FISC */
+.kvc{--kvc-in:#1D2678;--kvc-mid:#861C52;--kvc-out:#3b4256}
+.kvc-lead{margin:0 0 12px;font-size:13.5px;line-height:1.55;color:var(--ink2,#3b4256)}
+.kvc-flow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.35fr) 22px minmax(0,1fr);align-items:stretch;gap:0}
+.kvc-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.kvc-band{margin:0;padding:7px 12px;color:#fff;font:700 12.5px/1.2 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:center;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,6px 50%)}
+.kvc-in .kvc-band{background:var(--kvc-in);clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.kvc-mid .kvc-band{background:var(--kvc-mid)}.kvc-out .kvc-band{background:var(--kvc-out)}
+.kvc-box{flex:1 1 auto;border:1px dashed color-mix(in srgb,var(--c,#1D2678) 45%,transparent);border-radius:12px;padding:10px 12px;background:var(--card,#fff);font-size:12.8px;line-height:1.5}
+.kvc-in .kvc-box{--c:var(--kvc-in)}.kvc-mid .kvc-box{--c:var(--kvc-mid)}.kvc-out .kvc-box{--c:var(--kvc-out);flex:0 1 auto}
+.kvc-out .kvc-box:last-child{flex:1 1 auto}
+.kvc-box h5{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--c)}
+.kvc-grp{margin:8px 0 0}.kvc-grp>b{display:block;font-size:12px;color:var(--c);font-style:italic;margin-bottom:4px}
+.kvc-box ul{margin:0;padding-left:18px}.kvc-box li{margin:2px 0}
+.kvc-tags,.kvc-infra,.kvc-cost{display:flex;flex-wrap:wrap;gap:6px}
+.kvc-tags span{border:1px solid color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);border-radius:7px;padding:3px 9px;font-size:12px;font-weight:600;color:var(--c)}
+.kvc-note{margin:0 0 8px;color:var(--ink2,#3b4256)}.kvc-note b{color:var(--c)}
+.kvc-infra span{flex:1 1 0;min-width:110px;text-align:center;border-radius:8px;padding:8px 6px;background:color-mix(in srgb,var(--c) 8%,transparent);font-weight:700;font-size:12px;color:var(--c)}
+.kvc-cost span{flex:1 1 0;min-width:110px;text-align:center;border-radius:8px;padding:7px 6px;background:var(--c);color:#fff;font-weight:700;font-size:12px}
+.kvc-share{margin:8px 0 0;text-align:center;font-size:12.5px}.kvc-share b{color:var(--c);font-size:14px}
+.kvc-foot{margin:10px 0 0;padding-top:8px;border-top:1px dashed var(--line,#e3e7f0);font-size:12px;font-style:italic;color:var(--muted,#7a8399)}.kvc-foot b{color:var(--c);font-style:normal}
+.kvc-list{list-style:none;padding:0!important}.kvc-list li{padding:6px 9px;margin:5px 0!important;border-left:3px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--c) 6%,transparent);font-weight:600}
+.kvc-ar{position:relative}.kvc-ar::after{content:"";position:absolute;top:50%;left:4px;border:7px solid transparent;border-left:12px solid var(--muted,#9aa1b5);transform:translateY(-50%)}
+.kvc-orig{margin-top:10px;font-size:12.5px}.kvc-orig summary{cursor:pointer;font-weight:600;color:var(--ink2,#3b4256)}.kvc-orig img{display:block;max-width:100%;height:auto;margin-top:8px;border:1px solid var(--line,#e3e7f0);border-radius:8px}
+:root[data-theme=dark] .kvc{--kvc-in:#8f9bff;--kvc-mid:#e07aa8;--kvc-out:#b9c0d6}
+:root[data-theme=dark] .kvc-band{color:#10142a}
+:root[data-theme=dark] .kvc-cost span{color:#10142a}
+@media (max-width:900px){.kvc-flow{grid-template-columns:minmax(0,1fr)}.kvc-ar{height:22px}.kvc-ar::after{top:2px;left:50%;border:7px solid transparent;border-top:12px solid var(--muted,#9aa1b5);transform:translateX(-50%)}.kvc-band{clip-path:none!important;border-radius:8px}}

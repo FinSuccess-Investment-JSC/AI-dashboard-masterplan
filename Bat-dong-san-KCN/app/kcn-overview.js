@@ -25,10 +25,13 @@ const block = id => document.querySelector(`[data-block-id="${id}"]`);
 
 /* ---------- 00 · Bản đồ ngành ---------- */
 // 26/11/2026 (người dùng): Bản đồ ngành chỉ gồm chuỗi giá trị; KCN không có số toàn hệ thống tương đương "% công suất nguồn" của Điện.
+// 29/11/2026 (người dùng): thêm sơ đồ chuỗi giá trị FISC (Đầu vào → Đầu tư dự án → Đầu ra, thẻ kcn-04) lên đầu, trước sơ đồ tương tác.
 function mapPane(p) {
+  const fisc = block('kcn-04');
+  if (fisc) p.append(sec('fisc', '0.1', 'Chuỗi giá trị ngành BĐS khu công nghiệp', fisc, {sub: 'Từ quỹ đất và vốn, qua đầu tư hạ tầng, đến cho thuê đất, nhà xưởng và dịch vụ trong KCN.'}));
   const vc = block('kcn-01');
   if (vc) { vc.closest('.grid')?.classList.remove('grid'); }
-  p.append(vc ? sec('chain', '0.1', 'Đất, vốn và khách thuê đi qua những ai?', vc, {sub: 'Ba lớp bật/tắt được: luồng đất và hạ tầng, luồng hợp đồng và thanh toán, luồng pháp lý và phê duyệt. Rê chuột vào một bên hoặc đường nối để xem luồng.'}) : gap('chưa dựng được sơ đồ chuỗi giá trị.'));
+  p.append(vc ? sec('chain', fisc ? '0.2' : '0.1', 'Đất, vốn và khách thuê đi qua những ai?', vc, {sub: 'Ba lớp bật/tắt được: luồng đất và hạ tầng, luồng hợp đồng và thanh toán, luồng pháp lý và phê duyệt. Rê chuột vào một bên hoặc đường nối để xem luồng.'}) : gap('chưa dựng được sơ đồ chuỗi giá trị.'));
 }
 
 /* ---------- 01 · Chuỗi giá trị theo mô hình kinh doanh (26/11/2026, bản 2) ----------
