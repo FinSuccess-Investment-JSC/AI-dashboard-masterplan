@@ -1,0 +1,196 @@
+{
+ "about": "Diện tích cho thuê đất KCN của doanh nghiệp niêm yết 2023–2025, theo từng chỉ tiêu và phạm vi doanh nghiệp tự công bố. Nguồn dữ liệu gốc của section 'Diện tích cho thuê đất KCN' (Bức tranh ngành › Quỹ đất › C). scripts/build_kcn_workbook.py kiểm rồi ghép vào data/kcn-market.json (khóa lease_history). Không sửa kcn-market.json bằng tay.",
+ "updated": "2026-11-29",
+ "input": "Số liệu do người dùng cung cấp ngày 29/11/2026 (bản giao việc 'Diện tích cho thuê đất KCN'). URL chỉ gắn khi đã có link tài liệu thật trong workbook KCN (sheet 18/19); điểm chưa có link để url = null. Chưa có đoạn trích nguyên văn trong data/kcn/evidence.json cho các số mới (DASHBOARD_WORKFLOW §20): evidence = 'user_supplied'.",
+ "years": [2023, 2024, 2025],
+ "metrics": {
+  "leased_reported": {"label": "Diện tích cho thuê theo công bố", "short": "Cho thuê theo công bố"},
+  "contract_mou": {"label": "Hợp đồng và thỏa thuận/MOU", "short": "Hợp đồng + MOU"},
+  "contract_official": {"label": "Hợp đồng chính thức", "short": "Hợp đồng chính thức"},
+  "handover": {"label": "Bàn giao và ghi nhận", "short": "Bàn giao, ghi nhận"}
+ },
+ "basis": {
+  "official": "Hợp đồng chính thức",
+  "mou": "Có MOU/thỏa thuận",
+  "unclear": "Chưa rõ hợp đồng hay MOU",
+  "recognition": "Bàn giao/ghi nhận doanh thu"
+ },
+ "status": {
+  "PRIMARY": "Doanh nghiệp công bố",
+  "SECONDARY": "Tham khảo – nguồn thứ cấp",
+  "DERIVED": "Tính ngược từ công bố",
+  "MISSING": "Chưa có số"
+ },
+ "docs": {
+  "IDC_AR2025": {"name": "IDICO, báo cáo thường niên 2025", "url": "https://admin.idico.com.vn/uploads/VI_Annual_Report_2025_942f6f68b7.pdf"},
+  "KBC_AR2025": {"name": "Kinh Bắc (KBC), báo cáo thường niên 2025", "url": "https://kinhbaccity.vn/Pic/files/20260407-kbc-bao-cao-thuong-nien-2025-eng.pdf"},
+  "KBC_AR2024": {"name": "Kinh Bắc (KBC), báo cáo thường niên 2024", "url": null},
+  "KBC_AR2023": {"name": "Kinh Bắc (KBC), báo cáo thường niên 2023", "url": null},
+  "NTC_PUB": {"name": "Nam Tân Uyên (NTC), công bố của doanh nghiệp", "url": null},
+  "SZC_PUB": {"name": "Sonadezi Châu Đức (SZC), công bố của doanh nghiệp", "url": null},
+  "SIP_AR2024": {"name": "Sài Gòn VRG (SIP), báo cáo thường niên 2024", "url": null},
+  "SIP_AR2025": {"name": "Sài Gòn VRG (SIP), báo cáo thường niên 2025", "url": null},
+  "VIETCAP_SIP": {"name": "Vietcap, báo cáo phân tích (số SIP 2023)", "url": null},
+  "D2D_PUB": {"name": "D2D, công bố của doanh nghiệp", "url": null},
+  "BCM_AGM_2024": {"name": "Becamex (BCM), tài liệu ĐHĐCĐ (số 2024)", "url": null},
+  "BCM_AGM_2025": {"name": "Becamex (BCM), tài liệu ĐHĐCĐ (số 2025)", "url": null},
+  "VGC_CEO_2023": {"name": "Viglacera (VGC), báo cáo Ban Tổng giám đốc (số 2023)", "url": null},
+  "VGC_AGM_PRESS": {"name": "Viglacera (VGC), phát biểu tại ĐHĐCĐ, báo chí dẫn lại (số 2024)", "url": null},
+  "VIETCAP_VGC": {"name": "Vietcap, báo cáo phân tích (bàn giao VGC)", "url": null},
+  "LHG_RESEARCH": {"name": "Báo cáo phân tích (số LHG)", "url": null}
+ },
+ "series": [
+  {"id": "ntc-co", "ticker": "NTC", "project": "Toàn công ty", "ptype": "COMPANY", "level": "company", "scope": "Toàn công ty (NTC2, NTC3)",
+   "metric": "leased_reported", "label": "Cho thuê lại đất thực hiện", "basis": "official",
+   "basis_note": "Số thực hiện; năm 2025 doanh nghiệp nêu 29 hợp đồng.",
+   "children": ["ntc-ntc2", "ntc-ntc3"],
+   "points": [
+    {"year": 2023, "period": "FY", "value": 0, "status": "PRIMARY", "doc": "NTC_PUB", "note": "Số 0 thực tế do doanh nghiệp công bố"},
+    {"year": 2024, "period": "FY", "value": 47.65, "status": "PRIMARY", "doc": "NTC_PUB", "note": "0,50 ha NTC2 + 47,15 ha NTC3"},
+    {"year": 2025, "period": "FY", "value": 62.69, "status": "PRIMARY", "doc": "NTC_PUB", "note": "Toàn bộ tại NTC3, 29 hợp đồng"}
+   ]},
+  {"id": "ntc-ntc2", "ticker": "NTC", "project": "KCN Nam Tân Uyên mở rộng (NTC2)", "ptype": "KCN", "level": "park", "scope": "KCN Nam Tân Uyên mở rộng (NTC2)",
+   "metric": "leased_reported", "label": "Cho thuê lại đất thực hiện", "basis": "official", "parent": "ntc-co",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 0, "status": "DERIVED", "doc": "NTC_PUB", "note": "Suy từ tổng toàn công ty 2023 = 0 ha"},
+    {"year": 2024, "period": "FY", "value": 0.5, "status": "PRIMARY", "doc": "NTC_PUB"},
+    {"year": 2025, "period": "FY", "value": 0, "status": "DERIVED", "doc": "NTC_PUB", "note": "Suy từ công bố: toàn bộ 62,69 ha năm 2025 ở NTC3"}
+   ]},
+  {"id": "ntc-ntc3", "ticker": "NTC", "project": "KCN Nam Tân Uyên mở rộng GĐ2 (NTC3)", "ptype": "KCN", "level": "park", "scope": "KCN Nam Tân Uyên mở rộng GĐ2 (NTC3)",
+   "metric": "leased_reported", "label": "Cho thuê lại đất thực hiện", "basis": "official", "parent": "ntc-co",
+   "cumulative": {"through": 2025, "value": 109.84, "note": "Lũy kế NTC3 đến cuối 2025 = 47,15 + 62,69 ha"},
+   "points": [
+    {"year": 2023, "period": "FY", "value": 0, "status": "DERIVED", "doc": "NTC_PUB", "note": "Suy từ tổng toàn công ty 2023 = 0 ha"},
+    {"year": 2024, "period": "FY", "value": 47.15, "status": "PRIMARY", "doc": "NTC_PUB"},
+    {"year": 2025, "period": "FY", "value": 62.69, "status": "PRIMARY", "doc": "NTC_PUB", "note": "29 hợp đồng; lũy kế NTC3 đến cuối 2025: 109,84 ha"}
+   ]},
+
+  {"id": "szc-cd", "ticker": "SZC", "project": "KCN Châu Đức", "ptype": "KCN", "level": "park", "scope": "KCN Châu Đức (toàn KCN, không gồm khu đô thị)",
+   "metric": "contract_mou", "label": "Hợp đồng và thỏa thuận/MOU", "basis": "mou",
+   "children": ["szc-cd-contract"],
+   "points": [
+    {"year": 2023, "period": "FY", "value": 66.62, "status": "PRIMARY", "doc": "SZC_PUB", "note": "7 hợp đồng + 3 thỏa thuận"},
+    {"year": 2024, "period": "FY", "value": 46.42, "status": "PRIMARY", "doc": "SZC_PUB", "note": "5 hợp đồng + 1 thỏa thuận"},
+    {"year": 2025, "period": "FY", "value": 20.91, "status": "PRIMARY", "doc": "SZC_PUB", "note": "3 hợp đồng + 3 biên bản ghi nhớ/thỏa thuận"}
+   ]},
+  {"id": "szc-cd-contract", "ticker": "SZC", "project": "KCN Châu Đức · phần hợp đồng chính thức", "ptype": "KCN", "level": "park", "scope": "KCN Châu Đức (toàn KCN, không gồm khu đô thị)",
+   "metric": "contract_official", "label": "Hợp đồng chính thức", "basis": "official", "parent": "szc-cd",
+   "gap_note": "Doanh nghiệp công bố số ha gộp hợp đồng và thỏa thuận/MOU, chưa tách ha của hợp đồng chính thức.",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2025, "period": "FY", "value": null, "status": "MISSING", "doc": null}
+   ]},
+
+  {"id": "sip-pf", "ticker": "SIP", "project": "Danh mục KCN", "ptype": "PORTFOLIO", "level": "portfolio", "scope": "Danh mục KCN theo công bố của SIP",
+   "metric": "leased_reported", "label": "Diện tích đất cho thuê trong năm", "basis": "unclear",
+   "children": ["sip-pd"],
+   "points": [
+    {"year": 2023, "period": "FY", "value": 19, "approx": true, "status": "SECONDARY", "doc": "VIETCAP_SIP", "note": "Tham khảo – nguồn thứ cấp (Vietcap)"},
+    {"year": 2024, "period": "FY", "value": 74.5, "status": "PRIMARY", "doc": "SIP_AR2024"},
+    {"year": 2025, "period": "FY", "value": 28.6, "status": "PRIMARY", "doc": "SIP_AR2025", "note": "Giảm 45,9 ha so 2024; Phước Đông giảm 41,4 ha (≈90%)"}
+   ]},
+  {"id": "sip-pd", "ticker": "SIP", "project": "KCN Phước Đông", "ptype": "KCN", "level": "park", "scope": "KCN Phước Đông",
+   "metric": "leased_reported", "label": "Diện tích đất cho thuê trong năm", "basis": "unclear", "parent": "sip-pf",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": 58.1, "status": "PRIMARY", "doc": "SIP_AR2024"},
+    {"year": 2025, "period": "FY", "value": 16.7, "status": "PRIMARY", "doc": "SIP_AR2025", "note": "Giảm 41,4 ha, ≈90% mức giảm 45,9 ha của toàn danh mục"}
+   ]},
+
+  {"id": "kbc-co", "ticker": "KBC", "project": "Toàn bộ KCN của KBC", "ptype": "COMPANY", "level": "company", "scope": "Toàn bộ KCN của KBC (toàn danh mục)",
+   "metric": "leased_reported", "label": "Diện tích đất cho thuê trong năm", "basis": "unclear",
+   "children": ["kbc-nshl", "kbc-tpt", "kbc-ccn-hy"],
+   "gap_note": "Chưa có nguồn bao quát toàn danh mục KCN của KBC; tổng các dự án có dữ liệu không phải tổng toàn công ty.",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2025, "period": "FY", "value": null, "status": "MISSING", "doc": null}
+   ]},
+  {"id": "kbc-nshl", "ticker": "KBC", "project": "KCN Nam Sơn Hạp Lĩnh", "ptype": "KCN", "level": "park", "scope": "KCN Nam Sơn Hạp Lĩnh",
+   "metric": "leased_reported", "label": "Diện tích đất cho thuê trong năm", "basis": "unclear", "parent": "kbc-co",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 71.9, "status": "PRIMARY", "doc": "KBC_AR2023"},
+    {"year": 2024, "period": "FY", "value": 19.4, "status": "PRIMARY", "doc": "KBC_AR2024"},
+    {"year": 2025, "period": "FY", "value": 26.32, "status": "PRIMARY", "doc": "KBC_AR2025", "note": "Khớp workbook KCN (sheet 17: ký mới 2025 = 26,32 ha)"}
+   ]},
+  {"id": "kbc-tpt", "ticker": "KBC", "project": "KCN Tân Phú Trung", "ptype": "KCN", "level": "park", "scope": "KCN Tân Phú Trung",
+   "metric": "leased_reported", "label": "Diện tích đất cho thuê trong năm", "basis": "unclear", "parent": "kbc-co",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": 1.44, "status": "PRIMARY", "doc": "KBC_AR2024"},
+    {"year": 2025, "period": "FY", "value": 1.57, "status": "PRIMARY", "doc": "KBC_AR2025", "note": "Khớp workbook KCN (sheet 17: ký mới 2025 = 1,57 ha)"}
+   ]},
+  {"id": "kbc-ccn-hy", "ticker": "KBC", "project": "CCN Hưng Yên", "ptype": "CCN", "level": "park", "scope": "Cụm công nghiệp Hưng Yên",
+   "metric": "leased_reported", "label": "Diện tích đất cho thuê trong năm", "basis": "unclear", "parent": "kbc-co",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2025, "period": "FY", "value": 96.64, "status": "PRIMARY", "doc": "KBC_AR2025", "note": "Cụm công nghiệp, không phải KCN"}
+   ]},
+
+  {"id": "d2d-cd", "ticker": "D2D", "project": "Phần D2D khai thác tại KCN Châu Đức", "ptype": "KCN", "level": "park", "scope": "Phần đất D2D thuê lại và khai thác tại KCN Châu Đức",
+   "metric": "handover", "label": "Diện tích chuyển quyền thuê lại đất gắn với doanh thu", "basis": "recognition",
+   "overlaps": "szc-cd", "overlap_note": "Nằm trong KCN Châu Đức của SZC: chỉ cộng với số SZC khi có dữ liệu cấp giao dịch chứng minh không trùng.",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 3.989, "status": "PRIMARY", "doc": "D2D_PUB"},
+    {"year": 2024, "period": "FY", "value": 4.559, "status": "PRIMARY", "doc": "D2D_PUB"},
+    {"year": 2025, "period": "FY", "value": 29.73, "status": "PRIMARY", "doc": "D2D_PUB"}
+   ]},
+
+  {"id": "bcm-eco", "ticker": "BCM", "project": "Hệ sinh thái Becamex (có VSIP)", "ptype": "ECOSYSTEM", "level": "ecosystem", "scope": "Hệ sinh thái Becamex, gồm VSIP (liên doanh) – không phải số hợp nhất BCM",
+   "metric": "leased_reported", "label": "Diện tích cho thuê trong hệ sinh thái Becamex", "basis": "unclear",
+   "yoy_ok": {"2024": "Cùng tài liệu ĐHĐCĐ nêu 257 ha, tăng 20 ha so năm trước"},
+   "yoy_block": {"2025": "Tài liệu 2025 nêu 286 ha tăng gần 7%, trong khi 286/257 − 1 ≈ 11%: cần đối chiếu phạm vi hai kỳ"},
+   "flag": "Cần đối chiếu phạm vi giữa hai kỳ 2024 và 2025",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 237, "approx": true, "status": "DERIVED", "doc": "BCM_AGM_2024", "note": "Tính ngược: gần 257 ha năm 2024, tăng 20 ha"},
+    {"year": 2024, "period": "FY", "value": 257, "approx": true, "status": "PRIMARY", "doc": "BCM_AGM_2024", "note": "Tài liệu ghi 'gần 257 ha'"},
+    {"year": 2025, "period": "FY", "value": 286, "status": "PRIMARY", "doc": "BCM_AGM_2025", "note": "Tài liệu nêu tăng gần 7%; 286/257 − 1 ≈ 11%"}
+   ]},
+  {"id": "bcm-cons", "ticker": "BCM", "project": "BCM hợp nhất", "ptype": "COMPANY", "level": "company", "scope": "Becamex hợp nhất (không gồm phần liên doanh)",
+   "metric": "leased_reported", "label": "Diện tích cho thuê, BCM hợp nhất", "basis": "unclear",
+   "gap_note": "Chưa có số diện tích cho thuê hợp nhất của BCM; số hệ sinh thái có VSIP để ở dòng riêng.",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2025, "period": "FY", "value": null, "status": "MISSING", "doc": null}
+   ]},
+
+  {"id": "vgc-leased", "ticker": "VGC", "project": "Các KCN Viglacera", "ptype": "COMPANY", "level": "company", "scope": "Các KCN Viglacera theo công bố",
+   "metric": "leased_reported", "label": "Diện tích cho thuê theo công bố", "basis": "unclear",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 178.9, "status": "PRIMARY", "doc": "VGC_CEO_2023"},
+    {"year": 2024, "period": "FY", "value": 150, "approx": true, "status": "SECONDARY", "doc": "VGC_AGM_PRESS", "note": "Phát biểu tại ĐHĐCĐ, báo chí dẫn lại"},
+    {"year": 2025, "period": "FY", "value": null, "status": "MISSING", "doc": null}
+   ]},
+  {"id": "vgc-handover", "ticker": "VGC", "project": "Các KCN Viglacera · bàn giao", "ptype": "COMPANY", "level": "company", "scope": "Các KCN Viglacera theo công bố",
+   "metric": "handover", "label": "Diện tích bàn giao", "basis": "recognition",
+   "points": [
+    {"year": 2023, "period": "FY", "value": null, "status": "MISSING", "doc": null},
+    {"year": 2024, "period": "FY", "value": 130, "approx": true, "status": "SECONDARY", "doc": "VIETCAP_VGC"},
+    {"year": 2025, "period": "FY", "value": 120, "approx": true, "status": "SECONDARY", "doc": "VIETCAP_VGC", "note": "Mốc 120 ha thuộc chuỗi bàn giao, không phải diện tích cho thuê"}
+   ]},
+
+  {"id": "lhg-co", "ticker": "LHG", "project": "Toàn công ty", "ptype": "COMPANY", "level": "company", "scope": "Toàn công ty (theo báo cáo phân tích)",
+   "metric": "handover", "label": "Diện tích bàn giao/ghi nhận", "basis": "recognition",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 2.2, "status": "SECONDARY", "doc": "LHG_RESEARCH"},
+    {"year": 2024, "period": "FY", "value": 1.3, "status": "SECONDARY", "doc": "LHG_RESEARCH"},
+    {"year": 2025, "period": "FY", "value": null, "status": "MISSING", "doc": null, "note": "Chưa có số cả năm 2025"},
+    {"year": 2025, "period": "9M", "value": 4, "approx": true, "status": "SECONDARY", "doc": "LHG_RESEARCH", "project": "KCN Long Hậu 3 – giai đoạn 1", "note": "Bàn giao tại KCN Long Hậu 3 – giai đoạn 1 trong 9T2025; không so với số cả năm"}
+   ]},
+
+  {"id": "idc-co", "ticker": "IDC", "project": "IDICO hợp nhất", "ptype": "COMPANY", "level": "company", "scope": "IDICO hợp nhất (công ty mẹ + công ty con)",
+   "metric": "leased_reported", "label": "Diện tích đất KCN cho thuê theo BCTN 2025", "basis": "mou",
+   "basis_note": "BCTN 2024: từ 2024 chỉ tiêu 'cho thuê mới' gồm giao dịch mới dạng MOU hoặc hợp đồng, có nguyên tắc tránh ghi trùng khi chuyển đổi; chưa tách được phần hợp đồng chính thức.",
+   "def_break": 2024,
+   "yoy_block": {"2024": "Đổi định nghĩa từ 2024 (gồm MOU hoặc hợp đồng); chưa có tài liệu xác nhận số 2023 tính lại cùng cơ sở"},
+   "qa_note": "Có 3/3 số công bố. Từ 2024, chỉ tiêu bao gồm MOU hoặc hợp đồng",
+   "points": [
+    {"year": 2023, "period": "FY", "value": 170, "status": "PRIMARY", "doc": "IDC_AR2025", "page": "BCTN 2025, biểu đồ 2021–2025"},
+    {"year": 2024, "period": "FY", "value": 101, "status": "PRIMARY", "doc": "IDC_AR2025", "page": "BCTN 2025, biểu đồ 2021–2025", "note": "Làm tròn từ 100,6 ha (BCTN 2024); từ 2024 gồm MOU hoặc hợp đồng"},
+    {"year": 2025, "period": "FY", "value": 76, "status": "PRIMARY", "doc": "IDC_AR2025", "page": "BCTN 2025, biểu đồ 2021–2025", "note": "57 ha công ty mẹ + 19 ha công ty con"}
+   ]}
+ ]
+}

@@ -156,6 +156,67 @@ def apply_supplement(tables, sources, qa, errors, checks):
     return {'rows': applied, 'qa_updates': sup.get('qa_updates', []), 'checked': sup.get('checked')}
 
 
+LEASE_HISTORY = ROOT / 'data/kcn/lease-history.json'
+
+
+def load_lease_history(lease, landbank, check):
+    """Diện tích cho thuê đất KCN 2023–2025 theo chỉ tiêu và phạm vi (data/kcn/lease-history.json).
+    Kiểm cấu trúc từng điểm và các phép cộng doanh nghiệp tự nêu; trả None nếu chưa có file."""
+    if not LEASE_HISTORY.exists():
+        return None
+    H = json.loads(LEASE_HISTORY.read_text(encoding='utf-8'))
+    S = {s['id']: s for s in H['series']}
+    bad = []
+    for s in H['series']:
+        for k in ('ticker', 'project', 'ptype', 'level', 'scope', 'metric', 'label', 'basis'):
+            if not s.get(k):
+                bad.append(f"{s['id']}: thiếu {k}")
+        if s.get('metric') not in H['metrics']:
+            bad.append(f"{s['id']}: metric {s.get('metric')} chưa khai báo")
+        if s.get('basis') not in H['basis']:
+            bad.append(f"{s['id']}: basis {s.get('basis')} chưa khai báo")
+        if s.get('parent') and s['parent'] not in S:
+            bad.append(f"{s['id']}: parent {s['parent']} không có")
+        for c in s.get('children', []):
+            if S.get(c, {}).get('parent') != s['id']:
+                bad.append(f"{s['id']}: con {c} không trỏ ngược về cha")
+        fy = [p for p in s['points'] if p['period'] == 'FY']
+        if sorted(p['year'] for p in fy) != H['years']:
+            bad.append(f"{s['id']}: điểm cả năm phải đủ {H['years']}")
+        for p in s['points']:
+            if p['period'] not in ('FY', '9M', 'H1'):
+                bad.append(f"{s['id']} {p['year']}: kỳ {p['period']} lạ")
+            if p['status'] not in H['status']:
+                bad.append(f"{s['id']} {p['year']}: trạng thái {p['status']} lạ")
+            if (p['value'] is None) != (p['status'] == 'MISSING'):
+                bad.append(f"{s['id']} {p['year']}: null phải đi với MISSING")
+            if p['value'] is not None and not p.get('doc'):
+                bad.append(f"{s['id']} {p['year']}: số không có tài liệu")
+            if p.get('doc') and p['doc'] not in H['docs']:
+                bad.append(f"{s['id']} {p['year']}: tài liệu {p['doc']} chưa khai báo")
+    check(not bad, 'Diện tích cho thuê: mỗi điểm đủ mã, dự án, kỳ, ha, chỉ tiêu, phạm vi, trạng thái, tài liệu', '; '.join(bad[:6]) or f"{len(H['series'])} dòng")
+
+    def v(sid, y, period='FY'):
+        return next((p['value'] for p in S[sid]['points'] if p['year'] == y and p['period'] == period), None)
+    r2 = lambda x: round(x, 2)
+    check(v('ntc-co', 2023) == 0 and r2(v('ntc-ntc2', 2024) + v('ntc-ntc3', 2024)) == v('ntc-co', 2024) == 47.65 and v('ntc-ntc3', 2025) == v('ntc-co', 2025) == 62.69,
+          'Diện tích cho thuê: NTC 0 · 47,65 (0,50 NTC2 + 47,15 NTC3) · 62,69 ha', '')
+    check(r2(v('ntc-ntc3', 2024) + v('ntc-ntc3', 2025)) == S['ntc-ntc3']['cumulative']['value'] == 109.84, 'Diện tích cho thuê: lũy kế NTC3 đến 2025 = 109,84 ha', '')
+    dp, ds = r2(v('sip-pd', 2024) - v('sip-pd', 2025)), r2(v('sip-pf', 2024) - v('sip-pf', 2025))
+    check(dp == 41.4 and ds == 45.9 and 0.89 < dp / ds < 0.91, 'Diện tích cho thuê: SIP Phước Đông giảm 41,4 ha ≈ 90% mức giảm 45,9 ha', f'{dp}/{ds}')
+    lhg = [p for p in S['lhg-co']['points'] if p['year'] == 2025]
+    check(v('lhg-co', 2025) is None and v('lhg-co', 2025, '9M') == 4, 'Diện tích cho thuê: LHG 2025 chỉ có 9T (~4 ha), ô cả năm để trống', str(len(lhg)))
+    check(S['kbc-ccn-hy']['ptype'] == 'CCN' and all(p['value'] is None for p in S['kbc-co']['points']), 'Diện tích cho thuê: KBC CCN Hưng Yên là CCN; tổng toàn KBC chưa xác minh', '')
+    check(all(S[x]['basis'] != 'official' for x in ('szc-cd', 'idc-co')) and S['d2d-cd'].get('overlaps') == 'szc-cd', 'Diện tích cho thuê: SZC, IDC có MOU → ngoài bộ lọc hợp đồng chính thức; D2D chồng lấn SZC', '')
+    idc = [(p['year'], p['value']) for p in S['idc-co']['points']]
+    check(idc == [(x['year'], x['value_ha']) for x in lease if x['ticker'] == 'IDC'], 'Diện tích cho thuê: IDC khớp sheet 19 (170 · 101 · 76 ha)', str(idc))
+    lb = {x['project']: x for x in landbank if x['ticker'] == 'KBC'}
+    for sid, proj in (('kbc-nshl', 'Nam Sơn – Hạp Lĩnh'), ('kbc-tpt', 'Tân Phú Trung')):
+        m = re.search(r'Ký mới 2025 = ([\d.]+)', (lb.get(proj) or {}).get('def_note') or '')
+        check(m and float(m.group(1)) == v(sid, 2025), f'Diện tích cho thuê: KBC {proj} 2025 khớp sheet 17', m.group(1) if m else 'không thấy')
+    return H
+
+
 def main(argv):
     src = Path(argv[1]) if len(argv) > 1 else DEFAULT_SRC
     if not src.exists():
@@ -483,6 +544,8 @@ def main(argv):
     check(idc == [(2023, 170, 'ACTUAL'), (2024, 101, 'ACTUAL'), (2025, 76, 'ACTUAL')], '19: IDC đủ 3 năm actual 170 · 101 · 76 ha', str(idc))
     check({x['ticker'] for x in lease} == {'IDC'}, '19: không có doanh nghiệp khác thiếu năm trong lịch sử cho thuê', ', '.join(sorted({x['ticker'] for x in lease})))
 
+    lease_history = load_lease_history(lease, landbank, check)
+
     # ---- 20 coverage, 21 guide, 22 dash
     _, rows = table(wb['20_COVERAGE_QA'])
     coverage = [{'ticker': txt(r.get('Ticker')), 'source': txt(r.get('Nguon_quy_dat_2025')), 'n_parks': txt(r.get('Co_so_KCN_duoc_doi_chieu')),
@@ -598,7 +661,7 @@ def main(argv):
         'market': market, 'province': province, 'absorption': absorption, 'cbre': cbre, 'cbre_qa': cbre_qa,
         'fdi': fdi, 'fdi_snap': fdi_snap, 'rbf': rbf, 'dev': dev, 'pipeline': pipeline, 'pipe_area': pipe_area,
         'chart_data': chart_data, 'qa': qa, 'playbook': playbook, 'dictionary': dictionary,
-        'landbank': landbank, 'company': company, 'lease': lease, 'coverage': coverage, 'guide': guide,
+        'landbank': landbank, 'company': company, 'lease': lease, 'lease_history': lease_history, 'coverage': coverage, 'guide': guide,
         'facts': facts, 'dup': {'by_table': dup, 'unmatched': len(unmatched)}, 'conflicts': conflicts, 'checks': checks,
         'supplement': supplement, 'reported': reported,
     }

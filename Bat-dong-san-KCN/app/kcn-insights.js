@@ -215,8 +215,61 @@
     const rows = (D.lease || []).filter(l => l.ticker === ticker && l.type === 'ACTUAL' && num(l.value_ha)).sort((a, b) => a.year - b.year);
     const cont = rows.every((r, i) => !i || r.year === rows[i - 1].year + 1);
     if (rows.length < 3 || !cont) return {ok: false, reason: 'Chưa đủ 3 năm số thực hiện liên tục cùng định nghĩa.'};
+    // 29/11/2026: chuỗi đổi định nghĩa giữa kỳ (IDC từ 2024 gồm MOU hoặc hợp đồng) thì không tính động lực qua mốc đổi.
+    const br = leaseHist(D).series.find(s => s.ticker === ticker && s.level === 'company' && s.def_break);
+    if (br && rows[0].year < br.def_break && rows[rows.length - 1].year >= br.def_break)
+      return {ok: false, reason: (br.yoy_block || {})[br.def_break] ? br.yoy_block[br.def_break] + '.' : `Đổi định nghĩa từ ${br.def_break}, chưa cùng cơ sở với năm trước.`};
     const ch = rows.slice(1).map((r, i) => ({year: r.year, value: r.value_ha / rows[i].value_ha - 1}));
     return {ok: true, rows, changes: ch};
+  }
+
+  /* ---------- Diện tích cho thuê đất KCN 2023–2025 (data/kcn/lease-history.json → D.lease_history, 29/11/2026) ----------
+     Mỗi dòng (series) là một mã/dự án + một chỉ tiêu + một phạm vi. Độ phủ, so năm trước, tổng các dự án và nhóm so sánh
+     đều tính từ chính các điểm vẽ chart, để chart và bảng độ phủ không lệch nhau. */
+  const LEASE_EMPTY = {years: [2023, 2024, 2025], metrics: {}, basis: {}, status: {}, docs: {}, series: []};
+  function leaseHist(D) { return (D && D.lease_history) || LEASE_EMPTY; }
+  // f: {metric: 'all'|mã chỉ tiêu, kcnOnly, officialOnly, ticker: 'all'|mã}
+  function leaseFilter(D, f = {}) {
+    return leaseHist(D).series.filter(s => (!f.metric || f.metric === 'all' || s.metric === f.metric) && !(f.kcnOnly && s.ptype === 'CCN') &&
+      !(f.officialOnly && s.basis !== 'official') && (!f.ticker || f.ticker === 'all' || s.ticker === f.ticker));
+  }
+  const leaseById = (D, id) => leaseHist(D).series.find(s => s.id === id) || null;
+  function leasePoint(s, year, period = 'FY') { return (s && s.points.find(p => p.year === year && p.period === period)) || null; }
+  // Độ phủ theo đúng dòng: số năm cả năm có nguồn sơ cấp / tham khảo (thứ cấp, tính ngược) / thiếu; kỳ lẻ (9T) ghi riêng.
+  function leaseCoverage(D, s) {
+    const years = leaseHist(D).years, out = {n: years.length, primary: [], ref: [], secondary: [], derived: [], missing: [], partial: []};
+    years.forEach(y => { const p = leasePoint(s, y);
+      if (!p || p.value == null) out.missing.push(y);
+      else if (p.status === 'PRIMARY') out.primary.push(y);
+      else { out.ref.push(y); (p.status === 'DERIVED' ? out.derived : out.secondary).push(y); } });
+    s.points.filter(p => p.period !== 'FY' && p.value != null).forEach(p => out.partial.push({year: p.year, period: p.period, label: periodLabel(p)}));
+    return out;
+  }
+  function periodLabel(p) { return p.period === 'FY' ? String(p.year) : p.period === '9M' ? `9T${p.year}` : p.period === 'H1' ? `6T${p.year}` : `${p.period} ${p.year}`; }
+  // So năm trước: chỉ khi cùng kỳ, cùng định nghĩa, cùng phạm vi và cùng loại nguồn. Kỳ gốc = 0 → chỉ chênh lệch ha, % để trống.
+  function leaseChange(s, year, period = 'FY') {
+    const cur = leasePoint(s, year, period), prev = leasePoint(s, year - 1, period), key = String(year);
+    const no = reason => ({abs: null, pct: null, ok: false, reason});
+    if (!prev && cur) return no(period === 'FY' ? 'Năm đầu của chuỗi' : `Chưa có kỳ ${periodLabel({year: year - 1, period})} để so`);
+    if (!cur || cur.value == null || prev.value == null) return no('Thiếu số một trong hai năm');
+    if (s.def_break === year) return no((s.yoy_block || {})[key] || `Đổi định nghĩa từ ${year}`);
+    if ((s.yoy_block || {})[key]) return no(s.yoy_block[key]);
+    if ((cur.status === 'SECONDARY') !== (prev.status === 'SECONDARY')) return no('Hai năm khác loại nguồn (sơ cấp và thứ cấp)');
+    if ((cur.status === 'DERIVED' || prev.status === 'DERIVED') && !(s.yoy_ok || {})[key] && !(cur.value === 0 || prev.value === 0)) return no('Một năm là số tính ngược, chưa xác nhận cùng phạm vi');
+    const abs = Math.round((cur.value - prev.value) * 1000) / 1000;
+    if (prev.value === 0) return {abs, pct: null, ok: true, reason: 'Kỳ gốc bằng 0: chỉ ghi chênh lệch ha'};
+    return {abs, pct: cur.value / prev.value - 1, ok: true, reason: (s.yoy_ok || {})[key] || ''};
+  }
+  // Tổng các dự án có dữ liệu dưới một dòng cha (KBC): không phải tổng toàn công ty; theo năm, kèm danh sách dự án đã cộng.
+  function leaseProjectsTotal(D, parent, f = {}) {
+    const kids = (parent.children || []).map(id => leaseById(D, id)).filter(s => s && !(f.kcnOnly && s.ptype === 'CCN') && !(f.officialOnly && s.basis !== 'official'));
+    return leaseHist(D).years.map(y => { const has = kids.filter(k => { const p = leasePoint(k, y); return p && p.value != null; });
+      return {year: y, value: has.length ? Math.round(has.reduce((t, k) => t + leasePoint(k, y).value, 0) * 1000) / 1000 : null, projects: has.map(k => k.project)}; });
+  }
+  // Nhóm so sánh: cùng loại chỉ tiêu, cùng cơ sở (hợp đồng chính thức / có MOU / chưa rõ / bàn giao), cùng cấp phạm vi (công ty / KCN / danh mục / hệ sinh thái) và cùng kỳ cả năm; dòng chồng lấn (D2D trong KCN của SZC) ghi chú riêng.
+  function leaseComparable(D, s, f = {}) {
+    if (!s) return [];
+    return leaseFilter(D, {...f, ticker: 'all', metric: s.metric}).filter(x => x.level === s.level && x.basis === s.basis && x.points.some(p => p.period === 'FY' && p.value != null));
   }
 
   /* ---------- 7 quy tắc ---------- */
@@ -326,7 +379,9 @@
           implication: 'Không suy ra kết quả kinh doanh năm sau chỉ từ ký mới năm trước: doanh thu còn phụ thuộc tiến độ bàn giao và cách ghi nhận.', sources: [...new Set((D.dev || []).filter(d => d.ticker === t).map(d => d.src))], link: m.rows[0].url,
           threshold: `Đổi ≥ ${pct(th.r6_move, 0).replace('+', '±')}/năm, 2 năm liên tiếp, chỉ số thực hiện`});
     });
-    if (short.length) insufficient.push({id: 'R6', text: `${short.join(', ')}: chưa đủ 3 năm ký mới thực hiện liên tục cùng định nghĩa (20_COVERAGE_QA).`});
+    if (short.length) insufficient.push({id: 'R6', text: `${short.join(', ')}: chưa đủ 3 năm ký mới thực hiện liên tục cùng định nghĩa ở phạm vi toàn công ty (xem Độ phủ dữ liệu 2023–2025).`});
+    const brk = short.map(t => ({t, m: leaseMomentum(D, t)})).filter(x => /Đổi định nghĩa/.test(x.m.reason || ''));
+    brk.forEach(x => insufficient.push({id: 'R6', text: `${x.t}: ${x.m.reason}`}));
 
     // R7 · Thiếu dữ liệu: các phép tính bị chặn
     ['North', 'South'].forEach(r => { const y = yearsOfSupply(D, r); if (!y.ok) insufficient.push({id: 'R7', text: `Số năm đủ cung miền ${REG[r]}: ${y.reasons[0]}`}); });
@@ -336,7 +391,7 @@
   }
 
   const api = {TH, repName, cbreCum, cumYoY, reportedOf, qk, qlabel, kOf, REG, qaFor, absorptionSeries, cumulativeFacts, rolling4, yoy, longestRun, marketRows, latest, change, stockDelta,
-    regimes, REGIME_TEXT, yearsOfSupply, provincePoints, quadrant, QUAD_TEXT, pipelineRatios, leaseMomentum, rules};
+    regimes, REGIME_TEXT, yearsOfSupply, provincePoints, quadrant, QUAD_TEXT, pipelineRatios, leaseMomentum, leaseHist, leaseFilter, leaseById, leasePoint, leaseCoverage, leaseChange, leaseProjectsTotal, leaseComparable, periodLabel, rules};
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.KcnInsights = api;
 })(typeof window !== 'undefined' ? window : globalThis);

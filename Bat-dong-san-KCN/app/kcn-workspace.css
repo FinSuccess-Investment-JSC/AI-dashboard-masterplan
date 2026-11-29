@@ -95,3 +95,19 @@
 @media print{.kc-nav,.kc-filters,.kc-tools{display:none}}
 /* 28/11/2026: ngày dữ liệu nhiều chuỗi xuống dòng ở màn hình hẹp (sector-frame.css đặt nowrap). */
 @media (max-width:760px){html body .pp-head .pp-asof{white-space:normal}}
+
+/* Quỹ đất › C · Diện tích cho thuê đất KCN (29/11/2026) */
+.kc-lsh{margin:6px 0 4px;padding:8px 10px;border:1px solid #e3e7f0;border-left:3px solid #2938A8;border-radius:8px;background:#fafbfe;font-size:12.5px;line-height:1.5}
+.kc-lsh b{color:#1D2678;font-size:13.5px}.kc-lsh .kc-chip{margin-left:4px}
+.kc-lsf{margin-top:4px;color:#8a5a00}.kc-lsn{margin-top:4px;color:#2938A8;font-weight:500}
+.kc-lsd{margin:8px 0 4px;font-size:12.5px}.kc-lsd summary{cursor:pointer;font-weight:600;color:#1D2678}
+.kc-lsy td,.kc-lscov td{font-size:12.5px}.kc-lsy td .kc-chip,.kc-lscov td .kc-chip{margin-top:2px}
+.kc-lscov tbody tr.kc-lsr{cursor:pointer}.kc-lscov tbody tr.kc-lsr:hover td{background:#f4f6fb}
+.kc-lscov tr.kc-lsr-on td{background:#eef1fb}.kc-lscov tr.kc-lsr-on td:first-child{box-shadow:inset 3px 0 0 #2938A8}
+.kc-lscov tr.kc-lsc td:first-child{padding-left:26px}.kc-lscov tr.kc-lsc td{background:#fbfcfe}
+.kc-lscov tr.kc-lsr:focus-visible{outline:2px solid #c98a00;outline-offset:-2px}
+.kc-lstog{border:0;background:transparent;color:#2938A8;font-size:12px;cursor:pointer;padding:0 6px 0 0}
+[data-block-id="kcn-lb-coverage"] .kc-cap{margin:8px 0 0;font-size:12px;color:#5a6682}
+:root[data-theme=dark] .kc-lsh{background:transparent;border-color:#2a3152}
+:root[data-theme=dark] .kc-lscov tr.kc-lsr-on td,:root[data-theme=dark] .kc-lscov tr.kc-lsr:hover td,:root[data-theme=dark] .kc-lscov tr.kc-lsc td{background:rgba(143,155,255,.08)}
+@media (max-width:760px){[data-block-id="kcn-lb-lease"] .kc-ctl label{flex:1 1 100%;min-width:0}[data-block-id="kcn-lb-lease"] .kc-ctl select{flex:1;min-width:0;width:100%;max-width:none}.kc-lsy,.kc-lscov{min-width:0}.kc-lsy thead,.kc-lscov thead{display:none}.kc-lsy tr,.kc-lscov tr{display:block;padding:6px 0;border-bottom:1px solid #e3e7f0}.kc-lsy td,.kc-lscov td{display:block;border:0;padding:3px 8px;text-align:left!important;white-space:normal!important}.kc-lsy td::before,.kc-lscov td::before{content:attr(data-th);display:block;font-weight:600;color:#5a6682;font-size:11px;text-transform:uppercase;letter-spacing:.03em}.kc-lscov tr.kc-lsc td:first-child{padding-left:8px}.kc-lscov tr.kc-lsc{margin-left:12px;border-left:2px solid #d9def4}}

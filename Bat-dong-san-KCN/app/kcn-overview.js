@@ -1,4 +1,4 @@
-/* BĐS KCN · Tổng quan ngành (#mt1), 3 sub-tab (26/11/2026: 02 Doanh nghiệp niêm yết dời sang tab lớn Tài chính ngành #mt14) theo mẫu trang Điện (power-overview.js), 25/11/2026:
+/* BĐS KCN · Tổng quan ngành (#mt1); từ 29/11/2026 chỉ còn 00 Bản đồ ngành (01 Chuỗi giá trị theo mô hình đã bỏ). Lịch sử: 3 sub-tab (26/11/2026: 02 Doanh nghiệp niêm yết dời sang tab lớn Tài chính ngành #mt14) theo mẫu trang Điện (power-overview.js), 25/11/2026:
    00 Bản đồ ngành (chỉ chuỗi giá trị) · 01 Chuỗi giá trị theo mô hình kinh doanh · 02 Doanh nghiệp niêm yết
    (so sánh tài chính & định giá, bảng doanh nghiệp) · 03 Triển vọng (nguồn cung mới 2026–2028, điều kiện đổi chiều, chính sách).
    Nội dung lấy từ các khối đã dựng sẵn (research-layout.js: lộ trình, mô hình kinh doanh, so sánh tài chính; kcn-brief.js: chuỗi giá trị)
@@ -34,58 +34,8 @@ function mapPane(p) {
   p.append(vc ? sec('chain', fisc ? '0.2' : '0.1', 'Đất, vốn và khách thuê đi qua những ai?', vc, {sub: 'Ba lớp bật/tắt được: luồng đất và hạ tầng, luồng hợp đồng và thanh toán, luồng pháp lý và phê duyệt. Rê chuột vào một bên hoặc đường nối để xem luồng.'}) : gap('chưa dựng được sơ đồ chuỗi giá trị.'));
 }
 
-/* ---------- 01 · Chuỗi giá trị theo mô hình kinh doanh (26/11/2026, bản 2) ----------
-   1.1 Ba bước từ đất đến doanh thu (sơ đồ chung) + ngay dưới: bảng so sánh gọn ba mô hình (cho thuê đất KCN, nhà xưởng/kho xây sẵn,
-   tiện ích và dịch vụ). Mỗi dòng trả lời năm câu hỏi; biến cần theo dõi được tô đậm; thời điểm nhận tiền tách khỏi thời điểm ghi nhận
-   doanh thu. Ví dụ doanh nghiệp lấy từ thuyết minh BCTC kiểm toán (data/kcn/company-policy.json), chỉ ghi mã khi đã xác minh. */
-const MQ = ['Ai trả tiền', 'Tính tiền theo đơn vị nào', 'Vốn nằm ở đâu', 'Khi nào thu tiền · khi nào ghi nhận doanh thu', 'Biến quyết định lợi nhuận'];
-const POLICY_URL = new URL('../data/kcn/company-policy.json', document.baseURI);
-const METHOD_TXT = {one_off: 'một lần khi bàn giao', straight_line: 'phân bổ theo thời hạn thuê', mixed: 'một lần hoặc phân bổ, tùy hợp đồng'};
-function modelTable(host) {
-  const chips = list => list.map(t => `<button type="button" class="pv-chip" data-code="${esc(t)}">${esc(t)}</button>`).join(' ');
-  const draw = P => {
-    const cs = (P && P.companies) || [], sure = c => !/không nói rõ|xếp straight_line theo/i.test(c.gaps || ''), by = m => cs.filter(c => c.land_lease_recognition?.method === m && sure(c)).map(c => c.ticker); // chỉ mã có câu chính sách rõ trong BCTC (TIP chưa rõ)
-    const rbf = cs.filter(c => c.rbf_recognition?.method === 'straight_line').map(c => c.ticker), util = cs.filter(c => c.utility_recognition?.method).map(c => c.ticker);
-    const ex = (lbl, list) => list.length ? `<span class="ov-mx-ex">${esc(lbl)}: ${chips(list)}</span>` : '';
-    const rows = [
-      ['Cho thuê đất KCN', 'land', [
-        'Nhà máy thuê lại đất: doanh nghiệp FDI, doanh nghiệp trong nước',
-        'USD hoặc đồng/m² cho cả thời hạn thuê còn lại; cộng phí quản lý hạ tầng theo m²/năm',
-        'Bồi thường, tiền thuê đất trả Nhà nước, hạ tầng kỹ thuật; trên BCTC ở hàng tồn kho, chi phí dở dang dài hạn hoặc BĐS đầu tư',
-        '<b>Thu tiền:</b> đặt cọc khi ký, phần lớn trước hoặc khi bàn giao (ghi ở người mua trả tiền trước). <b>Ghi nhận:</b> một lần khi bàn giao nếu đủ điều kiện (thời hạn thuê trên 90% thời gian sử dụng, nhận trước từ 90% tiền thuê, không hủy ngang…; Thông tư 200/2014, Điều 79); nếu không, phân bổ đều theo thời hạn thuê (ghi ở doanh thu chưa thực hiện).' +
-          `<span class="ov-mx-exs">${ex('Ghi nhận một lần', by('one_off'))}${ex('Phân bổ', by('straight_line'))}${ex('Tùy hợp đồng', by('mixed'))}</span>`,
-        '<mark>Diện tích bàn giao</mark> và <mark>giá thuê thực hiện</mark> so với chi phí đất và hạ tầng trên mỗi m² thương phẩm'],
-        `<a class="ov-more" href="?kcn=landbank#mt2" data-kcn-go="landbank">Quỹ đất từng doanh nghiệp →</a>`],
-      ['Nhà xưởng, kho xây sẵn', 'rbf', [
-        'Doanh nghiệp thuê nhà xưởng, kho: sản xuất quy mô vừa, logistics',
-        'Đồng/m²/tháng (C&W báo USD/m²/tháng đến Q2/2026, đồng từ Q3/2026)',
-        'Nhà xưởng, kho đã xây (BĐS đầu tư)',
-        '<b>Thu tiền:</b> hằng tháng hoặc hằng quý, kèm tiền cọc. <b>Ghi nhận:</b> đều theo thời gian thuê (thuê hoạt động).' + `<span class="ov-mx-exs">${ex('Theo thuyết minh BCTC', rbf)}</span>`,
-        '<mark>Diện tích cho thuê</mark> và <mark>tỷ lệ lấp đầy</mark>; giá thuê/m² so với chi phí xây'],
-        `<a class="ov-more" href="?kcn=supply&seg=RBF#mt2" data-kcn-go="supply" data-kcn-seg="RBF">Lấp đầy nhà xưởng toàn thị trường →</a>`],
-      ['Tiện ích và dịch vụ', 'util', [
-        'Nhà máy đang vận hành trong KCN',
-        'kWh điện, m³ nước, m³ nước thải × đơn giá; phí quản lý theo m²',
-        'Trạm điện, trạm xử lý nước thải, mạng cấp nước (tài sản cố định)',
-        '<b>Thu tiền</b> và <b>ghi nhận</b> cùng kỳ: hằng tháng, khi cung cấp dịch vụ.' + `<span class="ov-mx-exs">${ex('Theo thuyết minh BCTC', util)}</span>`,
-        '<mark>Sản lượng dịch vụ</mark> và <mark>biên đơn vị</mark> (giá bán − giá mua); bộ dữ liệu chưa có sản lượng'],
-        `<a class="ov-more" href="?fin=companies#mt14" data-ov-fin="companies">Doanh nghiệp niêm yết →</a>`]
-    ];
-    host.innerHTML = `<div class="tablewrap ov-mx-wrap" data-no-fold><table class="kc-t ov-mx" data-no-fold><thead><tr><th>Mô hình</th>${MQ.map(q => `<th>${esc(q)}</th>`).join('')}</tr></thead><tbody>` +
-      rows.map(([name, , cells, link]) => `<tr><th scope="row">${esc(name)}<br>${link}</th>${cells.map((c, i) => `<td data-q="${esc(MQ[i])}">${c}</td>`).join('')}</tr>`).join('') + '</tbody></table></div>' +
-      `<p class="ov-cap"><b>Doanh nghiệp đa ngành</b> thường kết hợp nhiều mô hình (BCM, VGC; KBC có đô thị, IDC có điện và BOT), nên lãi hợp nhất còn chịu ảnh hưởng của các mảng ngoài KCN; chỉ quy biên về KCN khi doanh nghiệp công bố báo cáo bộ phận.</p>` +
-      `<div class="pw-src">Nguồn: ${P && P.general_rule && P.general_rule.url ? `<a href="${esc(P.general_rule.url)}" target="_blank" rel="noopener">Thông tư 200/2014/TT-BTC</a>` : 'Thông tư 200/2014/TT-BTC'} · thuyết minh BCTC kiểm toán 2025 của doanh nghiệp (IDC: 2024)</div>`;
-  };
-  draw(null);
-  fetch(POLICY_URL, {cache: 'no-cache'}).then(r => (r.ok ? r.json() : null)).then(draw).catch(() => {});
-}
-function modelPane(p, pane) {
-  const bm = pane.querySelector('.business-models'), road = pane.querySelector('.research-roadmap');
-  if (road) road.querySelector(':scope>h2')?.remove();
-  const tbl = el('div', 'card ov-mx-card'); modelTable(tbl);
-  p.append(road ? sec('steps', '1.1', 'Ba bước từ đất đến doanh thu', [road, tbl], {sub: 'Quy trình chung: đất và đền bù → vốn và hạ tầng → cho thuê và bàn giao. Bảng dưới so sánh ba mô hình kiếm tiền trên cùng năm câu hỏi.'}) : sec('steps', '1.1', 'Ba mô hình kiếm tiền', tbl));
-  bm?.remove();
-}
+/* 01 · Chuỗi giá trị theo mô hình (ba bước + bảng ba mô hình kiếm tiền): bỏ 29/11/2026 theo yêu cầu người dùng; link cũ ?ov=model mở Bản đồ ngành.
+   Khối .research-roadmap, .business-models do research-layout.js dựng được gỡ trong build(), không gom vào "Nội dung khác". */
 
 /* ---------- Tab lớn Tài chính ngành › 02 Doanh nghiệp niêm yết (26/11/2026) ----------
    So sánh nhanh (định giá theo phiên) → Lịch sử theo kỳ và bảng chi tiết (khối so sánh tài chính) → Biến quyết định từng mã.
@@ -180,15 +130,14 @@ function finTab(pane1) {
 
 const SECTIONS = [
   ['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành', 'Đất, vốn và khách thuê đi qua những ai?', mapPane],
-  ['model', '01', 'Chuỗi giá trị theo mô hình', 'Ba bước · ba mô hình kiếm tiền', 'Mỗi mô hình kinh doanh tạo doanh thu, ghi nhận lợi nhuận ở khâu nào?', modelPane],
 ];
 
 function build() {
   const pane = document.getElementById('pane-mt1'); if (!pane || pane.querySelector('.ov-nav')) return;
   const head = pane.querySelector(':scope>.sectionhead');
   const oldBar = pane.querySelector(':scope>.pane-subtabs'), oldPanes = [...pane.querySelectorAll(':scope>.pane-subpane')];
-  if (head) head.innerHTML = '<div><h2 class="sec">Tổng quan ngành bất động sản khu công nghiệp</h2><p>Nhìn để hiểu ngành, bấm để phân tích: bản đồ ngành → chuỗi giá trị theo mô hình. Tài chính và doanh nghiệp niêm yết ở tab Tài chính ngành.</p></div>';
-  const nav = el('div', 'ov-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Tổng quan ngành: hai bước');
+  if (head) head.innerHTML = '<div><h2 class="sec">Tổng quan ngành bất động sản khu công nghiệp</h2><p>Bản đồ ngành: chuỗi giá trị từ quỹ đất, vốn đến cho thuê và dịch vụ KCN. Tài chính và doanh nghiệp niêm yết ở tab Tài chính ngành.</p></div>';
+  const nav = el('div', 'ov-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Tổng quan ngành');
   head ? head.after(nav) : pane.prepend(nav);
   const panes = {}; let anchor = nav;
   SECTIONS.forEach(([key, num, label, tech, q]) => {
@@ -197,6 +146,7 @@ function build() {
     p.innerHTML = `<header class="ov-head"><div><span class="ov-k">${num} · ${esc(tech)}</span><h2>${esc(label)}</h2><p>${esc(q)}</p></div>${key !== 'map' ? '<a href="?ov=map#mt1" data-ov-go="map" class="ov-back">← Bản đồ ngành</a>' : ''}</header>`;
     anchor.after(p); anchor = p; panes[key] = p;
   });
+  pane.querySelectorAll('.research-roadmap, .business-models').forEach(n => n.remove()); // 01 Chuỗi giá trị theo mô hình đã bỏ 29/11/2026
   try { finTab(pane); } catch (e) { document.documentElement.dataset.ovError = (document.documentElement.dataset.ovError || '') + 'finTab:' + e.message + ';'; console.error(e); }
   SECTIONS.forEach(([key, , , , , fn]) => { try { fn(panes[key], pane); } catch (e) { panes[key].append(gap('lỗi dựng phần này: ' + esc(e.message))); document.documentElement.dataset.ovError = (document.documentElement.dataset.ovError || '') + key + ':' + e.message + ';'; console.error(e); } });
   // Phần còn lại của khung sub-tab cũ (nếu có) gom vào Doanh nghiệp niêm yết, không xóa.

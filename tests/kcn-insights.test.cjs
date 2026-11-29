@@ -86,9 +86,11 @@ const noBad = v => assert.doesNotMatch(JSON.stringify(v), /NaN|Infinity|undefine
 {
   const R = K.rules(D);
   const ids = R.fired.map(f => `${f.id}:${f.scope}`);
-  ['R1:Cả nước', 'R2:Miền Bắc', 'R3:Tây Ninh', 'R4:TP.HCM', 'R5:Miền Bắc', 'R5:Tây Ninh', 'R6:IDC'].forEach(k => assert.ok(ids.includes(k), k));
+  ['R1:Cả nước', 'R2:Miền Bắc', 'R3:Tây Ninh', 'R4:TP.HCM', 'R5:Miền Bắc', 'R5:Tây Ninh'].forEach(k => assert.ok(ids.includes(k), k));
   assert.ok(!ids.includes('R2:Miền Nam'), 'miền Nam lấp đầy tăng: không gán pha loãng');
-  assert.ok(!ids.some(k => k.startsWith('R6:') && k !== 'R6:IDC'), 'chỉ IDC có chuỗi ký mới 3 năm');
+  // 29/11/2026: IDC đổi định nghĩa từ 2024 (gồm MOU hoặc hợp đồng) → không tính động lực ký mới qua mốc đổi.
+  assert.ok(!ids.some(k => k.startsWith('R6:')), 'không mã nào có chuỗi ký mới 3 năm cùng định nghĩa');
+  assert.ok(R.insufficient.some(x => x.id === 'R6' && /^IDC: Đổi định nghĩa từ 2024/.test(x.text)));
   R.fired.forEach(f => { assert.ok(f.headline && f.evidence.length && f.interp && f.implication && f.threshold); assert.ok(f.sources.length || f.link); });
   assert.ok(R.insufficient.some(x => x.id === 'R7' && /Số năm đủ cung/.test(x.text)));
   // R2 không dùng số ước tính CBRE Q3/2026 làm bằng chứng hấp thụ dương.
@@ -98,7 +100,9 @@ const noBad = v => assert.doesNotMatch(JSON.stringify(v), /NaN|Infinity|undefine
 // 8. Kế hoạch không được tính là thực hiện: thêm kế hoạch 2026 vào lịch sử thì chuỗi vẫn dừng ở 2025.
 {
   const F = clone(D); F.lease.push({ticker: 'IDC', year: 2026, value_ha: 100, type: 'COMPANY_PLAN'});
-  assert.deepStrictEqual(K.leaseMomentum(F, 'IDC').rows.map(r => r.year), [2023, 2024, 2025]);
+  const m = K.leaseMomentum(F, 'IDC'); assert.strictEqual(m.ok, false); assert.match(m.reason, /Đổi định nghĩa từ 2024/);
+  const G = clone(F); G.lease_history = null; // không có cờ đổi định nghĩa thì chuỗi vẫn dừng ở 2025
+  assert.deepStrictEqual(K.leaseMomentum(G, 'IDC').rows.map(r => r.year), [2023, 2024, 2025]);
   assert.strictEqual(K.leaseMomentum(D, 'KBC').ok, false);
 }
 // 9. Ma trận giá: ngưỡng chỉnh được đổi nhóm.
@@ -112,4 +116,25 @@ const noBad = v => assert.doesNotMatch(JSON.stringify(v), /NaN|Infinity|undefine
   const R = K.rules(D, {...K.TH, r1_yoy: 2, r2_stock: 0.5, r4_occ: 0.95, r3_occ: 0.5, r5_ratio: 0.9, r5_share: 0.9, r6_move: 0.9});
   assert.strictEqual(R.fired.length, 0, R.fired.map(f => f.id).join(','));
 }
-console.log('kcn-insights: 10 nhóm kiểm tra đạt');
+// 11. Diện tích cho thuê đất KCN 2023–2025: độ phủ, so năm trước, bộ lọc, tổng dự án, nhóm so sánh (cùng dữ liệu với chart).
+{
+  const s = id => K.leaseById(D, id), pt = (id, y, p) => K.leasePoint(s(id), y, p);
+  assert.strictEqual(pt('ntc-co', 2023).value, 0); assert.strictEqual(pt('ntc-co', 2023).status, 'PRIMARY');
+  const c24 = K.leaseChange(s('ntc-co'), 2024); assert.strictEqual(c24.abs, 47.65); assert.strictEqual(c24.pct, null); // kỳ gốc 0
+  assert.deepStrictEqual(K.leaseCoverage(D, s('ntc-co')).primary, [2023, 2024, 2025]);
+  const sip = K.leaseCoverage(D, s('sip-pf')); assert.deepStrictEqual([sip.primary, sip.secondary], [[2024, 2025], [2023]]);
+  assert.strictEqual(K.leaseChange(s('sip-pf'), 2024).pct, null); // thứ cấp → sơ cấp
+  assert.strictEqual(pt('lhg-co', 2025, 'FY').value, null); assert.strictEqual(pt('lhg-co', 2025, '9M').value, 4);
+  assert.deepStrictEqual(K.leaseCoverage(D, s('lhg-co')).partial.map(x => x.label), ['9T2025']);
+  assert.ok(!K.leaseFilter(D, {kcnOnly: true}).some(x => x.id === 'kbc-ccn-hy'));
+  assert.deepStrictEqual(K.leaseProjectsTotal(D, s('kbc-co'), {kcnOnly: true}).map(x => x.value), [71.9, 20.84, 27.89]);
+  assert.deepStrictEqual(K.leaseProjectsTotal(D, s('kbc-co')).map(x => x.value), [71.9, 20.84, 124.53]);
+  assert.deepStrictEqual(K.leaseCoverage(D, s('kbc-co')).primary, []); // dự án đủ 3 năm không làm mã đủ 3 năm toàn công ty
+  assert.deepStrictEqual(K.leaseFilter(D, {officialOnly: true}).map(x => x.id).sort(), ['ntc-co', 'ntc-ntc2', 'ntc-ntc3', 'szc-cd-contract']);
+  assert.strictEqual(K.leaseChange(s('idc-co'), 2024).pct, null); assert.ok(Math.abs(K.leaseChange(s('idc-co'), 2025).pct + 0.2475) < 1e-3);
+  assert.strictEqual(K.leaseChange(s('bcm-eco'), 2025).pct, null); assert.ok(K.leaseChange(s('bcm-eco'), 2024).ok);
+  assert.strictEqual(K.leaseChange(s('vgc-leased'), 2024).pct, null);
+  assert.deepStrictEqual(K.leaseComparable(D, s('kbc-nshl'), {kcnOnly: true}).map(x => x.id), ['sip-pd', 'kbc-nshl', 'kbc-tpt']);
+  noBad(K.leaseFilter(D).map(x => [K.leaseCoverage(D, x), ...[2024, 2025].map(y => K.leaseChange(x, y))]));
+}
+console.log('kcn-insights: 11 nhóm kiểm tra đạt');

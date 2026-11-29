@@ -41,6 +41,25 @@ class KcnWorkbookData(unittest.TestCase):
         rows = [(x['ticker'], x['year'], x['value_ha'], x['type']) for x in self.d['lease']]
         self.assertEqual(rows, [('IDC', 2023, 170, 'ACTUAL'), ('IDC', 2024, 101, 'ACTUAL'), ('IDC', 2025, 76, 'ACTUAL')])
 
+    def test_lease_history_2023_2025(self):
+        H = self.d['lease_history']
+        S = {s['id']: s for s in H['series']}
+        v = lambda i, y, p='FY': next(x['value'] for x in S[i]['points'] if x['year'] == y and x['period'] == p)
+        self.assertEqual([v('ntc-co', y) for y in (2023, 2024, 2025)], [0, 47.65, 62.69])
+        self.assertEqual(round(v('ntc-ntc3', 2024) + v('ntc-ntc3', 2025), 2), 109.84)
+        self.assertEqual(next(x for x in S['sip-pf']['points'] if x['year'] == 2023)['status'], 'SECONDARY')
+        self.assertIsNone(v('lhg-co', 2025))
+        self.assertEqual(v('lhg-co', 2025, '9M'), 4)
+        self.assertEqual(S['kbc-ccn-hy']['ptype'], 'CCN')
+        self.assertEqual(S['idc-co']['def_break'], 2024)
+        self.assertEqual({s['id'] for s in H['series'] if s['basis'] == 'official'}, {'ntc-co', 'ntc-ntc2', 'ntc-ntc3', 'szc-cd-contract'})
+        for s in H['series']:
+            for x in s['points']:
+                self.assertEqual(x['value'] is None, x['status'] == 'MISSING', (s['id'], x['year']))
+                if x.get('doc'):
+                    url = H['docs'][x['doc']]['url']
+                    self.assertTrue(url is None or url.startswith('https://'), url)
+
     def test_survey_and_currency_kept_apart(self):
         for m in self.d['market']:
             self.assertFalse(m['ask_usd'] is not None and m['ask_vnd'] is not None, m['period'])
