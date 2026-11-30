@@ -6,8 +6,12 @@
   try { embedded = embedded || window.self !== window.top; } catch (e) { embedded = true; }
   if (embedded) {
     document.documentElement.classList.add('fs-embed');
-    const measure = () => { const t = document.querySelector('.fs-titleband'); if (t) document.documentElement.style.setProperty('--fs-title-h', t.offsetHeight + 'px'); };
-    addEventListener('load', measure); addEventListener('resize', measure); addEventListener('scroll', measure, {passive: true});
+    // Chỉ ghi --fs-title-h khi chiều cao tiêu đề thật sự đổi (ResizeObserver), không đo mỗi lần cuộn: ghi biến trên <html>
+    // bắt trình duyệt tính lại kiểu cả trang (~8ms/lần với trang 20.000 phần tử) → giật khi cuộn trong website tổng (30/11/2026).
+    let lastH = -1;
+    const measure = () => { const t = document.querySelector('.fs-titleband'); if (!t) return; const h = t.offsetHeight; if (h !== lastH) { lastH = h; document.documentElement.style.setProperty('--fs-title-h', h + 'px'); } };
+    addEventListener('load', () => { measure(); const t = document.querySelector('.fs-titleband'); if (t && window.ResizeObserver) new ResizeObserver(measure).observe(t); });
+    addEventListener('resize', measure);
   }
   const script = document.currentScript;
   const root = new URL('../../', script.src); // gói riêng: Dien/app/ → gốc trang web

@@ -133,7 +133,8 @@ function toc() {
     box.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); goTo(list[+a.dataset.i].box); document.body.classList.remove('pv-toc-open'); });
   };
   const spy = () => { let cur = -1; list.forEach((x, i) => { const r = x.box.getBoundingClientRect(); if (r.height && r.top < 160) cur = i; }); box.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === cur)); };
-  build(); addEventListener('scroll', spy, {passive: true});
+  // Tô mục đang đọc tối đa một lần mỗi khung hình (trước: đo lại mọi mục ở mỗi sự kiện cuộn).
+  let spyF = 0; build(); addEventListener('scroll', () => { if (!spyF) spyF = requestAnimationFrame(() => { spyF = 0; spy(); }); }, {passive: true});
   // Trang dựng lại khung sau khi tải (vd. Dầu khí phát 'oil:frame'): dựng lại mục lục theo sub-tab đang mở.
   addEventListener('oil:frame', () => [200, 1500].forEach(t => setTimeout(build, t)));
   addEventListener('pv:toc', () => setTimeout(build, 120));  // sub-tab vừa dựng xong nội dung (Bức tranh ngành, Tài chính ngành)

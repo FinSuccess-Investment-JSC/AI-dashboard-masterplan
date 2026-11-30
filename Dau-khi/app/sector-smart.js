@@ -137,7 +137,8 @@ function toc() {
   const clash = () => { const c = document.querySelector('.container.wrap') || document.querySelector('.majorpane.active'); if (!c) return;
     document.body.classList.toggle('pv-toc-clash', c.getBoundingClientRect().right > innerWidth - 232); };
   clash(); addEventListener('resize', clash);
-  build(); addEventListener('scroll', spy, {passive: true});
+  // Tô mục đang đọc tối đa một lần mỗi khung hình (trước: đo lại mọi mục ở mỗi sự kiện cuộn).
+  let spyF = 0; build(); addEventListener('scroll', () => { if (!spyF) spyF = requestAnimationFrame(() => { spyF = 0; spy(); }); }, {passive: true});
   // Trang dựng lại khung sau khi tải (vd. Dầu khí phát 'oil:frame'): dựng lại mục lục theo sub-tab đang mở.
   addEventListener('oil:frame', () => [200, 1500].forEach(t => setTimeout(build, t)));
   document.addEventListener('click', e => {
