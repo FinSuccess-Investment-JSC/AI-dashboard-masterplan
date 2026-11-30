@@ -89,7 +89,8 @@ async function run() {
     const btns = $$(':scope > button.ov-tab, :scope > .ov-tab', nav);
     if (!btns.length) return;
     const mapB = btns.find(b => MAP.test(label(b))) || btns[0], outB = btns.find(b => OUT.test(label(b)));
-    const extra = btns.filter(b => b !== mapB && b !== outB);
+    // data-ov-keep="1" trên nút: ngoại lệ do người dùng chốt, giữ nguyên thẻ (Dầu khí: 01 Hệ thống khí, 30/11/2026).
+    const extra = btns.filter(b => b !== mapB && b !== outB && !b.dataset.ovKeep), kept = btns.some(b => b.dataset.ovKeep);
     const mapP = paneOf(mapB);
     if (!mapP) return;
     const wasActive = btns.find(b => b.getAttribute('aria-selected') === 'true' || b.classList.contains('active'));
@@ -127,12 +128,14 @@ async function run() {
       nav.addEventListener('click', e => { const b = e.target.closest('.ov-tab'); if (b && b !== ob) { op.hidden = true; op.classList.remove('active'); ob.classList.remove('active'); ob.setAttribute('aria-selected', 'false'); } }, true);
     }
     // 3. Đánh số lại, mở lại đúng chỗ.
-    setNum(mapB, '00'); if (ob) setNum(ob, '01');
+    if (!kept) { setNum(mapB, '00'); if (ob) setNum(ob, '01'); }  // có thẻ giữ lại thì số do engine đặt (00, 01, 02…)
     if (ob) [...ob.childNodes].forEach(n => { if (n.nodeType === 3 && /Luận điểm đầu tư/i.test(n.nodeValue)) n.nodeValue = 'Triển vọng'; });
     nav.dataset.ovTwo = 'done';
     const q = new URLSearchParams(location.search), want = q.get('ov') || q.get('sub');
     const target = extra.find(b => keyOf(b) === want) || (wasActive && extra.includes(wasActive) ? wasActive : null);
-    if (want === 'outlook' && ob) ob.click();
+    const keptB = btns.find(b => b.dataset.ovKeep && (keyOf(b) === want || b === wasActive));
+    if (keptB) keptB.click();  // thẻ giữ lại đang mở hoặc được gọi qua ?sub=: mở lại đúng thẻ đó
+    else if (want === 'outlook' && ob) ob.click();
     else if (wasActive === outB && outB) outB.click();
     else {
       mapB.click();
