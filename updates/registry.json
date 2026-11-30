@@ -9826,6 +9826,50 @@
    ]
   },
   {
+   "id": "rubber.manual.plantation-map",
+   "tier": "C",
+   "title": "Bản đồ vùng trồng cao su: diện tích, sản lượng, năng suất theo vùng/tỉnh (VRA, Cục Thống kê, niên giám tỉnh), FAOSTAT các nước, nông trường doanh nghiệp niêm yết, dự án chuyển đổi đất",
+   "schedule": {
+    "type": "window",
+    "every": "weekly",
+    "day": "mon",
+    "at": "08:30",
+    "windows": [
+     [
+      "01-15",
+      "04-30"
+     ],
+     [
+      "06-15",
+      "08-31"
+     ],
+     [
+      "12-15",
+      "01-15"
+     ]
+    ]
+   },
+   "publication": "VRA Danh bạ doanh nghiệp/Thống kê tổng quát đầu năm (số năm trước); niên giám thống kê tỉnh và Cục Thống kê ~tháng 6–8; FAOSTAT cập nhật tháng 12; BCTN doanh nghiệp tháng 3–4; quyết định KCN theo sự kiện",
+   "source": {
+    "name": "VRA; Cục Thống kê (PX-Web V06.36–V06.38); niên giám thống kê tỉnh; FAOSTAT QCL 836; BCTN/BCTC doanh nghiệp; quyết định KCN",
+    "url": "https://www.vra.com.vn/thong-tin/thong-ke-tong-quat/"
+   },
+   "where": {
+    "page": "Cao-su/index.html",
+    "file": "data/rubber-map.js",
+    "blocks": [
+     "cs-map",
+     "cs-map-tbl"
+    ]
+   },
+   "how": "Sửa file đầu vào data/rubber/map/*.json (mỗi số có source_url + quote nguyên văn đã mở; số không có nguyên văn để null) → python3 scripts/build_rubber_map.py → python3 scripts/build_rubber_map_evidence.py → python3 scripts/check_evidence.py. Lớp địa lý (ranh giới, vệ tinh) chỉ dựng lại khi đổi nguồn: python3 scripts/build_rubber_map_geo.py --fetch.",
+   "gates": [
+    "build_rubber_map.py: tổng 4 vùng = số cả nước cùng nguồn (lệch ≤ 0,1%), diện tích thu hoạch ≤ tổng diện tích, không số âm, province_ids có trong ranh giới",
+    "check_evidence.py: mỗi dòng match có quote chứa số",
+    "tests/test_rubber_map.py"
+   ]
+  },
+  {
    "id": "fertilizer.hot-news",
    "tier": "C",
    "title": "Phân bón · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -10328,9 +10372,6 @@
      "nn-02",
      "nn-03",
      "nn-04",
-     "nn-08",
-     "nn-09",
-     "nn-10",
      "nn-11",
      "nn-12",
      "nn-13",

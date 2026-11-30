@@ -2,7 +2,7 @@
    Câu hỏi khi mở trang: thay đổi đến từ diện tích, năng suất, lượng, giá hay cơ cấu? Doanh thu tăng ở công đoạn nào, ai hưởng lợi?
    Dữ liệu nào sắp công bố có thể xác nhận/bác bỏ nhận định?
    - Tổng quan ngành: Đánh giá ngành (app/sector-assessment.js, data/sector-assessment/agri.json) · công tắc phạm vi Trồng trọt / Nông–lâm–thủy sản
-     + ô số · 00 Bản đồ ngành · 01 Chuỗi giá trị theo mặt hàng (bấm khâu) · 02 Triển vọng (giả thuyết, lịch dữ liệu) · 03 Dữ liệu & độ phủ (tìm, phân trang, tải CSV).
+     + ô số · 00 Bản đồ ngành · 01 Chuỗi giá trị theo mặt hàng (bấm khâu) · 02 Triển vọng (giả thuyết, lịch dữ liệu).
    - Bức tranh ngành: 01 Toàn ngành · 02 Sản xuất & vùng · 03 Giá & đầu vào · 04 Xuất nhập khẩu · 05 Cung cầu & mùa vụ · 06 Chăn nuôi, thủy sản, lâm nghiệp · 07 Chính sách.
    - Tài chính ngành: app/agri-finance.js (01), 02 Doanh nghiệp niêm yết (thẻ theo công đoạn, so sánh, độ nhạy), 03 Định giá (app/peer-valuation.js).
    Chỉ mô tả dữ liệu; nhận định đầu tư thuộc analyst. Liên kết sâu: ?sub=<khóa>&crop=<mặt hàng>&tk=<mã>#mtN.
@@ -255,7 +255,7 @@ function overview() {
   const c4 = el('div', 'card'); c4.dataset.blockId = 'nn-05'; c4.dataset.updateKind = 'static'; c4.dataset.cadence = 'rare';
   c4.innerHTML = '<div class="chart-title">Chuỗi giá trị theo mặt hàng · bấm khâu để xem chi tiết</div><div class="nn-chain-host"></div><div class="pw-src">Nguồn: mô tả cơ chế từ thông lệ ngành, BCTC và báo cáo thường niên doanh nghiệp; không có số định lượng</div>';
   s4.append(c4); pc.append(s4); chainView(c4.querySelector('.nn-chain-host'));
-  outlook(); dataTab();
+  outlook();
 }
 // 02 Triển vọng: giả thuyết cạnh tranh và lịch dữ liệu sắp công bố.
 const HYP = [
@@ -284,53 +284,6 @@ function outlook() {
     + '<div class="pw-src">Nguồn: trang lịch/ngày đăng của từng nguồn; kỳ trước lấy từ ngày đăng thực tế</div>';
   s2.append(c2); p.append(s2);
 }
-// 03 Dữ liệu & độ phủ: danh mục độ phủ, nguồn, bảng quan sát có tìm kiếm/phân trang, tải CSV.
-function dataTab() {
-  const p = $('#nn-ov-data'); if (!p) return;
-  const STL = {verified: 'Đã đối chiếu', historical: 'Có lịch sử tự động', manual: 'Nhập tay', source_pending: 'Chờ nguồn', licensed_only: 'Cần giấy phép'};
-  const s1 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">3.1</span><div><h3>Chuỗi nào đã có, chuỗi nào còn thiếu và vì sao?</h3></div></header>');
-  const c1 = el('div', 'card'); c1.dataset.blockId = 'nn-08'; c1.dataset.updateKind = 'public'; c1.dataset.cadence = 'monthly';
-  const cnt = Object.fromEntries(Object.keys(STL).map(k => [k, D.coverage.filter(x => x.status === k).length]));
-  c1.innerHTML = `<div class="chart-title">Danh mục độ phủ theo nhóm dữ liệu × mặt hàng × nguồn</div><div class="chart-sub">${Object.entries(STL).map(([k, t]) => `<span class="nn-cv nn-cv-${k}">${t}: ${cnt[k]}</span>`).join(' ')} · rà ngày ${dL(D.manifest_reviewed)}</div>`
-    + table(['Nhóm', 'Mặt hàng', 'Chuỗi', 'Trạng thái', 'Tần suất', 'Nguồn', 'Kỳ đầu – cuối', 'Số dòng', 'Lý do · phương án'], D.coverage.map(x => [esc(x.group), esc(x.product), `<b>${esc(x.title)}</b><br><small>${esc(x.definition)}</small>`,
-      `<span class="nn-cv nn-cv-${x.status}">${STL[x.status]}</span>`, esc(x.freq), esc(x.sources), x.first ? `${esc(x.first)} – ${esc(x.last)}` : '—', nf(x.rows), esc([x.reason, x.plan].filter(Boolean).join(' · '))]), 'nn-t-wide')
-    + '<div class="pw-src">Nguồn: data/agri/manifest.json (danh mục nhập tay) + số dòng, kỳ đầu/cuối tính từ dữ liệu đã nạp</div>';
-  s1.append(c1); p.append(s1);
-  const s2 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">3.2</span><div><h3>Quan sát gốc: tìm, lọc và tải về</h3></div></header>');
-  const c2 = el('div', 'card'); c2.dataset.blockId = 'nn-09'; c2.dataset.updateKind = 'public'; c2.dataset.cadence = 'monthly';
-  c2.innerHTML = `<div class="chart-title">Bộ dữ liệu nền · ${nf(OBS.length)} quan sát từ ${Object.keys(SEED).length} ấn phẩm</div>
-    <div class="nn-ctl"><input type="search" class="nn-q" placeholder="Tìm mặt hàng, chỉ tiêu, nguồn…" aria-label="Tìm quan sát"><select class="nn-src" aria-label="Lọc nguồn"><option value="">Mọi nguồn</option>${Object.entries(SEED).map(([k, v]) => `<option value="${k}">${esc(v.name)} (${v.rows})</option>`).join('')}</select>
-    <button type="button" class="nn-dl nn-dl-f">Tải CSV theo bộ lọc</button><a class="nn-dl" href="../data/agri/observations.csv" download>Tải toàn bộ (fact_observation)</a></div><div class="nn-obs"></div><div class="nn-pg"></div>
-    <div class="pw-src">Nguồn: từng dòng ghi nguồn, vị trí (locator) và ngày công bố · bộ dữ liệu nền ${esc(D.seed.dataset_id)}, SHA-256 ${esc(D.seed.sha256.slice(0, 12))}…</div>`;
-  s2.append(c2); p.append(s2);
-  let page = 0;
-  const filt = () => { const q = c2.querySelector('.nn-q').value.trim().toLowerCase(), sr = c2.querySelector('.nn-src').value;
-    return OBS.filter(o => (!sr || o.source_id === sr) && (!q || [o.product, o.metric_id, o.breakdown, o.source_id, o.period, o.geo_id].join(' ').toLowerCase().includes(q))); };
-  const draw = () => {
-    const R = filt(), N = 25, pages = Math.max(1, Math.ceil(R.length / N)); page = Math.min(page, pages - 1);
-    c2.querySelector('.nn-obs').innerHTML = table(['Nguồn', 'Kỳ', 'Địa bàn', 'Mặt hàng', 'Chỉ tiêu', 'Phân tách', 'Giá trị', 'Đơn vị', 'So cùng kỳ', 'Trạng thái'],
-      R.slice(page * N, page * N + N).map(o => ({cls: o.parent_row ? 'nn-child' : '', cells: [esc(o.source_id), esc(o.period), esc(o.geo_id), esc(o.product) + (o.parent_row ? ` <small>(dòng con của ${esc(o.parent_row)})</small>` : ''), esc(o.metric_id), esc(o.breakdown),
-        nf(o.value, Math.abs(o.value) < 100 && o.value % 1 ? 2 : 0), esc(o.unit), fin(o.yoy_pct) ? sg(o.yoy_pct) + '%' : '', badge(o.status)]})), 'nn-t-wide');
-    c2.querySelector('.nn-pg').innerHTML = `<button type="button" data-p="-1" ${page ? '' : 'disabled'}>‹ Trước</button><span>Trang ${page + 1}/${pages} · ${nf(R.length)} dòng</span><button type="button" data-p="1" ${page < pages - 1 ? '' : 'disabled'}>Sau ›</button>`;
-  };
-  c2.querySelector('.nn-q').addEventListener('input', () => { page = 0; draw(); });
-  c2.querySelector('.nn-src').addEventListener('change', () => { page = 0; draw(); });
-  c2.querySelector('.nn-pg').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { page += +b.dataset.p; draw(); } });
-  c2.querySelector('.nn-dl-f').addEventListener('click', () => { const R = filt(); const cols = D.obs.cols;
-    download('nong-nghiep-quan-sat.csv', [...cols, 'source_url'], R.map(o => [...cols.map(c => o[c]), SEED[o.source_id]?.url])); });
-  draw();
-  const s3 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">3.3</span><div><h3>Số liệu đã qua những bước đối soát nào?</h3></div></header>');
-  const c3 = el('div', 'card'); c3.dataset.blockId = 'nn-10'; c3.dataset.updateKind = 'public'; c3.dataset.cadence = 'monthly';
-  const NAMES = {rice_2025_two_vintages: 'Lúa 2025 có hai lần công bố', fish_10m_sum: 'Thủy sản 10T = nuôi trồng + khai thác', coffee_apr26_unit_value: 'Đơn giá cà phê T4/2026 = trị giá ÷ lượng',
-    derived_unit_values: 'Mọi đơn giá dẫn xuất khớp trị giá ÷ lượng', fruit_value_without_qty: 'Rau quả có trị giá, lượng để trống', pork_liveweight_unit: 'Thịt lợn giữ đơn vị thịt hơi',
-    cassava_child_not_summed: 'Dòng Sắn con không cộng vào tổng', coffee_bridge_closes: 'Cầu nối kim ngạch cà phê khép kín', coffee_implied_price_change: 'Đơn giá cà phê hàm ý −20,0%',
-    usda_rice_balances_close: 'Ba cân đối gạo USDA khép kín', pink_month_matches_xlsx: 'Pink Sheet trong CSV khớp workbook World Bank', pink_rice_vn5_oct26: 'Gạo VN 5% T10/2026 = 413,9 USD/tấn',
-    geo_no_double_count: 'Không cộng trùng địa giới 63/34 tỉnh', customs_vintage_kept: 'Giữ cả bản Hải quan sơ bộ và bản sửa'};
-  c3.innerHTML = '<div class="chart-title">Kết quả kiểm khi dựng dữ liệu</div>' + table(['Kiểm', 'Kết quả', 'Chi tiết'], D.checks.map(c => [esc(NAMES[c.id] || c.id), c.ok ? '<span class="nn-ok">Đạt</span>' : '<span class="nn-bad">Không đạt</span>', esc(Array.isArray(c.detail) ? c.detail.join('; ') : typeof c.detail === 'object' ? JSON.stringify(c.detail) : c.detail)]))
-    + `<div class="pw-src">Nguồn: scripts/build_agri.py · dựng ${dL(D.built_at)}</div>`;
-  s3.append(c3); p.append(s3);
-}
-
 /* =========================== BỨC TRANH NGÀNH =========================== */
 const PIC = {
   all() {
@@ -505,7 +458,7 @@ const PIC = {
     stage(p, 'price', 'dom', 'Trong nước', 'Giá bán buôn ĐBSCL');
     const q4 = panel('·', 'Giá gạo trong nước có đi cùng giá xuất khẩu không?');
     const c4 = card('nn-35', 'Gạo 5% tấm bán buôn ĐBSCL', {sub: 'đồng/kg · bình quân tháng của báo giá tuần theo tỉnh', source: SRC.fao + ' (nguồn gốc: báo giá trong nước)',
-      info: 'Giá bán buôn gạo 5% tấm tại An Giang, Đồng Tháp, Bạc Liêu. Khác giá lúa tại ruộng; giá tại vườn/ruộng có điểm lấy giá và grade chưa có nguồn máy đọc được (ghi ở Dữ liệu & độ phủ).'});
+      info: 'Giá bán buôn gạo 5% tấm tại An Giang, Đồng Tháp, Bạc Liêu. Khác giá lúa tại ruộng; giá tại vườn/ruộng có điểm lấy giá và grade chưa có nguồn máy đọc được.'});
     q4.append(c4.el); p.append(q4);
     const L4 = months('2019-01', last('fao_rice5_angiang').date);
     chart(c4.host, 'nn-35', L4.map(mL), [['fao_rice5_angiang', 'An Giang', C.navy], ['fao_rice5_dongthap', 'Đồng Tháp', C.gold], ['fao_rice5_baclieu', 'Bạc Liêu', C.teal]].map(([k, n, col]) => ({name: n, color: col, values: L4.map(m => val(k, m))})), {unit: 'đồng/kg', zeroBase: false});
@@ -545,7 +498,7 @@ const PIC = {
     const q2 = panel('·', 'Cà phê 10 tháng: lượng tăng 18,7% sao kim ngạch giảm 5%?');
     const B = D.bridge_coffee_10m;
     const c2 = card('nn-41', 'Cầu nối kim ngạch cà phê 10T/2025 → 10T/2026', {sub: 'tỷ USD · ΔV = ΔQ·P₀ + Q₀·ΔP + ΔQ·ΔP (phần tương tác hiện riêng) · tổng khép kín', source: srcOf('MAE_OCT26') + '; tự tính', cadence: 'monthly',
-      info: `Kỳ gốc 10T/2025 suy từ % so cùng kỳ đã làm tròn của bản tin (lượng +18,7%, trị giá −5%) nên chỉ để giải thích headline. Đơn giá tổng hợp hàm ý ${nf(B.implied_price_pct, 1)}% = (1 − 0,05)/(1 + 0,187) − 1. Tách giá cùng chủng loại với cơ cấu thị trường cần số HS × thị trường (chưa có nguồn, xem Dữ liệu & độ phủ).`});
+      info: `Kỳ gốc 10T/2025 suy từ % so cùng kỳ đã làm tròn của bản tin (lượng +18,7%, trị giá −5%) nên chỉ để giải thích headline. Đơn giá tổng hợp hàm ý ${nf(B.implied_price_pct, 1)}% = (1 − 0,05)/(1 + 0,187) − 1. Tách giá cùng chủng loại với cơ cấu thị trường cần số HS × thị trường (chưa có nguồn).`});
     const c2b = card('nn-42', 'Cầu nối theo tháng: tháng mới nhất so cùng tháng năm trước', {sub: 'triệu USD · Hải quan · chọn mặt hàng ở 4.1', source: SRC.customs + '; tự tính'});
     q2.append(c2.el, c2b.el); p.append(q2);
     waterfall(c2.host, [{label: '10T/2025 (suy ra)', value: B.v0 / 1e9, total: true}, {label: 'Lượng', value: B.volume / 1e9}, {label: 'Giá', value: B.price / 1e9}, {label: 'Tương tác', value: B.interaction / 1e9}, {label: '10T/2026', value: B.v1 / 1e9, total: true}], {unit: 'tỷ USD', digits: 2, zero: false});
@@ -830,7 +783,7 @@ function init() {
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if ($(`.majorpane[data-tab="${TAB_ALIAS[h] || h}"]`)) showTab(h); else if (h) { const t = document.getElementById(h); if (t) { const pn = t.closest('.pp-pane'); if (pn?.dataset.sub) { showTab('mt2'); showPic(pn.dataset.sub); } t.scrollIntoView({behavior: 'smooth', block: 'start'}); } } });
   // Đường dẫn sâu: ?sub=<khóa>#mt2 (Bức tranh), ?sub=sector|listed|valuation#mt14, ?ov=map|chain|outlook|data#mt1.
   const sub = URLP.get('sub') || '', hash = TAB_ALIAS[location.hash.slice(1)] || location.hash.slice(1), finSub = ['sector', 'listed', 'valuation'].includes(sub);
-  showOv(['map', 'chain', 'outlook', 'data'].includes(URLP.get('ov')) ? URLP.get('ov') : 'map');
+  showOv(['map', 'chain', 'outlook'].includes(URLP.get('ov')) ? URLP.get('ov') : 'map');
   showPic(finSub ? 'all' : sub || 'all', !finSub);
   if (finSub && sub !== 'valuation') showFin(sub);
   try { window.PeerValuation?.auto?.(); } catch (e) { console.error(e); }
