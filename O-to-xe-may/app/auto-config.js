@@ -24,7 +24,7 @@ const dealerKpi = mode => { const D = window.AUTO_FIN; if (!D) return null; cons
   return {value: nf(v[i], 0), unit: 'tỷ đồng', sub, delta: v[i - 4] > 0 ? sg((v[i] / v[i - 4] - 1) * 100, 0) + '% so cùng kỳ' : '', spark}; };
 window.PKG = {
   key: 'auto', prefix: 'oto', label: 'Ô tô - Xe máy',
-  wide: ['oto-01', 'oto-05', 'oto-11', 'oto-52', 'oto-60'],
+  wide: ['oto-01', 'oto-11', 'oto-16', 'oto-52', 'oto-60'],
   kpis: [
     {spark: 'spk-car', series: 'car_output', unit: 'nghìn chiếc', digits: 1},
     {spark: 'spk-carimp', series: 'car_import', unit: 'triệu USD', digits: 0},
@@ -35,7 +35,7 @@ window.PKG = {
     {spark: 'spk-dnp', calc: () => dealerKpi('npat')},
   ],
   charts: [
-    // chAutoChain (oto-01) và chAutoModels (oto-05) dựng ở app/auto-chain.js: sơ đồ chuỗi giá trị tương tác, 4 mô hình kiếm tiền (28/11/2026).
+    // chAutoChain (oto-01) dựng ở app/auto-chain.js: sơ đồ chuỗi giá trị tương tác. 30/11/2026 bỏ mục Mô hình kiếm tiền (oto-05) theo yêu cầu.
     {id: 'chCar', type: 'series', base: 'car_output', series: [['Ô tô sản xuất (nghìn chiếc)', 'car_output', C.navy, 'bar'], ['Nhập khẩu ô tô nguyên chiếc (chục triệu USD)', 'car_import', C.gold, 'line', 'raw', 10]], unit: '', digits: 1, table: 'tbl-car', src: ['nso', 'customs'],
       method: 'Sản lượng sản xuất ô tô (NSO) và kim ngạch nhập khẩu ô tô nguyên chiếc (Hải quan, chia 10 để cùng trục). Đây không phải doanh số bán ra.',
       insight: 'Sản xuất trong nước và nhập khẩu là nguồn cung xe cho đại lý; doanh số bán ra (VAMA, VinFast) ở chart bên cạnh mới quyết định doanh thu đại lý. Kiểm tiếp tháng 11–12, mùa cao điểm mua xe cuối năm.'},
@@ -74,15 +74,13 @@ window.PKG = {
   topics: {'oto-t1': ['Doanh thu, cơ cấu hãng và biên gộp HAX; doanh số đại lý xe xăng (SVC, CTF)', 'Doanh số VinFast và VAMA hằng tháng, biên gộp HAX quý III–IV', [['#rf-q-car', 'Doanh số xe'], ['#rf-q-gm', 'Biên đại lý'], ['#rf-q-policy', 'Lệ phí trước bạ']]]},
   section: {supply: ['mt2', 'all'], demand: ['mt2', 'all'], moto: ['mt2', 'moto'], margin: ['mt2', 'margin'], policy: ['mt2', 'policy'], finance: ['mt14', 'sector'], listed: ['mt14', 'listed'], companies: ['mt14', 'listed'], valuation: ['mt14', 'valuation']},
   alias: {mt4: ['mt2', 'policy'], mt6: ['mt14', 'listed'], mt9: ['mt14', 'sector']},
-  // 28/11/2026 (khung chuẩn Điện, DASHBOARD_WORKFLOW §42): Tổng quan .ov-nav 00 Bản đồ ngành · 01 Mô hình kiếm tiền (sơ đồ app/auto-chain.js giữ nguyên);
+  // 28/11/2026 (khung chuẩn Điện, DASHBOARD_WORKFLOW §42): Tổng quan .ov-nav 00 Bản đồ ngành (sơ đồ app/auto-chain.js);
   // Bức tranh 01 Ô tô · 02 Xe máy · 03 Biên đại lý · 04 Chính sách & thuế, mỗi sub-tab có ô số, thanh luồng, "Dữ liệu mới nhất";
   // Tài chính 01 Tài chính ngành (số cộng gộp BCTC quý, app/auto-finance.js) · 02 Doanh nghiệp niêm yết (bảng so sánh, doanh thu, kế hoạch, P/E rổ cuối) · 03 Định giá.
   tree: {
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Chuỗi giá trị: hàng đi đâu, tiền về đâu', d: 'Linh kiện → sản xuất, nhập khẩu → phân phối → đại lý → người mua; nhánh hậu mãi, nhánh sở hữu vốn VEA; doanh nghiệp niêm yết nằm ở khâu nào.', items: [
         {q: 'Một chiếc xe đi qua những khâu nào, ai trả tiền cho ai?', id: 'rf-q-map', take: ['oto-01']}]},
-      {k: 'model', t: 'Mô hình kiếm tiền', sub: 'Lắp ráp · đại lý · hậu mãi · sở hữu vốn', d: 'Bốn mô hình: sản xuất & lắp ráp, đại lý, hậu mãi, sở hữu vốn (VEA).', items: [
-        {q: 'Mỗi mô hình kiếm tiền từ đâu, biến nào quyết định lợi nhuận?', id: 'rf-q-model', take: ['oto-05']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
       {k: 'all', t: 'Ô tô', d: 'Nguồn cung (sản xuất, nhập khẩu) → doanh số bán ra → người mua vay để mua xe.', kpis: ['spk-car', 'spk-carimp'], asof: () => lastMonth(['car_output', 'car_import', 'credit_total']),
@@ -103,7 +101,7 @@ window.PKG = {
       {k: 'margin', t: 'Biên đại lý', d: 'Sản lượng xe truyền vào lợi nhuận đại lý qua chiết khấu từ hãng, mức giảm giá và dịch vụ hậu mãi.', kpis: ['spk-dgm', 'spk-dnp', 'spk-pe'], asof: () => lastQuarter(['HAX', 'SVC', 'CTF', 'TMT']),
         flow: [['sale', 'Đầu vào', 'Số xe bán ra'], ['gm', 'Đầu ra', 'Biên gộp, biên ròng đại lý']], items: [
         {stage: 'sale'},
-        {link: ['#rf-q-car', 'Bức tranh ngành › 01 Ô tô', 'Doanh số xe đang tăng ở nhóm nào?', 'VAMA, VinFast · cơ cấu nhập khẩu, lắp ráp']},
+        {q: 'Doanh số xe đang tăng ở nhóm nào?', id: 'rf-q-car-m', meta: 'VAMA và VinFast là hai phạm vi riêng · % so cùng kỳ 9T/2026 cùng phạm vi VAMA', take: ['oto-16', 'oto-17']},
         {stage: 'gm'},
         {q: 'Biên gộp đại lý đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý từng mã', take: ['oto-20'],
           after: 'Lợi nhuận đại lý = số xe bán × (giá bán − giá nhập từ hãng) + dịch vụ, phụ tùng. Chỉ báo cần kiểm tiếp: doanh số theo hãng mà HAX, SVC, CTF phân phối (chưa có nguồn công khai theo tháng), tỷ trọng dịch vụ trong lãi gộp, tồn kho xe, chi phí lãi vay.'}]},
@@ -121,4 +119,6 @@ window.PKG = {
     ]},
   },
 };
+// 30/11/2026: Biên đại lý vẽ lại chart doanh số ngay tại chỗ (oto-16, oto-17), không dùng thẻ dẫn sang tab khác.
+for (const [from, to] of [['carTiles', 'carTilesM'], ['chCarMix', 'chCarMixM']]) { const c = window.PKG.charts.find(x => x.id === from); if (c) window.PKG.charts.push({...c, id: to}); }
 })();

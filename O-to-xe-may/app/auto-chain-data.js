@@ -9,7 +9,7 @@ window.AUTO_CHAIN_SPEC = {
   aria: 'Chuỗi giá trị ngành ô tô, xe máy',
   segments: [['all', 'Toàn ngành'], ['car', 'Ô tô'], ['moto', 'Xe máy'], ['ev', 'Xe điện']],
   modes: [['chain', 'Chuỗi giá trị'], ['cash', 'Dòng tiền'], ['own', 'Sở hữu vốn'], ['driver', 'Biến số lợi nhuận']],
-  // Mã niêm yết: vai trò; part = chỉ một phần doanh thu gắn với ô tô, xe máy; eq = sở hữu vốn; model = tab ở 1.1 Mô hình kiếm tiền.
+  // Mã niêm yết: vai trò; part = chỉ một phần doanh thu gắn với ô tô, xe máy; eq = sở hữu vốn; model = mô hình kinh doanh (liên kết chỉ hiện khi trang cấp ctx.onModel).
   tickers: {
     TMT: {role: 'Lắp ráp và tự phân phối xe tải nhẹ, xe điện cỡ nhỏ (Wuling)', model: 'mfg'},
     VEA: {role: 'Sở hữu vốn Honda VN 30%, Toyota VN 20%, Ford VN 25%; mảng trực tiếp: động cơ, máy nông nghiệp, cơ khí', model: 'equity', eq: true},
