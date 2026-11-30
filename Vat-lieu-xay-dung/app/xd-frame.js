@@ -319,7 +319,7 @@ function modelPane(p, pane1) {
   const old = [pane1.querySelector('.business-models'), pane1.querySelector('.research-roadmap')].filter(Boolean);
   let fold = null; if (old.length) { fold = el('details', 'research-fold ov-an', '<summary>Ghi chú mô hình kinh doanh (bản 11/10/2026)</summary>'); old.forEach(n => { n.querySelector(':scope>h2')?.remove(); fold.append(n); }); }
   p.append(sec('models', '1.1', cols.length > 1 ? 'Mỗi mô hình: ai trả tiền, doanh thu ghi nhận khi nào, biến số nào chi phối biên, vốn bị giữ ở đâu?' : 'Ai trả tiền, doanh thu ghi nhận khi nào, biến số nào chi phối biên, vốn bị giữ ở đâu?', tbl, 'Doanh nghiệp đa ngành có số hợp nhất gồm mảng khác.'),
-    VAR === 'publicbot' ? sec('bot', '1.2', 'Doanh nghiệp vừa thi công vừa có BOT: doanh thu xây lắp và dòng tiền thu phí tách thế nào?', bot) : null, VAR === 'contractor' ? fold : null);
+    ...[VAR === 'publicbot' ? sec('bot', '1.2', 'Doanh nghiệp vừa thi công vừa có BOT: doanh thu xây lắp và dòng tiền thu phí tách thế nào?', bot) : null, VAR === 'contractor' ? fold : null].filter(Boolean)); // append(null) in chữ "null" lên trang
 }
 const CODES = () => (F?.companies || []).filter(c => CFG.groups.includes(c.group)).map(c => c.ticker);
 const myProjects = () => VAR === 'publicbot' ? H.projects : H.projects.filter(p => p.tickers.some(t => CODES().includes(t.code)) || (VAR === 'contractor' && CFG.seg.includes(p.segment) && !p.tickers.length));
@@ -330,7 +330,7 @@ function forwardPane(p) {
   const cyc = VAR === 'contractor' ? block('xd-02') : null; let fold = null;
   if (cyc) { fold = el('details', 'research-fold ov-an', '<summary>Nhận định chu kỳ (AI, 11/10/2026, rà 09/11/2026)</summary>'); fold.append(cyc); }
   p.append(sec('mile', '2.1', 'Những mốc dự án nào sắp tới?', [m, leg], `Phân biệt quy hoạch/đề xuất, trao thầu, hợp đồng đã ký, thi công, vận hành. ${go('Hồ sơ đầy đủ ở bảng dự án chính', '?section=projects#mt2')}`),
-    sec('watch', '2.2', 'Mốc nào kết thúc từng chủ đề đang theo dõi?', watch), fold);
+    sec('watch', '2.2', 'Mốc nào kết thúc từng chủ đề đang theo dõi?', watch), ...(fold ? [fold] : []));
 }
 
 /* ---------- Bức tranh ngành (#mt2): 8 tab con ---------- */
