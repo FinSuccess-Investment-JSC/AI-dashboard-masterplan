@@ -1,0 +1,1115 @@
+{
+ "about": "Dự án chuyển đổi đất cao su có văn bản (quyết định, CBTT, BCTC; báo chí trích số quyết định). Không có tọa độ: vị trí ở cấp tỉnh/huyện/xã như nguồn ghi. Đã bỏ KCN Long Đức GĐ2 vì nguồn không nói là đất cao su.",
+ "statuses": [
+  [
+   "dinh_huong",
+   "Định hướng quy hoạch"
+  ],
+  [
+   "phe_duyet_quy_hoach",
+   "Đã phê duyệt quy hoạch"
+  ],
+  [
+   "chu_truong_dau_tu",
+   "Có chủ trương/chấp thuận đầu tư"
+  ],
+  [
+   "thu_hoi_dat",
+   "Đang thu hồi đất"
+  ],
+  [
+   "da_nhan_boi_thuong",
+   "Đã nhận bồi thường"
+  ],
+  [
+   "dang_xay_dung",
+   "Đang xây dựng"
+  ],
+  [
+   "dang_van_hanh",
+   "Đang vận hành"
+  ]
+ ],
+ "projects": [
+  {
+   "project_id": "vsip3",
+   "project_name": "KCN Việt Nam – Singapore III (VSIP III)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner (góp 691 ha đất cao su)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": null,
+   "district": "TX Tân Uyên; huyện Bắc Tân Uyên",
+   "commune": "Hội Nghĩa; Tân Lập",
+   "project_area_ha": 1000,
+   "rubber_area_affected_ha": 691,
+   "tapped_before": null,
+   "status": "da_nhan_boi_thuong",
+   "status_date": "2025-12-31",
+   "decision_no": "Chủ trương của Thủ tướng (2016; số văn bản không có trên trang đã mở); HĐ 367/HĐ/2019/VSIP-PHR (ops.json)",
+   "timeline": "Dự án 50 năm; phần hỗ trợ còn lại dự kiến 2026–2027 (báo dẫn CTCK)",
+   "compensation_bvnd": null,
+   "compensation_status": "Tổng hỗ trợ ~3.260 tỷ (~4,7 tỷ/ha × 691 ha); PHR nhận lũy kế 1.157 tỷ đến cuối 2025 (báo). Ghi nhận theo BCTC: xem ops.json PHR (698,3 tỷ 2022; 283,65 tỷ 2023; 55,76 tỷ 2024; 120,15 tỷ 2025; 323,4 tỷ 6T/2026)",
+   "sources": [
+    {
+     "url": "https://vnbusiness.vn/dau-tu-hon-6400-ty-dong-xay-dung-khu-cong-nghiep-vsip-iii.html",
+     "locator": "Bài 29/11/2016",
+     "opened_at": "2026-11-30",
+     "quote": "Dự án có quy mô diện tích quy hoạch là 1.000 ha tại tỉnh Bình Dương"
+    },
+    {
+     "url": "https://vnbusiness.vn/dau-tu-hon-6400-ty-dong-xay-dung-khu-cong-nghiep-vsip-iii.html",
+     "locator": "Bài 29/11/2016",
+     "opened_at": "2026-11-30",
+     "quote": "xã Hội Nghĩa, thị xã Tân Uyên và xã Tân Lập, huyện Bắc Tân Uyên, tỉnh Bình Dương."
+    },
+    {
+     "url": "https://cafeland.vn/tin-tuc/mot-cong-ty-dung-truoc-co-hoi-lai-lon-nho-chuyen-doi-dat-cao-su-sang-khu-cong-nghiep-152329.html",
+     "locator": "Bài 11/06/2026, đoạn VSIP 3",
+     "opened_at": "2026-11-30",
+     "quote": "hai bên thống nhất áp dụng mức hỗ trợ tương đương khoảng 4,7 tỷ đồng/ha đối với 691 ha đất do PHR đóng góp."
+    },
+    {
+     "url": "https://cafeland.vn/tin-tuc/mot-cong-ty-dung-truoc-co-hoi-lai-lon-nho-chuyen-doi-dat-cao-su-sang-khu-cong-nghiep-152329.html",
+     "locator": "Bài 11/06/2026, đoạn VSIP 3",
+     "opened_at": "2026-11-30",
+     "quote": "Đến cuối năm 2025, PHR đã nhận lũy kế 1.157 tỷ đồng từ khoản hỗ trợ này."
+    },
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.PHR.land_events 2019-09-30 và các dòng ghi nhận 2022–6T/2026",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "Chưa mở văn bản gốc chủ trương 2016 và QĐ 40/QĐ-TTg điều chỉnh 2022 (chỉ thấy ở tóm tắt tìm kiếm).",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://vnbusiness.vn/dau-tu-hon-6400-ty-dong-xay-dung-khu-cong-nghiep-vsip-iii.html",
+   "source_name": "vnbusiness.vn"
+  },
+  {
+   "project_id": "bac-tan-uyen-1-co-khi",
+   "project_name": "KCN chuyên ngành cơ khí Bắc Tân Uyên 1 (Thaco/Thadico)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner (đất cao su bị Nhà nước thu hồi)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": "TP.HCM",
+   "district": "huyện Bắc Tân Uyên; TP Tân Uyên (cũ)",
+   "commune": "Bình Mỹ, Tân Lập, Hội Nghĩa (cũ) → phường Bình Cơ, phường Tân Uyên",
+   "project_area_ha": 785.86,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "da_nhan_boi_thuong",
+   "status_date": "2026-09-30",
+   "decision_no": "QĐ thu hồi đất 346/QĐ-UBND 20/03/2026 và 533/QĐ-UBND 09/04/2026 (ops.json); chủ trương UBND tỉnh Bình Dương (phiên 96, 2025); quy hoạch 1/2000 duyệt 29/9/2025; cho thuê ~701 ha (QĐ UBND TP.HCM, 10/2026)",
+   "timeline": "Kế hoạch khởi công 05/2026; bồi thường dự kiến ghi nhận 2026–2027 (CTCK)",
+   "compensation_bvnd": null,
+   "compensation_status": "Dự kiến >1.400 tỷ (ước tính CTCK); đã nhận 95 tỷ (báo, Q1/2026); ops.json: ghi nhận 171,7 tỷ 6T + 256,63 tỷ Q3 = 428,32 tỷ 9T/2026 — đang nhận dần",
+   "sources": [
+    {
+     "url": "https://vneconomy.vn/tp-ho-chi-minh-phe-duyet-quy-hoach-khu-cong-nghiep-chuyen-nganh-co-khi-gan-786-ha.htm",
+     "locator": "Bài 30/09/2025",
+     "opened_at": "2026-11-30",
+     "quote": "tổng diện tích lập quy hoạch của khu công nghiệp là 785,86 ha"
+    },
+    {
+     "url": "https://doanhnhan.baophapluat.vn/binh-duong-chap-thuan-du-an-khu-cong-nghiep-26000-ty-dong-do-thaco-dau-tu-83330.html",
+     "locator": "Bài 30/05/2025",
+     "opened_at": "2026-11-30",
+     "quote": "chính thức chấp thuận chủ trương đầu tư và lựa chọn nhà đầu tư"
+    },
+    {
+     "url": "https://doanhnhan.baophapluat.vn/tp-hcm-cho-thue-hon-701-ha-dat-xay-khu-cong-nghiep-chuyen-nganh-co-khi.html",
+     "locator": "Bài 06/10/2026",
+     "opened_at": "2026-11-30",
+     "quote": "7.012.492,2 m²"
+    },
+    {
+     "url": "https://cafeland.vn/tin-tuc/mot-cong-ty-dung-truoc-co-hoi-lai-lon-nho-chuyen-doi-dat-cao-su-sang-khu-cong-nghiep-152329.html",
+     "locator": "Bài 11/06/2026",
+     "opened_at": "2026-11-30",
+     "quote": "sau các quyết định thu hồi đất được ban hành trong tháng 3 và tháng 4/2026"
+    },
+    {
+     "url": "https://cafeland.vn/tin-tuc/mot-cong-ty-dung-truoc-co-hoi-lai-lon-nho-chuyen-doi-dat-cao-su-sang-khu-cong-nghiep-152329.html",
+     "locator": "Bài 11/06/2026",
+     "opened_at": "2026-11-30",
+     "quote": "95 tỷ đồng tiền bồi thường đất tại dự án Khu công nghiệp chuyên ngành cơ khí của Tập đoàn Thaco"
+    },
+    {
+     "url": "https://thuonghieucongluan.com.vn/cao-su-phuoc-hoa-du-kien-thu-ve-hon-1-400-ty-dong-tu-boi-thuong-dat-tai-kcn-bac-tan-uyen-1-a319272.html",
+     "locator": "Bài 21/05/2026 (dẫn Vietcap)",
+     "opened_at": "2026-11-30",
+     "quote": "khoảng 704 ha"
+    },
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.PHR.land_events 2026-03-20, 2026-06-30, 2026-09-30",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "704 ha đất cao su PHR là ước tính CTCK, không phải số trong QĐ thu hồi → rubber_area_affected_ha = null. Vneconomy: ranh quy hoạch giáp 'đất trồng cây cao su' ở phía đông, bắc, tây.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://vneconomy.vn/tp-ho-chi-minh-phe-duyet-quy-hoach-khu-cong-nghiep-chuyen-nganh-co-khi-gan-786-ha.htm",
+   "source_name": "vneconomy.vn",
+   "status_caveat": "Đang nhận bồi thường theo đợt (mới nhận một phần)."
+  },
+  {
+   "project_id": "ntc3",
+   "project_name": "KCN Nam Tân Uyên mở rộng giai đoạn II (NTC3)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner",
+     "ownership_pct": null
+    },
+    {
+     "ticker": "NTC",
+     "role": "developer",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": null,
+   "district": "TX Tân Uyên",
+   "commune": "Hội Nghĩa (bài 2018)",
+   "project_area_ha": 346,
+   "rubber_area_affected_ha": 345.767,
+   "tapped_before": null,
+   "status": "da_nhan_boi_thuong",
+   "status_date": "2020-12-31",
+   "decision_no": "1157/QĐ-TTg (chủ trương, 2018); QĐ 444/QĐ-UBND 20/02/2020 phương án bồi thường; HĐ 124/HĐ/CSPH-NTC 10/06/2020 (ops.json)",
+   "timeline": "Xây dựng 6 năm, sử dụng 50 năm từ quyết định đầu tư",
+   "compensation_bvnd": 864.4175,
+   "compensation_status": "NTC đã trả 860,14 tỷ đến 31/12/2020; PHR ghi thu nhập khác 2020 (ops.json)",
+   "sources": [
+    {
+     "url": "https://tapchicongthuong.vn/872-ty-dong-mo-rong-khu-cong-nghiep-nam-tan-uyen-56242.htm",
+     "locator": "Bài 17/09/2018",
+     "opened_at": "2026-11-30",
+     "quote": "KCN Nam Tân Uyên được mở rộng thêm 346 ha nối liền KCN Nam Tân Uyên hiện hữu."
+    },
+    {
+     "url": "https://tapchicongthuong.vn/872-ty-dong-mo-rong-khu-cong-nghiep-nam-tan-uyen-56242.htm",
+     "locator": "Bài 17/09/2018",
+     "opened_at": "2026-11-30",
+     "quote": "Dự án được xây dựng tại xã Hội Nghĩa, thị xã Tân Uyên, tỉnh Bình Dương."
+    },
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.PHR.land_events 2020-02-20, 2020-06-10, 2020-12-31",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "data/kcn-market.json landbank ghi NTC3 'operating' (nguồn workbook). Ops.json ghi 2 xã TX Tân Uyên.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://tapchicongthuong.vn/872-ty-dong-mo-rong-khu-cong-nghiep-nam-tan-uyen-56242.htm",
+   "source_name": "tapchicongthuong.vn"
+  },
+  {
+   "project_id": "tan-lap-1",
+   "project_name": "KCN Tân Lập 1",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner / dự kiến chủ đầu tư",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": "TP.HCM",
+   "district": null,
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "dinh_huong",
+   "status_date": "2026-10-20",
+   "decision_no": null,
+   "timeline": "Đang lập quy hoạch phân khu 1/2.000 để nộp hồ sơ xin chủ trương đầu tư",
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+     "locator": "Bài 20/10/2026",
+     "opened_at": "2026-11-30",
+     "quote": "đẩy nhanh tiến độ lập quy hoạch phân khu tỷ lệ 1/2.000 để nộp hồ sơ xin chủ trương đầu tư"
+    }
+   ],
+   "notes": "Quy mô 200 ha chỉ thấy ở tóm tắt tìm kiếm (elibook), chưa mở → null. Huyện/xã chưa có nguồn.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+   "source_name": "doanhnhan.baophapluat.vn"
+  },
+  {
+   "project_id": "bac-tan-uyen-2",
+   "project_name": "KCN Bắc Tân Uyên 2",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner (định hướng)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": "TP.HCM",
+   "district": null,
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "dinh_huong",
+   "status_date": "2026-10-20",
+   "decision_no": null,
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+     "locator": "Bài 20/10/2026",
+     "opened_at": "2026-11-30",
+     "quote": "bao gồm khu công nghiệp Tân Lập 1, Bắc Tân Uyên 2, Lai Hưng"
+    }
+   ],
+   "notes": "Chỉ là danh mục định hướng của PHR; chưa có diện tích/quyết định.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+   "source_name": "doanhnhan.baophapluat.vn"
+  },
+  {
+   "project_id": "lai-hung",
+   "project_name": "KCN Lai Hưng",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner (định hướng)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": "TP.HCM",
+   "district": null,
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "dinh_huong",
+   "status_date": "2026-10-20",
+   "decision_no": null,
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+     "locator": "Bài 20/10/2026",
+     "opened_at": "2026-11-30",
+     "quote": "bao gồm khu công nghiệp Tân Lập 1, Bắc Tân Uyên 2, Lai Hưng"
+    }
+   ],
+   "notes": "Chỉ là danh mục định hướng; chưa có diện tích/quyết định.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+   "source_name": "doanhnhan.baophapluat.vn"
+  },
+  {
+   "project_id": "tan-binh-gd2",
+   "project_name": "KCN Tân Bình giai đoạn 2 (phần mở rộng)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "developer/land owner (định hướng)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": "TP.HCM",
+   "district": null,
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "dinh_huong",
+   "status_date": "2026-10-20",
+   "decision_no": null,
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+     "locator": "Bài 20/10/2026",
+     "opened_at": "2026-11-30",
+     "quote": "phần mở rộng của khu công nghiệp Tân Bình giai đoạn 2"
+    }
+   ],
+   "notes": "Tỷ lệ 80% PHR tại KCN Tân Bình GĐ1 (352 ha) chỉ thấy ở tóm tắt tìm kiếm → không ghi.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://doanhnhan.baophapluat.vn/cao-su-phuoc-hoa-phr-bao-lai-vuot-ke-hoach-nam-chi-sau-9-thang-day-manh-mo-rong-quy-dat-cong-nghiep.html",
+   "source_name": "doanhnhan.baophapluat.vn"
+  },
+  {
+   "project_id": "rach-bap-mr",
+   "project_name": "KCN Rạch Bắp mở rộng (giai đoạn 2)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "parent of developer (CTCP Công nghiệp An Điền)",
+     "ownership_pct": 92.67
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": "TP.HCM",
+   "district": "TX Bến Cát (cũ)",
+   "commune": "phường Long Nguyên, phường Tây Nam (tên mới)",
+   "project_area_ha": null,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "chu_truong_dau_tu",
+   "status_date": "2024-12-27",
+   "decision_no": "1664/QĐ-TTg ngày 27/12/2024",
+   "timeline": "Hoàn thành ≤48 tháng từ khi được bàn giao đất; hoạt động đến 13/12/2055; lễ khởi động dự kiến 30/03/2026",
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://tapchikinhtetaichinh.vn/khu-cong-nghiep-rach-bap-mo-rong-360-ha-cu-hich-moi-cho-cuc-tang-truong-cong-nghiep-phia-bac-tp-ho-chi-minh-152087.html",
+     "locator": "Bài 27/03/2026",
+     "opened_at": "2026-11-30",
+     "quote": "Thủ tướng Chính phủ đã ban hành Quyết định số 1664/QĐ-TTg, chấp thuận chủ trương đầu tư dự án KCN Rạch Bắp mở rộng"
+    },
+    {
+     "url": "https://tapchikinhtetaichinh.vn/khu-cong-nghiep-rach-bap-mo-rong-360-ha-cu-hich-moi-cho-cuc-tang-truong-cong-nghiep-phia-bac-tp-ho-chi-minh-152087.html",
+     "locator": "Bài 27/03/2026",
+     "opened_at": "2026-11-30",
+     "quote": "Tọa lạc tại phường Long Nguyên và phường Tây Nam (khu vực Bến Cát, Bình Dương trước đây)"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/cao-su-viet-nam--gvr--duoc-phe-duyet-khu-cong-nghiep-360-ha-tai-binh-duong-131897.htm",
+     "locator": "Bài 02/01/2025",
+     "opened_at": "2026-11-30",
+     "quote": "đang chi phối 92,67% tỷ lệ lợi ích tại Công ty Cổ phần Công nghiệp An Điền"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/cao-su-viet-nam--gvr--duoc-phe-duyet-khu-cong-nghiep-360-ha-tai-binh-duong-131897.htm",
+     "locator": "Bài 02/01/2025",
+     "opened_at": "2026-11-30",
+     "quote": "tiến độ thực hiện dự án không quá 48 tháng kể từ ngày nhà đầu tư được Nhà nước bàn giao đất, cho thuê đất"
+    }
+   ],
+   "notes": "Nguồn không nêu công ty cao su giao đất hay diện tích cao su. Tiền Phong 30/08/2026: 'đang tổ chức triển khai' → chưa xác nhận đang xây dựng. 92,67% là tỷ lệ lợi ích GVR tại An Điền.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": "https://tapchikinhtetaichinh.vn/khu-cong-nghiep-rach-bap-mo-rong-360-ha-cu-hich-moi-cho-cuc-tang-truong-cong-nghiep-phia-bac-tp-ho-chi-minh-152087.html",
+   "source_name": "tapchikinhtetaichinh.vn"
+  },
+  {
+   "project_id": "bac-dong-phu-gd2",
+   "project_name": "KCN Bắc Đồng Phú giai đoạn 2 (mở rộng)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "parent group",
+     "ownership_pct": null
+    },
+    {
+     "ticker": "DPR",
+     "role": "parent of developer (CTCP KCN Bắc Đồng Phú) / land owner",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Phước",
+   "province_new": null,
+   "district": "huyện Đồng Phú; TP Đồng Xoài",
+   "commune": "thị trấn Tân Phú; xã Tiến Hưng",
+   "project_area_ha": 317,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "chu_truong_dau_tu",
+   "status_date": "2025-01-16",
+   "decision_no": "145/QĐ-TTg ngày 16/1/2025",
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": "ops.json DPR: báo đưa 130 tỷ bồi thường Q3/2026 (BCTC Q3 không tách chi tiết)",
+   "sources": [
+    {
+     "url": "https://tapchicongthuong.vn/don-them-tin-vui--cao-su-viet-nam--gvr--duoc-phe-duyet-kcn-bac-dong-phu-gd2-132561.htm",
+     "locator": "Bài 20/01/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Phó Thủ tướng Trần Hồng Hà ký Quyết định số 145/QĐ-TTg ngày 16/1/2025"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/don-them-tin-vui--cao-su-viet-nam--gvr--duoc-phe-duyet-kcn-bac-dong-phu-gd2-132561.htm",
+     "locator": "Bài 20/01/2025",
+     "opened_at": "2026-11-30",
+     "quote": "được triển khai tại thị trấn Tân Phú, huyện Đồng Phú và xã Tiến Hưng, TP.Đồng Xoài, tỉnh Bình Phước"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/don-them-tin-vui--cao-su-viet-nam--gvr--duoc-phe-duyet-kcn-bac-dong-phu-gd2-132561.htm",
+     "locator": "Bài 20/01/2025",
+     "opened_at": "2026-11-30",
+     "quote": "với quy mô sử dụng đất 317 ha"
+    },
+    {
+     "url": "https://nguoiquansat.vn/gvr-duoc-chap-thuan-dau-tu-du-an-khu-cong-nghiep-1-830-ty-dong-228675.html",
+     "locator": "Bài 02/07/2025",
+     "opened_at": "2026-11-30",
+     "quote": "công ty con của DPR, thành viên thuộc GVR"
+    },
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.DPR.land_events 2019-12-31, 2025-03-17, 2026-09-30",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "Tổng vốn 1.360 tỷ. Diện tích cao su bị ảnh hưởng chưa có nguồn. DPR 2019 duyệt chủ trương mở rộng Bắc + Nam Đồng Phú 610 ha (ops.json).",
+   "province_id": "VN-58",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://tapchicongthuong.vn/don-them-tin-vui--cao-su-viet-nam--gvr--duoc-phe-duyet-kcn-bac-dong-phu-gd2-132561.htm",
+   "source_name": "tapchicongthuong.vn"
+  },
+  {
+   "project_id": "nam-dong-phu-gd2",
+   "project_name": "KCN Nam Đồng Phú giai đoạn 2",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "parent group",
+     "ownership_pct": null
+    },
+    {
+     "ticker": "DPR",
+     "role": "parent of developer (CTCP KCN Bắc Đồng Phú)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Phước",
+   "province_new": null,
+   "district": null,
+   "commune": null,
+   "project_area_ha": 480,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "chu_truong_dau_tu",
+   "status_date": "2025-06-27",
+   "decision_no": "1516/QĐ-UBND ngày 27/6/2025 (UBND tỉnh Bình Phước)",
+   "timeline": "Hoạt động 50 năm từ ngày chấp thuận chủ trương",
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://nguoiquansat.vn/gvr-duoc-chap-thuan-dau-tu-du-an-khu-cong-nghiep-1-830-ty-dong-228675.html",
+     "locator": "Bài 02/07/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Quyết định số 1516/QĐ-UBND ngày 27/6/2025"
+    },
+    {
+     "url": "https://nguoiquansat.vn/gvr-duoc-chap-thuan-dau-tu-du-an-khu-cong-nghiep-1-830-ty-dong-228675.html",
+     "locator": "Bài 02/07/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Dự án đầu tư xây dựng và kinh doanh hạ tầng Khu công nghiệp Nam Đồng Phú giai đoạn 2 có quy mô 480ha"
+    }
+   ],
+   "notes": "Tổng vốn 1.830 tỷ. Huyện/xã và diện tích cao su chưa có nguồn. Tiền Phong 30/08/2026: Nam Đồng Phú, Bắc Đồng Phú, Minh Hưng 3 'dự kiến sẽ sớm được khởi công'.",
+   "province_id": "VN-58",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://nguoiquansat.vn/gvr-duoc-chap-thuan-dau-tu-du-an-khu-cong-nghiep-1-830-ty-dong-228675.html",
+   "source_name": "nguoiquansat.vn"
+  },
+  {
+   "project_id": "minh-hung-3-gd2",
+   "project_name": "KCN Minh Hưng III giai đoạn 2 (phân kỳ 1)",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "parent group of developer (CTCP KCN Cao su Bình Long)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Phước",
+   "province_new": null,
+   "district": "thị xã Chơn Thành",
+   "commune": "phường Minh Hưng",
+   "project_area_ha": 483.4,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "chu_truong_dau_tu",
+   "status_date": "2025-02-27",
+   "decision_no": "440/QĐ-TTg ngày 27/2/2025",
+   "timeline": "≤60 tháng từ khi bàn giao đất; hoạt động 27/2/2025–14/7/2058",
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://thitruongtaichinhtiente.vn/xay-khu-cong-nghiep-gan-2-300-ty-dong-o-binh-phuoc-65974.html",
+     "locator": "Bài 27/02/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Quyết định số 440/QĐ-TTg ngày 27/2/2025 về chủ trương đầu tư."
+    },
+    {
+     "url": "https://thitruongtaichinhtiente.vn/xay-khu-cong-nghiep-gan-2-300-ty-dong-o-binh-phuoc-65974.html",
+     "locator": "Bài 27/02/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Dự án được thực hiện tại phường Minh Hưng, thị xã Chơn Thành, tỉnh Bình Phước."
+    },
+    {
+     "url": "https://thitruongtaichinhtiente.vn/xay-khu-cong-nghiep-gan-2-300-ty-dong-o-binh-phuoc-65974.html",
+     "locator": "Bài 27/02/2025",
+     "opened_at": "2026-11-30",
+     "quote": "quy mô sử dụng đất của dự án (phân kỳ 1) là 483,4 ha."
+    }
+   ],
+   "notes": "Tổng vốn 2.282 tỷ. Tỷ lệ lợi ích GVR 57% chỉ ở tóm tắt tìm kiếm (BCTN) → null. Không có số ha cao su.",
+   "province_id": "VN-58",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://thitruongtaichinhtiente.vn/xay-khu-cong-nghiep-gan-2-300-ty-dong-o-binh-phuoc-65974.html",
+   "source_name": "thitruongtaichinhtiente.vn"
+  },
+  {
+   "project_id": "hiep-thanh-gd1",
+   "project_name": "KCN Hiệp Thạnh giai đoạn 1",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "developer (nhà đầu tư trực tiếp)",
+     "ownership_pct": null
+    },
+    {
+     "ticker": "TRC",
+     "role": "land user (đất trồng cao su do Cao su Tây Ninh quản lý, sử dụng)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Tây Ninh",
+   "province_new": "Tây Ninh",
+   "district": "huyện Gò Dầu",
+   "commune": "xã Hiệp Thạnh (ấp Đá Hàng, ấp Giữa); tên mới: xã Phước Thạnh",
+   "project_area_ha": 495.17,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "dang_xay_dung",
+   "status_date": "2025-12-19",
+   "decision_no": "214/QĐ-TTg ngày 01/3/2024",
+   "timeline": "≤36 tháng từ khi bàn giao đất; mục tiêu đưa GĐ1 vào vận hành trong 2026 (Tiền Phong)",
+   "compensation_bvnd": null,
+   "compensation_status": "Chưa có công bố chính thức về số tiền; ước tính CTCK cho TRC chỉ thấy ở tóm tắt tìm kiếm → không ghi",
+   "sources": [
+    {
+     "url": "https://luatvietnam.vn/cong-nghiep/quyet-dinh-214-qd-ttg-2024-dau-tu-du-an-xay-dung-co-so-ha-tang-kcn-hiep-thanh-giai-doan-1-tay-ninh-301450-d1.html",
+     "locator": "Văn bản QĐ 214/QĐ-TTg, Điều 2.3(a)",
+     "opened_at": "2026-11-30",
+     "quote": "đất trồng cây cao su hiện do Công ty Cổ phần Cao su Tây Ninh quản lý, sử dụng"
+    },
+    {
+     "url": "https://luatvietnam.vn/cong-nghiep/quyet-dinh-214-qd-ttg-2024-dau-tu-du-an-xay-dung-co-so-ha-tang-kcn-hiep-thanh-giai-doan-1-tay-ninh-301450-d1.html",
+     "locator": "Văn bản QĐ 214/QĐ-TTg, Điều 2.3(b)",
+     "opened_at": "2026-11-30",
+     "quote": "chuyển đổi mục đích sử dụng đất trồng cây cao su sang đất phi nông nghiệp để thực hiện dự án"
+    },
+    {
+     "url": "https://vneconomy.vn/tay-ninh-co-them-khu-cong-nghiep-2-350-ty-dong.htm",
+     "locator": "Bài 07/03/2024",
+     "opened_at": "2026-11-30",
+     "quote": "Quy mô sử dụng đất của dự án là 495,17 ha."
+    },
+    {
+     "url": "https://tienphong.vn/phat-trien-khu-cong-nghiep-dong-luc-tang-truong-moi-cua-vrg-post1871138.tpo",
+     "locator": "Bài 30/08/2026",
+     "opened_at": "2026-11-30",
+     "quote": "Khu công nghiệp Hiệp Thạnh (tỉnh Tây Ninh) đã được khởi công vào ngày 19/12/2025"
+    },
+    {
+     "url": "https://thuonghieucongluan.com.vn/doanh-nghiep-vn30-chuan-bi-khoi-cong-khu-cong-nghiep-2-350-ty-ngay-trong-thang-12-a293569.html",
+     "locator": "Bài 04/12/2025",
+     "opened_at": "2026-11-30",
+     "quote": "được triển khai tại xã Phước Thạnh, tỉnh Tây Ninh"
+    }
+   ],
+   "notes": "QĐ không ghi số ha cao su; tapped_before chưa có nguồn. Tổng vốn 2.350 tỷ (vốn góp 352,5 tỷ).",
+   "province_id": "VN-37",
+   "current_province_name": "Tây Ninh",
+   "source_url": "https://luatvietnam.vn/cong-nghiep/quyet-dinh-214-qd-ttg-2024-dau-tu-du-an-xay-dung-co-so-ha-tang-kcn-hiep-thanh-giai-doan-1-tay-ninh-301450-d1.html",
+   "source_name": "luatvietnam.vn"
+  },
+  {
+   "project_id": "bau-can-tan-hiep-gd1",
+   "project_name": "KCN Bàu Cạn – Tân Hiệp giai đoạn 1",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "land owner qua Công ty TNHH MTV Tổng công ty Cao su Đồng Nai (thành viên, không niêm yết)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Đồng Nai",
+   "province_new": "Đồng Nai",
+   "district": "huyện Long Thành",
+   "commune": "Bàu Cạn, Tân Hiệp (cũ) → xã Long Phước, xã Phước Thái",
+   "project_area_ha": null,
+   "rubber_area_affected_ha": 930,
+   "tapped_before": null,
+   "status": "da_nhan_boi_thuong",
+   "status_date": "2026-05-18",
+   "decision_no": "1005/QĐ-TTg ngày 19/9/2024 (chủ trương); 212/QĐ-UBND (cho thuê đất, 05/2026)",
+   "timeline": "Thuê đất đến 19/9/2074; khởi công đồng loạt dự kiến 19/12/2025",
+   "compensation_bvnd": null,
+   "compensation_status": "UBND xác nhận hoàn thành thu hồi, bồi thường toàn bộ diện tích khi cho thuê đất (05/2026); 10/2025 Cao su Đồng Nai chưa nhận tiền — không có xác nhận DN cao su đã nhận/ghi nhận",
+   "sources": [
+    {
+     "url": "https://vneconomy.vn/phe-duyet-chu-truong-dau-tu-du-an-xay-dung-ha-tang-khu-cong-nghiep-bau-can-tan-hiep.htm",
+     "locator": "Bài 20/09/2024",
+     "opened_at": "2026-11-30",
+     "quote": "Quyết định số 1005/QĐ-TTg"
+    },
+    {
+     "url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+     "locator": "Saigon Times 25/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Bàu Cạn - Tân Hiệp cần thu hồi trên 930 héc ta"
+    },
+    {
+     "url": "https://doanhnhan.baophapluat.vn/dong-nai-cho-thue-hon-946-ha-dat-trien-khai-kcn-bau-can-tan-hiep.html",
+     "locator": "Bài 18/05/2026",
+     "opened_at": "2026-11-30",
+     "quote": "Tổng diện tích đất được cho thuê là 9.465.238 m² (tương đương gần 946,5 ha)."
+    },
+    {
+     "url": "https://vneconomy.vn/dong-nai-du-kien-khoi-cong-3-khu-cong-nghiep-trong-diem-vao-ngay-1912.htm",
+     "locator": "Bài 10/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Tập đoàn Công nghiệp Cao su Việt Nam được yêu cầu hoàn tất thanh lý, bàn giao mặt bằng trước 19/12/2025."
+    }
+   ],
+   "notes": "Chủ đầu tư CTCP KCN Tân Hiệp (data/kcn/project-status.json: KN Holdings) — không phải công ty thuộc GVR. 930 ha là cận dưới ('trên 930') diện tích đất cao su cần thu hồi. Toàn KCN quy hoạch >2.600 ha.",
+   "province_id": "VN-39",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://vneconomy.vn/phe-duyet-chu-truong-dau-tu-du-an-xay-dung-ha-tang-khu-cong-nghiep-bau-can-tan-hiep.htm",
+   "source_name": "vneconomy.vn",
+   "status_caveat": "Tỉnh xác nhận đã chi trả khi giao đất (05/2026); 10/2025 Cao su Đồng Nai chưa nhận tiền, chưa thấy nguồn xác nhận đã nhận."
+  },
+  {
+   "project_id": "xuan-que-song-nhan-gd1",
+   "project_name": "KCN Xuân Quế – Sông Nhạn giai đoạn 1",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "land owner qua Tổng công ty Cao su Đồng Nai",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Đồng Nai",
+   "province_new": "Đồng Nai",
+   "district": null,
+   "commune": "Xuân Quế (xã được nêu trong bài 10/2025)",
+   "project_area_ha": 1000,
+   "rubber_area_affected_ha": 960,
+   "tapped_before": null,
+   "status": "thu_hoi_dat",
+   "status_date": "2025-10-10",
+   "decision_no": "1479/QĐ-TTg (ngày ký không nêu; bài 02/12/2024)",
+   "timeline": "Hoạt động 50 năm",
+   "compensation_bvnd": null,
+   "compensation_status": "10/2025: đã kiểm đếm, chưa áp giá/lập phương án bồi thường vì chưa có giá đất cụ thể",
+   "sources": [
+    {
+     "url": "https://tapchicongthuong.vn/dong-nai--chap-thuan-dau-tu-khu-cong-nghiep-xuan-que-song-nhan-quy-mo-1-000-ha-130567.htm",
+     "locator": "Bài 02/12/2024",
+     "opened_at": "2026-11-30",
+     "quote": "thuộc phần diện tích đất do Công ty TNHH MTV Tổng Công ty cao su Đồng Nai trực tiếp quản lý, sử dụng"
+    },
+    {
+     "url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+     "locator": "Saigon Times 25/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "dự án xây dựng khu công nghiệp Sông Nhạn - Xuân Quế cần thu hồi hơn 960 héc ta"
+    },
+    {
+     "url": "https://vneconomy.vn/dong-nai-du-kien-khoi-cong-3-khu-cong-nghiep-trong-diem-vao-ngay-1912.htm",
+     "locator": "Bài 10/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "chưa thể áp giá và lập phương án bồi thường do chưa có giá đất cụ thể"
+    }
+   ],
+   "notes": "Chủ đầu tư CTCP KCN Xuân Quế (project-status.json: KN Holdings). QĐ 211/QĐ-UBND cho thuê đất 05/2026 chỉ thấy ở tóm tắt tìm kiếm → chưa nâng trạng thái. Huyện cũ chưa có nguồn.",
+   "province_id": "VN-39",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://tapchicongthuong.vn/dong-nai--chap-thuan-dau-tu-khu-cong-nghiep-xuan-que-song-nhan-quy-mo-1-000-ha-130567.htm",
+   "source_name": "tapchicongthuong.vn"
+  },
+  {
+   "project_id": "long-duc-3",
+   "project_name": "KCN Long Đức 3",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "land owner qua Tổng công ty Cao su Đồng Nai",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Đồng Nai",
+   "province_new": null,
+   "district": "huyện Long Thành",
+   "commune": "xã Long Đức",
+   "project_area_ha": null,
+   "rubber_area_affected_ha": 230,
+   "tapped_before": null,
+   "status": "thu_hoi_dat",
+   "status_date": "2025-10-10",
+   "decision_no": "842/QĐ-TTg (dự án hoạt động từ 14/7/2023)",
+   "timeline": "≤36 tháng từ khi bàn giao đất; hoạt động 50 năm từ 14/7/2023",
+   "compensation_bvnd": null,
+   "compensation_status": "10/2025: chủ đầu tư đề nghị ngành cao su sớm nhận tiền bồi thường, thanh lý cây, bàn giao mặt bằng",
+   "sources": [
+    {
+     "url": "https://vneconomy.vn/chinh-phu-chap-thuan-chu-truong-dau-tu-ha-tang-khu-cong-nghiep-long-duc-3-quy-mo-244-5ha.htm",
+     "locator": "Bài 17/07/2023",
+     "opened_at": "2026-11-30",
+     "quote": "xã Long Đức, huyện Long Thành, tỉnh Đồng Nai"
+    },
+    {
+     "url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+     "locator": "Saigon Times 25/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Long Đức 3 với hơn 230 héc ta"
+    },
+    {
+     "url": "https://vneconomy.vn/dong-nai-du-kien-khoi-cong-3-khu-cong-nghiep-trong-diem-vao-ngay-1912.htm",
+     "locator": "Bài 10/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "làm việc với ngành cao su để sớm nhận tiền bồi thường, thanh lý cây và bàn giao mặt bằng."
+    }
+   ],
+   "notes": "Chủ đầu tư CTCP KCN Long Đức 3; quan hệ với GVR không nêu trong nguồn. Tổng vốn 1.800 tỷ.",
+   "province_id": "VN-39",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://vneconomy.vn/chinh-phu-chap-thuan-chu-truong-dau-tu-ha-tang-khu-cong-nghiep-long-duc-3-quy-mo-244-5ha.htm",
+   "source_name": "vneconomy.vn"
+  },
+  {
+   "project_id": "nam-pleiku",
+   "project_name": "KCN Nam Pleiku",
+   "kind": "kcn",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "parent of developer (Công ty TNHH MTV Cao su Chư Sê)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Gia Lai",
+   "province_new": null,
+   "district": null,
+   "commune": null,
+   "project_area_ha": 191.55,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "chu_truong_dau_tu",
+   "status_date": "2019-09-05",
+   "decision_no": "1118/QĐ-TTg (ngày ký không nêu; bài 05/09/2019)",
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://baodautu.vn/dau-tu-xay-dung-khu-cong-nghiep-nam-pleiku-rong-gan-200-ha-d106661.html",
+     "locator": "Bài 05/09/2019",
+     "opened_at": "2026-11-30",
+     "quote": "Quy mô dự án 191,55 ha."
+    },
+    {
+     "url": "https://baodautu.vn/dau-tu-xay-dung-khu-cong-nghiep-nam-pleiku-rong-gan-200-ha-d106661.html",
+     "locator": "Bài 05/09/2019",
+     "opened_at": "2026-11-30",
+     "quote": "Công ty trách nhiệm hữu hạn một thành viên Cao su Chư Sê là nhà đầu tư dự án."
+    }
+   ],
+   "notes": "Nguồn không nêu đất cao su; trạng thái hiện tại chưa kiểm (status_date = ngày bài báo).",
+   "province_id": "VN-30",
+   "current_province_name": "Gia Lai",
+   "source_url": "https://baodautu.vn/dau-tu-xay-dung-khu-cong-nghiep-nam-pleiku-rong-gan-200-ha-d106661.html",
+   "source_name": "baodautu.vn"
+  },
+  {
+   "project_id": "long-thanh-airport",
+   "project_name": "Cảng hàng không quốc tế Long Thành (thu hồi đất)",
+   "kind": "infrastructure",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "land owner qua Tổng công ty Cao su Đồng Nai",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Đồng Nai",
+   "province_new": null,
+   "district": "huyện Long Thành",
+   "commune": null,
+   "project_area_ha": 5000,
+   "rubber_area_affected_ha": 1099,
+   "tapped_before": null,
+   "status": "thu_hoi_dat",
+   "status_date": "2018-11-08",
+   "decision_no": "QĐ phê duyệt BCNCKT dự án thu hồi đất, TĐC (Phó TTg Trịnh Đình Dũng, 2018; số không nêu)",
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": "BT-HT-TĐC toàn dự án 17.855 tỷ (không tách phần cao su)",
+   "sources": [
+    {
+     "url": "https://vnbusiness.vn/thu-hoi-giai-phong-mat-bang-hon-5700ha-de-xay-san-bay-long-thanh.html",
+     "locator": "Bài 08/11/2018",
+     "opened_at": "2026-11-30",
+     "quote": "khoảng 1.099ha/1.165ha cần bàn giao"
+    },
+    {
+     "url": "https://vnbusiness.vn/thu-hoi-giai-phong-mat-bang-hon-5700ha-de-xay-san-bay-long-thanh.html",
+     "locator": "Bài 08/11/2018",
+     "opened_at": "2026-11-30",
+     "quote": "diện tích đất vườn cây cao su của Công ty TNHH MTV Tổng công ty Cao su Đồng Nai"
+    }
+   ],
+   "notes": "1.099 ha là phần cao su trong đợt bàn giao ưu tiên 1.165 ha, không phải tổng cao su của 5.000 ha. Nguồn 2018; trạng thái hiện tại chưa cập nhật từ nguồn đã mở.",
+   "province_id": "VN-39",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://vnbusiness.vn/thu-hoi-giai-phong-mat-bang-hon-5700ha-de-xay-san-bay-long-thanh.html",
+   "source_name": "vnbusiness.vn"
+  },
+  {
+   "project_id": "long-thanh-roads",
+   "project_name": "3 tuyến kết nối sân bay Long Thành (ĐT.769, ĐT.773, ĐT.770B)",
+   "kind": "infrastructure",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "land owner qua Tổng công ty Cao su Đồng Nai",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Đồng Nai",
+   "province_new": "Đồng Nai",
+   "district": null,
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": 870,
+   "tapped_before": null,
+   "status": "thu_hoi_dat",
+   "status_date": "2025-10-25",
+   "decision_no": null,
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+     "locator": "Saigon Times 25/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "ba tuyến giao thông kết nối sân bay Long Thành (đường ĐT.769, ĐT.773, ĐT.770B) cần thu hồi khoảng 870 héc ta đất cao su"
+    }
+   ],
+   "notes": "10/2025 đang làm thủ tục đo đạc.",
+   "province_id": "VN-39",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+   "source_name": "tuoitre.vn"
+  },
+  {
+   "project_id": "cao-toc-gia-nghia-chon-thanh",
+   "project_name": "Cao tốc Bắc – Nam phía Tây đoạn Gia Nghĩa – Chơn Thành (thu hồi đất cao su, gồm khu TĐC)",
+   "kind": "infrastructure",
+   "companies": [
+    {
+     "ticker": "GVR",
+     "role": "land owner (công ty thành viên)",
+     "ownership_pct": null
+    },
+    {
+     "ticker": "DPR",
+     "role": "land owner (9,36 ha cho khu TĐC, ops.json)",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Phước",
+   "province_new": "Đồng Nai",
+   "district": null,
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": 60,
+   "tapped_before": null,
+   "status": "thu_hoi_dat",
+   "status_date": "2025-10-25",
+   "decision_no": null,
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": null,
+   "sources": [
+    {
+     "url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+     "locator": "Saigon Times 25/10/2025",
+     "opened_at": "2026-11-30",
+     "quote": "Dự án cao tốc Bắc - Nam phía Tây đoạn Gia Nghĩa - Chơn Thành cần thu hồi gần 60 héc ta"
+    },
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.DPR.land_events 2025-07-16",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "~60 ha ('gần 60') là số Đồng Nai sau sáp nhập nêu, không tách công ty; 9,36 ha DPR (ops.json) có thể nằm trong số này — không cộng.",
+   "province_id": "VN-58",
+   "current_province_name": "Đồng Nai",
+   "source_url": "https://tuoitre.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+   "source_name": "tuoitre.vn"
+  },
+  {
+   "project_id": "cao-toc-hcm-tdm-chon-thanh",
+   "project_name": "Cao tốc TP.HCM – Thủ Dầu Một – Chơn Thành (đoạn Phú Giáo, đợt 2)",
+   "kind": "infrastructure",
+   "companies": [
+    {
+     "ticker": "PHR",
+     "role": "land owner",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Dương",
+   "province_new": null,
+   "district": "huyện Phú Giáo",
+   "commune": null,
+   "project_area_ha": null,
+   "rubber_area_affected_ha": 30.79,
+   "tapped_before": null,
+   "status": "da_nhan_boi_thuong",
+   "status_date": "2025-06-12",
+   "decision_no": "QĐ 2088 (02/6/2025) – QĐ 2364 (12/6/2025)",
+   "timeline": null,
+   "compensation_bvnd": 6.92,
+   "compensation_status": "Đã bàn giao 307.901,6 m2; BCTC HN 2025 ghi thu 7,98 tỷ (ops.json)",
+   "sources": [
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.PHR.land_events 2025-06-02",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "Lấy nguyên từ ops.json, không trích lại câu nguyên văn.",
+   "province_id": "VN-57",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "source_url": null,
+   "source_name": "Tài liệu doanh nghiệp (data/rubber/ops.json)"
+  },
+  {
+   "project_id": "kdc-tien-hung",
+   "project_name": "KDC Tiến Hưng 1 & 2 (địa phương thu hồi đất đấu giá QSDĐ) và KDC Cao su Đồng Phú mở rộng 10 ha",
+   "kind": "urban",
+   "companies": [
+    {
+     "ticker": "DPR",
+     "role": "land owner",
+     "ownership_pct": null
+    }
+   ],
+   "country_code": "VN",
+   "province_source": "Bình Phước",
+   "province_new": null,
+   "district": null,
+   "commune": "Tiến Hưng (theo tên dự án)",
+   "project_area_ha": null,
+   "rubber_area_affected_ha": null,
+   "tapped_before": null,
+   "status": "thu_hoi_dat",
+   "status_date": "2025-03-06",
+   "decision_no": null,
+   "timeline": null,
+   "compensation_bvnd": null,
+   "compensation_status": "ops.json: 98,94 ha (2021, KDC Tiến Hưng 1&2), 38,16 ha (2024, Tiến Hưng 2); 03/2025 xin bàn giao lại 10 ha cho địa phương",
+   "sources": [
+    {
+     "url": "D:/Github/Repo-phan-tich-nganh/wt-cao-su-map/data/rubber/ops.json",
+     "locator": "companies.DPR.land_events 2021-09-16, 2024-07-24, 2025-03-06",
+     "opened_at": "2026-11-30",
+     "quote": null
+    }
+   ],
+   "notes": "Lấy từ ops.json; các lô có thể chồng lấn nên không cộng diện tích.",
+   "province_id": "VN-58",
+   "current_province_name": "Đồng Nai",
+   "source_url": null,
+   "source_name": "Tài liệu doanh nghiệp (data/rubber/ops.json)"
+  }
+ ],
+ "notes": "Không mở thêm BCTN/BCTC gốc; số ghi nhận bồi thường lấy từ ops.json đã kiểm, phần còn lại từ báo dẫn số quyết định (và văn bản QĐ 214/QĐ-TTg trên luatvietnam). Nguồn ops.json trong sources có quote=null (không trích lại). Khoảng trống: (1) rubber_area_affected_ha và tapped_before gần như không có nguồn → null cho phần lớn dự án; (2) chưa đọc GVR BCTN 2025 để có đủ danh sách 19 KCN (~6.300 ha) và 5 KCN mới có chủ trương; (3) Becamex–Bình Phước (liên doanh Becamex + Cao su Sông Bé theo trang môi giới; 2.448–4.633 ha) không đưa vào vì chỉ có nguồn môi giới; (4) Thạnh Đức (Tây Ninh, QĐ 7229/QĐ-UBND 29/4/2026, ~5.300 ha) không đưa vì nguồn không gắn đất cao su/DN; (5) TRC ~645 tỷ/~500 ha Gò Dầu cho Hiệp Thạnh chỉ là ước tính CTCK ở tóm tắt tìm kiếm → không ghi; (6) DRG, DRI, HRC, TNC, RTB, BRR: không tìm được dự án chuyển đổi đất có nguồn (DRI chỉ có vùng chồng lấn VQG Lào trong ops.json, không phải chuyển đổi); (7) DPR dự án NNCNC 1.500 ha chỉ là câu hỏi cổ đông → không đưa; (8) PHR quỹ ~5.000 ha cao su Bình Dương cũ theo 'Nghị quyết 990 của Chính phủ' (cafeland 11/06/2026) là định hướng tổng, không phải dự án; (9) Đồng Nai cần thu hồi ~3.400 ha cao su tại 30 khu đất, đã duyệt bồi thường 8 khu ~220 ha của Tổng công ty Cao su Đồng Nai nhưng DN chưa nhận tiền (Saigon Times 25/10/2025) — chưa gắn được dự án; (10) Bàu Cạn–Tân Hiệp, Xuân Quế–Sông Nhạn, Long Đức 3 do chủ đầu tư ngoài GVR phát triển — GVR chỉ là bên có đất bị thu hồi qua công ty thành viên không niêm yết. province_new chỉ ghi khi nguồn nêu; quy ước sáp nhập 1/7/2025: Bình Dương→TP.HCM, Bình Phước→Đồng Nai, Long An+Tây Ninh→Tây Ninh, Gia Lai+Bình Định→Gia Lai. Không có tọa độ. status_date của dự án định hướng = ngày bài báo.",
+ "unreachable": [
+  {
+   "url": "https://moc.gov.vn/vn/tin-tuc/1184/83993/chu-truong-dau-tu--kinh-doanh-ha-tang-ky-thuat-khu-cong-nghiep-minh-hung-iii-giai-doan-2--tinh-binh-phuoc.aspx",
+   "reason": "Lỗi chứng chỉ TLS; dùng bài thitruongtaichinhtiente thay thế"
+  },
+  {
+   "url": "https://thesaigontimes.vn/saigontimes/dong-nai-can-thu-hoi-3-400-hec-ta-dat-cao-su-phuc-vu-du-an-lon/",
+   "reason": "301 sang tuoitre.vn/saigontimes/... (đã mở bản chuyển hướng)"
+  }
+ ],
+ "unverified_removed": [
+  "KCN Việt Nam – Singapore III (VSIP III): compensation_bvnd=3.260",
+  "KCN chuyên ngành cơ khí Bắc Tân Uyên 1 (Thaco/Thadico): compensation_bvnd=1.440",
+  "KCN Rạch Bắp mở rộng (giai đoạn 2): project_area_ha=360",
+  "KCN Bàu Cạn – Tân Hiệp giai đoạn 1: project_area_ha=946,52",
+  "KCN Long Đức 3: project_area_ha=244,5"
+ ]
+}

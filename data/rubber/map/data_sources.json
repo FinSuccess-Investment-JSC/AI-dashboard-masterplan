@@ -1,0 +1,100 @@
+{
+ "about": "Danh mục nguồn của Bản đồ vùng trồng cao su và các dữ liệu còn thiếu. Mở ngày 30/11/2026; bằng chứng từng số ở data/rubber/evidence.json và trường quote của từng quan sát.",
+ "sources": [
+  {
+   "id": "vra-dir-2425",
+   "name": "Hiệp hội Cao su Việt Nam (VRA) — Danh bạ doanh nghiệp cao su Việt Nam 2024–2025, tr.156–157",
+   "url": "https://www.vra.com.vn/download/thong-tin/danh-ba-doanh-nghiep-cao-su-viet-nam-2024-2025.16785.html",
+   "licence": "Tài liệu công bố công khai",
+   "used_for": "Số 4 vùng năm 2023; diện tích, sản lượng, năng suất cả nước 2019–2023"
+  },
+  {
+   "id": "vra-dir-2223",
+   "name": "VRA — Danh bạ doanh nghiệp cao su Việt Nam 2022–2023, tr.156–157",
+   "url": "https://www.vra.com.vn/download/thong-tin/danh-ba-doanh-nghiep-cao-su-viet-nam-2022-2023.15787.html",
+   "licence": "Tài liệu công bố công khai",
+   "used_for": "Số 4 vùng năm 2021 (làm tròn); cả nước 2017–2018"
+  },
+  {
+   "id": "vra-2024",
+   "name": "VRA — Thống kê tổng quát 2024",
+   "url": "https://www.vra.com.vn/thong-tin/thong-ke-tong-quat/thong-ke-tong-quat-2024.16915.html",
+   "licence": "Tài liệu công bố công khai",
+   "used_for": "Cả nước 2024, xuất khẩu, tỷ trọng thế giới (dẫn ANRPC)"
+  },
+  {
+   "id": "nso-pxweb",
+   "name": "Cục Thống kê — cơ sở dữ liệu PX-Web, bảng V06.36–V06.38 (cập nhật 13/08/2026)",
+   "url": "https://pxweb.nso.gov.vn/",
+   "licence": "Số liệu thống kê nhà nước công bố",
+   "used_for": "Cả nước 2019–2025 (2025 sơ bộ)"
+  },
+  {
+   "id": "prov-yb",
+   "name": "Niên giám thống kê tỉnh Bình Phước, Đồng Nai, Lai Châu 2024",
+   "url": null,
+   "licence": "Số liệu thống kê nhà nước công bố",
+   "used_for": "Số cấp tỉnh 2020–2024 (URL từng tỉnh trong từng quan sát)"
+  },
+  {
+   "id": "faostat",
+   "name": "FAOSTAT (FAO) — QCL, mục 836 cao su tự nhiên dạng sơ chế, tệp tổng 23/12/2025",
+   "url": "https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip",
+   "licence": "Theo điều khoản cơ sở dữ liệu thống kê FAO (CC BY 4.0 từ 07/2024 theo trang điều khoản; chưa mở được trang để xác nhận trực tiếp)",
+   "used_for": "Diện tích thu hoạch, sản lượng các nước và thế giới 2019–2024"
+  },
+  {
+   "id": "zenodo-21439869",
+   "name": "Ahrends, Harrison et al. — High-resolution (10 m) rubber map for Southeast Asia, circa 2020 (Zenodo 21439869)",
+   "url": "https://zenodo.org/records/21439869",
+   "licence": "CC BY 4.0",
+   "used_for": "Lớp vùng trồng nhận diện qua vệ tinh (tổng hợp 1 km), diện tích nhận diện theo nước/tỉnh"
+  },
+  {
+   "id": "nature-2023",
+   "name": "Wang et al. 2023, Nature — High-resolution maps show that rubber causes substantial deforestation (dữ liệu Zenodo 8425153, đã được thay bằng 21439869)",
+   "url": "https://www.nature.com/articles/s41586-023-06642-z",
+   "licence": "Bài báo khoa học",
+   "used_for": "Phương pháp tham chiếu"
+  },
+  {
+   "id": "natural-earth",
+   "name": "Natural Earth 1:10m Admin 0 / Admin 1",
+   "url": "https://www.naturalearthdata.com/",
+   "licence": "Public domain",
+   "used_for": "Ranh giới quốc gia, tỉnh (đã sửa Hoàng Sa, Trường Sa thuộc Việt Nam và tên 3 tỉnh)"
+  },
+  {
+   "id": "nq202",
+   "name": "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh (Quốc hội thông qua 12/06/2025), bản đăng trên Đại biểu Nhân dân",
+   "url": "https://daibieunhandan.vn/print/10375832.html",
+   "licence": "Văn bản pháp luật",
+   "used_for": "Đối chiếu 63 tỉnh cũ → 34 tỉnh"
+  },
+  {
+   "id": "company-docs",
+   "name": "Báo cáo thường niên, BCTC hợp nhất của GVR, PHR, DPR, TRC, DRI… (CafeF, Vietstock, website doanh nghiệp)",
+   "url": null,
+   "licence": "Tài liệu công bố thông tin",
+   "used_for": "Diện tích theo nước, nông trường/dự án, tỷ lệ sở hữu, sự kiện đất (URL từng dòng)"
+  },
+  {
+   "id": "land-decisions",
+   "name": "Quyết định của Thủ tướng/UBND tỉnh và báo chí trích số quyết định về KCN, hạ tầng trên đất cao su",
+   "url": null,
+   "licence": "Văn bản, báo chí công khai",
+   "used_for": "Lớp chuyển đổi đất (URL từng dự án)"
+  }
+ ],
+ "gaps": [
+  "Số cấp tỉnh: mới có niên giám thống kê của Bình Phước, Đồng Nai, Lai Châu (2020–2024). Tây Ninh, Bình Dương, Bà Rịa – Vũng Tàu, Gia Lai, Kon Tum, Đắk Lắk, Đắk Nông, Lâm Đồng và các tỉnh miền Trung, miền núi phía Bắc cần niên giám tỉnh; bản đồ không tự phân bổ số vùng xuống tỉnh.",
+  "Số theo vùng chỉ có năm 2021 và 2023 (bản đồ trong Danh bạ VRA); VRA không công bố diện tích thu hoạch theo vùng nên năng suất vùng là số VRA công bố, không tính lại được. Nhóm \"Miền Nam\" của VRA gồm cả một số tỉnh phía Nam ngoài Đông Nam Bộ.",
+  "Năm 2025: chỉ có số cả nước sơ bộ của Cục Thống kê; chưa có số 2026.",
+  "Các nước lân cận: chưa có số cấp tỉnh/vùng đã xác minh. Thái Lan chỉ có tỷ trọng diện tích theo miền (Krungsri), Campuchia chỉ có 4 tỉnh làm tròn không rõ năm và loại diện tích, Lào, Myanmar, Vân Nam/Hải Nam không mở được nguồn — bản đồ dùng số quốc gia FAOSTAT và diện tích nhận diện qua vệ tinh.",
+  "FAOSTAT: số Campuchia, Lào, Myanmar, Trung Quốc, Ấn Độ 2023–2024 là số không chính thức hoặc nội suy (cờ FAO). Diện tích Campuchia giảm từ 366.653 ha (2023) xuống 319.700 ha (2024) có thể do đổi nguồn. Giấy phép FAOSTAT chưa xác nhận trực tiếp trên trang điều khoản.",
+  "Lớp vệ tinh: dùng bản tổng hợp 1 km (Đông Dương) và 2 km (Đông Nam Á) của bộ 10 m năm ~2020; bản 10 m đầy đủ (2,3 GB) chưa đưa lên vì cần xử lý tile. Miền Bắc Việt Nam có thể bị nhầm với rừng trồng cây lá rộng.",
+  "Lớp chuyển đổi đất: phần lớn dự án chưa có diện tích cao su bị ảnh hưởng và chưa rõ đất có đang khai thác hay không, nên chưa tính được sản lượng mất đi theo từng dự án. Chưa đọc danh sách đầy đủ 19 KCN của GVR (BCTN 2025). DRG, DRI, HRC, TNC, RTB, BRR chưa thấy dự án chuyển đổi có văn bản. Nguồn của Nam Pleiku (2019) và sân bay Long Thành (2018) đã cũ.",
+  "Chưa có lớp khu công nghiệp, cao tốc, cảng biển dạng tọa độ (data/kcn không có tọa độ) — lớp chuyển đổi đất hiển thị ở cấp tỉnh.",
+  "Lớp thời tiết & rủi ro nguồn cung (mưa, hạn, bão, nhiệt độ, bệnh hại) chưa dựng: chưa có chuỗi dữ liệu theo vùng trồng cao su đáng tin cậy."
+ ]
+}
