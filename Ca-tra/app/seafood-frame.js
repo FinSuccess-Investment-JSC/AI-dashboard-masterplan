@@ -167,10 +167,6 @@ const TREE = {
     {k: 'map', t: 'Bản đồ ngành', s: PANG ? 'Giống, thức ăn → nuôi → phi lê → xuất khẩu' : 'Thức ăn → tôm nuôi → chế biến → xuất khẩu', d: PANG ? 'Thức ăn và giống → vùng nuôi → chế biến phi lê → thị trường xuất khẩu; vị trí doanh nghiệp cá tra và ASM (thức ăn, sở hữu IDI).' : 'Thức ăn → tôm nuôi (hộ nuôi, một phần tự nuôi) → chế biến → thị trường xuất khẩu; đối thủ Ecuador, Ấn Độ và thuế Mỹ.', items: [
       {q: `Chuỗi ${NAME} đi từ đâu đến đâu, doanh nghiệp đứng ở khâu nào?`, id: 'sf-q-map', take: ['.research-roadmap', 'ts-01', '.fsv-flow']},
     ]},
-    {k: 'value', t: 'Chuỗi giá trị', s: 'Tự nuôi hay thu mua nguyên liệu', d: 'Doanh nghiệp kiếm tiền ở khâu nào và biến nào quyết định biên.', items: [
-      {q: 'Doanh nghiệp kiếm tiền ở khâu nào?', id: 'sf-q-model', take: ['.business-models']},
-      {q: 'Nguyên liệu tự nuôi hay thu mua, biến nào quyết định biên?', id: 'sf-q-driver', take: ['ts-04']},
-    ]},
     {k: 'outlook', t: 'Triển vọng', s: 'Ba biến cần theo dõi', d: 'Ba biến cần theo dõi: số hoặc sự kiện gần nhất, hàm ý với doanh nghiệp, kỳ cần kiểm tiếp.', items: [
       {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'sf-q-outlook', take: ['ts-05'], old: 'ts-02'},
     ]},
