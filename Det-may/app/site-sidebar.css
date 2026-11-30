@@ -111,3 +111,5 @@ html[data-theme="dark"] .fs-sbchip.on{background:#25305f;border-color:#3a4680;co
 html[data-theme="dark"] .fs-navpath [aria-current]{color:#fff}
 @media (prefers-reduced-motion:reduce){.fs-sb,.fs-has-sidebar body{transition:none!important}}
 @media print{.fs-sb,.fs-strip{display:none!important}.fs-has-sidebar body{margin-left:0!important}}
+/* Nhúng trong website tổng (html.fs-embed): website tổng đã có logo ở menu trên → ẩn logo trong thanh, giữ nút thu gọn. */
+html.fs-embed .fs-sb-logo{visibility:hidden}
