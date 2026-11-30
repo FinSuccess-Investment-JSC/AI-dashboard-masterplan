@@ -531,7 +531,16 @@ button.pf-tk[aria-pressed=false]{opacity:.45;text-decoration:line-through}.pf-me
 :root[data-theme=dark] .pf-wf-t{background:#262c45}`;
   document.head.append(st);
 }
-window.SugarFinance = {build, engine: E, state: S};
+// 30/11/2026 (người dùng: "đưa dữ liệu ra chứ đừng nối link"): bản vẽ lại biên lợi nhuận ở Bức tranh ngành › Việt Nam,
+// thay thẻ dẫn sang Tài chính ngành (tab này chỉ dựng khi mở). Cùng engine, cùng công thức chart sugar-fin-margin; mọi nhóm, TTM.
+function marginTwin() {
+  const h = document.getElementById('chSgFinMargin'); if (!h || h.dataset.done || !window.ChartTypes) return; h.dataset.done = '1';
+  const x = sel(), L = E.labels('ttm'), r = n => E.ratio({m: n}, {m: 'revenue'}, x, 'ttm', 100).values;
+  chart(h, 'sugar-fin-margin-twin', L, [['gross', 'Biên gộp'], ['ebitda', 'Biên EBITDA'], ['npat', 'Biên LNST']].map(([m, n], k) => ({name: n, color: LINE[k], values: r(m)})), {unit: '%', digits: 1, zeroBase: false});
+  const c = h.closest('.card'); if (c && !c.querySelector('.pw-src')) { c.append(el('div', 'pw-src', `Nguồn: ${SRC}; tự tính`)); c.append(el('div', 'pw-src-note', `tổng lợi nhuận ÷ tổng doanh thu, TTM (4 quý gần nhất), cả ${x.length} mã ${esc(x.join(', '))} · cập nhật ${esc(D.captured.split('-').reverse().join('/'))}`)); }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marginTwin); else marginTwin();
+window.SugarFinance = {build, engine: E, state: S, marginTwin};
 // Tab lớn #mt14 do research-layout.js tạo; mở trang thẳng vào #mt14 thì dựng ngay.
 const p14 = document.querySelector('.majorpane[data-tab="mt14"]');
 if (p14 && !p14.hidden) build(p14);

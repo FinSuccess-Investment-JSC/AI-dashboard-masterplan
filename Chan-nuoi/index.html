@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
 <script src="app/sector-boot.js?v=555dd1c98235"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="app/chart-types.js?v=7e5926d8441a"></script>
+<script src="app/chart-types.js?v=75edcd9bd652"></script>
 <script src="../data/daily-data.js?v=293eac683185" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
@@ -18,10 +18,10 @@
 <script src="../data/livestock-public-data.js?v=ac40b763b120" defer></script>
 <script src="app/sector-visuals.js?v=600d63e56c74" defer></script>
 <script src="../data/company-quarterly.js?v=0a9271b93bb5" defer></script>
-<script src="app/livestock-config.js?v=f4c940934701" defer></script>
+<script src="app/livestock-config.js?v=b3cb26627176" defer></script>
 <script src="app/pkg-dashboard.js?v=825665c9ec7d" defer></script>
-<script src="app/hog-dashboard.js?v=93a4b43175ea" defer></script>
-<link rel="stylesheet" href="app/hog-dashboard.css?v=ad11b5e74763">
+<script src="app/hog-dashboard.js?v=5a138a411ea3" defer></script>
+<link rel="stylesheet" href="app/hog-dashboard.css?v=e08fdac701cd">
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -55,7 +55,7 @@
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/pkg-frame.js?v=85e9ec0dba1f" defer></script>
 <link rel="stylesheet" href="app/pkg-frame.css?v=505861e964ab">
-<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130-bo-cuc-rong-2"></script>
+<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130-bo-the-dan"></script>
 <script src="../data/site-nav.js?v=945dacd6f523"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=56951188f288"></script>
@@ -127,7 +127,7 @@
       </div>
       <div class="card" data-block-id="cn-h2" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Ngô và khô đậu tương đang đi cùng chiều?</div>
-        <div class="chart-sub">USD/tấn · theo tháng · giá nguyên liệu tham chiếu</div>
+        <div class="chart-sub">USD/tấn · theo tháng, 10 năm · giá nguyên liệu tham chiếu</div>
         <div id="chGrain"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-grain"></table></div></details>
       </div>
@@ -200,16 +200,34 @@
         <div class="chart-sub">% lượng nhập khẩu HS 0203</div>
         <div id="chImpOrigin"></div>
       </div>
-      <div class="card" data-block-id="cn-40" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-        <div class="chart-title">Dịch tả heo châu Phi</div>
-        <div class="chart-sub">sự kiện theo kỳ công bố</div>
-        <div id="asfEvents"></div>
+      <div class="card" data-block-id="cn-42" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Mỗi loại dịch bệnh tác động đến ngành qua kênh nào?</div>
+        <div class="chart-sub">nguồn cung heo · giá heo hơi · chi phí nuôi · ai chịu, ai hưởng</div>
+        <div id="cnDisease"></div>
       </div>
-      <div class="card" data-block-id="cn-h2b" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Ngô và khô đậu tương 10 năm</div>
-        <div class="chart-sub">USD/tấn hoặc quy đổi VND/tấn · theo tháng</div>
-        <div id="chGrain2"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-grain2"></table></div></details>
+      <div class="card" data-block-id="cn-41" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đợt dịch tả heo châu Phi 2025 đi vào tổng đàn và giá heo</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
+        <div id="chAsf"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-asf"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f1" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tổng đàn heo cuối kỳ so cùng kỳ</div>
+        <div class="chart-sub">% so cùng thời điểm năm trước · cầu thức ăn đi theo đàn</div>
+        <div id="chHerdF"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-herdf"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f2" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Cám chiếm bao nhiêu trong chi phí nuôi một con heo?</div>
+        <div class="chart-sub">triệu đ/con · heo 10 → 100 kg</div>
+        <div id="chCostMix"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-costmix"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h0" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá ngô và khô đậu tương</div>
+        <div class="chart-sub">USD/tấn · theo tháng · giá nguyên liệu tham chiếu</div>
+        <div id="chGrainH"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-grainh"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-s1" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Kinh tế một con heo: từ doanh thu đến lãi mô phỏng</div>

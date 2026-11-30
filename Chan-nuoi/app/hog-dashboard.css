@@ -36,3 +36,14 @@
 .hd-db{border-top:3px solid var(--hd-c)}.hd-db-sp{display:block;width:100%;height:30px;margin-top:4px}
 .hd-heat tbody td,.hd-sens tbody td{background:var(--hd-bg,transparent)!important;color:var(--hd-fg,inherit)!important}
 .hd-heat tbody tr,.hd-sens tbody tr{background:transparent!important}
+/* Ma trận dịch bệnh × kênh tác động (diseaseMatrix) */
+.dz-grid{display:grid;gap:6px;font-size:12.5px}
+.dz-row{display:grid;grid-template-columns:minmax(200px,1.5fr) repeat(3,minmax(0,1fr)) minmax(0,1.1fr);gap:8px;align-items:start;padding:8px 10px;border:1px solid var(--line,#e3e7f0);border-radius:10px;background:var(--card,#fff)}
+.dz-head{border:0;background:transparent;padding:0 10px;font:600 11px Inter,sans-serif;color:var(--muted,#6b7a90);text-transform:uppercase;letter-spacing:.04em}
+.dz-name b{display:block;font-size:13px}.dz-name small{display:block;color:var(--muted,#6b7a90);margin-top:2px;line-height:1.4}
+.dz-name em{display:block;margin-top:4px;font-style:normal;font-weight:600;color:#b3262d;font-size:12px}
+.dz-row small{display:block;line-height:1.4;margin-top:3px;color:var(--ink2,#3b4256)}
+.dz-chip{display:inline-block;border-radius:999px;padding:1px 9px;font-weight:700;font-size:12px}
+.dz-chip.dn{background:#fde8e4;color:#b3262d}.dz-chip.up{background:#e3f4ef;color:#1f7d68}.dz-chip.mix{background:#fff1d6;color:#8a5a00}.dz-chip.na{background:#eef0f5;color:#6b7a90}
+.dz-firm{color:var(--ink2,#3b4256);line-height:1.4}
+@media (max-width:860px){.dz-head{display:none}.dz-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dz-name{grid-column:1/-1}}

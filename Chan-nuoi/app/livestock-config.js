@@ -32,7 +32,7 @@ window.PKG = {
   // Bức tranh ngành chia sub-tab theo khâu sản phẩm (01 Thức ăn chăn nuôi · 02 Chăn nuôi heo), mỗi sub-tab có luồng Đầu vào → Sản xuất → Đầu ra;
   // nội dung không thuộc luồng (bản đồ, mô hình kinh doanh, mốc chính sách) về Tổng quan. Bỏ tab Chi phí & biên (#mt11) và Doanh nghiệp (#mt14 đổi tên).
   routes: [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']],
-  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-s1', 'cn-s2', 'cn-d1', 'cn-40', 'cn-10'],
+  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-s1', 'cn-s2', 'cn-d1', 'cn-42', 'cn-41', 'cn-f1', 'cn-h0', 'cn-10'],
   kpis: [
     {spark: 'spk-hog', series: 'hog', unit: 'nghìn đ/kg', digits: 1, ytd: false, color: C.red},
     {spark: 'spk-feed', series: 'feed', unit: 'nghìn tấn', digits: 0},
@@ -101,17 +101,17 @@ window.PKG = {
       {k: 'feed', t: 'Thức ăn chăn nuôi', d: 'Ngô, khô đậu nhập khẩu → nhà máy thức ăn → cám cho đàn heo, gia cầm.', asof: ASOF.feed, kpis: ['spk-soy', 'spk-feed', 'spk-pe'],
         flow: [['in', 'Đầu vào', 'Ngô, khô đậu tương nhập khẩu'], ['prod', 'Sản xuất', 'Sản lượng thức ăn gia súc'], ['out', 'Đầu ra', 'Cám cho đàn heo, gia cầm']], items: [
         {stage: 'in'},
-        {q: 'Ngô và khô đậu tương đang đi cùng chiều?', id: 'rf-q-input', meta: 'USD/tấn · World Bank Pink Sheet · 3 năm và 10 năm', take: ['cn-h2', 'cn-h2b']},
+        {q: 'Ngô và khô đậu tương đang đi cùng chiều?', id: 'rf-q-input', meta: 'USD/tấn · World Bank Pink Sheet · chọn số tháng ở ô Số kỳ', take: ['cn-h2']},
         {q: 'Nhập khẩu nguyên liệu thức ăn bao nhiêu?', id: 'rf-q-feedimp', meta: 'triệu USD · theo tháng (Hải quan)', take: ['cn-12']},
         {stage: 'prod'},
         {q: 'Sản lượng thức ăn chăn nuôi đang tăng hay giảm?', id: 'rf-q-feed', meta: '<b>sản lượng sản xuất</b> toàn ngành (NSO)', take: ['cn-11']},
         {stage: 'out'},
-        {link: ['#rf-q-herd', 'Chăn nuôi heo › 2.1', 'Cầu thức ăn đi theo tổng đàn heo', 'Tổng đàn cuối kỳ so cùng kỳ (NSO)']},
-        {link: ['#rf-q-sim', 'Chăn nuôi heo › 2.9', 'Giá cám trong giá thành một con heo', 'Mô phỏng doanh thu, chi phí, lãi theo giá heo và giá cám']}]},
+        {q: 'Cầu thức ăn đi theo tổng đàn heo thế nào?', id: 'rf-q-feed-herd', meta: '% so cùng kỳ · NSO, cùng số với Chăn nuôi heo › tổng đàn', take: ['cn-f1']},
+        {q: 'Cám chiếm bao nhiêu trong chi phí nuôi một con heo?', id: 'rf-q-feed-cost', meta: 'triệu đ/con · VCBS 11/05/2023 (lịch sử); mô phỏng theo giá hiện tại ở Chăn nuôi heo', take: ['cn-f2']}]},
       {k: 'heo', t: 'Chăn nuôi heo', d: 'Thức ăn, con giống, dịch bệnh → tổng đàn, xuất chuồng → giá heo hơi, cạnh tranh của thịt nhập khẩu, lãi một con heo.', asof: ASOF.heo, kpis: ['spk-hog', 'spk-herd', 'spk-pigout'],
         flow: [['in', 'Đầu vào', 'Giá thức ăn'], ['prod', 'Sản xuất', 'Tổng đàn và heo xuất chuồng'], ['out', 'Đầu ra', 'Giá heo hơi, thịt cạnh tranh, lãi một con heo']], items: [
         {stage: 'in'},
-        {link: ['#rf-q-input', 'Thức ăn chăn nuôi › 1.1', 'Giá ngô, khô đậu tương', 'Thức ăn chiếm phần lớn giá thành heo']},
+        {q: 'Giá ngô, khô đậu tương — nguyên liệu chính của cám — đang đi hướng nào?', id: 'rf-q-hog-grain', meta: 'USD/tấn · World Bank Pink Sheet, cùng số với Thức ăn chăn nuôi', take: ['cn-h0']},
         {stage: 'prod'},
         {q: 'Tổng đàn heo cuối kỳ tăng bao nhiêu so với cùng kỳ?', id: 'rf-q-herd', meta: 'số tồn cuối tháng · % so cùng kỳ, NSO ước tính', take: ['cn-21h']},
         {q: 'Sản lượng heo hơi xuất chuồng tăng hay giảm?', id: 'rf-q-out', meta: 'dòng chảy trong kỳ · NSO', take: ['cn-22h']},
@@ -125,7 +125,8 @@ window.PKG = {
         {q: 'Một con heo lãi bao nhiêu, giá heo và giá cám đổi thì lãi đổi thế nào?', id: 'rf-q-sim', meta: '<b>mô phỏng</b> · preset lịch sử VCBS hoặc số tự nhập · các yếu tố khác giữ cố định', take: ['cn-s1', 'cn-s2']},
         // 28/11/2026 (người dùng yêu cầu): dịch tả heo châu Phi đưa xuống cuối sub-tab.
         {grp: 'Rủi ro dịch bệnh'},
-        {q: 'Dịch tả heo châu Phi đang ở mức nào?', id: 'rf-q-asf', meta: 'sự kiện có kỳ và nguồn · lũy kế ghi riêng', take: ['cn-40']}]},
+        {q: 'Mỗi loại dịch bệnh tác động đến ngành thế nào?', id: 'rf-q-asf', meta: 'theo loại dịch: nguồn cung, giá heo, chi phí, ai chịu · đặc điểm bệnh theo WOAH', take: ['cn-42']},
+        {q: 'Đợt dịch tả heo châu Phi 2025 đã đi vào tổng đàn và giá heo ra sao?', id: 'rf-q-asf-2025', meta: '% so cùng kỳ · tổng đàn NSO, giá heo WiData · số ổ dịch, heo tiêu hủy ở bảng', take: ['cn-41']}]},
       // 28/11/2026 (khung chuẩn Điện): Chính sách là sub-tab cuối của Bức tranh ngành, như Điện › 06 Chính sách.
       {k: 'policy', t: 'Chính sách', d: 'Văn bản và sự kiện có thể đổi giá thành hoặc nguồn cung của cả chuỗi.', asof: ASOF.policy, items: [
         {q: 'Mốc nào có thể đổi giá thành hoặc nguồn cung?', id: 'rf-q-policy', meta: '● đã ban hành / sự kiện · ngày hiệu lực', take: ['cn-52']}]},
