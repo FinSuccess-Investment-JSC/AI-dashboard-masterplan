@@ -133,6 +133,10 @@ function toc() {
     box.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); goTo(list[+a.dataset.i].box); document.body.classList.remove('pv-toc-open'); });
   };
   const spy = () => { let cur = -1; list.forEach((x, i) => { const r = x.box.getBoundingClientRect(); if (r.height && r.top < 160) cur = i; }); box.querySelectorAll('a').forEach((a, i) => a.classList.toggle('on', i === cur)); };
+  // 30/11/2026: màn 1960–2100px có sidebar → mục lục cố định đè mép phải nội dung; đè thì ẩn, dùng nút ☰ Mục lục.
+  const clash = () => { const c = document.querySelector('.container.wrap') || document.querySelector('.majorpane.active'); if (!c) return;
+    document.body.classList.toggle('pv-toc-clash', c.getBoundingClientRect().right > innerWidth - 232); };
+  clash(); addEventListener('resize', clash);
   build(); addEventListener('scroll', spy, {passive: true});
   // Trang dựng lại khung sau khi tải (vd. Dầu khí phát 'oil:frame'): dựng lại mục lục theo sub-tab đang mở.
   addEventListener('oil:frame', () => [200, 1500].forEach(t => setTimeout(build, t)));

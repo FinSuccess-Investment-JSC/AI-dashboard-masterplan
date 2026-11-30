@@ -152,12 +152,12 @@ const models=ph?[
  ['GEG · HDG · TTA','Năng lượng tái tạo','Điện mặt trời và điện gió bán theo giá FIT hoặc khung giá chuyển tiếp; rủi ro chính là cắt giảm công suất, đàm phán lại giá và thanh toán chậm. Dự án mới phụ thuộc Quy hoạch điện VIII và cơ chế DPPA.'],
  ['PC1 · TV2 · GEX','Xây lắp, tư vấn & thiết bị lưới','Hưởng lợi từ vốn đầu tư truyền tải, phân phối và nguồn mới theo Quy hoạch điện VIII. Doanh thu ghi nhận theo tiến độ hợp đồng; backlog và tốc độ giải ngân của EVN/NPT quyết định tăng trưởng.']
 ]:oil?[
- ['GAS','Khí & hạ tầng','Thu gom, xử lý, vận chuyển và kinh doanh khí; kết nối nguồn khí trong nước, LNG với điện, đạm và công nghiệp. Doanh thu gồm giá khí × sản lượng và dịch vụ hạ tầng. Cơ cấu nguồn và điều khoản giá quyết định phần biên giữ lại.'],
- ['BSR','Lọc hóa dầu','Mua dầu thô, chế biến thành xăng, diesel và sản phẩm khác tại Dung Quất. Thu nhập phụ thuộc chênh lệch giá sản phẩm–nguyên liệu, cơ cấu dầu đầu vào và chi phí chế biến. Bảo dưỡng và đánh giá hàng tồn kho có thể làm lợi nhuận quý biến động.'],
- ['PLX','Phân phối xăng dầu','Mua và phân phối xăng dầu qua hệ thống bán buôn, bán lẻ. Quy mô bán và phần biên trên mỗi lít quan trọng hơn riêng giá dầu. Cơ chế điều hành giá, độ trễ giá vốn và vòng quay tồn kho cùng ảnh hưởng lợi nhuận.'],
- ['PVD','Khoan & dịch vụ giếng','Cho thuê giàn khoan và cung cấp dịch vụ kỹ thuật giếng. Doanh thu khoan hình thành từ số ngày hoạt động và đơn giá thuê; chi phí cố định khiến hiệu suất sử dụng giàn tác động mạnh tới lợi nhuận. Hợp đồng mới thường đi sau quyết định đầu tư thượng nguồn.'],
- ['PVS','Dịch vụ kỹ thuật & EPCI','Thiết kế, mua sắm, chế tạo, lắp đặt công trình dầu khí và cung cấp các dịch vụ kỹ thuật. Doanh thu dự án ghi nhận theo tiến độ; dòng tiền phụ thuộc nghiệm thu và thanh toán. Kho nổi và liên doanh có cơ chế ghi nhận lợi nhuận riêng.'],
- ['PVT','Vận tải dầu, khí & hóa chất','Khai thác đội tàu theo hợp đồng dài hạn hoặc thị trường giao ngay. Doanh thu dựa trên cước và ngày khai thác; lợi nhuận còn phụ thuộc nhiên liệu, khấu hao, lãi vay và thời gian tàu ngừng hoạt động. Giá dầu tăng không tự đồng nghĩa lợi nhuận tăng.']
+ ['PVS · PVD · PVB','Dịch vụ thượng nguồn','Khoan (PVD), EPCI – kho nổi – cảng dịch vụ (PVS), bọc ống (PVB). Doanh thu đi theo vốn đầu tư mỏ: hợp đồng ký trước, ghi nhận theo ngày giàn hoạt động và tiến độ dự án.'],
+ ['GAS · CNG','Khí','Thu gom, vận chuyển, bán khí, LPG, LNG (GAS); CNG bán khí nén cho công nghiệp. Giá khí neo giá dầu; phần biên giữ lại do cơ cấu nguồn và cước đường ống quyết định.'],
+ ['PVT · PVP','Vận tải dầu khí','Đội tàu dầu thô, sản phẩm, LPG cho thuê định hạn hoặc chạy chuyến. Lợi nhuận theo cước và ngày khai thác, không theo giá dầu; bán tàu cũ tạo lãi bất thường.'],
+ ['BSR','Lọc dầu','Mua dầu thô, bán xăng, diesel từ Dung Quất. Lãi theo crack spread (giá sản phẩm − dầu thô); tồn kho làm lợi nhuận quý lệch theo chiều giá dầu.'],
+ ['PLX · OIL','Phân phối xăng dầu','Bán buôn, bán lẻ theo giá điều hành. Biên tính trên mỗi lít và vòng quay tồn kho; giá dầu giảm nhanh gây lỗ tồn kho trong kỳ.'],
+ ['PLC · PET','Hóa dầu & thương mại khác','PLC bán dầu nhờn, nhựa đường (đầu vào là dầu gốc nhập); PET phân phối thiết bị điện tử và dịch vụ dầu khí, biên mỏng.']
 ]:bank?[
  ['VCB · CTG · BID','Ngân hàng thương mại','Huy động vốn và cung cấp tín dụng, thanh toán cùng dịch vụ tài chính. Cơ cấu khách hàng và kỳ hạn tái định giá quyết định NIM; chi phí dự phòng và vốn an toàn giới hạn phần lợi nhuận có thể giữ lại.'],
  ['TCB · VPB · MBB','Ngân hàng & hệ sinh thái','Ngoài tín dụng, thu nhập có thể đến từ thanh toán, phân phối sản phẩm tài chính và công ty con. Cần tách thu nhập thường xuyên với thu nhập đầu tư hoặc khoản một lần; không coi các ngân hàng trong nhóm có cùng mức rủi ro.'],
