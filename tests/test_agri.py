@@ -85,14 +85,48 @@ class SeedImport(unittest.TestCase):
 
     def test_no_yoy_without_base(self):
         # chuỗi lịch sử: tháng đầu tiên không có kỳ gốc → không tính so cùng kỳ
-        S = B.series(self.pink, B.load(B.RAW / 'customs-monthly.json'), None)
-        first = S['cu_exp_coffee']['records'][0]['date']
+        S = B.series(self.pink, B.load(B.RAW / 'customs-monthly.json'), None, B.load(B.RAW / 'agri-customs.json'))
+        first = S['hq_x_coffee']['records'][0]['date']
         prev = f"{int(first[:4]) - 1}{first[4:]}"
-        self.assertNotIn(prev, {r['date'] for r in S['cu_exp_coffee']['records']})
+        self.assertNotIn(prev, {r['date'] for r in S['hq_x_coffee']['records']})
 
     def test_liveweight_unit(self):
         o = B.one(self.F, product='Thịt lợn hơi', metric_id='liveweight_output', geo_id='VN')
         self.assertEqual(o, 5415000)
+
+
+class CustomsReader(unittest.TestCase):
+    """fetch_agri_customs.py: chỉ lấy cột tháng; dòng con tách riêng; dòng chỉ có trị giá không có lượng."""
+    def test_row_parsing(self):
+        spec2 = importlib.util.spec_from_file_location('fac', ROOT / 'scripts/fetch_agri_customs.py')
+        M = importlib.util.module_from_spec(spec2)
+        spec2.loader.exec_module(M)
+        lines = [' 2 Hàng rau quả USD  534.096.975  2.056.284.7230,8 22,1',
+                 ' 4 Cà phê Tấn  189.894  822.538.422  782.017  3.578.105.898-15,2 -17,5 11,7 -9,8',
+                 ' 9 Sắn và các sản phẩm từ sắn Tấn  256.547  87.025.525  1.594.530  544.561.576-51,8 -53,9 -0,5 12,1',
+                 '- Sắn Tấn  162.382  40.757.190  671.249  154.255.605-26,7 -18,9 30,9 57,8']
+        class P:
+            def __init__(self, t): self.t = t
+            def extract_text(self): return self.t
+        class R:
+            def __init__(self, _): self.pages = [P('\n'.join(lines))]
+        old = M.pypdf.PdfReader
+        M.pypdf.PdfReader = R
+        try:
+            t = M.parse('x.pdf')
+        finally:
+            M.pypdf.PdfReader = old
+        g = lambda k: M.get(t, M.SPEC[k][1], M.SPEC[k][3])
+        self.assertEqual(g('x_fruit'), (None, 534096975))
+        self.assertEqual(g('x_coffee'), (189894, 822538422))
+        self.assertEqual(g('x_cassava'), (256547, 87025525))
+        self.assertEqual(g('x_cassava_raw'), (162382, 40757190))
+
+    def test_history_matches_shared_bot(self):
+        rows, _, _ = B.read_seed()
+        F = B.normalize(rows)
+        c = {x['id']: x for x in B.checks(F, None, B.load(B.RAW / 'customs-monthly.json'), B.load(B.RAW / 'agri-customs.json'))}
+        self.assertTrue(c['customs_reader_matches_bot']['ok'], c['customs_reader_matches_bot']['detail'])
 
 
 class SeedValidation(unittest.TestCase):
