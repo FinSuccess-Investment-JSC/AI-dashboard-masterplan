@@ -1,0 +1,433 @@
+{
+ "cluster_id": "hiepphuoc",
+ "as_of": "2026-11-30",
+ "channels": [
+  {
+   "id": "soai_rap",
+   "name": "Luồng Soài Rạp (sông Nhà Bè → Soài Rạp → cửa biển)",
+   "depth_m": -8.5,
+   "depth_note": "Khoảng 8,5 m theo công bố hàng hải hiện hành của Cảng vụ Hàng hải TP.HCM; tiếp nhận tàu container/đa năng ~30.000–60.000 DWT, tàu lớn hơn phải giảm tải hoặc chờ triều (biên độ triều 2–3 m). Luồng dài 66,6 km, rộng 140–170 m theo quy hoạch chi tiết. VIMC (6/2026) đề xuất nạo vét lên ~12 m cho tàu 50.000 DWT đầy tải / 70.000 DWT giảm tải. Thiết kế cũ (giai đoạn 2 nạo vét) -9,5 m nhưng bồi lắng nhanh. TCHP công bố luồng -9 m hải đồ, nạo vét xong 7/2024.",
+   "ref_date": "2026-06-03",
+   "src": "https://tuoitre.vn/de-xuat-nao-vet-luong-hang-hai-soai-rap-de-nang-cao-nang-luc-khai-thac-cang-20260603155603176.htm"
+  }
+ ],
+ "terminals": [
+  {
+   "id": "tan_cang_hiep_phuoc",
+   "name": "Tân Cảng – Hiệp Phước (TCHP)",
+   "alias": [
+    "Tan Cang – Hiep Phuoc Terminal",
+    "TCHP"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Soài Rạp (bến sà lan trên sông Đồng Điền)",
+   "bank": "right",
+   "upstream_order": 1,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Tân Cảng – Hiệp Phước",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-hiep-phuoc-terminal-tchp",
+     "as_of": "2025"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 420,
+   "area_ha": 17,
+   "cap_teu": 650000,
+   "cap_ton": null,
+   "channel_depth_m": -9.0,
+   "berth_depth_m": -11.3,
+   "max_dwt": 50000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": 10.5,
+   "mother_vessel": false,
+   "routes": "intra-Asia (Trung Quốc, Campuchia...)",
+   "services": 7,
+   "cod": "2014-12",
+   "note": "Cảng vệ tinh của Cát Lái; 2 bến chính trên Soài Rạp + 5 bến sà lan. Chiều dài bến: trang SNP ghi 420 m, VPA/FPTS ghi 660 m (lệch nguồn). Có 7 tuyến định kỳ trước khi thêm tuyến CVC1 (10/2025). Hiệu suất 2024 ~23% công suất (VPA/FPTS). Thứ tự thượng-hạ lưu giữa 3 cảng Hiệp Phước chưa xác minh.",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-hiep-phuoc-terminal-tchp",
+     "what": "diện tích, bến, độ sâu, 50.000 DWT, 650.000 TEU/năm, ngày thành lập/khai trương",
+     "date": "2025"
+    },
+    {
+     "url": "https://saigonnewport.com.vn/en/article/operation-news/continuing-the-journey-of-connectivity-and-service-quality-affirmation-at-tan-cang-hiep-phuoc-terminal-with-the-cvc1-service-route-elevating-international-service-standards.html",
+     "what": "7 tuyến định kỳ + CVC1, thuộc SNP",
+     "date": "2025-10-06"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "660 m, 0,65 triệu TEU/năm, hiệu suất 2024 23%",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "spct",
+   "name": "Cảng Container Trung tâm Sài Gòn (SPCT)",
+   "alias": [
+    "Saigon Premier Container Terminal",
+    "DP World Saigon"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Soài Rạp",
+   "bank": "right",
+   "upstream_order": 2,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "DP World (SPCT)",
+   "owners": [
+    {
+     "name": "DP World",
+     "ticker": null,
+     "direct_pct": 80,
+     "indirect_pct": null,
+     "effective_pct": 80,
+     "method": "JV",
+     "src": "https://en.portnews.ru/news/18021",
+     "as_of": "2009"
+    },
+    {
+     "name": "Công ty Phát triển Công nghiệp Tân Thuận (IPC)",
+     "ticker": null,
+     "direct_pct": 20,
+     "indirect_pct": null,
+     "effective_pct": 20,
+     "method": "JV",
+     "src": "https://en.portnews.ru/news/18021",
+     "as_of": "2009"
+    }
+   ],
+   "berths": 3,
+   "berth_length_m": 500,
+   "area_ha": 40,
+   "cap_teu": 1000000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 50000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": "2009-10",
+   "note": "Bờ tây sông Soài Rạp, KCN Hiệp Phước. Giai đoạn 1: bến 500 m, 5 cẩu bờ, 13 RTG. Quy hoạch đủ 3 bến/950 m/40 ha, công suất thiết kế 1,5 triệu TEU khi hoàn thiện; 2022 xếp dỡ >82.000 xe (RoRo). VPA/FPTS: công suất khai thác 1 triệu TEU/năm, hiệu suất container 2024 ~0%. Tỷ lệ sở hữu theo thông tin năm 2009.",
+   "src": [
+    {
+     "url": "https://en.portnews.ru/news/18021",
+     "what": "DP World 80% / IPC 20%, bến 500 m giai đoạn 1",
+     "date": "2009-08-14"
+    },
+    {
+     "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/longform-cang-bien-tphcm-vai-tro-quan-trong-thuc-day-phat-trien-kinh-te-dat-nuoc-98681.html",
+     "what": "3 bến, 950 m, 40 ha, 50.000 DWT, 1,5 triệu TEU thiết kế, 82.000 xe 2022",
+     "date": "2024-07-24"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "500 m, 1 triệu TEU/năm, hiệu suất 2024 0%",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "sgp_hiep_phuoc",
+   "name": "Cảng Sài Gòn – Hiệp Phước",
+   "alias": [
+    "Saigon Port – Hiep Phuoc"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Soài Rạp",
+   "bank": "right",
+   "upstream_order": 3,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "bulk",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Sài Gòn (SGP)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 65.45,
+     "effective_pct": 65.45,
+     "method": "other",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 800,
+   "area_ha": null,
+   "cap_teu": 650000,
+   "cap_ton": 8700000,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": 4000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cảng do SGP trực tiếp sở hữu và vận hành (không phải liên doanh); VIMC nắm 65,45% SGP nên lợi ích kinh tế gián tiếp 65,45%. Nhận hàng di dời từ Nhà Rồng – Khánh Hội và Tân Thuận (nhường đất cầu Thủ Thiêm 4). Sản lượng 2024 chỉ 0,24 triệu tấn so công suất 8,7 triệu tấn do luồng Soài Rạp bồi lắng, hạ tầng kết nối yếu.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "650k TEU/năm, 8,7 triệu tấn/năm, tàu 4.000 TEU, 0,24 triệu tấn 2024, VIMC 65,45%",
+     "date": "2025-08-13"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "800 m, hiệu suất container 2024 0%",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "long_an_intl",
+   "name": "Cảng Quốc tế Long An",
+   "alias": [
+    "Long An International Port",
+    "LAIP",
+    "Cảng Long An"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "Sông Soài Rạp (hạ lưu, Cần Giuộc)",
+   "bank": "right",
+   "upstream_order": 4,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Quản lý và Khai thác Cảng Quốc tế Long An",
+   "owners": [
+    {
+     "name": "Tập đoàn Đồng Tâm (Dongtam Group)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other",
+     "src": "https://www.maritimegateway.com/long-an-international-port-connects-7-berths/",
+     "as_of": "2023"
+    }
+   ],
+   "berths": 7,
+   "berth_length_m": 1670,
+   "area_ha": 147,
+   "cap_teu": 510000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 70000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": "2023-06",
+   "note": "Chủ đầu tư Đồng Tâm (tư nhân, chưa niêm yết; tỷ lệ chưa công bố). Hợp long 7 bến 24/6/2023 và khai trương dịch vụ container; hải quan cửa khẩu cảng từ 15/3/2025. Quy hoạch khu 1.935 ha; mở rộng lên 10 bến, 2.368 m, tàu 100.000 DWT; mục tiêu 1 triệu TEU vào 2030. Công suất 510.000 TEU/năm theo FPTS.",
+   "src": [
+    {
+     "url": "https://baodautu.vn/cang-quoc-te-long-an-hop-long-7-cau-cang-hoan-thien-toan-bo-vao-thang-62024-d192580.html",
+     "what": "Đồng Tâm, 147 ha cảng/1.935 ha khu, 7 bến 1.670 m, mở rộng 2.368 m/100.000 DWT, vốn >500 triệu USD",
+     "date": "2023-06-24"
+    },
+    {
+     "url": "https://www.maritimegateway.com/long-an-international-port-connects-7-berths/",
+     "what": "70.000 DWT, sản lượng 2021–2022, mục tiêu 1 triệu TEU 2030",
+     "date": "2023-06-29"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "công suất 510 nghìn TEU/năm, tàu 4.000 TEU, khai thác container từ 2023",
+     "date": "2025-04"
+    }
+   ]
+  }
+ ],
+ "throughput": [
+  {
+   "id": "sgp_hiep_phuoc",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": null,
+   "ton": 240000,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Tổng hàng thông qua cảng Sài Gòn – Hiệp Phước",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+   "date": "2025-08-13"
+  },
+  {
+   "id": "long_an_intl",
+   "period": "2021",
+   "ptype": "Y",
+   "teu": null,
+   "ton": 2000000,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Tổng hàng (giai đoạn vừa xây vừa khai thác)",
+   "src": "https://www.maritimegateway.com/long-an-international-port-connects-7-berths/",
+   "date": "2023-06-29"
+  },
+  {
+   "id": "long_an_intl",
+   "period": "2022",
+   "ptype": "Y",
+   "teu": null,
+   "ton": 2200000,
+   "yoy_pct": 10.0,
+   "status": "actual",
+   "scope": "Tổng hàng",
+   "src": "https://www.maritimegateway.com/long-an-international-port-connects-7-berths/",
+   "date": "2023-06-29"
+  }
+ ],
+ "projects": [
+  {
+   "id": "long_an_exp",
+   "terminal_id": "long_an_intl",
+   "name": "Mở rộng Cảng Quốc tế Long An lên 10 bến (2.368 m, tàu 100.000 DWT)",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "tổng dự án >500 triệu USD (cả cảng + kho bãi)",
+   "start": null,
+   "cod": "2030 (mục tiêu 1 triệu TEU)",
+   "owners_note": "Đồng Tâm",
+   "src": "https://www.maritimegateway.com/long-an-international-port-connects-7-berths/",
+   "date": "2023-06-29"
+  },
+  {
+   "id": "soai_rap_12m",
+   "terminal_id": null,
+   "name": "Đề xuất nạo vét luồng Soài Rạp lên ~12 m (50.000 DWT đầy tải / 70.000 DWT giảm tải)",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": null,
+   "cod": null,
+   "owners_note": "VIMC đề xuất Bộ Xây dựng và Cục Hàng hải và Đường thủy VN (6/2026)",
+   "src": "https://tuoitre.vn/de-xuat-nao-vet-luong-hang-hai-soai-rap-de-nang-cao-nang-luc-khai-thac-cang-20260603155603176.htm",
+   "date": "2026-06-03"
+  }
+ ],
+ "hinterland": [
+  {
+   "id": "kcn_hiep_phuoc",
+   "name": "KCN Hiệp Phước (GĐ1 311,4 ha, GĐ2 597 ha)",
+   "type": "kcn",
+   "operator": "CTCP KCN Hiệp Phước",
+   "ticker": "HPI",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tan_cang_hiep_phuoc",
+    "spct",
+    "sgp_hiep_phuoc"
+   ],
+   "note": "Ba cảng Hiệp Phước nằm trong/ven KCN. Quy hoạch tổng ~2.000 ha gồm GĐ3 ~1.000 ha chưa triển khai; GĐ1 lấp đầy >90%.",
+   "src": "https://simplize.vn/co-phieu/HPI"
+  },
+  {
+   "id": "ct_ben_luc_long_thanh",
+   "name": "Cao tốc Bến Lức – Long Thành (~58 km, 4 làn)",
+   "type": "highway",
+   "operator": "VEC",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "long_an_intl",
+    "tan_cang_hiep_phuoc",
+    "spct",
+    "sgp_hiep_phuoc"
+   ],
+   "note": "Khai thác toàn tuyến từ 1/10/2026 (cầu dây văng Bình Khánh, Phước Khánh hoàn thành); nối Long An – Nam TP.HCM – Đồng Nai/sân bay Long Thành, giao Vành đai 3.",
+   "src": "https://baodauthau.vn/thong-xe-ky-thuat-va-dua-vao-khai-thac-toan-tuyen-cao-toc-ben-luc-long-thanh-tu-ngay-1102026-post208546.html"
+  },
+  {
+   "id": "vanh_dai_3_hp",
+   "name": "Vành đai 3 – đoạn nối cao tốc Trung Lương với KCN Hiệp Phước",
+   "type": "highway",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tan_cang_hiep_phuoc"
+   ],
+   "note": "Thông xe 30/4/2025, dự kiến hoàn chỉnh cuối 2026; mở rộng đường Nguyễn Hữu Thọ (theo SNP).",
+   "src": "https://saigonnewport.com.vn/en/article/operation-news/continuing-the-journey-of-connectivity-and-service-quality-affirmation-at-tan-cang-hiep-phuoc-terminal-with-the-cvc1-service-route-elevating-international-service-standards.html"
+  },
+  {
+   "id": "tchp_empty_depot",
+   "name": "Depot rỗng cạnh TCHP + giao thẳng (GNTT) TCHP–Cát Lái",
+   "type": "depot",
+   "operator": "Tân Cảng Sài Gòn",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tan_cang_hiep_phuoc"
+   ],
+   "note": "Quản lý container rỗng bằng hệ thống ECM.",
+   "src": "https://saigonnewport.com.vn/en/article/operation-news/continuing-the-journey-of-connectivity-and-service-quality-affirmation-at-tan-cang-hiep-phuoc-terminal-with-the-cvc1-service-route-elevating-international-service-standards.html"
+  }
+ ]
+}

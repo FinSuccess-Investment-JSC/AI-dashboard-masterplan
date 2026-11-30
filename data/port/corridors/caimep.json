@@ -1,0 +1,1949 @@
+{
+ "cluster_id": "caimep",
+ "as_of": "2026-11-30",
+ "channels": [
+  {
+   "id": "vt_thivai_0_cmit",
+   "name": "Luồng Vũng Tàu – Thị Vải: đoạn phao 0 → CMIT (30,5 km)",
+   "depth_m": -15.5,
+   "depth_note": "Cao độ đáy -15,5 m, rộng đáy 350 m; dự án 1.414 tỷ khởi công 18/2/2023, đã đưa vào khai thác (tàu 160–200 nghìn DWT không phụ thuộc thủy triều)",
+   "ref_date": "2025-12-17",
+   "src": "https://nhandan.vn/cung-co-vi-the-tren-ban-do-hang-hai-quoc-te-post930820.html"
+  },
+  {
+   "id": "cmit_tcit",
+   "name": "Luồng đoạn thượng lưu CMIT → TCIT/TCCT (3,2 km)",
+   "depth_m": -14.0,
+   "depth_note": "Cao độ đáy -14 m, rộng 250–310 m (thiết kế dự án nâng cấp)",
+   "ref_date": "2023-02-18",
+   "src": "https://www.sggp.org.vn/nang-cap-luong-duong-thuy-cai-mep-thi-vai-post679202.html"
+  },
+  {
+   "id": "tcit_phuocan",
+   "name": "Luồng đoạn TCIT/TCCT → Phước An → Vedan Phước Thái",
+   "depth_m": null,
+   "depth_note": "Thiết kế cho tàu 60.000 DWT đầy tải một chiều; thêm 2 làn một chiều 170 m cho tàu đến 50.000 DWT",
+   "ref_date": "2025-12-17",
+   "src": "https://nhandan.vn/cung-co-vi-the-tren-ban-do-hang-hai-quoc-te-post930820.html"
+  },
+  {
+   "id": "cluster_summary",
+   "name": "Cụm Cái Mép – Thị Vải (mô tả chung)",
+   "depth_m": -15.5,
+   "depth_note": "Luồng -14 m đến -15,5 m, đã đón tàu đến 234.000 DWT",
+   "ref_date": "2026-03-05",
+   "src": "https://en.sggp.org.vn/ports-accelerate-thanks-to-infrastructure-links-post124343.html"
+  },
+  {
+   "id": "can_gio_channel_proposal",
+   "name": "Luồng phục vụ cảng Cần Giờ (đề xuất)",
+   "depth_m": -18.5,
+   "depth_note": "ĐỀ XUẤT của VIMC, chưa triển khai: tối thiểu -18,5 m, hai làn",
+   "ref_date": "2026-11-06",
+   "src": "https://vcci.com.vn/news/vimc-kien-nghi-dung-von-ngan-sach-nang-cap-luong-hang-hai-phuc-vu-sieu-cang-can-gio"
+  }
+ ],
+ "terminals": [
+  {
+   "id": "go_dau",
+   "name": "Cảng Gò Dầu (A & B)",
+   "alias": [
+    "Go Dau Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải (thượng lưu)",
+   "bank": null,
+   "upstream_order": 1,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Đồng Nai",
+   "owners": [
+    {
+     "name": "CTCP Cảng Đồng Nai",
+     "ticker": "PDN",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/PDN_Baocaothuongnien_2023.pdf",
+     "as_of": "2023"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Khu cảng Gò Dầu A & B (Phước Thái, Đồng Nai) do Cảng Đồng Nai quản lý; hàng tổng hợp, thép, VLXD. Đang làm bến B6 (Gò Dầu B GĐ2). Số bến/cỡ tàu các nguồn không thống nhất (10.000–30.000 DWT) nên để trống.",
+   "src": [
+    {
+     "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/PDN_Baocaothuongnien_2023.pdf",
+     "what": "PDN quản lý cảng Gò Dầu A&B",
+     "date": "2024"
+    }
+   ]
+  },
+  {
+   "id": "phuoc_an",
+   "name": "Cảng Phước An",
+   "alias": [
+    "Phuoc An Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 2,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Đầu tư Cảng Phước An",
+   "owners": [
+    {
+     "name": "CTCP Đầu tư và Khai thác Cảng Dầu khí Phước An",
+     "ticker": "PAP",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - chủ đầu tư; hợp tác khai thác với Tân Cảng Sài Gòn",
+     "src": "https://theinvestor.vn/southern-vietnam-port-phuoc-an-welcomes-first-sitc-container-vessel-d15112.html",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2025-02",
+   "note": "Cảng tổng hợp/container phía Đồng Nai (Nhơn Trạch). Báo chí nêu được chấp thuận đón tàu 80.000 DWT (chưa kiểm chứng văn bản gốc). Luồng đoạn TCIT→Phước An thiết kế tàu 60.000 DWT đầy tải một chiều.",
+   "src": [
+    {
+     "url": "https://doanhnhan.baophapluat.vn/cang-phuoc-an-duoc-chap-thuan-tiep-nhan-tau-trong-tai-80-000-dwt.html",
+     "what": "chấp thuận tàu 80.000 DWT (tiêu đề bài)",
+     "date": null
+    },
+    {
+     "url": "https://www.sggp.org.vn/nang-cap-luong-duong-thuy-cai-mep-thi-vai-post679202.html",
+     "what": "luồng TCIT→Phước An 60.000 DWT",
+     "date": "2023-02-18"
+    },
+    {
+     "url": "https://theinvestor.vn/southern-vietnam-port-phuoc-an-welcomes-first-sitc-container-vessel-d15112.html",
+     "what": "quy mô toàn dự án, GĐ1, hợp tác SNP",
+     "date": "2025-04-01"
+    }
+   ]
+  },
+  {
+   "id": "dam_phu_my",
+   "name": "Cảng chuyên dùng Đạm Phú Mỹ",
+   "alias": [
+    "Phu My Fertilizer jetty"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 3,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "bulk",
+    "liquid"
+   ],
+   "status": "operating",
+   "commercial": false,
+   "operator": "Tổng Công ty Phân bón và Hóa chất Dầu khí (PVFCCo)",
+   "owners": [
+    {
+     "name": "PVFCCo",
+     "ticker": "DPM",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other",
+     "src": null,
+     "as_of": null
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cảng chuyên dùng của Nhà máy Đạm Phú Mỹ (urê, amoniac). Chưa tìm được thông số công bố.",
+   "src": []
+  },
+  {
+   "id": "ptsc_phu_my",
+   "name": "Cảng PTSC Phú Mỹ",
+   "alias": [
+    "PTSC Phu My Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 4,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "bulk",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Dịch vụ Dầu khí Tổng hợp Phú Mỹ",
+   "owners": [
+    {
+     "name": "Tổng CTCP Dịch vụ Kỹ thuật Dầu khí (PTSC)",
+     "ticker": "PVS",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://www.ptsc.com.vn/en-US/ptsc-phu-my-port",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 385,
+   "area_ha": 26.5,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 80000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": 14.5,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cầu chính 385 m (tàu 80.000 DWT, mớn 14,5 m) + bến tàu/sà lan 320 m (tàu 4.500 DWT). Nông sản, than, phân bón, thép, hàng siêu trường siêu trọng.",
+   "src": [
+    {
+     "url": "https://www.ptsc.com.vn/en-US/ptsc-phu-my-port",
+     "what": "thông số cầu cảng, loại hàng",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "lng_thi_vai",
+   "name": "Kho cảng LNG Thị Vải",
+   "alias": [
+    "Thi Vai LNG Terminal"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 5,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "liquid"
+   ],
+   "status": "operating",
+   "commercial": false,
+   "operator": "Tổng Công ty Khí Việt Nam (PV GAS)",
+   "owners": [
+    {
+     "name": "PV GAS",
+     "ticker": "GAS",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://tapchicongthuong.vn/khanh-thanh-kho-cang-lng-lon-nhat-tai-viet-nam-112981.htm",
+     "as_of": "2023"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": 1000000,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 100000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2023",
+   "note": "Kho LNG đầu tiên của VN: bồn 180.000 m3, 1 triệu tấn LNG/năm (GĐ2 dự kiến 3 triệu tấn/năm), tàu LNG đến 100.000 tấn; chạy thử xong 30/7/2023.",
+   "src": [
+    {
+     "url": "https://tapchicongthuong.vn/khanh-thanh-kho-cang-lng-lon-nhat-tai-viet-nam-112981.htm",
+     "what": "khánh thành, công suất, cỡ tàu",
+     "date": "2023"
+    }
+   ]
+  },
+  {
+   "id": "posco_port",
+   "name": "Cảng thép Posco (Thị Vải)",
+   "alias": [
+    "Posco Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 6,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "bulk",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": false,
+   "operator": "Công ty TNHH Korea Express Cảng Sài Gòn (xếp dỡ, logistics)",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cảng chuyên dùng hàng thép của Posco; Korea Express – Cảng Sài Gòn (SGP 50%) làm xếp dỡ/logistics, 1,542 triệu tấn năm 2024. SGP mô tả bến 600 m, tàu 75.000 DWT nhưng chưa rõ phạm vi nên không điền.",
+   "src": [
+    {
+     "url": "https://saigonport.vn/korea-express-saigon-port-organizes-labor-conference-2",
+     "what": "1.542.000 tấn 2024",
+     "date": "2025-03-25"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "SGP 50% Korea Express Cảng Sài Gòn",
+     "date": "2025-08-13"
+    }
+   ]
+  },
+  {
+   "id": "thi_vai_general",
+   "name": "Cảng tổng hợp Thị Vải",
+   "alias": [
+    "Thi Vai General Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 7,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Tổng hợp Thị Vải",
+   "owners": [
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 21,
+     "indirect_pct": null,
+     "effective_pct": 21,
+     "method": "associate",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "Tổng Công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 13.74,
+     "effective_pct": 13.74,
+     "method": "other: qua SGP 65,45% × 21%",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Chưa tìm được thông số bến công bố.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "SGP sở hữu 21%",
+     "date": "2025-08-13"
+    }
+   ]
+  },
+  {
+   "id": "sitv",
+   "name": "Cảng quốc tế Sài Gòn – Việt Nam (SITV)",
+   "alias": [
+    "Saigon International Terminals Vietnam"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 8,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Quốc tế Sài Gòn Việt Nam",
+   "owners": [
+    {
+     "name": "Hutchison Port Holdings",
+     "ticker": null,
+     "direct_pct": 70,
+     "indirect_pct": null,
+     "effective_pct": 70,
+     "method": "subsidiary",
+     "src": "https://english.vov.vn/en/economy/piling-work-begins-at-new-seaport-101046.vov",
+     "as_of": "2011"
+    },
+    {
+     "name": "CTCP Đầu tư Xây dựng & Thương mại Sài Gòn (SICC)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://english.vov.vn/en/economy/piling-work-begins-at-new-seaport-101046.vov",
+     "as_of": "2011"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 730,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 14,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Liên doanh Hutchison – SICC (HPH 70% theo tin 2011). 730 m, -14 m là số lúc khởi công; chưa kiểm chứng hiện trạng/sản lượng (trang Hutchison 404).",
+   "src": [
+    {
+     "url": "https://english.vov.vn/en/economy/piling-work-begins-at-new-seaport-101046.vov",
+     "what": "khởi công, 730 m, -14 m",
+     "date": "2008"
+    }
+   ]
+  },
+  {
+   "id": "sp_psa",
+   "name": "Cảng quốc tế SP-PSA",
+   "alias": [
+    "SP-PSA International Port"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 9,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "bulk",
+    "general",
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Quốc tế SP-PSA",
+   "owners": [
+    {
+     "name": "PSA Việt Nam (PSA International)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+     "as_of": "2024"
+    },
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 36,
+     "indirect_pct": null,
+     "effective_pct": 36,
+     "method": "associate",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "Tổng Công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 23.56,
+     "effective_pct": null,
+     "method": "gián tiếp qua SGP 65,45% × 36% = 23,56%; VIMC cũng góp vốn trực tiếp nhưng chưa có % nên effective để trống",
+     "src": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+     "as_of": "2025"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 600,
+   "area_ha": 27,
+   "cap_teu": null,
+   "cap_ton": 6000000,
+   "channel_depth_m": null,
+   "berth_depth_m": 14.5,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2009-05",
+   "note": "Nằm sâu trong sông Thị Vải nên chủ yếu hàng rời/thép (FPTS). Thông số theo fact sheet PSA (2 bến, 600 m, 27 ha, -14,5 m, 6 triệu tấn) – tải PDF bị 404, lấy theo trích đoạn tìm kiếm.",
+   "src": [
+    {
+     "url": "https://www.globalpsa.com/wp-content/uploads/2025/05/SP-PSA-INTERNATIONAL-PORT.pdf",
+     "what": "fact sheet thông số",
+     "date": "2025-05"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "SGP 36%, chủ yếu hàng rời",
+     "date": "2025-08-13"
+    },
+    {
+     "url": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+     "what": "cổ đông VIMC, SGP, PSA VN",
+     "date": "2024-07-16"
+    }
+   ]
+  },
+  {
+   "id": "tcct",
+   "name": "Cảng Tân Cảng – Cái Mép (TCCT)",
+   "alias": [
+    "Tan Cang – Cai Mep Container Terminal"
+   ],
+   "zone": "B",
+   "terminal_group": "tan_cang_cai_mep",
+   "river": "Sông Cái Mép",
+   "bank": null,
+   "upstream_order": 10,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Tân Cảng – Cái Mép",
+   "owners": [
+    {
+     "name": "Tổng Công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-container-terminal-tcct",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 1,
+   "berth_length_m": 300,
+   "area_ha": 20,
+   "cap_teu": 600000,
+   "cap_ton": null,
+   "channel_depth_m": 14,
+   "berth_depth_m": 16.8,
+   "max_dwt": 160000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": "2009-06",
+   "note": "1 bến container + 3 bến sà lan (2.000 DWT). Tỷ lệ sở hữu SNP chưa công bố.",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-container-terminal-tcct",
+     "what": "thông số",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "tcit",
+   "name": "Cảng quốc tế Tân Cảng – Cái Mép (TCIT)",
+   "alias": [
+    "Tan Cang – Cai Mep International Terminal"
+   ],
+   "zone": "B",
+   "terminal_group": "tan_cang_cai_mep",
+   "river": "Sông Cái Mép",
+   "bank": null,
+   "upstream_order": 11,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Quốc tế Tân Cảng – Cái Mép",
+   "owners": [
+    {
+     "name": "Tổng Công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-international-terminal-tcit",
+     "as_of": "2026"
+    },
+    {
+     "name": "Mitsui O.S.K. Lines (MOL)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-international-terminal-tcit",
+     "as_of": "2026"
+    },
+    {
+     "name": "Wan Hai Lines",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-international-terminal-tcit",
+     "as_of": "2026"
+    },
+    {
+     "name": "Hanjin Transportation",
+     "ticker": null,
+     "direct_pct": 21.3,
+     "indirect_pct": null,
+     "effective_pct": 21.3,
+     "method": "JV",
+     "src": "https://www.marinelink.com/news/maritime/saigon-newport-corporation",
+     "as_of": "2016"
+    }
+   ],
+   "berths": 3,
+   "berth_length_m": 890,
+   "area_ha": 55,
+   "cap_teu": 2400000,
+   "cap_ton": null,
+   "channel_depth_m": 14,
+   "berth_depth_m": 16.8,
+   "max_dwt": 173724,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": "Mỹ, châu Âu, Nam Mỹ, nội Á",
+   "services": 12,
+   "cod": "2011-01",
+   "note": "Liên doanh SNP – MOL – Wan Hai – Hanjin Transportation (nhận 21,3% từ Hanjin Shipping 2016); % SNP/MOL/Wan Hai chưa công bố. 2025 ~2,2 triệu/2,4 triệu TEU ≈ 92% công suất. 12 tuyến quốc tế (11/2025); 7/2026: 13 dịch vụ tàu mẹ.",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-international-terminal-tcit",
+     "what": "thông số, cổ đông, COD",
+     "date": "2025-09"
+    },
+    {
+     "url": "https://vietnamnews.vn/economy/1730326/tan-cang-cai-mep-international-terminal-surpasses-two-million-teus-for-the-third-time.html",
+     "what": "12 tuyến, mốc 2 triệu TEU",
+     "date": "2025-11-24"
+    },
+    {
+     "url": "https://www.marinelink.com/news/maritime/saigon-newport-corporation",
+     "what": "Hanjin 21,3%",
+     "date": "2016"
+    }
+   ]
+  },
+  {
+   "id": "tctt",
+   "name": "Cảng Tân Cảng – Cái Mép Thị Vải (TCTT)",
+   "alias": [
+    "Tan Cang – Cai Mep Thi Vai Terminal"
+   ],
+   "zone": "B",
+   "terminal_group": "tan_cang_cai_mep",
+   "river": "Sông Cái Mép",
+   "bank": null,
+   "upstream_order": 12,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH MTV Cảng Tân Cảng – Cái Mép Thị Vải",
+   "owners": [
+    {
+     "name": "Tổng Công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary (TNHH MTV)",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-thi-vai-terminal-tctt",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 3,
+   "berth_length_m": 600,
+   "area_ha": 48,
+   "cap_teu": 2000000,
+   "cap_ton": null,
+   "channel_depth_m": 15.5,
+   "berth_depth_m": 16,
+   "max_dwt": 166000,
+   "max_teu": 16828,
+   "max_loa_m": 367,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": "2014-04",
+   "note": "2 bến chính 600 m + bến chung 500 m với CMIT (tuyến liền ~1.200 m; thử 30/3/2026, khai thác thương mại ~10/2026). Công suất 2 triệu TEU gồm cả sà lan. Tàu lớn nhất ghi nhận OOCL Daffodil 16.828 TEU. 8T/2026 đạt 69,8% kế hoạch năm.",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-cai-mep-thi-vai-terminal-tctt",
+     "what": "thông số",
+     "date": "2026"
+    },
+    {
+     "url": "https://saigonnewport.com.vn/en/article/operation-news/tan-cang-cai-mep-thi-vai-terminal-sets-new-monthly-throughput-record-with-128073-teus.html",
+     "what": "kỷ lục 128.073 TEU/tháng",
+     "date": "2026-09-01"
+    },
+    {
+     "url": "https://vimc.co/en/?p=16341",
+     "what": "bến chung CMIT–TCTT",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "cmit",
+   "name": "Cảng quốc tế Cái Mép (CMIT)",
+   "alias": [
+    "Cai Mep International Terminal",
+    "APM Terminals Cai Mep"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "Sông Cái Mép",
+   "bank": null,
+   "upstream_order": 13,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Quốc tế Cái Mép",
+   "owners": [
+    {
+     "name": "APM Terminals (A.P. Moller-Maersk)",
+     "ticker": null,
+     "direct_pct": 49,
+     "indirect_pct": null,
+     "effective_pct": 49,
+     "method": "JV",
+     "src": "https://www.apmterminals.com/en/cai-mep/about/our-terminal",
+     "as_of": "2026"
+    },
+    {
+     "name": "Tổng Công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": 36,
+     "indirect_pct": 9.82,
+     "effective_pct": 45.82,
+     "method": "JV: trực tiếp 36% + gián tiếp qua SGP (65,45% × 15%)",
+     "src": "https://www.apmterminals.com/en/cai-mep/about/our-terminal",
+     "as_of": "2026"
+    },
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 15,
+     "indirect_pct": null,
+     "effective_pct": 15,
+     "method": "other (đầu tư dài hạn, không hợp nhất)",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 600,
+   "area_ha": 30,
+   "cap_teu": 2100000,
+   "cap_ton": null,
+   "channel_depth_m": 14,
+   "berth_depth_m": 16.5,
+   "max_dwt": 214121,
+   "max_teu": 20000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": "châu Âu, bờ Đông & Tây Mỹ, Địa Trung Hải, nội Á",
+   "services": 8,
+   "cod": null,
+   "note": "APMT ghi bãi 30 ha, 2,1 triệu TEU; SGP ghi 48 ha; một bài 2026 ghi 1,1 triệu TEU – dùng số APMT. Cảng duy nhất ở VN trong mạng Gemini (Maersk–Hapag). 11T/2025 tổng >2 triệu TEU (gồm sà lan) ≈ ngang công suất.",
+   "src": [
+    {
+     "url": "https://www.apmterminals.com/en/cai-mep/about/our-terminal",
+     "what": "thông số, sở hữu",
+     "date": "2026"
+    },
+    {
+     "url": "https://www.vpa.org.vn/cmit-celebrates-the-2000000-teu-milestone-within-the-first-11-months-of-2025/",
+     "what": "8 tuyến, sản lượng 11T/2025",
+     "date": "2025-12-11"
+    },
+    {
+     "url": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+     "what": "48 ha, bến chung với TCTT",
+     "date": "2024-07-16"
+    }
+   ]
+  },
+  {
+   "id": "ssit",
+   "name": "Cảng quốc tế SP-SSA (SSIT)",
+   "alias": [
+    "SP-SSA International Terminal"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "Sông Thị Vải",
+   "bank": null,
+   "upstream_order": 14,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Liên doanh Dịch vụ Container Quốc tế Cảng Sài Gòn – SSA",
+   "owners": [
+    {
+     "name": "SSA Vietnam (SSA Marine)",
+     "ticker": null,
+     "direct_pct": 50,
+     "indirect_pct": null,
+     "effective_pct": 50,
+     "method": "JV",
+     "src": "https://theinvestor.vn/seatle-based-ssas-vietnam-joint-venture-may-get-24-mln-for-shake-up-d2472.html",
+     "as_of": "2022"
+    },
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 38.93,
+     "indirect_pct": null,
+     "effective_pct": 38.93,
+     "method": "associate",
+     "src": "https://theinvestor.vn/seatle-based-ssas-vietnam-joint-venture-may-get-24-mln-for-shake-up-d2472.html",
+     "as_of": "2022"
+    },
+    {
+     "name": "Tổng Công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": 11.07,
+     "indirect_pct": 25.48,
+     "effective_pct": 36.55,
+     "method": "trực tiếp 11,07% + gián tiếp qua SGP (65,45% × 38,93%)",
+     "src": "https://theinvestor.vn/seatle-based-ssas-vietnam-joint-venture-may-get-24-mln-for-shake-up-d2472.html",
+     "as_of": "2022"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 600,
+   "area_ha": 60,
+   "cap_teu": 1200000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 200000,
+   "max_teu": 20000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": "Mỹ (3), châu Âu (1), nội Á (2)",
+   "services": 6,
+   "cod": "2014-10",
+   "note": "Bến chính 600 m (VietnamPlus ghi 655 m) + bến sà lan 435 m. Công suất ~1,2 triệu TEU, tàu 200.000 DWT là số thiết kế (VIR, chưa có nguồn chính thức). Chuyển sang container 6/2018. 2025 ~990.000 TEU ≈ 82% công suất.",
+   "src": [
+    {
+     "url": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+     "what": "60 ha, 600 m + 435 m",
+     "date": "2024-07-16"
+    },
+    {
+     "url": "https://theinvestor.vn/seatle-based-ssas-vietnam-joint-venture-may-get-24-mln-for-shake-up-d2472.html",
+     "what": "cổ đông, mở cửa 10/2014",
+     "date": "2022-11-09"
+    },
+    {
+     "url": "https://en.sggp.org.vn/sp-ssa-international-terminal-achieves-record-growth-post122846.html",
+     "what": "6 tuyến/tuần, ~990k TEU 2025",
+     "date": "2025-12-29"
+    },
+    {
+     "url": "https://vir.com.vn/ssit-welcomes-one-of-the-highest-container-volumes-63438.html",
+     "what": "1,2 triệu TEU, 200.000 DWT (trích đoạn)",
+     "date": null
+    }
+   ]
+  },
+  {
+   "id": "gemalink_1",
+   "name": "Cảng nước sâu Gemalink – GĐ1",
+   "alias": [
+    "Gemalink Deep-sea Port",
+    "GML"
+   ],
+   "zone": "B",
+   "terminal_group": "gemalink",
+   "river": "Sông Cái Mép",
+   "bank": null,
+   "upstream_order": 15,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Cửa ngõ Quốc tế Gemalink",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": 75,
+     "indirect_pct": null,
+     "effective_pct": 75,
+     "method": "JV – GMD hạch toán theo phương pháp vốn chủ (lãi LDLK)",
+     "src": "https://tapchicongthuong.vn/tap-doan-gemadept--gmd-muon-ban-24--von-tai-cang-gemadept--day-nhanh-viec-mo-rong-cang-nam-dinh-vu-191886.htm",
+     "as_of": "2025"
+    },
+    {
+     "name": "CMA Terminals (CMA CGM)",
+     "ticker": null,
+     "direct_pct": 25,
+     "indirect_pct": null,
+     "effective_pct": 25,
+     "method": "JV",
+     "src": "https://www.cmacgm-group.com/en/news-media/cma-cgm-launches-phase-2-expansion-works-gemalink-container-terminal",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 800,
+   "area_ha": 33,
+   "cap_teu": 1500000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 16.5,
+   "max_dwt": 232494,
+   "max_teu": 24000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": "2021-01",
+   "note": "Bến chính 800 m + bến sà lan 230 m (-5,5 m). Công suất GĐ1 1,5 triệu TEU (Gemadept; Tạp chí Công Thương ghi 1,6 triệu). Đã chạy vượt công suất: dự báo 2026 2,1 triệu TEU ≈ 140%. Cấp phép tàu 232.494,5 DWT (7/2025); quảng bá 250.000 DWT/24.000 TEU. GMD dự kiến giảm sở hữu 75%→51%.",
+   "src": [
+    {
+     "url": "https://www.gemadept.com.vn/en/gemalink-port/",
+     "what": "800 m, 230 m, 33 ha, -16,5 m",
+     "date": "2026"
+    },
+    {
+     "url": "https://www.gemadept.com.vn/en/gemalink-port-licensed-to-receive-container-vessels-up-to-2324945-dwt/",
+     "what": "232.494,5 DWT",
+     "date": "2025-07-15"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/tap-doan-gemadept--gmd-muon-ban-24--von-tai-cang-gemadept--day-nhanh-viec-mo-rong-cang-nam-dinh-vu-191886.htm",
+     "what": "GMD 75%→51%, công suất",
+     "date": "2025-08-24"
+    },
+    {
+     "url": "https://www.cmacgm-group.com/en/news-media/cma-cgm-launches-phase-2-expansion-works-gemalink-container-terminal",
+     "what": "CMA CGM 25%",
+     "date": "2026-04"
+    }
+   ]
+  },
+  {
+   "id": "gemalink_2",
+   "name": "Cảng nước sâu Gemalink – GĐ2 (2A)",
+   "alias": [
+    "Gemalink Phase 2"
+   ],
+   "zone": "C",
+   "terminal_group": "gemalink",
+   "river": "Sông Cái Mép",
+   "bank": null,
+   "upstream_order": 16,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "construction",
+   "commercial": true,
+   "operator": "CTCP Cảng Cửa ngõ Quốc tế Gemalink",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": 75,
+     "indirect_pct": null,
+     "effective_pct": 75,
+     "method": "JV",
+     "src": "https://tapchicongthuong.vn/tap-doan-gemadept--gmd-muon-ban-24--von-tai-cang-gemadept--day-nhanh-viec-mo-rong-cang-nam-dinh-vu-191886.htm",
+     "as_of": "2025"
+    },
+    {
+     "name": "CMA Terminals (CMA CGM)",
+     "ticker": null,
+     "direct_pct": 25,
+     "indirect_pct": null,
+     "effective_pct": 25,
+     "method": "JV",
+     "src": "https://www.cmacgm-group.com/en/news-media/cma-cgm-launches-phase-2-expansion-works-gemalink-container-terminal",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": 11,
+   "cap_teu": 950000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 250000,
+   "max_teu": 24000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2027-Q4",
+   "note": "GĐ2A 11 ha, 950.000 TEU/năm; khởi công 17/4/2026, khai thác Q4/2027; sau GĐ2 tổng >3 triệu TEU, cầu cảng >1,4 km, 54,4 ha. GĐ2B làm khi 2A đạt 85% công suất. cap_teu là công suất xây mới, chưa vận hành.",
+   "src": [
+    {
+     "url": "https://www.gemadept.com.vn/en/groundbreaking-for-gemalink-deep-sea-port-phase-2-elevating-the-status-of-an-international-trade-gateway/",
+     "what": "khởi công, COD",
+     "date": "2026-04-17"
+    },
+    {
+     "url": "https://vietnamnews.vn/economy/1779783/hcm-city-s-gemalink-starts-phase-2-expansion-to-double-port-capacity.html",
+     "what": ">3 triệu TEU, 54,4 ha",
+     "date": "2026-04-17"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/tap-doan-gemadept--gmd-muon-ban-24--von-tai-cang-gemadept--day-nhanh-viec-mo-rong-cang-nam-dinh-vu-191886.htm",
+     "what": "2A: 11 ha, 950k TEU",
+     "date": "2025-08-24"
+    }
+   ]
+  },
+  {
+   "id": "cai_mep_ha",
+   "name": "Cảng tổng hợp và container Cái Mép Hạ",
+   "alias": [
+    "Cai Mep Ha Port"
+   ],
+   "zone": "C",
+   "terminal_group": null,
+   "river": "Sông Cái Mép (hạ lưu)",
+   "bank": null,
+   "upstream_order": 17,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "approved",
+   "commercial": true,
+   "operator": "CTCP Cảng container quốc tế Cái Mép Hạ",
+   "owners": [
+    {
+     "name": "Tập đoàn Geleximco",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://vneconomy.vn/tpho-chi-minh-phe-duyet-du-an-cang-cai-mep-ha-gan-2-ty-usd.htm",
+     "as_of": "2026"
+    },
+    {
+     "name": "CTCP Vận tải và Thương mại Quốc tế (ITC Corp)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://vneconomy.vn/tpho-chi-minh-phe-duyet-du-an-cang-cai-mep-ha-gan-2-ty-usd.htm",
+     "as_of": "2026"
+    },
+    {
+     "name": "SCIC",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://vneconomy.vn/tpho-chi-minh-phe-duyet-du-an-cang-cai-mep-ha-gan-2-ty-usd.htm",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 250000,
+   "max_teu": 24000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2045 (toàn bộ theo chủ trương)",
+   "note": "Chấp thuận chủ trương 30/1/2026, vốn 50.820 tỷ đồng (vốn CSH 15%). 3 giai đoạn, GĐ1 ~2 triệu TEU/năm. 11/2026 NĐT đề xuất làm đồng loạt 5 bến chính (250.000 DWT) + 2 bến phụ, dồn vốn 2026–2030, xin giao ~228 ha.",
+   "src": [
+    {
+     "url": "https://vneconomy.vn/tpho-chi-minh-phe-duyet-du-an-cang-cai-mep-ha-gan-2-ty-usd.htm",
+     "what": "phê duyệt, vốn, NĐT",
+     "date": "2026-01-31"
+    },
+    {
+     "url": "https://thoibaotaichinhvietnam.vn/lo-trinh-dau-tu-moi-cho-sieu-cang-tong-hop-va-container-cai-mep-ha-von-50-820-ty-dong-207200.html",
+     "what": "đề xuất lộ trình mới",
+     "date": "2026-11-19"
+    }
+   ]
+  },
+  {
+   "id": "can_gio",
+   "name": "Cảng trung chuyển quốc tế Cần Giờ",
+   "alias": [
+    "Can Gio International Transshipment Port"
+   ],
+   "zone": "C",
+   "terminal_group": null,
+   "river": "Cửa sông Cái Mép – cù lao Gò Con Chó (Cần Giờ), ngoài trục Thị Vải",
+   "bank": null,
+   "upstream_order": 18,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "approved",
+   "commercial": true,
+   "operator": null,
+   "owners": [
+    {
+     "name": "Terminal Investment Limited (MSC)",
+     "ticker": null,
+     "direct_pct": 49,
+     "indirect_pct": null,
+     "effective_pct": 49,
+     "method": "JV",
+     "src": "https://maritime-executive.com/article/ho-chi-minh-city-approves-5b-msc-container-terminal",
+     "as_of": "2026"
+    },
+    {
+     "name": "Tổng Công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": 36,
+     "indirect_pct": 9.82,
+     "effective_pct": 45.82,
+     "method": "trực tiếp 36% + gián tiếp qua SGP (65,45% × 15%)",
+     "src": "https://maritime-executive.com/article/ho-chi-minh-city-approves-5b-msc-container-terminal",
+     "as_of": "2026"
+    },
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 15,
+     "indirect_pct": null,
+     "effective_pct": 15,
+     "method": "JV",
+     "src": "https://maritime-executive.com/article/ho-chi-minh-city-approves-5b-msc-container-terminal",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 7500,
+   "area_ha": 570,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 250000,
+   "max_teu": 24000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2030 (GĐ1)",
+   "note": "Khu vực riêng, không nằm trên sông Thị Vải. QĐ 2155/QĐ-UBND 11/4/2026; vốn 128.872 tỷ đồng (~4,9 tỷ USD). GĐ1 tối đa 4 bến, 4,8 triệu TEU đến 2030; 16,9 triệu TEU, 13 bến, 7,5 km cầu cảng đến 2047 (berth_length là quy mô cuối). VIMC đề xuất luồng tối thiểu -18,5 m.",
+   "src": [
+    {
+     "url": "https://maritime-executive.com/article/ho-chi-minh-city-approves-5b-msc-container-terminal",
+     "what": "công suất, bến, vốn, sở hữu",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://vcci.com.vn/tin-tuc/nhan-dien-msc-hang-tau-hang-dau-the-gioi-dau-tu-vao-cang-can-gio",
+     "what": "QĐ 2155, vốn, tỷ lệ góp",
+     "date": "2026"
+    },
+    {
+     "url": "https://vcci.com.vn/news/vimc-kien-nghi-dung-von-ngan-sach-nang-cap-luong-hang-hai-phuc-vu-sieu-cang-can-gio",
+     "what": "luồng -18,5 m",
+     "date": "2026-11-06"
+    }
+   ]
+  }
+ ],
+ "throughput": [
+  {
+   "id": "cluster_total",
+   "period": "2020",
+   "ptype": "Y",
+   "teu": 4411799,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Lloyd's List Top 100 Ports – cảng Cái Mép (toàn cụm theo định nghĩa Lloyd's)",
+   "src": "https://www.lloydslist.com/LL1141564/32-Cai-Mep-Vietnam",
+   "date": "2022-08-15"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2021",
+   "ptype": "Y",
+   "teu": 5385289,
+   "ton": null,
+   "yoy_pct": 22.1,
+   "status": "actual",
+   "scope": "Lloyd's List Top 100 Ports – cảng Cái Mép (toàn cụm theo định nghĩa Lloyd's)",
+   "src": "https://www.lloydslist.com/LL1141564/32-Cai-Mep-Vietnam",
+   "date": "2022-08-15"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2023",
+   "ptype": "Y",
+   "teu": 5482642,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Lloyd's List Top 100 Ports – cảng Cái Mép (toàn cụm theo định nghĩa Lloyd's)",
+   "src": "https://www.lloydslist.com/LL1154037/30-Cai-Mep-Vietnam",
+   "date": "2025-08-19"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 7082570,
+   "ton": null,
+   "yoy_pct": 29.2,
+   "status": "actual",
+   "scope": "Lloyd's List Top 100 Ports – cảng Cái Mép (toàn cụm theo định nghĩa Lloyd's)",
+   "src": "https://www.lloydslist.com/LL1154037/30-Cai-Mep-Vietnam",
+   "date": "2025-08-19"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 7605205,
+   "ton": null,
+   "yoy_pct": 7.4,
+   "status": "actual",
+   "scope": "Lloyd's List Top 100 Ports – cảng Cái Mép (toàn cụm theo định nghĩa Lloyd's)",
+   "src": "https://www.lloydslist.com/LL1158062/31-Cai-Mep-Vietnam",
+   "date": "2026-08-15"
+  },
+  {
+   "id": "cluster_total",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 5600000,
+   "ton": null,
+   "yoy_pct": 18,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ (TCIT, Gemalink, TCTT, CMIT, SSIT)",
+   "src": "https://en.sggp.org.vn/mother-vessel-throughput-at-cai-mepthi-vai-rises-18-percent-in-nine-months-post121198.html",
+   "date": "2025-10-22"
+  },
+  {
+   "id": "cluster_total",
+   "period": "10T/2025",
+   "ptype": "YTD",
+   "teu": 6300000,
+   "ton": null,
+   "yoy_pct": 18,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ, 'gần 6,3 triệu TEU'",
+   "src": "https://en.sggp.org.vn/cai-mep-international-terminal-sets-record-with-2-million-teus-handled-post122353.html",
+   "date": "2025-12-08"
+  },
+  {
+   "id": "cluster_total",
+   "period": "T1/2026",
+   "ptype": "M",
+   "teu": 711429,
+   "ton": null,
+   "yoy_pct": 9,
+   "status": "actual",
+   "scope": "VPA – container tuyến chính (mainline)",
+   "src": "https://en.sggp.org.vn/ports-accelerate-thanks-to-infrastructure-links-post124343.html",
+   "date": "2026-03-05"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2T/2026",
+   "ptype": "YTD",
+   "teu": 1311781,
+   "ton": null,
+   "yoy_pct": 18,
+   "status": "actual",
+   "scope": "VPA – tổng container cụm (bài ghi 'những tháng đầu năm'/'2 tháng')",
+   "src": "https://en.sggp.org.vn/cai-mep-port-cluster-records-growth-of-over-18-percent-year-on-year-post124577.html",
+   "date": "2026-03-13"
+  },
+  {
+   "id": "cluster_total",
+   "period": "6T/2026",
+   "ptype": "H",
+   "teu": 3900000,
+   "ton": null,
+   "yoy_pct": 9.2,
+   "status": "actual",
+   "scope": "Toàn cụm (TCIT dẫn; khớp Alphaliner H1/2026)",
+   "src": "https://saigonnewport.com.vn/en/article/operation-news/221819-teu-handled-in-a-single-month-a-milestone-affirming-tcits-operational-capability-and-adaptability.html",
+   "date": "2026-08-01"
+  },
+  {
+   "id": "gemalink_1",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 1403577,
+   "ton": null,
+   "yoy_pct": 8,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ",
+   "src": "https://en.sggp.org.vn/mother-vessel-throughput-at-cai-mepthi-vai-rises-18-percent-in-nine-months-post121198.html",
+   "date": "2025-10-22"
+  },
+  {
+   "id": "gemalink_1",
+   "period": "T1/2026",
+   "ptype": "M",
+   "teu": 198905,
+   "ton": null,
+   "yoy_pct": 24,
+   "status": "actual",
+   "scope": "VPA – mainline",
+   "src": "https://en.sggp.org.vn/ports-accelerate-thanks-to-infrastructure-links-post124343.html",
+   "date": "2026-03-05"
+  },
+  {
+   "id": "gemalink_1",
+   "period": "2T/2026",
+   "ptype": "YTD",
+   "teu": 345669,
+   "ton": null,
+   "yoy_pct": 20,
+   "status": "actual",
+   "scope": "VPA",
+   "src": "https://en.sggp.org.vn/cai-mep-port-cluster-records-growth-of-over-18-percent-year-on-year-post124577.html",
+   "date": "2026-03-13"
+  },
+  {
+   "id": "gemalink_1",
+   "period": "2026",
+   "ptype": "Y",
+   "teu": 2100000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "guidance",
+   "scope": "Dự báo Phó TGĐ Gemalink; lũy kế 2021–2025 đạt 6,5 triệu TEU",
+   "src": "https://www.sggp.org.vn/cang-bien-but-toc-nho-ket-noi-ha-tang-post841161.html",
+   "date": "2026-03-05"
+  },
+  {
+   "id": "tcit",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 1642150,
+   "ton": null,
+   "yoy_pct": 14,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ",
+   "src": "https://en.sggp.org.vn/mother-vessel-throughput-at-cai-mepthi-vai-rises-18-percent-in-nine-months-post121198.html",
+   "date": "2025-10-22"
+  },
+  {
+   "id": "tcit",
+   "period": "2T/2026",
+   "ptype": "YTD",
+   "teu": 375007,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "VPA",
+   "src": "https://en.sggp.org.vn/cai-mep-port-cluster-records-growth-of-over-18-percent-year-on-year-post124577.html",
+   "date": "2026-03-13"
+  },
+  {
+   "id": "tcit",
+   "period": "T7/2026",
+   "ptype": "M",
+   "teu": 221819,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Kỷ lục tháng của TCIT",
+   "src": "https://saigonnewport.com.vn/en/article/operation-news/221819-teu-handled-in-a-single-month-a-milestone-affirming-tcits-operational-capability-and-adaptability.html",
+   "date": "2026-08-01"
+  },
+  {
+   "id": "tctt",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 918341,
+   "ton": null,
+   "yoy_pct": 14,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ",
+   "src": "https://en.sggp.org.vn/mother-vessel-throughput-at-cai-mepthi-vai-rises-18-percent-in-nine-months-post121198.html",
+   "date": "2025-10-22"
+  },
+  {
+   "id": "tctt",
+   "period": "8T/2026",
+   "ptype": "YTD",
+   "teu": 789087,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "TCTT – 69,8% kế hoạch năm",
+   "src": "https://saigonnewport.com.vn/en/article/operation-news/tan-cang-cai-mep-thi-vai-terminal-sets-new-monthly-throughput-record-with-128073-teus.html",
+   "date": "2026-09-01"
+  },
+  {
+   "id": "tctt",
+   "period": "T8/2026",
+   "ptype": "M",
+   "teu": 128073,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Kỷ lục tháng",
+   "src": "https://saigonnewport.com.vn/en/article/operation-news/tan-cang-cai-mep-thi-vai-terminal-sets-new-monthly-throughput-record-with-128073-teus.html",
+   "date": "2026-09-01"
+  },
+  {
+   "id": "cmit",
+   "period": "6T/2024",
+   "ptype": "H",
+   "teu": 700000,
+   "ton": null,
+   "yoy_pct": 41,
+   "status": "actual",
+   "scope": "'>700.000 TEU' (SGP)",
+   "src": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+   "date": "2024-07-16"
+  },
+  {
+   "id": "cmit",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 909145,
+   "ton": null,
+   "yoy_pct": 28,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ",
+   "src": "https://en.sggp.org.vn/mother-vessel-throughput-at-cai-mepthi-vai-rises-18-percent-in-nine-months-post121198.html",
+   "date": "2025-10-22"
+  },
+  {
+   "id": "cmit",
+   "period": "11T/2025",
+   "ptype": "YTD",
+   "teu": 2000000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "'Trên 2 triệu TEU' gồm tàu mẹ + sà lan; riêng tàu mẹ >1,1 triệu TEU (+28%)",
+   "src": "https://www.vpa.org.vn/cmit-celebrates-the-2000000-teu-milestone-within-the-first-11-months-of-2025/",
+   "date": "2025-12-11"
+  },
+  {
+   "id": "cmit",
+   "period": "T1/2026",
+   "ptype": "M",
+   "teu": 114635,
+   "ton": null,
+   "yoy_pct": 26,
+   "status": "actual",
+   "scope": "VPA – mainline",
+   "src": "https://en.sggp.org.vn/ports-accelerate-thanks-to-infrastructure-links-post124343.html",
+   "date": "2026-03-05"
+  },
+  {
+   "id": "cmit",
+   "period": "2T/2026",
+   "ptype": "YTD",
+   "teu": 211807,
+   "ton": null,
+   "yoy_pct": 17,
+   "status": "actual",
+   "scope": "VPA",
+   "src": "https://en.sggp.org.vn/cai-mep-port-cluster-records-growth-of-over-18-percent-year-on-year-post124577.html",
+   "date": "2026-03-13"
+  },
+  {
+   "id": "ssit",
+   "period": "6T/2024",
+   "ptype": "H",
+   "teu": 300000,
+   "ton": 1000000,
+   "yoy_pct": 26,
+   "status": "actual",
+   "scope": "'>300.000 TEU'; '>1 triệu tấn' (SGP)",
+   "src": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+   "date": "2024-07-16"
+  },
+  {
+   "id": "ssit",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 713835,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "VPA – tàu mẹ (tăng nhanh nhất cụm)",
+   "src": "https://en.sggp.org.vn/mother-vessel-throughput-at-cai-mepthi-vai-rises-18-percent-in-nine-months-post121198.html",
+   "date": "2025-10-22"
+  },
+  {
+   "id": "ssit",
+   "period": "T1/2026",
+   "ptype": "M",
+   "teu": 98617,
+   "ton": null,
+   "yoy_pct": 15,
+   "status": "actual",
+   "scope": "VPA – mainline",
+   "src": "https://en.sggp.org.vn/ports-accelerate-thanks-to-infrastructure-links-post124343.html",
+   "date": "2026-03-05"
+  },
+  {
+   "id": "ssit",
+   "period": "2T/2026",
+   "ptype": "YTD",
+   "teu": 183746,
+   "ton": null,
+   "yoy_pct": 47,
+   "status": "actual",
+   "scope": "VPA",
+   "src": "https://en.sggp.org.vn/cai-mep-port-cluster-records-growth-of-over-18-percent-year-on-year-post124577.html",
+   "date": "2026-03-13"
+  },
+  {
+   "id": "sp_psa",
+   "period": "6T/2024",
+   "ptype": "H",
+   "teu": null,
+   "ton": 2500000,
+   "yoy_pct": 23,
+   "status": "actual",
+   "scope": "'>2,5 triệu tấn' (SGP)",
+   "src": "https://saigonport.vn/the-bright-side-of-saigon-ports-joint-venture-terminals",
+   "date": "2024-07-16"
+  },
+  {
+   "id": "posco_port",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": null,
+   "ton": 1542000,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Sản lượng Korea Express – Cảng Sài Gòn (xếp dỡ tại cảng Posco)",
+   "src": "https://saigonport.vn/korea-express-saigon-port-organizes-labor-conference-2",
+   "date": "2025-03-25"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p_gemalink_2a",
+   "terminal_id": "gemalink_2",
+   "name": "Gemalink GĐ2A",
+   "status": "construction",
+   "add_teu": 950000,
+   "add_ton": null,
+   "capex": "~6.000 tỷ đồng (Viet Nam News) / gần 8.400 tỷ đồng (Lao Động, chỉ thấy tiêu đề) – lệch nguồn",
+   "start": "2026-04-17",
+   "cod": "2027-Q4",
+   "owners_note": "GMD 75% / CMA CGM 25%",
+   "src": "https://vietnamnews.vn/economy/1779783/hcm-city-s-gemalink-starts-phase-2-expansion-to-double-port-capacity.html",
+   "date": "2026-04-17"
+  },
+  {
+   "id": "p_cai_mep_ha",
+   "terminal_id": "cai_mep_ha",
+   "name": "Cảng tổng hợp và container Cái Mép Hạ",
+   "status": "approved",
+   "add_teu": 2000000,
+   "add_ton": null,
+   "capex": "50.820 tỷ đồng (~1,97 tỷ USD)",
+   "start": "2026",
+   "cod": "Đề xuất dồn vốn 2026–2030; toàn bộ 2045 theo chủ trương",
+   "owners_note": "Geleximco – ITC Corp – SCIC; add_teu = GĐ1",
+   "src": "https://thoibaotaichinhvietnam.vn/lo-trinh-dau-tu-moi-cho-sieu-cang-tong-hop-va-container-cai-mep-ha-von-50-820-ty-dong-207200.html",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "p_can_gio",
+   "terminal_id": "can_gio",
+   "name": "Cảng trung chuyển quốc tế Cần Giờ",
+   "status": "approved",
+   "add_teu": 4800000,
+   "add_ton": null,
+   "capex": "128.872 tỷ đồng (~4,9 tỷ USD)",
+   "start": null,
+   "cod": "2030 (GĐ1); 16,9 triệu TEU năm 2047",
+   "owners_note": "TIL/MSC 49%, VIMC 36%, SGP 15%",
+   "src": "https://maritime-executive.com/article/ho-chi-minh-city-approves-5b-msc-container-terminal",
+   "date": "2026-04"
+  },
+  {
+   "id": "p_channel_155",
+   "terminal_id": "",
+   "name": "Nâng cấp luồng Cái Mép – Thị Vải lên -15,5 m",
+   "status": "operating",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "1.414 tỷ đồng (NSNN)",
+   "start": "2023-02-18",
+   "cod": "2025",
+   "owners_note": "Ban QLDA Hàng hải",
+   "src": "https://nhandan.vn/cung-co-vi-the-tren-ban-do-hang-hai-quoc-te-post930820.html",
+   "date": "2025-12-17"
+  },
+  {
+   "id": "p_shared_berth",
+   "terminal_id": "tctt",
+   "name": "Bến chung CMIT – TCTT (~500 m)",
+   "status": "operating",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": "2026-03-30",
+   "cod": "2026-10",
+   "owners_note": "SNP (TCTT) + CMIT",
+   "src": "https://vimc.co/en/?p=16341",
+   "date": "2026"
+  },
+  {
+   "id": "p_lng_2",
+   "terminal_id": "lng_thi_vai",
+   "name": "Kho LNG Thị Vải GĐ2",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": 2000000,
+   "capex": null,
+   "start": null,
+   "cod": null,
+   "owners_note": "PV GAS; nâng từ 1 lên 3 triệu tấn/năm",
+   "src": "https://tapchicongthuong.vn/khanh-thanh-kho-cang-lng-lon-nhat-tai-viet-nam-112981.htm",
+   "date": "2023"
+  }
+ ],
+ "hinterland": [
+  {
+   "id": "kcn_phu_my",
+   "name": "KCN Phú Mỹ I, II, 3",
+   "type": "kcn",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "ptsc_phu_my",
+    "posco_port",
+    "sp_psa",
+    "sitv",
+    "dam_phu_my",
+    "lng_thi_vai"
+   ],
+   "note": "Cụm KCN nặng (thép, phân bón, điện khí) sát bờ Thị Vải.",
+   "src": null
+  },
+  {
+   "id": "kcn_my_xuan",
+   "name": "KCN Mỹ Xuân A, A2, B1",
+   "type": "kcn",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "sp_psa",
+    "sitv",
+    "thi_vai_general"
+   ],
+   "note": "Dọc QL51.",
+   "src": null
+  },
+  {
+   "id": "kcn_cai_mep",
+   "name": "KCN Cái Mép",
+   "type": "kcn",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tcit",
+    "tcct",
+    "tctt",
+    "cmit"
+   ],
+   "note": "",
+   "src": null
+  },
+  {
+   "id": "kcn_nhon_trach",
+   "name": "Cụm KCN Nhơn Trạch (Đồng Nai)",
+   "type": "kcn",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "phuoc_an",
+    "go_dau"
+   ],
+   "note": "Kết nối sang Phú Mỹ qua cầu Phước An khi hoàn thành.",
+   "src": null
+  },
+  {
+   "id": "cao_toc_bh_vt",
+   "name": "Cao tốc Biên Hòa – Vũng Tàu",
+   "type": "highway",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tcit",
+    "cmit",
+    "gemalink_1",
+    "ssit",
+    "tctt"
+   ],
+   "note": "Thông xe tạm toàn tuyến DA thành phần 1 ngày 18/5/2026 (60–80 km/h, xe dưới 9 chỗ giai đoạn đầu). Biên Hòa → cụm cảng từ ~2 giờ còn 45–60 phút.",
+   "src": "https://tienphong.vn/thong-xe-toan-tuyen-cao-toc-bien-hoa-vung-tau-post1844264.tpo"
+  },
+  {
+   "id": "cao_toc_bl_lt",
+   "name": "Cao tốc Bến Lức – Long Thành (cầu Phước Khánh)",
+   "type": "highway",
+   "operator": "VEC",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "phuoc_an",
+    "tcit",
+    "cmit"
+   ],
+   "note": "VEC dự kiến thông xe toàn tuyến 0h 1/10/2026 (chưa xác nhận ngày thực tế). Nối ĐBSCL – Long Thành, giảm tải QL51.",
+   "src": "https://cafef.vn/ngam-cao-toc-ben-luc-long-thanh-truoc-gio-thong-xe-toan-tuyen-18826093014274777.chn"
+  },
+  {
+   "id": "cau_phuoc_an",
+   "name": "Cầu Phước An",
+   "type": "bridge",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tcit",
+    "tcct",
+    "cmit",
+    "phuoc_an"
+   ],
+   "note": "Nối P. Phú Mỹ (TP.HCM) – xã Phước An (Đồng Nai), vào Bến Lức – Long Thành; dự kiến xong 2027.",
+   "src": "https://en.sggp.org.vn/ports-accelerate-thanks-to-infrastructure-links-post124343.html"
+  },
+  {
+   "id": "ql51_965",
+   "name": "Quốc lộ 51 / đường 965",
+   "type": "highway",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tcit",
+    "cmit",
+    "gemalink_1",
+    "ssit",
+    "cai_mep_ha"
+   ],
+   "note": "Trục bộ hiện hữu; đường 965 dẫn vào khu Cái Mép Hạ.",
+   "src": "https://vneconomy.vn/tpho-chi-minh-phe-duyet-du-an-cang-cai-mep-ha-gan-2-ty-usd.htm"
+  },
+  {
+   "id": "barge_network",
+   "name": "Sà lan/feeder TP.HCM – Đồng Nai – Bình Dương – ĐBSCL – Campuchia",
+   "type": "barge",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "cmit",
+    "tcit",
+    "gemalink_1",
+    "ssit",
+    "tctt",
+    "tcct"
+   ],
+   "note": "CMIT >8.000 lượt sà lan/feeder 11T/2025; TCIT tháng 7/2026 có 83 chuyến feeder hàng Campuchia + 13 feeder nội địa. Gemalink, SSIT, TCCT có bến sà lan riêng.",
+   "src": "https://www.vpa.org.vn/cmit-celebrates-the-2000000-teu-milestone-within-the-first-11-months-of-2025/"
+  },
+  {
+   "id": "logistics_cai_mep_ha",
+   "name": "Trung tâm logistics Cái Mép Hạ (Zone C)",
+   "type": "warehouse",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "cai_mep_ha",
+    "gemalink_2"
+   ],
+   "note": "Quy hoạch trung tâm logistics (kho ngoại quan, depot, đa phương thức) gắn khu Cái Mép Hạ; chưa có quy mô/NĐT xác nhận.",
+   "src": null
+  }
+ ],
+ "groups": {
+  "tan_cang_cai_mep": "Tân Cảng Cái Mép (TCCT, TCIT, TCTT)",
+  "gemalink": "Gemalink"
+ }
+}

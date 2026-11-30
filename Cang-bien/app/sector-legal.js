@@ -46,7 +46,7 @@ function split() {
 // Bảng "Khung pháp lý chính": mặc định cuối Tổng quan › 00 Bản đồ ngành (dưới sơ đồ chuỗi giá trị).
 // C.lawsBefore (selector) đặt bảng ngay trước phần tử đó, vd. Dệt may: đầu Bức tranh ngành › Chính sách, trên thanh văn bản (30/11/2026).
 function overview() {
-  if (!LAWS.length || $('.re-legal-map')) return;
+  if (C.noMap || !LAWS.length || $('.re-legal-map')) return;  // C.noMap: không dựng bảng + nhãn pháp lý trên chuỗi giá trị (Cảng, 30/11/2026)
   const at = C.lawsBefore ? $(C.lawsBefore) : null, host = at ? null : $(BODY('mt1', 'map')); if (!at && !host) return;
   const sub = at ? 'Các văn bản chi phối ngành và khâu chịu tác động · bấm tên văn bản để mở chi tiết ở thanh văn bản bên dưới'
     : 'Nhãn màu trên sơ đồ chuỗi giá trị phía trên cho biết văn bản nào quy định khâu nào · rê chuột để làm nổi khâu hoặc văn bản · bấm nhãn hoặc tên văn bản để xem chi tiết';

@@ -1,0 +1,963 @@
+{
+ "cluster_id": "central",
+ "as_of": "2026-11-30",
+ "channels": [
+  {
+   "id": "lien_chieu",
+   "name": "Luồng Liên Chiểu (vịnh Đà Nẵng)",
+   "depth_m": -14.0,
+   "depth_note": "Nạo vét -14,0 m hải đồ, dài ~7,3 km, rộng 160 m; đê chắn sóng/kè 1.170 m; hạ tầng dùng chung 3.426,3 tỷ đồng hoàn thành 28/3/2026",
+   "ref_date": "2026-03-28",
+   "src": "https://daibieunhandan.vn/hoan-thanh-ha-tang-dung-chung-cang-lien-chieu-khoi-dong-du-an-ben-cang-container-quy-mo-lon-10411539.html"
+  },
+  {
+   "id": "tien_sa",
+   "name": "Khu nước trước bến Tiên Sa (vịnh Đà Nẵng)",
+   "depth_m": -14.3,
+   "depth_note": "Độ sâu trước bến mới 310 m là -14,3 m, bến 210 m là -11 m (sau giai đoạn II, 2018); không có số luồng chính thức mới hơn",
+   "ref_date": "2018-07-28",
+   "src": "https://baodautu.vn/khanh-thanh-du-an-nang-cap-mo-rong-cang-tien-sa--da-nang-giai-doan-ii-d85463.html"
+  },
+  {
+   "id": "dung_quat",
+   "name": "Luồng Dung Quất (vịnh Dung Quất)",
+   "depth_m": -12.0,
+   "depth_note": "PTSC Dung Quất bến 1–2 ghi luồng -12 m; luồng công cộng duy trì cho tàu đến 200.000 DWT theo quy hoạch (tàu hàng khô 200.000 DWT, hàng lỏng 150.000 DWT, tổng hợp 70.000 DWT giảm tải)",
+   "ref_date": "2025-03-28",
+   "src": "https://www.ptsc.com.vn/en-US/Default.aspx?zoneid=173"
+  },
+  {
+   "id": "quy_nhon",
+   "name": "Luồng hàng hải Quy Nhơn",
+   "depth_m": -13.0,
+   "depth_note": "Nâng cấp: dài 7,1 km, rộng 140 m, -13 m hải đồ, vũng quay 400 m; khởi công 20/3/2025, đưa vào sử dụng 11/2025 cho tàu 50.000 DWT đầy tải",
+   "ref_date": "2025-12-17",
+   "src": "https://nhandan.vn/cung-co-vi-the-tren-ban-do-hang-hai-quoc-te-post930820.html"
+  }
+ ],
+ "terminals": [
+  {
+   "id": "tien_sa",
+   "name": "Cảng Tiên Sa (Cảng Đà Nẵng)",
+   "alias": [
+    "Tien Sa Port",
+    "Da Nang Port"
+   ],
+   "zone": "danang",
+   "terminal_group": null,
+   "river": "Vịnh Đà Nẵng (bán đảo Sơn Trà)",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Đà Nẵng (CDN)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Đà Nẵng",
+     "ticker": "CDN",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "as_of": "2020"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": 75,
+     "indirect_pct": null,
+     "effective_pct": 75,
+     "method": "subsidiary",
+     "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "as_of": "2020"
+    },
+    {
+     "name": "Wan Hai Lines (Singapore)",
+     "ticker": null,
+     "direct_pct": 20.26,
+     "indirect_pct": null,
+     "effective_pct": 20.26,
+     "method": "other",
+     "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "as_of": "2020"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 1700,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": 12000000,
+   "channel_depth_m": null,
+   "berth_depth_m": -14.3,
+   "max_dwt": 70000,
+   "max_teu": 4000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "intra-Asia",
+   "services": null,
+   "cod": null,
+   "note": "Cảng container duy nhất của Đà Nẵng; còn tiếp tàu khách đến 150.000 GT. Hiệu suất container 2023 ~169% (FPTS). Quy hoạch: khi Liên Chiểu vận hành, Tiên Sa chuyển dần sang cảng khách. Tỷ lệ VIMC 75% / Wan Hai 20,26% theo VIMC 2020, chưa kiểm tra lại 2025. Sản lượng CDN gồm cả bến Sông Hàn (nhỏ).",
+   "src": [
+    {
+     "url": "https://baodautu.vn/khanh-thanh-du-an-nang-cap-mo-rong-cang-tien-sa--da-nang-giai-doan-ii-d85463.html",
+     "what": "~1.700 m bến, 70.000 DWT, 4.000 TEU, 12 triệu tấn/năm, -14,3 m",
+     "date": "2018-07-28"
+    },
+    {
+     "url": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "what": "VIMC 75%, Wan Hai 20,26%",
+     "date": "2020-05-06"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "hiệu suất 2023 169%, kế hoạch chuyển đổi Tiên Sa",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "lien_chieu_container",
+   "name": "Bến cảng container Liên Chiểu (Hateco – APM Terminals)",
+   "alias": [
+    "Lien Chieu container terminal"
+   ],
+   "zone": "danang",
+   "terminal_group": null,
+   "river": "Vịnh Đà Nẵng (Liên Chiểu)",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "construction",
+   "commercial": true,
+   "operator": "Liên danh Tập đoàn Hateco – Công ty TNHH Cảng biển Hateco – APM Terminals B.V.",
+   "owners": [
+    {
+     "name": "Liên danh Hateco – APM Terminals",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://tuoitre.vn/da-nang-khoi-cong-sieu-du-an-cang-lien-chieu-hon-45-000-ti-dong-2026042510291659.htm",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 8,
+   "berth_length_m": 2750,
+   "area_ha": null,
+   "cap_teu": 5700000,
+   "cap_ton": 74000000,
+   "channel_depth_m": -14.0,
+   "berth_depth_m": null,
+   "max_dwt": 200000,
+   "max_teu": 18000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Chấp thuận nhà đầu tư 16/3/2026, khởi công 25/4/2026; vốn ~45.268 tỷ đồng; 3 giai đoạn 2026–2036, thời hạn 50 năm; GĐ1 ~4 triệu TEU/năm sau 3 năm khai thác. Adani–T&T từng nộp hồ sơ, không được chọn. CDN không tham gia bến container (CDN có dự án bến tổng hợp Liên Chiểu riêng).",
+   "src": [
+    {
+     "url": "https://tuoitre.vn/da-nang-khoi-cong-sieu-du-an-cang-lien-chieu-hon-45-000-ti-dong-2026042510291659.htm",
+     "what": "nhà đầu tư, vốn, 8 bến, 2.750 m, 18.000 TEU/200.000 DWT, 5,7 triệu TEU, 3 giai đoạn",
+     "date": "2026-04-25"
+    },
+    {
+     "url": "https://daibieunhandan.vn/hoan-thanh-ha-tang-dung-chung-cang-lien-chieu-khoi-dong-du-an-ben-cang-container-quy-mo-lon-10411539.html",
+     "what": "hạ tầng dùng chung, luồng -14 m, chấp thuận 16/3/2026, GĐ1 4 triệu TEU",
+     "date": "2026-03-28"
+    }
+   ]
+  },
+  {
+   "id": "lien_chieu_cdn_general",
+   "name": "Bến tổng hợp Liên Chiểu (Cảng Đà Nẵng)",
+   "alias": [],
+   "zone": "danang",
+   "terminal_group": null,
+   "river": "Vịnh Đà Nẵng (Liên Chiểu)",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk"
+   ],
+   "status": "planned",
+   "commercial": true,
+   "operator": "CTCP Cảng Đà Nẵng (CDN)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Đà Nẵng",
+     "ticker": "CDN",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "as_of": "2020"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": 75,
+     "indirect_pct": null,
+     "effective_pct": 75,
+     "method": "subsidiary",
+     "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "as_of": "2020"
+    },
+    {
+     "name": "Wan Hai Lines (Singapore)",
+     "ticker": null,
+     "direct_pct": 20.26,
+     "indirect_pct": null,
+     "effective_pct": 20.26,
+     "method": "other",
+     "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+     "as_of": "2020"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "CDN liệt kê là dự án lớn 2026; chưa có thông số công bố trong nguồn đã đọc.",
+   "src": [
+    {
+     "url": "https://dtinews.dantri.com.vn/print/20260218111331278.htm",
+     "what": "dự án bến tổng hợp Liên Chiểu của CDN",
+     "date": "2026-02-18"
+    }
+   ]
+  },
+  {
+   "id": "gemadept_dung_quat",
+   "name": "Cảng Quốc tế Gemadept Dung Quất",
+   "alias": [
+    "Gemadept Dung Quat International Port"
+   ],
+   "zone": "dungquat",
+   "terminal_group": null,
+   "river": "Vịnh Dung Quất",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Quốc tế Gemadept – Dung Quất",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://www.gemadept.com.vn/en/dung-quat-port/",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 145,
+   "area_ha": 6.3,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": -12.0,
+   "max_dwt": 70000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2008",
+   "note": "Cảng hàng rời (chủ yếu dăm gỗ), tại bến số 1 cảng tổng hợp Dung Quất; đóng góp không đáng kể vào doanh thu cảng GMD. Tỷ lệ GMD nắm chưa công bố (HĐQT 23/1/2025 có nghị quyết nhận chuyển nhượng thêm CP).",
+   "src": [
+    {
+     "url": "https://www.gemadept.com.vn/en/dung-quat-port/",
+     "what": "145 m, -12 m, 70.000 DWT, 6,3 ha, thành lập 2008",
+     "date": "2025"
+    }
+   ]
+  },
+  {
+   "id": "ptsc_dung_quat",
+   "name": "Cảng Dung Quất – PTSC Quảng Ngãi (bến 1, 2)",
+   "alias": [
+    "PTSC Dung Quat Port"
+   ],
+   "zone": "dungquat",
+   "terminal_group": null,
+   "river": "Vịnh Dung Quất",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP PTSC Quảng Ngãi",
+   "owners": [
+    {
+     "name": "CTCP PTSC Quảng Ngãi",
+     "ticker": "PQN",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other",
+     "src": "https://www.ptsc.com.vn/en-US/Default.aspx?zoneid=173",
+     "as_of": "2025"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 441,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": 1600000,
+   "channel_depth_m": -12.0,
+   "berth_depth_m": -11.0,
+   "max_dwt": 70000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Bến 1: 210 m + 71 m, -11 m, 70.000 DWT dăm gỗ / 50.000 DWT tổng hợp; bến 2: 160 m, -4,2 m (-7,3 m sau mở rộng). Năng lực >1,6 triệu tấn/năm cho 2 bến. PTSC Quảng Ngãi là công ty con hệ PTSC (PVS) – tỷ lệ chưa xác minh.",
+   "src": [
+    {
+     "url": "https://www.ptsc.com.vn/en-US/Default.aspx?zoneid=173",
+     "what": "thông số bến 1, 2 và năng lực",
+     "date": "2025"
+    }
+   ]
+  },
+  {
+   "id": "hoaphat_dq_captive",
+   "name": "Cảng chuyên dùng Hòa Phát Dung Quất",
+   "alias": [
+    "Hoa Phat Dung Quat specialized port"
+   ],
+   "zone": "dungquat",
+   "terminal_group": null,
+   "river": "Vịnh Dung Quất",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": false,
+   "operator": "Công ty CP Thép Hòa Phát Dung Quất",
+   "owners": [
+    {
+     "name": "Tập đoàn Hòa Phát",
+     "ticker": "HPG",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://viettimes.vn/nguy-co-cham-tien-do-cang-nuoc-sau-dung-quat-post93390.html",
+     "as_of": "2018"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": 26.9,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 200000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cảng nội bộ phục vụ Khu liên hợp gang thép Hòa Phát Dung Quất (quặng, than, thép). Được duyệt nâng từ 150.000 lên 200.000 DWT; bài 2018 ghi khi đó mới đón ~100.000 DWT. Không có số liệu sản lượng công bố.",
+   "src": [
+    {
+     "url": "https://viettimes.vn/nguy-co-cham-tien-do-cang-nuoc-sau-dung-quat-post93390.html",
+     "what": "26,9 ha, 200.000 DWT, nạo vét",
+     "date": "2018-11-10"
+    },
+    {
+     "url": "https://baodautu.vn/cang-tong-hop-container-hoa-phat-dung-quat-dua-ben-so-6-vao-hoat-dong-d196895.html",
+     "what": "cảng chuyên dùng chỉ phục vụ nội bộ",
+     "date": "2023-08-22"
+    }
+   ]
+  },
+  {
+   "id": "hoaphat_dq_general",
+   "name": "Cảng tổng hợp – container Hòa Phát Dung Quất",
+   "alias": [
+    "Hoa Phat Dung Quat general & container port"
+   ],
+   "zone": "dungquat",
+   "terminal_group": null,
+   "river": "Vịnh Dung Quất",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "container",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Tổng hợp Hòa Phát",
+   "owners": [
+    {
+     "name": "Tập đoàn Hòa Phát",
+     "ticker": "HPG",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://nguoiquansat.vn/hoa-phat-xay-sieu-cang-9-000-ty-don-tau-70-000dwt-phuc-vu-truc-tiep-to-hop-thep-11-trieu-tan-nam-290779.html",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 1,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": 2000000,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 50000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2023-08",
+   "note": "Bến số 6 (GĐ1, 2 triệu tấn/năm) khai thác từ 8/2023; quy hoạch ban đầu 3 bến (6, 7, 8), 6 triệu tấn/năm, vốn >3.700 tỷ. 5/2026 điều chỉnh thành 8 bến + 1 cầu cảng (~1.810 m), 70.000 DWT, ~15 triệu tấn/năm, vốn ~9.000 tỷ, vận hành dự kiến Q1/2028–Q4/2029 (đang lấy ý kiến ĐTM).",
+   "src": [
+    {
+     "url": "https://baodautu.vn/cang-tong-hop-container-hoa-phat-dung-quat-dua-ben-so-6-vao-hoat-dong-d196895.html",
+     "what": "bến 6, 2 triệu tấn/năm, 50.000 DWT, 8/2023",
+     "date": "2023-08-22"
+    },
+    {
+     "url": "https://nguoiquansat.vn/hoa-phat-xay-sieu-cang-9-000-ty-don-tau-70-000dwt-phuc-vu-truc-tiep-to-hop-thep-11-trieu-tan-nam-290779.html",
+     "what": "điều chỉnh 8 bến, 15 triệu tấn, 9.000 tỷ",
+     "date": "2026-05-09"
+    }
+   ]
+  },
+  {
+   "id": "bsr_dung_quat",
+   "name": "Phao SPM & Cảng xuất sản phẩm NMLD Dung Quất (BSR)",
+   "alias": [
+    "BSR SPM",
+    "Dung Quat refinery product jetty"
+   ],
+   "zone": "dungquat",
+   "terminal_group": null,
+   "river": "Vịnh Dung Quất",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "liquid"
+   ],
+   "status": "operating",
+   "commercial": false,
+   "operator": "CTCP Lọc hóa dầu Bình Sơn (BSR)",
+   "owners": [
+    {
+     "name": "Lọc hóa dầu Bình Sơn",
+     "ticker": "BSR",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://bsr.com.vn/bsr/nmld-dung-quat",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 150000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Nhập dầu thô qua phao SPM (tàu 80.000–150.000 tấn; sau nâng cấp mở rộng 300.000 tấn, dự kiến phao mới cách 2 km về phía bắc); ống dẫn 4,2 km. Cảng xuất sản phẩm 135 ha có ít nhất bến 1, 2. Cảng nội bộ.",
+   "src": [
+    {
+     "url": "https://bsr.com.vn/bsr/nmld-dung-quat",
+     "what": "SPM 80.000–150.000 tấn (300.000 sau mở rộng), cảng xuất sản phẩm 135 ha",
+     "date": "2025"
+    }
+   ]
+  },
+  {
+   "id": "quy_nhon",
+   "name": "Cảng Quy Nhơn",
+   "alias": [
+    "Quy Nhon Port",
+    "QNP"
+   ],
+   "zone": "quynhon",
+   "terminal_group": null,
+   "river": "Vịnh Quy Nhơn",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk",
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Quy Nhơn (QNP)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Quy Nhơn",
+     "ticker": "QNP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://tapchicongthuong.vn/cang-quy-nhon--qnp-muc-tieu-lai--di-lui--20-he-lo-ke-hoach-vimc-thoai-von-119711.htm",
+     "as_of": "2024"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 75.01,
+     "effective_pct": 75.01,
+     "method": "subsidiary",
+     "src": "https://tapchicongthuong.vn/cang-quy-nhon--qnp-muc-tieu-lai--di-lui--20-he-lo-ke-hoach-vimc-thoai-von-119711.htm",
+     "as_of": "2024"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 480,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": 15000000,
+   "channel_depth_m": -13.0,
+   "berth_depth_m": null,
+   "max_dwt": 50000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "intra-Asia (CMA, Evergreen) + nội địa (VIMC Lines)",
+   "services": null,
+   "cod": null,
+   "note": "VIMC nắm 75,01% QNP (4/2024), có phương án giảm xuống 61% – chưa xác nhận đã thực hiện. Không phải Gemadept/Hateco. Bến số 1 dài 480 m: 2 tàu 30.000 DWT cùng lúc; sau kiểm định dự kiến 50.000 DWT đầy tải / 85.000 DWT giảm tải. Mục tiêu năng lực 15 triệu tấn/năm sau nâng cấp. Hàng chủ lực dăm gỗ, viên nén, nông sản. Hiệu suất container 2023 ~52% (FPTS). cap_ton 15 triệu là mục tiêu, không phải công suất kiểm định.",
+   "src": [
+    {
+     "url": "https://tapchicongthuong.vn/cang-quy-nhon--qnp-bat-tay-voi-cac-hang-tau-lon-nhat-the-gioi--dat-muc-tieu-lai-cao-nhat-4-nam-133271.htm",
+     "what": "bến 1 480 m, hãng tàu",
+     "date": "2025-02-19"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/cang-quy-nhon--qnp-muc-tieu-lai--di-lui--20-he-lo-ke-hoach-vimc-thoai-von-119711.htm",
+     "what": "VIMC 75,01%, mục tiêu 15 triệu tấn/năm",
+     "date": "2024-04-16"
+    },
+    {
+     "url": "https://baodautu.vn/loat-giai-phap-trong-hoat-dong-khai-thac-nguon-hang-va-logistics-tai-cang-quy-nhon-d571409.html",
+     "what": "cỡ tàu 50.000/85.000 DWT dự kiến",
+     "date": "2026-04-16"
+    },
+    {
+     "url": "https://nhandan.vn/cung-co-vi-the-tren-ban-do-hang-hai-quoc-te-post930820.html",
+     "what": "luồng -13 m hoàn thành 11/2025",
+     "date": "2025-12-17"
+    }
+   ]
+  },
+  {
+   "id": "tan_cang_mien_trung",
+   "name": "Tân Cảng Miền Trung (Tân Cảng Quy Nhơn)",
+   "alias": [
+    "Tan Cang Mien Trung",
+    "QSP"
+   ],
+   "zone": "quynhon",
+   "terminal_group": null,
+   "river": "Vịnh Quy Nhơn",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk",
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Tân Cảng Miền Trung",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://vccinews.com/news/60143/tan-cang-mien-trung-15-years-of-remarkable-development.html",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2010",
+   "note": "Thành lập 16/3/2010, thành viên SNP; mã QSP (UPCoM). Thông số bến chưa có trong nguồn đã đọc.",
+   "src": [
+    {
+     "url": "https://vccinews.com/news/60143/tan-cang-mien-trung-15-years-of-remarkable-development.html",
+     "what": "thành viên SNP, 15 năm thành lập",
+     "date": "2025-03"
+    }
+   ]
+  }
+ ],
+ "throughput": [
+  {
+   "id": "tien_sa",
+   "period": "2019",
+   "ptype": "Y",
+   "teu": 470000,
+   "ton": 10400000,
+   "yoy_pct": 20.29,
+   "status": "actual",
+   "scope": "Cảng Tiên Sa (VIMC); tăng trưởng tính theo tấn",
+   "src": "https://vimc.co/en/wp-json/wp/v2/posts/4872",
+   "date": "2020-05-06"
+  },
+  {
+   "id": "tien_sa",
+   "period": "2022",
+   "ptype": "Y",
+   "teu": 652769,
+   "ton": 12809412,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Toàn CTCP Cảng Đà Nẵng, tấn quy đổi",
+   "src": "https://danangport.com/wp-content/uploads/2024/04/3.1.-Bao-cao-hoat-dong-cua-HDQT-nam-2023.pdf",
+   "date": "2024-04"
+  },
+  {
+   "id": "tien_sa",
+   "period": "2023",
+   "ptype": "Y",
+   "teu": 675254,
+   "ton": 12208291,
+   "yoy_pct": -4.69,
+   "status": "actual",
+   "scope": "Toàn CTCP Cảng Đà Nẵng, tấn quy đổi; container +3,44%",
+   "src": "https://danangport.com/wp-content/uploads/2024/04/3.1.-Bao-cao-hoat-dong-cua-HDQT-nam-2023.pdf",
+   "date": "2024-04"
+  },
+  {
+   "id": "tien_sa",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 835000,
+   "ton": 15390000,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Toàn CTCP Cảng Đà Nẵng; BCTN 2025 ghi 15,47 triệu tấn (lệch nguồn), container +11,12%",
+   "src": "https://www.vcci.com.vn/tin-tuc/cang-da-nang-duoc-vinh-danh-doanh-nghiep-van-hoa-uy-tin-nam-2025-khang-dinh-vi-the-tu-ban-sac-va-trach-nhiem",
+   "date": "2026-01-15"
+  },
+  {
+   "id": "tien_sa",
+   "period": "2026",
+   "ptype": "Y",
+   "teu": 920000,
+   "ton": 17000000,
+   "yoy_pct": 10.0,
+   "status": "guidance",
+   "scope": "Mục tiêu CDN 2026 (>17 triệu tấn, 920.000 TEU, theo VOV/DTiNews); nguồn khác ghi KH ≥16,77 triệu tấn (+9%)",
+   "src": "https://dtinews.dantri.com.vn/print/20260218111331278.htm",
+   "date": "2026-02-18"
+  },
+  {
+   "id": "quy_nhon",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": null,
+   "ton": 11600000,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "CTCP Cảng Quy Nhơn; Chủ tịch UBND Bình Định ghi 11,8 triệu tấn (lệch nguồn)",
+   "src": "https://tapchicongthuong.vn/cang-quy-nhon--qnp-bat-tay-voi-cac-hang-tau-lon-nhat-the-gioi--dat-muc-tieu-lai-cao-nhat-4-nam-133271.htm",
+   "date": "2025-02-19"
+  },
+  {
+   "id": "quy_nhon",
+   "period": "9T/2025",
+   "ptype": "YTD",
+   "teu": 127100,
+   "ton": 7950000,
+   "yoy_pct": -12.0,
+   "status": "actual",
+   "scope": "QNP; TEU tương đương cùng kỳ",
+   "src": "https://vcci.com.vn/tin-tuc/cang-quy-nhon-dat-muc-tieu-doanh-thu-nam-2026-dat-hon-1340-ty-dong",
+   "date": "2026-01-08"
+  },
+  {
+   "id": "quy_nhon",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 185000,
+   "ton": 10800000,
+   "yoy_pct": -6.9,
+   "status": "actual",
+   "scope": "QNP; đạt 82% KH tấn; yoy tính theo 11,6 triệu tấn 2024",
+   "src": "https://baodautu.vn/loat-giai-phap-trong-hoat-dong-khai-thac-nguon-hang-va-logistics-tai-cang-quy-nhon-d571409.html",
+   "date": "2026-04-16"
+  },
+  {
+   "id": "quy_nhon",
+   "period": "2026",
+   "ptype": "Y",
+   "teu": 200000,
+   "ton": 12100000,
+   "yoy_pct": null,
+   "status": "guidance",
+   "scope": "Kế hoạch QNP 2026",
+   "src": "https://baodautu.vn/loat-giai-phap-trong-hoat-dong-khai-thac-nguon-hang-va-logistics-tai-cang-quy-nhon-d571409.html",
+   "date": "2026-04-16"
+  },
+  {
+   "id": "tan_cang_mien_trung",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": null,
+   "ton": 1000000,
+   "yoy_pct": 5.0,
+   "status": "actual",
+   "scope": "Xấp xỉ 1 triệu tấn",
+   "src": "https://baodautu.vn/chu-tich-binh-dinh-doanh-nghiep-logistics-can-dot-pha-trong-6-linh-vuc-d244320.html",
+   "date": "2025-02-04"
+  }
+ ],
+ "projects": [
+  {
+   "id": "lien_chieu_container",
+   "terminal_id": "lien_chieu_container",
+   "name": "Bến cảng container Liên Chiểu (8 bến)",
+   "status": "construction",
+   "add_teu": 5700000,
+   "add_ton": 74000000,
+   "capex": "45.268 tỷ đồng (~2 tỷ USD)",
+   "start": "2026-04-25",
+   "cod": "3 giai đoạn 2026–2036; GĐ1 ~4 triệu TEU sau 3 năm khai thác; COD từng giai đoạn chưa công bố",
+   "owners_note": "Hateco Group – Hateco Port – APM Terminals B.V.; tỷ lệ góp chưa công bố",
+   "src": "https://tuoitre.vn/da-nang-khoi-cong-sieu-du-an-cang-lien-chieu-hon-45-000-ti-dong-2026042510291659.htm",
+   "date": "2026-04-25"
+  },
+  {
+   "id": "lien_chieu_shared",
+   "terminal_id": "lien_chieu_container",
+   "name": "Hạ tầng dùng chung cảng Liên Chiểu (đê chắn sóng 1.170 m, luồng -14 m)",
+   "status": "operating",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "3.426,3 tỷ đồng",
+   "start": "2022-12-14",
+   "cod": "2026-03-28",
+   "owners_note": "Vốn ngân sách, BQL dự án hạ tầng ưu tiên Đà Nẵng",
+   "src": "https://daibieunhandan.vn/hoan-thanh-ha-tang-dung-chung-cang-lien-chieu-khoi-dong-du-an-ben-cang-container-quy-mo-lon-10411539.html",
+   "date": "2026-03-28"
+  },
+  {
+   "id": "hpg_dq_general_exp",
+   "terminal_id": "hoaphat_dq_general",
+   "name": "Mở rộng cảng tổng hợp – container Hòa Phát Dung Quất (8 bến, 15 triệu tấn/năm)",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": 13000000,
+   "capex": "~9.000 tỷ đồng",
+   "start": "2028-Q1",
+   "cod": "2028–2029",
+   "owners_note": "CTCP Cảng Tổng hợp Hòa Phát (HPG); add_ton = 15 triệu − 2 triệu GĐ1",
+   "src": "https://nguoiquansat.vn/hoa-phat-xay-sieu-cang-9-000-ty-don-tau-70-000dwt-phuc-vu-truc-tiep-to-hop-thep-11-trieu-tan-nam-290779.html",
+   "date": "2026-05-09"
+  },
+  {
+   "id": "bsr_spm2",
+   "terminal_id": "bsr_dung_quat",
+   "name": "Phao SPM mới 300.000 tấn (NCMR NMLD Dung Quất)",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": null,
+   "cod": null,
+   "owners_note": "BSR",
+   "src": "https://bsr.com.vn/bsr/nmld-dung-quat",
+   "date": "2025"
+  },
+  {
+   "id": "quy_nhon_channel",
+   "terminal_id": "quy_nhon",
+   "name": "Nâng cấp luồng Quy Nhơn cho tàu 50.000 DWT (-13 m)",
+   "status": "operating",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": "2025-03-20",
+   "cod": "2025-11",
+   "owners_note": "Nhà nước",
+   "src": "https://nhandan.vn/cung-co-vi-the-tren-ban-do-hang-hai-quoc-te-post930820.html",
+   "date": "2025-12-17"
+  },
+  {
+   "id": "quy_nhon_berth1_p2",
+   "terminal_id": "quy_nhon",
+   "name": "Nâng cấp bến số 1 giai đoạn 2 + kho chuyên dụng số 2 + giàn container lạnh",
+   "status": "construction",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "KH đầu tư 2026 gần 200 tỷ đồng (toàn QNP)",
+   "start": null,
+   "cod": null,
+   "owners_note": "QNP",
+   "src": "https://baodautu.vn/loat-giai-phap-trong-hoat-dong-khai-thac-nguon-hang-va-logistics-tai-cang-quy-nhon-d571409.html",
+   "date": "2026-04-16"
+  }
+ ],
+ "hinterland": [
+  {
+   "id": "ewec",
+   "name": "Hành lang kinh tế Đông – Tây (Mawlamyine – Thái Lan – Savannakhet – Lao Bảo – Đà Nẵng)",
+   "type": "highway",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tien_sa",
+    "lien_chieu_container"
+   ],
+   "note": "Đà Nẵng là đầu mút phía đông; Liên Chiểu được định hướng làm cảng cửa ngõ miền Trung kết nối hành lang này.",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf"
+  },
+  {
+   "id": "kkt_dung_quat",
+   "name": "Khu kinh tế Dung Quất (KCN Đông Dung Quất: lọc hóa dầu, thép HPG)",
+   "type": "kcn",
+   "operator": "BQL KKT Dung Quất và các KCN Quảng Ngãi",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "hoaphat_dq_captive",
+    "hoaphat_dq_general",
+    "bsr_dung_quat",
+    "gemadept_dung_quat",
+    "ptsc_dung_quat"
+   ],
+   "note": "Quy hoạch cảng biển Quảng Ngãi 2030: 47,2–48,2 triệu tấn; khu bến Dung Quất ~9 bến cảng, 38 cầu, 7.861 m.",
+   "src": "https://www.vcci.com.vn/tin-tuc/phat-trien-them-cac-ben-cang-khu-vuc-bien-quang-ngai"
+  },
+  {
+   "id": "cdn_logistics_hoa_vang",
+   "name": "Trung tâm dịch vụ logistics Hòa Vang (CDN)",
+   "type": "warehouse",
+   "operator": "CTCP Cảng Đà Nẵng",
+   "ticker": "CDN",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tien_sa"
+   ],
+   "note": "550 tỷ đồng, 20 ha (200.000 m²), khởi công 12/2024, dự kiến hoàn thành Q1/2026.",
+   "src": "https://baodauthau.vn/nam-2025-cang-da-nang-dat-muc-tieu-lai-420-ty-dong-post176046.html"
+  },
+  {
+   "id": "quy_nhon_logistics",
+   "name": "Trung tâm logistics Tuy Phước / kho bãi ngoài cảng (QNP)",
+   "type": "depot",
+   "operator": "CTCP Cảng Quy Nhơn",
+   "ticker": "QNP",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "quy_nhon"
+   ],
+   "note": "Đề án kho bãi ngoài cảng; hàng dăm gỗ, viên nén, nông sản Tây Nguyên/Bình Định.",
+   "src": "https://tapchicongthuong.vn/cang-quy-nhon--qnp-bat-tay-voi-cac-hang-tau-lon-nhat-the-gioi--dat-muc-tieu-lai-cao-nhat-4-nam-133271.htm"
+  }
+ ]
+}

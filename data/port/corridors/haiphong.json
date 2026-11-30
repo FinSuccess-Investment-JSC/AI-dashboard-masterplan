@@ -1,0 +1,1759 @@
+{
+ "cluster_id": "haiphong",
+ "as_of": "2026-11-30",
+ "channels": [
+  {
+   "id": "lach_huyen",
+   "name": "Luồng Lạch Huyện",
+   "depth_m": 14.0,
+   "depth_note": "Độ sâu luồng vào cảng 14 m theo trang TC-HICT; luồng một chiều, một số đoạn chưa ổn định độ sâu (DĐDN 19/11/2026). Nằm trong dự án nâng cấp luồng Hải Phòng 17.150 tỷ đồng (Lạch Huyện, kênh Hà Nam, sông Chanh).",
+   "ref_date": null,
+   "src": "https://hict.net.vn/en/Pages/default.aspx"
+  },
+  {
+   "id": "ha_nam",
+   "name": "Kênh Hà Nam – Bạch Đằng",
+   "depth_m": 8.5,
+   "depth_note": "Nâng chuẩn tắc từ -7 m lên -8,5 m bằng vốn xã hội hóa (Nam Đình Vũ, Cảng Hải Phòng, Viconship); Nam Đình Vũ đón tàu đến ~48.000–50.000 DWT.",
+   "ref_date": "2026-11-19",
+   "src": "https://diendandoanhnghiep.vn/go-diem-nghen-luong-hang-hai-hai-phong-10187613.html"
+  },
+  {
+   "id": "dinh_vu_section",
+   "name": "Luồng Hải Phòng đoạn Nam Hải Đình Vũ – Đình Vũ (hạ lưu sông Cấm)",
+   "depth_m": 8.5,
+   "depth_note": "Nạo vét từ thượng lưu Nam Hải Đình Vũ đến thượng lưu cảng Đình Vũ + mở rộng vũng quay, lên -8,5 m; hoàn thành T6/2026, Tân Vũ và Đình Vũ đón tàu đến 55.000 DWT giảm tải.",
+   "ref_date": "2026-08-19",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf"
+  },
+  {
+   "id": "song_cam_upstream",
+   "name": "Luồng sông Cấm (thượng lưu cầu Bạch Đằng)",
+   "depth_m": null,
+   "depth_note": "Luồng nông và bị giới hạn tĩnh không cầu Bạch Đằng; thượng nguồn chỉ đón tàu ~1.700 TEU (hạ nguồn ~2.500 TEU). Cao độ luồng trước Tân Cảng 128 ghi -5,5 m Hải đồ, Tân Cảng 189 -7 m (trang SNP).",
+   "ref_date": null,
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf"
+  }
+ ],
+ "terminals": [
+  {
+   "id": "hoang_dieu",
+   "name": "Cảng Hoàng Diệu",
+   "alias": [
+    "Bến Hoàng Diệu"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": "right",
+   "upstream_order": 1,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general",
+    "bulk",
+    "container"
+   ],
+   "status": "closed",
+   "commercial": true,
+   "operator": "Công ty TNHH MTV Cảng Hoàng Diệu Chùa Vẽ (Cảng Hải Phòng)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Hải Phòng",
+     "ticker": "PHP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Đã di dời: bàn giao mặt bằng 5/2024 (304.074 m2), bến 1–3 cho cầu Nguyễn Trãi 12/2024, 4 cần trục chuyển xuống Chùa Vẽ và Lạch Huyện 1/2025, sáp nhập vào Cảng Hoàng Diệu Chùa Vẽ 7/2025, hoàn thành bàn giao toàn bộ 12/2025. Hàng rời 5–7 triệu tấn chuyển sang Chùa Vẽ. Đất cảng dành cho chỉnh trang đô thị.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "lộ trình di dời, sáp nhập, sở hữu",
+     "date": "2026-08-19"
+    },
+    {
+     "url": "https://diendandoanhnghiep.vn/di-doi-cang-hoang-dieu-quy-mo-gan-64-ha-cu-hich-cho-dai-do-thi-ven-song-cam-10177834.html",
+     "what": "bàn giao toàn bộ diện tích cho cầu Nguyễn Trãi (theo kết quả tìm kiếm)",
+     "date": "2026-04"
+    }
+   ]
+  },
+  {
+   "id": "nam_hai",
+   "name": "Cảng Nam Hải",
+   "alias": [
+    "Nam Hai Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": null,
+   "upstream_order": 2,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Nam Hải",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": 145,
+   "area_ha": null,
+   "cap_teu": 150000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội địa / nội Á feeder",
+   "services": null,
+   "cod": null,
+   "note": "Thượng nguồn sông Cấm, hiệu suất 2024 ~113% (FPTS). Gemadept đã bán toàn bộ cổ phần (Q1/2024); chủ sở hữu mới chưa xác minh. Thứ tự thượng–hạ nguồn theo bảng FPTS (xếp theo lợi thế vị trí tăng dần).",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất 2024",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://tapchicongthuong.vn/tap-doan-gemadept--gmd-da-co-doi-tac-mua-lai-cang-nam-hai--co-the-lai-160-ty-dong-118337.htm",
+     "what": "GMD thoái vốn (theo kết quả tìm kiếm)",
+     "date": null
+    }
+   ]
+  },
+  {
+   "id": "greenport",
+   "name": "Cảng Xanh (Green Port)",
+   "alias": [
+    "Greenport",
+    "Cảng Green"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": null,
+   "upstream_order": 3,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Viconship (CTCP Container Việt Nam)",
+   "owners": [
+    {
+     "name": "CTCP Container Việt Nam (Viconship)",
+     "ticker": "VSC",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://baodautu.vn/lien-tuc-thau-tom-cang-bien-viconship-phai-tim-dong-tien-moi-d312868.html",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 303,
+   "area_ha": null,
+   "cap_teu": 300000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội địa / nội Á feeder",
+   "services": null,
+   "cod": null,
+   "note": "Thượng nguồn sông Cấm; hiệu suất 2024 ~91% (FPTS). LNTT 2025 254 tỷ đồng (+53%). Thuộc hệ thống VSC, tỷ lệ sở hữu chưa công bố trong nguồn đã mở.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất 2024",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://doanhnhan.baophapluat.vn/viconship-vsc-lai-rong-tang-130-nho-mang-cang-bien-thang-hoa-dong-tien-thoai-von-cung-co-bang-can-doi-ke-toan.html",
+     "what": "LNTT 2025",
+     "date": "2026-02-02"
+    }
+   ]
+  },
+  {
+   "id": "chua_ve",
+   "name": "Cảng Hoàng Diệu Chùa Vẽ (Chùa Vẽ)",
+   "alias": [
+    "Cảng Chùa Vẽ"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": "right",
+   "upstream_order": 4,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "bulk",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH MTV Cảng Hoàng Diệu Chùa Vẽ",
+   "owners": [
+    {
+     "name": "CTCP Cảng Hải Phòng",
+     "ticker": "PHP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 92.56,
+     "effective_pct": 92.56,
+     "method": "other: qua PHP (VIMC 92,56% PHP × PHP 100%)",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 848,
+   "area_ha": null,
+   "cap_teu": 500000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội địa",
+   "services": null,
+   "cod": null,
+   "note": "Thượng nguồn (trong cầu Bạch Đằng), chủ yếu container nội địa, hiệu suất ~50–60%; từ 7/2025 nhận thêm 5–7 triệu tấn hàng rời chuyển từ Hoàng Diệu. Cầu 4, 5 và bãi Chùa Vẽ là tài sản ODA giai đoạn 2 (nguyên nhân ý kiến ngoại trừ BCTC PHP). FPTS gộp số liệu Hoàng Diệu Chùa Vẽ (848 m, 500.000 TEU).",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "bến, công suất, hiệu suất, chuyển đổi công năng, sở hữu",
+     "date": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "id": "tan_cang_128",
+   "name": "Cảng Tân Cảng 128 – Hải Phòng",
+   "alias": [
+    "TC128"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": null,
+   "upstream_order": 5,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Tân Cảng 128 – Hải Phòng",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other: thành viên SNP",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-128-hai-phong-terminal",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 3,
+   "berth_length_m": 422,
+   "area_ha": 20,
+   "cap_teu": 450000,
+   "cap_ton": null,
+   "channel_depth_m": 5.5,
+   "berth_depth_m": 7.5,
+   "max_dwt": 15000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "feeder",
+   "services": null,
+   "cod": null,
+   "note": "Cảng feeder của SNP. FPTS (2024) ghi công suất 0,5 triệu TEU và hiệu suất container chỉ ~8%, xếp vào nhóm thượng nguồn sông Cấm; trang SNP mô tả gần KCN Nam Đình Vũ — vị trí cần đối chiếu.",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-128-hai-phong-terminal",
+     "what": "thông số bến, công suất 450.000 TEU",
+     "date": null
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "hiệu suất 2024",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "hai_an",
+   "name": "Cảng Hải An",
+   "alias": [
+    "Hai An Port"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": null,
+   "upstream_order": 6,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Vận tải và Xếp dỡ Hải An",
+   "owners": [
+    {
+     "name": "CTCP Vận tải và Xếp dỡ Hải An",
+     "ticker": "HAH",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other: cảng do HAH sở hữu, vận hành",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 150,
+   "area_ha": null,
+   "cap_teu": 250000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội địa / nội Á",
+   "services": null,
+   "cod": null,
+   "note": "Cảng gắn với đội tàu HAH; hiệu suất 2024 ~220% công suất thiết kế (FPTS). VSC là cổ đông lớn của HAH (tỷ lệ chưa xác minh từ nguồn đã mở). Báo chí khác ghi công suất >400.000 TEU — chọn số FPTS.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất 2024",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "tan_cang_189",
+   "name": "Cảng Tân Cảng 189 – Hải Phòng",
+   "alias": [
+    "TC189"
+   ],
+   "zone": "A",
+   "terminal_group": null,
+   "river": "sông Cấm",
+   "bank": null,
+   "upstream_order": 7,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Tân Cảng 189 – Hải Phòng",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other: thành viên SNP",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-189-js-company-2",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 1,
+   "berth_length_m": 160,
+   "area_ha": 10.25,
+   "cap_teu": 200000,
+   "cap_ton": null,
+   "channel_depth_m": 7.0,
+   "berth_depth_m": 7.4,
+   "max_dwt": 10000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "feeder nội Á (SITC)",
+   "services": null,
+   "cod": "2011",
+   "note": "Trong KCN Đình Vũ, gần cầu Bạch Đằng, cách cao tốc HN–HP ~1 km. FPTS ghi 180 m, 0,2 triệu TEU, hiệu suất 2024 ~93%. Năm 2011 là năm thành lập công ty.",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-189-js-company-2",
+     "what": "thông số bến",
+     "date": null
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "hiệu suất 2024",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "ptsc_dinh_vu",
+   "name": "Cảng PTSC Đình Vũ",
+   "alias": [
+    "Cảng Dịch vụ Dầu khí Đình Vũ",
+    "PSP"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 8,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Dịch vụ Dầu khí Đình Vũ (PSP)",
+   "owners": [
+    {
+     "name": "Tổng CTCP Dịch vụ Kỹ thuật Dầu khí Việt Nam (PTSC)",
+     "ticker": "PVS",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary",
+     "src": "https://tapchicongthuong.vn/vi-sao-container-viet-nam--vsc--quyet-thoai-toan-bo-von-tai-cang-ptsc-dinh-vu-126230.htm",
+     "as_of": "2024"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 330,
+   "area_ha": null,
+   "cap_teu": 300000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội Á",
+   "services": null,
+   "cod": null,
+   "note": "Hiệu suất 2024 ~98% (FPTS). VSC đã thoái toàn bộ vốn (2024). PVS là công ty mẹ; tỷ lệ chưa xác minh từ nguồn đã mở.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "dinh_vu_dvp",
+   "name": "Cảng Đình Vũ (DVP)",
+   "alias": [
+    "Dinh Vu Port",
+    "CTCP Đầu tư và Phát triển Cảng Đình Vũ"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 9,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Đầu tư và Phát triển Cảng Đình Vũ",
+   "owners": [
+    {
+     "name": "CTCP Cảng Hải Phòng",
+     "ticker": "PHP",
+     "direct_pct": 51,
+     "indirect_pct": null,
+     "effective_pct": 51,
+     "method": "subsidiary",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 47.2,
+     "effective_pct": 47.2,
+     "method": "other: qua PHP (92,56% × 51%)",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 425,
+   "area_ha": null,
+   "cap_teu": 600000,
+   "cap_ton": null,
+   "channel_depth_m": 8.5,
+   "berth_depth_m": null,
+   "max_dwt": 55000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội Á (SITC)",
+   "services": null,
+   "cod": null,
+   "note": "Hợp tác SITC qua Tiếp vận SITC–Đình Vũ (PHP 25%); hiệu suất 2025 ~86%. Đầu 2025 SITC chuyển 2 tuyến sang Nam Đình Vũ. Luồng lên -8,5 m từ T6/2026, đón tàu 55.000 DWT giảm tải. Mã DVP niêm yết.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "bến, công suất, hiệu suất, sở hữu, luồng",
+     "date": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "id": "tan_vu",
+   "name": "Cảng Tân Vũ",
+   "alias": [
+    "Tan Vu Terminal"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 10,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Hải Phòng – Chi nhánh Cảng Tân Vũ",
+   "owners": [
+    {
+     "name": "CTCP Cảng Hải Phòng",
+     "ticker": "PHP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "other: chi nhánh trực thuộc PHP",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 92.56,
+     "effective_pct": 92.56,
+     "method": "other: qua PHP (VIMC 92,56%)",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 980,
+   "area_ha": null,
+   "cap_teu": 1000000,
+   "cap_ton": null,
+   "channel_depth_m": 8.5,
+   "berth_depth_m": null,
+   "max_dwt": 55000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội Á",
+   "services": null,
+   "cod": null,
+   "note": "Cảng container chủ lực PHP (46% doanh thu 2025), hiệu suất 2025 ~102%, không còn quỹ đất mở rộng. Hệ thống PHP 2025: 2,09 triệu TEU (+13,1%), 87,9% từ nhóm sông Cấm. Hàng RORO.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "bến, công suất, hiệu suất, sản lượng PHP",
+     "date": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "id": "vimc_dinh_vu",
+   "name": "Cảng VIMC Đình Vũ",
+   "alias": [
+    "Cảng Vinalines Đình Vũ"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 11,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng VIMC Đình Vũ",
+   "owners": [
+    {
+     "name": "CTCP Container Việt Nam (Viconship)",
+     "ticker": "VSC",
+     "direct_pct": 36,
+     "indirect_pct": null,
+     "effective_pct": 36,
+     "method": "associate",
+     "src": "https://baodautu.vn/lien-tuc-thau-tom-cang-bien-viconship-phai-tim-dong-tien-moi-d312868.html",
+     "as_of": "2025"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other: cổ đông, tỷ lệ chưa xác minh",
+     "src": null,
+     "as_of": null
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 240,
+   "area_ha": null,
+   "cap_teu": 500000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Hiệu suất 2024 ~28% (FPTS). Bộ GTVT từng chỉ cho phép khai thác container đến hết 6/2024 — tình trạng giấy phép container sau đó chưa xác minh. Liền kề VIP Greenport; tài liệu quy hoạch ghi 3 cầu 630 m (chưa đối chiếu).",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất 2024",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://baodautu.vn/lien-tuc-thau-tom-cang-bien-viconship-phai-tim-dong-tien-moi-d312868.html",
+     "what": "VSC 36%",
+     "date": "2025-06-26"
+    }
+   ]
+  },
+  {
+   "id": "nam_hai_dinh_vu",
+   "name": "Cảng Nam Hải Đình Vũ",
+   "alias": [
+    "Nam Hai Dinh Vu"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 12,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Nam Hải Đình Vũ",
+   "owners": [
+    {
+     "name": "CTCP Container Việt Nam (Viconship)",
+     "ticker": "VSC",
+     "direct_pct": 99.99,
+     "indirect_pct": null,
+     "effective_pct": 99.99,
+     "method": "subsidiary",
+     "src": "https://baodautu.vn/lien-tuc-thau-tom-cang-bien-viconship-phai-tim-dong-tien-moi-d312868.html",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 455,
+   "area_ha": null,
+   "cap_teu": 550000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "VSC mua 99,99% (tổng 3.178,4 tỷ đồng, 2023–đầu 2024; GMD thoái hết 2023). Hiệu suất 2024 ~48% (FPTS); sản lượng 9T/2025 +109%; đóng góp 145 tỷ đồng lợi nhuận 2025 cho VSC.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://baodautu.vn/lien-tuc-thau-tom-cang-bien-viconship-phai-tim-dong-tien-moi-d312868.html",
+     "what": "sở hữu 99,99%",
+     "date": "2025-06-26"
+    },
+    {
+     "url": "https://doanhnhan.baophapluat.vn/viconship-vsc-lai-rong-tang-130-nho-mang-cang-bien-thang-hoa-dong-tien-thoai-von-cung-co-bang-can-doi-ke-toan.html",
+     "what": "đóng góp lợi nhuận 2025",
+     "date": "2026-02-02"
+    }
+   ]
+  },
+  {
+   "id": "vip_greenport",
+   "name": "Cảng Xanh VIP (VIP Greenport)",
+   "alias": [
+    "VIP Green Port",
+    "VGR"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 13,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Xanh VIP",
+   "owners": [
+    {
+     "name": "CTCP Container Việt Nam (Viconship)",
+     "ticker": "VSC",
+     "direct_pct": 54.35,
+     "indirect_pct": null,
+     "effective_pct": 54.35,
+     "method": "subsidiary",
+     "src": "https://stockbiz.vn/tin-tuc/viconship-sap-bo-tui-gan-90-ty-dong-co-tuc-tu-cang-xanh-vip/41283836",
+     "as_of": "2026-06-30"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 377,
+   "area_ha": null,
+   "cap_teu": 800000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội Á",
+   "services": null,
+   "cod": null,
+   "note": "VSC giảm sở hữu từ 74,35% xuống 54,35% (2025). Hiệu suất 2024 ~81% (FPTS); LNTT 2025 559 tỷ đồng (+43%). Baodautu ghi 2 bến dài 400 m, FPTS ghi 377 m.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://stockbiz.vn/tin-tuc/viconship-sap-bo-tui-gan-90-ty-dong-co-tuc-tu-cang-xanh-vip/41283836",
+     "what": "VSC 54,35% tại 30/6/2026",
+     "date": "2026-08-04"
+    },
+    {
+     "url": "https://baodautu.vn/lien-tuc-thau-tom-cang-bien-viconship-phai-tim-dong-tien-moi-d312868.html",
+     "what": "2 bến, sở hữu trước thoái vốn 74,35%",
+     "date": "2025-06-26"
+    }
+   ]
+  },
+  {
+   "id": "mipec",
+   "name": "Cảng MIPEC",
+   "alias": [
+    "Mipec Port"
+   ],
+   "zone": "B",
+   "terminal_group": null,
+   "river": "luồng Hải Phòng – đoạn Đình Vũ (hạ nguồn sông Cấm)",
+   "bank": null,
+   "upstream_order": 14,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "liquid"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Mipec",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": 380,
+   "area_ha": null,
+   "cap_teu": 300000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": null,
+   "services": null,
+   "cod": "2020",
+   "note": "Mở rộng năm 2020; hiệu suất container 2024 ~30% (FPTS). Chủ sở hữu chưa xác minh. Loại hàng lỏng chưa kiểm chứng.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "chiều dài bến, công suất, hiệu suất, năm mở rộng",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "nam_dinh_vu_p12",
+   "name": "Cảng Nam Đình Vũ – Giai đoạn 1 + 2",
+   "alias": [
+    "Nam Dinh Vu Port phase 1-2"
+   ],
+   "zone": "B",
+   "terminal_group": "nam_dinh_vu",
+   "river": "kênh Hà Nam – sông Bạch Đằng (cửa sông Cấm)",
+   "bank": null,
+   "upstream_order": 15,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Nam Đình Vũ",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": 60,
+     "indirect_pct": null,
+     "effective_pct": 60,
+     "method": "subsidiary",
+     "src": "https://doanhnhan.baophapluat.vn/gemadept-gmd-con-gan-1-000-ty-dong-chua-giai-ngan-tang-toc-mo-rong-he-sinh-thai-logistics.md",
+     "as_of": "2026-06-12"
+    },
+    {
+     "name": "Tập đoàn Sao Đỏ",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://baodautu.vn/gemadept-khai-truong-giai-doan-ii-cang-nam-dinh-vu-d190457.html",
+     "as_of": "2023"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 880,
+   "area_ha": 42,
+   "cap_teu": 1200000,
+   "cap_ton": null,
+   "channel_depth_m": 8.5,
+   "berth_depth_m": null,
+   "max_dwt": 48000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội Á, feeder (SITC...)",
+   "services": null,
+   "cod": "2018 (GĐ1), 2023-05 (GĐ2)",
+   "note": "Nguồn chỉ công bố công suất gộp GĐ1+GĐ2 (1,2 triệu TEU, 880 m, 42 ha) nên để chung một dòng; GĐ1 có 1 cầu 450 m (vốn 1.700 tỷ). Hiệu suất 2024 ~112% (FPTS). Giá bốc dỡ cao nhất nhóm sông Cấm nhờ vị trí cửa sông.",
+   "src": [
+    {
+     "url": "https://baodautu.vn/gemadept-khai-truong-giai-doan-ii-cang-nam-dinh-vu-d190457.html",
+     "what": "GĐ1+2: 1,2 triệu TEU, 880 m, 42 ha; COD",
+     "date": "2023-05-24"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "hiệu suất 2024",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "nam_dinh_vu_p3",
+   "name": "Cảng Nam Đình Vũ – Giai đoạn 3",
+   "alias": [
+    "Nam Dinh Vu Port phase 3"
+   ],
+   "zone": "B",
+   "terminal_group": "nam_dinh_vu",
+   "river": "kênh Hà Nam – sông Bạch Đằng (cửa sông Cấm)",
+   "bank": null,
+   "upstream_order": 16,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Nam Đình Vũ",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": 60,
+     "indirect_pct": null,
+     "effective_pct": 60,
+     "method": "subsidiary",
+     "src": "https://doanhnhan.baophapluat.vn/gemadept-gmd-con-gan-1-000-ty-dong-chua-giai-ngan-tang-toc-mo-rong-he-sinh-thai-logistics.md",
+     "as_of": "2026-06-12"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 650,
+   "area_ha": 25,
+   "cap_teu": 650000,
+   "cap_ton": null,
+   "channel_depth_m": 8.5,
+   "berth_depth_m": null,
+   "max_dwt": 50000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "nội Á",
+   "services": null,
+   "cod": "2025-09",
+   "note": "Tàu thương mại đầu tiên cuối 9/2025 (cầu số 7). Vốn ~2.800 tỷ đồng; +650.000 TEU và 40.000 tấn hàng rời (Gemadept 8/2025; tài liệu dự án khác ghi 600.000 TEU). Tổng cụm Nam Đình Vũ gần 2 triệu TEU/năm.",
+   "src": [
+    {
+     "url": "https://www.gemadept.com.vn/en/gemadept-gmd-to-soon-launch-third-phase-of-nam-dinh-vu-port-increasing-capacity/",
+     "what": "công suất +650.000 TEU, 25 ha, vốn, cỡ tàu",
+     "date": "2025-08-15"
+    },
+    {
+     "url": "https://www.gemadept.com.vn/wp-content/uploads/2026/02/BAN-TIN-IR-Q42025_compressed.pdf",
+     "what": "tàu đầu tiên cuối 9/2025, tổng cụm ~2 triệu TEU",
+     "date": "2026-02"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "650 m, vận hành 10/2025",
+     "date": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "id": "lh_1_2_hict",
+   "name": "Bến 1–2 Lạch Huyện (TC-HICT)",
+   "alias": [
+    "Tân Cảng Hải Phòng",
+    "HICT"
+   ],
+   "zone": "C",
+   "terminal_group": "lach_huyen",
+   "river": "luồng Lạch Huyện (đảo Cát Hải)",
+   "bank": null,
+   "upstream_order": 17,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Container Quốc tế Tân Cảng Hải Phòng",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": 51,
+     "indirect_pct": null,
+     "effective_pct": 51,
+     "method": "JV",
+     "src": "https://hict.net.vn/en/Pages/default.aspx",
+     "as_of": "2026"
+    },
+    {
+     "name": "Mitsui O.S.K. Lines (MOL)",
+     "ticker": null,
+     "direct_pct": 17.5,
+     "indirect_pct": null,
+     "effective_pct": 17.5,
+     "method": "JV",
+     "src": "https://hict.net.vn/en/Pages/default.aspx",
+     "as_of": "2026"
+    },
+    {
+     "name": "Wan Hai Lines",
+     "ticker": null,
+     "direct_pct": 16.5,
+     "indirect_pct": null,
+     "effective_pct": 16.5,
+     "method": "JV",
+     "src": "https://hict.net.vn/en/Pages/default.aspx",
+     "as_of": "2026"
+    },
+    {
+     "name": "Itochu",
+     "ticker": null,
+     "direct_pct": 15,
+     "indirect_pct": null,
+     "effective_pct": 15,
+     "method": "JV",
+     "src": "https://hict.net.vn/en/Pages/default.aspx",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 750,
+   "area_ha": 41,
+   "cap_teu": 1100000,
+   "cap_ton": null,
+   "channel_depth_m": 14.0,
+   "berth_depth_m": 16.0,
+   "max_dwt": 145000,
+   "max_teu": 14000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": "transpacific (Mỹ), Ấn Độ, nội Á",
+   "services": 13,
+   "cod": "2018",
+   "note": "Bến nước sâu đầu tiên miền Bắc; liên tục vượt công suất thiết kế (hiệu suất nhóm Lạch Huyện 2024 ~146%). 13 tuyến/tuần, trong đó 7 tuyến đi thẳng Mỹ (10/2025). Không có NYK, Evergreen trong cơ cấu cổ đông. Vốn điều lệ 2.460 tỷ đồng. Được chấp thuận đón tàu 145.000 DWT.",
+   "src": [
+    {
+     "url": "https://hict.net.vn/en/Pages/default.aspx",
+     "what": "cổ đông, bến, độ sâu, bãi, công suất, cỡ tàu",
+     "date": null
+    },
+    {
+     "url": "https://diendandoanhnghiep.vn/tc-hict-khang-dinh-vi-the-cang-nuoc-sau-hang-dau-mien-bac-10162299.html",
+     "what": "13 tuyến/tuần, tuyến Mỹ",
+     "date": "2025-10-18"
+    },
+    {
+     "url": "https://en.vneconomy.vn/hai-phong-ports-to-be-upgraded-to-accommodate-larger-vessels.htm",
+     "what": "tàu 145.000 DWT",
+     "date": "2024-11-08"
+    }
+   ]
+  },
+  {
+   "id": "lh_3_4_htit",
+   "name": "Bến 3–4 Lạch Huyện (HTIT)",
+   "alias": [
+    "Cảng quốc tế TIL Cảng Hải Phòng",
+    "HTIT Port"
+   ],
+   "zone": "C",
+   "terminal_group": "lach_huyen",
+   "river": "luồng Lạch Huyện (đảo Cát Hải)",
+   "bank": null,
+   "upstream_order": 18,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng quốc tế TIL Cảng Hải Phòng (HTIT)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Hải Phòng",
+     "ticker": "PHP",
+     "direct_pct": 51,
+     "indirect_pct": null,
+     "effective_pct": 51,
+     "method": "associate",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    },
+    {
+     "name": "Global Terminal Limited S.À.R.L (TIL – MSC)",
+     "ticker": null,
+     "direct_pct": 49,
+     "indirect_pct": null,
+     "effective_pct": 49,
+     "method": "JV",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    },
+    {
+     "name": "Tổng công ty Hàng hải Việt Nam (VIMC)",
+     "ticker": "MVN",
+     "direct_pct": null,
+     "indirect_pct": 47.2,
+     "effective_pct": 47.2,
+     "method": "other: qua PHP (92,56% × 51%)",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "as_of": "2026"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 750,
+   "area_ha": null,
+   "cap_teu": 1100000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 16.0,
+   "max_dwt": 165000,
+   "max_teu": 14000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": "Âu, Mỹ (MSC)",
+   "services": null,
+   "cod": "2025-05",
+   "note": "PHP đầu tư hạ tầng (6.946 tỷ đồng) và cho HTIT thuê khai thác; PHP hạch toán HTIT theo vốn chủ sở hữu dù nắm 51%. Tàu thương mại đầu tiên MSC MAKALU III 16/4/2025, khánh thành 13/5/2025. Có bến sà lan 150 m. Sản lượng 2025 252.000 TEU (~23% CSTK).",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "liên doanh 51/49, thông số bến, capex, sản lượng 2025",
+     "date": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "id": "lh_5_6_hhit",
+   "name": "Bến 5–6 Lạch Huyện (HHIT – Hateco)",
+   "alias": [
+    "Cảng Container Quốc tế Hateco Hải Phòng",
+    "HHIT"
+   ],
+   "zone": "C",
+   "terminal_group": "lach_huyen",
+   "river": "luồng Lạch Huyện (đảo Cát Hải)",
+   "bank": null,
+   "upstream_order": 19,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty Cảng Container Quốc tế Hateco Hải Phòng (HHIT)",
+   "owners": [
+    {
+     "name": "CTCP Tập đoàn Hateco",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://vneconomy.vn/khanh-thanh-cang-container-quoc-te-hateco-co-the-khai-thac-dat-2-2-trieu-teu-nam.htm",
+     "as_of": "2025"
+    },
+    {
+     "name": "APM Terminals (Maersk)",
+     "ticker": null,
+     "direct_pct": 49,
+     "indirect_pct": null,
+     "effective_pct": 49,
+     "method": "JV",
+     "src": "https://maritime-executive.com/corporate/apm-terminals-becomes-minority-shareholder-operating-partner-in-hai-phong",
+     "as_of": "2025"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 900,
+   "area_ha": 73,
+   "cap_teu": 2200000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": 18000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": "Gemini (Maersk–Hapag-Lloyd), đi Mỹ",
+   "services": null,
+   "cod": "2025-04",
+   "note": "Cảng nước sâu đầu tiên do tư nhân đầu tư; khởi công 8/2022, khánh thành 5/4/2025; bến sà lan 300 m. Hateco nắm phần còn lại (ngầm hiểu 51%, nguồn không ghi rõ). FPTS 4/2025 ghi 800 m/1,1 triệu TEU — chọn số chủ đầu tư 900 m/2,2 triệu TEU (FPTS 8/2026 cũng dùng 2,2 triệu).",
+   "src": [
+    {
+     "url": "https://vneconomy.vn/khanh-thanh-cang-container-quoc-te-hateco-co-the-khai-thac-dat-2-2-trieu-teu-nam.htm",
+     "what": "73 ha, 900 m + 300 m sà lan, 2,2 triệu TEU, COD",
+     "date": "2025-04-05"
+    },
+    {
+     "url": "https://maritime-executive.com/corporate/apm-terminals-becomes-minority-shareholder-operating-partner-in-hai-phong",
+     "what": "APMT 49%, tàu 18.000 TEU, Gemini",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "lh_7_8",
+   "name": "Bến 7–8 Lạch Huyện (Tân Cảng Sài Gòn)",
+   "alias": [],
+   "zone": "C",
+   "terminal_group": "lach_huyen",
+   "river": "luồng Lạch Huyện (đảo Cát Hải)",
+   "bank": null,
+   "upstream_order": 20,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "approved",
+   "commercial": true,
+   "operator": "Tổng công ty Tân Cảng Sài Gòn",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other: nhà đầu tư dự án",
+     "src": "https://nhadautu.vn/hai-phong-trao-giay-chung-nhan-dau-tu-xay-dung-ben-7-va-8-cang-lach-huyen-d76326.html",
+     "as_of": "2023"
+    }
+   ],
+   "berths": 2,
+   "berth_length_m": 900,
+   "area_ha": 79,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": 18000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": "2027-Q4 (dự kiến)",
+   "note": "Chưa khai thác. QĐ 428/QĐ-TTg (21/4/2023), GCN đầu tư 5/5/2023; vốn 12.792,6 tỷ đồng; công suất dự kiến 1,9 triệu TEU/năm (xem projects). FPTS 8/2026 ghi vận hành Q4/2027–2028. Tiến độ thi công thực tế chưa xác minh từ nguồn chính thức.",
+   "src": [
+    {
+     "url": "https://nhadautu.vn/hai-phong-trao-giay-chung-nhan-dau-tu-xay-dung-ben-7-va-8-cang-lach-huyen-d76326.html",
+     "what": "nhà đầu tư, vốn, quy mô, COD",
+     "date": "2023-05-10"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+     "what": "thời gian vận hành Q4/2027–2028",
+     "date": "2026-08-19"
+    }
+   ]
+  },
+  {
+   "id": "lh_9_10",
+   "name": "Bến 9–10 Lạch Huyện",
+   "alias": [],
+   "zone": "C",
+   "terminal_group": "lach_huyen",
+   "river": "luồng Lạch Huyện (đảo Cát Hải)",
+   "bank": null,
+   "upstream_order": 21,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "approved",
+   "commercial": true,
+   "operator": null,
+   "owners": [],
+   "berths": 2,
+   "berth_length_m": 900,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": 18000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": "2026–2030 (GĐ1 của dự án bến 9–12)",
+   "note": "Chủ trương đầu tư QĐ 1497/QĐ-TTg hiệu lực 8/7/2025 cho bến 9–12 (tổng 24.846 tỷ đồng, 4 bến × 450 m, tàu 12.000–18.000 TEU). UBND TP Hải Phòng lựa chọn nhà đầu tư sau — chưa có nguồn xác nhận nhà đầu tư (không có bằng chứng Gemadept/PHP tham gia).",
+   "src": [
+    {
+     "url": "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm",
+     "what": "chủ trương, quy mô, phân kỳ, vốn",
+     "date": "2025-07-10"
+    }
+   ]
+  },
+  {
+   "id": "lh_11_12",
+   "name": "Bến 11–12 Lạch Huyện",
+   "alias": [],
+   "zone": "C",
+   "terminal_group": "lach_huyen",
+   "river": "luồng Lạch Huyện (đảo Cát Hải)",
+   "bank": null,
+   "upstream_order": 22,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "planned",
+   "commercial": true,
+   "operator": null,
+   "owners": [],
+   "berths": 2,
+   "berth_length_m": 900,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": 18000,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": true,
+   "routes": null,
+   "services": null,
+   "cod": "2031–2035 (GĐ2)",
+   "note": "Nằm trong QĐ 1497/QĐ-TTg (bến 9–12); giai đoạn 2 xây dựng 2031–2035; một nguồn khác ghi thi công 2028–2031. Nhà đầu tư chưa chọn.",
+   "src": [
+    {
+     "url": "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm",
+     "what": "phân kỳ giai đoạn 2",
+     "date": "2025-07-10"
+    }
+   ]
+  }
+ ],
+ "throughput": [
+  {
+   "id": "cluster_total",
+   "period": "2021",
+   "ptype": "Y",
+   "teu": 5690000,
+   "ton": null,
+   "yoy_pct": 10.8,
+   "status": "actual",
+   "scope": "Cảng biển Hải Phòng (xếp hạng Lloyd's List)",
+   "src": "https://www.nso.gov.vn/tin-tuc-khac/2022/11/3-cang-bien-viet-nam-lot-top-100-cang-container-luu-thong-hang-hoa-lon-nhat-the-gioi/",
+   "date": "2022-11"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 7150000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Khu vực Hải Phòng (sông Cấm + Lạch Huyện), FPTS tổng hợp từ Cảng vụ HP; hiệu suất 87%. Lloyd's ghi 7,1 triệu TEU",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+   "date": "2025-04"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 8200000,
+   "ton": null,
+   "yoy_pct": 14.7,
+   "status": "actual",
+   "scope": "Khu vực Hải Phòng; 64% sông Cấm, 36% Lạch Huyện; hiệu suất 66,4%. Cảng vụ HP (Nhân Dân 2/1/2026): >8,2 triệu TEU, +>10%; moc.gov.vn trích Cảng vụ 8,35 triệu TEU, +13% (trang không mở được do lỗi chứng chỉ)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+   "date": "2026-08-19"
+  },
+  {
+   "id": "cluster_total",
+   "period": "2026",
+   "ptype": "Y",
+   "teu": 9100000,
+   "ton": 122000000,
+   "yoy_pct": null,
+   "status": "guidance",
+   "scope": "Mục tiêu Cảng vụ HP 2026 (trích qua kết quả tìm kiếm moc.gov.vn; trang không mở được do lỗi chứng chỉ)",
+   "src": "https://moc.gov.vn/vn/tin-tuc/1184/91079/cang-bien-hai-phong-phan-dau-dat-122-trieu-tan-hang-hoa-thong-qua-trong-nam-2026.aspx",
+   "date": "2026-01"
+  },
+  {
+   "id": "lh_1_2_hict",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 1605237,
+   "ton": null,
+   "yoy_pct": 26,
+   "status": "actual",
+   "scope": "TC-HICT, tổng H1 799.536 + H2 805.701 TEU; 23% sản lượng Hải Phòng",
+   "src": "https://theinvestor.vn/japan-invested-port-terminal-operator-in-northern-vietnam-achieves-record-throughput-in-2024-d14220.html",
+   "date": "2025-01-19"
+  },
+  {
+   "id": "lh_3_4_htit",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 252000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Bến 3&4 từ Q2/2025 (~23% CSTK)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+   "date": "2026-08-19"
+  },
+  {
+   "id": "lh_5_6_hhit",
+   "period": "11T/2025",
+   "ptype": "YTD",
+   "teu": 808000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "HHIT, 11 tháng khai thác thương mại đến hết 12/2025; tháng đỉnh 108.430 TEU",
+   "src": "https://hhit.com.vn/en/808-000-teus-throughput-after-11-months-of-commercial-operation-.html",
+   "date": "2026-01-19"
+  },
+  {
+   "id": "nam_dinh_vu",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 1496000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Mảng cảng miền Bắc Gemadept 2025 (bản tin IR: 1.496.000 + 3.583.000 = 5.079.000 TEU toàn hệ thống); năm 2025 GMD chỉ còn cụm Nam Đình Vũ ở phía Bắc nên quy cho toàn cụm (GĐ1–3). Nhãn biểu đồ là suy luận từ bố cục bản tin",
+   "src": "https://www.gemadept.com.vn/wp-content/uploads/2026/02/BAN-TIN-IR-Q42025_compressed.pdf",
+   "date": "2026-02"
+  }
+ ],
+ "projects": [
+  {
+   "id": "ndv_p3",
+   "terminal_id": "nam_dinh_vu_p3",
+   "name": "Nam Đình Vũ giai đoạn 3",
+   "status": "operating",
+   "add_teu": 650000,
+   "add_ton": 40000,
+   "capex": "~2.800 tỷ đồng",
+   "start": null,
+   "cod": "2025-09 (tàu đầu tiên)",
+   "owners_note": "Gemadept 60% + Sao Đỏ",
+   "src": "https://www.gemadept.com.vn/en/gemadept-gmd-to-soon-launch-third-phase-of-nam-dinh-vu-port-increasing-capacity/",
+   "date": "2025-08-15"
+  },
+  {
+   "id": "lh_7_8",
+   "terminal_id": "lh_7_8",
+   "name": "Bến container 7–8 Lạch Huyện",
+   "status": "approved",
+   "add_teu": 1900000,
+   "add_ton": null,
+   "capex": "12.792,6 tỷ đồng",
+   "start": "2023 (GCN đầu tư 5/5/2023)",
+   "cod": "Q4/2027 (FPTS 8/2026: Q4/2027–2028)",
+   "owners_note": "Tổng công ty Tân Cảng Sài Gòn; một nguồn khác ghi 1,5 triệu TEU; FPTS 4/2025 ghi 1,1 triệu TEU",
+   "src": "https://nhadautu.vn/hai-phong-trao-giay-chung-nhan-dau-tu-xay-dung-ben-7-va-8-cang-lach-huyen-d76326.html",
+   "date": "2023-05-10"
+  },
+  {
+   "id": "lh_9_10",
+   "terminal_id": "lh_9_10",
+   "name": "Bến container 9–10 Lạch Huyện (GĐ1 dự án bến 9–12)",
+   "status": "approved",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "24.846 tỷ đồng cho cả 4 bến 9–12",
+   "start": "2026",
+   "cod": "đến 2030",
+   "owners_note": "Chưa chọn nhà đầu tư (UBND TP Hải Phòng lựa chọn)",
+   "src": "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm",
+   "date": "2025-07-10"
+  },
+  {
+   "id": "lh_11_12",
+   "terminal_id": "lh_11_12",
+   "name": "Bến container 11–12 Lạch Huyện (GĐ2 dự án bến 9–12)",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "nằm trong 24.846 tỷ đồng",
+   "start": "2031",
+   "cod": "đến 2035",
+   "owners_note": "Chưa chọn nhà đầu tư",
+   "src": "https://vneconomy.vn/chap-thuan-chu-truong-dau-tu-4-ben-cang-container-tai-khu-ben-lach-huyen-hon-24-800-ty-dong.htm",
+   "date": "2025-07-10"
+  },
+  {
+   "id": "luong_hp_upgrade",
+   "terminal_id": null,
+   "name": "Nâng cấp luồng hàng hải Hải Phòng (Lạch Huyện, kênh Hà Nam, sông Chanh)",
+   "status": "planned",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": "17.150 tỷ đồng",
+   "start": null,
+   "cod": null,
+   "owners_note": "Vốn nhà nước (Bộ Xây dựng đề xuất); Lạch Huyện xem xét mở rộng 2 làn",
+   "src": "https://diendandoanhnghiep.vn/go-diem-nghen-luong-hang-hai-hai-phong-10187613.html",
+   "date": "2026-11-19"
+  },
+  {
+   "id": "luong_dinh_vu_85",
+   "terminal_id": "tan_vu",
+   "name": "Nạo vét luồng Nam Hải Đình Vũ – Đình Vũ lên -8,5 m",
+   "status": "operating",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": null,
+   "cod": "2026-06",
+   "owners_note": "PHP cùng doanh nghiệp cảng khu vực (xã hội hóa)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+   "date": "2026-08-19"
+  },
+  {
+   "id": "php_bach_dang",
+   "terminal_id": null,
+   "name": "Cảng Bạch Đằng (KCN Bạch Đằng, Quảng Yên – Quảng Ninh) của PHP",
+   "status": "planned",
+   "add_teu": 700000,
+   "add_ton": 8000000,
+   "capex": "~4.200 tỷ đồng",
+   "start": "2026 (mục tiêu)",
+   "cod": "cuối 2027 (bến đầu tiên, mục tiêu)",
+   "owners_note": "CTCP Cảng Hải Phòng; 3 bến ~900 m, tàu 20.000–55.000 DWT; 7,5–8 triệu tấn/năm (~700.000 TEU). Ngoài địa giới HP, bên kia sông Bạch Đằng",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf",
+   "date": "2026-08-19"
+  }
+ ],
+ "hinterland": [
+  {
+   "id": "kkt_dinh_vu_cat_hai",
+   "name": "Khu kinh tế Đình Vũ – Cát Hải",
+   "type": "kcn",
+   "operator": "BQL Khu kinh tế Hải Phòng",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tan_vu",
+    "dinh_vu_dvp",
+    "nam_dinh_vu_p12",
+    "nam_dinh_vu_p3",
+    "lh_1_2_hict",
+    "lh_3_4_htit",
+    "lh_5_6_hhit"
+   ],
+   "note": "Bao trùm bán đảo Đình Vũ và đảo Cát Hải (Lạch Huyện); quy hoạch chung điều chỉnh theo QĐ 2009/QĐ-TTg ngày 11/9/2025.",
+   "src": "https://nhadautu.vn/khu-kinh-te-dinh-vu--cat-hai-sau-dieu-chinh-quy-hoach-chung-co-gi-moi-d99861.html"
+  },
+  {
+   "id": "kcn_dinh_vu_deepc",
+   "name": "KCN Đình Vũ (DEEP C)",
+   "type": "kcn",
+   "operator": "DEEP C",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tan_cang_189",
+    "ptsc_dinh_vu",
+    "dinh_vu_dvp",
+    "tan_vu",
+    "vimc_dinh_vu",
+    "vip_greenport"
+   ],
+   "note": "Các cảng hạ nguồn sông Cấm nằm trên bán đảo Đình Vũ; Tân Cảng 189 nằm trong KCN Đình Vũ.",
+   "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-189-js-company-2"
+  },
+  {
+   "id": "kcn_nam_dinh_vu",
+   "name": "KCN Nam Đình Vũ (Sao Đỏ)",
+   "type": "kcn",
+   "operator": "Tập đoàn Sao Đỏ",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "nam_dinh_vu_p12",
+    "nam_dinh_vu_p3",
+    "tan_cang_128"
+   ],
+   "note": "Sao Đỏ là đối tác của Gemadept tại cụm cảng Nam Đình Vũ.",
+   "src": "https://baodautu.vn/gemadept-khai-truong-giai-doan-ii-cang-nam-dinh-vu-d190457.html"
+  },
+  {
+   "id": "kcn_trang_due",
+   "name": "KCN Tràng Duệ (gồm Tràng Duệ 3)",
+   "type": "kcn",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [],
+   "note": "Tràng Duệ 3: chủ trương QĐ 86/QĐ-TTg 14/01/2025, khởi công 11/5/2025 (theo kết quả tìm kiếm). Hàng đi cảng qua cao tốc HN–HP.",
+   "src": "https://thitruongtaichinhtiente.vn/khu-cong-nghiep-trang-due-vi-tri-hien-trang-va-bang-gia-thue-moi-nhat-2025-68175.html"
+  },
+  {
+   "id": "kcn_vsip_hp",
+   "name": "VSIP Hải Phòng",
+   "type": "kcn",
+   "operator": "VSIP",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [],
+   "note": "Chưa xác minh số liệu diện tích/lấp đầy trong nguồn đã mở.",
+   "src": null
+  },
+  {
+   "id": "cao_toc_hn_hp",
+   "name": "Cao tốc Hà Nội – Hải Phòng",
+   "type": "highway",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tan_vu",
+    "lh_1_2_hict",
+    "lh_3_4_htit",
+    "lh_5_6_hhit"
+   ],
+   "note": "Đường Tân Vũ – Lạch Huyện bắt đầu từ nút giao Tân Vũ trên cao tốc HN–HP, nối thẳng hinterland đồng bằng sông Hồng xuống Lạch Huyện.",
+   "src": "https://vietnamnet.vn/en/one-of-longest-sea-bridges-in-southeast-asia-opens-in-hai-phong-E185756.html"
+  },
+  {
+   "id": "cau_tan_vu_lach_huyen",
+   "name": "Cầu/đường Tân Vũ – Lạch Huyện",
+   "type": "bridge",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "lh_1_2_hict",
+    "lh_3_4_htit",
+    "lh_5_6_hhit",
+    "lh_7_8"
+   ],
+   "note": "Khánh thành 2/9/2017; tuyến bộ duy nhất ra đảo Cát Hải – Lạch Huyện (theo kết quả tìm kiếm; chưa có cầu thứ hai).",
+   "src": "https://vietnamnet.vn/en/one-of-longest-sea-bridges-in-southeast-asia-opens-in-hai-phong-E185756.html"
+  },
+  {
+   "id": "cau_bach_dang",
+   "name": "Cầu Bạch Đằng (ranh giới thượng/hạ nguồn sông Cấm)",
+   "type": "bridge",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "chua_ve",
+    "greenport",
+    "hai_an",
+    "tan_cang_128"
+   ],
+   "note": "Từ 2018 tĩnh không cầu giới hạn tàu lớn vào cảng thượng nguồn — nguyên nhân phân hóa thượng/hạ nguồn và dịch chuyển hàng xuống Đình Vũ, Lạch Huyện.",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf"
+  },
+  {
+   "id": "sitc_dinh_vu_depot",
+   "name": "Tiếp vận SITC – Đình Vũ (depot/kho)",
+   "type": "depot",
+   "operator": "Công ty TNHH Tiếp vận SITC – Đình Vũ",
+   "ticker": "PHP",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "dinh_vu_dvp"
+   ],
+   "note": "PHP sở hữu 25%; gắn cảng Đình Vũ với hãng tàu SITC.",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2026/08/19/PHPBAO_CAO_DINH_GIA_LAN_DAU082026_0da06bf1.pdf"
+  }
+ ],
+ "groups": {
+  "nam_dinh_vu": "Cảng Nam Đình Vũ (GĐ1–3)",
+  "lach_huyen": "Lạch Huyện"
+ }
+}
