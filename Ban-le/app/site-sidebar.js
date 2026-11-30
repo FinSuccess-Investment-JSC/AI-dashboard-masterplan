@@ -1,11 +1,12 @@
 /* Thanh ngành bên trái (26/11/2026), mẫu chung chép vào mọi gói bằng scripts/sync_site_sidebar.py — sửa ở đây rồi chạy lại script.
    Cây ngành lấy từ data/site-nav.js (window.FS_SITE_NAV); đường dẫn lấy từ site-navigation.js (window.DashboardSite.href).
    Luôn hiện: máy tính, máy tính bảng là cột trái cố định; điện thoại (<768px) là dải ngành ngang dính đầu trang.
-   Trang nhúng trong website tổng (html.fs-embed) không dựng thanh vì website tổng đã có menu. */
+   Trang nhúng trong website tổng terminal.fisc.vn (html.fs-embed) cũng dựng thanh (30/11/2026): menu website tổng không có danh sách ngành.
+   Khi nhúng: ẩn logo trong thanh (website tổng đã có logo), ô tra cứu vẫn dời vào thanh như khi mở thẳng. */
 (() => {
   'use strict';
   const root = document.documentElement, NAV = window.FS_SITE_NAV;
-  if (!NAV || root.classList.contains('fs-embed')) return;
+  if (!NAV) return;
   root.classList.add('fs-has-sidebar');
   const OPEN = 'fs_sb_open_v1', SHUT = 'fs_sb_collapsed_v1';
   // Thu gọn / mở thanh (máy tính, máy tính bảng): nhớ lựa chọn; đặt lớp ngay từ đầu để không xô bố cục.
