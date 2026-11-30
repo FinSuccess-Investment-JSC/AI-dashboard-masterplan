@@ -113,3 +113,14 @@ html[data-theme="dark"] .fs-navpath [aria-current]{color:#fff}
 @media print{.fs-sb,.fs-strip{display:none!important}.fs-has-sidebar body{margin-left:0!important}}
 /* Nhúng trong website tổng (html.fs-embed): website tổng đã có logo ở menu trên → ẩn logo trong thanh, giữ nút thu gọn. */
 html.fs-embed .fs-sb-logo{visibility:hidden}
+/* Bố cục rộng khi có thanh ngành (30/11/2026): nội dung dàn theo bề rộng còn lại thay vì khóa 1400px căn giữa.
+   Trần 1632px (thẻ nội dung ~1584px, lề hai bên ~90px ở màn 2000px như Findicator); mục lục "Trong tab" cố định bên phải chỉ hiện khi màn ≥2300px, hẹp hơn dùng nút Mục lục. */
+@media (min-width:1280px){
+  html:root.fs-has-sidebar body :is(.wrap,.container,.fs-brandbar .in,.titleband .in,.tabs-inner,.fs-search,.research-header h1,.fs-crumb,.pv-hub){max-width:1632px!important}
+  html:root.fs-has-sidebar body nav.majortabs.majortabs{max-width:1584px!important}
+  html:root.fs-has-sidebar body .research-header{padding-left:max(24px,calc((100% - 1632px)/2 + 24px))!important;padding-right:max(24px,calc((100% - 1632px)/2 + 24px))!important}
+}
+@media (min-width:1960px) and (max-width:2299px){
+  html.fs-has-sidebar body:not(.pv-toc-open) .pv-toc{display:none!important}
+  html.fs-has-sidebar .pv-fab-toc{display:inline-block!important}
+}
