@@ -1,0 +1,8 @@
+{
+  "_note": "Tối đa 3 yếu tố tiếp cận thị trường mỗi nước, có số và nguồn (đã có trên trang Cá tra › Chính sách). CBPG lưu theo DN, kỳ POR, ngày công bố; không gộp CBPG với thuế đối ứng / Mục 301.",
+  "records": [
+    {"market_code": "USA", "text": "CBPG cá tra POR21 (8/2023–7/2024), kết luận cuối 13/08/2026: Nam Việt (ANV) 0,84 USD/kg; Biên Đông 1,00 USD/kg.", "source_name": "Federal Register 2026-16553", "source_url": "https://www.federalregister.gov/d/2026-16553"},
+    {"market_code": "USA", "text": "Vĩnh Hoàn (VHC) được rút khỏi lệnh CBPG cá tra từ 24/01/2025.", "source_name": "Federal Register 2025-02482", "source_url": "https://www.federalregister.gov/d/2025-02482"},
+    {"market_code": "USA", "text": "Thuế Mục 301 +12,5% với hàng Việt Nam từ 24/07/2026, áp chồng lên CBPG.", "source_name": "Bộ Công Thương", "source_url": "https://moit.gov.vn/en/news/u.s.-trade-representative-issues-final-determination-in-section-301-investigation-covering-60-economies.html"}
+  ]
+}

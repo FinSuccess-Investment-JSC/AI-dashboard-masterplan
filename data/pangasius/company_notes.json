@@ -1,0 +1,65 @@
+{
+ "companies": [
+  {
+   "ticker": "VHC",
+   "company_vi": "CTCP Vĩnh Hoàn",
+   "company_en": "Vinh Hoan Corporation",
+   "total_pangasius_export_usd": 240000000,
+   "total_period": "FY2025",
+   "total_source_url": "https://www.vinhhoan.com/wp-content/uploads/2026/04/VHC_AR2025_EN.pdf",
+   "total_source_page": "tr. in 32 và 34 (trang PDF 17–18, bản trải đôi)",
+   "notes": "240 triệu USD là kim ngạch xuất khẩu SẢN PHẨM CÁ TRA (2024: 270,5; -11%). Sản phẩm cá tra = 72% tổng kim ngạch xuất khẩu tập đoàn 2025 (biểu đồ cơ cấu theo nhóm sản phẩm, tr. in 32). Mỹ = 54% kim ngạch cá tra nhưng = 42% tổng kim ngạch xuất khẩu tập đoàn (tr. in 33): hai tỷ lệ khác phạm vi. Cơ cấu 2023 (BCTN 2023) và 2024 (BCTN 2024) cùng phân loại 'tỷ trọng doanh số bán cá tra top 10 thị trường' được lưu kèm. Báo cáo doanh thu tháng (IR News) là doanh thu thuần toàn tập đoàn theo khu vực, tỷ VND, có cả nội địa: lưu riêng, không trộn với cơ cấu cá tra."
+  },
+  {
+   "ticker": "ANV",
+   "company_vi": "CTCP Nam Việt (Navico)",
+   "company_en": "Nam Viet Corporation (Navico)",
+   "total_pangasius_export_usd": null,
+   "total_period": "FY2025",
+   "total_source_url": "https://www.navicorp.com.vn/files/folder_file_pdf/images/20260408%20-%20ANV%20-%20BAO%20CAO%20THUONG%20NIEN%202025-lNc900.pdf",
+   "total_source_page": "BCTN 2025 trang PDF 75 (thuyết minh BCTC hợp nhất tr. 42)",
+   "notes": "Không có tỷ trọng thị trường và không tách cá tra/cá rô phi trong BCTN 2025 (bản scan 82 trang), BCTN 2024 (74 trang) và Biên bản/Nghị quyết ĐHĐCĐ 2026. Chỉ có: doanh thu xuất khẩu hợp nhất 2025 = 5.194.506.790.201 VND (mọi sản phẩm, gồm rô phi; 2024: 3.209.981.791.417 VND), trong nước 1.757.001.468.164 VND; danh sách quốc gia hiện diện. Kế hoạch 2026: doanh thu xuất khẩu 260 triệu USD (kế hoạch, mọi sản phẩm, BCTN 2025 tr. 25). Tài liệu ĐHĐCĐ 2026 trên website chỉ có thông báo 2 trang."
+  },
+  {
+   "ticker": "IDI",
+   "company_vi": "CTCP Đầu tư và Phát triển Đa Quốc Gia I.D.I",
+   "company_en": "I.D.I International Development and Investment Corporation",
+   "total_pangasius_export_usd": 105770511,
+   "total_period": "FY2025",
+   "total_source_url": "https://idiseafood.com/vnt_upload/service/04_2026/BCTN_NAM_2025.pdf",
+   "total_source_page": "tr. in 23 (trang PDF 27)",
+   "notes": "Tổng doanh thu xuất khẩu 2025 = 105.770.511 USD (+3,7% so với 2024; đạt 88% kế hoạch), 48.933 tấn; fillet 85% + sản phẩm khác từ cá tra 15% (theo khối lượng) nên phạm vi là sản phẩm cá tra. Phần kế hoạch 2026 ghi 'Riêng Công ty mẹ'; con số 2025 nhiều khả năng cũng là công ty mẹ (chưa đối chiếu BCTC). Chỉ có 2 tỷ trọng: TQ-HK gần 30%, Mexico hơn 19% 'trong 02 năm gần nhất'. Mỹ: ĐÃ xuất khẩu thực tế (2025 tăng hơn 2% so với 2024); kế hoạch 2026 tiếp tục 'phát triển thị trường Mỹ'. IDI là công ty con của ASM (Sao Mai): chỉ ghi chú. Kế hoạch 2026: doanh thu xuất khẩu 137.872.000 USD."
+  },
+  {
+   "ticker": "ACL",
+   "company_vi": "CTCP Xuất nhập khẩu Thủy sản Cửu Long An Giang (CL-Fish)",
+   "company_en": "Cuu Long Fish Import-Export Corporation (CL-Fish Corp.)",
+   "total_pangasius_export_usd": null,
+   "total_period": "FY2025",
+   "total_source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/ACL_Baocaothuongnien_2025.pdf",
+   "total_source_page": "tr. 14",
+   "notes": "BCTN 2025: doanh thu xuất khẩu thực hiện 44 triệu USD (kế hoạch 39,5; đạt 111%), sản lượng xuất khẩu 21.170 tấn. Không ghi rõ là riêng cá tra nên total = null (hoạt động chính: thức ăn thủy sản và cá tra fillet đông lạnh theo BCTC tr. 38). BCTC hợp nhất 2025 kiểm toán: 'Nước ngoài' 1.136.274.414.608 VND, 'Trong nước' 975.049.670.288 VND. Có xuất khẩu trực tiếp. Không có tỷ trọng theo nước; chỉ nêu khu vực truyền thống của cá tra fillet: Nam Mỹ, Trung Đông, châu Á; hơn 70 quốc gia; nhà cung cấp Walmart toàn cầu từ 2015."
+  },
+  {
+   "ticker": "AAM",
+   "company_vi": "CTCP Thủy sản Mekong",
+   "company_en": "Mekong Fisheries Joint Stock Company",
+   "total_pangasius_export_usd": null,
+   "total_period": "FY2025",
+   "total_source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/NAM/AAM_Baocaotaichinh_2025_Kiemtoan.pdf",
+   "total_source_page": "BCTC 2025 kiểm toán trang PDF 35 (tr. in 34)",
+   "notes": "Có xuất khẩu trực tiếp, quy mô nhỏ: BCTC 2025 'Nước ngoài' 61.775.979.683 VND (2024: 69.895.168.937), 'Trong nước' 108.680.300.382 VND; tổng doanh thu 170,46 tỷ (bán cá nguyên liệu 95,63 tỷ, thành phẩm 73,92 tỷ). BCTN 2025 (tr. in 2) ghi 'Xuất khẩu trực tiếp trên 23% tổng sản lượng cá tra đông lạnh, tiêu thụ nội địa trên 76%' cho 2024 và 2025, câu lặp nguyên văn BCTN 2024 và không khớp tỷ lệ doanh thu nước ngoài theo BCTC. Sản lượng chế biến 2025 ghi 73,7 tấn (BCTN tr. in 5), không khớp doanh thu thành phẩm 73,9 tỷ VND: chưa xác minh. Không có tỷ trọng thị trường."
+  }
+ ],
+ "notes": [
+  "VHC 2025: số đề bài (240 triệu USD; Mỹ 54, Tây Ban Nha 6, Canada 6, Úc 5, Anh 5, TQ&HK 5, Đức 3, Nhật 3, Bỉ 3, Hà Lan 2, Mexico 2, Khác 6) KHỚP biểu đồ gốc AR2025 EN, tr. in 35 (trang PDF 18; tài liệu trải đôi nên 1 trang PDF = 2 trang in). 240/270,5 triệu USD và cơ cấu nhóm sản phẩm ở tr. in 32 (trang PDF 17).",
+  "Tỷ trọng VHC 2023/2024/2025 đọc từ ảnh biểu đồ tròn (render trang PDF), gán theo thứ tự màu chú giải; tổng 2025 = 100%, 2024 = 100%, 2023 = 100,1%.",
+  "Dịch chuyển cơ cấu cá tra VHC 2023 → 2024 → 2025 (%): Mỹ 54,2 → 55,9 → 54; TQ+HK 11,8 → 9,6 → 5; Đức 7,0 → 5,3 → 3; Tây Ban Nha 1,8 → 3,1 → 6; Canada 4,3 → 4,8 → 6; Úc 3,7 → 3,7 → 5; Anh 5,4 → 3,8 → 5; Nhật ngoài top 10 → 2,1 → 3; Bỉ 2,2 → 2,2 → 3; Hà Lan 1,8 → ngoài top 10 → 2; Mexico 1,7 → 2,2 → 2. Tổng cá tra: khoảng 230,4 (2023, cộng 4 quý trong BCTN 2024) → 270,5 → 240 triệu USD.",
+  "export_value_usd của VHC là tỷ trọng × tổng (export_value_status = calculated_approximate), trừ 2 dòng 2023 TQ+HK (27,1 triệu USD) và Đức (16 triệu USD) là số công bố.",
+  "VHC IR News tháng 10/2026 (công bố 13/11/2026): doanh thu thuần toàn tập đoàn theo khu vực, tỷ VND, sơ bộ, gồm nội địa; product_scope = group_revenue; tỷ trọng tính trên tổng 1.263 tỷ. Tài liệu không có số lũy kế 10 tháng.",
+  "ANV: không có cơ cấu thị trường, không tách rô phi trong nguồn doanh nghiệp (BCTN 2025, BCTN 2024, BB/NQ ĐHĐCĐ 2026). Tỷ trọng thị trường ANV trên báo chí hay báo cáo CTCK không phải nguồn doanh nghiệp nên không đưa vào.",
+  "IDI là công ty con của ASM (Sao Mai): chỉ ghi chú, không tạo dòng ASM.",
+  "Quy ước market_code nhóm: CHN_HKG = Trung Quốc gồm Hồng Kông; OTHER = khác; EU = châu Âu (VHC IR dùng 'Europe', AAM dùng 'Euro'); ROW = phần còn lại thế giới theo định nghĩa VHC (gồm HK); MIDEAST; ASIA; AMERICAS_SOUTH; AMERICAS_LATAM; EXPORT_TOTAL = dòng tổng xuất khẩu, không phải thị trường. Các trường thêm: export_value_status, value_vnd, value_vnd_bn*, share_of_total_revenue_pct.",
+  "Tên nước ANV giữ đúng chính tả trong BCTN (Italya, Rumamia, Morroco, New zealand)."
+ ]
+}
