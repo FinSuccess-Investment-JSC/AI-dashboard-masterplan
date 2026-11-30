@@ -37,22 +37,6 @@ const peLast = () => PUB.sector_ratio?.by_sector?.['204']?.records?.at(-1)?.[0];
 const legalLast = () => { const now = new Date().toISOString().slice(0, 10);
   return (window.SECTOR_LEGAL?.RECENT || []).map(r => String(r[0]).split('/').reverse().join('-')).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && d <= now).sort().at(-1); };
 const asofText = parts => parts.filter(p => p[1]).map(p => `${p[0]} ${p[1]}`).join(' · ');
-// Ô số mới theo khuôn .kpi có sẵn (label · value + đơn vị · delta · sub).
-function kpiNew(id, label, value, unit, delta, sub) {
-  if (value == null || value === '—') return null;
-  const k = el('div', 'kpi tx-kpi', `<div class="label">${esc(label)}</div><div class="value">${esc(value)}${unit ? `<span class="unit">${esc(unit)}</span>` : ''}</div><div class="delta">${esc(delta || '')}</div><div class="sub">${esc(sub || '')}</div>`);
-  k.id = id; return k;
-}
-const NEWKPI = {
-  'kpi-ytd': () => { const y = window.TEXTILE_DASHBOARD?.ytd; if (!y?.month || !y.prev) return null; const m = +y.month.slice(5, 7);
-    return kpiNew('kpi-ytd', `XK dệt may lũy kế ${m} tháng`, nf(y.now / 1000, 2), 'tỷ USD', `${sg((y.now / y.prev - 1) * 100, 1)}% so cùng kỳ`, `${m}T/${y.month.slice(0, 4)} · Hải quan, hàng dệt, may`); },
-  'kpi-yarn': () => { const r = last('exp_yarn'); return r && kpiNew('kpi-yarn', 'XK xơ, sợi dệt', nf(r.value, 0), 'triệu USD', `${sg(yoy('exp_yarn'), 1)}% so cùng kỳ`, `${mon(r.date)} · Hải quan`); },
-  'kpi-garment': () => { const r = last('garments'); return r && kpiNew('kpi-garment', 'Sản lượng quần áo mặc thường', nf(r.value, 1), 'triệu cái', `${sg(yoy('garments'), 1)}% so cùng kỳ`, `${mon(r.date)} · Cục Thống kê`); },
-  'kpi-iip': () => { const rs = rec('iip_apparel'), r = rs.at(-1), p = rs.at(-2); return r && kpiNew('kpi-iip', 'IIP sản xuất trang phục', sg(r.value, 1), '% so cùng kỳ', p ? `tháng trước ${sg(p.value, 1)}%` : '', `${mon(r.date)} · Cục Thống kê`); },
-  'kpi-fabric': () => { const r = last('imp_fabric'); return r && kpiNew('kpi-fabric', 'Nhập khẩu vải', nf(r.value, 0), 'triệu USD', `${sg(yoy('imp_fabric'), 1)}% so cùng kỳ`, `${mon(r.date)} · Hải quan`); },
-  'kpi-is': () => { const r = last('us_apparel_is'), p = ago('us_apparel_is', r); return r && kpiNew('kpi-is', 'Tồn kho / doanh số quần áo Mỹ', nf(r.value, 2), 'lần', p ? `cùng kỳ ${nf(p.value, 2)} lần` : '', `${mon(r.date)} · FRED, điều chỉnh mùa vụ`); },
-};
-
 /* ---------- Tổng quan ngành: .ov-nav 00 · 01 · 02 ---------- */
 const OV = [
   {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Xơ → sợi → dệt nhuộm → may → nhãn hàng', take: ['.research-roadmap', 'dm-01']},
@@ -66,7 +50,7 @@ const OV = [
 const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
 const PICT = [
   {k: 'all', t: 'Toàn ngành', title: 'Toàn ngành dệt may', goal: 'Xuất khẩu tổng, chỉ báo so cùng kỳ và tín hiệu đơn hàng của cả ngành.',
-    kpis: ['spk-exp', 'kpi-ytd', 'spk-pe'], asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]), items: [
+    asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]), items: [
     {grp: 'Xuất khẩu'},
     {q: 'Xuất khẩu dệt may đang tăng tốc hay chậm lại?', id: 'tx-q-export', main: ['dm-04']},
     {grp: 'Chỉ báo so cùng kỳ'},
@@ -76,7 +60,7 @@ const PICT = [
     LINK('#tx-q-leadlag', 'Thị trường & nhãn hàng › 4.4', 'Kho bán lẻ Mỹ báo trước đơn hàng Việt Nam', 'Tồn kho/doanh số Mỹ dịch 6 tháng so với xuất khẩu sang Mỹ'),
   ]},
   {k: 'yarn', t: 'Sợi & xơ', title: 'Sợi & xơ', goal: 'Giá bông, xơ polyester → chênh lệch kéo sợi → xuất khẩu xơ sợi (STK, ADS).',
-    kpis: ['spk-cotton', 'spk-psf', 'kpi-yarn'], asof: () => asofText([['giá xơ sợi', dmy(last('psf')?.date)], ['XK', mon(last('exp_yarn')?.date)]]),
+    asof: () => asofText([['giá xơ sợi', dmy(last('psf')?.date)], ['XK', mon(last('exp_yarn')?.date)]]),
     flow: [['in', 'Đầu vào', 'Giá bông, xơ polyester, PTA/MEG'], ['prod', 'Sản xuất', 'Chênh lệch kéo sợi'], ['out', 'Đầu ra', 'Xuất khẩu xơ, sợi']], items: [
     {stage: 'in'},
     {q: 'Giá bông đang lên hay xuống?', id: 'tx-q-cotton', main: ['dm-10']},
@@ -88,7 +72,7 @@ const PICT = [
     LINK('#tx-q-fabric', 'Dệt nhuộm – May › 3.3', 'Sợi trong nước đi vào vải: sản lượng vải dệt', 'Vải từ sợi tự nhiên (bông) và tổng hợp (polyester)'),
   ]},
   {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí lao động → sản lượng vải, quần áo → mặt hàng xuất khẩu.',
-    kpis: ['kpi-fabric', 'kpi-garment', 'kpi-iip'], asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
+    asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
     flow: [['in', 'Đầu vào', 'Vải, phụ liệu nhập · chi phí lao động'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
     {stage: 'in'},
     {q: 'Nhà may có đang nhập thêm vải và phụ liệu?', id: 'tx-q-import', main: ['dm-07']},
@@ -101,7 +85,7 @@ const PICT = [
     {q: 'Mỹ đang mua nhiều hơn mặt hàng may nào của Việt Nam?', id: 'tx-q-hs', main: ['dm-37']},
   ]},
   {k: 'market', t: 'Thị trường & nhãn hàng', title: 'Thị trường & nhãn hàng', goal: 'Cầu cuối ở Mỹ và tồn kho nhãn hàng → đơn hàng về nhà may Việt Nam → xuất khẩu theo thị trường, thị phần.',
-    kpis: ['spk-us', 'spk-usretail', 'kpi-is'], asof: () => asofText([['bán lẻ Mỹ', mon(last('us_apparel_retail')?.date)], ['XK', mon(last('exp_textile_us')?.date)]]),
+    asof: () => asofText([['bán lẻ Mỹ', mon(last('us_apparel_retail')?.date)], ['XK', mon(last('exp_textile_us')?.date)]]),
     flow: [['in', 'Đầu vào', 'Bán lẻ, tồn kho Mỹ và nhãn hàng'], ['prod', 'Sản xuất', 'Đơn hàng về nhà may Việt Nam'], ['out', 'Đầu ra', 'Xuất khẩu theo thị trường, thị phần']], items: [
     {stage: 'in'},
     {q: 'Người Mỹ đang mua thêm hay bớt quần áo?', id: 'tx-q-usretail', main: ['dm-27']},
@@ -316,14 +300,6 @@ function buildPicture() {
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p></div><span class="pp-asof">${asof ? 'Dữ liệu mới nhất: ' + esc(asof) : ''}</span>`));
     if (s === POLICY) buildPolicy(p, i + 1);
     else {
-      const g = el('section', 'grid kpis pp-kpis');
-      (s.kpis || []).forEach(id => { const t = NEWKPI[id] ? NEWKPI[id]() : document.getElementById(id)?.closest('.kpi'); if (t && !used.has(t)) { used.add(t); g.append(t); } });
-      if (g.children.length) p.append(g);
-      if (s.flow) {
-        const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
-        bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#tx-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
-        p.append(bar);
-      }
       let qn = 0;
       s.items.forEach(it => {
         if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
