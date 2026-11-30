@@ -87,6 +87,8 @@ if(ore.length&&document.getElementById('chInput')){
  fillTable('tbl-input',['Kỳ','Quặng sắt (CNY/tấn)','Than cốc (CNY/tấn)','Thép phế (USD/tấn)'],ore.slice().reverse().map(r=>[short(r.date),nf(r.value,1),nf(km[ym(r.date)]?.value,1),nf(sm[ym(r.date)]?.value,1)]));
  sourceLine('chInput',[SRC.wi],short(ore.at(-1).date),'Chỉ số T2/2024 = 100, giá cuối tháng. Quặng và than cốc giao ngay Trung Quốc; thép phế USD/tấn.');
  const oL=ore.at(-1),kL=coke.at(-1),sL=scrap.at(-1);
+ // 30/11/2026: vẽ lại cùng chart trong sub-tab Thép xây dựng (th-16), không dùng thẻ dẫn sang Toàn ngành.
+ if(document.getElementById('chInputRb')){lines('chInputRb',base,[['Quặng sắt',C.navy,r=>oi[ym(r.date)]?.value??null],['Than cốc',C.gold,r=>ki[ym(r.date)]?.value??null],['Thép phế',C.teal,r=>si[ym(r.date)]?.value??null]],'',0);legend('chInputRb',[['Quặng sắt',C.navy],['Than cốc',C.gold],['Thép phế',C.teal]]);sourceLine('chInputRb',[SRC.wi],short(ore.at(-1).date),'Chỉ số T2/2024 = 100, giá cuối tháng. Quặng và than cốc giao ngay Trung Quốc; thép phế USD/tấn.');}
  insight('chInput','Quặng '+signed(yoyAt(ore,oL),0)+'%, than cốc '+signed(yoyAt(coke,kL),0)+'%, thép phế '+signed(yoyAt(scrap,sL),0)+'% so cùng kỳ. Lò cao ăn theo quặng, than cốc; lò điện theo thép phế: đọc riêng HPG với POM, TVN.');
 }
 if(crudeCn.length&&document.getElementById('chCrudeCn')){
@@ -197,6 +199,15 @@ if(document.getElementById('chHpgVol')){
  fillTable('tbl-hpg-vol',['Sản phẩm (triệu tấn)','Q1/26','Q2/26','Q3/26','9T/2026','9T/2026 YoY','9T/2025 (suy từ YoY)'],
   [['HRC','>1,4','1,9','>2,0','5,47','+59%','3,44'],['Thép xây dựng, cuộn CLC','1,4','1,3','>1,3','>4,0','+15%','~3,5'],['Phôi thép','~0,2 (suy)','~0,3 (suy)','0,383','0,811','+69%','0,48'],['Ống thép','0,241','0,212','0,228','0,681','+9%','0,625'],['Tôn mạ','0,106','0,083','0,118','0,307','−4%','0,32'],['Thép dự ứng lực','0,062','0,065','0,0645','0,192','+66%','0,116'],['Nhập khẩu sắt thép VN (tỷ USD)',...Q.map(q=>nf(impQ(q),2)),nf(sum(Q.map(q=>impQ(q)||0)),2),signed(ytdYo(imp),0)+'%','—']]);
  sourceLine('chHpgVol',[['Hòa Phát · 9T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-ban-hon-10-3-trieu-tan-thep-trong-9-thang-tang-39-so-voi-cung-ky-nam-truoc.html'],['Hòa Phát · 6T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-san-xuat-7-trieu-tan-thep-trong-nua-dau-nam-2026-tang-36-so-voi-cung-ky-2025.html'],['Hòa Phát · Q1/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-dat-9-056-ty-dong-loi-nhuan-sau-thue-quy-1-tang-170-so-voi-cung-ky.html'],SRC.customs],'Q3/2026','Tin Hòa Phát làm tròn ("hơn 1,3", "trên 2 triệu tấn"); phôi Q1, Q2 suy từ tổng bán hàng trừ HRC và thép xây dựng nên lệch làm tròn so với 9T. Nhập khẩu là giá trị USD cả nước, cộng 3 tháng, vẽ chung trục với triệu tấn chỉ để so hướng.');
+ // 30/11/2026: chart riêng cho sub-tab HRC (th-17) và Tôn mạ & ống (th-18), cùng số tin Hòa Phát, không dùng thẻ dẫn sang Toàn ngành.
+ const hpgSrc=[['Hòa Phát · 9T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-ban-hon-10-3-trieu-tan-thep-trong-9-thang-tang-39-so-voi-cung-ky-nam-truoc.html'],['Hòa Phát · 6T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-san-xuat-7-trieu-tan-thep-trong-nua-dau-nam-2026-tang-36-so-voi-cung-ky-2025.html'],['Hòa Phát · Q1/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-dat-9-056-ty-dong-loi-nhuan-sau-thue-quy-1-tang-170-so-voi-cung-ky.html']];
+ [['chHpgHrc',['HRC'],'Sản lượng bán HRC Hòa Phát'],['chHpgCoat',['Tôn mạ','Ống thép'],'Sản lượng bán tôn mạ, ống thép Hòa Phát']].forEach(([id,names,aria])=>{
+  const h=document.getElementById(id);if(!h)return;
+  const m={categories:Q.map(qLabel),series:names.map(n=>({name:n,color:cols[Object.keys(vol).indexOf(n)],values:vol[n]})),unit:'',digits:3,height:240,rotateLabels:false,aria};
+  const ty=names.length>1?'stack':'bar';if(window.ChartTypes)ChartTypes.mount(h,{...m,native:ty,stackable:names.length>1},()=>{h.innerHTML=ChartTypes.render(m,ty)});else barLineChart(id,m);
+  legend(id,names.map(n=>[n,cols[Object.keys(vol).indexOf(n)]]));
+  sourceLine(id,hpgSrc,'Q3/2026','Tin Hòa Phát làm tròn ("hơn 1,4", "trên 2 triệu tấn").');
+ });
  insight('chHpgVol','HRC Hòa Phát từ 1,4 lên hơn 2 triệu tấn/quý khi Dung Quất 2 chạy, còn nhập khẩu sắt thép cả nước '+signed(ytdYo(imp),0)+'% lũy kế: hàng nội thay hàng nhập là cơ chế của thuế chống bán phá giá HRC. HRC xuất khẩu chiếm 24,6% sản lượng quý 3, nên quota EU và thuế Mỹ vẫn chạm tới HPG.');
 }
 // Mỹ nhập khẩu tôn mạ HS 7210 từ Việt Nam (Wi bảng 312, USD)

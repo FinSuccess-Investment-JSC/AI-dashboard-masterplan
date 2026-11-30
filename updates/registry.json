@@ -3653,6 +3653,7 @@
     "file": "data/steel-public-data.js",
     "blocks": [
      "th-10",
+     "th-16",
      "th-20",
      "th-21",
      "th-40",
@@ -8519,7 +8520,9 @@
    "where": {
     "page": "Thep/index.html",
     "blocks": [
-     "th-15"
+     "th-15",
+     "th-17",
+     "th-18"
     ]
    },
    "how": "Mở tin sản lượng quý mới; thêm cột quý vào vol trong Thep/app/steel-dashboard.js (chHpgVol) và bảng; ghi evidence th-15.",
