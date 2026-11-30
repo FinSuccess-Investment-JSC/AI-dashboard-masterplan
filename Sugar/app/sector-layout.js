@@ -69,10 +69,10 @@ function sugarChain(){
   ['hfcs','b2b',C.hfcs,(R,cy)=>`M${R('hfcs')} ${cy('hfcs')} H1166 V${cy('b2b')} H1157`,true]
  ];
  return drawChain({N,E,height:500,
-  lanes:[['ĐẦU VÀO / THƯỢNG NGUỒN',0,270,'#eef3fb','#1D2678'],['CHẾ BIẾN / TRUNG NGUỒN',285,320,'#eefaf9','#2a9fa3'],['ĐẦU RA / KHÁCH HÀNG',620,550,'#fbf6ea','#b8801f']],
+  lanes:[['(1) ĐẦU VÀO',0,270,'#eef3fb','#1D2678'],['(2) NHÀ MÁY · (3) THÀNH PHẨM',285,320,'#eefaf9','#2a9fa3'],['(5) PHÂN PHỐI · KHÁCH HÀNG',620,550,'#fbf6ea','#b8801f']],
   labels:[[640,341,'cạnh tranh trực tiếp với đường trong nước'],[640,441,'thay thế tại khách hàng công nghiệp']],
   legend:[['#2f8f4e','Mía trong nước'],['#2938A8','Đường thô nhập'],['#861C52','Đường thành phẩm nhập'],['#c98a00','HFCS thay thế',true],['#1D2678','Đường bán ra']],
-  title:'Chuỗi giá trị ngành đường',desc:'Mía nội địa và đường thô nhập đi qua chế biến, cung cấp đường cho khách hàng công nghiệp và bán lẻ. Đường nhập và HFCS tạo cạnh tranh.'});
+  title:'Luồng hàng và cạnh tranh theo khâu',desc:'Theo các khâu (1), (2), (3), (5) của chuỗi giá trị bên trên: mía nội địa và đường thô nhập đi qua ép, tinh luyện thành đường RS, RE bán cho khách hàng công nghiệp và bán lẻ; đường thành phẩm nhập, đường lậu và HFCS cạnh tranh ở khâu (5).'});
 }
 function oilChain(){
  // Khí (vàng), dầu thô (navy), sản phẩm lọc dầu (tím), dịch vụ hỗ trợ (xám, nét đứt).
