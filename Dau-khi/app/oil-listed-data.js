@@ -28,6 +28,12 @@ const cos = D.companies.map(c => {
   return {sector: 'oil', symbol: t, group: GL[c.group] || c.group, note: c.note || null, source: 'vnd', revenue: rev, gross_profit: gp, net_income: ni,
     gross_margin: rev.map((v, i) => r2(pct(gp[i], v))), net_margin: rev.map((v, i) => r2(pct(ni[i], v))), audit: P.map(() => null)};
 });
+// Trạng thái chart lưu ở localStorage (company-trend.js, khóa company_trend_v2:oil) từng ghi theo bộ 23 quý cũ: chỉ số from/to lệch.
+// Lần đầu gặp bộ số này thì đặt lại: 6 mã lớn nhất mỗi khâu, biên gộp, 12 quý gần nhất.
+try { const K = 'company_trend_v2:oil', M = K + ':src'; if (localStorage.getItem(M) !== 'vnd') {
+  localStorage.setItem(K, JSON.stringify({mode: 'Q', metric: 'gross_margin', type: 'line', fit: false, agg: false, yoy: false,
+    selected: ['GAS', 'BSR', 'PLX', 'PVS', 'PVD', 'PVT'].filter(t => D.companies.some(c => c.ticker === t)), hidden: [], from: Math.max(0, P.length - 12), to: P.length - 1}));
+  localStorage.setItem(M, 'vnd'); } } catch (e) {}
 window.COMPANY_QUARTERLY = {schema: 1, source: D.source || SRC.vnd.name, sources: {...(Q?.sources || {}), ...SRC}, captured_at: (D.built_at || '').slice(0, 10),
   unit: 'tỷ VND', quarters: QL, missing: [], companies: cos};
 
