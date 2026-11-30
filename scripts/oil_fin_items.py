@@ -6,7 +6,12 @@ phân phối xăng dầu · hóa dầu & thương mại khác. Lý do: lọc d�
 chung "hạ nguồn"; GAS chiếm gần hết "trung nguồn" nên che vận tải.
 Tỷ lệ sở hữu trong CONSOLIDATION chưa đối chiếu báo cáo thường niên (ownership=None): chỉ dùng để loại trùng khi
 cả mẹ và con cùng nằm trong nhóm đang chọn."""
-from power_fin_items import ITEMS  # noqa: F401
+from power_fin_items import ITEMS as POWER_ITEMS
+
+# 30/11/2026 (người dùng: tab 02 so từng mã để chọn cổ phiếu): thêm người mua trả tiền trước (PVS, PVD nhận tiền theo backlog).
+ITEMS = POWER_ITEMS + [
+    {'id': 'adv_customers', 'model': 1, 'code': 13130, 'kind': 'stock', 'name': 'Người mua trả tiền trước ngắn hạn'},
+]
 
 TICKERS = ['PVS', 'PVD', 'PVB', 'GAS', 'PVT', 'CNG', 'PVP', 'BSR', 'PLX', 'OIL', 'PLC', 'PET']
 
