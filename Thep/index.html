@@ -16,7 +16,7 @@
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/steel-public-data.js?v=ba395645ab31" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
-<script src="app/steel-dashboard.js?v=02be075cce6c" defer></script>
+<script src="app/steel-dashboard.js?v=07bacf73709f" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -28,9 +28,9 @@
 <script src="app/company-trend.js?v=321c95db9259" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=4216efdcaf2d" defer></script>
-<script src="app/steel-frame.js?v=fa8123396e34" defer></script>
+<script src="app/steel-frame.js?v=7e15fe57646e" defer></script>
 <script src="../data/steel-capacity.js?v=705d8c772a53" defer></script>
-<script src="app/steel-capacity-map.js?v=abcc007bc9c7" defer></script>
+<script src="app/steel-capacity-map.js?v=72f00efce4b5" defer></script>
 <link rel="stylesheet" href="app/steel-capacity-map.css?v=5387322d9a01">
 <script src="app/legal-config.js?v=5540fff5c483" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
@@ -56,7 +56,7 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130-ca-tra-2-cot"></script>
+<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130-thep-bo-nhan-dinh"></script>
 <script src="../data/site-nav.js?v=945dacd6f523"></script>
 <script src="app/site-sidebar.js?v=6aa23ba41b70"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
@@ -166,6 +166,12 @@
     <div class="grid two"><div class="card" data-block-id="th-21" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
         <div class="chart-title">Giá HRC, thép mạ và tôn</div><div class="chart-sub">chỉ số T2/2024 = 100 · cuối tháng</div><div id="chHrc"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hrc"></table></div></details></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-16" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
+        <div class="chart-title">Quặng, than cốc, thép phế</div><div class="chart-sub">chỉ số T2/2024 = 100 · cuối tháng · chi phí nguyên liệu của lò cao và lò điện</div><div id="chInputRb"></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-17" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng bán HRC của Hòa Phát</div><div class="chart-sub">triệu tấn theo quý</div><div id="chHpgHrc"></div></div>
+    <div class="card" style="margin-top:14px" data-block-id="th-18" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản lượng bán tôn mạ, ống thép của Hòa Phát</div><div class="chart-sub">triệu tấn theo quý · cột chồng</div><div id="chHpgCoat"></div></div>
     <div class="card" style="margin-top:14px" data-block-id="th-15" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Sản lượng bán hàng Hòa Phát theo sản phẩm và nhập khẩu sắt thép cả nước</div><div class="chart-sub">triệu tấn theo quý · cột chồng · nhập khẩu tỷ USD cộng 3 tháng (trục chung)</div><div id="chHpgVol"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hpg-vol"></table></div></details>

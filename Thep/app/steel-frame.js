@@ -35,6 +35,8 @@ const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
 const PICT = [
   {k: 'all', t: 'Toàn ngành', goal: 'Nguyên liệu → sản xuất khu vực → xuất nhập khẩu: nhịp chung của cả ngành thép.', asof: [['giá', ['iron_ore_cny', 'coke', 'scrap']], ['số tháng', ['crude_cn', 'steel_export', 'steel_import']]],
    kpis: ['spk-ore', 'spk-exp', 'spk-pe'], flow: [['in', 'Đầu vào', 'Quặng sắt, than cốc, thép phế'], ['prod', 'Sản xuất', 'Thép thô khu vực, sản lượng theo sản phẩm'], ['out', 'Đầu ra', 'Xuất nhập khẩu sắt thép']], items: [
+    // 30/11/2026 (người dùng yêu cầu): bảng tăng trưởng so với cùng kỳ lên đầu sub-tab Toàn ngành.
+    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'th-q-heat', take: ['.fsv-heat']},
     {stage: 'in'},
     {q: 'Giá quặng sắt, than cốc, thép phế đang đi hướng nào?', id: 'th-q-input', take: ['th-10']},
     {stage: 'prod'},
@@ -42,12 +44,11 @@ const PICT = [
     {q: 'Hòa Phát bán bao nhiêu theo từng sản phẩm?', id: 'th-q-hpgvol', take: ['th-15']},
     {stage: 'out'},
     {q: 'Xuất khẩu và nhập khẩu sắt thép đang tăng hay giảm?', id: 'th-q-trade', take: ['th-30']},
-    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'th-q-heat', take: ['.fsv-heat']},
   ]},
   {k: 'rebar', t: 'Thép xây dựng', goal: 'Chi phí nguyên liệu → sản lượng thép cán, thép thanh → giá bán CB300.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
    kpis: ['spk-rebar', 'spk-bar'], flow: [['in', 'Đầu vào', 'Quặng, than cốc (lò cao) · thép phế (lò điện)'], ['prod', 'Sản xuất', 'Sản lượng thép cán, thép thanh và thép góc'], ['out', 'Đầu ra', 'Giá bán thép CB300']], items: [
     {stage: 'in'},
-    LINK('#th-q-input', 'Toàn ngành › 1.1', 'Giá quặng sắt, than cốc, thép phế', 'Chi phí nguyên liệu chung của lò cao và lò điện'),
+    {q: 'Giá quặng sắt, than cốc, thép phế đang đi hướng nào?', id: 'th-q-rebar-in', take: ['th-16']},
     {stage: 'prod'},
     {q: 'Sản lượng thép cán và thép xây dựng đang tăng hay giảm?', id: 'th-q-rebar-out', take: ['th-13']},
     {stage: 'out'},
@@ -58,7 +59,7 @@ const PICT = [
     {stage: 'in'},
     {q: 'Chi phí quặng + than cốc so với giá HRC: spread lò cao còn bao nhiêu?', id: 'th-q-bf', take: ['th-40']},
     {stage: 'prod'},
-    LINK('#th-q-hpgvol', 'Toàn ngành › 1.3', 'Sản lượng bán HRC của Hòa Phát', 'Dòng HRC trong chart sản lượng theo sản phẩm'),
+    {q: 'Hòa Phát bán bao nhiêu HRC mỗi quý?', id: 'th-q-hrc-vol', take: ['th-17']},
     {stage: 'out'},
     {q: 'Spread lò cao theo quý có đi cùng biên gộp HPG?', id: 'th-q-hrc-gm', take: ['th-41']},
   ]},
@@ -67,7 +68,7 @@ const PICT = [
     {stage: 'in'},
     {q: 'Giá HRC, thép mạ và tôn lạnh đang đi hướng nào?', id: 'th-q-flat', take: ['th-21']},
     {stage: 'prod'},
-    LINK('#th-q-hpgvol', 'Toàn ngành › 1.3', 'Sản lượng tôn mạ, ống thép của Hòa Phát', 'Dòng Tôn mạ, Ống thép trong chart sản lượng theo sản phẩm'),
+    {q: 'Hòa Phát bán bao nhiêu tôn mạ, ống thép mỗi quý?', id: 'th-q-coat-vol', take: ['th-18']},
     {stage: 'out'},
     {q: 'Chênh lệch tôn lạnh − HRC đang nới hay hẹp lại?', id: 'th-q-coat-sp', take: ['th-42']},
     {q: 'Mỹ còn nhập bao nhiêu tôn mạ Việt Nam?', id: 'th-q-us', take: ['th-32']},

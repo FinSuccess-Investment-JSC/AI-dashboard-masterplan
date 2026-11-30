@@ -95,7 +95,6 @@ function build(host, D) {
       <aside class="scm-side" aria-live="polite"></aside>
     </div>
     <div class="scm-legend"></div>
-    <div class="scm-below"><div class="scm-chart scm-pipe"></div><div class="scm-ins"></div></div>
     <div class="pw-src source-note scm-foot"></div>`;
 
   /* ---------- Bản đồ ---------- */
@@ -324,35 +323,7 @@ function build(host, D) {
       <div><span class="scm-lab">Kích thước (Mtpa)</span>${size}</div>`;
   }
 
-  /* ---------- Chart D: pipeline theo năm vận hành dự kiến (chỉ công suất tăng thêm) ---------- */
-  function pipeline() {
-    const g = S.mode === 'product' ? S.pmode : null;
-    const js = J.filter(j => base(j) && ['construction', 'announced', 'idle'].includes(stKey(j.status)) && S.st.has(stKey(j.status)) && (g ? j.added_product?.group === g : !isRoll(j)));
-    const val = j => g ? j.added_product?.mtpa : j.added_crude_mtpa;
-    const cols = {}; js.forEach(j => { const y = j.cod_year ? String(j.cod_year) : 'Chưa xác định COD'; (cols[y] = cols[y] || []).push(j); });
-    const keys = Object.keys(cols).sort((a, b) => a === 'Chưa xác định COD' ? 1 : b === 'Chưa xác định COD' ? -1 : a.localeCompare(b));
-    const tot = k => cols[k].reduce((a, j) => a + (fin(val(j)) ? val(j) : 0), 0), mx = Math.max(1e-9, ...keys.map(tot));
-    const pal = ['#2938A8', '#D97706', '#0D9488', '#8B5CF6', '#E5484D', '#64748B'], colOf = {}; js.forEach((j, i) => { colOf[j.project_id] = pal[i % pal.length]; });
-    const noNum = js.filter(j => !fin(val(j)));
-    host.querySelector('.scm-pipe').innerHTML = `<div class="scm-ch-h">D · Công suất tăng thêm theo năm vận hành dự kiến <small>${g ? esc(PNAME[g]) : 'thép thô'}, Mtpa · không gồm công suất hiện hữu</small></div>
-      ${keys.length ? `<div class="scm-cols">${keys.map(k => `<div class="scm-col"><b>${nf(tot(k))}</b><div class="scm-stack" style="height:${Math.max(2, tot(k) / mx * 150)}px">${cols[k].filter(j => fin(val(j))).map(j => `<i style="flex:${val(j)};background:${colOf[j.project_id]}" title="${esc(j.name)}: ${nf(val(j))} Mtpa · ${esc(SNAME[stKey(j.status)])}"></i>`).join('')}</div><span>${esc(k)}</span></div>`).join('')}</div>
-      <div class="scm-pl">${js.filter(j => fin(val(j))).map(j => `<span><i style="background:${colOf[j.project_id]}"></i>${esc(j.name)} · ${esc(SNAME[stKey(j.status)].split(' /')[0])}</span>`).join('')}</div>` : '<p class="scm-na">Không có dự án theo bộ lọc.</p>'}
-      ${noNum.length ? `<p class="scm-note">Chưa có số công suất tăng thêm, không vẽ: ${noNum.map(j => esc(j.name)).join('; ')}.</p>` : ''}`;
-  }
-
-  /* ---------- Nhận định (tính từ dữ liệu theo bộ lọc) ---------- */
-  function insights() {
-    const op = P.filter(p => p.steelmaking && base(p) && stKey(p.status) === 'operating'), cap = p => sum(split(p));
-    const tot = op.reduce((a, p) => a + cap(p), 0), top = op.slice().sort((a, b) => cap(b) - cap(a)).slice(0, 2);
-    const by = {}; op.forEach(p => Object.entries(split(p)).forEach(([k, v]) => { by[k] = (by[k] || 0) + v; }));
-    const fut = J.filter(j => base(j) && ['construction', 'announced'].includes(stKey(j.status))).sort((a, b) => (b.added_crude_mtpa || 0) - (a.added_crude_mtpa || 0));
-    const f1 = fut.filter(j => fin(j.added_crude_mtpa)).slice(0, 2);
-    const ins = [];
-    if (tot > 0 && top.length) ins.push(['Nguồn cung tập trung', `${top.map(p => `<b>${esc(p.plant_name)}</b> ${nf(cap(p), 1)} Mtpa`).join(' và ')} chiếm <b>${pct(top.reduce((a, p) => a + cap(p), 0), tot)}</b> công suất thép thô đang vận hành trong dữ liệu (${op.length} nhà máy). Đây là tỷ trọng công suất, không phải thị phần tiêu thụ: quy mô lớn cho lợi thế chi phí cố định trên mỗi tấn, nhưng sản lượng thực tế còn tùy mức huy động.`]);
-    if (tot > 0) ins.push(['Công nghệ quyết định cấu trúc chi phí', `BF–BOF chiếm <b>${pct(by.BOF || 0, tot)}</b>, EAF và IF <b>${pct((by.EAF || 0) + (by.IF || 0), tot)}</b> công suất đang vận hành. BF–BOF nhạy với giá quặng sắt, than luyện cốc, vốn đầu tư và chi phí cố định cao, hiệu suất vận hành quyết định giá thành; EAF/IF phụ thuộc nhiều hơn vào thép phế và giá điện, linh hoạt hơn khi giảm sản lượng (không mặc định mọi lò điện dùng 100% thép phế). Cán thép, tôn mạ phụ thuộc spread với HRC và kẽm, tồn kho và khả năng chuyển giá.`]);
-    if (fut.length) ins.push(['Nguồn cung tương lai', `${f1.length ? f1.map(j => `<b>${esc(j.name)}</b> ${nf(j.added_crude_mtpa, 1)} Mtpa (${esc(SNAME[stKey(j.status)].split(' /')[0].toLowerCase())}, ${j.cod_year ? 'dự kiến ' + esc(j.cod_year) : 'chưa xác định năm vận hành'}${j.products_group?.length ? ', ' + esc(j.products_group.map(g => PNAME[g] || g).join(', ')) : ''})`).join('; ') : 'Các dự án theo bộ lọc chưa có số công suất'}. Nếu hoàn thành, nguồn cung nội địa (gồm HRC cho doanh nghiệp hạ nguồn) tăng và áp lực cạnh tranh, thay thế nhập khẩu lớn hơn; chưa đủ để kết luận dư cung khi chưa đối chiếu nhu cầu, sản lượng thực tế, mức sử dụng công suất và xuất nhập khẩu.`]);
-    host.querySelector('.scm-ins').innerHTML = `<div class="scm-ch-h">Nhận định đầu tư <small>tính từ dữ liệu theo bộ lọc</small></div>${ins.map(([h, t], i) => `<div class="scm-in"><span>${i + 1}</span><div><b>${h}</b><p>${t}</p></div></div>`).join('')}`;
-  }
+  /* Chart D (công suất tăng thêm theo năm) và Nhận định đầu tư: bỏ 30/11/2026 theo yêu cầu người dùng. */
 
   function foot() {
     const m = D.meta || {}, nP = P.filter(p => p.steelmaking).length, nR = P.filter(p => !p.steelmaking).length;
@@ -386,7 +357,7 @@ function build(host, D) {
   function render() {
     ITEMS = items();
     if (S.sel && !ITEMS.some(it => it.id === S.sel && !it.bg)) S.sel = null;
-    drawMap(); kpis(); legend(); pipeline(); insights();
+    drawMap(); kpis(); legend();
     if (S.sel) detail(ITEMS.find(it => it.id === S.sel)); else summary();
   }
   syncCtl(); foot(); render();
