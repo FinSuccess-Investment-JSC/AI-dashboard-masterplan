@@ -20,7 +20,7 @@ const DATA_URL = new URL('../../' + DATA_PATH, SCRIPT).href;
 // Repo đăng: suy từ địa chỉ GitHub Pages (<owner>.github.io/<repo>/), máy local dùng repo chính.
 const REPO = (() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/i), seg = location.pathname.split('/')[1]; return m && seg ? `${m[1]}/${seg}` : 'FinSuccess-Investment-JSC/AI-dashboard-masterplan'; })();
 const BRANCH = 'main';
-const KEY = sector + ':assessment:config', VIEW_KEY = 'fs-assessment-view:' + sector, EDIT_KEY = 'fs-assessment-editor', TOKEN_KEY = 'fs-assessment-gh-token';
+const KEY = sector + ':assessment:config', VIEW_KEY = 'fs-assessment-view:' + sector, EDIT_KEY = 'fs-assessment-editor', TOKEN_KEY = 'fs-assessment-gh-token', AUTH_KEY = 'fs-assessment-analyst';
 const STANCE = {positive: {t: 'Tích cực', icon: 'bull'}, neutral: {t: 'Trung lập', icon: 'flat'}, negative: {t: 'Tiêu cực', icon: 'bear'}};
 const CSTATUS = {upcoming: 'Sắp tới', ongoing: 'Đang diễn ra', done: 'Đã xảy ra'};
 const RATIOS = {'1-2': ['1/3 – 2/3', '1fr 2fr'], '2-3': ['2/5 – 3/5', '2fr 3fr'], '1-1': ['1/2 – 1/2', '1fr 1fr'], '1-3': ['1/4 – 3/4', '1fr 3fr']};
@@ -71,10 +71,56 @@ const put = rec => new Promise((res, rej) => { if (!db) return rej(dbError || ne
 const del = () => new Promise((res, rej) => { if (!db) return res(); const tx = db.transaction('entries', 'readwrite'); tx.objectStore('entries').delete(KEY); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
 const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } };
+const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+const ssSet = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } };
 
 const qs = new URLSearchParams(location.search);
-if (qs.get('edit') === '1') lsSet(EDIT_KEY, '1'); else if (qs.get('edit') === '0') lsSet(EDIT_KEY, null);
-const canEdit = () => lsGet(EDIT_KEY) === '1';
+if (qs.get('edit') === '1') lsSet(EDIT_KEY, '1'); else if (qs.get('edit') === '0') { lsSet(EDIT_KEY, null); lsSet(AUTH_KEY, null); lsSet(TOKEN_KEY, null); ssSet(TOKEN_KEY, null); }
+/* Chỉ analyst được cấp quyền mới chỉnh (30/11/2026): ?edit=1 chỉ hiện nút "Đăng nhập analyst". Analyst dán token GitHub;
+   trang hỏi api.github.com xem tài khoản có quyền ghi repo (permissions.push) không — có mới mở khung chỉnh. Kiểm lại mỗi lần
+   mở trang (token hết hạn / bị thu quyền → khóa). Quyền cấp ở GitHub: thêm analyst vào repo với quyền Write. */
+const wantEdit = () => lsGet(EDIT_KEY) === '1';
+const token = () => ssGet(TOKEN_KEY) || lsGet(TOKEN_KEY) || '';
+let analyst = null;  // {login} khi GitHub đã xác nhận quyền ghi
+try { const a = JSON.parse(lsGet(AUTH_KEY) || 'null'); if (a?.login && token()) analyst = a; } catch (e) { /* bỏ */ }
+const canEdit = () => wantEdit() && !!analyst;
+async function verify(tok) {
+  const h = {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + tok, 'X-GitHub-Api-Version': '2022-11-28'};
+  const [u, r] = await Promise.all([fetch('https://api.github.com/user', {headers: h}), fetch(`https://api.github.com/repos/${REPO}`, {headers: h})]);
+  if (u.status === 401 || r.status === 401) throw new Error('Token không hợp lệ hoặc đã hết hạn.');
+  if (!r.ok) throw new Error('Tài khoản này không xem được repo ' + REPO + '.');
+  const user = await u.json().catch(() => ({})), repo = await r.json().catch(() => ({})), p = repo.permissions || {};
+  if (!(p.push || p.maintain || p.admin)) throw new Error(`Tài khoản ${user.login || ''} chưa được cấp quyền ghi repo ${REPO}.`);
+  return {login: user.login || 'analyst', at: new Date().toISOString()};
+}
+function signOut() { analyst = null; lsSet(AUTH_KEY, null); lsSet(TOKEN_KEY, null); ssSet(TOKEN_KEY, null); if (root) render(); syncMode(); }
+
+/* Nút gạt Khách | Analyst trên đầu mỗi trang ngành (30/11/2026): Analyst = bật chế độ chỉnh (chưa đăng nhập thì mở hộp
+   đăng nhập, hủy thì về Khách); Khách = chỉ xem (giữ đăng nhập để bật lại không phải nhập token). */
+// Nhãn vẽ bằng CSS (content: attr) để labels-vi.js không đổi "Analyst" thành "Chuyên viên".
+let modeEl;
+function syncMode() {
+  if (!modeEl) return;
+  const on = canEdit();
+  modeEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.m === 'analyst') === on)));
+  modeEl.title = on ? 'Chế độ analyst · ' + analyst.login : 'Chế độ khách (chỉ xem)';
+}
+function setMode(m) {
+  if (m === 'guest') { lsSet(EDIT_KEY, null); if (root) render(); syncMode(); return; }
+  lsSet(EDIT_KEY, '1');
+  if (analyst) { if (root) render(); syncMode(); } else openLogin();
+}
+function mountMode() {
+  if (modeEl || document.querySelector('.sa-mode')) return;
+  const bar = document.querySelector('.fs-brandbar .in'); if (!bar) return;
+  modeEl = el('div', 'sa-mode', '<button type="button" data-m="guest" aria-label="Khách"><span class="sa-mode-l" data-l="Khách"></span></button><button type="button" data-m="analyst" aria-label="Analyst"><span class="sa-mode-l" data-l="Analyst"></span></button>');
+  modeEl.setAttribute('role', 'group'); modeEl.setAttribute('aria-label', 'Chế độ xem');
+  modeEl.addEventListener('click', e => { const b = e.target.closest('button[data-m]'); if (b) setMode(b.dataset.m); });
+  const theme = bar.querySelector('.fs-theme'); if (theme) theme.before(modeEl); else bar.append(modeEl);
+  syncMode();
+}
+// Kiểm lại quyền mỗi lần mở trang.
+if (wantEdit() && analyst) verify(token()).then(a => { analyst = a; lsSet(AUTH_KEY, JSON.stringify(a)); }).catch(() => signOut());
 const current = () => draft?.config ? normalize(draft.config) : published;
 const viewMode = cfg => { const v = lsGet(VIEW_KEY); return v === 'compact' || v === 'full' ? v : cfg.view.mode === 'compact' ? 'compact' : 'full'; };
 
@@ -164,13 +210,15 @@ function render() {
     <div class="sa-r">
       <div class="sa-h"><h3>${esc(v.rightTitle || 'Luận điểm chính')}</h3>
         <div class="sa-tools"><div class="sa-seg" role="group" aria-label="Kiểu hiển thị"><button type="button" data-mode="compact" aria-pressed="${mode === 'compact'}">Gọn</button><button type="button" data-mode="full" aria-pressed="${mode === 'full'}">Đầy đủ</button></div>
-        ${canEdit() ? '<button type="button" class="sa-edit-btn">Chỉnh đánh giá</button>' : ''}</div></div>
+        ${canEdit() ? `<button type="button" class="sa-edit-btn">Chỉnh đánh giá</button><button type="button" class="sa-out-btn" title="Đăng nhập: ${esc(analyst.login)}">Thoát analyst</button>` : wantEdit() ? '<button type="button" class="sa-login-btn">Đăng nhập analyst</button>' : ''}</div></div>
       ${list.length ? `<ol class="sa-list">${items}</ol>` : empty}
       <p class="sa-legend"><span>${badge('positive')}Tích cực</span><span>${badge('neutral')}Trung lập</span><span>${badge('negative')}Tiêu cực</span></p>
     </div>
     ${catHtml}`;
   root.querySelectorAll('.sa-seg button').forEach(b => b.addEventListener('click', () => { lsSet(VIEW_KEY, b.dataset.mode); render(); }));
   root.querySelector('.sa-edit-btn')?.addEventListener('click', openEditor);
+  root.querySelector('.sa-out-btn')?.addEventListener('click', signOut);
+  root.querySelector('.sa-login-btn')?.addEventListener('click', openLogin);
   root.querySelectorAll('a.sa-act').forEach(a => a.addEventListener('click', e => {
     if (isExternal(a.dataset.saTarget) || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); e.stopPropagation(); go(a.dataset.saTarget);
@@ -211,7 +259,7 @@ const catalystForm = (c, i, n) => itemShell('catalysts', i, n, c, 'Catalyst',
   + field('Nguồn (tên)', inp('source', c.source, 200), 'sa-w2') + field('Link nguồn (https://…)', inp('sourceUrl', c.sourceUrl, 500))
   + actionFields(c));
 function editorHtml() {
-  const c = work, v = c.view, tok = lsGet(TOKEN_KEY) || '';
+  const c = work, v = c.view, tok = token();
   return `<form method="dialog" class="sa-ed">
     <header><h2>Chỉnh Đánh giá ngành</h2><button type="button" class="sa-x" data-do="close" aria-label="Đóng">✕</button></header>
     <fieldset><legend>Quan điểm ngành</legend><div class="sa-ed-grid">
@@ -242,7 +290,7 @@ function editorHtml() {
       <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Fine-grained token</a> (Repository access: chỉ repo này · Permissions › Contents: Read and write). Token chỉ gửi tới api.github.com.</p>
       <div class="sa-ed-grid">
         ${field('Token GitHub', `<input type="password" data-t="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" value="${esc(tok)}">`, 'sa-w2')}
-        <label class="sa-chk"><input type="checkbox" data-t="remember"${tok ? ' checked' : ''}><span>Nhớ token trên trình duyệt này</span></label>
+        <label class="sa-chk"><input type="checkbox" data-t="remember"${lsGet(TOKEN_KEY) ? ' checked' : ''}><span>Nhớ token trên trình duyệt này</span></label>
       </div></fieldset>
     <footer>
       <span class="sa-ed-status" role="status"></span>
@@ -262,7 +310,40 @@ function paintEditor(keepScroll) {
 }
 const status = (msg, ok) => { const s = dlg?.querySelector('.sa-ed-status'); if (s) { s.textContent = msg; s.classList.toggle('is-ok', !!ok); } };
 function move(list, from, to) { const a = work[list]; if (to < 0 || to >= a.length || from === to) return; const [t] = a.splice(from, 1); a.splice(to, 0, t); paintEditor(true); }
+// Đăng nhập analyst: token GitHub → kiểm quyền ghi repo. Token chỉ gửi tới api.github.com.
+let loginDlg;
+function openLogin() {
+  if (!loginDlg) {
+    loginDlg = el('dialog', 'sa-dlg sa-login'); loginDlg.setAttribute('aria-label', 'Đăng nhập analyst'); document.body.append(loginDlg);
+    // Đóng hộp mà chưa đăng nhập được: về chế độ Khách.
+    loginDlg.addEventListener('close', () => { if (!analyst) { lsSet(EDIT_KEY, null); if (root) render(); syncMode(); } });
+  }
+  loginDlg.innerHTML = `<form method="dialog" class="sa-ed">
+    <header><h2>Đăng nhập analyst</h2><button type="button" class="sa-x" data-do="close" aria-label="Đóng">✕</button></header>
+    <p class="sa-ed-note">Chỉ analyst được cấp quyền ghi repo <code>${esc(REPO)}</code> trên GitHub mới chỉnh và đăng được Đánh giá ngành. Dán token GitHub của bạn
+    (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tạo Fine-grained token</a>: Repository access chỉ repo này · Permissions › Contents: Read and write). Token chỉ gửi tới api.github.com.</p>
+    <div class="sa-ed-grid">${field('Token GitHub', '<input type="password" data-l="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">', 'sa-w2')}
+      <label class="sa-chk"><input type="checkbox" data-l="remember"><span>Nhớ trên trình duyệt này</span></label></div>
+    <footer><span class="sa-ed-status" role="status"></span><button type="button" data-do="close">Hủy</button><button type="submit" class="sa-primary">Đăng nhập</button></footer></form>`;
+  const st = (m, ok) => { const s = loginDlg.querySelector('.sa-ed-status'); s.textContent = m; s.classList.toggle('is-ok', !!ok); };
+  loginDlg.querySelector('[data-do=close]').onclick = () => loginDlg.close();
+  loginDlg.querySelector('footer [data-do=close]').onclick = () => loginDlg.close();
+  loginDlg.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    const tok = loginDlg.querySelector('[data-l=token]').value.trim(), remember = loginDlg.querySelector('[data-l=remember]').checked;
+    if (!tok) { st('Dán token GitHub.'); return; }
+    const btn = loginDlg.querySelector('.sa-primary'); btn.disabled = true; st('Đang kiểm quyền trên GitHub…');
+    try {
+      const a = await verify(tok);
+      analyst = a; lsSet(AUTH_KEY, JSON.stringify(a));
+      if (remember) { lsSet(TOKEN_KEY, tok); ssSet(TOKEN_KEY, null); } else { ssSet(TOKEN_KEY, tok); lsSet(TOKEN_KEY, null); }
+      loginDlg.close(); lsSet(EDIT_KEY, '1'); render(); syncMode();
+    } catch (err) { st(err?.message || String(err)); } finally { btn.disabled = false; }
+  };
+  loginDlg.showModal(); loginDlg.querySelector('[data-l=token]').focus();
+}
 function openEditor() {
+  if (!canEdit()) { openLogin(); return; }
   work = clone(current());
   if (!dlg) {
     dlg = el('dialog', 'sa-dlg'); dlg.setAttribute('aria-label', 'Chỉnh Đánh giá ngành'); document.body.append(dlg);
@@ -344,10 +425,11 @@ async function gh(path, opts = {}, token) {
   return {ok: r.ok, status: r.status, body};
 }
 async function publish() {
+  if (!canEdit()) { status('Cần đăng nhập analyst.'); return; }
   const tokEl = dlg.querySelector('[data-t=token]'), token = (tokEl?.value || '').trim(), remember = dlg.querySelector('[data-t=remember]')?.checked;
   if (!token) { status('Nhập token GitHub để đăng (hoặc bấm Lưu nháp).'); tokEl?.focus(); return; }
   const cfg = cleaned(); if (!cfg) return;
-  lsSet(TOKEN_KEY, remember ? token : null);
+  if (remember) { lsSet(TOKEN_KEY, token); ssSet(TOKEN_KEY, null); } else { ssSet(TOKEN_KEY, token); lsSet(TOKEN_KEY, null); }
   const btn = dlg.querySelector('[data-do=publish]'); btn.disabled = true; status('Đang đăng…');
   try {
     await saveDraft(false); // giữ bản đang chỉnh nếu đăng lỗi
@@ -426,11 +508,13 @@ function mount() {
   const attempt = () => {
     const waitOv = ovLayer && !ovDone(), target = waitOv ? null : outlookPane(pane);
     if (!target && (waitOv || !pane.querySelector('.ov-nav')) && ++tries < 100) { setTimeout(attempt, 150); return; }
-    place(pane, target); render();
+    place(pane, target); render(); mountMode();
     window.SectorAssessment = {config: current, published: () => published, targets, go, render, repo: REPO, path: DATA_PATH, placement: target ? target.id || 'outlook' : 'top'};
   };
   attempt();
 }
+// Nút gạt hiện ngay khi có thanh đầu trang, không chờ dữ liệu đánh giá.
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(mountMode, 0)); else setTimeout(mountMode, 0);
 if (window.SectorBoot) SectorBoot.add(1250, () => ready.then(mount));
 else ready.then(() => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount());
 })();
