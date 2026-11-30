@@ -182,6 +182,10 @@ def main():
         if r.get('err') or any(x.startswith('tab lớn') for x in fail):  # máy tải nặng: khung chưa kịp dựng → đo lại một lần
             r = measure(base, s, exe)
             fail, warn = check(r)
+        # §42.2: cấm nút "Tiếp: <thẻ sau> →" cuối sub-tab (người dùng 30/11/2026: "nham nhở, thiếu chuyên nghiệp").
+        for js in sorted((ROOT / s / 'app').glob('*.js')):
+            if js.name != 'sector-overview.js' and re.search(r'Tiếp:\s*\$\{', js.read_text(encoding='utf-8', errors='ignore')):
+                fail.append(f'nút "Tiếp: …" trong app/{js.name} (§42.2 cấm)')
         bad += bool(fail)
         print(f"\n== {s}: {'OK' if not fail else f'{len(fail)} FAIL'}, {len(warn)} WARN")
         for x in fail:

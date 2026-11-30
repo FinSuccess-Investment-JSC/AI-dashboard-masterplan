@@ -468,7 +468,6 @@ function buildPicture() {
       if (it.gap && gap) { gap.hidden = false; panel.append(gap); }
       p.append(panel);
     });
-    const nx = PIC[i + 1]; if (nx) { const go = el('button', 'of-next', `Tiếp: ${nx.t} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt2', nx.k, true); nav.scrollIntoView({behavior: 'smooth', block: 'start'}); }); p.append(go); }
     return {s, b, p};
   });
   // Phần còn lại của khung tạm: thẻ chưa dời (đã ẩn từ trước: trùng chart khác, người dùng bỏ 26/11/2026) và ô số không dùng. Không xóa: vào of-rest ẩn.

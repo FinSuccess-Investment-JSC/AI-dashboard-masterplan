@@ -353,8 +353,6 @@ function buildTab(key) {
       if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `sf-st-${s.k}-${f[0]}`; p.append(h); return; }
       qn++; p.append(question(it, `${OV ? i : i + 1}.${qn}`));
     });
-    const nx = def.subs[i + 1];
-    if (nx) { const go = el('button', 'sf-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open(key, nx.k, true); nav.scrollIntoView({behavior: 'instant', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open(key, s.k, true));
     b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + def.subs.length) % def.subs.length; nav.children[j].click(); nav.children[j].focus(); });

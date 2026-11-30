@@ -342,7 +342,6 @@ function buildPicture(polBox) {
       // Nhóm không còn câu hỏi nào thì bỏ tiêu đề nhóm.
       p.querySelectorAll('.pp-grp').forEach(h => { let n = h.nextElementSibling; if (!n || n.matches('.pp-grp')) h.remove(); });
     }
-    const nx = PICT[i + 1]; if (nx) { const go = el('button', 'of-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt2', nx.k, true); nav.scrollIntoView({behavior: 'smooth', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open('mt2', s.k, true));
     b.addEventListener('keydown', e => arrows(e, nav, i));

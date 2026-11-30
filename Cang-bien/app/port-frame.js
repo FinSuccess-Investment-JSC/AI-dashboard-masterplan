@@ -331,7 +331,6 @@ function buildPicture() {
         const panel = question(`${i + 1}.${qn + 1}`, it); if (panel) { qn++; p.append(panel); }
       });
     }
-    const nx = all[i + 1]; if (nx) { const go = el('button', 'of-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt2', nx.k, true); nav.scrollIntoView({behavior: 'smooth', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open('mt2', s.k, true));
     return {k: s.k, b, p, head, s};

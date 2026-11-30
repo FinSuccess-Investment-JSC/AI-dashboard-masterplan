@@ -181,7 +181,6 @@ function overview() {
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${s.n}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div>`));
     s.take.forEach(q => $$(q).forEach(n => { if (grab(n)) p.append(n); }));
     if (p.children.length < 2) p.append(el('p', 'sg-gap', 'Chưa có nội dung cho mục này.'));
-    const nx = OV[i + 1]; if (nx) { const go = el('button', 'sg-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt1', nx.k, 'push'); nav.scrollIntoView({behavior: 'instant', block: 'start'}); }); p.append(go); }
     anchor.after(p); anchor = p;
     b.addEventListener('click', () => open('mt1', s.k, 'push'));
     b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + OV.length) % OV.length; nav.children[j].click(); nav.children[j].focus(); });
@@ -244,7 +243,6 @@ function picture() {
       if (it.wide) panel.classList.add('sg-wide');
       p.append(panel);
     });
-    const nx = PICT[i + 1]; if (nx) { const go = el('button', 'sg-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt2', nx.k, 'push'); nav.scrollIntoView({behavior: 'instant', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open('mt2', s.k, 'push'));
     b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + PICT.length) % PICT.length; nav.children[j].click(); nav.children[j].focus(); });

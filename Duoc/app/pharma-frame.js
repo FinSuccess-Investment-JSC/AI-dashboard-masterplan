@@ -222,7 +222,6 @@ function buildTab(key) {
     s.ids.forEach(id => put(block(id)));
     if (s.gap) body.insertAdjacentHTML('beforeend', GAP(s.gap));
     if (!body.children.length) body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu cho mục này.'));
-    const nx = def.subs[i + 1]; if (nx) { const go = el('button', 'of-next', `Tiếp: ${nx.t} →`); go.type = 'button'; go.addEventListener('click', () => { open(key, nx.k, true); nav.scrollIntoView({behavior: 'smooth', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open(key, s.k, true));
     b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const n = def.subs.length, j = (i + d + n) % n; nav.children[j].click(); nav.children[j].focus(); });
@@ -312,7 +311,6 @@ function buildPicture() {
       qn++; c.panel.insertAdjacentHTML('afterbegin', `<header class="pp-ph"><span class="pp-num">${i + 1}.${qn}</span><div><h3>${esc(c.q)}</h3></div></header>`);
       p.append(c.panel);
     });
-    const nx = PICT[i + 1]; if (nx) { const go = el('button', 'of-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt2', nx.k, true); nav.scrollIntoView({behavior: 'smooth', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open('mt2', s.k, true));
     b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + PICT.length) % PICT.length; nav.children[j].click(); nav.children[j].focus(); });
