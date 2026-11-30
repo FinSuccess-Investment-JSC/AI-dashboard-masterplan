@@ -55,6 +55,9 @@
   .hk-sup-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hk-sup-g::before,.hk-drop,.hk-sup::before{display:none}
   .hk-sup-t{margin-bottom:12px;max-width:none}
+  /* Khung hẹp: chú giải và dòng Nguồn hai hàng riêng (không kéo chú giải lên hàng nguồn) */
+  .hk-leg{margin-bottom:6px}
+  [data-block-id="hk-01"] > .pw-src{padding-left:0}
 }
 /* Điện thoại: luồng dọc, mũi tên xoay xuống; tầng hỗ trợ một cột */
 @media (max-width:700px){
@@ -84,3 +87,9 @@
 .hk-arr{align-self:center}
 @media (max-width:700px){.hk-flow > .hk-vn{margin-block:0}}
 @media (max-width:1100px){.hk-lab{white-space:normal;overflow:visible}}
+/* Chú giải chung hàng với dòng Nguồn chỉ khi thẻ đủ rộng; thẻ hẹp hơn 1000px (kể cả khi có thanh ngành bên trái) thì xuống hai hàng */
+[data-block-id="hk-01"]{container:hkvc / inline-size}
+@container hkvc (max-width:1000px){
+  .hk-leg{margin-bottom:6px}
+  [data-block-id="hk-01"] > .pw-src{padding-left:0}
+}
