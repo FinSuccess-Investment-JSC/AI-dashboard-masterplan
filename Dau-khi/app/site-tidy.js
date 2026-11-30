@@ -1,6 +1,15 @@
 /* Gọn trang (30/11/2026, người dùng yêu cầu cho mọi ngành): bỏ tab "Nguồn dữ liệu" (#mt8) và các khối thu gọn "Nguồn …"
    (Nguồn dữ liệu, kỳ quan sát và độ tin cậy · Nguồn bảng so sánh tài chính · Nguồn của dữ liệu doanh nghiệp · Nguồn & định nghĩa).
    Giữ dòng "Nguồn:" dưới từng chart. Mẫu chung, chép vào mọi gói bằng scripts/sync_site_sidebar.py; CSS đi kèm ở site-tidy.css. */
+/* Bỏ hiệu ứng nền trôi khi cuộn của motion.js (30/11/2026): motion.js ghi --mo-par lên <html> mỗi khung hình khi cuộn,
+   bắt tính lại kiểu cả trang (~12ms/khung với trang 20.000 phần tử) → giật. motion.js chép từ repo khác (sync_brand.py) nên chặn ở đây. */
+(() => {
+  try {
+    const st = document.documentElement.style, set = st.setProperty.bind(st);
+    st.setProperty = (k, v, pr) => (k === '--mo-par' ? undefined : set(k, v, pr));
+    st.removeProperty('--mo-par');
+  } catch (e) { /* trình duyệt cũ: giữ nguyên */ }
+})();
 (() => {
   'use strict';
   const SRC = /^\s*Nguồn/i;

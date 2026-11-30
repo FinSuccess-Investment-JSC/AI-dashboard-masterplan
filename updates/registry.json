@@ -1817,7 +1817,9 @@
      "hk-05",
      "hk-40",
      "hk-90",
-     "bl-08"
+     "bl-08",
+     "sugar-vc",
+     "sugar-vc-co"
     ]
    }
   },
@@ -2635,41 +2637,41 @@
     "Tách số đoạn trích"
    ]
   },
- {
-  "id": "port.corridors",
-  "tier": "C",
-  "title": "Sơ đồ cụm cảng: bến, sở hữu, công suất, sản lượng, độ sâu, dự án, hậu phương theo 5 cụm",
-  "schedule": {
-   "type": "monthly",
-   "at": "07:00",
-   "days": [
-    20
+  {
+   "id": "port.corridors",
+   "tier": "C",
+   "title": "Sơ đồ cụm cảng: bến, sở hữu, công suất, sản lượng, độ sâu, dự án, hậu phương theo 5 cụm",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     20
+    ]
+   },
+   "publication": "BCTN, bản tin IR doanh nghiệp, Cảng vụ, VPA theo quý; thông báo hàng hải theo sự kiện",
+   "source": {
+    "name": "Báo cáo doanh nghiệp, Cục Hàng hải và Đường thủy, Cảng vụ, VPA",
+    "url": "https://vpa.org.vn/"
+   },
+   "where": {
+    "page": "Cang-bien/index.html",
+    "file": "data/port-corridors.js",
+    "blocks": [
+     "cg-60",
+     "cg-61",
+     "cg-62",
+     "cg-63",
+     "cg-64",
+     "cg-65",
+     "cg-66"
+    ]
+   },
+   "how": "Sửa đúng dòng trong data/port/corridors/<cụm>.json (mỗi số có src), vị trí sơ đồ ở data/port/corridor-layout.json, rồi chạy python scripts/build_port_corridors.py.",
+   "gates": [
+    "Mỗi số có link nguồn đã mở",
+    "Không cộng TEU với tấn, không đếm trùng phân kỳ"
    ]
   },
-  "publication": "BCTN, bản tin IR doanh nghiệp, Cảng vụ, VPA theo quý; thông báo hàng hải theo sự kiện",
-  "source": {
-   "name": "Báo cáo doanh nghiệp, Cục Hàng hải và Đường thủy, Cảng vụ, VPA",
-   "url": "https://vpa.org.vn/"
-  },
-  "where": {
-   "page": "Cang-bien/index.html",
-   "file": "data/port-corridors.js",
-   "blocks": [
-    "cg-60",
-    "cg-61",
-    "cg-62",
-    "cg-63",
-    "cg-64",
-    "cg-65",
-    "cg-66"
-   ]
-  },
-  "how": "Sửa đúng dòng trong data/port/corridors/<cụm>.json (mỗi số có src), vị trí sơ đồ ở data/port/corridor-layout.json, rồi chạy python scripts/build_port_corridors.py.",
-  "gates": [
-   "Mỗi số có link nguồn đã mở",
-   "Không cộng TEU với tấn, không đếm trùng phân kỳ"
-  ]
- },
   {
    "id": "port.companies",
    "tier": "C",
