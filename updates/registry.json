@@ -2945,40 +2945,6 @@
    ]
   },
   {
-   "id": "pangasius.export-map",
-   "tier": "C",
-   "title": "Cá tra: bản đồ xuất khẩu theo thị trường, cơ cấu thị trường từng doanh nghiệp, thị phần",
-   "schedule": {
-    "type": "monthly",
-    "at": "07:00",
-    "days": [
-     10,
-     25
-    ]
-   },
-   "publication": "VASEP tổng kết tháng khoảng ngày 10–25; BCTN doanh nghiệp tháng 4 hằng năm",
-   "source": {
-    "name": "VASEP; BCTN VHC, ANV, IDI, ACL, AAM",
-    "url": "https://vasep.com.vn/san-pham-xuat-khau/ca-tra"
-   },
-   "where": {
-    "page": "Ca-tra/index.html",
-    "file": "data/pangasius-map.js",
-    "blocks": [
-     "ts-24"
-    ]
-   },
-   "how": "Thêm dòng có nguồn vào data/pangasius/industry_exports.json (kỳ mới, không ghi đè kỳ cũ) hoặc company_exports.json, rồi python scripts/build_pangasius_map.py; dữ liệu thiếu ghi ở data/pangasius/audit.md.",
-   "gates": [
-    "Mở bài/báo cáo gốc, ghi URL, ngày, trang",
-    "Không trộn kỳ, không cộng khối với nước, null giữ null",
-    "Tỷ trọng DN khác thị phần DN"
-   ],
-   "watch": [
-    "news.vasep"
-   ]
-  },
-  {
    "id": "seafood.group-margin",
    "tier": "C",
    "title": "Thủy sản: biên gộp theo quý của từng nhóm (Cá tra, Tôm, Đa ngành, Toàn rổ)",
