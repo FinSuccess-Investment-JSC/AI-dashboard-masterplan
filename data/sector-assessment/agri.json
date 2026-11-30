@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "rev": "2026-11-30-1",
+  "status": "illustration",
+  "score": null,
+  "scoreMax": 10,
+  "stance": "neutral",
+  "period": "Chờ analyst cập nhật quan điểm · luận điểm dưới đây là khung theo dõi AI dựng từ số liệu, chưa phải nhận định đầu tư",
+  "updated": "2026-11-30",
+  "view": {
+    "mode": "full",
+    "ratio": "1-2",
+    "showPeriod": true,
+    "leftTitle": "Đánh giá ngành",
+    "rightTitle": "Luận điểm cần kiểm chứng",
+    "catalystTitle": "Dữ liệu sắp công bố có thể xác nhận hoặc bác bỏ",
+    "showCatalysts": true
+  },
+  "theses": [
+    {
+      "id": "t-coffee",
+      "title": "Cà phê: lượng tăng 18,7% nhưng kim ngạch giảm 5% — đơn giá tổng hợp giảm khoảng 20%",
+      "text": "Hai giả thuyết: giá bán giảm trong cùng chủng loại (theo Robusta), hoặc cơ cấu dịch sang thị trường/chủng loại giá thấp. Biến mô hình: ASP, giá mua nguyên liệu, vòng quay tồn kho, hedge của doanh nghiệp thu mua – xuất khẩu.",
+      "sign": "negative",
+      "data": "10T/2026: 1,6 triệu tấn (+18,7%), 7,09 tỷ USD (−5%); (1−0,05)/(1+0,187)−1 = −20,0%",
+      "source": "Bộ NN&MT, bản tin 08/11/2026",
+      "sourceUrl": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+      "catalyst": "Robusta World Bank tháng 11 (đầu tháng 12)",
+      "checkpoint": "Đơn giá xuất khẩu Hải quan tháng 10–11 so với Robusta cùng kỳ; HS 0901 × thị trường khi có",
+      "actionLabel": "Xem cầu nối lượng – giá",
+      "actionTarget": "?sub=trade&crop=coffee#mt2"
+    },
+    {
+      "id": "t-rice",
+      "title": "Gạo: giá FOB Việt Nam thấp hơn Thái Lan, USDA dự báo tồn cuối giảm",
+      "text": "Gạo 5% tấm Việt Nam tháng 10/2026 413,9 USD/tấn so với Thái Lan 489 USD/tấn (World Bank). USDA Post dự báo niên vụ 2026/27 xuất khẩu 7,9 triệu tấn, tồn cuối 1,915 triệu tấn. Biến mô hình: giá lúa tại ruộng, tỷ lệ thu hồi xay xát, ASP xuất khẩu, tồn kho doanh nghiệp gạo.",
+      "sign": "neutral",
+      "data": "WB 10/2026: VN 5% 413,9 · Thái 5% 489 USD/tấn; USDA 2026/27: XK 7,9, tồn cuối 1,915 triệu tấn",
+      "source": "World Bank Pink Sheet 03/11/2026; USDA GAIN VM2026-0045",
+      "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets",
+      "catalyst": "Tiến độ vụ đông xuân 2026/27; nhập khẩu Philippines, Indonesia",
+      "checkpoint": "Chênh FOB Việt Nam – Thái Lan thu hẹp hay nới rộng trong 2–3 tháng tới",
+      "actionLabel": "Xem cân đối gạo",
+      "actionTarget": "?sub=balance#mt2"
+    },
+    {
+      "id": "t-fruit",
+      "title": "Rau quả tăng 17,8% nhưng 64,8% kim ngạch phụ thuộc Trung Quốc",
+      "text": "Hai giả thuyết: tăng nhờ lượng hàng đạt chuẩn/mix giá (sầu riêng), hoặc nhờ xuất mạnh vào một thị trường tập trung. Kiểm bằng HS × thị trường, trạng thái mã vùng trồng/cơ sở đóng gói và đơn giá cùng chủng loại.",
+      "sign": "positive",
+      "data": "10T/2026: 8,32 tỷ USD (+17,8%); Trung Quốc 64,8%; sầu riêng 2025: 1,82 triệu tấn (+18,8%)",
+      "source": "Bộ NN&MT 08/11/2026; Cục Thống kê 05/01/2026",
+      "sourceUrl": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+      "catalyst": "Danh sách mã vùng trồng, cơ sở đóng gói (Cục BVTV) và cảnh báo GACC",
+      "checkpoint": "Tỷ trọng Trung Quốc và đơn giá xuất khẩu rau quả khi có số tháng 11–12",
+      "actionLabel": "Xem thị trường rau quả",
+      "actionTarget": "?sub=trade#mt2"
+    }
+  ],
+  "catalysts": [
+    {"id": "c1", "title": "Báo cáo KTXH tháng 11 (Cục Thống kê): tiến độ lúa thu đông, mùa; thủy sản", "when": "Đầu tháng 12/2026", "sign": "neutral", "status": "upcoming", "note": "Kỳ trước công bố 03/11/2026", "source": "Cục Thống kê", "sourceUrl": "https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/", "actionLabel": "Sản xuất & vùng", "actionTarget": "?sub=prod#mt2"},
+    {"id": "c2", "title": "World Bank Pink Sheet tháng 12: giá tháng 11 (Robusta, gạo, phân bón)", "when": "Đầu tháng 12/2026", "sign": "neutral", "status": "upcoming", "note": "Kỳ trước 03/11/2026", "source": "World Bank", "sourceUrl": "https://www.worldbank.org/en/research/commodity-markets", "actionLabel": "Giá & đầu vào", "actionTarget": "?sub=price#mt2"},
+    {"id": "c3", "title": "Hải quan biểu 2X/2N tháng 10–11: lượng, đơn giá cà phê, gạo", "when": "Tháng 12/2026", "sign": "neutral", "status": "upcoming", "note": "Bản sơ bộ có thể được sửa ở lần công bố sau", "source": "Cục Hải quan", "sourceUrl": "https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294", "actionLabel": "Xuất nhập khẩu", "actionTarget": "?sub=trade#mt2"}
+  ]
+}

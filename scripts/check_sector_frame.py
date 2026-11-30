@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SECTORS = ['Dien', 'Thep', 'Duoc', 'Chan-nuoi', 'Dau-khi', 'Ca-tra', 'Tom', 'Van-tai-bien', 'Cang-bien', 'Hang-khong',
            'Bat-dong-san', 'Bat-dong-san-KCN', 'Xay-dung', 'Vat-lieu-xay-dung', 'Det-may', 'Ban-le', 'Bia', 'Sua', 'Nhua',
-           'O-to-xe-may', 'Sugar', 'Cao-su', 'Phan-bon', 'Xut-clo', 'Vien-thong']
+           'O-to-xe-may', 'Sugar', 'Cao-su', 'Nong-nghiep', 'Phan-bon', 'Xut-clo', 'Vien-thong']
 TABS = ['Tổng quan ngành', 'Bức tranh ngành', 'Tài chính ngành', 'Chủ đề nóng']
 # Ngoại lệ người dùng chốt: Dầu khí giữ tab Chính sách riêng (28/11/2026, "dầu khí để tab chính sách riêng mà").
 TABS_BY = {s: ['Tổng quan ngành', 'Bức tranh ngành', 'Chính sách', 'Tài chính ngành', 'Chủ đề nóng'] for s in ('Dau-khi', 'Bat-dong-san')}
