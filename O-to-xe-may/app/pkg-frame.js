@@ -12,7 +12,6 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const block = id => $(`[data-block-id="${id}"]`);
-const kpi = spark => $('#' + spark)?.closest('.kpi');
 const NOTE = html => () => el('p', 'rf-note', html);
 // Ngày dữ liệu: 'yyyy-mm-dd' → dd/mm/yyyy, 'yyyy-mm' → Tm/yyyy, chuỗi khác (Q3/2026, 9T/2026…) giữ nguyên.
 const asofText = v => !v ? '' : /^\d{4}-\d\d-\d\d$/.test(v) ? v.slice(8, 10) + '/' + v.slice(5, 7) + '/' + v.slice(0, 4) : /^\d{4}-\d\d$/.test(v) ? 'T' + Number(v.slice(5, 7)) + '/' + v.slice(0, 4) : String(v);
@@ -65,12 +64,6 @@ function buildTab(key) {
     const p = el('div', 'pp-pane rf-pane'); p.id = `rf-${key}-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
     let asof = ''; try { asof = asofText(typeof s.asof === 'function' ? s.asof() : s.asof); } catch (e) { console.warn('asof', s.k, e); }
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${lab}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div><div class="rf-hside">${asof ? `<span class="pp-asof">${esc(s.asofLabel || 'Dữ liệu mới nhất')}: ${esc(asof)}</span>` : ''}<a class="rf-permalink" href="?sub=${s.k}#${key}" title="Link trực tiếp tới mục này">Link mục ↗</a></div>`));
-    if (s.kpis) { const g = el('section', 'grid kpis pp-kpis'); s.kpis.forEach(sp => { const c = kpi(sp); if (c) g.append(c); }); if (g.children.length) p.append(g); }
-    if (s.flow) {
-      const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
-      bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#rf-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
-      p.append(bar);
-    }
     let qn = 0;
     s.items.forEach(it => {
       if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
