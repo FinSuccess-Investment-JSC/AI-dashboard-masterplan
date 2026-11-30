@@ -1,7 +1,9 @@
-/* Đánh giá ngành · khối đầu tab Tổng quan ngành (thay vị trí "Bản tin dữ liệu" #dataBrief, phía trên Bản đồ ngành). Thí điểm Bán lẻ 28/11/2026.
+/* Đánh giá ngành · mục đầu sub-tab Triển vọng của Tổng quan ngành (trang chưa có Triển vọng: đầu tab Tổng quan). Thí điểm Bán lẻ 28/11/2026, áp mọi ngành 30/11/2026.
    Bản gốc: scripts/sector_package/sector-assessment.js (+ .css) → chép vào <Ngành>/app/. DASHBOARD_WORKFLOW §52.
-   - Cấu hình đăng chung: data/sector-assessment/<data-sector>.json (đọc lúc mở trang, cache: no-cache). Mỗi ngành một file.
-     (Dự phòng: window.SECTOR_ASSESSMENT[<sector>] nếu trang còn nạp file .js cũ.)
+   - Cấu hình đăng chung: data/sector-assessment/<khóa>.json (đọc lúc mở trang, cache: no-cache). Mỗi ngành một file.
+     Khóa = data-assessment trên thẻ <script> (khóa route của ngành: port, beer, dairy…; scripts/sync_sector_assessment.py gắn),
+     thiếu thì lấy <body data-sector>. Không dựa riêng vào data-sector vì nhiều trang chép khung Bán lẻ vẫn mang "retail".
+     (Dự phòng: window.SECTOR_ASSESSMENT[<khóa>] nếu trang còn nạp file .js cũ.)
    - Nội dung: điểm + quan điểm ngành (Tích cực / Trung lập / Tiêu cực), luận điểm, catalyst quan trọng.
    - Chỉnh trên web: ?edit=1 bật nút "Chỉnh đánh giá" (nhớ trên trình duyệt; ?edit=0 tắt).
        · "Lưu nháp": IndexedDB `finsuccess-research` (store entries, id "<sector>:assessment:config") — chỉ trình duyệt đó.
@@ -11,7 +13,7 @@
    - Đích nút hành động: "?sub=<k>#mtN" (tab/sub-tab), "#<id>" (câu hỏi/thẻ/biểu đồ có id), hoặc URL http(s) ngoài. Trống → ẩn nút. */
 (() => {
 'use strict';
-const sector = document.body?.dataset.sector; if (!sector) return;
+const sector = document.currentScript?.dataset.assessment || document.body?.dataset.sector; if (!sector) return;
 const SCRIPT = document.currentScript?.src || location.href;
 const DATA_PATH = `data/sector-assessment/${sector}.json`;
 const DATA_URL = new URL('../../' + DATA_PATH, SCRIPT).href;
@@ -131,7 +133,8 @@ const srcLine = t => (t.source || t.sourceUrl) ? `<li><span class="sa-k">Nguồn
 function render() {
   const cfg = current(), mode = viewMode(cfg), v = cfg.view, st = STANCE[cfg.stance];
   root.className = `sa card sa-mode-${mode}`; root.style.setProperty('--sa-cols', RATIOS[v.ratio][1]);
-  const score = cfg.score == null || cfg.score === '' ? '—' : fmtScore(cfg.score);
+  const noScore = cfg.score == null || cfg.score === '' || isNaN(Number(cfg.score));
+  const scoreHtml = noScore ? '<span class="sa-noscore">Chưa chấm điểm</span>' : `<b>${fmtScore(cfg.score)}</b><span>/${esc(cfg.scoreMax || 10)}</span>`;
   const ill = cfg.status !== 'official' ? '<span class="sa-tag sa-tag-ill" title="Nội dung minh họa, chưa phải đánh giá chính thức">Minh họa</span>' : '';
   const isDraft = !!draft?.config, stale = isDraft && hasPublished && draft.baseRev !== published.rev;
   const meta = [v.showPeriod && cfg.period ? `Kỳ đánh giá: <b>${esc(cfg.period)}</b>` : '', cfg.updated ? `Cập nhật: <b>${esc(dmy(cfg.updated))}</b>` : ''].filter(Boolean).join('<br>');
@@ -153,7 +156,7 @@ function render() {
   root.innerHTML = `
     <div class="sa-l">
       <div class="sa-h"><h2>${esc(v.leftTitle || 'Đánh giá ngành')}</h2>${ill}</div>
-      <div class="sa-score sa-${cfg.stance}">${badge(cfg.stance, true)}<div><div class="sa-num"><b>${score}</b><span>/${esc(cfg.scoreMax || 10)}</span></div><div class="sa-st">${st.t}</div></div></div>
+      <div class="sa-score sa-${cfg.stance}">${badge(cfg.stance, true)}<div><div class="sa-num">${scoreHtml}</div><div class="sa-st">${st.t}</div></div></div>
       ${meta ? `<p class="sa-meta">${meta}</p>` : ''}
       ${isDraft ? `<p class="sa-draft">Bản nháp trên trình duyệt này${draft.savedAt ? ' · lưu ' + esc(new Date(draft.savedAt).toLocaleString('vi-VN')) : ''} — người khác chưa thấy. Bấm <b>Đăng lên web</b> trong khung chỉnh để đăng.${stale ? ' <b>Bản trên web đã đổi sau khi tạo nháp.</b>' : ''}</p>` : ''}
       ${loadError && canEdit() ? `<p class="sa-draft">Không đọc được ${esc(DATA_PATH)} (${esc(loadError.message)}).</p>` : ''}
@@ -378,16 +381,55 @@ function exportFile() {
   status(`Đã xuất ${sector}.json (thay ${DATA_PATH} nếu đăng thủ công).`);
 }
 
-/* ---------- Gắn vào trang: đúng chỗ Bản tin dữ liệu ---------- */
+/* ---------- Gắn vào trang: sub-tab Triển vọng của Tổng quan ngành (30/11/2026) ----------
+   Tìm nút sub-tab có nhãn "Triển vọng" (Bia: "Luận điểm đầu tư") trên thanh .ov-nav của tab mt1, lấy pane theo
+   aria-controls (dự phòng: data-sub / data-ov / data-section / data-xd-tab), đặt khối ngay dưới tiêu đề pane.
+   Ngành mà engine chưa có Triển vọng thì thẻ do sector-overview.js dựng từ outlook-config.js (§42.2); không tìm được
+   sub-tab Triển vọng nào thì đặt dự phòng đầu tab Tổng quan (chỗ Bản tin dữ liệu cũ). Bản tin dữ liệu #dataBrief bỏ hẳn
+   (ẩn bằng CSS từ lần vẽ đầu, giữ trong DOM vì vài script ngành còn đọc). */
+const OUTLOOK = /^\s*(\d+\s*)?(Triển vọng|Luận điểm đầu tư)/i;
+const ownText = b => [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() || b.textContent;
+function outlookPane(pane) {
+  const btn = [...pane.querySelectorAll('.ov-nav [role=tab], .ov-nav button, .ov-nav a')].find(b => b.closest('.majorpane') === pane && OUTLOOK.test(ownText(b)));
+  if (!btn) return null;
+  const id = btn.getAttribute('aria-controls'), key = btn.dataset.sub || btn.dataset.ov || btn.dataset.section || btn.dataset.xdTab;
+  let p = id && document.getElementById(id);
+  if (!p && key) p = pane.querySelector(`[data-sub="${CSS.escape(key)}"]:not(button):not(a):not([role=tab])`) || document.getElementById('mt1-' + key) || document.getElementById('of-mt1-' + key);
+  return p && pane.contains(p) && p !== btn ? p : null;
+}
+function place(pane, target) {
+  if (target) {
+    root.classList.add('sa-in-pane');
+    const put = () => { const head = target.querySelector(':scope > .pp-head, :scope > header, :scope > .sectionhead, :scope > .ov-head'); if (head) head.after(root); else target.prepend(root); };
+    put();
+    // Khung dựng lại nội dung lúc mở thẻ (vd. sector-overview.js fill() ghi innerHTML): khối rơi khỏi trang thì gắn lại.
+    // Chỉ theo dõi childList của khung và chỉ ghi khi khối đã rời trang, nên không tự kích lại vòng lặp.
+    if ('MutationObserver' in window) new MutationObserver(() => { if (!root.isConnected && target.isConnected) put(); }).observe(target, {childList: true});
+    return;
+  }
+  const brief = document.getElementById('dataBrief');
+  if (brief && pane.contains(brief)) brief.before(root);
+  else { const sec = pane.querySelector(':scope > .rf-section, :scope > section'); const navEl = sec?.querySelector(':scope > .ov-nav'); if (navEl) navEl.before(root); else pane.prepend(root); }
+}
 function mount() {
   if (document.getElementById('sectorAssessment')) return;
   const pane = document.querySelector('.majorpane[data-tab="mt1"]'); if (!pane) return;
-  root = el('section'); root.id = 'sectorAssessment'; root.setAttribute('aria-label', 'Đánh giá ngành');
   const brief = document.getElementById('dataBrief');
-  if (brief && pane.contains(brief)) { brief.before(root); brief.hidden = true; brief.classList.add('sa-replaced'); }
-  else { const sec = pane.querySelector(':scope > .rf-section, :scope > section'); const navEl = sec?.querySelector(':scope > .ov-nav'); if (navEl) navEl.before(root); else pane.prepend(root); }
-  render();
-  window.SectorAssessment = {config: current, published: () => published, targets, go, render, repo: REPO, path: DATA_PATH};
+  if (brief) { brief.hidden = true; brief.classList.add('sa-replaced'); }
+  root = el('section'); root.id = 'sectorAssessment'; root.setAttribute('aria-label', 'Đánh giá ngành');
+  // Chờ thanh sub-tab ổn định rồi mới đặt: khung ngành có thể dựng .ov-nav muộn (trang không có SectorBoot), và lớp
+  // sector-overview.js (§42.2) gộp Tổng quan về 2 thẻ + dựng thẻ Triển vọng cho ngành chưa có — nó báo xong bằng
+  // html[data-ov-two="ok"] (lỗi: data-ov-two-error). Chờ tối đa ~15 giây rồi mới đặt dự phòng đầu tab.
+  const ovLayer = !!document.querySelector('script[src*="sector-overview.js"]');
+  const ovDone = () => { const d = document.documentElement.dataset; return d.ovTwo === 'ok' || !!d.ovTwoError || pane.querySelector('.ov-nav')?.dataset.ovTwo === 'done'; };
+  let tries = 0;
+  const attempt = () => {
+    const waitOv = ovLayer && !ovDone(), target = waitOv ? null : outlookPane(pane);
+    if (!target && (waitOv || !pane.querySelector('.ov-nav')) && ++tries < 100) { setTimeout(attempt, 150); return; }
+    place(pane, target); render();
+    window.SectorAssessment = {config: current, published: () => published, targets, go, render, repo: REPO, path: DATA_PATH, placement: target ? target.id || 'outlook' : 'top'};
+  };
+  attempt();
 }
 if (window.SectorBoot) SectorBoot.add(1250, () => ready.then(mount));
 else ready.then(() => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', mount) : mount());

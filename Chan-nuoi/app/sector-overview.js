@@ -62,7 +62,8 @@ function readNum(x) {
 function outlookPane(cfg) {
   const p = document.createElement('div'); p.className = 'pane-subpane ov-pane ov-outlook'; p.id = 'mt1-ov-outlook'; p.setAttribute('role', 'tabpanel'); p.hidden = true;
   // Dựng lúc mở thẻ (fill()): ô số ở các tab khác lúc đó đã xong hiệu ứng đếm, đọc được số gốc.
-  p.fill = () => { p.innerHTML = outlookHtml(cfg); };
+  // Giữ khối Đánh giá ngành (sector-assessment.js, §52) đã gắn ở đầu khung: dựng lại ba biến không được xóa nó.
+  p.fill = () => { const keep = p.querySelector(':scope > #sectorAssessment'); p.innerHTML = outlookHtml(cfg); if (keep) p.prepend(keep); };
   return p;
 }
 function outlookHtml(cfg) {

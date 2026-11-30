@@ -15,6 +15,7 @@ html body #sectorAssessment.sa{--sa-pos:#1E8E4E;--sa-pos-bg:#E7F6EC;--sa-neu:#8A
 #sectorAssessment .sa-num{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums;color:var(--navy,#1D2678)}
 #sectorAssessment .sa-num b{font:700 40px/1 Inter,system-ui,sans-serif}
 #sectorAssessment .sa-num span{font:600 18px/1 Inter,system-ui,sans-serif;color:var(--muted,#596272)}
+#sectorAssessment .sa-num .sa-noscore{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--muted,#596272);white-space:nowrap}
 #sectorAssessment .sa-st{font:700 15px/1.3 Inter,system-ui,sans-serif;margin-top:4px}
 #sectorAssessment .sa-positive .sa-st{color:var(--sa-pos)}#sectorAssessment .sa-neutral .sa-st{color:var(--sa-neu)}#sectorAssessment .sa-negative .sa-st{color:var(--sa-neg)}
 #sectorAssessment .sa-meta{margin:0;font-size:13px;line-height:1.6;color:var(--muted,#596272)}
@@ -125,5 +126,16 @@ html body #sectorAssessment.sa{--sa-pos:#1E8E4E;--sa-pos-bg:#E7F6EC;--sa-neu:#8A
 :root[data-theme=dark] .sa-ed-item{background:#111;border-color:#2A2A2A}
 :root[data-theme=dark] .sa-ed-note{background:#33290A;color:#FFD45D}
 :root[data-theme=dark] .sa-pub{background:#111}
+/* 30/11/2026: bỏ hẳn Bản tin dữ liệu ở đầu Tổng quan ngành (người dùng yêu cầu); ẩn từ lần vẽ đầu, không chờ JS. */
+.majorpane[data-tab="mt1"] #dataBrief{display:none!important}
+/* Khối nằm trong sub-tab Triển vọng: là mục đầu của pane, cùng nhịp với các câu hỏi bên dưới. */
+html body #sectorAssessment.sa.sa-in-pane{margin:6px 0 22px}
+#sectorAssessment.sa-in-pane .sa-l,#sectorAssessment.sa-in-pane .sa-r{padding:18px 20px}
+#sectorAssessment.sa-in-pane .sa-l{background:linear-gradient(180deg,#FAFBFE,transparent 70%)}
+#sectorAssessment.sa-in-pane .sa-num b{font-size:36px}
+#sectorAssessment.sa-in-pane .sa-ico-lg{width:50px;height:50px}#sectorAssessment.sa-in-pane .sa-ico-lg svg{width:32px;height:32px}
+#sectorAssessment.sa-in-pane .sa-cat{padding:14px 20px 16px}
+:root[data-theme=dark] #sectorAssessment.sa-in-pane .sa-l{background:none}
+@media (max-width:760px){#sectorAssessment.sa-in-pane .sa-l,#sectorAssessment.sa-in-pane .sa-r{padding:16px}}
 @media print{.sa-tools,.sa-act{display:none!important}}
 @media (prefers-reduced-motion:no-preference){#sectorAssessment .sa-act,#sectorAssessment .sa-seg button{transition:background .15s}}
