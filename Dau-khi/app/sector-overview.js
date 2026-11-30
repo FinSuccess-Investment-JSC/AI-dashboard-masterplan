@@ -133,7 +133,9 @@ async function run() {
     nav.dataset.ovTwo = 'done';
     const q = new URLSearchParams(location.search), want = q.get('ov') || q.get('sub');
     const target = extra.find(b => keyOf(b) === want) || (wasActive && extra.includes(wasActive) ? wasActive : null);
-    if (want === 'outlook' && ob) ob.click();
+    const keptB = btns.find(b => b.dataset.ovKeep && (keyOf(b) === want || b === wasActive));
+    if (keptB) keptB.click();  // thẻ giữ lại đang mở hoặc được gọi qua ?sub=: mở lại đúng thẻ đó
+    else if (want === 'outlook' && ob) ob.click();
     else if (wasActive === outB && outB) outB.click();
     else {
       mapB.click();
