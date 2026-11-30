@@ -26,7 +26,7 @@ window.PKG = {
     {spark: 'spk-gm-mcm', cq: 'MCM', field: 'gross_margin', note: 'biên gộp MCM', color: C.teal},
   ],
   charts: [
-    {id: 'chDairyChain', type: 'html', src: [['FinSuccess tự tổng hợp', '#rf-q-model']],
+    {id: 'chDairyChain', type: 'html', src: [['FinSuccess tự tổng hợp', '#rf-q-map']],
       method: 'Số trang trại, hộ chăn nuôi, nhà máy, tỷ trọng nhập khẩu sữa bột theo nước, cơ cấu doanh thu theo loại sữa năm 2023 và số thị trường xuất khẩu: FinSuccess tự tổng hợp. Cơ cấu doanh thu là của toàn thị trường sữa Việt Nam, không phải của một doanh nghiệp.',
       render: esc => {
         const box = t => `<span class="dc-box">${esc(t)}</span>`;
@@ -118,8 +118,6 @@ window.PKG = {
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Bò sữa, sữa bột nhập → chế biến → kênh bán', d: 'Nguồn sữa (bò trong nước, sữa bột nhập) → chế biến → kênh bán → biên.', items: [
         {q: 'Sữa đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['sua-01']}]},
-      {k: 'model', t: 'Mô hình kiếm tiền', sub: 'Sữa đa sản phẩm · sữa tươi từ đàn bò', d: 'Doanh thu đến từ đâu, biến nào quyết định biên, mã nào đại diện.', items: [
-        {q: 'Mỗi doanh nghiệp kiếm tiền từ đâu, biến nào quyết định biên?', id: 'rf-q-model', take: ['sua-05']}]},
     ]},
     // Bức tranh ngành: 01 Toàn ngành → 02 Giá đầu vào → biên (luồng Đầu vào → Sản xuất → Đầu ra) → Chính sách cuối. Ngày dữ liệu đọc kỳ cuối của chính chuỗi trong sub-tab.
     mt2: {title: 'Bức tranh ngành', subs: [
