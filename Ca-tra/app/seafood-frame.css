@@ -57,3 +57,4 @@
 .sf-next{display:block;margin:8px 0 0 auto;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:#2938A8;border-radius:8px;padding:7px 12px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .sf-next:hover{border-color:#2938A8}
 .sf-pane .research-roadmap>h2{display:none}
+.pp-main.sf-pair{align-items:stretch}.pp-main.sf-pair>*{margin:0!important}.pp-panel>.pp-main.sf-pair{margin-bottom:12px}

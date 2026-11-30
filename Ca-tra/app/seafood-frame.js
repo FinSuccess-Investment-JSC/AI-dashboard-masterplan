@@ -119,7 +119,7 @@ const CHAIN = PANG
     asof: [['giá cá', 'commodity.pangasius', 'commodity.pangasius_wi', 'commodity.pangasius_fry', 'commodity.pangasius_fry_wi'], ['thức ăn', 'commodity.soymeal', 'commodity.corn'], ['EU nhập khẩu', 'macro.eu_imp_0304_vn_eur']],
     flow: [['in', 'Đầu vào', 'Giống, cá nguyên liệu, thức ăn'], ['prod', 'Sản xuất', 'Nguồn cung cá nguyên liệu'], ['out', 'Đầu ra', 'Giá tham chiếu, spread sau thuế']], items: [
     {stage: 'in'},
-    {q: 'Chi phí nuôi cá tra nằm ở khoản nào?', id: 'sf-q-pang-cost', meta: '% tổng chi phí nuôi và % chi phí thức ăn · ước tính, không theo kỳ', take: ['ts-18', 'ts-19']},
+    {q: 'Chi phí nuôi cá tra nằm ở khoản nào?', id: 'sf-q-pang-cost', meta: '% tổng chi phí nuôi và % chi phí thức ăn · ước tính, không theo kỳ', take: ['ts-18', 'ts-19'], pair: true},
     {q: 'Giá cá giống, cá nguyên liệu và thức ăn đang đi hướng nào?', id: 'sf-q-pang-in', meta: 'nghìn đ/kg cuối tháng (VASEP, WiData) · khô đậu, ngô % so cùng kỳ (IMF) · chỉ số chi phí thức ăn quy VND', take: ['ts-11', 'ts-13', 'ts-16']},
     {stage: 'prod'},
     {q: 'Giá cá giống đang báo trước nguồn cung cá nguyên liệu thế nào?', id: 'sf-q-pang-prod', take: ['ts-17'],
@@ -284,7 +284,9 @@ function question(it, pn) {
   const main = el('div', 'pp-main');
   const nodes = (it.take || []).map(take).filter(Boolean);
   if (it.build) nodes.push(it.build());
-  if (nodes.length) main.append(nodes.shift());
+  // pair: hai chart cùng vai trò (vd. hai biểu đồ cơ cấu chi phí) đặt chung một hàng hai cột.
+  if (it.pair && nodes.length >= 2) { main.className = 'pp-main grid two g2 sf-grid sf-pair'; nodes.splice(0, 2).forEach(n => main.append(n)); }
+  else if (nodes.length) main.append(nodes.shift());
   panel.append(main);
   if (nodes.length) { const s1 = el('div', 'pp-sup1'); s1.append(nodes.shift()); panel.append(s1); }
   if (nodes.length) { const g = el('div', nodes.length > 1 ? 'grid two g2 pp-sup pp-more sf-grid' : 'pp-sup1 pp-more'); nodes.forEach(n => g.append(n)); panel.append(g); }
