@@ -2732,14 +2732,8 @@
    "where": {
     "page": "Nong-nghiep/index.html",
     "file": "data/agri-public-data.js",
-    "blocks": [
-     "nn-10",
-     "nn-11",
-     "nn-30",
-     "nn-31",
-     "nn-32",
-     "nn-33"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml)",
    "gates": [
@@ -2764,10 +2758,8 @@
    "where": {
     "page": "Nong-nghiep/index.html",
     "file": "data/agri-public-data.js",
-    "blocks": [
-     "nn-12",
-     "nn-13"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "python3 scripts/build_sector_public.py (chạy trong refresh-data.yml)",
    "gates": [
@@ -2776,167 +2768,6 @@
    ],
    "job": "build_sector_public.py (mỗi lượt refresh)",
    "note": "Chỉ các chuỗi có nguồn công khai tương đương; chuỗi nội địa và chỉ số Baltic để trống."
-  },
-  {
-   "id": "agri.enso",
-   "tier": "A",
-   "title": "ONI, Niño-3.4 (NOAA) dùng chung với dashboard Điện",
-   "sources": [
-    "enso_oni",
-    "nino34_weekly"
-   ],
-   "schedule": {
-    "type": "daily",
-    "at": "07:30"
-   },
-   "publication": "ONI hằng tháng; Niño-3.4 hằng tuần",
-   "source": {
-    "name": "NOAA CPC",
-    "url": "https://www.cpc.ncep.noaa.gov/"
-   },
-   "where": {
-    "page": "Nong-nghiep/index.html",
-    "file": "data/daily-data.js",
-    "blocks": [
-     "nn-40",
-     "nn-41"
-    ]
-   },
-   "how": "Tự động qua scripts/power_feeds.py trong update_daily.py.",
-   "gates": [
-    "Không điền kỳ thiếu"
-   ]
-  },
-  {
-   "id": "agri.policy",
-   "tier": "C",
-   "title": "Gạo (Philippines, Indonesia, Ấn Độ), EUDR, thuế Mỹ cà phê, TTĐB, GTGT",
-   "schedule": {
-    "type": "weekly",
-    "day": "mon",
-    "at": "07:00"
-   },
-   "publication": "Theo văn bản, sự kiện",
-   "source": {
-    "name": "Cổng văn bản Chính phủ",
-    "url": "https://vanban.chinhphu.vn/"
-   },
-   "where": {
-    "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-50",
-     "nn-51"
-    ]
-   },
-   "how": "Kiểm văn bản, sự kiện mới; cập nhật bảng; đổi ghi chú đoạn trích khi đã mở trang gốc.",
-   "gates": [
-    "Số hiệu + ngày hiệu lực",
-    "Link văn bản gốc"
-   ]
-  },
-  {
-   "id": "agri.weather",
-   "tier": "C",
-   "title": "Bản tin ENSO NOAA, dự báo mặn, USDA cà phê/gạo, lịch mùa vụ",
-   "schedule": {
-    "type": "monthly",
-    "at": "07:00",
-    "days": [
-     9,
-     16
-    ]
-   },
-   "publication": "NOAA ENSO Diagnostic Discussion thứ Năm thứ 2 hằng tháng; USDA cà phê tháng 6, 12",
-   "source": {
-    "name": "NOAA CPC",
-    "url": "https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml"
-   },
-   "where": {
-    "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-42"
-    ]
-   },
-   "how": "Cập nhật xác suất NOAA, dự báo mặn, USDA trong bảng nn-42 và chủ đề nn-t1.",
-   "gates": [
-    "Link bản tin gốc"
-   ]
-  },
-  {
-   "id": "agri.companies",
-   "tier": "C",
-   "status": "manual",
-   "title": "Doanh nghiệp nông nghiệp, thực phẩm: kế hoạch, kết quả",
-   "schedule": {
-    "type": "none"
-   },
-   "publication": "BCTC quý; chỉ cập nhật khi người dùng yêu cầu",
-   "source": {
-    "name": "BCTC công bố",
-    "url": "https://www.hsx.vn/"
-   },
-   "where": {
-    "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-60"
-    ]
-   },
-   "how": "Khi người dùng nhắn: cập nhật bảng nn-60.",
-   "gates": [
-    "Link BCTC hoặc bài dẫn"
-   ]
-  },
-  {
-   "id": "agri.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: El Niño, cao su & đất KCN, thuế TTĐB",
-   "schedule": {
-    "type": "weekly",
-    "day": "mon",
-    "at": "07:00"
-   },
-   "publication": "Theo sự kiện",
-   "source": {
-    "name": "Báo ngành",
-    "url": "https://nongnghiepmoitruong.vn/"
-   },
-   "where": {
-    "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-t1",
-     "nn-t3",
-     "nn-t4"
-    ]
-   },
-   "how": "Thêm mốc mới có ngày và link.",
-   "gates": [
-    "Mỗi dòng có ngày + link"
-   ]
-  },
-  {
-   "id": "agri.ai.cycle",
-   "tier": "D",
-   "title": "Nông nghiệp: vị trí trong chu kỳ, đọc nhanh",
-   "schedule": {
-    "type": "data",
-    "sources": [
-     "enso_oni"
-    ],
-    "minDays": 7,
-    "material": [],
-    "note": "Viết lại khi giá cao su, cà phê, heo hơi đổi ≥10% hoặc ONI đổi ≥0,3 °C"
-   },
-   "where": {
-    "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-02"
-    ]
-   },
-   "how": "Cập nhật số và nhận định trong nn-02 và catbox/riskbox; thẻ tín hiệu tự tính trong Nong-nghiep/app/agri-dashboard.js.",
-   "gates": [
-    "Số khớp chart",
-    "Không đụng ô analyst"
-   ]
   },
   {
    "id": "seafood.public.monthly",
@@ -3257,9 +3088,8 @@
    "where": {
     "page": "Nong-nghiep/index.html",
     "file": "data/agri-public-data.js",
-    "blocks": [
-     "nn-03"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "python3 scripts/build_sector_public.py (gọi sector_valuation_public; chạy trong refresh-data.yml)",
    "gates": [
@@ -5961,7 +5791,9 @@
    },
    "where": {
     "page": "Nong-nghiep/index.html",
-    "file": "data/agri-public-data.js"
+    "file": "data/agri-public-data.js",
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "python3 scripts/fetch_vfa_rice.py → build_sector_public.py (chạy trong refresh-data.yml)",
    "gates": [
@@ -6281,14 +6113,8 @@
    "where": {
     "page": "Nong-nghiep/index.html",
     "file": "data/agri-public-data.js",
-    "blocks": [
-     "nn-10",
-     "nn-11",
-     "nn-30",
-     "nn-31",
-     "nn-32",
-     "nn-33"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "Gọi lại đúng các lời gọi WiMCP trong data/agri-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_agri_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/agri-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
    "gates": [
@@ -6317,10 +6143,8 @@
    "where": {
     "page": "Nong-nghiep/index.html",
     "file": "data/agri-public-data.js",
-    "blocks": [
-     "nn-12",
-     "nn-13"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "Gọi lại đúng các lời gọi WiMCP trong data/agri-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_agri_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/agri-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
    "gates": [
@@ -6444,9 +6268,8 @@
    "where": {
     "page": "Nong-nghiep/index.html",
     "file": "data/agri-public-data.js",
-    "blocks": [
-     "nn-03"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "Gọi lại đúng các lời gọi WiMCP trong data/agri-wi-contract.json, đặt to_time = hôm nay (hook wi_capture.py lưu kết quả), rồi python3 scripts/build_agri_wi.py và python3 scripts/build_sector_public.py (gộp chuỗi Wi vào data/agri-public-data.js khi nguồn gốc không có). Kiểm số mới nhất đổi hợp lý trước khi commit.",
    "gates": [
@@ -6985,10 +6808,8 @@
    },
    "where": {
     "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-16",
-     "nn-17"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "python scripts/fetch_fao_fpma.py && python scripts/build_sector_public.py",
    "file": "data/agri-public-data.js",
@@ -7012,9 +6833,8 @@
    },
    "where": {
     "page": "Nong-nghiep/index.html",
-    "blocks": [
-     "nn-43"
-    ]
+    "blocks": [],
+    "note": "Chuỗi dùng chung: Chăn nuôi và dashboard Nông nghiệp (giá gạo FAO/VFA, tỷ giá, PSD cà phê qua build_agri.py)"
    },
    "how": "python scripts/fetch_usda_psd_coffee.py && python scripts/build_sector_public.py",
    "publication": "USDA cập nhật cà phê tháng 6 và 12",
@@ -10525,6 +10345,216 @@
    "gates": [
     "Chỉ số đã mở trang gốc, có đoạn trích chứa số",
     "Không giá mục tiêu CTCK"
+   ]
+  },
+  {
+   "id": "agri.seed",
+   "tier": "C",
+   "title": "Nông nghiệp · bộ dữ liệu nền (NSO, Niên giám, Tổng điều tra, Bộ NN&MT, Hải quan T4/2026, USDA GAIN, FAO, Đắk Lắk)",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     6
+    ]
+   },
+   "publication": "NSO báo cáo KTXH đầu tháng (kỳ trước 03/11/2026); Bộ NN&MT bản tin đầu tháng; Niên giám tháng 6; Tổng điều tra 5 năm",
+   "source": {
+    "name": "Cục Thống kê; Bộ NN&MT; USDA FAS",
+    "url": "https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "data/agri/seed-observations.csv",
+    "blocks": [
+     "nn-00",
+     "nn-01",
+     "nn-02",
+     "nn-03",
+     "nn-04",
+     "nn-11",
+     "nn-12",
+     "nn-13",
+     "nn-14",
+     "nn-15",
+     "nn-20",
+     "nn-21",
+     "nn-22",
+     "nn-23",
+     "nn-24",
+     "nn-25",
+     "nn-44",
+     "nn-45",
+     "nn-50",
+     "nn-51",
+     "nn-52",
+     "nn-54",
+     "nn-60",
+     "nn-61",
+     "nn-62"
+    ]
+   },
+   "how": "Thêm dòng mới vào data/agri/seed-observations.csv (long format, giữ nguyên dòng cũ, kỳ/lần công bố mới là dòng mới với source_id mới), thêm source_id vào SOURCES trong scripts/build_agri.py, mở trang gốc và ghi data/agri/evidence.json, rồi python scripts/build_agri.py (fixture lỗi thì giữ bản cũ) và python -m unittest discover -s tests -p test_agri.py",
+   "gates": [
+    "Không ghi đè số cũ: lần công bố mới là dòng mới",
+    "Số chỉ vào khi đã mở trang gốc (evidence.json)",
+    "Fixture build_agri.py đạt hết"
+   ]
+  },
+  {
+   "id": "agri.pinksheet",
+   "tier": "A",
+   "title": "Nông nghiệp · World Bank Pink Sheet 27 benchmark tháng từ 2010",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     3,
+     5,
+     8
+    ]
+   },
+   "publication": "Đầu mỗi tháng (kỳ trước 03/11/2026)",
+   "source": {
+    "name": "World Bank Commodity Price Data (Pink Sheet)",
+    "url": "https://www.worldbank.org/en/research/commodity-markets"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "data/agri-data.js",
+    "blocks": [
+     "nn-30",
+     "nn-31",
+     "nn-32",
+     "nn-43"
+    ]
+   },
+   "how": "python scripts/fetch_agri_pinksheet.py && python scripts/build_agri.py (chạy trong refresh-data.yml)",
+   "gates": [
+    "Đủ 27 cột, tên chuỗi khớp workbook",
+    "Lỗi tải giữ file cũ"
+   ],
+   "job": "refresh-data.yml (mỗi lượt refresh)"
+  },
+  {
+   "id": "agri.trade",
+   "tier": "A",
+   "title": "Nông nghiệp · xuất nhập khẩu tháng (Hải quan) và giá gạo FOB, bán buôn (FAO FPMA)",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     10,
+     15
+    ]
+   },
+   "publication": "Hải quan sơ bộ ~ngày 5–10 tháng sau; FAO theo tuần",
+   "source": {
+    "name": "Cục Hải quan; FAO GIEWS FPMA",
+    "url": "https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "data/agri-data.js",
+    "blocks": [
+     "nn-33",
+     "nn-34",
+     "nn-35",
+     "nn-40",
+     "nn-41",
+     "nn-42",
+     "nn-46",
+     "nn-53"
+    ]
+   },
+   "how": "python scripts/fetch_agri_customs.py --recent 60 (31 dòng hàng nông sản, pypdf; toàn kỳ: --since 2019) + fetch_customs.py, fetch_fao_fpma.py, fetch_usda_psd_coffee.py → build_sector_public.py → python scripts/build_agri.py (chạy trong refresh-data.yml)",
+   "gates": [
+    "Bản chính thức > điều chỉnh > sơ bộ",
+    "Đơn giá = trị giá ÷ lượng cùng nhóm"
+   ],
+   "job": "refresh-data.yml (mỗi lượt refresh)"
+  },
+  {
+   "id": "agri.industry-financials",
+   "tier": "A",
+   "title": "Nông nghiệp · BCTC hợp nhất quý 25 mã theo công đoạn",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     20
+    ]
+   },
+   "publication": "BCTC quý: 20–45 ngày sau quý",
+   "source": {
+    "name": "VNDirect finfo",
+    "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "data/agri-data.js",
+    "blocks": [
+     "nn-80",
+     "nn-81"
+    ]
+   },
+   "how": "python scripts/fetch_agri_financials.py && python scripts/build_agri.py (chạy trong refresh-data.yml)",
+   "gates": [
+    "Mã lỗi tải giữ bản trước",
+    "Loại trùng GVR – PHR, DPR, TRC"
+   ],
+   "job": "refresh-data.yml (mỗi lượt refresh)"
+  },
+  {
+   "id": "agri.static",
+   "tier": "C",
+   "status": "manual",
+   "title": "Nông nghiệp · chuỗi giá trị, giả thuyết, lịch dữ liệu, chính sách",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Khi cơ chế hoặc văn bản đổi",
+   "source": {
+    "name": "Cổng văn bản Chính phủ; Cục Trồng trọt và BVTV",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "Nong-nghiep/app/agri.js",
+    "blocks": [
+     "nn-05",
+     "nn-06",
+     "nn-07",
+     "nn-70"
+    ]
+   },
+   "how": "Sửa CHAINS, HYP, lịch và danh mục chính sách trong Nong-nghiep/app/agri.js khi người dùng yêu cầu",
+   "gates": [
+    "Văn bản có link và ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "agri.hot-news",
+   "tier": "C",
+   "title": "Nông nghiệp · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
+   "schedule": {
+    "type": "weekly",
+    "day": "mon",
+    "at": "08:30"
+   },
+   "publication": "Theo công bố của cơ quan thống kê, Bộ, USDA, Hải quan",
+   "source": {
+    "name": "Cục Thống kê; Bộ NN&MT; USDA; Hải quan",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "data/agri/news.json",
+    "blocks": []
+   },
+   "how": "Thêm bài đã mở vào data/agri/news.json (URL https, ngày đăng đọc từ trang) rồi python scripts/build_agri_news.py",
+   "gates": [
+    "Chỉ bài đã mở, có ngày đăng"
    ]
   }
  ]

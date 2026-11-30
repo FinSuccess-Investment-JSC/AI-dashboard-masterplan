@@ -62,3 +62,20 @@ html:root:not([data-theme=dark]) body .kpis .kpi .value{color:var(--fs-navy,#1D2
 :root[data-theme=dark] .pp-panel{background:color-mix(in srgb,var(--card,#141a33) 94%,#6171C5 6%)}
 :root[data-theme=dark] .pp-stage{border-color:#8997D6}:root[data-theme=dark] .pp-stage span{background:#2938A8}
 @media (max-width:760px){html body .pp-asof{white-space:normal}html body .ov-nav .ov-tab small{display:none}html body .pp-pane>.pp-kpis,html body .pp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}html body .pp-flow-ar{display:none}html body .pp-flow-s{flex-basis:100%}html body .pp-panel{padding:12px 10px}}
+
+/* §42.2 (30/11/2026): Tổng quan ngành hai thẻ. Section gộp từ thẻ phụ cũ (sector-overview.js) và thẻ Triển vọng ba biến. */
+html body .ov-merge{margin:26px 0 8px;padding-top:16px;border-top:1px solid var(--line,#e3e7f0)}
+html body .ov-merge-h{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}
+html body .ov-merge-n{flex:none;font:600 12px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#fff;background:#2938A8;border-radius:6px;padding:5px 7px;margin-top:2px}
+html body .ov-merge-h h3{margin:0;font-size:17px;font-weight:650;color:var(--fs-navy,#243878)}
+html body .ov-merge-h p{margin:2px 0 0;font-size:13px;color:var(--muted,#64748B)}
+html body .ov-outlook .ov-merge{margin-top:6px;border-top:0;padding-top:0}
+html body .ov-ol-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html body .ov-ol{border:1px solid var(--line,#e3e7f0);border-radius:10px;padding:12px 14px;background:var(--card,#fff)}
+html body .ov-ol h4{margin:0 0 8px;font-size:15px;color:var(--fs-navy,#243878);display:flex;gap:8px;align-items:center}
+html body .ov-ol h4 span{font:600 11px/1 Inter,system-ui,sans-serif;color:#fff;background:#2938A8;border-radius:5px;padding:4px 6px}
+html body .ov-ol p{margin:6px 0 0;font-size:13.5px;line-height:1.5}
+html body .ov-ol-num span{display:block;font-weight:600;color:var(--ink,#1e293b);font-variant-numeric:tabular-nums}
+html body .ov-ol-next{color:var(--muted,#64748B)}
+:root[data-theme=dark] .ov-merge{border-color:#2a3152}:root[data-theme=dark] .ov-ol{border-color:#2a3152}
+@media (max-width:900px){html body .ov-ol-grid{grid-template-columns:1fr}}

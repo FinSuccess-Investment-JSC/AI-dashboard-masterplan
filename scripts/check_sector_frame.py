@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SECTORS = ['Dien', 'Thep', 'Duoc', 'Chan-nuoi', 'Dau-khi', 'Ca-tra', 'Tom', 'Van-tai-bien', 'Cang-bien', 'Hang-khong',
            'Bat-dong-san', 'Bat-dong-san-KCN', 'Xay-dung', 'Vat-lieu-xay-dung', 'Det-may', 'Ban-le', 'Bia', 'Sua', 'Nhua',
-           'O-to-xe-may', 'Sugar', 'Cao-su', 'Phan-bon', 'Xut-clo', 'Vien-thong']
+           'O-to-xe-may', 'Sugar', 'Cao-su', 'Nong-nghiep', 'Phan-bon', 'Xut-clo', 'Vien-thong']
 TABS = ['Tổng quan ngành', 'Bức tranh ngành', 'Tài chính ngành', 'Chủ đề nóng']
 # Ngoại lệ người dùng chốt: Dầu khí giữ tab Chính sách riêng (28/11/2026, "dầu khí để tab chính sách riêng mà").
 TABS_BY = {s: ['Tổng quan ngành', 'Bức tranh ngành', 'Chính sách', 'Tài chính ngành', 'Chủ đề nóng'] for s in ('Dau-khi', 'Bat-dong-san')}
@@ -96,8 +96,10 @@ def check(r):
                 F(f'Tổng quan: số thẻ {nums} phải là 00, 01, …')
             if any(not i['sub'] for i in nav['items']):
                 F('Tổng quan: thẻ thiếu dòng phụ <small>')
-            if nav['items'] and 'Bản đồ ngành' not in nav['items'][0]['label']:
-                W(f"Tổng quan: thẻ 00 nên là Bản đồ ngành (đang là {nav['items'][0]['label']})")
+            # §42.2 (người dùng chốt 30/11/2026): đúng hai thẻ 00 Bản đồ ngành · 01 Triển vọng; thẻ phụ cũ thành section trong Bản đồ.
+            labels = [i['label'] for i in nav['items']]
+            if len(labels) != 2 or 'Bản đồ ngành' not in labels[0] or 'Triển vọng' not in labels[1]:
+                F(f'Tổng quan: thẻ {labels} phải đúng [Bản đồ ngành, Triển vọng]')
     # Bức tranh ngành: pp-nav 01…; mỗi sub-tab có tiêu đề, ngày dữ liệu, ô số, câu hỏi đánh số, chart chính, không thẻ trôi
     bt = tab.get('Bức tranh ngành')
     if bt:

@@ -21,8 +21,8 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=c15c75326931">
 <link rel="stylesheet" href="app/site-tidy.css?v=3ad28c2a6d19">
-<script src="app/site-navigation.js?v=b54af29114cf" data-release="20261130-cao-su-ban-do"></script>
-<script src="../data/site-nav.js?v=bccdfcd7ccb8"></script>
+<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130T033001Z"></script>
+<script src="../data/site-nav.js?v=945dacd6f523"></script>
 <script src="app/site-sidebar.js?v=6aa23ba41b70"></script>
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
 <link rel="stylesheet" href="app/sector-base.css?v=ba33835e530c">
@@ -32,17 +32,22 @@
 <link rel="stylesheet" href="app/overview.css?v=eff54e08565b">
 <link rel="stylesheet" href="app/rubber.css?v=f777ce54c94d">
 <link rel="stylesheet" href="app/rubber-news.css?v=843c2faff20d">
+<script src="../data/company-valuation.js?v=da780d8542fc" defer></script>
 <link rel="stylesheet" href="app/rubber-map.css?v=4b49a490d350">
-<script src="../data/company-valuation.js?v=964ee4672100" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/price-ticker.js?v=9869fca8a959" defer></script>
-<link rel="stylesheet" href="app/sector-frame.css?v=dceadb1d941c">
+<link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
+<script src="app/outlook-config.js?v=a470417be4a5" defer></script>
+<script src="app/sector-overview.js?v=6acfdab5719f" defer></script>
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/rubber.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=36ba7716c73c" data-assessment="rubber" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=0235f4cbf04b">
 </head>
 <!-- Trang Cao su (26/11/2026) theo khung trang Điện / Phân bón, viết sẵn bố cục cuối (không "tab nền").
      app/rubber.js dựng Tổng quan + Bức tranh ngành 01–02; app/rubber-more.js dựng 03–05 từ khối nhập tay có nguồn;
      app/rubber-finance.js dựng tab Tài chính ngành. Dữ liệu: data/rubber-data.js (scripts/build_rubber.py).
-     30/11/2026 Tổng quan: 00 Bản đồ vùng trồng cao su (app/rubber-map.js, data/rubber-map.js + data/rubber-map-geo.js tải lười), 01 Chuỗi giá trị (ValueChain, trước ở 00).
+     30/11/2026 Tổng quan: 00 Bản đồ ngành mở đầu bằng bản đồ vùng trồng cao su (app/rubber-map.js, data/rubber-map.js + data/rubber-map-geo.js tải lười); thẻ phụ 01 Chuỗi giá trị (ValueChain) được sector-overview.js gộp thành section (§42.2).
      28/11/2026 khung chuẩn Điện (§42): Doanh nghiệp niêm yết và sub-tab 05 Doanh nghiệp dời sang Tài chính ngành (#mt14) › 02; 03 Định giá: app/peer-valuation.js. -->
 <body data-sector="rubber">
 <div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="rubber"><a href="../">Trang tổng</a><a href="../Cao-su/">Cao su</a></nav><p class="site-release-note" data-release-label></p></div></div>
