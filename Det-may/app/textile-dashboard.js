@@ -83,12 +83,15 @@ function stack(id,model){const host=document.getElementById(id);if(!host)return;
 
 // Xuất khẩu dệt may theo tháng
 const exp=S('exp_textile');
+const TWIN=window.TX_TWIN=window.TX_TWIN||{};  // textile-frame.js vẽ lại chart ở sub-tab khác (không dùng thẻ dẫn)
+TWIN.chExport=id=>{const rs=exp.slice(-36);
+ barLineChart(id,{categories:rs.map(r=>mon(r.date)),series:[{name:'XK hàng dệt, may',color:C.navy,values:rs.map(r=>r.value)}],unit:'triệu USD',digits:0,height:260,rotateLabels:true});
+ sourceLine(id,[SRC.customs],mon(exp.at(-1).date),'Kim ngạch xuất khẩu nhóm "Hàng dệt, may" theo hải quan. Không gồm xơ sợi, vải, nguyên phụ liệu; VITAS công bố "toàn ngành" gồm cả các nhóm này nên con số lớn hơn.');
+ insight(id,'Đây là doanh thu gộp của khâu may. Tháng 1–2 nhiễu vì Tết; so cùng kỳ quan trọng hơn so tháng trước. Xuất khẩu tăng nhưng đơn giá giảm (nhập khẩu may mặc của Mỹ: Việt Nam +1,1% giá trị, +3,3% lượng 6T/2026) nghĩa là doanh nghiệp đang giữ đơn bằng giá.');
+};
 if(exp.length&&document.getElementById('chExport')){
- const rs=exp.slice(-36);
- barLineChart('chExport',{categories:rs.map(r=>mon(r.date)),series:[{name:'XK hàng dệt, may',color:C.navy,values:rs.map(r=>r.value)}],unit:'triệu USD',digits:0,height:260,rotateLabels:true});
+ TWIN.chExport('chExport');
  fillTable('tbl-export',['Tháng','Triệu USD','So cùng kỳ'],exp.slice().reverse().map(r=>[mon(r.date),nf(r.value,0),signed(yoyAt(exp,r),1)+'%']));
- sourceLine('chExport',[SRC.customs],mon(exp.at(-1).date),'Kim ngạch xuất khẩu nhóm "Hàng dệt, may" theo hải quan. Không gồm xơ sợi, vải, nguyên phụ liệu; VITAS công bố "toàn ngành" gồm cả các nhóm này nên con số lớn hơn.');
- insight('chExport','Đây là doanh thu gộp của khâu may. Tháng 1–2 nhiễu vì Tết; so cùng kỳ quan trọng hơn so tháng trước. Xuất khẩu tăng nhưng đơn giá giảm (nhập khẩu may mặc của Mỹ: Việt Nam +1,1% giá trị, +3,3% lượng 6T/2026) nghĩa là doanh nghiệp đang giữ đơn bằng giá.');
 }
 // Theo thị trường
 const us=S('exp_textile_us'),jp=S('exp_textile_jp'),kr=S('exp_textile_kr'),cn=S('exp_textile_cn');
@@ -132,13 +135,16 @@ if(yx.length&&document.getElementById('chYarnExp')){
  insight('chYarnExp','Kim ngạch sợi đi theo giá xơ và cầu dệt của Trung Quốc nhiều hơn theo đơn may Mỹ. Với STK, phần xuất khẩu chịu rủi ro điều tra chống bán phá giá sợi polyester ở Mỹ, Thổ Nhĩ Kỳ, Ấn Độ.');
 }
 const fn=S('fabric_natural'),fs=S('fabric_synthetic'),iipT=S('iip_textile');
+TWIN.chFabric=id=>{const rs=fn.slice(-24),sm=byMonth(fs);
+ stack(id,{categories:rs.map(r=>mon(r.date)),series:[{name:'Vải từ sợi tự nhiên',color:C.teal,values:rs.map(r=>r.value)},{name:'Vải từ sợi tổng hợp, nhân tạo',color:C.navy,values:rs.map(r=>sm[ym(r.date)]?.value??null)}],unit:'triệu m²',digits:1,aria:'Sản lượng vải'});
+ legend(id,[['Sợi tự nhiên',C.teal],['Sợi tổng hợp, nhân tạo',C.navy]]);
+ sourceLine(id,[SRC.nso],mon(fn.at(-1).date),'Sản lượng vải và IIP ngành dệt so cùng kỳ. Hai loại vải khác nguyên liệu, cộng lại chỉ để xem tổng khối lượng.');
+ insight(id,'Vải tổng hợp là đầu ra của sợi polyester (STK); vải tự nhiên dùng sợi bông (ADS). Sản lượng vải trong nước tăng là điều kiện để nhà may giảm phụ thuộc vải Trung Quốc và đáp ứng quy tắc xuất xứ.');
+};
 if(fn.length&&document.getElementById('chFabric')){
- const rs=fn.slice(-24),sm=byMonth(fs),im=byMonth(iipT);
- stack('chFabric',{categories:rs.map(r=>mon(r.date)),series:[{name:'Vải từ sợi tự nhiên',color:C.teal,values:rs.map(r=>r.value)},{name:'Vải từ sợi tổng hợp, nhân tạo',color:C.navy,values:rs.map(r=>sm[ym(r.date)]?.value??null)}],unit:'triệu m²',digits:1,aria:'Sản lượng vải'});
- legend('chFabric',[['Sợi tự nhiên',C.teal],['Sợi tổng hợp, nhân tạo',C.navy]]);
+ const sm=byMonth(fs),im=byMonth(iipT);
+ TWIN.chFabric('chFabric');
  fillTable('tbl-fabric',['Tháng','Vải tự nhiên','Vải tổng hợp','IIP dệt YoY (%)'],fn.slice().reverse().map(r=>[mon(r.date),nf(r.value,1),nf(sm[ym(r.date)]?.value,1),nf(im[ym(r.date)]?.value,2)]));
- sourceLine('chFabric',[SRC.nso],mon(fn.at(-1).date),'Sản lượng vải và IIP ngành dệt so cùng kỳ. Hai loại vải khác nguyên liệu, cộng lại chỉ để xem tổng khối lượng.');
- insight('chFabric','Vải tổng hợp là đầu ra của sợi polyester (STK); vải tự nhiên dùng sợi bông (ADS). Sản lượng vải trong nước tăng là điều kiện để nhà may giảm phụ thuộc vải Trung Quốc và đáp ứng quy tắc xuất xứ.');
 }
 // Giá
 const cot=P('cotton_ice');
@@ -276,13 +282,15 @@ if(isS.length&&usx.length&&document.getElementById('chLeadLag')){
  const keys=[...new Set([...yo.map(x=>x.k),...isS.map(r=>addM(r.date,6))])].filter(k=>k>='2022-01').sort();
  const yoM=Object.fromEntries(yo.map(x=>[x.k,x.v]));
  const inv=k=>{const v=isM[addM(k+'-01',-6)];return v==null?null:+((2.3-v)*100).toFixed(1)};
- barLineChart('chLeadLag',{categories:keys.map(k=>mon(k+'-01')),series:[{name:'XK dệt may sang Mỹ YoY (%)',color:C.navy,values:keys.map(k=>yoM[k]??null)},{name:'Tồn kho/doanh số Mỹ đảo chiều, +6 tháng',color:C.plum,kind:'line',values:keys.map(inv)}],unit:'',digits:1,height:260,rotateLabels:true});
- legend('chLeadLag',[['XK sang Mỹ YoY (%)',C.navy],['(2,3 − tồn kho/doanh số) × 100, dịch +6 tháng',C.plum]]);
  const corr=lag=>{const pr=yo.filter(x=>x.k>='2021-01').map(x=>[x.v,isM[addM(x.k+'-01',-lag)]]).filter(p=>p[1]!=null);if(pr.length<12)return null;const ma=avgT(pr.map(p=>p[0])),mb=avgT(pr.map(p=>p[1]));let sab=0,saa=0,sbb=0;pr.forEach(([a,b])=>{sab+=(a-ma)*(b-mb);saa+=(a-ma)**2;sbb+=(b-mb)**2});return {r:sab/Math.sqrt(saa*sbb),n:pr.length}};
  const cs=[3,6,9].map(l=>[l,corr(l)]);
+ TWIN.chLeadLag=id=>{barLineChart(id,{categories:keys.map(k=>mon(k+'-01')),series:[{name:'XK dệt may sang Mỹ YoY (%)',color:C.navy,values:keys.map(k=>yoM[k]??null)},{name:'Tồn kho/doanh số Mỹ đảo chiều, +6 tháng',color:C.plum,kind:'line',values:keys.map(inv)}],unit:'',digits:1,height:260,rotateLabels:true});
+ legend(id,[['XK sang Mỹ YoY (%)',C.navy],['(2,3 − tồn kho/doanh số) × 100, dịch +6 tháng',C.plum]]);
+ sourceLine(id,[['FRED MRTSIR448USS','https://fred.stlouisfed.org/series/MRTSIR448USS'],SRC.customs],mon(isS.at(-1).date),'Tương quan tính trong trình duyệt, từ 01/2021.');
+ insight(id,'Hệ số tương quan XK YoY với tồn kho/doanh số trễ k tháng: '+cs.map(([l,c])=>l+' tháng '+(c?nf(c.r,2)+' (n='+c.n+')':'—')).join(' · ')+'. Âm là đúng chiều (kho Mỹ giảm → đơn Việt Nam tăng). Tỷ lệ mới nhất '+nf(isS.at(-1).value,2)+' lần ('+mon(isS.at(-1).date)+').');
+};
  fillTable('tbl-lead-lag',['Tháng','XK sang Mỹ YoY (%)','Tồn kho/doanh số 6 tháng trước','Đảo chiều'],keys.slice().reverse().map(k=>[mon(k+'-01'),nf(yoM[k],1),nf(isM[addM(k+'-01',-6)],2),nf(inv(k),1)]));
- sourceLine('chLeadLag',[['FRED MRTSIR448USS','https://fred.stlouisfed.org/series/MRTSIR448USS'],SRC.customs],mon(isS.at(-1).date),'Tương quan tính trong trình duyệt, từ 01/2021.');
- insight('chLeadLag','Hệ số tương quan XK YoY với tồn kho/doanh số trễ k tháng: '+cs.map(([l,c])=>l+' tháng '+(c?nf(c.r,2)+' (n='+c.n+')':'—')).join(' · ')+'. Âm là đúng chiều (kho Mỹ giảm → đơn Việt Nam tăng). Tỷ lệ mới nhất '+nf(isS.at(-1).value,2)+' lần ('+mon(isS.at(-1).date)+').');
+ TWIN.chLeadLag('chLeadLag');
 }
 // Tồn kho/doanh số: dùng chuỗi FRED khi có thay bảng tĩnh
 const hs=k=>S(k),v4=hs('us_6204_vn'),c4=hs('us_6204_cn'),t4=hs('us_6204_total');
