@@ -123,9 +123,10 @@ window.PKG = {
     mt2: {title: 'Bức tranh ngành', subs: [
       {k: 'all', t: 'Toàn ngành: sản lượng & sức mua', d: 'Ngành đang sản xuất nhiều hơn hay ít hơn? Sản lượng sữa tươi, sữa bột và giá hàng ăn.', kpis: ['spk-milk', 'spk-mp', 'spk-cpif', 'spk-pe'],
         asof: () => lastMonth(['milk_output', 'milkpowder_output', 'cpi_food_yoy']), items: [
-        {q: 'Sản lượng sữa tươi đang tăng hay giảm?', id: 'rf-q-output', meta: '<b>sản lượng sản xuất</b> toàn ngành (NSO), không phải sản lượng bán của doanh nghiệp · bảng nhiệt % so cùng kỳ', main: ['sua-10'], more: ['.fsv-heat']},
+        {q: 'Sản lượng sữa tươi đang tăng hay giảm?', id: 'rf-q-output', meta: '<b>sản lượng sản xuất</b> toàn ngành (NSO), không phải sản lượng bán của doanh nghiệp', main: ['sua-10']},
         {q: 'Sữa bột, mảng biên cao, có giữ được sản lượng?', id: 'rf-q-powder', meta: 'nghìn tấn · theo tháng (NSO), toàn ngành', take: ['sua-11']},
-        {q: 'Sản lượng đi cùng hay ngược giá hàng ăn?', id: 'rf-q-demand', meta: '% so cùng kỳ · sản lượng tự tính, CPI do NSO công bố', take: ['sua-12']}]},
+        {q: 'Sản lượng đi cùng hay ngược giá hàng ăn?', id: 'rf-q-demand', meta: '% so cùng kỳ · sản lượng tự tính, CPI do NSO công bố', take: ['sua-12']},
+        {q: 'Tăng trưởng theo tháng', id: 'rf-q-heat', take: ['.fsv-heat']}]},
       {k: 'input', t: 'Giá đầu vào → biên', d: 'Giá sữa bột, đường, thức ăn chăn nuôi đang tác động thế nào lên biên gộp?', kpis: ['spk-wmp', 'spk-smp', 'spk-gm-vnm', 'spk-gm-mcm'],
         asof: () => { const m = lastMonth(['wmp', 'smp', 'corn', 'soymeal']), q = window.COMPANY_QUARTERLY?.quarters?.at(-1); return [m ? 'giá sữa bột T' + Number(m.slice(5, 7)) + '/' + m.slice(0, 4) : '', q ? 'biên gộp ' + q : ''].filter(Boolean).join(' · '); },
         flow: [['cost', 'Đầu vào', 'Sữa bột nhập, đường, thức ăn đàn bò'], ['prod', 'Sản xuất', 'Sản lượng sữa tươi, sữa bột'], ['margin', 'Đầu ra', 'Biên gộp VNM, MCM'], ['lag', 'Kiểm cơ chế', 'Độ trễ 2 quý (giả định)']], items: [
