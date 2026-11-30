@@ -197,7 +197,8 @@ const PIC = {
     chart(d.host, 'xc-14', Y3, [{name: 'FPTS (ITC) · cơ sở nồng độ chưa xác minh', color: C.grey, kind: 'bar', values: Y3.map(x => fv[x] ?? null)},
       {name: 'Comtrade · rắn + dung dịch (khối lượng sản phẩm)', color: C.blue, kind: 'bar', values: Y3.map(x => { const s = k('vn_annual', 'solid', x), l = k('vn_annual', 'liquid', x); return s?.t && l?.t ? (s.t + l.t) / 1000 : null; })}], {unit: 'nghìn tấn', digits: 1, native: 'bar'});
     // xc-90 (ba cách đọc tác động của Nghi Sơn) chỉ còn một thẻ ở 03, câu cuối (28/11/2026: trước nhân bản ở cả 01 và 03).
-    xlink(p, 'nghison', '03 Nghi Sơn & gốc clo', 'Nghi Sơn tăng sản lượng: ba cách đọc và chỉ tiêu theo dõi', 'Thay thế hàng nhập, cạnh tranh giá nội địa, nguồn cung tăng chậm', 'xc-90');
+    // 30/11/2026 (người dùng: "đưa dữ liệu ra chứ đừng nối link"): dựng lại thẻ ba cách đọc tại chỗ thay thẻ dẫn; thẻ gốc xc-90 vẫn ở 03.
+    { const qn = panel('·', 'Nghi Sơn tăng sản lượng: ba cách đọc và chỉ tiêu theo dõi'), rc = readings(); rc.removeAttribute('data-block-id'); qn.append(rc); p.append(qn); }
     finish(p, 1);
   },
   capacity() {

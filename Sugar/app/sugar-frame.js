@@ -68,7 +68,7 @@ const PICT = [
     {q: 'Nhập khẩu chính ngạch còn lấn đường nội không?', id: 'sg-q-imp', main: ['#chImports']},
     {q: 'Đường lậu và siro HFCS đang chiếm chỗ của đường nội đến đâu?', id: 'sg-q-smuggle', main: ['#chSmuggled'], sup: ['#chHfcs']},
     LINK('#sg-q-vnprice', 'Toàn ngành › 1.2', 'Giá bán đường trong nước', 'Giá đường trắng, tinh luyện và so sánh khu vực'),
-    LINK('?sub=fin#mt14', 'Tài chính ngành › 01', 'Biên lợi nhuận doanh nghiệp đường niêm yết', 'Số cộng gộp BCTC quý theo nhóm mô hình')
+    {q: 'Biên lợi nhuận doanh nghiệp đường niêm yết đang đi thế nào?', id: 'sg-q-finmargin', main: ['#chSgFinMargin']}
   ]},
   {k: 'policy', t: 'Chính sách', d: 'Hạn ngạch thuế quan nhập khẩu đường và thuế phòng vệ thương mại với đường Thái Lan, ASEAN.', items: [
     {q: 'Hạn ngạch nhập khẩu đường mở bao nhiêu, đã dùng hết chưa?', id: 'sg-q-trq', main: [B('chPolicyQuota')], sup: [B('sugar-17')]},

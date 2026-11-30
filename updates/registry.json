@@ -7022,7 +7022,8 @@
     "page": "Chan-nuoi/index.html",
     "blocks": [
      "cn-52",
-     "cn-40"
+     "cn-41",
+     "cn-42"
     ]
    },
    "how": "Kiểm văn bản, sự kiện mới; thêm mốc vào liveTimeline trong Chan-nuoi/app/livestock-config.js.",
@@ -7108,7 +7109,8 @@
     "file": "data/livestock-public-data.js",
     "blocks": [
      "cn-h2",
-     "cn-h2b"
+     "cn-h0",
+     "cn-f1"
     ]
    },
    "how": "refresh-data.yml chạy python scripts/fetch_hog_prices.py; python scripts/fetch_pinksheet.py; python scripts/build_livestock_public.py.",
@@ -7197,6 +7199,7 @@
     "page": "Chan-nuoi/index.html",
     "blocks": [
      "cn-s1",
+     "cn-f2",
      "cn-s2"
     ]
    },

@@ -522,5 +522,6 @@
   document.addEventListener('pointerup', e => { if (!zoomDrag) return; const d = zoomDrag; zoomDrag = null; if (e.target !== d.ch.canvas || Math.abs(e.offsetX - d.x) < 24) return; const sc = d.ch.scales.x, a = sc.getValueForPixel(Math.min(d.x, e.offsetX)), b = sc.getValueForPixel(Math.max(d.x, e.offsetX)), m = d.entry.model.categories.length, base = d.entry.zoom ? d.entry.zoom[0] : (d.entry.count && d.entry.count < m ? m - d.entry.count : 0); if (b > a) { d.entry.zoom = [base + Math.max(a, 0), base + b]; paint(d.id); } });
   // J / K: chart kế tiếp, chart trước trong tab đang mở.
   document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || !/^[jk]$/i.test(e.key)) return; const cards = [...document.querySelectorAll('.card')].filter(c => c.offsetParent && c.querySelector('canvas')); if (!cards.length) return; const y = scrollY + 90, next = /j/i.test(e.key) ? cards.find(c => c.getBoundingClientRect().top + scrollY > y + 8) : cards.filter(c => c.getBoundingClientRect().top + scrollY < y - 8).pop(); if (next) scrollTo({top: next.getBoundingClientRect().top + scrollY - 80, behavior: 'smooth'}); });
-  window.ChartTypes = {mount, html, render, hbar, spark, balance, dots, useChart, TYPES};
+  // model(id): model của chart đã mount theo id host — link-twin.js vẽ lại chart ở chỗ khác (không dùng thẻ dẫn).
+  window.ChartTypes = {mount, html, render, hbar, spark, balance, dots, useChart, TYPES, model: id => registry.get(id)?.model};
 })();
