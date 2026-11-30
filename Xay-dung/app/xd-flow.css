@@ -1,0 +1,151 @@
+/* Xây dựng · bản đồ dòng vốn + mô hình kiếm tiền (xd-flow.js, 30/11/2026). Phẳng: không gradient, không bóng; màu chỉ để nhận diện tuyến. */
+.xf-card{padding:14px 16px 10px}
+.xf-map,.xf-model{--ink:#1f2433;--mut:#6b7486;--ln:#e3e7f0;font-size:13px;color:var(--ink)}
+.xf-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin:2px 0 14px}
+.xf-seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;padding:2px;background:#f6f7fb}
+.xf-seg button{border:0;background:none;padding:6px 12px;border-radius:6px;font:600 12.5px Inter,system-ui,sans-serif;color:var(--mut);cursor:pointer}
+.xf-seg button[aria-checked=true]{background:#fff;color:#1D2678;box-shadow:0 0 0 1px #d6dbe8}
+.xf-seg button:focus-visible{outline:2px solid #2938A8;outline-offset:1px}
+
+/* SwimlaneDiagram: tên tuyến | nút | nối | nút | nối | nút */
+.xf-grid{display:grid;grid-template-columns:150px minmax(0,1fr) 120px minmax(0,1fr) 120px minmax(0,1.15fr);align-items:stretch;row-gap:10px}
+.xf-h{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:var(--mut);padding:0 4px 2px;border-bottom:1px solid var(--ln)}
+.xf-hc{border-bottom:1px solid var(--ln)}
+.xf-lane{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 8px 6px 12px;position:relative;cursor:pointer;border-radius:6px}
+.xf-lane i{position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px}
+.xf-lane b{font-size:13.5px}.xf-lane small{color:var(--mut);font-size:11.5px;line-height:1.3}
+.xf-lane:hover{background:#f6f7fb}
+.xf-node{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:#fff;display:flex;flex-direction:column;gap:2px;cursor:pointer;min-width:0;transition:opacity .15s}
+.xf-node b{font-size:13px;line-height:1.3}.xf-node span{color:var(--mut);font-size:11.5px;line-height:1.35}
+.xf-node:hover,.xf-node:focus-visible{border-color:#9aa6c9;outline:none}
+.xf-tks{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.xf-tk{--c:#1D2678;border:1px solid color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 7%,#fff);color:var(--c);font:700 11.5px Inter,sans-serif;border-radius:5px;padding:1px 6px;cursor:pointer;line-height:1.5}
+span.xf-tk{cursor:default}
+.xf-tk:hover,.xf-tk.xf-on{background:var(--c);color:#fff;border-color:var(--c)}
+/* FlowConnector: mũi tên đều nét (không có số liệu quy mô nên không đổi độ dày) */
+.xf-conn{--c:#1D2678;display:flex;flex-direction:column;justify-content:center;align-items:stretch;padding:0 6px;min-width:0}
+.xf-conn svg{width:100%;height:14px;overflow:visible}
+.xf-conn line{stroke:var(--c);stroke-width:1.6}
+.xf-conn path{fill:var(--c);display:none}
+.xf-conn[data-dir=r] .xf-ah-r,.xf-conn[data-dir=both] .xf-ah-r,.xf-conn[data-dir=l] .xf-ah-l,.xf-conn[data-dir=both] .xf-ah-l{display:block}
+.xf-conn[data-dir=l] line{transform:none}
+.xf-conn[data-dir=off] line{stroke:#b9c0cf;stroke-dasharray:3 3}
+.xf-conn small{font-size:10.5px;line-height:1.25;color:var(--mut);text-align:center;margin-top:3px;min-height:1em}
+.xf-op{display:none}
+.xf-map[data-lane=bot] .xf-op{display:flex}
+.xf-map[data-lane=bot] .xf-lane.xf-op{border-top:1px dashed var(--ln);padding-top:10px}
+/* Lọc tuyến: tuyến khác mờ đi, vị trí nút không đổi */
+.xf-map:not([data-lane=all]) .xf-lane:not(.xf-op),.xf-map:not([data-lane=all]) .xf-node,.xf-map:not([data-lane=all]) .xf-conn{opacity:.22}
+.xf-map[data-lane=pub] [data-lane=pub],.xf-map[data-lane=priv] [data-lane=priv],.xf-map[data-lane=bot] [data-lane=bot]{opacity:1!important}
+.xf-map .xf-dim{opacity:.22!important}
+
+/* SupplierStrip */
+.xf-sup{margin-top:12px;border-top:1px solid var(--ln);padding-top:8px}
+.xf-sup-h{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.xf-sup-h b{font:700 11px Inter,sans-serif;letter-spacing:.06em;color:#8a5f12;text-transform:uppercase}
+.xf-sup-ar{color:#b8801f;font-weight:700}
+.xf-sup[data-dir=up] .xf-sup-ar{transform:rotate(180deg);display:inline-block}
+.xf-sup[data-dir=both] .xf-sup-ar::after{content:'↑'}
+.xf-sup-m{color:var(--mut);font-size:11.5px}
+.xf-sup-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.xf-sg{border-top:3px solid #e8c77d;padding:6px 4px 2px;transition:opacity .15s}
+.xf-sg b{display:block;font-size:12.5px}.xf-sg span{color:var(--mut);font-size:11.5px}
+.xf-sg.xf-dim{opacity:.3}
+.xf-sg .xf-tk{--c:#9a6a10}
+
+/* DetailPanel */
+.xf-panel{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}
+.xf-p-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;border-left:3px solid var(--c);padding-left:8px}
+.xf-p-head b{font-size:14px;color:var(--c)}.xf-p-head span{color:var(--mut);font-size:12.5px;flex:1}
+.xf-x{border:0;background:none;font-size:18px;line-height:1;color:var(--mut);cursor:pointer}
+.xf-p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px 22px}
+.xf-p-grid h4{margin:0 0 4px;font:700 11.5px Inter,sans-serif;color:#1D2678;text-transform:uppercase;letter-spacing:.04em}
+.xf-p-grid p{margin:0;line-height:1.5}
+.xf-p-grid ul{margin:0;padding-left:16px;line-height:1.5}
+.xf-p-note,.xf-p-mode{margin:8px 0 0;color:var(--mut);font-size:12px;line-height:1.5}
+.xf-p-go{margin:8px 0 0}
+.xf-legend{margin:10px 0 0;color:var(--mut);font-size:11.5px;line-height:1.5}
+
+/* ========== Mô hình kiếm tiền ========== */
+.xf-mtks{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.xf-mtks small{color:var(--mut);font-size:11.5px;margin-right:2px}.xf-mix{flex-basis:100%;text-align:right}
+.xf-duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:start}
+@media (max-width:1180px){.xf-duo{grid-template-columns:minmax(0,1fr)}}
+.xf-t{margin:0 0 10px;font:700 13px Inter,sans-serif;color:#1D2678}
+/* ContractLifecycle */
+.xf-chev{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.xf-chev button{width:100%;border:0;background:#e9ecf6;color:#1D2678;font:700 12px Inter,sans-serif;padding:8px 16px 8px 12px;text-align:left;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%);display:flex;flex-direction:column;line-height:1.2}
+.xf-chev li:first-child button{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.xf-chev small{font-size:10px;color:#6b7486;font-weight:600}
+.xf-chev button[aria-pressed=true],.xf-chev li.xf-hit button{background:#1D2678;color:#fff}.xf-chev button[aria-pressed=true] small,.xf-chev li.xf-hit small{color:#c8cff0}
+/* EconomicTimeline: 10 ô = 5 giai đoạn × 2 */
+.xf-tracks{display:flex;flex-direction:column;gap:6px}
+.xf-tr{display:grid;grid-template-columns:76px minmax(0,1fr);align-items:center;gap:6px}
+.xf-tr-l{font:600 11.5px Inter,sans-serif;color:var(--mut)}
+.xf-tr-b{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));height:20px;background:#f7f8fb;border-radius:3px}
+.xf-tr-b i{--c:#1D2678;background:color-mix(in srgb,var(--c) 22%,#fff);border-left:3px solid var(--c);border-radius:3px;display:flex;align-items:center;overflow:hidden;min-width:0}
+.xf-tr-b i.xf-fade{background:color-mix(in srgb,var(--c) 12%,#fff)}
+.xf-tr-b em{font-style:normal;font-size:10.5px;color:#2b3142;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xf-wc .xf-tr-b{background:none;height:auto;grid-auto-rows:auto;row-gap:3px}
+.xf-wc .xf-tr-b i{grid-row:1;background:none;border:2px solid #c0392b;border-bottom:0;border-radius:0;height:8px}
+.xf-wc .xf-tr-b em{grid-row:2;color:#a33326;font-weight:600;white-space:normal;padding:0;text-align:center;font-size:11px;line-height:1.35}
+.xf-wc{margin-top:-2px;margin-bottom:14px}
+.xf-st-panel{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:14px;margin:6px 0 4px}
+.xf-st-panel:empty{display:none}
+.xf-st-panel h5{margin:0 0 4px;font-size:12.5px;color:#1D2678}.xf-st-panel ul{margin:0;padding-left:16px;line-height:1.5}
+.xf-st-k{border-left:3px solid #1D2678;padding-left:8px}.xf-st-k small{display:block;color:var(--mut);font-size:11px}.xf-st-k b{font-size:12.5px}
+.xf-cap{margin:8px 0 0;color:var(--mut);font-size:11.5px;line-height:1.5}
+/* ProfitDriverTree */
+.xf-tree{display:flex;flex-direction:column;align-items:stretch}
+.xf-bl{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--mut);margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--ln)}
+.xf-bl em,.xf-tn em{font-style:normal;font-weight:700;margin-right:3px;color:#1D2678}
+.xf-trow{display:flex;gap:6px;justify-content:center}
+.xf-tn{flex:1 1 0;text-align:center;border:1px solid var(--ln);border-radius:6px;padding:6px 6px;font-size:12px;font-weight:600;background:#fff;transition:background .15s}
+.xf-key .xf-tn{flex:0 1 60%;border-color:#b9c2e3;color:#1D2678}
+.xf-cost .xf-tn{background:#fdf3f2;border-color:#f1d2cd;color:#7a2f24}.xf-cost .xf-tn em{color:#a33326}
+.xf-end .xf-tn{flex:0 1 70%;background:#1D2678;color:#fff;border-color:#1D2678}.xf-end .xf-tn em{color:#c8cff0}
+.xf-tn.xf-hit{box-shadow:0 0 0 2px #e0a100}
+.xf-tarrow{text-align:center;color:#9aa3b5;line-height:1;margin:3px 0}
+/* Hàng chỉ số */
+.xf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0;margin:18px 0 4px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.xf-kpi{padding:10px 14px 10px 0}.xf-kpi+.xf-kpi{padding-left:14px;border-left:1px solid var(--ln)}
+.xf-kpi small{display:block;color:var(--mut);font-size:11.5px;font-weight:600}
+.xf-kpi b{display:block;font-size:18px;color:#1D2678;margin:2px 0;font-variant-numeric:tabular-nums}.xf-kpi b span{font-size:12px;color:var(--mut);margin-left:4px;font-weight:600}
+.xf-kpi em{display:block;font-style:normal;font-size:12px;color:#2b3142}.xf-kpi p{margin:3px 0 0;font-size:11px;color:var(--mut);line-height:1.4}
+/* Driver theo mô hình */
+.xf-drivers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;margin:14px 0 4px}
+.xf-drivers h5{margin:0 0 4px;font:700 11.5px Inter,sans-serif;color:#1D2678;text-transform:uppercase;letter-spacing:.04em}
+.xf-drivers ul{margin:0;padding-left:16px;line-height:1.5}
+.xf-ins{grid-column:1/-1;margin:6px 0 0;padding-left:10px;border-left:3px solid #2a9fa3;line-height:1.5}
+/* DriverTransmission */
+.xf-trans{margin-top:16px}
+.xf-chips{display:flex;flex-wrap:wrap;gap:6px}
+.xf-chips button{border:1px solid var(--ln);background:#fff;border-radius:999px;padding:5px 11px;font:600 12px Inter,sans-serif;color:#2b3142;cursor:pointer}
+.xf-chips button[aria-pressed=true]{background:#1D2678;color:#fff;border-color:#1D2678}
+.xf-chain{margin-top:10px}
+.xf-chain ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.xf-chain li{background:#f6f7fb;border-radius:6px;padding:6px 10px;font-size:12.5px}
+.xf-chain li+li::before{content:'→';margin:0 8px 0 -2px;color:#9aa3b5}
+.xf-chain li+li{display:flex;align-items:center}
+.xf-who{margin:8px 0 0;font-size:12px;color:#2b3142}
+/* EconomicComparison */
+.xf-cmp{margin-top:16px}
+.xf-cmp table th:first-child{width:22%}
+.xf-cmp td.xf-cur,.xf-cmp th.xf-cur{background:#f1f4fc;font-weight:600}
+
+@media (max-width:1280px){.xf-grid{grid-template-columns:128px minmax(0,1fr) 92px minmax(0,1fr) 92px minmax(0,1.1fr)}}
+/* Màn hẹp (máy tính bảng dọc, điện thoại): tuyến thành luồng dọc, mũi tên quay xuống */
+@media (max-width:1000px){
+  .xf-grid{grid-template-columns:minmax(0,1fr)}
+  .xf-h,.xf-hc{display:none}
+  .xf-lane{margin-top:8px;padding-left:12px;background:#f6f7fb}
+  .xf-conn{flex-direction:row;align-items:center;gap:6px;padding:2px 0 2px 18px}
+  .xf-conn svg{width:14px;height:22px;transform:rotate(90deg);flex:0 0 14px}
+  .xf-conn small{text-align:left;margin:0}
+  .xf-sup-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xf-drivers{grid-template-columns:minmax(0,1fr)}
+  .xf-life{overflow-x:auto}.xf-chev,.xf-tracks{min-width:560px}
+  .xf-st-panel{grid-template-columns:minmax(0,1fr)}
+  .xf-kpi+.xf-kpi{border-left:0;padding-left:0;border-top:1px solid var(--ln)}
+}
+.xf-sec>.xf-q{margin:0 0 10px;font-size:15px;line-height:1.35}
