@@ -1,0 +1,2043 @@
+{
+ "_doc": "Bộ dữ liệu chuỗi giá trị Viễn thông (30/11/2026) cho 3 module Tổng quan: hệ sinh thái, mô hình kinh doanh, ma trận mức liên quan. Tách khỏi phần vẽ (Vien-thong/app/telecom-valuechain.js). src dạng 'com:N' / 'ind:N' / 'pol:N' = id nguồn trong companies.json / industry.json / policy.json; build_telecom_industry.py đổi sang id chung của window.TELECOM.sources. Số định lượng: tham chiếu chuỗi (series), BCTC (fin) hoặc sự kiện có đơn vị, kỳ, nguồn (value/unit/period/src). status: actual = số thực tế công bố; derived = suy ra từ số công bố; published = số bên thứ ba công bố; assumption = giả định để mô phỏng.",
+ "groups": [
+  {
+   "id": "infra",
+   "label": "Hạ tầng & thiết bị",
+   "color": "#5a6682"
+  },
+  {
+   "id": "operator",
+   "label": "Nhà mạng",
+   "color": "#2938A8"
+  },
+  {
+   "id": "service",
+   "label": "Dịch vụ & ứng dụng",
+   "color": "#2a9fa3"
+  },
+  {
+   "id": "customer",
+   "label": "Khách hàng",
+   "color": "#7a8399"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "equip",
+   "group": "infra",
+   "label": "Thiết bị mạng",
+   "sub": "trạm phát, truyền dẫn, thiết bị đầu cuối",
+   "unlisted": [
+    "Ericsson",
+    "Nokia",
+    "Viettel High Tech"
+   ]
+  },
+  {
+   "id": "build",
+   "group": "infra",
+   "label": "Xây lắp hạ tầng",
+   "sub": "thi công trạm, cáp, nhà trạm"
+  },
+  {
+   "id": "tower",
+   "group": "infra",
+   "label": "Trạm BTS cho thuê",
+   "sub": "cột, nhà trạm, nguồn điện",
+   "unlisted": [
+    "OCK",
+    "Golden Tower"
+   ]
+  },
+  {
+   "id": "fiber",
+   "group": "infra",
+   "label": "Cáp quang & truyền dẫn",
+   "sub": "cáp trục, cáp biển quốc tế"
+  },
+  {
+   "id": "om",
+   "group": "infra",
+   "label": "Vận hành & bảo dưỡng",
+   "sub": "O&M thay nhà mạng, ứng cứu"
+  },
+  {
+   "id": "mobile",
+   "group": "operator",
+   "label": "Di động",
+   "sub": "thoại, data 4G/5G",
+   "unlisted": [
+    "Viettel",
+    "VNPT (VinaPhone)",
+    "MobiFone",
+    "Vietnamobile"
+   ]
+  },
+  {
+   "id": "fixed",
+   "group": "operator",
+   "label": "Internet cố định",
+   "sub": "FTTH, kênh thuê riêng",
+   "unlisted": [
+    "Viettel",
+    "VNPT"
+   ]
+  },
+  {
+   "id": "intl",
+   "group": "operator",
+   "label": "Nhà mạng nước ngoài",
+   "sub": "9 thị trường của Viettel ở nước ngoài"
+  },
+  {
+   "id": "entnet",
+   "group": "operator",
+   "label": "Kết nối doanh nghiệp",
+   "sub": "kênh riêng, mạng KCN",
+   "unlisted": [
+    "Viettel",
+    "VNPT"
+   ]
+  },
+  {
+   "id": "conn",
+   "group": "service",
+   "label": "Gói kết nối",
+   "sub": "cước thuê bao di động, băng rộng"
+  },
+  {
+   "id": "vas",
+   "group": "service",
+   "label": "GTGT & nội dung số",
+   "sub": "dịch vụ trên mạng di động"
+  },
+  {
+   "id": "tv",
+   "group": "service",
+   "label": "Truyền hình & OTT",
+   "sub": "IPTV, ứng dụng xem trả phí"
+  },
+  {
+   "id": "dc",
+   "group": "service",
+   "label": "Trung tâm dữ liệu & cloud",
+   "sub": "thuê chỗ đặt máy, cloud"
+  },
+  {
+   "id": "sol",
+   "group": "service",
+   "label": "Giải pháp doanh nghiệp",
+   "sub": "tích hợp hệ thống, dịch vụ kỹ thuật"
+  },
+  {
+   "id": "b2c",
+   "group": "customer",
+   "label": "Cá nhân, hộ gia đình",
+   "sub": "B2C trong nước"
+  },
+  {
+   "id": "b2b",
+   "group": "customer",
+   "label": "Doanh nghiệp, KCN",
+   "sub": "B2B"
+  },
+  {
+   "id": "b2g",
+   "group": "customer",
+   "label": "Cơ quan nhà nước",
+   "sub": "B2G"
+  },
+  {
+   "id": "abroad",
+   "group": "customer",
+   "label": "Thuê bao nước ngoài",
+   "sub": "Đông Nam Á, châu Phi, Mỹ Latinh"
+  }
+ ],
+ "edges": [
+  {
+   "from": "equip",
+   "to": "mobile",
+   "service": "bán thiết bị mạng",
+   "cash": "tiền mua thiết bị (CAPEX nhà mạng)"
+  },
+  {
+   "from": "build",
+   "to": "mobile",
+   "service": "thi công trạm, lắp 5G",
+   "cash": "giá trị hợp đồng theo tiến độ"
+  },
+  {
+   "from": "tower",
+   "to": "mobile",
+   "service": "cho thuê vị trí trạm",
+   "cash": "giá thuê × số khách thuê"
+  },
+  {
+   "from": "om",
+   "to": "mobile",
+   "service": "vận hành, bảo dưỡng mạng",
+   "cash": "phí dịch vụ định kỳ theo SLA"
+  },
+  {
+   "from": "fiber",
+   "to": "fixed",
+   "service": "cáp, truyền dẫn",
+   "cash": "CAPEX hoặc phí thuê kênh"
+  },
+  {
+   "from": "fiber",
+   "to": "entnet",
+   "service": "truyền dẫn kênh riêng",
+   "cash": "phí thuê kênh"
+  },
+  {
+   "from": "fiber",
+   "to": "intl",
+   "service": "dung lượng quốc tế",
+   "cash": "phí thuê dung lượng"
+  },
+  {
+   "from": "mobile",
+   "to": "conn",
+   "service": "gói cước di động",
+   "cash": "cước thu về nhà mạng"
+  },
+  {
+   "from": "mobile",
+   "to": "vas",
+   "service": "nền tảng tính cước, kênh phân phối",
+   "cash": "chia sẻ doanh thu GTGT"
+  },
+  {
+   "from": "fixed",
+   "to": "conn",
+   "service": "gói Internet cáp quang",
+   "cash": "cước tháng về nhà mạng"
+  },
+  {
+   "from": "fixed",
+   "to": "tv",
+   "service": "đường truyền cho truyền hình",
+   "cash": "gói combo Internet + truyền hình"
+  },
+  {
+   "from": "fixed",
+   "to": "dc",
+   "service": "kết nối cho trung tâm dữ liệu",
+   "cash": "doanh thu nội bộ, không tách"
+  },
+  {
+   "from": "entnet",
+   "to": "sol",
+   "service": "kênh riêng cho giải pháp",
+   "cash": "hợp đồng dịch vụ doanh nghiệp"
+  },
+  {
+   "from": "conn",
+   "to": "b2c",
+   "service": "thoại, data, băng rộng",
+   "cash": "thuê bao × ARPU"
+  },
+  {
+   "from": "conn",
+   "to": "b2b",
+   "service": "gói doanh nghiệp",
+   "cash": "hợp đồng gói cước"
+  },
+  {
+   "from": "intl",
+   "to": "abroad",
+   "service": "di động tại nước sở tại",
+   "cash": "cước ở nước sở tại"
+  },
+  {
+   "from": "vas",
+   "to": "b2c",
+   "service": "nội dung, GTGT",
+   "cash": "trừ qua cước nhà mạng"
+  },
+  {
+   "from": "tv",
+   "to": "b2c",
+   "service": "truyền hình trả tiền",
+   "cash": "phí thuê bao tháng"
+  },
+  {
+   "from": "dc",
+   "to": "b2b",
+   "service": "đặt máy chủ, cloud",
+   "cash": "giá thuê rack, điện"
+  },
+  {
+   "from": "sol",
+   "to": "b2b",
+   "service": "tích hợp, dịch vụ kỹ thuật",
+   "cash": "hợp đồng dự án"
+  },
+  {
+   "from": "sol",
+   "to": "b2g",
+   "service": "giải pháp cho cơ quan nhà nước",
+   "cash": "đấu thầu, hợp đồng"
+  }
+ ],
+ "companies": [
+  {
+   "ticker": "CTR",
+   "name": "Viettel Construction",
+   "nodes": [
+    "build",
+    "tower",
+    "om",
+    "sol"
+   ],
+   "models": [
+    "towerco",
+    "build",
+    "om"
+   ],
+   "service": "Xây lắp trạm và cáp, vận hành khai thác mạng, cho thuê trạm BTS, giải pháp tích hợp",
+   "payer": "Tập đoàn Viettel (60% doanh thu năm 2024), các nhà mạng khác, khách doanh nghiệp và hộ gia đình",
+   "recognition": "Xây lắp theo tiến độ nghiệm thu; vận hành theo phí dịch vụ định kỳ; cho thuê trạm theo hợp đồng thuê dài hạn",
+   "kpis": [
+    {
+     "label": "Trạm sở hữu",
+     "series": "ctr_towers",
+     "digits": 0
+    },
+    {
+     "label": "Tenancy",
+     "series": "ctr_tenancy",
+     "digits": 2
+    },
+    {
+     "label": "Tỷ trọng doanh thu từ Viettel",
+     "series": "ctr_viettel_share",
+     "digits": 0
+    }
+   ],
+   "go": [
+    "Hồ sơ CTR",
+    "mt14:listed::CTR"
+   ],
+   "src": [
+    "com:7",
+    "com:6"
+   ],
+   "flows": [
+    "build>mobile",
+    "tower>mobile",
+    "om>mobile",
+    "sol>b2b",
+    "sol>b2g"
+   ]
+  },
+  {
+   "ticker": "FOX",
+   "name": "FPT Telecom",
+   "nodes": [
+    "fixed",
+    "fiber",
+    "conn",
+    "tv",
+    "dc"
+   ],
+   "models": [
+    "ftth"
+   ],
+   "service": "Internet cáp quang, truyền hình FPT Play, trung tâm dữ liệu, cáp biển",
+   "payer": "Hộ gia đình và doanh nghiệp trả cước tháng; khách thuê chỗ đặt máy chủ",
+   "recognition": "Cước thuê bao ghi nhận theo tháng sử dụng; phí lắp đặt; thuê rack theo hợp đồng",
+   "kpis": [
+    {
+     "label": "Doanh thu băng rộng (FPT)",
+     "series": "fpt_bb_rev",
+     "digits": 0
+    },
+    {
+     "label": "Biên gộp TTM",
+     "fin": "FOX",
+     "num": "gross",
+     "den": "revenue"
+    },
+    {
+     "label": "CAPEX/doanh thu TTM",
+     "fin": "FOX",
+     "num": "capex",
+     "den": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ FOX",
+    "mt14:listed::FOX"
+   ],
+   "src": [
+    "com:19",
+    "com:27"
+   ],
+   "flows": [
+    "fiber>fixed",
+    "fixed>conn",
+    "fixed>tv",
+    "fixed>dc",
+    "conn>b2c",
+    "conn>b2b",
+    "tv>b2c",
+    "dc>b2b"
+   ]
+  },
+  {
+   "ticker": "VGI",
+   "name": "Viettel Global",
+   "nodes": [
+    "intl"
+   ],
+   "models": [
+    "mobile"
+   ],
+   "service": "Nhà mạng di động ở 9 thị trường nước ngoài (Metfone, Unitel, Mytel, Bitel, Natcom, Movitel, Halotel, Lumitel, Telemor)",
+   "payer": "Thuê bao tại nước sở tại",
+   "recognition": "Cước di động ghi nhận theo kỳ sử dụng, bằng nội tệ, quy đổi sang đồng",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "VGI",
+     "m": "revenue"
+    },
+    {
+     "label": "Thuê bao di động quốc tế",
+     "value": 56,
+     "unit": "triệu",
+     "period": "2025",
+     "src": "com:42",
+     "status": "actual"
+    }
+   ],
+   "go": [
+    "Hồ sơ VGI",
+    "mt14:listed::VGI"
+   ],
+   "src": [
+    "com:42",
+    "com:46"
+   ],
+   "flows": [
+    "intl>abroad"
+   ]
+  },
+  {
+   "ticker": "MFS",
+   "name": "MobiFone Service",
+   "nodes": [
+    "om",
+    "vas"
+   ],
+   "models": [
+    "om"
+   ],
+   "service": "Dịch vụ kỹ thuật, vận hành mạng và dịch vụ cho MobiFone",
+   "payer": "MobiFone (cổ đông lớn nhất 31,17%)",
+   "recognition": "Phí dịch vụ theo hợp đồng với MobiFone; doanh thu dịch vụ 98% tổng doanh thu",
+   "kpis": [
+    {
+     "label": "Doanh thu",
+     "value": 403.5,
+     "unit": "tỷ đồng",
+     "period": "2025",
+     "src": "com:48",
+     "status": "actual"
+    },
+    {
+     "label": "Lợi nhuận sau thuế",
+     "value": 16,
+     "unit": "tỷ đồng",
+     "period": "2025",
+     "src": "com:48",
+     "status": "actual"
+    }
+   ],
+   "go": [
+    "Hồ sơ MFS",
+    "mt14:listed::MFS"
+   ],
+   "src": [
+    "com:48"
+   ],
+   "flows": [
+    "om>mobile",
+    "vas>b2c"
+   ]
+  },
+  {
+   "ticker": "TTN",
+   "name": "VNTT",
+   "nodes": [
+    "entnet",
+    "sol"
+   ],
+   "models": [],
+   "service": "Hạ tầng viễn thông, CNTT cho các KCN của Becamex; hợp tác VNPT, không sở hữu mạng riêng",
+   "payer": "Doanh nghiệp trong KCN Becamex",
+   "recognition": "Phí dịch vụ kết nối, CNTT theo hợp đồng",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "TTN",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ TTN",
+    "mt14:listed::TTN"
+   ],
+   "src": [
+    "com:49"
+   ],
+   "flows": [
+    "entnet>sol",
+    "sol>b2b"
+   ]
+  },
+  {
+   "ticker": "VTC",
+   "name": "Viễn thông VTC",
+   "nodes": [
+    "sol"
+   ],
+   "models": [],
+   "service": "Dịch vụ viễn thông, giải pháp kỹ thuật",
+   "payer": "Khách doanh nghiệp, nhà mạng",
+   "recognition": "Theo hợp đồng dịch vụ, giải pháp",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "VTC",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ VTC",
+    "mt14:listed::VTC"
+   ],
+   "src": [],
+   "flows": [
+    "sol>b2b"
+   ]
+  },
+  {
+   "ticker": "ABC",
+   "name": "VMG Media",
+   "nodes": [
+    "vas"
+   ],
+   "models": [],
+   "service": "Dịch vụ giá trị gia tăng, nội dung số trên mạng di động",
+   "payer": "Người dùng trả qua cước nhà mạng; nhà mạng chia lại doanh thu",
+   "recognition": "Theo phần doanh thu được nhà mạng chia",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "ABC",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ ABC",
+    "mt14:listed::ABC"
+   ],
+   "src": [],
+   "flows": [
+    "mobile>vas",
+    "vas>b2c"
+   ]
+  },
+  {
+   "ticker": "SGT",
+   "name": "Saigontel",
+   "nodes": [
+    "dc",
+    "entnet"
+   ],
+   "models": [],
+   "service": "Viễn thông, CNTT, KCN; đang rút khỏi thương mại thiết bị và xây lắp, dự trữ 5–20 ha đất cho trung tâm dữ liệu",
+   "payer": "Doanh nghiệp thuê hạ tầng KCN, khách CNTT",
+   "recognition": "Theo hợp đồng thuê, dịch vụ",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "SGT",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ SGT",
+    "mt14:listed::SGT"
+   ],
+   "src": [
+    "com:50"
+   ],
+   "flows": [
+    "dc>b2b"
+   ]
+  },
+  {
+   "ticker": "ELC",
+   "name": "Elcom",
+   "nodes": [
+    "sol"
+   ],
+   "models": [],
+   "service": "Chủ yếu hệ thống giao thông thông minh, quản lý sân bay; nguồn đã mở không nêu mảng viễn thông riêng",
+   "payer": "Chủ đầu tư dự án qua đấu thầu",
+   "recognition": "Theo dự án, nghiệm thu",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "ELC",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ ELC",
+    "mt14:listed::ELC"
+   ],
+   "src": [
+    "com:47"
+   ],
+   "flows": [
+    "sol>b2g"
+   ]
+  },
+  {
+   "ticker": "ICT",
+   "name": "Viễn thông – Tin học Bưu điện",
+   "nodes": [
+    "equip"
+   ],
+   "models": [],
+   "service": "Phân phối thiết bị, giải pháp viễn thông",
+   "payer": "Nhà mạng, doanh nghiệp",
+   "recognition": "Khi giao hàng, nghiệm thu",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "ICT",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ ICT",
+    "mt14:listed::ICT"
+   ],
+   "src": [],
+   "flows": [
+    "equip>mobile"
+   ]
+  },
+  {
+   "ticker": "POT",
+   "name": "Thiết bị Bưu điện",
+   "nodes": [
+    "equip"
+   ],
+   "models": [],
+   "service": "Thiết bị viễn thông, cáp và tủ",
+   "payer": "Nhà mạng, doanh nghiệp",
+   "recognition": "Khi giao hàng, nghiệm thu",
+   "kpis": [
+    {
+     "label": "Doanh thu TTM",
+     "fin": "POT",
+     "m": "revenue"
+    }
+   ],
+   "go": [
+    "Hồ sơ POT",
+    "mt14:listed::POT"
+   ],
+   "src": [],
+   "flows": [
+    "equip>mobile"
+   ]
+  }
+ ],
+ "models": [
+  {
+   "id": "mobile",
+   "label": "Di động",
+   "tickers": [
+    "VGI",
+    "MFS",
+    "CTR"
+   ],
+   "formula": [
+    {
+     "name": "Doanh thu thuê bao",
+     "expr": "Thuê bao hoạt động bình quân × ARPU tháng × số tháng"
+    }
+   ],
+   "drivers": [
+    "Thuê bao hoạt động",
+    "ARPU",
+    "Tỷ lệ dùng data, 5G",
+    "Phủ sóng",
+    "Chi phí phổ tần",
+    "CAPEX mạng",
+    "Chi phí vận hành trạm (điện, thuê vị trí)"
+   ],
+   "kpis": [
+    {
+     "label": "Thuê bao di động",
+     "series": "mob_subs",
+     "digits": 1
+    },
+    {
+     "label": "Thuê bao băng rộng di động",
+     "series": "mob_bb",
+     "digits": 1
+    },
+    {
+     "label": "Thuê bao 5G",
+     "series": "subs_5g",
+     "digits": 1
+    },
+    {
+     "label": "Trạm 5G",
+     "series": "bts_5g",
+     "digits": 0
+    },
+    {
+     "label": "Phủ sóng 5G (dân số)",
+     "series": "cov_5g",
+     "digits": 1
+    }
+   ],
+   "gap": "Nhà mạng di động trong nước chưa niêm yết, không công bố ARPU cùng phạm vi; VGI là nhà mạng di động niêm yết nhưng hoạt động ở nước ngoài.",
+   "src": [
+    "com:42",
+    "pol:28"
+   ]
+  },
+  {
+   "id": "ftth",
+   "label": "Internet cố định",
+   "tickers": [
+    "FOX"
+   ],
+   "formula": [
+    {
+     "name": "Take-up",
+     "expr": "Thuê bao ÷ hộ có thể kết nối (đã kéo cáp tới)"
+    },
+    {
+     "name": "Doanh thu",
+     "expr": "Thuê bao bình quân × giá thực thu tháng × số tháng"
+    }
+   ],
+   "drivers": [
+    "Hộ đã phủ cáp",
+    "Take-up",
+    "Giá thực thu",
+    "Tỷ lệ rời mạng",
+    "CAPEX mỗi hộ phủ",
+    "Chi phí lắp đặt mỗi thuê bao"
+   ],
+   "kpis": [
+    {
+     "label": "Thuê bao băng rộng cố định",
+     "series": "fix_bb",
+     "digits": 1
+    },
+    {
+     "label": "Số hộ",
+     "series": "hh",
+     "digits": 1
+    },
+    {
+     "label": "Hộ dùng cáp quang",
+     "series": "ftth_hh_pct",
+     "digits": 1
+    },
+    {
+     "label": "Doanh thu băng rộng FPT",
+     "series": "fpt_bb_rev",
+     "digits": 0
+    },
+    {
+     "label": "FOX biên gộp TTM",
+     "fin": "FOX",
+     "num": "gross",
+     "den": "revenue"
+    },
+    {
+     "label": "FOX CAPEX/doanh thu TTM",
+     "fin": "FOX",
+     "num": "capex",
+     "den": "revenue"
+    },
+    {
+     "label": "FOX kế hoạch đầu tư 2026",
+     "value": 5100,
+     "unit": "tỷ đồng",
+     "period": "KH 2026",
+     "src": "com:27",
+     "status": "plan"
+    }
+   ],
+   "sim": {
+    "passed": 20,
+    "price": {
+     "value": 200,
+     "unit": "nghìn đồng/tháng",
+     "status": "assumption"
+    }
+   },
+   "src": [
+    "com:19",
+    "com:27"
+   ]
+  },
+  {
+   "id": "towerco",
+   "label": "TowerCo",
+   "tickers": [
+    "CTR"
+   ],
+   "formula": [
+    {
+     "name": "Doanh thu",
+     "expr": "Trạm bình quân × tenancy × giá thuê mỗi lượt × số tháng"
+    },
+    {
+     "name": "Tenancy",
+     "expr": "Tổng lượt thuê ÷ số trạm"
+    }
+   ],
+   "drivers": [
+    "Số trạm",
+    "Tenancy",
+    "Giá thuê",
+    "Thời hạn hợp đồng",
+    "Chi phí vận hành trạm",
+    "CAPEX mỗi trạm",
+    "Mức tập trung khách thuê"
+   ],
+   "kpis": [
+    {
+     "label": "CTR trạm sở hữu",
+     "series": "ctr_towers",
+     "digits": 0
+    },
+    {
+     "label": "Trạm có từ 2 nhà mạng thuê",
+     "series": "ctr_cotenant",
+     "digits": 0
+    },
+    {
+     "label": "Tenancy",
+     "series": "ctr_tenancy",
+     "digits": 2
+    },
+    {
+     "label": "Doanh thu hạ tầng cho thuê",
+     "series": "ctr_rev_infra",
+     "digits": 0
+    },
+    {
+     "label": "Biên gộp mảng",
+     "series": "ctr_gm_infra",
+     "digits": 1
+    },
+    {
+     "label": "Mục tiêu tenancy 2026",
+     "value": "1,05–1,06",
+     "unit": "lần",
+     "period": "KH 2026",
+     "src": "com:10",
+     "status": "plan"
+    }
+   ],
+   "capex": {
+    "value": 363.6,
+    "unit": "tỷ đồng",
+    "period": "2025",
+    "src": "com:7",
+    "status": "actual",
+    "label": "Giá trị đầu tư xây mới trạm BTS"
+   },
+   "price_pub": {
+    "value": 300,
+    "unit": "USD/tháng",
+    "period": "2025",
+    "src": "com:12",
+    "status": "published",
+    "label": "Giá thuê trạm bình quân tại Việt Nam (toàn thị trường, bên thứ ba)"
+   },
+   "life": {
+    "value": 10,
+    "unit": "năm",
+    "status": "assumption",
+    "label": "Thời gian khấu hao trạm"
+   },
+   "src": [
+    "com:7",
+    "com:6",
+    "com:12"
+   ]
+  },
+  {
+   "id": "build",
+   "label": "Xây lắp",
+   "tickers": [
+    "CTR"
+   ],
+   "formula": [
+    {
+     "name": "Doanh thu kỳ",
+     "expr": "Giá trị hợp đồng × phần trăm hoàn thành tăng thêm trong kỳ"
+    },
+    {
+     "name": "Phải thu tăng",
+     "expr": "khi ghi nhận doanh thu nhanh hơn thu tiền"
+    }
+   ],
+   "drivers": [
+    "CAPEX nhà mạng",
+    "Giá trị hợp đồng ký mới",
+    "Tiến độ thi công",
+    "Biên gộp hợp đồng",
+    "Vòng quay phải thu"
+   ],
+   "kpis": [
+    {
+     "label": "CTR doanh thu xây lắp",
+     "series": "ctr_rev_build",
+     "digits": 0
+    },
+    {
+     "label": "Biên gộp xây lắp",
+     "series": "ctr_gm_build",
+     "digits": 1
+    },
+    {
+     "label": "Ký mới hợp đồng xây dựng 6T/2026",
+     "value": 3125,
+     "unit": "tỷ đồng",
+     "period": "6T/2026",
+     "src": "com:9",
+     "status": "actual"
+    },
+    {
+     "label": "CTR phải thu khách hàng",
+     "fin": "CTR",
+     "m": "receivables",
+     "mode": "q"
+    },
+    {
+     "label": "CTR số ngày phải thu",
+     "fin": "CTR",
+     "dso": true
+    }
+   ],
+   "src": [
+    "com:7",
+    "com:9"
+   ]
+  },
+  {
+   "id": "om",
+   "label": "Vận hành khai thác",
+   "tickers": [
+    "CTR",
+    "MFS"
+   ],
+   "formula": [
+    {
+     "name": "Doanh thu",
+     "expr": "Số trạm, phần tử mạng được vận hành × đơn giá dịch vụ × kỳ (± thưởng phạt SLA)"
+    }
+   ],
+   "drivers": [
+    "Số trạm vận hành",
+    "Đơn giá dịch vụ",
+    "SLA",
+    "Chi phí nhân sự kỹ thuật",
+    "Gia hạn hợp đồng"
+   ],
+   "kpis": [
+    {
+     "label": "CTR doanh thu vận hành khai thác",
+     "series": "ctr_rev_om",
+     "digits": 0
+    },
+    {
+     "label": "Biên gộp vận hành khai thác",
+     "series": "ctr_gm_om",
+     "digits": 1
+    },
+    {
+     "label": "CTR tỷ trọng doanh thu từ Viettel",
+     "series": "ctr_viettel_share",
+     "digits": 0
+    },
+    {
+     "label": "MFS doanh thu",
+     "value": 403.5,
+     "unit": "tỷ đồng",
+     "period": "2025",
+     "src": "com:48",
+     "status": "actual"
+    },
+    {
+     "label": "MFS lợi nhuận sau thuế",
+     "value": 16,
+     "unit": "tỷ đồng",
+     "period": "2025",
+     "src": "com:48",
+     "status": "actual"
+    }
+   ],
+   "note": "Là hợp đồng dịch vụ: bên vận hành không sở hữu trạm, khác cho thuê tài sản.",
+   "src": [
+    "com:7",
+    "com:48"
+   ]
+  }
+ ],
+ "drivers": [
+  {
+   "id": "g5",
+   "label": "Triển khai 5G"
+  },
+  {
+   "id": "ftth",
+   "label": "FTTH"
+  },
+  {
+   "id": "arpu",
+   "label": "ARPU"
+  },
+  {
+   "id": "bts",
+   "label": "Số trạm BTS"
+  },
+  {
+   "id": "ten",
+   "label": "Tenancy"
+  },
+  {
+   "id": "capex",
+   "label": "CAPEX nhà mạng"
+  },
+  {
+   "id": "dc",
+   "label": "Data center"
+  },
+  {
+   "id": "dig",
+   "label": "Dịch vụ số"
+  },
+  {
+   "id": "ent",
+   "label": "Kết nối doanh nghiệp"
+  }
+ ],
+ "levels": [
+  {
+   "id": "d",
+   "label": "Trực tiếp"
+  },
+  {
+   "id": "i",
+   "label": "Gián tiếp"
+  },
+  {
+   "id": "l",
+   "label": "Ít liên quan"
+  },
+  {
+   "id": "n",
+   "label": "Chưa đủ cơ sở"
+  }
+ ],
+ "exposures": {
+  "CTR": {
+   "g5": {
+    "lvl": "d",
+    "f": "Nhà mạng lắp trạm 5G",
+    "a": "CTR thi công lắp đặt trạm 5G (6.452 trạm năm 2025)",
+    "k": "Số trạm 5G lắp đặt",
+    "r": "Doanh thu xây lắp, ghi nhận theo nghiệm thu",
+    "c": "Phụ thuộc kế hoạch lắp trạm của Viettel; biên gộp xây lắp 5,2% (2025)",
+    "src": [
+     "com:7"
+    ]
+   },
+   "bts": {
+    "lvl": "d",
+    "f": "Số trạm BTS sở hữu",
+    "a": "Cho thuê vị trí trạm",
+    "k": "Trạm sở hữu (12.080 trạm 10/2026)",
+    "r": "Doanh thu hạ tầng cho thuê, định kỳ",
+    "c": "Cần thêm trạm mới và khách thuê; số trạm đi ngang từ cuối 2025",
+    "src": [
+     "com:2"
+    ]
+   },
+   "ten": {
+    "lvl": "d",
+    "f": "Nhà mạng thuê chung trạm",
+    "a": "Thêm khách thuê trên trạm sẵn có",
+    "k": "Tenancy 1,03; 653 trạm có từ 2 nhà mạng (10/2026)",
+    "r": "Doanh thu tăng mà chi phí trạm gần như giữ nguyên, nên biên lợi nhuận tăng",
+    "c": "MobiFone, VinaPhone chọn thuê thay vì tự xây; NQ 66.10/2025 có thể giảm nhu cầu thuê",
+    "src": [
+     "com:2",
+     "com:8"
+    ]
+   },
+   "capex": {
+    "lvl": "d",
+    "f": "Chi đầu tư mạng của nhà mạng",
+    "a": "Xây lắp, lắp đặt, giải pháp cho nhà mạng",
+    "k": "Giá trị hợp đồng ký mới (3.125 tỷ đồng 6T/2026)",
+    "r": "Doanh thu xây lắp; phải thu tăng khi thu tiền chậm hơn ghi nhận",
+    "c": "60% doanh thu năm 2024 từ Tập đoàn Viettel",
+    "src": [
+     "com:9",
+     "com:6"
+    ]
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "CTR không thu cước thuê bao",
+    "k": "—",
+    "r": "Không trực tiếp",
+    "c": "Ảnh hưởng gián tiếp qua khả năng đầu tư của nhà mạng",
+    "src": [
+     "com:7"
+    ]
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "Phát triển FTTH",
+    "a": "CTR có xây lắp cáp, truyền dẫn (2.716 km truyền dẫn sở hữu) nhưng chưa tách doanh thu cáp quang thuê bao",
+    "k": "—",
+    "r": "—",
+    "c": "Cần số liệu doanh thu xây lắp theo loại công trình",
+    "src": [
+     "com:2"
+    ]
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Nguồn đã mở chưa nêu dự án trung tâm dữ liệu của CTR",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "l",
+    "f": "Dịch vụ số",
+    "a": "Giải pháp tích hợp chủ yếu là điện mặt trời, ME&ICT",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:6"
+    ]
+   },
+   "ent": {
+    "lvl": "i",
+    "f": "Doanh nghiệp đầu tư hạ tầng",
+    "a": "Xây dựng B2B, giải pháp ME&ICT cho khách ngoài Viettel",
+    "k": "Doanh thu ngoài Tập đoàn Viettel theo tháng",
+    "r": "Doanh thu xây lắp, giải pháp",
+    "c": "Không phải kết nối viễn thông; là thi công, tích hợp",
+    "src": [
+     "com:2",
+     "com:9"
+    ]
+   }
+  },
+  "FOX": {
+   "ftth": {
+    "lvl": "d",
+    "f": "Hộ dùng cáp quang tăng",
+    "a": "Bán gói Internet cáp quang",
+    "k": "Thuê bao, giá thực thu",
+    "r": "Doanh thu băng rộng của FPT 10.007 tỷ đồng (2025, phạm vi mảng của FPT)",
+    "c": "Cạnh tranh giá với Viettel, VNPT; 87,4% hộ đã dùng cáp quang (2025, ước tính), dư địa thuê bao mới hẹp",
+    "src": [
+     "com:19",
+     "ind:48"
+    ]
+   },
+   "capex": {
+    "lvl": "d",
+    "f": "Chi đầu tư mạng của chính FOX",
+    "a": "Kéo cáp, trung tâm dữ liệu, cáp biển",
+    "k": "Kế hoạch đầu tư 5.100 tỷ đồng (2026)",
+    "r": "Tiền ra cho đầu tư, khấu hao tăng ở các năm sau, FCF giảm",
+    "c": "Là chi phí, không phải nguồn thu: liên quan trực tiếp nhưng không đồng nghĩa có lợi",
+    "src": [
+     "com:27"
+    ]
+   },
+   "dc": {
+    "lvl": "d",
+    "f": "Nhu cầu thuê trung tâm dữ liệu",
+    "a": "FPT Fornix, các DC Quận 9, HN03",
+    "k": "Số rack, tỷ lệ lấp đầy",
+    "r": "Doanh thu cho thuê, CAPEX lớn ở giai đoạn xây dựng",
+    "c": "Kế hoạch 2026: DC Quận 9 GĐ2 580 tỷ, DC HN03 330 tỷ đồng",
+    "src": [
+     "com:27",
+     "com:20"
+    ]
+   },
+   "dig": {
+    "lvl": "d",
+    "f": "Truyền hình trả tiền, OTT",
+    "a": "FPT Play",
+    "k": "Thuê bao trả phí (hơn 5 triệu, 12/2025)",
+    "r": "Phí thuê bao tháng; chi phí bản quyền nội dung",
+    "c": "Bản quyền Ngoại hạng Anh khoảng 26 triệu USD/năm",
+    "src": [
+     "com:21"
+    ]
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "FOX có khách doanh nghiệp nhưng chưa tách doanh thu",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "g5": {
+    "lvl": "l",
+    "f": "Triển khai 5G",
+    "a": "FOX không có giấy phép di động",
+    "k": "—",
+    "r": "—",
+    "c": "5G di động có thể cạnh tranh với băng rộng cố định ở một số khu vực",
+    "src": [
+     "com:19"
+    ]
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "Không có thuê bao di động",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "l",
+    "f": "Số trạm BTS",
+    "a": "Không có trạm BTS",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm BTS",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "VGI": {
+   "arpu": {
+    "lvl": "d",
+    "f": "ARPU tại các thị trường nước ngoài",
+    "a": "Thu cước di động của 56 triệu thuê bao (2025)",
+    "k": "Thuê bao, ARPU từng thị trường (chưa công bố)",
+    "r": "Doanh thu cước bằng nội tệ, quy đổi sang đồng",
+    "c": "Không phải ARPU Việt Nam; chịu rủi ro tỷ giá, chính trị ở nước sở tại",
+    "src": [
+     "com:42"
+    ]
+   },
+   "g5": {
+    "lvl": "d",
+    "f": "5G ở thị trường nước ngoài",
+    "a": "5G thương mại ở Peru, Lào, Timor-Leste, Burundi, Tanzania (cuối 2025)",
+    "k": "Thuê bao 5G, CAPEX từng thị trường",
+    "r": "CAPEX tăng trước, doanh thu data sau",
+    "c": "Không liên quan tiến độ 5G tại Việt Nam",
+    "src": [
+     "com:46"
+    ]
+   },
+   "dig": {
+    "lvl": "i",
+    "f": "Ví điện tử, dịch vụ số",
+    "a": "Ví điện tử tại các thị trường nước ngoài",
+    "k": "Thuê bao ví điện tử",
+    "r": "Doanh thu phí giao dịch",
+    "c": "Quy mô nhỏ so với cước di động",
+    "src": [
+     "com:44"
+    ]
+   },
+   "ftth": {
+    "lvl": "l",
+    "f": "FTTH Việt Nam",
+    "a": "Hoạt động ở nước ngoài",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:42"
+    ]
+   },
+   "bts": {
+    "lvl": "n",
+    "f": "Số trạm BTS",
+    "a": "Các nhà mạng của VGI tự sở hữu trạm; chưa có số trạm công bố",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy Việt Nam",
+    "a": "Hoạt động ở nước ngoài",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "capex": {
+    "lvl": "n",
+    "f": "CAPEX nhà mạng",
+    "a": "VGI tự chi đầu tư mạng ở nước ngoài; chưa có số CAPEX theo thị trường",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "MFS": {
+   "capex": {
+    "lvl": "i",
+    "f": "Chi đầu tư, vận hành mạng của MobiFone",
+    "a": "Dịch vụ kỹ thuật, vận hành mạng cho MobiFone",
+    "k": "Giá trị hợp đồng với MobiFone",
+    "r": "Phí dịch vụ; doanh thu dịch vụ chiếm 98%",
+    "c": "Phụ thuộc một khách hàng chính là MobiFone",
+    "src": [
+     "com:48"
+    ]
+   },
+   "g5": {
+    "lvl": "i",
+    "f": "MobiFone mở rộng 5G",
+    "a": "Khối lượng vận hành, kỹ thuật tăng theo mạng MobiFone",
+    "k": "Số trạm MobiFone (chưa công bố riêng)",
+    "r": "Phí dịch vụ kỹ thuật",
+    "c": "Chưa có số trạm MFS phục vụ",
+    "src": [
+     "com:48"
+    ]
+   },
+   "bts": {
+    "lvl": "i",
+    "f": "Số trạm MobiFone",
+    "a": "Vận hành, bảo dưỡng trạm thay MobiFone",
+    "k": "Số trạm được vận hành",
+    "r": "Phí dịch vụ định kỳ",
+    "c": "Không sở hữu trạm",
+    "src": [
+     "com:48"
+    ]
+   },
+   "arpu": {
+    "lvl": "n",
+    "f": "ARPU",
+    "a": "Chưa có cơ sở cho thấy phí dịch vụ gắn với ARPU",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không cho thuê trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "FTTH",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "n",
+    "f": "Dịch vụ số",
+    "a": "Có dịch vụ GTGT theo hồ sơ, chưa tách doanh thu",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "TTN": {
+   "ent": {
+    "lvl": "d",
+    "f": "Doanh nghiệp vào KCN Becamex",
+    "a": "Hạ tầng viễn thông, CNTT cho KCN",
+    "k": "Số doanh nghiệp, diện tích KCN được phục vụ",
+    "r": "Phí dịch vụ kết nối, CNTT",
+    "c": "Không sở hữu mạng riêng, hợp tác VNPT; phụ thuộc Becamex (48,59%)",
+    "src": [
+     "com:49"
+    ]
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "FTTH",
+    "a": "Chưa tách thuê bao hộ gia đình",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "g5": {
+    "lvl": "l",
+    "f": "Triển khai 5G",
+    "a": "Không có giấy phép di động",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:49"
+    ]
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "Không có thuê bao di động",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "l",
+    "f": "Số trạm BTS",
+    "a": "Không có trạm cho thuê",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm cho thuê",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "capex": {
+    "lvl": "n",
+    "f": "CAPEX nhà mạng",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "n",
+    "f": "Dịch vụ số",
+    "a": "Chưa tách doanh thu",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "SGT": {
+   "dc": {
+    "lvl": "i",
+    "f": "Nhu cầu trung tâm dữ liệu",
+    "a": "Dự trữ 5–20 ha đất cho trung tâm dữ liệu (kế hoạch 2026)",
+    "k": "Tiến độ dự án, CAPEX",
+    "r": "Chưa có doanh thu; tiền ra cho đầu tư trước",
+    "c": "Mới ở giai đoạn kế hoạch",
+    "src": [
+     "com:50"
+    ]
+   },
+   "capex": {
+    "lvl": "l",
+    "f": "CAPEX nhà mạng",
+    "a": "Đang rút khỏi thương mại thiết bị viễn thông và xây lắp",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:50"
+    ]
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Có mảng viễn thông, CNTT nhưng chưa tách doanh thu",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:50"
+    ]
+   },
+   "g5": {
+    "lvl": "l",
+    "f": "Triển khai 5G",
+    "a": "Không có giấy phép di động",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "Không có thuê bao di động",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "l",
+    "f": "Số trạm BTS",
+    "a": "Không có trạm cho thuê",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm cho thuê",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "FTTH",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "n",
+    "f": "Dịch vụ số",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "ELC": {
+   "capex": {
+    "lvl": "l",
+    "f": "CAPEX nhà mạng",
+    "a": "Doanh thu chủ yếu từ giao thông thông minh, quản lý sân bay",
+    "k": "—",
+    "r": "—",
+    "c": "Nguồn đã mở không nêu mảng viễn thông riêng",
+    "src": [
+     "com:47"
+    ]
+   },
+   "g5": {
+    "lvl": "l",
+    "f": "Triển khai 5G",
+    "a": "Không nêu mảng thiết bị 5G",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:47"
+    ]
+   },
+   "dig": {
+    "lvl": "n",
+    "f": "Dịch vụ số",
+    "a": "Có phần mềm, chưa tách doanh thu",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": [
+     "com:47"
+    ]
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "l",
+    "f": "FTTH",
+    "a": "Không có mảng Internet",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "Không có thuê bao",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "l",
+    "f": "Số trạm BTS",
+    "a": "Không có trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "ICT": {
+   "capex": {
+    "lvl": "i",
+    "f": "CAPEX nhà mạng",
+    "a": "Phân phối thiết bị, giải pháp viễn thông cho nhà mạng",
+    "k": "Giá trị đơn hàng thiết bị",
+    "r": "Doanh thu bán hàng khi giao, nghiệm thu",
+    "c": "Chưa có số tách doanh thu theo khách hàng nhà mạng",
+    "src": []
+   },
+   "g5": {
+    "lvl": "n",
+    "f": "Triển khai 5G",
+    "a": "Chưa có nguồn nêu thiết bị 5G",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "FTTH",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "Không có thuê bao",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "n",
+    "f": "Số trạm BTS",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "n",
+    "f": "Dịch vụ số",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "POT": {
+   "capex": {
+    "lvl": "i",
+    "f": "CAPEX nhà mạng",
+    "a": "Sản xuất thiết bị viễn thông, cáp và tủ",
+    "k": "Giá trị đơn hàng thiết bị",
+    "r": "Doanh thu bán hàng",
+    "c": "Chưa có số tách doanh thu theo khách hàng nhà mạng",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "FTTH",
+    "a": "Có sản phẩm cáp, tủ nhưng chưa tách doanh thu cho mạng cáp quang",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "g5": {
+    "lvl": "n",
+    "f": "Triển khai 5G",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "arpu": {
+    "lvl": "l",
+    "f": "ARPU di động",
+    "a": "Không có thuê bao",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "n",
+    "f": "Số trạm BTS",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "l",
+    "f": "Dịch vụ số",
+    "a": "Sản xuất thiết bị",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "ABC": {
+   "dig": {
+    "lvl": "d",
+    "f": "Dịch vụ GTGT, nội dung số",
+    "a": "Cung cấp GTGT, nội dung số trên mạng di động",
+    "k": "Doanh thu GTGT, tỷ lệ chia với nhà mạng",
+    "r": "Phần doanh thu nhà mạng chia lại",
+    "c": "Phụ thuộc chính sách chia doanh thu và kênh tính cước của nhà mạng",
+    "src": []
+   },
+   "arpu": {
+    "lvl": "i",
+    "f": "Chi tiêu của thuê bao di động",
+    "a": "Người dùng trả GTGT qua cước",
+    "k": "Doanh thu GTGT",
+    "r": "Phần chia lại từ nhà mạng",
+    "c": "Doanh thu SMS, thoại của MobiFone khoảng 35% tổng doanh thu (thế giới 8–10%), cho thấy nguồn thu truyền thống còn lớn",
+    "src": [
+     "com:34"
+    ]
+   },
+   "g5": {
+    "lvl": "n",
+    "f": "Triển khai 5G",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "l",
+    "f": "FTTH",
+    "a": "Không có mảng Internet",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "l",
+    "f": "Số trạm BTS",
+    "a": "Không có trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "capex": {
+    "lvl": "l",
+    "f": "CAPEX nhà mạng",
+    "a": "Không bán thiết bị, xây lắp",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  },
+  "VTC": {
+   "ent": {
+    "lvl": "n",
+    "f": "Kết nối doanh nghiệp",
+    "a": "Có dịch vụ viễn thông, giải pháp kỹ thuật nhưng chưa tách doanh thu",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "capex": {
+    "lvl": "n",
+    "f": "CAPEX nhà mạng",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "g5": {
+    "lvl": "n",
+    "f": "Triển khai 5G",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ftth": {
+    "lvl": "n",
+    "f": "FTTH",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "arpu": {
+    "lvl": "n",
+    "f": "ARPU",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "bts": {
+    "lvl": "n",
+    "f": "Số trạm BTS",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "ten": {
+    "lvl": "l",
+    "f": "Tenancy",
+    "a": "Không có trạm cho thuê",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dc": {
+    "lvl": "n",
+    "f": "Data center",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   },
+   "dig": {
+    "lvl": "n",
+    "f": "Dịch vụ số",
+    "a": "Chưa có nguồn",
+    "k": "—",
+    "r": "—",
+    "c": "—",
+    "src": []
+   }
+  }
+ }
+}

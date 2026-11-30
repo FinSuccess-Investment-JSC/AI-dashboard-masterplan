@@ -43,6 +43,7 @@ function route(u = new URL(location.href)) {
   if (sec === 'finance' && (!r.tab || r.tab === 'mt2')) { r.tab = 'mt14'; r.sub = 'fin'; return r; }
   if (!r.tab) r.tab = fn ? 'mt14' : sec ? 'mt2' : 'mt1';
   if (r.tab === 'mt1' && ov) r.sub = ov;
+  if (r.tab === 'mt1' && ov === 'chain') { r.sub = 'map'; r.anchor = 'vt-ov-models-q'; }  // tab con cũ, gộp vào Bản đồ ngành 30/11/2026
   if (r.tab === 'mt2' && sec && !r.sub) { const a = SEC_ALIAS[sec]; if (a) { r.sub = a[0]; r.stage = a[1]; } }
   if (r.tab === 'mt14' && fn) r.sub = fn;
   return r;
@@ -284,95 +285,11 @@ function dataBrief() {
   s.innerHTML = `<div class="db-l"><div class="db-k"><span class="db-dot"></span>Bản tin dữ liệu</div><div class="db-tk">Viễn thông</div><p class="db-lead">${lead}</p><p class="vt-note">${note} Bấm từng ô để mở phần phân tích.</p></div><div class="db-r">${cards.join('')}</div>`;
   return s;
 }
-// Sơ đồ chuỗi giá trị: ValueChain.draw (app/value-chain.js, chép từ Điện) — làn, ô có icon, luồng màu theo mô hình, mũi tên chạy.
-// Khung 1170 × 480; ô cao 74. Bấm một khâu: lọc bảng 0.2 theo các mã niêm yết của khâu đó (sự kiện vc:select).
-function telecomChain() {
-  const C = {mob: '#2938A8', fix: '#c98a00', tow: '#2a9fa3', bld: '#b8801f', intl: '#861C52', pol: '#5a6682'}, H = 74;
-  const N = [
-    ['spec', 20, 40, 230, C.pol, 'law', 'Phổ tần & cấp phép', 'Bộ KH&CN đấu giá • phí tần số'],
-    ['equip', 20, 150, 230, C.bld, 'factory', 'Thiết bị mạng', 'ELC • POT • ICT', 'Ericsson • Nokia • Viettel HT'],
-    ['build', 20, 260, 230, C.bld, 'tool', 'Xây lắp • vận hành mạng', 'CTR (xây lắp, vận hành)', 'MFS (vận hành MobiFone)'],
-    ['tower', 318, 95, 262, C.tow, 'tower', 'Hạ tầng trạm (cột, nhà trạm)', 'CTR ~12.000 trạm • OCK', 'phần lớn do nhà mạng tự sở hữu'],
-    ['fiber', 318, 260, 262, C.fix, 'direct', 'Mạng cáp quang tới hộ', 'nhà mạng tự đầu tư (FTTH)'],
-    ['cable', 318, 370, 262, C.pol, 'ship', 'Cáp quang biển quốc tế', 'ADC • APG • AAG • IA • SJC2'],
-    ['mobile', 672, 95, 218, C.mob, 'bolt', 'Nhà mạng di động', 'Viettel • VNPT • MobiFone', 'Vietnamobile • MVNO'],
-    ['fixed', 672, 260, 218, C.fix, 'home', 'Internet cố định • truyền hình', 'FOX • Viettel • VNPT'],
-    ['intl', 672, 370, 218, C.intl, 'ship', 'Nhà mạng quốc tế', 'VGI • 10 thị trường'],
-    ['vas', 935, 40, 222, C.pol, 'store', 'Dịch vụ số • nội dung', 'TTN • VTC • ABC • SGT'],
-    ['cust', 935, 205, 222, C.mob, 'home', 'Khách hàng trong nước', 'cá nhân • hộ • doanh nghiệp'],
-    ['custintl', 935, 370, 222, C.intl, 'home', 'Thuê bao nước ngoài', 'Đông Nam Á • châu Phi • Mỹ Latinh']
-  ];
-  const E = [
-    ['spec', 'mobile', C.pol, 'M250 77 C430 48,600 48,700 95', true],
-    ['equip', 'tower', C.bld], ['build', 'tower', C.bld], ['build', 'fiber', C.bld],
-    ['tower', 'mobile', C.tow], ['fiber', 'fixed', C.fix], ['cable', 'fixed', C.pol, 'M580 407 C626 407,626 312,672 312', true],
-    ['mobile', 'cust', C.mob], ['fixed', 'cust', C.fix], ['intl', 'custintl', C.intl],
-    ['vas', 'cust', C.pol, `M1046 ${40 + H} V205`, true]
-  ];
-  const fig = ValueChain.draw({N, E, H, height: 480, table: 'vt-ov-position',
-    lanes: [['PHỔ TẦN · THIẾT BỊ · XÂY LẮP', 0, 270, '#eef3fb', '#1D2678'], ['HẠ TẦNG', 285, 320, '#eefaf9', '#2a9fa3'], ['NHÀ MẠNG · KHÁCH HÀNG', 620, 550, '#fbf6ea', '#b8801f']],
-    labels: [[470, 64, 'tiền trúng đấu giá, phí tần số'], [626, 122, 'giá thuê trạm'], [284, 232, 'hợp đồng'], [1046, 182, 'cước × ARPU'], [781, 462, 'doanh thu ở nước sở tại']],
-    legend: [[C.mob, 'Di động'], [C.fix, 'Internet cố định'], [C.tow, 'Hạ tầng cho thuê'], [C.bld, 'Thiết bị · xây lắp'], [C.intl, 'Quốc tế (VGI)'], [C.pol, 'Cấp phép · kết nối quốc tế · dịch vụ số', true]],
-    title: 'Chuỗi giá trị ngành viễn thông', desc: 'Nhà nước cấp phép tần số; nhà cung cấp thiết bị và nhà thầu xây lắp phục vụ nhà mạng và TowerCo; TowerCo cho nhà mạng thuê trạm; nhà mạng di động và Internet cố định thu cước của khách hàng; VGI hoạt động ở thị trường nước ngoài.'});
-  return fig;
-}
-// Bấm khâu trên sơ đồ: lọc bảng doanh nghiệp 0.2 theo mã niêm yết của khâu.
-document.addEventListener('vc:select', e => {
-  const t = document.querySelector('[data-block-id="vt-ov-position"]'); if (!t) return;
-  const codes = (e.detail?.codes || []).filter(c => LISTED.has(c));
-  t.querySelectorAll('tbody tr').forEach(tr => { const code = tr.querySelector('td')?.textContent.trim(); tr.hidden = codes.length > 0 && !codes.includes(code); });
-});
+// 30/11/2026: Bản đồ ngành = 3 module (app/telecom-valuechain.js, dữ liệu window.TELECOM.vc từ data/telecom/value-chain.json):
+// 0.1 hệ sinh thái (thay sơ đồ ValueChain + bảng doanh nghiệp theo khâu), 0.2 mô hình kinh doanh (thay tab con "Chuỗi giá trị theo mô hình"), 0.3 ma trận mức liên quan.
 function mapPane(p) {
-  const L = (t, cls = '') => `<span class="vt-tk ${cls}">${t}</span>`;
-  const col = (title, sub, items) => `<div class="vt-col"><b>${esc(title)}</b><small>${esc(sub)}</small><div>${items.join('')}</div></div>`;
-  const c = el('div', 'card vt-chain'); c.dataset.blockId = 'vt-ov-chain'; c.dataset.updateKind = 'manual'; c.dataset.cadence = 'quarterly'; c.dataset.refreshStatus = 'snapshot';
-  c.innerHTML = `<div class="chart-title">Chuỗi giá trị viễn thông</div><div class="chart-sub">Mũi tên: chiều dịch vụ và hạ tầng đi tới khách hàng · nhãn trên luồng: chiều thanh toán (ngược mũi tên) · mỗi ô ghi bên sở hữu tài sản · rê chuột xem luồng, bấm khâu để lọc bảng 0.2</div>`;
-  if (window.ValueChain) c.append(telecomChain()); else c.append(el('p', 'vt-note', 'Không tải được sơ đồ.'));
-  c.append(el('div', 'vt-legend', `${L('Mã', 'ls')} doanh nghiệp niêm yết · bấm mã ở bảng 0.2 để xem số liệu tài chính · ${go('TowerCo & hạ tầng', 'mt2:tower')} ${go('Internet cố định', 'mt2:fixed')} ${go('Di động & 5G', 'mt2:mobile')}`));
-  c.append(el('div', 'pw-src', srcLine(MECH())));
-  p.append(qpanel('0.1', 'Dịch vụ viễn thông đi từ phổ tần, hạ tầng đến khách hàng qua những ai?', [c],
-    `Ba mã đại diện ba nguồn doanh thu: <b>FOX</b> thu cước Internet cố định và truyền hình (${go('Trường hợp FOX', 'mt2:fixed:fox')}); <b>CTR</b> thu từ xây lắp, vận hành mạng cho nhà mạng và cho thuê hạ tầng trạm (${go('TowerCo & hạ tầng', 'mt2:tower')}); <b>VGI</b> thu cước tại các thị trường nước ngoài (${go('Hồ sơ VGI', 'mt14:listed::VGI')}). Nhà mạng di động trong nước (Viettel, VNPT, MobiFone) chưa niêm yết.`));
-  // Bảng 0.2 "Ai trả tiền cho ai…" bỏ 26/11/2026 theo yêu cầu người dùng (sơ đồ 0.1 đã thể hiện chiều thanh toán, bên sở hữu).
-  if (F) {
-    const DEEP = {CTR: go('TowerCo & hạ tầng', 'mt2:tower') + go('Hồ sơ CTR', 'mt14:listed::CTR'), FOX: go('Trường hợp FOX', 'mt2:fixed:fox') + go('Hồ sơ FOX', 'mt14:listed::FOX'), VGI: go('Hồ sơ VGI', 'mt14:listed::VGI')};
-    const rows = F.companies.map(co => { const g = F.groups.find(x => x.id === co.group); return [tk(co.ticker), `<i class="vt-dot" style="background:${g?.color}"></i>${esc(g?.label || '')}`, esc(co.note || ''), DEEP[co.ticker] || '—']; });
-    const t = tableCard('vt-ov-position', 'Doanh nghiệp niêm yết theo vị trí trong chuỗi', ['Mã', 'Nhóm mô hình', 'Hoạt động chính', 'Phân tích sâu'], rows, [], 'Bấm mã để xem số liệu ở Tài chính ngành › Doanh nghiệp niêm yết');
-    t?.querySelector('.pw-src')?.remove(); if (t) t.insertBefore(el('div', 'pw-src', srcLine(MECH(), FIN_SRC)), t.querySelector('.pw-src-note'));
-    p.append(qpanel('0.2', 'Doanh nghiệp niêm yết nằm ở khâu nào?', [t]));
-  }
-}
-function chainPane(p) {
-  const gmY = k => { const x = lastY(k); return x ? `${nf(x.v, 1)}% (${x.y})` : null; };
-  const box = (k, t, small) => `<div class="pp-flow-box"><small>${esc(k)}</small><br>${esc(t)}${small ? `<br><small>${esc(small)}</small>` : ''}</div>`;
-  const row = cells => `<div class="pp-flow-row">${cells.map((c, i) => (i ? '<span class="pp-arrow">→</span>' : '') + c).join('')}</div>`;
-  const model = (id, title, rows, listed, link, src) => {
-    const c = el('div', 'card vt-model'); c.dataset.blockId = id; c.dataset.updateKind = 'manual'; c.dataset.cadence = 'quarterly'; c.dataset.refreshStatus = 'snapshot';
-    c.innerHTML = `<div class="chart-title">${esc(title)}</div>${rows.join('')}<div class="vt-legend">Doanh nghiệp niêm yết: ${listed} · ${link}</div>`;
-    c.append(el('div', 'pw-src', src)); return c;
-  };
-  p.append(qpanel('1.1', 'Di động: tiền đầu tư vào đâu và thu về thế nào?', [model('vt-ov-m-mobile', 'Di động', [row([
-    box('Đầu tư · đầu vào', 'Phổ tần (đấu giá), trạm BTS/5G, lõi mạng, thuê trạm'), box('Vận hành', 'Điện, thuê đất và trạm, bảo dưỡng, khấu hao mạng'),
-    box('Thu tiền', 'Thuê bao trả tiền × ARPU', 'trả trước, trả sau; thoại, SMS, data'), box('Biến số biên & dòng tiền', 'ARPU, CAPEX mạng, dòng tiền sau đầu tư')])],
-    'nhà mạng chưa niêm yết (Viettel, VNPT, MobiFone); dịch vụ: ' + ['MFS', 'TTN', 'VTC', 'ABC'].map(x => tk(x)).join(' '), go('Di động & 5G', 'mt2:mobile'), srcLine(MECH()))],
-    'Hiệu quả do số thuê bao trả tiền, ARPU, CAPEX mạng (phổ tần, trạm 5G) và dòng tiền còn lại sau đầu tư quyết định. ARPU chưa có số công bố cùng phạm vi; nhà mạng di động trong nước chưa niêm yết nên chưa có BCTC để đối chiếu CAPEX và dòng tiền.'));
-  const fm = F ? ttm('FOX', 'gross') / ttm('FOX', 'revenue') * 100 : null, fc = F ? ttm('FOX', 'capex') / ttm('FOX', 'revenue') * 100 : null;
-  p.append(qpanel('1.2', 'Internet cố định: tiền đầu tư vào đâu và thu về thế nào?', [model('vt-ov-m-fixed', 'Internet cố định', [row([
-    box('Đầu tư · đầu vào', 'Kéo cáp quang tới khu vực, thiết bị đầu cuối, lắp đặt'), box('Vận hành', 'Bảo trì mạng, chăm sóc khách hàng, nội dung truyền hình'),
-    box('Thu tiền', 'Thuê bao trả tiền × giá thực thu', 'gói theo tốc độ, phí lắp đặt'), box('Biến số biên & dòng tiền', 'Thuê bao trên vùng đã kéo cáp, giá thực thu, chi phí kết nối thuê bao mới')])],
-    tk('FOX'), go('Internet cố định', 'mt2:fixed'), srcLine([srcBy(/BCTN FPT 2025/), srcBy(/BCTN FPT 2023/)], FIN_SRC))],
-    `Hiệu quả do số thuê bao trả tiền trên vùng đã kéo cáp, giá thực thu (khác giá niêm yết do khuyến mại) và chi phí kết nối một thuê bao mới quyết định.${fin(fm) ? ` FOX TTM ${LQ()}: biên gộp ${nf(fm, 1)}%, CAPEX bằng ${nf(fc, 1)}% doanh thu (BCTC hợp nhất FOX, gồm cả truyền hình, quảng cáo trực tuyến).` : ''}`));
-  const tw = lastPt('ctr_towers'), tn = lastPt('ctr_tenancy'), ct = lastPt('ctr_cotenant');
-  p.append(qpanel('1.3', 'Cho thuê hạ tầng: tiền đến từ đâu?', [model('vt-ov-m-infra', 'Cho thuê hạ tầng trạm · hợp đồng dài hạn', [row([
-    box('Đầu tư', 'Xây trạm, cột, nhà trạm'), box('Vận hành', 'Thuê đất, điện, bảo trì'), box('Thu tiền', 'Vị trí có khách thuê × số khách thuê/vị trí × giá thuê'), box('Biến số', 'Khách thuê trên vị trí, chi phí vận hành', gmY('ctr_gm_infra') ? 'biên gộp CTR ' + gmY('ctr_gm_infra') : '')])],
-    tk('CTR'), go('TowerCo & hạ tầng', 'mt2:tower'), srcLine(seriesSrc(['ctr_towers', 'ctr_tenancy', 'ctr_gm_infra'])))],
-    `Hiệu quả do số vị trí có khách thuê, số khách thuê trên mỗi vị trí và chi phí vận hành quyết định: thêm khách thuê trên vị trí sẵn có tăng doanh thu mà không cần xây thêm.${tw ? ` CTR: ${nf(tw[1], 0)} vị trí sở hữu (${per(tw[0])})` : ''}${ct ? `, ${nf(ct[1], 0)} vị trí có từ 2 nhà mạng thuê (${per(ct[0])})` : ''}${tn ? `, ${nf(tn[1], 2)} khách thuê/vị trí (${per(tn[0])})` : ''}${gmY('ctr_gm_infra') ? `; biên gộp mảng cho thuê ${gmY('ctr_gm_infra')}` : ''}.`));
-  const b = lastY('ctr_rev_build'), o = lastY('ctr_rev_om');
-  const E = FE(), rec = F ? stk('CTR', 'receivables') : null, dso = E && F ? E.ratio({m: 'receivables', avg: true}, {m: 'revenue'}, ['CTR'], 'ttm', 365).values[F.periods.length - 1] : null;
-  p.append(qpanel('1.4', 'Xây lắp và vận hành: doanh thu ghi nhận và thu tiền thế nào?', [model('vt-ov-m-build', 'Xây lắp · vận hành khai thác', [
-    '<div class="vt-sub">Xây lắp · theo dự án</div>' + row([box('Đầu vào', 'Nhân công, vật tư, thiết bị'), box('Thực hiện', 'Thi công cho nhà mạng, khách hàng doanh nghiệp'), box('Ghi nhận', 'Theo tiến độ, nghiệm thu'), box('Biến số', 'CAPEX nhà mạng, công nợ', gmY('ctr_gm_build') ? 'biên gộp CTR ' + gmY('ctr_gm_build') : '')]),
-    '<div class="vt-sub">Vận hành khai thác · hợp đồng dịch vụ</div>' + row([box('Đầu vào', 'Nhân sự kỹ thuật'), box('Thực hiện', 'Bảo dưỡng mạng thay nhà mạng'), box('Ghi nhận', 'Phí dịch vụ định kỳ'), box('Biến số', 'Số trạm phục vụ, đơn giá', gmY('ctr_gm_om') ? 'biên gộp CTR ' + gmY('ctr_gm_om') : '')])],
-    `${tk('CTR')} · ${tk('MFS')} · thiết bị: ${['ELC', 'POT', 'ICT'].map(x => tk(x)).join(' ')}`, go('TowerCo & hạ tầng', 'mt2:tower:rev'), srcLine(seriesSrc(['ctr_rev_build', 'ctr_rev_om', 'ctr_gm_build', 'ctr_gm_om']), FIN_SRC))],
-    `Xây lắp ghi nhận doanh thu theo tiến độ, nghiệm thu dự án; vận hành khai thác thu phí dịch vụ định kỳ.${b && o ? ` CTR năm ${b.y}: xây lắp ${nf(b.v, 0)} tỷ đồng, vận hành khai thác ${nf(o.v, 0)} tỷ đồng.` : ''}${fin(rec) ? ` Thu tiền: phải thu khách hàng của CTR ${nf(rec, 0)} tỷ đồng cuối ${LQ()}${fin(dso) ? `, tương đương ${nf(dso, 0)} ngày doanh thu TTM` : ''} (toàn công ty, chưa tách theo mảng).` : ''}`));
+  if (!window.VTValueChain || !T.vc) return;
+  VTValueChain.mount(p, {T, F, FE, fin, nf, sg, esc, el, per, dmy, go, srcLine, yearly, LQ, FIN_SRC, qpanel});
 }
 function outlookPane(p) {
   const rows = (T.outlook || []).filter(o => o.date >= TODAY || o.open);
@@ -692,9 +609,8 @@ const BTAB = [
   ['policy', '05', 'Chính sách', 'Chính sách', 'Cấp phép và phổ tần → lộ trình, nghĩa vụ triển khai → quy định về giá cước và cạnh tranh', policyPane]
 ];
 const OTAB = [
-  ['map', '00', 'Bản đồ ngành', 'Bản đồ ngành', 'Dịch vụ, tiền và tài sản đi qua những ai trong chuỗi', mapPane, 'Phổ tần → hạ tầng → nhà mạng → khách hàng'],
-  ['chain', '01', 'Chuỗi giá trị theo mô hình', 'Chuỗi giá trị theo mô hình', 'Di động · Internet cố định · TowerCo và hạ tầng: đầu tư → vận hành → thu tiền → biến số biên và dòng tiền', chainPane, 'Di động · cố định · hạ tầng · xây lắp'],
-  ['outlook', '02', 'Triển vọng', 'Triển vọng', 'Cấp phép, nghĩa vụ phủ sóng, mục tiêu 5G và kế hoạch doanh nghiệp phía trước', outlookPane, 'Mốc cấp phép, 5G, kế hoạch']
+  ['map', '00', 'Bản đồ ngành', 'Bản đồ ngành', 'Hệ sinh thái → mô hình kinh doanh → mức liên quan của từng doanh nghiệp với yếu tố ngành', mapPane, 'Hệ sinh thái · mô hình · mức liên quan'],
+  ['outlook', '01', 'Triển vọng', 'Triển vọng', 'Cấp phép, nghĩa vụ phủ sóng, mục tiêu 5G và kế hoạch doanh nghiệp phía trước', outlookPane, 'Mốc cấp phép, 5G, kế hoạch']
 ];
 const FTAB = [
   ['fin', '01', 'Tài chính ngành', 'Tài chính ngành', 'Kết quả kinh doanh → biên lợi nhuận → CAPEX và dở dang → công nợ, chuyển đổi tiền → nợ, thanh khoản, FCF → hiệu quả vốn, theo rổ doanh nghiệp đang chọn', financePane],
