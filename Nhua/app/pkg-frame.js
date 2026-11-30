@@ -86,9 +86,11 @@ function buildTab(key) {
       // Mặc định theo thứ tự take: thẻ 1 = chính, thẻ 2 = phụ, còn lại = xem thêm; cấu hình có thể ghi rõ main / sup / more (mảng selector).
       const got = sels => (sels || []).map(take).filter(Boolean);
       let main, sup, more;
-      if (it.main || it.sup || it.more) { main = got(it.main); sup = got(it.sup); more = got(it.more).concat(got(it.take)); }
+      // pair (30/11/2026): hai thẻ gọn (vd. hai donut) đặt cạnh nhau một hàng, không thẻ chính chiếm cả hàng.
+      if (it.pair) { main = []; sup = []; more = got(it.take); }
+      else if (it.main || it.sup || it.more) { main = got(it.main); sup = got(it.sup); more = got(it.more).concat(got(it.take)); }
       else { const all = got(it.take); main = all.slice(0, 1); sup = all.slice(1, 2); more = all.slice(2); }
-      const grid = el('div', 'pp-main'); main.forEach(n => grid.append(n)); panel.append(grid);
+      const grid = el('div', 'pp-main'); main.forEach(n => grid.append(n)); if (main.length || it.after) panel.append(grid);
       if (it.build) BUILDS.push(it.build); // chạy sau khi pane đã gắn vào trang (thẻ đang tách khỏi document)
       if (it.after) grid.append(typeof it.after === 'function' ? it.after() : el('p', 'rf-note', esc(it.after)));
       if (sup.length) { const w = el('div', 'pp-sup1'); sup.forEach(n => w.append(n)); panel.append(w); }

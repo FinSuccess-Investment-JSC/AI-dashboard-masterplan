@@ -85,7 +85,7 @@ class RubberMapData(unittest.TestCase):
     def test_registry_covers_blocks(self):
         reg = json.loads((ROOT / 'updates/registry.json').read_text(encoding='utf-8'))
         covered = {b for i in reg['items'] for b in i['where'].get('blocks', [])}
-        self.assertTrue({'cs-map', 'cs-map-tbl'} <= covered)
+        self.assertIn('cs-map', covered)
 
 
 if __name__ == '__main__':

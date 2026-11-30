@@ -136,7 +136,7 @@ window.PKG = {
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Chuỗi giá trị, chi phí, sản lượng', d: 'Hạt nhựa → nóng chảy, định hình → bao bì, xây dựng, gia dụng, kỹ thuật.', items: [
         {q: 'Ngành nhựa đi qua những khâu nào?', id: 'rf-q-chain', take: ['nh-01']},
-        {q: 'Chi phí và sản lượng dồn vào đâu?', id: 'rf-q-cost', take: ['nh-02', 'nh-03']}]},
+        {q: 'Chi phí và sản lượng dồn vào đâu?', id: 'rf-q-cost', pair: true, take: ['nh-02', 'nh-03']}]},
       {k: 'model', t: 'Mô hình kinh doanh', sub: 'Xây dựng · bao bì · kỹ thuật, gia dụng', d: 'Doanh nghiệp niêm yết theo mảng và biến quyết định biên.', items: [
         {q: 'Mỗi nhóm doanh nghiệp kiếm tiền từ đâu?', id: 'rf-q-model', take: ['nh-05']}]},
     ]},
@@ -151,7 +151,7 @@ window.PKG = {
         {q: 'Khu vực nào tiêu thụ nhiều, khu vực nào tăng nhanh?', id: 'rf-q-region', take: ['nh-23', 'nh-24']},
         {q: 'Nhựa dùng vào đâu, tái chế được bao nhiêu?', id: 'rf-q-use', take: ['nh-25', 'nh-28']},
         {stage: 'seg'},
-        {q: 'Nhu cầu bao bì dồn vào khu vực và ứng dụng nào?', id: 'rf-q-pack', take: ['nh-26', 'nh-27']},
+        {q: 'Nhu cầu bao bì dồn vào khu vực và ứng dụng nào?', id: 'rf-q-pack', pair: true, take: ['nh-26', 'nh-27']},
         {q: 'Xây dựng ở khu vực nào tăng nhanh nhất?', id: 'rf-q-build', take: ['nh-29']}]},
       {k: 'vn', t: 'Nhựa Việt Nam', d: 'Nguồn hạt nhựa, máy móc, sản phẩm và xuất khẩu.', kpis: ['spk-ex', 'spk-im'], asof: () => periodOf('chNhExport', 'Hải quan sơ bộ'),
         flow: [['in', 'Đầu vào', 'Hạt nhựa, máy móc'], ['out', 'Sản xuất', 'Sản phẩm, thị phần'], ['ex', 'Đầu ra', 'Xuất khẩu, thị trường']], items: [
@@ -159,7 +159,7 @@ window.PKG = {
         {q: 'Việt Nam phụ thuộc hạt nhựa nhập khẩu đến mức nào?', id: 'rf-q-resin', meta: 'nghìn tấn · Hải quan sơ bộ', take: ['nh-31', 'nh-30']},
         {q: 'Nguồn hạt nhựa trong nước và máy móc đến từ đâu?', id: 'rf-q-supply', take: ['nh-32', 'nh-33']},
         {stage: 'out'},
-        {q: 'Ai nắm thị trường ống nhựa và bao bì?', id: 'rf-q-pipe', take: ['nh-36', 'nh-38']},
+        {q: 'Ai nắm thị trường ống nhựa và bao bì?', id: 'rf-q-pipe', pair: true, take: ['nh-36', 'nh-38']},
         {stage: 'ex'},
         {q: 'Xuất khẩu sản phẩm nhựa đang tăng hay giảm?', id: 'rf-q-export', meta: 'triệu USD · Hải quan sơ bộ', take: ['nh-34', 'nh-35']},
         {q: 'Túi nhựa và sàn nhựa xuất khẩu dựa vào thị trường nào?', id: 'rf-q-bag', take: ['nh-37', 'nh-39']}]},
