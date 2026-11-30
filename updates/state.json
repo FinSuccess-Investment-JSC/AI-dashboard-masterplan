@@ -15,20 +15,14 @@
   "bank.eximbank": {},
   "comparison.financials": {},
   "bank.wi.daily": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-10-28T17:38:14+07:00",
-   "lastNote": "WiMCP 28/10/2026: gọi lại contract, build; Wi lấp chuỗi nguồn gốc thiếu (wi_filled). sector_ratio Wi trả rỗng do cây phân ngành v3, giữ số cũ",
-   "lastError": "gbond_primary_auctions: Wi bỏ cột winning_yield khi null nên ingest báo thiếu cột (gọi lại 1 lần vẫn lỗi); sector_ratio_daily_107 rỗng giữ số cũ; 9/11 file khác cập nhật tới 27/11",
-   "attempts": 20,
-   "stuck": true
+   "lastAttempt": "2026-11-30T09:14:09+07:00",
+   "lastSuccess": "2026-11-30T09:14:09+07:00",
+   "lastNote": "9/11 file Wi cập nhật tới 27-30/11 (TPCP, tỷ giá 30/11, lãi suất huy động 30/11, P/E ngân hàng 27/11); gbond_primary_auctions vẫn lỗi (Wi bỏ cột winning_yield khi null); sector_ratio_daily_107 rỗng giữ số cũ"
   },
   "bank.wi.monthly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-10-28T17:38:14+07:00",
-   "lastNote": "WiMCP 28/10/2026: gọi lại contract, build; Wi lấp chuỗi nguồn gốc thiếu (wi_filled). sector_ratio Wi trả rỗng do cây phân ngành v3, giữ số cũ",
-   "lastError": "macro_forecast_rates_credit: Wi bỏ cột scenario ở dòng OCBC nên ingest báo thiếu cột (gọi lại vẫn lỗi); 5/6 file còn lại cập nhật (forecast gdp/fx, cbond 28+26 dòng)",
-   "attempts": 18,
-   "stuck": true
+   "lastAttempt": "2026-11-30T09:14:09+07:00",
+   "lastSuccess": "2026-11-30T09:14:09+07:00",
+   "lastNote": "5/6 file: forecast gdp/fx, cbond buyback +5 dòng tới 25/11; macro_forecast_rates_credit vẫn lỗi (Wi bỏ cột scenario ở OCBC)"
   },
   "bank.wi.quarterly": {
    "lastAttempt": "2026-10-06T14:22:41+07:00",
@@ -766,9 +760,9 @@
    "attempts": 1
   },
   "port.wi.portwatch": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastError": "PortWatch: contract gọi wi_data_industry, tool hiện là wi_data_industry_supply_and_demand nên builder báo thiếu portwatch_vn; giữ số cũ",
-   "attempts": 15,
+   "lastAttempt": "2026-11-30T09:14:10+07:00",
+   "lastError": "Wi: wi_data_industry đổi tên wi_data_industry_supply_and_demand, builder báo thiếu portwatch_vn; giữ số PortWatch cũ (macro/BDI/sector khác đã cập nhật)",
+   "attempts": 16,
    "stuck": true
   },
   "port.price-margin": {
@@ -777,9 +771,9 @@
    "lastNote": "Mở vanban.chinhphu.vn trang 1 (văn bản 15–24/11/2026): không có văn bản khung giá dịch vụ cảng biển mới (chỉ TT 71/2026/TT-BCT về phân hạng trung tâm logistics). Chưa có số công suất bến mới. Không sửa trang."
   },
   "shipping.wi.fearnleys": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys 27/11",
-   "attempts": 15,
+   "lastAttempt": "2026-11-30T09:14:10+07:00",
+   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys 30/11; các khối macro/BDI/Brent khác đã cập nhật",
+   "attempts": 16,
    "stuck": true
   },
   "shipping.derived": {
@@ -5974,32 +5968,6 @@
    ]
   },
   {
-   "id": "bank.wi.daily",
-   "tier": "B",
-   "title": "Wi: lãi suất huy động, liên ngân hàng, OMO, tỷ giá, TPCP, định giá, tin tức",
-   "since": "2026-10-29T13:21:58+07:00",
-   "reasons": [
-    "lịch 02/11 07:00",
-    "lịch 03/11 07:00",
-    "lịch 04/11 07:00",
-    "lịch 05/11 07:00",
-    "lịch 06/11 07:00",
-    "lịch 09/11 07:00",
-    "lịch 10/11 07:00",
-    "lịch 11/11 07:00",
-    "lịch 12/11 07:00",
-    "lịch 13/11 07:00",
-    "lịch 16/11 07:00",
-    "lịch 17/11 07:00",
-    "lịch 18/11 07:00",
-    "lịch 19/11 07:00",
-    "lịch 20/11 07:00",
-    "lịch 29/10 07:00",
-    "lịch 30/10 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "power.policy",
    "tier": "C",
    "title": "Cơ chế giá điện, Quy hoạch điện VIII, DPPA, mái nhà, thị trường điện",
@@ -6266,18 +6234,6 @@
      "what": "VASEP phát hành Báo cáo Xuất khẩu thủy sản 9 tháng đầu năm và dự báo cả năm 2024 - VASEP — https://news.google.com/rss/articles/CBMi8AFBVV95cUxOYVZLNTlOM2ZvQmtFdy1JM3pyeHRVVVVZNTNiOV9lNnB3endNRGZueW5ydWZYNUZjWmJLV21LY3pzNko0UkZ5cGltSTN0Si00UU8wSVdaOW9Mam80c0FQeXd3NXF5X1AtM1gyN2hMblptS21tcEdGNTM3ZXJUZmtBQ0NEMEYzbVZ4aGo0MVhhMmgwX21LbERQMzQ5SUM1UVduUENtdWZuS2k3Q3JXdTFyemhpSTZ0SjZMQzlxTjVocEVqWm9vdUFyM1VXc0REQWY2OUVrSVhadDZQSmhUa0VZdHBTZWljN2FzVzFCRVV3NUfSAbcBQVVfeXFMTV90NHVWbExQR3J4NzJ0QmRObFA1RG82OWFHQmhWN2lxSUluSzJuTlpsQjUyOTlwNGJFOGx5NFN5RWFuTk41bERqVjk1ampxeDd5WUIwQ19tTWlLeDJzN2Uzb3ZUclc2ZWctSXl1a0tkSmdsd2JrUXM5eWRpT092WXM4UmgxVXFndm5xQkxiTDlGanl0Yk9iblM0MUNyVXFleVUtV0FGcUxOQWVXaGZJUjlfY0xvdjNN?oc=5"
     }
    ]
-  },
-  {
-   "id": "bank.wi.monthly",
-   "tier": "B",
-   "title": "Wi: tiền gửi, cung tiền, tín dụng, tín dụng theo ngành, vĩ mô, dự báo, TPDN",
-   "since": "2026-11-02T13:43:48+07:00",
-   "reasons": [
-    "lịch 02/11 07:00",
-    "lịch 09/11 07:00",
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
   },
   {
    "id": "agri.hot-topics",
@@ -6831,5 +6787,5 @@
    ]
   }
  ],
- "updatedAt": "2026-11-27T13:02:24+07:00"
+ "updatedAt": "2026-11-30T09:14:10+07:00"
 }

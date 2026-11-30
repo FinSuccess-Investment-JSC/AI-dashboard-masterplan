@@ -1,4 +1,8 @@
-# Lịch cập nhật — 27/11/2026 13:02
+# Lịch cập nhật — 30/11/2026 09:14
 
-- ✅ power.evn-reservoirs: Runner VN đã lưu mẫu đến data/raw/evn-reservoirs/2026-11-26.json (99 file); routine cloud không mở được evn.com.vn nên không sửa trang.
-- Hàng chờ Claude: 51 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, bank.wi.daily
+- ❌ shipping.wi.fearnleys (lần 16): Wi trả 404 cho cả 19 chỉ tiêu Fearnleys 30/11; các khối macro/BDI/Brent khác đã cập nhật
+- Hàng chờ Claude: 49 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
+
+## Cảnh báo
+
+- ❌ Routine thất bại 16 lần với shipping.wi.fearnleys: Wi trả 404 cho cả 19 chỉ tiêu Fearnleys 30/11; các khối macro/BDI/Brent khác đã cập nhật
