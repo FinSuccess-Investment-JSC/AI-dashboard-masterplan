@@ -1,0 +1,396 @@
+{
+ "about": "63 tỉnh trước sáp nhập (ranh giới Natural Earth, boundary_version vn-63-pre2025) → 34 đơn vị cấp tỉnh từ 2025 và vùng thống kê. Chỉ dùng để tra cứu, không tự phân bổ số lịch sử sang tỉnh mới.",
+ "merger_source": {
+  "name": "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh, Quốc hội thông qua 12/6/2025",
+  "url": "https://daibieunhandan.vn/print/10375832.html",
+  "opened_at": "2026-11-30",
+  "quote": "Sắp xếp toàn bộ diện tích tự nhiên, quy mô dân số của tỉnh Bình Phước và tỉnh Đồng Nai thành tỉnh mới có tên gọi là tỉnh Đồng Nai."
+ },
+ "regions": {
+  "dnb": "Miền Nam (Đông Nam Bộ + Đồng bằng sông Cửu Long)",
+  "tn": "Tây Nguyên",
+  "btb_dhmt": "Bắc Trung Bộ và Duyên hải miền Trung",
+  "tdmnpb": "Trung du và miền núi phía Bắc"
+ },
+ "region_note": "Vùng theo phân vùng 6 vùng kinh tế của Cục Thống kê (gso_region); nhóm cao su \"Miền Nam\" = Đông Nam Bộ + Đồng bằng sông Cửu Long; Đồng bằng sông Hồng không thuộc vùng cao su nào (region_id null).",
+ "provinces": {
+  "VN-01": {
+   "historical_province_name": "Lai Châu",
+   "current_province_name": "Lai Châu",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-02": {
+   "historical_province_name": "Lào Cai",
+   "current_province_name": "Lào Cai",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-03": {
+   "historical_province_name": "Hà Giang",
+   "current_province_name": "Tuyên Quang",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-04": {
+   "historical_province_name": "Cao Bằng",
+   "current_province_name": "Cao Bằng",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-05": {
+   "historical_province_name": "Sơn La",
+   "current_province_name": "Sơn La",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-06": {
+   "historical_province_name": "Yên Bái",
+   "current_province_name": "Lào Cai",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-07": {
+   "historical_province_name": "Tuyên Quang",
+   "current_province_name": "Tuyên Quang",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-09": {
+   "historical_province_name": "Lạng Sơn",
+   "current_province_name": "Lạng Sơn",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-13": {
+   "historical_province_name": "Quảng Ninh",
+   "current_province_name": "Quảng Ninh",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-14": {
+   "historical_province_name": "Hòa Bình",
+   "current_province_name": "Phú Thọ",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-18": {
+   "historical_province_name": "Ninh Bình",
+   "current_province_name": "Ninh Bình",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-20": {
+   "historical_province_name": "Thái Bình",
+   "current_province_name": "Hưng Yên",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-21": {
+   "historical_province_name": "Thanh Hóa",
+   "current_province_name": "Thanh Hóa",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-22": {
+   "historical_province_name": "Nghệ An",
+   "current_province_name": "Nghệ An",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-23": {
+   "historical_province_name": "Hà Tĩnh",
+   "current_province_name": "Hà Tĩnh",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-24": {
+   "historical_province_name": "Quảng Bình",
+   "current_province_name": "Quảng Trị",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-25": {
+   "historical_province_name": "Quảng Trị",
+   "current_province_name": "Quảng Trị",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-26": {
+   "historical_province_name": "Thừa Thiên Huế",
+   "current_province_name": "Thành phố Huế",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-27": {
+   "historical_province_name": "Quảng Nam",
+   "current_province_name": "Thành phố Đà Nẵng",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-28": {
+   "historical_province_name": "Kon Tum",
+   "current_province_name": "Quảng Ngãi",
+   "gso_region": "tn",
+   "region_id": "tn"
+  },
+  "VN-29": {
+   "historical_province_name": "Quảng Ngãi",
+   "current_province_name": "Quảng Ngãi",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-30": {
+   "historical_province_name": "Gia Lai",
+   "current_province_name": "Gia Lai",
+   "gso_region": "tn",
+   "region_id": "tn"
+  },
+  "VN-31": {
+   "historical_province_name": "Bình Định",
+   "current_province_name": "Gia Lai",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-32": {
+   "historical_province_name": "Phú Yên",
+   "current_province_name": "Đắk Lắk",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-33": {
+   "historical_province_name": "Đắk Lắk",
+   "current_province_name": "Đắk Lắk",
+   "gso_region": "tn",
+   "region_id": "tn"
+  },
+  "VN-34": {
+   "historical_province_name": "Khánh Hòa",
+   "current_province_name": "Khánh Hòa",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-35": {
+   "historical_province_name": "Lâm Đồng",
+   "current_province_name": "Lâm Đồng",
+   "gso_region": "tn",
+   "region_id": "tn"
+  },
+  "VN-36": {
+   "historical_province_name": "Ninh Thuận",
+   "current_province_name": "Khánh Hòa",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-37": {
+   "historical_province_name": "Tây Ninh",
+   "current_province_name": "Tây Ninh",
+   "gso_region": "dnb",
+   "region_id": "dnb"
+  },
+  "VN-39": {
+   "historical_province_name": "Đồng Nai",
+   "current_province_name": "Đồng Nai",
+   "gso_region": "dnb",
+   "region_id": "dnb"
+  },
+  "VN-40": {
+   "historical_province_name": "Bình Thuận",
+   "current_province_name": "Lâm Đồng",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-41": {
+   "historical_province_name": "Long An",
+   "current_province_name": "Tây Ninh",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-43": {
+   "historical_province_name": "Bà Rịa - Vũng Tàu",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "gso_region": "dnb",
+   "region_id": "dnb"
+  },
+  "VN-44": {
+   "historical_province_name": "An Giang",
+   "current_province_name": "An Giang",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-45": {
+   "historical_province_name": "Đồng Tháp",
+   "current_province_name": "Đồng Tháp",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-46": {
+   "historical_province_name": "Tiền Giang",
+   "current_province_name": "Đồng Tháp",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-47": {
+   "historical_province_name": "Kiên Giang",
+   "current_province_name": "An Giang",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-49": {
+   "historical_province_name": "Vĩnh Long",
+   "current_province_name": "Vĩnh Long",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-50": {
+   "historical_province_name": "Bến Tre",
+   "current_province_name": "Vĩnh Long",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-51": {
+   "historical_province_name": "Trà Vinh",
+   "current_province_name": "Vĩnh Long",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-52": {
+   "historical_province_name": "Sóc Trăng",
+   "current_province_name": "Thành phố Cần Thơ",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-53": {
+   "historical_province_name": "Bắc Kạn",
+   "current_province_name": "Thái Nguyên",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-54": {
+   "historical_province_name": "Bắc Giang",
+   "current_province_name": "Bắc Ninh",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-55": {
+   "historical_province_name": "Bạc Liêu",
+   "current_province_name": "Cà Mau",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-56": {
+   "historical_province_name": "Bắc Ninh",
+   "current_province_name": "Bắc Ninh",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-57": {
+   "historical_province_name": "Bình Dương",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "gso_region": "dnb",
+   "region_id": "dnb"
+  },
+  "VN-58": {
+   "historical_province_name": "Bình Phước",
+   "current_province_name": "Đồng Nai",
+   "gso_region": "dnb",
+   "region_id": "dnb"
+  },
+  "VN-59": {
+   "historical_province_name": "Cà Mau",
+   "current_province_name": "Cà Mau",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-61": {
+   "historical_province_name": "Hải Dương",
+   "current_province_name": "Thành phố Hải Phòng",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-63": {
+   "historical_province_name": "Hà Nam",
+   "current_province_name": "Ninh Bình",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-66": {
+   "historical_province_name": "Hưng Yên",
+   "current_province_name": "Hưng Yên",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-67": {
+   "historical_province_name": "Nam Định",
+   "current_province_name": "Ninh Bình",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-68": {
+   "historical_province_name": "Phú Thọ",
+   "current_province_name": "Phú Thọ",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-69": {
+   "historical_province_name": "Thái Nguyên",
+   "current_province_name": "Thái Nguyên",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-70": {
+   "historical_province_name": "Vĩnh Phúc",
+   "current_province_name": "Phú Thọ",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-71": {
+   "historical_province_name": "Điện Biên",
+   "current_province_name": "Điện Biên",
+   "gso_region": "tdmnpb",
+   "region_id": "tdmnpb"
+  },
+  "VN-72": {
+   "historical_province_name": "Đắk Nông",
+   "current_province_name": "Lâm Đồng",
+   "gso_region": "tn",
+   "region_id": "tn"
+  },
+  "VN-73": {
+   "historical_province_name": "Hậu Giang",
+   "current_province_name": "Thành phố Cần Thơ",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-CT": {
+   "historical_province_name": "Cần Thơ",
+   "current_province_name": "Thành phố Cần Thơ",
+   "gso_region": "dbscl",
+   "region_id": "dnb"
+  },
+  "VN-DN": {
+   "historical_province_name": "Đà Nẵng",
+   "current_province_name": "Thành phố Đà Nẵng",
+   "gso_region": "btb_dhmt",
+   "region_id": "btb_dhmt"
+  },
+  "VN-HN": {
+   "historical_province_name": "Hà Nội",
+   "current_province_name": "Thành phố Hà Nội",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-HP": {
+   "historical_province_name": "Hải Phòng",
+   "current_province_name": "Thành phố Hải Phòng",
+   "gso_region": "dbsh",
+   "region_id": null
+  },
+  "VN-SG": {
+   "historical_province_name": "Thành phố Hồ Chí Minh",
+   "current_province_name": "Thành phố Hồ Chí Minh",
+   "gso_region": "dnb",
+   "region_id": "dnb"
+  }
+ }
+}
