@@ -3,7 +3,7 @@
    Chan-nuoi/app/pkg-frame.js (?sub=<khóa>#mtN, pushState + popstate). Chạy SAU research-layout.js, sector-layout.js, pane-subtabs.js
    (SectorBoot mốc 1600): các module đó đã dựng #supply-world, #supply-vietnam, pane-mt14…; engine chỉ DỜI thẻ theo id chart / data-block-id,
    không nhân bản, không xóa. Thẻ không còn chỗ (bản trùng, thẻ đã ẩn từ trước) nằm trong details.of-rest ẩn.
-   Tab lớn: Tổng quan ngành (.ov-nav 00 Bản đồ ngành · 01 Mô hình kinh doanh · 02 Mùa vụ & sản phẩm phụ)
+   Tab lớn: Tổng quan ngành (.ov-nav 00 Bản đồ ngành)
           · Bức tranh ngành (.pp-nav 01 Toàn ngành · 02 Thị trường thế giới · 03 Việt Nam · 04 Chính sách)
           · Tài chính ngành (#mt14: 01 Tài chính ngành = app/sugar-finance.js · 02 Doanh nghiệp niêm yết · 03 Định giá = app/peer-valuation.js)
           · Chủ đề nóng (#mt7: khối tin app/sugar-news.js như Điện, 28/11/2026).
@@ -27,8 +27,6 @@ const B = id => `[data-block-id="${id}"]`;
 /* ---------- Cây Tổng quan ngành ---------- */
 const OV = [
   {k: 'map', n: '00', t: 'Bản đồ ngành', s: 'Đầu vào → sản xuất → đầu ra', d: 'Mía và đường thô nhập → nhà máy ép, tinh luyện → đường RS, RE và phụ phẩm → khách hàng công nghiệp, tiêu dùng; doanh nghiệp niêm yết theo từng khâu.', take: [B('sugar-vc'), B('sugar-vc-co'), B('sugar-01')]},  // 30/11/2026: chuỗi giá trị theo slide FinSuccess, doanh nghiệp theo 5 khâu; bỏ 3 bước cũ (.research-roadmap)
-  {k: 'models', n: '01', t: 'Mô hình kinh doanh', s: 'Mía đường · thương mại · đa ngành', d: 'Doanh nghiệp đường niêm yết kiếm tiền theo ba mô hình khác nhau.', take: ['.business-models']},
-  {k: 'season', n: '02', t: 'Mùa vụ & sản phẩm phụ', s: 'Vụ ép, rỉ đường, bã mía', d: 'Ba đặc thù riêng của ngành đường: thời vụ ép mía, sản phẩm phụ và cạnh tranh đất trồng.', take: ['#mt1-sub-3 .section:has(.driver)']}
 ];
 /* ---------- Cây Bức tranh ngành (28/11/2026) ----------
    01 Toàn ngành: giá (thế giới, trong nước) và cân đối (thế giới, Việt Nam), nhóm bằng .pp-grp.
@@ -83,9 +81,9 @@ const FIN = [
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 const ALIAS = {mt3: ['mt2', 'all'], mt4: ['mt2', 'policy'], mt5: ['mt1'], mt6: ['mt14', 'listed'], mt8: ['mt1', 'map', 'sg-sources'], mt9: ['mt14', 'fin'], mt10: ['mt2']};
 const SECTION = {policy: ['mt2', 'policy'], tax: ['mt2', 'policy'], trade: ['mt2', 'policy'], price: ['mt2', 'all'], supply: ['mt2', 'all'], world: ['mt2', 'world'], vietnam: ['mt2', 'vn'],
-  finance: ['mt14', 'fin'], listed: ['mt14', 'listed'], companies: ['mt14', 'listed'], players: ['mt14', 'listed'], valuation: ['mt14', 'valuation'], sources: ['mt1', 'map', 'sg-sources'], season: ['mt1', 'season']};
+  finance: ['mt14', 'fin'], listed: ['mt14', 'listed'], companies: ['mt14', 'listed'], players: ['mt14', 'listed'], valuation: ['mt14', 'valuation'], sources: ['mt1', 'map', 'sg-sources'], season: ['mt1', 'map']};
 const SUBALIAS = {'mt2/vietnam': 'vn', 'mt2/thegioi': 'world', 'mt2/price': 'all', 'mt2/supply': 'all', 'mt2/trade': 'vn', 'mt2/tax': 'policy',
-  'mt14/total': 'fin', 'mt14/sector': 'fin', 'mt14/compare': 'listed', 'mt14/companies': 'listed', 'mt1/chain': 'map', 'mt1/business': 'models'};
+  'mt14/total': 'fin', 'mt14/sector': 'fin', 'mt14/compare': 'listed', 'mt14/companies': 'listed', 'mt1/chain': 'map', 'mt1/business': 'map', 'mt1/models': 'map', 'mt1/season': 'map'};
 const HASHID = {price: ['mt2', 'all'], cane: ['mt2', 'vn'], supply: ['mt2', 'all'], trade: ['mt2', 'policy'], policy: ['mt2', 'policy']};  // id section của HTML gốc
 
 const CSS = `/* Bố cục riêng của engine Đường; giao diện thanh/khung ở app/sector-frame.css */
@@ -392,6 +390,8 @@ function run() {
   history.scrollRestoration = 'manual';
   const st = el('style'); st.id = 'sugar-frame-style'; st.textContent = CSS; document.head.append(st);
   stickySub();
+  $('.business-models')?.remove();
+  $('#mt1-sub-3 .section:has(.driver)')?.remove();
   overview();
   picture();
   financePane();
