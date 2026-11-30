@@ -713,5 +713,215 @@
   "status": "match",
   "correct_value": "",
   "note": "Bài 14/06/2025; phần sapo ghi 5mg/100ml là lỗi đánh máy, thân bài 5g/100ml."
+ },
+ {
+  "block": "nn-x-total",
+  "claim": "Xuất khẩu nông lâm thủy sản 10T/2026",
+  "value": "63.02",
+  "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+  "opened_at": "2026-11-30",
+  "quote": "with total turnover estimated at 63.02 billion USD, expanding 8% year-on-year.",
+  "status": "match",
+  "note": "Bản tin MAE 08/11/2026"
+ },
+ {
+  "block": "nn-x-total",
+  "claim": "Thặng dư thương mại NLTS 10T/2026",
+  "value": "18.91",
+  "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+  "opened_at": "2026-11-30",
+  "quote": "The trade balance sustained an 18.91 billion USD surplus, up 6.4%.",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-coffee",
+  "claim": "Cà phê 10T/2026: lượng 1,6 triệu tấn, +18,7%; 7,09 tỷ USD",
+  "value": "7.09",
+  "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+  "opened_at": "2026-11-30",
+  "quote": "Ten-month export volume climbed to 1.6 million tons, up 18.7%, yet revenue contracted 5% year-on-year to 7.09 billion USD.",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-rice",
+  "claim": "Gạo 10T/2026: 6,8 triệu tấn, 3,31 tỷ USD",
+  "value": "3.31",
+  "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+  "opened_at": "2026-11-30",
+  "quote": "outbound shipments totaled 6.8 million tons valued at 3.31 billion USD ... contracting 4.6% in volume and 9.7% in value",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-fruit",
+  "claim": "Rau quả 10T/2026 8,32 tỷ USD",
+  "value": "8.32",
+  "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+  "opened_at": "2026-11-30",
+  "quote": "8.32 billion USD ... an increase of 17.8%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-fruit",
+  "claim": "Trung Quốc chiếm 64,8% kim ngạch rau quả",
+  "value": "64.8",
+  "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm",
+  "opened_at": "2026-11-30",
+  "quote": "commanding 64.8% of Vietnam's aggregate fruit and vegetable export earnings",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-gdp",
+  "claim": "Tăng trưởng GTTT nông lâm thủy sản 2025",
+  "value": "3,78",
+  "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+  "opened_at": "2026-11-30",
+  "quote": "khu vực nông, lâm nghiệp và thủy sản tăng 3,78%, đóng góp 5,30%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-prod",
+  "claim": "Sản lượng lúa 2025 (thông cáo 05/01/2026)",
+  "value": "43,54",
+  "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+  "opened_at": "2026-11-30",
+  "quote": "Sản lượng lúa đạt 43,54 triệu tấn, cao nhất trong vòng 4 năm qua.",
+  "status": "match",
+  "note": "Phần khác của cùng thông cáo làm tròn 43,5 triệu tấn."
+ },
+ {
+  "block": "nn-prod",
+  "claim": "Sản lượng cà phê 2025",
+  "value": "2.116,1",
+  "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+  "opened_at": "2026-11-30",
+  "quote": "Cà phê đạt 2.116,1 nghìn tấn, tăng 5,0% so với năm trước",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-prod",
+  "claim": "Sản lượng sầu riêng 2025",
+  "value": "1.820,9",
+  "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/01/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/",
+  "opened_at": "2026-11-30",
+  "quote": "sầu riêng đạt 1.820,9 nghìn tấn, tăng 18,8%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-fish",
+  "claim": "Thủy sản 10T/2026",
+  "value": "8.850,5",
+  "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
+  "opened_at": "2026-11-30",
+  "quote": "Tính chung mười tháng năm 2026, sản lượng thủy sản ước đạt 8.850,5 nghìn tấn, tăng 4,0% so với cùng kỳ năm trước",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-fish",
+  "claim": "Thủy sản nuôi trồng 10T/2026",
+  "value": "5.515,7",
+  "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
+  "opened_at": "2026-11-30",
+  "quote": "sản lượng thủy sản nuôi trồng ước đạt 5.515,7 nghìn tấn, tăng 5,9%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-fish",
+  "claim": "Thủy sản khai thác 10T/2026",
+  "value": "3.334,8",
+  "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
+  "opened_at": "2026-11-30",
+  "quote": "sản lượng thủy sản khai thác ước đạt 3.334,8 nghìn tấn, tăng 0,9%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-season",
+  "claim": "Lúa mùa đã thu hoạch đến 20/10/2026",
+  "value": "955,2",
+  "url": "https://www.nso.gov.vn/bai-top/2026/11/bao-cao-tinh-hinh-kinh-te-xa-hoi-thang-muoi-va-10-thang-nam-2026/",
+  "opened_at": "2026-11-30",
+  "quote": "Tính đến ngày 20/10/2026, cả nước thu hoạch được 955,2 nghìn ha lúa mùa, chiếm 69,7% diện tích gieo cấy",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-census",
+  "claim": "Trang trại trong phạm vi Tổng điều tra 2025",
+  "value": "28.349",
+  "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/04/thong-cao-bao-chi-mot-so-ket-qua-chinh-thuc-cua-tong-dieu-tra-nong-thon-nong-nghiep-nam-2025/",
+  "opened_at": "2026-11-30",
+  "quote": "28.349 trang trại, 6.204 doanh nghiệp NLTS, 8.416 hợp tác xã NLTS và 8.309 xã, thị trấn.",
+  "status": "match",
+  "note": "Doanh nghiệp, HTX tính đến 31/12/2024."
+ },
+ {
+  "block": "nn-input",
+  "claim": "Chỉ số giá NNVL sản phẩm NLTS 9T/2026",
+  "value": "4,62",
+  "url": "https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-gia-thang-chin-quy-iii-va-9-thang-nam-2026/",
+  "opened_at": "2026-11-30",
+  "quote": "Tính chung 9 tháng năm 2026, chỉ số giá nguyên nhiên vật liệu sản phẩm nông, lâm nghiệp và thủy sản tăng 4,62%",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-psd-rice",
+  "claim": "USDA Post: xuất khẩu gạo MY2026/27",
+  "value": "7.9",
+  "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Quarterly_Ho+Chi+Minh+City_Vietnam_VM2026-0045.pdf",
+  "opened_at": "2026-11-30",
+  "quote": "MY 2026/27 rice exports are forecast lower at 7.9 MMT.",
+  "status": "match",
+  "note": "Đọc PDF bằng pypdf."
+ },
+ {
+  "block": "nn-psd-rice",
+  "claim": "USDA Post: tồn cuối gạo MY2026/27",
+  "value": "1.915",
+  "url": "https://apps.fas.usda.gov/newgainapi/api/Report/DownloadReportByFileName?fileName=Grain+and+Feed+Quarterly_Ho+Chi+Minh+City_Vietnam_VM2026-0045.pdf",
+  "opened_at": "2026-11-30",
+  "quote": "MY 2026/27 ending stocks are forecast at 1.915 MMT due to lower production and imports.",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "nn-x-customs",
+  "claim": "Hải quan T4/2026: trị giá xuất khẩu cà phê",
+  "value": "822.538.422",
+  "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/5/7/2026-t4-2x%28vn-sb%29.pdf",
+  "opened_at": "2026-11-30",
+  "quote": "4 Cà phê Tấn  189.894  822.538.422  782.017  3.578.105.898",
+  "status": "match",
+  "note": "Biểu 2X sơ bộ tháng 4/2026."
+ },
+ {
+  "block": "nn-region",
+  "claim": "Đắk Lắk 2025: sản lượng cà phê",
+  "value": "582113",
+  "url": "https://thongkedaklak.nso.gov.vn/tin-tuc/40",
+  "opened_at": "2026-11-30",
+  "quote": "",
+  "status": "unreachable",
+  "note": "DNS lỗi khi mở ngày 30/11/2026; số lấy từ bộ dữ liệu nền do người dùng cung cấp."
+ },
+ {
+  "block": "nn-ffpi",
+  "claim": "FAO Food Price Index tháng 10/2026",
+  "value": "133.9",
+  "url": "https://www.fao.org/newsroom/detail/fao-food-price-index-edges-down-in-october-amid-subdued-demand",
+  "opened_at": "2026-11-30",
+  "quote": "",
+  "status": "unreachable",
+  "note": "HTTP 403 khi mở ngày 30/11/2026; số lấy từ bộ dữ liệu nền."
  }
 ]

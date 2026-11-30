@@ -37,7 +37,7 @@ const TREE = {
     ]},
   ]},
   mt2: {title: 'Bức tranh ngành', subs: [
-    {k: 'all', t: 'Toàn ngành', d: 'Sức mua thực đang tăng bao nhiêu? Tổng mức bán lẻ, tăng trưởng so cùng kỳ, cơ cấu chi tiêu; CPI, khách quốc tế, tín dụng là lớp giải thích.', kpis: ['spk-retail', 'spk-cpi', 'spk-tourist', 'spk-pe'], items: [
+    {k: 'all', t: 'Toàn ngành', d: 'Sức mua thực đang tăng bao nhiêu? Tổng mức bán lẻ, tăng trưởng so cùng kỳ, cơ cấu chi tiêu; CPI, khách quốc tế, tín dụng là lớp giải thích.', items: [
       {grp: 'Sức mua'},
       {q: 'Sức mua thực đang tăng bao nhiêu?', id: 'rf-q-real', meta: 'NSO, giá hiện hành, theo tháng', take: ['bl-10', 'bl-16']},
       {q: 'Tiền chi tiêu đi vào đâu?', id: 'rf-q-mix', meta: 'cơ cấu cộng đúng về tổng 9T/2026', take: ['bl-13']},
@@ -199,10 +199,9 @@ function buildKpis() {
     tileSeries('palm_oil', 'Dầu cọ', {d: 0, unit: 'USD/tấn', sub: 'IMF (FRED) · bình quân tháng'}),
     tileSeries('sugar', 'Đường thô ICE No.11', {day: true, d: 2, unit: 'US cent/lb', sub: 'hợp đồng gần · Yahoo Finance'})];
   Object.entries(KT).forEach(([k, t]) => { KT[k] = t.filter(Boolean); const d = latest(KT[k].map(x => x.dataset.asof)); if (d) ASOF[k] = showD(d); });
-  // 01 Toàn ngành: tháng mới nhất của các chuỗi NSO/NHNN trên sub-tab; ô P/E theo phiên ghi riêng.
+  // 01 Toàn ngành: tháng mới nhất của các chuỗi NSO/NHNN trên sub-tab.
   const m = latest(['retail_total', 'cpi_yoy', 'tourists', 'credit_total', 'household_deposits'].map(k => series(k).at(-1)?.date.slice(0, 7)));
-  const pe = (window.RETAIL_PUBLIC?.blocks?.sector_ratio?.by_sector?.['220']?.records || []).at(-1)?.[0];
-  if (m) ASOF.all = showD(m) + (pe ? ` · P/E ${dmy(pe)}` : '');
+  if (m) ASOF.all = showD(m);
   // 06 Chính sách: mốc đã hiệu lực gần nhất và mốc kế tiếp (window.RETAIL_POLICY do retail-dashboard.js công bố).
   const today = new Date().toISOString().slice(0, 10), pol = (window.RETAIL_POLICY || []).map(x => x.d).filter(Boolean).sort();
   const past = pol.filter(d => d <= today).at(-1), next = pol.find(d => d > today);
@@ -243,13 +242,6 @@ function buildTab(key) {
     const p = el('div', 'pp-pane rf-pane'); p.id = `rf-${key}-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
     const asof = key === 'mt2' && ASOF[s.k] ? `<span class="pp-asof">Dữ liệu mới nhất: ${esc(ASOF[s.k])}</span>` : '';
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${lab}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div><div class="rf-hr">${asof}<a class="rf-permalink" href="?sub=${s.k}#${key}" title="Link trực tiếp tới mục này">Link mục ↗</a></div>`));
-    { const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(sp => { const c = kpi(sp); if (c) g.append(c); }); if (key === 'mt2') (KT[s.k] || []).forEach(t => g.append(t));
-      [...g.children].slice(4).forEach(n => n.remove()); if (g.children.length) p.append(g); }
-    if (s.flow) {
-      const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
-      bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#rf-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
-      p.append(bar);
-    }
     let qn = 0;
     s.items.forEach(it => {
       if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
@@ -386,6 +378,7 @@ function run() {
   if (document.body.dataset.rfFrame) return; document.body.dataset.rfFrame = '1';
   history.scrollRestoration = 'manual';
   const rest = [];
+  kpi('spk-retail')?.closest('section.kpis')?.remove();
   buildKpis();
   // Dựng hết các tab rồi mới thay nội dung pane (tab sau còn lấy thẻ nằm trong tab cũ, vd. bl-03 ở Tổng quan cũ).
   ['mt1', 'mt2', 'mt14'].map(buildTab).forEach(b => rest.push(...commit(b)));

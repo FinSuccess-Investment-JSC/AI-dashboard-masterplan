@@ -30,7 +30,7 @@ SECTORS = {
     'O-to-xe-may': 'auto', 'Dien': 'power', 'Dau-khi': 'oil', 'Cang-bien': 'port', 'Van-tai-bien': 'shipping',
     'Hang-khong': 'aviation', 'Cao-su': 'rubber', 'Det-may': 'textile', 'Ca-tra': 'pangasius', 'Tom': 'shrimp',
     'Phan-bon': 'fertilizer', 'Xut-clo': 'chloralkali', 'Sugar': 'sugar', 'Sua': 'dairy', 'Bia': 'beer',
-    'Chan-nuoi': 'livestock', 'Duoc': 'pharma', 'Vien-thong': 'telecom',
+    'Chan-nuoi': 'livestock', 'Duoc': 'pharma', 'Vien-thong': 'telecom', 'Nong-nghiep': 'agri',
 }
 BLANK = {
     'schema': 1, 'rev': '', 'status': 'illustration', 'score': None, 'scoreMax': 10, 'stance': 'neutral',

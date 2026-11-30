@@ -279,11 +279,6 @@
    "lastSuccess": "2026-10-28T18:13:37+07:00",
    "lastNote": "XK dệt may 9T/2026 35,72 tỷ USD +3,3%"
   },
-  "agri.enso": {
-   "lastAttempt": "2026-10-09T23:21:13+07:00",
-   "lastSuccess": "2026-10-09T23:21:13+07:00",
-   "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
-  },
   "port.wi.weekly": {
    "lastAttempt": "2026-11-27T09:19:56+07:00",
    "lastSuccess": "2026-11-27T09:19:56+07:00",
@@ -323,28 +318,6 @@
    "lastAttempt": "2026-11-27T09:19:56+07:00",
    "lastSuccess": "2026-11-27T09:19:56+07:00",
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
-  },
-  "agri.policy": {
-   "lastAttempt": "2026-11-13T13:02:36+07:00",
-   "lastSuccess": "2026-11-13T13:02:36+07:00",
-   "lastNote": "Mở vanban.chinhphu.vn (trang 1, 04-12/11/2026): TT 51/2026/TT-BNNMT, NĐ 402/2026/NĐ-CP về an toàn đập hồ không phải chính sách nông sản; không sửa."
-  },
-  "agri.weather": {
-   "lastAttempt": "2026-11-23T13:02:14+07:00",
-   "lastSuccess": "2026-11-23T13:02:14+07:00",
-   "lastNote": "Mở bản tin NOAA CPC 12/11/2026: Niño-3.4 +2,5 °C; ~60% El Niño kỷ lục 10–12/2026; mạnh–rất mạnh tới Q1/2027 (>79%). Đã sửa nn-t1/nn-02/tóm tắt + evidence; nn-42 không chứa số NOAA."
-  },
-  "agri.hot-topics": {
-   "lastAttempt": "2026-11-11T13:02:29+07:00",
-   "lastSuccess": "2026-10-28T18:13:38+07:00",
-   "lastNote": "heo hơi 23/10: 46–51 nghìn đ/kg",
-   "lastError": "nongnghiepmoitruong.vn trả HTTP 403 từ IP cloud; chưa tìm được bản đăng lại",
-   "attempts": 1
-  },
-  "agri.ai.cycle": {
-   "lastAttempt": "2026-10-09T23:21:14+07:00",
-   "lastSuccess": "2026-10-09T23:21:14+07:00",
-   "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
   },
   "port.wi.monthly": {
    "lastAttempt": "2026-11-27T09:19:55+07:00",
@@ -806,7 +779,37 @@
   },
   "power.hydro-assets": {},
   "shipping.public.daily_series": {},
-  "shipping.document.chemical": {}
+  "shipping.document.chemical": {},
+  "agri.seed": {
+   "lastAttempt": "2026-11-30T10:04:02+07:00",
+   "lastSuccess": "2026-11-30T10:04:02+07:00",
+   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+  },
+  "agri.pinksheet": {
+   "lastAttempt": "2026-11-30T10:04:03+07:00",
+   "lastSuccess": "2026-11-30T10:04:03+07:00",
+   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+  },
+  "agri.trade": {
+   "lastAttempt": "2026-11-30T10:04:04+07:00",
+   "lastSuccess": "2026-11-30T10:04:04+07:00",
+   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+  },
+  "agri.industry-financials": {
+   "lastAttempt": "2026-11-30T10:04:04+07:00",
+   "lastSuccess": "2026-11-30T10:04:04+07:00",
+   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+  },
+  "agri.static": {
+   "lastAttempt": "2026-11-30T10:04:05+07:00",
+   "lastSuccess": "2026-11-30T10:04:05+07:00",
+   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+  },
+  "agri.hot-news": {
+   "lastAttempt": "2026-11-30T10:04:06+07:00",
+   "lastSuccess": "2026-11-30T10:04:06+07:00",
+   "lastNote": "Đã dựng và kiểm chứng ngày 30/11/2026 (build_agri.py fixture, evidence.json)"
+  }
  },
  "watchers": {
   "nso.rss": {
@@ -6236,18 +6239,6 @@
    ]
   },
   {
-   "id": "agri.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: El Niño, chu kỳ heo, cao su & đất KCN, thuế TTĐB",
-   "since": "2026-11-02T13:43:48+07:00",
-   "reasons": [
-    "lịch 02/11 07:00",
-    "lịch 09/11 07:00",
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "power.company-quarterly",
    "tier": "C",
    "title": "BCTC quý các doanh nghiệp điện: doanh thu, lãi gộp, lãi ròng, biên",
@@ -6296,16 +6287,6 @@
      "what": "Một số nét chính tình hình kinh tế – xã hội tháng 10 và 10 tháng năm 2026 — https://www.nso.gov.vn/bai-top/2026/11/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-thang-10-va-10-thang-nam-2026/"
     }
    ]
-  },
-  {
-   "id": "agri.ai.cycle",
-   "tier": "D",
-   "title": "Nông nghiệp: vị trí trong chu kỳ, đọc nhanh, Catalyst/Risk",
-   "since": "2026-11-04T13:58:58+07:00",
-   "reasons": [
-    "số liệu nền đổi: enso_oni"
-   ],
-   "signals": []
   },
   {
    "id": "steel.ai.cycle",
@@ -6535,16 +6516,6 @@
    "id": "port.hot-topics",
    "tier": "C",
    "title": "Chủ đề nóng cảng: dư cung Hải Phòng, giá bốc xếp, Cần Giờ, Long Thành",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "agri.policy",
-   "tier": "C",
-   "title": "Gạo (Philippines, Indonesia, Ấn Độ), EUDR, thuế Mỹ cà phê, thuế MFN thức ăn, TTĐB, GTGT, ASF",
    "since": "2026-11-16T14:15:18+07:00",
    "reasons": [
     "lịch 16/11 07:00"
@@ -6787,5 +6758,5 @@
    ]
   }
  ],
- "updatedAt": "2026-11-30T09:14:10+07:00"
+ "updatedAt": "2026-11-30T10:04:06+07:00"
 }

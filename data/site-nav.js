@@ -2,7 +2,7 @@
    key = khóa route trong site-navigation.js (DashboardSite.href). sub/hash = mở thẳng sub-tab trong trang ngành.
    soon = ngành chưa có dashboard: hiện mờ, không bấm được. Thêm ngành mới: thêm một dòng ở đây. */
 window.FS_SITE_NAV = {
-  version: '2026-11-26',
+  version: '2026-11-30',
   groups: [
     {title: 'Ngành', items: [
       {key: 'bank', label: 'Ngân hàng'},
@@ -27,6 +27,7 @@ window.FS_SITE_NAV = {
         {key: 'shipping', label: 'Vận tải biển'},
         {key: 'aviation', label: 'Hàng không'}
       ]},
+      {key: 'agri', label: 'Nông nghiệp'},
       {key: 'rubber', label: 'Cao su'},
       {key: 'textile', label: 'Dệt may'},
       {label: 'Thủy sản', children: [
