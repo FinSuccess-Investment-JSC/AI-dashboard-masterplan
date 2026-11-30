@@ -708,3 +708,7 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - **Cập nhật:** thêm dòng kỳ mới (không ghi đè kỳ cũ) rồi chạy build + `prepare_release`.
 
 - **30/11/2026 gỡ khỏi trang** (người dùng: "ít dữ liệu quá"): bỏ thẻ ts-24, `pangasius-map.js|.css`, `world-base.js`, `data/pangasius-map.js`, mục registry. Giữ dữ liệu nguồn `data/pangasius/*.json` và `scripts/build_pangasius_map.py`, `scripts/build_world_basemap.py` (đổi OUT nếu dựng lại) để dùng khi có thêm số theo doanh nghiệp.
+
+## 55. Bỏ tab "Nguồn dữ liệu" và khối thu gọn "Nguồn …" ở mọi ngành (30/11/2026, người dùng: "xấu quắc mà cũng chẳng giải quyết được vấn đề gì")
+- **Quy tắc:** không có tab Nguồn dữ liệu (#mt8), không có khối `details` tiêu đề bắt đầu bằng "Nguồn" (Nguồn dữ liệu, kỳ quan sát và độ tin cậy · Nguồn bảng so sánh tài chính · Nguồn của dữ liệu doanh nghiệp · Nguồn & định nghĩa). Nguồn chỉ còn ở dòng "Nguồn:" dưới từng chart.
+- **Cách làm:** `scripts/sector_package/site-tidy.js` (gỡ pane/nút `[data-tab="mt8"]`, gỡ `details` có summary "Nguồn…", link cũ `#mt8` về `#mt1`; theo dõi DOM vì nhiều khối dựng muộn) + luật CSS ẩn sẵn trong `site-tidy.css` để không lóe; `scripts/sync_site_sidebar.py` chép và nạp ngay sau `site-sidebar.js` ở mọi trang. Ngành mới đừng dựng các khối này từ đầu.
