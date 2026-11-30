@@ -192,12 +192,10 @@ function overview() {
   s1.append(c1); pane.append(s1);
   if (window.AgriChain) AgriChain.mount(c1.querySelector('.nn-chain-host'));
   // 0.2 cơ cấu: tăng trưởng và quy mô
-  const s2 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Ngành lớn cỡ nào và ai sản xuất?</h3></div></header>');
+  const s2 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Khu vực nào kéo tăng trưởng nông lâm thủy sản?</h3></div></header>');
   const c2 = card('nn-03', 'Tăng trưởng giá trị tăng thêm 2025 theo khu vực', {sub: '% so năm trước · giá so sánh', source: srcOf('NSO_JAN26'), cadence: 'annual'});
-  const c3 = card('nn-04', 'Đơn vị sản xuất trong phạm vi Tổng điều tra 2025', {sub: 'số đơn vị · DN và HTX tính đến 31/12/2024', source: srcOf('NSO_CENSUS25'), cadence: 'rare'});
-  s2.append(two(c2, c3)); pane.append(s2);
+  s2.append(c2.el); pane.append(s2);
   hbar(c2.host, ['Nông lâm thủy sản', 'Nông nghiệp', 'Lâm nghiệp', 'Thủy sản'].map((p, i) => ({label: p, value: ov({product: p, metric_id: 'real_value_added_growth'}), color: i ? C.sky : C.navy})), {unit: '%', digits: 2});
-  c3.host.innerHTML = table(['Đơn vị', 'Số lượng', 'Ghi chú'], find({metric_id: 'census_scope_count'}).map(o => [esc(o.product), nf(o.value), esc(o.note.split('.')[0])]));
   // 0.3 ngành liên quan
   const s3 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.3</span><div><h3>Ngành con nào có dashboard riêng?</h3></div></header>');
   const g = el('div', 'nn-related'); RELATED.forEach(([t, h, d]) => xlink(g, h, 'Dashboard ngành', t, d)); s3.append(g); pane.append(s3);
