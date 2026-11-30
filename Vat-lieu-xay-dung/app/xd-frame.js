@@ -534,24 +534,16 @@ function cementPane(p) {
     panel('cement-m', '2.5', 'Biên gộp HT1, BCC đang cải thiện hay thu hẹp?', [gmChart(CEM, 'Biên gộp HT1, BCC theo quý (%)', 'Số hợp nhất toàn doanh nghiệp.'), revChart(CEM, 'Doanh thu thuần HT1, BCC theo quý (tỷ đồng)')]));
 }
 function stonePane(p) {
-  // 26/11/2026 (người dùng): bỏ khâu "Mỏ, giấy phép" (bảng xd-63); nguồn từng mã của bảng công suất lấy từ cột Nguồn của bảng đó.
-  const x63 = block('xd-63'), srcOfTk = t => { const tr = [...(x63?.querySelectorAll('tbody tr') || [])].find(r => r.cells[0]?.textContent.trim() === t); return tr ? tr.cells[tr.cells.length - 1].innerHTML : '<span class="xd-na">—</span>'; };
-  const cap = card(`<div class="chart-title">Công suất khai thác được phép và vùng cung ứng</div><div class="chart-sub">theo công bố doanh nghiệp · vùng theo vị trí mỏ</div><div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Mã</th><th>Công suất khai thác</th><th>Vùng</th><th>Công trình được cung ứng (có nguồn xác nhận)</th><th>Nguồn</th></tr></thead><tbody>
-    <tr><td><span class="xd-tk">VLB</span></td><td>5,7 triệu m³/năm; 5 mỏ, trữ lượng trên 86 triệu m³</td><td>Đồng Nai</td><td>Sân bay Long Thành: cấp 1,6 triệu m³</td><td>${srcOfTk('VLB')}</td></tr>
-    <tr><td><span class="xd-tk">KSB</span></td><td>Đá 2026 ~4 triệu m³; mỏ Tân Mỹ 2,2 triệu m³/năm; giấy phép mỏ Phước Vĩnh hết 6/2027</td><td>Bình Dương cũ (TP.HCM)</td><td><span class="xd-na">Chưa có nguồn xác nhận quan hệ cung ứng</span></td><td>${srcOfTk('KSB')}</td></tr>
-    <tr><td><span class="xd-tk">DHA</span></td><td>3 mỏ 1,606 triệu m³/năm; Tân Cang 3 trữ lượng 35,6 triệu m³ (2025)</td><td>Đồng Nai</td><td><span class="xd-na">Chưa có nguồn xác nhận; nhu cầu đá Long Thành ~18 triệu m³ (số 2025) là nhu cầu dự án, không phải hợp đồng của DHA</span></td><td>${srcOfTk('DHA')}</td></tr></tbody></table></div><div class="pw-src">Nguồn: cột Nguồn từng dòng</div>`);
-  x63?.remove();
+  block('xd-63')?.remove();
   // 26/11/2026 (người dùng): bỏ khâu "Giá, chi phí giao tới công trình" (giá công bố Hà Nội xd-24, giá tại công trình phía Nam xd-62,
   // biến động giá T6/2025). Giá đá 1x2, cát vàng Hà Nội vẫn ở ô số đầu tab.
   ['xd-24', 'xd-62'].forEach(id => block(id)?.remove());
   p.append(kpiTiles([kStone(), kSand(), kStoneWi(), kGm(STN, 'Biên gộp VLB + KSB + DHA', '?section=stone&g=stone-m#mt2')]) || '',
-    flow([['xd-st-stone-cap', 'Đầu vào', 'Mỏ, công suất được phép'], ['xd-st-stone-price', 'Đầu ra', 'Giá đá công bố'], ['xd-st-stone-eff', 'Kết quả', 'Biên gộp']]),
-    stage('stone-cap', 'Đầu vào', 'Mỏ, công suất được phép'),
-    panel('stone-c', '3.1', 'Doanh nghiệp đá được phép khai thác bao nhiêu, cung cho vùng nào?', cap, 'Chỉ gắn mỏ với công trình khi có nguồn xác nhận quan hệ cung ứng.'),
+    flow([['xd-st-stone-price', 'Đầu ra', 'Giá đá công bố'], ['xd-st-stone-eff', 'Kết quả', 'Biên gộp']]),
     stage('stone-price', 'Đầu ra', 'Giá đá công bố'),
-    panel('stone-p', '3.2', 'Giá đá 1x2 đang tăng hay đi ngang?', stonePriceChart()),
+    panel('stone-p', '3.1', 'Giá đá 1x2 đang tăng hay đi ngang?', stonePriceChart()),
     stage('stone-eff', 'Kết quả', 'Biên gộp'),
-    panel('stone-m', '3.3', 'Biên gộp VLB, KSB, DHA đang cải thiện hay thu hẹp?', [gmChart(STN, 'Biên gộp VLB, KSB, DHA theo quý (%)', 'Số hợp nhất toàn doanh nghiệp.'), revChart(STN, 'Doanh thu thuần VLB, KSB, DHA theo quý (tỷ đồng)')]));
+    panel('stone-m', '3.2', 'Biên gộp VLB, KSB, DHA đang cải thiện hay thu hẹp?', [gmChart(STN, 'Biên gộp VLB, KSB, DHA theo quý (%)', 'Số hợp nhất toàn doanh nghiệp.'), revChart(STN, 'Doanh thu thuần VLB, KSB, DHA theo quý (tỷ đồng)')]));
 }
 function asphaltPane(p) {
   const x22 = take('xd-22'); if (x22) x22.append(el('div', 'pw-src-note', 'SHFE là giá hợp đồng tương lai nhựa đường sàn Thượng Hải (CNY/tấn), dùng làm giá tham chiếu quốc tế; không phải giá nhà thầu mua trong nước.'));
@@ -570,9 +562,9 @@ function glassPane(p) {
     stage('glass-cap', 'Đầu vào', 'Công suất'),
     panel('glass-c', '5.1', 'VGC có công suất, kế hoạch và kết quả thế nào?', take('xd-65')),
     stage('glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'),
-    panel('glass-s', '5.2', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', [take('xd-25'), gap('chưa có giá bán kính, gạch theo kỳ.')], 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
+    panel('glass-s', '5.2', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
-    panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.'), gap('báo cáo bộ phận theo quý của VGC chưa có trong dữ liệu.')]));
+    panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
 }
 // Chính sách (sub-tab cuối): văn bản theo nhóm khâu từ data/construction/hub.json; trang Xây dựng: giao vốn, đấu thầu & PPP.
 function policyPane(p) {
@@ -809,7 +801,7 @@ function build() {
   const left = [...oldPanes.flatMap(w => [...w.children]), ...$$('#supply-world,#supply-vietnam,#supply-trade,#supply-asphalt,#supply-glass,#supply-build', p2).flatMap(w => [...w.querySelectorAll(':scope .card[data-block-id]')])].filter(n => n.matches?.('.card, [data-block-id]') && !n.closest('.ov-pane, .pp-pane'));
   if (left.length) { document.documentElement.dataset.xdLeftover = left.map(n => n.dataset.blockId || n.className).join(','); left.forEach(n => n.remove()); }
   oldPanes.forEach(w => w.remove()); oldBar?.remove();
-  $$(':scope>.section>.supply-tabs, .supply-tabs', p2).forEach(n => { if (!n.closest('.pp-pane')) { n.hidden = true; n.style.display = 'none'; } });
+  $('.supply-tabs', p2).filter(n => !n.closest('.pp-pane')).forEach(n => n.remove());
   $$('#supply-world,#supply-vietnam,#supply-trade,#supply-asphalt,#supply-glass,#supply-build', p2).forEach(n => { n.hidden = true; n.style.display = 'none'; });
   ['mt3', 'mt4', 'mt6', 'mt8', 'mt10'].forEach(k => { const p = document.getElementById('pane-' + k); if (p && p.querySelector('[data-block-id]') && VAR === 'publicbot') LOG('còn khối ở pane-' + k); p?.remove(); }); // khối chính sách cũ (xd-50) chỉ thuộc trang Đầu tư công & BOT
   // Tìm nhanh: mục của Tài chính ngành (dựng khi mở) có trong chỉ mục ngay từ đầu.
