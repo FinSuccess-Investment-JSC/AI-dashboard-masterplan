@@ -108,7 +108,7 @@ function natAvgYield(y) { const n = national(y); return n?.yield_kg_per_ha ?? nu
 /* ---------- dựng khung ---------- */
 function skeleton(pane) {
   const q = el('section', 'ov-sec rm');
-  q.innerHTML = `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Nguồn cung cao su nằm ở đâu, vùng nào cho năng suất cao và doanh nghiệp niêm yết hiện diện ở đâu?</h3></div></header>
+  q.innerHTML = `<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Nguồn cung cao su nằm ở đâu, vùng nào cho năng suất cao và doanh nghiệp niêm yết hiện diện ở đâu?</h3></div></header>
   <div class="rm-bar">
     <div class="rm-grp"><span class="rm-lbl">Phạm vi</span><div class="rm-seg" data-k="scope"></div></div>
     <div class="rm-grp"><span class="rm-lbl">Lớp dữ liệu</span><div class="rm-seg" data-k="layer"></div></div>
@@ -132,12 +132,13 @@ function skeleton(pane) {
     </aside>
   </div>
   <div class="pw-src rm-src"></div>`;
-  pane.append(q);
-  const s2 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Nguồn cung tập trung đến đâu, chênh lệch năng suất và chuyển đổi đất tác động thế nào?</h3></div></header><div class="rm-ins"></div><p class="pw-src-note">Tính tự động từ số liệu đang có trên bản đồ (quy tắc, không phải nhận định); số đổi khi dữ liệu cập nhật.</p>`);
-  const s3 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.3</span><div><h3>Số liệu vùng trồng chi tiết</h3></div></header>
+  const chain = [...pane.querySelectorAll(':scope > .ov-sec')].find(s => s.querySelector('.value-chain-card'));
+  if (chain) chain.after(q); else pane.append(q);
+  const s2 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.3</span><div><h3>Nguồn cung tập trung ở đâu, vùng nào năng suất cao và đất cao su đang chuyển đổi ra sao?</h3></div></header><div class="rm-ins"></div><p class="pw-src-note">Số trong các thẻ lấy từ dữ liệu trên bản đồ, tự đổi khi dữ liệu cập nhật.</p>`);
+  const s3 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.4</span><div><h3>Số liệu vùng trồng chi tiết</h3></div></header>
     <div class="card" data-block-id="${BLOCK.table}" data-update-kind="manual" data-cadence="yearly"><div class="rm-tblbar"><div class="rm-h4" style="margin:0"></div><button type="button" class="rm-csv pf-box">Tải CSV</button></div><div class="tbl-wrap rm-tblw"></div></div>
     <details class="dd rm-more"><summary>Từ điển dữ liệu, nguồn và dữ liệu còn thiếu</summary><div class="body"></div></details>`);
-  pane.append(s2, s3);
+  q.after(s2, s3);
   return q;
 }
 function segs(root) {
@@ -381,7 +382,7 @@ function side() {
     + k('Diện tích khai thác', nf(o?.harvested_area_ha), 'ha', fin(o?.harvested_area_ha) && fin(o?.planted_area_ha) ? pct(o.harvested_area_ha / o.planted_area_ha * 100) + ' tổng diện tích' : '')
     + k('Sản lượng', nf(o?.production_tonnes), 'tấn', fin(o?.production_tonnes) ? sg(growth(o.production_tonnes, prev?.production_tonnes)) + ' so năm trước' : '')
     + k('Năng suất', nf(o?.yield_kg_per_ha ?? yl), 'kg/ha', fin(o?.yield_kg_per_ha) ? 'theo nguồn' : fin(yl) ? 'tính = sản lượng ÷ diện tích thu hoạch' : '')
-    + `<div class="rm-kpi" style="grid-column:1/-1"><div class="l">Nhận diện qua vệ tinh (~2020)</div><div class="v">${nf(satHa)}<small>ha</small></div><div class="s">Không phải số thống kê${o && fin(o.planted_area_ha) && satHa ? ' · bằng ' + pct(satHa / o.planted_area_ha * 100, 0) + ' tổng diện tích ' + o.year : ''}${o ? ' · Nguồn số liệu: ' + srcOf(o) : ''}</div></div>`;
+    + `<div class="rm-kpi" style="grid-column:1/-1"><div class="l">Nhận diện qua vệ tinh (~2020)</div><div class="v">${nf(satHa)}<small>ha</small></div><div class="s">Không phải số thống kê${o ? ' · Nguồn số liệu: ' + srcOf(o) : ''}</div></div>`;
   rank(); share(); companies(units); history();
 }
 function rank() {
@@ -481,31 +482,20 @@ function insights() {
     const A = rs.reduce((s, x) => s + (x.o.planted_area_ha || 0), 0), P = rs.reduce((s, x) => s + (x.o.production_tonnes || 0), 0);
     const top = [...rs].sort((a, b) => (b.o.production_tonnes || 0) - (a.o.production_tonnes || 0)).slice(0, 2);
     const sa = top.reduce((s, x) => s + (x.o.planted_area_ha || 0), 0) / A * 100, sp = top.reduce((s, x) => s + (x.o.production_tonnes || 0), 0) / P * 100;
-    const hhi = rs.reduce((s, x) => s + Math.pow((x.o.production_tonnes || 0) / P * 100, 2), 0);
-    cards.push(['Mức tập trung nguồn cung', pct(sp), `${top.map(x => REG[x.r]).join(' và ')} chiếm ${pct(sa)} diện tích và ${pct(sp)} sản lượng cao su Việt Nam năm ${y}. Chỉ số HHI theo sản lượng 4 vùng: ${nf(hhi)} (trên 2.500 là tập trung cao).`, srcOf(top[0].o)]);
+    cards.push(['Mức tập trung nguồn cung', pct(sp), `${top.map(x => REG[x.r]).join(' và ')} chiếm ${pct(sa)} diện tích và ${pct(sp)} sản lượng cao su Việt Nam năm ${y}: nguồn cung phụ thuộc lớn vào thời tiết, chuyển đổi đất và tái canh ở hai vùng này.`, srcOf(top[0].o)]);
     const yl = rs.map(x => ({r: x.r, v: x.o.yield_kg_per_ha ?? (x.o.harvested_area_ha ? x.o.production_tonnes / x.o.harvested_area_ha * 1000 : null)})).filter(x => fin(x.v)).sort((a, b) => b.v - a.v);
     if (yl.length >= 2) { const hi = yl[0], lo = yl.at(-1), n = natAvgYield(y);
       cards.push(['Chênh lệch năng suất', nf(hi.v / lo.v, 2) + ' lần', `Năng suất ${REG[hi.r]} ${nf(hi.v)} kg/ha so với ${REG[lo.r]} ${nf(lo.v)} kg/ha (${y})${fin(n) ? `; bình quân cả nước ${nf(n)} kg/ha` : ''}. Quy mô diện tích không phản ánh đủ năng lực tạo sản lượng.`, srcOf(regionObs(hi.r, y))]); }
-    const n = national(y) || national(natYears('production_tonnes').at(-1));
-    if (n && fin(n.harvested_area_ha) && fin(n.production_tonnes)) {
-      const d = n.production_tonnes * 0.05;
-      cards.push(['Độ nhạy theo năng suất', '±' + nf(d) + ' tấn', `Với diện tích thu hoạch ${nf(n.harvested_area_ha)} ha (${n.year}), năng suất thay đổi 5% làm sản lượng thay đổi khoảng ${nf(d)} tấn (= diện tích thu hoạch × năng suất × 5%).`, srcOf(n)]);
-    }
   }
-  const satVN = G?.sat.countries.VNM, nl = national(natYears('planted_area_ha').at(-1));
-  if (fin(satVN) && nl) cards.push(['Vệ tinh so với thống kê', pct(satVN / nl.planted_area_ha * 100, 0), `Ảnh vệ tinh (~2020) nhận diện ${nf(satVN)} ha cao su ở Việt Nam, bằng ${pct(satVN / nl.planted_area_ha * 100, 0)} tổng diện tích thống kê năm ${nl.year}. Chênh lệch gồm vườn non/bệnh bị bỏ sót, khác năm quan sát và nhầm lẫn phân loại.`, link(G.meta.sat.url, 'Zenodo 21439869') + ' · ' + srcOf(nl)]);
   const lp = LAND.filter(p => fin(p.rubber_area_affected_ha) || fin(p.project_area_ha));
   if (lp.length) {
     const by = {}; lp.forEach(p => { by[p.status] = (by[p.status] || 0) + (fin(p.rubber_area_affected_ha) ? p.rubber_area_affected_ha : p.project_area_ha); });
-    const tapped = lp.filter(p => p.tapped_before === true && fin(p.rubber_area_affected_ha));
-    const yy = regYears('yield_kg_per_ha').at(-1), dnbY = yy ? regionObs('dnb', yy)?.yield_kg_per_ha : null;
-    const lost = tapped.length && fin(dnbY) ? tapped.reduce((s, p) => s + p.rubber_area_affected_ha, 0) * dnbY / 1000 : null;
     cards.push(['Chuyển đổi đất cao su', nf(lp.reduce((s, p) => s + (fin(p.rubber_area_affected_ha) ? p.rubber_area_affected_ha : p.project_area_ha), 0)) + ' ha',
       `${lp.length} dự án có văn bản: ` + Object.entries(by).map(([k, v]) => `${STATUS[k]?.l || k} ${nf(v)} ha`).join('; ') + '.'
-      + (fin(lost) ? ` Nếu phần đất đang khai thác (${nf(tapped.reduce((s, p) => s + p.rubber_area_affected_ha, 0))} ha) chuyển hết, sản lượng tiềm năng mất khoảng ${nf(lost)} tấn/năm theo năng suất Miền Nam ${yy}.` : '')
       + ' Tác động với cổ đông còn phụ thuộc bồi thường, dòng tiền khai thác mất đi và tỷ lệ sở hữu tại dự án mới.', 'Tài liệu doanh nghiệp, quyết định của cơ quan nhà nước (từng dự án)']);
   }
-  const gvr = COS.find(c => c.ticker === 'GVR'), nv = national(natYears('planted_area_ha').at(-1));
+  // GVR so với cả nước cùng năm; năm đó chưa có số cả nước thì không hiện thẻ.
+  const gvr = COS.find(c => c.ticker === 'GVR'), nv = gvr?.area_by_country ? national(+gvr.area_by_country.year) : null;
   if (gvr?.area_by_country && fin(gvr.area_by_country.VN) && nv) cards.push(['Quy mô GVR trong nguồn cung', pct(gvr.area_by_country.VN / nv.planted_area_ha * 100),
     `Diện tích GVR tại Việt Nam ${nf(gvr.area_by_country.VN)} ha (${gvr.area_by_country.year}) so với tổng diện tích cả nước ${nf(nv.planted_area_ha)} ha (${nv.year}); GVR còn ${nf(gvr.area_by_country.foreign ?? null)} ha ở Lào, Campuchia. Số GVR đã gồm công ty con (PHR, DPR, TRC…), không cộng thêm.`, srcOf(gvr.area_by_country)]);
   host.innerHTML = cards.map(([t, b, p, s]) => `<div class="card"><h4>${esc(t)}</h4><div class="big">${b}</div><p>${esc(p)}</p><div class="src">Nguồn: ${s}</div></div>`).join('') || '<p class="rm-empty">Chưa đủ dữ liệu để tính.</p>';
