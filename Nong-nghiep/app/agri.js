@@ -2,7 +2,7 @@
    Câu hỏi khi mở trang: thay đổi đến từ diện tích, năng suất, lượng, giá hay cơ cấu? Doanh thu tăng ở công đoạn nào, ai hưởng lợi?
    Dữ liệu nào sắp công bố có thể xác nhận/bác bỏ nhận định?
    - Tổng quan ngành: Đánh giá ngành (app/sector-assessment.js, data/sector-assessment/agri.json) · công tắc phạm vi Trồng trọt / Nông–lâm–thủy sản
-     + ô số · 00 Bản đồ ngành · 01 Chuỗi giá trị theo mặt hàng (bấm khâu) · 02 Triển vọng (giả thuyết, lịch dữ liệu).
+     + ô số · 00 Bản đồ ngành (0.1 ma trận chuỗi giá trị 9 nông sản: app/agri-chain.js) · 02 Triển vọng (giả thuyết, lịch dữ liệu).
    - Bức tranh ngành: 01 Toàn ngành · 02 Sản xuất & vùng · 03 Giá & đầu vào · 04 Xuất nhập khẩu · 05 Cung cầu & mùa vụ · 06 Chăn nuôi, thủy sản, lâm nghiệp · 07 Chính sách.
    - Tài chính ngành: app/agri-finance.js (01), 02 Doanh nghiệp niêm yết (thẻ theo công đoạn, so sánh, độ nhạy), 03 Định giá (app/peer-valuation.js).
    Chỉ mô tả dữ liệu; nhận định đầu tư thuộc analyst. Liên kết sâu: ?sub=<khóa>&crop=<mặt hàng>&tk=<mã>#mtN.
@@ -178,67 +178,19 @@ function drawKpis() {
   const bt = $('#pane-mt2 .pp-tab[data-sub="broad"]'); if (bt) bt.classList.toggle('nn-dim', state.scope === 'crop');
 }
 
-// Chuỗi giá trị theo mặt hàng: khâu, ai trả tiền, đơn vị tính giá, ràng buộc, ai chịu hàng loại/tồn kho, mã niêm yết liên quan.
-const CHAINS = {
-  rice: {name: 'Lúa gạo', nodes: [
-    ['in', 'Đầu vào', 'Giống, phân bón, thuốc BVTV, nước, máy', {pay: 'Nông hộ (tiền mặt hoặc mua chịu vật tư đến cuối vụ)', unit: 'đồng/kg giống, đồng/bao phân', cons: 'Đại lý vật tư bán chịu, thu khi bán lúa', risk: 'Đại lý chịu nợ khó đòi khi mất mùa', tk: ['NSC', 'SSC', 'LTG'], link: ['Phân bón', '../Phan-bon/']}],
-    ['farm', 'Nông hộ · HTX', 'Lúa tươi tại ruộng theo vụ (đông xuân, hè thu, thu đông, mùa)', {pay: 'Thương lái hoặc doanh nghiệp bao tiêu', unit: 'đồng/kg lúa tươi theo giống', cons: 'Hợp đồng cánh đồng lớn hoặc bán tự do; thu hoạch dồn theo vụ', risk: 'Nông hộ chịu trừ cân độ ẩm, tạp chất', tk: ['LTG', 'TAR'], link: ['Sản xuất & vùng', '?sub=prod#mt2']}],
-    ['col', 'Thu gom · sấy · xay xát', 'Lúa khô, gạo lứt nguyên liệu', {pay: 'Nhà máy lau bóng, doanh nghiệp xuất khẩu', unit: 'đồng/kg gạo nguyên liệu', cons: 'Tỷ lệ thu hồi xay xát quyết định giá vốn', risk: 'Thương lái, nhà máy chịu tồn kho ngắn hạn', tk: ['VSF', 'TAR'], link: ['Giá trong nước', '?sub=price#mt2']}],
-    ['proc', 'Chế biến · kho', 'Lau bóng, phân loại theo % tấm, đóng bao', {pay: 'Nhà nhập khẩu (L/C), G2G hoặc thương mại', unit: 'USD/tấn FOB theo % tấm, gạo thơm', cons: 'Vốn lưu động vay ngắn hạn; hợp đồng giao theo lô', risk: 'Doanh nghiệp xuất khẩu chịu tồn kho, chênh giá ký – giao; tấm, cám là phụ phẩm', tk: ['TAR', 'VSF', 'LTG'], link: ['Xuất khẩu', '?sub=trade&crop=rice#mt2']}],
-    ['out', 'Bán nội địa · xuất khẩu', 'Philippines, Indonesia, Trung Quốc, châu Phi; nội địa', {pay: 'Nhà nhập khẩu; nhà bán lẻ trong nước', unit: 'USD/tấn FOB/CIF; đồng/kg bán lẻ', cons: 'Hạn ngạch, thuế nhập khẩu và điều kiện chất lượng của nước mua', risk: 'Biến động chính sách nước nhập (Ấn Độ, Philippines)', tk: [], link: ['Cung cầu gạo', '?sub=balance#mt2']}]]},
-  coffee: {name: 'Cà phê', nodes: [
-    ['in', 'Đầu vào', 'Phân bón, nước tưới, lao động thu hái', {pay: 'Nhà vườn', unit: 'đồng/kg phân, đồng/công', cons: 'Tưới mùa khô; tái canh vườn già', risk: 'Nhà vườn chịu rủi ro hạn, giá phân', tk: [], link: ['Đầu vào', '?sub=price#mt2']}],
-    ['farm', 'Nhà vườn Tây Nguyên', 'Cà phê quả tươi, nhân xô (Robusta chủ yếu)', {pay: 'Đại lý thu gom, doanh nghiệp', unit: 'đồng/kg nhân xô, theo giá London', cons: 'Thu hái tháng 10–1; có thể ký gửi chốt giá sau', risk: 'Nhà vườn giữ hàng chờ giá chịu rủi ro giá', tk: [], link: ['Vùng trọng điểm', '?sub=prod#mt2']}],
-    ['col', 'Đại lý · thu gom', 'Tạm trữ, phơi sấy, ký gửi', {pay: 'Doanh nghiệp xuất khẩu, rang xay', unit: 'đồng/kg; trừ lùi theo độ ẩm, tạp chất', cons: 'Vốn ngắn hạn; hàng ký gửi chưa chốt giá', risk: 'Đại lý chịu chênh giá ký gửi và hàng không đạt', tk: [], link: ['Giá thế giới', '?sub=price#mt2']}],
-    ['proc', 'Doanh nghiệp xuất khẩu · chế biến', 'Nhân xanh theo sàng/grade; rang xay; hòa tan', {pay: 'Nhà rang xay, thương nhân quốc tế', unit: 'USD/tấn = London ± chênh lệch (basis) theo grade', cons: 'Phòng hộ trên sàn; giao theo tháng hợp đồng', risk: 'Doanh nghiệp chịu basis, tồn kho, chi phí vốn; lợi nhuận có thể đi ngược giá', tk: [], link: ['Đơn giá xuất khẩu', '?sub=trade&crop=coffee#mt2']}],
-    ['out', 'Xuất khẩu · nội địa', 'EU, Mỹ, Nhật, Đức, Ý; tiêu dùng trong nước', {pay: 'Nhà nhập khẩu, chuỗi bán lẻ', unit: 'USD/tấn FOB; đồng/kg bán lẻ', cons: 'Quy định truy xuất (EUDR) khi áp dụng', risk: 'Dịch chuyển cơ cấu thị trường/chủng loại làm đơn giá tổng hợp đổi', tk: [], link: ['Cân đối cà phê', '?sub=balance#mt2']}]]},
-  fruit: {name: 'Rau quả', nodes: [
-    ['in', 'Đầu vào', 'Giống, phân bón, thuốc BVTV, xử lý ra hoa', {pay: 'Nhà vườn, doanh nghiệp tự trồng', unit: 'đồng/cây, đồng/kg phân', cons: 'Vườn sầu riêng 4–5 năm mới cho trái', risk: 'Nhà vườn chịu rủi ro thời tiết, dịch hại', tk: ['HAG', 'HNG'], link: ['Phân bón', '../Phan-bon/']}],
-    ['farm', 'Nhà vườn · trang trại', 'Trái tươi theo loại A/B; mã vùng trồng', {pay: 'Thương lái (mua cả vườn hoặc theo kg), doanh nghiệp', unit: 'đồng/kg tại vườn theo loại', cons: 'Vùng trồng phải có mã để xuất chính ngạch', risk: 'Nhà vườn/thương lái chịu hàng không đạt loại', tk: ['HAG', 'HNG'], link: ['Sản xuất', '?sub=prod#mt2']}],
-    ['col', 'Thu gom · cơ sở đóng gói', 'Phân loại, xử lý, đóng thùng', {pay: 'Nhà nhập khẩu, đầu mối cửa khẩu', unit: 'đồng/kg; USD/thùng', cons: 'Cơ sở đóng gói có mã; kiểm dịch', risk: 'Cơ sở chịu hàng loại, hàng chờ thông quan', tk: [], link: ['Tiếp cận thị trường', '?sub=policy#mt2']}],
-    ['proc', 'Tươi · đông lạnh · chế biến', 'Trái tươi, cấp đông, sấy, nước ép', {pay: 'Nhà nhập khẩu', unit: 'USD/tấn theo dạng sản phẩm', cons: 'Kho lạnh, logistics; nghị định thư theo mặt hàng–thị trường', risk: 'Doanh nghiệp chịu đình chỉ mã, trả hàng', tk: [], link: ['Xuất khẩu', '?sub=trade#mt2']}],
-    ['out', 'Thị trường', 'Trung Quốc (64,8% kim ngạch rau quả 10T/2026), Mỹ, Hàn, EU', {pay: 'Nhà nhập khẩu, chuỗi bán lẻ', unit: 'USD/tấn FOB/CIF', cons: 'SPS, MRL, mã vùng trồng', risk: 'Tập trung một thị trường', tk: [], link: ['Thị trường rau quả', '?sub=trade#mt2']}]]},
-  sugar: {name: 'Mía đường', nodes: [
-    ['in', 'Đầu vào', 'Giống mía, phân bón, cơ giới hóa', {pay: 'Nông dân; nhà máy ứng vốn đầu tư vùng nguyên liệu', unit: 'đồng/ha đầu tư', cons: 'Hợp đồng đầu tư – bao tiêu', risk: 'Nhà máy chịu nợ ứng trước khi nông dân bỏ mía', tk: ['SBT', 'LSS', 'SLS', 'QNS'], link: ['Dashboard Đường', '../Sugar/']}],
-    ['farm', 'Nông dân trồng mía', 'Mía cây theo vụ ép', {pay: 'Nhà máy đường', unit: 'đồng/tấn mía tại ruộng, quy về chữ đường (CCS) chuẩn', cons: 'Thu hoạch theo lịch ép của nhà máy', risk: 'Nông dân chịu trừ CCS thấp, tạp chất', tk: ['SBT', 'LSS'], link: ['Sản xuất', '?sub=prod#mt2']}],
-    ['col', 'Vận chuyển · cân', 'Mía về nhà máy trong 24–48 giờ', {pay: 'Nhà máy (hoặc nông dân tự chở)', unit: 'đồng/tấn', cons: 'Mía để lâu mất chữ đường', risk: 'Hao hụt chữ đường', tk: [], link: ['Dashboard Đường', '../Sugar/']}],
-    ['proc', 'Nhà máy ép · tinh luyện', 'Đường thô, tinh luyện; mật rỉ, bã mía', {pay: 'Doanh nghiệp thực phẩm, đồ uống; nhà phân phối', unit: 'đồng/kg đường; tỷ lệ thu hồi tấn mía/tấn đường', cons: 'Công suất và số ngày chạy theo vụ; bã mía phát điện', risk: 'Nhà máy chịu tồn kho đường cuối vụ', tk: ['SBT', 'QNS', 'LSS', 'SLS'], link: ['Giá đường', '?sub=price#mt2']}],
-    ['out', 'Tiêu thụ', 'Công nghiệp nước giải khát, bánh kẹo; bán lẻ; xuất khẩu', {pay: 'Khách công nghiệp, nhà phân phối', unit: 'đồng/kg; so với giá đường thế giới No.11/No.5', cons: 'Đường nhập khẩu, hạn ngạch thuế quan, thuế phòng vệ', risk: 'Đường nhập lậu, giá thế giới', tk: [], link: ['Dashboard Đường', '../Sugar/']}]]},
-};
 const CROPS = [['rice', 'Lúa gạo'], ['coffee', 'Cà phê'], ['fruit', 'Rau quả'], ['sugar', 'Mía đường']];
-function chainView(host) {
-  host.innerHTML = '';
-  const bar = el('div', 'nn-crops'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Mặt hàng');
-  CROPS.forEach(([k, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.dataset.crop = k; b.setAttribute('aria-pressed', String(k === state.crop)); bar.append(b); });
-  const ch = CHAINS[state.crop], wrap = el('div', 'nn-chain'), det = el('div', 'nn-node-det');
-  wrap.setAttribute('aria-label', `Chuỗi giá trị ${ch.name}: ${ch.nodes.map(n => n[1]).join(' → ')}`);
-  ch.nodes.forEach(([id, t, sub, info], i) => {
-    if (i) wrap.append(el('span', 'nn-chain-ar', '→'));
-    const n = el('button', 'nn-node', `<small>${i + 1}</small><b>${esc(t)}</b><span>${esc(sub)}</span>${info.tk.length ? `<em>${info.tk.join(' · ')}</em>` : ''}`);
-    n.type = 'button'; n.dataset.id = id; wrap.append(n);
-  });
-  const show = id => {
-    const [ , t, , x] = ch.nodes.find(n => n[0] === id);
-    $$('.nn-node', wrap).forEach(n => n.classList.toggle('on', n.dataset.id === id));
-    det.innerHTML = `<h4>${esc(t)}</h4><dl><div><dt>Ai trả tiền</dt><dd>${esc(x.pay)}</dd></div><div><dt>Tính giá theo</dt><dd>${esc(x.unit)}</dd></div><div><dt>Ràng buộc mua/bán</dt><dd>${esc(x.cons)}</dd></div><div><dt>Ai chịu hàng loại, tồn kho</dt><dd>${esc(x.risk)}</dd></div>`
-      + `<div><dt>Mã liên quan</dt><dd>${x.tk.length ? x.tk.map(c => `<a href="?sub=listed&tk=${c}#mt14">${c}</a>`).join(' ') : 'Chưa gắn được mã niêm yết có nguồn'}</dd></div></dl><a class="nn-node-go" href="${x.link[1]}">${esc(x.link[0])} →</a>`;
-  };
-  wrap.addEventListener('click', e => { const n = e.target.closest('.nn-node'); if (n) show(n.dataset.id); });
-  bar.addEventListener('click', e => { const b = e.target.closest('[data-crop]'); if (!b) return; state.crop = b.dataset.crop; setParam('crop', state.crop); chainView(host); });
-  host.append(bar, wrap, det); show(ch.nodes[1][0]);
-}
+const CROP_KEYS = new Set(['rice', 'coffee', 'fruit', 'sugar', 'rubber', 'cashew', 'pepper', 'cassava', 'tea']);
 const RELATED = [['Chăn nuôi', '../Chan-nuoi/', 'Thức ăn, heo, gia cầm'], ['Cao su', '../Cao-su/', 'Giá cao su, vườn cây, KCN'], ['Đường', '../Sugar/', 'Mía đường, giá đường'],
   ['Cá tra', '../Ca-tra/', 'Xuất khẩu cá tra'], ['Tôm', '../Tom/', 'Xuất khẩu tôm'], ['Phân bón', '../Phan-bon/', 'Urê, DAP, NPK'], ['Sữa', '../Sua/', 'Sữa, nguyên liệu'], ['Bán lẻ', '../Ban-le/', 'Tiêu dùng thực phẩm']];
 function overview() {
   const pane = $('#nn-ov-map'); if (!pane) return;
-  // 0.1 chuỗi tổng quát
-  const s1 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Tiền đi từ đâu tới đâu trong chuỗi nông sản?</h3></div></header>');
-  const c1 = el('div', 'card nn-map'); c1.dataset.blockId = 'nn-02'; c1.dataset.updateKind = 'static'; c1.dataset.cadence = 'rare';
-  const STEPS = [['Đầu vào', 'Giống · phân bón · thuốc BVTV · thức ăn · nước · điện', 'NSC, SSC, LTG · Phân bón: DPM, DCM'], ['Hộ · HTX · trang trại', `${nf(ov({product: 'Trang trại'}), 0)} trang trại, ${nf(ov({product: 'HTX NLTS'}), 0)} HTX trong phạm vi Tổng điều tra 2025`, 'HAG, HNG, GVR, PHR, DPR, TRC'],
-    ['Thu gom & sơ chế', 'Thương lái, đại lý, sấy, xay xát, đóng gói', 'TAR, VSF'], ['Chế biến & kho', 'Xay xát, rang xay, ép mía, chế biến mủ, kho lạnh', 'SBT, QNS, LSS, SLS, PAN, CAP'], ['Bán nội địa · xuất khẩu', `XK nông lâm thủy sản 10T/2026 ${nf(ov({product: 'Nông lâm thủy sản', metric_id: 'export_value', source_id: 'MAE_OCT26'}) / 1e9, 2)} tỷ USD`, 'Bán lẻ: MWG, MSN · Xuất khẩu']];
-  c1.innerHTML = `<div class="chart-title">Chuỗi giá trị nông sản và vị trí doanh nghiệp niêm yết</div><div class="nn-chain nn-chain-static" aria-label="${STEPS.map(s => s[0]).join(' → ')}">${STEPS.map((s, i) => `${i ? '<span class="nn-chain-ar">→</span>' : ''}<div class="nn-node"><small>${i + 1}</small><b>${s[0]}</b><span>${esc(s[1])}</span><em>${esc(s[2])}</em></div>`).join('')}</div>`
-    + `<div class="pw-src">Nguồn: ${srcOf('NSO_CENSUS25')}; ${srcOf('MAE_OCT26')}; mô hình doanh nghiệp theo BCTC, báo cáo thường niên</div>`;
+  // 0.1 ma trận chuỗi giá trị 9 nông sản (app/agri-chain.js + app/agri-chain-data.js, 30/11/2026)
+  const s1 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Ngành trồng trọt kiếm tiền ở khâu nào, ai tham gia, biến số nào quyết định lợi nhuận?</h3></div></header>');
+  const c1 = el('div', 'card nn-map'); c1.dataset.blockId = 'nn-02'; c1.dataset.updateKind = 'static'; c1.dataset.cadence = 'rare'; c1.id = 'nn-chain';
+  c1.innerHTML = `<div class="chart-title">Chuỗi giá trị nông nghiệp Việt Nam · 9 nông sản</div><div class="chart-sub">Bấm tên nông sản để mở sơ đồ chi tiết · chọn mã để xem công đoạn doanh nghiệp tham gia · chọn biến số để xem tác động</div><div class="nn-chain-host"></div>`
+    + `<div class="pw-src">Nguồn: số liệu ${srcOf('NSO_JAN26')}; ${srcOf('NSO_YB25')}; ${SRC.customs}; ${SRC.wb} · doanh nghiệp theo BCTC, báo cáo thường niên; sàn, trạng thái giao dịch kiểm VNDirect ${dL(window.AGRI_CHAIN?.statusCheckedAt || '')}</div>`;
   s1.append(c1); pane.append(s1);
+  if (window.AgriChain) AgriChain.mount(c1.querySelector('.nn-chain-host'));
   // 0.2 cơ cấu: tăng trưởng và quy mô
   const s2 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Ngành lớn cỡ nào và ai sản xuất?</h3></div></header>');
   const c2 = card('nn-03', 'Tăng trưởng giá trị tăng thêm 2025 theo khu vực', {sub: '% so năm trước · giá so sánh', source: srcOf('NSO_JAN26'), cadence: 'annual'});
@@ -249,12 +201,6 @@ function overview() {
   // 0.3 ngành liên quan
   const s3 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.3</span><div><h3>Ngành con nào có dashboard riêng?</h3></div></header>');
   const g = el('div', 'nn-related'); RELATED.forEach(([t, h, d]) => xlink(g, h, 'Dashboard ngành', t, d)); s3.append(g); pane.append(s3);
-  // 01 chuỗi giá trị theo mặt hàng
-  const pc = $('#nn-ov-chain');
-  const s4 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">1.1</span><div><h3>Mỗi khâu: ai trả tiền, tính giá theo gì, ai chịu tồn kho?</h3></div></header>');
-  const c4 = el('div', 'card'); c4.dataset.blockId = 'nn-05'; c4.dataset.updateKind = 'static'; c4.dataset.cadence = 'rare';
-  c4.innerHTML = '<div class="chart-title">Chuỗi giá trị theo mặt hàng · bấm khâu để xem chi tiết</div><div class="nn-chain-host"></div><div class="pw-src">Nguồn: mô tả cơ chế từ thông lệ ngành, BCTC và báo cáo thường niên doanh nghiệp; không có số định lượng</div>';
-  s4.append(c4); pc.append(s4); chainView(c4.querySelector('.nn-chain-host'));
   outlook();
 }
 // 02 Triển vọng: giả thuyết cạnh tranh và lịch dữ liệu sắp công bố.
@@ -492,7 +438,7 @@ const PIC = {
       chart(H[1], 'nn-40p-' + k1, L.map(mL), [{name: 'Đơn giá (USD/tấn)', color: C.gold, values: L.map(m => val(k, m, 'px'))}], {unit: 'USD/tấn', zeroBase: false});
       chart(H[2], 'nn-40v-' + k1, L.map(mL), [{name: 'Kim ngạch (triệu USD)', color: C.navy, kind: 'bar', values: L.map(m => val(k, m))}], {unit: 'triệu USD', digits: 1, native: 'bar'});
     };
-    seg(c1, 'Mặt hàng', Object.entries(CU).map(([k, [, n]]) => [k, n]), k1, k => { k1 = k; if (CHAINS[k]) state.crop = k; setParam('crop', k); d1(); d1b(); }); d1();
+    seg(c1, 'Mặt hàng', Object.entries(CU).map(([k, [, n]]) => [k, n]), k1, k => { k1 = k; if (CROP_KEYS.has(k)) state.crop = k; setParam('crop', k); d1(); d1b(); }); d1();
     dlBtn(c1, 'xuat-khau-thang.csv', () => { const [k, n] = CU[k1]; return [['thang', 'mat_hang', 'luong_nghin_tan', 'don_gia_usd_tan', 'kim_ngach_trieu_usd', 'ban_cong_bo'], recs(k).map(r => [r.date, n, r.qty, r.px, r.value, r.status])]; });
     stage(p, 'trade', 'bridge', 'Cầu nối', 'Lượng vs giá');
     const q2 = panel('·', 'Cà phê 10 tháng: lượng tăng 18,7% sao kim ngạch giảm 5%?');
@@ -772,7 +718,7 @@ function asof() {
     fin: () => F ? `BCTC đến ${qL(F.periods.at(-1))} · tải ${dL(F.captured)}` : '', listed: () => { const v = window.COMPANY_VALUATION?.companies?.SBT?.date; return `BCTC ${F ? qL(F.periods.at(-1)) : ''}${v ? ' · P/E ' + dL(v) : ''}`; }};
   $$('[data-asof]').forEach(n => { try { n.textContent = t[n.dataset.asof] ? 'Dữ liệu mới nhất: ' + t[n.dataset.asof]() : ''; } catch (e) { n.textContent = ''; } });
 }
-window.AgriKit = {OBS, find, one, PIC, CHAINS};
+window.AgriKit = {OBS, find, one, PIC};
 function init() {
   drawKpis(); overview(); asof();
   $$('.nn-scope [data-scope]').forEach(b => b.addEventListener('click', () => { state.scope = b.dataset.scope; setParam('scope', state.scope === 'broad' ? 'broad' : null); drawKpis(); }));
@@ -783,7 +729,7 @@ function init() {
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if ($(`.majorpane[data-tab="${TAB_ALIAS[h] || h}"]`)) showTab(h); else if (h) { const t = document.getElementById(h); if (t) { const pn = t.closest('.pp-pane'); if (pn?.dataset.sub) { showTab('mt2'); showPic(pn.dataset.sub); } t.scrollIntoView({behavior: 'smooth', block: 'start'}); } } });
   // Đường dẫn sâu: ?sub=<khóa>#mt2 (Bức tranh), ?sub=sector|listed|valuation#mt14, ?ov=map|chain|outlook|data#mt1.
   const sub = URLP.get('sub') || '', hash = TAB_ALIAS[location.hash.slice(1)] || location.hash.slice(1), finSub = ['sector', 'listed', 'valuation'].includes(sub);
-  showOv(['map', 'chain', 'outlook'].includes(URLP.get('ov')) ? URLP.get('ov') : 'map');
+  showOv(['map', 'outlook'].includes(URLP.get('ov')) ? URLP.get('ov') : 'map');
   showPic(finSub ? 'all' : sub || 'all', !finSub);
   if (finSub && sub !== 'valuation') showFin(sub);
   try { window.PeerValuation?.auto?.(); } catch (e) { console.error(e); }
@@ -796,7 +742,7 @@ function init() {
 // Điều hướng nội bộ không tải lại trang: đọc lại sub/crop/tk/hash.
 function route() {
   const P = new URLSearchParams(location.search), sub = P.get('sub') || '', h = TAB_ALIAS[location.hash.slice(1)] || location.hash.slice(1);
-  if (P.get('crop') && CHAINS[P.get('crop')]) state.crop = P.get('crop');
+  if (P.get('crop') && CROP_KEYS.has(P.get('crop'))) state.crop = P.get('crop');
   if (['sector', 'listed', 'valuation'].includes(sub)) { showTab('mt14'); if (sub === 'valuation') $('#pane-mt14 [data-sub="valuation"]')?.click(); else showFin(sub, false);
     const tk = (P.get('tk') || '').toUpperCase(); if (tk) setTimeout(() => document.getElementById('nn-co-' + tk)?.scrollIntoView({behavior: 'smooth', block: 'center'}), 300); return; }
   if (h === 'mt2' || PIC[sub]) { showTab('mt2'); showPic(PIC[sub] ? sub : 'all', false); window.scrollTo({top: $('#pane-mt2').offsetTop - 80, behavior: 'smooth'}); return; }

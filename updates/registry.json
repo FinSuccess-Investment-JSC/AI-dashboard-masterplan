@@ -10509,7 +10509,7 @@
    "id": "agri.static",
    "tier": "C",
    "status": "manual",
-   "title": "Nông nghiệp · chuỗi giá trị, giả thuyết, lịch dữ liệu, chính sách",
+   "title": "Nông nghiệp · ma trận chuỗi giá trị 9 nông sản, giả thuyết, lịch dữ liệu, chính sách",
    "schedule": {
     "type": "none"
    },
@@ -10520,15 +10520,14 @@
    },
    "where": {
     "page": "Nong-nghiep/index.html",
-    "file": "Nong-nghiep/app/agri.js",
+    "file": "Nong-nghiep/app/agri-chain-data.js",
     "blocks": [
-     "nn-05",
      "nn-06",
      "nn-07",
      "nn-70"
     ]
    },
-   "how": "Sửa CHAINS, HYP, lịch và danh mục chính sách trong Nong-nghiep/app/agri.js khi người dùng yêu cầu",
+   "how": "Sửa Nong-nghiep/app/agri-chain-data.js (công đoạn, doanh nghiệp, tác động biến số; kiểm sàn/trạng thái mã qua VNDirect /v4/stocks) và HYP, chính sách trong Nong-nghiep/app/agri.js khi người dùng yêu cầu",
    "gates": [
     "Văn bản có link và ngày hiệu lực"
    ]
