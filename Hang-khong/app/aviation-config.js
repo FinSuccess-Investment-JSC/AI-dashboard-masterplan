@@ -87,54 +87,45 @@ window.PKG = {
   charts: [
     {id: 'hkChain', type: 'html',
       src: [['Cường Anh Eco-Writer – Chuỗi giá trị ngành Hàng không (06/08/2025)', 'https://cuonganhecowriter.substack.com/p/chuoi-gia-tri-nganh-hang-khong'], SHS],
-      method: 'Sơ đồ định tính. Mũi tên liền biểu thị luồng cung ứng và vận chuyển. Nét đứt biểu thị hạ tầng và dịch vụ hỗ trợ hãng bay. Cơ chế thanh toán thực tế tùy biểu giá, hợp đồng và nhà ga.',
-      render: () => `<div class="hk-chain">
-        <div class="hk-chain-flow" role="group" aria-label="Luồng cung ứng và vận chuyển">
-          <section class="hk-chain-node">
-            <h4>Nguồn lực khai thác</h4>
-            <ul><li>Tàu bay và hợp đồng thuê</li><li>Nhiên liệu, bảo dưỡng</li><li>Phi công, tiếp viên</li></ul>
-            <a href="#rf-q-fuel">Giá nhiên liệu và tỷ giá <span aria-hidden="true">›</span></a>
-          </section>
-          <span class="hk-chain-arrow" aria-hidden="true"></span>
-          <section class="hk-chain-node hk-chain-airline">
-            <div class="hk-chain-heading"><h4>Hãng bay</h4><b>HVN · VJC</b></div>
-            <p>Vé, dịch vụ phụ trợ và cước vận chuyển hàng.</p>
-            <a href="#rf-mt14-sector">Doanh thu, biên và dòng tiền <span aria-hidden="true">›</span></a>
-          </section>
-          <span class="hk-chain-arrow" aria-hidden="true"></span>
-          <section class="hk-chain-node">
-            <h4>Khách hàng</h4>
-            <ul><li><strong>Hành khách</strong> mua vé, hành lý, chọn chỗ.</li><li><strong>Chủ hàng</strong> trả cước trực tiếp hoặc qua forwarder.</li></ul>
-            <a href="#rf-q-carried">Lưu lượng hành khách <span aria-hidden="true">›</span></a>
-          </section>
-        </div>
-        <div class="hk-chain-support">
-          <h4>Hạ tầng và dịch vụ phục vụ chuyến bay</h4>
-          <div class="hk-chain-services">
-            <section class="hk-chain-node">
-              <div class="hk-chain-heading"><h5>Khai thác cảng</h5><b>ACV</b></div>
-              <p>Hãng trả phí cất hạ cánh. Phí phục vụ hành khách thường thu qua vé.</p>
-              <a href="#rf-q-acv">Lượt khách qua cảng <span aria-hidden="true">›</span></a>
-            </section>
-            <section class="hk-chain-node">
-              <div class="hk-chain-heading"><h5>Phục vụ mặt đất</h5><b>SGN</b></div>
-              <p>Hãng trả theo dịch vụ và số chuyến trong hợp đồng.</p>
-              <a href="#rf-q-svc">Doanh thu dịch vụ <span aria-hidden="true">›</span></a>
-            </section>
-            <section class="hk-chain-node">
-              <div class="hk-chain-heading"><h5>Nhà ga hàng hóa</h5><b>SCS · NCT</b></div>
-              <p>Hãng hoặc khách hàng logistics trả phí xử lý, lưu kho.</p>
-              <a href="#rf-q-scs">Sản lượng và doanh thu/tấn <span aria-hidden="true">›</span></a>
-            </section>
-            <section class="hk-chain-node">
-              <div class="hk-chain-heading"><h5>Bán lẻ và ẩm thực</h5><b>AST · SAS</b></div>
-              <p>Hành khách chi tiêu tại nhà ga có điểm bán.</p>
-              <a href="#rf-q-svc">Kết quả nhóm dịch vụ <span aria-hidden="true">›</span></a>
-            </section>
-          </div>
-        </div>
-        <p class="hk-chain-legend"><span>Cung ứng và vận chuyển</span><span>Hạ tầng và dịch vụ hỗ trợ</span></p>
-      </div>`},
+      method: 'Sơ đồ định tính, hãng bay ở trung tâm. Mũi tên liền biểu thị luồng cung ứng và vận chuyển. Nét đứt chỉ quan hệ trong hệ sinh thái dịch vụ, không phải luồng thanh toán. Cơ chế thanh toán thực tế tùy biểu giá, hợp đồng và nhà ga.',
+      render: () => {
+        // Icon SVG nét mảnh 24×24, dùng currentColor.
+        const I = {
+          res: '<path d="M4 20V9l5-3v14M9 20V4h7v16M16 20v-7h4v7M2 20h20M11.5 8h2M11.5 11h2M11.5 14h2"/>',
+          plane: '<path d="M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5v2l7.5-2.5v4.2L8.5 20.7V22l3.5-1 3.5 1v-1.3l-2-1.5V15l7.5 2.5z"/>',
+          people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.3c3 .1 5.5 2.4 5.5 5.7"/>',
+          tower: '<path d="M8 21h8M10 21l.8-9M14 21l-.8-9M7 8h10l-1.5 4h-7zM9.5 8l.5-3h4l.5 3M12 2v3"/>',
+          truck: '<path d="M2 16V7h11v9M13 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/><path d="M2 16h2.7M8.3 16h6.4M18.3 16H20"/>',
+          box: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9M7.5 5.2l9 4.5"/>',
+          shop: '<path d="M4 10v10h16V10M3 6l1.5-3h15L21 6v1.5a2.5 2.5 0 0 1-4.5 1.5 2.5 2.5 0 0 1-4.5 0 2.5 2.5 0 0 1-4.5 0A2.5 2.5 0 0 1 3 7.5z"/><path d="M10 20v-5h4v5"/>'
+        };
+        const ic = k => `<svg class="hk-ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+        const tk = t => `<span class="hk-tk">${t}</span>`;
+        const link = (h, t) => `<a href="${h}">${t} <span aria-hidden="true">›</span></a>`;
+        const main = (cls, lab, icon, title, tks, txt, links) => `<section class="hk-vn ${cls}"><p class="hk-lab">${lab}</p><div class="hk-vh">${ic(icon)}<h4>${title}</h4>${tks ? `<span class="hk-tks">${tks}</span>` : ''}</div><p class="hk-txt">${txt}</p><nav class="hk-lk">${links}</nav></section>`;
+        const sup = (icon, title, tks, txt, h, t) => `<section class="hk-vs"><span class="hk-drop" aria-hidden="true"></span><div class="hk-vh">${ic(icon)}<h5>${title}</h5><span class="hk-tks">${tks}</span></div><p class="hk-txt">${txt}</p><nav class="hk-lk">${link(h, t)}</nav></section>`;
+        const arrow = '<span class="hk-arr" aria-hidden="true"><svg viewBox="0 0 40 12" preserveAspectRatio="none"><line x1="0" y1="6" x2="33" y2="6"/><path d="M31 1.5 39 6l-8 4.5z"/></svg></span>';
+        return `<div class="hk-vc">
+  <div class="hk-flow" role="group" aria-label="Luồng giá trị chính: nguồn lực khai thác, hãng bay, khách hàng">
+    ${main('', 'Đầu vào · Nguồn lực khai thác', 'res', 'Nguồn lực khai thác', '', 'Tàu bay, nhiên liệu, bảo dưỡng và nhân sự vận hành.', link('#rf-q-fuel', 'Giá nhiên liệu và tỷ giá'))}
+    ${arrow}
+    ${main('hk-hero', 'Trung tâm chuỗi giá trị', 'plane', 'Hãng bay', tk('HVN') + tk('VJC'), 'Bán vé, dịch vụ phụ trợ và vận chuyển hàng hóa.', link('#rf-mt14-sector', 'Doanh thu, biên và dòng tiền'))}
+    ${arrow}
+    ${main('', 'Đầu ra · Nguồn cầu', 'people', 'Khách hàng', '', 'Hành khách và chủ hàng tạo nhu cầu vận chuyển.', link('#rf-q-carried', 'Lưu lượng hành khách') + link('#rf-q-cargo', 'Hàng hóa'))}
+  </div>
+  <div class="hk-stem" aria-hidden="true"></div>
+  <div class="hk-sup" role="group" aria-label="Hạ tầng và dịch vụ hỗ trợ chuyến bay">
+    <p class="hk-sup-t">Hạ tầng và dịch vụ hỗ trợ chuyến bay</p>
+    <div class="hk-sup-g">
+      ${sup('tower', 'Khai thác cảng', tk('ACV'), 'Khai thác sân bay, thu phí phục vụ hành khách và cất hạ cánh.', '#rf-q-acv', 'Lượt khách qua cảng')}
+      ${sup('truck', 'Phục vụ mặt đất', tk('SGN'), 'Phục vụ hành khách, hành lý và khai thác tàu bay tại mặt đất.', '#rf-q-svc', 'Doanh thu dịch vụ')}
+      ${sup('box', 'Nhà ga hàng hóa', tk('SCS') + tk('NCT'), 'Xử lý, lưu kho và luân chuyển hàng hóa hàng không.', '#rf-q-scs', 'Sản lượng và doanh thu/tấn')}
+      ${sup('shop', 'Bán lẻ và ẩm thực', tk('AST') + tk('SAS'), 'Phục vụ nhu cầu mua sắm và ăn uống tại sân bay.', '#rf-q-svc', 'Kết quả nhóm dịch vụ')}
+    </div>
+  </div>
+  <p class="hk-leg"><span class="hk-leg-s">Luồng cung ứng và vận chuyển</span><span class="hk-leg-d">Hạ tầng và dịch vụ hỗ trợ</span></p>
+</div>`;
+      }},
     {id: 'hkModels', type: 'html', src: [SHS, VND, ['Cục Hàng không – đội tàu 15/10/2026', CAA10[1]]],
       method: 'Sơ đồ định tính: các khối nối bằng công thức (×, =) hoặc mũi tên, không vẽ theo tỷ trọng vì doanh nghiệp không công bố đủ số tách mảng theo quý. Màu: xanh ngọc = lưu lượng, xanh đậm = doanh thu, đỏ = chi phí, vàng = gắn với USD/VND.',
       render: e => {

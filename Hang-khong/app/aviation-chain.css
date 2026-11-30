@@ -1,190 +1,86 @@
-.hk-chain {
-  --hk-chain-ink: #1d2678;
-  --hk-chain-line: #b6c3d7;
-  padding: 6px 0 12px;
+/* Hàng không · 0.1 Chuỗi giá trị (30/11/2026): Hub-and-Spoke hai tầng, hãng bay ở trung tâm.
+   Tầng 1: Nguồn lực khai thác → Hãng bay → Khách hàng (lưới 3fr | mũi tên | 4fr | mũi tên | 3fr, mũi tên SVG giãn theo cột).
+   Tầng 2: bốn dịch vụ hỗ trợ; đường nét đứt từ đáy hãng bay (tâm 50%) xuống thanh ngang chung rồi rẽ xuống từng ô (vuông góc, CSS, tự co theo khung). */
+.hk-vc{--hk-navy:#252B70;--hk-navy2:#20265F;--hk-light:#EEF3FC;--hk-supbg:#F5F7FB;--hk-line:#DCE3EF;--hk-ink:#303B50;--hk-ink2:#64748B;--hk-link:#427C83;--hk-gap:16px;
+  position:relative;padding:4px 0 0;color:var(--hk-ink)}
+.hk-flow{display:grid;grid-template-columns:minmax(0,3fr) 40px minmax(0,4fr) 40px minmax(0,3fr);align-items:center}
+.hk-vn{position:relative;display:flex;flex-direction:column;gap:6px;min-height:140px;padding:14px 16px;border:1px solid #C9D6EE;border-radius:12px;background:var(--hk-light);transition:border-color .15s,background-color .15s}
+.hk-vn:hover{border-color:#8FA3D6;background:#E7EEFB}
+.hk-lab{margin:0;font:600 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--hk-ink2)}
+.hk-vh{display:flex;align-items:center;gap:8px;min-width:0}
+.hk-vh h4,.hk-vh h5{margin:0;font-weight:650;color:var(--hk-navy);line-height:1.25}
+.hk-vh h4{font-size:16px}.hk-vh h5{font-size:15px}
+.hk-ico{flex:0 0 auto;width:26px;height:26px;fill:none;stroke:var(--hk-navy);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hk-tks{display:inline-flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+.hk-tk{display:inline-block;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid var(--hk-line);font:650 12px/1.4 Inter,system-ui,sans-serif;color:var(--hk-navy);letter-spacing:.02em}
+.hk-txt{margin:0;font-size:13.5px;line-height:1.5;color:var(--hk-ink)}
+.hk-lk{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:auto}
+.hk-lk a{font-size:12.5px;font-weight:600;color:var(--hk-link);text-decoration:underline;text-underline-offset:3px;padding:2px 0}
+.hk-lk a:focus-visible{outline:2px solid var(--hk-navy);outline-offset:2px}
+/* Hero: hãng bay */
+.hk-vn.hk-hero{min-height:158px;padding:18px 20px;border-color:var(--hk-navy2);background:linear-gradient(160deg,#2A3180 0%,var(--hk-navy) 55%,var(--hk-navy2) 100%);color:#fff}
+.hk-vn.hk-hero:hover{border-color:#0f1440;background:linear-gradient(160deg,#2E3688 0%,#272E77 55%,#1d235a 100%)}
+.hk-hero .hk-lab{color:#C9D0F2}.hk-hero .hk-vh h4{font-size:23px;font-weight:700;color:#fff}.hk-hero .hk-ico{width:30px;height:30px;stroke:#fff}
+.hk-hero .hk-tk{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35);color:#fff;font-size:12.5px}
+.hk-hero .hk-txt{color:#E6E9F8;font-size:14px}.hk-hero .hk-lk a{color:#fff}
+/* Mũi tên luồng chính */
+.hk-arr{display:block;height:12px;padding:0 3px}.hk-arr svg{display:block;width:100%;height:12px;overflow:visible}
+.hk-arr line{stroke:var(--hk-navy);stroke-width:2}.hk-arr path{fill:var(--hk-navy)}
+/* Cuống nét đứt từ đáy hãng bay (tâm lưới 3|4|3 = 50%) xuống thanh ngang */
+.hk-stem{position:relative;height:26px}
+.hk-stem::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed #8FA3D6}
+/* Tầng hỗ trợ */
+.hk-sup{padding:12px 16px 16px;border:1px solid var(--hk-line);border-radius:14px;background:var(--hk-supbg)}
+.hk-sup-t{margin:0 0 22px;height:18px;font:650 13px/18px Inter,system-ui,sans-serif;color:var(--hk-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(50% - 12px)}
+.hk-sup-g{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--hk-gap)}
+.hk-vs{position:relative;display:flex;flex-direction:column;gap:6px;min-height:118px;padding:12px 14px;border:1px solid var(--hk-line);border-radius:10px;background:#fff;transition:border-color .15s,background-color .15s}
+.hk-vs:hover{border-color:#9FB0D9;background:#FBFCFF}
+.hk-vs .hk-ico{width:24px;height:24px}
+.hk-vs .hk-txt{font-size:13px}
+/* Thanh ngang chung + nhánh xuống từng ô (nằm trong khoảng trống phía trên lưới) */
+.hk-sup-g::before{content:"";position:absolute;top:-12px;left:12.5%;right:12.5%;margin:0 calc(var(--hk-gap) * -.375);border-top:1.5px dashed #8FA3D6}
+.hk-drop{position:absolute;left:50%;top:-13px;height:13px;border-left:1.5px dashed #8FA3D6}
+.hk-sup{position:relative}
+/* nối cuống qua phần tiêu đề tới thanh ngang: padding 12 + tiêu đề 18 + khoảng 22 − 12 = 40px */
+.hk-sup::before{content:"";position:absolute;left:50%;top:-1px;height:41px;border-left:1.5px dashed #8FA3D6}
+/* Chú giải góc trái dưới, cùng hàng với dòng Nguồn ở góc phải */
+.hk-leg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 -20px;font-size:11.5px;color:var(--hk-ink2);line-height:20px}
+.hk-leg span::before{content:"";display:inline-block;width:22px;margin-right:6px;vertical-align:middle}
+.hk-leg-s::before{border-top:2px solid var(--hk-navy)}.hk-leg-d::before{border-top:1.5px dashed #8FA3D6}
+[data-block-id="hk-01"] > .pw-src{margin-top:0;padding-left:46%}
+/* Máy tính bảng: tầng hỗ trợ 2 × 2, bỏ nhánh từng ô, giữ cuống xuống khung */
+@media (max-width:1100px){
+  .hk-flow{grid-template-columns:minmax(0,3fr) 30px minmax(0,4fr) 30px minmax(0,3fr)}
+  .hk-vn{padding:12px 13px}.hk-vn.hk-hero{padding:16px}
+  .hk-sup-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hk-sup-g::before,.hk-drop,.hk-sup::before{display:none}
+  .hk-sup-t{margin-bottom:12px;max-width:none}
 }
-
-.hk-chain-flow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1.12fr) 30px minmax(0, 1fr);
-  align-items: stretch;
+/* Điện thoại: luồng dọc, mũi tên xoay xuống; tầng hỗ trợ một cột */
+@media (max-width:700px){
+  .hk-flow{grid-template-columns:minmax(0,1fr)}
+  .hk-arr{justify-self:center;width:34px;height:30px;padding:0;transform:rotate(90deg)}
+  .hk-arr svg{height:12px;margin-top:9px}
+  .hk-vn,.hk-vn.hk-hero{min-height:0}
+  .hk-sup-g{grid-template-columns:minmax(0,1fr)}
+  .hk-leg{margin-bottom:6px}
+  [data-block-id="hk-01"] > .pw-src{padding-left:0}
 }
-
-.hk-chain-node {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  min-width: 0;
-  padding: 16px;
-  border: 1px solid #e2e7f1;
-  border-radius: 12px;
-  background: #fff;
-}
-
-.hk-chain-flow > .hk-chain-node {
-  position: relative;
-  background: #f6f8fd;
-}
-
-.hk-chain-flow > .hk-chain-airline {
-  z-index: 1;
-  background: #e9f8f8;
-  border-color: #97d4d6;
-}
-
-.hk-chain-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 8px;
-}
-
-.hk-chain-node h4,
-.hk-chain-node h5,
-.hk-chain-support > h4 {
-  margin: 0;
-  color: var(--hk-chain-ink);
-  font-size: 14px;
-  line-height: 1.35;
-}
-
-.hk-chain-airline h4 {
-  font-size: 18px;
-}
-
-.hk-chain-heading > b {
-  color: var(--hk-chain-ink);
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.hk-chain-node p,
-.hk-chain-node ul {
-  margin: 0;
-  color: #39455a;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.hk-chain-node ul {
-  padding-inline-start: 16px;
-}
-
-.hk-chain-node a {
-  align-self: flex-start;
-  margin-top: auto;
-  padding-block: 4px;
-  color: #2938a8;
-  font-size: 12px;
-  font-weight: 650;
-  line-height: 1.4;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.hk-chain-node a:focus-visible {
-  outline: 2px solid #2938a8;
-  outline-offset: 3px;
-}
-
-.hk-chain-arrow {
-  position: relative;
-  align-self: center;
-  height: 2px;
-  background: var(--hk-chain-line);
-}
-
-.hk-chain-arrow::after {
-  position: absolute;
-  top: -3px;
-  right: 4px;
-  width: 6px;
-  height: 6px;
-  border: solid var(--hk-chain-line);
-  border-width: 2px 2px 0 0;
-  content: '';
-  transform: rotate(45deg);
-}
-
-.hk-chain-support {
-  position: relative;
-  margin-top: 27px;
-  padding: 14px;
-  border: 1px dashed var(--hk-chain-line);
-  border-radius: 12px;
-  background: #f6f8fc;
-}
-
-.hk-chain-airline::after {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  height: 28px;
-  border-inline-start: 1px dashed var(--hk-chain-line);
-  content: '';
-}
-
-.hk-chain-support > h4 {
-  margin-bottom: 12px;
-}
-
-.hk-chain-services {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.hk-chain-services .hk-chain-node {
-  padding: 12px;
-}
-
-.hk-chain-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 16px;
-  margin: 12px 0 0;
-  color: #596272;
-  font-size: 11px;
-}
-
-.hk-chain-legend span::before {
-  display: inline-block;
-  width: 14px;
-  margin-inline-end: 5px;
-  border-top: 1px solid currentColor;
-  vertical-align: middle;
-  content: '';
-}
-
-.hk-chain-legend span:last-child::before {
-  border-top-style: dashed;
-}
-
-@media (max-width: 960px) {
-  .hk-chain-services {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 650px) {
-  .hk-chain-flow,
-  .hk-chain-services {
-    grid-template-columns: 1fr;
-  }
-
-  .hk-chain-arrow {
-    justify-self: center;
-    width: 16px;
-    margin: 8px 0;
-    transform: rotate(90deg);
-  }
-
-  .hk-chain-airline::after {
-    content: none;
-  }
-
-  .hk-chain-support {
-    margin-top: 16px;
-  }
-}
+/* Tinh chỉnh 30/11: nhãn trên một dòng; hãng bay cao hơn hai ô bên; mã cổ phiếu tầng dưới xuống dòng riêng dưới tiêu đề */
+.hk-lab{text-transform:none;letter-spacing:.01em;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hk-vn{min-height:138px}.hk-vn.hk-hero{min-height:178px}
+.hk-vs .hk-vh{flex-wrap:wrap;row-gap:4px}.hk-vs .hk-tks{order:3;flex-basis:100%;margin-left:32px}
+.hk-vs{min-height:0}
+/* CSS chung của trang ép màu chữ <p>, <a> trong .card → ghi đè riêng cho ô hãng bay (nền navy) */
+.hk-vc .hk-vn.hk-hero .hk-lab{color:#C9D0F2!important}
+.hk-vc .hk-vn.hk-hero .hk-txt{color:#E6E9F8!important}
+.hk-vc .hk-vn.hk-hero .hk-vh h4{color:#fff!important}
+.hk-vc .hk-vn.hk-hero .hk-lk a{color:#fff!important}
+.hk-vc .hk-vn.hk-hero .hk-tk{color:#fff!important}
+.hk-vc .hk-lk a{color:var(--hk-link)}
+/* Tỷ lệ hero ~10–15%: cả hàng cao theo ô lớn nhất, hai ô bên thụt 10px trên và dưới */
+.hk-flow{align-items:stretch}
+.hk-flow > .hk-vn{margin-block:10px}.hk-flow > .hk-vn.hk-hero{margin-block:0;min-height:150px}
+.hk-arr{align-self:center}
+@media (max-width:700px){.hk-flow > .hk-vn{margin-block:0}}
+@media (max-width:1100px){.hk-lab{white-space:normal;overflow:visible}}
