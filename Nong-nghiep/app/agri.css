@@ -368,3 +368,13 @@
 .nn-map,.ac{min-width:0;max-width:100%}
 .ac-scroll{max-width:100%}
 .ac-grid{grid-template-columns:180px repeat(4,minmax(140px,1fr)) minmax(160px,1fr);min-width:1000px}
+/* 30/11/2026: sửa chữ đè ở cột nông sản (số liệu xuống dòng, không tràn sang cột bên) */
+.ac-grid{grid-template-columns:210px repeat(4,minmax(140px,1fr)) minmax(160px,1fr);min-width:1030px}
+.ac-c{min-width:0;overflow-wrap:anywhere}
+.ac-ks{gap:5px}
+.ac-k{display:grid;grid-template-columns:1fr auto;column-gap:6px;white-space:normal;line-height:1.3}
+.ac-k span{grid-column:1/-1;overflow:visible;text-overflow:clip}
+.ac-k b{margin-left:0;white-space:nowrap}
+.ac-k em{white-space:nowrap;text-align:right}
+.ac-st ul{padding-right:14px}
+.ac-tk{white-space:nowrap}
