@@ -96,8 +96,10 @@ def check(r):
                 F(f'Tổng quan: số thẻ {nums} phải là 00, 01, …')
             if any(not i['sub'] for i in nav['items']):
                 F('Tổng quan: thẻ thiếu dòng phụ <small>')
-            if nav['items'] and 'Bản đồ ngành' not in nav['items'][0]['label']:
-                W(f"Tổng quan: thẻ 00 nên là Bản đồ ngành (đang là {nav['items'][0]['label']})")
+            # §42.2 (người dùng chốt 30/11/2026): đúng hai thẻ 00 Bản đồ ngành · 01 Triển vọng; thẻ phụ cũ thành section trong Bản đồ.
+            labels = [i['label'] for i in nav['items']]
+            if len(labels) != 2 or 'Bản đồ ngành' not in labels[0] or 'Triển vọng' not in labels[1]:
+                F(f'Tổng quan: thẻ {labels} phải đúng [Bản đồ ngành, Triển vọng]')
     # Bức tranh ngành: pp-nav 01…; mỗi sub-tab có tiêu đề, ngày dữ liệu, ô số, câu hỏi đánh số, chart chính, không thẻ trôi
     bt = tab.get('Bức tranh ngành')
     if bt:
