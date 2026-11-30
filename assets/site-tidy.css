@@ -13,3 +13,5 @@ h3.subhead.sub~p.subsub,            /* Đường: ghi chú dưới tiêu đề n
 .fsv-note,                          /* bảng nhiệt: "Mỗi ô = tháng đó so với cùng tháng…" */
 .pf-note                            /* Viễn thông: "Bấm mã để bỏ khỏi hoặc thêm vào rổ…" */
 {display:none!important}
+/* Bỏ tab "Nguồn dữ liệu" và khối "Nguồn dữ liệu, kỳ quan sát…" (30/11/2026); site-tidy.js gỡ hẳn các khối "Nguồn …" theo chữ. */
+.majorpane[data-tab="mt8"],nav.majortabs [data-tab="mt8"],.tabbtn[data-tab="mt8"],details.rf-sources,details.comparison-source{display:none!important}

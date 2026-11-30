@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 TPL = ROOT / 'scripts' / 'sector_package'
-FILES = ['site-sidebar.js', 'site-sidebar.css', 'site-tidy.css']  # site-tidy.css: tiêu đề gọn, bỏ câu hỏi phụ
+FILES = ['site-sidebar.js', 'site-sidebar.css', 'site-tidy.css', 'site-tidy.js']  # site-tidy.css: tiêu đề gọn, bỏ câu hỏi phụ
 SKIP = {'duong'}  # trang chuyển hướng sang Sugar/
 NAV = re.compile(r'<script src="((?:\.\./)?(?:app|assets)/)site-navigation\.js[^"]*"[^>]*></script>')
 CSS = re.compile(r'<link rel="stylesheet" href="(?:\.\./)?(?:app|assets)/site-navigation\.css[^"]*">')
@@ -45,6 +45,10 @@ def main():
         if 'site-tidy.css' not in s:
             t = re.search(r'<link rel="stylesheet" href="[^"]*site-sidebar\.css[^"]*">', s)
             s = s[:t.end()] + f'\n<link rel="stylesheet" href="{prefix}site-tidy.css">' + s[t.end():]
+            changed = True
+        if 'site-tidy.js' not in s:
+            t = re.search(r'<script src="[^"]*site-sidebar\.js[^"]*"></script>', s)
+            s = s[:t.end()] + f'\n<script src="{prefix}site-tidy.js"></script>' + s[t.end():]
             changed = True
         if changed:
             if '\r' in s:
