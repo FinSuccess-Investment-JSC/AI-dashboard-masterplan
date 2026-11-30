@@ -1,7 +1,7 @@
 /* Pháp lý theo văn bản — module dùng chung cho ngành "nhiều luật" (27/11/2026; gom từ Dau-khi/app/oil-legal.js, Bat-dong-san/app/re-legal.js).
    Mỗi trang khai báo window.SECTOR_LEGAL = {event, SUM, RECENT, LAWS, NODE_LAWS, LAW_TAG} trong app/legal-config.js, nạp trước file này.
    - Tab Chính sách (#mt4): tóm tắt 3–5 dòng đầu mỗi sub-tab (#of-mt4-<k>), bảng "Mới duyệt gần đây" ở sub-tab docs.
-   - Tổng quan › 00 Bản đồ ngành: bảng "Khung pháp lý chính" dưới chuỗi giá trị; nhãn văn bản có màu gắn thẳng lên từng khâu của sơ đồ
+   - Tổng quan › 00 Bản đồ ngành: bảng "Khung pháp lý chính" dưới chuỗi giá trị (hoặc trước phần tử C.lawsBefore, vd. Dệt may: đầu Bức tranh ngành › Chính sách); nhãn văn bản có màu gắn thẳng lên từng khâu của sơ đồ
      (svg.vc2 .vc-node[data-id]); chú giải văn bản trên sơ đồ; rê chuột là lớp phụ; bấm nhãn/tên văn bản sang sub-tab.
    Không thêm số: mọi số nằm trong legal-config.js, đã có nguồn trên trang hoặc đoạn trích ở evidence.json. */
 (() => {
@@ -43,11 +43,17 @@ function split() {
     const s0 = body.querySelector(':scope > .re-sum'); const after = [...body.querySelectorAll(':scope > .re-lg-card')].pop() || s0; after ? after.after(c) : body.prepend(c);
   });
 }
+// Bảng "Khung pháp lý chính": mặc định cuối Tổng quan › 00 Bản đồ ngành (dưới sơ đồ chuỗi giá trị).
+// C.lawsBefore (selector) đặt bảng ngay trước phần tử đó, vd. Dệt may: đầu Bức tranh ngành › Chính sách, trên thanh văn bản (30/11/2026).
 function overview() {
-  const host = $(BODY('mt1', 'map')); if (!host || host.querySelector('.re-legal-map') || !LAWS.length) return;
-  host.append(el('div', 'card of-wide re-legal-map', `<h3>Khung pháp lý chính</h3><p class="chart-sub">Nhãn màu trên sơ đồ chuỗi giá trị phía trên cho biết văn bản nào quy định khâu nào · rê chuột để làm nổi khâu hoặc văn bản · bấm nhãn hoặc tên văn bản để xem chi tiết</p>
+  if (!LAWS.length || $('.re-legal-map')) return;
+  const at = C.lawsBefore ? $(C.lawsBefore) : null, host = at ? null : $(BODY('mt1', 'map')); if (!at && !host) return;
+  const sub = at ? 'Các văn bản chi phối ngành và khâu chịu tác động · bấm tên văn bản để mở chi tiết ở thanh văn bản bên dưới'
+    : 'Nhãn màu trên sơ đồ chuỗi giá trị phía trên cho biết văn bản nào quy định khâu nào · rê chuột để làm nổi khâu hoặc văn bản · bấm nhãn hoặc tên văn bản để xem chi tiết';
+  const card = el('div', 'card of-wide re-legal-map', `<h3>Khung pháp lý chính</h3><p class="chart-sub">${sub}</p>
     <div class="tablewrap"><table class="lg-tbl" data-no-fold><thead><tr><th>Văn bản</th><th>Số hiệu</th><th>Hiệu lực</th><th>Quy định gì</th><th>Khâu</th><th>Mã liên quan</th><th>Trạng thái</th></tr></thead><tbody>${LAWS.map(([n, so, eff, what, stage, st, k, who]) =>
-      `<tr data-law="${k}"><td>${link(`<b>${n}</b>`, k)}</td><td>${so}</td><td>${eff}</td><td>${what}</td><td>${stage}</td><td>${who}</td><td><span class="re-st ${(ST[st] || ST.on)[1]}">${(ST[st] || ST.on)[0]}</span></td></tr>`).join('')}</tbody></table></div>`));
+      `<tr data-law="${k}"><td>${link(`<b>${n}</b>`, k)}</td><td>${so}</td><td>${eff}</td><td>${what}</td><td>${stage}</td><td>${who}</td><td><span class="re-st ${(ST[st] || ST.on)[1]}">${(ST[st] || ST.on)[0]}</span></td></tr>`).join('')}</tbody></table></div>`);
+  if (at) at.before(card); else host.append(card);
   linkChain();
 }
 function linkChain(tries = 0) {
