@@ -242,13 +242,6 @@ function buildTab(key) {
     const p = el('div', 'pp-pane rf-pane'); p.id = `rf-${key}-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
     const asof = key === 'mt2' && ASOF[s.k] ? `<span class="pp-asof">Dữ liệu mới nhất: ${esc(ASOF[s.k])}</span>` : '';
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${lab}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div><div class="rf-hr">${asof}<a class="rf-permalink" href="?sub=${s.k}#${key}" title="Link trực tiếp tới mục này">Link mục ↗</a></div>`));
-    { const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(sp => { const c = kpi(sp); if (c) g.append(c); }); if (key === 'mt2') (KT[s.k] || []).forEach(t => g.append(t));
-      [...g.children].slice(4).forEach(n => n.remove()); if (g.children.length) p.append(g); }
-    if (s.flow) {
-      const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
-      bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#rf-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
-      p.append(bar);
-    }
     let qn = 0;
     s.items.forEach(it => {
       if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
