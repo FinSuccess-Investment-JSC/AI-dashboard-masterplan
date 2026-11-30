@@ -5,11 +5,9 @@
      thiếu thì lấy <body data-sector>. Không dựa riêng vào data-sector vì nhiều trang chép khung Bán lẻ vẫn mang "retail".
      (Dự phòng: window.SECTOR_ASSESSMENT[<khóa>] nếu trang còn nạp file .js cũ.)
    - Nội dung: điểm + quan điểm ngành (Tích cực / Trung lập / Tiêu cực), luận điểm, catalyst quan trọng.
-   - Chỉnh trên web: ?edit=1 bật nút "Chỉnh đánh giá" (nhớ trên trình duyệt; ?edit=0 tắt).
-       · "Lưu nháp": IndexedDB `finsuccess-research` (store entries, id "<sector>:assessment:config") — chỉ trình duyệt đó.
-       · "Đăng lên web": ghi file JSON của ngành vào repo GitHub qua API (token GitHub của người đăng, cần quyền ghi repo
-         = quyền chỉnh). GitHub Pages dựng lại sau ~1–2 phút thì mọi người thấy. Token chỉ gửi tới api.github.com.
-       · Bản trên repo đổi rev so với lúc mở trang → hỏi trước khi ghi đè.
+   - Analyst điền trên Google Sheet chung (link: data/sector-assessment/_config.json → sheetUrl); mỗi sáng thứ Hai AI đọc sheet,
+     chạy scripts/import_assessment_sheet.py ghi file JSON của ngành và đăng. Nút gạt Khách | Analyst (hoặc ?edit=1 / ?edit=0) chỉ
+     hiện/ẩn nút "Điền trên Google Sheet"; quyền sửa do chia sẻ file Google quyết định.
    - Đích nút hành động: "?sub=<k>#mtN" (tab/sub-tab), "#<id>" (câu hỏi/thẻ/biểu đồ có id), hoặc URL http(s) ngoài. Trống → ẩn nút. */
 (() => {
 'use strict';
@@ -20,7 +18,7 @@ const DATA_URL = new URL('../../' + DATA_PATH, SCRIPT).href;
 // Repo đăng: suy từ địa chỉ GitHub Pages (<owner>.github.io/<repo>/), máy local dùng repo chính.
 const REPO = (() => { const m = location.hostname.match(/^([^.]+)\.github\.io$/i), seg = location.pathname.split('/')[1]; return m && seg ? `${m[1]}/${seg}` : 'FinSuccess-Investment-JSC/AI-dashboard-masterplan'; })();
 const BRANCH = 'main';
-const KEY = sector + ':assessment:config', VIEW_KEY = 'fs-assessment-view:' + sector, EDIT_KEY = 'fs-assessment-editor', TOKEN_KEY = 'fs-assessment-gh-token', AUTH_KEY = 'fs-assessment-analyst';
+const KEY = sector + ':assessment:config', VIEW_KEY = 'fs-assessment-view:' + sector, EDIT_KEY = 'fs-assessment-editor', TOKEN_KEY = 'fs-assessment-gh-token', AUTH_KEY = 'fs-assessment-analyst', PW_KEY = 'fs-assessment-pw';
 const STANCE = {positive: {t: 'Tích cực', icon: 'bull'}, neutral: {t: 'Trung lập', icon: 'flat'}, negative: {t: 'Tiêu cực', icon: 'bear'}};
 const CSTATUS = {upcoming: 'Sắp tới', ongoing: 'Đang diễn ra', done: 'Đã xảy ra'};
 const RATIOS = {'1-2': ['1/3 – 2/3', '1fr 2fr'], '2-3': ['2/5 – 3/5', '2fr 3fr'], '1-1': ['1/2 – 1/2', '1fr 1fr'], '1-3': ['1/4 – 3/4', '1fr 3fr']};
@@ -75,40 +73,32 @@ const ssGet = k => { try { return sessionStorage.getItem(k); } catch (e) { retur
 const ssSet = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* chế độ riêng tư */ } };
 
 const qs = new URLSearchParams(location.search);
-if (qs.get('edit') === '1') lsSet(EDIT_KEY, '1'); else if (qs.get('edit') === '0') { lsSet(EDIT_KEY, null); lsSet(AUTH_KEY, null); lsSet(TOKEN_KEY, null); ssSet(TOKEN_KEY, null); }
-/* Chỉ analyst được cấp quyền mới chỉnh (30/11/2026): ?edit=1 chỉ hiện nút "Đăng nhập analyst". Analyst dán token GitHub;
-   trang hỏi api.github.com xem tài khoản có quyền ghi repo (permissions.push) không — có mới mở khung chỉnh. Kiểm lại mỗi lần
-   mở trang (token hết hạn / bị thu quyền → khóa). Quyền cấp ở GitHub: thêm analyst vào repo với quyền Write. */
+if (qs.get('edit') === '1') lsSet(EDIT_KEY, '1'); else if (qs.get('edit') === '0') { lsSet(EDIT_KEY, null); lsSet(AUTH_KEY, null); lsSet(PW_KEY, null); ssSet(PW_KEY, null); }
+// Bản trước (30/11/2026) đăng nhập bằng token/mật khẩu: xóa dấu vết còn lưu trên trình duyệt.
+[TOKEN_KEY, AUTH_KEY, PW_KEY].forEach(k => lsSet(k, null)); ssSet(PW_KEY, null);
+/* Analyst điền Đánh giá ngành trên Google Sheet chung (30/11/2026, người dùng chọn): ai được chia sẻ quyền sửa file thì điền được,
+   mỗi sáng thứ Hai AI đọc sheet và ghi data/sector-assessment/<khóa>.json (scripts/import_assessment_sheet.py). Trang không còn
+   khung chỉnh trên web; chế độ Analyst chỉ hiện nút mở sheet. Link sheet ở data/sector-assessment/_config.json (`sheetUrl`). */
+const CONFIG_URL = new URL('../../data/sector-assessment/_config.json', SCRIPT).href;
+let SHEET_URL = '';
+fetch(CONFIG_URL, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).then(j => { SHEET_URL = String(j.sheetUrl || ''); if (root) render(); }).catch(() => {});
 const wantEdit = () => lsGet(EDIT_KEY) === '1';
-const token = () => ssGet(TOKEN_KEY) || lsGet(TOKEN_KEY) || '';
-let analyst = null;  // {login} khi GitHub đã xác nhận quyền ghi
-try { const a = JSON.parse(lsGet(AUTH_KEY) || 'null'); if (a?.login && token()) analyst = a; } catch (e) { /* bỏ */ }
-const canEdit = () => wantEdit() && !!analyst;
-async function verify(tok) {
-  const h = {'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + tok, 'X-GitHub-Api-Version': '2022-11-28'};
-  const [u, r] = await Promise.all([fetch('https://api.github.com/user', {headers: h}), fetch(`https://api.github.com/repos/${REPO}`, {headers: h})]);
-  if (u.status === 401 || r.status === 401) throw new Error('Token không hợp lệ hoặc đã hết hạn.');
-  if (!r.ok) throw new Error('Tài khoản này không xem được repo ' + REPO + '.');
-  const user = await u.json().catch(() => ({})), repo = await r.json().catch(() => ({})), p = repo.permissions || {};
-  if (!(p.push || p.maintain || p.admin)) throw new Error(`Tài khoản ${user.login || ''} chưa được cấp quyền ghi repo ${REPO}.`);
-  return {login: user.login || 'analyst', at: new Date().toISOString()};
-}
-function signOut() { analyst = null; lsSet(AUTH_KEY, null); lsSet(TOKEN_KEY, null); ssSet(TOKEN_KEY, null); if (root) render(); syncMode(); }
+const canEdit = wantEdit;
+const current = () => published;  // bản nháp trình duyệt của khung chỉnh cũ không còn dùng
+const viewMode = cfg => { const v = lsGet(VIEW_KEY); return v === 'compact' || v === 'full' ? v : cfg.view.mode === 'compact' ? 'compact' : 'full'; };
 
-/* Nút gạt Khách | Analyst trên đầu mỗi trang ngành (30/11/2026): Analyst = bật chế độ chỉnh (chưa đăng nhập thì mở hộp
-   đăng nhập, hủy thì về Khách); Khách = chỉ xem (giữ đăng nhập để bật lại không phải nhập token). */
+/* Nút gạt Khách | Analyst trên đầu mỗi trang ngành: Analyst = hiện nút "Điền trên Google Sheet"; Khách = chỉ xem. */
 // Nhãn vẽ bằng CSS (content: attr) để labels-vi.js không đổi "Analyst" thành "Chuyên viên".
 let modeEl;
 function syncMode() {
   if (!modeEl) return;
   const on = canEdit();
   modeEl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.m === 'analyst') === on)));
-  modeEl.title = on ? 'Chế độ analyst · ' + analyst.login : 'Chế độ khách (chỉ xem)';
+  modeEl.title = on ? 'Chế độ analyst: điền trên Google Sheet' : 'Chế độ khách (chỉ xem)';
 }
 function setMode(m) {
-  if (m === 'guest') { lsSet(EDIT_KEY, null); if (root) render(); syncMode(); return; }
-  lsSet(EDIT_KEY, '1');
-  if (analyst) { if (root) render(); syncMode(); } else openLogin();
+  lsSet(EDIT_KEY, m === 'analyst' ? '1' : null);
+  if (root) render(); syncMode();
 }
 function mountMode() {
   if (modeEl || document.querySelector('.sa-mode')) return;
@@ -119,11 +109,6 @@ function mountMode() {
   const theme = bar.querySelector('.fs-theme'); if (theme) theme.before(modeEl); else bar.append(modeEl);
   syncMode();
 }
-// Kiểm lại quyền mỗi lần mở trang.
-if (wantEdit() && analyst) verify(token()).then(a => { analyst = a; lsSet(AUTH_KEY, JSON.stringify(a)); }).catch(() => signOut());
-const current = () => draft?.config ? normalize(draft.config) : published;
-const viewMode = cfg => { const v = lsGet(VIEW_KEY); return v === 'compact' || v === 'full' ? v : cfg.view.mode === 'compact' ? 'compact' : 'full'; };
-
 /* ---------- Đích nội bộ ---------- */
 function targets() {
   const out = [];
@@ -182,7 +167,6 @@ function render() {
   const noScore = cfg.score == null || cfg.score === '' || isNaN(Number(cfg.score));
   const scoreHtml = noScore ? '<span class="sa-noscore">Chưa chấm điểm</span>' : `<b>${fmtScore(cfg.score)}</b><span>/${esc(cfg.scoreMax || 10)}</span>`;
   const ill = cfg.status !== 'official' ? '<span class="sa-tag sa-tag-ill" title="Nội dung minh họa, chưa phải đánh giá chính thức">Minh họa</span>' : '';
-  const isDraft = !!draft?.config, stale = isDraft && hasPublished && draft.baseRev !== published.rev;
   const meta = [v.showPeriod && cfg.period ? `Kỳ đánh giá: <b>${esc(cfg.period)}</b>` : '', cfg.updated ? `Cập nhật: <b>${esc(dmy(cfg.updated))}</b>` : ''].filter(Boolean).join('<br>');
   const list = cfg.theses.filter(t => !t.hidden && (t.title || t.text));
   const items = list.map(t => {
@@ -198,269 +182,27 @@ function render() {
     const s = srcLine(c);
     return `<li class="sa-citem" data-id="${esc(c.id)}">${badge(c.sign)}<div class="sa-body"><div class="sa-ttl">${c.when ? `<span class="sa-when">${esc(dmy(c.when))}</span>` : ''}${esc(c.title)}${c.status && CSTATUS[c.status] ? `<span class="sa-cst sa-cst-${c.status}">${CSTATUS[c.status]}</span>` : ''}</div>${c.note ? `<p class="sa-txt">${esc(c.note)}</p>` : ''}${s ? `<ul class="sa-ev">${s}</ul>` : ''}${actLink(c)}</div></li>`;
   }).join('')}</ol></div>` : '';
-  const empty = `<p class="sa-empty">Chưa có luận điểm cho kỳ này.${canEdit() ? ' Bấm <b>Chỉnh đánh giá</b> để thêm.' : ''}</p>`;
+  const empty = `<p class="sa-empty">Chưa có luận điểm cho kỳ này.${canEdit() ? ' Điền trên Google Sheet; dashboard cập nhật mỗi sáng thứ Hai.' : ''}</p>`;
   root.innerHTML = `
     <div class="sa-l">
       <div class="sa-h"><h2>${esc(v.leftTitle || 'Đánh giá ngành')}</h2>${ill}</div>
       <div class="sa-score sa-${cfg.stance}">${badge(cfg.stance, true)}<div><div class="sa-num">${scoreHtml}</div><div class="sa-st">${st.t}</div></div></div>
       ${meta ? `<p class="sa-meta">${meta}</p>` : ''}
-      ${isDraft ? `<p class="sa-draft">Bản nháp trên trình duyệt này${draft.savedAt ? ' · lưu ' + esc(new Date(draft.savedAt).toLocaleString('vi-VN')) : ''} — người khác chưa thấy. Bấm <b>Đăng lên web</b> trong khung chỉnh để đăng.${stale ? ' <b>Bản trên web đã đổi sau khi tạo nháp.</b>' : ''}</p>` : ''}
       ${loadError && canEdit() ? `<p class="sa-draft">Không đọc được ${esc(DATA_PATH)} (${esc(loadError.message)}).</p>` : ''}
     </div>
     <div class="sa-r">
       <div class="sa-h"><h3>${esc(v.rightTitle || 'Luận điểm chính')}</h3>
         <div class="sa-tools"><div class="sa-seg" role="group" aria-label="Kiểu hiển thị"><button type="button" data-mode="compact" aria-pressed="${mode === 'compact'}">Gọn</button><button type="button" data-mode="full" aria-pressed="${mode === 'full'}">Đầy đủ</button></div>
-        ${canEdit() ? `<button type="button" class="sa-edit-btn">Chỉnh đánh giá</button><button type="button" class="sa-out-btn" title="Đăng nhập: ${esc(analyst.login)}">Thoát analyst</button>` : wantEdit() ? '<button type="button" class="sa-login-btn">Đăng nhập analyst</button>' : ''}</div></div>
+        ${canEdit() ? (SHEET_URL ? `<a class="sa-edit-btn" href="${esc(SHEET_URL)}" target="_blank" rel="noopener" title="Analyst được chia sẻ quyền sửa file mới điền được; lên web mỗi sáng thứ Hai">Điền trên Google Sheet ↗</a>` : '<span class="sa-edit-btn" aria-disabled="true">Chưa cài link Google Sheet</span>') : ''}</div></div>
       ${list.length ? `<ol class="sa-list">${items}</ol>` : empty}
       <p class="sa-legend"><span>${badge('positive')}Tích cực</span><span>${badge('neutral')}Trung lập</span><span>${badge('negative')}Tiêu cực</span></p>
     </div>
     ${catHtml}`;
   root.querySelectorAll('.sa-seg button').forEach(b => b.addEventListener('click', () => { lsSet(VIEW_KEY, b.dataset.mode); render(); }));
-  root.querySelector('.sa-edit-btn')?.addEventListener('click', openEditor);
-  root.querySelector('.sa-out-btn')?.addEventListener('click', signOut);
-  root.querySelector('.sa-login-btn')?.addEventListener('click', openLogin);
   root.querySelectorAll('a.sa-act').forEach(a => a.addEventListener('click', e => {
     if (isExternal(a.dataset.saTarget) || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); e.stopPropagation(); go(a.dataset.saTarget);
   }));
-}
-
-/* ---------- Trình chỉnh ---------- */
-let dlg, work;
-const field = (label, html, cls) => `<label class="sa-f${cls ? ' ' + cls : ''}"><span>${label}</span>${html}</label>`;
-const opt = (list, val) => list.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(val) ? ' selected' : ''}>${esc(t)}</option>`).join('');
-const inp = (k, val, max, ph, type) => `<input${type ? ` type="${type}"` : ''} data-k="${k}" maxlength="${max}"${ph ? ` placeholder="${esc(ph)}"` : ''} value="${esc(val)}">`;
-function targetSelect(val) {
-  const ts = targets(), groups = {};
-  ts.forEach(t => (groups[t.g] = groups[t.g] || []).push(t));
-  const known = ts.some(t => t.v === val);
-  return `<select data-k="actionPick"><option value="">— Không có đích (ẩn nút) —</option>${Object.entries(groups).map(([g, a]) => `<optgroup label="${esc(g)}">${a.map(t => `<option value="${esc(t.v)}"${t.v === val ? ' selected' : ''}>${esc(t.t)}</option>`).join('')}</optgroup>`).join('')}<option value="__custom"${val && !known ? ' selected' : ''}>Tự nhập: URL ngoài hoặc #id…</option></select>`;
-}
-const signSel = v => `<select data-k="sign">${opt(Object.entries(STANCE).map(([k, s]) => [k, s.t]), v)}</select>`;
-const actionFields = t => field('Nhãn nút', inp('actionLabel', t.actionLabel, 40, 'Xem dữ liệu')) + field('Đích nút', targetSelect(t.actionTarget), 'sa-w2')
-  + field('Đích (giá trị lưu)', inp('actionTarget', t.actionTarget, 500, '?sub=modern#mt2 · #rf-q-stores · https://…'), 'sa-w3');
-function itemShell(list, i, n, t, label, body) {
-  return `<li class="sa-ed-item${t.hidden ? ' is-hidden' : ''}" data-list="${list}" data-i="${i}" draggable="true">
-    <div class="sa-ed-bar"><span class="sa-grip" title="Kéo để sắp xếp" aria-hidden="true">⠿</span><b>${label} ${i + 1}</b>${t.hidden ? '<span class="sa-tag">Đang ẩn</span>' : ''}
-      <span class="sa-ed-ctl"><button type="button" data-do="top" ${i ? '' : 'disabled'} title="Lên đầu" aria-label="Lên đầu">⤒</button><button type="button" data-do="up" ${i ? '' : 'disabled'} title="Lên" aria-label="Lên">↑</button><button type="button" data-do="down" ${i < n - 1 ? '' : 'disabled'} title="Xuống" aria-label="Xuống">↓</button><button type="button" data-do="hide">${t.hidden ? 'Hiện' : 'Ẩn'}</button><button type="button" data-do="del" class="sa-danger">Xóa</button></span></div>
-    <div class="sa-ed-grid">${body}</div></li>`;
-}
-const thesisForm = (t, i, n) => itemShell('theses', i, n, t, 'Luận điểm',
-  field('Tiêu đề', inp('title', t.title, 160), 'sa-w2') + field('Tác động', signSel(t.sign))
-  + field('Diễn giải (dòng đầu hiện ở view Gọn)', `<textarea data-k="text" rows="2" maxlength="1200">${esc(t.text)}</textarea>`, 'sa-w3')
-  + field('Số liệu dẫn chứng', inp('data', t.data, 300), 'sa-w3')
-  + field('Catalyst liên quan', inp('catalyst', t.catalyst, 300), 'sa-w2') + field('Mốc kiểm chứng', inp('checkpoint', t.checkpoint, 120))
-  + field('Nguồn (tên)', inp('source', t.source, 200), 'sa-w2') + field('Link nguồn (https://…)', inp('sourceUrl', t.sourceUrl, 500))
-  + actionFields(t));
-const catalystForm = (c, i, n) => itemShell('catalysts', i, n, c, 'Catalyst',
-  field('Sự kiện / catalyst', inp('title', c.title, 160, 'vd. Giảm 2% VAT hết hiệu lực'), 'sa-w2') + field('Tác động', signSel(c.sign))
-  + field('Mốc thời gian', inp('when', c.when, 40, 'vd. 01/01/2027 · Q1/2027')) + field('Trạng thái', `<select data-k="status">${opt(Object.entries(CSTATUS), c.status)}</select>`)
-  + field('Ghi chú (ẩn ở view Gọn)', `<textarea data-k="note" rows="2" maxlength="800">${esc(c.note)}</textarea>`, 'sa-w3')
-  + field('Nguồn (tên)', inp('source', c.source, 200), 'sa-w2') + field('Link nguồn (https://…)', inp('sourceUrl', c.sourceUrl, 500))
-  + actionFields(c));
-function editorHtml() {
-  const c = work, v = c.view, tok = token();
-  return `<form method="dialog" class="sa-ed">
-    <header><h2>Chỉnh Đánh giá ngành</h2><button type="button" class="sa-x" data-do="close" aria-label="Đóng">✕</button></header>
-    <fieldset><legend>Quan điểm ngành</legend><div class="sa-ed-grid">
-      ${field('Quan điểm', `<select data-c="stance">${opt(Object.entries(STANCE).map(([k, s]) => [k, s.t]), c.stance)}</select>`)}
-      ${field('Điểm', `<input type="number" data-c="score" min="0" max="${esc(c.scoreMax)}" step="0.5" value="${c.score ?? ''}">`)}
-      ${field('Thang', `<input type="number" data-c="scoreMax" min="1" max="100" step="1" value="${esc(c.scoreMax)}">`)}
-      ${field('Kỳ đánh giá', `<input data-c="period" maxlength="60" placeholder="vd. Q4/2026" value="${esc(c.period)}">`)}
-      ${field('Ngày cập nhật', `<input type="date" data-c="updated" value="${esc(c.updated)}">`)}
-      ${field('Nhãn', `<select data-c="status">${opt([['illustration', 'Minh họa'], ['official', 'Chính thức']], c.status)}</select>`)}
-    </div></fieldset>
-    <fieldset><legend>Luận điểm (${c.theses.length})</legend>
-      <ol class="sa-ed-list">${c.theses.map((t, i) => thesisForm(t, i, c.theses.length)).join('')}</ol>
-      <button type="button" data-do="add" data-list="theses" class="sa-add">+ Thêm luận điểm</button></fieldset>
-    <fieldset><legend>Catalyst quan trọng (${c.catalysts.length})</legend>
-      <ol class="sa-ed-list">${c.catalysts.map((t, i) => catalystForm(t, i, c.catalysts.length)).join('')}</ol>
-      <button type="button" data-do="add" data-list="catalysts" class="sa-add">+ Thêm catalyst</button></fieldset>
-    <fieldset><legend>Bố cục</legend><div class="sa-ed-grid">
-      ${field('Tiêu đề ô trái', `<input data-v="leftTitle" maxlength="60" value="${esc(v.leftTitle)}">`)}
-      ${field('Tiêu đề ô phải', `<input data-v="rightTitle" maxlength="60" value="${esc(v.rightTitle)}">`)}
-      ${field('Tiêu đề phần catalyst', `<input data-v="catalystTitle" maxlength="60" value="${esc(v.catalystTitle)}">`)}
-      ${field('Tỷ lệ hai cột', `<select data-v="ratio">${opt(Object.entries(RATIOS).map(([k, r]) => [k, r[0]]), v.ratio)}</select>`)}
-      ${field('View mặc định', `<select data-v="mode">${opt([['full', 'Đầy đủ'], ['compact', 'Gọn']], v.mode)}</select>`)}
-      <div class="sa-f sa-chks"><label class="sa-chk"><input type="checkbox" data-v="showPeriod"${v.showPeriod ? ' checked' : ''}><span>Hiện dòng kỳ đánh giá</span></label>
-      <label class="sa-chk"><input type="checkbox" data-v="showCatalysts"${v.showCatalysts ? ' checked' : ''}><span>Hiện phần catalyst</span></label></div>
-    </div></fieldset>
-    <fieldset class="sa-pub"><legend>Đăng lên web cho mọi người</legend>
-      <p class="sa-ed-note">Đăng = ghi <code>${esc(DATA_PATH)}</code> vào repo GitHub <code>${esc(REPO)}</code> (nhánh ${BRANCH}); trang công khai cập nhật sau khoảng 1–2 phút. Cần <b>token GitHub</b> của người có quyền ghi repo: tạo ở
-      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub › Fine-grained token</a> (Repository access: chỉ repo này · Permissions › Contents: Read and write). Token chỉ gửi tới api.github.com.</p>
-      <div class="sa-ed-grid">
-        ${field('Token GitHub', `<input type="password" data-t="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…" value="${esc(tok)}">`, 'sa-w2')}
-        <label class="sa-chk"><input type="checkbox" data-t="remember"${lsGet(TOKEN_KEY) ? ' checked' : ''}><span>Nhớ token trên trình duyệt này</span></label>
-      </div></fieldset>
-    <footer>
-      <span class="sa-ed-status" role="status"></span>
-      <button type="button" data-do="export">Xuất file</button>
-      <label class="sa-import">Nhập file…<input type="file" accept=".json,.js,application/json" data-do="import"></label>
-      <button type="button" data-do="reset" ${draft?.config ? '' : 'disabled'}>Bỏ nháp</button>
-      <button type="button" data-do="close">Hủy</button>
-      <button type="button" data-do="save">Lưu nháp</button>
-      <button type="submit" class="sa-primary" data-do="publish">Đăng lên web</button>
-    </footer></form>`;
-}
-function paintEditor(keepScroll) {
-  const y = dlg.querySelector('.sa-ed')?.scrollTop || 0, tok = dlg.querySelector('[data-t=token]')?.value;
-  dlg.innerHTML = editorHtml();
-  if (tok != null) dlg.querySelector('[data-t=token]').value = tok;
-  if (keepScroll) dlg.querySelector('.sa-ed').scrollTop = y;
-}
-const status = (msg, ok) => { const s = dlg?.querySelector('.sa-ed-status'); if (s) { s.textContent = msg; s.classList.toggle('is-ok', !!ok); } };
-function move(list, from, to) { const a = work[list]; if (to < 0 || to >= a.length || from === to) return; const [t] = a.splice(from, 1); a.splice(to, 0, t); paintEditor(true); }
-// Đăng nhập analyst: token GitHub → kiểm quyền ghi repo. Token chỉ gửi tới api.github.com.
-let loginDlg;
-function openLogin() {
-  if (!loginDlg) {
-    loginDlg = el('dialog', 'sa-dlg sa-login'); loginDlg.setAttribute('aria-label', 'Đăng nhập analyst'); document.body.append(loginDlg);
-    // Đóng hộp mà chưa đăng nhập được: về chế độ Khách.
-    loginDlg.addEventListener('close', () => { if (!analyst) { lsSet(EDIT_KEY, null); if (root) render(); syncMode(); } });
-  }
-  loginDlg.innerHTML = `<form method="dialog" class="sa-ed">
-    <header><h2>Đăng nhập analyst</h2><button type="button" class="sa-x" data-do="close" aria-label="Đóng">✕</button></header>
-    <p class="sa-ed-note">Chỉ analyst được cấp quyền ghi repo <code>${esc(REPO)}</code> trên GitHub mới chỉnh và đăng được Đánh giá ngành. Dán token GitHub của bạn
-    (<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">tạo Fine-grained token</a>: Repository access chỉ repo này · Permissions › Contents: Read and write). Token chỉ gửi tới api.github.com.</p>
-    <div class="sa-ed-grid">${field('Token GitHub', '<input type="password" data-l="token" autocomplete="off" spellcheck="false" placeholder="github_pat_…">', 'sa-w2')}
-      <label class="sa-chk"><input type="checkbox" data-l="remember"><span>Nhớ trên trình duyệt này</span></label></div>
-    <footer><span class="sa-ed-status" role="status"></span><button type="button" data-do="close">Hủy</button><button type="submit" class="sa-primary">Đăng nhập</button></footer></form>`;
-  const st = (m, ok) => { const s = loginDlg.querySelector('.sa-ed-status'); s.textContent = m; s.classList.toggle('is-ok', !!ok); };
-  loginDlg.querySelector('[data-do=close]').onclick = () => loginDlg.close();
-  loginDlg.querySelector('footer [data-do=close]').onclick = () => loginDlg.close();
-  loginDlg.querySelector('form').onsubmit = async e => {
-    e.preventDefault();
-    const tok = loginDlg.querySelector('[data-l=token]').value.trim(), remember = loginDlg.querySelector('[data-l=remember]').checked;
-    if (!tok) { st('Dán token GitHub.'); return; }
-    const btn = loginDlg.querySelector('.sa-primary'); btn.disabled = true; st('Đang kiểm quyền trên GitHub…');
-    try {
-      const a = await verify(tok);
-      analyst = a; lsSet(AUTH_KEY, JSON.stringify(a));
-      if (remember) { lsSet(TOKEN_KEY, tok); ssSet(TOKEN_KEY, null); } else { ssSet(TOKEN_KEY, tok); lsSet(TOKEN_KEY, null); }
-      loginDlg.close(); lsSet(EDIT_KEY, '1'); render(); syncMode();
-    } catch (err) { st(err?.message || String(err)); } finally { btn.disabled = false; }
-  };
-  loginDlg.showModal(); loginDlg.querySelector('[data-l=token]').focus();
-}
-function openEditor() {
-  if (!canEdit()) { openLogin(); return; }
-  work = clone(current());
-  if (!dlg) {
-    dlg = el('dialog', 'sa-dlg'); dlg.setAttribute('aria-label', 'Chỉnh Đánh giá ngành'); document.body.append(dlg);
-    dlg.addEventListener('input', e => {
-      const n = e.target, li = n.closest('.sa-ed-item');
-      if (n.dataset.c) work[n.dataset.c] = n.type === 'number' ? (n.value === '' ? null : Number(n.value)) : n.value;
-      else if (n.dataset.v) work.view[n.dataset.v] = n.type === 'checkbox' ? n.checked : n.value;
-      else if (li && n.dataset.k && n.dataset.k !== 'actionPick') {
-        work[li.dataset.list][+li.dataset.i][n.dataset.k] = n.value;
-        if (n.dataset.k === 'actionTarget') { const pick = li.querySelector('[data-k=actionPick]'); const has = [...pick.options].some(o => o.value === n.value); pick.value = has ? n.value : (n.value ? '__custom' : ''); }
-      }
-    });
-    dlg.addEventListener('change', e => {
-      const n = e.target, li = n.closest('.sa-ed-item');
-      if (n.dataset.v && n.type === 'checkbox') work.view[n.dataset.v] = n.checked;
-      if (n.dataset.k === 'actionPick' && li) {
-        const it = work[li.dataset.list][+li.dataset.i], box = li.querySelector('[data-k=actionTarget]');
-        if (n.value !== '__custom') { box.value = n.value; it.actionTarget = n.value; if (n.value && !it.actionLabel) { it.actionLabel = isExternal(n.value) ? 'Đọc nguồn' : 'Xem dữ liệu'; li.querySelector('[data-k=actionLabel]').value = it.actionLabel; } }
-        else box.focus();
-      }
-      if (n.dataset.do === 'import' && n.files?.[0]) {
-        n.files[0].text().then(txt => {
-          // File .json, hoặc file .js cũ dạng "(window.SECTOR_ASSESSMENT …)[…] = {JSON};"
-          const body = txt.replace(/\/\*[\s\S]*?\*\//g, ''), m = [...body.matchAll(/=\s*\{(?!\})/g)].pop(), at = m ? m.index + m[0].length - 1 : body.indexOf('{');
-          work = normalize(JSON.parse(body.slice(at, body.lastIndexOf('}') + 1))); paintEditor(); status('Đã nạp file — bấm Lưu nháp hoặc Đăng lên web.');
-        }).catch(err => status('Không đọc được file: ' + err.message));
-      }
-    });
-    dlg.addEventListener('click', e => {
-      const b = e.target.closest('[data-do]'); if (!b || b.tagName === 'INPUT') return;
-      const li = b.closest('.sa-ed-item'), list = li?.dataset.list, i = li ? +li.dataset.i : -1, d = b.dataset.do;
-      if (d === 'close') { e.preventDefault(); dlg.close(); return; }
-      if (d === 'save') { e.preventDefault(); saveDraft(true); return; }
-      if (d === 'publish') { e.preventDefault(); publish(); return; }
-      if (d === 'add') {
-        const L = b.dataset.list; work[L].push(normalize({[L]: [{}]})[L][0]); paintEditor(true);
-        const items = dlg.querySelectorAll(`.sa-ed-item[data-list="${L}"] [data-k=title]`), last = items[items.length - 1]; last?.scrollIntoView({block: 'center'}); last?.focus(); return;
-      }
-      if (d === 'top') return move(list, i, 0);
-      if (d === 'up') return move(list, i, i - 1);
-      if (d === 'down') return move(list, i, i + 1);
-      if (d === 'hide') { work[list][i].hidden = !work[list][i].hidden; paintEditor(true); return; }
-      if (d === 'del') { const t = work[list][i]; if (confirm(`Xóa ${list === 'theses' ? 'luận điểm' : 'catalyst'} ${i + 1}${t.title ? ' "' + t.title + '"' : ''}?`)) { work[list].splice(i, 1); paintEditor(true); } return; }
-      if (d === 'export') { exportFile(); return; }
-      if (d === 'reset') { if (confirm('Bỏ bản nháp trên trình duyệt này và hiện lại bản trên web?')) del().then(() => { draft = null; dlg.close(); render(); }); }
-    });
-    // Kéo thả sắp xếp trong cùng danh sách (bàn phím/cảm ứng: nút ⤒ ↑ ↓).
-    let drag = null;
-    dlg.addEventListener('dragstart', e => { const li = e.target.closest?.('.sa-ed-item'); if (!li || e.target.matches?.('input,textarea,select')) return; drag = {list: li.dataset.list, i: +li.dataset.i}; li.classList.add('is-drag'); if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', li.dataset.i); } });
-    dlg.addEventListener('dragover', e => { const li = e.target.closest?.('.sa-ed-item'); if (!drag || !li || li.dataset.list !== drag.list) return; e.preventDefault(); dlg.querySelectorAll('.is-over').forEach(x => x.classList.remove('is-over')); li.classList.add('is-over'); });
-    dlg.addEventListener('drop', e => { const li = e.target.closest?.('.sa-ed-item'); if (!drag || !li || li.dataset.list !== drag.list) return; e.preventDefault(); const {list, i} = drag; drag = null; move(list, i, +li.dataset.i); });
-    dlg.addEventListener('dragend', () => { drag = null; dlg.querySelectorAll('.is-drag,.is-over').forEach(x => x.classList.remove('is-drag', 'is-over')); });
-    dlg.addEventListener('submit', e => { e.preventDefault(); publish(); });
-  }
-  paintEditor();
-  dlg.showModal();
-  if (dbError) status('Trình duyệt không cho lưu nháp (IndexedDB). Vẫn đăng lên web và xuất file được.');
-}
-function cleaned() {
-  const sc = work.score;
-  if (sc != null && (isNaN(sc) || sc < 0 || sc > work.scoreMax)) { status(`Điểm phải từ 0 đến ${work.scoreMax}.`); return null; }
-  const out = clone(work);
-  out.theses = out.theses.filter(t => [t.title, t.text, t.data, t.catalyst].some(x => (x || '').trim()));
-  out.catalysts = out.catalysts.filter(c => [c.title, c.note].some(x => (x || '').trim()));
-  return out;
-}
-function saveDraft(close) {
-  const cfg = cleaned(); if (!cfg) return Promise.resolve(false);
-  const rec = {id: KEY, sector, type: 'assessment', config: cfg, baseRev: published.rev || '', savedAt: new Date().toISOString()};
-  return put(rec).then(() => { draft = rec; work = clone(cfg); render(); if (close) dlg.close(); return true; })
-    .catch(err => { status('Không lưu được nháp: ' + (err?.message || err)); return false; });
-}
-const json = cfg => JSON.stringify(cfg, null, 2) + '\n';
-const b64 = s => { const bytes = new TextEncoder().encode(s); let bin = ''; bytes.forEach(x => { bin += String.fromCharCode(x); }); return btoa(bin); };
-const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0)));
-async function gh(path, opts = {}, token) {
-  const r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, Object.assign({}, opts, {headers: Object.assign({'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28'}, opts.body ? {'Content-Type': 'application/json'} : {})}));
-  const body = await r.json().catch(() => ({}));
-  return {ok: r.ok, status: r.status, body};
-}
-async function publish() {
-  if (!canEdit()) { status('Cần đăng nhập analyst.'); return; }
-  const tokEl = dlg.querySelector('[data-t=token]'), token = (tokEl?.value || '').trim(), remember = dlg.querySelector('[data-t=remember]')?.checked;
-  if (!token) { status('Nhập token GitHub để đăng (hoặc bấm Lưu nháp).'); tokEl?.focus(); return; }
-  const cfg = cleaned(); if (!cfg) return;
-  if (remember) { lsSet(TOKEN_KEY, token); ssSet(TOKEN_KEY, null); } else { ssSet(TOKEN_KEY, token); lsSet(TOKEN_KEY, null); }
-  const btn = dlg.querySelector('[data-do=publish]'); btn.disabled = true; status('Đang đăng…');
-  try {
-    await saveDraft(false); // giữ bản đang chỉnh nếu đăng lỗi
-    const cur = await gh(`contents/${DATA_PATH}?ref=${BRANCH}`, {}, token);
-    if (cur.status === 401) throw new Error('Token không hợp lệ hoặc đã hết hạn.');
-    if (!cur.ok && cur.status !== 404) throw new Error(cur.status === 403 || cur.status === 404 ? 'Token không có quyền đọc repo.' : `GitHub trả lỗi ${cur.status}: ${cur.body.message || ''}`);
-    let sha;
-    if (cur.ok) {
-      sha = cur.body.sha;
-      let remote = null; try { remote = JSON.parse(unb64(cur.body.content || '')); } catch (e) { /* file hỏng: ghi đè */ }
-      // So với bản trang này đã nạp: khác nghĩa là có người đăng sau khi mở trang (hoặc Pages chưa kịp dựng lần đăng trước).
-      if (remote && remote.rev && remote.rev !== published.rev &&
-          !confirm(`Bản trên web đã được đăng lại (rev ${remote.rev}) sau khi bạn mở trang. Đăng đè bằng bản của bạn?`)) { status('Đã hủy đăng; bản của bạn vẫn giữ ở nháp.'); return; }
-    }
-    cfg.rev = new Date().toISOString().replace(/[-:]/g, '').slice(0, 13) + '-' + Math.random().toString(36).slice(2, 6);
-    if (!cfg.updated) cfg.updated = new Date().toISOString().slice(0, 10);
-    const res = await gh(`contents/${DATA_PATH}`, {method: 'PUT', body: JSON.stringify({message: `Đánh giá ngành ${sector}: cập nhật qua web (rev ${cfg.rev})`, content: b64(json(cfg)), branch: BRANCH, ...(sha ? {sha} : {})})}, token);
-    if (res.status === 409) throw new Error('Có người vừa đăng cùng lúc; mở lại khung chỉnh rồi đăng lại.');
-    if (res.status === 403 || res.status === 404) throw new Error('Token không có quyền ghi repo (cần Contents: Read and write cho ' + REPO + ').');
-    if (!res.ok) throw new Error(`GitHub trả lỗi ${res.status}: ${res.body.message || ''}`);
-    published = normalize(cfg); hasPublished = true; await del(); draft = null; work = clone(published);
-    render(); paintEditor(true);
-    status(`Đã đăng (commit ${String(res.body.commit?.sha || '').slice(0, 7)}). Trang công khai cập nhật sau khoảng 1–2 phút.`, true);
-  } catch (err) {
-    status('Chưa đăng được: ' + (err?.message || err) + ' Bản đang chỉnh đã lưu nháp trên trình duyệt này.');
-  } finally { const b = dlg.querySelector('[data-do=publish]'); if (b) b.disabled = false; }
-}
-function exportFile() {
-  const cfg = cleaned(); if (!cfg) return;
-  const url = URL.createObjectURL(new Blob([json(cfg)], {type: 'application/json'})), a = el('a'); a.href = url; a.download = sector + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1500);
-  status(`Đã xuất ${sector}.json (thay ${DATA_PATH} nếu đăng thủ công).`);
 }
 
 /* ---------- Gắn vào trang: sub-tab Triển vọng của Tổng quan ngành (30/11/2026) ----------
