@@ -82,6 +82,9 @@ async function run() {
   const nav = document.querySelector('#pane-mt1 .ov-nav');
   if (!nav || busy || nav.dataset.ovTwo === 'done') return;
   busy = true;
+  // 30/11/2026: bấm thẻ phụ ở bước 1 đi qua open(…, true) của engine → engine ghi URL về #mt1 dù người đọc đang ở tab khác
+  // (Dầu khí: vào ?sub=listed#mt14 xong URL thành ?sub=map#mt1). Nhớ URL lúc vào; tab đang mở không phải Tổng quan thì trả lại.
+  const href0 = location.href, pane0 = document.querySelector('.majorpane.active')?.dataset.tab;
   try {
     const btns = $$(':scope > button.ov-tab, :scope > .ov-tab', nav);
     if (!btns.length) return;
@@ -136,6 +139,7 @@ async function run() {
       if (target) { await nextFrame(); document.getElementById('ov-merge-' + keyOf(target))?.scrollIntoView({block: 'start'}); }
     }
     resize();
+    if (pane0 && pane0 !== 'mt1' && location.href !== href0) history.replaceState(history.state, '', href0);
     document.documentElement.dataset.ovTwo = 'ok';
   } catch (e) {
     console.error('sector-overview', e); document.documentElement.dataset.ovTwoError = String(e && e.message || e);
