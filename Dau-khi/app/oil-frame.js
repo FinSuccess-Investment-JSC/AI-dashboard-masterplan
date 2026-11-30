@@ -25,7 +25,7 @@ const TREE = {
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dầu khí', intro: 'Nhìn để hiểu ngành: chuỗi giá trị → cơ chế lợi nhuận từng khâu.', ov: true, subs: [
     {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Thượng – trung – hạ nguồn, mã niêm yết', d: 'Thượng nguồn → trung nguồn → hạ nguồn, mỗi khâu gắn mã niêm yết.', sel: ['.research-roadmap'], ids: ['dau-khi-01']},
     // 30/11/2026 (người dùng): bản đồ hệ thống khí + so sánh đường ống tách khỏi 00 thành sub-tab riêng; app/gas-map.js gắn vào #of-mt1-gasmap.
-    {k: 'gasmap', n: '01', t: 'Hệ thống khí', sm: 'Mỏ → đường ống → hộ tiêu thụ, LNG', d: 'Bản đồ mỏ khí, đường ống, nhà máy xử lý, kho LNG và so sánh các tuyến ống theo bể.', ids: [], noGap: true},
+    {k: 'gasmap', n: '01', t: 'Hệ thống khí', sm: 'Mỏ → đường ống → hộ tiêu thụ, LNG', d: 'Bản đồ mỏ khí, đường ống, nhà máy xử lý, kho LNG và so sánh các tuyến ống theo bể.', ids: [], noGap: true, keep: true},  // keep: ngoại lệ §42.2 (người dùng 30/11/2026), sector-overview.js không gộp
     // 29/11/2026 (người dùng): bỏ sub-tab 01 Chuỗi giá trị (thẻ năm kênh dau-khi-38 vào "Nội dung khác" ẩn, không xóa), thay bằng 01 Triển vọng
     // cùng khuôn Bán lẻ: ba biến, số mới nhất lấy từ dữ liệu trên trang (outlook()).
     {k: 'outlook', n: '02', t: 'Triển vọng', sm: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, mốc cần kiểm tiếp.', ids: [], rest: true},
@@ -195,6 +195,7 @@ function buildTab(key) {
   const subs = def.subs.map((s, i) => {
     const b = def.ov ? el('button', 'tabbtn ov-tab', `<span>${s.n}</span>${s.t}<small>${s.sm}</small>`) : el('button', 'of-tab', `<span class="of-n">${String(i + 1).padStart(2, '0')}</span><b>${s.t}</b>`);
     b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = s.k; b.id = `of-${key}-${s.k}-tab`;
+    if (s.keep) b.dataset.ovKeep = '1';
     const p = el('div', 'pane-subpane of-pane' + (def.ov ? ' ov-pane' : '')); p.id = `of-${key}-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
         const body = el('div', 'of-body'); p.append(body);
     if (s.kpis) { const k = $('.majorpane[data-tab="mt2"] .kpis'); if (k) { body.append(k); used.add(k); } }
