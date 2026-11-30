@@ -1,7 +1,7 @@
 /* Dashboard ngành Cao su (Cao-su/, 26/11/2026) theo khung trang Điện / Phân bón, viết sẵn bố cục cuối.
    Trình tự đọc: giá → lượng & tồn kho → biên lợi nhuận → tiền mặt.
-   - Tổng quan ngành: Bản tin dữ liệu (4 ô: SVR 10, TSR 20, lượng và đơn giá xuất khẩu so cùng kỳ), 00 Bản đồ ngành (bản đồ vùng trồng,
-     app/rubber-map.js, từ 30/11/2026), 01 Chuỗi giá trị (ValueChain),
+   - Tổng quan ngành: Bản tin dữ liệu (4 ô: SVR 10, TSR 20, lượng và đơn giá xuất khẩu so cùng kỳ), 00 Bản đồ ngành (0.1 chuỗi giá trị
+     ValueChain, 0.2–0.4 bản đồ vùng trồng app/rubber-map.js từ 30/11/2026),
      01 Doanh nghiệp niêm yết.
    - Bức tranh ngành: 01 Giá cao su · 02 Xuất khẩu Việt Nam · 03 Cầu Trung Quốc · 04 Cung & tồn kho · 05 Doanh nghiệp: ASP & biên
      (03–05 ở app/rubber-more.js, dựng từ khối nhập tay có nguồn).
@@ -179,10 +179,10 @@ function chain(host) {
     foot: ''});
   host.replaceChildren(fig);
 }
-// 30/11/2026: chuỗi giá trị dời từ 00 sang 01 Chuỗi giá trị; 00 Bản đồ ngành là bản đồ vùng trồng (app/rubber-map.js).
+// 30/11/2026 (người dùng): chuỗi giá trị đứng đầu 00 Bản đồ ngành (0.1); bản đồ vùng trồng (app/rubber-map.js, SectorBoot 20) nối sau, 0.2–0.4.
 function overview() {
-  const pane = $('#cs-ov-chain'); if (!pane) return;
-  const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">1.1</span><div><h3>Cao su đi từ vườn cây nào, qua khâu nào, tới ai?</h3></div></header>`);
+  const pane = $('#cs-ov-map'); if (!pane) return;
+  const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Cao su đi từ vườn cây nào, qua khâu nào, tới ai?</h3></div></header>`);
   const c1 = el('div', 'card value-chain-card'); c1.dataset.blockId = 'cs-01'; c1.dataset.updateKind = 'static'; c1.dataset.cadence = 'rare';
   c1.innerHTML = '<h3 class="chart-title" style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3><div class="fb-chain"></div><div class="pw-src">Nguồn: ' + SRC.ar + '</div>';
   s1.append(c1); pane.append(s1); chain(c1.querySelector('.fb-chain'));
