@@ -277,6 +277,7 @@ Hợp đồng dữ liệu cho IT: block ID, source IDs, update_kind, observation
 - (11/11/2026) Heatmap cụm (`dien-31`): màu ô đặt `!important` vì `brand.css` (chép từ Stock) xóa nền mọi hàng chẵn của bảng; trước đó hàng "Trung & Tây Nguyên", "Tất cả hồ" mất màu và ô lệch lớn (chữ trắng) trông như trống.
 
 - (08/10/2026) Dệt may: XK & thuế quan, Đơn hàng & nhãn hàng gộp thành sub-tab 3–4 của Bức tranh ngành (`Det-may/app/textile-dashboard.js` chuyển nội dung mt10/mt11 vào pane `supply-trade`, `supply-orders`). Catalyst/Risk dạng thẻ (`.tx-tile`), bảng giữ trong "Xem dạng bảng".
+- (30/11/2026, người dùng yêu cầu) Dệt may: bảng **Khung pháp lý chính** (kèm dải mốc hiệu lực) chuyển từ Tổng quan › Bản đồ ngành sang **đầu Bức tranh ngành › 05 Chính sách**, ngay trên thanh năm văn bản. Cách làm: tùy chọn `lawsBefore` trong `Det-may/app/legal-config.js` (`"#of-mt2-policy > .pp-subnav"`), module dùng chung `app/sector-legal.js` đặt bảng trước phần tử đó (6 bản chép giống nhau; ngành không khai `lawsBefore` giữ bảng ở Bản đồ ngành). Nhãn văn bản trên sơ đồ chuỗi giá trị ở Bản đồ ngành vẫn giữ; bấm tên văn bản trong bảng mở đúng mục ở thanh văn bản.
 
 ## 19. Điện: chuỗi giá trị, giá phát điện và pipeline (09/10/2026)
 
