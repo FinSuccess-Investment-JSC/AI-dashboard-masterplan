@@ -189,19 +189,21 @@ function mapPane(p) {
   p.append(sec('map', '0.1', 'Điện đi từ đâu, tiền đi qua ai, ai quyết định huy động?', host, {sub: 'Ba lớp luồng tách riêng, bật/tắt từng lớp. Bấm một loại hình để mở chuỗi giá trị chi tiết.',
       method: 'Tỷ trọng sản lượng từ đầu năm theo bản tin vận hành ngày EVN (cùng ngày đối chiếu với tab Bức tranh ngành; gió và mặt trời tách từ số EVN, mái nhà là số EVN ước tính). Khí, dầu và LNG gộp trong bản tin EVN. Vai trò các đơn vị theo Luật Điện lực 61/2024, TT 29/2026/TT-BCT và bảng 18 doanh nghiệp.'}),
     ...(vc ? [sec('chain', '0.2', 'Các doanh nghiệp nằm trên chuỗi giá trị thế nào?', vc, {sub: 'Rê chuột vào một khâu để xem luồng; bấm khâu để xem các mã niêm yết.'})] : []),
-    sec('mix', '0.3', 'Công suất đặt khác sản lượng thực phát thế nào?', gm, {method: 'Công suất đặt cuối 2025 theo biểu đồ "Công suất nguồn cuối 2025" (Bức tranh ngành › Cung dài hạn); "Khí, dầu & khác" là phần còn lại của tổng 87.600 MW; nhóm NLTT của công suất đặt có thể gồm sinh khối, điện rác. Sản lượng: các ngày có bản tin đủ nguồn ở cả hai năm.'}));
+    techSec(),
+    sec('mix', '0.4', 'Công suất đặt khác sản lượng thực phát thế nào?', gm, {method: 'Công suất đặt cuối 2025 theo biểu đồ "Công suất nguồn cuối 2025" (Bức tranh ngành › Cung dài hạn); "Khí, dầu & khác" là phần còn lại của tổng 87.600 MW; nhóm NLTT của công suất đặt có thể gồm sinh khối, điện rác. Sản lượng: các ngày có bản tin đủ nguồn ở cả hai năm.'}));
   // 0.4 Bản đồ phân bổ nguồn điện (26/11/2026, theo yêu cầu người dùng): module power-plant-map.js, dữ liệu data/power-plants.js nạp khi mở mục.
   const pm = card('dien-ov-plantmap', 'ov-plantmap', '');
   renders.map.push(() => { if (window.PowerPlantMap) window.PowerPlantMap.mount(pm); else pm.append(gap('không tải được module bản đồ.')); });
-  p.append(sec('plants', '0.4', 'Nhà máy điện phân bổ ở đâu, ai sở hữu?', pm, {method: 'Phạm vi: nhiệt điện than, khí, LNG, dầu và điện gió theo danh sách rà soát từng nhà máy (GEM, EVN, MOIT, QĐ 768/QĐ-TTg, chủ đầu tư); thủy điện, điện mặt trời là nhà máy từ 10 MW có trên OpenStreetMap, cộng tài sản của doanh nghiệp niêm yết. Tổng trên bản đồ vì vậy thấp hơn công suất đặt toàn hệ thống (không gồm điện mặt trời mái nhà, thủy điện nhỏ). Sở hữu: BCTN, BCTC hợp nhất 2025 và Q3/2026 của từng mã; tỷ lệ là sở hữu kinh tế, qua công ty trung gian thì nhân theo chuỗi. Nhiều mã cùng sở hữu một nhà máy thì công suất vật lý chỉ tính một lần. Miền theo vùng phục vụ của 3 tổng công ty điện lực EVN (ranh giới 63 tỉnh trước sáp nhập 2025). Một số tọa độ là tâm xã hoặc vị trí cụm, ghi rõ trong chi tiết nhà máy.'}));
+  p.append(sec('plants', '0.5', 'Nhà máy điện phân bổ ở đâu, ai sở hữu?', pm, {method: 'Phạm vi: nhiệt điện than, khí, LNG, dầu và điện gió theo danh sách rà soát từng nhà máy (GEM, EVN, MOIT, QĐ 768/QĐ-TTg, chủ đầu tư); thủy điện, điện mặt trời là nhà máy từ 10 MW có trên OpenStreetMap, cộng tài sản của doanh nghiệp niêm yết. Tổng trên bản đồ vì vậy thấp hơn công suất đặt toàn hệ thống (không gồm điện mặt trời mái nhà, thủy điện nhỏ). Sở hữu: BCTN, BCTC hợp nhất 2025 và Q3/2026 của từng mã; tỷ lệ là sở hữu kinh tế, qua công ty trung gian thì nhân theo chuỗi. Nhiều mã cùng sở hữu một nhà máy thì công suất vật lý chỉ tính một lần. Miền theo vùng phục vụ của 3 tổng công ty điện lực EVN (ranh giới 63 tỉnh trước sáp nhập 2025). Một số tọa độ là tâm xã hoặc vị trí cụm, ghi rõ trong chi tiết nhà máy.'}));
 }
 
-/* ===================== 6. 01 · Chuỗi giá trị theo công nghệ ===================== */
+/* ===================== 6. Chuỗi giá trị theo công nghệ: mục 0.3 của Bản đồ ngành ===================== */
+// 30/11/2026 theo yêu cầu người dùng: bỏ sub-tab 01 riêng, đưa lên Bản đồ ngành ngay dưới 0.2 (Các doanh nghiệp nằm trên chuỗi giá trị thế nào?).
 let techApi = null;
-function techPane(p) {
+function techSec() {
   const host = card('dien-ov-tech', 'ov-tech', '');
-  p.append(sec('tech', '1.1', 'Mỗi loại nhà máy tạo doanh thu và tốn chi phí ở khâu nào?', host, {sub: 'Chọn công nghệ → bấm từng khâu: chức năng kinh tế, chi phí, chỉ số vận hành, biểu đồ dữ liệu, tác động lên doanh thu/lợi nhuận, doanh nghiệp. ● = khâu có biểu đồ dữ liệu.'}));
-  renders.tech.push(() => { if (!VIS) { host.append(gap('không tải được module hình ảnh.')); return; } const u = new URL(location.href); techApi = VIS.tech(host, ctx, u.searchParams.get('t'), u.searchParams.get('s')); });
+  renders.map.push(() => { if (!VIS) { host.append(gap('không tải được module hình ảnh.')); return; } const u = new URL(location.href); techApi = VIS.tech(host, ctx, u.searchParams.get('t'), u.searchParams.get('s')); });
+  return sec('tech', '0.3', 'Mỗi loại nhà máy tạo doanh thu và tốn chi phí ở khâu nào?', host, {sub: 'Chọn công nghệ → bấm từng khâu: chức năng kinh tế, chi phí, chỉ số vận hành, biểu đồ dữ liệu, tác động lên doanh thu/lợi nhuận, doanh nghiệp. ● = khâu có biểu đồ dữ liệu.'});
 }
 
 /* ===================== 7. 02 · Doanh nghiệp niêm yết ===================== */
@@ -281,13 +283,12 @@ function forward(p) {
 /* ===================== 9. Dựng tab, điều hướng ===================== */
 const SECTIONS = [
   ['map', '00', 'Bản đồ ngành', 'Toàn cảnh ngành', 'Điện, tiền và quyết định huy động đi qua những ai?', mapPane],
-  ['tech', '01', 'Chuỗi giá trị theo công nghệ', 'Than · khí · LNG · thủy điện · gió · mặt trời', 'Mỗi loại nhà máy tạo doanh thu, tốn chi phí ở khâu nào?', techPane],
   // 02 Doanh nghiệp niêm yết dời sang tab lớn Tài chính ngành (#mt14) 25/11/2026 theo yêu cầu người dùng.
-  ['forward', '02', 'Triển vọng', 'Nguồn mới, sự kiện sắp tới', 'Điều gì có thể làm thay đổi luận điểm?', forward]
+  ['forward', '01', 'Triển vọng', 'Nguồn mới, sự kiện sắp tới', 'Điều gì có thể làm thay đổi luận điểm?', forward]
 ];
 // Khóa cũ (bản 5 sub-tab) vẫn mở đúng chỗ.
 // Tab Kinh tế đơn vị bỏ 25/11/2026 theo yêu cầu người dùng: khóa cũ ?ov=unit / economics mở Bản đồ ngành.
-const ALIAS = {economics: 'map', unit: 'map', mix: 'tech', pulse: 'map'};
+const ALIAS = {economics: 'map', unit: 'map', mix: 'map', tech: 'map', pulse: 'map'};  // tech: chuỗi giá trị theo công nghệ nay là mục 0.3 của Bản đồ ngành
 renders.transmission = [];
 SECTIONS.forEach(s => { renders[s[0]] = []; });
 /* ===================== 8b. Bản tin dữ liệu đầu Tổng quan (khung .db dùng chung với các ngành khác) ===================== */
@@ -336,8 +337,8 @@ function build() {
   // Gỡ khung sub-tab cũ (Chuỗi giá trị / Mô hình kinh doanh / So sánh tài chính / Doanh nghiệp theo dõi) sau khi dời nội dung.
   const oldBar = pane.querySelector(':scope>.pane-subtabs'), oldPanes = [...pane.querySelectorAll(':scope>.pane-subpane')];
   powerBrief(pane);
-  if (head) head.innerHTML = `<div><h2 class="sec">Tổng quan ngành điện</h2><p>Nhìn để hiểu ngành, bấm để phân tích: bản đồ ngành → chuỗi giá trị từng công nghệ → triển vọng. Doanh nghiệp niêm yết ở tab Tài chính ngành.</p></div>`;
-  const nav = el('div', 'ov-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Tổng quan ngành: ba bước');
+  if (head) head.innerHTML = `<div><h2 class="sec">Tổng quan ngành điện</h2><p>Nhìn để hiểu ngành, bấm để phân tích: bản đồ ngành (gồm chuỗi giá trị từng công nghệ) → triển vọng. Doanh nghiệp niêm yết ở tab Tài chính ngành.</p></div>`;
+  const nav = el('div', 'ov-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Tổng quan ngành: hai bước');
   head ? head.after(nav) : pane.prepend(nav);
   const panes = {}; let anchor = nav;
   SECTIONS.forEach(([key, num, label, tech, q]) => {
@@ -366,7 +367,7 @@ function build() {
     keys.forEach((k, i) => { const on = k === key; panes[k].hidden = !on; btns[i].setAttribute('aria-selected', String(on)); btns[i].tabIndex = on ? 0 : -1; btns[i].classList.toggle('active', on); });
     if (!done.has(key)) { done.add(key); renders[key].forEach(f => { try { f(); } catch (e) { document.documentElement.dataset.ovError = (document.documentElement.dataset.ovError || '') + key + ':' + e.message + ';'; console.error(e); } }); }
     const u = new URL(location.href);
-    if (push && u.searchParams.get('ov') !== key) { u.searchParams.set('ov', key); ['section', 'policy', 'm', ...(key !== 'tech' ? ['t', 's'] : [])].forEach(x => u.searchParams.delete(x)); history.pushState({ov: key}, '', u.pathname + u.search + '#mt1'); }
+    if (push && u.searchParams.get('ov') !== key) { u.searchParams.set('ov', key); ['section', 'policy', 'm', ...(key !== 'map' ? ['t', 's'] : [])].forEach(x => u.searchParams.delete(x)); history.pushState({ov: key}, '', u.pathname + u.search + '#mt1'); }
     const b = btns[keys.indexOf(key)]; if (b) nav.scrollLeft = Math.max(0, b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2);
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30); refit(panes[key]);
   };
@@ -379,17 +380,18 @@ function build() {
   const jump = (key, node) => { if (key === 'transmission' || key === 'companies') { fin?.open('companies', true); return; } window.showMajorTab?.('mt1'); select(key, true); setTimeout(() => { if (node?.tagName === 'DETAILS') node.open = true; (node || pane).scrollIntoView({block: 'start'}); refit(panes[key]); }, 40); };
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-ov-go]'); if (a) { e.preventDefault(); jump(a.dataset.ovGo); return; }
-    const tt = e.target.closest('[data-ov-tech]'); if (tt) { e.preventDefault(); const u = new URL(location.href); u.searchParams.set('t', tt.dataset.ovTech); u.searchParams.delete('s'); history.replaceState(null, '', u.pathname + u.search + location.hash); jump('tech', panes.tech); techApi?.show(tt.dataset.ovTech); return; }
+    const tt = e.target.closest('[data-ov-tech]'); if (tt) { e.preventDefault(); const u = new URL(location.href); u.searchParams.set('t', tt.dataset.ovTech); u.searchParams.delete('s'); history.replaceState(null, '', u.pathname + u.search + location.hash); jump('map', document.getElementById('ov-tech')); techApi?.show(tt.dataset.ovTech); return; }
     const j = e.target.closest('[data-ov-jump]'); if (j) { e.preventDefault(); fin?.open('companies', true); setTimeout(() => { const n = j.dataset.ovJump === 'companies' ? document.getElementById('ov-companies') : document.querySelector('#pane-mt14 .financial-comparison'); if (n?.tagName === 'DETAILS') n.open = true; n?.scrollIntoView({block: 'start'}); }, 60); return; }
     const m = e.target.closest('[data-ov-main]'); if (m) { e.preventDefault(); window.showMajorTab?.(m.dataset.ovMain); window.scrollTo({top: 0}); return; }
     const g = e.target.closest('[data-ov-policy]'); if (g) { e.preventDefault(); window.showMajorTab?.('mt2'); window.PowerPicture?.select('policy', true); setTimeout(() => { document.getElementById('pp-tabbtn-' + g.dataset.ovPolicy)?.click(); window.scrollTo({top: 0}); }, 30); }
   });
   // Trạng thái công nghệ / khâu đang chọn lưu ở ?t=&s= để link thẳng tới từng sơ đồ.
-  ctx.onState = ({t, s}) => { const u = new URL(location.href); if (u.searchParams.get('ov') !== 'tech') return; u.searchParams.set('t', t); u.searchParams.set('s', s); history.replaceState(null, '', u.pathname + u.search + location.hash); };
+  ctx.onState = ({t, s}) => { const u = new URL(location.href); const ov = u.searchParams.get('ov'); if (ov && ov !== 'map' && ov !== 'tech') return; if (!u.searchParams.has('t') && !ctx.techTouched) { ctx.techTouched = true; return; } /* lần dựng đầu: không gắn ?t=&s= vào URL */ u.searchParams.set('t', t); u.searchParams.set('s', s); history.replaceState(null, '', u.pathname + u.search + location.hash); };
   const s0 = fromUrl();
   if (s0) { if (!location.hash || location.hash === '#' || location.hash === '#mt1') { history.replaceState(null, '', location.pathname + location.search + '#mt1'); window.showMajorTab?.('mt1'); } }
   select(s0 === 'transmission' ? 'map' : (s0 || 'map'), false);
   if (s0 === 'transmission') fin?.open('companies', false);
+  if (s0 === 'tech') setTimeout(() => document.getElementById('ov-tech')?.scrollIntoView({block: 'start'}), 300);  // link cũ ?ov=tech
   const setTop = () => { const t = document.querySelector('.majortabs'); const cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   document.documentElement.dataset.ovReady = '1';
