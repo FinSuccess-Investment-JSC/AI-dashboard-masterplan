@@ -1,7 +1,7 @@
 /* Dầu khí · Tổng quan › 00 Bản đồ ngành: bản đồ hệ thống cung cấp khí Việt Nam (29/11/2026, người dùng: chép từ Phân bón).
    Bản sao của Phan-bon/app/fertilizer-gasmap.js — chỉ khác chỗ nạp dữ liệu và chỗ gắn: dữ liệu đọc thẳng data/fertilizer/gas-system.json
    (cùng file Phân bón dùng, nhập tay có nguồn từng dòng), nền GeoJSON dùng chung Phan-bon/app/gas-base.js. Sửa logic ở Phân bón thì chép lại.
-   Gắn vào #of-mt1-map .of-body sau khi oil-frame.js dựng khung (sự kiện 'oil:frame'). */
+   Gắn vào #of-mt1-gasmap .of-body sau khi oil-frame.js dựng khung (sự kiện 'oil:frame'). */
 (() => {
 'use strict';
 const LEAF_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
@@ -248,10 +248,10 @@ function draw(card, G) {
   card._map = map;
 }
 function mount() {
-  const host = document.querySelector('#of-mt1-map .of-body'); if (!host || host.querySelector('.fb-gm')) return;
+  const host = document.querySelector('#of-mt1-gasmap .of-body'); if (!host || host.querySelector('.fb-gm')) return;
   const wrap = document.createElement('div'); wrap.className = 'of-wide og-gm'; host.append(wrap);
   fetch('../data/fertilizer/gas-system.json').then(r => r.ok ? r.json() : null).catch(() => null).then(G => build(wrap, G));
 }
 window.addEventListener('oil:frame', mount);
-if (document.querySelector('#of-mt1-map .of-body')) mount();
+if (document.querySelector('#of-mt1-gasmap .of-body')) mount();
 })();
