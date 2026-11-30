@@ -1809,7 +1809,6 @@
      "bia-05",
      "bia-90",
      "oto-01",
-     "oto-05",
      "oto-90",
      "cn-01",
      "cn-05",
@@ -2332,12 +2331,11 @@
     "blocks": [
      "dm-28",
      "dm-29",
-     "dm-31",
      "dm-32",
      "dm-33"
     ]
    },
-   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và bảng dm-29, dm-31, chart chBrands.",
+   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và bảng dm-29, chart chBrands.",
    "gates": [
     "Link thông cáo hãng hoặc báo dẫn",
     "Ghi kỳ tài chính và ngày kết thúc kỳ"
@@ -5523,9 +5521,10 @@
      "vt-gr-pen",
      "vt-gr-revdef",
      "vt-gr-yoy",
-     "vt-ov-chain",
+     "vt-ov-eco",
+     "vt-ov-exposure",
+     "vt-ov-models",
      "vt-ov-outlook",
-     "vt-ov-position",
      "vt-pol-roadmap",
      "vt-pol-spectrum",
      "vt-tw-bridge",
@@ -7936,6 +7935,8 @@
     "blocks": [
      "oto-11",
      "oto-12",
+     "oto-16",
+     "oto-17",
      "oto-15"
     ]
    },

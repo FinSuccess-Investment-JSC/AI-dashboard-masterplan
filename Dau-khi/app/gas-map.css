@@ -59,3 +59,5 @@
 .fb-gm-tbl td small{display:block;color:#7a8296;font-size:11px}
 .fb-gm-ins{margin:12px 0 4px;padding:10px 12px;border-left:3px solid #2a9fa3;background:#f2f9f9;font-size:13px;line-height:1.5;color:#1d2333}
 @media (max-width:760px){.fb-gm-bar{grid-template-columns:1fr}}
+/* Bỏ viền focus của trình duyệt khi bấm vào bản đồ (viền xanh quanh khung), 30/11/2026 */
+.fb-gm-map.leaflet-container:focus,.fb-gm-map.leaflet-container:focus-visible{outline:none}

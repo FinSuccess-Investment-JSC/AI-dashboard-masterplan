@@ -72,7 +72,7 @@ def load(name):
 ORG = {'nso.gov.vn': 'Cục Thống kê', 'mst.gov.vn': 'Bộ KH&CN', 'english.mst.gov.vn': 'Bộ KH&CN', 'mic.gov.vn': 'Bộ TT&TT', 'vneconomy.vn': 'VnEconomy',
        'en.vneconomy.vn': 'VnEconomy', 'vietnamnet.vn': 'VietNamNet', 'doanhnhan.baophapluat.vn': 'Báo Pháp luật', 'baodautu.vn': 'Báo Đầu tư',
        'tapchicongthuong.vn': 'Tạp chí Công Thương', 'e.vnexpress.net': 'VnExpress', 'theinvestor.vn': 'The Investor', 'viettimes.vn': 'VietTimes',
-       'nhadautu.vn': 'Nhà Đầu tư', 'api.worldbank.org': 'World Bank (ITU)', 'sggp.org.vn': 'Báo SGGP', 'abs.vn': 'ABS', 'elibook.vn': 'Sách Trắng CNTT-TT',
+       'nhadautu.vn': 'Nhà Đầu tư', 'api.worldbank.org': 'World Bank (ITU)', 'sggp.org.vn': 'Báo SGGP', 'abs.vn': 'ABS', 'elibook.vn': 'Elibook',
        'tuoitre.vn': 'Tuổi Trẻ', 'news.tuoitre.vn': 'Tuổi Trẻ', 'nguoiquansat.vn': 'Người Quan Sát', 'znews.vn': 'Znews', 'vietnamnews.vn': 'Việt Nam News',
        'cafef.vn': 'CafeF', 'mbs.com.vn': 'MBS', 'new.bsc.com.vn': 'BSC', 'static1.vietstock.vn': 'Vietstock', 'bctn2025.fpt.com': 'BCTN FPT 2025',
        'bctn2023.fpt.com': 'BCTN FPT 2023', 'vir.com.vn': 'VIR', 'nhandan.vn': 'Nhân Dân', 'luatvietnam.vn': 'LuatVietnam', 'kpmg.com': 'KPMG',
@@ -149,6 +149,7 @@ def main():
         'prices': rs(pol.get('prices', [])), 'events': rs(pol.get('events', [])),
     }
     payload['outlook'] = outlook(payload)
+    payload['vc'] = value_chain(remap)
     news = build_news(payload)
     ntxt = json.dumps(news, ensure_ascii=False, separators=(',', ':'))
     NEWS.write_text(ntxt + '\n', encoding='utf-8', newline='\n')
@@ -161,6 +162,32 @@ def main():
         BENCH_JS.write_text('window.TELECOM_BENCH = ' + json.dumps(b, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
     print(NEWS.relative_to(ROOT), len(news['events']), 'sự kiện;', len(news['topics']), 'chủ đề;', len(payload['outlook']), 'mốc triển vọng')
     print(OUT.relative_to(ROOT), len(series), 'chuỗi;', len(sources), 'nguồn;', {k: len(payload[k]) for k in ('spectrum', 'fiveg', 'policy', 'prices', 'events')})
+
+
+def value_chain(remap):
+    """Bộ dữ liệu chuỗi giá trị (data/telecom/value-chain.json): đổi mọi khóa 'src' dạng 'com:N' / 'ind:N' / 'pol:N' sang id nguồn chung."""
+    f = ROOT / 'data' / 'telecom' / 'value-chain.json'
+    if not f.exists():
+        return None
+    vc = json.loads(f.read_text(encoding='utf-8'))
+    vc.pop('_doc', None)
+
+    def one(r):
+        if isinstance(r, str) and ':' in r:
+            tag, n = r.split(':', 1)
+            v = remap.get((tag, int(n)))
+            if v is None:
+                raise SystemExit(f'value-chain.json: không có nguồn {r}')
+            return v
+        return r
+
+    def walk(x):
+        if isinstance(x, dict):
+            return {k: ([one(i) for i in v] if isinstance(v, list) else one(v)) if k == 'src' else walk(v) for k, v in x.items()}
+        if isinstance(x, list):
+            return [walk(i) for i in x]
+        return x
+    return walk(vc)
 
 
 def SHARES(ind, remap):

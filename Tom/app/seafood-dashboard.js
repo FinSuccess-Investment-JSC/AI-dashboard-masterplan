@@ -50,6 +50,65 @@ if(chain){
  chain.append(make('div','chart-insight','AI · cách đọc chuỗi: nhà cá tra lớn (VHC, ANV) tự nuôi phần lớn cá và tự làm thức ăn, nên biên đi theo giá bán XK trừ giá khô đậu, ngô; nhà tôm mua tôm của hộ nuôi nên giá tôm nguyên liệu giảm là có lợi. Thuế CBPG của Mỹ áp riêng cho từng doanh nghiệp theo từng kỳ rà soát, nên cùng một ngành có mã chịu 0 (VHC) và mã chịu 0,84 USD/kg (ANV).'));
  figure.after(make('div','source-note','Mũi tên liền: dòng nguyên liệu và sản phẩm · Mũi tên đứt: thuế, cạnh tranh, sở hữu. Sơ đồ không biểu thị tỷ trọng.'));
  if(document.body.dataset.seafoodLine==='shrimp')chain.append(make('div','pw-src','Nguồn: FinSuccess tổng hợp'));
+ // Tôm (30/11/2026, người dùng gửi slide "Chuỗi giá trị ngành tôm Việt Nam"): Đầu vào → Quá trình sản xuất → Đầu ra, số theo slide
+ // (FinSuccess tổng hợp). Vẽ bằng HTML + SVG, không dùng ảnh; thay sơ đồ khâu cũ. Kiểu ở app/shrimp-chain.css.
+ if(document.body.dataset.seafoodLine==='shrimp'){
+  const ring=(items,size=132)=>{const R=size/2-4,r=R-20,c=size/2,tot=items.reduce((a,x)=>a+x[1],0);let a0=-Math.PI/2;
+   const pt=(a,q)=>[c+q*Math.cos(a),c+q*Math.sin(a)];
+   return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="${items.map(x=>x[0]+' '+x[1]+'%').join(', ')}">${items.map(([n,v,col])=>{const a1=a0+v/tot*2*Math.PI,big=a1-a0>Math.PI?1:0,[x1,y1]=pt(a0,R),[x2,y2]=pt(a1,R),[x3,y3]=pt(a1,r),[x4,y4]=pt(a0,r),[lx,ly]=pt((a0+a1)/2,(R+r)/2);a0=a1;
+    return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${R} ${R} 0 ${big} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}L${x3.toFixed(1)} ${y3.toFixed(1)}A${r} ${r} 0 ${big} 0 ${x4.toFixed(1)} ${y4.toFixed(1)}Z" fill="${col}" stroke="#fff" stroke-width="1.2"><title>${n}: ${v}%</title></path><text x="${lx.toFixed(1)}" y="${(ly+3.5).toFixed(1)}" text-anchor="middle" class="shc-dl"${/^#(f|e|d|c)/i.test(col)?' style="fill:#1d2333"':''}>${v}%</text>`}).join('')}</svg>`};
+  const leg=items=>`<ul class="shc-leg">${items.map(([n,v,col])=>`<li><i style="background:${col}"></i>${n} <b>${v}%</b></li>`).join('')}</ul>`;
+  const COST=[['Thức ăn',60,'#1D2678'],['Tôm giống',15,'#d9dde8'],['Năng lượng',15,'#d32f2f'],['Thuốc',10,'#1d2333']];
+  const EXP=[['Mỹ',20,'#1D2678'],['TQ & HK',18,'#d9dde8'],['Nhật Bản',15,'#d32f2f'],['Hàn Quốc',10,'#1d2333'],['Úc',7,'#24345e'],['Khác',30,'#4a4f5c']];
+  const prod=(t,s)=>`<div class="shc-prod"><b>${t}</b>${s?`<small>${s}</small>`:''}</div>`;
+  const kpi=(l,v,s)=>`<div class="shc-kpi"><span>${l}</span><b>${v}</b>${s?`<small>${s}</small>`:''}</div>`;
+  const box=document.createElement('div');box.className='shc';box.setAttribute('role','img');box.setAttribute('aria-label','Chuỗi giá trị ngành tôm Việt Nam: đầu vào, quá trình sản xuất, đầu ra');
+  box.innerHTML=`
+<div class="shc-heads"><div class="shc-h shc-h1">Đầu vào</div><div class="shc-h shc-h2">Quá trình sản xuất</div><div class="shc-h shc-h3">Đầu ra</div></div>
+<div class="shc-grid">
+ <div class="shc-col">
+  <section class="shc-box shc-in"><header><h4>Tự nuôi hoặc thu mua tôm nguyên liệu</h4><span class="shc-no">1</span></header>
+   <div class="shc-step"><b>Tôm bố mẹ</b><span>nhập khẩu 85%</span>
+    <div class="shc-bar" aria-label="Nguồn tôm bố mẹ nhập khẩu"><i style="width:65%;background:#1D2678">Mỹ 65%</i><i style="width:20%;background:#d32f2f">Thái Lan 20%</i><i style="width:15%" class="shc-bar-o"></i></div></div>
+   <div class="shc-down">↓</div>
+   <div class="shc-step"><b>Tôm giống</b><span>2.200 cơ sở sản xuất giống, cung cấp 80% nhu cầu trong nước · gia hóa giống: giống tốt nhân qua nhiều thế hệ</span></div>
+   <div class="shc-down">↓</div>
+   <div class="shc-two"><div class="shc-step"><b>Tự nuôi</b><span>mua tôm giống để nuôi lấy tôm nguyên liệu</span></div><div class="shc-step"><b>Thu mua</b><span>tôm nguyên liệu từ hộ nuôi</span></div></div>
+  </section>
+  <section class="shc-box shc-in"><header><h4>Cơ cấu chi phí nuôi tôm</h4></header>
+   <div class="shc-donut">${ring(COST,124)}${leg(COST)}</div>
+   <p class="shc-txt">Thức ăn chiếm tỷ trọng cao nhất, chủ yếu từ các đơn vị sản xuất trong nước: C.P. Việt Nam (vốn Thái Lan), Grobest (Đài Loan), Sheng Long Biotech (Trung Quốc).</p>
+  </section>
+ </div>
+ <div class="shc-arrow" aria-hidden="true">→</div>
+ <div class="shc-col">
+  <section class="shc-box shc-pr"><header><h4>Chế biến tăng giá trị</h4><span class="shc-no">3</span></header>
+   <div class="shc-prods">${prod('Tôm ép duỗi','nobashi')}${prod('Tôm tẩm bột','tempura')}${prod('Tôm hấp')}${prod('Há cảo tôm')}</div>
+   <div class="shc-price"><div><span>Tôm sơ chế</span><b>5–7</b><small>USD/kg</small></div><div class="shc-x">×1,5 – ×3,0</div><div><span>Tôm giá trị gia tăng</span><b>10–15</b><small>USD/kg</small></div></div>
+  </section>
+  <div class="shc-up" aria-hidden="true">↑</div>
+  <div class="shc-mid">
+   <section class="shc-box shc-pr"><header><h4>Sản phẩm tôm tươi</h4><span class="shc-no">2</span></header>
+    <p class="shc-txt">Sơ chế tôm nguyên liệu: lột vỏ, rút ruột</p>
+    <div class="shc-prods">${prod('Tôm nguyên con')}${prod('PDTO','lột vỏ, bỏ chỉ, chừa đuôi')}${prod('PTO','lột vỏ, chừa đuôi')}${prod('PD','lột vỏ, bỏ chỉ')}</div>
+   </section>
+   <div class="shc-frozen"><span aria-hidden="true">→</span><div><b>Tôm tươi đông lạnh</b><small>để xuất khẩu</small></div></div>
+  </div>
+ </div>
+ <div class="shc-arrow" aria-hidden="true">→</div>
+ <div class="shc-col">
+  <section class="shc-box shc-out"><header><h4>Xuất khẩu năm 2023</h4><span class="shc-no">4</span></header>
+   <div class="shc-kpis">${kpi('Kim ngạch xuất khẩu','3,38 tỷ USD')}${kpi('Sản lượng xuất khẩu','70–80%','sản lượng tôm')}${kpi('Tỷ trọng trong XK thủy sản','37,31%')}${kpi('Tôm chân trắng','74%','kim ngạch')}</div>
+   <div class="shc-sub">Thị trường xuất khẩu tôm (% kim ngạch)</div>
+   <div class="shc-donut">${ring(EXP,124)}${leg(EXP)}</div>
+  </section>
+ </div>
+</div>`;
+  figure.replaceWith(box);
+  chain.querySelector('.chart-insight')?.remove();
+  const note=[...chain.querySelectorAll(':scope>.source-note')].pop();if(note)note.textContent='Đầu vào: tôm bố mẹ, giống, nuôi hoặc thu mua; Sản xuất: sơ chế tôm tươi (2) và chế biến giá trị gia tăng (3); Đầu ra: xuất khẩu (4). Số xuất khẩu là năm 2023.';
+  const ttl=chain.querySelector('.chart-title,h3');if(ttl)ttl.textContent='Chuỗi giá trị ngành tôm Việt Nam';
+ }
 }
 
 // ---------- 2. Panes ----------

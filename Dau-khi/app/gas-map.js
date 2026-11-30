@@ -47,9 +47,16 @@ function build(host, G) {
     <div class="pw-src">Nguồn: ${esc(G.meta && G.meta.source_note || 'PV GAS, Petrovietnam, PVEP, Bộ Công Thương, BCTN DPM, DCM')} (nguồn ghi theo từng đối tượng, bấm để xem); nền bản đồ: Natural Earth 1:10m. ${esc(G.meta && G.meta.precision_note || '')}</div>`;
   host.append(card);
   Promise.all([load(LEAF_CSS, true), load(LEAF_JS), window.GAS_BASE ? null : load('../Phan-bon/app/gas-base.js?v=' + encodeURIComponent((G.meta && (G.meta.updated || G.meta.as_of)) || ''))])
-    .then(() => draw(card, G)).catch(e => { console.error(e); card.querySelector('.fb-gm-loading').textContent = 'Không tải được thư viện bản đồ (Leaflet, cdnjs).'; });
+    .then(() => whenVisible(card.querySelector('.fb-gm-map'), () => draw(card, G))).catch(e => { console.error(e); card.querySelector('.fb-gm-loading').textContent = 'Không tải được thư viện bản đồ (Leaflet, cdnjs).'; });
 }
 
+// Bản đồ chỉ dựng khi khung đã có kích thước: dựng lúc sub-tab đang ẩn (rộng 0 px) thì Leaflet tính khung nhìn và vùng vẽ SVG
+// theo 0 px → đất liền bị cắt thành ô nhỏ ở giữa, mức phóng sai (30/11/2026).
+function whenVisible(el, fn) {
+  if (el.clientWidth > 50) return fn();
+  const ro = new ResizeObserver(() => { if (el.clientWidth > 50) { ro.disconnect(); fn(); } });
+  ro.observe(el);
+}
 function draw(card, G) {
   const L = window.L, box = card.querySelector('.fb-gm-map'), side = card.querySelector('.fb-gm-side');
   box.innerHTML = '';

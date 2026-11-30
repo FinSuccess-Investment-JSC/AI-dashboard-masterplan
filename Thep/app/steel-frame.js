@@ -313,7 +313,9 @@ function open(key, sub, push) {
   sub = subKey(key, sub);
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
-  if (push) { const u = new URL(location.href); u.searchParams.set('sub', hit.s.k); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
+  // 30/11/2026: chỉ ghi ?sub=…#key khi tab lớn đó đang mở. sector-overview.js tự bấm sub-tab Bản đồ ngành (#mt1) sau khi dựng xong;
+  // ghi URL lúc ấy làm link thẳng vào tab khác (vd. ?sub=all#mt2) nhảy về Tổng quan qua hashchange.
+  if (push && !$(`.majorpane[data-tab="${key}"]`)?.hidden) { const u = new URL(location.href); u.searchParams.set('sub', hit.s.k); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
   if (key === 'mt14') setTimeout(finBuild, 30);
 }
