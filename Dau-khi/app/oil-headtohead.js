@@ -92,21 +92,20 @@ function build(host) {
       return `<tr data-k="${k}" class="${S.row === k ? 'on' : ''}${r.val ? ' h2h-val' : ''}" tabindex="0"><td><b>${esc(r.t)}</b><small>${esc(r.u)}${r.note ? ' · ' + esc(r.note) : ''}</small></td>${S.sel.map((t, i) => `<td class="n${best === i ? ' win' : ''}">${ok[i] ? `<b>${nf(vals[i], r.u === 'ngày' ? 0 : 1)}</b><small>${fin(meds[i]) ? 'trung vị ' + nf(meds[i], r.u === 'ngày' ? 0 : 1) : ''}</small>` : '<span class="h2h-na">—</span>'}</td>`).join('')}</tr>`; }).join('');
     tbody.querySelectorAll('tr').forEach(tr => { const go = () => { S.row = S.row === tr.dataset.k ? null : tr.dataset.k; draw(); }; tr.addEventListener('click', go); tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
     chart();
-    const u = new URL(location.href); if (location.hash === '#mt14') { u.searchParams.set('h2h', S.sel.join(',')); history.replaceState(null, '', u.pathname + u.search + u.hash); }
   }
   function chart() {
     const k = S.row, r = k && R[k]; if (!r || r.val) { chartBox.hidden = true; return; }
     chartBox.hidden = false; const from = Math.max(0, n - HIST), L = P.slice(from), ss = S.sel.map(t => series(k, t).slice(from));
     const all = ss.flat().filter(fin); if (!all.length) { chartBox.querySelector('.h2h-svg').innerHTML = '<p class="data-gap">Chưa có số.</p>'; return; }
     let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi === lo) { hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad;
-    const W = 720, H = 220, ml = 46, mr = 12, mt = 10, mb = 26, X = i => ml + i / (L.length - 1) * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+    const W = 720, H = 220, ml = 46, mr = 30, mt = 10, mb = 26, X = i => ml + i / (L.length - 1) * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
     const step = (() => { const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), m = raw / mag; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * mag; })();
     const ticks = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
     const lines = ss.map((s, j) => { let d = '', open = false; s.forEach((v, i) => { if (!fin(v)) { open = false; return; } d += (open ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); open = true; });
       return `<path d="${d}" fill="none" stroke="${COL[j]}" stroke-width="2.2" stroke-linejoin="round"/>${s.map((v, i) => fin(v) ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" fill="${COL[j]}"><title>${S.sel[j]} ${qL(L[i])}: ${nf(v, 1)} ${r.u}</title></circle>` : '').join('')}`; }).join('');
     chartBox.querySelector('.h2h-chart-h').textContent = `${r.t} (${r.u}) · ${r.mode === 'ttm' && !r.stockNum ? '4 quý gộp' : r.stockNum ? 'số dư cuối quý ÷ 4 quý' : 'cuối quý'} · ${qL(L[0])} → ${qL(L[L.length - 1])}`;
     chartBox.querySelector('.h2h-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.t)} của ${S.sel.join(', ')}">
-      ${ticks.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? '#9aa3bd' : '#eef0f6'}"/><text x="${ml - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" class="h2h-ax">${nf(v, step < 1 ? 1 : 0)}</text>`).join('')}
+      ${ticks.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? '#9aa3bd' : '#eef0f6'}"/><text x="${ml - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" class="h2h-ax">${nf(Math.abs(v) < 1e-9 ? 0 : v, step < 1 ? 1 : 0)}</text>`).join('')}
       ${L.map((p, i) => (L.length - 1 - i) % 4 === 0 ? `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="h2h-ax">${qL(p)}</text>` : '').join('')}
       ${lines}</svg>`;
     chartBox.querySelector('.h2h-legend').innerHTML = S.sel.map((t, j) => `<span><i style="background:${COL[j]}"></i>${t}</span>`).join('');
