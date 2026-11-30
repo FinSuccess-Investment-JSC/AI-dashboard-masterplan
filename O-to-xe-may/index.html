@@ -19,11 +19,11 @@
 <script src="../data/company-quarterly.js?v=0a9271b93bb5" defer></script>
 <script src="../data/auto-model.js?v=195d69a52582" defer></script>
 <script src="../data/auto-financials.js?v=2109fd7084e5" defer></script>
-<script src="app/auto-config.js?v=74563e23c8c0" defer></script>
+<script src="app/auto-config.js?v=75e43931fe66" defer></script>
 <script src="app/pkg-dashboard.js?v=e2b5f19327d5" defer></script>
-<script src="app/auto-chain-data.js?v=6a775d6a80d4" defer></script>
+<script src="app/auto-chain-data.js?v=737c38a2ee9a" defer></script>
 <script src="app/value-chain-chevron.js?v=f3338768f1b4" defer></script>
-<script src="app/auto-chain.js?v=0e767f4f3f33" defer></script>
+<script src="app/auto-chain.js?v=f72d5f7b334c" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -54,7 +54,7 @@
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/pkg-frame.js?v=34872076f5fa" defer></script>
 <link rel="stylesheet" href="app/pkg-frame.css?v=60bdfd9c96e9">
-<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130-thep-sua-deeplink"></script>
+<script src="app/site-navigation.js?v=ebba39abedcd" data-release="20261130-oto-bo-mo-hinh"></script>
 <script src="../data/site-nav.js?v=945dacd6f523"></script>
 <script src="app/site-sidebar.js?v=6aa23ba41b70"></script>
 <script src="app/site-tidy.js?v=56951188f288"></script>
@@ -64,7 +64,7 @@
 <link rel="stylesheet" href="app/fin-success-theme.css?v=d2a28183412c">
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
-<link rel="stylesheet" href="app/auto-chain.css?v=f5a2d238253d">
+<link rel="stylesheet" href="app/auto-chain.css?v=aa8e915d79eb">
 <link rel="stylesheet" href="app/value-chain-chevron.css?v=90932a42a65c">
 <!-- 28/11/2026: Chủ đề nóng theo bố cục tin tức của Điện (data/auto/news.json → scripts/build_auto_news.py). -->
 <script src="../data/auto-news.js?v=677ad2b48b21" defer></script>
@@ -105,11 +105,6 @@
         <div class="chart-sub">5 công đoạn · hậu mãi · sở hữu vốn VEA · hệ sinh thái hỗ trợ · bấm công đoạn để xem chi tiết</div>
         <div id="chAutoChain"></div>
       </div>
-      <div class="card" data-block-id="oto-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Bốn mô hình kiếm tiền của doanh nghiệp niêm yết</div>
-        <div class="chart-sub">mỗi mô hình một hình riêng · số BCTC hợp nhất, thuyết minh bộ phận · truyền dẫn biến số cuối mỗi mô hình</div>
-        <div id="chAutoModels"></div>
-      </div>
       <div class="card" data-block-id="oto-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Ô tô: sản xuất trong nước và nhập khẩu nguyên chiếc</div>
         <div class="chart-sub">theo tháng · không phải doanh số bán</div>
@@ -125,6 +120,16 @@
         <div class="chart-title">Xe nhập khẩu tăng nhanh hơn xe lắp ráp</div>
         <div class="chart-sub">% so cùng kỳ · 9T/2026 · cùng phạm vi VAMA</div>
         <div id="chCarMix"></div>
+      </div>
+      <div class="card" data-block-id="oto-16" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số ô tô bán ra: VAMA và VinFast</div>
+        <div class="chart-sub">xe · hai phạm vi riêng, không cộng</div>
+        <div id="carTilesM"></div>
+      </div>
+      <div class="card" data-block-id="oto-17" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xe nhập khẩu tăng nhanh hơn xe lắp ráp</div>
+        <div class="chart-sub">% so cùng kỳ · 9T/2026 · cùng phạm vi VAMA</div>
+        <div id="chCarMixM"></div>
       </div>
       <div class="card" data-block-id="oto-13" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Tổng tín dụng nền kinh tế</div>
