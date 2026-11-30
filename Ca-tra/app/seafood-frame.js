@@ -112,7 +112,7 @@ const Q_IUU = {q: 'IUU và MMPA chặn những mặt hàng nào?', id: 'sf-q-iuu
 const MARKET = {k: 'market', t: 'Thị trường xuất khẩu', d: `Kim ngạch theo thị trường và mặt hàng, tách số tháng, năm và lũy kế${PANG ? '; thị phần cá phi lê trong nhập khẩu của Mỹ' : ''}.`,
   kpis: ['spk-exp', 'spk-cn', 'spk-us', 'spk-pe'],
   asof: [['Hải quan', 'macro.exp_seafood', 'macro.exp_cn', 'macro.exp_us'], ...(PANG ? [['Mỹ nhập khẩu', 'macro.us_imp_0304_vn', 'macro.us_imp_0304_all']] : []), ['P/E', '@pe']],
-  items: PANG ? [Q_MARKET, Q_YTD, {grp: 'Cạnh tranh tại Mỹ'}, Q_USSHARE] : [Q_MARKET, Q_YTD]};
+  items: PANG ? [{q: 'Cá tra Việt Nam xuất đi đâu, doanh nghiệp nào phụ thuộc thị trường nào?', id: 'sf-q-exportmap', take: ['ts-24']}, Q_MARKET, Q_YTD, {grp: 'Cạnh tranh tại Mỹ'}, Q_USSHARE] : [Q_MARKET, Q_YTD]};
 const CHAIN = PANG
   ? {k: 'chain', t: 'Chuỗi cá tra', d: 'Đầu vào (giống, cá nguyên liệu, thức ăn) → Sản xuất (tín hiệu nguồn cung) → Đầu ra (đơn giá tham chiếu, spread sau nguyên liệu và thuế).',
     kpis: [K_FRY, K_SOY, 'spk-pang', K_EUP],
@@ -273,7 +273,7 @@ function take(sel) {
   if (!n || used.has(n) || [...used].some(u => u.contains(n))) return null;
   used.add(n); n.hidden = false; n.classList.remove('sf-hidden-legacy');
   if (n.matches('.card') && (n.querySelector('table') && !n.querySelector('[id^="ch"]') || n.querySelectorAll('[id^="ch"]').length > 1)) n.classList.add('sf-wide');
-  if (/^ts-(01|04|05|22|43|44|42|50|60)$/.test(sel)) n.classList.add('sf-wide');
+  if (/^ts-(01|04|05|22|24|43|44|42|50|60)$/.test(sel)) n.classList.add('sf-wide');
   return n;
 }
 // Một câu hỏi: header.pp-ph (số + câu hỏi) → .pp-main (chart trả lời chính) → .pp-sup1 (chart phụ, ghi chú) → .pp-more (bản cũ).

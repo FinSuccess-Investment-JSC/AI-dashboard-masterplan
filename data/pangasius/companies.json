@@ -1,0 +1,20 @@
+{
+  "_note": "Doanh nghiệp cá tra. listed: true = niêm yết/đăng ký giao dịch (mặc định hiện). color dùng thống nhất ở bản đồ, biểu đồ, bảng. ASM không có luồng xuất khẩu riêng: exposure gián tiếp qua IDI (công ty con).",
+  "listed": [
+    {"ticker": "VHC", "name": "CTCP Vĩnh Hoàn", "brand": "Vinh Hoan", "color": "#13958a"},
+    {"ticker": "ANV", "name": "CTCP Nam Việt", "brand": "Navico", "color": "#2f6fd6"},
+    {"ticker": "IDI", "name": "CTCP Đầu tư và Phát triển Đa Quốc Gia I.D.I", "brand": "IDI Seafood", "color": "#e07b1f", "parent": "ASM", "parent_note": "Công ty con của CTCP Tập đoàn Sao Mai (ASM); exposure xuất khẩu cá tra của ASM đi qua IDI, không tính thêm luồng riêng."},
+    {"ticker": "ACL", "name": "CTCP Xuất nhập khẩu Thủy sản Cửu Long An Giang", "brand": "CL-Fish", "color": "#7b4fb8"},
+    {"ticker": "AAM", "name": "CTCP Thủy sản Mekong", "brand": "Mekong Fisheries", "color": "#5f7a8c"}
+  ],
+  "unlisted": [
+    {"name": "Vạn Đức Tiền Giang"},
+    {"name": "Đại Thành"},
+    {"name": "Hùng Cá"},
+    {"name": "Trường Giang"},
+    {"name": "Cát Tường"},
+    {"name": "Biển Đông Seafood"},
+    {"name": "GODACO"},
+    {"name": "Hùng Vương"}
+  ]
+}
