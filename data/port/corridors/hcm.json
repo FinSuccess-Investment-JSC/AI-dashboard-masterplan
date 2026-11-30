@@ -1,0 +1,1790 @@
+{
+ "cluster_id": "hcm",
+ "as_of": "2026-11-30",
+ "channels": [
+  {
+   "id": "sg_vt_ngoai",
+   "name": "Luồng Sài Gòn - Vũng Tàu: phao GR - thượng lưu Ngã Bảy",
+   "depth_m": -11.0,
+   "depth_note": "QUY HOẠCH 2030 theo QĐ 407/QĐ-BXD: 22,2 km, rộng 150/200 m, tàu 70.000 t - không phải độ sâu thông báo hàng hải",
+   "ref_date": "2025-04-11",
+   "src": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html"
+  },
+  {
+   "id": "long_tau_nha_be",
+   "name": "Luồng Sài Gòn - Vũng Tàu: Ngã Bảy - Bến Nghé (sông Lòng Tàu, Nhà Bè, Sài Gòn)",
+   "depth_m": -8.5,
+   "depth_note": "QUY HOẠCH 2030: 58,2 km, rộng 150 m, tàu 45.000 t giảm tải. Chưa tìm được thông báo hàng hải hiện hành",
+   "ref_date": "2025-04-11",
+   "src": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html"
+  },
+  {
+   "id": "dong_nai_ha",
+   "name": "Luồng sông Đồng Nai: Mũi Đèn Đỏ - Rạch Ông Nhiêu (Cát Lái - Phú Hữu)",
+   "depth_m": -8.5,
+   "depth_note": "QUY HOẠCH 2030: 9,5 km, rộng 150 m, tàu 30.000 t (45.000 t giảm tải)",
+   "ref_date": "2025-04-11",
+   "src": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html"
+  },
+  {
+   "id": "dong_nai_thuong",
+   "name": "Luồng sông Đồng Nai: Rạch Ông Nhiêu - cầu Đồng Nai (Long Bình)",
+   "depth_m": -5.7,
+   "depth_note": "QUY HOẠCH 2030: 26,2 km, rộng 150 m, tàu 5.000 t",
+   "ref_date": "2025-04-11",
+   "src": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html"
+  },
+  {
+   "id": "soai_rap",
+   "name": "Luồng Soài Rạp (Hiệp Phước)",
+   "depth_m": -8.0,
+   "depth_note": "THỰC TẾ sau nạo vét duy tu, TBHH số 2515 và 2536 của Cảng vụ HH TP.HCM; quy hoạch -12,0 m (QĐ 407)",
+   "ref_date": "2025-12-29",
+   "src": "https://saigonnewport.com.vn/en/article/maritime-news/soai-rap-channel-the-channel-leading-to-tan-cang-hiep-phuoc-terminal-was-fully-dredged-in-december-2025.html"
+  }
+ ],
+ "terminals": [
+  {
+   "id": "thanh_phuoc",
+   "name": "Cảng Thạnh Phước (cảng cạn Thạnh Phước)",
+   "alias": [
+    "ICD Thạnh Phước"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": "sông Đồng Nai",
+   "bank": "right",
+   "upstream_order": 1,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Thạnh Phước",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Bờ phải sông Đồng Nai, phường Thạnh Phước, Tân Uyên (Bình Dương cũ). Bộ GTVT công bố mở cảng cạn 12/2023. KHÁC Cảng Bình Dương của Gemadept. Diện tích/công suất (~9,65 ha; 134-142 nghìn TEU/năm) chỉ thấy qua trích đoạn tìm kiếm, chưa mở bài gốc nên để null.",
+   "src": [
+    {
+     "url": "https://baodautu.vn/cong-bo-mo-cang-can-thanh-phuoc---binh-duong-d206003.html",
+     "what": "công bố mở cảng cạn, vị trí (chỉ qua trích đoạn)",
+     "date": "2023-12-27"
+    }
+   ]
+  },
+  {
+   "id": "pdn_long_binh_tan",
+   "name": "Cảng Đồng Nai - Long Bình Tân",
+   "alias": [
+    "Cảng Đồng Nai",
+    "PDN",
+    "Dong Nai Port"
+   ],
+   "zone": "port",
+   "terminal_group": null,
+   "river": "sông Đồng Nai",
+   "bank": null,
+   "upstream_order": 2,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Đồng Nai (PDN)",
+   "owners": [
+    {
+     "name": "Tổng công ty Vận tải thủy phía Nam (Sowatco)",
+     "ticker": "SWC",
+     "direct_pct": 20.25,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "associate",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "CTCP Logistics Miền Nam (Sotrans) - gián tiếp qua SWC",
+     "ticker": "STG",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - STG nắm SWC 8,94% trực tiếp + 84,39% qua Công ty TNHH Đầu tư Hạ tầng Sotrans (PSA/STG: tổng 93,33%); effective chưa tính vì chưa xác minh % STG tại công ty trung gian; SWC nắm 20,25% PDN",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 1026,
+   "area_ha": 72.6,
+   "cap_teu": 1000000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 7.5,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Số cầu bến/diện tích/công suất PSA ghi cho cả 'Dong Nai Port' (có thể gộp khu Long Bình Tân trên sông Đồng Nai và khu Gò Dầu trên sông Thị Vải). Sonadezi là cổ đông lớn/đơn vị mẹ theo tài liệu ĐHĐCĐ (chưa có %). 2025: doanh thu ~1.575 tỷ, LNST 436,5 tỷ (+25,7%).",
+   "src": [
+    {
+     "url": "https://www.globalpsa.com/wp-content/uploads/2026/04/SOTRANS-GROUP.pdf",
+     "what": "cầu bến 1.026 m, 72,6 ha, độ sâu 7,5 m, công suất 1.000 nghìn TEU",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "what": "SWC sở hữu 20,25% PDN",
+     "date": "2026-04"
+    }
+   ]
+  },
+  {
+   "id": "swc_long_binh",
+   "name": "Cảng Sowatco Long Bình",
+   "alias": [
+    "SWC Long Binh Port",
+    "Cảng Long Bình"
+   ],
+   "zone": "port",
+   "terminal_group": null,
+   "river": "sông Đồng Nai",
+   "bank": null,
+   "upstream_order": 3,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Tổng công ty Vận tải thủy phía Nam (Sowatco) - đơn vị trực thuộc",
+   "owners": [
+    {
+     "name": "Tổng công ty Vận tải thủy phía Nam (Sowatco)",
+     "ticker": "SWC",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - đơn vị trực thuộc",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "CTCP Logistics Miền Nam (Sotrans)",
+     "ticker": "STG",
+     "direct_pct": 8.94,
+     "indirect_pct": 84.39,
+     "effective_pct": null,
+     "method": "other - STG nắm SWC 8,94% trực tiếp + 84,39% qua Công ty TNHH Đầu tư Hạ tầng Sotrans (PSA/STG: tổng 93,33%); effective chưa tính vì chưa xác minh % STG tại công ty trung gian",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025-12-31"
+    }
+   ],
+   "berths": 6,
+   "berth_length_m": 244,
+   "area_ha": 20,
+   "cap_teu": 700000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 7,
+   "max_dwt": 5000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "6 bến dọc bờ sông Đồng Nai, mặt tiền đường Nguyễn Xiển, phường Long Bình (Q9 cũ). Thuộc khu bến Long Bình của QĐ 407/QĐ-BXD (quy hoạch 2030: 10 bến, 1.200 m, tàu 5.000 t, 0,85-0,94 triệu TEU). Không phải ICD Tân Cảng Long Bình (ILB, Biên Hòa).",
+   "src": [
+    {
+     "url": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "what": "6 bến, 200.000 m2, tàu 5.000 MT, vị trí",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://www.globalpsa.com/wp-content/uploads/2026/04/SOTRANS-GROUP.pdf",
+     "what": "244 m, 20 ha, 7 m, 700 nghìn TEU",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html",
+     "what": "khu bến Long Bình quy hoạch",
+     "date": "2025-04-11"
+    }
+   ]
+  },
+  {
+   "id": "tc_phu_huu",
+   "name": "Tân Cảng - Phú Hữu",
+   "alias": [
+    "Cảng Tân Cảng Phú Hữu",
+    "PNP"
+   ],
+   "zone": "port",
+   "terminal_group": "cat_lai_phu_huu",
+   "river": "sông Đồng Nai",
+   "bank": null,
+   "upstream_order": 4,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Tân Cảng Phú Hữu (PNP, UPCoM) - hệ thống Tân Cảng Sài Gòn",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - % chưa xác minh",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "as_of": "2024"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cầu bến/công suất bị VPA/FPTS gộp với Tân Cảng - Cát Lái (1.732 m; 4,2 triệu TEU/năm) nên để null ở dòng này. 'Cảng Phú Hữu' KHÔNG thuộc Gemadept.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "PNP thuộc nhóm Tân Cảng; gộp số liệu với Cát Lái",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "sp_itc",
+   "name": "Cảng SP-ITC",
+   "alias": [
+    "ITC Phú Hữu",
+    "Cảng container quốc tế SP-ITC"
+   ],
+   "zone": "port",
+   "terminal_group": null,
+   "river": "sông Đồng Nai",
+   "bank": null,
+   "upstream_order": 5,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Vận tải và Thương mại Quốc tế (ITC)",
+   "owners": [
+    {
+     "name": "CTCP Vận tải và Thương mại Quốc tế (ITC)",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - doanh nghiệp vận hành, FPTS xếp nhóm cảng độc lập",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "as_of": "2024"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 790,
+   "area_ha": null,
+   "cap_teu": 1600000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 45000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Phú Hữu (Q9 cũ). Hiệu suất 37% (2024). QĐ 407: tàu đến 45.000 t giảm tải; dự báo 2030 10,8-12,5 triệu tấn. Bảng sở hữu của SGP (FPTS 8/2025) không có SP-ITC - không xác minh được SGP có vốn ở SP-ITC.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "790 m, 1,6 triệu TEU/năm, hiệu suất 37%, ITC vận hành",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html",
+     "what": "cỡ tàu, dự báo 2030",
+     "date": "2025-04-11"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "danh sách liên doanh/liên kết SGP",
+     "date": "2025-08-13"
+    }
+   ]
+  },
+  {
+   "id": "ben_nghe_phu_huu",
+   "name": "Cảng Bến Nghé - Phú Hữu",
+   "alias": [
+    "Bến Nghé Phú Hữu"
+   ],
+   "zone": "port",
+   "terminal_group": "ben_nghe_grp",
+   "river": "sông Đồng Nai",
+   "bank": null,
+   "upstream_order": 6,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH MTV Cảng Bến Nghé",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 30000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "QĐ 407: tàu đến 30.000 t; dự báo 2030 3,8-4,5 triệu tấn. Công suất container FPTS ghi chung cho 'Bến Nghé' ở dòng ben_nghe.",
+   "src": [
+    {
+     "url": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html",
+     "what": "cỡ tàu, dự báo 2030",
+     "date": "2025-04-11"
+    }
+   ]
+  },
+  {
+   "id": "cat_lai",
+   "name": "Tân Cảng - Cát Lái",
+   "alias": [
+    "Cảng Cát Lái",
+    "TCCL"
+   ],
+   "zone": "port",
+   "terminal_group": "cat_lai_phu_huu",
+   "river": "sông Đồng Nai",
+   "bank": "right",
+   "upstream_order": 7,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Tổng công ty Tân Cảng Sài Gòn (SNP)",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - SNP trực tiếp khai thác",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "as_of": "2024"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 1732,
+   "area_ha": null,
+   "cap_teu": 4200000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 45000,
+   "max_teu": 2500,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": false,
+   "routes": "intra-Asia",
+   "services": null,
+   "cod": null,
+   "note": "1.732 m và 4,2 triệu TEU/năm là GỘP Cát Lái + Tân Cảng Phú Hữu (VPA/FPTS 2024); hiệu suất 138%, quá tải từ 2014; Cát Lái chiếm ~76% thị phần container TP.HCM (FPTS). Cảng nội đô chỉ đón tàu <2.500 TEU. QĐ 407: tàu 45.000 t giảm tải; dự báo 2030 59,3-65,0 triệu tấn. Khu bến Cát Lái - Phú Hữu chiếm 84% thị phần TP.HCM.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "1.732 m, 4,2 triệu TEU/năm, hiệu suất 138%, 84% thị phần khu bến",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "Cát Lái 76% thị phần; tàu <2.500 TEU",
+     "date": "2025-08-13"
+    },
+    {
+     "url": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html",
+     "what": "cỡ tàu, dự báo 2030",
+     "date": "2025-04-11"
+    }
+   ]
+  },
+  {
+   "id": "tc_nhon_trach",
+   "name": "ICD Tân Cảng - Nhơn Trạch",
+   "alias": [
+    "TCNT ICD"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": "sông Đồng Nai (vị trí Nhơn Trạch; nguồn không nêu tên sông)",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Đại lý Giao nhận Vận tải Xếp dỡ Tân Cảng (TCL)",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - TCL vận hành dưới chỉ đạo SNP",
+     "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-nhon-trach-icd-tcnt-icd",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": 27.5,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": "2016-06",
+   "note": "Nhơn Trạch (Đồng Nai), ICD từ 6/2016; bãi 11 ha, sức chứa ~10.500 TEU, kho 8.000 m2, mở rộng 6,2 ha. Kết nối Cát Lái, Hiệp Phước, Cái Mép. Trang ghi 26 ha (đầu trang) vs 27,5 ha (thân bài).",
+   "src": [
+    {
+     "url": "https://saigonnewport.com.vn/en/port-company/tan-cang-nhon-trach-icd-tcnt-icd",
+     "what": "diện tích, sức chứa bãi, kho, chức năng",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "binh_duong_gmd",
+   "name": "Cảng Bình Dương (Gemadept)",
+   "alias": [
+    "Binh Duong Port",
+    "BDP"
+   ],
+   "zone": "port",
+   "terminal_group": null,
+   "river": "sông Sài Gòn / Đồng Nai (GMD: nơi giao sông Sài Gòn - Đồng Nai)",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Cảng Bình Dương",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - thành viên Gemadept, chưa có %",
+     "src": "https://bdp.gemadept.com.vn/en/introduce/overview/",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Trụ sở phường Đông Hòa (Dĩ An cũ). Cảng container quốc tế duy nhất của tỉnh Bình Dương cũ. Chưa xác minh bờ sông/tọa độ nên upstream_order null. Gần đây gần hết công suất, GMD có kế hoạch mở rộng bãi (trích đoạn tin, chưa mở nguồn).",
+   "src": [
+    {
+     "url": "https://bdp.gemadept.com.vn/en/introduce/overview/",
+     "what": "thành viên Gemadept, vị trí giao sông",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "sgp_nha_rong_khanh_hoi",
+   "name": "Cảng Sài Gòn - Nhà Rồng Khánh Hội",
+   "alias": [
+    "NRKH"
+   ],
+   "zone": "port",
+   "terminal_group": "sgp_noi_do",
+   "river": "sông Sài Gòn",
+   "bank": null,
+   "upstream_order": 1,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general"
+   ],
+   "status": "relocating",
+   "commercial": true,
+   "operator": "CTCP Cảng Sài Gòn (SGP)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary - đơn vị trực thuộc",
+     "src": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Di dời theo QĐ 46/2010/QĐ-TTg; QĐ 407 chuyển thành bến khách (15 bến, 1.744 m, tàu 30.000 t). Không còn khai thác hàng.",
+   "src": [
+    {
+     "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf",
+     "what": "di dời NRKH",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html",
+     "what": "chuyển đổi công năng",
+     "date": "2025-04-11"
+    }
+   ]
+  },
+  {
+   "id": "sgp_tan_thuan",
+   "name": "Cảng Sài Gòn - Tân Thuận (Tân Thuận 1 & 2)",
+   "alias": [
+    "Tân Thuận"
+   ],
+   "zone": "port",
+   "terminal_group": "sgp_noi_do",
+   "river": "sông Sài Gòn",
+   "bank": null,
+   "upstream_order": 2,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "relocating",
+   "commercial": true,
+   "operator": "CTCP Cảng Sài Gòn (SGP)",
+   "owners": [
+    {
+     "name": "CTCP Cảng Sài Gòn",
+     "ticker": "SGP",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary - đơn vị trực thuộc",
+     "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": 5,
+   "berth_length_m": 995,
+   "area_ha": null,
+   "cap_teu": 300000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": 60000,
+   "max_teu": 2500,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Container nội địa + sắt thép (Tân Thuận nhận 3,3 triệu tấn thép 2025). Bàn giao ~8 ha (40% diện tích) cho cầu Thủ Thiêm 4; trong diện di dời QĐ 407. Lệch nguồn: FPTS/VPA 995 m vs QĐ 407 '5 bến, 773 m, tàu 60.000 t giảm tải'.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+     "what": "300 nghìn TEU/năm, 8 ha Thủ Thiêm 4, tàu <2.500 TEU",
+     "date": "2025-08-13"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "995 m, hiệu suất 83%",
+     "date": "2025-04"
+    },
+    {
+     "url": "https://luatvietnam.vn/xay-dung/quyet-dinh-407-qd-bxd-cua-bo-xay-dung-phe-duyet-quy-hoach-chi-tiet-phat-trien-vung-dat-vung-nuoc-cang-bien-thanh-pho-ho-chi-minh-thoi-ky-2021-2030-tam-nhin-den-nam-2050-397357-d1.html",
+     "what": "5 bến 773 m, di dời",
+     "date": "2025-04-11"
+    },
+    {
+     "url": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf",
+     "what": "3,3 triệu tấn thép 2025",
+     "date": "2026-04"
+    }
+   ]
+  },
+  {
+   "id": "ben_nghe",
+   "name": "Cảng Bến Nghé (Q7)",
+   "alias": [
+    "Bến Nghé"
+   ],
+   "zone": "port",
+   "terminal_group": "ben_nghe_grp",
+   "river": "sông Sài Gòn",
+   "bank": null,
+   "upstream_order": 3,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general",
+    "bulk"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH MTV Cảng Bến Nghé",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": 816,
+   "area_ha": null,
+   "cap_teu": 480000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Khu bến sông Sài Gòn, hiệu suất 72% (2024). Số 816 m/0,48 triệu TEU FPTS ghi cho 'Bến Nghé' (có thể gộp cả bến Phú Hữu). Thuộc diện di dời dần.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "816 m, 0,48 triệu TEU/năm, hiệu suất 72%",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "vict",
+   "name": "Cảng VICT",
+   "alias": [
+    "Vietnam International Container Terminals",
+    "Liên doanh Phát triển Tiếp vận số 1"
+   ],
+   "zone": "port",
+   "terminal_group": null,
+   "river": "sông Sài Gòn",
+   "bank": null,
+   "upstream_order": 4,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty Liên doanh Phát triển Tiếp vận số 1",
+   "owners": [
+    {
+     "name": "Tổng công ty Vận tải thủy phía Nam (Sowatco)",
+     "ticker": "SWC",
+     "direct_pct": 37,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "JV",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "CTCP Logistics Miền Nam (Sotrans) - gián tiếp qua SWC",
+     "ticker": "STG",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - STG nắm SWC 8,94% trực tiếp + 84,39% qua Công ty TNHH Đầu tư Hạ tầng Sotrans (PSA/STG: tổng 93,33%); effective chưa tính vì chưa xác minh % STG tại công ty trung gian",
+     "src": "https://www.globalpsa.com/wp-content/uploads/2026/04/SOTRANS-GROUP.pdf",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 678,
+   "area_ha": 20,
+   "cap_teu": 800000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 11.2,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Tân Thuận Đông (Q7), 7 cẩu bờ, hiệu suất 58% (2024). Sà lan Sowatco chạy VICT - ICD Thủ Đức và VICT - Cái Mép. Thứ tự upstream ước theo phường, chưa có tọa độ.",
+   "src": [
+    {
+     "url": "https://www.globalpsa.com/wp-content/uploads/2026/04/SOTRANS-GROUP.pdf",
+     "what": "678 m, 20 ha, 11,2 m, 800 nghìn TEU",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "what": "SWC 37% First Logistics Development JV",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "hiệu suất 58%",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "lotus",
+   "name": "Cảng Bông Sen (Lotus)",
+   "alias": [
+    "Lotus Port"
+   ],
+   "zone": "port",
+   "terminal_group": null,
+   "river": "sông Sài Gòn",
+   "bank": null,
+   "upstream_order": 5,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty Liên doanh Bông Sen",
+   "owners": [],
+   "berths": null,
+   "berth_length_m": 330,
+   "area_ha": null,
+   "cap_teu": 200000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Q7; hiệu suất container 2% (2024), gần như không khai thác container.",
+   "src": [
+    {
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+     "what": "330 m, 0,2 triệu TEU, hiệu suất 2%",
+     "date": "2025-04"
+    }
+   ]
+  },
+  {
+   "id": "icd_phuoc_long",
+   "name": "ICD Phước Long (Gemadept)",
+   "alias": [
+    "Phuoc Long ICD",
+    "Cảng Phước Long",
+    "PIP"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": "chưa xác minh (cảng nổi giữa sông, Thủ Đức)",
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH Cảng Phước Long",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - % chưa xác minh",
+     "src": "https://www.gemadept.com.vn/en/phuoc-long-icd/",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 350,
+   "area_ha": 21,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 6,
+   "max_dwt": 30000,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Km7 xa lộ Hà Nội, Phước Long A, Thủ Đức. Độ sâu trước bến -6 m (cảng chính), -9,5 m (cảng nổi, tàu 30.000 DWT). 45 sà lan 75-250 TEU. ICD đầu tiên ở VN (1995). Không liên quan PHP (Cảng Hải Phòng). Gần hết công suất (trích đoạn tin).",
+   "src": [
+    {
+     "url": "https://www.gemadept.com.vn/en/phuoc-long-icd/",
+     "what": "địa chỉ, 350 m, 21 ha, độ sâu, sà lan",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "icd_transimex",
+   "name": "ICD Transimex (Cảng Transimex - TICD)",
+   "alias": [
+    "Cảng ICD Transimex"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "relocating",
+   "commercial": true,
+   "operator": "CTCP Cảng Transimex",
+   "owners": [
+    {
+     "name": "CTCP Transimex",
+     "ticker": "TMS",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": 99.99,
+     "method": "subsidiary (% lợi ích)",
+     "src": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+     "as_of": "2023"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "429/8 Song Hành Hà Nội, Trường Thọ, Thủ Đức - cụm ICD Trường Thọ, hoạt động đến 2030 rồi di dời về ICD Long Bình.",
+   "src": [
+    {
+     "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+     "what": "tỷ lệ 99,99%, địa chỉ, sản lượng 2023",
+     "date": "2024-04"
+    },
+    {
+     "url": "https://baodautu.vn/tphcm-se-phat-trien-khu-cang-truong-tho-thanh-do-thi-tod-sau-khi-di-doi-d651453.html",
+     "what": "hoạt động đến 2030",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "icd_sotrans",
+   "name": "ICD Sotrans",
+   "alias": [
+    "SOTRANS ICD"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Tổng công ty Vận tải thủy phía Nam (Sowatco) - đơn vị trực thuộc",
+   "owners": [
+    {
+     "name": "Tổng công ty Vận tải thủy phía Nam (Sowatco)",
+     "ticker": "SWC",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - đơn vị trực thuộc",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    },
+    {
+     "name": "CTCP Logistics Miền Nam (Sotrans)",
+     "ticker": "STG",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - STG nắm SWC 8,94% trực tiếp + 84,39% qua Công ty TNHH Đầu tư Hạ tầng Sotrans (PSA/STG: tổng 93,33%); effective chưa tính vì chưa xác minh % STG tại công ty trung gian",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": 412,
+   "area_ha": 10,
+   "cap_teu": 370000,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": 2.5,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cụm ICD Thủ Đức. 1 cẩu cổng + 2 cẩu di động. Có thể chính là 'Cảng Kho vận miền Nam' trong danh sách di dời cụm Trường Thọ - chưa xác minh.",
+   "src": [
+    {
+     "url": "https://www.globalpsa.com/wp-content/uploads/2026/04/SOTRANS-GROUP.pdf",
+     "what": "412 m, 10 ha, 2,5 m, 370 nghìn TEU",
+     "date": "2026-04"
+    },
+    {
+     "url": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "what": "ICD Sotrans là đơn vị của SWC",
+     "date": "2026-04"
+    }
+   ]
+  },
+  {
+   "id": "icd_tay_nam",
+   "name": "ICD Tây Nam (Tanamexco)",
+   "alias": [
+    "ICD Tanamexco"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "relocating",
+   "commercial": true,
+   "operator": null,
+   "owners": [],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Trong cụm ICD Trường Thọ (Transimex, Phúc Long, Trường Thọ, Tây Nam - Tanamexco, Cảng Kho vận miền Nam): hoạt động đến 2030 rồi di dời về ICD Long Bình. Không thuộc SGP.",
+   "src": [
+    {
+     "url": "https://baodautu.vn/tphcm-se-phat-trien-khu-cang-truong-tho-thanh-do-thi-tod-sau-khi-di-doi-d651453.html",
+     "what": "danh sách cụm Trường Thọ",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "icd_truong_tho",
+   "name": "Cảng Trường Thọ / ICD Phúc Long",
+   "alias": [
+    "ICD Trường Thọ",
+    "Phúc Long"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "relocating",
+   "commercial": true,
+   "operator": null,
+   "owners": [],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Cụm Trường Thọ: QĐ 1711/QĐ-TTg (31/12/2024) xác định di dời về ICD Long Bình; quỹ đất chuyển đô thị TOD; không di dời đồng loạt khi ICD Long Bình chưa sẵn sàng.",
+   "src": [
+    {
+     "url": "https://baodautu.vn/tphcm-se-phat-trien-khu-cang-truong-tho-thanh-do-thi-tod-sau-khi-di-doi-d651453.html",
+     "what": "di dời, TOD",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "icd_song_than",
+   "name": "ICD Tân Cảng - Sóng Thần",
+   "alias": [
+    "ICDST",
+    "IST"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP ICD Tân Cảng Sóng Thần (IST, UPCoM)",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - thành viên hệ thống Tân Cảng; % chưa xác minh",
+     "src": "https://doanhnhan.baophapluat.vn/icd-tan-cang-song-than-ist-loi-nhuan-nam-2025-lap-dinh-lich-su-vuot-ke-hoach-gan-14-bat-chap-quy-iv-giam-toc.html",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Dĩ An (Bình Dương cũ), hậu cứ cho Cát Lái. 2025: doanh thu 512 tỷ, LNST 82 tỷ (+19%). Chưa có diện tích/công suất.",
+   "src": [
+    {
+     "url": "https://doanhnhan.baophapluat.vn/icd-tan-cang-song-than-ist-loi-nhuan-nam-2025-lap-dinh-lich-su-vuot-ke-hoach-gan-14-bat-chap-quy-iv-giam-toc.html",
+     "what": "KQKD 2025",
+     "date": "2026-01"
+    }
+   ]
+  },
+  {
+   "id": "icd_tc_long_binh",
+   "name": "ICD Tân Cảng - Long Bình",
+   "alias": [
+    "ILB",
+    "Cảng nội địa Tân Cảng Long Bình"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP ICD Tân Cảng Long Bình (ILB)",
+   "owners": [
+    {
+     "name": "Tổng công ty Tân Cảng Sài Gòn",
+     "ticker": null,
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "other - hệ thống Tân Cảng; % chưa xác minh",
+     "src": null,
+     "as_of": null
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Biên Hòa (Đồng Nai). Cảng nội địa GĐ1 ~24,8 ha (chỉ qua trích đoạn, nên area_ha null). Khác Cảng Sowatco Long Bình (TP.HCM) và dự án ICD Long Bình (Q9 cũ).",
+   "src": [
+    {
+     "url": "https://static2.vietstock.vn/vietstock/2025/4/9/20250409_ilb_250409_annual_report_2024.pdf",
+     "what": "BCTN 2024 ILB (chưa đọc nội dung)",
+     "date": "2025-04-09"
+    }
+   ]
+  },
+  {
+   "id": "icd_long_binh_q9",
+   "name": "Cụm cảng trung chuyển - ICD Long Bình (Q9 cũ)",
+   "alias": [
+    "ICD Long Bình"
+   ],
+   "zone": "icd",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container"
+   ],
+   "status": "approved",
+   "commercial": true,
+   "operator": null,
+   "owners": [],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Dự án PPP được UBND TP.HCM chấp thuận chủ trương để nhận cụm ICD Trường Thọ di dời; chậm thủ tục nhiều năm, chưa có mốc khởi công.",
+   "src": [
+    {
+     "url": "https://baodautu.vn/tphcm-se-phat-trien-khu-cang-truong-tho-thanh-do-thi-tod-sau-khi-di-doi-d651453.html",
+     "what": "đích di dời",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "wh_tms_dc_song_than",
+   "name": "Trung tâm Phân phối Transimex - KCN Sóng Thần 2",
+   "alias": [
+    "TMS DC"
+   ],
+   "zone": "wh",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Công ty TNHH MTV Trung tâm Phân phối Transimex",
+   "owners": [
+    {
+     "name": "CTCP Transimex",
+     "ticker": "TMS",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": 100,
+     "method": "subsidiary (% lợi ích)",
+     "src": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+     "as_of": "2023"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Đường 23, KCN Sóng Thần 2, Dĩ An.",
+   "src": [
+    {
+     "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+     "what": "địa chỉ, 100%",
+     "date": "2024-04"
+    }
+   ]
+  },
+  {
+   "id": "wh_tms_shtp",
+   "name": "Trung tâm Logistics Transimex Khu Công nghệ cao",
+   "alias": [
+    "Transimex Hi-Tech Logistics",
+    "SHTL"
+   ],
+   "zone": "wh",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "CTCP Transimex Hi-Tech Logistics / Công ty TNHH MTV Transimex Hi Tech Park Logistics",
+   "owners": [
+    {
+     "name": "CTCP Transimex",
+     "ticker": "TMS",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": 99.44,
+     "method": "subsidiary (% lợi ích)",
+     "src": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+     "as_of": "2023"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Khu Công nghệ cao TP.HCM (Thủ Đức). TMS có kho tự động 56.000 vị trí pallet (BCTN 2023, chưa chắc thuộc kho này).",
+   "src": [
+    {
+     "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+     "what": "99,44%",
+     "date": "2024-04"
+    }
+   ]
+  },
+  {
+   "id": "wh_gmd_song_than",
+   "name": "Gemadept DC Mega Sóng Thần",
+   "alias": [],
+   "zone": "wh",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Gemadept Logistics",
+   "owners": [
+    {
+     "name": "CTCP Gemadept",
+     "ticker": "GMD",
+     "direct_pct": null,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - % chưa xác minh",
+     "src": "https://www.gemadept.com.vn/en/port-logistics-ecosystem/",
+     "as_of": "2026"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": null,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "Mạng kho phía Nam của GMD còn có DC Phước Sơn, TTPP Nam Liên, Inhouse Bến Cát, Inhouse P&G (Bình Dương), Retail DC Q8, Inhouse Vĩnh Lộc. Không có số diện tích.",
+   "src": [
+    {
+     "url": "https://www.gemadept.com.vn/en/port-logistics-ecosystem/",
+     "what": "danh sách kho",
+     "date": "2026"
+    }
+   ]
+  },
+  {
+   "id": "wh_swc_long_binh",
+   "name": "Kho bãi Sowatco Long Bình",
+   "alias": [],
+   "zone": "wh",
+   "terminal_group": null,
+   "river": null,
+   "bank": null,
+   "upstream_order": null,
+   "lat": null,
+   "lon": null,
+   "cargo": [
+    "container",
+    "general"
+   ],
+   "status": "operating",
+   "commercial": true,
+   "operator": "Sowatco",
+   "owners": [
+    {
+     "name": "Tổng công ty Vận tải thủy phía Nam (Sowatco)",
+     "ticker": "SWC",
+     "direct_pct": 100,
+     "indirect_pct": null,
+     "effective_pct": null,
+     "method": "subsidiary - đơn vị trực thuộc",
+     "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "as_of": "2025"
+    }
+   ],
+   "berths": null,
+   "berth_length_m": null,
+   "area_ha": 4.3125,
+   "cap_teu": null,
+   "cap_ton": null,
+   "channel_depth_m": null,
+   "berth_depth_m": null,
+   "max_dwt": null,
+   "max_teu": null,
+   "max_loa_m": null,
+   "draft_m": null,
+   "mother_vessel": null,
+   "routes": null,
+   "services": null,
+   "cod": null,
+   "note": "43.125 m2 bãi hàng, container rỗng, sửa chữa; kèm depot Suối Tiên 1. Một phần diện tích cảng Sowatco Long Bình (không cộng đôi area).",
+   "src": [
+    {
+     "url": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf",
+     "what": "43.125 m2",
+     "date": "2026-04"
+    }
+   ]
+  }
+ ],
+ "throughput": [
+  {
+   "id": "cat_lai",
+   "period": "2021",
+   "ptype": "Y",
+   "teu": 5394448,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)",
+   "src": "https://thuehaiquan.tapchikinhtetaichinh.vn/longform-cang-bien-tphcm-vai-tro-quan-trong-thuc-day-phat-trien-kinh-te-dat-nuoc-98681.html",
+   "date": "2024-07-24"
+  },
+  {
+   "id": "cat_lai",
+   "period": "2022",
+   "ptype": "Y",
+   "teu": 5486547,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)",
+   "src": "https://thuehaiquan.tapchikinhtetaichinh.vn/longform-cang-bien-tphcm-vai-tro-quan-trong-thuc-day-phat-trien-kinh-te-dat-nuoc-98681.html",
+   "date": "2024-07-24"
+  },
+  {
+   "id": "cat_lai",
+   "period": "2023",
+   "ptype": "Y",
+   "teu": 5332130,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)",
+   "src": "https://thuehaiquan.tapchikinhtetaichinh.vn/longform-cang-bien-tphcm-vai-tro-quan-trong-thuc-day-phat-trien-kinh-te-dat-nuoc-98681.html",
+   "date": "2024-07-24"
+  },
+  {
+   "id": "cat_lai",
+   "period": "4T/2024",
+   "ptype": "YTD",
+   "teu": 2355019,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Hàng XNK qua Cát Lái 4 tháng",
+   "src": "https://thuehaiquan.tapchikinhtetaichinh.vn/longform-cang-bien-tphcm-vai-tro-quan-trong-thuc-day-phat-trien-kinh-te-dat-nuoc-98681.html",
+   "date": "2024-07-24"
+  },
+  {
+   "id": "sp_itc",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 592000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Sản lượng container, bảng DN cảng FPTS/VPA (nghìn TEU)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+   "date": "2025-04"
+  },
+  {
+   "id": "vict",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 468000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Sản lượng container (FPTS/VPA)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+   "date": "2025-04"
+  },
+  {
+   "id": "ben_nghe",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 346000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Công ty TNHH MTV Cảng Bến Nghé, toàn DN (FPTS/VPA)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+   "date": "2025-04"
+  },
+  {
+   "id": "lotus",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 4000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Liên doanh Bông Sen (FPTS/VPA)",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+   "date": "2025-04"
+  },
+  {
+   "id": "pdn_long_binh_tan",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 1404000,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Toàn CTCP Cảng Đồng Nai (Long Bình Tân + Gò Dầu), FPTS/VPA",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/Apr2025FPTSMaritimePortIndustryReport_d44f733d.pdf",
+   "date": "2025-04"
+  },
+  {
+   "id": "sgp_tan_thuan",
+   "period": "2025",
+   "ptype": "Y",
+   "teu": 280000,
+   "ton": 11810448,
+   "yoy_pct": 13,
+   "status": "actual",
+   "scope": "TOÀN SGP hợp nhất (Tân Thuận + Hiệp Phước + khu BRVT); TEU +13%, tấn +15%",
+   "src": "https://saigonport.vn/wp-content/uploads/2026/04/VN_04-Bao-cao-cua-HDQT-tai-DHDCD-2026.pdf",
+   "date": "2026-04"
+  },
+  {
+   "id": "icd_transimex",
+   "period": "2023",
+   "ptype": "Y",
+   "teu": 231527,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Sản lượng thông qua Cảng ICD Transimex (=83,4% năm 2022)",
+   "src": "https://static2.vietstock.vn/data/HOSE/2023/BCTN/VN/TMS_Baocaothuongnien_2023.pdf",
+   "date": "2024-04"
+  }
+ ],
+ "projects": [
+  {
+   "id": "icd_long_binh_reloc",
+   "terminal_id": "icd_long_binh_q9",
+   "name": "ICD Long Bình nhận cụm ICD Trường Thọ di dời",
+   "status": "approved",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": null,
+   "cod": null,
+   "owners_note": "PPP; cụm Trường Thọ hoạt động đến 2030",
+   "src": "https://baodautu.vn/tphcm-se-phat-trien-khu-cang-truong-tho-thanh-do-thi-tod-sau-khi-di-doi-d651453.html",
+   "date": "2026"
+  },
+  {
+   "id": "tan_thuan_thu_thiem4",
+   "terminal_id": "sgp_tan_thuan",
+   "name": "Bàn giao ~8 ha Tân Thuận cho cầu Thủ Thiêm 4",
+   "status": "approved",
+   "add_teu": null,
+   "add_ton": null,
+   "capex": null,
+   "start": "2025",
+   "cod": null,
+   "owners_note": "SGP mất ~40% diện tích Tân Thuận",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/08/13/SGPBC_cap_nhat_tin_tuc13Aug25final3_8936919f.pdf",
+   "date": "2025-08-13"
+  }
+ ],
+ "hinterland": [
+  {
+   "id": "barge_swc",
+   "name": "Sà lan Sowatco: Sài Gòn - Cái Mép và VICT - ICD Thủ Đức (Sotrans, Transimex, Phước Long)",
+   "type": "barge",
+   "operator": "Sowatco",
+   "ticker": "SWC",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "vict",
+    "icd_sotrans",
+    "icd_transimex",
+    "icd_phuoc_long",
+    "swc_long_binh"
+   ],
+   "note": "19 sà lan tự hành 90-300 TEU ở phía Nam",
+   "src": "https://sowatco.com.vn/wp-content/uploads/2026/04/EN_AnnualReport_2025.pdf"
+  },
+  {
+   "id": "barge_gmd",
+   "name": "Đội sà lan Gemadept từ ICD Phước Long",
+   "type": "barge",
+   "operator": "Gemadept",
+   "ticker": "GMD",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "icd_phuoc_long",
+    "binh_duong_gmd"
+   ],
+   "note": "45 sà lan 75-250 TEU",
+   "src": "https://www.gemadept.com.vn/en/phuoc-long-icd/"
+  },
+  {
+   "id": "tcnt_link",
+   "name": "ICD Tân Cảng Nhơn Trạch - Cát Lái / Hiệp Phước / Cái Mép",
+   "type": "icd",
+   "operator": "TCL / Tân Cảng Sài Gòn",
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "tc_nhon_trach",
+    "cat_lai"
+   ],
+   "note": "Đường sông và đường bộ",
+   "src": "https://saigonnewport.com.vn/en/port-company/tan-cang-nhon-trach-icd-tcnt-icd"
+  },
+  {
+   "id": "truong_tho_cluster",
+   "name": "Cụm ICD Trường Thọ (Thủ Đức, xa lộ Hà Nội)",
+   "type": "icd",
+   "operator": null,
+   "ticker": null,
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "cat_lai",
+    "icd_transimex",
+    "icd_sotrans",
+    "icd_phuoc_long",
+    "icd_tay_nam",
+    "icd_truong_tho"
+   ],
+   "note": "Hoạt động đến 2030, di dời về ICD Long Bình; quỹ đất thành đô thị TOD",
+   "src": "https://baodautu.vn/tphcm-se-phat-trien-khu-cang-truong-tho-thanh-do-thi-tod-sau-khi-di-doi-d651453.html"
+  },
+  {
+   "id": "gmd_south_dc",
+   "name": "Mạng kho Gemadept Bình Dương (DC Phước Sơn, DC Mega Sóng Thần, TTPP Nam Liên, Inhouse Bến Cát, P&G)",
+   "type": "warehouse",
+   "operator": "Gemadept",
+   "ticker": "GMD",
+   "lat": null,
+   "lon": null,
+   "connects_to": [
+    "binh_duong_gmd",
+    "icd_phuoc_long"
+   ],
+   "note": "Không có số diện tích",
+   "src": "https://www.gemadept.com.vn/en/port-logistics-ecosystem/"
+  }
+ ],
+ "groups": {
+  "ben_nghe_grp": "Cảng Bến Nghé (Q7, Phú Hữu)",
+  "cat_lai_phu_huu": "Tân Cảng Cát Lái – Phú Hữu",
+  "sgp_noi_do": "Cảng Sài Gòn (nội đô)"
+ }
+}

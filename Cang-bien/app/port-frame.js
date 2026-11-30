@@ -27,9 +27,18 @@ const CFG = {
     {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Chủ hàng → hãng tàu → cảng → kho bãi, ICD; mỗi khâu gắn mã niêm yết.', items: [
       {q: 'Hàng đi qua những ai, cảng thu tiền ở khâu nào?', id: 'cg-ov-road', main: ['.research-roadmap']},
       {q: 'Doanh nghiệp niêm yết nằm ở khâu nào của chuỗi?', id: 'cg-ov-chain', main: ['cg-01']},
-    ], legal: 'Văn bản pháp lý nào quy định từng khâu?'},  // khung pháp lý (.re-legal-map) do app/sector-legal.js thêm, bọc thành mục 0.3
+    ]},  // 30/11/2026 bỏ mục 0.3 khung pháp lý (legal-config noMap)
     {k: 'chain', t: 'Chuỗi giá trị', s: 'Cảng nước sâu · cảng hạ lưu · hàng không · kho bãi', d: 'Doanh thu từng mô hình cảng, kho bãi đến từ đâu, biến nào quyết định.', items: [
       {q: 'Mỗi mô hình cảng, kho bãi kiếm tiền thế nào, biến nào quyết định?', id: 'cg-ov-models', main: ['.business-models']},
+    ]},
+    // 30/11/2026: sơ đồ hành lang cụm cảng (app/port-corridor.js, dữ liệu data/port-corridors.js); mọi thẻ đổi theo cụm chọn ở thẻ cg-60.
+    {k: 'cluster', t: 'Cụm cảng', s: 'Hải Phòng · Cái Mép · TP.HCM · Hiệp Phước · Miền Trung', d: 'Cảng nằm trên luồng nào, ai sở hữu, cạnh tranh với ai, còn bao nhiêu công suất và nguồn cung mới nào sắp vào.', items: [
+      {q: 'Cảng nằm ở đâu trên luồng, ai sở hữu, cạnh tranh với ai?', id: 'cg-ov-corr', main: ['cg-60']},
+      {q: 'Cảng nào chiếm thị phần, còn bao nhiêu dư địa công suất?', id: 'cg-ov-share', main: ['cg-61'], sup: ['cg-62']},
+      {q: 'Sản lượng dịch chuyển giữa các vùng cảng ra sao?', id: 'cg-ov-shift', main: ['cg-63']},
+      {q: 'Công suất mới nào sắp vào, so với nhu cầu thế nào?', id: 'cg-ov-supply', main: ['cg-64']},
+      {q: 'Mã niêm yết có bao nhiêu lợi ích kinh tế trong cụm?', id: 'cg-ov-expo', main: ['cg-65']},
+      {q: 'So sánh các cảng trong cụm', id: 'cg-ov-cmp', main: ['cg-66']},
     ]},
     {k: 'outlook', t: 'Triển vọng', s: 'Vị trí chu kỳ · cung – cầu cụm cảng', d: 'Ngành đang ở đâu trong chu kỳ, cung mới so cầu ở hai cụm cảng chính.', items: [
       {q: 'Ngành cảng đang ở đâu trong chu kỳ?', id: 'cg-ov-cycle', main: ['cg-02']},

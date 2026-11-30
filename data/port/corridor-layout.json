@@ -1,0 +1,2004 @@
+{
+ "haiphong": {
+  "vb": [
+   0,
+   0,
+   1040,
+   620
+  ],
+  "sea": [
+   {
+    "pts": [
+     [
+      0,
+      560
+     ],
+     [
+      700,
+      540
+     ],
+     [
+      1040,
+      505
+     ],
+     [
+      1040,
+      620
+     ],
+     [
+      0,
+      620
+     ]
+    ],
+    "label": [
+     60,
+     600,
+     "VỊNH BẮC BỘ · ra tuyến hàng hải quốc tế"
+    ]
+   }
+  ],
+  "zones": [
+   {
+    "id": "A",
+    "t": "Vùng A · Sông Cấm (cảng truyền thống)",
+    "r": [
+     10,
+     92,
+     455,
+     140
+    ]
+   },
+   {
+    "id": "B",
+    "t": "Vùng B · Đình Vũ – Nam Đình Vũ",
+    "r": [
+     468,
+     140,
+     560,
+     140
+    ]
+   },
+   {
+    "id": "C",
+    "t": "Vùng C · Lạch Huyện (nước sâu, đảo Cát Hải)",
+    "r": [
+     468,
+     395,
+     560,
+     135
+    ]
+   }
+  ],
+  "rivers": [
+   {
+    "name": "Sông Cấm",
+    "pts": [
+     [
+      20,
+      128
+     ],
+     [
+      160,
+      140
+     ],
+     [
+      300,
+      152
+     ],
+     [
+      455,
+      168
+     ]
+    ],
+    "w": 13,
+    "at": 0.18
+   },
+   {
+    "name": "Sông Bạch Đằng",
+    "pts": [
+     [
+      466,
+      10
+     ],
+     [
+      464,
+      90
+     ],
+     [
+      458,
+      168
+     ]
+    ],
+    "w": 12,
+    "at": 0.35
+   },
+   {
+    "name": "Luồng Hải Phòng · Đình Vũ",
+    "pts": [
+     [
+      455,
+      168
+     ],
+     [
+      520,
+      175
+     ],
+     [
+      640,
+      186
+     ],
+     [
+      760,
+      198
+     ],
+     [
+      905,
+      214
+     ]
+    ],
+    "w": 14,
+    "at": 0.55,
+    "depth": 8.5
+   },
+   {
+    "name": "Kênh Hà Nam",
+    "pts": [
+     [
+      905,
+      214
+     ],
+     [
+      945,
+      270
+     ],
+     [
+      968,
+      340
+     ],
+     [
+      985,
+      425
+     ]
+    ],
+    "w": 12,
+    "kind": "canal",
+    "at": 0.5,
+    "depth": 8.5
+   },
+   {
+    "name": "Vũng quay tàu Lạch Huyện",
+    "pts": [
+     [
+      520,
+      432
+     ],
+     [
+      760,
+      432
+     ],
+     [
+      985,
+      425
+     ]
+    ],
+    "w": 18,
+    "kind": "channel",
+    "at": 0.2
+   },
+   {
+    "name": "Luồng Lạch Huyện",
+    "pts": [
+     [
+      985,
+      425
+     ],
+     [
+      1000,
+      500
+     ],
+     [
+      1010,
+      610
+     ]
+    ],
+    "w": 18,
+    "kind": "channel",
+    "at": 0.45,
+    "depth": 14.0
+   }
+  ],
+  "terms": {
+   "hoang_dieu": [
+    50.5,
+    130.6,
+    "s"
+   ],
+   "nam_hai": [
+    113.6,
+    136.0,
+    "s"
+   ],
+   "greenport": [
+    176.7,
+    141.4,
+    "s"
+   ],
+   "chua_ve": [
+    239.8,
+    146.8,
+    "s"
+   ],
+   "tan_cang_128": [
+    302.9,
+    152.3,
+    "s"
+   ],
+   "hai_an": [
+    365.9,
+    158.8,
+    "s"
+   ],
+   "tan_cang_189": [
+    428.9,
+    165.3,
+    "s"
+   ],
+   "ptsc_dinh_vu": [
+    509.0,
+    173.8,
+    "s"
+   ],
+   "dinh_vu_dvp": [
+    569.0,
+    179.5,
+    "s"
+   ],
+   "tan_vu": [
+    629.1,
+    185.0,
+    "s"
+   ],
+   "vimc_dinh_vu": [
+    689.1,
+    190.9,
+    "s"
+   ],
+   "nam_hai_dinh_vu": [
+    749.1,
+    196.9,
+    "s"
+   ],
+   "vip_greenport": [
+    809.1,
+    203.4,
+    "s"
+   ],
+   "mipec": [
+    869.0,
+    210.0,
+    "s"
+   ],
+   "nam_dinh_vu_p12": [
+    945.0,
+    269.9,
+    "w"
+   ],
+   "nam_dinh_vu_p3": [
+    970.6,
+    353.1,
+    "w"
+   ],
+   "lh_11_12": [
+    529.3,
+    432.0,
+    "s"
+   ],
+   "lh_9_10": [
+    611.2,
+    432.0,
+    "s"
+   ],
+   "lh_7_8": [
+    693.0,
+    432.0,
+    "s"
+   ],
+   "lh_5_6_hhit": [
+    774.9,
+    431.5,
+    "s"
+   ],
+   "lh_3_4_htit": [
+    856.7,
+    429.0,
+    "s"
+   ],
+   "lh_1_2_hict": [
+    938.5,
+    426.4,
+    "s"
+   ]
+  },
+  "short": {
+   "hoang_dieu": "Hoàng Diệu",
+   "nam_hai": "Nam Hải",
+   "greenport": "Cảng Xanh",
+   "chua_ve": "Chùa Vẽ",
+   "tan_cang_128": "TC 128",
+   "hai_an": "Hải An",
+   "tan_cang_189": "TC 189",
+   "ptsc_dinh_vu": "PTSC ĐV",
+   "dinh_vu_dvp": "Đình Vũ",
+   "tan_vu": "Tân Vũ",
+   "vimc_dinh_vu": "VIMC ĐV",
+   "nam_hai_dinh_vu": "Nam Hải ĐV",
+   "vip_greenport": "VIP Green",
+   "mipec": "MIPEC",
+   "nam_dinh_vu_p12": "Nam ĐV GĐ1+2",
+   "nam_dinh_vu_p3": "Nam ĐV GĐ3",
+   "lh_1_2_hict": "Bến 1–2 HICT",
+   "lh_3_4_htit": "Bến 3–4 HTIT",
+   "lh_5_6_hhit": "Bến 5–6 HHIT",
+   "lh_7_8": "Bến 7–8",
+   "lh_9_10": "Bến 9–10",
+   "lh_11_12": "Bến 11–12",
+   "kcn_trang_due": "KCN Tràng Duệ",
+   "kcn_vsip_hp": "VSIP Hải Phòng",
+   "kcn_dinh_vu_deepc": "KCN Đình Vũ (DEEP C)",
+   "kcn_nam_dinh_vu": "KCN Nam Đình Vũ",
+   "kkt_dinh_vu_cat_hai": "KKT Đình Vũ – Cát Hải",
+   "sitc_dinh_vu_depot": "Depot SITC Đình Vũ"
+  },
+  "labels": [
+   [
+    22,
+    84,
+    "← Thượng nguồn · nội thành Hải Phòng",
+    "up"
+   ],
+   [
+    476,
+    26,
+    "Quảng Ninh ↑",
+    "up"
+   ],
+   [
+    1012,
+    470,
+    "Biển ↓",
+    "up"
+   ]
+  ],
+  "hint": {
+   "kcn_trang_due": [
+    150,
+    300,
+    104,
+    24
+   ],
+   "kcn_vsip_hp": [
+    230,
+    40,
+    96,
+    24
+   ],
+   "kcn_dinh_vu_deepc": [
+    640,
+    320,
+    120,
+    24
+   ],
+   "kcn_nam_dinh_vu": [
+    860,
+    340,
+    110,
+    24
+   ],
+   "kkt_dinh_vu_cat_hai": [
+    700,
+    362,
+    150,
+    22
+   ],
+   "sitc_dinh_vu_depot": [
+    620,
+    290,
+    "r"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Cao tốc Hà Nội – Hải Phòng",
+    "pts": [
+     [
+      0,
+      265
+     ],
+     [
+      200,
+      255
+     ],
+     [
+      400,
+      240
+     ],
+     [
+      600,
+      232
+     ],
+     [
+      740,
+      228
+     ]
+    ],
+    "lbl": [
+     20,
+     252
+    ]
+   },
+   {
+    "name": "Cầu Tân Vũ – Lạch Huyện",
+    "type": "bridge",
+    "pts": [
+     [
+      760,
+      232
+     ],
+     [
+      800,
+      320
+     ],
+     [
+      790,
+      425
+     ]
+    ],
+    "lbl": [
+     806,
+     300
+    ]
+   },
+   {
+    "name": "Cầu Bạch Đằng",
+    "type": "bridge",
+    "pts": [
+     [
+      470,
+      70
+     ],
+     [
+      560,
+      95
+     ]
+    ],
+    "lbl": [
+     560,
+     82
+    ]
+   }
+  ]
+ },
+ "caimep": {
+  "vb": [
+   0,
+   -20,
+   1100,
+   660
+  ],
+  "sea": [
+   {
+    "pts": [
+     [
+      600,
+      640
+     ],
+     [
+      760,
+      520
+     ],
+     [
+      960,
+      560
+     ],
+     [
+      1100,
+      520
+     ],
+     [
+      1100,
+      640
+     ]
+    ],
+    "label": [
+     860,
+     628,
+     "VỊNH GÀNH RÁI · Biển Đông"
+    ]
+   }
+  ],
+  "zones": [
+   {
+    "id": "A",
+    "t": "Vùng A · Gò Dầu – Phú Mỹ (cảng công nghiệp, hàng rời, lỏng)",
+    "r": [
+     10,
+     50,
+     560,
+     190
+    ],
+    "lp": [
+     560,
+     66,
+     "end"
+    ]
+   },
+   {
+    "id": "B",
+    "t": "Vùng B · Thị Vải – Cái Mép (container nước sâu)",
+    "r": [
+     480,
+     225,
+     610,
+     190
+    ],
+    "lp": [
+     1080,
+     241,
+     "end"
+    ]
+   },
+   {
+    "id": "C",
+    "t": "Vùng C · Dự án tương lai",
+    "r": [
+     620,
+     470,
+     470,
+     85
+    ]
+   }
+  ],
+  "rivers": [
+   {
+    "name": "Sông Thị Vải",
+    "pts": [
+     [
+      40,
+      40
+     ],
+     [
+      180,
+      105
+     ],
+     [
+      320,
+      180
+     ],
+     [
+      450,
+      245
+     ],
+     [
+      560,
+      305
+     ]
+    ],
+    "w": 15,
+    "at": 0.3
+   },
+   {
+    "name": "Sông Cái Mép · luồng −15,5 m",
+    "pts": [
+     [
+      560,
+      305
+     ],
+     [
+      690,
+      360
+     ],
+     [
+      810,
+      415
+     ],
+     [
+      930,
+      470
+     ],
+     [
+      1040,
+      540
+     ],
+     [
+      1100,
+      600
+     ]
+    ],
+    "w": 19,
+    "kind": "channel",
+    "at": 0.35
+   },
+   {
+    "name": "Luồng Cần Giờ",
+    "pts": [
+     [
+      690,
+      590
+     ],
+     [
+      780,
+      560
+     ],
+     [
+      880,
+      575
+     ]
+    ],
+    "w": 9,
+    "kind": "canal",
+    "at": 0.45
+   }
+  ],
+  "terms": {
+   "go_dau": [
+    82.4,
+    59.7,
+    "n"
+   ],
+   "phuoc_an": [
+    141.4,
+    87.1,
+    "n"
+   ],
+   "dam_phu_my": [
+    199.8,
+    115.6,
+    "n"
+   ],
+   "ptsc_phu_my": [
+    257.1,
+    146.3,
+    "n"
+   ],
+   "lng_thi_vai": [
+    314.5,
+    177.0,
+    "n"
+   ],
+   "posco_port": [
+    372.6,
+    206.3,
+    "n"
+   ],
+   "thi_vai_general": [
+    430.8,
+    235.4,
+    "n"
+   ],
+   "sitv": [
+    488.2,
+    265.9,
+    "n"
+   ],
+   "sp_psa": [
+    534.4,
+    291.0,
+    "n"
+   ],
+   "ssit": [
+    582.9,
+    314.7,
+    "n"
+   ],
+   "cmit": [
+    655.2,
+    345.3,
+    "n"
+   ],
+   "tcct": [
+    727.1,
+    377.0,
+    "n"
+   ],
+   "tcit": [
+    798.6,
+    409.8,
+    "n"
+   ],
+   "tctt": [
+    870.0,
+    442.5,
+    "n"
+   ],
+   "gemalink_1": [
+    940.6,
+    476.7,
+    "n"
+   ],
+   "gemalink_2": [
+    1006.9,
+    518.9,
+    "n"
+   ],
+   "cai_mep_ha": [
+    965.0,
+    492.3,
+    "s"
+   ],
+   "can_gio": [
+    690,
+    560,
+    "s"
+   ]
+  },
+  "short": {
+   "go_dau": "Gò Dầu",
+   "phuoc_an": "Phước An",
+   "dam_phu_my": "Đạm Phú Mỹ",
+   "ptsc_phu_my": "PTSC Phú Mỹ",
+   "lng_thi_vai": "LNG Thị Vải",
+   "posco_port": "Posco",
+   "thi_vai_general": "TH Thị Vải",
+   "sitv": "SITV",
+   "sp_psa": "SP-PSA",
+   "tcct": "TCCT",
+   "tcit": "TCIT",
+   "tctt": "TCTT",
+   "cmit": "CMIT",
+   "ssit": "SSIT",
+   "gemalink_1": "Gemalink GĐ1",
+   "gemalink_2": "Gemalink GĐ2",
+   "cai_mep_ha": "Cái Mép Hạ",
+   "can_gio": "Cần Giờ",
+   "kcn_phu_my": "KCN Phú Mỹ I, II, 3",
+   "kcn_my_xuan": "KCN Mỹ Xuân",
+   "kcn_cai_mep": "KCN Cái Mép",
+   "kcn_nhon_trach": "KCN Nhơn Trạch",
+   "logistics_cai_mep_ha": "TT logistics Cái Mép Hạ"
+  },
+  "labels": [
+   [
+    14,
+    30,
+    "← Thượng nguồn · Đồng Nai",
+    "up"
+   ],
+   [
+    470,
+    610,
+    "Cần Giờ (TP.HCM)",
+    "big"
+   ]
+  ],
+  "hint": {
+   "kcn_my_xuan": [
+    300,
+    120,
+    96,
+    22
+   ],
+   "kcn_phu_my": [
+    420,
+    150,
+    110,
+    22
+   ],
+   "kcn_cai_mep": [
+    820,
+    300,
+    96,
+    22
+   ],
+   "kcn_nhon_trach": [
+    150,
+    300,
+    116,
+    22
+   ],
+   "logistics_cai_mep_ha": [
+    1000,
+    470,
+    "l"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Cao tốc Biên Hòa – Vũng Tàu",
+    "pts": [
+     [
+      120,
+      0
+     ],
+     [
+      330,
+      75
+     ],
+     [
+      560,
+      150
+     ],
+     [
+      800,
+      230
+     ],
+     [
+      1000,
+      300
+     ]
+    ],
+    "lbl": [
+     600,
+     150
+    ]
+   },
+   {
+    "name": "QL51",
+    "pts": [
+     [
+      60,
+      20
+     ],
+     [
+      300,
+      105
+     ],
+     [
+      520,
+      190
+     ],
+     [
+      760,
+      270
+     ],
+     [
+      980,
+      350
+     ]
+    ],
+    "lbl": [
+     880,
+     325
+    ]
+   },
+   {
+    "name": "Cao tốc Bến Lức – Long Thành",
+    "pts": [
+     [
+      0,
+      150
+     ],
+     [
+      100,
+      110
+     ],
+     [
+      150,
+      40
+     ]
+    ],
+    "lbl": [
+     6,
+     170
+    ]
+   },
+   {
+    "name": "Cầu Phước An",
+    "type": "bridge",
+    "pts": [
+     [
+      150,
+      60
+     ],
+     [
+      210,
+      150
+     ]
+    ],
+    "lbl": [
+     216,
+     150
+    ]
+   }
+  ],
+  "links": [
+   {
+    "name": "Sà lan từ TP.HCM, Đồng Nai, Bình Dương",
+    "pts": [
+     [
+      0,
+      430
+     ],
+     [
+      200,
+      420
+     ],
+     [
+      420,
+      380
+     ],
+     [
+      600,
+      330
+     ]
+    ],
+    "dir": 1,
+    "lbl": [
+     10,
+     450
+    ]
+   }
+  ]
+ },
+ "hcm": {
+  "vb": [
+   0,
+   0,
+   1200,
+   640
+  ],
+  "rivers": [
+   {
+    "name": "Sông Đồng Nai",
+    "pts": [
+     [
+      600,
+      372
+     ],
+     [
+      680,
+      300
+     ],
+     [
+      760,
+      228
+     ],
+     [
+      860,
+      152
+     ],
+     [
+      1000,
+      92
+     ],
+     [
+      1150,
+      40
+     ]
+    ],
+    "w": 14,
+    "at": 0.62
+   },
+   {
+    "name": "Sông Sài Gòn",
+    "pts": [
+     [
+      330,
+      10
+     ],
+     [
+      350,
+      120
+     ],
+     [
+      392,
+      228
+     ],
+     [
+      452,
+      298
+     ],
+     [
+      520,
+      342
+     ],
+     [
+      600,
+      372
+     ]
+    ],
+    "w": 12,
+    "at": 0.22
+   },
+   {
+    "name": "Sông Nhà Bè",
+    "pts": [
+     [
+      600,
+      372
+     ],
+     [
+      640,
+      440
+     ],
+     [
+      660,
+      482
+     ]
+    ],
+    "w": 15,
+    "at": 0.5
+   },
+   {
+    "name": "Sông Lòng Tàu · luồng Sài Gòn – Vũng Tàu",
+    "pts": [
+     [
+      660,
+      482
+     ],
+     [
+      760,
+      540
+     ],
+     [
+      880,
+      598
+     ],
+     [
+      960,
+      640
+     ]
+    ],
+    "w": 14,
+    "kind": "channel",
+    "at": 0.5
+   },
+   {
+    "name": "Sông Soài Rạp",
+    "pts": [
+     [
+      660,
+      482
+     ],
+     [
+      632,
+      560
+     ],
+     [
+      612,
+      640
+     ]
+    ],
+    "w": 13,
+    "at": 0.5
+   }
+  ],
+  "zone_names": {
+   "port": "Cảng container, cảng sông",
+   "icd": "ICD, cảng cạn",
+   "wh": "Kho, trung tâm phân phối"
+  },
+  "terms": {
+   "cat_lai": [
+    638.8,
+    337.1,
+    "n"
+   ],
+   "ben_nghe_phu_huu": [
+    714.4,
+    269.1,
+    "n"
+   ],
+   "sp_itc": [
+    792.1,
+    203.6,
+    "n"
+   ],
+   "tc_phu_huu": [
+    875.1,
+    145.5,
+    "n"
+   ],
+   "swc_long_binh": [
+    968.6,
+    105.5,
+    "n"
+   ],
+   "pdn_long_binh_tan": [
+    1063.8,
+    69.9,
+    "n"
+   ],
+   "binh_duong_gmd": [
+    340.4,
+    67.4,
+    "w"
+   ],
+   "sgp_nha_rong_khanh_hoi": [
+    383.5,
+    206.2,
+    "s"
+   ],
+   "sgp_tan_thuan": [
+    418.7,
+    259.1,
+    "s"
+   ],
+   "ben_nghe": [
+    463.1,
+    305.2,
+    "s"
+   ],
+   "vict": [
+    517.2,
+    340.2,
+    "s"
+   ],
+   "lotus": [
+    577.2,
+    363.5,
+    "s"
+   ],
+   "thanh_phuoc": [
+    1170,
+    92,
+    "l"
+   ],
+   "icd_tc_long_binh": [
+    960,
+    40,
+    "l"
+   ],
+   "icd_long_binh_q9": [
+    840,
+    200,
+    "r"
+   ],
+   "icd_phuoc_long": [
+    515,
+    285,
+    "r"
+   ],
+   "tc_nhon_trach": [
+    780,
+    330,
+    "r"
+   ],
+   "icd_transimex": [
+    560,
+    170,
+    "l"
+   ],
+   "icd_sotrans": [
+    560,
+    194,
+    "l"
+   ],
+   "icd_tay_nam": [
+    560,
+    218,
+    "l"
+   ],
+   "icd_truong_tho": [
+    560,
+    242,
+    "l"
+   ],
+   "icd_song_than": [
+    430,
+    120,
+    "r"
+   ],
+   "wh_tms_dc_song_than": [
+    430,
+    72,
+    "r"
+   ],
+   "wh_gmd_song_than": [
+    430,
+    96,
+    "r"
+   ],
+   "wh_tms_shtp": [
+    640,
+    190,
+    "r"
+   ],
+   "wh_swc_long_binh": [
+    960,
+    150,
+    "r"
+   ]
+  },
+  "short": {
+   "pdn_long_binh_tan": "Long Bình Tân",
+   "swc_long_binh": "SWC Long Bình",
+   "tc_phu_huu": "TC Phú Hữu",
+   "sp_itc": "SP-ITC",
+   "ben_nghe_phu_huu": "BN Phú Hữu",
+   "cat_lai": "Cát Lái",
+   "binh_duong_gmd": "Cảng Bình Dương",
+   "sgp_nha_rong_khanh_hoi": "Nhà Rồng",
+   "sgp_tan_thuan": "Tân Thuận",
+   "ben_nghe": "Bến Nghé",
+   "vict": "VICT",
+   "lotus": "Lotus",
+   "thanh_phuoc": "Thạnh Phước",
+   "icd_tc_long_binh": "ICD TC Long Bình",
+   "icd_long_binh_q9": "ICD Long Bình (mới)",
+   "icd_phuoc_long": "ICD Phước Long",
+   "tc_nhon_trach": "ICD TC Nhơn Trạch",
+   "icd_transimex": "ICD Transimex",
+   "icd_sotrans": "ICD Sotrans",
+   "icd_tay_nam": "ICD Tây Nam",
+   "icd_truong_tho": "ICD Trường Thọ",
+   "icd_song_than": "ICD TC Sóng Thần",
+   "wh_tms_dc_song_than": "Kho TMS Sóng Thần",
+   "wh_gmd_song_than": "Kho GMD Sóng Thần",
+   "wh_tms_shtp": "Kho TMS Khu CNC",
+   "wh_swc_long_binh": "Kho SWC Long Bình"
+  },
+  "labels": [
+   [
+    300,
+    24,
+    "Bình Dương ↑",
+    "up"
+   ],
+   [
+    1010,
+    135,
+    "Biên Hòa",
+    "up"
+   ],
+   [
+    400,
+    330,
+    "Nội thành",
+    "big"
+   ],
+   [
+    640,
+    610,
+    "↓ Hiệp Phước",
+    "up"
+   ],
+   [
+    880,
+    560,
+    "→ Vũng Tàu · Cái Mép",
+    "up"
+   ],
+   [
+    470,
+    150,
+    "Cụm ICD Trường Thọ",
+    "up"
+   ]
+  ],
+  "links": [
+   {
+    "type": "barge",
+    "name": "Sà lan ICD Phước Long → Cát Lái",
+    "pts": [
+     [
+      520,
+      292
+     ],
+     [
+      580,
+      330
+     ],
+     [
+      632,
+      345
+     ]
+    ],
+    "dir": 1,
+    "lbl": [
+     470,
+     312
+    ]
+   },
+   {
+    "type": "barge",
+    "name": "Sà lan SWC, Tân Cảng → Cái Mép",
+    "pts": [
+     [
+      620,
+      350
+     ],
+     [
+      655,
+      420
+     ],
+     [
+      700,
+      500
+     ],
+     [
+      820,
+      560
+     ],
+     [
+      930,
+      600
+     ]
+    ],
+    "dir": 1,
+    "lbl": [
+     740,
+     520
+    ]
+   },
+   {
+    "type": "barge",
+    "name": "Sà lan ICD Trường Thọ ↔ VICT",
+    "pts": [
+     [
+      565,
+      250
+     ],
+     [
+      560,
+      300
+     ],
+     [
+      548,
+      345
+     ]
+    ],
+    "dir": "both",
+    "lbl": [
+     575,
+     300
+    ]
+   }
+  ]
+ },
+ "hiepphuoc": {
+  "vb": [
+   0,
+   0,
+   900,
+   560
+  ],
+  "sea": [
+   {
+    "pts": [
+     [
+      380,
+      560
+     ],
+     [
+      480,
+      500
+     ],
+     [
+      700,
+      480
+     ],
+     [
+      900,
+      470
+     ],
+     [
+      900,
+      560
+     ]
+    ],
+    "label": [
+     600,
+     545,
+     "Biển Đông · vịnh Đồng Tranh"
+    ]
+   }
+  ],
+  "zones": [
+   {
+    "id": "A",
+    "t": "Vùng A · Hiệp Phước (TP.HCM)",
+    "r": [
+     20,
+     140,
+     330,
+     215
+    ]
+   },
+   {
+    "id": "B",
+    "t": "Vùng B · Long An (Cần Giuộc)",
+    "r": [
+     150,
+     365,
+     280,
+     110
+    ]
+   }
+  ],
+  "rivers": [
+   {
+    "name": "Sông Nhà Bè",
+    "pts": [
+     [
+      220,
+      0
+     ],
+     [
+      250,
+      90
+     ]
+    ],
+    "w": 14,
+    "at": 0.5
+   },
+   {
+    "name": "Sông Soài Rạp · luồng −8,5 m",
+    "pts": [
+     [
+      250,
+      90
+     ],
+     [
+      300,
+      200
+     ],
+     [
+      370,
+      320
+     ],
+     [
+      450,
+      440
+     ],
+     [
+      520,
+      560
+     ]
+    ],
+    "w": 16,
+    "kind": "channel",
+    "at": 0.55
+   }
+  ],
+  "terms": {
+   "tan_cang_hiep_phuoc": [
+    288.2,
+    174.0,
+    "w"
+   ],
+   "spct": [
+    337.6,
+    264.5,
+    "w"
+   ],
+   "sgp_hiep_phuoc": [
+    385.5,
+    343.3,
+    "w"
+   ],
+   "long_an_intl": [
+    457.1,
+    452.1,
+    "w"
+   ]
+  },
+  "short": {
+   "tan_cang_hiep_phuoc": "TC Hiệp Phước",
+   "spct": "SPCT",
+   "sgp_hiep_phuoc": "SGP Hiệp Phước",
+   "long_an_intl": "QT Long An",
+   "kcn_hiep_phuoc": "KCN Hiệp Phước",
+   "tchp_empty_depot": "Depot rỗng TCHP"
+  },
+  "labels": [
+   [
+    232,
+    14,
+    "↑ Cát Lái, nội thành",
+    "up"
+   ],
+   [
+    560,
+    240,
+    "Cần Giờ",
+    "big"
+   ],
+   [
+    14,
+    520,
+    "← Đồng bằng sông Cửu Long",
+    "up"
+   ]
+  ],
+  "hint": {
+   "kcn_hiep_phuoc": [
+    120,
+    240,
+    120,
+    24
+   ],
+   "tchp_empty_depot": [
+    180,
+    200,
+    "l"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Cao tốc Bến Lức – Long Thành",
+    "pts": [
+     [
+      0,
+      70
+     ],
+     [
+      300,
+      60
+     ],
+     [
+      600,
+      48
+     ],
+     [
+      900,
+      40
+     ]
+    ],
+    "lbl": [
+     600,
+     36
+    ]
+   },
+   {
+    "name": "Vành đai 3",
+    "pts": [
+     [
+      0,
+      130
+     ],
+     [
+      140,
+      120
+     ],
+     [
+      250,
+      100
+     ]
+    ],
+    "lbl": [
+     4,
+     150
+    ]
+   }
+  ]
+ },
+ "central": {
+  "vb": [
+   0,
+   0,
+   1200,
+   520
+  ],
+  "panels": [
+   {
+    "id": "danang",
+    "t": "Đà Nẵng · Tiên Sa – Liên Chiểu",
+    "r": [
+     6,
+     6,
+     388,
+     508
+    ]
+   },
+   {
+    "id": "dungquat",
+    "t": "Dung Quất (Quảng Ngãi)",
+    "r": [
+     406,
+     6,
+     388,
+     508
+    ]
+   },
+   {
+    "id": "quynhon",
+    "t": "Quy Nhơn (Gia Lai)",
+    "r": [
+     806,
+     6,
+     388,
+     508
+    ]
+   }
+  ],
+  "sea": [
+   {
+    "pts": [
+     [
+      6,
+      36
+     ],
+     [
+      394,
+      36
+     ],
+     [
+      394,
+      160
+     ],
+     [
+      352,
+      165
+     ],
+     [
+      330,
+      215
+     ],
+     [
+      290,
+      250
+     ],
+     [
+      200,
+      262
+     ],
+     [
+      110,
+      250
+     ],
+     [
+      50,
+      215
+     ],
+     [
+      6,
+      200
+     ]
+    ],
+    "label": [
+     150,
+     90,
+     "Vịnh Đà Nẵng"
+    ]
+   },
+   {
+    "pts": [
+     [
+      406,
+      36
+     ],
+     [
+      794,
+      36
+     ],
+     [
+      794,
+      250
+     ],
+     [
+      720,
+      235
+     ],
+     [
+      640,
+      228
+     ],
+     [
+      560,
+      232
+     ],
+     [
+      480,
+      240
+     ],
+     [
+      406,
+      246
+     ]
+    ],
+    "label": [
+     560,
+     90,
+     "Vịnh Dung Quất"
+    ]
+   },
+   {
+    "pts": [
+     [
+      1060,
+      36
+     ],
+     [
+      1194,
+      36
+     ],
+     [
+      1194,
+      514
+     ],
+     [
+      1120,
+      514
+     ],
+     [
+      1090,
+      380
+     ],
+     [
+      1070,
+      300
+     ],
+     [
+      1040,
+      250
+     ]
+    ],
+    "label": [
+     1110,
+     150,
+     "Biển Đông"
+    ]
+   },
+   {
+    "pts": [
+     [
+      880,
+      200
+     ],
+     [
+      960,
+      190
+     ],
+     [
+      1040,
+      250
+     ],
+     [
+      1000,
+      280
+     ],
+     [
+      920,
+      280
+     ],
+     [
+      870,
+      250
+     ]
+    ],
+    "label": [
+     900,
+     230,
+     "Đầm Thị Nại"
+    ]
+   }
+  ],
+  "rivers": [
+   {
+    "name": "Luồng Liên Chiểu −14 m",
+    "pts": [
+     [
+      70,
+      215
+     ],
+     [
+      110,
+      140
+     ],
+     [
+      150,
+      50
+     ]
+    ],
+    "w": 7,
+    "kind": "channel",
+    "at": 0.6
+   },
+   {
+    "name": "Luồng Tiên Sa",
+    "pts": [
+     [
+      300,
+      240
+     ],
+     [
+      330,
+      160
+     ],
+     [
+      360,
+      60
+     ]
+    ],
+    "w": 7,
+    "kind": "channel",
+    "at": 0.6
+   },
+   {
+    "name": "Luồng Dung Quất −12 m",
+    "pts": [
+     [
+      600,
+      226
+     ],
+     [
+      640,
+      140
+     ],
+     [
+      690,
+      50
+     ]
+    ],
+    "w": 7,
+    "kind": "channel",
+    "at": 0.6
+   },
+   {
+    "name": "Luồng Quy Nhơn −13 m",
+    "pts": [
+     [
+      1010,
+      262
+     ],
+     [
+      1070,
+      240
+     ],
+     [
+      1140,
+      170
+     ],
+     [
+      1190,
+      120
+     ]
+    ],
+    "w": 7,
+    "kind": "channel",
+    "at": 0.55
+   }
+  ],
+  "terms": {
+   "lien_chieu_container": [
+    60,
+    212,
+    "s"
+   ],
+   "lien_chieu_cdn_general": [
+    140,
+    252,
+    "s"
+   ],
+   "tien_sa": [
+    300,
+    246,
+    "s"
+   ],
+   "gemadept_dung_quat": [
+    450,
+    242,
+    "s"
+   ],
+   "ptsc_dung_quat": [
+    525,
+    234,
+    "s"
+   ],
+   "hoaphat_dq_general": [
+    600,
+    228,
+    "s"
+   ],
+   "hoaphat_dq_captive": [
+    680,
+    232,
+    "s"
+   ],
+   "bsr_dung_quat": [
+    740,
+    120,
+    "s"
+   ],
+   "quy_nhon": [
+    990,
+    272,
+    "s"
+   ],
+   "tan_cang_mien_trung": [
+    920,
+    282,
+    "s"
+   ]
+  },
+  "short": {
+   "lien_chieu_container": "Liên Chiểu (cont.)",
+   "lien_chieu_cdn_general": "Liên Chiểu (TH)",
+   "tien_sa": "Tiên Sa",
+   "gemadept_dung_quat": "Gemadept DQ",
+   "ptsc_dung_quat": "PTSC DQ",
+   "hoaphat_dq_general": "Hòa Phát TH",
+   "hoaphat_dq_captive": "Hòa Phát CD",
+   "bsr_dung_quat": "BSR (SPM)",
+   "quy_nhon": "Cảng Quy Nhơn",
+   "tan_cang_mien_trung": "TC Miền Trung",
+   "cdn_logistics_hoa_vang": "TT logistics Hòa Vang",
+   "kkt_dung_quat": "KKT Dung Quất",
+   "quy_nhon_logistics": "Kho bãi logistics Quy Nhơn"
+  },
+  "labels": [
+   [
+    360,
+    200,
+    "Sơn Trà",
+    "big"
+   ],
+   [
+    880,
+    470,
+    "← Tây Nguyên (QL19)",
+    "up"
+   ]
+  ],
+  "hint": {
+   "cdn_logistics_hoa_vang": [
+    110,
+    370,
+    "r"
+   ],
+   "kkt_dung_quat": [
+    600,
+    350,
+    170,
+    24
+   ],
+   "quy_nhon_logistics": [
+    940,
+    370,
+    "r"
+   ]
+  },
+  "roads": [
+   {
+    "name": "Hành lang Đông – Tây → Lào, Thái Lan",
+    "pts": [
+     [
+      10,
+      470
+     ],
+     [
+      120,
+      440
+     ],
+     [
+      220,
+      400
+     ],
+     [
+      300,
+      330
+     ]
+    ],
+    "lbl": [
+     14,
+     494
+    ]
+   },
+   {
+    "name": "QL19 → Tây Nguyên",
+    "pts": [
+     [
+      810,
+      450
+     ],
+     [
+      880,
+      420
+     ],
+     [
+      950,
+      360
+     ],
+     [
+      990,
+      300
+     ]
+    ],
+    "lbl": [
+     812,
+     500
+    ]
+   }
+  ]
+ }
+}
