@@ -2332,12 +2332,11 @@
     "blocks": [
      "dm-28",
      "dm-29",
-     "dm-31",
      "dm-32",
      "dm-33"
     ]
    },
-   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và bảng dm-29, dm-31, chart chBrands.",
+   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và bảng dm-29, chart chBrands.",
    "gates": [
     "Link thông cáo hãng hoặc báo dẫn",
     "Ghi kỳ tài chính và ngày kết thúc kỳ"

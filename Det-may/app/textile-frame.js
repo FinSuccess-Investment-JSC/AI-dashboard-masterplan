@@ -47,7 +47,8 @@ const OV = [
 /* ---------- Bức tranh ngành: cây câu hỏi theo khâu (như Dien/app/power-picture.js) ----------
    Mỗi sub-tab: pp-head + ngày dữ liệu, ô số, thanh luồng Đầu vào → Sản xuất → Đầu ra (01 Toàn ngành nhóm bằng .pp-grp), câu hỏi đánh số.
    Câu hỏi: main = chart trả lời chính, sup = chart/bảng phụ. Thẻ ở sub-tab khác: thẻ dẫn (link), không nhân bản. */
-const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
+// Chart cần ở sub-tab khác: vẽ lại một bản ngay tại chỗ (TWIN), không dùng thẻ dẫn "Xem chart ở…".
+const TWIN = (q, id, blk) => ({q, id, twin: blk});
 const PICT = [
   {k: 'all', t: 'Toàn ngành', title: 'Toàn ngành dệt may', goal: 'Xuất khẩu tổng, chỉ báo so cùng kỳ và tín hiệu đơn hàng của cả ngành.',
     asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]), items: [
@@ -56,8 +57,7 @@ const PICT = [
     {grp: 'Chỉ báo so cùng kỳ'},
     {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'tx-q-heat', main: ['.fsv-heat']},
     {grp: 'Đơn hàng'},
-    {q: 'Doanh nghiệp và hiệp hội đang nói gì về đơn hàng 2026?', id: 'tx-q-orders', main: ['dm-31']},
-    LINK('#tx-q-leadlag', 'Thị trường & nhãn hàng › 4.4', 'Kho bán lẻ Mỹ báo trước đơn hàng Việt Nam', 'Tồn kho/doanh số Mỹ dịch 6 tháng so với xuất khẩu sang Mỹ'),
+    TWIN('Kho bán lẻ Mỹ có báo trước đơn hàng của Việt Nam?', 'tx-q-orders', 'dm-35'),
   ]},
   {k: 'yarn', t: 'Sợi & xơ', title: 'Sợi & xơ', goal: 'Giá bông, xơ polyester → chênh lệch kéo sợi → xuất khẩu xơ sợi (STK, ADS).',
     asof: () => asofText([['giá xơ sợi', dmy(last('psf')?.date)], ['XK', mon(last('exp_yarn')?.date)]]),
@@ -69,7 +69,7 @@ const PICT = [
     {q: 'Biên kéo sợi đang nới hay hẹp lại?', id: 'tx-q-spread', main: ['dm-17'], sup: ['dm-11']},
     {stage: 'out'},
     {q: 'Xuất khẩu xơ, sợi đang tăng hay giảm?', id: 'tx-q-yarnexp', main: ['dm-08']},
-    LINK('#tx-q-fabric', 'Dệt nhuộm – May › 3.3', 'Sợi trong nước đi vào vải: sản lượng vải dệt', 'Vải từ sợi tự nhiên (bông) và tổng hợp (polyester)'),
+    TWIN('Sợi trong nước đi vào vải: nhà dệt có sản xuất thêm vải?', 'tx-q-yarnfabric', 'dm-09'),
   ]},
   {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí lao động → sản lượng vải, quần áo → mặt hàng xuất khẩu.',
     asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
@@ -81,7 +81,7 @@ const PICT = [
     {q: 'Nhà dệt trong nước có sản xuất thêm vải?', id: 'tx-q-fabric', main: ['dm-09']},
     {q: 'Sản lượng quần áo đang tăng hay giảm?', id: 'tx-q-garment', main: ['dm-06']},
     {stage: 'out'},
-    LINK('#tx-q-export', 'Toàn ngành › 1.1', 'Xuất khẩu hàng dệt, may theo tháng', 'Kim ngạch toàn ngành và so cùng kỳ'),
+    TWIN('Xuất khẩu hàng dệt, may theo tháng đang đi hướng nào?', 'tx-q-garmentexp', 'dm-04'),
     {q: 'Mỹ đang mua nhiều hơn mặt hàng may nào của Việt Nam?', id: 'tx-q-hs', main: ['dm-37']},
   ]},
   {k: 'market', t: 'Thị trường & nhãn hàng', title: 'Thị trường & nhãn hàng', goal: 'Cầu cuối ở Mỹ và tồn kho nhãn hàng → đơn hàng về nhà may Việt Nam → xuất khẩu theo thị trường, thị phần.',
@@ -94,7 +94,7 @@ const PICT = [
     {stage: 'prod'},
     {q: 'Kho Mỹ có báo trước đơn hàng của Việt Nam?', id: 'tx-q-leadlag', main: ['dm-35']},
     {q: 'Nhãn hàng nào đặt đơn ở doanh nghiệp nào?', id: 'tx-q-link', main: ['dm-33']},
-    LINK('#tx-fin-plan', 'Tài chính ngành › 02', 'Khách hàng, kế hoạch và kết quả 2026 của từng mã', 'Bảng doanh nghiệp Việt Nam: khách hàng chính, kế hoạch, kết quả gần nhất'),
+    TWIN('Khách hàng, kế hoạch và kết quả 2026 của từng doanh nghiệp', 'tx-q-plan', 'dm-30'),
     {stage: 'out'},
     {q: 'Xuất khẩu đang dựa vào thị trường nào?', id: 'tx-q-mkt', main: ['dm-05'], sup: ['dm-22']},
     {q: 'Xuất khẩu sang Mỹ năm nay nhanh hay chậm hơn năm trước?', id: 'tx-q-usytd', main: ['dm-23']},
@@ -248,6 +248,30 @@ function question(it, num) {
   if (sup.length && ![...main, ...sup].some(isTable)) panel.classList.add('tx-pair');  // hai chart: đặt cạnh nhau
   return panel;
 }
+// Bản vẽ lại của một thẻ (thẻ gốc vẫn ở sub-tab của nó). Chart SVG: vẽ lại bằng window.TX_TWIN (textile-dashboard.js)
+// sau khi khung đã vào DOM (TWIN_DRAW); bảng: chép nguyên. Bỏ data-block-id/id để không trùng.
+const TWIN_DRAW = [];
+function twinQ(it, num) {
+  // Thẻ gốc có thể đã dời vào khung đang dựng (chưa gắn vào trang): tìm cả trong các thẻ đã lấy.
+  const sel = `[data-block-id="${it.twin}"]`, src = block(it.twin) || [...used].find(u => u.matches?.(sel)); if (!src) return null;
+  const ch = [...src.querySelectorAll('[id]')].find(n => window.TX_TWIN?.[n.id]);
+  if (!ch && src.querySelector('[id^="ch"]')) return null;  // chart chưa có hàm vẽ lại
+  let card;
+  if (ch) {
+    card = el('div', 'card');
+    src.querySelectorAll(':scope > .chart-title, :scope > .chart-sub').forEach(n => card.append(n.cloneNode(true)));
+    const host = el('div'); host.id = `${ch.id}-${it.id}`; card.append(host);
+    TWIN_DRAW.push([ch.id, host.id]);
+  } else {
+    card = src.cloneNode(true); card.removeAttribute('id'); card.hidden = false;
+    card.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  }
+  card.removeAttribute('data-block-id'); card.classList.add('tx-twin');
+  const panel = el('section', 'pp-panel pp-q tx-q'); panel.id = it.id;
+  panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${num}</span><div><h3>${esc(it.q)}</h3></div></header>`;
+  const m = el('div', 'pp-main'); m.append(card); panel.append(m);
+  return panel;
+}
 const TABS = {};
 let POLSUBS = [];
 function tablist(nav, label) { nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', label); return nav; }
@@ -304,8 +328,7 @@ function buildPicture() {
       s.items.forEach(it => {
         if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
         if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `tx-st-${s.k}-${f[0]}`; p.append(h); return; }
-        if (it.link) { const [href, k, t, sub] = it.link; const a = el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sub)}</span>`); a.href = href; p.append(a); return; }
-        const q = question(it, `${i + 1}.${qn + 1}`); if (q) { qn++; p.append(q); }
+        const q = it.twin ? twinQ(it, `${i + 1}.${qn + 1}`) : question(it, `${i + 1}.${qn + 1}`); if (q) { qn++; p.append(q); }
       });
     }
     nav.append(b); sec.append(p);
@@ -466,6 +489,8 @@ function run() {
   if (box.children.length) { const d = el('details', 'research-fold of-rest'); d.append(el('summary', '', 'Nội dung khác của tab cũ'), box); pic.append(d); }
   L.mt1?.pane.replaceChildren(ov);
   L.mt2?.pane.replaceChildren(pic);
+  TWIN_DRAW.forEach(([k, id]) => { try { window.TX_TWIN[k](id); } catch (e) { console.warn('tx twin', k, e); }
+    const h = document.getElementById(id); if (h && !h.children.length) h.closest('.tx-q')?.remove(); });
   nav(finHost);
   window.dispatchEvent(new Event('tx:frame'));  // app/sector-legal.js: tóm tắt văn bản, bảng Mới duyệt, nhãn luật trên chuỗi giá trị
 }
