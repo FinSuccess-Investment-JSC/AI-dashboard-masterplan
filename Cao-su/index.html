@@ -11,15 +11,17 @@
 <script src="../data/rubber-data.js?v=de26ec2ff526" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/rubber-finance.js?v=2cc5b73c0653" defer></script>
-<script src="app/rubber.js?v=a2485e873c48" defer></script>
+<script src="app/rubber.js?v=e3ccd936276c" defer></script>
 <script src="app/rubber-more.js?v=8863392f5ffa" defer></script>
 <script src="../data/rubber-news.js?v=8334798842f8" defer></script>
 <script src="app/rubber-news.js?v=c3a443487c87" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
+<script src="../data/rubber-map.js?v=36b168545a12" defer></script>
+<script src="app/rubber-map.js?v=81cf68efd6ed" defer></script>
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=c15c75326931">
 <link rel="stylesheet" href="app/site-tidy.css?v=3ad28c2a6d19">
-<script src="app/site-navigation.js?v=b54af29114cf" data-release="20261130T021409Z"></script>
+<script src="app/site-navigation.js?v=b54af29114cf" data-release="20261130-cao-su-ban-do"></script>
 <script src="../data/site-nav.js?v=bccdfcd7ccb8"></script>
 <script src="app/site-sidebar.js?v=6aa23ba41b70"></script>
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
@@ -30,6 +32,7 @@
 <link rel="stylesheet" href="app/overview.css?v=eff54e08565b">
 <link rel="stylesheet" href="app/rubber.css?v=f777ce54c94d">
 <link rel="stylesheet" href="app/rubber-news.css?v=843c2faff20d">
+<link rel="stylesheet" href="app/rubber-map.css?v=4b49a490d350">
 <script src="../data/company-valuation.js?v=964ee4672100" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
@@ -39,6 +42,7 @@
 <!-- Trang Cao su (26/11/2026) theo khung trang Điện / Phân bón, viết sẵn bố cục cuối (không "tab nền").
      app/rubber.js dựng Tổng quan + Bức tranh ngành 01–02; app/rubber-more.js dựng 03–05 từ khối nhập tay có nguồn;
      app/rubber-finance.js dựng tab Tài chính ngành. Dữ liệu: data/rubber-data.js (scripts/build_rubber.py).
+     30/11/2026 Tổng quan: 00 Bản đồ vùng trồng cao su (app/rubber-map.js, data/rubber-map.js + data/rubber-map-geo.js tải lười), 01 Chuỗi giá trị (ValueChain, trước ở 00).
      28/11/2026 khung chuẩn Điện (§42): Doanh nghiệp niêm yết và sub-tab 05 Doanh nghiệp dời sang Tài chính ngành (#mt14) › 02; 03 Định giá: app/peer-valuation.js. -->
 <body data-sector="rubber">
 <div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="rubber"><a href="../">Trang tổng</a><a href="../Cao-su/">Cao su</a></nav><p class="site-release-note" data-release-label></p></div></div>
@@ -58,10 +62,14 @@
     <section class="section">
       <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành cao su</h2></div></div>
       <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
-        <button class="tabbtn ov-tab active" type="button" id="cs-ov-map-tab" role="tab" data-ov="map" aria-controls="cs-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · vị trí doanh nghiệp</small></button>
+        <button class="tabbtn ov-tab active" type="button" id="cs-ov-map-tab" role="tab" data-ov="map" aria-controls="cs-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Vùng trồng · doanh nghiệp · chuyển đổi đất</small></button>
+        <button class="tabbtn ov-tab" type="button" id="cs-ov-chain-tab" role="tab" data-ov="chain" aria-controls="cs-ov-chain" aria-selected="false"><span>01</span>Chuỗi giá trị<small>Vườn cây → chế biến → xuất khẩu, săm lốp</small></button>
       </div>
       <div class="pane-subpane ov-pane" id="cs-ov-map" data-ov="map" role="tabpanel" aria-labelledby="cs-ov-map-tab">
-        <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2></div></header>
+        <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ vùng trồng cao su</h2><p>Rubber Plantation Map · Việt Nam và các nước lân cận: vùng trồng, diện tích, sản lượng, năng suất, doanh nghiệp niêm yết, chuyển đổi đất.</p></div></header>
+      </div>
+      <div class="pane-subpane ov-pane" id="cs-ov-chain" data-ov="chain" role="tabpanel" aria-labelledby="cs-ov-chain-tab" hidden>
+        <header class="ov-head"><div><span class="ov-k">01 · Chuỗi giá trị</span><h2>Chuỗi giá trị ngành cao su</h2></div></header>
       </div>
     </section>
   </section>
