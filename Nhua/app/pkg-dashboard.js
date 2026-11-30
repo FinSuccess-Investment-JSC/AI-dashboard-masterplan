@@ -138,17 +138,17 @@ T.annual = c => {
   if (c.table) fillTable(c.table, [c.catLabel || 'Kỳ', ...c.series.map(([n]) => n + (c.unit ? ' (' + c.unit + ')' : ''))], c.categories.map((k, i) => [k, ...c.series.map(([, v]) => nf(v[i], c.digits ?? 0))]).reverse());
   finish(c, c.period);
 };
-// Cơ cấu %: vòng tròn SVG + chú giải; c.items [[tên, %, màu]].
+// Cơ cấu %: thanh ngang xếp hạng (30/11/2026 thay vòng tròn); c.items [[tên, %, màu]] — màu cấu hình bỏ qua,
+// mọi thanh một màu, "Khác" xám, c.hl tô đỏ một hạng mục cần nhấn; c.total hiện dòng tổng (vd. sản lượng tuyệt đối).
 T.donut = c => {
   const h = document.getElementById(c.id); if (!h) return;
-  const tot = c.items.reduce((a, x) => a + x[1], 0), R = 70, r = 44, cx = 90, cy = 90; let a0 = -Math.PI / 2;
-  const arc = (a1, a2) => { const p = (rr, a) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)], lg = a2 - a1 > Math.PI ? 1 : 0, [x1, y1] = p(R, a1), [x2, y2] = p(R, a2), [x3, y3] = p(r, a2), [x4, y4] = p(r, a1);
-    return `M${x1.toFixed(1)},${y1.toFixed(1)}A${R},${R} 0 ${lg} 1 ${x2.toFixed(1)},${y2.toFixed(1)}L${x3.toFixed(1)},${y3.toFixed(1)}A${r},${r} 0 ${lg} 0 ${x4.toFixed(1)},${y4.toFixed(1)}Z`; };
-  const segs = c.items.map(([n, v, col]) => { const a1 = a0, a2 = a0 + v / tot * Math.PI * 2 - 1e-4; a0 = a1 + v / tot * Math.PI * 2; return `<path d="${arc(a1, a2)}" fill="${col}"><title>${esc(n)}: ${nf(v, c.digits ?? 1)}%</title></path>`; }).join('');
-  h.className = 'nh-donut';
-  h.innerHTML = `<svg viewBox="0 0 180 180" role="img" aria-label="${esc(c.items.map(([n, v]) => n + ' ' + nf(v, c.digits ?? 1) + '%').join(', '))}">${segs}${c.center ? `<text x="90" y="86" text-anchor="middle" class="nh-dc-k">${esc(c.center[0])}</text><text x="90" y="104" text-anchor="middle" class="nh-dc-v">${esc(c.center[1])}</text>` : ''}</svg>`
-    + `<ul class="nh-leg">${c.items.map(([n, v, col]) => `<li><i style="background:${col}"></i><span>${esc(n)}</span><b>${nf(v, c.digits ?? 1)}%</b></li>`).join('')}</ul>`;
-  if (c.table) fillTable(c.table, ['Hạng mục', 'Tỷ trọng (%)'], c.items.map(([n, v]) => [n, nf(v, c.digits ?? 1)]));
+  const d = c.digits ?? 1, max = Math.max(...c.items.map(x => x[1])) || 1;
+  const col = n => /^(Khác|Thị trường khác|Loại khác)$/.test(n) ? C.grey : (c.hl && c.hl === n ? '#C0272D' : '#1D2678');
+  h.className = 'nh-share';
+  h.setAttribute('role', 'img'); h.setAttribute('aria-label', c.items.map(([n, v]) => n + ' ' + nf(v, d) + '%').join(', '));
+  h.innerHTML = (c.total ? `<p class="nh-share-t">${esc(c.total)}</p>` : '')
+    + `<ul>${c.items.map(([n, v]) => `<li><span>${esc(n)}</span><i><em style="width:${(v / max * 100).toFixed(1)}%;background:${col(n)}"></em></i><b>${nf(v, d)}%</b></li>`).join('')}</ul>`;
+  if (c.table) fillTable(c.table, ['Hạng mục', 'Tỷ trọng (%)'], c.items.map(([n, v]) => [n, nf(v, d)]));
   pwSrc(c.id, c.src || []); if (c.method) h.after(make('div', 'source-note method-note', c.method));
 };
 // Giá hạt nhựa (PPI Mỹ), dầu Brent, khí Henry Hub: % thay đổi so với tháng gốc; bảng giá gốc.
