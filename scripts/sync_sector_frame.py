@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / 'scripts' / 'sector_package'
 SRC = PKG / 'sector-frame.css'
 JS = PKG / 'sector-overview.js'
-SKIP = {'Bank', 'Chung-khoan', 'Bao-hiem', 'duong', 'Dau-tu-cong', 'Thuy-san', 'Masterplan', 'Nong-nghiep'}
+SKIP = {'Bank', 'Chung-khoan', 'Bao-hiem', 'duong', 'Dau-tu-cong', 'Thuy-san', 'Masterplan'}
 LINK = re.compile(r'<link rel="stylesheet" href="app/sector-frame\.css(\?v=[0-9a-f]+)?">\n?')
 SCRIPTS = re.compile(r'<script src="app/(sector-overview|outlook-config)\.js(\?v=[0-9a-f]+)?" defer></script>\n?')
 
