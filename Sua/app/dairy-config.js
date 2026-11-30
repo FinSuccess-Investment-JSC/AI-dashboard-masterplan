@@ -120,6 +120,7 @@ window.PKG = {
         {q: 'Sữa đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['sua-01']}]},
       {k: 'model', t: 'Mô hình kiếm tiền', sub: 'Sữa đa sản phẩm · sữa tươi từ đàn bò', d: 'Doanh thu đến từ đâu, biến nào quyết định biên, mã nào đại diện.', items: [
         {q: 'Mỗi doanh nghiệp kiếm tiền từ đâu, biến nào quyết định biên?', id: 'rf-q-model', take: ['sua-05']}]},
+      {k: 'outlook', t: 'Triển vọng', sub: 'Đánh giá ngành · luận điểm · catalyst', d: 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', items: []},
     ]},
     // Bức tranh ngành: 01 Toàn ngành → 02 Giá đầu vào → biên (luồng Đầu vào → Sản xuất → Đầu ra) → Chính sách cuối. Ngày dữ liệu đọc kỳ cuối của chính chuỗi trong sub-tab.
     mt2: {title: 'Bức tranh ngành', subs: [

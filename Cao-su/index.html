@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=c15c75326931">
 <link rel="stylesheet" href="app/site-tidy.css?v=3ad28c2a6d19">
-<script src="app/site-navigation.js?v=b54af29114cf" data-release="20261130T021409Z"></script>
+<script src="app/site-navigation.js?v=b54af29114cf" data-release="20261130-danh-gia-trien-vong"></script>
 <script src="../data/site-nav.js?v=bccdfcd7ccb8"></script>
 <script src="app/site-sidebar.js?v=6aa23ba41b70"></script>
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
@@ -35,6 +35,9 @@
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/price-ticker.js?v=9869fca8a959" defer></script>
 <link rel="stylesheet" href="app/sector-frame.css?v=dceadb1d941c">
+<!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/rubber.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
+<script src="app/sector-assessment.js?v=d2a4c69b4833" data-assessment="rubber" defer></script>
+<link rel="stylesheet" href="app/sector-assessment.css?v=0235f4cbf04b">
 </head>
 <!-- Trang Cao su (26/11/2026) theo khung trang Điện / Phân bón, viết sẵn bố cục cuối (không "tab nền").
      app/rubber.js dựng Tổng quan + Bức tranh ngành 01–02; app/rubber-more.js dựng 03–05 từ khối nhập tay có nguồn;
@@ -59,6 +62,11 @@
       <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành cao su</h2></div></div>
       <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
         <button class="tabbtn ov-tab active" type="button" id="cs-ov-map-tab" role="tab" data-ov="map" aria-controls="cs-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · vị trí doanh nghiệp</small></button>
+        <button class="tabbtn ov-tab" type="button" id="cs-ov-outlook-tab" role="tab" data-ov="outlook" aria-controls="cs-ov-outlook" aria-selected="false"><span>01</span>Triển vọng<small>Đánh giá ngành · luận điểm · catalyst</small></button>
+      </div>
+      <!-- 30/11/2026: sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52). -->
+      <div class="pane-subpane ov-pane" id="cs-ov-outlook" data-ov="outlook" role="tabpanel" aria-labelledby="cs-ov-outlook-tab" hidden>
+        <header class="ov-head"><div><span class="ov-k">01 · Quan điểm FinSuccess</span><h2>Triển vọng</h2><p>Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.</p></div></header>
       </div>
       <div class="pane-subpane ov-pane" id="cs-ov-map" data-ov="map" role="tabpanel" aria-labelledby="cs-ov-map-tab">
         <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2></div></header>

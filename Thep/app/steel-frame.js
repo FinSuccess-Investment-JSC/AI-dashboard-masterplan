@@ -21,6 +21,8 @@ const GAP = t => `<p class="data-gap of-gap">${t}</p>`;
 const TREE = {
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành thép', intro: 'Chuỗi giá trị → mô hình kinh doanh từng mã.', subs: [
     {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'Chuỗi giá trị · năng lực sản xuất', d: 'Quặng, than, thép phế → luyện → thép xây dựng, HRC, tôn mạ → xây dựng, xuất khẩu; mỗi khâu gắn mã niêm yết.', sel: ['.research-roadmap'], ids: ['th-05', 'th-01']},
+    // 30/11/2026 (người dùng yêu cầu): sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52).
+    {k: 'outlook', n: '01', t: 'Triển vọng', small: 'Đánh giá ngành · luận điểm · catalyst', d: 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', ids: [], blank: true},
     // 28/11/2026 (người dùng yêu cầu): bỏ sub-tab Chuỗi giá trị (.business-models) và Doanh nghiệp niêm yết (th-04) khỏi Tổng quan.
     // Hai khối nằm lại trong fold ẩn .of-rest (không xóa khỏi DOM); bảng so sánh doanh nghiệp vẫn ở Tài chính ngành › 02.
   ]},
@@ -214,7 +216,7 @@ function buildTab(key) {
     (s.sel || []).forEach(q => $$(q).forEach(n => { put(n); n.classList.add('of-wide'); }));
     s.ids.forEach(id => put(block(id)));
     if (s.gap) body.insertAdjacentHTML('beforeend', GAP(s.gap));
-    if (!body.children.length) body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu cho mục này.'));
+    if (!body.children.length && !s.blank) body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu cho mục này.'));
     const nx = def.subs[i + 1]; if (nx) { const go = el('button', 'of-next', `Tiếp: ${nx.t} →`); go.type = 'button'; go.addEventListener('click', () => { open(key, nx.k, true); nav.scrollIntoView({behavior: 'smooth', block: 'start'}); }); p.append(go); }
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open(key, s.k, true));

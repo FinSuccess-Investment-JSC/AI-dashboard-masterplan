@@ -96,6 +96,7 @@ window.PKG = {
         {q: 'Heo đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['cn-01'], build: () => window.CN_DRAW_CHAIN?.()}]},
       {k: 'model', t: 'Mô hình kinh doanh', sub: 'DBC, BAF, HPA, MML, HAG kiếm tiền ở khâu nào', d: 'Năm doanh nghiệp niêm yết: mảng hoạt động, biến quyết định biên và chart cần theo dõi.', items: [
         {q: 'Mỗi doanh nghiệp kiếm tiền từ đâu, biến nào quyết định biên?', id: 'rf-q-model', take: ['cn-05']}]},
+      {k: 'outlook', t: 'Triển vọng', sub: 'Đánh giá ngành · luận điểm · catalyst', d: 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', items: []},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
       {k: 'feed', t: 'Thức ăn chăn nuôi', d: 'Ngô, khô đậu nhập khẩu → nhà máy thức ăn → cám cho đàn heo, gia cầm.', asof: ASOF.feed, kpis: ['spk-soy', 'spk-feed', 'spk-pe'],

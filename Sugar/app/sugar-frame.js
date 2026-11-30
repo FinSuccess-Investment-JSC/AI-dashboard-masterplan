@@ -28,7 +28,9 @@ const B = id => `[data-block-id="${id}"]`;
 const OV = [
   {k: 'map', n: '00', t: 'Bản đồ ngành', s: 'Mía → nhà máy → kênh bán', d: 'Nông dân trồng mía → nhà máy ép, tinh luyện → kênh bán lẻ và công nghiệp; đường nhập khẩu, đường lậu, HFCS cạnh tranh song song.', take: ['.research-roadmap', B('sugar-01')]},
   {k: 'models', n: '01', t: 'Mô hình kinh doanh', s: 'Mía đường · thương mại · đa ngành', d: 'Doanh nghiệp đường niêm yết kiếm tiền theo ba mô hình khác nhau.', take: ['.business-models']},
-  {k: 'season', n: '02', t: 'Mùa vụ & sản phẩm phụ', s: 'Vụ ép, rỉ đường, bã mía', d: 'Ba đặc thù riêng của ngành đường: thời vụ ép mía, sản phẩm phụ và cạnh tranh đất trồng.', take: ['#mt1-sub-3 .section:has(.driver)']}
+  {k: 'season', n: '02', t: 'Mùa vụ & sản phẩm phụ', s: 'Vụ ép, rỉ đường, bã mía', d: 'Ba đặc thù riêng của ngành đường: thời vụ ép mía, sản phẩm phụ và cạnh tranh đất trồng.', take: ['#mt1-sub-3 .section:has(.driver)']},
+  // 30/11/2026 (người dùng yêu cầu): sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52).
+  {k: 'outlook', n: '03', t: 'Triển vọng', s: 'Đánh giá ngành · luận điểm · catalyst', d: 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', take: [], blank: true}
 ];
 /* ---------- Cây Bức tranh ngành (28/11/2026) ----------
    01 Toàn ngành: giá (thế giới, trong nước) và cân đối (thế giới, Việt Nam), nhóm bằng .pp-grp.
@@ -180,7 +182,7 @@ function overview() {
     const p = el('div', 'sg-pane ov-pane'); p.id = `sg-mt1-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${s.n}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div>`));
     s.take.forEach(q => $$(q).forEach(n => { if (grab(n)) p.append(n); }));
-    if (p.children.length < 2) p.append(el('p', 'sg-gap', 'Chưa có nội dung cho mục này.'));
+    if (p.children.length < 2 && !s.blank) p.append(el('p', 'sg-gap', 'Chưa có nội dung cho mục này.'));
     const nx = OV[i + 1]; if (nx) { const go = el('button', 'sg-next', `Tiếp: ${esc(nx.t)} →`); go.type = 'button'; go.addEventListener('click', () => { open('mt1', nx.k, 'push'); nav.scrollIntoView({behavior: 'instant', block: 'start'}); }); p.append(go); }
     anchor.after(p); anchor = p;
     b.addEventListener('click', () => open('mt1', s.k, 'push'));

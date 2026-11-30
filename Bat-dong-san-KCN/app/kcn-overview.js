@@ -130,6 +130,8 @@ function finTab(pane1) {
 
 const SECTIONS = [
   ['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành', 'Đất, vốn và khách thuê đi qua những ai?', mapPane],
+  // 30/11/2026 (người dùng yêu cầu): sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52).
+  ['outlook', '01', 'Triển vọng', 'Đánh giá ngành · luận điểm · catalyst', 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', () => {}],
 ];
 
 function build() {
