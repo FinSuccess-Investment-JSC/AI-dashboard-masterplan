@@ -19,7 +19,7 @@ const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">$
 const LEAF = {js: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js', jsI: 'sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==',
   css: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css', cssI: 'sha512-h9FcoyWjHcOcmEVkxOfTLnmZFWIH0iZhZT1H2TbOq55xssQGEJHEaIm+PgoUaZbRvQTNTluNOEfb1ZRy6D3BOw=='};
 // Mã khối (registry rubber.manual.plantation-map)
-const BLOCK = {map: 'cs-map', table: 'cs-map-tbl'};
+const BLOCK = {map: 'cs-map'};
 const GEO_SRC = '../data/rubber-map-geo.js' + (M.meta?.geo_v ? '?v=' + M.meta.geo_v : '');
 
 /* ---------- thang màu ---------- */
@@ -135,10 +135,7 @@ function skeleton(pane) {
   const chain = [...pane.querySelectorAll(':scope > .ov-sec')].find(s => s.querySelector('.value-chain-card'));
   if (chain) chain.after(q); else pane.append(q);
   const s2 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.3</span><div><h3>Nguồn cung tập trung ở đâu, vùng nào năng suất cao và đất cao su đang chuyển đổi ra sao?</h3></div></header><div class="rm-ins"></div><p class="pw-src-note">Số trong các thẻ lấy từ dữ liệu trên bản đồ, tự đổi khi dữ liệu cập nhật.</p>`);
-  const s3 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.4</span><div><h3>Số liệu vùng trồng chi tiết</h3></div></header>
-    <div class="card" data-block-id="${BLOCK.table}" data-update-kind="manual" data-cadence="yearly"><div class="rm-tblbar"><div class="rm-h4" style="margin:0"></div><button type="button" class="rm-csv pf-box">Tải CSV</button></div><div class="tbl-wrap rm-tblw"></div></div>
-    <details class="dd rm-more"><summary>Từ điển dữ liệu, nguồn và dữ liệu còn thiếu</summary><div class="body"></div></details>`);
-  q.after(s2, s3);
+  q.after(s2);  // 0.4 Số liệu vùng trồng chi tiết (bảng, CSV, từ điển) bỏ 30/11/2026 theo yêu cầu người dùng
   return q;
 }
 function segs(root) {
@@ -501,34 +498,6 @@ function insights() {
   host.innerHTML = cards.map(([t, b, p, s]) => `<div class="card"><h4>${esc(t)}</h4><div class="big">${b}</div><p>${esc(p)}</p><div class="src">Nguồn: ${s}</div></div>`).join('') || '<p class="rm-empty">Chưa đủ dữ liệu để tính.</p>';
 }
 
-/* ---------- bảng + CSV + từ điển ---------- */
-function table() {
-  const y = regYears('planted_area_ha').at(-1), wrap = $('.rm-tblw');
-  const lv = provYears('planted_area_ha').length ? 'province' : 'region', yp = provYears('planted_area_ha').at(-1);
-  const rows = [];
-  if (y) {
-    const n = national(y);
-    Object.keys(REG).forEach(r => { const o = regionObs(r, y); const sat = Object.entries(XW).filter(([, x]) => x.region_id === r).reduce((s, [id]) => s + (G?.sat.units[id]?.ha || 0), 0);
-      rows.push({cap: 'Vùng', ten: REG[r], nam: y, dt: o?.planted_area_ha, th: o?.harvested_area_ha, sl: o?.production_tonnes, ns: o?.yield_kg_per_ha, tt_dt: o && n ? o.planted_area_ha / n.planted_area_ha * 100 : null, tt_sl: o && n ? o.production_tonnes / n.production_tonnes * 100 : null, sat, nguon: o?.source_name, url: o?.source_url}); });
-    if (n) rows.push({cap: 'Cả nước', ten: 'Việt Nam', nam: y, dt: n.planted_area_ha, th: n.harvested_area_ha, sl: n.production_tonnes, ns: n.yield_kg_per_ha, tt_dt: 100, tt_sl: 100, sat: G?.sat.countries.VNM, nguon: n.source_name, url: n.source_url});
-  }
-  if (yp) G?.units.filter(u => u.country === 'VNM').forEach(u => { const o = provObs(u.id, yp); if (o) rows.push({cap: 'Tỉnh (trước 2025)', ten: u.name, nam: yp, dt: o.planted_area_ha, th: o.harvested_area_ha, sl: o.production_tonnes, ns: o.yield_kg_per_ha, tt_dt: null, tt_sl: null, sat: G.sat.units[u.id]?.ha, nguon: o.source_name, url: o.source_url}); });
-  $('.rm-tblbar .rm-h4').textContent = `Diện tích, sản lượng, năng suất theo vùng${yp ? ' và tỉnh' : ''} · ha, tấn, kg/ha`;
-  wrap.innerHTML = `<table class="rm-tbl"><thead><tr><th>Đơn vị</th><th>Năm</th><th>Diện tích (ha)</th><th>Thu hoạch (ha)</th><th>Sản lượng (tấn)</th><th>Năng suất (kg/ha)</th><th>% diện tích</th><th>% sản lượng</th><th>Vệ tinh ~2020 (ha)</th></tr></thead><tbody>`
-    + rows.map(r => `<tr><td>${esc(r.ten)} <span style="color:var(--rm-muted);font-size:11px">${esc(r.cap)}</span></td><td>${r.nam}</td><td>${nf(r.dt)}</td><td>${nf(r.th)}</td><td>${nf(r.sl)}</td><td>${nf(r.ns)}</td><td>${pct(r.tt_dt)}</td><td>${pct(r.tt_sl)}</td><td>${nf(r.sat)}</td></tr>`).join('')
-    + '</tbody></table><p class="pw-src-note">Tổng các vùng có thể lệch nhẹ so với số cả nước do sai số nguồn. Diện tích vệ tinh cộng theo ranh giới 63 tỉnh trước 01/07/2025, không cùng năm và định nghĩa với số thống kê.</p>';
-  $('.rm-csv').onclick = () => {
-    const H = ['cap', 'don_vi', 'nam', 'dien_tich_ha', 'thu_hoach_ha', 'san_luong_tan', 'nang_suat_kg_ha', 'ty_trong_dien_tich_pct', 'ty_trong_san_luong_pct', 've_tinh_2020_ha', 'nguon', 'url'];
-    const q = v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
-    const csv = '﻿' + [H.join(',')].concat(rows.map(r => [r.cap, r.ten, r.nam, r.dt, r.th, r.sl, r.ns, fin(r.tt_dt) ? r.tt_dt.toFixed(2) : '', fin(r.tt_sl) ? r.tt_sl.toFixed(2) : '', r.sat, r.nguon, r.url].map(q).join(','))).join('\n');
-    const a = el('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'})); a.download = 'cao-su-vung-trong.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  };
-  const more = $('.rm-more .body');
-  more.innerHTML = `<div class="rm-dict"><div class="rm-h4">Từ điển dữ liệu</div><table>${(M.dictionary || []).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table></div>
-    <div class="rm-h4" style="margin-top:14px">Nguồn dữ liệu</div><ul class="rm-gaps">${(M.sources || []).map(s => `<li>${link(s.url, s.name)}${s.licence ? ' · ' + esc(s.licence) : ''}${s.used_for ? ' — ' + esc(s.used_for) : ''}</li>`).join('')}</ul>
-    <div class="rm-h4" style="margin-top:14px">Dữ liệu còn thiếu hoặc chưa xác minh</div><ul class="rm-gaps">${(M.gaps || []).map(g => `<li>${esc(g)}</li>`).join('')}</ul>`;
-}
-
 /* ---------- xuất PNG (ghép canvas các lớp + ảnh vệ tinh + nhãn) ---------- */
 function savePng(card) {
   const box = $('.rm-map', card), R = box.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -570,15 +539,14 @@ async function mount() {
     if (!G || !L) throw new Error('Thiếu dữ liệu địa lý');
     initMap(root); $('.rm-status', root).remove();
     map.on('zoomend', () => drawTop());
-    render(); insightsSafe(); tableSafe();
+    render(); insightsSafe();
   } catch (e) {
     console.error(e); const s = $('.rm-status', root); if (s) s.textContent = 'Không tải được bản đồ (' + e.message + '). Số liệu bên phải và bảng phía dưới vẫn dùng được.';
     G = null; if (st.layer === 'sat') st.layer = 'area';
-    try { render(); } catch (e2) { console.error(e2); } insightsSafe(); tableSafe();
+    try { render(); } catch (e2) { console.error(e2); } insightsSafe();
   }
 }
 const insightsSafe = () => { try { insights(); } catch (e) { console.error('rubber-map insights', e); } };
-const tableSafe = () => { try { table(); } catch (e) { console.error('rubber-map table', e); } };
 window.RubberMap = {mount, state: st, get map() { return map; }};
 if (window.SectorBoot) SectorBoot.add(20, () => { mount(); }); else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

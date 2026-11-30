@@ -9858,8 +9858,7 @@
     "page": "Cao-su/index.html",
     "file": "data/rubber-map.js",
     "blocks": [
-     "cs-map",
-     "cs-map-tbl"
+     "cs-map"
     ]
    },
    "how": "Sửa file đầu vào data/rubber/map/*.json (mỗi số có source_url + quote nguyên văn đã mở; số không có nguyên văn để null) → python3 scripts/build_rubber_map.py → python3 scripts/build_rubber_map_evidence.py → python3 scripts/check_evidence.py. Lớp địa lý (ranh giới, vệ tinh) chỉ dựng lại khi đổi nguồn: python3 scripts/build_rubber_map_geo.py --fetch.",
