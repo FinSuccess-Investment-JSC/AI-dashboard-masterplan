@@ -26,7 +26,7 @@ const B = id => `[data-block-id="${id}"]`;
 
 /* ---------- Cây Tổng quan ngành ---------- */
 const OV = [
-  {k: 'map', n: '00', t: 'Bản đồ ngành', s: 'Mía → nhà máy → kênh bán', d: 'Nông dân trồng mía → nhà máy ép, tinh luyện → kênh bán lẻ và công nghiệp; đường nhập khẩu, đường lậu, HFCS cạnh tranh song song.', take: ['.research-roadmap', B('sugar-01')]},
+  {k: 'map', n: '00', t: 'Bản đồ ngành', s: 'Đầu vào → sản xuất → đầu ra', d: 'Mía và đường thô nhập → nhà máy ép, tinh luyện → đường RS, RE và phụ phẩm → khách hàng công nghiệp, tiêu dùng; doanh nghiệp niêm yết theo từng khâu.', take: [B('sugar-vc'), B('sugar-vc-co'), B('sugar-01')]},  // 30/11/2026: chuỗi giá trị theo slide FinSuccess, doanh nghiệp theo 5 khâu; bỏ 3 bước cũ (.research-roadmap)
   {k: 'models', n: '01', t: 'Mô hình kinh doanh', s: 'Mía đường · thương mại · đa ngành', d: 'Doanh nghiệp đường niêm yết kiếm tiền theo ba mô hình khác nhau.', take: ['.business-models']},
   {k: 'season', n: '02', t: 'Mùa vụ & sản phẩm phụ', s: 'Vụ ép, rỉ đường, bã mía', d: 'Ba đặc thù riêng của ngành đường: thời vụ ép mía, sản phẩm phụ và cạnh tranh đất trồng.', take: ['#mt1-sub-3 .section:has(.driver)']}
 ];

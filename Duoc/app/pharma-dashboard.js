@@ -52,6 +52,90 @@ if(chain){
  figure.after(make('div','source-note','Mũi tên liền: dòng hàng và doanh thu · Mũi tên đứt: chi phí, nguồn chi trả. Sơ đồ không biểu thị tỷ trọng.'));
 }
 
+// Chuỗi giá trị ngành dược theo slide FinSuccess (30/11/2026, người dùng: "cách tổ chức thông tin nên đi theo giống Finsuccess"):
+// Đầu vào (1) → Quy trình sản xuất (2–5) → Đầu ra (6–7), số theo slide (FinSuccess tự tổng hợp). Vẽ HTML, không dùng ảnh;
+// thay sơ đồ khâu cũ, giữ vị trí doanh nghiệp niêm yết ở từng khâu. Kiểu ở app/pharma-chain.css (lớp .phc-*; tránh p/li/small vì
+// pharma-frame.js ép cỡ chữ các thẻ đó trong .card).
+if(chain){
+ const fig=chain.querySelector('.value-chain-scroll'),heading=chain.querySelector('h3');
+ const no=n=>`<span class="phc-no">${n}</span>`;
+ const tick=t=>`<span class="phc-tk">${t}</span>`;
+ const tickers=(lab,list)=>`<div class="phc-tks"><span class="phc-tkl">${lab}</span>${list.map(tick).join('')}</div>`;
+ const share=[['Pháp',13.5,'#1D2678'],['Mỹ',13.4,'#d32f2f'],['Ấn Độ',9.6,'#e08a1e'],['Khác',63.5,'#d9dde8']];
+ const gmp=[['261','WHO-GMP'],['07','Japan-GMP'],['15','EU-GMP']];
+ const drugs=['Thuốc kháng sinh','Thuốc chuyển hóa dinh dưỡng','Thuốc tim mạch','Thuốc thần kinh','Thuốc hô hấp'];
+ const box=make('div','phc');box.setAttribute('role','img');box.setAttribute('aria-label','Chuỗi giá trị ngành dược: đầu vào, quy trình sản xuất, đầu ra');
+ box.innerHTML=`
+<div class="phc-heads"><div class="phc-h phc-h1">Đầu vào</div><div class="phc-h phc-h2">Quy trình sản xuất</div><div class="phc-h phc-h3">Đầu ra</div></div>
+<div class="phc-grid">
+ <div class="phc-col">
+  <section class="phc-box phc-in"><header><h4>Nguyên vật liệu đầu vào</h4>${no(1)}</header>
+   <div class="phc-lab">Nguyên liệu chính</div>
+   <div class="phc-chips">${['Dược phẩm hoạt tính (API)','Tá dược','Phụ liệu','Bao bì'].map(t=>`<span>${t}</span>`).join('')}</div>
+   <div class="phc-big"><b>90%</b><span>dược phẩm hoạt tính và tá dược phải nhập khẩu</span></div>
+   <div class="phc-lab">Thị phần nguồn nhập · 3T/2024</div>
+   <div class="phc-bar">${share.map(([n,v,c])=>`<i style="width:${v}%;background:${c}" title="${n}: ${nf(v)}%"${n==='Khác'?' class="phc-bar-o"':''}>${n==='Khác'?'':nf(v)+'%'}</i>`).join('')}</div>
+   <div class="phc-leg">${share.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} <b>${nf(v)}%</b></span>`).join('')}</div>
+   <div class="phc-rows">
+    <div class="phc-row"><b>Nguyên liệu đông dược</b><span>chủ yếu nhập khẩu từ Trung Quốc</span></div>
+    <div class="phc-row"><b>Nguyên liệu tân dược</b><span>chủ yếu nhập khẩu từ Trung Quốc và Ấn Độ</span></div>
+    <div class="phc-row"><b>Bao bì</b><span>phần lớn sản xuất trong nước; nhập khẩu bao bì cấp 1 (loại tiếp xúc trực tiếp với thuốc)</span></div>
+   </div>
+  </section>
+ </div>
+ <div class="phc-arrow" aria-hidden="true">→</div>
+ <div class="phc-col">
+  <section class="phc-box phc-pr phc-slim"><header><h4>Kiểm tra chất lượng nguyên liệu</h4>${no(2)}</header></section>
+  <div class="phc-down" aria-hidden="true">↓</div>
+  <section class="phc-box phc-pr"><header><h4>Cân lô, mẻ, tiến hành sản xuất</h4>${no(3)}</header>
+   <div class="phc-txt">Cân chính xác lô, mẻ rồi sản xuất ở các nhà máy</div>
+   <div class="phc-gmp">${gmp.map(([v,t])=>`<div><b>${v}</b><span>nhà máy đạt chuẩn<br>${t}</span></div>`).join('')}</div>
+   ${tickers('Niêm yết','DHG · IMP · DBD · TRA · DMC · DVN'.split(' · '))}
+  </section>
+  <div class="phc-down" aria-hidden="true">↓</div>
+  <section class="phc-box phc-pr"><header><h4>Thành phẩm</h4>${no(4)}</header>
+   <div class="phc-big phc-big-r"><span>5 nhóm thuốc chiếm</span><b>70%</b><span>thị phần</span></div>
+   <div class="phc-drugs">${drugs.map((t,i)=>`<span${i===0?' class="phc-top"':''}>${i===0?'<em>1</em>':''}${t}</span>`).join('')}</div>
+  </section>
+  <div class="phc-down" aria-hidden="true">↓</div>
+  <section class="phc-box phc-pr phc-slim"><header><h4>Kiểm định chất lượng thuốc, dược phẩm</h4>${no(5)}</header>
+   <div class="phc-who">WHO xếp ngành Dược Việt Nam ở cấp độ <b>3/4</b></div>
+  </section>
+ </div>
+ <div class="phc-arrow" aria-hidden="true">→</div>
+ <div class="phc-col">
+  <section class="phc-box phc-out"><header><h4>Phân phối trong nước</h4>${no(6)}</header>
+   <div class="phc-split"><i style="width:60%">ETC 60%</i><i style="width:40%">OTC 40%</i></div>
+   <div class="phc-ch">
+    <div class="phc-chh"><b>60%</b><span>kênh ETC · bệnh viện</span></div>
+    <div class="phc-stat"><b>2.063</b><span>cơ sở y tế, bệnh viện</span></div>
+    <div class="phc-stat"><b>12%/năm</b><span>CAGR</span></div>
+    ${tickers('Niêm yết',['TNH'])}
+   </div>
+   <div class="phc-ch">
+    <div class="phc-chh"><b>40%</b><span>kênh OTC · nhà thuốc</span></div>
+    <div class="phc-stat"><b>57.000</b><span>nhà thuốc, đơn vị bán lẻ</span></div>
+    <div class="phc-stat"><b>8%/năm</b><span>CAGR</span></div>
+    ${tickers('Niêm yết',['FRT (Long Châu)'])}
+   </div>
+  </section>
+  <div class="phc-down" aria-hidden="true">↓</div>
+  <section class="phc-box phc-out"><header><h4>Xuất khẩu</h4>${no(7)}</header>
+   <div class="phc-trade">
+    <div><span>Xuất khẩu</span><b>1,1</b><em>tỷ USD</em><i style="width:${(1.1/9.4*100).toFixed(1)}%"></i></div>
+    <div><span>Nhập khẩu</span><b>9,4</b><em>tỷ USD</em><i style="width:100%" class="phc-imp"></i></div>
+   </div>
+   <div class="phc-note">Số liệu năm 2022</div>
+  </section>
+ </div>
+</div>`;
+ if(fig)fig.replaceWith(box);else heading.after(box);
+ chain.querySelector('.chart-insight')?.remove();
+ chain.querySelectorAll(':scope>.source-note').forEach(n=>n.remove());
+ heading.textContent='Chuỗi giá trị ngành dược';
+ chain.append(make('div','pw-src','Nguồn: FinSuccess tổng hợp'));
+}
+
 // ---------- 2. Panes: Dược phẩm / Dịch vụ y tế ----------
 const section=document.querySelector('.majorpane[data-tab="mt2"] .section');
 if(section){
