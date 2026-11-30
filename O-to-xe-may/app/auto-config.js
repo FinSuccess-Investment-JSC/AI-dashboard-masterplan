@@ -83,7 +83,6 @@ window.PKG = {
         {q: 'Một chiếc xe đi qua những khâu nào, ai trả tiền cho ai?', id: 'rf-q-map', take: ['oto-01']}]},
       {k: 'model', t: 'Mô hình kiếm tiền', sub: 'Lắp ráp · đại lý · hậu mãi · sở hữu vốn', d: 'Bốn mô hình: sản xuất & lắp ráp, đại lý, hậu mãi, sở hữu vốn (VEA).', items: [
         {q: 'Mỗi mô hình kiếm tiền từ đâu, biến nào quyết định lợi nhuận?', id: 'rf-q-model', take: ['oto-05']}]},
-      {k: 'outlook', t: 'Triển vọng', sub: 'Đánh giá ngành · luận điểm · catalyst', d: 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', items: []},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
       {k: 'all', t: 'Ô tô', d: 'Nguồn cung (sản xuất, nhập khẩu) → doanh số bán ra → người mua vay để mua xe.', kpis: ['spk-car', 'spk-carimp'], asof: () => lastMonth(['car_output', 'car_import', 'credit_total']),

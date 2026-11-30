@@ -384,7 +384,8 @@ function exportFile() {
 /* ---------- Gắn vào trang: sub-tab Triển vọng của Tổng quan ngành (30/11/2026) ----------
    Tìm nút sub-tab có nhãn "Triển vọng" (Bia: "Luận điểm đầu tư") trên thanh .ov-nav của tab mt1, lấy pane theo
    aria-controls (dự phòng: data-sub / data-ov / data-section / data-xd-tab), đặt khối ngay dưới tiêu đề pane.
-   Trang chưa có sub-tab Triển vọng: đặt đầu tab Tổng quan (chỗ Bản tin dữ liệu cũ). Bản tin dữ liệu #dataBrief bỏ hẳn
+   Ngành mà engine chưa có Triển vọng thì thẻ do sector-overview.js dựng từ outlook-config.js (§42.2); không tìm được
+   sub-tab Triển vọng nào thì đặt dự phòng đầu tab Tổng quan (chỗ Bản tin dữ liệu cũ). Bản tin dữ liệu #dataBrief bỏ hẳn
    (ẩn bằng CSS từ lần vẽ đầu, giữ trong DOM vì vài script ngành còn đọc). */
 const OUTLOOK = /^\s*(\d+\s*)?(Triển vọng|Luận điểm đầu tư)/i;
 const ownText = b => [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim() || b.textContent;
@@ -399,8 +400,11 @@ function outlookPane(pane) {
 function place(pane, target) {
   if (target) {
     root.classList.add('sa-in-pane');
-    const head = target.querySelector(':scope > .pp-head, :scope > header, :scope > .sectionhead, :scope > .ov-head');
-    if (head) head.after(root); else target.prepend(root);
+    const put = () => { const head = target.querySelector(':scope > .pp-head, :scope > header, :scope > .sectionhead, :scope > .ov-head'); if (head) head.after(root); else target.prepend(root); };
+    put();
+    // Khung dựng lại nội dung lúc mở thẻ (vd. sector-overview.js fill() ghi innerHTML): khối rơi khỏi trang thì gắn lại.
+    // Chỉ theo dõi childList của khung và chỉ ghi khi khối đã rời trang, nên không tự kích lại vòng lặp.
+    if ('MutationObserver' in window) new MutationObserver(() => { if (!root.isConnected && target.isConnected) put(); }).observe(target, {childList: true});
     return;
   }
   const brief = document.getElementById('dataBrief');
@@ -413,11 +417,15 @@ function mount() {
   const brief = document.getElementById('dataBrief');
   if (brief) { brief.hidden = true; brief.classList.add('sa-replaced'); }
   root = el('section'); root.id = 'sectorAssessment'; root.setAttribute('aria-label', 'Đánh giá ngành');
-  // Khung ngành có thể dựng thanh sub-tab muộn (trang không có SectorBoot): chờ tối đa ~3 giây rồi mới đặt dự phòng.
+  // Chờ thanh sub-tab ổn định rồi mới đặt: khung ngành có thể dựng .ov-nav muộn (trang không có SectorBoot), và lớp
+  // sector-overview.js (§42.2) gộp Tổng quan về 2 thẻ + dựng thẻ Triển vọng cho ngành chưa có — nó báo xong bằng
+  // html[data-ov-two="ok"] (lỗi: data-ov-two-error). Chờ tối đa ~15 giây rồi mới đặt dự phòng đầu tab.
+  const ovLayer = !!document.querySelector('script[src*="sector-overview.js"]');
+  const ovDone = () => { const d = document.documentElement.dataset; return d.ovTwo === 'ok' || !!d.ovTwoError || pane.querySelector('.ov-nav')?.dataset.ovTwo === 'done'; };
   let tries = 0;
   const attempt = () => {
-    const target = outlookPane(pane);
-    if (!target && !pane.querySelector('.ov-nav') && ++tries < 20) { setTimeout(attempt, 150); return; }
+    const waitOv = ovLayer && !ovDone(), target = waitOv ? null : outlookPane(pane);
+    if (!target && (waitOv || !pane.querySelector('.ov-nav')) && ++tries < 100) { setTimeout(attempt, 150); return; }
     place(pane, target); render();
     window.SectorAssessment = {config: current, published: () => published, targets, go, render, repo: REPO, path: DATA_PATH, placement: target ? target.id || 'outlook' : 'top'};
   };

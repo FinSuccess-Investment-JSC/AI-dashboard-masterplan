@@ -139,7 +139,6 @@ window.PKG = {
         {q: 'Chi phí và sản lượng dồn vào đâu?', id: 'rf-q-cost', take: ['nh-02', 'nh-03']}]},
       {k: 'model', t: 'Mô hình kinh doanh', sub: 'Xây dựng · bao bì · kỹ thuật, gia dụng', d: 'Doanh nghiệp niêm yết theo mảng và biến quyết định biên.', items: [
         {q: 'Mỗi nhóm doanh nghiệp kiếm tiền từ đâu?', id: 'rf-q-model', take: ['nh-05']}]},
-      {k: 'outlook', t: 'Triển vọng', sub: 'Đánh giá ngành · luận điểm · catalyst', d: 'Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.', items: []},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
       {k: 'world', t: 'Nhựa thế giới', d: 'Giá nguyên liệu, chủng loại hạt nhựa, nhu cầu theo khu vực và theo mảng.', kpis: ['spk-resin', 'spk-brent'], asof: () => lastPrice(['resin_ppi', 'brent', 'henry_hub']),

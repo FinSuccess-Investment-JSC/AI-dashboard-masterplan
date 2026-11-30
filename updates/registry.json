@@ -10426,7 +10426,7 @@
      "nn-53"
     ]
    },
-   "how": "fetch_customs.py, fetch_fao_fpma.py, fetch_usda_psd_coffee.py → build_sector_public.py → python scripts/build_agri.py (chạy trong refresh-data.yml)",
+   "how": "python scripts/fetch_agri_customs.py --recent 60 (31 dòng hàng nông sản, pypdf; toàn kỳ: --since 2019) + fetch_customs.py, fetch_fao_fpma.py, fetch_usda_psd_coffee.py → build_sector_public.py → python scripts/build_agri.py (chạy trong refresh-data.yml)",
    "gates": [
     "Bản chính thức > điều chỉnh > sơ bộ",
     "Đơn giá = trị giá ÷ lượng cùng nhóm"

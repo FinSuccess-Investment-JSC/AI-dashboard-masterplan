@@ -37,9 +37,11 @@
 <link rel="stylesheet" href="app/overview.css?v=eff54e08565b">
 <link rel="stylesheet" href="app/fertilizer.css?v=9ae7fd9203db">
 <link rel="stylesheet" href="app/fertilizer-news.css?v=c29d814654e2">
-<link rel="stylesheet" href="app/sector-frame.css?v=dceadb1d941c">
+<link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
+<script src="app/outlook-config.js?v=dee0c3174baa" defer></script>
+<script src="app/sector-overview.js?v=6acfdab5719f" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/fertilizer.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
-<script src="app/sector-assessment.js?v=d2a4c69b4833" data-assessment="fertilizer" defer></script>
+<script src="app/sector-assessment.js?v=36ba7716c73c" data-assessment="fertilizer" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=0235f4cbf04b">
 </head>
 <!-- Trang Phân bón theo khung trang Điện (25/11/2026), viết sẵn bố cục cuối (không có "tab nền" để dời DOM).
@@ -65,11 +67,6 @@
       <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
         <button class="tabbtn ov-tab active" type="button" id="fb-ov-map-tab" role="tab" data-ov="map" aria-controls="fb-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · nhà máy · vùng nguyên liệu</small></button>
         <button class="tabbtn ov-tab" type="button" id="fb-ov-cap-tab" role="tab" data-ov="cap" aria-controls="fb-ov-cap" aria-selected="false"><span>01</span>Năng lực sản xuất<small>Công suất · công nghệ · nguồn cung</small></button>
-        <button class="tabbtn ov-tab" type="button" id="fb-ov-outlook-tab" role="tab" data-ov="outlook" aria-controls="fb-ov-outlook" aria-selected="false"><span>02</span>Triển vọng<small>Đánh giá ngành · luận điểm · catalyst</small></button>
-      </div>
-      <!-- 30/11/2026: sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52). -->
-      <div class="pane-subpane ov-pane" id="fb-ov-outlook" data-ov="outlook" role="tabpanel" aria-labelledby="fb-ov-outlook-tab" hidden>
-        <header class="ov-head"><div><span class="ov-k">02 · Quan điểm FinSuccess</span><h2>Triển vọng</h2><p>Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.</p></div></header>
       </div>
       <div class="pane-subpane ov-pane" id="fb-ov-map" data-ov="map" role="tabpanel" aria-labelledby="fb-ov-map-tab">
         <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2><p>Vị trí nhà máy → nguồn nguyên liệu → công nghệ → công suất → yếu tố chi phí.</p></div></header>

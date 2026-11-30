@@ -33,9 +33,11 @@
 <link rel="stylesheet" href="app/overview.css?v=eff54e08565b">
 <link rel="stylesheet" href="app/chloralkali.css?v=7c38ffe19301">
 <link rel="stylesheet" href="app/chloralkali-news.css?v=f42fdaf91973">
-<link rel="stylesheet" href="app/sector-frame.css?v=dceadb1d941c">
+<link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
+<script src="app/outlook-config.js?v=19bbdfdaf5cd" defer></script>
+<script src="app/sector-overview.js?v=6acfdab5719f" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/chloralkali.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
-<script src="app/sector-assessment.js?v=d2a4c69b4833" data-assessment="chloralkali" defer></script>
+<script src="app/sector-assessment.js?v=36ba7716c73c" data-assessment="chloralkali" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=0235f4cbf04b">
 </head>
 <!-- Trang Xút – Clo (26/11/2026) theo khung trang Điện, cùng cách dựng với Phan-bon/ (bố cục viết sẵn, không có "tab nền").
@@ -62,11 +64,6 @@
       <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
         <button class="tabbtn ov-tab active" type="button" id="xc-ov-map-tab" role="tab" data-ov="map" aria-controls="xc-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Nhà máy xút – clo · công suất · bán ra hay nội bộ</small></button>
         <button class="tabbtn ov-tab" type="button" id="xc-ov-chain-tab" role="tab" data-ov="chain" aria-controls="xc-ov-chain" aria-selected="false"><span>01</span>Chuỗi giá trị<small>Muối, điện → xút, clo → ngành dùng</small></button>
-        <button class="tabbtn ov-tab" type="button" id="xc-ov-outlook-tab" role="tab" data-ov="outlook" aria-controls="xc-ov-outlook" aria-selected="false"><span>02</span>Triển vọng<small>Đánh giá ngành · luận điểm · catalyst</small></button>
-      </div>
-      <!-- 30/11/2026: sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52). -->
-      <div class="pane-subpane ov-pane" id="xc-ov-outlook" data-ov="outlook" role="tabpanel" aria-labelledby="xc-ov-outlook-tab" hidden>
-        <header class="ov-head"><div><span class="ov-k">02 · Quan điểm FinSuccess</span><h2>Triển vọng</h2><p>Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.</p></div></header>
       </div>
       <div class="pane-subpane ov-pane" id="xc-ov-map" data-ov="map" role="tabpanel" aria-labelledby="xc-ov-map-tab">
         <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2></div></header>

@@ -34,9 +34,11 @@
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/price-ticker.js?v=9869fca8a959" defer></script>
-<link rel="stylesheet" href="app/sector-frame.css?v=dceadb1d941c">
+<link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
+<script src="app/outlook-config.js?v=a470417be4a5" defer></script>
+<script src="app/sector-overview.js?v=6acfdab5719f" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/rubber.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
-<script src="app/sector-assessment.js?v=d2a4c69b4833" data-assessment="rubber" defer></script>
+<script src="app/sector-assessment.js?v=36ba7716c73c" data-assessment="rubber" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=0235f4cbf04b">
 </head>
 <!-- Trang Cao su (26/11/2026) theo khung trang Điện / Phân bón, viết sẵn bố cục cuối (không "tab nền").
@@ -62,11 +64,6 @@
       <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành cao su</h2></div></div>
       <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
         <button class="tabbtn ov-tab active" type="button" id="cs-ov-map-tab" role="tab" data-ov="map" aria-controls="cs-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · vị trí doanh nghiệp</small></button>
-        <button class="tabbtn ov-tab" type="button" id="cs-ov-outlook-tab" role="tab" data-ov="outlook" aria-controls="cs-ov-outlook" aria-selected="false"><span>01</span>Triển vọng<small>Đánh giá ngành · luận điểm · catalyst</small></button>
-      </div>
-      <!-- 30/11/2026: sub-tab Triển vọng chứa khối Đánh giá ngành (sector-assessment.js, DASHBOARD_WORKFLOW §52). -->
-      <div class="pane-subpane ov-pane" id="cs-ov-outlook" data-ov="outlook" role="tabpanel" aria-labelledby="cs-ov-outlook-tab" hidden>
-        <header class="ov-head"><div><span class="ov-k">01 · Quan điểm FinSuccess</span><h2>Triển vọng</h2><p>Quan điểm FinSuccess về ngành: điểm, luận điểm chính và catalyst cần theo dõi.</p></div></header>
       </div>
       <div class="pane-subpane ov-pane" id="cs-ov-map" data-ov="map" role="tabpanel" aria-labelledby="cs-ov-map-tab">
         <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2></div></header>

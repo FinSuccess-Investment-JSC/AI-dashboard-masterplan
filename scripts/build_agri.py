@@ -199,7 +199,7 @@ def one(F, **kw):
     return x[0]['value'] if len(x) == 1 else None
 
 
-def checks(F, pink, customs):
+def checks(F, pink, customs, agc=None):
     """Fixture đối soát (mục 8.6). Mỗi mục: id, ok, chi tiết. Fixture fail -> build fail."""
     C = []
     add = lambda i, ok, d: C.append({'id': i, 'ok': bool(ok), 'detail': d})
@@ -255,6 +255,19 @@ def checks(F, pink, customs):
     if customs:
         bv = customs['series'].get('exp_coffee', {}).get('2026-04')
         add('customs_vintage_kept', bv is not None, f'bản bot {bv} triệu USD; bản CSV sơ bộ {v / 1e6:.2f} triệu USD (giữ cả hai)')
+    if customs and agc:
+        n, bad = 0, []
+        for bk, hk in BOT2HQ.items():
+            rep = '2X' if bk.startswith('exp') else '2N'
+            for m, bv in customs['series'].get(bk, {}).items():
+                a = agc['series'].get(hk, {}).get(m)
+                same = customs['files'].get(m, {}).get(rep, {}).get('url') == agc['files'].get(m, {}).get(rep, {}).get('url')
+                if a is None or not same:
+                    continue
+                n += 1
+                if abs(a['v'] / 1e6 - bv) > 0.01:
+                    bad.append((hk, m, round(a['v'] / 1e6, 4), bv))
+        add('customs_reader_matches_bot', n > 200 and len(bad) <= n * 0.01, f'{n} tháng × mặt hàng cùng file; lệch: {len(bad)} {bad[:4]}')
     return C
 
 
@@ -273,17 +286,41 @@ def bridge(F):
             'note': 'Kỳ gốc 10T/2025 suy từ %YoY làm tròn của bản tin MAE; chỉ để giải thích headline, không thay số chi tiết HS × thị trường.'}
 
 
-def series(pink, customs, pub):
+BOT2HQ = {'exp_rice': 'x_rice', 'exp_coffee': 'x_coffee', 'exp_rubber': 'x_rubber', 'exp_seafood': 'x_seafood', 'imp_corn': 'm_corn', 'imp_soy': 'm_soy',
+          'imp_feed': 'm_feed', 'imp_cotton': 'm_cotton', 'imp_milk': 'm_milk'}
+
+
+def series(pink, customs, pub, agc=None):
     S = {}
     if pink:
         for k, s in pink['series'].items():
             S['wb_' + k] = {'name': s['name'], 'name_src': s['name_wb'], 'unit': s['unit'], 'group': s['group'], 'freq': 'month', 'kind': 'benchmark',
                             'source': 'World Bank Pink Sheet', 'url': pink['page'], 'retrieved_at': pink['retrieved_at'], 'release': pink['updated'],
                             'records': [{'date': d, 'value': v} for d, v in s['points']]}
+    # Xuất nhập khẩu tháng: ưu tiên data/raw/public/agri-customs.json (fetch_agri_customs.py, 30 dòng hàng nông sản);
+    # khóa nào thiếu thì lấy từ bot dùng chung customs-monthly.json (fetch_customs.py). Tên chuỗi: hq_<x|m>_<hàng>.
+    if agc:
+        for k, s in agc['series'].items():
+            mt = agc['meta'][k]
+            rep = mt['report']
+            recs = []
+            for m, x in sorted(s.items()):
+                r = {'date': m, 'value': round(x['v'] / 1e6, 4)}
+                if x.get('q'):
+                    r['qty'] = round(x['q'] / 1000, 4)  # nghìn tấn
+                    r['px'] = round(x['v'] / x['q'], 2)
+                st = agc['files'].get(m, {}).get(rep, {}).get('status')
+                if st:
+                    r['status'] = st
+                recs.append(r)
+            S['hq_' + k] = {'name': mt['name'], 'flow': mt['flow'], 'parent': ('hq_' + mt['parent']) if mt.get('parent') else None, 'unit': 'triệu USD',
+                            'qty_unit': 'nghìn tấn' if any('qty' in r for r in recs) else None, 'freq': 'month', 'kind': 'trade',
+                            'source': 'Cục Hải quan · biểu 2X/2N tháng (đọc bằng pypdf)', 'url': agc['url'], 'records': recs}
     if customs:
         cs = customs['series']
         for k, (name, flow, qk) in CUSTOMS_KEYS.items():
-            if k not in cs:
+            key = 'hq_' + BOT2HQ[k]
+            if k not in cs or key in S:
                 continue
             recs = []
             for m in sorted(cs[k]):
@@ -295,8 +332,8 @@ def series(pink, customs, pub):
                 if st:
                     r['status'] = {'fileSoBo': 'sơ bộ', 'fileDieuChinh': 'điều chỉnh', 'fileChinhThuc': 'chính thức'}.get(st, st)
                 recs.append(r)
-            S['cu_' + k] = {'name': name, 'flow': flow, 'unit': 'triệu USD', 'qty_unit': 'nghìn tấn' if qk else None, 'freq': 'month', 'kind': 'trade',
-                            'source': 'Cục Hải quan · biểu 2X/2N tháng', 'url': customs['url'], 'records': recs}
+            S[key] = {'name': name, 'flow': flow, 'parent': None, 'unit': 'triệu USD', 'qty_unit': 'nghìn tấn' if qk else None, 'freq': 'month', 'kind': 'trade',
+                      'source': 'Cục Hải quan · biểu 2X/2N tháng (bot fetch_customs.py)', 'url': customs['url'], 'records': recs}
     if pub:
         B = pub['blocks']
         for k, s in (B.get('fao_fpma', {}).get('series') or {}).items():
@@ -359,8 +396,9 @@ def main():
         return 1
     F = normalize(rows)
     pink, customs, pub = load(RAW / 'agri-pinksheet.json'), load(RAW / 'customs-monthly.json'), load(ROOT / 'data/agri-public-data.json')
-    C = checks(F, pink, customs)
-    S = series(pink, customs, pub)
+    agc = load(RAW / 'agri-customs.json')
+    C = checks(F, pink, customs, agc)
+    S = series(pink, customs, pub, agc)
     manifest = load(MAN / 'manifest.json') or {'items': []}
     out = {'schema': 1, 'seed': {'file': 'data/agri/seed-observations.csv', 'sha256': seed_hash, 'rows': len(F), 'dataset_id': 'agri_seed_20261130',
                                  'sources': {k: {'name': v[0], 'scheme': v[1], 'url': next((o['source_url'] for o in F if o['source_id'] == k), ''),

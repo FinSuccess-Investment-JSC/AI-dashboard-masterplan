@@ -82,7 +82,7 @@
       const px = (k, label) => S[k] && item(label, S[k].name + ' · đơn giá xuất khẩu (trị giá ÷ lượng)', 'USD/tấn', S[k].records.filter(r => r.px).map(r => ({date: r.date, value: r.px})));
       return [it('wb_coffee_robusta', 'Robusta'), it('wb_coffee_arabica', 'Arabica'), it('fao_rice_vn5', 'Gạo VN 5%'), it('fao_rice_thai5', 'Gạo Thái 5%'),
         it('wb_sugar_world', 'Đường thế giới'), it('wb_rubber_tsr20', 'Cao su TSR 20'), it('wb_maize', 'Ngô'), it('wb_soybean_meal', 'Khô đậu tương'),
-        it('wb_urea', 'Urê'), it('wb_dap', 'DAP'), px('cu_exp_coffee', 'Giá XK cà phê VN'), px('cu_exp_rice', 'Giá XK gạo VN'), it('pub_usdvnd', 'USD/VND'),
+        it('wb_urea', 'Urê'), it('wb_dap', 'DAP'), px('hq_x_coffee', 'Giá XK cà phê VN'), px('hq_x_rice', 'Giá XK gạo VN'), it('pub_usdvnd', 'USD/VND'),
         ...peItems(['PAN', 'SBT', 'HAG', 'NSC'])];
     },
     aviation() {
