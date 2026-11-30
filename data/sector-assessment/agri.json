@@ -1,11 +1,11 @@
 {
   "schema": 1,
-  "rev": "2026-11-30-2",
+  "rev": "20261130T1558-sheet",
   "status": "illustration",
   "score": null,
   "scoreMax": 10,
   "stance": "neutral",
-  "period": "Chờ analyst cập nhật quan điểm · luận điểm dưới đây là khung theo dõi AI dựng từ số liệu, chưa phải nhận định đầu tư",
+  "period": "Chờ analyst cập nhật",
   "updated": "2026-11-30",
   "view": {
     "mode": "full",
@@ -18,7 +18,6 @@
   },
   "theses": [
     {
-      "id": "t-coffee",
       "title": "Cà phê: lượng tăng 18,7% nhưng kim ngạch giảm 5% — đơn giá tổng hợp giảm khoảng 20%",
       "text": "Hai giả thuyết: giá bán giảm trong cùng chủng loại (theo Robusta), hoặc cơ cấu dịch sang thị trường/chủng loại giá thấp. Biến mô hình: ASP, giá mua nguyên liệu, vòng quay tồn kho, hedge của doanh nghiệp thu mua – xuất khẩu.",
       "sign": "negative",
@@ -28,10 +27,11 @@
       "catalyst": "Robusta World Bank tháng 11 (đầu tháng 12)",
       "checkpoint": "Đơn giá xuất khẩu Hải quan tháng 10–11 so với Robusta cùng kỳ; HS 0901 × thị trường khi có",
       "actionLabel": "Xem cầu nối lượng – giá",
-      "actionTarget": "?sub=trade&crop=coffee#mt2"
+      "actionTarget": "?sub=trade&crop=coffee#mt2",
+      "hidden": false,
+      "id": "t-coffee"
     },
     {
-      "id": "t-rice",
       "title": "Gạo: giá FOB Việt Nam thấp hơn Thái Lan, USDA dự báo tồn cuối giảm",
       "text": "Gạo 5% tấm Việt Nam tháng 10/2026 413,9 USD/tấn so với Thái Lan 489 USD/tấn (World Bank). USDA Post dự báo niên vụ 2026/27 xuất khẩu 7,9 triệu tấn, tồn cuối 1,915 triệu tấn. Biến mô hình: giá lúa tại ruộng, tỷ lệ thu hồi xay xát, ASP xuất khẩu, tồn kho doanh nghiệp gạo.",
       "sign": "neutral",
@@ -41,10 +41,11 @@
       "catalyst": "Tiến độ vụ đông xuân 2026/27; nhập khẩu Philippines, Indonesia",
       "checkpoint": "Chênh FOB Việt Nam – Thái Lan thu hẹp hay nới rộng trong 2–3 tháng tới",
       "actionLabel": "Xem cân đối gạo",
-      "actionTarget": "?sub=balance#mt2"
+      "actionTarget": "?sub=balance#mt2",
+      "hidden": false,
+      "id": "t-rice"
     },
     {
-      "id": "t-fruit",
       "title": "Rau quả tăng 17,8% nhưng 64,8% kim ngạch phụ thuộc Trung Quốc",
       "text": "Hai giả thuyết: tăng nhờ lượng hàng đạt chuẩn/mix giá (sầu riêng), hoặc nhờ xuất mạnh vào một thị trường tập trung. Kiểm bằng HS × thị trường, trạng thái mã vùng trồng/cơ sở đóng gói và đơn giá cùng chủng loại.",
       "sign": "positive",
@@ -54,8 +55,11 @@
       "catalyst": "Danh sách mã vùng trồng, cơ sở đóng gói (Cục BVTV) và cảnh báo GACC",
       "checkpoint": "Tỷ trọng Trung Quốc và đơn giá xuất khẩu rau quả khi có số tháng 11–12",
       "actionLabel": "Xem thị trường rau quả",
-      "actionTarget": "?sub=trade#mt2"
+      "actionTarget": "?sub=trade#mt2",
+      "hidden": false,
+      "id": "t-fruit"
     }
   ],
-  "catalysts": []
+  "catalysts": [],
+  "source": "Google Sheet analyst"
 }
