@@ -1504,6 +1504,39 @@
     }
    ],
    "note": "'năng lực sản xuất trong nước hiện chỉ đáp ứng khoảng 55% nhu cầu'"
+  },
+  {
+   "company": "CSV",
+   "year_or_period": "2019",
+   "metric": "Sản lượng sản xuất",
+   "product": "Xút (NaOH) – CSV",
+   "basis": null,
+   "value": 38647,
+   "unit": "tấn",
+   "sources": [
+    {
+     "title": "CSV – Báo cáo thường niên 2019, tình hình hoạt động SXKD (tr. 42–43)",
+     "url": "https://static2.vietstock.vn/data/HOSE/2019/BCTN/VN/CSV_Baocaothuongnien_2019.pdf",
+     "published": "2020"
+    }
+   ],
+   "note": "Nồng độ không ghi; không vẽ chung với HVT (Xút 100%). BCTN CSV 2020–2025 chỉ ghi % tăng giảm tiêu thụ, không có số tấn theo sản phẩm (rà 02/12/2026)."
+  },
+  {
+   "company": "CSV",
+   "year_or_period": "2019",
+   "metric": "Sản lượng tiêu thụ",
+   "product": "Xút (NaOH) – CSV",
+   "basis": null,
+   "value": 28400,
+   "unit": "tấn",
+   "sources": [
+    {
+     "title": "CSV – Báo cáo thường niên 2019, tình hình hoạt động SXKD (tr. 42–43)",
+     "url": "https://static2.vietstock.vn/data/HOSE/2019/BCTN/VN/CSV_Baocaothuongnien_2019.pdf",
+     "published": "2020"
+    }
+   ]
   }
  ],
  "nghison_timeline": [
