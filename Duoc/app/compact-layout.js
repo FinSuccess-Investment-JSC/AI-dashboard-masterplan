@@ -53,7 +53,10 @@
   /* ---------- 2 · hàng tab con + số kỳ chung ---------- */
   const COUNTS = [[3, '3'], [5, '5'], [8, '8'], [10, '10'], [0, 'Tất cả']];
   let chosen = null;
-  const hostOf = nav => (nav.closest('.cl-subrow') || nav).parentElement;
+  // Không bọc/dời thanh tab con: code chuyển tab con của nhiều ngành tìm khối nội dung qua nav.parentElement
+  // (bọc nav vào khung mới từng làm tab con Phân bón, Cao su, Hóa chất… không đổi được nội dung — sửa 02/12/2026).
+  // Bộ công cụ (ngày dữ liệu + Số kỳ) là phần tử anh em ngay sau nav, đặt cùng hàng bằng position:absolute.
+  const hostOf = nav => nav.parentElement;
   const panesOf = nav => [...hostOf(nav).children].filter(n => n.matches('.pane-subpane, .pp-pane, .ov-pane'));
   const activePane = nav => panesOf(nav).find(p => p.classList.contains('active') && !p.hidden) || panesOf(nav).find(p => !p.hidden && getComputedStyle(p).display !== 'none');
   function pickValue(sel, want) {
@@ -70,8 +73,16 @@
       sel.dispatchEvent(new Event('change', {bubbles: true}));
     });
   }
+  function place(nav) {
+    const tools = nav._clTools; if (!tools || !nav.offsetHeight) return;
+    if (matchMedia('(max-width:760px)').matches) { tools.style.top = ''; nav.style.paddingRight = ''; return; }
+    const top = Math.round(nav.offsetTop + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
+    if (tools.style.top !== top) tools.style.top = top;
+    const pr = (tools.offsetWidth + 16) + 'px';
+    if (nav.style.paddingRight !== pr) nav.style.setProperty('padding-right', pr, 'important');
+  }
   function syncTools(nav) {
-    const tools = nav.closest('.cl-subrow')?.querySelector('.cl-tools');
+    const tools = nav._clTools;
     if (!tools) return;
     const pane = activePane(nav);
     const asof = pane && pane.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof');
@@ -81,11 +92,13 @@
     tools.querySelector('.cl-period').hidden = !has;
     if (pane) { pane.classList.toggle('cl-has-period', has); applyCount(pane); }
     tools.querySelectorAll('.cl-period button').forEach(b => { const v = String(chosen != null && Number(b.dataset.n) === chosen); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
+    place(nav);
   }
+  const navs = () => [...document.querySelectorAll('.cl-nav')];
   function subRows() {
     document.querySelectorAll('.ov-nav, .pp-nav').forEach(nav => {
-      if (nav.closest('.cl-subrow') || !panesOf(nav).length) return;
-      const row = el('div', 'cl-subrow'), tools = el('div', 'cl-tools');
+      if (nav._clTools || !panesOf(nav).length) return;
+      const tools = el('div', 'cl-tools');
       const per = el('div', 'cl-period');
       per.setAttribute('role', 'group');
       per.setAttribute('aria-label', 'Số kỳ hiển thị cho mọi chart trong tab');
@@ -94,15 +107,18 @@
         const b = e.target.closest('button[data-n]'); if (!b) return;
         chosen = Number(b.dataset.n);
         try { sessionStorage.setItem('fs-cl-count:' + location.pathname, String(chosen)); } catch (_) {}
-        document.querySelectorAll('.cl-subrow').forEach(r => { const n = r.querySelector('.ov-nav, .pp-nav'); if (n) syncTools(n); });
+        navs().forEach(syncTools);
       });
       tools.append(el('span', 'cl-asof'), per);
-      nav.before(row);
-      row.append(nav, tools);
+      nav._clTools = tools;
+      nav.classList.add('cl-nav');
+      nav.parentElement.classList.add('cl-navhost');
+      nav.after(tools);
       nav.addEventListener('click', () => setTimeout(() => { syncTools(nav); cells(); }, 30));
       syncTools(nav);
     });
   }
+  addEventListener('resize', () => navs().forEach(place));
 
   /* ---------- 3 · ô lưới ---------- */
   const WIDE = '.vm-scroll, .leaflet-container, .vt-wrap, .vc-wrap, .pf-filter, .pp-kpis, .kpis, iframe, .cl-wide-src';
@@ -159,7 +175,7 @@
     try { idStrip(); } catch (e) { console.error('[compact] id', e); }
     try { cells(); } catch (e) { console.error('[compact] cells', e); }
     try { subRows(); } catch (e) { console.error('[compact] subrow', e); }
-    document.addEventListener('click', e => { if (e.target.closest?.('.majortabbtn')) setTimeout(() => { cells(); document.querySelectorAll('.cl-subrow .ov-nav, .cl-subrow .pp-nav').forEach(syncTools); }, 60); });
+    document.addEventListener('click', e => { if (e.target.closest?.('.majortabbtn')) setTimeout(() => { cells(); navs().forEach(syncTools); }, 60); });
   }
   const refresh = () => { try { idStrip(); cells(); subRows(); } catch (e) { console.error('[compact]', e); } };
   window.FsCompact = {refresh};
