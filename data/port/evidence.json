@@ -1158,9 +1158,10 @@
   "value": "01/02/2026; 63–73 USD/20', 94–107 USD/40'",
   "url": "https://www.sggp.org.vn/tang-gia-dich-vu-boc-do-container-tai-cang-nuoc-sau-tu-ngay-1-2-post832247.html",
   "opened_at": "2026-11-27",
-  "quote": "Bộ Xây dựng vừa ban hành Quyết định sửa đổi, bổ sung điều 7 Quyết định số 810/QĐ-BGTVT",
+  "quote": "giá dịch vụ bốc dỡ container có hàng đối với hàng nhập khẩu, xuất khẩu và tạm nhập, tái xuất dao động từ 63-73 USD/container 20 feet; 94-107 USD/container 40 feet",
   "status": "match",
-  "note": "Bài 06/01/2026; không nêu số hiệu QĐ sửa đổi. Câu khác: 'Quy định mới có hiệu lực từ ngày 1-2-2026'."
+  "note": "Bài 06/01/2026; không nêu số hiệu QĐ sửa đổi. Câu khác: 'Quy định mới có hiệu lực từ ngày 1-2-2026'.",
+  "checked_at": "2026-12-01"
  },
  {
   "block": "cg-legal",
@@ -1168,9 +1169,10 @@
   "value": "1.249–1.494 triệu tấn; 46,3–54,3 triệu TEU",
   "url": "https://tapchicongthuong.vn/dieu-chinh-quy-hoach-tong-the-phat-trien-he-thong-cang-bien-viet-nam-121551.htm",
   "opened_at": "2026-11-27",
-  "quote": "Quyết định số 442/QĐ-TTg",
+  "quote": "Đến năm 2030, hệ thống cảng biển đáp ứng thông qua lượng hàng hóa từ 1.249 đến 1.494 triệu tấn (trong đó hàng container từ 46,3 đến 54,3 triệu TEU, chưa bao gồm hàng trung chuyển quốc tế)",
   "status": "match",
-  "note": "Bài 24/05/2024, Phó Thủ tướng Trần Hồng Hà ký; thân bài ghi nhầm 422/QĐ-TTg; không có ngày ký."
+  "note": "Bài 24/05/2024, Phó Thủ tướng Trần Hồng Hà ký; thân bài ghi nhầm 422/QĐ-TTg; không có ngày ký.",
+  "checked_at": "2026-12-01"
  },
  {
   "block": "cg-legal",
@@ -1219,8 +1221,9 @@
   "url": "https://luatvietnam.vn/hang-hai/quyet-dinh-2506-qd-bxd-2025-sua-doi-bo-sung-dieu-7-khung-gia-dich-vu-boc-do-container-423025-d1.html",
   "opened_at": "2026-11-27",
   "quote": "bến cảng Lạch Huyện và khu vực Cái Mép - Thị Vải",
-  "status": "match",
-  "note": "Bảng giá đọc từ trang (công cụ tóm tắt), không có câu nguyên văn riêng cho từng mức."
+  "status": "unreachable",
+  "note": "01/12/2026: luatvietnam.vn không trả trang khi kiểm; câu trích cũ không chứa số",
+  "checked_at": "2026-12-01"
  },
  {
   "block": "cg-legal",
@@ -1228,9 +1231,10 @@
   "value": "Hợp nhất BLHH 2015 + Luật GTĐTNĐ 2004 thành 'Bộ luật Hàng hải và Đường thủy Việt Nam (sửa đổi)', 21 chương 318 điều; Bộ trưởng BXD Trần Hồng Minh trình QH sáng 11/11/2026 (Kỳ họp thứ Hai); dự kiến thông qua Kỳ họp thứ Ba tháng 5/2027",
   "url": "https://baolaocai.vn/quoc-hoi-xem-xet-du-an-bo-luat-hang-hai-va-duong-thuy-viet-nam-sua-doi-post914192.html",
   "opened_at": "2026-11-27",
-  "quote": "Bộ trưởng Bộ Xây dựng Trần Hồng Minh, thừa ủy quyền của Thủ tướng Chính phủ, trình bày Tờ trình",
+  "quote": "Dự thảo Bộ luật gồm 21 chương, 318 điều, giảm 30% tổng số điều so với hai luật hiện hành.",
   "status": "match",
-  "note": "Điểm mới liên quan cảng: cơ chế chọn nhà đầu tư chiến lược cho dự án cảng lớn/cảng đầu mối thủy nội địa vùng; tầm nhìn quy hoạch 100 năm; hãng tàu container tuyến cố định phải đăng ký tuyến. Không nêu phí cảng. Mốc trước (chỉ từ kết quả tìm kiếm, chưa mở): NQ 77/NQ-CP 01/4/2026 thông qua 6 chính sách; NQ 223/NQ-CP 10/8/2026; Tờ trình 532/TTr-CP 11/8/2026. Bản UBTVQH 09/2026 (daibieunhandan.vn) ghi 19 chương 156 điều – khác bản trình 11/2026."
+  "note": "Điểm mới liên quan cảng: cơ chế chọn nhà đầu tư chiến lược cho dự án cảng lớn/cảng đầu mối thủy nội địa vùng; tầm nhìn quy hoạch 100 năm; hãng tàu container tuyến cố định phải đăng ký tuyến. Không nêu phí cảng. Mốc trước (chỉ từ kết quả tìm kiếm, chưa mở): NQ 77/NQ-CP 01/4/2026 thông qua 6 chính sách; NQ 223/NQ-CP 10/8/2026; Tờ trình 532/TTr-CP 11/8/2026. Bản UBTVQH 09/2026 (daibieunhandan.vn) ghi 19 chương 156 điều – khác bản trình 11/2026.",
+  "checked_at": "2026-12-01"
  },
  {
   "block": "port-manual",

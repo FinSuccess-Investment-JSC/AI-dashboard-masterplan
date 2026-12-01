@@ -8737,9 +8737,7 @@
      "pb-01",
      "pb-05",
      "pb-06",
-     "pb-07",
      "pb-08",
-     "pb-09",
      "pb-c-gas-map",
      "pb-u-cap",
      "pb-p-cap",
@@ -10655,6 +10653,40 @@
    "gates": [
     "Mở trang gốc",
     "Ghi kỳ số liệu"
+   ]
+  },
+  {
+   "id": "seafood.shrimp.market",
+   "tier": "C",
+   "title": "Tôm › Thị trường thế giới, Việt Nam: giá nhập khẩu theo nước xuất xứ, xuất khẩu theo nước và sản phẩm, kim ngạch và giá xuất khẩu Việt Nam, giá nguyên liệu thức ăn",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     10,
+     20
+    ]
+   },
+   "publication": "WiData, FRED, bảng nguồn công khai theo tháng",
+   "source": {
+    "name": "WiData; FRED; nguồn công khai có URL",
+    "url": "https://fred.stlouisfed.org/"
+   },
+   "where": {
+    "page": "Tom/index.html",
+    "file": "data/shrimp-market.js",
+    "blocks": [
+     "ts-70",
+     "ts-71",
+     "ts-72",
+     "ts-73",
+     "ts-74"
+    ]
+   },
+   "how": "python scripts/build_shrimp_market.py sau khi cập nhật số nguồn (WiData lưu nguyên văn, FRED, bảng công khai có URL + trích dẫn)",
+   "gates": [
+    "Mở trang gốc, ghi URL và trích dẫn",
+    "Thiếu số thì gỡ card, không điền tay"
    ]
   }
  ]
