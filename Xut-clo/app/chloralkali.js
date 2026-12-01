@@ -1,6 +1,6 @@
 /* Dashboard ngành Xút – Clo (Xut-clo/, route chloralkali), dựng 26/11/2026 theo khung trang Điện (component chép qua gói Phân bón).
    - Tổng quan ngành: Bản tin dữ liệu; 00 Chuỗi giá trị (đầu vào → điện phân → sản phẩm gốc clo → ngành dùng); 01 Doanh nghiệp niêm yết.
-   - Bức tranh ngành theo câu hỏi đầu tư: 01 Nhập khẩu & giá → 02 Công suất nội địa → 03 Nghi Sơn & đầu ra gốc clo → 04 Chi phí đầu vào → 05 Giá P4 (27/11/2026, ngành đổi tên P4 – Xút – Clo).
+   - Bức tranh ngành theo sản phẩm (01/12/2026): 01 P4 – Phospho · 02 Xút (NaOH) · 03 Clo & sản phẩm gốc clo, mỗi tab Đầu vào → Sản xuất → Đầu ra.
    - Tài chính ngành: app/chloralkali-finance.js (BCTC hợp nhất CSV, HVT, DGC). Chủ đề nóng: app/chloralkali-news.js.
    Dữ liệu: window.XC_DATA (scripts/build_chloralkali.py). Chỉ mô tả dữ liệu; số chưa xác minh để trống.
    28/11/2026 khung chuẩn Điện (DASHBOARD_WORKFLOW.md §42): Tổng quan 00 Bản đồ ngành (bản đồ nhà máy xc-02, app/vn-geo.js) · 01 Chuỗi giá trị (xc-01);
@@ -139,15 +139,15 @@ function listed() {
 
 /* =========================== BỨC TRANH NGÀNH =========================== */
 const seg = (name, opts, on) => `<div class="fb-gm-seg" data-k="${name}">${opts.map(([v, t]) => `<button type="button" data-v="${v}" aria-pressed="${v === on}">${esc(t)}</button>`).join('')}</div>`;
-const PIC = {
-  import() {
-    const p = $('#xc-pp-import'), ya = years('vn_annual'), y = ya.at(-1), my = years('mirror_annual').at(-1), mo = T.vn_months_available || [];
+/* 01/12/2026 (người dùng: "phải chia ra cái nào là Xút, cái nào là Clo và P4, trình bày theo flow đầu vào – giữa – đầu ra"):
+   Bức tranh ngành = 01 P4 – Phospho · 02 Xút (NaOH) · 03 Clo & sản phẩm gốc clo; mỗi tab Đầu vào → Sản xuất → Đầu ra.
+   Các khối chart cũ thành hàm dựng theo pane (Q.*); chart dùng ở hai tab (giá điện) vẽ lại tại chỗ, bản thứ hai không mang data-block-id.
+   Link cũ ?sub=import|capacity|cost → xut, nghison → clo. */
+const twin = c => { c.el.removeAttribute('data-block-id'); c.el.querySelector('.pp-host').id = ''; return c; };
+const Q = {
+  imports(p) {
+    const ya = years('vn_annual'), mo = T.vn_months_available || [];
     const k = (kind, form, yr) => rec(kind, yr, form);
-    p.append(kpiRow([
-      kpi(`Xút rắn ${y} · Việt Nam báo cáo`, nf(k('vn_annual', 'solid', y).t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(k('vn_annual', 'solid', y).price)} USD/tấn`, 'khối lượng sản phẩm, chưa quy đổi nồng độ', ya.map(x => k('vn_annual', 'solid', x)?.t), C.blue),
-      kpi(`Xút dung dịch ${y} · Việt Nam báo cáo`, nf(k('vn_annual', 'liquid', y).t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(k('vn_annual', 'liquid', y).price)} USD/tấn`, 'khối lượng sản phẩm, chưa quy đổi nồng độ', ya.map(x => k('vn_annual', 'liquid', x)?.t), C.teal),
-      kpi(`Xút rắn ${my} · số liệu đối tác`, nf(k('mirror_annual', 'solid', my).t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(k('mirror_annual', 'solid', my).price)} USD/tấn (FOB)`, 'nước xuất khẩu báo cáo; không có Đài Loan', years('mirror_annual').map(x => k('mirror_annual', 'solid', x)?.t), C.navy),
-      kpi(`Xút dung dịch ${my} · số liệu đối tác`, nf(k('mirror_annual', 'liquid', my).t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(k('mirror_annual', 'liquid', my).price)} USD/tấn (FOB)`, 'nước xuất khẩu báo cáo; không có Đài Loan', years('mirror_annual').map(x => k('mirror_annual', 'liquid', x)?.t), C.sky)]));
     // 1.1 lượng theo thị trường cung ứng + đơn giá nhập khẩu bình quân
     const q1 = panel('·', 'Việt Nam nhập bao nhiêu xút, từ nước nào, giá bao nhiêu?');
     const ctl = el('div', 'fb-gm-ctl', seg('form', [['solid', 'Xút rắn'], ['liquid', 'Xút dung dịch']], 'solid') + seg('freq', [['A', 'Năm'], ['M', `Tháng (T1/2018–${ymL(mo.at(-1) || '')})`]], 'A') + seg('view', [['abs', 'Lượng'], ['yoy', 'So cùng kỳ'], ['share', 'Thị phần']], 'abs'));
@@ -185,28 +185,9 @@ const PIC = {
     const fy = (FP.imports_total?.rows || []).map(r => String(r[0])), Y3 = [...new Set([...fy, ...ya])].sort(), fv = Object.fromEntries((FP.imports_total?.rows || []).map(r => [String(r[0]), r[1]]));
     chart(d.host, 'xc-14', Y3, [{name: 'FPTS (ITC) · cơ sở nồng độ chưa xác minh', color: C.grey, kind: 'bar', values: Y3.map(x => fv[x] ?? null)},
       {name: 'Comtrade · rắn + dung dịch (khối lượng sản phẩm)', color: C.blue, kind: 'bar', values: Y3.map(x => { const s = k('vn_annual', 'solid', x), l = k('vn_annual', 'liquid', x); return s?.t && l?.t ? (s.t + l.t) / 1000 : null; })}], {unit: 'nghìn tấn', digits: 1, native: 'bar'});
-    // xc-90 (ba cách đọc tác động của Nghi Sơn) chỉ còn một thẻ ở 03, câu cuối (28/11/2026: trước nhân bản ở cả 01 và 03).
-    // 30/11/2026 (người dùng: "đưa dữ liệu ra chứ đừng nối link"): dựng lại thẻ ba cách đọc tại chỗ thay thẻ dẫn; thẻ gốc xc-90 vẫn ở 03.
-    { const qn = panel('·', 'Nghi Sơn tăng sản lượng: ba cách đọc và chỉ tiêu theo dõi'), rc = readings(); rc.removeAttribute('data-block-id'); qn.append(rc); p.append(qn); }
-    finish(p, 1);
   },
-  capacity() {
-    const p = $('#xc-pp-capacity'), plants = PL.plants || [], snap = FP.capacity_snapshot || {rows: []};
-    // Phân loại theo nguồn: "(dự kiến)" = dự án chưa vận hành; captive = chủ yếu dùng nội bộ; merchant = bán ra thị trường.
-    const klass = x => { const c = x.classification || ''; return /dự kiến/.test(c) ? 'project' : /^captive/.test(c) ? 'captive' : /^merchant/.test(c) ? 'merchant' : 'unknown'; };
-    const op = plants.filter(x => fin(x.capacity_naoh_tpy) && klass(x) !== 'project' && klass(x) !== 'unknown');
-    const sum = a => a.reduce((s, x) => s + x.capacity_naoh_tpy, 0);
-    const merch = op.filter(x => klass(x) === 'merchant');
-    const hv = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && x.product === 'Xút (tổng số)' && /^\d{4}$/.test(x.year_or_period)).sort((a, b) => a.year_or_period.localeCompare(b.year_or_period));
-    p.append(kpiRow([
-      kpi('Công suất đang vận hành (cập nhật)', nf(sum(op) / 1000), 'nghìn tấn NaOH/năm', `${op.length} cơ sở đã phân loại, có số công suất`, 'cơ sở nồng độ khác nhau theo nguồn; không gồm dự án', null),
-      kpi('Trong đó cơ sở bán ra thị trường', nf(sum(merch) / 1000), 'nghìn tấn/năm', merch.map(x => x.ticker ? x.ticker.split(' ')[0] : x.company.split(' ').slice(-1)[0]).join(' · '), 'phân loại theo FPTS và tài liệu doanh nghiệp', null),
-      kpi('Nhu cầu xút (ước tính FPTS)', nf(FP.demand?.value), 'nghìn tấn/năm', FP.demand?.label || '', 'không phải tiêu thụ biểu kiến', null),
-      hv.length ? kpi(`HVT sản xuất xút ${hv.at(-1).year_or_period}`, nf(hv.at(-1).value / 1000, 1), 'nghìn tấn (100%)', `${sg((hv.at(-1).value / hv.at(-2).value - 1) * 100)}% so năm trước`, 'BCTN HVT', hv.map(x => x.value), C.blue) : null].filter(Boolean)));
-    flow(p, 'capacity', [['in', 'Đầu vào', 'Điện, muối'], ['make', 'Sản xuất', 'Công suất theo nhà máy'], ['out', 'Đầu ra', 'Sản lượng, phần bán ra']]);
-    stage(p, 'capacity', 'in', 'Đầu vào', 'Điện, muối');
-    xlink(p, 'cost', '04 Chi phí đầu vào', 'Giá điện sản xuất và hạn ngạch nhập khẩu muối', 'Điện phân muối: điện và muối là hai đầu vào chính của xút – clo', 'xc-41');
-    stage(p, 'capacity', 'make', 'Sản xuất', 'Công suất theo nhà máy');
+  capacity(p) {
+    const plants = PL.plants || [], snap = FP.capacity_snapshot || {rows: []}, klass = plantClass;
     // 2.1 công suất theo nhà máy
     const q1 = panel('·', 'Nhà máy nào có xút để bán?');
     const CL = {merchant: ['Bán ra thị trường', '#2938A8'], captive: ['Chủ yếu dùng nội bộ', '#9aa1b2'], project: ['Dự án (chưa vận hành)', '#c98a00'], unknown: ['Chưa rõ', '#d6dbe8']};
@@ -228,8 +209,10 @@ const PIC = {
     };
     ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; ctl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); drawCap(bt.dataset.v); });
     drawCap('upd');
-    // 2.2 HVT: sản lượng xút, phần bán ra thị trường
-    stage(p, 'capacity', 'out', 'Đầu ra', 'Sản lượng, phần bán ra');
+  },
+  // 2.2 HVT: sản lượng xút, phần bán ra thị trường
+  hvtNaoh(p) {
+    const hv = hvtNaoh();
     if (hv.length) {
       const q2 = panel('·', 'Công suất đã thành bao nhiêu sản lượng, bao nhiêu bán ra?');
       const sold = Object.fromEntries((PL.production || []).filter(x => x.company === 'HVT' && x.product === 'Xút thương phẩm').map(x => [x.year_or_period, x.value]));
@@ -237,21 +220,9 @@ const PIC = {
       q2.append(d.el); p.append(q2);
       chart(d.host, 'xc-22', hv.map(x => x.year_or_period), [{name: 'Sản xuất (tổng)', color: C.blue, kind: 'bar', values: hv.map(x => x.value)}, {name: 'Thương phẩm (bán ra)', color: C.gold, kind: 'bar', values: hv.map(x => sold[x.year_or_period] ?? null)}], {unit: 'tấn', native: 'bar'});
     }
-    dropEmptyStages(p); finish(p, 2);
   },
-  nghison() {
-    const p = $('#xc-pp-nghison'), tl = (PL.nghison_timeline || []).filter(e => e.date_published), pr = PL.nghison_products || {};
-    // Số dư/giải ngân theo kỳ: bỏ kỳ chưa có số; ngày lấy 10 ký tự đầu (nguồn có ghi chú sau ngày).
-    const xd = (PL.nghison_xdcb || []).filter(x => fin(x.value)).map(x => ({...x, as_of: String(x.as_of).slice(0, 10)}));
-    const lastE = tl.filter(e => e.planned_date).sort((a, b) => String(a.date_published).localeCompare(String(b.date_published))).at(-1) || {};
-    const cip = xd.filter(x => /dở dang/i.test(x.metric)).sort((a, b) => a.as_of.localeCompare(b.as_of)).at(-1);
-    p.append(kpiRow([
-      kpi('Công suất xút Nghi Sơn', '50', 'nghìn tấn/năm', 'NaOH quy 100% (Yuanta 2026); FPTS 2024 ghi NaOH 99%', 'công suất thiết kế, chưa vận hành', null),
-      kpi('Tổng công suất thiết kế', '151', 'nghìn tấn/năm', 'xút + 8 nhóm sản phẩm gốc clo, phốt pho', 'chưa gồm phụ phẩm HCl 75 nghìn tấn', null),
-      cip ? kpi('XDCB dở dang Nghi Sơn', nf(cip.value), cip.unit, `tại ${dL(cip.as_of)}`, 'số dư theo kỳ', xd.filter(x => /dở dang/i.test(x.metric)).map(x => x.value), C.gold) : null,
-      kpi('Mốc vận hành theo công bố gần nhất', esc(lastE.planned_date || 'N/A'), '', `công bố ${lastE.date_published ? dL(String(lastE.date_published)) : ''}`, 'mốc dự kiến; chưa có công bố chạy thử thực tế', null)].filter(Boolean)));
-    flow(p, 'nghison', [['inv', 'Đầu tư', 'Tiến độ, vốn đã vào'], ['make', 'Sản xuất', 'Công suất theo sản phẩm'], ['out', 'Đầu ra', 'Bán gốc clo, tác động thị trường']]);
-    stage(p, 'nghison', 'inv', 'Đầu tư', 'Tiến độ, vốn đã vào');
+  nghison(p) {
+    const tl = (PL.nghison_timeline || []).filter(e => e.date_published), xd = nsXdcb();
     // 3.1 timeline có phiên bản
     const q1 = panel('·', 'Tiến độ dự án thay đổi thế nào qua các lần công bố?');
     const c = el('div', 'card'); c.dataset.blockId = 'xc-31'; c.dataset.updateKind = 'event'; c.dataset.cadence = 'event';
@@ -269,7 +240,9 @@ const PIC = {
       chart(d.host, 'xc-32', dates.map(dL), [{name: 'XDCB dở dang (số dư)', color: C.gold, kind: 'bar', values: dates.map(t => xd.find(x => x.as_of === t && /dở dang/i.test(x.metric))?.value ?? null)},
         {name: 'Giải ngân lũy kế', color: C.blue, kind: 'bar', values: dates.map(t => xd.find(x => x.as_of === t && /giải ngân/i.test(x.metric))?.value ?? null)}], {unit: 'tỷ đồng', native: 'bar'});
     }
-    stage(p, 'nghison', 'make', 'Sản xuất', 'Công suất theo sản phẩm');
+  },
+  nsProducts(p) {
+    const pr = PL.nghison_products || {};
     // 3.3 sản phẩm gốc clo: công suất thiết kế theo sản phẩm, hai phiên bản
     const q3 = panel('·', 'Nghi Sơn sẽ làm những sản phẩm gốc clo nào, quy mô bao nhiêu?');
     const ctl = el('div', 'fb-gm-ctl', seg('ver', [['latest', 'Cập nhật (Yuanta 10/2026)'], ['fpts', 'FPTS 2024']], 'latest'));
@@ -282,7 +255,8 @@ const PIC = {
     };
     ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; ctl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); drawP(bt.dataset.v); });
     drawP('latest');
-    stage(p, 'nghison', 'out', 'Đầu ra', 'Bán gốc clo, tác động thị trường');
+  },
+  hvtClo(p) {
     // 3.4 bằng chứng đầu ra gốc clo trên thị trường: sản lượng sản phẩm gốc clo của HVT
     const prod = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && !/Xút/.test(x.product) && /^\d{4}$/.test(x.year_or_period));
     if (prod.length) {
@@ -293,11 +267,10 @@ const PIC = {
       const cols = [C.blue, C.teal, C.gold, C.plum, C.grey, C.sky, C.bronze, C.navy];
       chart(f.host, 'xc-34', YS, PS.map((n, j) => ({name: n, color: cols[j % cols.length], values: YS.map(y => prod.find(x => x.product === n && x.year_or_period === y)?.value ?? null)})), {unit: 'tấn', zeroBase: true});
     }
-    const q5 = panel('·', 'Nghi Sơn chạy sẽ tác động tới thị trường xút theo hướng nào?'); q5.append(readings()); p.append(q5);
-    finish(p, 3);
   },
-  p4() {
-    const p = $('#xc-pp-p4'), P4 = D.p4 || {}, M = P4.monthly || [], W = P4.weekly || [];
+  readings(p) { const q5 = panel('·', 'Nghi Sơn chạy sẽ tác động tới thị trường xút theo hướng nào?'); q5.append(readings()); p.append(q5); },
+  p4Market(p) {
+    const P4 = D.p4 || {}, M = P4.monthly || [], W = P4.weekly || [];
     if (!M.length) return;
     const SRC_P4 = `<a href="${esc(P4.source_url || '#')}" target="_blank" rel="noopener">Sunsirs</a> (qua WiData), giá giao ngay Trung Quốc, giá trị ngày cuối kỳ`;
     // Chuỗi theo quý: quý cũ lấy từ chuỗi quý của nguồn; từ 03/2024 lấy giá cuối tháng 3, 6, 9, 12 (quý đang chạy lấy ngày mới nhất).
@@ -307,20 +280,6 @@ const PIC = {
     M.forEach((r, i) => { const mm = +r.date.slice(5, 7); if (mm % 3 === 0 || i === M.length - 1) QS.set(qOf(r.date), r); });
     const qKey = k => k.slice(3) + k[1];
     const QK = [...QS.keys()].sort((a, b) => qKey(a) < qKey(b) ? -1 : 1);
-    const lastM = M.at(-1), yAgo = M.find(r => r.date.slice(0, 7) === `${+lastM.date.slice(0, 4) - 1}-${lastM.date.slice(5, 7)}`), dec = M.find(r => r.date.slice(0, 7) === `${+lastM.date.slice(0, 4) - 1}-12`);
-    const rp = (kind, y) => (T[kind] || {})[`${y}|280470`] || null;
-    const yrs = kind => [...new Set(Object.keys(T[kind] || {}).map(k => k.split('|')[0]))].filter(y => rp(kind, y)?.t).sort();
-    const vy = yrs('p4_vn_annual'), my = yrs('p4_mirror_annual');
-    const v1 = rp('p4_vn_annual', vy.at(-1)), m1 = rp('p4_mirror_annual', my.at(-1));
-    p.append(kpiRow([
-      kpi('Giá P4 Trung Quốc · ' + dL(lastM.date), nf(lastM.value), 'CNY/tấn', yAgo ? `${sg((lastM.value / yAgo.value - 1) * 100)}% so cùng kỳ` : '', 'giao ngay, Sunsirs', M.map(r => r.value), C.plum),
-      dec ? kpi('So với cuối năm trước', sg((lastM.value / dec.value - 1) * 100), '%', `cuối 12/${dec.date.slice(0, 4)}: ${nf(dec.value)} CNY/tấn`, 'giá ngày cuối kỳ', null) : null,
-      v1 ? kpi(`Xuất khẩu P4 ${vy.at(-1)} · Việt Nam báo cáo`, nf(v1.t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(v1.price)} USD/tấn`, 'HS 280470, UN Comtrade', vy.map(y => rp('p4_vn_annual', y).t), C.gold) : null,
-      m1 ? kpi(`Xuất khẩu P4 ${my.at(-1)} · số liệu đối tác`, nf(m1.t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(m1.price)} USD/tấn (CIF)`, 'nước nhập khẩu báo cáo', my.map(y => rp('p4_mirror_annual', y).t), C.navy) : null].filter(Boolean)));
-    flow(p, 'p4', [['in', 'Đầu vào', 'Giá điện sản xuất'], ['px', 'Giá', 'Giá P4 Trung Quốc'], ['out', 'Đầu ra', 'Xuất khẩu P4 Việt Nam']]);
-    stage(p, 'p4', 'in', 'Đầu vào', 'Giá điện sản xuất');
-    xlink(p, 'cost', '04 Chi phí đầu vào', 'Biểu giá điện bán lẻ cho sản xuất', 'Giá điện theo cấp điện áp và khung giờ qua các quyết định của Bộ Công Thương', 'xc-41');
-    stage(p, 'p4', 'px', 'Giá', 'Giá P4 Trung Quốc');
     const q1 = panel('·', 'Giá P4 Trung Quốc đang ở đâu so với các năm trước?');
     const a = card('xc-51', 'Giá P4 giao ngay Trung Quốc, cuối mỗi quý', {sub: 'CNY/tấn · giá ngày cuối quý (quý hiện tại: ngày mới nhất)', cadence: 'daily', kind: 'document', source: SRC_P4, info: 'Nguồn Sunsirs qua WiData trả giá trị ngày cuối kỳ, không phải bình quân. Trước 03/2024 nguồn chỉ còn số theo quý (một số quý có ngày quan sát cuối không trùng cuối quý, vd 01/11/2021); từ 03/2024 lấy giá cuối tháng 3, 6, 9, 12.'});
     q1.append(a.el); p.append(q1);
@@ -329,7 +288,9 @@ const PIC = {
     const b = card('xc-52', 'Giá P4 giao ngay Trung Quốc theo tuần', {sub: 'CNY/tấn · giá ngày cuối tuần', cadence: 'daily', kind: 'document', source: SRC_P4});
     q2.append(b.el); p.append(q2);
     chart(b.host, 'xc-52', W.map(r => dL(r.date)), [{name: 'Giá P4 Trung Quốc', color: C.plum, values: W.map(r => r.value)}], {unit: 'CNY/tấn', zeroBase: false});
-    stage(p, 'p4', 'out', 'Đầu ra', 'Xuất khẩu P4 Việt Nam');
+  },
+  p4Export(p) {
+    const vy = p4yrs('p4_vn_annual'), my = p4yrs('p4_mirror_annual'), rp = p4rec;
     if (vy.length || my.length) {
       const q3 = panel('·', 'Việt Nam xuất khẩu bao nhiêu P4, sang đâu, giá bao nhiêu?');
       const c = card('xc-53', 'Xuất khẩu P4 (HS 280470) của Việt Nam theo thị trường', {sub: 'tấn · số liệu đối tác: nước nhập khẩu báo cáo nhập từ Việt Nam', cadence: 'annual', source: '<a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a> (số liệu đối tác)', info: 'Dùng số liệu đối tác vì chuỗi Việt Nam báo cáo thiếu và lệch (năm 2019, 2020 khối lượng bất thường, năm 2022 không có khối lượng, chưa có 2024–2025). HS 280470 là phốt pho nói chung.'});
@@ -344,21 +305,16 @@ const PIC = {
       chart(e.host, 'xc-55', YY, [{name: 'Số liệu đối tác (CIF)', color: C.navy, values: YY.map(y => rp('p4_mirror_annual', y)?.price ?? null)},
         {name: 'Việt Nam báo cáo (FOB)', color: C.plum, values: YY.map(y => rp('p4_vn_annual', y)?.price ?? null)}], {unit: 'USD/tấn', zeroBase: false});
     }
-    dropEmptyStages(p); finish(p, 5);
   },
-  cost() {
-    const p = $('#xc-pp-cost'), TA = IN.tariffs || [], last2 = TA.at(-1), SQ = (IN.salt_quota || []).filter(x => fin(x.quota_tonnes)), sq = SQ.at(-1);
-    p.append(kpiRow([
-      kpi('Giá điện bán lẻ bình quân', last2 ? nf(last2.avg_price, 0) : 'N/A', 'đ/kWh', last2 ? `${sg(last2.avg_change_pct)}% · từ ${dL(last2.effective)}` : '', last2 ? esc(last2.decision) : '', TA.map(t => t.avg_price), C.grey),
-      last2 ? kpi('Sản xuất, cấp điện áp cao nhất, giờ bình thường', nf(last2.table[0].binh_thuong), 'đ/kWh', esc(last2.table[0].voltage), 'chưa gồm VAT', null) : null,
-      kpi('Tỷ trọng điện trong giá thành xút', nf(FP.power_cost_share?.value), '%', 'Ước tính FPTS 2024', 'không phải số doanh nghiệp công bố', null),
-      sq ? kpi(`Hạn ngạch nhập khẩu muối ${sq.year}`, nf(sq.quota_tonnes), 'tấn', 'toàn nhóm HS 2501', 'không riêng muối công nghiệp', SQ.map(x => x.quota_tonnes), C.teal) : null].filter(Boolean)));
-    flow(p, 'cost', [['power', 'Điện', 'Biểu giá điện sản xuất'], ['intl', 'So sánh', 'Giá điện các nước'], ['salt', 'Muối', 'Hạn ngạch nhập khẩu'], ['unit', 'Kịch bản', 'Chi phí điện trên tấn xút']]);
-    stage(p, 'cost', 'power', 'Điện', 'Biểu giá điện sản xuất');
+  // Giá điện sản xuất qua các lần điều chỉnh; isTwin: bản vẽ lại ở tab thứ hai (không mang data-block-id).
+  tariff(p, isTwin) {
+    const TA = IN.tariffs || [];
+    if (!TA.length) return;
     // 4.1 bậc thang giá điện sản xuất theo ngày hiệu lực
     const q1 = panel('·', 'Giá điện sản xuất tăng bao nhiêu qua các lần điều chỉnh?');
     const ctl = el('div', 'fb-gm-ctl', seg('tier', [['0', 'Cấp cao nhất'], ['1', 'Cấp 2'], ['2', 'Cấp 3'], ['3', 'Cấp thấp nhất']], '0') + seg('band', [['binh_thuong', 'Giờ bình thường'], ['thap_diem', 'Thấp điểm'], ['cao_diem', 'Cao điểm']], 'binh_thuong'));
-    const c = card('xc-41', 'Biểu giá bán lẻ điện cho các ngành sản xuất', {sub: 'đ/kWh, chưa gồm VAT · bậc thang theo ngày hiệu lực', kind: 'document', cadence: 'event', source: 'Quyết định của Bộ Công Thương (văn bản từng mốc ở bảng 4.2)', info: 'Cấp 1–4 trước 01/11/2026: ≥110 kV; 22–<110 kV; 6–<22 kV; <6 kV. Từ 01/11/2026: ≥220 kV; >35–<220 kV; trung áp >1–35 kV; hạ áp ≤1 kV. Khung giờ cao điểm, thấp điểm cũng đổi (QĐ 963/QĐ-BCT). Đường đứt là ranh giới đổi cách phân cấp.'});
+    const c = card('xc-41', 'Biểu giá bán lẻ điện cho các ngành sản xuất', {sub: 'đ/kWh, chưa gồm VAT · bậc thang theo ngày hiệu lực', kind: 'document', cadence: 'event', source: 'Quyết định của Bộ Công Thương (văn bản từng mốc ở bảng biểu giá, tab Xút)', info: 'Cấp 1–4 trước 01/11/2026: ≥110 kV; 22–<110 kV; 6–<22 kV; <6 kV. Từ 01/11/2026: ≥220 kV; >35–<220 kV; trung áp >1–35 kV; hạ áp ≤1 kV. Khung giờ cao điểm, thấp điểm cũng đổi (QĐ 963/QĐ-BCT). Đường đứt là ranh giới đổi cách phân cấp.'});
+    if (isTwin) twin(c);
     q1.append(ctl, c.el); p.append(q1);
     const S = {tier: '0', band: 'binh_thuong'};
     const drawT = () => {
@@ -372,6 +328,9 @@ const PIC = {
     };
     ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; const g = bt.parentElement; S[g.dataset.k] = bt.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); drawT(); });
     drawT();
+  },
+  tariffTable(p) {
+    const TA = IN.tariffs || [];
     // 4.2 bảng biểu giá (dữ liệu thô)
     const q2 = panel('·', 'Mỗi quyết định đặt giá điện từng cấp điện áp bao nhiêu?');
     const tb = el('div', 'card'); tb.dataset.blockId = 'xc-42'; tb.dataset.updateKind = 'document'; tb.dataset.cadence = 'event';
@@ -379,22 +338,26 @@ const PIC = {
       ${TA.slice().reverse().map(t => t.table.map((r, i) => `<tr><td>${i ? '' : `<b>${esc(t.decision)}</b>`}</td><td>${i ? '' : dL(t.effective)}</td><td>${esc(r.voltage)}</td><td class="n">${nf(r.binh_thuong)}</td><td class="n">${nf(r.thap_diem)}</td><td class="n">${nf(r.cao_diem)}</td><td>${i ? '' : `<a href="${esc(t.source_url)}" target="_blank" rel="noopener">[1]</a>`}</td></tr>`).join('')).join('')}</tbody></table></div>
       <div class="pw-src">Nguồn: Bộ Công Thương (văn bản từng dòng); đ/kWh, chưa gồm VAT</div>`;
     q2.append(tb); p.append(q2);
-    // 4.3 so sánh giá điện công nghiệp (FPTS) và 4.4 hạn ngạch muối
-    stage(p, 'cost', 'intl', 'So sánh', 'Giá điện các nước');
+  },
+  powerIntl(p) {
+    // 4.3 so sánh giá điện công nghiệp (FPTS)
     const q3 = panel('·', 'Giá điện Việt Nam rẻ hay đắt hơn các nước xuất khẩu xút sang Việt Nam?');
     const d = card('xc-43', 'Giá điện công nghiệp theo quốc gia', {sub: 'US cent/kWh · số liệu FPTS tổng hợp từ Global Petrol Prices, công bố 05/2024', kind: 'document', cadence: 'event', source: SRC_FPTS + ' (tr. 21), Global Petrol Prices'});
     q3.append(d.el); p.append(q3);
     const pc = FP.power_price_compare?.rows || [];
     chart(d.host, 'xc-43', pc.map(r => r[0]), [{name: 'Giá điện công nghiệp', color: C.grey, kind: 'bar', values: pc.map(r => r[1])}], {unit: 'US cent/kWh', digits: 1, native: 'bar'});
-    stage(p, 'cost', 'salt', 'Muối', 'Hạn ngạch nhập khẩu');
+  },
+  salt(p) {
     const q4 = panel('·', 'Hạn ngạch nhập khẩu muối tăng hay giảm?');
     const f = card('xc-44', 'Hạn ngạch nhập khẩu muối (toàn nhóm HS 2501)', {sub: 'tấn · không riêng muối công nghiệp; ngoài hạn ngạch chịu thuế cao (khoảng 50%)', kind: 'document', cadence: 'annual', source: srcList((IN.salt_quota || []).filter(x => x.source_url).slice(-3).map(x => ({title: x.document, url: x.source_url}))), info: 'Hạn ngạch áp cho toàn nhóm HS 2501 (muối ăn, muối biến tính, NaCl tinh khiết, nước biển). Năm 2018–2020 chưa xác minh được số. Chưa có chuỗi giá muối công nghiệp nhập khẩu đủ hẹp để vẽ.'});
     q4.append(f.el); p.append(q4);
     const ALL = (IN.salt_quota || []).slice().sort((a, b) => a.year - b.year);
     chart(f.host, 'xc-44', ALL.map(x => String(x.year)), [{name: 'Hạn ngạch', color: C.teal, kind: 'bar', values: ALL.map(x => x.quota_tonnes ?? null)}], {unit: 'tấn', native: 'bar'});
+  },
+  scenario(p) {
     // 4.5 kịch bản chi phí điện trên tấn xút (người xem chọn định mức; vận hành liên tục 24h)
+    const last2 = (IN.tariffs || []).at(-1);
     const N = (IN.power_norm || []).filter(x => x.value_per_t_naoh_100 && fin(x.value_per_t_naoh_100.median ?? x.value_per_t_naoh_100.min));
-    stage(p, 'cost', 'unit', 'Kịch bản', 'Chi phí điện trên tấn xút');
     if (N.length && last2) {
       const q5 = panel('·', 'Theo biểu giá hiện hành, tiền điện trên một tấn xút khoảng bao nhiêu (kịch bản)?');
       const g = el('div', 'card'); g.dataset.blockId = 'xc-45'; g.dataset.updateKind = 'document'; g.dataset.cadence = 'event';
@@ -409,9 +372,122 @@ const PIC = {
       g.addEventListener('click', e => { const bt = e.target.closest('.fb-gm-seg button'); if (!bt) return; const gg = bt.parentElement; SS[gg.dataset.k] = bt.dataset.v; gg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); calc(); });
       calc();
     }
-    dropEmptyStages(p); finish(p, 4);
+  },
+  /* ---- P4: số FPTS 10/05/2024 (data/chloralkali/fpts.json › p4) ---- */
+  p4Cost(p) {
+    const cs = P4F.cost_share, vc = P4F.vn_vs_china;
+    if (cs) {
+      const q = panel('·', 'Chi phí sản xuất P4 nằm ở đâu?');
+      const a = card('xc-56', 'Cơ cấu chi phí sản xuất phốt pho vàng', {sub: cs.unit + ' · ước tính', kind: 'document', cadence: 'event', source: `${SRC_FPTS} (tr. ${cs.page})`, info: 'FPTS tổng hợp và ước tính cho ngành P4, không phải số doanh nghiệp công bố. Phần còn lại (than cốc, đá quarzit, nhân công, khấu hao…) FPTS không tách số.'});
+      q.append(a.el); p.append(q);
+      chart(a.host, 'xc-56', cs.rows.map(r => r[0]), [{name: 'Tỷ trọng trong chi phí sản xuất', color: C.plum, kind: 'bar', values: cs.rows.map(r => r[1])}], {unit: '%', native: 'hbar'});
+    }
+    if (vc) {
+      const q = panel('·', 'Giá điện và thuế xuất khẩu P4: Việt Nam so với Trung Quốc');
+      const c = el('div', 'card'); c.dataset.blockId = 'xc-57'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'event';
+      c.innerHTML = `<div class="chart-title">Việt Nam và Trung Quốc: giá điện công nghiệp, thuế xuất khẩu P4</div>
+        ${vc.rows.map(([m, vn, cn]) => { const mx = Math.max(vn, cn); return `<div class="xc-vs"><div class="xc-vs-h">${esc(m)}</div><div class="xc-hbars">${[['Việt Nam', vn, C.plum], ['Trung Quốc', cn, C.slate]].map(([n, v, col]) => `<div class="xc-hb"><span class="xc-hb-n">${n}</span><span class="xc-hb-t"><i style="width:${v / mx * 100}%;background:${col}"></i><b>${nf(v, v % 1 ? 1 : 0)}</b></span></div>`).join('')}</div></div>`; }).join('')}
+        <div class="pw-src">Nguồn: ${esc(vc.source)}; ${SRC_FPTS} (tr. ${vc.page})</div>`;
+      q.append(c); p.append(q);
+    }
+  },
+  p4Cap(p) {
+    const cv = P4F.capacity_vn, cw = P4F.capacity_world;
+    if (cv) {
+      const q = panel('·', 'Ai sản xuất P4 trong nước, công suất bao nhiêu?');
+      const a = card('xc-58', 'Công suất thiết kế phốt pho vàng Việt Nam theo doanh nghiệp', {sub: cv.unit + ' · 5 doanh nghiệp, tập trung tại Lào Cai', kind: 'document', cadence: 'event', source: `DGC, ${SRC_FPTS} (tr. ${cv.page})`});
+      q.append(a.el); p.append(q);
+      chart(a.host, 'xc-58', cv.rows.map(r => r[0]), [{name: 'Công suất thiết kế', color: C.plum, kind: 'bar', values: cv.rows.map(r => r[1])}], {unit: 'nghìn tấn/năm', digits: 1, native: 'hbar'});
+    }
+    if (cw) {
+      const q = panel('·', 'Công suất P4 Việt Nam so với thế giới');
+      const u = P4F.china_utilization_pct;
+      const a = card('xc-59', 'Công suất phốt pho vàng theo quốc gia', {sub: cw.unit + (u ? ` · hiệu suất hoạt động bình quân nhà máy Trung Quốc ~${u.value}% (FPTS tr. ${u.page})` : ''), kind: 'document', cadence: 'event', source: `${SRC_FPTS} (tr. ${cw.page})`});
+      q.append(a.el); p.append(q);
+      chart(a.host, 'xc-59', cw.rows.map(r => r[0]), [{name: 'Công suất', color: C.slate, kind: 'bar', values: cw.rows.map(r => r[1])}], {unit: 'nghìn tấn/năm', native: 'hbar'});
+    }
+  },
+  p4Dgc(p) {
+    const rm = P4F.dgc_revenue_mix_2023, ex = P4F.dgc_export_share, tu = P4F.tpa_p4_use;
+    if (!rm && !ex) return;
+    const q = panel('·', 'P4 của DGC đi đâu: bán ra, chế biến tiếp, xuất khẩu?');
+    const a = rm && card('xc-60', 'Cơ cấu doanh thu DGC năm 2023', {sub: rm.unit, kind: 'document', cadence: 'annual', source: `${SRC_FPTS} (tr. ${rm.page})`, info: tu ? `P4 vừa bán ra vừa dùng nội bộ: dây chuyền TPA ${nf(tu.tpa_capacity_t)} tấn/năm dùng khoảng ${nf(tu.p4_used_t)} tấn P4 (FPTS tr. ${tu.page}).` : ''});
+    const b = ex && card('xc-61', 'Tỷ trọng xuất khẩu trong doanh thu DGC', {sub: ex.unit, kind: 'document', cadence: 'annual', source: `${SRC_FPTS} (tr. ${ex.page})`});
+    [a, b].filter(Boolean).forEach(c => q.append(c.el)); p.append(q);
+    if (a) chart(a.host, 'xc-60', rm.rows.map(r => r[0]), [{name: 'Tỷ trọng doanh thu', color: C.plum, kind: 'bar', values: rm.rows.map(r => r[1])}], {unit: '%', native: 'hbar'});
+    if (b) chart(b.host, 'xc-61', ex.rows.map(r => String(r[0])), [{name: 'Xuất khẩu', color: C.plum, kind: 'bar', values: ex.rows.map(r => r[1])}, {name: 'Nội địa', color: '#d9b3c6', kind: 'bar', values: ex.rows.map(r => 100 - r[1])}], {unit: '%', native: 'stack', stackable: true});
+  },
+  /* ---- Clo: sinh cùng xút trong một lần điện phân ---- */
+  coProduct(p) {
+    const q = panel('·', 'Clo đến từ đâu, bao nhiêu trên mỗi tấn xút?');
+    const c = el('div', 'card xc-co'); c.dataset.blockId = 'xc-35'; c.dataset.updateKind = 'static'; c.dataset.cadence = 'rare';
+    c.innerHTML = `<div class="chart-title">Một lần điện phân muối sinh đồng thời xút, clo, hydro</div>
+      <div class="xc-co-tiles"><div style="--c:#17707a"><b>NaOH</b><span>1.128 kg</span><small>xút, quy 100%</small></div><div style="--c:#1f8a8e"><b>Cl₂</b><span>1.000 kg</span><small>clo</small></div><div style="--c:#5a6682"><b>H₂</b><span>28,4 kg</span><small>hydro</small></div></div>
+      <p class="xc-co-n">2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂. Tỷ lệ lý thuyết theo khối lượng mol (NaOH 39,997; Cl₂ 70,906; H₂ 2,016 g/mol), không phải sản lượng thực tế. Muốn thêm xút phải nhận thêm clo theo cùng tỷ lệ.</p>
+      <div class="pw-src">Nguồn: tự tính từ cân bằng hóa học</div>`;
+    q.append(c); p.append(q);
   }
 };
+const P4F = FP.p4 || {};
+// Phân loại nhà máy theo nguồn: "(dự kiến)" = dự án chưa vận hành; captive = chủ yếu dùng nội bộ; merchant = bán ra thị trường.
+const plantClass = x => { const c = x.classification || ''; return /dự kiến/.test(c) ? 'project' : /^captive/.test(c) ? 'captive' : /^merchant/.test(c) ? 'merchant' : 'unknown'; };
+const hvtNaoh = () => (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && x.product === 'Xút (tổng số)' && /^\d{4}$/.test(x.year_or_period)).sort((a, b) => a.year_or_period.localeCompare(b.year_or_period));
+// Số dư/giải ngân theo kỳ: bỏ kỳ chưa có số; ngày lấy 10 ký tự đầu (nguồn có ghi chú sau ngày).
+const nsXdcb = () => (PL.nghison_xdcb || []).filter(x => fin(x.value)).map(x => ({...x, as_of: String(x.as_of).slice(0, 10)}));
+const p4rec = (kind, y) => (T[kind] || {})[`${y}|280470`] || null;
+const p4yrs = kind => [...new Set(Object.keys(T[kind] || {}).map(k => k.split('|')[0]))].filter(y => p4rec(kind, y)?.t).sort();
+
+/* Ba tab theo sản phẩm; mỗi tab: hàng KPI → thanh luồng → Đầu vào / Sản xuất / Đầu ra (khâu trống tự bỏ). */
+const PIC = {
+  p4() {
+    const p = $('#xc-pp-p4'), M = D.p4?.monthly || [], lastM = M.at(-1);
+    const yAgo = lastM && M.find(r => r.date.slice(0, 7) === `${+lastM.date.slice(0, 4) - 1}-${lastM.date.slice(5, 7)}`);
+    const my = p4yrs('p4_mirror_annual'), m1 = p4rec('p4_mirror_annual', my.at(-1)), cv = P4F.capacity_vn?.rows || [], cs = P4F.cost_share?.rows || [];
+    const tot = cv.reduce((s, r) => s + r[1], 0), dgc = cv.find(r => r[0] === 'DGC');
+    p.append(kpiRow([
+      cs.length ? kpi('Điện trong chi phí sản xuất P4', nf(cs[0][1]), '%', `quặng apatit ${nf(cs[1]?.[1])}%`, 'ước tính FPTS 2024', null) : null,
+      tot ? kpi('Công suất P4 trong nước', nf(tot, 1), 'nghìn tấn/năm', dgc ? `DGC ${nf(dgc[1], 1)} nghìn tấn (${nf(dgc[1] / tot * 100)}%)` : '', '5 doanh nghiệp · FPTS 2024', null) : null,
+      lastM ? kpi('Giá P4 Trung Quốc · ' + dL(lastM.date), nf(lastM.value), 'CNY/tấn', yAgo ? `${sg((lastM.value / yAgo.value - 1) * 100)}% so cùng kỳ` : '', 'giao ngay, Sunsirs', M.map(r => r.value), C.plum) : null,
+      m1 ? kpi(`Xuất khẩu P4 ${my.at(-1)} · số liệu đối tác`, nf(m1.t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(m1.price)} USD/tấn (CIF)`, 'nước nhập khẩu báo cáo', my.map(y => p4rec('p4_mirror_annual', y).t), C.navy) : null].filter(Boolean)));
+    flow(p, 'p4', [['in', 'Đầu vào', 'Điện, quặng apatit'], ['make', 'Sản xuất', 'Lò điện, công suất'], ['out', 'Đầu ra', 'Giá P4, xuất khẩu, chế biến tiếp']]);
+    stage(p, 'p4', 'in', 'Đầu vào', 'Điện, quặng apatit'); Q.p4Cost(p); Q.tariff(p, true);
+    stage(p, 'p4', 'make', 'Sản xuất', 'Lò điện, công suất'); Q.p4Cap(p);
+    stage(p, 'p4', 'out', 'Đầu ra', 'Giá P4, xuất khẩu, chế biến tiếp'); Q.p4Market(p); Q.p4Export(p); Q.p4Dgc(p);
+    dropEmptyStages(p); finish(p, 1);
+  },
+  xut() {
+    const p = $('#xc-pp-xut'), ya = years('vn_annual'), y = ya.at(-1), s = rec('vn_annual', y, 'solid'), s0 = rec('vn_annual', String(y - 1), 'solid');
+    const op = (PL.plants || []).filter(x => fin(x.capacity_naoh_tpy) && !['project', 'unknown'].includes(plantClass(x))), sum = op.reduce((a, x) => a + x.capacity_naoh_tpy, 0);
+    const TA = IN.tariffs || [], tar = TA.at(-1);
+    p.append(kpiRow([
+      tar ? kpi('Giá điện bán lẻ bình quân', nf(tar.avg_price, 0), 'đ/kWh', `${sg(tar.avg_change_pct)}% · từ ${dL(tar.effective)}`, esc(tar.decision), TA.map(t => t.avg_price), C.grey) : null,
+      op.length ? kpi('Công suất xút đang vận hành', nf(sum / 1000), 'nghìn tấn NaOH/năm', `${op.length} cơ sở có số công suất`, 'cơ sở nồng độ khác nhau theo nguồn; không gồm dự án', null) : null,
+      FP.demand?.value ? kpi('Nhu cầu xút (ước tính FPTS)', nf(FP.demand.value), 'nghìn tấn/năm', FP.demand.label || '', 'không phải tiêu thụ biểu kiến', null) : null,
+      s ? kpi(`Nhập khẩu xút rắn ${y}`, nf(s.t / 1000, 1), 'nghìn tấn', s0?.t ? `${sg((s.t / s0.t - 1) * 100)}% so năm trước · ${nf(s.price)} USD/tấn` : '', 'Việt Nam báo cáo, UN Comtrade', ya.map(x => rec('vn_annual', x, 'solid')?.t), C.blue) : null].filter(Boolean)));
+    flow(p, 'xut', [['in', 'Đầu vào', 'Điện, muối'], ['make', 'Sản xuất', 'Nhà máy, sản lượng, Nghi Sơn'], ['out', 'Đầu ra', 'Nhập khẩu cạnh tranh, giá']]);
+    stage(p, 'xut', 'in', 'Đầu vào', 'Điện, muối'); Q.tariff(p); Q.tariffTable(p); Q.powerIntl(p); Q.salt(p); Q.scenario(p);
+    stage(p, 'xut', 'make', 'Sản xuất', 'Nhà máy, sản lượng, Nghi Sơn'); Q.capacity(p); Q.hvtNaoh(p); Q.nghison(p);
+    stage(p, 'xut', 'out', 'Đầu ra', 'Nhập khẩu cạnh tranh, giá'); Q.imports(p); Q.readings(p);
+    dropEmptyStages(p); finish(p, 2);
+  },
+  clo() {
+    const p = $('#xc-pp-clo'), tl = (PL.nghison_timeline || []).filter(e => e.date_published && e.planned_date);
+    const lastE = tl.sort((a, b) => String(a.date_published).localeCompare(String(b.date_published))).at(-1);
+    const prod = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && !/Xút/.test(x.product) && /^\d{4}$/.test(x.year_or_period));
+    const ly = prod.map(x => x.year_or_period).sort().at(-1);
+    p.append(kpiRow([
+      kpi('Clo trên mỗi tấn xút', '0,887', 'tấn Cl₂', '1.000 kg Cl₂ đi cùng 1.128 kg NaOH', 'tỷ lệ lý thuyết', null),
+      kpi('Nghi Sơn: tổng công suất thiết kế', '151', 'nghìn tấn/năm', 'xút + 8 nhóm sản phẩm gốc clo, phốt pho', 'chưa gồm phụ phẩm HCl 75 nghìn tấn', null),
+      lastE ? kpi('Mốc vận hành theo công bố gần nhất', esc(lastE.planned_date), '', `công bố ${dL(String(lastE.date_published))}`, 'mốc dự kiến', null) : null,
+      ly ? kpi(`HVT: sản phẩm gốc clo ${ly}`, String(new Set(prod.filter(x => x.year_or_period === ly).map(x => x.product)).size), 'sản phẩm', 'có số sản lượng công bố', 'BCTN HVT', null) : null].filter(Boolean)));
+    flow(p, 'clo', [['in', 'Đầu vào', 'Điện phân muối'], ['make', 'Sản xuất', 'Sản phẩm gốc clo'], ['out', 'Đầu ra', 'Sản lượng bán ra']]);
+    stage(p, 'clo', 'in', 'Đầu vào', 'Điện phân muối'); Q.coProduct(p);
+    stage(p, 'clo', 'make', 'Sản xuất', 'Sản phẩm gốc clo'); Q.nsProducts(p);
+    stage(p, 'clo', 'out', 'Đầu ra', 'Sản lượng bán ra'); Q.hvtClo(p);
+    dropEmptyStages(p); finish(p, 3);
+  }
+};
+const SUB_ALIAS = {import: 'xut', capacity: 'xut', cost: 'xut', nghison: 'clo'};
 // Ba cách đọc tác động của Nghi Sơn: chỉ tiêu, số hiện có, trạng thái dữ liệu (không kết luận khi chưa đủ dữ liệu phân biệt).
 function readings() {
   const ya = years('vn_annual'), y = ya.at(-1), my = years('mirror_annual'), m1 = my.at(-1), m0 = my.at(-2);
@@ -467,7 +543,7 @@ function xlink(p, sub, where, title, desc, block) {
 function finish(p, n) { mainify(p); renum(p, n); }
 const BUILT = new Set();
 function showPic(key, write = true) {
-  if (!PIC[key]) key = 'import';
+  key = SUB_ALIAS[key] || key; if (!PIC[key]) key = 'p4';
   $$('#pane-mt2 .pp-pane').forEach(p => { p.hidden = p.dataset.sub !== key; });
   $$('#pane-mt2 .pp-tab').forEach(b => { const on = b.dataset.sub === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
   if (!BUILT.has(key)) { BUILT.add(key); try { PIC[key](); } catch (e) { console.error(e); } }
@@ -530,7 +606,7 @@ function init() {
   showOv('map');
   const sub = new URLSearchParams(location.search).get('sub') || '', hash = TAB_ALIAS[location.hash.slice(1)] || location.hash.slice(1);
   const finSub = ['sector', 'listed', 'valuation'].includes(sub);
-  showPic(finSub ? 'import' : sub || 'import', !finSub);
+  showPic(finSub ? 'p4' : sub || 'p4', !finSub);
   if (finSub && sub !== 'valuation') showFin(sub);
   // 03 Định giá (app/peer-valuation.js): gắn ngay khi dựng trang thay vì chờ sự kiện load; chart dựng lúc sub-tab ẩn nên vẽ lại kích thước khi mở sub-tab.
   try { window.PeerValuation?.auto?.(); } catch (e) { console.error(e); }

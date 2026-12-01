@@ -8,15 +8,15 @@
 <script src="app/sector-boot.js?v=555dd1c98235"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/chart-types.js?v=0a5ba7e6a996"></script>
-<script src="../data/chloralkali-data.js?v=b9cff30dd088" defer></script>
+<script src="../data/chloralkali-data.js?v=17de1413c7b2" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/chloralkali-finance.js?v=783c52c8e016" defer></script>
 <script src="../data/chloralkali-news.js?v=19640364cd2b" defer></script>
 <script src="app/chloralkali-news.js?v=19840f2c3e60" defer></script>
 <script src="app/vn-geo.js?v=07f6be6d571b" defer></script>
 <script src="app/chem-flow.js?v=e1d46fc1a4ea" defer></script>
-<script src="app/chloralkali-chain.js?v=77eef3445c0a" defer></script>
-<script src="app/chloralkali.js?v=6310cca31994" defer></script>
+<script src="app/chloralkali-chain.js?v=6f927dedc9fb" defer></script>
+<script src="app/chloralkali.js?v=2a7abf1e27d5" defer></script>
 <script src="../data/company-valuation.js?v=da780d8542fc" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=ad6932e79af1">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=c4951ca423d7" data-release="20261201-go-link-sheet-2"></script>
+<script src="app/site-navigation.js?v=c4951ca423d7" data-release="2026.12.01-p4-xut-clo-buc-tranh"></script>
 <script src="../data/site-nav.js?v=945dacd6f523"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <link rel="stylesheet" href="app/overview.css?v=eff54e08565b">
-<link rel="stylesheet" href="app/chloralkali.css?v=7c38ffe19301">
+<link rel="stylesheet" href="app/chloralkali.css?v=f8daf544f22e">
 <link rel="stylesheet" href="app/chem-flow.css?v=2489821c6591">
 <link rel="stylesheet" href="app/chloralkali-news.css?v=f42fdaf91973">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
@@ -82,26 +82,18 @@
     <section class="section">
       <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
       <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành xút – clo">
-        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="import" aria-selected="true"><span>01</span>Nhập khẩu & giá</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="capacity" aria-selected="false"><span>02</span>Công suất nội địa</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="nghison" aria-selected="false"><span>03</span>Nghi Sơn & gốc clo</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="cost" aria-selected="false"><span>04</span>Chi phí đầu vào</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="p4" aria-selected="false"><span>05</span>Giá P4</button>
+        <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="p4" aria-selected="true"><span>01</span>P4 – Phospho</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="xut" aria-selected="false"><span>02</span>Xút (NaOH)</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="clo" aria-selected="false"><span>03</span>Clo & sản phẩm gốc clo</button>
       </div>
-      <div class="pane-subpane pp-pane" id="xc-pp-import" data-sub="import">
-        <header class="pp-head"><div><span class="pp-k">01</span><h2>Nhập khẩu & giá</h2><p>Xút rắn (HS 281511) và xút dung dịch (HS 281512): lượng theo thị trường cung ứng, đơn giá nhập khẩu bình quân.</p></div><span class="pp-asof" data-asof="trade"></span></header>
+      <div class="pane-subpane pp-pane" id="xc-pp-p4" data-sub="p4">
+        <header class="pp-head"><div><span class="pp-k">01</span><h2>P4 – Phospho</h2><p>Phốt pho vàng: điện, quặng apatit → lò điện, công suất → giá P4, xuất khẩu, chế biến tiếp.</p></div><span class="pp-asof" data-asof="p4"></span></header>
       </div>
-      <div class="pane-subpane pp-pane" id="xc-pp-capacity" data-sub="capacity" hidden>
-        <header class="pp-head"><div><span class="pp-k">02</span><h2>Công suất nội địa</h2><p>Công suất thiết kế theo nhà máy, phần bán ra thị trường và phần dùng nội bộ, sản lượng đã công bố.</p></div><span class="pp-asof" data-asof="plants"></span></header>
+      <div class="pane-subpane pp-pane" id="xc-pp-xut" data-sub="xut" hidden>
+        <header class="pp-head"><div><span class="pp-k">02</span><h2>Xút (NaOH)</h2><p>Điện, muối → nhà máy điện phân, sản lượng, dự án Nghi Sơn → nhập khẩu cạnh tranh, giá.</p></div><span class="pp-asof" data-asof="trade"></span></header>
       </div>
-      <div class="pane-subpane pp-pane" id="xc-pp-nghison" data-sub="nghison" hidden>
-        <header class="pp-head"><div><span class="pp-k">03</span><h2>Nghi Sơn & đầu ra gốc clo</h2><p>Tiến độ dự án xút – clo của DGC qua các lần công bố, vốn đã vào dự án, danh mục sản phẩm gốc clo.</p></div><span class="pp-asof" data-asof="nghison"></span></header>
-      </div>
-      <div class="pane-subpane pp-pane" id="xc-pp-cost" data-sub="cost" hidden>
-        <header class="pp-head"><div><span class="pp-k">04</span><h2>Chi phí đầu vào</h2><p>Giá điện sản xuất theo cấp điện áp và khung giờ, hạn ngạch nhập khẩu muối.</p></div><span class="pp-asof" data-asof="power"></span></header>
-      </div>
-      <div class="pane-subpane pp-pane" id="xc-pp-p4" data-sub="p4" hidden>
-        <header class="pp-head"><div><span class="pp-k">05</span><h2>Giá P4</h2><p>Giá phốt pho vàng (P4) giao ngay tại Trung Quốc và xuất khẩu P4 của Việt Nam.</p></div><span class="pp-asof" data-asof="p4"></span></header>
+      <div class="pane-subpane pp-pane" id="xc-pp-clo" data-sub="clo" hidden>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Clo & sản phẩm gốc clo</h2><p>Clo sinh cùng xút trong điện phân muối → sản phẩm gốc clo → sản lượng bán ra.</p></div><span class="pp-asof" data-asof="nghison"></span></header>
       </div>
     </section>
   </section>

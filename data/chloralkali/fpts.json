@@ -120,5 +120,152 @@
   "out_quota_tariff_pct": 50,
   "dgc_salt_need_text": "75.500 nghìn tấn/năm (nghi lỗi đơn vị, để trống)"
  },
- "import_tariff_text": "sản phẩm xút trong nước được bảo hộ với thuế nhập khẩu 5–20%"
+ "import_tariff_text": "sản phẩm xút trong nước được bảo hộ với thuế nhập khẩu 5–20%",
+ "p4": {
+  "source": "FPTS – Báo cáo định giá DGC (10/05/2024)",
+  "capacity_vn": {
+   "unit": "nghìn tấn/năm",
+   "page": 3,
+   "note": "Công suất thiết kế P4 trong nước theo doanh nghiệp (DGC, FPTS tổng hợp); 5 doanh nghiệp, tập trung tại Lào Cai",
+   "rows": [
+    [
+     "DGC",
+     69.8
+    ],
+    [
+     "CT TNHH Phốt pho vàng Việt Nam",
+     19.8
+    ],
+    [
+     "CTCP Đông Nam Á Lào Cai",
+     18
+    ],
+    [
+     "CTCP Phốt pho vàng Lào Cai",
+     10
+    ],
+    [
+     "CTCP Phốt pho Việt Nam",
+     6
+    ]
+   ]
+  },
+  "capacity_world": {
+   "unit": "nghìn tấn/năm",
+   "page": 6,
+   "note": "Việt Nam thứ ba thế giới, ~6% công suất",
+   "rows": [
+    [
+     "Trung Quốc",
+     1460
+    ],
+    [
+     "Mỹ",
+     200
+    ],
+    [
+     "Việt Nam",
+     125
+    ]
+   ]
+  },
+  "china_utilization_pct": {
+   "value": 45,
+   "page": 9,
+   "note": "Hiệu suất hoạt động trung bình các nhà máy P4 Trung Quốc"
+  },
+  "cost_share": {
+   "unit": "% chi phí sản xuất P4",
+   "page": 6,
+   "note": "FPTS tổng hợp và ước tính, không phải số doanh nghiệp công bố",
+   "rows": [
+    [
+     "Điện",
+     48
+    ],
+    [
+     "Quặng apatit",
+     37
+    ]
+   ]
+  },
+  "vn_vs_china": {
+   "page": 8,
+   "source": "WTO, GlobalPetrolPrices, FPTS tổng hợp",
+   "rows": [
+    [
+     "Giá điện công nghiệp (US cent/kWh)",
+     7.3,
+     8.9
+    ],
+    [
+     "Thuế xuất khẩu P4 (%)",
+     5,
+     20
+    ]
+   ]
+  },
+  "dgc_revenue_mix_2023": {
+   "unit": "% doanh thu DGC 2023",
+   "page": 3,
+   "rows": [
+    [
+     "Phốt pho vàng (P4)",
+     38
+    ],
+    [
+     "Axit phosphoric nhiệt (TPA)",
+     22
+    ],
+    [
+     "Phân bón",
+     14
+    ],
+    [
+     "Axit phosphoric trích ly (WPA)",
+     13
+    ],
+    [
+     "Phụ gia thức ăn chăn nuôi",
+     8
+    ],
+    [
+     "Khác",
+     5
+    ]
+   ]
+  },
+  "dgc_export_share": {
+   "unit": "% doanh thu DGC",
+   "page": 3,
+   "rows": [
+    [
+     2019,
+     78
+    ],
+    [
+     2020,
+     79
+    ],
+    [
+     2021,
+     72
+    ],
+    [
+     2022,
+     82
+    ],
+    [
+     2023,
+     78
+    ]
+   ]
+  },
+  "tpa_p4_use": {
+   "tpa_capacity_t": 100000,
+   "p4_used_t": 27000,
+   "page": 15,
+   "note": "DGC: TPA 100.000 tấn/năm dùng ~27.000 tấn P4"
+  }
+ }
 }

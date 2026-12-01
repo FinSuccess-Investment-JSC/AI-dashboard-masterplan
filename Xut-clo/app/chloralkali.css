@@ -237,3 +237,5 @@
 .xc-map-t .xc-sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}.xc-na{color:var(--muted,#7a8399);font-size:13px}
 @media (max-width:900px){.xc-map{grid-template-columns:1fr}}
 :root[data-theme=dark] .xc-pt-l{fill:#cfd5f5;stroke:#141a33}
+/* 01/12/2026 P4: so sánh Việt Nam – Trung Quốc (xc-57) */
+.xc-vs{margin:10px 0 6px}.xc-vs-h{font-weight:700;font-size:12.5px;color:#1d2333;margin-bottom:4px}

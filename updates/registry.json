@@ -9360,7 +9360,13 @@
      "xc-44",
      "xc-45",
      "xc-03",
-     "xc-05"
+     "xc-56",
+     "xc-57",
+     "xc-58",
+     "xc-59",
+     "xc-60",
+     "xc-61",
+     "xc-35"
     ]
    },
    "note": "Cập nhật khi doanh nghiệp/Bộ Công Thương công bố: sửa data/chloralkali/{plants,inputs,fpts}.json; tin Chủ đề nóng ở data/chloralkali/news.json; rồi chạy scripts/build_chloralkali.py"
