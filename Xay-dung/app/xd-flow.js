@@ -64,7 +64,6 @@ function capitalMap(C, hooks = {}) {
   root.append(sup);
 
   const panel = el('div', 'xf-panel'); panel.setAttribute('aria-live', 'polite'); root.append(panel);
-  if (C.legend) root.append(el('p', 'xf-legend', C.legend));
 
   let lane = 'all', mode = 'money', tk = null;
   const segBtns = () => bar.querySelector('.xf-seg');
@@ -90,11 +89,11 @@ function capitalMap(C, hooks = {}) {
     panel.innerHTML = tk ? tickerPanel(tk) : lanePanel(lane, M);
   }
   function lanePanel(id, M) {
-    if (id === 'all') return `<div class="xf-p-grid">${C.overview.map(([t, d]) => `<div><h4>${esc(t)}</h4><p>${d}</p></div>`).join('')}</div><p class="xf-p-mode"><b>${esc(M.label)}:</b> ${esc(M.note)}</p>`;
+    if (id === 'all') return ''; // 02/12/2026 người dùng: bỏ khối chữ 4 cột + chú thích dưới bản đồ
     const l = lanes.find(x => x.id === id);
     return `<div class="xf-p-head" style="--c:${l.color}"><b>${esc(l.name)}</b><span>${esc(l.mech)}</span></div>
       <div class="xf-p-grid">${l.detail.map(([t, items]) => `<div><h4>${esc(t)}</h4><ul>${items.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
-      ${l.note ? `<p class="xf-p-note">${l.note}</p>` : ''}<p class="xf-p-mode"><b>${esc(M.label)}:</b> ${esc(M.note)}</p>`;
+      ${l.note ? `<p class="xf-p-note">${l.note}</p>` : ''}`;
   }
   function tickerPanel(t) {
     const i = C.tickers[t] || {}, go = i.href && hooks.link ? hooks.link('Số liệu doanh nghiệp', i.href) : '';
@@ -208,12 +207,6 @@ window.XD_FLOW_CFG = {
     supplier: {title: 'Hệ sinh thái nhà cung cấp và thầu phụ', color: COL.sup, groups: [
       {id: 'cement', name: 'Xi măng', tk: ['HT1', 'BCC']}, {id: 'stone', name: 'Đá, cát', tk: ['VLB', 'KSB', 'DHA']}, {id: 'asphalt', name: 'Nhựa đường', tk: ['PLC']},
       {id: 'glass', name: 'Kính, gạch, sứ', tk: ['VGC']}, {id: 'steel', name: 'Thép xây dựng', desc: 'xem dashboard Thép'}, {id: 'subcon', name: 'Thầu phụ', desc: 'Nền móng, cơ điện, hoàn thiện'}]},
-    legend: 'Khi chọn một tuyến, nhóm vật liệu ít liên quan trực tiếp đến loại công trình của tuyến đó được làm mờ; đây là mức liên quan định tính, không phải tỷ trọng tiêu thụ. Mã niêm yết theo danh sách 17 doanh nghiệp đang theo dõi.',
-    overview: [
-      ['Ai cấp vốn', 'Ngân sách nhà nước cho đầu tư công; vốn chủ, tín dụng, trái phiếu cho dự án tư nhân và BOT; người mua nhà trả theo tiến độ qua chủ đầu tư.'],
-      ['Ai ký hợp đồng và trả tiền', 'Chủ đầu tư (ban QLDA, chủ đầu tư tư nhân, doanh nghiệp dự án BOT) ký với tổng thầu và thanh toán theo nghiệm thu, kèm tạm ứng.'],
-      ['Ai nhận dòng vốn', 'Nhà thầu hạ tầng (VCG, FCN, DPG, C4G, LCG), tổng thầu dân dụng (CTD, HBC), nhà đầu tư BOT (HHV, CII, HUT); sau đó nhà cung cấp vật liệu và thầu phụ.'],
-      ['Ai thu tiền ở đâu', 'Nhà thầu thu theo nghiệm thu; doanh nghiệp dự án BOT thu phí qua trạm trong giai đoạn khai thác; nhà cung cấp thu khi giao hàng.']]
   },
   // Mã → vai trò; lanes để tô sáng tuyến. href: dữ liệu doanh nghiệp đang có (xd-frame dịch thành link).
   tickers: {},
