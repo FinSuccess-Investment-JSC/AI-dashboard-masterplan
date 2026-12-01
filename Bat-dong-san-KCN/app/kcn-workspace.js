@@ -445,10 +445,10 @@
       const n = cbi >= 0 ? cbi + 1 : CB.quarters.length, cq = CB.quarters.slice(0, n), cv = CB[r].slice(0, n);
       const yoyQ = cv.map((v, i) => (i >= 4 && cv[i - 4] ? v / cv[i - 4] - 1 : null)), status = 'Số hóa từ biểu đồ, xấp xỉ ±1 ha';
       g1.append(card({id: 'kcn-mk-demand', title: 'Hấp thụ ròng đất KCN theo quý', unit: `ha/quý · CBRE Tier 1 miền ${REG[r]} · đường đứt: bình quân dài hạn ${avg} ha/quý`, srcs: [],
-        srcHtml: 'CBRE Research qua Vietcap (03/11/2026, Hình 9)', height: 260,
-        table: () => ({head: ['Quý', 'Miền', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: ['North', 'South'].flatMap(rg => CB.quarters.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 && CB[rg][i - 4] ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE Research qua Vietcap 03/11/2026, Hình 9', status]))}),
+        srcHtml: 'CBRE', height: 260,
+        table: () => ({head: ['Quý', 'Miền', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: ['North', 'South'].flatMap(rg => CB.quarters.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 && CB[rg][i - 4] ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE', status]))}),
         draw: h => { const cfg = combo({labels: cq.map(QL), allTicks: true, sets: [
-            {label: `Hấp thụ ròng · miền ${REG[r]}`, type: 'bar', color: col, data: cv, meta: cq.map((p, i) => ({period: p, extra: [`${nf(cv[i], 1)} ha`, yoyQ[i] != null ? `So cùng kỳ: ${pf(yoyQ[i], 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE Research qua Vietcap (03/11/2026)', status]}))},
+            {label: `Hấp thụ ròng · miền ${REG[r]}`, type: 'bar', color: col, data: cv, meta: cq.map((p, i) => ({period: p, extra: [`${nf(cv[i], 1)} ha`, yoyQ[i] != null ? `So cùng kỳ: ${pf(yoyQ[i], 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE', status]}))},
             {label: `Bình quân dài hạn ${avg} ha/quý`, type: 'line', color: col, dash: [6, 4], data: cq.map(() => avg), meta: cq.map(() => ({extra: ['Bình quân quý dài hạn theo Hình 9']}))}],
           y: {unit: 'ha', max: 300, min: Math.min(0, ...CB.North, ...CB.South)}});
           const av = cfg.data.datasets[1]; av.pointRadius = 0; av.pointHoverRadius = 0; av.borderWidth = 1.6; av.segment = undefined;
@@ -570,11 +570,11 @@
         draw: h => draw(h, combo({labels: qsCW.map(QL), allTicks: true, sets, y: {unit: 'ha'}, markers: [{label: QL(D.rebase), text: ''}]}))}));
     } else if (CB) {
       const cq = CB.quarters, status = 'Số hóa từ biểu đồ, xấp xỉ ±1 ha';
-      const sets = rgs.map(rg => ({label: `CBRE Tier 1 · ${REG[rg]}`, type: 'bar', color: RCOL[rg], data: CB[rg].slice(), meta: cq.map((p, i) => ({period: p, extra: [`${nf(CB[rg][i], 1)} ha`, i >= 4 ? `So cùng kỳ: ${pf(CB[rg][i] / CB[rg][i - 4] - 1, 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE Research qua Vietcap (03/11/2026, Hình 9)', status]}))}))
+      const sets = rgs.map(rg => ({label: `CBRE Tier 1 · ${REG[rg]}`, type: 'bar', color: RCOL[rg], data: CB[rg].slice(), meta: cq.map((p, i) => ({period: p, extra: [`${nf(CB[rg][i], 1)} ha`, i >= 4 ? `So cùng kỳ: ${pf(CB[rg][i] / CB[rg][i - 4] - 1, 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE', status]}))}))
         .concat(rgs.map(rg => ({label: `Bình quân dài hạn ${REG[rg]} ${CB.long_term_avg[rg]} ha/quý`, type: 'line', color: RCOL[rg], dash: [6, 4], data: cq.map(() => CB.long_term_avg[rg]), meta: cq.map(() => ({extra: ['Bình quân quý dài hạn theo Hình 9']}))})));
-      g1.append(card({id: 'kcn-de-abs', title: 'Hấp thụ ròng đất KCN theo quý · CBRE Tier 1', unit: `ha/quý · CBRE Tier 1 · đường đứt: bình quân dài hạn (Bắc ${CB.long_term_avg.North}, Nam ${CB.long_term_avg.South} ha/quý)`, srcs: [], srcHtml: 'CBRE Research qua Vietcap (03/11/2026, Hình 9)', height: 280,
+      g1.append(card({id: 'kcn-de-abs', title: 'Hấp thụ ròng đất KCN theo quý · CBRE Tier 1', unit: `ha/quý · CBRE Tier 1 · đường đứt: bình quân dài hạn (Bắc ${CB.long_term_avg.North}, Nam ${CB.long_term_avg.South} ha/quý)`, srcs: [], srcHtml: 'CBRE', height: 280,
         legend: rgs.map(rg => `<span><i style="background:${RCOL[rg]}"></i>${REG[rg]}</span>`).join('') + '<span>Số hóa từ biểu đồ, ±1 ha</span>',
-        table: () => ({head: ['Quý', 'Vùng', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: rgs.flatMap(rg => cq.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE Research qua Vietcap 03/11/2026, Hình 9', status]))}),
+        table: () => ({head: ['Quý', 'Vùng', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: rgs.flatMap(rg => cq.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE', status]))}),
         draw: h => { const cfg = combo({labels: cq.map(QL), allTicks: true, sets, y: {unit: 'ha', max: 300, min: Math.min(0, ...CB.North, ...CB.South)}});
           cfg.data.datasets.forEach(ds => { if (ds.type === 'line') { ds.pointRadius = 0; ds.pointHoverRadius = 0; ds.borderWidth = 1.6; ds.segment = undefined; } }); draw(h, cfg); }}));
     }
@@ -587,7 +587,7 @@
       const pub = rg => CB.published.find(p => p.period === '2026M9' && p.region === rg) || {};
       const cats = [['North', 'Bắc'], ['South', 'Nam'], ['Total', 'Bắc + Nam Tier 1']];
       const v = {old: cats.map(([k]) => (k === 'Total' ? null : old(k).value ?? null)), dig: cats.map(([k]) => (k === 'Total' ? sum9('North', 2025) + sum9('South', 2025) : sum9(k, 2025))), now: cats.map(([k]) => pub(k).value ?? null)};
-      g1b.append(card({id: 'kcn-de-cum', title: 'Hấp thụ lũy kế 9 tháng · CBRE Tier 1', unit: 'ha · 9T/2025 ấn phẩm cũ và cộng quý số hóa là hai số nền khác nhau, chưa hòa giải', srcs: ['WEB_CBRE_HN25Q3', 'WEB_CBRE_HCM25Q3'], srcHtml: 'CBRE Figures Q3/2025; CBRE Research qua Vietcap (03/11/2026)', height: 260,
+      g1b.append(card({id: 'kcn-de-cum', title: 'Hấp thụ lũy kế 9 tháng · CBRE Tier 1', unit: 'ha · 9T/2025 ấn phẩm cũ và cộng quý số hóa là hai số nền khác nhau, chưa hòa giải', srcs: ['WEB_CBRE_HN25Q3', 'WEB_CBRE_HCM25Q3'], srcHtml: 'CBRE', height: 260,
         legend: `<span><i style="background:#C9CDD8"></i>9T/2025 · ấn phẩm CBRE Q3/2025</span><span><i style="background:#9AA3BD"></i>9T/2025 · cộng quý số hóa (Vietcap)</span><span><i style="background:${C.navy}"></i>9T/2026 · công bố</span>`,
         table: () => ({head: ['Phạm vi', '9T/2025 ấn phẩm CBRE cũ (ha)', '9T/2025 cộng quý số hóa (ha)', '9T/2026 công bố (ha)', '9T/2026 so cùng kỳ (công bố)', 'Ghi chú'], rows: cats.map(([k, t], i) => [t, v.old[i], Math.round(v.dig[i] * 10) / 10, v.now[i], pub(k).yoy != null ? pf(pub(k).yoy, 0) : null, 'Khác số nền giữa các ấn phẩm, chưa hòa giải; YoY lấy theo nguồn công bố'])}),
         draw: h => draw(h, combo({labels: cats.map(c => c[1]), sets: [
@@ -596,7 +596,7 @@
           {label: '9T/2026 · công bố', type: 'bar', color: C.navy, data: v.now, meta: cats.map(([k]) => ({extra: [pub(k).yoy != null ? `So cùng kỳ (công bố): ${pf(pub(k).yoy, 0)}` : '']}))}], y: {unit: 'ha'}, labelsCfg: {show: true, fmt: x => nf(x)}}))}));
       // Tổng trượt 4 quý: đúng bốn quý liên tiếp của cùng chuỗi CBRE số hóa; nhãn xấp xỉ.
       const roll = rg => CB[rg].map((_, i) => (i >= 3 ? CB[rg].slice(i - 3, i + 1).reduce((t, x) => t + x, 0) : null));
-      g1b.append(card({id: 'kcn-de-roll', title: 'Tổng hấp thụ 4 quý trượt · CBRE Tier 1', unit: 'ha/4 quý · cộng bốn quý liên tiếp số hóa, xấp xỉ', srcs: [], srcHtml: 'CBRE Research qua Vietcap (03/11/2026, Hình 9)', height: 260,
+      g1b.append(card({id: 'kcn-de-roll', title: 'Tổng hấp thụ 4 quý trượt · CBRE Tier 1', unit: 'ha/4 quý · cộng bốn quý liên tiếp số hóa, xấp xỉ', srcs: [], srcHtml: 'CBRE', height: 260,
         table: () => ({head: ['Quý cuối', 'Vùng', 'Tổng 4 quý (ha)', 'Trạng thái'], rows: rgs.flatMap(rg => CB.quarters.map((p, i) => [QL(p), REG[rg], roll(rg)[i] == null ? null : Math.round(roll(rg)[i] * 10) / 10, 'Cộng số hóa, xấp xỉ']))}),
         draw: h => draw(h, combo({labels: CB.quarters.map(QL), allTicks: true, sets: rgs.map(rg => ({label: `${REG[rg]} · 4 quý trượt`, type: 'line', color: RCOL[rg], data: roll(rg), meta: CB.quarters.map((p, i) => ({period: p, extra: ['Tổng 4 quý liên tiếp đến quý này, số hóa xấp xỉ']}))})), y: {unit: 'ha'}}))}));
     }

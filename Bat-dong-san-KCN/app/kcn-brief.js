@@ -19,7 +19,7 @@ if(D&&K){
  ['North','South'].forEach((r,i)=>{const l=K.latest(D,r,'occ');if(!l)return;const c=K.change(D,r,'occ',K.kOf(K.qk(l.period)-4),l.period);
   setKpi(i,'Lấp đầy đất KCN miền '+(r==='North'?'Bắc':'Nam'),nf(l.occ*100,1)+'%',c&&c.ok?sg(c.abs*100)+' điểm % so cùng kỳ':'',`${QL(l.period)} · Cushman & Wakefield`,`Phạm vi: KCN trong khảo sát C&W miền ${r==='North'?'Bắc':'Nam'}, địa giới sau sáp nhập tỉnh`)});
  const ab=D.absorption.filter(a=>a.region==='Vietnam'&&/M\d+$/.test(a.period)).sort((a,b)=>a.period<b.period?-1:1).at(-1);
- if(ab){const y=/([+-]?\d+)%\s*YoY/.exec(ab.note||'');setKpi(2,'Hấp thụ đất KCN lũy kế',nf(ab.value,0)+' ha',y?sg(+y[1])+'% so cùng kỳ (CBRE công bố)':'',`${QL(ab.period)} (lũy kế) · CBRE qua Vietcap`,'Phạm vi: thị trường cấp 1 hai miền theo CBRE; không gồm toàn bộ KCN cả nước')}
+ if(ab){const y=/([+-]?\d+)%\s*YoY/.exec(ab.note||'');setKpi(2,'Hấp thụ đất KCN lũy kế',nf(ab.value,0)+' ha',y?sg(+y[1])+'% so cùng kỳ (CBRE công bố)':'',`${QL(ab.period)} (lũy kế) · CBRE`,'Phạm vi: thị trường cấp 1 hai miền theo CBRE; không gồm toàn bộ KCN cả nước')}
 }
 const mfg=(window.REALESTATE_PUBLIC?.blocks?.macro?.series?.fdi_mfg_ytd?.records)||[];
 if(mfg.length){const l=mfg.at(-1),p=mfg.find(r=>r.date===String(+l.date.slice(0,4)-1)+l.date.slice(4));setKpi(3,'FDI đăng ký vào chế biến, chế tạo',nf(l.value/1000,2)+' tỷ USD',p&&p.value?sg((l.value/p.value-1)*100)+'% so cùng kỳ':'',`${+l.date.slice(5,7)}T/${l.date.slice(0,4)} (lũy kế) · Cục Đầu tư nước ngoài`,'Phạm vi: toàn quốc, mọi dự án chế biến chế tạo; không riêng dự án trong KCN')}
