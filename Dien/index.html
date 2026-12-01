@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Điện Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
-<script src="app/dien-boot.js?v=ee499a7efe15"></script>
+<script src="app/dien-boot.js?v=879d35a413cb"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
+<script src="app/chart-lazy.js?v=a723891a73bd"></script>
 <script src="app/chart-types.js?v=ae396dfd6051"></script>
 <script src="../data/daily-data.js?v=293eac683185" defer></script>
 <script src="../data/hydro-reservoirs.js?v=d7b2f99e4d35" defer></script>
@@ -62,14 +66,14 @@
 <script src="app/power-plant-map.js?v=305ed9eb75b8" defer></script>
 <script src="app/power-chart-source.js?v=d5ff98ab4457" defer></script>
 <script src="app/power-labels.js?v=6e633cf95d7c" defer></script>
-<script src="app/site-navigation.js?v=a18b71480fec" data-release="2026.12.01-kcn-hap-thu-cbre"></script>
+<script src="app/site-navigation.js?v=a18b71480fec" data-release="20261202-muot-hon-2"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
 <link rel="stylesheet" href="app/sector-base.css?v=ba33835e530c">
-<link rel="stylesheet" href="app/fin-success-theme.css?v=d2a28183412c">
+<link rel="stylesheet" href="app/fin-success-theme.css?v=e722de252efd">
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
 <link rel="stylesheet" href="app/power-policy.css?v=36c91ba1fb03">
 <link rel="stylesheet" href="app/power-overview.css?v=c6d89b35425a">
@@ -86,6 +90,8 @@
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
+<link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 </head>
 <body data-sector="power">
 <div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="power"><a href="../">Trang tổng</a><a href="../Dau-khi/">Dầu khí</a><a href="../Sugar/">Đường</a><a href="../Bank/">Ngân hàng</a><a href="../Dien/">Điện</a></nav><p class="site-release-note" data-release-label></p></div></div>

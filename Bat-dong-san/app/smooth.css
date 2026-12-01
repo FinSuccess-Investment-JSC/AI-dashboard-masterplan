@@ -1,0 +1,4 @@
+/* Mượt hơn (02/12/2026): đổi tab hiện ngay, không mờ dần 0,32 giây (giữ hiệu ứng chart hiện ra);
+   dải giá chạy dừng khi khuất màn hình (smooth.js gắn .fs-off). */
+html .majorpane.active,html .pane-subpane,html .pp-pane,html .ov-pane,html .rf-pane{animation:none!important}
+html .fs-off .ticker-track,html .fs-off .fsv-tk-run,html .fs-off[class*="tk-run"],html .fs-off.ticker-track{animation-play-state:paused!important}
