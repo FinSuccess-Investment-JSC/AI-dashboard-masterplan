@@ -428,7 +428,7 @@
     // YoY: số nguồn công bố của đúng kỳ (C&W) nếu có; nếu không, tính trên hai kỳ cùng phạm vi khảo sát; qua mốc đổi phạm vi thì để trống.
     const rep = m => (D.reported || []).find(x => x.period === q && x.region === r && x.reporter === 'C&W' && x.metric === m);
     const chg = k => K.change(D, r, k, yq, q);
-    const yoyTxt = (m, k, fmt) => { const x = rep(m); if (x) return `${fmt(x.value)} so cùng kỳ (C&W công bố)`; const c = chg(k); return c.ok ? `${fmt(k === 'occ' ? c.abs : c.rel)} so ${QL(yq)}` : 'so cùng kỳ: khác phạm vi khảo sát'; };
+    const yoyTxt = (m, k, fmt) => { const x = rep(m); if (x) return `${fmt(x.value)} so cùng kỳ (C&W công bố)`; const c = chg(k); return c.ok ? `${fmt(k === 'occ' ? c.abs : c.rel)} so ${QL(yq)}` : K.marketRows(D, r).some(m => m.period === yq) ? 'so cùng kỳ: khác phạm vi khảo sát' : 'so cùng kỳ: chưa có kỳ gốc'; };
     // Hấp thụ quý CBRE Tier 1 so với bình quân dài hạn.
     const CB = window.KCN_CBRE_ABS, cbi = CB ? CB.quarters.indexOf(q) : -1, cbv = cbi >= 0 ? CB[r][cbi] : null, avg = CB ? CB.long_term_avg[r] : null;
     const u = row && fin(row.ask_usd) ? row : null, vnd = row && fin(row.ask_vnd) ? row : null;
@@ -1016,7 +1016,7 @@
     }).filter(r => [r.leased, r.unl, r.planned, r.non].some(fin));
     const full = L.filter(x => x.stage === 'full' && !fin(x.commercial_ha) && coOn(x.ticker) && provOn(x.province));
     const gap = L.filter(x => coOn(x.ticker) && provOn(x.province) && !comp.some(r => r.x === x) && !full.includes(x));
-    const foldG = el('div', 'kc-grid kc-mk2');
+    const foldG = el('div', 'kc-grid kc-mk1');
     foldG.append(card({id: 'kcn-lb-comp', title: 'Cơ cấu diện tích từng dự án', sub: 'ha · đã cho thuê / thương phẩm chưa lấp đầy / thương phẩm quy hoạch / phi thương phẩm (gross − thương phẩm)', srcs: [], kind: 'derived', cadence: 'annual', height: Math.max(280, comp.length * 24 + 70),
       legend: `<span><i style="background:${C.navy}"></i>Đã cho thuê</span><span><i style="background:${C.teal}"></i>Thương phẩm chưa lấp đầy (ước tính)</span><span><i style="background:#B3BDE8"></i>Thương phẩm quy hoạch (đang đầu tư)</span><span><i style="background:#E3E7F0"></i>Phi thương phẩm</span>`,
       take: `${full.length ? `Đã lấp đầy 100%, chưa có số thương phẩm: ${esc(full.map(x => x.ticker + ' ' + x.project).join(', '))}. ` : ''}${gap.length ? `Không vẽ vì chỉ có gross + lấp đầy (không suy đất trống từ gross): ${esc(gap.map(x => x.ticker + ' ' + x.project).join(', '))}.` : ''}`,
@@ -1177,7 +1177,7 @@
     demand: {'1': 'Cầu thuê đất thực tế đang tăng hay chậm lại?', '2': 'FDI chế biến chế tạo có xác nhận xu hướng cầu không?', '3': 'FDI đã chuyển thành nhu cầu đất và sản xuất chưa?'},
     supply: {A: 'Cung hiện hữu và lấp đầy đang thay đổi thế nào?', B: 'Thị trường nhận thêm bao nhiêu đất, và khi nào?'},
     rent: {A: 'Giá chào thuê theo vùng đang lên hay đi ngang, và có được lấp đầy, hấp thụ đỡ không?', B: 'Tỉnh nào lấp đầy cao, tỉnh nào còn nhiều đất trống?', C: 'Tỉnh nào có sức mạnh tăng giá, tỉnh nào có nguy cơ dư cung?', D: 'Hai địa phương khác nhau ở đâu?', E: 'Hàm ý theo địa phương là gì?'},
-    landbank: {A: 'Doanh nghiệp nào còn quỹ đất có thể giao, theo đúng loại diện tích?', B: 'Dự án của từng doanh nghiệp đang ở giai đoạn nào?', C: 'Doanh nghiệp đã cho thuê được bao nhiêu ha mỗi năm, đo theo chỉ tiêu nào?', D: 'Ký mới đi đến bàn giao, doanh thu và tiền thế nào?'},
+    landbank: {A: 'Đất thương phẩm chưa lấp đầy và diện tích cho thuê theo năm', B: 'Dự án của từng doanh nghiệp đang ở giai đoạn nào?', C: 'Doanh nghiệp đã cho thuê được bao nhiêu ha mỗi năm, đo theo chỉ tiêu nào?', D: 'Ký mới đi đến bàn giao, doanh thu và tiền thế nào?'},
     overview: {A: 'Ngành đang ở đâu trong chu kỳ: hấp thụ, nguồn cung, lấp đầy?', B: 'Dữ liệu hiện tại gợi ý điều gì cho nhà đầu tư?'},
     market: {M: 'Cầu thuê, cung chào thuê và giá chào đang ở đâu, theo từng vùng?'},
     data: {A: 'Số trên trang lấy từ bảng nào?', B: 'Dữ liệu đang có cảnh báo gì?', C: 'Nhận định sinh từ quy tắc nào, ngưỡng bao nhiêu?', D: 'Định nghĩa, nguồn và cách cập nhật'}
@@ -1222,7 +1222,8 @@
      Ba khối của Toàn thị trường (kc-mk3) cũng tách: cầu thuê là chart chính, cung là chart phụ, giá chào thuê ở "xem thêm". */
   function mainify(s) {
     const head = s.querySelector(':scope>.pp-ph'), items = [];
-    [...s.children].filter(n => n !== head).forEach(n => { if (n.matches('.kc-grid, .grid.two')) items.push(...n.children); else items.push(n); n.remove(); });
+    // 01/12/2026: lưới kc-mk2 (hai chart một hàng theo spec Bức tranh v2) giữ nguyên, không tách.
+    [...s.children].filter(n => n !== head).forEach(n => { if (n.matches('.kc-grid, .grid.two') && !n.matches('.kc-mk1, .kc-mk2')) items.push(...n.children); else items.push(n); n.remove(); });
     let k = 0, more = null;
     items.forEach(n => {
       if (!n.classList.contains('card')) { s.append(n); return; }
@@ -1236,9 +1237,9 @@
   // Thanh luồng từng sub-tab (như Điện): khâu → câu hỏi (số thứ tự trong sub-tab; 'm' = câu hỏi chứa thẻ cũ dời vào, đặt sau phần động).
   const FLOWK = {
     demand: [['abs', 'Cầu thực tế', 'Hấp thụ đất', [1]], ['fdi', 'Chỉ báo sớm', 'FDI chế biến chế tạo', [2]], ['mon', 'Hằng tháng', 'FDI, vốn thực hiện, IIP', ['m']]],
-    supply: [['now', 'Hiện hữu', 'Nguồn cung và lấp đầy', [1]], ['new', 'Tương lai', 'Cung mới và thời điểm', [2]], ['rub', 'Pháp lý', 'Đất cao su chuyển đổi', ['m']]],
-    rent: [['reg', 'Theo vùng', 'Xu hướng giá chào thuê', [1]], ['prov', 'Theo tỉnh', 'Sức mạnh giá', [2]], ['proj', 'Theo dự án', 'Giá chào dự án mở bán 2026', ['m']]],
-    landbank: [['in', 'Đầu vào', 'Quỹ đất có thể giao', [1]], ['make', 'Sản xuất', 'Diện tích cho thuê', [2]], ['out', 'Đầu ra', 'Bàn giao, doanh thu, tiền', [3]], ['fc', 'Dự phóng', 'Ký mới dự kiến (CTCK)', ['m']]]
+    supply: [['now', 'Hiện hữu', 'Nguồn cung và lấp đầy', [1]], ['new', 'Tương lai', 'Cung mới và thời điểm', [2]], ['proj', 'Dự án', 'Tiến độ dự án', [3]], ['rub', 'Pháp lý', 'Đất cao su chuyển đổi', ['m']]],
+    rent: [['prov', 'Theo tỉnh', 'Sức mạnh giá', [1]], ['reg', 'Theo vùng', 'Xu hướng giá chào thuê', [2]], ['proj', 'Theo dự án', 'Giá chào dự án mở bán 2026', ['m']]],
+    landbank: [['in', 'Quỹ đất', 'Đất chưa lấp đầy · cho thuê thực hiện', [1]], ['out', 'Đầu ra', 'Bàn giao, doanh thu, tiền', [2]]]
   };
   const stageEl = (key, id, k, t) => { const h = el('div', 'pp-stage', `<span>${esc(k)}</span><h3>${esc(t)}</h3>`); h.id = `mt2-pp-${key}-${id}`; return h; };
   function frameTab(key, box) {
@@ -1339,7 +1340,9 @@
           cards.forEach(c => { if (c.querySelector('.pw-src')) return; const b = c.querySelector('.chart-info-button[aria-controls]'), pn = b && document.getElementById(b.getAttribute('aria-controls')); const n = c.querySelector('.source-note') || pn?.querySelector('.chart-primary-source, .source-note, a[href]')?.closest('li, p, div') || pn, a = n && n.querySelector('a[href]'); if (!n) return; const d = el('div', 'pw-src'); d.append('Nguồn: '); d.append(a ? a.cloneNode(true) : n.textContent.replace(/^\s*Nguồn\s*:\s*/i, '').split('. ')[0]); c.append(d); });
           const g = el('div', 'grid two g2'); cards.forEach(c => g.append(c)); s.append(g); mainify(s);
           const fs = (FLOWK[k] || []).find(x => x[3].includes('m')); if (fs) p.append(stageEl(k, fs[0], fs[1], fs[2]));
-          p.append(s); moved[k] = s;
+          // 01/12/2026: đất cao su chuyển đổi (Nguồn cung) nằm trong khối mở rộng.
+          if (k === 'supply') { const d = el('details', 'kc-fold'); d.innerHTML = '<summary>Xem đất cao su chuyển sang KCN</summary>'; d.append(s); p.append(d); } else p.append(s);
+          moved[k] = s;
         }
       }
       panels[k] = p; root.append(p);

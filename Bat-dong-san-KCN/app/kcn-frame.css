@@ -180,3 +180,10 @@
 .kc-pj-d dt{color:#5a6682;font-weight:600}.kc-pj-d dd{margin:0}
 @media (max-width:600px){.kc-pj-d{grid-template-columns:1fr}.kc-pj-d dd{margin-bottom:4px}}
 :root[data-theme=dark] .kc-pj{background:transparent;border-color:#2a3152}:root[data-theme=dark] .kc-pj[open]>summary{border-color:#2a3152}
+/* Lưới Bức tranh v2: chart chính cả hàng, hai chart phụ một hàng; không để khung câu hỏi (cl-qgrid) chia đôi lần nữa */
+.pp-q>.kc-mk1,.pp-q>.kc-mk2,.kc-fold>.kc-mk2{grid-column:1/-1!important;display:grid!important;gap:14px;width:100%}
+.kc-mk1{grid-template-columns:minmax(0,1fr)!important}
+.kc-mk1>.card,.kc-mk2>.card{grid-column:auto!important;min-width:0}
+@media (max-width:900px){.kc-mk2>.card{grid-column:1/-1!important}}
+.pp-q>.kc-fold,.pp-pane>.kc-fold{grid-column:1/-1!important;width:100%}
+.kc-fold>.kc-mk1{grid-column:1/-1!important;display:grid!important;gap:14px}
