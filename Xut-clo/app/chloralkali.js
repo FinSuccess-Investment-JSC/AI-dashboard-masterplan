@@ -380,16 +380,6 @@ const Q = {
     [a, b].filter(Boolean).forEach(c => q.append(c.el)); p.append(q);
     if (a) chart(a.host, 'xc-60', rm.rows.map(r => r[0]), [{name: 'Tỷ trọng doanh thu', color: C.plum, kind: 'bar', values: rm.rows.map(r => r[1])}], {unit: '%', native: 'hbar'});
     if (b) chart(b.host, 'xc-61', ex.rows.map(r => String(r[0])), [{name: 'Xuất khẩu', color: C.plum, kind: 'bar', values: ex.rows.map(r => r[1])}, {name: 'Nội địa', color: '#d9b3c6', kind: 'bar', values: ex.rows.map(r => 100 - r[1])}], {unit: '%', native: 'stack', stackable: true});
-  },
-  /* ---- Clo: sinh cùng xút trong một lần điện phân ---- */
-  coProduct(p) {
-    const q = panel('·', 'Clo đến từ đâu, bao nhiêu trên mỗi tấn xút?');
-    const c = el('div', 'card xc-co'); c.dataset.blockId = 'xc-35'; c.dataset.updateKind = 'static'; c.dataset.cadence = 'rare';
-    c.innerHTML = `<div class="chart-title">Một lần điện phân muối sinh đồng thời xút, clo, hydro</div>
-      <div class="xc-co-tiles"><div style="--c:#17707a"><b>NaOH</b><span>1.128 kg</span><small>xút, quy 100%</small></div><div style="--c:#1f8a8e"><b>Cl₂</b><span>1.000 kg</span><small>clo</small></div><div style="--c:#5a6682"><b>H₂</b><span>28,4 kg</span><small>hydro</small></div></div>
-      <p class="xc-co-n">2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂. Tỷ lệ lý thuyết theo khối lượng mol (NaOH 39,997; Cl₂ 70,906; H₂ 2,016 g/mol), không phải sản lượng thực tế. Muốn thêm xút phải nhận thêm clo theo cùng tỷ lệ.</p>
-      <div class="pw-src">Nguồn: tự tính từ cân bằng hóa học</div>`;
-    q.append(c); p.append(q);
   }
 };
 const P4F = FP.p4 || {};
@@ -445,12 +435,11 @@ const PIC = {
     const prod = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && !/Xút/.test(x.product) && /^\d{4}$/.test(x.year_or_period));
     const ly = prod.map(x => x.year_or_period).sort().at(-1);
     p.append(kpiRow([
-      kpi('Clo trên mỗi tấn xút', '0,887', 'tấn Cl₂', '1.000 kg Cl₂ đi cùng 1.128 kg NaOH', 'tỷ lệ lý thuyết', null),
       kpi('Nghi Sơn: tổng công suất thiết kế', '151', 'nghìn tấn/năm', 'xút + 8 nhóm sản phẩm gốc clo, phốt pho', 'chưa gồm phụ phẩm HCl 75 nghìn tấn', null),
       lastE ? kpi('Mốc vận hành theo công bố gần nhất', esc(lastE.planned_date), '', `công bố ${dL(String(lastE.date_published))}`, 'mốc dự kiến', null) : null,
       ly ? kpi(`HVT: sản phẩm gốc clo ${ly}`, String(new Set(prod.filter(x => x.year_or_period === ly).map(x => x.product)).size), 'sản phẩm', 'có số sản lượng công bố', 'BCTN HVT', null) : null].filter(Boolean)));
     flow(p, 'clo', [['in', 'Đầu vào', 'Điện phân muối'], ['make', 'Sản xuất', 'Sản phẩm gốc clo'], ['out', 'Đầu ra', 'Sản lượng bán ra']]);
-    stage(p, 'clo', 'in', 'Đầu vào', 'Điện phân muối'); Q.coProduct(p);
+    stage(p, 'clo', 'in', 'Đầu vào', 'Điện phân muối');
     stage(p, 'clo', 'make', 'Sản xuất', 'Sản phẩm gốc clo'); Q.nsProducts(p);
     stage(p, 'clo', 'out', 'Đầu ra', 'Sản lượng bán ra'); Q.hvtClo(p);
     dropEmptyStages(p); finish(p, 3);
