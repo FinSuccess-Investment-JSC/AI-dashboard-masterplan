@@ -108,7 +108,7 @@ document.addEventListener('click', e => {
 
 /* ---------- Mục lục + tìm nhanh ---------- */
 function blocksOf(root) {
-  return [...root.querySelectorAll('.sectionhead h2, h3.subhead, .pf-sec > .pp-ph h3, .card .chart-title, .card > h3, .business-models > h2, .cr-verdict')].filter(h => !h.closest('.pv-hub, .pv-drawer, .cr-verdict h3 ~ *')).map(h => {
+  return [...root.querySelectorAll('.sectionhead h2, h3.subhead, .pf-sec > .pp-ph h3, .card .chart-title, .card > h3, .business-models > h2, .cr-verdict')].filter(h => !h.closest('.pv-hub, .pv-drawer, .cr-verdict h3 ~ *, .ol3 .card')).map(h => {  // .ol3: lưới chart 02 Dầu khí chỉ hiện tên mục (02/12/2026)
     const box = h.closest('.pf-sec, .card, section, .business-models') || h;  // 27/11/2026: mục 1.1, 2.1… của Tài chính ngành là một dòng mục lục, không liệt kê từng chart
     const num = h.closest('.pp-ph')?.querySelector('.pp-num')?.textContent.trim();
     const label = h.classList.contains('cr-verdict') ? 'Kết luận Catalyst' : num ? num + ' ' + h.textContent.trim() : h.textContent.replace(/[ⓘ↗]/g, '').replace(/\s+/g, ' ').trim();
