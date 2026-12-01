@@ -289,6 +289,7 @@
     const ids = [...new Set((o.srcs || []).filter(Boolean))], by = new Map();
     ids.forEach(id => { const org = (SRC_ORG.find(([re]) => re.test(id)) || [])[1] || id, u = D && D.sources[id] && D.sources[id].url; if (!by.has(org) || u) by.set(org, u || by.get(org)); });
     const txt = [...by].map(([org, u]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(org)}</a>` : esc(org)).join(' · ');
+    if (o.srcHtml) return o.srcHtml;
     return [txt, o.srcText ? esc(o.srcText) : ''].filter(Boolean).join(' · ') || 'BCTN 2025 của doanh nghiệp (workbook nghiên cứu KCN)';
   }
   // Đơn vị: o.unit, nếu không có thì phần đầu của dòng phụ cũ (trước dấu ·), bỏ thẻ HTML.
@@ -437,11 +438,30 @@
     // 27/11/2026 (người dùng): chỉ số liệu, không chú thích trong chart; đơn vị ghi nhỏ dưới chart.
     const num = (v, lbl) => `<div class="kc-mk-num"><b>${v}</b><span>${lbl}</span></div>`;
     const mk = [];
-    // 1. Cầu thuê thực tế
-    g.append(card({id: 'kcn-mk-demand', title: 'Cầu thuê thực tế', unit: 'ha hấp thụ thuần', nums: true, srcs: rows.map(m => m.src).concat(cum ? [cum.v.src] : []), qa: ['ABSORPTION_GAPS', 'MIXED_CBRE_CW'], height: 260,
-      take: num(row && fin(row.abs_ha) ? nf(row.abs_ha) + ' ha' : '—', `C&W ${QL(q)}${ab.ok ? ` · ${pf(ab.rel, 0)} so ${QL(yq)}` : ''}`) +
-        (cum ? num(`${nf(cum.v.value)} ha`, `CBRE lũy kế ${cum.k}/${cum.year}${cum.y && !cum.y.conflict ? ` · ${pf(cum.y.reported != null ? cum.y.reported : cum.y.yoy, 0)} so cùng kỳ` : ''}`) : ''),
-      draw: h => draw(h, hilite(combo({labels: L, sets: [{label: 'Hấp thụ C&W', type: 'bar', color: r === 'North' ? C.blue : C.tealD, missing: true, data: rows.map(m => fin(m.abs_ha) ? m.abs_ha : null), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src}))}], y: {unit: 'ha'}, missing: true, markers: L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: ''}] : []}), hl))}));
+    // 1. Diện tích hấp thụ ròng đất KCN (01/12/2026): chuỗi quý CBRE thống nhất hai miền Q1/2022–Q3/2026, số hóa từ Hình 9 báo cáo Vietcap
+    // 03/11/2026 (data/kcn/cbre-absorption.json → window.KCN_CBRE_ABS). Không trộn C&W. Lũy kế và so cùng kỳ tính theo kỳ chọn từ số hóa;
+    // riêng kỳ có KPI công bố (9T/2026) dùng số công bố. Cùng thang trục cho hai miền; đường đứt ngang = trung bình quý dài hạn theo báo cáo.
+    const CB = window.KCN_CBRE_ABS;
+    if (CB) {
+      const cq = CB.quarters, cv = CB[r], col = r === 'North' ? C.blue : C.tealD, avg = CB.long_term_avg[r];
+      const qi = cq.indexOf(q), yr = q.slice(0, 4), qn = +q.slice(-1);
+      const ytd = (y, n) => { const ix = [1, 2, 3, 4].slice(0, n).map(k => cq.indexOf(`${y}Q${k}`)); return ix.every(i => i >= 0) ? ix.reduce((t, i) => t + cv[i], 0) : null; };
+      const pub = CB.published.find(p => p.region === r && p.period === `${yr}M${qn * 3}`);
+      const cur = pub ? pub.value : ytd(yr, qn), base = ytd(+yr - 1, qn), yy = pub ? pub.yoy : cur != null && base ? cur / base - 1 : null;
+      const ytdLbl = qn === 4 ? `Năm ${yr}` : qn === 1 ? `Q1/${yr}` : `${qn * 3}T/${yr}`;
+      const L2 = cq.map(QL), yoyQ = cv.map((v, i) => (i >= 4 && cv[i - 4] ? v / cv[i - 4] - 1 : null));
+      const status = 'Số hóa từ biểu đồ, xấp xỉ ±1 ha';
+      g.append(card({id: 'kcn-mk-demand', title: 'Diện tích hấp thụ ròng đất KCN', unit: `ha/quý · CBRE, thị trường cấp 1 miền ${REG[r]} · đường đứt: trung bình dài hạn ${avg} ha/quý`, nums: true, srcs: [],
+        srcHtml: `<a href="${esc(CB.source.url)}" target="_blank" rel="noopener">CBRE Research qua Vietcap (03/11/2026, Hình 9)</a>`, height: 260,
+        take: `<div class="kc-mk-row">${num(cur != null ? `${pub ? '' : '≈ '}${nf(cur)} ha` : '—', `Diện tích hấp thụ lũy kế ${ytdLbl}`)}${num(yy != null ? pf(yy, 0) : '—', `Tăng trưởng so với cùng kỳ${pub ? ' (công bố)' : ' (số hóa)'}`)}${num(`${avg} ha`, 'Hấp thụ trung bình dài hạn mỗi quý')}</div>`,
+        table: () => ({head: ['Quý', 'Miền', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: ['North', 'South'].flatMap(rg => cq.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 && CB[rg][i - 4] ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE Research qua Vietcap 03/11/2026, Hình 9', status]))}),
+        draw: h => { const cfg = combo({labels: L2, allTicks: true, sets: [
+            {label: `Hấp thụ ròng · miền ${REG[r]}`, type: 'bar', color: col, data: cv.slice(), meta: cq.map((p, i) => ({period: p, extra: [`${nf(cv[i], 1)} ha`, yoyQ[i] != null ? `So cùng kỳ: ${pf(yoyQ[i], 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE Research qua Vietcap (03/11/2026)', status]}))},
+            {label: `Trung bình dài hạn ${avg} ha/quý`, type: 'line', color: col, dash: [6, 4], data: cq.map(() => avg), meta: cq.map(() => ({extra: ['Trung bình quý dài hạn theo báo cáo']}))}],
+          y: {unit: 'ha', max: 300, min: Math.min(0, ...CB.North, ...CB.South)}});
+          const av = cfg.data.datasets[1]; av.pointRadius = 0; av.pointHoverRadius = 0; av.borderWidth = 1.6; av.segment = undefined;
+          draw(h, cfg); }}));
+    }
     // 2. Cung có thể chào thuê
     g.append(card({id: 'kcn-mk-supply', title: 'Cung có thể chào thuê', unit: 'ha (cột) · % lấp đầy (đường)', nums: true, srcs: rows.map(m => m.src).concat(pipe ? [pipe.src] : []), qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE'], height: 260,
       take: num(row && fin(row.occ) ? pf(row.occ, 1, false) : '—', `lấp đầy ${QL(q)}${oc.ok ? ` · ${ppf(oc.abs)} so ${QL(yq)}` : ''}`) +
@@ -1243,7 +1263,7 @@
   function select(key, push) {
     if (!BAR_TABS.includes(key)) key = 'market';
     st.tab = key;
-    $$('[data-kc-tab]', nav).forEach(b => { const on = b.dataset.kcTab === key; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
+    $$('[data-kc-tab]', nav).forEach(b => { const on = b.dataset.kcTab === key; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); b.tabIndex = on ? 0 : -1; }); // .active: compact-layout.css tô tab theo lớp này (01/12/2026)
     Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== key; });
     bar.hidden = key === 'market';
     filterBar(); renderTab(key); if (push !== false) writeUrl(push === true);
