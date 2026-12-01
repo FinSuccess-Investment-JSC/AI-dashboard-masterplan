@@ -46,8 +46,8 @@ const PROFILES = {
       cols: ['thr', 'cap', 'util', 'cpx']}},
   STEEL_FIN: {charts: ['pb_roe', 'pb_med', 'pe_ev', 'inv_gm'], cols: ['pb', 'pbgap', 'evebitda', 'pe', 'gm', 'dio', 'ndebitda', 'stcash', 'roe'],
     note: 'Thép là ngành chu kỳ: P/E thấp ở đỉnh lợi nhuận không có nghĩa là rẻ, nên so P/B với lịch sử và EV/EBITDA. Tồn kho lớn khiến biên gộp nhạy với giá quặng, thép cuộn.',
-    manual: {key: 'STEEL_MANUAL', title: 'Sản lượng, thị phần', sub: 'Số doanh nghiệp công bố hoặc CTCK tổng hợp, bấm vào số để mở nguồn · ô trống: không tìm được nguồn mở được',
-      cols: ['vol', 'hrc', 'cap', 'shr', 'exp']}},
+    // 01/12/2026: bỏ bảng "So sánh theo mô hình kinh doanh" và bảng "Sản lượng, thị phần" ở trang Thép.
+    noTable: true},
   SUGAR_FIN: {charts: ['pb_roe', 'pe_ev', 'yield', 'inv_gm'], cols: ['pe', 'pegap', 'pb', 'pbgap', 'evebitda', 'gm', 'dio', 'ndebitda', 'dy', 'roe'],
     note: 'Đường theo niên vụ: tồn kho lên đỉnh cuối vụ ép, biên gộp theo giá đường. QNS là đa ngành (sữa đậu nành chiếm phần lớn lợi nhuận), không so trực tiếp với nhà máy đường.',
     manual: {key: 'SUGAR_MANUAL', title: 'Sản lượng, vùng mía', sub: 'Số doanh nghiệp công bố hoặc CTCK tổng hợp, bấm vào số để mở nguồn · ô trống: không tìm được nguồn mở được',
@@ -310,7 +310,7 @@ function mount(host, D, opt = {}) {
   const cards = keys.map(k => { const d = CAT[k], c = el('div', 'card pv-card', `<div class="chart-title"></div><div class="chart-sub">${d.sub}</div><div class="pv-cv"><canvas role="img"></canvas></div><div class="pw-src">${SRC}${d.note ? ' · ' + d.note : ''}</div>`); grid.append(c); return c; });
   // Bảng so sánh theo nhóm doanh nghiệp (chỉ ngành có profile).
   let tbl = null;
-  if (P) { tbl = el('div', 'card pv-tcard', `<div class="chart-title">So sánh theo mô hình kinh doanh</div><div class="chart-sub">${esc(P.note)}</div><div class="pv-tw"></div><div class="pw-src">${SRC}</div>`); wrap.append(tbl); }
+  if (P && !P.noTable) { tbl = el('div', 'card pv-tcard', `<div class="chart-title">So sánh theo mô hình kinh doanh</div><div class="chart-sub">${esc(P.note)}</div><div class="pv-tw"></div><div class="pw-src">${SRC}</div>`); wrap.append(tbl); }
   const table = () => { if (!tbl) return;
     tbl.querySelector('.pv-tw').innerHTML = `<table class="pv-table"><thead><tr><th>Mã</th>${P.cols.map(k => `<th title="${esc(COLS[k][2])}">${esc(COLS[k][0])}</th>`).join('')}</tr></thead><tbody>${D.groups.filter(g => on.has(g.id)).map(g => { const ms = M.filter(m => m.group === g.id);
       return ms.length ? `<tr class="pv-g"><td colspan="${P.cols.length + 1}"><i style="background:${esc(g.color)}"></i>${esc(g.label)}</td></tr>` + ms.map(m => `<tr${m.t === hi ? ' class="pv-hi"' : ''}><td>${esc(m.t)}</td>${P.cols.map(k => `<td>${fin(m[k]) ? COLS[k][1](m[k]) : '—'}</td>`).join('')}</tr>`).join('') : ''; }).join('')}</tbody></table>
