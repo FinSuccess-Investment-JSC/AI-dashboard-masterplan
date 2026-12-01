@@ -684,7 +684,8 @@ let LISTED_DONE = false;
 function showFin(key, write = true) {
   if (!FIN_SUBS.includes(key)) key = 'sector';
   const sec = $('#pane-mt14 .pp-nav')?.parentElement; if (!sec) return;
-  sec.querySelectorAll(':scope > .pp-pane').forEach(p => { p.hidden = p.dataset.fin !== key; if (!p.dataset.fin) p.style.display = 'none'; });
+  // 02/12/2026: script bố cục có thể dời pane khỏi cha chung của .pp-nav → tìm mọi pane trong #pane-mt14 (trước đây bấm 02 không mở được).
+  document.querySelectorAll('#pane-mt14 .pp-pane').forEach(p => { p.hidden = p.dataset.fin !== key; p.style.display = p.dataset.fin ? '' : 'none'; });
   sec.querySelectorAll('.pp-nav .pp-tab').forEach(b => { const on = b.dataset.fin === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
   if (key === 'sector' && window.AgriFinance && !$('#nn-fin-root').childElementCount) { AgriFinance.build($('#nn-fin-root')); mainify($('#nn-fin-root')); }
   if (key === 'listed' && !LISTED_DONE) { LISTED_DONE = true; listed(); }
