@@ -38,7 +38,7 @@ function supplier() {
     <div class="ict-kpis"><div title="${esc(tip(cur))}"><small>Nhập khẩu điện thoại và linh kiện ${y}</small><b>${nf(cur.value, 2)}<u>tỷ USD</u></b>${tag(cur.data_status)}</div>
       ${fin(yoy) ? `<div><small>So với ${+y - 1}</small><b>${yoy >= 0 ? '+' : '−'}${nf(Math.abs(yoy), 1)}%</b></div>` : ''}${cn ? `<div title="${esc(tip(cn))}"><small>Từ Trung Quốc</small><b>${nf(cn.share, 0)}%</b></div>` : ''}</div>
     ${bars}
-    ${donut(orig.map((m, i) => ({name: m.entity, pct: m.share, color: TONES[i], title: tip(m)})), nf(cur.value, 2), 'tỷ USD · ' + y)}
+    ${donut(orig.map((m, i) => ({name: m.entity, pct: m.share, color: TONES[i], title: tip(m)})), nf(cur.value, 2), 'tỷ USD')}
     <div class="ict-brands">${brands.map(([g, b]) => `<div><small>${esc(g)}</small><p>${b.split(', ').map(x => `<span>${esc(x)}</span>`).join('')}</p></div>`).join('')}</div>
   </section>`;
 }
