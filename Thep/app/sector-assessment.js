@@ -5,7 +5,7 @@
      thiếu thì lấy <body data-sector>. Không dựa riêng vào data-sector vì nhiều trang chép khung Bán lẻ vẫn mang "retail".
      (Dự phòng: window.SECTOR_ASSESSMENT[<khóa>] nếu trang còn nạp file .js cũ.)
    - Nội dung: điểm + quan điểm ngành (Tích cực / Trung lập / Tiêu cực), luận điểm, catalyst quan trọng.
-   - Analyst điền trên Google Sheet chung (link: data/sector-assessment-config.json → sheetUrl); mỗi sáng thứ Hai AI đọc sheet,
+   - Analyst điền trên Google Sheet nội bộ (link gửi riêng, KHÔNG đặt lên web); mỗi sáng thứ Hai AI đọc sheet,
      chạy scripts/import_assessment_sheet.py ghi file JSON của ngành và đăng. Nút gạt Khách | Analyst (hoặc ?edit=1 / ?edit=0) chỉ
      hiện/ẩn nút "Điền trên Google Sheet"; quyền sửa do chia sẻ file Google quyết định.
    - Đích nút hành động: "?sub=<k>#mtN" (tab/sub-tab), "#<id>" (câu hỏi/thẻ/biểu đồ có id), hoặc URL http(s) ngoài. Trống → ẩn nút. */
@@ -78,10 +78,7 @@ if (qs.get('edit') === '1') lsSet(EDIT_KEY, '1'); else if (qs.get('edit') === '0
 [TOKEN_KEY, AUTH_KEY, PW_KEY].forEach(k => lsSet(k, null)); ssSet(PW_KEY, null);
 /* Analyst điền Đánh giá ngành trên Google Sheet chung (30/11/2026, người dùng chọn): ai được chia sẻ quyền sửa file thì điền được,
    mỗi sáng thứ Hai AI đọc sheet và ghi data/sector-assessment/<khóa>.json (scripts/import_assessment_sheet.py). Trang không còn
-   khung chỉnh trên web; chế độ Analyst chỉ hiện nút mở sheet. Link sheet ở data/sector-assessment-config.json (`sheetUrl`). */
-const CONFIG_URL = new URL('../../data/sector-assessment-config.json', SCRIPT).href;
-let SHEET_URL = '';
-fetch(CONFIG_URL, {cache: 'no-cache'}).then(r => r.ok ? r.json() : {}).then(j => { SHEET_URL = String(j.sheetUrl || ''); if (root) render(); }).catch(() => {});
+   khung chỉnh trên web; chế độ Analyst chỉ hiện ghi chú, không có link sheet (01/12/2026 người dùng yêu cầu gỡ link khỏi web). */
 const wantEdit = () => lsGet(EDIT_KEY) === '1';
 const canEdit = wantEdit;
 const current = () => published;  // bản nháp trình duyệt của khung chỉnh cũ không còn dùng
@@ -193,7 +190,7 @@ function render() {
     <div class="sa-r">
       <div class="sa-h"><h3>${esc(v.rightTitle || 'Luận điểm chính')}</h3>
         <div class="sa-tools"><div class="sa-seg" role="group" aria-label="Kiểu hiển thị"><button type="button" data-mode="compact" aria-pressed="${mode === 'compact'}">Gọn</button><button type="button" data-mode="full" aria-pressed="${mode === 'full'}">Đầy đủ</button></div>
-        ${canEdit() ? (SHEET_URL ? `<a class="sa-edit-btn" href="${esc(SHEET_URL)}" target="_blank" rel="noopener" title="Analyst được chia sẻ quyền sửa file mới điền được; lên web mỗi sáng thứ Hai">Điền trên Google Sheet ↗</a>` : '<span class="sa-edit-btn" aria-disabled="true">Chưa cài link Google Sheet</span>') : ''}</div></div>
+        ${canEdit() ? '<span class="sa-edit-btn" title="Analyst điền trên Google Sheet nội bộ; dashboard cập nhật mỗi sáng thứ Hai">Điền trên Google Sheet nội bộ</span>' : ''}</div></div>
       ${list.length ? `<ol class="sa-list">${items}</ol>` : empty}
       <p class="sa-legend"><span>${badge('positive')}Tích cực</span><span>${badge('neutral')}Trung lập</span><span>${badge('negative')}Tiêu cực</span></p>
     </div>
