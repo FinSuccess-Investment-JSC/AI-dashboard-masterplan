@@ -54,6 +54,7 @@ const PICT = [
     asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]), items: [
     {grp: 'Xuất khẩu'},
     {q: 'Xuất khẩu dệt may đang tăng tốc hay chậm lại?', id: 'tx-q-export', main: ['dm-04']},
+    {q: 'Xuất khẩu dệt may đến từ doanh nghiệp FDI hay doanh nghiệp trong nước?', id: 'tx-q-fdi', main: ['dm-41']},
     {grp: 'Chỉ báo so cùng kỳ'},
     {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'tx-q-heat', main: ['.fsv-heat']},
     {grp: 'Đơn hàng'},
