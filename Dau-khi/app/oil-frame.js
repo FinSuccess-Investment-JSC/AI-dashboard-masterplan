@@ -240,7 +240,10 @@ const TABS = {};
 // key 'mt4' = thanh con của Bức tranh ngành › 07 Chính sách (TABS.mt4 trỏ vào nút .pp-subnav); khóa văn bản ở mt2 cũng về đây.
 function open(key, sub, push) {
   if (key === 'mt2' && (POL.includes(sub) || POL_ALIAS[sub])) { open('mt4', POL_ALIAS[sub] || sub, push); return; }
-  if (key === 'mt14' && sub === 'valuation') { const vb = $('#of-mt14-valuation-tab'); if (vb) vb.click(); return; }  // sub-tab do peer-valuation.js tự thêm
+  if (key === 'mt14' && sub === 'valuation') { const vb = $('#of-mt14-valuation-tab'); if (!vb) return;
+    // 01/12/2026: pane 01/02 không còn cùng cha với nút 03 (script bố cục dời đi) nên peer-valuation.js không ẩn được → ẩn ở đây trước khi mở 03.
+    (TABS.mt14 || []).forEach(x => { x.b.setAttribute('aria-selected', 'false'); x.b.classList.remove('active'); x.b.tabIndex = -1; x.p.hidden = true; });
+    vb.click(); return; }  // sub-tab do peer-valuation.js tự thêm
   const subs = TABS[key]; if (!subs) return;
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
@@ -538,6 +541,8 @@ function financePane() {
     if (n.matches('.financial-comparison,.business-models') || n.querySelector('table')) n.classList.add('of-wide');
     if (was && !was.querySelector('[data-block-id],canvas,svg,table,.card')) was.remove(); };
   take($('.business-models'));  // 28/11/2026: từ Tổng quan › Doanh nghiệp niêm yết cũ (§42: doanh nghiệp niêm yết thuộc Tài chính ngành › 02)
+  // 01/12/2026 (người dùng): 02 chỉ so sánh số, khối mô tả mô hình kinh doanh bị lặp → ẩn, không xóa.
+  { const bm = cb.querySelector('.business-models'); if (bm) { bm.hidden = true; bm.classList.add('of-hidden-legacy'); } }  // sec chưa gắn vào trang nên phải tìm trong cb
   take($('.financial-comparison'));
   CMP_IDS.forEach(id => take(block(id)));
   if (!cb.children.length) cb.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu so sánh doanh nghiệp.'));
@@ -554,6 +559,8 @@ function financePane() {
   p.replaceChildren(sec);
   FIN.host = host; FIN.pane = subs[0].p;
   TABS.mt14 = subs; open('mt14', 'fin');
+  // 01/12/2026: bấm thẳng nút 03 (peer-valuation.js tự thêm) cũng phải ẩn pane 01/02 — script bố cục đã dời pane khỏi cha chung nên peer-valuation.js không ẩn được.
+  fnav.addEventListener('click', e => { if (e.target.closest('[data-sub="valuation"]')) subs.forEach(x => { x.b.setAttribute('aria-selected', 'false'); x.b.classList.remove('active'); x.b.tabIndex = -1; x.p.hidden = true; }); });
   return host;
 }
 
