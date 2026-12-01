@@ -101,11 +101,16 @@ function sectorExtra(data,base){
   return items.map(({k,sec,gs})=>{const [key,l,u]=XM[k];return [key,l,u,sec,gs]});
 }
 
-function mount(host,{sector}){
+/* opt (02/12/2026, Dầu khí › 02): metric = khóa chỉ tiêu cố định (ẩn thanh chỉ tiêu, tiêu đề = tên chỉ tiêu); only = danh sách mã;
+   compact = ẩn Chọn nhanh, Chu kỳ, Từ/Đến (giữ Đường/Cột/Miền, 1N–5N, trục, chú giải); selected = mã bật mặc định; nosave = không nhớ localStorage. */
+function mount(host,{sector,metric:fixed,only,compact,selected:defSel,nosave}){
   const data=window.COMPANY_QUARTERLY;
   if(!data||!data.companies?.some(c=>c.sector===sector))return null;
-  const base=data.companies.filter(c=>c.sector===sector);
-  const XMET=sectorExtra(data,base),METRICS=[...BASE_METRICS,...XMET];
+  const base=data.companies.filter(c=>c.sector===sector&&(!only||only.includes(c.symbol))).map(c=>({...c}));
+  if(!base.length)return null;
+  const XMET0=sectorExtra(data,base),ALLM=[...BASE_METRICS,...XMET0];
+  const XMET=fixed?XMET0.filter(m=>m[0]===fixed).slice(0,1):XMET0,METRICS=fixed?ALLM.filter(m=>m[0]===fixed).slice(0,1):[...BASE_METRICS,...XMET0];
+  if(fixed&&!METRICS.length)return null;
   const yearly=annual(data,base);
   // Năm: chỉ tiêu TTM/số dư lấy giá trị quý 4 của năm đó.
   const fillYear=ms=>yearly.companies.forEach((c,j)=>{const src=base[j];ms.forEach(([k])=>{c[k]=yearly.labels.map(y=>{const i=data.quarters.indexOf('Q4/'+y);return i>=0?src[k][i]:null})})});
@@ -119,20 +124,20 @@ function mount(host,{sector}){
   const has=k=>base.some(c=>c[k].some(finite));
   const firstMetric=(METRICS.find(m=>has(m[0]))||METRICS[0])[0];
   // Default lines: the whole sector when small, else the first group that has data for the default metric.
-  const defaultPick=()=>{const ok=c=>c[firstMetric].some(finite);if(base.length<=8)return base.filter(ok).map(c=>c.symbol);
+  const defaultPick=()=>{const ok=c=>c[firstMetric].some(finite);if(defSel)return defSel.filter(x=>known[x]);if(base.length<=8)return base.filter(ok).map(c=>c.symbol);
     const g=groups.find(g=>base.some(c=>c.group===g&&ok(c)));return base.filter(c=>c.group===g&&ok(c)).map(c=>c.symbol)};
   let state={mode:'Q',metric:firstMetric,type:'line',fit:false,agg:false,yoy:false,selected:new Set(defaultPick()),hidden:new Set(),from:defRange('Q')[0],to:defRange('Q')[1]};
   try{
-    const s=JSON.parse(localStorage.getItem(KEY+sector)||'null');
+    const s=nosave?null:JSON.parse(localStorage.getItem(KEY+sector)||'null');
     if(s&&views[s.mode]&&METRICS.some(m=>m[0]===s.metric)&&has(s.metric)&&TYPES.some(t=>t[0]===s.type)&&Array.isArray(s.selected)&&s.selected.every(x=>known[x])&&Array.isArray(s.hidden)&&Number.isInteger(s.from)&&Number.isInteger(s.to)&&s.from>=0&&s.to<views[s.mode].labels.length&&s.from<=s.to)
       state={mode:s.mode,metric:s.metric,type:s.type,fit:!!s.fit,agg:!!s.agg,yoy:!!s.yoy,selected:new Set(s.selected),hidden:new Set(s.hidden.filter(x=>known[x])),from:s.from,to:s.to};
   }catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY+sector,JSON.stringify({mode:state.mode,metric:state.metric,type:state.type,fit:state.fit,agg:state.agg,yoy:state.yoy,selected:[...state.selected],hidden:[...state.hidden],from:state.from,to:state.to}))}catch(e){}};
+  const save=()=>{if(nosave)return;try{localStorage.setItem(KEY+sector,JSON.stringify({mode:state.mode,metric:state.metric,type:state.type,fit:state.fit,agg:state.agg,yoy:state.yoy,selected:[...state.selected],hidden:[...state.hidden],from:state.from,to:state.to}))}catch(e){}};
   const view=()=>views[state.mode];
   const EXTRA=sector==='power';if(!EXTRA){state.agg=false;state.yoy=false}
 
-  const card=make('div','card company-trend');
-  card.append(make('div','chart-title','Xu hướng tài chính theo kỳ'));
+  const card=make('div','card company-trend'+(fixed?' ct-fixed':''));
+  card.append(make('div','chart-title',fixed?METRICS[0][1]:'Xu hướng tài chính theo kỳ'));
   const sub=make('div','chart-sub');card.append(sub);
   const top=make('div','ct-top');
   const metricRow=make('div','supply-tabs company-trend-metrics');metricRow.setAttribute('role','tablist');
@@ -146,7 +151,7 @@ function mount(host,{sector}){
   // BCTC của trang (window.<NGÀNH>_FIN) nạp sau khối này: thêm chỉ tiêu riêng ngành khi trang nạp xong.
   // Script defer chạy khi readyState = 'interactive' (trước DOMContentLoaded): chờ trang nạp xong (load) rồi thêm; đã nạp xong thì thêm ngay.
   const late=()=>{if(METRICS.length>BASE_METRICS.length)return;const more=sectorExtra(data,base);if(!more.length)return;METRICS.push(...more);fillYear(more);secHead(more);more.forEach(addMetric);update()};
-  if(!XMET.length){if(document.readyState==='complete')setTimeout(late,0);else{document.addEventListener('DOMContentLoaded',late);window.addEventListener('load',late)}}
+  if(!XMET.length&&!fixed){if(document.readyState==='complete')setTimeout(late,0);else{document.addEventListener('DOMContentLoaded',late);window.addEventListener('load',late)}}
   const typeRow=make('div','ct-types');typeRow.setAttribute('role','group');typeRow.setAttribute('aria-label','Loại biểu đồ');
   TYPES.forEach(([k,label])=>{const b=make('button','',label);b.type='button';b.dataset.k=k;b.onclick=()=>{state.type=k;update()};typeRow.append(b)});
   top.append(metricRow,typeRow);
@@ -188,6 +193,8 @@ function mount(host,{sector}){
   const day=used.includes('vnd')?data.captured_at:data.sa_checked_at||data.captured_at;
   src.append(`. Cập nhật ${day.split('-').reverse().join('/')}. Biên = lợi nhuận ÷ doanh thu thuần (tự tính); lãi ròng là lợi nhuận sau thuế thuộc cổ đông công ty mẹ. Năm = tổng 4 quý, chỉ năm có đủ 4 quý. Quý mới nhất có thể chưa kiểm toán.`);
   const more=make('div','ct-source'),toggle=make('button','ct-source-btn','ⓘ Nguồn & ghi chú'),panel=make('div','ct-source-panel');toggle.type='button';toggle.setAttribute('aria-expanded','false');panel.hidden=true;panel.append(note,src);toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))};more.append(toggle,panel);
+  if(fixed)metricRow.hidden=true;
+  if(compact){quick.hidden=true;controls.querySelectorAll('.ct-field').forEach(n=>{n.hidden=true})}
   card.append(top,quick,controls,chart,legend,tip,more);
 
   function draw(){
@@ -225,7 +232,7 @@ function mount(host,{sector}){
     const fit=state.fit&&state.type!=='bar',sc=scale(vals,clamp,fit),clipped=[];
     syms.forEach(c=>idx.forEach(qi=>{const val=c.v[qi];if(clamp&&finite(val)&&(val<sc.lo||val>sc.hi))clipped.push(`${c.label} ${Q[qi]}: ${fmt(val,1)}${unitS}`)}));
     if(window.Chart){
-     const box=make('div','ct-canvas');box.style.cssText='position:relative;height:300px';const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',`${label}${state.yoy?' so cùng kỳ':''} theo kỳ, ${syms.map(c=>c.label).join(', ')}`);box.append(cv);chart.append(box);
+     const box=make('div','ct-canvas');box.style.cssText='position:relative;height:'+(compact?250:300)+'px';const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',`${label}${state.yoy?' so cùng kỳ':''} theo kỳ, ${syms.map(c=>c.label).join(', ')}`);box.append(cv);chart.append(box);
      Chart.getChart(cv)?.destroy();
      new Chart(cv,{type:state.type==='bar'?'bar':'line',data:{labels:idx.map(i=>Q[i]),datasets:syms.map(c=>({label:c.label,data:idx.map(i=>finite(c.v[i])?Math.min(Math.max(c.v[i],sc.lo),sc.hi):null),raw:idx.map(i=>c.v[i]),borderColor:c.color,backgroundColor:state.type==='area'?(c.color.startsWith('#')?c.color+'33':c.color.replace(')',' / .2)')):c.color,borderWidth:state.agg?2.5:2,fill:state.type==='area',pointRadius:idx.length>14?0:2.5,tension:0,spanGaps:false,borderRadius:3,maxBarThickness:22}))},
       options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false},ticks:{color:'#64748B',autoSkipPadding:8,maxRotation:45}},y:{min:sc.lo,max:sc.hi,grid:{color:'#EEF0F6'},border:{display:false},ticks:{color:'#64748B',callback:v=>(state.yoy&&v>0?'+':'')+fmt(v,sc.step<1?1:0)+(state.yoy?(pct?'đ':'%'):pct?'%':'')}}},
@@ -245,7 +252,7 @@ function mount(host,{sector}){
   function update(){
     const v=view(),N=v.labels.length;
     state.to=Math.min(state.to,N-1);state.from=Math.min(state.from,state.to);
-    sub.textContent='Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
+    sub.textContent=fixed?(METRICS[0][2]||'')+' · '+v.labels[state.from]+' → '+v.labels[state.to]+' · bấm chú giải để thêm/bớt mã':'Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
     [...metricRow.children].forEach(b=>{if(b.dataset.k)b.setAttribute('aria-selected',String(b.dataset.k===state.metric))});
     [...typeRow.children].forEach(b=>{const on=b.dataset.k===state.type;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     for(const [w,k] of [[aggSw,'agg'],[yoySw,'yoy']])[...w.querySelectorAll('button')].forEach(b=>{const on=b.dataset.v===String(state[k]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
@@ -264,7 +271,7 @@ function mount(host,{sector}){
   return card;
 }
 if(typeof document!=='undefined'&&!document.getElementById('ct-msec-style')){const st=document.createElement('style');st.id='ct-msec-style';st.textContent='.company-trend-metrics .ct-msec{flex-basis:100%;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin:6px 0 -2px}.company-trend-metrics .ct-msec:first-child{margin-top:0}html[data-theme=dark] .company-trend-metrics .ct-msec{color:#9aa3bd}';document.head.append(st)}
-if(typeof window!=='undefined')window.CompanyTrend={mount};
+if(typeof window!=='undefined')window.CompanyTrend={mount,XMATRIX,XM,BASE_METRICS};
 // Extra placements: any <div data-company-trend="sector"> on the page gets its own copy (e.g. Đường, next to SBT margin).
 if(typeof document!=='undefined')document.querySelectorAll('[data-company-trend]').forEach(h=>{const t=mount(h,{sector:h.dataset.companyTrend});if(t){h.append(t);const ti=t.querySelector('h3,.chart-title');if(ti&&h.dataset.title)ti.textContent=h.dataset.title}if(!t)return;t.style.gridColumn='1 / -1';const place=()=>{const card=t,after=document.getElementById(h.dataset.after||'')?.closest('.card');if(card&&after&&after!==card&&after.nextElementSibling!==card)after.after(card)};place();window.addEventListener('load',()=>setTimeout(place,0))});
 })();
