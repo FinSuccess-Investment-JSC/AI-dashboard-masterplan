@@ -1331,6 +1331,10 @@
     });
     // Khung cũ của Bức tranh ngành (#supply-world / #supply-vietnam, lưới giá) không dùng ở trang này.
     $$('#supply-world, #supply-vietnam, .supply-tabs', pane).forEach(n => { n.hidden = true; n.style.display = 'none'; });
+    // 02/12/2026: thẻ cũ đã bỏ khỏi các tab con (MOVE) nhưng còn nằm ở khung chung #pane-mt2, hiện lặp dưới mọi tab con → gỡ hẳn.
+    // bds-09/10/11/47: FDI, IIP (vẽ lại trong Nhu cầu › Chỉ báo bổ trợ); bds-44: dự phóng ký mới 2025F.
+    ['bds-09', 'bds-10', 'bds-11', 'bds-47', 'bds-44'].forEach(id => { const c = pane.querySelector(`[data-block-id="${id}"]`); if (!c) return; const g = c.parentElement; c.remove();
+      if (g && g !== pane && !g.querySelector('[data-block-id], .card')) { const s = g.closest('.section'); g.remove(); if (s && s.parentElement === pane && !s.querySelector('[data-block-id], .card, canvas')) s.remove(); } });
     nav.addEventListener('click', e => { const b = e.target.closest('[data-kc-tab]'); if (b) select(b.dataset.kcTab, true); });
     root.addEventListener('click', e => { const b = e.target.closest('[data-kc-stage]'); if (!b) return; e.preventDefault(); document.getElementById(b.dataset.kcStage)?.scrollIntoView({block: 'start'}); });
     nav.addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return; const i = BAR_TABS.indexOf(st.tab), j = (i + (e.key === 'ArrowRight' ? 1 : BAR_TABS.length - 1)) % BAR_TABS.length; select(BAR_TABS[j], true); nav.children[j].focus(); });
