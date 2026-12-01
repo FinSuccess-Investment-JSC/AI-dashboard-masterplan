@@ -2369,6 +2369,32 @@
    ]
   },
   {
+   "id": "textile.fdi-export",
+   "tier": "C",
+   "status": "manual",
+   "title": "Xuất khẩu hàng dệt, may theo loại hình doanh nghiệp (FDI – trong nước)",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Cục Hải quan công bố theo tháng; số cả năm khi đủ 12 tháng",
+   "source": {
+    "name": "Cục Hải quan, tổng hợp qua nmquan.vn",
+    "url": "https://nmquan.vn/data/vi-mo/mat-hang/hang-det-may"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "file": "data/textile-fdi-export.js",
+    "blocks": [
+     "dm-41"
+    ]
+   },
+   "how": "Sửa data/textile/fdi_export.json (triệu USD): lũy kế năm dở ở ytd; đủ 12 tháng thì chuyển vào annual và bỏ ytd. Rồi python scripts/build_textile_fdi_export.py (kiểm FDI + trong nước = tổng, không âm, không thiếu năm).",
+   "gates": [
+    "Đối chiếu số Hải quan gốc khi có",
+    "Không nội suy, không điền 0 cho năm thiếu"
+   ]
+  },
+  {
    "id": "textile.policy",
    "tier": "C",
    "title": "Lương tối thiểu, BHXH, thuế, EPR, yêu cầu xanh EU, phòng vệ thương mại sợi",
