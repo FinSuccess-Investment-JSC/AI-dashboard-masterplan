@@ -63,7 +63,7 @@
 <script src="app/shipping-news.js?v=cf73f4b4e177" defer></script>
 <script src="app/legal-config.js?v=57eb5349b8a6" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="2026.12.02-kcn-map-tick"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-4nganh-format-dien-b"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -82,6 +82,9 @@
 <style>
   #pane-mt2 .pp-kpis,
   #pane-mt2 .pp-flow { display: none !important; }
+  /* 02/12/2026: ẩn bảng so sánh ở Định giá (trước nằm trong sector-nav.js); ẩn, không xóa */
+  .pv-tcard { display: none !important; }
+  html.fs-compact body .pp-nav .tabbtn[hidden], html.fs-compact body .ov-nav .tabbtn[hidden] { display: none !important; }
 </style>
 <style>
   #vt-ov-legal,
@@ -103,8 +106,6 @@
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <script src="app/ship-listed.js?v=aca017a70fd0" defer></script>
-<script src="app/stock-chart-style.js?v=387a8be18f9d" defer></script>
-<script src="app/sector-nav.js?v=40c2b2013365" defer data-sector-name="Vận tải biển"></script>
 </head>
 <body data-sector="shipping">
 <nav data-site-navigation="shipping" aria-label="Điều hướng dashboard ngành"></nav>
