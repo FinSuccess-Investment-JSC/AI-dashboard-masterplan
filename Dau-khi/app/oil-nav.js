@@ -56,8 +56,7 @@ function refresh() {
   const pane = activePane(), nav = subNav(pane), btns = subBtns(nav);
   // CSS khung ngành ghi display:flex!important cho .pp-nav: ẩn bằng style nội tuyến; canh dock thẳng mép nội dung.
   $$('.majorpane .ov-nav, .majorpane .pp-nav').forEach(n => n.style.setProperty('display', 'none', 'important'));
-  const sec = pane && ([...pane.querySelectorAll('.ov-pane, .pp-pane, .section')].find(x => !x.hidden && x.offsetParent && x.getBoundingClientRect().width > 200) || pane);
-  if (sec && sec.offsetParent) { const cur = parseFloat(dock.style.paddingLeft) || 0, pad = Math.max(0, sec.getBoundingClientRect().left - dock.getBoundingClientRect().left + cur); if (Math.abs(cur - pad) > 1) dock.style.paddingLeft = pad + 'px'; }
+  align();
   // hàng sub-tab
   const sig = btns.map(b => b.id + (isOn(b) ? '*' : '')).join('|');
   if (subRow.dataset.sig !== sig) {
@@ -73,6 +72,13 @@ function refresh() {
   jumpRow.hidden = !(jump && listedOn);
   crumbText(pane, btns.find(isOn));
 }
+// 02/12/2026 (người dùng: "squeeze main tab & subtab" như ảnh Stock): dock thẳng mép và cùng bề rộng với khối thanh tab chính, sát ngay dưới.
+function align() {
+  if (!dock) return; const bar = $('.majortabbtn')?.parentElement; if (!bar) return;
+  const r = bar.getBoundingClientRect(), p = dock.parentElement.getBoundingClientRect();
+  dock.style.paddingLeft = ''; dock.style.marginLeft = Math.max(0, r.left - p.left) + 'px'; dock.style.width = r.width + 'px';
+}
+addEventListener('resize', () => align());
 const dockBottom = () => dock ? dock.getBoundingClientRect().bottom : 120;
 function crumbText(pane, sub) {
   if (!crumb) return;
@@ -95,7 +101,7 @@ if (document.readyState === 'complete') later(400); else addEventListener('load'
 
 const css = `
 .majorpane .ov-nav,.majorpane .pp-nav{display:none!important}
-.on-dock{align-self:stretch;width:100%;box-sizing:border-box;position:sticky;top:var(--on-top,56px);z-index:40;margin:0 0 14px;padding:4px 0 6px;background:var(--bg,#f6f7fb);display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left}
+.on-dock{align-self:flex-start;box-sizing:border-box;position:sticky;top:var(--on-top,56px);z-index:40;margin:0 0 10px;padding:6px 0 6px;background:var(--bg,#f6f7fb);display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
 .on-crumb{display:flex;align-items:center;gap:6px;min-height:20px;font:600 12px Inter,Arial,sans-serif;color:#596272;overflow:hidden;white-space:nowrap}
 .on-crumb span:first-child{font-weight:800;color:#1D2678}.on-crumb i{font-style:normal;color:#C0C6DA}.on-crumb .cur{color:#1D2678;font-weight:700;overflow:hidden;text-overflow:ellipsis}
 .on-sub{display:inline-flex;align-self:flex-start;flex-wrap:wrap;gap:2px;padding:2px;background:#F1F3F9;border-radius:9px;max-width:100%}
