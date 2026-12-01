@@ -82,6 +82,10 @@ async function run() {
   const nav = document.querySelector('#pane-mt1 .ov-nav');
   if (!nav || busy || nav.dataset.ovTwo === 'done') return;
   busy = true;
+  // 01/12/2026: run() bấm thử các nút tab con của Tổng quan để dựng sẵn nội dung; khung ngành ghi URL (#mt1) mỗi lần bấm.
+  // Nếu người dùng đang mở tab khác (vd ?sub=network#mt2) thì URL bị đổi sai và Back thừa bước → tạm chặn ghi URL trong lúc dựng.
+  const H = history, keepPush = H.pushState, keepReplace = H.replaceState, keepUrl = location.href, onOverview = !location.hash || location.hash === '#mt1';
+  if (!onOverview) { H.pushState = function () {}; H.replaceState = function () {}; }
   try {
     const btns = $$(':scope > button.ov-tab, :scope > .ov-tab', nav);
     if (!btns.length) return;
@@ -139,7 +143,10 @@ async function run() {
     document.documentElement.dataset.ovTwo = 'ok';
   } catch (e) {
     console.error('sector-overview', e); document.documentElement.dataset.ovTwoError = String(e && e.message || e);
-  } finally { busy = false; }
+  } finally {
+    busy = false;
+    if (!onOverview) { H.pushState = keepPush; H.replaceState = keepReplace; if (location.href !== keepUrl) H.replaceState(H.state, '', keepUrl); }
+  }
 }
 
 // Engine dựng thanh trễ (sau khi tải dữ liệu): chờ thanh ổn định rồi mới gộp; dựng lại thì gộp lại.

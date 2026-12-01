@@ -1819,7 +1819,8 @@
      "hk-90",
      "bl-08",
      "sugar-vc",
-     "sugar-vc-co"
+     "sugar-vc-co",
+     "bl-jwc"
     ]
    }
   },
@@ -10596,6 +10597,31 @@
    "how": "Thêm bài đã mở vào data/agri/news.json (URL https, ngày đăng đọc từ trang) rồi python scripts/build_agri_news.py",
    "gates": [
     "Chỉ bài đã mở, có ngày đăng"
+   ]
+  },
+  {
+   "id": "retail.ict-chain",
+   "tier": "C",
+   "title": "Bán lẻ: chuỗi giá trị bán lẻ ICT (nhập khẩu điện thoại, nhà phân phối, thị phần bán lẻ và thương hiệu)",
+   "schedule": {
+    "type": "watch"
+   },
+   "publication": "Cục Thống kê (nhập khẩu, cuối tháng 1 năm sau); BCKQKD doanh nghiệp; báo cáo công ty chứng khoán, Omdia theo kỳ",
+   "source": {
+    "name": "VAMA",
+    "url": "https://vama.org.vn/"
+   },
+   "where": {
+    "page": "Ban-le/index.html",
+    "file": "data/retail-ict.js",
+    "blocks": [
+     "bl-ict"
+    ]
+   },
+   "how": "Sửa/thêm dòng data/retail/ict/metrics.json (nguồn ở \"sources\", data_status reported/preliminary/estimated/implied/latest_disclosed/unverified/unavailable), chạy python scripts/build_retail_ict.py.",
+   "gates": [
+    "Mở trang gốc",
+    "Ghi kỳ số liệu"
    ]
   }
  ]
