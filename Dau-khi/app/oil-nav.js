@@ -9,6 +9,8 @@
 (() => {
 'use strict';
 if (window.OilNav) return; window.OilNav = true;
+// Tên ngành ở đầu đường dẫn: <script src="app/sector-nav.js" data-sector-name="…">; mặc định Dầu khí (02/12/2026: dùng chung cho BĐS dân dụng).
+const NAME = document.currentScript?.dataset.sectorName || 'Dầu khí';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -87,7 +89,7 @@ function crumbText(pane, sub) {
   if (pane) { const hs = [...pane.querySelectorAll('.ol2-sec h3, .pp-head h2, .pf-sec .pp-ph h3, .card .chart-title, .sectionhead h2')].filter(h => h.offsetParent !== null && !h.closest('[hidden]'));
     hs.forEach(h => { if (h.getBoundingClientRect().top <= limit) cur = clean(h.textContent); }); }
   const tab = clean(activeTab()?.textContent), s = sub ? label(sub) : '';
-  const parts = ['Dầu khí', tab, s, cur && cur !== s ? cur.slice(0, 70) : ''].filter(Boolean);
+  const parts = [NAME, tab, s, cur && cur !== s ? cur.slice(0, 70) : ''].filter(Boolean);
   const html = parts.map((x, i) => `<span class="${i === parts.length - 1 ? 'cur' : ''}">${esc(x)}</span>`).join('<i>›</i>');
   if (crumb.innerHTML !== html) crumb.innerHTML = html;
 }
@@ -96,7 +98,7 @@ addEventListener('scroll', () => { if (dock) crumbText(activePane(), subBtns(sub
 document.addEventListener('click', () => later(80), true);
 addEventListener('hashchange', () => later(80));
 new MutationObserver(ms => { if (ms.some(m => m.type === 'attributes' || m.addedNodes.length)) later(200); }).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'aria-selected', 'class']});
-addEventListener('oil:frame', () => later(50));
+['oil:frame', 're:frame', 'sector:frame'].forEach(ev => addEventListener(ev, () => later(50)));
 if (document.readyState === 'complete') later(400); else addEventListener('load', () => later(800));
 
 const css = `
