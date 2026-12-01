@@ -59,12 +59,15 @@
 <script src="../data/valuation-daily/ship.js?v=d52979081bd5" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
 <script src="app/ship-finance.js?v=7480e408e45d" defer></script>
-<script src="app/ship-frame.js?v=4123b9867cf8" defer></script>
+<script src="../data/ship-fleet.js?v=2ffa78045d30" defer></script>
+<script src="app/ship-overview.js?v=b73598804698" defer></script>
+<link rel="stylesheet" href="app/ship-overview.css?v=552bd83b0d8e">
+<script src="app/ship-frame.js?v=5ab4abf04444" defer></script>
 <script src="../data/shipping-news.js?v=bdc1ef10a607" defer></script>
 <script src="app/shipping-news.js?v=cf73f4b4e177" defer></script>
 <script src="app/legal-config.js?v=57eb5349b8a6" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-recap-tab"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-vtb-tong-quan"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -145,6 +148,11 @@
       <div class="kpi"><div class="label">Brent</div><div class="value">—</div><div class="delta"></div><div class="sub">ICE</div><div id="spk-brent"></div></div>
       <div class="kpi"><div class="label">P/E vận tải đường thủy</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
     </section>
+    <!-- 01/12/2026 Tổng quan › Bản đồ ngành: 4 module trực quan (app/ship-overview.js), thay 0.1 lộ trình, 0.2 chuỗi giá trị, 1.1 mô hình kinh doanh. -->
+    <div class="card vo-card" data-block-id="vt-80" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="vo-host cl-wide-src"></div><div class="pw-src">Nguồn: FinSuccess tổng hợp · mã cổ phiếu theo đội tàu ở mục 0.4</div></div>
+    <div class="card vo-card" data-block-id="vt-81" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="vo-host cl-wide-src"></div><div class="pw-src">Nguồn: FinSuccess tổng hợp theo mẫu hợp đồng thuê tàu thông dụng</div></div>
+    <div class="card vo-card" data-block-id="vt-82" data-update-kind="periodic" data-cadence="daily" data-refresh-status="loaded"><div class="vo-host cl-wide-src"></div><div class="pw-src">Nguồn: Baltic Exchange, Fearnleys, SHFE, Affinity, Cục Thống kê · số mới nhất của các chuỗi đã nạp trên trang</div></div>
+    <div class="card vo-card" data-block-id="vt-83" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="vo-host cl-wide-src"></div></div>
     <div class="grid two">
       <div class="card" data-block-id="vt-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3>

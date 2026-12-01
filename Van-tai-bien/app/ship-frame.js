@@ -1,5 +1,5 @@
 /* Vận tải biển · khung 4 tab chuẩn Điện (28/11/2026, DASHBOARD_WORKFLOW §42; người dùng: "lấy DB ngành điện làm tiêu chuẩn", "sửa toàn bộ, thật kĩ").
-   Tab lớn: Tổng quan ngành (#mt1, thanh .ov-nav: 00 Bản đồ ngành · 01 Chuỗi giá trị theo phân khúc tàu · 02 Triển vọng)
+   Tab lớn: Tổng quan ngành (#mt1, thanh .ov-nav: 00 Bản đồ ngành (4 module, app/ship-overview.js) · 01 Triển vọng)
           · Bức tranh ngành (#mt2, thanh .pp-nav: 01 Toàn ngành · 02 Tàu dầu thô · 03 Tàu sản phẩm & hóa chất · 04 Hàng rời · 05 Container
             · 06 Chi phí & giá tàu · 07 Tuyến & địa chính trị · 08 Chính sách — Chính sách là sub-tab cuối có thanh con .pp-subnav như Điện › 06)
           · Tài chính ngành (#mt14, thanh .pp-nav: 01 Tài chính ngành = app/ship-finance.js · 02 Doanh nghiệp niêm yết · 03 Định giá = app/peer-valuation.js)
@@ -26,13 +26,14 @@ const CFG = {
   finIntro: 'Số liệu tài chính của 8 doanh nghiệp vận tải biển niêm yết, tổng hợp theo phân khúc, từ BCTC hợp nhất quý.',
   // Tổng quan ngành: thẻ .ov-nav (số · tiêu đề · dòng phụ). Doanh nghiệp niêm yết (vt-04, bảng so sánh) sang Tài chính ngành › 02.
   OV: [
-    {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Chủ hàng → thuê tàu → ba đội tàu → cước thế giới; mỗi khâu gắn mã niêm yết.', items: [
-      {q: 'Hàng đi qua những ai, cước quyết định ở khâu nào?', id: 'vt-ov-road', main: ['.research-roadmap']},
-      {q: 'Doanh nghiệp niêm yết nằm ở khâu nào của chuỗi?', id: 'vt-ov-chain', main: ['vt-01']},
-    ], legal: 'Văn bản pháp lý nào quy định từng khâu?'},  // khung pháp lý (.re-legal-map) do app/sector-legal.js thêm, bọc thành mục 0.3
-    {k: 'chain', t: 'Chuỗi giá trị', s: 'Tàu dầu & khí · hàng rời · container', d: 'Doanh thu từng phân khúc tàu đến từ đâu, biến nào quyết định.', items: [
-      {q: 'Mỗi phân khúc tàu kiếm tiền thế nào, biến nào quyết định?', id: 'vt-ov-models', main: ['.business-models']},
-    ]},
+    // 01/12/2026 (prompt người dùng "Redesign tab Tổng quan"): bốn module trực quan của app/ship-overview.js thay 0.1 lộ trình (.research-roadmap),
+    // 0.2 chuỗi giá trị (vt-01) và thẻ Chuỗi giá trị 1.1 (.business-models); các khối cũ nằm trong details.of-rest ẩn, không xóa.
+    {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Chuỗi giá trị, mô hình khai thác tàu, biến số ngành và đội tàu doanh nghiệp niêm yết.', items: [
+      {q: 'Chuỗi giá trị ngành vận tải biển', id: 'vt-ov-chain', main: ['vt-80']},
+      {q: 'Mô hình khai thác tàu', id: 'vt-ov-models', main: ['vt-81']},
+      {q: 'Hệ thống biến số vận tải biển', id: 'vt-ov-drivers', main: ['vt-82']},
+      {q: 'Bản đồ đội tàu doanh nghiệp niêm yết', id: 'vt-ov-fleet', main: ['vt-83']},
+    ], legal: 'Văn bản pháp lý nào quy định từng khâu?'},  // khung pháp lý (.re-legal-map) do app/sector-legal.js thêm; đang ẩn bằng CSS #vt-ov-legal
     {k: 'outlook', t: 'Triển vọng', s: 'Vị trí chu kỳ · cung tàu mới', d: 'Cước đang ở đâu trong chu kỳ, cung tàu mới vào bao nhiêu.', items: [
       {q: 'Cước đang ở đâu trong chu kỳ?', id: 'vt-ov-cycle', main: ['vt-02']},
       {q: 'Cung tàu mới vào bao nhiêu, phân khúc nào nhiều nhất?', id: 'vt-ov-orderbook', main: ['vt-25']},

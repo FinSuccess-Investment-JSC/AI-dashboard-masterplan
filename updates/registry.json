@@ -1791,6 +1791,9 @@
      "vt-01",
      "vt-04",
      "vt-90",
+     "vt-80",
+     "vt-81",
+     "vt-83",
      "xd-01",
      "xd-04",
      "xd-90",
@@ -3235,6 +3238,7 @@
     "file": "data/shipping-public-data.js",
     "blocks": [
      "vt-10",
+     "vt-82",
      "vt-20",
      "vt-21",
      "vt-22",
