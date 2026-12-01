@@ -32,7 +32,7 @@
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
 <script src="../data/oil-financials.js?v=6f5202c44798" defer></script>
 <script src="app/oil-listed-data.js?v=3fe61b86e8e0" defer></script>
-<script src="app/company-trend.js?v=1cf9c9965819" defer></script>
+<script src="app/company-trend.js?v=0483debbd3ce" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=a386455b2446" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
@@ -61,7 +61,7 @@
 <script src="app/gas-map.js?v=4f173c9ebb51" defer></script>
 <script src="../data/oil-news.js?v=799770a628af" defer></script>
 <script src="app/oil-news.js?v=957cac387916" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-dau-khi-mau-dien"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-dau-khi-bds-mau-dien"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -83,6 +83,8 @@
   #pane-mt2 .pp-flow { display: none !important; }
   /* Tên tab con Dầu khí dài hơn Điện: nút hẹp lại chút để 6 nút nằm một hàng như Điện */
   html.fs-compact body .pp-nav .tabbtn, html.fs-compact body .ov-nav .tabbtn { min-width: 170px; padding: 0 16px !important; }
+  /* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng số vận hành; ẩn, không xóa (trước nằm trong oil-nav.js) */
+  .pv-tcard { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
 <link rel="stylesheet" href="app/compact-layout.css?v=db4a024b6f59">
