@@ -1,0 +1,3342 @@
+{
+ "source_name": "NOAA Fisheries, Foreign Fishery Trade Data (FOSS), US imports for consumption (source=IMP), summed over all customs districts",
+ "source_url": "https://apps-st.fisheries.noaa.gov/ods/foss/trade_data/ (ORDS REST; q={\"source\":\"IMP\",\"year\":Y,\"hts_number\":{\"$like\":\"0306%\"|\"1605%\"},\"name\":{\"$like\":\"%SHRIMP%\"}})",
+ "retrieved": "2026-12-01",
+ "value_basis": "val field (USD, customs value as reported by FOSS); kg = kilos (product weight)",
+ "groups": {
+  "raw": [
+   {
+    "hts": "0306160003",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN < 15"
+   },
+   {
+    "hts": "0306160006",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 15/20"
+   },
+   {
+    "hts": "0306160009",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 21/25"
+   },
+   {
+    "hts": "0306160012",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 26/30"
+   },
+   {
+    "hts": "0306160015",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 31/40"
+   },
+   {
+    "hts": "0306160018",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 41/50"
+   },
+   {
+    "hts": "0306160021",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 51/60"
+   },
+   {
+    "hts": "0306160024",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN 61/70"
+   },
+   {
+    "hts": "0306160027",
+    "name": "SHRIMP COLD-WATER SHELL-ON FROZEN > 70"
+   },
+   {
+    "hts": "0306160040",
+    "name": "SHRIMP COLD-WATER PEELED FROZEN"
+   },
+   {
+    "hts": "0306170004",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED < 15"
+   },
+   {
+    "hts": "0306170005",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 15/20"
+   },
+   {
+    "hts": "0306170007",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 21/25"
+   },
+   {
+    "hts": "0306170008",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 26/30"
+   },
+   {
+    "hts": "0306170010",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 31/40"
+   },
+   {
+    "hts": "0306170011",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 41/50"
+   },
+   {
+    "hts": "0306170013",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 51/60"
+   },
+   {
+    "hts": "0306170014",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED 61/70"
+   },
+   {
+    "hts": "0306170016",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN FARMED > 70"
+   },
+   {
+    "hts": "0306170017",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD < 15"
+   },
+   {
+    "hts": "0306170019",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 15/20"
+   },
+   {
+    "hts": "0306170020",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 21/25"
+   },
+   {
+    "hts": "0306170022",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 26/30"
+   },
+   {
+    "hts": "0306170023",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 31/40"
+   },
+   {
+    "hts": "0306170025",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 41/50"
+   },
+   {
+    "hts": "0306170026",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 51/60"
+   },
+   {
+    "hts": "0306170028",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD 61/70"
+   },
+   {
+    "hts": "0306170029",
+    "name": "SHRIMP WARM-WATER SHELL-ON FROZEN WILD > 70"
+   },
+   {
+    "hts": "0306170041",
+    "name": "SHRIMP WARM-WATER PEELED FROZEN FARMED"
+   },
+   {
+    "hts": "0306170042",
+    "name": "SHRIMP WARM-WATER PEELED FROZEN WILD"
+   },
+   {
+    "hts": "0306350020",
+    "name": "SHRIMP COLD-WATER SHELL-ON FRESH"
+   },
+   {
+    "hts": "0306350040",
+    "name": "SHRIMP COLD-WATER  PEELED FRESH"
+   },
+   {
+    "hts": "0306360020",
+    "name": "SHRIMP WARM-WATER SHELL-ON FRESH"
+   },
+   {
+    "hts": "0306360040",
+    "name": "SHRIMP WARM-WATER PEELED FRESH"
+   },
+   {
+    "hts": "0306950020",
+    "name": "SHRIMP SHELL-ON DRIED/SALTED/BRINE"
+   },
+   {
+    "hts": "0306950040",
+    "name": "SHRIMP PEELED DRIED/SALTED/BRINE"
+   }
+  ],
+  "prepared": [
+   {
+    "hts": "1605210500",
+    "name": "SHRIMP PRODUCTS PREPARED DINNERS NOT IN ATC"
+   },
+   {
+    "hts": "1605211020",
+    "name": "SHRIMP BREADED FROZEN"
+   },
+   {
+    "hts": "1605211030",
+    "name": "SHRIMP FROZEN OTHER PREPARATIONS"
+   },
+   {
+    "hts": "1605211050",
+    "name": "SHRIMP OTHER PREPARATIONS"
+   },
+   {
+    "hts": "1605290500",
+    "name": "SHRIMP PRODUCTS PREPARED DINNERS IN ATC"
+   },
+   {
+    "hts": "1605291010",
+    "name": "SHRIMP FROZEN IN ATC"
+   },
+   {
+    "hts": "1605291040",
+    "name": "SHRIMP CANNED"
+   }
+  ]
+ },
+ "records": [
+  {
+   "month": "2023-01",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 162512042,
+   "kg": 16755512
+  },
+  {
+   "month": "2023-01",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 424778424,
+   "kg": 52278833
+  },
+  {
+   "month": "2023-01",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 9281068,
+   "kg": 970854
+  },
+  {
+   "month": "2023-01",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 114317338,
+   "kg": 17746876
+  },
+  {
+   "month": "2023-01",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 46429750,
+   "kg": 5366035
+  },
+  {
+   "month": "2023-01",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 74679486,
+   "kg": 8791917
+  },
+  {
+   "month": "2023-01",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 49695636,
+   "kg": 4603765
+  },
+  {
+   "month": "2023-01",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 159697640,
+   "kg": 19893007
+  },
+  {
+   "month": "2023-01",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 28058849,
+   "kg": 2926545
+  },
+  {
+   "month": "2023-01",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 12660857,
+   "kg": 972953
+  },
+  {
+   "month": "2023-02",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 99940596,
+   "kg": 10809444
+  },
+  {
+   "month": "2023-02",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 329020755,
+   "kg": 42243616
+  },
+  {
+   "month": "2023-02",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 3199004,
+   "kg": 353049
+  },
+  {
+   "month": "2023-02",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 98130090,
+   "kg": 15028983
+  },
+  {
+   "month": "2023-02",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 30029127,
+   "kg": 3677918
+  },
+  {
+   "month": "2023-02",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 53536324,
+   "kg": 6741467
+  },
+  {
+   "month": "2023-02",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 33149716,
+   "kg": 3349951
+  },
+  {
+   "month": "2023-02",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 123867323,
+   "kg": 16217550
+  },
+  {
+   "month": "2023-02",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 17593920,
+   "kg": 1858228
+  },
+  {
+   "month": "2023-02",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 7753102,
+   "kg": 565169
+  },
+  {
+   "month": "2023-03",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 121595339,
+   "kg": 13100853
+  },
+  {
+   "month": "2023-03",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 364258835,
+   "kg": 45868012
+  },
+  {
+   "month": "2023-03",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7390640,
+   "kg": 835567
+  },
+  {
+   "month": "2023-03",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 112222209,
+   "kg": 16623201
+  },
+  {
+   "month": "2023-03",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 39393631,
+   "kg": 5055864
+  },
+  {
+   "month": "2023-03",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 68644526,
+   "kg": 8545830
+  },
+  {
+   "month": "2023-03",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 29796757,
+   "kg": 2969268
+  },
+  {
+   "month": "2023-03",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 119619289,
+   "kg": 15733909
+  },
+  {
+   "month": "2023-03",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 24214295,
+   "kg": 2275146
+  },
+  {
+   "month": "2023-03",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 7512311,
+   "kg": 570503
+  },
+  {
+   "month": "2023-04",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 116119995,
+   "kg": 12746211
+  },
+  {
+   "month": "2023-04",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 345291097,
+   "kg": 43520656
+  },
+  {
+   "month": "2023-04",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5766435,
+   "kg": 673887
+  },
+  {
+   "month": "2023-04",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 86747852,
+   "kg": 12884892
+  },
+  {
+   "month": "2023-04",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 35765665,
+   "kg": 4435656
+  },
+  {
+   "month": "2023-04",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 62926183,
+   "kg": 7871483
+  },
+  {
+   "month": "2023-04",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 34065498,
+   "kg": 3480982
+  },
+  {
+   "month": "2023-04",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 134459412,
+   "kg": 17970006
+  },
+  {
+   "month": "2023-04",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 26729138,
+   "kg": 2696702
+  },
+  {
+   "month": "2023-04",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 12854683,
+   "kg": 968277
+  },
+  {
+   "month": "2023-05",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 121115491,
+   "kg": 13189035
+  },
+  {
+   "month": "2023-05",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 402452193,
+   "kg": 49211985
+  },
+  {
+   "month": "2023-05",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5461904,
+   "kg": 619061
+  },
+  {
+   "month": "2023-05",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 108204519,
+   "kg": 15970706
+  },
+  {
+   "month": "2023-05",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 37647756,
+   "kg": 4860769
+  },
+  {
+   "month": "2023-05",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 73419982,
+   "kg": 8932259
+  },
+  {
+   "month": "2023-05",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 30301200,
+   "kg": 2954680
+  },
+  {
+   "month": "2023-05",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 148172220,
+   "kg": 18812664
+  },
+  {
+   "month": "2023-05",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 30238271,
+   "kg": 3071211
+  },
+  {
+   "month": "2023-05",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 21446482,
+   "kg": 1663310
+  },
+  {
+   "month": "2023-06",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 124896408,
+   "kg": 13708028
+  },
+  {
+   "month": "2023-06",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 386296118,
+   "kg": 48260475
+  },
+  {
+   "month": "2023-06",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 4816340,
+   "kg": 592546
+  },
+  {
+   "month": "2023-06",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 114953011,
+   "kg": 16452844
+  },
+  {
+   "month": "2023-06",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 29164225,
+   "kg": 3745101
+  },
+  {
+   "month": "2023-06",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 51593851,
+   "kg": 6347909
+  },
+  {
+   "month": "2023-06",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 37188293,
+   "kg": 3928564
+  },
+  {
+   "month": "2023-06",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 146280711,
+   "kg": 19345736
+  },
+  {
+   "month": "2023-06",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 33262247,
+   "kg": 3424707
+  },
+  {
+   "month": "2023-06",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 26737848,
+   "kg": 2178279
+  },
+  {
+   "month": "2023-07",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 150752859,
+   "kg": 16414027
+  },
+  {
+   "month": "2023-07",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 420542729,
+   "kg": 53087364
+  },
+  {
+   "month": "2023-07",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7630479,
+   "kg": 907554
+  },
+  {
+   "month": "2023-07",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 120266822,
+   "kg": 17665352
+  },
+  {
+   "month": "2023-07",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 34571946,
+   "kg": 4392736
+  },
+  {
+   "month": "2023-07",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 58867008,
+   "kg": 7011560
+  },
+  {
+   "month": "2023-07",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 43968767,
+   "kg": 4730351
+  },
+  {
+   "month": "2023-07",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 165225777,
+   "kg": 21910359
+  },
+  {
+   "month": "2023-07",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 39747729,
+   "kg": 3981540
+  },
+  {
+   "month": "2023-07",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 33677676,
+   "kg": 2885246
+  },
+  {
+   "month": "2023-08",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 158325919,
+   "kg": 17073015
+  },
+  {
+   "month": "2023-08",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 441264782,
+   "kg": 56544287
+  },
+  {
+   "month": "2023-08",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 8323875,
+   "kg": 974282
+  },
+  {
+   "month": "2023-08",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 115157315,
+   "kg": 17602548
+  },
+  {
+   "month": "2023-08",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 41109449,
+   "kg": 5130323
+  },
+  {
+   "month": "2023-08",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 56679691,
+   "kg": 6604858
+  },
+  {
+   "month": "2023-08",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 45989086,
+   "kg": 4829978
+  },
+  {
+   "month": "2023-08",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 190820091,
+   "kg": 25582272
+  },
+  {
+   "month": "2023-08",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 35212117,
+   "kg": 3498590
+  },
+  {
+   "month": "2023-08",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 37166154,
+   "kg": 3288319
+  },
+  {
+   "month": "2023-09",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 152203091,
+   "kg": 16049930
+  },
+  {
+   "month": "2023-09",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 427208076,
+   "kg": 54676864
+  },
+  {
+   "month": "2023-09",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 6484960,
+   "kg": 745574
+  },
+  {
+   "month": "2023-09",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 119452999,
+   "kg": 17758646
+  },
+  {
+   "month": "2023-09",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 31801820,
+   "kg": 3954337
+  },
+  {
+   "month": "2023-09",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 46169447,
+   "kg": 5602313
+  },
+  {
+   "month": "2023-09",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 46568078,
+   "kg": 4788360
+  },
+  {
+   "month": "2023-09",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 179778697,
+   "kg": 24203853
+  },
+  {
+   "month": "2023-09",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 38224968,
+   "kg": 3820578
+  },
+  {
+   "month": "2023-09",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 36772823,
+   "kg": 3234477
+  },
+  {
+   "month": "2023-10",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 161461062,
+   "kg": 17933559
+  },
+  {
+   "month": "2023-10",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 448276313,
+   "kg": 58435611
+  },
+  {
+   "month": "2023-10",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5496967,
+   "kg": 635627
+  },
+  {
+   "month": "2023-10",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 118625460,
+   "kg": 17698997
+  },
+  {
+   "month": "2023-10",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 37143116,
+   "kg": 4868524
+  },
+  {
+   "month": "2023-10",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 62347931,
+   "kg": 8140149
+  },
+  {
+   "month": "2023-10",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 43630035,
+   "kg": 4821546
+  },
+  {
+   "month": "2023-10",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 182162049,
+   "kg": 25038243
+  },
+  {
+   "month": "2023-10",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 39802398,
+   "kg": 4002251
+  },
+  {
+   "month": "2023-10",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 31577695,
+   "kg": 2752848
+  },
+  {
+   "month": "2023-11",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 153575614,
+   "kg": 17282798
+  },
+  {
+   "month": "2023-11",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 413423318,
+   "kg": 53552396
+  },
+  {
+   "month": "2023-11",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5689921,
+   "kg": 671505
+  },
+  {
+   "month": "2023-11",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 100151313,
+   "kg": 14964333
+  },
+  {
+   "month": "2023-11",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 39618272,
+   "kg": 5242708
+  },
+  {
+   "month": "2023-11",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 58235055,
+   "kg": 7816230
+  },
+  {
+   "month": "2023-11",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 49394152,
+   "kg": 5277943
+  },
+  {
+   "month": "2023-11",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 164564374,
+   "kg": 22820898
+  },
+  {
+   "month": "2023-11",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 31593366,
+   "kg": 3270443
+  },
+  {
+   "month": "2023-11",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 29437181,
+   "kg": 2682207
+  },
+  {
+   "month": "2023-12",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 139306791,
+   "kg": 16121082
+  },
+  {
+   "month": "2023-12",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 376601304,
+   "kg": 49345691
+  },
+  {
+   "month": "2023-12",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 8116515,
+   "kg": 933084
+  },
+  {
+   "month": "2023-12",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 108007685,
+   "kg": 16605471
+  },
+  {
+   "month": "2023-12",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 41896269,
+   "kg": 5424781
+  },
+  {
+   "month": "2023-12",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 57683042,
+   "kg": 7697822
+  },
+  {
+   "month": "2023-12",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 39213784,
+   "kg": 4330295
+  },
+  {
+   "month": "2023-12",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 135346038,
+   "kg": 18511989
+  },
+  {
+   "month": "2023-12",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 28088721,
+   "kg": 3007454
+  },
+  {
+   "month": "2023-12",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 20354226,
+   "kg": 1928638
+  },
+  {
+   "month": "2024-01",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 115924363,
+   "kg": 13512763
+  },
+  {
+   "month": "2024-01",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 346436790,
+   "kg": 46116635
+  },
+  {
+   "month": "2024-01",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 8227225,
+   "kg": 943101
+  },
+  {
+   "month": "2024-01",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 109393920,
+   "kg": 16704425
+  },
+  {
+   "month": "2024-01",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 34368233,
+   "kg": 4574548
+  },
+  {
+   "month": "2024-01",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 50105027,
+   "kg": 6812350
+  },
+  {
+   "month": "2024-01",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 30837602,
+   "kg": 3392198
+  },
+  {
+   "month": "2024-01",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 119877574,
+   "kg": 16662699
+  },
+  {
+   "month": "2024-01",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 22599771,
+   "kg": 2460044
+  },
+  {
+   "month": "2024-01",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 13116598,
+   "kg": 1228123
+  },
+  {
+   "month": "2024-02",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 104498324,
+   "kg": 12245648
+  },
+  {
+   "month": "2024-02",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 352039059,
+   "kg": 47421947
+  },
+  {
+   "month": "2024-02",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7917605,
+   "kg": 909271
+  },
+  {
+   "month": "2024-02",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 105168311,
+   "kg": 16001334
+  },
+  {
+   "month": "2024-02",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 30069557,
+   "kg": 3963607
+  },
+  {
+   "month": "2024-02",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 43456966,
+   "kg": 6049755
+  },
+  {
+   "month": "2024-02",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 31456239,
+   "kg": 3515538
+  },
+  {
+   "month": "2024-02",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 144793571,
+   "kg": 20261727
+  },
+  {
+   "month": "2024-02",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 20858484,
+   "kg": 2333269
+  },
+  {
+   "month": "2024-02",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 14626079,
+   "kg": 1326581
+  },
+  {
+   "month": "2024-03",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 102487857,
+   "kg": 11893529
+  },
+  {
+   "month": "2024-03",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 379355706,
+   "kg": 51601335
+  },
+  {
+   "month": "2024-03",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7520172,
+   "kg": 853425
+  },
+  {
+   "month": "2024-03",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 140587503,
+   "kg": 20900799
+  },
+  {
+   "month": "2024-03",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 29395865,
+   "kg": 3839138
+  },
+  {
+   "month": "2024-03",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 41957904,
+   "kg": 5676407
+  },
+  {
+   "month": "2024-03",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 30698642,
+   "kg": 3473279
+  },
+  {
+   "month": "2024-03",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 137659622,
+   "kg": 19839145
+  },
+  {
+   "month": "2024-03",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 20245357,
+   "kg": 2153007
+  },
+  {
+   "month": "2024-03",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 19070838,
+   "kg": 1696647
+  },
+  {
+   "month": "2024-04",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 112285407,
+   "kg": 13044397
+  },
+  {
+   "month": "2024-04",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 285310501,
+   "kg": 37856861
+  },
+  {
+   "month": "2024-04",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 3811348,
+   "kg": 472973
+  },
+  {
+   "month": "2024-04",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 63667231,
+   "kg": 9407840
+  },
+  {
+   "month": "2024-04",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 32309480,
+   "kg": 4300462
+  },
+  {
+   "month": "2024-04",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 46211840,
+   "kg": 6089567
+  },
+  {
+   "month": "2024-04",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 32813965,
+   "kg": 3735275
+  },
+  {
+   "month": "2024-04",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 119817653,
+   "kg": 17430239
+  },
+  {
+   "month": "2024-04",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 25276860,
+   "kg": 2610534
+  },
+  {
+   "month": "2024-04",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 14377318,
+   "kg": 1460197
+  },
+  {
+   "month": "2024-05",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 118179575,
+   "kg": 13924502
+  },
+  {
+   "month": "2024-05",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 368496768,
+   "kg": 50048745
+  },
+  {
+   "month": "2024-05",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5428894,
+   "kg": 681195
+  },
+  {
+   "month": "2024-05",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 119756846,
+   "kg": 18449212
+  },
+  {
+   "month": "2024-05",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 36054051,
+   "kg": 4704790
+  },
+  {
+   "month": "2024-05",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 52874209,
+   "kg": 7029914
+  },
+  {
+   "month": "2024-05",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 31910090,
+   "kg": 3611866
+  },
+  {
+   "month": "2024-05",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 132138772,
+   "kg": 18659372
+  },
+  {
+   "month": "2024-05",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 26479279,
+   "kg": 2942608
+  },
+  {
+   "month": "2024-05",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 20907545,
+   "kg": 2185420
+  },
+  {
+   "month": "2024-06",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 109694809,
+   "kg": 12456397
+  },
+  {
+   "month": "2024-06",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 308527272,
+   "kg": 40902030
+  },
+  {
+   "month": "2024-06",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 4817147,
+   "kg": 601733
+  },
+  {
+   "month": "2024-06",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 87691945,
+   "kg": 13008054
+  },
+  {
+   "month": "2024-06",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 28368118,
+   "kg": 3715061
+  },
+  {
+   "month": "2024-06",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 41119647,
+   "kg": 5476733
+  },
+  {
+   "month": "2024-06",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 25656195,
+   "kg": 2693305
+  },
+  {
+   "month": "2024-06",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 122737129,
+   "kg": 17129652
+  },
+  {
+   "month": "2024-06",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 31376144,
+   "kg": 3261501
+  },
+  {
+   "month": "2024-06",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 18549995,
+   "kg": 1870230
+  },
+  {
+   "month": "2024-07",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 124055733,
+   "kg": 14215602
+  },
+  {
+   "month": "2024-07",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 357716133,
+   "kg": 46997513
+  },
+  {
+   "month": "2024-07",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 3890964,
+   "kg": 476926
+  },
+  {
+   "month": "2024-07",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 85355408,
+   "kg": 12436181
+  },
+  {
+   "month": "2024-07",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 28339843,
+   "kg": 3792580
+  },
+  {
+   "month": "2024-07",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 50033712,
+   "kg": 6510416
+  },
+  {
+   "month": "2024-07",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 37356498,
+   "kg": 4156429
+  },
+  {
+   "month": "2024-07",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 163110858,
+   "kg": 22573026
+  },
+  {
+   "month": "2024-07",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 33001784,
+   "kg": 3537725
+  },
+  {
+   "month": "2024-07",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 23102351,
+   "kg": 2252788
+  },
+  {
+   "month": "2024-08",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 131380983,
+   "kg": 14414201
+  },
+  {
+   "month": "2024-08",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 403793730,
+   "kg": 51885148
+  },
+  {
+   "month": "2024-08",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 4715749,
+   "kg": 555671
+  },
+  {
+   "month": "2024-08",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 102483956,
+   "kg": 14906000
+  },
+  {
+   "month": "2024-08",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 33740068,
+   "kg": 4442443
+  },
+  {
+   "month": "2024-08",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 50601590,
+   "kg": 6502962
+  },
+  {
+   "month": "2024-08",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 34198938,
+   "kg": 3598737
+  },
+  {
+   "month": "2024-08",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 168861425,
+   "kg": 22703222
+  },
+  {
+   "month": "2024-08",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 41692525,
+   "kg": 4067988
+  },
+  {
+   "month": "2024-08",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 38671505,
+   "kg": 3678667
+  },
+  {
+   "month": "2024-09",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 151828270,
+   "kg": 16628571
+  },
+  {
+   "month": "2024-09",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 420321452,
+   "kg": 54507860
+  },
+  {
+   "month": "2024-09",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5520442,
+   "kg": 632638
+  },
+  {
+   "month": "2024-09",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 100034700,
+   "kg": 14752364
+  },
+  {
+   "month": "2024-09",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 29075196,
+   "kg": 3816200
+  },
+  {
+   "month": "2024-09",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 53561389,
+   "kg": 7040715
+  },
+  {
+   "month": "2024-09",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 45779441,
+   "kg": 4712040
+  },
+  {
+   "month": "2024-09",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 186195058,
+   "kg": 24912377
+  },
+  {
+   "month": "2024-09",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 45895667,
+   "kg": 4796899
+  },
+  {
+   "month": "2024-09",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 37703013,
+   "kg": 3738365
+  },
+  {
+   "month": "2024-10",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 166888112,
+   "kg": 18815901
+  },
+  {
+   "month": "2024-10",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 440940427,
+   "kg": 55882672
+  },
+  {
+   "month": "2024-10",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 6053347,
+   "kg": 703981
+  },
+  {
+   "month": "2024-10",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 94898870,
+   "kg": 13777752
+  },
+  {
+   "month": "2024-10",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 35766828,
+   "kg": 4881458
+  },
+  {
+   "month": "2024-10",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 62820628,
+   "kg": 8258746
+  },
+  {
+   "month": "2024-10",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 46411994,
+   "kg": 5167045
+  },
+  {
+   "month": "2024-10",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 192647463,
+   "kg": 25290069
+  },
+  {
+   "month": "2024-10",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 48699607,
+   "kg": 4983993
+  },
+  {
+   "month": "2024-10",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 37902119,
+   "kg": 3444051
+  },
+  {
+   "month": "2024-11",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 173793521,
+   "kg": 18931441
+  },
+  {
+   "month": "2024-11",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 429108279,
+   "kg": 52850369
+  },
+  {
+   "month": "2024-11",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 3284003,
+   "kg": 367476
+  },
+  {
+   "month": "2024-11",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 95129032,
+   "kg": 13006659
+  },
+  {
+   "month": "2024-11",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 39859245,
+   "kg": 5057909
+  },
+  {
+   "month": "2024-11",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 74490563,
+   "kg": 9550196
+  },
+  {
+   "month": "2024-11",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 50836961,
+   "kg": 5589364
+  },
+  {
+   "month": "2024-11",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 167723243,
+   "kg": 21512476
+  },
+  {
+   "month": "2024-11",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 47472061,
+   "kg": 4744982
+  },
+  {
+   "month": "2024-11",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 29212215,
+   "kg": 2694992
+  },
+  {
+   "month": "2024-12",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 160202621,
+   "kg": 17698485
+  },
+  {
+   "month": "2024-12",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 403636311,
+   "kg": 48951796
+  },
+  {
+   "month": "2024-12",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 9265529,
+   "kg": 1033688
+  },
+  {
+   "month": "2024-12",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 114291800,
+   "kg": 15457337
+  },
+  {
+   "month": "2024-12",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 36873244,
+   "kg": 4779504
+  },
+  {
+   "month": "2024-12",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 64689759,
+   "kg": 7937987
+  },
+  {
+   "month": "2024-12",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 46548262,
+   "kg": 4986700
+  },
+  {
+   "month": "2024-12",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 147128840,
+   "kg": 18726854
+  },
+  {
+   "month": "2024-12",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 37529757,
+   "kg": 3818816
+  },
+  {
+   "month": "2024-12",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 23185087,
+   "kg": 2008007
+  },
+  {
+   "month": "2025-01",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 154449604,
+   "kg": 17070441
+  },
+  {
+   "month": "2025-01",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 449596039,
+   "kg": 54341074
+  },
+  {
+   "month": "2025-01",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 3610520,
+   "kg": 406948
+  },
+  {
+   "month": "2025-01",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 109535132,
+   "kg": 14893858
+  },
+  {
+   "month": "2025-01",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 32471658,
+   "kg": 4031999
+  },
+  {
+   "month": "2025-01",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 61966347,
+   "kg": 7501887
+  },
+  {
+   "month": "2025-01",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 61311065,
+   "kg": 6656117
+  },
+  {
+   "month": "2025-01",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 191403062,
+   "kg": 24508562
+  },
+  {
+   "month": "2025-01",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 29467259,
+   "kg": 3078601
+  },
+  {
+   "month": "2025-01",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 21304357,
+   "kg": 1884269
+  },
+  {
+   "month": "2025-02",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 129325138,
+   "kg": 14850095
+  },
+  {
+   "month": "2025-02",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 401549590,
+   "kg": 49294856
+  },
+  {
+   "month": "2025-02",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7424898,
+   "kg": 878750
+  },
+  {
+   "month": "2025-02",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 123573980,
+   "kg": 16925384
+  },
+  {
+   "month": "2025-02",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 32232005,
+   "kg": 3984357
+  },
+  {
+   "month": "2025-02",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 53351327,
+   "kg": 6484790
+  },
+  {
+   "month": "2025-02",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 43937401,
+   "kg": 5097709
+  },
+  {
+   "month": "2025-02",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 150634428,
+   "kg": 19543419
+  },
+  {
+   "month": "2025-02",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 23069721,
+   "kg": 2469978
+  },
+  {
+   "month": "2025-02",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 14834299,
+   "kg": 1219957
+  },
+  {
+   "month": "2025-03",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 140115110,
+   "kg": 15338274
+  },
+  {
+   "month": "2025-03",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 436552146,
+   "kg": 54875563
+  },
+  {
+   "month": "2025-03",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 8028688,
+   "kg": 905467
+  },
+  {
+   "month": "2025-03",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 151572560,
+   "kg": 21398116
+  },
+  {
+   "month": "2025-03",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 40839626,
+   "kg": 4965895
+  },
+  {
+   "month": "2025-03",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 61943453,
+   "kg": 7597281
+  },
+  {
+   "month": "2025-03",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 44031859,
+   "kg": 4864308
+  },
+  {
+   "month": "2025-03",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 154686244,
+   "kg": 20072921
+  },
+  {
+   "month": "2025-03",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 25846470,
+   "kg": 2567333
+  },
+  {
+   "month": "2025-03",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 11777602,
+   "kg": 1056386
+  },
+  {
+   "month": "2025-04",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 145842042,
+   "kg": 15908126
+  },
+  {
+   "month": "2025-04",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 440028877,
+   "kg": 54232505
+  },
+  {
+   "month": "2025-04",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7627795,
+   "kg": 822139
+  },
+  {
+   "month": "2025-04",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 140650969,
+   "kg": 19129865
+  },
+  {
+   "month": "2025-04",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 44156694,
+   "kg": 5429312
+  },
+  {
+   "month": "2025-04",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 70546165,
+   "kg": 8495685
+  },
+  {
+   "month": "2025-04",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 48055802,
+   "kg": 5186755
+  },
+  {
+   "month": "2025-04",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 167177280,
+   "kg": 21424464
+  },
+  {
+   "month": "2025-04",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 28287252,
+   "kg": 2743807
+  },
+  {
+   "month": "2025-04",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 14135775,
+   "kg": 1202038
+  },
+  {
+   "month": "2025-05",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 123961130,
+   "kg": 13474607
+  },
+  {
+   "month": "2025-05",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 414465451,
+   "kg": 51569684
+  },
+  {
+   "month": "2025-05",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7940038,
+   "kg": 912570
+  },
+  {
+   "month": "2025-05",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 136193556,
+   "kg": 18859962
+  },
+  {
+   "month": "2025-05",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 28024081,
+   "kg": 3425998
+  },
+  {
+   "month": "2025-05",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 49517178,
+   "kg": 5822752
+  },
+  {
+   "month": "2025-05",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 41015759,
+   "kg": 4540823
+  },
+  {
+   "month": "2025-05",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 162574194,
+   "kg": 21362214
+  },
+  {
+   "month": "2025-05",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 33076320,
+   "kg": 3183145
+  },
+  {
+   "month": "2025-05",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 20801199,
+   "kg": 1734295
+  },
+  {
+   "month": "2025-06",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 161239822,
+   "kg": 17331392
+  },
+  {
+   "month": "2025-06",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 451971875,
+   "kg": 55431172
+  },
+  {
+   "month": "2025-06",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5535805,
+   "kg": 625179
+  },
+  {
+   "month": "2025-06",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 124695486,
+   "kg": 17332436
+  },
+  {
+   "month": "2025-06",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 38670019,
+   "kg": 4984843
+  },
+  {
+   "month": "2025-06",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 68083749,
+   "kg": 8234522
+  },
+  {
+   "month": "2025-06",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 47775627,
+   "kg": 4991685
+  },
+  {
+   "month": "2025-06",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 181751081,
+   "kg": 23585802
+  },
+  {
+   "month": "2025-06",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 47888877,
+   "kg": 4672719
+  },
+  {
+   "month": "2025-06",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 38992873,
+   "kg": 3117264
+  },
+  {
+   "month": "2025-07",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 137587056,
+   "kg": 15429436
+  },
+  {
+   "month": "2025-07",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 457866777,
+   "kg": 56922144
+  },
+  {
+   "month": "2025-07",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5850783,
+   "kg": 671244
+  },
+  {
+   "month": "2025-07",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 125053027,
+   "kg": 17477979
+  },
+  {
+   "month": "2025-07",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 38714916,
+   "kg": 4894928
+  },
+  {
+   "month": "2025-07",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 65236034,
+   "kg": 7809209
+  },
+  {
+   "month": "2025-07",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 47049504,
+   "kg": 5029306
+  },
+  {
+   "month": "2025-07",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 198781370,
+   "kg": 25687847
+  },
+  {
+   "month": "2025-07",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 28172778,
+   "kg": 2940036
+  },
+  {
+   "month": "2025-07",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 20141333,
+   "kg": 1681563
+  },
+  {
+   "month": "2025-08",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 121623242,
+   "kg": 13025208
+  },
+  {
+   "month": "2025-08",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 378983742,
+   "kg": 47525924
+  },
+  {
+   "month": "2025-08",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 6137917,
+   "kg": 711721
+  },
+  {
+   "month": "2025-08",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 111158051,
+   "kg": 15411656
+  },
+  {
+   "month": "2025-08",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 27540096,
+   "kg": 3538552
+  },
+  {
+   "month": "2025-08",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 40707519,
+   "kg": 4899841
+  },
+  {
+   "month": "2025-08",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 48574829,
+   "kg": 4943849
+  },
+  {
+   "month": "2025-08",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 166488036,
+   "kg": 21606052
+  },
+  {
+   "month": "2025-08",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 21987223,
+   "kg": 2220875
+  },
+  {
+   "month": "2025-08",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 23180393,
+   "kg": 1947715
+  },
+  {
+   "month": "2025-09",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 132832657,
+   "kg": 14349609
+  },
+  {
+   "month": "2025-09",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 394742853,
+   "kg": 49071323
+  },
+  {
+   "month": "2025-09",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7003498,
+   "kg": 814760
+  },
+  {
+   "month": "2025-09",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 131644664,
+   "kg": 17954922
+  },
+  {
+   "month": "2025-09",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 25674985,
+   "kg": 3351596
+  },
+  {
+   "month": "2025-09",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 35439811,
+   "kg": 4108440
+  },
+  {
+   "month": "2025-09",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 47465763,
+   "kg": 5086383
+  },
+  {
+   "month": "2025-09",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 164551943,
+   "kg": 21287726
+  },
+  {
+   "month": "2025-09",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 34075017,
+   "kg": 3165593
+  },
+  {
+   "month": "2025-09",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 29981812,
+   "kg": 2395734
+  },
+  {
+   "month": "2025-10",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 133744410,
+   "kg": 13917327
+  },
+  {
+   "month": "2025-10",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 364388486,
+   "kg": 43840911
+  },
+  {
+   "month": "2025-10",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7104997,
+   "kg": 817301
+  },
+  {
+   "month": "2025-10",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 155205830,
+   "kg": 21102082
+  },
+  {
+   "month": "2025-10",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 26713767,
+   "kg": 3315356
+  },
+  {
+   "month": "2025-10",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 43002067,
+   "kg": 5163597
+  },
+  {
+   "month": "2025-10",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 28942954,
+   "kg": 2890462
+  },
+  {
+   "month": "2025-10",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 77771643,
+   "kg": 9550600
+  },
+  {
+   "month": "2025-10",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 41558309,
+   "kg": 3849637
+  },
+  {
+   "month": "2025-10",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 29858064,
+   "kg": 2397834
+  },
+  {
+   "month": "2025-11",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 145625949,
+   "kg": 14467886
+  },
+  {
+   "month": "2025-11",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 399554948,
+   "kg": 45749045
+  },
+  {
+   "month": "2025-11",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 6776851,
+   "kg": 763342
+  },
+  {
+   "month": "2025-11",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 152388658,
+   "kg": 19706314
+  },
+  {
+   "month": "2025-11",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 23724586,
+   "kg": 2821474
+  },
+  {
+   "month": "2025-11",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 38756192,
+   "kg": 4657335
+  },
+  {
+   "month": "2025-11",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 43956803,
+   "kg": 4243865
+  },
+  {
+   "month": "2025-11",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 109880932,
+   "kg": 12872145
+  },
+  {
+   "month": "2025-11",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 47371967,
+   "kg": 4294546
+  },
+  {
+   "month": "2025-11",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 43965796,
+   "kg": 3715720
+  },
+  {
+   "month": "2025-12",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 144392111,
+   "kg": 14256644
+  },
+  {
+   "month": "2025-12",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 406088127,
+   "kg": 45725539
+  },
+  {
+   "month": "2025-12",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 9998025,
+   "kg": 1000854
+  },
+  {
+   "month": "2025-12",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 161359706,
+   "kg": 21054668
+  },
+  {
+   "month": "2025-12",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 10502578,
+   "kg": 1216678
+  },
+  {
+   "month": "2025-12",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 21809022,
+   "kg": 2408199
+  },
+  {
+   "month": "2025-12",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 54758540,
+   "kg": 4989770
+  },
+  {
+   "month": "2025-12",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 127198414,
+   "kg": 13954448
+  },
+  {
+   "month": "2025-12",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 37627281,
+   "kg": 3881070
+  },
+  {
+   "month": "2025-12",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 30914874,
+   "kg": 2943050
+  },
+  {
+   "month": "2026-01",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 147658951,
+   "kg": 15883200
+  },
+  {
+   "month": "2026-01",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 434514107,
+   "kg": 49248146
+  },
+  {
+   "month": "2026-01",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 6187542,
+   "kg": 673721
+  },
+  {
+   "month": "2026-01",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 145608581,
+   "kg": 18948154
+  },
+  {
+   "month": "2026-01",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 31854185,
+   "kg": 3751983
+  },
+  {
+   "month": "2026-01",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 75380692,
+   "kg": 8595532
+  },
+  {
+   "month": "2026-01",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 48801490,
+   "kg": 5202544
+  },
+  {
+   "month": "2026-01",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 137463855,
+   "kg": 15447257
+  },
+  {
+   "month": "2026-01",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 25999356,
+   "kg": 2979613
+  },
+  {
+   "month": "2026-01",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 13496302,
+   "kg": 1277249
+  },
+  {
+   "month": "2026-02",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 124745845,
+   "kg": 14881366
+  },
+  {
+   "month": "2026-02",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 366227566,
+   "kg": 48638549
+  },
+  {
+   "month": "2026-02",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7527288,
+   "kg": 902962
+  },
+  {
+   "month": "2026-02",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 154708346,
+   "kg": 21031144
+  },
+  {
+   "month": "2026-02",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 33529099,
+   "kg": 3978302
+  },
+  {
+   "month": "2026-02",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 61367092,
+   "kg": 6952034
+  },
+  {
+   "month": "2026-02",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 36945465,
+   "kg": 4915559
+  },
+  {
+   "month": "2026-02",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 90302250,
+   "kg": 15901701
+  },
+  {
+   "month": "2026-02",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 25548407,
+   "kg": 2976226
+  },
+  {
+   "month": "2026-02",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 9687778,
+   "kg": 746174
+  },
+  {
+   "month": "2026-03",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 112587723,
+   "kg": 12552483
+  },
+  {
+   "month": "2026-03",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 369350680,
+   "kg": 44341823
+  },
+  {
+   "month": "2026-03",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 9340940,
+   "kg": 918435
+  },
+  {
+   "month": "2026-03",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 158158102,
+   "kg": 21078984
+  },
+  {
+   "month": "2026-03",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 32258288,
+   "kg": 3735945
+  },
+  {
+   "month": "2026-03",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 67329786,
+   "kg": 7713432
+  },
+  {
+   "month": "2026-03",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 26834012,
+   "kg": 2826814
+  },
+  {
+   "month": "2026-03",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 79943092,
+   "kg": 10444958
+  },
+  {
+   "month": "2026-03",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 21809091,
+   "kg": 2775277
+  },
+  {
+   "month": "2026-03",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 5627314,
+   "kg": 359658
+  },
+  {
+   "month": "2026-04",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 110309795,
+   "kg": 12162330
+  },
+  {
+   "month": "2026-04",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 383845196,
+   "kg": 46689671
+  },
+  {
+   "month": "2026-04",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7498195,
+   "kg": 725559
+  },
+  {
+   "month": "2026-04",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 168528825,
+   "kg": 22653311
+  },
+  {
+   "month": "2026-04",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 35586641,
+   "kg": 4195574
+  },
+  {
+   "month": "2026-04",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 56520672,
+   "kg": 6351555
+  },
+  {
+   "month": "2026-04",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 27343400,
+   "kg": 2981971
+  },
+  {
+   "month": "2026-04",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 98480988,
+   "kg": 12770409
+  },
+  {
+   "month": "2026-04",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 17783139,
+   "kg": 2142007
+  },
+  {
+   "month": "2026-04",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 9584395,
+   "kg": 670371
+  },
+  {
+   "month": "2026-05",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 125896690,
+   "kg": 13861315
+  },
+  {
+   "month": "2026-05",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 436750799,
+   "kg": 55725119
+  },
+  {
+   "month": "2026-05",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 8277424,
+   "kg": 805262
+  },
+  {
+   "month": "2026-05",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 198908215,
+   "kg": 28229328
+  },
+  {
+   "month": "2026-05",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 32943075,
+   "kg": 3890844
+  },
+  {
+   "month": "2026-05",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 41635442,
+   "kg": 4588099
+  },
+  {
+   "month": "2026-05",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 41321390,
+   "kg": 4432391
+  },
+  {
+   "month": "2026-05",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 139774229,
+   "kg": 18317065
+  },
+  {
+   "month": "2026-05",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 23217461,
+   "kg": 2764512
+  },
+  {
+   "month": "2026-05",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 12467113,
+   "kg": 956947
+  },
+  {
+   "month": "2026-06",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 137768956,
+   "kg": 14976482
+  },
+  {
+   "month": "2026-06",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 475181253,
+   "kg": 59938887
+  },
+  {
+   "month": "2026-06",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 8577764,
+   "kg": 813598
+  },
+  {
+   "month": "2026-06",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 197826238,
+   "kg": 27646185
+  },
+  {
+   "month": "2026-06",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 28350158,
+   "kg": 3482352
+  },
+  {
+   "month": "2026-06",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 46185383,
+   "kg": 5282190
+  },
+  {
+   "month": "2026-06",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 46616989,
+   "kg": 5085421
+  },
+  {
+   "month": "2026-06",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 164117231,
+   "kg": 21336928
+  },
+  {
+   "month": "2026-06",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 33424114,
+   "kg": 3539551
+  },
+  {
+   "month": "2026-06",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 25343129,
+   "kg": 2143374
+  },
+  {
+   "month": "2026-07",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 131933415,
+   "kg": 14425360
+  },
+  {
+   "month": "2026-07",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 481514552,
+   "kg": 62260210
+  },
+  {
+   "month": "2026-07",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7210715,
+   "kg": 695118
+  },
+  {
+   "month": "2026-07",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 188406543,
+   "kg": 26824087
+  },
+  {
+   "month": "2026-07",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 24747024,
+   "kg": 3137675
+  },
+  {
+   "month": "2026-07",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 48641988,
+   "kg": 5620914
+  },
+  {
+   "month": "2026-07",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 44623618,
+   "kg": 4841540
+  },
+  {
+   "month": "2026-07",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 165580934,
+   "kg": 22909297
+  },
+  {
+   "month": "2026-07",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 36674069,
+   "kg": 3862810
+  },
+  {
+   "month": "2026-07",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 28870018,
+   "kg": 2371661
+  },
+  {
+   "month": "2026-08",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 144859307,
+   "kg": 16102018
+  },
+  {
+   "month": "2026-08",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 496607575,
+   "kg": 63979050
+  },
+  {
+   "month": "2026-08",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 7325345,
+   "kg": 723541
+  },
+  {
+   "month": "2026-08",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 172813871,
+   "kg": 23809869
+  },
+  {
+   "month": "2026-08",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 27217860,
+   "kg": 3505600
+  },
+  {
+   "month": "2026-08",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 54099895,
+   "kg": 6632937
+  },
+  {
+   "month": "2026-08",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 54827353,
+   "kg": 6109525
+  },
+  {
+   "month": "2026-08",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 200075040,
+   "kg": 27103013
+  },
+  {
+   "month": "2026-08",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 34404302,
+   "kg": 3703328
+  },
+  {
+   "month": "2026-08",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 15382319,
+   "kg": 1267379
+  },
+  {
+   "month": "2026-09",
+   "origin": "ALL",
+   "group": "prepared",
+   "value_usd": 141448791,
+   "kg": 15673888
+  },
+  {
+   "month": "2026-09",
+   "origin": "ALL",
+   "group": "raw",
+   "value_usd": 431105275,
+   "kg": 55503546
+  },
+  {
+   "month": "2026-09",
+   "origin": "EC",
+   "group": "prepared",
+   "value_usd": 5132131,
+   "kg": 515730
+  },
+  {
+   "month": "2026-09",
+   "origin": "EC",
+   "group": "raw",
+   "value_usd": 155923111,
+   "kg": 21666611
+  },
+  {
+   "month": "2026-09",
+   "origin": "ID",
+   "group": "prepared",
+   "value_usd": 32116150,
+   "kg": 4108469
+  },
+  {
+   "month": "2026-09",
+   "origin": "ID",
+   "group": "raw",
+   "value_usd": 56423400,
+   "kg": 7028644
+  },
+  {
+   "month": "2026-09",
+   "origin": "IN",
+   "group": "prepared",
+   "value_usd": 47918186,
+   "kg": 5482703
+  },
+  {
+   "month": "2026-09",
+   "origin": "IN",
+   "group": "raw",
+   "value_usd": 158105603,
+   "kg": 21346907
+  },
+  {
+   "month": "2026-09",
+   "origin": "VN",
+   "group": "prepared",
+   "value_usd": 35883215,
+   "kg": 3583488
+  },
+  {
+   "month": "2026-09",
+   "origin": "VN",
+   "group": "raw",
+   "value_usd": 18714348,
+   "kg": 1525748
+  }
+ ],
+ "notes": [
+  "US imports: FOSS covers 2023-01 to 2026-09 (latest month on FOSS at retrieval); 45 months x 5 origins x 2 groups = 450 records, no gaps. ALL = sum over every origin country.",
+  "US Census API (api.census.gov) was blocked by Cloudflare from this machine, so FOSS (which republishes Census import data at HTS10) was used as primary.",
+  "Group 'raw' = HTS 0306.16 (cold-water frozen), 0306.17 (warm-water frozen, shell-on by count size and peeled, farmed/wild), 0306.35/0306.36 (fresh), 0306.95 (dried/salted/brine). Cooked-in-shell shrimp is classified within 0306.16/0306.17 in the HTS, so it is included there; FOSS does not split it out.",
+  "Group 'prepared' = HTS 1605.21 and 1605.29 (breaded frozen, other frozen preparations, other preparations, canned, frozen in ATC, plus 'shrimp products prepared dinners' 1605.21.05/1605.29.05). FOSS classifies the two 'prepared dinners' codes under 'prepared meals'; they are small (~$66M over 2023-2026) and kept in 'prepared'."
+ ]
+}

@@ -16,6 +16,8 @@
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/seafood-public-data.js?v=4b3507c9d440" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
+<script src="../data/shrimp-market.js?v=55c7759d1fa8" defer></script>
+<script src="app/shrimp-market.js?v=42fd60071209" defer></script>
 <script src="app/seafood-dashboard.js?v=d49c516c1387" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
@@ -49,13 +51,14 @@
 <script src="app/chart-source.js?v=0206898981ec" defer></script>
 <script src="../data/seafood-news.js?v=a742fbccb7a3" defer></script>
 <script src="app/seafood-news.js?v=d6ba1fa9601c" defer></script>
+<link rel="stylesheet" href="app/shrimp-market.css?v=530b9d8194bd">
 <link rel="stylesheet" href="app/shrimp-chain.css?v=f8926c294d57">
-<script src="app/seafood-frame.js?v=32919cf77b0f" defer></script>
+<script src="app/seafood-frame.js?v=84823b7a980c" defer></script>
 <script src="app/legal-config.js?v=4a507df4c472" defer></script>
 <script src="app/sector-legal.js?v=925a6f95a819" defer></script>
 <link rel="stylesheet" href="app/seafood-frame.css?v=a4e95386db5c">
 <link rel="stylesheet" href="app/seafood-news.css?v=0363d857b0ca">
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-nhua-tui-nhua"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-tom-thi-truong"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -204,6 +207,41 @@
     </div>
     <h3 class="subhead">Tôm</h3>
     <div class="grid two">
+      <div class="card shm-card" data-block-id="ts-70" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá nhập khẩu tôm theo nước xuất xứ</div>
+        <div class="chart-sub">USD/kg · theo tháng · Việt Nam so với Ấn Độ, Ecuador tại từng thị trường</div>
+        <div class="shm-ctls"></div>
+        <div class="shm-cv"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table></table></div></details>
+      </div>
+      <div class="card shm-card" data-block-id="ts-71" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu tôm theo nước và sản phẩm</div>
+        <div class="chart-sub">theo tháng · Việt Nam, Ấn Độ, Ecuador</div>
+        <div class="shm-ctls"></div>
+        <div class="shm-cv"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table></table></div></details>
+      </div>
+      <div class="card shm-card" data-block-id="ts-72" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Kim ngạch xuất khẩu tôm Việt Nam theo tháng</div>
+        <div class="chart-sub">triệu USD · so cùng tháng các năm</div>
+        <div class="shm-ctls"></div>
+        <div class="shm-cv"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table></table></div></details>
+      </div>
+      <div class="card shm-card" data-block-id="ts-73" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá xuất khẩu tôm Việt Nam theo thị trường</div>
+        <div class="chart-sub">USD/kg · theo tháng · đơn giá nước nhập khẩu ghi nhận hàng từ Việt Nam</div>
+        <div class="shm-ctls"></div>
+        <div class="shm-cv"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table></table></div></details>
+      </div>
+      <div class="card shm-card" data-block-id="ts-74" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá nguyên liệu thức ăn tôm</div>
+        <div class="chart-sub">bã đậu nành USD/tấn · ngô US cent/bushel · CBOT</div>
+        <div class="shm-ctls"></div>
+        <div class="shm-cv"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table></table></div></details>
+      </div>
       <div class="card" data-block-id="ts-20" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">Giá tôm thẻ nguyên liệu: Cà Mau 50 con/kg và Đồng Tháp</div>
         <div class="chart-sub">nghìn đ/kg · cuối tháng · hai vùng, hai cỡ</div>
