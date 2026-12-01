@@ -252,7 +252,8 @@ function mount(host,{sector,metric:fixed,only,compact,selected:defSel,nosave}){
   function update(){
     const v=view(),N=v.labels.length;
     state.to=Math.min(state.to,N-1);state.from=Math.min(state.from,state.to);
-    sub.textContent=fixed?(METRICS[0][2]||'')+' · '+v.labels[state.from]+' → '+v.labels[state.to]+' · bấm chú giải để thêm/bớt mã':'Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
+    sub.hidden=!!fixed;  // 02/12/2026 (người dùng): chart một chỉ tiêu không có dòng ghi chú dưới tiêu đề
+    sub.textContent=fixed?'':'Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
     [...metricRow.children].forEach(b=>{if(b.dataset.k)b.setAttribute('aria-selected',String(b.dataset.k===state.metric))});
     [...typeRow.children].forEach(b=>{const on=b.dataset.k===state.type;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     for(const [w,k] of [[aggSw,'agg'],[yoySw,'yoy']])[...w.querySelectorAll('button')].forEach(b=>{const on=b.dataset.v===String(state[k]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
