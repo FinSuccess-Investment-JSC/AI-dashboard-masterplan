@@ -202,12 +202,7 @@ function s72() {
     chart(c1.host, 'dk-fin-margin-' + m1, L, liveGroups().map(g => ({name: g.label, color: g.color, values: ratio({m: m1}, {m: 'revenue'}, scopeOf(g.id), S.mode, 100).values})), {unit: '%', digits: 1, zeroBase: false});
     foot(c1, `${MARG.find(x => x[0] === m1)[1]} = tổng lợi nhuận ÷ tổng doanh thu của khâu, ${modeName(S.mode)}; biên lọc dầu và phân phối gồm lãi/lỗ tồn kho; kỳ phủ dưới 80% số mã để trống`); }
   renders.push(draw1);
-  // Chart 2: giá dầu và crack spread, cùng trục thời gian với chart biên.
-  const c2 = card('dk-fin-driver', 'Giá dầu và crack spread (USD/thùng)', 'Bình quân theo cùng chu kỳ với chart biên bên cạnh');
-  function draw2() { const A = k => DAILY[k]?.source_url ? `<a href="${esc(DAILY[k].source_url)}" target="_blank" rel="noopener">${esc(DAILY[k].source_name || k)}</a>` : esc(k);
-    chart(c2.host, 'dk-fin-driver', E.labels(S.mode), DRV.map(([src, key, name, color]) => ({name, color, values: driverAvg(src, key, S.mode)})), {unit: 'USD/thùng', digits: 1, zeroBase: false});
-    foot(c2, `bình quân các phiên trong ${S.mode === 'q' ? 'quý' : S.mode === 'y' ? 'năm' : '4 quý gần nhất'}; crack = giá sản phẩm Singapore − dầu Dubai, chuỗi có từ ${(DAILY.singapore_cracks?.records?.[0]?.date || '').split('-').reverse().join('/')}`, `${A('brent')} (Brent), ${A('singapore_cracks')} (crack Singapore); tự tính bình quân`); }
-  renders.push(draw2);
+  // Chart 2 "Giá dầu và crack spread" bỏ 02/12/2026 theo yêu cầu người dùng (đã có ở Bức tranh ngành › 01, 04).
   // Chart cầu nối "Từ doanh thu đến lợi nhuận sau thuế" bỏ 25/11/2026 theo yêu cầu người dùng.
   // Chart 3: cơ cấu chi phí trên 100 đồng doanh thu
   const c3 = card('dk-fin-cost', 'Cơ cấu chi phí trên 100 đồng doanh thu', 'Theo khâu, kỳ chốt · giá vốn trừ khấu hao, khấu hao, bán hàng & QLDN, lãi vay, thuế, lợi nhuận còn lại');
@@ -220,7 +215,7 @@ function s72() {
     foot(c3, `${mode === 'y' ? 'năm' : 'TTM'}; khoản còn lại (thu nhập tài chính, liên kết, khác, chi phí tài chính ngoài lãi vay) không vẽ nên tổng có thể khác 100; chưa tách chi phí nhiên liệu`); }
   renders.push(draw3);
   // Chart "Khấu hao và chi phí tài trợ so với doanh thu, EBITDA" bỏ 25/11/2026 theo yêu cầu người dùng.
-  s.append(grid2(c1, c2), c3.el);
+  s.append(grid2(c1, c3));
   return s;
 }
 
@@ -449,7 +444,8 @@ function redraw() { syncUrl(); renders.forEach(f => { try { f(); } catch (e) { d
 function build(pane) {
   if (!pane || root) return; root = pane;
   style();
-  pane.append(filterBar(), kpis(), s71(), s72(), s73(), s74(), s75(), s76(), methods());
+  // 02/12/2026 (người dùng): bỏ hàng ô số đầu sub-tab (kpis) — ô bị trải mỗi ô một hàng, số đã có trong chart từng mục.
+  pane.append(filterBar(), s71(), s72(), s73(), s74(), s75(), s76(), methods());
   redraw();
 }
 function style() {
