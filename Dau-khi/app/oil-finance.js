@@ -444,8 +444,8 @@ function redraw() { syncUrl(); renders.forEach(f => { try { f(); } catch (e) { d
 function build(pane) {
   if (!pane || root) return; root = pane;
   style();
-  // 01/12/2026: trả hàng ô số đầu sub-tab (kpis) theo khung Điện (Tài chính ngành › 01 có dải KPI); 02/12 từng bỏ vì ô trải mỗi ô một hàng.
-  pane.append(filterBar(), kpis(), s71(), s72(), s73(), s74(), s75(), s76(), methods());
+  // 02/12/2026 (người dùng): bỏ hàng ô số đầu sub-tab (kpis) — ô bị trải mỗi ô một hàng, số đã có trong chart từng mục.
+  pane.append(filterBar(), s71(), s72(), s73(), s74(), s75(), s76(), methods());
   redraw();
 }
 function style() {
