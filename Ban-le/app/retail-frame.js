@@ -1,6 +1,6 @@
 /* Bán lẻ & tiêu dùng · khung 4 tab theo mẫu Điện (26/11/2026), dựng từ khung Thủy sản (Thuy-san/app/seafood-frame.js).
    Tab lớn: Tổng quan ngành (#mt1: 00 Bản đồ ngành · 01 Chuỗi giá trị theo loại hình doanh nghiệp · 02 Triển vọng; bỏ Mô hình kiếm tiền, Vị trí chu kỳ 27/11/2026; Bản tin dữ liệu ở đầu)
-          · Bức tranh ngành (#mt2: 01 Toàn ngành · 02 Bán lẻ hiện đại & điện máy · 03 Mạng lưới bán lẻ · 04 Trang sức · 05 Hàng tiêu dùng nhanh · 06 Chính sách & thuế)
+          · Bức tranh ngành (#mt2: 01 Toàn ngành · 02 Bán lẻ hiện đại & điện máy · 03 Trang sức · 04 Hàng tiêu dùng nhanh · 05 Mạng lưới bán lẻ · 06 Chính sách & thuế)
           · Tài chính ngành (#mt14: 01 Tài chính ngành · 02 Doanh nghiệp niêm yết · 03 Định giá)
           · Chủ đề nóng (#mt7, giữ research-editorial; mỗi chủ đề thêm dòng mô hình bị tác động, chỉ báo xác nhận, link chart).
    Sữa, Bia, Ô tô – Xe máy tách thành dashboard riêng (Sua/, Bia/, O-to-xe-may/) 26/11/2026; ?sub=durable cũ → Trang sức.
@@ -55,16 +55,6 @@ const TREE = {
       {q: 'Chuỗi nào tăng nhờ cửa hàng hiện hữu, chuỗi nào nhờ mở mới?', id: 'rf-q-sssg', meta: '% so cùng kỳ 9T/2026 · chỉ chuỗi công bố cả doanh thu và SSSG', take: ['bl-43'],
         after: NOTE('<b>So theo mô hình:</b> điện máy – điện thoại (MWG khối ĐMX, FPT Shop) tăng nhờ năng suất cửa hàng, nên theo dõi SSSG và biên gộp; bách hóa (Bách Hóa Xanh, WinCommerce) và nhà thuốc (Long Châu) tăng nhờ mở mới, nên theo dõi tỷ lệ cửa hàng mới hòa vốn, chi phí bán hàng/doanh thu và doanh thu/cửa hàng sau 12 tháng. <b>Còn thiếu để dựng cầu nối:</b> số cửa hàng bình quân và SSSG theo quý của Long Châu, Bách Hóa Xanh, WinCommerce. Biên gộp từng nhóm: <a href="#rf-q-gm">Tài chính ngành › Doanh nghiệp niêm yết</a>.')},
     ]},
-    {k: 'network', t: 'Mạng lưới bán lẻ', d: 'Quy mô và phân bổ 3 miền của mạng lưới cửa hàng: chuỗi niêm yết so với đối thủ cùng mô hình (bách hóa, điện máy, nhà thuốc, trang sức, mẹ & bé), theo số Bizmap.live ghi nhận.',
-      flow: [['scale', 'Quy mô', 'Chuỗi niêm yết so với đối thủ'], ['geo', 'Phân bổ', 'Bắc · Trung · Nam'], ['check', 'Kiểm chứng', 'Số công bố, ảnh chụp hằng tuần']], items: [
-      {stage: 'scale'},
-      {q: 'Chuỗi niêm yết đứng ở đâu so với đối thủ cùng mô hình?', id: 'rf-q-net-scale', meta: 'điểm bán Bizmap ghi nhận (không phải thị phần doanh thu) · chọn nhóm cạnh tranh và chuỗi ở phía trên, dùng chung cho bản đồ và bảng 3 miền', take: ['bl-70', 'bl-71', 'bl-72']},
-      {stage: 'geo'},
-      {q: 'Mạng lưới từng chuỗi dồn vào miền nào?', id: 'rf-q-net-geo', meta: 'Bắc · Trung · Nam theo 34 tỉnh/thành từ 01/07/2025 · cùng nhóm cạnh tranh đang chọn', take: ['bl-74']},
-      {stage: 'check'},
-      {q: 'Số Bizmap ghi nhận lệch bao nhiêu so với số doanh nghiệp công bố?', id: 'rf-q-net-official', meta: 'số công bố dùng cho doanh thu/cửa hàng · Bizmap dùng cho phân bố địa lý', take: ['bl-73']},
-      {q: 'Mạng lưới đang mở rộng thế nào?', id: 'rf-q-net-hist', meta: 'ảnh chụp hằng tuần · điểm mới ghi nhận chưa chắc là cửa hàng mới khai trương', take: ['bl-77']},
-    ]},
     {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng truyền vào lợi nhuận PNJ qua đâu? Giá vàng, chênh lệch với thế giới, biên gộp PNJ. Ô tô – Xe máy có dashboard riêng.',
       flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['margin', 'Biên', 'Biên gộp PNJ'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
       {stage: 'gold'},
@@ -75,7 +65,7 @@ const TREE = {
         after: NOTE('<b>Cơ chế:</b> biên gộp PNJ = cơ cấu (trang sức biên cao, vàng 24K biên thấp) × chênh giá bán với giá vốn tồn kho. <b>Chỉ báo cần kiểm tiếp:</b> tỷ trọng doanh thu vàng 24K theo quý, tồn kho vàng (18.855 tỷ cuối Q3), dự phòng thu đổi kim cương còn lại — chưa có chuỗi công bố theo quý trong repo.')},
       {stage: 'stores'},
       {q: 'PNJ đang mở thêm hay đóng bớt cửa hàng?', id: 'rf-q-pnj-stores', meta: 'cửa hàng · số PNJ công bố cuối kỳ', take: ['bl-80']},
-      {q: 'Cửa hàng PNJ nằm ở đâu?', id: 'rf-q-pnj-geo', meta: 'Bizmap ghi nhận theo tỉnh/thành và 3 miền · đối thủ trang sức ở 03 Mạng lưới bán lẻ', take: ['bl-81']},
+      {q: 'Cửa hàng PNJ nằm ở đâu?', id: 'rf-q-pnj-geo', meta: 'Bizmap ghi nhận theo tỉnh/thành và 3 miền · đối thủ trang sức ở 05 Mạng lưới bán lẻ', take: ['bl-81']},
       {q: 'Tuần này PNJ mở, đóng cửa hàng ở tỉnh nào?', id: 'rf-q-pnj-week', meta: 'ảnh chụp Bizmap hằng tuần', take: ['bl-82']},
     ]},
     {k: 'fmcg', t: 'Hàng tiêu dùng nhanh', d: 'Giá đầu vào đang tác động thế nào lên biên gộp MSN, KDC? Chỉ số sản xuất → giá nguyên liệu cạnh biên gộp → kiểm độ trễ. Sữa, Bia có dashboard riêng.',
@@ -88,6 +78,16 @@ const TREE = {
       {stage: 'lag'},
       {q: 'Nếu giá nguyên liệu đi trước biên gộp 2 quý thì sao? (giả định phân tích)', id: 'rf-q-lag', meta: '<b>giả định</b> độ trễ 2 quý do tồn kho và hợp đồng mua · chỉ ghép chuỗi cùng quý quan sát', take: ['bl-41'],
         after: NOTE('<b>Đây là giả định để thử, chưa phải quan hệ đã kiểm định.</b> Để kiểm cơ chế truyền cần thêm: ngày tồn kho nguyên liệu từng doanh nghiệp, giá bán bình quân, cơ cấu sản phẩm và tỷ giá USD/VND theo quý.')},
+    ]},
+    {k: 'network', t: 'Mạng lưới bán lẻ', d: 'Quy mô và phân bổ 3 miền của mạng lưới cửa hàng: chuỗi niêm yết so với đối thủ cùng mô hình (bách hóa, điện máy, nhà thuốc, trang sức, mẹ & bé), theo số Bizmap.live ghi nhận.',
+      flow: [['scale', 'Quy mô', 'Chuỗi niêm yết so với đối thủ'], ['geo', 'Phân bổ', 'Bắc · Trung · Nam'], ['check', 'Kiểm chứng', 'Số công bố, ảnh chụp hằng tuần']], items: [
+      {stage: 'scale'},
+      {q: 'Chuỗi niêm yết đứng ở đâu so với đối thủ cùng mô hình?', id: 'rf-q-net-scale', meta: 'điểm bán Bizmap ghi nhận (không phải thị phần doanh thu) · chọn nhóm cạnh tranh và chuỗi ở phía trên, dùng chung cho bản đồ và bảng 3 miền', take: ['bl-70', 'bl-71', 'bl-72']},
+      {stage: 'geo'},
+      {q: 'Mạng lưới từng chuỗi dồn vào miền nào?', id: 'rf-q-net-geo', meta: 'Bắc · Trung · Nam theo 34 tỉnh/thành từ 01/07/2025 · cùng nhóm cạnh tranh đang chọn', take: ['bl-74']},
+      {stage: 'check'},
+      {q: 'Số Bizmap ghi nhận lệch bao nhiêu so với số doanh nghiệp công bố?', id: 'rf-q-net-official', meta: 'số công bố dùng cho doanh thu/cửa hàng · Bizmap dùng cho phân bố địa lý', take: ['bl-73']},
+      {q: 'Mạng lưới đang mở rộng thế nào?', id: 'rf-q-net-hist', meta: 'ảnh chụp hằng tuần · điểm mới ghi nhận chưa chắc là cửa hàng mới khai trương', take: ['bl-77']},
     ]},
     {k: 'policy', t: 'Chính sách & thuế', d: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí? Thẻ sự kiện theo ngày hiệu lực, lộ trình thuế suất, văn bản gốc.', items: [
       {q: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí?', id: 'rf-q-policy', meta: '● đã ban hành · ○ dự thảo · ngày hiệu lực', take: ['bl-52']},
