@@ -758,10 +758,10 @@ function build() {
   const oldBar = p1.querySelector('.pane-subtabs'), oldPanes = $$(':scope>.pane-subpane', p1);
   if (head1) head1.innerHTML = `<div><h2 class="sec">Tổng quan ngành ${esc(CFG.full)}</h2><p>${CFG.ov}</p></div>`;
   const h1 = $('.research-header h1'); if (h1) h1.textContent = CFG.name;
-  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', CFG.models.map(i => MODELS[i][0]).join(' · ')], ['forward', '02', 'Triển vọng', VAR === 'materials' ? '' : 'Mốc dự án sắp tới']], 'ov');
+  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', CFG.models.map(i => MODELS[i][0]).join(' · ')], ['forward', '02', 'Triển vọng', VAR === 'materials' ? '' : 'Mốc dự án sắp tới']].filter(([key]) => VAR !== 'materials' || key !== 'model'), 'ov');
   if (head1 || db) (head1 || db).after(T1.nav); else p1.prepend(T1.nav);
   let anchor = T1.nav;
-  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + CFG.models.map(i => MODELS[i][0]).join(' · '), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', VAR === 'materials' ? '02' : '02 · Mốc dự án sắp tới', 'Triển vọng', VAR === 'materials' ? '' : 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
+  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + CFG.models.map(i => MODELS[i][0]).join(' · '), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', VAR === 'materials' ? '02' : '02 · Mốc dự án sắp tới', 'Triển vọng', VAR === 'materials' ? '' : 'Dự án nào sắp có mốc, ở bước nào?']].filter(([key]) => T1.P[key]).forEach(([k, kk, h, q]) => {
     const p = T1.P[k]; p.innerHTML = `<header class="ov-head"><div><span class="ov-k">${esc(kk)}</span><h2>${esc(h)}</h2><p>${esc(q)}</p></div>${k !== 'map' ? '<a href="?ov=map#mt1" data-xd-href="?ov=map#mt1" class="ov-back">← Bản đồ ngành</a>' : ''}</header>`; anchor.after(p); anchor = p; });
   // Tài chính ngành (#mt14)
   p14.append(el('div', 'sectionhead', `<div><h2 class="sec">Tài chính ngành</h2><p>BCTC hợp nhất ${CODES().length} doanh nghiệp niêm yết (${CODES().join(', ')}); doanh nghiệp niêm yết, định giá${VAR === 'materials' ? '' : ', hợp đồng'}.</p></div>`));
@@ -783,7 +783,7 @@ function build() {
   document.querySelectorAll('[data-block-id="xd-32"], [data-block-id="xd-73"]').forEach(n => n.remove());
   // Nội dung từng tab con (mỗi phần riêng try để một lỗi không làm mất cả trang)
   const run = (name, fn) => { try { fn(); } catch (e) { LOG(name + ':' + e.message); console.error(e); } };
-  run('map', () => mapPane(T1.P.map)); run('model', () => modelPane(T1.P.model, p1)); run('forward', () => forwardPane(T1.P.forward));
+  run('map', () => mapPane(T1.P.map)); if (T1.P.model) run('model', () => modelPane(T1.P.model, p1)); run('forward', () => forwardPane(T1.P.forward));
   const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane};
   T2.keys.forEach(k => run(k, () => PANES[k](T2.P[k])));
   run('companies', () => companiesPane(T14.P.companies));
