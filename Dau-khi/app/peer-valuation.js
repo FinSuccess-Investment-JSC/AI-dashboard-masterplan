@@ -28,7 +28,7 @@ const rgba = (hex, a) => { const n = parseInt(String(hex || LO).slice(1), 16); r
 const DEFAULT_CHARTS = ['pb_roe', 'gm_roe', 'yield', 'pe_evcf'];
 // Bộ chart và cột bảng theo ngành. Khóa = tên biến dữ liệu BCTC của trang (window.<KHÓA>).
 const PROFILES = {
-  OIL_FIN: {charts: ['pe_ev', 'netcash', 'pb_roe', 'yield'], cols: ['pe', 'evebitda', 'pb', 'pbgap', 'ncash', 'dy'],  // 01/12/2026 (người dùng): 03 chỉ định giá; ROE, biên, tồn kho sang 02
+  OIL_FIN: {charts: ['pe_ev', 'netcash', 'pb_roe', 'yield'], cols: ['pe', 'pegap', 'evebitda', 'pb', 'pbgap', 'ncash', 'dy'],  // 01/12/2026 (người dùng): 03 chỉ định giá; ROE, biên, tồn kho sang 02
     note: 'Ba khâu có mô hình khác nhau: so bội số trong cùng khâu. Lọc dầu (BSR) lợi nhuận theo crack spread, P/E một kỳ không đại diện chu kỳ.',
     manual: {key: 'OIL_MANUAL', title: 'Số vận hành', sub: 'Số doanh nghiệp công bố hoặc CTCK tổng hợp, bấm vào số để mở nguồn · ô trống: không tìm được nguồn mở được',
       cols: ['rig', 'rigu', 'bl', 'vol', 'lpg', 'util', 'st']}},

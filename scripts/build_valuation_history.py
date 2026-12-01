@@ -55,6 +55,10 @@ def main(argv: list) -> int:
     else:
         from re_fin_items import COMPANIES
         tickers = [c['ticker'] for c in COMPANIES]
+        # 02/12/2026: Dầu khí (Tài chính ngành › 03) dùng cùng file; rổ lấy từ data/oil-financials.json để không lệch với dashboard.
+        oil = ROOT / 'data' / 'oil-financials.json'
+        if oil.exists():
+            tickers += [c['ticker'] for c in json.loads(oil.read_text(encoding='utf-8')).get('companies', []) if c['ticker'] not in tickers]
     old = json.loads(OUT_JSON.read_text(encoding='utf-8')) if OUT_JSON.exists() else {'tickers': {}, 'errors': {}}
     data, errors = dict(old.get('tickers', {})), dict(old.get('errors', {}))
     for t in tickers:
