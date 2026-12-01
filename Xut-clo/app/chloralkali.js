@@ -222,18 +222,11 @@ const Q = {
     }
   },
   nghison(p) {
-    const tl = (PL.nghison_timeline || []).filter(e => e.date_published), xd = nsXdcb();
-    // 3.1 timeline có phiên bản
-    const q1 = panel('·', 'Tiến độ dự án thay đổi thế nào qua các lần công bố?');
-    const c = el('div', 'card'); c.dataset.blockId = 'xc-31'; c.dataset.updateKind = 'event'; c.dataset.cadence = 'event';
-    const ST = {'đầu tư/xây dựng': '#8997D6', 'chạy thử': '#c98a00', 'vận hành thương mại dây chuyền': '#2a9fa3', 'vận hành toàn dự án': '#1D2678', 'sản lượng bán': '#861C52'};
-    c.innerHTML = `<div class="chart-title">Mốc dự án theo ngày công bố</div><div class="chart-sub">Mỗi dòng là một lần công bố: giai đoạn mục tiêu và mốc dự kiến tại thời điểm đó, mốc thực tế nếu có; mốc cũ giữ trong lịch sử điều chỉnh. Sản lượng bán ra: chưa có số công bố.</div>
-      <ol class="xc-tl">${tl.slice().sort((a, b) => String(b.date_published).localeCompare(String(a.date_published))).map(e => `<li><span class="xc-tl-d">${esc(e.date_published ? dL(String(e.date_published)) : '')}</span><span class="xc-tl-s" style="background:${ST[e.status] || '#9aa1b2'}">${e.actual_date ? 'Đã đạt: ' : 'Mục tiêu: '}${esc(e.status || '')}</span><div><b>${esc(e.milestone || '')}</b>${e.planned_date ? `<small>Dự kiến: ${esc(e.planned_date)}</small>` : ''}${e.actual_date ? `<small>Thực tế: ${esc(e.actual_date)}</small>` : ''}<small class="xc-tl-src">${srcList(e.sources)}</small></div></li>`).join('')}</ol>
-      <div class="pw-src">Nguồn: tài liệu DGC (nghị quyết HĐQT, ĐHĐCĐ, BCTN), Yuanta, FPTS, báo chí (ghi từng dòng)</div>`;
-    q1.append(c); p.append(q1);
+    // 01/12/2026: bỏ thẻ mốc dự án theo ngày công bố (xc-31) theo yêu cầu người dùng; giữ XDCB dở dang và giải ngân.
+    const xd = nsXdcb();
     // 3.2 XDCB dở dang và giải ngân
     if (xd.length) {
-      const q2 = panel('·', 'Vốn đã vào dự án đến đâu?');
+      const q2 = panel('·', 'Dự án Nghi Sơn: vốn đã vào đến đâu?');
       const d = card('xc-32', 'Nghi Sơn: XDCB dở dang và giải ngân lũy kế', {sub: 'tỷ đồng', kind: 'document', cadence: 'quarterly', source: srcList([...new Map(xd.flatMap(x => x.sources || []).map(s => [s.url, s])).values()].slice(0, 3))});
       q2.append(d.el); p.append(q2);
       const dates = [...new Set(xd.map(x => x.as_of))].sort();
