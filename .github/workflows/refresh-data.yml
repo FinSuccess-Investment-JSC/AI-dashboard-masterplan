@@ -150,8 +150,29 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ "$DATA_CHANGED" = 'true' ]; then git commit -m 'Refresh public dashboard observations'; else git commit -m 'Update data schedule state'; fi
-          git pull --rebase --autostash origin main  # the Claude routine may have pushed meanwhile
-          git push origin HEAD:main
+          # Lượt chạy mất ~45 phút; PR merge trong lúc đó đổi dòng ?v=/data-release ở mọi trang → rebase xung đột (lỗi 01/12/2026).
+          # Xung đột CHỈ ở trang .html và data/site-release.json: lấy bản main (--ours khi rebase) rồi đánh lại phiên bản.
+          # Xung đột ở file dữ liệu: dừng như cũ, không ghi đè số.
+          pushed=false
+          for attempt in 1 2 3; do
+            if git pull --rebase --autostash origin main; then
+              if git push origin HEAD:main; then pushed=true; break; fi
+              continue
+            fi
+            conflicted=$(git diff --name-only --diff-filter=U)
+            echo "Xung đột lần $attempt:"; echo "$conflicted"
+            if [ -z "$conflicted" ] || echo "$conflicted" | grep -vqE '\.html$|^data/site-release\.json$'; then
+              echo 'Xung đột ngoài dòng phiên bản trang, dừng để không ghi đè dữ liệu.'
+              git rebase --abort || true
+              exit 1
+            fi
+            git checkout --ours -- $conflicted
+            python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
+            git add -A -- '*.html' data/site-release.json
+            if ! GIT_EDITOR=true git rebase --continue; then git rebase --abort || true; exit 1; fi
+            if git push origin HEAD:main; then pushed=true; break; fi
+          done
+          [ "$pushed" = true ] || { echo 'Không đẩy được sau 3 lần'; exit 1; }
           # GITHUB_TOKEN commits do not trigger the legacy Pages build; schedule-only commits need no build.
           if [ "$DATA_CHANGED" = 'true' ]; then gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds"; fi
       # Zalo (or Telegram) alert. Without the secrets the message is only printed to the log.
