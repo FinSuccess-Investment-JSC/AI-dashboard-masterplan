@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from aviation_fin_items import ITEMS, TICKERS, GROUPS, COMPANIES  # noqa: E402
+from aviation_fin_items import ITEMS, TICKERS, GROUPS, COMPANIES, CONSOLIDATION  # noqa: E402
 
 RAW = ROOT / 'data/raw/public/fs_aviation_full_vndirect.json'
 OUT = ROOT / 'data/aviation-financials.json'
@@ -83,7 +83,7 @@ def main():
     payload = {
         'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'captured': raw['captured'],
         'source': 'BCTC hợp nhất theo quý (VNDirect finfo)', 'url': raw['url'], 'unit': 'tỷ đồng',
-        'periods': periods, 'groups': GROUPS, 'companies': COMPANIES, 
+        'periods': periods, 'groups': GROUPS, 'companies': COMPANIES, 'consolidation': CONSOLIDATION, 
         'items': items, 'data': data, 'years': years_all, 'cf_annual': ycf, 'checks': checks, 'stale': raw.get('stale', []),
     }
     OUT.write_text(json.dumps(payload, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8', newline='\n')

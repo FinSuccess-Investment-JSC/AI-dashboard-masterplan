@@ -189,13 +189,18 @@
 .hk-plab b{display:block;font-size:13px}.hk-plab span{font-size:11.5px;color:var(--muted,#7a8399)}
 .hk-pbar{position:relative;height:26px;border-radius:6px;background:var(--line,#e3e7f0);overflow:hidden}
 .hk-pbar i{position:absolute;inset:0 auto 0 0;border-radius:6px}.hk-pbar em{position:absolute;right:8px;top:4px;font:700 12.5px Inter,sans-serif;font-style:normal}
-#hkMap{height:560px;border:1px solid var(--line,#d6dbe8);border-radius:10px;background:#dfe9f5;overflow:hidden;z-index:0}
+#hkMap{min-height:200px}
+#hkMap.hk-map3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hk-mapr header{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 6px}.hk-mapr header b{font-size:14px;color:#252B70}.hk-mapr header span{font-size:12px;color:#64748B}
+.hk-mapc{height:520px;border:1px solid var(--line,#d6dbe8);border-radius:10px;background:#dfe9f5;overflow:hidden;z-index:0}
+.hk-map-hub{font-size:12px;color:#252B70}
 .hk-map-loading{padding:20px;font-size:13px;color:var(--muted,#7a8399)}
 .hk-map-isl{font:600 10px Inter,sans-serif;color:#5b6478;white-space:nowrap}
 .hk-map-lab{font:700 10.5px Inter,sans-serif;color:#1d2333;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .hk-map-tip table{border-collapse:collapse;margin-top:4px;font-size:11.5px}.hk-map-tip th{text-align:left;padding:1px 8px 1px 0;color:#6b7686;font-weight:500;vertical-align:top}
 .hk-map-tip td{padding:1px 0;max-width:260px;white-space:normal}.hk-map-tip small{color:#6b7686}
-@media (max-width:760px){#hkMap{height:440px}.hk-prow{grid-template-columns:1fr}}
+@media (max-width:900px){#hkMap.hk-map3{grid-template-columns:minmax(0,1fr)}.hk-mapc{height:380px}}
+@media (max-width:760px){.hk-prow{grid-template-columns:1fr}}
 .hk-hbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px}
 .hk-hb h5{margin:4px 0 8px;font-size:12.5px}.hk-hb h5 small{font-weight:500;color:var(--muted,#7a8399)}
 .hk-hbr{display:grid;grid-template-columns:110px 1fr auto;gap:8px;align-items:center;font-size:12px;margin:0 0 6px}
@@ -278,3 +283,43 @@
 }
 /* Đầu sub-tab: "Dữ liệu mới nhất" cạnh nút Link mục (28/11/2026, khung chuẩn Điện) */
 .rf-hside{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+/* Hàng không 2.1 Đội tàu (01/12/2026): cột đăng ký theo ngày + thanh theo hãng chia dòng tàu */
+.hkf{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:start}
+.hkf h5{margin:0 0 6px;font-size:13.5px;font-weight:650;color:var(--ink,#303B50)}
+.hkf .legend{margin:0 0 10px}
+.hkf-cols{display:flex;align-items:flex-end;gap:14px;height:230px;padding:0 4px;border-bottom:1px solid #DCE3EF}
+.hkf-col{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative;padding-bottom:0}
+.hkf-col > b{font-size:15px;font-weight:700;color:#252B70;margin-bottom:4px}
+.hkf-stack{width:min(64px,100%);height:calc(100% - 24px);display:flex;flex-direction:column-reverse;justify-content:flex-start}
+.hkf-stack i{display:block;width:100%;position:relative}
+.hkf-c{background:#2938A8}.hkf-g{background:#d1583f}.hkf-r{background:#C9D6EE}
+.hkf-stack i:last-child{border-radius:4px 4px 0 0}
+.hkf-c em{position:absolute;left:0;right:0;top:6px;text-align:center;font:600 11.5px/1 Inter,system-ui,sans-serif;font-style:normal;color:#fff}
+.hkf-col > span{position:absolute;top:100%;margin-top:6px;font-size:11.5px;color:#64748B;white-space:nowrap}
+.hkf-col > small{position:absolute;top:100%;margin-top:22px;font-size:10.5px;color:#94A3B8;white-space:nowrap}
+.hkf section:first-child{padding-bottom:40px}
+.hkf-al{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center;gap:10px;margin:10px 0 14px}
+.hkf-an{display:flex;flex-direction:column;font-size:13px;color:#303B50;font-weight:600}.hkf-an b{font-size:18px;color:#252B70}
+.hkf-ab{display:flex;height:34px;border-radius:6px;overflow:hidden}
+.hkf-ab i{display:flex;align-items:center;justify-content:center;font:600 12px/1 Inter,system-ui,sans-serif;font-style:normal;color:#fff;border-right:2px solid #fff;min-width:0}
+.hkf-ab i:last-child{border-right:0}
+@media (max-width:900px){.hkf{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.hkf-cols{gap:6px}.hkf-col > span{font-size:10px}.hkf-col > small{display:none}.hkf-al{grid-template-columns:96px minmax(0,1fr)}}
+/* Hàng không 1.2 Thị phần quốc tế (01/12/2026): chấm theo năm trên cùng thang, mỗi hàng một độ dài kỳ */
+.hk-db .legend{margin:0 0 6px;align-items:center}.hk-db-note{font-size:11.5px;color:#64748B;margin-left:6px}
+.hk-db-r{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 8px 8px 0;border-bottom:1px solid #EEF1F6}
+.hk-db-g,.hk-db-na{grid-column:2}
+.hk-db-h{padding:0 8px 0 0;border-bottom:0}
+.hk-db-k{font-weight:650;font-size:13px;color:#303B50}
+.hk-db-t,.hk-db-ax{position:relative;height:30px}
+.hk-db-t::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #DCE3EF}
+.hk-db-ax i{position:absolute;bottom:2px;transform:translateX(-50%);font-size:11px;font-style:normal;color:#94A3B8}
+.hk-db-ln{position:absolute;top:calc(50% - 2px);height:4px;background:#C9D6EE;border-radius:2px}
+.hk-db-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(37,43,112,.25)}
+.hk-db-dot b{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:#64748B;white-space:nowrap}
+.hk-db-dot b.hk-db-on{color:#252B70;font-size:12.5px;font-weight:700}
+.hk-db-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hk-db-g span{display:flex;flex-direction:column}.hk-db-g small{font-size:10.5px;color:#94A3B8}.hk-db-g b{font-size:13px;color:#303B50}
+.hk-db-g b.hk-up{color:#1f8a6e}.hk-db-g b.hk-dn{color:#c2453a}.hk-db-na{display:block;font-size:12px;color:#94A3B8}
+.hk-db-gh{display:none}
+.hk-db-g{grid-template-columns:auto auto auto;justify-content:start;column-gap:22px}.hk-db-g span{flex-direction:row;align-items:baseline;gap:5px;white-space:nowrap}
+@media (max-width:420px){.hk-db-g{grid-template-columns:1fr;row-gap:2px}}
