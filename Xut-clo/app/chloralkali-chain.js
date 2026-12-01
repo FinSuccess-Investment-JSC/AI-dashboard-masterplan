@@ -147,7 +147,6 @@ const DRIVERS = [
     path: 'Đầu ra cho Cl2 và dẫn xuất tăng → nới ràng buộc vận hành điện phân → khai thác thêm công suất nếu các điều kiện khác phù hợp → hỗ trợ sản lượng xút.', kpi: 'Sản lượng bán HCl, PAC, Javen, clo lỏng · công suất chế biến sâu · tồn kho clo',
     facts: ['Nhu cầu clo trong nước hạn chế, clo khó lưu trữ (FPTS)'], co: 'CSV, HVT · DGC (dự án; PCl3 dùng clo nội bộ)'},
 ];
-const DR_COL = {g: '#1f9d55', r: '#dd4b1a', a: '#c98a00', n: '#9aa1b2'};
 
 // Doanh nghiệp: công đoạn tham gia + số đã có nguồn.
 const CO = {
@@ -219,30 +218,6 @@ function build(host) {
     out.innerHTML = `<span>NaOH 100% <b>${nf(cl * R_NAOH)}</b> t</span><span>Cl₂ <b>${nf(cl)}</b> t</span><span>H₂ <b>${nf(cl * R_H2, 1)}</b> t</span>`; };
   sel.onchange = sim; inp.oninput = sim; sim();
 
-  // ── Biến số kinh tế + truyền dẫn trên cùng sơ đồ
-  const dr = el('div', 'card xc-dr'); dr.dataset.blockId = 'xc-05'; dr.dataset.updateKind = 'static'; dr.dataset.cadence = 'event';
-  const facts = [
-    ['P4', [p4last && ['Giá P4 Trung Quốc', `${nf(p4last.value)} CNY/tấn`, dL(p4last.date)], tariff && ['Giá điện bình quân', `${nf(tariff.avg_price, 0)} đ/kWh`, 'từ ' + dL(tariff.effective)], ['Tự chủ quặng DGC', '~80%', 'FPTS 05/2024'], ['Công suất P4 DGC', '69,8 nghìn tấn', 'FPTS 05/2024'], ['P4 dùng cho TPA', '~27 nghìn tấn', '38,7% công suất · FPTS']]],
-    ['Xút – Clo', [naoh && ['Đơn giá nhập khẩu xút rắn', `${nf(naoh.v)} USD/tấn`, naoh.y + ' · Comtrade'], tariff && ['Giá điện bình quân', `${nf(tariff.avg_price, 0)} đ/kWh`, 'từ ' + dL(tariff.effective)], quota && ['Hạn ngạch muối', `${nf(quota.quota_tonnes)} tấn`, quota.year + ' · toàn HS 2501'], ['Điện trong giá thành xút', '~50%', 'ước tính FPTS 2024']]]];
-  dr.innerHTML = `<div class="chart-title">Biến số quyết định giá thành, công suất và lợi nhuận</div>
-    <div class="xc-dr-facts">${facts.map(([g, rows]) => `<div class="xc-dr-g"><span class="xc-dr-gh">${g}</span>${rows.filter(Boolean).map(([l, v, s]) => `<div><small>${esc(l)}</small><b>${esc(v)}</b><em>${esc(s)}</em></div>`).join('')}</div>`).join('')}</div>
-    <div class="xc-dr-bar"><span class="xc-co-k">Chọn biến số để tô các công đoạn chịu tác động trên sơ đồ</span><div class="fb-gm-seg xc-dr-seg">${DRIVERS.map(d => `<button type="button" data-v="${d.id}" aria-pressed="false">${d.label}</button>`).join('')}</div></div>
-    <div class="pw-src">Nguồn: FPTS – báo cáo DGC 10/05/2024; Bộ Công Thương (giá điện); Sunsirs qua WiData (giá P4); UN Comtrade (xút); Thông tư BCT (hạn ngạch muối). Định tính, không phải hệ số độ nhạy.</div>`;
-  host.append(dr);
-  const dseg = dr.querySelector('.xc-dr-seg');
-  dseg.addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true'; setPressed(dseg, on ? b : null); setPressed(tks, null); detail.hidden = true;
-    if (!on) { api.clear(); return; }
-    const d = DRIVERS.find(x => x.id === b.dataset.v), need = Object.keys(d.nodes).map(nodeById);
-    const m = need.some(n => n.modes && !n.modes.includes('all')) ? (need.every(n => !n.modes || n.modes.includes('p4')) ? 'p4' : need.every(n => !n.modes || n.modes.includes('ca')) ? 'ca' : 'all') : 'all';
-    setPressed(seg, seg.querySelector(`[data-v="${m}"]`)); api.setMode(m);
-    setTimeout(() => api.highlight(Object.keys(d.nodes), d.nodes), 0);
-    // Cơ chế hiện ngay dưới sơ đồ (khung chi tiết) để thấy cùng lúc node được tô màu.
-    detail.innerHTML = `<button type="button" class="xc-cf-x" aria-label="Đóng">×</button><h4>${esc(d.label)} tăng</h4><p class="xc-dr-path">${esc(d.path)}</p><dl><dt>Doanh nghiệp liên quan</dt><dd>${esc(d.co)}</dd><dt>Chỉ tiêu theo dõi</dt><dd>${esc(d.kpi)}</dd>${d.facts.filter(Boolean).length ? `<dt>Số hiện có</dt><dd>${d.facts.filter(Boolean).map(esc).join(' · ')}</dd>` : ''}</dl>
-      <p class="xc-cf-sub"><i class="sq" style="background:${DR_COL.g}"></i> thuận lợi có điều kiện · <i class="sq" style="background:${DR_COL.r}"></i> bất lợi có điều kiện · <i class="sq" style="background:${DR_COL.a}"></i> tùy cơ cấu sản phẩm, khả năng chuyển giá</p>`;
-    detail.hidden = false; detail.querySelector('.xc-cf-x').onclick = () => { api.clear(); setPressed(dseg, null); detail.hidden = true; };
-    card.scrollIntoView({behavior: 'smooth', block: 'start'});
-  });
 }
 window.XcChain = {build, CFG, DRIVERS, R_NAOH, R_H2};
 })();
