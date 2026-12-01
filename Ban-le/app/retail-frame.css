@@ -193,3 +193,57 @@
 .bn-mbox figcaption b{font-weight:600;font-size:12px;color:var(--muted,#7a8399);font-variant-numeric:tabular-nums}
 .bn-mbox .bn-map{height:520px;border:0;border-radius:0}
 @media (max-width:980px){.bn-maps{grid-template-columns:minmax(0,1fr)}.bn-mbox .bn-map{height:420px}}
+/* Chuỗi giá trị bán lẻ ICT (01/12/2026) */
+.ict{--n:#1D2678;--r:#C0232F;font-size:12.5px}
+.ict-flow{display:grid;grid-template-columns:minmax(0,1.15fr) 16px minmax(0,.9fr) 16px minmax(0,1.1fr) 16px minmax(0,.85fr) 16px minmax(0,1fr);gap:8px;align-items:stretch}
+.ict-ar{align-self:center;justify-self:center;color:var(--r);font:700 18px Inter,sans-serif}
+.ict-box{position:relative;border:1.5px dashed color-mix(in srgb,var(--n) 45%,transparent);border-radius:12px;padding:28px 10px 10px;background:var(--card,#fff);display:flex;flex-direction:column;gap:8px;min-width:0}
+.ict-box.k2,.ict-box.k3,.ict-box.k4{border-color:color-mix(in srgb,var(--r) 45%,transparent)}.ict-box.k5{border-color:color-mix(in srgb,#3D4352 45%,transparent)}
+.ict-box h4{position:absolute;top:-11px;left:10px;right:10px;margin:0;padding:4px 10px;border-radius:8px;background:var(--n);color:#fff;font:700 12px Inter,sans-serif;display:flex;gap:6px;align-items:center}
+.ict-box.k2 h4,.ict-box.k3 h4,.ict-box.k4 h4{background:var(--r)}.ict-box.k5 h4{background:#3D4352}
+.ict-box h4 span{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#fff;color:var(--n);font-size:10.5px}
+.ict-kpis{display:flex;flex-wrap:wrap;gap:6px}.ict-kpis>div{flex:1 1 90px;padding:6px 8px;border-radius:8px;background:color-mix(in srgb,var(--card,#fff) 92%,var(--n) 8%)}
+.ict-kpis small{display:block;color:var(--muted,#6b7486);font-size:11px}.ict-kpis b{font-size:16px;color:var(--n)}.ict-kpis b u{text-decoration:none;font-size:11px;font-weight:600;color:var(--muted,#6b7486);margin-left:4px}
+.ict-tag{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:rgba(192,35,47,.09);color:#a3242f;font:600 10.5px Inter,sans-serif;font-style:normal;vertical-align:1px}
+.ict-bars{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;height:54px;align-items:end}.ict-bars div{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}.ict-bars i{display:block;width:70%;border-radius:3px 3px 0 0}.ict-bars small{font-size:10px;color:var(--muted,#6b7486)}
+.ict-donut{display:flex;align-items:center;gap:8px}.ict-donut svg{width:92px;height:92px;flex:none}.ict-donut text.c{font:700 10.5px Inter,sans-serif;fill:var(--n)}.ict-donut text.s{font:500 6.5px Inter,sans-serif;fill:var(--muted,#6b7486)}
+.ict-donut ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;min-width:0;flex:1;font-size:11.5px}.ict-donut li{display:flex;align-items:center;gap:5px}.ict-donut li i{width:9px;height:9px;border-radius:2px;flex:none}.ict-donut li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ict-donut li b{margin-left:auto}
+.ict-brands{display:grid;gap:5px}.ict-brands small{display:block;color:var(--muted,#6b7486);font-size:10.5px;font-weight:600}.ict-brands p{margin:2px 0 0;display:flex;flex-wrap:wrap;gap:3px}.ict-brands span{padding:1px 6px;border:1px solid var(--line,#d6dbe8);border-radius:5px;font-size:11px}
+.ict-cos{display:grid;gap:8px}.ict-cos article{padding:8px;border:1px solid var(--line,#e3e7f0);border-left:3px solid var(--r);border-radius:8px}.ict-cos header{display:flex;align-items:center;gap:6px}.ict-cos header b{color:var(--n)}.ict-cos header em{font-style:normal;font-size:10.5px;font-weight:700;padding:0 5px;border-radius:4px;background:var(--line,#eef0f6)}
+.ict-cos p{margin:3px 0}.ict-sec{margin-top:4px}.ict-sec small{display:block;color:var(--muted,#6b7486);font-size:10.5px}.ict-sec b{font-size:13px}
+.ict-h{margin:0;font-weight:700;color:var(--n)}
+.ict-tree{display:flex;height:150px;gap:2px;border-radius:8px;overflow:hidden}.ict-tree .col{display:flex;flex-direction:column;gap:2px}.ict-tree>div:not(.col),.ict-tree .col>div{display:flex;flex-direction:column;justify-content:flex-end;padding:6px;color:#fff;min-height:0}.ict-tree b{font-size:11.5px}.ict-tree span{font-size:15px;font-weight:700}
+.ict-ch{display:grid;gap:6px;position:relative}.ict-ch>div{padding:7px 8px;border-radius:8px;background:color-mix(in srgb,var(--card,#fff) 93%,var(--r) 7%);border-left:3px solid var(--r)}.ict-ch b{display:block;font-size:12px;color:var(--n)}.ict-ch p{margin:2px 0 0;font-size:11.5px}
+.ict-seg{display:inline-flex;gap:3px;padding:2px;border:1px solid var(--line,#d6dbe8);border-radius:8px;width:max-content}.ict-seg button{border:0;background:transparent;border-radius:6px;padding:3px 9px;font:600 11.5px Inter,sans-serif;cursor:pointer;color:inherit}.ict-seg button[aria-pressed=true]{background:var(--n);color:#fff}
+.ict-def{margin:2px 0 0;font-size:11px;color:var(--muted,#6b7486)}
+.ict-bypass{margin:8px 0 0;display:grid;grid-template-columns:minmax(0,1.15fr) 16px minmax(0,.9fr) 16px minmax(0,1.1fr) 16px minmax(0,1.85fr)}.ict-bypass span{grid-column:1/6;border-top:1.5px dashed var(--r);padding-top:4px;text-align:center;font-size:11px;color:var(--muted,#6b7486)}
+@media (max-width:1200px){.ict-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.ict-ar{display:none}.ict-bypass{display:none}}
+@media (max-width:640px){.ict-flow{grid-template-columns:1fr}}
+.ict-donut{flex-wrap:wrap;justify-content:center}.ict-donut ul{min-width:130px}
+@media (max-width:640px){.ict-donut{flex-wrap:nowrap}.ict-donut ul{min-width:0;flex:1 1 0}.ict-donut svg{width:84px;height:84px}}
+@media (max-width:640px){.ict-donut li span{white-space:normal;overflow:visible}}
+/* Chuỗi giá trị trang sức — bản gọn (01/12/2026) */
+.jw-filter{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.jw-filter button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:inherit;border-radius:7px;padding:4px 10px;font:600 12px Inter,sans-serif;cursor:pointer}
+.jw-filter button i{width:9px;height:9px;border-radius:50%;background:var(--c)}.jw-filter button[aria-pressed=true]{background:#1D2678;color:#fff;border-color:#1D2678}
+.jc{font-size:12.5px}
+.jc-grid{display:grid;grid-template-columns:118px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.35fr);gap:5px 22px}
+.jc-h{padding:5px 8px;border-radius:6px;background:#1D2678;color:#fff;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:center}.jc-h:first-child{background:none}
+.jc-row{display:contents}
+.jc-lane{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--c);font-size:12.5px}.jc-lane::before{content:'';width:4px;align-self:stretch;border-radius:2px;background:var(--c);flex:none}
+.jc-cell{position:relative;display:flex;align-items:center;padding:7px 9px;border-radius:8px;background:color-mix(in srgb,var(--card,#fff) 90%,var(--c) 10%);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);line-height:1.35;min-width:0}
+.jc-cell[title]:not([title=""]){cursor:help}
+.jc-row>.jc-cell:not(.jc-br)::after{content:'→';position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--c);font-weight:700}
+.jc-cell.set{box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--c) 70%,transparent)}
+.jc-br{flex-wrap:wrap;gap:3px;background:var(--card,#fff)}.jc-br span{padding:1px 7px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-size:11.5px;white-space:nowrap}
+.jc-row.lux{--c:#3D4352}.jc-row.lux .jc-cell{border-style:dashed}.jc-cell.span2{grid-column:span 2}.jc-cell.muted{color:var(--muted,#5b6479)}
+.jc-row.dim>*{opacity:.2}.jc-row>*{transition:opacity .15s}
+.jc-set{margin:8px 0 0;font-size:11.5px;color:var(--muted,#5b6479);display:flex;align-items:center;gap:6px}.jc-set i{display:inline-block;width:18px;height:0;border-bottom:2px solid #4B83B5}
+.jc-foot{display:grid;gap:5px;margin-top:8px}.jc-foot>div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--card,#fff) 94%,#1D2678 6%)}
+.jc-foot b{color:#1D2678;margin-right:4px;font-size:12px}.jc-foot span{font-size:11.5px;padding:1px 7px;border-radius:6px;background:var(--card,#fff);border:1px solid var(--line,#e3e7f0)}
+.jc-loop{border:1.5px dashed #B89032;background:color-mix(in srgb,var(--card,#fff) 92%,#B89032 8%)!important}.jc-loop b{color:#8a6a1f}.jc-loop span{border:0;background:none;padding:0}.jc-loop i{font-style:normal;color:#B89032;font-weight:700}.jc-loop.dim{opacity:.25}
+@media (max-width:900px){.jc-grid{grid-template-columns:1fr;gap:4px}.jc-h{display:none}.jc-row>.jc-cell::after{display:none}.jc-lane{margin-top:8px}.jc-cell.span2{grid-column:auto}}
+/* Chuỗi ICT: sửa tràn chữ (01/12/2026) */
+.ict-box>*{min-width:0;max-width:100%}
+.ict-donut{flex-wrap:wrap;justify-content:center}.ict-donut svg{width:96px;height:96px}.ict-donut ul{flex:1 1 150px;min-width:0}.ict-donut li{min-width:0}.ict-donut li span{white-space:normal;overflow:visible;flex:1;min-width:0}
+.ict-donut text.c{font-size:9.5px}.ict-donut text.s{font-size:5.5px}
+.ict-tree{height:170px}.ict-tree .col>div{flex-direction:row!important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between!important;gap:0 6px;min-height:40px}.ict-tree .col>div b,.ict-tree .col>div span{line-height:1.15}

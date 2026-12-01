@@ -1,0 +1,489 @@
+{
+ "note": "Chuỗi giá trị bán lẻ ICT Việt Nam (Bán lẻ › Bức tranh ngành › Bán lẻ hiện đại & điện máy). Nhập tay; chạy python scripts/build_retail_ict.py. Mỗi dòng đủ metadata; null giữ null; data_status: reported | preliminary | estimated | implied | latest_disclosed | unverified | unavailable.",
+ "sources": {
+  "nso_vgt": {
+   "name": "Cục Thống kê, VNGlobalTrade",
+   "url": null,
+   "date": "2026-03-25"
+  },
+  "co_reports": {
+   "name": "Synnex FPT, Digiworld, Petrosetco; InvestorPro, Vietcap; BCKQKD 2025",
+   "url": null,
+   "date": null
+  },
+  "fpts_dmx": {
+   "name": "FPTS – báo cáo định giá DMX (06/2026), số Euromonitor",
+   "url": "https://file.fpts.com.vn/FileStore2/File/2026/06/30/DMXPrelistingValuationReportJun26_cac1cd94.pdf",
+   "date": "2026-06-30"
+  },
+  "nhsv_dgw": {
+   "name": "NHSV Research – báo cáo phân tích DGW 2026",
+   "url": null,
+   "date": "2026"
+  },
+  "omdia": {
+   "name": "Omdia qua VnEconomy",
+   "url": "https://vneconomy.vn/cac-hang-trung-quoc-chiem-40-thi-phan-dien-thoai-tai-viet-nam.htm",
+   "date": "2026-03-03"
+  },
+  "mirae": {
+   "name": "Mirae Asset – báo cáo ngành điện tử tiêu dùng (01/2026), số Euromonitor",
+   "url": "https://finance.vietstock.vn/downloadedoc/18579",
+   "date": "2026-01"
+  },
+  "fisc": {
+   "name": "FISC tự tổng hợp",
+   "url": null,
+   "date": null
+  },
+  "vne_imp2025": {
+   "name": "VnEconomy (số Cục Thống kê)",
+   "url": "https://vneconomy.vn/xuat-khau-may-vi-tinh-san-pham-dien-tu-lan-dau-tien-vuot-10-ty-usdthang.htm",
+   "date": "2026-01-21"
+  },
+  "vne_imp_cn": {
+   "name": "VnEconomy (tỷ trọng Trung Quốc 11T/2025)",
+   "url": "https://vneconomy.vn/xuat-khau-dien-thoai-va-linh-kien-cua-viet-nam-giam-hon-21.htm",
+   "date": "2025-12-23"
+  },
+  "nqs_synnex": {
+   "name": "Người Quan Sát – FPT Synnex",
+   "url": "https://nguoiquansat.vn/fpt-ky-ket-hop-tac-cung-techcombank-mo-van-von-cho-hon-3-800-dai-ly-va-8-000-cua-hang-227384.html",
+   "date": "2025-06-26"
+  },
+  "vt_pos": {
+   "name": "VietTimes – nhà phân phối ICT",
+   "url": "https://viettimes.vn/ai-la-chu-no-cung-cap-san-pham-cong-nghe-cho-the-gioi-di-dong-fpt-shop-post207632.html",
+   "date": "2026-10-29"
+  },
+  "vne_dgw": {
+   "name": "VnEconomy – Digiworld 2025",
+   "url": "https://vneconomy.vn/digiworld-can-moc-doanh-thu-1-ty-usd-dat-muc-tieu-31500-ty-dong-nam-2026.htm",
+   "date": "2026-04-22"
+  },
+  "vne_pet": {
+   "name": "VnEconomy – Petrosetco 2025",
+   "url": "https://vneconomy.vn/sau-30-nam-phat-trien-petrosetco-dang-o-dau-voi-muc-tieu-su-lua-chon-so-1-tren-thi-truong.htm",
+   "date": "2026-06-21"
+  }
+ },
+ "metrics": [
+  {
+   "metric_id": "imp_phone_total",
+   "metric_name": "Kim ngạch nhập khẩu điện thoại và linh kiện",
+   "category": "supplier",
+   "entity": "Việt Nam",
+   "period": "2021",
+   "period_type": "year",
+   "value": 21.43,
+   "unit": "tỷ USD",
+   "scope": "điện thoại các loại và linh kiện, gồm linh kiện phục vụ sản xuất",
+   "source": "nso_vgt",
+   "data_status": "unverified",
+   "notes": "chưa đối chiếu được nguồn gốc"
+  },
+  {
+   "metric_id": "imp_phone_total",
+   "metric_name": "Kim ngạch nhập khẩu điện thoại và linh kiện",
+   "category": "supplier",
+   "entity": "Việt Nam",
+   "period": "2022",
+   "period_type": "year",
+   "value": 21.13,
+   "unit": "tỷ USD",
+   "scope": "điện thoại các loại và linh kiện, gồm linh kiện phục vụ sản xuất",
+   "source": "nso_vgt",
+   "data_status": "unverified",
+   "notes": "chưa đối chiếu được nguồn gốc"
+  },
+  {
+   "metric_id": "imp_phone_total",
+   "metric_name": "Kim ngạch nhập khẩu điện thoại và linh kiện",
+   "category": "supplier",
+   "entity": "Việt Nam",
+   "period": "2023",
+   "period_type": "year",
+   "value": 8.75,
+   "unit": "tỷ USD",
+   "scope": "điện thoại các loại và linh kiện, gồm linh kiện phục vụ sản xuất",
+   "source": "nso_vgt",
+   "data_status": "unverified",
+   "notes": "chưa đối chiếu được nguồn gốc; nguồn gần nhất: ~8,4 tỷ USD tính đến 15/12/2023"
+  },
+  {
+   "metric_id": "imp_phone_total",
+   "metric_name": "Kim ngạch nhập khẩu điện thoại và linh kiện",
+   "category": "supplier",
+   "entity": "Việt Nam",
+   "period": "2024",
+   "period_type": "year",
+   "value": 10.4,
+   "unit": "tỷ USD",
+   "scope": "điện thoại các loại và linh kiện, gồm linh kiện phục vụ sản xuất",
+   "source": "vne_imp2025",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "imp_phone_total",
+   "metric_name": "Kim ngạch nhập khẩu điện thoại và linh kiện",
+   "category": "supplier",
+   "entity": "Việt Nam",
+   "period": "2025",
+   "period_type": "year",
+   "value": 11.26,
+   "unit": "tỷ USD",
+   "scope": "điện thoại các loại và linh kiện, gồm linh kiện phục vụ sản xuất",
+   "source": "vne_imp2025",
+   "data_status": "preliminary",
+   "notes": "+8,2% so với 2024"
+  },
+  {
+   "metric_id": "imp_phone_by_origin",
+   "metric_name": "Nhập khẩu điện thoại và linh kiện theo thị trường",
+   "category": "supplier",
+   "entity": "Trung Quốc",
+   "period": "2025",
+   "period_type": "year",
+   "value": 9.8,
+   "unit": "tỷ USD",
+   "share": 87.0,
+   "source": "vne_imp_cn",
+   "data_status": "preliminary",
+   "notes": "tỷ trọng 87% đối chiếu khớp (số 11T/2025: 8,92 tỷ USD); giá trị cả năm chưa đối chiếu"
+  },
+  {
+   "metric_id": "imp_phone_by_origin",
+   "metric_name": "Nhập khẩu điện thoại và linh kiện theo thị trường",
+   "category": "supplier",
+   "entity": "Hàn Quốc",
+   "period": "2025",
+   "period_type": "year",
+   "value": 0.38,
+   "unit": "tỷ USD",
+   "share": 3.4,
+   "source": "nso_vgt",
+   "data_status": "unverified"
+  },
+  {
+   "metric_id": "imp_phone_by_origin",
+   "metric_name": "Nhập khẩu điện thoại và linh kiện theo thị trường",
+   "category": "supplier",
+   "entity": "Đài Loan",
+   "period": "2025",
+   "period_type": "year",
+   "value": 0.03,
+   "unit": "tỷ USD",
+   "share": 0.3,
+   "source": "nso_vgt",
+   "data_status": "unverified"
+  },
+  {
+   "metric_id": "imp_phone_by_origin",
+   "metric_name": "Nhập khẩu điện thoại và linh kiện theo thị trường",
+   "category": "supplier",
+   "entity": "Ấn Độ",
+   "period": "2025",
+   "period_type": "year",
+   "value": 0.01,
+   "unit": "tỷ USD",
+   "share": 0.1,
+   "source": "nso_vgt",
+   "data_status": "unverified"
+  },
+  {
+   "metric_id": "imp_phone_by_origin",
+   "metric_name": "Nhập khẩu điện thoại và linh kiện theo thị trường",
+   "category": "supplier",
+   "entity": "Thị trường khác",
+   "period": "2025",
+   "period_type": "year",
+   "value": 1.04,
+   "unit": "tỷ USD",
+   "share": 9.2,
+   "source": "nso_vgt",
+   "data_status": "unverified"
+  },
+  {
+   "metric_id": "dist_network",
+   "metric_name": "Mạng lưới phân phối công bố",
+   "category": "distributor",
+   "entity": "Synnex FPT",
+   "ticker": null,
+   "period": "latest",
+   "period_type": "latest_disclosed",
+   "value": null,
+   "label": "khoảng 8.000 điểm bán, hơn 3.800 đại lý",
+   "source": "nqs_synnex",
+   "data_status": "latest_disclosed"
+  },
+  {
+   "metric_id": "dist_network",
+   "metric_name": "Mạng lưới phân phối công bố",
+   "category": "distributor",
+   "entity": "Digiworld",
+   "ticker": "DGW",
+   "period": "latest",
+   "period_type": "latest_disclosed",
+   "value": null,
+   "label": "khoảng 6.000 điểm bán ICT",
+   "source": "vt_pos",
+   "data_status": "latest_disclosed",
+   "notes": "Digiworld công bố mạng lưới 16.000 điểm bán trên toàn bộ ngành hàng (khác phạm vi 6.000 điểm bán ICT)"
+  },
+  {
+   "metric_id": "dist_network",
+   "metric_name": "Mạng lưới phân phối công bố",
+   "category": "distributor",
+   "entity": "Petrosetco",
+   "ticker": "PET",
+   "period": "latest",
+   "period_type": "latest_disclosed",
+   "value": null,
+   "label": "khoảng 3.000 điểm bán",
+   "source": "vt_pos",
+   "data_status": "latest_disclosed",
+   "notes": "số \"hơn 3.500 đại lý\" chưa tìm được nguồn; dùng số VietTimes 29/10/2026"
+  },
+  {
+   "metric_id": "dist_revenue",
+   "metric_name": "Doanh thu toàn doanh nghiệp",
+   "category": "distributor",
+   "entity": "Synnex FPT",
+   "ticker": null,
+   "period": "2025",
+   "period_type": "year",
+   "value": null,
+   "unit": "tỷ đồng",
+   "source": "co_reports",
+   "data_status": "unavailable"
+  },
+  {
+   "metric_id": "dist_revenue",
+   "metric_name": "Doanh thu toàn doanh nghiệp",
+   "category": "distributor",
+   "entity": "Digiworld",
+   "ticker": "DGW",
+   "period": "2025",
+   "period_type": "year",
+   "value": 26632,
+   "unit": "tỷ đồng",
+   "scope": "toàn doanh nghiệp, không riêng ICT",
+   "source": "vne_dgw",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "dist_revenue",
+   "metric_name": "Doanh thu toàn doanh nghiệp",
+   "category": "distributor",
+   "entity": "Petrosetco",
+   "ticker": "PET",
+   "period": "2025",
+   "period_type": "year",
+   "value": 21815,
+   "unit": "tỷ đồng",
+   "scope": "doanh thu hợp nhất toàn doanh nghiệp, không riêng ICT",
+   "source": "vne_pet",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "retail_share",
+   "metric_name": "Thị phần bán lẻ thiết bị điện tử",
+   "category": "retailer",
+   "entity": "DMX (MWG)",
+   "period": "2025",
+   "period_type": "year",
+   "value": 46,
+   "unit": "%",
+   "scope": "gồm Thế Giới Di Động, Điện Máy Xanh, TopZone",
+   "source": "fpts_dmx",
+   "data_status": "estimated"
+  },
+  {
+   "metric_id": "retail_share",
+   "metric_name": "Thị phần bán lẻ thiết bị điện tử",
+   "category": "retailer",
+   "entity": "FPT Shop (FRT)",
+   "period": "2025",
+   "period_type": "year",
+   "value": 11,
+   "unit": "%",
+   "source": "fpts_dmx",
+   "data_status": "estimated"
+  },
+  {
+   "metric_id": "retail_share",
+   "metric_name": "Thị phần bán lẻ thiết bị điện tử",
+   "category": "retailer",
+   "entity": "Các nhà bán lẻ khác",
+   "period": "2025",
+   "period_type": "year",
+   "value": 43,
+   "unit": "%",
+   "source": "fpts_dmx",
+   "data_status": "estimated"
+  },
+  {
+   "metric_id": "retail_market_size",
+   "metric_name": "Quy mô thị trường bán lẻ thiết bị điện tử",
+   "category": "retailer",
+   "entity": "Việt Nam",
+   "period": "2025",
+   "period_type": "year",
+   "value": 138063,
+   "unit": "tỷ đồng",
+   "methodology": "144.000 (dự báo 2026) ÷ 1,043",
+   "source": "fpts_dmx",
+   "data_status": "implied"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần thương hiệu điện thoại",
+   "category": "market",
+   "entity": "Samsung",
+   "period": "FY2025",
+   "period_type": "year",
+   "value": 26,
+   "unit": "%",
+   "source": "nhsv_dgw",
+   "data_status": "unverified",
+   "notes": "chưa tìm được bản công bố NHSV; số Omdia Q4/2025 có OPPO 18%, Xiaomi 17%"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần thương hiệu điện thoại",
+   "category": "market",
+   "entity": "Apple",
+   "period": "FY2025",
+   "period_type": "year",
+   "value": 20,
+   "unit": "%",
+   "source": "nhsv_dgw",
+   "data_status": "unverified",
+   "notes": "chưa tìm được bản công bố NHSV; số Omdia Q4/2025 có OPPO 18%, Xiaomi 17%"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần thương hiệu điện thoại",
+   "category": "market",
+   "entity": "Xiaomi",
+   "period": "FY2025",
+   "period_type": "year",
+   "value": 19,
+   "unit": "%",
+   "source": "nhsv_dgw",
+   "data_status": "unverified",
+   "notes": "chưa tìm được bản công bố NHSV; số Omdia Q4/2025 có OPPO 18%, Xiaomi 17%"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần thương hiệu điện thoại",
+   "category": "market",
+   "entity": "OPPO",
+   "period": "FY2025",
+   "period_type": "year",
+   "value": 17,
+   "unit": "%",
+   "source": "nhsv_dgw",
+   "data_status": "unverified",
+   "notes": "chưa tìm được bản công bố NHSV; số Omdia Q4/2025 có OPPO 18%, Xiaomi 17%"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần thương hiệu điện thoại",
+   "category": "market",
+   "entity": "Vivo, Realme và khác",
+   "period": "FY2025",
+   "period_type": "year",
+   "value": 18,
+   "unit": "%",
+   "source": "nhsv_dgw",
+   "data_status": "unverified",
+   "notes": "chưa tìm được bản công bố NHSV; số Omdia Q4/2025 có OPPO 18%, Xiaomi 17%"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần smartphone theo sản lượng xuất xưởng",
+   "category": "market",
+   "entity": "Samsung",
+   "period": "Q4/2025",
+   "period_type": "quarter",
+   "value": 26,
+   "unit": "%",
+   "source": "omdia",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần smartphone theo sản lượng xuất xưởng",
+   "category": "market",
+   "entity": "Apple",
+   "period": "Q4/2025",
+   "period_type": "quarter",
+   "value": 20,
+   "unit": "%",
+   "source": "omdia",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần smartphone theo sản lượng xuất xưởng",
+   "category": "market",
+   "entity": "OPPO",
+   "period": "Q4/2025",
+   "period_type": "quarter",
+   "value": 18,
+   "unit": "%",
+   "source": "omdia",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần smartphone theo sản lượng xuất xưởng",
+   "category": "market",
+   "entity": "Xiaomi",
+   "period": "Q4/2025",
+   "period_type": "quarter",
+   "value": 17,
+   "unit": "%",
+   "source": "omdia",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần smartphone theo sản lượng xuất xưởng",
+   "category": "market",
+   "entity": "Vivo",
+   "period": "Q4/2025",
+   "period_type": "quarter",
+   "value": 6,
+   "unit": "%",
+   "source": "omdia",
+   "data_status": "reported"
+  },
+  {
+   "metric_id": "phone_brand_share",
+   "metric_name": "Thị phần smartphone theo sản lượng xuất xưởng",
+   "category": "market",
+   "entity": "Khác",
+   "period": "Q4/2025",
+   "period_type": "quarter",
+   "value": 13,
+   "unit": "%",
+   "source": "omdia",
+   "data_status": "implied",
+   "notes": "100 − 5 thương hiệu đầu"
+  },
+  {
+   "metric_id": "phone_market_size",
+   "metric_name": "Doanh thu thị trường điện thoại di động",
+   "category": "market",
+   "entity": "Việt Nam",
+   "period": "2025F",
+   "period_type": "year",
+   "value": 85193,
+   "unit": "tỷ đồng",
+   "source": "mirae",
+   "data_status": "estimated"
+  }
+ ]
+}

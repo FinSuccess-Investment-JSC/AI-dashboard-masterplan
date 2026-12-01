@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ngành P4 – Xút – Clo Việt Nam · FinSuccess Research</title>
+<title>Ngành Hóa chất Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
 <script src="app/sector-boot.js?v=555dd1c98235"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/chart-types.js?v=0a5ba7e6a996"></script>
-<script src="../data/chloralkali-data.js?v=17de1413c7b2" defer></script>
+<script src="../data/chloralkali-data.js?v=8db885ec8f9a" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/chloralkali-finance.js?v=783c52c8e016" defer></script>
 <script src="../data/chloralkali-news.js?v=19640364cd2b" defer></script>
@@ -16,7 +16,7 @@
 <script src="app/vn-geo.js?v=07f6be6d571b" defer></script>
 <script src="app/chem-flow.js?v=e1d46fc1a4ea" defer></script>
 <script src="app/chloralkali-chain.js?v=6f927dedc9fb" defer></script>
-<script src="app/chloralkali.js?v=7de6ff7328a3" defer></script>
+<script src="app/chloralkali.js?v=c84e12e48498" defer></script>
 <script src="../data/company-valuation.js?v=da780d8542fc" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=ad6932e79af1">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=c4951ca423d7" data-release="2026.12.01-p4-xut-clo-buc-tranh-2"></script>
-<script src="../data/site-nav.js?v=945dacd6f523"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="2026.12.01-hoa-chat-buc-tranh"></script>
+<script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
@@ -39,7 +39,7 @@
 <link rel="stylesheet" href="app/chloralkali-news.css?v=f42fdaf91973">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
 <script src="app/outlook-config.js?v=19bbdfdaf5cd" defer></script>
-<script src="app/sector-overview.js?v=6acfdab5719f" defer></script>
+<script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/chloralkali.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="chloralkali" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=a22e22dce5ad">
@@ -52,7 +52,7 @@
      app/chloralkali.js dựng Tổng quan + Bức tranh ngành; app/chloralkali-finance.js dựng Tài chính ngành; app/chloralkali-news.js dựng Chủ đề nóng.
      Dữ liệu: data/chloralkali-data.js, data/chloralkali-news.js (scripts/build_chloralkali.py). Thẻ chart có data-block-id + mục updates/registry.json. -->
 <body data-sector="chloralkali">
-<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="chloralkali"><a href="../">Trang tổng</a><a href="../Xut-clo/">P4 – Xút – Clo</a></nav><p class="site-release-note" data-release-label></p></div></div>
+<div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="chloralkali"><a href="../">Trang tổng</a><a href="../Xut-clo/">Hóa chất</a></nav><p class="site-release-note" data-release-label></p></div></div>
 
 <nav class="majortabs tabs" role="tablist" aria-label="Các phần nghiên cứu">
   <button class="majortabbtn active" type="button" data-tab="mt1" role="tab" aria-selected="true">Tổng quan ngành</button>
@@ -62,15 +62,15 @@
 </nav>
 
 <div class="container wrap">
-  <header class="research-header"><h1>P4 – Xút – Clo</h1></header>
+  <header class="research-header"><h1>Hóa chất</h1></header>
 
   <section class="majorpane active" data-tab="mt1" id="pane-mt1">
     <section class="db card" id="dataBrief" data-block-id="xc-00" data-update-kind="public" data-cadence="annual"></section>
     <section class="section">
-      <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành P4 – xút – clo</h2></div></div>
+      <div class="sectionhead"><div><h2 class="sec">Tổng quan ngành Hóa chất</h2></div></div>
       <!-- 28/11/2026 khung chuẩn Điện (§42): 00 Bản đồ ngành (bản đồ nhà máy) · 01 Chuỗi giá trị; Doanh nghiệp niêm yết dời sang Tài chính ngành › 02. -->
       <div class="ov-nav" role="tablist" aria-label="Tổng quan ngành">
-        <button class="tabbtn ov-tab active" type="button" id="xc-ov-map-tab" role="tab" data-ov="map" aria-controls="xc-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị · nhà máy xút – clo</small></button>
+        <button class="tabbtn ov-tab active" type="button" id="xc-ov-map-tab" role="tab" data-ov="map" aria-controls="xc-ov-map" aria-selected="true"><span>00</span>Bản đồ ngành<small>Chuỗi giá trị P4, xút, clo</small></button>
       </div>
       <div class="pane-subpane ov-pane" id="xc-ov-map" data-ov="map" role="tabpanel" aria-labelledby="xc-ov-map-tab">
         <header class="ov-head"><div><span class="ov-k">00 · Toàn cảnh ngành</span><h2>Bản đồ ngành</h2></div></header>
@@ -81,7 +81,7 @@
   <section class="majorpane" data-tab="mt2" id="pane-mt2">
     <section class="section">
       <div class="sectionhead"><div><h2 class="sec">Bức tranh ngành</h2></div></div>
-      <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành xút – clo">
+      <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành hóa chất">
         <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="p4" aria-selected="true"><span>01</span>P4 – Phospho</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="xut" aria-selected="false"><span>02</span>Xút (NaOH)</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="clo" aria-selected="false"><span>03</span>Clo & sản phẩm gốc clo</button>
@@ -117,7 +117,7 @@
   </section>
 
   <section class="majorpane" data-tab="mt7" id="pane-mt7">
-    <section class="section"><div id="xc-news" aria-label="Tin ngành P4 – Xút – Clo"><p role="status">Đang tải tin ngành P4 – Xút – Clo…</p></div></section>
+    <section class="section"><div id="xc-news" aria-label="Tin ngành Hóa chất"><p role="status">Đang tải tin ngành Hóa chất…</p></div></section>
   </section>
 
 </div>

@@ -1,0 +1,45 @@
+/* Chuỗi giá trị ngành vàng bạc, đá quý & trang sức Việt Nam — bản gọn (01/12/2026). Dữ liệu sơ đồ, sửa tay; vẽ ở Ban-le/app/retail-jewelry-chain.js.
+   Mỗi luồng một hàng: nguồn → chế tác → sản phẩm → thương hiệu. Chữ ngắn hiển thị; chi tiết quy trình nằm ở tip (rê chuột).
+   Thương hiệu đã đối chiếu hiện diện tại Việt Nam (01/12/2026). */
+window.RETAIL_JEWELRY_CHAIN = {
+  cols: ['Nguồn nguyên liệu', 'Sản xuất & chế tác', 'Sản phẩm', 'Phân phối & thương hiệu'],
+  rows: [
+    {k: 'gold', t: 'Vàng', c: '#B89032',
+      src: ['Nhập khẩu (giấy phép NHNN), thu mua, tái chế', 'Vàng nguyên liệu: khai thác quốc tế, nhập khẩu theo hạn mức và giấy phép từng lần của NHNN; vàng thu mua trong nước; vàng tái chế từ trang sức cũ'],
+      make: ['Đúc vàng miếng (NHNN cấp phép); chế tác kim hoàn', 'Tinh luyện → kiểm định độ tinh khiết → đúc, dập → kiểm định. Vàng miếng: NHNN cấp phép (NĐ 232/2025 sửa NĐ 24/2012): doanh nghiệp vốn từ 1.000 tỷ đồng, ngân hàng từ 50.000 tỷ đồng. Trang sức: thiết kế, CAD/3D → khuôn → đúc → gia công → hoàn thiện'],
+      prod: 'Vàng miếng, nhẫn 9999; trang sức 24K–10K, platinum',
+      brands: ['SJC', 'DOJI', 'PNJ', 'Bảo Tín Minh Châu', 'Bảo Tín Mạnh Hải', 'Phú Quý', 'Mi Hồng', 'Huy Thanh', 'Tiệm vàng']},
+    {k: 'silver', t: 'Bạc', c: '#94A3B8',
+      src: ['Bạc, platinum, palladium', 'Bạc nguyên liệu; platinum, palladium; hợp kim phục vụ chế tác'],
+      make: ['Đúc bạc thỏi; chế tác kim hoàn', 'Bạc tích trữ: tinh luyện → đúc, dập → kiểm định. Trang sức bạc: thiết kế → đúc → gia công → hoàn thiện'],
+      prod: 'Bạc miếng, thỏi; trang sức bạc 925',
+      brands: ['Phú Quý', 'PNJ', 'Pandora']},
+    {k: 'nat', t: 'Kim cương tự nhiên', c: '#4B83B5', set: true,
+      src: ['Kim cương thô, đã cắt mài', 'Khai thác, giao dịch qua Antwerp, Surat, Dubai, Hong Kong'],
+      make: ['Cắt mài, phân cấp, kiểm định', 'Phân loại → cắt → mài → đánh bóng → phân cấp → kiểm định; bán rời hoặc gắn lên trang sức'],
+      prod: 'Kim cương rời, nhẫn cưới, trang sức đính kim cương',
+      brands: ['PNJ', 'DOJI', 'Thế Giới Kim Cương (DOJI)', 'Tierra', 'Lộc Phúc']},
+    {k: 'lab', t: 'Kim cương nuôi cấy', c: '#8064C2', set: true,
+      src: ['Công nghệ CVD, HPHT', 'Kim cương tạo trong phòng thí nghiệm; chuỗi riêng, không gộp với kim cương tự nhiên'],
+      make: ['Cắt mài, phân cấp, kiểm định', 'CVD/HPHT → cắt mài → đánh bóng → phân cấp → kiểm định; bán rời hoặc gắn lên trang sức'],
+      prod: 'Kim cương nuôi cấy rời, trang sức đính',
+      brands: ['Labdiamond', 'HAR', 'Clarity Diamond (Nobleco)', '20Carats']},
+    {k: 'gem', t: 'Đá quý, ngọc trai', c: '#31958A', set: true,
+      src: ['Ruby, Sapphire, Emerald, ngọc trai', 'Đá quý thiên nhiên (Ruby, Sapphire, Emerald, Jade, Tourmaline), đá bán quý; ngọc trai tự nhiên, nuôi cấy'],
+      make: ['Phân loại, cắt mài hoặc khoan', 'Phân loại → xử lý (nếu có) → cắt mài hoặc khoan → đánh bóng → kiểm định; bán rời hoặc gắn lên trang sức'],
+      prod: 'Đá rời, trang sức đá quý, ngọc trai',
+      brands: ['DOJI', 'PNJ', 'Hoàng Gia Pearl']},
+    {k: 'fashion', t: 'Trang sức thời trang', c: '#9CA3AF',
+      src: ['Moissanite, CZ, pha lê, kim loại mạ', 'Vật liệu không thuộc nhóm kim loại quý, đá quý: Moissanite, Cubic Zirconia, pha lê, thép không gỉ, kim loại mạ'],
+      make: ['Tạo hình, mạ, lắp ráp', 'Thiết kế → tạo hình → gia công → mạ → lắp ráp → hoàn thiện'],
+      prod: 'Trang sức Moissanite, CZ, pha lê, phụ kiện',
+      brands: ['Thương hiệu nội địa']}
+  ],
+  luxury: {t: 'Cao cấp & xa xỉ', note: 'Phân khúc định vị, phủ nhiều nhóm nguyên liệu', brands: ['CAO Fine Jewellery (PNJ)', 'Cartier', 'Tiffany & Co.', 'BVLGARI', 'Van Cleef & Arpels']},
+  setNote: 'Kim cương, đá quý, ngọc trai được gắn lên trang sức ở khâu chế tác kim hoàn',
+  recycle: ['Thu mua vàng cũ', 'Thu đổi trang sức', 'Tinh luyện, tái chế', 'Về lại nguồn vàng nguyên liệu'],
+  channels: ['Chuỗi có thương hiệu', 'Tiệm vàng', 'Cửa hàng chuyên biệt', 'Boutique cao cấp', 'Thương mại điện tử', 'Bán sỉ B2B', 'Xuất khẩu', 'Trang sức thành phẩm nhập khẩu'],
+  support: ['Kiểm định (GIA, IGI, P-Lab của PNJ)', 'Bảo hành, sửa chữa', 'Thu mua, thu đổi', 'Logistics hàng giá trị cao'],
+  source: 'FISC tự tổng hợp; quy định: Nghị định 24/2012/NĐ-CP sửa đổi bởi Nghị định 232/2025/NĐ-CP',
+  sourceUrl: 'https://tapchinganhang.gov.vn/chinh-thuc-bai-bo-quy-dinh-nha-nuoc-doc-quyen-san-xuat-vang-mieng-xuat-nhap-khau-vang-nguyen-lieu-de-san-xuat-vang-mieng-16453.html'
+};
