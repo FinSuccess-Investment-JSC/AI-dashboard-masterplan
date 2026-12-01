@@ -198,7 +198,7 @@ const TREE = {
   mt2: {title: 'Bức tranh ngành', subs: PANG ? [MARKET, CHAIN, POLICY] : [WORLD, VNMKT, POLICY]},
   mt14: {title: 'Tài chính ngành', subs: [
     {k: 'sector', t: 'Tài chính ngành', d: `Cộng gộp BCTC hợp nhất quý của rổ ${PANG ? 'cá tra (VHC, ANV, IDI) và ASM' : 'tôm (FMC, CMX, MPC)'}: kết quả, biên, đầu tư, dòng tiền, nợ, hiệu quả vốn.`, asof: [['BCTC', '@fin']], fin: true, items: [
-      {q: PANG ? 'Biên gộp cá tra theo rổ mã đang mở rộng hay thu hẹp?' : 'Biên gộp tôm theo rổ mã đang mở rộng hay thu hẹp?', num: '1.8', id: 'sf-q-gm', meta: PANG ? '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp) · loại trùng ASM–IDI' : '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp)', take: ['ts-06']},
+      {q: PANG ? 'Biên gộp cá tra theo rổ mã đang mở rộng hay thu hẹp?' : 'Biên gộp tôm theo rổ mã đang mở rộng hay thu hẹp?', num: '1.7', id: 'sf-q-gm', meta: PANG ? '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp) · loại trùng ASM–IDI' : '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp)', take: ['ts-06']},
     ]},
     {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'So sánh tài chính, xu hướng theo quý, bộ lọc mã; kế hoạch và kết quả 2026; P/E rổ theo phiên.', asof: [['BCTC', '@cq'], ['P/E', '@pe']], items: [
       {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'sf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ · phạm vi hợp nhất hoặc thuộc cổ đông công ty mẹ theo định nghĩa nguồn', take: ['.financial-comparison']},
@@ -365,7 +365,7 @@ function buildTab(key) {
       bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#sf-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
       p.append(bar);
     }
-    if (s.fin) p.append(el('div', 'ts-fin-host'));   // app/seafood-finance.js dựng 1.1–1.7 khi chỗ này hiện
+    if (s.fin) p.append(el('div', 'ts-fin-host'));   // app/seafood-finance.js dựng 1.1–1.6 khi chỗ này hiện (1.7 = biên gộp theo rổ mã)
     if (s.valuation) p.append(el('div', 'of-body'));  // app/peer-valuation.js (data-auto) gắn 4 chart định giá vào đây
     if (s.inner) buildInner(p, s, OV ? i : i + 1);
     let qn = 0;

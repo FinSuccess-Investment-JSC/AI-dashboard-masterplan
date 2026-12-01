@@ -7164,7 +7164,6 @@
     "file": "data/livestock-public-data.js",
     "blocks": [
      "cn-h2",
-     "cn-h0",
      "cn-f1"
     ]
    },
@@ -7994,8 +7993,6 @@
     "blocks": [
      "oto-11",
      "oto-12",
-     "oto-16",
-     "oto-17",
      "oto-15"
     ]
    },

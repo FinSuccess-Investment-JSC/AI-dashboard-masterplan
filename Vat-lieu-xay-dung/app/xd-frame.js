@@ -652,11 +652,17 @@ function companiesPane(p) {
     const bkRows = rowsOf(bk, tr => codes.includes(tr.cells[0]?.textContent.replace(/[^A-Z0-9]/g, '')));
     const plRows = rowsOf(players, tr => { const t = tr.cells[1]?.textContent || ''; return codes.some(c => t.includes(c)); });
     const cover = [bkRows, plRows].filter(Boolean);
-    d.append(panel('val-' + g, '2.1', `${label}: doanh nghiệp đang được định giá thế nào?`, [quick, basketBlock(codes)], `Định giá theo phiên, ngày ${dmy(window.COMPANY_VALUATION?.latest_observation)}.`),
-      panel('model-' + g, '2.2', `${label}: số hợp nhất, thuộc cổ đông mẹ, ứng trước và phải thu từng mã`, finRows(codes)),
-      panel('contracts-' + g, '2.3', `${label}: hợp đồng, liên danh và backlog đã công bố`, contractsFor(codes)),
-      panel('compare-' + g, '2.4', `${label}: lợi nhuận, nợ vay, định giá từng mã qua các kỳ`, comparisonFor(codes, g) || gap('chưa có bảng so sánh cho nhóm này.')),
-      panel('cover-' + g, '2.5', bkRows ? `${label}: ứng trước, phải thu và biến quyết định` : `${label}: biến quyết định`, cover.length ? cover : gap('chưa có bảng biến quyết định cho nhóm này.'), bkRows ? 'Cột "Ứng trước / Doanh thu TTM" là trường backlog_cover của dữ liệu: tiền chủ đầu tư ứng trước ÷ doanh thu 4 quý, không phải tỷ lệ backlog.' : ''));
+    // 01/12/2026: mục không có nội dung thì bỏ hẳn (không để khối trống "Chưa có dữ liệu"), số mục đánh lại liên tục.
+    // VLXD: doanh nghiệp vật liệu không công bố hợp đồng/backlog → bỏ mục hợp đồng, liên danh, backlog.
+    const cmp = comparisonFor(codes, g);
+    const items = [
+      ['val-' + g, `${label}: doanh nghiệp đang được định giá thế nào?`, [quick, basketBlock(codes)], `Định giá theo phiên, ngày ${dmy(window.COMPANY_VALUATION?.latest_observation)}.`],
+      ['model-' + g, `${label}: số hợp nhất, thuộc cổ đông mẹ, ứng trước và phải thu từng mã`, finRows(codes)],
+      CONTRACTS.some(r => codes.includes(r[0])) && ['contracts-' + g, `${label}: hợp đồng, liên danh và backlog đã công bố`, contractsFor(codes)],
+      cmp && ['compare-' + g, `${label}: lợi nhuận, nợ vay, định giá từng mã qua các kỳ`, cmp],
+      cover.length && ['cover-' + g, bkRows ? `${label}: ứng trước, phải thu và biến quyết định` : `${label}: biến quyết định`, cover, bkRows ? 'Cột "Ứng trước / Doanh thu TTM" là trường backlog_cover của dữ liệu: tiền chủ đầu tư ứng trước ÷ doanh thu 4 quý, không phải tỷ lệ backlog.' : '']
+    ].filter(Boolean);
+    items.forEach(([id, q, nodes, sub], i) => d.append(panel(id, '2.' + (i + 1), q, nodes, sub)));
     p.append(d);
   });
   // Khối gốc đã tách theo nhóm: gỡ bản chung (P/B toàn ngành xd-03, so sánh tài chính toàn ngành, xd-04, xd-74).

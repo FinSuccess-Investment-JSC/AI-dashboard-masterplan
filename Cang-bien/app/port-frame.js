@@ -35,7 +35,7 @@ const CFG = {
     {k: 'cluster', t: 'Cụm cảng', s: 'Hải Phòng · Cái Mép · TP.HCM · Hiệp Phước · Miền Trung', d: 'Cảng nằm trên luồng nào, ai sở hữu, cạnh tranh với ai, còn bao nhiêu công suất và nguồn cung mới nào sắp vào.', items: [
       {q: 'Cảng nằm ở đâu trên luồng, ai sở hữu, cạnh tranh với ai?', id: 'cg-ov-corr', main: ['cg-60']},
       {q: 'Cảng nào chiếm thị phần, còn bao nhiêu dư địa công suất?', id: 'cg-ov-share', main: ['cg-61'], sup: ['cg-62']},
-      {q: 'Sản lượng dịch chuyển giữa các vùng cảng ra sao?', id: 'cg-ov-shift', main: ['cg-63']},
+      // 01/12/2026 bỏ 'Sản lượng dịch chuyển giữa các vùng cảng ra sao?' (cg-63): không cụm nào đủ sản lượng năm theo vùng.
       {q: 'Công suất mới nào sắp vào, so với nhu cầu thế nào?', id: 'cg-ov-supply', main: ['cg-64']},
       {q: 'Mã niêm yết có bao nhiêu lợi ích kinh tế trong cụm?', id: 'cg-ov-expo', main: ['cg-65']},
       {q: 'So sánh các cảng trong cụm', id: 'cg-ov-cmp', main: ['cg-66']},

@@ -767,3 +767,13 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - Bố cục gọn từng bọc `.pp-nav/.ov-nav` vào khung `.cl-subrow` → code chuyển tab con của Phân bón, Cao su, Hóa chất (`$('#pane-mt14 .pp-nav').parentElement`) không thấy khối nội dung: bấm "Doanh nghiệp niêm yết" vẫn hiện Tài chính ngành. Luật `.tabbtn{display:inline-flex!important}` còn làm hiện lại nút tab con trang đã ẩn (BĐS « Chính sách » dời sang tab lớn).
 - Nay: nav giữ nguyên chỗ; bộ công cụ (ngày dữ liệu + Số kỳ) là phần tử anh em ngay sau nav, `position:absolute` cùng hàng (điện thoại xuống hàng dưới); nút tab con có `hidden`/`display:none` luôn ẩn.
 - Quy tắc: module chung không được bọc, dời hay đổi cha của phần tử điều hướng của trang; kiểm bằng cách bấm từng tab con, mỗi lần đúng 1 khối hiện và khác nhau.
+
+## 63. Rà toàn bộ ngành 02/12/2026: sửa trình bày (người dùng: "check lại kỹ tất cả ngành… flow, dữ liệu lõm, bố cục")
+- Đánh số liền: Bán lẻ (đếm câu hỏi thật sự hiện), Viễn thông (đánh lại số theo tab con), Cá tra/Tôm 1.8→1.7, VLXD mục backlog trống, Cảng 2.3 không có dữ liệu (bỏ + renum theo cụm).
+- Câu hỏi lặp đã bỏ (giữ một nơi): Thép 2.1, Điện Bức tranh 1.9 (QHĐ VIII giữ ở Triển vọng), Ô tô Biên đại lý 3.1 (oto-16/17), Phân bón 5.3, Chăn nuôi 2.1 (cn-h0), Dệt may 1.4.
+- Chữ lỗi: nhãn cập nhật "undefined" (dashboard-ui kind lạ → "Nguồn"), icon chuỗi giá trị thiếu, "N/A" ở Hàng không, Nông nghiệp; chú thích nội bộ "repo chưa có dữ liệu" ở Viễn thông; dòng "Chưa có dữ liệu quý" trong company-trend.js (24 bản).
+- Dệt may Tài chính ngành: chart vốn lưu động, CAPEX, CFO/EBITDA trống vì LCTT quý < 80% số mã → tự chuyển sang số năm.
+- BĐS giá sơ cấp so CPI: gốc chỉ số = quý đầu cả 3 chuỗi có số (Q1/2023 Hà Nội còn USD).
+- chart-lazy.js thêm plugin fsTrimGaps: chuỗi quý (nhãn Qx/yyyy) có khúc trống giữa chừng ở chuỗi chính → trục bắt đầu sau khúc trống (không cắt dữ liệu).
+- tab-recap.js: chuỗi chênh lệch/đổi dấu ghi chênh lệch tuyệt đối theo đơn vị thay vì %.
+- Còn lại (cần nguồn số mới): Bia kênh & thị phần đến 2024; Hóa chất XNK P4, xút đến 2023; Cao su TQ nhập theo nước T12/2024, sản lượng thế giới 2024; Nhựa túi nhựa 2024; Hàng không thị phần 2024.

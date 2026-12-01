@@ -225,6 +225,8 @@ function subtabs(host, tab, sections) {
     p.innerHTML = `<header class="pp-head"><div><span class="pp-k">${num}</span><h2>${esc(title)}</h2><p>${goal}</p></div>${tab === 'mt2' ? '<span class="pp-asof"></span>' : ''}</header>`;
     host.append(p); panes[key] = p;
     try { build(p); } catch (e) { console.error(e); document.documentElement.dataset.vtError = (document.documentElement.dataset.vtError || '') + key + ':' + e.message + ';'; }
+    // Câu hỏi thiếu dữ liệu (qpanel trả null) bị bỏ → đánh lại số liên tục trong tab con, giữ phần trước dấu chấm.
+    { const cnt = {}; p.querySelectorAll('.pp-panel > .pp-ph > .pp-num').forEach(n => { const m = /^(\d+)\.\d+$/.exec(n.textContent.trim()); if (!m) return; cnt[m[1]] = (cnt[m[1]] || 0) + 1; n.textContent = `${m[1]}.${cnt[m[1]]}`; }); }
     const ao = p.querySelector(':scope > .pp-head > .pp-asof'); if (ao && p._asof) ao.textContent = 'Dữ liệu mới nhất: ' + p._asof;
     b.addEventListener('click', () => { ctl.select(key); writeUrl(true); });
   });
@@ -582,7 +584,7 @@ function listedPane(p) {
   c.querySelector('[data-f=group]').addEventListener('change', e => { st.group = e.target.value; draw(); });
   c.querySelector('[data-f=q]').addEventListener('input', e => { st.q = e.target.value; draw(); const u = new URL(location.href); if (st.q.trim()) u.searchParams.set('tk', st.q.trim().toUpperCase()); else u.searchParams.delete('tk'); history.replaceState(null, '', u.pathname + u.search + u.hash); });
   c.append(el('div', 'pw-src', `Nguồn: ${FIN_SRC}; tự tính bằng cùng engine với Tài chính ngành`));
-  c.append(el('div', 'pw-src-note', 'EBITDA = LN gộp − chi phí bán hàng − chi phí QLDN + khấu hao, thiếu một thành phần thì để trống · ROE công ty mẹ = LNST thuộc cổ đông công ty mẹ ÷ VCSH công ty mẹ bình quân (VCSH − lợi ích cổ đông không kiểm soát) · chưa có cột định giá vì repo chưa có dữ liệu giá các mã này · bấm một dòng để xem hồ sơ'));
+  c.append(el('div', 'pw-src-note', 'EBITDA = LN gộp − chi phí bán hàng − chi phí QLDN + khấu hao, thiếu một thành phần thì để trống · ROE công ty mẹ = LNST thuộc cổ đông công ty mẹ ÷ VCSH công ty mẹ bình quân (VCSH − lợi ích cổ đông không kiểm soát) · bấm một dòng để xem hồ sơ'));
   p.append(qpanel('2.1', 'Doanh nghiệp niêm yết nào có hoạt động viễn thông, quy mô và hiệu quả ra sao?', [c]));
   const prof = el('div', 'card vt-profile'); prof.dataset.blockId = 'vt-listed-profile'; prof.dataset.updateKind = 'manual'; prof.dataset.cadence = 'quarterly'; prof.dataset.refreshStatus = 'snapshot';
   const pick = el('div', 'pf-ctl'); pick.innerHTML = `<span class="pf-lb">Chọn mã</span>` + F.companies.map(co => `<button type="button" class="vt-tk ls" data-p="${co.ticker}">${co.ticker}</button>`).join('');

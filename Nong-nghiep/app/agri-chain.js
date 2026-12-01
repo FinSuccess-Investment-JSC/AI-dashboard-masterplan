@@ -3,14 +3,14 @@
    AgriChain.mount(host): thanh đầu vào → ma trận 9 nông sản × (Sản xuất → Thu mua → Chế biến → Tiêu thụ → Key Earnings Drivers)
    → thanh hạ tầng xuyên chuỗi. Chế độ: Tổng quan · Doanh nghiệp (chọn mã: sáng công đoạn có tham gia, mờ phần còn lại)
    · Biến số (chọn biến: tô + / − / 0 / ~ theo công đoạn và doanh nghiệp). Bấm một nông sản để mở sơ đồ chi tiết (nhánh thành phẩm,
-   phụ phẩm, doanh nghiệp theo khâu, cơ chế kiếm tiền, cơ cấu chi phí). Số thiếu hiện N/A, không tự tạo. */
+   phụ phẩm, doanh nghiệp theo khâu, cơ chế kiếm tiền, cơ cấu chi phí). Số thiếu thì bỏ dòng, không tự tạo. */
 (() => {
 'use strict';
 const CH = window.AGRI_CHAIN, D = window.AGRI_DATA;
 if (!CH) return;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fin = v => typeof v === 'number' && Number.isFinite(v);
-const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : 'N/A';
+const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '';
 const sg = (v, d = 1) => fin(v) ? (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), d) : '';
 const mL = ym => `T${+ym.slice(5, 7)}/${ym.slice(0, 4)}`;
 const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
@@ -63,10 +63,11 @@ function kpis(c) {
   const p = prodKpi(c.kpi.prod), x = c.kpi.exp && ytd(c.kpi.exp), m = c.kpi.imp && ytd(c.kpi.imp), b = bench(c.kpi.bench);
   const row = (l, v, s, t) => `<div class="ac-k" title="${esc(t || '')}"><span>${esc(l)}</span><b>${v}</b>${s ? `<em>${s}</em>` : ''}</div>`;
   return [
-    row(c.kpi.prod ? `SX ${c.kpi.prod.product !== c.name ? c.kpi.prod.product.toLowerCase() + ' ' : ''}${p?.p || ''}` : 'Sản lượng', p ? nf(p.v / 1e6, 2) + ' tr.t' : 'N/A', p && fin(p.y) ? sg(p.y) + '%' : '', p ? p.src : 'Chưa có số toàn quốc trong dữ liệu nền'),
-    row(`XK ${x?.label || ''}`, x && fin(x.v) ? nf(x.v, 0) + ' tr.USD' : 'N/A', x && fin(x.y) ? sg(x.y) + '%' : '', 'Cục Hải quan, biểu 2X; lũy kế từ đầu năm so cùng kỳ'),
-    m ? row(`NK ${m.label}`, fin(m.v) ? nf(m.v, 0) + ' tr.USD' : 'N/A', fin(m.y) ? sg(m.y) + '%' : '', 'Cục Hải quan, biểu 2N (nguyên liệu nhập)') : '',
-    b ? row(b.n.split(' (')[0], nf(b.v, b.v < 20 ? 2 : 0) + ' ' + b.u.replace('USD/', '$/'), mL(b.d), b.n + ' · bình quân tháng') : '',
+    // Nông sản không có số trong dữ liệu nền (vd Mía đường: không sản lượng, không XK; Sắn: không sản lượng) thì bỏ dòng đó, không in N/A.
+    p && fin(p.v) ? row(`SX ${c.kpi.prod.product !== c.name ? c.kpi.prod.product.toLowerCase() + ' ' : ''}${p.p || ''}`, nf(p.v / 1e6, 2) + ' tr.t', fin(p.y) ? sg(p.y) + '%' : '', p.src) : '',
+    x && fin(x.v) ? row(`XK ${x.label}`, nf(x.v, 0) + ' tr.USD', fin(x.y) ? sg(x.y) + '%' : '', 'Cục Hải quan, biểu 2X; lũy kế từ đầu năm so cùng kỳ') : '',
+    m && fin(m.v) ? row(`NK ${m.label}`, nf(m.v, 0) + ' tr.USD', fin(m.y) ? sg(m.y) + '%' : '', 'Cục Hải quan, biểu 2N (nguyên liệu nhập)') : '',
+    b && fin(b.v) ? row(b.n.split(' (')[0], nf(b.v, b.v < 20 ? 2 : 0) + ' ' + b.u.replace('USD/', '$/'), mL(b.d), b.n + ' · bình quân tháng') : '',
   ].join('');
 }
 

@@ -59,7 +59,7 @@ function s21() {
   renders.push(() => { const i = P.length - 1;
     c0.host.innerHTML = `<div class="hk-co-tiles">${tks().map(t => { const r = row(t, i), g = G[r.g];
       return `<article class="hk-co-tile" style="--gc:${g.color}"><header><b>${esc(t)}</b><span>${esc(g.label)}</span></header>
-        <dl><div><dt>Vốn hóa</dt><dd>${nf(r.cap)} <small>tỷ</small></dd></div><div><dt>P/E</dt><dd>${r.pe ? nf(r.pe, 1) : 'N/A'}</dd></div><div><dt>P/B</dt><dd>${r.pb ? nf(r.pb, 2) : 'N/A'}</dd></div><div><dt>ROE TTM</dt><dd>${fin(r.roe) ? nf(r.roe, 1) + '%' : 'N/A'}</dd></div></dl>
+        <dl><div><dt>Vốn hóa</dt><dd>${nf(r.cap)} <small>tỷ</small></dd></div><div><dt>P/E</dt><dd>${r.pe ? nf(r.pe, 1) : '—'}</dd></div><div><dt>P/B</dt><dd>${r.pb ? nf(r.pb, 2) : '—'}</dd></div><div><dt>ROE TTM</dt><dd>${fin(r.roe) ? nf(r.roe, 1) + '%' : '—'}</dd></div></dl>
         <p class="hk-co-np">LNST ${ql(P[i])}: <b>${nf(r.np)}</b> tỷ <span class="${(r.npY ?? 0) < 0 ? 'dn' : 'up'}">${sg(r.npY, 0)}%</span></p>${spark(r.spark)}</article>`; }).join('')}</div>`; });
   // Định giá so với trung vị 5 năm
   const c1 = card('hk-co-valuation', 'Định giá hiện tại so với trung vị 5 năm', 'thanh = hiện tại, vạch = trung vị 5 năm của chính mã · P/E để trống khi lợi nhuận 4 quý âm'); let m1 = 'pe';
@@ -68,9 +68,9 @@ function s21() {
   c1.host.before(seg1);
   function draw1() { const rs = tks().map(t => row(t)).map(r => ({...r, cur: m1 === 'pe' ? r.pe : r.pb, med: m1 === 'pe' ? r.mpe : r.mpb})).sort((a, b) => (b.cur ?? -1) - (a.cur ?? -1));
     const mx = Math.max(...rs.flatMap(r => [r.cur, r.med]).filter(fin), 1) * 1.08;
-    c1.host.innerHTML = `<div class="hk-co-bars">${rs.map(r => `<div class="hk-co-br" title="${esc(r.t)}: ${m1 === 'pe' ? 'P/E' : 'P/B'} ${fin(r.cur) ? nf(r.cur, 2) : 'N/A'} · trung vị 5 năm ${nf(r.med, 2)}"><span class="hk-co-bl"><b>${esc(r.t)}</b></span>
+    c1.host.innerHTML = `<div class="hk-co-bars">${rs.map(r => `<div class="hk-co-br" title="${esc(r.t)}: ${m1 === 'pe' ? 'P/E' : 'P/B'} ${fin(r.cur) ? nf(r.cur, 2) : 'không tính'} · trung vị 5 năm ${nf(r.med, 2)}"><span class="hk-co-bl"><b>${esc(r.t)}</b></span>
       <span class="hk-co-bt">${fin(r.cur) ? `<i style="width:${(r.cur / mx * 100).toFixed(1)}%;background:${G[r.g].color}"></i>` : ''}${fin(r.med) ? `<em style="left:${(r.med / mx * 100).toFixed(1)}%"></em>` : ''}</span>
-      <span class="hk-co-bv">${fin(r.cur) ? nf(r.cur, m1 === 'pe' ? 1 : 2) : 'N/A'} <small>tv ${nf(r.med, m1 === 'pe' ? 1 : 2)}</small></span></div>`).join('')}</div>`; }
+      <span class="hk-co-bv">${fin(r.cur) ? nf(r.cur, m1 === 'pe' ? 1 : 2) : '—'} <small>tv ${nf(r.med, m1 === 'pe' ? 1 : 2)}</small></span></div>`).join('')}</div>`; }
   renders.push(draw1);
   // ROE và P/B
   const c2 = card('hk-co-roe-pb', 'Hiệu quả và định giá: ROE TTM và P/B', 'trục ngang ROE TTM (%), trục dọc P/B (lần), kích thước = vốn hóa · mã có VCSH bình quân ≤ 0 không vẽ');
@@ -104,7 +104,7 @@ function s22() {
   const COLS = [['t', 'Mã', 0], ['g', 'Nhóm', 0], ['rev', 'Doanh thu quý (tỷ)', 0], ['revY', 'so cùng kỳ (%)', 1], ['np', 'LNST quý (tỷ)', 0], ['npY', 'so cùng kỳ (%)', 1], ['gm', 'Biên gộp (%)', 1], ['nm', 'Biên ròng (%)', 1], ['roe', 'ROE TTM (%)', 1], ['nd', 'Nợ vay ròng (tỷ)', 0], ['pe', 'P/E', 1], ['pb', 'P/B', 2], ['cap', 'Vốn hóa (tỷ)', 0]];
   c.host.addEventListener('click', e => { const th = e.target.closest('th[data-k]'); if (!th) return; const k = th.dataset.k; S.sort = [k, S.sort[0] === k ? -S.sort[1] : -1]; draw(); });
   function draw() { const [k, dir] = S.sort, rs = tks().map(t => row(t, S.end)).sort((a, b) => { const x = a[k], y = b[k]; if (typeof x === 'string') return String(x).localeCompare(y) * dir; return ((fin(x) ? x : -Infinity) - (fin(y) ? y : -Infinity)) * dir; });
-    c.host.innerHTML = `<div class="tablewrap"><table class="pf-table hk-co-table"><thead><tr>${COLS.map(([ck, l]) => `<th data-k="${ck}"${ck === k ? ` aria-sort="${dir < 0 ? 'descending' : 'ascending'}"` : ''}>${esc(l)}${ck === k ? (dir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead><tbody>${rs.map(r => `<tr>${COLS.map(([ck, , d]) => ck === 't' ? `<td><b>${esc(r.t)}</b></td>` : ck === 'g' ? `<td><i class="hk-co-dot" style="background:${G[r.g].color}"></i>${esc(G[r.g].label)}</td>` : `<td class="n">${/Y$/.test(ck) ? sg(r[ck], d) : (ck === 'pe' || ck === 'pb' || ck === 'roe') && !fin(r[ck]) ? 'N/A' : nf(r[ck], d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
+    c.host.innerHTML = `<div class="tablewrap"><table class="pf-table hk-co-table"><thead><tr>${COLS.map(([ck, l]) => `<th data-k="${ck}"${ck === k ? ` aria-sort="${dir < 0 ? 'descending' : 'ascending'}"` : ''}>${esc(l)}${ck === k ? (dir < 0 ? ' ▾' : ' ▴') : ''}</th>`).join('')}</tr></thead><tbody>${rs.map(r => `<tr>${COLS.map(([ck, , d]) => ck === 't' ? `<td><b>${esc(r.t)}</b></td>` : ck === 'g' ? `<td><i class="hk-co-dot" style="background:${G[r.g].color}"></i>${esc(G[r.g].label)}</td>` : `<td class="n">${/Y$/.test(ck) ? sg(r[ck], d) : (ck === 'pe' || ck === 'pb' || ck === 'roe') && !fin(r[ck]) ? '—' : nf(r[ck], d)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`; }
   renders.push(draw); s.append(c.el); return s;
 }
 

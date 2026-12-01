@@ -24,7 +24,7 @@ const dealerKpi = mode => { const D = window.AUTO_FIN; if (!D) return null; cons
   return {value: nf(v[i], 0), unit: 'tỷ đồng', sub, delta: v[i - 4] > 0 ? sg((v[i] / v[i - 4] - 1) * 100, 0) + '% so cùng kỳ' : '', spark}; };
 window.PKG = {
   key: 'auto', prefix: 'oto', label: 'Ô tô - Xe máy',
-  wide: ['oto-01', 'oto-11', 'oto-16', 'oto-52', 'oto-60'],
+  wide: ['oto-01', 'oto-11', 'oto-52', 'oto-60'],
   kpis: [
     {spark: 'spk-car', series: 'car_output', unit: 'nghìn chiếc', digits: 1},
     {spark: 'spk-carimp', series: 'car_import', unit: 'triệu USD', digits: 0},
@@ -99,9 +99,8 @@ window.PKG = {
         {stage: 'sale'},
         {q: 'Xe máy bán ra tăng bao nhiêu so với cùng kỳ?', id: 'rf-q-vamm', meta: 'bán ra (VAMM) khác phạm vi với sản xuất (NSO)', take: ['oto-15']}]},
       {k: 'margin', t: 'Biên đại lý', d: 'Sản lượng xe truyền vào lợi nhuận đại lý qua chiết khấu từ hãng, mức giảm giá và dịch vụ hậu mãi.', kpis: ['spk-dgm', 'spk-dnp', 'spk-pe'], asof: () => lastQuarter(['HAX', 'SVC', 'CTF', 'TMT']),
-        flow: [['sale', 'Đầu vào', 'Số xe bán ra'], ['gm', 'Đầu ra', 'Biên gộp, biên ròng đại lý']], items: [
-        {stage: 'sale'},
-        {q: 'Doanh số xe đang tăng ở nhóm nào?', id: 'rf-q-car-m', meta: 'VAMA và VinFast là hai phạm vi riêng · % so cùng kỳ 9T/2026 cùng phạm vi VAMA', take: ['oto-16', 'oto-17']},
+        flow: [['gm', 'Đầu ra', 'Biên gộp, biên ròng đại lý']], items: [
+        // 01/12/2026: bỏ câu "Doanh số xe đang tăng ở nhóm nào?" (trùng 1.2 tab Ô tô) cùng thẻ bản sao oto-16, oto-17.
         {stage: 'gm'},
         {q: 'Biên gộp đại lý đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý từng mã', take: ['oto-20'],
           after: 'Lợi nhuận đại lý = số xe bán × (giá bán − giá nhập từ hãng) + dịch vụ, phụ tùng. Chỉ báo cần kiểm tiếp: doanh số theo hãng mà HAX, SVC, CTF phân phối (chưa có nguồn công khai theo tháng), tỷ trọng dịch vụ trong lãi gộp, tồn kho xe, chi phí lãi vay.'}]},
@@ -119,6 +118,4 @@ window.PKG = {
     ]},
   },
 };
-// 30/11/2026: Biên đại lý vẽ lại chart doanh số ngay tại chỗ (oto-16, oto-17), không dùng thẻ dẫn sang tab khác.
-for (const [from, to] of [['carTiles', 'carTilesM'], ['chCarMix', 'chCarMixM']]) { const c = window.PKG.charts.find(x => x.id === from); if (c) window.PKG.charts.push({...c, id: to}); }
 })();

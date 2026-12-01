@@ -6,7 +6,7 @@
   document.querySelectorAll('[data-update-kind]').forEach(block => {
     const badge = document.createElement('span'); badge.className='update-badge';
     const kind=block.dataset.updateKind, freq=cadence[block.dataset.cadence]||'chưa xác minh lịch';
-    badge.textContent=kind==='periodic'?'Nguồn · '+freq:kind==='event'?'Theo kỳ / sự kiện':kinds[kind]+' · '+freq;
+    badge.textContent=kind==='periodic'?'Nguồn · '+freq:kind==='event'?'Theo kỳ / sự kiện':(kinds[kind]||'Nguồn')+' · '+freq;
     badge.title='Lịch nguồn và kỳ dữ liệu được ghi riêng dưới chart. Tự động lấy số không đồng nghĩa tự tạo lại nhận định AI.';
     if(block.dataset.transform==='derived') badge.textContent+=' · Tính toán';
     block.prepend(badge);

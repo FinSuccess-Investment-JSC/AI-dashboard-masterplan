@@ -284,16 +284,7 @@ const PIC = {
     const a = card('pb-17', 'Giá kali clorua thế giới — so cùng tháng', {sub: 'USD/tấn · bình quân tháng · MOP', source: SRC.wb});
     const ys = lastYears('potash', 4);
     q3.append(a.el, heat('pb-18', 'Giá kali tăng giảm bao nhiêu so cùng kỳ, từng tháng', '% · so cùng tháng năm trước', 'potash', ys.slice(-3), SRC.wb)); p.append(q3); seasonal(a.host, 'pb-17', 'potash', ys, {unit: 'USD/tấn'});
-    // Chỉ số giá urê, DAP, kali (pb-c-npk-idx) dời lên 01 Toàn ngành (28/11/2026): ở đây là thẻ dẫn.
-    // 02/12/2026: chỉ số giá urê, DAP, kali vẽ lại tại chỗ thay thẻ dẫn sang 01 Toàn ngành (bản twin, không mang data-block-id).
-    {
-      const q = panel('·', 'Giá urê, DAP, kali đang cao hay thấp so với năm 2024?');
-      const L = months('2021-01', last('urea').date);
-      const base = key => { const v = months('2024-01', '2024-12').map(m => val(key, m)).filter(fin); return v.length === 12 ? v.reduce((a, b) => a + b, 0) / 12 : null; };
-      const c = twinCard(card('pb-n-idx-t', 'Chỉ số giá nguyên liệu NPK (bình quân 2024 = 100)', {sub: 'từng chuỗi riêng, không phải chi phí rổ', source: SRC.wb + '; tự tính', info: 'Chỉ số = giá tháng ÷ giá bình quân năm 2024 × 100, tính riêng từng nguyên liệu.'}));
-      q.append(c.el); p.append(q);
-      chart(c.host, 'pb-n-idx-t', L.map(mL), [['urea', 'Urê', C.blue], ['dap', 'DAP', C.gold], ['potash', 'Kali', C.plum]].map(([key, n, col]) => { const b0 = base(key); return {name: n, color: col, values: L.map(m => { const v = val(key, m); return fin(v) && b0 ? v / b0 * 100 : null; })}; }), {unit: 'điểm', digits: 1, zeroBase: false});
-    }
+    // 01/12/2026: bỏ câu "Giá urê, DAP, kali đang cao hay thấp so với năm 2024?" (bản twin pb-n-idx-t) — trùng 1.1 Toàn ngành (pb-c-npk-idx).
     stage(p, 'npk', 'make', 'Sản xuất', 'Sản lượng và công suất NPK');
     output(p, 'npk_output', 'Phân NPK', 'pb-33', 'pb-34', 'pb-35', C.teal);
     capacity(p, 'pb-n-cap', 'NPK', ['NPK']);

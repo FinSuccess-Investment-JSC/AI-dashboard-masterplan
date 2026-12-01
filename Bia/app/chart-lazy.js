@@ -38,6 +38,31 @@
     // beforeDestroy: canvas còn gắn với chart (afterDestroy thì chart.canvas đã null).
     beforeDestroy(chart) { waiting.delete(chart); if (!chart.canvas) return; const b = box(chart); b._fsCharts?.delete(chart); if (!b._fsCharts?.size) try { io.unobserve(b); } catch (_) {} }
   });
+  // Chuỗi quý bị lõm (02/12/2026): dòng tiền quý trước 2024 đã cố ý để trống (nguồn không khớp số năm), nên chart CAPEX,
+  // CFO… theo quý có một khúc trống giữa chừng. Trục ngang bắt đầu sau khúc trống cuối cùng (không cắt dữ liệu: tooltip của
+  // trang còn đọc số theo vị trí). Chỉ áp cho nhãn quý, khi chuỗi chính trống ≥ 2 kỳ giữa chừng và phần còn lại ≥ 4 kỳ.
+  const QL = /^(Q[1-4][\/ ]\d{2,4}|\d{4}\s?Q[1-4])$/;
+  const okNum = v => { v = v && typeof v === 'object' && !Array.isArray(v) ? v.y : v; return typeof v === 'number' && Number.isFinite(v); };
+  Chart.register({
+    id: 'fsTrimGaps',
+    beforeUpdate(chart) {
+      try {
+        const L = chart.data?.labels || [], xs = chart.options?.scales?.x;
+        if (L.length < 8 || !xs || (xs.type && xs.type !== 'category') || chart.config.type === 'pie' || chart.config.type === 'doughnut') return;
+        if (!L.slice(-4).every(l => QL.test(String(l).trim()))) return;
+        const ds = (chart.data.datasets || []).filter(d => Array.isArray(d.data) && !d.hidden);
+        if (!ds.length) return;
+        // Xét chuỗi chính (chuỗi đầu): chuỗi phụ như khấu hao có thể vẫn có số ở khúc trống.
+        const empty = L.map((_, i) => !okNum(ds[0].data[i]));
+        const first = empty.indexOf(false), last = empty.lastIndexOf(false);
+        if (first < 0) return;
+        let gap = -1, n = 0;
+        for (let i = first + 1; i < last; i++) if (empty[i]) { gap = i; n++; }
+        if (gap < 0 || n < 2 || last - gap < 4) { if (chart._fsTrim) { delete xs.min; chart._fsTrim = null; } return; }
+        xs.min = L[gap + 1]; chart._fsTrim = L[gap + 1];
+      } catch (_) {}
+    }
+  });
   // Ra lệnh dựng hết (vd. trước khi in, hoặc chức năng xuất ảnh cần mọi chart).
   const flush = () => [...waiting].forEach(ch => { ch._fsWait = false; waiting.delete(ch); try { ch.update('none'); } catch (_) {} });
   window.FsChartLazy = {flush, get waiting() { return waiting.size; }};

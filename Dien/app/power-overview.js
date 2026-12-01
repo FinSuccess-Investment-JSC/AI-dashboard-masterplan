@@ -229,7 +229,7 @@ function releaseDate(r) {
 }
 const REL = Object.fromEntries(O.releases.map(r => [r.id, {...r, ...releaseDate(r)}]));
 // Bảng luận điểm (thesisStatus, THESES, nhận định "Luận điểm bị phản bác") bỏ 23/11/2026 cùng mục 4.2; data/power-overview.json vẫn giữ theses.
-// Quy hoạch điện VIII điều chỉnh: dùng ở Tổng quan › Triển vọng 3.1 và Bức tranh ngành › Cung dài hạn 6.2 (window.PowerPlan8).
+// Quy hoạch điện VIII điều chỉnh: dùng ở Tổng quan › Triển vọng 3.1 (window.PowerPlan8; bản ở Bức tranh ngành 1.9 bỏ 01/12/2026 vì trùng).
 function plan8Card(id) {
   // 4.1 Quy hoạch điện VIII điều chỉnh (QĐ 768/QĐ-TTg): mục tiêu công suất 2030 theo nguồn. Thay biểu đồ và danh sách dự án (23/11/2026, theo yêu cầu người dùng).
   const Q8 = POL.plan || {}, T8 = (Q8.targets || []).filter(t => fin(t.high)).sort((a, b) => b.high - a.high);

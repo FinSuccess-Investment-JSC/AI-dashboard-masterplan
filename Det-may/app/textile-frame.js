@@ -56,8 +56,7 @@ const PICT = [
     {q: 'Kim ngạch xuất khẩu dệt may tăng bao nhiêu mỗi năm?', id: 'tx-q-export', main: ['dm-42']},
     {q: 'Xuất khẩu dệt may đến từ doanh nghiệp FDI hay doanh nghiệp trong nước?', id: 'tx-q-fdi', main: ['dm-41']},
     {q: 'Xuất khẩu dệt may đi những thị trường nào?', id: 'tx-q-markets', main: ['dm-43']},
-    {grp: 'Đơn hàng'},
-    TWIN('Kho bán lẻ Mỹ có báo trước đơn hàng của Việt Nam?', 'tx-q-orders', 'dm-35'),
+    // 01/12/2026: bỏ nhóm Đơn hàng (1.4 "Kho bán lẻ Mỹ có báo trước đơn hàng…", bản vẽ lại của dm-35): trùng 4.4 ở Thị trường & nhãn hàng.
     {grp: 'Chỉ báo so cùng kỳ'},
     {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'tx-q-heat', main: ['.fsv-heat']},
   ]},
