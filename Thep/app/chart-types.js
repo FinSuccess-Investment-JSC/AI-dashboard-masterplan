@@ -107,7 +107,7 @@
     const cat = {grid: {display: false}, border: {color: '#D6DDE8'}, stacked: stack, ticks: {color: '#64748B', font: {size: 12}, autoSkip: !vm.allTicks, maxRotation: vm.flatTicks ? 0 : 45, autoSkipPadding: 8, ...(vm.flatTicks ? {maxTicksLimit: 8} : {})}};  // flatTicks: chuỗi theo phiên — nhãn ngang, thưa
     return {type: 'bar', data: {labels, datasets: sets}, plugins: [valueLabels, crosshair, endLabels], options: {responsive: true, maintainAspectRatio: false, animation: {duration: 250}, layout: {padding: {right: !h && !vm.labels && sets.some(d => d.type === 'line') ? 44 : 0}}, indexAxis: h ? 'y' : 'x', interaction: {mode: 'index', intersect: false, axis: h ? 'y' : 'x'},
       scales: h ? {x: axis, y: cat} : {x: cat, y: axis},
-      plugins: {legend: {display: false}, ctValueLabels: {show: !!vm.labels}, ctEndLabels: {show: !vm.labels && !h}, tooltip: {backgroundColor: '#1D2678', titleFont: {weight: '700'}, padding: 10, cornerRadius: 8, usePointStyle: true, filter: x => num(x.raw), callbacks: {title: x => String(vm.categories[x[0]?.dataIndex] ?? ''), label: x => (x.dataset.label ? x.dataset.label + ': ' : '') + f(x.raw) + (vm.unit ? ' ' + vm.unit : '')}}}}};
+      plugins: {legend: {display: false}, ctValueLabels: {show: !!vm.labels}, ctEndLabels: {show: !vm.labels && !h}, tooltip: {backgroundColor: '#1D2678', titleFont: {weight: '700'}, padding: 10, cornerRadius: 8, usePointStyle: true, filter: x => num(x.raw), callbacks: {title: x => String(vm.categories[x[0]?.dataIndex] ?? ''), label: x => (x.dataset.label ? x.dataset.label + ': ' : '') + f(x.raw) + (vm.unit ? ' ' + vm.unit : ''), afterBody: x => (vm.tipExtra && x[0] ? vm.tipExtra(String(vm.categories[x[0].dataIndex])) : [])}}}}};
   }
   function drawChart(body, vm, type) {
     body.querySelectorAll('canvas').forEach(c => Chart.getChart(c)?.destroy());
@@ -119,7 +119,7 @@
   }
   function tableHtml(vm) {
     const f = fmtOf(vm), named = vm.series;
-    return `<div class="tbl-wrap ct-table"><table class="compare-table"><thead><tr><th>Kỳ</th>${named.map(s => `<th>${esc(s.name || (vm.unit || 'Giá trị'))}</th>`).join('')}</tr></thead><tbody>${vm.categories.map((c, i) => `<tr><td>${esc(String(c))}</td>${named.map(s => `<td>${num(s.values[i]) ? esc(f(s.values[i])) : '—'}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div>`;
+    return `<div class="tbl-wrap ct-table"><table class="compare-table"><thead><tr><th>Kỳ</th>${named.map(s => `<th>${esc(s.name || (vm.unit || 'Giá trị'))}</th>`).join('')}${(vm.tableCols || []).map(t => `<th>${esc(t.name)}</th>`).join('')}</tr></thead><tbody>${vm.categories.map((c, i) => `<tr><td>${esc(String(c))}</td>${named.map(s => `<td>${num(s.values[i]) ? esc(f(s.values[i])) : '—'}</td>`).join('')}${(vm.tableCols || []).map(t => `<td>${esc(t.get(String(c)) ?? '—')}</td>`).join('')}</tr>`).reverse().join('')}</tbody></table></div>`;
   }
   // Biểu đồ nhỏ trong ô KPI, cùng kiểu đường có nền nhạt của Stock.
   function spark(host, values, color) {
@@ -433,7 +433,8 @@
     const i = Number(target.dataset.ctI), m = entry.model, f = fmtOf(m);
     if (!tip) { tip = document.createElement('div'); tip.className = 'ct-tip'; tip.hidden = true; document.body.append(tip); }
     const rows = m.series.filter(s => num(s.values[i]) && !entry.hidden?.has(s.name)).map(s => `<div class="ct-tip-row"><span><i style="background:${esc(s.color)}"></i>${esc(s.name)}</span><b>${esc(f(s.values[i]))}${m.unit ? ' ' + esc(m.unit) : ''}</b></div>`);
-    tip.innerHTML = `<div class="ct-tip-title">${esc(m.categories[i])}</div>` + (rows.join('') || '<div class="ct-tip-row">Không có số liệu</div>');
+    const extra = m.tipExtra ? m.tipExtra(String(m.categories[i])).map(t => `<div class="ct-tip-row">${esc(t)}</div>`).join('') : '';
+    tip.innerHTML = `<div class="ct-tip-title">${esc(m.categories[i])}</div>` + (rows.join('') || '<div class="ct-tip-row">Không có số liệu</div>') + extra;
     tip.hidden = false;
     const r = target.getBoundingClientRect(), x = evt?.clientX ?? r.left + r.width / 2, y = evt?.clientY ?? r.top;
     tip.style.left = Math.max(8, Math.min(x + 14, innerWidth - tip.offsetWidth - 8)) + 'px';
