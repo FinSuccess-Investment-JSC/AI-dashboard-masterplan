@@ -47,6 +47,7 @@ const TREE = {
     ]},
     {k: 'modern', t: 'Bán lẻ hiện đại & điện máy', d: 'Doanh thu tăng nhờ mở thêm hay nhờ cửa hàng hiện hữu bán tốt hơn? MWG, FRT, WinCommerce (MSN) so theo đúng mô hình.',
       flow: [['chan', 'Kênh', 'Thị phần kênh hiện đại'], ['store', 'Mạng lưới', 'Số điểm bán, doanh thu mỗi điểm'], ['sssg', 'Tăng trưởng', 'Cửa hàng hiện hữu hay mở mới']], items: [
+      {q: 'Chuỗi giá trị bán lẻ ICT: hàng đi từ nhập khẩu, phân phối tới nhà bán lẻ và người mua thế nào?', id: 'rf-q-ict', meta: 'số 2025 · nhập khẩu (Cục Thống kê), thị phần bán lẻ và thương hiệu (công ty chứng khoán, Omdia) · ● sơ bộ, ước tính ghi ở từng số', take: ['bl-ict']},
       {stage: 'chan'},
       {q: 'Kênh hiện đại đang lấy thị phần từ kênh truyền thống nhanh tới đâu?', id: 'rf-q-channel', meta: '% doanh thu bán lẻ theo kênh · theo năm · số làm tròn, khác nguồn tổng hợp', take: ['bl-44']},
       {stage: 'store'},
@@ -215,7 +216,7 @@ function take(sel) {
   if (!n || used.has(n) || [...used].some(u => u.contains(n))) return null;
   used.add(n); n.hidden = false; n.classList.remove('rf-hidden-legacy'); n.style.marginTop = '';
   if (/^bl-5\d$/.test(sel)) unfold(n);
-  if (/^bl-(70|71|72|73|74|76|01|02|05|08|09|13|15|21|42|44|50|52|60|61)$/.test(sel)) n.classList.add('rf-wide');
+  if (/^bl-(70|71|72|73|74|76|01|02|05|08|09|13|15|21|42|44|50|52|60|61|ict)$/.test(sel)) n.classList.add('rf-wide');
   return n;
 }
 // research-layout gập mọi thẻ của tab Chính sách cũ (#mt4) vào <details>; Bức tranh ngành cần thẻ sự kiện và chart hiện sẵn → gỡ lớp gập.

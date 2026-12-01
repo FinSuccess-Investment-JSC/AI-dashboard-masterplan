@@ -20,6 +20,8 @@
 <script src="app/retail-dashboard.js?v=f098fa824965" defer></script>
 <script src="../data/retail-bizmap.js?v=83edad069a03" defer></script>
 <script src="app/retail-network.js?v=97da6c3c9ec1" defer></script>
+<script src="../data/retail-ict.js?v=e02d9fdafb42" defer></script>
+<script src="app/retail-ict.js?v=7538e2377e19" defer></script>
 <script src="app/retail-pnj.js?v=65e986244136" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
@@ -45,14 +47,14 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/retail-frame.js?v=7c6744769c64" defer></script>
+<script src="app/retail-frame.js?v=3a16b0351e53" defer></script>
 <script src="../data/retail-manual.js?v=ab6c2345d505" defer></script>
 <script src="../data/retail-financials.js?v=79f4debea12e" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/retail-finance.js?v=fa28f49d5f2d" defer></script>
-<link rel="stylesheet" href="app/retail-frame.css?v=9e95ea1a8b10">
-<script src="app/site-navigation.js?v=c4951ca423d7" data-release="20261201-ban-le-thu-tu-mang-luoi-url"></script>
+<link rel="stylesheet" href="app/retail-frame.css?v=5f383d7bf719">
+<script src="app/site-navigation.js?v=c4951ca423d7" data-release="20261201-ban-le-ict"></script>
 <script src="../data/site-nav.js?v=945dacd6f523"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -188,6 +190,12 @@
       <div class="chart-sub">% doanh thu bán lẻ · theo năm · số làm tròn, khác nguồn tổng hợp</div>
       <div id="chChannelMix"></div>
       <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-channel-mix"></table></div></details>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-ict" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+      <div class="chart-title">Chuỗi giá trị ngành bán lẻ ICT Việt Nam</div>
+      <div class="chart-sub">nhà cung cấp → nhà phân phối → nhà bán lẻ → kênh bán → thị trường tiêu thụ · số 2025</div>
+      <div id="blIct"></div>
+      <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap" data-no-fold><table id="tbl-bl-ict"></table></div></details>
     </div>
     <div class="card" style="margin-top:14px" data-block-id="bl-70" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
       <div class="chart-title">Quy mô mạng lưới theo nhóm cạnh tranh</div>
