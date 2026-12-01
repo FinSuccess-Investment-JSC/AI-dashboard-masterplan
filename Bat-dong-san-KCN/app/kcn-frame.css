@@ -160,3 +160,23 @@
 .kc-mk-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media (max-width:640px){.kc-mk-row{grid-template-columns:1fr}}
 .kc-mk-row .kc-mk-num{margin:0}
+
+/* Toàn thị trường 01/12/2026: dải 4 chỉ số, hấp thụ cả hàng, hai chart một hàng */
+.kc-mk-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.kc-mk-tile{border:1px solid var(--line,#dce1e9);border-radius:12px;background:var(--card,#fff);padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kc-mk-tile .kc-mk-l{font-size:12px;color:#5a6682}.kc-mk-tile b{font-size:20px;color:#1D2678;line-height:1.25}
+.kc-mk-tile .kc-mk-s{font-size:12px;color:#343b52}.kc-mk-tile .kc-mk-src{font-size:11px;color:#7a8399}
+.kc-mk1{grid-template-columns:1fr!important}
+.kc-mk2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media (max-width:900px){.kc-mk-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.kc-mk2{grid-template-columns:1fr!important}}
+@media (max-width:520px){.kc-mk-strip{grid-template-columns:1fr}}
+/* 01/12/2026: danh sách dự án mở chi tiết (Nguồn cung C), dòng số liệu ngắn */
+.kc-dataline{margin:2px 0 10px;font-size:12.5px;color:#3c4766}
+.kc-pg{margin:4px 0 12px}.kc-pg h4{margin:0 0 6px;font-size:13px;font-weight:600;color:#1D2678;display:flex;gap:8px;align-items:center}.kc-pg h4 small{color:#6b7591;font-weight:500}
+.kc-pj{border:1px solid #e3e7f0;border-radius:8px;margin:0 0 6px;background:#fff}
+.kc-pj>summary{cursor:pointer;padding:7px 10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px}
+.kc-pj[open]>summary{border-bottom:1px solid #eef1f6}
+.kc-pj-d{display:grid;grid-template-columns:150px 1fr;gap:4px 12px;margin:0;padding:8px 12px 10px;font-size:12.5px}
+.kc-pj-d dt{color:#5a6682;font-weight:600}.kc-pj-d dd{margin:0}
+@media (max-width:600px){.kc-pj-d{grid-template-columns:1fr}.kc-pj-d dd{margin-bottom:4px}}
+:root[data-theme=dark] .kc-pj{background:transparent;border-color:#2a3152}:root[data-theme=dark] .kc-pj[open]>summary{border-color:#2a3152}

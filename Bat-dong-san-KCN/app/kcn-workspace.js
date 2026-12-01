@@ -84,7 +84,7 @@
     ['data', 'Dữ liệu & phương pháp', 'Số nào là thực tế, số nào ước tính; nguồn, định nghĩa và quy tắc kiểm soát.']
   ];
   const APPLY = {market: [], overview: ['r', 'src', 'from', 'to'], demand: ['r', 'src', 'from', 'to'], supply: ['r', 'from', 'to', 'seg', 'prov', 'stage'], rent: ['r', 'from', 'to', 'seg', 'prov'], landbank: ['co', 'prov'], data: ['r', 'src', 'from', 'to', 'prov', 'co']};
-  const MOVE = {demand: ['bds-09', 'bds-10', 'bds-11', 'bds-47'], supply: ['bds-46'], rent: ['bds-45'], landbank: ['bds-44']}; // bds-41 (định giá) dời sang Tài chính ngành › Doanh nghiệp niêm yết
+  const MOVE = {supply: ['bds-46'], rent: ['bds-45']}; // 01/12/2026: Nhu cầu bỏ bds-09/10/47, IIP vẽ lại trong Chỉ báo bổ trợ; Quỹ đất bỏ bds-44 (dự phóng 2025F) // bds-41 (định giá) dời sang Tài chính ngành › Doanh nghiệp niêm yết
   const MOVE_TITLE = {demand: 'Chỉ báo cập nhật hằng tháng: FDI chế biến chế tạo, vốn thực hiện, IIP (Cục ĐTNN, NSO) · FDI theo quốc gia (VDSC)', supply: 'Đất cao su chuyển sang KCN (VDSC 01/2026): trình bày theo mốc pháp lý và triển khai; chưa cộng vào cung sẵn sàng khi chưa có trạng thái dự án làm căn cứ',
     rent: 'Giá chào thuê các KCN mở bán 2026 (VDSC 01/2026, nguồn khác C&W): USD/m² cho cả thời hạn thuê còn lại, giá chào chứ không phải giá giao dịch', landbank: 'Ký mới thực tế 2024 và dự phóng 2025–2026 của VDSC: thực hiện và kế hoạch/dự phóng ghi riêng, không ghép'};
 
@@ -127,7 +127,7 @@
   const QUARTERS = D ? [...new Set(D.market.map(m => m.period).concat(D.cbre.map(c => c.period)))].sort((a, b) => K.qk(a) - K.qk(b)) : [];
   const PROVS = D ? [...new Set(D.province.map(p => p.province_vi).concat(D.pipeline.filter(p => p.province !== 'Regional').map(p => p.province_vi), D.landbank.map(l => PROV_NORM(l.province))))].sort((a, b) => a.localeCompare(b, 'vi')) : [];
   const COS = D ? [...new Set(D.company.map(c => c.ticker).concat(D.coverage.map(c => c.ticker), ((D.lease_history || {}).series || []).map(s => s.ticker)))] : [];
-  const st = {tab: 'market', mkR: 'North', mkQ: null, stage: 'all', r: 'both', src: 'all', from: QUARTERS[0], to: QUARTERS[QUARTERS.length - 1], seg: 'land', prov: 'all', co: 'all', unit: 'usd', side: 'North', mOcc: K && K.TH.m_occ, mRent: K && K.TH.m_rent, ex: {set: 'facts', q: '', src: 'all', reg: 'all', cls: 'all'}};
+  const st = {tab: 'market', mkR: 'North', mkQ: null, stage: 'all', r: 'both', src: 'all', from: QUARTERS[0], to: QUARTERS[QUARTERS.length - 1], seg: 'land', prov: 'all', co: 'all', unit: 'vnd', side: 'North', mOcc: K && K.TH.m_occ, mRent: K && K.TH.m_rent, ex: {set: 'facts', q: '', src: 'all', reg: 'all', cls: 'all'}};
   const pEnd = p => { const s = String(p || ''); let m; if ((m = /^(\d{4})Q([1-4])$/.exec(s))) return K.qk(s); if ((m = /^(\d{4})(FY|AGM)$/.exec(s))) return K.qk(m[1] + 'Q4'); if ((m = /^(\d{4})H1$/.exec(s))) return K.qk(m[1] + 'Q2'); if ((m = /^(\d{4})M(\d+)$/.exec(s))) return K.qk(m[1] + 'Q' + Math.ceil(+m[2] / 3)); if ((m = /^(\d{4})$/.exec(s))) return K.qk(m[1] + 'Q4'); return null; };
   // Quý: nằm trong khoảng. Kỳ lũy kế (năm, H1, 9T, 10T): giao với khoảng (kỳ bắt đầu từ Q1 cùng năm).
   const inRange = p => { const k = pEnd(p); if (k == null) return true; const q = /^\d{4}Q[1-4]$/.test(String(p)), a = q ? k : Math.floor(k / 4) * 4; return a <= K.qk(st.to) && k >= K.qk(st.from); };
@@ -414,67 +414,62 @@
     return null;
   }
   function renderMarket(box) {
+    // 01/12/2026 (spec người dùng): bộ lọc vùng/quý → dải 4 chỉ số → hấp thụ theo quý (cả hàng) → cung/lấp đầy và giá chào (hai chart một hàng).
+    // Mọi số và chart theo vùng, kỳ đang chọn; chart không vẽ điểm sau quý đang chọn. Hấp thụ: CBRE Tier 1 (số hóa Hình 9 Vietcap 03/11/2026);
+    // cung, lấp đầy, giá chào: C&W. Hai nguồn có phạm vi khảo sát riêng. YoY Q3/2026 dùng số C&W công bố (D.reported), không tự tính.
     const qs = QUARTERS.filter(q => D.market.some(m => m.period === q));
     if (!qs.includes(st.mkQ)) st.mkQ = qs[qs.length - 1];
     const r = st.mkR === 'South' ? 'South' : 'North', q = st.mkQ, rows = K.marketRows(D, r).filter(m => K.qk(m.period) <= K.qk(q));
-    const row = rows.find(m => m.period === q), yq = K.kOf(K.qk(q) - 4), pq = K.kOf(K.qk(q) - 1);
-    const scope = m => m ? (m.cohort === 'PRE' ? 'phạm vi C&W trước sáp nhập tỉnh' : 'phạm vi C&W sau sáp nhập tỉnh') : '';
-    // 28/11/2026: hàng ô số toàn thị trường (hai vùng, kỳ mới nhất), không theo nút chọn vùng/kỳ của ba khối bên dưới.
-    const c9 = D.absorption.find(a => a.period === '2026M9' && a.region === 'Vietnam'), y9 = c9 && /([+-]?\d+)%\s*YoY/.exec(c9.note || '');
-    box.append(el('div', '', kpis([
-      c9 && {label: 'Hấp thụ đất 9T/2026 · CBRE Tier-1', value: `${nf(c9.value)} ha`, delta: y9 ? `${sg(y9[1])}% so cùng kỳ` : '', dcls: 'up', sub: `${chip('REPORTED', 'Nguồn công bố')} ${srcA(c9.src)} · xấp xỉ`},
-      ...['North', 'South'].map(x => { const l = latestBy(x, 'occ'), c = l && K.change(D, x, 'occ', K.kOf(K.qk(l.period) - 4), l.period); return l && {label: `Lấp đầy miền ${REG[x]} ${QL(l.period)}`, value: pf(l.occ, 1, false), delta: c && c.ok ? `${ppf(c.abs)} so ${QL(c.from.period)}` : '', dcls: c && c.ok ? (c.abs < 0 ? 'dn' : 'up') : '', sub: `cùng phạm vi · ${srcA(l.src)}`}; })
-    ])));
+    const row = rows.find(m => m.period === q), yq = K.kOf(K.qk(q) - 4);
+    const col = r === 'North' ? C.blue : C.tealD;
     box.append(el('div', 'kc-mk-ctl', `<div role="group" aria-label="Vùng">${['North', 'South'].map(x => `<button type="button" data-kc-mkr="${x}" aria-pressed="${r === x}">Miền ${REG[x]}</button>`).join('')}</div>` +
-      `<label>Kỳ <select data-kc-mkq aria-label="Kỳ">${qs.slice().reverse().map(x => `<option value="${x}" ${x === q ? 'selected' : ''}>${QL(x)}</option>`).join('')}</select></label>` +
-''));
+      `<label>Quý <select data-kc-mkq aria-label="Quý">${qs.slice().reverse().map(x => `<option value="${x}" ${x === q ? 'selected' : ''}>${QL(x)}</option>`).join('')}</select></label>`));
     box.append(section('M', 'Toàn thị trường', ''));
-    const ab = K.change(D, r, 'abs_ha', yq, q), oc = K.change(D, r, 'occ', yq, q), sk = K.change(D, r, 'stock_ha', yq, q), pr = K.change(D, r, 'ask_usd', yq, q);
-    const why = c => c && !c.ok ? `<span class="kc-na">so cùng kỳ: ${esc(c.reason)}</span>` : '';
-    const cum = lastCum(r), dl = K.stockDelta(D, r).find(x => x.period === q), pipe = K.pipelineRatios(D).find(p => p.region === r);
-    const ry = K.reportedOf(D, r, 'rent_yoy', 'C&W').find(x => x.period === q);
-    const L = rows.map(m => QL(m.period)), hl = rows.map(m => m.period === q);
-    const g = el('div', 'kc-grid kc-mk3');
-    // 27/11/2026 (người dùng): chỉ số liệu, không chú thích trong chart; đơn vị ghi nhỏ dưới chart.
-    const num = (v, lbl) => `<div class="kc-mk-num"><b>${v}</b><span>${lbl}</span></div>`;
-    const mk = [];
-    // 1. Diện tích hấp thụ ròng đất KCN (01/12/2026): chuỗi quý CBRE thống nhất hai miền Q1/2022–Q3/2026, số hóa từ Hình 9 báo cáo Vietcap
-    // 03/11/2026 (data/kcn/cbre-absorption.json → window.KCN_CBRE_ABS). Không trộn C&W. Lũy kế và so cùng kỳ tính theo kỳ chọn từ số hóa;
-    // riêng kỳ có KPI công bố (9T/2026) dùng số công bố. Cùng thang trục cho hai miền; đường đứt ngang = trung bình quý dài hạn theo báo cáo.
-    const CB = window.KCN_CBRE_ABS;
+    // YoY: số nguồn công bố của đúng kỳ (C&W) nếu có; nếu không, tính trên hai kỳ cùng phạm vi khảo sát; qua mốc đổi phạm vi thì để trống.
+    const rep = m => (D.reported || []).find(x => x.period === q && x.region === r && x.reporter === 'C&W' && x.metric === m);
+    const chg = k => K.change(D, r, k, yq, q);
+    const yoyTxt = (m, k, fmt) => { const x = rep(m); if (x) return `${fmt(x.value)} so cùng kỳ (C&W công bố)`; const c = chg(k); return c.ok ? `${fmt(k === 'occ' ? c.abs : c.rel)} so ${QL(yq)}` : 'so cùng kỳ: khác phạm vi khảo sát'; };
+    // Hấp thụ quý CBRE Tier 1 so với bình quân dài hạn.
+    const CB = window.KCN_CBRE_ABS, cbi = CB ? CB.quarters.indexOf(q) : -1, cbv = cbi >= 0 ? CB[r][cbi] : null, avg = CB ? CB.long_term_avg[r] : null;
+    const u = row && fin(row.ask_usd) ? row : null, vnd = row && fin(row.ask_vnd) ? row : null;
+    const tile = (lbl, val, sub, src) => `<div class="kc-mk-tile"><span class="kc-mk-l">${lbl}</span><b>${val}</b><span class="kc-mk-s">${sub}</span><span class="kc-mk-src">${src}</span></div>`;
+    box.append(el('div', 'kc-mk-strip', [
+      tile(`Hấp thụ ${QL(q)}`, cbv != null ? `≈ ${nf(cbv)} ha` : '—', avg ? `bình quân dài hạn ${avg} ha/quý` : '', 'CBRE Tier 1 · số hóa ±1 ha'),
+      tile(`Nguồn cung hiện hữu ${QL(q)}`, row ? `${nf(row.stock_ha)} ha` : '—', yoyTxt('stock_yoy', 'stock_ha', v => pf(v, 1)), `C&W · ${row && row.cohort === 'PRE' ? 'trước' : 'sau'} sáp nhập`),
+      tile(`Lấp đầy ${QL(q)}`, row && fin(row.occ) ? pf(row.occ, 1, false) : '—', yoyTxt('occ_yoy_pp', 'occ', ppf), 'C&W'),
+      tile(`Giá chào thuê đất ${QL(q)}`, u ? `${nf(u.ask_usd, 1)} USD` : vnd ? `${nf(vnd.ask_vnd / 1e6, 3)} triệu đ` : '—', `/m²/kỳ thuê còn lại · ${yoyTxt('rent_yoy', 'ask_usd', v => pf(v, 1))}`, 'C&W · giá chào')
+    ].join('')));
+    // 1. Hấp thụ ròng theo quý (CBRE Tier 1), cả hàng; đến quý đang chọn.
+    const g1 = el('div', 'kc-grid kc-mk1');
     if (CB) {
-      const cq = CB.quarters, cv = CB[r], col = r === 'North' ? C.blue : C.tealD, avg = CB.long_term_avg[r];
-      const qi = cq.indexOf(q), yr = q.slice(0, 4), qn = +q.slice(-1);
-      const ytd = (y, n) => { const ix = [1, 2, 3, 4].slice(0, n).map(k => cq.indexOf(`${y}Q${k}`)); return ix.every(i => i >= 0) ? ix.reduce((t, i) => t + cv[i], 0) : null; };
-      const pub = CB.published.find(p => p.region === r && p.period === `${yr}M${qn * 3}`);
-      const cur = pub ? pub.value : ytd(yr, qn), base = ytd(+yr - 1, qn), yy = pub ? pub.yoy : cur != null && base ? cur / base - 1 : null;
-      const ytdLbl = qn === 4 ? `Năm ${yr}` : qn === 1 ? `Q1/${yr}` : `${qn * 3}T/${yr}`;
-      const L2 = cq.map(QL), yoyQ = cv.map((v, i) => (i >= 4 && cv[i - 4] ? v / cv[i - 4] - 1 : null));
-      const status = 'Số hóa từ biểu đồ, xấp xỉ ±1 ha';
-      g.append(card({id: 'kcn-mk-demand', title: 'Diện tích hấp thụ ròng đất KCN', unit: `ha/quý · CBRE, thị trường cấp 1 miền ${REG[r]} · đường đứt: trung bình dài hạn ${avg} ha/quý`, nums: true, srcs: [],
-        srcHtml: `<a href="${esc(CB.source.url)}" target="_blank" rel="noopener">CBRE Research qua Vietcap (03/11/2026, Hình 9)</a>`, height: 260,
-        take: `<div class="kc-mk-row">${num(cur != null ? `${pub ? '' : '≈ '}${nf(cur)} ha` : '—', `Diện tích hấp thụ lũy kế ${ytdLbl}`)}${num(yy != null ? pf(yy, 0) : '—', `Tăng trưởng so với cùng kỳ${pub ? ' (công bố)' : ' (số hóa)'}`)}${num(`${avg} ha`, 'Hấp thụ trung bình dài hạn mỗi quý')}</div>`,
-        table: () => ({head: ['Quý', 'Miền', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: ['North', 'South'].flatMap(rg => cq.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 && CB[rg][i - 4] ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE Research qua Vietcap 03/11/2026, Hình 9', status]))}),
-        draw: h => { const cfg = combo({labels: L2, allTicks: true, sets: [
-            {label: `Hấp thụ ròng · miền ${REG[r]}`, type: 'bar', color: col, data: cv.slice(), meta: cq.map((p, i) => ({period: p, extra: [`${nf(cv[i], 1)} ha`, yoyQ[i] != null ? `So cùng kỳ: ${pf(yoyQ[i], 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE Research qua Vietcap (03/11/2026)', status]}))},
-            {label: `Trung bình dài hạn ${avg} ha/quý`, type: 'line', color: col, dash: [6, 4], data: cq.map(() => avg), meta: cq.map(() => ({extra: ['Trung bình quý dài hạn theo báo cáo']}))}],
+      const n = cbi >= 0 ? cbi + 1 : CB.quarters.length, cq = CB.quarters.slice(0, n), cv = CB[r].slice(0, n);
+      const yoyQ = cv.map((v, i) => (i >= 4 && cv[i - 4] ? v / cv[i - 4] - 1 : null)), status = 'Số hóa từ biểu đồ, xấp xỉ ±1 ha';
+      g1.append(card({id: 'kcn-mk-demand', title: 'Hấp thụ ròng đất KCN theo quý', unit: `ha/quý · CBRE Tier 1 miền ${REG[r]} · đường đứt: bình quân dài hạn ${avg} ha/quý`, srcs: [],
+        srcHtml: 'CBRE Research qua Vietcap (03/11/2026, Hình 9)', height: 260,
+        table: () => ({head: ['Quý', 'Miền', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: ['North', 'South'].flatMap(rg => CB.quarters.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 && CB[rg][i - 4] ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE Research qua Vietcap 03/11/2026, Hình 9', status]))}),
+        draw: h => { const cfg = combo({labels: cq.map(QL), allTicks: true, sets: [
+            {label: `Hấp thụ ròng · miền ${REG[r]}`, type: 'bar', color: col, data: cv, meta: cq.map((p, i) => ({period: p, extra: [`${nf(cv[i], 1)} ha`, yoyQ[i] != null ? `So cùng kỳ: ${pf(yoyQ[i], 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE Research qua Vietcap (03/11/2026)', status]}))},
+            {label: `Bình quân dài hạn ${avg} ha/quý`, type: 'line', color: col, dash: [6, 4], data: cq.map(() => avg), meta: cq.map(() => ({extra: ['Bình quân quý dài hạn theo Hình 9']}))}],
           y: {unit: 'ha', max: 300, min: Math.min(0, ...CB.North, ...CB.South)}});
           const av = cfg.data.datasets[1]; av.pointRadius = 0; av.pointHoverRadius = 0; av.borderWidth = 1.6; av.segment = undefined;
           draw(h, cfg); }}));
     }
-    // 2. Cung có thể chào thuê
-    g.append(card({id: 'kcn-mk-supply', title: 'Cung có thể chào thuê', unit: 'ha (cột) · % lấp đầy (đường)', nums: true, srcs: rows.map(m => m.src).concat(pipe ? [pipe.src] : []), qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE'], height: 260,
-      take: num(row && fin(row.occ) ? pf(row.occ, 1, false) : '—', `lấp đầy ${QL(q)}${oc.ok ? ` · ${ppf(oc.abs)} so ${QL(yq)}` : ''}`) +
-        num(row ? nf(row.stock_ha) + ' ha' : '—', `nguồn cung${sk.ok ? ` · ${pf(sk.rel)} so ${QL(yq)}` : ''}${row ? ` · đất trống ước tính ${nf(row.vacant_proxy)} ha` : ''}`),
-      draw: h => draw(h, hilite(combo({labels: L, sets: [{label: 'Nguồn cung', type: 'bar', color: '#C9D3EE', data: rows.map(m => m.stock_ha), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src}))}, {label: 'Lấp đầy', type: 'line', axis: 'y2', color: C.plum, data: rows.map(m => fin(m.occ) ? m.occ * 100 : null), meta: rows.map(m => ({period: m.period, src: m.src}))}],
-        y: {unit: 'ha'}, y2: {unit: '%', zero: false, min: 50, max: 90, fmt: v => nf(v, 1)}, markers: L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: ''}] : []}), hl))}));
-    // 3. Giá chào thuê đất: thẻ số theo đơn vị nguồn của kỳ chọn; đường là chuỗi USD (C&W báo đồng từ Q3/2026, không quy đổi).
-    const usd = rows.filter(m => fin(m.ask_usd)), vnd = row && fin(row.ask_vnd) ? row : null, u = row && fin(row.ask_usd) ? row : null;
-    g.append(card({id: 'kcn-mk-rent', title: 'Giá chào thuê đất', unit: `${u ? 'USD' : vnd ? 'đồng' : 'USD'}/m²/kỳ thuê còn lại${!u && vnd ? ' (đường: USD đến ' + QL(usd.length ? usd[usd.length - 1].period : '') + ')' : ''}`, nums: true, srcs: rows.map(m => m.src).concat(ry ? [ry.src] : []), qa: ['RENT_CURRENCY_CHANGE', 'ASKING_VS_EXECUTION'], height: 260,
-      take: num(u ? nf(u.ask_usd, 1) + ' USD' : vnd ? nf(vnd.ask_vnd, 0) + ' đ' : '—', `${QL(q)}${u && pr.ok ? ` · ${pf(pr.rel)} so ${QL(yq)}` : ''}${ry ? ` · ${pf(ry.value)} so cùng kỳ` : ''}`),
-      draw: h => draw(h, hilite(combo({labels: L, sets: [{label: 'Giá chào thuê', type: 'line', color: r === 'North' ? C.blue : C.tealD, data: rows.map(m => fin(m.ask_usd) ? m.ask_usd : null), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: ['USD/m²/kỳ thuê còn lại']}))}], y: {unit: 'USD/m²', zero: false, fmt: v => nf(v, 0)}, markers: L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: ''}] : []}), hl))}));
-    box.append(g);
-    // Mục "Cung mới đang được hấp thụ, hay lấp đầy đang giảm?" (câu kết luận theo vùng + nút xem chi tiết) bỏ 26/11/2026 theo yêu cầu người dùng.
+    box.append(g1);
+    // 2–3. Cung/lấp đầy và giá chào (C&W), hai chart một hàng; mốc đổi phạm vi Q3/2025 là vạch đứt (không phải đất mới ra thị trường).
+    const L = rows.map(m => QL(m.period)), mark = L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: ''}] : [];
+    const scope = m => (m.cohort === 'PRE' ? 'Phạm vi C&W trước sáp nhập' : 'Phạm vi C&W sau sáp nhập');
+    const g2 = el('div', 'kc-grid kc-mk2');
+    g2.append(card({id: 'kcn-mk-supply', title: 'Nguồn cung và lấp đầy', unit: 'ha (cột) · % lấp đầy (đường) · C&W · vạch đứt: đổi phạm vi khảo sát Q3/2025', srcs: rows.map(m => m.src), qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE'], height: 260,
+      table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'Nguồn cung (ha)', 'Lấp đầy', 'Đã lấp đầy ước tính (ha)', 'Đất trống ước tính (ha)', 'Độ chính xác', 'Source_ID'], rows: rows.map(m => [QL(m.period), REG[r], scope(m), m.stock_ha, fin(m.occ) ? pf(m.occ, 1, false) : null, Math.round(m.occupied_proxy), Math.round(m.vacant_proxy), m.precision, m.src])}),
+      draw: h => draw(h, combo({labels: L, sets: [{label: 'Nguồn cung', type: 'bar', color: '#C9D3EE', data: rows.map(m => m.stock_ha), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), `Đất trống ước tính ${nf(m.vacant_proxy)} ha (= cung × (1 − lấp đầy), không phải đất sạch)`]}))}, {label: 'Lấp đầy', type: 'line', axis: 'y2', color: C.plum, data: rows.map(m => fin(m.occ) ? m.occ * 100 : null), meta: rows.map(m => ({period: m.period, src: m.src}))}],
+        y: {unit: 'ha'}, y2: {unit: '%', zero: false, min: 50, max: 90, fmt: v => nf(v, 1)}, markers: mark}))}));
+    // Giá chào: đơn vị theo kỳ đang chọn; USD và VND là hai chuỗi riêng, không nối.
+    const isV = !u && !!vnd, pr = rows.filter(m => (isV ? fin(m.ask_vnd) : fin(m.ask_usd)));
+    g2.append(card({id: 'kcn-mk-rent', title: 'Giá chào thuê đất', unit: isV ? 'triệu đồng/m²/kỳ thuê còn lại · C&W (từ Q3/2026 chỉ báo giá đồng)' : 'USD/m²/kỳ thuê còn lại · C&W', srcs: pr.map(m => m.src), qa: ['RENT_CURRENCY_CHANGE', 'ASKING_VS_EXECUTION'], height: 260,
+      table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'USD/m²/kỳ', 'VND/m²/kỳ', 'Source_ID'], rows: rows.map(m => [QL(m.period), REG[r], scope(m), m.ask_usd, m.ask_vnd, m.src])}),
+      draw: h => draw(h, combo({labels: pr.map(m => QL(m.period)), sets: [{label: isV ? 'Giá chào (VND)' : 'Giá chào (USD)', type: isV ? 'bar' : 'line', color: col, data: pr.map(m => (isV ? m.ask_vnd / 1e6 : m.ask_usd)), meta: pr.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), isV ? 'triệu đồng/m²/kỳ thuê còn lại' : 'USD/m²/kỳ thuê còn lại']}))}],
+        y: {unit: isV ? 'triệu đ/m²' : 'USD/m²', zero: isV, fmt: v => nf(v, isV ? 2 : 0)}, markers: isV ? [] : mark.filter(x => pr.some(m => QL(m.period) === x.label))}))}));
+    box.append(g2);
   }
   // Tô đậm cột/điểm của kỳ đang chọn (các kỳ khác nhạt đi).
   function hilite(cfg, on) { if (!on.some(Boolean)) return cfg; cfg.data.datasets.forEach(ds => { if (ds.type === 'line') ds.pointRadius = on.map(x => (x ? 5 : 2)); else if (typeof ds.backgroundColor === 'string' && /^#[0-9a-f]{6}$/i.test(ds.backgroundColor)) { const c = ds.backgroundColor; ds.backgroundColor = on.map(x => (x ? c : c + '66')); } }); return cfg; }
@@ -555,51 +550,70 @@
       fdiAll && {label: `FDI CBCT đăng ký (mọi loại) ${PL(fdiAll.period)}`, value: `${nf(fdiAll.value, 1)} tỷ USD`, delta: yy(fdiAll), dcls: 'up', sub: `cấp mới + điều chỉnh + góp vốn · ${srcA(fdiAll.src)}`},
       {label: `FDI CBCT cấp mới năm ${last.year}`, value: `${nf(last.new_usd, 2)} tỷ USD`, delta: `${pf(last.new_usd / prev.new_usd - 1)} so ${prev.year}`, dcls: last.new_usd < prev.new_usd ? 'dn' : 'up', sub: `${nf(last.new_n)} dự án · ${srcA(last.src)}`}
     ])));
-    box.append(section('1', 'Hấp thụ đất thực tế', 'Chuỗi quý theo nguồn và phạm vi; số lũy kế 6 hay 9 tháng không dùng như một quý.'));
-    const g1 = el('div', 'kc-grid'); g1.append(absorptionCard('kcn-de-abs', {height: 300}));
-    // Lũy kế CBRE (cấp 1) 2026 đặt cạnh cùng kỳ 2025: số công bố trước, thiếu thì cộng các quý (phái sinh).
-    const KS = ['Q1', 'H1', '9T'], YRS = [2025, 2026];
-    const cum = ['North', 'South'].filter(regOn).flatMap(r => YRS.map(y => ({r, y, c: K.cbreCum(D, r, y)})));
-    const cy = K.cumYoY(D).filter(x => regOn(x.region) && x.year === 2026);
-    const tone = (r, y) => y === 2026 ? RC['CBRE:' + r] : (r === 'North' ? '#D9B3C7' : '#EBD39A');
-    g1.append(card({id: 'kcn-de-cum', title: 'Hấp thụ lũy kế CBRE: 2026 so cùng kỳ 2025', sub: 'ha · Q1, H1, 9 tháng · cùng phạm vi thị trường cấp 1 · cột nhạt là 2025', qa: ['MIXED_CBRE_CW'], srcs: [...new Set(cum.flatMap(x => Object.values(x.c).map(v => v.src)))],
-      legend: cum.map(x => `<span><i style="background:${tone(x.r, x.y)}"></i>${REG[x.r]} ${x.y}</span>`).join('') + '<span><i class="kc-hatch"></i>Số "gần/khoảng" của nguồn</span>',
-      take: cy.length ? cy.filter(x => x.label !== 'Q1').map(x => x.conflict ? `<b>${REG[x.region]} ${x.label}/${x.year}: chưa hòa giải.</b> CBRE công bố ${nf(x.cur.value)} ha, ${pf(x.reported, 0)} so cùng kỳ; nền ${x.label}/${x.year - 1} CBRE đã công bố là ${x.base.approx ? 'khoảng ' : ''}${nf(x.base.value)} ha, nếu tính trên nền này là ${pf(x.yoy, 0)}. CBRE dùng cùng phạm vi 5 tỉnh cấp 1 và chưa công bố số 2025 sửa lại (đã đối chiếu HCMC Figures Q3/2025, Q4/2025, Q3/2026); hai số giữ riêng, không đưa vào nhận định tóm tắt` : `${REG[x.region]} ${x.label}/${x.year}: ${pf(x.yoy, 0)} so cùng kỳ (tính trên số lũy kế CBRE)`).join(' · ') + '. Số 2025 nhiều mốc là "gần/khoảng" theo CBRE.' : '',
-      table: () => ({head: ['Vùng', 'Năm', 'Kỳ', 'Hấp thụ lũy kế (ha)', 'Cách có số', 'Source_ID'], rows: cum.flatMap(x => KS.map(k => [REG[x.r], x.y, k, x.c[k] ? x.c[k].value : null, x.c[k] ? (x.c[k].derived ? 'Cộng các quý' : x.c[k].approx ? 'Công bố, xấp xỉ' : 'Công bố') : 'Chưa có', x.c[k] ? x.c[k].src : null]))}),
-      draw: h => draw(h, combo({labels: KS, sets: cum.map(x => ({label: `${REG[x.r]} ${x.y}`, type: 'bar', color: tone(x.r, x.y), data: KS.map(k => (x.c[k] ? x.c[k].value : null)), est: KS.map(k => !!(x.c[k] && x.c[k].approx)),
-        meta: KS.map(k => x.c[k] && {period: `${x.y}${k === 'Q1' ? 'Q1' : k === 'H1' ? 'H1' : 'M9'}`, cls: x.c[k].derived ? 'DERIVED' : 'REPORTED', src: x.c[k].src, extra: [x.c[k].derived ? 'Cộng từ các quý CBRE' : x.c[k].approx ? 'CBRE ghi "gần/khoảng"' : ''].filter(Boolean)})})),
-        y: {unit: 'ha', title: 'ha'}, labelsCfg: {show: true, fmt: v => nf(v)}}))}));
-    // Tỷ trọng Bắc / Nam: chỉ khi hai vùng cùng nguồn, cùng phạm vi, cùng kỳ.
-    const mix = [];
-    SERIES.filter(s => s.region === 'North').forEach(n => { const s = SERIES.find(x => x.reporter === n.reporter && x.coverage === n.coverage && x.region === 'South'); if (!s) return; n.points.forEach(p => { const q = s.points.find(x => x.period === p.period); if (q && fin(p.value) && fin(q.value) && inRange(p.period) && srcOn(n.reporter)) mix.push({label: `${n.reporter} ${QL(p.period)}`, n: p.value, s: q.value, est: p.cls === 'ESTIMATE' || q.cls === 'ESTIMATE', src: [p.src, q.src]}); }); });
-    const vn9 = D.absorption.find(a => a.period === '2026M9' && a.region === 'Vietnam'), n9 = D.absorption.find(a => a.period === '2026M9' && a.region === 'North');
-    if (vn9 && n9 && srcOn('CBRE')) mix.push({label: 'CBRE 9T/2026', n: n9.value, s: vn9.value - n9.value, est: true, src: [n9.src], note: 'Nam = cả nước − Bắc (xấp xỉ)'});
-    const shn = D.absorption.filter(a => /Shinhan/.test(a.reporter || '')); if (shn.length === 2 && st.src === 'all') mix.push({label: 'Shinhan 2025', n: shn.find(a => a.region === 'North').value, s: shn.find(a => a.region === 'South').value, est: false, src: [shn[0].src]});
-    g1.append(card({id: 'kcn-de-mix', title: 'Cơ cấu hấp thụ Bắc / Nam', sub: '% tổng hai vùng · chỉ khi hai vùng cùng nguồn, cùng phạm vi, cùng kỳ', qa: ['MIXED_CBRE_CW', 'Q3_CBRE_RESIDUAL_ONLY'], srcs: mix.flatMap(m => m.src), wide: true, height: 260,
-      legend: `<span><i style="background:${C.blue}"></i>Bắc</span><span><i style="background:${C.teal}"></i>Nam</span><span><i class="kc-hatch"></i>Có số ước tính</span>`,
-      table: () => ({head: ['Nguồn · kỳ', 'Bắc (ha)', 'Nam (ha)', 'Bắc %', 'Ghi chú'], rows: mix.map(m => [m.label, m.n, Math.round(m.s), pf(m.n / (m.n + m.s), 0, false), m.note || (m.est ? 'Có ước tính' : '')])}),
-      draw: h => draw(h, combo({labels: mix.map(m => m.label), stacked: true, sets: [{label: 'Bắc', type: 'bar', stack: 's', color: C.blue, data: mix.map(m => m.n / (m.n + m.s) * 100), est: mix.map(m => m.est), meta: mix.map(m => ({extra: [`Bắc ${nf(m.n)} ha / tổng ${nf(m.n + m.s)} ha`].concat(m.note ? [m.note] : []), src: m.src[0]}))},
-        {label: 'Nam', type: 'bar', stack: 's', color: C.teal, data: mix.map(m => m.s / (m.n + m.s) * 100), est: mix.map(m => m.est), meta: mix.map(m => ({extra: [`Nam ${nf(m.s)} ha`], src: m.src[1] || m.src[0]}))}], y: {unit: '%', max: 100, fmt: v => nf(v, 0), title: '%'}, labelsCfg: {show: true, only: [0], fmt: v => nf(v, 0) + '%'}}))}));
+    // 01/12/2026 (spec người dùng): 1) hấp thụ ròng theo quý — CBRE Tier 1 mặc định (số hóa Hình 9 Vietcap), tùy chọn C&W riêng (bộ lọc Nguồn);
+    // 2) lũy kế 9 tháng và tổng trượt 4 quý cạnh nhau; 3) Chỉ báo bổ trợ (FDI CBCT, IIP) mở khi bấm.
+    box.append(section('1', 'Hấp thụ đất thực tế', ''));
+    const CB = window.KCN_CBRE_ABS, rgs = regionsOn(), useCW = st.src === 'cw';
+    const RCOL = {North: C.blue, South: C.tealD}, g1 = el('div', 'kc-grid kc-mk1');
+    if (useCW) {
+      const qsCW = QUARTERS.filter(q => D.market.some(m => m.period === q)), sets = [];
+      rgs.forEach(rg => ['PRE', 'POST'].forEach(co => { const at = q => D.market.find(m => m.period === q && m.region === rg && m.cohort === co); if (!qsCW.some(at)) return;
+        sets.push({label: `C&W ${REG[rg]} · ${co === 'PRE' ? 'trước' : 'sau'} sáp nhập`, type: 'bar', color: co === 'PRE' ? (rg === 'North' ? '#8E99D6' : '#8CC9CB') : RCOL[rg], data: qsCW.map(q => { const m = at(q); return m && fin(m.abs_ha) ? m.abs_ha : null; }),
+          meta: qsCW.map(q => { const m = at(q); return m && {period: q, cls: 'ACTUAL', src: m.src, extra: [co === 'PRE' ? 'Phạm vi C&W trước sáp nhập' : 'Phạm vi C&W sau sáp nhập']}; })}); }));
+      g1.append(card({id: 'kcn-de-abs', title: 'Hấp thụ ròng đất KCN theo quý · C&W', unit: 'ha/quý · C&W · quý không có số để trống · vạch đứt: đổi phạm vi khảo sát Q3/2025', srcs: D.market.map(m => m.src), qa: ['GEOGRAPHY_REBASE', 'ABSORPTION_GAPS'], height: 280,
+        table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'Hấp thụ (ha)', 'Source_ID'], rows: D.market.filter(m => rgs.includes(m.region)).map(m => [QL(m.period), REG[m.region], m.cohort === 'PRE' ? 'Trước sáp nhập' : 'Sau sáp nhập', fin(m.abs_ha) ? m.abs_ha : null, m.src])}),
+        draw: h => draw(h, combo({labels: qsCW.map(QL), allTicks: true, sets, y: {unit: 'ha'}, markers: [{label: QL(D.rebase), text: ''}]}))}));
+    } else if (CB) {
+      const cq = CB.quarters, status = 'Số hóa từ biểu đồ, xấp xỉ ±1 ha';
+      const sets = rgs.map(rg => ({label: `CBRE Tier 1 · ${REG[rg]}`, type: 'bar', color: RCOL[rg], data: CB[rg].slice(), meta: cq.map((p, i) => ({period: p, extra: [`${nf(CB[rg][i], 1)} ha`, i >= 4 ? `So cùng kỳ: ${pf(CB[rg][i] / CB[rg][i - 4] - 1, 0)}` : 'So cùng kỳ: chưa có kỳ gốc', 'Nguồn: CBRE Research qua Vietcap (03/11/2026, Hình 9)', status]}))}))
+        .concat(rgs.map(rg => ({label: `Bình quân dài hạn ${REG[rg]} ${CB.long_term_avg[rg]} ha/quý`, type: 'line', color: RCOL[rg], dash: [6, 4], data: cq.map(() => CB.long_term_avg[rg]), meta: cq.map(() => ({extra: ['Bình quân quý dài hạn theo Hình 9']}))})));
+      g1.append(card({id: 'kcn-de-abs', title: 'Hấp thụ ròng đất KCN theo quý · CBRE Tier 1', unit: `ha/quý · CBRE Tier 1 · đường đứt: bình quân dài hạn (Bắc ${CB.long_term_avg.North}, Nam ${CB.long_term_avg.South} ha/quý)`, srcs: [], srcHtml: 'CBRE Research qua Vietcap (03/11/2026, Hình 9)', height: 280,
+        legend: rgs.map(rg => `<span><i style="background:${RCOL[rg]}"></i>${REG[rg]}</span>`).join('') + '<span>Số hóa từ biểu đồ, ±1 ha</span>',
+        table: () => ({head: ['Quý', 'Vùng', 'Hấp thụ ròng (ha)', 'So cùng kỳ', 'Nguồn', 'Trạng thái'], rows: rgs.flatMap(rg => cq.map((p, i) => [QL(p), REG[rg], CB[rg][i], i >= 4 ? pf(CB[rg][i] / CB[rg][i - 4] - 1, 0) : null, 'CBRE Research qua Vietcap 03/11/2026, Hình 9', status]))}),
+        draw: h => { const cfg = combo({labels: cq.map(QL), allTicks: true, sets, y: {unit: 'ha', max: 300, min: Math.min(0, ...CB.North, ...CB.South)}});
+          cfg.data.datasets.forEach(ds => { if (ds.type === 'line') { ds.pointRadius = 0; ds.pointHoverRadius = 0; ds.borderWidth = 1.6; ds.segment = undefined; } }); draw(h, cfg); }}));
+    }
     box.append(g1);
+    // Lũy kế 9 tháng: mốc 9T/2025 từ ấn phẩm CBRE Q3/2025 (cũ) tách khỏi nền cộng quý số hóa (Vietcap) và số 9T/2026 công bố.
+    const g1b = el('div', 'kc-grid kc-mk2');
+    if (CB) {
+      const old = rg => (D.absorption.find(a => a.period === '2025M9' && a.region === rg && /CBRE/.test(a.reporter || '')) || {});
+      const sum9 = (rg, y) => [1, 2, 3].reduce((t, k) => t + CB[rg][CB.quarters.indexOf(`${y}Q${k}`)], 0);
+      const pub = rg => CB.published.find(p => p.period === '2026M9' && p.region === rg) || {};
+      const cats = [['North', 'Bắc'], ['South', 'Nam'], ['Total', 'Bắc + Nam Tier 1']];
+      const v = {old: cats.map(([k]) => (k === 'Total' ? null : old(k).value ?? null)), dig: cats.map(([k]) => (k === 'Total' ? sum9('North', 2025) + sum9('South', 2025) : sum9(k, 2025))), now: cats.map(([k]) => pub(k).value ?? null)};
+      g1b.append(card({id: 'kcn-de-cum', title: 'Hấp thụ lũy kế 9 tháng · CBRE Tier 1', unit: 'ha · 9T/2025 ấn phẩm cũ và cộng quý số hóa là hai số nền khác nhau, chưa hòa giải', srcs: ['WEB_CBRE_HN25Q3', 'WEB_CBRE_HCM25Q3'], srcHtml: 'CBRE Figures Q3/2025; CBRE Research qua Vietcap (03/11/2026)', height: 260,
+        legend: `<span><i style="background:#C9CDD8"></i>9T/2025 · ấn phẩm CBRE Q3/2025</span><span><i style="background:#9AA3BD"></i>9T/2025 · cộng quý số hóa (Vietcap)</span><span><i style="background:${C.navy}"></i>9T/2026 · công bố</span>`,
+        table: () => ({head: ['Phạm vi', '9T/2025 ấn phẩm CBRE cũ (ha)', '9T/2025 cộng quý số hóa (ha)', '9T/2026 công bố (ha)', '9T/2026 so cùng kỳ (công bố)', 'Ghi chú'], rows: cats.map(([k, t], i) => [t, v.old[i], Math.round(v.dig[i] * 10) / 10, v.now[i], pub(k).yoy != null ? pf(pub(k).yoy, 0) : null, 'Khác số nền giữa các ấn phẩm, chưa hòa giải; YoY lấy theo nguồn công bố'])}),
+        draw: h => draw(h, combo({labels: cats.map(c => c[1]), sets: [
+          {label: '9T/2025 · ấn phẩm CBRE Q3/2025', type: 'bar', color: '#C9CDD8', data: v.old, meta: cats.map(([k]) => ({extra: ['Số gần đúng trong ấn phẩm CBRE Q3/2025']}))},
+          {label: '9T/2025 · cộng quý số hóa', type: 'bar', color: '#9AA3BD', data: v.dig, meta: cats.map(() => ({extra: ['Cộng Q1–Q3/2025 số hóa từ Hình 9, xấp xỉ']}))},
+          {label: '9T/2026 · công bố', type: 'bar', color: C.navy, data: v.now, meta: cats.map(([k]) => ({extra: [pub(k).yoy != null ? `So cùng kỳ (công bố): ${pf(pub(k).yoy, 0)}` : '']}))}], y: {unit: 'ha'}, labelsCfg: {show: true, fmt: x => nf(x)}}))}));
+      // Tổng trượt 4 quý: đúng bốn quý liên tiếp của cùng chuỗi CBRE số hóa; nhãn xấp xỉ.
+      const roll = rg => CB[rg].map((_, i) => (i >= 3 ? CB[rg].slice(i - 3, i + 1).reduce((t, x) => t + x, 0) : null));
+      g1b.append(card({id: 'kcn-de-roll', title: 'Tổng hấp thụ 4 quý trượt · CBRE Tier 1', unit: 'ha/4 quý · cộng bốn quý liên tiếp số hóa, xấp xỉ', srcs: [], srcHtml: 'CBRE Research qua Vietcap (03/11/2026, Hình 9)', height: 260,
+        table: () => ({head: ['Quý cuối', 'Vùng', 'Tổng 4 quý (ha)', 'Trạng thái'], rows: rgs.flatMap(rg => CB.quarters.map((p, i) => [QL(p), REG[rg], roll(rg)[i] == null ? null : Math.round(roll(rg)[i] * 10) / 10, 'Cộng số hóa, xấp xỉ']))}),
+        draw: h => draw(h, combo({labels: CB.quarters.map(QL), allTicks: true, sets: rgs.map(rg => ({label: `${REG[rg]} · 4 quý trượt`, type: 'line', color: RCOL[rg], data: roll(rg), meta: CB.quarters.map((p, i) => ({period: p, extra: ['Tổng 4 quý liên tiếp đến quý này, số hóa xấp xỉ']}))})), y: {unit: 'ha'}}))}));
+    }
+    box.append(g1b);
 
-    box.append(section('2', 'FDI chế biến chế tạo', 'Vốn cấp mới là chỉ báo sớm của cầu thuê đất; vốn điều chỉnh, góp vốn và vốn thực hiện là các loại khác, không cộng.'));
-    const g2 = el('div', 'kc-grid'), F = D.fdi, YL = F.map(f => String(f.year));
-    g2.append(card({id: 'kcn-de-fdi', title: 'FDI chế biến chế tạo cấp mới — theo năm', sub: 'tỷ USD (cột) · số dự án (đường, trục phải) · 2016–2025', srcs: ['MFGHIST'], cadence: 'annual',
+    // 3. Chỉ báo bổ trợ (mở khi bấm): FDI chế biến chế tạo theo năm, số 9T/2026 riêng, IIP chế biến chế tạo.
+    const fold = el('details', 'kc-fold'); fold.innerHTML = '<summary>Chỉ báo bổ trợ: FDI chế biến chế tạo, IIP</summary>';
+    const F = D.fdi, YL = F.map(f => String(f.year)), g2 = el('div', 'kc-grid kc-mk2');
+    g2.append(card({id: 'kcn-de-fdi', title: 'FDI chế biến chế tạo cấp mới theo năm', unit: 'tỷ USD (cột) · số dự án (đường, trục phải)', srcs: ['MFGHIST'], cadence: 'annual', height: 260,
       legend: `<span><i style="background:${C.navy}"></i>Vốn cấp mới</span><span><i style="background:${C.amber}"></i>Số dự án cấp mới</span>`,
-      table: () => ({head: ['Năm', 'Dự án cấp mới', 'Vốn cấp mới (tỷ USD)', 'Lượt điều chỉnh', 'Vốn điều chỉnh (tỷ USD)', 'Lượt góp vốn', 'Góp vốn (tỷ USD)', 'Ghi chú'], rows: F.map(f => [f.year, f.new_n, f.new_usd, f.adj_n, f.adj_usd, f.ma_n, f.ma_usd, f.note])}),
-      draw: h => draw(h, combo({labels: YL, sets: [{label: 'Vốn cấp mới', type: 'bar', color: C.navy, data: F.map(f => f.new_usd), meta: F.map(f => ({period: String(f.year), cls: 'ACTUAL_SECONDARY', src: f.src}))}, {label: 'Số dự án cấp mới', type: 'line', axis: 'y2', color: C.amber, data: F.map(f => f.new_n), meta: F.map(f => ({period: String(f.year), src: f.src}))}],
-        y: {unit: 'tỷ USD', fmt: v => nf(v, 2), title: 'tỷ USD'}, y2: {unit: 'dự án', title: 'dự án'}}))}));
-    const avg = F.map(f => (f.new_n ? f.new_usd * 1000 / f.new_n : null)), yoyC = F.map((f, i) => (i && F[i - 1].new_usd ? (f.new_usd / F[i - 1].new_usd - 1) * 100 : null));
-    g2.append(card({id: 'kcn-de-fdi2', title: 'Quy mô bình quân dự án và tăng trưởng vốn cấp mới', sub: 'triệu USD/dự án (cột, phái sinh) · % so năm trước (đường, trục phải)', srcs: ['MFGHIST'], cadence: 'annual', kind: 'derived',
-      legend: `<span><i style="background:${C.blue}"></i>Vốn bình quân/dự án</span><span><i style="background:${C.plum}"></i>Vốn cấp mới so năm trước</span>`,
-      take: `${last.year}: số dự án ${pf(last.new_n / prev.new_n - 1)} nhưng vốn ${pf(last.new_usd / prev.new_usd - 1)}, nên quy mô bình quân còn ${nf(avg[avg.length - 1], 1)} triệu USD/dự án (${prev.year}: ${nf(avg[avg.length - 2], 1)}). Dự án nhỏ hơn thường cần ít đất hơn mỗi hợp đồng.`,
-      table: () => ({head: ['Năm', 'Vốn bình quân (triệu USD/dự án)', 'Vốn cấp mới so năm trước'], rows: F.map((f, i) => [f.year, avg[i] == null ? null : Math.round(avg[i] * 10) / 10, yoyC[i] == null ? null : pf(yoyC[i] / 100)])}),
-      draw: h => draw(h, combo({labels: YL, sets: [{label: 'Vốn bình quân/dự án', type: 'bar', color: C.blue, data: avg, meta: F.map(f => ({period: String(f.year), cls: 'DERIVED', src: f.src, extra: ['= vốn cấp mới ÷ số dự án']}))}, {label: 'Vốn cấp mới so năm trước', type: 'line', axis: 'y2', color: C.plum, data: yoyC, meta: F.map(f => ({period: String(f.year), cls: 'DERIVED', src: f.src}))}],
-        y: {unit: 'triệu USD', fmt: v => nf(v, 1), title: 'triệu USD/dự án'}, y2: {unit: '%', fmt: v => nf(v, 1), zero: false, title: '% so năm trước'}}))}));
-    // Bảng "Các loại vốn FDI — số theo kỳ công bố" bỏ 26/11/2026 theo yêu cầu người dùng.
-    box.append(g2);
-
-    // Mục "FDI đã chuyển thành nhu cầu đất và sản xuất chưa?" (chuỗi truyền dẫn kcn-de-flow) bỏ 26/11/2026 theo yêu cầu người dùng.
+      table: () => ({head: ['Năm', 'Dự án cấp mới', 'Vốn cấp mới (tỷ USD)', 'Nguồn'], rows: F.map(f => [f.year, f.new_n, f.new_usd, 'Vietnam Briefing (MFGHIST)'])}),
+      draw: h => draw(h, combo({labels: YL, sets: [{label: 'Vốn cấp mới', type: 'bar', color: C.navy, data: F.map(f => f.new_usd), meta: F.map(f => ({period: String(f.year), src: f.src}))}, {label: 'Số dự án cấp mới', type: 'line', axis: 'y2', color: C.amber, data: F.map(f => f.new_n), meta: F.map(f => ({period: String(f.year), src: f.src}))}],
+        y: {unit: 'tỷ USD', fmt: x => nf(x, 2)}, y2: {unit: 'dự án'}}))}));
+    const nine = D.fdi_snap.filter(f => f.sector === 'FDI_MFG' && f.period === '2026M9'), CT = {registered_new: 'Cấp mới', registered_all: 'Tổng đăng ký (mới + điều chỉnh + góp vốn)'};
+    const iip = ((window.REALESTATE_PUBLIC || {}).blocks || {}).macro?.series?.iip_mfg_yoy?.records || [];
+    g2.append(card({id: 'kcn-de-iip', title: 'IIP công nghiệp chế biến, chế tạo so cùng kỳ', unit: '% so cùng kỳ · theo tháng', srcs: [], srcHtml: 'Cục Thống kê (NSO)', cadence: 'monthly', height: 260,
+      table: () => ({head: ['Tháng', 'IIP CBCT so cùng kỳ (%)'], rows: iip.map(x => [x.date.slice(0, 7), x.value])}),
+      draw: h => draw(h, combo({labels: iip.map(x => `${+x.date.slice(5, 7)}/${x.date.slice(2, 4)}`), sets: [{label: 'IIP CBCT so cùng kỳ', type: 'line', color: C.plum, data: iip.map(x => x.value), meta: iip.map(x => ({period: x.date.slice(0, 7)}))}], y: {unit: '%', zero: false, fmt: x => nf(x, 1)}}))}));
+    fold.append(g2);
+    if (nine.length) fold.append(card({id: 'kcn-de-fdi9', title: 'FDI chế biến chế tạo 9T/2026 (số riêng, không nối với chuỗi năm)', unit: 'tỷ USD · lũy kế 9 tháng', wide: true, kind: 'document', srcs: nine.map(f => f.src),
+      body: `<div class="tablewrap" data-no-fold><table class="kc-t" data-no-fold><thead><tr><th>Chỉ tiêu</th><th>9T/2026 (tỷ USD)</th><th>So cùng kỳ</th></tr></thead><tbody>${nine.map(f => { const y = /([+-]?\d+)%\s*YoY/.exec(f.note || ''); return `<tr><td>${esc(CT[f.ctype] || f.ctype)}</td><td class="kc-num">${nf(f.value, 1)}</td><td class="kc-num">${y ? sg(y[1]) + '%' : '—'}</td></tr>`; }).join('')}</tbody></table></div>`}));
+    box.append(fold);
   }
 
   /* ===================== 3. Nguồn cung & lấp đầy ===================== */
@@ -613,7 +627,8 @@
       ...dl.map(x => ({label: `Nguồn cung đất KCN miền ${REG[x.r]} ${QL(x.l.period)}`, value: `${nf(x.l.stock_ha)} ha`, delta: x.c && x.c.ok ? `${pf(x.c.rel)} so ${QL(x.c.from.period)}` : '', dcls: x.c && x.c.ok && x.c.rel < 0 ? 'dn' : 'up', sub: `${x.l.cohort === 'PRE' ? 'phạm vi C&W trước sáp nhập' : 'phạm vi C&W sau sáp nhập'} · ${srcA(x.l.src)}`})),
       pipe.length && {label: 'Cung dự kiến 2026–2028', value: pipe.map(x => `${REG[x.region]} ${nf(x.pipeline)}`).join(' · ') + ' ha', sub: `${chip('FORECAST')} C&W · bằng ${pipe.map(x => `${REG[x.region]} ${pf(x.ratio, 0, false)}`).join(', ')} nguồn cung hiện hữu`}
     ])));
-    box.append(section('A', 'Động lực nguồn cung', st.seg === 'land' ? 'Đất KCN trong phạm vi khảo sát C&W. Đổi bộ lọc Phân khúc để xem nhà xưởng, nhà kho xây sẵn.' : `Phân khúc ${st.seg === 'RBF' ? 'nhà xưởng' : 'nhà kho'} xây sẵn (m²), khác thị trường đất.`));
+    box.append(section('A', 'Cung hiện hữu', st.seg === 'land' ? 'Đất KCN trong phạm vi khảo sát C&W. Đổi bộ lọc Phân khúc để xem nhà xưởng, nhà kho xây sẵn.' : `Phân khúc ${st.seg === 'RBF' ? 'nhà xưởng' : 'nhà kho'} xây sẵn (m²), khác thị trường đất.`));
+    if (st.seg === 'land' && regOn('North')) box.append(el('p', 'kc-dataline', '<b>Miền Bắc 9T/2026:</b> gần 1.500 ha cung mới từ 9 dự án · C&W MarketBeat công nghiệp miền Bắc Q3/2026 · số gia nhập thị trường theo C&W, khác chênh lệch tồn kho giữa hai kỳ'));
     const g = el('div', 'kc-grid');
     if (st.seg === 'land') {
       const labels = labelsInRange().filter(q => D.market.some(m => m.period === q));
@@ -654,36 +669,36 @@
 
     // Bảng "So cùng kỳ do nguồn tự công bố trên cùng phạm vi địa giới" (kcn-su-reported) bỏ 26/11/2026 theo yêu cầu người dùng.
 
-    box.append(section('B', 'Nguồn cung tương lai', 'Nguồn cung trả lời thị trường nhận thêm bao nhiêu và khi nào; Quỹ đất trả lời doanh nghiệp nào có quyền lợi và còn bao nhiêu đất có thể giao. Diện tích quy hoạch hay mở bán không đồng nghĩa đất sạch sẵn sàng bàn giao; không cộng dự án với số dự phóng toàn vùng.'));
-    box.append(ladderCard());
-    const g2 = el('div', 'kc-grid');
-    const pr = K.pipelineRatios(D), pa = D.pipe_area, yrs = p => ((/(\d{4})-(\d{4})/.exec(p.project || p.label || '') || []).slice(1).join('–')) || '2026–2028';
-    g2.append(card({id: 'kcn-su-pipe', title: `Cung dự kiến ${yrs(D.pipeline.find(p => p.stage === 'REGIONAL_FORECAST') || {})} theo vùng và tỉnh miền Nam`, sub: `ha · dự phóng C&W ${QL((pr[0] && D.market.filter(m => m.src === pr[0].src)[0] || {}).period || '2026Q3')} · tỉnh = tỷ trọng × tổng vùng (phái sinh)`, qa: ['PROJECT_VS_REGIONAL_PIPELINE'], srcs: pr.map(p => p.src), kind: 'document', wide: true,
-      legend: `<span><i class="kc-hatch"></i>Dự phóng</span>`,
-      take: pr.length ? pr.map(p => `Miền ${REG[p.region]}: bằng ${pf(p.ratio, 0, false)} nguồn cung hiện hữu, ${pf(p.pipeline / p.vacant, 0, false)} đất trống ước tính`).join(' · ') + '.' : '',
-      table: () => ({head: ['Phạm vi', 'Kỳ dự phóng', 'Diện tích (ha)', 'Tỷ trọng', 'Loại số', 'Source_ID'], rows: pr.map(p => [`Miền ${REG[p.region]}`, yrs(D.pipeline.find(x => x.stage === 'REGIONAL_FORECAST' && x.region === p.region) || {}), p.pipeline, '', 'FORECAST', p.src]).concat(pa.map(a => [a.province_vi, a.period, Math.round(a.implied_ha), pf(a.share, 0, false), a.cls, a.src]))}),
-      draw: h => { const L = pr.map(p => 'Miền ' + REG[p.region]).concat(pa.map(a => a.province_vi)), v = pr.map(p => p.pipeline).concat(pa.map(a => a.implied_ha)); draw(h, combo({labels: L, horizontal: true, sets: [{label: 'Cung dự kiến', type: 'bar', color: C.navy, data: v, est: v.map(() => true), meta: pr.map(p => ({period: '2026Q3', cls: 'FORECAST', src: p.src})).concat(pa.map(a => ({cls: 'FORECAST_DERIVED', src: a.src, extra: [`${pf(a.share, 0, false)} × ${nf(a.regional_ha)} ha`]})))}], y: {unit: 'ha'}, labelsCfg: {show: true, fmt: v => nf(v)}})); }}));
-    box.append(g2);
+    // 01/12/2026: cung hiện hữu (A) → cung dự kiến (B) → tiến độ dự án (C). Bỏ phễu quy hoạch → thương phẩm → sẵn sàng (các bậc dùng tập dự án khác nhau).
+    box.append(section('B', 'Cung dự kiến', ''));
+    const pr = K.pipelineRatios(D), pa = D.pipe_area, fc = D.pipeline.find(p => p.stage === 'REGIONAL_FORECAST') || {}, yrs = ((/(\d{4})-(\d{4})/.exec(fc.project || '') || []).slice(1).join('–')) || '2026–2028';
+    const pcard = card({id: 'kcn-su-pipe', title: `Cung dự kiến ${yrs} theo vùng`, unit: `ha · dự phóng C&W tại ${QL(fc.period || '2026Q3')} · không cộng với danh mục dự án`, srcs: pr.map(p => p.src), kind: 'document', wide: true, height: 170,
+      table: () => ({head: ['Phạm vi', 'Khu vực', 'Diện tích (ha)', 'Tỷ trọng', 'Loại', 'Source_ID'], rows: pr.map(p => ['Vùng', `Miền ${REG[p.region]}`, p.pipeline, null, 'Dự phóng công bố', p.src]).concat(pa.map(a => ['Tỉnh trong vùng Nam', a.province_vi, Math.round(a.implied_ha * 100) / 100, pf(a.share, 0, false), 'Phái sinh = tỷ trọng × tổng vùng', a.src]))}),
+      draw: h => draw(h, combo({labels: pr.map(p => 'Miền ' + REG[p.region]), horizontal: true, sets: [{label: 'Cung dự kiến', type: 'bar', color: C.navy, data: pr.map(p => p.pipeline), meta: pr.map(p => ({period: fc.period, cls: 'FORECAST', src: p.src}))}], y: {unit: 'ha'}, labelsCfg: {show: true, fmt: v => nf(v)}}))});
+    box.append(pcard);
+    if (pa.length) {
+      const pd = el('details', 'kc-fold'); pd.innerHTML = `<summary>Miền Nam theo tỉnh (phái sinh: tỷ trọng × ${nf(pa[0].regional_ha)} ha)</summary>` +
+        `<div class="tablewrap" data-no-fold><table class="kc-t" data-no-fold><thead><tr><th>Tỉnh/thành</th><th>Tỷ trọng</th><th>Diện tích phái sinh (ha)</th></tr></thead><tbody>${pa.map(a => `<tr><td>${esc(a.province_vi)}</td><td class="kc-num">${pf(a.share, 0, false)}</td><td class="kc-num">${nf(a.implied_ha, 0)}</td></tr>`).join('')}</tbody></table></div>`;
+      box.append(pd);
+    }
+    box.append(section('C', 'Tiến độ dự án', ''));
     const P = projects().filter(x => x.ticker && COS.includes(x.ticker) && regOn(x.region) && (st.prov === 'all' || x.province === st.prov) && (st.stage === 'all' || x.stage === st.stage));
-    const sum = Object.keys(PSTAGE).map(k => { const a = P.filter(x => x.stage === k); return `<div class="kc-stg kc-st-${k}"><b>${PSTAGE[k][0]}</b><span>${a.length} dự án · ${nf(a.filter(x => x.qa !== 'GROUPED_IP').reduce((t, x) => t + (x.area || 0), 0))} ha${a.some(x => x.qa === 'GROUPED_IP') ? ' + 1 dòng gộp 2 dự án (không cộng)' : ''}</span></div>`; }).filter((h, i) => P.some(x => x.stage === Object.keys(PSTAGE)[i])).join('');
-    box.append(card({id: 'kcn-su-projects', title: 'Dự án KCN mới của doanh nghiệp niêm yết theo tiến độ', unit: 'ha', sub: 'gộp C&W và BCTN 2025 của chủ đầu tư theo khóa dự án (dùng chung với Quỹ đất) · diện tích là quy mô dự án, không phải đất sẵn sàng · không cộng thành tổng cung', wide: true, kind: 'document', srcs: P.flatMap(x => x.src.map(z => z.id).filter(Boolean)), qa: ['PROJECT_VS_REGIONAL_PIPELINE'],
-      body: `<div class="kc-stgs">${sum}</div>${projectTable(P)}`,
-      table: () => ({head: ['Khóa', 'Dự án', 'Mã', 'Vùng', 'Tỉnh', 'Diện tích (ha)', 'Loại diện tích', 'Thương phẩm QH (ha)', 'Mốc đã xác minh', 'Văn bản', 'Ngày', 'Link'], rows: P.map(x => [x.key, x.name, x.ticker || x.developer, REG[x.region], x.province, x.area, x.areaType, x.commercial, MILE[x.mile][0], x.doc ? x.doc.type : null, x.doc ? x.doc.date : null, x.doc ? x.doc.url : null])})}));
+    box.append(card({id: 'kcn-su-projects', title: 'Dự án KCN mới của doanh nghiệp niêm yết theo trạng thái đã xác minh', unit: 'ha · bấm một dự án để xem diện tích, loại diện tích, mốc và nguồn', wide: true, kind: 'document', srcs: P.flatMap(x => x.src.map(z => z.id).filter(Boolean)),
+      body: projectList(P),
+      table: () => ({head: ['Khóa', 'Dự án', 'Mã', 'Vùng', 'Tỉnh', 'Diện tích (ha)', 'Loại diện tích', 'Thương phẩm (ha)', 'Mốc đã xác minh', 'Văn bản', 'Ngày'], rows: P.map(x => [x.key, x.name, x.ticker, REG[x.region], x.province, x.area, x.areaType, x.commercial, MILE[x.mile][0], x.doc ? x.doc.type : null, x.doc ? x.doc.date : null])})}));
   }
-  // Bậc diện tích: quy hoạch → thương phẩm → chưa lấp đầy ước tính → đã giải phóng mặt bằng → sẵn sàng bàn giao.
-  // Cộng các dự án của doanh nghiệp niêm yết có số (BCTN 2025), bỏ phần thuê lại chồng lấn (D2D trong KCN Châu Đức của SZC).
-  function ladderCard() {
-    const L = D.landbank.filter(x => x.qa !== 'OVERLAPS_SZC' && coOn(x.ticker) && provOn(x.province)), n = L.length;
-    const sumOf = k => { const a = L.filter(x => fin(x[k])); return {v: a.reduce((t, x) => t + x[k], 0), n: a.length}; };
-    const PJ = projects().filter(x => x.ticker && coOn(x.ticker)), RD = PJ.filter(x => x.ready);
-    const steps = [['Quy hoạch (gross)', sumOf('gross_ha'), 'Tổng diện tích dự án theo quyết định; gồm đường, cây xanh, hạ tầng'],
-      ['Đất thương phẩm', sumOf('commercial_ha'), 'Phần được cho thuê theo quy hoạch chi tiết'],
-      ['Chưa lấp đầy (ước tính)', sumOf('unleased_est_ha'), 'Thương phẩm − đã thuê, hoặc thương phẩm × (1 − lấp đầy); dự án đang khai thác'],
-      ['Đã giải phóng mặt bằng', {v: null, n: 0}, `Chưa có số ha; ${PJ.filter(x => ['site_clearance', 'infrastructure', 'leasing', 'ready'].includes(x.mile)).length} dự án đang đầu tư có văn bản về bồi thường hoặc hạ tầng (bảng dưới)`],
-      ['Sẵn sàng chào thuê, bàn giao', RD.length ? {v: RD.reduce((t, x) => t + x.ready.ha, 0), n: RD.length} : sumOf('ready_ha'), RD.length ? 'Chỉ cộng dự án có văn bản ghi diện tích sẵn sàng bàn giao kèm ngày' : 'Chưa doanh nghiệp nào công bố diện tích sẵn sàng bàn giao kèm ngày đo; không suy từ quỹ đất']];
-    const max = Math.max(...steps.map(x => x[1].v || 0), 1);
-    return card({id: 'kcn-su-ladder', title: 'Từ diện tích quy hoạch đến đất sẵn sàng bàn giao', sub: `ha · ${n} dòng dự án của doanh nghiệp niêm yết, BCTN 2025 · mỗi bậc chỉ cộng dự án có số, ghi độ phủ`, wide: true, kind: 'derived', cadence: 'annual', srcs: [], qa: ['FULL_LANDBANK_VS_READY'],
-      body: `<div class="kc-ladder">${steps.map(([t, x, d]) => `<div class="kc-lad-r"><span class="kc-lad-l">${esc(t)}</span><div class="kc-lad-t">${x.v != null && x.n ? `<i style="width:${(x.v / max * 100).toFixed(1)}%"></i>` : ''}</div><span class="kc-lad-v">${x.v != null && x.n ? `${nf(x.v)} ha <small>${x.n}/${n} dự án có số</small>` : '<small>Chưa có số</small>'}</span><small class="kc-lad-d">${esc(d)}</small></div>`).join('')}</div>`});
+  // Danh sách dự án theo nhóm trạng thái; chi tiết mở khi bấm. Không suy ngày bàn giao từ ngày động thổ.
+  function projectList(P) {
+    const SS = window.KCN_PROJECT_STATUS ? new Map(window.KCN_PROJECT_STATUS.projects.map(p => [p.key, p])) : new Map();
+    return Object.keys(PSTAGE).map(k => { const a = P.filter(x => x.stage === k).sort((x, y) => (y.area || 0) - (x.area || 0)); if (!a.length) return '';
+      return `<div class="kc-pg"><h4><span class="kc-chip kc-st-${k}">${esc(PSTAGE[k][0])}</span> <small>${a.length} dự án</small></h4>` + a.map(x => { const s = SS.get(x.key) || {};
+        return `<details class="kc-pj" id="kc-p-${esc(x.key.replace(/\s+/g, '-'))}"><summary><b>${esc(s.name || x.name)}</b><span class="pv-chip" data-code="${esc(x.ticker)}">${esc(x.ticker)}</span><span class="kc-na">${esc(x.province)} · ${nf(x.area, 2)} ha</span><span class="kc-na">${esc(MILE[x.mile][0])}${x.doc && x.doc.date ? ' · ' + dmy(x.doc.date) : ''}</span></summary>` +
+          `<dl class="kc-pj-d"><dt>Diện tích</dt><dd>${nf(x.area, 2)} ha · ${esc(s.area_type || x.areaType)}</dd>` +
+          `<dt>Thương phẩm</dt><dd>${fin(x.commercial) ? nf(x.commercial, 2) + ' ha (BCTN)' : '<span class="kc-na">Chưa công bố</span>'}</dd>` +
+          `<dt>Mốc đã xác minh</dt><dd>${esc(MILE[x.mile][0])}${x.doc ? ` · ${esc(x.doc.type || '')}${x.doc.date ? ' · ' + dmy(x.doc.date) : ''}${x.doc.issuer ? ' · ' + esc(x.doc.issuer) : ''}` : ''}</dd>` +
+          `<dt>Sẵn sàng bàn giao</dt><dd>${x.ready ? `${nf(x.ready.ha)} ha · ${esc(x.ready.basis || '')}` : '<span class="kc-na">Chưa có số; không suy từ ngày động thổ</span>'}</dd>` +
+          `<dt>Mốc cần kiểm tra tiếp</dt><dd>${esc(MILE[x.mile][2])}</dd>` +
+          `<dt>Nguồn</dt><dd>${x.doc && x.doc.url ? 'Văn bản/công bố: ' + esc(x.doc.url.replace(/^https?:\/\//, '').split('/')[0]) + ' · ' : ''}${x.src.map(z => z.url ? esc(z.label) : srcLabel(z.id)).join(' · ')}${s.note ? `<br><span class="kc-na">${esc(s.note)}</span>` : ''}</dd></dl></details>`; }).join('') + '</div>'; }).join('') || '<p class="kc-na">Không có dự án trong bộ lọc.</p>';
   }
   // Màu từng cột theo giai đoạn (một dataset).
   function recolor(h, cols) { if (h._kcCfg) h._kcCfg.data.datasets[0].backgroundColor = cols; const ch = h._kcChart; if (ch) { ch.data.datasets[0].backgroundColor = cols; ch.update('none'); } }
@@ -700,6 +715,10 @@
       ...rs.map(r => { const v = lastVnd(r), ry = v && K.reportedOf(D, r, 'rent_yoy', 'C&W').find(x => x.period === v.period); return v && {label: `Giá chào thuê miền ${REG[r]} ${QL(v.period)}`, value: `${nf(v.ask_vnd / 1e6, 3)} triệu đ/m²/kỳ`, delta: ry ? `${pf(ry.value)} so cùng kỳ (C&W công bố)` : '', dcls: ry && ry.value < 0 ? 'dn' : 'up', sub: `báo giá VND, không nối với chuỗi USD · ${srcA(v.src)}${ry ? ' · ' + srcA(ry.src) : ''}`}; }),
       ...q3.filter(p => st.prov === 'all' || p.province_vi === st.prov).map(p => ({label: `${p.province_vi} · giá so cùng kỳ ${QL(p.period)}`, value: pf(p.rent_yoy), dcls: p.rent_yoy < 0 ? 'dn' : 'up', delta: `lấp đầy ${pf(p.occ, 1, false)}`, sub: `C&W công bố ${srcA(p.src)}`}))
     ])));
+    if (st.seg === 'land' && K.provincePoints(D).some(p => regOn(p.region))) {
+      box.append(section('C', 'Ma trận sức mạnh giá', 'Mỗi điểm là một tỉnh có cả lấp đầy và giá chào thuê so cùng kỳ trong cùng bản khảo sát. Chỉnh ngưỡng để xem phân nhóm thay đổi.'));
+      box.append(matrixCard());
+    }
     box.append(section('A', 'Xu hướng giá chào thuê theo vùng', 'Đơn vị: đất KCN là USD (hoặc đồng)/m² cho cả thời hạn thuê còn lại, thường đến hết thời hạn dự án, không phải tiền thuê mỗi tháng; nhà xưởng, nhà kho xây sẵn là USD/m²/tháng. Đây là giá chào của C&W, không phải giá giao dịch; giá giao dịch chưa có nguồn công khai. Giá bình quân vùng có thể đổi do cơ cấu dự án trong mẫu (C&W đổi phạm vi từ Q3/2025, thêm tỉnh có giá thấp hơn), không hẳn do giá từng KCN đổi.'));
     const g = el('div', 'kc-grid');
     const unitCtl = ['usd', 'vnd'].map(u => `<button type="button" data-kc-unit="${u}" aria-pressed="${st.unit === u}">${u.toUpperCase()}</button>`).join('');
@@ -739,8 +758,7 @@
     box.append(g);
 
     // Mục "Tỉnh nào lấp đầy cao…" (bảng theo tỉnh, kcn-re-heat) bỏ 27/11/2026 theo yêu cầu người dùng.
-    box.append(section('C', 'Ma trận sức mạnh giá', 'Mỗi điểm là một tỉnh có cả lấp đầy và giá chào thuê so cùng kỳ trong cùng bản khảo sát. Chỉnh ngưỡng để xem phân nhóm thay đổi.'));
-    box.append(matrixCard());
+    // Ma trận lấp đầy × giá chào YoY dời lên đầu tab (01/12/2026).
     // Mục "Hai địa phương khác nhau ở đâu?" (kcn-re-compare) bỏ 27/11/2026 theo yêu cầu người dùng.
     // Mục "Hàm ý theo địa phương" (thẻ nhận định R3–R5) bỏ 27/11/2026 theo yêu cầu người dùng.
   }
@@ -781,7 +799,7 @@
       table: () => ({head: ['Tỉnh', 'Kỳ', 'Lấp đầy', 'Giá YoY', 'Nhóm', 'Source_ID'], rows: pts.map(p => [p.province_vi, QL(p.period), p.occ, p.rent_yoy, K.QUAD_TEXT[K.quadrant(p.occ, p.rent_yoy, thNow())], p.src])}),
       draw: h => { if (!pts.length) { h.innerHTML = '<p class="kc-gap">Không có tỉnh nào đủ dữ liệu trong bộ lọc.</p>'; return; }
         const xs = pts.map(p => p.occ * 100), ys = pts.map(p => p.rent_yoy * 100);
-        draw(h, {type: 'scatter', plugins: PLUGINS, data: {datasets: [{label: 'Tỉnh', data: pts.map(p => ({x: p.occ * 100, y: p.rent_yoy * 100, name: p.province_vi})), kcMeta: pts.map(p => ({period: p.period, cls: 'ACTUAL', src: p.src})), pointRadius: 7, pointHoverRadius: 9, backgroundColor: pts.map(p => ({HH: C.blue, HL: C.teal, LH: C.amber, LL: C.plum})[K.quadrant(p.occ, p.rent_yoy, thNow())])}]},
+        draw(h, {type: 'scatter', plugins: PLUGINS, data: {datasets: [{label: 'Tỉnh', data: pts.map(p => ({x: p.occ * 100, y: p.rent_yoy * 100, name: p.province_vi})), kcMeta: pts.map(p => ({period: p.period, cls: 'ACTUAL', src: p.src, extra: [fin(p.ask_vnd) ? `Giá chào: ${nf(p.ask_vnd / 1e6, 3)} triệu đ/m²/kỳ thuê còn lại` : fin(p.ask_usd) ? `Giá chào: ${nf(p.ask_usd, 1)} USD/m²/kỳ thuê còn lại` : '', 'C&W, địa giới sau sáp nhập; giá chào, không phải giá giao dịch'].filter(Boolean)})), pointRadius: 7, pointHoverRadius: 9, backgroundColor: pts.map(p => ({HH: C.blue, HL: C.teal, LH: C.amber, LL: C.plum})[K.quadrant(p.occ, p.rent_yoy, thNow())])}]},
           options: {responsive: true, maintainAspectRatio: false, animation: false, layout: {padding: {right: 70, top: 10}}, plugins: {legend: {display: false}, kcQuad: {x: st.mOcc * 100, y: st.mRent * 100}, kcMarkers: {}, kcMissing: {},
             tooltip: {backgroundColor: '#1D2678', callbacks: {title: x => x[0].raw.name, label: c => `Lấp đầy ${nf(c.raw.x, 1)}% · giá ${c.raw.y > 0 ? '+' : ''}${nf(c.raw.y, 1)}%`, afterLabel: afterLines}}},
             scales: {x: {min: Math.min(50, Math.floor(Math.min(...xs) / 5) * 5 - 5), max: Math.max(100, Math.ceil(Math.max(...xs) / 5) * 5), title: {display: true, text: 'Lấp đầy %', color: '#5a6682'}, grid: {color: '#EEF0F6'}, ticks: {color: '#475069'}},
@@ -930,12 +948,9 @@
     return card({id: 'kcn-lb-coverage', title: 'Độ phủ dữ liệu 2023–2025', wide: true, kind: 'derived', cadence: 'annual', srcs: [], unit: '', body,
       srcText: 'tính từ data/kcn/lease-history.json (cùng dữ liệu với chart)'});
   }
-  function leaseSection(box) {
-    box.append(section('C', 'Diện tích cho thuê đất KCN', 'Mỗi doanh nghiệp đo một chỉ tiêu khác nhau (hợp đồng chính thức, gồm MOU, cho thuê theo công bố, bàn giao/ghi nhận) trên phạm vi khác nhau: chart ghi chỉ tiêu và phạm vi của từng dòng, chỉ so sánh khi cùng loại. Kế hoạch và dự phóng không vẽ.'));
-    // Khung Điện (mainify) dời hai thẻ khỏi lưới sang .pp-main/.pp-sup1: lần đầu chèn vào lưới, các lần sau thay thẻ tại chỗ;
-    // sự kiện bắt trên vùng chứa của tab (box), gắn một lần.
-    const wrap = el('div', 'kc-grid kc-ls'); box.append(wrap);
-    wrap.append(lsChartCard(), lsCoverageCard());
+  function leaseSection(box, gridA, foldGrid) {
+    // 01/12/2026: chart cạnh chart đất chưa lấp đầy (lưới A); bảng độ phủ vào mục thu gọn.
+    gridA.append(lsChartCard()); foldGrid.append(lsCoverageCard());
     const render = () => {
       [['kcn-lb-lease', lsChartCard], ['kcn-lb-coverage', lsCoverageCard]].forEach(([id, mk]) => {
         const old = box.querySelector(`[data-block-id="${id}"]`); if (!old) return;
@@ -971,7 +986,7 @@
       {label: 'Đất sạch sẵn sàng bàn giao', value: 'Chưa công bố', sub: 'BCTN 2025 không ghi số kèm ngày đo; không suy từ quỹ đất. Tài liệu xác nhận: BCTN/ĐHCĐ ghi diện tích đất sạch và ngày đo'},
       {label: 'Doanh nghiệp trong workbook', value: `${D.company.length} mã`, sub: `${L.length} dòng dự án/giai đoạn · SIP chưa xác minh`}
     ])));
-    box.append(section('A', 'Quỹ đất có thể giao', 'Tách diện tích toàn dự án (gross), thương phẩm và phần chưa lấp đầy ước tính; quyền lợi kinh tế của doanh nghiệp ghi riêng khi dự án qua công ty con, liên doanh. Mỗi doanh nghiệp công bố một loại diện tích khác nhau: không xếp hạng chung, không cộng ngang.'));
+    box.append(section('A', 'Đất chưa lấp đầy và diện tích cho thuê thực hiện', 'Tách diện tích toàn dự án (gross), thương phẩm và phần chưa lấp đầy ước tính; quyền lợi kinh tế của doanh nghiệp ghi riêng khi dự án qua công ty con, liên doanh. Mỗi doanh nghiệp công bố một loại diện tích khác nhau: không xếp hạng chung, không cộng ngang.'));
     const rows = D.company.filter(c => coOn(c.ticker)).map(c => {
       const pr = L.filter(x => x.ticker === c.ticker), own = pr.filter(x => x.qa !== 'OVERLAPS_SZC'), ov = pr.filter(x => x.qa === 'OVERLAPS_SZC'), withC = own.filter(x => fin(x.commercial_ha)), withU = own.filter(x => fin(x.unleased_est_ha));
       const p = PREC[c.precision] || ['', c.precision];
@@ -1001,7 +1016,8 @@
     }).filter(r => [r.leased, r.unl, r.planned, r.non].some(fin));
     const full = L.filter(x => x.stage === 'full' && !fin(x.commercial_ha) && coOn(x.ticker) && provOn(x.province));
     const gap = L.filter(x => coOn(x.ticker) && provOn(x.province) && !comp.some(r => r.x === x) && !full.includes(x));
-    g.append(card({id: 'kcn-lb-comp', title: 'Cơ cấu diện tích từng dự án', sub: 'ha · đã cho thuê / thương phẩm chưa lấp đầy / thương phẩm quy hoạch / phi thương phẩm (gross − thương phẩm)', srcs: [], kind: 'derived', cadence: 'annual', height: Math.max(280, comp.length * 24 + 70),
+    const foldG = el('div', 'kc-grid kc-mk2');
+    foldG.append(card({id: 'kcn-lb-comp', title: 'Cơ cấu diện tích từng dự án', sub: 'ha · đã cho thuê / thương phẩm chưa lấp đầy / thương phẩm quy hoạch / phi thương phẩm (gross − thương phẩm)', srcs: [], kind: 'derived', cadence: 'annual', height: Math.max(280, comp.length * 24 + 70),
       legend: `<span><i style="background:${C.navy}"></i>Đã cho thuê</span><span><i style="background:${C.teal}"></i>Thương phẩm chưa lấp đầy (ước tính)</span><span><i style="background:#B3BDE8"></i>Thương phẩm quy hoạch (đang đầu tư)</span><span><i style="background:#E3E7F0"></i>Phi thương phẩm</span>`,
       take: `${full.length ? `Đã lấp đầy 100%, chưa có số thương phẩm: ${esc(full.map(x => x.ticker + ' ' + x.project).join(', '))}. ` : ''}${gap.length ? `Không vẽ vì chỉ có gross + lấp đầy (không suy đất trống từ gross): ${esc(gap.map(x => x.ticker + ' ' + x.project).join(', '))}.` : ''}`,
       table: () => ({head: ['Mã', 'Dự án', 'Gross (ha)', 'Thương phẩm (ha)', 'Đã thuê (ha)', 'Chưa lấp đầy ước tính (ha)', 'Thương phẩm quy hoạch (ha)', 'Phi thương phẩm (ha)', 'Trạng thái'], rows: comp.map(r => [r.x.ticker, r.x.project, r.x.gross_ha, r.x.commercial_ha, r.leased == null ? null : Math.round(r.leased * 10) / 10, r.unl, r.planned, r.non == null ? null : Math.round(r.non * 10) / 10, r.x.status])}),
@@ -1011,11 +1027,12 @@
         {label: 'Thương phẩm quy hoạch', type: 'bar', stack: 's', color: '#B3BDE8', data: comp.map(r => r.planned), meta: comp.map(r => ({cls: 'PLAN', extra: [r.x.status || '']}))},
         {label: 'Phi thương phẩm', type: 'bar', stack: 's', color: '#E3E7F0', data: comp.map(r => r.non), meta: comp.map(() => ({cls: 'DERIVED', extra: ['= gross − thương phẩm (đường, cây xanh, hạ tầng…)']}))}], y: {unit: 'ha'}}))}));
     box.append(g);
+    const fold = el('details', 'kc-fold'); fold.innerHTML = '<summary>Cơ cấu diện tích từng dự án và độ phủ dữ liệu theo năm</summary>'; fold.append(foldG);
 
     // Mục "Dự án của từng doanh nghiệp đang ở giai đoạn nào?" (kcn-lb-explorer) bỏ 27/11/2026 theo yêu cầu người dùng.
 
     // C · Diện tích cho thuê đất KCN (29/11/2026): thay thẻ IDC (kcn-lb-idc; số IDC nằm trong chart chung) và bảng độ phủ theo 20_COVERAGE_QA.
-    leaseSection(box);
+    g.classList.add('kc-mk2'); leaseSection(box, g, foldG); box.append(fold);
 
     box.append(section('D', 'Bàn giao', 'Cơ chế: ký mới → thu tiền theo tiến độ hợp đồng → bàn giao → ghi nhận doanh thu theo chính sách kế toán của từng doanh nghiệp. Các bước xảy ra ở thời điểm khác nhau; số liệu tiền nhận trước, doanh thu chưa thực hiện, dòng tiền ở tab Tài chính ngành.'));
         const vn9 = D.absorption.find(a => a.period === '2026M9' && a.region === 'Vietnam');
@@ -1147,7 +1164,7 @@
     const dis = k => (ap.includes(k) ? '' : 'disabled title="Không áp dụng ở tab này"');
     const opt = (k, arr) => arr.map(([v, t]) => `<option value="${esc(v)}" ${st[k] === v ? 'selected' : ''}>${esc(t)}</option>`).join('');
     bar.innerHTML = `<label>Vùng <select data-kc-f="r" ${dis('r')}>${opt('r', [['both', 'Bắc + Nam'], ['North', 'Bắc'], ['South', 'Nam']])}</select></label>` +
-      `<label>Nguồn <select data-kc-f="src" ${dis('src')}>${opt('src', [['all', 'Tất cả'], ['cw', 'Cushman & Wakefield'], ['cbre', 'CBRE']])}</select></label>` +
+      `<label>Nguồn <select data-kc-f="src" ${dis('src')}>${opt('src', [['all', 'CBRE Tier 1'], ['cw', 'C&W']])}</select></label>` +
       `<label>Từ <select data-kc-f="from" ${dis('from')}>${opt('from', QUARTERS.map(q => [q, QL(q)]))}</select></label><label>đến <select data-kc-f="to" ${dis('to')}>${opt('to', QUARTERS.map(q => [q, QL(q)]))}</select></label>` +
       `<label>Phân khúc <select data-kc-f="seg" ${dis('seg')}>${opt('seg', [['land', 'Đất KCN'], ['RBF', 'Nhà xưởng xây sẵn'], ['RBW', 'Nhà kho xây sẵn']])}</select></label>` +
       `<label>Tỉnh <select data-kc-f="prov" ${dis('prov')}>${opt('prov', [['all', 'Tất cả']].concat(PROVS.map(p => [p, p])))}</select></label>` +
