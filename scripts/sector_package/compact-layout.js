@@ -75,11 +75,12 @@
     if (!tools) return;
     const pane = activePane(nav);
     const asof = pane && pane.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof');
-    tools.querySelector('.cl-asof').textContent = asof ? asof.textContent.trim() : '';
+    const at = tools.querySelector('.cl-asof'), atx = asof ? asof.textContent.trim() : '';
+    if (at.textContent !== atx) at.textContent = atx;
     const has = !!(pane && pane.querySelector('.ct-switch select[data-ct-count]'));
     tools.querySelector('.cl-period').hidden = !has;
     if (pane) { pane.classList.toggle('cl-has-period', has); applyCount(pane); }
-    tools.querySelectorAll('.cl-period button').forEach(b => b.setAttribute('aria-pressed', String(chosen != null && Number(b.dataset.n) === chosen)));
+    tools.querySelectorAll('.cl-period button').forEach(b => { const v = String(chosen != null && Number(b.dataset.n) === chosen); if (b.getAttribute('aria-pressed') !== v) b.setAttribute('aria-pressed', v); });
   }
   function subRows() {
     document.querySelectorAll('.ov-nav, .pp-nav').forEach(nav => {
@@ -118,34 +119,39 @@
     });
     return out;
   }
+  // Chỉ đổi class khi kết quả khác (classList.add/remove luôn ghi lại thuộc tính → trình duyệt tính lại giao diện cả trang),
+  // và chỉ tính các câu hỏi đang hiện: câu hỏi trong tab ẩn đo sai (bảng ẩn) và được tính khi tab đó mở (02/12/2026, đổi tab khựng).
+  const shown = n => (n.checkVisibility ? n.checkVisibility() : !!n.offsetParent);
   function cells() {
-    document.querySelectorAll('.pp-panel.pp-q').forEach(panel => {
-      const list = items(panel);
+    const panels = [...document.querySelectorAll('.pp-panel.pp-q')].filter(shown);
+    panels.forEach(panel => {
+      const list = items(panel), want = new Map();
       let run = [];
       // Dãy lẻ: chart đầu (chart chính của câu hỏi) trải cả hàng, các chart sau xếp từng cặp.
-      const close = () => { if (run.length % 2) { const first = run[0]; first.classList.remove('cl-cell'); first.classList.add('cl-wide'); } run = []; };
+      const close = () => { if (run.length % 2) want.set(run[0], 'wide'); run = []; };
       list.forEach(n => {
-        n.classList.remove('cl-cell', 'cl-wide');
         const card = n.matches('.card') || n.querySelector(':scope > .card');
-        if (!card || isWide(n)) { n.classList.add('cl-wide'); close(); return; }
-        n.classList.add('cl-cell'); run.push(n);
+        if (!card || isWide(n)) { want.set(n, 'wide'); close(); return; }
+        want.set(n, 'cell'); run.push(n);
       });
       close();
-      panel.classList.toggle('cl-one', list.length === 1 && list[0].classList.contains('cl-wide') && !isWide(list[0]));
+      want.forEach((k, n) => { n.classList.toggle('cl-cell', k === 'cell'); n.classList.toggle('cl-wide', k === 'wide'); });
+      panel.classList.toggle('cl-one', list.length === 1 && want.get(list[0]) === 'wide' && !isWide(list[0]));
     });
     // Hai câu hỏi liền nhau chỉ có một chart thường → đứng cạnh nhau (nửa hàng mỗi câu).
-    new Set([...document.querySelectorAll('.pp-panel.pp-q')].map(p => p.parentElement)).forEach(box => {
-      box.classList.add('cl-qgrid');
+    new Set(panels.map(p => p.parentElement)).forEach(box => {
+      box.classList.toggle('cl-qgrid', true);
       let run = [];
       const close = () => { run.forEach((p, i) => p.classList.toggle('cl-solo', !(run.length % 2 && i === run.length - 1))); run = []; };
       [...box.children].forEach(n => {
         if (!visible(n)) return;
         if (n.matches('.pp-panel.pp-q.cl-one')) run.push(n);
-        else { n.classList.remove('cl-solo'); close(); }
+        else { n.classList.toggle('cl-solo', false); close(); }
       });
       close();
     });
   }
+
 
   function init() {
     root.classList.add('fs-compact');

@@ -748,3 +748,10 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - Giữ nguyên trích báo cáo phân tích của Chứng khoán VNDirect: "… Update (VNDirect)", "VNDirect dự báo", "VNDirect sector report", "via VNDirect", "VNDirect BCDHCD…", "VNDirect dd/mm/yyyy".
 - Mã nguồn, tên script fetch, ghi chú trong data/ vẫn ghi VNDirect (đúng nơi gọi API); chỉ chữ hiển thị đổi. Chart mới: ghi nguồn "WiData" ngay từ đầu.
 - Bỏ mọi liên kết ra ngoài (02/12/2026, người dùng: "tất cả các link nguồn, chỉ để text, tuyệt đối kh để link gốc"): cũng trong `source-label.js`, mọi `<a>` trỏ host khác mất href/target thành chữ thường (.fs-nolink), kể cả nội dung dựng sau (MutationObserver theo dõi thêm thuộc tính href) và chặn bấm phòng khi chưa kịp gỡ. Liên kết nội bộ giữ nguyên. Không thêm link nguồn ra ngoài vào chart mới.
+
+## 60. Đổi tab bớt khựng (02/12/2026; người dùng: "chuyển tab cũng còn hơi lag")
+- Nguyên nhân đo được (Điện): mỗi lần bấm tab ~460 lượt ghi thuộc tính thừa → trình duyệt tính lại giao diện ~16.700 phần tử.
+  - `stock-dom.js` (23 ngành): MutationObserver chạy lại `classList.add` cho mọi bảng/ô số/dòng nguồn sau MỖI thay đổi DOM; `add` với class đã có vẫn ghi lại thuộc tính.
+  - `compact-layout.js`: mỗi lần bấm tab xóa rồi gắn lại cl-cell/cl-wide cho mọi câu hỏi, kể cả tab ẩn (tab ẩn đo bảng sai nên lật cl-wide ↔ cl-cell).
+- Sửa: stock-dom chỉ gắn class còn thiếu + gom thay đổi 60 ms; compact-layout chỉ tính câu hỏi đang hiện, chỉ đổi class khi khác (toggle có tham số), chỉ ghi chữ/aria-pressed khi khác. Mở lại tab: ~460 → ~33 lượt ghi.
+- Quy tắc: code chạy lại khi bấm tab hoặc theo MutationObserver phải so trước khi ghi (`classList.toggle(c, bool)`, kiểm `contains`, so text/attribute).

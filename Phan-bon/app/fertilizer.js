@@ -205,6 +205,7 @@ const PIC = {
   // 02–04 từng loại phân theo luồng Đầu vào → Sản xuất → Đầu ra (như Điện, 26/11/2026). Khâu không có chart thì không hiện.
   urea() {
     const p = $('#fb-pp-urea'), u = last('urea'), z = last('urea_zce_daily'), o = last('urea_output'), M = +o.date.slice(5), y = +o.date.slice(0, 4), b = last('brent');
+    if (window.FertChains) FertChains.build('urea', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
     const zy = (() => { const t = ymAdd(z.date.slice(0, 7), -12); const r = val('urea_zce', t); return fin(r) ? (z.value / r - 1) * 100 : null; })();
     const uy = ytd('urea_output', y, M), uy0 = ytd('urea_output', y - 1, M);
     p.append(kpiRow([
@@ -245,6 +246,7 @@ const PIC = {
   },
   phos() {
     const p = $('#fb-pp-phos'), d = last('dap'), t = last('tsp'), r = last('phosrock');
+    if (window.FertChains) FertChains.build('dap', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
     const gmT = tk => E ? E.ratio({m: 'gross'}, {m: 'revenue'}, [tk], 'q', 100).values : [];
     p.append(kpiRow([
       kpi('Quặng phosphate · ' + mL(r.date), nf(r.value), 'USD/tấn', `${sg(yoy('phosrock', r.date))}% so cùng kỳ`, 'đầu vào · Morocco · World Bank', tail('phosrock', 24), C.grey),
@@ -255,7 +257,9 @@ const PIC = {
     stage(p, 'phos', 'in', 'Đầu vào', 'Quặng phosphate');
     if (window.FertCost) FertCost.render('phosIn', p);
     stage(p, 'phos', 'make', 'Sản xuất', 'Công suất DAP & lân');
-    capacity(p, 'pb-p-cap', 'DAP & phân lân', ['DAP', 'Supe lân', 'Lân nung chảy']);
+    // 02/12/2026: thay chart cột nhóm bằng thanh ngang theo dây chuyền + bộ lọc sản phẩm + KPI (app/fertilizer-phoscap.js, data/fertilizer/phosphate-capacity.json).
+    if (window.FertPhosCap) { const q = panel('·', 'Năng lực sản xuất DAP, MAP và phân lân tại Việt Nam'); p.append(q); FertPhosCap.build(q); }
+    else capacity(p, 'pb-p-cap', 'DAP & phân lân', ['DAP', 'Supe lân', 'Lân nung chảy']);
     stage(p, 'phos', 'out', 'Đầu ra', 'Giá DAP & biên gộp');
     const q1 = panel('·', 'Giá DAP thế giới năm nay cao hay thấp hơn các năm trước?');
     const a = card('pb-15', 'Giá DAP thế giới — so cùng tháng', {sub: 'USD/tấn · bình quân tháng · FOB Mỹ vùng Vịnh', source: SRC.wb});
@@ -266,6 +270,7 @@ const PIC = {
   },
   npk() {
     const p = $('#fb-pp-npk'), k = last('potash'), n = last('npk_output'), M = +n.date.slice(5), y = +n.date.slice(0, 4);
+    if (window.FertChains) FertChains.build('npk', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
     const ny = ytd('npk_output', y, M), ny0 = ytd('npk_output', y - 1, M);
     const gmT = tk => E ? E.ratio({m: 'gross'}, {m: 'revenue'}, [tk], 'q', 100).values : [];
     p.append(kpiRow([
