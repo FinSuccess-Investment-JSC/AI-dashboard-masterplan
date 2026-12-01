@@ -230,16 +230,6 @@ function playersFor(codes, label) {
   if (codes.includes('CTD')) c.querySelector('.tablewrap')?.after(el('p', 'xd-na', 'CTD có năm tài chính 1/7–30/6 (NĐTC 2025–26 kết thúc 30/6/2026); các mã khác theo năm dương lịch.'));
   return srcOf(c);
 }
-// Ảnh chụp BCTC quý gần nhất từ XD_FIN: số dư cuối kỳ và TTM, đúng dòng bảng cân đối.
-function finSnapshot(codes) {
-  if (!F) return gap('chưa tải được BCTC quý (data/construction-financials.js).');
-  const P = F.periods, rows = codes.filter(t => F.data[t]).map(t => { const d = F.data[t]; let i = P.length - 1; while (i >= 0 && !fin(d.revenue[i])) i--; if (i < 0) return null;
-    const ttm = k => { if (i < 3) return null; const w = d[k].slice(i - 3, i + 1); return w.every(fin) ? w.reduce((a, b) => a + b, 0) : null; };
-    const adv = fin(d.adv_customers[i]) ? d.adv_customers[i] + (d.adv_customers_lt[i] || 0) : null, rv = ttm('revenue');
-    return `<tr><td><span class="xd-tk">${t}</span><br><span class="xd-na">${qL(P[i])}</span></td><td class="n">${nf(rv)}</td><td class="n">${nf(adv)}</td><td class="n">${nf(d.receivables[i])}</td><td class="n">${nf(d.prog_recv[i])}</td><td class="n">${nf(d.inventory[i])}</td><td class="n">${fin(adv) && fin(rv) && rv ? nf(adv / rv, 2) : '—'}</td><td class="n">${nf(ttm('cfo'))}</td></tr>`; }).filter(Boolean);
-  return card(`<div class="chart-title">Ứng trước, phải thu, dở dang theo BCTC quý gần nhất (tỷ đồng)</div><div class="chart-sub">số dư cuối kỳ, trừ cột ghi TTM · BCTC hợp nhất</div><div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Mã · kỳ</th><th>Doanh thu TTM</th><th>Người mua trả trước</th><th>Phải thu KH ngắn hạn</th><th>Phải thu theo tiến độ HĐXD</th><th>Hàng tồn kho (gồm dở dang)</th><th>Ứng trước / Doanh thu TTM (lần)</th><th>CFO TTM</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-    <div class="pw-src">Nguồn: ${ext('BCTC hợp nhất theo quý (VNDirect finfo)', 'https://api-finfo.vndirect.com.vn/v4/financial_statements')}; tự tính TTM</div><div class="pw-src-note">Người mua trả trước = ngắn + dài hạn (13130 + 13311). Hàng tồn kho đã gồm chi phí SXKD dở dang công trình; không cộng với phải thu. CFO TTM trống khi LCTT quý của năm không khớp số năm.</div>`);
-}
 function gmChart(codes, title, extra) {
   if (!F) return gap('chưa tải được BCTC quý.');
   const P = F.periods, cols = ['#1D2678', '#2a9fa3', '#c98a00', '#861C52', '#3d4653', '#8997D6'];
@@ -318,38 +308,15 @@ const MODEL_ROWS = [
   ['Vốn bị giữ ở khâu nào', 'Phải thu khách hàng, chi phí dở dang (trong hàng tồn kho), bảo lãnh, giữ lại bảo hành', 'Phải thu, dở dang; vốn ứng trước cho thầu phụ, vật liệu', 'Tài sản BOT (XDCB dở dang, TSCĐ) và nợ vay dài hạn đến hết thời gian thu phí', 'Lò nung, mỏ, quyền khai thác (TSCĐ); hàng tồn kho nguyên liệu'],
   ['Xem số liệu', `${go('Dân dụng & nhà xưởng', '?section=civil#mt2')}`, `${go('Thi công hạ tầng', '?section=infra#mt2')}`, `${go('BOT & thu phí', '?section=bot#mt2')}`, `${go('Xi măng', '?section=cement#mt2')} · ${go('Đá & cát', '?section=stone#mt2')}`]
 ];
-// Chỉ số đầu tư cho mô hình (số từ BCTC hợp nhất quý, data/construction-financials); thiếu số thì không vẽ ô.
-function flowKpis(m) {
-  if (!F) return [];
-  const codes = m === 'civil' ? CIV : INF, mixed = new Set((F.companies || []).filter(c => c.mixed).map(c => c.ticker)), pure = codes.filter(t => !mixed.has(t));
-  const out = [];
-  // 01 Backlog: số doanh nghiệp tự công bố (bảng CONTRACTS) ÷ doanh thu 4 quý gần nhất của chính mã đó.
-  const bl = CONTRACTS.filter(r => codes.includes(r[0]) && /\d/.test(r[4].replace(/<[^>]+>/g, ''))).map(r => {
-    const num = +r[4].replace(/&gt;|~|\(.*\)|\./g, '').replace(/[^\d]/g, ''), i = lastQ([r[0]]), t = ttmQ([r[0]], 'revenue', i);
-    return fin(num) && t ? `${r[0]} ${/&gt;/.test(r[4]) ? '>' : /~/.test(r[4]) ? '~' : ''}${nf(num / t, 1)}` : null; }).filter(Boolean);
-  if (bl.length) out.push({label: 'Backlog công bố ÷ doanh thu 4 quý', value: bl.join(' · '), unit: 'lần', sub: 'Backlog doanh nghiệp tự công bố (2026), kỳ khác nhau; không phải số năm doanh thu chắc chắn'});
-  // 02 Biên gộp: chỉ mã thuần xây lắp (mã có mảng khác không đại diện cho xây dựng).
-  const ig = lastQ(pure), gm = ttmQ(pure, 'gross', ig), rv = ttmQ(pure, 'revenue', ig), gm4 = ttmQ(pure, 'gross', ig - 4), rv4 = ttmQ(pure, 'revenue', ig - 4);
-  if (fin(gm) && rv) out.push({label: 'Biên gộp 4 quý', value: nf(gm / rv * 100, 1), unit: '%', delta: fin(gm4) && rv4 ? `4 quý trước ${nf(gm4 / rv4 * 100, 1)}%` : '', sub: `${who(pure)} cộng gộp, đến ${qL(F.periods[ig])}${pure.length < codes.length ? '; bỏ mã có mảng khác' : ''}`});
-  // 03 Phải thu và dở dang so doanh thu 4 quý (hai khoản khác nội dung, ghi riêng, không cộng).
-  const i = lastQ(codes), t = ttmQ(codes, 'revenue', i), r = sumQ(codes, 'receivables', i), inv = sumQ(codes, 'inventory', i);
-  if (fin(r) && t) out.push({label: 'Phải thu ngắn hạn KH ÷ doanh thu 4 quý', value: nf(r / t, 2), unit: 'lần', delta: fin(inv) ? `hàng tồn kho (gồm dở dang) ${nf(inv / t, 2)} lần` : '', sub: `${who(codes)} cộng gộp, ${qL(F.periods[i])}`});
-  // 04 Lợi nhuận chuyển thành tiền: CFO ÷ LNST cùng 3 quý gần nhất (mọi mã đủ số quý).
-  const qs = [i - 2, i - 1, i], cfo = qs.map(k => sumQ(codes, 'cfo', k)), np = qs.map(k => sumQ(codes, 'npat', k));
-  if (i >= 2 && cfo.every(fin) && np.every(fin)) { const c = cfo.reduce((a, b) => a + b, 0), n = np.reduce((a, b) => a + b, 0);
-    out.push({label: 'CFO ' + qL(F.periods[i - 2]) + '–' + qL(F.periods[i]), value: sg(c, 0).replace(/^\+/, ''), unit: 'tỷ đồng', delta: n > 0 ? `LNST cùng kỳ ${nf(n, 0)} tỷ đồng (CFO/LNST ${sg(c / n, 1).replace(/^\+/, '')} lần)` : `LNST cùng kỳ ${sg(n, 0)} tỷ đồng`, sub: `${who(codes)} cộng gộp; CFO quý dao động mạnh, xem chuỗi nhiều kỳ ở Tài chính ngành`}); }
-  return out;
-}
 function modelPane(p, pane1) {
   const cols = CFG.models;
   if (window.XdFlow && window.XD_FLOW_CFG && VAR === 'contractor') {
-    const v = window.XdFlow.modelView({...window.XD_FLOW_CFG.model, source: 'Nguồn: cơ chế ghi nhận theo ' + ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx') + '; chỉ số: ' + FIN_SRC + '; backlog: báo cáo, bài báo kết quả kinh doanh 6T/2026 của doanh nghiệp'}, {kpis: flowKpis, link: flowLink});
+    const v = window.XdFlow.modelView({...window.XD_FLOW_CFG.model, source: 'Nguồn: cơ chế ghi nhận theo ' + ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx')}, {link: flowLink});
     // Đầu mục do sector-overview.js dựng (số 0.x + "Chuỗi giá trị theo mô hình"); bỏ đầu khung cũ và dòng quay lại để không lặp tiêu đề.
     p.querySelectorAll(':scope > .ov-head').forEach(n => n.remove());
     const s = el('section', 'ov-sec xf-sec'); s.id = 'ov-models'; s.append(el('h3', 'xf-q', 'Hợp đồng chuyển thành doanh thu, lợi nhuận và dòng tiền thế nào?'), v); p.append(s);
-    // Ghi chú mô hình kinh doanh bản 11/10/2026 (research-layout): giữ, thu gọn cuối mục.
-    const old = [pane1.querySelector('.business-models'), pane1.querySelector('.research-roadmap')].filter(Boolean);
-    if (old.length) { const f = el('details', 'research-fold ov-an', '<summary>Ghi chú mô hình kinh doanh (bản 11/10/2026)</summary>'); old.forEach(n => { n.querySelector(':scope>h2')?.remove(); f.append(n); }); s.append(f); }
+    // 02/12/2026 người dùng bỏ: hàng chỉ số, động lực, truyền dẫn, bảng so sánh, ghi chú mô hình bản 11/10/2026.
+    [pane1.querySelector('.business-models'), pane1.querySelector('.research-roadmap')].forEach(n => n?.remove());
     return;
   }
   const tbl = card(`<div class="tablewrap" data-no-fold><table class="xd-t ov-mt" data-no-fold><thead><tr><th></th>${cols.map(i => MODELS[i]).map(([t, c]) => `<th>${esc(t)}<br><span class="xd-na">${esc(c)}</span></th>`).join('')}</tr></thead><tbody>${MODEL_ROWS.map(r => `<tr><th>${esc(r[0])}</th>${cols.map(i => r[i + 1]).map(x => `<td>${r[0] === 'Xem số liệu' ? x : esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="pw-src">Nguồn: cơ chế ghi nhận theo ${ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx')}; mã theo danh sách theo dõi</div>`);
@@ -531,7 +498,7 @@ function civilPane(p) {
     stage('civil-make', 'Sản xuất', 'Doanh thu và biên gộp'),
     panel('civil-m', '2.2', 'Biên gộp nhà thầu dân dụng đang cải thiện hay thu hẹp?', [gmChart(CIV), revChart(CIV, 'Doanh thu thuần CTD, HBC theo quý (tỷ đồng)', 'CTD có năm tài chính 1/7–30/6; quý theo ngày kết thúc kỳ BCTC.')]),
     stage('civil-out', 'Đầu ra', 'Tiền thu từ chủ đầu tư'),
-    panel('civil-cash', '2.3', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', [recvChart(CIV), finSnapshot(CIV)]));
+    panel('civil-cash', '2.3', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', recvChart(CIV)));
 }
 function infraPane(p) {
   const basket = take('xd-72'); if (basket) { basket.querySelector('.pw-src') || basket.append(el('div', 'pw-src', 'Nguồn: ' + BASKET_SRC)); basket.append(el('div', 'pw-src-note', BASKET_W)); }
@@ -546,7 +513,7 @@ function infraPane(p) {
     stage('infra-make', 'Sản xuất', 'Doanh thu và biên gộp'),
     panel('infra-m', '3.3', 'Biên gộp nhà thầu hạ tầng đang cải thiện hay thu hẹp?', [gmChart(INF, 'Biên gộp theo quý (%)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.'), revChart(INF, 'Doanh thu thuần 5 nhà thầu hạ tầng theo quý (tỷ đồng)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.')]),
     stage('infra-out', 'Đầu ra', 'Tiền thu từ chủ đầu tư'),
-    panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', [recvChart(INF), finSnapshot(INF)]));
+    panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', recvChart(INF)));
 }
 function botPane(p) {
   p.append(stage('bot-toll', 'Khâu 1', 'Vận hành, thu phí'),

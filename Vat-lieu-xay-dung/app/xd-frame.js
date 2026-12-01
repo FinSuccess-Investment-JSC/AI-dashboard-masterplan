@@ -229,16 +229,6 @@ function playersFor(codes, label) {
   if (codes.includes('CTD')) c.querySelector('.tablewrap')?.after(el('p', 'xd-na', 'CTD có năm tài chính 1/7–30/6 (NĐTC 2025–26 kết thúc 30/6/2026); các mã khác theo năm dương lịch.'));
   return srcOf(c);
 }
-// Ảnh chụp BCTC quý gần nhất từ XD_FIN: số dư cuối kỳ và TTM, đúng dòng bảng cân đối.
-function finSnapshot(codes) {
-  if (!F) return gap('chưa tải được BCTC quý (data/construction-financials.js).');
-  const P = F.periods, rows = codes.filter(t => F.data[t]).map(t => { const d = F.data[t]; let i = P.length - 1; while (i >= 0 && !fin(d.revenue[i])) i--; if (i < 0) return null;
-    const ttm = k => { if (i < 3) return null; const w = d[k].slice(i - 3, i + 1); return w.every(fin) ? w.reduce((a, b) => a + b, 0) : null; };
-    const adv = fin(d.adv_customers[i]) ? d.adv_customers[i] + (d.adv_customers_lt[i] || 0) : null, rv = ttm('revenue');
-    return `<tr><td><span class="xd-tk">${t}</span><br><span class="xd-na">${qL(P[i])}</span></td><td class="n">${nf(rv)}</td><td class="n">${nf(adv)}</td><td class="n">${nf(d.receivables[i])}</td><td class="n">${nf(d.prog_recv[i])}</td><td class="n">${nf(d.inventory[i])}</td><td class="n">${fin(adv) && fin(rv) && rv ? nf(adv / rv, 2) : '—'}</td><td class="n">${nf(ttm('cfo'))}</td></tr>`; }).filter(Boolean);
-  return card(`<div class="chart-title">Ứng trước, phải thu, dở dang theo BCTC quý gần nhất (tỷ đồng)</div><div class="chart-sub">số dư cuối kỳ, trừ cột ghi TTM · BCTC hợp nhất</div><div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Mã · kỳ</th><th>Doanh thu TTM</th><th>Người mua trả trước</th><th>Phải thu KH ngắn hạn</th><th>Phải thu theo tiến độ HĐXD</th><th>Hàng tồn kho (gồm dở dang)</th><th>Ứng trước / Doanh thu TTM (lần)</th><th>CFO TTM</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
-    <div class="pw-src">Nguồn: ${ext('BCTC hợp nhất theo quý (VNDirect finfo)', 'https://api-finfo.vndirect.com.vn/v4/financial_statements')}; tự tính TTM</div><div class="pw-src-note">Người mua trả trước = ngắn + dài hạn (13130 + 13311). Hàng tồn kho đã gồm chi phí SXKD dở dang công trình; không cộng với phải thu. CFO TTM trống khi LCTT quý của năm không khớp số năm.</div>`);
-}
 function gmChart(codes, title, extra) {
   if (!F) return gap('chưa tải được BCTC quý.');
   const P = F.periods, cols = ['#1D2678', '#2a9fa3', '#c98a00', '#861C52', '#3d4653', '#8997D6'];
@@ -490,7 +480,7 @@ function civilPane(p) {
     stage('civil-make', 'Sản xuất', 'Doanh thu và biên gộp'),
     panel('civil-m', '2.2', 'Biên gộp nhà thầu dân dụng đang cải thiện hay thu hẹp?', [gmChart(CIV), revChart(CIV, 'Doanh thu thuần CTD, HBC theo quý (tỷ đồng)', 'CTD có năm tài chính 1/7–30/6; quý theo ngày kết thúc kỳ BCTC.')]),
     stage('civil-out', 'Đầu ra', 'Tiền thu từ chủ đầu tư'),
-    panel('civil-cash', '2.3', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', [recvChart(CIV), finSnapshot(CIV)]));
+    panel('civil-cash', '2.3', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', recvChart(CIV)));
 }
 function infraPane(p) {
   const basket = take('xd-72'); if (basket) { basket.querySelector('.pw-src') || basket.append(el('div', 'pw-src', 'Nguồn: ' + BASKET_SRC)); basket.append(el('div', 'pw-src-note', BASKET_W)); }
@@ -505,7 +495,7 @@ function infraPane(p) {
     stage('infra-make', 'Sản xuất', 'Doanh thu và biên gộp'),
     panel('infra-m', '3.3', 'Biên gộp nhà thầu hạ tầng đang cải thiện hay thu hẹp?', [gmChart(INF, 'Biên gộp theo quý (%)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.'), revChart(INF, 'Doanh thu thuần 5 nhà thầu hạ tầng theo quý (tỷ đồng)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.')]),
     stage('infra-out', 'Đầu ra', 'Tiền thu từ chủ đầu tư'),
-    panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', [recvChart(INF), finSnapshot(INF)]));
+    panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', recvChart(INF)));
 }
 function botPane(p) {
   p.append(stage('bot-toll', 'Khâu 1', 'Vận hành, thu phí'),

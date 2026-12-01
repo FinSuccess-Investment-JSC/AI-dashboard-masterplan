@@ -114,9 +114,9 @@ function capitalMap(C, hooks = {}) {
 /* ======================= Mô hình kiếm tiền ======================= */
 function modelView(M, hooks = {}) {
   const root = el('div', 'xf-model');
-  let cur = M.models[0].id, drv = null;
+  let cur = M.models[0].id;
   const top = el('div', 'xf-bar');
-  top.append(seg(M.models.map(m => [m.id, m.label]), cur, k => { cur = k; drv = null; render(); }, 'Mô hình nhà thầu'));
+  top.append(seg(M.models.map(m => [m.id, m.label]), cur, k => { cur = k; render(); }, 'Mô hình nhà thầu'));
   const tks = el('div', 'xf-mtks'); top.append(tks); root.append(top);
 
   // ContractLifecycle + EconomicTimeline (trái) · ProfitDriverTree (phải); hẹp thì xếp dọc.
@@ -134,12 +134,6 @@ function modelView(M, hooks = {}) {
     ${M.tree.map(r => `<div class="xf-trow ${r.cls || ''}">${r.items.map(([id, op, t]) => `<div class="xf-tn" data-tn="${esc(id)}">${op ? `<em>${esc(op)}</em>` : ''}${esc(t)}</div>`).join('')}</div>${r.arrow ? '<div class="xf-tarrow" aria-hidden="true">↓</div>' : ''}`).join('')}
     <p class="xf-cap">${esc(M.treeNote)}</p>`;
 
-  const kpis = el('div', 'xf-kpis'); root.append(kpis);
-  const drivers = el('div', 'xf-drivers'); root.append(drivers);
-  const trans = el('section', 'xf-trans'); root.append(trans);
-  trans.innerHTML = `<h4 class="xf-t">Biến số ngành truyền vào nhà thầu thế nào?</h4><div class="xf-chips">${M.transmission.map(t => `<button type="button" data-v="${esc(t.id)}">${esc(t.label)}</button>`).join('')}</div><div class="xf-chain" aria-live="polite"></div>`;
-  const cmp = el('section', 'xf-cmp'); root.append(cmp);
-  cmp.innerHTML = `<h4 class="xf-t">Hai mô hình khác nhau ở đâu?</h4><div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th></th>${M.models.map(m => `<th data-m="${esc(m.id)}">${esc(m.label)}</th>`).join('')}</tr></thead><tbody>${M.compare.map(r => `<tr><th>${esc(r[0])}</th>${r.slice(1).map((x, i) => `<td data-m="${esc(M.models[i].id)}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if (M.source) root.append(el('div', 'pw-src', M.source));
 
   function stage(i) {
@@ -148,23 +142,11 @@ function modelView(M, hooks = {}) {
     p.innerHTML = i == null ? '' : `<div><h5>${esc(s.name)}</h5><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="xf-st-k"><small>Chỉ tiêu theo dõi</small><b>${esc(s.kpi)}</b></div>`;
   }
   life.querySelector('.xf-chev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.st; stage(b.getAttribute('aria-pressed') === 'true' ? null : i); });
-  trans.querySelector('.xf-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; drv = drv === b.dataset.v ? null : b.dataset.v; render(); });
 
   function render() {
     const m = M.models.find(x => x.id === cur);
     root.dataset.model = cur;
     tks.innerHTML = `<small>Doanh nghiệp tham chiếu</small>${m.tickers.map(t => `<span class="xf-tk" style="--c:${m.color}">${esc(t)}</span>`).join('')}${m.mixedNote ? `<small class="xf-mix">${esc(m.mixedNote)}</small>` : ''}`;
-    const K = (hooks.kpis ? hooks.kpis(cur) : []).filter(Boolean);
-    kpis.hidden = !K.length;
-    kpis.innerHTML = K.map(k => `<div class="xf-kpi"><small>${esc(k.label)}</small><b>${esc(k.value)}<span>${esc(k.unit || '')}</span></b>${k.delta ? `<em>${esc(k.delta)}</em>` : ''}<p>${esc(k.sub || '')}</p></div>`).join('');
-    drivers.innerHTML = [['Động lực doanh thu', m.revenue], ['Động lực biên lợi nhuận', m.margin], ['Động lực dòng tiền', m.cash]].map(([t, l]) => `<div><h5>${esc(t)}</h5><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('') + `<p class="xf-ins">${esc(m.insight)}</p>`;
-    cmp.querySelectorAll('[data-m]').forEach(c => c.classList.toggle('xf-cur', c.dataset.m === cur));
-    // Truyền dẫn: tô sáng giai đoạn vòng đời + nút cây lợi nhuận liên quan.
-    const t = M.transmission.find(x => x.id === drv);
-    trans.querySelectorAll('.xf-chips button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === drv)));
-    life.querySelectorAll('.xf-chev li').forEach((li, i) => li.classList.toggle('xf-hit', !!t && t.stages.includes(i)));
-    tree.querySelectorAll('.xf-tn').forEach(n => n.classList.toggle('xf-hit', !!t && t.tree.includes(n.dataset.tn)));
-    trans.querySelector('.xf-chain').innerHTML = t ? `<ol>${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><p class="xf-who"><b>Nhóm chịu tác động trực tiếp hơn:</b> ${esc(t.who[cur] || t.who.all || '')}</p>${t.link && hooks.link ? `<p class="xf-p-go">${hooks.link(t.link[0], t.link[1])}</p>` : ''}` : `<p class="xf-cap">Chọn một biến số để xem cơ chế truyền dẫn; giai đoạn hợp đồng và khoản mục lợi nhuận liên quan được tô sáng.</p>`;
   }
   render();
   return root;
@@ -212,16 +194,8 @@ window.XD_FLOW_CFG = {
   tickers: {},
   model: {
     models: [
-      {id: 'infra', label: 'Nhà thầu hạ tầng', color: COL.pub, tickers: ['VCG', 'FCN', 'DPG', 'C4G', 'LCG'], mixedNote: 'VCG, DPG, LCG có thêm mảng bất động sản, năng lượng: số hợp nhất gồm mảng khác',
-        revenue: ['Kế hoạch vốn đầu tư công', 'Giá trị trúng thầu, backlog', 'Tiến độ giải phóng mặt bằng', 'Tiến độ thi công'],
-        margin: ['Giá đá, cát, nhựa đường', 'Giá xi măng, thép', 'Chi phí máy, cự ly vận chuyển vật liệu', 'Mỏ vật liệu được phép khai thác', 'Điều khoản điều chỉnh giá hợp đồng'],
-        cash: ['Tạm ứng', 'Nghiệm thu, hồ sơ thanh toán', 'Giải ngân của chủ đầu tư', 'Công nợ chủ đầu tư, nhu cầu vốn lưu động'],
-        insight: 'Đầu tư công tăng chỉ thành doanh thu của nhà thầu khi doanh nghiệp có hợp đồng và đủ điều kiện thi công; lợi nhuận còn tùy giá trúng thầu, chi phí thực tế, cơ chế điều chỉnh giá và khả năng thu tiền.'},
-      {id: 'civil', label: 'Nhà thầu dân dụng & nhà xưởng', color: COL.priv, tickers: ['CTD', 'HBC'],
-        revenue: ['Dự án bất động sản khởi công mới', 'Nhu cầu nhà máy, nhà xưởng; FDI giải ngân', 'Giá trị hợp đồng ký mới, backlog', 'Tiến độ thi công'],
-        margin: ['Giá trúng thầu, cơ cấu dự án', 'Chi phí vật liệu, nhân công, thầu phụ', 'Năng suất thi công', 'Điều khoản hợp đồng'],
-        cash: ['Năng lực tài chính chủ đầu tư', 'Điều khoản thanh toán', 'Phải thu, chi phí dở dang', 'Khoản giữ lại bảo hành, dự phòng nợ khó đòi'],
-        insight: 'Nhà thầu dân dụng có thể ghi nhận doanh thu, lợi nhuận nhưng vẫn chịu áp lực dòng tiền nếu chủ đầu tư chậm thanh toán hoặc doanh nghiệp phải ứng trước chi phí thi công.'}
+      {id: 'infra', label: 'Nhà thầu hạ tầng', color: COL.pub, tickers: ['VCG', 'FCN', 'DPG', 'C4G', 'LCG'], mixedNote: 'VCG, DPG, LCG có thêm mảng bất động sản, năng lượng: số hợp nhất gồm mảng khác'},
+      {id: 'civil', label: 'Nhà thầu dân dụng & nhà xưởng', color: COL.priv, tickers: ['CTD', 'HBC']}
     ],
     stages: [
       {name: 'Trúng thầu', items: ['Ký hợp đồng, hình thành backlog', 'Xác định giá trị hợp đồng', 'Điều khoản thanh toán, cơ chế điều chỉnh giá'], kpi: 'Giá trị hợp đồng ký mới, backlog'},
@@ -249,23 +223,6 @@ window.XD_FLOW_CFG = {
       {cls: 'xf-end', items: [['pbt', '=', 'Lợi nhuận trước thuế lõi']]}
     ],
     treeNote: 'Sơ đồ giản lược, không phải đối chiếu đầy đủ BCTC; lãi vay đã vốn hóa hoặc nằm trong giá vốn không trừ thêm lần nữa.',
-    transmission: [
-      {id: 'disb', label: 'Giải ngân đầu tư công tăng', stages: [3, 4], tree: ['rev'], steps: ['Tiến độ thanh toán công trình có thể cải thiện', 'Nhà thầu có điều kiện đẩy nhanh thi công nếu không vướng mặt bằng, vật liệu', 'Doanh thu, CFO hoặc vốn lưu động có thể cải thiện'], who: {infra: 'nhà thầu hạ tầng có hợp đồng vốn ngân sách', civil: 'ít trực tiếp với tổng thầu dân dụng'}},
-      {id: 'starts', label: 'Dự án tư nhân khởi công tăng', stages: [0], tree: ['backlog'], steps: ['Nhiều gói thầu tổng thầu được mời', 'Hợp đồng ký mới và backlog có thể tăng', 'Doanh thu tăng theo tiến độ ở các kỳ sau'], who: {civil: 'tổng thầu dân dụng, nhà xưởng', infra: 'ít trực tiếp với nhà thầu hạ tầng'}},
-      {id: 'stone', label: 'Giá đá, cát tăng', stages: [2], tree: ['mat', 'gross'], steps: ['Chi phí vật liệu tăng', 'Giá thành công trình tăng', 'Biên gộp chịu áp lực nếu hợp đồng không được điều chỉnh giá'], who: {infra: 'nhà thầu cầu đường dùng nhiều đá, cát', civil: 'tổng thầu dân dụng (bê tông, vữa)'}, link: ['Rổ giá vật liệu nhà thầu đường', '?section=infra&g=infra-cost#mt2']},
-      {id: 'steel', label: 'Giá thép tăng', stages: [2], tree: ['mat', 'gross'], steps: ['Chi phí vật liệu tăng', 'Giá thành công trình tăng', 'Biên gộp chịu áp lực nếu không được điều chỉnh giá'], who: {all: 'cả hai nhóm; mức tác động tùy cơ cấu công trình và điều khoản hợp đồng'}},
-      {id: 'asphalt', label: 'Giá nhựa đường tăng', stages: [2], tree: ['mat', 'gross'], steps: ['Chi phí lớp mặt đường tăng', 'Giá thành công trình đường tăng', 'Biên gộp chịu áp lực nếu không được điều chỉnh giá'], who: {infra: 'nhà thầu làm đường', civil: 'ít liên quan'}, link: ['Rổ giá vật liệu nhà thầu đường', '?section=infra&g=infra-cost#mt2']},
-      {id: 'rate', label: 'Lãi suất tăng', stages: [1, 4], tree: ['fin'], steps: ['Chi phí vay vốn lưu động tăng', 'Chi phí tài trợ vốn tăng', 'Lợi nhuận trước thuế giảm nếu nợ vay lớn; chủ đầu tư tư nhân cũng chậm triển khai dự án mới'], who: {all: 'doanh nghiệp vay ngắn hạn nhiều để ứng trước chi phí thi công'}},
-      {id: 'late', label: 'Chủ đầu tư chậm thanh toán', stages: [3, 4], tree: ['fin'], steps: ['Phải thu tăng', 'Vốn lưu động bị chiếm dụng', 'Nhu cầu vay ngắn hạn tăng', 'Chi phí lãi vay và rủi ro thu hồi công nợ tăng'], who: {civil: 'tổng thầu dân dụng phụ thuộc chủ đầu tư tư nhân', infra: 'nhà thầu hạ tầng khi giải ngân chậm'}, link: ['Phải thu, ứng trước', '?fin=fin&g=cash#mt14']}
-    ],
-    compare: [
-      ['Nguồn cầu', 'Đầu tư công, hạ tầng', 'BĐS, KCN, nhà máy'],
-      ['Động lực doanh thu', 'Backlog, tiến độ', 'Hợp đồng mới, tiến độ'],
-      ['Động lực biên', 'Vật liệu, máy thi công', 'Giá thầu, nhân công, thầu phụ'],
-      ['Rủi ro triển khai', 'Mặt bằng, vật liệu', 'Pháp lý, vốn chủ đầu tư'],
-      ['Động lực dòng tiền', 'Nghiệm thu, giải ngân', 'Thanh toán của chủ đầu tư'],
-      ['Chỉ tiêu trọng tâm', 'Backlog, biên gộp, CFO', 'Backlog, phải thu, CFO']
-    ]
   }
 };
 // Vai trò từng mã (ghép với nhóm ở data/construction-financials: companies[].note).

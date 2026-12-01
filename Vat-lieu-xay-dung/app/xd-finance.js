@@ -173,7 +173,8 @@ function s2() {
 function s3() {
   const s = section('1.3', 'Lợi nhuận có chuyển thành tiền không?', 'Dòng tiền là số phát sinh; CFO quý chỉ dùng năm có tổng 4 quý khớp số năm.'); s.id = 'xd-fin-cfo-sec';
   const c1 = card('xd-fin-cfo', 'CFO theo doanh nghiệp (tỷ đồng)', 'Lưu chuyển tiền thuần từ hoạt động kinh doanh');
-  function draw1() { const mode = S.mode === 'q' ? 'ttm' : S.mode;
+  // 02/12/2026: CFO quý của nguồn không khớp số năm ở nhiều năm (build để trống) → vẽ TTM bị thủng; chart này luôn dùng LCTT năm.
+  function draw1() { const mode = 'y';
     chart(c1.host, 'xd-fin-cfo', E.labels(mode), perTk('cfo', mode), {unit: 'tỷ đ', native: 'bar'});
     foot(c1, `${modeName(mode)}; ${cov('cfo', mode)}`); }
   renders.push(draw1);
