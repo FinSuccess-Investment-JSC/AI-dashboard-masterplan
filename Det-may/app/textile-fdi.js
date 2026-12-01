@@ -80,9 +80,10 @@ if (y && Number.isFinite(y.total)) {
     part('Trong nước', `${nf(bn(y.domestic), 2)} tỷ USD`, yy.domestic) +
     `<span><i>Tỷ trọng FDI</i> <b>${nf(ys, 1)}%</b></span>`));
 }
-const src = make('div', 'source-note txf-src');
+// Dòng nguồn chuẩn (.pw-src, con trực tiếp của thẻ) như các chart khác; .source-note bị gom vào nút ⓘ.
+const src = make('div', 'pw-src txf-src');
 src.innerHTML = `Nguồn: <a href="${D.source.customs_url}" target="_blank" rel="noopener">Cục Hải quan</a>, tổng hợp qua <a href="${D.source.url}" target="_blank" rel="noopener">nmquan.vn</a> · Nhóm “Hàng dệt, may”, không gồm xơ sợi, vải, nguyên phụ liệu · Kỳ cuối: ${y ? y.period : LAST.year}`;
-host.append(src);
+(card || host).append(src);
 if (card) card.dataset.refreshStatus = 'loaded';
 
 /* ---------- Chart ---------- */
