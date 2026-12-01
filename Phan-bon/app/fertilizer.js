@@ -354,11 +354,11 @@ function capacity(p, id, name, prods) {
 // Sản lượng một loại phân (28/11/2026 gộp một câu hỏi): so cùng tháng (chính) → lũy kế từ đầu năm qua các năm (phụ) → bảng nhiệt so cùng kỳ (Cục Thống kê).
 function output(p, k, name, id, hid, yid, color) {
   const info = 'Sản lượng sản phẩm công nghiệp chủ yếu do Cục Thống kê công bố hằng tháng. Tháng gần nhất là số ước tính; số sơ bộ của tháng trước thay số ước tính khi có biểu tháng sau. Tháng không có số để trống.';
-  const o = last(k), M = +o.date.slice(5), y = +o.date.slice(0, 4);
-  const pn = panel('·', `Sản lượng ${name.toLowerCase()} năm nay cao hay thấp hơn các năm trước?`), a = card(id, `${name} — so cùng tháng`, {sub: 'nghìn tấn', source: SRC.nso, info});
+  const lc = name.replace(/^Phân/, 'phân'), o = last(k), M = +o.date.slice(5), y = +o.date.slice(0, 4);
+  const pn = panel('·', `Sản lượng ${lc} năm nay cao hay thấp hơn các năm trước?`), a = card(id, `Sản lượng ${lc} — so cùng tháng`, {sub: 'nghìn tấn', source: SRC.nso, info});
   // Lũy kế: năm thiếu một tháng thì để trống.
-  const c = card(yid, `Sản lượng ${name.toLowerCase()} lũy kế ${M} tháng đầu năm`, {sub: 'nghìn tấn', source: SRC.nso, info: `Cộng tháng 1 đến tháng ${M} của từng năm. Năm thiếu số một tháng thì để trống, không ước lượng.`});
-  pn.append(a.el, c.el, heat(hid, `${name} tăng giảm bao nhiêu so cùng kỳ, từng tháng`, '% · so cùng tháng năm trước', k, lastYears(k, 3), SRC.nso)); p.append(pn);
+  const c = card(yid, `Sản lượng ${lc} lũy kế ${M} tháng đầu năm`, {sub: 'nghìn tấn', source: SRC.nso, info: `Cộng tháng 1 đến tháng ${M} của từng năm. Năm thiếu số một tháng thì để trống, không ước lượng.`});
+  pn.append(a.el, c.el, heat(hid, `Sản lượng ${lc} tăng giảm bao nhiêu so cùng kỳ, từng tháng`, '% · sản lượng so cùng tháng năm trước', k, lastYears(k, 3), SRC.nso)); p.append(pn);
   seasonal(a.host, id, k, lastYears(k, 4), {unit: 'nghìn tấn', digits: 1});
   const ys = []; for (let yy = 2019; yy <= y; yy++) ys.push(yy);
   chart(c.host, yid, ys.map(yy => `${M}T/${yy}`), [{name, color, kind: 'bar', values: ys.map(yy => ytd(k, yy, M))}], {unit: 'nghìn tấn', native: 'bar'});
