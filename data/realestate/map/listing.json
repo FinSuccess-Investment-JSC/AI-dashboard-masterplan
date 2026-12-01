@@ -1,0 +1,6 @@
+{
+ "checked": "2026-12-01",
+ "source": "WiData, hồ sơ doanh nghiệp niêm yết (sàn giao dịch), tra 01/12/2026",
+ "exchange": {"AGG": "HOSE", "CEO": "HNX", "DIG": "HOSE", "DPG": "HOSE", "DXG": "HOSE", "HDC": "HOSE", "HDG": "HOSE", "KDH": "HOSE", "KOS": "HOSE", "LDG": "HOSE", "NBB": "HOSE", "NLG": "HOSE", "NRC": "HNX", "NTL": "HOSE", "NVL": "HOSE", "PDR": "HOSE", "SCR": "HOSE", "TAL": "HOSE", "TCH": "HOSE", "VHM": "HOSE", "VPI": "HOSE"},
+ "core": ["VHM", "NVL", "KDH", "NLG", "DXG", "AGG", "PDR", "DIG", "CEO", "TCH", "NTL"]
+}

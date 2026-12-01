@@ -81,7 +81,13 @@ const XMATRIX={OIL_FIN:[
   ['Vận tải dầu khí',['darev','capexda','ndebitda','dep','otherpbt'],['shipping']],
   ['Lọc dầu',['dio','payinv','roce'],['refining']],
   ['Phân phối xăng dầu',['dio','paycash','roce'],['distribution']],
-  ['Hóa dầu & thương mại khác',['dso','stcash','roce'],['other']]]};
+  ['Hóa dầu & thương mại khác',['dso','stcash','roce'],['other']]],
+  // 02/12/2026: Dệt may — sợi theo giá bông/xơ và chu kỳ đầu tư; may theo đơn hàng, công nợ, tồn kho; tập đoàn theo lãi liên kết và tài chính.
+  TEXTILE_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Sợi & xơ',['dio','capexda','ndebitda','darev'],['yarn']],
+  ['Dệt nhuộm – May',['dso','dio','finpbt','ndebitda'],['garment']],
+  ['Tập đoàn & đa ngành',['assocpbt','finpbt','otherpbt','stcash'],['holding']]]};
 const XSET={OIL_FIN:['ebitdam','roe','ndebitda','dio','assocpbt'],RE_FIN:['roe','advrev','invta','nde'],TEXTILE_FIN:['ebitdam','roe','dso','dio','ndebitda'],
   SHIP_FIN:['ebitdam','roe','ndebitda','darev'],PORT_FIN:['ebitdam','roe','ndebitda','assocpbt'],STEEL_FIN:['ebitdam','roe','dio','ndebitda'],
   SUGAR_FIN:['roe','dio','ndebitda'],DAIRY_FIN:['ebitdam','roe','sellrev'],BEER_FIN:['ebitdam','roe','sellrev'],POWER_FIN:['ebitdam','roe','ndebitda','assocpbt'],
