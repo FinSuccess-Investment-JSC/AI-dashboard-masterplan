@@ -98,12 +98,21 @@ def arbc_month(y, mi, today):
     return out
 
 
-def arbc(since, today):
+def arbc(since, today, recent=0, old=None):
+    """recent > 0: chỉ tải lại `recent` tháng gần nhất (bot chạy hằng ngày), giữ số các tháng trước từ file cũ."""
     rows, pages = {}, []
+    cut = (dt.date(today.year, today.month, 1) - dt.timedelta(days=31 * (recent - 1))).replace(day=1) if recent else None
+    if cut and old:
+        for j, (k, _) in enumerate(ARBC_COLS):
+            for r in old.get(k, {}).get('records', []):
+                if r['date'] < cut.isoformat():
+                    rows.setdefault(r['date'], [None] * len(ARBC_COLS))[j] = r['value']
     for y in range(since, today.year + 1):
         for mi in range(1, 13):
             if dt.date(y, mi, 1) > today:
                 break
+            if cut and dt.date(y, mi, 1) < cut:
+                continue
             try:
                 r = arbc_month(y, mi, today)
             except Exception as e:
@@ -145,6 +154,7 @@ def fx_monthly(today):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--arbc-since', type=int, default=2022)
+    ap.add_argument('--arbc-recent', type=int, default=0, help='chỉ tải lại N tháng gần nhất của ARBC (bot hằng ngày dùng 2)')
     a = ap.parse_args()
     today = dt.date.today()
     out = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'series': {}, 'sources': {}}
@@ -156,11 +166,11 @@ def main():
     except Exception as e:
         errors.append(f'World Bank: {e}'[:300])
     try:
-        ar, pages = arbc(a.arbc_since, today)
+        ar, pages = arbc(a.arbc_since, today, a.arbc_recent, S)
         if not any(v['records'] for v in ar.values()):
             raise RuntimeError('không đọc được bảng ARBC')
         S.update(ar)
-        src['arbc'] = {'url': ARBC.format(y=today.year, m=MONTHS[today.month - 1]), 'pages': pages}
+        src['arbc'] = {'url': ARBC.format(y=today.year, m=MONTHS[today.month - 1]), 'pages': (src.get('arbc', {}).get('pages', []) if a.arbc_recent else []) + pages}
     except Exception as e:
         errors.append(f'ARBC: {e}'[:300])
     for k, (sym, label) in FUT.items():
