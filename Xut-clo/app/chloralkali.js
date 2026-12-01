@@ -88,23 +88,12 @@ function brief() {
     if (window.ChartTypes) requestAnimationFrame(() => ChartTypes.spark(c.querySelector('.db-spark'), sp.filter(fin), col));
   });
 }
-// Sơ đồ kinh tế xút – clo: đầu vào → điện phân → xút, clo, hydro → sản phẩm gốc clo → ngành dùng.
-function chain(host) {
-  const col = (title, items, cls) => `<div class="xc-col ${cls || ''}"><div class="xc-col-h">${title}</div>${items.map(([t, s]) => `<div class="xc-box"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</div>`).join('')}</div>`;
-  const arrow = '<div class="xc-arr" aria-hidden="true">→</div>';
-  const c = el('div', 'card'); c.dataset.blockId = 'xc-01'; c.dataset.updateKind = 'static'; c.dataset.cadence = 'rare';
-  c.innerHTML = `<div class="chart-title">Chuỗi giá trị xút – clo</div><div class="chart-sub">Điện phân dung dịch muối sinh ra xút và clo cùng lúc (sản phẩm đồng hành); clo được chuyển thành sản phẩm gốc clo để bán</div>
-    <div class="xc-chain">${col('Đầu vào', [['Muối công nghiệp (NaCl)', 'chủ yếu nhập khẩu Ấn Độ, Trung Quốc; hạn ngạch HS 2501'], ['Điện năng', '~50% giá thành xút (ước tính FPTS 2024)'], ['Đá vôi, nhôm hydroxit, axit photphoric', 'cho sản phẩm gốc clo']])}${arrow}
-    ${col('Điện phân màng', [['NaOH (xút)', 'dung dịch 32–50%, xút rắn'], ['Cl₂ (clo)', 'đi cùng xút'], ['H₂ (hydro)', 'dùng cho HCl']], 'xc-mid')}${arrow}
-    ${col('Sản phẩm gốc clo', [['HCl, Javen (NaClO)', ''], ['PAC (polyaluminium chloride)', ''], ['Bột tẩy Ca(OCl)₂, Chloramin B', ''], ['Clo lỏng, CaCl₂, PCl₃/H₃PO₃', '']])}${arrow}
-    ${col('Ngành dùng', [['Giấy, dệt nhuộm', 'xút, Javen'], ['Alumin, luyện kim', 'xút, HCl'], ['Xử lý nước', 'PAC, bột tẩy, Javen'], ['Thực phẩm, chất tẩy rửa', 'xút'], ['PVC', 'AGC Phú Mỹ dùng VCM nhập khẩu, không dùng clo nội địa']])}</div>
-    <div class="pw-src">Nguồn: ${SRC_FPTS} (tr. 20–22); ${srcList((PL.pvc || []).flatMap(x => x.sources || []).slice(0, 1))}</div>`;
-  host.append(c);
-}
 function overview() {
-  const pane = $('#xc-ov-map'), cp = $('#xc-ov-chain');
-  if (pane) { const s0 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Nhà máy xút – clo nằm ở đâu, của ai, bán ra hay dùng nội bộ?</h3></div></header>`); pane.append(s0); plantMap(s0); }
-  if (cp) { const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">1.1</span><div><h3>Xút và clo đi từ đâu, tới ngành nào?</h3></div></header>`); cp.append(s1); chain(s1); }
+  const pane = $('#xc-ov-map'); if (!pane) return;
+  // 01/12/2026: chuỗi giá trị lên đầu (0.1, sơ đồ chuyển hóa ChemFlow — app/chloralkali-chain.js); bản đồ nhà máy thành 0.2; thẻ phụ Chuỗi giá trị bỏ.
+  const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Chuỗi giá trị P4 – Xút – Clo</h3></div></header>`); pane.append(s1);
+  if (window.XcChain) XcChain.build(s1);
+  const s0 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Nhà máy xút – clo nằm ở đâu, của ai, bán ra hay dùng nội bộ?</h3></div></header>`); pane.append(s0); plantMap(s0);
 }
 // Bản đồ nhà máy xút – clo (28/11/2026): vị trí ước lượng theo địa danh (data/chloralkali/plants.json), kích thước = công suất NaOH, màu = phân loại bán ra / nội bộ / dự án.
 // Đường viền Việt Nam: app/vn-geo.js (Natural Earth, chép từ gói Phân bón). Nhà máy chưa có số công suất vẽ chấm nhỏ, ghi "chưa có số".
