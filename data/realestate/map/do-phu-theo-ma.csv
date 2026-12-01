@@ -1,0 +1,32 @@
+﻿ticker,scope,project_and_phase_records,province_grounded_records,housing_main_records,is_complete_portfolio,next_check
+VHM,FinSuccess hiện tại,15,15,14,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+NLG,FinSuccess hiện tại,9,9,7,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+KDH,FinSuccess hiện tại,9,9,7,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+NVL,FinSuccess hiện tại,15,15,7,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+DXG,FinSuccess hiện tại,5,2,2,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+PDR,FinSuccess hiện tại,4,4,3,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+DIG,FinSuccess hiện tại,7,7,4,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+CEO,FinSuccess hiện tại,4,4,2,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+AGG,FinSuccess hiện tại,4,4,4,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+TCH,FinSuccess hiện tại,6,6,6,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+NTL,FinSuccess hiện tại,5,5,3,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+HDG,Mở rộng dữ liệu dự án,2,2,2,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+VPI,Mở rộng dữ liệu dự án,6,6,5,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+TAL,Mở rộng dữ liệu dự án,4,4,3,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+HDC,Mở rộng dữ liệu dự án,4,4,3,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+KOS,Mở rộng dữ liệu dự án,2,2,2,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+NRC,Mở rộng dữ liệu dự án,2,2,0,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+NBB,Mở rộng dữ liệu dự án,1,1,1,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+SCR,Mở rộng dữ liệu dự án,2,2,0,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+LDG,Mở rộng dữ liệu dự án,2,2,0,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+DPG,Mở rộng dữ liệu dự án,2,2,2,False,"Đối chiếu danh mục theo BCTN/IR mới nhất, pháp nhân và quyền lợi cấp dự án"
+DXS,Dịch vụ và phân phối,0,0,0,False,"BCTN 2025. Chỉ thêm quan hệ đầu tư nếu có bằng chứng riêng cấp dự án, không lấy danh sách môi giới làm quỹ đất."
+KSF,Rà pháp nhân cấp dự án,0,0,0,False,Đối chiếu BCTC KSF và pháp nhân đứng tên. Danh mục Sunshine Group chưa đủ gán toàn bộ sang KSF.
+VIC,Mẹ/đồng đầu tư cần đối chiếu,0,0,0,False,Tái sử dụng project_id VHM khi hồ sơ cùng dự án. Không thêm thành bộ đếm quỹ đất độc lập.
+CRV,Pháp nhân/tình trạng giao dịch cần xác minh,0,0,0,False,"Đối chiếu HHS/TCH/CRV theo BCTC và công bố, không tính trùng footprint."
+HHS,Rà nhóm Hoàng Huy,0,0,0,False,Xác minh vai trò theo pháp nhân dự án và ngày hiệu lực.
+CII,Rà quyền lợi qua NBB và pháp nhân khác,0,0,0,False,Đối chiếu từng dự án và tỷ lệ hợp nhất.
+HPX,Cần cập nhật danh mục,0,0,0,False,"Mở BCTN và đối chiếu dự án còn quyền lợi, sàn/tình trạng giao dịch."
+QCG,Cần cập nhật danh mục,0,0,0,False,Tách căn/diện tích tồn giữ và vai trò chủ đầu tư toàn dự án.
+SJS,Cần cập nhật danh mục,0,0,0,False,"Đối chiếu pháp nhân, mã/tên hiện hành và phạm vi Nam An Khánh."
+BCM,Nhà ở trong tập đoàn đa ngành,0,0,0,False,Tách nhà ở xã hội khỏi dự án KCN và đối chiếu pháp nhân từng dự án.

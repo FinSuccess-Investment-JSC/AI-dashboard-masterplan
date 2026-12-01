@@ -1,0 +1,87 @@
+/* Bản đồ dự án nhà ở (BĐS dân dụng › Tổng quan › 00 Bản đồ ngành), 02/12/2026. Khung chép từ Bat-dong-san-KCN/app/kcn-map.css (tiền tố km-), thêm phần riêng ở cuối. */
+.km{--km-sea:#dde6ee;--km-land:#f1f2f4;--km-border:#c6ccd6;--km-cty:#9aa3b2;--km-ink:var(--ink,#303540);--km-muted:var(--muted,#6b7280);--km-line:var(--line,#e3e8f0)}
+:root[data-theme="dark"] .km{--km-sea:#1b2430;--km-land:#2a313b;--km-border:#46505e;--km-cty:#6f7888}
+.km-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 10px}
+.km-bar label{display:flex;align-items:center;gap:6px;font:600 11.5px Inter,sans-serif;color:var(--km-muted);letter-spacing:.03em;text-transform:uppercase}
+.km-bar select,.km-bar input{font:500 12.5px Inter,sans-serif;text-transform:none;letter-spacing:0;padding:5px 8px;border:1px solid var(--km-line);border-radius:8px;background:var(--card,#fff);color:var(--km-ink);max-width:260px}
+.km-bar input{width:110px}
+.km-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--km-line);border-radius:9px;overflow:hidden;background:var(--card,#fff)}
+.km-seg button{font:500 12.5px Inter,sans-serif;border:0;background:transparent;color:var(--km-ink);padding:6px 10px;cursor:pointer;border-right:1px solid var(--km-line)}
+.km-seg button:last-child{border-right:0}
+.km-seg button[aria-pressed="true"]{background:#2938A8;color:#fff;font-weight:600}
+.km-grid{display:grid;grid-template-columns:minmax(0,72fr) minmax(0,28fr);gap:12px;align-items:stretch}
+.km-mapcard{position:relative;padding:0!important;overflow:hidden;margin:0!important}
+.km-map{height:590px;background:var(--km-sea);outline:none}
+.km-nomap .km-map{height:120px}
+.km-mapcard:fullscreen{background:var(--km-sea)}.km-mapcard:fullscreen .km-map{height:100vh}
+.km-tools{position:absolute;top:10px;right:10px;z-index:500;display:flex;flex-direction:column;gap:4px}
+.km-tools button{width:32px;height:32px;border-radius:8px;border:1px solid var(--km-line);background:var(--card,#fff);color:var(--km-ink);font:600 15px/1 Inter,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.12)}
+.km-tools button:hover{border-color:#2938A8}
+.km-legend{position:absolute;left:10px;bottom:10px;z-index:500;max-width:270px;background:color-mix(in srgb,var(--card,#fff) 94%,transparent);border:1px solid var(--km-line);border-radius:10px;padding:8px 10px;font:12px/1.35 Inter,sans-serif;color:var(--km-ink)}
+.km-legend b{display:block;font-size:12.5px;margin-bottom:4px}.km-legend small{display:block;color:var(--km-muted);margin-top:4px}
+.km-sw{display:flex;align-items:center;gap:6px;margin:2px 0}.km-sw i{display:inline-block;width:14px;height:11px;border-radius:2px;border:1px solid rgba(0,0,0,.15);flex:none}
+.km-sw i.c{border-radius:50%;width:12px;height:12px}.km-sw i.pl{border:1.5px dashed #1D2678}
+.km-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--km-muted);font:500 13px Inter,sans-serif;z-index:400;pointer-events:none;text-align:center;padding:0 20px}
+.km-badge{font:700 11px/1 Inter,sans-serif;color:#1D2678;background:#fff;border:1.5px solid #1D2678;border-radius:10px;padding:3px 6px;white-space:nowrap;box-shadow:0 1px 3px rgba(15,23,42,.2);transform:translate(-50%,-50%)}
+.km-badge.tk{background:#1D2678;color:#fff;border-color:#fff}
+.km-badge.pl{border-style:dashed}
+.km-badge.cl{background:#2938A8;color:#fff;cursor:pointer}
+.km-label.isl{font:italic 10.5px Inter,sans-serif;color:#4a5a7a;white-space:nowrap;text-shadow:0 0 3px #fff}
+.leaflet-tooltip.km-tip{font:12px/1.4 Inter,sans-serif;color:#303540;border-radius:9px;padding:7px 10px;max-width:280px;white-space:normal;box-shadow:0 4px 14px rgba(15,23,42,.18)}
+.km-pop ul{margin:4px 0 0;padding-left:16px}.km-pop{font:12.5px/1.4 Inter,sans-serif}
+.km-side{display:flex;flex-direction:column;min-height:0;height:590px;margin:0!important;padding:12px!important}
+.km-scope{font:600 11.5px Inter,sans-serif;color:var(--km-muted);text-transform:uppercase;letter-spacing:.03em}
+.km-provf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 0;padding:5px 8px;border-radius:8px;background:color-mix(in srgb,#c98a00 12%,transparent)}
+.km-provf button,.km-foot button{font:600 12px Inter,sans-serif;border:1px solid var(--km-line);background:var(--card,#fff);color:#2938A8;border-radius:7px;padding:4px 9px;cursor:pointer}
+.km-foot button:disabled{color:#a7adb8;cursor:not-allowed}
+.km-kpis dl{margin:8px 0 4px;display:grid;gap:3px}.km-kpis dl>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;border-bottom:1px dashed var(--km-line);padding:3px 0}
+.km-kpis dt{font-size:12.5px;color:var(--km-ink)}.km-kpis dd{margin:0;font:700 16px Inter,sans-serif;color:#1D2678;font-variant-numeric:tabular-nums}
+.km-gap{margin:10px 0 2px;font-weight:700;color:#8a5a00}
+.km-note,.km-mut{color:var(--km-muted);font-size:11.5px}
+.km-note{margin:4px 0}
+.km-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:4px 0 8px;font-size:12px}
+.km-sum label{display:flex;gap:6px;align-items:center;width:100%;color:var(--km-muted)}.km-sum select{font:500 12px Inter,sans-serif;padding:2px 6px;border:1px solid var(--km-line);border-radius:6px;background:var(--card,#fff);color:var(--km-ink)}
+.km-sum b{font-size:15px;color:#1D2678}.km-sum span{color:var(--km-muted)}
+.km-list{flex:1 1 0;overflow-y:auto;min-height:160px;margin:0 -4px;padding:0 4px}
+.km-card{border:1px solid var(--km-line);border-radius:9px;margin:0 0 6px;background:var(--card,#fff)}
+.km-card.km-on{border-color:#c98a00;box-shadow:inset 3px 0 0 #c98a00}
+.km-card>summary{cursor:pointer;list-style:none;padding:7px 9px;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.km-card>summary::-webkit-details-marker{display:none}
+.km-n{font-weight:700;font-size:13px;color:var(--km-ink)}.km-p{color:var(--km-muted)}
+.km-st,.km-rels{display:flex;flex-wrap:wrap;gap:3px}
+.km-chip{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:#eef1fb;color:#1D2678}
+.km-rel{font-size:11px;padding:1px 6px;border-radius:6px;border:1px solid #d9def4;color:var(--km-ink)}.km-rel.km-sub{border-style:dashed;color:#8a5a00}
+.km-a{font-variant-numeric:tabular-nums;color:var(--km-ink)}
+.km-loc{font-size:10.5px;color:var(--km-muted);font-style:italic}
+.km-d{padding:0 9px 8px;font-size:12px;border-top:1px solid var(--km-line)}
+.km-d dl{display:grid;grid-template-columns:118px 1fr;gap:2px 8px;margin:6px 0}.km-d dt{color:var(--km-muted)}.km-d dd{margin:0}
+.km-rl{margin:6px 0;padding-left:16px}.km-ph>b{display:block;margin-top:6px}
+.km-foot{padding-top:8px;border-top:1px solid var(--km-line);margin-top:6px}
+.km-src{margin-top:6px}
+@media (max-width:900px){.km-grid{grid-template-columns:1fr}.km-map{height:440px}.km-side{height:auto}.km-list{max-height:520px}}
+@media (max-width:520px){.km-map{height:360px}.km-bar label{width:100%}.km-bar select{flex:1;max-width:none}.km-d dl{grid-template-columns:1fr}}
+:root[data-theme="dark"] .km-card,:root[data-theme="dark"] .km-badge{background:var(--card,#1e2430)}
+.km-sum label{white-space:nowrap;flex-wrap:nowrap}.km-sum select{min-width:0;max-width:170px}
+.km-kpis .km-note{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* --- riêng bản đồ dân dụng --- */
+.rm-sec{margin:0 0 22px;padding:14px 14px 10px;border:1px solid var(--line,#e3e7f0);border-radius:14px;background:var(--card,#fff);min-width:0}
+.rm-h h3{margin:0 0 3px;font-size:15.5px;line-height:1.35}.rm-h p{margin:0 0 10px;font-size:12.5px;color:var(--muted,#7a8399)}
+.km-q input{width:220px}
+.km-clear{font:600 12px Inter,sans-serif;border:1px solid var(--km-line);background:var(--card,#fff);color:#2938A8;border-radius:8px;padding:5px 10px;cursor:pointer}
+.km-tksep{font:600 11px Inter,sans-serif;color:var(--km-muted);text-transform:uppercase;letter-spacing:.03em;align-self:center;margin:0 2px 0 8px}
+.km-tks{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.km-tkl{font:600 11.5px Inter,sans-serif;color:var(--km-muted);letter-spacing:.03em;text-transform:uppercase}
+.km-tkb,.km-show{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.km-tkall,.km-tkc{display:inline-flex;align-items:center;gap:5px;font:600 12px Inter,sans-serif;border:1px solid var(--km-line);border-radius:8px;background:var(--card,#fff);color:var(--km-ink);padding:4px 9px;cursor:pointer;user-select:none}
+.km-tkc input{margin:0;width:13px;height:13px;accent-color:#5B4AA8;cursor:pointer}
+.km-tkc.on{border-color:#5B4AA8;background:color-mix(in srgb,#5B4AA8 10%,var(--card,#fff));color:#2E2470}
+.km-tkall[aria-pressed="true"]{background:#2938A8;border-color:#2938A8;color:#fff}
+.km-bar2{justify-content:space-between}
+.km-on1{font-style:normal;background:#2938A8;color:#fff;padding:4px 9px;border-radius:8px;font:600 12px Inter,sans-serif}
+.km-crumb{font-size:11px;color:#5B4AA8}
+.km-chip.km-g{background:#f3eefc;color:#5B4AA8}
+.km-h5{font:700 11.5px Inter,sans-serif;color:var(--km-muted);text-transform:uppercase;letter-spacing:.03em;margin:8px 0 4px}
+.km-kid{border:1px dashed var(--km-line);border-radius:7px;margin:0 0 4px;padding:0 6px}.km-kid>summary{cursor:pointer;padding:4px 0;font-size:12px}
+.km-kid.km-hit{border-color:#5B4AA8;border-style:solid}
+@media (max-width:520px){.km-q input{width:100%}.km-q{width:100%}}
+.of-body>.rm-sec{grid-column:1/-1}
