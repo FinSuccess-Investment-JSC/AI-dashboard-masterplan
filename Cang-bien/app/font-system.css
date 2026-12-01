@@ -1,0 +1,4 @@
+/* Font hệ thống (01/12/2026): giữ Inter cho toàn trang, đồng bộ chỗ lệch.
+   - Tên ngành bỏ serif Newsreader, dùng Inter đậm.
+   - Chữ trong chart Chart.js (canvas) đặt bằng font-system.js. Chữ số giữ tabular-nums. */
+html body header.fs-titleband h1:not(#fs-x):not(#fs-y):not(#fs-z){font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif!important;font-weight:700!important;letter-spacing:-.01em}
