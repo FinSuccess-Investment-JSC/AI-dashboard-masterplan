@@ -50,15 +50,15 @@ const OV = [
 // Chart cần ở sub-tab khác: vẽ lại một bản ngay tại chỗ (TWIN), không dùng thẻ dẫn "Xem chart ở…".
 const TWIN = (q, id, blk) => ({q, id, twin: blk});
 const PICT = [
-  {k: 'all', t: 'Toàn ngành', title: 'Toàn ngành dệt may', goal: 'Xuất khẩu tổng, chỉ báo so cùng kỳ và tín hiệu đơn hàng của cả ngành.',
+  {k: 'all', t: 'Toàn ngành', title: 'Toàn ngành dệt may', goal: 'Xuất khẩu tổng, tín hiệu đơn hàng và chỉ báo so cùng kỳ của cả ngành.',
     asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]), items: [
     {grp: 'Xuất khẩu'},
     {q: 'Xuất khẩu dệt may đang tăng tốc hay chậm lại?', id: 'tx-q-export', main: ['dm-04']},
     {q: 'Xuất khẩu dệt may đến từ doanh nghiệp FDI hay doanh nghiệp trong nước?', id: 'tx-q-fdi', main: ['dm-41']},
-    {grp: 'Chỉ báo so cùng kỳ'},
-    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'tx-q-heat', main: ['.fsv-heat']},
     {grp: 'Đơn hàng'},
     TWIN('Kho bán lẻ Mỹ có báo trước đơn hàng của Việt Nam?', 'tx-q-orders', 'dm-35'),
+    {grp: 'Chỉ báo so cùng kỳ'},
+    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'tx-q-heat', main: ['.fsv-heat']},
   ]},
   {k: 'yarn', t: 'Sợi & xơ', title: 'Sợi & xơ', goal: 'Giá bông, xơ polyester → chênh lệch kéo sợi → xuất khẩu xơ sợi (STK, ADS).',
     asof: () => asofText([['giá xơ sợi', dmy(last('psf')?.date)], ['XK', mon(last('exp_yarn')?.date)]]),
