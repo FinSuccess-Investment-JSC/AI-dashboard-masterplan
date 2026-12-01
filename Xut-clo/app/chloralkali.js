@@ -343,17 +343,29 @@ const Q = {
     const cs = P4F.cost_share, vc = P4F.vn_vs_china;
     if (cs) {
       const q = panel('·', 'Chi phí sản xuất P4 nằm ở đâu?');
-      const a = card('xc-56', 'Cơ cấu chi phí sản xuất phốt pho vàng', {sub: cs.unit + ' · ước tính', kind: 'document', cadence: 'event', source: `${SRC_FPTS} (tr. ${cs.page})`, info: 'FPTS tổng hợp và ước tính cho ngành P4, không phải số doanh nghiệp công bố. Phần còn lại (than cốc, đá quarzit, nhân công, khấu hao…) FPTS không tách số.'});
+      const a = card('xc-56', 'Cơ cấu chi phí sản xuất phốt pho vàng', {sub: cs.unit + ' · ước tính', kind: 'document', cadence: 'event', source: `${SRC_FPTS} (tr. ${cs.page})`, info: 'FPTS tổng hợp và ước tính cho ngành P4, không phải số doanh nghiệp công bố. Khác = 100% trừ điện và quặng apatit (than cốc, đá quarzit, nhân công, khấu hao…; FPTS không tách số).'});
       q.append(a.el); p.append(q);
-      chart(a.host, 'xc-56', cs.rows.map(r => r[0]), [{name: 'Tỷ trọng trong chi phí sản xuất', color: C.plum, kind: 'bar', values: cs.rows.map(r => r[1])}], {unit: '%', native: 'hbar'});
+      // 02/12/2026 (người dùng: "để pie chart, ngoài 2 cái chi phí này thì ghi là khác"): biểu đồ tròn Điện · Quặng apatit · Khác (= 100 − hai khoản FPTS nêu).
+      { const rows = cs.rows.map(r => [r[0], r[1]]), other = 100 - rows.reduce((t, r) => t + r[1], 0); if (other > 0.05) rows.push(['Khác', Math.round(other * 10) / 10]);
+        const cols = [C.plum, C.gold, '#c4c9d6'];
+        a.host.innerHTML = '<div class="xc-pie"><div class="xc-pie-cv"><canvas role="img" aria-label="Cơ cấu chi phí sản xuất phốt pho vàng"></canvas></div><ul class="xc-pie-lg">' + rows.map((r, i) => `<li><i style="background:${cols[i]}"></i><span>${esc(r[0])}</span><b>${nf(r[1])}%</b></li>`).join('') + '</ul></div>';
+        if (window.Chart) new Chart(a.host.querySelector('canvas'), {type: 'doughnut', data: {labels: rows.map(r => r[0]), datasets: [{data: rows.map(r => r[1]), backgroundColor: cols, borderColor: '#fff', borderWidth: 2}]},
+          options: {responsive: true, maintainAspectRatio: false, cutout: '58%', animation: {duration: 250}, plugins: {legend: {display: false}, tooltip: {backgroundColor: '#1D2678', callbacks: {label: x => `${x.label}: ${nf(x.raw)}%`}}}}}); }
     }
     if (vc) {
       const q = panel('·', 'Giá điện và thuế xuất khẩu P4: Việt Nam so với Trung Quốc');
       const c = el('div', 'card'); c.dataset.blockId = 'xc-57'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'event';
+      // 02/12/2026 (người dùng: "chuyển qua biểu đồ dạng cột"): hai biểu đồ cột cạnh nhau (khác đơn vị: US cent/kWh và %).
       c.innerHTML = `<div class="chart-title">Việt Nam và Trung Quốc: giá điện công nghiệp, thuế xuất khẩu P4</div>
-        ${vc.rows.map(([m, vn, cn]) => { const mx = Math.max(vn, cn); return `<div class="xc-vs"><div class="xc-vs-h">${esc(m)}</div><div class="xc-hbars">${[['Việt Nam', vn, C.plum], ['Trung Quốc', cn, C.slate]].map(([n, v, col]) => `<div class="xc-hb"><span class="xc-hb-n">${n}</span><span class="xc-hb-t"><i style="width:${v / mx * 100}%;background:${col}"></i><b>${nf(v, v % 1 ? 1 : 0)}</b></span></div>`).join('')}</div></div>`; }).join('')}
+        <div class="xc-vs2">${vc.rows.map(([m]) => `<div><div class="xc-vs-h">${esc(m)}</div><div class="xc-vs-cv"><canvas></canvas></div></div>`).join('')}</div>
         <div class="pw-src">Nguồn: ${esc(vc.source)}; ${SRC_FPTS} (tr. ${vc.page})</div>`;
       q.append(c); p.append(q);
+      const endLbl = {id: 'xcColLbl', afterDatasetsDraw(ch) { const x = ch.ctx; x.save(); x.font = '700 12px Inter,Arial,sans-serif'; x.fillStyle = '#1d2333'; x.textAlign = 'center'; x.textBaseline = 'bottom';
+        ch.getDatasetMeta(0).data.forEach((b, k) => x.fillText(nf(ch.data.datasets[0].data[k], ch.data.datasets[0].data[k] % 1 ? 1 : 0), b.x, b.y - 4)); x.restore(); }};
+      if (window.Chart) c.querySelectorAll('.xc-vs-cv canvas').forEach((cv, k) => { const [, vn, cn] = vc.rows[k];
+        new Chart(cv, {type: 'bar', data: {labels: ['Việt Nam', 'Trung Quốc'], datasets: [{data: [vn, cn], backgroundColor: [C.plum, C.slate], borderRadius: 3, maxBarThickness: 56}]}, plugins: [endLbl],
+          options: {responsive: true, maintainAspectRatio: false, animation: {duration: 250}, layout: {padding: {top: 18}}, plugins: {legend: {display: false}, tooltip: {backgroundColor: '#1D2678'}},
+            scales: {x: {grid: {display: false}, ticks: {color: '#334155', font: {size: 12}}}, y: {beginAtZero: true, grid: {color: '#EEF0F6'}, border: {display: false}, ticks: {color: '#64748B', callback: v => nf(v)}}}}}); });
     }
   },
   p4Cap(p) {
@@ -401,6 +413,7 @@ const p4yrs = kind => [...new Set(Object.keys(T[kind] || {}).map(k => k.split('|
 const PIC = {
   p4() {
     const p = $('#xc-pp-p4'), M = D.p4?.monthly || [], lastM = M.at(-1);
+    if (window.XcChains) XcChains.build('p4', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
     const yAgo = lastM && M.find(r => r.date.slice(0, 7) === `${+lastM.date.slice(0, 4) - 1}-${lastM.date.slice(5, 7)}`);
     const my = p4yrs('p4_mirror_annual'), m1 = p4rec('p4_mirror_annual', my.at(-1)), cv = P4F.capacity_vn?.rows || [], cs = P4F.cost_share?.rows || [];
     const tot = cv.reduce((s, r) => s + r[1], 0), dgc = cv.find(r => r[0] === 'DGC');
@@ -417,6 +430,7 @@ const PIC = {
   },
   xut() {
     const p = $('#xc-pp-xut'), ya = years('vn_annual'), y = ya.at(-1), s = rec('vn_annual', y, 'solid'), s0 = rec('vn_annual', String(y - 1), 'solid');
+    if (window.XcChains) XcChains.build('xut', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
     const op = (PL.plants || []).filter(x => fin(x.capacity_naoh_tpy) && !['project', 'unknown'].includes(plantClass(x))), sum = op.reduce((a, x) => a + x.capacity_naoh_tpy, 0);
     const TA = IN.tariffs || [], tar = TA.at(-1);
     p.append(kpiRow([
@@ -432,6 +446,7 @@ const PIC = {
   },
   clo() {
     const p = $('#xc-pp-clo'), tl = (PL.nghison_timeline || []).filter(e => e.date_published && e.planned_date);
+    if (window.XcChains) XcChains.build('clo', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
     const lastE = tl.sort((a, b) => String(a.date_published).localeCompare(String(b.date_published))).at(-1);
     const prod = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && !/Xút/.test(x.product) && /^\d{4}$/.test(x.year_or_period));
     const ly = prod.map(x => x.year_or_period).sort().at(-1);

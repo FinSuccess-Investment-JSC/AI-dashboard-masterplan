@@ -76,3 +76,7 @@ i.sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-alig
 .xc-dr-g>div{display:flex;flex-direction:column;min-width:110px}.xc-dr-g small{color:#5a6682;font-size:11px}.xc-dr-g b{font-size:14.5px;color:#1d2333}.xc-dr-g em{font-style:normal;font-size:10.5px;color:#7a8296}
 .xc-dr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}
 @media (max-width:760px){.xc-co-grid,.xc-dr-facts{grid-template-columns:1fr}.xc-cf-detail dl{grid-template-columns:1fr}}
+.cf-list{margin:3px 0 0;padding-left:15px;font-size:11.5px;line-height:1.45;color:#3b4256}
+/* 02/12/2026 · sơ đồ chuỗi giá trị đầu tab Bức tranh (app/chloralkali-chains.js) */
+.xc-vc .cf-grid{min-width:860px;column-gap:34px;grid-template-columns:repeat(var(--cf-cols),minmax(118px,1fr))}
+.xc-vc-note{font-size:11.5px;color:#5a6682;margin:6px 0 0}
