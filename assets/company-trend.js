@@ -93,7 +93,14 @@ const XMATRIX={OIL_FIN:[
   ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
   ['Tàu dầu, hóa chất & khí',['roce','darev','dep','ndebitda','otherpbt'],['tanker']],
   ['Hàng rời',['roce','darev','dep','otherpbt'],['bulk']],
-  ['Container',['roce','darev','capexda','ndebitda'],['container']]]};
+  ['Container',['roce','darev','capexda','ndebitda'],['container']]],
+  // 02/12/2026: Cảng — hạ tầng thâm dụng vốn: ROCE, lãi liên doanh cảng, khấu hao, chu kỳ đầu tư bến mới, đòn bẩy; dịch vụ hàng không giữ tiền, thu nhập tài chính.
+  PORT_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Cảng biển',['roce','assocpbt','darev','capexda','ndebitda'],['port']],
+  ['Vận tải container',['roce','darev','capexda','ndebitda'],['shipping']],
+  ['Dịch vụ hàng không',['roce','finpbt','dso','darev'],['air']],
+  ['Kho bãi & logistics',['roce','dso','assocpbt','ndebitda'],['logistics']]]};
 const XSET={OIL_FIN:['ebitdam','roe','ndebitda','dio','assocpbt'],RE_FIN:['roe','advrev','invta','nde'],TEXTILE_FIN:['ebitdam','roe','dso','dio','ndebitda'],
   SHIP_FIN:['ebitdam','roe','ndebitda','darev'],PORT_FIN:['ebitdam','roe','ndebitda','assocpbt'],STEEL_FIN:['ebitdam','roe','dio','ndebitda'],
   SUGAR_FIN:['roe','dio','ndebitda'],DAIRY_FIN:['ebitdam','roe','sellrev'],BEER_FIN:['ebitdam','roe','sellrev'],POWER_FIN:['ebitdam','roe','ndebitda','assocpbt'],
