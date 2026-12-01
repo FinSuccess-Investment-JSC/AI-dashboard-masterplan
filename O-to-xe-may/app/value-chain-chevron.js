@@ -2,7 +2,7 @@
    ChevronChain.mount(host, spec, ctx)
    - spec: dữ liệu thuần (xem O-to-xe-may/app/auto-chain-data.js): segments, modes, tickers, stages, edges, matrixRows, after, eco, sens.
    - ctx: phần số liệu và hành động do trang cấp: ownership {holder, sub, children[{name, pct, seg, note}], acc, cash, note},
-     facts(id, seg) → [{k, v, u, s}], onModel(key), srcNote.
+     facts(id, seg) → [{k, v, u, s}], onModel(key), detail (false = không dựng bảng chi tiết).
    Bố cục: thanh chọn phân khúc + chế độ → (Biến số lợi nhuận: ma trận độ nhạy) → hàng chevron → hàng mũi tên → hàng mã niêm yết
    → ma trận kinh tế thẳng cột → hậu mãi · sở hữu vốn · hệ sinh thái → bảng chi tiết công đoạn đang chọn.
    Rộng < 760px: mỗi công đoạn là một mục accordion (chevron hướng xuống), bảng chi tiết nằm trong mục.
@@ -30,6 +30,7 @@ const bySeg = (o, seg) => o == null ? o : (o[seg] ?? o.all);
 
 function mount(host, spec, ctx = {}) {
   const S = {seg: 'all', mode: 'chain', pin: null, tk: null, v: spec.sens?.vars?.[0]?.k, wide: null};
+  const DETAIL = ctx.detail !== false; // ctx.detail = false: không dựng bảng chi tiết công đoạn (bấm công đoạn chỉ làm sáng).
   const TK = spec.tickers || {};
   const stage = id => spec.stages.find(s => s.id === id);
   const lv = k => spec.sens?.levels?.[k] || [k, ''];
@@ -56,7 +57,7 @@ function mount(host, spec, ctx = {}) {
     if (S.mode === 'driver' && spec.sens) host.append(sensPanel());
     host.append(S.wide ? chainWide() : chainNarrow());
     host.append(lowBand());
-    if (S.wide) { const d = make('div', 'cc-detail'); d.setAttribute('aria-live', 'polite'); host.append(d); }
+    if (S.wide && DETAIL) { const d = make('div', 'cc-detail'); d.setAttribute('aria-live', 'polite'); host.append(d); }
     apply();
   }
   function controls() {
@@ -113,7 +114,7 @@ function mount(host, spec, ctx = {}) {
     spec.stages.forEach((st, i) => {
       if (i) w.append(make('div', 'cc-vedge', `<i class="ln"></i><em></em>`));
       const d = make('details', 'cc-acc'); d.dataset.col = st.id; if (S.pin === st.id) d.open = true;
-      d.innerHTML = `<summary class="cc-chev cc-chev-v" data-col="${st.id}">${chevHtml(st, i)}<span class="cc-imp"></span><span class="cc-own-cell" data-col="${st.id}"></span><span class="cc-tks">${tks(st.id).map(t => chip(t)).join('')}</span></summary><div class="cc-acc-b">${matrixDl(st)}${detailZones(st.id, true)}</div>`;
+      d.innerHTML = `<summary class="cc-chev cc-chev-v" data-col="${st.id}">${chevHtml(st, i)}<span class="cc-imp"></span><span class="cc-own-cell" data-col="${st.id}"></span><span class="cc-tks">${tks(st.id).map(t => chip(t)).join('')}</span></summary><div class="cc-acc-b">${matrixDl(st)}${DETAIL ? detailZones(st.id, true) : ''}</div>`;
       w.append(d);
     });
     return w;
@@ -134,7 +135,7 @@ function mount(host, spec, ctx = {}) {
     nodes.forEach(([t, sub], i) => { const [x, y] = P[i]; s += `<g class="cc-an"><circle cx="${x}" cy="${y}" r="7"/><text x="${x}" y="${y + (i ? 22 : -12)}" text-anchor="middle" class="t">${esc(t)}</text>${i ? `<text x="${x}" y="${y + 34}" text-anchor="middle">${esc(sub)}</text>` : ''}</g>`; });
     const money = A.money || [];
     s += `<text class="cc-mlab m0" x="196" y="62" text-anchor="start">${esc(money[0] || '')}</text><text class="cc-mlab m1" x="110" y="176" text-anchor="middle">${esc(money[1] || '')}</text>`;
-    af.innerHTML = `<div class="cc-box-h">${icon('wrench')}<b>${esc(A.t)}</b><span class="cc-imp"></span></div><div class="cc-loop"><svg viewBox="-48 0 310 186" role="img" aria-label="Vòng hậu mãi: ${esc(nodes.map(n => n[0]).join(' → '))}">${s}</svg></div><div class="cc-tks">${tks('after').map(t => chip(t)).join('')}</div>${S.wide ? '' : `<details class="cc-more"><summary>Chi tiết hậu mãi</summary>${detailZones('after', true)}</details>`}`;
+    af.innerHTML = `<div class="cc-box-h">${icon('wrench')}<b>${esc(A.t)}</b><span class="cc-imp"></span></div><div class="cc-loop"><svg viewBox="-48 0 310 186" role="img" aria-label="Vòng hậu mãi: ${esc(nodes.map(n => n[0]).join(' → '))}">${s}</svg></div><div class="cc-tks">${tks('after').map(t => chip(t)).join('')}</div>${S.wide || !DETAIL ? '' : `<details class="cc-more"><summary>Chi tiết hậu mãi</summary>${detailZones('after', true)}</details>`}`;
     // Sở hữu vốn.
     const O = ctx.ownership; let ow = null;
     if (O) {
@@ -143,7 +144,7 @@ function mount(host, spec, ctx = {}) {
       ow.innerHTML = `<div class="cc-box-h">${icon('pie')}<b>Sở hữu vốn · ${esc(O.holder)}</b><span class="cc-imp"></span></div>
         <div class="cc-tree"><div class="cc-root">${chip(O.holder)}<small>${esc(O.sub || '')}</small></div><div class="cc-kids">${kids}</div></div>
         <div class="cc-two"><div class="acc"><small>${esc(O.acc.label)}</small><b>${esc(O.acc.value)}</b><em>kế toán · phương pháp vốn chủ sở hữu</em></div><div class="neq" aria-hidden="true">≠</div><div class="cash"><small>${esc(O.cash.label)}</small><b>${esc(O.cash.value)}</b><em>tiền thực nhận</em></div></div>
-        ${S.wide ? '' : `<details class="cc-more"><summary>Chi tiết sở hữu vốn</summary>${detailZones('own', true)}</details>`}`;
+        ${S.wide || !DETAIL ? '' : `<details class="cc-more"><summary>Chi tiết sở hữu vốn</summary>${detailZones('own', true)}</details>`}`;
     }
     // Hệ sinh thái.
     const eco = make('div', 'cc-box cc-eco');
