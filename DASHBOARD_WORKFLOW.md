@@ -726,3 +726,4 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
   - `content-visibility:auto`.
 - Trang dùng chung bộ BCTC: `data-groups` trên thẻ script (Xây dựng `civil,infra,bot`, VLXD `materials`), khai trong GROUPS của sync script.
 - Bẫy: tab con ẩn bằng `[hidden]` → mọi `display:grid!important` phải kèm `:not([hidden])`. Tab con Bán lẻ là `.pp-pane.rf-pane` (không có `.pane-subpane`).
+- **Cập nhật tự động (01/12/2026):** bot `refresh-data.yml` chạy `fetch_rubber_markets.py --arbc-recent 2` (ARBC chỉ tải lại 2 tháng gần nhất, giữ lịch sử), `fetch_rubber_financials.py`, `build_rubber.py` mỗi lượt 07:30/15:30. Chart Brent (cs-19) lấy Brent ngày từ `data/daily-data.js` (EIA giao ngay + BZ=F) chép sang `rubber-data.js`; World Bank tháng chỉ còn làm dự phòng. Comtrade, DPR, ops, demand, tin vẫn nhập tay.

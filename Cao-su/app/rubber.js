@@ -302,12 +302,25 @@ const PIC = {
     const q7 = panel('·', 'Cao su tổng hợp đắt hay rẻ hơn cao su tự nhiên?');
     const c9 = card('cs-18', 'Cao su butadiene SHFE BR so với cao su tự nhiên SHFE RU', {sub: 'USD/tấn · bình quân tháng', source: SRC.sina + '; ' + SRC.ecb + '; tự tính',
       info: 'BR là cao su butadiene (tổng hợp), RU là cao su tự nhiên, cùng sàn SHFE, cùng quy đổi bằng tỷ giá bình quân tháng. Hai loại thay thế một phần trong sản xuất lốp.'});
-    const c10 = card('cs-19', 'Dầu Brent', {sub: 'USD/thùng · bình quân tháng · đầu vào hóa dầu của cao su tổng hợp', source: SRC.wb});
+    const bd = recs('brent_spot_d').length || recs('brent_fut_d').length;
+    const c10 = card('cs-19', 'Dầu Brent', bd ? {sub: 'USD/thùng · theo ngày · đầu vào hóa dầu của cao su tổng hợp', cadence: 'daily',
+      source: '<a href="https://www.eia.gov/dnav/pet/hist/RBRTED.htm" target="_blank" rel="noopener">EIA · Brent giao ngay</a>; <a href="https://finance.yahoo.com/quote/BZ%3DF/" target="_blank" rel="noopener">Yahoo Finance · hợp đồng tương lai BZ=F</a>',
+      info: 'Giá giao ngay EIA công bố hằng tuần (trễ vài ngày); hợp đồng tương lai gần nhất (BZ=F) cập nhật mỗi phiên. Hai chuỗi lệch nhau khi thị trường căng (giá giao ngay cao hơn kỳ hạn). Bot cập nhật 07:30 và 15:30 hằng ngày.'}
+      : {sub: 'USD/thùng · bình quân tháng · đầu vào hóa dầu của cao su tổng hợp', source: SRC.wb});
     q7.append(two(c9, c10)); p.append(q7);
     const LB = months(recs('shfe_br_usd')[0].date, last('shfe_br_usd').date);
     chart(c9.host, 'cs-18', LB.map(mL), [{name: 'SHFE BR (tổng hợp)', color: C.grey, values: LB.map(m => val('shfe_br_usd', m))}, {name: 'SHFE RU (tự nhiên)', color: C.plum, values: LB.map(m => val('shfe_ru_usd', m))}], {unit: 'USD/tấn', zeroBase: false});
-    const LO = months('2021-01', last('brent').date);
-    chart(c10.host, 'cs-19', LO.map(mL), [{name: 'Brent', color: C.grey, values: LO.map(m => val('brent', m))}], {unit: 'USD/thùng', digits: 1, zeroBase: false});
+    if (bd) {
+      let w10 = '1y';
+      const d10 = () => { const from = new Date(Date.now() - (w10 === '1y' ? 365 : 1100) * 864e5).toISOString().slice(0, 10);
+        const ix = k => Object.fromEntries(recs(k).map(r => [r.date, r.value])), sp = ix('brent_spot_d'), fu = ix('brent_fut_d');
+        const days = [...new Set([...Object.keys(sp), ...Object.keys(fu)])].filter(x => x >= from).sort();
+        chart(c10.host, 'cs-19-' + w10, days.map(dL), [{name: 'Giao ngay (EIA)', color: C.grey, values: days.map(x => sp[x] ?? null)}, {name: 'Hợp đồng gần nhất (BZ=F)', color: C.gold, values: days.map(x => fu[x] ?? null)}], {unit: 'USD/thùng', digits: 1, zeroBase: false, flatTicks: true}); };
+      seg(c10, 'Khung', [['1y', '1 năm'], ['3y', '3 năm']], w10, k => { w10 = k; d10(); }); d10();
+    } else {
+      const LO = months('2021-01', last('brent').date);
+      chart(c10.host, 'cs-19', LO.map(mL), [{name: 'Brent', color: C.grey, values: LO.map(m => val('brent', m))}], {unit: 'USD/thùng', digits: 1, zeroBase: false});
+    }
     finish(p, 1);
   },
   export() {

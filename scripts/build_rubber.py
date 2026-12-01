@@ -103,6 +103,18 @@ def main():
                                  'records': [{'date': r['date'], 'value': round(r['value'] / fx[r['date']], 1), 'fx': fx[r['date']]} for r in mm if fx.get(r['date'])],
                                  'note': 'RU gồm VAT 13% và giao tại kho nội địa TQ; NR kho ngoại quan chưa thuế; không cùng điều kiện với giá FOB'}
 
+    # ---- Brent theo ngày: dùng chuỗi bot cập nhật hằng ngày trong data/daily-data.js (scripts/update_daily.py) ----
+    dd = ROOT / 'data/daily-data.js'
+    if dd.exists():
+        txt = dd.read_text(encoding='utf-8')
+        src_daily = json.loads(txt[txt.index('{'):txt.rindex('}') + 1]).get('sources', {})
+        for k, key, name in (('brent_futures', 'brent_fut_d', 'Dầu Brent hợp đồng tương lai gần nhất (BZ=F)'), ('brent', 'brent_spot_d', 'Dầu Brent giao ngay (EIA)')):
+            s0 = src_daily.get(k)
+            if s0 and s0.get('records'):
+                S[key] = {'name': name, 'unit': 'USD/thùng', 'freq': 'daily', 'source': s0.get('source_name'), 'source_url': s0.get('source_url'),
+                          'records': [r for r in s0['records'] if r['date'] >= '2023-01-01' and r.get('value') is not None],
+                          'last_success_at': s0.get('last_success_at')}
+
     # ---- Xuất khẩu Việt Nam (Hải quan) ----
     c = load(RAW / 'customs-monthly.json')
     if c:
