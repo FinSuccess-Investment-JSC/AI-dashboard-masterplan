@@ -597,8 +597,9 @@
       // Tổng trượt 4 quý: đúng bốn quý liên tiếp của cùng chuỗi CBRE số hóa; nhãn xấp xỉ.
       const roll = rg => CB[rg].map((_, i) => (i >= 3 ? CB[rg].slice(i - 3, i + 1).reduce((t, x) => t + x, 0) : null));
       g1b.append(card({id: 'kcn-de-roll', title: 'Tổng hấp thụ 4 quý trượt · CBRE Tier 1', unit: 'ha/4 quý · cộng bốn quý liên tiếp số hóa, xấp xỉ', srcs: [], srcHtml: 'CBRE', height: 260,
-        table: () => ({head: ['Quý cuối', 'Vùng', 'Tổng 4 quý (ha)', 'Trạng thái'], rows: rgs.flatMap(rg => CB.quarters.map((p, i) => [QL(p), REG[rg], roll(rg)[i] == null ? null : Math.round(roll(rg)[i] * 10) / 10, 'Cộng số hóa, xấp xỉ']))}),
-        draw: h => draw(h, combo({labels: CB.quarters.map(QL), allTicks: true, sets: rgs.map(rg => ({label: `${REG[rg]} · 4 quý trượt`, type: 'line', color: RCOL[rg], data: roll(rg), meta: CB.quarters.map((p, i) => ({period: p, extra: ['Tổng 4 quý liên tiếp đến quý này, số hóa xấp xỉ']}))})), y: {unit: 'ha'}}))}));
+        // 02/12/2026: bắt đầu từ quý thứ 4 của chuỗi (Q4/2022) — ba quý đầu chưa đủ 4 quý để cộng, không để trục trống đầu chart.
+        table: () => ({head: ['Quý cuối', 'Vùng', 'Tổng 4 quý (ha)', 'Trạng thái'], rows: rgs.flatMap(rg => CB.quarters.slice(3).map((p, i) => [QL(p), REG[rg], Math.round(roll(rg)[i + 3] * 10) / 10, 'Cộng số hóa, xấp xỉ']))}),
+        draw: h => draw(h, combo({labels: CB.quarters.slice(3).map(QL), allTicks: true, sets: rgs.map(rg => ({label: `${REG[rg]} · 4 quý trượt`, type: 'line', color: RCOL[rg], data: roll(rg).slice(3), meta: CB.quarters.slice(3).map(p => ({period: p, extra: ['Tổng 4 quý liên tiếp đến quý này, số hóa xấp xỉ']}))})), y: {unit: 'ha'}}))}));
     }
     box.append(g1b);
 
@@ -643,21 +644,7 @@
         draw: h => draw(h, combo({labels: labels.map(QL), sets, y: {unit: 'ha', title: 'ha'}, markers: labels.indexOf(D.rebase) > 0 ? [{label: QL(D.rebase), text: 'Đổi phạm vi C&W'}] : []}))}));
       const side = st.r === 'both' ? st.side : st.r;
       g.append(stockOccCard('kcn-su-occ', side, {controls: st.r === 'both' ? ['North', 'South'].map(r => `<button type="button" data-kc-side="${r}" aria-pressed="${side === r}">${REG[r]}</button>`).join('') : ''}));
-      // Cầu so cung: hấp thụ C&W cạnh thay đổi nguồn cung hợp lệ.
-      const dLabels = labelsInRange().filter(q => K.qk(q) > K.qk(QUARTERS[0]) && D.market.some(m => m.period === q));
-      const dsets = [];
-      rs.forEach(r => {
-        const dd = K.stockDelta(D, r), ab = SERIES.filter(s => s.reporter === 'C&W' && s.region === r).flatMap(s => s.points);
-        dsets.push({label: `Thay đổi nguồn cung · ${REG[r]}`, type: 'bar', color: r === 'North' ? C.blue : C.teal, missing: true, data: dLabels.map(q => { const x = dd.find(v => v.period === q); return x ? x.value : null; }), est: dLabels.map(q => !!(dd.find(v => v.period === q) || {}).approx),
-          meta: dLabels.map(q => { const x = dd.find(v => v.period === q); return x ? {period: q, cls: 'DERIVED', extra: [x.reason || 'Δ nguồn cung so quý trước, cùng phạm vi'].concat(fin(x.raw) ? [`Số thô ${nf(x.raw)} ha`] : [])} : null; })});
-        dsets.push({label: `Hấp thụ C&W · ${REG[r]}`, type: 'line', color: r === 'North' ? C.plum : C.amber, data: dLabels.map(q => { const p = ab.find(v => v.period === q); return p ? p.value : null; }), meta: dLabels.map(q => { const p = ab.find(v => v.period === q); return p ? {period: q, cls: p.cls, src: p.src} : null; })});
-      });
-      const blocked = rs.flatMap(r => K.stockDelta(D, r).filter(x => x.value == null && inRange(x.period)).map(x => `${REG[r]} ${QL(x.period)}: ${x.reason.toLowerCase()}`));
-      g.append(card({id: 'kcn-su-dvs', title: 'Cầu so cung: hấp thụ thuần và thay đổi nguồn cung', sub: 'ha/quý · thay đổi nguồn cung chỉ tính trong cùng phạm vi, bỏ quý điều chỉnh số nền', qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE', 'ABSORPTION_GAPS'], srcs: D.market.map(m => m.src), wide: true, kind: 'derived',
-        legend: dsets.map(s => `<span><i style="background:${s.color}"></i>${esc(s.label)}</span>`).join('') + '<span><i class="kc-hole"></i>Không tính được</span>',
-        take: blocked.length ? `Không tính: ${esc(blocked.join(' · '))}.` : '',
-        table: () => ({head: ['Kỳ', 'Vùng', 'Thay đổi nguồn cung (ha)', 'Lý do để trống', 'Hấp thụ C&W (ha)'], rows: rs.flatMap(r => K.stockDelta(D, r).filter(x => inRange(x.period)).map(x => [QL(x.period), REG[r], x.value, x.reason || '', ((SERIES.filter(s => s.reporter === 'C&W' && s.region === r).flatMap(s => s.points).find(p => p.period === x.period)) || {}).value ?? null]))}),
-        draw: h => draw(h, combo({labels: dLabels.map(QL), sets: dsets, y: {unit: 'ha', title: 'ha'}, missing: true, markers: dLabels.indexOf(D.rebase) > 0 ? [{label: QL(D.rebase), text: 'Đổi phạm vi'}] : []}))}));
+      // Chart "Cầu so cung" (kcn-su-dvs: hấp thụ C&W cạnh thay đổi nguồn cung) bỏ 02/12/2026 theo yêu cầu người dùng.
     } else {
       const seg = st.seg, rows = rbfRows(seg), labels = [...new Set(rows.map(x => x.period))].sort((a, b) => K.qk(a) - K.qk(b));
       const at = (q, r) => rows.find(x => x.period === q && x.region === r);
