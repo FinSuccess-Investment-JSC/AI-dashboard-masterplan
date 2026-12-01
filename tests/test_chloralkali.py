@@ -41,7 +41,8 @@ class ChloralkaliTests(unittest.TestCase):
 
     def test_projects_not_in_operating_capacity(self):
         js = (ROOT / 'Xut-clo/app/chloralkali.js').read_text(encoding='utf-8')
-        self.assertIn("klass(x) !== 'project'", js)
+        self.assertIn("/dự kiến/.test(c) ? 'project'", js)
+        self.assertIn("!['project', 'unknown'].includes(plantClass(x))", js)
         ns = next(p for p in self.d['plants']['plants'] if p['id'] == 'dgc_nghison')
         self.assertIn('dự kiến', ns['classification'])
 
