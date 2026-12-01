@@ -108,6 +108,7 @@ new MutationObserver(ms => { if (ms.some(m => m.type === 'attributes' || m.added
 if (document.readyState === 'complete') later(400); else addEventListener('load', () => later(800));
 
 const css = `
+.pv-tcard{display:none!important}/* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng số vận hành / bán hàng & quỹ đất (Dầu khí, BĐS); ẩn, không xóa */
 .majorpane .ov-nav,.majorpane .pp-nav{display:none!important}
 .on-dock{align-self:flex-start;box-sizing:border-box;position:sticky;top:var(--on-top,56px);z-index:40;margin:0 0 10px;padding:6px 0 6px;background:var(--bg,#f6f7fb);display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
 .on-crumb{display:flex;align-items:center;gap:6px;min-height:20px;font:600 12px Inter,Arial,sans-serif;color:#596272;overflow:hidden;white-space:nowrap}
