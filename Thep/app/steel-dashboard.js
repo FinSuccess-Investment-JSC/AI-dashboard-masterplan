@@ -159,7 +159,7 @@ const CQ=window.COMPANY_QUARTERLY||{},hpgQ=(CQ.companies||[]).find(c=>c.symbol==
 if(spread.length&&document.getElementById('chSpreadMargin')){
  const byQ={};spread.forEach(r=>{(byQ[quarterOf(r.date)]=byQ[quarterOf(r.date)]||[]).push(r)});
  const qs=Object.keys(byQ).sort().slice(-10);
- const gm=q=>{if(!hpgQ)return null;const i=(CQ.quarters||[]).indexOf(qLabel(q));return i>=0?hpgQ.gross_margin[i]:null};
+ const gm=q=>{if(!hpgQ)return null;const i=(CQ.quarters||[]).indexOf('Q'+q.slice(5)+'/'+q.slice(0,4));/* company-quarterly ghi Q3/2024, nhãn chart Q3/24 */return i>=0?hpgQ.gross_margin[i]:null};
  const spQ=q=>avg(byQ[q].map(r=>r.usd));
  barLineChart('chSpreadMargin',{categories:qs.map(qLabel),series:[{name:'Spread lò cao BQ quý (USD/t)',color:C.navy,values:qs.map(q=>spQ(q)==null?null:Math.round(spQ(q)))},{name:'Biên gộp HPG (%) ×10',color:C.plum,kind:'line',values:qs.map(q=>gm(q)==null?null:gm(q)*10)}],unit:'',digits:0,height:260,rotateLabels:false});
  legend('chSpreadMargin',[['Spread BQ quý (USD/t)',C.navy],['Biên gộp HPG (%) ×10',C.plum]]);
