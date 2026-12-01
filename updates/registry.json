@@ -4455,7 +4455,7 @@
   {
    "id": "retail.policy",
    "tier": "C",
-   "title": "VAT 2%, thuế TTĐB bia và nước giải khát, luật TMĐT, NĐ 24 vàng, lệ phí trước bạ, lương",
+   "title": "Chính sách bán lẻ: VAT, TTĐB, TNCN, thuế hộ kinh doanh, hóa đơn điện tử, TMĐT, vàng, lương, bảo hiểm",
    "schedule": {
     "type": "watch",
     "note": "Mốc: 31/12/2026 hết giảm VAT; 1/1/2027 TTĐB NGK 8%, bia bậc 70%; 3/2027 TTĐB xe điện"
@@ -4467,12 +4467,12 @@
    },
    "where": {
     "page": "Ban-le/index.html",
-    "blocks": [
-     "bl-50",
-     "bl-52"
+    "blocks": [],
+    "files": [
+     "data/retail/policy/"
     ]
    },
-   "how": "Mở văn bản gốc; cập nhật bảng bl-50 và evidence.",
+   "how": "Mở văn bản gốc; thêm dòng vào data/retail/policy/*.json (không ghi đè thông số cũ, thêm dòng mới), chạy python scripts/build_retail_policy.py; Policy Monitor ở Bán lẻ › Bức tranh ngành › 06 tự cập nhật thẻ, ma trận, lộ trình.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
