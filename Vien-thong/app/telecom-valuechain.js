@@ -25,7 +25,7 @@ function mount(p, X) {
   // Giá trị KPI: chuỗi → BCTC → sự kiện có nguồn. Không có số → null (không vẽ).
   function kv(k) {
     if (k.series) {
-      const s = X.T.series?.[k.series], pt = (s?.points || []).filter(x => fin(x[1])).at(-1); if (!pt) return null;
+      const s = X.T.series?.[k.series], pt = (s?.points || []).filter(x => fin(x[1])).at(-1); if (!pt || String(pt[0]) < '2025') return null;  /* chỉ số từ 2025 */
       return {v: nf(pt[1], k.digits ?? 1), u: s.unit, p: per(pt[0]), st: pt[2], src: srcA(pt[3])};
     }
     if (k.fin) {

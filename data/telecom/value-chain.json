@@ -299,7 +299,7 @@
     "om"
    ],
    "service": "Xây lắp trạm và cáp, vận hành khai thác mạng, cho thuê trạm BTS, giải pháp tích hợp",
-   "payer": "Tập đoàn Viettel (60% doanh thu năm 2024), các nhà mạng khác, khách doanh nghiệp và hộ gia đình",
+   "payer": "Tập đoàn Viettel (khách hàng lớn nhất), các nhà mạng khác, khách doanh nghiệp và hộ gia đình",
    "recognition": "Xây lắp theo tiến độ nghiệm thu; vận hành theo phí dịch vụ định kỳ; cho thuê trạm theo hợp đồng thuê dài hạn",
    "kpis": [
     {
@@ -311,11 +311,6 @@
      "label": "Tenancy",
      "series": "ctr_tenancy",
      "digits": 2
-    },
-    {
-     "label": "Tỷ trọng doanh thu từ Viettel",
-     "series": "ctr_viettel_share",
-     "digits": 0
     }
    ],
    "go": [
@@ -866,10 +861,9 @@
     "a": "Xây lắp, lắp đặt, giải pháp cho nhà mạng",
     "k": "Giá trị hợp đồng ký mới (3.125 tỷ đồng 6T/2026)",
     "r": "Doanh thu xây lắp; phải thu tăng khi thu tiền chậm hơn ghi nhận",
-    "c": "60% doanh thu năm 2024 từ Tập đoàn Viettel",
+    "c": "Khách hàng lớn nhất là Tập đoàn Viettel",
     "src": [
-     "com:9",
-     "com:6"
+     "com:9"
     ]
    },
    "arpu": {
