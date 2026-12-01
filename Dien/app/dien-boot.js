@@ -7,6 +7,7 @@
    - ngay sau DOMContentLoaded (đã chờ mọi handler DOMContentLoaded khác chạy xong) chạy hết hàng đợi trong một lượt,
      chờ các hẹn giờ ngắn bên trong (≤ 200 ms) rồi mới hiện trang;
    - module đăng ký muộn (sau khi đã chạy) thì chạy ngay ở lượt kế tiếp.
+   Lúc chờ: khung xám giữ chỗ (thanh tab + 3 thẻ) có vệt sáng chạy thay cho dòng chữ "Đang tải…" (02/12/2026).
    Chốt an toàn: lỗi ở một module không chặn module khác; quá 12 giây vẫn hiện trang. */
 (() => {
   'use strict';
@@ -24,8 +25,14 @@
   const style = document.createElement('style');
   style.id = 'dien-boot-style';
   style.textContent = '.dien-booting .majortabs,.dien-booting .container{visibility:hidden}'
-    + '.dien-booting body::after{content:"Đang tải dashboard ngành điện…";position:fixed;left:0;right:0;top:45vh;text-align:center;'
-    + 'font:500 14px/1.4 Inter,system-ui,sans-serif;color:#6b7280;pointer-events:none}';
+    + '.dien-booting body::after{content:"";position:fixed;left:calc(var(--fs-sb-w,0px) + 24px);right:24px;top:120px;height:min(70vh,620px);pointer-events:none;'
+    + 'background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent) -60% 0/40% 100% no-repeat,'
+    + 'linear-gradient(#e8ecf2,#e8ecf2) 0 0/100% 40px no-repeat,linear-gradient(#eef1f5,#eef1f5) 0 60px/calc(50% - 7px) 250px no-repeat,'
+    + 'linear-gradient(#eef1f5,#eef1f5) 100% 60px/calc(50% - 7px) 250px no-repeat,linear-gradient(#eef1f5,#eef1f5) 0 330px/100% 250px no-repeat;'
+    + 'border-radius:12px;animation:fsSkel 1.3s linear infinite}'
+    + '@keyframes fsSkel{to{background-position:160% 0,0 0,0 60px,100% 60px,0 330px}}'
+    + 'html[data-theme=dark].dien-booting body::after{background-color:transparent;filter:invert(.92) hue-rotate(180deg)}'
+    + '@media (prefers-reduced-motion:reduce){.dien-booting body::after{animation:none}}';
   document.head.append(style);
   let revealed = false;
   const reveal = () => {

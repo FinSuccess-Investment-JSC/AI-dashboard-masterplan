@@ -733,3 +733,11 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - `font-system.js` phải nằm ngay sau thẻ Chart.js: đặt `Chart.defaults.font.family` = Inter và plugin `fsFont` thay mọi font cài cứng (Helvetica/Arial) trong options của từng chart; vẽ lại khi font tải xong.
 - `font-system.css`: tên ngành (header.fs-titleband h1) dùng Inter 700 thay serif Newsreader. Theme cũ ép serif bằng `:not(#fs-x):not(#fs-y)` + !important, nên luật mới dùng 3 id giả.
 - Độ đậm lẻ 650/750 không cần sửa: Inter nạp tĩnh 400–800 nên luôn hiện 700/800 ở mọi trình duyệt.
+
+## 58. Mượt hơn mọi ngành (02/12/2026; người dùng: giữ hiệu ứng chart hiện ra, sửa phần còn lại)
+- Gắn bằng `python scripts/sync_smooth.py` (sau sync_font_system.py), rồi prepare_release.
+- `chart-lazy.js` (ngay sau font-system.js): plugin chặn update/render của chart ở xa màn hình hoặc trong tab ẩn; tới cách khoảng nửa màn hình thì resize + reset + update (giữ hiệu ứng hiện ra). Đo theo khung chứa vì chart dựng lúc tab ẩn có canvas 0×0. Dự phòng: quét lại khi cuộn, bấm, đổi cỡ. `?lazy=0` để tắt khi so sánh; `FsChartLazy.flush()` dựng hết (tự chạy trước khi in).
+- `smooth.css/.js`: đổi tab không mờ dần (bỏ fsIn 0,32 giây); dải giá dừng khi khuất; nhớ vị trí cuộn theo tab lớn và tab con (research-layout.js tự cuộn về 0 khi bấm tab, nên trả vị trí sau 40 ms và 260 ms).
+- Lúc tải: khung xám giữ chỗ có vệt sáng thay dòng "Đang tải…" (sector-boot.js, dien-boot.js); vẫn ẩn nội dung tới khi dựng xong để không lóe bố cục cũ.
+- Font: bỏ @import trong app/fin-success-theme.css; preconnect + `<link>` Inter ngay đầu `<head>`; bỏ Newsreader.
+- Bẫy khi thử ở khung trình duyệt ẩn: IntersectionObserver, rAF, content-visibility không chạy; `scroll-behavior:smooth` làm `scrollTo` đứng — dùng `behavior:'instant'`. File chưa có `?v=` bị cache — chạy prepare_release trước khi thử lại.
