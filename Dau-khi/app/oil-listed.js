@@ -50,6 +50,9 @@ const C = [
 ];
 
 function build(host) {
+  // 02/12/2026 (người dùng): 02 so sánh từng DN qua chuỗi dài bằng chart "Xu hướng tài chính theo kỳ" (app/company-trend.js, ma trận XMATRIX.OIL_FIN);
+  // lưới 12 chart xếp hạng ở đây tắt để không lặp. Bật lại: window.OIL_LISTED_RANK = true trước khi nạp.
+  if (!window.OIL_LISTED_RANK) { grabManual(host, null); return; }
   const D = window.OIL_FIN; if (!D || !window.IndustryFin || host.querySelector('.ol2')) return;
   const E = IndustryFin.create(D), P = D.periods, n = P.length, GL = Object.fromEntries(D.groups.map(g => [g.id, g.label])), groupOf = E.groupOf;
   const sum = (ms, t, mode, avg) => { const ss = ms.map(m => E.per(m, [t], mode, avg)[t] || []); return P.map((_, i) => { const v = ss.map(s => s[i]); return v.every(fin) ? v.reduce((a, b) => a + b, 0) : null; }); };
@@ -126,9 +129,12 @@ function build(host) {
       <g clip-path="url(#${cid})">${lines}</g></svg>`;
     box.querySelector('.ol2-legend').innerHTML = ts.map(t => `<span><i style="background:${colorOf[t]}"></i>${t}</span>`).join('');
   }
-  host.prepend(card); draw();
-  // Bảng "Số vận hành" (OIL_MANUAL) do peer-valuation.js dựng trong sub-tab 03: số vận hành thuộc so sánh doanh nghiệp, không thuộc định giá → dời sang đây.
-  const grab = () => { const m = document.querySelector('#of-mt14-valuation .pv-manual, .pv-manual'); if (m && !card.contains(m) && !host.contains(m)) { m.classList.add('of-wide'); card.after(m); } };
+  host.prepend(card); draw(); grabManual(host, card);
+}
+// Bảng "Số vận hành" (OIL_MANUAL) do peer-valuation.js dựng trong sub-tab 03: số vận hành thuộc so sánh doanh nghiệp, không thuộc định giá → dời sang 02,
+// đặt sau chart xu hướng (hoặc sau lưới xếp hạng nếu bật).
+function grabManual(host, after) {
+  const grab = () => { const m = document.querySelector('#of-mt14-valuation .pv-manual, .pv-manual'); if (m && !host.contains(m)) { m.classList.add('of-wide'); const anchor = after || host.querySelector('.company-trend'); anchor && host.contains(anchor) ? anchor.after(m) : host.append(m); } };
   grab(); new MutationObserver(grab).observe(document.body, {childList: true, subtree: true});
 }
 const css = `.ol2-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 12px}.ol2-ctl>span{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin-right:4px}

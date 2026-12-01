@@ -57,8 +57,31 @@ const XM={
   invta:['invta','Tồn kho/tổng tài sản','%',XR('inventory','total_assets','q',100)],
   sellrev:['sellrev','Chi phí bán hàng/doanh thu','%',XR('selling','revenue','ttm',100)],
   darev:['darev','Khấu hao/doanh thu','%',XR('da','revenue','ttm',100)],
-  assocpbt:['assocpbt','Lãi liên kết/LNTT','%',XR('assoc','pbt','ttm',100)]
+  assocpbt:['assocpbt','Lãi liên kết/LNTT','%',XR('assoc','pbt','ttm',100)],
+  // 02/12/2026 (Dầu khí, người dùng: 02 = so từng DN qua chuỗi dài bằng chỉ tiêu riêng từng khâu)
+  cfonp:['cfonp','CFO/LNST','lần',XR('cfo','npat','ttm',1)],
+  divnp:['divnp','Cổ tức tiền/LNST','%',XR('dividends','npat','ttm',100)],
+  advpct:['advpct','Khách trả trước/doanh thu','%',XR('adv_customers','revenue','ttm',100)],
+  finpbt:['finpbt','Thu nhập tài chính/LNTT','%',XR('fin_income','pbt','ttm',100)],
+  capexda:['capexda','CAPEX/khấu hao','lần',XR('capex','da','ttm',1)],
+  dep:['dep','Đã khấu hao','%',XR('ppe_accdep','ppe_gross','q',100)],
+  otherpbt:['otherpbt','LN khác/LNTT','%',XR('other','pbt','ttm',100)],
+  payinv:['payinv','Phải trả người bán/tồn kho','%',XR('payables','inventory','q',100)],
+  paycash:['paycash','Phải trả người bán/tiền','lần',XR('payables','cash_all','q',1)],
+  stcash:['stcash','Nợ vay ngắn hạn/tiền','lần',XR('st_debt','cash_all','q',1)],
+  roce:['roce','ROCE (TTM)','%',(E,t)=>{const a=E.per('pbt',[t],'ttm')[t]||[],b=E.per('interest',[t],'ttm')[t]||[],c=E.per('equity',[t],'ttm',true)[t]||[],d=E.per('debt',[t],'ttm',true)[t]||[];
+    return a.map((x,i)=>[x,b[i],c[i],d[i]].every(finite)&&(c[i]+d[i])>0?(x+b[i])/(c[i]+d[i])*100:null)}]
 };
+// Ma trận theo khâu (chỉ ngành khai báo): mỗi mục = [tên mục, danh sách chỉ tiêu, khâu áp dụng (id trong D.groups) hoặc null = mọi mã].
+// Bấm chỉ tiêu của một khâu thì chart tự chọn đúng mã của khâu đó.
+const XMATRIX={OIL_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Dịch vụ thượng nguồn',['advpct','darev','assocpbt','finpbt','dso'],['upstream']],
+  ['Khí',['finpbt','dso','capexda'],['gas']],
+  ['Vận tải dầu khí',['darev','capexda','ndebitda','dep','otherpbt'],['shipping']],
+  ['Lọc dầu',['dio','payinv','roce'],['refining']],
+  ['Phân phối xăng dầu',['dio','paycash','roce'],['distribution']],
+  ['Hóa dầu & thương mại khác',['dso','stcash','roce'],['other']]]};
 const XSET={OIL_FIN:['ebitdam','roe','ndebitda','dio','assocpbt'],RE_FIN:['roe','advrev','invta','nde'],TEXTILE_FIN:['ebitdam','roe','dso','dio','ndebitda'],
   SHIP_FIN:['ebitdam','roe','ndebitda','darev'],PORT_FIN:['ebitdam','roe','ndebitda','assocpbt'],STEEL_FIN:['ebitdam','roe','dio','ndebitda'],
   SUGAR_FIN:['roe','dio','ndebitda'],DAIRY_FIN:['ebitdam','roe','sellrev'],BEER_FIN:['ebitdam','roe','sellrev'],POWER_FIN:['ebitdam','roe','ndebitda','assocpbt'],
@@ -69,10 +92,13 @@ function sectorExtra(data,base){
   const hit=Object.keys(window).filter(k=>/_FIN$/.test(k)&&window[k]?.companies?.length&&window[k]?.periods?.length).find(k=>base.some(c=>window[k].companies.some(x=>x.ticker===c.symbol)));
   if(!hit)return[];
   const D=window[hit],E=IndustryFin.create(D),P=D.periods.map(p=>`Q${p.slice(-1)}/${p.slice(0,4)}`);
-  const ms=(XSET[hit]||['ebitdam','roe','ndebitda']).map(k=>XM[k]);
+  const MX=XMATRIX[hit],GL=Object.fromEntries((D.groups||[]).map(g=>[g.id,g.label]));
+  // Ma trận: một chỉ tiêu có thể xuất hiện ở nhiều mục (khóa chart = key + '@' + mục) nhưng chuỗi số tính một lần theo key gốc.
+  const items=MX?MX.flatMap(([sec,keys,gs])=>keys.map(k=>({k,sec,gs:gs?gs.map(g=>GL[g]||g):null}))):(XSET[hit]||['ebitdam','roe','ndebitda']).map(k=>({k,sec:null,gs:null}));
+  const ms=[...new Set(items.map(x=>x.k))].map(k=>XM[k]);
   base.forEach(c=>{const ok=D.companies.some(x=>x.ticker===c.symbol);ms.forEach(([k,,,f])=>{const a=ok?f(E,c.symbol):[];
     c[k]=data.quarters.map(q=>{const i=P.indexOf(q),v=i>=0?a[i]:null;return finite(v)?Math.round(v*100)/100:null})})});
-  return ms.map(([k,l,u])=>[k,l,u]);
+  return items.map(({k,sec,gs})=>{const [key,l,u]=XM[k];return [key,l,u,sec,gs]});
 }
 
 function mount(host,{sector}){
@@ -110,11 +136,16 @@ function mount(host,{sector}){
   const sub=make('div','chart-sub');card.append(sub);
   const top=make('div','ct-top');
   const metricRow=make('div','supply-tabs company-trend-metrics');metricRow.setAttribute('role','tablist');
-  const addMetric=([k,label])=>{const b=make('button','tabbtn',label);b.type='button';b.setAttribute('role','tab');b.dataset.k=k;if(!has(k)){b.disabled=true;b.title='Không có dữ liệu cho ngành này'}b.onclick=()=>{state.metric=k;update()};metricRow.append(b)};
+  let lastSec=null;  // nhãn mục của ma trận (có thể tới muộn qua late(): BCTC của trang nạp sau khối này)
+  const secHead=ms=>{if(ms.some(m=>m[3])&&!metricRow.querySelector('.ct-msec')){metricRow.prepend(make('span','ct-msec','Lõi chung'));lastSec='Lõi chung'}};
+  secHead(XMET);
+  const addMetric=([k,label,,sec,gs])=>{if(lastSec){const sl=sec||'Lõi chung';if(sl!==lastSec){lastSec=sl;metricRow.append(make('span','ct-msec',sl))}}
+    const b=make('button','tabbtn',label);b.type='button';b.setAttribute('role','tab');b.dataset.k=k;if(gs)b.dataset.gs=gs.join('|');if(!has(k)){b.disabled=true;b.title='Không có dữ liệu cho ngành này'}
+    b.onclick=()=>{state.metric=k;if(gs){const inG=base.filter(c=>gs.includes(c.group)).map(c=>c.symbol);if(![...state.selected].every(x=>inG.includes(x))||!state.selected.size){state.selected=new Set(inG);state.hidden.clear()}}update()};metricRow.append(b)};
   METRICS.forEach(addMetric);
   // BCTC của trang (window.<NGÀNH>_FIN) nạp sau khối này: thêm chỉ tiêu riêng ngành khi trang nạp xong.
   // Script defer chạy khi readyState = 'interactive' (trước DOMContentLoaded): chờ trang nạp xong (load) rồi thêm; đã nạp xong thì thêm ngay.
-  const late=()=>{if(METRICS.length>BASE_METRICS.length)return;const more=sectorExtra(data,base);if(!more.length)return;METRICS.push(...more);fillYear(more);more.forEach(addMetric);update()};
+  const late=()=>{if(METRICS.length>BASE_METRICS.length)return;const more=sectorExtra(data,base);if(!more.length)return;METRICS.push(...more);fillYear(more);secHead(more);more.forEach(addMetric);update()};
   if(!XMET.length){if(document.readyState==='complete')setTimeout(late,0);else{document.addEventListener('DOMContentLoaded',late);window.addEventListener('load',late)}}
   const typeRow=make('div','ct-types');typeRow.setAttribute('role','group');typeRow.setAttribute('aria-label','Loại biểu đồ');
   TYPES.forEach(([k,label])=>{const b=make('button','',label);b.type='button';b.dataset.k=k;b.onclick=()=>{state.type=k;update()};typeRow.append(b)});
@@ -215,7 +246,7 @@ function mount(host,{sector}){
     const v=view(),N=v.labels.length;
     state.to=Math.min(state.to,N-1);state.from=Math.min(state.from,state.to);
     sub.textContent='Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
-    [...metricRow.children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===state.metric)));
+    [...metricRow.children].forEach(b=>{if(b.dataset.k)b.setAttribute('aria-selected',String(b.dataset.k===state.metric))});
     [...typeRow.children].forEach(b=>{const on=b.dataset.k===state.type;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     for(const [w,k] of [[aggSw,'agg'],[yoySw,'yoy']])[...w.querySelectorAll('button')].forEach(b=>{const on=b.dataset.v===String(state[k]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     [...axis.querySelectorAll('button')].forEach(b=>{const on=(b.dataset.k==='fit')===state.fit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.disabled=state.type==='bar'&&b.dataset.k==='fit'});
@@ -232,6 +263,7 @@ function mount(host,{sector}){
   card.style.position='relative';
   return card;
 }
+if(typeof document!=='undefined'&&!document.getElementById('ct-msec-style')){const st=document.createElement('style');st.id='ct-msec-style';st.textContent='.company-trend-metrics .ct-msec{flex-basis:100%;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin:6px 0 -2px}.company-trend-metrics .ct-msec:first-child{margin-top:0}html[data-theme=dark] .company-trend-metrics .ct-msec{color:#9aa3bd}';document.head.append(st)}
 if(typeof window!=='undefined')window.CompanyTrend={mount};
 // Extra placements: any <div data-company-trend="sector"> on the page gets its own copy (e.g. Đường, next to SBT margin).
 if(typeof document!=='undefined')document.querySelectorAll('[data-company-trend]').forEach(h=>{const t=mount(h,{sector:h.dataset.companyTrend});if(t){h.append(t);const ti=t.querySelector('h3,.chart-title');if(ti&&h.dataset.title)ti.textContent=h.dataset.title}if(!t)return;t.style.gridColumn='1 / -1';const place=()=>{const card=t,after=document.getElementById(h.dataset.after||'')?.closest('.card');if(card&&after&&after!==card&&after.nextElementSibling!==card)after.after(card)};place();window.SectorBoot.add(0,place)});
