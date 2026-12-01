@@ -63,21 +63,32 @@ function mount(host, cfg) {
     const g = grid.getBoundingClientRect();
     svg.setAttribute('width', g.width); svg.setAttribute('height', g.height); svg.setAttribute('viewBox', `0 0 ${g.width} ${g.height}`);
     const R = id => { const r = N.get(id).e.getBoundingClientRect(); return {l: r.left - g.left, r: r.right - g.left, t: r.top - g.top, b: r.bottom - g.top, cx: (r.left + r.right) / 2 - g.left, cy: (r.top + r.bottom) / 2 - g.top}; };
-    cfg.edges.forEach(ed => {
-      if (!visible(ed.from) || !visible(ed.to)) return;
-      const a = R(ed.from), b = R(ed.to), A = N.get(ed.from).n, B = N.get(ed.to).n;
-      let d;
-      if (B.col > A.col) {
-        const gap = b.l - a.r, mx = a.r + Math.min(18, gap / 2);
-        const ty = Math.max(b.t + 8, Math.min(b.b - 8, a.cy));            // vào thẳng nếu hai node cùng tầm
-        d = Math.abs(ty - a.cy) < 1 ? `M${a.r} ${a.cy} H${b.l - 1}` : `M${a.r} ${a.cy} H${mx} V${ty} H${b.l - 1}`;
-      } else if (B.col === A.col) {
-        const x = Math.max(a.r, b.r) + 10;
-        d = `M${a.r} ${a.cy} H${x} V${b.cy} H${b.r + 1}`;
-      } else {
-        const y = Math.max(a.b, b.b) + 10;
-        d = `M${a.cx} ${a.b} V${y} H${b.cx} V${b.b + 1}`;
-      }
+    // 02/12/2026 (Phân bón, người dùng: "mũi tên dính chùm vào nhau"): tách đường nối —
+    // mỗi đường vào/ra ở một điểm riêng trên cạnh node (xếp theo thứ tự dọc của đầu kia), mỗi đường gấp góc ở một làn riêng
+    // trong khe cột; cùng cột thì đi thẳng xuống (node dưới) thay vì vòng bên phải.
+    const E = cfg.edges.filter(ed => visible(ed.from) && visible(ed.to)).map(ed => ({ed, a: R(ed.from), b: R(ed.to), A: N.get(ed.from).n, B: N.get(ed.to).n}));
+    const fwd = E.filter(x => x.B.col > x.A.col);
+    const port = (list, key, other, box) => {   // chia đều điểm nối trên cạnh node theo thứ tự cy của đầu kia
+      const by = new Map(); list.forEach(x => { const k = x.ed[key]; if (!by.has(k)) by.set(k, []); by.get(k).push(x); });
+      by.forEach(arr => { arr.sort((u, v) => u[other].cy - v[other].cy); const r = arr[0][box], h = r.b - r.t, n = arr.length, pad = Math.min(10, h / 4);
+        arr.forEach((x, i) => { x[box + 'y'] = n === 1 ? null : r.t + pad + (h - 2 * pad) * (i + 0.5) / n; }); });
+    };
+    port(fwd, 'from', 'b', 'a'); port(fwd, 'to', 'a', 'b');
+    fwd.forEach(x => { x.sy = x.ay ?? x.a.cy; x.ty = x.by ?? Math.max(x.b.t + 8, Math.min(x.b.b - 8, x.sy)); });
+    // Làn gấp góc nằm trong khe ngay trước cột đích (đoạn ngang đi ở cao độ của nguồn, không cắt node giữa đường);
+    // mỗi node đích một làn, các đường cùng đích dùng chung làn vì điểm vào đã tách.
+    const cg = parseFloat(getComputedStyle(grid).columnGap) || 30, lanes = new Map();
+    fwd.filter(x => Math.abs(x.ty - x.sy) >= 1).forEach(x => { const k = x.B.col; if (!lanes.has(k)) lanes.set(k, []); lanes.get(k).push(x); });
+    lanes.forEach(arr => {
+      arr.sort((u, v) => u.ty - v.ty);
+      const order = [...new Set(arr.map(x => x.ed.to))], n = order.length;
+      arr.forEach(x => { const lo = Math.max(x.a.r, x.b.l - cg); x.mx = lo + (x.b.l - lo) * (order.indexOf(x.ed.to) + 1) / (n + 1); });
+    });
+    E.forEach(x => {
+      const {ed, a, b, A, B} = x; let d;
+      if (B.col > A.col) d = Math.abs(x.ty - x.sy) < 1 ? `M${a.r} ${x.sy} H${b.l - 1}` : `M${a.r} ${x.sy} H${x.mx} V${x.ty} H${b.l - 1}`;
+      else if (B.col === A.col) d = b.t >= a.b ? `M${a.cx} ${a.b} V${b.t - 1}` : `M${a.r} ${a.cy} H${Math.max(a.r, b.r) + 10} V${b.cy} H${b.r + 1}`;
+      else { const y = Math.max(a.b, b.b) + 10; d = `M${a.cx} ${a.b} V${y} H${b.cx} V${b.b + 1}`; }
       const p = document.createElementNS(NS, 'path'); const col = colorOf(ed);
       p.setAttribute('d', d); p.setAttribute('class', `cf-e cf-e-${ed.type || 'main'}${ed.status === 'plan' ? ' plan' : ''}`);
       p.setAttribute('stroke', col); p.setAttribute('marker-end', `url(#${marker(col)})`); p.dataset.from = ed.from; p.dataset.to = ed.to;
