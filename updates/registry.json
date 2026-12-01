@@ -9359,7 +9359,9 @@
      "xc-42",
      "xc-43",
      "xc-44",
-     "xc-45"
+     "xc-45",
+     "xc-03",
+     "xc-05"
     ]
    },
    "note": "Cập nhật khi doanh nghiệp/Bộ Công Thương công bố: sửa data/chloralkali/{plants,inputs,fpts}.json; tin Chủ đề nóng ở data/chloralkali/news.json; rồi chạy scripts/build_chloralkali.py"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Nhập "Đánh giá ngành" từ Google Sheet analyst điền vào data/sector-assessment/<khóa>.json (30/11/2026).
 
-Sheet: "FinSuccess · Đánh giá ngành (analyst điền)" — ID ở data/sector-assessment-config.json (`sheetId`).
+Sheet: "Finsuccess-Ngành" (Google Sheet nội bộ, chia sẻ trong fisc.vn). ID chỉ ghi trong tác vụ định kỳ, không đặt trong repo.
 Tác vụ hằng tuần đọc 3 tab bằng Google Sheets connector (get_values, giá trị hiển thị) rồi lưu thành một file JSON:
     {"overview": [[…], …], "theses": [[…], …], "catalysts": [[…], …]}   # mỗi mảng gồm cả dòng tiêu đề
 và chạy:

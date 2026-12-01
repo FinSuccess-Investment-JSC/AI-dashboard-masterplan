@@ -1,0 +1,78 @@
+/* ChemFlow — sơ đồ chuyển hóa hóa chất (app/chem-flow.js), 30/11/2026 */
+.cf{position:relative}
+.cf-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+.cf-grid{position:relative;display:grid;grid-template-columns:repeat(var(--cf-cols),minmax(150px,1fr));column-gap:44px;row-gap:8px;min-width:980px;padding:4px 4px 10px;align-items:center}
+.cf-svg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:visible}
+.cf-e{fill:none;stroke-width:1.6;transition:opacity .15s}
+.cf-e-aux{stroke-width:1.1}
+.cf-e-integ{stroke-width:2}
+.cf-e.plan{stroke-dasharray:5 4}
+.cf-e.dim{opacity:.12}
+.cf-colh{grid-row:1;font:700 10.5px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#7a8296;padding:0 2px 4px;border-bottom:1px solid var(--line,#e3e7f0)}
+.cf-lane{display:flex;align-items:center;gap:10px;margin-top:10px;font:800 11px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--cf-c)}
+.cf-lane::after{content:"";flex:1;border-top:1px solid color-mix(in srgb,var(--cf-c) 35%,transparent)}
+.cf-node{position:relative;z-index:1;display:flex;flex-direction:column;gap:1px;padding:6px 9px;border-radius:8px;background:var(--card,#fff);border:1px solid var(--line,#dfe3ee);font-size:12px;line-height:1.3;color:#262b36;cursor:pointer;transition:opacity .15s,box-shadow .15s;justify-self:stretch}
+.cf-node:focus-visible{outline:2px solid #2938A8;outline-offset:2px}
+.cf-node .cf-f{font:800 14px Inter,sans-serif;color:var(--cf-c,#1D2678)}
+.cf-node .cf-l{font-weight:600}
+.cf-node .cf-s{color:#6a7387;font-size:11px}
+.cf-node .cf-k{font-style:normal;font-weight:700;font-size:11.5px;color:var(--cf-c,#1D2678);margin-top:1px}
+.cf-tks{display:flex;flex-wrap:wrap;gap:3px;margin-top:3px}
+.cf-tk{font:700 10px Inter,sans-serif;font-style:normal;padding:1px 5px;border-radius:4px;background:#eef0f8;color:#1D2678;cursor:pointer}
+.cf-tk.proj{background:transparent;border:1px dashed #c98a00;color:#8a5a00}
+.cf-tk.test{background:transparent;border:1px dotted #9aa1b2;color:#5a6682}
+/* cỡ theo vai trò: công nghệ, hóa chất cơ bản nổi nhất; nguyên liệu, ứng dụng nhẹ */
+.cf-input,.cf-aux,.cf-market{background:transparent;border-color:transparent;padding:3px 6px}
+.cf-input .cf-l{font-weight:600}
+.cf-aux{font-size:11px;color:#6a7387}.cf-aux .cf-l{font-weight:500}
+.cf-market{border-left:3px solid #d6dbe8;border-radius:0;font-size:11.5px}.cf-market .cf-l{font-weight:500}
+.cf-tech{background:color-mix(in srgb,var(--cf-c,#2938A8) 8%,#fff);border:1.5px solid var(--cf-c,#2938A8);padding:9px 11px}
+.cf-tech .cf-l{font-weight:800;color:var(--cf-c,#1D2678);text-transform:uppercase;font-size:11.5px;letter-spacing:.03em}
+.cf-core{background:var(--cf-c,#1D2678);border-color:var(--cf-c,#1D2678);color:#fff;padding:9px 12px}
+.cf-core .cf-f{color:#fff;font-size:20px;line-height:1.1}.cf-core .cf-s{color:rgba(255,255,255,.82)}.cf-core .cf-k{color:#fff}
+.cf-core .cf-tk{background:rgba(255,255,255,.18);color:#fff}.cf-core .cf-tk.proj{border-color:#f0c66a;color:#fde7b0}
+.cf-product{border-color:color-mix(in srgb,var(--cf-c,#2938A8) 30%,#dfe3ee)}
+.cf-integ{border:1.5px dashed #c98a00;background:#fdf6e7}.cf-integ .cf-f{color:#8a5a00}
+.cf-node.dim{opacity:.22}
+.cf-node.hi,.cf-node.pin{box-shadow:0 0 0 2px color-mix(in srgb,var(--cf-c,#2938A8) 45%,transparent)}
+.cf-node.hi-g{box-shadow:0 0 0 2px #1f9d55}.cf-node.hi-r{box-shadow:0 0 0 2px #dd4b1a}.cf-node.hi-a{box-shadow:0 0 0 2px #c98a00}.cf-node.hi-n{box-shadow:0 0 0 2px #9aa1b2}
+.cf-node[hidden],.cf-lane[hidden]{display:none}
+:root[data-theme=dark] .cf-node{background:#161a24;border-color:#2a2f3d;color:#e6e9f5}
+:root[data-theme=dark] .cf-input,:root[data-theme=dark] .cf-aux,:root[data-theme=dark] .cf-market{background:transparent}
+
+/* P4 – Xút – Clo · 0.1 Chuỗi giá trị (app/chloralkali-chain.js) */
+.xc-cf-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center;margin-bottom:10px}
+.xc-cf-tks{display:flex;gap:6px}.xc-cf-tks button{border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);border-radius:7px;padding:5px 10px;font:700 12px Inter,sans-serif;color:#1D2678;cursor:pointer}
+.xc-cf-tks button[aria-pressed="true"]{background:#1D2678;color:#fff;border-color:#1D2678}
+.xc-cf-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 2px;font-size:11.5px;color:#5a6682}
+.xc-cf-legend span{display:inline-flex;align-items:center;gap:6px}
+.xc-cf-legend .ln{display:inline-block;width:26px;border-top:2px solid #2938A8}.xc-cf-legend .ln.plan{border-top-style:dashed;border-color:#5a6682}.xc-cf-legend .ln.aux{border-color:#9aa1b2;border-top-width:1px}.xc-cf-legend .ln.integ{border-color:#c98a00;border-top-style:dashed}
+.xc-cf-legend b{font:700 10px Inter,sans-serif;border:1px dashed #c98a00;color:#8a5a00;border-radius:4px;padding:0 4px}
+i.sq{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px}
+.xc-cf-detail{position:relative;margin:10px 0 4px;padding:12px 14px;border:1px solid var(--line,#dfe3ee);border-radius:10px;background:#f7f8fc;font-size:12.5px;line-height:1.5}
+.xc-cf-detail h4{margin:0 24px 4px 0;font-size:14px;color:#1D2678}.xc-cf-detail h4 b{font-size:16px}
+.xc-cf-detail dl{display:grid;grid-template-columns:130px 1fr;gap:3px 10px;margin:6px 0}.xc-cf-detail dt{color:#5a6682}.xc-cf-detail dd{margin:0}
+.xc-cf-detail ul{margin:6px 0;padding-left:18px}.xc-cf-detail p{margin:4px 0}
+.xc-cf-sub{color:#5a6682}.xc-cf-src{color:#7a8296;font-size:11.5px}.xc-cf-src a{color:#2938A8}
+.xc-cf-x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:20px;line-height:1;cursor:pointer;color:#5a6682}
+.xc-dr-path{font-weight:600;color:#1d2333}
+.xc-co-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:8px}
+.xc-co-k{font:700 10.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a8296}
+.xc-co-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.xc-co-tiles div{border-top:3px solid var(--c);background:#f7f8fc;border-radius:6px;padding:8px 10px;display:flex;flex-direction:column}
+.xc-co-tiles b{font-size:15px;color:var(--c)}.xc-co-tiles span{font:800 22px Inter,sans-serif;color:#1d2333}.xc-co-tiles small{color:#5a6682}
+.xc-co-n{font-size:11.5px;color:#5a6682;margin:4px 0}
+.xc-co-sim summary{cursor:pointer;font-weight:600;font-size:12.5px;color:#2938A8;margin-top:6px}
+.xc-co-in{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:12.5px}.xc-co-in select,.xc-co-in input{font:600 12.5px Inter,sans-serif;padding:4px 6px;border:1px solid var(--line,#d6dbe8);border-radius:6px}
+.xc-co-in input{width:120px}.xc-co-out{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}.xc-co-out b{font-size:14px;color:#1D2678}
+.xc-co-flow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;text-align:center;font-size:12px}
+.xc-co-flow span{border:1px solid var(--line,#dfe3ee);border-radius:8px;padding:6px 8px;font-weight:600}.xc-co-flow small{display:block;font-weight:400;color:#5a6682}
+.xc-co-flow .a{border-color:#17707a;color:#17707a}.xc-co-flow .b{border:1.5px solid #c98a00;color:#8a5a00;background:#fdf6e7}
+.xc-co-flow i{grid-column:1 / -1;font-style:normal;color:#5a6682}.xc-co-flow .c,.xc-co-flow .d{grid-column:1 / -1}.xc-co-flow .c{border-color:#1f8a8e;color:#1f8a8e}.xc-co-flow .d{background:#1D2678;color:#fff;border-color:#1D2678}
+.xc-co-lim ul{margin:4px 0 0;padding-left:18px;font-size:12px;color:#3b4256}
+.xc-dr-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0}
+.xc-dr-g{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:flex-end;padding:8px 10px;background:#f7f8fc;border-radius:8px}
+.xc-dr-gh{flex-basis:100%;font:800 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1D2678}
+.xc-dr-g>div{display:flex;flex-direction:column;min-width:110px}.xc-dr-g small{color:#5a6682;font-size:11px}.xc-dr-g b{font-size:14.5px;color:#1d2333}.xc-dr-g em{font-style:normal;font-size:10.5px;color:#7a8296}
+.xc-dr-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:6px}
+@media (max-width:760px){.xc-co-grid,.xc-dr-facts{grid-template-columns:1fr}.xc-cf-detail dl{grid-template-columns:1fr}}
