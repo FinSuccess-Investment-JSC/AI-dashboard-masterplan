@@ -55,6 +55,7 @@ span.xf-tk{cursor:default}
 
 /* DetailPanel */
 .xf-panel{margin-top:14px;border-top:1px solid var(--ln);padding-top:10px}
+.xf-panel:empty{display:none}
 .xf-p-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px;border-left:3px solid var(--c);padding-left:8px}
 .xf-p-head b{font-size:14px;color:var(--c)}.xf-p-head span{color:var(--mut);font-size:12.5px;flex:1}
 .xf-x{border:0;background:none;font-size:18px;line-height:1;color:var(--mut);cursor:pointer}
