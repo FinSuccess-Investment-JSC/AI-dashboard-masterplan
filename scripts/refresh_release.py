@@ -104,6 +104,7 @@ def main():
     results['valuation'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'update_valuation.py')], cwd=ROOT).returncode
     # P/E, P/B dài hạn theo tuần (Tài chính ngành › So sánh doanh nghiệp › Định giá).
     results['valuation_history'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_valuation_history.py')], cwd=ROOT).returncode
+    results['valuation_daily'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_valuation_daily.py')], cwd=ROOT).returncode  # 02/12/2026: P/E, P/B theo ngày cho Định giá mọi ngành
     if args.comparison:
         results['comparison'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'update_company_comparison.py')], cwd=ROOT).returncode
     after = signature(args.comparison)
