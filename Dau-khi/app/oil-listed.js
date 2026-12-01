@@ -76,7 +76,7 @@ function build(host) {
     if (!rows.length) { box.querySelector('.ol2-svg').innerHTML = '<p class="data-gap">Chưa có số.</p>'; return; }
     const best = new Set(); if (c.dir) D.groups.forEach(g => { const rs = rows.filter(r => r.g === g.id); if (rs.length >= 2) best.add(rs.reduce((a, b) => (c.dir === 'up' ? b.v > a.v : b.v < a.v) ? b : a).t); });
     const all = rows.flatMap(r => [r.v, r.m]).filter(fin); let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi === lo) hi = lo + 1; const pad = (hi - lo) * .14; hi += pad; if (lo < 0) lo -= pad;
-    const W = 480, RH = 22, ml = 52, mr = 10, mt = 6, H = mt + rows.length * RH + D.groups.filter(g => rows.some(r => r.g === g.id)).length * 10 + 6, X = v => ml + (v - lo) / (hi - lo) * (W - ml - mr);
+    const W = 480, RH = 22, ml = 52, mr = 46, mt = 6, H = mt + rows.length * RH + D.groups.filter(g => rows.some(r => r.g === g.id)).length * 10 + 6, X = v => ml + (v - lo) / (hi - lo) * (W - ml - mr);
     let y = mt, out = '';
     D.groups.forEach(g => { const rs = rows.filter(r => r.g === g.id); if (!rs.length) return; y += 10;
       rs.forEach(r => { const x0 = X(0), x1 = X(r.v), top = best.has(r.t);
@@ -90,17 +90,20 @@ function build(host) {
   function trend(c, box) {
     const ts = visible(), sp = SPANS.find(x => x[0] === (S.span[c.k] || '5N')), from = typeof sp[1] === 'number' ? Math.max(0, n - sp[1]) : 0, L = P.slice(from), ss = ts.map(t => series(c, t).slice(from));
     const all = ss.flat().filter(fin); if (!all.length) { box.querySelector('.ol2-svg').innerHTML = '<p class="data-gap">Chưa có số.</p>'; return; }
-    let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi === lo) { hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad;
+    // Trục Y bỏ 3% hai đầu để một quý bất thường (vd. biên gộp âm sâu) không ép phẳng mọi đường; điểm ngoài khung bị cắt (clip).
+    const q = (a, p) => { const b = a.slice().sort((x, y) => x - y), i = (b.length - 1) * p; return b[Math.floor(i)] + (b[Math.ceil(i)] - b[Math.floor(i)]) * (i - Math.floor(i)); };
+    let lo = Math.min(0, q(all, .03)), hi = Math.max(0, q(all, .97)); if (hi === lo) { hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad;
     const W = 480, H = 230, ml = 48, mr = 26, mt = 10, mb = 24, X = i => ml + i / Math.max(1, L.length - 1) * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
     const step = (() => { const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), m = raw / mag; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * mag; })();
     const ticks = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
     const every = L.length > 24 ? 8 : 4;
     const lines = ss.map((s, j) => { let d = '', open = false; s.forEach((v, i) => { if (!fin(v)) { open = false; return; } d += (open ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); open = true; });
       return `<path d="${d}" fill="none" stroke="${colorOf[ts[j]]}" stroke-width="2" stroke-linejoin="round"/>${s.map((v, i) => fin(v) ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.2" fill="${colorOf[ts[j]]}"><title>${ts[j]} ${qL(L[i])}: ${nf(v, c.d ?? 1)} ${c.u}</title></circle>` : '').join('')}`; }).join('');
-    box.querySelector('.ol2-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t)}">
+    const cid = 'ol2c' + c.k + Math.random().toString(36).slice(2, 6);
+    box.querySelector('.ol2-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t)}"><defs><clipPath id="${cid}"><rect x="0" y="0" width="${W}" height="${H - mb + 2}"/></clipPath></defs>
       ${ticks.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? '#9aa3bd' : '#eef0f6'}"/><text x="${ml - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" class="ol2-ax">${nf(Math.abs(v) < 1e-9 ? 0 : v, step < 1 ? 1 : 0)}</text>`).join('')}
       ${L.map((p, i) => (L.length - 1 - i) % every === 0 ? `<text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="ol2-ax">${qL(p)}</text>` : '').join('')}
-      ${lines}</svg>`;
+      <g clip-path="url(#${cid})">${lines}</g></svg>`;
     box.querySelector('.ol2-legend').innerHTML = ts.map(t => `<span><i style="background:${colorOf[t]}"></i>${t}</span>`).join('');
   }
   host.prepend(card); draw();
