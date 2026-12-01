@@ -9,6 +9,8 @@
 (() => {
   'use strict';
   if (window.FsCompact) return;
+  // Trang dùng chung một bộ BCTC với ngành khác (Xây dựng · VLXD dùng XD_FIN): data-groups trên thẻ script chọn nhóm của trang.
+  const GROUPS = (document.currentScript && document.currentScript.dataset.groups || '').split(',').map(x => x.trim()).filter(Boolean);
   const root = document.documentElement;
   const fin = v => typeof v === 'number' && Number.isFinite(v);
   const nf = (v, d = 1) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
@@ -30,7 +32,7 @@
     if (!h1 || band.querySelector('.cl-id')) return;
     const F = finData(), CV = window.COMPANY_VALUATION && window.COMPANY_VALUATION.companies;
     if (!F || !CV) return;
-    const rows = [...new Set(F.companies.map(c => c.ticker))].map(t => CV[t]).filter(v => v && fin(v.market_cap));
+    const rows = [...new Set(F.companies.filter(c => !GROUPS.length || GROUPS.includes(c.group)).map(c => c.ticker))].map(t => CV[t]).filter(v => v && fin(v.market_cap));
     if (rows.length < 3) return;
     const cap = rows.reduce((s, v) => s + v.market_cap, 0);
     const pe = med(rows.map(v => v.pe > 0 ? v.pe : null)), pe5 = med(rows.map(v => v.median5 && v.median5.pe > 0 ? v.median5.pe : null));
@@ -52,7 +54,7 @@
   const COUNTS = [[3, '3'], [5, '5'], [8, '8'], [10, '10'], [0, 'Tất cả']];
   let chosen = null;
   const hostOf = nav => (nav.closest('.cl-subrow') || nav).parentElement;
-  const panesOf = nav => [...hostOf(nav).children].filter(n => n.classList.contains('pane-subpane'));
+  const panesOf = nav => [...hostOf(nav).children].filter(n => n.matches('.pane-subpane, .pp-pane, .ov-pane'));
   const activePane = nav => panesOf(nav).find(p => p.classList.contains('active') && !p.hidden) || panesOf(nav).find(p => !p.hidden && getComputedStyle(p).display !== 'none');
   function pickValue(sel, want) {
     if (want === 0) return '0';

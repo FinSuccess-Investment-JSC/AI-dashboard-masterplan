@@ -715,3 +715,14 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 ## 55. Bỏ tab "Nguồn dữ liệu" và khối thu gọn "Nguồn …" ở mọi ngành (30/11/2026, người dùng: "xấu quắc mà cũng chẳng giải quyết được vấn đề gì")
 - **Quy tắc:** không có tab Nguồn dữ liệu (#mt8), không có khối `details` tiêu đề bắt đầu bằng "Nguồn" (Nguồn dữ liệu, kỳ quan sát và độ tin cậy · Nguồn bảng so sánh tài chính · Nguồn của dữ liệu doanh nghiệp · Nguồn & định nghĩa). Nguồn chỉ còn ở dòng "Nguồn:" dưới từng chart.
 - **Cách làm:** `scripts/sector_package/site-tidy.js` (gỡ pane/nút `[data-tab="mt8"]`, gỡ `details` có summary "Nguồn…", link cũ `#mt8` về `#mt1`; theo dõi DOM vì nhiều khối dựng muộn) + luật CSS ẩn sẵn trong `site-tidy.css` để không lóe; `scripts/sync_site_sidebar.py` chép và nạp ngay sau `site-sidebar.js` ở mọi trang. Ngành mới đừng dựng các khối này từ đầu.
+
+## 56. Bố cục gọn mọi ngành (01/12/2026, học bố cục DNL IQ; thử ở Điện PR #193, người dùng: "áp dụng cho tất cả các ngành")
+- Bản gốc: `scripts/sector_package/compact-layout.js/.css`. Chép vào 26 trang ngành bằng `python scripts/sync_compact_layout.py` (dùng danh sách SECTORS của sync_sector_assessment.py), rồi chạy prepare_release. Gói ngành mới phải chạy lại script.
+- Gồm:
+  - Dải nhận diện ngành: số mã, vốn hóa, P/E và P/B trung vị kèm trung vị 5 năm. Nguồn: `window.<X>_FIN.companies` × `COMPANY_VALUATION`; thiếu dữ liệu thì không hiện.
+  - Bỏ tiêu đề lặp (sectionhead, ov-head, pp-head).
+  - Tab con dạng viên thuốc, tối thiểu 180px, kèm bộ chọn Số kỳ chung (điều khiển ô Số kỳ của chart-types.js).
+  - Lưới 2 cột trong `.pp-panel.pp-q`; hai câu hỏi một chart liền nhau xếp cạnh nhau (`.cl-qgrid` > `.cl-solo`).
+  - `content-visibility:auto`.
+- Trang dùng chung bộ BCTC: `data-groups` trên thẻ script (Xây dựng `civil,infra,bot`, VLXD `materials`), khai trong GROUPS của sync script.
+- Bẫy: tab con ẩn bằng `[hidden]` → mọi `display:grid!important` phải kèm `:not([hidden])`. Tab con Bán lẻ là `.pp-pane.rf-pane` (không có `.pane-subpane`).
