@@ -167,7 +167,7 @@ function views() {
         const g = c.querySelector('.fb-mx-grid'); c.querySelector('[data-k="per"]').hidden = S.mode !== 'now';
         let html = `<div class="fb-mx-row fb-mx-h"><span></span>${DRIVERS.map(([, n]) => `<span>${esc(n)}</span>`).join('')}</div>`;
         html += T.map(t => `<div class="fb-mx-row"><span class="fb-mx-t">${t}</span>${DRIVERS.map(([id, n, key]) => {
-          let [s, why] = E_[t][id]; if (s === 'fo') { const fo = gasRows.find(r => (r.company || '').includes(t) && /FO|dầu/i.test(r.mechanism || '')); s = fo ? '−' : '?'; why = fo ? 'Công thức giá khí gắn với giá FO/dầu (xem 04 Nguồn khí, bản đồ 4.3 chế độ DPM/DCM).' : 'Chưa xác minh công thức giá khí gắn FO.'; }
+          let [s, why] = E_[t][id]; if (s === 'fo') { const fo = gasRows.find(r => (r.company || '').includes(t) && /FO|dầu/i.test(r.mechanism || '')); s = fo ? '−' : '?'; why = fo ? 'Công thức giá khí gắn với giá FO/dầu (xem 03 Nguồn khí, bản đồ 3.3 chế độ DPM/DCM).' : 'Chưa xác minh công thức giá khí gắn FO.'; }
           const base = SIGN[s] || SIGN['?']; let bg = base.c, lab = s, tip = `<b>${t} · ${esc(n)}</b><br>Phơi nhiễm cấu trúc: ${esc(base.t)} — ${esc(why)}`;
           if (S.mode === 'now') {
             const x = key ? chg(key, S.per) : null;

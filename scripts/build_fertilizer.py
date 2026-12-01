@@ -151,6 +151,9 @@ def main():
     plants = ROOT / 'data/fertilizer/plants.json'  # nhập tay có nguồn từng dòng (xem file)
     if plants.exists():
         out['plants'] = json.loads(plants.read_text(encoding='utf-8'))
+    pc = ROOT / 'data/fertilizer/phosphate-capacity.json'  # công suất gốc phosphate theo dây chuyền (02/12/2026)
+    if pc.exists():
+        out['phos_cap'] = json.loads(pc.read_text(encoding='utf-8'))
     text =json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text(text + '\n', encoding='utf-8', newline='\n')
     OUT_JS.write_text('window.FERT_DATA = ' + text + ';\nwindow.FERT_FIN = window.FERT_DATA.fin;\n', encoding='utf-8', newline='\n')
