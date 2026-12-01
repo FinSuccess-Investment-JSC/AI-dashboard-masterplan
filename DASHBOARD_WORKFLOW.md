@@ -727,3 +727,9 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - Trang dùng chung bộ BCTC: `data-groups` trên thẻ script (Xây dựng `civil,infra,bot`, VLXD `materials`), khai trong GROUPS của sync script.
 - Bẫy: tab con ẩn bằng `[hidden]` → mọi `display:grid!important` phải kèm `:not([hidden])`. Tab con Bán lẻ là `.pp-pane.rf-pane` (không có `.pane-subpane`).
 - **Cập nhật tự động (01/12/2026):** bot `refresh-data.yml` chạy `fetch_rubber_markets.py --arbc-recent 2` (ARBC chỉ tải lại 2 tháng gần nhất, giữ lịch sử), `fetch_rubber_financials.py`, `build_rubber.py` mỗi lượt 07:30/15:30. Chart Brent (cs-19) lấy Brent ngày từ `data/daily-data.js` (EIA giao ngay + BZ=F) chép sang `rubber-data.js`; World Bank tháng chỉ còn làm dự phòng. Comtrade, DPR, ops, demand, tin vẫn nhập tay.
+
+## 57. Đồng bộ font mọi ngành (01/12/2026; người dùng thử Be Vietnam Pro rồi chốt giữ Inter)
+- Bản gốc `scripts/sector_package/font-system.css/.js`, gắn bằng `python scripts/sync_font_system.py` (26 trang, danh sách SECTORS của sync_sector_assessment.py), rồi chạy prepare_release.
+- `font-system.js` phải nằm ngay sau thẻ Chart.js: đặt `Chart.defaults.font.family` = Inter và plugin `fsFont` thay mọi font cài cứng (Helvetica/Arial) trong options của từng chart; vẽ lại khi font tải xong.
+- `font-system.css`: tên ngành (header.fs-titleband h1) dùng Inter 700 thay serif Newsreader. Theme cũ ép serif bằng `:not(#fs-x):not(#fs-y)` + !important, nên luật mới dùng 3 id giả.
+- Độ đậm lẻ 650/750 không cần sửa: Inter nạp tĩnh 400–800 nên luôn hiện 700/800 ở mọi trình duyệt.
