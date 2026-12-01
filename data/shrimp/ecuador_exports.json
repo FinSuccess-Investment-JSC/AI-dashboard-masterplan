@@ -1,0 +1,531 @@
+{
+ "source_name": "Camara Nacional de Acuacultura (CNA), Estadisticas CNA - Exportaciones Mensuales de CAMARON, sheet RESUMEN, year x month tables (Libras / Dolares); CNA cites Estadistic S.A.",
+ "source_url": "https://www.cna-ecuador.com/wp-content/uploads/2026/07/05-Estadisticas-CNA-de-MAYO-2026-web.xlsx",
+ "retrieved": "2026-12-01",
+ "unit_note": "CNA reports pounds; kg = lbs x 0.45359237 (rounded to whole kg); original lbs kept. value_usd = CNA Dolares (FOB). All shrimp exports, all destinations; no product split (whole/tails/value-added) published in this file.",
+ "records": [
+  {
+   "month": "2023-01",
+   "value_usd": 518157909.93,
+   "kg": 94886194,
+   "lbs": 209188250,
+   "product": "total"
+  },
+  {
+   "month": "2023-02",
+   "value_usd": 509310178.85,
+   "kg": 93468159,
+   "lbs": 206062017,
+   "product": "total"
+  },
+  {
+   "month": "2023-03",
+   "value_usd": 589982368.05,
+   "kg": 107163748,
+   "lbs": 236255622,
+   "product": "total"
+  },
+  {
+   "month": "2023-04",
+   "value_usd": 516304993.93,
+   "kg": 93802921,
+   "lbs": 206800041,
+   "product": "total"
+  },
+  {
+   "month": "2023-05",
+   "value_usd": 573666931.82,
+   "kg": 107418695,
+   "lbs": 236817684,
+   "product": "total"
+  },
+  {
+   "month": "2023-06",
+   "value_usd": 570758617.61,
+   "kg": 109309447,
+   "lbs": 240986079,
+   "product": "total"
+  },
+  {
+   "month": "2023-07",
+   "value_usd": 503906047.98,
+   "kg": 100171612,
+   "lbs": 220840601,
+   "product": "total"
+  },
+  {
+   "month": "2023-08",
+   "value_usd": 489472611.02,
+   "kg": 98629918,
+   "lbs": 217441748,
+   "product": "total"
+  },
+  {
+   "month": "2023-09",
+   "value_usd": 547886534.18,
+   "kg": 107361517,
+   "lbs": 236691628,
+   "product": "total"
+  },
+  {
+   "month": "2023-10",
+   "value_usd": 495078500.28,
+   "kg": 98106409,
+   "lbs": 216287609,
+   "product": "total"
+  },
+  {
+   "month": "2023-11",
+   "value_usd": 471702913.96,
+   "kg": 97995022,
+   "lbs": 216042043,
+   "product": "total"
+  },
+  {
+   "month": "2023-12",
+   "value_usd": 502499848.63,
+   "kg": 105792189,
+   "lbs": 233231853,
+   "product": "total"
+  },
+  {
+   "month": "2024-01",
+   "value_usd": 431631449.04,
+   "kg": 89210862,
+   "lbs": 196676284,
+   "product": "total"
+  },
+  {
+   "month": "2024-02",
+   "value_usd": 453336476.48,
+   "kg": 91381311,
+   "lbs": 201461305,
+   "product": "total"
+  },
+  {
+   "month": "2024-03",
+   "value_usd": 460131615.49,
+   "kg": 91840489,
+   "lbs": 202473619,
+   "product": "total"
+  },
+  {
+   "month": "2024-04",
+   "value_usd": 539056871.42,
+   "kg": 111683933,
+   "lbs": 246220925,
+   "product": "total"
+  },
+  {
+   "month": "2024-05",
+   "value_usd": 602227046.5,
+   "kg": 124895667,
+   "lbs": 275347813,
+   "product": "total"
+  },
+  {
+   "month": "2024-06",
+   "value_usd": 523728067.52,
+   "kg": 107290566,
+   "lbs": 236535209,
+   "product": "total"
+  },
+  {
+   "month": "2024-07",
+   "value_usd": 480539138.24,
+   "kg": 97385064,
+   "lbs": 214697316,
+   "product": "total"
+  },
+  {
+   "month": "2024-08",
+   "value_usd": 513808828.35,
+   "kg": 104266937,
+   "lbs": 229869247,
+   "product": "total"
+  },
+  {
+   "month": "2024-09",
+   "value_usd": 469609820.53,
+   "kg": 95213009,
+   "lbs": 209908753,
+   "product": "total"
+  },
+  {
+   "month": "2024-10",
+   "value_usd": 440920579.88,
+   "kg": 86071144,
+   "lbs": 189754392,
+   "product": "total"
+  },
+  {
+   "month": "2024-11",
+   "value_usd": 637745563.21,
+   "kg": 118000674,
+   "lbs": 260146955,
+   "product": "total"
+  },
+  {
+   "month": "2024-12",
+   "value_usd": 515712023.59,
+   "kg": 94404914,
+   "lbs": 208127209,
+   "product": "total"
+  },
+  {
+   "month": "2025-01",
+   "value_usd": 544523353.17,
+   "kg": 102145480,
+   "lbs": 225192237,
+   "product": "total"
+  },
+  {
+   "month": "2025-02",
+   "value_usd": 588784834.12,
+   "kg": 111027588,
+   "lbs": 244773933,
+   "product": "total"
+  },
+  {
+   "month": "2025-03",
+   "value_usd": 610022218.7,
+   "kg": 113240446,
+   "lbs": 249652448,
+   "product": "total"
+  },
+  {
+   "month": "2025-04",
+   "value_usd": 606151241.77,
+   "kg": 115145227,
+   "lbs": 253851773,
+   "product": "total"
+  },
+  {
+   "month": "2025-05",
+   "value_usd": 785190445.78,
+   "kg": 151521478,
+   "lbs": 334047679,
+   "product": "total"
+  },
+  {
+   "month": "2025-06",
+   "value_usd": 659340731.25,
+   "kg": 126073796,
+   "lbs": 277945142,
+   "product": "total"
+  },
+  {
+   "month": "2025-07",
+   "value_usd": 568191194.97,
+   "kg": 107423549,
+   "lbs": 236828386,
+   "product": "total"
+  },
+  {
+   "month": "2025-08",
+   "value_usd": 580596343.64,
+   "kg": 107429901,
+   "lbs": 236842391,
+   "product": "total"
+  },
+  {
+   "month": "2025-09",
+   "value_usd": 571165905.01,
+   "kg": 104201331,
+   "lbs": 229724611,
+   "product": "total"
+  },
+  {
+   "month": "2025-10",
+   "value_usd": 650457489.14,
+   "kg": 116109097,
+   "lbs": 255976742,
+   "product": "total"
+  },
+  {
+   "month": "2025-11",
+   "value_usd": 679839844.11,
+   "kg": 123005389,
+   "lbs": 271180464,
+   "product": "total"
+  },
+  {
+   "month": "2025-12",
+   "value_usd": 630450452.71,
+   "kg": 117089010,
+   "lbs": 258137081,
+   "product": "total"
+  },
+  {
+   "month": "2026-01",
+   "value_usd": 662758390.17,
+   "kg": 125214634,
+   "lbs": 276051015,
+   "product": "total"
+  },
+  {
+   "month": "2026-02",
+   "value_usd": 619043853.58,
+   "kg": 115648102,
+   "lbs": 254960421,
+   "product": "total"
+  },
+  {
+   "month": "2026-03",
+   "value_usd": 683947907.78,
+   "kg": 126858282,
+   "lbs": 279674638,
+   "product": "total"
+  },
+  {
+   "month": "2026-04",
+   "value_usd": 711568825.44,
+   "kg": 135503976,
+   "lbs": 298735131,
+   "product": "total"
+  },
+  {
+   "month": "2026-05",
+   "value_usd": 846630195.4,
+   "kg": 165538478,
+   "lbs": 364949874,
+   "product": "total"
+  }
+ ],
+ "bce_value_series": {
+  "source_name": "Banco Central del Ecuador, Informacion Estadistica Mensual, cuadro 3.1.1 Exportaciones FOB por producto principal, column Camaron (miles USD, converted x1000)",
+  "source_url": "https://contenido.bce.fin.ec/documentos/PublicacionesNotas/Catalogo/IEMensual/m2096/IEM-311-e.xlsx",
+  "note": "Value only (no volume). Provisional figures, include re-exports (BCE note 1). Scope/level differs from CNA (BCE is higher); do not splice with CNA.",
+  "records": [
+   {
+    "month": "2023-01",
+    "value_usd": 561224720,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-02",
+    "value_usd": 601741317,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-03",
+    "value_usd": 708921077,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-04",
+    "value_usd": 613475519,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-05",
+    "value_usd": 696248676,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-06",
+    "value_usd": 654230867,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-07",
+    "value_usd": 560870895,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-08",
+    "value_usd": 563091227,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-09",
+    "value_usd": 601188771,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-10",
+    "value_usd": 557467272,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-11",
+    "value_usd": 536531611,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2023-12",
+    "value_usd": 550236284,
+    "edition": "IEM m2086 (Dec-2025 edition)"
+   },
+   {
+    "month": "2024-01",
+    "value_usd": 455298359,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-02",
+    "value_usd": 551155814,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-03",
+    "value_usd": 514929159,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-04",
+    "value_usd": 648057457,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-05",
+    "value_usd": 744438829,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-06",
+    "value_usd": 637925856,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-07",
+    "value_usd": 561522340,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-08",
+    "value_usd": 570779072,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-09",
+    "value_usd": 507148633,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-10",
+    "value_usd": 505973510,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-11",
+    "value_usd": 718837480,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2024-12",
+    "value_usd": 575671957,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-01",
+    "value_usd": 596248671,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-02",
+    "value_usd": 633489613,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-03",
+    "value_usd": 657865688,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-04",
+    "value_usd": 694524937,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-05",
+    "value_usd": 880253820,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-06",
+    "value_usd": 791707604,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-07",
+    "value_usd": 649297858,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-08",
+    "value_usd": 654006067,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-09",
+    "value_usd": 646640767,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-10",
+    "value_usd": 744467371,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-11",
+    "value_usd": 736567187,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2025-12",
+    "value_usd": 716183902,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-01",
+    "value_usd": 728873565,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-02",
+    "value_usd": 670870308,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-03",
+    "value_usd": 744033952,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-04",
+    "value_usd": 794138186,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-05",
+    "value_usd": 953836635,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-06",
+    "value_usd": 806388301,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-07",
+    "value_usd": 1067570379,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-08",
+    "value_usd": 795499521,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   },
+   {
+    "month": "2026-09",
+    "value_usd": 871419856,
+    "edition": "IEM m2096 (Oct-2026 edition)"
+   }
+  ]
+ },
+ "notes": [
+  "Ecuador CNA: 2023-01 to 2026-05 (41 months). CNA had not posted Jun-Oct 2026 files at retrieval (latest upload 2026-07-01 = May 2026). Values taken from the RESUMEN year x month tables; the side column series in the May-2026 and Dec-2025 files has a copy error for 2023-01 (shows another month's figure), while the year x month table matches the Dec-2024 file (209,188,250 lbs / $518,157,909.93), so the table was used.",
+  "Ecuador BCE (value only): 2023-01 to 2026-09. BCE 'Camaron' FOB is consistently ~8-13% above CNA dollars (different source/scope: BCE = SENAE customs, provisional, includes re-exports). Use it only as a separate value series to extend past May 2026; do not mix with CNA kg to compute prices."
+ ]
+}

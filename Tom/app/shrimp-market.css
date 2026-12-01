@@ -1,0 +1,5 @@
+/* Tôm › Bức tranh ngành: thẻ biểu đồ Chart.js (shrimp-market.js). */
+.shm-ctls{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.shm-ctls .ctl{margin:0!important}
+.shm-cv{position:relative;height:290px;width:100%}
+@media (max-width:640px){.shm-cv{height:250px}}
