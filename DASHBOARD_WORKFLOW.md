@@ -741,3 +741,10 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - Lúc tải: khung xám giữ chỗ có vệt sáng thay dòng "Đang tải…" (sector-boot.js, dien-boot.js); vẫn ẩn nội dung tới khi dựng xong để không lóe bố cục cũ.
 - Font: bỏ @import trong app/fin-success-theme.css; preconnect + `<link>` Inter ngay đầu `<head>`; bỏ Newsreader.
 - Bẫy khi thử ở khung trình duyệt ẩn: IntersectionObserver, rAF, content-visibility không chạy; `scroll-behavior:smooth` làm `scrollTo` đứng — dùng `behavior:'instant'`. File chưa có `?v=` bị cache — chạy prepare_release trước khi thử lại.
+
+## 59. Nguồn "WiData" thay "VNDirect" cho dữ liệu (02/12/2026; người dùng: dữ liệu lấy từ VNDirect cũng là của WiData)
+- `scripts/sector_package/source-label.js`, gắn bằng `python scripts/sync_source_label.py` (26 trang), rồi prepare_release.
+- Đổi chữ hiển thị lúc chạy (nút văn bản, title, aria-label), theo dõi nội dung dựng thêm bằng MutationObserver: "VNDirect", "VNDirect finfo", "VNDirect dstock" → "WiData". Liên kết dstock/finfo mang nhãn WiData bỏ đường dẫn.
+- Giữ nguyên trích báo cáo phân tích của Chứng khoán VNDirect: "… Update (VNDirect)", "VNDirect dự báo", "VNDirect sector report", "via VNDirect", "VNDirect BCDHCD…", "VNDirect dd/mm/yyyy".
+- Mã nguồn, tên script fetch, ghi chú trong data/ vẫn ghi VNDirect (đúng nơi gọi API); chỉ chữ hiển thị đổi. Chart mới: ghi nguồn "WiData" ngay từ đầu.
+- Bỏ mọi liên kết ra ngoài (02/12/2026, người dùng: "tất cả các link nguồn, chỉ để text, tuyệt đối kh để link gốc"): cũng trong `source-label.js`, mọi `<a>` trỏ host khác mất href/target thành chữ thường (.fs-nolink), kể cả nội dung dựng sau (MutationObserver theo dõi thêm thuộc tính href) và chặn bấm phòng khi chưa kịp gỡ. Liên kết nội bộ giữ nguyên. Không thêm link nguồn ra ngoài vào chart mới.

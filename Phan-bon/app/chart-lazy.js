@@ -11,7 +11,7 @@
   if (!window.Chart || !('IntersectionObserver' in window) || /[?&]lazy=0\b/.test(location.search)) return;
   const waiting = new Set();
   // Đo theo khung chứa: chart dựng lúc tab còn ẩn có canvas 0×0 cho tới lần dựng đầu.
-  const box = ch => ch.canvas.parentElement || ch.canvas;
+  const box = ch => (ch.canvas && ch.canvas.parentElement) || ch.canvas;
   const near = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > -innerHeight * 0.5 && r.top < innerHeight * 1.5; };
   const wake = ch => {
     if (!ch || !ch._fsWait) return;
@@ -24,7 +24,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) (e.target._fsCharts || []).forEach(wake); }), {rootMargin: '50% 0px 50% 0px'});
   // Dự phòng khi IntersectionObserver không báo (trang chạy nền, iframe bị ẩn): quét lại khi cuộn, bấm, đổi cỡ.
   let t = 0;
-  const sweep = () => { t = 0; waiting.forEach(ch => { if (near(box(ch))) wake(ch); }); };
+  const sweep = () => { t = 0; waiting.forEach(ch => { if (!ch.canvas) { waiting.delete(ch); return; } if (near(box(ch))) wake(ch); }); };
   const later = (ms = 120) => { if (!t && waiting.size) t = setTimeout(sweep, ms); };
   addEventListener('scroll', () => later(), {passive: true});
   addEventListener('resize', () => later());
@@ -35,7 +35,8 @@
     beforeInit(chart) { const b = box(chart); if (!near(b)) { chart._fsWait = true; waiting.add(chart); (b._fsCharts || (b._fsCharts = new Set())).add(chart); io.observe(b); } },
     beforeUpdate(chart) { return chart._fsWait ? false : undefined; },
     beforeRender(chart) { return chart._fsWait ? false : undefined; },
-    afterDestroy(chart) { waiting.delete(chart); const b = box(chart); b._fsCharts?.delete(chart); if (!b._fsCharts?.size) try { io.unobserve(b); } catch (_) {} }
+    // beforeDestroy: canvas còn gắn với chart (afterDestroy thì chart.canvas đã null).
+    beforeDestroy(chart) { waiting.delete(chart); if (!chart.canvas) return; const b = box(chart); b._fsCharts?.delete(chart); if (!b._fsCharts?.size) try { io.unobserve(b); } catch (_) {} }
   });
   // Ra lệnh dựng hết (vd. trước khi in, hoặc chức năng xuất ảnh cần mọi chart).
   const flush = () => [...waiting].forEach(ch => { ch._fsWait = false; waiting.delete(ch); try { ch.update('none'); } catch (_) {} });
