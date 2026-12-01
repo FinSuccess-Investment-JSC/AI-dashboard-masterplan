@@ -104,7 +104,7 @@ addEventListener('scroll', () => { if (dock) crumbText(activePane(), subBtns(sub
 document.addEventListener('click', () => later(80), true);
 addEventListener('hashchange', () => later(80));
 new MutationObserver(ms => { if (ms.some(m => m.type === 'attributes' || m.addedNodes.length)) later(200); }).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'aria-selected', 'class']});
-['oil:frame', 're:frame', 'sector:frame'].forEach(ev => addEventListener(ev, () => later(50)));
+['oil:frame', 're:frame', 'tx:frame', 'sector:frame'].forEach(ev => addEventListener(ev, () => later(50)));
 if (document.readyState === 'complete') later(400); else addEventListener('load', () => later(800));
 
 const css = `
