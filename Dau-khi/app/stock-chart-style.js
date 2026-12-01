@@ -115,7 +115,7 @@ const later = () => { if (!t) t = setTimeout(run, 180); };
 new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches?.('canvas,.card') || n.querySelector?.('canvas'))))) later(); }).observe(document.documentElement, {childList: true, subtree: true});
 // chart dựng trước khi module nạp: áp nét/font rồi vẽ lại
 const restyle = () => Object.values(Chart.instances || {}).forEach(ch => { try { ch.update('none'); } catch (e) {} });
-window.addEventListener('oil:frame', () => { later(); setTimeout(restyle, 300); });
+['oil:frame', 're:frame', 'tx:frame', 'sector:frame'].forEach(ev => window.addEventListener(ev, () => { later(); setTimeout(restyle, 300); }));
 if (document.readyState === 'complete') { run(); restyle(); } else window.addEventListener('load', () => { setTimeout(() => { run(); restyle(); }, 1900); });
 
 const css = `

@@ -9,6 +9,8 @@
 (() => {
 'use strict';
 if (window.OilNav) return; window.OilNav = true;
+// Tên ngành ở đầu đường dẫn: <script src="app/sector-nav.js" data-sector-name="…">; mặc định Dầu khí (02/12/2026: dùng chung cho BĐS dân dụng).
+const NAME = document.currentScript?.dataset.sectorName || 'Dầu khí';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -68,8 +70,14 @@ function refresh() {
   // tầng nhảy nhanh (02)
   const jump = $('.ol3-jump'), showJump = !!(jump && jump.offsetParent !== null || (jump && pane?.contains(jump) && !jump.closest('[hidden]')));
   if (jump && jump.parentElement !== jumpRow) jumpRow.append(jump);
+  // Thanh lọc của Tài chính ngành › 02 (.pf-cmp-filter, BĐS re-finance.js): dời vào dock để đứng yên khi cuộn (02/12/2026, người dùng).
+  const filt = $('.pf-cmp-filter');
+  if (filt && filt.parentElement !== jumpRow) { filt.dataset.onHome = filt.closest('.pp-pane,.of-pane,.pane-subpane')?.id || ''; jumpRow.append(filt); }
+  const filtOn = !!(filt && filt.dataset.onHome && document.getElementById(filt.dataset.onHome) && !document.getElementById(filt.dataset.onHome).hidden && pane?.contains(document.getElementById(filt.dataset.onHome)));
+  if (filt) filt.hidden = !filtOn;
   const listedOn = !!$('#of-mt14-listed:not([hidden])') && pane?.dataset.tab === 'mt14';
-  jumpRow.hidden = !(jump && listedOn);
+  if (jump) jump.hidden = !listedOn;
+  jumpRow.hidden = !((jump && listedOn) || filtOn);
   crumbText(pane, btns.find(isOn));
 }
 // 02/12/2026 (người dùng: "squeeze main tab & subtab" như ảnh Stock): dock thẳng mép và cùng bề rộng với khối thanh tab chính, sát ngay dưới.
@@ -87,7 +95,7 @@ function crumbText(pane, sub) {
   if (pane) { const hs = [...pane.querySelectorAll('.ol2-sec h3, .pp-head h2, .pf-sec .pp-ph h3, .card .chart-title, .sectionhead h2')].filter(h => h.offsetParent !== null && !h.closest('[hidden]'));
     hs.forEach(h => { if (h.getBoundingClientRect().top <= limit) cur = clean(h.textContent); }); }
   const tab = clean(activeTab()?.textContent), s = sub ? label(sub) : '';
-  const parts = ['Dầu khí', tab, s, cur && cur !== s ? cur.slice(0, 70) : ''].filter(Boolean);
+  const parts = [NAME, tab, s, cur && cur !== s ? cur.slice(0, 70) : ''].filter(Boolean);
   const html = parts.map((x, i) => `<span class="${i === parts.length - 1 ? 'cur' : ''}">${esc(x)}</span>`).join('<i>›</i>');
   if (crumb.innerHTML !== html) crumb.innerHTML = html;
 }
@@ -96,10 +104,11 @@ addEventListener('scroll', () => { if (dock) crumbText(activePane(), subBtns(sub
 document.addEventListener('click', () => later(80), true);
 addEventListener('hashchange', () => later(80));
 new MutationObserver(ms => { if (ms.some(m => m.type === 'attributes' || m.addedNodes.length)) later(200); }).observe(document.documentElement, {subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'aria-selected', 'class']});
-addEventListener('oil:frame', () => later(50));
+['oil:frame', 're:frame', 'tx:frame', 'sector:frame'].forEach(ev => addEventListener(ev, () => later(50)));
 if (document.readyState === 'complete') later(400); else addEventListener('load', () => later(800));
 
 const css = `
+.pv-tcard{display:none!important}/* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng số vận hành / bán hàng & quỹ đất (Dầu khí, BĐS); ẩn, không xóa */
 .majorpane .ov-nav,.majorpane .pp-nav{display:none!important}
 .on-dock{align-self:flex-start;box-sizing:border-box;position:sticky;top:var(--on-top,56px);z-index:40;margin:0 0 10px;padding:6px 0 6px;background:var(--bg,#f6f7fb);display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
 .on-crumb{display:flex;align-items:center;gap:6px;min-height:20px;font:600 12px Inter,Arial,sans-serif;color:#596272;overflow:hidden;white-space:nowrap}
@@ -110,6 +119,7 @@ const css = `
 .on-jump .ol3-jump{position:static!important;margin:0!important;padding:0!important;background:none!important;display:inline-flex!important;flex-wrap:wrap;gap:2px!important;padding:2px!important;background:#F1F3F9!important;border-radius:9px}
 .on-jump .ol3-jump button{border:0!important;background:transparent!important;color:#5B6478!important;border-radius:7px!important;padding:5px 11px!important;font:600 12px Inter,Arial,sans-serif!important}
 .on-jump .ol3-jump button[aria-current=true]{background:#fff!important;color:#1D2678!important;box-shadow:0 1px 3px rgba(16,24,64,.14)}
+.on-jump .pf-cmp-filter{margin:0!important;padding:4px 8px!important;box-shadow:none!important}.on-jump .pf-cmp-filter[hidden]{display:none!important}.on-jump{align-self:stretch}
 .on-jump .ol3-jump .ol3-sep,.on-jump .ol3-jump .ol3-tab{display:none!important}
 .on-layout{display:inline-flex;align-self:center;margin-left:8px;padding:2px;border:1px solid #dce1e9;border-radius:10px;background:#fff;flex:0 0 auto}
 .on-layout button{height:28px;padding:0 10px;border:0;border-radius:8px;background:none;color:#596272;font:600 12.5px Inter,Arial,sans-serif;cursor:pointer}
