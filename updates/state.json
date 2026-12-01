@@ -733,10 +733,9 @@
    "attempts": 1
   },
   "port.wi.portwatch": {
-   "lastAttempt": "2026-11-30T09:14:10+07:00",
-   "lastError": "Wi: wi_data_industry đổi tên wi_data_industry_supply_and_demand, builder báo thiếu portwatch_vn; giữ số PortWatch cũ (macro/BDI/sector khác đã cập nhật)",
-   "attempts": 16,
-   "stuck": true
+   "lastAttempt": "2026-12-01T09:13:14+07:00",
+   "lastSuccess": "2026-12-01T09:13:14+07:00",
+   "lastNote": "PortWatch tháng mới nhất 10/2026 (container xuất 2,48 / nhập 2,65 triệu tấn); contract đổi sang wi_data_industry_supply_and_demand"
   },
   "port.price-margin": {
    "lastAttempt": "2026-11-26T13:02:51+07:00",
@@ -744,9 +743,9 @@
    "lastNote": "Mở vanban.chinhphu.vn trang 1 (văn bản 15–24/11/2026): không có văn bản khung giá dịch vụ cảng biển mới (chỉ TT 71/2026/TT-BCT về phân hạng trung tâm logistics). Chưa có số công suất bến mới. Không sửa trang."
   },
   "shipping.wi.fearnleys": {
-   "lastAttempt": "2026-11-30T09:14:10+07:00",
-   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys 30/11; các khối macro/BDI/Brent khác đã cập nhật",
-   "attempts": 16,
+   "lastAttempt": "2026-12-01T09:13:14+07:00",
+   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys (gọi lại 01/12); giữ số cũ",
+   "attempts": 17,
    "stuck": true
   },
   "shipping.derived": {
@@ -6383,31 +6382,6 @@
    "signals": []
   },
   {
-   "id": "port.wi.portwatch",
-   "tier": "B",
-   "title": "Wi: PortWatch cấp quốc gia, hàng container xuất/nhập qua cảng VN (tháng)",
-   "since": "2026-11-05T14:20:04+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị",
-    "lịch 06/11 07:00",
-    "lịch 07/11 07:00",
-    "lịch 08/11 07:00",
-    "lịch 09/11 07:00",
-    "lịch 10/11 07:00",
-    "lịch 11/11 07:00",
-    "lịch 12/11 07:00",
-    "lịch 13/11 07:00",
-    "lịch 14/11 07:00",
-    "lịch 15/11 07:00",
-    "lịch 16/11 07:00",
-    "lịch 17/11 07:00",
-    "lịch 18/11 07:00",
-    "lịch 19/11 07:00",
-    "lịch 20/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "shipping.wi.fearnleys",
    "tier": "B",
    "title": "Wi: Fearnleys TC 1 năm, giá tàu cũ/đóng mới, VLCC MEG",
@@ -6758,5 +6732,5 @@
    ]
   }
  ],
- "updatedAt": "2026-11-30T10:04:06+07:00"
+ "updatedAt": "2026-12-01T09:13:14+07:00"
 }

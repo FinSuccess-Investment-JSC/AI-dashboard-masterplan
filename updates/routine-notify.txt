@@ -1,6 +1,5 @@
-Routine Wi 30/11: Bank daily cập nhật 9/11 file (TPCP, tỷ giá, lãi suất huy động tới 30/11; P/E NH tới 27/11).
-Bank monthly: forecast GDP/FX, TPDN mua lại tới 25/11 cập nhật.
-Vẫn lỗi: gbond_primary_auctions (thiếu winning_yield), macro_forecast_rates_credit (thiếu scenario) - giữ số cũ.
-Cảng: macro, BDI cập nhật; PortWatch chưa (tool Wi đổi tên wi_data_industry_supply_and_demand, cần sửa contract/builder).
-Vận tải biển: BDI/BDTI/BCTI/Brent tới 27-30/11; Fearnleys Wi trả 404.
+Routine Wi 01/12: port.wi.portwatch cập nhật, PortWatch VN mới nhất tháng 10/2026 (container xuất 2,48 / nhập 2,65 triệu tấn).
+Wi đã đổi tên tool wi_data_industry -> wi_data_industry_supply_and_demand; đã sửa data/port-wi-contract.json.
+shipping.wi.fearnleys LỖI: Wi vẫn trả 404 cho cả 19 chỉ tiêu Fearnleys; giữ số cũ, cần người dùng xem.
+Test có 5 FAIL/12 ERROR sẵn có từ trước (evidence port/textile, module thiếu), không do lượt này.
 Chưa kiểm giao diện bằng trình duyệt.
