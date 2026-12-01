@@ -1,0 +1,1433 @@
+{
+ "updated": "2026-12-01",
+ "companies": [
+  {
+   "ticker": "PVT",
+   "name": "Tổng CTCP Vận tải Dầu khí (PVTrans)",
+   "as_of": "31/12/2025",
+   "scope": "Hợp nhất toàn Tổng công ty (gồm PVP, GSP và các công ty con khác): 56 tàu sở hữu + 9 tàu thuê trần = 65 tàu. Số mới hơn: 68 tàu sở hữu và quản lý (14/08/2026, báo chí); Vietcap 59 tàu / 1.802 nghìn DWT cuối 9/2026, không gồm thuê trần.",
+   "total_count": 65,
+   "total_dwt": null,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "BCTN 2025 PVTrans: bảng SL tàu sở hữu đến năm 2025 và câu sở hữu 56 tàu, thuê Bareboat 09 tàu",
+     "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "BCTN chỉ nói tổng trọng tải vượt mốc 2 triệu DWT nên total_dwt để trống. Không có danh sách từng tàu; chỉ có số đếm theo phân khúc (counts)."
+  },
+  {
+   "ticker": "PVP",
+   "name": "CTCP Vận tải Dầu khí Thái Bình Dương (PVTrans Pacific)",
+   "as_of": "29/10/2026",
+   "scope": "Tàu sở hữu: 3 tàu vận tải + 1 kho nổi FSO (FSO không tính vào total_count). BCTN PVT ghi Pacific sở hữu và quản lý 06 tàu (gồm 2 Aframax quản lý hộ, không thuộc PVP).",
+   "total_count": 3,
+   "total_dwt": 206221,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "BCTN 2025 PVP",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___pvp___bao_cao_thuong_nien_nam_2025_signed.pdf",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "ACBS cập nhật PVP 29/10/2026, bảng Đội tàu PVP",
+     "url": "https://static.fireant.vn/reports/content/85318",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "total_dwt = cộng 3 tàu theo bảng ACBS (105.465 + 50.058 + 50.698); BCTN ghi hơn 206.000 DWT. Chưa thấy tàu nào trong KH đầu tư 2026 được nhận."
+  },
+  {
+   "ticker": "GSP",
+   "name": "CTCP Vận tải Sản phẩm Khí Quốc tế (Gas Shipping)",
+   "as_of": "04/04/2026",
+   "scope": "Tàu sở hữu: 11 tàu theo BCTN 2025, ĐÃ GỒM tàu LPG mã GSP-GAS-06/25 dự kiến nhận Q2/2026 (chưa thấy tin xác nhận đã nhận). Có thuê định hạn thêm nhưng không nêu số.",
+   "total_count": 11,
+   "total_dwt": 73000,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "BCTN 2025 Gas Shipping, mục Đội tàu (thẻ thông số từng tàu)",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "BCTN 2025 PVTrans, đoạn Gas Shipping",
+     "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "Khoảng 73.000 DWT; cộng 11 thẻ tàu = 72.681 DWT. BCTN PVT ghi 10 tàu tại 31/12/2025 (chưa tính tàu thứ 11)."
+  },
+  {
+   "ticker": "VTO",
+   "name": "CTCP Vận tải Xăng dầu Vitaco",
+   "as_of": "09/2026",
+   "scope": "10 tàu đang khai thác theo infographic VDSC (nguồn: VTO, VDSC tổng hợp); không tách sở hữu / thuê.",
+   "total_count": 10,
+   "total_dwt": 161010,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "VDSC báo cáo VTO 09/2026, mục Nền tảng đội tàu hiện hữu",
+     "url": "https://static.fireant.vn/reports/content/84886",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "Không tìm được danh sách từng tàu có nguồn tin cậy; chỉ có counts theo cỡ."
+  },
+  {
+   "ticker": "VIP",
+   "name": "CTCP Vận tải Xăng dầu VIPCO",
+   "as_of": "03/07/2025",
+   "scope": "4 tàu sở hữu (cho PG Tanker thuê định hạn). HĐQT 29/10/2026 duyệt đóng mới 2 tàu MR, chưa giao; chưa thấy CBTT mua/bán tàu sau ngày này.",
+   "total_count": 4,
+   "total_dwt": 150727,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "BVSC báo cáo lần đầu VIP 02/2025, bảng Đội tàu VIP",
+     "url": "https://www.bvsc.com.vn/media/lo5njtei/bvsc-b%C3%A1o-c%C3%A1o-l%E1%BA%A7n-%C4%91%E1%BA%A7u-vip-022025.pdf",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "FPTS báo cáo định giá lần đầu VIP 03/07/2025",
+     "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/CHIPNBAO_CAO_DINH_GIA_LAN_DAU_VIP_73cbe040.pdf",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "Trang vipco.petrolimex.com.vn ghi 177.799 DWT (trang cũ, lệch), không dùng."
+  },
+  {
+   "ticker": "VOS",
+   "name": "CTCP Vận tải biển Việt Nam (Vosco)",
+   "as_of": "31/12/2025",
+   "scope": "18 tàu, gồm cả tàu thuê trần (nguồn không tách sở hữu / thuê): 12 hàng khô, 4 dầu sản phẩm, 2 container.",
+   "total_count": 18,
+   "total_dwt": 670000,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "Báo Đầu tư: Vosco muốn đóng 2 tàu mới",
+     "url": "https://baodautu.vn/vosco-muon-dong-2-tau-moi-voi-so-tien-dau-tu-toi-da-104-trieu-usd-d569934.html",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "Mekong ASEAN 14/04/2026: cơ cấu đội tàu",
+     "url": "https://mekongasean.vn/vosco-muon-dau-tu-khoang-104-trieu-usd-dong-2-tau-moi-54013.html",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "vosco.vn: Đội tàu hàng khô",
+     "url": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "vosco.vn: Đội tàu dầu",
+     "url": "https://www.vosco.vn/vi/a/doi-tau-dau-114",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "vosco.vn: Đội tàu container",
+     "url": "https://www.vosco.vn/vi/a/doi-tau-container-115",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "Khoảng 670 nghìn DWT (làm tròn). Trang web chỉ có tên tàu, không có DWT / năm đóng từng tàu (trừ 2 tàu dầu có năm đóng)."
+  },
+  {
+   "ticker": "VNA",
+   "name": "CTCP Vận tải biển Vinaship",
+   "as_of": "11/10/2026",
+   "scope": "Tàu sở hữu sau khi bán Mỹ Hưng (giao 11/10/2026): Vinaship Amity, Vinaship Harmony, Vinaship Unity. Chưa có nguồn nào công bố tổng số tàu / DWT sau ngày này.",
+   "total_count": null,
+   "total_dwt": null,
+   "total_teu": null,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "vinaship.com.vn: Đội tàu",
+     "url": "https://vinaship.com.vn/category/doi-tau/",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "CBTT bán tàu Mỹ Hưng 12/10/2026",
+     "url": "https://vinaship.com.vn/cong-bo-thong-tin-ban-tau-my-hung/",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "Đếm danh sách = 3 tàu, cộng DWT = 88.940 (tự tính, không phải số công bố) nên để trống tổng. Số công bố gần nhất: 4 tàu / 76.230 DWT (07/04/2026), đã cũ."
+  },
+  {
+   "ticker": "HAH",
+   "name": "CTCP Vận tải và Xếp dỡ Hải An",
+   "as_of": "10/2026",
+   "scope": "20 tàu / 33.100 TEU = 18 tàu Hải An + 2 tàu liên doanh Hải An Green (HAH 40%) theo VNDIRECT 26/10/2026. BSC 07/10/2026 liệt kê 21 tàu / 35.791 TEU (thêm Buxmelody của liên doanh).",
+   "total_count": 20,
+   "total_dwt": null,
+   "total_teu": 33100,
+   "total_cbm": null,
+   "sources": [
+    {
+     "title": "VNDIRECT cập nhật HAH 26/10/2026",
+     "url": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-27/HAH_BCCap_nhat_27.pdf",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "BSC HAH 07/10/2026, Bảng 3 Thống kê đội tàu tháng 5/2026",
+     "url": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+     "opened_at": "2026-12-01"
+    },
+    {
+     "title": "BCTN 2025 HAH",
+     "url": "https://static2.vietstock.vn/vietstock/2026/3/9/20260306___hah___bao_cao_thuong_nien_nam_2025.pdf",
+     "opened_at": "2026-12-01"
+    }
+   ],
+   "note": "Danh sách từng tàu lấy từ BSC; BSC gắn nhãn LDLK cho ANBIEN Bay, ANBIEN Sky (liên kết An Biên) và Green Park, Green Time, Buxmelody (liên doanh Hải An Green)."
+  }
+ ],
+ "vessels": [
+  {
+   "owner_ticker": "PVP",
+   "name": "Apollo",
+   "segment": "crude",
+   "class": "Aframax",
+   "built": null,
+   "dwt": 105465,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "29/10/2026",
+   "src": "https://static.fireant.vn/reports/content/85318",
+   "note": "ACBS: tuổi 20 năm; BCTN 2025: bước sang tuổi 20. Cho thuê định hạn."
+  },
+  {
+   "owner_ticker": "PVP",
+   "name": "Pacific Era",
+   "segment": "product",
+   "class": "MR",
+   "built": null,
+   "dwt": 50058,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "29/10/2026",
+   "src": "https://static.fireant.vn/reports/content/85318",
+   "note": "ACBS: tuổi 18 năm; khai thác trong pool Maersk Tankers."
+  },
+  {
+   "owner_ticker": "PVP",
+   "name": "Pacific Pride",
+   "segment": "product",
+   "class": "MR",
+   "built": null,
+   "dwt": 50698,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "29/10/2026",
+   "src": "https://static.fireant.vn/reports/content/85318",
+   "note": "ACBS: tuổi 17 năm."
+  },
+  {
+   "owner_ticker": "PVP",
+   "name": "PVN Dai Hung Queen",
+   "segment": "offshore",
+   "class": "FSO",
+   "built": null,
+   "dwt": 104518,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "29/10/2026",
+   "src": "https://static.fireant.vn/reports/content/85318",
+   "note": "Kho nổi FSO mỏ Đại Hùng, không phải tàu vận tải. ACBS: tuổi 11 năm."
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Sài Gòn Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 2999,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9143130; Watanabe; nội địa và Đông Nam Á"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Cửu Long Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 2999,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9143142; Watanabe"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Việt Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 1601,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9046875; nội địa"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Hồng Hà Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 1601,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9046887; nội địa"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Thăng Long Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 4002,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9343704"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Đà Nẵng Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 4771,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9388429"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Hải Phòng Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": 2010,
+   "dwt": 5189,
+   "teu": null,
+   "cbm": 5000,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9523809; DWT theo BCTN GSP 2025; năm đóng 2010 (Nhật), sức chở khoảng 5.000 CBM, nhận 09/09/2024 theo PetroTimes đăng lại trên stockbiz 12/09/2024 | nguồn năm đóng/CBM: https://stockbiz.vn/tin-tuc/gas-shipping-tiep-nhan-tau-moi-nang-cao-nang-luc-tre-hoa-doi-tau/28091185"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Phoenix Gas",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 5002,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9507740; nhận năm 2025; BCTN PVT: tàu LPG 5.000 CBM"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "GSP-GAS-06/25 (mã dự án tàu LPG)",
+   "segment": "lpg",
+   "class": "LPG coaster",
+   "built": null,
+   "dwt": 4752,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9713557; BCTN: nhận trong Q2/2026, chưa thấy tin xác nhận đã nhận; BCTN PVT: tàu LPG khoảng 5.000 CBM"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Shamrock Jupiter",
+   "segment": "chemical",
+   "class": "Handy (~20.000 DWT)",
+   "built": null,
+   "dwt": 19837,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9416082; công ty gọi là tàu dầu/hóa chất. Mục lịch sử cùng BCTN ghi 19.387 DWT (lệch thẻ tàu)"
+  },
+  {
+   "owner_ticker": "GSP",
+   "name": "Aquarius",
+   "segment": "chemical",
+   "class": "Handy (~20.000 DWT)",
+   "built": null,
+   "dwt": 19928,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "note": "IMO 9393008; công ty gọi là tàu dầu/hóa chất"
+  },
+  {
+   "owner_ticker": "VIP",
+   "name": "Petrolimex 15",
+   "segment": "product",
+   "class": "Handy",
+   "built": 1999,
+   "dwt": 17961,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "02/2025",
+   "src": "https://www.bvsc.com.vn/media/lo5njtei/bvsc-b%C3%A1o-c%C3%A1o-l%E1%BA%A7n-%C4%91%E1%BA%A7u-vip-022025.pdf",
+   "note": "Cho PG Tanker (công ty mẹ) thuê định hạn. Cỡ xếp theo DWT (dưới 25.000), không phải nhãn của công ty."
+  },
+  {
+   "owner_ticker": "VIP",
+   "name": "Petrolimex 16",
+   "segment": "product",
+   "class": "MR",
+   "built": 2004,
+   "dwt": 46732,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "02/2025",
+   "src": "https://www.bvsc.com.vn/media/lo5njtei/bvsc-b%C3%A1o-c%C3%A1o-l%E1%BA%A7n-%C4%91%E1%BA%A7u-vip-022025.pdf",
+   "note": "Cho PG Tanker (công ty mẹ) thuê định hạn."
+  },
+  {
+   "owner_ticker": "VIP",
+   "name": "Petrolimex 18",
+   "segment": "product",
+   "class": "MR",
+   "built": 2007,
+   "dwt": 40092,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "02/2025",
+   "src": "https://www.bvsc.com.vn/media/lo5njtei/bvsc-b%C3%A1o-c%C3%A1o-l%E1%BA%A7n-%C4%91%E1%BA%A7u-vip-022025.pdf",
+   "note": "Cho PG Tanker (công ty mẹ) thuê định hạn."
+  },
+  {
+   "owner_ticker": "VIP",
+   "name": "Petrolimex 21",
+   "segment": "product",
+   "class": "MR",
+   "built": 2010,
+   "dwt": 45942,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "02/2025",
+   "src": "https://www.bvsc.com.vn/media/lo5njtei/bvsc-b%C3%A1o-c%C3%A1o-l%E1%BA%A7n-%C4%91%E1%BA%A7u-vip-022025.pdf",
+   "note": "Cho PG Tanker (công ty mẹ) thuê định hạn."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Blue Star",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Lan Ha",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Lucky Star",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Starlight",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Defender",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Jubilant",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Sky",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT. ĐHĐCĐ 2026 dự kiến thanh lý trong năm 2026."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Sunlight",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Prosper",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Sunrise",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Vosco Trader",
+   "segment": "bulk",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-hang-kho-113",
+   "note": "Tên từ trang Đội tàu hàng khô; trang không nêu DWT, năm đóng, sở hữu hay thuê trần. Đội hàng khô 13.316 - 58.215 DWT."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Đại Phú",
+   "segment": "product",
+   "class": "MR",
+   "built": 2006,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-dau-114",
+   "note": "IMO 9337303, cờ Việt Nam; trang chỉ nêu đội tàu dầu cỡ 47.000 và 50.000 DWT, không nêu từng tàu; sở hữu / thuê không nêu."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Đại Quang",
+   "segment": "product",
+   "class": "MR",
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-dau-114",
+   "note": "trang chỉ nêu đội tàu dầu cỡ 47.000 và 50.000 DWT, không nêu từng tàu; sở hữu / thuê không nêu."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Đại Vinh",
+   "segment": "product",
+   "class": "MR",
+   "built": 2018,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-dau-114",
+   "note": "IMO 9827970, cờ Panama; trang ghi 18-10-2018; trang chỉ nêu đội tàu dầu cỡ 47.000 và 50.000 DWT, không nêu từng tàu; sở hữu / thuê không nêu."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Đại Thành",
+   "segment": "product",
+   "class": "MR",
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-dau-114",
+   "note": "IMO 9397042, cờ Panama; trang chỉ nêu đội tàu dầu cỡ 47.000 và 50.000 DWT, không nêu từng tàu; sở hữu / thuê không nêu."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Fortune Freighter",
+   "segment": "container",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-container-115",
+   "note": "Trang không nêu TEU, năm đóng, sở hữu."
+  },
+  {
+   "owner_ticker": "VOS",
+   "name": "Fortune Navigator",
+   "segment": "container",
+   "class": null,
+   "built": null,
+   "dwt": null,
+   "teu": null,
+   "cbm": null,
+   "ownership": null,
+   "as_of": "01/12/2026",
+   "src": "https://www.vosco.vn/vi/a/doi-tau-container-115",
+   "note": "Trang không nêu TEU, năm đóng, sở hữu."
+  },
+  {
+   "owner_ticker": "VNA",
+   "name": "Vinaship Amity",
+   "segment": "bulk",
+   "class": "Handysize",
+   "built": 2010,
+   "dwt": 32550,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "11/10/2026",
+   "src": "https://vinaship.com.vn/category/doi-tau/",
+   "note": "Tên cũ SEA SAPPHIRE. Web ghi về Vinaship 04/2025 nhưng báo Q2/2026 nói mới mua, nghi web gõ nhầm năm."
+  },
+  {
+   "owner_ticker": "VNA",
+   "name": "Vinaship Harmony",
+   "segment": "bulk",
+   "class": "Handysize",
+   "built": 2010,
+   "dwt": 28201,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "11/10/2026",
+   "src": "https://vinaship.com.vn/category/doi-tau/",
+   "note": "Tên cũ BRIGHT HOPE; về Vinaship 11/2025."
+  },
+  {
+   "owner_ticker": "VNA",
+   "name": "Vinaship Unity",
+   "segment": "bulk",
+   "class": "Handysize",
+   "built": 2012,
+   "dwt": 28189,
+   "teu": null,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "11/10/2026",
+   "src": "https://vinaship.com.vn/category/doi-tau/",
+   "note": "Tàu hàng rời / chở gỗ; về Vinaship 12/2024."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Park",
+   "segment": "container",
+   "class": "<1000",
+   "built": 2000,
+   "dwt": null,
+   "teu": 787,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Time",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2001,
+   "dwt": null,
+   "teu": 1032,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Bell",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2003,
+   "dwt": null,
+   "teu": 1200,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Link",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2010,
+   "dwt": null,
+   "teu": 1060,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Mind",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2012,
+   "dwt": null,
+   "teu": 1794,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN View",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2009,
+   "dwt": null,
+   "teu": 1577,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN East",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2008,
+   "dwt": null,
+   "teu": 1702,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN West",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2007,
+   "dwt": null,
+   "teu": 1740,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN City",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2008,
+   "dwt": null,
+   "teu": 1577,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "ANBIEN Bay",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2008,
+   "dwt": null,
+   "teu": 1708,
+   "cbm": null,
+   "ownership": "jv",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "BSC gắn nhãn LDLK (liên kết An Biên); VNDIRECT tính trong 18 tàu Hải An."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Rose",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2008,
+   "dwt": null,
+   "teu": 1708,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Alfa",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2021,
+   "dwt": null,
+   "teu": 1781,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Beta",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2021,
+   "dwt": null,
+   "teu": 1781,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "ANBIEN Sky",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2021,
+   "dwt": null,
+   "teu": 1781,
+   "cbm": null,
+   "ownership": "jv",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "BSC gắn nhãn LDLK (liên kết An Biên); VNDIRECT tính trong 18 tàu Hải An."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Opus",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2021,
+   "dwt": null,
+   "teu": 1781,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Gama",
+   "segment": "container",
+   "class": "3000-4999",
+   "built": 2007,
+   "dwt": null,
+   "teu": 3500,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Zeta",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2010,
+   "dwt": null,
+   "teu": 1700,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "HAIAN Iris",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2011,
+   "dwt": null,
+   "teu": 1024,
+   "cbm": null,
+   "ownership": "owned",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Năm đóng, TEU theo BSC. owned = không có nhãn LDLK trong bảng BSC; BSC không tách sở hữu / thuê. HAH cho thuê định hạn khoảng 12 tàu, tự khai thác 8 tàu (elibook 11/06/2026)."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "Green Park",
+   "segment": "container",
+   "class": "1000-1999",
+   "built": 2009,
+   "dwt": null,
+   "teu": 1060,
+   "cbm": null,
+   "ownership": "jv",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Liên doanh Hải An Green Shipping Lines (HAH 40%, VSC 60%); nhận T4-T5/2026."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "Green Time",
+   "segment": "container",
+   "class": "2000-2999",
+   "built": 2011,
+   "dwt": null,
+   "teu": 2798,
+   "cbm": null,
+   "ownership": "jv",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Liên doanh Hải An Green Shipping Lines (HAH 40%, VSC 60%); nhận T4-T5/2026."
+  },
+  {
+   "owner_ticker": "HAH",
+   "name": "Buxmelody",
+   "segment": "container",
+   "class": "2000-2999",
+   "built": 2008,
+   "dwt": null,
+   "teu": 2702,
+   "cbm": null,
+   "ownership": "jv",
+   "as_of": "05/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-09/X_Alpha_HAH_58900_12_Dung_truoc_chu_ky_mo_rong_doi_tau_.pdf",
+   "note": "Liên doanh Hải An Green. BSC: nhận T8/2026; VNDIRECT 26/10/2026: dự kiến nhận 11/2026, chưa chắc đã vào đội tàu."
+  }
+ ],
+ "counts": [
+  {
+   "ticker": "PVT",
+   "segment": "crude",
+   "value": 4,
+   "ownership_scope": "hợp nhất PVT, chỉ tàu SỞ HỮU (gồm cả tàu của PVP, GSP; không gồm 9 tàu thuê trần)",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Bảng SL tàu sở hữu đến năm 2025: Vận tải dầu thô 4, Vận tải dầu sản phẩm 8, Vận tải hóa chất 16, Vận tải LPG 16, Vận tải hàng rời 11, FSO/FPSO 1, Tổng cộng 56"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "product",
+   "value": 8,
+   "ownership_scope": "hợp nhất PVT, chỉ tàu SỞ HỮU (gồm cả tàu của PVP, GSP; không gồm 9 tàu thuê trần)",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Bảng SL tàu sở hữu đến năm 2025: Vận tải dầu thô 4, Vận tải dầu sản phẩm 8, Vận tải hóa chất 16, Vận tải LPG 16, Vận tải hàng rời 11, FSO/FPSO 1, Tổng cộng 56"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "chemical",
+   "value": 16,
+   "ownership_scope": "hợp nhất PVT, chỉ tàu SỞ HỮU (gồm cả tàu của PVP, GSP; không gồm 9 tàu thuê trần)",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Bảng SL tàu sở hữu đến năm 2025: Vận tải dầu thô 4, Vận tải dầu sản phẩm 8, Vận tải hóa chất 16, Vận tải LPG 16, Vận tải hàng rời 11, FSO/FPSO 1, Tổng cộng 56"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "lpg",
+   "value": 16,
+   "ownership_scope": "hợp nhất PVT, chỉ tàu SỞ HỮU (gồm cả tàu của PVP, GSP; không gồm 9 tàu thuê trần)",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Bảng SL tàu sở hữu đến năm 2025: Vận tải dầu thô 4, Vận tải dầu sản phẩm 8, Vận tải hóa chất 16, Vận tải LPG 16, Vận tải hàng rời 11, FSO/FPSO 1, Tổng cộng 56"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "bulk",
+   "value": 11,
+   "ownership_scope": "hợp nhất PVT, chỉ tàu SỞ HỮU (gồm cả tàu của PVP, GSP; không gồm 9 tàu thuê trần)",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Bảng SL tàu sở hữu đến năm 2025: Vận tải dầu thô 4, Vận tải dầu sản phẩm 8, Vận tải hóa chất 16, Vận tải LPG 16, Vận tải hàng rời 11, FSO/FPSO 1, Tổng cộng 56"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "offshore",
+   "value": 1,
+   "ownership_scope": "hợp nhất PVT, chỉ tàu SỞ HỮU (gồm cả tàu của PVP, GSP; không gồm 9 tàu thuê trần)",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Bảng SL tàu sở hữu đến năm 2025: Vận tải dầu thô 4, Vận tải dầu sản phẩm 8, Vận tải hóa chất 16, Vận tải LPG 16, Vận tải hàng rời 11, FSO/FPSO 1, Tổng cộng 56"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "bareboat_in_all",
+   "value": 9,
+   "ownership_scope": "tàu thuê trần, hợp nhất, không tách phân khúc",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "Tính đến hết năm 2025, PVTrans sở hữu 56 tàu và thuê Bareboat 09 tàu."
+  },
+  {
+   "ticker": "PVT",
+   "segment": "crude",
+   "value": 3,
+   "ownership_scope": "derived: PVT mẹ + công ty con chưa niêm yết/không phải PVP, GSP; chỉ tàu sở hữu; số SUY RA bằng phép trừ, không phải số công bố",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "TỰ TÍNH: bảng sở hữu hợp nhất PVT trừ PVP (Apollo Aframax; Pacific Era, Pacific Pride MR; FSO Dai Hung Queen theo BCTN PVP) trừ GSP (sở hữu 05 LPG 3.500 CBM + 03 LPG 5.000 CBM + 02 hóa chất 20.000 DWT tại 31/12/2025 theo BCTN PVT)"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "product",
+   "value": 6,
+   "ownership_scope": "derived: PVT mẹ + công ty con chưa niêm yết/không phải PVP, GSP; chỉ tàu sở hữu; số SUY RA bằng phép trừ, không phải số công bố",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "TỰ TÍNH: bảng sở hữu hợp nhất PVT trừ PVP (Apollo Aframax; Pacific Era, Pacific Pride MR; FSO Dai Hung Queen theo BCTN PVP) trừ GSP (sở hữu 05 LPG 3.500 CBM + 03 LPG 5.000 CBM + 02 hóa chất 20.000 DWT tại 31/12/2025 theo BCTN PVT)"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "chemical",
+   "value": 14,
+   "ownership_scope": "derived: PVT mẹ + công ty con chưa niêm yết/không phải PVP, GSP; chỉ tàu sở hữu; số SUY RA bằng phép trừ, không phải số công bố",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "TỰ TÍNH: bảng sở hữu hợp nhất PVT trừ PVP (Apollo Aframax; Pacific Era, Pacific Pride MR; FSO Dai Hung Queen theo BCTN PVP) trừ GSP (sở hữu 05 LPG 3.500 CBM + 03 LPG 5.000 CBM + 02 hóa chất 20.000 DWT tại 31/12/2025 theo BCTN PVT)"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "lpg",
+   "value": 8,
+   "ownership_scope": "derived: PVT mẹ + công ty con chưa niêm yết/không phải PVP, GSP; chỉ tàu sở hữu; số SUY RA bằng phép trừ, không phải số công bố",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "TỰ TÍNH: bảng sở hữu hợp nhất PVT trừ PVP (Apollo Aframax; Pacific Era, Pacific Pride MR; FSO Dai Hung Queen theo BCTN PVP) trừ GSP (sở hữu 05 LPG 3.500 CBM + 03 LPG 5.000 CBM + 02 hóa chất 20.000 DWT tại 31/12/2025 theo BCTN PVT)"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "bulk",
+   "value": 11,
+   "ownership_scope": "derived: PVT mẹ + công ty con chưa niêm yết/không phải PVP, GSP; chỉ tàu sở hữu; số SUY RA bằng phép trừ, không phải số công bố",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "TỰ TÍNH: bảng sở hữu hợp nhất PVT trừ PVP (Apollo Aframax; Pacific Era, Pacific Pride MR; FSO Dai Hung Queen theo BCTN PVP) trừ GSP (sở hữu 05 LPG 3.500 CBM + 03 LPG 5.000 CBM + 02 hóa chất 20.000 DWT tại 31/12/2025 theo BCTN PVT)"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "offshore",
+   "value": 0,
+   "ownership_scope": "derived: PVT mẹ + công ty con chưa niêm yết/không phải PVP, GSP; chỉ tàu sở hữu; số SUY RA bằng phép trừ, không phải số công bố",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "TỰ TÍNH: bảng sở hữu hợp nhất PVT trừ PVP (Apollo Aframax; Pacific Era, Pacific Pride MR; FSO Dai Hung Queen theo BCTN PVP) trừ GSP (sở hữu 05 LPG 3.500 CBM + 03 LPG 5.000 CBM + 02 hóa chất 20.000 DWT tại 31/12/2025 theo BCTN PVT)"
+  },
+  {
+   "ticker": "PVT",
+   "segment": "lpg",
+   "value": 2,
+   "ownership_scope": "trong đó tàu VLGC thuộc NVTrans (công ty con PVT, không phải GSP); sở hữu + quản lý",
+   "as_of": "31/12/2025",
+   "src": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1872467",
+   "quote": "NVTrans ... tổng cộng 19 chiếc, gồm: 02 tàu VLGC, 06 tàu LPG size 3.500 CBM, 03 tàu LPG size 5.000 CBM, 03 tàu hóa chất 20.000 DWT, 02 tàu hàng rời Supramax và 03 tàu hàng rời Handysize."
+  },
+  {
+   "ticker": "PVP",
+   "segment": "crude",
+   "value": 1,
+   "ownership_scope": "sở hữu",
+   "as_of": "29/10/2026",
+   "src": "https://static.fireant.vn/reports/content/85318",
+   "quote": "Apollo Aframax 105.465"
+  },
+  {
+   "ticker": "PVP",
+   "segment": "product",
+   "value": 2,
+   "ownership_scope": "sở hữu",
+   "as_of": "29/10/2026",
+   "src": "https://static.fireant.vn/reports/content/85318",
+   "quote": "Pacific Era Medium range (MR) 50.058; Pacific Pride MR 50.698"
+  },
+  {
+   "ticker": "PVP",
+   "segment": "offshore",
+   "value": 1,
+   "ownership_scope": "sở hữu (FSO)",
+   "as_of": "04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___pvp___bao_cao_thuong_nien_nam_2025_signed.pdf",
+   "quote": "Pacifc hiện đang sở hữu 03 tàu với tổng trọng tải hơn 206.000 DWT và 01 kho nổi FSO Dai Hung Queen."
+  },
+  {
+   "ticker": "GSP",
+   "segment": "lpg",
+   "value": 9,
+   "ownership_scope": "sở hữu, gồm 1 tàu dự kiến nhận Q2/2026",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "quote": "Hiện tại Gas Shipping sở hữu 11 tàu, trong đó 9 tàu vận tải LPG định áp có trọng tải từ 1.600 - 5.200 DWT"
+  },
+  {
+   "ticker": "GSP",
+   "segment": "chemical",
+   "value": 2,
+   "ownership_scope": "sở hữu",
+   "as_of": "04/04/2026",
+   "src": "https://static2.vietstock.vn/vietstock/2026/4/6/20260404___gsp___bao_cao_thuong_nien_2025.pdf",
+   "quote": "02 tàu dầu/hóa chất có trọng tải 20.000 DWT"
+  },
+  {
+   "ticker": "VTO",
+   "segment": "product",
+   "value": 3,
+   "ownership_scope": "đang khai thác, không tách sở hữu / thuê; cỡ Intermediate (tổng 46.201 DWT)",
+   "as_of": "09/2026",
+   "src": "https://static.fireant.vn/reports/content/84886",
+   "quote": "03 Intermediate tanker 46.201 DWT"
+  },
+  {
+   "ticker": "VTO",
+   "segment": "product",
+   "value": 2,
+   "ownership_scope": "đang khai thác; cỡ MR1 (tổng 80.133 DWT)",
+   "as_of": "09/2026",
+   "src": "https://static.fireant.vn/reports/content/84886",
+   "quote": "02 MR1 / Medium Range 80.133 DWT"
+  },
+  {
+   "ticker": "VTO",
+   "segment": "product",
+   "value": 5,
+   "ownership_scope": "đang khai thác; tàu nhỏ ven biển (tổng 34.676 DWT)",
+   "as_of": "09/2026",
+   "src": "https://static.fireant.vn/reports/content/84886",
+   "quote": "05 Small tanker ven biển 34.676 DWT"
+  },
+  {
+   "ticker": "VIP",
+   "segment": "product",
+   "value": 4,
+   "ownership_scope": "sở hữu",
+   "as_of": "03/07/2025",
+   "src": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/CHIPNBAO_CAO_DINH_GIA_LAN_DAU_VIP_73cbe040.pdf",
+   "quote": "Đội tàu của VIP gồm 4 tàu với tổng trọng tải 150.727 DWT."
+  },
+  {
+   "ticker": "VOS",
+   "segment": "bulk",
+   "value": 12,
+   "ownership_scope": "gồm thuê trần (nguồn không tách)",
+   "as_of": "14/04/2026",
+   "src": "https://mekongasean.vn/vosco-muon-dau-tu-khoang-104-trieu-usd-dong-2-tau-moi-54013.html",
+   "quote": "nhóm tàu hàng khô tiếp tục chiếm tỷ trọng lớn nhất với 12 chiếc, còn lại là 2 tàu container"
+  },
+  {
+   "ticker": "VOS",
+   "segment": "container",
+   "value": 2,
+   "ownership_scope": "gồm thuê trần (nguồn không tách)",
+   "as_of": "14/04/2026",
+   "src": "https://mekongasean.vn/vosco-muon-dau-tu-khoang-104-trieu-usd-dong-2-tau-moi-54013.html",
+   "quote": "còn lại là 2 tàu container"
+  },
+  {
+   "ticker": "VOS",
+   "segment": "product",
+   "value": 4,
+   "ownership_scope": "gồm thuê trần; suy từ 6 tàu sau khi thêm 2 tàu đóng mới; trang vosco.vn liệt kê đúng 4 tàu dầu",
+   "as_of": "14/04/2026",
+   "src": "https://mekongasean.vn/vosco-muon-dau-tu-khoang-104-trieu-usd-dong-2-tau-moi-54013.html",
+   "quote": "Sau khi hoàn tất đầu tư, đội tàu dầu sản phẩm của Vosco sẽ tăng lên 6 chiếc, nâng tổng quy mô đội tàu lên 20 chiếc."
+  },
+  {
+   "ticker": "HAH",
+   "segment": "container",
+   "value": 18,
+   "ownership_scope": "tàu Hải An (không gồm liên doanh Hải An Green)",
+   "as_of": "10/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-27/HAH_BCCap_nhat_27.pdf",
+   "quote": "nâng đội tàu của HAH lên 20 tàu với tổng công suất 33.100 TEU"
+  },
+  {
+   "ticker": "HAH",
+   "segment": "container",
+   "value": 2,
+   "ownership_scope": "jv: tàu liên doanh Hải An Green (HAH 40%)",
+   "as_of": "10/2026",
+   "src": "https://cdn.24hmoney.vn/upload/file/2026-4/2026-10-27/HAH_BCCap_nhat_27.pdf",
+   "quote": "liên doanh giữa HAH (40%) và VSC (60%), đã nhận bàn giao hai tàu Green Park (1.060 TEU) và Green Time (2.800 TEU)"
+  }
+ ],
+ "conflicts": [
+  "PVT: 65 tàu (BCTN, 31/12/2025: 56 sở hữu + 9 thuê trần) vs 68 tàu sở hữu và quản lý (báo, 14/08/2026) vs 59 tàu / 1.802 nghìn DWT (Vietcap, 9/2026, không gồm thuê trần): khác phạm vi, không cộng lẫn.",
+  "PVT tách riêng không gồm PVP, GSP là số tự trừ (counts có ownership_scope bắt đầu bằng derived): giả định FSO duy nhất trong bảng hợp nhất là FSO Dai Hung Queen của PVP, và GSP sở hữu 8 LPG + 2 hóa chất tại 31/12/2025.",
+  "PVP: BCTN PVP 3 tàu sở hữu + 1 FSO; BCTN PVT ghi Pacific sở hữu và quản lý 06 tàu (3 Aframax, 2 MR, 1 FSO): 2 Aframax là tàu quản lý hộ, không gán cho PVP.",
+  "GSP: BCTN GSP 11 tàu (gồm tàu GSP-GAS-06/25 dự kiến nhận Q2/2026) vs BCTN PVT 10 tàu tại 31/12/2025: lệch do tàu chưa nhận; chưa thấy tin xác nhận đã nhận. Báo 15/12/2025 ghi 9 tàu (7 LPG + 2 hóa chất) ~63.000 DWT. Shamrock Jupiter: thẻ tàu 19.837 DWT vs mục lịch sử 19.387 DWT trong cùng BCTN.",
+  "HAH: VNDIRECT 20 tàu / 33.100 TEU (có chỗ ghi 21 tàu / 33.100), BSC 21 tàu / 35.791 TEU (cộng từng dòng ra 35.793) gồm Buxmelody; BSC nói Buxmelody nhận T8/2026, VNDIRECT nói dự kiến 11/2026. ANBIEN Bay/Sky: BSC gắn nhãn LDLK nhưng VNDIRECT tính trong 18 tàu Hải An.",
+  "VOS: trang vosco.vn vẫn liệt kê Vosco Unity (đã bán Q4/2025 theo FPTS) nên đã bỏ khỏi vessels; danh sách hàng khô còn 11 tên trong khi nguồn ghi 12 hàng khô. Vosco Ocean (thuê từ 5/2026 theo nguoiquansat) chưa xác minh, không đưa vào.",
+  "VNA: web ghi Vinaship Amity về công ty 04/2025 nhưng danh sách 4 tàu ngày 07/04/2026 chưa có Amity và báo Q2/2026 nói mới mua: nghi web gõ nhầm năm. Web vẫn còn tàu Mỹ Hưng dù đã bán, giao 11/10/2026.",
+  "VIP: trang vipco.petrolimex.com.vn ghi 4 tàu / 177.799 DWT vs BVSC, FPTS 150.727 DWT."
+ ],
+ "cells": [
+  {
+   "ticker": "PVT",
+   "segment": "crude",
+   "value": 3,
+   "scope": "sở hữu, không gồm PVP, GSP (tự trừ)",
+   "as_of": "31/12/2025",
+   "note": "Hợp nhất PVT công bố 4 tàu. Tự trừ: bảng tàu sở hữu hợp nhất BCTN 2025 PVT trừ tàu của PVP, GSP. Chưa gồm 9 tàu thuê trần (không tách phân khúc)."
+  },
+  {
+   "ticker": "PVT",
+   "segment": "product",
+   "value": 6,
+   "scope": "sở hữu, không gồm PVP, GSP (tự trừ)",
+   "as_of": "31/12/2025",
+   "note": "Hợp nhất PVT công bố 8 tàu. Tự trừ: bảng tàu sở hữu hợp nhất BCTN 2025 PVT trừ tàu của PVP, GSP. Chưa gồm 9 tàu thuê trần (không tách phân khúc)."
+  },
+  {
+   "ticker": "PVT",
+   "segment": "chemical",
+   "value": 14,
+   "scope": "sở hữu, không gồm PVP, GSP (tự trừ)",
+   "as_of": "31/12/2025",
+   "note": "Hợp nhất PVT công bố 16 tàu. Tự trừ: bảng tàu sở hữu hợp nhất BCTN 2025 PVT trừ tàu của PVP, GSP. Chưa gồm 9 tàu thuê trần (không tách phân khúc)."
+  },
+  {
+   "ticker": "PVT",
+   "segment": "lpg",
+   "value": 8,
+   "scope": "sở hữu, không gồm PVP, GSP (tự trừ)",
+   "as_of": "31/12/2025",
+   "note": "Hợp nhất PVT công bố 16 tàu. Tự trừ: bảng tàu sở hữu hợp nhất BCTN 2025 PVT trừ tàu của PVP, GSP. Chưa gồm 9 tàu thuê trần (không tách phân khúc)."
+  },
+  {
+   "ticker": "PVT",
+   "segment": "bulk",
+   "value": 11,
+   "scope": "sở hữu, không gồm PVP, GSP (tự trừ)",
+   "as_of": "31/12/2025",
+   "note": "Hợp nhất PVT công bố 11 tàu. Tự trừ: bảng tàu sở hữu hợp nhất BCTN 2025 PVT trừ tàu của PVP, GSP. Chưa gồm 9 tàu thuê trần (không tách phân khúc)."
+  },
+  {
+   "ticker": "PVP",
+   "segment": "crude",
+   "value": 1,
+   "scope": "sở hữu",
+   "as_of": "29/10/2026",
+   "note": "Không gồm FSO Dai Hung Queen và 2 Aframax quản lý hộ"
+  },
+  {
+   "ticker": "PVP",
+   "segment": "product",
+   "value": 2,
+   "scope": "sở hữu",
+   "as_of": "29/10/2026"
+  },
+  {
+   "ticker": "VTO",
+   "segment": "product",
+   "value": 10,
+   "scope": "đang khai thác, không tách sở hữu / thuê",
+   "as_of": "09/2026",
+   "dwt": 161010,
+   "note": "3 Intermediate · 2 MR1 · 5 tàu nhỏ ven biển (VDSC)"
+  },
+  {
+   "ticker": "VIP",
+   "segment": "product",
+   "value": 4,
+   "scope": "sở hữu",
+   "as_of": "03/07/2025"
+  },
+  {
+   "ticker": "GSP",
+   "segment": "lpg",
+   "value": 9,
+   "scope": "sở hữu",
+   "as_of": "04/04/2026",
+   "note": "Gồm tàu GSP-GAS-06/25 dự kiến nhận Q2/2026"
+  },
+  {
+   "ticker": "GSP",
+   "segment": "chemical",
+   "value": 2,
+   "scope": "sở hữu",
+   "as_of": "04/04/2026"
+  },
+  {
+   "ticker": "VOS",
+   "segment": "product",
+   "value": 4,
+   "scope": "gồm thuê trần",
+   "as_of": "14/04/2026"
+  },
+  {
+   "ticker": "VOS",
+   "segment": "bulk",
+   "value": 12,
+   "scope": "gồm thuê trần",
+   "as_of": "14/04/2026",
+   "note": "Danh sách trên vosco.vn còn 11 tên tàu"
+  },
+  {
+   "ticker": "VOS",
+   "segment": "container",
+   "value": 2,
+   "scope": "gồm thuê trần",
+   "as_of": "14/04/2026"
+  },
+  {
+   "ticker": "VNA",
+   "segment": "bulk",
+   "value": 3,
+   "scope": "sở hữu",
+   "as_of": "11/10/2026",
+   "note": "Đếm từ danh sách sau khi bán tàu Mỹ Hưng"
+  },
+  {
+   "ticker": "HAH",
+   "segment": "container",
+   "value": 18,
+   "jv": 2,
+   "scope": "tàu Hải An",
+   "as_of": "10/2026",
+   "note": "+2 tàu liên doanh Hải An Green (HAH 40%), VNDIRECT 26/10/2026"
+  }
+ ],
+ "source_short": "BCTN 2025 PVT, PVP, GSP, HAH; trang web Vosco, Vinaship; CBTT Vinaship; báo cáo ACBS, BSC, BVSC, FPTS, VDSC, VNDS"
+}

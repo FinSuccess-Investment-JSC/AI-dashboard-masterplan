@@ -762,3 +762,8 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - Đơn vị: ngoặc cuối tiêu đề → ngoặc tên chuỗi → tên trục dọc → dòng phụ; chỉ nhận chữ giống đơn vị.
 - Bỏ: chart không theo thời gian, cơ cấu >2 chuỗi, chart/chuỗi của một mã (nhãn 3 chữ in hoa), ô trùng số, ô chỉ nhắc lại tốc độ tăng đã có; tab con có sẵn hàng ô số (.pp-kpis/.kpis) không thêm.
 - Bấm ô → cuộn tới chart dẫn chứng. Muốn ô đẹp hơn: đặt đơn vị trong ngoặc cuối tiêu đề chart, tiêu đề ngắn là danh từ (không phải câu hỏi).
+
+## 62. Không bọc/dời thanh tab con (02/12/2026, sửa lỗi do §56)
+- Bố cục gọn từng bọc `.pp-nav/.ov-nav` vào khung `.cl-subrow` → code chuyển tab con của Phân bón, Cao su, Hóa chất (`$('#pane-mt14 .pp-nav').parentElement`) không thấy khối nội dung: bấm "Doanh nghiệp niêm yết" vẫn hiện Tài chính ngành. Luật `.tabbtn{display:inline-flex!important}` còn làm hiện lại nút tab con trang đã ẩn (BĐS « Chính sách » dời sang tab lớn).
+- Nay: nav giữ nguyên chỗ; bộ công cụ (ngày dữ liệu + Số kỳ) là phần tử anh em ngay sau nav, `position:absolute` cùng hàng (điện thoại xuống hàng dưới); nút tab con có `hidden`/`display:none` luôn ẩn.
+- Quy tắc: module chung không được bọc, dời hay đổi cha của phần tử điều hướng của trang; kiểm bằng cách bấm từng tab con, mỗi lần đúng 1 khối hiện và khác nhau.
