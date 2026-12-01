@@ -1,0 +1,2054 @@
+{
+ "schema": "kcn-parks/1",
+ "checked": "2026-12-01",
+ "note": "Nguồn nhập tay. Một KCN = một park_id; giai đoạn ở phases; quan hệ mã–KCN ở relations. Diện tích dòng có lb lấy từ data/kcn-market.json (landbank, BCTN 2025) khi build; mốc dòng có ps lấy từ data/kcn/project-status.json. Không suy tọa độ: chưa có tọa độ xác minh thì location_precision = province_only, lat/lon null.",
+ "scope": [
+  "KBC",
+  "IDC",
+  "BCM",
+  "VGC",
+  "SIP",
+  "SZC",
+  "LHG",
+  "NTC",
+  "D2D",
+  "TIP"
+ ],
+ "published_counts": [
+  {
+   "ticker": "VGC",
+   "text": "sở hữu tới 17 KCN trong và ngoài nước",
+   "src": "VGC_WEB"
+  },
+  {
+   "ticker": "SIP",
+   "text": "quản lý bốn Khu công nghiệp tại miền Nam",
+   "src": "SIP_WEB"
+  }
+ ],
+ "no_catalogue": {
+  "TIP": "Chưa có danh mục KCN cấp dự án đã xác minh trong dữ liệu."
+ },
+ "sources": {
+  "BCM_BCTN2025": "Becamex (BCM), Báo cáo thường niên 2025",
+  "IDC_BCTN2025": "IDICO (IDC), Báo cáo thường niên 2025",
+  "KBC_BCTN2025": "Kinh Bắc (KBC), Báo cáo thường niên 2025",
+  "LHG_BCTN2025": "Long Hậu (LHG), Báo cáo thường niên 2025",
+  "NTC_BCTN2025": "Nam Tân Uyên (NTC), Báo cáo thường niên 2025",
+  "D2D_BCTN2025": "D2D, Báo cáo thường niên 2025",
+  "SZC_IR": "Sonadezi Châu Đức (SZC), Báo cáo thường niên 2025 và trang dự án KCN Châu Đức",
+  "SIP_WEB": "Sài Gòn VRG (SIP), website công ty – danh mục KCN (đọc 01/12/2026)",
+  "SIP_PD": "Sài Gòn VRG, trang dự án KCN Phước Đông (đọc 01/12/2026)",
+  "SIP_DN": "Sài Gòn VRG, trang dự án KCN Đông Nam (đọc 01/12/2026)",
+  "SIP_LMX3": "Sài Gòn VRG, trang dự án KCN Lê Minh Xuân 3 (đọc 01/12/2026)",
+  "SIP_LABS": "Sài Gòn VRG, trang dự án KCN Lộc An – Bình Sơn (đọc 01/12/2026)",
+  "VGC_IP": "Viglacera IP (VGC), danh mục và trang dự án KCN trên website (đọc 01/12/2026)",
+  "VGC_WEB": "Viglacera (VGC), trang Bất động sản khu công nghiệp (đọc 01/12/2026)",
+  "NQ202": "Nghị quyết 202/2025/QH15 về sắp xếp đơn vị hành chính cấp tỉnh (12/06/2025)",
+  "NE": "Natural Earth 1:10m Admin 1 v5 (63 tỉnh cũ), hợp nhất thành 34 tỉnh theo Nghị quyết 202/2025/QH15"
+ },
+ "parks": [
+  {
+   "park_id": "my-phuoc-1",
+   "name": "KCN Mỹ Phước 1",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "my-phuoc-2",
+   "name": "KCN Mỹ Phước 2",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "my-phuoc-3",
+   "name": "KCN Mỹ Phước 3",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "bau-bang",
+   "name": "KCN Bàu Bàng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "bau-bang-mr",
+   "name": "KCN Bàu Bàng mở rộng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "thoi-hoa",
+   "name": "KCN Thới Hòa",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "cay-truong",
+   "name": "KCN Cây Trường",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "huu-thanh",
+   "name": "KCN Hựu Thạnh",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Tây Ninh",
+   "province_doc": "Long An",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phu-my-2",
+   "name": "KCN Phú Mỹ II",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bà Rịa – Vũng Tàu",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phu-my-2-mr",
+   "name": "KCN Phú Mỹ II mở rộng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bà Rịa – Vũng Tàu",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "que-vo-2",
+   "name": "KCN Quế Võ II",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "cau-nghin",
+   "name": "KCN Cầu Nghìn",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Hưng Yên",
+   "province_doc": "Thái Bình",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "tan-phuoc-1",
+   "name": "KCN Tân Phước 1",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Đồng Tháp",
+   "province_doc": "Tiền Giang",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "my-xuan-b1-mr",
+   "name": "KCN Mỹ Xuân B1 mở rộng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bà Rịa – Vũng Tàu",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phu-long",
+   "name": "KCN Phú Long",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Ninh Bình",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "my-xuan-a",
+   "name": "KCN Mỹ Xuân A",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bà Rịa – Vũng Tàu",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "my-xuan-b1",
+   "name": "KCN Mỹ Xuân B1",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bà Rịa – Vũng Tàu",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "kim-hoa",
+   "name": "KCN Kim Hoa",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Phú Thọ",
+   "province_doc": "Vĩnh Phúc",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "nam-son-hap-linh",
+   "name": "KCN Nam Sơn – Hạp Lĩnh",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "tan-phu-trung",
+   "name": "KCN Tân Phú Trung",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "trang-due-3",
+   "name": "KCN Tràng Duệ 3",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hải Phòng",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "loc-giang",
+   "name": "KCN Lộc Giang",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Tây Ninh",
+   "province_doc": "Long An",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "que-vo-mr-2",
+   "name": "KCN Quế Võ mở rộng 2",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phu-binh",
+   "name": "KCN Phú Bình",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thái Nguyên",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "quang-chau",
+   "name": "KCN Quang Châu",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": "Bắc Giang",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "trang-due-1",
+   "name": "KCN Tràng Duệ 1",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hải Phòng",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "trang-due-2",
+   "name": "KCN Tràng Duệ 2",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hải Phòng",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "long-hau",
+   "name": "KCN Long Hậu",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Tây Ninh",
+   "province_doc": "Long An",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "long-hau-mr",
+   "name": "KCN Long Hậu mở rộng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Tây Ninh",
+   "province_doc": "Long An",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "nhon-trach-2",
+   "name": "KCN Nhơn Trạch 2",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Đồng Nai",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "nam-tan-uyen",
+   "name": "KCN Nam Tân Uyên",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "vinh-quang",
+   "name": "KCN Vinh Quang",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hải Phòng",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Tổng dự án 350 ha theo BCTN 2025 IDICO; dữ liệu mới có giai đoạn 1."
+  },
+  {
+   "park_id": "kim-thanh-2",
+   "name": "KCN Kim Thành 2",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hải Phòng",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "que-vo-group",
+   "name": "Nhóm KCN Quế Võ và Quế Võ mở rộng",
+   "alt_names": [],
+   "type": "KCN_GROUP",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Dòng gộp 2 KCN theo BCTN 2025 KBC; giữ một hồ sơ, không tách thành hai KCN."
+  },
+  {
+   "park_id": "long-hau-3",
+   "name": "KCN Long Hậu 3",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Tây Ninh",
+   "province_doc": "Long An",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "nam-tan-uyen-mr",
+   "name": "KCN Nam Tân Uyên mở rộng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bình Dương",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "NTC2 (giai đoạn 1) và NTC3 (giai đoạn 2) theo BCTN 2025 NTC."
+  },
+  {
+   "park_id": "chau-duc",
+   "name": "KCN Châu Đức",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "Bà Rịa – Vũng Tàu",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Chỉ quy mô KCN; không gồm khu đô thị."
+  },
+  {
+   "park_id": "phuoc-dong",
+   "name": "KCN Phước Đông",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Tây Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Trang chủ ghi \"KCN - ĐÔ THỊ - DỊCH VỤ PHƯỚC ĐÔNG (Tây Ninh - 2.436,11 ha)\"."
+  },
+  {
+   "park_id": "dong-nam-cu-chi",
+   "name": "KCN Đông Nam",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "TP.HCM (Củ Chi)",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "le-minh-xuan-3",
+   "name": "KCN Lê Minh Xuân 3",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Hồ Chí Minh",
+   "province_doc": "TP.HCM (Bình Chánh)",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "loc-an-binh-son",
+   "name": "KCN Lộc An – Bình Sơn",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Đồng Nai",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "yen-phong",
+   "name": "KCN Yên Phong",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Trang dự án ghi chung KCN Yên Phong và Yên Phong mở rộng; giữ một hồ sơ."
+  },
+  {
+   "park_id": "yen-phong-2c",
+   "name": "KCN Yên Phong II-C",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "tien-son",
+   "name": "KCN Tiên Sơn",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "thuan-thanh",
+   "name": "KCN Thuận Thành Eco-Smart",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Bắc Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "song-cong-2-gd2",
+   "name": "KCN Sông Công II – giai đoạn 2",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thái Nguyên",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "tay-pho-yen",
+   "name": "KCN Tây Phổ Yên",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thái Nguyên",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "dong-mai",
+   "name": "KCN Đông Mai",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Quảng Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "hai-yen",
+   "name": "KCN Hải Yên",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Quảng Ninh",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phu-ha",
+   "name": "KCN Phú Hà",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Phú Thọ",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phu-ninh",
+   "name": "KCN Phù Ninh",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Phú Thọ",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Thời gian dự án 2026 – 2076."
+  },
+  {
+   "park_id": "tran-yen-gd1",
+   "name": "KCN Trấn Yên – giai đoạn 1",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Lào Cai",
+   "province_doc": "Yên Bái",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "phong-dien",
+   "name": "KCN Phong Điền",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Thành phố Huế",
+   "province_doc": "Thừa Thiên Huế",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "dong-van-4",
+   "name": "KCN Đồng Văn IV",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Ninh Bình",
+   "province_doc": "Hà Nam",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "yen-my",
+   "name": "KCN Yên Mỹ",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Hưng Yên",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "green-one",
+   "name": "KCN Green One",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Hưng Yên",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": "Thời gian dự án 2025 – 2075."
+  },
+  {
+   "park_id": "tien-hai",
+   "name": "KCN Tiền Hải",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Hưng Yên",
+   "province_doc": "Thái Bình",
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  },
+  {
+   "park_id": "doc-da-trang",
+   "name": "KCN Dốc Đá Trắng",
+   "alt_names": [],
+   "type": "KCN",
+   "province": "Khánh Hòa",
+   "province_doc": null,
+   "lat": null,
+   "lon": null,
+   "location_precision": "province_only",
+   "location_source_id": null,
+   "note": null
+  }
+ ],
+ "phases": [
+  {
+   "phase_id": "my-phuoc-1-p",
+   "park_id": "my-phuoc-1",
+   "name": "KCN Mỹ Phước 1",
+   "lb": "BCM|Mỹ Phước 1",
+   "ps": null
+  },
+  {
+   "phase_id": "my-phuoc-2-p",
+   "park_id": "my-phuoc-2",
+   "name": "KCN Mỹ Phước 2",
+   "lb": "BCM|Mỹ Phước 2",
+   "ps": null
+  },
+  {
+   "phase_id": "my-phuoc-3-p",
+   "park_id": "my-phuoc-3",
+   "name": "KCN Mỹ Phước 3",
+   "lb": "BCM|Mỹ Phước 3",
+   "ps": null
+  },
+  {
+   "phase_id": "bau-bang-p",
+   "park_id": "bau-bang",
+   "name": "KCN Bàu Bàng",
+   "lb": "BCM|Bàu Bàng",
+   "ps": null
+  },
+  {
+   "phase_id": "bau-bang-mr-p",
+   "park_id": "bau-bang-mr",
+   "name": "KCN Bàu Bàng mở rộng",
+   "lb": "BCM|Bàu Bàng mở rộng",
+   "ps": null
+  },
+  {
+   "phase_id": "thoi-hoa-p",
+   "park_id": "thoi-hoa",
+   "name": "KCN Thới Hòa",
+   "lb": "BCM|Thới Hòa",
+   "ps": null
+  },
+  {
+   "phase_id": "cay-truong-p",
+   "park_id": "cay-truong",
+   "name": "KCN Cây Trường",
+   "lb": "BCM|Cây Trường",
+   "ps": "cay truong"
+  },
+  {
+   "phase_id": "huu-thanh-p",
+   "park_id": "huu-thanh",
+   "name": "KCN Hựu Thạnh",
+   "lb": "IDC|Hựu Thạnh",
+   "ps": null
+  },
+  {
+   "phase_id": "phu-my-2-p",
+   "park_id": "phu-my-2",
+   "name": "KCN Phú Mỹ II",
+   "lb": "IDC|Phú Mỹ II",
+   "ps": null
+  },
+  {
+   "phase_id": "phu-my-2-mr-p",
+   "park_id": "phu-my-2-mr",
+   "name": "KCN Phú Mỹ II mở rộng",
+   "lb": "IDC|Phú Mỹ II mở rộng",
+   "ps": null
+  },
+  {
+   "phase_id": "que-vo-2-p",
+   "park_id": "que-vo-2",
+   "name": "KCN Quế Võ II (phần đang khai thác)",
+   "lb": "IDC|Quế Võ II",
+   "ps": null
+  },
+  {
+   "phase_id": "que-vo-2-gd2",
+   "park_id": "que-vo-2",
+   "name": "KCN Quế Võ II – giai đoạn 2",
+   "lb": null,
+   "ps": "que vo ii"
+  },
+  {
+   "phase_id": "cau-nghin-p",
+   "park_id": "cau-nghin",
+   "name": "KCN Cầu Nghìn",
+   "lb": "IDC|Cầu Nghìn",
+   "ps": null
+  },
+  {
+   "phase_id": "tan-phuoc-1-p",
+   "park_id": "tan-phuoc-1",
+   "name": "KCN Tân Phước 1",
+   "lb": "IDC|Tân Phước 1",
+   "ps": "tan phuoc 1"
+  },
+  {
+   "phase_id": "my-xuan-b1-mr-p",
+   "park_id": "my-xuan-b1-mr",
+   "name": "KCN Mỹ Xuân B1 mở rộng",
+   "lb": "IDC|Mỹ Xuân B1 mở rộng",
+   "ps": "my xuan b1 mo rong"
+  },
+  {
+   "phase_id": "phu-long-p",
+   "park_id": "phu-long",
+   "name": "KCN Phú Long",
+   "lb": "IDC|Phú Long",
+   "ps": "phu long"
+  },
+  {
+   "phase_id": "my-xuan-a-p",
+   "park_id": "my-xuan-a",
+   "name": "KCN Mỹ Xuân A",
+   "lb": "IDC|Mỹ Xuân A",
+   "ps": null
+  },
+  {
+   "phase_id": "my-xuan-b1-p",
+   "park_id": "my-xuan-b1",
+   "name": "KCN Mỹ Xuân B1",
+   "lb": "IDC|Mỹ Xuân B1",
+   "ps": null
+  },
+  {
+   "phase_id": "kim-hoa-p",
+   "park_id": "kim-hoa",
+   "name": "KCN Kim Hoa",
+   "lb": "IDC|Kim Hoa",
+   "ps": null
+  },
+  {
+   "phase_id": "nam-son-hap-linh-p",
+   "park_id": "nam-son-hap-linh",
+   "name": "KCN Nam Sơn – Hạp Lĩnh",
+   "lb": "KBC|Nam Sơn – Hạp Lĩnh",
+   "ps": null
+  },
+  {
+   "phase_id": "tan-phu-trung-p",
+   "park_id": "tan-phu-trung",
+   "name": "KCN Tân Phú Trung",
+   "lb": "KBC|Tân Phú Trung",
+   "ps": null
+  },
+  {
+   "phase_id": "trang-due-3-p",
+   "park_id": "trang-due-3",
+   "name": "KCN Tràng Duệ 3",
+   "lb": "KBC|Tràng Duệ 3",
+   "ps": "trang due 3"
+  },
+  {
+   "phase_id": "loc-giang-p",
+   "park_id": "loc-giang",
+   "name": "KCN Lộc Giang",
+   "lb": "KBC|Lộc Giang",
+   "ps": "loc giang"
+  },
+  {
+   "phase_id": "que-vo-mr-2-p",
+   "park_id": "que-vo-mr-2",
+   "name": "KCN Quế Võ mở rộng 2",
+   "lb": "KBC|Quế Võ mở rộng 2",
+   "ps": "que vo mo rong 2"
+  },
+  {
+   "phase_id": "phu-binh-p",
+   "park_id": "phu-binh",
+   "name": "KCN Phú Bình",
+   "lb": "KBC|Phú Bình",
+   "ps": "phu binh"
+  },
+  {
+   "phase_id": "quang-chau-p",
+   "park_id": "quang-chau",
+   "name": "KCN Quang Châu",
+   "lb": "KBC|Quang Châu",
+   "ps": null
+  },
+  {
+   "phase_id": "trang-due-1-p",
+   "park_id": "trang-due-1",
+   "name": "KCN Tràng Duệ 1",
+   "lb": "KBC|Tràng Duệ 1",
+   "ps": null
+  },
+  {
+   "phase_id": "trang-due-2-p",
+   "park_id": "trang-due-2",
+   "name": "KCN Tràng Duệ 2",
+   "lb": "KBC|Tràng Duệ 2",
+   "ps": null
+  },
+  {
+   "phase_id": "long-hau-p",
+   "park_id": "long-hau",
+   "name": "KCN Long Hậu",
+   "lb": "LHG|Long Hậu",
+   "ps": null
+  },
+  {
+   "phase_id": "long-hau-mr-p",
+   "park_id": "long-hau-mr",
+   "name": "KCN Long Hậu mở rộng",
+   "lb": "LHG|Long Hậu mở rộng",
+   "ps": null
+  },
+  {
+   "phase_id": "nhon-trach-2-p",
+   "park_id": "nhon-trach-2",
+   "name": "KCN Nhơn Trạch 2",
+   "lb": "D2D|Nhơn Trạch 2",
+   "ps": null
+  },
+  {
+   "phase_id": "ntc1",
+   "park_id": "nam-tan-uyen",
+   "name": "KCN Nam Tân Uyên (NTC1)",
+   "lb": "NTC|Nam Tân Uyên (NTC1)",
+   "ps": null
+  },
+  {
+   "phase_id": "vinh-quang-gd1",
+   "park_id": "vinh-quang",
+   "name": "KCN Vinh Quang – giai đoạn 1",
+   "lb": "IDC|Vinh Quang – GĐ1",
+   "ps": "vinh quang"
+  },
+  {
+   "phase_id": "kim-thanh-2-gd1",
+   "park_id": "kim-thanh-2",
+   "name": "KCN Kim Thành 2 – giai đoạn 1",
+   "lb": "KBC|Kim Thành 2 – GĐ1",
+   "ps": "kim thanh 2"
+  },
+  {
+   "phase_id": "que-vo-group-p",
+   "park_id": "que-vo-group",
+   "name": "Quế Võ và Quế Võ mở rộng (dòng gộp)",
+   "lb": "KBC|Quế Võ và Quế Võ mở rộng – NHÓM",
+   "ps": null
+  },
+  {
+   "phase_id": "long-hau-3-gd1",
+   "park_id": "long-hau-3",
+   "name": "KCN Long Hậu 3 – giai đoạn 1",
+   "lb": "LHG|Long Hậu 3 – GĐ1",
+   "ps": null
+  },
+  {
+   "phase_id": "ntc2",
+   "park_id": "nam-tan-uyen-mr",
+   "name": "Nam Tân Uyên mở rộng GĐ1 (NTC2)",
+   "lb": "NTC|Nam Tân Uyên mở rộng (NTC2)",
+   "ps": null
+  },
+  {
+   "phase_id": "ntc3",
+   "park_id": "nam-tan-uyen-mr",
+   "name": "Nam Tân Uyên mở rộng GĐ2 (NTC3)",
+   "lb": "NTC|Nam Tân Uyên mở rộng GĐ2 (NTC3)",
+   "ps": null
+  },
+  {
+   "phase_id": "chau-duc-p",
+   "park_id": "chau-duc",
+   "name": "KCN Châu Đức",
+   "lb": "SZC|KCN Châu Đức",
+   "ps": null
+  },
+  {
+   "phase_id": "phuoc-dong-p",
+   "park_id": "phuoc-dong",
+   "name": "KCN Phước Đông",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "SIP_PD",
+   "areas": {
+    "gross_ha": {
+     "v": 2436.11,
+     "src": "SIP_PD",
+     "label": "Tổng diện tích khu phức hợp công nghiệp – đô thị – thương mại"
+    },
+    "industrial_ha": {
+     "v": 2189.11,
+     "src": "SIP_PD",
+     "label": "Diện tích dành cho sản xuất công nghiệp"
+    }
+   }
+  },
+  {
+   "phase_id": "dong-nam-cu-chi-p",
+   "park_id": "dong-nam-cu-chi",
+   "name": "KCN Đông Nam",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "SIP_DN",
+   "areas": {
+    "gross_ha": {
+     "v": 342,
+     "src": "SIP_DN",
+     "label": "Quy mô công bố; nguồn không ghi loại diện tích"
+    }
+   }
+  },
+  {
+   "phase_id": "le-minh-xuan-3-p",
+   "park_id": "le-minh-xuan-3",
+   "name": "KCN Lê Minh Xuân 3",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "SIP_LMX3",
+   "areas": {
+    "gross_ha": {
+     "v": 311,
+     "src": "SIP_LMX3",
+     "label": "Quy mô ghi trên trang dự án"
+    },
+    "industrial_ha": {
+     "v": 250,
+     "src": "SIP_LMX3",
+     "label": "Tổng diện tích khu công nghiệp (khu dân cư 80 ha ghi riêng)"
+    }
+   }
+  },
+  {
+   "phase_id": "loc-an-binh-son-p",
+   "park_id": "loc-an-binh-son",
+   "name": "KCN Lộc An – Bình Sơn",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "SIP_LABS",
+   "areas": {
+    "gross_ha": {
+     "v": 497.77,
+     "src": "SIP_LABS",
+     "label": "Tổng diện tích"
+    },
+    "industrial_ha": {
+     "v": 320,
+     "src": "SIP_LABS",
+     "label": "Diện tích đất xây dựng nhà xưởng"
+    }
+   }
+  },
+  {
+   "phase_id": "yen-phong-p",
+   "park_id": "yen-phong",
+   "name": "KCN Yên Phong",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 658,
+     "src": "VGC_IP",
+     "label": "Quy mô (KCN Yên Phong 344 ha + Yên Phong mở rộng 314 ha)"
+    }
+   }
+  },
+  {
+   "phase_id": "yen-phong-2c-p",
+   "park_id": "yen-phong-2c",
+   "name": "KCN Yên Phong II-C",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 219,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "tien-son-p",
+   "park_id": "tien-son",
+   "name": "KCN Tiên Sơn",
+   "lb": null,
+   "ps": null,
+   "status": "full",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 350,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   },
+   "note": "Trang dự án: \"KCN đã được lấp đầy 100%\""
+  },
+  {
+   "phase_id": "thuan-thanh-p",
+   "park_id": "thuan-thanh",
+   "name": "KCN Thuận Thành Eco-Smart",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 250,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "song-cong-2-gd2-p",
+   "park_id": "song-cong-2-gd2",
+   "name": "KCN Sông Công II – giai đoạn 2",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 296,
+     "src": "VGC_IP",
+     "label": "Diện tích (Khu 1: 175,52 ha; Khu 2: 120,72 ha)"
+    }
+   }
+  },
+  {
+   "phase_id": "tay-pho-yen-p",
+   "park_id": "tay-pho-yen",
+   "name": "KCN Tây Phổ Yên",
+   "lb": null,
+   "ps": null,
+   "status": "infra",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 499,
+     "src": "VGC_IP",
+     "label": "Quy mô giai đoạn 1 theo tin khởi công"
+    }
+   },
+   "note": "Tin Viglacera IP: khởi công xây dựng KCN Tây Phổ Yên – giai đoạn 1 quy mô 499 ha"
+  },
+  {
+   "phase_id": "dong-mai-p",
+   "park_id": "dong-mai",
+   "name": "KCN Đông Mai",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 318,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   },
+   "note": "Trang dự án: \"Giai đoạn 1: Khu công nghiệp lấp đầy 100%\""
+  },
+  {
+   "phase_id": "hai-yen-p",
+   "park_id": "hai-yen",
+   "name": "KCN Hải Yên",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 182,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "phu-ha-p",
+   "park_id": "phu-ha",
+   "name": "KCN Phú Hà",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 356,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "phu-ninh-p",
+   "park_id": "phu-ninh",
+   "name": "KCN Phù Ninh",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 409,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "tran-yen-gd1-p",
+   "park_id": "tran-yen-gd1",
+   "name": "KCN Trấn Yên – giai đoạn 1",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 255,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "phong-dien-p",
+   "park_id": "phong-dien",
+   "name": "KCN Phong Điền",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 284,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "dong-van-4-p",
+   "park_id": "dong-van-4",
+   "name": "KCN Đồng Văn IV",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 300,
+     "src": "VGC_IP",
+     "label": "Tổng diện tích"
+    }
+   }
+  },
+  {
+   "phase_id": "yen-my-p",
+   "park_id": "yen-my",
+   "name": "KCN Yên Mỹ",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 280,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   }
+  },
+  {
+   "phase_id": "green-one-p",
+   "park_id": "green-one",
+   "name": "KCN Green One",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 259,
+     "src": "VGC_IP",
+     "label": "Tổng diện tích"
+    }
+   }
+  },
+  {
+   "phase_id": "tien-hai-p",
+   "park_id": "tien-hai",
+   "name": "KCN Tiền Hải",
+   "lb": null,
+   "ps": null,
+   "status": "unknown",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 466,
+     "src": "VGC_IP",
+     "label": "Tổng diện tích"
+    }
+   }
+  },
+  {
+   "phase_id": "doc-da-trang-p",
+   "park_id": "doc-da-trang",
+   "name": "KCN Dốc Đá Trắng",
+   "lb": null,
+   "ps": null,
+   "status": "infra",
+   "status_date": "2025-08",
+   "status_src": "VGC_IP",
+   "areas": {
+    "gross_ha": {
+     "v": 288,
+     "src": "VGC_IP",
+     "label": "Quy mô"
+    }
+   },
+   "note": "Trang dự án: \"Khởi công tháng 8/2025\""
+  }
+ ],
+ "relations": [
+  {
+   "ticker": "BCM",
+   "park_id": "my-phuoc-1",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "BCM",
+   "park_id": "my-phuoc-2",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "BCM",
+   "park_id": "my-phuoc-3",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "BCM",
+   "park_id": "bau-bang",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "BCM",
+   "park_id": "bau-bang-mr",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "BCM",
+   "park_id": "thoi-hoa",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "BCM",
+   "park_id": "cay-truong",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "BCM_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "huu-thanh",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "phu-my-2",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "phu-my-2-mr",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "que-vo-2",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "cau-nghin",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "tan-phuoc-1",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "my-xuan-b1-mr",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "phu-long",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "my-xuan-a",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "my-xuan-b1",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "kim-hoa",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "nam-son-hap-linh",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "tan-phu-trung",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "trang-due-3",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "loc-giang",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "que-vo-mr-2",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "phu-binh",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "quang-chau",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "trang-due-1",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "trang-due-2",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "LHG",
+   "park_id": "long-hau",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "LHG_BCTN2025"
+  },
+  {
+   "ticker": "LHG",
+   "park_id": "long-hau-mr",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "LHG_BCTN2025"
+  },
+  {
+   "ticker": "D2D",
+   "park_id": "nhon-trach-2",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "D2D_BCTN2025"
+  },
+  {
+   "ticker": "NTC",
+   "park_id": "nam-tan-uyen",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "NTC_BCTN2025"
+  },
+  {
+   "ticker": "IDC",
+   "park_id": "vinh-quang",
+   "phase_id": "vinh-quang-gd1",
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "IDC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "kim-thanh-2",
+   "phase_id": "kim-thanh-2-gd1",
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "KBC",
+   "park_id": "que-vo-group",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "KBC_BCTN2025"
+  },
+  {
+   "ticker": "LHG",
+   "park_id": "long-hau-3",
+   "phase_id": "long-hau-3-gd1",
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "LHG_BCTN2025"
+  },
+  {
+   "ticker": "NTC",
+   "park_id": "nam-tan-uyen-mr",
+   "phase_id": null,
+   "entity": null,
+   "relation": "direct_or_group",
+   "interest": null,
+   "effective": null,
+   "src": "NTC_BCTN2025"
+  },
+  {
+   "ticker": "SZC",
+   "park_id": "chau-duc",
+   "phase_id": null,
+   "entity": "CTCP Sonadezi Châu Đức",
+   "relation": "developer",
+   "interest": null,
+   "effective": null,
+   "src": "SZC_IR"
+  },
+  {
+   "ticker": "D2D",
+   "park_id": "chau-duc",
+   "phase_id": null,
+   "entity": "CTCP Phát triển Đô thị Công nghiệp số 2",
+   "relation": "sublease",
+   "interest": null,
+   "effective": null,
+   "src": "D2D_BCTN2025",
+   "wording": "Đất thuê lại trong KCN do SZC phát triển",
+   "areas": {
+    "lb": "D2D|Đất thuê lại tại KCN Châu Đức"
+   }
+  },
+  {
+   "ticker": "SIP",
+   "park_id": "phuoc-dong",
+   "phase_id": null,
+   "entity": "CTCP Đầu tư Sài Gòn VRG",
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "SIP_WEB",
+   "wording": "SÀI GÒN VRG quản lý bốn Khu công nghiệp tại miền Nam"
+  },
+  {
+   "ticker": "SIP",
+   "park_id": "dong-nam-cu-chi",
+   "phase_id": null,
+   "entity": "CTCP Đầu tư Sài Gòn VRG",
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "SIP_WEB",
+   "wording": "SÀI GÒN VRG quản lý bốn Khu công nghiệp tại miền Nam"
+  },
+  {
+   "ticker": "SIP",
+   "park_id": "le-minh-xuan-3",
+   "phase_id": null,
+   "entity": "CTCP Đầu tư Sài Gòn VRG",
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "SIP_WEB",
+   "wording": "SÀI GÒN VRG quản lý bốn Khu công nghiệp tại miền Nam"
+  },
+  {
+   "ticker": "SIP",
+   "park_id": "loc-an-binh-son",
+   "phase_id": null,
+   "entity": "CTCP Đầu tư Sài Gòn VRG",
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "SIP_WEB",
+   "wording": "SÀI GÒN VRG quản lý bốn Khu công nghiệp tại miền Nam"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "yen-phong",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "yen-phong-2c",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "tien-son",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "thuan-thanh",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "song-cong-2-gd2",
+   "phase_id": null,
+   "entity": "Viglacera Thai Nguyen Joint Stock Company (theo trang dự án)",
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "tay-pho-yen",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "dong-mai",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "hai-yen",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "phu-ha",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "phu-ninh",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "tran-yen-gd1",
+   "phase_id": null,
+   "entity": "Tổng Công ty Viglacera – CTCP",
+   "relation": "developer",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Chủ đầu tư: Tổng Công ty Viglacera - CTCP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "phong-dien",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "dong-van-4",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "yen-my",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "green-one",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "tien-hai",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  },
+  {
+   "ticker": "VGC",
+   "park_id": "doc-da-trang",
+   "phase_id": null,
+   "entity": null,
+   "relation": "portfolio",
+   "interest": null,
+   "effective": null,
+   "src": "VGC_IP",
+   "wording": "Danh mục KCN trên website Viglacera IP"
+  }
+ ]
+}
