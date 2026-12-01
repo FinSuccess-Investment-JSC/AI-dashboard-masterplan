@@ -28,17 +28,20 @@ html.fs-compact .pp-pane>.pp-head{display:none!important}
 html.fs-compact .majorpane{padding-top:10px}
 
 /* 3 · Hàng tab con dạng viên thuốc + bộ chọn số kỳ bên phải cùng hàng */
-html.fs-compact .cl-subrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px}
-html.fs-compact .cl-subrow>.ov-nav,html.fs-compact .cl-subrow>.pp-nav{flex:0 1 auto;margin:0!important;min-width:0}
+html.fs-compact .cl-navhost{position:relative}
+html.fs-compact .cl-nav{margin:0 0 12px!important;min-width:0}
 html.fs-compact .ov-nav,html.fs-compact .pp-nav{display:flex!important;flex-wrap:wrap;gap:6px;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 html.fs-compact .ov-nav .tabbtn,html.fs-compact .pp-nav .tabbtn{flex:0 0 auto!important;width:auto!important;min-height:0!important;height:32px;padding:0 14px!important;border:1px solid var(--line,#dce1e9)!important;border-radius:999px!important;background:var(--card,#fff)!important;box-shadow:none!important;display:inline-flex!important;align-items:center;gap:6px;font:600 13px/1 Inter,system-ui,sans-serif!important;color:var(--ink,#3b4252)!important}
 html.fs-compact .ov-nav .tabbtn small,html.fs-compact .ov-nav .tabbtn br{display:none!important}
+/* Nút tab con trang tự ẩn (hidden / display:none) phải ẩn thật: luật inline-flex!important ở trên từng làm hiện lại tab con BĐS « Chính sách » đã dời sang tab lớn. */
+html.fs-compact .ov-nav .tabbtn[hidden],html.fs-compact .pp-nav .tabbtn[hidden],html.fs-compact .ov-nav .tabbtn[style*="display: none"],html.fs-compact .pp-nav .tabbtn[style*="display: none"],html.fs-compact .ov-nav .tabbtn[style*="display:none"],html.fs-compact .pp-nav .tabbtn[style*="display:none"]{display:none!important}
 html.fs-compact .ov-nav .tabbtn,html.fs-compact .pp-nav .tabbtn{flex-direction:row!important;min-width:180px;justify-content:center;height:36px;padding:0 24px!important}
 html.fs-compact .ov-nav .tabbtn>span:first-child,html.fs-compact .pp-nav .tabbtn>span:first-child{display:inline!important}
 html.fs-compact .ov-nav .tabbtn>span:first-child,html.fs-compact .pp-nav .tabbtn>span:first-child{font-size:11px!important;opacity:.6;margin:0!important;position:static!important}
 html.fs-compact .ov-nav .tabbtn.active,html.fs-compact .pp-nav .tabbtn.active{background:#1D2678!important;border-color:#1D2678!important;color:#fff!important}
 html.fs-compact .ov-nav .tabbtn.active>span:first-child,html.fs-compact .pp-nav .tabbtn.active>span:first-child{opacity:.75}
-.cl-tools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.cl-tools{display:flex;align-items:center;gap:10px;position:absolute;right:0;top:0;z-index:2}
+.cl-tools:has(.cl-period[hidden]):not(:has(.cl-asof:not(:empty))){display:none}
 .cl-asof{font:500 12px/1 Inter,system-ui,sans-serif;color:var(--muted,#6b7280);white-space:nowrap}
 .cl-period{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line,#dce1e9);border-radius:8px;overflow:hidden;background:var(--card,#fff)}
 .cl-period[hidden]{display:none}
@@ -77,9 +80,8 @@ html.fs-compact .pp-panel.pp-q,html.fs-compact .ov-sec{content-visibility:auto;c
   .cl-id{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;width:100%}
   .cl-id>li,.cl-id>li:first-child{padding:0;border-left:0}
   html.fs-compact .ov-nav,html.fs-compact .pp-nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;max-width:100%}
-  html.fs-compact .cl-subrow>.ov-nav,html.fs-compact .cl-subrow>.pp-nav{flex:1 1 100%}
   .cl-idsrc{display:none}
-  .cl-tools{margin-left:0;flex-wrap:wrap;max-width:100%}
+  .cl-tools{position:static;margin:0 0 12px;flex-wrap:wrap;max-width:100%}
   .cl-asof{flex:1 1 100%}
 }
 
