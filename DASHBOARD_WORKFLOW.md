@@ -755,3 +755,10 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
   - `compact-layout.js`: mỗi lần bấm tab xóa rồi gắn lại cl-cell/cl-wide cho mọi câu hỏi, kể cả tab ẩn (tab ẩn đo bảng sai nên lật cl-wide ↔ cl-cell).
 - Sửa: stock-dom chỉ gắn class còn thiếu + gom thay đổi 60 ms; compact-layout chỉ tính câu hỏi đang hiện, chỉ đổi class khi khác (toggle có tham số), chỉ ghi chữ/aria-pressed khi khác. Mở lại tab: ~460 → ~33 lượt ghi.
 - Quy tắc: code chạy lại khi bấm tab hoặc theo MutationObserver phải so trước khi ghi (`classList.toggle(c, bool)`, kiểm `contains`, so text/attribute).
+
+## 61. Dải tóm tắt đầu mỗi tab con (02/12/2026; người dùng: làm như ô số DB Ngân hàng cho mọi ngành, cô đọng, lấy dẫn chứng từ chart bên dưới)
+- `scripts/sector_package/tab-recap.js/.css`, gắn bằng `python scripts/sync_tab_recap.py` (26 trang), rồi prepare_release.
+- Đọc số từ chart Chart.js của tab con (kể cả chart chưa dựng): tối đa 6 ô; mỗi ô = tên chart · số mới nhất + đơn vị · kỳ · thay đổi (tháng: so cùng kỳ 12 kỳ; quý: 4 kỳ; ngày: so 7 ngày trước; khác: kỳ trước; % thì đ.p.). Chart "so cùng tháng" chia theo năm: năm mới nhất so năm trước.
+- Đơn vị: ngoặc cuối tiêu đề → ngoặc tên chuỗi → tên trục dọc → dòng phụ; chỉ nhận chữ giống đơn vị.
+- Bỏ: chart không theo thời gian, cơ cấu >2 chuỗi, chart/chuỗi của một mã (nhãn 3 chữ in hoa), ô trùng số, ô chỉ nhắc lại tốc độ tăng đã có; tab con có sẵn hàng ô số (.pp-kpis/.kpis) không thêm.
+- Bấm ô → cuộn tới chart dẫn chứng. Muốn ô đẹp hơn: đặt đơn vị trong ngoặc cuối tiêu đề chart, tiêu đề ngắn là danh từ (không phải câu hỏi).
