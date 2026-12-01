@@ -70,16 +70,13 @@ const TREE = {
       {q: 'Cửa hàng PNJ nằm ở đâu?', id: 'rf-q-pnj-geo', meta: 'Bizmap ghi nhận theo tỉnh/thành và 3 miền · đối thủ trang sức ở 05 Mạng lưới bán lẻ', take: ['bl-81']},
       {q: 'Tuần này PNJ mở, đóng cửa hàng ở tỉnh nào?', id: 'rf-q-pnj-week', meta: 'ảnh chụp Bizmap hằng tuần', take: ['bl-82']},
     ]},
-    {k: 'fmcg', t: 'Hàng tiêu dùng nhanh', d: 'Giá đầu vào đang tác động thế nào lên biên gộp MSN, KDC? Chỉ số sản xuất → giá nguyên liệu cạnh biên gộp → kiểm độ trễ. Sữa, Bia có dashboard riêng.',
-      flow: [['prod', 'Sản xuất', 'IIP thực phẩm, đồ uống'], ['cost', 'Đầu vào → biên', 'Giá nguyên liệu cạnh biên gộp'], ['lag', 'Kiểm cơ chế', 'Độ trễ 2 quý (giả định)']], items: [
+    {k: 'fmcg', t: 'Hàng tiêu dùng nhanh', d: 'Giá đầu vào đang tác động thế nào lên biên gộp MSN, KDC? Chỉ số sản xuất → giá nguyên liệu cạnh biên gộp. Sữa, Bia có dashboard riêng.',
+      flow: [['prod', 'Sản xuất', 'IIP thực phẩm, đồ uống'], ['cost', 'Đầu vào → biên', 'Giá nguyên liệu cạnh biên gộp']], items: [
       {stage: 'prod'},
       {q: 'Chỉ số sản xuất thực phẩm, đồ uống đang tăng hay giảm?', id: 'rf-q-output', meta: '<b>chỉ số sản xuất</b> IIP (% so cùng kỳ) · NSO, toàn ngành, không phải sản lượng bán của doanh nghiệp', take: ['bl-31']},
       {stage: 'cost'},
       {q: 'Giá đầu vào đang đi hướng nào so với biên gộp doanh nghiệp?', id: 'rf-q-cost', meta: 'chỉ số T1/2024 = 100 (giá gốc USD ở Chi tiết dữ liệu) · biên gộp % BCTC hợp nhất quý', take: ['bl-32', 'bl-40'],
         after: NOTE('<b>Doanh nghiệp × nguyên liệu liên quan:</b> KDC — dầu cọ · MSN (Masan Consumer, Masan MEATLife) — dầu cọ, đường, khô đậu, ngô · QNS — bán đường (giá đường tăng là thuận), chưa có BCTC quý trong bộ dữ liệu.')},
-      {stage: 'lag'},
-      {q: 'Nếu giá nguyên liệu đi trước biên gộp 2 quý thì sao? (giả định phân tích)', id: 'rf-q-lag', meta: '<b>giả định</b> độ trễ 2 quý do tồn kho và hợp đồng mua · chỉ ghép chuỗi cùng quý quan sát', take: ['bl-41'],
-        after: NOTE('<b>Đây là giả định để thử, chưa phải quan hệ đã kiểm định.</b> Để kiểm cơ chế truyền cần thêm: ngày tồn kho nguyên liệu từng doanh nghiệp, giá bán bình quân, cơ cấu sản phẩm và tỷ giá USD/VND theo quý.')},
     ]},
     {k: 'network', t: 'Mạng lưới bán lẻ', d: 'Quy mô và phân bổ 3 miền của mạng lưới cửa hàng: chuỗi niêm yết so với đối thủ cùng mô hình (bách hóa, điện máy, nhà thuốc, trang sức, mẹ & bé), theo số Bizmap.live ghi nhận.',
       flow: [['scale', 'Quy mô', 'Chuỗi niêm yết so với đối thủ'], ['geo', 'Phân bổ', 'Bắc · Trung · Nam'], ['check', 'Kiểm chứng', 'Số công bố, ảnh chụp hằng tuần']], items: [
