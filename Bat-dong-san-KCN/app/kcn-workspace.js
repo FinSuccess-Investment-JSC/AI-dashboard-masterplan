@@ -173,8 +173,13 @@
     items.forEach(m => {
       const i = ch.data.labels.indexOf(m.label); if (i <= 0) return;
       const px = (x.getPixelForValue(i) + x.getPixelForValue(i - 1)) / 2;
-      ctx.save(); ctx.strokeStyle = '#7a8399'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-      ctx.setLineDash([]); ctx.fillStyle = '#5a6682'; ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.textAlign = 'left'; ctx.restore(); // không ghi chữ lên chart (27/11/2026)
+      const strong = !!(m.left || m.right);
+      ctx.save(); ctx.strokeStyle = strong ? '#5a6682' : '#7a8399'; ctx.setLineDash([4, 4]); ctx.lineWidth = strong ? 1.5 : 1; ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = '#5a6682'; ctx.font = '600 10.5px Inter,Arial,sans-serif'; ctx.textBaseline = 'top';
+      // Chỉ nhãn mốc hai bên (trước/sau sáp nhập), không ghi nhận định lên chart (27/11/2026).
+      if (m.left) { ctx.textAlign = 'right'; ctx.fillText(m.left, px - 6, a.top + 2); }
+      if (m.right) { ctx.textAlign = 'left'; ctx.fillText(m.right, px + 6, a.top + 2); }
+      ctx.restore();
     });
   }};
   const missing = {id: 'kcMissing', afterDatasetsDraw(ch) {
@@ -456,24 +461,22 @@
     }
     box.append(g1);
     // 2–3. Cung/lấp đầy và giá chào (C&W), hai chart một hàng; mốc đổi phạm vi Q3/2025 là vạch đứt (không phải đất mới ra thị trường).
-    const L = rows.map(m => QL(m.period)), mark = L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: ''}] : [];
+    const L = rows.map(m => QL(m.period)), mark = L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: '', left: 'Trước sáp nhập', right: 'Sau sáp nhập'}] : [];
+    // Ngắt đường tại mốc đổi phạm vi (trước/sau sáp nhập tỉnh): không nối hai điểm khác phạm vi khảo sát.
+    const cut = (cfg, idx, rs) => { const ds = cfg.data.datasets[idx]; if (ds) ds.segment = {borderColor: c => (rs[c.p0DataIndex] && rs[c.p1DataIndex] && rs[c.p0DataIndex].cohort !== rs[c.p1DataIndex].cohort ? 'rgba(0,0,0,0)' : undefined)}; return cfg; };
     const scope = m => (m.cohort === 'PRE' ? 'Phạm vi C&W trước sáp nhập' : 'Phạm vi C&W sau sáp nhập');
     const g2 = el('div', 'kc-grid kc-mk2');
-    g2.append(card({id: 'kcn-mk-supply', title: 'Nguồn cung và lấp đầy', unit: 'ha (cột) · % lấp đầy (đường) · C&W · vạch đứt: đổi phạm vi khảo sát Q3/2025', srcs: rows.map(m => m.src), qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE'], height: 260,
+    g2.append(card({id: 'kcn-mk-supply', title: 'Nguồn cung và lấp đầy', unit: 'ha (cột) · % lấp đầy (đường) · C&W · vạch đứt: sáp nhập tỉnh, đổi phạm vi khảo sát Q3/2025', srcs: rows.map(m => m.src), qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE'], height: 260,
       table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'Nguồn cung (ha)', 'Lấp đầy', 'Đã lấp đầy ước tính (ha)', 'Đất trống ước tính (ha)', 'Độ chính xác', 'Source_ID'], rows: rows.map(m => [QL(m.period), REG[r], scope(m), m.stock_ha, fin(m.occ) ? pf(m.occ, 1, false) : null, Math.round(m.occupied_proxy), Math.round(m.vacant_proxy), m.precision, m.src])}),
-      draw: h => draw(h, combo({labels: L, sets: [{label: 'Nguồn cung', type: 'bar', color: '#C9D3EE', data: rows.map(m => m.stock_ha), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), `Đất trống ước tính ${nf(m.vacant_proxy)} ha (= cung × (1 − lấp đầy), không phải đất sạch)`]}))}, {label: 'Lấp đầy', type: 'line', axis: 'y2', color: C.plum, data: rows.map(m => fin(m.occ) ? m.occ * 100 : null), meta: rows.map(m => ({period: m.period, src: m.src}))}],
-        y: {unit: 'ha'}, y2: {unit: '%', zero: false, min: 50, max: 90, fmt: v => nf(v, 1)}, markers: mark}))}));
-    // Giá chào: USD (đường, trục trái, đến Q2/2026) và VND (cột, trục phải, C&W chỉ báo giá đồng từ Q3/2026) là hai chuỗi riêng, không nối.
-    // 02/12/2026: trước đây chỉ vẽ chuỗi của kỳ đang chọn nên chọn Q3/2026 chỉ còn 1 cột VND, trục làm tròn số nguyên (4, 4, 3, 3…).
-    const hasU = rows.some(m => fin(m.ask_usd)), hasV = rows.some(m => fin(m.ask_vnd)), RL = rows.map(m => QL(m.period));
-    const rsets = [];
-    if (hasU) rsets.push({label: 'Giá chào (USD/m²)', type: 'line', color: col, data: rows.map(m => (fin(m.ask_usd) ? m.ask_usd : null)), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), 'USD/m²/kỳ thuê còn lại']}))});
-    if (hasV) rsets.push({label: 'Giá chào (triệu đ/m²)', type: 'bar', axis: hasU ? 'y2' : undefined, color: C.amber, data: rows.map(m => (fin(m.ask_vnd) ? m.ask_vnd / 1e6 : null)), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), 'triệu đồng/m²/kỳ thuê còn lại · C&W báo giá đồng từ Q3/2026']}))});
-    const vAx = {unit: 'triệu đ/m²', zero: true, digits: 1, fmt: v => nf(v, 2)};
-    g2.append(card({id: 'kcn-mk-rent', title: 'Giá chào thuê đất', unit: hasU && hasV ? 'USD/m²/kỳ thuê còn lại (đường, trục trái) · triệu đồng/m²/kỳ (cột, trục phải; C&W báo giá đồng từ Q3/2026) · C&W' : hasV ? 'triệu đồng/m²/kỳ thuê còn lại · C&W' : 'USD/m²/kỳ thuê còn lại · C&W', srcs: rows.map(m => m.src), qa: ['RENT_CURRENCY_CHANGE', 'ASKING_VS_EXECUTION'], height: 260,
-      legend: rsets.map(x => `<span><i style="background:${x.color}"></i>${x.label}</span>`).join(''),
+      draw: h => draw(h, cut(combo({labels: L, sets: [{label: 'Nguồn cung', type: 'bar', color: '#C9D3EE', data: rows.map(m => m.stock_ha), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), `Đất trống ước tính ${nf(m.vacant_proxy)} ha (= cung × (1 − lấp đầy), không phải đất sạch)`]}))}, {label: 'Lấp đầy', type: 'line', axis: 'y2', color: C.plum, data: rows.map(m => fin(m.occ) ? m.occ * 100 : null), meta: rows.map(m => ({period: m.period, src: m.src}))}],
+        y: {unit: 'ha'}, y2: {unit: '%', zero: false, min: 50, max: 90, fmt: v => nf(v, 1)}, markers: mark}), 1, rows))}));
+    // Giá chào: chỉ chuỗi USD (đến Q2/2026). 02/12/2026 (người dùng): bỏ cột VND Q3/2026 trên trục phải — một cột lẻ cạnh đường USD khó đọc;
+    // giá Q3/2026 bằng đồng hiện ở ô "Giá chào thuê đất" phía trên. Trục từ 0. Không quy đổi USD ↔ VND (C&W không công bố tỷ giá dùng).
+    const ur = rows.filter(m => fin(m.ask_usd)), UL = ur.map(m => QL(m.period));
+    g2.append(card({id: 'kcn-mk-rent', title: 'Giá chào thuê đất', unit: `USD/m²/kỳ thuê còn lại · C&W${ur.length ? ' · đến ' + QL(ur[ur.length - 1].period) : ''}`, srcs: ur.map(m => m.src), qa: ['RENT_CURRENCY_CHANGE', 'ASKING_VS_EXECUTION'], height: 260,
       table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'USD/m²/kỳ', 'VND/m²/kỳ', 'Source_ID'], rows: rows.map(m => [QL(m.period), REG[r], scope(m), m.ask_usd, m.ask_vnd, m.src])}),
-      draw: h => draw(h, combo({labels: RL, sets: rsets, y: hasU ? {unit: 'USD/m²', zero: false, fmt: v => nf(v, 0)} : vAx, y2: hasU && hasV ? vAx : undefined, markers: hasU ? mark : []}))}));
+      draw: h => draw(h, cut(combo({labels: UL, sets: [{label: 'Giá chào (USD/m²)', type: 'line', color: col, data: ur.map(m => m.ask_usd), meta: ur.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), 'USD/m²/kỳ thuê còn lại']}))}],
+        y: {unit: 'USD/m²', zero: true, fmt: v => nf(v, 1)}, markers: mark.filter(x => UL.includes(x.label))}), 0, ur))}));
     box.append(g2);
   }
   // Tô đậm cột/điểm của kỳ đang chọn (các kỳ khác nhạt đi).
