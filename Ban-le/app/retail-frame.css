@@ -222,3 +222,25 @@
 .ict-donut{flex-wrap:wrap;justify-content:center}.ict-donut ul{min-width:130px}
 @media (max-width:640px){.ict-donut{flex-wrap:nowrap}.ict-donut ul{min-width:0;flex:1 1 0}.ict-donut svg{width:84px;height:84px}}
 @media (max-width:640px){.ict-donut li span{white-space:normal;overflow:visible}}
+/* Chuỗi giá trị ngành vàng bạc, đá quý & trang sức (01/12/2026) */
+.jw{font-size:12px}
+.jw-filter{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px}.jw-filter button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:inherit;border-radius:7px;padding:4px 10px;font:600 12px Inter,sans-serif;cursor:pointer}
+.jw-filter button i{width:9px;height:9px;border-radius:50%;background:var(--c)}.jw-filter button[aria-pressed=true]{background:#1D2678;color:#fff;border-color:#1D2678}
+.jw-scroll{overflow-x:auto}.jw-wrap{position:relative;min-width:1080px}
+.jw-head,.jw-grid{display:grid;grid-template-columns:1fr 1.05fr 1.15fr .95fr 1.25fr;column-gap:22px}
+.jw-head{margin-bottom:6px}.jw-head span{padding:6px 10px;border-radius:6px;background:#1D2678;color:#fff;font:700 11.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.jw-grid{position:relative;row-gap:8px;grid-auto-rows:minmax(54px,auto);padding-bottom:40px}
+.jw-svg{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+.jw-e{fill:none;stroke-width:1.5;opacity:.75;transition:opacity .15s}.jw-loop{stroke-dasharray:5 4}.jw-e.dim{opacity:.08}
+.jw-node{position:relative;z-index:1;align-self:stretch;padding:7px 9px;border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-left:4px solid var(--c);border-radius:9px;background:color-mix(in srgb,var(--card,#fff) 90%,var(--c) 10%);transition:opacity .15s}
+.jw-node.dim{opacity:.22}.jw-node.band{border-style:dashed}
+.jw-node h5{margin:0 0 4px;font:700 12px Inter,sans-serif;color:color-mix(in srgb,var(--c) 70%,#1D2678)}
+.jw-node ul{margin:0;padding-left:15px}.jw-node li{margin:1px 0}
+.jw-steps{margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 3px}.jw-steps span{padding:1px 6px;border-radius:5px;background:var(--card,#fff);border:1px solid var(--line,#e3e7f0);font-size:11px}.jw-steps i{font-style:normal;color:var(--c);font-weight:700}
+.jw-chips{margin:0;display:flex;flex-wrap:wrap;gap:3px}.jw-chips span{padding:1px 7px;border-radius:999px;background:var(--card,#fff);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);font-size:11px}.jw-chips small{margin-left:4px;color:var(--muted,#6b7486);font-size:10px}
+.jw-recycle{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:-30px 0 0 26px;padding:6px 10px;border:1.5px dashed #B89032;border-radius:9px;background:color-mix(in srgb,var(--card,#fff) 92%,#B89032 8%);width:max-content;max-width:calc(100% - 30px)}
+.jw-recycle b{color:#8a6a1f;margin-right:4px}.jw-recycle span{font-size:11.5px}.jw-recycle i{font-style:normal;color:#B89032;font-weight:700}.jw-recycle.dim{opacity:.25}
+.jw-support{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:10px;padding:8px 10px;border:1px solid var(--line,#e3e7f0);border-radius:9px;background:var(--card,#fff)}
+.jw-support b{color:#1D2678;margin-right:4px}.jw-support span{padding:2px 8px;border-radius:6px;background:color-mix(in srgb,var(--card,#fff) 92%,#1D2678 8%);font-size:11.5px}.jw-support small{margin-left:5px;color:var(--muted,#6b7486)}
+.jw-steps{display:block;line-height:1.45;font-size:11px;color:var(--ink2,#3b4256)}.jw-steps span{padding:0;border:0;background:none;font-size:11px}.jw-steps i{margin:0 3px}
+.jw-grid{grid-auto-rows:minmax(44px,auto);row-gap:7px}.jw-node{padding:6px 8px}.jw-node ul{padding-left:14px;font-size:11.5px}

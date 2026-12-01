@@ -58,6 +58,7 @@ const TREE = {
     ]},
     {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng truyền vào lợi nhuận PNJ qua đâu? Giá vàng, chênh lệch với thế giới, biên gộp PNJ. Ô tô – Xe máy có dashboard riêng.',
       flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['margin', 'Biên', 'Biên gộp PNJ'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
+      {q: 'Vàng, bạc, kim cương, đá quý đi qua những khâu nào trước khi tới người mua?', id: 'rf-q-jw-chain', meta: 'bấm nút để xem riêng từng luồng · rê chuột vào khâu để xem mô tả · nét đứt: vòng tái chế vàng', take: ['bl-jwc']},
       {stage: 'gold'},
       {q: 'Giá vàng trong nước đang đi đâu?', id: 'rf-q-gold', meta: 'triệu đồng/lượng · SJC miếng và nhẫn, điểm cuối tháng (WiData)', take: ['bl-24', 'bl-23']},
       {q: 'Vàng trong nước đắt hơn thế giới bao nhiêu?', id: 'rf-q-gap', meta: 'một ngày đã đối chiếu (11/10/2026) · quy đổi tự tính và số bài nguồn đặt cạnh nhau', take: ['bl-42']},
@@ -216,7 +217,7 @@ function take(sel) {
   if (!n || used.has(n) || [...used].some(u => u.contains(n))) return null;
   used.add(n); n.hidden = false; n.classList.remove('rf-hidden-legacy'); n.style.marginTop = '';
   if (/^bl-5\d$/.test(sel)) unfold(n);
-  if (/^bl-(70|71|72|73|74|76|01|02|05|08|09|13|15|21|42|44|50|52|60|61|ict)$/.test(sel)) n.classList.add('rf-wide');
+  if (/^bl-(70|71|72|73|74|76|01|02|05|08|09|13|15|21|42|44|50|52|60|61|ict|jwc)$/.test(sel)) n.classList.add('rf-wide');
   return n;
 }
 // research-layout gập mọi thẻ của tab Chính sách cũ (#mt4) vào <details>; Bức tranh ngành cần thẻ sự kiện và chart hiện sẵn → gỡ lớp gập.
