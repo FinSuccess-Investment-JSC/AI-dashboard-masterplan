@@ -299,7 +299,7 @@
     "om"
    ],
    "service": "Xây lắp trạm và cáp, vận hành khai thác mạng, cho thuê trạm BTS, giải pháp tích hợp",
-   "payer": "Tập đoàn Viettel (60% doanh thu năm 2024), các nhà mạng khác, khách doanh nghiệp và hộ gia đình",
+   "payer": "Tập đoàn Viettel (khách hàng lớn nhất), các nhà mạng khác, khách doanh nghiệp và hộ gia đình",
    "recognition": "Xây lắp theo tiến độ nghiệm thu; vận hành theo phí dịch vụ định kỳ; cho thuê trạm theo hợp đồng thuê dài hạn",
    "kpis": [
     {
@@ -311,11 +311,6 @@
      "label": "Tenancy",
      "series": "ctr_tenancy",
      "digits": 2
-    },
-    {
-     "label": "Tỷ trọng doanh thu từ Viettel",
-     "series": "ctr_viettel_share",
-     "digits": 0
     }
    ],
    "go": [
@@ -672,12 +667,6 @@
     "MFS",
     "CTR"
    ],
-   "formula": [
-    {
-     "name": "Doanh thu thuê bao",
-     "expr": "Thuê bao hoạt động bình quân × ARPU tháng × số tháng"
-    }
-   ],
    "drivers": [
     "Thuê bao hoạt động",
     "ARPU",
@@ -687,34 +676,6 @@
     "CAPEX mạng",
     "Chi phí vận hành trạm (điện, thuê vị trí)"
    ],
-   "kpis": [
-    {
-     "label": "Thuê bao di động",
-     "series": "mob_subs",
-     "digits": 1
-    },
-    {
-     "label": "Thuê bao băng rộng di động",
-     "series": "mob_bb",
-     "digits": 1
-    },
-    {
-     "label": "Thuê bao 5G",
-     "series": "subs_5g",
-     "digits": 1
-    },
-    {
-     "label": "Trạm 5G",
-     "series": "bts_5g",
-     "digits": 0
-    },
-    {
-     "label": "Phủ sóng 5G (dân số)",
-     "series": "cov_5g",
-     "digits": 1
-    }
-   ],
-   "gap": "Nhà mạng di động trong nước chưa niêm yết, không công bố ARPU cùng phạm vi; VGI là nhà mạng di động niêm yết nhưng hoạt động ở nước ngoài.",
    "src": [
     "com:42",
     "pol:28"
@@ -726,16 +687,6 @@
    "tickers": [
     "FOX"
    ],
-   "formula": [
-    {
-     "name": "Take-up",
-     "expr": "Thuê bao ÷ hộ có thể kết nối (đã kéo cáp tới)"
-    },
-    {
-     "name": "Doanh thu",
-     "expr": "Thuê bao bình quân × giá thực thu tháng × số tháng"
-    }
-   ],
    "drivers": [
     "Hộ đã phủ cáp",
     "Take-up",
@@ -744,55 +695,8 @@
     "CAPEX mỗi hộ phủ",
     "Chi phí lắp đặt mỗi thuê bao"
    ],
-   "kpis": [
-    {
-     "label": "Thuê bao băng rộng cố định",
-     "series": "fix_bb",
-     "digits": 1
-    },
-    {
-     "label": "Số hộ",
-     "series": "hh",
-     "digits": 1
-    },
-    {
-     "label": "Hộ dùng cáp quang",
-     "series": "ftth_hh_pct",
-     "digits": 1
-    },
-    {
-     "label": "Doanh thu băng rộng FPT",
-     "series": "fpt_bb_rev",
-     "digits": 0
-    },
-    {
-     "label": "FOX biên gộp TTM",
-     "fin": "FOX",
-     "num": "gross",
-     "den": "revenue"
-    },
-    {
-     "label": "FOX CAPEX/doanh thu TTM",
-     "fin": "FOX",
-     "num": "capex",
-     "den": "revenue"
-    },
-    {
-     "label": "FOX kế hoạch đầu tư 2026",
-     "value": 5100,
-     "unit": "tỷ đồng",
-     "period": "KH 2026",
-     "src": "com:27",
-     "status": "plan"
-    }
-   ],
    "sim": {
-    "passed": 20,
-    "price": {
-     "value": 200,
-     "unit": "nghìn đồng/tháng",
-     "status": "assumption"
-    }
+    "passed": 20
    },
    "src": [
     "com:19",
@@ -805,16 +709,6 @@
    "tickers": [
     "CTR"
    ],
-   "formula": [
-    {
-     "name": "Doanh thu",
-     "expr": "Trạm bình quân × tenancy × giá thuê mỗi lượt × số tháng"
-    },
-    {
-     "name": "Tenancy",
-     "expr": "Tổng lượt thuê ÷ số trạm"
-    }
-   ],
    "drivers": [
     "Số trạm",
     "Tenancy",
@@ -824,63 +718,6 @@
     "CAPEX mỗi trạm",
     "Mức tập trung khách thuê"
    ],
-   "kpis": [
-    {
-     "label": "CTR trạm sở hữu",
-     "series": "ctr_towers",
-     "digits": 0
-    },
-    {
-     "label": "Trạm có từ 2 nhà mạng thuê",
-     "series": "ctr_cotenant",
-     "digits": 0
-    },
-    {
-     "label": "Tenancy",
-     "series": "ctr_tenancy",
-     "digits": 2
-    },
-    {
-     "label": "Doanh thu hạ tầng cho thuê",
-     "series": "ctr_rev_infra",
-     "digits": 0
-    },
-    {
-     "label": "Biên gộp mảng",
-     "series": "ctr_gm_infra",
-     "digits": 1
-    },
-    {
-     "label": "Mục tiêu tenancy 2026",
-     "value": "1,05–1,06",
-     "unit": "lần",
-     "period": "KH 2026",
-     "src": "com:10",
-     "status": "plan"
-    }
-   ],
-   "capex": {
-    "value": 363.6,
-    "unit": "tỷ đồng",
-    "period": "2025",
-    "src": "com:7",
-    "status": "actual",
-    "label": "Giá trị đầu tư xây mới trạm BTS"
-   },
-   "price_pub": {
-    "value": 300,
-    "unit": "USD/tháng",
-    "period": "2025",
-    "src": "com:12",
-    "status": "published",
-    "label": "Giá thuê trạm bình quân tại Việt Nam (toàn thị trường, bên thứ ba)"
-   },
-   "life": {
-    "value": 10,
-    "unit": "năm",
-    "status": "assumption",
-    "label": "Thời gian khấu hao trạm"
-   },
    "src": [
     "com:7",
     "com:6",
@@ -893,53 +730,12 @@
    "tickers": [
     "CTR"
    ],
-   "formula": [
-    {
-     "name": "Doanh thu kỳ",
-     "expr": "Giá trị hợp đồng × phần trăm hoàn thành tăng thêm trong kỳ"
-    },
-    {
-     "name": "Phải thu tăng",
-     "expr": "khi ghi nhận doanh thu nhanh hơn thu tiền"
-    }
-   ],
    "drivers": [
     "CAPEX nhà mạng",
     "Giá trị hợp đồng ký mới",
     "Tiến độ thi công",
     "Biên gộp hợp đồng",
     "Vòng quay phải thu"
-   ],
-   "kpis": [
-    {
-     "label": "CTR doanh thu xây lắp",
-     "series": "ctr_rev_build",
-     "digits": 0
-    },
-    {
-     "label": "Biên gộp xây lắp",
-     "series": "ctr_gm_build",
-     "digits": 1
-    },
-    {
-     "label": "Ký mới hợp đồng xây dựng 6T/2026",
-     "value": 3125,
-     "unit": "tỷ đồng",
-     "period": "6T/2026",
-     "src": "com:9",
-     "status": "actual"
-    },
-    {
-     "label": "CTR phải thu khách hàng",
-     "fin": "CTR",
-     "m": "receivables",
-     "mode": "q"
-    },
-    {
-     "label": "CTR số ngày phải thu",
-     "fin": "CTR",
-     "dso": true
-    }
    ],
    "src": [
     "com:7",
@@ -953,51 +749,12 @@
     "CTR",
     "MFS"
    ],
-   "formula": [
-    {
-     "name": "Doanh thu",
-     "expr": "Số trạm, phần tử mạng được vận hành × đơn giá dịch vụ × kỳ (± thưởng phạt SLA)"
-    }
-   ],
    "drivers": [
     "Số trạm vận hành",
     "Đơn giá dịch vụ",
     "SLA",
     "Chi phí nhân sự kỹ thuật",
     "Gia hạn hợp đồng"
-   ],
-   "kpis": [
-    {
-     "label": "CTR doanh thu vận hành khai thác",
-     "series": "ctr_rev_om",
-     "digits": 0
-    },
-    {
-     "label": "Biên gộp vận hành khai thác",
-     "series": "ctr_gm_om",
-     "digits": 1
-    },
-    {
-     "label": "CTR tỷ trọng doanh thu từ Viettel",
-     "series": "ctr_viettel_share",
-     "digits": 0
-    },
-    {
-     "label": "MFS doanh thu",
-     "value": 403.5,
-     "unit": "tỷ đồng",
-     "period": "2025",
-     "src": "com:48",
-     "status": "actual"
-    },
-    {
-     "label": "MFS lợi nhuận sau thuế",
-     "value": 16,
-     "unit": "tỷ đồng",
-     "period": "2025",
-     "src": "com:48",
-     "status": "actual"
-    }
    ],
    "note": "Là hợp đồng dịch vụ: bên vận hành không sở hữu trạm, khác cho thuê tài sản.",
    "src": [
@@ -1104,10 +861,9 @@
     "a": "Xây lắp, lắp đặt, giải pháp cho nhà mạng",
     "k": "Giá trị hợp đồng ký mới (3.125 tỷ đồng 6T/2026)",
     "r": "Doanh thu xây lắp; phải thu tăng khi thu tiền chậm hơn ghi nhận",
-    "c": "60% doanh thu năm 2024 từ Tập đoàn Viettel",
+    "c": "Khách hàng lớn nhất là Tập đoàn Viettel",
     "src": [
-     "com:9",
-     "com:6"
+     "com:9"
     ]
    },
    "arpu": {
