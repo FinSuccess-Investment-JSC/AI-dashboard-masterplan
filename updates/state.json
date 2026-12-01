@@ -253,9 +253,11 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "textile.trade-tariff": {
-   "lastAttempt": "2026-11-13T13:02:36+07:00",
+   "lastAttempt": "2026-12-01T13:02:40+07:00",
    "lastSuccess": "2026-11-13T13:02:36+07:00",
-   "lastNote": "Mở trungtamwto.vn 30/09/2026 (VITAS: 8T ~32 tỷ USD +3%, không có mức thuế mới); trang đã có 9T VITAS và Mục 301 12,5% từ 24/7. Chưa thấy văn bản thuế mới; không sửa."
+   "lastNote": "Mở trungtamwto.vn 30/09/2026 (VITAS: 8T ~32 tỷ USD +3%, không có mức thuế mới); trang đã có 9T VITAS và Mục 301 12,5% từ 24/7. Chưa thấy văn bản thuế mới; không sửa.",
+   "lastError": "trade.gov/otexa mở được nhưng dữ liệu OTEXA là công cụ truy vấn động, không đọc được; bài đăng lại Jan-Sep 2026 mâu thuẫn nhau (Việt Nam +0,26% hay -4,17%; Bangladesh 6,13 tỷ hay 3,80 tỷ USD) nên không cập nhật số.",
+   "attempts": 1
   },
   "textile.orders-brands": {
    "lastAttempt": "2026-11-20T13:02:17+07:00",
@@ -270,9 +272,9 @@
    "lastNote": "Đã mở vanban.chinhphu.vn (trang 1 danh sách, mới nhất 118/2026/VBHN-TT-NHNN ngày 30/10/2026): không có văn bản mới về chủ đề này; chỉ quét trang 1. Không sửa trang."
   },
   "textile.hot-topics": {
-   "lastAttempt": "2026-11-13T13:02:36+07:00",
-   "lastSuccess": "2026-11-13T13:02:36+07:00",
-   "lastNote": "Mở trungtamwto.vn 30/09/2026; vietnamtextile.org.vn trả 503. Chưa thấy mốc mới hơn số 9T/2026 (VCCI 16/10) đã có trên trang; không sửa."
+   "lastAttempt": "2026-12-01T13:02:40+07:00",
+   "lastSuccess": "2026-12-01T13:02:40+07:00",
+   "lastNote": "Mở vietnamtextile.org.vn; thẻ dm-t1..t7 đã ẩn (of-rest) và thay bằng luồng tin #dm-news (mục textile.hot-news); không sửa trang."
   },
   "textile.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:37+07:00",
@@ -305,9 +307,9 @@
    "lastNote": "Mở gemadept.com.vn: tin mới nhất 20/08/2026, không có tiến độ/công suất mới cho Gemalink/Nam Đình Vũ; không sửa."
   },
   "port.hot-topics": {
-   "lastAttempt": "2026-11-11T13:02:29+07:00",
-   "lastSuccess": "2026-11-11T13:02:29+07:00",
-   "lastNote": "Mở tapchicongthuong.vn: trang chủ không có bài mới về cảng (dư cung Hải Phòng, bốc xếp, Cần Giờ, Long Thành); không sửa trang"
+   "lastAttempt": "2026-12-01T13:02:41+07:00",
+   "lastSuccess": "2026-12-01T13:02:41+07:00",
+   "lastNote": "Thẻ cg-t1..t4 nằm trong details 'Thẻ chủ đề cũ', luồng tin do port.hot-news; mở tapchicongthuong.vn, không sửa trang."
   },
   "port.ai.cycle": {
    "lastAttempt": "2026-10-09T23:21:13+07:00",
@@ -352,9 +354,9 @@
    "attempts": 1
   },
   "seafood.hot-topics": {
-   "lastAttempt": "2026-11-10T13:04:30+07:00",
-   "lastSuccess": "2026-11-10T13:04:30+07:00",
-   "lastNote": "Mở VASEP 05/11/2026: XK thủy sản 10T/2026 10,459 tỷ USD (+12,1%), Mỹ −1,2%; thêm vào ts-t1 kèm evidence"
+   "lastAttempt": "2026-12-01T13:02:41+07:00",
+   "lastSuccess": "2026-12-01T13:02:41+07:00",
+   "lastNote": "Thẻ ts-t1..t4 đã thu gọn, nội dung chuyển sang data/seafood/news.json (seafood.hot-news); mở vasep.com.vn, không sửa trang."
   },
   "seafood.ai.cycle": {
    "lastAttempt": "2026-10-09T23:21:15+07:00",
@@ -392,9 +394,9 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "shipping.outlook": {
-   "lastAttempt": "2026-11-09T13:03:34+07:00",
-   "lastSuccess": "2026-11-09T13:03:34+07:00",
-   "lastNote": "BIMCO dry bulk 02/11/2026 đã mở: cầu 2027–2028 +0,5–2,5%, cung +3–4% (Hormuz đóng); cập nhật vt-23. Tanker (8/2026) và container (9/2026) chưa có bản mới"
+   "lastAttempt": "2026-12-01T13:02:41+07:00",
+   "lastSuccess": "2026-12-01T13:02:41+07:00",
+   "lastNote": "Mở cyprusshippingnews.com/?s=BIMCO: bản mới nhất Dry Bulk 2/11/2026 (đã có trên trang), Tanker 31/8/2026, Container 28/9/2026 (đã có); không có báo cáo mới hơn."
   },
   "shipping.policy": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -414,9 +416,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 10/10/2026 (evidence.json, Wi build 10:00)"
   },
   "shipping.hot-topics": {
-   "lastAttempt": "2026-11-11T13:01:58+07:00",
-   "lastSuccess": "2026-11-11T13:01:58+07:00",
-   "lastNote": "gCaptain 10/11/2026: vụ tấn công tàu dầu 10/11 (UKMTO 201-26), USTR hoãn phí cảng Mỹ-TQ tới 09/01/2027; vt-t2/t3 không có mốc mới trong trang chủ gCaptain"
+   "lastAttempt": "2026-12-01T13:02:41+07:00",
+   "lastSuccess": "2026-12-01T13:02:41+07:00",
+   "lastNote": "Thẻ vt-t1..t4 nằm trong 'Thẻ chủ đề cũ', luồng tin do shipping.hot-news; mở gcaptain.com, không sửa trang."
   },
   "shipping.ai.cycle": {
    "lastAttempt": "2026-10-28T18:13:37+07:00",
@@ -6467,59 +6469,9 @@
    "signals": []
   },
   {
-   "id": "textile.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng dệt may: thuế Mỹ, dịch chuyển đơn, phòng vệ sợi, bông, lao động, EU xanh, Bangladesh",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "port.projects",
    "tier": "C",
    "title": "Dự án cảng mới: Lạch Huyện, Nam Đình Vũ, Gemalink, Cái Mép Hạ, Cần Giờ, Liên Chiểu, Long Thành",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng cảng: dư cung Hải Phòng, giá bốc xếp, Cần Giờ, Long Thành",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: Trung Quốc thay Mỹ, thuế Mỹ, thức ăn, MMPA/IUU",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.outlook",
-   "tier": "C",
-   "title": "BIMCO tanker/dry bulk/container, Clarksons, SCA Suez, bảo hiểm chiến tranh",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.hot-topics",
-   "tier": "C",
-   "title": "Chủ đề nóng: Hormuz, Suez, cấm vận, orderbook",
    "since": "2026-11-16T14:15:18+07:00",
    "reasons": [
     "lịch 16/11 07:00"
@@ -6732,5 +6684,5 @@
    ]
   }
  ],
- "updatedAt": "2026-12-01T09:13:14+07:00"
+ "updatedAt": "2026-12-01T13:02:41+07:00"
 }
