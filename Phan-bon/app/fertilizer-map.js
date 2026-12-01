@@ -2,10 +2,8 @@
    Dữ liệu: D.plants (data/fertilizer/plants.json, nhập tay có nguồn từng dòng) + window.VN_GEO (app/vn-geo.js, Natural Earth).
    - 0.2 Bản đồ nhà máy và vùng nguyên liệu: màu = công nghệ, kích thước = công suất thiết kế của SẢN PHẨM đang chọn;
      liên kết nguyên liệu → nhà máy chỉ vẽ khi có bằng chứng cung ứng (links); vị trí gần vùng nguyên liệu không suy ra quan hệ cung ứng.
-   - (sub-tab 01 Năng lực sản xuất) 1.1 Cơ cấu công suất theo vùng × công nghệ (cột chồng, MỘT sản phẩm mỗi lần — không cộng sản phẩm khác nhau), treemap nhà máy,
-     tỷ trọng công suất urê theo nguyên liệu (khí / than).
-   - 1.2 Ma trận cấu trúc sản xuất: vùng → doanh nghiệp → nhà máy → sản phẩm (bấm vùng để mở/đóng), công suất, công nghệ,
-     nguyên liệu, nguồn cung (đã xác minh / chỉ vị trí / chưa rõ), yếu tố chi phí. */
+   - (sub-tab 01 Năng lực sản xuất) 1.1 Cơ cấu công suất theo vùng × công nghệ (cột chồng, MỘT sản phẩm mỗi lần — không cộng sản phẩm khác nhau),
+     tỷ trọng công suất urê theo nguyên liệu (khí / than). */
 (() => {
 'use strict';
 const fin = v => typeof v === 'number' && Number.isFinite(v);
@@ -18,10 +16,10 @@ const DRIVER = {'Urê từ khí': 'Giá khí theo hợp đồng (xem Bức tranh
 const SUP = {verified: ['Đã xác minh', '#2a9fa3'], geographic_only: ['Chỉ gần vị trí', '#c9b26b'], unknown: ['Chưa rõ', '#9AA3BD']};
 
 function build(host, capHost) {
-  capHost = capHost || host;  // 26/11/2026: mục Năng lực sản xuất (công suất + ma trận) dựng ở sub-tab riêng
+  capHost = capHost || host;  // 26/11/2026: mục Năng lực sản xuất (công suất) dựng ở sub-tab riêng
   const k = window.FertKit, D = k.D, P = D.plants, G = window.VN_GEO;
   if (!P || !P.plants || !G) { host.append(k.el('div', 'card fb-na', '<div class="chart-title">Bản đồ nhà máy</div><p class="fb-na-p">N/A · chưa nạp được danh mục nhà máy (data/fertilizer/plants.json).</p>')); return; }
-  const {el, esc, nf, card, chart, two} = k;
+  const {el, esc, nf, card, chart} = k;
   const plants = P.plants, proj = G.proj;
   const xy = (lon, lat) => [(lon - proj.lon0) * proj.k * proj.scale, (proj.lat1 - lat) * proj.scale];
   const capOf = (p, prod) => (p.products || []).filter(x => prodKey(x.product) === prod).reduce((a, x) => a + (fin(x.capacity_kt) ? x.capacity_kt : 0), 0) || null;
@@ -86,9 +84,9 @@ function build(host, capHost) {
       <table class="fb-side-tb"><thead><tr><th>Sản phẩm</th><th>Công suất (nghìn tấn/năm)</th><th>Ghi chú</th></tr></thead><tbody>${prods}</tbody></table>
       <p class="fb-side-note">Kỳ số liệu: ${esc(p.period || 'N/A')} · ${(p.sources || []).map((u, i) => `<a href="${esc(u)}" target="_blank" rel="noopener">nguồn ${i + 1}</a>`).join(' · ')}</p>`;
   }
-  mc.addEventListener('change', e => { const f = e.target.dataset.f; if (!f) return; S[f] = e.target.value; S.pick = null; drawMap(); drawCap(); drawTable(); });
+  mc.addEventListener('change', e => { const f = e.target.dataset.f; if (!f) return; S[f] = e.target.value; S.pick = null; drawMap(); drawCap(); });
   mc.querySelector('.fb-map-tech').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = b.dataset.t;
-    S.tech.has(t) ? S.tech.delete(t) : S.tech.add(t); if (!S.tech.size) S.tech.add(t); b.setAttribute('aria-pressed', String(S.tech.has(t))); S.pick = null; drawMap(); drawTable(); });
+    S.tech.has(t) ? S.tech.delete(t) : S.tech.add(t); if (!S.tech.size) S.tech.add(t); b.setAttribute('aria-pressed', String(S.tech.has(t))); S.pick = null; drawMap(); });
   const pick = id => { S.pick = S.pick === id ? null : id; drawMap(); };
   mc.addEventListener('click', e => { const g = e.target.closest('.fb-plant,[data-id]'); if (e.target.closest('.fb-side-back')) { S.pick = null; drawMap(); return; } if (g && g.dataset.id) pick(g.dataset.id); });
   mc.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.fb-plant')) { e.preventDefault(); pick(e.target.closest('.fb-plant').dataset.id); } });
@@ -97,31 +95,16 @@ function build(host, capHost) {
   const s3 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">1.1</span><div><h3>Công suất từng sản phẩm phân theo vùng và công nghệ thế nào?</h3><p>Mỗi lần một sản phẩm (không cộng urê với DAP hay NPK). Công suất thiết kế, không phải sản lượng thực tế.</p></div></header>`);
   const pickBar = el('div', 'fb-prod-pick'); pickBar.innerHTML = PRODUCTS.map(p => `<button type="button" data-p="${p}" aria-pressed="${p === 'Urê'}">${p}</button>`).join('');
   const cA = card('pb-06', 'Công suất thiết kế theo vùng, phân màu theo công nghệ', {sub: 'nghìn tấn/năm', kind: 'document', cadence: 'annual', source: esc(src), info: 'Cộng công suất thiết kế của các nhà máy có số trong vùng, cho đúng sản phẩm đang chọn. Nhà máy chưa có số công suất không được cộng (ghi số lượng dưới chart).'});
-  const cB = card('pb-07', 'Quy mô từng nhà máy', {sub: 'treemap · diện tích = công suất thiết kế · nghìn tấn/năm', kind: 'document', cadence: 'annual', source: esc(src)});
   const cC = card('pb-08', 'Công suất urê theo nguyên liệu đầu vào', {sub: '% công suất urê thiết kế trong nước', kind: 'document', cadence: 'annual', source: esc(src), info: 'Chỉ tính các nhà máy urê có số công suất có nguồn; nhóm khí và nhóm than.'});
   const ins = el('p', 'fb-insight');
-  s3.append(pickBar, cA.el, two(cB, cC), ins); capHost.append(s3);
+  s3.append(pickBar, cA.el, cC.el, ins); capHost.append(s3);
   let capProd = 'Urê';
-  pickBar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; capProd = b.dataset.p; pickBar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawCap(); drawTable(); });
-  function treemap(items, W = 560, H = 300) {
-    // Squarified treemap đơn giản (Bruls et al.).
-    const tot = items.reduce((a, x) => a + x.v, 0); if (!tot) return '';
-    const rects = []; let x = 0, y = 0, w = W, h = H; let rest = items.slice().sort((a, b) => b.v - a.v).map(i => ({...i, a: i.v / tot * W * H}));
-    const worst = (row, s) => { const sum = row.reduce((a, r) => a + r.a, 0), mx = Math.max(...row.map(r => r.a)), mn = Math.min(...row.map(r => r.a)); return Math.max(s * s * mx / (sum * sum), sum * sum / (s * s * mn)); };
-    while (rest.length) { const s = Math.min(w, h); let row = [rest[0]], i = 1;
-      while (i < rest.length && worst([...row, rest[i]], s) <= worst(row, s)) { row.push(rest[i]); i++; }
-      const sum = row.reduce((a, r) => a + r.a, 0);
-      if (w >= h) { const cw = sum / h; let cy = y; row.forEach(r => { const rh = r.a / cw; rects.push({...r, x, y: cy, w: cw, h: rh}); cy += rh; }); x += cw; w -= cw; }
-      else { const ch = sum / w; let cx = x; row.forEach(r => { const rw = r.a / ch; rects.push({...r, x: cx, y, w: rw, h: ch}); cx += rw; }); y += ch; h -= ch; }
-      rest = rest.slice(i); }
-    return `<svg viewBox="0 0 ${W} ${H}" class="fb-tm" role="img" aria-label="Treemap công suất">${rects.map(r => `<g><rect x="${r.x + 1}" y="${r.y + 1}" width="${Math.max(0, r.w - 2)}" height="${Math.max(0, r.h - 2)}" rx="6" fill="${r.c}"><title>${esc(r.t)}: ${nf(r.v)} nghìn tấn/năm</title></rect>${r.w > 70 && r.h > 34 ? `<text x="${r.x + 8}" y="${r.y + 18}">${esc(r.l)}</text><text x="${r.x + 8}" y="${r.y + 33}" class="v">${nf(r.v)}</text>` : ''}</g>`).join('')}</svg>`;
-  }
+  pickBar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; capProd = b.dataset.p; pickBar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawCap(); });
   function drawCap() {
     const prod = capProd, ps = plants.filter(p => hasProd(p, prod)), withCap = ps.filter(p => fin(capOf(p, prod))), miss = ps.length - withCap.length;
     const regs = [...new Set(withCap.map(p => p.region))], techs = Object.keys(TECH).filter(t => withCap.some(p => p.technology === t));
     chart(cA.host, 'pb-06-' + prod, regs, techs.map(t => ({name: t, color: TECH[t], kind: 'bar', values: regs.map(r => withCap.filter(p => p.region === r && p.technology === t).reduce((a, p) => a + capOf(p, prod), 0) || null)})), {unit: 'nghìn tấn/năm', native: 'stack', stackable: true});
     cA.el.querySelector('.pw-src-note')?.remove(); if (miss) cA.el.append(el('div', 'pw-src-note', `${miss} nhà máy có ${esc(prod)} nhưng chưa có số công suất có nguồn: ${ps.filter(p => !fin(capOf(p, prod))).map(p => esc(p.ticker || p.short || p.owner)).join(', ')}`));
-    cB.host.innerHTML = treemap(withCap.map(p => ({v: capOf(p, prod), c: TECH[p.technology], l: p.ticker || p.short || p.owner, t: `${p.plant} (${p.owner})`})));
     const urea = plants.filter(p => hasProd(p, 'Urê') && fin(capOf(p, 'Urê'))), g = urea.filter(p => p.technology === 'Urê từ khí').reduce((a, p) => a + capOf(p, 'Urê'), 0), c = urea.filter(p => p.technology === 'Urê từ than').reduce((a, p) => a + capOf(p, 'Urê'), 0), tot = g + c;
     cC.host.innerHTML = tot ? `<div class="fb-share"><div class="fb-share-bar"><span style="width:${g / tot * 100}%;background:${TECH['Urê từ khí']}">${nf(g / tot * 100)}%</span><span style="width:${c / tot * 100}%;background:${TECH['Urê từ than']}">${nf(c / tot * 100)}%</span></div>
       <dl><div><dt><i style="background:${TECH['Urê từ khí']}"></i>Urê từ khí</dt><dd>${nf(g)} nghìn tấn/năm · ${urea.filter(p => p.technology === 'Urê từ khí').map(p => esc(p.ticker || p.short)).join(', ')}</dd></div>
@@ -130,22 +113,7 @@ function build(host, capHost) {
     ins.textContent = all ? `${prod}: ${nf(all)} nghìn tấn/năm công suất thiết kế có nguồn ở ${withCap.length} nhà máy; vùng lớn nhất ${byReg[0][0]} chiếm ${nf(byReg[0][1] / all * 100)}%.` + (prod === 'Urê' && tot ? ` Urê từ khí chiếm ${nf(g / tot * 100)}% công suất urê (${[...new Set(urea.filter(p => p.technology === 'Urê từ khí').map(p => p.region))].join(', ')}); urê từ than ở ${[...new Set(urea.filter(p => p.technology === 'Urê từ than').map(p => p.region))].join(', ')}.` : '') : '';
   }
 
-  /* ---------- 0.4 Ma trận cấu trúc sản xuất (drill-down) ---------- */
-  const s4 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">1.2</span><div><h3>Mỗi nhà máy dùng công nghệ, nguyên liệu và nguồn cung nào — yếu tố chi phí là gì?</h3><p>Bấm tên vùng để mở/đóng. Theo sản phẩm đang chọn ở mục 1.1. Cột "Yếu tố chi phí" nối sang Bức tranh ngành.</p></div></header>`);
-  const tb = el('div', 'card fb-mtx'); tb.dataset.blockId = 'pb-09'; tb.dataset.updateKind = 'document'; tb.dataset.cadence = 'annual';
-  tb.innerHTML = `<div class="chart-title">Ma trận cấu trúc sản xuất ngành</div><div class="chart-sub">Theo sản phẩm đang chọn ở mục 1.1 · công suất thiết kế nghìn tấn/năm</div><div class="tbl-wrap"></div><div class="pw-src">Nguồn: ${esc(src)}</div>`;
-  s4.append(tb); capHost.append(s4);
-  const open = new Set(regions);
-  function drawTable() {
-    const list = plants.filter(p => hasProd(p, capProd)), regs = [...new Set(list.map(p => p.region))];
-    const rows = regs.map(r => { const ps = list.filter(p => p.region === r);
-      return `<tr class="fb-mtx-g" data-r="${esc(r)}"><td colspan="9"><button type="button" aria-expanded="${open.has(r)}">${open.has(r) ? '▾' : '▸'} ${esc(r)}</button> <small>${ps.length} nhà máy</small></td></tr>`
-        + (open.has(r) ? ps.map(p => (p.products || []).filter(x => prodKey(x.product) === capProd).map((x, i) => { const sup = SUP[p.feed_supply_status] || SUP.unknown;
-          return `<tr><td>${i ? '' : `<b>${esc(p.ticker || '—')}</b> ${esc(p.owner)}`}</td><td>${i ? '' : esc(p.plant)}</td><td>${i ? '' : esc(p.province_current || '')}</td><td>${esc(x.product)}</td><td class="n">${fin(x.capacity_kt) ? nf(x.capacity_kt) : 'N/A'}</td><td><i class="fb-tdot" style="background:${TECH[p.technology]}"></i>${esc(p.technology)}</td><td>${esc(p.feedstock || '')}</td><td><span class="fb-sup" style="--c:${sup[1]}">${sup[0]}</span> ${esc(p.feed_supply || '')}</td><td>${esc(DRIVER[p.technology] || '')}</td></tr>`; }).join('')).join('') : ''); }).join('');
-    tb.querySelector('.tbl-wrap').innerHTML = `<table class="compare-table fb-mtx-t"><thead><tr><th>Doanh nghiệp</th><th>Nhà máy</th><th>Tỉnh (từ 1/7/2025)</th><th>Sản phẩm</th><th class="n">Công suất</th><th>Công nghệ</th><th>Nguyên liệu</th><th>Nguồn cung</th><th>Yếu tố chi phí</th></tr></thead><tbody>${rows}</tbody></table>`;
-  }
-  tb.addEventListener('click', e => { const g = e.target.closest('.fb-mtx-g'); if (!g) return; const r = g.dataset.r; open.has(r) ? open.delete(r) : open.add(r); drawTable(); });
-  drawMap(); drawCap(); drawTable();
+  drawMap(); drawCap();
 }
 window.FertMap = {build, TECH};
 })();
