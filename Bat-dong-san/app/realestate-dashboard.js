@@ -313,9 +313,12 @@ if(priceCard&&hnS.length&&cpiIdx.length){
  const qk=q=>+q.split('/')[1]*10+ +q.slice(1,2),qs=[...new Set([...hnS,...hcmS].map(r=>r.quarter))].filter(q=>qk(q)>=20231).sort((a,b)=>qk(a)-qk(b));
  const vnd=(rows,q,maxQ)=>{const r=rows.find(x=>x.quarter===q);return r&&r.price!=null&&/VND/.test(r.price_unit||'')&&(!maxQ||qk(q)<=maxQ)?r.price:null};
  const cpiQ=q=>{const y=q.split('/')[1],n=+q.slice(1,2),ms=cpiIdx.filter(r=>r.date.slice(0,4)===y&&Math.ceil(+r.date.slice(5,7)/3)===n);return ms.length===3?ms.reduce((a,r)=>a+r.value,0)/3:null};
+ // Gốc chỉ số = quý đầu tiên cả ba chuỗi đều có số (02/12/2026): Q1/2023 giá Hà Nội của CBRE còn tính bằng USD,
+ // từ Q2/2023 mới là VND, nên lấy gốc Q1/2023 làm cả đường Hà Nội trống.
+ {const q0=qs.findIndex(q=>vnd(hnS,q)!=null&&vnd(hcmS,q,20254)!=null&&cpiQ(q)!=null);if(q0>0)qs.splice(0,q0);}
  const base=q0=>(f)=>{const b=f(qs[0]);return qs.map(q=>{const v=f(q);return v!=null&&b?v/b*100:null})};
  const B0=base(),hn=B0(q=>vnd(hnS,q)),hcm=B0(q=>vnd(hcmS,q,20254)),cp=B0(cpiQ);
- const card=make('div','card');card.style.marginTop='14px';card.dataset.blockId='bds-52';card.dataset.updateKind='derived';
+ const card=make('div','card');card.style.marginTop='14px';card.dataset.blockId='bds-52';card.dataset.updateKind='public';card.dataset.cadence='quarterly';card.dataset.transform='derived';
  card.append(make('div','chart-title','Giá sơ cấp so CPI nhà ở — chỉ số '+qs[0]+' = 100'),make('div','chart-sub','CBRE giá căn hộ sơ cấp (VND) · CPI nhóm nhà ở & VLXD bình quân quý'));
  const host=make('div');host.id='chPriceVsCpi';card.append(host);
  const det=make('details','dtable');det.innerHTML='<summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-price-vs-cpi"></table></div>';card.append(det);
@@ -350,7 +353,7 @@ if(BL&&BL.rows){
  if(cr){
   const st=(v,good,risk,rev)=>v==null?'Thiếu số':rev?(v>risk?'Risk':v<good?'Catalyst':'Theo dõi'):(v>=good?'Catalyst':v<risk?'Risk':'Theo dõi');
   const nCat=rows.filter(r=>r.bc>=1.5).length,nRisk=rows.filter(r=>r.ds!=null&&r.ds>1).length;
-  const card=make('div','card');card.style.marginTop='14px';card.dataset.blockId='bds-54';card.dataset.updateKind='derived';card.dataset.refreshStatus='loaded';
+  const card=make('div','card');card.style.marginTop='14px';card.dataset.blockId='bds-54';card.dataset.updateKind='public';card.dataset.cadence='quarterly';card.dataset.transform='derived';card.dataset.refreshStatus='loaded';
   card.append(make('h3','','Tín hiệu theo mã: tiền đặt trước và nợ đến hạn'));
   const v=make('p','');v.style.cssText='font-size:13px;margin:4px 0 8px';v.innerHTML='<b>'+nCat+'/'+rows.length+' mã có tiền khách trả trước ≥1,5 năm doanh thu; '+nRisk+' mã có nợ vay ngắn hạn lớn hơn tiền</b> ('+ql(q8.at(-1))+').';card.append(v);
   const t=make('div','tablewrap');t.innerHTML='<table id="tbl-re-signals" data-no-fold></table>';card.append(t,srcNote());cr.append(card);

@@ -96,7 +96,7 @@ function skeleton() {
   <div class="km-tks" role="group" aria-label="Chọn mã"><span class="km-tkl">Mã</span><div class="km-tkb"></div></div>
   <div class="km-bar km-bar2"><div class="km-show" role="group" aria-label="Nhóm hiển thị"></div><div class="km-seg" data-k="layer" role="group" aria-label="Lớp dữ liệu"></div></div>
   <div class="km-grid">
-    <div class="card km-mapcard" data-block-id="re-map" data-update-kind="manual" data-cadence="quarterly" data-refresh-status="snapshot">
+    <div class="card km-mapcard" data-block-id="re-map" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
       <div class="km-map" tabindex="0" aria-label="Bản đồ dự án nhà ở theo tỉnh"></div>
       <div class="km-status">Đang tải bản đồ…</div>
       <div class="km-tools"><button type="button" data-t="in" title="Phóng to" aria-label="Phóng to">+</button><button type="button" data-t="out" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>

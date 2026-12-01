@@ -32,7 +32,7 @@ window.PKG = {
   // Bức tranh ngành chia sub-tab theo khâu sản phẩm (01 Thức ăn chăn nuôi · 02 Chăn nuôi heo), mỗi sub-tab có luồng Đầu vào → Sản xuất → Đầu ra;
   // nội dung không thuộc luồng (bản đồ, mô hình kinh doanh, mốc chính sách) về Tổng quan. Bỏ tab Chi phí & biên (#mt11) và Doanh nghiệp (#mt14 đổi tên).
   routes: [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']],
-  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-s1', 'cn-s2', 'cn-d1', 'cn-42', 'cn-41', 'cn-f1', 'cn-h0', 'cn-10'],
+  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-s1', 'cn-s2', 'cn-d1', 'cn-42', 'cn-41', 'cn-f1', 'cn-10'],
   kpis: [
     {spark: 'spk-hog', series: 'hog', unit: 'nghìn đ/kg', digits: 1, ytd: false, color: C.red},
     {spark: 'spk-feed', series: 'feed', unit: 'nghìn tấn', digits: 0},
@@ -109,9 +109,8 @@ window.PKG = {
         {q: 'Cầu thức ăn đi theo tổng đàn heo thế nào?', id: 'rf-q-feed-herd', meta: '% so cùng kỳ · NSO, cùng số với Chăn nuôi heo › tổng đàn', take: ['cn-f1']},
         {q: 'Cám chiếm bao nhiêu trong chi phí nuôi một con heo?', id: 'rf-q-feed-cost', meta: 'triệu đ/con · VCBS 11/05/2023 (lịch sử); mô phỏng theo giá hiện tại ở Chăn nuôi heo', take: ['cn-f2']}]},
       {k: 'heo', t: 'Chăn nuôi heo', d: 'Thức ăn, con giống, dịch bệnh → tổng đàn, xuất chuồng → giá heo hơi, cạnh tranh của thịt nhập khẩu, lãi một con heo.', asof: ASOF.heo, kpis: ['spk-hog', 'spk-herd', 'spk-pigout'],
-        flow: [['in', 'Đầu vào', 'Giá thức ăn'], ['prod', 'Sản xuất', 'Tổng đàn và heo xuất chuồng'], ['out', 'Đầu ra', 'Giá heo hơi, thịt cạnh tranh, lãi một con heo']], items: [
-        {stage: 'in'},
-        {q: 'Giá ngô, khô đậu tương — nguyên liệu chính của cám — đang đi hướng nào?', id: 'rf-q-hog-grain', meta: 'USD/tấn · World Bank Pink Sheet, cùng số với Thức ăn chăn nuôi', take: ['cn-h0']},
+        flow: [['prod', 'Sản xuất', 'Tổng đàn và heo xuất chuồng'], ['out', 'Đầu ra', 'Giá heo hơi, thịt cạnh tranh, lãi một con heo']], items: [
+        // 01/12/2026: bỏ câu giá ngô, khô đậu tương (cn-h0) — trùng 1.1 Thức ăn chăn nuôi (cn-h2), cùng chuỗi World Bank.
         {stage: 'prod'},
         {q: 'Tổng đàn heo cuối kỳ tăng bao nhiêu so với cùng kỳ?', id: 'rf-q-herd', meta: 'số tồn cuối tháng · % so cùng kỳ, NSO ước tính', take: ['cn-21h']},
         {q: 'Sản lượng heo hơi xuất chuồng tăng hay giảm?', id: 'rf-q-out', meta: 'dòng chảy trong kỳ · NSO', take: ['cn-22h']},

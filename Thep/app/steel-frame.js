@@ -45,10 +45,10 @@ const PICT = [
     {stage: 'out'},
     {q: 'Xuất khẩu và nhập khẩu sắt thép đang tăng hay giảm?', id: 'th-q-trade', take: ['th-30']},
   ]},
-  {k: 'rebar', t: 'Thép xây dựng', goal: 'Chi phí nguyên liệu → sản lượng thép cán, thép thanh → giá bán CB300.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
-   kpis: ['spk-rebar', 'spk-bar'], flow: [['in', 'Đầu vào', 'Quặng, than cốc (lò cao) · thép phế (lò điện)'], ['prod', 'Sản xuất', 'Sản lượng thép cán, thép thanh và thép góc'], ['out', 'Đầu ra', 'Giá bán thép CB300']], items: [
-    {stage: 'in'},
-    {q: 'Giá quặng sắt, than cốc, thép phế đang đi hướng nào?', id: 'th-q-rebar-in', take: ['th-16']},
+  // 01/12/2026: bỏ câu 2.1 "Giá quặng sắt, than cốc, thép phế…" (th-16, trùng chart th-10 ở 1.2 Toàn ngành) cùng khâu Đầu vào;
+  // th-16 nằm lại trong fold ẩn .of-rest (không xóa khỏi DOM). Sub-tab còn 2.1 Sản lượng · 2.2 Giá CB300.
+  {k: 'rebar', t: 'Thép xây dựng', goal: 'Sản lượng thép cán, thép thanh → giá bán CB300.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
+   kpis: ['spk-rebar', 'spk-bar'], flow: [['prod', 'Sản xuất', 'Sản lượng thép cán, thép thanh và thép góc'], ['out', 'Đầu ra', 'Giá bán thép CB300']], items: [
     {stage: 'prod'},
     {q: 'Sản lượng thép cán và thép xây dựng đang tăng hay giảm?', id: 'th-q-rebar-out', take: ['th-13']},
     {stage: 'out'},

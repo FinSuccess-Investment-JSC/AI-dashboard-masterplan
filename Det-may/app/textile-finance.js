@@ -162,6 +162,11 @@ function scopePicker(c, get, set, withFirms) { const g = el('select', 'pf-sel');
       + (withFirms ? `<optgroup label="Từng doanh nghiệp">${sel().map(t => `<option value="t:${t}"${'t:' + t === get() ? ' selected' : ''}>${t}</option>`).join('')}</optgroup>` : ''); }; }
 const scopeOf = v => v === 'all' ? sel() : v.startsWith('t:') ? [v.slice(2)] : sel().filter(t => E.groupOf[t] === v);
 const groupLines = fn => liveGroups().map(g => ({name: g.label, color: g.color, values: fn(scopeOf(g.id), g)}));
+/* 01/12/2026: LCTT quý trên nguồn chỉ giữ năm khớp số năm nên rời rạc; rổ nhiều mã ở chu kỳ quý/TTM không có kỳ nào đủ 80% số mã,
+   mọi chuỗi bị che hết → chart LCTT (vốn lưu động, CAPEX, CFO/EBITDA) rỗng. Ở chu kỳ quý/TTM, chuỗi nào không có kỳ nào đủ độ phủ thì
+   cả chart dùng số năm (cf_annual, đủ mọi mã 2019–2025); mọi chuỗi đều có số thì giữ chu kỳ đang chọn. */
+const cfMode = (want, test) => want !== 'y' && test(want).some(a => !(a || []).some(fin)) ? 'y' : want;
+const cfNoteY = (mode, want) => mode !== want ? `; LCTT ${modeName(want)} thiếu nhiều kỳ (dưới 80% số mã) nên dùng số năm` : '';
 
 /* ---------- 1.1 Doanh thu & mùa vụ ---------- */
 const PNL = [['revenue', 'Doanh thu'], ['gross', 'Lợi nhuận gộp'], ['ebitda', 'EBITDA'], ['ebit', 'EBIT'], ['npat', 'LNST']];
@@ -272,14 +277,15 @@ function s73() {
     foot(c2, `số dư bình quân (cuối kỳ + cùng kỳ năm trước) ÷ giá vốn (tồn kho, phải trả) hoặc doanh thu (phải thu) ${mode === 'y' ? 'năm' : 'TTM'} × 365; GIL có tồn kho dự án khu công nghiệp nên số ngày rất lớn`); }
   renders.push(draw2);
   const c4 = card('dm-fin-wc', 'Vốn lưu động hút hay nhả tiền? (tỷ đồng)', 'Thay đổi phải thu, tồn kho, phải trả trên LCTT và dòng tiền kinh doanh · chọn khâu hoặc doanh nghiệp'); let g4 = 'all'; const p4 = scopePicker(c4, () => g4, (v, q) => { g4 = v; if (!q) draw4(); }, true);
-  function draw4() { p4(); const x = scopeOf(g4), mode = S.mode === 'q' ? 'ttm' : S.mode, T = m => total(m, x, mode).values;
+  const WC = ['chg_receivables', 'chg_inventory', 'chg_payables', 'cfo'];
+  function draw4() { p4(); const x = scopeOf(g4), want = S.mode === 'q' ? 'ttm' : S.mode, mode = cfMode(want, md => WC.map(m => total(m, x, md).values)), T = m => total(m, x, mode).values;
     chart(c4.host, 'dm-fin-wc', E.labels(mode), [{name: 'Thay đổi phải thu', color: '#8997D6', values: T('chg_receivables')}, {name: 'Thay đổi tồn kho', color: '#c98a00', values: T('chg_inventory')}, {name: 'Thay đổi phải trả', color: '#2a9fa3', values: T('chg_payables')}, {name: 'CFO', color: '#1D2678', values: T('cfo'), kind: 'line'}], {unit: 'tỷ đ', native: 'stack', stackable: true});
-    foot(c4, `${mode === 'y' ? 'năm' : 'TTM'}; số âm là tiền bị giữ lại (phải thu, tồn kho tăng hoặc phải trả giảm); TNG, VGG lập LCTT quý trực tiếp nên không có ba dòng này${cfNote}; ADS thiếu LCTT quý năm 2025`); }
+    foot(c4, `${mode === 'y' ? 'năm' : 'TTM'}${cfNoteY(mode, want)}; số âm là tiền bị giữ lại (phải thu, tồn kho tăng hoặc phải trả giảm); TNG, VGG lập LCTT quý trực tiếp nên không có ba dòng này${cfNote}; ADS thiếu LCTT quý năm 2025`); }
   renders.push(draw4);
   const c3 = card('dm-fin-conversion', 'Lợi nhuận chuyển thành tiền đến đâu?', 'CFO/EBITDA, CFO/LNST (lần) · chọn khâu hoặc doanh nghiệp'); let g3 = 'all'; const p3 = scopePicker(c3, () => g3, (v, q) => { g3 = v; if (!q) draw3(); }, true);
-  function draw3() { p3(); const x = scopeOf(g3), mode = S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode), R = (a, b) => ratio({m: a}, {m: b}, x, mode).values;
+  function draw3() { p3(); const x = scopeOf(g3), want = S.mode === 'q' ? 'ttm' : S.mode, mode = cfMode(want, md => [ratio({m: 'cfo'}, {m: 'ebitda'}, x, md).values, ratio({m: 'cfo'}, {m: 'npat'}, x, md).values]), L = E.labels(mode), R = (a, b) => ratio({m: a}, {m: b}, x, mode).values;
     chart(c3.host, 'dm-fin-conversion', L, [{name: 'CFO/EBITDA (lần)', color: LINE[0], values: R('cfo', 'ebitda')}, {name: 'CFO/LNST (lần)', color: LINE[2], values: R('cfo', 'npat')}, {name: 'Mốc 1 lần', color: '#9AA3BD', values: L.map(() => 1)}], {unit: 'lần', digits: 2});
-    foot(c3, `${mode === 'y' ? 'năm' : 'TTM'}${daNote}${cfNote}`); }
+    foot(c3, `${mode === 'y' ? 'năm' : 'TTM'}${cfNoteY(mode, want)}${daNote}${cfNote}`); }
   renders.push(draw3);
   s.append(grid2(c1, c2), grid2(c4, c3));
   return s;
@@ -380,11 +386,13 @@ function s76() {
   const s = section('1.6', 'CAPEX', 'Khâu nào đang mở rộng nhà máy, khâu nào chỉ đầu tư duy trì?');
   const c1 = card('dm-fin-capex', 'CAPEX theo khâu', 'Tiền chi mua sắm, xây dựng TSCĐ (LCTT) · giá trị, so với khấu hao, so với doanh thu'); let v1 = 'abs';
   seg(c1, 'Cách xem', [['abs', 'Tỷ đồng'], ['da', 'CAPEX/khấu hao (lần)'], ['rev', 'CAPEX/doanh thu (%)']], () => v1, k => { v1 = k; draw1(); });
-  function draw1() { const mode = v1 === 'abs' ? S.mode : S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode);
+  const CX = {abs: md => byGroup('capex', sel(), md).groups.map(g => g.values), da: md => groupLines(x => ratio({m: 'capex'}, {m: 'da'}, x, md).values).map(g => g.values),
+    rev: md => groupLines(x => ratio({m: 'capex'}, {m: 'revenue'}, x, md, 100).values).map(g => g.values)};
+  function draw1() { const want = v1 === 'abs' ? S.mode : S.mode === 'q' ? 'ttm' : S.mode, mode = cfMode(want, CX[v1]), L = E.labels(mode);
     if (v1 === 'abs') { const b = byGroup('capex', sel(), mode); chart(c1.host, 'dm-fin-capex-abs', b.labels, b.groups.map(g => ({name: g.label, color: g.color, values: g.values})), {unit: 'tỷ đ', native: 'stack', stackable: true}); }
     else if (v1 === 'da') chart(c1.host, 'dm-fin-capex-da', L, [...groupLines(x => ratio({m: 'capex'}, {m: 'da'}, x, mode).values), {name: 'Mốc 1 lần (đầu tư bằng khấu hao)', color: '#9AA3BD', values: L.map(() => 1)}], {unit: 'lần', digits: 2});
     else chart(c1.host, 'dm-fin-capex-rev', L, groupLines(x => ratio({m: 'capex'}, {m: 'revenue'}, x, mode, 100).values), {unit: '%', digits: 1});
-    foot(c1, `CAPEX tiền mặt ${modeName(mode)}; không gồm tăng tài sản do M&A; LCTT quý chỉ dùng năm khớp số năm, kỳ phủ dưới 80% số mã để trống${v1 === 'da' ? daNote : ''}${cfNote}; ADS thiếu LCTT quý năm 2025`); }
+    foot(c1, `CAPEX tiền mặt ${modeName(mode)}${cfNoteY(mode, want)}; không gồm tăng tài sản do M&A; LCTT quý chỉ dùng năm khớp số năm, kỳ phủ dưới 80% số mã để trống${v1 === 'da' ? daNote : ''}${cfNote}; ADS thiếu LCTT quý năm 2025`); }
   renders.push(draw1);
   s.append(c1.el);
   return s;

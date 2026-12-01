@@ -284,7 +284,7 @@ function s73() {
 function s74() {
   const s = section('1.4', 'Lợi nhuận có chuyển thành tiền?', 'CFO đặt cạnh LNST theo nhóm và theo mã; CFO/LNST, CFO/EBITDA, biên CFO; phải thu và số ngày thu tiền. Hãng bay thu tiền vé trước khi bay nên CFO thường cao hơn LNST mùa cao điểm.', () => {
     const r = gr({m: 'cfo'}, {m: 'npat'}, 1, 'ttm', {posDen: true});
-    return `<b>Kết luận:</b> CFO/LNST TTM ${qLabel(D.periods[S.end])}: ${r.map(x => `${esc(gname(x))} ${fin(x.v) ? nf(x.v, 2) + ' lần' : 'N/A (LNST không dương)'}`).join(', ')}.`; });
+    return `<b>Kết luận:</b> CFO/LNST TTM ${qLabel(D.periods[S.end])}: ${r.map(x => `${esc(gname(x))} ${fin(x.v) ? nf(x.v, 2) + ' lần' : 'không tính (LNST không dương)'}`).join(', ')}.`; });
   const c1 = card('hk-fin-recv', 'Phải thu khách hàng theo nhóm (tỷ đồng)', 'Số dư cuối kỳ · giá trị hoặc so cùng kỳ'); let v1 = 'abs';
   seg(c1, 'Cách xem', [['abs', 'Tỷ đồng'], ['yoy', 'So cùng kỳ (%)']], () => v1, k => { v1 = k; draw1(); });
   function draw1() { const mode = S.mode === 'y' ? 'y' : 'q', b = E.byGroup('receivables', sel(), mode);
@@ -299,7 +299,7 @@ function s74() {
   const c3 = card('hk-fin-conversion', 'Lợi nhuận chuyển thành tiền đến đâu?', 'CFO/EBITDA, CFO/LNST (lần) và biên CFO (%) · chọn nhóm'); let g3 = 'all'; const p3 = groupPicker(c3, () => g3, (v, q) => { g3 = v; if (!q) draw3(); });
   function draw3() { p3(); const x = scopeOf(g3), mode = S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode), R = (a, b, sc = 1) => E.ratio({m: a}, {m: b}, x, mode, sc).values;
     chart(c3.host, 'hk-fin-conversion', L, [{name: 'CFO/EBITDA (lần)', color: LINE[0], values: E.ratio({m: 'cfo'}, {m: 'ebitda'}, x, mode, 1, {posDen: true}).values}, {name: 'CFO/LNST (lần)', color: LINE[2], values: E.ratio({m: 'cfo'}, {m: 'npat'}, x, mode, 1, {posDen: true}).values}, {name: 'Biên CFO (%) ÷ 100', color: LINE[1], values: R('cfo', 'revenue')}], {unit: 'lần', digits: 2});
-    foot(c3, `${mode === 'y' ? 'năm' : 'TTM'}; biên CFO vẽ dạng tỷ lệ (0,2 = 20%); để trống (N/A) khi EBITDA hoặc LNST của tập mã không dương`); }
+    foot(c3, `${mode === 'y' ? 'năm' : 'TTM'}; biên CFO vẽ dạng tỷ lệ (0,2 = 20%); để trống khi EBITDA hoặc LNST của tập mã không dương`); }
   renders.push(draw3);
   // CFO cạnh LNST theo nhóm / theo mã (kỳ chốt).
   const c4 = card('hk-fin-cfo-npat', 'CFO đặt cạnh LNST (tỷ đồng)', 'Kỳ chốt, TTM hoặc năm · theo nhóm hoặc từng mã'); let v4 = 'group';
@@ -329,7 +329,7 @@ function s75() {
   const c2 = card('hk-fin-leverage', 'Đòn bẩy tài chính', 'Nợ vay/VCSH, nợ vay ròng/EBITDA TTM, nợ vay/tổng tài sản, nợ ngắn hạn/tổng nợ vay'); let g2 = 'all'; const p2 = groupPicker(c2, () => g2, (v, q) => { g2 = v; if (!q) draw2(); });
   function draw2() { p2(); const x = scopeOf(g2), L = D.periods, R = (a, b, md = 'q') => E.ratio({m: a}, {m: b}, x, md).values;
     chart(c2.host, 'hk-fin-leverage', L, [{name: 'Nợ vay/VCSH', color: LINE[0], values: R('debt', 'equity')}, {name: 'Nợ vay ròng/EBITDA TTM', color: LINE[2], values: E.ratio({m: 'net_debt'}, {m: 'ebitda'}, x, 'ttm', 1, {posDen: true}).values}, {name: 'Nợ vay/tổng tài sản', color: LINE[1], values: R('debt', 'total_assets')}, {name: 'Nợ ngắn hạn/tổng nợ vay', color: LINE[3], values: R('st_debt', 'debt')}], {unit: 'lần', digits: 2});
-    foot(c2, 'hệ số tính từ tổng; nợ vay ròng/EBITDA để trống (N/A) khi EBITDA TTM của tập mã không dương; HVN có VCSH âm đến Q3/2024 nên nợ vay/VCSH nhóm hãng bay các kỳ đó cần đọc thận trọng'); }
+    foot(c2, 'hệ số tính từ tổng; nợ vay ròng/EBITDA để trống khi EBITDA TTM của tập mã không dương; HVN có VCSH âm đến Q3/2024 nên nợ vay/VCSH nhóm hãng bay các kỳ đó cần đọc thận trọng'); }
   renders.push(draw2);
   const c3 = card('hk-fin-interest', 'Chi phí vay và khả năng trả lãi', 'Chi phí lãi vay TTM (tỷ đ), lãi vay/nợ vay bình quân (%), EBIT và EBITDA trên lãi vay (lần)'); let g3 = 'all'; const p3 = groupPicker(c3, () => g3, (v, q) => { g3 = v; if (!q) draw3(); });
   function draw3() { p3(); const x = scopeOf(g3), mode = S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode);
@@ -365,9 +365,9 @@ function roic(x, mode) {
   return {labels: L, values, each, ic};
 }
 function s76() {
-  const s = section('1.6', 'Vốn đầu tư đang sinh lời thế nào?', 'ROE, ROA, ROIC theo nhóm; DuPont (biên ròng × vòng quay tài sản × đòn bẩy); bản đồ ROIC – đòn bẩy. Để trống (N/A) khi VCSH bình quân hoặc vốn đầu tư không dương, hoặc EBITDA không dương với nợ vay ròng/EBITDA.', () => {
+  const s = section('1.6', 'Vốn đầu tư đang sinh lời thế nào?', 'ROE, ROA, ROIC theo nhóm; DuPont (biên ròng × vòng quay tài sản × đòn bẩy); bản đồ ROIC – đòn bẩy. Để trống khi VCSH bình quân hoặc vốn đầu tư không dương, hoặc EBITDA không dương với nợ vay ròng/EBITDA.', () => {
     const r = gr({m: 'npat'}, {m: 'equity', avg: true}, 100, 'ttm', {posDen: true});
-    return `<b>Kết luận:</b> ROE TTM ${qLabel(D.periods[S.end])}: ${r.map(x => `${esc(gname(x))} ${fin(x.v) ? nf(x.v, 1) + '%' : 'N/A (VCSH bình quân không dương)'}`).join(', ')}.`; });
+    return `<b>Kết luận:</b> ROE TTM ${qLabel(D.periods[S.end])}: ${r.map(x => `${esc(gname(x))} ${fin(x.v) ? nf(x.v, 1) + '%' : 'không tính (VCSH bình quân không dương)'}`).join(', ')}.`; });
   const c1 = card('hk-fin-returns', 'ROE, ROA, ROIC (%)', 'TTM hoặc năm · chọn nhóm · đường mảnh là bình quân lịch sử của chính chỉ tiêu'); let g1 = 'all'; const p1 = groupPicker(c1, () => g1, (v, q) => { g1 = v; if (!q) draw1(); });
   function draw1() { p1(); const x = scopeOf(g1), mode = S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode), roe = E.ratio({m: 'npat'}, {m: 'equity', avg: true}, x, mode, 100, {posDen: true}).values, roa = E.ratio({m: 'npat'}, {m: 'total_assets', avg: true}, x, mode, 100).values, ri = roic(x, mode).values;
     const avg = v => { const a = v.filter(fin); return a.length ? a.reduce((s, z) => s + z, 0) / a.length : null; };

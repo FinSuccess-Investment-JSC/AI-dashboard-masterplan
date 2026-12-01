@@ -158,7 +158,7 @@ function chain(host) {
   const N = [
     ['garden', 20, 40, 230, K.tree, 'leaf', 'Vườn cây cao su', 'VN • Lào • Campuchia'],
     ['buy', 20, 140, 230, K.latex, 'truck', 'Mủ thu mua', 'Tiểu điền, đại lý'],
-    ['land', 20, 290, 230, K.land, 'map', 'Đất vườn cây', 'Thanh lý, chuyển KCN'],
+    ['land', 20, 290, 230, K.land, 'tool', 'Đất vườn cây', 'Thanh lý, chuyển KCN'],
     ['tap', 318, 40, 262, K.latex, 'factory', 'Mủ nước • mủ tạp', 'GVR • PHR • DPR • TRC • DRI'],
     ['proc', 318, 140, 262, K.proc, 'refinery', 'Chế biến SVR • latex • RSS', 'Nhà máy của doanh nghiệp'],
     ['kcn', 318, 290, 262, K.land, 'factory', 'Khu công nghiệp • đền bù', 'GVR • PHR • DPR'],

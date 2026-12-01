@@ -107,6 +107,10 @@ function render() {
     M.filter(m => m.data_status !== 'unavailable').map(m => [m.metric_name, m.entity + (m.ticker ? ' (' + m.ticker + ')' : ''), m.period,
       m.label || (fin(m.value) ? nf(m.value, m.unit === 'tỷ USD' ? 2 : 0) + ' ' + (m.unit || '') : '') + (fin(m.share) ? ' · ' + nf(m.share, 1) + '%' : ''),
       TAG[m.data_status] || 'công bố', m.source_name + (m.source_publication_date ? ' · ' + m.source_publication_date : ''), m.source_url || '', [m.scope, m.methodology, m.notes].filter(Boolean).join('; ')]));
+  // Cột Đường dẫn: hiện tên miền làm chữ của link thay vì in cả URL (URL dài lộ chuỗi như "vn/ai-la…" đọc nhầm thành "n/a").
+  $('tbl-bl-ict')?.querySelectorAll('tbody tr').forEach(tr => { const td = tr.children[6], u = td?.textContent.trim(); if (!u || !/^https?:\/\//.test(u)) return;
+    let h = u; try { h = new URL(u).hostname.replace(/^www\./, ''); } catch (e) {}
+    td.innerHTML = `<a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${esc(h)}</a>`; });
 }
 render();
 })();

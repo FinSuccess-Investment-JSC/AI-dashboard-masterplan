@@ -423,7 +423,7 @@ function companies() {
 }
 
 function run() {
-  [brief, hogMain, breadth, heat, crossCheck, () => grains('chGrain', 'tbl-grain', 120), () => grains('chGrainH', 'tbl-grainh', 120, false), () => herd('chHerdF', 'tbl-herdf'), costMix, asfImpact, diseaseMatrix, herd, output, () => herd('chHerdS', 'tbl-herds'), () => output('chPigOutS', 'tbl-pigouts'), poultry, imports, asf, simulator, companies]
+  [brief, hogMain, breadth, heat, crossCheck, () => grains('chGrain', 'tbl-grain', 120), () => herd('chHerdF', 'tbl-herdf'), costMix, asfImpact, diseaseMatrix, herd, output, () => herd('chHerdS', 'tbl-herds'), () => output('chPigOutS', 'tbl-pigouts'), poultry, imports, asf, simulator, companies]
     .forEach(f => { try { f(); } catch (e) { console.warn('hog-dashboard', f.name, e); } });
 }
 if (window.SectorBoot) SectorBoot.add(1100, run); else run();

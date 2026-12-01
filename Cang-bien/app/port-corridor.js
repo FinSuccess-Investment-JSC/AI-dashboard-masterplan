@@ -7,6 +7,8 @@
    lợi ích kinh tế = công suất/sản lượng × tỷ lệ sở hữu kinh tế, không cộng chéo giữa các mã. */
 (() => {
 'use strict';
+// cg-63 (cơ cấu sản lượng theo vùng) bỏ 01/12/2026: không cụm nào đủ dữ liệu; gỡ thẻ trống trước khi port-frame.js dựng khung.
+document.querySelector('[data-block-id="cg-63"]')?.remove();
 const D = window.PORT_CORRIDORS; if (!D || !document.querySelector('[data-block-id="cg-60"]')) return;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -97,7 +99,7 @@ const sg = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
 /* ---------- khung ---------- */
 const H = {};
 function setup() {
-  ['cg-60', 'cg-61', 'cg-62', 'cg-63', 'cg-64', 'cg-65', 'cg-66'].forEach(b => H[b] = $(`[data-block-id="${b}"]`));
+  ['cg-60', 'cg-61', 'cg-62', 'cg-64', 'cg-65', 'cg-66'].forEach(b => H[b] = $(`[data-block-id="${b}"]`));
   const m = H['cg-60'];
   m.innerHTML = `<div class="pc-top"><div class="pc-cl" role="tablist" aria-label="Cụm cảng">${ORDER.filter(k => D.clusters[k]).map(k => `<button type="button" role="tab" data-cl="${k}">${CL_NAME[k]}</button>`).join('')}</div>
     <div class="pc-filters"><label>Doanh nghiệp<select data-f="tk"></select></label><label>Loại hàng<select data-f="cargo"><option value="">Tất cả</option>${Object.entries(CARGO).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
@@ -134,7 +136,7 @@ function draw() {
   const tk = $('[data-f="tk"]', m); tk.innerHTML = `<option value="">Tất cả</option>` + tickers().map(t => `<option value="${t}">${t}</option>`).join(''); tk.value = S.tk;
   const pe = $('[data-f="per"]', m); const ps = periods(); pe.innerHTML = ps.map(p => `<option value="${esc(p.k)}">${esc(p.p)}</option>`).join(''); pe.value = S.per; pe.closest('label').hidden = !ps.length;
   $('[data-f="cargo"]', m).value = S.cargo; $('[data-f="st"]', m).value = S.st;
-  syncBtns(); kpis(); drawMap(); side(); charts(); table();
+  syncBtns(); kpis(); drawMap(); side(); charts(); table(); renum();
   try { const u = new URL(location.href); u.searchParams.set('cum', S.cl); history.replaceState(history.state, '', u); } catch (e) {}
 }
 
@@ -359,6 +361,13 @@ function card(b, title, sub, body, urls) {
   const host2 = $('#pc-' + b, h); if (typeof body === 'string') host2.innerHTML = body; else if (window.ChartTypes) ChartTypes.mount(host2, {...body, key: 'pc-' + b + '-' + S.cl}, () => { host2.innerHTML = ChartTypes.render(body, body.native); });
 }
 const CN = () => CL_NAME[S.cl];
+// Câu hỏi bị ẩn ở cụm đang chọn (thẻ không có dữ liệu) thì các câu sau đánh số lại liên tục (01/12/2026, không để khoảng trống số mục).
+function renum() {
+  const ps = ['cg-60', 'cg-61', 'cg-62', 'cg-64', 'cg-65', 'cg-66'].map(b => H[b]?.closest('.pp-panel')).filter((p, i, a) => p && a.indexOf(p) === i);
+  const head = ps[0]?.querySelector('.pp-num'), base = head && (head.dataset.base || head.textContent).split('.')[0]; if (!base) return;
+  let n = 0; ps.forEach(p => { const s = p.querySelector('.pp-num'); if (!s) return; s.dataset.base = s.dataset.base || s.textContent; if (!p.hidden) s.textContent = base + '.' + (++n); });
+  dispatchEvent(new Event('pv:toc'));
+}
 function charts() {
   const P = curP(), tot = clusterTotal(), terms = T().filter(match);
   // 1. Thị phần theo cảng (cùng kỳ, cùng đơn vị với tổng cụm)
@@ -376,20 +385,7 @@ function charts() {
       card('cg-62', `Công suất thiết kế và sản lượng container · ${CN()} · ${P.p}`, P.mo < 12 ? `công suất quy theo ${P.mo} tháng của kỳ` : 'TEU',
         {native: 'hbar', categories: rs.map(([t]) => t.short || t.name), series: [{name: 'Công suất thiết kế' + (P.mo < 12 ? ' (theo kỳ)' : ''), color: '#C9D2E3', values: rs.map(([t]) => t.cap_teu * k / 1e3)}, {name: 'Sản lượng', color: '#2938A8', values: rs.map(([, r]) => r.teu / 1e3)}], unit: 'nghìn TEU', digits: 0, aria: 'Công suất và sản lượng'},
         [...rs.flatMap(([t, r]) => [r.src, (t.src || [])[0]?.url])]); } else card('cg-62'); }
-  // 3. Dịch chuyển thị phần theo vùng qua các năm (chỉ năm có tổng cụm)
-  { const ys = [...new Set(thrRows().filter(r => r.id === 'cluster_total' && r.ptype === 'Y' && fin(r.teu)).map(r => r.period))].sort();
-    const zones = (L().zones || []).filter(z => T().some(t => t.zone === z.id && isCont(t)));
-    if (ys.length >= 2 && zones.length >= 2) {
-      // Chỉ tính vùng-năm khi MỌI cảng container đang khai thác trong vùng đều có sản lượng năm đó; thiếu một cảng thì để trống, không vẽ cơ cấu sai.
-      const val = (z, y) => { const us = units().filter(t => t.zone === z.id && isCont(t) && t.commercial !== false && (t.status === 'operating' || t.status === 'relocating') && !(pYear(t.cod || '') > +y));
-        if (!us.length || us.some(t => !(thrOf(t.id, y + '|Y') && fin(thrOf(t.id, y + '|Y').teu)))) return null; return us.reduce((s2, t) => s2 + thrOf(t.id, y + '|Y').teu, 0); };
-      const tots = ys.map(y => thrOf('cluster_total', y + '|Y').teu), cols = ['#1D2678', '#59C5C8', '#861C52', '#B07D00', '#2E9E5B'];
-      const ser = zones.map((z, i) => ({name: z.t, color: cols[i % 5], values: ys.map((y, j) => { const v = val(z, y); return v == null ? null : v / tots[j] * 100; })}));
-      const okY = ys.filter((y, j) => ser.every(x => x.values[j] != null));  // năm đủ mọi vùng
-      if (okY.length >= 2) { ser.forEach(x => { x.values = ys.map((y, j) => okY.includes(y) ? x.values[j] : null); });
-        card('cg-63', `Cơ cấu sản lượng container theo vùng cảng · ${CN()}`, '% tổng TEU qua cụm mỗi năm', {native: 'stack', stackable: true, categories: okY, series: ser.map(x => ({...x, values: okY.map(y => x.values[ys.indexOf(y)])})), unit: '%', digits: 1, aria: 'Cơ cấu theo vùng'},
-          thrRows().filter(r => r.ptype === 'Y').map(r => r.src)); } else card('cg-63');
-    } else card('cg-63'); }
+  // 3. Dịch chuyển thị phần theo vùng (cg-63) đã bỏ 01/12/2026: không cụm nào có đủ sản lượng năm của mọi cảng trong vùng để tính cơ cấu.
   // 4. Công suất mới theo năm + giả định nhu cầu
   { const pj = (C().projects || []).filter(p => p.status !== 'operating' && fin(p.add_teu) && codY(p)); const op = T().filter(t => t.status === 'operating' && isCont(t) && fin(t.cap_teu)).reduce((s, t) => s + t.cap_teu, 0);
     if (pj.length) { const ty0 = thrRows().filter(r => r.id === 'cluster_total' && r.ptype === 'Y' && fin(r.teu)).map(r => pYear(r.period)), y0 = ty0.length ? Math.max(...ty0) : new Date().getFullYear(), ys = []; const yMax = Math.max(...pj.map(p => codY(p))); for (let y = Math.min(y0, ...pj.map(p => codY(p))); y <= yMax; y++) ys.push(y);

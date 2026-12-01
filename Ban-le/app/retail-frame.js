@@ -248,13 +248,13 @@ function buildTab(key) {
       // Khối tự dựng (Tài chính ngành › 01: app/retail-finance.js dựng ô số + câu hỏi 1.1–1.7 vào đây khi chỗ chứa hiện).
       if (it.host) { const h = el('div', it.host); h.id = it.id; p.append(h); return; }
       const panel = el('section', 'pp-panel pp-q'); panel.id = it.id;
-      qn++; const pn = key === 'mt1' ? `${i}.${qn}` : `${i + 1}.${qn}`;
-      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${pn}</span><div><h3>${esc(it.q)}</h3>${it.meta ? `<p class="rf-meta">${it.meta}</p>` : ''}</div></header>`;
       // 28/11/2026 (khung chuẩn Điện): thẻ đầu = chart trả lời chính (.pp-main) → thẻ thứ hai (.pp-sup1) → còn lại (.pp-more, lưới 2 cột).
       const nodes = (it.take || []).map(take).filter(Boolean);
       (it.fold || []).forEach(([sel, label]) => { const n = take(sel); if (!n) return; const d = el('details', 'rf-fold rf-wide'); d.append(el('summary', '', esc(label)), n); nodes.push(d); });
       if (it.build) BUILDS.push(it.build); // chạy sau khi pane đã gắn vào trang (thẻ đang tách khỏi document)
-      if (!nodes.length) return; // không có thẻ nào (dữ liệu chưa đủ) → không hiện câu hỏi
+      if (!nodes.length) return; // không có thẻ nào (dữ liệu chưa đủ) → không hiện câu hỏi, không chiếm số
+      qn++; const pn = key === 'mt1' ? `${i}.${qn}` : `${i + 1}.${qn}`;
+      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${pn}</span><div><h3>${esc(it.q)}</h3>${it.meta ? `<p class="rf-meta">${it.meta}</p>` : ''}</div></header>`;
       const main = el('div', 'pp-main'); main.append(nodes[0]); panel.append(main);
       if (nodes[1]) { const w = el('div', 'pp-sup1'); w.append(nodes[1]); panel.append(w); }
       const ex = nodes.slice(2);  // như qpanel của Dien/app/power-picture.js: ≥2 thẻ → lưới 2 cột, 1 thẻ → một khối

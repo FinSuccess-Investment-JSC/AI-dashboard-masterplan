@@ -160,7 +160,7 @@ function mount(host,{sector,metric:fixed,only,compact,selected:defSel,nosave}){
   let state={mode:'Q',metric:firstMetric,type:'line',fit:false,agg:false,yoy:false,selected:new Set(defaultPick()),hidden:new Set(),from:defRange('Q')[0],to:defRange('Q')[1]};
   try{
     const s=nosave?null:JSON.parse(localStorage.getItem(KEY+sector)||'null');
-    if(s&&views[s.mode]&&METRICS.some(m=>m[0]===s.metric)&&has(s.metric)&&TYPES.some(t=>t[0]===s.type)&&Array.isArray(s.selected)&&s.selected.every(x=>known[x])&&Array.isArray(s.hidden)&&Number.isInteger(s.from)&&Number.isInteger(s.to)&&s.from>=0&&s.to<views[s.mode].labels.length&&s.from<=s.to)
+    if(s&&views[s.mode]&&METRICS.some(m=>m[0]===s.metric)&&has(s.metric)&&TYPES.some(t=>t[0]===s.type)&&Array.isArray(s.selected)&&s.selected.length&&s.selected.every(x=>known[x])&&Array.isArray(s.hidden)&&Number.isInteger(s.from)&&Number.isInteger(s.to)&&s.from>=0&&s.to<views[s.mode].labels.length&&s.from<=s.to)
       state={mode:s.mode,metric:s.metric,type:s.type,fit:!!s.fit,agg:!!s.agg,yoy:!!s.yoy,selected:new Set(s.selected),hidden:new Set(s.hidden.filter(x=>known[x])),from:s.from,to:s.to};
   }catch(e){}
   const save=()=>{if(nosave)return;try{localStorage.setItem(KEY+sector,JSON.stringify({mode:state.mode,metric:state.metric,type:state.type,fit:state.fit,agg:state.agg,yoy:state.yoy,selected:[...state.selected],hidden:[...state.hidden],from:state.from,to:state.to}))}catch(e){}};
@@ -276,8 +276,6 @@ function mount(host,{sector,metric:fixed,only,compact,selected:defSel,nosave}){
       const need=key==='gross_margin'?['gross_profit','revenue']:key==='net_margin'?['net_income','revenue']:[key];
       syms.forEach(L=>{const miss=L.members.filter(c=>idx.some(i=>need.some(k=>!finite(c[k][i]))));if(miss.length)parts.push(`${L.label}: có kỳ trống do thiếu số của ${miss.map(c=>c.symbol).join(', ')}.`)})}
     if(state.yoy)parts.push(pct?'So cùng kỳ của biên: chênh lệch điểm % so cùng kỳ năm trước.':'So cùng kỳ: % thay đổi so cùng kỳ năm trước; để trống khi kỳ gốc âm hoặc bằng 0.');
-    const absent=(data.missing||[]).filter(m=>(m.sector||'power')===sector).map(m=>m.symbol);
-    if(absent.length)parts.push('Chưa có dữ liệu quý: '+absent.join(', ')+'.');
     if(parts.length)note.append(make('p','source-note',parts.join(' ')));
   }
   function update(){

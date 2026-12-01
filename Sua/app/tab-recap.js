@@ -82,13 +82,16 @@
       // Chart đã là tốc độ tăng/chênh lệch (%): chỉ hiện số, không tính chênh lệch của tăng trưởng.
       const growth = GROWTH.test(titleRaw) || GROWTH.test(unit);
       if (growth && !unit) unit = '%';
-      if (fin(p) && !growth) { delta = pct ? value - p : (p ? (value - p) / Math.abs(p) * 100 : null); basis = yoy ? (f === 'd' ? '7 ngày trước' : 'cùng kỳ') : 'kỳ trước'; }
+      // Chuỗi chênh lệch/spread hoặc đổi dấu (số âm, số gần 0): % không có nghĩa (vd. −518,8%) → ghi chênh lệch tuyệt đối theo đơn vị.
+      const absDiff = !pct && (p <= 0 || value <= 0 || /chênh|spread|crack|−|lãi\/lỗ|lợi nhuận ròng/i.test(titleRaw));
+      if (fin(p) && !growth) { delta = pct || absDiff ? value - p : (p ? (value - p) / Math.abs(p) * 100 : null); basis = yoy ? (f === 'd' ? '7 ngày trước' : 'cùng kỳ') : 'kỳ trước'; }
+      var absMode = absDiff;
       const series = ds.length === 2 ? String(d.label || '').replace(/\s*\([^()]*\)\s*$/, '').trim() : '';
       // Số của từng mã (GAS, PVT…): không đưa lên ô tóm tắt (người dùng không muốn lộ số từng doanh nghiệp).
       if (ds.some(x => /^[A-Z][A-Z0-9]{2}$/.test(String(x.label || '').trim()))) return null;
       const base = labelOf(titleRaw);
-      if (series && series.length < 28 && !base.toLowerCase().includes(series.toLowerCase())) return {key: base + ' · ' + series, value, unit, period, delta, basis, pct, growth};
-      return {key: base, value, unit, period, delta, basis, pct, growth};
+      if (series && series.length < 28 && !base.toLowerCase().includes(series.toLowerCase())) return {key: base + ' · ' + series, value, unit, period, delta, basis, pct, growth, abs: absMode};
+      return {key: base, value, unit, period, delta, basis, pct, growth, abs: absMode};
     }
     return {key: labelOf(titleRaw), value, unit, period, delta, basis, pct};
   }
@@ -130,7 +133,7 @@
     tiles.forEach(t => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'tr-tile'; b.title = 'Xem chart: ' + t.key;
-      const d = fin(t.delta) ? `<span class="${t.delta > 0 ? 'up' : t.delta < 0 ? 'dn' : ''}">${t.delta > 0 ? '+' : t.delta < 0 ? '−' : ''}${nf(Math.abs(t.delta), 1)}${t.pct ? ' đ.p.' : '%'}</span> so ${t.basis}` : '';
+      const d = fin(t.delta) ? `<span class="${t.delta > 0 ? 'up' : t.delta < 0 ? 'dn' : ''}">${t.delta > 0 ? '+' : t.delta < 0 ? '−' : ''}${nf(Math.abs(t.delta), t.abs ? digits(t.delta) : 1)}${t.pct ? ' đ.p.' : t.abs ? (t.unit ? ' ' + esc(t.unit) : '') : '%'}</span> so ${t.basis}` : '';
       b.innerHTML = `<span class="tr-k">${esc(t.key)}</span><span class="tr-v">${t.value < 0 ? '−' : ''}${nf(Math.abs(t.value), digits(t.value))}${t.unit ? `<small>${esc(t.unit)}</small>` : ''}</span><span class="tr-s">${esc(t.period)}${d ? ' · ' + d : ''}</span>`;
       b.addEventListener('click', () => { t.card.scrollIntoView({behavior: 'smooth', block: 'center'}); t.card.classList.remove('tr-flash'); void t.card.offsetWidth; t.card.classList.add('tr-flash'); });
       box.append(b);

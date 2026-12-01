@@ -201,6 +201,14 @@ function wideIfTable(n) {
   if (charts > 1 || (!charts && !n.querySelector('canvas,svg') && n.querySelector('table'))) n.classList.add('of-wide');
 }
 
+// 01/12/2026: thẻ chính sách cũ (#mt4, vd. duoc-51 Lịch 12 tháng) bị research-layout.js gói cả thẻ vào một <details> đóng;
+// dời sang Tổng quan thì thẻ chỉ còn dòng tiêu đề, trông như thẻ trống. Gỡ lớp gói: nội dung hiện thẳng, tiêu đề h3 hiện lại.
+function unfoldCard(n) {
+  const d = n.matches?.('[data-block-id]') && n.querySelector(':scope > details.research-fold'), body = d && d.querySelector(':scope > .research-detail');
+  if (!body) return;
+  body.querySelectorAll('.research-repeated-heading').forEach(h => h.classList.remove('research-repeated-heading'));
+  d.replaceWith(...body.childNodes);
+}
 function buildTab(key) {
   const def = TREE[key], pane = $(`.majorpane[data-tab="${key}"]`);
   if (!pane) return;
@@ -216,7 +224,7 @@ function buildTab(key) {
     const p = el('div', 'pane-subpane of-pane'); p.id = `of-${key}-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
         const body = el('div', 'of-body'); p.append(body);
     if (s.kpis) { const k = $('.majorpane[data-tab="mt2"] .kpis'); if (k) { body.append(k); used.add(k); } }
-    const put = n => { if (!n || used.has(n) || [...used].some(u => u.contains?.(n))) return; body.append(n); used.add(n); wideIfTable(n); };
+    const put = n => { if (!n || used.has(n) || [...used].some(u => u.contains?.(n))) return; unfoldCard(n); body.append(n); used.add(n); wideIfTable(n); };
     (s.canv || []).forEach(c => put(byCanvas(c)));
     (s.sel || []).forEach(q => $$(q).forEach(n => { put(n); n.classList.add('of-wide'); }));
     s.ids.forEach(id => put(block(id)));
