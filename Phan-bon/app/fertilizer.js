@@ -215,7 +215,16 @@ const PIC = {
     flow(p, 'urea', [['in', 'Đầu vào', 'Khí & than'], ['make', 'Sản xuất', 'Sản lượng và công suất urê'], ['out', 'Đầu ra', 'Giá bán & biên gộp']]);
     // Đầu vào: giá khí và giá dầu ở 05 Nguồn khí (thẻ dẫn, không nhân bản); giá than ở đây.
     stage(p, 'urea', 'in', 'Đầu vào', 'Khí & than');
-    xlink(p, 'gas', '05 Nguồn khí', 'Giá khí theo khu vực và giá dầu trong công thức giá khí', 'Khí là nguyên liệu urê của DPM, DCM; chart Brent tháng nằm ở 05 Nguồn khí', 'pb-u-brent');
+    // 02/12/2026 (người dùng: "show chart giá khí ra luôn"): thay thẻ dẫn sang 05 Nguồn khí bằng chart vẽ lại tại chỗ (bản twin, không mang data-block-id).
+    {
+      const q = panel('·', 'Giá khí và giá dầu, nguyên liệu của urê, đang ở đâu?');
+      const L = months('2019-01', last('gas_eu').date), LB = months('2021-01', last('brent').date);
+      const g = twinCard(card('pb-u-gas-t', 'Giá khí tự nhiên theo khu vực', {sub: 'USD/MMBtu · bình quân tháng', source: SRC.wb}));
+      const b = twinCard(card('pb-u-brent-t', 'Dầu Brent, bình quân tháng', {sub: 'USD/thùng · đại diện nhóm giá dầu trong công thức giá khí', source: SRC.wb, info: 'Brent không phải giá FO Singapore; chỉ thể hiện xu hướng nhóm giá dầu.'}));
+      q.append(g.el, b.el); p.append(q);
+      chart(g.host, 'pb-u-gas-t', L.map(mL), [['gas_eu', 'Châu Âu (TTF)', C.blue], ['lng_jp', 'LNG Nhật Bản', C.gold], ['gas_us', 'Mỹ (Henry Hub)', C.teal]].map(([key, n, col]) => ({name: n, color: col, values: L.map(m => val(key, m))})), {unit: 'USD/MMBtu', digits: 2, zeroBase: false});
+      chart(b.host, 'pb-u-brent-t', LB.map(mL), [{name: 'Brent', color: C.grey, values: LB.map(m => val('brent', m))}], {unit: 'USD/thùng', digits: 1, zeroBase: false});
+    }
     if (window.FertCost) FertCost.render('coalIn', p);
     // Sản xuất
     stage(p, 'urea', 'make', 'Sản xuất', 'Sản lượng và công suất urê');
@@ -271,7 +280,15 @@ const PIC = {
     const ys = lastYears('potash', 4);
     q3.append(a.el, heat('pb-18', 'Giá kali tăng giảm bao nhiêu so cùng kỳ, từng tháng', '% · so cùng tháng năm trước', 'potash', ys.slice(-3), SRC.wb)); p.append(q3); seasonal(a.host, 'pb-17', 'potash', ys, {unit: 'USD/tấn'});
     // Chỉ số giá urê, DAP, kali (pb-c-npk-idx) dời lên 01 Toàn ngành (28/11/2026): ở đây là thẻ dẫn.
-    xlink(p, 'all', '01 Toàn ngành', 'Giá urê, DAP, kali so với năm 2024', 'Ba nguyên liệu phối trộn NPK, chỉ số bình quân 2024 = 100', 'pb-c-npk-idx');
+    // 02/12/2026: chỉ số giá urê, DAP, kali vẽ lại tại chỗ thay thẻ dẫn sang 01 Toàn ngành (bản twin, không mang data-block-id).
+    {
+      const q = panel('·', 'Giá urê, DAP, kali đang cao hay thấp so với năm 2024?');
+      const L = months('2021-01', last('urea').date);
+      const base = key => { const v = months('2024-01', '2024-12').map(m => val(key, m)).filter(fin); return v.length === 12 ? v.reduce((a, b) => a + b, 0) / 12 : null; };
+      const c = twinCard(card('pb-n-idx-t', 'Chỉ số giá nguyên liệu NPK (bình quân 2024 = 100)', {sub: 'từng chuỗi riêng, không phải chi phí rổ', source: SRC.wb + '; tự tính', info: 'Chỉ số = giá tháng ÷ giá bình quân năm 2024 × 100, tính riêng từng nguyên liệu.'}));
+      q.append(c.el); p.append(q);
+      chart(c.host, 'pb-n-idx-t', L.map(mL), [['urea', 'Urê', C.blue], ['dap', 'DAP', C.gold], ['potash', 'Kali', C.plum]].map(([key, n, col]) => { const b0 = base(key); return {name: n, color: col, values: L.map(m => { const v = val(key, m); return fin(v) && b0 ? v / b0 * 100 : null; })}; }), {unit: 'điểm', digits: 1, zeroBase: false});
+    }
     stage(p, 'npk', 'make', 'Sản xuất', 'Sản lượng và công suất NPK');
     output(p, 'npk_output', 'Phân NPK', 'pb-33', 'pb-34', 'pb-35', C.teal);
     capacity(p, 'pb-n-cap', 'NPK', ['NPK']);
@@ -324,6 +341,8 @@ function mainify(root) {
   });
 }
 // Thẻ dẫn sang chart ở sub-tab khác (dời, không nhân bản): bấm thì mở sub-tab và cuộn tới thẻ.
+// Bản vẽ lại tại chỗ của chart ở sub-tab khác: không mang data-block-id (registry chỉ đếm bản gốc).
+const twinCard = c => { c.el.removeAttribute('data-block-id'); return c; };
 function xlink(p, sub, where, title, desc, block) {
   const a = el('a', 'th-link', `<small>Xem chart ở ${esc(where)}</small><b>${esc(title)} →</b><span>${esc(desc)}</span>`);
   a.href = `?sub=${sub}#mt2`; a.dataset.goSub = sub; if (block) a.dataset.goBlock = block; p.append(a);
