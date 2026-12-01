@@ -21,7 +21,12 @@ const COL = ['#1D2678', '#2a9fa3', '#c98a00', '#861C52', '#3d4653', '#8997D6', '
 const OPC = {Viettel: '#C8394B', VNPT: '#2938A8', VinaPhone: '#2938A8', MobiFone: '#2a9fa3', 'FPT Telecom': '#c98a00', Vietnamobile: '#861C52', Gmobile: '#3d4653', SCTV: '#8997D6', 'Khác': '#9AA3BD'};
 const SRCS = new Map((T.sources || []).map(s => [s.id, s]));
 const S = k => T.series?.[k] || null;
-const has = (...ks) => ks.every(k => S(k)?.points?.length);
+// 01/12/2026 (người dùng): chỉ tiêu không có số từ năm 2025 trở đi thì không vẽ (chart, đường trong chart, ô số, câu chốt).
+const FRESH = '2025';
+const fresh = k => { const p = S(k)?.points; return !!p?.length && String(p.at(-1)[0]) >= FRESH; };
+const has = (...ks) => ks.every(fresh);
+// World Bank (ITU): chỉ dùng khi Việt Nam đã có số năm 2025.
+const benchOk = s => { const v = s?.data?.VNM || {}; return Object.keys(v).filter(y => v[y] != null).sort().at(-1) >= FRESH; };
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* ================= Định tuyến ================= */
@@ -245,8 +250,8 @@ function finYear(t, m) {
   return out;
 }
 // Số liệu cho câu chốt: đọc từ cùng dữ liệu đang vẽ, không chép tay số.
-const lastY = k => { const m = yearly(k), ys = [...m.keys()].sort(); const y = ys.at(-1); return y ? {y, v: m.get(y), pv: m.get(String(+y - 1)), py: String(+y - 1)} : null; };
-const lastPt = k => { const p = (S(k)?.points || []).filter(x => fin(x[1])); return p.at(-1) || null; };
+const lastY = k => { if (!fresh(k)) return null; const m = yearly(k), ys = [...m.keys()].sort(); const y = ys.at(-1); return y ? {y, v: m.get(y), pv: m.get(String(+y - 1)), py: String(+y - 1)} : null; };
+const lastPt = k => { if (!fresh(k)) return null; const p = (S(k)?.points || []).filter(x => fin(x[1])); return p.at(-1) || null; };
 const ch = (a, b) => fin(a) && fin(b) && b ? (a / b - 1) * 100 : null;
 const FE = () => window.TelecomFinance?.engine;
 const ttm = (t, m) => { const E = FE(); if (!E || !F) return null; const i = F.periods.length - 1; return E.per(m, [t], 'ttm')[t]?.[i] ?? null; };
@@ -336,7 +341,7 @@ function marketPane(p) {
   const cs = [...new Set(pen.flatMap(([k]) => [...yearly(k).keys()]))].sort();
   const c5 = chartCard({id: 'vt-gr-pen', title: 'Mức thâm nhập dịch vụ', sub: 'Thuê bao cuối năm ÷ dân số hoặc số hộ (tự tính)', cats: cs, series: pen.map(([k, n, d], i) => ({name: n, color: COL[i], values: cs.map(y => { const v = yearly(k).get(y), dd = d.get(y); return fin(v) && fin(dd) && dd ? v / dd * 100 : null; })})), unit: 'thuê bao', digits: 1, zeroBase: false, src: seriesSrc([...pen.map(x => x[0]), 'pop', 'hh']), cadence: 'yearly', note: 'Tự tính; thuê bao di động tính theo SIM'});
   const bm = window.TELECOM_BENCH; let c6 = null;
-  if (bm?.series?.mobile_per100) { const s = bm.series.mobile_per100, ys = [...new Set(Object.values(s.data).flatMap(Object.keys))].sort().filter(y => y >= '2015');
+  if (benchOk(bm?.series?.mobile_per100)) { const s = bm.series.mobile_per100, ys = [...new Set(Object.values(s.data).flatMap(Object.keys))].sort().filter(y => y >= '2015');
     c6 = chartCard({id: 'vt-gr-bench', title: 'Thuê bao di động trên 100 dân: Việt Nam và ASEAN', cats: ys, series: Object.entries(bm.countries).map(([c, n], i) => ({name: n, color: c === 'VNM' ? '#C8394B' : COL[i], values: ys.map(y => s.data[c]?.[y] ?? null)})), unit: 'thuê bao/100 dân', digits: 1, zeroBase: false, extraSrc: WB('IT.CEL.SETS.P2'), cadence: 'yearly', note: 'Cùng định nghĩa ITU cho mọi nước'}); }
   const ru = align(['rev_mobile_usd', 'rev_fixed_usd']);
   const c7 = has('rev_mobile_usd') ? chartCard({id: 'vt-gr-revmix', title: 'Doanh thu dịch vụ viễn thông theo phân khúc (triệu USD)', cats: ru.cats, series: [{name: 'Di động mặt đất', color: COL[0], values: ru.vals[0], kind: 'bar'}, {name: 'Cố định mặt đất', color: COL[2], values: ru.vals[1], kind: 'bar'}], unit: 'triệu USD', digits: 0, native: 'stack', stackable: true, src: seriesSrc(['rev_mobile_usd', 'rev_fixed_usd']), cadence: 'yearly', note: 'Sách Trắng CNTT-TT; sau 2018 không công bố tách phân khúc'}) : null;
@@ -427,7 +432,7 @@ function leadFixedDef() {
   return `Ba cách đo khác nhau: <b>thuê bao/100 dân</b> (ITU, dùng để so quốc tế); <b>số thuê bao ÷ số hộ</b> (tự tính, thuê bao gồm cả doanh nghiệp nên cao hơn tỷ lệ hộ thực có kết nối); <b>tỷ lệ hộ dùng cáp quang</b> (Bộ KH&CN công bố${hp ? `, ${nf(hp.v, 1)}% năm ${hp.y}` : ''}). Nguồn chưa công bố số hộ có khả năng kết nối (vùng đã kéo cáp).`;
 }
 function leadAsean() {
-  const s = window.TELECOM_BENCH?.series?.fixed_bb_per100; if (!s) return '';
+  const s = window.TELECOM_BENCH?.series?.fixed_bb_per100; if (!benchOk(s)) return '';
   const last = c => { const e = Object.entries(s.data[c] || {}); return e.at(-1); }, vn = last('VNM'); if (!vn) return '';
   const others = Object.keys(TELECOM_BENCH.countries).filter(c => c !== 'VNM').map(c => [c, last(c)]).filter(x => x[1] && x[1][0] === vn[0]);
   const top = others.every(([, v]) => v[1] < vn[1]);
@@ -452,7 +457,7 @@ function fixedPane(p) {
   const hh = yearly('hh'), fx = yearly('fix_bb'), cs = [...fx.keys()].filter(y => hh.has(y)).sort();
   const c4 = cs.length > 1 ? chartCard({id: 'vt-fx-hh', title: 'Thuê bao băng rộng cố định trên số hộ gia đình (%)', cats: cs, series: [{name: 'Thuê bao / số hộ', color: COL[0], values: cs.map(y => fx.get(y) / hh.get(y) * 100), kind: 'bar'}], unit: '%', digits: 1, native: 'bar', src: seriesSrc(['fix_bb', 'hh']), cadence: 'yearly', note: 'Tự tính; thuê bao gồm cả doanh nghiệp nên tỷ lệ cao hơn tỷ lệ hộ có kết nối'}) : null;
   const bm = window.TELECOM_BENCH; let c5 = null, c6 = null;
-  if (bm?.series?.fixed_bb_per100) { const s = bm.series.fixed_bb_per100, ys = [...new Set(Object.values(s.data).flatMap(Object.keys))].sort().filter(y => y >= '2012');
+  if (benchOk(bm?.series?.fixed_bb_per100)) { const s = bm.series.fixed_bb_per100, ys = [...new Set(Object.values(s.data).flatMap(Object.keys))].sort().filter(y => y >= '2012');
     c5 = chartCard({id: 'vt-fx-asean', title: 'Băng rộng cố định trên 100 dân: Việt Nam và ASEAN', cats: ys, series: Object.entries(bm.countries).map(([c, n], i) => ({name: n, color: c === 'VNM' ? '#C8394B' : COL[i], values: ys.map(y => s.data[c]?.[y] ?? null)})), unit: 'thuê bao/100 dân', digits: 1, zeroBase: false, extraSrc: WB('IT.NET.BBND.P2'), cadence: 'yearly', note: 'Tính trên 100 dân, không phải trên số hộ; quy mô hộ khác nhau giữa các nước'});
     /* Bảng 'So sánh kỳ mới nhất' bỏ 26/11/2026 theo yêu cầu người dùng; số kỳ mới nhất nằm trong câu chốt 3.3. */ }
   // Bỏ 26/11/2026 theo yêu cầu người dùng: bảng gói cáp quang (3.4); doanh thu, thị phần Internet cố định (3.5) vì số liệu chỉ đến 2016–2018.
@@ -586,8 +591,9 @@ function listedPane(p) {
   function profile(t) {
     const co = F.companies.find(x => x.ticker === t), C = T.companies?.[t] || {}, LB = T.labelled || {};
     pick.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === t)));
-    const facts = (C.facts || []).filter(f => !/rủi ro|kỳ vọng|đánh giá|nhận định/i.test(f.text));
-    const vk = t === 'VGI' ? ['vgi_growth_2024', 'vgi_growth_2025'].filter(k => LB[k]) : [];
+    const yrs = x => (x.match(/\b20\d\d\b/g) || []).map(Number), factOk = f => { const y = yrs(f.text); return !y.length || Math.max(...y) >= +FRESH; };  // bỏ ý chỉ có số trước 2025
+    const facts = (C.facts || []).filter(f => !/rủi ro|kỳ vọng|đánh giá|nhận định/i.test(f.text) && factOk(f));
+    const vk = t === 'VGI' ? ['vgi_growth_2025'].filter(k => LB[k]) : [];
     const vgi = vk.map(k => `<h4>${esc(LB[k].label)}</h4><div class="tablewrap"><table><thead><tr><th>Thị trường</th><th>Tăng trưởng doanh thu so cùng kỳ</th></tr></thead><tbody>${LB[k].rows.map(r => `<tr><td>${esc(r[0])}</td><td>${sg(r[1], 0)}%</td></tr>`).join('')}</tbody></table></div>`).join('');
     body.innerHTML = `<h3>${t} <small>${esc(F.groups.find(g => g.id === co?.group)?.label || '')}</small></h3>${profileLead(t)}<p>${esc(C.profile || co?.note || '')}</p>${facts.length ? `<ul class="pp-ul">${facts.map(f => `<li>${esc(f.text)} <small>${srcA(f.src)}</small></li>`).join('')}</ul>` : ''}${vgi}${t === 'VGI' ? '<p class="vt-note">Doanh thu VGI đến từ thị trường nước ngoài, tách khỏi thị phần trong nước; doanh thu tuyệt đối theo từng nước chưa được công bố.</p>' : ''}`;
     const ids = [...facts.map(f => f.src), ...vk.flatMap(k => LB[k].rows.map(r => r[3]))];
