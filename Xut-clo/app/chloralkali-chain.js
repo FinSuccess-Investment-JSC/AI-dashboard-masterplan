@@ -201,22 +201,7 @@ function build(host) {
   tks.addEventListener('mouseleave', () => { if (!tks.querySelector('[aria-pressed="true"]')) api.clear(); });
   card.querySelector('.xc-cf-host').addEventListener('click', e => { const t = e.target.closest('.cf-tk'); if (!t) return; const b = tks.querySelector(`[data-t="${t.dataset.t}"]`); if (b) { setPressed(tks, b); showCo(t.dataset.t); } });
 
-  // ── Sản phẩm đồng hành: tỷ lệ lý thuyết + công cụ quy đổi + ràng buộc công suất
-  const co = el('div', 'card xc-co'); co.dataset.blockId = 'xc-03'; co.dataset.updateKind = 'static'; co.dataset.cadence = 'rare';
-  co.innerHTML = `<div class="chart-title">Vì sao giá xút tăng nhưng sản lượng chưa chắc tăng tương ứng?</div>
-    <div class="xc-co-grid"><div class="xc-co-ratio"><div class="xc-co-k">Một lần điện phân sinh đồng thời</div>
-      <div class="xc-co-tiles"><div style="--c:${C.naoh}"><b>NaOH</b><span>1.128 kg</span><small>xút, quy 100%</small></div><div style="--c:${C.cl2}"><b>Cl₂</b><span>1.000 kg</span><small>clo</small></div><div style="--c:${C.h2}"><b>H₂</b><span>28,4 kg</span><small>hydro</small></div></div>
-      <p class="xc-co-n">Tỷ lệ lý thuyết theo 2NaCl + 2H₂O → 2NaOH + Cl₂ + H₂ (khối lượng mol NaOH 39,997; Cl₂ 70,906; H₂ 2,016 g/mol). Không phải sản lượng thực tế; NaOH quy 100%, không so trực tiếp với khối lượng dung dịch 32% hay 50%.</p>
-      <details class="xc-co-sim"><summary>Quy đổi nhanh (mô phỏng kỹ thuật)</summary><div class="xc-co-in"><label>Nhập <select><option value="cl2">tấn Cl₂</option><option value="naoh">tấn NaOH 100%</option></select></label><input type="number" min="0" step="1000" value="50000"></div><div class="xc-co-out"></div></details></div>
-      <div class="xc-co-lim"><div class="xc-co-k">Sản lượng thương mại bị giới hạn bởi mắt xích hẹp nhất</div>
-        <div class="xc-co-flow"><span class="a">Nhu cầu xút</span><span class="b">Đầu ra cho clo<small>clo khó lưu trữ, phải bán hoặc chuyển thành HCl, PAC, Javen…</small></span><i>↘ ↙</i><span class="c">Công suất điện phân</span><i>↓</i><span class="d">Sản lượng thương mại khả thi</span></div>
-        <ul><li>Công suất thiết kế điện phân</li><li>Nhu cầu NaOH</li><li>Khả năng tiêu thụ Cl₂ và công suất chế biến sâu</li><li>Lưu trữ, vận chuyển, yêu cầu an toàn</li></ul></div></div>
-    <div class="pw-src">Nguồn: tự tính từ cân bằng hóa học; nhận định về nhu cầu clo trong nước: FPTS – báo cáo DGC 10/05/2024, tr. 22</div>`;
-  host.append(co);
-  const sel = co.querySelector('select'), inp = co.querySelector('input'), out = co.querySelector('.xc-co-out');
-  const sim = () => { const v = +inp.value || 0, cl = sel.value === 'cl2' ? v : v / R_NAOH;
-    out.innerHTML = `<span>NaOH 100% <b>${nf(cl * R_NAOH)}</b> t</span><span>Cl₂ <b>${nf(cl)}</b> t</span><span>H₂ <b>${nf(cl * R_H2, 1)}</b> t</span>`; };
-  sel.onchange = sim; inp.oninput = sim; sim();
+  // 02/12/2026: bỏ thẻ "Vì sao giá xút tăng nhưng sản lượng chưa chắc tăng tương ứng?" (xc-03) theo yêu cầu người dùng.
 
 }
 window.XcChain = {build, CFG, DRIVERS, R_NAOH, R_H2};
