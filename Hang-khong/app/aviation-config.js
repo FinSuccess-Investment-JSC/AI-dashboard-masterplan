@@ -187,23 +187,39 @@ window.PKG = {
           <div class="hkm-diagram">${m.lanes.join('')}</div>
           <nav><span>Theo dõi dữ liệu:</span>${m.links.map(([h, l]) => `<a href="${h}">${e(l)} ›</a>`).join('')}</nav></article>`).join('')}</div>`;
       }},
-    {id: 'hkCarried', type: 'cum', table: 'tbl-carried', views: [['caa_pax_carried_vn', 'Hãng Việt vận chuyển'], ['caa_pax_carried_mkt', 'Toàn thị trường (gồm hãng nước ngoài)']].filter(([m]) => obs(m).length),
+    {id: 'hkCarried', type: 'cum', byYear: true, table: 'tbl-carried', views: [['caa_pax_carried_vn', 'Hãng Việt vận chuyển'], ['caa_pax_carried_mkt', 'Toàn thị trường (gồm hãng nước ngoài)']].filter(([m]) => obs(m).length),
       segs: [['dom', 'Nội địa', C.navy], ['intl', 'Quốc tế', C.teal]], stackable: true,
-      method: 'Khách vận chuyển: đếm theo hãng chở. "Toàn thị trường" gồm hãng nước ngoài, chỉ có ở kỳ Cục Hàng không công bố. Số lũy kế giữ nguyên kỳ công bố; không trừ lũy kế để ra số tháng. So cùng kỳ lấy đúng số nguồn công bố.'},
+      method: 'Khách vận chuyển: đếm theo hãng chở. "Toàn thị trường" gồm hãng nước ngoài, chỉ có ở kỳ Cục Hàng không công bố. Số lũy kế giữ nguyên kỳ công bố, đặt cạnh cùng kỳ năm trước (cùng độ dài kỳ, tính từ 01/01); không trừ lũy kế để ra số tháng. Vế nội địa hoặc quốc tế thiếu thì lấy tổng trừ vế còn lại cùng nguồn (ghi "suy" trong bảng).'},
     {id: 'hkAirPax', type: 'mseries', table: 'tbl-airpax', unit: 'nghìn lượt', digits: 0, months: 36, src: [NSO],
       series: [['Khách vận chuyển đường hàng không', 'air_pax', C.navy]],
       method: 'Biểu "Vận tải hành khách" hằng tháng của NSO, dòng Hàng không: khách do doanh nghiệp vận tải Việt Nam chở (nội địa và quốc tế gộp). Tháng mới nhất là số ước tính, tháng sau NSO thay bằng sơ bộ.'},
-    {id: 'hkThrough', type: 'cum', table: 'tbl-through', views: [['caa_pax_airport', 'Lượt khách qua cảng']], segs: [['dom', 'Nội địa', C.navy], ['intl', 'Quốc tế', C.teal]], stackable: true,
+    {id: 'hkThrough', type: 'cum', byYear: true, table: 'tbl-through', views: [['caa_pax_airport', 'Lượt khách qua cảng']], segs: [['dom', 'Nội địa', C.navy], ['intl', 'Quốc tế', C.teal]], stackable: true,
       method: 'Lượt khách thông qua cảng hàng không: một chuyến nội địa tính ở cả cảng đi và cảng đến, nên lớn hơn số khách vận chuyển. Chuỗi này dùng theo dõi ACV và dịch vụ sân bay. Drill-down theo từng cảng: chưa có số tháng theo cảng từ Cục Hàng không, ACV; bản đồ ở mục Sân bay ghi các số theo cảng đã xác minh.'},
     {id: 'hkIntlShare', type: 'brief', src: [CAA10],
       method: 'Công thức: khách quốc tế do hãng Việt vận chuyển ÷ khách quốc tế vận chuyển toàn thị trường (gồm hãng nước ngoài), cùng kỳ, cùng phạm vi Cục Hàng không. Không dùng lượt khách quốc tế qua cảng làm mẫu số (chuỗi riêng).',
       render: () => {
+        // 01/12/2026: so cùng kỳ. Mỗi hàng = một độ dài kỳ lũy kế (Quý 1, 6 tháng, …, Cả năm); chấm = thị phần từng năm trên cùng thang;
+        // bên phải: tăng trưởng khách quốc tế hãng Việt và toàn thị trường so cùng kỳ (chỉ khi có cả hai năm).
         const v = obs('caa_pax_carried_vn', {segment: 'intl'}), m = obs('caa_pax_carried_mkt', {segment: 'intl'});
-        const rows = v.map(o => [o, m.find(q => q.period_start === o.period_start && q.period_end === o.period_end)]).filter(([, q]) => q).sort((a, b) => a[0].period_end < b[0].period_end ? -1 : 1);
-        if (!rows.length) return '<p class="rf-note">Chưa đủ số cùng kỳ. Biến đang thiếu: khách quốc tế vận chuyển toàn thị trường (gồm hãng nước ngoài) cho kỳ có số hãng Việt.</p>';
-        const lastP = rows.at(-1)[0].period_label;
-        return `<div class="hk-share"><div class="legend"><span class="li"><span class="dot" style="background:${C.navy}"></span>Hãng Việt</span><span class="li"><span class="dot" style="background:#e7d9ad"></span>Hãng nước ngoài</span></div>
-          ${rows.map(([o, q]) => { const pv = o.value / q.value * 100; return `<div class="hk-shr${o.period_label === lastP ? ' hk-shr-last' : ''}" title="${esc(o.period_label)}: hãng Việt ${nf(o.value, 2)} ÷ toàn thị trường ${nf(q.value, 2)} triệu khách quốc tế"><span class="hk-shp">${esc(o.period_label)}</span><span class="hk-shb"><i style="width:${pv.toFixed(1)}%"><b>${nf(pv, 1)}%</b></i><em>${nf(100 - pv, 1)}%</em></span><span class="hk-shn">${nf(o.value, 1)} / ${nf(q.value, 1)} tr</span></div>`; }).join('')}</div>`;
+        const len = o => o.frequency === 'annual' ? 12 : (+((o.period_label.match(/^(\d+)T\//) || [])[1]) || (/^Q1\//.test(o.period_label) ? 3 : 0));
+        const kname = n => n === 12 ? 'Cả năm' : n === 3 ? 'Quý 1' : n + ' tháng';
+        const pts = v.map(o => { const q = m.find(x => x.period_start === o.period_start && x.period_end === o.period_end); return q && len(o) ? {n: len(o), y: +o.period_end.slice(0, 4), vn: o.value, mk: q.value, gv: o.yoy, gm: q.yoy, sh: o.value / q.value * 100, lab: o.period_label} : null; }).filter(Boolean);
+        if (!pts.length) return '<p class="rf-note">Chưa đủ số cùng kỳ.</p>';
+        const lens = [...new Set(pts.map(p => p.n))].sort((a, b) => a - b), years = [...new Set(pts.map(p => p.y))].sort();
+        const YC = {2023: '#DDE2EA', 2024: '#9AA3BD', 2025: '#59C5C8', 2026: C.navy};
+        const lo = Math.floor((Math.min(...pts.map(p => p.sh)) - 3) / 5) * 5, hi = Math.ceil((Math.max(...pts.map(p => p.sh)) + 3) / 5) * 5, X = x => ((x - lo) / (hi - lo) * 100).toFixed(2);
+        const ticks = []; for (let t = lo; t <= hi; t += 5) ticks.push(t);
+        // Tăng trưởng: ưu tiên % so cùng kỳ nguồn công bố (số tuyệt đối đã làm tròn), không có thì tính từ hai kỳ.
+        const g = (a, b) => (a / b - 1) * 100, gV = (l, p) => Number.isFinite(l.gv) ? l.gv : g(l.vn, p.vn), gM = (l, p) => Number.isFinite(l.gm) ? l.gm : g(l.mk, p.mk);
+        const rows = lens.map(n => {
+          const ps = pts.filter(p => p.n === n).sort((a, b) => a.y - b.y), last = ps.at(-1), prev = ps.find(p => p.y === last.y - 1);
+          const seg = prev ? `<i class="hk-db-ln" style="left:${X(Math.min(prev.sh, last.sh))}%;width:${(X(Math.max(prev.sh, last.sh)) - X(Math.min(prev.sh, last.sh))).toFixed(2)}%"></i>` : '';
+          const dots = ps.map(p => `<span class="hk-db-dot" style="left:${X(p.sh)}%;background:${YC[p.y] || C.grey}" title="${esc(p.lab)}: hãng Việt ${nf(p.vn, 2)} ÷ toàn thị trường ${nf(p.mk, 2)} triệu khách quốc tế = ${nf(p.sh, 1)}%"><b class="${p === last ? 'hk-db-on' : ''}">${nf(p.sh, 1)}%</b></span>`).join('');
+          const right = prev ? `<span class="hk-db-g"><span><small>Hãng Việt</small><b class="${gV(last, prev) < gM(last, prev) ? 'hk-dn' : 'hk-up'}">${sg(gV(last, prev), 1)}%</b></span><span><small>Thị trường</small><b>${sg(gM(last, prev), 1)}%</b></span><span><small>Thị phần</small><b>${sg(last.sh - prev.sh, 1)} đ%</b></span></span>` : `<span class="hk-db-na">chưa có số cùng kỳ ${last.y - 1}</span>`;
+          return `<div class="hk-db-r"><span class="hk-db-k">${esc(kname(n))}</span><span class="hk-db-t">${seg}${dots}</span>${right}</div>`;
+        }).join('');
+        return `<div class="hk-db"><div class="legend">${years.map(y => `<span class="li"><span class="dot" style="background:${YC[y] || C.grey}"></span>${y}</span>`).join('')}<span class="hk-db-note">thị phần khách quốc tế của hãng Việt, lũy kế từ đầu năm · dòng dưới: khách quốc tế so cùng kỳ, thay đổi thị phần (điểm %)</span></div>
+          <div class="hk-db-r hk-db-h"><span></span><span class="hk-db-ax">${ticks.map(t => `<i style="left:${X(t)}%">${t}%</i>`).join('')}</span></div>${rows}</div>`;
       }},
     {id: 'hkVisHeat', type: 'heat', table: 'tbl-visheat', months: 18, src: [NSO], aria: 'Khách quốc tế đến theo thị trường và tháng',
       rows: [['vis_cn', 'Trung Quốc'], ['vis_kr', 'Hàn Quốc'], ['vis_tw', 'Đài Loan'], ['vis_jp', 'Nhật Bản'], ['vis_ru', 'Nga'], ['vis_us', 'Hoa Kỳ'], ['vis_in', 'Ấn Độ'], ['vis_kh', 'Cam-pu-chia'], ['vis_ph', 'Phi-li-pin'], ['vis_au', 'Úc'], ['vis_my', 'Ma-lai-xi-a'], ['vis_sg', 'Xin-ga-po'], ['vis_th', 'Thái Lan']],
@@ -242,12 +258,27 @@ window.PKG = {
       method: 'SHS tr. 23 (SHS tổng hợp). Vietnam Airlines và Pacific Airlines ghi riêng như bảng gốc; SHS không tách VASCO. Nhóm Vietnam Airlines = Vietnam Airlines + Pacific Airlines (+ VASCO nếu có trong "Khác"). Tổng một số năm khác 100% do làm tròn ở nguồn.'},
     {id: 'hkFleetReg', type: 'brief', src: [CAA10],
       render: () => {
-        const reg = obs('caa_aircraft_registered').sort((a, b) => a.period_end < b.period_end ? -1 : 1), t = [];
-        reg.forEach((r, i) => t.push([`Đăng ký · ${r.period_label}`, nf(r.value, 0) + ' tàu', i === reg.length - 1 ? 'số dư tại ngày, gồm tàu đang dừng khai thác' : 'số dư tại ngày', i === reg.length - 1]));
-        obs('caa_aircraft_commercial').forEach(r => t.push([`Khai thác thương mại · ${r.period_label}`, nf(r.value, 0) + ' tàu', (obs('caa_aircraft_grounded')[0] ? nf(obs('caa_aircraft_grounded')[0].value, 0) + ' tàu dừng do lỗi động cơ' : '')]));
-        obs('caa_aircraft_scheduled').forEach(r => t.push([`Khai thác thường lệ · ${r.period_label}`, nf(r.value, 0) + ' tàu', 'báo dẫn Cục HK']));
-        obs('caa_fleet_airline').forEach(r => t.push([`${r.segment} · ${r.period_label}`, nf(r.value, 0) + ' tàu', Object.entries(r.breakdown || {}).map(([k, v]) => k + ' ' + v).join(', ')]));
-        return `<div class="rf-tiles hk-fleet">${t.map(([k, v, s, hi]) => `<div class="rf-tile${hi ? ' rf-tile-hi' : ''}"><small>${esc(k)}</small><b>${esc(v)}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
+        // 01/12/2026: thay 8 thẻ số bằng 2 hình: cột tàu đăng ký theo ngày (phần khai thác tô đậm khi có số cùng ngày) + thanh đội tàu theo hãng, chia theo dòng tàu.
+        const by = m => obs(m).sort((a, b) => a.period_end < b.period_end ? -1 : 1);
+        const reg = by('caa_aircraft_registered'), com = by('caa_aircraft_commercial'), grd = by('caa_aircraft_grounded'), sch = by('caa_aircraft_scheduled');
+        const dates = [...new Set([...reg, ...com, ...sch].map(o => o.period_end))].sort();
+        const at = (rs, d) => rs.find(o => o.period_end === d);
+        const mx = Math.max(...[...reg, ...com, ...sch].map(o => o.value)) * 1.08;
+        const cols = dates.map(d => {
+          const r = at(reg, d), c = at(com, d) || at(sch, d), g = at(grd, d), lab = (r || c).period_label;
+          const top = r ? r.value : c.value, hC = c ? c.value / mx * 100 : 0, hG = g ? g.value / mx * 100 : 0, hR = r ? Math.max(0, (r.value - (c ? c.value : 0) - (g ? g.value : 0)) / mx * 100) : 0;
+          const tip = [r && `Đăng ký ${nf(r.value, 0)}`, c && `${at(com, d) ? 'Khai thác thương mại' : 'Khai thác thường lệ'} ${nf(c.value, 0)}`, g && `Dừng do lỗi động cơ ${nf(g.value, 0)}`].filter(Boolean).join(' · ');
+          return `<div class="hkf-col" title="${esc(lab)}: ${esc(tip)}"><b>${nf(top, 0)}</b><div class="hkf-stack">${c ? `<i class="hkf-c" style="height:${hC.toFixed(1)}%">${r ? `<em>${nf(c.value, 0)}</em>` : ''}</i>` : ''}${g ? `<i class="hkf-g" style="height:${hG.toFixed(1)}%"></i>` : ''}${r ? `<i class="hkf-r" style="height:${hR.toFixed(1)}%"></i>` : ''}</div><span>${esc(lab)}</span>${!r ? '<small>chỉ có số khai thác</small>' : ''}</div>`;
+        }).join('');
+        const TY = {A320: '#B9C1CF', A321: C.navy, A330: C.teal, A350: C.plum, B787: C.gold};
+        const al = obs('caa_fleet_airline').sort((a, b) => b.value - a.value), amx = Math.max(...al.map(o => o.value), 1);
+        const types = [...new Set(al.flatMap(o => Object.keys(o.breakdown || {})))];
+        const bars = al.map(o => `<div class="hkf-al"><span class="hkf-an">${esc(o.segment)}<b>${nf(o.value, 0)} tàu</b></span><span class="hkf-ab" style="width:${(o.value / amx * 100).toFixed(1)}%">${Object.entries(o.breakdown || {}).map(([k, v]) => `<i style="flex:${v};background:${TY[k] || C.grey}" title="${esc(o.segment)} · ${esc(k)}: ${v} tàu">${v >= 6 ? v : ''}</i>`).join('')}</span></div>`).join('');
+        const lg = (items) => `<div class="legend">${items.map(([n, c]) => `<span class="li"><span class="dot" style="background:${c}"></span>${esc(n)}</span>`).join('')}</div>`;
+        return `<div class="hkf">
+          <section><h5>Tàu bay đăng ký quốc tịch Việt Nam</h5>${lg([['Đang khai thác', C.navy], ['Dừng do lỗi động cơ', C.red], ['Đăng ký, còn lại', '#C9D6EE']])}<div class="hkf-cols">${cols}</div></section>
+          <section><h5>Đội tàu theo hãng · ${esc(al[0]?.period_label || '')}</h5>${lg(types.map(k => [k, TY[k] || C.grey]))}${bars}</section>
+        </div>`;
       },
       method: 'Bốn khái niệm khác nhau, không cộng lẫn: tàu đăng ký quốc tịch (số dư theo sổ đăng bạ), tàu khai thác thương mại, tàu khai thác thường lệ, đội tàu theo hãng do Cục Hàng không nêu. Tàu đặt mua và tàu bàn giao chưa có nguồn công bố đầy đủ nên không vẽ; không suy ra ASK từ số tàu.'},
     {id: 'hkOtp', type: 'hbar', table: 'tbl-otp', unit: '%', digits: 1, period: '2024', src: [SHS], labelW: 150,
@@ -324,11 +355,12 @@ window.PKG = {
         {stage: 'in'},
         {q: 'Giá nhiên liệu bay và tỷ giá đang ở đâu?', id: 'rf-q-fuel', meta: 'USD/gallon (EIA), đồng/USD (NHNN) · bình quân tháng; bảng bình quân quý', take: ['hk-30']},
         {stage: 'prod'},
-        {link: ['#rf-q-model', 'Tổng quan ngành › Mô hình kiếm tiền', 'Nhiên liệu, thuê tàu, bảo dưỡng trong biên khai thác', 'Khoản chi nào tính bằng USD, khoản nào theo chuyến']},
         {link: ['#rf-q-sched', 'Cung ghế, đội bay › 2.2', 'Số chuyến theo lịch bay mùa', 'Khối lượng bay quyết định lượng nhiên liệu tiêu thụ']},
         {stage: 'out'},
         // Câu rf-q-fin, rf-q-debt bị aviation-finance.js dời vào cụm 1 và 5 khi dựng → dẫn tới sub-tab, không tới id câu.
-        {link: ['#rf-mt14-sector', 'Tài chính ngành › 01', 'Biên lợi nhuận và nợ vay của hãng bay', 'Biên gộp, biên ròng, nợ vay ròng cộng gộp và từng mã (HVN, VJC)']}]},
+        {link: ['#rf-mt14-sector', 'Tài chính ngành › 01', 'Biên lợi nhuận và nợ vay của hãng bay', 'Biên gộp, biên ròng, nợ vay ròng cộng gộp và từng mã (HVN, VJC)']},
+        // 01/12/2026 người dùng: sơ đồ Mô hình kiếm tiền (vẽ lại tại chỗ) xuống cuối tab Nhiên liệu & tỷ giá.
+        {link: ['#rf-q-model', 'Tổng quan ngành › Mô hình kiếm tiền', 'Nhiên liệu, thuê tàu, bảo dưỡng trong biên khai thác', 'Khoản chi nào tính bằng USD, khoản nào theo chuyến']}]},
       {k: 'airport', t: 'Sân bay, công suất & capex ACV', d: 'Vốn đầu tư (Long Thành, capex ACV) → mạng cảng, công suất → lưu lượng qua ACV.', asof: ASOF.airport, kpis: ['spk-apax', 'spk-acv', 'spk-lt'],
         flow: [['in', 'Đầu vào', 'Long Thành và capex ACV'], ['prod', 'Sản xuất', 'Mạng cảng và công suất'], ['out', 'Đầu ra', 'Lượt khách, hàng qua ACV']], items: [
         {stage: 'in'},
@@ -349,7 +381,7 @@ window.PKG = {
         {q: 'Doanh nghiệp dịch vụ sân bay tăng trưởng ra sao?', id: 'rf-q-svc', meta: 'tỷ đồng, % · BCTC hợp nhất quý', take: ['hk-54']}]},
     ]},
     mt14: {title: 'Tài chính ngành', subs: [
-      {k: 'sector', t: 'Tài chính ngành', d: 'Rổ doanh nghiệp theo dõi (mặc định HVN, VJC, ACV): nhóm nào kéo lợi nhuận, chuyển lợi nhuận thành tiền, đầu tư và cần thêm vốn; bấm xuống từng mã.', items: [
+      {k: 'sector', t: 'Tài chính ngành', d: 'Rổ doanh nghiệp theo dõi (mặc định cả 8 mã: hãng bay, cảng, nhà ga hàng hóa, dịch vụ sân bay): nhóm nào kéo lợi nhuận, chuyển lợi nhuận thành tiền, đầu tư và cần thêm vốn; bấm xuống từng mã.', items: [
         {q: 'Doanh thu, lợi nhuận từng mã đi thế nào?', id: 'rf-q-fin', take: ['hk-60']},
         {q: 'Nợ vay ròng của từng mã tăng hay giảm?', id: 'rf-q-debt', take: ['hk-61']}]},
       {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'Định giá, hiệu quả và lợi nhuận của 8 doanh nghiệp hàng không; so sánh chi tiết theo quý; số vận hành doanh nghiệp công bố.', items: [

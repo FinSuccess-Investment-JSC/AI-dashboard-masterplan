@@ -10,8 +10,15 @@ TICKERS = ['HVN', 'VJC', 'ACV', 'SCS', 'NCT', 'SGN', 'AST', 'SAS']
 GROUPS = [
     {'id': 'airline', 'label': 'Hãng bay', 'color': '#2938A8', 'default': True},
     {'id': 'airport', 'label': 'Cảng hàng không', 'color': '#c29100', 'default': True},
-    {'id': 'cargo', 'label': 'Nhà ga hàng hóa', 'color': '#861C52', 'default': False},
-    {'id': 'service', 'label': 'Dịch vụ sân bay', 'color': '#27af95', 'default': False},
+    {'id': 'cargo', 'label': 'Nhà ga hàng hóa', 'color': '#861C52', 'default': True},
+    {'id': 'service', 'label': 'Dịch vụ sân bay', 'color': '#27af95', 'default': True},
+]
+# Loại trùng hợp nhất (01/12/2026, báo cáo thường niên 2025 HVN mục 4.4): HVN hợp nhất NCT 55,13%.
+# ACV giữ SGN 48,03%, SAS 49,07%, SCS 13,68% dạng công ty liên kết (BCTN ACV 2023, phụ lục 02) → không hợp nhất, không trừ.
+CONSOLIDATION = [
+    {'parent': 'HVN', 'child': 'NCT', 'since': '2018Q1', 'ownership': 55.13,
+     'source': 'https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/HVN_Baocaothuongnien_2025.pdf',
+     'note': 'công ty con của HVN (NCTS); tỷ lệ theo báo cáo thường niên HVN 2025'},
 ]
 COMPANIES = [
     {'ticker': 'HVN', 'group': 'airline', 'note': 'Vietnam Airlines: vận tải hành khách, hàng hóa; hợp nhất Pacific Airlines, VASCO'},
