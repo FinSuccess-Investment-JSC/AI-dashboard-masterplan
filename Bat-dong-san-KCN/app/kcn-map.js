@@ -35,6 +35,9 @@ const PARK = new Map(K.parks.map(p => [p.park_id, p]));
 const PHASES = K.parks.reduce((m, p) => m.set(p.park_id, K.phases.filter(f => f.park_id === p.park_id)), new Map());
 const PROV = new Map(K.provinces.map(p => [p.name, p]));
 const TICKERS = K.scope.slice();
+// 02/12/2026: chọn mã bằng ô tick (nhiều mã); st.ticker = 'all' hoặc 'IDC,KBC'. Không tick mã nào = tất cả mã.
+const tks = () => (st.ticker === 'all' ? [] : st.ticker.split(','));
+const one = () => (tks().length === 1 ? tks()[0] : null);
 const hasCat = t => K.relations.some(r => r.ticker === t);
 const srcName = id => (id || '').startsWith('PS:') ? 'Văn bản gốc của dự án (sổ trạng thái dự án KCN)' : (K.sources[id] || id || '');
 const shortProv = n => String(n || '').replace(/^Thành phố /, 'TP. ').replace('TP. Hồ Chí Minh', 'TP.HCM');
@@ -44,7 +47,7 @@ const P_KEYS = {region: 'kmap_region', ticker: 'kmap_ticker', status: 'kmap_stat
 function readUrl() {
   const u = new URL(location.href).searchParams;
   st.region = REGIONS.some(r => r[0] === u.get(P_KEYS.region)) ? u.get(P_KEYS.region) : 'vn';
-  const t = (u.get(P_KEYS.ticker) || '').toUpperCase(); st.ticker = TICKERS.includes(t) ? t : 'all';
+  const t = TICKERS.filter(x => (u.get(P_KEYS.ticker) || '').toUpperCase().split(',').includes(x)); st.ticker = t.length ? t.join(',') : 'all';
   st.status = STATUS_F.some(s => s[0] === u.get(P_KEYS.status)) ? u.get(P_KEYS.status) : 'all';
   st.rel = u.get(P_KEYS.rel) === 'invest' ? 'invest' : 'all';
   st.layer = u.get(P_KEYS.layer) === 'site' ? 'site' : 'province';
@@ -61,7 +64,7 @@ function writeUrl() {
 function relRows(r) { const ph = PHASES.get(r.park_id) || []; return (r.phase_id ? ph.filter(f => f.phase_id === r.phase_id) : ph).map(f => ({r, f, p: PARK.get(r.park_id)})); }
 const ALL = K.relations.flatMap(relRows);
 function rows(ignoreProv) {
-  return ALL.filter(({r, f, p}) => (st.ticker === 'all' || r.ticker === st.ticker) && (st.rel === 'all' || r.invest) && (st.region === 'vn' || p.region === st.region)
+  return ALL.filter(({r, f, p}) => (st.ticker === 'all' || tks().includes(r.ticker)) && (st.rel === 'all' || r.invest) && (st.region === 'vn' || p.region === st.region)
     && (st.status === 'all' || STATUS_GRP[f.status] === st.status) && (ignoreProv || !st.prov || p.province === st.prov));
 }
 // Gom theo park_id: một thẻ / một điểm cho mỗi KCN, kể cả khi nhiều mã liên quan.
@@ -77,9 +80,9 @@ let L = null, G = null, map = null, lay = {}, root = null, moved = false;
 function skeleton(pane, num) {
   const s = el('section', 'ov-sec km'); s.id = 'ov-kmap';
   s.innerHTML = `<header class="ov-sh"><span class="ov-num">${esc(num)}</span><div><h3>Bản đồ KCN của doanh nghiệp niêm yết</h3></div></header>
+  <div class="km-tks" role="group" aria-label="Chọn mã"><span class="km-tkl">Mã</span><div class="km-tkb"></div></div>
   <div class="km-bar" role="group" aria-label="Bộ lọc bản đồ">
     <div class="km-seg" data-k="region" role="group" aria-label="Vùng"></div>
-    <label class="km-tk"><span>Mã</span><input type="search" list="km-tk-list" placeholder="Tất cả mã" aria-label="Chọn mã" autocomplete="off"><datalist id="km-tk-list"></datalist></label>
     <label><span>Trạng thái</span><select data-k="status" aria-label="Trạng thái dự án"></select></label>
     <label><span>Quan hệ</span><select data-k="rel" aria-label="Loại quan hệ"></select></label>
     <div class="km-seg" data-k="layer" role="group" aria-label="Lớp dữ liệu"></div>
@@ -108,25 +111,25 @@ function controls() {
   seg('region', REGIONS); seg('layer', [['province', 'Hiện diện theo tỉnh'], ['site', 'Vị trí KCN']]);
   const sel = (k, opts) => { $(`select[data-k="${k}"]`, root).innerHTML = opts.map(([v, t]) => `<option value="${v}"${st[k] === v ? ' selected' : ''}>${esc(t)}</option>`).join(''); };
   sel('status', STATUS_F); sel('rel', REL_F);
-  $('#km-tk-list', root).innerHTML = ['Tất cả mã'].concat(TICKERS).map(t => `<option value="${t}">`).join('');
-  $('.km-tk input', root).value = st.ticker === 'all' ? '' : st.ticker;
+  $('.km-tkb', root).innerHTML = `<button type="button" class="km-tkall" aria-pressed="${st.ticker === 'all'}">Tất cả mã</button>` +
+    TICKERS.map(t => `<label class="km-tkc${tks().includes(t) ? ' on' : ''}${hasCat(t) ? '' : ' km-nocat'}"${hasCat(t) ? '' : ' title="Chưa đủ dữ liệu cấp dự án"'}><input type="checkbox" value="${t}"${tks().includes(t) ? ' checked' : ''}><span>${t}</span></label>`).join('');
 }
 function bind() {
   root.addEventListener('click', e => {
     const b = e.target.closest('.km-seg button'); if (b) { const k = b.parentElement.dataset.k; if (st[k] !== b.dataset.v) { st[k] = b.dataset.v; if (k === 'region') { st.prov = null; moved = false; } update(true, k === 'region'); } return; }
     if (e.target.closest('.km-unprov')) { st.prov = null; update(true); return; }
+    if (e.target.closest('.km-tkall')) { pickTicker([]); return; }
     if (e.target.closest('.km-csv')) { csv(); return; }
     const c = e.target.closest('[data-km-park]'); if (c && e.target.closest('summary')) { st.sel = c.dataset.kmPark; focusPark(st.sel); }
   });
   root.addEventListener('change', e => {
     const s = e.target.closest('select[data-k]'); if (s) { st[s.dataset.k] = s.value; update(true); return; }
-    const t = e.target.closest('.km-tk input'); if (t) pickTicker(t.value);
+    const t = e.target.closest('.km-tkc input'); if (t) pickTicker($$('.km-tkc input:checked', root).map(x => x.value));
   });
-  $('.km-tk input', root).addEventListener('input', e => { const v = e.target.value.trim().toUpperCase(); if (TICKERS.includes(v) || v === '' || v === 'TẤT CẢ MÃ') pickTicker(v); });
   addEventListener('popstate', () => { if (!root?.isConnected) return; readUrl(); controls(); moved = false; update(false, true); });
 }
-function pickTicker(v) {
-  v = String(v || '').trim().toUpperCase(); const t = TICKERS.includes(v) ? v : 'all';
+function pickTicker(list) {
+  const sel = TICKERS.filter(x => list.includes(x)), t = sel.length ? sel.join(',') : 'all';
   if (t === st.ticker) return; st.ticker = t; st.sel = null; moved = false; update(true, true);
 }
 
@@ -135,24 +138,25 @@ function update(push, fit) {
   if (push) writeUrl();
   $$('.km-seg button', root).forEach(b => b.setAttribute('aria-pressed', String(st[b.parentElement.dataset.k] === b.dataset.v)));
   $$('select[data-k]', root).forEach(s => { s.value = st[s.dataset.k]; });
-  const inp = $('.km-tk input', root); if (document.activeElement !== inp) inp.value = st.ticker === 'all' ? '' : st.ticker;
+  $$('.km-tkc input', root).forEach(x => { x.checked = tks().includes(x.value); x.parentElement.classList.toggle('on', x.checked); });
+  $('.km-tkall', root).setAttribute('aria-pressed', String(st.ticker === 'all'));
   panel(); if (map) { drawMap(); if (fit) fitView(); }
 }
-function noCat() { return st.ticker !== 'all' && !hasCat(st.ticker); }
+function noCat() { return tks().length > 0 && tks().every(t => !hasCat(t)); }
 function panel() {
   const all = parksOf(rows(true)), ps = parksOf(rows(false)), act = ps.filter(o => [...o.phases.values()].some(f => STATUS_GRP[f.status] === 'active')).length,
     dev = ps.filter(o => [...o.phases.values()].some(f => STATUS_GRP[f.status] === 'dev')).length;
-  const scope = [st.ticker === 'all' ? 'Tất cả mã' : st.ticker, REGIONS.find(r => r[0] === st.region)[1], STATUS_F.find(s => s[0] === st.status)[1], st.rel === 'invest' ? 'Không gồm thuê lại' : null].filter(Boolean).join(' · ');
+  const scope = [st.ticker === 'all' ? 'Tất cả mã' : tks().join(', '), REGIONS.find(r => r[0] === st.region)[1], STATUS_F.find(s => s[0] === st.status)[1], st.rel === 'invest' ? 'Không gồm thuê lại' : null].filter(Boolean).join(' · ');
   $('.km-sel', root).innerHTML = `<div class="km-scope">${esc(scope)}</div>` + (st.prov ? `<div class="km-provf"><b>${esc(st.prov)}</b><button type="button" class="km-unprov">Bỏ lọc tỉnh</button></div>` : '');
-  const pub = st.ticker !== 'all' && K.published_counts.find(c => c.ticker === st.ticker);
+  const pub = one() && K.published_counts.find(c => c.ticker === one()), miss = tks().filter(t => !hasCat(t));
   if (noCat()) {
-    $('.km-kpis', root).innerHTML = `<p class="km-gap">Chưa đủ dữ liệu cấp dự án</p><p class="km-note">${esc(K.no_catalogue[st.ticker] || '')}</p>`;
+    $('.km-kpis', root).innerHTML = `<p class="km-gap">Chưa đủ dữ liệu cấp dự án</p><p class="km-note">${esc(tks().map(t => t + ': ' + (K.no_catalogue[t] || '')).join(' '))}</p>`;
     $('.km-sum', root).innerHTML = ''; $('.km-list', root).innerHTML = ''; $('.km-csv', root).disabled = true; return;
   }
   $('.km-csv', root).disabled = !ps.length;
   $('.km-kpis', root).innerHTML = `<dl><div><dt>KCN đã xác minh trong dữ liệu</dt><dd>${nf(ps.length)}</dd></div><div><dt>Tỉnh/thành có hiện diện</dt><dd>${nf(byProv(ps).size)}</dd></div>` +
     `<div><dt>Đang hoạt động / đang phát triển</dt><dd>${nf(act)} / ${nf(dev)}</dd></div></dl>` +
-    (pub ? `<p class="km-note" title="${esc(srcName(pub.src))}">Công bố: "${esc(pub.text)}" · Đã xác minh trong dữ liệu: ${nf(all.length)} KCN</p>` : '');
+    (miss.length ? `<p class="km-note">${esc(miss.join(', '))}: Chưa đủ dữ liệu cấp dự án</p>` : '') + (pub ? `<p class="km-note" title="${esc(srcName(pub.src))}">Công bố: "${esc(pub.text)}" · Đã xác minh trong dữ liệu: ${nf(all.length)} KCN</p>` : '');
   // Tổng ha của đúng một chỉ tiêu; ghi độ phủ; không gồm phần thuê lại.
   const own = ps.filter(o => [...o.rels.values()].some(r => r.relation !== 'sublease'));
   const has = own.filter(o => [...o.phases.values()].some(f => fin(f.areas[st.metric]?.v)));
@@ -251,7 +255,7 @@ function styleProv() {
   const land = css.getPropertyValue('--km-land').trim() || '#eef0f3', line = css.getPropertyValue('--km-border').trim() || '#c6ccd6';
   lay.prov.eachLayer(ly => {
     const n = ly.feature.properties.name, v = cnt.get(n) || 0, inReg = st.region === 'vn' || PROV.get(n)?.region === st.region;
-    const fill = !v ? land : st.ticker !== 'all' ? NAVY : binColor(v);
+    const fill = !v ? land : one() ? NAVY : binColor(v);
     ly.setStyle({fillColor: fill, fillOpacity: inReg ? (v ? (st.layer === 'site' ? 0.35 : 0.88) : 1) : 0.45, color: n === st.prov ? '#c98a00' : line, weight: n === st.prov ? 2.6 : 0.7});
     if (n === st.prov) ly.bringToFront();
   });
@@ -263,8 +267,8 @@ function drawMarks() {
   const ps = parksOf(rows(true)), cnt = byProv(ps);
   if (st.layer === 'province') {
     cnt.forEach((n, name) => { const c = PROV.get(name)?.center; if (!c) return;
-      const html = st.ticker !== 'all' ? `${esc(st.ticker)}${n > 1 ? ' · ' + n : ''}` : String(n);
-      L.marker(c, {interactive: false, icon: L.divIcon({className: 'km-badge' + (st.ticker !== 'all' ? ' tk' : ''), html, iconSize: null})}).addTo(lay.marks); });
+      const html = one() ? `${esc(one())}${n > 1 ? ' · ' + n : ''}` : String(n);
+      L.marker(c, {interactive: false, icon: L.divIcon({className: 'km-badge' + (one() ? ' tk' : ''), html, iconSize: null})}).addTo(lay.marks); });
     return;
   }
   // Vị trí KCN: điểm có tọa độ xác minh, gom theo ô lưới màn hình khi zoom xa; KCN chỉ biết tỉnh → nhãn tổng hợp "Vị trí cấp tỉnh".
@@ -285,12 +289,12 @@ function popup(o) {
 }
 function legend() {
   const lg = $('.km-legend', root); if (!lg) return;
-  if (noCat()) { lg.innerHTML = `<b>${esc(st.ticker)}</b><small>Chưa đủ dữ liệu cấp dự án; không tô tỉnh.</small>`; return; }
+  if (noCat()) { lg.innerHTML = `<b>${esc(tks().join(', '))}</b><small>Chưa đủ dữ liệu cấp dự án; không tô tỉnh.</small>`; return; }
   const ps = parksOf(rows(true)), pts = ps.filter(o => o.p.location_precision === 'verified_site').length;
   const sw = (c, t, cls = '') => `<div class="km-sw"><i class="${cls}" style="background:${c}"></i>${esc(t)}</div>`;
   lg.innerHTML = st.layer === 'province'
-    ? (st.ticker !== 'all' ? `<b>Hiện diện theo tỉnh · ${esc(st.ticker)}</b>${sw(NAVY, 'Tỉnh/thành có ít nhất một KCN đã xác minh')}<small>Nhãn: mã · số KCN</small>`
-      : `<b>Số KCN đã xác minh theo tỉnh</b>${BIN_L.map((t, i) => sw(BINS[i][1], t)).join('')}`)
+    ? (one() ? `<b>Hiện diện theo tỉnh · ${esc(one())}</b>${sw(NAVY, 'Tỉnh/thành có ít nhất một KCN đã xác minh')}<small>Nhãn: mã · số KCN</small>`
+      : `<b>Số KCN đã xác minh theo tỉnh${tks().length ? ' · ' + esc(tks().join(', ')) : ''}</b>${BIN_L.map((t, i) => sw(BINS[i][1], t)).join('')}`)
     : `<b>Vị trí KCN</b>${sw(NAVY, `Có tọa độ xác minh: ${pts} KCN`, 'c')}${sw('#fff', `Vị trí cấp tỉnh: ${ps.length - pts} KCN (số trên tỉnh)`, 'c pl')}<small>Không đặt ghim cho KCN chỉ biết tỉnh.</small>`;
   lg.innerHTML += '<small>Ranh giới 34 tỉnh hiện hành</small>';
 }
@@ -324,7 +328,7 @@ function csv() {
     ...AREA_KEYS.map(k => (r.relation === 'sublease' ? r.areas?.[k]?.v : f.areas[k]?.v)), f.occ?.v, p.location_precision, p.lat, p.lon, srcName(r.src),
     [...new Set([f.status_src, ...AREA_KEYS.map(k => f.areas[k]?.src)].filter(Boolean).map(srcName))].join(' | ')].map(q).join(','));
   const blob = new Blob(['﻿' + [head.map(q).join(',')].concat(lines).join('\r\n')], {type: 'text/csv;charset=utf-8'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kcn-doanh-nghiep-niem-yet${st.ticker !== 'all' ? '-' + st.ticker : ''}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `kcn-doanh-nghiep-niem-yet${st.ticker !== 'all' ? '-' + tks().join('-') : ''}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 /* ---------- gắn vào trang ---------- */
