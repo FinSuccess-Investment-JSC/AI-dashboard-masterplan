@@ -2,7 +2,7 @@
    Dữ liệu: window.KCN_MARKET (scripts/build_kcn_workbook.py, workbook nghiên cứu KCN); quy tắc: window.KcnInsights.
    Chart vẽ bằng Chart.js của trang: số thiếu để trống (không nối), số ước tính tô gạch chéo, mốc đổi phạm vi khảo sát
    là vạch đứt; tooltip có kỳ, nguồn, loại số. Card cũ của KCN (FDI NSO, IIP, P/B, VDSC) được dời vào đây, không nhân bản.
-   Deep-link: Bat-dong-san-KCN/?kcn=<overview|demand|supply|rent|landbank|data>#mt2 */
+   Deep-link: Bat-dong-san-KCN/?kcn=<market|demand|supply|rent|landbank|policy>#mt2 */
 (() => {
   'use strict';
   const D = window.KCN_MARKET, K = window.KcnInsights;
@@ -137,7 +137,7 @@
   // Tham số tab con chỉ đọc khi đang mở #mt2 (tham số của tab lớn khác không đổi đích). #mt2 không có kcn= thì mở Toàn thị trường.
   function readUrl() {
     const u = new URLSearchParams(location.search), mine = location.hash === '#mt2', k = mine ? u.get('kcn') : null;
-    st.tab = ['market', 'demand', 'supply', 'rent', 'landbank'].includes(k) ? k : 'market';
+    st.tab = ['market', 'demand', 'supply', 'rent', 'landbank', 'policy'].includes(k) ? k : 'market';
     if (mine && ['North', 'South'].includes(u.get('mr'))) st.mkR = u.get('mr');
     if (mine && QUARTERS.includes(u.get('mq'))) st.mkQ = u.get('mq');
     if (mine && ['decision', 'infra', 'launch', 'unverified'].includes(u.get('stage'))) st.stage = u.get('stage');
@@ -1156,10 +1156,10 @@
     market: {M: 'Cầu thuê, cung chào thuê và giá chào đang ở đâu, theo từng vùng?'},
     data: {A: 'Số trên trang lấy từ bảng nào?', B: 'Dữ liệu đang có cảnh báo gì?', C: 'Nhận định sinh từ quy tắc nào, ngưỡng bao nhiêu?', D: 'Định nghĩa, nguồn và cách cập nhật'}
   };
-  const TITLE = {market: 'Toàn thị trường', demand: 'Nhu cầu thuê đất & FDI', supply: 'Nguồn cung & lấp đầy', rent: 'Giá thuê & địa phương', landbank: 'Quỹ đất & doanh nghiệp', finance: 'Tài chính ngành'};
-  const SHORT = {market: 'Toàn thị trường', demand: 'Nhu cầu', supply: 'Nguồn cung', rent: 'Giá thuê', landbank: 'Quỹ đất', finance: 'Tài chính ngành'};
+  const TITLE = {policy: 'Chính sách ngành KCN', market: 'Toàn thị trường', demand: 'Nhu cầu thuê đất & FDI', supply: 'Nguồn cung & lấp đầy', rent: 'Giá thuê & địa phương', landbank: 'Quỹ đất & doanh nghiệp', finance: 'Tài chính ngành'};
+  const SHORT = {policy: 'Chính sách', market: 'Toàn thị trường', demand: 'Nhu cầu', supply: 'Nguồn cung', rent: 'Giá thuê', landbank: 'Quỹ đất', finance: 'Tài chính ngành'};
   const MOVE_Q = {demand: 'Các chỉ báo hằng tháng (FDI đăng ký, vốn thực hiện, IIP) đang nói gì?', supply: 'Đất cao su chuyển đổi đang ở mốc pháp lý nào?', rent: 'Giá chào thuê ở từng dự án mở bán 2026 ra sao?', landbank: 'Doanh nghiệp dự kiến ký mới bao nhiêu (dự phóng, không phải số thực hiện)?'};
-  const GOAL = {market: 'Cầu thuê, cung chào thuê và giá chào theo vùng; chọn vùng và kỳ ở ba khối bên dưới.', demand: 'Cầu thuê đất thực tế và các chỉ báo sớm: FDI chế biến chế tạo, vốn thực hiện, IIP.',
+  const GOAL = {policy: 'Quy định tác động vào khâu nào của dự án KCN, áp dụng cho chủ đầu tư hạ tầng hay khách thuê thứ cấp, đang áp dụng hay sắp có hiệu lực.', market: 'Cầu thuê, cung chào thuê và giá chào theo vùng; chọn vùng và kỳ ở ba khối bên dưới.', demand: 'Cầu thuê đất thực tế và các chỉ báo sớm: FDI chế biến chế tạo, vốn thực hiện, IIP.',
     supply: 'Nguồn cung hiện hữu, lấp đầy và cung mới sắp vào thị trường.', rent: 'Giá chào thuê theo vùng, theo tỉnh và theo dự án mở bán.', landbank: 'Quỹ đất có thể giao → ký mới → bàn giao, doanh thu và tiền của doanh nghiệp niêm yết.'};
   // Ngày dữ liệu mới nhất của sub-tab: kỳ quan sát mới nhất của các chuỗi dùng trong sub-tab (không lấy ngày dựng trang).
   function asofKcn(k) {
@@ -1174,7 +1174,7 @@
     const t = L.filter(x => x[1]).map(([l, p]) => `${l} ${/Q/.test(p) ? QL(p) : PL(p)}`).join(' · ');
     return t ? 'Dữ liệu mới nhất: ' + t : '';
   }
-  const BAR_TABS = ['market', 'demand', 'supply', 'rent', 'landbank']; // 26/11/2026: thêm Toàn thị trường làm tab con mặc định; Tài chính ngành ở tab lớn #mt14
+  const BAR_TABS = ['market', 'demand', 'supply', 'rent', 'landbank', 'policy'];  // 02/12/2026: thêm 06 Chính sách (app/kcn-policy.js) // 26/11/2026: thêm Toàn thị trường làm tab con mặc định; Tài chính ngành ở tab lớn #mt14
   // Mỗi đoạn có tiêu đề (kc-sec-h) thành một mục câu hỏi pp-panel; phần trước đoạn đầu (ô số) giữ nguyên.
   function toPanels(box, key, prefix, start = 0) {
     let cur = null, k = start;
@@ -1243,6 +1243,10 @@
     const p = panels[key]; if (!p) return;
     if (rendered[key] && !force) { refit(p); return; }
     const dyn = p.querySelector('.kc-dyn');
+    if (key === 'policy') {
+      if (!rendered.policy) { if (window.KcnPolicy) window.KcnPolicy.build(dyn); else dyn.append(el('p', 'kc-gap', 'Không tải được dữ liệu chính sách.')); }
+      rendered.policy = true; return;
+    }
     if (key === 'finance') {
       if (!rendered.finance) { if (window.KcnFinance) window.KcnFinance.build(dyn); else dyn.append(el('p', 'kc-gap', 'Không tải được dữ liệu tài chính ngành.')); }
       rendered.finance = true; return;
@@ -1257,11 +1261,11 @@
     st.tab = key;
     $$('[data-kc-tab]', nav).forEach(b => { const on = b.dataset.kcTab === key; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); b.tabIndex = on ? 0 : -1; }); // .active: compact-layout.css tô tab theo lớp này (01/12/2026)
     Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== key; });
-    bar.hidden = key === 'market';
+    bar.hidden = key === 'market' || key === 'policy';
     filterBar(); renderTab(key); if (push !== false) writeUrl(push === true);
   }
   function rerender() {
-    Object.keys(rendered).forEach(k => { if (k !== 'finance') rendered[k] = false; });
+    Object.keys(rendered).forEach(k => { if (k !== 'finance' && k !== 'policy') rendered[k] = false; });
     renderTab(st.tab, true);
     Object.entries(ext).forEach(([k, o]) => renderInto(k, o.box, o.prefix, o.start));
     if (location.hash === '#mt2') writeUrl();
