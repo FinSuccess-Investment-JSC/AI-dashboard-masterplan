@@ -523,7 +523,7 @@ function financePane() {
   const CMP_IDS = ['dau-khi-34', 'dau-khi-30', 'dau-khi-31', 'dau-khi-32', 'dau-khi-33', 'dau-khi-35'];  // thẻ cũ tab Key players (research-layout.js đã rút khỏi trang; còn thì dời vào 02)
   const fnav = el('div', 'pp-nav'); fnav.setAttribute('role', 'tablist'); fnav.setAttribute('aria-label', 'Tài chính ngành'); sec.append(fnav);
   const subs = [{k: 'fin', t: 'Tài chính ngành', d: 'Chỉ số cộng gộp của doanh nghiệp dầu khí niêm yết theo khâu (tổng tử số ÷ tổng mẫu số), từ BCTC hợp nhất quý.'},
-    {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'Xu hướng từng mã theo kỳ, bảng so sánh sinh lời – nợ vay – định giá, rồi mô hình kinh doanh 6 nhóm (12 mã, cùng rổ với 01).'}].map((s, i) => {
+    {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'So từng doanh nghiệp với nhau bằng chỉ tiêu đặc trưng ngành (biên, ROE, tiền ròng, tồn kho, khách trả trước…), xu hướng theo kỳ, số vận hành và mô hình kinh doanh. Định giá ở 03.'}].map((s, i) => {
     const num = String(i + 1).padStart(2, '0');
     const b = el('button', 'tabbtn pp-tab', `<span>${num}</span>${s.t}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = s.k; b.id = `of-mt14-${s.k}-tab`;
     const sp = el('div', 'pane-subpane pp-pane of-pane'); sp.id = `of-mt14-${s.k}`; sp.dataset.sub = s.k; sp.setAttribute('role', 'tabpanel'); sp.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', sp.id);
@@ -544,6 +544,9 @@ function financePane() {
   // 30/11/2026 (người dùng): chart xu hướng lên đầu, bảng so sánh giữa, mô hình kinh doanh cuối; số 12 mã từ OIL_FIN (app/oil-listed-data.js).
   { const fc = cb.querySelector('.financial-comparison'), tr = fc?.querySelector('.company-trend'), bm = cb.querySelector('.business-models');
     if (tr) { tr.classList.add('of-wide'); tr.style.gridColumn = ''; cb.prepend(tr); } if (fc) tr ? tr.after(fc) : cb.prepend(fc); if (bm) cb.append(bm);
+    // 01/12/2026 (người dùng): 02 chỉ so sánh doanh nghiệp bằng chỉ tiêu đặc trưng ngành (app/oil-listed.js), định giá chỉ ở 03;
+    // bảng cũ "So sánh tài chính & định giá" trộn hai thứ và lặp → ẩn, không xóa.
+    if (fc) { fc.hidden = true; fc.classList.add('of-hidden-legacy'); }
     const note = fc?.querySelector('.comparison-source-body > p'), src = window.COMPANY_COMPARISON?.oil_source;
     if (note && src) note.innerHTML = `Nguồn: <a href="${src.url}" target="_blank" rel="noopener">${src.name}</a>, cùng bộ số với sub-tab 01 (12 mã, dựng ${esc((window.OIL_FIN?.built_at || '').slice(0, 10))}). P/E, P/B, vốn hóa theo ngày từ VNDirect; trung vị 5 năm: trung vị P/E, P/B theo ngày trong 5 năm gần nhất, bỏ ngày P/E hoặc P/B ≤ 0.`; }
   { let run = []; const flush = () => { if (run.length % 2) run.at(-1).classList.add('of-span'); run = []; };
