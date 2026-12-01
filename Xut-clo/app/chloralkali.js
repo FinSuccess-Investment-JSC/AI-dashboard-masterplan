@@ -333,29 +333,10 @@ const Q = {
   },
   salt(p) {
     const q4 = panel('·', 'Hạn ngạch nhập khẩu muối tăng hay giảm?');
-    const f = card('xc-44', 'Hạn ngạch nhập khẩu muối (toàn nhóm HS 2501)', {sub: 'tấn · không riêng muối công nghiệp; ngoài hạn ngạch chịu thuế cao (khoảng 50%)', kind: 'document', cadence: 'annual', source: srcList((IN.salt_quota || []).filter(x => x.source_url).slice(-3).map(x => ({title: x.document, url: x.source_url}))), info: 'Hạn ngạch áp cho toàn nhóm HS 2501 (muối ăn, muối biến tính, NaCl tinh khiết, nước biển). Năm 2018–2020 chưa xác minh được số. Chưa có chuỗi giá muối công nghiệp nhập khẩu đủ hẹp để vẽ.'});
+    const f = card('xc-44', 'Hạn ngạch nhập khẩu muối (toàn nhóm HS 2501)', {sub: 'tấn · không riêng muối công nghiệp; ngoài hạn ngạch chịu thuế cao (khoảng 50%)', kind: 'document', cadence: 'annual', source: 'Bộ Công Thương, thông tư hạn ngạch thuế quan nhập khẩu muối hằng năm; Việt Nam News; LuatVietnam', info: 'Hạn ngạch áp cho toàn nhóm HS 2501 (muối ăn, muối biến tính, NaCl tinh khiết, nước biển). Năm 2018–2020 theo Việt Nam News (12/03/2019) và LuatVietnam (tóm tắt Thông tư 02/2020/TT-BCT). Chưa có chuỗi giá muối công nghiệp nhập khẩu đủ hẹp để vẽ.'});
     q4.append(f.el); p.append(q4);
     const ALL = (IN.salt_quota || []).slice().sort((a, b) => a.year - b.year);
     chart(f.host, 'xc-44', ALL.map(x => String(x.year)), [{name: 'Hạn ngạch', color: C.teal, kind: 'bar', values: ALL.map(x => x.quota_tonnes ?? null)}], {unit: 'tấn', native: 'bar'});
-  },
-  scenario(p) {
-    // 4.5 kịch bản chi phí điện trên tấn xút (người xem chọn định mức; vận hành liên tục 24h)
-    const last2 = (IN.tariffs || []).at(-1);
-    const N = (IN.power_norm || []).filter(x => x.value_per_t_naoh_100 && fin(x.value_per_t_naoh_100.median ?? x.value_per_t_naoh_100.min));
-    if (N.length && last2) {
-      const q5 = panel('·', 'Theo biểu giá hiện hành, tiền điện trên một tấn xút khoảng bao nhiêu (kịch bản)?');
-      const g = el('div', 'card'); g.dataset.blockId = 'xc-45'; g.dataset.updateKind = 'document'; g.dataset.cadence = 'event';
-      const H = {binh_thuong: 13, thap_diem: 6, cao_diem: 5};
-      g.innerHTML = `<div class="chart-title">Chi phí điện ước tính theo kịch bản</div><div class="fb-gm-ctl">${seg('norm', N.map((x, i) => [String(i), x.source.split(',')[0].split('(')[0].trim() + ' · ' + nf(x.value_per_t_naoh_100.median ?? x.value_per_t_naoh_100.min) + ' kWh/t']), '0')}${seg('tier', last2.table.map((r, i) => [String(i), r.voltage]), '1')}</div><div class="xc-scn"></div>
-        <div class="pw-src">Nguồn: định mức — ${esc(N.map(x => x.source).join('; '))}; giá — ${esc(last2.decision)} (chưa VAT); cơ cấu giờ: 6 giờ thấp điểm, 5 giờ cao điểm, 13 giờ bình thường (khung giờ QĐ 963/QĐ-BCT, ngày làm việc)</div>`;
-      q5.append(g); p.append(q5);
-      const SS = {norm: '0', tier: '1'};
-      const calc = () => { const n = N[+SS.norm].value_per_t_naoh_100, kwh = n.median ?? n.min, r = last2.table[+SS.tier];
-        const pr2 = (r.binh_thuong * H.binh_thuong + r.thap_diem * H.thap_diem + r.cao_diem * H.cao_diem) / 24;
-        g.querySelector('.xc-scn').innerHTML = `<div class="xc-scn-row"><div><small>Định mức</small><b>${nf(kwh)}</b> kWh/tấn NaOH 100%</div><div><small>Giá điện bình quân theo cơ cấu giờ</small><b>${nf(pr2)}</b> đ/kWh</div><div><small>Chi phí điện</small><b>${nf(kwh * pr2 / 1e6, 2)}</b> triệu đồng/tấn NaOH 100%</div></div>`; };
-      g.addEventListener('click', e => { const bt = e.target.closest('.fb-gm-seg button'); if (!bt) return; const gg = bt.parentElement; SS[gg.dataset.k] = bt.dataset.v; gg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); calc(); });
-      calc();
-    }
   },
   /* ---- P4: số FPTS 10/05/2024 (data/chloralkali/fpts.json › p4) ---- */
   p4Cost(p) {
@@ -444,7 +425,7 @@ const PIC = {
       FP.demand?.value ? kpi('Nhu cầu xút (ước tính FPTS)', nf(FP.demand.value), 'nghìn tấn/năm', FP.demand.label || '', 'không phải tiêu thụ biểu kiến', null) : null,
       s ? kpi(`Nhập khẩu xút rắn ${y}`, nf(s.t / 1000, 1), 'nghìn tấn', s0?.t ? `${sg((s.t / s0.t - 1) * 100)}% so năm trước · ${nf(s.price)} USD/tấn` : '', 'Việt Nam báo cáo, UN Comtrade', ya.map(x => rec('vn_annual', x, 'solid')?.t), C.blue) : null].filter(Boolean)));
     flow(p, 'xut', [['in', 'Đầu vào', 'Điện, muối'], ['make', 'Sản xuất', 'Nhà máy, sản lượng, Nghi Sơn'], ['out', 'Đầu ra', 'Giá xút, nhập khẩu cạnh tranh']]);
-    stage(p, 'xut', 'in', 'Đầu vào', 'Điện, muối'); Q.tariff(p); Q.powerIntl(p); Q.salt(p); Q.scenario(p);
+    stage(p, 'xut', 'in', 'Đầu vào', 'Điện, muối'); Q.tariff(p); Q.powerIntl(p); Q.salt(p);
     stage(p, 'xut', 'make', 'Sản xuất', 'Nhà máy, sản lượng, Nghi Sơn'); Q.capacity(p); Q.hvtNaoh(p); Q.nghison(p);
     stage(p, 'xut', 'out', 'Đầu ra', 'Giá xút, nhập khẩu cạnh tranh'); Q.naohPrice(p); Q.imports(p);
     dropEmptyStages(p); finish(p, 2);
