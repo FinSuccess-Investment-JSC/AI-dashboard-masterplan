@@ -201,32 +201,69 @@ const Q = {
         {name: 'Giải ngân lũy kế', color: C.blue, kind: 'bar', values: dates.map(t => xd.find(x => x.as_of === t && /giải ngân/i.test(x.metric))?.value ?? null)}], {unit: 'tỷ đồng', native: 'bar'});
     }
   },
+  // 02/12/2026 (spec người dùng): 3.2 Công suất thiết kế sản phẩm gốc Clo – Nghi Sơn — chỉ phương án cập nhật gần nhất (Yuanta 10/11/2026, PA 15/10/2026),
+  // bỏ nút chuyển FPTS 2024 (giữ trong plants.json › nghison_products.fpts_2024); NaOH 50.000 t ở tab Xút (chart công suất nhà máy), gốc phospho 10.000 t ở tab P4.
   nsProducts(p) {
-    const pr = PL.nghison_products || {};
-    // 3.3 sản phẩm gốc clo: công suất thiết kế theo sản phẩm, hai phiên bản
-    const q3 = panel('·', 'Nghi Sơn sẽ làm những sản phẩm gốc clo nào, quy mô bao nhiêu?');
-    const ctl = el('div', 'fb-gm-ctl', seg('ver', [['latest', 'Cập nhật (Yuanta 10/2026)'], ['fpts', 'FPTS 2024']], 'latest'));
-    const e2 = card('xc-33', 'Công suất thiết kế theo sản phẩm', {sub: 'tấn/năm', kind: 'document', cadence: 'event', source: srcList([pr.latest_source]) || SRC_FPTS, info: 'Phụ phẩm HCl 31% (~75.000 tấn/năm, sinh ra khi sản xuất H3PO3) không cộng vào tổng 151.000 tấn. Nhóm gốc phốt pho (H3PO3, H3PO4, PCl3, PCl5) dùng chung trần 10.000 tấn quy H3PO3.'});
-    q3.append(ctl, e2.el); p.append(q3);
-    const drawP = v => {
-      const L = (v === 'fpts' ? pr.fpts_2024 : pr.latest || []).filter(x => !/^Tổng/.test(x.product));
-      e2.el.querySelector('.pw-src').innerHTML = 'Nguồn: ' + (v === 'fpts' ? SRC_FPTS + ' (tr. 20)' : srcList([pr.latest_source]));
-      chart(e2.host, 'xc-33-' + v, L.map(x => x.product + (x.concentration ? ` (${x.concentration})` : '')), [{name: 'Công suất thiết kế', color: C.teal, kind: 'bar', values: L.map(x => x.capacity_tpy)}], {unit: 'tấn/năm', native: 'hbar'});
-    };
-    ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; ctl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); drawP(bt.dataset.v); });
-    drawP('latest');
+    const pr = PL.nghison_products || {}, L0 = pr.latest || [];
+    const NAME = [[/^PAC/, 'PAC (32% Al₂O₃)'], [/^Ca\(OCl\)2/, 'Calcium hypochlorite'], [/^Axit HCl/, 'Axit HCl (31%)'], [/^Javen/, 'Javen'], [/^Calcium chloride/, 'Calcium chloride'], [/^Clo lỏng/, 'Clo lỏng'], [/^Chloramin/, 'Chloramin B']];
+    const rows = NAME.map(([re, n]) => { const x = L0.find(r => re.test(r.product)); return x && fin(x.capacity_tpy) ? {n, v: x.capacity_tpy} : null; }).filter(Boolean).sort((a, b) => b.v - a.v);
+    const by = L0.find(r => /^Phụ phẩm/.test(r.product)), tot = L0.find(r => /^Tổng/.test(r.product));
+    if (!rows.length) return;
+    const q = panel('·', 'Công suất thiết kế sản phẩm gốc Clo – Nghi Sơn');
+    const c = el('div', 'card xc-plain'); c.dataset.blockId = 'xc-33'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'event';
+    c.innerHTML = `<div class="chart-title">Công suất thiết kế sản phẩm gốc Clo – Nghi Sơn</div><div class="chart-sub">tấn/năm · phương án điều chỉnh 15/10/2026</div>
+      <div class="xc-hb-cv" style="height:${rows.length * 38 + 40}px"><canvas role="img" aria-label="Công suất thiết kế sản phẩm gốc clo Nghi Sơn"></canvas></div>
+      ${by ? `<ul class="xc-note-list"><li>Phụ phẩm HCl (31%): <b>${nf(by.capacity_tpy)}</b> tấn/năm</li><li>Phát sinh gắn với dây chuyền sản xuất 10.000 tấn H₃PO₃/năm</li><li>Không nằm trong tổng công suất thiết kế công bố ${tot && fin(tot.capacity_tpy) ? nf(tot.capacity_tpy) : '151.000'} tấn/năm</li><li>Không mặc định toàn bộ phụ phẩm là sản lượng thương phẩm bán ra bên ngoài</li></ul>` : ''}
+      <div class="pw-src">Nguồn: Yuanta Việt Nam, báo cáo DGC ngày 10 tháng 11 năm 2026, Bảng 1, trang 2; phương án điều chỉnh ngày 15 tháng 10 năm 2026</div>`;
+    q.append(c); p.append(q);
+    if (window.Chart) new Chart(c.querySelector('canvas'), {type: 'bar', data: {labels: rows.map(r => r.n), datasets: [{data: rows.map(r => r.v), backgroundColor: CO_COL.DGC, borderRadius: 3, maxBarThickness: 22}]}, plugins: [END_LBL],
+      options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: {duration: 250}, layout: {padding: {right: 56}}, plugins: {legend: {display: false}, xcEnd: {show: true}, tooltip: {backgroundColor: '#1D2678', callbacks: {label: x => nf(x.raw) + ' tấn/năm'}}},
+        scales: {x: {beginAtZero: true, grid: {display: false}, border: {display: false}, ticks: {display: false}}, y: {grid: {display: false}, ticks: {color: '#334155', font: {size: 12}}}}}});
   },
-  hvtClo(p) {
-    // 3.4 bằng chứng đầu ra gốc clo trên thị trường: sản lượng sản phẩm gốc clo của HVT
-    const prod = (PL.production || []).filter(x => x.company === 'HVT' && x.metric === 'Sản lượng sản xuất' && !/Xút/.test(x.product) && /^\d{4}$/.test(x.year_or_period));
-    if (prod.length) {
-      const q4 = panel('·', 'Nhà sản xuất hiện hữu làm được bao nhiêu sản phẩm gốc clo?');
-      const f = card('xc-34', 'HVT: sản lượng sản phẩm gốc clo theo năm', {sub: 'tấn sản phẩm (nồng độ không ghi)', kind: 'document', cadence: 'annual', source: srcList([...new Map(prod.flatMap(x => x.sources).map(s => [s.url, s])).values()].slice(0, 2)), info: 'Mỗi sản phẩm một chuỗi; các sản phẩm khác nồng độ nên không cộng thành tổng.'});
-      q4.append(f.el); p.append(q4);
-      const YS = [...new Set(prod.map(x => x.year_or_period))].sort(), PS = [...new Set(prod.map(x => x.product))];
-      const cols = [C.blue, C.teal, C.gold, C.plum, C.grey, C.sky, C.bronze, C.navy];
-      chart(f.host, 'xc-34', YS, PS.map((n, j) => ({name: n, color: cols[j % cols.length], values: YS.map(y => prod.find(x => x.product === n && x.year_or_period === y)?.value ?? null)})), {unit: 'tấn', zeroBase: true});
-    }
+  // 02/12/2026: 3.3 Sản lượng sản xuất thực tế — small multiples 3×2, mỗi sản phẩm một thang đo riêng từ 0, cột theo năm 2019 → năm có số gần nhất.
+  // Không nội suy, năm thiếu để trống; HCl tổng số và HCl thương phẩm là hai chuỗi riêng, không cộng; PAC bột, PAC lỏng tách riêng.
+  // Doanh nghiệp khác HVT chỉ vẽ chung khi bản ghi có same_basis_as: 'HVT' (cùng định nghĩa, đơn vị, cơ sở nồng độ).
+  cloOutput(p) {
+    const P = (PL.production || []).filter(x => x.metric === 'Sản lượng sản xuất' && /^\d{4}$/.test(x.year_or_period) && fin(x.value));
+    const SM = [['Axit HCl', [['HCl (tổng số)', 'tổng số'], ['HCl thương phẩm', 'thương phẩm']]], ['Javen', [['Javen', '']]], ['PAC bột', [['PAC bột', '']]],
+      ['PAC lỏng', [['PAC dịch', '']]], ['Clo lỏng', [['Clo lỏng', '']]], ['Vi-Chlorine', [['Vi-Chlorine', '']]]];
+    const ser = SM.map(([title, keys]) => ({title, series: keys.flatMap(([prod, tag], ki) => [...new Set(P.filter(x => x.product === prod && (x.company === 'HVT' || x.same_basis_as === 'HVT')).map(x => x.company))]
+      .map(co => ({name: co + (tag ? ' · ' + tag : ''), co, alt: ki > 0, recs: P.filter(x => x.product === prod && x.company === co)})))})).filter(g => g.series.length);
+    if (!ser.length) return;
+    const used = ser.flatMap(g => g.series.flatMap(s => s.recs)), yMax = Math.max(...used.map(x => +x.year_or_period)), YS = [];
+    for (let y = 2019; y <= yMax; y++) YS.push(String(y));
+    const q = panel('·', 'Sản lượng sản xuất thực tế theo sản phẩm');
+    const c = el('div', 'card xc-plain'); c.dataset.blockId = 'xc-34'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'annual';
+    // Gom nguồn cùng loại: "HVT – Báo cáo thường niên 2020; … 2025" → "HVT – Báo cáo thường niên 2020, 2021, …".
+    const srcG = new Map(); used.flatMap(r => (r.sources || []).map(s0 => String(s0.title || '').split(' (')[0])).filter(Boolean).forEach(t => { const m = t.match(/^(.*?)\s(20\d\d)$/), k = m ? m[1] : t; if (!srcG.has(k)) srcG.set(k, new Set()); if (m) srcG.get(k).add(m[2]); });
+    const srcT = [...srcG].map(([k, ys]) => ys.size ? k + ' ' + [...ys].sort().join(', ') : k);
+    const cos = [...new Set(ser.flatMap(g => g.series.map(s => s.co)))];
+    c.innerHTML = `<div class="chart-title">Sản lượng sản xuất sản phẩm gốc clo theo doanh nghiệp</div><div class="chart-sub">tấn sản phẩm · sản lượng sản xuất, không phải tiêu thụ · mỗi biểu đồ một thang đo riêng · nồng độ không công bố</div>
+      <div class="fb-gm-legend xc-sm-lg">${cos.map(co => `<span><i class="xc-sw" style="background:${CO_COL[co] || C.grey}"></i>${co}</span>`).join('')}</div>
+      <div class="xc-sm">${ser.map(g => `<div class="xc-sm-c"><div class="xc-sm-t">${esc(g.title)}</div><div class="xc-sm-cv"><canvas role="img" aria-label="${esc(g.title)}"></canvas></div></div>`).join('')}</div>
+      <div class="pw-src">Nguồn: ${esc(srcT.slice(0, 4).join('; ') || 'báo cáo thường niên doanh nghiệp')}</div>`;
+    q.append(c); p.append(q);
+    if (!window.Chart) return;
+    c.querySelectorAll('.xc-sm-cv canvas').forEach((cv, i) => { const g = ser[i];
+      new Chart(cv, {type: 'bar', data: {labels: YS, datasets: g.series.map(s => ({label: s.name, data: YS.map(y => s.recs.find(r => r.year_or_period === y)?.value ?? null),
+        backgroundColor: (CO_COL[s.co] || C.grey) + (s.alt ? '73' : ''), borderRadius: 2, maxBarThickness: 22, noLast: s.alt}))}, plugins: [LAST_LBL],
+        options: {responsive: true, maintainAspectRatio: false, animation: {duration: 250}, layout: {padding: {top: 16}},
+          plugins: {legend: {display: g.series.length > 1, position: 'bottom', labels: {boxWidth: 10, font: {size: 10.5}}}, xcLast: {show: true}, tooltip: {backgroundColor: '#1D2678', filter: x => x.raw != null, callbacks: {label: x => `${x.dataset.label}: ${nf(x.raw)} tấn`}}},
+          scales: {x: {grid: {display: false}, ticks: {color: '#64748B', font: {size: 10.5}}}, y: {beginAtZero: true, grid: {color: '#F1F3F8'}, border: {display: false}, ticks: {color: '#94A3B8', font: {size: 10}, maxTicksLimit: 4, callback: v => nf(v)}}}}}); });
+  },
+  // 02/12/2026: dời từ 3.2 (Clo) — hóa chất gốc phospho của Nghi Sơn, trần chung 10.000 t/năm quy H₃PO₃.
+  nsPhos(p) {
+    const x = (PL.nghison_products?.latest || []).find(r => /gốc phốt pho/.test(r.product)); if (!x || !fin(x.capacity_tpy)) return;
+    const q = panel('·', 'Công suất thiết kế hóa chất gốc phospho – Nghi Sơn');
+    const c = el('div', 'card xc-plain'); c.dataset.blockId = 'xc-62'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'event';
+    c.innerHTML = `<div class="chart-title">Công suất thiết kế hóa chất gốc phospho – Nghi Sơn</div><div class="chart-sub">tấn/năm, quy đổi H₃PO₃ · phương án điều chỉnh 15/10/2026</div>
+      <div class="xc-hb-cv" style="height:80px"><canvas role="img" aria-label="Công suất hóa chất gốc phospho Nghi Sơn"></canvas></div>
+      <ul class="xc-note-list"><li>Gồm H₃PO₃, H₃PO₄, PCl₃, PCl₅; cơ cấu linh hoạt giữa 4 sản phẩm, trần chung ${nf(x.capacity_tpy)} tấn/năm quy H₃PO₃</li></ul>
+      <div class="pw-src">Nguồn: Yuanta Việt Nam, báo cáo DGC ngày 10 tháng 11 năm 2026, Bảng 1, trang 2</div>`;
+    q.append(c); p.append(q);
+    if (window.Chart) new Chart(c.querySelector('canvas'), {type: 'bar', data: {labels: ['Hóa chất gốc phospho'], datasets: [{data: [x.capacity_tpy], backgroundColor: CO_COL.DGC, borderRadius: 3, maxBarThickness: 22}]}, plugins: [END_LBL],
+      options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: {duration: 250}, layout: {padding: {right: 56}}, plugins: {legend: {display: false}, xcEnd: {show: true}, tooltip: {backgroundColor: '#1D2678', callbacks: {label: v => nf(v.raw) + ' tấn/năm quy H₃PO₃'}}},
+        scales: {x: {beginAtZero: true, grid: {display: false}, border: {display: false}, ticks: {display: false}}, y: {grid: {display: false}, ticks: {color: '#334155', font: {size: 12}}}}}});
   },
   // 01/12/2026: giá xút (NaOH) giao ngay Trung Quốc, Sunsirs qua WiData 73964 (data/chloralkali/naoh-price.json); cùng cách ghép chuỗi quý như giá P4.
   naohPrice(p) {
@@ -395,6 +432,12 @@ const Q = {
     if (b) chart(b.host, 'xc-61', ex.rows.map(r => String(r[0])), [{name: 'Xuất khẩu', color: C.plum, kind: 'bar', values: ex.rows.map(r => r[1])}, {name: 'Nội địa', color: '#d9b3c6', kind: 'bar', values: ex.rows.map(r => 100 - r[1])}], {unit: '%', native: 'stack', stackable: true});
   }
 };
+// 02/12/2026: màu theo doanh nghiệp (spec: DGC teal, HVT navy, CSV vàng cam) + nhãn giá trị cuối thanh ngang / trên cột năm có số gần nhất.
+const CO_COL = {DGC: '#1f8a8e', HVT: '#1D2678', CSV: '#c98a00'};
+const END_LBL = {id: 'xcEnd', afterDatasetsDraw(ch) { if (!ch.options.plugins.xcEnd?.show) return; const x = ch.ctx; x.save(); x.font = '700 11.5px Inter,Arial,sans-serif'; x.fillStyle = '#1d2333'; x.textBaseline = 'middle';
+  ch.data.datasets.forEach((d, k) => ch.getDatasetMeta(k).data.forEach((b, i) => { if (d.data[i] != null) x.fillText(nf(d.data[i]), b.x + 6, b.y); })); x.restore(); }};
+const LAST_LBL = {id: 'xcLast', afterDatasetsDraw(ch) { if (!ch.options.plugins.xcLast?.show) return; const x = ch.ctx; x.save(); x.font = '700 10.5px Inter,Arial,sans-serif'; x.fillStyle = '#1d2333'; x.textAlign = 'center'; x.textBaseline = 'bottom';
+  ch.data.datasets.forEach((d, k) => { if (!ch.isDatasetVisible(k) || d.noLast) return; let i = d.data.length - 1; while (i >= 0 && d.data[i] == null) i--; const b = ch.getDatasetMeta(k).data[i]; if (b) x.fillText(nf(d.data[i]), b.x, b.y - 3); }); x.restore(); }};
 const P4F = FP.p4 || {};
 // Phân loại nhà máy theo nguồn: "(dự kiến)" = dự án chưa vận hành; captive = chủ yếu dùng nội bộ; merchant = bán ra thị trường.
 const plantClass = x => { const c = x.classification || ''; return /dự kiến/.test(c) ? 'project' : /^captive/.test(c) ? 'captive' : /^merchant/.test(c) ? 'merchant' : 'unknown'; };
@@ -424,7 +467,7 @@ const PIC = {
       m1 ? kpi(`Xuất khẩu P4 ${my.at(-1)} · số liệu đối tác`, nf(m1.t / 1000, 1), 'nghìn tấn', `đơn giá ${nf(m1.price)} USD/tấn (CIF)`, 'nước nhập khẩu báo cáo', my.map(y => p4rec('p4_mirror_annual', y).t), C.navy) : null].filter(Boolean)));
     flow(p, 'p4', [['in', 'Đầu vào', 'Điện, quặng apatit'], ['make', 'Sản xuất', 'Lò điện, công suất'], ['out', 'Đầu ra', 'Giá P4, xuất khẩu, chế biến tiếp']]);
     stage(p, 'p4', 'in', 'Đầu vào', 'Điện, quặng apatit'); Q.p4Cost(p); Q.tariff(p, true);
-    stage(p, 'p4', 'make', 'Sản xuất', 'Lò điện, công suất'); Q.p4Cap(p);
+    stage(p, 'p4', 'make', 'Sản xuất', 'Lò điện, công suất'); Q.p4Cap(p); Q.nsPhos(p);
     stage(p, 'p4', 'out', 'Đầu ra', 'Giá P4, xuất khẩu, chế biến tiếp'); Q.p4Market(p); Q.p4Export(p); Q.p4Dgc(p);
     dropEmptyStages(p); finish(p, 1);
   },
@@ -454,10 +497,10 @@ const PIC = {
       kpi('Nghi Sơn: tổng công suất thiết kế', '151', 'nghìn tấn/năm', 'xút + 8 nhóm sản phẩm gốc clo, phốt pho', 'chưa gồm phụ phẩm HCl 75 nghìn tấn', null),
       lastE ? kpi('Mốc vận hành theo công bố gần nhất', esc(lastE.planned_date), '', `công bố ${dL(String(lastE.date_published))}`, 'mốc dự kiến', null) : null,
       ly ? kpi(`HVT: sản phẩm gốc clo ${ly}`, String(new Set(prod.filter(x => x.year_or_period === ly).map(x => x.product)).size), 'sản phẩm', 'có số sản lượng công bố', 'BCTN HVT', null) : null].filter(Boolean)));
-    flow(p, 'clo', [['in', 'Đầu vào', 'Điện phân muối'], ['make', 'Sản xuất', 'Sản phẩm gốc clo'], ['out', 'Đầu ra', 'Sản lượng bán ra']]);
+    flow(p, 'clo', [['in', 'Đầu vào', 'Điện phân muối'], ['make', 'Sản xuất', 'Sản phẩm gốc clo'], ['out', 'Đầu ra', 'Sản lượng sản xuất thực tế']]);
     stage(p, 'clo', 'in', 'Đầu vào', 'Điện phân muối');
     stage(p, 'clo', 'make', 'Sản xuất', 'Sản phẩm gốc clo'); Q.nsProducts(p);
-    stage(p, 'clo', 'out', 'Đầu ra', 'Sản lượng bán ra'); Q.hvtClo(p);
+    stage(p, 'clo', 'out', 'Đầu ra', 'Sản lượng sản xuất thực tế'); Q.cloOutput(p);
     dropEmptyStages(p); finish(p, 3);
   }
 };

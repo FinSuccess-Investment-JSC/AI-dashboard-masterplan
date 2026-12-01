@@ -247,3 +247,13 @@
 .xc-pie-lg i{width:12px;height:12px;border-radius:3px}.xc-pie-lg b{font:800 15px Inter,sans-serif;color:#1d2333}
 .xc-vs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:10px 0 4px}.xc-vs-cv{position:relative;height:230px}
 @media (max-width:640px){.xc-vs2{grid-template-columns:1fr}}
+/* 02/12/2026 · tab Clo 3.2 công suất Nghi Sơn, 3.3 sản lượng thực tế (small multiples), P4 gốc phospho Nghi Sơn */
+.xc-hb-cv{position:relative;margin:8px 0 4px}
+.xc-note-list{margin:6px 0 2px;padding-left:18px;font-size:12px;line-height:1.6;color:#3b4256}
+.xc-sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;margin:6px 0}
+.xc-sm-c{border:1px solid var(--line,#e6e9f2);border-radius:8px;padding:8px 10px 4px;min-width:0}
+.xc-sm-t{font:700 12.5px Inter,sans-serif;color:#1d2333;margin-bottom:2px}
+.xc-sm-cv{position:relative;height:190px}
+.xc-sm-lg{margin:4px 0 2px}
+@media (max-width:980px){.xc-sm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.xc-sm{grid-template-columns:1fr}}
