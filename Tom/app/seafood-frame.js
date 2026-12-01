@@ -139,6 +139,25 @@ const CHAIN = PANG
     {q: 'Tôm Việt Nam chịu thuế ở Mỹ cao hay thấp hơn Ecuador, Ấn Độ?', id: 'sf-q-shrimp-out', build: shrimpOut,
       after: NOTE('<b>Chưa có trên trang:</b> giá xuất khẩu tôm thực nhận của doanh nghiệp, sản lượng tôm nuôi; cấu phần thuế của Ecuador, Ấn Độ chưa đủ (thuế Mỹ chung và CVD Ấn Độ chưa xác nhận văn bản), nên tổng thuế hai nước này là mức tối thiểu.')},
   ]};
+// Tôm (01/12/2026, người dùng): Bức tranh ngành chia Thị trường thế giới · Thị trường Việt Nam (+ Chính sách).
+// Biểu đồ mới ts-70…ts-74 do app/shrimp-market.js vẽ từ data/shrimp-market.js.
+const Q_FEED = {q: 'Giá bã đậu nành và ngô — nguyên liệu thức ăn tôm — đang đi hướng nào?', id: 'sf-q-shrimp-feed', meta: 'CBOT hợp đồng tương lai · đóng cửa cuối tuần · bã đậu nành USD/tấn, ngô US cent/bushel', take: ['ts-74']};
+const WORLD = {k: 'world', t: 'Thị trường thế giới', d: 'Giá tôm Việt Nam so với Ấn Độ, Ecuador tại Mỹ, Nhật, Hàn, EU; quy mô xuất khẩu ba nước; thị phần ở Mỹ.',
+  kpis: [K_USSHARE], asof: [['Mỹ nhập khẩu', 'macro.us_imp_0306_vn', 'macro.us_imp_0306_all']], items: [
+  {q: 'Tôm Việt Nam bán đắt hay rẻ hơn Ấn Độ, Ecuador ở từng thị trường?', id: 'sf-q-shrimp-imp', meta: 'USD/kg · giá trị ÷ khối lượng nhập theo nước xuất xứ, theo tháng · Mỹ: tôm thô, đông lạnh (HTS 0306) · Nhật, Hàn, EU: giáp xác HS 0306, tôm là chính', take: ['ts-70']},
+  {q: 'Việt Nam, Ấn Độ, Ecuador xuất khẩu bao nhiêu tôm, dạng thô hay chế biến?', id: 'sf-q-shrimp-xc', meta: 'theo tháng · Việt Nam: kim ngạch tôm (VASEP) · Ấn Độ: giáp xác HS 0306 · Ecuador: toàn bộ tôm (CNA)', take: ['ts-71']},
+  Q_USSHARE]};
+const VNMKT = {k: 'vn', t: 'Thị trường Việt Nam', d: 'Kim ngạch xuất khẩu tôm theo tháng và theo thị trường, giá xuất khẩu theo thị trường; đầu vào: thức ăn, tôm nguyên liệu.',
+  kpis: ['spk-shrimp'],
+  asof: [['giá tôm', 'commodity.shrimp50_camau', 'commodity.shrimp50'], ['Hải quan', 'macro.exp_seafood']], items: [
+  {grp: 'Xuất khẩu'},
+  {q: 'Kim ngạch xuất khẩu tôm tháng này cao hay thấp hơn cùng kỳ?', id: 'sf-q-shrimp-vnx', meta: 'triệu USD · số tháng · so cùng tháng các năm', take: ['ts-72']},
+  {q: 'Tôm Việt Nam bán giá bao nhiêu ở từng thị trường?', id: 'sf-q-shrimp-vnp', meta: 'USD/kg · đơn giá nước nhập khẩu ghi nhận hàng từ Việt Nam, theo tháng · Mỹ: HTS 0306 tôm · Nhật, Hàn, EU: HS 0306', take: ['ts-73']},
+  Q_MARKET, Q_YTD,
+  {grp: 'Đầu vào'},
+  Q_FEED,
+  {q: 'Giá tôm nguyên liệu theo vùng và cỡ đang tăng hay giảm?', id: 'sf-q-shrimp-in', meta: 'nghìn đ/kg cuối tháng · Cà Mau 50 con/kg (WiData) và Đồng Tháp (VASEP) là hai vùng, hai cỡ khác nhau', take: ['ts-20']},
+  ]};
 // Chính sách (27/11/2026 tab lớn mt4; 28/11/2026 thành sub-tab cuối của Bức tranh ngành): mỗi văn bản/biện pháp một mục thanh con;
 // tóm tắt 3–5 dòng, Mới duyệt, nhãn luật trên chuỗi giá trị do app/sector-legal.js + app/legal-config.js (tab: 'mt2') thêm.
 const POL_AD = PANG
@@ -176,7 +195,7 @@ const TREE = {
       {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'sf-q-outlook', take: ['ts-05'], old: 'ts-02'},
     ]},
   ]},
-  mt2: {title: 'Bức tranh ngành', subs: [MARKET, CHAIN, POLICY]},
+  mt2: {title: 'Bức tranh ngành', subs: PANG ? [MARKET, CHAIN, POLICY] : [WORLD, VNMKT, POLICY]},
   mt14: {title: 'Tài chính ngành', subs: [
     {k: 'sector', t: 'Tài chính ngành', d: `Cộng gộp BCTC hợp nhất quý của rổ ${PANG ? 'cá tra (VHC, ANV, IDI) và ASM' : 'tôm (FMC, CMX, MPC)'}: kết quả, biên, đầu tư, dòng tiền, nợ, hiệu quả vốn.`, asof: [['BCTC', '@fin']], fin: true, items: [
       {q: PANG ? 'Biên gộp cá tra theo rổ mã đang mở rộng hay thu hẹp?' : 'Biên gộp tôm theo rổ mã đang mở rộng hay thu hẹp?', num: '1.8', id: 'sf-q-gm', meta: PANG ? '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp) · loại trùng ASM–IDI' : '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp)', take: ['ts-06']},
@@ -193,7 +212,7 @@ const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['
 // Link cũ → [tab lớn, sub-tab]; khóa sub-tab của trang Thủy sản gộp cũ cũng đổi sang khóa mới.
 const ALIAS = {mt3: ['mt2', 'chain'], mt4: ['mt2', 'policy'], mt10: ['mt2', 'policy'], mt5: ['mt1'], mt6: ['mt14', 'listed'], mt8: ['mt1']};
 const SECTION = {policy: ['mt2', 'policy'], tax: ['mt2', 'policy'], trade: ['mt2', 'policy'], pangasius: ['mt2', 'chain'], shrimp: ['mt2', 'chain'], market: ['mt2', 'market'], finance: ['mt14', 'sector'], listed: ['mt14', 'listed'], valuation: ['mt14', 'valuation']};
-const SUBALIAS = {all: 'market', pang: 'chain', shrimp: 'chain', chain: 'chain'};
+const SUBALIAS = PANG ? {all: 'market', pang: 'chain', shrimp: 'chain', chain: 'chain'} : {all: 'vn', market: 'vn', chain: 'vn', pang: 'vn', shrimp: 'vn', world: 'world'};
 
 /* ---------- Phần dựng riêng ---------- */
 function shrimpOut() {
