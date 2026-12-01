@@ -1,0 +1,168 @@
+/* Bố cục gọn cho dashboard ngành (01/12/2026, học bố cục DNL IQ — xem compact-layout.css).
+   1) Dải nhận diện ngành cạnh tên ngành: số mã, vốn hóa, P/E và P/B trung vị hiện tại so trung vị 5 năm (VNDirect theo phiên).
+      Danh sách mã lấy từ window.<NGÀNH>_FIN.companies, định giá từ window.COMPANY_VALUATION; thiếu dữ liệu thì bỏ dải.
+   2) Hàng tab con (.ov-nav/.pp-nav) dạng viên thuốc, bên phải: ngày dữ liệu của tab con + bộ chọn "Số kỳ" chung
+      (đặt giá trị cho mọi ô Số kỳ của chart-types.js trong tab con đang mở).
+   3) Đánh dấu ô lưới: thẻ chart = .cl-cell (nửa hàng), sơ đồ/bản đồ/bảng rộng = .cl-wide (cả hàng);
+      dãy ô lẻ thì chart đầu (chart chính) trải cả hàng để không hở lưới.
+   Chạy qua SectorBoot/DienBoot (mốc 2100, sau mọi module dựng bố cục); trang không có boot thì chạy sau DOMContentLoaded. */
+(() => {
+  'use strict';
+  if (window.FsCompact) return;
+  // Trang dùng chung một bộ BCTC với ngành khác (Xây dựng · VLXD dùng XD_FIN): data-groups trên thẻ script chọn nhóm của trang.
+  const GROUPS = (document.currentScript && document.currentScript.dataset.groups || '').split(',').map(x => x.trim()).filter(Boolean);
+  const root = document.documentElement;
+  const fin = v => typeof v === 'number' && Number.isFinite(v);
+  const nf = (v, d = 1) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
+  const med = a => { const s = a.filter(fin).sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
+  const el = (t, c, h) => { const n = document.createElement(t); if (c) n.className = c; if (h != null) n.innerHTML = h; return n; };
+  const dmy = s => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${m[3]}/${m[2]}/${m[1]}` : ''; };
+
+  /* ---------- 1 · dải nhận diện ---------- */
+  function finData() {
+    for (const k of Object.keys(window)) {
+      if (!/^[A-Z][A-Z0-9_]*_FIN$/.test(k)) continue;
+      const d = window[k];
+      if (d && Array.isArray(d.companies) && d.companies.some(c => c && c.ticker)) return d;
+    }
+    return null;
+  }
+  function idStrip() {
+    const band = document.querySelector('header.fs-titleband'), h1 = band && band.querySelector('h1');
+    if (!h1 || band.querySelector('.cl-id')) return;
+    const F = finData(), CV = window.COMPANY_VALUATION && window.COMPANY_VALUATION.companies;
+    if (!F || !CV) return;
+    const rows = [...new Set(F.companies.filter(c => !GROUPS.length || GROUPS.includes(c.group)).map(c => c.ticker))].map(t => CV[t]).filter(v => v && fin(v.market_cap));
+    if (rows.length < 3) return;
+    const cap = rows.reduce((s, v) => s + v.market_cap, 0);
+    const pe = med(rows.map(v => v.pe > 0 ? v.pe : null)), pe5 = med(rows.map(v => v.median5 && v.median5.pe > 0 ? v.median5.pe : null));
+    const pb = med(rows.map(v => v.pb > 0 ? v.pb : null)), pb5 = med(rows.map(v => v.median5 && v.median5.pb > 0 ? v.median5.pb : null));
+    const date = rows.map(v => v.date || '').sort().pop();
+    const li = (k, v, title) => `<li${title ? ` title="${title}"` : ''}><span class="k">${k}</span><span class="v">${v}</span></li>`;
+    const ul = el('ul', 'cl-id');
+    ul.setAttribute('aria-label', 'Chỉ số ngành');
+    ul.innerHTML = li('Số mã niêm yết', `${rows.length}<small>mã</small>`)
+      + li('Vốn hóa ngành', `${nf(cap / 1000, 0)}<small>nghìn tỷ đ</small>`, 'Tổng vốn hóa các mã trong danh sách doanh nghiệp của ngành')
+      + (fin(pe) ? li('P/E trung vị', `${nf(pe)}<small>lần</small>${fin(pe5) ? `<em>5 năm: ${nf(pe5)}</em>` : ''}`, 'Trung vị P/E các mã (P/E dương) · 5 năm: trung vị các trung vị P/E 5 năm của từng mã') : '')
+      + (fin(pb) ? li('P/B trung vị', `${nf(pb, 2)}<small>lần</small>${fin(pb5) ? `<em>5 năm: ${nf(pb5, 2)}</em>` : ''}`, 'Trung vị P/B các mã · 5 năm: trung vị các trung vị P/B 5 năm của từng mã') : '');
+    const row = el('div', 'cl-idrow');
+    h1.replaceWith(row);
+    row.append(h1, ul, el('span', 'cl-idsrc', `Nguồn: VNDirect${date ? ' · ' + dmy(date) : ''}`));
+  }
+
+  /* ---------- 2 · hàng tab con + số kỳ chung ---------- */
+  const COUNTS = [[3, '3'], [5, '5'], [8, '8'], [10, '10'], [0, 'Tất cả']];
+  let chosen = null;
+  const hostOf = nav => (nav.closest('.cl-subrow') || nav).parentElement;
+  const panesOf = nav => [...hostOf(nav).children].filter(n => n.matches('.pane-subpane, .pp-pane, .ov-pane'));
+  const activePane = nav => panesOf(nav).find(p => p.classList.contains('active') && !p.hidden) || panesOf(nav).find(p => !p.hidden && getComputedStyle(p).display !== 'none');
+  function pickValue(sel, want) {
+    if (want === 0) return '0';
+    const vals = [...sel.options].map(o => Number(o.value)).filter(v => v > 0);
+    return vals.includes(want) ? String(want) : (vals.every(v => v < want) ? '0' : String(Math.max(...vals.filter(v => v < want))));
+  }
+  function applyCount(pane) {
+    if (chosen == null || !pane) return;
+    pane.querySelectorAll('.ct-switch select[data-ct-count]').forEach(sel => {
+      const v = pickValue(sel, chosen);
+      if (sel.value === v) return;
+      sel.value = v;
+      sel.dispatchEvent(new Event('change', {bubbles: true}));
+    });
+  }
+  function syncTools(nav) {
+    const tools = nav.closest('.cl-subrow')?.querySelector('.cl-tools');
+    if (!tools) return;
+    const pane = activePane(nav);
+    const asof = pane && pane.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof');
+    tools.querySelector('.cl-asof').textContent = asof ? asof.textContent.trim() : '';
+    const has = !!(pane && pane.querySelector('.ct-switch select[data-ct-count]'));
+    tools.querySelector('.cl-period').hidden = !has;
+    if (pane) { pane.classList.toggle('cl-has-period', has); applyCount(pane); }
+    tools.querySelectorAll('.cl-period button').forEach(b => b.setAttribute('aria-pressed', String(chosen != null && Number(b.dataset.n) === chosen)));
+  }
+  function subRows() {
+    document.querySelectorAll('.ov-nav, .pp-nav').forEach(nav => {
+      if (nav.closest('.cl-subrow') || !panesOf(nav).length) return;
+      const row = el('div', 'cl-subrow'), tools = el('div', 'cl-tools');
+      const per = el('div', 'cl-period');
+      per.setAttribute('role', 'group');
+      per.setAttribute('aria-label', 'Số kỳ hiển thị cho mọi chart trong tab');
+      per.innerHTML = '<span>Số kỳ</span>' + COUNTS.map(([n, t]) => `<button type="button" data-n="${n}" aria-pressed="false">${t}</button>`).join('');
+      per.addEventListener('click', e => {
+        const b = e.target.closest('button[data-n]'); if (!b) return;
+        chosen = Number(b.dataset.n);
+        try { sessionStorage.setItem('fs-cl-count:' + location.pathname, String(chosen)); } catch (_) {}
+        document.querySelectorAll('.cl-subrow').forEach(r => { const n = r.querySelector('.ov-nav, .pp-nav'); if (n) syncTools(n); });
+      });
+      tools.append(el('span', 'cl-asof'), per);
+      nav.before(row);
+      row.append(nav, tools);
+      nav.addEventListener('click', () => setTimeout(() => { syncTools(nav); cells(); }, 30));
+      syncTools(nav);
+    });
+  }
+
+  /* ---------- 3 · ô lưới ---------- */
+  const WIDE = '.vm-scroll, .leaflet-container, .vt-wrap, .vc-wrap, .pf-filter, .pp-kpis, .kpis, iframe, .cl-wide-src';
+  const visible = n => !n.hidden && getComputedStyle(n).display !== 'none';
+  // Bảng rộng đang hiện (bảng ẩn sau nút "Bảng" không tính); tab con đang ẩn sẽ được tính lại khi mở.
+  function wideTable(n) { return [...n.querySelectorAll('table')].some(t => t.getClientRects().length && (t.rows[0] ? t.rows[0].cells.length : 0) >= 6); }
+  const isWide = n => n.matches(WIDE) || !!n.querySelector(WIDE) || wideTable(n);
+  function items(panel) {
+    const out = [];
+    [...panel.children].forEach(c => {
+      if (c.matches('.pp-ph') || !visible(c)) return;
+      if (c.matches('.grid.two:not(.fs-arr-grid)')) [...c.children].forEach(g => { if (visible(g)) out.push(g); });
+      else out.push(c);
+    });
+    return out;
+  }
+  function cells() {
+    document.querySelectorAll('.pp-panel.pp-q').forEach(panel => {
+      const list = items(panel);
+      let run = [];
+      // Dãy lẻ: chart đầu (chart chính của câu hỏi) trải cả hàng, các chart sau xếp từng cặp.
+      const close = () => { if (run.length % 2) { const first = run[0]; first.classList.remove('cl-cell'); first.classList.add('cl-wide'); } run = []; };
+      list.forEach(n => {
+        n.classList.remove('cl-cell', 'cl-wide');
+        const card = n.matches('.card') || n.querySelector(':scope > .card');
+        if (!card || isWide(n)) { n.classList.add('cl-wide'); close(); return; }
+        n.classList.add('cl-cell'); run.push(n);
+      });
+      close();
+      panel.classList.toggle('cl-one', list.length === 1 && list[0].classList.contains('cl-wide') && !isWide(list[0]));
+    });
+    // Hai câu hỏi liền nhau chỉ có một chart thường → đứng cạnh nhau (nửa hàng mỗi câu).
+    new Set([...document.querySelectorAll('.pp-panel.pp-q')].map(p => p.parentElement)).forEach(box => {
+      box.classList.add('cl-qgrid');
+      let run = [];
+      const close = () => { run.forEach((p, i) => p.classList.toggle('cl-solo', !(run.length % 2 && i === run.length - 1))); run = []; };
+      [...box.children].forEach(n => {
+        if (!visible(n)) return;
+        if (n.matches('.pp-panel.pp-q.cl-one')) run.push(n);
+        else { n.classList.remove('cl-solo'); close(); }
+      });
+      close();
+    });
+  }
+
+  function init() {
+    root.classList.add('fs-compact');
+    try { const s = sessionStorage.getItem('fs-cl-count:' + location.pathname); if (s != null && s !== '') chosen = Number(s); } catch (_) {}
+    try { idStrip(); } catch (e) { console.error('[compact] id', e); }
+    try { cells(); } catch (e) { console.error('[compact] cells', e); }
+    try { subRows(); } catch (e) { console.error('[compact] subrow', e); }
+    document.addEventListener('click', e => { if (e.target.closest?.('.majortabbtn')) setTimeout(() => { cells(); document.querySelectorAll('.cl-subrow .ov-nav, .cl-subrow .pp-nav').forEach(syncTools); }, 60); });
+  }
+  const refresh = () => { try { idStrip(); cells(); subRows(); } catch (e) { console.error('[compact]', e); } };
+  window.FsCompact = {refresh};
+  // Một số khung (thanh tab con, câu hỏi) dựng muộn hơn mốc boot: chạy lại khi trang báo đã dựng xong.
+  window.addEventListener('dien:ready', refresh);
+  window.addEventListener('sector:ready', refresh);
+  window.addEventListener('load', refresh);
+  const boot = window.SectorBoot || window.DienBoot;
+  if (boot) boot.add(2100, init);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(init, 0));
+  else setTimeout(init, 0);
+})();
