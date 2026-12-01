@@ -9,7 +9,7 @@
   const qlabel = p => { const m = /^(\d{4})Q([1-4])$/.exec(String(p || '')); return m ? `Q${m[2]}/${m[1]}` : String(p || ''); };
   const kOf = k => `${Math.floor(k / 4)}Q${(k % 4) + 1}`;
   const REG = {North: 'Bắc', South: 'Nam', Vietnam: 'Cả nước'};
-  const repName = r => /Cushman/.test(r || '') ? 'C&W' : /CBRE via/.test(r || '') ? 'CBRE (qua Vietcap)' : /Shinhan/.test(r || '') ? 'Shinhan (JLL + C&W)' : r;
+  const repName = r => /Cushman/.test(r || '') ? 'C&W' : /CBRE via/.test(r || '') ? 'CBRE' : /Shinhan/.test(r || '') ? 'Shinhan (JLL + C&W)' : r;
 
   // Ngưỡng công khai (hiển thị ở tab Dữ liệu & Phương pháp; ma trận giá thuê cho chỉnh 2 ngưỡng cuối).
   const TH = {
