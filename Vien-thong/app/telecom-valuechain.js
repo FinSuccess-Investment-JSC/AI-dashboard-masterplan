@@ -44,7 +44,7 @@ function mount(p, X) {
     return `<li><span class="tvc-kl">${esc(k.label)}</span><b>${x.v}</b><span class="tvc-ku">${esc(x.u)}</span><span class="tvc-kp">${esc(x.p)}${t ? ` · <i class="tvc-st tvc-st-${x.st}">${t}</i>` : ''}${x.src ? ' · ' + x.src : ''}</span></li>`; };
   const kpiList = ks => { const r = ks.map(kpiRow).filter(Boolean).join(''); return r ? `<ul class="tvc-kpis">${r}</ul>` : ''; };
   const chip = t => `<button type="button" class="vt-tk ls tvc-tkb" data-vc-tk="${t}">${t}</button>`;
-  const card = (id, cls) => { const c = el('div', 'card tvc-card ' + cls); c.dataset.blockId = id; c.dataset.updateKind = 'manual'; c.dataset.cadence = 'quarterly'; c.dataset.refreshStatus = 'snapshot'; return c; };
+  const card = (id, cls) => { const c = el('div', 'card tvc-card cl-wide-src ' + cls); /* cl-wide-src: compact-layout.js giữ cả hàng */ c.dataset.blockId = id; c.dataset.updateKind = 'manual'; c.dataset.cadence = 'quarterly'; c.dataset.refreshStatus = 'snapshot'; return c; };
   const S = (tag, attrs, inner) => `<${tag} ${Object.entries(attrs).map(([k, v]) => `${k}="${v}"`).join(' ')}>${inner ?? ''}</${tag}>`;
 
   /* ======================= 0.1 Bản đồ hệ sinh thái ======================= */
@@ -143,15 +143,6 @@ function mount(p, X) {
   fit(eco, 'tvc-stack', 1000); fit(eco.querySelector('.tvc-eco-map'), 'tvc-narrow', 600);
 
   /* ======================= 0.2 Mô hình kinh doanh ======================= */
-  const yv = (k, y) => X.yearly(k).get(String(y));
-  const lastIn = (k, y) => (X.T.series?.[k]?.points || []).filter(x => fin(x[1]) && x[0].startsWith(String(y))).at(-1)?.[1];
-  // Kinh tế đơn vị một trạm của CTR (năm có đủ số): doanh thu, giá vốn, LN gộp/trạm bình quân; CAPEX/trạm xây mới; giá thuê mỗi lượt suy ra.
-  function towerUnit() {
-    const m = MODEL.get('towerco'), Y = +m.capex.period, rev = yv('ctr_rev_infra', Y), a = yv('ctr_towers', Y - 1), b = yv('ctr_towers', Y), gm = yv('ctr_gm_infra', Y), ten = lastIn('ctr_tenancy', Y);
-    if (![rev, a, b, gm].every(fin)) return null;
-    const avg = (a + b) / 2, revT = rev * 1000 / avg, cogsT = revT * (1 - gm / 100), capexT = b > a ? m.capex.value * 1000 / (b - a) : null;
-    return {Y, avg, revT, cogsT, gpT: revT - cogsT, capexT, ten, price: fin(ten) ? revT / ten / 12 : null, a, b, gm, rev};
-  }
   const towerSvg = () => {
     const tw = (x, n) => { const ant = ['#2938A8', '#2a9fa3', '#c98a00'].slice(0, n).map((c, i) => S('rect', {x: x + (i % 2 ? 14 : -22), y: 34 + i * 26, width: 8, height: 20, rx: 2, fill: c})).join('');
       const rv = 28 * n, cost = 26;
@@ -212,68 +203,21 @@ function mount(p, X) {
       ${S('path', {d: `M${cx - 12} ${cy + 30} L${cx} ${cy - 34} L${cx + 12} ${cy + 30}`, class: 'tvc-tw'})}${S('text', {x: cx, y: cy + 48, 'text-anchor': 'middle', class: 'tvc-t2'}, 'trạm của nhà mạng')}
       ${P.map((p, i) => S('rect', {x: p[0] - 58, y: p[1] - 14, width: 116, height: 28, rx: 14, class: 'tvc-pill' + (i === 4 ? ' cash' : '')}) + S('text', {x: p[0], y: p[1] + 4, 'text-anchor': 'middle', class: 'tvc-t1'}, st[i])).join('')}</svg>`;
   };
-  // Mô phỏng TowerCo: đầu vào gắn nhãn thực tế / suy ra / giả định; kết quả là số mô phỏng.
-  function towerSim(u) {
-    const m = MODEL.get('towerco'), life = m.life.value, last = k => (X.T.series?.[k]?.points || []).filter(x => fin(x[1])).at(-1);
-    const tw = last('ctr_towers'), tn = last('ctr_tenancy');
-    if (!u || !tw || !tn || !fin(u.price) || !fin(u.capexT)) return '';
-    const opex = Math.max(0, u.cogsT - u.capexT / life);
-    const F_ = [['tw', 'Số trạm', tw[1], 100, 50, 0, 'trạm', `thực tế ${per(tw[0])}`, 'actual'], ['tn', 'Tenancy', tn[1], .01, 2, 2, 'lần', `thực tế ${per(tn[0])}`, 'actual'],
-      ['pr', 'Giá thuê mỗi lượt', u.price, .1, 1, 1, 'triệu đồng/tháng', `suy ra năm ${u.Y}`, 'derived'], ['op', 'Chi phí tiền mặt mỗi trạm', opex, 1, 0, 0, 'triệu đồng/năm', `giả định: giá vốn/trạm trừ khấu hao ${life} năm`, 'assumption'],
-      ['cx', 'CAPEX mỗi trạm mới', u.capexT, 5, 0, 0, 'triệu đồng', `suy ra năm ${u.Y}`, 'derived']];
-    const rows = F_.map(([k, l, v, step, , d, unit, note, st]) => `<label class="tvc-in"><span>${l}<small>${unit} · <i class="tvc-st tvc-st-${st}">${esc(note)}</i></small></span><input type="number" data-k="${k}" value="${(Math.round(v * 10 ** d) / 10 ** d)}" step="${step}" min="0"></label>`).join('');
-    return `<div class="tvc-sim" data-def='${JSON.stringify(Object.fromEntries(F_.map(f => [f[0], f[2]])))}'><div class="tvc-dh">Mô phỏng một TowerCo <small>kết quả là số mô phỏng, không phải số công bố</small></div><div class="tvc-ins">${rows}</div><div class="tvc-out"></div><button type="button" class="tvc-lnk tvc-reset">Đặt lại số mặc định</button></div>`;
-  }
-  function simCalc(box) {
-    const g = k => +box.querySelector(`[data-k="${k}"]`).value || 0, tw = g('tw'), tn = g('tn'), pr = g('pr'), op = g('op'), cx = g('cx');
-    const rev = tw * tn * pr * 12 / 1000, cost = tw * op / 1000, eb = rev - cost, perT = tn * pr * 12 - op, pb = perT > 0 ? cx / perT : null, add = pr * 12;
-    box.querySelector('.tvc-out').innerHTML = [['Doanh thu năm', nf(rev, 0), 'tỷ đồng'], ['EBITDA', nf(eb, 0), 'tỷ đồng'], ['Biên EBITDA', rev ? nf(eb / rev * 100, 1) : '—', '%'], ['Hoàn vốn một trạm mới', pb ? nf(pb, 1) : 'không hoàn vốn', pb ? 'năm' : '']]
-      .map(([l, v, u]) => `<div><small>${l}</small><b>${v}</b> <span>${u}</span></div>`).join('') + `<p>Thêm một khách thuê trên trạm sẵn có: +${nf(add, 0)} triệu đồng doanh thu/năm, chi phí trạm gần như giữ nguyên (giả định).</p>`;
-  }
-  function unitChart(u) {
-    if (!u) return '';
-    const bars = [['Doanh thu/trạm', u.revT, null], ['Giá vốn/trạm', u.cogsT, 'c'], ['LN gộp/trạm', u.gpT, 'g']].filter(b => fin(b[1]));
-    const mx = Math.max(...bars.map(b => b[1]), u.capexT || 0);
-    const bar = ([l, v, c]) => `<div class="tvc-ub"><span>${l}</span><i style="width:${(v / mx * 100).toFixed(1)}%" class="${c || ''}"></i><b>${nf(v, 1)}</b></div>`;
-    return `<div class="tvc-dh">Kinh tế đơn vị CTR năm ${u.Y} <small>triệu đồng · suy ra từ số công bố</small></div><div class="tvc-ue">${bars.map(bar).join('')}
-      ${fin(u.capexT) ? `<div class="tvc-ub sep"><span>CAPEX/trạm mới</span><i style="width:${(u.capexT / mx * 100).toFixed(1)}%" class="x"></i><b>${nf(u.capexT, 0)}</b></div>` : ''}</div>
-      <p class="tvc-fn">Doanh thu ${nf(u.rev, 0)} tỷ đồng ÷ ${nf(u.avg, 0)} trạm bình quân (${nf(u.a, 0)} → ${nf(u.b, 0)}); giá vốn theo biên gộp mảng ${nf(u.gm, 1)}% (gồm khấu hao, chưa tách EBITDA); CAPEX = ${nf(MODEL.get('towerco').capex.value, 1)} tỷ đồng đầu tư xây mới ÷ ${nf(u.b - u.a, 0)} trạm tăng thêm.${fin(u.price) ? ` Giá thuê suy ra ≈ ${nf(u.price, 1)} triệu đồng/lượt/tháng (tenancy ${nf(u.ten, 2)}).` : ''}</p>`;
-  }
   const VIZ = {mobile: mobileSvg, towerco: towerSvg, build: buildSvg, om: omSvg};
   const exCard = card('vt-ov-models', 'tvc-ex');
   const explorer = {cur: null, select(id) {
     const m = MODEL.get(id) || V.models[0]; this.cur = m.id;
     exCard.querySelectorAll('[data-vc-m]').forEach(b => { const on = b.dataset.vcM === m.id; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); });
-    const fx = m.formula.map(f => `<div class="tvc-fx"><b>${esc(f.name)}</b><span>${esc(f.expr)}</span></div>`).join('');
-    const tks = m.tickers.filter(t => CO.has(t)).map(chip).join(' ');
-    let viz = '', extra = '';
-    if (id === 'ftth') {
-      const def = (X.T.series?.ftth_hh_pct?.points || []).filter(x => fin(x[1])).at(-1), pr = m.sim.price;
-      const t0 = def ? def[1] : 50;
-      viz = `<div class="tvc-ftth-viz">${ftthSvg(t0, m.sim.passed)}</div><div class="tvc-slider"><label>Take-up <b class="tvc-tv">${nf(t0, 0)}%</b><input type="range" min="0" max="100" step="1" value="${Math.round(t0)}" class="tvc-take"></label>
-        <small>Mặc định: ${def ? `tỷ lệ hộ dùng cáp quang toàn quốc ${nf(def[1], 1)}% (${per(def[0])}${def[2] === 'estimate' ? ', ước tính' : ''}) · ${srcA(def[3])}` : 'giả định'}</small>
-        <label class="tvc-in sm"><span>Giá thực thu <small>${esc(pr.unit)} · <i class="tvc-st tvc-st-assumption">giả định</i></small></span><input type="number" class="tvc-price" value="${pr.value}" step="10" min="0"></label><div class="tvc-out tvc-fo"></div></div>`;
-    } else viz = VIZ[id] ? VIZ[id]() : '';
-    if (id === 'towerco') { const u = towerUnit(); const a = unitChart(u), b = towerSim(u); extra = a || b ? `<div class="tvc-wide"><div>${a}</div><div>${b}</div></div>` : ''; }
-    const pub = id === 'towerco' && m.price_pub ? `<p class="tvc-fn">${esc(m.price_pub.label)}: ~${nf(m.price_pub.value, 0)} ${esc(m.price_pub.unit)} (${esc(m.price_pub.period)}, ${tag(m.price_pub.status)}) · ${srcA(m.price_pub.src)}</p>` : '';
-    exCard.querySelector('.tvc-ex-body').innerHTML = `<div class="tvc-viz">${viz}${id === 'towerco' ? '<p class="tvc-fn">Minh họa cơ chế, không theo số của CTR.</p>' : ''}
-      <div class="tvc-dh">Biến số chính</div><div class="tvc-drv">${m.drivers.map(d => `<span>${esc(d)}</span>`).join('')}</div>${m.note ? `<p class="tvc-note">${esc(m.note)}</p>` : ''}${m.gap ? `<p class="tvc-fn">${esc(m.gap)}</p>` : ''}</div>
-      <div class="tvc-side"><div class="tvc-dh">Công thức</div>${fx}<div class="tvc-dh">Số liệu</div>${kpiList(m.kpis)}${pub}<div class="tvc-dh">Doanh nghiệp niêm yết</div><div class="tvc-chips">${tks}</div></div>${extra}`;
-    exCard.querySelector('.pw-src').innerHTML = srcLine(m.src, X.FIN_SRC);
-    const sim = exCard.querySelector('.tvc-sim'); if (sim) simCalc(sim);
-    if (id === 'ftth') ftthCalc();
+    // 01/12/2026: chỉ giữ hình mô hình + biến số chính (bỏ công thức, bảng số liệu, kinh tế đơn vị, mô phỏng theo yêu cầu người dùng).
+    let viz = VIZ[id] ? VIZ[id]() : '';
+    if (id === 'ftth') { const def = (X.T.series?.ftth_hh_pct?.points || []).filter(x => fin(x[1])).at(-1); viz = ftthSvg(def ? def[1] : 50, m.sim.passed); }
+    exCard.querySelector('.tvc-ex-body').innerHTML = `<div class="tvc-viz">${viz}</div>
+      <div class="tvc-side"><div class="tvc-dh">Biến số chính</div><ul class="tvc-drl">${m.drivers.map(d => `<li>${esc(d)}</li>`).join('')}</ul>${m.note ? `<p class="tvc-note">${esc(m.note)}</p>` : ''}</div>`;
+    exCard.querySelector('.pw-src').innerHTML = srcLine(m.src);
   }};
-  function ftthCalc() {
-    const t = +exCard.querySelector('.tvc-take').value, pr = +exCard.querySelector('.tvc-price').value || 0, m = MODEL.get('ftth');
-    exCard.querySelector('.tvc-tv').textContent = nf(t, 0) + '%';
-    exCard.querySelector('.tvc-ftth-viz').innerHTML = ftthSvg(t, m.sim.passed);
-    exCard.querySelector('.tvc-fo').innerHTML = `<div><small>Doanh thu năm trên 10.000 hộ đã kéo cáp</small><b>${nf(t / 100 * 10000 * pr * 12 / 1e6, 1)}</b> <span>tỷ đồng (mô phỏng)</span></div>`;
-  }
   exCard.innerHTML = `<div class="tvc-sel" role="tablist" aria-label="Mô hình kinh doanh">${V.models.map(m => `<button type="button" role="tab" data-vc-m="${m.id}">${esc(m.label)}</button>`).join('')}</div><div class="tvc-ex-body"></div><div class="pw-src"></div>`;
   exCard.addEventListener('click', e => { const b = e.target.closest('[data-vc-m]'); if (b) explorer.select(b.dataset.vcM);
-    if (e.target.closest('.tvc-reset')) { const s = exCard.querySelector('.tvc-sim'), d = JSON.parse(s.dataset.def); s.querySelectorAll('input').forEach(i => { const v = d[i.dataset.k]; i.value = Math.round(v * 100) / 100; }); simCalc(s); }
     const t = e.target.closest('[data-vc-tk]'); if (t) { const lk = CO.get(t.dataset.vcTk)?.go; if (lk) { const a = document.createElement('a'); a.dataset.vtGo = lk[1]; a.hidden = true; exCard.append(a); a.click(); a.remove(); } } });
-  exCard.addEventListener('input', e => { if (e.target.closest('.tvc-sim')) simCalc(e.target.closest('.tvc-sim')); if (e.target.matches('.tvc-take, .tvc-price')) ftthCalc(); });
   explorer.select('towerco');
 
   /* ======================= 0.3 Ma trận mức liên quan ======================= */
@@ -302,11 +246,9 @@ function mount(p, X) {
   const listedN = V.companies.length, opsN = NODE.get('mobile').unlisted.slice(0, 3).join(', ');
   const ctr = CO.get('CTR'), fox = CO.get('FOX');
   const by = lvl => DR.map(d => [d.label, ORDER.filter(t => V.exposures[t][d.id]?.lvl === lvl)]).filter(x => x[1].length);
-  const u = towerUnit();
   const q1 = X.qpanel('0.1', 'Doanh nghiệp niêm yết nằm ở khâu nào của chuỗi?', [eco],
     `${listedN} mã niêm yết nằm ở hạ tầng, thiết bị, dịch vụ và nhà mạng nước ngoài; nhà mạng di động trong nước (${esc(opsN)}) chưa niêm yết. Vì vậy, chi tiêu đầu tư mạng của nhà mạng đến cổ phiếu niêm yết chủ yếu qua <b>CTR</b> (xây lắp, vận hành, cho thuê trạm), còn cước thuê bao Internet cố định qua <b>FOX</b>.`);
-  const q2 = X.qpanel('0.2', 'Mỗi mô hình kinh doanh kiếm tiền thế nào?', [exCard],
-    u ? `TowerCo có doanh thu định kỳ và biên gộp cao nhất trong các mảng của CTR: năm ${u.Y} mỗi trạm bình quân mang về ${nf(u.revT, 1)} triệu đồng doanh thu, ${nf(u.gpT, 1)} triệu đồng lợi nhuận gộp; tenancy ${fin(u.ten) ? nf(u.ten, 2) : '—'} lần nên mỗi khách thuê thêm trên trạm sẵn có làm tăng doanh thu mà không phải xây thêm trạm. Xây lắp và vận hành khai thác có biên gộp khoảng 5–6%.` : '');
+  const q2 = X.qpanel('0.2', 'Mỗi mô hình kinh doanh kiếm tiền thế nào?', [exCard]);
   const q3 = X.qpanel('0.3', 'Doanh nghiệp nào chịu tác động trực tiếp từ từng yếu tố ngành?', [mx],
     `Liên quan trực tiếp: ${by('d').map(([l, a]) => `${esc(l)} – ${a.map(t => `<b>${t}</b>`).join(', ')}`).join('; ')}. Ô xám nhạt là ít liên quan, ô trống là chưa đủ cơ sở để xếp mức.`);
   [q1, q2, q3].forEach(q => q && p.append(q));
@@ -343,7 +285,7 @@ const CSS = `
 .tvc-lsv{width:22px;border-top:2px solid #9AA3BD}.tvc-lcs{width:22px;border-top:2px dashed ${CASH}}.tvc-lhl{width:22px;border-top:3px solid #1D2678}
 .tvc-sel{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line,#d6dbe8);margin-bottom:14px}
 .tvc-sel button{border:0;border-bottom:2px solid transparent;background:transparent;padding:7px 12px;font:600 13px Inter,sans-serif;color:var(--muted,#7a8399);cursor:pointer;margin-bottom:-1px}.tvc-sel button.active{color:#1D2678;border-bottom-color:#1D2678}
-.tvc-ex-body{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px;align-items:start}
+.tvc-ex-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:28px;align-items:center}
 .tvc-viz-svg{display:block;width:100%;height:auto;max-height:360px}
 .tvc-tw{fill:none;stroke:#5a6682;stroke-width:2.2;stroke-linejoin:round}.tvc-arc{fill:none;stroke:#2938A8;stroke-width:1.5;opacity:.6}.tvc-ln{fill:none;stroke:#9AA3BD;stroke-width:2}.tvc-ln.tvc-cash{stroke:${CASH};stroke-dasharray:5 4}
 .tvc-box{fill:var(--card,#fff);stroke:var(--line,#c9d0e0)}.tvc-win{fill:#c9d0ee}.tvc-pp{fill:none;stroke:#2938A8;stroke-width:1.8}
@@ -354,7 +296,7 @@ const CSS = `
 .tvc-dot{fill:var(--card,#fff);stroke:#2938A8;stroke-width:2}.tvc-dot.rec{fill:#2938A8}.tvc-dot.pay{fill:${CASH};stroke:${CASH}}.tvc-gap{stroke:#8c1d36;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
 .tvc-loop{fill:none;stroke:#2a9fa3;stroke-width:1.8}.tvc-pill{fill:var(--card,#fff);stroke:#2a9fa3;stroke-width:1.4}.tvc-pill.cash{stroke:${CASH};stroke-width:2}
 .tvc-fx{display:flex;flex-direction:column;padding:6px 10px;margin-bottom:6px;border-left:3px solid #2938A8;background:color-mix(in srgb,var(--card,#fff) 92%,#2938A8 5%);border-radius:4px}.tvc-fx b{font-size:12px}.tvc-fx span{font:600 13px Inter,sans-serif;color:var(--ink,#1d2333)}
-.tvc-drv{display:flex;flex-wrap:wrap;gap:5px}.tvc-drv span{font-size:12px;padding:2px 8px;border-radius:12px;background:color-mix(in srgb,var(--card,#fff) 88%,#2a9fa3 10%)}
+.tvc-drl{margin:0;padding-left:18px;font-size:13px;line-height:1.8}.tvc-drv{display:flex;flex-wrap:wrap;gap:5px}.tvc-drv span{font-size:12px;padding:2px 8px;border-radius:12px;background:color-mix(in srgb,var(--card,#fff) 88%,#2a9fa3 10%)}
 .tvc-fn,.tvc-note{font-size:11.5px;color:var(--muted,#7a8399);margin:6px 0 0;line-height:1.5}.tvc-note{color:var(--ink2,#3b4256);font-size:12.5px}
 .tvc-ue{display:flex;flex-direction:column;gap:5px}.tvc-ub{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:12px}.tvc-ub i{display:block;height:14px;border-radius:3px;background:#2938A8}.tvc-ub i.c{background:#9AA3BD}.tvc-ub i.g{background:#1A7A50}.tvc-ub i.x{background:#5a6682}.tvc-ub b{text-align:right;font-variant-numeric:tabular-nums}.tvc-ub.sep{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line,#d6dbe8)}
 .tvc-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;border-top:1px solid var(--line,#e3e7f0);padding-top:4px}.tvc-sim{margin-top:0}.tvc-ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 14px}
