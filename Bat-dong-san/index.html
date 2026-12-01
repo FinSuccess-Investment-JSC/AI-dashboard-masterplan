@@ -30,7 +30,7 @@
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
 <script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
 <script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
-<script src="../data/valuation-history.js?v=375b69f54b75" defer></script>
+<script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/company-valuation.js?v=4bbe1d1284a6" defer></script>
 <script src="../data/company-comparison.js?v=5bc9f8ce6236" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
@@ -59,11 +59,13 @@
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/re-finance.js?v=f87eb475ae91" defer></script>
 <script src="app/re-frame.js?v=39159ad6c9c4" defer></script>
+<script src="../data/re-map.js?v=a6cfe343acd7" defer></script>
+<script src="app/re-map.js?v=c2018162c6c2" defer></script>
 <script src="app/re-policy.js?v=770460b9291f" defer></script>
 <script src="app/re-legal.js?v=5393bf589908" defer></script>
 <script src="../data/realestate-news.js?v=37495f729893" defer></script>
 <script src="app/re-news.js?v=45b6e140a97c" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-dau-khi-bds-mau-dien"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-dk-bds-dm-mau-dien"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -82,9 +84,9 @@
 <style>
   #pane-mt2 .pp-kpis,
   #pane-mt2 .pp-flow { display: none !important; }
-  /* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng bán hàng & quỹ đất; ẩn, không xóa (trước nằm trong sector-nav.js) */
+  /* 02/12/2026 (người dùng): bỏ bảng So sánh theo mô hình kinh doanh và bảng số vận hành; ẩn, không xóa (trước nằm trong sector-nav.js/oil-nav.js) */
   .pv-tcard { display: none !important; }
-  /* Nút tab con có thuộc tính hidden (05 Chính sách: đã là tab lớn riêng) không được hiện lại do CSS bố cục gọn */
+  /* Nút tab con có thuộc tính hidden không được CSS bố cục gọn hiện lại */
   html.fs-compact body .pp-nav .tabbtn[hidden], html.fs-compact body .ov-nav .tabbtn[hidden] { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
@@ -92,6 +94,7 @@
 <script src="app/compact-layout.js?v=50e7dc095cbf" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
+<link rel="stylesheet" href="app/re-map.css?v=05807c808e89">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 </head>
