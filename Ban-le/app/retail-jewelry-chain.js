@@ -58,7 +58,12 @@ host.querySelectorAll('.jw-filter button').forEach(b => b.addEventListener('clic
 }));
 const card = host.closest('.card');
 if (card && !card.querySelector(':scope>.pw-src')) { const n = document.createElement('div'); n.className = 'pw-src'; n.innerHTML = 'Nguồn: ' + (D.sourceUrl ? `<a href="${esc(D.sourceUrl)}" target="_blank" rel="noopener">${esc(D.source)}</a>` : esc(D.source)); n.dataset.tidied = n.innerHTML; card.append(n); }
+// Thẻ dựng lúc tab Trang sức còn ẩn (bề rộng 0) nên chưa vẽ được đường nối: vẽ lại khi khung hiện ra (bấm tab, cuộn tới, đổi cỡ).
+let drawn = 0;
+const later = ms => setTimeout(() => { if (!svg.querySelector('.jw-e') || drawn !== Math.round(grid.getBoundingClientRect().width)) { drawn = Math.round(grid.getBoundingClientRect().width); draw(); } }, ms);
 draw();
-if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(wrap);
-window.addEventListener('rf:frame', () => setTimeout(draw, 60));
+if ('ResizeObserver' in window) new ResizeObserver(() => later(30)).observe(grid);
+if ('IntersectionObserver' in window) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) later(30); }).observe(host);
+document.addEventListener('click', e => { if (e.target.closest('[role=tab], .majortabbtn, .pp-tab, a[href^="#"], a[href^="?"]')) { later(120); later(600); } });
+window.addEventListener('rf:frame', () => later(60)); window.addEventListener('popstate', () => later(120)); window.addEventListener('load', () => later(300));
 })();
