@@ -63,8 +63,8 @@ html.fs-compact .cl-has-period .ct-switch .ct-period{display:none!important}
   html.fs-compact .cl-qgrid:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--cl-gap);align-items:stretch}
   html.fs-compact .cl-qgrid>*{grid-column:1/-1;min-width:0}
   html.fs-compact .cl-qgrid>.cl-solo{grid-column:auto;grid-template-rows:auto 1fr;align-content:stretch}
-  html.fs-compact .cl-qgrid>.cl-solo>.cl-wide{display:flex;flex-direction:column}
-  html.fs-compact .cl-qgrid>.cl-solo>.cl-wide>.card{flex:1 1 auto}
+  html.fs-compact .cl-qgrid>.cl-solo>.cl-wide{display:flex;flex-direction:column;align-items:stretch}
+  html.fs-compact .cl-qgrid>.cl-solo>.cl-wide>.card{flex:1 1 auto;width:auto;align-self:stretch}
   html.fs-compact .cl-cell{display:flex;flex-direction:column}
   html.fs-compact .cl-cell>.card,html.fs-compact .card.cl-cell{flex:1 1 auto;height:100%;margin:0!important}
   html.fs-compact .card.cl-cell .pw-src,html.fs-compact .cl-cell>.card .pw-src{margin-top:auto}
