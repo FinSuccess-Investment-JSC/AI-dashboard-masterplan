@@ -19,7 +19,9 @@
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
 <script src="app/textile-dashboard.js?v=539520d59c4c" defer></script>
 <script src="../data/textile-fdi-export.js?v=6aaad8547d20" defer></script>
-<script src="app/textile-fdi.js?v=bd770a7697e7" defer></script>
+<script src="app/textile-fdi.js?v=30c67d83cfdc" defer></script>
+<script src="../data/textile-export.js?v=4da04b1831e9" defer></script>
+<script src="app/textile-export.js?v=803d32678687" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -50,12 +52,12 @@
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/textile-finance.js?v=e13d65cc5a4c" defer></script>
-<script src="app/textile-frame.js?v=61006556bd8c" defer></script>
+<script src="app/textile-frame.js?v=9088bdab0323" defer></script>
 <script src="../data/textile-news.js?v=b9cb139ef754" defer></script>
 <script src="app/textile-news.js?v=e315f77eecee" defer></script>
 <script src="app/legal-config.js?v=17d97018b52c" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-det-may-heat-cuoi"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-det-may-xk-thi-truong"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -68,6 +70,7 @@
 <style>.pvtm-cal td:first-child{white-space:nowrap}.pvtm-cal .est{color:var(--muted,#6b7686)}</style>
 <link rel="stylesheet" href="app/textile-news.css?v=04fb4b3a26d3">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
+<link rel="stylesheet" href="app/textile-export.css?v=6607ea04f20b">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/textile.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="textile" defer></script>
@@ -143,6 +146,16 @@
         <div class="chart-title">Cơ cấu xuất khẩu hàng dệt may theo loại hình doanh nghiệp</div>
         <div class="chart-sub">Việt Nam | 2015–2025</div>
         <div id="txFdi" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-42" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Kim ngạch xuất khẩu hàng dệt may Việt Nam</div>
+        <div class="chart-sub">Việt Nam | 2010–2025</div>
+        <div id="txAnnual" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-43" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cơ cấu thị trường xuất khẩu hàng dệt may</div>
+        <div class="chart-sub">Việt Nam | 2015–2025</div>
+        <div id="txMarkets" class="cl-wide-src"></div>
       </div>
       <div class="card" data-block-id="dm-05" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Xuất khẩu dệt may theo thị trường — theo tháng</div>

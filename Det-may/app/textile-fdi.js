@@ -3,7 +3,8 @@
    scripts/build_textile_fdi_export.py), lưu triệu USD; đổi sang tỷ USD chỉ khi hiển thị.
    Thứ tự: ô số năm cuối → cột chồng FDI/trong nước + đường tỷ trọng FDI (hoặc cơ cấu 100%) → dải lũy kế năm dở → nguồn.
    Mọi số (tỷ trọng, YoY, điểm %) tính từ dataset; năm thiếu không đổi thành 0, không nội suy.
-   Chỉ mô tả dữ liệu, không nhận định. Vẽ SVG theo chiều rộng thật của khung, vẽ lại khi đổi cỡ. */
+   Chỉ mô tả dữ liệu, không nhận định. Vẽ SVG theo chiều rộng thật của khung, vẽ lại khi đổi cỡ.
+   Kiểu chung với textile-export.js: app/textile-export.css (.txf-*). */
 (() => {
 'use strict';
 if (document.body.dataset.sector !== 'textile') return;
@@ -167,40 +168,6 @@ function draw() {
   });
   plot.replaceChildren(svg);
 }
-
-const st = make('style');
-st.textContent = `
-.txf-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:4px 0 12px}
-.txf-kpi{border:1px solid var(--line,#E3E7F0);border-radius:10px;padding:9px 12px;background:var(--card,#fff);display:flex;flex-direction:column;gap:2px;min-width:0}
-.txf-kl{font-size:11.5px;color:var(--muted,#6b7686);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txf-kv{font-size:19px;font-weight:700;color:var(--ink,#1D2433);font-variant-numeric:tabular-nums}
-.txf-kd{font-size:11.5px;color:var(--muted,#6b7686);font-variant-numeric:tabular-nums}
-.txf-kd.up,.txf-ytd em.up{color:#1F8A6E}.txf-kd.dn,.txf-ytd em.dn{color:#C2453A}
-.txf-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-.txf-gap{flex:1}
-.txf-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--ink2,#3b4256)}
-.txf-legend .li{display:inline-flex;align-items:center;gap:6px}
-.txf-legend .dot{width:10px;height:10px;border-radius:2px;display:inline-block}
-.txf-legend .ln{width:16px;height:3px;border-radius:2px;display:inline-block}
-.txf-seg{display:inline-flex;border:1px solid var(--line,#D6DBE8);border-radius:8px;overflow:hidden}
-.txf-seg button{font:500 12px/1 Inter,system-ui,sans-serif;padding:6px 10px;border:0;background:var(--card,#fff);color:var(--ink2,#3b4256);cursor:pointer}
-.txf-seg button+button{border-left:1px solid var(--line,#D6DBE8)}
-.txf-seg button[aria-pressed=true]{background:#E8ECFB;color:#1D2678;font-weight:700}
-.txf-plot{width:100%}
-.txf-svg text{font-family:Inter,system-ui,sans-serif}
-.txf-grid{stroke:var(--line,#E3E7F0);stroke-width:1}.txf-axis{stroke:var(--muted,#9AA3B5);stroke-width:1}
-.txf-tick,.txf-cat,.txf-unit{font-size:11px;fill:var(--muted,#6b7686)}
-.txf-total{font-size:11.5px;font-weight:700;fill:var(--ink,#1D2433)}
-.txf-pill{fill:var(--card,#fff);stroke:#D99A35;stroke-width:1}
-.txf-pct{font-size:11px;font-weight:700;fill:#8A5A12}
-.txf-mk{stroke:var(--card,#fff);stroke-width:1.5}
-.txf-in{font-size:11px;font-weight:700}.txf-in-d{fill:#fff}.txf-in-l{fill:#1D2433}
-.txf-ytd{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:8px;padding:8px 12px;border-radius:8px;background:var(--soft,#F4F6FB);font-size:12.5px;color:var(--ink2,#3b4256)}
-.txf-ytd strong{color:#1D2678}.txf-ytd i{font-style:normal;color:var(--muted,#6b7686)}.txf-ytd b{font-variant-numeric:tabular-nums}.txf-ytd em{font-style:normal;font-size:11.5px}
-:root[data-theme=dark] .txf-seg button[aria-pressed=true]{background:#2938A8;color:#fff}
-:root[data-theme=dark] .txf-ytd{background:#1A1D29}:root[data-theme=dark] .txf-pct{fill:#F2C26B}:root[data-theme=dark] .txf-in-l{fill:#0E1424}
-`;
-document.head.append(st);
 
 // Vẽ theo chiều rộng thật; khung đang ẩn (0px) thì chờ, vẽ lại khi tab hiện ra hoặc đổi cỡ.
 let lastW = -1;
