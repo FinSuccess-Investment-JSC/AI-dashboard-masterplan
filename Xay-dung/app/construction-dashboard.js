@@ -178,11 +178,6 @@ if(pi.length&&document.getElementById('chPubYtd')){
 }
 
 // Tài liệu: cung – cầu xi măng, kế hoạch so giải ngân (số có evidence)
-if(document.getElementById('chCementSD')){
- hbarCompare('chCementSD',{items:[{label:'Công suất',value:130,color:C.red},{label:'Nội địa + XK',value:112.5,color:C.navy},{label:'Tiêu thụ nội địa',value:75,color:C.teal},{label:'Xuất khẩu',value:37.5,color:C.gold}],unit:'triệu tấn',digits:1,labelW:130,ariaLabel:'Cung cầu xi măng 2025'});
- sourceLine('chCementSD',[['Thương hiệu & Công luận','https://thuonghieucongluan.com.vn/xi-mang-viet-nam-tim-them-du-dia-xuat-khau-khi-thi-truong-my-tang-toc-a332321.html'],['Báo Đấu thầu','https://baodauthau.vn/doanh-nghiep-xi-mang-rong-cua-tang-truong-nam-2026-post191331.html']],'2025','Công suất "trên 130 triệu tấn" vẽ 130; tiêu thụ nội địa ước ~75 triệu tấn; xuất khẩu xi măng + clinker 37,5 triệu tấn (clinker tính như xi măng, nên tổng cầu hơi cao hơn thực).',false);
- insight('chCementSD','Kể cả cộng xuất khẩu, cầu (~112 triệu tấn) vẫn thấp hơn công suất ~17 triệu tấn — ngành chạy ~77–85% công suất. Đợt tăng giá 50.000–70.000 đ/tấn tháng 10/2026 chủ yếu để bù than, không phải vì cầu vượt cung; giá giữ được hay không phụ thuộc đầu tư công quý IV.');
-}
 if(document.getElementById('chPubPlan')){
  barLineChart('chPubPlan',{categories:['2025','2026'],series:[{name:'Kế hoạch Thủ tướng giao',color:C.grey,values:[905.5,1022.6]},{name:'Giải ngân đến 30/9',color:C.teal,values:[440.4,643.0]},{name:'Giải ngân cả năm',color:C.navy,values:[858.6,null]}],unit:'nghìn tỷ',digits:0,height:260,rotateLabels:false});
  legend('chPubPlan',[['Kế hoạch',C.grey],['Đến 30/9',C.teal],['Cả năm',C.navy]]);

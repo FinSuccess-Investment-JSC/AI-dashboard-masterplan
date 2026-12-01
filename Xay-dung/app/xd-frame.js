@@ -563,6 +563,7 @@ function industryPane(p) {
     panel('ind-rev', '1.3', 'Doanh thu nhóm vật liệu nào đang tăng, nhóm nào giảm?', segChart('rev')));
 }
 function cementPane(p) {
+  block('xd-23')?.remove(); // 02/12/2026 (người dùng): bỏ chart Cung – cầu xi măng 2025
   block('xd-61')?.remove(); // 26/11/2026 (người dùng): bỏ bảng "Xi măng: công suất, kế hoạch, kết quả 6T/2026"
   p.append(kpiTiles([kCem(), kCoal(), kCp(), kGm(CEM, 'Biên gộp HT1 + BCC', '?section=cement&g=cement-price#mt2')]) || '',
     flow([['xd-st-cement-input', 'Đầu vào', 'Giá than'], ['xd-st-cement-output', 'Sản xuất', 'Sản lượng'], ['xd-st-cement-sales', 'Đầu ra', 'Tiêu thụ nội địa, xuất khẩu'], ['xd-st-cement-price', 'Kết quả', 'Biên gộp']]),
@@ -571,10 +572,9 @@ function cementPane(p) {
     stage('cement-output', 'Sản xuất', 'Sản lượng'),
     panel('cement-out', '2.2', 'Sản lượng xi măng đang tăng hay giảm?', take('xd-20')),
     stage('cement-sales', 'Đầu ra', 'Tiêu thụ nội địa, xuất khẩu'),
-    panel('cement-sd', '2.3', 'Tiêu thụ nội địa và xuất khẩu có hấp thụ hết công suất không?', take('xd-23'), 'Năm 2025, triệu tấn; chỉ so cung với cầu trong cùng kỳ, cùng đơn vị. Thuế xuất khẩu clinker 5% đến hết 2026 ghi trong bảng.'),
-    panel('cement-exp', '2.4', 'Xuất khẩu clinker, xi măng đang tăng hay giảm?', take('xd-21'), 'Đơn vị triệu USD, không so trực tiếp với số tấn ở mục trên.'),
+    panel('cement-exp', '2.3', 'Xuất khẩu clinker, xi măng đang tăng hay giảm?', take('xd-21'), 'Đơn vị triệu USD.'),
     stage('cement-price', 'Kết quả', 'Biên gộp'),
-    panel('cement-m', '2.5', 'Biên gộp HT1, BCC đang cải thiện hay thu hẹp?', [gmChart(CEM, 'Biên gộp HT1, BCC theo quý (%)', 'Số hợp nhất toàn doanh nghiệp.'), revChart(CEM, 'Doanh thu thuần HT1, BCC theo quý (tỷ đồng)')]));
+    panel('cement-m', '2.4', 'Biên gộp HT1, BCC đang cải thiện hay thu hẹp?', [gmChart(CEM, 'Biên gộp HT1, BCC theo quý (%)', 'Số hợp nhất toàn doanh nghiệp.'), revChart(CEM, 'Doanh thu thuần HT1, BCC theo quý (tỷ đồng)')]));
 }
 function stonePane(p) {
   // 26/11/2026 (người dùng): bỏ khâu "Mỏ, giấy phép" (bảng xd-63); nguồn từng mã của bảng công suất lấy từ cột Nguồn của bảng đó.
