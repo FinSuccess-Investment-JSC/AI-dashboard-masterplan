@@ -57,7 +57,7 @@ host.querySelectorAll('.jw-filter button').forEach(b => b.addEventListener('clic
   lane = b.dataset.l; host.querySelectorAll('.jw-filter button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); applyFilter();
 }));
 const card = host.closest('.card');
-if (card && !card.querySelector(':scope>.pw-src')) { const n = document.createElement('div'); n.className = 'pw-src'; n.textContent = 'Nguồn: ' + D.source; n.dataset.tidied = n.innerHTML; card.append(n); }
+if (card && !card.querySelector(':scope>.pw-src')) { const n = document.createElement('div'); n.className = 'pw-src'; n.innerHTML = 'Nguồn: ' + (D.sourceUrl ? `<a href="${esc(D.sourceUrl)}" target="_blank" rel="noopener">${esc(D.source)}</a>` : esc(D.source)); n.dataset.tidied = n.innerHTML; card.append(n); }
 draw();
 if ('ResizeObserver' in window) new ResizeObserver(() => draw()).observe(wrap);
 window.addEventListener('rf:frame', () => setTimeout(draw, 60));

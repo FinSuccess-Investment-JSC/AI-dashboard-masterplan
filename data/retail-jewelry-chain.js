@@ -10,7 +10,7 @@ window.RETAIL_JEWELRY_CHAIN = {
     ['gem', 'Đá quý', '#31958A'], ['pearl', 'Ngọc trai', '#C49AAA'], ['fashion', 'Trang sức thời trang', '#9CA3AF']],
   nodes: [
     // Cột 1 – nguồn nguyên liệu
-    {id: 'a1', col: '1', row: 1, lanes: ['gold'], title: 'A. Vàng nguyên liệu', items: ['Vàng khai thác quốc tế', 'Vàng nguyên liệu nhập khẩu (có cấp phép)'], tip: 'Vàng nguyên liệu đầu vào cho sản xuất vàng tích trữ và trang sức'},
+    {id: 'a1', col: '1', row: 1, lanes: ['gold'], title: 'A. Vàng nguyên liệu', items: ['Vàng khai thác quốc tế', 'Vàng nguyên liệu nhập khẩu (hạn mức và giấy phép từng lần của NHNN)'], tip: 'Vàng nguyên liệu đầu vào cho sản xuất vàng tích trữ và trang sức'},
     {id: 'b1', col: '1', row: 2, lanes: ['silver'], title: 'B. Bạc & kim loại quý khác', items: ['Bạc nguyên liệu', 'Platinum, palladium', 'Hợp kim chế tác'], tip: 'Bạc cho bạc tích trữ và trang sức bạc; platinum, palladium, hợp kim cho chế tác'},
     {id: 'a2', col: '1', row: 3, rows: 2, lanes: ['gold'], title: 'A. Vàng trong nước', items: ['Vàng thu mua trong nước', 'Vàng tái chế từ trang sức cũ'], tip: 'Nhận vàng quay vòng từ thu mua, thu đổi trang sức cũ'},
     {id: 'c1', col: '1', row: 5, lanes: ['nat'], title: 'C. Kim cương tự nhiên', items: ['Khai thác, kim cương thô', 'Kim cương đã cắt mài', 'Trung tâm giao dịch, chế tác: Antwerp, Surat, Dubai, Hong Kong'], tip: 'Kim cương khai thác từ mỏ, giao dịch qua các trung tâm quốc tế'},
@@ -21,7 +21,7 @@ window.RETAIL_JEWELRY_CHAIN = {
     {id: 'imp', col: '1', row: 11, lanes: ['gold', 'silver', 'nat', 'lab', 'gem', 'pearl', 'fashion'], title: 'Trang sức thành phẩm nhập khẩu', items: ['Đi thẳng vào phân phối, không qua sản xuất trong nước'], tip: 'Hàng thành phẩm nhập khẩu'},
     // Cột 2a – chế biến theo luồng
     {id: 'p1', col: '2a', row: 1, rows: 2, lanes: ['gold', 'silver'], title: 'Luồng 1 · Vàng, bạc tích trữ', steps: ['Tinh luyện', 'Kiểm định độ tinh khiết', 'Đúc, dập, tạo hình', 'Kiểm định thành phẩm'],
-      items: ['Vàng miếng: sản xuất có điều kiện, cấp phép', 'Vàng nhẫn trơn 9999', 'Bạc miếng, bạc thỏi'], tip: 'Sản xuất vàng miếng là hoạt động kinh doanh có điều kiện, phải được cấp phép theo quy định về quản lý kinh doanh vàng'},
+      items: ['Vàng miếng: sản xuất có điều kiện, NHNN cấp phép', 'Vàng nhẫn trơn 9999', 'Bạc miếng, bạc thỏi'], tip: 'Sản xuất vàng miếng phải được NHNN cấp phép (NĐ 232/2025 sửa NĐ 24/2012, bỏ độc quyền nhà nước): doanh nghiệp vốn điều lệ từ 1.000 tỷ đồng, ngân hàng từ 50.000 tỷ đồng, có giấy phép kinh doanh mua bán vàng miếng'},
     {id: 'p3', col: '2a', row: 5, lanes: ['nat'], title: 'Luồng 3 · Chế tác kim cương tự nhiên', steps: ['Phân loại', 'Cắt', 'Mài', 'Đánh bóng', 'Phân cấp', 'Kiểm định'], tip: 'Sau kiểm định: bán kim cương rời hoặc chuyển sang gắn đá'},
     {id: 'p4', col: '2a', row: 6, lanes: ['lab'], title: 'Luồng 4 · Chế tác kim cương nuôi cấy', steps: ['CVD/HPHT', 'Cắt mài', 'Đánh bóng', 'Phân cấp', 'Kiểm định'], tip: 'Sau kiểm định: bán rời hoặc gắn lên trang sức'},
     {id: 'p5', col: '2a', row: 7, rows: 2, lanes: ['gem', 'pearl'], title: 'Luồng 5 · Đá quý, ngọc trai', steps: ['Phân loại', 'Xử lý (nếu có)', 'Cắt mài hoặc khoan', 'Đánh bóng', 'Kiểm định'], tip: 'Bán đá rời hoặc gắn lên trang sức'},
@@ -44,13 +44,13 @@ window.RETAIL_JEWELRY_CHAIN = {
     // Cột 4 – phân phối & thương hiệu
     {id: 'd01', col: '4', row: 1, lanes: ['gold'], title: 'Vàng tích trữ', chips: [['SJC'], ['DOJI'], ['PNJ'], ['Bảo Tín Minh Châu'], ['Bảo Tín Mạnh Hải'], ['Phú Quý'], ['Mi Hồng'], ['Tiệm vàng truyền thống']]},
     {id: 'd02', col: '4', row: 2, lanes: ['silver'], title: 'Bạc tích trữ', chips: [['Phú Quý'], ['Doanh nghiệp, đại lý kinh doanh bạc']]},
-    {id: 'd03', col: '4', row: 3, lanes: ['gold'], title: 'Trang sức vàng', chips: [['PNJ'], ['DOJI'], ['SJC'], ['Huy Thanh Jewelry'], ['Lộc Phúc Fine Jewelry'], ['Bảo Tín Minh Châu'], ['Cửa hàng kim hoàn độc lập']]},
+    {id: 'd03', col: '4', row: 3, lanes: ['gold'], title: 'Trang sức vàng', chips: [['PNJ'], ['DOJI'], ['SJC'], ['Huy Thanh Jewelry'], ['Bảo Tín Minh Châu'], ['Cửa hàng kim hoàn độc lập']]},
     {id: 'd08', col: '4', row: 4, lanes: ['silver'], title: 'Trang sức bạc', chips: [['PNJ'], ['Pandora'], ['Thương hiệu bạc nội địa']]},
-    {id: 'd04', col: '4', row: 5, lanes: ['nat'], title: 'Kim cương tự nhiên', chips: [['PNJ'], ['DOJI'], ['Thế Giới Kim Cương', 'hệ sinh thái DOJI'], ['Tierra Diamond'], ['Jemmia Diamond'], ['Lộc Phúc Fine Jewelry']]},
-    {id: 'd05', col: '4', row: 6, lanes: ['lab'], title: 'Kim cương nuôi cấy', chips: [['Labdiamond'], ['HAR'], ['Nobleco'], ['20Carats'], ['Thương hiệu chuyên biệt khác']]},
+    {id: 'd04', col: '4', row: 5, lanes: ['nat'], title: 'Kim cương tự nhiên', chips: [['PNJ'], ['DOJI'], ['Thế Giới Kim Cương', 'hệ sinh thái DOJI'], ['Tierra Diamond'], ['Lộc Phúc Fine Jewelry']]},
+    {id: 'd05', col: '4', row: 6, lanes: ['lab'], title: 'Kim cương nuôi cấy', chips: [['Labdiamond'], ['HAR'], ['Clarity Diamond', 'Nobleco'], ['20Carats'], ['Thương hiệu chuyên biệt khác']]},
     {id: 'd06', col: '4', row: 7, lanes: ['gem'], title: 'Đá quý', chips: [['DOJI'], ['PNJ'], ['Nhà phân phối đá quý chuyên biệt']]},
     {id: 'd07', col: '4', row: 8, lanes: ['pearl'], title: 'Ngọc trai', chips: [['Hoàng Gia Pearl'], ['PNJ'], ['Thương hiệu ngọc trai chuyên biệt']]},
-    {id: 'd09', col: '4', row: 9, lanes: ['fashion'], title: 'Trang sức thời trang', chips: [['Swarovski'], ['Local brand trang sức'], ['Thương hiệu phụ kiện thời trang']]},
+    {id: 'd09', col: '4', row: 9, lanes: ['fashion'], title: 'Trang sức thời trang', chips: [['Thương hiệu trang sức nội địa'], ['Thương hiệu phụ kiện thời trang']]},
     {id: 'd10', col: '4', row: 10, lanes: ['gold', 'nat', 'lab', 'gem', 'pearl'], title: 'Cao cấp & xa xỉ', chips: [['CAO Fine Jewellery', 'hệ sinh thái PNJ'], ['Cartier'], ['Tiffany & Co.'], ['BVLGARI'], ['Van Cleef & Arpels']]},
     {id: 'ch', col: '4', row: 11, lanes: ['gold', 'silver', 'nat', 'lab', 'gem', 'pearl', 'fashion'], title: 'Kênh đầu ra chung', chips: [['Chuỗi bán lẻ có thương hiệu'], ['Tiệm vàng truyền thống'], ['Cửa hàng chuyên biệt'], ['Boutique cao cấp'], ['Thương mại điện tử'], ['Bán sỉ B2B'], ['Xuất khẩu']]}
   ],
@@ -66,6 +66,7 @@ window.RETAIL_JEWELRY_CHAIN = {
     ['imp', 'ch', ['gold', 'silver', 'nat', 'lab', 'gem', 'pearl', 'fashion']]
   ],
   recycle: ['Thu mua vàng cũ', 'Thu đổi trang sức', 'Tinh luyện, tái chế', 'Quay lại nguồn vàng nguyên liệu'],
-  support: [['Kiểm định kim cương', 'GIA, IGI, PNJ Lab'], ['Kiểm định đá quý', 'PNJ Lab'], ['Kiểm định hàm lượng kim loại', ''], ['Bảo hành, sửa chữa', ''], ['Thu mua, thu đổi', ''], ['Logistics hàng giá trị cao', '']],
-  source: 'FISC tự tổng hợp; quy định: Nghị định 24/2012/NĐ-CP sửa đổi bởi Nghị định 232/2025/NĐ-CP'
+  support: [['Kiểm định kim cương', 'GIA, IGI (giấy chứng nhận quốc tế), P-Lab (PNJ)'], ['Kiểm định đá quý', 'P-Lab (PNJ)'], ['Kiểm định hàm lượng kim loại', ''], ['Bảo hành, sửa chữa', ''], ['Thu mua, thu đổi', ''], ['Logistics hàng giá trị cao', '']],
+  source: 'FISC tự tổng hợp; quy định: Nghị định 24/2012/NĐ-CP sửa đổi bởi Nghị định 232/2025/NĐ-CP',
+  sourceUrl: 'https://tapchinganhang.gov.vn/chinh-thuc-bai-bo-quy-dinh-nha-nuoc-doc-quyen-san-xuat-vang-mieng-xuat-nhap-khau-vang-nguyen-lieu-de-san-xuat-vang-mieng-16453.html'
 };
