@@ -36,7 +36,7 @@ window.FS_SITE_NAV = {
       ]},
       {label: 'Hóa chất', children: [
         {key: 'fertilizer', label: 'Phân bón'},
-        {key: 'chloralkali', label: 'P4 – Xút – Clo'}
+        {key: 'chloralkali', label: 'Hóa chất'}
       ]},
       {label: 'Thực phẩm & đồ uống', children: [
         {key: 'sugar', label: 'Đường'},

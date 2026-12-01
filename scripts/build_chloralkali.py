@@ -6,6 +6,7 @@ Nguồn:
   * data/raw/public/chloralkali-comtrade.json — UN Comtrade (scripts/fetch_chloralkali_trade.py): Việt Nam báo cáo nhập khẩu
     HS 281511 (xút rắn), 281512 (xút dung dịch) theo tháng, năm, đối tác; số liệu đối tác (mirror) theo năm.
   * data/raw/public/fs_chloralkali_full_vndirect.json — BCTC hợp nhất quý CSV, HVT, DGC (scripts/fetch_chloralkali_financials.py).
+  * data/chloralkali/naoh-price.json — giá xút (NaOH) giao ngay Trung Quốc, Sunsirs qua WiData chỉ tiêu 73964 (tier B, cập nhật qua MCP).
   * data/chloralkali/p4-price.json — giá phốt pho vàng (P4) giao ngay Trung Quốc, Sunsirs qua WiData (tier B, cập nhật qua MCP).
   * data/chloralkali/*.json — nhập tay có nguồn từng dòng: fpts.json (số FPTS 10/05/2024), plants.json (nhà máy, sản lượng,
     tiến độ Nghi Sơn, sản phẩm gốc clo), inputs.json (biểu giá điện sản xuất, hạn ngạch muối, định mức điện), news.json (Chủ đề nóng).
@@ -151,10 +152,10 @@ def main():
     f = load(RAW / 'fs_chloralkali_full_vndirect.json')
     if f:
         out['fin'] = financials(f)
-    for name in ('fpts', 'plants', 'inputs', 'p4-price'):
+    for name in ('fpts', 'plants', 'inputs', 'p4-price', 'naoh-price'):
         d = load(MAN / f'{name}.json')
         if d is not None:
-            out['p4' if name == 'p4-price' else name] = d
+            out[{'p4-price': 'p4', 'naoh-price': 'naoh'}.get(name, name)] = d
     text = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text(text + '\n', encoding='utf-8', newline='\n')
     OUT_JS.write_text('/* Sinh bởi scripts/build_chloralkali.py — không sửa tay. */\nwindow.XC_DATA = ' + text + ';\nwindow.XC_FIN = window.XC_DATA.fin;\n', encoding='utf-8', newline='\n')

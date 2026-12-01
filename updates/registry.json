@@ -9289,8 +9289,6 @@
      "xc-11",
      "xc-12",
      "xc-13",
-     "xc-14",
-     "xc-90",
      "xc-53",
      "xc-54",
      "xc-55"
@@ -9347,20 +9345,23 @@
     "page": "Xut-clo/index.html",
     "blocks": [
      "xc-01",
-     "xc-02",
      "xc-21",
      "xc-22",
-     "xc-31",
      "xc-32",
      "xc-33",
      "xc-34",
      "xc-41",
-     "xc-42",
      "xc-43",
      "xc-44",
      "xc-45",
      "xc-03",
-     "xc-05"
+     "xc-56",
+     "xc-57",
+     "xc-58",
+     "xc-59",
+     "xc-60",
+     "xc-61",
+     "xc-35"
     ]
    },
    "note": "Cập nhật khi doanh nghiệp/Bộ Công Thương công bố: sửa data/chloralkali/{plants,inputs,fpts}.json; tin Chủ đề nóng ở data/chloralkali/news.json; rồi chạy scripts/build_chloralkali.py"
@@ -9436,6 +9437,39 @@
     ]
    },
    "how": "Gọi lại đúng lời gọi trong data/chloralkali-wi-contract.json (to_time = hôm nay), ghi đè monthly/weekly trong data/chloralkali/p4-price.json, rồi python3 scripts/build_chloralkali.py.",
+   "gates": [
+    "Không chép tay số",
+    "Ngày quan sát mới không lùi so với bản cũ",
+    "Giữ nghĩa giá trị ngày cuối kỳ (không đổi sang bình quân)"
+   ]
+  },
+  {
+   "id": "chloralkali.wi.naoh",
+   "tier": "B",
+   "title": "Wi: giá xút (NaOH) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73964)",
+   "wiBlocks": [
+    "commodity_naoh"
+   ],
+   "wiContract": "data/chloralkali-wi-contract.json",
+   "schedule": {
+    "type": "weekly",
+    "day": "mon",
+    "at": "07:00"
+   },
+   "publication": "Hằng ngày (Sunsirs qua WiData)",
+   "source": {
+    "name": "WiData qua WiMCP (nguồn gốc Sunsirs)",
+    "url": "https://widata.vn/"
+   },
+   "where": {
+    "page": "Xut-clo/index.html",
+    "file": "data/chloralkali/naoh-price.json",
+    "blocks": [
+     "xc-15",
+     "xc-16"
+    ]
+   },
+   "how": "Gọi lại đúng lời gọi trong data/chloralkali-wi-contract.json (to_time = hôm nay), ghi đè monthly/weekly trong data/chloralkali/naoh-price.json, rồi python3 scripts/build_chloralkali.py.",
    "gates": [
     "Không chép tay số",
     "Ngày quan sát mới không lùi so với bản cũ",
