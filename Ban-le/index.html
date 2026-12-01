@@ -17,7 +17,8 @@
 <script src="../data/retail-public-data.js?v=f6e1ae1a1552" defer></script>
 <script src="app/sector-visuals.js?v=527a0e663b30" defer></script>
 <script src="../data/company-quarterly.js?v=0a9271b93bb5" defer></script>
-<script src="app/retail-dashboard.js?v=f098fa824965" defer></script>
+<script src="../data/retail-policy.js?v=d8babd04b37a" defer></script>
+<script src="app/retail-dashboard.js?v=d66098ce4732" defer></script>
 <script src="../data/retail-bizmap.js?v=83edad069a03" defer></script>
 <script src="app/retail-network.js?v=97da6c3c9ec1" defer></script>
 <script src="../data/retail-ict.js?v=e02d9fdafb42" defer></script>
@@ -49,14 +50,17 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/retail-frame.js?v=d203e522e077" defer></script>
+<script src="app/retail-frame.js?v=93a931758e07" defer></script>
 <script src="../data/retail-manual.js?v=ab6c2345d505" defer></script>
 <script src="../data/retail-financials.js?v=79f4debea12e" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="app/policy-monitor.js?v=282264f6f72a" defer></script>
+<script src="app/retail-policy.js?v=d12f77ba5eaa" defer></script>
 <script src="app/retail-finance.js?v=fa28f49d5f2d" defer></script>
+<link rel="stylesheet" href="app/policy-monitor.css?v=be0a3ff2a29f">
 <link rel="stylesheet" href="app/retail-frame.css?v=794c05bfd49a">
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-chart-solo-rong"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261201-ban-le-policy-monitor-2"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -375,16 +379,7 @@
   <div class="majorpane" data-tab="mt4" id="pane-mt4">
   <section id="policy" class="section">
     <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Thuế gián thu, thương mại điện tử và lương là ba nhóm chính sách đụng trực tiếp vào giá bán và sức mua.</p></div></div>
-    <div class="card" data-block-id="bl-52" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-      <div class="chart-title">Mốc hiệu lực: văn bản nào đổi giá bán, sản lượng hoặc chi phí</div>
-      <div class="chart-sub">theo ngày hiệu lực · ● đã ban hành · ○ dự thảo · mỗi thẻ ghi nhóm doanh nghiệp và biến tài chính cần theo dõi</div>
-      <div id="policyTimeline"></div>
-    </div>
-    <div class="card" data-block-id="bl-50" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-      <div class="chart-title">Bảng văn bản gốc</div>
-      <details class="dtable" open><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table><thead><tr><th>Văn bản</th><th>Hiệu lực</th><th>Nội dung</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>Giảm 2% VAT</b> (NQ Quốc hội 17/6/2025)</td><td>1/7/2025 – <b>31/12/2026</b></td><td>Nhiều hàng hóa, dịch vụ còn 8%; hết hiệu lực là giá bán tăng 2 điểm</td><td>Cả ngành</td><td><a href="https://baodauthau.vn/quoc-hoi-thong-qua-giam-2-thue-vat-voi-nhieu-hang-hoa-dich-vu-den-het-nam-2026-post180339.html" target="_blank" rel="noopener">Báo Đấu thầu</a></td></tr><tr><td><b>Luật Thuế TTĐB</b> (14/6/2025)</td><td>1/1/2026</td><td>Bia 65% (2026) → 90% (2031); rượu ≥20 độ 65→90%; <b>nước giải khát &gt;5 g đường/100 ml: 8% từ 2027, 10% từ 2028</b></td><td>▼ SAB · nước giải khát (MSN, QNS, VNM)</td><td><a href="https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm" target="_blank" rel="noopener">VnEconomy</a></td></tr><tr><td><b>QĐ 01/2025/QĐ-TTg</b></td><td>18/2/2025</td><td>Áp VAT với hàng nhập khẩu dưới 1 triệu đồng qua chuyển phát nhanh</td><td>▲ bán lẻ trong nước so hàng Trung Quốc giá rẻ</td><td><a href="https://vneconomy.vn/hang-hoa-tren-cac-san-thuong-mai-co-kha-nang-tang-gia-sau-chinh-sach-ngung-mien-thue-nhap-khau.htm" target="_blank" rel="noopener">VnEconomy</a></td></tr><tr><td><b>Luật Thương mại điện tử</b> (10/12/2025)</td><td>1/7/2026</td><td>Nền tảng nước ngoài không hiện diện phải ký quỹ; định danh người livestream</td><td>▲ MWG, FRT, DGW (cạnh tranh công bằng hơn)</td><td><a href="https://baodauthau.vn/8-noi-dung-moi-noi-bat-cua-luat-thuong-mai-dien-tu-post191869.html" target="_blank" rel="noopener">Báo Đấu thầu</a></td></tr><tr><td><b>Lương tối thiểu vùng</b> (NĐ 293/2025)</td><td>1/1/2026</td><td>+7,2%; vùng I 5.310.000 đ</td><td>▲ sức mua · ▼ chi phí nhân công chuỗi</td><td><a href="https://nhadautu.vn/chinh-thuc-tang-luong-toi-thieu-vung-tu-1-1-2026-d100632.html" target="_blank" rel="noopener">Nhà đầu tư</a></td></tr><tr><td><b>Lương cơ sở</b> (NĐ 161/2026)</td><td>1/7/2026</td><td>2,34 → 2,53 triệu đồng</td><td>▲ sức mua khu vực công</td><td><a href="https://nhadautu.vn/chinh-thuc-tang-luong-co-so-len-253-trieu-dong-tu-ngay-1-7-d105043.html" target="_blank" rel="noopener">Nhà đầu tư</a></td></tr><tr><td><b>Lệ phí trước bạ ô tô điện</b> (NĐ 51/2025, 202/2026)</td><td>đến 31/12/2030</td><td>0% lần đầu</td><td>▲ VinFast, đại lý VinFast (HAX) · ▼ xe xăng</td><td><a href="https://lsvn.vn/o-to-dien-duoc-ap-dung-le-phi-truoc-ba-lan-dau-0-den-het-nam-2030-a173952.html" target="_blank" rel="noopener">LSVN</a></td></tr></tbody></table></div></details>
-      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Thuế TTĐB xe điện tăng 1–3% → 4–11% từ 3/2027 (nêu trong bài về SVC) chưa mở được văn bản gốc. Giá sữa bột, lúa mạch, nhôm lon không có nguồn mở được.</div></details>
-    </div>
+    <!-- 01/12/2026: bl-52 (timeline) và bl-50 (bảng văn bản) đã chuyển thành database data/retail/policy/ → Policy Monitor ở Bức tranh ngành › 06 -->
   </section>
   </div>
   <!-- research-layout.js cần pane mt6 (Key players cũ); bl-60, bl-61 đã dời sang Tổng quan → retail-frame.js đưa vào Tài chính ngành › Doanh nghiệp niêm yết -->

@@ -1,0 +1,459 @@
+{
+ "groups": [
+  {
+   "id": "income",
+   "no": "01",
+   "name": "Thu nhập & sức mua",
+   "icon": "wallet",
+   "highlights": [
+    {
+     "label": "Giảm trừ bản thân",
+     "parameter_id": "pit-ded-self"
+    },
+    {
+     "label": "Lương cơ sở",
+     "parameter_id": "bs-2026"
+    },
+    {
+     "label": "Bậc thuế TNCN",
+     "parameter_id": "pit-brackets-n"
+    }
+   ]
+  },
+  {
+   "id": "tax",
+   "no": "02",
+   "name": "Thuế hàng hóa & dịch vụ",
+   "icon": "percent",
+   "highlights": [
+    {
+     "label": "VAT hàng hóa được giảm",
+     "parameter_id": "vat-rate"
+    },
+    {
+     "label": "TTĐB bia 2026 → 2031",
+     "parameter_id": "tt-beer-span"
+    },
+    {
+     "label": "TTĐB nước giải khát có đường 2027",
+     "parameter_id": "tt-sugar-2027"
+    }
+   ]
+  },
+  {
+   "id": "formal",
+   "no": "03",
+   "name": "Chính thức hóa thị trường",
+   "icon": "receipt",
+   "highlights": [
+    {
+     "label": "Thuế khoán",
+     "parameter_id": "hkd-khoan"
+    },
+    {
+     "label": "Ngưỡng doanh thu không chịu thuế",
+     "parameter_id": "hkd-threshold"
+    }
+   ]
+  },
+  {
+   "id": "ecom",
+   "no": "04",
+   "name": "Cạnh tranh & thương mại điện tử",
+   "icon": "cart",
+   "highlights": [
+    {
+     "label": "Ngưỡng đăng ký nền tảng nước ngoài",
+     "text": "100.000 giao dịch/năm"
+    },
+    {
+     "label": "Ký quỹ nền tảng",
+     "text": "≥ 20 tỷ đồng"
+    },
+    {
+     "label": "Sàn khấu trừ thuế",
+     "parameter_id": "ec-wh-vat"
+    }
+   ]
+  },
+  {
+   "id": "supply",
+   "no": "05",
+   "name": "Nguồn cung & quản lý ngành hàng",
+   "icon": "box",
+   "highlights": [
+    {
+     "label": "Vốn tối thiểu sản xuất vàng miếng (DN)",
+     "text": "1.000 tỷ đồng"
+    },
+    {
+     "label": "Thanh toán vàng không dùng tiền mặt",
+     "text": "từ 5 triệu đồng/ngày"
+    },
+    {
+     "label": "Bán thuốc online",
+     "text": "chỉ thuốc không kê đơn"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "no": "06",
+   "name": "Chi phí vận hành",
+   "icon": "people",
+   "highlights": [
+    {
+     "label": "Lương tối thiểu vùng I (2027)",
+     "parameter_id": "mw-nd399-2026-I"
+    },
+    {
+     "label": "Bảo hiểm do người sử dụng lao động đóng",
+     "parameter_id": "si-er-total"
+    }
+   ]
+  }
+ ],
+ "subsectors": [
+  {
+   "id": "traditional",
+   "name": "Bán lẻ truyền thống (hộ kinh doanh, tạp hóa, chợ)",
+   "short": "Truyền thống"
+  },
+  {
+   "id": "modern",
+   "name": "Bán lẻ hiện đại (bách hóa, siêu thị, tiện lợi)",
+   "short": "Hiện đại"
+  },
+  {
+   "id": "electronics",
+   "name": "Điện máy và ICT",
+   "short": "Điện máy, ICT"
+  },
+  {
+   "id": "jewelry",
+   "name": "Vàng, trang sức",
+   "short": "Trang sức"
+  },
+  {
+   "id": "pharma",
+   "name": "Nhà thuốc, dược phẩm",
+   "short": "Dược phẩm"
+  },
+  {
+   "id": "fmcg",
+   "name": "Sản xuất thực phẩm, đồ uống, FMCG",
+   "short": "FMCG"
+  },
+  {
+   "id": "ecommerce",
+   "name": "Thương mại điện tử (người bán, nền tảng)",
+   "short": "TMĐT"
+  },
+  {
+   "id": "distribution",
+   "name": "Phân phối, nhập khẩu hàng hóa",
+   "short": "Phân phối"
+  }
+ ],
+ "visuals": [
+  {
+   "id": "vat",
+   "group": "tax",
+   "type": "before_after",
+   "title": "Thuế GTGT: thuế suất thông thường và thuế suất giảm",
+   "policy_ids": [
+    "vat-cut"
+   ],
+   "wide": true
+  },
+  {
+   "id": "excise",
+   "group": "tax",
+   "type": "step",
+   "title": "Thuế tiêu thụ đặc biệt: lộ trình thuế suất",
+   "policy_ids": [
+    "excise"
+   ],
+   "wide": true,
+   "order": [
+    "Bia",
+    "Rượu từ 20 độ",
+    "Rượu dưới 20 độ",
+    "Nước giải khát có đường"
+   ]
+  },
+  {
+   "id": "wage",
+   "group": "cost",
+   "tags": [
+    "income"
+   ],
+   "type": "wage",
+   "title": "Lương tối thiểu vùng: trước và sau điều chỉnh",
+   "policy_ids": [
+    "min-wage"
+   ],
+   "zones": [
+    "Vùng I",
+    "Vùng II",
+    "Vùng III",
+    "Vùng IV"
+   ]
+  },
+  {
+   "id": "base",
+   "group": "income",
+   "type": "base_salary",
+   "title": "Lương cơ sở (khu vực công)",
+   "policy_ids": [
+    "base-salary"
+   ]
+  },
+  {
+   "id": "pit",
+   "group": "income",
+   "type": "pit",
+   "title": "Thuế thu nhập cá nhân: giảm trừ gia cảnh và biểu thuế",
+   "policy_ids": [
+    "pit-deduction",
+    "pit-law"
+   ],
+   "wide": true,
+   "calc_incomes": [
+    15,
+    20,
+    30,
+    50,
+    80,
+    120
+   ]
+  },
+  {
+   "id": "hkd",
+   "group": "formal",
+   "type": "threshold",
+   "title": "Thuế hộ kinh doanh: ngưỡng doanh thu và nghĩa vụ",
+   "policy_ids": [
+    "hkd-tax"
+   ],
+   "wide": true
+  },
+  {
+   "id": "gold",
+   "group": "supply",
+   "type": "compare2",
+   "title": "Quản lý thị trường vàng: trước và sau sửa đổi Nghị định 24/2012",
+   "policy_ids": [
+    "gold"
+   ],
+   "wide": true,
+   "labels": [
+    "Trước sửa đổi",
+    "Theo văn bản hiện hành (NĐ 232/2025, NĐ 390/2026)"
+   ],
+   "cap": "Tới 01/12/2026 chưa có công bố chính thức về đơn vị được cấp phép sản xuất vàng miếng; NHNN cho biết đang xét 11 hồ sơ (14/4/2026)"
+  },
+  {
+   "id": "pharma",
+   "group": "supply",
+   "type": "compare2",
+   "title": "Bán lẻ thuốc: trước và sau Luật Dược sửa đổi",
+   "policy_ids": [
+    "pharma"
+   ],
+   "labels": [
+    "Trước 1/7/2025",
+    "Từ 1/7/2025"
+   ]
+  },
+  {
+   "id": "ecom",
+   "group": "ecom",
+   "type": "resp",
+   "title": "Thương mại điện tử: ma trận nghĩa vụ theo chủ thể",
+   "policy_ids": [
+    "ecom-law",
+    "ecom-tax",
+    "consumer"
+   ],
+   "wide": true,
+   "actors": [
+    "Người bán",
+    "Người livestream",
+    "Sàn trong nước",
+    "Sàn nước ngoài",
+    "Nhà nhập khẩu, chuyển phát"
+   ],
+   "obligations": [
+    "Định danh",
+    "Đăng ký hoạt động",
+    "Kê khai thuế",
+    "Khấu trừ và nộp thuế thay",
+    "Hóa đơn",
+    "Ký quỹ",
+    "Lưu trữ dữ liệu",
+    "Bảo vệ người tiêu dùng"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "indicator_id": "ind-retail",
+   "indicator_name": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng",
+   "policy_group": "income",
+   "tags": [
+    "tax"
+   ],
+   "series_ref": "retail_total",
+   "transform": "yoy",
+   "unit": "% so cùng kỳ (danh nghĩa)",
+   "frequency": "tháng",
+   "digits": 1,
+   "markers": [
+    "m-mw-2024",
+    "m-mw-2026",
+    "m-bs-2024",
+    "m-bs-2026"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Tổng mức bán lẻ hàng hóa và doanh thu dịch vụ tiêu dùng theo giá hiện hành, so cùng kỳ năm trước",
+   "from": "2023-01-01"
+  },
+  {
+   "indicator_id": "ind-cpi",
+   "indicator_name": "CPI chung",
+   "policy_group": "tax",
+   "tags": [
+    "income"
+   ],
+   "series_ref": "cpi_yoy",
+   "unit": "% so cùng kỳ",
+   "frequency": "tháng",
+   "digits": 2,
+   "markers": [
+    "m-vat-2022",
+    "m-vat-2025b",
+    "m-vat-end"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Chỉ số giá tiêu dùng so cùng kỳ",
+   "from": "2023-01-01"
+  },
+  {
+   "indicator_id": "ind-mw",
+   "indicator_name": "Lương tối thiểu vùng qua các năm",
+   "policy_group": "cost",
+   "tags": [
+    "income"
+   ],
+   "series_ref": "param:min-wage:Lương tối thiểu tháng:Vùng I|Vùng II|Vùng III|Vùng IV",
+   "unit": "triệu đồng/tháng",
+   "frequency": "theo nghị định",
+   "digits": 2,
+   "scale": 1000000.0,
+   "markers": [],
+   "source_name": "Nghị định 38/2022, 74/2024, 293/2025, 399/2026",
+   "source_url": "",
+   "definition": "Mức tháng theo vùng; đường bậc, giữ nguyên tới lần điều chỉnh kế tiếp",
+   "from": "2021-01-01"
+  },
+  {
+   "indicator_id": "ind-beer",
+   "indicator_name": "Sản lượng bia sản xuất",
+   "policy_group": "tax",
+   "series_ref": "beer_output",
+   "unit": "triệu lít",
+   "frequency": "tháng",
+   "digits": 0,
+   "zero": true,
+   "markers": [
+    "m-tt-2026"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Sản lượng bia các loại sản xuất trong tháng",
+   "from": "2023-01-01"
+  },
+  {
+   "indicator_id": "ind-cpibev",
+   "indicator_name": "CPI đồ uống và thuốc lá",
+   "policy_group": "tax",
+   "series_ref": "cpi_bev_yoy",
+   "unit": "% so cùng kỳ",
+   "frequency": "tháng",
+   "digits": 2,
+   "markers": [
+    "m-tt-2026"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Nhóm đồ uống và thuốc lá trong rổ CPI",
+   "from": "2023-01-01"
+  },
+  {
+   "indicator_id": "ind-gold",
+   "indicator_name": "Giá vàng trong nước",
+   "policy_group": "supply",
+   "series_ref": "gold_sjc+gold_ring",
+   "names": [
+    "Vàng miếng SJC",
+    "Vàng nhẫn"
+   ],
+   "unit": "triệu đồng/lượng",
+   "frequency": "cuối tháng",
+   "digits": 1,
+   "scale": 1000,
+   "markers": [
+    "m-g-232",
+    "m-g-390"
+   ],
+   "source_name": "WiData (giá bán ra SJC, vàng nhẫn)",
+   "source_url": "https://widata.vn/",
+   "definition": "Giá bán ra cuối tháng",
+   "from": "2024-01-01"
+  },
+  {
+   "indicator_id": "ind-ecomtax",
+   "indicator_name": "Thu thuế từ hoạt động thương mại điện tử",
+   "policy_group": "ecom",
+   "tags": [
+    "formal"
+   ],
+   "series_ref": "values",
+   "unit": "nghìn tỷ đồng",
+   "frequency": "năm",
+   "digits": 1,
+   "zero": true,
+   "values": [
+    [
+     "2022-12-31",
+     83,
+     "Tổng cục Thuế"
+    ],
+    [
+     "2023-12-31",
+     97,
+     "Tổng cục Thuế"
+    ],
+    [
+     "2024-12-31",
+     116,
+     "Ước tính của Tổng cục Thuế"
+    ],
+    [
+     "2025-12-31",
+     208.8,
+     "Ước tính của Cục Thuế (24/12/2025); phạm vi gồm TMĐT và nền tảng số, rộng hơn các năm trước"
+    ]
+   ],
+   "markers": [
+    "m-ectax"
+   ],
+   "source_name": "Bộ Tài chính, Cục Thuế (Tạp chí Thuế, Báo Chính phủ)",
+   "source_url": "https://baochinhphu.vn/nganh-thue-nam-2025-lan-dau-thu-ngan-sach-vuot-moc-2-trieu-ty-dong-tao-nen-tang-cho-giai-doan-phat-trien-moi-102251224163558289.htm",
+   "definition": "Số thu thuế từ hoạt động TMĐT do cơ quan thuế công bố"
+  }
+ ]
+}

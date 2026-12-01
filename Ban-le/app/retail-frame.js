@@ -88,9 +88,9 @@ const TREE = {
       {q: 'Số Bizmap ghi nhận lệch bao nhiêu so với số doanh nghiệp công bố?', id: 'rf-q-net-official', meta: 'số công bố dùng cho doanh thu/cửa hàng · Bizmap dùng cho phân bố địa lý', take: ['bl-73']},
       {q: 'Mạng lưới đang mở rộng thế nào?', id: 'rf-q-net-hist', meta: 'ảnh chụp hằng tuần · điểm mới ghi nhận chưa chắc là cửa hàng mới khai trương', take: ['bl-77']},
     ]},
-    {k: 'policy', t: 'Chính sách & thuế', d: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí? Thẻ sự kiện theo ngày hiệu lực, lộ trình thuế suất, văn bản gốc.', items: [
-      {q: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí?', id: 'rf-q-policy', meta: '● đã ban hành · ○ dự thảo · ngày hiệu lực', take: ['bl-52']},
-      {q: 'Văn bản gốc nào quy định các mốc trên?', id: 'rf-q-docs', take: ['bl-50']},
+    // 01/12/2026: Policy Monitor (app/policy-monitor.js + app/retail-policy.js) dựng 6 module 6.1–6.6 vào chỗ chứa này từ data/retail-policy.js.
+    {k: 'policy', t: 'Chính sách & thuế', d: 'Cơ chế chính sách → thông số điều tiết → trước và sau → phạm vi áp dụng → lộ trình hiệu lực → dữ liệu theo dõi. Bấm một nhóm ở 6.1 để lọc cả tab.', items: [
+      {host: 'rf-pm-host', id: 'rf-pm-root'},
     ]},
   ]},
   mt14: {title: 'Tài chính ngành', subs: [
@@ -122,7 +122,7 @@ function topicLinks() {
   const T = {
     'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-pnj', 'Biên gộp PNJ cạnh giá vàng'], ['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
     'bhx': ['Doanh thu (số cửa hàng × doanh thu/cửa hàng), chi phí bán hàng, biên ròng MWG, FRT, MSN', 'Số cửa hàng mở mới quý IV, doanh thu/cửa hàng, tỷ lệ cửa hàng mới hòa vốn', [['#rf-q-stores', 'Mạng lưới & năng suất'], ['#rf-q-sssg', 'SSSG so với tăng trưởng doanh thu']]],
-    'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#rf-q-policy', 'Luật TMĐT (1/7/2026)']]],
+    'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#pm-v-ecom', 'Luật TMĐT (1/7/2026)']]],
   };
   $$('[data-block-id^="bl-t"]').forEach(card => {
     if (card.querySelector('.rf-topic')) return;

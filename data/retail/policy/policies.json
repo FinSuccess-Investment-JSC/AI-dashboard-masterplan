@@ -1,0 +1,477 @@
+[
+ {
+  "policy_id": "vat-cut",
+  "policy_name": "Giảm thuế giá trị gia tăng 2%",
+  "short_name": "Giảm 2% VAT",
+  "mechanism_group": "tax",
+  "mechanism_tags": [
+   "income"
+  ],
+  "policy_category": "Thuế gián thu",
+  "policy_description": "Hàng hóa, dịch vụ đang chịu thuế suất 10% được áp dụng 8%; đợt hiện hành theo Nghị quyết 204/2025/QH15 tới hết 31/12/2026. Tới 01/12/2026 chưa có văn bản gia hạn.",
+  "regulated_variable": "Thuế suất GTGT (%)",
+  "applicable_subjects": [
+   "Hàng hóa, dịch vụ đang chịu thuế suất 10%",
+   "Từ 1/7/2025 thêm: than, sản phẩm lọc dầu, hóa chất (HS 28–38), sản phẩm công nghệ thông tin",
+   "Đơn vị tính thuế theo tỷ lệ % doanh thu: giảm 20% mức tỷ lệ"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [
+   "Viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm",
+   "Kinh doanh bất động sản",
+   "Kim loại, sản phẩm kim loại đúc sẵn; sản phẩm khai khoáng (trừ than)",
+   "Hàng hóa, dịch vụ chịu thuế TTĐB (trừ xăng): bia, rượu, ô tô…",
+   "Hàng hóa chịu thuế suất 5% hoặc không chịu thuế (ví dụ thuốc chữa bệnh)"
+  ],
+  "legal_status": "in_force",
+  "effective_date": "2025-07-01",
+  "expiry_date": "2026-12-31",
+  "document_ids": [
+   "nq204-2025",
+   "nd174-2025",
+   "nd180-2024",
+   "nd72-2024",
+   "nd94-2023",
+   "nd44-2023",
+   "nd15-2022"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "excise",
+  "policy_name": "Thuế tiêu thụ đặc biệt (Luật 66/2025)",
+  "short_name": "Thuế TTĐB",
+  "mechanism_group": "tax",
+  "mechanism_tags": [],
+  "policy_category": "Thuế gián thu",
+  "policy_description": "Lộ trình tăng thuế suất bia, rượu tới 2031; đưa nước giải khát có đường vào diện chịu thuế từ 2027; thu hẹp diện điều hòa chịu thuế.",
+  "regulated_variable": "Thuế suất TTĐB (%) theo nhóm hàng và năm",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân sản xuất, nhập khẩu hàng hóa chịu thuế TTĐB"
+  ],
+  "applicable_conditions": [
+   "Nước giải khát theo TCVN có hàm lượng đường > 5 g/100 ml: 8% năm 2027, 10% từ 2028",
+   "Điều hòa trên 24.000 đến 90.000 BTU: 10% (từ 24.000 BTU trở xuống không còn chịu thuế)",
+   "Ô tô điện chạy pin dưới 24 chỗ: giữ thuế suất hiện hành tới hết 2030 (Luật 09/2026/QH16)",
+   "Thuốc lá: 75% cộng mức tuyệt đối 2.000–10.000 đồng/bao (2027–2031)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat66-2025",
+   "luat09-2026"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "pit-deduction",
+  "policy_name": "Giảm trừ gia cảnh thuế thu nhập cá nhân",
+  "short_name": "Giảm trừ gia cảnh",
+  "mechanism_group": "income",
+  "mechanism_tags": [],
+  "policy_category": "Thuế thu nhập",
+  "policy_description": "Nâng mức giảm trừ cho bản thân và người phụ thuộc, áp dụng từ kỳ tính thuế 2026.",
+  "regulated_variable": "Giảm trừ bản thân, người phụ thuộc (triệu đồng/tháng)",
+  "applicable_subjects": [
+   "Cá nhân cư trú có thu nhập từ tiền lương, tiền công, kinh doanh"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nq110-2025",
+   "nq954-2020"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "pit-law",
+  "policy_name": "Biểu thuế thu nhập cá nhân (Luật 109/2025)",
+  "short_name": "Biểu thuế TNCN",
+  "mechanism_group": "income",
+  "mechanism_tags": [],
+  "policy_category": "Thuế thu nhập",
+  "policy_description": "Biểu thuế lũy tiến từng phần với thu nhập từ tiền lương, tiền công rút từ 7 bậc xuống 5 bậc, nới khoảng cách giữa các bậc.",
+  "regulated_variable": "Số bậc, ngưỡng thu nhập tính thuế, thuế suất",
+  "applicable_subjects": [
+   "Cá nhân cư trú có thu nhập từ tiền lương, tiền công"
+  ],
+  "applicable_conditions": [
+   "Thu nhập từ tiền lương, kinh doanh áp dụng từ kỳ tính thuế 2026"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat109-2025",
+   "luat04-2007"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "policy_name": "Giảm 30% thuế TNCN, TNDN cho cá nhân kinh doanh và doanh nghiệp nhỏ",
+  "short_name": "Giảm 30% thuế TNCN, TNDN",
+  "mechanism_group": "income",
+  "mechanism_tags": [
+   "formal"
+  ],
+  "policy_category": "Thuế thu nhập",
+  "policy_description": "Giảm 30% số thuế phải nộp kỳ tính thuế 2026–2027 cho cá nhân cư trú có thu nhập kinh doanh và doanh nghiệp có doanh thu năm ≤ 10 tỷ đồng.",
+  "regulated_variable": "Số thuế TNCN, TNDN phải nộp",
+  "applicable_subjects": [
+   "Cá nhân cư trú có thu nhập từ kinh doanh",
+   "Doanh nghiệp có doanh thu ≤ 10 tỷ đồng/năm"
+  ],
+  "applicable_conditions": [
+   "Doanh thu năm ≤ 10 tỷ đồng"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-08-24",
+  "expiry_date": "2027-12-31",
+  "document_ids": [
+   "nq43-2026"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "hkd-tax",
+  "policy_name": "Thuế hộ, cá nhân kinh doanh: bỏ thuế khoán, kê khai theo doanh thu",
+  "short_name": "Thuế hộ kinh doanh",
+  "mechanism_group": "formal",
+  "mechanism_tags": [
+   "income"
+  ],
+  "policy_category": "Chính thức hóa",
+  "policy_description": "Từ 1/1/2026 bỏ phương pháp khoán; hộ, cá nhân kinh doanh tự kê khai theo ngưỡng doanh thu. Ngưỡng doanh thu không chịu thuế GTGT, TNCN là 1 tỷ đồng/năm (NĐ 141/2026).",
+  "regulated_variable": "Ngưỡng doanh thu, phương pháp tính thuế, nghĩa vụ kê khai và hóa đơn",
+  "applicable_subjects": [
+   "Hộ kinh doanh, cá nhân kinh doanh"
+  ],
+  "applicable_conditions": [
+   "Doanh thu năm ≤ 1 tỷ đồng: không chịu thuế GTGT, TNCN",
+   "Trên 1 tỷ đồng: bắt buộc hóa đơn điện tử có mã hoặc khởi tạo từ máy tính tiền"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nq198-2025",
+   "nd68-2026",
+   "nd141-2026",
+   "luat109-2025",
+   "luat09-2026",
+   "luat149-2025",
+   "luat48-2024"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "einvoice",
+  "policy_name": "Hóa đơn điện tử khởi tạo từ máy tính tiền",
+  "short_name": "Hóa đơn điện tử",
+  "mechanism_group": "formal",
+  "mechanism_tags": [],
+  "policy_category": "Chính thức hóa",
+  "policy_description": "Bắt buộc hóa đơn điện tử khởi tạo từ máy tính tiền, kết nối dữ liệu với cơ quan thuế với hộ kinh doanh doanh thu ≥ 1 tỷ đồng/năm bán lẻ, dịch vụ tiêu dùng (từ 1/6/2025); áp dụng cho bán hàng trực tiếp tới người tiêu dùng.",
+  "regulated_variable": "Nghĩa vụ hóa đơn, kết nối dữ liệu",
+  "applicable_subjects": [
+   "Doanh nghiệp, hộ kinh doanh bán hàng trực tiếp tới người tiêu dùng"
+  ],
+  "applicable_conditions": [
+   "Hộ kinh doanh: doanh thu > 1 tỷ đồng/năm (NĐ 141/2026)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2025-06-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd70-2025",
+   "nd254-2026",
+   "nd141-2026"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "ecom-tax",
+  "policy_name": "Sàn TMĐT khấu trừ, nộp thuế thay người bán",
+  "short_name": "Khấu trừ thuế qua sàn",
+  "mechanism_group": "ecom",
+  "mechanism_tags": [
+   "formal"
+  ],
+  "policy_category": "Thương mại điện tử",
+  "policy_description": "Nền tảng TMĐT trong nước và nước ngoài có chức năng thanh toán khấu trừ, nộp thay thuế GTGT, TNCN của hộ, cá nhân bán hàng trên sàn.",
+  "regulated_variable": "Tỷ lệ khấu trừ (% doanh thu giao dịch)",
+  "applicable_subjects": [
+   "Nền tảng TMĐT, nền tảng số có chức năng thanh toán",
+   "Hộ, cá nhân kinh doanh trên nền tảng"
+  ],
+  "applicable_conditions": [
+   "Nền tảng không có chức năng thanh toán không khấu trừ"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2025-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd117-2025"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "low-value-import",
+  "policy_name": "Hàng nhập khẩu giá trị thấp qua chuyển phát nhanh, sàn TMĐT",
+  "short_name": "Hàng nhập khẩu giá trị thấp",
+  "mechanism_group": "ecom",
+  "mechanism_tags": [
+   "tax"
+  ],
+  "policy_category": "Thương mại điện tử",
+  "policy_description": "Từ 18/2/2025 bỏ miễn thuế với hàng nhập khẩu ≤ 1 triệu đồng gửi qua chuyển phát nhanh. Từ 1/3/2027 hàng mua qua sàn TMĐT ≤ 1 triệu đồng/đơn được miễn thuế nhập khẩu, tối đa 48 triệu đồng/người mua/năm (NĐ 417/2026).",
+  "regulated_variable": "Ngưỡng miễn thuế nhập khẩu",
+  "applicable_subjects": [
+   "Hàng hóa nhập khẩu qua dịch vụ chuyển phát nhanh, giao dịch qua sàn TMĐT"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2025-02-18",
+  "expiry_date": null,
+  "document_ids": [
+   "qd01-2025",
+   "nd417-2026"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "min-wage",
+  "policy_name": "Lương tối thiểu vùng",
+  "short_name": "Lương tối thiểu vùng",
+  "mechanism_group": "cost",
+  "mechanism_tags": [
+   "income"
+  ],
+  "policy_category": "Tiền lương",
+  "policy_description": "Mức lương thấp nhất trả cho người lao động làm việc theo hợp đồng lao động, chia 4 vùng theo địa bàn; tính theo tháng và theo giờ.",
+  "regulated_variable": "Lương tối thiểu tháng, giờ (đồng)",
+  "applicable_subjects": [
+   "Doanh nghiệp, hộ kinh doanh, cá nhân sử dụng lao động theo hợp đồng lao động"
+  ],
+  "applicable_conditions": [
+   "Mức áp dụng theo địa bàn hoạt động của người sử dụng lao động (vùng I–IV)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd293-2025",
+   "nd399-2026",
+   "nd74-2024",
+   "nd38-2022"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "base-salary",
+  "policy_name": "Lương cơ sở",
+  "short_name": "Lương cơ sở",
+  "mechanism_group": "income",
+  "mechanism_tags": [],
+  "policy_category": "Tiền lương",
+  "policy_description": "Mức làm căn cứ tính lương, phụ cấp của cán bộ, công chức, viên chức, lực lượng vũ trang; khác đối tượng với lương tối thiểu vùng.",
+  "regulated_variable": "Lương cơ sở (đồng/tháng)",
+  "applicable_subjects": [
+   "Cán bộ, công chức, viên chức, lực lượng vũ trang"
+  ],
+  "applicable_conditions": [
+   "Làm căn cứ tính trần lương đóng bảo hiểm xã hội (20 lần lương cơ sở)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd161-2026",
+   "nd73-2024",
+   "nd24-2023"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "social-ins",
+  "policy_name": "Bảo hiểm xã hội, y tế, thất nghiệp bắt buộc",
+  "short_name": "BHXH, BHYT, BHTN",
+  "mechanism_group": "cost",
+  "mechanism_tags": [],
+  "policy_category": "Bảo hiểm bắt buộc",
+  "policy_description": "Tỷ lệ đóng bảo hiểm bắt buộc tính trên tiền lương tháng đóng bảo hiểm của người lao động.",
+  "regulated_variable": "Tỷ lệ đóng (% tiền lương)",
+  "applicable_subjects": [
+   "Người sử dụng lao động",
+   "Người lao động có hợp đồng từ 1 tháng"
+  ],
+  "applicable_conditions": [
+   "Từ 1/1/2026 lao động nước ngoài không thuộc diện đóng BHTN"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2025-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat41-2024"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "gold",
+  "policy_name": "Quản lý thị trường vàng",
+  "short_name": "Quản lý vàng",
+  "mechanism_group": "supply",
+  "mechanism_tags": [],
+  "policy_category": "Ngành hàng: vàng, trang sức",
+  "policy_description": "Bỏ độc quyền Nhà nước về sản xuất vàng miếng và xuất nhập khẩu vàng nguyên liệu; cấp phép có điều kiện cho doanh nghiệp, ngân hàng; vàng trang sức không còn là ngành nghề kinh doanh có điều kiện (từ 16/10/2026).",
+  "regulated_variable": "Quyền sản xuất vàng miếng, nhập khẩu vàng nguyên liệu, giấy phép trang sức, ngưỡng thanh toán không dùng tiền mặt",
+  "applicable_subjects": [
+   "Ngân hàng thương mại",
+   "Doanh nghiệp kinh doanh vàng miếng",
+   "Doanh nghiệp sản xuất, kinh doanh vàng trang sức, mỹ nghệ"
+  ],
+  "applicable_conditions": [
+   "Sản xuất vàng miếng: có giấy phép kinh doanh mua bán vàng miếng; vốn điều lệ ≥ 1.000 tỷ đồng (doanh nghiệp) hoặc ≥ 50.000 tỷ đồng (ngân hàng)",
+   "Nhập khẩu vàng nguyên liệu: hạn mức hằng năm và giấy phép từng lần"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2025-10-10",
+  "expiry_date": null,
+  "document_ids": [
+   "nd232-2025",
+   "nd390-2026",
+   "tt34-2025",
+   "nd24-2012"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "pharma",
+  "policy_name": "Bán lẻ thuốc, chuỗi nhà thuốc",
+  "short_name": "Quản lý dược phẩm",
+  "mechanism_group": "supply",
+  "mechanism_tags": [
+   "ecom"
+  ],
+  "policy_category": "Ngành hàng: dược phẩm",
+  "policy_description": "Luật Dược sửa đổi công nhận chuỗi nhà thuốc là loại hình kinh doanh dược; cho phép bán lẻ thuốc không kê đơn qua thương mại điện tử; kê khai giá bán buôn dự kiến trước khi lưu hành.",
+  "regulated_variable": "Phạm vi bán thuốc trực tuyến, loại hình chuỗi nhà thuốc, kê khai giá",
+  "applicable_subjects": [
+   "Cơ sở bán lẻ thuốc",
+   "Cơ sở kinh doanh chuỗi nhà thuốc",
+   "Cơ sở đăng ký, nhập khẩu thuốc"
+  ],
+  "applicable_conditions": [
+   "Bán trực tuyến: chỉ thuốc không kê đơn, trừ thuốc kiểm soát đặc biệt và danh mục hạn chế bán lẻ; thuốc kê đơn chỉ khi có dịch nhóm A cách ly",
+   "Bán qua sàn TMĐT, ứng dụng hoặc website có chức năng đặt hàng; có tư vấn và giao hàng"
+  ],
+  "exemptions": [
+   "Thuốc phải kiểm soát đặc biệt",
+   "Thuốc thuộc danh mục hạn chế bán lẻ"
+  ],
+  "legal_status": "in_force",
+  "effective_date": "2025-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat44-2024",
+   "nd163-2025"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "food-safety",
+  "policy_name": "An toàn thực phẩm: công bố sản phẩm",
+  "short_name": "An toàn thực phẩm",
+  "mechanism_group": "supply",
+  "mechanism_tags": [],
+  "policy_category": "Ngành hàng: thực phẩm, FMCG",
+  "policy_description": "Tự công bố sản phẩm thực phẩm theo Nghị định 15/2018; Nghị định 46/2026 thay thế đã bị ngưng hiệu lực tới khi Luật An toàn thực phẩm sửa đổi có hiệu lực (dự kiến thông qua kỳ họp 5/2027).",
+  "regulated_variable": "Thủ tục công bố, đăng ký sản phẩm",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân sản xuất, nhập khẩu thực phẩm"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2018-02-02",
+  "expiry_date": null,
+  "document_ids": [
+   "nd15-2018",
+   "nd46-2026",
+   "nq15-2026"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "consumer",
+  "policy_name": "Bảo vệ quyền lợi người tiêu dùng",
+  "short_name": "Bảo vệ người tiêu dùng",
+  "mechanism_group": "ecom",
+  "mechanism_tags": [
+   "supply"
+  ],
+  "policy_category": "Cạnh tranh, người tiêu dùng",
+  "policy_description": "Nghĩa vụ của tổ chức, cá nhân kinh doanh và nền tảng số với người tiêu dùng: thông tin hàng hóa, hợp đồng, bảo hành, xử lý khiếu nại.",
+  "regulated_variable": "Nghĩa vụ thông tin, bảo hành, giải quyết khiếu nại",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân kinh doanh hàng hóa, dịch vụ",
+   "Chủ quản nền tảng số trung gian"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2024-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat19-2023"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "ecom-law",
+  "policy_name": "Luật Thương mại điện tử và nghị định hướng dẫn",
+  "short_name": "Quản lý TMĐT",
+  "mechanism_group": "ecom",
+  "mechanism_tags": [],
+  "policy_category": "Thương mại điện tử",
+  "policy_description": "Định danh người bán, người livestream; trách nhiệm của nền tảng trong nước và nước ngoài (hiện diện, đăng ký, ký quỹ); lưu trữ dữ liệu giao dịch.",
+  "regulated_variable": "Nghĩa vụ định danh, đăng ký, ký quỹ, lưu trữ",
+  "applicable_subjects": [
+   "Người bán trên nền tảng",
+   "Người livestream, tiếp thị liên kết",
+   "Nền tảng TMĐT trong nước",
+   "Nền tảng TMĐT nước ngoài có giao dịch với người mua Việt Nam"
+  ],
+  "applicable_conditions": [
+   "Nền tảng nước ngoài ≥ 100.000 giao dịch/năm với người mua Việt Nam phải đăng ký trong 60 ngày",
+   "Định danh người bán, người livestream áp dụng từ 1/1/2027",
+   "Nền tảng đang hoạt động được chuyển tiếp tới 30/6/2027"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-07-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat122-2025",
+   "nd248-2026",
+   "nd85-2021"
+  ],
+  "last_verified_date": "2026-12-01"
+ }
+]

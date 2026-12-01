@@ -62,7 +62,7 @@ try { for(const sector of SECTORS){
  }else if(sector==='Ban-le'){
   assert.deepEqual(await p.locator('#pane-mt2 .pp-nav .pp-tab').allTextContents(),['01Toàn ngành','02Bán lẻ hiện đại & điện máy','03Trang sức','04Hàng tiêu dùng nhanh','05Chính sách & thuế']);
   await p.locator('#rf-mt2-modern-tab').click();assert.equal(await p.locator('#rf-mt2-modern [data-block-id="bl-15"]').isVisible(),true);assert.ok(await p.locator('#chStoreRev svg, #chStoreRev canvas').count()>0);
-  await p.locator('#rf-mt2-fmcg-tab').focus();await p.keyboard.press('ArrowRight');assert.equal(await p.locator('#rf-mt2-policy [data-block-id="bl-52"] .rf-tl').isVisible(),true);
+  await p.locator('#rf-mt2-policy-tab').click();assert.equal(await p.locator('#rf-mt2-policy .pm-card').count(),6,'Policy Monitor: 6 nhóm cơ chế');
   await p.goBack();assert.equal(await p.locator('#rf-mt2-modern').isVisible(),true,'Back quay lại mục trước');
   for(const [h,id] of [['#mt4','#rf-mt2-policy'],['#mt3','#rf-mt2-fmcg'],['#mt6','#rf-mt14-listed'],['?section=policy','#rf-mt2-policy']]){await p.goto(base+sector+'/'+h);await p.waitForFunction(()=>document.documentElement.dataset.rfReady==='1');assert.equal(await p.locator(id).isVisible(),true,h+' link cũ');}
   await p.goto(base+sector+'/');await p.waitForSelector('body[data-editorial-ready="true"]');

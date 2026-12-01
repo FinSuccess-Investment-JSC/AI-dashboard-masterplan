@@ -280,23 +280,9 @@ if(document.getElementById('chGoldGap')){
  sourceLine('chGoldGap',[LK.vov],'11/10/2026','Một ngày đã đối chiếu, không phải chuỗi. Tự tính: 4.152 USD/oz × 26.070 đ/USD × 1,2057 oz/lượng = 130,5; bài nguồn ghi 131,7 (chênh 1,2 triệu, bài không nêu cách quy đổi). Chênh SJC − thế giới: +13,1 (bài) hoặc +14,3 (tự tính).',false);
  insight('chGoldGap','Chênh lệch trong nước – thế giới là phần PNJ trả thêm khi mua vàng nguyên liệu trong nước; nếu được nhập vàng (Nghị định 232/2025), chênh lệch thu hẹp giúp biên trang sức nhưng giảm lãi mảng vàng 24K. Kiểm tiếp quyết định cấp phép nhập khẩu vàng cho PNJ và chuỗi XAU/USD, tỷ giá theo ngày để dựng chuỗi chênh lệch.');
 }
-// Chính sách: timeline thẻ sự kiện + lộ trình thuế suất
-const POLICY=[
- {d:'2025-02-18',name:'QĐ 01/2025/QĐ-TTg',st:'Đã ban hành',what:'Áp VAT với hàng nhập khẩu dưới 1 triệu đồng qua chuyển phát nhanh',who:'MWG · FRT · DGW',v:'Giá bán tương đối so với hàng xuyên biên giới',url:'https://vneconomy.vn/hang-hoa-tren-cac-san-thuong-mai-co-kha-nang-tang-gia-sau-chinh-sach-ngung-mien-thue-nhap-khau.htm'},
- {d:'2025-10-10',name:'Nghị định 232/2025 (sửa NĐ 24)',st:'Đã ban hành',what:'Bỏ độc quyền sản xuất vàng miếng; doanh nghiệp đủ điều kiện được sản xuất, nhập khẩu vàng',who:'PNJ',v:'Giá vốn vàng nguyên liệu, chênh lệch trong nước – thế giới',url:'https://vov.vn/thi-truong/gia-vang/chinh-thuc-xoa-bo-co-che-nha-nuoc-doc-quyen-san-xuat-vang-mieng-post1236837.vov'},
- {d:'2026-01-01',name:'Lương tối thiểu vùng (NĐ 293/2025)',st:'Đã ban hành',what:'+7,2%; vùng I 5.310.000 đ/tháng',who:'Cả ngành',v:'Sức mua · chi phí nhân công chuỗi',url:'https://nhadautu.vn/chinh-thuc-tang-luong-toi-thieu-vung-tu-1-1-2026-d100632.html'},
- {d:'2026-07-01',name:'Luật Thương mại điện tử',st:'Đã ban hành',what:'Nền tảng nước ngoài không hiện diện phải ký quỹ; định danh người livestream',who:'MWG · FRT · DGW',v:'Cạnh tranh giá online',url:'https://baodauthau.vn/8-noi-dung-moi-noi-bat-cua-luat-thuong-mai-dien-tu-post191869.html'},
- {d:'2026-07-01',name:'Lương cơ sở (NĐ 161/2026)',st:'Đã ban hành',what:'2,34 → 2,53 triệu đồng',who:'Cả ngành',v:'Sức mua khu vực công',url:'https://nhadautu.vn/chinh-thuc-tang-luong-co-so-len-253-trieu-dong-tu-ngay-1-7-d105043.html'},
- {d:'2026-07-01',name:'Dự thảo sửa NĐ 24 vòng 2',st:'Dự thảo',what:'Bỏ giấy phép con với vàng trang sức (dự kiến, chưa xác nhận ban hành)',who:'PNJ',v:'Chi phí tuân thủ, cạnh tranh trang sức',url:'https://vietnamfinance.vn/sua-doi-nghi-dinh-24-nhieu-thay-doi-ve-san-xuat-kinh-doanh-vang-trang-suc-d145528.html'},
- {d:'2026-12-31',name:'Hết giảm 2% VAT (NQ Quốc hội 17/6/2025)',st:'Đã ban hành',what:'Từ 1/1/2027 nhiều hàng hóa, dịch vụ trở lại 10%',who:'Cả ngành',v:'Giá bán cuối cùng, sức mua',url:'https://baodauthau.vn/quoc-hoi-thong-qua-giam-2-thue-vat-voi-nhieu-hang-hoa-dich-vu-den-het-nam-2026-post180339.html'},
- {d:'2027-01-01',name:'TTĐB nước giải khát có đường',st:'Đã ban hành',what:'Đường >5 g/100 ml: 8% từ 2027, 10% từ 2028',who:'MSN · QNS',v:'Giá bán, sản lượng nước giải khát',url:'https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm'}];
-const pt=document.getElementById('policyTimeline');
-if(pt){
- const today=new Date().toISOString().slice(0,10),dd=d=>d.slice(8,10)+'/'+d.slice(5,7)+'/'+d.slice(0,4);
- pt.innerHTML='<ol class="rf-tl">'+POLICY.slice().sort((a,b)=>a.d<b.d?-1:1).map(p=>`<li class="${p.st==='Dự thảo'?'draft':''} ${p.d<today?'past':'next'}"><time datetime="${p.d}">${p.d==='2030-12-31'?'đến 31/12/2030':p.d==='2026-12-31'?'hết 31/12/2026':dd(p.d)}</time><div class="rf-ev"><div class="rf-ev-h"><b>${esc(p.name)}</b><span class="rf-st${p.st==='Dự thảo'?' draft':''}">${p.st==='Dự thảo'?'○ ':'● '}${esc(p.st)}</span></div><p>${esc(p.what)}</p><dl><dt>Doanh nghiệp</dt><dd>${esc(p.who)}</dd><dt>Biến cần theo dõi</dt><dd>${esc(p.v)}</dd></dl><a href="${p.url}" target="_blank" rel="noopener">Nguồn ↗</a></div></li>`).join('')+'</ol>';
- pwSrc('policyTimeline',[['Văn bản và bài nguồn ở từng thẻ','#rf-q-docs']]);
- pt.after(make('div','source-note','Mốc là ngày hiệu lực; "hết 31/12/2026" là ngày cuối còn hiệu lực. Thuế TTĐB bia, lệ phí trước bạ ô tô ở dashboard Bia, Ô tô – Xe máy.'));
-}
+// Chính sách: 01/12/2026 thay timeline thẻ + bảng văn bản bằng Policy Monitor (app/policy-monitor.js, app/retail-policy.js)
+// đọc database data/retail-policy.js. Mốc ngày (đã ban hành) công bố cho dòng "Dữ liệu mới nhất" của sub-tab.
+const POLICY=((window.RETAIL_POLICY_DB||{}).milestones||[]).filter(m=>m.legal_status!=='draft').map(m=>({d:m.milestone_date,name:m.milestone_label}));
 // Tài chính ngành: Σ theo nhóm (không trùng sở hữu giữa các mã trong rổ)
 const FG=[['Bán lẻ hiện đại & điện máy',['MWG','FRT','DGW','PET'],C.navy],['Trang sức',['PNJ'],C.gold],['Hàng tiêu dùng nhanh',['MSN','KDC'],C.plum]];
 if(CQ_?.quarters?.length&&document.getElementById('chFinRev')){

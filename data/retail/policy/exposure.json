@@ -1,0 +1,1378 @@
+[
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Hộ tính thuế theo tỷ lệ % doanh thu: giảm 20% mức tỷ lệ",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sản phẩm CNTT được giảm từ 1/7/2025 (NĐ 174/2025)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "unknown",
+  "applicable_conditions": "Kinh doanh vàng bạc tính GTGT trực tiếp trên giá trị gia tăng; văn bản đã rà không nêu riêng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Thuốc chịu thuế suất 5%, không thuộc diện giảm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Bia, rượu (chịu TTĐB) không được giảm; hàng chịu 5% không thuộc diện giảm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Theo nhóm hàng bán",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Theo nhóm hàng; hàng chịu TTĐB không được giảm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Điều hòa trên 24.000 đến 90.000 BTU, khi doanh nghiệp sản xuất hoặc nhập khẩu",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "SAB",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sản xuất, nhập khẩu bia, rượu; nước giải khát có đường > 5 g/100 ml từ 2027",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "ecommerce",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi nhập khẩu hàng chịu TTĐB",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Chủ hộ, người lao động có thu nhập chịu thuế",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-deduction",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Người lao động có thu nhập tiền lương chịu thuế",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-law",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Khấu trừ thuế TNCN từ tiền lương người lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Cá nhân cư trú có thu nhập kinh doanh",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Doanh nghiệp, hộ có doanh thu ≤ 10 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Doanh nghiệp, hộ có doanh thu ≤ 10 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Doanh nghiệp, hộ có doanh thu ≤ 10 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Doanh nghiệp, hộ có doanh thu ≤ 10 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Doanh nghiệp, hộ có doanh thu ≤ 10 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "ecommerce",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Cá nhân bán hàng online có thu nhập kinh doanh",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pit-cit-cut",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Doanh nghiệp, hộ có doanh thu ≤ 10 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Tiệm vàng đăng ký hộ kinh doanh",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Nhà thuốc đăng ký hộ kinh doanh",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "ecommerce",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Hộ, cá nhân bán hàng online",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "hkd-tax",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Hộ doanh thu > 1 tỷ đồng/năm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán trực tiếp tới người tiêu dùng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Theo quy mô doanh thu người bán",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "einvoice",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán trực tiếp tới người tiêu dùng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Hộ bán thêm qua sàn TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "ecommerce",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Hộ, cá nhân bán trên sàn có chức năng thanh toán; sàn khấu trừ thay",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-tax",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "ecommerce",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Hàng nhập khẩu qua chuyển phát nhanh, giao dịch qua sàn TMĐT xuyên biên giới",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "low-value-import",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi hộ kinh doanh thuê lao động theo hợp đồng lao động",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi có người lao động thuộc diện đóng bắt buộc",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "social-ins",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Mua bán vàng miếng cần giấy phép; vàng trang sức không còn điều kiện kinh doanh từ 16/10/2026",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "ecommerce",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "gold",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "modern",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "fmcg",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Chỉ thuốc không kê đơn, qua sàn/ứng dụng/website có đặt hàng của cơ sở bán lẻ thuốc",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "pharma",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi kinh doanh thực phẩm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Kinh doanh thực phẩm đã công bố; nhãn hàng riêng phải tự công bố",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "electronics",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "jewelry",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "pharma",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán thực phẩm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "distribution",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi nhập khẩu thực phẩm",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "consumer",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "traditional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "modern",
+  "business_model": "Bách Hóa Xanh (MWG), WinMart/WinMart+ (MSN qua WinCommerce)",
+  "tickers": [
+   "MWG",
+   "MSN"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "electronics",
+  "business_model": "Thế Giới Di Động, Điện Máy Xanh (MWG), FPT Shop (FRT), phân phối ICT (DGW, PET)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "jewelry",
+  "business_model": "Chuỗi trang sức PNJ",
+  "tickers": [
+   "PNJ"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "pharma",
+  "business_model": "Long Châu (FRT), An Khang (MWG)",
+  "tickers": [
+   "FRT",
+   "MWG"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "fmcg",
+  "business_model": "Masan Consumer, Masan Beverage (MSN), Vinamilk (VNM), Sabeco (SAB), Quảng Ngãi (QNS), Kido (KDC)",
+  "tickers": [
+   "MSN",
+   "VNM",
+   "SAB",
+   "QNS",
+   "KDC"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "ecommerce",
+  "business_model": "Kênh bán online của chuỗi (website, ứng dụng)",
+  "tickers": [
+   "MWG",
+   "FRT",
+   "DGW",
+   "PNJ"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ecom-law",
+  "subsector_id": "distribution",
+  "business_model": "Digiworld (DGW), Petrosetco (PET)",
+  "tickers": [
+   "DGW",
+   "PET"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán hàng qua website, ứng dụng hoặc nền tảng TMĐT",
+  "legal_basis": null
+ }
+]

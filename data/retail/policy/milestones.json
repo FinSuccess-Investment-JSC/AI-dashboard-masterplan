@@ -1,0 +1,402 @@
+[
+ {
+  "milestone_id": "m-vat-2022",
+  "policy_id": "vat-cut",
+  "milestone_type": "apply",
+  "milestone_date": "2022-02-01",
+  "milestone_label": "Giảm VAT 10% → 8% (đợt 1)",
+  "parameter_value": "8%",
+  "legal_document_id": "nd15-2022",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-2023",
+  "policy_id": "vat-cut",
+  "milestone_type": "apply",
+  "milestone_date": "2023-07-01",
+  "milestone_label": "Giảm VAT lại từ H2/2023",
+  "parameter_value": "8%",
+  "legal_document_id": "nd44-2023",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-2025b",
+  "policy_id": "vat-cut",
+  "milestone_type": "apply",
+  "milestone_date": "2025-07-01",
+  "milestone_label": "NQ 204/2025: giảm tới 31/12/2026, thêm CNTT, hóa chất",
+  "parameter_value": "8%",
+  "legal_document_id": "nq204-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-end",
+  "policy_id": "vat-cut",
+  "milestone_type": "end_incentive",
+  "milestone_date": "2026-12-31",
+  "milestone_label": "Hết giảm 2% VAT theo NQ 204/2025",
+  "parameter_value": "10% từ 1/1/2027 nếu không gia hạn",
+  "legal_document_id": "nq204-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-2026",
+  "policy_id": "excise",
+  "milestone_type": "effective",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Luật Thuế TTĐB 2025 có hiệu lực",
+  "parameter_value": "Bia 65%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-2027",
+  "policy_id": "excise",
+  "milestone_type": "step",
+  "milestone_date": "2027-01-01",
+  "milestone_label": "TTĐB bia 70%; nước giải khát có đường 8%",
+  "parameter_value": "Bia 70% · NGK 8%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-2028",
+  "policy_id": "excise",
+  "milestone_type": "step",
+  "milestone_date": "2028-01-01",
+  "milestone_label": "TTĐB bia 75%; nước giải khát có đường 10%",
+  "parameter_value": "Bia 75% · NGK 10%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-2029",
+  "policy_id": "excise",
+  "milestone_type": "step",
+  "milestone_date": "2029-01-01",
+  "milestone_label": "TTĐB bia 80%",
+  "parameter_value": "Bia 80%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-2030",
+  "policy_id": "excise",
+  "milestone_type": "step",
+  "milestone_date": "2030-01-01",
+  "milestone_label": "TTĐB bia 85%",
+  "parameter_value": "Bia 85%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-2031",
+  "policy_id": "excise",
+  "milestone_type": "step",
+  "milestone_date": "2031-01-01",
+  "milestone_label": "TTĐB bia 90%",
+  "parameter_value": "Bia 90%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt-ev",
+  "policy_id": "excise",
+  "milestone_type": "change",
+  "milestone_date": "2026-04-24",
+  "milestone_label": "Giữ thuế TTĐB ô tô điện tới hết 2030",
+  "parameter_value": null,
+  "legal_document_id": "luat09-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-pit-ded",
+  "policy_id": "pit-deduction",
+  "milestone_type": "apply",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Giảm trừ gia cảnh 15,5 / 6,2 triệu đồng",
+  "parameter_value": "15,5 / 6,2 triệu",
+  "legal_document_id": "nq110-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-pit-law",
+  "policy_id": "pit-law",
+  "milestone_type": "effective",
+  "milestone_date": "2026-07-01",
+  "milestone_label": "Luật Thuế TNCN 2025 có hiệu lực (5 bậc)",
+  "parameter_value": "5 bậc",
+  "legal_document_id": "luat109-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-pit-cut",
+  "policy_id": "pit-cit-cut",
+  "milestone_type": "effective",
+  "milestone_date": "2026-08-24",
+  "milestone_label": "NQ 43/2026: giảm 30% thuế TNCN, TNDN",
+  "parameter_value": "−30%",
+  "legal_document_id": "nq43-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-hkd-khoan",
+  "policy_id": "hkd-tax",
+  "milestone_type": "apply",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Bỏ thuế khoán, hộ kinh doanh tự kê khai",
+  "parameter_value": null,
+  "legal_document_id": "nq198-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-hkd-68",
+  "policy_id": "hkd-tax",
+  "milestone_type": "effective",
+  "milestone_date": "2026-03-05",
+  "milestone_label": "NĐ 68/2026 về thuế hộ kinh doanh",
+  "parameter_value": "ngưỡng 500 triệu",
+  "legal_document_id": "nd68-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-hkd-141",
+  "policy_id": "hkd-tax",
+  "milestone_type": "change",
+  "milestone_date": "2026-04-29",
+  "milestone_label": "NĐ 141/2026 nâng ngưỡng lên 1 tỷ đồng",
+  "parameter_value": "ngưỡng 1 tỷ",
+  "legal_document_id": "nd141-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-qlt",
+  "policy_id": "hkd-tax",
+  "milestone_type": "effective",
+  "milestone_date": "2026-07-01",
+  "milestone_label": "Luật Quản lý thuế 2025 có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "luat108-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-hd-70",
+  "policy_id": "einvoice",
+  "milestone_type": "apply",
+  "milestone_date": "2025-06-01",
+  "milestone_label": "Bắt buộc HĐĐT máy tính tiền với hộ ≥ 1 tỷ",
+  "parameter_value": null,
+  "legal_document_id": "nd70-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-hd-254",
+  "policy_id": "einvoice",
+  "milestone_type": "effective",
+  "milestone_date": "2026-07-01",
+  "milestone_label": "NĐ 254/2026 về hóa đơn, chứng từ",
+  "parameter_value": null,
+  "legal_document_id": "nd254-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ectax",
+  "policy_id": "ecom-tax",
+  "milestone_type": "apply",
+  "milestone_date": "2025-07-01",
+  "milestone_label": "Sàn có thanh toán khấu trừ thuế người bán",
+  "parameter_value": "GTGT 1% + TNCN 0,5%",
+  "legal_document_id": "nd117-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-lv-2025",
+  "policy_id": "low-value-import",
+  "milestone_type": "apply",
+  "milestone_date": "2025-02-18",
+  "milestone_label": "Bỏ miễn thuế hàng ≤ 1 triệu qua chuyển phát nhanh",
+  "parameter_value": null,
+  "legal_document_id": "qd01-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-lv-2027",
+  "policy_id": "low-value-import",
+  "milestone_type": "apply",
+  "milestone_date": "2027-03-01",
+  "milestone_label": "Miễn thuế nhập khẩu đơn ≤ 1 triệu qua sàn TMĐT",
+  "parameter_value": "≤ 1 triệu/đơn",
+  "legal_document_id": "nd417-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2022",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2022-07-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 4,68 triệu",
+  "legal_document_id": "nd38-2022",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2024",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2024-07-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 4,96 triệu",
+  "legal_document_id": "nd74-2024",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2026",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 5,31 triệu",
+  "legal_document_id": "nd293-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2027-iss",
+  "policy_id": "min-wage",
+  "milestone_type": "issue",
+  "milestone_date": "2026-11-02",
+  "milestone_label": "Ban hành NĐ 399/2026",
+  "parameter_value": null,
+  "legal_document_id": "nd399-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2027",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2027-01-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 5,70 triệu",
+  "legal_document_id": "nd399-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-bs-2024",
+  "policy_id": "base-salary",
+  "milestone_type": "change",
+  "milestone_date": "2024-07-01",
+  "milestone_label": "Lương cơ sở 2,34 triệu",
+  "parameter_value": "2,34 triệu",
+  "legal_document_id": "nd73-2024",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-bs-2026",
+  "policy_id": "base-salary",
+  "milestone_type": "change",
+  "milestone_date": "2026-07-01",
+  "milestone_label": "Lương cơ sở 2,53 triệu",
+  "parameter_value": "2,53 triệu",
+  "legal_document_id": "nd161-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-si-2025",
+  "policy_id": "social-ins",
+  "milestone_type": "effective",
+  "milestone_date": "2025-07-01",
+  "milestone_label": "Luật BHXH 2024 có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "luat41-2024",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-g-232",
+  "policy_id": "gold",
+  "milestone_type": "effective",
+  "milestone_date": "2025-10-10",
+  "milestone_label": "Bỏ độc quyền vàng miếng (NĐ 232/2025)",
+  "parameter_value": null,
+  "legal_document_id": "nd232-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-g-390",
+  "policy_id": "gold",
+  "milestone_type": "change",
+  "milestone_date": "2026-10-16",
+  "milestone_label": "Trang sức hết điều kiện kinh doanh; ngưỡng 5 triệu (NĐ 390/2026)",
+  "parameter_value": null,
+  "legal_document_id": "nd390-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-g-quota",
+  "policy_id": "gold",
+  "milestone_type": "apply",
+  "milestone_date": "2026-12-15",
+  "milestone_label": "NHNN phân bổ hạn mức nhập khẩu vàng năm 2027",
+  "parameter_value": null,
+  "legal_document_id": "tt34-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ph-2025",
+  "policy_id": "pharma",
+  "milestone_type": "effective",
+  "milestone_date": "2025-07-01",
+  "milestone_label": "Luật Dược sửa đổi có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "luat44-2024",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-fs-46",
+  "policy_id": "food-safety",
+  "milestone_type": "change",
+  "milestone_date": "2026-04-06",
+  "milestone_label": "Ngưng hiệu lực NĐ 46/2026, áp dụng lại NĐ 15/2018",
+  "parameter_value": null,
+  "legal_document_id": "nq15-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-cp-2024",
+  "policy_id": "consumer",
+  "milestone_type": "effective",
+  "milestone_date": "2024-07-01",
+  "milestone_label": "Luật Bảo vệ quyền lợi người tiêu dùng 2023",
+  "parameter_value": null,
+  "legal_document_id": "luat19-2023",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ec-law",
+  "policy_id": "ecom-law",
+  "milestone_type": "effective",
+  "milestone_date": "2026-07-01",
+  "milestone_label": "Luật TMĐT và NĐ 248/2026 có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "nd248-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ec-id",
+  "policy_id": "ecom-law",
+  "milestone_type": "apply",
+  "milestone_date": "2027-01-01",
+  "milestone_label": "Bắt đầu định danh người bán, người livestream",
+  "parameter_value": null,
+  "legal_document_id": "nd248-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ec-trans",
+  "policy_id": "ecom-law",
+  "milestone_type": "end_incentive",
+  "milestone_date": "2027-06-30",
+  "milestone_label": "Hết chuyển tiếp cho nền tảng đang hoạt động",
+  "parameter_value": null,
+  "legal_document_id": "nd248-2026",
+  "legal_status": "in_force"
+ }
+]
