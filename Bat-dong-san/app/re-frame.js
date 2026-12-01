@@ -27,7 +27,7 @@ const HIDE_SEL = ['.business-models'];  // 26/11/2026: người dùng bỏ thẻ
 /* ---------- Cây tab ---------- */
 // Tổng quan ngành: thanh .ov-nav đánh số từ 00 (như Điện). Doanh nghiệp niêm yết (bds-03) sang Tài chính ngành › 02.
 const OV = [
-  {k: 'map', t: 'Bản đồ ngành', s: 'Chuỗi giá trị, khung pháp lý', d: 'Quỹ đất → pháp lý → vốn → xây dựng → bán hàng → bàn giao, mỗi khâu gắn mã niêm yết và văn bản pháp lý.', sel: ['.research-roadmap', '.value-chain-card'], ids: ['bds-01']},
+  {k: 'map', t: 'Bản đồ ngành', s: 'Chuỗi giá trị, bản đồ dự án', d: 'Quỹ đất → pháp lý → vốn → xây dựng → bán hàng → bàn giao, mỗi khâu gắn mã niêm yết và văn bản pháp lý.', sel: ['.research-roadmap', '.value-chain-card'], ids: ['bds-01']},
   {k: 'model', t: 'Mô hình kinh doanh', s: 'Vòng đời tiền dự án, mô hình từng mã', d: 'Doanh nghiệp kiếm tiền từ đâu, tiền đi qua BCTC thế nào; các mã khác nhau ở quỹ đất và nguồn vốn.', ids: [], rest: true},
   {k: 'cycle', t: 'Triển vọng', s: 'Vị trí trong chu kỳ', d: 'Giá, thanh khoản và vốn đang ở đâu trong chu kỳ nhà ở.', ids: ['bds-02']},
 ];
@@ -52,12 +52,14 @@ const PICT = [
     {q: 'Kinh doanh BĐS đóng góp vào GDP đang tăng hay chậm lại?', id: 're-q-gdp', main: ['bds-04']},
     {grp: 'Vốn ngoại'},
     {q: 'Vốn FDI đăng ký vào BĐS tăng hay giảm so với cùng kỳ?', id: 're-q-fdi', main: ['bds-05'], sup: ['bds-05c'], more: ['bds-05d']},
-    {q: 'Dự án FDI lớn nào đang vào BĐS?', id: 're-q-fdi-proj', main: ['bds-05b']},
     {grp: 'Nhịp chỉ báo'},
     {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 're-q-heat', main: ['.fsv-heat']},
     {grp: 'Cung – cầu cả nước'},
     LINK('#re-q-tx', 'Giao dịch, giá & tồn kho › 4.1', 'Giao dịch thành công và tồn kho cả nước', 'Số Bộ Xây dựng theo quý: giao dịch căn hộ, nhà riêng lẻ, đất nền; tồn kho chủ đầu tư'),
     LINK('#re-q-launch', 'Nguồn cung & mở bán › 3.1', 'Căn hộ mở bán mới ở Hà Nội, TP.HCM', 'Số căn mở bán theo quý (CBRE), so sánh các nguồn'),
+    // 02/12/2026 (người dùng): bảng dự án FDI lớn xuống cuối tab.
+    {grp: 'Dự án FDI lớn'},
+    {q: 'Dự án FDI lớn nào đang vào BĐS?', id: 're-q-fdi-proj', main: ['bds-05b']},
   ]},
   {k: 'input', t: 'Đất, vốn & chi phí', d: 'Đầu vào của một dự án: hạ tầng mở quỹ đất, chi phí và nguồn vốn vay, giá vật liệu xây dựng.', kpis: ['spk-refi', 'spk-maturity', 'spk-late', 'spk-steel'],
     flow: [['land', 'Đất', 'Hạ tầng mở quỹ đất, bảng giá đất'], ['capital', 'Vốn', 'Lãi suất, tín dụng, trái phiếu'], ['cost', 'Chi phí xây dựng', 'Giá thép, xi măng']], items: [
