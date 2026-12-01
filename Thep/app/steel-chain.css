@@ -34,3 +34,8 @@
 :root[data-theme=dark] .sc-cell{border-color:#5a3236}
 @media (max-width:1100px){.sc-grid,.sc-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.sc-cols,.sc-band{grid-template-columns:minmax(0,1fr)}.sc-band .sc-b{clip-path:none;border-radius:6px}}
+/* 01/12/2026: nút Quý | Năm của chart 3.2 Sản lượng bán hàng HRC (steel-dashboard.js). */
+.ct-switch .hrc-seg{display:inline-flex;margin-right:8px;border:1px solid var(--fs-line,#dce5ed);border-radius:999px;padding:2px;background:#fff}
+.ct-switch .hrc-seg button{border:0;min-height:24px;padding:2px 12px}
+.ct-switch .hrc-seg button[aria-pressed="true"]{background:var(--fs-navy,#1D2678);color:#fff}
+#chHrcSales .ct-canvas{min-height:340px!important}

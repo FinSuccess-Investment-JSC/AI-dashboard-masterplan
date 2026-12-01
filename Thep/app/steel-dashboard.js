@@ -201,7 +201,7 @@ if(document.getElementById('chHpgVol')){
  sourceLine('chHpgVol',[['Hòa Phát · 9T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-ban-hon-10-3-trieu-tan-thep-trong-9-thang-tang-39-so-voi-cung-ky-nam-truoc.html'],['Hòa Phát · 6T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-san-xuat-7-trieu-tan-thep-trong-nua-dau-nam-2026-tang-36-so-voi-cung-ky-2025.html'],['Hòa Phát · Q1/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-dat-9-056-ty-dong-loi-nhuan-sau-thue-quy-1-tang-170-so-voi-cung-ky.html'],SRC.customs],'Q3/2026','Tin Hòa Phát làm tròn ("hơn 1,3", "trên 2 triệu tấn"); phôi Q1, Q2 suy từ tổng bán hàng trừ HRC và thép xây dựng nên lệch làm tròn so với 9T. Nhập khẩu là giá trị USD cả nước, cộng 3 tháng, vẽ chung trục với triệu tấn chỉ để so hướng.');
  // 30/11/2026: chart riêng cho sub-tab HRC (th-17) và Tôn mạ & ống (th-18), cùng số tin Hòa Phát, không dùng thẻ dẫn sang Toàn ngành.
  const hpgSrc=[['Hòa Phát · 9T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-ban-hon-10-3-trieu-tan-thep-trong-9-thang-tang-39-so-voi-cung-ky-nam-truoc.html'],['Hòa Phát · 6T/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-san-xuat-7-trieu-tan-thep-trong-nua-dau-nam-2026-tang-36-so-voi-cung-ky-2025.html'],['Hòa Phát · Q1/2026','https://www.hoaphat.com.vn/tin-tuc/hoa-phat-dat-9-056-ty-dong-loi-nhuan-sau-thue-quy-1-tang-170-so-voi-cung-ky.html']];
- [['chHpgHrc',['HRC'],'Sản lượng bán HRC Hòa Phát'],['chHpgCoat',['Tôn mạ','Ống thép'],'Sản lượng bán tôn mạ, ống thép Hòa Phát']].forEach(([id,names,aria])=>{
+ [['chHpgCoat',['Tôn mạ','Ống thép'],'Sản lượng bán tôn mạ, ống thép Hòa Phát']].forEach(([id,names,aria])=>{
   const h=document.getElementById(id);if(!h)return;
   const m={categories:Q.map(qLabel),series:names.map(n=>({name:n,color:cols[Object.keys(vol).indexOf(n)],values:vol[n]})),unit:'',digits:3,height:240,rotateLabels:false,aria};
   const ty=names.length>1?'stack':'bar';if(window.ChartTypes)ChartTypes.mount(h,{...m,native:ty,stackable:names.length>1},()=>{h.innerHTML=ChartTypes.render(m,ty)});else barLineChart(id,m);
@@ -210,6 +210,45 @@ if(document.getElementById('chHpgVol')){
  });
  insight('chHpgVol','HRC Hòa Phát từ 1,4 lên hơn 2 triệu tấn/quý khi Dung Quất 2 chạy, còn nhập khẩu sắt thép cả nước '+signed(ytdYo(imp),0)+'% lũy kế: hàng nội thay hàng nhập là cơ chế của thuế chống bán phá giá HRC. HRC xuất khẩu chiếm 24,6% sản lượng quý 3, nên quota EU và thuế Mỹ vẫn chạm tới HPG.');
 }
+// 01/12/2026: 3.2 Sản lượng bán hàng HRC toàn ngành Việt Nam (VSA), Quý | Năm. Dữ liệu: data/steel/hrc-sales.js.
+(()=>{
+ const H=window.STEEL_HRC_SALES,host=document.getElementById('chHrcSales');if(!H||!host)return;
+ const SRC=H.sources||{},ST={derived:'Tính từ số lũy kế',approximate:'Số xấp xỉ (biểu đồ hoặc số làm tròn)'};
+ const lab=(r,q)=>q?r.period.replace(/^(\d{4})-Q(\d)$/,'Q$2/$1'):r.period;
+ const pct=v=>(v>0?'+':'')+v.toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+ const mio=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const build=q=>{
+  const rows=q?H.quarterly:H.annual,by={};rows.forEach(r=>{by[lab(r,q)]=r});
+  const keyOf=r=>q?r.period:+r.period,idx={};rows.forEach((r,i)=>{idx[r.period]=i});
+  const prev=(r,lag)=>{ // kỳ so sánh hợp lệ: đúng kỳ trước / cùng kỳ năm trước, có số
+   if(q){const [y,k]=r.period.split('-Q').map(Number);let yy=y,kk=k-lag;while(kk<1){kk+=4;yy--}const p=rows[idx[yy+'-Q'+kk]];return p&&p.value>0?p:null}
+   const p=rows[idx[String(+r.period-1)]];return p&&p.value>0?p:null};
+  const tip=c=>{const r=by[c];if(!r)return[];const out=[],y=prev(r,4);
+   if(y)out.push((q?'So cùng kỳ: ':'So năm trước: ')+pct((r.value/y.value-1)*100));
+   if(q){const p=prev(r,1);if(p)out.push('So quý trước: '+pct((r.value/p.value-1)*100))}
+   const s=SRC[r.source];if(s)out.push('Nguồn: '+s[0]);
+   if(ST[r.status])out.push('Trạng thái: '+ST[r.status]+(r.method?' — '+r.method:''));
+   return out};
+  const cats=rows.map(r=>lab(r,q));
+  return {key:'thep-hrc-sales-'+(q?'q':'y'),categories:cats,series:[{name:'Sản lượng bán hàng HRC',color:C.navy,values:rows.map(r=>r.value/1e6)}],
+   unit:'triệu tấn',digits:2,height:340,rotateLabels:false,allTicks:true,aria:'Sản lượng bán hàng HRC toàn ngành Việt Nam'+(q?' theo quý':' theo năm'),tipExtra:tip,
+   tableCols:[{name:'Tấn',get:c=>by[c]?by[c].value.toLocaleString('vi-VN'):null},{name:q?'So cùng kỳ':'So năm trước',get:c=>{const r=by[c],y=r&&prev(r,4);return y?pct((r.value/y.value-1)*100):null}},
+    ...(q?[{name:'So quý trước',get:c=>{const r=by[c],p=r&&prev(r,1);return p?pct((r.value/p.value-1)*100):null}}]:[]),
+    {name:'Trạng thái',get:c=>{const r=by[c];return r?({reported:'Công bố',derived:'Tính từ lũy kế',approximate:'Xấp xỉ'}[r.status]||r.status)+(r.method?' ('+r.method+')':''):null}},
+    {name:'Nguồn',get:c=>{const r=by[c];return r&&SRC[r.source]?SRC[r.source][0]:null}}]};
+ };
+ const seg=document.createElement('span');seg.className='hrc-seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','Chu kỳ');
+ seg.innerHTML='<button type="button" data-k="q" aria-pressed="true">Quý</button><button type="button" data-k="y" aria-pressed="false">Năm</button>';
+ const draw=q=>{const m=build(q);
+  if(window.ChartTypes)ChartTypes.mount(host,{...m,native:'bar'},()=>{host.innerHTML=ChartTypes.render(m,'bar')});else barLineChart('chHrcSales',m);
+  host.querySelector('.ct-switch')?.prepend(seg);
+  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k==='q')===q)))};
+ seg.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.getAttribute('aria-pressed')==='true')return;draw(b.dataset.k==='q')});
+ draw(true);
+ legend('chHrcSales',[['Sản lượng bán hàng HRC',C.navy]]);
+ const last=H.quarterly.at(-1);
+ sourceLine('chHrcSales',[SRC.vsa,['VietnamBiz',SRC.vbq226[1]],SRC.vietcap,['VNDIRECT',SRC.vnd[1]]],lab(last,true),'');
+})();
 // Mỹ nhập khẩu tôn mạ HS 7210 từ Việt Nam (Wi bảng 312, USD)
 if(us7210.length&&document.getElementById('chUs7210')){
  const months=[];{const d=new Date(us7210[0].date.slice(0,7)+'-01T00:00:00Z'),end=us7210.at(-1).date.slice(0,7);for(let k=d.toISOString().slice(0,7);k<=end;d.setUTCMonth(d.getUTCMonth()+1),k=d.toISOString().slice(0,7))months.push(k)}

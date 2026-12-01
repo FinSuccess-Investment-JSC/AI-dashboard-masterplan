@@ -8584,11 +8584,39 @@
     "page": "Thep/index.html",
     "blocks": [
      "th-15",
-     "th-17",
      "th-18"
     ]
    },
    "how": "Mở tin sản lượng quý mới; thêm cột quý vào vol trong Thep/app/steel-dashboard.js (chHpgVol) và bảng; ghi evidence th-15.",
+   "gates": [
+    "Mở trang gốc",
+    "Quote chứa số"
+   ]
+  },
+  {
+   "id": "steel.docs.vsa-hrc",
+   "tier": "C",
+   "title": "Sản lượng bán hàng HRC toàn ngành Việt Nam (VSA, quý)",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     20,
+     28
+    ],
+    "at": "13:00"
+   },
+   "publication": "VSA số liệu tháng ~ngày 15–20 tháng sau; VietnamBiz báo cáo thị trường thép theo quý",
+   "source": {
+    "name": "Hiệp hội Thép Việt Nam (VSA)",
+    "url": "https://vsa.com.vn/"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-17"
+    ]
+   },
+   "how": "Khi có số quý mới (hoặc lũy kế để tính), thêm dòng vào quarterly trong data/steel/hrc-sales.js kèm status, source, method; số cả năm thêm vào annual khi VSA công bố cả năm. Không cộng quý ra năm, không nội suy.",
    "gates": [
     "Mở trang gốc",
     "Quote chứa số"
