@@ -286,19 +286,39 @@ const Q = {
     if (!TA.length) return;
     // 4.1 bậc thang giá điện sản xuất theo ngày hiệu lực
     const q1 = panel('·', 'Giá điện sản xuất tăng bao nhiêu qua các lần điều chỉnh?');
-    const ctl = el('div', 'fb-gm-ctl', seg('tier', [['0', 'Cấp cao nhất'], ['1', 'Cấp 2'], ['2', 'Cấp 3'], ['3', 'Cấp thấp nhất']], '0') + seg('band', [['binh_thuong', 'Giờ bình thường'], ['thap_diem', 'Thấp điểm'], ['cao_diem', 'Cao điểm']], 'binh_thuong'));
-    const c = card('xc-41', 'Biểu giá bán lẻ điện cho các ngành sản xuất', {sub: 'đ/kWh, chưa gồm VAT · bậc thang theo ngày hiệu lực', kind: 'document', cadence: 'event', source: 'Quyết định của Bộ Công Thương', info: 'Cấp 1–4 trước 01/11/2026: ≥110 kV; 22–<110 kV; 6–<22 kV; <6 kV. Từ 01/11/2026: ≥220 kV; >35–<220 kV; trung áp >1–35 kV; hạ áp ≤1 kV. Khung giờ cao điểm, thấp điểm cũng đổi (QĐ 963/QĐ-BCT). Đường đứt là ranh giới đổi cách phân cấp.'});
+    // 02/12/2026 (người dùng: "không có insight"): trục thời gian theo tỷ lệ thật (trước đây mỗi quyết định cách đều), vẽ cùng lúc 3 khung giờ,
+    // thêm cách xem tăng cộng dồn so với 12/2017 và dòng tóm tắt mức tăng; đoạn sau 01/11/2026 nét đứt vì đổi cách phân cấp điện áp.
+    const ctl = el('div', 'fb-gm-ctl', seg('tier', [['0', 'Cấp cao nhất'], ['1', 'Cấp 2'], ['2', 'Cấp 3'], ['3', 'Cấp thấp nhất']], '0') + seg('view', [['lvl', 'Mức giá'], ['cum', 'Tăng cộng dồn từ 12/2017']], 'lvl'));
+    const c = card('xc-41', 'Giá điện sản xuất theo khung giờ qua các lần điều chỉnh', {sub: 'đ/kWh, chưa gồm VAT', kind: 'document', cadence: 'event', source: 'Quyết định của Bộ Công Thương', info: 'Mỗi điểm là một quyết định điều chỉnh giá, trục ngang theo thời gian thật. Cấp 1–4 trước 01/11/2026: ≥110 kV; 22–<110 kV; 6–<22 kV; <6 kV. Từ 01/11/2026: ≥220 kV; >35–<220 kV; trung áp >1–35 kV; hạ áp ≤1 kV; khung giờ cao điểm, thấp điểm cũng đổi (QĐ 963/QĐ-BCT), nên đoạn sau 01/11/2026 vẽ nét đứt, không so trực tiếp với trước. Tăng cộng dồn = giá kỳ ÷ giá 01/12/2017 − 1.'});
     if (isTwin) twin(c);
     q1.append(ctl, c.el); p.append(q1);
-    const S = {tier: '0', band: 'binh_thuong'};
+    const S = {tier: '0', view: 'lvl'};
+    const BANDS = [['cao_diem', 'Cao điểm', C.plum], ['binh_thuong', 'Giờ bình thường', C.blue], ['thap_diem', 'Thấp điểm', C.teal]];
+    const yr = d => { const t = new Date(d + 'T00:00:00'); return t.getFullYear() + (t - new Date(t.getFullYear(), 0, 1)) / (365.25 * 864e5); };
+    const nw = TA.map(t => /MỚI/.test(t.voltage_scheme || '')), oldIx = TA.map((t, i) => i).filter(i => !nw[i]), lastOld = oldIx.at(-1);
+    const today = new Date().toISOString().slice(0, 10);
     const drawT = () => {
-      const L = TA.map(t => dL(t.effective)), v = TA.map(t => t.table[+S.tier]?.[S.band] ?? null), nw = TA.map(t => /MỚI/.test(t.voltage_scheme || ''));
-      c.host.innerHTML = '<canvas></canvas>'; const cv = c.host.querySelector('canvas'); c.host.style.height = '300px';
+      const tier = +S.tier, val = (i, b) => TA[i].table[tier]?.[b] ?? null;
+      const ds = BANDS.map(([b, n, col]) => {
+        const base = val(0, b), pt = i => ({x: yr(TA[i].effective), y: S.view === 'cum' ? (val(i, b) / base - 1) * 100 : val(i, b), i});
+        const data = TA.map((t, i) => pt(i)); data.push({...pt(TA.length - 1), x: yr(today), end: true});
+        return {label: n, data, stepped: 'before', borderColor: col, backgroundColor: col, borderWidth: 2, pointRadius: data.map(d => d.end ? 0 : 3.5),
+          segment: {borderDash: x => nw[data[x.p1DataIndex].i] && !nw[data[x.p0DataIndex].i] ? [6, 4] : nw[data[x.p0DataIndex].i] ? [6, 4] : undefined}};
+      });
+      // Dòng tóm tắt: giờ bình thường, cùng cách phân cấp cũ, từ mốc đầu tới quyết định cuối trước khi đổi cách phân cấp.
+      const b0 = val(0, 'binh_thuong'), b1 = val(lastOld, 'binh_thuong'), yrs = yr(TA[lastOld].effective) - yr(TA[0].effective);
+      const off = val(lastOld, 'thap_diem') / b1 * 100, pk = val(lastOld, 'cao_diem') / b1 * 100;
+      c.el.querySelector('.chart-sub').textContent = `${S.view === 'cum' ? '% so với giá 01/12/2017' : 'đ/kWh, chưa gồm VAT'} · ${TA[0].table[tier].voltage}, giờ bình thường: ${nf(b0)} → ${nf(b1)} đ/kWh (${sg((b1 / b0 - 1) * 100)}%) qua ${oldIx.length - 1} lần tăng trong ${nf(yrs, 1)} năm; ở ${dL(TA[lastOld].effective)} thấp điểm bằng ${nf(off)}%, cao điểm bằng ${nf(pk)}% giờ bình thường`;
+      c.host.innerHTML = '<canvas></canvas>'; const cv = c.host.querySelector('canvas'); c.host.style.height = '320px';
       if (c.host._ch) c.host._ch.destroy();
-      c.host._ch = new Chart(cv, {type: 'line', data: {labels: L, datasets: [{label: 'Giá (đ/kWh)', data: v, stepped: 'before', borderColor: C.blue, backgroundColor: C.blue, pointRadius: 4,
-        segment: {borderDash: x => nw[x.p1DataIndex] && !nw[x.p0DataIndex] ? [6, 4] : undefined}}]},
-        options: {maintainAspectRatio: false, plugins: {legend: {display: false}, tooltip: {callbacks: {title: i => `${TA[i[0].dataIndex].decision} · hiệu lực ${L[i[0].dataIndex]}`, label: i => `${TA[i.dataIndex].table[+S.tier]?.voltage}: ${nf(i.raw)} đ/kWh`}}},
-          scales: {y: {ticks: {callback: x => nf(x)}}}}});
+      c.host._ch = new Chart(cv, {type: 'line', data: {datasets: ds},
+        options: {maintainAspectRatio: false, parsing: false, interaction: {mode: 'nearest', axis: 'x', intersect: false},
+          plugins: {legend: {position: 'bottom', labels: {boxWidth: 12}}, tooltip: {filter: i => !i.raw.end, callbacks: {
+            title: i => { const t = TA[i[0].raw.i]; return `${t.decision} · hiệu lực ${dL(t.effective)}${nw[i[0].raw.i] ? ' · cách phân cấp mới' : ''}`; },
+            label: i => { const k = i.raw.i, b = BANDS[i.datasetIndex][0], v = val(k, b), pv = k ? val(k - 1, b) : null;
+              return `${BANDS[i.datasetIndex][1]}: ${S.view === 'cum' ? sg(i.raw.y) + '%' : nf(v) + ' đ/kWh'}${pv && !nw[k] ? ` (${sg((v / pv - 1) * 100)}% so lần trước)` : ''}`; }}}},
+          scales: {x: {type: 'linear', min: yr(TA[0].effective) - 0.15, max: yr(today) + 0.1, afterBuildTicks: ax => { ax.ticks = []; for (let y = Math.ceil(ax.min); y <= Math.floor(ax.max); y++) ax.ticks.push({value: y}); }, ticks: {callback: x => String(x)}, grid: {color: '#eef0f6'}},
+            y: {ticks: {callback: x => S.view === 'cum' ? nf(x) + '%' : nf(x)}}}}});
     };
     ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; const g = bt.parentElement; S[g.dataset.k] = bt.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); drawT(); });
     drawT();
