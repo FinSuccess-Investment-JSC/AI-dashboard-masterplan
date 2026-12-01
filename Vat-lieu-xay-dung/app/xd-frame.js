@@ -324,6 +324,8 @@ function modelPane(p, pane1) {
 const CODES = () => (F?.companies || []).filter(c => CFG.groups.includes(c.group)).map(c => c.ticker);
 const myProjects = () => VAR === 'publicbot' ? H.projects : H.projects.filter(p => p.tickers.some(t => CODES().includes(t.code)) || (VAR === 'contractor' && CFG.seg.includes(p.segment) && !p.tickers.length));
 function forwardPane(p) {
+  // 01/12/2026 người dùng: VLXD chỉ có 1 dự án, 1 chủ đề theo dõi → không dựng mục 2.1 Mốc dự án, 2.2 Chủ đề (không có thì không đưa vào).
+  if (VAR === 'materials') return;
   const mine = myProjects();
   const [m, leg] = mine.length ? milestones(mine) : [gap('chưa có dự án có nguồn gắn với doanh nghiệp của ngành này.'), null];
   const watch = card(`<ul class="pp-ul">${(H.topics || []).filter(t => CFG.topics.includes(t.id)).map(t => `<li><b>${esc(t.title)}</b>: ${esc(t.end_condition || '')}<br><span class="xd-na">Kiểm tra tiếp: ${esc(t.next_check || '')}</span></li>`).join('')}</ul><p class="ov-cap">${go('Diễn biến từng chủ đề ở Chủ đề nóng', '#mt7')}</p>`);
@@ -756,10 +758,10 @@ function build() {
   const oldBar = p1.querySelector('.pane-subtabs'), oldPanes = $$(':scope>.pane-subpane', p1);
   if (head1) head1.innerHTML = `<div><h2 class="sec">Tổng quan ngành ${esc(CFG.full)}</h2><p>${CFG.ov}</p></div>`;
   const h1 = $('.research-header h1'); if (h1) h1.textContent = CFG.name;
-  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', CFG.models.map(i => MODELS[i][0]).join(' · ')], ['forward', '02', 'Triển vọng', 'Mốc dự án sắp tới']], 'ov');
+  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', CFG.models.map(i => MODELS[i][0]).join(' · ')], ['forward', '02', 'Triển vọng', VAR === 'materials' ? '' : 'Mốc dự án sắp tới']], 'ov');
   if (head1 || db) (head1 || db).after(T1.nav); else p1.prepend(T1.nav);
   let anchor = T1.nav;
-  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + CFG.models.map(i => MODELS[i][0]).join(' · '), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', '02 · Mốc dự án sắp tới', 'Triển vọng', 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
+  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + CFG.models.map(i => MODELS[i][0]).join(' · '), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', VAR === 'materials' ? '02' : '02 · Mốc dự án sắp tới', 'Triển vọng', VAR === 'materials' ? '' : 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
     const p = T1.P[k]; p.innerHTML = `<header class="ov-head"><div><span class="ov-k">${esc(kk)}</span><h2>${esc(h)}</h2><p>${esc(q)}</p></div>${k !== 'map' ? '<a href="?ov=map#mt1" data-xd-href="?ov=map#mt1" class="ov-back">← Bản đồ ngành</a>' : ''}</header>`; anchor.after(p); anchor = p; });
   // Tài chính ngành (#mt14)
   p14.append(el('div', 'sectionhead', `<div><h2 class="sec">Tài chính ngành</h2><p>BCTC hợp nhất ${CODES().length} doanh nghiệp niêm yết (${CODES().join(', ')}); doanh nghiệp niêm yết, định giá${VAR === 'materials' ? '' : ', hợp đồng'}.</p></div>`));
