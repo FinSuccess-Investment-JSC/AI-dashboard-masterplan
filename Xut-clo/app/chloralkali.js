@@ -3,8 +3,8 @@
    - Bức tranh ngành theo câu hỏi đầu tư: 01 Nhập khẩu & giá → 02 Công suất nội địa → 03 Nghi Sơn & đầu ra gốc clo → 04 Chi phí đầu vào → 05 Giá P4 (27/11/2026, ngành đổi tên P4 – Xút – Clo).
    - Tài chính ngành: app/chloralkali-finance.js (BCTC hợp nhất CSV, HVT, DGC). Chủ đề nóng: app/chloralkali-news.js.
    Dữ liệu: window.XC_DATA (scripts/build_chloralkali.py). Chỉ mô tả dữ liệu; số chưa xác minh để trống.
-   28/11/2026 khung chuẩn Điện (DASHBOARD_WORKFLOW.md §42): Tổng quan 00 Bản đồ ngành (bản đồ nhà máy xc-02, app/vn-geo.js) · 01 Chuỗi giá trị (xc-01);
-   Bức tranh: 02–05 có thanh luồng và tiêu đề khâu, mỗi câu hỏi có .pp-main → .pp-sup1 → .pp-more (mainify); xc-90 chỉ còn một thẻ (03, câu cuối), 01 có thẻ dẫn;
+   28/11/2026 khung chuẩn Điện (DASHBOARD_WORKFLOW.md §42): Tổng quan 00 Bản đồ ngành · Chuỗi giá trị (xc-01);
+   Bức tranh: 02–05 có thanh luồng và tiêu đề khâu, mỗi câu hỏi có .pp-main → .pp-sup1 → .pp-more (mainify);
    Tài chính ngành #mt14 (link cũ #mt3): 01 Tài chính ngành · 02 Doanh nghiệp niêm yết (xc-04 dời từ Tổng quan + app/listed-compare.js) · 03 Định giá (app/peer-valuation.js). */
 (() => {
 'use strict';
@@ -90,37 +90,10 @@ function brief() {
 }
 function overview() {
   const pane = $('#xc-ov-map'); if (!pane) return;
-  // 01/12/2026: chuỗi giá trị lên đầu (0.1, sơ đồ chuyển hóa ChemFlow — app/chloralkali-chain.js); bản đồ nhà máy thành 0.2; thẻ phụ Chuỗi giá trị bỏ.
+  // 01/12/2026: chuỗi giá trị lên đầu (0.1, sơ đồ chuyển hóa ChemFlow — app/chloralkali-chain.js);
   const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Chuỗi giá trị P4 – Xút – Clo</h3></div></header>`); pane.append(s1);
   if (window.XcChain) XcChain.build(s1);
-  const s0 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Nhà máy xút – clo nằm ở đâu, của ai, bán ra hay dùng nội bộ?</h3></div></header>`); pane.append(s0); plantMap(s0);
 }
-// Bản đồ nhà máy xút – clo (28/11/2026): vị trí ước lượng theo địa danh (data/chloralkali/plants.json), kích thước = công suất NaOH, màu = phân loại bán ra / nội bộ / dự án.
-// Đường viền Việt Nam: app/vn-geo.js (Natural Earth, chép từ gói Phân bón). Nhà máy chưa có số công suất vẽ chấm nhỏ, ghi "chưa có số".
-function plantMap(host) {
-  const G = window.VN_GEO, plants = (PL.plants || []).filter(x => x.location && fin(x.location.lat) && fin(x.location.lon));
-  const c = el('div', 'card xc-map-card'); c.dataset.blockId = 'xc-02'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'event';
-  const klass = x => { const k = x.classification || ''; return /dự kiến/.test(k) ? 'project' : /^captive/.test(k) ? 'captive' : /^merchant/.test(k) ? 'merchant' : 'unknown'; };
-  const CL = {merchant: ['Bán ra thị trường', '#2938A8'], captive: ['Chủ yếu dùng nội bộ', '#9aa1b2'], project: ['Dự án (chưa vận hành)', '#c98a00'], unknown: ['Chưa rõ', '#b9c0dc']};
-  const asOf = plants.map(x => String(x.as_of || '')).filter(Boolean).sort().at(-1) || '';
-  if (!G || !plants.length) { c.innerHTML = '<div class="chart-title">Bản đồ nhà máy xút – clo</div><p class="xc-na">Chưa có dữ liệu: chưa nạp được đường viền bản đồ (app/vn-geo.js) hoặc tọa độ nhà máy trong data/chloralkali/plants.json.</p>'; host.append(c); return; }
-  const proj = G.proj, xy = (lon, lat) => [(lon - proj.lon0) * proj.k * proj.scale, (proj.lat1 - lat) * proj.scale], [vw, vh] = G.viewBox.split(' ').slice(2).map(Number);
-  const cmax = Math.max(...plants.map(x => x.capacity_naoh_tpy || 0), 1), r = x => fin(x.capacity_naoh_tpy) ? 5 + 15 * Math.sqrt(x.capacity_naoh_tpy / cmax) : 4;
-  const short = x => (x.ticker ? x.ticker.split(' ')[0] : x.company.replace(/^(Công ty|CTCP|Tổng Công ty)( Cổ phần| CP)?( Hữu hạn)?\s*/i, '').split(/[–(-]/)[0].trim()).slice(0, 22);
-  const placed = [], marks = [...plants].sort((a, b) => r(b) - r(a)).map(x => {
-    const [px, py] = xy(x.location.lon, x.location.lat), col = CL[klass(x)][1], t = short(x);
-    const near = placed.filter(q => Math.hypot(q[0] - px, q[1] - py) < 16).length; placed.push([px, py]);
-    return `<g class="xc-pt"><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r(x).toFixed(1)}" fill="${col}" fill-opacity=".8" stroke="#fff" stroke-width="1.2"/><text x="${(px + r(x) + 3).toFixed(1)}" y="${(py + 4 + near * 12).toFixed(1)}" class="xc-pt-l">${esc(t)}</text><title>${esc(x.plant)} · ${esc(x.location.province || '')} · ${fin(x.capacity_naoh_tpy) ? nf(x.capacity_naoh_tpy / 1000) + ' nghìn tấn NaOH/năm' : 'chưa có số công suất'} · ${esc(CL[klass(x)][0])}</title></g>`; }).join('');
-  const isl = [[112.0, 16.5, 'Quần đảo Hoàng Sa'], [114.2, 9.8, 'Quần đảo Trường Sa']].map(([lo, la, t]) => { const [x, y] = xy(lo, la); return `<g class="fb-isl"><circle cx="${x}" cy="${y}" r="2"/><circle cx="${x + 9}" cy="${y + 5}" r="1.6"/><circle cx="${x - 7}" cy="${y + 7}" r="1.4"/><text x="${x}" y="${y + 20}" text-anchor="middle">${t}</text></g>`; }).join('');
-  const rows = [...plants].sort((a, b) => (b.capacity_naoh_tpy || 0) - (a.capacity_naoh_tpy || 0));
-  c.innerHTML = `<div class="chart-title">Bản đồ nhà máy xút – clo Việt Nam</div><div class="chart-sub">kích thước = công suất thiết kế NaOH (tấn/năm, cơ sở nồng độ theo từng nguồn) · màu = phân loại · vị trí ước lượng theo địa danh, cập nhật đến ${esc(asOf.length >= 10 ? dL(asOf) : asOf)}</div>
-    <div class="xc-map"><div class="xc-map-svg"><svg viewBox="${G.viewBox}" role="img" aria-label="Bản đồ nhà máy xút – clo Việt Nam"><rect width="${vw}" height="${vh}" class="fb-sea"/>${Object.values(G.nb).map(d => `<path d="${d}" class="fb-nb"/>`).join('')}<path d="${G.vn}" class="fb-vn"/>${isl}${marks}</svg></div>
-    <div class="xc-map-side"><table class="compare-table xc-map-t"><thead><tr><th>Nhà máy</th><th>Tỉnh</th><th class="n">Nghìn tấn/năm</th></tr></thead><tbody>${rows.map(x => `<tr><td><i class="xc-sw" style="background:${CL[klass(x)][1]}"></i>${esc(short(x))}<small>${esc(x.status || '')}</small></td><td>${esc(x.location.province || '')}</td><td class="n">${fin(x.capacity_naoh_tpy) ? nf(x.capacity_naoh_tpy / 1000) : '<em>chưa có số</em>'}</td></tr>`).join('')}</tbody></table></div></div>
-    <div class="fb-gm-legend">${Object.values(CL).map(([t, col]) => `<span><i class="xc-sw" style="background:${col}"></i>${t}</span>`).join('')}</div>
-    <div class="pw-src">Nguồn: tài liệu doanh nghiệp, FPTS, báo chí (nguồn từng nhà máy ở 02 Công suất nội địa, rê chuột vào thanh); tọa độ ước lượng thủ công theo địa danh; đường viền: ${esc(G.source || 'Natural Earth')}</div>`;
-  host.append(c);
-}
-// Doanh nghiệp niêm yết (xc-04): 28/11/2026 dời từ Tổng quan › 01 sang Tài chính ngành › 02, câu 2.1.
 function listed() {
   const pane = $('#xc-fin-listed'); if (!pane || !E) return;
   const i = F.periods.length - 1, TT = m => E.total(m, E.tickers, 'ttm').per;
@@ -185,9 +158,6 @@ const PIC = {
     const fy = (FP.imports_total?.rows || []).map(r => String(r[0])), Y3 = [...new Set([...fy, ...ya])].sort(), fv = Object.fromEntries((FP.imports_total?.rows || []).map(r => [String(r[0]), r[1]]));
     chart(d.host, 'xc-14', Y3, [{name: 'FPTS (ITC) · cơ sở nồng độ chưa xác minh', color: C.grey, kind: 'bar', values: Y3.map(x => fv[x] ?? null)},
       {name: 'Comtrade · rắn + dung dịch (khối lượng sản phẩm)', color: C.blue, kind: 'bar', values: Y3.map(x => { const s = k('vn_annual', 'solid', x), l = k('vn_annual', 'liquid', x); return s?.t && l?.t ? (s.t + l.t) / 1000 : null; })}], {unit: 'nghìn tấn', digits: 1, native: 'bar'});
-    // xc-90 (ba cách đọc tác động của Nghi Sơn) chỉ còn một thẻ ở 03, câu cuối (28/11/2026: trước nhân bản ở cả 01 và 03).
-    // 30/11/2026 (người dùng: "đưa dữ liệu ra chứ đừng nối link"): dựng lại thẻ ba cách đọc tại chỗ thay thẻ dẫn; thẻ gốc xc-90 vẫn ở 03.
-    { const qn = panel('·', 'Nghi Sơn tăng sản lượng: ba cách đọc và chỉ tiêu theo dõi'), rc = readings(); rc.removeAttribute('data-block-id'); qn.append(rc); p.append(qn); }
     finish(p, 1);
   },
   capacity() {
@@ -293,7 +263,6 @@ const PIC = {
       const cols = [C.blue, C.teal, C.gold, C.plum, C.grey, C.sky, C.bronze, C.navy];
       chart(f.host, 'xc-34', YS, PS.map((n, j) => ({name: n, color: cols[j % cols.length], values: YS.map(y => prod.find(x => x.product === n && x.year_or_period === y)?.value ?? null)})), {unit: 'tấn', zeroBase: true});
     }
-    const q5 = panel('·', 'Nghi Sơn chạy sẽ tác động tới thị trường xút theo hướng nào?'); q5.append(readings()); p.append(q5);
     finish(p, 3);
   },
   p4() {
@@ -358,7 +327,7 @@ const PIC = {
     // 4.1 bậc thang giá điện sản xuất theo ngày hiệu lực
     const q1 = panel('·', 'Giá điện sản xuất tăng bao nhiêu qua các lần điều chỉnh?');
     const ctl = el('div', 'fb-gm-ctl', seg('tier', [['0', 'Cấp cao nhất'], ['1', 'Cấp 2'], ['2', 'Cấp 3'], ['3', 'Cấp thấp nhất']], '0') + seg('band', [['binh_thuong', 'Giờ bình thường'], ['thap_diem', 'Thấp điểm'], ['cao_diem', 'Cao điểm']], 'binh_thuong'));
-    const c = card('xc-41', 'Biểu giá bán lẻ điện cho các ngành sản xuất', {sub: 'đ/kWh, chưa gồm VAT · bậc thang theo ngày hiệu lực', kind: 'document', cadence: 'event', source: 'Quyết định của Bộ Công Thương (văn bản từng mốc ở bảng 4.2)', info: 'Cấp 1–4 trước 01/11/2026: ≥110 kV; 22–<110 kV; 6–<22 kV; <6 kV. Từ 01/11/2026: ≥220 kV; >35–<220 kV; trung áp >1–35 kV; hạ áp ≤1 kV. Khung giờ cao điểm, thấp điểm cũng đổi (QĐ 963/QĐ-BCT). Đường đứt là ranh giới đổi cách phân cấp.'});
+    const c = card('xc-41', 'Biểu giá bán lẻ điện cho các ngành sản xuất', {sub: 'đ/kWh, chưa gồm VAT · bậc thang theo ngày hiệu lực', kind: 'document', cadence: 'event', source: 'Quyết định của Bộ Công Thương', info: 'Cấp 1–4 trước 01/11/2026: ≥110 kV; 22–<110 kV; 6–<22 kV; <6 kV. Từ 01/11/2026: ≥220 kV; >35–<220 kV; trung áp >1–35 kV; hạ áp ≤1 kV. Khung giờ cao điểm, thấp điểm cũng đổi (QĐ 963/QĐ-BCT). Đường đứt là ranh giới đổi cách phân cấp.'});
     q1.append(ctl, c.el); p.append(q1);
     const S = {tier: '0', band: 'binh_thuong'};
     const drawT = () => {
@@ -372,13 +341,6 @@ const PIC = {
     };
     ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; const g = bt.parentElement; S[g.dataset.k] = bt.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); drawT(); });
     drawT();
-    // 4.2 bảng biểu giá (dữ liệu thô)
-    const q2 = panel('·', 'Mỗi quyết định đặt giá điện từng cấp điện áp bao nhiêu?');
-    const tb = el('div', 'card'); tb.dataset.blockId = 'xc-42'; tb.dataset.updateKind = 'document'; tb.dataset.cadence = 'event';
-    tb.innerHTML = `<div class="chart-title">Biểu giá bán lẻ điện cho các ngành sản xuất theo quyết định</div><div class="tbl-wrap"><table class="compare-table"><thead><tr><th>Quyết định</th><th>Hiệu lực</th><th>Cấp điện áp</th><th class="n">Bình thường</th><th class="n">Thấp điểm</th><th class="n">Cao điểm</th><th>Nguồn</th></tr></thead><tbody>
-      ${TA.slice().reverse().map(t => t.table.map((r, i) => `<tr><td>${i ? '' : `<b>${esc(t.decision)}</b>`}</td><td>${i ? '' : dL(t.effective)}</td><td>${esc(r.voltage)}</td><td class="n">${nf(r.binh_thuong)}</td><td class="n">${nf(r.thap_diem)}</td><td class="n">${nf(r.cao_diem)}</td><td>${i ? '' : `<a href="${esc(t.source_url)}" target="_blank" rel="noopener">[1]</a>`}</td></tr>`).join('')).join('')}</tbody></table></div>
-      <div class="pw-src">Nguồn: Bộ Công Thương (văn bản từng dòng); đ/kWh, chưa gồm VAT</div>`;
-    q2.append(tb); p.append(q2);
     // 4.3 so sánh giá điện công nghiệp (FPTS) và 4.4 hạn ngạch muối
     stage(p, 'cost', 'intl', 'So sánh', 'Giá điện các nước');
     const q3 = panel('·', 'Giá điện Việt Nam rẻ hay đắt hơn các nước xuất khẩu xút sang Việt Nam?');
@@ -412,21 +374,6 @@ const PIC = {
     dropEmptyStages(p); finish(p, 4);
   }
 };
-// Ba cách đọc tác động của Nghi Sơn: chỉ tiêu, số hiện có, trạng thái dữ liệu (không kết luận khi chưa đủ dữ liệu phân biệt).
-function readings() {
-  const ya = years('vn_annual'), y = ya.at(-1), my = years('mirror_annual'), m1 = my.at(-1), m0 = my.at(-2);
-  const mv = (f, yy) => rec('mirror_annual', yy, f)?.t;
-  const hv = (PL.production || []).filter(x => x.company === 'HVT' && x.product === 'Xút (tổng số)' && /^\d{4}$/.test(x.year_or_period)).sort((a, b) => a.year_or_period.localeCompare(b.year_or_period));
-  const R = [
-    ['Thay thế hàng nhập', [`Lượng nhập xút rắn (số liệu đối tác) ${m1}: ${nf(mv('solid', m1) / 1000, 1)} nghìn tấn, ${sg((mv('solid', m1) / mv('solid', m0) - 1) * 100)}% so ${m0}`, 'Lượng bán xút nội địa: chưa có số cùng kỳ của CSV, HVT', 'Giá bán xút nội địa: chưa có chuỗi công bố']],
-    ['Cạnh tranh giá nội địa', [`Đơn giá nhập khẩu xút rắn (Việt Nam báo cáo) ${y}: ${nf(rec('vn_annual', y, 'solid')?.price)} USD/tấn`, 'Biên gộp CSV, HVT: phạm vi toàn doanh nghiệp (tab Tài chính ngành)', 'Công suất thương mại mới: Nghi Sơn chưa vận hành']],
-    ['Nguồn cung tăng chậm', ['Nghi Sơn: dây chuyền xút, PAC dự kiến Q4/2026; toàn dự án Q1/2027', hv.length ? `HVT sản xuất xút ${hv.at(-1).year_or_period}: ${nf(hv.at(-1).value)} tấn` : '', 'Số bán PAC, HCl của Nghi Sơn: chưa có số bán ra công bố']]];
-  const c = el('div', 'card xc-read'); c.dataset.blockId = 'xc-90'; c.dataset.updateKind = 'document'; c.dataset.cadence = 'quarterly';
-  c.innerHTML = `<div class="chart-title">Nghi Sơn tăng sản lượng: ba cách đọc và chỉ tiêu theo dõi</div>
-    <div class="xc-read-grid">${R.map(([t, rows]) => `<div class="xc-read-c"><div class="xc-read-h"><b>${t}</b><span class="xc-read-st">Chưa đủ dữ liệu để kết luận</span></div><ul>${rows.filter(Boolean).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>`).join('')}</div>
-    <div class="pw-src">Kỳ quan sát: nhập khẩu theo năm (Việt Nam báo cáo đến ${y}, số liệu đối tác đến ${m1}); Nghi Sơn theo công bố đến 11/2026. Nguồn: UN Comtrade, BCTN HVT, DGC, Yuanta</div>`;
-  return c;
-}
 // Thanh luồng và tiêu đề khâu (cùng .pp-flow/.pp-stage của Điện), 28/11/2026.
 function flow(p, key, steps) {
   const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Các khâu trong sub-tab');
