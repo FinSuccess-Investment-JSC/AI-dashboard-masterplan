@@ -3,8 +3,8 @@
    (tiền ròng, ROE, biên, tồn kho, khách trả trước…; KHÔNG có định giá) · 03 chỉ định giá (peer-valuation.js).
    Khối này thay bảng "So sánh tài chính & định giá" (financial-comparison.js, 6 mã Stock Analysis) và khối "Đối đầu" (30/11, bị lặp).
    Số từ window.OIL_FIN qua IndustryFin: TTM cho số phát sinh, cuối quý cho số dư, mẫu số bình quân đầu–cuối 4 quý cho ROE, ROCE.
-   Một bảng: hàng = 12 mã xếp theo khâu, cột = chỉ tiêu; ô tốt nhất trong khâu tô xanh theo chiều của cột; trung vị 5 năm của chính mã in nhỏ.
-   Bấm tên cột → chart xu hướng 5 năm của chỉ tiêu đó cho các mã đang hiện (lọc khâu để bớt đường). Không ô diễn giải. */
+   01/12/2026 (người dùng: không muốn bảng, muốn chart): mỗi chỉ tiêu một chart, 2 chart mỗi hàng. Mặc định "Xếp hạng" = cột ngang theo khâu
+   (cột = số mới nhất, vạch đen = trung vị 5 năm của chính mã, tốt nhất trong khâu tô đậm); "Xu hướng" = đường theo quý có nút 1N/3N/5N/Toàn bộ. Không ô diễn giải. */
 (() => {
 'use strict';
 const fin = v => typeof v === 'number' && Number.isFinite(v);
@@ -46,46 +46,62 @@ function build(host) {
 
   const card = el('div', 'card of-wide ol2'); card.dataset.blockId = 'dau-khi-listed-compare'; card.dataset.updateKind = 'derived'; card.dataset.cadence = 'quarterly';
   card.innerHTML = `<div class="chart-title">So sánh 12 doanh nghiệp theo chỉ tiêu đặc trưng ngành</div>
-    <div class="chart-sub">Số 4 quý đến ${qL(P[n - 1])}, số dư cuối quý · trung vị ${HIST / 4} năm của chính mã in nhỏ · ô tốt nhất trong khâu tô xanh theo chiều của cột · bấm tên cột để xem xu hướng. Định giá ở sub-tab 03.</div>
+    <div class="chart-sub">Mỗi chỉ tiêu một chart: cột = 4 quý đến ${qL(P[n - 1])} (số dư: cuối quý), vạch đen = trung vị ${HIST / 4} năm của chính mã, màu theo khâu, cao nhất trong khâu tô đậm · "Xu hướng" = đường theo quý. Định giá ở sub-tab 03.</div>
     <div class="ol2-ctl"><span>Khâu</span></div>
-    <div class="tbl-wrap"><table class="compare-table ol2-tbl"><thead></thead><tbody></tbody></table></div>
-    <div class="ol2-chart" hidden><div class="ol2-chart-h"></div><div class="ol2-svg"></div><div class="ol2-legend"></div></div>
-    <div class="pw-src">Nguồn: <a href="${esc(D.url || 'https://api-finfo.vndirect.com.vn/v4/financial_statements')}" target="_blank" rel="noopener">BCTC hợp nhất quý (VNDirect finfo)</a>, cùng bộ số với sub-tab 01 (dựng ${esc((D.built_at || '').slice(0, 10))}). ROE, ROCE dùng mẫu số bình quân đầu–cuối 4 quý; chưa loại giao dịch mẹ – con (GAS – CNG, PVT – PVP, PLX – PLC). Ô trống: thiếu số kỳ đó.</div>`;
-  const ctl = card.querySelector('.ol2-ctl'), thead = card.querySelector('thead'), tbody = card.querySelector('tbody'), chartBox = card.querySelector('.ol2-chart');
-  const S = {g: 'all', col: null};
+    <div class="ol2-grid"></div>
+    <div class="pw-src">Nguồn: <a href="${esc(D.url || 'https://api-finfo.vndirect.com.vn/v4/financial_statements')}" target="_blank" rel="noopener">BCTC hợp nhất quý (VNDirect finfo)</a>, cùng bộ số với sub-tab 01 (dựng ${esc((D.built_at || '').slice(0, 10))}). ROE, ROCE dùng mẫu số bình quân đầu–cuối 4 quý; chưa loại giao dịch mẹ – con (GAS – CNG, PVT – PVP, PLX – PLC). Thiếu số kỳ đó thì không vẽ.</div>`;
+  const ctl = card.querySelector('.ol2-ctl'), grid = card.querySelector('.ol2-grid');
+  const S = {g: 'all', view: {}, span: {}};
   [['all', 'Tất cả'], ...D.groups.map(g => [g.id, g.label])].forEach(([k, t]) => { const b = el('button', 'tabbtn', t); b.type = 'button'; b.dataset.g = k; b.addEventListener('click', () => { S.g = k; draw(); }); ctl.append(b); });
   const visible = () => E.tickers.filter(t => S.g === 'all' || groupOf[t] === S.g);
+  const GCOL = Object.fromEntries(D.groups.map(g => [g.id, g.color]));
+  const SPANS = [['1N', 4], ['3N', 12], ['5N', 20], ['all', 'Toàn bộ']];
 
   function draw() {
     ctl.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === S.g)));
-    thead.innerHTML = `<tr><th>Mã</th>${C.map(c => `<th class="n${S.col === c.k ? ' on' : ''}"><button type="button" data-k="${c.k}" title="${esc(c.note || '')}">${esc(c.t)}<small>${esc(c.u)}</small></button></th>`).join('')}</tr>`;
-    thead.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { S.col = S.col === b.dataset.k ? null : b.dataset.k; draw(); }));
-    const gs = D.groups.filter(g => S.g === 'all' || g.id === S.g);
-    tbody.innerHTML = gs.map(g => { const ts = E.tickers.filter(t => groupOf[t] === g.id);
-      const best = Object.fromEntries(C.map(c => { if (!c.dir) return [c.k, null]; const v = ts.map(t => [latest(c, t), t]).filter(x => fin(x[0])); if (v.length < 2) return [c.k, null];
-        return [c.k, v.reduce((a, b) => (c.dir === 'up' ? b[0] > a[0] : b[0] < a[0]) ? b : a)[1]]; }));
-      return `<tr class="ol2-g"><td colspan="${C.length + 1}"><i style="background:${g.color}"></i>${esc(g.label)}<small>${ts.join(' · ')}</small></td></tr>` + ts.map(t => {
-        const c0 = D.companies.find(x => x.ticker === t);
-        return `<tr data-t="${t}"><td><b>${t}</b><small title="${esc(c0?.note || '')}">${esc((c0?.note || '').split(':')[0])}</small></td>${C.map(c => { const v = latest(c, t), m = median(c, t), d = c.d ?? 1;
-          return `<td class="n${best[c.k] === t ? ' win' : ''}${S.col === c.k ? ' on' : ''}">${fin(v) ? `<b>${nf(v, d)}</b><small>${fin(m) ? nf(m, d) : ''}</small>` : '<span class="ol2-na">—</span>'}</td>`; }).join('')}</tr>`; }).join(''); }).join('');
-    chart();
+    grid.replaceChildren();
+    C.forEach(c => { const v = S.view[c.k] || 'rank', box = el('div', 'ol2-card'); box.dataset.k = c.k;
+      box.innerHTML = `<div class="ol2-h"><div><b>${esc(c.t)}</b><small>${esc(c.u)}${c.note ? ' · ' + esc(c.note) : ''}</small></div>
+        <div class="ol2-seg" role="group"><button type="button" data-v="rank" aria-pressed="${v === 'rank'}">Xếp hạng</button><button type="button" data-v="trend" aria-pressed="${v === 'trend'}">Xu hướng</button></div></div>
+        ${v === 'trend' ? `<div class="ol2-span">${SPANS.map(([k, t]) => `<button type="button" data-s="${k}" aria-pressed="${(S.span[c.k] || '5N') === k}">${typeof t === 'number' ? k : t}</button>`).join('')}</div>` : ''}
+        <div class="ol2-svg"></div><div class="ol2-legend"></div>`;
+      box.querySelectorAll('.ol2-seg button').forEach(b => b.addEventListener('click', () => { S.view[c.k] = b.dataset.v; draw(); }));
+      box.querySelectorAll('.ol2-span button').forEach(b => b.addEventListener('click', () => { S.span[c.k] = b.dataset.s; draw(); }));
+      grid.append(box); (v === 'trend' ? trend : rank)(c, box);
+    });
   }
-  function chart() {
-    const c = C.find(x => x.k === S.col); if (!c) { chartBox.hidden = true; return; }
-    chartBox.hidden = false; const ts = visible(), from = Math.max(0, n - HIST), L = P.slice(from), ss = ts.map(t => series(c, t).slice(from));
-    const all = ss.flat().filter(fin); if (!all.length) { chartBox.querySelector('.ol2-svg').innerHTML = '<p class="data-gap">Chưa có số.</p>'; return; }
+  // Xếp hạng: cột ngang theo khâu, cột = số mới nhất, vạch đen = trung vị 5N; mã tốt nhất trong khâu (theo chiều cột) tô đậm.
+  function rank(c, box) {
+    const ts = visible(), rows = ts.map(t => ({t, g: groupOf[t], v: latest(c, t), m: median(c, t)})).filter(r => fin(r.v));
+    if (!rows.length) { box.querySelector('.ol2-svg').innerHTML = '<p class="data-gap">Chưa có số.</p>'; return; }
+    const best = new Set(); if (c.dir) D.groups.forEach(g => { const rs = rows.filter(r => r.g === g.id); if (rs.length >= 2) best.add(rs.reduce((a, b) => (c.dir === 'up' ? b.v > a.v : b.v < a.v) ? b : a).t); });
+    const all = rows.flatMap(r => [r.v, r.m]).filter(fin); let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi === lo) hi = lo + 1; const pad = (hi - lo) * .14; hi += pad; if (lo < 0) lo -= pad;
+    const W = 480, RH = 22, ml = 52, mr = 10, mt = 6, H = mt + rows.length * RH + D.groups.filter(g => rows.some(r => r.g === g.id)).length * 10 + 6, X = v => ml + (v - lo) / (hi - lo) * (W - ml - mr);
+    let y = mt, out = '';
+    D.groups.forEach(g => { const rs = rows.filter(r => r.g === g.id); if (!rs.length) return; y += 10;
+      rs.forEach(r => { const x0 = X(0), x1 = X(r.v), top = best.has(r.t);
+        out += `<g><text x="${ml - 6}" y="${y + RH / 2 + 4}" text-anchor="end" class="ol2-lab${top ? ' top' : ''}">${r.t}</text>
+          <rect x="${Math.min(x0, x1).toFixed(1)}" y="${y + 4}" width="${Math.abs(x1 - x0).toFixed(1)}" height="${RH - 8}" fill="${GCOL[r.g]}" fill-opacity="${top ? 1 : .45}" rx="2"><title>${r.t}: ${nf(r.v, c.d ?? 1)} ${c.u} · trung vị 5N ${nf(r.m, c.d ?? 1)}</title></rect>
+          ${fin(r.m) ? `<line x1="${X(r.m).toFixed(1)}" x2="${X(r.m).toFixed(1)}" y1="${y + 2}" y2="${y + RH - 2}" stroke="#1B2340" stroke-width="2"/>` : ''}
+          <text x="${(r.v >= 0 ? x1 + 4 : x1 - 4).toFixed(1)}" y="${y + RH / 2 + 4}" text-anchor="${r.v >= 0 ? 'start' : 'end'}" class="ol2-val">${nf(r.v, c.d ?? 1)}</text></g>`; y += RH; }); });
+    box.querySelector('.ol2-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t)}"><line x1="${X(0).toFixed(1)}" x2="${X(0).toFixed(1)}" y1="0" y2="${H}" stroke="#9aa3bd"/>${out}</svg>`;
+    box.querySelector('.ol2-legend').innerHTML = D.groups.filter(g => rows.some(r => r.g === g.id)).map(g => `<span><i style="background:${g.color}"></i>${esc(g.label)}</span>`).join('') + '<span><i class="ol2-med"></i>trung vị 5 năm</span>';
+  }
+  function trend(c, box) {
+    const ts = visible(), sp = SPANS.find(x => x[0] === (S.span[c.k] || '5N')), from = typeof sp[1] === 'number' ? Math.max(0, n - sp[1]) : 0, L = P.slice(from), ss = ts.map(t => series(c, t).slice(from));
+    const all = ss.flat().filter(fin); if (!all.length) { box.querySelector('.ol2-svg').innerHTML = '<p class="data-gap">Chưa có số.</p>'; return; }
     let lo = Math.min(0, ...all), hi = Math.max(0, ...all); if (hi === lo) { hi += 1; lo -= 1; } const pad = (hi - lo) * .08; lo -= pad; hi += pad;
-    const W = 720, H = 230, ml = 52, mr = 30, mt = 10, mb = 26, X = i => ml + i / (L.length - 1) * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
+    const W = 480, H = 230, ml = 48, mr = 26, mt = 10, mb = 24, X = i => ml + i / Math.max(1, L.length - 1) * (W - ml - mr), Y = v => mt + (hi - v) / (hi - lo) * (H - mt - mb);
     const step = (() => { const raw = (hi - lo) / 4, mag = 10 ** Math.floor(Math.log10(raw)), m = raw / mag; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * mag; })();
     const ticks = []; for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(v);
+    const every = L.length > 24 ? 8 : 4;
     const lines = ss.map((s, j) => { let d = '', open = false; s.forEach((v, i) => { if (!fin(v)) { open = false; return; } d += (open ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); open = true; });
-      return `<path d="${d}" fill="none" stroke="${colorOf[ts[j]]}" stroke-width="2" stroke-linejoin="round"/>${s.map((v, i) => fin(v) ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.4" fill="${colorOf[ts[j]]}"><title>${ts[j]} ${qL(L[i])}: ${nf(v, c.d ?? 1)} ${c.u}</title></circle>` : '').join('')}`; }).join('');
-    chartBox.querySelector('.ol2-chart-h').textContent = `${c.t} (${c.u}) · ${S.g === 'all' ? '12 mã' : GL[S.g]} · ${qL(L[0])} → ${qL(L[L.length - 1])}${S.g === 'all' ? ' · lọc một khâu để bớt đường' : ''}`;
-    chartBox.querySelector('.ol2-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t)}">
+      return `<path d="${d}" fill="none" stroke="${colorOf[ts[j]]}" stroke-width="2" stroke-linejoin="round"/>${s.map((v, i) => fin(v) ? `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.2" fill="${colorOf[ts[j]]}"><title>${ts[j]} ${qL(L[i])}: ${nf(v, c.d ?? 1)} ${c.u}</title></circle>` : '').join('')}`; }).join('');
+    box.querySelector('.ol2-svg').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.t)}">
       ${ticks.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${Math.abs(v) < 1e-9 ? '#9aa3bd' : '#eef0f6'}"/><text x="${ml - 6}" y="${(Y(v) + 4).toFixed(1)}" text-anchor="end" class="ol2-ax">${nf(Math.abs(v) < 1e-9 ? 0 : v, step < 1 ? 1 : 0)}</text>`).join('')}
-      ${L.map((p, i) => (L.length - 1 - i) % 4 === 0 ? `<text x="${X(i).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="ol2-ax">${qL(p)}</text>` : '').join('')}
+      ${L.map((p, i) => (L.length - 1 - i) % every === 0 ? `<text x="${X(i).toFixed(1)}" y="${H - 6}" text-anchor="middle" class="ol2-ax">${qL(p)}</text>` : '').join('')}
       ${lines}</svg>`;
-    chartBox.querySelector('.ol2-legend').innerHTML = ts.map(t => `<span><i style="background:${colorOf[t]}"></i>${t}</span>`).join('');
+    box.querySelector('.ol2-legend').innerHTML = ts.map(t => `<span><i style="background:${colorOf[t]}"></i>${t}</span>`).join('');
   }
   host.prepend(card); draw();
   // Bảng "Số vận hành" (OIL_MANUAL) do peer-valuation.js dựng trong sub-tab 03: số vận hành thuộc so sánh doanh nghiệp, không thuộc định giá → dời sang đây.
@@ -94,14 +110,14 @@ function build(host) {
 }
 const css = `.ol2-ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 12px}.ol2-ctl>span{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin-right:4px}
 .ol2 .tabbtn{font-size:12.5px;padding:5px 10px}.ol2 .tabbtn[aria-pressed=true]{background:#1D2678;color:#fff;border-color:#1D2678}
-.ol2-tbl th{vertical-align:bottom}.ol2-tbl th button{all:unset;cursor:pointer;font:600 12px Inter,sans-serif;color:#243878;text-align:right;display:block;width:100%}.ol2-tbl th button small{display:block;font-weight:500;color:#7a8399;font-size:11px}
-.ol2-tbl th.on button{color:#0f766e;text-decoration:underline}.ol2-tbl td.on{background:#f3fbfa}.ol2-tbl td.n,.ol2-tbl th.n{text-align:right;white-space:nowrap}
-.ol2-tbl td small{display:block;font-weight:400;color:#7a8399;font-size:11px;line-height:1.3}.ol2-tbl td b{font-weight:700;font-size:13.5px}
-.ol2-tbl tr.ol2-g td{background:#f6f8fe;font-weight:700;color:#1D2678;padding:8px 10px;text-align:left}.ol2-tbl tr.ol2-g i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:-1px}.ol2-tbl tr.ol2-g small{display:inline;margin-left:10px;font-weight:500;color:#7a8399}
-.ol2-tbl td.win{background:#e7f6ee!important}.ol2-tbl td.win b{color:#1b7f4a}.ol2-na{color:#b7bccb}
-.ol2-chart{margin:14px 0 4px;padding:12px 12px 8px;border:1px solid #e3e7f2;border-radius:12px}.ol2-chart-h{font:600 13px Inter,sans-serif;color:#243878;margin-bottom:6px}
-.ol2-svg svg{width:100%;height:auto;display:block}.ol2-ax{font:11px Inter,sans-serif;fill:#7a8399}.ol2-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;margin-top:6px}.ol2-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-html[data-theme=dark] .ol2-tbl td.win{background:#17392a!important}html[data-theme=dark] .ol2-tbl tr.ol2-g td{background:#1f2a4d;color:#dfe6f7}html[data-theme=dark] .ol2-tbl td.on{background:#15333a}`;
+.ol2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:900px){.ol2-grid{grid-template-columns:1fr}}
+.ol2-card{border:1px solid #e3e7f2;border-radius:12px;padding:12px 12px 8px;min-width:0}.ol2-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:6px}
+.ol2-h b{font:600 13.5px Inter,sans-serif;color:#243878}.ol2-h small{display:block;color:#7a8399;font-size:11px;line-height:1.35}
+.ol2-seg,.ol2-span{display:flex;gap:4px;flex-shrink:0}.ol2-seg button,.ol2-span button{border:1px solid #d6dbe8;background:#fff;color:#3b4256;border-radius:999px;padding:3px 9px;font:600 11.5px Inter,sans-serif;cursor:pointer}
+.ol2-seg button[aria-pressed=true],.ol2-span button[aria-pressed=true]{background:#1D2678;color:#fff;border-color:#1D2678}.ol2-span{margin:0 0 6px}
+.ol2-svg svg{width:100%;height:auto;display:block}.ol2-ax{font:11px Inter,sans-serif;fill:#7a8399}.ol2-lab{font:600 12px Inter,sans-serif;fill:#5a6682}.ol2-lab.top{fill:#1D2678}.ol2-val{font:600 11px Inter,sans-serif;fill:#1B2340}
+.ol2-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;margin-top:6px;color:#5a6682}.ol2-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.ol2-legend i.ol2-med{width:2px;height:12px;background:#1B2340;vertical-align:-2px}
+html[data-theme=dark] .ol2-card{border-color:#2c3670}html[data-theme=dark] .ol2-seg button,html[data-theme=dark] .ol2-span button{background:#131a3d;color:#dfe6f7;border-color:#2c3670}html[data-theme=dark] .ol2-lab,html[data-theme=dark] .ol2-val{fill:#dfe6f7}`;
 const st = document.createElement('style'); st.textContent = css; document.head.append(st);
 function mount() { const host = document.querySelector('#of-mt14-listed .of-body'); if (host) build(host); }
 window.addEventListener('oil:frame', mount);
