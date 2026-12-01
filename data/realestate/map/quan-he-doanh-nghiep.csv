@@ -1,0 +1,8 @@
+﻿project_id,ticker,legal_or_related_entity,role,effective_from,effective_to,source_id,note
+vhm-wonder,VHM,VIC,Lợi ích kinh tế theo IR,,,VHM_Q1,VIC ghi là registered developer. Lợi ích kinh tế VHM 99% tại kỳ Q1/2026.
+vhm-hai-van-bay,VHM,VPL,Lợi ích kinh tế theo IR,,,VHM_Q1,VPL ghi là registered developer. Lợi ích kinh tế VHM 100% theo IR tại Q1/2026.
+vhm-global-gate-ha-long,VHM,VHM–VIC,Lợi ích kinh tế theo IR,,,VHM_Q1,Tỷ lệ theo IR VHM 70% tại Q1/2026.
+pdr-thuan-an-1,PDR,Cao ốc Thiên Long,Quan hệ lịch sử trước chuyển nhượng,,2026-01-30,PDR_Q3,Đến ngày chuyển nhượng toàn bộ phần vốn nắm giữ tại pháp nhân chủ đầu tư.
+pdr-thuan-an-2,PDR,Cao ốc Hòa Phú,Liên kết gián tiếp,2026-09-30,,PDR_Q3,"BCTC nêu bán 49.95% cổ phần tại pháp nhân và mất kiểm soát, chuyển thành công ty liên kết gián tiếp. Không suy lợi ích hiệu dụng."
+ntl-no11,HDG,NTL và HDG,Hợp tác theo hồ sơ lịch sử,,,NTL_DV,"Cùng mã dự án NO11, dùng chung khóa. Xác minh hiệu lực và phân chia quyền lợi hiện hành trước khi cộng."
+kdh-gladia,KDH,Keppel Consortium,Hợp tác theo thỏa thuận công bố,,,KDH_JV,Nguồn mô tả thỏa thuận mua 49% ở hai dự án liền kề tại thời điểm công bố. Không suy ra tỷ lệ hiện tại.

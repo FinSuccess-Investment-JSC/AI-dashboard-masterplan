@@ -1,0 +1,22 @@
+﻿project_id,metric,value,unit,period,record_type,source_id,note
+vhm-wonder,Lợi ích kinh tế hiệu dụng VHM,99.0,%,2026Q1,company_disclosure,VHM_Q1,VIC ghi là registered developer. Tỷ lệ theo định nghĩa IR VHM.
+vhm-green-city,Lợi ích kinh tế hiệu dụng VHM,93.0,%,2026Q1,company_disclosure,VHM_Q1,Không nhập vào tỷ lệ sở hữu pháp lý.
+vhm-golden-city,Lợi ích kinh tế hiệu dụng VHM,100.0,%,2026Q1,company_disclosure,VHM_Q1,Tỷ lệ theo định nghĩa IR VHM.
+vhm-green-paradise,Lợi ích kinh tế hiệu dụng VHM,100.0,%,2026Q1,company_disclosure,VHM_Q1,Tỷ lệ theo định nghĩa IR VHM.
+vhm-global-gate-ha-long,Lợi ích kinh tế hiệu dụng VHM,70.0,%,2026Q1,company_disclosure,VHM_Q1,VHM–VIC ghi là registered developer. Tỷ lệ theo định nghĩa IR VHM.
+vhm-hai-van-bay,Lợi ích kinh tế hiệu dụng VHM,100.0,%,2026Q1,company_disclosure,VHM_Q1,VPL ghi là registered developer.
+nvl-aqua-city,Sản phẩm bàn giao trong kỳ,267.0,căn,2026M9,actual_company,NVL_NOV,"Cấp cụm theo IR, không phân bổ xuống phân khu."
+nvl-aqua-city,Thu tiền trong kỳ,836.0,tỷ VND,2026M9,actual_company,NVL_NOV,"Cấp cụm theo IR, không dùng như tiền người mua trả trước cuối kỳ."
+nvl-aqua-city,Doanh thu trong kỳ,1976.0,tỷ VND,2026M9,actual_company,NVL_NOV,Cấp cụm theo IR.
+nvl-ho-tram,Sản phẩm bàn giao trong kỳ,31.0,căn,2026M9,actual_company,NVL_NOV,Cấp cụm du lịch/nghỉ dưỡng.
+nvl-ho-tram,Thu tiền trong kỳ,136.0,tỷ VND,2026M9,actual_company,NVL_NOV,Cấp cụm theo IR.
+nvl-ho-tram,Doanh thu trong kỳ,463.0,tỷ VND,2026M9,actual_company,NVL_NOV,Cấp cụm theo IR.
+nvl-phan-thiet,Sản phẩm bàn giao trong kỳ,19.0,căn,2026M9,actual_company,NVL_NOV,Cấp dự án du lịch/nghỉ dưỡng.
+nvl-phan-thiet,Thu tiền trong kỳ,30.0,tỷ VND,2026M9,actual_company,NVL_NOV,Cấp dự án theo IR.
+nvl-phan-thiet,Doanh thu trong kỳ,168.0,tỷ VND,2026M9,actual_company,NVL_NOV,Cấp dự án theo IR.
+nvl-phan-thiet,Sản phẩm bàn giao lũy kế,1486.0,căn,2025-12,actual_company,NVL_IR,Khác kỳ và cơ sở so với số bàn giao 9T/2026.
+nvl-ho-tram-tropicana,Sản phẩm bàn giao lũy kế,303.0,căn,2025-12,actual_company,NVL_IR,Phân khu. Không cộng lại vào cụm.
+nvl-ho-tram-wonderland,Sản phẩm bàn giao lũy kế,164.0,căn,2025-12,actual_company,NVL_IR,Phân khu. Không cộng lại vào cụm.
+ntl-oxh-01,Sản phẩm đủ điều kiện bán theo nguồn dẫn Sở,850.0,căn,2026-08-13,secondary_reported,NTL_NOXH,Không phải số căn đã bán.
+nbb-garden-iii,Căn hộ theo hồ sơ giới thiệu,2747.0,căn,ngày nguồn không nêu,company_project_profile,NBB_WEB,"Quy mô sản phẩm, không phải số đủ điều kiện bán."
+nbb-garden-iii,Shophouse theo hồ sơ giới thiệu,21.0,căn,ngày nguồn không nêu,company_project_profile,NBB_WEB,Không cộng vào loại căn hộ.
