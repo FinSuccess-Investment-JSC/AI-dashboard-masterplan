@@ -100,7 +100,19 @@ const XMATRIX={OIL_FIN:[
   ['Cảng biển',['roce','assocpbt','darev','capexda','ndebitda'],['port']],
   ['Vận tải container',['roce','darev','capexda','ndebitda'],['shipping']],
   ['Dịch vụ hàng không',['roce','finpbt','dso','darev'],['air']],
-  ['Kho bãi & logistics',['roce','dso','assocpbt','ndebitda'],['logistics']]]};
+  ['Kho bãi & logistics',['roce','dso','assocpbt','ndebitda'],['logistics']]],
+  // 02/12/2026: Nông nghiệp — 9 công đoạn; nông sản theo mùa vụ (tồn kho, phải thu), cao su và cây ăn trái có lãi thanh lý vườn/đất (LN khác), chăn nuôi thâm dụng vốn.
+  AGRI_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Giống & vật tư',['dso','dio','finpbt'],['seed']],
+  ['Lúa gạo',['dio','dso','ndebitda'],['rice']],
+  ['Mía đường',['dio','ndebitda','stcash'],['sugar']],
+  ['Cao su',['otherpbt','assocpbt','finpbt','darev'],['rubber']],
+  ['Cây ăn trái & đa ngành',['ndebitda','stcash','otherpbt','darev'],['fruit']],
+  ['Chế biến nông sản',['dio','dso','ndebitda'],['food']],
+  ['Chăn nuôi & thức ăn',['dio','ndebitda','capexda','darev'],['livestock']],
+  ['Thủy sản',['dio','dso','ndebitda'],['seafood']],
+  ['Gỗ & lâm sản',['dio','dso','ndebitda'],['wood']]]};
 const XSET={OIL_FIN:['ebitdam','roe','ndebitda','dio','assocpbt'],RE_FIN:['roe','advrev','invta','nde'],TEXTILE_FIN:['ebitdam','roe','dso','dio','ndebitda'],
   SHIP_FIN:['ebitdam','roe','ndebitda','darev'],PORT_FIN:['ebitdam','roe','ndebitda','assocpbt'],STEEL_FIN:['ebitdam','roe','dio','ndebitda'],
   SUGAR_FIN:['roe','dio','ndebitda'],DAIRY_FIN:['ebitdam','roe','sellrev'],BEER_FIN:['ebitdam','roe','sellrev'],POWER_FIN:['ebitdam','roe','ndebitda','assocpbt'],
