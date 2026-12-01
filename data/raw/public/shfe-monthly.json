@@ -232,9 +232,15 @@
 "final": true
 },
 "2026-11": {
-"date": "2026-11-20",
-"value": 3130,
-"contract": "hc2701",
+"date": "2026-11-30",
+"value": 3192,
+"contract": "hc2705",
+"final": true
+},
+"2026-12": {
+"date": "2026-12-01",
+"value": 3191,
+"contract": "hc2705",
 "final": false
 }
 },
@@ -462,9 +468,15 @@
 "final": true
 },
 "2026-11": {
-"date": "2026-11-20",
-"value": 3011,
-"contract": "rb2701",
+"date": "2026-11-30",
+"value": 3042,
+"contract": "rb2705",
+"final": true
+},
+"2026-12": {
+"date": "2026-12-01",
+"value": 3043,
+"contract": "rb2705",
 "final": false
 }
 },
@@ -692,8 +704,14 @@
 "final": true
 },
 "2026-11": {
-"date": "2026-11-20",
-"value": 4260,
+"date": "2026-11-30",
+"value": 4330,
+"contract": "bu2701",
+"final": true
+},
+"2026-12": {
+"date": "2026-12-01",
+"value": 4367,
 "contract": "bu2701",
 "final": false
 }
@@ -922,8 +940,14 @@
 "final": true
 },
 "2026-11": {
-"date": "2026-11-20",
-"value": 3833,
+"date": "2026-11-30",
+"value": 3974,
+"contract": "fu2701",
+"final": true
+},
+"2026-12": {
+"date": "2026-12-01",
+"value": 3993,
 "contract": "fu2701",
 "final": false
 }
