@@ -262,7 +262,7 @@ const PIC = {
     const ys = lastYears('dap', 4);
     q1.append(a.el, heat('pb-16', 'Giá DAP tăng giảm bao nhiêu so cùng kỳ, từng tháng', '% · so cùng tháng năm trước', 'dap', ys.slice(-3), SRC.wb)); p.append(q1); seasonal(a.host, 'pb-15', 'dap', ys, {unit: 'USD/tấn'});
     if (window.FertCost) FertCost.render('phosMargin', p);
-    finish(p, 3);
+    finish(p, 4);
   },
   npk() {
     const p = $('#fb-pp-npk'), k = last('potash'), n = last('npk_output'), M = +n.date.slice(5), y = +n.date.slice(0, 4);
@@ -294,7 +294,7 @@ const PIC = {
     capacity(p, 'pb-n-cap', 'NPK', ['NPK']);
     stage(p, 'npk', 'out', 'Đầu ra', 'Biên gộp & tồn kho');
     if (window.FertCost) FertCost.render('npkMargin', p);
-    finish(p, 4);
+    finish(p, 5);
   },
   gas() {
     const p = $('#fb-pp-gas'), e = last('gas_eu'), us = last('gas_us'), j = last('lng_jp'), b = last('brent');
@@ -319,7 +319,7 @@ const PIC = {
     stage(p, 'gas', 'grid', 'Cung cấp', 'Hệ thống khí tới nhà máy đạm');
     const q = panel('·', 'Khí đi từ mỏ nào, qua đường ống nào, tới nhà máy đạm nào?');
     p.append(q); if (window.FertGasMap) FertGasMap.build(q);
-    finish(p, 5);
+    finish(p, 3);
   }
 };
 // Chuẩn §42 (28/11/2026): mỗi câu hỏi có chart chính .pp-main (thẻ đầu), chart phụ .pp-sup1, phần còn lại .pp-more; điều khiển đặt trước thẻ đầu giữ nguyên chỗ.

@@ -18,12 +18,12 @@
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/fertilizer-finance.js?v=51001a441612" defer></script>
 <script src="app/vn-geo.js?v=07f6be6d571b" defer></script>
-<script src="app/fertilizer-map.js?v=f9cae1759a34" defer></script>
-<script src="app/fertilizer-cost.js?v=4c02993361a8" defer></script>
+<script src="app/fertilizer-map.js?v=bc8ffa48e2a7" defer></script>
+<script src="app/fertilizer-cost.js?v=e907ca52249f" defer></script>
 <script src="app/fertilizer-gasmap.js?v=14c86500157e" defer></script>
 <script src="../data/fertilizer-news.js?v=057536cbda76" defer></script>
 <script src="app/fertilizer-news.js?v=3a5456f68ef8" defer></script>
-<script src="app/fertilizer.js?v=040b50e1a0d3" defer></script>
+<script src="app/fertilizer.js?v=78e303f114b4" defer></script>
 <script src="../data/company-valuation.js?v=4bbe1d1284a6" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=ad6932e79af1">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="2026.12.02-phan-bon-ghi-san-luong-2"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="2026.12.02-phan-bon-ghi-san-luong-3"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -101,9 +101,9 @@
       <div class="pp-nav" role="tablist" aria-label="Bức tranh ngành phân bón">
         <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="all" aria-selected="true"><span>01</span>Toàn ngành</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="urea" aria-selected="false"><span>02</span>Phân đạm (urê)</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="phos" aria-selected="false"><span>03</span>Phân lân & DAP</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="npk" aria-selected="false"><span>04</span>NPK & kali</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="gas" aria-selected="false"><span>05</span>Nguồn khí</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="gas" aria-selected="false"><span>03</span>Nguồn khí</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="phos" aria-selected="false"><span>04</span>Phân lân & DAP</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="npk" aria-selected="false"><span>05</span>NPK & kali</button>
       </div>
       <div class="pane-subpane pp-pane" id="fb-pp-all" data-sub="all">
         <header class="pp-head"><div><span class="pp-k">01</span><h2>Toàn ngành</h2><p>Giá phân bón và nguyên liệu; biến số giá nào tác động lên doanh nghiệp niêm yết nào.</p></div><span class="pp-asof" data-asof="all"></span></header>
@@ -111,14 +111,14 @@
       <div class="pane-subpane pp-pane" id="fb-pp-urea" data-sub="urea" hidden>
         <header class="pp-head"><div><span class="pp-k">02</span><h2>Phân đạm (urê)</h2><p>Đầu vào than → sản xuất (sản lượng, công suất urê) → đầu ra (giá urê, biên gộp DPM, DCM, DHB).</p></div><span class="pp-asof" data-asof="urea"></span></header>
       </div>
+      <div class="pane-subpane pp-pane" id="fb-pp-gas" data-sub="gas" hidden>
+        <header class="pp-head"><div><span class="pp-k">03</span><h2>Nguồn khí</h2><p>Giá khí theo khu vực, giá dầu trong công thức giá khí, hệ thống cung cấp khí tới nhà máy đạm.</p></div><span class="pp-asof" data-asof="gas"></span></header>
+      </div>
       <div class="pane-subpane pp-pane" id="fb-pp-phos" data-sub="phos" hidden>
-        <header class="pp-head"><div><span class="pp-k">03</span><h2>Phân lân & DAP</h2><p>Đầu vào quặng phosphate → sản xuất (công suất DAP & lân) → đầu ra (giá DAP, biên gộp DDV, LAS, VAF, NFC).</p></div><span class="pp-asof" data-asof="dap"></span></header>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Phân lân & DAP</h2><p>Đầu vào quặng phosphate → sản xuất (công suất DAP & lân) → đầu ra (giá DAP, biên gộp DDV, LAS, VAF, NFC).</p></div><span class="pp-asof" data-asof="dap"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="fb-pp-npk" data-sub="npk" hidden>
-        <header class="pp-head"><div><span class="pp-k">04</span><h2>NPK & kali</h2><p>Đầu vào kali, urê, DAP → sản xuất (sản lượng, công suất NPK) → đầu ra (biên gộp, tồn kho BFC, SFG).</p></div><span class="pp-asof" data-asof="npk"></span></header>
-      </div>
-      <div class="pane-subpane pp-pane" id="fb-pp-gas" data-sub="gas" hidden>
-        <header class="pp-head"><div><span class="pp-k">05</span><h2>Nguồn khí</h2><p>Giá khí theo khu vực, giá dầu trong công thức giá khí, hệ thống cung cấp khí tới nhà máy đạm.</p></div><span class="pp-asof" data-asof="gas"></span></header>
+        <header class="pp-head"><div><span class="pp-k">05</span><h2>NPK & kali</h2><p>Đầu vào kali, urê, DAP → sản xuất (sản lượng, công suất NPK) → đầu ra (biên gộp, tồn kho BFC, SFG).</p></div><span class="pp-asof" data-asof="npk"></span></header>
       </div>
     </section>
   </section>
