@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "metric": "Industrial land net absorption (hấp thụ ròng đất KCN)",
+ "unit": "ha",
+ "frequency": "quarterly",
+ "horizon": ["2022Q1", "2026Q3"],
+ "source": {
+  "name": "CBRE Research qua Vietcap, báo cáo ngành BĐS KCN 03/11/2026, Hình 9, trang 10",
+  "url": "https://finance.vietstock.vn/downloadedoc/22917#page=10",
+  "original": "CBRE Research",
+  "scope": "Thị trường cấp 1 do CBRE theo dõi. Miền Bắc: Hà Nội, Hải Phòng, Bắc Ninh, Hưng Yên, Hải Dương. Miền Nam: TP.HCM, Đồng Nai, Bình Dương, Long An, Bà Rịa – Vũng Tàu (địa giới trước sáp nhập 7/2025). Dựa trên thay đổi tỷ lệ lấp đầy của các KCN được chọn, không gồm MOU.",
+  "checked": "2026-12-01"
+ },
+ "method": {
+  "approximate": true,
+  "how": "Số hóa từ tọa độ vector của cột trong file PDF (Hình 9): chiều cao cột (pt) ÷ thang trục (0,41021 pt/ha, từ nhãn 60 và 300). Kiểm thang bằng hai đường trung bình (146 và 81 ha): ra 146,1 và 80,7 ha.",
+  "precision": "±1 ha mỗi quý (làm tròn 0,1 ha)",
+  "no_table": "Báo cáo không có bảng số liệu quý; CBRE không công bố bảng quý cho cả giai đoạn."
+ },
+ "long_term_avg": {"North": 146, "South": 81, "note": "Đường trung bình quý dài hạn trong Hình 9 (nhãn 146 và 81 ha)."},
+ "published": [
+  {"period": "2026M9", "region": "North", "value": 450, "yoy": 0.25, "note": "~450 ha, +25% YoY"},
+  {"period": "2026M9", "region": "South", "value": 163, "yoy": 0.56, "note": "~163 ha, +56% YoY"},
+  {"period": "2026M9", "region": "Total", "value": 613, "yoy": 0.32, "note": "~613 ha, +32% YoY"}
+ ],
+ "quarters": ["2022Q1","2022Q2","2022Q3","2022Q4","2023Q1","2023Q2","2023Q3","2023Q4","2024Q1","2024Q2","2024Q3","2024Q4","2025Q1","2025Q2","2025Q3","2025Q4","2026Q1","2026Q2","2026Q3"],
+ "North": [132.1, 75.4, 75.4, 208.7, 211.1, 187.7, 174.5, 152.9, 218.1, 79.4, 125.1, 207.9, 192.4, 90.3, 78.6, 116.9, 134.2, 216.9, 99.0],
+ "South": [98.5, 82.1, 97.3, 117.8, 285.7, 47.0, 171.3, 43.8, 52.8, 120.4, 86.8, 5.4, 44.6, 10.1, 50.2, 57.5, 56.9, 66.0, 40.0]
+}

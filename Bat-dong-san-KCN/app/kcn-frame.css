@@ -157,3 +157,6 @@
 .kc-stgs{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:980px){.kc-stgs{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.kc-stgs{grid-template-columns:1fr}}
 .kc-card .kc-unit{font-size:11px;color:#7a8399;margin:4px 2px 0}
 .kc-take.kc-nums{border:0;padding:4px 0 0;background:none}
+.kc-mk-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.kc-mk-row{grid-template-columns:1fr}}
+.kc-mk-row .kc-mk-num{margin:0}
