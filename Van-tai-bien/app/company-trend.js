@@ -57,8 +57,43 @@ const XM={
   invta:['invta','Tồn kho/tổng tài sản','%',XR('inventory','total_assets','q',100)],
   sellrev:['sellrev','Chi phí bán hàng/doanh thu','%',XR('selling','revenue','ttm',100)],
   darev:['darev','Khấu hao/doanh thu','%',XR('da','revenue','ttm',100)],
-  assocpbt:['assocpbt','Lãi liên kết/LNTT','%',XR('assoc','pbt','ttm',100)]
+  assocpbt:['assocpbt','Lãi liên kết/LNTT','%',XR('assoc','pbt','ttm',100)],
+  // 02/12/2026 (Dầu khí, người dùng: 02 = so từng DN qua chuỗi dài bằng chỉ tiêu riêng từng khâu)
+  cfonp:['cfonp','CFO/LNST','lần',XR('cfo','npat','ttm',1)],
+  divnp:['divnp','Cổ tức tiền/LNST','%',XR('dividends','npat','ttm',100)],
+  advpct:['advpct','Khách trả trước/doanh thu','%',XR('adv_customers','revenue','ttm',100)],
+  finpbt:['finpbt','Thu nhập tài chính/LNTT','%',XR('fin_income','pbt','ttm',100)],
+  capexda:['capexda','CAPEX/khấu hao','lần',XR('capex','da','ttm',1)],
+  dep:['dep','Đã khấu hao','%',XR('ppe_accdep','ppe_gross','q',100)],
+  otherpbt:['otherpbt','LN khác/LNTT','%',XR('other','pbt','ttm',100)],
+  payinv:['payinv','Phải trả người bán/tồn kho','%',XR('payables','inventory','q',100)],
+  paycash:['paycash','Phải trả người bán/tiền','lần',XR('payables','cash_all','q',1)],
+  stcash:['stcash','Nợ vay ngắn hạn/tiền','lần',XR('st_debt','cash_all','q',1)],
+  roce:['roce','ROCE (TTM)','%',(E,t)=>{const a=E.per('pbt',[t],'ttm')[t]||[],b=E.per('interest',[t],'ttm')[t]||[],c=E.per('equity',[t],'ttm',true)[t]||[],d=E.per('debt',[t],'ttm',true)[t]||[];
+    return a.map((x,i)=>[x,b[i],c[i],d[i]].every(finite)&&(c[i]+d[i])>0?(x+b[i])/(c[i]+d[i])*100:null)}]
 };
+// Ma trận theo khâu (chỉ ngành khai báo): mỗi mục = [tên mục, danh sách chỉ tiêu, khâu áp dụng (id trong D.groups) hoặc null = mọi mã].
+// Bấm chỉ tiêu của một khâu thì chart tự chọn đúng mã của khâu đó.
+const XMATRIX={OIL_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Dịch vụ thượng nguồn',['advpct','darev','assocpbt','finpbt','dso'],['upstream']],
+  ['Khí',['finpbt','dso','capexda'],['gas']],
+  ['Vận tải dầu khí',['darev','capexda','ndebitda','dep','otherpbt'],['shipping']],
+  ['Lọc dầu',['dio','payinv','roce'],['refining']],
+  ['Phân phối xăng dầu',['dio','paycash','roce'],['distribution']],
+  ['Hóa dầu & thương mại khác',['dso','stcash','roce'],['other']]],
+  // 02/12/2026: Dệt may — sợi theo giá bông/xơ và chu kỳ đầu tư; may theo đơn hàng, công nợ, tồn kho; tập đoàn theo lãi liên kết và tài chính.
+  TEXTILE_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Sợi & xơ',['dio','capexda','ndebitda','darev'],['yarn']],
+  ['Dệt nhuộm – May',['dso','dio','finpbt','ndebitda'],['garment']],
+  ['Tập đoàn & đa ngành',['assocpbt','finpbt','otherpbt','stcash'],['holding']]],
+  // 02/12/2026: Vận tải biển — chủ tàu: lãi bán tàu (LN khác), cường độ tài sản và tuổi đội tàu, đòn bẩy trên EBITDA, ROCE.
+  SHIP_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Tàu dầu, hóa chất & khí',['roce','darev','dep','ndebitda','otherpbt'],['tanker']],
+  ['Hàng rời',['roce','darev','dep','otherpbt'],['bulk']],
+  ['Container',['roce','darev','capexda','ndebitda'],['container']]]};
 const XSET={OIL_FIN:['ebitdam','roe','ndebitda','dio','assocpbt'],RE_FIN:['roe','advrev','invta','nde'],TEXTILE_FIN:['ebitdam','roe','dso','dio','ndebitda'],
   SHIP_FIN:['ebitdam','roe','ndebitda','darev'],PORT_FIN:['ebitdam','roe','ndebitda','assocpbt'],STEEL_FIN:['ebitdam','roe','dio','ndebitda'],
   SUGAR_FIN:['roe','dio','ndebitda'],DAIRY_FIN:['ebitdam','roe','sellrev'],BEER_FIN:['ebitdam','roe','sellrev'],POWER_FIN:['ebitdam','roe','ndebitda','assocpbt'],
@@ -69,17 +104,25 @@ function sectorExtra(data,base){
   const hit=Object.keys(window).filter(k=>/_FIN$/.test(k)&&window[k]?.companies?.length&&window[k]?.periods?.length).find(k=>base.some(c=>window[k].companies.some(x=>x.ticker===c.symbol)));
   if(!hit)return[];
   const D=window[hit],E=IndustryFin.create(D),P=D.periods.map(p=>`Q${p.slice(-1)}/${p.slice(0,4)}`);
-  const ms=(XSET[hit]||['ebitdam','roe','ndebitda']).map(k=>XM[k]);
+  const MX=XMATRIX[hit],GL=Object.fromEntries((D.groups||[]).map(g=>[g.id,g.label]));
+  // Ma trận: một chỉ tiêu có thể xuất hiện ở nhiều mục (khóa chart = key + '@' + mục) nhưng chuỗi số tính một lần theo key gốc.
+  const items=MX?MX.flatMap(([sec,keys,gs])=>keys.map(k=>({k,sec,gs:gs?gs.map(g=>GL[g]||g):null}))):(XSET[hit]||['ebitdam','roe','ndebitda']).map(k=>({k,sec:null,gs:null}));
+  const ms=[...new Set(items.map(x=>x.k))].map(k=>XM[k]);
   base.forEach(c=>{const ok=D.companies.some(x=>x.ticker===c.symbol);ms.forEach(([k,,,f])=>{const a=ok?f(E,c.symbol):[];
     c[k]=data.quarters.map(q=>{const i=P.indexOf(q),v=i>=0?a[i]:null;return finite(v)?Math.round(v*100)/100:null})})});
-  return ms.map(([k,l,u])=>[k,l,u]);
+  return items.map(({k,sec,gs})=>{const [key,l,u]=XM[k];return [key,l,u,sec,gs]});
 }
 
-function mount(host,{sector}){
+/* opt (02/12/2026, Dầu khí › 02): metric = khóa chỉ tiêu cố định (ẩn thanh chỉ tiêu, tiêu đề = tên chỉ tiêu); only = danh sách mã;
+   compact = ẩn Chọn nhanh, Chu kỳ, Từ/Đến (giữ Đường/Cột/Miền, 1N–5N, trục, chú giải); selected = mã bật mặc định; nosave = không nhớ localStorage. */
+function mount(host,{sector,metric:fixed,only,compact,selected:defSel,nosave}){
   const data=window.COMPANY_QUARTERLY;
   if(!data||!data.companies?.some(c=>c.sector===sector))return null;
-  const base=data.companies.filter(c=>c.sector===sector);
-  const XMET=sectorExtra(data,base),METRICS=[...BASE_METRICS,...XMET];
+  const base=data.companies.filter(c=>c.sector===sector&&(!only||only.includes(c.symbol))).map(c=>({...c}));
+  if(!base.length)return null;
+  const XMET0=sectorExtra(data,base),ALLM=[...BASE_METRICS,...XMET0];
+  const XMET=fixed?XMET0.filter(m=>m[0]===fixed).slice(0,1):XMET0,METRICS=fixed?ALLM.filter(m=>m[0]===fixed).slice(0,1):[...BASE_METRICS,...XMET0];
+  if(fixed&&!METRICS.length)return null;
   const yearly=annual(data,base);
   // Năm: chỉ tiêu TTM/số dư lấy giá trị quý 4 của năm đó.
   const fillYear=ms=>yearly.companies.forEach((c,j)=>{const src=base[j];ms.forEach(([k])=>{c[k]=yearly.labels.map(y=>{const i=data.quarters.indexOf('Q4/'+y);return i>=0?src[k][i]:null})})});
@@ -93,29 +136,34 @@ function mount(host,{sector}){
   const has=k=>base.some(c=>c[k].some(finite));
   const firstMetric=(METRICS.find(m=>has(m[0]))||METRICS[0])[0];
   // Default lines: the whole sector when small, else the first group that has data for the default metric.
-  const defaultPick=()=>{const ok=c=>c[firstMetric].some(finite);if(base.length<=8)return base.filter(ok).map(c=>c.symbol);
+  const defaultPick=()=>{const ok=c=>c[firstMetric].some(finite);if(defSel)return defSel.filter(x=>known[x]);if(base.length<=8)return base.filter(ok).map(c=>c.symbol);
     const g=groups.find(g=>base.some(c=>c.group===g&&ok(c)));return base.filter(c=>c.group===g&&ok(c)).map(c=>c.symbol)};
   let state={mode:'Q',metric:firstMetric,type:'line',fit:false,agg:false,yoy:false,selected:new Set(defaultPick()),hidden:new Set(),from:defRange('Q')[0],to:defRange('Q')[1]};
   try{
-    const s=JSON.parse(localStorage.getItem(KEY+sector)||'null');
+    const s=nosave?null:JSON.parse(localStorage.getItem(KEY+sector)||'null');
     if(s&&views[s.mode]&&METRICS.some(m=>m[0]===s.metric)&&has(s.metric)&&TYPES.some(t=>t[0]===s.type)&&Array.isArray(s.selected)&&s.selected.every(x=>known[x])&&Array.isArray(s.hidden)&&Number.isInteger(s.from)&&Number.isInteger(s.to)&&s.from>=0&&s.to<views[s.mode].labels.length&&s.from<=s.to)
       state={mode:s.mode,metric:s.metric,type:s.type,fit:!!s.fit,agg:!!s.agg,yoy:!!s.yoy,selected:new Set(s.selected),hidden:new Set(s.hidden.filter(x=>known[x])),from:s.from,to:s.to};
   }catch(e){}
-  const save=()=>{try{localStorage.setItem(KEY+sector,JSON.stringify({mode:state.mode,metric:state.metric,type:state.type,fit:state.fit,agg:state.agg,yoy:state.yoy,selected:[...state.selected],hidden:[...state.hidden],from:state.from,to:state.to}))}catch(e){}};
+  const save=()=>{if(nosave)return;try{localStorage.setItem(KEY+sector,JSON.stringify({mode:state.mode,metric:state.metric,type:state.type,fit:state.fit,agg:state.agg,yoy:state.yoy,selected:[...state.selected],hidden:[...state.hidden],from:state.from,to:state.to}))}catch(e){}};
   const view=()=>views[state.mode];
   const EXTRA=sector==='power';if(!EXTRA){state.agg=false;state.yoy=false}
 
-  const card=make('div','card company-trend');
-  card.append(make('div','chart-title','Xu hướng tài chính theo kỳ'));
+  const card=make('div','card company-trend'+(fixed?' ct-fixed':''));
+  card.append(make('div','chart-title',fixed?METRICS[0][1]:'Xu hướng tài chính theo kỳ'));
   const sub=make('div','chart-sub');card.append(sub);
   const top=make('div','ct-top');
   const metricRow=make('div','supply-tabs company-trend-metrics');metricRow.setAttribute('role','tablist');
-  const addMetric=([k,label])=>{const b=make('button','tabbtn',label);b.type='button';b.setAttribute('role','tab');b.dataset.k=k;if(!has(k)){b.disabled=true;b.title='Không có dữ liệu cho ngành này'}b.onclick=()=>{state.metric=k;update()};metricRow.append(b)};
+  let lastSec=null;  // nhãn mục của ma trận (có thể tới muộn qua late(): BCTC của trang nạp sau khối này)
+  const secHead=ms=>{if(ms.some(m=>m[3])&&!metricRow.querySelector('.ct-msec')){metricRow.prepend(make('span','ct-msec','Lõi chung'));lastSec='Lõi chung'}};
+  secHead(XMET);
+  const addMetric=([k,label,,sec,gs])=>{if(lastSec){const sl=sec||'Lõi chung';if(sl!==lastSec){lastSec=sl;metricRow.append(make('span','ct-msec',sl))}}
+    const b=make('button','tabbtn',label);b.type='button';b.setAttribute('role','tab');b.dataset.k=k;if(gs)b.dataset.gs=gs.join('|');if(!has(k)){b.disabled=true;b.title='Không có dữ liệu cho ngành này'}
+    b.onclick=()=>{state.metric=k;if(gs){const inG=base.filter(c=>gs.includes(c.group)).map(c=>c.symbol);if(![...state.selected].every(x=>inG.includes(x))||!state.selected.size){state.selected=new Set(inG);state.hidden.clear()}}update()};metricRow.append(b)};
   METRICS.forEach(addMetric);
   // BCTC của trang (window.<NGÀNH>_FIN) nạp sau khối này: thêm chỉ tiêu riêng ngành khi trang nạp xong.
   // Script defer chạy khi readyState = 'interactive' (trước DOMContentLoaded): chờ trang nạp xong (load) rồi thêm; đã nạp xong thì thêm ngay.
-  const late=()=>{if(METRICS.length>BASE_METRICS.length)return;const more=sectorExtra(data,base);if(!more.length)return;METRICS.push(...more);fillYear(more);more.forEach(addMetric);update()};
-  if(!XMET.length){if(document.readyState==='complete')setTimeout(late,0);else{document.addEventListener('DOMContentLoaded',late);window.addEventListener('load',late)}}
+  const late=()=>{if(METRICS.length>BASE_METRICS.length)return;const more=sectorExtra(data,base);if(!more.length)return;METRICS.push(...more);fillYear(more);secHead(more);more.forEach(addMetric);update()};
+  if(!XMET.length&&!fixed){if(document.readyState==='complete')setTimeout(late,0);else{document.addEventListener('DOMContentLoaded',late);window.addEventListener('load',late)}}
   const typeRow=make('div','ct-types');typeRow.setAttribute('role','group');typeRow.setAttribute('aria-label','Loại biểu đồ');
   TYPES.forEach(([k,label])=>{const b=make('button','',label);b.type='button';b.dataset.k=k;b.onclick=()=>{state.type=k;update()};typeRow.append(b)});
   top.append(metricRow,typeRow);
@@ -157,6 +205,8 @@ function mount(host,{sector}){
   const day=used.includes('vnd')?data.captured_at:data.sa_checked_at||data.captured_at;
   src.append(`. Cập nhật ${day.split('-').reverse().join('/')}. Biên = lợi nhuận ÷ doanh thu thuần (tự tính); lãi ròng là lợi nhuận sau thuế thuộc cổ đông công ty mẹ. Năm = tổng 4 quý, chỉ năm có đủ 4 quý. Quý mới nhất có thể chưa kiểm toán.`);
   const more=make('div','ct-source'),toggle=make('button','ct-source-btn','ⓘ Nguồn & ghi chú'),panel=make('div','ct-source-panel');toggle.type='button';toggle.setAttribute('aria-expanded','false');panel.hidden=true;panel.append(note,src);toggle.onclick=()=>{panel.hidden=!panel.hidden;toggle.setAttribute('aria-expanded',String(!panel.hidden))};more.append(toggle,panel);
+  if(fixed)metricRow.hidden=true;
+  if(compact){quick.hidden=true;controls.querySelectorAll('.ct-field').forEach(n=>{n.hidden=true})}
   card.append(top,quick,controls,chart,legend,tip,more);
 
   function draw(){
@@ -194,7 +244,7 @@ function mount(host,{sector}){
     const fit=state.fit&&state.type!=='bar',sc=scale(vals,clamp,fit),clipped=[];
     syms.forEach(c=>idx.forEach(qi=>{const val=c.v[qi];if(clamp&&finite(val)&&(val<sc.lo||val>sc.hi))clipped.push(`${c.label} ${Q[qi]}: ${fmt(val,1)}${unitS}`)}));
     if(window.Chart){
-     const box=make('div','ct-canvas');box.style.cssText='position:relative;height:300px';const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',`${label}${state.yoy?' so cùng kỳ':''} theo kỳ, ${syms.map(c=>c.label).join(', ')}`);box.append(cv);chart.append(box);
+     const box=make('div','ct-canvas');box.style.cssText='position:relative;height:'+(compact?250:300)+'px';const cv=document.createElement('canvas');cv.setAttribute('role','img');cv.setAttribute('aria-label',`${label}${state.yoy?' so cùng kỳ':''} theo kỳ, ${syms.map(c=>c.label).join(', ')}`);box.append(cv);chart.append(box);
      Chart.getChart(cv)?.destroy();
      new Chart(cv,{type:state.type==='bar'?'bar':'line',data:{labels:idx.map(i=>Q[i]),datasets:syms.map(c=>({label:c.label,data:idx.map(i=>finite(c.v[i])?Math.min(Math.max(c.v[i],sc.lo),sc.hi):null),raw:idx.map(i=>c.v[i]),borderColor:c.color,backgroundColor:state.type==='area'?(c.color.startsWith('#')?c.color+'33':c.color.replace(')',' / .2)')):c.color,borderWidth:state.agg?2.5:2,fill:state.type==='area',pointRadius:idx.length>14?0:2.5,tension:0,spanGaps:false,borderRadius:3,maxBarThickness:22}))},
       options:{responsive:true,maintainAspectRatio:false,animation:{duration:250},interaction:{mode:'index',intersect:false},scales:{x:{grid:{display:false},ticks:{color:'#64748B',autoSkipPadding:8,maxRotation:45}},y:{min:sc.lo,max:sc.hi,grid:{color:'#EEF0F6'},border:{display:false},ticks:{color:'#64748B',callback:v=>(state.yoy&&v>0?'+':'')+fmt(v,sc.step<1?1:0)+(state.yoy?(pct?'đ':'%'):pct?'%':'')}}},
@@ -214,8 +264,9 @@ function mount(host,{sector}){
   function update(){
     const v=view(),N=v.labels.length;
     state.to=Math.min(state.to,N-1);state.from=Math.min(state.from,state.to);
-    sub.textContent='Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
-    [...metricRow.children].forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===state.metric)));
+    sub.hidden=!!fixed;  // 02/12/2026 (người dùng): chart một chỉ tiêu không có dòng ghi chú dưới tiêu đề
+    sub.textContent=fixed?'':'Chọn chỉ tiêu, bật/tắt doanh nghiệp, đổi chu kỳ và khoảng thời gian · '+v.labels[0]+' → '+v.labels[N-1];
+    [...metricRow.children].forEach(b=>{if(b.dataset.k)b.setAttribute('aria-selected',String(b.dataset.k===state.metric))});
     [...typeRow.children].forEach(b=>{const on=b.dataset.k===state.type;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     for(const [w,k] of [[aggSw,'agg'],[yoySw,'yoy']])[...w.querySelectorAll('button')].forEach(b=>{const on=b.dataset.v===String(state[k]);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
     [...axis.querySelectorAll('button')].forEach(b=>{const on=(b.dataset.k==='fit')===state.fit;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));b.disabled=state.type==='bar'&&b.dataset.k==='fit'});
@@ -232,7 +283,8 @@ function mount(host,{sector}){
   card.style.position='relative';
   return card;
 }
-if(typeof window!=='undefined')window.CompanyTrend={mount};
+if(typeof document!=='undefined'&&!document.getElementById('ct-msec-style')){const st=document.createElement('style');st.id='ct-msec-style';st.textContent='.company-trend-metrics .ct-msec{flex-basis:100%;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#64748B;margin:6px 0 -2px}.company-trend-metrics .ct-msec:first-child{margin-top:0}html[data-theme=dark] .company-trend-metrics .ct-msec{color:#9aa3bd}';document.head.append(st)}
+if(typeof window!=='undefined')window.CompanyTrend={mount,XMATRIX,XM,BASE_METRICS};
 // Extra placements: any <div data-company-trend="sector"> on the page gets its own copy (e.g. Đường, next to SBT margin).
 if(typeof document!=='undefined')document.querySelectorAll('[data-company-trend]').forEach(h=>{const t=mount(h,{sector:h.dataset.companyTrend});if(t){h.append(t);const ti=t.querySelector('h3,.chart-title');if(ti&&h.dataset.title)ti.textContent=h.dataset.title}if(!t)return;t.style.gridColumn='1 / -1';const place=()=>{const card=t,after=document.getElementById(h.dataset.after||'')?.closest('.card');if(card&&after&&after!==card&&after.nextElementSibling!==card)after.after(card)};place();window.SectorBoot.add(0,place)});
 })();

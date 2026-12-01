@@ -75,7 +75,7 @@ function refresh() {
   if (filt && filt.parentElement !== jumpRow) { filt.dataset.onHome = filt.closest('.pp-pane,.of-pane,.pane-subpane')?.id || ''; jumpRow.append(filt); }
   const filtOn = !!(filt && filt.dataset.onHome && document.getElementById(filt.dataset.onHome) && !document.getElementById(filt.dataset.onHome).hidden && pane?.contains(document.getElementById(filt.dataset.onHome)));
   if (filt) filt.hidden = !filtOn;
-  const listedOn = !!$('#of-mt14-listed:not([hidden])') && pane?.dataset.tab === 'mt14';
+  const listedOn = !!$('#of-mt14-listed:not([hidden]), #of-mt14-companies:not([hidden])') && pane?.dataset.tab === 'mt14';  // 02 có id listed hoặc companies tùy ngành
   if (jump) jump.hidden = !listedOn;
   jumpRow.hidden = !((jump && listedOn) || filtOn);
   crumbText(pane, btns.find(isOn));

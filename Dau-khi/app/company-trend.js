@@ -87,7 +87,13 @@ const XMATRIX={OIL_FIN:[
   ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
   ['Sợi & xơ',['dio','capexda','ndebitda','darev'],['yarn']],
   ['Dệt nhuộm – May',['dso','dio','finpbt','ndebitda'],['garment']],
-  ['Tập đoàn & đa ngành',['assocpbt','finpbt','otherpbt','stcash'],['holding']]]};
+  ['Tập đoàn & đa ngành',['assocpbt','finpbt','otherpbt','stcash'],['holding']]],
+  // 02/12/2026: Vận tải biển — chủ tàu: lãi bán tàu (LN khác), cường độ tài sản và tuổi đội tàu, đòn bẩy trên EBITDA, ROCE.
+  SHIP_FIN:[
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Tàu dầu, hóa chất & khí',['roce','darev','dep','ndebitda','otherpbt'],['tanker']],
+  ['Hàng rời',['roce','darev','dep','otherpbt'],['bulk']],
+  ['Container',['roce','darev','capexda','ndebitda'],['container']]]};
 const XSET={OIL_FIN:['ebitdam','roe','ndebitda','dio','assocpbt'],RE_FIN:['roe','advrev','invta','nde'],TEXTILE_FIN:['ebitdam','roe','dso','dio','ndebitda'],
   SHIP_FIN:['ebitdam','roe','ndebitda','darev'],PORT_FIN:['ebitdam','roe','ndebitda','assocpbt'],STEEL_FIN:['ebitdam','roe','dio','ndebitda'],
   SUGAR_FIN:['roe','dio','ndebitda'],DAIRY_FIN:['ebitdam','roe','sellrev'],BEER_FIN:['ebitdam','roe','sellrev'],POWER_FIN:['ebitdam','roe','ndebitda','assocpbt'],
