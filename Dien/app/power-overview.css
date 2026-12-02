@@ -346,4 +346,6 @@ body[data-sector=power] .thesis-limitation,body[data-sector=power] .thesis-assum
 .vt-co{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#e3e7f0)}.vt-co>span:first-child{font:700 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#7a8399);margin-right:4px}
 .vt-method{margin-top:8px;font-size:12.5px}.vt-method summary{cursor:pointer;color:var(--ink2,#3b4256);font-weight:600}.vt-method dl{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin:8px 0}.vt-method dt{color:var(--muted,#7a8399)}.vt-method dd{margin:0}
 @media (max-width:900px){.vt-charts{grid-template-columns:minmax(0,1fr)}.vt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vt-stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.vt-stages li:nth-child(3) .vt-arr{display:none}}
+/* 02/12/2026: sơ đồ 0.1 không phóng quá một màn hình (màn rộng từng phóng ~1,6 lần, cao hơn màn hình): giữ tỉ lệ, căn giữa */
+.ov-imap .vm-svg{max-height:clamp(520px,calc(100vh - 300px),700px)}
 

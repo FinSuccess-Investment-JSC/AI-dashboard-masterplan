@@ -76,7 +76,10 @@
   function place(nav) {
     const tools = nav._clTools; if (!tools || !nav.offsetHeight) return;
     if (matchMedia('(max-width:760px)').matches) { tools.style.top = ''; nav.style.paddingRight = ''; return; }
-    const top = Math.round(nav.offsetTop + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
+    // Hàng tab con dính (sticky): offsetTop khi đang dính là vị trí đã trượt xuống, bộ chọn Số kỳ từng rơi vào giữa nội dung (02/12/2026).
+    // Đo vị trí gốc bằng cách tạm tắt sticky.
+    const pos = nav.style.position; nav.style.position = 'static'; const natural = nav.offsetTop; nav.style.position = pos;
+    const top = Math.round(natural + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
     if (tools.style.top !== top) tools.style.top = top;
     const pr = (tools.offsetWidth + 16) + 'px';
     if (nav.style.paddingRight !== pr) nav.style.setProperty('padding-right', pr, 'important');
