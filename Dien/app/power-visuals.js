@@ -348,6 +348,6 @@ function keyPlayers() {
     `<div class="source-note">Định giá phiên ${d ? dm(d) : '—'}; vốn hóa nhóm là tổng các mã, chỉ số khác là trung vị.</div>`;
 }
 
-function run() { topRow(); hydroMap(); heatmap(); table(); businessCards(); spread(); keyPlayers(); DienBoot.add(500, companyCards); }
+function run() { topRow(); heatmap();  /* hydroMap() (thẻ vùng, chấm, danh sách hồ) bỏ 03/12/2026: thay bằng Reservoir Monitor */ table(); businessCards(); spread(); keyPlayers(); DienBoot.add(500, companyCards); }
 DienBoot.add(300, run); // dien-boot.js
 })();
