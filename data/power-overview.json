@@ -2603,5 +2603,41 @@
       ]
     },
     "note": "Mã kiểm còn niêm yết ngày 23/11/2026 (stockbiz, vietstock). Vai trò theo hợp đồng, dự án công bố trên báo chí và website doanh nghiệp; xây lắp gồm cả dự án đã hoàn thành. Công suất phát điện là công suất nhà máy trong danh mục, không phải phần sở hữu thực. PPC, HND thuộc hệ EVNGENCO2 (chưa niêm yết)."
+  },
+  "gas_supply": {
+    "years": [
+      "2021",
+      "2022",
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "values": [
+      7386,
+      7994,
+      7473,
+      6400,
+      5861,
+      6535
+    ],
+    "lng": [
+      null,
+      null,
+      85,
+      400,
+      539,
+      900
+    ],
+    "confirmed": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false
+    ],
+    "unit": "triệu m³",
+    "source": "Nguồn: PV GAS (báo cáo, tài liệu đại hội cổ đông); cùng số liệu trang Dầu khí › Khí & LNG Việt Nam. Năm 2026 là kế hoạch."
   }
 }

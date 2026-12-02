@@ -19,6 +19,8 @@ const TYPES = [
   ['hydro', 'Thủy điện', '#2938A8'], ['coal', 'Nhiệt điện than', '#3d4653'], ['gas', 'Khí nội địa', '#d9822b'], ['lng', 'LNG', '#b85c00'],
   ['wind', 'Điện gió', '#2e9d58'], ['solar', 'Điện mặt trời', '#e0b000'], ['other', 'Sinh khối & nguồn khác', '#7b4fb3']
 ];
+// Màu theo bảng màu chung của tab Tổng quan (power-overview-visual.js, window.POWER_COLORS) khi có.
+if (window.POWER_COLORS) TYPES.forEach(t => { if (window.POWER_COLORS[t[0]]) t[2] = window.POWER_COLORS[t[0]]; });
 const TCOL = Object.fromEntries(TYPES.map(t => [t[0], t[2]])), TNAME = Object.fromEntries(TYPES.map(t => [t[0], t[1]]));
 const tkey = t => TCOL[t] ? t : 'other';
 const REG = [['N', 'Miền Bắc'], ['C', 'Miền Trung'], ['S', 'Miền Nam']], RNAME = Object.fromEntries(REG);
