@@ -1,0 +1,20 @@
+/* Tôm › Bức tranh ngành › Chính sách: card Chart.js của app/shrimp-policy.js (theo khuôn pang-kit.css của Cá tra). */
+.shp-cv{position:relative;height:300px;width:100%}
+.shp-cv.tall{height:380px}
+.shp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.shp-chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:1.2;padding:3px 9px;border-radius:999px;border:1px solid rgba(29,38,120,.18);background:rgba(29,38,120,.05);color:inherit}
+.shp-chip i{font-style:normal;font-size:10px}
+.shp-chip.up{border-color:rgba(39,175,149,.5);background:rgba(39,175,149,.1)}.shp-chip.up i{color:#1b8a74}
+.shp-chip.down{border-color:rgba(211,47,47,.4);background:rgba(211,47,47,.07)}.shp-chip.down i{color:#d32f2f}
+.shp-chip.flat i{color:#8a93a6}
+.shp-chip.chan{border-style:dashed}
+.shp-chip.shp-tk{font-weight:700;letter-spacing:.3px}
+.shp-chip.shp-tk.direct{border-color:#1D2678;color:#1D2678;opacity:1}
+.shp-chip.badge{background:#c29100;color:#fff;border-color:#c29100}
+.shp-why{margin-top:8px;font-size:12.5px;line-height:1.6}
+.shp-why>summary{cursor:pointer;font-weight:600}
+.shp-why>div{margin-top:6px}
+@media (max-width:640px){.shp-cv{height:260px}.shp-cv.tall{height:340px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .shp-chip{border-color:rgba(200,205,230,.28);background:rgba(200,205,230,.08)}:root:not([data-theme="light"]) .shp-chip.shp-tk.direct{color:#c8cde6;border-color:#9aa5d8}}
+:root[data-theme="dark"] .shp-chip{border-color:rgba(200,205,230,.28);background:rgba(200,205,230,.08)}
+:root[data-theme="dark"] .shp-chip.shp-tk.direct{color:#c8cde6;border-color:#9aa5d8}
