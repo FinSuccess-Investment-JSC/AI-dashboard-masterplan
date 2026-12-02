@@ -224,7 +224,7 @@ function initMap() {
   const box = $('.km-map', root);
   map = L.map(box, {zoomControl: false, attributionControl: true, minZoom: 4, maxZoom: 12, zoomSnap: 0.25, preferCanvas: true});
   map.attributionControl.setPrefix('').addAttribution('Ranh giới: Natural Earth · NQ 202/2025/QH15');
-  map.createPane('kmLand').style.zIndex = 300; map.createPane('kmProv').style.zIndex = 400; map.createPane('kmInfra').style.zIndex = 430; map.getPane('kmInfra').style.pointerEvents = 'none'; /* canvas hạ tầng phủ cả bản đồ: không chặn rê chuột/bấm tỉnh (02/12/2026) */ map.createPane('kmTop').style.zIndex = 450;
+  map.createPane('kmLand').style.zIndex = 300; map.createPane('kmProv').style.zIndex = 400; map.createPane('kmInfra').style.zIndex = 430; map.getPane('kmInfra').style.pointerEvents = 'none'; /* canvas hạ tầng phủ cả bản đồ: không chặn rê chuột/bấm tỉnh (02/12/2026) */ map.createPane('kmTop').style.zIndex = 450; map.getPane('kmTop').style.pointerEvents = 'none'; /* chỉ chấm/ghim nhận chuột (leaflet-interactive), nền pane không chặn tỉnh */
   const css = getComputedStyle(root);
   L.geoJSON({type: 'FeatureCollection', features: G.land.map(f => ({type: 'Feature', properties: {code: f.code}, geometry: {type: 'MultiPolygon', coordinates: f.polys}}))},
     {renderer: L.canvas({pane: 'kmLand'}), pane: 'kmLand', interactive: false, style: f => ({color: css.getPropertyValue('--km-cty').trim() || '#9aa3b2', weight: 0.8, fillColor: f.properties.code === 'VNM' ? 'transparent' : (css.getPropertyValue('--km-land').trim() || '#eef0f3'), fillOpacity: 1})}).addTo(map);
@@ -240,6 +240,8 @@ function initMap() {
   Object.values(G.meta.islands || {}).forEach(i => L.marker(i.at, {interactive: false, icon: L.divIcon({className: 'km-label isl', html: esc(i.name), iconSize: null})}).addTo(lay.top));
   lay.marks = L.layerGroup().addTo(map);
   lay.infra = L.layerGroup().addTo(map); lay.rInfra = L.canvas({pane: 'kmInfra'});
+  // Chấm vị trí KCN: SVG thay canvas (preferCanvas tạo canvas phủ cả bản đồ ở z 450, chặn rê chuột/bấm tỉnh sau khi mở lớp dự án).
+  lay.rTop = L.svg({pane: 'kmTop'}).addTo(map);
   const tools = $('.km-tools', root), card = $('.km-mapcard', root);
   tools.addEventListener('click', e => {
     const t = e.target.closest('button')?.dataset.t; if (!t) return;
@@ -299,7 +301,7 @@ function drawMarks() {
   pts.forEach(o => { const pt = map.latLngToLayerPoint([o.p.lat, o.p.lon]), k = cell ? `${Math.floor(pt.x / cell)}:${Math.floor(pt.y / cell)}` : o.p.park_id; (groups.get(k) || groups.set(k, []).get(k)).push(o); });
   groups.forEach(g => {
     if (g.length === 1) { const o = g[0];
-      const m = L.circleMarker([o.p.lat, o.p.lon], {radius: 6, color: '#fff', weight: 1.5, fillColor: NAVY, fillOpacity: 1, pane: 'kmTop'}).addTo(lay.marks);
+      const m = L.circleMarker([o.p.lat, o.p.lon], {radius: 6, color: '#fff', weight: 1.5, fillColor: NAVY, fillOpacity: 1, pane: 'kmTop', renderer: lay.rTop}).addTo(lay.marks);
       m.bindPopup(popup(o), {className: 'km-pop'}); m.on('click', () => { st.sel = o.p.park_id; panel(); scrollCard(o.p.park_id); });
     } else { const lat = g.reduce((s, o) => s + o.p.lat, 0) / g.length, lon = g.reduce((s, o) => s + o.p.lon, 0) / g.length;
       L.marker([lat, lon], {icon: L.divIcon({className: 'km-badge cl', html: String(g.length), iconSize: null})}).addTo(lay.marks).on('click', () => map.setView([lat, lon], Math.min(z + 2, 12))); }
