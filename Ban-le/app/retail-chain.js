@@ -238,21 +238,31 @@ function econ(host) {
   let mi = 0, si = 0, pi = 0;
   const render = () => {
     const md = MODELS[mi]; const st = md.stages[si];
-    host.innerHTML = `<div class="rc-tabs" role="tablist">${MODELS.map((m, i) => `<button type="button" role="tab" aria-selected="${i === mi}" data-m="${i}">${esc(m.t)}</button>`).join('')}</div>
-      <ol class="rc-flow">${md.stages.map((s, i) => `<li><button type="button" data-s="${i}" class="${i === si ? 'on' : ''}${s.draw ? '' : ' nodata'}"${s.draw ? '' : ' disabled'}><b>${esc(s.t)}</b>${s.kpi ? `<ul>${s.kpi()}</ul>` : ''}</button></li>`).join('')}</ol>
+    // 03/12/2026: không dựng lại cả khối (trước đây innerHTML cả host làm trang co lại giữa chừng → trình duyệt kéo vị trí cuộn lên).
+    // Chỉ thay phần dưới thanh tab, giữ chiều cao cũ trong lúc vẽ và trả lại đúng vị trí cuộn.
+    if (!host.firstElementChild) host.innerHTML = `<div class="rc-tabs">${MODELS.map((m, i) => `<button type="button" aria-pressed="false" data-m="${i}">${esc(m.t)}</button>`).join('')}</div><div class="rc-body"></div>`;
+    host.querySelectorAll('[data-m]').forEach((b, i) => b.setAttribute('aria-pressed', String(i === mi)));
+    const body = host.querySelector('.rc-body'), y = scrollY;
+    body.style.minHeight = body.offsetHeight + 'px';
+    body.innerHTML = `<ol class="rc-flow">${md.stages.map((s, i) => `<li><button type="button" data-s="${i}" class="${i === si ? 'on' : ''}${s.draw ? '' : ' nodata'}"${s.draw ? '' : ' disabled'}><b>${esc(s.t)}</b>${s.kpi ? `<ul>${s.kpi()}</ul>` : ''}</button></li>`).join('')}</ol>
       ${st.pills ? `<div class="rc-pills">${st.pills.map((p, i) => `<button type="button" data-p="${i}" class="${i === pi ? 'on' : ''}">${esc(p[0])} <small>${esc(p[2])}</small></button>`).join('')}</div>` : ''}
       <div class="rc-charts"></div>
       <p class="rc-firms"><small>Doanh nghiệp</small>${esc(md.firms)}</p>`;
-    const box = host.querySelector('.rc-charts');
+    const box = body.querySelector('.rc-charts');
     if (st.draw) st.draw(box, st.pills?.[pi]);
     box.classList.toggle('one', box.children.length === 1);
+    const keep = () => { if (Math.abs(scrollY - y) > 1) scrollTo({top: y, behavior: 'instant'}); };
+    keep(); requestAnimationFrame(() => { body.style.minHeight = ''; keep(); });
   };
   host.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !host.contains(b)) return;
     if (b.dataset.m) { mi = +b.dataset.m; si = MODELS[mi].stages.findIndex(s => s.draw); pi = 0; }
     else if (b.dataset.s) { si = +b.dataset.s; pi = 0; }
     else if (b.dataset.p) pi = +b.dataset.p; else return;
+    e.preventDefault(); e.stopPropagation();
+    const sel = b.dataset.m ? `[data-m="${b.dataset.m}"]` : b.dataset.s ? `[data-s="${b.dataset.s}"]` : `[data-p="${b.dataset.p}"]`;
     render();
+    host.querySelector(sel)?.focus({preventScroll: true});
   });
   render();
 }
