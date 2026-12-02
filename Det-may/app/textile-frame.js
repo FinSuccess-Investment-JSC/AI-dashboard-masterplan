@@ -103,14 +103,6 @@ const PICT = [
     {q: 'Ở EU, Nhật, Hàn Việt Nam còn dư địa bao nhiêu?', id: 'tx-q-other', main: ['dm-34']},
   ]},
 ];
-// 05 Chính sách: thanh con năm văn bản (khóa trùng legal-config.js; tóm tắt .re-sum và bảng "Mới duyệt" do app/sector-legal.js thêm vào #of-mt2-<k> .of-body).
-const POL = [
-  {k: 'us301', t: 'Thuế Mỹ · Mục 301', items: [{q: 'Thuế Mỹ với hàng may Việt Nam đang cao hay thấp hơn đối thủ?', id: 'tx-q-tariff', main: ['dm-21'], sup: ['dm-24']}]},
-  {k: 'fta', t: 'EVFTA · CPTPP & xuất xứ', items: [{q: 'Quy tắc xuất xứ và FTA ưu đãi gì cho dệt may Việt Nam?', id: 'tx-q-fta', main: ['dm-25'], sup: ['dm-26']}]},
-  {k: 'cost', t: 'Lương · BHXH · thuế · xanh EU', items: [{q: 'Chi phí trong nước và yêu cầu xanh EU tăng thêm những gì?', id: 'tx-q-cost', main: ['dm-15']}]},
-  {k: 'ad', t: 'CBPG sợi polyester', items: [{q: 'Sợi polyester được bảo hộ và bị điều tra ở đâu?', id: 'tx-q-ad', main: ['dm-16']}]},
-  {k: 'docs', t: 'Mới duyệt gần đây', items: [{q: 'Mốc thuế quan, ưu đãi và chi phí nào sắp tới?', id: 'tx-q-docs', main: ['dm-18']}]},
-];
 const POLICY = {k: 'policy', t: 'Chính sách', title: 'Chính sách', goal: 'Thuế Mỹ, FTA và xuất xứ, chi phí trong nước, phòng vệ thương mại sợi, văn bản mới duyệt.'};
 /* ---------- Tài chính ngành: 01 · 02 · 03 ---------- */
 const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}];
@@ -120,7 +112,7 @@ const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['
 // Tab cũ → [tab mới, sub-tab mặc định]
 const ALIAS = {mt3: ['mt2', 'yarn'], mt4: ['mt2', 'policy'], mt10: ['mt2', 'market'], mt11: ['mt2', 'market'], mt5: ['mt1'], mt6: ['mt14', 'listed'], mt8: ['mt1']};
 // Khóa sub-tab cũ → [tab, sub]
-const SUBALIAS = {players: ['mt14', 'listed'], export: ['mt2', 'market'], orders: ['mt2', 'market'], total: ['mt14', 'sector'], compare: ['mt14', 'listed']};
+const SUBALIAS = {us301: ['mt2', 'policy'], fta: ['mt2', 'policy'], cost: ['mt2', 'policy'], ad: ['mt2', 'policy'], docs: ['mt2', 'policy'], players: ['mt14', 'listed'], export: ['mt2', 'market'], orders: ['mt2', 'market'], total: ['mt14', 'sector'], compare: ['mt14', 'listed']};
 
 function style() {
   const st = el('style'); st.id = 'tx-frame-style';
@@ -300,18 +292,12 @@ function buildOverview() {
 }
 
 /* ---------- Bức tranh ngành ---------- */
-function buildPolicy(p, idx) {
-  const sn = tablist(el('div', 'pp-subnav'), 'Văn bản chính sách'); p.append(sn);
-  let qn = 0;
-  POLSUBS = POL.map((s, i) => {
-    const b = tabBtn('', esc(s.t), `of-mt2-${s.k}-tab`, s.k);
-    const ip = tabPane('tx-pol of-pane', `of-mt2-${s.k}`, s.k, b), body = el('div', 'of-body'); ip.append(body);
-    s.items.forEach(it => { const q = question(it, `${idx}.${qn + 1}`); if (q) { qn++; body.append(q); } });
-    if (!body.children.length) body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu cho văn bản này.'));
-    sn.append(b); p.append(ip);
-    b.addEventListener('click', () => open('mt2', s.k, true)); arrows(sn, b, i, POL.length);
-    return {s, b, p: ip};
-  });
+function buildPolicy(p) {
+  // 02/12/2026: Chính sách = 3 nhóm module chart do app/textile-policy.js dựng từ data/textile-policy.js (nguồn data/textile/policy-tab.json).
+  // Bảng "Khung pháp lý chính" của sector-legal.js (lawsBefore) rơi vào #dm-law-sink nằm trong khối ẩn, không hiện trên tab này.
+  const host = el('div'); host.id = 'textile-policy'; p.append(host);
+  const sink = el('div'); sink.hidden = true; sink.innerHTML = '<i id="dm-law-sink"></i>'; p.append(sink);
+  window.DM_POLICY_MOUNT?.(host);
 }
 function buildPicture() {
   const sec = el('section', 'section of-section');
@@ -323,7 +309,7 @@ function buildPicture() {
     const p = tabPane('pp-pane of-pane', `of-mt2-${s.k}`, s.k, b);
     const asof = s === POLICY ? asofText([['văn bản', dmy(legalLast())]]) : s.asof();
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p></div><span class="pp-asof">${asof ? 'Dữ liệu mới nhất: ' + esc(asof) : ''}</span>`));
-    if (s === POLICY) buildPolicy(p, i + 1);
+    if (s === POLICY) buildPolicy(p);
     else {
       let qn = 0;
       s.items.forEach(it => {
