@@ -1,0 +1,252 @@
+{
+ "as_of": "2026-12-02",
+ "note": "Nguồn duy nhất cho Xây dựng › Chính sách (Xay-dung/app/xd-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_construction_policy.py. Chart có trường derive thì số lấy từ data/construction-public-data.json (NSO).",
+ "groups": [
+  {"id": "capital", "n": 1, "label": "Vốn đầu tư công", "stage": "Cầu – vốn ngân sách đến nhà thầu", "modules": ["1.1", "1.2"]},
+  {"id": "bidding", "n": 2, "label": "Đấu thầu & cơ chế đặc thù", "stage": "Chọn nhà thầu – tốc độ ký hợp đồng", "modules": ["2.1", "2.2"]},
+  {"id": "price", "n": 3, "label": "Giá hợp đồng & PPP", "stage": "Biên lợi nhuận – vốn tư nhân", "modules": ["3.1", "3.2"]}
+ ],
+ "aliases": {"capital": "1.1", "bidding": "2.1", "mine": "3.1", "policy": "1.1"},
+ "modules": [
+  {
+   "id": "1.1",
+   "group": "capital",
+   "block": "xd-cs-01",
+   "short": "Kế hoạch & vốn thực hiện",
+   "title": "Vốn ngân sách thực hiện 10 tháng 2026 đã vượt các năm trước bao nhiêu?",
+   "insight": "Vốn đầu tư thực hiện từ ngân sách nhà nước 10 tháng 2026 đạt {v26} nghìn tỷ đồng, gấp {x22} lần cùng kỳ 2022 và tăng {g26}% so với 10 tháng 2025; kế hoạch vốn năm 2026 Thủ tướng giao tăng 12,9% lên 1.022,6 nghìn tỷ đồng.",
+   "badge": "Có hiệu lực",
+   "viz": {
+    "type": "bars",
+    "derive": "pub_inv_10t",
+    "title": "Vốn NSNN thực hiện 10 tháng đầu năm",
+    "sub": "nghìn tỷ đồng, cộng dồn T1–T10 mỗi năm",
+    "unit": "nghìn tỷ",
+    "digits": 1,
+    "highlight_from": 4,
+    "series": [{"name": "10 tháng", "color": "#2938A8"}],
+    "src": [0]
+   },
+   "viz2": {
+    "type": "hbars",
+    "title": "Kế hoạch vốn đầu tư công Thủ tướng giao",
+    "sub": "nghìn tỷ đồng",
+    "unit": "nghìn tỷ",
+    "digits": 1,
+    "rows": [
+     {"label": "Kế hoạch 2025", "value": 905.5, "color": "#8997D6"},
+     {"label": "Kế hoạch 2026", "value": 1022.6, "color": "#2938A8"}
+    ],
+    "src": [1]
+   },
+   "impacts": [
+    {"seg": "Nhà thầu hạ tầng", "dir": "up", "note": "vốn ngân sách chảy vào công trình giao thông, hạ tầng nhiều hơn"},
+    {"seg": "Vật liệu (đá, xi măng, nhựa đường)", "dir": "up", "note": "cầu đi sau nhà thầu 1–3 quý"},
+    {"seg": "Nhà thầu dân dụng", "dir": "flat", "note": "ít phụ thuộc vốn ngân sách"}
+   ],
+   "channels": ["Doanh thu", "Sản lượng"],
+   "tickers": [{"t": "VCG", "k": "direct"}, {"t": "C4G", "k": "direct"}, {"t": "LCG", "k": "direct"}, {"t": "FCN", "k": "indirect"}, {"t": "HT1", "k": "indirect"}, {"t": "VLB", "k": "indirect"}],
+   "explain": "Hai chart đo hai việc khác nhau: cột là vốn đầu tư thực hiện từ ngân sách nhà nước do Cục Thống kê công bố hằng tháng; thanh ngang là kế hoạch vốn đầu tư công Thủ tướng giao đầu năm. Hai số không cùng phạm vi nên không chia cho nhau. Luật Đầu tư công 58/2024/QH15 có hiệu lực từ 01/01/2025 là khung giao, điều chuyển và giải ngân vốn của cả hai năm.",
+   "legal": [
+    ["Văn bản", "Luật Đầu tư công 58/2024/QH15"],
+    ["Hiệu lực", "01/01/2025"],
+    ["Kế hoạch 2026", "1.022.607 tỷ đồng (2025: 905.481,7 tỷ đồng)"]
+   ],
+   "sources": [
+    {"label": "Cục Thống kê (NSO), biểu số liệu tháng 10/2026", "url": "https://www.nso.gov.vn/wp-content/uploads/2026/11/2.-Bieu-thang-10.2026.xlsx", "date": "2026-12-02"},
+    {"label": "Thời báo Tài chính Việt Nam", "url": "https://thoibaotaichinhvietnam.vn/dau-an-dieu-hanh-quyet-liet-va-nen-tang-cho-but-pha-nam-2026-191834.html", "date": "2026-12-02"}
+   ]
+  },
+  {
+   "id": "1.2",
+   "group": "capital",
+   "block": "xd-cs-02",
+   "short": "Nhịp giải ngân theo tháng",
+   "title": "Vốn ngân sách thực hiện có tăng tốc dần trong năm 2026 không?",
+   "insight": "Vốn ngân sách thực hiện mỗi tháng so cùng kỳ tăng từ +{y02}% (tháng 2) lên +{y10}% (tháng 10/2026); tháng 10 đạt {m10} nghìn tỷ đồng.",
+   "viz": {
+    "type": "bars",
+    "derive": "pub_inv_yoy",
+    "title": "Vốn NSNN thực hiện trong tháng, so cùng kỳ năm trước",
+    "sub": "%, các tháng 2026",
+    "unit": "%",
+    "digits": 1,
+    "series": [{"name": "So cùng kỳ", "color": "#59C5C8"}],
+    "src": [0]
+   },
+   "impacts": [
+    {"seg": "Nhà thầu hạ tầng", "dir": "up", "note": "khối lượng nghiệm thu tháng sau cao hơn"},
+    {"seg": "Vật liệu", "dir": "up", "note": "đá, nhựa đường, xi măng bán nhiều vào cuối năm"}
+   ],
+   "channels": ["Doanh thu", "Dòng tiền"],
+   "tickers": [{"t": "VCG", "k": "direct"}, {"t": "C4G", "k": "direct"}, {"t": "LCG", "k": "direct"}, {"t": "KSB", "k": "indirect"}, {"t": "PLC", "k": "indirect"}],
+   "explain": "Số tháng là vốn đầu tư thực hiện từ ngân sách nhà nước trong tháng, tính so với cùng tháng năm trước. Tháng 1 và tháng 2 thường thấp vì giao vốn và thủ tục đầu năm, sau đó tăng dần khi các dự án được giao vốn và nghiệm thu.",
+   "legal": [
+    ["Chỉ tiêu", "Vốn đầu tư thực hiện từ ngân sách nhà nước trong tháng"],
+    ["Kỳ", "Tháng 1 đến tháng 10/2026"]
+   ],
+   "sources": [
+    {"label": "Cục Thống kê (NSO), biểu số liệu tháng 10/2026", "url": "https://www.nso.gov.vn/wp-content/uploads/2026/11/2.-Bieu-thang-10.2026.xlsx", "date": "2026-12-02"}
+   ]
+  },
+  {
+   "id": "2.1",
+   "group": "bidding",
+   "block": "xd-cs-03",
+   "short": "Chỉ định thầu",
+   "title": "Chỉ định thầu được dùng cho gói thầu lớn tới mức nào?",
+   "insight": "Nghị định 214/2025/NĐ-CP (từ 04/08/2025) chỉ giới hạn tiền cho chỉ định thầu ở mức 0,5–2 tỷ đồng, còn 6 trong 7 nhóm trường hợp (khẩn cấp, đẩy nhanh tiến độ, dự án quan trọng quốc gia…) không có trần giá gói thầu.",
+   "badge": "Có hiệu lực",
+   "viz": {
+    "type": "hbars",
+    "title": "Trần giá gói thầu được chỉ định thầu theo hạn mức tiền",
+    "sub": "tỷ đồng, giá gói thầu không quá",
+    "unit": "tỷ đồng",
+    "digits": 1,
+    "rows": [
+     {"label": "Mua sắm không thuộc dự án", "value": 0.5, "color": "#8997D6"},
+     {"label": "Tư vấn thuộc dự án", "value": 0.8, "color": "#59C5C8"},
+     {"label": "Xây lắp, hàng hóa, phi tư vấn, hỗn hợp thuộc dự án", "value": 2, "color": "#2938A8"}
+    ],
+    "src": [0]
+   },
+   "impacts": [
+    {"seg": "Nhà thầu lớn, có năng lực", "dir": "up", "note": "gói cấp bách, đẩy nhanh tiến độ, dự án quan trọng quốc gia được giao thẳng, bớt cạnh tranh giá"},
+    {"seg": "Nhà thầu nhỏ", "dir": "flat", "note": "gói nhỏ dưới hạn mức vẫn chỉ định thầu như trước"}
+   ],
+   "channels": ["Doanh thu", "Biên"],
+   "tickers": [{"t": "VCG", "k": "potential"}, {"t": "CTD", "k": "potential"}, {"t": "FCN", "k": "potential"}, {"t": "DPG", "k": "potential"}],
+   "explain": "Luật 90/2025/QH15 (hiệu lực 01/07/2025) giao Chính phủ quy định hạn mức chỉ định thầu; Nghị định 214/2025/NĐ-CP (04/08/2025, thay Nghị định 24/2024/NĐ-CP) đặt ba hạn mức tiền ở chart và thêm các trường hợp chỉ định thầu không giới hạn giá: cấp bách, khẩn cấp; cần đẩy nhanh tiến độ, bảo đảm chất lượng, hiệu quả; lĩnh vực chiến lược, khoa học công nghệ, chuyển đổi số; yêu cầu đặc thù về chuyên môn, kỹ thuật, công nghệ; bảo vệ bí mật nhà nước; dự án quan trọng quốc gia hoặc theo luật chuyên ngành.",
+   "legal": [
+    ["Luật", "Luật 90/2025/QH15 sửa Luật Đấu thầu, Luật Đầu tư theo phương thức PPP… (01/07/2025)"],
+    ["Nghị định", "214/2025/NĐ-CP, hiệu lực 04/08/2025, thay Nghị định 24/2024/NĐ-CP"],
+    ["Hạn mức", "Mua sắm không thuộc dự án 0,5 tỷ · tư vấn thuộc dự án 0,8 tỷ · các loại còn lại thuộc dự án 2 tỷ đồng"]
+   ],
+   "sources": [
+    {"label": "Luatvietnam: các trường hợp chỉ định thầu từ 04/8/2025", "url": "https://luatvietnam.vn/linh-vuc-khac/cac-truong-hop-duoc-chi-dinh-thau-tu-4-8-2025-883-103468-article.html", "date": "2026-12-02"}
+   ]
+  },
+  {
+   "id": "2.2",
+   "group": "bidding",
+   "block": "xd-cs-04",
+   "short": "Luật mới & cơ chế tháo vướng",
+   "title": "Các luật và cơ chế tháo vướng cho dự án hạ tầng còn hiệu lực đến khi nào?",
+   "insight": "Nghị quyết 206/2025/QH15 xử lý vướng mắc do luật chỉ có hiệu lực 20 tháng (24/06/2025 – 28/02/2027), tính đến 02/12/2026 còn {nq_days} ngày; Luật Đầu tư công 58/2024, Luật 90/2025 và Nghị định 214/2025 không đặt ngày hết hạn.",
+   "badge": "Sắp hết hạn",
+   "viz": {
+    "type": "gantt",
+    "title": "Thời hạn hiệu lực của khung pháp lý đầu tư công, đấu thầu",
+    "from": "2024-12-01",
+    "to": "2027-06-30",
+    "rows": [
+     {"label": "Luật Đầu tư công 58/2024", "start": "2025-01-01", "end": null, "color": "#2938A8", "note": "khung giao, điều chuyển, giải ngân vốn"},
+     {"label": "Nghị quyết 206/2025 tháo vướng", "start": "2025-06-24", "end": "2027-02-28", "color": "#861C52", "note": "cơ chế đặc biệt xử lý khó khăn do quy định của luật, Điều 7"},
+     {"label": "Luật 90/2025 sửa Đấu thầu, PPP", "start": "2025-07-01", "end": null, "color": "#59C5C8", "note": "chỉ định thầu theo hạn mức Chính phủ"},
+     {"label": "Nghị định 214/2025 đấu thầu", "start": "2025-08-04", "end": null, "color": "#8997D6", "note": "thay Nghị định 24/2024"}
+    ],
+    "src": [0, 1]
+   },
+   "impacts": [
+    {"seg": "Dự án đang vướng thủ tục", "dir": "up", "note": "Chính phủ có thể ban hành nghị quyết tạm thời, thẩm định mỗi bước 5 ngày làm việc"},
+    {"seg": "Dự án chưa xong thủ tục sau 02/2027", "dir": "down", "note": "nghị quyết tạm thời phải hết hạn trước 01/03/2027"}
+   ],
+   "channels": ["Doanh thu", "Vốn đầu tư"],
+   "tickers": [{"t": "VCG", "k": "potential"}, {"t": "CII", "k": "potential"}, {"t": "C4G", "k": "potential"}, {"t": "FCN", "k": "potential"}],
+   "explain": "Nghị quyết 206/2025/QH15 cho ba cách xử lý khi luật gây vướng: giải thích luật, làm luật theo trình tự rút gọn, hoặc Chính phủ ban hành nghị quyết tạm thời; nghị quyết tạm thời phải đặt ngày hết hạn trước 01/03/2027. Văn bản này là cơ chế chung, không phải cơ chế riêng cho một dự án; cơ chế đặc thù cho đường sắt tốc độ cao Bắc – Nam nằm ở các nghị quyết và nghị định riêng.",
+   "legal": [
+    ["NQ 206/2025/QH15", "Ban hành, hiệu lực 24/06/2025; hết hiệu lực 28/02/2027 (Điều 7)"],
+    ["Luật Đầu tư công 58/2024/QH15", "Hiệu lực 01/01/2025"],
+    ["Luật 90/2025/QH15", "Hiệu lực 01/07/2025"],
+    ["NĐ 214/2025/NĐ-CP", "Hiệu lực 04/08/2025"]
+   ],
+   "sources": [
+    {"label": "Luatvietnam: Nghị quyết 206/2025/QH15", "url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-206-2025-qh15-co-che-dac-biet-xu-ly-kho-khan-phap-luat-403699-d1.html", "date": "2026-12-02"},
+    {"label": "Caselaw: Luật Đầu tư công 58/2024/QH15", "url": "https://caselaw.vn/van-ban-phap-luat/411499-luat-dau-tu-cong-so-58-2024-qh15-ngay-29-11-2024-cua-quoc-hoi", "date": "2026-12-02"}
+   ]
+  },
+  {
+   "id": "3.1",
+   "group": "price",
+   "block": "xd-cs-05",
+   "short": "Điều chỉnh giá hợp đồng",
+   "title": "Giá nhiên liệu, vật liệu tăng thì nhà thầu có được bù giá hợp đồng không?",
+   "insight": "Nếu giá nhiên liệu tăng 100%, chi phí xây dựng của 44 dự án trọng điểm tăng khoảng 42,3 nghìn tỷ đồng, bằng 15,8% giá trị còn lại chưa thi công (267 nghìn tỷ), mà hợp đồng trọn gói và đơn giá cố định chỉ được điều chỉnh đơn giá khi có bất khả kháng.",
+   "viz": {
+    "type": "hbars",
+    "title": "44 dự án trọng điểm: quy mô và chi phí tăng thêm nếu nhiên liệu tăng 100%",
+    "sub": "nghìn tỷ đồng",
+    "unit": "nghìn tỷ",
+    "digits": 1,
+    "rows": [
+     {"label": "Tổng mức đầu tư", "value": 569, "color": "#1D2678"},
+     {"label": "Phần xây dựng", "value": 413, "color": "#2938A8"},
+     {"label": "Giá trị chưa thi công", "value": 267, "color": "#8997D6"},
+     {"label": "Chi phí tăng thêm nếu nhiên liệu +100%", "value": 42.3, "color": "#861C52"}
+    ],
+    "src": [0]
+   },
+   "viz2": {
+    "type": "bars",
+    "title": "Giá cát, đá xây dựng tăng trong tháng 6/2025 so tháng 5",
+    "sub": "%, khoảng tăng thấp nhất – cao nhất",
+    "unit": "%",
+    "digits": 2,
+    "x": ["Cát xây dựng", "Đá xây dựng"],
+    "series": [{"name": "Mức tăng", "color": "#861C52", "values": [58.45, 11.11], "low": [29.95, 7.3]}],
+    "src": [1]
+   },
+   "impacts": [
+    {"seg": "Nhà thầu ký trọn gói, đơn giá cố định", "dir": "down", "note": "tự gánh chênh lệch giá vật liệu, nhiên liệu; biên gộp mỏng bị thu hẹp"},
+    {"seg": "Nhà thầu có điều khoản điều chỉnh giá", "dir": "flat", "note": "các bên thỏa thuận trường hợp, phương pháp và căn cứ điều chỉnh"},
+    {"seg": "Doanh nghiệp đá, cát", "dir": "up", "note": "giá bán tăng khi vật liệu khan hiếm"}
+   ],
+   "channels": ["Chi phí", "Biên"],
+   "tickers": [{"t": "VCG", "k": "direct"}, {"t": "C4G", "k": "direct"}, {"t": "LCG", "k": "direct"}, {"t": "HBC", "k": "indirect"}, {"t": "VLB", "k": "indirect"}, {"t": "KSB", "k": "indirect"}, {"t": "DHA", "k": "indirect"}],
+   "explain": "Hợp đồng trọn gói và hợp đồng đơn giá cố định chỉ được điều chỉnh đơn giá khi có bất khả kháng, theo Luật Xây dựng 2014 (sửa bởi Luật 62/2020/QH14) và các nghị định hợp đồng xây dựng; các bên còn lại tự thỏa thuận trường hợp và phương pháp điều chỉnh. Luật Đấu thầu (sửa bởi Luật 90/2025/QH15, Điều 70) cho phép sửa đổi hợp đồng khi hoàn cảnh thực hiện thay đổi cơ bản. Bộ Xây dựng đã trả lời kiến nghị của địa phương về việc dùng phương pháp bù trừ trực tiếp thay phương pháp chỉ số khi giá biến động bất thường; đây là kiến nghị, chưa phải quy định.",
+   "legal": [
+    ["Hợp đồng trọn gói, đơn giá cố định", "Chỉ điều chỉnh đơn giá khi bất khả kháng"],
+    ["Hoàn cảnh thay đổi cơ bản", "Luật Đấu thầu, Điều 70 (sửa bởi Luật 90/2025/QH15); Bộ luật Dân sự 2015, Điều 420"]
+   ],
+   "sources": [
+    {"label": "Tuổi Trẻ – KTSG 11/05/2026", "url": "https://tuoitre.vn/saigontimes/bo-xay-dung-xem-xet-dieu-chinh-hop-dong-do-bien-dong-gia-vat-lieu/", "date": "2026-12-02"},
+    {"label": "Báo Đấu thầu (Viện Kinh tế xây dựng)", "url": "https://baodauthau.vn/nha-thau-sot-ruot-vi-gia-da-tang-nhanh-post184572.html", "date": "2026-12-02"}
+   ]
+  },
+  {
+   "id": "3.2",
+   "group": "price",
+   "block": "xd-cs-06",
+   "short": "Luật PPP, BOT",
+   "title": "Nhà nước được góp tối đa bao nhiêu vốn vào một dự án PPP?",
+   "insight": "Vốn nhà nước trong dự án PPP không vượt 50% tổng mức đầu tư, nhưng được nâng tới 70% khi giải phóng mặt bằng chiếm trên 50% tổng mức, dự án ở địa bàn khó khăn hoặc cần chuyển giao công nghệ cao.",
+   "viz": {
+    "type": "hbars",
+    "title": "Trần vốn nhà nước trong tổng mức đầu tư dự án PPP",
+    "sub": "% tổng mức đầu tư",
+    "unit": "%",
+    "digits": 0,
+    "rows": [
+     {"label": "Mức chung", "value": 50, "color": "#2938A8"},
+     {"label": "Giải phóng mặt bằng trên 50%, địa bàn khó khăn, chuyển giao công nghệ cao", "value": 70, "color": "#59C5C8"}
+    ],
+    "src": [0]
+   },
+   "impacts": [
+    {"seg": "Nhà đầu tư BOT, PPP giao thông", "dir": "up", "note": "vốn nhà nước góp nhiều hơn làm giảm vốn tư nhân phải huy động"},
+    {"seg": "Nhà thầu thi công dự án PPP", "dir": "up", "note": "nhiều dự án đủ điều kiện triển khai hơn"}
+   ],
+   "channels": ["Vốn đầu tư", "Doanh thu"],
+   "tickers": [{"t": "HHV", "k": "direct"}, {"t": "CII", "k": "direct"}, {"t": "HUT", "k": "potential"}, {"t": "VCG", "k": "potential"}, {"t": "C4G", "k": "potential"}],
+   "explain": "Luật Đầu tư theo phương thức PPP sau sửa đổi đặt mức chung 50% và cho nâng tới 70% ở ba trường hợp trên. Luật 90/2025/QH15 (01/07/2025) sửa tiếp Luật PPP cùng Luật Đấu thầu; Nghị định 243/2025/NĐ-CP hướng dẫn chi tiết Luật PPP.",
+   "legal": [
+    ["Mức chung", "Vốn nhà nước không vượt 50% tổng mức đầu tư"],
+    ["Trường hợp nâng lên 70%", "Giải phóng mặt bằng trên 50% tổng mức · địa bàn khó khăn · chuyển giao công nghệ cao"],
+    ["Hướng dẫn", "Nghị định 243/2025/NĐ-CP"]
+   ],
+   "sources": [
+    {"label": "VnEconomy 01/12/2025", "url": "https://vneconomy.vn/mo-duong-cho-tu-nhan-tham-gia-vao-cac-du-an-ppp.htm", "date": "2026-12-02"}
+   ]
+  }
+ ]
+}

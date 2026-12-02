@@ -1,5 +1,9 @@
 {
+<<<<<<< HEAD
   "version": "20261203-vienthong-chinh-sach",
+=======
+  "version": "20261203-xutclo-chinh-sach",
+>>>>>>> origin/main
   "routes": {
     "home": "./",
     "oil": "Dau-khi/",
@@ -34,7 +38,11 @@
     "shrimp": "Tom/"
   },
   "files": {
+<<<<<<< HEAD
     "404.html": "3647d7a3bb390f66b674655138927b51b55aa68b1bf1a081f9f11246465f2f8b",
+=======
+    "404.html": "b2f118f3f21496739545edd4ec596afbd31238c40393af1a6fe2ef13ff64689b",
+>>>>>>> origin/main
     "Ban-le/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Ban-le/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Ban-le/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -106,7 +114,11 @@
     "Ban-le/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Ban-le/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Ban-le/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Ban-le/index.html": "4fd64e8b982941c4a7ee8baf2226033a04615b45c3f794c288714a8f1965e7fb",
+=======
+    "Ban-le/index.html": "864e16ae1177053589582048770ef90ec0dfc7afd41526e86c7c7ba91f971ef6",
+>>>>>>> origin/main
     "Bank/app/bank-content.js": "a0e5e524576d6e7fb5bbfbb9d2ef5a7600f8ab9bfa05134aa8fe2f26e4c804ea",
     "Bank/app/bank-dashboard.css": "83f9b39833e3ffb6383b2705e92cb21442c9712528447f0b7b4028e8db1a61d1",
     "Bank/app/bank-dashboard.js": "74e1343fe97147aec29f03e4a70f9e1ccaefa67533b35c856b74132e1c7e663e",
@@ -145,7 +157,11 @@
     "Bank/app/stock-dom.js": "8e2aed9c870e150a797c80943e17e003d081c4b2bd2a23bb91ebf9823fae3cd9",
     "Bank/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Bank/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Bank/index.html": "4a2e83461dc3ecac70d1e9e17f2e3c0aa87dfe8df43b7d4f315bff38464dd561",
+=======
+    "Bank/index.html": "3ab7a007552784bcde5567d58b68b9acbf49946b41bcf3812f5b2c98d532febd",
+>>>>>>> origin/main
     "Bao-hiem/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Bao-hiem/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Bao-hiem/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -183,8 +199,13 @@
     "Bao-hiem/app/stock-dom.js": "8e2aed9c870e150a797c80943e17e003d081c4b2bd2a23bb91ebf9823fae3cd9",
     "Bao-hiem/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Bao-hiem/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Bao-hiem/cu.html": "fd155ef77f2dc489c22227307d21e305b5a40f7d4b77b88f65b9b0a73fd6eff0",
     "Bao-hiem/index.html": "7995cac8ed29505de40ad62ca39c5202a2c18baec023c9318d901bed7d15f69a",
+=======
+    "Bao-hiem/cu.html": "7eca0253432792174cc3027174b572951fa2c3cbe82e28b064f2c7d8e9e5c46d",
+    "Bao-hiem/index.html": "55e9fa263496b892621e71d7e3394b12d662fdf6b9e85cf4d6d221083034165d",
+>>>>>>> origin/main
     "Bat-dong-san-KCN/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Bat-dong-san-KCN/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
     "Bat-dong-san-KCN/app/chart-cards.js": "eab76b0711ea21b3b9544b1f7669a184e21b8cd1a4ee5dcbb0a44fe59cf92d99",
@@ -257,7 +278,11 @@
     "Bat-dong-san-KCN/app/ticker-scope.js": "5442eb0f935167cfd8455a8ab13c5493e7f790a55994eb914127d347ad98048a",
     "Bat-dong-san-KCN/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Bat-dong-san-KCN/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Bat-dong-san-KCN/index.html": "8eca865edf553be14a54c7d14ad68123b43c0895f88d3c09f8b91c0ce7443fa9",
+=======
+    "Bat-dong-san-KCN/index.html": "f0ca7dadf3d82e2719e7616e104e84f23e81111f61489ce393c7d1082c912ecb",
+>>>>>>> origin/main
     "Bat-dong-san/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Bat-dong-san/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Bat-dong-san/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -328,7 +353,11 @@
     "Bat-dong-san/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Bat-dong-san/app/ticker-scope.js": "6668f0e2c31ae560a0127b95fe938c1ed3014cba661819d58071607312bd8785",
     "Bat-dong-san/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Bat-dong-san/index.html": "3b97796ad29280e5187c71171229d8fe2d25ac59e139cb84f8afc25d28c291ab",
+=======
+    "Bat-dong-san/index.html": "c767e149728296b965459d4084ba976726b526e0f1e4db418484481ba115485e",
+>>>>>>> origin/main
     "Bia/app/beer-config.js": "68140cbb78a9ede6574b9740aca8e60fad96b947adce55fe8f31ddb3a70ca03d",
     "Bia/app/beer-demand.css": "0fe313eb4ac7a214f8a3cc0823b5afd4124c00efb1b26c78164ce3ec705acc43",
     "Bia/app/beer-demand.js": "28b4ab82b6a55e25ced7af0045792bb7a73fb52a6a57ba4b62ed549cedbfab2c",
@@ -404,7 +433,11 @@
     "Bia/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Bia/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Bia/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Bia/index.html": "d88241cc4b1b0cddf63490ed2aaad2994a6d8866a134c954965836d9d167ed74",
+=======
+    "Bia/index.html": "648b9b62584eab6501c84fee16af73e3563bbf27328f2991929ff3b55656c213",
+>>>>>>> origin/main
     "Ca-tra/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Ca-tra/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Ca-tra/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -478,7 +511,11 @@
     "Ca-tra/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Ca-tra/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Ca-tra/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Ca-tra/index.html": "f6ecfb046ff7c0c9fadee06027143a0a1e9b0a6f580640bee418b88bd56561ad",
+=======
+    "Ca-tra/index.html": "5c5a56bcf157c95b6619e90769bcc35e7e9546012e389cb2ed5134ed11674d06",
+>>>>>>> origin/main
     "Cang-bien/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Cang-bien/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Cang-bien/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -548,7 +585,11 @@
     "Cang-bien/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Cang-bien/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Cang-bien/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Cang-bien/index.html": "418431de6e8c0af57da7a34df36135976a41d399c067c8146e4e064ec0b82c2f",
+=======
+    "Cang-bien/index.html": "655a54155c89ea460fe1ec24101c1eb7c231f8e3ad25d8876ca58f092d24e18c",
+>>>>>>> origin/main
     "Cao-su/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Cao-su/app/chart-lazy.js": "588646b382f568f033af49d0cf7c6ca05c77c3a8d05ac8d9bb49c58d97660193",
     "Cao-su/app/chart-source.js": "20de8094fc85dae566c90679985cc2f2ee3665ce882e34e6b57306304317f78d",
@@ -596,7 +637,11 @@
     "Cao-su/app/tab-recap.css": "89ca782c915093a868b77b6d2a0465f740f720e168ab90ae2a712b8b054aa53b",
     "Cao-su/app/tab-recap.js": "f1f3b307b3d7fa34f88ef12496f60c874eb7d12f8273df71cea9144bd0937fed",
     "Cao-su/app/value-chain.js": "f08b07360bab88e7710215d344c26b787094597f5e7ddf1b0f9f7e02d6fed50f",
+<<<<<<< HEAD
     "Cao-su/index.html": "b3debfcd6e38c0400b8975e261fcbf3b839c9074eaaaad1d81a5081b153a0e88",
+=======
+    "Cao-su/index.html": "d811856d99a8dfcf350e9882fd71f517c585e6647fe87bd2e59ed9ec64deafc7",
+>>>>>>> origin/main
     "Chan-nuoi/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Chan-nuoi/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Chan-nuoi/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -667,8 +712,13 @@
     "Chan-nuoi/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Chan-nuoi/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Chan-nuoi/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Chan-nuoi/index.html": "3b78c6ea1c8d6dbe28eb3f88971d16f5cc81a323f0d134b90bd02cdcc5e164bf",
     "Chung-khoan/index.html": "72346bbd01a1ea0a58f3af4572c8cfecf658978f63875b549833fbc063e4626d",
+=======
+    "Chan-nuoi/index.html": "9363e586618608cc33b206deaef7c2be720a20b98f770bee38a615626c98610d",
+    "Chung-khoan/index.html": "0293b3faa81de8830888fb66691c570d060953519d9a4f7a8b1ca4311cc108d2",
+>>>>>>> origin/main
     "Dau-khi/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Dau-khi/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Dau-khi/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -738,7 +788,11 @@
     "Dau-khi/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Dau-khi/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Dau-khi/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Dau-khi/index.html": "ff982e8e5fe9bbb4bf2aae24a8742fffb35e79fa3525953f962a2863c5088cd1",
+=======
+    "Dau-khi/index.html": "058f72e73cdb17869cf5d8259d5ccf481d73c36dfc1324ed2701d37735cf4a77",
+>>>>>>> origin/main
     "Det-may/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Det-may/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Det-may/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -810,7 +864,11 @@
     "Det-may/app/textile-policy.js": "b050261c33ea117dd0396b26e8cabb35188ab207b32364482dac14e1f9836d88",
     "Det-may/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Det-may/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Det-may/index.html": "9422bd122ef902755e7691c16deb2e6e02c0e85908914cf6af3b16e13e4ef1af",
+=======
+    "Det-may/index.html": "d404c129dfe36e3272c04895b9db2f7222791f1fa1d5f653ed6d6a6c08f97e48",
+>>>>>>> origin/main
     "Dien/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Dien/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Dien/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -880,7 +938,11 @@
     "Dien/app/table-fold.js": "0b26617696c0d88f7d43469b703410b9445c76e1f1cdefc519539dabfd39c1d0",
     "Dien/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Dien/app/value-chain.js": "e7fa6f46247aac195fdddcde07dd3b59026c85fe3d72e3c513f5e34fd1e364c8",
+<<<<<<< HEAD
     "Dien/index.html": "7e13fcab407218f4b43d7c8008e230b72fc5cea5470374803c34ddffb7a92e5c",
+=======
+    "Dien/index.html": "52eaea7eca1a1d24b2ab9cd858e1273be2cbef7a67d597664f0ce5e46276798a",
+>>>>>>> origin/main
     "Duoc/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Duoc/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Duoc/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -947,7 +1009,11 @@
     "Duoc/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Duoc/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Duoc/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Duoc/index.html": "2efe64be553d129006325d6aaacfc3d8083cc480896a286daaff4f13641cd492",
+=======
+    "Duoc/index.html": "c0177348eaf7295c972dc9f42622b7efb915d380bb3aa3cc1215a51bf43986b7",
+>>>>>>> origin/main
     "Hang-khong/app/aviation-chain.css": "3a3de7fbcafd645305cb9ee5e335eb713e9ac7ae9e02d519174cf33fcc668d5a",
     "Hang-khong/app/aviation-config.js": "33bc6696708267c8625b0e17c2a7c75bfd5b65c8c7f5ef8f2ea37d3a14cca0bb",
     "Hang-khong/app/aviation-finance.js": "1f366a5f2a84f4335ee08a52085a92730430c55bf71741940bd9e3cd463f787b",
@@ -1021,7 +1087,11 @@
     "Hang-khong/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Hang-khong/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Hang-khong/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Hang-khong/index.html": "6557835396f78d4ace530c176ec79e977bfb0bf20579b55339aa1c1e68a56cc9",
+=======
+    "Hang-khong/index.html": "a8b6cf60666fc2cd1bb556cdfadd70247ff71e0e11e5ca1694cde2612aad5521",
+>>>>>>> origin/main
     "Nhua/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Nhua/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Nhua/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1090,7 +1160,11 @@
     "Nhua/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Nhua/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Nhua/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Nhua/index.html": "518fc9955422e28c7bc6fc621fb4f37e0c8a609e4ce0f7192a856b95baa88ce9",
+=======
+    "Nhua/index.html": "22737e784f33e3d1ed865ce859f9a5f6db2fb70300aae5ee512cd6f52d3d6e9e",
+>>>>>>> origin/main
     "Nong-nghiep/app/agri-chain-data.js": "a68d041adb8705b42ef62868b1b17e81d1ac3ad12686b2761f4b78be2524e4b0",
     "Nong-nghiep/app/agri-chain.js": "1b1fd4985397810d853da3a042b74e20fcc5c3eed84664510050b45e6a4cfce1",
     "Nong-nghiep/app/agri-finance.js": "8f65cd88fd501bab2ffc9d064e9d6cb4f1a38899b64d1a0a6f036878584d4cf5",
@@ -1139,7 +1213,11 @@
     "Nong-nghiep/app/tab-recap.css": "89ca782c915093a868b77b6d2a0465f740f720e168ab90ae2a712b8b054aa53b",
     "Nong-nghiep/app/tab-recap.js": "f1f3b307b3d7fa34f88ef12496f60c874eb7d12f8273df71cea9144bd0937fed",
     "Nong-nghiep/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
+<<<<<<< HEAD
     "Nong-nghiep/index.html": "3d742db73eebf36cff4532d8a7d41663222a8eece86728f9ea40d9f24c8f855e",
+=======
+    "Nong-nghiep/index.html": "f57f77fe9ecc35aae27f5055338fd411a59a10d21171aceec89c368937bf4a14",
+>>>>>>> origin/main
     "O-to-xe-may/app/auto-chain-data.js": "a6097d64ff0a1a1b4113088b6829160f50da1ed79c0f790172cac82be99c3654",
     "O-to-xe-may/app/auto-chain.css": "aa8e915d79eb69bc081c83748a62fb22676b503ba9072fab846306368a4099ec",
     "O-to-xe-may/app/auto-chain.js": "ed2e253d83e10275bb707008bcfd7012816743261f1e35ebb9ae7f43980eb9e3",
@@ -1214,7 +1292,11 @@
     "O-to-xe-may/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "O-to-xe-may/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "O-to-xe-may/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "O-to-xe-may/index.html": "41778f2cc7e60a29fac8386190b75087c0b4251d5624c7be1c509c2816fb617a",
+=======
+    "O-to-xe-may/index.html": "cb5076f9b92aa9dceefb554b05a7ee587fdd22e46fbffcf3ec98b804a8742348",
+>>>>>>> origin/main
     "Phan-bon/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Phan-bon/app/chart-lazy.js": "588646b382f568f033af49d0cf7c6ca05c77c3a8d05ac8d9bb49c58d97660193",
     "Phan-bon/app/chart-source.js": "20de8094fc85dae566c90679985cc2f2ee3665ce882e34e6b57306304317f78d",
@@ -1265,7 +1347,11 @@
     "Phan-bon/app/tab-recap.js": "f1f3b307b3d7fa34f88ef12496f60c874eb7d12f8273df71cea9144bd0937fed",
     "Phan-bon/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
     "Phan-bon/app/vn-geo.js": "07f6be6d571b9aff470ebecd7fe5c73106656166cdb32b0e45f7abf27fe91f6e",
+<<<<<<< HEAD
     "Phan-bon/index.html": "f6be2f4425e7d9366414aea2633df2fb865302e357d78e7aaed3e601ab26d3a3",
+=======
+    "Phan-bon/index.html": "eaa6b60558cc05245b7b307ad89b1915e71089ee9892bfc3c238d1ae27ea8f8e",
+>>>>>>> origin/main
     "Sua/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Sua/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Sua/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1342,7 +1428,11 @@
     "Sua/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Sua/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Sua/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Sua/index.html": "85f472eccb4f7cca75333501f6e295df034c914833c9e8002af446b18dd623dc",
+=======
+    "Sua/index.html": "11d4a609bfa6f7aaed3e12dfe7962a6a4818369b30b25d1b4d848ffbbb13dbf0",
+>>>>>>> origin/main
     "Sugar/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Sugar/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Sugar/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1410,7 +1500,11 @@
     "Sugar/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Sugar/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Sugar/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Sugar/index.html": "3e0f53b1cc5f39631949f9f837855e2b6e70c2c4c5af3ecdb2bfeed14c0c4019",
+=======
+    "Sugar/index.html": "6d5df77886650e973fe0898cb5d2913ed83fea4ec8d05981b27fcc289cea2f60",
+>>>>>>> origin/main
     "Thep/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Thep/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Thep/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1481,8 +1575,13 @@
     "Thep/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Thep/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Thep/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Thep/index.html": "0c62cfb73fae3ff90c54b108853e5b1d4443b7ab3ad2cc8de7efdc9628893d9c",
     "Thuy-san/index.html": "a0782151597c7198ab6b46ac81eeea14c061d1d499371b4a74d76827ca3e97a9",
+=======
+    "Thep/index.html": "8d3b3f191df51d137f72d8ebea529585b6754cc2f991c20d04334eadcc599a55",
+    "Thuy-san/index.html": "26b4eb3ed3cfd99a3cd9595fb7b46603a8fcc9bfab71f958d6611aab2dd68e0f",
+>>>>>>> origin/main
     "Tom/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Tom/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Tom/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1554,7 +1653,11 @@
     "Tom/app/table-fold.js": "ef1324e22786a5d679e72bbc209d41a682e01c79b846d66ea6c2f78d385e5dfb",
     "Tom/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
     "Tom/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
+<<<<<<< HEAD
     "Tom/index.html": "c4f2d7d356d301fd81360da1f7af2ff7a2e92d106f2a91c5f7d615966f2c0796",
+=======
+    "Tom/index.html": "3007ed33b8182dc21fbd7086a2294687a3581f7b37891a414cda1c10bfe681b0",
+>>>>>>> origin/main
     "Van-tai-bien/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Van-tai-bien/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Van-tai-bien/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1627,7 +1730,11 @@
     "Van-tai-bien/app/value-chain.js": "a597c7c73610a3a0d67511b376cbc0eed0f3005cc275d5946644d497d75b2cc3",
     "Van-tai-bien/app/vtb-policy.css": "489d60abd57f3da8a8faefd1a0d3254da3c917dcfad595da911d900fa186863a",
     "Van-tai-bien/app/vtb-policy.js": "4d4d92e969a03a9179bc4e78ea56b5cfa5aa57e358b8fa4ae09883e38a8b16d1",
+<<<<<<< HEAD
     "Van-tai-bien/index.html": "35d934971abdfc12e11538b0f42927e85ea914fcf31359800ce35e0681cbefc9",
+=======
+    "Van-tai-bien/index.html": "c55a6de6fc50a7ce9bd0342fa6c028ae801f9b820194e488e8a9a02f5f55642c",
+>>>>>>> origin/main
     "Vat-lieu-xay-dung/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Vat-lieu-xay-dung/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Vat-lieu-xay-dung/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1694,7 +1801,11 @@
     "Vat-lieu-xay-dung/app/xd-news.css": "5679aabe61a518a687f626346634fa882467d2a5dfb6b9e7424318555885940f",
     "Vat-lieu-xay-dung/app/xd-news.js": "0b27ae2990d877d1de2157350d30c24f5fa80cd36697f8fd77f3a3efd3f33b05",
     "Vat-lieu-xay-dung/app/xd-overview.css": "552fffc3401a7bbb750fd79ce2dada66f0086a92c23acb6c19f2b9d8be57151d",
+<<<<<<< HEAD
     "Vat-lieu-xay-dung/index.html": "2a67d5c86809ba48c7091347516fd686c3cd56083f15fc71ad74c1eab81084cc",
+=======
+    "Vat-lieu-xay-dung/index.html": "afd09c6ec37eb1989ed013bf55bbf07ee2a082ab59c40721d1cb43132f4d8489",
+>>>>>>> origin/main
     "Vien-thong/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Vien-thong/app/chart-lazy.js": "588646b382f568f033af49d0cf7c6ca05c77c3a8d05ac8d9bb49c58d97660193",
     "Vien-thong/app/chart-source.js": "20de8094fc85dae566c90679985cc2f2ee3665ce882e34e6b57306304317f78d",
@@ -1738,7 +1849,11 @@
     "Vien-thong/app/telecom-valuechain.js": "aff08e046c95a4ff70e8fb7ab35f7426f743d73e68d661033dffadb6cb8b1060",
     "Vien-thong/app/telecom.css": "dcf80767e948e4c722f1e34da107d194378a0a2d027610c46010fbb3585c7f94",
     "Vien-thong/app/valuation-history-chart.js": "f323abe377b07aef3dff0522cc9bdf20865131853987bc9948688bee8289d890",
+<<<<<<< HEAD
     "Vien-thong/index.html": "22ae5128456cf8bb468908743d2403dcbca5e998daac0e61875d095a1e81a5b7",
+=======
+    "Vien-thong/index.html": "e00c3bec03f7db0dcc8defe58c67c10f7d4856085108bfbc597721fa9ad67676",
+>>>>>>> origin/main
     "Xay-dung/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Xay-dung/app/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "Xay-dung/app/chart-arrange.js": "bb5b95d733974c6d3aceb8ea8d452c6c9e7ecca85c7d530bb0e5ddb5e98d6368",
@@ -1801,11 +1916,17 @@
     "Xay-dung/app/xd-flow.css": "f536243007032029be9683ec05fe18653e0724fbf85334df9314cb2d2d5a16c9",
     "Xay-dung/app/xd-flow.js": "406637e89c94233e960abee876b3d63ac6655293d026872df7bbdc9e4681b490",
     "Xay-dung/app/xd-frame.css": "9ea8add5c23973bc2ee1d793c3dc7c790dbcbd2cd0357849d71e6c02ad2aa1b8",
-    "Xay-dung/app/xd-frame.js": "a1f91265efc04711094483cea9321a2c9fceefdcaad0df28bcf1545bac680a69",
+    "Xay-dung/app/xd-frame.js": "68a6b461aa729fac586eda6346ae4a986313bbde732a93aa7904778913c71c2a",
     "Xay-dung/app/xd-news.css": "5679aabe61a518a687f626346634fa882467d2a5dfb6b9e7424318555885940f",
     "Xay-dung/app/xd-news.js": "0b27ae2990d877d1de2157350d30c24f5fa80cd36697f8fd77f3a3efd3f33b05",
     "Xay-dung/app/xd-overview.css": "552fffc3401a7bbb750fd79ce2dada66f0086a92c23acb6c19f2b9d8be57151d",
+<<<<<<< HEAD
     "Xay-dung/index.html": "0c815d2d85b839b262d3d4dabd4b63bf1aaabdef5180d9a62f8ae6e6bd9fabb2",
+=======
+    "Xay-dung/app/xd-policy.css": "fee716374b89482ab7a1a2f65a76762f2d57ff249c5a0087ab8a5acf5b117660",
+    "Xay-dung/app/xd-policy.js": "b7b4872f8a1ff81f9af77de855edf36938d108520ad318132fea93dc58446732",
+    "Xay-dung/index.html": "0ae5ed4c5cbdab6ef7d8a12035b7835fea1a01acd3dc97e15efa603f9c16d0ab",
+>>>>>>> origin/main
     "Xut-clo/app/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "Xut-clo/app/chart-lazy.js": "588646b382f568f033af49d0cf7c6ca05c77c3a8d05ac8d9bb49c58d97660193",
     "Xut-clo/app/chart-source.js": "20de8094fc85dae566c90679985cc2f2ee3665ce882e34e6b57306304317f78d",
@@ -1818,7 +1939,7 @@
     "Xut-clo/app/chloralkali-news.css": "f42fdaf919730943a7cf610a97099af3ca6a82ed639510489af0d7d5a6bcf4e2",
     "Xut-clo/app/chloralkali-news.js": "19840f2c3e60b5dcce7ae63930bb4be88e8a11c80c3afc9a00cd45d785805b67",
     "Xut-clo/app/chloralkali.css": "1fec3bafb0fbfd7751ad4f16a91f25f9d7879b6ab8fba5c20cd83266e7f0b7b7",
-    "Xut-clo/app/chloralkali.js": "713c0b3eb30d103540da5aa6fb53c15cac45ba1020350b5b8b11c5b7f15ef7c2",
+    "Xut-clo/app/chloralkali.js": "19db9c17f2c233adc7aa59fdc709136b681da985404ccc8d3c3bc9db605ba1d4",
     "Xut-clo/app/compact-layout.css": "cf6fd4bf5aa04a0916a71703ef5194c23bf1eee07cd9f7ba329045fcc4ebfb9c",
     "Xut-clo/app/compact-layout.js": "aca9b3bc9b70c29ee38bae598e039eae696e891f4721908a58daf2c789e1a7a3",
     "Xut-clo/app/dashboard-ui.css": "8b5f71b2e791fbdf7ee2f74e960101ef0854c3b829b2c98d6eca86ec68dbf100",
@@ -1853,7 +1974,13 @@
     "Xut-clo/app/tab-recap.css": "89ca782c915093a868b77b6d2a0465f740f720e168ab90ae2a712b8b054aa53b",
     "Xut-clo/app/tab-recap.js": "f1f3b307b3d7fa34f88ef12496f60c874eb7d12f8273df71cea9144bd0937fed",
     "Xut-clo/app/vn-geo.js": "07f6be6d571b9aff470ebecd7fe5c73106656166cdb32b0e45f7abf27fe91f6e",
+<<<<<<< HEAD
     "Xut-clo/index.html": "916cb7189e629ffeacadfbb913ec3bcfc0e5bb88940b58e621db990810e0f2c3",
+=======
+    "Xut-clo/app/xc-policy.css": "0000da711019a90597ddebe0b4b614d3814f83a29e70e13c0166df2eb4c2a6f4",
+    "Xut-clo/app/xc-policy.js": "d8d205bb0ab19200ed6c82cf55c15a0295bf73269dd4151eb3b6c825a9c124c4",
+    "Xut-clo/index.html": "0eeb5ad8f6013fa62b6430ec41414cc3214a6682951b87c9cd181d789307ebaa",
+>>>>>>> origin/main
     "assets/brand.css": "4fab96877d3a7660f94e8c63b113f65a080643befdfc61b2ca065b656b3348d3",
     "assets/catalyst-board.css": "3cbacede9079bd60b33660af153da702d34967d0475081f25b85412d7b802529",
     "assets/dashboard-ui.css": "8b5f71b2e791fbdf7ee2f74e960101ef0854c3b829b2c98d6eca86ec68dbf100",
@@ -1893,6 +2020,7 @@
     "data/beer-policy.js": "3a0690e2fe4664b449f6d61951d9a43c0fff0be562df6a75e380db311d57d099",
     "data/chloralkali-data.js": "893c548246b2be1c15b10694e52df6a2d273f5873e54c8060160c0c020fe932a",
     "data/chloralkali-news.js": "19640364cd2b6b13055a054086ec774f684ab570ecc2ea2b4cd0e75d9fbc0c20",
+    "data/chloralkali-policy.js": "e79f717feb92675db1a231473405859ab579744d3ab9a5eb8391c803826dda39",
     "data/company-comparison.js": "5bc9f8ce6236d39728c4543d94fdf57aa982a2e17b0b68d140a0ea2495ce389b",
     "data/company-quarterly.js": "3644b297ab40ee01f2402e88410c847ad7b6915894037f4805742a32bfb782bf",
     "data/company-valuation.js": "09567fd1d140a8fdd2f154fc3f964ed6bb09feaa2b5688253fa898d7cb848070",
@@ -2039,8 +2167,14 @@
     "data/valuation-history.js": "406f532757b1e83687ebb01012c873d2ec39f2f23a1035852d20d1c390e4324d",
     "data/vlxd-policy.js": "9b9a04a4f043ddd20225b9518ee9f3890e2db49cf7e788980de25a64b8f4c074",
     "data/xd-manual.js": "9a09a8938a301417338a5c8482645b54c3cce7936c8f91decb79d427a70ebdd0",
+<<<<<<< HEAD
     "duong/index.html": "430c575fdf5953f140ed29745bfa97ef3fe73a58aca719f5c18f3325fad56ca0",
     "index.html": "26750224e90df996293536aee56f523ae567cb69091ff7262cfe76b4565ed4de"
+=======
+    "data/xd-policy.js": "66fdb51345f7945cb775a098813f63beeb6dd0b07ef7b7c15d1af97d987a0495",
+    "duong/index.html": "dbb6c600bc9c0f0e550f10b839eed3ce6c3636c98fe06013af7bab41ba102870",
+    "index.html": "5dd85552b7575ac15cf847c16661f40c6707cbb5fa4ffd4a8f634d0b8ccc4ffd"
+>>>>>>> origin/main
   },
   "note": "Release identifies site files; observation dates remain in each data source."
 }
