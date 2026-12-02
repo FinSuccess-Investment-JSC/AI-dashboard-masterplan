@@ -20,7 +20,8 @@
 <script src="../data/kcn-cbre-absorption.js?v=c865ec6193a8" defer></script>
 <script src="app/kcn-insights.js?v=bba524f4c77e" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
-<script src="app/kcn-brief.js?v=860ca6929706" defer></script>
+<script src="app/kcn-brief.js?v=1251b0adeaa1" defer></script>
+<script src="app/kcn-chain.js?v=ef41772c13f5" defer></script>
 <script src="app/kcn-charts.js?v=10f0ff3c07f9" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
@@ -58,21 +59,22 @@
 <script src="../data/kcn-rubber-land.js?v=0cb5c42cf48a" defer></script>
 <script src="../data/kcn-parks.js?v=18019a3a23c4" defer></script>
 <script src="app/kcn-policy.js?v=7430444ad882" defer></script>
-<script src="app/kcn-workspace.js?v=20261202-kcn-nguon-cung" defer></script>
+<script src="app/kcn-workspace.js?v=0f349faaf909" defer></script>
 <link rel="stylesheet" href="app/kcn-news.css?v=f456e670d602">
 <script src="app/kcn-news.js?v=b8cafdec6f9e" defer></script>
-<script src="app/kcn-overview.js?v=5841b91137a4" defer></script>
+<script src="app/kcn-overview.js?v=285d8849fea6" defer></script>
 <script src="app/kcn-map.js?v=6ea91234f0f3" defer></script>
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-thep-chuoi-gia-tri"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-kcn-chuoi-gia-tri"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
 <link rel="stylesheet" href="app/kcn-workspace.css?v=ffce29535f8d">
 <link rel="stylesheet" href="app/kcn-overview.css?v=1e595532b43c">
+<link rel="stylesheet" href="app/kcn-chain.css?v=6a93977a62b4">
 <link rel="stylesheet" href="app/kcn-map.css?v=67c275c1ffec">
 <link rel="stylesheet" href="app/kcn-policy.css?v=0b91e7cc459b">
 <link rel="stylesheet" href="app/kcn-frame.css?v=321fb76b04fc">
@@ -132,55 +134,10 @@
       <div class="kpi"><div class="label">Hấp thụ đất cộng dồn</div><div class="value">—</div><div class="delta"></div><div class="sub">CBRE</div></div>
       <div class="kpi"><div class="label">FDI chế biến, chế tạo</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục ĐTNN</div></div>
     </section>
+    <!-- 02/12/2026: gộp 0.1 (kcn-04, sơ đồ FISC) và 0.2 (kcn-01, các bên trong chuỗi) thành một sơ đồ; app/kcn-chain.js dựng. -->
     <div class="card kvc" data-block-id="kcn-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-      <p class="kvc-lead">Chuỗi giá trị BĐS KCN đòi hỏi đầu tư đồng bộ và chiến lược dài hạn: tìm quỹ đất và vốn → đầu tư, xây dựng hạ tầng → cho thuê đất, nhà xưởng và cung cấp dịch vụ KCN.</p>
-      <div class="kvc-flow">
-        <section class="kvc-col kvc-in" aria-label="Đầu vào">
-          <h4 class="kvc-band">Đầu vào</h4>
-          <div class="kvc-box">
-            <h5>Quỹ đất, vốn, đối tác</h5>
-            <div class="kvc-grp"><b>Chủ đầu tư tìm quỹ đất phù hợp</b>
-              <ul><li>Đất quy hoạch tại địa phương</li><li>Đất nông nghiệp chuyển đổi (cao su): <button type="button" class="pv-chip" data-code="PHR">PHR</button> <button type="button" class="pv-chip" data-code="GVR">GVR</button></li></ul></div>
-            <div class="kvc-grp"><b>Vốn đầu tư</b>
-              <div class="kvc-tags"><span>FDI</span><span>Vốn đầu tư trong nước</span><span>Vốn vay ngân hàng</span></div></div>
-            <div class="kvc-grp"><b>Nhà thầu</b>
-              <div class="kvc-tags"><span>Vật liệu xây dựng</span><span>Năng lực xây dựng</span></div></div>
-          </div>
-        </section>
-        <div class="kvc-ar" aria-hidden="true"></div>
-        <section class="kvc-col kvc-mid" aria-label="Đầu tư dự án KCN">
-          <h4 class="kvc-band">Đầu tư dự án KCN</h4>
-          <div class="kvc-box">
-            <h5>Đầu tư, xây dựng</h5>
-            <p class="kvc-note">Sau khi hoàn thiện thủ tục pháp lý ban đầu và được cấp phép xây dựng, chủ đầu tư <b>xây dựng cơ sở hạ tầng</b>, cơ bản gồm:</p>
-            <div class="kvc-infra"><span>Hệ thống đường</span><span>Hệ thống điện</span><span>Hệ thống cấp thoát nước</span></div>
-            <div class="kvc-grp"><b>Các chi phí đầu tư</b>
-              <div class="kvc-cost"><span>Chi phí bồi thường</span><span>Hỗ trợ tái định cư</span><span>Xây dựng cơ sở hạ tầng</span></div>
-              <p class="kvc-share">Ba khoản trên thường chiếm <b>70%–80%</b> tổng mức đầu tư của dự án</p></div>
-            <p class="kvc-foot">* Thỏa thuận đền bù, hỗ trợ, giải phóng mặt bằng thường <b>mất nhiều thời gian</b> và <b>giá đền bù thực tế thường cao</b> hơn nhiều so với mức giá được phê duyệt trong phương án bồi thường.</p>
-          </div>
-        </section>
-        <div class="kvc-ar" aria-hidden="true"></div>
-        <section class="kvc-col kvc-out" aria-label="Đầu ra">
-          <h4 class="kvc-band">Đầu ra</h4>
-          <div class="kvc-box">
-            <h5>Cho thuê bất động sản KCN</h5>
-            <ul class="kvc-list"><li>Đất công nghiệp</li><li>Nhà xưởng, kho xây sẵn</li></ul>
-          </div>
-          <div class="kvc-box">
-            <h5>Dịch vụ tiện ích và quản lý KCN</h5>
-            <ul class="kvc-list"><li>Quản lý và bảo trì</li><li>Cung cấp điện</li><li>Cung cấp nước, xử lý nước thải</li></ul>
-          </div>
-        </section>
-      </div>
-      <details class="kvc-orig"><summary>Xem slide gốc</summary><img src="app/img/kcn-value-chain-fisc.png" alt="Slide chuỗi giá trị ngành BĐS khu công nghiệp của FISC" loading="lazy" width="955" height="541"></details>
-      <div class="source-note">Nguồn: FISC tự tổng hợp.</div>
-    </div>
-    <div class="grid two">
-      <div class="card" data-block-id="kcn-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3>
-        <p style="font-size:12.5px;line-height:1.6;margin:0">10 doanh nghiệp hạ tầng khu công nghiệp niêm yết: KBC, IDC, BCM, SZC, SIP, VGC, LHG, NTC, D2D, TIP.</p>
-      </div>
+      <div id="kcn-vc" class="kx-host"></div>
+      <div class="source-note">Nguồn: FISC tự tổng hợp (slide chuỗi giá trị BĐS KCN); Luật Đầu tư, Luật Đất đai 2024, Nghị định 35/2022/NĐ-CP và dữ liệu tab Chính sách; báo cáo thường niên, BCTC doanh nghiệp. Mã là đại diện theo hoạt động đã công bố.</div>
     </div>
     <div class="card" style="margin-top:14px" data-block-id="kcn-03" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
       <h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi và biến quyết định</h3>

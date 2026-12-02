@@ -26,12 +26,10 @@ const block = id => document.querySelector(`[data-block-id="${id}"]`);
 /* ---------- 00 · Bản đồ ngành ---------- */
 // 26/11/2026 (người dùng): Bản đồ ngành chỉ gồm chuỗi giá trị; KCN không có số toàn hệ thống tương đương "% công suất nguồn" của Điện.
 // 29/11/2026 (người dùng): thêm sơ đồ chuỗi giá trị FISC (Đầu vào → Đầu tư dự án → Đầu ra, thẻ kcn-04) lên đầu, trước sơ đồ tương tác.
+// 02/12/2026 (người dùng): gộp 0.1 và 0.2 thành một module "Chuỗi giá trị ngành BĐS khu công nghiệp Việt Nam" (kcn-04, app/kcn-chain.js).
 function mapPane(p) {
-  const fisc = block('kcn-04');
-  if (fisc) p.append(sec('fisc', '0.1', 'Chuỗi giá trị ngành BĐS khu công nghiệp', fisc, {sub: 'Từ quỹ đất và vốn, qua đầu tư hạ tầng, đến cho thuê đất, nhà xưởng và dịch vụ trong KCN.'}));
-  const vc = block('kcn-01');
-  if (vc) { vc.closest('.grid')?.classList.remove('grid'); }
-  p.append(vc ? sec('chain', fisc ? '0.2' : '0.1', 'Đất, vốn và khách thuê đi qua những ai?', vc, {sub: 'Ba lớp bật/tắt được: luồng đất và hạ tầng, luồng hợp đồng và thanh toán, luồng pháp lý và phê duyệt. Rê chuột vào một bên hoặc đường nối để xem luồng.'}) : gap('chưa dựng được sơ đồ chuỗi giá trị.'));
+  const vc = block('kcn-04');
+  p.append(vc ? sec('fisc', '0.1', 'Chuỗi giá trị ngành BĐS khu công nghiệp Việt Nam', vc, {sub: 'Quỹ đất và vốn → chủ đầu tư phát triển KCN → đất, nhà xưởng, tiện ích → khách thuê; pháp lý ở thanh trên, mã niêm yết trong từng khâu.'}) : gap('chưa dựng được sơ đồ chuỗi giá trị.'));
 }
 
 /* 01 · Chuỗi giá trị theo mô hình (ba bước + bảng ba mô hình kiếm tiền): bỏ 29/11/2026 theo yêu cầu người dùng; link cũ ?ov=model mở Bản đồ ngành.
