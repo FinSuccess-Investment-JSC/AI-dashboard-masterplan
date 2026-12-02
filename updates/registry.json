@@ -9331,6 +9331,36 @@
    ]
   },
   {
+   "id": "vlxd.policy-tab",
+   "tier": "C",
+   "title": "Vật liệu xây dựng › Chính sách: thuế xuất khẩu clinker (NĐ 108/2025), CBAM với xi măng, giá điện 01/11/2026, nhiên liệu thay thế, cấp phép mỏ nhóm IV (Luật 54/2024), trần công suất Chiến lược VLXD (QĐ 1266)",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 31/12/2026 hết hạn thuế xuất khẩu clinker 5%; 30/09/2027 hạn nộp CBAM đầu tiên"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Thư viện pháp luật",
+    "url": "https://thuvienphapluat.vn/"
+   },
+   "where": {
+    "page": "Vat-lieu-xay-dung/index.html",
+    "blocks": [
+     "vlxd-cs-01",
+     "vlxd-cs-02",
+     "vlxd-cs-03",
+     "vlxd-cs-04",
+     "vlxd-cs-05",
+     "vlxd-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/vlxd/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_vlxd_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
    "id": "caosu.policy-tab",
    "tier": "C",
    "title": "Cao su › Chính sách: tiền đất chuyển đổi sang KCN (GVR, PHR, DPR), EUDR, phân loại rủi ro, thị trường EU",
