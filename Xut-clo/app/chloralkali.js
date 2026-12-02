@@ -120,27 +120,32 @@ const seg = (name, opts, on) => `<div class="fb-gm-seg" data-k="${name}">${opts.
 const twin = c => { c.el.removeAttribute('data-block-id'); c.el.querySelector('.pp-host').id = ''; return c; };
 const Q = {
   imports(p) {
-    const ya = years('vn_annual'), mo = T.vn_months_available || [];
+    const ya = years('vn_annual'), mo = T.vn_months_available || [], yMr = years('mirror_annual');
     const k = (kind, form, yr) => rec(kind, yr, form);
     // 1.1 lượng theo thị trường cung ứng + đơn giá nhập khẩu bình quân
     const q1 = panel('·', 'Việt Nam nhập bao nhiêu xút, từ nước nào, giá bao nhiêu?');
-    const ctl = el('div', 'fb-gm-ctl', seg('form', [['solid', 'Xút rắn'], ['liquid', 'Xút dung dịch']], 'solid') + seg('freq', [['A', 'Năm'], ['M', `Tháng (T1/2018–${ymL(mo.at(-1) || '')})`]], 'A') + seg('view', [['abs', 'Lượng'], ['yoy', 'So cùng kỳ'], ['share', 'Thị phần']], 'abs'));
-    const a = card('xc-11', 'Lượng nhập khẩu theo thị trường cung ứng', {sub: 'tấn sản phẩm', source: SRC_TR, info: 'Việt Nam là bên báo cáo, luồng nhập khẩu. Cơ cấu đối tác: cộng các nước, không cộng dòng World hay dòng khu vực; "Đài Loan" là mã "Other Asia, nes" của Comtrade. Khối lượng là khối lượng tịnh của sản phẩm (Comtrade đánh dấu là số ước tính), chưa quy về NaOH 100%.'});
+    // 02/12/2026: Việt Nam chưa báo cáo UN Comtrade từ 2024 (getDA và truy vấn 2024–2025 trả rỗng) → thêm nút xem số liệu đối tác theo năm
+    // (nước xuất khẩu báo cáo xuất sang Việt Nam, FOB) để thấy 2024–nay; giữ là chuỗi riêng, không nối với số Việt Nam báo cáo.
+    const ctl = el('div', 'fb-gm-ctl', seg('src', [['vn', `Việt Nam báo cáo (đến ${ya.at(-1) || ''})`], ['mr', `Số liệu đối tác (đến ${yMr.at(-1) || ''})`]], 'vn') + seg('form', [['solid', 'Xút rắn'], ['liquid', 'Xút dung dịch']], 'solid') + seg('freq', [['A', 'Năm'], ['M', `Tháng (T1/2018–${ymL(mo.at(-1) || '')})`]], 'A') + seg('view', [['abs', 'Lượng'], ['yoy', 'So cùng kỳ'], ['share', 'Thị phần']], 'abs'));
+    const a = card('xc-11', 'Lượng nhập khẩu theo thị trường cung ứng', {sub: 'tấn sản phẩm', source: SRC_TR, info: 'Việt Nam là bên báo cáo, luồng nhập khẩu. Cơ cấu đối tác: cộng các nước, không cộng dòng World hay dòng khu vực; "Đài Loan" là mã "Other Asia, nes" của Comtrade. Khối lượng là khối lượng tịnh của sản phẩm (Comtrade đánh dấu là số ước tính), chưa quy về NaOH 100%. Việt Nam chưa gửi số liệu năm 2024 trở đi cho UN Comtrade; nút "Số liệu đối tác" cho các năm gần đây theo số các nước xuất khẩu báo cáo (giá FOB, theo kỳ xuất), là chuỗi riêng, không so trực tiếp với số Việt Nam báo cáo; nước không báo cáo năm nào (vd Đài Loan một số năm) thì không có trong năm đó.'});
     const b = card('xc-12', 'Đơn giá nhập khẩu bình quân', {sub: 'USD/tấn sản phẩm · trị giá ÷ khối lượng tịnh, tính lại từ tổng', source: SRC_TR, info: 'Đơn giá nhập khẩu bình quân = tổng trị giá USD ÷ tổng khối lượng tịnh (tấn). Không phải giá giao ngay hay giá bán của doanh nghiệp. Xút rắn và dung dịch là hai chuỗi riêng vì nồng độ khác nhau.'});
     q1.append(ctl, a.el, b.el); p.append(q1);
-    const S = {form: 'solid', freq: 'A', view: 'abs'};
+    const S = {src: 'vn', form: 'solid', freq: 'A', view: 'abs'};
     const draw = () => {
-      const kind = S.freq === 'A' ? 'vn_annual' : 'vn_monthly', ps = S.freq === 'A' ? ya : mo, L = ps.map(x => S.freq === 'A' ? x : ymL(x));
+      const mr = S.src === 'mr';
+      if (mr) S.freq = 'A';
+      const fg = ctl.querySelector('[data-k="freq"]'); fg.hidden = mr; fg.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === S.freq)));
+      const kind = mr ? 'mirror_annual' : S.freq === 'A' ? 'vn_annual' : 'vn_monthly', ps = mr ? yMr : S.freq === 'A' ? ya : mo, L = ps.map(x => S.freq === 'A' ? x : ymL(x));
       const R = ps.map(x => k(kind, S.form, x)), names = D.partners_top;
       const back = x => S.freq === 'A' ? String(+x - 1) : String(+x.slice(0, 4) - 1) + x.slice(4);
       let series;
       if (S.view === 'abs') series = names.map(n => ({name: n, color: PC[n], kind: 'bar', values: R.map(r => r?.partners?.[n]?.t ?? null)}));
       else if (S.view === 'share') series = names.map(n => ({name: n, color: PC[n], kind: 'bar', values: R.map(r => { const t = r && Object.values(r.partners || {}).reduce((s, v) => s + (v.t || 0), 0); return t ? (r.partners?.[n]?.t || 0) / t * 100 : null; })}));
       else series = [{name: 'Tổng nhập khẩu', color: C.blue, kind: 'bar', values: ps.map((x, i) => { const r0 = k(kind, S.form, back(x)); return R[i]?.t && r0?.t ? (R[i].t / r0.t - 1) * 100 : null; })}];
-      a.el.querySelector('.chart-sub').textContent = (S.view === 'abs' ? 'tấn sản phẩm' : S.view === 'share' ? '% tổng lượng các đối tác' : '% so cùng kỳ năm trước') + ' · ' + FORM[S.form];
-      chart(a.host, `xc-11-${S.form}-${S.freq}-${S.view}`, L, series, {unit: S.view === 'abs' ? 'tấn' : '%', digits: S.view === 'abs' ? 0 : 1, native: S.view === 'yoy' ? 'bar' : 'stack', stackable: S.view !== 'yoy', zeroBase: true});
-      b.el.querySelector('.chart-sub').textContent = `USD/tấn sản phẩm · ${FORM[S.form]} · trị giá ÷ khối lượng tịnh`;
-      chart(b.host, `xc-12-${S.form}-${S.freq}`, L, [{name: 'Đơn giá nhập khẩu bình quân', color: C.gold, values: R.map(r => r?.price ?? null)}], {unit: 'USD/tấn', zeroBase: false});
+      a.el.querySelector('.chart-sub').textContent = (S.view === 'abs' ? 'tấn sản phẩm' : S.view === 'share' ? '% tổng lượng các đối tác' : '% so cùng kỳ năm trước') + ' · ' + FORM[S.form] + (mr ? ' · số liệu đối tác: nước xuất khẩu báo cáo xuất sang Việt Nam' : '');
+      chart(a.host, `xc-11-${S.src}-${S.form}-${S.freq}-${S.view}`, L, series, {unit: S.view === 'abs' ? 'tấn' : '%', digits: S.view === 'abs' ? 0 : 1, native: S.view === 'yoy' ? 'bar' : 'stack', stackable: S.view !== 'yoy', zeroBase: true});
+      b.el.querySelector('.chart-sub').textContent = `USD/tấn sản phẩm · ${FORM[S.form]} · trị giá ÷ khối lượng tịnh` + (mr ? ' · số liệu đối tác (giá FOB tại nước xuất khẩu)' : ' · Việt Nam báo cáo (giá CIF)');
+      chart(b.host, `xc-12-${S.src}-${S.form}-${S.freq}`, L, [{name: 'Đơn giá nhập khẩu bình quân', color: C.gold, values: R.map(r => r?.price ?? null)}], {unit: 'USD/tấn', zeroBase: false});
     };
     ctl.addEventListener('click', e => { const bt = e.target.closest('button'); if (!bt) return; const g = bt.parentElement; S[g.dataset.k] = bt.dataset.v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === bt))); draw(); });
     draw();
@@ -194,10 +199,11 @@ const Q = {
     // 3.2 XDCB dở dang và giải ngân
     if (xd.length) {
       const q2 = panel('·', 'Dự án Nghi Sơn: vốn đã vào đến đâu?');
-      const d = card('xc-32', 'Nghi Sơn: XDCB dở dang và giải ngân lũy kế', {sub: 'tỷ đồng', kind: 'document', cadence: 'quarterly', source: srcList([...new Map(xd.flatMap(x => x.sources || []).map(s => [s.url, s])).values()].slice(0, 3))});
+      // 02/12/2026: nguồn hiện 3 nguồn của các kỳ mới nhất (trước đây 3 nguồn cũ nhất nên không thấy BCTC quý mới).
+      const d = card('xc-32', 'Nghi Sơn: XDCB dở dang và giải ngân lũy kế', {sub: 'tỷ đồng', kind: 'document', cadence: 'quarterly', source: srcList([...new Map([...xd].sort((x, y) => y.as_of.localeCompare(x.as_of)).flatMap(x => x.sources || []).map(s => [s.url, s])).values()].slice(0, 3))});
       q2.append(d.el); p.append(q2);
       const dates = [...new Set(xd.map(x => x.as_of))].sort();
-      chart(d.host, 'xc-32', dates.map(dL), [{name: 'XDCB dở dang (số dư)', color: C.gold, kind: 'bar', values: dates.map(t => xd.find(x => x.as_of === t && /dở dang/i.test(x.metric))?.value ?? null)},
+      chart(d.host, 'xc-32', dates.map(dL), [{name: 'XDCB dở dang (số dư)', color: C.gold, kind: 'bar', values: dates.map(t => xd.find(x => x.as_of === t && /dở dang/i.test(x.metric) && !/giải ngân/i.test(x.metric))?.value ?? null)},
         {name: 'Giải ngân lũy kế', color: C.blue, kind: 'bar', values: dates.map(t => xd.find(x => x.as_of === t && /giải ngân/i.test(x.metric))?.value ?? null)}], {unit: 'tỷ đồng', native: 'bar'});
     }
   },
@@ -426,10 +432,14 @@ const Q = {
     if (!rm && !ex) return;
     const q = panel('·', 'P4 của DGC đi đâu: bán ra, chế biến tiếp, xuất khẩu?');
     const a = rm && card('xc-60', 'Cơ cấu doanh thu DGC năm 2023', {sub: rm.unit, kind: 'document', cadence: 'annual', source: `${SRC_FPTS} (tr. ${rm.page})`, info: tu ? `P4 vừa bán ra vừa dùng nội bộ: dây chuyền TPA ${nf(tu.tpa_capacity_t)} tấn/năm dùng khoảng ${nf(tu.p4_used_t)} tấn P4 (FPTS tr. ${tu.page}).` : ''});
-    const b = ex && card('xc-61', 'Tỷ trọng xuất khẩu trong doanh thu DGC', {sub: ex.unit, kind: 'document', cadence: 'annual', source: `${SRC_FPTS} (tr. ${ex.page})`});
+    // 02/12/2026: nối 2024–nay từ BCTN DGC (data/chloralkali/dgc-export-share.json); số FPTS 2019–2023 là số BCTN DGC làm tròn 1%, cùng định nghĩa.
+    const exAdd = (D.dgc_export?.rows || []).filter(r => fin(r.value) && !(ex?.rows || []).some(x => +x[0] === r.year));
+    const exRows = ex ? [...ex.rows, ...exAdd.map(r => [r.year, r.value])] : [];
+    const exSrc = ex && `${SRC_FPTS} (tr. ${ex.page}) cho ${ex.rows[0][0]}–${ex.rows.at(-1)[0]}` + (exAdd.length ? `; DGC, báo cáo thường niên ${exAdd.map(r => r.year).join(', ')} (mục cơ cấu doanh thu trong nước và xuất khẩu)` : '');
+    const b = ex && card('xc-61', 'Tỷ trọng xuất khẩu trong doanh thu DGC', {sub: ex.unit, kind: 'document', cadence: 'annual', source: exSrc, info: exAdd.length ? 'Doanh thu xuất khẩu (quy VND) ÷ doanh thu hợp nhất theo cách DGC công bố trong báo cáo thường niên. Số FPTS các năm trước là số DGC công bố làm tròn đến 1%; các năm sau giữ số lẻ DGC công bố.' : ''});
     [a, b].filter(Boolean).forEach(c => q.append(c.el)); p.append(q);
     if (a) chart(a.host, 'xc-60', rm.rows.map(r => r[0]), [{name: 'Tỷ trọng doanh thu', color: C.plum, kind: 'bar', values: rm.rows.map(r => r[1])}], {unit: '%', native: 'hbar'});
-    if (b) chart(b.host, 'xc-61', ex.rows.map(r => String(r[0])), [{name: 'Xuất khẩu', color: C.plum, kind: 'bar', values: ex.rows.map(r => r[1])}, {name: 'Nội địa', color: '#d9b3c6', kind: 'bar', values: ex.rows.map(r => 100 - r[1])}], {unit: '%', native: 'stack', stackable: true});
+    if (b) chart(b.host, 'xc-61', exRows.map(r => String(r[0])), [{name: 'Xuất khẩu', color: C.plum, kind: 'bar', values: exRows.map(r => r[1])}, {name: 'Nội địa', color: '#d9b3c6', kind: 'bar', values: exRows.map(r => +(100 - r[1]).toFixed(1))}], {unit: '%', native: 'stack', stackable: true});
   }
 };
 // 02/12/2026: màu theo doanh nghiệp (spec: DGC teal, HVT navy, CSV vàng cam) + nhãn giá trị cuối thanh ngang / trên cột năm có số gần nhất.

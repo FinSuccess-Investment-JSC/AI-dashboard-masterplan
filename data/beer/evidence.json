@@ -108,5 +108,25 @@
   "quote": "Theo số liệu Euromonitor, thị trường bia Việt Nam được dự báo tăng trưởng bình quân khoảng 5% mỗi năm trong giai đoạn 2025 - 2030, hướng tới quy mô khoảng 10 tỷ USD. Sản lượng tiêu thụ bình quân dự kiến duy trì quanh 4 - 4,5 tỷ lít/năm.",
   "status": "match",
   "note": "SAB. doanhnhan.baophapluat.vn, bài 28/09/2026 · chép từ data/retail/evidence.json (bl-61) khi tách ngành 26/11/2026"
+ },
+ {
+  "block": "bia-60",
+  "claim": "KQ 9T/2026: doanh thu thuần / LNST",
+  "value": "20.029 tỷ (+5,1%) / 3.761 tỷ đồng (+8,9%); 76% LNST kế hoạch 2026 (3.761 ÷ 4.937, tính tại đây)",
+  "url": "https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn",
+  "opened_at": "2026-12-02",
+  "quote": "doanh thu thuần 20.029 tỷ đồng trong 9 tháng đầu năm, tăng 5,1% so với cùng kỳ năm trước … Lợi nhuận sau thuế đạt 3.761 tỷ đồng, tăng 8,9%",
+  "status": "match",
+  "note": "SAB. CafeF, bài 30/10/2026 (cùng nội dung: baoquocte.vn 11/11/2026). Đối chiếu BCTC hợp nhất quý SAB (data/beer-financials.json, WiData): doanh thu 9T/2026 20.029,4 tỷ; LNST 3.760,5 tỷ (9T/2025: 3.454,0 tỷ). Thay ô 6T/2026 ngày 02/12/2026"
+ },
+ {
+  "block": "bia-60",
+  "claim": "Biên lợi nhuận gộp 9T/2026",
+  "value": "38% (9T/2025: 35,2%)",
+  "url": "https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn",
+  "opened_at": "2026-12-02",
+  "quote": "đưa biên lợi nhuận gộp lên 38%, cao hơn mức 35,2% của cùng kỳ năm trước",
+  "status": "match",
+  "note": "SAB. CafeF, bài 30/10/2026. Đối chiếu BCTC hợp nhất quý SAB (data/beer-financials.json, WiData): lãi gộp 9T/2026 7.614,9 ÷ doanh thu 20.029,4 = 38,0%; 9T/2025 35,2%. Thay ô 6T/2026 ngày 02/12/2026"
  }
 ]

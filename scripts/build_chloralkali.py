@@ -9,7 +9,8 @@ Nguồn:
   * data/chloralkali/naoh-price.json — giá xút (NaOH) giao ngay Trung Quốc, Sunsirs qua WiData chỉ tiêu 73964 (tier B, cập nhật qua MCP).
   * data/chloralkali/p4-price.json — giá phốt pho vàng (P4) giao ngay Trung Quốc, Sunsirs qua WiData (tier B, cập nhật qua MCP).
   * data/chloralkali/*.json — nhập tay có nguồn từng dòng: fpts.json (số FPTS 10/05/2024), plants.json (nhà máy, sản lượng,
-    tiến độ Nghi Sơn, sản phẩm gốc clo), inputs.json (biểu giá điện sản xuất, hạn ngạch muối, định mức điện), news.json (Chủ đề nóng).
+    tiến độ Nghi Sơn, sản phẩm gốc clo), inputs.json (biểu giá điện sản xuất, hạn ngạch muối, định mức điện), news.json (Chủ đề nóng),
+    dgc-export-share.json (tỷ trọng xuất khẩu trong doanh thu DGC 2024–nay theo BCTN DGC, nối tiếp chuỗi FPTS 2019–2023).
 
 Tự tính (ghi rõ trên trang): đơn giá nhập khẩu bình quân = tổng trị giá USD ÷ tổng khối lượng tịnh (tấn), tính lại từ tổng khi gộp
 kỳ/đối tác; thiếu khối lượng hợp lệ thì để null. Không quy đổi nồng độ.
@@ -152,10 +153,10 @@ def main():
     f = load(RAW / 'fs_chloralkali_full_vndirect.json')
     if f:
         out['fin'] = financials(f)
-    for name in ('fpts', 'plants', 'inputs', 'p4-price', 'naoh-price'):
+    for name in ('fpts', 'plants', 'inputs', 'p4-price', 'naoh-price', 'dgc-export-share'):
         d = load(MAN / f'{name}.json')
         if d is not None:
-            out[{'p4-price': 'p4', 'naoh-price': 'naoh'}.get(name, name)] = d
+            out[{'p4-price': 'p4', 'naoh-price': 'naoh', 'dgc-export-share': 'dgc_export'}.get(name, name)] = d
     text = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text(text + '\n', encoding='utf-8', newline='\n')
     OUT_JS.write_text('/* Sinh bởi scripts/build_chloralkali.py — không sửa tay. */\nwindow.XC_DATA = ' + text + ';\nwindow.XC_FIN = window.XC_DATA.fin;\n', encoding='utf-8', newline='\n')
