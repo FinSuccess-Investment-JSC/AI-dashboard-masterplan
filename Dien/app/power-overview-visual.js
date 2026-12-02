@@ -18,6 +18,9 @@ const ICON = {
   wind: '<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h8"/>', tower: '<path d="M8 21l4-18 4 18M6 9h12M7 14h10"/>', doc: '<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7M9 8h4"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>', panel: '<path d="M3 17l3-11h12l3 11zM4.5 11.5h15M9 6l-1 11M15 6l1 11M12 17v4"/>', box: '<rect x="5" y="5" width="14" height="14" rx="2"/>'
 };
+// Một bảng màu cho cả tab Tổng quan (02/12/2026): cùng một nguồn điện cùng một màu ở mọi mục.
+const PAL = window.POWER_COLORS = {coal: '#3d4653', gas: '#b07a1e', lng: '#d9b84a', hydro: '#2938A8', wind: '#2a9fa3', solar: '#f0a020', import: '#9AA3BD', other: '#8d7b6a',
+  commercial: '#7a3fa0', dispatch: '#8c6a2e', infra: '#5f7a8c'};
 const icon = k => `<svg class="vz-ic" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.box}</svg>`;
 
 /* ===================== Số dùng chung ===================== */
@@ -44,7 +47,8 @@ function data(ctx) {
       for (let k = yy - 5; k < yy; k++) { const x = res.get(k + '-' + mm); if (ok(x)) b.push(x.inflow); } const a = mean(b); if (b.length >= 3 && a > 0) devs.push((c.inflow / a - 1) * 100); });
       inflow.push({m: mo, med: devs.length >= 10 ? median(devs) : null, n: devs.length}); });
   }
-  return {raw, avgBy, share, inflow, mon};
+  const ytdWind = sum(ytdRows.map(r => r.wind)), ytdSolar = sum(ytdRows.map(r => solarOf(r))), ytdDays = ytdRows.length;
+  return {raw, avgBy, share, inflow, mon, ytdWind, ytdSolar, ytdDays};
 }
 
 /* ===================== Chart theo khâu ===================== */
@@ -89,7 +93,7 @@ function charts(ctx, D) {
       `Ước tính theo tham số khung giá: ${kind === 'coal' ? 'than Úc (World Bank) × tỷ giá × 2.411,6 kcal/kWh ÷ 6.000 kcal/kg (QĐ 1692/QĐ-BCT); mốc than nội 2026' : '(LNG Nhật World Bank + cước 1,87 USD/MMBtu) × 6.542,96 BTU/kWh × tỷ giá (QĐ 1882/QĐ-BCT); mốc khí nội 2026'} ≈ ${nf(dom, 0)} đ/kWh. FMP: PGV. Không phải chi phí thực của nhà máy nào.`,
       l ? `${ml(l.p)}: chi phí ${kind === 'coal' ? 'than nhập' : 'LNG'} ≈ <b>${nf(l.cost, 0)}</b> đ/kWh, FMP <b>${nf(l.fmp, 0)}</b> → chênh ${sg(l.fmp - l.cost, 0)} đ/kWh.` : '');
     mount(host.querySelector('.vz-host'), {key: 'vz-fuel-' + kind, categories: rows.map(r => r.p), tickLabels: rows.map(r => ms(r.p)), unit: 'đ/kWh', digits: 0, zeroBase: true, time: true, height: 240, aria: 'Chi phí nhiên liệu so với FMP',
-      series: [{name: 'FMP', color: '#861C52', kind: 'line', values: rows.map(r => r.fmp)}, {name: kind === 'coal' ? 'Than nhập (ước)' : 'LNG (ước)', color: kind === 'coal' ? '#3d4653' : '#a35f00', kind: 'line', values: rows.map(r => r.cost)},
+      series: [{name: 'FMP', color: '#861C52', kind: 'line', values: rows.map(r => r.fmp)}, {name: kind === 'coal' ? 'Than nhập (ước)' : 'LNG (ước)', color: kind === 'coal' ? '#3d4653' : PAL.lng, kind: 'line', values: rows.map(r => r.cost)},
         {name: kind === 'coal' ? 'Mốc than nội 2026' : 'Mốc khí nội 2026', color: '#C9CFDD', kind: 'line', values: rows.map(() => dom)}]});
   };
   const ceilingOf = (re, year) => (POL.price_frameworks || []).filter(f => re.test(f.label) && f.year === year);
@@ -100,7 +104,7 @@ function charts(ctx, D) {
     const fw = ceilingOf(kind === 'wind' ? /^Gió trên bờ$/ : /^Mặt trời mặt đất$/, 2026);
     const rows = [...fit.map(([l, c]) => ({l, v: fx ? c / 100 * fx : null, c: '#1D2678', n: `${nf(c, 2)} US cent`, d: 0})),
       ...(kind === 'wind' ? [{l: 'Trần chuyển tiếp · gió đất liền', v: tr.onshore, c: '#8997D6'}, {l: 'Trần chuyển tiếp · gió trên biển', v: tr.offshore, c: '#8997D6'}] : [{l: 'Trần chuyển tiếp · mặt đất', v: tr.ground, c: '#8997D6'}, {l: 'Trần chuyển tiếp · nổi', v: tr.floating, c: '#8997D6'}]),
-      ...fw.map(f => ({l: `Khung giá 2026 · ${f.label.toLowerCase()} · ${f.region}`, v: f.ceiling, c: '#2a9fa3', d: 0})),
+      ...fw.map(f => ({l: `Khung giá 2026 · ${f.label.toLowerCase()} · ${f.region}`, v: f.ceiling, c: PAL.wind, d: 0})),
       ...(fmpYtd ? [{l: `FMP bình quân ${fmpYtd.n} tháng ${fmpLast.year} (tham chiếu DPPA)`, v: fmpYtd.cur, c: '#861C52'}] : [])];
     host.innerHTML = `<figure class="vz-fig"><figcaption><b>Giá hợp đồng ${kind === 'wind' ? 'điện gió' : 'điện mặt trời'} theo cơ chế</b><span>đ/kWh · FIT quy đổi theo tỷ giá ${fxLast ? ms(fxLast[0]) : '—'}</span></figcaption>
       <p class="vz-take">Cùng một kWh, dự án FIT nhận giá cao hơn nhiều so với giá chuyển tiếp hay trần khung giá mới: rà soát FIT là rủi ro giá lớn nhất của nhóm này.</p>${bars(rows, 'đ/kWh (trần khung giá là mức tối đa đàm phán, không phải giá thực nhận)')}
@@ -111,17 +115,17 @@ function charts(ctx, D) {
     coal_price: host => { const L = wb.slice(-36); host.innerHTML = card('Giá than Úc (World Bank)', 'USD/tấn · bình quân tháng', 'Nguồn: World Bank Pink Sheet; Newcastle: ICE (hợp đồng tương lai).', coal3 ? `Newcastle ${nf(coal3.now, 1)} USD/tấn (${dm(coal3.date)}), <b>${pc(coal3.pct)}</b> trong ≈3 tháng.` : '');
       mount(host.querySelector('.vz-host'), {key: 'vz-coalpx', categories: L.map(r => r.date.slice(0, 7)), tickLabels: L.map(r => ms(r.date.slice(0, 7))), unit: 'USD/tấn', digits: 1, zeroBase: false, time: true, height: 230, aria: 'Giá than', series: [{name: 'Than Úc', color: '#3d4653', kind: 'line', values: L.map(r => r.coal_au)}]}); },
     coal_cost: fuelVsFmp('coal'),
-    coal_share: shareChart([['coal', 'Than', '#3d4653'], ['hydro', 'Thủy điện', '#2938A8']], 'Than gánh phần thủy điện thiếu như thế nào?'),
+    coal_share: shareChart([['coal', 'Than', '#3d4653'], ['hydro', 'Thủy điện', '#2938A8']], 'Tỷ trọng than và thủy điện theo tháng'),
     hydro_share: shareChart([['hydro', 'Thủy điện', '#2938A8'], ['coal', 'Than', '#3d4653']], 'Tỷ trọng thủy điện theo mùa'),
-    gas_out: seasonChart('gas', 'Khí & dầu (gồm LNG)', '#c98a00', '; khí & dầu gồm cả Nhơn Trạch 3&4 từ 01/2026'),
+    gas_out: seasonChart('gas', 'Khí & dầu (gồm LNG)', PAL.gas, '; khí & dầu gồm cả Nhơn Trạch 3&4 từ 01/2026'),
     gas_cost: host => { if (!FP) { host.innerHTML = gap('chưa nạp tham số nhiên liệu.').outerHTML; return; }
       const dom = (FP.GAS_USD + FP.FEE_USD) * FP.HR_GAS / 1e6 * FP.FX_QD, ceil = ceilingOf(/^Khí thiên nhiên/, 2026)[0];
       host.innerHTML = `<figure class="vz-fig"><figcaption><b>Một kWh điện khí nội: chi phí nhiên liệu, giá thị trường, trần khung giá</b><span>đ/kWh</span></figcaption>
         <p class="vz-take">Chi phí khí/kWh theo tham số khung giá ≈ ${nf(dom, 0)} đ, ${fmpLast && dom > fmpLast.fmp ? 'cao hơn' : 'thấp hơn'} FMP ${fmpLast ? ml(fmpLast.period) : ''}: phần bán ngoài Qc ${fmpLast && dom > fmpLast.fmp ? 'khó có lãi' : 'có biên dương'} khi giá khí ở mức này.</p>
-        ${bars([{l: 'Chi phí khí/kWh (11,98 + 1,87 USD/MMBtu, QĐ 1882)', v: dom, c: '#c98a00'}, ...(fmpLast ? [{l: `FMP ${ml(fmpLast.period)}`, v: fmpLast.fmp, c: '#861C52'}] : []), ...(fmpYtd ? [{l: `FMP bình quân ${fmpYtd.n} tháng`, v: fmpYtd.cur, c: '#C98FB0'}] : []), ...(ceil ? [{l: `Trần khung giá khí ${ceil.year} (${ceil.decision})`, v: ceil.ceiling, c: '#1D2678'}] : [])], 'đ/kWh')}
+        ${bars([{l: 'Chi phí khí/kWh (11,98 + 1,87 USD/MMBtu, QĐ 1882)', v: dom, c: PAL.gas}, ...(fmpLast ? [{l: `FMP ${ml(fmpLast.period)}`, v: fmpLast.fmp, c: '#861C52'}] : []), ...(fmpYtd ? [{l: `FMP bình quân ${fmpYtd.n} tháng`, v: fmpYtd.cur, c: '#C98FB0'}] : []), ...(ceil ? [{l: `Trần khung giá khí ${ceil.year} (${ceil.decision})`, v: ceil.ceiling, c: '#1D2678'}] : [])], 'đ/kWh')}
         <div class="source-note">Tham số QĐ 1882/QĐ-BCT (giá khí 11,98 USD/MMBtu, cước 1,87, suất hao 6.542,96 BTU/kWh, tỷ giá 26.378); NT2 công bố giá khí bình quân 9,908 USD/triệu BTU tháng 8/2026 — giá khí từng nhà máy khác tham số.</div></figure>`; },
     lng_price: host => { const L = rec('lng_jkm').slice(-260); host.innerHTML = card('Giá LNG JKM', 'USD/MMBtu · giá đóng cửa phiên, 1 năm', 'Nguồn: ICE (hợp đồng tương lai), cập nhật tự động; LNG Nhật bình quân tháng: World Bank.', jkm3 ? `JKM ${nf(jkm3.now, 2)} USD/MMBtu (${dm(jkm3.date)}), <b>${pc(jkm3.pct)}</b> trong ≈3 tháng.` : '');
-      mount(host.querySelector('.vz-host'), {key: 'vz-jkm', categories: L.map(r => r.date), tickLabels: L.map(r => r.date.slice(8, 10) + '/' + r.date.slice(5, 7)), unit: 'USD/MMBtu', digits: 2, zeroBase: false, time: true, height: 230, aria: 'Giá JKM', series: [{name: 'JKM', color: '#a35f00', kind: 'line', values: L.map(r => r.value)}]}); },
+      mount(host.querySelector('.vz-host'), {key: 'vz-jkm', categories: L.map(r => r.date), tickLabels: L.map(r => r.date.slice(8, 10) + '/' + r.date.slice(5, 7)), unit: 'USD/MMBtu', digits: 2, zeroBase: false, time: true, height: 230, aria: 'Giá JKM', series: [{name: 'JKM', color: PAL.lng, kind: 'line', values: L.map(r => r.value)}]}); },
     lng_buildup: host => {
       if (!FP) { host.innerHTML = gap('chưa nạp tham số nhiên liệu.').outerHTML; return; }
       const w = [...wb].reverse().find(r => fin(r.lng_japan)), f = fxLast?.[1]?.v, ceil = ceilingOf(/^LNG/, 2025)[0];
@@ -130,7 +134,7 @@ function charts(ctx, D) {
       host.innerHTML = `<figure class="vz-fig"><figcaption><b>Giá LNG đi vào chi phí một kWh như thế nào? (ước tính)</b><span>${ms(w.date.slice(0, 7))} · tỷ giá ${ms(fxLast[0])}</span></figcaption>
         <div class="vz-build"><div class="vz-stack" role="img" aria-label="Cấu thành giá khí đến nhà máy"><i style="width:${part(w.lng_japan)}%;background:#a35f00">LNG ${nf(w.lng_japan, 2)}</i><i style="width:${part(FP.FEE_USD)}%;background:#d9a54a">cước ${nf(FP.FEE_USD, 2)}</i></div>
           <div class="vz-eq"><span>= ${nf(gasP, 2)} USD/MMBtu đến nhà máy</span><span>× ${nf(FP.HR_GAS, 0)} BTU/kWh × ${nf(f, 0)} đ/USD</span><b>≈ ${nf(cost, 0)} đ/kWh nhiên liệu</b></div></div>
-        ${bars([{l: 'Chi phí LNG/kWh (ước)', v: cost, c: '#a35f00'}, ...(fmpLast ? [{l: `FMP ${ml(fmpLast.period)}`, v: fmpLast.fmp, c: '#861C52'}] : []), ...(ceil ? [{l: `Trần khung giá LNG ${ceil.year} (${ceil.decision})`, v: ceil.ceiling, c: '#1D2678'}] : [])], 'đ/kWh')}
+        ${bars([{l: 'Chi phí LNG/kWh (ước)', v: cost, c: PAL.lng}, ...(fmpLast ? [{l: `FMP ${ml(fmpLast.period)}`, v: fmpLast.fmp, c: '#861C52'}] : []), ...(ceil ? [{l: `Trần khung giá LNG ${ceil.year} (${ceil.decision})`, v: ceil.ceiling, c: '#1D2678'}] : [])], 'đ/kWh')}
         <p class="vz-take">Phí kho cảng, tái hóa khí và điều khoản bao tiêu của hợp đồng thực tế chưa công bố; cước dùng tham số khí nội QĐ 1882 nên chi phí thực có thể cao hơn.</p>
         <div class="source-note">LNG Nhật: World Bank; tham số: QĐ 1882/QĐ-BCT; trần LNG: QĐ 1313/QĐ-BCT (2025, khung 2026 chưa ban hành). Không phải giá nhiên liệu của Nhơn Trạch 3&4.</div></figure>`; },
     oni: host => { const L = oni.slice(-72); host.innerHTML = card('ONI — chỉ số El Niño / La Niña', '°C · trung bình trượt 3 tháng; ≥ +0,5 El Niño, ≤ −0,5 La Niña', 'Nguồn: NOAA CPC (ERSSTv5).', L.length ? `${L.at(-1).season} ${L.at(-1).year}: <b>${sg(L.at(-1).oni, 2)} °C</b>.` : '');
@@ -143,8 +147,8 @@ function charts(ctx, D) {
         <div class="vz-own">${rows.map(r => `<span><b>${esc(r.reservoir)}</b>${r.plant_mw ? ` ${nf(r.plant_mw, 0)} MW` : ''} → ${ctx.chip(r.ticker, r.owner)}${/một phần/.test(r.status) ? '<small>một phần</small>' : ''}</span>`).join('') || '<span class="muted">Chưa có dữ liệu sở hữu.</span>'}</div>
         <div class="source-note">Nguồn: bảng sở hữu hồ thủy điện (mỗi dòng có nguồn đã mở). Hồ trong dữ liệu EVN không mặc nhiên là tài sản doanh nghiệp niêm yết. Bản đồ mực nước từng hồ: <a href="?section=hydro#mt2" data-pp-go="hydro">Bức tranh ngành › Thủy văn</a>.</div></figure>`; },
     hydro_out: seasonChart('hydro', 'Thủy điện', '#2938A8'),
-    wind_out: seasonChart('wind', 'Điện gió', '#2a9fa3'),
-    solar_out: seasonChart('solar', 'Điện mặt trời (trang trại + mái nhà)', '#e0a100', '; mái nhà là số EVN ước tính'),
+    wind_out: seasonChart('wind', 'Điện gió', PAL.wind),
+    solar_out: seasonChart('solar', 'Điện mặt trời (trang trại + mái nhà)', PAL.solar, '; mái nhà là số EVN ước tính'),
     curtail: host => { const y = P.lastDay?.slice(0, 4), w = D.share.wind, s = D.share.solar;
       host.innerHTML = `<figure class="vz-fig"><figcaption><b>Tiềm năng → cắt giảm → thực phát</b><span>doanh thu chỉ tính trên thực phát</span></figcaption>
         <div class="vz-curt"><div class="vz-c1"><b>Sản lượng tiềm năng</b><small>theo gió/bức xạ và công suất lắp đặt · <em>chưa có dữ liệu</em></small></div><span aria-hidden="true">−</span>
@@ -152,6 +156,27 @@ function charts(ctx, D) {
         <div class="vz-c3"><b>Thực phát</b><small>EVN · từ đầu năm ${esc(y || '')}: gió ${nf(w, 1)}%, mặt trời ${nf(s, 1)}% sản lượng hệ thống</small></div><span aria-hidden="true">×</span>
         <div class="vz-c4"><b>Giá hợp đồng</b><small>FIT / chuyển tiếp / khung giá / DPPA</small></div><span aria-hidden="true">=</span><div class="vz-c5"><b>Doanh thu</b><small>trước nợ vay</small></div></div>
         <div class="source-note">EVN · bản tin vận hành ngày. Cần thêm: sản lượng tiềm năng và sản lượng bị cắt giảm theo nhà máy (NSMO/EVN chưa công bố chuỗi công khai mà trang lấy được).</div></figure>`; },
+    coal_nc: host => { const L = rec('coal_newcastle').slice(-260); host.innerHTML = card('Giá than Newcastle', 'USD/tấn · giá đóng cửa phiên, 1 năm', 'Nguồn: ICE (hợp đồng tương lai), cập nhật tự động.', '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-coalnc', categories: L.map(r => r.date), tickLabels: L.map(r => r.date.slice(8, 10) + '/' + r.date.slice(5, 7)), unit: 'USD/tấn', digits: 1, zeroBase: false, time: true, height: 230, aria: 'Giá than Newcastle', series: [{name: 'Newcastle', color: PAL.coal, kind: 'line', values: L.map(r => r.value)}]}); },
+    coal_out: seasonChart('coal', 'Nhiệt điện than', PAL.coal),
+    fmp_trend: host => { const L = fmp.slice(-36); host.innerHTML = card('Giá thị trường điện (FMP) theo tháng', 'đ/kWh · FMP = SMP + CAN', 'Nguồn: bản tin IR PGV. Chỉ áp dụng cho phần sản lượng thanh toán theo giá thị trường của nhà máy tham gia trực tiếp.', '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-fmp', categories: L.map(r => r.period), tickLabels: L.map(r => ms(r.period)), unit: 'đ/kWh', digits: 0, zeroBase: false, time: true, height: 230, aria: 'FMP theo tháng', series: [{name: 'FMP', color: PAL.commercial, kind: 'line', values: L.map(r => r.fmp)}]}); },
+    gas_supply: host => { const g = ctx.O.gas_supply; if (!g) { host.remove(); return; }
+      host.innerHTML = card('Nguồn cung khí: khí ẩm nội địa và LNG nhập khẩu', 'triệu m³ · theo năm', esc(g.source || ''), '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-gassup', categories: g.years.map((y, i) => g.confirmed[i] ? y : y + ' (kế hoạch)'), unit: 'triệu m³', digits: 0, zeroBase: true, time: false, height: 230, stackable: true, native: 'stack', aria: 'Nguồn cung khí',
+        series: [{name: 'Khí ẩm nội địa', color: PAL.gas, kind: 'bar', values: g.values}, {name: 'LNG nhập khẩu', color: PAL.lng, kind: 'bar', values: g.lng}]}); },
+    lng_wb: host => { const L = wb.filter(r => fin(r.lng_japan)).slice(-36); host.innerHTML = card('Giá LNG Nhật (World Bank)', 'USD/MMBtu · bình quân tháng · giá giao tại Nhật, không phải giá LNG giao tại Việt Nam', 'Nguồn: World Bank Pink Sheet.', '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-lngwb', categories: L.map(r => r.date.slice(0, 7)), tickLabels: L.map(r => ms(r.date.slice(0, 7))), unit: 'USD/MMBtu', digits: 2, zeroBase: false, time: true, height: 230, aria: 'Giá LNG Nhật', series: [{name: 'LNG Nhật', color: PAL.lng, kind: 'line', values: L.map(r => r.lng_japan)}]}); },
+    lng_status: host => { const g = window.POWER_PLANT_SUMMARY?.types?.lng; if (!g) { host.remove(); return; }
+      host.innerHTML = card('Nhiệt điện LNG theo trạng thái', 'MW · theo danh sách nhà máy (mục 0.4)', 'Nguồn: danh sách nhà máy, dự án theo QĐ 768/QĐ-TTg, chủ đầu tư, báo chí; công suất dự án là công suất thiết kế.', '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-lngst', categories: ['Đang vận hành', 'Đang xây dựng', 'Quy hoạch'], unit: 'MW', digits: 0, zeroBase: true, time: false, height: 230, aria: 'LNG theo trạng thái', series: [{name: 'Nhiệt điện LNG', color: PAL.lng, kind: 'bar', values: [g.op_mw, g.con_mw, g.plan_mw]}]}); },
+    hydro_cap: host => { const g = window.POWER_PLANT_SUMMARY?.types?.hydro; if (!g) { host.remove(); return; }
+      host.innerHTML = card('Thủy điện đang vận hành theo miền', 'MW · nhà máy từ 10 MW trong danh sách (mục 0.4)', 'Nguồn: OpenStreetMap, BCTN doanh nghiệp; miền theo vùng phục vụ của 3 tổng công ty điện lực EVN.', '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-hycap', categories: ['Miền Bắc', 'Miền Trung', 'Miền Nam'], unit: 'MW', digits: 0, zeroBase: true, time: false, height: 230, aria: 'Thủy điện theo miền', series: [{name: 'Đang vận hành', color: PAL.hydro, kind: 'bar', values: ['N', 'C', 'S'].map(r => g.region_op_mw[r])}]}); },
+    wind_cap: host => { const g = window.POWER_PLANT_SUMMARY?.types?.wind; if (!g) { host.remove(); return; }
+      host.innerHTML = card('Điện gió theo miền và trạng thái', 'MW · theo danh sách dự án (mục 0.4)', 'Nguồn: danh sách dự án điện gió (EVN, chủ đầu tư, báo chí); trạng thái xây dựng theo bảng EVN 31/10/2024 cho dự án chuyển tiếp.', '');
+      mount(host.querySelector('.vz-host'), {key: 'vz-wcap', categories: ['Miền Bắc', 'Miền Trung', 'Miền Nam'], unit: 'MW', digits: 0, zeroBase: true, time: false, height: 230, stackable: true, native: 'stack', aria: 'Điện gió theo miền',
+        series: [{name: 'Đang vận hành', color: PAL.wind, kind: 'bar', values: ['N', 'C', 'S'].map(r => g.region_op_mw[r])}, {name: 'Đang xây dựng', color: '#9fd3d1', kind: 'bar', values: ['N', 'C', 'S'].map(r => g.region_con_mw[r])}]}); },
     contract_wind: contract('wind'), contract_solar: contract('solar'),
     settlement: (host, tech) => settlement(host, ctx, tech)
   };
@@ -182,88 +207,155 @@ function settlement(host, ctx, tech) {
   r.addEventListener('input', set); set();
 }
 
-/* ===================== Module 00 · bản đồ ngành ===================== */
-const ROWS = [['coal', 'Than nội & nhập khẩu'], ['gas', 'Khí mỏ trong nước'], ['lng', 'LNG nhập khẩu'], ['hydro', 'Nước về hồ'], ['wind', 'Gió'], ['solar', 'Bức xạ mặt trời'], ['import', 'Lào, Trung Quốc']];
+/* ===================== Module 00 · bản đồ ngành (0.1) ===================== */
+// 02/12/2026 theo yêu cầu người dùng: ba tầng (điều độ & quản lý · luồng vật lý · thương mại & dịch vụ), doanh nghiệp niêm yết gắn thẳng vào
+// từng nút phát điện (mã lấy từ danh sách nhà máy đã rà ở mục 0.4, chỉ nhà máy đang vận hành, sở hữu trực tiếp). Nhập khẩu là nhánh nguồn cung
+// riêng, không phải nhà máy. Gió, mặt trời đấu nối cả lưới phân phối; DPPA có hai dạng (qua lưới quốc gia, qua đường dây riêng).
+const ROWS = [['import', 'Lào, Trung Quốc'], ['coal', 'Than nội & nhập khẩu'], ['gas', 'Khí mỏ trong nước'], ['lng', 'LNG nhập khẩu'], ['hydro', 'Nước về hồ'], ['wind', 'Gió'], ['solar', 'Bức xạ mặt trời']];
 function map(host, ctx) {
-  const {P, O} = ctx, {nf, esc, CMP} = P, D = data(ctx), T = Object.fromEntries(O.technologies.map(t => [t.id, t])), N = O.map_nodes;
-  const y0 = 104, step = 52, h = 40, rowY = i => y0 + i * step, mid = i => rowY(i) + h / 2, colB = ROWS.length;
+  const {P, O, POL} = ctx, {nf, esc, CMP, PERIODS} = P, D = data(ctx), T = Object.fromEntries(O.technologies.map(t => [t.id, t])), N = O.map_nodes;
+  const SUM = window.POWER_PLANT_SUMMARY?.types || {};
+  const y0 = 112, step = 56, h = 46, rowY = i => y0 + i * step, mid = i => rowY(i) + h / 2;
+  const X = {src: 14, srcW: 150, pl: 200, plW: 392, tr: 636, trW: 78, di: 748, diW: 80, us: 862, usW: 104};
+  const PB = rowY(6) + h, yPriv = PB + 14, yC = PB + 40, hC = 46, laneA = yC + hC + 12, laneB = yC + hC + 24, yE = laneB + 18, H2 = yE + 50;
   const shareOf = id => id === 'wind' ? D.share.wind : id === 'solar' ? D.share.solar : id === 'import' ? CMP.ytd?.get('imports')?.shareCur : id === 'gas' ? CMP.ytd?.get('gas')?.shareCur : id === 'lng' ? null : CMP.ytd?.get(T[id]?.mix)?.shareCur;
-  const color = id => T[id]?.color || '#9AA3BD';
-  const plantLabel = id => id === 'import' ? 'Nhập khẩu điện' : T[id].long;
-  const plantSub = id => { const s = shareOf(id); return id === 'lng' ? 'Nhơn Trạch 3&4 · 1.624 MW' : id === 'gas' ? `khí, dầu & LNG ${nf(s, 1)}% sản lượng` : `${nf(s, 1)}% sản lượng từ đầu năm`; };
-  const box = (id, x, y, w, hh, t, s, cls = '', style = '') => `<g class="vm-node ${cls}" data-node="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="9" style="${style}"/><text x="${x + w / 2}" y="${y + (s ? hh / 2 - 3 : hh / 2 + 4)}" class="vm-t">${esc(t)}</text>${s ? `<text x="${x + w / 2}" y="${y + hh / 2 + 13}" class="vm-s">${esc(s)}</text>` : ''}</g>`;
-  const yB = rowY(colB) + 14, yE = yB + 62, H2 = yE + 54;
-  const svg = `<svg class="vm-svg" viewBox="0 0 1080 ${H2}" role="group" aria-label="Bản đồ chuỗi giá trị ngành điện Việt Nam">
-    <defs>${[['p', '#5b6378'], ['c', '#7a3fa0'], ['d', '#d26a00']].map(([k, c]) => `<marker id="vmA-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
-    <text x="102" y="96" class="vm-col">Nhiên liệu · tài nguyên</text><text x="330" y="96" class="vm-col">Nhà máy phát điện</text><text x="530" y="96" class="vm-col">Truyền tải</text><text x="695" y="96" class="vm-col">Phân phối</text><text x="895" y="96" class="vm-col">Khách hàng</text>
+  const shareTxt = id => id === 'lng' ? 'gộp trong nhóm khí (EVN không tách)' : id === 'gas' ? `khí, dầu & LNG ${nf(shareOf(id), 1)}% sản lượng` : `${nf(shareOf(id), 1)}% sản lượng`;
+  const tks = id => (SUM[id]?.tickers || []).map(x => x.t);
+  const chipsSvg = (list, x, y, maxW) => { let cx = x, out = '', shown = 0;
+    for (const t of list) { const w = t.length * 6.6 + 12; if (cx + w > x + maxW - 30) break; out += `<g class="vm-chip"><title>${esc(t)}</title><rect x="${cx}" y="${y}" width="${w}" height="15" rx="4"/><text x="${cx + w / 2}" y="${y + 11}">${esc(t)}</text></g>`; cx += w + 4; shown++; }
+    if (list.length > shown) out += `<text x="${cx + 2}" y="${y + 11}" class="vm-more">+${list.length - shown}</text>`; return out; };
+  const box = (id, x, y, w, hh, t, s, cls = '', style = '') => `<g class="vm-node ${cls}" data-node="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" style="${style}"/><text x="${x + w / 2}" y="${y + (s ? hh / 2 - 3 : hh / 2 + 4)}" class="vm-t">${esc(t)}</text>${s ? `<text x="${x + w / 2}" y="${y + hh / 2 + 12}" class="vm-s">${esc(s)}</text>` : ''}</g>`;
+  const plant = (id, i) => { const y = rowY(i), c = PAL[id];
+    return `<g class="vm-node vm-plant" data-node="${id}" tabindex="0" role="button" aria-label="${esc(T[id].long)}"><rect x="${X.pl}" y="${y}" width="${X.plW}" height="${h}" rx="8" style="stroke:${c};fill:color-mix(in srgb,${c} 8%,var(--card,#fff))"/>
+      <text x="${X.pl + 12}" y="${y + 17}" class="vm-t vm-tl">${esc(T[id].long)}</text><text x="${X.pl + X.plW - 12}" y="${y + 17}" class="vm-s vm-sr">${esc(shareTxt(id))}</text>${chipsSvg(tks(id), X.pl + 12, y + 25, X.plW - 24)}</g>`; };
+  const arr = (d, cls, mk, style = '') => `<path d="${d}" class="${cls}" ${style ? `style="${style}"` : ''} marker-end="url(#vmA-${mk})"/>`;
+  const lab = (x, y, t, cls, anchor = 'middle') => `<text x="${x}" y="${y}" class="vm-lab ${cls}" text-anchor="${anchor}">${esc(t)}</text>`;
+  const trB = rowY(4) + h, trMidX = X.tr + X.trW / 2, diMidX = X.di + X.diW / 2;
+  const svg = `<svg class="vm-svg" viewBox="0 0 980 ${H2}" role="group" aria-label="Sơ đồ ngành điện Việt Nam: điều độ, luồng vật lý, thương mại">
+    <defs>${[['p', '#5b6378'], ['c', PAL.commercial], ['d', PAL.dispatch], ['e', PAL.infra]].map(([k, c]) => `<marker id="vmA-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
     <g class="vm-layer vm-dis">
-      ${box('moit', 230, 6, 200, 42, N.moit.t, 'quy hoạch · khung giá · Qc', 'vm-dis')}${box('nsmo', 470, 6, 260, 42, 'NSMO', 'điều độ · thị trường điện (SMP, FMP)', 'vm-dis')}
-      <path d="M430 27H466" class="vm-l-d" marker-end="url(#vmA-d)"/><path d="M520 48V60H360V${rowY(0) - 2}" class="vm-l-d" marker-end="url(#vmA-d)"/><text x="440" y="74" class="vm-lab vm-ld">lệnh huy động theo bản chào 30 phút</text>
-      <path d="M640 48V${rowY(0) - 2}" class="vm-l-d" marker-end="url(#vmA-d)"/><text x="648" y="74" class="vm-lab vm-ld" text-anchor="start">vận hành hệ thống</text></g>
+      ${box('moit', X.pl, 8, 190, 44, N.moit.t, 'quy hoạch · khung pháp lý · cơ chế giá', 'vm-dis')}${box('nsmo', 430, 8, X.tr + X.trW - 430, 44, 'NSMO', 'điều độ hệ thống · vận hành thị trường điện', 'vm-dis')}
+      ${arr(`M${X.pl + 190} 30H426`, 'vm-l-d', 'd')}${arr(`M260 52V${rowY(1) - 4}`, 'vm-l-d', 'd')}${lab(268, 70, 'quy hoạch · khung giá', 'vm-ld', 'start')}
+      ${arr(`M470 52V${rowY(1) - 4}`, 'vm-l-d', 'd')}${lab(478, 70, 'lệnh huy động', 'vm-ld', 'start')}${arr(`M${X.tr + X.trW - 6} 52V${rowY(0) - 4}`, 'vm-l-d', 'd')}${lab(X.tr + X.trW - 12, 70, 'vận hành hệ thống', 'vm-ld', 'end')}</g>
+    <text x="${X.src + X.srcW / 2}" y="${rowY(0) - 8}" class="vm-col">Nguồn đầu vào</text><text x="${X.pl + X.plW / 2}" y="${rowY(1) - 8}" class="vm-col">Nhà máy phát điện · doanh nghiệp niêm yết</text>
+    <text x="${trMidX - 10}" y="${rowY(0) - 8}" class="vm-col">Truyền tải</text><text x="${diMidX}" y="${rowY(0) - 8}" class="vm-col">Phân phối</text><text x="${X.us + X.usW / 2}" y="${rowY(0) - 8}" class="vm-col">Khách hàng</text>
     <g class="vm-layer vm-phy">
-      ${ROWS.map(([id, src], i) => `<g class="vm-row" data-tech="${id}">${box(id, 14, rowY(i), 176, h, src, '', 'vm-src', `stroke:${color(id)}`)}${box(id, 230, rowY(i), 200, h, plantLabel(id), plantSub(id), 'vm-plant', `stroke:${color(id)};fill:color-mix(in srgb,${color(id)} 9%,var(--card,#fff))`)}
-        <path d="M190 ${mid(i)}H226" class="vm-l-p" style="stroke:${color(id)}" marker-end="url(#vmA-p)"/><path d="M430 ${mid(i) - 4}H${id === 'import' ? 476 : 476}" class="vm-l-p" style="stroke:${color(id)}" marker-end="url(#vmA-p)"/></g>`).join('')}
-      ${box('trans', 480, rowY(0), 100, rowY(colB - 1) + h - rowY(0), 'EVNNPT', '500/220 kV', 'vm-grid')}${box('dist', 640, rowY(0), 110, rowY(colB - 1) + h - rowY(0), 'Điện lực', '110 kV trở xuống', 'vm-grid')}
-      ${box('user', 810, rowY(0), 170, rowY(colB - 1) + h - rowY(0), 'Khách hàng', 'sản xuất · dịch vụ · sinh hoạt', 'vm-grid')}
-      <path d="M580 ${mid(3)}H636" class="vm-l-p vm-thick" marker-end="url(#vmA-p)"/><path d="M750 ${mid(3)}H806" class="vm-l-p vm-thick" marker-end="url(#vmA-p)"/></g>
+      ${ROWS.map(([id, src], i) => `<g class="vm-row" data-tech="${id}">${box(id === 'import' ? 'import' : id, X.src, rowY(i), X.srcW, h, src, '', 'vm-src', `stroke:${PAL[id]}`)}${id === 'import'
+        ? `${arr(`M${X.src + X.srcW} ${mid(i)}H${X.tr - 4}`, 'vm-l-p', 'p', `stroke:${PAL.import}`)}${lab((X.src + X.srcW + X.tr) / 2, mid(i) - 6, `Nhập khẩu điện · ${nf(shareOf('import'), 1)}% sản lượng · đấu nối thẳng lưới`, 'vm-lp')}`
+        : `${plant(id, i)}${arr(`M${X.src + X.srcW} ${mid(i)}H${X.pl - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`)}${i <= 4 ? arr(`M${X.pl + X.plW} ${mid(i)}H${X.tr - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`) : arr(`M${X.pl + X.plW} ${mid(i)}H${X.di - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`)}`}</g>`).join('')}
+      ${arr(`M${X.pl + X.plW + 16} ${mid(5)}V${trB + 4}`, 'vm-l-p vm-thin', 'p', `stroke:${PAL.wind}`)}${lab(X.pl + X.plW + 20, trB + 18, '220 kV', 'vm-lp', 'start')}${lab(X.tr + 2, mid(6) - 6, '110 kV trở xuống', 'vm-lp', 'start')}
+      ${box('trans', X.tr, rowY(0), X.trW, trB - rowY(0), 'EVNNPT', '500/220 kV', 'vm-grid')}${box('dist', X.di, rowY(0), X.diW, PB - rowY(0), 'Điện lực', '≤110 kV', 'vm-grid')}${box('user', X.us, rowY(0), X.usW, PB - rowY(0), 'Khách hàng', 'sản xuất · sinh hoạt', 'vm-grid')}
+      ${arr(`M${X.tr + X.trW} ${mid(2)}H${X.di - 4}`, 'vm-l-p vm-thick', 'p')}${arr(`M${X.di + X.diW} ${mid(3)}H${X.us - 4}`, 'vm-l-p vm-thick', 'p')}
+      ${arr(`M${X.pl + X.plW - 40} ${PB}V${yPriv}H${X.us + 18}V${PB + 4}`, 'vm-l-p vm-priv', 'p', `stroke:${PAL.solar}`)}${lab(X.tr + 4, yPriv - 4, 'đường dây kết nối riêng (DPPA)', 'vm-lp', 'start')}</g>
     <g class="vm-layer vm-com">
-      ${box('eptc', 230, yB, 350, 42, 'EVN / EPTC', 'bên mua buôn · thanh toán tiền điện cho nhà máy', 'vm-com')}${box('pc', 640, yB, 110, 42, 'Thu tiền điện', 'biểu giá bán lẻ', 'vm-com')}${box('dppa', 810, yB, 170, 42, 'DPPA', 'khách lớn ↔ nhà máy NLTT', 'vm-com')}
-      <path d="M895 ${rowY(colB - 1) + h}V${yB - 4}" class="vm-l-c"/><path d="M860 ${rowY(colB - 1) + h + 6}V${yB + 21}H754" class="vm-l-c" marker-end="url(#vmA-c)"/><path d="M640 ${yB + 21}H584" class="vm-l-c" marker-end="url(#vmA-c)"/>
-      <path d="M445 ${yB}V${rowY(0) + 8}" class="vm-l-c"/>${ROWS.slice(0, colB).map((r, i) => `<path d="M445 ${mid(i) + 9}H434" class="vm-l-c" marker-end="url(#vmA-c)"/>`).join('')}
-      <text x="452" y="${yB - 6}" class="vm-lab vm-lc" text-anchor="start">PPA: Qc × giá HĐ + thị trường</text><text x="790" y="${yB + 36}" class="vm-lab vm-lc" text-anchor="end">tiền điện</text></g>
-    <g class="vm-layer vm-epc">${box('epc', 230, yE, 520, 40, N.epc.t, 'xây nhà máy, đường dây, trạm · PC1 · TV2 · GEX', 'vm-epc')}<path d="M330 ${yE}V${yB + 46}" class="vm-l-e" marker-end="url(#vmA-p)"/><path d="M530 ${yE}V${yB + 46}" class="vm-l-e"/></g>
+      ${box('dppa', X.pl, yC, 122, hC, 'DPPA', 'qua lưới · đường dây riêng', 'vm-com')}${box('settle', X.pl + 132, yC, 130, hC, 'Thị trường điện', 'SMP, CAN → FMP', 'vm-com')}${box('eptc', X.pl + 272, yC, X.plW - 272, hC, 'EVN / EPTC', 'mua buôn · hợp đồng PPA', 'vm-com')}
+      ${box('pc', X.di - 48, yC, 120, hC, 'Thu tiền điện', 'tổng công ty điện lực', 'vm-com')}
+      ${arr(`M${X.pl + 61} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${arr(`M${X.pl + 197} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${arr(`M${X.pl + 332} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${lab(X.pl + 337, yC - 6, 'thanh toán PPA', 'vm-lc', 'start')}
+      ${arr(`M${X.us + 68} ${PB}V${yC + hC / 2}H${X.di + 76}`, 'vm-l-c', 'c')}${lab(X.us + 72, yC + hC / 2 - 6, 'tiền điện', 'vm-lc', 'start')}
+      ${arr(`M${X.di + 12} ${yC + hC}V${laneA}H${X.pl + 352}V${yC + hC + 4}`, 'vm-l-c', 'c')}${lab(X.pl + 470, laneA - 4, 'tiền mua buôn', 'vm-lc', 'start')}
+      ${arr(`M${X.pl + 30} ${yC + hC}V${laneB}H${X.us + X.usW - 12}V${PB + 4}`, 'vm-l-c', 'c')}${lab(X.us + X.usW - 16, laneB - 4, 'hợp đồng DPPA với khách hàng lớn', 'vm-lc', 'end')}</g>
+    <g class="vm-layer vm-epc">${box('epc', X.pl, yE, X.di + X.diW - X.pl, 34, 'EPC – Tư vấn – Xây lắp – Thiết bị điện', 'PC1 · TV2 · TV3 · TV4 · GEX · GEE · hỗ trợ phát triển, vận hành tài sản điện', 'vm-epc')}
+      ${[X.pl + X.plW / 2, trMidX, diMidX].map((x, k) => `${arr(`M${x} ${yE}V${yE - 9}`, 'vm-l-e', 'e')}${lab(x + 4, yE - 2, ['nhà máy', 'truyền tải', 'phân phối'][k], 'vm-le', 'start')}`).join('')}</g>
   </svg>`;
-  host.innerHTML = `<div class="vm-ctl" role="group" aria-label="Lớp luồng">${Object.entries(FLOW).map(([k, v]) => `<button type="button" data-layer="${k}" aria-pressed="true"><i class="vm-k-${k}"></i>${v[0]}<small>${v[1]}</small></button>`).join('')}</div>
-    <div class="vm-scroll">${svg}</div><div class="vm-detail" aria-live="polite"><span class="muted">Bấm một khâu để xem vai trò; bấm một loại hình phát điện để mở chuỗi giá trị chi tiết.</span></div>`;
+  const per = PERIODS?.ytd?.name ? `Tỷ trọng sản lượng ${PERIODS.ytd.name} (EVN, cùng ngày đối chiếu với mục 0.3)` : '';
+  host.innerHTML = `<div class="vm-ctl" role="group" aria-label="Lớp luồng">${Object.entries(FLOW).map(([k, v]) => `<button type="button" data-layer="${k}" aria-pressed="true"><i class="vm-k-${k}"></i>${v[0]}<small>${v[1]}</small></button>`).join('')}${per ? `<span class="vm-per">${esc(per)}</span>` : ''}</div>
+    <div class="vm-scroll">${svg}</div><div class="vm-detail" aria-live="polite"><span class="muted">Bấm một khâu để xem vai trò; bấm một loại hình phát điện để mở chuỗi giá trị chi tiết (mục 0.2).</span></div>`;
   const s = host.querySelector('svg'), det = host.querySelector('.vm-detail');
   host.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); s.classList.toggle('vm-off-' + b.dataset.layer, !on); }));
+  const EXTRA = {
+    settle: {t: 'Thị trường điện', d: 'Nhà máy tham gia trực tiếp thị trường điện chào giá; NSMO tính giá thị trường (SMP) và giá công suất (CAN), FMP = SMP + CAN. Phần sản lượng hợp đồng (Qc) thanh toán theo hợp đồng sai khác với EVN/EPTC, phần còn lại theo giá thị trường. Nhà máy BOT, thủy điện chiến lược đa mục tiêu, điện gió và mặt trời hưởng giá FIT không chào giá trực tiếp: thanh toán theo PPA.'}
+  };
   const pick = id => {
     s.querySelectorAll('.vm-node').forEach(n => n.classList.toggle('on', n.dataset.node === id)); s.querySelectorAll('.vm-row').forEach(r => r.classList.toggle('dim', !!T[id] || id === 'import' ? r.dataset.tech !== id : false));
     const t = T[id];
-    if (t) { const g = ctx.insFor(t.groups[0]); det.innerHTML = `<div class="vm-dh" style="--c:${t.color}"><b>${esc(t.long)}</b><span>${esc(t.source)} · ${esc(plantSub(id))}</span></div>
-      <div class="vm-flow">${t.stages.map((st, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<em class="vz-f-${st.flow}">${esc(st.t)}</em>`).join('')}</div>
-      <p>${ctx.chips(t.groups[0])}</p><a class="ov-more" href="?ov=tech&t=${id}#mt1" data-ov-tech="${id}">Mở chuỗi giá trị ${esc(t.long.toLowerCase())} →</a>`; return; }
-    const n = N[id] || (id === 'import' ? N.import : null); if (!n) return;
-    const go = n.go || {};
-    det.innerHTML = `<div class="vm-dh"><b>${esc(n.t)}</b></div><p>${esc(n.d)}</p>${n.tickers ? `<p>${n.tickers.map(x => ctx.chip(x)).join(' ')}</p>` : ''}${go.pp ? `<a class="ov-more" href="?section=${go.pp}#mt2" data-pp-go="${go.pp}">Xem dữ liệu ở Bức tranh ngành →</a>` : ''}${go.policy ? `<a class="ov-more" href="?policy=${go.policy}#mt4" data-ov-policy="${go.policy}">Xem cơ chế ở tab Policy →</a>` : ''}${go.ov ? `<a class="ov-more" href="?ov=${go.ov}#mt1" data-ov-go="${go.ov}">Xem tác động đầu tư →</a>` : ''}`;
+    if (t) { const g = SUM[id]; det.innerHTML = `<div class="vm-dh" style="--c:${PAL[id]}"><b>${esc(t.long)}</b><span>${esc(t.source)} · ${esc(shareTxt(id))}${g ? ` · ${nf(g.op_mw, 0)} MW đang vận hành trong danh sách nhà máy` : ''}</span></div>
+      <p>${tks(id).map(x => ctx.chip(x)).join(' ') || '<span class="muted">Không có doanh nghiệp niêm yết sở hữu trực tiếp.</span>'}</p><a class="ov-more" href="?ov=tech&t=${id}#mt1" data-ov-tech="${id}">Mở chuỗi giá trị ${esc(t.long.toLowerCase())} →</a>`; return; }
+    const n = EXTRA[id] || N[id] || (id === 'import' ? N.import : null); if (!n) return;
+    const dp = id === 'dppa' && (POL.dppa?.models || []).length ? `<div class="vz-dppa">${POL.dppa.models.map(m => `<div><b>DPPA ${esc(m.title.toLowerCase())}</b><div class="vz-mini">${m.flow.map((f, i) => `${i ? '<span aria-hidden="true">→</span>' : ''}<em>${esc(f.t)}${f.d ? `<small>${esc(f.d)}</small>` : ''}</em>`).join('')}</div></div>`).join('')}</div>` : '';
+    const tk = id === 'epc' ? ['PC1', 'TV2', 'TV3', 'TV4', 'GEX', 'GEE'] : n.tickers;
+    det.innerHTML = `<div class="vm-dh"><b>${esc(n.t)}</b></div><p>${esc(n.d)}</p>${dp}${tk ? `<p>${tk.map(x => ctx.chip(x)).join(' ')}</p>` : ''}`;
   };
   s.addEventListener('click', e => { const n = e.target.closest('.vm-node'); if (n) pick(n.dataset.node); });
   s.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.vm-node')) { e.preventDefault(); pick(e.target.closest('.vm-node').dataset.node); } });
 }
 
-/* ===================== Module 01 · chuỗi giá trị theo công nghệ ===================== */
+/* ===================== Module 01 · chuỗi giá trị theo công nghệ (0.2) ===================== */
+// 02/12/2026: bốn công đoạn Nguồn đầu vào → Sản xuất điện → Huy động → Bán điện & thanh toán; bấm công đoạn đổi ô số và biểu đồ bên dưới.
+// Chỉ dựng chỉ tiêu có dữ liệu; công đoạn chưa có chuỗi công khai hiện mờ, không bấm được. Không văn bản phân tích, không thanh kéo giả định.
+const STAGES = [['in', 'Nguồn đầu vào'], ['make', 'Sản xuất điện'], ['run', 'Huy động'], ['sell', 'Bán điện & thanh toán']];
 function tech(host, ctx, id0, stage0) {
-  const {P, O} = ctx, {nf, pc, esc, CMP} = P, D = data(ctx), C = charts(ctx, D);
-  host.innerHTML = `<div class="vt-sel" role="tablist" aria-label="Công nghệ phát điện">${O.technologies.map(t => `<button type="button" role="tab" data-t="${t.id}" style="--c:${t.color}">${esc(t.label)}</button>`).join('')}</div><div class="vt-body"></div>`;
+  const {P, O, POL} = ctx, {nf, pc, sg, esc, dm, ml, ms, CMP, PERIODS, rec, fin, fmp, fmpLast, fmpLy, fmpYtd, coal3, jkm3, oni} = P, D = data(ctx), C = charts(ctx, D);
+  const FP = window.POWER_FUEL_PARAMS || {}, SUM = window.POWER_PLANT_SUMMARY?.types || {}, wb = rec('wb_energy_monthly');
+  const fxm = window.POWER_FX_MONTHLY ? window.POWER_FX_MONTHLY() : new Map(), fxLast = [...fxm.entries()].sort((a, b) => a[0].localeCompare(b[0])).at(-1);
+  const cap = P.glob ? P.glob('capItems') : null, capOf = i => cap?.[i]?.[1];
+  const wbLast = f => [...wb].reverse().find(r => fin(r[f]));
+  const K = (l, v, u, s) => v == null || v === '—' || v === 'N/A' ? null : {l, v, u, s};
+  const Y = CMP.ytd?.ok ? CMP.ytd : null, Q = CMP.q?.ok ? CMP.q : null;
+  const share = k => K('Tỷ trọng sản lượng', nf(Y?.get(k)?.shareCur, 1), '%', PERIODS.ytd?.name);
+  const out = k => { const x = Y?.get(k); return K('Sản lượng', x ? nf(x.cur / 1000, 2) : null, 'tỷ kWh', PERIODS.ytd?.name + ' · ' + pc(x?.yoy) + ' so cùng kỳ'); };
+  const yoy3 = k => K('3 tháng so cùng kỳ', pc(Q?.get(k)?.yoy), '', PERIODS.q?.name);
+  const cf = (gwh, mw, days, note) => fin(gwh) && fin(mw) && mw > 0 && days ? K('Hệ số công suất (ước)', nf(gwh * 1000 / (mw * 24 * days) * 100, 1), '%', note) : null;
+  const fmpK = [K('FMP', nf(fmpLast?.fmp, 0), 'đ/kWh', fmpLast ? ml(fmpLast.period) : ''), K('FMP so cùng kỳ', fmpLast && fmpLy ? pc((fmpLast.fmp / fmpLy.fmp - 1) * 100) : null, '', fmpLast ? ml(fmpLast.period) : ''),
+    K('FMP bình quân từ đầu năm', fmpYtd ? nf(fmpYtd.cur, 0) : null, 'đ/kWh', fmpYtd ? fmpYtd.n + ' tháng' : '')];
+  const fx = fxLast?.[1]?.v, coalCost = () => { const w = wbLast('coal_au'), f = w && fxm.get(w.date.slice(0, 7))?.v; return w && f && FP.HR_COAL ? [w.coal_au * f / 1000 * FP.HR_COAL / FP.HHV_NC, w.date.slice(0, 7)] : null; };
+  const lngCost = () => { const w = wbLast('lng_japan'), f = w && fxm.get(w.date.slice(0, 7))?.v; return w && f && FP.HR_GAS ? [(w.lng_japan + FP.FEE_USD) * FP.HR_GAS / 1e6 * f, w.date.slice(0, 7)] : null; };
+  const domCoal = FP.COAL_DOM ? FP.COAL_DOM / 1000 * FP.HR_COAL / FP.HHV_DOM : null, domGas = FP.GAS_USD ? (FP.GAS_USD + FP.FEE_USD) * FP.HR_GAS / 1e6 * FP.FX_QD : null;
+  const S = id => SUM[id] || {};
+  const reYtd = k => { const v = k === 'wind' ? D.ytdWind : D.ytdSolar; return v; };
+  const CFG = {
+    coal: {in: {sub: 'Than nội (TKV), than nhập', k: [coal3 && K('Than Newcastle', nf(coal3.now, 1), 'USD/tấn', `${dm(coal3.date)} · ${pc(coal3.pct)} 3 tháng`), K('Than Úc (World Bank)', nf(wbLast('coal_au')?.coal_au, 1), 'USD/tấn', wbLast('coal_au') ? ms(wbLast('coal_au').date.slice(0, 7)) : ''), K('Than nội (mốc khung giá)', nf(FP.COAL_DOM, 0), 'đ/tấn', 'tham số 2026'), K('Nhiệt trị than nhập (tham số)', nf(FP.HHV_NC, 0), 'kcal/kg', 'QĐ 1692/QĐ-BCT')], c: ['coal_price', 'coal_nc']},
+      make: {sub: 'Lò hơi, tua bin', k: [K('Suất hao nhiệt (tham số)', nf(FP.HR_COAL, 1), 'kcal/kWh', 'QĐ 1692/QĐ-BCT'), coalCost() && K('Chi phí than nhập/kWh (ước)', nf(coalCost()[0], 0), 'đ/kWh', ms(coalCost()[1])), K('Chi phí than nội/kWh (ước)', nf(domCoal, 0), 'đ/kWh', 'mốc 2026')], c: ['coal_cost']},
+      run: {sub: 'NSMO huy động theo bản chào', k: [share('coal'), out('coal'), yoy3('coal'), cf(Y?.get('coal')?.cur, capOf(0), Y?.n, 'công suất đặt EVN cuối 2025')], c: ['coal_out', 'coal_share']},
+      sell: {sub: 'PPA, Qc + thị trường', k: [...fmpK, K('Qc tham chiếu', CFG_QC('coal'), '%', 'tỷ lệ sản lượng hợp đồng')], c: ['fmp_trend']}},
+    gas: {in: {sub: 'Khí mỏ Nam Côn Sơn, Cửu Long, PM3-CAA', k: [K('Giá khí (tham số khung giá)', nf(FP.GAS_USD, 2), 'USD/MMBtu', 'QĐ 1882/QĐ-BCT'), K('Cước vận chuyển (tham số)', nf(FP.FEE_USD, 2), 'USD/MMBtu', 'QĐ 1882/QĐ-BCT'), ...gasSupplyK()], c: ['gas_supply']},
+      make: {sub: 'Tua bin khí chu trình hỗn hợp', k: [K('Suất hao nhiệt (tham số)', nf(FP.HR_GAS, 0), 'BTU/kWh', 'QĐ 1882/QĐ-BCT'), K('Chi phí khí/kWh (ước)', nf(domGas, 0), 'đ/kWh', 'theo tham số khung giá')], c: ['gas_cost']},
+      run: {sub: 'NSMO huy động', k: [share('gas'), out('gas'), yoy3('gas'), K('Công suất trong danh sách', nf(S('gas').op_mw, 0), 'MW', 'đang vận hành')], c: ['gas_out']},
+      sell: {sub: 'PPA, Qc + thị trường', k: [...fmpK, K('Qc tham chiếu', CFG_QC('gas'), '%', 'tỷ lệ sản lượng hợp đồng')], c: ['fmp_trend']}},
+    lng: {in: {sub: 'LNG nhập khẩu', k: [jkm3 && K('LNG JKM (quốc tế)', nf(jkm3.now, 2), 'USD/MMBtu', `${dm(jkm3.date)} · ${pc(jkm3.pct)} 3 tháng`), K('LNG Nhật (World Bank)', nf(wbLast('lng_japan')?.lng_japan, 2), 'USD/MMBtu', wbLast('lng_japan') ? ms(wbLast('lng_japan').date.slice(0, 7)) : ''), K('Tỷ giá', nf(fx, 0), 'VND/USD', fxLast ? ms(fxLast[0]) : '')], c: ['lng_price', 'lng_wb']},
+      make: {sub: 'Tái hóa khí → tua bin', k: [lngCost() && K('Chi phí LNG/kWh (ước)', nf(lngCost()[0], 0), 'đ/kWh', ms(lngCost()[1])), K('Cước, tái hóa (tham số khí nội)', nf(FP.FEE_USD, 2), 'USD/MMBtu', 'QĐ 1882/QĐ-BCT'), K('Suất hao nhiệt (tham số)', nf(FP.HR_GAS, 0), 'BTU/kWh', '')], c: ['lng_buildup']},
+      run: {sub: 'NSMO huy động', k: [K('Công suất vận hành', nf(S('lng').op_mw, 0), 'MW', 'Nhơn Trạch 3&4'), K('Đang xây dựng', nf(S('lng').con_mw, 0), 'MW', 'danh sách dự án'), share('gas')].map(x => x && x.l === 'Tỷ trọng sản lượng' ? {...x, l: 'Tỷ trọng khí, dầu & LNG', s: (x.s || '') + ' · EVN gộp'} : x), c: ['gas_out', 'lng_status']},
+      sell: {sub: 'PPA, cơ chế giá LNG', k: [...fmpK.slice(0, 2), K('Trần khung giá LNG', nf((POL.price_frameworks || []).find(f => /^LNG/.test(f.label))?.ceiling, 0), 'đ/kWh', (POL.price_frameworks || []).find(f => /^LNG/.test(f.label))?.decision)], c: ['fmp_trend']}},
+    hydro: {in: {sub: 'Mưa, nước về hồ', k: [oni?.length && K('ONI', sg(oni.at(-1).oni, 2), '°C', oni.at(-1).season + ' ' + oni.at(-1).year), D.inflow.filter(x => x.med != null).at(-1) && K('Nước về so TB 5 năm', pc(D.inflow.filter(x => x.med != null).at(-1).med, 0), '', ml(D.inflow.filter(x => x.med != null).at(-1).m))], c: ['oni', 'inflow']},
+      make: {sub: 'Hồ chứa, tua bin', k: [K('Công suất đặt (EVN)', nf(capOf(1), 0), 'MW', 'cuối 2025'), K('Nhà máy từ 10 MW trong danh sách', nf(S('hydro').n_op, 0), '', nf(S('hydro').op_mw, 0) + ' MW')], c: ['hydro_cap']},
+      run: {sub: 'Điều tiết hồ, NSMO huy động', k: [share('hydro'), out('hydro'), yoy3('hydro'), cf(Y?.get('hydro')?.cur, capOf(1), Y?.n, 'công suất đặt EVN cuối 2025')], c: ['hydro_out', 'hydro_share']},
+      sell: {sub: 'PPA, Qc + thị trường', k: [...fmpK, K('Qc tham chiếu', CFG_QC('hydro'), '%', 'tỷ lệ sản lượng hợp đồng')], c: ['fmp_trend']}},
+    wind: {in: {sub: 'Tốc độ gió', k: [], c: []},
+      make: {sub: 'Tua bin gió', k: [K('Đang vận hành', nf(S('wind').op_mw, 0), 'MW', S('wind').n_op + ' dự án trong danh sách'), K('Đang xây dựng', nf(S('wind').con_mw, 0), 'MW', 'danh sách dự án')], c: ['wind_cap']},
+      run: {sub: 'Thực phát sau cắt giảm', k: [K('Tỷ trọng sản lượng', nf(D.share.wind, 1), '%', PERIODS.ytd?.name)], c: ['wind_out']},
+      sell: {sub: 'FIT, giá chuyển tiếp, DPPA', k: [K('FIT gió đất liền', '8,5', 'US cent/kWh', 'QĐ 39/2018'), K('FIT gió trên biển', '9,8', 'US cent/kWh', 'QĐ 39/2018')], c: ['contract_wind']}},
+    solar: {in: {sub: 'Bức xạ mặt trời', k: [], c: []},
+      make: {sub: 'Tấm pin, inverter', k: [], c: []},
+      run: {sub: 'Thực phát sau cắt giảm', k: [K('Tỷ trọng sản lượng', nf(D.share.solar, 1), '%', PERIODS.ytd?.name + ' · trang trại + mái nhà')], c: ['solar_out']},
+      sell: {sub: 'FIT, giá chuyển tiếp, DPPA', k: [K('FIT mặt đất (FIT1)', '9,35', 'US cent/kWh', 'QĐ 11/2017'), K('FIT mặt đất (FIT2)', '7,09', 'US cent/kWh', 'QĐ 13/2020')], c: ['contract_solar']}}
+  };
+  function CFG_QC(id) { const t = O.technologies.find(x => x.id === id); return t?.qc != null ? nf(t.qc, 0) : null; }
+  function gasSupplyK() { const g = O.gas_supply; if (!g) return []; const i = g.values.map((v, k) => [v, k]).filter(x => g.confirmed[x[1]] && fin(x[0])).at(-1); return i ? [K('Khí ẩm nội địa (PV GAS)', nf(i[0], 0), 'triệu m³', g.years[i[1]])] : []; }
+  host.innerHTML = `<div class="vt-sel" role="tablist" aria-label="Công nghệ phát điện">${O.technologies.map(t => `<button type="button" role="tab" data-t="${t.id}" style="--c:${PAL[t.id]}">${esc(t.label)}</button>`).join('')}</div><div class="vt-body"></div>`;
   const body = host.querySelector('.vt-body');
   const show = (id, sid) => {
-    const t = O.technologies.find(x => x.id === id) || O.technologies[0];
+    const t = O.technologies.find(x => x.id === id) || O.technologies[0], cfg = CFG[t.id], col = PAL[t.id];
     host.querySelectorAll('[data-t]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t.id)));
-    const x3 = CMP.q?.ok ? CMP.q.get(t.mix === 'wind' || t.mix === 'solar' ? 're' : t.mix) : null;
-    const sh = t.mix === 'wind' ? D.share.wind : t.mix === 'solar' ? D.share.solar : CMP.ytd?.get(t.mix)?.shareCur;
-    body.innerHTML = `<div class="vt-head" style="--c:${t.color}"><div><b>${esc(t.long)}</b><span>${esc(t.source)}</span></div>
-        <div class="vt-kpi"><span>Tỷ trọng sản lượng từ đầu năm<b>${nf(sh, 1)}%</b>${t.id === 'gas' || t.id === 'lng' ? '<small>khí, dầu & LNG gộp</small>' : ''}</span><span>3 tháng so cùng kỳ<b class="${x3?.yoy > 0 ? 'up' : x3?.yoy < 0 ? 'dn' : ''}">${pc(x3?.yoy)}</b><small>${t.mix === 'wind' || t.mix === 'solar' ? 'gió & mặt trời gộp' : t.id === 'gas' || t.id === 'lng' ? 'khí & dầu' : ''}</small></span>${t.qc != null ? `<span>Qc<b>${t.qc}%</b><small>${t.id === 'lng' ? 'tối thiểu' : 'nguồn thứ cấp'}</small></span>` : ''}</div></div>
-      <div class="vt-legend">${Object.entries(FLOW).map(([k, v]) => `<span><i class="vz-k-${k}"></i>${v[0]}</span>`).join('')}</div>
-      <ol class="vt-chain" aria-label="Quy trình ${esc(t.long)}">${t.stages.map((st, i) => `<li><button type="button" class="vt-st vz-f-${st.flow}" data-s="${st.id}" style="--c:${t.color}">${icon(st.icon)}<b>${esc(st.t)}</b><small>${esc(st.s)}</small>${st.chart ? '<i class="vt-dot" title="có biểu đồ dữ liệu">●</i>' : ''}</button></li>`).join('')}</ol>
-      <div class="vt-detail"></div>
-      <div class="vt-foot"><div><h4>Rủi ro chính</h4><ul class="ov-list">${(O.source_profiles[t.groups[0]]?.risks || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div><div><h4>Doanh nghiệp hoạt động trong ngành</h4><p>${ctx.chips(t.groups[0])}</p></div></div>`;
-    const det = body.querySelector('.vt-detail');
-    const pickStage = sid2 => {
-      const st = t.stages.find(s => s.id === sid2) || t.stages[0];
-      body.querySelectorAll('.vt-st').forEach(b => { const on = b.dataset.s === st.id; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
-      const tk = ctx.expo(t.groups[0]);
-      det.innerHTML = `<div class="vt-dgrid"><div class="vt-txt"><h4>${icon(st.icon)}${esc(st.t)} <span class="vz-tag vz-f-${st.flow}">${FLOW[st.flow][0]}</span></h4>
-        <dl><dt>Chức năng kinh tế</dt><dd>${esc(st.fn)}</dd><dt>Chi phí chủ đạo</dt><dd>${esc(st.cost)}</dd><dt>Chỉ số vận hành</dt><dd>${esc(st.kpi)}</dd><dt>Tác động DT / LN</dt><dd>${esc(st.impact)}</dd><dt>Doanh nghiệp</dt><dd>${tk.map(e => ctx.chip(e.t, `${e.t} · ${e.role}: ${e.note}`)).join(' ')}</dd></dl></div>
-        <div class="vt-chart"></div></div>`;
-      const ch = det.querySelector('.vt-chart');
-      // Một khâu có thể có nhiều chart (vd giá spot nhiên liệu + chi phí/kWh): dựng lần lượt, mỗi chart một khung.
-      const keys = [].concat(st.chart || []).filter(k => C[k]);
-      if (keys.length) keys.forEach(k => { const h = document.createElement('div'); h.className = 'vt-chart-i'; ch.append(h); try { C[k](h, t); } catch (e) { h.replaceChildren(P.gap('lỗi dựng biểu đồ: ' + esc(e.message))); } }); else ch.innerHTML = '<div class="vz-none">Khâu này chưa có chuỗi dữ liệu công khai trên trang. Các khâu có ● có biểu đồ dữ liệu.</div>';
-      ctx.onState?.({t: t.id, s: st.id});
-      P.refit(det);
+    const has = k => cfg[k] && (cfg[k].c.length || cfg[k].k.filter(Boolean).length);
+    const headK = [t.mix === 'wind' ? K('Tỷ trọng từ đầu năm', nf(D.share.wind, 1), '%', '') : t.mix === 'solar' ? K('Tỷ trọng từ đầu năm', nf(D.share.solar, 1), '%', '') : K('Tỷ trọng từ đầu năm', nf(Y?.get(t.mix)?.shareCur, 1), '%', t.id === 'gas' || t.id === 'lng' ? 'khí, dầu & LNG gộp' : '')].filter(Boolean);
+    const tk = (SUM[t.id]?.tickers || []).map(x => x.t);
+    body.innerHTML = `<div class="vt-head" style="--c:${col}"><div><b>${esc(t.long)}</b><span>${esc(t.source)}</span></div><div class="vt-hk">${headK.map(k => `<span>${esc(k.l)}<b>${k.v}${k.u}</b>${k.s ? `<small>${esc(k.s)}</small>` : ''}</span>`).join('')}</div></div>
+      <ol class="vt-stages" aria-label="Chuỗi giá trị ${esc(t.long)}">${STAGES.map(([k, l], i) => `<li>${i ? '<span class="vt-arr" aria-hidden="true">→</span>' : ''}<button type="button" class="vt-sg" data-s="${k}" style="--c:${col}" ${has(k) ? '' : 'disabled title="Chưa có chuỗi dữ liệu công khai"'}><small>${String(i + 1).padStart(2, '0')}</small><b>${l}</b><span>${esc(cfg[k].sub)}</span></button></li>`).join('')}</ol>
+      <div class="vt-kpis"></div><div class="vt-charts"></div>
+      <div class="vt-co"><span>Doanh nghiệp</span>${tk.length ? tk.map(x => ctx.chip(x)).join(' ') : '<span class="muted">Không có doanh nghiệp niêm yết sở hữu trực tiếp.</span>'}</div>
+      <details class="vt-method"><summary>Dữ liệu & phương pháp</summary><dl>${t.stages.map(st => `<dt>${esc(st.t)}</dt><dd>${esc(st.fn)} ${esc(st.kpi || '')}</dd>`).join('')}</dl>
+        <p>Chi phí nhiên liệu/kWh (ước) = giá nhiên liệu × tỷ giá × suất hao nhiệt ÷ nhiệt trị, theo tham số khung giá (QĐ 1692, QĐ 1882/QĐ-BCT); không phải chi phí thực tế của nhà máy nào, chênh lệch với FMP không phải biên lợi nhuận. Hệ số công suất (ước) = sản lượng ÷ (công suất × số giờ) trên cùng các ngày có bản tin EVN. Mã doanh nghiệp: sở hữu nhà máy đang vận hành (trực thuộc, công ty con, liên kết trực tiếp) theo danh sách nhà máy ở mục 0.4.</p></details>`;
+    const kbox = body.querySelector('.vt-kpis'), cbox = body.querySelector('.vt-charts');
+    const pick = sid2 => {
+      const k = has(sid2) ? sid2 : STAGES.map(s => s[0]).find(has); const st = cfg[k];
+      body.querySelectorAll('.vt-sg').forEach(b => { const on = b.dataset.s === k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+      const ks = st.k.filter(Boolean).slice(0, 4);
+      kbox.innerHTML = ks.map(x => `<div class="vt-k"><span>${esc(x.l)}</span><b>${x.v}${x.u ? ` <small>${esc(x.u)}</small>` : ''}</b>${x.s ? `<em>${esc(x.s)}</em>` : ''}</div>`).join(''); kbox.hidden = !ks.length;
+      cbox.innerHTML = ''; const keys = st.c.filter(x => C[x]); cbox.classList.toggle('one', keys.length < 2);
+      keys.forEach(x => { const hh = document.createElement('div'); hh.className = 'vt-chart-i'; cbox.append(hh); try { C[x](hh, t); } catch (e) { hh.remove(); console.error(e); } });
+      ctx.onState?.({t: t.id, s: k}); P.refit(body);
     };
-    body.querySelectorAll('.vt-st').forEach(b => b.addEventListener('click', () => pickStage(b.dataset.s)));
-    pickStage(sid && t.stages.some(s => s.id === sid) ? sid : (t.stages.find(s => s.chart && s.chart !== 'settlement') || t.stages[0]).id);
+    body.querySelectorAll('.vt-sg').forEach(b => b.addEventListener('click', () => pick(b.dataset.s)));
+    pick(sid && STAGES.some(s => s[0] === sid) ? sid : 'run');
   };
   host.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => show(b.dataset.t)));
   show(id0 || 'coal', stage0);
