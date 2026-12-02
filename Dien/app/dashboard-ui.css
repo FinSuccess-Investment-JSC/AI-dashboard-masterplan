@@ -383,3 +383,18 @@ html[data-theme="dark"] .pv-toc a::after{background:#2A2A2A}
 html[data-theme="dark"] .pv-toc a:hover{background:#222;color:#F5F5F5!important}
 html[data-theme="dark"] .pv-toc a.on{color:#59C5C8!important;background:rgba(89,197,200,.12)}
 html[data-theme="dark"] .pv-toc a.on::before{background:#59C5C8;border-color:#59C5C8}
+/* 03/12/2026: cơ cấu nguồn ngày ở đầu Bức tranh ngành › Toàn hệ thống: một thanh ngang, chú thích một hàng */
+.pp-mix-top{margin:0 0 14px}.pp-mix-top .pv-mix-legend{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+@media (min-width:1100px){.pp-mix-top .pv-mix-legend{grid-template-columns:repeat(5,minmax(0,1fr))}.pp-mix-top .pv-mix-legend span{white-space:nowrap}}
+/* 03/12/2026: diễn biến tăng trưởng sản lượng theo tháng (thay heatmap) */
+.pv-sg{display:flex;flex-direction:column}.pv-sg-box{position:relative;flex:1 1 auto;height:250px;min-height:230px}
+.pv-sg-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:8px 0 2px}
+.pv-sg-legend button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:600 12px Inter,system-ui,sans-serif;color:var(--ink,#3b4252);cursor:pointer;padding:2px 4px;border-radius:6px}
+.pv-sg-legend button[aria-pressed=false]{opacity:.4;text-decoration:line-through}.pv-sg-legend button:hover{background:#f1f3fb}
+/* 03/12/2026: "Đóng góp vào thay đổi sản lượng" bản gọn (nửa hàng, cạnh "Sản lượng tăng chủ yếu từ nguồn nào?") */
+.pp-compact .pp-ctl button{padding:3px 8px;font-size:11.5px}.pp-compact .pp-div-head{font-size:11px;flex-wrap:wrap;gap:2px 10px}
+.pp-compact .pp-div-row{grid-template-columns:86px minmax(0,1fr) 62px;gap:8px;padding:3px 0;font-size:12px}.pp-compact .pp-div-row em{grid-column:2/4;font-size:11px;margin-top:-2px}
+.pp-compact .pp-div-t{height:12px}.pp-compact .pp-div-t i{top:1px;height:10px}
+/* Cặp "Đóng góp…" | "Sản lượng tăng chủ yếu từ nguồn nào?" nằm cạnh nhau (bảng 8 cột ẩn trong card bị tính là bảng rộng) */
+#pp-dispatch-system .pp-more>.card{grid-column:auto!important}
+
