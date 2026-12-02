@@ -1,0 +1,771 @@
+{
+ "as_of": "2026-12-02",
+ "about": "Nguồn duy nhất của Bức tranh ngành › 05 Chính sách trang Dược & y tế (Duoc/app/pharma-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_pharma_policy.py → data/pharma-policy.js. Số trên chart tĩnh phải khớp đoạn trích trong evidence (hoặc ghi calc là phép tự tính); chart 1.2 và 2.1 tự tính từ data/pharma-financials.js và data/pharma-extra-data.js khi mở trang.",
+ "groups": [
+  {
+   "id": "mfg",
+   "n": 1,
+   "label": "Sản xuất & lưu hành",
+   "modules": [
+    "1.1",
+    "1.2"
+   ]
+  },
+  {
+   "id": "tender",
+   "n": 2,
+   "label": "Đấu thầu bệnh viện",
+   "modules": [
+    "2.1",
+    "2.2"
+   ]
+  },
+  {
+   "id": "bhyt",
+   "n": 3,
+   "label": "BHYT – người trả tiền",
+   "modules": [
+    "3.1",
+    "3.2"
+   ]
+  }
+ ],
+ "group_colors": {
+  "mfg": "#2938A8",
+  "tender": "#1f7f83",
+  "bhyt": "#861C52"
+ },
+ "modules": {
+  "1.1": {
+   "block": "duoc-cs-01",
+   "short": "Mốc hiệu lực",
+   "title": "Những văn bản nào đã đổi luật chơi của ngành dược từ 2024, và đã có hiệu lực chưa?",
+   "insight": "Từ 21/11/2024 đến 26/10/2026 có 8 mốc đã tới: Luật Dược 44/2024 cho bán thuốc qua thương mại điện tử và lập chuỗi nhà thuốc thành loại hình kinh doanh riêng từ 01/07/2025; đợt gia hạn công bố 14/04/2025 giữ hơn 700 thuốc (603 thuốc sản xuất trong nước) đủ điều kiện dự thầu.",
+   "chart": {
+    "type": "timeline",
+    "title": "Mốc pháp lý ngành dược 11/2024 – 12/2026",
+    "sub": "chấm đặc: đã diễn ra · màu theo nhóm chính sách · vạch đỏ: 02/12/2026",
+    "items": [
+     {
+      "date": "2024-11-21",
+      "grp": "mfg",
+      "t": "Quốc hội thông qua Luật Dược sửa đổi",
+      "d": "Luật 44/2024/QH15, 88,94% đại biểu tán thành",
+      "ev": "law44-pass"
+     },
+     {
+      "date": "2025-01-01",
+      "grp": "mfg",
+      "t": "Thủ tục cấp, gia hạn đăng ký lưu hành chạy sớm",
+      "d": "phần thủ tục đăng ký của Luật 44/2024 có hiệu lực trước",
+      "ev": "law44-early"
+     },
+     {
+      "date": "2025-04-14",
+      "grp": "mfg",
+      "t": "Gia hạn hơn 700 thuốc, 603 thuốc trong nước",
+      "d": "Cục Quản lý Dược, phục vụ đấu thầu",
+      "ev": "renew-700"
+     },
+     {
+      "date": "2025-07-01",
+      "grp": "mfg",
+      "t": "Luật Dược sửa đổi và NĐ 163/2025 có hiệu lực",
+      "d": "chuỗi nhà thuốc, bán thuốc online, công bố giá bán buôn dự kiến",
+      "ev": "law44-eff"
+     },
+     {
+      "date": "2025-10-25",
+      "grp": "tender",
+      "t": "Thông tư 40/2025 về đấu thầu thuốc",
+      "d": "thay TT 07/2024, giữ 5 nhóm kỹ thuật",
+      "ev": "tt40-eff"
+     },
+     {
+      "date": "2026-07-01",
+      "grp": "bhyt",
+      "t": "BHYT mở rộng quyền lợi ngoại trú, lương cơ sở 2,53 triệu",
+      "d": "Luật BHYT, NĐ 188/2025, NĐ 161/2026",
+      "ev": "cv302-head"
+     },
+     {
+      "date": "2026-10-01",
+      "grp": "mfg",
+      "t": "Thông tư 32/2026 về đăng ký lưu hành thuốc",
+      "d": "thay TT 12/2025",
+      "ev": "tt32"
+     },
+     {
+      "date": "2026-10-26",
+      "grp": "tender",
+      "t": "Đóng thầu tập trung quốc gia 2026–2028 (dự kiến)",
+      "d": "4 gói, hơn 7.105 tỷ đồng",
+      "ev": "dttt-close"
+     }
+    ]
+   },
+   "impacts": [
+    {
+     "dir": "up",
+     "seg": "Chuỗi nhà thuốc, bán online",
+     "tk": "FRT"
+    },
+    {
+     "dir": "up",
+     "seg": "Nhà sản xuất có thuốc được gia hạn",
+     "tk": "DHG · IMP · DMC · TRA"
+    },
+    {
+     "dir": "flat",
+     "seg": "Giá bán buôn phải công bố trước",
+     "tk": "cả ngành"
+    }
+   ],
+   "channels": [
+    "Doanh thu",
+    "Sản lượng",
+    "Chi phí tuân thủ"
+   ],
+   "tickers": [
+    "FRT",
+    "DHG",
+    "IMP",
+    "DMC",
+    "TRA"
+   ],
+   "detail": {
+    "text": [
+     "Luật Dược sửa đổi thêm loại hình \"cơ sở tổ chức chuỗi nhà thuốc\" (từ 02 nhà thuốc trực thuộc trở lên, một hệ thống quản lý chất lượng chung) và cho phép mua bán thuốc theo phương thức thương mại điện tử. Đây là khung pháp lý cho mô hình chuỗi như Long Châu.",
+     "Giá bán buôn thuốc dự kiến là giá bán buôn tối đa do nhà sản xuất, nhà nhập khẩu xác định và công bố với Bộ Y tế trước khi bán lô đầu tiên; các cơ sở kinh doanh không được bán buôn cao hơn mức này. Muốn tăng giá phải công bố lại.",
+     "Giấy đăng ký lưu hành có hạn 05 năm (03 năm với thuốc cần tiếp tục theo dõi an toàn, hiệu quả); hết hạn mà Bộ Y tế đã nhận hồ sơ gia hạn thì giấy cũ vẫn được dùng tới khi có kết quả. Thuốc không lưu hành trong 05 năm thì không được gia hạn."
+    ],
+    "framework": [
+     [
+      "Luật",
+      "Luật 44/2024/QH15 sửa đổi Luật Dược 105/2016: thông qua 21/11/2024, hiệu lực 01/07/2025 (một số thủ tục đăng ký từ 01/01/2025)"
+     ],
+     [
+      "Nghị định",
+      "NĐ 163/2025/NĐ-CP ngày 29/06/2025, hiệu lực 01/07/2025: hướng dẫn Luật Dược, chương 8 về giá thuốc"
+     ],
+     [
+      "Thông tư",
+      "TT 40/2025/TT-BYT (đấu thầu thuốc, hiệu lực 25/10/2025); TT 32/2026/TT-BYT (đăng ký lưu hành, ký 29/07/2026, hiệu lực 01/10/2026)"
+     ],
+     [
+      "Còn theo dõi",
+      "Đợt gia hạn đăng ký tiếp theo của Cục Quản lý Dược; bảng công bố giá bán buôn dự kiến trên cổng Bộ Y tế"
+     ]
+    ]
+   },
+   "src_line": "Văn phòng Quốc hội (Luật Dược hợp nhất); Bộ Y tế; Cục Quản lý Dược; BHXH Việt Nam; Báo Đấu thầu",
+   "sources": [
+    {
+     "label": "Luật Dược hợp nhất 76/VBHN-VPQH (2026)",
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/76-vbhn-vpqh.pdf"
+    },
+    {
+     "label": "LSVN: 7 nhóm điểm mới Luật Dược sửa đổi",
+     "url": "https://lsvn.vn/07-nhom-diem-moi-trong-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-duoc-vua-duoc-thong-qua-a150270.html"
+    },
+    {
+     "label": "DN Hội nhập: hơn 700 thuốc được gia hạn",
+     "url": "https://doanhnghiephoinhap.vn/hon-700-san-pham-thuoc-phuc-vu-dau-thau-mua-sam-duoc-gia-han-dang-ky-luu-hanh-101211.html"
+    },
+    {
+     "label": "Thông tư 32/2026/TT-BYT (toàn văn)",
+     "url": "https://nghiahanh.quangngai.gov.vn/upload/2006784/20260810/Thong_tu_32_dang_ky_luu_hanh_thuoc_d0d6d.pdf"
+    }
+   ]
+  },
+  "1.2": {
+   "block": "duoc-cs-02",
+   "short": "Ưu đãi đầu tư đặc biệt",
+   "title": "Dự án dược phải lớn cỡ nào mới được ưu đãi đầu tư đặc biệt?",
+   "insight": null,
+   "chart": {
+    "type": "incentive",
+    "title": "Ngưỡng ưu đãi đặc biệt so với quy mô nhà sản xuất niêm yết",
+    "capital": 3000,
+    "disburse": 1000,
+    "years": 3,
+    "tickers": [
+     "DHG",
+     "IMP",
+     "DBD",
+     "TRA",
+     "DMC",
+     "DVN"
+    ],
+    "ev": "art8"
+   },
+   "impacts": [
+    {
+     "dir": "up",
+     "seg": "Dự án thuốc mới, biệt dược gốc, vắc xin, sinh phẩm từ 3.000 tỷ",
+     "tk": "dự án lớn, FDI"
+    },
+    {
+     "dir": "flat",
+     "seg": "Nâng cấp nhà máy quy mô vừa: ưu đãi theo Luật Đầu tư chung",
+     "tk": "DHG · IMP · DBD · TRA · DMC"
+    }
+   ],
+   "channels": [
+    "Vốn đầu tư",
+    "Thuế, chi phí"
+   ],
+   "tickers": [
+    "DHG",
+    "IMP",
+    "DBD",
+    "TRA",
+    "DMC",
+    "DVN"
+   ],
+   "detail": {
+    "text": [
+     "Điều 8 Luật Dược (sửa bởi Luật 44/2024, đoạn ưu đãi sửa tiếp bởi Luật Đầu tư 143/2025 từ 01/03/2026): dự án thành lập mới, kể cả mở rộng dự án đó, có tổng vốn từ 3.000 tỷ đồng và giải ngân tối thiểu 1.000 tỷ đồng trong 03 năm được ưu đãi, hỗ trợ đầu tư đặc biệt.",
+     "Lĩnh vực được tính: nghiên cứu, sản xuất hoặc chuyển giao công nghệ thuốc dược liệu, thuốc cổ truyền từ dược liệu trong nước, dược chất, thuốc mới, thuốc biệt dược gốc, thuốc hiếm, thuốc generic đầu tiên sản xuất trong nước, thuốc công nghệ cao, vắc xin, sinh phẩm; nuôi trồng dược liệu ở vùng khó khăn; bảo tồn nguồn gen dược liệu quý.",
+     "Dự án dưới ngưỡng vẫn hưởng ưu đãi, hỗ trợ đầu tư theo pháp luật về đầu tư (khoản 1 Điều 8). Năng lực EU-GMP hiện có theo báo cáo thường niên 2025: IMP 12 dây chuyền EU-GMP; DHG 5/6 dây chuyền non-betalactam đạt EU-GMP hoặc Japan-GMP, dây chuyền betalactam đạt EU-GMP từ 10/2025; DMC 1 nhà máy non-betalactam EU-GMP."
+    ],
+    "framework": [
+     [
+      "Văn bản",
+      "Luật Dược, Điều 8 khoản 2 (Luật 44/2024/QH15; Luật Đầu tư 143/2025/QH15)"
+     ],
+     [
+      "Chart",
+      "Vốn chủ sở hữu cuối quý gần nhất và chi đầu tư tài sản cố định cộng 4 quý gần nhất, BCTC hợp nhất"
+     ]
+    ]
+   },
+   "src_line": "Luật Dược hợp nhất (Điều 8); WiData (BCTC hợp nhất quý)",
+   "sources": [
+    {
+     "label": "Luật Dược hợp nhất 76/VBHN-VPQH, Điều 8",
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/76-vbhn-vpqh.pdf"
+    },
+    {
+     "label": "IMP báo cáo thường niên 2025",
+     "url": "https://www.imexpharm.com/Data/Sites/1/media/ir/ar-sr-2025/imp_annual_report2025_en.pdf"
+    },
+    {
+     "label": "DHG báo cáo thường niên 2025",
+     "url": "https://dhgpharma.com.vn/sites/default/files/2026-04/VN-Annual-Report-2025.pdf"
+    }
+   ]
+  },
+  "2.1": {
+   "block": "duoc-cs-03",
+   "short": "5 nhóm kỹ thuật",
+   "title": "Thông tư 40/2025 chia thuốc generic thành 5 nhóm: tiền trúng thầu đổ vào nhóm nào, thuốc nội giành được bao nhiêu?",
+   "insight": null,
+   "chart": {
+    "type": "tender_groups",
+    "title": "Giá trị trúng thầu thuốc generic theo nhóm kỹ thuật",
+    "labels": {
+     "Nhóm 1": "EU-GMP toàn dây chuyền, nước SRA/EMA",
+     "Nhóm 2": "EU-GMP do VN công bố, hoặc PIC/s-GMP",
+     "Nhóm 3": "Chứng minh tương đương sinh học",
+     "Nhóm 4": "Sản xuất toàn bộ tại VN, GMP",
+     "Nhóm 5": "Còn lại: có đăng ký hoặc giấy phép nhập"
+    }
+   },
+   "impacts": [
+    {
+     "dir": "up",
+     "seg": "Nhà sản xuất có dây chuyền EU-GMP (vào nhóm 1–2)",
+     "tk": "IMP · DHG · DMC"
+    },
+    {
+     "dir": "down",
+     "seg": "Thuốc chỉ đạt GMP trong nước (nhóm 4): cạnh tranh giá",
+     "tk": "thuốc generic phổ thông"
+    },
+    {
+     "dir": "flat",
+     "seg": "Biệt dược gốc: gói thầu riêng",
+     "tk": "hãng nước ngoài"
+    }
+   ],
+   "channels": [
+    "Doanh thu",
+    "Biên lợi nhuận"
+   ],
+   "tickers": [
+    "IMP",
+    "DHG",
+    "DBD",
+    "DMC",
+    "TRA"
+   ],
+   "detail": {
+    "text": [
+     "Gói thầu thuốc generic chia 05 nhóm theo tiêu chí kỹ thuật (Điều 4 TT 40/2025). Nhóm 1: sản xuất toàn bộ dây chuyền EU-GMP hoặc tương đương tại nước SRA/EMA, hoặc sản xuất tại Việt Nam trên dây chuyền EU-GMP và được nước SRA/EMA cấp phép. Nhóm 2: dây chuyền EU-GMP do Việt Nam công bố, hoặc PIC/s-GMP tại nước thành viên PIC/s và ICH. Nhóm 3: có chứng minh tương đương sinh học. Nhóm 4: sản xuất toàn bộ tại Việt Nam trên dây chuyền GMP. Nhóm 5: thuốc có giấy đăng ký lưu hành hoặc giấy phép nhập khẩu.",
+     "Thuốc không đáp ứng nhóm 1–4 chỉ được dự thầu nhóm 5. Biệt dược gốc mua theo gói riêng: thuộc danh mục Bộ Y tế công bố và sản xuất toàn bộ tại nước SRA/EMA. Hợp đồng cung ứng tối đa 36 tháng.",
+     "Nhóm càng cao càng ít đối thủ và giá trúng thầu cao hơn, nên dây chuyền EU-GMP là đường để nhà sản xuất trong nước vào phân khúc giá trị lớn nhất của kênh bệnh viện."
+    ],
+    "framework": [
+     [
+      "Văn bản",
+      "Thông tư 40/2025/TT-BYT ngày 25/10/2025, hiệu lực 25/10/2025, thay Thông tư 07/2024/TT-BYT"
+     ],
+     [
+      "Chart",
+      "Cộng giá trị trúng thầu (thành tiền) theo nhóm và theo nước sản xuất từ kết quả Cục Quản lý Dược công bố; thuốc trong nước = cơ sở sản xuất tại Việt Nam"
+     ]
+    ]
+   },
+   "src_line": "Cục Quản lý Dược (kết quả trúng thầu); Bộ Y tế (TT 40/2025/TT-BYT)",
+   "sources": [
+    {
+     "label": "Cục Quản lý Dược: công bố kết quả trúng thầu",
+     "url": "https://dichvucong.dav.gov.vn/congbotrungthau"
+    },
+    {
+     "label": "Thông tư 40/2025/TT-BYT (toàn văn)",
+     "url": "https://vnras.com/thong-tu-so-40-2025-tt-byt-quy-dinh-ve-dau-thau-thuoc-tai-co-so-y-te-cong-lap/"
+    },
+    {
+     "label": "LuatVietnam: đấu thầu thuốc từ 25/10/2025",
+     "url": "https://luatvietnam.vn/tin-van-ban-moi/quy-dinh-ve-dau-thau-thuoc-tai-co-so-y-te-cong-lap-tu-25-10-2025-186-104949-article.html"
+    }
+   ]
+  },
+  "2.2": {
+   "block": "duoc-cs-04",
+   "short": "Thầu tập trung, đàm phán giá",
+   "title": "Bao nhiêu tiền thuốc đang mua qua thầu tập trung quốc gia và đàm phán giá?",
+   "badge": "Sắp có kết quả",
+   "insight": "Hơn 29.000 tỷ đồng thuốc đang mua qua kênh tập trung: 4 gói thầu tập trung quốc gia 2026–2028 (hơn 7.105 tỷ, dự kiến đóng thầu 26/10/2026) và 3 gói đàm phán giá biệt dược gốc (dự toán hơn 22.000 tỷ). Các gói đàm phán mới chọn được nhà thầu cho 17 thuốc và phần thuốc; phần còn lại dự kiến xong trong tháng 12/2026.",
+   "chart": {
+    "type": "packages",
+    "title": "Giá trị các gói mua thuốc tập trung đang chờ kết quả",
+    "sub": "tỷ đồng · giá gói thầu",
+    "rows": [
+     {
+      "label": "Thầu tập trung · miền Bắc",
+      "value": 2399,
+      "grp": "dttt",
+      "ev": "dttt-01"
+     },
+     {
+      "label": "Thầu tập trung · miền Trung, Tây Nguyên",
+      "value": 1322,
+      "grp": "dttt",
+      "ev": "dttt-02",
+      "text": "gần 1.322"
+     },
+     {
+      "label": "Thầu tập trung · miền Nam",
+      "value": 2474,
+      "grp": "dttt",
+      "ev": "dttt-03"
+     },
+     {
+      "label": "Thầu tập trung · ung thư, miễn dịch",
+      "value": 910.984,
+      "grp": "dttt",
+      "ev": "dttt-04",
+      "text": "911"
+     },
+     {
+      "label": "Đàm phán giá BDG.25.01 · 34 biệt dược gốc",
+      "value": 10157,
+      "grp": "bdg",
+      "ev": "bdg-01"
+     },
+     {
+      "label": "Đàm phán giá BDG.25.02 · 35 biệt dược gốc",
+      "value": 5536,
+      "grp": "bdg",
+      "ev": "bdg-02",
+      "text": "hơn 5.536"
+     },
+     {
+      "label": "Đàm phán giá BDG.25.03 · 13 biệt dược gốc",
+      "value": 6495,
+      "grp": "bdg",
+      "ev": "bdg-03",
+      "text": "gần 6.495"
+     }
+    ],
+    "legend": {
+     "dttt": "Thầu tập trung quốc gia 2026–2028",
+     "bdg": "Đàm phán giá 2025–2026"
+    }
+   },
+   "impacts": [
+    {
+     "dir": "up",
+     "seg": "Nhà thầu trúng gói tập trung: sản lượng chắc 2026–2028",
+     "tk": "DVN · IMP · DHG · DBD"
+    },
+    {
+     "dir": "down",
+     "seg": "Biệt dược gốc qua đàm phán: chịu giá đàm phán",
+     "tk": "hãng nước ngoài"
+    }
+   ],
+   "channels": [
+    "Doanh thu",
+    "Sản lượng",
+    "Giá bán"
+   ],
+   "tickers": [
+    "DVN",
+    "IMP",
+    "DHG",
+    "DBD"
+   ],
+   "ticker_type": "potential",
+   "detail": {
+    "text": [
+     "4 gói thầu tập trung quốc gia giai đoạn 2026–2028 (dự kiến đóng thầu 26/10/2026): ĐTTT.01.2026.1 các tỉnh miền Bắc 2.399 tỷ; ĐTTT.02.2026.1 miền Trung, Tây Nguyên gần 1.322 tỷ; ĐTTT.03.2026.1 miền Nam 2.474 tỷ; ĐTTT.04.2026.1 thuốc điều trị ung thư, điều hòa miễn dịch 910,984 tỷ.",
+     "Đàm phán giá thuốc biệt dược gốc 2025–2026 (lần thứ 5 từ 2018, tổng dự toán hơn 22.487 tỷ theo Trung tâm): BDG.25.01 gồm 34 thuốc tim mạch, đái tháo đường, ung thư, điều hòa miễn dịch (10.157 tỷ) đã chọn 3 nhà thầu cho 8 thuốc; BDG.25.02 gồm 35 thuốc (hơn 5.536 tỷ) chọn 2 nhà thầu cho 6 phần thuốc; BDG.25.03 gồm 13 thuốc hết hạn thỏa thuận khung (gần 6.495 tỷ) chọn 3 nhà thầu cho 3 phần thuốc.",
+     "Có thuốc bị hủy vì không có nhà thầu tham dự: Simulect 20mg (gói BDG.25.01) và Aloxi 0,25mg (gói BDG.26.01, giá kế hoạch 326,938 tỷ, hủy ngày 08/09/2026)."
+    ],
+    "framework": [
+     [
+      "Đơn vị mua",
+      "Trung tâm Mua sắm tập trung thuốc Quốc gia (Bộ Y tế)"
+     ],
+     [
+      "Còn chờ",
+      "Kết quả 4 gói thầu tập trung 2026–2028; các phần thuốc đàm phán còn lại dự kiến chọn trong tháng 12/2026"
+     ]
+    ]
+   },
+   "src_line": "Báo Đấu thầu; Trung tâm Mua sắm tập trung thuốc Quốc gia",
+   "sources": [
+    {
+     "label": "Báo Đấu thầu 13/10/2026: mua sắm thuốc tập trung",
+     "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html"
+    }
+   ]
+  },
+  "3.1": {
+   "block": "duoc-cs-05",
+   "short": "Chi quỹ BHYT",
+   "title": "Quỹ BHYT, người trả chính của kênh bệnh viện, chi bao nhiêu và tăng nhanh cỡ nào?",
+   "insight": "Chi khám chữa bệnh BHYT tăng từ 124.300 tỷ đồng (2023) lên hơn 166.000 tỷ (2025), khoảng 15–16% mỗi năm; 9 tháng 2026 đã hơn 133.300 tỷ, bằng khoảng 80% cả năm 2025. Cầu thuốc kê đơn ở bệnh viện tăng theo nhịp chi của quỹ.",
+   "chart": {
+    "type": "bars",
+    "title": "Chi phí khám chữa bệnh BHYT đề nghị thanh toán",
+    "sub": "tỷ đồng · 2026 là số lũy kế",
+    "unit": "tỷ đồng",
+    "rows": [
+     {
+      "label": "2023",
+      "value": 124300,
+      "ev": "bhyt-2024",
+      "calc": "142.985 − 18.685 (mức tăng 2024 so 2023)"
+     },
+     {
+      "label": "2024",
+      "value": 142985,
+      "ev": "bhyt-2024"
+     },
+     {
+      "label": "2025",
+      "value": 166000,
+      "ev": "bhyt-2025",
+      "text": "hơn 166.000"
+     },
+     {
+      "label": "6T/2026",
+      "value": 84669,
+      "ev": "bhyt-6t2026",
+      "partial": true
+     },
+     {
+      "label": "9T/2026",
+      "value": 133300,
+      "ev": "bhyt-9t2026",
+      "partial": true,
+      "text": "hơn 133.300"
+     }
+    ]
+   },
+   "impacts": [
+    {
+     "dir": "up",
+     "seg": "Thuốc kênh bệnh viện (ETC)",
+     "tk": "IMP · DBD · DHG"
+    },
+    {
+     "dir": "up",
+     "seg": "Bệnh viện tư có hợp đồng BHYT",
+     "tk": "TNH"
+    },
+    {
+     "dir": "down",
+     "seg": "Quỹ siết giám định: thanh toán chậm, xuất toán",
+     "tk": "bệnh viện"
+    }
+   ],
+   "channels": [
+    "Doanh thu",
+    "Sản lượng",
+    "Phải thu"
+   ],
+   "tickers": [
+    "IMP",
+    "DBD",
+    "DHG",
+    "TNH"
+   ],
+   "detail": {
+    "text": [
+     "Năm 2024: 186,2 triệu lượt khám chữa bệnh BHYT, số tiền đề nghị thanh toán 142.985 tỷ đồng, tăng 18.685 tỷ so với 2023 (số 2023 trên chart tự tính từ hai số này). Năm 2025: 195,1 triệu lượt, tổng chi vượt 166 nghìn tỷ đồng; bao phủ 95,1% dân số.",
+     "6 tháng 2026: khoảng 93,749 triệu lượt, chi đề nghị thanh toán 84.669 tỷ đồng, tăng hơn 8.326 tỷ so với cùng kỳ; bao phủ khoảng 96,91% dân số. 9 tháng 2026: khoảng 148 triệu lượt, chi hơn 133.300 tỷ đồng; 98,64 triệu người tham gia.",
+     "Thuốc là khoản lớn trong chi khám chữa bệnh, nên tốc độ chi của quỹ là trần tăng trưởng của kênh ETC; khi quỹ chịu áp lực, cơ quan BHXH tăng giám định và kiểm soát chi."
+    ],
+    "framework": [
+     [
+      "Số liệu",
+      "BHXH Việt Nam: báo cáo năm 2024 (06/01/2025), bài 02/07/2026; Thời báo Tài chính 08/10/2026 (9 tháng 2026)"
+     ],
+     [
+      "Còn chờ",
+      "BHXH Việt Nam công bố chi khám chữa bệnh BHYT cả năm 2026"
+     ]
+    ]
+   },
+   "src_line": "BHXH Việt Nam; Thời báo Tài chính Việt Nam",
+   "sources": [
+    {
+     "label": "BHXH Việt Nam: năm 2024 quỹ BHYT chi trả 142.985 tỷ đồng",
+     "url": "https://baohiemxahoi.gov.vn/chidaodieuhanh/Pages/thong-tin-bao-chi.aspx?CateID=0&ItemID=24225&OtItem=date"
+    },
+    {
+     "label": "BHXH Việt Nam 02/07/2026: bền vững quỹ BHYT",
+     "url": "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?ItemID=26738&CateID=169"
+    },
+    {
+     "label": "Thời báo Tài chính 08/10/2026",
+     "url": "https://thoibaotaichinhvietnam.vn/bao-hiem-xa-hoi-viet-nam-don-luc-ve-dich-nam-2026-205083.html"
+    }
+   ]
+  },
+  "3.2": {
+   "block": "duoc-cs-06",
+   "short": "Quyền lợi ngoại trú 01/07/2026",
+   "title": "Từ 01/07/2026, người bệnh tự đi khám ngoại trú ở bệnh viện tuyến trên được quỹ trả thêm bao nhiêu?",
+   "insight": "Từ 01/07/2026, người có BHYT tự đi khám ngoại trú ở cơ sở cấp chuyên sâu, hoặc cơ sở cấp cơ bản từng là tuyến tỉnh, trung ương, được quỹ trả 50% với bệnh ngoài danh mục, trước đó 0%; bệnh trong danh mục giữ 100%. Lượt khám và đơn thuốc ngoại trú ở bệnh viện lớn có thêm nguồn chi trả.",
+   "chart": {
+    "type": "dumbbell",
+    "title": "Mức quỹ BHYT trả khi tự đi khám ngoại trú",
+    "sub": "% chi phí trong phạm vi hưởng · trước và từ 01/07/2026",
+    "rows": [
+     {
+      "label": "Cấp chuyên sâu (trước 2025 là tuyến tỉnh) · bệnh thuộc Phụ lục 01",
+      "before": 100,
+      "after": 100,
+      "ev": "cv302-benefit"
+     },
+     {
+      "label": "Cấp chuyên sâu (trước 2025 là tuyến tỉnh) · bệnh còn lại",
+      "before": 0,
+      "after": 50,
+      "ev": "cv302-benefit"
+     },
+     {
+      "label": "Cấp cơ bản từng là tuyến tỉnh, trung ương; hoặc 50–dưới 70 điểm · bệnh thuộc Phụ lục 02",
+      "before": 100,
+      "after": 100,
+      "ev": "cv302-benefit"
+     },
+     {
+      "label": "Cấp cơ bản từng là tuyến tỉnh, trung ương; hoặc 50–dưới 70 điểm · bệnh còn lại",
+      "before": 0,
+      "after": 50,
+      "ev": "cv302-benefit"
+     }
+    ]
+   },
+   "impacts": [
+    {
+     "dir": "up",
+     "seg": "Bệnh viện tuyến trên có hợp đồng BHYT",
+     "tk": "TNH"
+    },
+    {
+     "dir": "up",
+     "seg": "Thuốc kê đơn ngoại trú (ETC)",
+     "tk": "IMP · DBD"
+    },
+    {
+     "dir": "down",
+     "seg": "Quỹ BHYT: thêm áp lực chi",
+     "tk": "BHXH"
+    }
+   ],
+   "channels": [
+    "Sản lượng",
+    "Doanh thu"
+   ],
+   "tickers": [
+    "TNH",
+    "IMP",
+    "DBD"
+   ],
+   "detail": {
+    "text": [
+     "Phụ lục 01 và 02 của Thông tư 01/2025/TT-BYT là danh mục bệnh, nhóm bệnh được hưởng 100% khi tự đi khám ở cấp chuyên sâu (Phụ lục 01) và cấp cơ bản (Phụ lục 02). Trước 01/07/2026, bệnh ngoài danh mục tự đi khám ngoại trú ở các cơ sở này không được quỹ trả.",
+     "Mức 50% áp dụng cho chi phí trong phạm vi được hưởng; khám nội trú và đi khám đúng chuyển tuyến không đổi theo quy định này."
+    ],
+    "framework": [
+     [
+      "Căn cứ",
+      "Khoản 4 Điều 22 Luật BHYT (văn bản hợp nhất 40/VBHN-VPQH ngày 16/03/2026); Điều 19 Nghị định 188/2025/NĐ-CP"
+     ],
+     [
+      "Hướng dẫn",
+      "Công văn của Ban Thực hiện chính sách BHYT, BHXH Việt Nam (06/2026) về các quy định có hiệu lực từ 01/07/2026"
+     ]
+    ]
+   },
+   "src_line": "BHXH Việt Nam (Ban Thực hiện chính sách BHYT); Luật BHYT; NĐ 188/2025/NĐ-CP",
+   "sources": [
+    {
+     "label": "BHXH Việt Nam: quy định BHYT có hiệu lực từ 01/07/2026 (Công văn 302)",
+     "url": "https://baohiemxahoi.gov.vn/content/tintuc/Lists/News/Attachments/26621/CV%20302.pdf"
+    },
+    {
+     "label": "Báo Văn hóa 12/06/2026: mở rộng quyền lợi BHYT từ 01/07/2026",
+     "url": "https://baovanhoa.vn/doi-song/tu-172026-mo-rong-quyen-loi-tang-nhieu-muc-huong-bao-hiem-y-te-236269.html"
+    }
+   ]
+  }
+ },
+ "evidence": [
+  {
+   "id": "law44-pass",
+   "url": "https://lsvn.vn/07-nhom-diem-moi-trong-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-duoc-vua-duoc-thong-qua-a150270.html",
+   "opened_at": "2026-12-02",
+   "quote": "Tại phiên họp ngày 21/11, Quốc hội đã chính thức thông qua Luật sửa đổi, bổ sung một số điều của Luật Dược. Với kết quả 88,94% đại biểu tham gia biểu quyết tán thành thông qua"
+  },
+  {
+   "id": "law44-eff",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/76-vbhn-vpqh.pdf",
+   "opened_at": "2026-12-02",
+   "quote": "Luật số 44/2024/QH15 ngày 21 tháng 11 năm 2024 của Quốc hội sửa đổi, bổ sung một số điều của Luật Dược, có hiệu lực kể từ ngày 01 tháng 7 năm 2025"
+  },
+  {
+   "id": "law44-early",
+   "url": "https://www.iflr.com/article/2gjw2n5ocpr2orkmybz5q/iflr1000/vietnam-key-reforms-to-vietnams-pharmaceutical-sector-the-new-law-amending-the-law-on-pharmaceuticals-2016",
+   "opened_at": "2026-12-02",
+   "quote": "1 January 2025: selected provisions, including licensing procedures for renewing marketing authorizations"
+  },
+  {
+   "id": "renew-700",
+   "url": "https://doanhnghiephoinhap.vn/hon-700-san-pham-thuoc-phuc-vu-dau-thau-mua-sam-duoc-gia-han-dang-ky-luu-hanh-101211.html",
+   "opened_at": "2026-10-12",
+   "quote": "14/04/2025 · Hơn 700 sản phẩm thuốc phục vụ đấu thầu, mua sắm được gia hạn đăng ký lưu hành … có 603 loại thuốc sản xuất trong nước được cấp lại giấy đăng ký lưu hành"
+  },
+  {
+   "id": "tt40-eff",
+   "url": "https://vnras.com/thong-tu-so-40-2025-tt-byt-quy-dinh-ve-dau-thau-thuoc-tai-co-so-y-te-cong-lap/",
+   "opened_at": "2026-12-02",
+   "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 25 tháng 10 năm 2025."
+  },
+  {
+   "id": "tt32",
+   "url": "https://nghiahanh.quangngai.gov.vn/upload/2006784/20260810/Thong_tu_32_dang_ky_luu_hanh_thuoc_d0d6d.pdf",
+   "opened_at": "2026-10-12",
+   "quote": "Thông tư này có hiệu lực thi hành kể từ ngày 01 tháng 10 năm 2026."
+  },
+  {
+   "id": "cv302-head",
+   "url": "https://baohiemxahoi.gov.vn/content/tintuc/Lists/News/Attachments/26621/CV%20302.pdf",
+   "opened_at": "2026-12-02",
+   "quote": "Từ ngày 01/7/2026, một số quy định có liên quan đến thực hiện chính sách bảo hiểm y tế tại Luật Bảo hiểm y tế, Nghị định số 188/2025/NĐ-CP ngày 01/7/2025 và Nghị định số 161/2026/NĐ-CP ngày 15/5/2026 của Chính phủ có hiệu lực thi hành."
+  },
+  {
+   "id": "cv302-benefit",
+   "url": "https://baohiemxahoi.gov.vn/content/tintuc/Lists/News/Attachments/26621/CV%20302.pdf",
+   "opened_at": "2026-12-02",
+   "quote": "Trước ngày 01/7/2026: 100% mức hưởng thuộc phạm vi được hưởng đối với các bệnh/nhóm bệnh thuộc Phụ lục 01 … 0% đối với các bệnh/nhóm bệnh còn lại. Từ ngày 01/7/2026: … 50% mức hưởng thuộc phạm vi được hưởng đối với các bệnh/nhóm bệnh còn lại."
+  },
+  {
+   "id": "art8",
+   "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/76-vbhn-vpqh.pdf",
+   "opened_at": "2026-12-02",
+   "quote": "có tổng vốn đầu tư từ 3.000 tỷ đồng trở lên, thực hiện giải ngân tối thiểu 1.000 tỷ đồng trong thời hạn 03 năm kể từ ngày được cấp Giấy chứng nhận đăng ký đầu tư"
+  },
+  {
+   "id": "dttt-close",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Dự kiến ngày 26/10/2026, Trung tâm Mua sắm tập trung thuốc quốc gia thuộc Bộ Y tế sẽ đóng thầu 4 gói thầu … với tổng giá trị hơn 7.105 tỷ đồng"
+  },
+  {
+   "id": "dttt-01",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu số 01 Cung cấp thuốc cho các tỉnh miền Bắc … có giá 2.399 tỷ đồng"
+  },
+  {
+   "id": "dttt-02",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu số 02 Cung cấp thuốc cho các tỉnh miền Trung … có giá gần 1.322 tỷ đồng"
+  },
+  {
+   "id": "dttt-03",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu số 03 Cung cấp thuốc cho các tỉnh miền Nam … có giá 2.474 tỷ đồng"
+  },
+  {
+   "id": "dttt-04",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu số 04 Cung cấp thuốc điều trị ung thư và điều hòa miễn dịch … có giá 910,984 tỷ đồng"
+  },
+  {
+   "id": "bdg-01",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu 1 Cung cấp 34 thuốc biệt dược gốc … (Mã hiệu: BDG.25.01) có giá 10.157 tỷ đồng … Gói thầu BDG.25.01 lựa chọn được 3 nhà thầu cung cấp 8 thuốc"
+  },
+  {
+   "id": "bdg-02",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu 2 Cung cấp 35 thuốc biệt dược gốc … (Mã hiệu: BDG.25.02) có giá hơn 5.536 tỷ đồng … lựa chọn được 2 nhà thầu cung cấp 6 phần thuốc"
+  },
+  {
+   "id": "bdg-03",
+   "url": "https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html",
+   "opened_at": "2026-12-02",
+   "quote": "Gói thầu 3 Cung cấp 13 thuốc biệt dược gốc … (Mã hiệu: BDG.25.03) có dự toán gần 6.495 tỷ đồng … có 3 nhà thầu trúng thầu cung cấp 3 phần thuốc"
+  },
+  {
+   "id": "bhyt-2024",
+   "url": "https://baohiemxahoi.gov.vn/chidaodieuhanh/Pages/thong-tin-bao-chi.aspx?CateID=0&ItemID=24225&OtItem=date",
+   "opened_at": "2026-12-02",
+   "quote": "Năm 2024: Quỹ BHYT chi trả 142.985 tỷ đồng khám chữa bệnh cho hơn 186 triệu lượt người … tăng 18.685 tỷ đồng so với cùng kỳ năm 2023"
+  },
+  {
+   "id": "bhyt-2025",
+   "url": "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?ItemID=26738&CateID=169",
+   "opened_at": "2026-12-02",
+   "quote": "cả nước ghi nhận tới 195,1 triệu lượt KCB BHYT với tổng chi vượt mốc 166 nghìn tỷ đồng"
+  },
+  {
+   "id": "bhyt-6t2026",
+   "url": "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?ItemID=26738&CateID=169",
+   "opened_at": "2026-12-02",
+   "quote": "đạt khoảng 93,749 triệu lượt, tổng số chi do các cơ sở KCB đề nghị thanh toán đã lên tới 84.669 tỷ đồng"
+  },
+  {
+   "id": "bhyt-9t2026",
+   "url": "https://thoibaotaichinhvietnam.vn/bao-hiem-xa-hoi-viet-nam-don-luc-ve-dich-nam-2026-205083.html",
+   "opened_at": "2026-12-02",
+   "quote": "Trong 9 tháng năm 2026, các cơ sở khám, chữa bệnh BHYT trên toàn quốc tiếp nhận khoảng 148 triệu lượt khám, chữa bệnh BHYT; đề nghị thanh toán chi phí khám, chữa bệnh BHYT hơn 133.300 tỷ đồng."
+  }
+ ]
+}
