@@ -1,86 +1,77 @@
-/* BĐS KCN · Chuỗi giá trị ngành BĐS khu công nghiệp Việt Nam (kcn-04, 02/12/2026; app/kcn-chain.js).
-   Lưới 7 cột: Đầu vào | 4 bước phát triển | Sản phẩm & dịch vụ | Khách hàng; hàng 1 thanh pháp lý, hàng 2 dải tiêu đề cột.
-   Khâu HTML, đường nối SVG phủ lên. Dưới 1120px khung cuộn ngang. Không có chuyển động liên tục trên đường. */
-.kx-host{margin-top:4px;font-size:13px;color:var(--ink,#303540)}
-.kx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:2px 0 12px}
+/* BĐS KCN · Chuỗi giá trị ngành BĐS khu công nghiệp Việt Nam (kcn-04; app/kcn-chain.js). Vòng 2, 02/12/2026:
+   lưới 4 cột 19 · 32 · 25 · 16 (khe ~8%), hàng 1 dải pháp lý thấp, hàng 2 tiêu đề cột chữ nhỏ, hàng 3 các cột tự co theo nội dung.
+   Khâu HTML, đường nối SVG phủ lên (tính lại khi đổi cỡ). Dưới 900px khung cuộn ngang. Không có chuyển động liên tục. */
+.kx-host{margin-top:2px;font-size:13px;color:var(--ink,#303540)}
+.kx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px}
 .kx-fil{display:inline-flex;flex-wrap:wrap;background:#F1F3F9;border-radius:9px;padding:3px;gap:2px}
-.kx-fil button{border:0;background:transparent;border-radius:7px;padding:5px 11px;font:500 12.5px Inter,system-ui,sans-serif;color:#475069;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.kx-fil button{border:0;background:transparent;border-radius:7px;padding:4px 11px;font:500 12.5px Inter,system-ui,sans-serif;color:#475069;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .kx-fil button[aria-pressed="true"]{background:#fff;color:#1D2678;font-weight:700;box-shadow:0 1px 2px rgba(15,23,42,.08)}
-.kx-fil i{display:inline-block;width:18px;border-top:2.5px solid var(--c)}.kx-fil i.d{border-top-style:dashed}
+.kx-fil i{display:inline-block;width:16px;border-top:2.5px solid var(--c)}.kx-fil i.d{border-top-style:dashed}
 .kx-hint{font-size:12px;color:#7a8399}
-.kx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.kx-scroll:focus-visible{outline:2px solid #59C5C8;outline-offset:2px}
-.kx{position:relative;box-sizing:border-box;min-width:1040px;display:grid;grid-template-columns:minmax(140px,1fr) repeat(4,minmax(108px,.85fr)) minmax(158px,1.05fr) minmax(150px,1fr);column-gap:26px;row-gap:12px;padding:6px 8px 6px}
-.kx-svg{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
-.kx-hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke}
-.kx-ln{fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:opacity .18s,stroke-width .18s}
-.kx-lb{font:600 10.5px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
-.kx-lb-asset{fill:#1D2678}
-.kx-lb-money{display:none;stroke:none}.kx-lb-money circle{fill:#16898C;stroke:#fff;stroke-width:1.5}.kx-lb-money text{fill:#fff;font:700 10px Inter,system-ui,sans-serif;stroke:none}
-.kx[data-f="money"] .kx-lb-money{display:inline}
-.kx-mlg{display:none;flex-basis:100%;list-style:none;margin:0;padding:0;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:3px 16px;font-size:12px;color:#334155}
+.kx-mlg{display:none;list-style:none;margin:0 0 8px;padding:0;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px 16px;font-size:12px;color:#334155}
 .kx-host[data-f="money"] .kx-mlg{display:grid}
 .kx-mlg li{display:flex;align-items:baseline;gap:6px}
 .kx-mlg b{flex:0 0 16px;height:16px;border-radius:50%;background:#16898C;color:#fff;font-size:10px;display:inline-flex;align-items:center;justify-content:center}
-/* Bộ lọc: mặc định tài sản + pháp lý; dòng tiền chỉ hiện khi chọn Hợp đồng & dòng tiền hoặc Tất cả. */
-.kx-e-money{display:none}
-.kx[data-f="all"] .kx-e-money,.kx[data-f="money"] .kx-e-money{display:inline}
-.kx[data-f="money"] .kx-e-legal{display:none}
-.kx[data-f="money"] .kx-e-asset .kx-ln,.kx[data-f="money"] .kx-e-aux .kx-ln,.kx[data-f="money"] .kx-lb-asset{opacity:.18}
-.kx[data-f="legal"] .kx-e-asset .kx-ln,.kx[data-f="legal"] .kx-e-aux .kx-ln,.kx[data-f="legal"] .kx-lb-asset{opacity:.18}
-.kx[data-f="legal"] .kx-e-legal .kx-ln,.kx[data-f="money"] .kx-e-money .kx-ln{stroke-width:2.4}
-.kx[data-f="legal"] .kx-law{box-shadow:0 0 0 2px rgba(168,112,26,.35)}
-.kx[data-f="asset"] .kx-e-legal .kx-ln{opacity:.75}
-.kx-lawband{background:#FBF7EE;border:1px dashed #E3CFA6;border-radius:10px;margin:-6px -8px;z-index:0}
-.kx-lawcap{align-self:center;z-index:1;display:flex;flex-direction:column;gap:2px;font-size:11.5px;color:#6b5a3a;padding:0 4px}
-.kx-lawcap b{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a5b12}
-.kx-go{color:#8a5b12;font-weight:600;text-decoration:none}.kx-go:hover{text-decoration:underline}
-.kx-h{z-index:1;align-self:stretch;color:#fff;font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:7px 16px 7px 12px;margin-top:6px;white-space:nowrap;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%,9px 50%)}
-.kx-h1{background:#1D2678;clip-path:polygon(0 0,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,0 100%)}
-.kx-h2{background:#861C52}.kx-h3{background:#2938A8}.kx-h4{background:#3D4352}
-.kx-node{position:relative;z-index:1;align-self:stretch;min-width:0;background:var(--card,#fff);border:1px solid #D6DDE8;border-left:3px solid var(--tone);border-radius:10px;padding:7px 10px 8px;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:opacity .18s,box-shadow .18s;outline:none}
+.kx-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kx-scroll:focus-visible{outline:2px solid #59C5C8;outline-offset:2px}
+.kx{position:relative;box-sizing:border-box;min-width:900px;display:grid;grid-template-columns:19fr 32fr 25fr 16fr;column-gap:2.7%;row-gap:8px;align-items:start;padding:0 2px 16px}
+.kx-svg{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:2}
+.kx-hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke}
+.kx-ln{fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .18s,stroke-width .18s}
+.kx-lb{display:none}.kx-lb circle{fill:#16898C;stroke:#fff;stroke-width:1.5}.kx-lb text{fill:#fff;font:700 10px Inter,system-ui,sans-serif}
+/* Chế độ: Tài sản & hạ tầng (mặc định) chỉ vẽ tài sản; Dòng tiền và Pháp lý vẽ nhóm của mình trên nền tài sản mờ. */
+.kx-e-money,.kx-e-legal{display:none}
+.kx[data-f="money"] .kx-e-money,.kx[data-f="money"] .kx-lb,.kx[data-f="legal"] .kx-e-legal{display:inline}
+.kx[data-f="money"] .kx-e-asset .kx-ln,.kx[data-f="money"] .kx-e-aux .kx-ln,.kx[data-f="legal"] .kx-e-asset .kx-ln,.kx[data-f="legal"] .kx-e-aux .kx-ln{opacity:.14}
+.kx[data-f="legal"] .kx-lp{background:#F6ECD8;border-color:#D9B97A}
+/* Dải pháp lý */
+.kx-law{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:34px;padding:6px 10px;background:#FBF7EE;border:1px solid #EFE2C6;border-radius:9px;z-index:1}
+.kx-law-k{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#8a5b12;margin-right:2px}
+.kx-lp{font-size:12px;font-weight:600;color:#6b4a10;text-decoration:none;background:#fff;border:1px dashed #D9B97A;border-radius:999px;padding:2px 10px;cursor:pointer;transition:opacity .18s}
+.kx-lp:hover,.kx-lp:focus-visible{background:#F6ECD8;outline:none}
+.kx-law-n{margin-left:auto;font-size:11.5px;color:#8a7a5a}
+/* Tiêu đề cột */
+.kx-h{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#1D2678;padding:14px 0 4px;border-bottom:2px solid currentColor;margin-bottom:2px}
+.kx-h2{color:#861C52}.kx-h3{color:#2938A8}.kx-h4{color:#3D4352}
+.kx-col{display:flex;flex-direction:column;gap:10px;min-width:0;position:relative}
+.kx-c4{display:block}
+.kx-c4 .kx-node{position:absolute;left:0;right:0}
+/* Khâu */
+.kx-node{position:relative;z-index:1;min-width:0;background:var(--card,#fff);border:1px solid #D6DDE8;border-left:3px solid var(--tone);border-radius:9px;padding:7px 10px;transition:opacity .18s,box-shadow .18s;outline:none}
 .kx-node:focus-visible{box-shadow:0 0 0 2px #59C5C8}
 .kx-in{--tone:#1D2678}.kx-step{--tone:#861C52}.kx-dev{--tone:#861C52}.kx-out{--tone:#2938A8}.kx-cust{--tone:#3D4352}
-.kx-law{--tone:#A8701A;align-self:center;border-style:dashed;border-left-style:solid;background:#FFFDF8}
 .kx-aux{--tone:#8A94C8;background:#F7F8FB;border-style:dashed;border-left-style:dashed}
-.kx-step{display:flex;flex-direction:column;align-items:flex-start}
-.kx-n{font:700 10.5px Inter,system-ui,sans-serif;color:#fff;background:#861C52;border-radius:999px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;margin-bottom:3px}
-.kx-dev{border:1.5px solid #861C52;border-left-width:4px;background:#FCF7FA;display:flex;flex-direction:column;justify-content:center;padding:10px 14px}
-.kx-k{font:700 10px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tone);margin-bottom:2px}
-.kx-k2{margin-top:7px}
+.kx-step{display:flex;align-items:center;gap:8px;height:40px;box-sizing:border-box;padding:0 10px;font-weight:650;font-size:13px;color:#1F2A5C;line-height:1.25}
+.kx-n{flex:0 0 20px;height:20px;border-radius:50%;background:#861C52;color:#fff;font:700 11px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+.kx-dev{background:#FCF7FA;border-color:#E9C9D9;padding:7px 10px 9px}
+.kx-devtks{display:grid;grid-template-columns:repeat(5,max-content);gap:5px 6px;margin-top:5px}
+.kx-k{font:700 10.5px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--tone)}
 .kx-t{font-weight:650;font-size:13px;line-height:1.3;color:#1F2A5C}
-.kx-big{font-size:15.5px}
-.kx-s{font-size:11.5px;line-height:1.35;color:#596272;margin-top:2px}
-.kx-tags,.kx-tks,.kx-auth{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
-.kx-tags span{font-size:11px;line-height:1.55;color:#4b5563;background:#F3F5F9;border-radius:5px;padding:0 6px}
-.kx-auth span{font-size:10.5px;line-height:1.5;color:#8a5b12;background:#F6ECD8;border-radius:5px;padding:0 6px;font-weight:600}
-.kx .kx-tk{font:700 11px/1.55 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#1D2678;background:#EEF1FB;border:1px solid #D9DEF4;border-radius:5px;padding:0 6px;cursor:pointer;margin:0;min-height:0}
+.kx-s{font-size:12px;line-height:1.35;color:#596272;margin-top:2px}
+.kx-tks{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.kx .kx-tk{font:700 11px/1.6 Inter,system-ui,sans-serif;letter-spacing:.02em;color:#1D2678;background:#EEF1FB;border:1px solid #D9DEF4;border-radius:5px;padding:0 6px;cursor:pointer;margin:0;min-height:0}
 .kx .kx-tk:hover{background:#1D2678;color:#fff}
-.kx-devtks{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:6px 10px;margin-top:9px}
-.kx-devtks>span{display:flex;align-items:center;gap:6px;min-width:0}
-.kx-devtks em{font-style:normal;font-size:11.5px;color:#596272;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kx-ls{list-style:none;margin:5px 0 0;padding:0;display:grid;gap:2px;font-size:12px;line-height:1.35}
+.kx-meta{margin:4px 0 0;display:grid;gap:1px;font-size:12px;line-height:1.35}
+.kx-meta div{display:flex;gap:6px}.kx-meta dt{flex:0 0 54px;color:#7a8399}.kx-meta dd{margin:0;color:#334155}
+.kx-uc{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.kx-uc span{font-size:11.5px;line-height:1.55;color:#4b5563;background:#F3F5F9;border-radius:5px;padding:0 6px}
+.kx-uc b{color:#1F2A5C;font-weight:650}
+.kx-ls{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:1px;font-size:12px;line-height:1.35;color:#334155}
 .kx-ls li{display:flex;align-items:baseline;gap:6px}.kx-ls li::before{content:"";flex:0 0 5px;height:5px;border-radius:50%;background:#3D4352;transform:translateY(-1px)}
-.kx.is-focus .kx-node:not(.on){opacity:.28}
-.kx.is-focus .kx-node.on{box-shadow:0 2px 10px rgba(29,38,120,.14)}
-.kx.is-focus .kx-e:not(.on) .kx-ln,.kx.is-focus .kx-lb:not(.on){opacity:.08}
-.kx.is-focus .kx-e.on .kx-ln{stroke-width:2.6;opacity:1}
-/* Bảng cơ chế thu tiền */
-.kx-rev{margin-top:16px;border:1px solid #E3E8F0;border-radius:12px;padding:12px 14px}
-.kx-rev-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:6px}
-.kx-rev-h b{font-size:13.5px;color:#243878;font-weight:650}.kx-rev-h span{font-size:11.5px;color:#64748B}
-.kx-tbl{width:100%;font-size:13px}.kx-tbl td,.kx-tbl th{padding:6px 10px}
-.kx-acc{margin:8px 0 0;font-size:12.5px;line-height:1.5;color:#475069;border-left:3px solid #16898C;padding:4px 0 4px 10px;background:#F3FAFA;border-radius:0 6px 6px 0}
-.kx-acc b{color:#0f6f72}
-:root[data-theme=dark] .kx-node,:root[data-theme=dark] .kx-rev{background:#161616;border-color:#2A2A2A}
+.kx-foot{margin:2px 0 0;font-size:12px;color:#64748B}
+/* Làm nổi khi rê chuột */
+.kx-host.is-focus .kx-node:not(.on),.kx-host.is-focus .kx-lp:not(.on){opacity:.3}
+.kx-host.is-focus .kx-node.on{box-shadow:0 2px 10px rgba(29,38,120,.14)}
+.kx-host.is-focus .kx-e:not(.on) .kx-ln,.kx-host.is-focus .kx-lb:not(.on){opacity:.08}
+.kx-host.is-focus .kx-e.on .kx-ln{stroke-width:2.5;opacity:1}
+:root[data-theme=dark] .kx-node{background:#161616;border-color:#2A2A2A}
 :root[data-theme=dark] .kx-dev{background:#1d1218}
-:root[data-theme=dark] .kx-law{background:#1b170f}
 :root[data-theme=dark] .kx-aux{background:#1a1a1f}
-:root[data-theme=dark] .kx-lawband{background:#15120c;border-color:#4a3c22}
-:root[data-theme=dark] .kx-t{color:#F5F5F5}
-:root[data-theme=dark] .kx-s,:root[data-theme=dark] .kx-ls,:root[data-theme=dark] .kx-acc{color:#A3A3A3}
-:root[data-theme=dark] .kx-tags span,:root[data-theme=dark] .kx-fil{background:#222}
+:root[data-theme=dark] .kx-law{background:#15120c;border-color:#4a3c22}
+:root[data-theme=dark] .kx-lp{background:#1b170f;color:#e8c98a}
+:root[data-theme=dark] .kx-t,:root[data-theme=dark] .kx-step,:root[data-theme=dark] .kx-uc b{color:#F5F5F5}
+:root[data-theme=dark] .kx-s,:root[data-theme=dark] .kx-ls,:root[data-theme=dark] .kx-meta dd,:root[data-theme=dark] .kx-foot{color:#A3A3A3}
+:root[data-theme=dark] .kx-uc span,:root[data-theme=dark] .kx-fil{background:#222}
 :root[data-theme=dark] .kx .kx-tk{background:#1c2244;border-color:#2938A8;color:#dfe4ff}
-:root[data-theme=dark] .kx-acc{background:#10201f}
-:root[data-theme=dark] .kx-lb{stroke:#161616}
-@media (prefers-reduced-motion:reduce){.kx-node,.kx-ln{transition:none}}
+:root[data-theme=dark] .kx-h1,:root[data-theme=dark] .kx-h3{color:#8f9bff}
+@media (prefers-reduced-motion:reduce){.kx-node,.kx-ln,.kx-lp{transition:none}}
