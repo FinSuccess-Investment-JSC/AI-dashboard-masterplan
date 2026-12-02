@@ -24,7 +24,7 @@ const dealerKpi = mode => { const D = window.AUTO_FIN; if (!D) return null; cons
   return {value: nf(v[i], 0), unit: 'tỷ đồng', sub, delta: v[i - 4] > 0 ? sg((v[i] / v[i - 4] - 1) * 100, 0) + '% so cùng kỳ' : '', spark}; };
 window.PKG = {
   key: 'auto', prefix: 'oto', label: 'Ô tô - Xe máy',
-  wide: ['oto-01', 'oto-11', 'oto-52', 'oto-60'],
+  wide: ['oto-01', 'oto-11', 'oto-52', 'oto-60', 'oto-101', 'oto-104', 'oto-105', 'oto-108', 'oto-113'],
   kpis: [
     {spark: 'spk-car', series: 'car_output', unit: 'nghìn chiếc', digits: 1},
     {spark: 'spk-carimp', series: 'car_import', unit: 'triệu USD', digits: 0},
@@ -36,18 +36,12 @@ window.PKG = {
   ],
   charts: [
     // chAutoChain (oto-01) dựng ở app/auto-chain.js: sơ đồ chuỗi giá trị tương tác. 30/11/2026 bỏ mục Mô hình kiếm tiền (oto-05) theo yêu cầu.
-    {id: 'chCar', type: 'series', base: 'car_output', series: [['Ô tô sản xuất (nghìn chiếc)', 'car_output', C.navy, 'bar'], ['Nhập khẩu ô tô nguyên chiếc (chục triệu USD)', 'car_import', C.gold, 'line', 'raw', 10]], unit: '', digits: 1, table: 'tbl-car', src: ['nso', 'customs'],
-      method: 'Sản lượng sản xuất ô tô (NSO) và kim ngạch nhập khẩu ô tô nguyên chiếc (Hải quan, chia 10 để cùng trục). Đây không phải doanh số bán ra.',
-      insight: 'Sản xuất trong nước và nhập khẩu là nguồn cung xe cho đại lý; doanh số bán ra (VAMA, VinFast) ở chart bên cạnh mới quyết định doanh thu đại lý. Kiểm tiếp tháng 11–12, mùa cao điểm mua xe cuối năm.'},
     {id: 'carTiles', type: 'tiles', items: [['VAMA · 9T/2026', '282.029 xe', '+12% so cùng kỳ · thành viên VAMA'], ['VAMA · tháng 9/2026', '35.094 xe', '+38% so tháng trước'], ['VinFast · 9T/2026', '177.697 xe', 'bàn giao tại Việt Nam · tháng 9: 23.624 xe']],
       src: [VAMA, VF], method: 'Hai phạm vi riêng, không cộng: VinFast không là thành viên VAMA; cộng cần loại xe Hyundai Thành Công và xe nhập ngoài hiệp hội. HAX, SVC, CTF không công bố số xe bán ra.',
       insight: 'Doanh số bán ra của hiệp hội và VinFast là biến trực tiếp của doanh thu đại lý; xe điện tăng nhanh làm đổi cơ cấu hãng mà đại lý phân phối. Kiểm tiếp doanh số VAMA và VinFast tháng 10–11.'},
     {id: 'chCarMix', type: 'hbar', items: [['Xe hybrid', 64, C.teal], ['Xe nhập khẩu nguyên chiếc', 22, C.navy], ['Toàn bộ VAMA', 12, C.grey], ['Xe lắp ráp trong nước', 2, C.plum]], unit: '%', digits: 0, labelW: 200, src: [VAMA], period: '9T/2026',
       method: '% so cùng kỳ, cùng phạm vi thành viên VAMA. Hybrid là nhóm theo động cơ, chồng lên nhóm nhập khẩu/lắp ráp, nên không cộng các thanh.',
       insight: 'Cơ cấu nghiêng về xe nhập khẩu đổi biên đại lý tùy hãng phân phối, nên sản lượng chung tăng chưa đủ để kết luận lợi nhuận đại lý. Kiểm tiếp số xe bán theo hãng và biên gộp đại lý.'},
-    {id: 'chCredit', type: 'series', base: 'credit_total', yoyOnly: true, months: 24, series: [['Tổng tín dụng nền kinh tế', 'credit_total', C.red, 'line', 'yoy']], unit: '%', digits: 1, zeroBase: false, table: 'tbl-credit', src: ['sbv'],
-      method: '% so cùng kỳ của tổng dư nợ tín dụng nền kinh tế (NHNN, số liệu từ 01/2025). Nguồn công khai chưa tách tín dụng mua xe.',
-      insight: 'Phần lớn xe mới mua bằng vay, nên tín dụng nới ra hỗ trợ doanh số đại lý; đây là tổng tín dụng nên chỉ là chỉ báo gián tiếp. Kiểm tiếp lãi suất cho vay mua xe của ngân hàng.'},
     {id: 'chMoto', type: 'series', base: 'moto_output', series: [['Xe máy sản xuất', 'moto_output', C.teal, 'bar']], unit: 'nghìn chiếc', tableUnit: 'nghìn chiếc', digits: 0, table: 'tbl-moto', src: ['nso'],
       method: 'Sản lượng sản xuất xe máy (NSO), toàn ngành.',
       insight: 'Xe máy là chỉ báo sức mua của nhóm thu nhập trung bình; thị trường đã bão hòa, phần tăng chủ yếu từ xe điện. Kiểm tiếp số VAMM quý IV.'},
@@ -83,15 +77,24 @@ window.PKG = {
         {q: 'Chuỗi giá trị ngành ô tô – xe máy Việt Nam', id: 'rf-q-map', take: ['oto-01']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
-      {k: 'all', t: 'Ô tô', d: 'Nguồn cung (sản xuất, nhập khẩu) → doanh số bán ra → người mua vay để mua xe.', kpis: ['spk-car', 'spk-carimp'], asof: () => lastMonth(['car_output', 'car_import', 'credit_total']),
-        flow: [['sup', 'Đầu vào', 'Nguồn cung: sản xuất, nhập khẩu'], ['sale', 'Phân phối', 'Doanh số bán ra'], ['buy', 'Đầu ra', 'Người mua, tín dụng']], items: [
+      // 02/12/2026: dữ liệu ngành cho phân tích buy-side (app/auto-sales.js, data/auto-sales.js): 6 ô số + nhu cầu → cấu trúc tăng trưởng
+      // → nguồn cung, nhập khẩu → truyền dẫn tới doanh nghiệp. Bỏ chart tín dụng toàn nền kinh tế, khung ảnh chụp VAMA/VinFast, heatmap gộp xe máy.
+      {k: 'all', t: 'Ô tô', d: 'Doanh số theo nguồn công bố → cấu trúc theo hãng, công nghệ → nguồn cung, nhập khẩu → doanh nghiệp niêm yết.',
+        asof: () => { const p = Object.keys(window.AUTO_SALES?.vama?.reported || {}).sort().at(-1); return p ? mlabel(p + '-01') : ''; },
+        flow: [['dem', 'Nhu cầu', 'Doanh số, tăng trưởng, mùa vụ'], ['comp', 'Cạnh tranh', 'Hãng, tỷ trọng, công nghệ'], ['sup', 'Nguồn cung', 'Sản xuất, nhập khẩu'], ['co', 'Doanh nghiệp', 'HAX, SVC, CTF, TMT, VEA']], items: [
+        {html: () => window.AutoSales ? window.AutoSales.kpis() : document.createElement('div')},
+        {stage: 'dem'},
+        {q: 'Doanh số ô tô theo nguồn công bố', id: 'rf-q-car', meta: 'VAMA công bố · Hyundai Thành Công · VinFast giao tại Việt Nam · không gọi là toàn thị trường', take: ['oto-101']},
+        {q: 'Tăng trưởng và mùa vụ', id: 'rf-q-growth', meta: 'tổng nhiều tháng so với cùng kỳ, không lấy trung bình các tỷ lệ', take: ['oto-102', 'oto-103']},
+        {stage: 'comp'},
+        {q: 'Đóng góp tăng trưởng và dịch chuyển tỷ trọng', id: 'rf-q-contrib', meta: 'tập hãng có số ở cả hai kỳ · tổng đóng góp khớp chênh lệch · mỗi chế độ tỷ trọng một mẫu số riêng', take: ['oto-104', 'oto-105']},
+        {q: 'Cạnh tranh và công nghệ động cơ', id: 'rf-q-power', take: ['oto-106', 'oto-107']},
         {stage: 'sup'},
-        {q: 'Nguồn cung ô tô đang tăng hay giảm?', id: 'rf-q-output', meta: 'nghìn chiếc (NSO) · chục triệu USD (Hải quan) · không phải doanh số bán', take: ['oto-10']},
-        {stage: 'sale'},
-        {q: 'Doanh số xe đang tăng ở nhóm nào?', id: 'rf-q-car', meta: 'VAMA và VinFast là hai phạm vi riêng · % so cùng kỳ 9T/2026 cùng phạm vi VAMA', take: ['oto-11', 'oto-12']},
-        {stage: 'buy'},
-        {q: 'Tín dụng có đang hỗ trợ người mua xe?', id: 'rf-q-credit', meta: '<b>tổng</b> tín dụng nền kinh tế (chưa tách vay mua xe)', take: ['oto-13']},
-        {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'rf-q-heat', meta: 'mỗi ô = tháng so với cùng tháng năm trước · ô tô, xe máy, nhập khẩu', take: ['.fsv-heat']}]},
+        {q: 'Sản xuất, nhập khẩu và doanh số', id: 'rf-q-output', meta: 'số xe · không tính nguồn cung biểu kiến khi phạm vi khác nhau', take: ['oto-108']},
+        {q: 'Nguồn gốc xe bán ra và nước xuất xứ nhập khẩu', id: 'rf-q-origin', take: ['oto-109', 'oto-110']},
+        {stage: 'co'},
+        {q: 'Tăng trưởng ngành và doanh nghiệp', id: 'rf-q-cogrowth', meta: 'quy về quý: doanh số quý = tổng ba tháng', take: ['oto-113']},
+        {q: 'Tồn kho, vốn lưu động và lợi nhuận', id: 'rf-q-coinv', meta: 'BCTC hợp nhất quý · số ngày tồn kho dùng tồn kho bình quân', take: ['oto-114', 'oto-115']}]},
       {k: 'moto', t: 'Xe máy', d: 'Sản xuất trong nước (NSO) → bán ra của thành viên hiệp hội (VAMM).', kpis: ['spk-moto', 'spk-vamm'], asof: () => lastMonth(['moto_output']),
         flow: [['prod', 'Sản xuất', 'Sản lượng sản xuất (NSO)'], ['sale', 'Đầu ra', 'Bán ra của hiệp hội (VAMM)']], items: [
         {stage: 'prod'},

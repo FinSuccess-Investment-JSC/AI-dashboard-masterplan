@@ -25,6 +25,15 @@ MIN_DAYS = 7        # tháng đang chạy cần ít nhất 7 ngày có số nư�
 PRIOR_COVER = 0.8   # năm trước phải có số ở >= 80% các ngày đó
 # EVN đổi tên hồ trên trang (11/2026: "Ialy" thành "Ialy và Ialy mở rộng"): gộp về tên cũ để chuỗi không tách đôi.
 ALIAS = {'Ialy và Ialy mở rộng': 'Ialy'}
+PARAMS = ROOT / 'data' / 'hydro-reservoir-params.js'
+
+def level_bounds():
+    """{hồ: (thấp, cao)}: mực nước ngoài [Hc − max(10, dải), Hdbt + max(5, dải/2)] là số gõ sai của EVN (vd 22.107 m), bỏ ngày đó."""
+    if not PARAMS.exists():
+        return {}
+    text = PARAMS.read_text(encoding='utf-8')
+    res = json.loads(text[text.index('{'):text.rindex('}') + 1])['reservoirs']
+    return {n: (p['hc'] - max(10, p['hdbt'] - p['hc']), p['hdbt'] + max(5, (p['hdbt'] - p['hc']) / 2)) for n, p in res.items()}
 
 def valid(value):
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0 else None
@@ -80,6 +89,7 @@ def build(seed_path=SEED, raw_dir=RAW, out=OUT, daily_path=DAILY_SEED):
     seen = set()
     latest = cutoff
     archives = []
+    bounds = level_bounds()
     for path in sorted(Path(raw_dir).glob('????-??-??.json')) if Path(raw_dir).exists() else []:
         archive = json.loads(path.read_text(encoding='utf-8'))
         day = archive['requested_date']
@@ -110,6 +120,8 @@ def build(seed_path=SEED, raw_dir=RAW, out=OUT, daily_path=DAILY_SEED):
             row['exact00'] += obs['offset_hours'] == 0
             for field in FIELDS:
                 value = obs.get(field)
+                if field == 'level' and name in bounds and isinstance(value, (int, float)) and not bounds[name][0] <= value <= bounds[name][1]:
+                    continue
                 if isinstance(value,(int,float)) and value >= 0:
                     n = row[field+'_n']
                     row[field] = round(((row[field] or 0)*n+value)/(n+1),3)
