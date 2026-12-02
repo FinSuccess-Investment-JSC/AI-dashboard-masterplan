@@ -17,9 +17,8 @@
   const ml = m => `T${+m.slice(5)}/${m.slice(0, 4)}`;
   const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const median = a => { const v = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
-  // Nước về: tháng cần số ở ≥80% số ngày. Mực nước (thay đổi chậm): tháng cần ≥14 ngày có số mới (03/12/2026; EVN có ngày không báo hoặc lặp số cũ).
-  const LVL_MIN_DAYS = 14;
-  const ok = (r, f) => r && r[f] != null && (f === 'level' ? r.level_n >= LVL_MIN_DAYS : r.days / r.expected >= .8 && r[f + '_n'] / r.expected >= .8);
+  // Không đặt ngưỡng số ngày (03/12/2026 theo yêu cầu người dùng): tháng có bao nhiêu ngày có số thì lấy bình quân các ngày đó.
+  const ok = (r, f) => r && r[f] != null && r[f + '_n'] > 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Hồ → {region, m: Map(tháng → dòng)}
@@ -65,7 +64,7 @@
       <div class="source-note">Nguồn: ${SRC}</div>
     </div>
     <details class="rm-method"><summary>Dữ liệu &amp; phương pháp</summary><div>
-      <p>EVN công bố số liệu từng hồ nhiều lần trong ngày; trang lưu một quan sát lúc 00h mỗi ngày (chấp nhận lệch ±2 giờ); hồ chỉ báo một lần trong ngày (thường buổi sáng) thì lấy số báo trong ngày đó; rồi lấy bình quân theo tháng. Mực nước bình quân tháng cần ≥14 ngày có số mới trong tháng (EVN có ngày không báo hoặc vẫn hiện số của ngày trước; số lặp không tính); nước về cần số ở ≥80% số ngày. Tháng không đủ để trống.</p>
+      <p>EVN công bố số liệu từng hồ nhiều lần trong ngày; trang lưu một quan sát lúc 00h mỗi ngày (chấp nhận lệch ±2 giờ); hồ chỉ báo một lần trong ngày (thường buổi sáng) thì lấy số báo trong ngày đó; rồi lấy bình quân theo tháng. Bình quân tháng lấy trên các ngày có số mới trong tháng, không đặt ngưỡng số ngày (EVN có ngày không báo hoặc vẫn hiện số của ngày trước; số lặp không tính); tháng ít ngày có số thì bình quân kém đại diện hơn. Tooltip chart nước về ghi số hồ có số.</p>
       <p>Vị trí trong dải vận hành = (mực nước − mực nước chết) ÷ (mực nước dâng bình thường − mực nước chết). Hai mốc lấy theo trang EVN (${esc(window.HYDRO_RESERVOIR_PARAMS?.captured?.split('-').reverse().join('/') || '')}). Đây là vị trí theo mét, không phải tỷ lệ dung tích; không cắt về 0–100%, nên trên 100% là đang cao hơn mực nước dâng bình thường.</p>
       <p>Trung bình 5 năm và dải thấp nhất – cao nhất dùng 5 năm trước năm đang xét (không gồm năm đang xét), cần ≥3 năm hợp lệ.</p>
       <p>Nước về theo vùng: mỗi hồ tính % lệch so trung bình cùng tháng 5 năm trước (≥3 năm hợp lệ), rồi lấy trung vị các hồ trong vùng; không trọng số theo dung tích. Bắc = Tây Bắc Bộ, Đông Bắc Bộ, Bắc Trung Bộ; Trung &amp; Tây Nguyên = Tây Nguyên, Nam Trung Bộ; Nam = Đông Nam Bộ.</p>
