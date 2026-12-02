@@ -1,14 +1,14 @@
 /* BĐS dân cư · khung chuẩn Điện, 4 tab (28/11/2026, DASHBOARD_WORKFLOW.md §42; thay khung 5 tab of-nav ngày 26/11/2026).
    Tab lớn: Tổng quan ngành (#mt1, .ov-nav: 00 Bản đồ ngành · 01 Mô hình kinh doanh · 02 Triển vọng)
           · Bức tranh ngành (#mt2, .pp-nav: 01 Toàn thị trường · 02 Đất, vốn & chi phí · 03 Nguồn cung & mở bán · 04 Giao dịch, giá & tồn kho
-            · 05 Chính sách — thanh con .pp-subnav 7 văn bản, giữ id #of-mt4-<khóa> cho app/re-legal.js, app/re-policy.js)
+            · 05 Chính sách — 4 nhóm, 10 module do app/re-policy-tab.js vẽ (03/12/2026); khối 7 văn bản cũ #of-mt4-<khóa> giữ ẩn cho app/re-legal.js, app/re-policy.js)
           · Tài chính ngành (#mt14, .pp-nav: 01 Tài chính ngành = app/re-finance.js · 02 Doanh nghiệp niêm yết · 03 Định giá = app/peer-valuation.js)
           · Chủ đề nóng (#mt7: khối tin app/re-news.js như Điện, 28/11/2026; thẻ chủ đề cũ ẩn trong details.of-rest).
    Bức tranh ngành theo luồng ngành: Toàn thị trường → Đầu vào (đất, vốn, chi phí) → Sản xuất (nguồn cung, mở bán) → Đầu ra (giao dịch, giá, tồn kho).
    Mỗi sub-tab: pp-head + ngày dữ liệu mới nhất (tính từ REALESTATE_PUBLIC, RE_MARKET_HISTORY), ô số, thanh luồng, câu hỏi đánh số
    (pp-main → pp-sup1 → pp-more). Thẻ cũ được DỜI theo data-block-id, không nhân bản, không xóa; thẻ không dùng nằm trong details.of-rest ẩn.
    Deep-link: ?sub=<khóa>#mtN (Chính sách: ?sub=policy&pol=<văn bản>#mt2). Link cũ: #mt3 → 04 › Giá, #mt10 → 02 › Vốn, #mt12 → 02 › Đất,
-   #mt4 (?sub=<văn bản>) → 05 Chính sách, #mt11 → 05 › Mới duyệt, #mt5/#mt6 → Tổng quan, #mt8 → Tổng quan › Nguồn dữ liệu,
+   #mt4 (?sub=<văn bản cũ>) → 05 Chính sách (RePolicy.open mở đúng nhóm), #mt11 → 05 › Mới duyệt, #mt5/#mt6 → Tổng quan, #mt8 → Tổng quan › Nguồn dữ liệu,
    ?sub=listed#mt1 → Tài chính › 02; khóa sub-tab cũ macro, demand, price, capital, infra, total, compare tự chuyển. */
 (() => {
 'use strict';
@@ -66,7 +66,7 @@ const PICT = [
     {stage: 'land'},
     {q: 'Cao tốc hoàn thành có theo kịp kế hoạch?', id: 're-q-road', main: ['bds-48']},
     {q: 'Dự án hạ tầng trọng điểm nào đã khai thác, đang làm?', id: 're-q-infra', main: ['bds-50']},
-    LINK('#of-mt4-land', 'Chính sách › Luật Đất đai 2024', 'Bảng giá đất 2026 tại các thị trường lớn', 'Tiền sử dụng đất của dự án tăng theo bảng giá đất hằng năm'),
+    LINK('#rp-m-1-1', 'Chính sách › 1.1', 'Bảng giá đất 2026 tại các thị trường lớn', 'Tiền sử dụng đất của dự án tăng theo bảng giá đất hằng năm'),
     {stage: 'capital'},
     {q: 'Chi phí vốn của người mua nhà đang ở mức nào?', id: 're-q-rate', main: ['bds-36'], sup: ['bds-16']},
     {q: 'Tín dụng cho xây dựng, BĐS tăng nhanh hay chậm hơn tín dụng chung?', id: 're-q-credit', main: ['bds-33'], sup: ['bds-34'], more: ['bds-35'],
@@ -97,22 +97,21 @@ const PICT = [
     {q: 'Giá căn hộ sơ cấp Hà Nội, TP.HCM còn tăng không?', id: 're-q-price', main: ['bds-13'], more: ['bds-13b']},
     {q: 'Giá nhà tăng nhanh hay chậm hơn CPI nhà ở?', id: 're-q-real', main: ['bds-52'], sup: ['bds-06']},
   ]},
-  {k: 'policy', t: 'Chính sách', d: 'Mỗi văn bản pháp lý lớn một mục: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', pol: true},
+  {k: 'policy', t: 'Chính sách', d: 'Chính sách đánh vào đâu của chuỗi dự án: đất và tiền sử dụng đất, pháp lý dự án, bán hàng và nhà ở xã hội, vốn. Mỗi câu hỏi một chart.', pol: true},
 ];
 const FIN = [['sector', 'Tài chính ngành', 'Chỉ số cộng gộp từ BCTC hợp nhất quý theo nhóm mô hình kinh doanh (tổng tử số ÷ tổng mẫu số).'],
   ['listed', 'Doanh nghiệp niêm yết', 'Từng mã: mô hình và biến quyết định, xu hướng tài chính theo quý, kế hoạch – kết quả, P/B rổ mã.'],
   ['valuation', 'Định giá', 'P/B, P/E so với ROE và lợi suất lợi nhuận giữa các mã, số theo phiên.']];
-// 28/11/2026 người dùng: "ngành BĐS có tab chính sách riêng… bị gộp chung" → Chính sách lại là tab lớn #mt4 (ngoại lệ §42, như Dầu khí §46).
-const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt4', 'Chính sách'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
-// Link cũ: tab → [tab mới, sub-tab, đích cuộn]. #mt4 giữ ?sub=<văn bản> cũ làm thẻ con Chính sách.
+// 03/12/2026: Chính sách về lại sub-tab cuối của Bức tranh ngành (05), như Điện; #mt4 và ?sub=<văn bản cũ> tự chuyển tới đó (RePolicy.open mở đúng nhóm/module).
+const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
+// Link cũ: tab → [tab mới, sub-tab, đích cuộn, khóa văn bản cũ].
 const ALIAS = {mt3: ['mt2', 'output', 're-st-output-px'], mt10: ['mt2', 'input', 're-st-input-capital'], mt12: ['mt2', 'input', 're-st-input-land'],
-  mt11: ['mt4', null, null, 'docs'], mt5: ['mt1'], mt6: ['mt1'], mt8: ['mt1', 'map', 're-sources'], mt9: ['mt14', 'sector'], mt13: ['mt1']};
+  mt4: ['mt2', 'policy'], mt11: ['mt2', 'policy', null, 'docs'], mt5: ['mt1'], mt6: ['mt1'], mt8: ['mt1', 'map', 're-sources'], mt9: ['mt14', 'sector'], mt13: ['mt1']};
 // Khóa sub-tab cũ → [tab, sub-tab mới, đích cuộn, thẻ con Chính sách].
 const SUBALIAS = {
   mt1: {listed: ['mt14', 'listed']},
   mt2: {macro: ['mt2', 'market'], demand: ['mt2', 'output', 're-st-output-tx'], price: ['mt2', 'output', 're-st-output-px'], capital: ['mt2', 'input', 're-st-input-capital'], infra: ['mt2', 'input', 're-st-input-land'],
-    policy: ['mt4', null], ...Object.fromEntries(POL.map(p => [p.k, ['mt4', null, null, p.k]]))},
-  mt4: Object.fromEntries(POL.map(p => [p.k, ['mt4', null, null, p.k]])),
+    ...Object.fromEntries(POL.map(p => [p.k, ['mt2', 'policy', null, p.k]]))},
   mt14: {total: ['mt14', 'sector'], compare: ['mt14', 'listed']},
 };
 
@@ -326,7 +325,11 @@ function buildPicture(polBox) {
     const p = el('div', 'pane-subpane pp-pane of-pane'); p.id = `of-mt2-${s.k}`; p.dataset.sub = s.k; p.dataset.reSub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
     const ao = s.pol ? null : asOf(s.k);
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div><span class="pp-asof"${ao ? ` title="${esc(ao.title)}"` : ''}>${ao ? 'Dữ liệu mới nhất: ' + esc(ao.label) : ''}</span>`));
-    if (s.pol) { p.append(polBox); }
+    if (s.pol) {
+      // 03/12/2026: nội dung Chính sách do app/re-policy-tab.js vẽ (#re-policy); khối 7 văn bản cũ giữ trong DOM nhưng ẩn để các script cũ (re-legal, re-policy) không lỗi.
+      const rp = document.getElementById('re-policy'); if (rp) p.append(rp);
+      polBox.hidden = true; polBox.style.display = 'none'; polBox.classList.add('of-hidden-legacy'); p.append(polBox);
+    }
     else {
       const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(id => { const t = kpiTile(id); if (t) { used.add(t); g.append(t); } }); if (g.children.length) p.append(g);
       if (s.flow) {
@@ -431,7 +434,8 @@ let bar, finHost, finBuilt = false;
 function setUrl(key, sub, pol, push) {
   const u = new URL(location.href);
   if (sub) u.searchParams.set('sub', sub); else u.searchParams.delete('sub');
-  if (pol) u.searchParams.set('pol', pol); else u.searchParams.delete('pol');
+  u.searchParams.delete('pol');
+  if (sub !== 'policy') { u.searchParams.delete('policy'); u.searchParams.delete('m'); }  // ?policy=&m= do RePolicy giữ khi đang ở sub-tab Chính sách
   u.hash = key;
   const next = u.pathname + u.search + u.hash; if (next === location.pathname + location.search + location.hash) return;
   history[push ? 'pushState' : 'replaceState']({re: 1}, '', next);
@@ -447,15 +451,13 @@ function open(key, sub, push) {
   const hit = subs.find(x => x.s.k === sub) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.classList.toggle('active', on); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
   const nb = hit.b.parentElement; if (nb && nb.scrollWidth > nb.clientWidth) nb.scrollLeft = Math.max(0, hit.b.offsetLeft - 12);
-  const pol = key === 'mt2' && hit.s.k === 'policy' ? (TABS.pol?.find(x => !x.p.hidden) || TABS.pol?.[0])?.s.k : null;
-  if (push != null) setUrl(key, hit.s.k, pol, push);
+  if (push != null) setUrl(key, hit.s.k, null, push);
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
 }
 function openPol(k, push) {
   const subs = TABS.pol; if (!subs) return;
   const hit = subs.find(x => x.s.k === k) || subs[0];
   subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
-  if (push != null) setUrl('mt4', null, hit.s.k, push);
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
 }
 // Mở tới một phần tử (thẻ, câu hỏi, khâu) ở bất kỳ tab nào: tab lớn → sub-tab → thẻ con Chính sách → mở details → cuộn.
@@ -463,9 +465,10 @@ function goTo(t, push = true, smooth = false) {
   const pane = t?.closest('.majorpane'); if (!pane) return false;
   const key = pane.dataset.tab; showMajor(key);
   const sub = t.closest('[data-re-sub]'), pol = t.closest('[data-re-pol]');
-  if (sub && key !== 'mt4') open(key, sub.dataset.reSub, null);
+  if (sub) open(key, sub.dataset.reSub, null);
   if (pol) openPol(pol.dataset.rePol, null);
-  setUrl(key, key === 'mt4' ? null : sub?.dataset.reSub, pol?.dataset.rePol || (key === 'mt4' ? TABS.pol?.find(x => !x.p.hidden)?.s.k : null), push);
+  if (t.closest('#re-policy')) window.RePolicy?.showFor(t);
+  setUrl(key, sub?.dataset.reSub, null, push);
   for (let d = t.closest('details'); d; d = d.parentElement?.closest('details')) if (!d.matches('.of-rest')) d.open = true;
   if (!t.matches('.pp-pane,.re-pol-pane')) setTimeout(() => t.scrollIntoView({behavior: smooth ? 'smooth' : 'instant', block: 'start'}), 80);
   return true;
@@ -480,9 +483,9 @@ function route() {
   if (!ROUTES.some(r => r[0] === key)) { key = 'mt1'; sub = null; }
   showMajor(key);
   if (TABS[key]) open(key, sub, null);
-  if (key === 'mt4') openPol(pol, null);
+  if (key === 'mt2' && pol) window.RePolicy?.open(pol);
   const cur = TABS[key]?.find(x => !x.p.hidden)?.s.k || null;
-  setUrl(key, cur, key === 'mt4' ? TABS.pol?.find(x => !x.p.hidden)?.s.k : null, false);
+  setUrl(key, cur, null, false);
   if (target) { const t = document.getElementById(target); if (t) { if (t.matches('details')) t.open = true; setTimeout(() => t.scrollIntoView({behavior: 'instant', block: 'start'}), 120); } }
   return moved;
 }
@@ -495,7 +498,7 @@ function nav() {
     b.addEventListener('click', () => {
       showMajor(key);
       if (TABS[key]) { const cur = TABS[key].find(x => !x.p.hidden) || TABS[key][0]; open(key, cur.s.k, true); }
-      else if (key === 'mt4') openPol((TABS.pol?.find(x => !x.p.hidden) || TABS.pol?.[0])?.s.k, true); else setUrl(key, null, null, true);
+      else setUrl(key, null, null, true);
       window.scrollTo({top: 0, behavior: 'instant'});
     });
     b.addEventListener('keydown', e => { if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return; e.preventDefault();
@@ -515,7 +518,7 @@ function nav() {
     e.preventDefault(); goTo(t, true, !!a.closest('.pp-flow'));
   });
 }
-window.ReFrame = {open: (key, sub) => { showMajor(key); open(key, sub, true); }, policy: k => { showMajor('mt4'); openPol(k, true); $('#of-mt2-policy')?.scrollIntoView({behavior: 'smooth', block: 'start'}); }, goTo: id => goTo(document.getElementById(id))};
+window.ReFrame = {open: (key, sub) => { showMajor(key); open(key, sub, true); }, policy: k => { showMajor('mt2'); open('mt2', 'policy', true); window.RePolicy?.open(k); $('#of-mt2-policy')?.scrollIntoView({behavior: 'smooth', block: 'start'}); }, goTo: id => goTo(document.getElementById(id))};
 
 // Thanh sub-tab dính ngay dưới thanh tab chính khi cuộn.
 function stickySub() {
@@ -624,12 +627,7 @@ function run() {
   const pol = buildPolicy(), pic = buildPicture(pol.box), ov = buildOverview();
   if (pol.pane) restOf(pol.legacy, pol.box, pol.rest);
   if (pic) { restOf(pic.legacy, pic.sec, pic.rest); pic.pane.replaceChildren(pic.sec); }
-  // Tab lớn Chính sách: dời sub-tab Chính sách (đã dựng trong Bức tranh ngành) sang pane #mt4; ẩn nút sub-tab và nút "Tiếp" trỏ tới nó.
-  if (pol.pane) { const pp = $('#of-mt2-policy');
-    if (pp) { pp.hidden = false; const k = pp.querySelector('.pp-k'); if (k) k.hidden = true; const box = el('section', 'section of-section re-pp-sec'); box.append(pp); pol.pane.replaceChildren(box); }
-    const tb = $('#of-mt2-policy-tab'); if (tb) { tb.hidden = true; tb.style.display = 'none'; }
-    $$('.of-next').forEach(b => { if (/Chính sách/.test(b.textContent)) b.hidden = true; });
-    if (TABS.mt2) TABS.mt2 = TABS.mt2.filter(x => x.s.k !== 'policy'); }
+  pol.pane?.remove();  // pane #mt4 cũ đã dời hết thẻ vào khối ẩn của sub-tab Chính sách
   if (ov) { restOf(ov.legacy, ov.sec, ov.rest); ov.pane.replaceChildren(ov.sec); TABS.mt1.forEach(x => balance(x.body)); sources(TABS.mt1[0].body); }
   TABS.pol?.forEach(x => balance(x.body));
   finHost = financePane();
