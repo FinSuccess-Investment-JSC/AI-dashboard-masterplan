@@ -5825,11 +5825,15 @@
    "where": {
     "page": "Duoc/index.html",
     "blocks": [
-     "duoc-06",
-     "duoc-50"
+     "duoc-cs-01",
+     "duoc-cs-02",
+     "duoc-cs-03",
+     "duoc-cs-04",
+     "duoc-cs-05",
+     "duoc-cs-06"
     ]
    },
-   "how": "Mở văn bản gốc; cập nhật bảng duoc-06, duoc-50 và evidence.",
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/pharma/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_pharma_policy.py (dừng nếu số trên chart không có trong đoạn trích evidence). Chart 1.2 và 2.1 tự tính từ data/pharma-financials.js và data/pharma-extra-data.js.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
