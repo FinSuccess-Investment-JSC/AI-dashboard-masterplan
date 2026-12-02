@@ -29,8 +29,11 @@ const TREE = {
     {k: 'map', t: 'Bản đồ ngành', sub: 'Sức mua → loại hình → kênh → biên', d: 'Sức mua (thu nhập, khách, tín dụng) → ba nhóm doanh nghiệp → kênh bán → biên lợi nhuận.', items: [
       {q: 'Sức mua đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['bl-01']},
     ]},
-    {k: 'chain', t: 'Chuỗi giá trị theo loại hình doanh nghiệp', sub: 'Đầu vào → vận hành → kênh → biên', d: 'Mỗi loại hình doanh nghiệp đi từ đầu vào, vận hành, kênh bán đến biên lợi nhuận ra sao.', items: [
-      {q: 'Mỗi loại hình doanh nghiệp kiếm tiền ở khâu nào, biên ở mức nào?', id: 'rf-q-chain', meta: 'biên gộp quý gần nhất từ BCTC hợp nhất · số cửa hàng cuối Q3/2026', take: ['bl-08']},
+    // 02/12/2026 (người dùng): sơ đồ luồng hàng theo ngành hàng thay bảng loại hình; một tiêu đề duy nhất (bare: không có câu hỏi 1.1),
+    // biên gộp thành chart riêng (bl-08m); số điểm bán đã có ở Bức tranh › Bán lẻ hiện đại (bl-14) nên chỉ đặt thẻ dẫn, không nhân bản.
+    {k: 'chain', t: 'Chuỗi giá trị ngành bán lẻ Việt Nam', sub: '', d: 'Luồng hàng từ sản xuất, phân phối, bán lẻ tới người tiêu dùng theo từng nhóm ngành hàng.', items: [
+      {bare: true, id: 'rf-q-chain', take: ['bl-08', 'bl-08m'],
+        after: () => Object.assign(el('a', 'th-link rf-vc-link', '<small>Quy mô mạng lưới bán lẻ</small><b>Số điểm bán của từng chuỗi →</b><span>Bức tranh ngành › Bán lẻ hiện đại &amp; điện máy · số doanh nghiệp công bố cuối kỳ</span>'), {href: '?sub=modern#mt2'})},
     ]},
     {k: 'outlook', t: 'Triển vọng', sub: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, kỳ cần kiểm tiếp.', items: [
       {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'rf-q-outlook', meta: 'số mới nhất tự lấy từ dữ liệu trên trang', take: ['bl-09']},
@@ -248,8 +251,9 @@ function buildTab(key) {
       (it.fold || []).forEach(([sel, label]) => { const n = take(sel); if (!n) return; const d = el('details', 'rf-fold rf-wide'); d.append(el('summary', '', esc(label)), n); nodes.push(d); });
       if (it.build) BUILDS.push(it.build); // chạy sau khi pane đã gắn vào trang (thẻ đang tách khỏi document)
       if (!nodes.length) return; // không có thẻ nào (dữ liệu chưa đủ) → không hiện câu hỏi, không chiếm số
-      qn++; const pn = key === 'mt1' ? `${i}.${qn}` : `${i + 1}.${qn}`;
-      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${pn}</span><div><h3>${esc(it.q)}</h3>${it.meta ? `<p class="rf-meta">${it.meta}</p>` : ''}</div></header>`;
+      if (it.bare) panel.classList.add('rf-bare'); // không có câu hỏi: tiêu đề section là tiêu đề duy nhất, không chiếm số
+      else { qn++; const pn = key === 'mt1' ? `${i}.${qn}` : `${i + 1}.${qn}`;
+      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${pn}</span><div><h3>${esc(it.q)}</h3>${it.meta ? `<p class="rf-meta">${it.meta}</p>` : ''}</div></header>`; }
       const main = el('div', 'pp-main'); main.append(nodes[0]); panel.append(main);
       if (nodes[1]) { const w = el('div', 'pp-sup1'); w.append(nodes[1]); panel.append(w); }
       const ex = nodes.slice(2);  // như qpanel của Dien/app/power-picture.js: ≥2 thẻ → lưới 2 cột, 1 thẻ → một khối

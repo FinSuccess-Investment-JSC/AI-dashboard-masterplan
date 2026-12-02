@@ -777,3 +777,10 @@ Tổng quan Cao su theo §42.2: **00 Bản đồ ngành** = **0.1 Chuỗi giá t
 - chart-lazy.js thêm plugin fsTrimGaps: chuỗi quý (nhãn Qx/yyyy) có khúc trống giữa chừng ở chuỗi chính → trục bắt đầu sau khúc trống (không cắt dữ liệu).
 - tab-recap.js: chuỗi chênh lệch/đổi dấu ghi chênh lệch tuyệt đối theo đơn vị thay vì %.
 - Còn lại (cần nguồn số mới): Bia kênh & thị phần đến 2024; Hóa chất XNK P4, xút đến 2023; Cao su TQ nhập theo nước T12/2024, sản lượng thế giới 2024; Nhựa túi nhựa 2024; Hàng không thị phần 2024.
+
+## 64. Bán lẻ › Bản đồ ngành › 01 Chuỗi giá trị ngành bán lẻ Việt Nam (02/12/2026, người dùng yêu cầu thay bảng loại hình bằng sơ đồ)
+- Sơ đồ HTML/CSS grid trong `retail-dashboard.js` (khối `blTypeChain`, CSS `.vc-*` trong `retail-frame.css`): 7 làn ngành hàng (ICT, Điện máy, Thực phẩm & FMCG, Dược, Vàng & trang sức, Thời trang, Mẹ & bé) × Sản xuất & nguồn cung → Phân phối → Bán lẻ, một khối Người tiêu dùng chung; mũi tên nằm ở cột riêng, nét đứt "mua trực tiếp" chạy dưới khối Phân phối; làn cao bằng nhau. Dưới 760px (container query) mỗi làn xếp dọc.
+- Chip: mã niêm yết nền navy nhạt, chưa niêm yết xám, nhóm/sản phẩm viền chấm; chấm màu = doanh nghiệp tích hợp (MWG, FRT, MSN, PNJ), rê chuột sáng mọi vị trí. Ghi "thương hiệu · mã" (Bách Hóa Xanh · MWG, Masan Consumer · MCH thuộc MSN). Không ghi số và nhận định trong sơ đồ.
+- Thanh "Kênh bán hàng" xuyên ngành bên dưới; TMĐT không là làn riêng.
+- Biên gộp tách thành chart thanh ngang `chTypeGM` (thẻ `bl-08m`, quý gần nhất từng mã từ `COMPANY_QUARTERLY`, màu theo mô hình). Số điểm bán đã có ở Bức tranh › Bán lẻ hiện đại (`bl-14`) → chỉ đặt thẻ dẫn `th-link`, không nhân bản.
+- Câu hỏi không tiêu đề: mục `bare: true` trong `retail-frame.js` (không `pp-ph`, không chiếm số). Thẻ cần cả hàng trong bố cục gọn (§56): thêm class `cl-wide-src`.
