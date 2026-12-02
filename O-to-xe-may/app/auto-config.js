@@ -80,7 +80,7 @@ window.PKG = {
   tree: {
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Chuỗi giá trị: hàng đi đâu, tiền về đâu', d: 'Linh kiện → sản xuất, nhập khẩu → phân phối → đại lý → người mua; nhánh hậu mãi, nhánh sở hữu vốn VEA; doanh nghiệp niêm yết nằm ở khâu nào.', items: [
-        {q: 'Một chiếc xe đi qua những khâu nào, ai trả tiền cho ai?', id: 'rf-q-map', take: ['oto-01']}]},
+        {q: 'Chuỗi giá trị ngành ô tô – xe máy Việt Nam', id: 'rf-q-map', take: ['oto-01']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
       {k: 'all', t: 'Ô tô', d: 'Nguồn cung (sản xuất, nhập khẩu) → doanh số bán ra → người mua vay để mua xe.', kpis: ['spk-car', 'spk-carimp'], asof: () => lastMonth(['car_output', 'car_import', 'credit_total']),
