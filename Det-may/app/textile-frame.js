@@ -39,8 +39,9 @@ const legalLast = () => { const now = new Date().toISOString().slice(0, 10);
 const asofText = parts => parts.filter(p => p[1]).map(p => `${p[0]} ${p[1]}`).join(' · ');
 /* ---------- Tổng quan ngành: .ov-nav 00 · 01 · 02 ---------- */
 const OV = [
-  {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Xơ → sợi → dệt nhuộm → may → nhãn hàng', take: ['.research-roadmap', 'dm-01']},
-  {k: 'chain', n: '01', t: 'Chuỗi giá trị', d: 'Dòng tiền qua từng khâu', take: ['.fsv-flow']},
+  // 02/12/2026: 0.1 chuỗi giá trị · 0.2 xuất nhập khẩu · 0.3 doanh nghiệp niêm yết · 0.4 mô hình may mặc (textile-overview.js);
+  // bỏ 3 thẻ mô tả (.research-roadmap), sơ đồ chuỗi cũ dm-01 và sơ đồ "dòng tiền" (.fsv-flow, dựng từ dm-01 nên không còn).
+  {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Nguyên liệu → sợi → dệt nhuộm → may → phân phối', take: ['#tov-01', '#tov-02', '#tov-03', '#tov-04']},
   {k: 'outlook', n: '02', t: 'Triển vọng', d: 'Vị trí trong chu kỳ', take: ['dm-02']},
 ];
 
