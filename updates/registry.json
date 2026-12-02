@@ -2134,6 +2134,39 @@
    ]
   },
   {
+   "id": "realestate.kcn-policy",
+   "tier": "C",
+   "status": "manual",
+   "title": "Chính sách ngành KCN: phê duyệt KCN mới, ngưỡng lấp đầy, thuế đối ứng Mỹ, thuế tối thiểu toàn cầu và Quỹ Hỗ trợ đầu tư, ưu đãi TNDN, tiền thuê đất, mốc Luật Đất đai sửa đổi",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Theo văn bản và theo sự kiện (USTR, Quốc hội, Chính phủ, Bộ Tài chính)",
+   "source": {
+    "name": "Cổng thông tin điện tử Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Bat-dong-san-KCN/index.html",
+    "file": "data/kcn-policy.js",
+    "blocks": [
+     "kcn-cs-01",
+     "kcn-cs-02",
+     "kcn-cs-03",
+     "kcn-cs-04",
+     "kcn-cs-05",
+     "kcn-cs-06",
+     "kcn-cs-07"
+    ]
+   },
+   "how": "Số và câu chữ nằm ở data/kcn/policy.json (3 nhóm, 7 module); số lấp đầy, doanh thu chưa thực hiện, trạng thái dự án lấy từ data/kcn-market.json, data/kcn-financials.json, data/kcn/project-status.json. Văn bản mới: mở văn bản gốc, sửa JSON, cập nhật as_of, chạy python scripts/build_kcn_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực; dự thảo gắn nhãn Dự thảo",
+    "Mốc dự án theo văn bản hoặc tin chính thức của cổng tỉnh"
+   ]
+  },
+  {
    "id": "realestate.policy",
    "tier": "C",
    "title": "Luật Đất đai, Nhà ở, KD BĐS, bảng giá đất, tín dụng BĐS, thuế BĐS",
