@@ -12,43 +12,84 @@ const fin = v => typeof v === 'number' && Number.isFinite(v);
 const nf = (v, d = 1) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
 const C = {navy: '#2938A8', teal: '#2a9fa3', plum: '#861C52', gold: '#b08000', grey: '#6b7686'};
 
-/* ============ 01 Cấu trúc ngành ============ */
+/* ============ 01 Bản đồ luồng hàng (03/12/2026 bản 2: SVG nối node, hội tụ/phân nhánh, dòng chảy nhẹ, hover theo nhóm ngành) ============
+   Quan hệ chỉ ở cấp nhóm ngành (REL), không phải quan hệ cung ứng giữa từng doanh nghiệp. Đường không mã hóa quy mô. */
+const SUP = [['tech', 'Công nghệ & điện máy', 'Apple · Samsung · LG'], ['fmcg', 'Hàng tiêu dùng', '<i data-firm="MSN" title="Masan (MSN): Masan Consumer (MCH) sản xuất hàng tiêu dùng, WinCommerce bán lẻ">MCH</i> · VNM · KDC · QNS · SAB'],
+  ['pharma', 'Dược phẩm', 'DHG · IMP · DBD'], ['other', 'Vàng, đá quý & hàng hóa khác', 'Vàng nguyên liệu · Đá quý · Thương hiệu thời trang']];
+const RETL = [['ict', 'ICT & điện máy', 'MWG · FRT'], ['food', 'Thực phẩm & bách hóa', 'Bách Hóa Xanh · <i data-firm="MSN" title="Masan (MSN): Masan Consumer (MCH) sản xuất hàng tiêu dùng, WinCommerce bán lẻ">WinCommerce</i> · Co.opmart'],
+  ['rpharma', 'Dược phẩm', 'Long Châu · Pharmacity · An Khang'], ['gold', 'Vàng & trang sức', '<i data-firm="PNJ" title="PNJ: chế tác, bán sỉ và bán lẻ trang sức">PNJ</i> · DOJI · SJC'], ['rother', 'Bán lẻ chuyên ngành khác', 'Con Cưng · Uniqlo · Zara']];
+const REL = {tech: ['ict'], fmcg: ['food'], pharma: ['rpharma'], other: ['gold', 'rother']};
+const FIRM = {MSN: ['fmcg', 'food'], PNJ: ['other', 'dist', 'gold']};
 function structure(host) {
-  const n = (t, l, tag) => `<div class="rc-n"><b>${esc(t)}</b>${l ? `<span>${l}</span>` : ''}${tag ? `<em>${esc(tag)}</em>` : ''}</div>`;
   host.className = 'rc rc-map cl-wide-src';
   host.setAttribute('role', 'figure');
-  host.setAttribute('aria-label', 'Cấu trúc ngành bán lẻ: nguồn cung, phân phối, bán lẻ, người tiêu dùng');
+  host.setAttribute('aria-label', 'Bản đồ luồng hàng ngành bán lẻ: nguồn cung, phân phối, bán lẻ, người tiêu dùng');
+  const node = ([k, t, l], cls) => `<div class="rf-n ${cls}" data-k="${k}" tabindex="0"><b>${esc(t)}</b><span>${l}</span></div>`;
   host.innerHTML = `
-  <div class="rc-cols">
-    <section class="rc-col rc-sup"><h4>Nguồn cung</h4>
-      ${n('Công nghệ & điện máy', 'Apple · Samsung · LG')}
-      ${n('Hàng tiêu dùng', 'MCH · VNM · KDC · QNS · SAB', 'MSN: MCH sản xuất → WinCommerce bán lẻ')}
-      ${n('Dược phẩm', 'DHG · IMP · DBD')}
-      ${n('Vàng, đá quý & hàng khác', 'vàng nguyên liệu · đá quý · thời trang')}
-    </section>
-    <div class="rc-link" aria-hidden="true"><i></i></div>
-    <section class="rc-col rc-dis"><h4>Phân phối</h4>
-      <div class="rc-n rc-big">
-        <b>Nhà phân phối & bán buôn</b>
-        <ul><li>Nhập khẩu</li><li>Phân phối ICT <span>DGW · PET · Synnex FPT</span></li><li>Bán buôn & đại lý</li><li>Phân phối chuyên ngành <span>dược · hàng tiêu dùng</span></li></ul>
-      </div>
-      <div class="rc-n rc-craft"><b>Chế tác trang sức</b><span>PNJ tự chế tác trước khi bán lẻ</span></div>
-    </section>
-    <div class="rc-link" aria-hidden="true"><i></i></div>
-    <section class="rc-col rc-ret"><h4>Bán lẻ</h4>
-      ${n('ICT & điện máy', 'MWG · FRT')}
-      ${n('Thực phẩm & bách hóa', 'Bách Hóa Xanh · WinCommerce · Co.opmart')}
-      ${n('Dược phẩm', 'Long Châu · Pharmacity · An Khang')}
-      ${n('Vàng & trang sức', 'PNJ · DOJI · SJC')}
-      ${n('Bán lẻ chuyên ngành khác', 'Con Cưng · Uniqlo · Zara')}
-    </section>
+  <div class="rf-map">
+    <div class="rf-hd" style="grid-column:1">Nguồn cung</div><div class="rf-hd" style="grid-column:3">Phân phối</div><div class="rf-hd" style="grid-column:5">Bán lẻ</div><div class="rf-hd" style="grid-column:7">Người tiêu dùng</div>
+    <div class="rf-col rf-c1">${SUP.map(s => node(s, 'rf-sup')).join('')}</div>
+    <div class="rf-col rf-c2"><div class="rf-n rf-dis" data-k="dist" tabindex="0"><b>Nhà phân phối & bán buôn</b>
+      <div class="rf-g"><em>Nhập khẩu & phân phối ICT</em><span>DGW · PET · Synnex FPT</span></div>
+      <div class="rf-g"><em>Bán buôn & đại lý</em></div>
+      <div class="rf-g"><em>Phân phối chuyên ngành</em><span>dược phẩm · hàng tiêu dùng</span></div></div></div>
+    <div class="rf-col rf-c3">${RETL.map(s => node(s, 'rf-ret')).join('')}</div>
+    <div class="rf-col rf-c4"><div class="rf-n rf-cons" data-k="cons" tabindex="0"><b>Người tiêu dùng</b><span>Cá nhân · Hộ gia đình</span></div></div>
+    <svg class="rf-svg" aria-hidden="true"></svg>
   </div>
-  <div class="rc-direct"><span>Mua hàng trực tiếp từ nhà sản xuất, không qua nhà phân phối độc lập</span></div>
-  <div class="rc-foot">
-    <div class="rc-ch"><small>Kênh bán</small><span>Cửa hàng truyền thống</span><span>Chuỗi hiện đại</span><span>Website / App</span><span>Sàn TMĐT <i>Shopee · Lazada · TikTok Shop · Tiki</i></span></div>
-    <div class="rc-cons"><b>Người tiêu dùng</b><span>cá nhân, hộ gia đình</span></div>
-  </div>
-  <p class="rc-src">Nguồn: FinSuccess tổng hợp từ công bố doanh nghiệp. Sơ đồ cấp ngành, tên doanh nghiệp là đại diện; mũi tên không thể hiện quy mô luồng hàng.</p>`;
+  <div class="rf-ch"><small>Kênh bán hàng</small><span>Cửa hàng truyền thống</span><span>Chuỗi bán lẻ hiện đại</span><span>Website / App doanh nghiệp</span><span title="Shopee · Lazada · TikTok Shop · Tiki">Sàn thương mại điện tử</span></div>
+  <p class="rc-src">Nguồn: FinSuccess tổng hợp từ công bố doanh nghiệp. Sơ đồ minh họa luồng hàng hóa cấp ngành.</p>`;
+  const map = host.querySelector('.rf-map'), svg = host.querySelector('.rf-svg');
+  const N = k => map.querySelector(`[data-k="${k}"]`);
+  let seenHook = null;
+  const draw = () => {
+    if (getComputedStyle(svg).display === 'none') { seenHook?.(); return; }
+    const R = map.getBoundingClientRect(); if (!R.width) return;
+    const box = k => { const r = N(k).getBoundingClientRect(); return {l: r.left - R.left, r: r.right - R.left, t: r.top - R.top, b: r.bottom - R.top, y: (r.top + r.bottom) / 2 - R.top}; };
+    const D = box('dist'), C = box('cons');
+    const curve = (x1, y1, x2, y2) => { const dx = Math.max(12, (x2 - x1) * .55); return `M${x1.toFixed(1)} ${y1.toFixed(1)}C${(x1 + dx).toFixed(1)} ${y1.toFixed(1)} ${(x2 - dx).toFixed(1)} ${y2.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+    const P = [];  // [id, stage, d]
+    SUP.forEach(([k]) => { const b = box(k); P.push(['s-' + k, 0, curve(b.r + 2, b.y, D.l - 4, D.y)]); });
+    RETL.forEach(([k]) => { const b = box(k); P.push(['d-' + k, 1, curve(D.r + 2, D.y, b.l - 4, b.y)]); P.push(['c-' + k, 2, curve(b.r + 2, b.y, C.l - 4, C.y)]); });
+    // Luồng mua trực tiếp: dưới cột nguồn cung → chạy dưới khối phân phối → vào cạnh dưới cột bán lẻ (góc bo).
+    const s4 = box('other'), r5 = box('rother'), yb = Math.max(s4.b, D.b, r5.b) + 16, x0 = (s4.l + s4.r) / 2, x1 = r5.l + 22, rr = 8;
+    const by = `M${x0} ${s4.b + 2}V${yb - rr}Q${x0} ${yb} ${x0 + rr} ${yb}H${x1 - rr}Q${x1} ${yb} ${x1} ${yb - rr}V${r5.b + 5}`;
+    svg.setAttribute('viewBox', `0 0 ${R.width} ${R.height}`); svg.setAttribute('width', R.width); svg.setAttribute('height', R.height);
+    svg.innerHTML = `<defs><marker id="rfA" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#A0A8BA"/></marker>
+      <marker id="rfAa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5555B5"/></marker>
+      <marker id="rfAb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9298AD"/></marker></defs>
+      ${P.map(([id, st, d]) => `<path class="rf-p" data-p="${id}" style="--st:${st}" d="${d}" pathLength="1" marker-end="url(#rfA)"/><path class="rf-fl" data-p="${id}" style="--st:${st}" d="${d}" pathLength="1"/>`).join('')}
+      <g class="rf-by"><path class="rf-byp" d="${by}" marker-end="url(#rfAb)"/><path class="rf-hit" d="${by}"><title>Nhà bán lẻ mua hàng trực tiếp từ nhà sản xuất hoặc thương hiệu, không thông qua nhà phân phối độc lập.</title></path>
+      <text x="${(x0 + x1) / 2}" y="${yb - 5}" text-anchor="middle">Mua hàng trực tiếp</text></g>`;
+  };
+  // Hover: tập node + đường liên quan ở cấp nhóm ngành.
+  const ALLS = SUP.map(s => s[0]), ALLR = RETL.map(r => r[0]);
+  const relOf = k => {
+    if (REL[k]) { const rs = REL[k]; return {n: [k, 'dist', ...rs, 'cons'], p: ['s-' + k, ...rs.flatMap(r => ['d-' + r, 'c-' + r])]}; }
+    if (ALLR.includes(k)) { const ss = ALLS.filter(s => REL[s].includes(k)); return {n: [...ss, 'dist', k, 'cons'], p: [...ss.map(s => 's-' + s), 'd-' + k, 'c-' + k]}; }
+    if (k === 'dist') return {n: [...ALLS, 'dist', ...ALLR], p: [...ALLS.map(s => 's-' + s), ...ALLR.map(r => 'd-' + r)]};
+    if (k === 'cons') return {n: [...ALLR, 'cons'], p: ALLR.map(r => 'c-' + r)};
+    return null;
+  };
+  const mark = rel => {
+    map.classList.toggle('rf-on', !!rel);
+    map.querySelectorAll('[data-k]').forEach(n => n.classList.toggle('act', !!rel && rel.n.includes(n.dataset.k)));
+    svg.querySelectorAll('[data-p]').forEach(p => p.classList.toggle('act', !!rel && rel.p.includes(p.dataset.p)));
+  };
+  const pick = e => {
+    const f = e.target.closest?.('[data-firm]');
+    if (f) { const ks = FIRM[f.dataset.firm]; return mark({n: ks, p: []}); }
+    const n = e.target.closest?.('[data-k]'); mark(n ? relOf(n.dataset.k) : null);
+  };
+  map.addEventListener('pointerover', pick); map.addEventListener('focusin', pick);
+  map.addEventListener('pointerleave', () => mark(null)); map.addEventListener('focusout', () => mark(null));
+  draw();
+  if ('ResizeObserver' in window) { let w0 = 0, h0 = 0; new ResizeObserver(() => { const w = map.clientWidth, h = map.clientHeight; if (w && (Math.abs(w - w0) > 2 || Math.abs(h - h0) > 2)) { w0 = w; h0 = h; draw(); } seenHook?.(); }).observe(map); }
+  // Xuất hiện một lần khi cuộn tới (≤ 800 ms); prefers-reduced-motion: CSS hiện tĩnh ngay.
+  // Không dùng IntersectionObserver: khung bị dời DOM khi dựng tab nên IO không báo; kiểm vị trí khi cuộn/đổi cỡ, gỡ nghe sau lần đầu.
+  const seen = () => { if (host.classList.contains('rf-in')) return true; const r = map.getBoundingClientRect();
+    if (r.width && r.top < innerHeight * .85 && r.bottom > 0) { host.classList.add('rf-in'); draw(); removeEventListener('scroll', seen, true); return true; } return false; };
+  addEventListener('scroll', seen, {capture: true, passive: true}); seenHook = seen; seen();
 }
 
 /* ============ Dữ liệu ============ */
