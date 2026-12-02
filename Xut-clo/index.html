@@ -23,7 +23,7 @@
 <script src="app/chem-flow.js?v=ee65a3ebc0de" defer></script>
 <script src="app/chloralkali-chain.js?v=b118a33aeeb1" defer></script>
 <script src="app/chloralkali-chains.js?v=bb37f58d42c3" defer></script>
-<script src="app/chloralkali.js?v=713c0b3eb30d" defer></script>
+<script src="app/chloralkali.js?v=19db9c17f2c2" defer></script>
 <script src="../data/company-valuation.js?v=09567fd1d140" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
@@ -31,7 +31,7 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=8aa94d8239db">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-xaydung-chinh-sach"></script>
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-xutclo-chinh-sach"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -101,6 +101,7 @@
         <button class="tabbtn pp-tab active" type="button" role="tab" data-sub="p4" aria-selected="true"><span>01</span>P4 – Phospho</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="xut" aria-selected="false"><span>02</span>Xút (NaOH)</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="clo" aria-selected="false"><span>03</span>Clo & sản phẩm gốc clo</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>04</span>Chính sách</button>
       </div>
       <div class="pane-subpane pp-pane" id="xc-pp-p4" data-sub="p4">
         <header class="pp-head"><div><span class="pp-k">01</span><h2>P4 – Phospho</h2><p>Phốt pho vàng: điện, quặng apatit → lò điện, công suất → giá P4, xuất khẩu, chế biến tiếp.</p></div><span class="pp-asof" data-asof="p4"></span></header>
@@ -110,6 +111,22 @@
       </div>
       <div class="pane-subpane pp-pane" id="xc-pp-clo" data-sub="clo" hidden>
         <header class="pp-head"><div><span class="pp-k">03</span><h2>Clo & sản phẩm gốc clo</h2><p>Clo sinh cùng xút trong điện phân muối → sản phẩm gốc clo → sản lượng bán ra.</p></div><span class="pp-asof" data-asof="nghison"></span></header>
+      </div>
+      <div class="pane-subpane pp-pane" id="xc-pp-policy" data-sub="policy" hidden>
+        <header class="pp-head"><div><span class="pp-k">04</span><h2>Chính sách</h2><p>Điện, muối, quặng apatit, thuế xuất khẩu P4 và Luật Hóa chất: chính sách đánh vào đâu trong chuỗi giá trị.</p></div></header>
+        <div id="xc-policy" data-policy-layout data-no-fold>
+          <nav class="vp-subnav" id="vp-tabs"></nav>
+          <div class="vp-tabpane" data-pane="input" id="vp-pane-input"><aside class="vp-toc"></aside><div class="vp-mods">
+            <section class="vp-module" id="vp-m-1-1" data-mod="1.1" data-block-id="xc-cs-01" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+<section class="vp-module" id="vp-m-1-2" data-mod="1.2" data-block-id="xc-cs-02" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+<section class="vp-module" id="vp-m-1-3" data-mod="1.3" data-block-id="xc-cs-03" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+          </div></div>
+          <div class="vp-tabpane" data-pane="rules" id="vp-pane-rules"><aside class="vp-toc"></aside><div class="vp-mods">
+            <section class="vp-module" id="vp-m-2-1" data-mod="2.1" data-block-id="xc-cs-04" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+<section class="vp-module" id="vp-m-2-2" data-mod="2.2" data-block-id="xc-cs-05" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+<section class="vp-module" id="vp-m-2-3" data-mod="2.3" data-block-id="xc-cs-06" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+          </div></div>
+        </div>
       </div>
     </section>
   </section>
@@ -137,6 +154,9 @@
   </section>
 
 </div>
+<script src="../data/chloralkali-policy.js?v=e79f717feb92" defer></script>
+<script src="app/xc-policy.js?v=d8d205bb0ab1" defer></script>
+<link rel="stylesheet" href="app/xc-policy.css?v=0000da711019">
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/link-twin.js?v=87a83a6b7654" defer></script>
 </body>

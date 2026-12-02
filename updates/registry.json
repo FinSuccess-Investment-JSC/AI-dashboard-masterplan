@@ -9819,6 +9819,37 @@
    ]
   },
   {
+   "id": "chloralkali.policy",
+   "tier": "C",
+   "title": "Chính sách Xút – Clo: giá điện sản xuất (QĐ 2892/QĐ-BCT), hạn ngạch muối, DGC quặng apatit, thuế xuất khẩu P4 (NĐ 199/2025), Luật Hóa chất 69/2025/QH15",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 01/01/2027 thuế xuất khẩu P4 lên 15%; lần điều chỉnh giá điện tiếp theo; thông tư hạn ngạch muối 2027; kết luận điều tra khai trường 25 của DGC"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Bộ Công Thương",
+    "url": "https://moit.gov.vn/"
+   },
+   "where": {
+    "page": "Xut-clo/index.html",
+    "file": "data/chloralkali/policy.json",
+    "blocks": [
+     "xc-cs-01",
+     "xc-cs-02",
+     "xc-cs-03",
+     "xc-cs-04",
+     "xc-cs-05",
+     "xc-cs-06"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/chloralkali/policy.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_chloralkali_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
    "id": "aviation.valuation",
    "tier": "A",
    "title": "Hàng không: P/E, P/B, vốn hóa theo phiên, trung vị 5 năm (8 mã)",

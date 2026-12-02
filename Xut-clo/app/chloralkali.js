@@ -464,6 +464,7 @@ const p4yrs = kind => [...new Set(Object.keys(T[kind] || {}).map(k => k.split('|
 
 /* Ba tab theo sản phẩm; mỗi tab: hàng KPI → thanh luồng → Đầu vào / Sản xuất / Đầu ra (khâu trống tự bỏ). */
 const PIC = {
+  policy() { window.XcPolicy?.open(null); },  // 03/12/2026: tab Chính sách do app/xc-policy.js dựng
   p4() {
     const p = $('#xc-pp-p4'), M = D.p4?.monthly || [], lastM = M.at(-1);
     if (window.XcChains) XcChains.build('p4', p);  // 02/12/2026: sơ đồ chuỗi giá trị sản xuất đầu tab
@@ -514,7 +515,7 @@ const PIC = {
     dropEmptyStages(p); finish(p, 3);
   }
 };
-const SUB_ALIAS = {import: 'xut', capacity: 'xut', cost: 'xut', nghison: 'clo'};
+const SUB_ALIAS = {'chinh-sach': 'policy', import: 'xut', capacity: 'xut', cost: 'xut', nghison: 'clo'};
 // Thanh luồng và tiêu đề khâu (cùng .pp-flow/.pp-stage của Điện), 28/11/2026.
 function flow(p, key, steps) {
   const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Các khâu trong sub-tab');
