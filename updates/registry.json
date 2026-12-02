@@ -11034,6 +11034,37 @@
    "watch": [],
    "status": "manual",
    "manual": "Chính sách: cập nhật khi có văn bản mới hoặc khi người dùng nhắn"
+  },
+  {
+   "id": "livestock.policy-tab",
+   "tier": "C",
+   "title": "Chăn nuôi › Chính sách: thuế ngô, khô đậu, GTGT thức ăn, dịch tả heo châu Phi, thịt nhập khẩu, giết mổ TP.HCM",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của Chính phủ, Bộ Nông nghiệp và Môi trường, số liệu Hải quan, Thống kê"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Chan-nuoi/index.html",
+    "blocks": [
+     "cn-cs-01",
+     "cn-cs-02",
+     "cn-cs-03",
+     "cn-cs-04",
+     "cn-cs-05",
+     "cn-cs-06",
+     "cn-cs-07"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/livestock/policy.json (3 nhóm, 7 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_livestock_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
   }
  ]
 }
