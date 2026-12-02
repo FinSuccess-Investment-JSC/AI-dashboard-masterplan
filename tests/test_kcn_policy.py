@@ -1,5 +1,5 @@
-"""Chính sách ngành KCN: kiểm data/kcn-policy.js theo các tình huống nghiệm thu (02/12/2026)."""
-import json, subprocess, sys, unittest
+"""Chính sách ngành KCN (03/12/2026): bản build khớp nguồn, nhóm/module đúng khuôn Điện, trang gắn đủ file, registry khớp module."""
+import json, os, re, subprocess, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,53 +13,50 @@ def load():
 class KcnPolicy(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        cls.src = json.loads((ROOT / 'data/kcn/policy.json').read_text(encoding='utf-8'))
         cls.P = load()
-        cls.D = {d['id']: d for d in cls.P['docs']}
-        cls.T = {t['id']: t for t in cls.P['topics']}
 
-    def test_build_check(self):
-        r = subprocess.run([sys.executable, 'scripts/build_kcn_policy.py', '--check'], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+    def test_build_matches(self):
+        before = (ROOT / 'data/kcn-policy.js').read_bytes()
+        subprocess.run([sys.executable, str(ROOT / 'scripts/build_kcn_policy.py')], check=True, capture_output=True, env={**os.environ, 'PYTHONUTF8': '1'})
+        self.assertEqual(before, (ROOT / 'data/kcn-policy.js').read_bytes())
+        self.assertNotRegex(before.decode('utf-8'), r'\{[a-z_]+\}')
 
-    def test_five_stages_two_to_three_topics(self):
-        self.assertEqual([s['id'] for s in self.P['stages']], ['plan', 'land', 'infra', 'lease', 'tax'])
-        for s in self.P['stages']:
-            self.assertIn(sum(t['stage'] == s['id'] for t in self.P['topics']), (2, 3))
+    def test_groups_modules(self):
+        g = self.P['groups']
+        self.assertTrue(2 <= len(g) <= 4)
+        ids = [m['id'] for m in self.P['modules']]
+        self.assertTrue(5 <= len(ids) <= 10)
+        self.assertEqual(sorted(i for x in g for i in x['modules']), sorted(ids))
+        for m in self.P['modules']:
+            self.assertTrue(m['title'].endswith('?'))
+            self.assertRegex(m['insight'], r'\d')
+            self.assertTrue(m['viz'] and m['impacts'] and m['tickers'])
 
-    def test_ca1_payment_article_202(self):
-        t = self.T['l-tra-tien']
-        self.assertEqual(t['view'], 'payment')
-        self.assertIn(['ld2024', 'current', 'Điều 202'], t['docs'])
+    def test_us_tariff_and_land_dates(self):
+        t = next(m for m in self.P['modules'] if m['id'] == '2.1')['viz'][0]
+        vn = next(c for c in t['countries'] if c['c'] == 'Việt Nam')
+        self.assertEqual((vn['now'], vn['max'], vn['deal']), (12.5, 35, 20))
+        tl = next(m for m in self.P['modules'] if m['id'] == '3.2')['viz'][0]
+        d = {e['date'] for e in tl['events']}
+        self.assertTrue({'2027-07-01', '2028-01-01', '2026-11-21'} <= d)
+        self.assertEqual(tl['transition']['to'], '2027-12-31')
 
-    def test_ca2_dates(self):
-        ev = self.P['events']
-        jul = [e for e in ev if e['date'] == '2027-07-01']
-        self.assertEqual({e['docs'][0] for e in jul}, {'ld2026', 'kdbds2026'})
-        self.assertTrue(all(e['kind'] == 'effective' and e['lane'] == 'apply' for e in jul))
-        jan = [e for e in ev if e['date'] == '2028-01-01']
-        self.assertEqual(len(jan), 1); self.assertEqual(jan[0]['kind'], 'effective_special'); self.assertIn('giá đất', jan[0]['label'])
-        passed = [e for e in ev if e['date'] == '2026-11-21']
-        self.assertTrue(all(e['lane'] == 'doc' and e['kind'] == 'passed' for e in passed))
-        self.assertEqual(self.D['ld2026']['transition']['to'], '2027-12-31')
+    def test_project_status_follow_source(self):
+        ps = {p['key'] for p in json.loads((ROOT / 'data/kcn/project-status.json').read_text(encoding='utf-8'))['projects']}
+        ap = next(m for m in self.P['modules'] if m['id'] == '1.1')['viz'][0]['rows']
+        self.assertTrue(ap and all(r['key'] in ps for r in ap))
+        for r in ap:
+            if r['kind'] == 'start':
+                self.assertTrue(r['end'] and r['months'] > 0)
 
-    def test_ca3_audience(self):
-        inv_only = {t['id'] for t in self.P['topics'] if t['aud'] == ['investor']}
-        self.assertTrue(inv_only)
-        for t in self.P['topics']:
-            for a in t['aud']:
-                self.assertIn(a, t['records'])
-
-    def test_ca4_mou_example_keeps_nulls(self):
-        x = self.P['example_mou']
-        self.assertEqual(x['ticker'], 'SZC')
-        self.assertIsNone(x['ready_to_handover_ha'])
-        last = x['rows'][-1]
-        self.assertIsNone(last['contract_ha'])
-        self.assertGreater(last['mou_contract_ha'], 0)
-
-    def test_unverified_dates_stay_null(self):
-        for k in ('nq254', 'nd49'):
-            self.assertIsNone(self.D[k]['effective'])
+    def test_page_and_registry(self):
+        page = (ROOT / 'Bat-dong-san-KCN/index.html').read_text(encoding='utf-8')
+        for name in ('app/kcn-policy.js', 'app/kcn-policy.css', '../data/kcn-policy.js'):
+            self.assertIn(name, page)
+        reg = json.loads((ROOT / 'updates/registry.json').read_text(encoding='utf-8'))
+        item = next(i for i in reg['items'] if 'kcn-cs-01' in i.get('where', {}).get('blocks', []))
+        self.assertEqual({m['block'] for m in self.P['modules']}, set(item['where']['blocks']))
 
 
 if __name__ == '__main__':
