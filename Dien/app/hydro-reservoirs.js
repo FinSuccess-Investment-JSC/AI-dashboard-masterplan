@@ -31,7 +31,9 @@
   const refMonth = [...months].reverse().find(m => [...R.values()].filter(x => ok(x.m.get(m), 'level')).length >= .6 * R.size);
   const refY = +refMonth.slice(0, 4), refMM = refMonth.slice(5);
   const yrs = [refY - 5, refY - 4, refY - 3, refY - 2, refY - 1];
-  const lvl = (x, y, mm) => { const r = x.m.get(`${y}-${mm}`); return ok(r, 'level') ? r.level : null; };
+  // Chặn số vô lý (EVN có ngày gõ sai mực nước): ngoài [Hc − max(10, dải), Hdbt + max(5, dải/2)] thì bỏ tháng đó.
+  const sane = (x, v) => { const p = PRM[x.name]; if (!p || v == null) return v != null; const R = p.hdbt - p.hc; return v >= p.hc - Math.max(10, R) && v <= p.hdbt + Math.max(5, R / 2); };
+  const lvl = (x, y, mm) => { const r = x.m.get(`${y}-${mm}`); return ok(r, 'level') && sane(x, r.level) ? r.level : null; };
   const avg5 = (x, mm, y = refY) => { const v = [y - 5, y - 4, y - 3, y - 2, y - 1].map(k => lvl(x, k, mm)).filter(v => v != null); return v.length >= 3 ? mean(v) : null; };
   const pos = (x, h) => { const p = PRM[x.name]; return p && h != null ? (h - p.hc) / (p.hdbt - p.hc) * 100 : null; };
   const rows = [...R.values()].map(x => { const h = lvl(x, refY, refMM), a = avg5(x, refMM); return {...x, h, a, p: pos(x, h), pa: pos(x, a), d: h != null && a != null ? h - a : null}; });
