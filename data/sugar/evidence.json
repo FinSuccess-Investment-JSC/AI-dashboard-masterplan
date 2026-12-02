@@ -216,5 +216,16 @@
   "quote": "Diện tích vùng nguyên liệu mía vụ 2024-2025 đạt 31.599 ha – tăng 9% so với vụ 2023-2024",
   "status": "match",
   "note": ""
+ },
+ {
+  "block": "sugar-17",
+  "claim": "Hạn ngạch TRQ đường 2026: công bố 139.000 t; đấu giá 18/11/2026 phân giao 75.000 t (53,95%), 4 thương nhân trúng",
+  "value": "139.000 / 75.000 tấn",
+  "url": "https://moit.gov.vn/tin-tuc/thong-bao-ket-qua-phien-phan-giao-han-ngach-thue-quan-nhap-khau-duong-nam-2026-theo-phuong-thuc-dau-gia.html",
+  "opened_at": "2026-12-02",
+  "quote": "Tổng hạn ngạch công bố là 139.000 tấn. Lượng phân giao theo đấu giá là 75.000 tấn, tương đương 53,95%.",
+  "status": "match",
+  "correct_value": "",
+  "note": "Giá trúng thầu nằm trong file .docx đính kèm, chưa mở được"
  }
 ]

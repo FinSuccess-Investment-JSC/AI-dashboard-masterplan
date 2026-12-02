@@ -68,15 +68,17 @@
    "lastNote": "USDA PSD csv 06/10/2026: số niên vụ 2010/11–2025/26 không đổi; có thêm dự báo 2026/27 (sản lượng 1.350, nhập 825, tồn cuối 425 nghìn tấn) chưa thêm vào trang"
   },
   "sugar.crop": {
-   "lastAttempt": "2026-10-19T14:22:07+07:00",
+   "lastAttempt": "2026-12-02T13:03:12+07:00",
    "lastSuccess": "2026-10-19T14:22:07+07:00",
-   "lastNote": "Chưa có tổng kết niên vụ 2025/26; mía ép 13,586 triệu tấn đến 31/7 khớp (Dân trí 16/08); diện tích, giá mía bình quân 25/26 chưa có nguồn"
+   "lastNote": "Chưa có tổng kết niên vụ 2025/26; mía ép 13,586 triệu tấn đến 31/7 khớp (Dân trí 16/08); diện tích, giá mía bình quân 25/26 chưa có nguồn",
+   "lastError": "Không tìm được bài gốc Thuonghieucongluan qua tìm kiếm; chưa có số chốt vụ chính thức",
+   "attempts": 1
   },
   "sugar.company": {},
   "sugar.trade": {
-   "lastAttempt": "2026-10-06T16:22:10+07:00",
-   "lastSuccess": "2026-10-06T16:22:10+07:00",
-   "lastNote": "Rà trang chủ moit.gov.vn 06/10/2026: không thấy văn bản mới về hạn ngạch/HFCS/đường; không sửa trang"
+   "lastAttempt": "2026-12-02T13:03:12+07:00",
+   "lastSuccess": "2026-12-02T13:03:12+07:00",
+   "lastNote": "TRQ 2026: hạn ngạch 139.000 t, đấu giá 18/11/2026 phân giao 75.000 t (53,95%), 4 thương nhân (moit.gov.vn); giá trúng thầu chưa mở được file docx"
   },
   "bank.policy": {
    "lastAttempt": "2026-11-18T13:04:21+07:00",
@@ -296,9 +298,11 @@
    "lastNote": "Mở bài Drewry WCI 19/11/2026: tổng hợp 4.176 USD/FEU (-3%), NY 8.194, LA 7.026, Genoa 4.436, Rotterdam 3.496; khớp data/port-public-data.json (tuần 2026-11-19), không sửa trang."
   },
   "port.throughput": {
-   "lastAttempt": "2026-11-19T13:02:07+07:00",
+   "lastAttempt": "2026-12-02T13:03:12+07:00",
    "lastSuccess": "2026-11-19T13:02:07+07:00",
-   "lastNote": "moc.gov.vn 503; mở bản đăng lại thoibaotaichinhvietnam.vn (14/01/2026): chỉ là mục tiêu 2026 (122 triệu tấn, 9,1 triệu TEU), không có kỳ thực hiện mới; không sửa trang"
+   "lastNote": "moc.gov.vn 503; mở bản đăng lại thoibaotaichinhvietnam.vn (14/01/2026): chỉ là mục tiêu 2026 (122 triệu tấn, 9,1 triệu TEU), không có kỳ thực hiện mới; không sửa trang",
+   "lastError": "moc.gov.vn trả HTTP 503, chưa mở được nguồn",
+   "attempts": 1
   },
   "port.policy": {
    "lastAttempt": "2026-11-03T13:12:04+07:00",
@@ -306,9 +310,9 @@
    "lastNote": "Đã mở vanban.chinhphu.vn (trang 1 danh sách, mới nhất 118/2026/VBHN-TT-NHNN ngày 30/10/2026): không có văn bản mới về chủ đề này; chỉ quét trang 1. Không sửa trang."
   },
   "port.projects": {
-   "lastAttempt": "2026-11-13T13:02:36+07:00",
-   "lastSuccess": "2026-11-13T13:02:36+07:00",
-   "lastNote": "Mở gemadept.com.vn: tin mới nhất 20/08/2026, không có tiến độ/công suất mới cho Gemalink/Nam Đình Vũ; không sửa."
+   "lastAttempt": "2026-12-02T13:03:12+07:00",
+   "lastSuccess": "2026-12-02T13:03:12+07:00",
+   "lastNote": "Mở gemadept.com.vn và baodautu 10/04/2026: không có tiến độ mới xác minh được; Cần Giờ chưa xác nhận khởi công. Bảng cg-42 giữ nguyên"
   },
   "port.hot-topics": {
    "lastAttempt": "2026-12-01T13:02:41+07:00",
@@ -709,9 +713,9 @@
    "lastNote": "Mở TBTCVN 11/11/2026: thêm mốc 05/11 = 717.161,3 tỷ, 74,37% KH (bảng WEEK + evidence); mốc 31/10 đã có (TBTCVN 03/11)."
   },
   "construction.province-index-bot": {
-   "lastAttempt": "2026-11-18T13:04:21+07:00",
-   "lastSuccess": "2026-11-18T13:04:21+07:00",
-   "lastNote": "Mở hhv.com.vn: bản tin mới nhất Q3/2026 (30/10/2026) và chỉ số Bắc Ninh Q3/2026 đã có trên trang; chưa có Q4"
+   "lastAttempt": "2026-12-02T13:03:12+07:00",
+   "lastSuccess": "2026-12-02T13:03:12+07:00",
+   "lastNote": "Mở hhv.com.vn bản tin IR Q3/2026 (30/10/2026, PDF): số 9T2026 đã có trong trang; chỉ số giá Bắc Ninh chưa kiểm"
   },
   "insurance.wi.ratio": {
    "lastAttempt": "2026-12-02T09:17:46+07:00",
@@ -6798,17 +6802,6 @@
    "signals": []
   },
   {
-   "id": "port.projects",
-   "tier": "C",
-   "title": "Dự án cảng mới: Lạch Huyện, Nam Đình Vũ, Gemalink, Cái Mép Hạ, Cần Giờ, Liên Chiểu, Long Thành",
-   "since": "2026-11-16T14:15:18+07:00",
-   "reasons": [
-    "lịch 16/11 07:00",
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "construction.prices",
    "tier": "C",
    "title": "Giá vật liệu tại công trình: thép, xi măng, đá, cát (phía Nam)",
@@ -6951,33 +6944,6 @@
      "what": "Tăng tốc giải ngân vốn đầu tư công - Báo Điện Biên Phủ — https://news.google.com/rss/articles/CBMikgFBVV95cUxNRThlRkx4cjNoS0dRQW5YVUVQbmJXRVRxUXFpbjhVWDhMZFFyTDl2dzJoT0diXzd4eWtwbEpKd2trZjE0aTZFdlJiMlItYUw0dEozNnRDZ3BhWVkxN1ZqbzdONmdUQ0F0azJMUEo2c0h0TC13MWdtX1hzTHNkNEE4LTVwZ1RnQWFKTVlVWi1vWE55Zw?oc=5"
     }
    ]
-  },
-  {
-   "id": "sugar.trade",
-   "tier": "C",
-   "title": "Nhập lậu ước tính, HFCS, hạn ngạch thuế quan, mốc chính sách",
-   "since": "2026-11-19T00:37:59+07:00",
-   "reasons": [
-    "watcher báo có công bố mới"
-   ],
-   "signals": [
-    {
-     "watcher": "moit.sugar-trq",
-     "seenAt": "2026-11-19T00:37:59+07:00",
-     "what": "Thông báo kết quả Phiên phân giao hạn ngạch thuế quan nhập khẩu đường năm 2026 theo phương thức đấu giá — /tin-tuc/thong-bao-ket-qua-phien-phan-giao-han-ngach-thue-quan-nhap-khau-duong-nam-2026-theo-phuong-thuc-dau-gia.html"
-    }
-   ]
-  },
-  {
-   "id": "construction.province-index-bot",
-   "tier": "C",
-   "title": "Chỉ số giá XD Bắc Ninh; BOT HHV theo quý",
-   "since": "2026-11-19T14:55:14+07:00",
-   "reasons": [
-    "lịch 19/11 13:00",
-    "lịch 20/11 13:00"
-   ],
-   "signals": []
   },
   {
    "id": "sugar.ai.cycle",
@@ -8304,5 +8270,5 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-02T09:17:46+07:00"
+ "updatedAt": "2026-12-02T13:03:12+07:00"
 }
