@@ -379,6 +379,9 @@ window.PKG = {
         {q: 'Nhà ga SCSC xử lý bao nhiêu, thu bao nhiêu trên mỗi tấn?', id: 'rf-q-scs', meta: 'tấn · nghìn đ/tấn', take: ['hk-52', 'hk-53']},
         {stage: 'out'},
         {q: 'Doanh nghiệp dịch vụ sân bay tăng trưởng ra sao?', id: 'rf-q-svc', meta: 'tỷ đồng, % · BCTC hợp nhất quý', take: ['hk-54']}]},
+      // 02/12/2026: Chính sách là sub-tab cuối Bức tranh ngành (theo Điện), dựng bởi app/aviation-policy.js từ data/aviation-policy.js; link cũ ?section=policy, #mt4 tự về đây (pkg-frame ALIAS/SECTION).
+      {k: 'policy', t: 'Chính sách', d: 'Thuế nhiên liệu, giá vé, Long Thành, miễn thị thực: chính sách nào đổi chi phí, sản lượng và doanh thu của hãng bay, cảng.', asof: () => window.AVIATION_POLICY?.as_of || null, items: [
+        {html: () => { const d = document.createElement('div'); d.id = 'aviation-policy'; window.HK_POLICY_MOUNT?.(d); return d; }}]},
     ]},
     mt14: {title: 'Tài chính ngành', subs: [
       {k: 'sector', t: 'Tài chính ngành', d: 'Rổ doanh nghiệp theo dõi (mặc định cả 8 mã: hãng bay, cảng, nhà ga hàng hóa, dịch vụ sân bay): nhóm nào kéo lợi nhuận, chuyển lợi nhuận thành tiền, đầu tư và cần thêm vốn; bấm xuống từng mã.', items: [
