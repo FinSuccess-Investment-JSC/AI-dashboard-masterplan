@@ -491,7 +491,12 @@ function buildPicture() {
   if (polPane && ps) { const sp = el('section', 'section of-section dk-picture'); const p = el('div', 'pp-pane of-pane dk-pol'); p.id = 'of-mt2-policy';
     const d = asOf(ps.asof || {});
     p.append(el('header', 'pp-head', `<div><h2>${ps.t}</h2><p>${ps.goal}</p></div><span class="pp-asof">${d ? 'Dữ liệu mới nhất: ' + d : ''}</span>`));
-    sp.append(p); buildPolicy(p, polPane); polPane.replaceChildren(sp); }
+    sp.append(p);
+    if (window.OilPolicy) {  // 02/12/2026: tab Chính sách theo flow Điện (app/oil-policy.js); khối văn bản cũ giữ trong #dk-old-policy (ẩn) cho oil-legal.js
+      const host = el('div'); host.id = 'oil-policy'; host.dataset.mounted = '1'; p.append(host);
+      const old = el('div'); old.id = 'dk-old-policy'; old.hidden = true; [...polPane.children].forEach(n => old.append(n)); p.append(old);
+      polPane.replaceChildren(sp); window.OilPolicy.mount(host);
+    } else { buildPolicy(p, polPane); polPane.replaceChildren(sp); } }
 }
 
 // 07 Chính sách: dời 6 sub-tab văn bản của tab Chính sách cũ (#mt4, khung tạm buildTab) vào thanh con .pp-subnav.
