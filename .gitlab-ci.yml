@@ -6,7 +6,7 @@
 #   GITHUB_PUSH_KEY     (File, tùy chọn) khóa deploy có quyền ghi repo GitHub AI-dashboard-masterplan.
 #   GITHUB_REPO_URL     (tùy chọn) git@github.com:FinSuccess-Investment-JSC/AI-dashboard-masterplan.git
 #                       Có hai biến này thì sau khi lưu, đẩy thêm sang GitHub → GitHub Pages tự build (website giữ link cũ).
-#   BIZMAP_API_KEY, ZALO_OA_TOKEN, ZALO_USER_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+#   BIZMAP_API_KEY (nguồn Bizmap; thiếu thì bỏ qua nguồn này)
 # Lịch (CI/CD → Schedules, múi giờ Asia/Ho_Chi_Minh):
 #   "30 7 * * *"  biến SLOT=am      "30 15 * * *"  biến SLOT=pm
 # Chạy tay: Run pipeline, tùy chọn FORCE_RELEASE=true, JOB=hydro (chụp hồ thủy điện EVN).
