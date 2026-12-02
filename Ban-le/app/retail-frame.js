@@ -1,6 +1,6 @@
 /* Bán lẻ & tiêu dùng · khung 4 tab theo mẫu Điện (26/11/2026), dựng từ khung Thủy sản (Thuy-san/app/seafood-frame.js).
    Tab lớn: Tổng quan ngành (#mt1: 00 Bản đồ ngành · 01 Chuỗi giá trị theo loại hình doanh nghiệp · 02 Triển vọng; bỏ Mô hình kiếm tiền, Vị trí chu kỳ 27/11/2026; Bản tin dữ liệu ở đầu)
-          · Bức tranh ngành (#mt2: 01 Toàn ngành · 02 Bán lẻ hiện đại & điện máy · 03 Trang sức · 04 Hàng tiêu dùng nhanh · 05 Mạng lưới bán lẻ · 06 Chính sách & thuế)
+          · Bức tranh ngành (#mt2: 01 Toàn ngành · 02 Bán lẻ hiện đại & điện máy · 03 Trang sức · 04 Hàng tiêu dùng nhanh · 05 Mạng lưới bán lẻ · 06 Chính sách)
           · Tài chính ngành (#mt14: 01 Tài chính ngành · 02 Doanh nghiệp niêm yết · 03 Định giá)
           · Chủ đề nóng (#mt7, giữ research-editorial; mỗi chủ đề thêm dòng mô hình bị tác động, chỉ báo xác nhận, link chart).
    Sữa, Bia, Ô tô – Xe máy tách thành dashboard riêng (Sua/, Bia/, O-to-xe-may/) 26/11/2026; ?sub=durable cũ → Trang sức.
@@ -86,8 +86,8 @@ const TREE = {
       {q: 'Số Bizmap ghi nhận lệch bao nhiêu so với số doanh nghiệp công bố?', id: 'rf-q-net-official', meta: 'số công bố dùng cho doanh thu/cửa hàng · Bizmap dùng cho phân bố địa lý', take: ['bl-73']},
       {q: 'Mạng lưới đang mở rộng thế nào?', id: 'rf-q-net-hist', meta: 'ảnh chụp hằng tuần · điểm mới ghi nhận chưa chắc là cửa hàng mới khai trương', take: ['bl-77']},
     ]},
-    // 01/12/2026: Policy Monitor (app/policy-monitor.js + app/retail-policy.js) dựng 6 module 6.1–6.6 vào chỗ chứa này từ data/retail-policy.js.
-    {k: 'policy', t: 'Chính sách & thuế', d: 'Cơ chế chính sách → thông số điều tiết → trước và sau → phạm vi áp dụng → lộ trình hiệu lực → dữ liệu theo dõi. Bấm một nhóm ở 6.1 để lọc cả tab.', items: [
+    // 02/12/2026: flow Chính sách của Điện (app/retail-policy.js): 3 nhóm × 3 module câu hỏi dựng vào chỗ chứa này từ data/retail-policy.js.
+    {k: 'policy', t: 'Chính sách', d: 'Chính sách đi vào ngành qua ba cửa: cầu và giá bán, kênh bán và cạnh tranh, chi phí và điều kiện kinh doanh.', items: [
       {host: 'rf-pm-host', id: 'rf-pm-root'},
     ]},
   ]},
@@ -120,7 +120,7 @@ function topicLinks() {
   const T = {
     'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
     'bhx': ['Doanh thu (số cửa hàng × doanh thu/cửa hàng), chi phí bán hàng, biên ròng MWG, FRT, MSN', 'Số cửa hàng mở mới quý IV, doanh thu/cửa hàng, tỷ lệ cửa hàng mới hòa vốn', [['#rf-q-stores', 'Mạng lưới & năng suất']]],
-    'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#pm-v-ecom', 'Luật TMĐT (1/7/2026)']]],
+    'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#rp-m-2-3', 'Luật TMĐT (1/7/2026)']]],
   };
   $$('[data-block-id^="bl-t"]').forEach(card => {
     if (card.querySelector('.rf-topic')) return;
