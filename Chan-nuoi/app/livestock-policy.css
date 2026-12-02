@@ -1,0 +1,91 @@
+/* Chăn nuôi · Bức tranh ngành › Chính sách. Chỉ áp trong #livestock-policy; màu theo brand (navy/teal/xám), có chế độ tối. */
+#livestock-policy{--sp-navy:#1D2678;--sp-blue:#2938A8;--sp-teal:#59C5C8;--sp-ink:#303540;--sp-muted:#64748B;--sp-line:#E3E7F0;--sp-soft:#F5F7FC;--sp-card:#fff;--sp-neg:#B3303F;--sp-pos:#1F7A4D;font-variant-numeric:tabular-nums;color:var(--sp-ink)}
+html[data-theme="dark"] #livestock-policy{--sp-navy:#C7CDF5;--sp-blue:#9FA9F0;--sp-ink:#F5F5F5;--sp-muted:#A3A3A3;--sp-line:#2A2A2A;--sp-soft:#1F1F1F;--sp-card:#161616;--sp-neg:#F08A93;--sp-pos:#4FD69C}
+#livestock-policy .sp-groups{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#livestock-policy .sp-groups button{font:600 13.5px Inter,system-ui,sans-serif;padding:9px 14px;border:1px solid var(--sp-line);border-radius:999px;background:var(--sp-card);color:var(--sp-ink);cursor:pointer}
+#livestock-policy .sp-groups button[aria-selected="true"]{background:var(--sp-navy);border-color:var(--sp-navy);color:#fff}
+html[data-theme="dark"] #livestock-policy .sp-groups button[aria-selected="true"]{color:#0A0A0A}
+#livestock-policy .sp-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+#livestock-policy .sp-toc{position:sticky;top:12px}
+#livestock-policy .sp-toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#livestock-policy .sp-toc a{display:flex;gap:8px;font:500 13px/1.35 Inter,system-ui,sans-serif;padding:9px 11px;border:1px solid var(--sp-line);border-radius:10px;background:var(--sp-card);color:var(--sp-ink);text-decoration:none}
+#livestock-policy .sp-toc a span{font-weight:700;color:var(--sp-blue);flex:none}
+#livestock-policy .sp-toc a.active{border-color:var(--sp-blue);background:var(--sp-soft);box-shadow:inset 3px 0 0 var(--sp-blue)}
+#livestock-policy .sp-mods{display:flex;flex-direction:column;gap:16px;min-width:0}
+#livestock-policy .sp-module{background:var(--sp-card);border:1px solid var(--sp-line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,64,.04);min-width:0;scroll-margin-top:70px}
+#livestock-policy .sp-mh{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px}
+#livestock-policy .sp-code{flex:none;padding:2px 8px;border-radius:7px;background:var(--sp-soft);color:var(--sp-blue);font:700 12px Inter,sans-serif;margin-top:3px}
+#livestock-policy .sp-title{margin:0;flex:1 1 300px;font:700 18px/1.35 Inter,system-ui,sans-serif;color:var(--sp-navy);background:none!important;padding:0!important;box-shadow:none!important;border:0!important}
+#livestock-policy .sp-badge{padding:2px 9px;border-radius:999px;background:#FFF3C4;color:#7A5B00;font:600 11.5px Inter,sans-serif}
+#livestock-policy .sp-concl{margin:10px 0 14px;padding:10px 14px;border-left:4px solid var(--sp-teal);background:var(--sp-soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.6}
+#livestock-policy .sp-vis{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:0 0 12px}
+#livestock-policy .sp-vis.sp-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#livestock-policy .sp-viz{margin:0;padding:0;position:relative;min-width:0}
+#livestock-policy .sp-viz .chart-title{font:700 14px Inter,sans-serif;color:var(--sp-navy)}
+#livestock-policy .sp-viz .chart-sub{font-size:12.5px;color:var(--sp-muted);margin:2px 0 8px}
+#livestock-policy .sp-chart{width:100%;min-height:120px}
+#livestock-policy .sp-chart svg{display:block;max-width:100%;overflow:visible}
+#livestock-policy .sp-cchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0;font-size:12px;color:var(--sp-muted)}
+#livestock-policy .sp-cchips b{color:var(--sp-navy)}
+#livestock-policy .sp-src{margin-top:8px;text-align:right;font-size:11.5px;color:var(--sp-muted)}
+#livestock-policy .sp-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--sp-muted)}
+#livestock-policy .sp-legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;background:var(--c,#999);border-radius:3px}
+#livestock-policy .sp-legend i.k-line{height:3px;vertical-align:3px;border-radius:2px;width:16px}
+#livestock-policy .sp-legend i.k-dash{height:0;width:16px;background:none;border-top:2px dashed var(--c);border-radius:0;vertical-align:3px}
+#livestock-policy .sp-legend i.k-band{background:rgba(89,197,200,.25);border:1px solid var(--sp-teal)}
+#livestock-policy .sp-legend i.k-dot{border-radius:50%}
+#livestock-policy .sp-legend i.k-ring{background:#fff;border:2.5px solid var(--c);border-radius:50%;box-sizing:border-box}
+#livestock-policy svg text{font-family:Inter,system-ui,sans-serif;fill:var(--sp-ink)}
+#livestock-policy svg .ax,#livestock-policy svg .mkl,#livestock-policy svg .tdl,#livestock-policy svg .nowl{font-size:11px;fill:var(--sp-muted)}
+#livestock-policy svg .lb{font-size:12.5px;font-weight:600}
+#livestock-policy svg .vl,#livestock-policy svg .cvl,#livestock-policy svg .pvl,#livestock-policy svg .inl{font-size:11.5px;font-weight:700}
+#livestock-policy svg .inl{fill:#fff}
+#livestock-policy svg .bl{font-size:11.5px;font-weight:600;fill:var(--sp-blue)}
+#livestock-policy svg .tkl{font-size:12.5px;font-weight:700;fill:var(--sp-navy)}
+#livestock-policy svg .tll{font-size:12px}
+#livestock-policy svg .nowl{fill:#D83A4A;font-weight:700}
+#livestock-policy svg .gl{stroke:var(--sp-line);stroke-width:1}
+#livestock-policy svg .axl{stroke:var(--sp-muted);stroke-width:1}
+#livestock-policy svg .axb{stroke:var(--sp-line);stroke-width:3;stroke-linecap:round}
+#livestock-policy svg .band{fill:rgba(89,197,200,.18)}
+#livestock-policy svg .mk{stroke:var(--sp-muted);stroke-width:1;stroke-dasharray:3 3}
+#livestock-policy svg .now{stroke:#D83A4A;stroke-width:2}
+#livestock-policy svg .pill{fill:var(--sp-card);stroke:var(--sp-line)}
+#livestock-policy .sp-dchips,#livestock-policy .sp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+#livestock-policy .sp-dc{display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border-radius:999px;font:500 12px Inter,sans-serif;border:1px solid var(--sp-line);cursor:help;background:var(--sp-soft);color:var(--sp-muted)}
+#livestock-policy .sp-dc small{font-size:11.5px;opacity:.85}
+#livestock-policy .sp-dc.d-up{background:#E6F6EE;color:#17663F;border-color:#BFE5D0}
+#livestock-policy .sp-dc.d-down{background:#FCE8EA;color:#9A2634;border-color:#F3C3C9}
+html[data-theme="dark"] #livestock-policy .sp-dc.d-up{background:#12281E;color:#7FE0B0;border-color:#1F4A35}
+html[data-theme="dark"] #livestock-policy .sp-dc.d-down{background:#2C1317;color:#F2A0A8;border-color:#5A2830}
+#livestock-policy .sp-chan{padding:3px 9px;border-radius:999px;background:var(--sp-soft);color:var(--sp-blue);font:500 12px Inter,sans-serif;border:1px solid var(--sp-line)}
+#livestock-policy .sp-sep{flex:1 0 12px}
+#livestock-policy .sp-chip{padding:3px 9px;border-radius:7px;font:700 12px Inter,sans-serif;background:var(--sp-soft);color:var(--sp-navy);border:1px solid var(--sp-line);cursor:help}
+#livestock-policy .sp-chip.t-direct{background:var(--sp-navy);color:#fff;border-color:var(--sp-navy)}
+html[data-theme="dark"] #livestock-policy .sp-chip.t-direct{color:#0A0A0A}
+#livestock-policy .sp-chip.t-potential{border-style:dashed}
+#livestock-policy .sp-detail{margin-top:8px;border:1px solid var(--sp-line);border-radius:10px;padding:0 12px}
+#livestock-policy .sp-detail summary{cursor:pointer;padding:10px 0;font:600 13px Inter,sans-serif;color:var(--sp-blue)}
+#livestock-policy .sp-detail-b{padding-bottom:10px;font-size:13px;line-height:1.65}
+#livestock-policy .sp-detail-b p{margin:6px 0}
+#livestock-policy .sp-dirs .d-up b{color:var(--sp-pos)}
+#livestock-policy .sp-dirs .d-down b{color:var(--sp-neg)}
+#livestock-policy .sp-kv{margin:8px 0}
+#livestock-policy .sp-kv dt{font-weight:700;color:var(--sp-navy);margin-top:8px}
+#livestock-policy .sp-kv dd{margin:2px 0 0;color:var(--sp-muted)}
+#livestock-policy .sp-who,#livestock-policy .sp-srcs{color:var(--sp-muted)}
+#livestock-policy .sp-detail-b a{color:var(--sp-blue)}
+@media (max-width:900px){
+  #livestock-policy .sp-layout{grid-template-columns:1fr}
+  #livestock-policy .sp-toc{position:static;overflow-x:auto;padding-bottom:4px}
+  #livestock-policy .sp-toc ol{flex-direction:row}
+  #livestock-policy .sp-toc a{flex:none;white-space:nowrap}
+  #livestock-policy .sp-vis.sp-two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){
+  #livestock-policy .sp-module{padding:14px 12px}
+  #livestock-policy .sp-title{font-size:16px}
+}
+#livestock-policy .sp-pit{margin:8px 0;padding:8px 12px;border-left:3px solid #D9A400;background:var(--sp-soft);border-radius:0 8px 8px 0}
+#livestock-policy .sp-chip.t-indirect{background:var(--sp-soft);color:var(--sp-navy)}
+#livestock-policy svg .tip{cursor:help}
