@@ -169,6 +169,11 @@ html.fs-zoom-lock{overflow:hidden}
     const src=line&&line.querySelector('a');
     return {title,period,source:clean(src&&src.textContent)};
   }
+  // Dòng "Nguồn: …" của card (ngành dựng bằng .pw-src, Stock dựng bằng .chart-source…): chuyển xuống chân khung ảnh.
+  function cardSource(card){
+    const n=[...card.querySelectorAll('.pw-src,.source-note,.chart-source,.srcrow')].find(x=>!x.closest('.fs-share-modal')&&/Nguồn\s*:/i.test(x.textContent));
+    return n?clean(n.textContent).replace(/\s*fisc\.vn\s*$/i,''):'';
+  }
   function pageUrl(){return location.origin+location.pathname+location.hash}
   function caption(p,c,url){
     const head=(p.ticker?p.ticker+' — ':'')+p.name;
@@ -210,7 +215,7 @@ html.fs-zoom-lock{overflow:hidden}
     card.classList.add('fs-per-shot'); // thanh Chu kỳ/Số kỳ đang thu vào icon lịch: hiện tạm để ảnh vẫn có
     const selects=[...card.querySelectorAll('select')].map(el=>({text:el.selectedOptions[0]?el.selectedOptions[0].textContent:'',cs:getComputedStyle(el),w:el.offsetWidth,h:el.offsetHeight}));
     try{
-      return await h2c(card,{backgroundColor:'#ffffff',scale,useCORS:true,logging:false,onclone:(doc,node)=>{node.style.border='0';node.style.boxShadow='none';node.style.padding='4px';node.style.background='#fff';node.classList.add('fs-shot-clean');const st=doc.createElement('style');st.textContent='.fs-shot-clean,.fs-shot-clean *{background-image:none!important}.fs-shot-clean::before,.fs-shot-clean::after{display:none!important}';doc.head.append(st);
+      return await h2c(card,{backgroundColor:'#ffffff',scale,useCORS:true,logging:false,onclone:(doc,node)=>{node.style.border='0';node.style.boxShadow='none';node.style.padding='4px';node.style.background='#fff';node.classList.add('fs-shot-clean');const st=doc.createElement('style');st.textContent='.fs-shot-clean,.fs-shot-clean *{background-image:none!important}.fs-shot-clean::before,.fs-shot-clean::after{display:none!important}'+(cardSource(card)?'.fs-shot-clean :is(.pw-src,.source-note,.chart-source,.srcrow){display:none!important}':'');doc.head.append(st);
         // Giữ thanh Chu kỳ / Số kỳ; bỏ cụm nút Trục.
         node.querySelectorAll('span').forEach(x=>{if(!x.children.length&&x.textContent.trim()==='Trục'&&x.parentElement)x.parentElement.remove()});
         // html2canvas vẽ <select> lệch chữ: thay bằng ô tĩnh cùng kích thước, chữ căn giữa dọc.
@@ -259,11 +264,22 @@ html.fs-zoom-lock{overflow:hidden}
       sg.rowH=[...Array(rows)].map((_,r)=>Math.max(...sg.cells.slice(r*gc,r*gc+gc).map(c=>c.h+c.nh)));
       sg.h=sg.rowH.reduce((a,b)=>a+b,0)+(rows-1)*gap;
     });
-    const CW=totalW+pad*2,CH=pad*2+Math.round(cw*0.014)+headH+segs.reduce((a,s)=>a+s.h,0)+Math.max(0,segs.length-1)*gap;
+    // Khung thương hiệu (03/12/2026): vạch navy trên cùng, logo + tên dashboard, nội dung, chân khung: nguồn bên trái · FinSuccess Research bên phải.
+    const lg=await loadLogo(),barH=Math.max(6,Math.round(cw*0.008)),logoH=Math.round(cw*0.05),logoW=lg?Math.round(logoH*lg.width/lg.height):Math.round(logoH*3.4);
+    const hdrH=Math.round(logoH+pad*0.95),ff=Math.max(12,Math.round(cw*0.019));
+    const srcs=[...new Set(charts.map(b=>(b.src||'').replace(/^\s*Nguồn\s*:\s*/i,'').trim()).filter(Boolean))];
+    tmp.font=`500 ${ff}px ${FONT}`;const srcLines=srcs.length?wrapLines(tmp,'Nguồn: '+srcs.join('; '),totalW*0.64,3):[];
+    const footH=Math.round(Math.max(srcLines.length,2)*ff*1.45+pad*0.9);
+    const CW=totalW+pad*2,CH=Math.round(barH+hdrH+pad*0.5+headH+segs.reduce((a,s)=>a+s.h,0)+Math.max(0,segs.length-1)*gap+pad*0.6+footH);
     const content=document.createElement('canvas');content.width=CW;content.height=CH;const ctx=content.getContext('2d');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,CW,CH);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
-    let y=pad;if(head.length){ctx.fillStyle=NAVY;ctx.font=`700 ${headF}px ${FONT}`;ctx.textBaseline='top';head.forEach(l=>{ctx.fillText(l,pad,y);y+=headF*1.3});y+=gap*0.6}
-    const lg=await loadLogo();
+    ctx.fillStyle=NAVY;ctx.fillRect(0,0,CW,barH);
+    const ly=barH+Math.round(pad*0.45);
+    if(lg)ctx.drawImage(lg,pad,ly,logoW,logoH);else{ctx.fillStyle=NAVY;ctx.font=`800 ${Math.round(logoH*0.7)}px ${FONT}`;ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillText('FinSuccess',pad,ly+logoH/2)}
+    ctx.save();ctx.fillStyle=MUTED;ctx.font=`600 ${Math.round(cw*0.021)}px ${FONT}`;ctx.textAlign='right';ctx.textBaseline='middle';
+    {let nm=(p.ticker?p.ticker+' · ':'')+(p.name||'');while(nm.length>8&&ctx.measureText(nm).width>totalW-logoW-pad)nm=nm.slice(0,-2);ctx.fillText(nm,CW-pad,ly+logoH/2)}ctx.restore();
+    ctx.fillStyle=LINE;ctx.fillRect(pad,barH+hdrH,totalW,Math.max(2,Math.round(cw*0.0016)));
+    let y=barH+hdrH+Math.round(pad*0.5);if(head.length){ctx.fillStyle=NAVY;ctx.font=`700 ${headF}px ${FONT}`;ctx.textBaseline='top';ctx.textAlign='left';head.forEach(l=>{ctx.fillText(l,pad,y);y+=headF*1.3});y+=gap*0.6}
     segs.forEach(sg=>{
       if(sg.type==='text'){
         ctx.fillStyle=TEAL;ctx.fillRect(pad,y,Math.max(4,textF*0.12),Math.max(8,sg.h-textF*0.2));
@@ -277,10 +293,11 @@ html.fs-zoom-lock{overflow:hidden}
       });
       y+=sg.h+gap;
     });
-    // Nhận diện ở chân ảnh, góc phải (nguồn dữ liệu nằm ở góc trái trong từng chart).
-    {const fs=Math.max(14,Math.round(cw*0.022)),tail='  ·  '+(p.ticker?p.ticker+'  ·  ':'')+'fisc.vn';ctx.save();ctx.textBaseline='bottom';ctx.textAlign='left';
-     ctx.font=`500 ${fs}px ${FONT}`;const tw=ctx.measureText(tail).width;ctx.font=`800 ${fs}px ${FONT}`;const bw=ctx.measureText('FinSuccess').width,x0=CW-pad-tw-bw,yb=CH-pad*0.3;
-     ctx.fillStyle=NAVY;ctx.fillText('FinSuccess',x0,yb);ctx.font=`500 ${fs}px ${FONT}`;ctx.fillStyle=MUTED;ctx.fillText(tail,x0+bw,yb);ctx.restore();}
+    // Chân khung: nguồn dữ liệu góc trái, nhận diện góc phải.
+    {const fy=CH-footH;ctx.fillStyle=LINE;ctx.fillRect(pad,fy,totalW,Math.max(2,Math.round(cw*0.0016)));ctx.save();ctx.textBaseline='top';ctx.textAlign='left';ctx.fillStyle=MUTED;ctx.font=`500 ${ff}px ${FONT}`;
+     srcLines.forEach((l,i)=>ctx.fillText(l,pad,fy+pad*0.35+i*ff*1.45));
+     ctx.textAlign='right';ctx.fillStyle=NAVY;ctx.font=`800 ${Math.round(ff*1.15)}px ${FONT}`;ctx.fillText('FinSuccess Research',CW-pad,fy+pad*0.35);
+     ctx.fillStyle=MUTED;ctx.font=`500 ${Math.round(ff*0.85)}px ${FONT}`;ctx.fillText('fisc.vn · Tổng hợp có sự hỗ trợ của AI',CW-pad,fy+pad*0.35+ff*1.45);ctx.restore();}
     if(ratio==='fit')return content;
     const R=RATIOS[ratio],cv=document.createElement('canvas');cv.width=R.w;cv.height=R.h;const c2=cv.getContext('2d');c2.fillStyle='#fff';c2.fillRect(0,0,R.w,R.h);
     const s=Math.min(R.w/CW,R.h/CH);c2.imageSmoothingEnabled=true;c2.imageSmoothingQuality='high';c2.drawImage(content,(R.w-CW*s)/2,(R.h-CH*s)/2,CW*s,CH*s);return cv;
@@ -391,7 +408,7 @@ html.fs-zoom-lock{overflow:hidden}
     const {ratio,p,ui}=state;ui.msg.textContent='';
     const charts=state.items.filter(i=>i.card),mode=charts.length===1&&ratio==='tall'?'tall':'fit',blocks=[];
     for(const it of state.items){
-      if(it.card){it.shots=it.shots||{};if(!it.shots[mode])it.shots[mode]=trim(await snapshot(it.card,mode));blocks.push({shot:it.shots[mode],note:it.note})}
+      if(it.card){it.shots=it.shots||{};if(!it.shots[mode])it.shots[mode]=trim(await snapshot(it.card,mode));blocks.push({shot:it.shots[mode],note:it.note,src:cardSource(it.card)})}
       else blocks.push({text:it.text});
     }
     state.base=await compose(blocks,ratio,p,{cols:state.cols,message:state.message});
