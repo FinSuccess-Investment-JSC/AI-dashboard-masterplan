@@ -9037,7 +9037,8 @@
      "cs-16",
      "cs-17",
      "cs-18",
-     "cs-19"
+     "cs-19",
+     "cs-03"
     ]
    },
    "how": "python3 scripts/fetch_rubber_markets.py && python3 scripts/fetch_rubber_comtrade.py && python3 scripts/fetch_rubber_financials.py && python3 scripts/build_rubber.py (chạy tay; chưa gắn vào refresh-data.yml)",
@@ -9142,7 +9143,8 @@
      "cs-53",
      "cs-54",
      "cs-55",
-     "cs-57"
+     "cs-57",
+     "cs-02"
     ]
    },
    "how": "Mở PDF scan, đọc từng trang (đơn vị, cột tháng/lũy kế), nhập vào data/rubber/dpr-monthly.json, ops.json có source_url + source_locator; rồi python3 scripts/build_rubber.py",
