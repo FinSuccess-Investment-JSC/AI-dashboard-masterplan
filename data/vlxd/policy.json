@@ -1,0 +1,711 @@
+{
+ "as_of": "2026-12-02",
+ "note": "Chính sách ngành Vật liệu xây dựng; sửa file này rồi chạy scripts/build_vlxd_policy.py.",
+ "groups": [
+  {
+   "id": "trade",
+   "n": 1,
+   "label": "Xuất khẩu & thương mại",
+   "modules": [
+    "1.1",
+    "1.2"
+   ]
+  },
+  {
+   "id": "cost",
+   "n": 2,
+   "label": "Chi phí đầu vào",
+   "modules": [
+    "2.1",
+    "2.2"
+   ]
+  },
+  {
+   "id": "supply",
+   "n": 3,
+   "label": "Khai thác & quy hoạch",
+   "modules": [
+    "3.1",
+    "3.2"
+   ]
+  }
+ ],
+ "modules": [
+  {
+   "id": "1.1",
+   "block": "vlxd-cs-01",
+   "short": "Thuế xuất khẩu clinker",
+   "title": "Thuế xuất khẩu clinker giảm còn 5% đến khi nào?",
+   "insight": "Nghị định 108/2025/NĐ-CP giữ thuế xuất khẩu clinker ở 5% từ 19/05/2025 đến hết 31/12/2026, bằng nửa mức 10%; từ 01/01/2027 thuế trở lại 10% nếu không gia hạn, trong lúc xuất khẩu xi măng và clinker năm 2025 đạt 37,5 triệu tấn, 1,37 tỷ USD.",
+   "chart": {
+    "type": "roadmap",
+    "title": "Thuế xuất khẩu clinker (mã 2523.10) và thuế chống bán phá giá ở thị trường nhập",
+    "sub": "thanh: mức áp dụng · ◆ mốc có hiệu lực",
+    "from": 2024,
+    "to": 2030,
+    "now": "2026-12-02",
+    "lanes": [
+     {
+      "label": "Thuế xuất khẩu clinker của Việt Nam",
+      "bars": [
+       {
+        "from": "2024-01-01",
+        "to": "2025-05-01",
+        "kind": "stop",
+        "text": "10%",
+        "tip": "Nghị định 26/2023/NĐ-CP: thuế xuất khẩu clinker 10%"
+       },
+       {
+        "from": "2025-05-19",
+        "to": "2027-01-01",
+        "kind": "fee",
+        "text": "5%",
+        "tip": "Nghị định 108/2025/NĐ-CP: giảm còn 5% đến hết 31/12/2026"
+       },
+       {
+        "from": "2027-01-01",
+        "to": "2028-01-01",
+        "kind": "stop",
+        "text": "10%",
+        "tip": "Trở lại 10% từ 01/01/2027 nếu không gia hạn"
+       }
+      ],
+      "marks": [
+       {
+        "d": "2025-05-19",
+        "kind": "on",
+        "label": "19/05/2025 NĐ 108/2025",
+        "tip": "Giảm xuống 5%"
+       },
+       {
+        "d": "2027-01-01",
+        "kind": "draft",
+        "label": "01/01/2027 về lại 10%",
+        "tip": "Hết hạn giảm thuế"
+       }
+      ]
+     },
+     {
+      "label": "Đài Loan: thuế chống bán phá giá xi măng Việt Nam",
+      "bars": [
+       {
+        "from": "2025-08-01",
+        "to": "2030-08-01",
+        "kind": "phase",
+        "text": "5 năm đến hết 07/2030",
+        "tip": "Thuế chống bán phá giá 5 năm, đến hết tháng 7/2030"
+       }
+      ],
+      "marks": []
+     }
+    ],
+    "source": "Nghị định 108/2025/NĐ-CP; Sài Gòn Times 22/07/2026; Báo Đầu tư 24/01/2026"
+   },
+   "effects": [
+    {
+     "dir": "up",
+     "t": "Doanh nghiệp xuất khẩu clinker",
+     "label": "Biên gộp",
+     "tip": "Thuế 5% thay vì 10% giữ giá chào cạnh tranh hơn ở Philippines, Đài Loan, Indonesia."
+    },
+    {
+     "dir": "down",
+     "t": "Doanh nghiệp xuất khẩu clinker",
+     "label": "Biên gộp",
+     "tip": "Từ 01/01/2027 thuế trở lại 10% nếu không gia hạn."
+    },
+    {
+     "dir": "flat",
+     "t": "Xi măng bán nội địa",
+     "label": "Trung tính",
+     "tip": "Thuế xuất khẩu không đổi giá bán trong nước."
+    }
+   ],
+   "channels": [
+    "Doanh thu",
+    "Biên gộp",
+    "Sản lượng"
+   ],
+   "tickers": [
+    {
+     "t": "HT1",
+     "k": "direct"
+    },
+    {
+     "t": "BCC",
+     "k": "direct"
+    }
+   ],
+   "explain": {
+    "quick": "Nghị định 108/2025/NĐ-CP sửa Nghị định 26/2023/NĐ-CP, ký 19/05/2025, giảm thuế xuất khẩu clinker xi măng từ 10% xuống 5% đến hết năm 2026.",
+    "mechanism": "Thuế xuất khẩu tính trên giá xuất, nên mỗi điểm phần trăm bớt đi quay thẳng về giá bán ròng của doanh nghiệp. Thuế chống bán phá giá ở nước nhập cộng thêm lên giá chào; Philippines áp thuế chống bán phá giá xi măng Việt Nam đến năm 2027.",
+    "legal": [
+     [
+      "Văn bản",
+      "Nghị định 108/2025/NĐ-CP sửa Nghị định 26/2023/NĐ-CP"
+     ],
+     [
+      "Hiệu lực",
+      "19/05/2025 đến 31/12/2026"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "label": "Sài Gòn Times: thuế xuất khẩu clinker, xi măng giảm còn 5%",
+     "url": "https://thesaigontimes.vn/saigontimes/thue-xuat-khau-clinker-xi-mang-duoc-giam-con-5/"
+    },
+    {
+     "label": "VCCI: giảm thuế xuất khẩu clanhke xi măng xuống 5%",
+     "url": "https://www.vcci.com.vn/tin-tuc/giam-thue-xuat-khau-clanhke-xi-mang-xuong-5"
+    },
+    {
+     "label": "Báo Đầu tư: triển vọng xuất khẩu xi măng, clinker năm 2026",
+     "url": "https://baodautu.vn/trien-vong-xuat-khau-xi-mang-clinker-nam-2026-d498511.html"
+    }
+   ],
+   "badge": {
+    "kind": "soon",
+    "text": "Hết hạn giảm 31/12/2026"
+   }
+  },
+  {
+   "id": "1.2",
+   "block": "vlxd-cs-02",
+   "short": "CBAM với xi măng",
+   "title": "CBAM của EU đánh vào xi măng xuất khẩu từ năm nào, nặng đến đâu?",
+   "insight": "CBAM vào giai đoạn chính thức từ 01/01/2026 với phần phát thải phải mua chứng chỉ chỉ 2,5% năm 2026, 10% năm 2028, 48,5% năm 2030 và 100% năm 2034, trong khi xi măng Việt Nam phát thải trung bình khoảng 725–750 kg CO₂ mỗi tấn và giá carbon EU 80–100 EUR mỗi tấn CO₂.",
+   "chart": {
+    "type": "step",
+    "title": "Phần phát thải nhập khẩu phải mua chứng chỉ CBAM theo năm",
+    "sub": "% phát thải gắn trong hàng nhập · hệ số CBAM theo lộ trình bỏ phân bổ miễn phí",
+    "unit": "%",
+    "digits": 1,
+    "categories": [
+     "2026",
+     "2027",
+     "2028",
+     "2029",
+     "2030",
+     "2031",
+     "2032",
+     "2033",
+     "2034"
+    ],
+    "series": [
+     {
+      "name": "Phần phải mua chứng chỉ CBAM",
+      "color": "#2938A8",
+      "values": [
+       2.5,
+       5,
+       10,
+       22.5,
+       48.5,
+       61,
+       73.5,
+       86,
+       100
+      ]
+     }
+    ],
+    "source": "Quy định (EU) 2023/956, Điều 31; Ủy ban châu Âu; ICAP"
+   },
+   "effects": [
+    {
+     "dir": "down",
+     "t": "Xi măng, clinker xuất sang EU",
+     "label": "Chi phí",
+     "tip": "Phần chịu chi phí carbon tăng từ 2,5% lên 100% trong chín năm."
+    },
+    {
+     "dir": "flat",
+     "t": "Xuất sang Philippines, Đài Loan, Indonesia",
+     "label": "Trung tính",
+     "tip": "Các thị trường truyền thống chưa áp cơ chế tương tự trong nguồn đã mở."
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Biên gộp",
+    "Sản lượng"
+   ],
+   "tickers": [
+    {
+     "t": "HT1",
+     "k": "direct"
+    },
+    {
+     "t": "BCC",
+     "k": "direct"
+    }
+   ],
+   "explain": {
+    "quick": "Từ 01/01/2026 CBAM vào giai đoạn chính thức: chứng chỉ bán từ 01/02/2027, báo cáo và nộp chứng chỉ đầu tiên hạn 30/09/2027 cho hàng nhập năm 2026. Nhà nhập khẩu dưới 50 tấn xi măng mỗi năm được miễn.",
+    "mechanism": "CBAM giảm dần phần phân bổ miễn phí của nhà sản xuất EU, đồng thời tăng dần phần phát thải nhập khẩu phải mua chứng chỉ theo giá đấu giá hệ thống ETS. Một số doanh nghiệp xi măng Việt Nam đã mở đơn hàng sang Đông Âu từ cuối 2025.",
+    "legal": [
+     [
+      "Văn bản",
+      "Quy định (EU) 2023/956"
+     ],
+     [
+      "Giai đoạn chính thức",
+      "từ 01/01/2026"
+     ],
+     [
+      "Chứng chỉ bán từ",
+      "01/02/2027"
+     ],
+     [
+      "Hạn nộp lần đầu",
+      "30/09/2027"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "label": "Ủy ban châu Âu: CBAM",
+     "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
+    },
+    {
+     "label": "ICAP: CBAM vào giai đoạn tuân thủ",
+     "url": "https://icapcarbonaction.com/en/news/eu-cbam-enters-compliance-phase-and-outlines-path-ahead"
+    },
+    {
+     "label": "Báo Đầu tư: triển vọng xuất khẩu xi măng, clinker năm 2026",
+     "url": "https://baodautu.vn/trien-vong-xuat-khau-xi-mang-clinker-nam-2026-d498511.html"
+    }
+   ],
+   "badge": {
+    "kind": "soon",
+    "text": "Nộp lần đầu 30/09/2027"
+   }
+  },
+  {
+   "id": "2.1",
+   "block": "vlxd-cs-03",
+   "short": "Giá điện",
+   "title": "Giá điện giảm 2% từ 01/11/2026 bớt được bao nhiêu cho một tấn xi măng?",
+   "insight": "Giá bán lẻ điện bình quân giảm 2%, từ 2.204,1 xuống 2.159,9 đồng/kWh (chưa VAT) từ 01/11/2026, chỉ bớt khoảng 4 nghìn đồng cho mỗi tấn xi măng ở mức tiêu hao điện tối đa 90 kWh/tấn.",
+   "chart": {
+    "type": "hbar",
+    "title": "Tiền điện cho 1 tấn xi măng ở mức 90 kWh/tấn",
+    "sub": "nghìn đồng/tấn xi măng · giá bán lẻ điện bình quân chưa VAT",
+    "source": "Quyết định 1305/QĐ-EVN (Tạp chí Công Thương); Quyết định 1266/QĐ-TTg, tiêu hao điện ≤ 90 kWh/tấn xi măng",
+    "legend": [
+     [
+      "Trước 01/11/2026",
+      "#A8B0BF"
+     ],
+     [
+      "Từ 01/11/2026",
+      "#2938A8"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Trước 01/11/2026 (2.204,1 đ/kWh)",
+      "value": 198.4,
+      "color": "#A8B0BF",
+      "text": "198,4"
+     },
+     {
+      "label": "Từ 01/11/2026 (2.159,9 đ/kWh)",
+      "value": 194.4,
+      "color": "#2938A8",
+      "text": "194,4"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "dir": "up",
+     "t": "Nhà máy xi măng",
+     "label": "Chi phí",
+     "tip": "Điện bớt khoảng 4 nghìn đồng/tấn xi măng."
+    },
+    {
+     "dir": "flat",
+     "t": "Nhà máy có điện nhiệt khí thải",
+     "label": "Trung tính",
+     "tip": "Nhà máy phát điện tận dụng nhiệt tự cấp một phần điện nên hưởng ít hơn."
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Biên gộp"
+   ],
+   "tickers": [
+    {
+     "t": "HT1",
+     "k": "direct"
+    },
+    {
+     "t": "BCC",
+     "k": "direct"
+    }
+   ],
+   "explain": {
+    "quick": "Quyết định 1305/QĐ-EVN: giá bán lẻ điện bình quân giảm 2% từ 01/11/2026, còn 2.159,9037 đồng/kWh chưa VAT. Giá cho khách sản xuất theo cấp điện áp và khung giờ ở Quyết định 2892/QĐ-BCT.",
+    "mechanism": "Chi phí điện tính bằng tiêu hao điện nhân giá bán; Chiến lược VLXD đặt tiêu hao điện tối đa 90 kWh/tấn xi măng, riêng clinker 65 kWh/tấn. Với giá giảm 44 đồng/kWh, mức bớt là khoảng 4.000 đồng/tấn.",
+    "legal": [
+     [
+      "Văn bản",
+      "Quyết định 1305/QĐ-EVN"
+     ],
+     [
+      "Hiệu lực",
+      "01/11/2026"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "label": "Tạp chí Công Thương: giá bán lẻ điện bình quân giảm 2% từ 01/11/2026",
+     "url": "https://tapchicongthuong.vn/gia-ban-le-dien-binh-quan-giam-2--tu-ngay-1-11-2026-562569.htm"
+    },
+    {
+     "label": "Quyết định 1266/QĐ-TTg (Công báo)",
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/8/31937/32332-1-2020843-8441266-qd-ttg.pdf"
+    }
+   ]
+  },
+  {
+   "id": "2.2",
+   "block": "vlxd-cs-04",
+   "short": "Than, điện và nhiên liệu thay thế",
+   "title": "Than và điện chiếm bao nhiêu giá thành xi măng, chính sách ép giảm ra sao?",
+   "insight": "Năng lượng chiếm 56–60% giá thành xi măng, trong khi Chiến lược VLXD đặt mục tiêu nhiên liệu thay thế đến 15% tổng nhiên liệu nung clinker thời kỳ 2021–2030 và 30% giai đoạn 2031–2050.",
+   "chart": {
+    "type": "hbar",
+    "title": "Năng lượng trong giá thành và mục tiêu nhiên liệu thay thế than",
+    "sub": "% giá thành · % tổng nhiên liệu nung clinker",
+    "source": "Vietstock 12/05/2026; Quyết định 1266/QĐ-TTg (Công báo 843–844)",
+    "legend": [
+     [
+      "Năng lượng trong giá thành",
+      "#861C52"
+     ],
+     [
+      "Mục tiêu nhiên liệu thay thế",
+      "#2938A8"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Năng lượng trong giá thành xi măng",
+      "value": 60,
+      "color": "#861C52",
+      "text": "56–60%"
+     },
+     {
+      "label": "Nhiên liệu thay thế 2021–2030 (tối đa)",
+      "value": 15,
+      "color": "#2938A8",
+      "text": "15%"
+     },
+     {
+      "label": "Nhiên liệu thay thế 2031–2050 (tối đa)",
+      "value": 30,
+      "color": "#1D2678",
+      "text": "30%"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "dir": "down",
+     "t": "Nhà máy dùng than làm nhiên liệu chính",
+     "label": "Chi phí",
+     "tip": "Giá than đi thẳng vào hơn một nửa giá thành."
+    },
+    {
+     "dir": "up",
+     "t": "Nhà máy dùng rác thải, phụ phẩm làm nhiên liệu",
+     "label": "Chi phí",
+     "tip": "Mục tiêu thay thế 15% rồi 30% nhiên liệu than."
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Biên gộp",
+    "Vốn đầu tư"
+   ],
+   "tickers": [
+    {
+     "t": "HT1",
+     "k": "direct"
+    },
+    {
+     "t": "BCC",
+     "k": "direct"
+    }
+   ],
+   "explain": {
+    "quick": "Chiến lược VLXD (Quyết định 1266/QĐ-TTg ngày 18/08/2020) đặt tiêu hao nhiệt không quá 730 kcal/kg clinker giai đoạn 2021–2030 và không quá 700 kcal/kg giai đoạn 2031–2050; đến hết 2025 mọi dây chuyền từ 2.500 tấn clinker/ngày phải có phát điện nhiệt khí thải.",
+    "mechanism": "Nhiên liệu thay thế và phát điện nhiệt khí thải thay một phần than, điện mua ngoài; HT1 cho biết dự án phát điện nhiệt khí thải Bình Phước, Kiên Lương dự kiến giảm khoảng 30% chi phí điện.",
+    "legal": [
+     [
+      "Văn bản",
+      "Quyết định 1266/QĐ-TTg"
+     ],
+     [
+      "Hiệu lực",
+      "01/01/2021"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "label": "Vietstock: doanh nghiệp ngành xi măng có thêm yếu tố thuận lợi",
+     "url": "https://vietstock.vn/2026/05/doanh-nghiep-nganh-xi-mang-co-them-quy-thuan-loi-737-1440747.htm"
+    },
+    {
+     "label": "Quyết định 1266/QĐ-TTg (Công báo)",
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/8/31937/32332-1-2020843-8441266-qd-ttg.pdf"
+    }
+   ]
+  },
+  {
+   "id": "3.1",
+   "block": "vlxd-cs-05",
+   "short": "Cấp phép mỏ nhóm IV",
+   "title": "Cấp phép mỏ vật liệu nhóm IV theo Luật Địa chất và Khoáng sản mất tối đa bao lâu?",
+   "insight": "Luật 54/2024/QH15 (hiệu lực 01/07/2025) và Nghị định 193/2025/NĐ-CP cho Chủ tịch UBND tỉnh quyết định cấp phép mỏ nhóm IV trong tối đa 3 ngày làm việc sau thẩm định tối đa 15 ngày; giấy phép tối đa 10 năm, gia hạn tổng không quá 5 năm.",
+   "chart": {
+    "type": "hbar",
+    "title": "Thời hạn xử lý hồ sơ cấp giấy phép khai thác khoáng sản nhóm IV",
+    "sub": "ngày · tối đa từng bước",
+    "source": "Nghị định 193/2025/NĐ-CP (VCCI)",
+    "legend": [
+     [
+      "Thời hạn tối đa từng bước",
+      "#1D2678"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Thẩm định hồ sơ",
+      "value": 15,
+      "color": "#1D2678",
+      "text": "15 ngày"
+     },
+     {
+      "label": "Lấy ý kiến cơ quan liên quan",
+      "value": 5,
+      "color": "#1D2678",
+      "text": "5 ngày làm việc"
+     },
+     {
+      "label": "Thẩm định diện tích, tiền cấp quyền",
+      "value": 3,
+      "color": "#1D2678",
+      "text": "3 ngày làm việc"
+     },
+     {
+      "label": "Chủ tịch UBND tỉnh quyết định",
+      "value": 3,
+      "color": "#2938A8",
+      "text": "3 ngày làm việc"
+     },
+     {
+      "label": "Thông báo kết quả",
+      "value": 2,
+      "color": "#1D2678",
+      "text": "2 ngày làm việc"
+     },
+     {
+      "label": "Bàn giao giấy phép",
+      "value": 2,
+      "color": "#1D2678",
+      "text": "2 ngày làm việc"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "dir": "up",
+     "t": "Dự án, công trình khẩn cấp",
+     "label": "Chi phí",
+     "tip": "Giấy phép theo thời hạn thi công, chỉ cần điều kiện nguyên tắc khai thác và khu vực đã khảo sát."
+    },
+    {
+     "dir": "flat",
+     "t": "Mỏ nhóm IV thông thường",
+     "label": "Trung tính",
+     "tip": "Tối đa 10 năm, gia hạn tổng không quá 5 năm."
+    },
+    {
+     "dir": "flat",
+     "t": "Cát sỏi lòng sông, lòng hồ, khu vực biển",
+     "label": "Trung tính",
+     "tip": "Nằm ngoài nhóm IV trong hướng dẫn này."
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Vốn đầu tư",
+    "Sản lượng"
+   ],
+   "tickers": [
+    {
+     "t": "VLB",
+     "k": "direct"
+    },
+    {
+     "t": "KSB",
+     "k": "direct"
+    },
+    {
+     "t": "DHA",
+     "k": "direct"
+    }
+   ],
+   "explain": {
+    "quick": "Luật Địa chất và Khoáng sản 54/2024/QH15 ban hành 29/11/2024, hiệu lực 01/07/2025; Nghị định 193/2025/NĐ-CP hiệu lực 02/07/2025 hướng dẫn chi tiết, sau đó được sửa bởi Nghị định 21/2026/NĐ-CP ngày 16/01/2026.",
+    "mechanism": "Nhóm IV gồm đất sét, đất đồi, đất lẫn đá, cát và cuội sỏi, trừ cát sỏi lòng sông, lòng hồ, khu vực biển và cát trắng silic. Điều kiện cấp phép gồm chủ trương đầu tư, đánh giá tác động môi trường hoặc giấy phép môi trường, và khu vực đã khảo sát hoặc thăm dò.",
+    "legal": [
+     [
+      "Văn bản",
+      "Luật 54/2024/QH15; Nghị định 193/2025/NĐ-CP"
+     ],
+     [
+      "Hiệu lực",
+      "01/07/2025; 02/07/2025"
+     ],
+     [
+      "Thời hạn giấy phép",
+      "tối đa 10 năm, gia hạn tổng không quá 5 năm"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "label": "VCCI: điều kiện cấp phép khai thác khoáng sản làm vật liệu xây dựng",
+     "url": "https://www.vcci.com.vn/tin-tuc/dieu-kien-cap-phep-khai-thac-khoang-san-lam-vat-lieu-xay-dung"
+    },
+    {
+     "label": "Hoatieu: Nghị định 193/2025/NĐ-CP",
+     "url": "https://hoatieu.vn/phap-luat/nghi-dinh-193-2025-nd-cp-234781"
+    }
+   ]
+  },
+  {
+   "id": "3.2",
+   "block": "vlxd-cs-06",
+   "short": "Công suất và xuất khẩu xi măng",
+   "title": "Công suất xi măng đã chạm trần chiến lược VLXD 2030 chưa?",
+   "insight": "Công suất ngành đã vượt 130 triệu tấn/năm, cao hơn trần thiết kế 125 triệu tấn của Chiến lược VLXD (Quyết định 1266/QĐ-TTg) và chỉ còn dưới 20 triệu tấn đến trần 150 triệu tấn năm 2030; xuất khẩu 37,5 triệu tấn năm 2025 bằng đúng 30% của 125 triệu tấn.",
+   "chart": {
+    "type": "hbar",
+    "title": "Công suất xi măng so với trần của Chiến lược VLXD",
+    "sub": "triệu tấn/năm",
+    "source": "Quyết định 1266/QĐ-TTg (Công báo 843–844); Báo Đầu tư 24/01/2026",
+    "legend": [
+     [
+      "Trần chiến lược",
+      "#1D2678"
+     ],
+     [
+      "Thực tế",
+      "#861C52"
+     ]
+    ],
+    "rows": [
+     {
+      "label": "Trần công suất thiết kế đến 2025",
+      "value": 125,
+      "color": "#1D2678",
+      "text": "125"
+     },
+     {
+      "label": "Công suất ngành năm 2026",
+      "value": 130,
+      "color": "#861C52",
+      "text": "trên 130"
+     },
+     {
+      "label": "Trần công suất thiết kế đến 2030",
+      "value": 150,
+      "color": "#1D2678",
+      "text": "150"
+     },
+     {
+      "label": "Tiêu thụ xi măng, clinker 2025",
+      "value": 112,
+      "color": "#861C52",
+      "text": "112"
+     },
+     {
+      "label": "Xuất khẩu xi măng, clinker 2025",
+      "value": 37.5,
+      "color": "#861C52",
+      "text": "37,5"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "dir": "down",
+     "t": "Nhà máy mới, dự án mở rộng",
+     "label": "Vốn đầu tư",
+     "tip": "Trần 150 triệu tấn năm 2030 chỉ còn dưới 20 triệu tấn dư địa."
+    },
+    {
+     "dir": "flat",
+     "t": "Nhà máy hiện hữu",
+     "label": "Trung tính",
+     "tip": "Chiến lược chỉ đầu tư mới dây chuyền từ 5.000 tấn clinker/ngày."
+    },
+    {
+     "dir": "down",
+     "t": "Xuất khẩu",
+     "label": "Sản lượng",
+     "tip": "Chiến lược hạn chế xuất khẩu, tối đa 30% công suất thiết kế; 20% giai đoạn 2031–2050."
+    }
+   ],
+   "channels": [
+    "Sản lượng",
+    "Vốn đầu tư"
+   ],
+   "tickers": [
+    {
+     "t": "HT1",
+     "k": "direct"
+    },
+    {
+     "t": "BCC",
+     "k": "direct"
+    }
+   ],
+   "explain": {
+    "quick": "Chiến lược phát triển VLXD thời kỳ 2021–2030, định hướng đến 2050 (Quyết định 1266/QĐ-TTg ngày 18/08/2020, hiệu lực 01/01/2021). Tỷ lệ clinker trong xi măng tối đa 65%, phụ gia tối thiểu 35%.",
+    "mechanism": "Trần công suất, trần xuất khẩu và điều kiện đầu tư dây chuyền mới hạn chế cung tăng thêm; công suất hiện hữu đã cao hơn mốc 2025 nên xuất khẩu là kênh tiêu thụ phần dư.",
+    "legal": [
+     [
+      "Văn bản",
+      "Quyết định 1266/QĐ-TTg"
+     ],
+     [
+      "Trần công suất",
+      "125 triệu tấn (2025); 150 triệu tấn (2030)"
+     ],
+     [
+      "Trần xuất khẩu",
+      "30% công suất thiết kế (2021–2030); 20% (2031–2050)"
+     ]
+    ]
+   },
+   "sources": [
+    {
+     "label": "Quyết định 1266/QĐ-TTg (Công báo)",
+     "url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2020/8/31937/32332-1-2020843-8441266-qd-ttg.pdf"
+    },
+    {
+     "label": "Báo Đầu tư: triển vọng xuất khẩu xi măng, clinker năm 2026",
+     "url": "https://baodautu.vn/trien-vong-xuat-khau-xi-mang-clinker-nam-2026-d498511.html"
+    }
+   ]
+  }
+ ]
+}
