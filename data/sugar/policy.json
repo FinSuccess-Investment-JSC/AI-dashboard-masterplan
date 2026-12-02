@@ -1,0 +1,400 @@
+{
+ "as_of": "2026-12-02",
+ "about": "Nguồn duy nhất của sub-tab Bức tranh ngành › 04 Chính sách trang Đường (Sugar/app/sugar-policy.js). Sửa file này rồi chạy python scripts/build_sugar_policy.py để ghi data/sugar-policy.js.",
+ "tickers": ["SBT", "QNS", "LSS", "SLS", "KTS"],
+ "groups": [
+  {"id": "trade", "n": 1, "label": "Phòng vệ thương mại", "modules": ["1.1", "1.2", "1.3"]},
+  {"id": "tariff", "n": 2, "label": "Thuế nhập khẩu & hạn ngạch", "modules": ["2.1", "2.2"]},
+  {"id": "demand", "n": 3, "label": "Cầu & chất tạo ngọt thay thế", "modules": ["3.1", "3.2"]}
+ ],
+ "modules": [
+  {
+   "id": "1.1",
+   "block": "sugar-cs-01",
+   "short": "Thuế CBPG, CTC với đường Thái Lan",
+   "title": "Đường Thái Lan đang chịu thêm bao nhiêu thuế phòng vệ, và đến khi nào?",
+   "insight": "Rà soát cuối kỳ (QĐ 1309, 02/06/2026) gia hạn thuế đến 15/06/2031: đường Thái Lan chịu thêm 30,38–47,64% trên nền thuế ATIGA 5%; mức chung 47,64% (CBPG 42,99% + CTC 4,65%), nhóm Mitr Phol 32,75%, nhóm Thai Roong Ruang 30,38%.",
+   "badge": null,
+   "charts": [
+    {
+     "type": "step",
+     "title": "Thuế CBPG + CTC cộng thêm với đường mía Thái Lan",
+     "sub": "% trên trị giá tính thuế, ngoài thuế nhập khẩu ATIGA 5% · theo nhóm nhà sản xuất",
+     "unit": "%",
+     "x0": "2020-01-01",
+     "x1": "2031-12-31",
+     "ymax": 60,
+     "series": [
+      {"name": "Mức chung (doanh nghiệp khác)", "color": "#1D2678", "points": [["2020-01-01", 0], ["2021-02-09", 48.88], ["2021-06-16", 47.64], ["2031-06-15", null]]},
+      {"name": "Nhóm Mitr Phol", "color": "#59C5C8", "points": [["2023-08-18", 32.75], ["2031-06-15", null]]},
+      {"name": "Nhóm Thai Roong Ruang", "color": "#861C52", "points": [["2023-08-18", 30.38], ["2031-06-15", null]]}
+     ],
+     "band": {"from": "2026-06-16", "to": "2031-06-15", "label": "Gia hạn 5 năm"},
+     "marks": [
+      {"date": "2021-02-09", "label": "Tạm thời"},
+      {"date": "2021-06-16", "label": "Chính thức"},
+      {"date": "2023-08-18", "label": "Rà soát lần 1"},
+      {"date": "2026-06-16", "label": "Gia hạn"},
+      {"date": "2031-06-15", "label": "Hết hạn"}
+     ],
+     "now": true,
+     "source": "Bộ Công Thương (QĐ 477, 1578, 1989, 1309/QĐ-BCT)"
+    }
+   ],
+   "dirs": [
+    {"dir": "up", "src": "Nhà máy mía đường trong nước", "label": "Có lợi", "text": "Khoảng bảo hộ trước đường Thái Lan giữ nguyên đến 15/06/2031."},
+    {"dir": "down", "src": "Đơn vị nhập đường Thái Lan", "label": "Bất lợi", "text": "Mỗi lô đường Thái Lan chịu thêm 30,38–47,64% tùy nhà sản xuất."},
+    {"dir": "flat", "src": "Khách công nghiệp dùng đường", "label": "Trung tính", "text": "Vẫn mua được đường ASEAN có C/O ở mức 5% nếu chứng minh được xuất xứ."}
+   ],
+   "channels": ["Giá bán", "Biên lợi nhuận", "Sản lượng"],
+   "affected": [
+    {"t": "SBT", "k": "direct", "n": "nhà máy mía và tinh luyện lớn nhất"},
+    {"t": "QNS", "k": "direct"},
+    {"t": "LSS", "k": "direct"},
+    {"t": "SLS", "k": "direct"},
+    {"t": "KTS", "k": "direct"}
+   ],
+   "explain": [
+    "Thuế CBPG và CTC là thuế nhập khẩu bổ sung, cộng trên thuế ATIGA 5% và áp cả với đường nhập theo hạn ngạch thuế quan. Thuế tạm thời từ 09/02/2021 (QĐ 477) ở mức 48,88% (đường thô 33,88%); thuế chính thức từ 16/06/2021 (QĐ 1578) là 42,99% + 4,65% trong 5 năm.",
+    "Rà soát lần thứ nhất (QĐ 1989, hiệu lực 18/08/2023) hạ mức riêng cho hai nhóm: Mitr Phol 32,75% CBPG, không chịu CTC; Thai Roong Ruang và Siam Sugar Export 25,73% + 4,65%. Rà soát cuối kỳ (QĐ 1686 ngày 13/06/2025, gia hạn rà soát bằng QĐ 342 ngày 25/02/2026) kết luận vẫn còn bán phá giá, trợ cấp và nguy cơ tái diễn nên gia hạn 5 năm từ 16/06/2026."
+   ],
+   "basis": [
+    ["Phạm vi", "Một số sản phẩm đường mía xuất xứ Thái Lan (HS 1701.13, 1701.14, 1701.91, 1701.99, 1702.90.91…)"],
+    ["Văn bản hiện hành", "QĐ 1309/QĐ-BCT ngày 02/06/2026, hiệu lực 16/06/2026 đến hết 15/06/2031"],
+    ["Mức thuế", "42,99% + 4,65% (mức chung); 32,75% (nhóm Mitr Phol); 25,73% + 4,65% (nhóm Thai Roong Ruang)"]
+   ],
+   "sources": [
+    {"name": "Bộ Công Thương · kết quả rà soát cuối kỳ", "date": "2026-06-03", "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ket-qua-ra-soat-cuoi-ky-viec-ap-dung-bien-phap-chong-ban-pha-gia-va-chong-tro-cap-.html"},
+    {"name": "Bộ Công Thương · QĐ 477/QĐ-BCT thuế tạm thời", "date": "2021-02-09", "url": "https://moit.gov.vn/tin-tuc/thi-truong-nuoc-ngoai/bo-cong-thuong-ap-dung-bien-phap-chong-ban-pha-gia-chong-tro.html"},
+    {"name": "QĐ 1578/QĐ-BCT", "date": "2021-06-15", "url": "https://thuvienphapluat.vn/van-ban/Xuat-nhap-khau/Quyet-dinh-1578-QD-BCT-2021-ap-dung-thue-chong-ban-pha-gia-duong-mia-co-xuat-xu-tu-Thai-Lan-479107.aspx"},
+    {"name": "QĐ 1989/QĐ-BCT", "date": "2023-08-03", "url": "https://thuvienphapluat.vn/van-ban/Thuong-mai/Quyet-dinh-1989-QD-BCT-2023-ra-soat-ap-dung-bien-phap-chong-ban-pha-gia-duong-mia-tu-Thai-Lan-575025.aspx"},
+    {"name": "Reuters qua Yahoo Finance · mức thuế sau gia hạn", "date": "2026-06-03", "url": "https://finance.yahoo.com/economy/policy/articles/vietnam-extends-anti-dumping-duties-052244386.html"}
+   ]
+  },
+  {
+   "id": "1.2",
+   "block": "sugar-cs-02",
+   "short": "Chống lẩn tránh qua 5 nước ASEAN",
+   "title": "Đường Thái Lan đi vòng qua nước ASEAN khác có thoát được thuế không?",
+   "insight": "Không: từ QĐ 1514 (01/08/2022), đường mía từ Campuchia, Indonesia, Lào, Malaysia, Myanmar chịu cùng mức 47,64% nếu không chứng minh được xuất xứ; QĐ 1310 (02/06/2026) gia hạn theo thời hạn mới đến 15/06/2031; nhà xuất khẩu chứng minh được nguồn đường không phải Thái Lan được miễn qua rà soát.",
+   "badge": null,
+   "charts": [
+    {
+     "type": "timeline",
+     "title": "Các mốc biện pháp chống lẩn tránh với đường mía",
+     "sub": "Ngày ban hành quyết định của Bộ Công Thương · vụ việc AC02.AD13-AS01",
+     "x0": "2021-01-01",
+     "x1": "2031-12-31",
+     "events": [
+      {"date": "2021-09-21", "doc": "QĐ 2171", "label": "Mở điều tra", "kind": "start"},
+      {"date": "2022-08-01", "doc": "QĐ 1514", "label": "Áp 47,64% cho 5 nước", "kind": "key"},
+      {"date": "2024-06-10", "doc": "QĐ 1407", "label": "Rà soát nhà xuất khẩu mới", "kind": "review"},
+      {"date": "2025-07-01", "doc": "QĐ 1708", "label": "Miễn 1 nhà xuất khẩu", "kind": "review"},
+      {"date": "2026-06-02", "doc": "QĐ 1310", "label": "Gia hạn đến 2031", "kind": "key"},
+      {"date": "2026-06-26", "doc": "QĐ 1504", "label": "Miễn thêm 1 nhà xuất khẩu", "kind": "review"},
+      {"date": "2031-06-15", "doc": "", "label": "Hết hạn", "kind": "end"}
+     ],
+     "chips": ["Campuchia", "Indonesia", "Lào", "Malaysia", "Myanmar"],
+     "chip_value": "42,99% + 4,65%",
+     "now": true,
+     "source": "Bộ Công Thương (QĐ 2171, 1514, 1407, 1708, 1310, 1504/QĐ-BCT)"
+    }
+   ],
+   "dirs": [
+    {"dir": "up", "src": "Nhà máy mía đường trong nước", "label": "Có lợi", "text": "Bịt đường vòng qua nước thứ ba, giữ hiệu lực thuế với đường Thái Lan."},
+    {"dir": "down", "src": "Nhập khẩu từ 5 nước ASEAN", "label": "Bất lợi", "text": "Phải chứng minh đường không có nguồn gốc Thái Lan mới hưởng 5%."},
+    {"dir": "flat", "src": "Nhà xuất khẩu được miễn", "label": "Trung tính", "text": "Được miễn khi chứng minh không lẩn tránh, như 2 trường hợp năm 2025 và 2026."}
+   ],
+   "channels": ["Giá bán", "Sản lượng"],
+   "affected": [
+    {"t": "SBT", "k": "indirect"},
+    {"t": "QNS", "k": "indirect"},
+    {"t": "LSS", "k": "indirect"},
+    {"t": "SLS", "k": "indirect"},
+    {"t": "KTS", "k": "indirect"}
+   ],
+   "explain": [
+    "Sau khi thuế với đường Thái Lan có hiệu lực, đường nhập từ các nước ASEAN lân cận tăng; Bộ Công Thương mở điều tra chống lẩn tránh (QĐ 2171, 21/09/2021) và áp cùng mức 42,99% + 4,65% với đường mía từ Campuchia, Indonesia, Lào, Malaysia, Myanmar (QĐ 1514, 01/08/2022). Doanh nghiệp chứng minh được đường không có nguồn gốc Thái Lan được miễn.",
+    "Rà soát nhà xuất khẩu mới đã miễn cho Delicious Food Company (QĐ 1708, 01/07/2025) và Myanmar Evergreen Sugar (QĐ 1504, 26/06/2026). Biện pháp chống lẩn tránh đi theo thời hạn của biện pháp gốc, nên hết hạn cùng ngày 15/06/2031."
+   ],
+   "basis": [
+    ["Văn bản gốc", "QĐ 1514/QĐ-BCT ngày 01/08/2022"],
+    ["Gia hạn", "QĐ 1310/QĐ-BCT ngày 02/06/2026, áp theo thời hạn của QĐ 1309"],
+    ["Mức thuế", "42,99% chống lẩn tránh CBPG + 4,65% chống lẩn tránh CTC"]
+   ],
+   "sources": [
+    {"name": "Bộ Công Thương · kết quả rà soát cuối kỳ", "date": "2026-06-03", "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ket-qua-ra-soat-cuoi-ky-viec-ap-dung-bien-phap-chong-ban-pha-gia-va-chong-tro-cap-.html"},
+    {"name": "antidumping.vn · hồ sơ vụ việc AC02.AD13-AS01", "date": "2026-06-26", "url": "https://antidumping.vn/vietnam--anti-circumvention-measures-on-cane-sugar-ac02ad13-as01-n23989.html"},
+    {"name": "Nhà Đầu tư · đường trong hạn ngạch", "date": "2022-10-03", "url": "https://nhadautu.vn/vi-sao-duong-nhap-khau-trong-han-ngach-van-bi-danh-thue-cao-d69782.html"}
+   ]
+  },
+  {
+   "id": "1.3",
+   "block": "sugar-cs-03",
+   "short": "Hiệu quả: nhập Thái giảm, ngành phục hồi",
+   "title": "Lá chắn thuế đã đẩy lùi đường Thái Lan và kéo ngành mía phục hồi đến đâu?",
+   "insight": "Nhập khẩu đường Thái Lan giảm từ 924 xuống 82 nghìn tấn ở niên vụ 2022/23 rồi hồi lên 274 nghìn tấn niên vụ 2024/25; so với niên vụ 2020/21, sản lượng mía 2024/25 tăng 84% lên 12,43 triệu tấn và lợi nhuận ngành gấp 2,49 lần.",
+   "badge": null,
+   "charts": [
+    {
+     "type": "hbars",
+     "title": "Nhập khẩu đường từ Thái Lan",
+     "sub": "Nghìn tấn",
+     "unit": "nghìn tấn",
+     "rows": [
+      {"label": "Trước khi áp thuế", "value": 924, "color": "#8997D6"},
+      {"label": "Niên vụ 2022/23", "value": 82, "color": "#1D2678"},
+      {"label": "Niên vụ 2024/25", "value": 274, "color": "#1D2678"}
+     ],
+     "source": "Bộ Công Thương (kết quả rà soát cuối kỳ, 03/06/2026)"
+    },
+    {
+     "type": "hbars",
+     "title": "Ngành mía đường: niên vụ 2024/25 so với 2020/21",
+     "sub": "% thay đổi",
+     "unit": "%",
+     "rows": [
+      {"label": "Lợi nhuận", "value": 149, "text": "+149% (2,49 lần)", "color": "#59C5C8"},
+      {"label": "Sản lượng mía", "value": 84.4, "text": "+84,4% · 12,43 triệu tấn", "color": "#59C5C8"},
+      {"label": "Sản lượng đường", "value": 70, "text": "+70% · trên 1,2 triệu tấn", "color": "#59C5C8"},
+      {"label": "Doanh thu", "value": 63, "text": "+63% (1,63 lần)", "color": "#59C5C8"},
+      {"label": "Diện tích thu hoạch", "value": 49.7, "text": "+49,7% · 192.660 ha", "color": "#2938A8"},
+      {"label": "Hộ trồng mía", "value": 49, "text": "+49% · 225 nghìn hộ", "color": "#2938A8"},
+      {"label": "Năng suất mía", "value": 20.8, "text": "+20,8% · 73,3 tấn/ha", "color": "#2938A8"}
+     ],
+     "source": "Bộ Công Thương (kết quả rà soát cuối kỳ, 03/06/2026)"
+    }
+   ],
+   "dirs": [
+    {"dir": "up", "src": "Vùng mía, nhà máy ép", "label": "Phục hồi", "text": "Diện tích, sản lượng mía và năng suất cùng tăng sau 4 niên vụ."},
+    {"dir": "down", "src": "Đường Thái Lan", "label": "Thu hẹp", "text": "Lượng nhập năm 2024/25 vẫn thấp hơn 70% so với trước khi áp thuế."},
+    {"dir": "flat", "src": "Chất lượng mía (CCS)", "label": "Ổn định", "text": "Chữ đường giữ quanh 10 CCS."}
+   ],
+   "channels": ["Sản lượng", "Doanh thu", "Biên lợi nhuận"],
+   "affected": [
+    {"t": "SBT", "k": "direct"},
+    {"t": "QNS", "k": "direct"},
+    {"t": "LSS", "k": "direct"},
+    {"t": "SLS", "k": "direct"},
+    {"t": "KTS", "k": "direct"}
+   ],
+   "explain": [
+    "Số liệu do Cơ quan điều tra công bố khi kết thúc rà soát cuối kỳ: diện tích thu hoạch tăng từ 128.666 lên 192.660 ha, sản lượng mía từ 6,74 lên 12,43 triệu tấn, năng suất từ 60,7 lên 73,3 tấn/ha, số hộ trồng mía từ hơn 151 nghìn lên 225 nghìn (niên vụ 2020/21 → 2024/25). Doanh thu ngành phục hồi 1,63 lần, lợi nhuận 2,49 lần.",
+    "Lượng nhập khẩu đường Thái Lan 274 nghìn tấn niên vụ 2024/25 cao gấp 3,3 lần niên vụ 2022/23; Cơ quan điều tra kết luận vẫn còn bằng chứng bán phá giá, trợ cấp và nguy cơ tái diễn nếu gỡ thuế."
+   ],
+   "basis": [
+    ["Căn cứ kết luận", "Nghị định 10/2018/NĐ-CP (khoản 3 Điều 83) và Nghị định 86/2025/NĐ-CP (Điều 18)"],
+    ["Kỳ so sánh", "Niên vụ 2020/21 (năm áp thuế) so với 2024/25"]
+   ],
+   "sources": [
+    {"name": "Bộ Công Thương · kết quả rà soát cuối kỳ", "date": "2026-06-03", "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ve-ket-qua-ra-soat-cuoi-ky-viec-ap-dung-bien-phap-chong-ban-pha-gia-va-chong-tro-cap-.html"}
+   ]
+  },
+  {
+   "id": "2.1",
+   "block": "sugar-cs-04",
+   "short": "Hạn ngạch thuế quan & đấu giá",
+   "title": "Hạn ngạch nhập khẩu đường mở bao nhiêu, doanh nghiệp còn đấu giá hết không?",
+   "insight": "Hạn ngạch đấu giá tăng đều từ 113 lên 139 nghìn tấn (2022→2026), nhưng lượng trúng giảm từ 121 nghìn tấn năm 2024 (96%) xuống 75 nghìn tấn năm 2026 — chỉ 54% hạn ngạch có người nhận.",
+   "badge": null,
+   "charts": [
+    {
+     "type": "combo",
+     "title": "Hạn ngạch thuế quan nhập khẩu đường theo năm",
+     "sub": "Nghìn tấn (cột) · tỷ lệ phân giao trên hạn ngạch, % (đường)",
+     "unit": "nghìn tấn",
+     "categories": ["2022", "2023", "2024", "2025", "2026"],
+     "bars": [
+      {"name": "Hạn ngạch công bố", "color": "#C9D0EC", "values": [113, 119, 126, 133, 139]},
+      {"name": "Đã phân giao", "color": "#1D2678", "values": [109, 107, 121, 100, 75]}
+     ],
+     "line": {"name": "Tỷ lệ phân giao", "color": "#861C52", "values": [96.5, 89.9, 96.0, 75.2, 54.0], "unit": "%"},
+     "source": "Bộ Công Thương (kết quả phiên đấu giá 2022–2026)"
+    }
+   ],
+   "dirs": [
+    {"dir": "up", "src": "Nhà máy trúng đấu giá", "label": "Có lợi", "text": "Nhập đường thô ngoài ASEAN chịu 25% thay vì 80% ngoài hạn ngạch."},
+    {"dir": "flat", "src": "Thị trường đường nội địa", "label": "Trung tính", "text": "75–121 nghìn tấn/năm, nhỏ so với nhập khẩu chính ngạch."},
+    {"dir": "down", "src": "Nhập khẩu ngoài ASEAN vượt hạn ngạch", "label": "Bất lợi", "text": "Phần vượt hạn ngạch chịu 80% (thô) đến 85% (tinh luyện)."}
+   ],
+   "channels": ["Chi phí", "Sản lượng"],
+   "affected": [
+    {"t": "SBT", "k": "direct", "n": "TTC Biên Hòa, AgriS Ninh Hòa: 40 nghìn tấn năm 2026"},
+    {"t": "LSS", "k": "direct", "n": "15 nghìn tấn năm 2026"},
+    {"t": "QNS", "k": "indirect", "n": "20 nghìn tấn năm 2024"}
+   ],
+   "explain": [
+    "Hạn ngạch thuế quan là cam kết WTO: đường nhập trong hạn ngạch chịu thuế 25% (thô) và 40% (tinh luyện) thay vì 80–85%. Bộ Công Thương phân giao bằng đấu giá theo Thông tư 11/2022/TT-BCT; mỗi thương nhân đăng ký tối đa 20.000 tấn, giá khởi điểm năm 2026 là 2 triệu đồng/tấn.",
+    "Năm 2026 có 4 thương nhân trúng 75.000 tấn: Đường Việt Nam 20.000, TTC Biên Hòa 20.000, Lam Sơn 15.000, AgriS Ninh Hòa 20.000. Năm 2022 có thêm phiên bổ sung niên vụ 2021/22: 125.000 tấn được phân giao trên 200.000 tấn (không gộp vào chart)."
+   ],
+   "basis": [
+    ["Cơ chế", "Luật Quản lý ngoại thương 2017; Thông tư 11/2022/TT-BCT về đấu giá hạn ngạch đường"],
+    ["Năm 2026", "QĐ 2679/QĐ-BCT ngày 15/10/2026; phiên đấu giá 18/11/2026"],
+    ["Năm 2025", "Phiên 08/10/2025: 100.000/133.000 tấn, thu 225 tỷ đồng"]
+   ],
+   "sources": [
+    {"name": "Tạp chí Công Thương · phiên 2026", "date": "2026-11-18", "url": "https://tapchicongthuong.vn/4-thuong-nhan-duoc-phan-giao-75-000-tan-duong-han-ngach-nhap-khau-thue-quan-nam-2026-theo-phuong-thuc-dau-gia-567200.htm"},
+    {"name": "Bộ Công Thương · kết quả phiên 2025", "date": "2025-10-08", "url": "https://moit.gov.vn/tin-tuc/thong-bao-ket-qua-phien-phan-giao-han-ngach-thue-quan-nhap-khau-duong-theo-phuong-thuc-dau-gia-nam-2025.html"},
+    {"name": "Bộ Công Thương · kết quả phiên 2024", "date": "2024-09-19", "url": "https://moit.gov.vn/upload/2005517/fck/files/Thong_bao_bao_chi_ve_ket_qua_Phien_phan_giao_HNTQ_NK_duong_nam_2024_6c3a4.pdf"},
+    {"name": "Bộ Công Thương · kết quả phiên 2023", "date": "2023-11-28", "url": "https://moit.gov.vn/tin-tuc/thong-bao/thong-bao-ket-qua-phien-phan-giao-han-ngach-thue-quan-nhap-khau-duong-nam-2023-theo-phuong-thuc-dau-gia.html"},
+    {"name": "Tạp chí Công Thương · phiên 2022", "date": "2022-09-23", "url": "https://tapchicongthuong.vn/7-thuong-nhan-duoc-phan-giao-han-ngach-thue-quan-nhap-khau-109-000-tan-duong-99074.htm"}
+   ]
+  },
+  {
+   "id": "2.2",
+   "block": "sugar-cs-05",
+   "short": "Bậc thuế nhập khẩu theo nguồn",
+   "title": "Một tấn đường nhập về chịu thuế bao nhiêu tùy nguồn gốc?",
+   "insight": "Đường ASEAN có C/O mẫu D chỉ chịu 5% — thấp hơn cả mức trong hạn ngạch (25% đường thô, 40% tinh luyện); ngoài hạn ngạch lên 80–85%, còn đường Thái Lan ở mức chung chịu 52,64% (5% + 47,64%).",
+   "badge": null,
+   "charts": [
+    {
+     "type": "stack",
+     "title": "Tổng thuế suất nhập khẩu đường theo nguồn",
+     "sub": "% trên trị giá tính thuế · thuế nhập khẩu và thuế phòng vệ cộng thêm",
+     "unit": "%",
+     "keys": [{"name": "Thuế nhập khẩu", "color": "#1D2678"}, {"name": "Thuế CBPG + CTC", "color": "#861C52"}],
+     "rows": [
+      {"label": "ASEAN, C/O mẫu D (ATIGA)", "values": [5, 0]},
+      {"label": "Thái Lan · nhóm Thai Roong Ruang", "values": [5, 30.38]},
+      {"label": "Thái Lan · nhóm Mitr Phol", "values": [5, 32.75]},
+      {"label": "Thái Lan · mức chung", "values": [5, 47.64]},
+      {"label": "Trong hạn ngạch · đường thô", "values": [25, 0]},
+      {"label": "Trong hạn ngạch · tinh luyện", "values": [40, 0]},
+      {"label": "Ngoài hạn ngạch · đường thô", "values": [80, 0]},
+      {"label": "Ngoài hạn ngạch · tinh luyện", "values": [85, 0]}
+     ],
+     "source": "Bộ Công Thương (biểu thuế MFN trong QĐ 2961/QĐ-BCT; QĐ 1309/QĐ-BCT); ATIGA"
+    }
+   ],
+   "dirs": [
+    {"dir": "up", "src": "Nhà máy trong nước", "label": "Được bảo hộ", "text": "Đường ngoài ASEAN chịu 25–85%, đường Thái Lan chịu 35,38–52,64%."},
+    {"dir": "down", "src": "Nhà tinh luyện dùng đường thô nhập", "label": "Chi phí", "text": "Nguồn đường thô rẻ nhất phải đến từ ASEAN ngoài Thái Lan hoặc trong hạn ngạch."},
+    {"dir": "flat", "src": "Đường nhập lậu", "label": "Ngoài hệ thống thuế", "text": "Chênh lệch thuế càng lớn, động cơ nhập lậu càng cao."}
+   ],
+   "channels": ["Chi phí", "Giá bán"],
+   "affected": [
+    {"t": "SBT", "k": "direct"},
+    {"t": "QNS", "k": "indirect"},
+    {"t": "LSS", "k": "indirect"},
+    {"t": "SLS", "k": "indirect"},
+    {"t": "KTS", "k": "indirect"}
+   ],
+   "explain": [
+    "Từ 01/01/2020 Việt Nam thực hiện cam kết ATIGA với đường: đường có xuất xứ ASEAN (C/O mẫu D) không còn bị giới hạn hạn ngạch và chịu thuế 5%. Đường từ các nguồn khác vẫn theo cơ chế hạn ngạch WTO: trong hạn ngạch 25% với đường thô (HS 1701.13, 1701.14), 40% với đường tinh luyện (1701.99); ngoài hạn ngạch 80% và 85% (đường pha hương liệu, màu 1701.91: 40% và 100%).",
+    "Thuế CBPG và CTC cộng thêm trên thuế nhập khẩu; với đường Thái Lan nhập theo ATIGA tổng thuế là 35,38% (nhóm Thai Roong Ruang), 37,75% (nhóm Mitr Phol) hoặc 52,64% (mức chung)."
+   ],
+   "basis": [
+    ["Đường ASEAN", "ATIGA, thuế 5% từ 01/01/2020"],
+    ["Hạn ngạch WTO", "Biểu thuế nhập khẩu ưu đãi (MFN), trích trong phụ lục QĐ 2961/QĐ-BCT ngày 30/12/2022"],
+    ["Thuế phòng vệ", "QĐ 1309/QĐ-BCT (Thái Lan), QĐ 1310/QĐ-BCT (chống lẩn tránh)"]
+   ],
+   "sources": [
+    {"name": "QĐ 2961/QĐ-BCT (phụ lục mã HS, thuế MFN)", "date": "2022-12-30", "url": "https://hethongphapluat.com/quyet-dinh-2961-qd-bct-nam-2022-sua-doi-quyet-dinh-1578-qd-bct-ap-dung-thue-chong-ban-pha-va-thue-chong-tro-cap-chinh-thuc-doi-voi-san-pham-duong-mia-do-bo-truong-bo-cong-thuong-ban-hanh.html"},
+    {"name": "Nhà Đầu tư · ATIGA 5% từ 2020", "date": "2022-10-03", "url": "https://nhadautu.vn/vi-sao-duong-nhap-khau-trong-han-ngach-van-bi-danh-thue-cao-d69782.html"},
+    {"name": "Reuters qua Yahoo Finance · mức thuế sau gia hạn", "date": "2026-06-03", "url": "https://finance.yahoo.com/economy/policy/articles/vietnam-extends-anti-dumping-duties-052244386.html"}
+   ]
+  },
+  {
+   "id": "3.1",
+   "block": "sugar-cs-06",
+   "short": "Thuế TTĐB nước giải khát có đường",
+   "title": "Thuế tiêu thụ đặc biệt với nước ngọt từ 2027 đánh vào cầu đường ra sao?",
+   "insight": "Nước giải khát trên 5 g đường/100 ml chịu thuế TTĐB 8% từ 01/01/2027 và 10% từ 01/01/2028 (Luật 66/2025/QH15); Hiệp hội Mía đường kiến nghị (10/2026) mức 20% riêng cho đồ uống dùng HFCS.",
+   "badge": {"text": "Sắp hiệu lực 01/01/2027", "kind": "soon"},
+   "charts": [
+    {
+     "type": "step",
+     "title": "Lộ trình thuế TTĐB với nước giải khát có đường",
+     "sub": "% · nước giải khát theo TCVN có hàm lượng đường trên 5 g/100 ml",
+     "unit": "%",
+     "x0": "2025-01-01",
+     "x1": "2029-12-31",
+     "ymax": 25,
+     "series": [
+      {"name": "Thuế suất theo Luật 66/2025/QH15", "color": "#1D2678", "points": [["2025-01-01", 0], ["2027-01-01", 8], ["2028-01-01", 10], ["2029-12-31", null]]}
+     ],
+     "ref": {"value": 20, "label": "Kiến nghị của Hiệp hội Mía đường với đồ uống dùng HFCS (chưa áp dụng)", "short": "Kiến nghị của Hiệp hội Mía đường: 20%", "color": "#861C52"},
+     "marks": [
+      {"date": "2026-01-01", "label": "Luật có hiệu lực"},
+      {"date": "2027-01-01", "label": "8%"},
+      {"date": "2028-01-01", "label": "10%"}
+     ],
+     "now": true,
+     "source": "Luật Thuế TTĐB 66/2025/QH15; Hiệp hội Mía đường Việt Nam (CV 38/2026)"
+    }
+   ],
+   "dirs": [
+    {"dir": "down", "src": "Cầu đường của ngành đồ uống", "label": "Bất lợi", "text": "Nhà sản xuất có động cơ giảm đường xuống dưới 5 g/100 ml."},
+    {"dir": "down", "src": "Đồ uống có đường", "label": "Giá bán tăng", "text": "Thuế 8% rồi 10% cộng vào giá đồ uống có đường."},
+    {"dir": "flat", "src": "Đường bán lẻ, bánh kẹo", "label": "Không chịu thuế", "text": "Thuế chỉ áp với nước giải khát, không áp với đường hay thực phẩm khác."}
+   ],
+   "channels": ["Sản lượng", "Doanh thu"],
+   "affected": [
+    {"t": "SBT", "k": "potential", "n": "khách công nghiệp đồ uống"},
+    {"t": "QNS", "k": "potential"},
+    {"t": "LSS", "k": "potential"},
+    {"t": "SLS", "k": "potential"},
+    {"t": "KTS", "k": "potential"}
+   ],
+   "explain": [
+    "Luật Thuế tiêu thụ đặc biệt (sửa đổi) số 66/2025/QH15 được Quốc hội thông qua ngày 14/06/2025, có hiệu lực từ 01/01/2026; dòng nước giải khát có đường trên 5 g/100 ml được thêm vào biểu thuế với thuế suất 8% từ 01/01/2027 và 10% từ 01/01/2028. Nghị định 360/2025/NĐ-CP xác định đối tượng là nước giải khát theo TCVN 12828:2019, hàm lượng đường tính theo đường tổng số ghi trên nhãn.",
+    "Đồ uống là một nhóm khách công nghiệp của đường tinh luyện. Hiệp hội Mía đường (Công văn 38/2026/CV-HHMĐ, 10/2026) đề nghị làm rõ đối tượng là đồ uống chứa đường tự do và áp 20% với đồ uống dùng HFCS; đây mới là kiến nghị, chưa phải quy định."
+   ],
+   "basis": [
+    ["Luật", "66/2025/QH15, thông qua 14/06/2025, hiệu lực 01/01/2026"],
+    ["Đối tượng", "Nước giải khát theo TCVN có hàm lượng đường trên 5 g/100 ml"],
+    ["Hướng dẫn", "Nghị định 360/2025/NĐ-CP"]
+   ],
+   "sources": [
+    {"name": "Luật Thuế TTĐB số 66/2025/QH15 (Hoatieu)", "date": "2025-06-14", "url": "https://hoatieu.vn/phap-luat/luat-thue-tieu-thu-dac-biet-so-66-2025-qh15-235343"},
+    {"name": "VnEconomy · kiến nghị của Hiệp hội Mía đường", "date": "2026-10-08", "url": "https://vneconomy.vn/hiep-hoi-mia-duong-de-xuat-ap-thue-cao-hon-doi-voi-do-uong-su-dung-hfcs.htm"}
+   ]
+  },
+  {
+   "id": "3.2",
+   "block": "sugar-cs-07",
+   "short": "HFCS – đường lỏng nhập khẩu",
+   "title": "Đường lỏng HFCS nhập khẩu đang chiếm chỗ của đường mía đến đâu?",
+   "insight": "Nhập khẩu HFCS 229,6 nghìn tấn năm 2025, gấp 2,2 lần năm 2021 và gấp 1,7 lần hạn ngạch thuế quan đường cả năm (133 nghìn tấn); thuế phòng vệ 47,64% chỉ áp với đường mía, HFCS nằm ngoài phạm vi.",
+   "badge": null,
+   "charts": [
+    {
+     "type": "vbars",
+     "title": "Nhập khẩu HFCS (siro ngô hàm lượng fructose cao)",
+     "sub": "Nghìn tấn · năm dương lịch · vạch đứt: hạn ngạch thuế quan đường năm 2025",
+     "unit": "nghìn tấn",
+     "categories": ["2021", "2022", "2023", "2024", "2025"],
+     "values": [102.4, 185.0, 231.9, 241.5, 229.6],
+     "color": "#2938A8",
+     "ref": {"value": 133, "label": "Hạn ngạch đường 2025: 133"},
+     "source": "Hải quan, Hiệp hội Mía đường Việt Nam (VnEconomy, 08/10/2026)"
+    }
+   ],
+   "dirs": [
+    {"dir": "down", "src": "Đường tinh luyện bán cho đồ uống", "label": "Mất thị phần", "text": "HFCS thay đường mía trong đồ uống."},
+    {"dir": "up", "src": "Doanh nghiệp đồ uống dùng HFCS", "label": "Có lợi", "text": "Nguồn chất ngọt ngoài phạm vi thuế phòng vệ với đường mía."},
+    {"dir": "flat", "src": "Chính sách", "label": "Đang kiến nghị", "text": "Hiệp hội đề xuất thuế TTĐB 20% với đồ uống dùng HFCS."}
+   ],
+   "channels": ["Sản lượng", "Giá bán"],
+   "affected": [
+    {"t": "SBT", "k": "indirect"},
+    {"t": "QNS", "k": "indirect"},
+    {"t": "LSS", "k": "indirect"},
+    {"t": "SLS", "k": "indirect"},
+    {"t": "KTS", "k": "indirect"}
+   ],
+   "explain": [
+    "HFCS (chủ yếu loại HFCS-55, 55% fructose) là chất tạo ngọt dạng lỏng làm từ ngô, dùng thay đường trong đồ uống. Theo số liệu Hải quan do Hiệp hội Mía đường dẫn, nhập khẩu tăng từ 102.372 tấn (2021) lên 241.504 tấn (2024) và 229.588 tấn (2025).",
+    "Biện pháp CBPG, CTC và chống lẩn tránh hiện hành chỉ áp với một số sản phẩm đường mía. Hiệp hội Mía đường kiến nghị áp thuế TTĐB cao hơn với đồ uống dùng HFCS, dẫn trường hợp Philippines (thuế TTĐB với đồ uống dùng HFCS gấp đôi đồ uống dùng đường) và Indonesia (thuế phòng vệ thương mại với HFCS)."
+   ],
+   "basis": [
+    ["Phạm vi phòng vệ hiện hành", "Một số sản phẩm đường mía (QĐ 1309, 1310/QĐ-BCT), không gồm HFCS"],
+    ["Kiến nghị", "Công văn 38/2026/CV-HHMĐ gửi Thủ tướng (10/2026)"]
+   ],
+   "sources": [
+    {"name": "VnEconomy · số liệu Hải quan do Hiệp hội Mía đường dẫn", "date": "2026-10-08", "url": "https://vneconomy.vn/hiep-hoi-mia-duong-de-xuat-ap-thue-cao-hon-doi-voi-do-uong-su-dung-hfcs.htm"}
+   ]
+  }
+ ]
+}
