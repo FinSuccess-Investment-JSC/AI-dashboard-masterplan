@@ -3493,11 +3493,15 @@
    "where": {
     "page": "Van-tai-bien/index.html",
     "blocks": [
-     "vt-50",
-     "vt-51"
+     "vt-cs-01",
+     "vt-cs-02",
+     "vt-cs-03",
+     "vt-cs-04",
+     "vt-cs-05",
+     "vt-cs-06"
     ]
    },
-   "how": "Mở văn bản gốc hoặc hãng luật/P&I; cập nhật hai bảng và evidence.",
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/shipping/policy.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_shipping_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -7564,8 +7568,7 @@
     "blocks": [
      "bl-40",
      "bl-06",
-     "bl-07",
-     "bl-27"
+     "bl-07"
     ]
    },
    "how": "company-quarterly.json + build_sector_public.py (đọc data/raw/public/fao-fpma.json). · bl-06, bl-07 (Σ theo nhóm), bl-26 (biên gộp HAX, SVC), bl-27 (biên gộp PNJ cạnh SJC so cùng kỳ) tự tính trong Ban-le/app/retail-dashboard.js từ window.COMPANY_QUARTERLY; không nhập tay.",
@@ -9249,6 +9252,36 @@
     ]
    },
    "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/plastic/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_plastic_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "auto.policy-tab",
+   "tier": "C",
+   "title": "Ô tô - Xe máy › Chính sách: thuế TTĐB (Luật 66/2025), lệ phí trước bạ xe điện (NĐ 202/2026), thuế nhập khẩu ASEAN, vùng phát thải thấp Hà Nội, khí thải ô tô",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 01/03/2027 NĐ 202/2026 hiệu lực; 01/01/2028 vành đai 1 Hà Nội"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Thư viện pháp luật",
+    "url": "https://thuvienphapluat.vn/"
+   },
+   "where": {
+    "page": "O-to-xe-may/index.html",
+    "blocks": [
+     "oto-cs-01",
+     "oto-cs-02",
+     "oto-cs-03",
+     "oto-cs-04",
+     "oto-cs-05",
+     "oto-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/auto/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_auto_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -11227,6 +11260,35 @@
     ]
    },
    "how": "Mọi số và câu chữ của tab nằm ở data/agri/policy.json (3 nhóm, 7 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_agri_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "port.policy-tab",
+   "tier": "C",
+   "title": "Cảng & kho bãi › Chính sách: quy hoạch 2030, cảng Cần Giờ, Bộ luật Hàng hải sửa đổi, khung giá bốc dỡ, phí hạ tầng TP.HCM",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: Quốc hội thông qua Bộ luật Hàng hải và Đường thủy dự kiến kỳ họp 5/2027; miễn phí hạ tầng TP.HCM đến 30/06/2029"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Cang-bien/index.html",
+    "blocks": [
+     "cg-cs-01",
+     "cg-cs-02",
+     "cg-cs-03",
+     "cg-cs-04",
+     "cg-cs-05"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/port/policy.json (2 nhóm, 5 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_port_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"

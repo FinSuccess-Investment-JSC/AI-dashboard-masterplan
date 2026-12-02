@@ -1,0 +1,199 @@
+{
+  "as_of": "2026-12-02",
+  "about": "Tab Chính sách ngành Cảng & kho bãi (Bức tranh ngành › 06). Sửa file này rồi chạy scripts/build_port_policy.py để ghi data/port-policy.js. Mỗi số phải có nguồn mở được; đoạn trích ở data/port/evidence.json (block cg-cs-*).",
+  "groups": [
+    {"id": "plan", "n": 1, "label": "Quy hoạch & đầu tư cảng", "stage": "Đầu vào: công suất, vốn, nhà đầu tư", "modules": ["1.1", "1.2", "1.3"]},
+    {"id": "price", "n": 2, "label": "Giá dịch vụ & phí cảng", "stage": "Đầu ra: giá bốc dỡ, chi phí chủ hàng", "modules": ["2.1", "2.2"]}
+  ],
+  "aliases": {"invest": "plan", "law": "plan", "docs": "price"},
+  "modules": [
+    {
+      "id": "1.1", "block": "cg-cs-01", "short": "Quy hoạch 2030 so sản lượng",
+      "title": "Quy hoạch 2030 cần sản lượng container tăng bao nhiêu mỗi năm?",
+      "insight": "Mục tiêu 46,3–54,3 triệu TEU năm 2030 chỉ cần tăng 6,1–9,6%/năm từ 34,36 triệu TEU năm 2025, thấp hơn mức tăng 11% của chính năm 2025; riêng Nhóm 4 (TP.HCM – Cái Mép) gánh 29–33 triệu TEU, khoảng 61–63% mục tiêu cả nước.",
+      "status": "Effective",
+      "viz": "plan",
+      "data": {
+        "unit": "triệu TEU",
+        "actual": {"value": 34.36, "label": "2025: 34,36 triệu TEU (ước, Cục Hàng hải và Đường thủy)", "year": 2025, "growth": 11},
+        "rows": [
+          {"label": "Cả nước", "low": 46.3, "high": 54.3, "actual": 34.36, "color": "#1D2678"},
+          {"label": "Nhóm 4 · TP.HCM, Cái Mép", "low": 29, "high": 33, "color": "#2938A8"},
+          {"label": "Nhóm 1 · Hải Phòng, Quảng Ninh", "low": 13, "high": 16, "color": "#2938A8"},
+          {"label": "Nhóm 3 · Đà Nẵng – Bình Thuận", "low": 2.5, "high": 3.1, "color": "#8997D6"},
+          {"label": "Nhóm 5 · Đồng bằng sông Cửu Long", "low": 1.3, "high": 1.8, "color": "#8997D6"},
+          {"label": "Nhóm 2 · Thanh Hóa – Hà Tĩnh", "low": 0.4, "high": 0.6, "color": "#8997D6"}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "who": "Cảng nước sâu Nhóm 1, Nhóm 4", "note": "Hai nhóm chiếm phần lớn mục tiêu container; khung để cấp phép bến mới ở Lạch Huyện, Cái Mép."},
+        {"dir": "flat", "who": "Cảng hạ lưu", "note": "Quy hoạch không giới hạn sản lượng; cạnh tranh đến từ bến nước sâu mới."}
+      ],
+      "channels": ["Sản lượng", "Vốn đầu tư"],
+      "tickers": ["GMD", "PHP", "SGP", "VSC", "DVP"],
+      "explain": "Quy hoạch tổng thể hệ thống cảng biển 2021–2030, tầm nhìn 2050 (QĐ 1579/QĐ-TTg năm 2021) được điều chỉnh bằng QĐ 442/QĐ-TTg (2024). Mục tiêu container không gồm hàng trung chuyển quốc tế; sản lượng 2025 là số ước tổng hợp của Cục Hàng hải và Đường thủy nên mức tăng cần thiết chỉ là phép tính tham chiếu: (mục tiêu 2030 / 34,36)^(1/5) − 1. Quy hoạch là khung để chấp thuận chủ trương bến mới, không phải hạn mức sản lượng: cụm nào có cầu vượt mục tiêu sẽ đề xuất điều chỉnh.",
+      "legal": [["Văn bản", "QĐ 1579/QĐ-TTg (2021); điều chỉnh QĐ 442/QĐ-TTg (Phó Thủ tướng Trần Hồng Hà ký, 2024)"], ["Hàng hóa 2030", "1.249–1.494 triệu tấn"], ["Container 2030", "46,3–54,3 triệu TEU, chưa gồm trung chuyển quốc tế"]],
+      "sources": [
+        {"label": "Báo Đấu thầu 24/05/2024 – QĐ 442/QĐ-TTg", "url": "https://baodauthau.vn/dieu-chinh-quy-hoach-he-thong-cang-bien-thoi-ky-2021-2030-tam-nhin-den-nam-2050-post155961.html"},
+        {"label": "Tạp chí Công Thương", "url": "https://tapchicongthuong.vn/dieu-chinh-quy-hoach-tong-the-phat-trien-he-thong-cang-bien-viet-nam-121551.htm"},
+        {"label": "Cục Hàng hải và Đường thủy 24/12/2025", "url": "https://vmrcc.gov.vn/tin-tuc/cuc-hang-hai-va-duong-thuy-viet-nam-to-chuc-hoi-nghi-tong-ket-cong-tac-nam-2025-va-trien-khai-ke-hoach-nam-2026-1907.html"}
+      ],
+      "source_line": "QĐ 442/QĐ-TTg (2024) · Cục Hàng hải và Đường thủy (sản lượng 2025)"
+    },
+    {
+      "id": "1.2", "block": "cg-cs-02", "short": "Cảng trung chuyển Cần Giờ",
+      "title": "Cảng trung chuyển Cần Giờ thêm bao nhiêu công suất, ai góp vốn?",
+      "insight": "Vốn 128.873 tỷ đồng, TIL (MSC) 49% – VIMC 36% – SGP 15%; công suất 4,8 triệu TEU năm 2030 lên khoảng 16,9 triệu TEU năm 2047, gấp hơn 2 lần sản lượng Cái Mép hiện nay (~7,6 triệu TEU) và nằm ngoài mục tiêu container nội địa của quy hoạch vì là hàng trung chuyển.",
+      "status": "Issued", "badge": "Đã duyệt nhà đầu tư",
+      "viz": "cangio",
+      "data": {
+        "capital": 128873,
+        "owners": [
+          {"label": "TIL (MSC)", "pct": 49, "color": "#1D2678"},
+          {"label": "VIMC (MVN)", "pct": 36, "color": "#2938A8"},
+          {"label": "Cảng Sài Gòn (SGP)", "pct": 15, "color": "#59C5C8"}
+        ],
+        "sgp": {"total": 2899, "to2030": 868},
+        "capacity": [
+          {"label": "Cái Mép hiện nay (sản lượng)", "value": 7.6, "color": "#B8BED3", "ref": true},
+          {"label": "Cần Giờ 2030", "value": 4.8, "color": "#2938A8"},
+          {"label": "Cần Giờ 2047", "value": 16.9, "color": "#1D2678"}
+        ],
+        "milestones": [
+          ["29/04/2026", "TP.HCM trao quyết định chấp thuận nhà đầu tư"],
+          ["12/09/2026", "UBND TP.HCM yêu cầu khởi công trong tháng 10/2026"],
+          ["2030", "4,8 triệu TEU"],
+          ["2047", "~16,9 triệu TEU · khoảng 13 bến"]
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "who": "SGP", "note": "Sở hữu 15%, góp 2.899 tỷ đồng (gần 868 tỷ đồng trong 2026–2030): nhu cầu vốn tăng trước, lợi ích sau 2030."},
+        {"dir": "down", "who": "GMD", "note": "Dài hạn cạnh tranh tàu mẹ với Gemalink ở Cái Mép khi Cần Giờ có công suất."},
+        {"dir": "flat", "who": "Cảng hạ lưu TP.HCM", "note": "Cần Giờ chủ yếu là hàng trung chuyển quốc tế."}
+      ],
+      "channels": ["Vốn đầu tư", "Sản lượng"],
+      "tickers": ["SGP", "MVN", "GMD"],
+      "explain": "Dự án ở cù lao Con Chó (Cần Giờ), 571 ha, cầu cảng chính khoảng 7,5 km. Nhà đầu tư dự kiến góp khoảng 5.786 tỷ đồng vốn chủ đến 2030. Công suất 2030 và 2047 là kế hoạch của dự án; sản lượng Cái Mép ~7,6 triệu TEU là ước của Tân Cảng Sài Gòn dùng để so độ lớn.",
+      "legal": [["Chấp thuận nhà đầu tư", "UBND TP.HCM, 29/04/2026"], ["Tổng vốn", "128.873 tỷ đồng (~4,99 tỷ USD)"], ["Khởi công", "TP.HCM yêu cầu trong tháng 10/2026 (kết luận họp 12/09/2026)"]],
+      "sources": [
+        {"label": "Báo Đầu tư 13/09/2026", "url": "https://baodautu.vn/tphcm-thuc-nha-dau-tu-du-an-cang-quoc-te-can-gio-khoi-cong-trong-thang-10-d700629.html"},
+        {"label": "MekongAsean – SGP góp vốn Cần Giờ", "url": "https://mekongasean.vn/cang-sai-gon-tri-nh-co-dong-phuong-an-gop-von-lam-sieu-cang-can-gio-53938.html"},
+        {"label": "Vietstock – Cái Mép, Lạch Huyện", "url": "https://vietstock.vn/2026/05/vi-sao-gemadept-chua-lo-mat-loi-the-truoc-cuoc-dua-cang-bien-o-cai-mep-va-lach-huyen-737-1438822.htm"}
+      ],
+      "source_line": "Báo Đầu tư 13/09/2026 · SGP (ĐHĐCĐ) · Vietstock 05/2026"
+    },
+    {
+      "id": "1.3", "block": "cg-cs-03", "short": "Bộ luật Hàng hải sửa đổi",
+      "title": "Bộ luật Hàng hải và Đường thủy sửa đổi gọn đi bao nhiêu, khi nào thông qua?",
+      "insight": "Bản trình Quốc hội 11/11/2026 gộp hai luật 452 điều thành 21 chương, 318 điều (giảm 30%), bãi bỏ 54 thủ tục hành chính, sửa 46, không thêm thủ tục mới; dự kiến thông qua kỳ họp 5/2027, chưa có điều mới về giá, phí dịch vụ cảng.",
+      "status": "Draft", "badge": "Dự thảo",
+      "viz": "law",
+      "data": {
+        "articles": [
+          {"label": "Hai luật hiện hành", "parts": [["Bộ luật Hàng hải 2015", 341, "#1D2678"], ["Luật Giao thông đường thủy nội địa", 111, "#8997D6"]]},
+          {"label": "Bản UBTVQH xem 08/2026", "parts": [["Dự thảo", 156, "#B8BED3"]]},
+          {"label": "Bản trình Quốc hội 11/2026", "parts": [["Dự thảo", 318, "#2938A8"]]}
+        ],
+        "procedures": [
+          {"label": "Bãi bỏ", "value": 54, "color": "#1f7a4d"},
+          {"label": "Sửa đổi, bổ sung", "value": 46, "color": "#2938A8"},
+          {"label": "Thêm mới", "value": 0, "color": "#b8443a"}
+        ],
+        "milestones": [
+          ["24/12/2025", "Cục Hàng hải và Đường thủy đưa hồ sơ Bộ luật vào kế hoạch 2026", "done"],
+          ["27/08/2026", "UBTVQH thống nhất trình Quốc hội cho ý kiến", "done"],
+          ["11/11/2026", "Chính phủ trình Quốc hội, kỳ họp thứ Hai", "done"],
+          ["05/2027", "Dự kiến thông qua, kỳ họp thứ Ba", "next"]
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "who": "Nhà đầu tư bến cảng lớn", "note": "Cơ chế lựa chọn nhà đầu tư chiến lược cho dự án bến cảng lớn, cảng thủy nội địa đầu mối khu vực."},
+        {"dir": "flat", "who": "Hãng tàu container tuyến cố định", "note": "Phải đăng ký tuyến trước khi khai thác tuyến container cố định từ Việt Nam ra nước ngoài."},
+        {"dir": "flat", "who": "Giá, phí cảng", "note": "Dự thảo đã công bố không nêu quy định mới về giá, phí dịch vụ cảng."}
+      ],
+      "channels": ["Vốn đầu tư", "Thủ tục"],
+      "tickers": ["GMD", "PHP", "SGP", "HAH"],
+      "explain": "Dự án hợp nhất Bộ luật Hàng hải 2015 (341 điều) và Luật Giao thông đường thủy nội địa (111 điều). Bản Ủy ban Thường vụ Quốc hội xem tháng 8/2026 có 19 chương, 156 điều; bản Chính phủ trình 11/11/2026 có 21 chương, 318 điều. Điểm liên quan cảng: cơ chế chọn nhà đầu tư chiến lược cho bến cảng lớn; tầm nhìn quy hoạch 100 năm cho hạ tầng hàng hải, đường thủy nội địa, cảng cạn; doanh nghiệp khai thác tuyến container cố định ra nước ngoài phải đăng ký tuyến.",
+      "legal": [["Cơ quan soạn thảo", "Bộ Xây dựng"], ["Trình Quốc hội", "11/11/2026, kỳ họp thứ Hai, Quốc hội khóa XVI"], ["Dự kiến thông qua", "Kỳ họp thứ Ba, tháng 5/2027"]],
+      "sources": [
+        {"label": "Báo Lào Cai 11/11/2026", "url": "https://baolaocai.vn/quoc-hoi-xem-xet-du-an-bo-luat-hang-hai-va-duong-thuy-viet-nam-sua-doi-post914192.html"},
+        {"label": "Thanh tra 27/08/2026", "url": "https://thanhtra.com.vn/doi-noi-52FA82FBF/hop-nhat-2-luat-kho-thuong-vu-quoc-hoi-yeu-cau-khong-de-tao-khoang-trong-phap-ly-90d442baf.html"},
+        {"label": "Cục Hàng hải và Đường thủy 24/12/2025", "url": "https://vmrcc.gov.vn/tin-tuc/cuc-hang-hai-va-duong-thuy-viet-nam-to-chuc-hoi-nghi-tong-ket-cong-tac-nam-2025-va-trien-khai-ke-hoach-nam-2026-1907.html"}
+      ],
+      "source_line": "Báo Lào Cai 11/11/2026 · Thanh tra 27/08/2026 · Cục Hàng hải và Đường thủy"
+    },
+    {
+      "id": "2.1", "block": "cg-cs-04", "short": "Khung giá bốc dỡ container",
+      "title": "Khung giá bốc dỡ container mới nâng sàn cảng nước sâu bao nhiêu?",
+      "insight": "Từ 01/02/2026 sàn bốc dỡ cont 20' hàng xuất nhập khẩu ở Cái Mép – Thị Vải, Lạch Huyện lên 63 USD (+10,5% so 57 USD), cao hơn sàn khu vực I (36 USD) 75%; cảng khu vực I–III vẫn giữ khung TT 39/2023 từ 15/02/2024.",
+      "status": "Effective",
+      "viz": "tariff",
+      "data": {
+        "unit": "USD/container",
+        "views": [
+          {"id": "c20", "label": "Cont 20' xuất nhập khẩu"},
+          {"id": "c40", "label": "Cont 40' xuất nhập khẩu"},
+          {"id": "t20", "label": "Cont 20' quá cảnh, trung chuyển"}
+        ],
+        "rows": [
+          {"label": "Khu vực I (phía Bắc, trừ Lạch Huyện)", "doc": "TT 39/2023 · từ 15/02/2024", "color": "#8997D6", "c20": [36, 53], "c40": [55, 81], "t20": [28, 40]},
+          {"label": "Khu vực II (miền Trung)", "doc": "TT 39/2023 · từ 15/02/2024", "color": "#8997D6", "c20": [45, 59], "c40": [68, 89], "t20": [34, 44]},
+          {"label": "Khu vực III (phía Nam, trừ Cái Mép)", "doc": "TT 39/2023 · từ 15/02/2024", "color": "#8997D6", "c20": [45, 53], "c40": [68, 81], "t20": [31, 40]},
+          {"label": "Cái Mép – Thị Vải, Lạch Huyện 2024", "doc": "TT 39/2023 · từ 15/02/2024", "color": "#59C5C8", "c20": [57, 66], "c40": [85, 97], "t20": [34, 40]},
+          {"label": "Cái Mép – Thị Vải, Lạch Huyện 2026", "doc": "QĐ 2506/QĐ-BXD · từ 01/02/2026", "color": "#1D2678", "c20": [63, 73], "c40": [94, 107], "t20": [37, 44]}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "who": "GMD · PHP · SGP", "note": "Bến nước sâu Gemalink, Lạch Huyện, liên doanh ở Cái Mép được nâng sàn ~10%."},
+        {"dir": "flat", "who": "VSC · DVP · CDN", "note": "Cảng hạ lưu khu vực I, II không có khung mới năm 2026."}
+      ],
+      "channels": ["Doanh thu", "Biên lợi nhuận"],
+      "tickers": ["GMD", "PHP", "SGP", "VSC", "DVP", "CDN"],
+      "explain": "Khung giá là mức sàn – trần Nhà nước quy định cho dịch vụ bốc dỡ container; giá thực thu của từng cảng không công bố. TT 39/2023/TT-BGTVT thay TT 54/2018, tăng khoảng 10%, hiệu lực 15/02/2024. QĐ 2506/QĐ-BXD (31/12/2025) sửa Điều 7 QĐ 810/QĐ-BGTVT, chỉ áp dụng bến Lạch Huyện và khu vực Cái Mép – Thị Vải, hiệu lực 01/02/2026; lý do Cục Hàng hải và Đường thủy nêu: giá bốc dỡ của Việt Nam vẫn thấp so với nhiều nước trong khu vực. Container quá khổ, quá tải, hàng nguy hiểm được áp không quá 150% khung.",
+      "legal": [["Khu vực I–III", "TT 39/2023/TT-BGTVT, hiệu lực 15/02/2024"], ["Cái Mép – Thị Vải, Lạch Huyện", "QĐ 2506/QĐ-BXD sửa Điều 7 QĐ 810/QĐ-BGTVT, hiệu lực 01/02/2026"], ["Cont trên 40' (2026)", "103–119 USD; quá cảnh 62–72 USD"]],
+      "sources": [
+        {"label": "Báo Pháp luật 26/01/2024 – TT 39/2023", "url": "https://baophapluat.vn/tu-1522024-dieu-chinh-gia-dich-vu-boc-do-container-cang-bien-post502859.html"},
+        {"label": "SGGP 06/01/2026 – giá bốc dỡ cảng nước sâu", "url": "https://www.sggp.org.vn/tang-gia-dich-vu-boc-do-container-tai-cang-nuoc-sau-tu-ngay-1-2-post832247.html"},
+        {"label": "Luật Việt Nam – QĐ 2506/QĐ-BXD", "url": "https://luatvietnam.vn/hang-hai/quyet-dinh-2506-qd-bxd-2025-sua-doi-bo-sung-dieu-7-khung-gia-dich-vu-boc-do-container-423025-d1.html"}
+      ],
+      "source_line": "TT 39/2023/TT-BGTVT · QĐ 2506/QĐ-BXD · Báo Pháp luật 26/01/2024 · SGGP 06/01/2026"
+    },
+    {
+      "id": "2.2", "block": "cg-cs-05", "short": "Phí hạ tầng cảng biển TP.HCM",
+      "title": "TP.HCM miễn phí hạ tầng cảng biển 3 năm: chủ hàng bớt bao nhiêu?",
+      "insight": "Nghị quyết 12/2026/NQ-HĐND miễn 100% phí từ 01/07/2026 đến 30/06/2029, bỏ khoản thu dự kiến ~2.390 tỷ đồng/năm (7.170 tỷ đồng trong 3 năm), lớn hơn số thu thực tế 2.151 tỷ đồng năm 2024; mức cao nhất trước đây là 4,4 triệu đồng/cont 40' hàng tạm nhập tái xuất.",
+      "status": "Effective", "badge": "Miễn đến 30/06/2029",
+      "viz": "fee",
+      "data": {
+        "unit": "tỷ đồng",
+        "bars": [
+          {"label": "2022", "sub": "từ 01/04", "value": 1862.45, "kind": "paid"},
+          {"label": "2023", "value": 2036.22, "kind": "paid"},
+          {"label": "2024", "value": 2151.24, "kind": "paid"},
+          {"label": "2025", "sub": "10 tháng", "value": 1911.16, "kind": "paid"},
+          {"label": "07/2026–06/2027", "value": 2390, "kind": "waived"},
+          {"label": "07/2027–06/2028", "value": 2390, "kind": "waived"},
+          {"label": "07/2028–06/2029", "value": 2390, "kind": "waived"}
+        ],
+        "total_paid": 7961,
+        "total_waived": 7170
+      },
+      "impacts": [
+        {"dir": "up", "who": "Cảng, kho bãi trong TP.HCM cũ", "note": "Hàng qua Cát Lái, Hiệp Phước bớt khoản phí chủ hàng phải nộp; thu hẹp chênh lệch chi phí với Cái Mép."},
+        {"dir": "flat", "who": "Cái Mép, Bình Dương", "note": "Trước sáp nhập Bà Rịa – Vũng Tàu, Bình Dương chưa thu phí này."},
+        {"dir": "down", "who": "Ngân sách TP.HCM", "note": "Mất nguồn thu dành cho hạ tầng giao thông kết nối cảng."}
+      ],
+      "channels": ["Chi phí chủ hàng", "Sản lượng"],
+      "tickers": ["TCL", "SGP", "STG", "GMD"],
+      "explain": "Phí sử dụng công trình kết cấu hạ tầng, công trình dịch vụ, tiện ích công cộng trong khu vực cửa khẩu cảng biển do chủ hàng nộp, thu từ 0 giờ 01/04/2022; mức thấp nhất 15.000 đồng/tấn hàng rời, cao nhất 4,4 triệu đồng/cont 40' hàng tạm nhập tái xuất, gửi kho ngoại quan, chuyển khẩu. Từ 01/04/2022 đến 31/10/2025 thu khoảng 7.961 tỷ đồng, dùng cho hạ tầng giao thông kết nối cảng. Nghị quyết 91/2025/NQ-HĐND là văn bản mức thu sau sáp nhập; Nghị quyết 12/2026/NQ-HĐND (HĐND TP.HCM thông qua 19/06/2026) miễn toàn bộ đối tượng chịu phí. Hàng đã qua khu vực giám sát trước 01/07/2026 vẫn nộp theo Nghị quyết 91/2025. Khoản 2.390 tỷ đồng/năm là số thu dự kiến TP.HCM nêu khi trình miễn phí, không phải số đã thu.",
+      "legal": [["Văn bản miễn phí", "Nghị quyết 12/2026/NQ-HĐND, ban hành 19/06/2026"], ["Thời gian miễn", "01/07/2026 – 30/06/2029"], ["Văn bản mức thu", "Nghị quyết 91/2025/NQ-HĐND"]],
+      "sources": [
+        {"label": "Luật Việt Nam – NQ 12/2026/NQ-HĐND", "url": "https://luatvietnam.vn/thue/nghi-quyet-12-2026-nq-hdnd-tp-hcm-mien-phi-su-dung-cong-trinh-ha-tang-cua-khau-cang-bien-438393-d2.html"},
+        {"label": "SGGP 03/12/2025 – số thu theo năm", "url": "https://www.sggp.org.vn/tphcm-thu-gan-8000-ty-dong-phi-ha-tang-cang-bien-post826743.html"},
+        {"label": "VCCI 22/06/2026 – miễn phí 3 năm", "url": "https://vcci.com.vn/tin-tuc/mien-phi-ha-tang-cang-bien-trong-3-nam-hon-7000-ty-o-lai-ket-sat-cua-dn"},
+        {"label": "SGGP 23/12/2025 – phạm vi sau sáp nhập", "url": "https://www.sggp.org.vn/tphcm-xem-xet-ban-hanh-nghi-quyet-moi-ve-thu-phi-ha-tang-cang-bien-post830237.html"}
+      ],
+      "source_line": "NQ 12/2026/NQ-HĐND TP.HCM · SGGP 03/12/2025 · VCCI 22/06/2026"
+    }
+  ]
+}

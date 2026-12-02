@@ -17,7 +17,8 @@
   const ml = m => `T${+m.slice(5)}/${m.slice(0, 4)}`;
   const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
   const median = a => { const v = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); return v.length ? (v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2) : null; };
-  const ok = (r, f) => r && r[f] != null && r.days / r.expected >= .8 && r[f + '_n'] / r.expected >= .8;
+  // Không đặt ngưỡng số ngày (03/12/2026 theo yêu cầu người dùng): tháng có bao nhiêu ngày có số thì lấy bình quân các ngày đó.
+  const ok = (r, f) => r && r[f] != null && r[f + '_n'] > 0;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Hồ → {region, m: Map(tháng → dòng)}
@@ -30,7 +31,9 @@
   const refMonth = [...months].reverse().find(m => [...R.values()].filter(x => ok(x.m.get(m), 'level')).length >= .6 * R.size);
   const refY = +refMonth.slice(0, 4), refMM = refMonth.slice(5);
   const yrs = [refY - 5, refY - 4, refY - 3, refY - 2, refY - 1];
-  const lvl = (x, y, mm) => { const r = x.m.get(`${y}-${mm}`); return ok(r, 'level') ? r.level : null; };
+  // Chặn số vô lý (EVN có ngày gõ sai mực nước): ngoài [Hc − max(10, dải), Hdbt + max(5, dải/2)] thì bỏ tháng đó.
+  const sane = (x, v) => { const p = PRM[x.name]; if (!p || v == null) return v != null; const R = p.hdbt - p.hc; return v >= p.hc - Math.max(10, R) && v <= p.hdbt + Math.max(5, R / 2); };
+  const lvl = (x, y, mm) => { const r = x.m.get(`${y}-${mm}`); return ok(r, 'level') && sane(x, r.level) ? r.level : null; };
   const avg5 = (x, mm, y = refY) => { const v = [y - 5, y - 4, y - 3, y - 2, y - 1].map(k => lvl(x, k, mm)).filter(v => v != null); return v.length >= 3 ? mean(v) : null; };
   const pos = (x, h) => { const p = PRM[x.name]; return p && h != null ? (h - p.hc) / (p.hdbt - p.hc) * 100 : null; };
   const rows = [...R.values()].map(x => { const h = lvl(x, refY, refMM), a = avg5(x, refMM); return {...x, h, a, p: pos(x, h), pa: pos(x, a), d: h != null && a != null ? h - a : null}; });
@@ -63,7 +66,7 @@
       <div class="source-note">Nguồn: ${SRC}</div>
     </div>
     <details class="rm-method"><summary>Dữ liệu &amp; phương pháp</summary><div>
-      <p>EVN công bố số liệu từng hồ nhiều lần trong ngày; trang lưu một quan sát lúc 00h mỗi ngày (chấp nhận lệch ±2 giờ), rồi lấy bình quân theo tháng. Tháng hợp lệ cần số liệu ở ≥80% số ngày trong tháng; tháng đang chạy chưa đủ ngày không dùng.</p>
+      <p>EVN công bố số liệu từng hồ nhiều lần trong ngày; trang lưu một quan sát lúc 00h mỗi ngày (chấp nhận lệch ±2 giờ); hồ chỉ báo một lần trong ngày (thường buổi sáng) thì lấy số báo trong ngày đó; rồi lấy bình quân theo tháng. Bình quân tháng lấy trên các ngày có số mới trong tháng, không đặt ngưỡng số ngày (EVN có ngày không báo hoặc vẫn hiện số của ngày trước; số lặp không tính); tháng ít ngày có số thì bình quân kém đại diện hơn. Tooltip chart nước về ghi số hồ có số.</p>
       <p>Vị trí trong dải vận hành = (mực nước − mực nước chết) ÷ (mực nước dâng bình thường − mực nước chết). Hai mốc lấy theo trang EVN (${esc(window.HYDRO_RESERVOIR_PARAMS?.captured?.split('-').reverse().join('/') || '')}). Đây là vị trí theo mét, không phải tỷ lệ dung tích; không cắt về 0–100%, nên trên 100% là đang cao hơn mực nước dâng bình thường.</p>
       <p>Trung bình 5 năm và dải thấp nhất – cao nhất dùng 5 năm trước năm đang xét (không gồm năm đang xét), cần ≥3 năm hợp lệ.</p>
       <p>Nước về theo vùng: mỗi hồ tính % lệch so trung bình cùng tháng 5 năm trước (≥3 năm hợp lệ), rồi lấy trung vị các hồ trong vùng; không trọng số theo dung tích. Bắc = Tây Bắc Bộ, Đông Bắc Bộ, Bắc Trung Bộ; Trung &amp; Tây Nguyên = Tây Nguyên, Nam Trung Bộ; Nam = Đông Nam Bộ.</p>
