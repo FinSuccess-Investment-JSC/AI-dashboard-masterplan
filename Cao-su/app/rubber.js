@@ -216,6 +216,9 @@ function listed() {
 const ARBC = [['vn_svr10', 'SVR 10 Việt Nam', C.navy], ['th_str20', 'STR 20 Thái Lan', C.teal], ['my_smr20', 'SMR 20 Malaysia', C.gold], ['id_sir20', 'SIR 20 Indonesia', C.plum],
   ['sg_tsr20', 'TSR 20 Singapore', C.sky], ['th_rss3', 'RSS 3 Thái Lan', C.grey], ['sg_rss3', 'RSS 3 Singapore', C.slate]];
 const PIC = {
+  policy() {
+    const root = $('#rubber-policy'); if (root && window.CS_POLICY_MOUNT) window.CS_POLICY_MOUNT(root);
+  },
   price() {
     const p = $('#cs-pp-price'), t = last('wb_tsr20'), sv = last('vn_svr10'), sm = last('my_smr20'), ru = last('shfe_ru');
     const {y: svy, m: svm} = mtdYoy('vn_svr10'), {y: smy} = mtdYoy('my_smr20');
