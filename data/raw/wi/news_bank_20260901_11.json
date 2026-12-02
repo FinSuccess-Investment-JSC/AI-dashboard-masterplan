@@ -4,261 +4,261 @@
    "tool": "wi_data_news",
    "action": "exchange_news",
    "symbol": "VCB,CTG,BID,TCB,VPB,MBB,ACB,HDB,TPB,VIB,SHB,STB,LPB,MSB,OCB,EIB",
-   "from_time": "2026-11-16",
-   "to_time": "2026-11-27",
+   "from_time": "2026-11-23",
+   "to_time": "2026-12-02",
    "limit": 25,
    "meta": {
-    "total_count": 50,
+    "total_count": 48,
     "returned": 25
    }
   },
   {
    "tool": "wi_data_news",
    "action": "ai_news",
-   "category_type": "Vĩ mô Việt Nam",
-   "from_time": "2026-11-20",
-   "to_time": "2026-11-27",
+   "category_type": "Vĩ mô Việt Nam,Giá hàng hóa,Lợi suất trái phiếu",
+   "from_time": "2026-11-26",
+   "to_time": "2026-12-02",
    "limit": 11,
    "meta": {
-    "total_count": 15,
+    "total_count": 37,
     "returned": 11
    }
   }
  ],
- "fetched_at": "2026-11-27T09:20:00+07:00",
+ "fetched_at": "2026-12-02T09:16:23+07:00",
  "note": "exchange_news = CBTT chính thức HOSE (publish_time là ngày công bố; ngày sự kiện nằm trong tiêu đề/PDF). ai_news = tin tự động của Wi từ dữ liệu Wi (tỷ giá/ON/OMO hằng ngày), không phải nguồn độc lập với các chuỗi đã lấy. Từ 11/2026 Wi không cấp link PDF CBTT nên cột url để trống.",
  "exchange_news": [
   [
-   "2026-11-26T17:22",
+   "2026-12-01T17:41",
+   "VCB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về việc thông qua giao dịch mua bán ngoại tệ giao ngay giữa VCB và VCB Lào",
+   ""
+  ],
+  [
+   "2026-11-30T17:49",
+   "TCB",
+   "Tài liệu ĐHĐCĐ",
+   "Tài liệu lấy ý kiến cổ đông bằng văn bản về việc thành lập Ngân hàng Thương mại TNHH MTV 100% vốn TCB",
+   ""
+  ],
+  [
+   "2026-11-30T17:49",
+   "LPB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về việc thay đổi địa điểm Phòng GD Quảng Uyên",
+   ""
+  ],
+  [
+   "2026-11-30T17:48",
+   "TCB",
+   "Nghị quyết ĐHĐCĐ",
+   "Biên bản kiểm phiếu và Nghị quyết ĐHĐCĐ lấy ý kiến cổ đông bằng văn bản về việc thành lập Ngân hàng Thương mại TNHH MTV 100% vốn TCB",
+   ""
+  ],
+  [
+   "2026-11-30T17:10",
    "HDB",
-   "Trái phiếu",
-   "Hồ sơ đăng ký chào bán trái phiếu ra công chúng đợt 1",
+   "Thông báo khác",
+   "Thông báo về việc thay đổi địa điểm của PGD Yên Phụ",
    ""
   ],
   [
-   "2026-11-26T17:13",
-   "TPB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT số 49 ngày 26/11/2026",
-   ""
-  ],
-  [
-   "2026-11-26T16:42",
-   "MSB",
-   "Ngày đăng ký cuối cùng",
-   "Thông báo về ngày đăng ký cuối cùng thực hiện quyền đề cử, ứng cử nhân sự dự kiến bầu thành viên HĐQT, BKS nhiệm kỳ VIII (2027-2031)",
-   ""
-  ],
-  [
-   "2026-11-26T15:50",
-   "MBB",
-   "Nghị quyết HĐQT",
-   "CBTT hợp đồng mua bán cổ phiếu MBB giữa MB với SCIC",
-   ""
-  ],
-  [
-   "2026-11-26T14:22",
-   "TCB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu ESOP của Người nội bộ Nguyễn Anh Tuấn, Nguyễn Thu Lan, Nguyễn Tuấn Minh",
-   ""
-  ],
-  [
-   "2026-11-26T14:21",
-   "TCB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu ESOP của Người nội bộ Macaire Alexandre, Charles, Emmanuel, Nguyễn Thị Trà My, Nguyễn Thị Vân Hoài",
-   ""
-  ],
-  [
-   "2026-11-26T14:19",
-   "TCB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu ESOP của người có liên quan của Người nội bộ Đặng Ngọc Cảnh",
-   ""
-  ],
-  [
-   "2026-11-26T14:19",
-   "TCB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu ESOP của Người nội bộ Trần Thị Thu Lan, Phan Thị Hải Yến",
-   ""
-  ],
-  [
-   "2026-11-26T11:15",
-   "TPB",
-   "Ngày đăng ký cuối cùng",
-   "Thông báo về ngày đăng ký cuối cùng để thực hiện quyền ứng cử, đề cử nhân sự dự kiến bầu bổ sung thành viên HĐQT nhiệm kỳ 2023-2028",
-   ""
-  ],
-  [
-   "2026-11-26T11:11",
+   "2026-11-30T17:09",
    "HDB",
-   "Ngày đăng ký cuối cùng",
-   "Thông báo về ngày đăng ký cuối cùng lấy ý kiến cổ đông bằng văn bản lần 3 năm 2026",
+   "Thông báo khác",
+   "Thông báo về việc thay đổi chi nhánh quản lý các PGD",
    ""
   ],
   [
-   "2026-11-26T08:46",
-   "CTG",
-   "Nghị quyết HĐQT",
-   "CBTT chào bán trái phiếu ra công chúng đợt 2",
+   "2026-11-30T17:08",
+   "HDB",
+   "Khác",
+   "Điều lệ Công ty",
    ""
   ],
   [
-   "2026-11-25T17:45",
-   "TCB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc phê duyệt TCBS cung cấp dịch vụ phát hành trái phiếu TCB lần 23",
-   ""
-  ],
-  [
-   "2026-11-25T15:29",
+   "2026-11-30T17:02",
    "VPB",
    "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc phê duyệt phương án mua lại trước hạn trái phiếu VPB12517",
+   "Nghị quyết HĐQT về việc thông qua ký thỏa thuận bảo mật thông tin giữa SMBC, SMBCCF và VPBank",
    ""
   ],
   [
-   "2026-11-25T10:34",
-   "LPB",
-   "Khác",
-   "Giấy ủy quyền thực hiện CBTT - Nguyễn Văn Ngọc (kèm Bản cung cấp thông tin)",
-   ""
-  ],
-  [
-   "2026-11-23T17:48",
-   "OCB",
-   "Nhân sự",
-   "Thông báo tiêu chuẩn, điều kiện và các thủ tục đề cử, ứng cử bầu làm Thành viên Ban kiểm soát nhiệm kì 2025-2030",
-   ""
-  ],
-  [
-   "2026-11-23T17:46",
-   "LPB",
-   "Nhân sự",
-   "Thông báo thay đổi nhân sự",
-   ""
-  ],
-  [
-   "2026-11-23T17:46",
-   "OCB",
-   "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về thay đổi địa điểm và chi nhánh quản lý PGD Trảng Bàng",
-   ""
-  ],
-  [
-   "2026-11-23T17:44",
-   "OCB",
-   "Công văn",
-   "Nhận được công văn của Ngân hàng NNVN - chi nhánh Khu vực 2 về chấp thuận thay đổi địa điểm PGD Nguyễn Văn Trỗi - CN.TPHCM",
-   ""
-  ],
-  [
-   "2026-11-23T17:42",
-   "OCB",
-   "Công văn",
-   "Nhận được công văn của Ngân hàng NNVN - chi nhánh Khu vực 2 về chấp thuận thay đổi địa điểm chi nhánh Phú Nhuận",
-   ""
-  ],
-  [
-   "2026-11-23T17:38",
+   "2026-11-30T13:53",
    "SHB",
    "Niêm yết, lưu hành",
-   "Quyết định về việc thay đổi đăng ký niêm yết",
+   "Thông báo về việc niêm yết và giao dịch chứng khoán thay đổi niêm yết",
    ""
   ],
   [
-   "2026-11-23T17:29",
-   "MBB",
-   "Tin giao dịch",
-   "Thông báo giao dịch cổ phiếu của tổ chức có liên quan đến người nội bộ Tập đoàn Công nghiệp - Viễn thông Quân đội",
-   ""
-  ],
-  [
-   "2026-11-23T11:05",
+   "2026-11-30T10:51",
    "MSB",
    "Nghị quyết HĐQT",
-   "Nghị quyết HĐQT về việc phát hành trái phiếu riêng lẻ lần 2 năm 2026",
+   "CBTT chuyển địa điểm Chi nhánh Nghệ An",
    ""
   ],
   [
-   "2026-11-20T17:52",
-   "EIB",
-   "Thông báo khác",
-   "Thông báo công văn của VSDC về việc điều chỉnh tỷ lệ SHNN tối đa của EIB",
+   "2026-11-30T10:50",
+   "MSB",
+   "Trái phiếu",
+   "Giấy chứng nhận đăng ký chào bán trái phiếu ra công chúng",
    ""
   ],
   [
-   "2026-11-20T17:50",
-   "MBB",
-   "Tin giao dịch",
-   "Báo cáo kết quả giao dịch cổ phiếu của tổ chức có liên quan đến Người nội bộ Công đoàn cơ sở Ngân hàng Thương mại Cổ phần Quân Đội",
-   ""
-  ],
-  [
-   "2026-11-20T17:46",
+   "2026-11-27T17:43",
    "TCB",
-   "Thông báo khác",
-   "Thông báo phát hành CP theo chương trình lựa chọn cho NLĐ trong công ty",
+   "Nhân sự",
+   "Thông báo thay đổi nhân sự - Miễn nhiệm Phó Tổng Giám đốc",
+   ""
+  ],
+  [
+   "2026-11-27T16:29",
+   "CTG",
+   "Nghị quyết HĐQT",
+   "CBTT ban hành Nghị quyết HĐQT số 490 ngày 27/11/2026",
+   ""
+  ],
+  [
+   "2026-11-27T16:28",
+   "CTG",
+   "Nghị quyết HĐQT",
+   "CBTT ban hành Nghị quyết HĐQT số 487 ngày 27/11/2026",
+   ""
+  ],
+  [
+   "2026-11-27T16:26",
+   "BID",
+   "Khác",
+   "Quyết định về việc thay đổi địa điểm trụ sở Chi nhánh Trung Sơn Thanh Hóa",
+   ""
+  ],
+  [
+   "2026-11-27T16:25",
+   "BID",
+   "Ngày đăng ký cuối cùng",
+   "CBTT các nội dung liên quan đến phát hành cổ phiếu để trả cổ tức của BIDV",
+   ""
+  ],
+  [
+   "2026-11-27T16:11",
+   "BID",
+   "Nghị quyết HĐQT",
+   "Thông báo nhận được công văn của NHNNVN về việc mức tăng vốn điều lệ của BIDV và Nghị quyết HĐQT số 1414 ngày 26/11/2026",
+   ""
+  ],
+  [
+   "2026-11-27T16:05",
+   "MSB",
+   "Bản cáo bạch",
+   "Bản cáo bạch chào bán thêm CP ra công chúng",
+   ""
+  ],
+  [
+   "2026-11-27T15:59",
+   "TCB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về việc phê duyệt TCBS cung cấp dịch vụ phát hành trái phiếu TCB lần 24",
+   ""
+  ],
+  [
+   "2026-11-27T15:56",
+   "MSB",
+   "Ngày đăng ký cuối cùng",
+   "Nghị quyết HĐQT về việc thông qua ngày ĐKCC thực hiện quyền mua cổ phiếu phát hành thêm",
+   ""
+  ],
+  [
+   "2026-11-27T15:55",
+   "MSB",
+   "Niêm yết, lưu hành",
+   "Giấy chứng nhận đăng ký chào bán thêm cổ phiếu ra công chúng",
+   ""
+  ],
+  [
+   "2026-11-27T15:54",
+   "MSB",
+   "Niêm yết, lưu hành",
+   "Thông báo chào bán cổ phiếu ra công chúng",
+   ""
+  ],
+  [
+   "2026-11-27T15:53",
+   "TCB",
+   "Nhân sự",
+   "Quyết định của HĐQT về việc miễn nhiệm Phó TGĐ",
+   ""
+  ],
+  [
+   "2026-11-27T11:04",
+   "VPB",
+   "Ngày đăng ký cuối cùng",
+   "Nghị quyết HĐQT về ngày đăng ký cuối cùng để thực hiện quyền lấy ý kiến cổ đông bằng văn bản lần 2 năm 2026",
+   ""
+  ],
+  [
+   "2026-11-27T10:59",
+   "LPB",
+   "Nghị quyết HĐQT",
+   "Nghị quyết HĐQT về việc thay đổi địa điểm Phòng GD Thuận An",
    ""
   ]
  ],
  "ai_news": [
   [
-   "2026-11-25",
-   "Lãi suất ON 25/11/2026: 4.84%, tăng 15 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 25/11/2026 đạt 4.84%, tăng 15 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 3.48% - 5.30%. Doanh số giao dịch kỳ hạn ON đạt 929,009 tỷ đồng, chiếm 96% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang ổn định khi mức bình quân 5 ngày gần nhất (4.79%) tương đương so với mức nền bình quân 1 tháng trước đó (4.61%)."
+   "2026-12-01",
+   "NHNN bơm ròng 4,645.2 tỷ đồng qua OMO phiên 01/12/2026",
+   "Trên thị trường mở phiên 01/12/2026, ở kênh Reverse Repo, NHNN phát hành 5,315.7 tỷ đồng kỳ hạn 7 ngày, 14 ngày, 35 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 670.5 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN bơm ròng 4,645.2 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 229,115.9 tỷ đồng, thấp hơn 26,110.9 tỷ so với mức đỉnh 255,226.7 tỷ đồng cách đây 3 tháng."
   ],
   [
-   "2026-11-26",
-   "NHNN bơm ròng 20,667.2 tỷ đồng qua OMO phiên 26/11/2026",
-   "Trên thị trường mở phiên 26/11/2026, ở kênh Reverse Repo, NHNN phát hành 29,199.5 tỷ đồng kỳ hạn 7 ngày, 14 ngày, 35 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 8,532.4 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN bơm ròng 20,667.2 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 127,016.6 tỷ đồng, thấp hơn 128,210.2 tỷ so với mức đỉnh 255,226.7 tỷ đồng cách đây 3 tháng. Mức bơm ròng của phiên 26/11/2026 là mức cao nhất được ghi nhận kể từ phiên giao dịch ngày 25/11/2026."
+   "2026-11-30",
+   "Lãi suất ON 30/11/2026: 7.16%, tăng 125 bps",
+   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 30/11/2026 đạt 7.16%, tăng 125 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 7.01% - 7.09%. Doanh số giao dịch kỳ hạn ON đạt 1,184,295 tỷ đồng, chiếm 97% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang thắt chặt khi mức bình quân 5 ngày gần nhất (5.73%) cao hơn so với mức nền bình quân 1 tháng trước đó (4.75%)."
   ],
   [
-   "2026-11-25",
-   "NHNN bơm ròng 22,210.6 tỷ đồng qua OMO phiên 25/11/2026",
-   "Trên thị trường mở phiên 25/11/2026, ở kênh Reverse Repo, NHNN phát hành 24,009.5 tỷ đồng kỳ hạn 7 ngày, 14 ngày, 35 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 1,798.9 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN bơm ròng 22,210.6 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 106,349.4 tỷ đồng, thấp hơn 148,877.3 tỷ so với mức đỉnh 255,226.7 tỷ đồng cách đây 3 tháng. Mức bơm ròng của phiên 25/11/2026 là mức cao nhất được ghi nhận kể từ phiên giao dịch ngày 21/09/2026."
+   "2026-11-30",
+   "Giá than đá Newcastle tương lai tăng lên mức cao nhất một năm, đạt 154.8 USD/tấn vào ngày 30/11/2026",
+   "Giá than đá Newcastle tương lai thiết lập cột mốc cao nhất trong vòng một năm khi giao dịch tại mức 154.8 USD/tấn vào ngày 30/11/2026, ghi nhận mức tăng 2% so với phiên ngày 27/11/2026 và duy trì quán tính đi lên với mức tăng 3.7% trong vòng một tháng. Xu hướng tăng dài hạn được củng cố bởi mức tăng trưởng 41.7% so với cùng kỳ năm trước, đưa giá giao dịch hiện tại vượt qua mức trung bình hai năm là 118.4 USD/tấn, dù vẫn thấp hơn 66.2% so với mức đỉnh kỷ lục trong 10 năm qua."
   ],
   [
-   "2026-11-26",
-   "Tỷ giá 26/11/2026: Trung tâm 25,676, giảm 3",
-   "Tỷ giá Trung tâm ngày 26/11/2026 niêm yết ở mức 25,676 đồng, giảm 3 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,630/26,040 đồng, biến động lần lượt là +20 đồng và +20 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,460/26,560 đồng. Tỷ giá bán ra trên thị trường tự do hiện đang duy trì mức chênh lệch cao hơn 2% so với tỷ giá bán ra của các NHTM."
+   "2026-11-30",
+   "Giá tấm thép mạ kẽm nhúng nóng Trung Quốc thủng đáy 10 năm, còn 3,947.5 CNY/tấn vào ngày 30/11/2026",
+   "Giá tấm thép mạ kẽm nhúng nóng giao ngay tại Trung Quốc xác lập mức đáy mới trong vòng 10 năm khi giao dịch tại ngưỡng 3,947.5 CNY/tấn vào ngày 30/11/2026, ghi nhận mức giảm 0.4% so với phiên trước đó và kéo dài đà suy yếu ngắn hạn với tổng mức mất giá 5.2% trong vòng một tháng qua. Xu hướng xói mòn giá trị dài hạn được củng cố bởi mức sụt giảm 5.8% so với cùng kỳ năm ngoái, đưa giá giao dịch hiện tại xuống thấp hơn mức trung bình 2 năm là 4,204.5 CNY/tấn và nới rộng khoảng cách lên tới 47.4% so với đỉnh lịch sử trong một thập kỷ."
   ],
   [
-   "2026-11-23",
-   "Lãi suất ON 23/11/2026: 4.69%, giảm 57 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 23/11/2026 đạt 4.69%, giảm 57 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 4.73% - 5.72%. Doanh số giao dịch kỳ hạn ON đạt 1,053,948 tỷ đồng, chiếm 95% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang ổn định khi mức bình quân 5 ngày gần nhất (4.80%) tương đương so với mức nền bình quân 1 tháng trước đó (4.55%)."
+   "2026-11-30",
+   "Giá thép cán nguội Trung Quốc thủng đáy 10 năm xuống mức 3,613.3 CNY/tấn trong phiên giao dịch ngày 30/11/2026",
+   "Giá tấm thép cán nguội giao ngay tại Trung Quốc thiết lập mức đáy mới trong vòng 10 năm khi chạm mốc 3,613.3 CNY/tấn vào ngày 30/11/2026, phản ánh áp lực bán tháo liên tục với mức giảm 0.3% so với phiên trước đó và nới rộng đà suy thoái ngắn hạn lên 4.7% so với tháng trước. Xu hướng tiêu cực này càng được củng cố trong dài hạn khi giá trị mặt hàng đã sụt giảm 10.3% so với cùng kỳ năm ngoái, hiện giao dịch thấp hơn mức trung bình 2 năm là 3,898.3 CNY/tấn và đánh dấu mức chiết khấu lên tới 49.1% so với đỉnh lịch sử 10 năm tại 7,096.7 CNY/tấn."
   ],
   [
-   "2026-11-25",
-   "Tỷ giá 25/11/2026: Trung tâm 25,679, đi ngang",
-   "Tỷ giá Trung tâm ngày 25/11/2026 niêm yết ở mức 25,679 đồng, đi ngang so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,560/25,970 đồng, biến động lần lượt là -20 đồng và -20 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,400/26,490 đồng. Tỷ giá bán ra trên thị trường tự do hiện đang duy trì mức chênh lệch cao hơn 2% so với tỷ giá bán ra của các NHTM."
+   "2026-12-01",
+   "Lợi suất TPCP tăng phiên 01/12/2026",
+   "Lợi suất TPCP các kỳ hạn chủ chốt 1Y, 5Y và 10Y phiên ngày 01/12/2026 lần lượt đạt 3.69%, 4.34% và 4.54%; ghi nhận mức biến động trái chiều từ 0 đến 5 điểm cơ bản (bps) so với phiên trước. Về xu hướng, mặt bằng lợi suất hiện tại đi ngang so với tuần trước và giảm nhẹ 3 bps so với tháng trước. Đáng chú ý, đây là mức lợi suất cao nhất của kỳ hạn 1Y được ghi nhận trong vòng 6 tháng qua."
   ],
   [
-   "2026-11-24",
-   "NHNN hút ròng 6,272.7 tỷ đồng qua OMO phiên 24/11/2026",
-   "Trên thị trường mở phiên 24/11/2026, ở kênh Reverse Repo, không có khối lượng phát hành và có 6,272.7 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN hút ròng 6,272.7 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 84,138.8 tỷ đồng, thấp hơn 171,087.9 tỷ so với mức đỉnh 255,226.7 tỷ đồng cách đây 3 tháng."
+   "2026-11-30",
+   "Giá vải cotton tương lai tại Trung Quốc vượt đỉnh một tháng, đạt mức 15,615 CNY/tấn vào ngày 30/11/2026",
+   "Giá vải cotton tương lai tại Trung Quốc thiết lập mức đỉnh mới trong vòng một tháng khi giao dịch tại ngưỡng 15,615 CNY/tấn vào ngày 30/11/2026, phản ánh mức tăng 0.6% so với phiên ngày 27/11 bất chấp quán tính trung hạn vẫn duy trì đà giảm 1% so với tháng trước. Xét trên bình diện dài hạn, giá trị mặt hàng này đã tăng 15.3% so với cùng kỳ năm ngoái, hiện đứng cao hơn mức trung bình hai năm là 14,660 CNY/tấn nhưng vẫn thấp hơn 30.3% so với mức đỉnh lịch sử trong vòng 10 năm qua."
   ],
   [
-   "2026-11-20",
-   "Lãi suất ON 20/11/2026: 5.26%, tăng 58 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 20/11/2026 đạt 5.26%, tăng 58 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 5.36% - 5.73%. Doanh số giao dịch kỳ hạn ON đạt 888,178 tỷ đồng, chiếm 94% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang ổn định khi mức bình quân 5 ngày gần nhất (4.86%) tương đương so với mức nền bình quân 1 tháng trước đó (4.52%)."
+   "2026-12-01",
+   "Tỷ giá 01/12/2026: Trung tâm 25,685, tăng 3",
+   "Tỷ giá Trung tâm ngày 01/12/2026 niêm yết ở mức 25,685 đồng, tăng 3 đồng so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,660/26,070 đồng, biến động lần lượt là +40 đồng và +40 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,290/26,340 đồng. Chênh lệch tỷ giá giữa NHTM và thị trường tự do duy trì ở mức 1%."
   ],
   [
-   "2026-11-23",
-   "NHNN bơm ròng 7,260 tỷ đồng qua OMO phiên 23/11/2026",
-   "Trên thị trường mở phiên 23/11/2026, ở kênh Reverse Repo, NHNN phát hành 15,831.8 tỷ đồng kỳ hạn 7 ngày, 14 ngày, 35 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 8,571.7 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN bơm ròng 7,260 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 90,411.5 tỷ đồng, thấp hơn 164,815.2 tỷ so với mức đỉnh 255,226.7 tỷ đồng cách đây 3 tháng. Mức bơm ròng của phiên 23/11/2026 là mức cao nhất được ghi nhận kể từ phiên giao dịch ngày 06/11/2026."
+   "2026-11-01",
+   "PMI Việt Nam tháng 11/2026 đạt 52.1 điểm, nằm trên ngưỡng 50",
+   "Chỉ số PMI tháng 11/2026 đạt 52.1 điểm, giảm 0.2 điểm so với tháng trước và nằm trên ngưỡng 50 điểm. Về xu hướng, chỉ số này thấp hơn tháng trước (52.3) và vượt mức bình quân 3 tháng gần nhất (52.1)."
   ],
   [
-   "2026-11-23",
-   "Tỷ giá 23/11/2026: Trung tâm 25,668, đi ngang",
-   "Tỷ giá Trung tâm ngày 23/11/2026 niêm yết ở mức 25,668 đồng, đi ngang so với phiên trước. Tại các NHTM, tỷ giá Mua/Bán phổ biến quanh mức 25,610/26,020 đồng, biến động lần lượt là +40 đồng và +40 đồng. Trên thị trường tự do, tỷ giá giao dịch ở mức 26,250/26,290 đồng. Chênh lệch tỷ giá giữa NHTM và thị trường tự do duy trì ở mức 1%."
+   "2026-11-27",
+   "Lãi suất ON 27/11/2026: 5.91%, giảm 14 bps",
+   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 27/11/2026 đạt 5.91%, giảm 14 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 6.36% - 6.56%. Doanh số giao dịch kỳ hạn ON đạt 920,028 tỷ đồng, chiếm 94% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang thắt chặt khi mức bình quân 5 ngày gần nhất (5.35%) cao hơn so với mức nền bình quân 1 tháng trước đó (4.68%)."
   ],
   [
-   "2026-11-19",
-   "Lãi suất ON 19/11/2026: 4.68%, tăng 21 bps",
-   "Lãi suất liên ngân hàng kỳ hạn qua đêm (ON) phiên ngày 19/11/2026 đạt 4.68%, tăng 21 điểm cơ bản (bps) so với phiên trước. Các kỳ hạn chủ chốt khác (1W, 1M) dao động quanh mức 4.80% - 5.36%. Doanh số giao dịch kỳ hạn ON đạt 876,147 tỷ đồng, chiếm 92% tổng doanh số.Về xu hướng, mặt bằng lãi suất ngắn hạn đang ổn định khi mức bình quân 5 ngày gần nhất (4.92%) tương đương so với mức nền bình quân 1 tháng trước đó (4.47%)."
+   "2026-11-30",
+   "NHNN bơm ròng 21,090.7 tỷ đồng qua OMO phiên 30/11/2026",
+   "Trên thị trường mở phiên 30/11/2026, ở kênh Reverse Repo, NHNN phát hành 22,952.5 tỷ đồng kỳ hạn 7 ngày, 14 ngày và 91 ngày, lãi suất 4.5% giữ nguyên và có 1,861.9 tỷ đồng đáo hạn. Ở kênh Tín phiếu, NHNN không phát hành tín phiếu mới và không có khối lượng đáo hạn. Kết phiên, NHNN bơm ròng 21,090.7 tỷ đồng qua kênh OMO. Tổng lượng OMO đang lưu hành đạt 224,470.6 tỷ đồng, thấp hơn 30,756.1 tỷ so với mức đỉnh 255,226.7 tỷ đồng cách đây 3 tháng."
   ]
  ]
 }
