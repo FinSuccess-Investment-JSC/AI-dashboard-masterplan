@@ -123,13 +123,8 @@ const CFG = {
   ],
   // Chính sách: sub-tab cuối của Bức tranh ngành; mỗi văn bản một mục trong thanh con (tóm tắt, bảng "Mới duyệt" do app/sector-legal.js thêm).
   POLICY: {d: 'Mỗi văn bản pháp lý lớn: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', subs: [
-    {k: 'ustr', t: 'Phí cảng Mỹ (USTR 301)', ids: ['vt-50']},
-    {k: 'sanc', t: 'Cấm vận dầu Nga · Iran'},
-    {k: 'ets', t: 'EU ETS hàng hải'},
-    {k: 'imo', t: 'IMO Net-Zero Framework'},
-    {k: 'code', t: 'Bộ luật Hàng hải & Đường thủy', ids: ['vt-51']},
-    {k: 'fleet', t: 'Thuế, phí & đề án đội tàu'},
-    {k: 'docs', t: 'Mới duyệt gần đây'},
+    {k: 'policy', t: 'Chính sách', ids: ['#vtb-policy']},
+    {k: 'ustr', t: ''}, {k: 'sanc', t: ''}, {k: 'ets', t: ''}, {k: 'imo', t: ''}, {k: 'code', t: ''}, {k: 'fleet', t: ''}, {k: 'docs', t: ''},  // khóa link cũ, vtb-policy.js đổi sang module
   ]},
   FIN: {fin: 'Lợi nhuận, biên, đòn bẩy và dòng tiền của 8 doanh nghiệp vận tải biển, cộng gộp theo phân khúc từ BCTC quý.',
     companies: 'Bảng so sánh, xu hướng theo quý, kế hoạch – kết quả và biến quyết định từng mã.',
@@ -370,24 +365,14 @@ function buildPicture() {
 }
 // Chính sách: thanh con .pp-subnav, mỗi văn bản một mục (#of-mt2-<k> .of-body: app/sector-legal.js gắn tóm tắt, bảng "Mới duyệt").
 function buildPolicy(p, head) {
-  const recent = (window.SECTOR_LEGAL?.RECENT || []).map(r => String(r[0]).match(/^(\d{2})\/(\d{2})\/(\d{4})$/)).filter(Boolean).map(m => `${m[3]}-${m[2]}-${m[1]}`).filter(d => d <= TODAY).sort().at(-1);
-  head.querySelector('.pp-asof').textContent = recent ? `Dữ liệu mới nhất: ${fmt(recent)} (văn bản)` : '';
-  const nav = el('nav', 'pp-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Chính sách: văn bản'); p.append(nav);
-  const subs = CFG.POLICY.subs.map((s, i) => {
-    const b = tabBtn('pp-subtab', `<span>${String(i + 1).padStart(2, '0')}</span>${esc(s.t)}`, `of-mt2-${s.k}-tab`, s.k);
-    const q = pane('pol-pane', `of-mt2-${s.k}`, s.k, b); q.dataset.pol = s.k;
-    const body = el('div', 'of-body'); q.append(body);
-    (s.ids || []).forEach(id => { const n = take(id); if (n) { body.append(n); n.classList.add('of-wide'); } });
-    nav.append(b); p.append(q);
-    b.addEventListener('click', () => open('mt2', s.k, true));
-    return {k: s.k, b, p: q};
-  });
-  subs.forEach((x, i) => keys(nav, subs.map(y => y.b), i));
-  TABS.pol = subs;
+  const asof = window.VTB_POLICY?.as_of, m = String(asof || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  head.querySelector('.pp-asof').textContent = m ? `Dữ liệu mới nhất: ${m[3]}/${m[2]}/${m[1]} (văn bản)` : '';
+  const q = pane('pol-pane', 'of-mt2-policy', 'policy', head.querySelector('[role=tab]') || el('button')); const body = el('div', 'of-body'); q.append(body);
+  const n = take('#vtb-policy'); if (n) { body.append(n); n.classList.add('of-wide'); }
+  p.append(q); TABS.pol = [{k: 'policy', b: q, p: q}];
 }
 function openPol(k) {
-  const subs = TABS.pol; if (!subs) return; const hit = subs.find(x => x.k === k) || subs[0]; polCur = hit.k;
-  subs.forEach(x => { const on = x === hit; x.b.setAttribute('aria-selected', String(on)); x.b.tabIndex = on ? 0 : -1; x.p.hidden = !on; });
+  polCur = POLK.includes(k) ? k : POLK[0]; window.VtbPolicy?.open(polCur === 'policy' ? null : polCur);
 }
 
 /* ---------- Tài chính ngành: .pp-nav 01 Tài chính ngành · 02 Doanh nghiệp niêm yết · (03 Định giá do peer-valuation.js thêm) ---------- */
