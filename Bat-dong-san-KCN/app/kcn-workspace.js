@@ -460,23 +460,16 @@
           draw(h, cfg); }}));
     }
     box.append(g1);
-    // 2–3. Cung/lấp đầy và giá chào (C&W), hai chart một hàng; mốc đổi phạm vi Q3/2025 là vạch đứt (không phải đất mới ra thị trường).
+    // 2. Cung/lấp đầy (C&W) chiếm trọn hàng; vạch đứt đánh dấu đổi phạm vi khảo sát Q3/2025.
     const L = rows.map(m => QL(m.period)), mark = L.indexOf(QL(D.rebase)) > 0 ? [{label: QL(D.rebase), text: '', left: 'Trước sáp nhập', right: 'Sau sáp nhập'}] : [];
     // Ngắt đường tại mốc đổi phạm vi (trước/sau sáp nhập tỉnh): không nối hai điểm khác phạm vi khảo sát.
     const cut = (cfg, idx, rs) => { const ds = cfg.data.datasets[idx]; if (ds) ds.segment = {borderColor: c => (rs[c.p0DataIndex] && rs[c.p1DataIndex] && rs[c.p0DataIndex].cohort !== rs[c.p1DataIndex].cohort ? 'rgba(0,0,0,0)' : undefined)}; return cfg; };
     const scope = m => (m.cohort === 'PRE' ? 'Phạm vi C&W trước sáp nhập' : 'Phạm vi C&W sau sáp nhập');
-    const g2 = el('div', 'kc-grid kc-mk2');
+    const g2 = el('div', 'kc-grid kc-mk1');
     g2.append(card({id: 'kcn-mk-supply', title: 'Nguồn cung và lấp đầy', unit: 'ha (cột) · % lấp đầy (đường) · C&W · vạch đứt: sáp nhập tỉnh, đổi phạm vi khảo sát Q3/2025', srcs: rows.map(m => m.src), qa: ['STOCK_REVISIONS', 'GEOGRAPHY_REBASE'], height: 260,
       table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'Nguồn cung (ha)', 'Lấp đầy', 'Đã lấp đầy ước tính (ha)', 'Đất trống ước tính (ha)', 'Độ chính xác', 'Source_ID'], rows: rows.map(m => [QL(m.period), REG[r], scope(m), m.stock_ha, fin(m.occ) ? pf(m.occ, 1, false) : null, Math.round(m.occupied_proxy), Math.round(m.vacant_proxy), m.precision, m.src])}),
       draw: h => draw(h, cut(combo({labels: L, sets: [{label: 'Nguồn cung', type: 'bar', color: '#C9D3EE', data: rows.map(m => m.stock_ha), meta: rows.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), `Đất trống ước tính ${nf(m.vacant_proxy)} ha (= cung × (1 − lấp đầy), không phải đất sạch)`]}))}, {label: 'Lấp đầy', type: 'line', axis: 'y2', color: C.plum, data: rows.map(m => fin(m.occ) ? m.occ * 100 : null), meta: rows.map(m => ({period: m.period, src: m.src}))}],
         y: {unit: 'ha'}, y2: {unit: '%', zero: false, min: 50, max: 90, fmt: v => nf(v, 1)}, markers: mark}), 1, rows))}));
-    // Giá chào: chỉ chuỗi USD (đến Q2/2026). 02/12/2026 (người dùng): bỏ cột VND Q3/2026 trên trục phải — một cột lẻ cạnh đường USD khó đọc;
-    // giá Q3/2026 bằng đồng hiện ở ô "Giá chào thuê đất" phía trên. Trục từ 0. Không quy đổi USD ↔ VND (C&W không công bố tỷ giá dùng).
-    const ur = rows.filter(m => fin(m.ask_usd)), UL = ur.map(m => QL(m.period));
-    g2.append(card({id: 'kcn-mk-rent', title: 'Giá chào thuê đất', unit: `USD/m²/kỳ thuê còn lại · C&W${ur.length ? ' · đến ' + QL(ur[ur.length - 1].period) : ''}`, srcs: ur.map(m => m.src), qa: ['RENT_CURRENCY_CHANGE', 'ASKING_VS_EXECUTION'], height: 260,
-      table: () => ({head: ['Kỳ', 'Vùng', 'Phạm vi', 'USD/m²/kỳ', 'VND/m²/kỳ', 'Source_ID'], rows: rows.map(m => [QL(m.period), REG[r], scope(m), m.ask_usd, m.ask_vnd, m.src])}),
-      draw: h => draw(h, cut(combo({labels: UL, sets: [{label: 'Giá chào (USD/m²)', type: 'line', color: col, data: ur.map(m => m.ask_usd), meta: ur.map(m => ({period: m.period, cls: 'ACTUAL', src: m.src, extra: [scope(m), 'USD/m²/kỳ thuê còn lại']}))}],
-        y: {unit: 'USD/m²', zero: true, fmt: v => nf(v, 1)}, markers: mark.filter(x => UL.includes(x.label))}), 0, ur))}));
     box.append(g2);
   }
   // Tô đậm cột/điểm của kỳ đang chọn (các kỳ khác nhạt đi).
@@ -1159,7 +1152,7 @@
   const TITLE = {policy: 'Chính sách ngành KCN', market: 'Toàn thị trường', demand: 'Nhu cầu thuê đất & FDI', supply: 'Nguồn cung & lấp đầy', rent: 'Giá thuê & địa phương', landbank: 'Quỹ đất & doanh nghiệp', finance: 'Tài chính ngành'};
   const SHORT = {policy: 'Chính sách', market: 'Toàn thị trường', demand: 'Nhu cầu', supply: 'Nguồn cung', rent: 'Giá thuê', landbank: 'Quỹ đất', finance: 'Tài chính ngành'};
   const MOVE_Q = {demand: 'Các chỉ báo hằng tháng (FDI đăng ký, vốn thực hiện, IIP) đang nói gì?', supply: 'Đất cao su chuyển đổi đang ở mốc pháp lý nào?', rent: 'Giá chào thuê ở từng dự án mở bán 2026 ra sao?', landbank: 'Doanh nghiệp dự kiến ký mới bao nhiêu (dự phóng, không phải số thực hiện)?'};
-  const GOAL = {policy: 'Quy định tác động vào khâu nào của dự án KCN, áp dụng cho chủ đầu tư hạ tầng hay khách thuê thứ cấp, đang áp dụng hay sắp có hiệu lực.', market: 'Cầu thuê, cung chào thuê và giá chào theo vùng; chọn vùng và kỳ ở ba khối bên dưới.', demand: 'Cầu thuê đất thực tế và các chỉ báo sớm: FDI chế biến chế tạo, vốn thực hiện, IIP.',
+  const GOAL = {policy: 'Quy định tác động vào khâu nào của dự án KCN, áp dụng cho chủ đầu tư hạ tầng hay khách thuê thứ cấp, đang áp dụng hay sắp có hiệu lực.', market: 'Cầu thuê, nguồn cung, lấp đầy và giá chào theo vùng; chọn vùng và kỳ để xem.', demand: 'Cầu thuê đất thực tế và các chỉ báo sớm: FDI chế biến chế tạo, vốn thực hiện, IIP.',
     supply: 'Nguồn cung hiện hữu, lấp đầy và cung mới sắp vào thị trường.', rent: 'Giá chào thuê theo vùng, theo tỉnh và theo dự án mở bán.', landbank: 'Quỹ đất có thể giao → ký mới → bàn giao, doanh thu và tiền của doanh nghiệp niêm yết.'};
   // Ngày dữ liệu mới nhất của sub-tab: kỳ quan sát mới nhất của các chuỗi dùng trong sub-tab (không lấy ngày dựng trang).
   function asofKcn(k) {
