@@ -23,7 +23,7 @@ const TREE = {
   // 28/11/2026 (§42): Tổng quan chỉ 00 Bản đồ ngành · 01 Chuỗi giá trị; Doanh nghiệp niêm yết (.business-models) sang Tài chính ngành › 02.
   // Không có khối triển vọng (02 vị trí chu kỳ, 14 chế độ thị trường đã bỏ 26/11/2026) nên không có thẻ 02 Triển vọng. `sm` = dòng phụ trên thẻ.
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dầu khí', intro: 'Nhìn để hiểu ngành: chuỗi giá trị → cơ chế lợi nhuận từng khâu.', ov: true, subs: [
-    {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Thượng – trung – hạ nguồn, mã niêm yết', d: 'Thượng nguồn → trung nguồn → hạ nguồn, mỗi khâu gắn mã niêm yết.', sel: ['.research-roadmap'], ids: ['dau-khi-01']},
+    {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Thượng – trung – hạ nguồn, mã niêm yết', d: 'Thượng nguồn → trung nguồn → hạ nguồn, mỗi khâu gắn mã niêm yết.', sel: [], ids: ['dau-khi-01', 'dau-khi-oc-life']},
     // 30/11/2026 (người dùng): bản đồ hệ thống khí + so sánh đường ống tách khỏi 00 thành sub-tab riêng; app/gas-map.js gắn vào #of-mt1-gasmap.
     {k: 'gasmap', n: '01', t: 'Hệ thống khí', sm: 'Mỏ → đường ống → hộ tiêu thụ, LNG', d: 'Bản đồ mỏ khí, đường ống, nhà máy xử lý, kho LNG và so sánh các tuyến ống theo bể.', ids: [], noGap: true, keep: true},  // keep: ngoại lệ §42.2 (người dùng 30/11/2026), sector-overview.js không gộp
     // 29/11/2026 (người dùng): bỏ sub-tab 01 Chuỗi giá trị (thẻ năm kênh dau-khi-38 vào "Nội dung khác" ẩn, không xóa), thay bằng 01 Triển vọng
@@ -186,6 +186,7 @@ function buildTab(key) {
   if (!pane) return;
   const legacy = [...pane.children];
   // Người dùng bỏ 26/11/2026: ghi chú độ tin cậy (04), thẻ biên phân phối (26), hai ô phân tích AI (02, 14).
+  if (key === 'mt1') $$('.research-roadmap').forEach(n => { n.hidden = true; n.classList.add('of-hidden-legacy'); });  // 02/12/2026: bản đồ 3 cột cũ thay bằng app/oil-chain.js
   ['dau-khi-04', 'dau-khi-26', 'dau-khi-02', 'dau-khi-14'].forEach(id => $$(`[data-block-id="${id}"]`).forEach(n => { n.hidden = true; n.classList.add('of-hidden-legacy'); }));
   const sec = el('section', 'section of-section');
   const brief = key === 'mt1' && $('#dataBrief'); if (brief) sec.append(brief);
