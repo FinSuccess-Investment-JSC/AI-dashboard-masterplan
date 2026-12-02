@@ -1861,7 +1861,8 @@
      "bl-08",
      "sugar-vc",
      "sugar-vc-co",
-     "bl-jwc"
+     "bl-jwc",
+     "bl-08e"
     ]
    }
   },
@@ -10994,6 +10995,41 @@
     "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
     "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
    ]
+  },
+  {
+   "id": "oil.policy",
+   "tier": "C",
+   "title": "Tab Chính sách Dầu khí: ưu đãi nhà thầu Luật Dầu khí, tiến độ khí Lô B – Cá Voi Xanh, sản lượng hợp đồng tối thiểu điện LNG, điều hành giá, E10, thuế xăng dầu",
+   "schedule": {
+    "type": "weekly",
+    "day": "mon",
+    "at": "07:00"
+   },
+   "publication": "Theo công bố của Quốc hội, Chính phủ, Bộ Công Thương, Bộ Tài chính; giá bán lẻ Petrolimex điều chỉnh hằng tuần (thứ Năm)",
+   "source": {
+    "name": "Bộ Công Thương, Bộ Tài chính, Petrolimex",
+    "url": "https://moit.gov.vn/"
+   },
+   "where": {
+    "page": "Dau-khi/index.html",
+    "blocks": [
+     "dk-cs-01",
+     "dk-cs-02",
+     "dk-cs-03",
+     "dk-cs-04",
+     "dk-cs-05",
+     "dk-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab nằm ở data/oil/policy.json (2 nhóm, 6 module: câu hỏi, insight, chart, chip tác động, giải thích, căn cứ, nguồn). Văn bản mới: (1) mở văn bản gốc; (2) sửa dữ liệu chart của module liên quan (bậc thuế, mốc, hộp sản lượng), sửa insight cho khớp số; (3) cập nhật as_of; (4) chạy python scripts/build_oil_policy.py. Mục 2.1 và 2.2 tự vẽ từ chuỗi giá bán lẻ và giá Singapore của dữ liệu ngày. Giao diện Dau-khi/app/oil-policy.js không cần sửa.",
+   "gates": [
+    "Số hiệu văn bản, ngày ban hành, ngày hiệu lực đúng văn bản gốc",
+    "Dự thảo ghi rõ là chưa áp dụng",
+    "python scripts/build_oil_policy.py chạy không lỗi"
+   ],
+   "watch": [],
+   "status": "manual",
+   "manual": "Chính sách: cập nhật khi có văn bản mới hoặc khi người dùng nhắn"
   }
  ]
 }

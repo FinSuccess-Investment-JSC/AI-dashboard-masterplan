@@ -32,8 +32,9 @@ const TREE = {
     // 02/12/2026 (người dùng): sơ đồ luồng hàng theo ngành hàng thay bảng loại hình; một tiêu đề duy nhất (bare: không có câu hỏi 1.1),
     // biên gộp thành chart riêng (bl-08m); số điểm bán đã có ở Bức tranh › Bán lẻ hiện đại (bl-14) nên chỉ đặt thẻ dẫn, không nhân bản.
     {k: 'chain', t: 'Chuỗi giá trị ngành bán lẻ Việt Nam', sub: '', d: 'Luồng hàng từ sản xuất, phân phối, bán lẻ tới người tiêu dùng theo từng nhóm ngành hàng.', items: [
-      {bare: true, id: 'rf-q-chain', take: ['bl-08', 'bl-08m'],
-        after: () => Object.assign(el('a', 'th-link rf-vc-link', '<small>Quy mô mạng lưới bán lẻ</small><b>Số điểm bán của từng chuỗi →</b><span>Bức tranh ngành › Bán lẻ hiện đại &amp; điện máy · số doanh nghiệp công bố cuối kỳ</span>'), {href: '?sub=modern#mt2'})},
+      // 03/12/2026 (người dùng): 01 cấu trúc ngành + 02 kinh tế vận hành theo mô hình (app/retail-chain.js); bỏ chart biên gộp bl-08m và thẻ dẫn.
+      {q: 'Hàng hóa đi từ đâu đến người tiêu dùng?', id: 'rf-q-chain', take: ['bl-08']},
+      {q: 'Mỗi mô hình kinh doanh tạo doanh thu và tốn chi phí ở đâu?', id: 'rf-q-econ', take: ['bl-08e']},
     ]},
     {k: 'outlook', t: 'Triển vọng', sub: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, kỳ cần kiểm tiếp.', items: [
       {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'rf-q-outlook', meta: 'số mới nhất tự lấy từ dữ liệu trên trang', take: ['bl-09']},
