@@ -9208,6 +9208,29 @@
    ]
   },
   {
+   "id": "caosu.policy-tab",
+   "tier": "C",
+   "title": "Cao su › Chính sách: tiền đất chuyển đổi sang KCN (GVR, PHR, DPR), EUDR, phân loại rủi ro, thị trường EU",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 30/12/2026 EUDR áp dụng với doanh nghiệp lớn, vừa; 30/6/2027 với doanh nghiệp nhỏ, siêu nhỏ"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/"
+   },
+   "where": {
+    "page": "Cao-su/index.html",
+    "blocks": ["cs-cs-01", "cs-cs-02", "cs-cs-03", "cs-cs-04", "cs-cs-05", "cs-cs-06"]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/rubber/policy.json (2 nhóm, 6 module); số đất, bồi thường lấy từ data/rubber/ops.json và map/land_conversion.json. Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_rubber_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
    "id": "plastic.hot-topics",
    "tier": "C",
    "title": "Nhựa: Chủ đề nóng: Long Sơn, sàn nhựa sang Mỹ, tự vệ PET",
