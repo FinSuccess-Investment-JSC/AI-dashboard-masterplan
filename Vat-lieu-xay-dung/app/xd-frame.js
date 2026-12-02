@@ -241,6 +241,13 @@ function gmChart(codes, title, extra) {
 function mapPane(p) {
   const vc = block('xd-01'); if (!vc) { p.append(gap('không có sơ đồ chuỗi giá trị.')); return; }
   vc.closest('.grid')?.classList.remove('grid');
+  // 02/12/2026 người dùng: VLXD dùng chuỗi giá trị theo vật liệu (vlxd-chain.js), bỏ sơ đồ vốn – chủ đầu tư – tổng thầu và 4 thẻ vai trò.
+  if (window.MatChain && VAR === 'materials') {
+    p.querySelectorAll(':scope > .ov-head .ov-k, :scope > .ov-head p').forEach(n => n.remove());
+    vc.replaceChildren(window.MatChain.draw(), el('div', 'pw-src', 'Nguồn: FinSuccess tổng hợp. Phân nhóm theo ứng dụng vật liệu tiêu biểu; doanh nghiệp mang tính đại diện.'));
+    p.append(sec('chain', '0.1', 'Vật liệu xây dựng được sản xuất từ đâu và sử dụng ở đâu?', vc));
+    return;
+  }
   const C = {pub: '#2938A8', civ: '#2a9fa3', bot: '#861C52', mat: '#c98a00', fin: '#5a6682', sub: '#3d4653'};
   const N = [
     ['nsnn', 20, 30, 230, C.pub, 'bank', 'Nhà nước (NSNN)', 'Kế hoạch vốn đầu tư công', 'Bộ Tài chính giải ngân'],
