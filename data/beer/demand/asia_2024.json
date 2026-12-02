@@ -1,0 +1,16 @@
+{
+  "dataset": "asia",
+  "title": "Tổng tiêu thụ bia một số nước châu Á năm 2024",
+  "unit": "nghìn kl",
+  "scope": "Kirin, năm 2024 (Table 1; Lào lấy cột tổng tiêu thụ ở Table 3). Số Nhật Bản gồm bia, happo-shu và bia không malt theo định nghĩa của Kirin.",
+  "observations": [
+    {"period": "2024", "entity": "CN", "value": 40534, "source": "kirin_2025"},
+    {"period": "2024", "entity": "VN", "value": 4577, "source": "kirin_2025"},
+    {"period": "2024", "entity": "JP", "value": 4135, "source": "kirin_2025"},
+    {"period": "2024", "entity": "IN", "value": 3444, "source": "kirin_2025"},
+    {"period": "2024", "entity": "KR", "value": 2307, "source": "kirin_2025"},
+    {"period": "2024", "entity": "TH", "value": 1957, "source": "kirin_2025"},
+    {"period": "2024", "entity": "PH", "value": 1693, "source": "kirin_2025"},
+    {"period": "2024", "entity": "LA", "value": 425, "source": "kirin_2025"}
+  ]
+}

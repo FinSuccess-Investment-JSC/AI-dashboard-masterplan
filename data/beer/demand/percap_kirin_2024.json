@@ -1,0 +1,13 @@
+{
+  "dataset": "percap_kirin",
+  "title": "Tiêu thụ bình quân đầu người Kirin công bố, 2024",
+  "unit": "lít/người",
+  "scope": "Kirin Table 3 chỉ có 35 nước đứng đầu và vài nước tham chiếu; Việt Nam, Trung Quốc, Thái Lan không có trong bảng. Dùng để đối chiếu cách tính tổng tiêu thụ ÷ dân số.",
+  "observations": [
+    {"period": "2024", "entity": "LA", "value": 55.2, "source": "kirin_2025"},
+    {"period": "2024", "entity": "KR", "value": 44.6, "source": "kirin_2025"},
+    {"period": "2024", "entity": "JP", "value": 33.7, "source": "kirin_2025"},
+    {"period": "2024", "entity": "PH", "value": 14.2, "source": "kirin_2025"},
+    {"period": "2024", "entity": "IN", "value": 2.4, "source": "kirin_2025"}
+  ]
+}

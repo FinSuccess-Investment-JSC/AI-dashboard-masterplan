@@ -1,0 +1,21 @@
+{
+  "dataset": "production",
+  "title": "Sản lượng sản xuất bia cả năm",
+  "unit": "triệu lít",
+  "scope": "Sản lượng SẢN XUẤT (NSO, khối lượng sản phẩm công nghiệp chủ yếu), không phải tiêu thụ.",
+  "observations": [
+    {"period": "2013", "entity": "VN", "value": 2905.78, "source": "nso_widata"},
+    {"period": "2014", "entity": "VN", "value": 3143.72, "source": "nso_widata"},
+    {"period": "2015", "entity": "VN", "value": 3464.96, "source": "nso_widata"},
+    {"period": "2016", "entity": "VN", "value": 3779.11, "source": "nso_widata"},
+    {"period": "2017", "entity": "VN", "value": 4370.55, "source": "nso_widata"},
+    {"period": "2018", "entity": "VN", "value": 4624.79, "source": "nso_widata"},
+    {"period": "2019", "entity": "VN", "value": 5096.78, "source": "nso_widata"},
+    {"period": "2020", "entity": "VN", "value": 4353.87, "source": "nso_widata"},
+    {"period": "2021", "entity": "VN", "value": 4514.26, "source": "nso_widata"},
+    {"period": "2022", "entity": "VN", "value": 4765.45, "source": "nso_widata"},
+    {"period": "2023", "entity": "VN", "value": 4530.01, "source": "nso_widata"},
+    {"period": "2024", "entity": "VN", "value": 4425.84, "source": "nso_widata"},
+    {"period": "2025", "entity": "VN", "value": 4601.87, "source": "nso_widata"}
+  ]
+}

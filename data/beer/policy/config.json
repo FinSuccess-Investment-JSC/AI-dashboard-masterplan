@@ -1,0 +1,323 @@
+{
+ "groups": [
+  {
+   "id": "tax",
+   "no": "01",
+   "name": "Thuế",
+   "icon": "percent",
+   "highlights": [
+    {
+     "label": "TTĐB bia 2026 → 2031",
+     "parameter_id": "tt-beer-span"
+    },
+    {
+     "label": "TTĐB bia từ 2018",
+     "parameter_id": "tt-b-2018"
+    },
+    {
+     "label": "Giảm 2% VAT",
+     "text": "không áp dụng với bia"
+    }
+   ]
+  },
+  {
+   "id": "consume",
+   "no": "02",
+   "name": "Kiểm soát tiêu thụ",
+   "icon": "shield",
+   "highlights": [
+    {
+     "label": "Ô tô, mức cao nhất",
+     "text": "30–40 triệu đồng, tước giấy phép 22–24 tháng"
+    },
+    {
+     "label": "Xe máy, mức phạt tối đa",
+     "parameter_id": "dd-moto-3"
+    },
+    {
+     "label": "Người dưới 18 tuổi",
+     "text": "cấm bán, cung cấp"
+    }
+   ]
+  },
+  {
+   "id": "ads",
+   "no": "03",
+   "name": "Quảng cáo & bán hàng",
+   "icon": "megaphone",
+   "highlights": [
+    {
+     "label": "Báo nói, báo hình",
+     "text": "không quảng cáo 18–21 giờ"
+    },
+    {
+     "label": "Cảnh báo trong quảng cáo",
+     "text": "tối thiểu 10% diện tích"
+    },
+    {
+     "label": "Máy bán hàng tự động",
+     "text": "cấm bán"
+    }
+   ]
+  },
+  {
+   "id": "trade",
+   "no": "04",
+   "name": "Thương mại",
+   "icon": "ship",
+   "highlights": [
+    {
+     "label": "Thuế MFN bình quân với bia (2020)",
+     "parameter_id": "evfta-mfn"
+    },
+    {
+     "label": "Bia nhập từ EU",
+     "text": "xóa thuế sau 10 năm (EVFTA)"
+    }
+   ]
+  },
+  {
+   "id": "env",
+   "no": "05",
+   "name": "Môi trường & bao bì",
+   "icon": "leaf",
+   "highlights": [
+    {
+     "label": "Tái chế bao bì nhôm",
+     "parameter_id": "epr-al"
+    },
+    {
+     "label": "Tái chế thủy tinh",
+     "parameter_id": "epr-glass"
+    },
+    {
+     "label": "Tái chế giấy carton",
+     "parameter_id": "epr-carton"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "no": "06",
+   "name": "Chi phí vận hành",
+   "icon": "people",
+   "highlights": [
+    {
+     "label": "Lương tối thiểu vùng I (2027)",
+     "parameter_id": "mw-nd399-2026-I"
+    }
+   ]
+  }
+ ],
+ "subsectors": [
+  {
+   "id": "national",
+   "name": "Hãng bia toàn quốc (sản xuất, nhập khẩu, phân phối)",
+   "short": "Hãng toàn quốc"
+  },
+  {
+   "id": "regional",
+   "name": "Nhà máy bia vùng (sản xuất theo nhãn, gia công)",
+   "short": "Nhà máy vùng"
+  },
+  {
+   "id": "import",
+   "name": "Bia nhập khẩu",
+   "short": "Nhập khẩu"
+  },
+  {
+   "id": "craft",
+   "name": "Bia hơi, bia thủ công",
+   "short": "Bia hơi, thủ công"
+  },
+  {
+   "id": "on",
+   "name": "Kênh uống tại chỗ (nhà hàng, quán)",
+   "short": "Tại chỗ"
+  },
+  {
+   "id": "off",
+   "name": "Kênh mua mang về (siêu thị, tạp hóa, bán qua mạng)",
+   "short": "Mang về"
+  }
+ ],
+ "visuals": [
+  {
+   "id": "excise",
+   "group": "tax",
+   "type": "step",
+   "title": "Thuế tiêu thụ đặc biệt với bia: thuế suất theo năm",
+   "policy_ids": [
+    "excise-beer"
+   ],
+   "wide": true,
+   "order": [
+    "Bia"
+   ]
+  },
+  {
+   "id": "dd",
+   "group": "consume",
+   "type": "bars",
+   "title": "Nồng độ cồn khi lái xe: mức phạt tiền tối đa",
+   "policy_ids": [
+    "drink-driving"
+   ],
+   "wide": true,
+   "param": "Mức phạt tiền tối đa",
+   "labels": [
+    "NĐ 100/2019 (2020–2024)",
+    "NĐ 168/2024 (từ 1/1/2025)"
+   ],
+   "cap": "mức 1: đến 0,25 mg/lít khí thở · mức 2: trên 0,25–0,4 · mức 3: trên 0,4 · rê chuột để xem trừ điểm, tước giấy phép"
+  },
+  {
+   "id": "ads",
+   "group": "ads",
+   "type": "resp",
+   "title": "Quảng cáo, khuyến mại: quy định theo độ cồn",
+   "policy_ids": [
+    "ads"
+   ],
+   "actors": [
+    "Bia dưới 5,5 độ",
+    "Bia từ 5,5 độ",
+    "Rượu từ 15 độ"
+   ],
+   "obligations": [
+    "Cấm quảng cáo",
+    "Cấm khuyến mại",
+    "Không quảng cáo báo nói, báo hình 18–21 giờ",
+    "Không quảng cáo trong chương trình văn hóa, thể thao",
+    "Không quảng cáo ngoài trời (trừ biển hiệu)",
+    "Ngoài trời: cách trường học tối thiểu 200 m",
+    "Cảnh báo tối thiểu 10% diện tích quảng cáo",
+    "Trên mạng: khai báo tuổi trước khi hiển thị"
+   ]
+  },
+  {
+   "id": "sale",
+   "group": "ads",
+   "tags": [
+    "consume"
+   ],
+   "type": "resp",
+   "title": "Bán bia: nghĩa vụ theo kênh",
+   "policy_ids": [
+    "sale"
+   ],
+   "actors": [
+    "Quán, nhà hàng",
+    "Cửa hàng, siêu thị",
+    "Bán qua mạng",
+    "Máy bán tự động"
+   ],
+   "obligations": [
+    "Không bán cho người dưới 18 tuổi",
+    "Niêm yết thông báo không bán cho người dưới 18 tuổi",
+    "Nhắc khách không lái xe, hỗ trợ gọi xe",
+    "Khai báo tên, tuổi trước khi truy cập",
+    "Kiểm tra tuổi người nhận khi giao hàng",
+    "Không bán ở cơ sở y tế, giáo dục, nơi làm việc cơ quan nhà nước",
+    "Cấm bán"
+   ]
+  },
+  {
+   "id": "epr",
+   "group": "env",
+   "type": "bars",
+   "title": "Tái chế bao bì bắt buộc: tỷ lệ theo vật liệu",
+   "policy_ids": [
+    "epr"
+   ],
+   "param": "Tỷ lệ tái chế bắt buộc",
+   "cats": [
+    "Nhôm",
+    "Thủy tinh",
+    "Giấy carton",
+    "PET cứng",
+    "Sắt và kim loại khác"
+   ],
+   "labels": [
+    "",
+    "Tỷ lệ bắt buộc từ 25/5/2026"
+   ],
+   "short": {
+    "Sắt và kim loại khác": "Sắt, kim loại khác"
+   },
+   "cap": "lon nhôm, chai thủy tinh, thùng carton, nắp kim loại"
+  },
+  {
+   "id": "wage",
+   "group": "cost",
+   "type": "wage",
+   "title": "Lương tối thiểu vùng: trước và sau điều chỉnh",
+   "policy_ids": [
+    "min-wage"
+   ],
+   "zones": [
+    "Vùng I",
+    "Vùng II",
+    "Vùng III",
+    "Vùng IV"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "indicator_id": "ind-beer",
+   "indicator_name": "Sản lượng bia sản xuất",
+   "policy_group": "tax",
+   "tags": [
+    "consume",
+    "ads"
+   ],
+   "series_ref": "beer_output",
+   "unit": "triệu lít",
+   "frequency": "tháng",
+   "digits": 0,
+   "zero": true,
+   "markers": [
+    "m-tt-2018",
+    "m-luat44",
+    "m-nd168",
+    "m-tt-2026"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Sản lượng bia các loại sản xuất trong tháng",
+   "from": "2018-01-01"
+  },
+  {
+   "indicator_id": "ind-cpibev",
+   "indicator_name": "CPI đồ uống và thuốc lá",
+   "policy_group": "tax",
+   "series_ref": "cpi_bev_yoy",
+   "unit": "% so cùng kỳ",
+   "frequency": "tháng",
+   "digits": 2,
+   "markers": [
+    "m-tt-2026"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Nhóm đồ uống và thuốc lá trong rổ CPI, chỉ báo gián tiếp của giá bia",
+   "from": "2023-01-01"
+  },
+  {
+   "indicator_id": "ind-mw",
+   "indicator_name": "Lương tối thiểu vùng qua các năm",
+   "policy_group": "cost",
+   "series_ref": "param:min-wage:Lương tối thiểu tháng:Vùng I|Vùng II|Vùng III|Vùng IV",
+   "unit": "triệu đồng/tháng",
+   "frequency": "theo nghị định",
+   "digits": 2,
+   "scale": 1000000.0,
+   "markers": [],
+   "source_name": "Nghị định 38/2022, 74/2024, 293/2025, 399/2026",
+   "source_url": "https://hcc.nghean.gov.vn/tin-tong-hop/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-tu-01-01-2027-2829.html",
+   "definition": "Mức tháng theo vùng; đường bậc, giữ nguyên tới lần điều chỉnh kế tiếp",
+   "from": "2021-01-01"
+  }
+ ]
+}

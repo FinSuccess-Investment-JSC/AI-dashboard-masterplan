@@ -1,0 +1,16 @@
+{
+  "dataset": "population",
+  "title": "Dân số năm 2024",
+  "unit": "người",
+  "scope": "World Bank SP.POP.TOTL, dùng để chia tổng tiêu thụ Kirin ra lít/người cho mọi nước theo cùng một cách.",
+  "observations": [
+    {"period": "2024", "entity": "CN", "value": 1408975000, "source": "wb_pop"},
+    {"period": "2024", "entity": "VN", "value": 100987686, "source": "wb_pop"},
+    {"period": "2024", "entity": "JP", "value": 123975371, "source": "wb_pop"},
+    {"period": "2024", "entity": "IN", "value": 1450935791, "source": "wb_pop"},
+    {"period": "2024", "entity": "KR", "value": 51751065, "source": "wb_pop"},
+    {"period": "2024", "entity": "TH", "value": 71668011, "source": "wb_pop"},
+    {"period": "2024", "entity": "PH", "value": 115843670, "source": "wb_pop"},
+    {"period": "2024", "entity": "LA", "value": 7769819, "source": "wb_pop"}
+  ]
+}

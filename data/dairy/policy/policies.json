@@ -1,0 +1,242 @@
+[
+ {
+  "policy_id": "excise-ngk",
+  "policy_name": "Thuế tiêu thụ đặc biệt với nước giải khát có đường",
+  "short_name": "Thuế TTĐB nước giải khát",
+  "mechanism_group": "tax",
+  "mechanism_tags": [],
+  "policy_category": "Thuế gián thu",
+  "policy_description": "Luật 66/2025 đưa nước giải khát theo TCVN 12828:2019 có hàm lượng đường trên 5 g/100 ml vào diện chịu thuế: 8% năm 2027, 10% từ 2028.",
+  "regulated_variable": "Thuế suất TTĐB (%) theo năm",
+  "applicable_subjects": [
+   "Cơ sở sản xuất, nhập khẩu nước giải khát có đường"
+  ],
+  "applicable_conditions": [
+   "Nước giải khát theo TCVN 12828:2019, đường trên 5 g/100 ml",
+   "Hàm lượng đường tính theo tổng lượng đường ghi trên nhãn (NĐ 360/2025, Điều 3)"
+  ],
+  "exemptions": [
+   "Sữa và sản phẩm từ sữa nằm ngoài phạm vi TCVN 12828:2019 (VCCI dẫn tiêu chuẩn, 10/2025)"
+  ],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat66-2025",
+   "nd360-2025",
+   "tcvn12828"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "vat-cut",
+  "policy_name": "Giảm thuế giá trị gia tăng 2%",
+  "short_name": "Giảm 2% VAT",
+  "mechanism_group": "tax",
+  "mechanism_tags": [],
+  "policy_category": "Thuế gián thu",
+  "policy_description": "Hàng hóa, dịch vụ đang chịu thuế suất 10% được áp dụng 8%; đợt hiện hành theo Nghị quyết 204/2025/QH15 tới hết 31/12/2026. Tới 01/12/2026 chưa có văn bản gia hạn.",
+  "regulated_variable": "Thuế suất GTGT (%)",
+  "applicable_subjects": [
+   "Hàng hóa, dịch vụ đang chịu thuế suất 10%",
+   "Từ 1/7/2025 thêm: than, sản phẩm lọc dầu, hóa chất (HS 28–38), sản phẩm công nghệ thông tin",
+   "Đơn vị tính thuế theo tỷ lệ % doanh thu: giảm 20% mức tỷ lệ"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [
+   "Viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm",
+   "Kinh doanh bất động sản",
+   "Kim loại, sản phẩm kim loại đúc sẵn; sản phẩm khai khoáng (trừ than)",
+   "Hàng hóa, dịch vụ chịu thuế TTĐB (trừ xăng): bia, rượu, ô tô…",
+   "Hàng hóa chịu thuế suất 5% hoặc không chịu thuế (ví dụ thuốc chữa bệnh)"
+  ],
+  "legal_status": "in_force",
+  "effective_date": "2025-07-01",
+  "expiry_date": "2026-12-31",
+  "document_ids": [
+   "nq204-2025",
+   "nd174-2025",
+   "nd180-2024",
+   "nd72-2024",
+   "nd94-2023",
+   "nd44-2023",
+   "nd15-2022"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "formula",
+  "policy_name": "Sản phẩm dinh dưỡng cho trẻ nhỏ, bình bú, vú ngậm nhân tạo",
+  "short_name": "Sữa cho trẻ nhỏ",
+  "mechanism_group": "nutrition",
+  "mechanism_tags": [],
+  "policy_category": "Quảng cáo, ghi nhãn",
+  "policy_description": "Cấm quảng cáo sữa thay thế sữa mẹ cho trẻ dưới 24 tháng, dinh dưỡng bổ sung cho trẻ dưới 6 tháng, bình bú, vú ngậm nhân tạo; quy định nhãn và bán hàng tại cơ sở y tế.",
+  "regulated_variable": "Quảng cáo, nhãn, điểm bán",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân sản xuất, kinh doanh sản phẩm dinh dưỡng cho trẻ nhỏ"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2015-03-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd100-2014",
+   "luat16-2012",
+   "luat75-2025"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "school-milk",
+  "policy_name": "Sữa học đường",
+  "short_name": "Sữa học đường",
+  "mechanism_group": "nutrition",
+  "mechanism_tags": [
+   "supply"
+  ],
+  "policy_category": "Chương trình dinh dưỡng",
+  "policy_description": "QĐ 1340/QĐ-TTg (2016) phê duyệt chương trình đến năm 2020; các tỉnh triển khai tiếp theo nghị quyết HĐND. Chiến lược ngành sữa (QĐ 309/QĐ-TTg, 2026) yêu cầu sữa học đường chỉ dùng sữa tươi.",
+  "regulated_variable": "Loại sữa, đối tượng thụ hưởng",
+  "applicable_subjects": [
+   "Trẻ mẫu giáo, học sinh tiểu học"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2016-07-08",
+  "expiry_date": null,
+  "document_ids": [
+   "qd309-2026",
+   "qd1340-2016"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "policy_name": "Quy chuẩn kỹ thuật quốc gia đối với sữa dạng lỏng",
+  "short_name": "QCVN sữa dạng lỏng",
+  "mechanism_group": "quality",
+  "mechanism_tags": [],
+  "policy_category": "Chất lượng sản phẩm",
+  "policy_description": "QCVN 28:2026/BCT áp dụng từ 1/9/2026 cho 6 nhóm: sữa tươi; sữa hoàn nguyên, sữa pha lại, sữa hỗn hợp; sữa cô đặc; sữa đặc có đường; hai loại sữa gầy bổ sung chất béo thực vật. Không áp dụng cho sữa công thức trẻ đến 36 tháng.",
+  "regulated_variable": "Chỉ tiêu lý hóa, an toàn; tỷ lệ sữa tươi",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân sản xuất, nhập khẩu sữa dạng lỏng"
+  ],
+  "applicable_conditions": [
+   "Sữa tươi thanh trùng, tiệt trùng: tối thiểu 90% khối lượng là sữa tươi"
+  ],
+  "exemptions": [
+   "Sữa công thức cho trẻ đến 36 tháng, thực phẩm chức năng"
+  ],
+  "legal_status": "in_force",
+  "effective_date": "2026-09-01",
+  "expiry_date": null,
+  "document_ids": [
+   "tt09-2026"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "food-safety",
+  "policy_name": "An toàn thực phẩm: công bố sản phẩm",
+  "short_name": "An toàn thực phẩm",
+  "mechanism_group": "quality",
+  "mechanism_tags": [],
+  "policy_category": "Ngành hàng: thực phẩm, FMCG",
+  "policy_description": "Tự công bố sản phẩm thực phẩm theo Nghị định 15/2018; Nghị định 46/2026 thay thế đã bị ngưng hiệu lực tới khi Luật An toàn thực phẩm sửa đổi có hiệu lực (dự kiến thông qua kỳ họp 5/2027).",
+  "regulated_variable": "Thủ tục công bố, đăng ký sản phẩm",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân sản xuất, nhập khẩu thực phẩm"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2018-02-02",
+  "expiry_date": null,
+  "document_ids": [
+   "nd15-2018",
+   "nd46-2026",
+   "nq15-2026"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "policy_name": "Chiến lược phát triển ngành sữa đến 2030, tầm nhìn 2045",
+  "short_name": "Chiến lược ngành sữa",
+  "mechanism_group": "supply",
+  "mechanism_tags": [],
+  "policy_category": "Định hướng phát triển",
+  "policy_description": "Mục tiêu tăng trưởng 12–14%/năm tới 2030; sữa tươi nguyên liệu trong nước đáp ứng 60–65% nhu cầu chế biến năm 2030, 80–85% năm 2045.",
+  "regulated_variable": "Mục tiêu sản lượng, tiêu thụ",
+  "applicable_subjects": [
+   "Doanh nghiệp chế biến, trang trại bò sữa"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-02-23",
+  "expiry_date": null,
+  "document_ids": [
+   "qd309-2026"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "epr",
+  "policy_name": "Trách nhiệm tái chế bao bì của nhà sản xuất, nhập khẩu (EPR)",
+  "short_name": "Tái chế bao bì (EPR)",
+  "mechanism_group": "env",
+  "mechanism_tags": [],
+  "policy_category": "Môi trường",
+  "policy_description": "Nhà sản xuất, nhập khẩu hàng hóa có bao bì phải tái chế theo tỷ lệ bắt buộc tính trên khối lượng bao bì đưa ra thị trường trong năm, hoặc đóng góp tài chính vào Quỹ Bảo vệ môi trường Việt Nam. Tỷ lệ điều chỉnh 3 năm một lần, mỗi lần không quá 10%, lần đầu năm 2029 (NĐ 110/2026).",
+  "regulated_variable": "Tỷ lệ tái chế bắt buộc (%) theo loại bao bì",
+  "applicable_subjects": [
+   "Nhà sản xuất, nhập khẩu sản phẩm có bao bì đưa ra thị trường Việt Nam"
+  ],
+  "applicable_conditions": [
+   "Tự tái chế, thuê đơn vị tái chế hoặc đóng góp tài chính",
+   "Kê khai trên hệ thống EPR quốc gia trước 1/4, nộp đóng góp trước 20/4 năm sau (NĐ 110/2026)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2024-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd110-2026",
+   "nd05-2025",
+   "nd08-2022"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "min-wage",
+  "policy_name": "Lương tối thiểu vùng",
+  "short_name": "Lương tối thiểu vùng",
+  "mechanism_group": "cost",
+  "mechanism_tags": [],
+  "policy_category": "Tiền lương",
+  "policy_description": "Mức lương thấp nhất trả cho người lao động làm việc theo hợp đồng lao động, chia 4 vùng theo địa bàn; tính theo tháng và theo giờ.",
+  "regulated_variable": "Lương tối thiểu tháng, giờ (đồng)",
+  "applicable_subjects": [
+   "Doanh nghiệp, hộ kinh doanh, cá nhân sử dụng lao động theo hợp đồng lao động"
+  ],
+  "applicable_conditions": [
+   "Mức áp dụng theo địa bàn hoạt động của người sử dụng lao động (vùng I–IV)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd293-2025",
+   "nd399-2026",
+   "nd74-2024",
+   "nd38-2022"
+  ],
+  "last_verified_date": "2026-12-01"
+ }
+]

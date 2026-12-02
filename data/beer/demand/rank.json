@@ -1,0 +1,19 @@
+{
+  "dataset": "rank",
+  "title": "Thứ hạng tiêu thụ bia của Việt Nam trên thế giới",
+  "unit": "hạng",
+  "scope": "Thứ hạng theo tổng tiêu thụ trong khoảng 170 nước, vùng lãnh thổ Kirin khảo sát; hạng năm trước lấy theo báo cáo năm sau. Năm 2019 theo The Japan Times dẫn báo cáo Kirin.",
+  "observations": [
+    {"period": "2014", "entity": "VN", "value": 11, "source": "kirin_2016"},
+    {"period": "2015", "entity": "VN", "value": 9, "source": "kirin_2017"},
+    {"period": "2016", "entity": "VN", "value": 9, "source": "kirin_2018"},
+    {"period": "2017", "entity": "VN", "value": 9, "source": "kirin_2019"},
+    {"period": "2018", "entity": "VN", "value": 9, "source": "kirin_2019"},
+    {"period": "2019", "entity": "VN", "value": 9, "source": "jt_2020"},
+    {"period": "2020", "entity": "VN", "value": 8, "source": "kirin_2022"},
+    {"period": "2021", "entity": "VN", "value": 9, "source": "kirin_2022"},
+    {"period": "2022", "entity": "VN", "value": 7, "source": "kirin_2024"},
+    {"period": "2023", "entity": "VN", "value": 7, "source": "kirin_2025"},
+    {"period": "2024", "entity": "VN", "value": 8, "source": "kirin_2025"}
+  ]
+}

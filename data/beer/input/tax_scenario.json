@@ -1,0 +1,56 @@
+{
+ "ttdb": [
+  {
+   "year": 2026,
+   "rate": 65,
+   "source_name": "Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (VnEconomy tóm tắt)",
+   "source_url": "https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "year": 2027,
+   "rate": 70,
+   "source_name": "Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (VnEconomy tóm tắt)",
+   "source_url": "https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "year": 2028,
+   "rate": 75,
+   "source_name": "Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (VnEconomy tóm tắt)",
+   "source_url": "https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "year": 2029,
+   "rate": 80,
+   "source_name": "Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (VnEconomy tóm tắt)",
+   "source_url": "https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "year": 2030,
+   "rate": 85,
+   "source_name": "Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (VnEconomy tóm tắt)",
+   "source_url": "https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "year": 2031,
+   "rate": 90,
+   "source_name": "Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 (VnEconomy tóm tắt)",
+   "source_url": "https://vneconomy.vn/thue-tieu-thu-dac-biet-ruou-va-bia-tang-den-90-vao-nam-2031.htm",
+   "last_verified": "2026-12-02"
+  }
+ ],
+ "vat": {
+  "rate": 10,
+  "source_name": "Nghị quyết 204/2025/QH15: hàng chịu thuế TTĐB (gồm bia) không thuộc diện giảm 2% thuế GTGT",
+  "source_url": "https://luatvietnam.vn/tin-van-ban-moi/da-co-nghi-quyet-204-2025-qh15-ve-giam-thue-gia-tri-gia-tang-den-het-nam-2026-186-102713-article.html",
+  "last_verified": "2026-12-02"
+ },
+ "assumptions": {
+  "base_price": 100,
+  "note": "Minh họa FinSuccess tự tính: giá bán của nhà sản xuất chưa thuế TTĐB, chưa VAT = 100 và giữ nguyên qua các năm; thuế TTĐB = thuế suất × giá chưa thuế; VAT 10% tính trên giá đã có thuế TTĐB; chia giá vốn và lãi gộp theo biên gộp 4 quý gần nhất của SAB (BCTC hợp nhất quý); chưa gồm chiết khấu, lãi đại lý và bán lẻ."
+ }
+}

@@ -127,6 +127,8 @@ window.PKG = {
         {q: 'Sữa bột, mảng biên cao, có giữ được sản lượng?', id: 'rf-q-powder', meta: 'nghìn tấn · theo tháng (NSO), toàn ngành', take: ['sua-11']},
         {q: 'Sản lượng đi cùng hay ngược giá hàng ăn?', id: 'rf-q-demand', meta: '% so cùng kỳ · sản lượng tự tính, CPI do NSO công bố', take: ['sua-12']},
         {q: 'Tăng trưởng theo tháng', id: 'rf-q-heat', take: ['.fsv-heat']}]},
+      // 02/12/2026: sub-tab do module riêng điền (Sua/app/dairy-supply.js gán kpis/flow/items/asof lúc nạp, trước pkg-frame.js).
+      {k: 'supply', t: 'Nguồn sữa nguyên liệu', d: 'Đàn bò, sữa tươi nguyên liệu, nhập khẩu sữa bột và mức tự chủ nguồn sữa.', items: []},
       {k: 'input', t: 'Giá đầu vào → biên', d: 'Giá sữa bột, đường, thức ăn chăn nuôi đang tác động thế nào lên biên gộp?', kpis: ['spk-wmp', 'spk-smp', 'spk-gm-vnm', 'spk-gm-mcm'],
         asof: () => { const m = lastMonth(['wmp', 'smp', 'corn', 'soymeal']), q = window.COMPANY_QUARTERLY?.quarters?.at(-1); return [m ? 'giá sữa bột T' + Number(m.slice(5, 7)) + '/' + m.slice(0, 4) : '', q ? 'biên gộp ' + q : ''].filter(Boolean).join(' · '); },
         flow: [['cost', 'Đầu vào', 'Sữa bột nhập, đường, thức ăn đàn bò'], ['prod', 'Sản xuất', 'Sản lượng sữa tươi, sữa bột'], ['margin', 'Đầu ra', 'Biên gộp VNM, MCM'], ['lag', 'Kiểm cơ chế', 'Độ trễ 2 quý (giả định)']], items: [
@@ -138,8 +140,10 @@ window.PKG = {
         {q: 'Biên gộp doanh nghiệp đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý từng mã', take: ['sua-21']},
         {stage: 'lag'},
         {q: 'Nếu giá nguyên liệu đi trước biên gộp 2 quý thì sao? (giả định phân tích)', id: 'rf-q-lag', meta: '<b>giả định</b> độ trễ 2 quý · chỉ ghép chuỗi cùng quý quan sát', take: ['sua-22']}]},
-      {k: 'policy', t: 'Chính sách & thuế', d: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí?', asof: () => lastMilestone('dairyTimeline'), items: [
-        {q: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí?', id: 'rf-q-policy', meta: '● đã ban hành · ○ dự thảo · ngày hiệu lực', take: ['sua-52']}]},
+      // 02/12/2026: Sua/app/dairy-market.js điền.
+      {k: 'market', t: 'Thị trường & tiêu dùng', d: 'Quy mô thị trường theo loại sữa, tiêu thụ bình quân đầu người, thị phần và kênh bán.', items: []},
+      // 02/12/2026: Policy Monitor (app/policy-monitor.js + app/dairy-policy.js, database data/dairy/policy/*.json).
+      {k: 'policy', t: 'Chính sách & thuế', d: 'Cơ chế chính sách → thông số điều tiết → phạm vi áp dụng → lộ trình hiệu lực. Bấm một nhóm ở 5.1 để lọc cả tab.', items: [{html: () => { const h = document.createElement('div'); h.id = 'rf-pm-root'; h.className = 'rf-wide'; return h; }}]},
     ]},
     // 28/11/2026 (khung chuẩn Điện/Chăn nuôi): 01 Tài chính ngành = chỉ số cộng gộp BCTC quý (app/dairy-finance.js, window.DAIRY_FIN từ scripts/build_dairy_financials.py)
     // · 02 Doanh nghiệp niêm yết = từng mã, P/E rổ cuối cùng · 03 Định giá = app/peer-valuation.js gắn vào #of-mt14-valuation.

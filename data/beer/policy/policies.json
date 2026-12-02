@@ -1,0 +1,208 @@
+[
+ {
+  "policy_id": "excise-beer",
+  "policy_name": "Thuế tiêu thụ đặc biệt với bia",
+  "short_name": "Thuế TTĐB bia",
+  "mechanism_group": "tax",
+  "mechanism_tags": [],
+  "policy_category": "Thuế gián thu",
+  "policy_description": "Bia chịu 65% từ 2018 (Luật 70/2014); Luật 66/2025 giữ 65% năm 2026 rồi tăng 5 điểm %/năm tới 90% năm 2031.",
+  "regulated_variable": "Thuế suất TTĐB (%) theo năm",
+  "applicable_subjects": [
+   "Cơ sở sản xuất, nhập khẩu bia"
+  ],
+  "applicable_conditions": [
+   "Bia chai có đặt cọc vỏ: quyết toán theo quý, tiền cọc vỏ không thu hồi được tính vào doanh thu tính thuế (NĐ 360/2025, Điều 5)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat66-2025",
+   "nd360-2025",
+   "luat70-2014"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "vat-cut",
+  "policy_name": "Giảm thuế giá trị gia tăng 2%",
+  "short_name": "Giảm 2% VAT",
+  "mechanism_group": "tax",
+  "mechanism_tags": [],
+  "policy_category": "Thuế gián thu",
+  "policy_description": "Hàng hóa, dịch vụ đang chịu thuế suất 10% được áp dụng 8%; đợt hiện hành theo Nghị quyết 204/2025/QH15 tới hết 31/12/2026. Tới 01/12/2026 chưa có văn bản gia hạn.",
+  "regulated_variable": "Thuế suất GTGT (%)",
+  "applicable_subjects": [
+   "Hàng hóa, dịch vụ đang chịu thuế suất 10%",
+   "Từ 1/7/2025 thêm: than, sản phẩm lọc dầu, hóa chất (HS 28–38), sản phẩm công nghệ thông tin",
+   "Đơn vị tính thuế theo tỷ lệ % doanh thu: giảm 20% mức tỷ lệ"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [
+   "Viễn thông, tài chính, ngân hàng, chứng khoán, bảo hiểm",
+   "Kinh doanh bất động sản",
+   "Kim loại, sản phẩm kim loại đúc sẵn; sản phẩm khai khoáng (trừ than)",
+   "Hàng hóa, dịch vụ chịu thuế TTĐB (trừ xăng): bia, rượu, ô tô…",
+   "Hàng hóa chịu thuế suất 5% hoặc không chịu thuế (ví dụ thuốc chữa bệnh)"
+  ],
+  "legal_status": "in_force",
+  "effective_date": "2025-07-01",
+  "expiry_date": "2026-12-31",
+  "document_ids": [
+   "nq204-2025",
+   "nd174-2025"
+  ],
+  "last_verified_date": "2026-12-01"
+ },
+ {
+  "policy_id": "drink-driving",
+  "policy_name": "Nồng độ cồn khi điều khiển phương tiện",
+  "short_name": "Nồng độ cồn khi lái xe",
+  "mechanism_group": "consume",
+  "mechanism_tags": [],
+  "policy_category": "Kiểm soát tiêu thụ",
+  "policy_description": "Cấm điều khiển phương tiện khi trong máu hoặc hơi thở có nồng độ cồn (Luật 44/2019, từ 1/1/2020; Luật 36/2024). Từ 1/1/2025 NĐ 168/2024 thay NĐ 100/2019: mức 1, 2 chuyển từ tước giấy phép lái xe sang trừ điểm; mức phạt xe máy mức 2, 3 tăng.",
+  "regulated_variable": "Mức phạt tiền, trừ điểm, tước giấy phép lái xe",
+  "applicable_subjects": [
+   "Người điều khiển ô tô, xe máy"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2025-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd168-2024",
+   "luat36-2024",
+   "nd100-2019",
+   "luat44-2019"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "ads",
+  "policy_name": "Quảng cáo, khuyến mại rượu, bia",
+  "short_name": "Quảng cáo bia",
+  "mechanism_group": "ads",
+  "mechanism_tags": [],
+  "policy_category": "Quảng cáo",
+  "policy_description": "Cấm quảng cáo, khuyến mại rượu từ 15 độ; bia được quảng cáo có điều kiện: không trên báo nói, báo hình 18–21 giờ, cảnh báo tối thiểu 10% diện tích, kiểm soát tuổi trên mạng.",
+  "regulated_variable": "Kênh, khung giờ, nội dung quảng cáo",
+  "applicable_subjects": [
+   "Tổ chức, cá nhân quảng cáo rượu, bia"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2020-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat44-2019",
+   "nd24-2020"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "sale",
+  "policy_name": "Bán rượu, bia",
+  "short_name": "Bán bia",
+  "mechanism_group": "ads",
+  "mechanism_tags": [
+   "consume"
+  ],
+  "policy_category": "Bán hàng",
+  "policy_description": "Cấm bán cho người dưới 18 tuổi và qua máy bán hàng tự động; không bán ở cơ sở y tế, giáo dục và một số địa điểm; bán qua mạng phải khai báo tuổi.",
+  "regulated_variable": "Đối tượng mua, kênh, địa điểm bán",
+  "applicable_subjects": [
+   "Cơ sở kinh doanh rượu, bia"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2020-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "luat44-2019",
+   "nd24-2020"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "evfta",
+  "policy_name": "Thuế nhập khẩu bia theo EVFTA",
+  "short_name": "Thuế nhập khẩu bia EU",
+  "mechanism_group": "trade",
+  "mechanism_tags": [],
+  "policy_category": "Thuế nhập khẩu",
+  "policy_description": "Việt Nam cam kết xóa bỏ thuế nhập khẩu bia có xuất xứ EU sau 10 năm kể từ khi Hiệp định có hiệu lực (1/8/2020); thuế MFN bình quân với bia năm 2020 là 35%.",
+  "regulated_variable": "Thuế nhập khẩu (%)",
+  "applicable_subjects": [
+   "Bia nhập khẩu có xuất xứ EU đáp ứng quy tắc xuất xứ"
+  ],
+  "applicable_conditions": [],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2020-08-01",
+  "expiry_date": null,
+  "document_ids": [
+   "evfta"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "epr",
+  "policy_name": "Trách nhiệm tái chế bao bì của nhà sản xuất, nhập khẩu (EPR)",
+  "short_name": "Tái chế bao bì (EPR)",
+  "mechanism_group": "env",
+  "mechanism_tags": [],
+  "policy_category": "Môi trường",
+  "policy_description": "Nhà sản xuất, nhập khẩu hàng hóa có bao bì phải tái chế theo tỷ lệ bắt buộc tính trên khối lượng bao bì đưa ra thị trường trong năm, hoặc đóng góp tài chính vào Quỹ Bảo vệ môi trường Việt Nam. Tỷ lệ điều chỉnh 3 năm một lần, mỗi lần không quá 10%, lần đầu năm 2029 (NĐ 110/2026).",
+  "regulated_variable": "Tỷ lệ tái chế bắt buộc (%) theo loại bao bì",
+  "applicable_subjects": [
+   "Nhà sản xuất, nhập khẩu sản phẩm có bao bì đưa ra thị trường Việt Nam"
+  ],
+  "applicable_conditions": [
+   "Tự tái chế, thuê đơn vị tái chế hoặc đóng góp tài chính",
+   "Kê khai trên hệ thống EPR quốc gia trước 1/4, nộp đóng góp trước 20/4 năm sau (NĐ 110/2026)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2024-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd110-2026",
+   "nd05-2025",
+   "nd08-2022"
+  ],
+  "last_verified_date": "2026-12-02"
+ },
+ {
+  "policy_id": "min-wage",
+  "policy_name": "Lương tối thiểu vùng",
+  "short_name": "Lương tối thiểu vùng",
+  "mechanism_group": "cost",
+  "mechanism_tags": [],
+  "policy_category": "Tiền lương",
+  "policy_description": "Mức lương thấp nhất trả cho người lao động làm việc theo hợp đồng lao động, chia 4 vùng theo địa bàn; tính theo tháng và theo giờ.",
+  "regulated_variable": "Lương tối thiểu tháng, giờ (đồng)",
+  "applicable_subjects": [
+   "Doanh nghiệp, hộ kinh doanh, cá nhân sử dụng lao động theo hợp đồng lao động"
+  ],
+  "applicable_conditions": [
+   "Mức áp dụng theo địa bàn hoạt động của người sử dụng lao động (vùng I–IV)"
+  ],
+  "exemptions": [],
+  "legal_status": "in_force",
+  "effective_date": "2026-01-01",
+  "expiry_date": null,
+  "document_ids": [
+   "nd293-2025",
+   "nd399-2026",
+   "nd74-2024",
+   "nd38-2022"
+  ],
+  "last_verified_date": "2026-12-01"
+ }
+]

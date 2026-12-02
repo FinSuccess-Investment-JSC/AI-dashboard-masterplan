@@ -1,0 +1,252 @@
+[
+ {
+  "milestone_id": "m-tt-2026",
+  "policy_id": "excise-ngk",
+  "milestone_type": "effective",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Luật Thuế TTĐB 2025 có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ngk-2027",
+  "policy_id": "excise-ngk",
+  "milestone_type": "step",
+  "milestone_date": "2027-01-01",
+  "milestone_label": "TTĐB nước giải khát có đường 8%",
+  "parameter_value": "NGK 8%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-ngk-2028",
+  "policy_id": "excise-ngk",
+  "milestone_type": "step",
+  "milestone_date": "2028-01-01",
+  "milestone_label": "TTĐB nước giải khát có đường 10%",
+  "parameter_value": "NGK 10%",
+  "legal_document_id": "luat66-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-2022",
+  "policy_id": "vat-cut",
+  "milestone_type": "apply",
+  "milestone_date": "2022-02-01",
+  "milestone_label": "Giảm VAT 10% → 8% (đợt 1)",
+  "parameter_value": "8%",
+  "legal_document_id": "nd15-2022",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-2023",
+  "policy_id": "vat-cut",
+  "milestone_type": "apply",
+  "milestone_date": "2023-07-01",
+  "milestone_label": "Giảm VAT lại từ H2/2023",
+  "parameter_value": "8%",
+  "legal_document_id": "nd44-2023",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-2025b",
+  "policy_id": "vat-cut",
+  "milestone_type": "apply",
+  "milestone_date": "2025-07-01",
+  "milestone_label": "NQ 204/2025: giảm tới 31/12/2026, thêm CNTT, hóa chất",
+  "parameter_value": "8%",
+  "legal_document_id": "nq204-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-vat-end",
+  "policy_id": "vat-cut",
+  "milestone_type": "end_incentive",
+  "milestone_date": "2026-12-31",
+  "milestone_label": "Hết giảm 2% VAT theo NQ 204/2025",
+  "parameter_value": "10% từ 1/1/2027 nếu không gia hạn",
+  "legal_document_id": "nq204-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-fs-46",
+  "policy_id": "food-safety",
+  "milestone_type": "change",
+  "milestone_date": "2026-04-06",
+  "milestone_label": "Ngưng hiệu lực NĐ 46/2026, áp dụng lại NĐ 15/2018",
+  "parameter_value": null,
+  "legal_document_id": "nq15-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-nd100",
+  "policy_id": "formula",
+  "milestone_type": "effective",
+  "milestone_date": "2015-03-01",
+  "milestone_label": "NĐ 100/2014 có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "nd100-2014",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-luat75",
+  "policy_id": "formula",
+  "milestone_type": "effective",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Luật Quảng cáo sửa đổi có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "luat75-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-qd1340",
+  "policy_id": "school-milk",
+  "milestone_type": "issue",
+  "milestone_date": "2016-07-08",
+  "milestone_label": "Phê duyệt Chương trình Sữa học đường",
+  "parameter_value": null,
+  "legal_document_id": "qd1340-2016",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-qd1340-end",
+  "policy_id": "school-milk",
+  "milestone_type": "expire",
+  "milestone_date": "2020-12-31",
+  "milestone_label": "Hết giai đoạn chương trình theo QĐ 1340",
+  "parameter_value": null,
+  "legal_document_id": "qd1340-2016",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-qd309",
+  "policy_id": "dairy-strategy",
+  "milestone_type": "issue",
+  "milestone_date": "2026-02-23",
+  "milestone_label": "Phê duyệt Chiến lược phát triển ngành sữa",
+  "parameter_value": "Sữa tươi trong nước 2.600 triệu lít (2030)",
+  "legal_document_id": "qd309-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-qd309-30",
+  "policy_id": "dairy-strategy",
+  "milestone_type": "step",
+  "milestone_date": "2030-12-31",
+  "milestone_label": "Mốc mục tiêu năm 2030",
+  "parameter_value": "Đáp ứng 60–65% nhu cầu",
+  "legal_document_id": "qd309-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-tt09",
+  "policy_id": "liquid-qcvn",
+  "milestone_type": "issue",
+  "milestone_date": "2026-02-26",
+  "milestone_label": "Ban hành Thông tư 09/2026/TT-BCT",
+  "parameter_value": null,
+  "legal_document_id": "tt09-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-qcvn28",
+  "policy_id": "liquid-qcvn",
+  "milestone_type": "apply",
+  "milestone_date": "2026-09-01",
+  "milestone_label": "QCVN 28:2026/BCT áp dụng",
+  "parameter_value": "Sữa tươi ≥ 90%",
+  "legal_document_id": "tt09-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-epr-08",
+  "policy_id": "epr",
+  "milestone_type": "effective",
+  "milestone_date": "2022-01-10",
+  "milestone_label": "NĐ 08/2022 có hiệu lực",
+  "parameter_value": null,
+  "legal_document_id": "nd08-2022",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-epr-2024",
+  "policy_id": "epr",
+  "milestone_type": "apply",
+  "milestone_date": "2024-01-01",
+  "milestone_label": "Bắt đầu trách nhiệm tái chế bao bì",
+  "parameter_value": null,
+  "legal_document_id": "nd08-2022",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-epr-05",
+  "policy_id": "epr",
+  "milestone_type": "change",
+  "milestone_date": "2025-01-06",
+  "milestone_label": "NĐ 05/2025 sửa quy cách tái chế",
+  "parameter_value": null,
+  "legal_document_id": "nd05-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-epr-110",
+  "policy_id": "epr",
+  "milestone_type": "effective",
+  "milestone_date": "2026-05-25",
+  "milestone_label": "NĐ 110/2026 có hiệu lực",
+  "parameter_value": "Nhôm 22% · thủy tinh 15%",
+  "legal_document_id": "nd110-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2022",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2022-07-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 4,68 triệu",
+  "legal_document_id": "nd38-2022",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2024",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2024-07-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 4,96 triệu",
+  "legal_document_id": "nd74-2024",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2026",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2026-01-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 5,31 triệu",
+  "legal_document_id": "nd293-2025",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2027-iss",
+  "policy_id": "min-wage",
+  "milestone_type": "issue",
+  "milestone_date": "2026-11-02",
+  "milestone_label": "Ban hành NĐ 399/2026",
+  "parameter_value": null,
+  "legal_document_id": "nd399-2026",
+  "legal_status": "in_force"
+ },
+ {
+  "milestone_id": "m-mw-2027",
+  "policy_id": "min-wage",
+  "milestone_type": "change",
+  "milestone_date": "2027-01-01",
+  "milestone_label": "Điều chỉnh lương tối thiểu vùng",
+  "parameter_value": "Vùng I 5,70 triệu",
+  "legal_document_id": "nd399-2026",
+  "legal_status": "in_force"
+ }
+]

@@ -1,0 +1,9 @@
+/* Sữa › Thị trường & tiêu dùng (02/12/2026) · Sua/app/dairy-market.js */
+.card.sua-m{min-width:0}
+.card.sua-m .sua-m-chart{min-height:240px;max-width:100%;overflow:hidden}
+.card.sua-m details.dtable{margin-top:8px;font-size:12px}
+.card.sua-m details.dtable summary{cursor:pointer;color:var(--muted,#6b7686)}
+.card.sua-m .sua-m-tw{overflow-x:auto;max-width:100%}
+.card.sua-m .sua-m-tw table{border-collapse:collapse;width:100%;white-space:nowrap}
+.card.sua-m .sua-m-tw th,.card.sua-m .sua-m-tw td{padding:3px 8px;border-bottom:1px solid #e6e9ef;text-align:right}
+.card.sua-m .sua-m-tw th:first-child,.card.sua-m .sua-m-tw td:first-child{text-align:left}

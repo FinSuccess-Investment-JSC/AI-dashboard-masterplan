@@ -111,6 +111,8 @@ window.PKG = {
         {q: 'Sản lượng bia đang tăng hay giảm?', id: 'rf-q-output', meta: '<b>sản lượng sản xuất</b> (NSO) toàn ngành · bảng nhiệt % so cùng kỳ · chỉ số sản xuất IIP', main: ['bia-10'], sup: ['bia-11'], more: ['.fsv-heat']},
         {q: 'Giá đồ uống có tăng nhanh hơn giá chung?', id: 'rf-q-demand', meta: 'CPI % so cùng kỳ (NSO) · nhóm đồ uống & thuốc lá là chỉ báo gián tiếp của giá bia', take: ['bia-12']},
         {q: 'Khách quốc tế đang kéo cầu kênh nhà hàng, quán lên hay xuống?', id: 'rf-q-tourist', meta: 'triệu lượt · theo tháng (NSO)', take: ['bia-13']}]},
+      // 02/12/2026: Bia/app/beer-input.js điền (giá malt, lúa mạch, nhôm, gạo, tỷ giá → giá vốn → biên).
+      {k: 'input', t: 'Đầu vào & chi phí', d: 'Giá malt, lúa mạch, nhôm lon, gạo, tỷ giá và cơ cấu giá vốn đi vào biên gộp thế nào.', items: []},
       {k: 'channel', t: 'Kênh tiêu thụ & bao bì', d: 'Bia lon tăng nhanh hơn bia chai, bia hơi bao nhiêu, và người tiêu dùng chuyển từ uống tại chỗ sang mua mang về tới đâu?', kpis: ['spk-off', 'spk-offchg', 'spk-offcagr', 'spk-oncagr'],
         asof: () => bmLast(['production', 'volume']),
         flow: [['prod', 'Sản xuất', 'Bia lon, bia chai, bia hơi'], ['out', 'Đầu ra', 'Uống tại chỗ hay mua mang về'], ['why', 'Kiểm cơ chế', 'Mang về tăng thật hay tại chỗ giảm']], items: [
@@ -120,6 +122,8 @@ window.PKG = {
         {q: 'Người tiêu dùng chuyển từ uống tại chỗ sang mua mang về tới đâu?', id: 'rf-q-channel', meta: '% và triệu lít · sản lượng tiêu thụ theo kênh, Euromonitor', main: ['bia-70'], sup: ['bia-71']},
         {stage: 'why'},
         {q: 'Mua mang về tăng thật, hay do uống tại chỗ giảm?', id: 'rf-q-channel-why', meta: 'chỉ số 2019 = 100 · cầu nối sản lượng', main: ['bia-72'], sup: ['bia-73']}]},
+      // 02/12/2026: Bia/app/beer-demand.js điền.
+      {k: 'market', t: 'Thị trường & tiêu dùng', d: 'Tổng tiêu thụ, bình quân đầu người, phân khúc giá, vùng miền và xuất nhập khẩu bia.', items: []},
       {k: 'share', t: 'Thị phần & cạnh tranh', d: 'Hãng nào đang giành, hãng nào đang mất thị phần, ở toàn thị trường, ở kênh mua mang về và theo thương hiệu.', kpis: ['spk-cr2', 'spk-cr4', 'spk-gap', 'spk-offsab'],
         asof: () => bmLast(['company_share', 'brand_share']),
         flow: [['all', 'Toàn thị trường', 'Thị phần theo chủ sở hữu thương hiệu'], ['off', 'Kênh mang về', 'Vị thế Sabeco ở siêu thị, tạp hóa'], ['brand', 'Thương hiệu', 'Nhãn đang lên, nhãn đi xuống']], items: [
@@ -136,11 +140,9 @@ window.PKG = {
         {stage: 'vol'},
         {q: 'Mất 1 điểm % thị phần thì sản lượng, lợi nhuận đổi bao nhiêu?', id: 'rf-q-impact', meta: 'phân tích kịch bản, không phải dự báo · chuỗi tác động thị trường → lợi nhuận', main: ['bia-86'], sup: ['bia-85']},
         {stage: 'margin'},
-        {q: 'Biên gộp từng doanh nghiệp đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý từng mã', take: ['bia-20'],
-          after: 'Chưa có chuỗi giá malt, lúa mạch, nhôm lon từ nguồn công khai nên chưa đặt giá đầu vào cạnh biên gộp. Chỉ báo cần kiểm: giá malt, nhôm LME, tỷ giá USD/VND, giá bán bình quân sau các đợt tăng giá.'}]},
-      {k: 'policy', t: 'Chính sách & thuế', d: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí? Lộ trình thuế TTĐB và các mốc hiệu lực.', asof: () => lastMilestone('beerTimeline'), items: [
-        {q: 'Thuế suất tiêu thụ đặc biệt đi lên theo lộ trình nào?', id: 'rf-q-sintax', meta: '% thuế suất theo năm · thuế suất ≠ mức tăng giá bán', take: ['bia-53']},
-        {q: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí?', id: 'rf-q-policy', meta: '● đã ban hành · ○ dự thảo · ngày hiệu lực', take: ['bia-52']}]},
+        {q: 'Biên gộp từng doanh nghiệp đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý từng mã', take: ['bia-20']}]},
+      // 02/12/2026: Policy Monitor (app/policy-monitor.js + app/beer-policy.js, database data/beer/policy/*.json).
+      {k: 'policy', t: 'Chính sách & thuế', d: 'Cơ chế chính sách → thông số điều tiết → phạm vi áp dụng → lộ trình hiệu lực. Bấm một nhóm ở 7.1 để lọc cả tab.', items: [{html: () => { const h = document.createElement('div'); h.id = 'rf-pm-root'; h.className = 'rf-wide'; return h; }}]},
     ]},
     // 28/11/2026 (khung chuẩn Điện/Chăn nuôi): 01 Tài chính ngành = chỉ số cộng gộp BCTC quý (app/beer-finance.js, window.BEER_FIN từ scripts/build_beer_financials.py)
     // · 02 Doanh nghiệp niêm yết = từng mã, P/E rổ cuối cùng · 03 Định giá = app/peer-valuation.js gắn vào #of-mt14-valuation.

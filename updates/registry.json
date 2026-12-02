@@ -1806,10 +1806,8 @@
      "duoc-04",
      "duoc-90",
      "sua-01",
-     "sua-05",
      "sua-90",
      "bia-01",
-     "bia-05",
      "bia-90",
      "oto-01",
      "oto-90",
@@ -7733,9 +7731,7 @@
    },
    "where": {
     "page": "Sua/index.html",
-    "blocks": [
-     "sua-52"
-    ]
+    "blocks": []
    },
    "how": "Mở văn bản gốc; cập nhật bảng bl-50 và evidence. Trang Sữa (Sua/) dựng từ cùng nguồn qua Sua/app/dairy-config.js + pkg-dashboard.js.",
    "gates": [
@@ -7899,10 +7895,7 @@
    },
    "where": {
     "page": "Bia/index.html",
-    "blocks": [
-     "bia-52",
-     "bia-53"
-    ]
+    "blocks": []
    },
    "how": "Mở văn bản gốc; cập nhật bảng bl-50 và evidence. Trang Bia (Bia/) dựng từ cùng nguồn qua Bia/app/beer-config.js + pkg-dashboard.js.",
    "gates": [
@@ -10770,6 +10763,190 @@
    "gates": [
     "Mở trang gốc, ghi URL và trích dẫn",
     "Thiếu số thì gỡ card, không điền tay"
+   ]
+  },
+  {
+   "id": "dairy.supply",
+   "tier": "C",
+   "title": "Sữa · Nguồn sữa nguyên liệu: đàn bò, sữa tươi, nhập khẩu sữa, tự chủ",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     10
+    ]
+   },
+   "publication": "Hải quan hằng tháng; FAOSTAT, báo cáo thường niên hằng năm",
+   "source": {
+    "name": "Hải quan, FAOSTAT (qua WiData), Bộ Công Thương, báo cáo thường niên Vinamilk",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Sua/index.html",
+    "file": "data/dairy-supply.js",
+    "blocks": [
+     "sua-s01",
+     "sua-s02",
+     "sua-s03",
+     "sua-s04",
+     "sua-s05",
+     "sua-s06",
+     "sua-s07",
+     "sua-s08",
+     "sua-s09",
+     "sua-s10"
+    ]
+   },
+   "how": "Thêm số vào data/dairy/supply/*.json → python scripts/build_dairy_supply.py",
+   "gates": [
+    "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
+    "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
+   ]
+  },
+  {
+   "id": "dairy.market",
+   "tier": "C",
+   "title": "Sữa · Thị trường & tiêu dùng: dân số, tiêu thụ bình quân, tăng trưởng ngành, doanh thu trong nước/nước ngoài VNM",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     15
+    ]
+   },
+   "publication": "WDI, OECD-FAO Outlook, báo cáo thường niên Vinamilk hằng năm",
+   "source": {
+    "name": "World Bank WDI, OECD-FAO, NielsenIQ qua BCTN Vinamilk",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Sua/index.html",
+    "file": "data/dairy-market.js",
+    "blocks": [
+     "sua-m01",
+     "sua-m02",
+     "sua-m03",
+     "sua-m04",
+     "sua-m05",
+     "sua-m06",
+     "sua-m07",
+     "sua-m08",
+     "sua-m09"
+    ]
+   },
+   "how": "Thêm năm mới vào data/dairy/market/*.json → python scripts/build_dairy_market.py",
+   "gates": [
+    "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
+    "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
+   ]
+  },
+  {
+   "id": "beer.demand",
+   "tier": "C",
+   "title": "Bia · Thị trường & tiêu dùng: tiêu thụ (Kirin), sản xuất cả năm, xuất nhập khẩu",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     15
+    ]
+   },
+   "publication": "Kirin tháng 12; NSO số cả năm; Comtrade khi Việt Nam nộp số",
+   "source": {
+    "name": "Kirin, NSO (qua WiData), UN Comtrade",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Bia/index.html",
+    "file": "data/beer-demand.js",
+    "blocks": [
+     "bia-m01",
+     "bia-m02",
+     "bia-m03",
+     "bia-m04",
+     "bia-m05",
+     "bia-m06",
+     "bia-m07",
+     "bia-m08",
+     "bia-m09"
+    ]
+   },
+   "how": "Sửa data/beer/demand/*.json → python scripts/build_beer_demand.py",
+   "gates": [
+    "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
+    "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
+   ]
+  },
+  {
+   "id": "beer.input",
+   "tier": "C",
+   "title": "Bia · Đầu vào & chi phí: lúa mạch, gạo, đường, nhôm, tỷ giá, malt nhập, cơ cấu chi phí, thuế",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     10
+    ]
+   },
+   "publication": "FRED/IMF hằng tháng; NHNN; Comtrade và thuyết minh BCTC hằng năm",
+   "source": {
+    "name": "IMF qua FRED, NHNN (WiData), UN Comtrade, BCTC SAB/BHN",
+    "url": "https://fred.stlouisfed.org/"
+   },
+   "where": {
+    "page": "Bia/index.html",
+    "file": "data/beer-input.js",
+    "blocks": [
+     "bia-i01",
+     "bia-i02",
+     "bia-i03",
+     "bia-i04",
+     "bia-i05",
+     "bia-i06",
+     "bia-i07",
+     "bia-i08",
+     "bia-i09",
+     "bia-i10",
+     "bia-i11",
+     "bia-i12"
+    ]
+   },
+   "how": "python scripts/build_beer_input.py --fetch; tỷ giá, Comtrade, cơ cấu chi phí nhập tay",
+   "gates": [
+    "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
+    "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
+   ]
+  },
+  {
+   "id": "beer-dairy.overview-model",
+   "tier": "C",
+   "title": "Bia, Sữa · Mô hình kinh doanh: 100 đồng doanh thu thành lãi",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     10
+    ]
+   },
+   "publication": "Tự đọc BCTC quý đã có (beer-financials, dairy-financials)",
+   "source": {
+    "name": "BCTC hợp nhất quý (WiData)",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Bia/index.html",
+    "file": "data/beer-financials.js",
+    "blocks": [
+     "bia-o1",
+     "bia-o2",
+     "sua-o1",
+     "sua-o2"
+    ]
+   },
+   "how": "Không nhập tay; chạy cùng beer/dairy industry-financials",
+   "gates": [
+    "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
+    "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
    ]
   }
  ]

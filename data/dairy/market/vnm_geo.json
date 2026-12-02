@@ -1,0 +1,174 @@
+{
+ "note": "Doanh thu thuần hợp nhất Vinamilk theo vị trí khách hàng: Trong nước (khách tại Việt Nam) và Nước ngoài (xuất khẩu + công ty con ở nước ngoài). Năm 2024–2025 chưa có bảng bộ phận trong nguồn đọc được nên Nước ngoài = tổng − trong nước, tính ở trang.",
+ "series": [
+  {
+   "key": "domestic",
+   "title": "Doanh thu thuần trong nước",
+   "unit": "tỷ đồng",
+   "scope": "Vinamilk hợp nhất, khách hàng tại Việt Nam",
+   "source_name": "Vinamilk, BCTC hợp nhất kiểm toán (thuyết minh bộ phận theo khu vực địa lý) và báo cáo thường niên",
+   "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+   "source_table": "2019–2023: bảng bộ phận khu vực địa lý trong BCTC kiểm toán; 2024–2025: doanh thu thuần trong nước và tổng doanh thu thuần ghi trong báo cáo thường niên",
+   "last_verified": "2026-12-02",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 47554.5,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2020/BCTN/VN/VNM_Baocaothuongnien_2020.pdf",
+     "status": "audited",
+     "quote": "Bộ phận theo khu vực địa lý, Trong nước 2019: 47.554.538.149.171 VND"
+    },
+    {
+     "period": "2020",
+     "value": 50841.8,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2021/BCTN/VN/VNM_Baocaothuongnien_2021.pdf",
+     "status": "audited",
+     "quote": "Trong nước 2020: 50.841.840.213.844 VND"
+    },
+    {
+     "period": "2021",
+     "value": 51202.0,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/VNM_Baocaothuongnien_2022.pdf",
+     "status": "audited",
+     "quote": "Trong nước 2021: 51.202.029.350.725 VND"
+    },
+    {
+     "period": "2022",
+     "value": 50704.4,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/VNM_Baocaothuongnien_2022.pdf",
+     "status": "audited",
+     "quote": "Trong nước 2022: 50.704.403.447.753 VND"
+    },
+    {
+     "period": "2023",
+     "value": 50617.5,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2023/_astro/Financial%20Statements%20Under%20VAS_Vinamilk%20AR%202023.BiyzyGjB.pdf",
+     "status": "audited",
+     "quote": "Domestic 2023: 50,617,453,566,955 VND"
+    },
+    {
+     "period": "2024",
+     "value": 50799,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2024/BCTN/VN/VNM_Baocaothuongnien_2024.pdf",
+     "status": "reported",
+     "quote": "Doanh thu thuần trong nước hợp nhất đạt 50.799 tỷ đồng, tăng 0,4% so với cùng kỳ"
+    },
+    {
+     "period": "2025",
+     "value": 50964,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+     "status": "reported",
+     "quote": "Doanh thu thuần trong nước năm 2025 đạt 50.964 tỷ đồng, ghi nhận tăng trưởng 0,3%"
+    }
+   ]
+  },
+  {
+   "key": "overseas",
+   "title": "Doanh thu thuần nước ngoài",
+   "unit": "tỷ đồng",
+   "scope": "Vinamilk hợp nhất, khách hàng ngoài Việt Nam (chỉ năm có bảng bộ phận)",
+   "source_name": "Vinamilk, BCTC hợp nhất kiểm toán (thuyết minh bộ phận theo khu vực địa lý) và báo cáo thường niên",
+   "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+   "source_table": "2019–2023: bảng bộ phận khu vực địa lý trong BCTC kiểm toán; 2024–2025: doanh thu thuần trong nước và tổng doanh thu thuần ghi trong báo cáo thường niên",
+   "last_verified": "2026-12-02",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 8763.6,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2020/BCTN/VN/VNM_Baocaothuongnien_2020.pdf",
+     "status": "audited",
+     "quote": "Nước ngoài 2019: 8.763.584.613.573 VND"
+    },
+    {
+     "period": "2020",
+     "value": 8794.4,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2021/BCTN/VN/VNM_Baocaothuongnien_2021.pdf",
+     "status": "audited",
+     "quote": "Nước ngoài 2020: 8.794.446.011.703 VND"
+    },
+    {
+     "period": "2021",
+     "value": 9717.1,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/VNM_Baocaothuongnien_2022.pdf",
+     "status": "audited",
+     "quote": "Nước ngoài 2021: 9.717.135.495.421 VND"
+    },
+    {
+     "period": "2022",
+     "value": 9251.8,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/VNM_Baocaothuongnien_2022.pdf",
+     "status": "audited",
+     "quote": "Nước ngoài 2022: 9.251.843.749.665 VND"
+    },
+    {
+     "period": "2023",
+     "value": 9751.5,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2023/_astro/Financial%20Statements%20Under%20VAS_Vinamilk%20AR%202023.BiyzyGjB.pdf",
+     "status": "audited",
+     "quote": "Overseas 2023: 9,751,461,944,550 VND"
+    }
+   ]
+  },
+  {
+   "key": "total",
+   "title": "Doanh thu thuần hợp nhất",
+   "unit": "tỷ đồng",
+   "scope": "Vinamilk hợp nhất",
+   "source_name": "Vinamilk, BCTC hợp nhất kiểm toán (thuyết minh bộ phận theo khu vực địa lý) và báo cáo thường niên",
+   "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+   "source_table": "2019–2023: bảng bộ phận khu vực địa lý trong BCTC kiểm toán; 2024–2025: doanh thu thuần trong nước và tổng doanh thu thuần ghi trong báo cáo thường niên",
+   "last_verified": "2026-12-02",
+   "observations": [
+    {
+     "period": "2019",
+     "value": 56318.1,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2020/BCTN/VN/VNM_Baocaothuongnien_2020.pdf",
+     "status": "audited",
+     "quote": "Tổng 2019: 56.318.122.762.744 VND"
+    },
+    {
+     "period": "2020",
+     "value": 59636.3,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2021/BCTN/VN/VNM_Baocaothuongnien_2021.pdf",
+     "status": "audited",
+     "quote": "Tổng 2020: 59.636.286.225.547 VND"
+    },
+    {
+     "period": "2021",
+     "value": 60919.2,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/VNM_Baocaothuongnien_2022.pdf",
+     "status": "audited",
+     "quote": "Tổng 2021: 60.919.164.846.146 VND"
+    },
+    {
+     "period": "2022",
+     "value": 59956.2,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/VNM_Baocaothuongnien_2022.pdf",
+     "status": "audited",
+     "quote": "Tổng 2022: 59.956.247.197.418 VND"
+    },
+    {
+     "period": "2023",
+     "value": 60368.9,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2023/_astro/Financial%20Statements%20Under%20VAS_Vinamilk%20AR%202023.BiyzyGjB.pdf",
+     "status": "audited",
+     "quote": "Total 2023: 60,368,915,511,505 VND"
+    },
+    {
+     "period": "2024",
+     "value": 61783,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+     "status": "reported",
+     "quote": "Tóm tắt thông tin tài chính 2021–2025, doanh thu thuần 2024: 61.783 tỷ đồng"
+    },
+    {
+     "period": "2025",
+     "value": 63646,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+     "status": "reported",
+     "quote": "Tóm tắt thông tin tài chính 2021–2025, doanh thu thuần 2025: 63.646 tỷ đồng"
+    }
+   ]
+  }
+ ]
+}

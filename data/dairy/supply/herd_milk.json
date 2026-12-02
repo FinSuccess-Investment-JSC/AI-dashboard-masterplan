@@ -1,0 +1,190 @@
+{
+ "series": [
+  {
+   "key": "herd",
+   "title": "Đàn bò sữa cả nước",
+   "unit": "nghìn con",
+   "indicator_id": 1225503,
+   "scope": "Việt Nam, số bò sữa (FAOSTAT, chỉ tiêu \"milk animals\"), cả nước, theo năm; năm 2020 khớp số Cục Chăn nuôi công bố (331.368 con)",
+   "source_name": "FAOSTAT (FAO), lấy qua WiData",
+   "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+   "source_table": "WiData bảng 353 · Nông - lâm sản: Sản xuất và thương mại theo năm (FAOSTAT)",
+   "last_verified": "2026-12-02",
+   "observations": [
+    {
+     "period": "2005",
+     "value": 104.11
+    },
+    {
+     "period": "2006",
+     "value": 113.22
+    },
+    {
+     "period": "2007",
+     "value": 145.9
+    },
+    {
+     "period": "2008",
+     "value": 107.98
+    },
+    {
+     "period": "2009",
+     "value": 115.52
+    },
+    {
+     "period": "2010",
+     "value": 118.0
+    },
+    {
+     "period": "2011",
+     "value": 120.0
+    },
+    {
+     "period": "2012",
+     "value": 127.0
+    },
+    {
+     "period": "2013",
+     "value": 187.39
+    },
+    {
+     "period": "2014",
+     "value": 227.62
+    },
+    {
+     "period": "2015",
+     "value": 275.33
+    },
+    {
+     "period": "2016",
+     "value": 282.98
+    },
+    {
+     "period": "2017",
+     "value": 301.65
+    },
+    {
+     "period": "2018",
+     "value": 294.39
+    },
+    {
+     "period": "2019",
+     "value": 314.96
+    },
+    {
+     "period": "2020",
+     "value": 331.37
+    },
+    {
+     "period": "2021",
+     "value": 336.0
+    },
+    {
+     "period": "2022",
+     "value": 337.0
+    },
+    {
+     "period": "2023",
+     "value": 335.5
+    },
+    {
+     "period": "2024",
+     "value": 330.0
+    }
+   ]
+  },
+  {
+   "key": "milk",
+   "title": "Sản lượng sữa bò tươi nguyên liệu",
+   "unit": "nghìn tấn",
+   "indicator_id": 1225587,
+   "scope": "Việt Nam, sản lượng sữa bò tươi khai thác từ đàn bò (chăn nuôi), cả nước, theo năm; không phải sản lượng sữa chế biến công nghiệp",
+   "source_name": "FAOSTAT (FAO), lấy qua WiData",
+   "source_url": "https://www.fao.org/faostat/en/#data/QCL",
+   "source_table": "WiData bảng 353 · Nông - lâm sản: Sản xuất và thương mại theo năm (FAOSTAT)",
+   "last_verified": "2026-12-02",
+   "observations": [
+    {
+     "period": "2005",
+     "value": 203.609
+    },
+    {
+     "period": "2006",
+     "value": 222.432
+    },
+    {
+     "period": "2007",
+     "value": 241.471
+    },
+    {
+     "period": "2008",
+     "value": 270.025
+    },
+    {
+     "period": "2009",
+     "value": 286.536
+    },
+    {
+     "period": "2010",
+     "value": 315.862
+    },
+    {
+     "period": "2011",
+     "value": 355.807
+    },
+    {
+     "period": "2012",
+     "value": 393.193
+    },
+    {
+     "period": "2013",
+     "value": 470.084
+    },
+    {
+     "period": "2014",
+     "value": 566.019
+    },
+    {
+     "period": "2015",
+     "value": 744.848
+    },
+    {
+     "period": "2016",
+     "value": 818.997
+    },
+    {
+     "period": "2017",
+     "value": 907.699
+    },
+    {
+     "period": "2018",
+     "value": 964.08
+    },
+    {
+     "period": "2019",
+     "value": 1015.68
+    },
+    {
+     "period": "2020",
+     "value": 1080.78
+    },
+    {
+     "period": "2021",
+     "value": 1102.92
+    },
+    {
+     "period": "2022",
+     "value": 1158.44
+    },
+    {
+     "period": "2023",
+     "value": 1220.494
+    },
+    {
+     "period": "2024",
+     "value": 1276.872
+    }
+   ]
+  }
+ ]
+}

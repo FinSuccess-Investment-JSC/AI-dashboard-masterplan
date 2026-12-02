@@ -1,0 +1,18 @@
+{
+  "dataset": "consumption",
+  "title": "Tổng tiêu thụ bia Việt Nam",
+  "unit": "nghìn kl",
+  "scope": "Tiêu thụ (consumption) theo Kirin, gồm cả bia nhập khẩu; không phải sản lượng sản xuất. Mỗi năm lấy số của báo cáo mới nhất có năm đó (Kirin điều chỉnh số năm trước). Năm 2019 Kirin chỉ công bố tăng 3,4%, không có số tuyệt đối công khai nên để trống, không suy ra.",
+  "observations": [
+    {"period": "2014", "entity": "VN", "value": 3557, "source": "kirin_2016"},
+    {"period": "2015", "entity": "VN", "value": 3832, "source": "kirin_2017"},
+    {"period": "2016", "entity": "VN", "value": 4117, "source": "kirin_2018"},
+    {"period": "2017", "entity": "VN", "value": 4356, "source": "kirin_2019"},
+    {"period": "2018", "entity": "VN", "value": 4667, "source": "kirin_2019"},
+    {"period": "2020", "entity": "VN", "value": 4400, "source": "kirin_2022"},
+    {"period": "2021", "entity": "VN", "value": 4159, "source": "kirin_2022"},
+    {"period": "2022", "entity": "VN", "value": 5280, "source": "kirin_2024"},
+    {"period": "2023", "entity": "VN", "value": 4550, "source": "kirin_2025"},
+    {"period": "2024", "entity": "VN", "value": 4577, "source": "kirin_2025"}
+  ]
+}

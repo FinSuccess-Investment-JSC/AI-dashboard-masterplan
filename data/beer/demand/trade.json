@@ -1,0 +1,26 @@
+{
+  "dataset": "trade",
+  "title": "Xuất nhập khẩu bia HS 2203",
+  "unit": "triệu USD",
+  "scope": "Việt Nam tự báo cáo với UN Comtrade, mã HS 2203 (bia làm từ malt), mọi đối tác; X = xuất khẩu (FOB), M = nhập khẩu (CIF). Năm 2024 Việt Nam chưa nộp số cho Comtrade nên chuỗi dừng ở 2023; không ghép số nước đối tác báo cáo ngược. Lượng (lít) trên Comtrade là số ước tính nên không dùng.",
+  "observations": [
+    {"period": "2015", "entity": "X", "value": 69.07, "source": "comtrade"},
+    {"period": "2015", "entity": "M", "value": 7.52, "source": "comtrade"},
+    {"period": "2016", "entity": "X", "value": 58.31, "source": "comtrade"},
+    {"period": "2016", "entity": "M", "value": 8.19, "source": "comtrade"},
+    {"period": "2017", "entity": "X", "value": 67.94, "source": "comtrade"},
+    {"period": "2017", "entity": "M", "value": 11.18, "source": "comtrade"},
+    {"period": "2018", "entity": "X", "value": 66.74, "source": "comtrade"},
+    {"period": "2018", "entity": "M", "value": 12.61, "source": "comtrade"},
+    {"period": "2019", "entity": "X", "value": 76.93, "source": "comtrade"},
+    {"period": "2019", "entity": "M", "value": 15.91, "source": "comtrade"},
+    {"period": "2020", "entity": "X", "value": 71.85, "source": "comtrade"},
+    {"period": "2020", "entity": "M", "value": 7.13, "source": "comtrade"},
+    {"period": "2021", "entity": "X", "value": 81.62, "source": "comtrade"},
+    {"period": "2021", "entity": "M", "value": 8.19, "source": "comtrade"},
+    {"period": "2022", "entity": "X", "value": 114.92, "source": "comtrade"},
+    {"period": "2022", "entity": "M", "value": 11.17, "source": "comtrade"},
+    {"period": "2023", "entity": "X", "value": 117.50, "source": "comtrade"},
+    {"period": "2023", "entity": "M", "value": 8.64, "source": "comtrade"}
+  ]
+}

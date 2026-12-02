@@ -1,0 +1,50 @@
+{
+ "observations": [
+  {
+   "key": "current",
+   "period": "2024",
+   "label": "Hiện nay",
+   "low": 40,
+   "high": 40,
+   "qualifier": "khoảng",
+   "unit": "% nhu cầu sản xuất",
+   "scope": "Sữa tươi nguyên liệu trong nước so với nhu cầu sản xuất của ngành chế biến; số \"khoảng 40%\" nêu tại hội thảo của Viện Nghiên cứu chiến lược, chính sách công thương (Bộ Công Thương), tháng 8/2025, cùng câu với chi phí nhập khẩu năm 2024",
+   "source_name": "VnEconomy",
+   "source_url": "https://vneconomy.vn/viet-nam-can-tien-toi-tu-chu-nguon-sua-tuoi-nguyen-lieu-noi-dia.htm",
+   "published": "2025-08-06",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "key": "t2030",
+   "period": "2030",
+   "label": "Mục tiêu 2030",
+   "low": 60,
+   "high": 65,
+   "qualifier": "khoảng",
+   "volume": 2600,
+   "volume_unit": "triệu lít/năm",
+   "unit": "% nhu cầu chế biến",
+   "scope": "Chiến lược phát triển ngành sữa đến 2030, tầm nhìn 2045 (Quyết định 309/QĐ-TTg ngày 23/2/2026): sữa tươi nguyên liệu trong nước khoảng 2.600 triệu lít/năm",
+   "source_name": "Bộ Công Thương",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "published": "2026-02-24",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "key": "t2045",
+   "period": "2045",
+   "label": "Tầm nhìn 2045",
+   "low": 80,
+   "high": 85,
+   "qualifier": "khoảng",
+   "volume": 8000,
+   "volume_unit": "triệu lít/năm",
+   "unit": "% nhu cầu chế biến",
+   "scope": "Quyết định 309/QĐ-TTg: sữa tươi nguyên liệu trong nước khoảng 8.000 triệu lít/năm vào 2045",
+   "source_name": "Bộ Công Thương",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "published": "2026-02-24",
+   "last_verified": "2026-12-02"
+  }
+ ]
+}

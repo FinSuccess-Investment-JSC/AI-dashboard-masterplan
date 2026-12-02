@@ -1,0 +1,322 @@
+{
+ "groups": [
+  {
+   "id": "tax",
+   "no": "01",
+   "name": "Thuế",
+   "icon": "percent",
+   "highlights": [
+    {
+     "label": "TTĐB nước giải khát có đường",
+     "parameter_id": "ngk-span"
+    },
+    {
+     "label": "Sữa và sản phẩm từ sữa",
+     "text": "ngoài diện nước giải khát"
+    },
+    {
+     "label": "Giảm 2% VAT",
+     "parameter_id": "vat-rate"
+    }
+   ]
+  },
+  {
+   "id": "nutrition",
+   "no": "02",
+   "name": "Dinh dưỡng trẻ em & quảng cáo",
+   "icon": "megaphone",
+   "highlights": [
+    {
+     "label": "Sữa thay thế sữa mẹ",
+     "text": "cấm quảng cáo, trẻ dưới 24 tháng"
+    },
+    {
+     "label": "Sữa học đường",
+     "text": "chỉ dùng sữa tươi (QĐ 309/2026)"
+    }
+   ]
+  },
+  {
+   "id": "quality",
+   "no": "03",
+   "name": "Chất lượng & an toàn thực phẩm",
+   "icon": "shield",
+   "highlights": [
+    {
+     "label": "Sữa tươi thanh trùng, tiệt trùng",
+     "parameter_id": "qcvn-fresh"
+    },
+    {
+     "label": "QCVN sữa dạng lỏng",
+     "text": "áp dụng từ 1/9/2026"
+    }
+   ]
+  },
+  {
+   "id": "supply",
+   "no": "04",
+   "name": "Phát triển ngành sữa",
+   "icon": "drop",
+   "highlights": [
+    {
+     "label": "Tiêu thụ bình quân đầu người",
+     "parameter_id": "st-pc"
+    },
+    {
+     "label": "Sữa tươi trong nước đáp ứng nhu cầu",
+     "text": "60–65% (2030) → 80–85% (2045)"
+    },
+    {
+     "label": "Sữa bột",
+     "parameter_id": "st-powder"
+    }
+   ]
+  },
+  {
+   "id": "env",
+   "no": "05",
+   "name": "Môi trường & bao bì",
+   "icon": "leaf",
+   "highlights": [
+    {
+     "label": "Tái chế giấy carton",
+     "parameter_id": "epr-carton"
+    },
+    {
+     "label": "Tái chế PET cứng",
+     "parameter_id": "epr-pet"
+    },
+    {
+     "label": "Tái chế sắt, kim loại khác",
+     "parameter_id": "epr-fe"
+    }
+   ]
+  },
+  {
+   "id": "cost",
+   "no": "06",
+   "name": "Chi phí vận hành",
+   "icon": "people",
+   "highlights": [
+    {
+     "label": "Lương tối thiểu vùng I (2027)",
+     "parameter_id": "mw-nd399-2026-I"
+    }
+   ]
+  }
+ ],
+ "subsectors": [
+  {
+   "id": "liquid",
+   "name": "Sữa nước (thanh trùng, tiệt trùng, hoàn nguyên)",
+   "short": "Sữa nước"
+  },
+  {
+   "id": "powder",
+   "name": "Sữa bột, sữa công thức trẻ em",
+   "short": "Sữa bột trẻ em"
+  },
+  {
+   "id": "yogurt",
+   "name": "Sữa chua",
+   "short": "Sữa chua"
+  },
+  {
+   "id": "condensed",
+   "name": "Sữa đặc",
+   "short": "Sữa đặc"
+  },
+  {
+   "id": "drinks",
+   "name": "Nước giải khát (mảng phụ của doanh nghiệp sữa)",
+   "short": "Nước giải khát"
+  },
+  {
+   "id": "farm",
+   "name": "Trang trại bò sữa, sữa tươi nguyên liệu",
+   "short": "Trang trại"
+  }
+ ],
+ "visuals": [
+  {
+   "id": "excise",
+   "group": "tax",
+   "type": "step",
+   "title": "Thuế tiêu thụ đặc biệt với nước giải khát có đường",
+   "policy_ids": [
+    "excise-ngk"
+   ],
+   "wide": true,
+   "order": [
+    "Nước giải khát có đường"
+   ]
+  },
+  {
+   "id": "vat",
+   "group": "tax",
+   "type": "before_after",
+   "title": "Thuế GTGT: thuế suất thông thường và thuế suất giảm",
+   "policy_ids": [
+    "vat-cut"
+   ],
+   "wide": true
+  },
+  {
+   "id": "formula",
+   "group": "nutrition",
+   "type": "resp",
+   "title": "Sản phẩm cho trẻ nhỏ: quảng cáo, nhãn, điểm bán",
+   "policy_ids": [
+    "formula"
+   ],
+   "wide": true,
+   "actors": [
+    "Sữa thay thế sữa mẹ (dưới 24 tháng)",
+    "Thức ăn bổ sung",
+    "Bình bú, vú ngậm"
+   ],
+   "obligations": [
+    "Cấm quảng cáo",
+    "Quảng cáo ghi rõ dùng cho trẻ trên 6 tháng",
+    "Nhãn không có hình trẻ nhỏ, bà mẹ cho con bú, bình bú",
+    "Nhãn ghi dùng bổ sung sữa mẹ cho trẻ trên 6 tháng",
+    "Nhãn cảnh báo dùng vú ngậm ảnh hưởng việc bú mẹ",
+    "Không trưng bày, khuyến mại tại cơ sở y tế",
+    "Không bán tại cơ sở y tế (trừ nhà thuốc bệnh viện)"
+   ]
+  },
+  {
+   "id": "target",
+   "group": "supply",
+   "type": "bars",
+   "title": "Chiến lược ngành sữa: mục tiêu sản lượng",
+   "policy_ids": [
+    "dairy-strategy"
+   ],
+   "param": "Mục tiêu sản lượng",
+   "series_by": "product_category",
+   "series": [
+    "2030",
+    "2045"
+   ],
+   "cap": "QĐ 309/QĐ-TTg, mục tiêu, không phải số thực hiện"
+  },
+  {
+   "id": "epr",
+   "group": "env",
+   "type": "bars",
+   "title": "Tái chế bao bì bắt buộc: tỷ lệ theo vật liệu",
+   "policy_ids": [
+    "epr"
+   ],
+   "param": "Tỷ lệ tái chế bắt buộc",
+   "cats": [
+    "Giấy carton",
+    "PET cứng",
+    "HDPE, LDPE, PP, PS cứng",
+    "Sắt và kim loại khác",
+    "Nhôm"
+   ],
+   "labels": [
+    "",
+    "Tỷ lệ bắt buộc từ 25/5/2026"
+   ],
+   "short": {
+    "HDPE, LDPE, PP, PS cứng": "Nhựa cứng khác",
+    "Sắt và kim loại khác": "Sắt, kim loại khác"
+   },
+   "cap": "thùng carton, chai nhựa, lon sữa bột"
+  },
+  {
+   "id": "wage",
+   "group": "cost",
+   "type": "wage",
+   "title": "Lương tối thiểu vùng: trước và sau điều chỉnh",
+   "policy_ids": [
+    "min-wage"
+   ],
+   "zones": [
+    "Vùng I",
+    "Vùng II",
+    "Vùng III",
+    "Vùng IV"
+   ]
+  }
+ ],
+ "indicators": [
+  {
+   "indicator_id": "ind-milk",
+   "indicator_name": "Sản lượng sữa tươi sản xuất",
+   "policy_group": "supply",
+   "tags": [
+    "quality"
+   ],
+   "series_ref": "milk_output",
+   "unit": "triệu lít",
+   "frequency": "tháng",
+   "digits": 0,
+   "zero": true,
+   "markers": [
+    "m-qd309",
+    "m-qcvn28"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Sản lượng sữa tươi sản xuất công nghiệp trong tháng",
+   "from": "2018-01-01"
+  },
+  {
+   "indicator_id": "ind-powder",
+   "indicator_name": "Sản lượng sữa bột sản xuất",
+   "policy_group": "nutrition",
+   "tags": [
+    "supply"
+   ],
+   "series_ref": "milkpowder_output",
+   "unit": "nghìn tấn",
+   "frequency": "tháng",
+   "digits": 1,
+   "zero": true,
+   "markers": [
+    "m-luat75",
+    "m-qd309"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Sản lượng sữa bột sản xuất trong tháng",
+   "from": "2018-01-01"
+  },
+  {
+   "indicator_id": "ind-cpifood",
+   "indicator_name": "CPI hàng ăn và dịch vụ ăn uống",
+   "policy_group": "tax",
+   "series_ref": "cpi_food_yoy",
+   "unit": "% so cùng kỳ",
+   "frequency": "tháng",
+   "digits": 2,
+   "markers": [
+    "m-vat-2025b",
+    "m-vat-end"
+   ],
+   "source_name": "Cục Thống kê (NSO)",
+   "source_url": "https://www.nso.gov.vn/",
+   "definition": "Nhóm hàng ăn và dịch vụ ăn uống trong rổ CPI",
+   "from": "2023-01-01"
+  },
+  {
+   "indicator_id": "ind-mw",
+   "indicator_name": "Lương tối thiểu vùng qua các năm",
+   "policy_group": "cost",
+   "series_ref": "param:min-wage:Lương tối thiểu tháng:Vùng I|Vùng II|Vùng III|Vùng IV",
+   "unit": "triệu đồng/tháng",
+   "frequency": "theo nghị định",
+   "digits": 2,
+   "scale": 1000000.0,
+   "markers": [],
+   "source_name": "Nghị định 38/2022, 74/2024, 293/2025, 399/2026",
+   "source_url": "https://hcc.nghean.gov.vn/tin-tong-hop/nghi-dinh-so-399-2026-nd-cp-quy-dinh-muc-luong-toi-thieu-tu-01-01-2027-2829.html",
+   "definition": "Mức tháng theo vùng; đường bậc, giữ nguyên tới lần điều chỉnh kế tiếp",
+   "from": "2021-01-01"
+  }
+ ]
+}

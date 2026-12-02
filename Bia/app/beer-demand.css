@@ -1,0 +1,16 @@
+/* Bia › Thị trường & tiêu dùng (beer-demand.js) */
+.bd-host{min-height:200px;max-width:100%;overflow:hidden}
+.bd-svg{display:block;width:100%;height:auto;font:500 11px/1 Inter,system-ui,sans-serif;fill:#6b7686}
+.bd-svg .g{stroke:#E3E6EC;stroke-width:1}
+.bd-svg .z{stroke:#9AA3B5;stroke-width:1}
+.bd-svg .v{fill:#3D4352;font-weight:700}
+.bd-svg .u{fill:#9AA3B5}
+.card .dtable{margin-top:8px;font-size:12px}
+.card .dtable>summary{cursor:pointer;color:#6b7686;font-weight:600}
+.card .dtable .bd-tw{overflow-x:auto;max-width:100%}
+.card .dtable table{border-collapse:collapse;width:100%;margin-top:6px}
+.card .dtable th,.card .dtable td{padding:4px 8px;border-bottom:1px solid #E3E6EC;text-align:right;white-space:nowrap}
+.card .dtable th:first-child,.card .dtable td:first-child{text-align:left}
+html[data-theme="dark"] .bd-svg .v{fill:#F5F5F5}
+html[data-theme="dark"] .bd-svg .g{stroke:#333}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .bd-svg .g{stroke:#333}}
