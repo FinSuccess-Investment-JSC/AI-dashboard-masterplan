@@ -562,13 +562,8 @@ function build() {
     main: C('dien-04') || H2('chEnso'), support: block('dien-oni-gauge'), explore: [C('dien-05') || H2('chNino34')],
     deep: {mech: 'ENSO → lượng mưa lưu vực → nước về hồ → mực nước → sản lượng thủy điện; độ trễ và cường độ khác nhau theo vùng.', change: 'ONI quay về vùng trung tính (±0,5) trước mùa khô; mưa trái mùa lớn ở các lưu vực chính.',
       method: 'NOAA CPC: ONI (ERSSTv5, trung bình trượt 3 tháng) và Niño 3.4 tuần (OISST). Số quan sát; không trộn với dự báo.', limits: 'Chưa có chuỗi dự báo ENSO có ngày phát hành và chưa có RONI chính thức trên trang (thiếu dữ liệu); chưa có mô hình độ trễ ONI → lưu lượng.'}}));
-  panes.hydro.append(qpanel({id: 'hydro-vn', num: '2.2', q: 'Nước về các hồ đang thuận hay bất lợi so lịch sử?', lv: 'A',
-    concl: resYoY && r5 ? `Nước về ${resYoY.span} trung vị ${pc(resYoY.med, 0)} so cùng kỳ (${resYoY.low}/${resYoY.n} hồ thấp hơn); ${ml(r5.month)} trung vị ${pc(r5.med, 0)} so TB 5 năm, bất lợi nhất ${esc(r5.worst?.reg || '—')} ${pc(r5.worst?.med, 0)}.` : '',
-    metrics: [['Nước về so cùng kỳ', pc(resYoY?.med, 0), resYoY?.span], ['So TB 5 năm', pc(r5?.med, 0), r5 ? ml(r5.month) : ''], ['Hồ dưới TB 5 năm', r5 ? `${r5.below}/${r5.n}` : '—']],
-    impl: 'Nước về thấp ở mùa tích nước làm giảm khả năng phát mùa khô của hồ lớn; nhiệt điện được huy động bù.',
-    main: C('dien-31'), explore: [C('dien-hydro-reservoirs')],
-    deep: {mech: 'Nước về quyết định mực nước cuối mùa mưa; mực nước quyết định sản lượng mùa khô.', change: 'Mưa lớn cuối mùa đưa hồ lớn về mực nước dâng bình thường; nước về T12–T2 trở lại mức TB 5 năm.',
-      method: 'EVN, ảnh chụp 00h mỗi ngày (±2 giờ). Tháng hợp lệ cần ≥80% ngày; nền 5 năm cần ≥3 năm hợp lệ; trung vị không trọng số theo dung tích. So cùng kỳ dùng đúng các ngày đó năm trước, năm trước cần ≥80% số ngày.', limits: 'Một số hồ thiếu ngày; Thượng Kon Tum thiếu từ 28/08/2026 (EVN ghi giờ 19:00).'}}));
+  // 2.x Reservoir Monitor (03/12/2026 theo yêu cầu người dùng): một khối 3 hình (hydro-reservoirs.js); bỏ heatmap dien-31, thẻ vùng, danh sách hồ thiếu/dồi dào.
+  panes.hydro.append(qpanel({id: 'hydro-vn', num: '2.2', q: 'Mực nước và trạng thái tích nước hồ thủy điện', main: C('dien-hydro-reservoirs')}));
 
   /* ---------- 03 Huy động ---------- */
   const yt = CMP.ytd, tth = thermal('ytd'), hY = G('hydro', 'ytd'), up = topContrib('ytd');
@@ -825,7 +820,7 @@ function start() {
   if (!document.getElementById('pp-style')) { const s = el('style'); s.id = 'pp-style'; s.textContent = CSS + CSS2; document.head.append(s); }
   // Chờ các module khác (power-visuals 300ms, power-hub 600ms sau load) dựng xong card để dời đúng chỗ.
   let n = 0; const t = setInterval(() => {
-    const ready = block('dien-mix-today') && block('dien-oni-gauge') && block('dien-output-heatmap') && document.querySelector('.pv-hydro');
+    const ready = block('dien-mix-today') && block('dien-oni-gauge') && block('dien-output-heatmap');
     if (ready || ++n > 40) { clearInterval(t); try { build(); } catch (e) { document.documentElement.dataset.ppError = 'build:' + e.message; console.error(e); } }
   }, 150);
 }

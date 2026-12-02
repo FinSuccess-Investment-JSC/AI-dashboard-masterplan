@@ -146,7 +146,7 @@ function keys() {
   const put = (card, html) => { if (!card || card.querySelector('.pv-key')) return; const t = card.querySelector('.chart-sub') || card.querySelector('.chart-title'); t?.after(el('div', 'pv-key', html)); };
   const ld = F.find(f => f.id === 'load').d, w = F.find(f => f.id === 'water').d, coal = F.find(f => f.id === 'coal').d, lng = F.find(f => f.id === 'lng').d;
   if (ld) put(block('dien-06'), `<b class="${ld.pct >= 0 ? 'up' : 'dn'}">${sg(ld.pct)}%</b> sản lượng 30 ngày gần nhất so cùng kỳ <span>${nf(ld.sum, 1)} tỷ kWh</span>`);
-  if (w) put(block('dien-hydro-reservoirs'), `<b class="${w.med >= 0 ? 'up' : 'dn'}">${sg(w.med, 0)}%</b> nước về hồ ${w.span} so cùng kỳ (trung vị) <span>${w.low}/${w.n} hồ thấp hơn năm trước</span>`);
+  // Câu tóm tắt nước về hồ trong khối hồ chứa bỏ 03/12/2026 (Reservoir Monitor chỉ mô tả bằng chart).
   if (oniLast) {
     const o = rec('enso_oni').filter(x => isFinite(x.oni)), prev = [...o].slice(0, -1).reverse().find(x => x.oni >= oniLast.oni);
     put(block('dien-04'), `<b class="${oniLast.oni >= .5 ? 'dn' : ''}">${sg(oniLast.oni, 2)}</b> ONI ${oniLast.season} ${oniLast.year}${prev ? ` <span>cao nhất kể từ ${prev.season} ${prev.year}</span>` : ''}`);

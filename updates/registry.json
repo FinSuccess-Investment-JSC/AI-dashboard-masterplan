@@ -11066,6 +11066,36 @@
    ]
   },
   {
+   "id": "aviation.policy-tab",
+   "tier": "C",
+   "title": "Hàng không › Chính sách: thuế nhiên liệu bay, phụ thu, Long Thành (lộ trình, giá dịch vụ), điều hành giá vé Tết, miễn thị thực",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của Chính phủ, Bộ Xây dựng, Cục Hàng không; số liệu Cục Thống kê"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Hang-khong/index.html",
+    "blocks": [
+     "hk-cs-01",
+     "hk-cs-02",
+     "hk-cs-03",
+     "hk-cs-04",
+     "hk-cs-05",
+     "hk-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/aviation/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_aviation_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
    "id": "agri.policy-tab",
    "tier": "C",
    "title": "Nông nghiệp › Chính sách: miễn thuế đất, tín dụng không tài sản bảo đảm, Đề án 1 triệu ha lúa, thuế nhập gạo Philippines, chuyển thị trường gạo, EUDR",

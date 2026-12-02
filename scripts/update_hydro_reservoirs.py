@@ -23,6 +23,8 @@ DAILY_SEED = ROOT / 'data' / 'hydro-reservoirs-seed-daily.json'
 FIELDS = ('level', 'inflow', 'generation', 'spill')
 MIN_DAYS = 7        # tháng đang chạy cần ít nhất 7 ngày có số nước về
 PRIOR_COVER = 0.8   # năm trước phải có số ở >= 80% các ngày đó
+# EVN đổi tên hồ trên trang (11/2026: "Ialy" thành "Ialy và Ialy mở rộng"): gộp về tên cũ để chuỗi không tách đôi.
+ALIAS = {'Ialy và Ialy mở rộng': 'Ialy'}
 
 def valid(value):
     return value if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0 else None
@@ -39,7 +41,7 @@ def daily_obs(daily_path, archives):
                     obs[name][(start + timedelta(days=i)).isoformat()] = {'inflow': inflow, 'level': level}
     for day, rows in archives:
         for row in rows:
-            obs[row['reservoir']][day] = {'inflow': valid(row.get('inflow')), 'level': valid(row.get('level'))}
+            obs[ALIAS.get(row['reservoir'], row['reservoir'])][day] = {'inflow': valid(row.get('inflow')), 'level': valid(row.get('level'))}
     return obs
 
 def mean(values):
@@ -88,7 +90,7 @@ def build(seed_path=SEED, raw_dir=RAW, out=OUT, daily_path=DAILY_SEED):
         y, m, _ = map(int, day.split('-'))
         ym = day[:7]
         for obs in archive['rows']:
-            name = obs['reservoir']
+            name = ALIAS.get(obs['reservoir'], obs['reservoir'])
             if (name, day) in seen:
                 raise ValueError(f'Duplicate EVN reservoir-day: {name} {day}')
             seen.add((name, day))
