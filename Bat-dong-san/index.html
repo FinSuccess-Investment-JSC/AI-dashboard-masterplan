@@ -58,14 +58,17 @@
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
 <script src="app/re-finance.js?v=f87eb475ae91" defer></script>
-<script src="app/re-frame.js?v=6d701e259835" defer></script>
+<script src="app/re-frame.js?v=b5e80d4610f7" defer></script>
 <script src="../data/re-map.js?v=a6cfe343acd7" defer></script>
 <script src="app/re-map.js?v=e5d41da7a824" defer></script>
 <script src="app/re-policy.js?v=770460b9291f" defer></script>
+<script src="../data/realestate-policy.js?v=3a0958e0ffc4" defer></script>
+<script src="app/re-policy-tab.js?v=78fd5f87bbc8" defer></script>
+<link rel="stylesheet" href="app/re-policy-tab.css?v=6262acaf2511">
 <script src="app/re-legal.js?v=231d5f1dd91a" defer></script>
 <script src="../data/realestate-news.js?v=37495f729893" defer></script>
 <script src="app/re-news.js?v=45b6e140a97c" defer></script>
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-oto-chinh-sach"></script>
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-bds-chinh-sach"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -344,6 +347,40 @@
 
   <div class="majorpane" data-tab="mt4" id="pane-mt4">
   <section id="policy" class="section">
+  <!-- Chính sách: app/re-frame.js dời #re-policy vào Bức tranh ngành › 05 Chính sách; hình và chữ do app/re-policy-tab.js vẽ từ data/realestate-policy.js. -->
+    <div id="re-policy" data-policy-layout data-no-fold>
+    <nav class="rp-subnav" id="rp-tabs"></nav>
+    <div class="rp-tabpane" data-pane="land" id="rp-pane-land">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-1-1" data-mod="1.1" data-block-id="bds-cs-01" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-1-2" data-mod="1.2" data-block-id="bds-cs-02" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-1-3" data-mod="1.3" data-block-id="bds-cs-03" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="rp-tabpane" data-pane="legal" id="rp-pane-legal">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-2-1" data-mod="2.1" data-block-id="bds-cs-04" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-2-2" data-mod="2.2" data-block-id="bds-cs-05" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="rp-tabpane" data-pane="sales" id="rp-pane-sales">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-3-1" data-mod="3.1" data-block-id="bds-cs-06" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-3-2" data-mod="3.2" data-block-id="bds-cs-07" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-3-3" data-mod="3.3" data-block-id="bds-cs-08" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="rp-tabpane" data-pane="capital" id="rp-pane-capital">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-4-1" data-mod="4.1" data-block-id="bds-cs-09" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-4-2" data-mod="4.2" data-block-id="bds-cs-10" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    </div>
     <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Ba khung quyết định dòng tiền: giá đất và tiền sử dụng đất, điều kiện kinh doanh nhà ở và nhà ở xã hội, tín dụng và trái phiếu.</p></div></div>
     <div class="card" data-block-id="bds-19" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
       <h3 style="margin-top:0;font-size:13.5px">Luật Đất đai 2024 và bảng giá đất mới từ 01/01/2026</h3>

@@ -2191,10 +2191,20 @@
      "bds-21",
      "bds-37",
      "bds-38",
-     "bds-42"
+     "bds-42",
+     "bds-cs-01",
+     "bds-cs-02",
+     "bds-cs-03",
+     "bds-cs-04",
+     "bds-cs-05",
+     "bds-cs-06",
+     "bds-cs-07",
+     "bds-cs-08",
+     "bds-cs-09",
+     "bds-cs-10"
     ]
    },
-   "how": "Kiểm văn bản mới (luật sửa đổi, nghị định, thông tư NHNN, nghị quyết bảng giá đất); cập nhật bảng Trước/Sau và chLandPrice; đổi 'chưa xác minh' thành số hiệu khi có",
+   "how": "Số và câu chữ của sub-tab Chính sách (Bức tranh ngành 05) nằm ở data/realestate/policy.json (4 nhóm, 10 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_realestate_policy.py. Chart giao dịch và trái phiếu đọc thêm data/realestate-market, REALESTATE_PUBLIC.",
    "gates": [
     "Số hiệu + ngày hiệu lực",
     "Link văn bản gốc hoặc bài có số hiệu"
@@ -8069,8 +8079,6 @@
     "page": "O-to-xe-may/index.html",
     "file": "data/retail-public-data.js",
     "blocks": [
-     "oto-10",
-     "oto-13",
      "oto-14"
     ]
    },
@@ -8101,8 +8109,6 @@
    "where": {
     "page": "O-to-xe-may/index.html",
     "blocks": [
-     "oto-11",
-     "oto-12",
      "oto-15"
     ]
    },
@@ -8113,6 +8119,50 @@
    ],
    "watch": [
     "news.retail"
+   ]
+  },
+  {
+   "id": "auto.sales",
+   "tier": "C",
+   "title": "Ô tô: doanh số VAMA, Hyundai Thành Công, VinFast theo tháng; theo hãng, mẫu xe; nhập khẩu theo nước; truyền dẫn doanh nghiệp",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     12,
+     20
+    ]
+   },
+   "publication": "VAMA ~10–15 hằng tháng (báo chí dẫn); Thành Công ~5–12; VinFast ~5–10; Hải quan số tháng ~10–15",
+   "source": {
+    "name": "VAMA (báo chí dẫn), Tập đoàn Thành Công, VinFast, Cục Hải quan, WiData, dulieukinhte.com, GitHub sea-auto-market-data",
+    "url": "https://thanhcong.vn/tin-tuc"
+   },
+   "where": {
+    "page": "O-to-xe-may/index.html",
+    "file": "data/auto-sales.js",
+    "blocks": [
+     "oto-101",
+     "oto-102",
+     "oto-103",
+     "oto-104",
+     "oto-105",
+     "oto-106",
+     "oto-107",
+     "oto-108",
+     "oto-109",
+     "oto-110",
+     "oto-113",
+     "oto-114",
+     "oto-115"
+    ]
+   },
+   "how": "python3 scripts/fetch_auto_sales.py (tc, dlkt, github; lỗi nguồn nào giữ dữ liệu cũ nguồn đó) → thêm dòng báo chí tháng mới vào data/auto/sales/raw/press_vama.csv, press_vinfast.csv, press_customs.csv (link bài, câu trích) → python3 scripts/build_auto_sales.py → xem data/auto/sales/coverage.json (xung đột, cách ly, thiếu tháng).",
+   "gates": [
+    "Mỗi số có link nguồn và câu trích",
+    "Số làm tròn (hơn, gần, khoảng) không vào chuỗi chính",
+    "Không cộng trùng VAMA với Hyundai, VinFast",
+    "Thiếu là trống, không điền 0"
    ]
   },
   {

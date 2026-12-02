@@ -1,0 +1,418 @@
+{
+ "built_at": "2026-12-02",
+ "datasets": {
+  "vama_reported": {
+   "start": "2015-01",
+   "end": "2026-10",
+   "months": 135,
+   "missing": [
+    "2016-07",
+    "2016-10",
+    "2017-06",
+    "2017-11",
+    "2018-07",
+    "2018-08",
+    "2022-07"
+   ],
+   "coverage_pct": 95.1
+  },
+  "vama_members": {
+   "start": "2020-12",
+   "end": "2026-10",
+   "months": 12,
+   "missing": [
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02"
+   ],
+   "coverage_pct": 16.9
+  },
+  "vama_ckd_cbu": {
+   "start": "2015-01",
+   "end": "2026-10",
+   "months": 117,
+   "missing": [
+    "2015-08",
+    "2016-01",
+    "2016-03",
+    "2016-07",
+    "2016-10",
+    "2017-06",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2019-11",
+    "2019-12",
+    "2020-12",
+    "2021-08",
+    "2021-10",
+    "2022-04",
+    "2022-07",
+    "2022-10",
+    "2023-02",
+    "2024-03",
+    "2025-03",
+    "2025-05",
+    "2026-08"
+   ],
+   "coverage_pct": 82.4
+  },
+  "hyundai": {
+   "start": "2018-10",
+   "end": "2026-09",
+   "months": 71,
+   "missing": [
+    "2018-11",
+    "2018-12",
+    "2019-01",
+    "2019-02",
+    "2019-05",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-03",
+    "2020-04",
+    "2020-07",
+    "2020-08",
+    "2020-10",
+    "2020-11",
+    "2021-04",
+    "2021-05",
+    "2022-04",
+    "2022-05",
+    "2022-07",
+    "2024-12",
+    "2025-10"
+   ],
+   "coverage_pct": 74.0
+  },
+  "vinfast": {
+   "start": "2021-02",
+   "end": "2026-10",
+   "months": 41,
+   "missing": [
+    "2021-04",
+    "2021-05",
+    "2022-04",
+    "2022-07",
+    "2022-09",
+    "2022-10",
+    "2022-12",
+    "2023-02",
+    "2023-06",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-03"
+   ],
+   "coverage_pct": 59.4
+  },
+  "brands_toyota": {
+   "start": "2024-01",
+   "end": "2026-10",
+   "months": 31,
+   "missing": [
+    "2025-05",
+    "2026-01",
+    "2026-02"
+   ],
+   "coverage_pct": 91.2
+  },
+  "hybrid_models": {
+   "start": "2024-01",
+   "end": "2026-10",
+   "months": 31,
+   "missing": [
+    "2025-05",
+    "2026-01",
+    "2026-02"
+   ],
+   "coverage_pct": 91.2
+  },
+  "import_units": {
+   "start": "2021-11",
+   "end": "2026-10",
+   "months": 47,
+   "missing": [
+    "2021-12",
+    "2022-01",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-12",
+    "2023-02",
+    "2023-11",
+    "2023-12",
+    "2024-10",
+    "2025-12"
+   ],
+   "coverage_pct": 78.3
+  },
+  "import_usd": {
+   "start": "2018-01",
+   "end": "2026-10",
+   "months": 106,
+   "missing": [],
+   "coverage_pct": 100.0
+  },
+  "production": {
+   "start": "2018-01",
+   "end": "2026-10",
+   "months": 105,
+   "missing": [
+    "2018-03"
+   ],
+   "coverage_pct": 99.1
+  }
+ },
+ "conflicts": [
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2016-06",
+   "sum": 33421,
+   "total": 24421,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2017-09",
+   "sum": 20011,
+   "total": 21216,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2019-09",
+   "sum": 37767,
+   "total": 27767,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_ckd_cbu",
+   "period": "2020-12",
+   "sum": 47865,
+   "total": 44978,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2020-12",
+   "sum": 47865,
+   "total": 44978,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-02",
+   "values": [
+    12939,
+    13585
+   ],
+   "chosen": 13585,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-08",
+   "values": [
+    7714,
+    8884
+   ],
+   "chosen": 7714,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-09",
+   "values": [
+    12296,
+    13537
+   ],
+   "chosen": 13537,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2025-07",
+   "sum": 32376,
+   "total": 31739,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2026-06",
+   "values": [
+    24356,
+    31104
+   ],
+   "chosen": 31104,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2026-06",
+   "sum": 21998,
+   "total": 31104,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "hyundai",
+   "period": "2023-07",
+   "values": [
+    3327,
+    4035
+   ],
+   "chosen": 4035,
+   "rule": "ưu tiên thông cáo Thành Công"
+  },
+  {
+   "dataset": "import_units",
+   "period": "2024-06",
+   "values": [
+    12901,
+    15890
+   ],
+   "chosen": 15890,
+   "rule": "ưu tiên bảng Hải quan"
+  },
+  {
+   "dataset": "import_units",
+   "period": "2025-03",
+   "values": [
+    21375,
+    21640
+   ],
+   "chosen": 21640,
+   "rule": "ưu tiên bảng Hải quan"
+  }
+ ],
+ "quarantine": [
+  {
+   "dataset": "hyundai",
+   "period": "2026-10",
+   "reason": "báo chí ghi hai số 3422 và 4322",
+   "source_url": "https://www.vietnamplus.vn/thi-truong-oto-giam-toc-trong-thang-10-cac-hang-tang-uu-dai-cuoi-nam-post1147700.vnp"
+  },
+  {
+   "dataset": "hyundai",
+   "period": "2024-12",
+   "reason": "67168 vượt 3 lần trung vị tháng lân cận (6518): khả năng là số lũy kế"
+  },
+  {
+   "dataset": "brands",
+   "period": "2025-05",
+   "reason": "bộ số theo hãng trùng y hệt 2025-01"
+  },
+  {
+   "dataset": "brands",
+   "period": "2026-01",
+   "reason": "hai nguồn tổng hợp ghi 01 và 02/2026 bằng nhau; báo chí dẫn VAMA 36.875 và 19.278 xe"
+  },
+  {
+   "dataset": "brands",
+   "period": "2026-02",
+   "reason": "hai nguồn tổng hợp ghi 01 và 02/2026 bằng nhau; báo chí dẫn VAMA 36.875 và 19.278 xe"
+  }
+ ],
+ "notes": [
+  "Toyota 2025-03: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-04: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-06: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-07: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-08: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-09: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-10: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-11: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-12: tổng các mẫu xe (cấp hãng không có trong nguồn)"
+ ],
+ "breaks": [
+  {
+   "period": "2017-01",
+   "note": "Báo chí dẫn số thành viên VAMA (2015–2016 là \"toàn thị trường\" theo VAMA)"
+  },
+  {
+   "period": "2025-04",
+   "note": "VAMA công bố \"toàn thị trường\": thành viên + xe nhập khẩu của hãng ngoài VAMA"
+  }
+ ]
+}
