@@ -162,24 +162,38 @@ const POLICY_SUBS = PANG ? [
 const POLICY = {k: 'policy', t: 'Chính sách', d: PANG ? 'CBPG cá tra theo doanh nghiệp → lịch POR, hoàng hôn → thuế Mỹ chung → IUU, MMPA; mỗi văn bản một mục.' : 'CBPG, CVD tôm → tổng thuế vào Mỹ → lịch POR → IUU, MMPA; mỗi văn bản một mục.',
   asof: [['văn bản', '@fr', '@legal']], inner: POLICY_SUBS};
 const INNER = new Set(POLICY_SUBS.map(s => s.k));
+// Cá tra (02/12/2026, người dùng: dữ liệu ít, tổ chức chưa ổn → làm lại theo luồng Điện): các module app/pang-*.js
+// tự tạo card + đăng ký câu hỏi qua PangKit.section(key, items); khóa: map, outlook, world, export, chain, policy:<k>, fin, listed.
+// Khóa nào chưa có câu hỏi thì giữ nội dung cũ.
+const REG = k => (PANG && window.PangKit?.sections?.[k]) || [];
+const pick = (k, old) => REG(k).length ? REG(k) : old;
+if (PANG) POLICY_SUBS.forEach(x => { if (REG('policy:' + x.k).length) x.items = REG('policy:' + x.k); });
+const PWORLD = {k: 'world', t: 'Thị trường thế giới', d: 'Cầu cá thịt trắng ở Mỹ, EU, Trung Quốc: nhập khẩu theo nước, giá nhập khẩu, cá cạnh tranh, vị thế cá tra Việt Nam.', items: REG('world')};
+const PEXPORT = {k: 'export', t: 'Xuất khẩu Việt Nam', d: 'Kim ngạch xuất khẩu cá tra theo tháng, theo thị trường, giá xuất khẩu và doanh nghiệp dẫn đầu.', items: REG('export')};
+const PCHAIN = {k: 'chain', t: 'Chuỗi cá tra', d: 'Đầu vào (giống, thức ăn) → Sản xuất (diện tích, sản lượng, giá cá nguyên liệu) → Đầu ra (giá xuất khẩu, chênh lệch sau nguyên liệu và thuế).',
+  flow: [['in', 'Đầu vào', 'Giống, thức ăn'], ['prod', 'Sản xuất', 'Nuôi, cá nguyên liệu'], ['out', 'Đầu ra', 'Giá bán, chênh lệch']], items: REG('chain')};
+const PANG_MT2 = [PWORLD, PEXPORT, PCHAIN.items.length ? PCHAIN : CHAIN].filter(x => x.items?.length);
 const TREE = {
   mt1: {title: 'Tổng quan ngành', subs: [
     {k: 'map', t: 'Bản đồ ngành', s: PANG ? 'Giống, thức ăn → nuôi → phi lê → xuất khẩu' : 'Thức ăn → tôm nuôi → chế biến → xuất khẩu', d: PANG ? 'Thức ăn và giống → vùng nuôi → chế biến phi lê → thị trường xuất khẩu; vị trí doanh nghiệp cá tra và ASM (thức ăn, sở hữu IDI).' : 'Thức ăn → tôm nuôi (hộ nuôi, một phần tự nuôi) → chế biến → thị trường xuất khẩu; đối thủ Ecuador, Ấn Độ và thuế Mỹ.', items: [
       {q: `Chuỗi ${NAME} đi từ đâu đến đâu, doanh nghiệp đứng ở khâu nào?`, id: 'sf-q-map', take: ['.research-roadmap', 'ts-01', '.fsv-flow']},
+      ...REG('map'),
     ]},
     {k: 'outlook', t: 'Triển vọng', s: 'Ba biến cần theo dõi', d: 'Ba biến cần theo dõi: số hoặc sự kiện gần nhất, hàm ý với doanh nghiệp, kỳ cần kiểm tiếp.', items: [
-      {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'sf-q-outlook', take: ['ts-05'], old: 'ts-02'},
+      ...pick('outlook', [{q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'sf-q-outlook', take: ['ts-05'], old: 'ts-02'}]),
     ]},
   ]},
-  mt2: {title: 'Bức tranh ngành', subs: [MARKET, CHAIN, POLICY]},
+  mt2: {title: 'Bức tranh ngành', subs: PANG && PANG_MT2.length ? [...PANG_MT2, POLICY] : [MARKET, CHAIN, POLICY]},
   mt14: {title: 'Tài chính ngành', subs: [
     {k: 'sector', t: 'Tài chính ngành', d: `Cộng gộp BCTC hợp nhất quý của rổ ${PANG ? 'cá tra (VHC, ANV, IDI) và ASM' : 'tôm (FMC, CMX, MPC)'}: kết quả, biên, đầu tư, dòng tiền, nợ, hiệu quả vốn.`, asof: [['BCTC', '@fin']], fin: true, items: [
       {q: PANG ? 'Biên gộp cá tra theo rổ mã đang mở rộng hay thu hẹp?' : 'Biên gộp tôm theo rổ mã đang mở rộng hay thu hẹp?', num: '1.7', id: 'sf-q-gm', meta: PANG ? '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp) · loại trùng ASM–IDI' : '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp)', take: ['ts-06']},
+      ...REG('fin'),
     ]},
     {k: 'listed', t: 'Doanh nghiệp niêm yết', d: 'So sánh tài chính, xu hướng theo quý, bộ lọc mã; kế hoạch và kết quả 2026; P/E rổ theo phiên.', asof: [['BCTC', '@cq'], ['P/E', '@pe']], items: [
       {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'sf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ · phạm vi hợp nhất hoặc thuộc cổ đông công ty mẹ theo định nghĩa nguồn', take: ['.financial-comparison']},
       {q: 'Doanh nghiệp đã đi được bao nhiêu so với kế hoạch 2026?', id: 'sf-q-plan', meta: 'tỷ đồng · kế hoạch cả năm so với kết quả 6T/2026 (lũy kế) trừ khi ghi khác', take: ['ts-60']},
       {q: 'Thị trường đang định giá rổ thủy sản ở mức nào?', id: 'sf-q-pe', meta: 'lần · rổ mã thủy sản theo dõi (cá tra và tôm, VNDirect) · theo phiên: nguồn chưa có P/E riêng từng ngành', take: ['ts-03']},
+      ...REG('listed'),
     ]},
     {k: 'valuation', t: 'Định giá', d: 'P/B so với ROE, biên gộp so với ROE, lợi suất lợi nhuận, P/E và EV/dòng tiền: từng mã so với rổ.', asof: [['P/E, P/B', '@val'], ['BCTC', '@fin']], valuation: true, items: []},
   ]},
@@ -188,7 +202,7 @@ const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['
 // Link cũ → [tab lớn, sub-tab]; khóa sub-tab của trang Thủy sản gộp cũ cũng đổi sang khóa mới.
 const ALIAS = {mt3: ['mt2', 'chain'], mt4: ['mt2', 'policy'], mt10: ['mt2', 'policy'], mt5: ['mt1'], mt6: ['mt14', 'listed'], mt8: ['mt1']};
 const SECTION = {policy: ['mt2', 'policy'], tax: ['mt2', 'policy'], trade: ['mt2', 'policy'], pangasius: ['mt2', 'chain'], shrimp: ['mt2', 'chain'], market: ['mt2', 'market'], finance: ['mt14', 'sector'], listed: ['mt14', 'listed'], valuation: ['mt14', 'valuation']};
-const SUBALIAS = {all: 'market', pang: 'chain', shrimp: 'chain', chain: 'chain'};
+const SUBALIAS = PANG && PANG_MT2.length ? {all: 'world', market: 'export', pang: 'chain', shrimp: 'chain', chain: 'chain'} : {all: 'market', pang: 'chain', shrimp: 'chain', chain: 'chain'};
 
 /* ---------- Phần dựng riêng ---------- */
 function shrimpOut() {
@@ -265,7 +279,7 @@ function briefScope() {
 /* ---------- Dựng ---------- */
 const TABS = {}, INNERTABS = [], used = new Set(), sparks = [];
 function take(sel) {
-  const n = /^ts-/.test(sel) ? block(sel) : $(sel);
+  const n = /^ts-/.test(sel) ? block(sel) : /^pg-/.test(sel) ? $(`[data-block-id="${sel}"]`) : $(sel);
   if (!n || used.has(n) || [...used].some(u => u.contains(n))) return null;
   used.add(n); n.hidden = false; n.classList.remove('sf-hidden-legacy');
   if (n.matches('.card') && (n.querySelector('table') && !n.querySelector('[id^="ch"]') || n.querySelectorAll('[id^="ch"]').length > 1)) n.classList.add('sf-wide');
@@ -371,6 +385,8 @@ function parkRest(nodes) {
   live.forEach(n => n.querySelectorAll('.supply-tabs,.pane-subtabs,.sectionhead').forEach(x => x.classList.add('sf-hidden-legacy')));
   const real = live.filter(n => [...n.querySelectorAll('[data-block-id]')].some(b => !used.has(b) && ![...used].some(u => u.contains(b))) || (n.matches('[data-block-id]') && !used.has(n)));
   if (!real.length) return;
+  // Cá tra (02/12/2026): bố cục mới chỉ còn chart — thẻ cũ không dùng thì bỏ hẳn, không gom vào mục "bố cục cũ".
+  if (PANG && PANG_MT2.length) { real.forEach(n => n.remove()); return; }
   const host = TABS.mt1[0].p, d = el('details', 'research-fold sf-rest of-rest');
   d.append(el('summary', '', 'Nội dung khác của bố cục cũ'));
   const box = el('div', 'research-detail'); real.forEach(n => { n.hidden = false; n.querySelectorAll('[hidden]').forEach(h => { if (h.matches('.supply-pane,.pane-subpane')) h.hidden = false; }); box.append(n); });

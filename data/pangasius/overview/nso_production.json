@@ -1,0 +1,26 @@
+{
+ "_note": "Sản lượng cá tra nuôi (Cục Thống kê, nghìn tấn) — chưa đủ chuỗi năm liền mạch (thiếu 2015–2018, 2020–2022, 2024) nên CHƯA vẽ trên trang. Số Bộ NN/VASEP khác số Thống kê (vd. 2025: 1,74 triệu tấn), không trộn hai nguồn.",
+ "records": [
+  {
+   "period": "2019",
+   "value_kt": 1519.2,
+   "yoy_pct": 6.9,
+   "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2019/12/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2019/",
+   "quote": "Tính chung cả năm sản lượng cá tra đạt 1.519,2 nghìn tấn, tăng 6,9% so với năm 2018."
+  },
+  {
+   "period": "2023",
+   "value_kt": 1752.2,
+   "yoy_pct": 2.8,
+   "url": "https://www.nso.gov.vn/?p=47522",
+   "quote": "sản lượng cá tra đạt 1.752,2 nghìn tấn, tăng 2,8% so với năm trước"
+  },
+  {
+   "period": "2025",
+   "value_kt": 1938.8,
+   "yoy_pct": 5.0,
+   "url": "https://www.nso.gov.vn/?p=59902",
+   "quote": "Sản lượng cá tra quý IV/2025 ước đạt 592,9 nghìn tấn, tăng 5,2% so với cùng kỳ năm trước. Tính chung năm 2025 ước đạt 1.938,8 nghìn tấn, tăng 5,0%."
+  }
+ ]
+}
