@@ -56,6 +56,17 @@ function chart(host, key, labels, series, o = {}) {
 const yoy = (vals, mode) => { const k = mode === 'y' ? 1 : 4; return vals.map((v, i) => i >= k && fin(v) && fin(vals[i - k]) && vals[i - k] !== 0 ? (v / Math.abs(vals[i - k]) - (vals[i - k] < 0 ? -1 : 1)) * 100 * (vals[i - k] < 0 ? -1 : 1) : null); };
 const yoyPct = (vals, mode) => { const k = mode === 'y' ? 1 : 4; return vals.map((v, i) => i >= k && fin(v) && fin(vals[i - k]) && vals[i - k] > 0 ? (v / vals[i - k] - 1) * 100 : null); };
 const endIdx = mode => mode === 'y' ? E.years.indexOf(D.periods[S.end].slice(0, 4)) - (D.periods[S.end].endsWith('Q4') ? 0 : 1) : S.end;
+// Tập doanh nghiệp cố định cho chart tổng theo thời gian (03/12/2026): LCTT quý nhiều mã trống trước 2024, cộng tập thay đổi làm chart hổng/nhảy bậc.
+// Chọn kỳ bắt đầu xa nhất mà tập mã có số liên tục tới kỳ mới nhất vẫn chiếm ≥ 80% quy mô (chỉ tiêu đầu) của kỳ mới nhất; mã thiếu số giữa chừng bị loại khỏi cả chart.
+function fixedSet(ms, x, mode) {
+  const pv = Object.fromEntries(ms.map(m => [m, E.per(m, x, mode)])), L = E.labels(mode), n = L.length, ok = (t, i) => ms.every(m => fin(pv[m][t][i]));
+  let end = n - 1; while (end >= 0 && !x.some(t => ok(t, end))) end--;
+  if (end < 0) return {set: [], start: 0, end, mask: v => v.map(() => null), note: ''};
+  const last = x.filter(t => ok(t, end)), w = t => Math.abs(pv[ms[0]][t][end]), W0 = last.reduce((a, t) => a + w(t), 0) || 1;
+  let start = end, set = last;
+  for (let s = end - 1; s >= 0; s--) { const k = last.filter(t => { for (let i = s; i <= end; i++) if (!ok(t, i)) return false; return true; }); if (k.reduce((a, t) => a + w(t), 0) / W0 < 0.8) break; start = s; set = k; }
+  return {set, start, end, mask: v => v.map((y, i) => i >= start && i <= end ? y : null), note: `cùng tập ${set.length}/${x.length} doanh nghiệp có đủ số liên tục từ ${qLabel(L[start])}`};
+}
 const covNote = (cov, n, i) => `phủ ${fin(cov?.[i]) ? cov[i] : 0}/${n} doanh nghiệp kỳ chốt`;
 const share = (groups, i) => { const tot = groups.reduce((a, g) => a + (fin(g.values[i]) ? g.values[i] : 0), 0); return groups.map(g => fin(g.values[i]) && tot ? g.values[i] / tot * 100 : null); };
 
@@ -207,9 +218,10 @@ function s73() {
   const c1 = card('dien-fin-capex', 'CAPEX toàn ngành theo nhóm nguồn (tỷ đồng)', 'Tiền chi mua sắm, xây dựng TSCĐ (LCTT) · quy mô, so cùng kỳ, tỷ trọng'); let v1 = 'abs';
   seg(c1, 'Cách xem', [['abs', 'Giá trị'], ['yoy', 'So cùng kỳ (%)'], ['share', 'Tỷ trọng (%)']], () => v1, k => { v1 = k; draw1(); });
   // Tỷ trọng chia cho CAPEX toàn ngành (mọi nhóm nguồn), để chọn một nhóm không thành 100% (03/12/2026).
-  function draw1() { const b = E.byGroup('capex', sel(), S.mode), all = E.byGroup('capex', E.tickersOf(D.groups.map(g => g.id)), S.mode), tot = all.labels.map((_, i) => all.groups.reduce((a, g) => a + (fin(g.values[i]) ? g.values[i] : 0), 0));
-    chart(c1.host, 'dien-fin-capex-' + v1, b.labels, b.groups.map(g => ({name: g.label, color: g.color, values: v1 === 'abs' ? g.values : v1 === 'yoy' ? (E.growth('capex', sel(), S.mode).groups.find(z => z.id === g.id)?.values || []) : g.values.map((v, i) => fin(v) && tot[i] ? v / tot[i] * 100 : null)})), {unit: v1 === 'abs' ? 'tỷ đ' : '%', digits: v1 === 'abs' ? 0 : 1, native: v1 === 'yoy' ? 'line' : 'stack', stackable: v1 !== 'yoy', zeroBase: v1 !== 'yoy'});
-    foot(c1, `CAPEX tiền mặt ${modeName(S.mode)}; không gồm tăng tài sản do M&A, lãi vay vốn hóa chưa tách; LCTT quý dùng từ năm khớp số năm`); }
+  function draw1() { const F = v1 === 'share' ? fixedSet(['capex'], E.tickersOf(D.groups.map(g => g.id)), S.mode) : fixedSet(['capex'], sel(), S.mode), cur = F.set.filter(t => sel().includes(t));
+    const b = E.byGroup('capex', v1 === 'yoy' ? sel() : cur, S.mode), all = E.byGroup('capex', F.set, S.mode), tot = all.labels.map((_, i) => all.groups.reduce((a, g) => a + (fin(g.values[i]) ? g.values[i] : 0), 0));
+    chart(c1.host, 'dien-fin-capex-' + v1, b.labels, b.groups.map(g => ({name: g.label, color: g.color, values: v1 === 'abs' ? F.mask(g.values) : v1 === 'yoy' ? (E.growth('capex', sel(), S.mode).groups.find(z => z.id === g.id)?.values || []) : F.mask(g.values.map((v, i) => fin(v) && tot[i] ? v / tot[i] * 100 : null))})), {unit: v1 === 'abs' ? 'tỷ đ' : '%', digits: v1 === 'abs' ? 0 : 1, native: v1 === 'yoy' ? 'line' : 'stack', stackable: v1 !== 'yoy', zeroBase: v1 !== 'yoy'});
+    foot(c1, `CAPEX tiền mặt ${modeName(S.mode)}${v1 !== 'yoy' && F.note ? '; ' + F.note + (v1 === 'share' ? ' (mẫu số toàn ngành)' : '') : ''}; không gồm tăng tài sản do M&A, lãi vay vốn hóa chưa tách; LCTT quý dùng từ năm khớp số năm`); }
   renders.push(draw1);
   // Chart 2: cường độ đầu tư
   const c2 = card('dien-fin-intensity', 'Cường độ đầu tư', 'CAPEX/khấu hao (đường 1 lần), CAPEX/doanh thu, CAPEX/tổng tài sản bình quân, CAPEX/CFO'); let g2 = 'all'; const p2 = groupPicker(c2, () => g2, (v, q) => { g2 = v; if (!q) draw2(); });
@@ -228,9 +240,9 @@ function s73() {
   // Chart "Hình thành tài sản: XDCB dở dang, TSCĐ và khấu hao" bỏ 25/11/2026 theo yêu cầu người dùng.
   // Chart 5: tài trợ CAPEX
   const c5 = card('dien-fin-funding', 'CAPEX được tài trợ bằng nguồn nào? (tỷ đồng)', 'CFO, CAPEX, FCF, vay nợ ròng, vốn góp bằng tiền, cổ tức đã trả · và CFO/CAPEX');
-  function draw5() { const x = sel(), mode = S.mode === 'q' ? 'ttm' : S.mode, L = E.labels(mode), T = m => E.total(m, x, mode).values, cr = E.ratio({m: 'cfo'}, {m: 'capex'}, x, mode).values;
+  function draw5() { const mode = S.mode === 'q' ? 'ttm' : S.mode, F = fixedSet(['cfo', 'capex'], sel(), mode), x = F.set, L = E.labels(mode), T = m => F.mask(E.total(m, x, mode).values), cr = E.ratio({m: 'cfo'}, {m: 'capex'}, x, mode).values;
     chart(c5.host, 'dien-fin-funding', L, [{name: 'CFO', color: LINE[0], values: T('cfo')}, {name: 'CAPEX', color: LINE[2], values: T('capex').map(v => fin(v) ? -v : null)}, {name: 'FCF', color: LINE[1], values: T('fcf')}, {name: 'Vay nợ ròng', color: LINE[3], values: T('net_borrow')}, {name: 'Vốn góp bằng tiền', color: LINE[5], values: T('equity_raised')}, {name: 'Cổ tức đã trả', color: LINE[4], values: T('dividends').map(v => fin(v) ? -v : null)}], {unit: 'tỷ đ', native: 'bar'});
-    foot(c5, `${mode === 'y' ? 'năm' : 'TTM'}; FCF = CFO − CAPEX tiền mặt; CAPEX và cổ tức vẽ số âm (tiền ra); không phải toàn bộ biến động tiền (còn đầu tư tài chính, tỷ giá…)`); }
+    foot(c5, `${mode === 'y' ? 'năm' : 'TTM'}${F.note ? '; ' + F.note : ''}; FCF = CFO − CAPEX tiền mặt; CAPEX và cổ tức vẽ số âm (tiền ra); không phải toàn bộ biến động tiền (còn đầu tư tài chính, tỷ giá…)`); }
   renders.push(draw5);
   // Chart "Mức hao mòn kế toán của nền tài sản" bỏ 25/11/2026 theo yêu cầu người dùng.
   // Chart "Vốn mới đang vào đâu so với nơi tạo lợi nhuận và dòng tiền?" bỏ 25/11/2026 theo yêu cầu người dùng.
