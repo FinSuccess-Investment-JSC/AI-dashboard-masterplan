@@ -73,10 +73,12 @@ const PICT = [
     {q: 'Chênh lệch tôn lạnh − HRC đang nới hay hẹp lại?', id: 'th-q-coat-sp', take: ['th-42']},
     {q: 'Mỹ còn nhập bao nhiêu tôn mạ Việt Nam?', id: 'th-q-us', take: ['th-32']},
   ]},
+  // 02/12/2026: 05 Chính sách (flow Điện: 3 nhóm → module = câu hỏi + nhận định có số + chart); app/steel-policy.js dựng vào #steel-policy.
+  {k: 'policy', t: 'Chính sách', goal: 'Phòng vệ thương mại trong nước, rào cản ở thị trường xuất khẩu, cầu nội địa: chính sách đánh vào doanh thu, biên và sản lượng từng nhóm sản phẩm.', flow: [], items: [{raw: '#steel-policy'}]},
 ];
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 // 28/11/2026: bỏ tab Chính sách (người dùng yêu cầu); link cũ #mt4 về Tổng quan. Thẻ th-50, th-51, th-52 nằm lại trong pane ẩn.
-const ALIAS = {mt3: 'mt2', mt6: 'mt14', mt4: 'mt1'};
+const ALIAS = {mt3: 'mt2', mt6: 'mt14', mt4: 'mt2'};  // 02/12/2026: #mt4 (Policy cũ) → Bức tranh ngành › 05 Chính sách (?sub=policy)
 // Khóa sub-tab cũ theo tab lớn. Tài chính ngành: total/compare (bản 27/11) → fin/companies (tên khóa như Điện ?fin=).
 const SUBALIAS = {mt2: {input: 'all', trade: 'all', flat: 'coat', margin: 'hrc'}, mt14: {total: 'fin', sector: 'fin', compare: 'companies', dn: 'companies'}};
 const subKey = (key, sub) => (SUBALIAS[key] || {})[sub] || sub;
@@ -281,9 +283,10 @@ function buildPicture() {
     if (g.children.length) { g.style.setProperty('--pp-n', Math.min(4, g.children.length)); p.append(g); }
     const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
     bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#th-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
-    p.append(bar);
+    if (s.flow.length) p.append(bar);
     let qn = 0;
     s.items.forEach(it => {
+      if (it.raw) { const n = take(it.raw); if (n) p.append(n); return; }
       if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `th-st-${s.k}-${f[0]}`; p.append(h); return; }
       if (it.link) { const [href, k, t, sub] = it.link; const a = el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sub)}</span>`); a.href = href; p.append(a); return; }
       const grid = el('div', 'pp-main th-grid'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
@@ -366,6 +369,7 @@ function nav(finHost) {
   const bar = $('.majortabbtn')?.parentElement; if (!bar) return;
   bar.replaceChildren();
   const select = (key, hash) => {
+    if (key === 'mt4' && TABS.mt2) open('mt2', 'policy', false);
     key = ALIAS[key] || key; if (!ROUTES.some(r => r[0] === key)) key = 'mt1';
     $$('.majorpane').forEach(p => { const on = p.dataset.tab === key; p.hidden = !on; p.classList.toggle('active', on); });
     [...bar.children].forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
