@@ -322,3 +322,28 @@ body[data-sector=power] .thesis-limitation,body[data-sector=power] .thesis-assum
 .ov-plantmap .pm-side{margin-top:10px;max-height:none}
 @media (max-width:980px){.pm-maps{grid-template-columns:minmax(0,1fr)}.pm-mbox .pm-map{height:420px}}
 
+/* 02/12/2026 · Tổng quan ngành: sơ đồ 0.1 ba tầng (doanh nghiệp trên nút phát điện), chuỗi giá trị 0.2 bốn công đoạn, bảng màu chung */
+.vm-k-dispatch,.vz-k-dispatch{border-top-color:#8c6a2e!important}.vm-l-d{stroke:#8c6a2e!important}.vm-ld{fill:#6e5323!important}.vm-node.vm-dis rect{stroke:#8c6a2e}
+.vm-tl{text-anchor:start!important;font-size:13px}.vm-sr{text-anchor:end!important;font-weight:600}
+.vm-chip rect{fill:#fff;stroke:#c9cfdd;stroke-width:1}.vm-chip text{font:700 9.5px Inter,sans-serif;fill:#1D2678;text-anchor:middle}.vm-more{font:600 10px Inter,sans-serif;fill:var(--muted,#7a8399)}
+.vm-thin{stroke-width:1.4!important}.vm-priv{stroke-width:1.6!important;stroke-dasharray:none}.vm-lp{fill:#4a5168}
+.vm-l-e{stroke:#5f7a8c;stroke-width:1.6;fill:none}.vm-le{fill:#5f7a8c;font-size:10px}.vm-node.vm-epc rect{fill:color-mix(in srgb,#5f7a8c 8%,var(--card,#fff));stroke:#5f7a8c}
+.vm-node.vm-grid rect{fill:color-mix(in srgb,#5f7a8c 6%,var(--card,#fff));stroke:#9fb0bd}.vm-per{margin-left:auto;align-self:center;font-size:11.5px;color:var(--muted,#7a8399)}
+.vm-off-physical .vm-phy .vm-l-p{opacity:.08}
+/* 0.2: bốn công đoạn, ô số ngang, hai biểu đồ song song, doanh nghiệp một dòng */
+.ov-tech .vz-take{display:none}
+.vt-hk{display:flex;gap:8px;flex-wrap:wrap}.vt-hk>span{display:flex;flex-direction:column;font-size:11px;color:var(--muted,#7a8399);border:1px solid var(--line,#e3e7f0);border-radius:9px;padding:4px 10px}.vt-hk b{font-size:16px;color:var(--ink,#1a1f36);font-variant-numeric:tabular-nums}.vt-hk small{font-size:10.5px}
+.vt-stages{list-style:none;margin:4px 0 12px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.vt-stages li{display:flex;align-items:stretch;min-width:0}.vt-arr{align-self:center;padding:0 8px;color:#9AA3BD;font-weight:700}
+.vt-sg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid color-mix(in srgb,var(--c) 45%,#d6dbe8);border-radius:10px;padding:8px 10px;background:var(--card,#fff);cursor:pointer;font:inherit;color:var(--ink,#1a1f36)}
+.vt-sg small{font:700 10px Inter,sans-serif;color:var(--muted,#7a8399);letter-spacing:.05em}.vt-sg b{font-size:13px}.vt-sg span{font-size:11px;color:var(--muted,#7a8399);line-height:1.3}
+.vt-sg.on{border-color:var(--c);background:color-mix(in srgb,var(--card,#fff) 86%,var(--c) 14%);box-shadow:inset 0 -3px 0 var(--c)}
+.vt-sg:disabled{cursor:default;opacity:.45;border-style:dashed}.vt-sg:not(:disabled):hover{border-color:var(--c)}
+.vt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.vt-k{border:1px solid var(--line,#e3e7f0);border-radius:9px;padding:6px 10px;background:var(--card,#fff);min-width:0}.vt-k span{display:block;font-size:11px;color:var(--muted,#7a8399)}
+.vt-k b{display:block;font-size:17px;color:#1D2678;font-variant-numeric:tabular-nums;line-height:1.25}.vt-k b small{font-size:11px;font-weight:600;color:var(--muted,#7a8399)}.vt-k em{display:block;font-style:normal;font-size:10.5px;color:var(--muted,#7a8399)}
+.vt-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vt-charts.one{grid-template-columns:minmax(0,1fr)}.vt-charts .vz-fig{margin:0}
+.vt-co{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#e3e7f0)}.vt-co>span:first-child{font:700 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#7a8399);margin-right:4px}
+.vt-method{margin-top:8px;font-size:12.5px}.vt-method summary{cursor:pointer;color:var(--ink2,#3b4256);font-weight:600}.vt-method dl{display:grid;grid-template-columns:150px 1fr;gap:4px 10px;margin:8px 0}.vt-method dt{color:var(--muted,#7a8399)}.vt-method dd{margin:0}
+@media (max-width:900px){.vt-charts{grid-template-columns:minmax(0,1fr)}.vt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.vt-stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:8px}.vt-stages li:nth-child(3) .vt-arr{display:none}}
+
