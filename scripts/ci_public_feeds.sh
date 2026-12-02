@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Danh sách nguồn công khai của dashboard ngành, dùng cho .gitlab-ci.yml.
+# Bản chép từ bước "Refresh public sector commodities…" trong .github/workflows/refresh-data.yml:
+# sửa một bên thì sửa cả bên kia (đến khi tắt GitHub Actions).
+# SLOT=am (07:30) | pm (15:30). Lỗi từng nguồn không chặn lượt chạy.
+python scripts/fetch_nso.py --recent 70 || true
+python scripts/fetch_customs.py --recent 45 || true
+python scripts/fetch_shfe.py || true
+python scripts/fetch_hnx_yield.py || true
+python scripts/fetch_cbonds.py || true
+python scripts/fetch_markets.py || true
+python scripts/fetch_shipping_daily.py || true
+python scripts/fetch_sbv.py || true
+python scripts/fetch_fia.py || true
+python scripts/fetch_sxd_hanoi.py || true
+python scripts/fetch_vfa_rice.py || true
+python scripts/fetch_vasep_prices.py || true
+python scripts/fetch_drewry_wci.py || true
+python scripts/fetch_portwatch_ports.py || true
+python scripts/fetch_fbx.py || true
+python scripts/fetch_fao_fpma.py || true
+python scripts/fetch_usda_psd_coffee.py || true
+python scripts/fetch_federal_register.py || true
+python scripts/fetch_fred_pop65.py || true
+python scripts/fetch_realestate_backlog.py --sector realestate || true
+python scripts/fetch_realestate_backlog.py --sector construction || true
+if [ "$(date -u +%u)" = "1" ] && [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py --page-size 5000 || true; fi
+python scripts/build_pharma_extra.py || true
+python scripts/build_sector_public.py
+python scripts/fetch_bizmap.py || true
+python scripts/build_oil_public.py || true
+python scripts/build_plastic_prices.py || true
+python scripts/fetch_hog_prices.py || true
+python scripts/fetch_pinksheet.py || true
+python scripts/build_livestock_public.py || true
+python scripts/fetch_agri_pinksheet.py || true
+python scripts/fetch_agri_customs.py --recent 60 || true
+python scripts/fetch_agri_financials.py || true
+python scripts/build_agri.py || true
+python scripts/build_agri_news.py || true
+python scripts/fetch_public_fs.py && python scripts/build_company_quarterly.py
+python scripts/fetch_power_financials.py && python scripts/build_power_financials.py || true
+python scripts/fetch_kcn_financials.py && python scripts/build_kcn_financials.py || true
+python scripts/fetch_xd_financials.py && python scripts/build_xd_financials.py || true
+python scripts/fetch_telecom_financials.py && python scripts/build_telecom_financials.py || true
+python scripts/fetch_oil_financials.py && python scripts/build_oil_financials.py || true
+python scripts/fetch_textile_financials.py && python scripts/build_textile_financials.py || true
+python scripts/fetch_sugar_financials.py && python scripts/build_sugar_financials.py || true
+python scripts/fetch_steel_financials.py && python scripts/build_steel_financials.py || true
+python scripts/fetch_pharma_financials.py && python scripts/build_pharma_financials.py || true
+python scripts/fetch_livestock_financials.py && python scripts/build_livestock_financials.py || true
+python scripts/fetch_re_financials.py && python scripts/build_re_financials.py || true
+python scripts/fetch_retail_financials.py && python scripts/build_retail_financials.py || true
+python scripts/fetch_seafood_financials.py && python scripts/build_seafood_financials.py || true
+python scripts/fetch_beer_financials.py && python scripts/build_beer_financials.py || true
+python scripts/fetch_dairy_financials.py && python scripts/build_dairy_financials.py || true
+python scripts/fetch_plastic_financials.py && python scripts/build_plastic_financials.py || true
+python scripts/fetch_auto_financials.py && python scripts/build_auto_model.py && python scripts/build_auto_financials.py || true
+python scripts/build_aviation_data.py || true
+python scripts/fetch_aviation_financials.py && python scripts/build_aviation_financials.py || true
+python scripts/build_aviation_valuation.py || true
+python scripts/fetch_telecom_benchmarks.py && python scripts/build_telecom_industry.py || true
+# Cao su (01/12/2026): giá ngày ARBC (2 tháng gần nhất), SHFE/INE, World Bank, tỷ giá; BCTC 13 mã; Brent ngày lấy từ data/daily-data.js
+python scripts/fetch_rubber_markets.py --arbc-recent 2 || true
+python scripts/fetch_rubber_financials.py || true
+python scripts/build_rubber.py || true
