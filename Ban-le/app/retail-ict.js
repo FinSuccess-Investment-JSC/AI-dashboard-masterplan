@@ -92,12 +92,17 @@ function render() {
     host.querySelector('.ict-mk').innerHTML = donut(rows.map(m => ({name: m.entity, pct: m.value, color: BC[m.entity] || GREY, title: tip(m)})), per, '') + ``;
   }));
   const card = host.closest('.card');
-  if (card && !card.querySelector(':scope>.pw-src')) {
+  const existingSource = card?.querySelector(':scope>.pw-src');
+  const attribution = 'Finsuccess tổng hợp' + (M.some(m => ['preliminary', 'estimated', 'implied', 'unverified'].includes(m.data_status)) ? ' và ước tính' : '');
+  if (existingSource) {
+    if (!existingSource.textContent.includes(attribution)) existingSource.append('; ' + attribution);
+    existingSource.dataset.tidied = existingSource.innerHTML;
+  } else if (card) {
     // Nhãn nguồn gọn: một tên mỗi nhà xuất bản (link bài đầu tiên); link chi tiết từng số ở bảng Chi tiết dữ liệu và tooltip.
     const short = n => n.split(' – ')[0].split(' (')[0].replace(/^VnEconomy.*/, 'VnEconomy').replace(/ qua VnEconomy$/, '');
     const used = [...M.filter(m => m.data_status !== 'unavailable').reduce((mp, m) => { const k = short(m.source_name); if (!mp.has(k) || (!mp.get(k) && m.source_url)) mp.set(k, m.source_url); return mp; }, new Map()).entries()];
     const n = document.createElement('div'); n.className = 'pw-src';
-    n.innerHTML = 'Nguồn: ' + used.map(([name, url]) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)).join('; ') + '; Finsuccess tổng hợp' + (M.some(m => ['preliminary', 'estimated', 'implied', 'unverified'].includes(m.data_status)) ? ' và ước tính' : '');
+    n.innerHTML = 'Nguồn: ' + used.map(([name, url]) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)).join('; ') + '; ' + attribution;
     n.dataset.tidied = n.innerHTML; card.append(n);
   }
   // Bảng chi tiết (nút "Chi tiết dữ liệu"): đủ metadata từng chỉ tiêu.
