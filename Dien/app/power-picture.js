@@ -502,7 +502,8 @@ function build() {
   const keep = {daily: tile('#kpi-daily'), ytd: tileByLabel(/Lũy kế/), pmax: tile('#kpi-pmax'), tariff: tileByLabel(/bán lẻ/i), oni: tileByLabel(/ONI/), coal: tileByLabel(/Newcastle/)};
   const C = id => block(id), H2 = hostId => cardOf(hostId);
   // Card dời từ Chủ đề nóng (pipeline, thiếu hụt): để lại liên kết ở chỗ cũ.
-  const moved = ['dien-24', 'dien-25'].map(id => { const c = C(id); if (!c) return null; const note = el('div', 'card pp-moved', `<div class="chart-title">${esc(c.querySelector('.chart-title')?.textContent || '')}</div><p class="research-caption">Biểu đồ đã chuyển sang <a href="?section=system#mt2" data-pp-go="system">Bức tranh ngành › Toàn hệ thống</a>.</p>`); c.before(note); return c; });
+  { const d25 = C('dien-25'); if (d25) { d25.hidden = true; d25.classList.add('pp-old'); } }  // chart thiếu hụt (1.10) bỏ 03/12/2026
+  const moved = ['dien-24'].map(id => { const c = C(id); if (!c) return null; const note = el('div', 'card pp-moved', `<div class="chart-title">${esc(c.querySelector('.chart-title')?.textContent || '')}</div><p class="research-caption">Biểu đồ đã chuyển sang <a href="?section=system#mt2" data-pp-go="system">Bức tranh ngành › Toàn hệ thống</a>.</p>`); c.before(note); return c; });
 
   if (head) head.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn hệ thống → thủy điện → nhiệt điện than → nhiệt điện khí → gió & mặt trời → chính sách. Mỗi loại nguồn đi theo luồng đầu vào → sản xuất → đầu ra. Toàn cảnh ngành: <a href="?ov=map#mt1" data-ov-go="map">← Tổng quan ngành</a>.</p></div>`;
   const nav = el('div', 'pp-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Nhóm câu hỏi phân tích');
@@ -650,6 +651,13 @@ function build() {
   const fuelTile = (label, v, U) => v != null && U ? kpi({label: label + ' · ' + ml(U.period), value: nf(v, 0), unit: 'đ/kWh', delta: `FMP cùng tháng ${nf(U.fmp, 0)} đ/kWh`, cls: 'pp-neutral', sub: 'giá tham chiếu × suất hao nhiệt × tỷ giá'}) : null;
 
   // 01 Toàn hệ thống: nhu cầu → huy động → khí hậu → giá điện → công suất & quy hoạch.
+  // 03/12/2026 theo yêu cầu người dùng: cơ cấu nguồn ngày gần nhất thành thanh ngang đầu tab Toàn hệ thống.
+  const mixToday = CB('dien-mix-today'); if (mixToday) { mixToday.classList.add('pp-mix-top'); tabs.system.append(mixToday); }
+  // Đóng góp vào thay đổi sản lượng: thu gọn, vào chỗ cũ của cơ cấu nguồn ngày (bên trái "Sản lượng tăng chủ yếu từ nguồn nào?").
+  const contrib = CB('dien-pp-contrib'), src11 = CB('dien-11-sources');
+  const mixW = CB('dien-pp-mix')?.closest('.pp-main'), subst = CB('dien-pp-subst');
+  if (mixW && subst) { const w = subst.parentElement, nw = el('div', 'pp-main'); nw.append(subst); mixW.after(nw); if (w && !w.children.length) w.remove(); }
+  if (contrib && src11 && mixToday) { const wrap = contrib.parentElement; contrib.classList.add('pp-compact'); src11.before(contrib); if (wrap && !wrap.children.length) wrap.remove(); }
   strip2('system', T.demand);
   const typeCards = ['dien-07', 'dien-07-coal', 'dien-07-gas', 'dien-07-renewables'].map(CB);
   const coalIn = [CB('fast-price'), CB('dien-12'), CB('dien-pp-fuel')], gasIn = CB('dien-13'), pipe = CB('dien-pp-pipeline-cod');
@@ -658,7 +666,7 @@ function build() {
   grp('system', 'Huy động theo nguồn'); put('system', [QP('dispatch-system'), QP('dispatch-why')]);
   grp('system', 'Khí hậu'); put('system', [QP('hydro-climate')]);
   grp('system', 'Giá điện'); put('system', [QP('econ-prices'), QP('econ-retail')]);
-  grp('system', 'Công suất & quy hoạch'); put('system', [QP('supply-cap'), QP('supply-pipe'), QP('supply-gap')]);
+  grp('system', 'Công suất & quy hoạch'); put('system', [QP('supply-cap'), QP('supply-pipe')]);  // 1.10 "Nếu dự án tiếp tục chậm, thiếu hụt lớn đến đâu?" bỏ 03/12/2026 theo yêu cầu người dùng
   const pipePanel = tabs.system.querySelector('#pp-supply-pipe');
   if (pipePanel) { const d24 = pipePanel.querySelector('[data-block-id="dien-24"]'); if (d24) { pipePanel.querySelector('h3').textContent = 'Dự án nguồn điện trong quy hoạch đang ở giai đoạn nào?'; pipePanel.querySelector('.pp-sup1')?.classList.add('pp-main'); } else pipePanel.remove(); }
 
