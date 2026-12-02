@@ -235,10 +235,11 @@ def main():
     seed = {'2021': 2492372, '2022': 3003160, '2023': 2516212, '2024': 2653607, '2025': 2615057}
     seedq = {'2026-Q1': 729121, '2026-Q2': 638431, '2026-Q3': 686661}
     checks = [{'k': k, 'want': v, 'got': vamm['y'].get(k)} for k, v in seed.items()] + [{'k': k, 'want': v, 'got': vamm['q'].get(k)} for k, v in seedq.items()]
-    checks.append({'k': 'Honda 2024 (cả năm công bố)', 'want': 2147025, 'got': honda['year'].get('2024')})
-    h24 = [f'2024-{i:02d}' for i in range(1, 13)]
-    checks.append({'k': 'Honda 2024 (cộng 12 tháng)', 'want': 2147025, 'got': sum(honda['m'][p] for p in h24) if all(p in honda['m'] for p in h24) else None,
-                   'derived': [p for p in h24 if honda['m_src'].get(p) == 'cum']})
+    # Honda: tổng 12 tháng (kể cả tháng suy) so với số cả năm Honda công bố; năm có tháng suy từ chính số năm thì không độc lập.
+    for y, v in honda['year'].items():
+        ms = [f'{y}-{i:02d}' for i in range(1, 13)]
+        checks.append({'k': f'Honda {y} cộng 12 tháng', 'want': v, 'got': sum(honda['m'][p] for p in ms) if all(p in honda['m'] for p in ms) else None,
+                       'derived': [p for p in ms if honda['m_src'].get(p) == 'cum']})
     cov = {'built_at': out['built_at'], 'checks': checks, 'conflicts': conflicts, 'notes': notes,
            'counts': {'vamm_q': len(vamm['q']), 'honda_m': len(honda['m']), 'honda_m_from_cum': sum(1 for v in honda['m_src'].values() if v == 'cum'),
                       'honda_exp': len(honda['exp']), 'honda_auto': len(honda['auto']), 'vinfast_global_q': len(vf['global_q']), 'vinfast_vn': len(vf['vn']),

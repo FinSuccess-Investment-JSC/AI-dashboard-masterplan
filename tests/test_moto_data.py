@@ -19,6 +19,13 @@ class MotoDataTest(unittest.TestCase):
         for k, v in {'2026-Q1': 729121, '2026-Q2': 638431, '2026-Q3': 686661}.items():
             self.assertEqual(q[k], v, k)
 
+    def test_honda_months_match_calendar_year(self):
+        h = self.d['honda']
+        for y, v in h['year'].items():
+            ms = [f'{y}-{i:02d}' for i in range(1, 13)]
+            if all(p in h['m'] for p in ms):
+                self.assertEqual(sum(h['m'][p] for p in ms), v, y)
+
     def test_no_zero_fill(self):
         for name in ('q', 'y'):
             self.assertTrue(all(v and v > 0 for v in self.d['vamm'][name].values()))
