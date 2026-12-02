@@ -96,7 +96,8 @@ def build(seed_path=SEED, raw_dir=RAW, out=OUT, daily_path=DAILY_SEED):
             seen.add((name, day))
             requested = datetime.fromisoformat(day + 'T00:00:00+07:00')
             observed_at = datetime.fromisoformat(obs['evn_time'])
-            if abs((observed_at-requested).total_seconds()/3600) > 2 or abs(obs['offset_hours'] - (observed_at-requested).total_seconds()/3600) > 0.001:
+            off = (observed_at-requested).total_seconds()/3600  # 00h ±2 giờ, hoặc số báo muộn hơn trong cùng ngày (hồ báo một lần/ngày)
+            if off < -2 or off >= 24 or abs(obs['offset_hours'] - (observed_at-requested).total_seconds()/3600) > 0.001:
                 raise ValueError(f'Invalid EVN timestamp: {name} {day}')
             key = (name, ym)
             if key not in target:

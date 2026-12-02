@@ -1,7 +1,7 @@
 {
   "source_url": "https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx",
   "requested_date": "2026-11-30",
-  "captured_at": "2026-12-02T09:07:25.304607+07:00",
+  "captured_at": "2026-12-02T14:57:09.388849+07:00",
   "rows": [
     {
       "reservoir": "A Vương",
@@ -94,7 +94,7 @@
       "generation": 232.0
     },
     {
-      "reservoir": "Ialy và Ialy mở rộng",
+      "reservoir": "Ialy",
       "region": "Tây Nguyên",
       "evn_time": "2026-11-29T23:00:00+07:00",
       "offset_hours": -1.0,
@@ -182,6 +182,16 @@
       "inflow": 412.0,
       "spill": 0.0,
       "generation": 490.0
+    },
+    {
+      "reservoir": "Sê San 4",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-11-30T23:00:00+07:00",
+      "offset_hours": 23.0,
+      "level": 214.31,
+      "inflow": 220.0,
+      "spill": 0.0,
+      "generation": 220.0
     },
     {
       "reservoir": "Sông Ba Hạ",
