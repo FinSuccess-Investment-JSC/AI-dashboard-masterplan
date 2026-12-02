@@ -64,3 +64,4 @@ python scripts/fetch_telecom_benchmarks.py && python scripts/build_telecom_indus
 python scripts/fetch_rubber_markets.py --arbc-recent 2 || true
 python scripts/fetch_rubber_financials.py || true
 python scripts/build_rubber.py || true
+python scripts/build_rubber_policy.py || true   # dựng lại sau số cao su mới, nếu không test_rubber_policy lệch (lỗi 02/12/2026)
