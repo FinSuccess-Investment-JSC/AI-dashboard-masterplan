@@ -1,7 +1,6 @@
-/* Viễn thông · Tổng quan ngành › Bản đồ ngành (30/11/2026): 3 module
+/* Viễn thông · Tổng quan ngành › Bản đồ ngành (30/11/2026; 02/12 bỏ mục mô hình kinh doanh): 2 module
    0.1 Bản đồ hệ sinh thái (khâu × doanh nghiệp, dòng dịch vụ / dòng tiền, khung chi tiết bên phải, ngăn kéo trên điện thoại)
-   0.2 Mô hình kinh doanh (Di động · Internet cố định · TowerCo · Xây lắp · Vận hành khai thác; mỗi mô hình một hình SVG + công thức + KPI + biến số)
-   0.3 Ma trận mức liên quan (doanh nghiệp × yếu tố ngành; bấm ô xem chuỗi truyền dẫn).
+   0.2 Ma trận mức liên quan (doanh nghiệp × yếu tố ngành; bấm ô xem chuỗi truyền dẫn).
    Dữ liệu: window.TELECOM.vc (data/telecom/value-chain.json qua scripts/build_telecom_industry.py); số định lượng đọc từ chuỗi window.TELECOM.series,
    BCTC window.TELECOM_FIN hoặc sự kiện có đơn vị, kỳ, nguồn trong bộ dữ liệu. Không vẽ chỉ tiêu không có số. Giả định mô phỏng gắn nhãn "giả định".
    Gọi từ telecom-dashboard.js: VTValueChain.mount(pane, ctx). */
@@ -16,7 +15,6 @@ function mount(p, X) {
   const V = X.T.vc; if (!V) return false;
   const {nf, esc, el, per, go, srcLine, fin} = X;
   const NODE = new Map(V.nodes.map(n => [n.id, n])), CO = new Map(V.companies.map(c => [c.ticker, c]));
-  const MODEL = new Map(V.models.map(m => [m.id, m]));
   const LVL = new Map(V.levels.map(l => [l.id, l.label]));
   const E = X.FE(), F = X.F, LI = F ? F.periods.length - 1 : -1;
   const tag = s => s === 'estimate' ? 'ước tính' : s === 'plan' ? 'kế hoạch' : s === 'derived' ? 'suy ra' : s === 'published' ? 'bên thứ ba công bố' : s === 'assumption' ? 'giả định' : '';
@@ -96,11 +94,11 @@ function mount(p, X) {
     return `<h4>Đọc sơ đồ</h4><p>${n} mã niêm yết nằm ở khâu hạ tầng, dịch vụ và nhà mạng nước ngoài. Nhà mạng di động trong nước (${esc(ops)}) chưa niêm yết.</p><p>Bấm một mã để xem khâu của mã, dịch vụ cung cấp, bên trả tiền, cách ghi nhận doanh thu và KPI. Bấm một khâu để xem các luồng vào, ra.</p>`;
   }
   function detailTk(t) {
-    const c = CO.get(t); const ms = c.models.map(m => `<button type="button" class="tvc-lnk" data-vc-model="${m}">Mô hình ${esc(MODEL.get(m).label)} →</button>`).join('');
+    const c = CO.get(t);
     return `<button type="button" class="tvc-x" aria-label="Đóng">×</button><h4>${t} <small>${esc(c.name)}</small></h4>
       <dl><dt>Cung cấp</dt><dd>${esc(c.service)}</dd><dt>Ai trả tiền</dt><dd>${esc(c.payer)}</dd><dt>Ghi nhận doanh thu</dt><dd>${esc(c.recognition)}</dd></dl>
       ${kpiList(c.kpis)}${c.flows.length ? `<div class="tvc-dh">${mode === 'cash' ? 'Dòng tiền' : 'Dòng dịch vụ'}</div><ul class="tvc-fl">${c.flows.map(flowLine).join('')}</ul>` : ''}
-      <div class="tvc-links">${ms}${go(c.go[0], c.go[1])}</div>`;
+      <div class="tvc-links">${go(c.go[0], c.go[1])}</div>`;
   }
   function detailNode(id) {
     const n = NODE.get(id), t = tkAt(id), fl = V.edges.filter(e => e.from === id || e.to === id).map(e => e.from + '>' + e.to);
@@ -125,7 +123,6 @@ function mount(p, X) {
   const onEco = e => {
     const m = e.target.closest('[data-mode]'); if (m) { mode = m.dataset.mode; eco.querySelectorAll('[data-mode]').forEach(b => { b.setAttribute('aria-checked', String(b === m)); b.classList.toggle('active', b === m); }); paint(); return; }
     if (e.target.closest('.tvc-x')) { sel = null; paint(); return; }
-    const mm = e.target.closest('[data-vc-model]'); if (mm) { explorer.select(mm.dataset.vcModel); sel = null; paint(); exCard.scrollIntoView({behavior: 'smooth', block: 'start'}); return; }
     const t = e.target.closest('[data-vc-tk]'); if (t && CO.has(t.dataset.vcTk)) { sel = sel?.tk === t.dataset.vcTk ? null : {tk: t.dataset.vcTk}; paint(); return; }
     const n = e.target.closest('[data-n]'); if (n) { sel = sel?.n === n.dataset.n ? null : {n: n.dataset.n}; paint(); }
   };
@@ -142,85 +139,7 @@ function mount(p, X) {
   const fit = (host, cls, min) => { const f = () => host.classList.toggle(cls, host.clientWidth > 0 && host.clientWidth < min); f(); setTimeout(f, 0); addEventListener('resize', f); if (window.ResizeObserver) new ResizeObserver(f).observe(host); };
   fit(eco, 'tvc-stack', 1000); fit(eco.querySelector('.tvc-eco-map'), 'tvc-narrow', 600);
 
-  /* ======================= 0.2 Mô hình kinh doanh ======================= */
-  const towerSvg = () => {
-    const tw = (x, n) => { const ant = ['#2938A8', '#2a9fa3', '#c98a00'].slice(0, n).map((c, i) => S('rect', {x: x + (i % 2 ? 14 : -22), y: 34 + i * 26, width: 8, height: 20, rx: 2, fill: c})).join('');
-      const rv = 28 * n, cost = 26;
-      return S('path', {d: `M${x - 14} 150 L${x} 26 L${x + 14} 150 M${x - 9} 108 L${x + 9} 108 M${x - 5} 70 L${x + 5} 70`, class: 'tvc-tw'}) + ant +
-        S('text', {x, y: 170, 'text-anchor': 'middle', class: 'tvc-t1'}, `${n} khách thuê`) +
-        S('rect', {x: x - 26, y: 186, width: 22, height: rv, class: 'tvc-bar-r'}) + S('rect', {x: x + 4, y: 186, width: 22, height: cost, class: 'tvc-bar-c'}) +
-        S('text', {x: x - 15, y: 186 + rv + 13, 'text-anchor': 'middle', class: 'tvc-t2'}, `${n}×`) + S('text', {x: x + 15, y: 186 + cost + 13, 'text-anchor': 'middle', class: 'tvc-t2'}, '≈1×');
-    };
-    return `<svg viewBox="0 0 560 320" class="tvc-viz-svg" role="img" aria-label="Minh họa: cùng một trạm, thêm khách thuê thì doanh thu tăng theo số khách thuê, chi phí trạm gần như không đổi">${tw(110, 1)}${tw(280, 2)}${tw(450, 3)}
-      <g class="tvc-key">${S('rect', {x: 120, y: 302, width: 10, height: 10, class: 'tvc-bar-r'})}${S('text', {x: 136, y: 311, class: 'tvc-t2'}, 'doanh thu trạm')}${S('rect', {x: 250, y: 302, width: 10, height: 10, class: 'tvc-bar-c'})}${S('text', {x: 266, y: 311, class: 'tvc-t2'}, 'chi phí trạm (đất, điện, bảo trì)')}</g></svg>`;
-  };
-  const mobileSvg = () => {
-    const pt = k => (X.T.series?.[k]?.points || []).filter(x => fin(x[1])).at(-1);
-    const b5 = pt('bts_5g'), c5 = pt('cov_5g'), s5 = pt('subs_5g'), ms = pt('mob_subs');
-    const bts = x => S('path', {d: `M${x - 10} 170 L${x} 96 L${x + 10} 170`, class: 'tvc-tw'}) + [18, 30, 42].map(r => S('path', {d: `M${x - r * .7} ${96 - r * .7} A${r} ${r} 0 0 1 ${x + r * .7} ${96 - r * .7}`, class: 'tvc-arc'})).join('');
-    const ppl = (x, y) => S('circle', {cx: x, cy: y, r: 5, class: 'tvc-pp'}) + S('path', {d: `M${x - 7} ${y + 16} Q${x} ${y + 4} ${x + 7} ${y + 16}`, class: 'tvc-pp'});
-    const lab = (x, y, a, b) => S('text', {x, y, 'text-anchor': 'middle', class: 'tvc-t1'}, a) + (b ? S('text', {x, y: y + 14, 'text-anchor': 'middle', class: 'tvc-t2'}, b) : '');
-    return `<svg viewBox="0 0 560 320" class="tvc-viz-svg" role="img" aria-label="Mạng di động: trạm BTS, truyền dẫn về lõi mạng, vùng phủ sóng, thuê bao cá nhân và doanh nghiệp">
-      ${bts(70)}${bts(150)}${S('path', {d: 'M70 170 H230 M150 170 V170', class: 'tvc-ln'})}${S('rect', {x: 230, y: 150, width: 96, height: 40, rx: 8, class: 'tvc-box'})}${lab(278, 174, 'Lõi mạng')}
-      ${lab(110, 196, 'Trạm BTS · truyền dẫn', b5 ? `trạm 5G: ${nf(b5[1], 0)} (${per(b5[0])})` : '')}
-      ${S('path', {d: 'M326 170 H372', class: 'tvc-ln', 'marker-end': 'url(#tvc-mv)'})}
-      ${[0, 1, 2, 3, 4, 5].map(i => ppl(392 + (i % 3) * 26, 120 + Math.floor(i / 3) * 34)).join('')}${lab(418, 206, 'Thuê bao cá nhân', ms ? `${nf(ms[1], 1)} triệu (${per(ms[0])})` : '')}
-      ${S('rect', {x: 480, y: 120, width: 50, height: 58, rx: 4, class: 'tvc-box'})}${[0, 1, 2].map(r => [0, 1].map(c => S('rect', {x: 490 + c * 18, y: 130 + r * 15, width: 10, height: 8, class: 'tvc-win'})).join('')).join('')}${lab(505, 206, 'Doanh nghiệp')}
-      ${S('path', {d: 'M450 238 C380 270,200 270,120 238', class: 'tvc-ln tvc-cash', 'marker-end': 'url(#tvc-mc2)'})}${lab(285, 282, 'cước = thuê bao × ARPU × số tháng', '')}
-      ${c5 ? lab(110, 40, `Phủ sóng 5G: ${nf(c5[1], 1)}% dân số`, per(c5[0])) : ''}${s5 ? lab(440, 82, `Thuê bao 5G: ${nf(s5[1], 1)} triệu`, per(s5[0])) : ''}
-      <defs><marker id="tvc-mv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2938A8"/></marker><marker id="tvc-mc2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="${CASH}"/></marker></defs></svg>`;
-  };
-  const ftthSvg = (take, n) => {
-    const on = Math.round(take / 100 * n), cols = 5;
-    const house = (i) => { const x = 330 + (i % cols) * 44, y = 40 + Math.floor(i / cols) * 58, c = i < on;
-      return S('path', {d: `M${x} ${y + 14} L${x + 15} ${y} L${x + 30} ${y + 14} V${y + 36} H${x} Z`, class: c ? 'tvc-h on' : 'tvc-h'}) + (c ? S('path', {d: `M${x + 15} ${y + 36} V${y + 44}`, class: 'tvc-drop'}) : ''); };
-    return `<svg viewBox="0 0 560 320" class="tvc-viz-svg" role="img" aria-label="Mạng cáp quang: lõi, cáp trục, điểm chia, hộ đã kéo cáp tới; hộ tô màu là hộ đã kết nối">
-      ${S('rect', {x: 14, y: 132, width: 74, height: 44, rx: 8, class: 'tvc-box'})}${S('text', {x: 51, y: 158, 'text-anchor': 'middle', class: 'tvc-t1'}, 'Lõi mạng')}
-      ${S('path', {d: 'M88 154 H170', class: 'tvc-fib'})}${S('text', {x: 129, y: 145, 'text-anchor': 'middle', class: 'tvc-t2'}, 'cáp trục')}
-      ${[70, 154, 238].map(y => S('path', {d: `M170 154 C220 154,230 ${y},280 ${y}`, class: 'tvc-fib thin'})).join('')}
-      ${[70, 154, 238].map(y => S('circle', {cx: 290, cy: y, r: 8, class: 'tvc-split'})).join('')}${S('text', {x: 236, y: 290, 'text-anchor': 'middle', class: 'tvc-t2'}, 'cáp phân phối · điểm chia')}
-      ${Array.from({length: n}, (_, i) => house(i)).join('')}
-      ${S('text', {x: 418, y: 290, 'text-anchor': 'middle', class: 'tvc-t1'}, `${n} hộ đã kéo cáp tới · ${on} hộ kết nối`)}
-      <g class="tvc-key">${S('path', {d: 'M318 302 l6 -5 l6 5 v6 h-12z', class: 'tvc-h on'})}${S('text', {x: 336, y: 309, class: 'tvc-t2'}, 'đã kết nối')}${S('path', {d: 'M410 302 l6 -5 l6 5 v6 h-12z', class: 'tvc-h'})}${S('text', {x: 428, y: 309, class: 'tvc-t2'}, 'có thể kết nối, chưa dùng')}</g></svg>`;
-  };
-  const buildSvg = () => {
-    const st = ['Đấu thầu', 'Ký hợp đồng', 'Thi công', 'Ghi nhận doanh thu', 'Thu tiền'], x0 = 40, dx = 120;
-    return `<svg viewBox="0 0 560 320" class="tvc-viz-svg" role="img" aria-label="Vòng đời hợp đồng xây lắp: đấu thầu, ký hợp đồng, thi công, ghi nhận doanh thu theo tiến độ, thu tiền; thu tiền đi sau ghi nhận nên phát sinh phải thu">
-      ${S('path', {d: `M${x0} 60 H${x0 + 4 * dx}`, class: 'tvc-ln'})}
-      ${st.map((s, i) => S('circle', {cx: x0 + i * dx, cy: 60, r: 9, class: 'tvc-dot' + (i === 3 ? ' rec' : i === 4 ? ' pay' : '')}) + S('text', {x: x0 + i * dx, y: 34, 'text-anchor': 'middle', class: 'tvc-t1'}, s)).join('')}
-      ${S('text', {x: 16, y: 122, class: 'tvc-t2'}, 'Tiến độ, ghi nhận')}${[0, 1, 2, 3].map(i => S('rect', {x: x0 + 2 * dx + i * 30, y: 132, width: 26, height: 24, rx: 3, class: 'tvc-bar-r', opacity: .45 + i * .18})).join('')}
-      ${S('text', {x: x0 + 2 * dx + 60, y: 176, 'text-anchor': 'middle', class: 'tvc-t2'}, 'doanh thu theo % hoàn thành')}
-      ${S('text', {x: 16, y: 222, class: 'tvc-t2'}, 'Thanh toán')}${[0, 1].map(i => S('rect', {x: x0 + 3 * dx + 10 + i * 46, y: 232, width: 40, height: 24, rx: 3, class: 'tvc-bar-c2'})).join('')}
-      ${S('path', {d: `M${x0 + 2 * dx} 196 H${x0 + 3 * dx + 10}`, class: 'tvc-gap'})}${S('text', {x: x0 + 2.5 * dx + 5, y: 212, 'text-anchor': 'middle', class: 'tvc-t2 tvc-warn'}, 'chênh lệch = phải thu, dở dang')}
-      ${S('text', {x: 280, y: 296, 'text-anchor': 'middle', class: 'tvc-t2'}, 'minh họa cơ chế, không theo tỷ lệ số liệu')}</svg>`;
-  };
-  const omSvg = () => {
-    const st = ['Hợp đồng dịch vụ', 'Vận hành', 'Bảo trì', 'Đo SLA', 'Thanh toán', 'Gia hạn'], cx = 280, cy = 158, R = 112;
-    const P = st.map((_, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / st.length; return [cx + R * Math.cos(a) * 1.45, cy + R * Math.sin(a)]; });
-    const arcs = P.map((p, i) => { const q = P[(i + 1) % P.length]; return S('path', {d: `M${p[0]} ${p[1]} Q${cx + (p[0] + q[0] - 2 * cx) * .75} ${cy + (p[1] + q[1] - 2 * cy) * .75} ${q[0]} ${q[1]}`, class: 'tvc-loop' + (i === 3 ? ' cash' : ''), 'marker-end': 'url(#tvc-mo)'}); }).join('');
-    return `<svg viewBox="0 0 560 320" class="tvc-viz-svg" role="img" aria-label="Vòng lặp vận hành khai thác: hợp đồng dịch vụ, vận hành, bảo trì, đo SLA, thanh toán, gia hạn; trạm BTS ở giữa thuộc nhà mạng">
-      <defs><marker id="tvc-mo" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#2a9fa3"/></marker></defs>${arcs}
-      ${S('path', {d: `M${cx - 12} ${cy + 30} L${cx} ${cy - 34} L${cx + 12} ${cy + 30}`, class: 'tvc-tw'})}${S('text', {x: cx, y: cy + 48, 'text-anchor': 'middle', class: 'tvc-t2'}, 'trạm của nhà mạng')}
-      ${P.map((p, i) => S('rect', {x: p[0] - 58, y: p[1] - 14, width: 116, height: 28, rx: 14, class: 'tvc-pill' + (i === 4 ? ' cash' : '')}) + S('text', {x: p[0], y: p[1] + 4, 'text-anchor': 'middle', class: 'tvc-t1'}, st[i])).join('')}</svg>`;
-  };
-  const VIZ = {mobile: mobileSvg, towerco: towerSvg, build: buildSvg, om: omSvg};
-  const exCard = card('vt-ov-models', 'tvc-ex');
-  const explorer = {cur: null, select(id) {
-    const m = MODEL.get(id) || V.models[0]; this.cur = m.id;
-    exCard.querySelectorAll('[data-vc-m]').forEach(b => { const on = b.dataset.vcM === m.id; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); });
-    // 01/12/2026: chỉ giữ hình mô hình + biến số chính (bỏ công thức, bảng số liệu, kinh tế đơn vị, mô phỏng theo yêu cầu người dùng).
-    let viz = VIZ[id] ? VIZ[id]() : '';
-    if (id === 'ftth') { const def = (X.T.series?.ftth_hh_pct?.points || []).filter(x => fin(x[1])).at(-1); viz = ftthSvg(def ? def[1] : 50, m.sim.passed); }
-    exCard.querySelector('.tvc-ex-body').innerHTML = `<div class="tvc-viz">${viz}</div>
-      <div class="tvc-side"><div class="tvc-dh">Biến số chính</div><ul class="tvc-drl">${m.drivers.map(d => `<li>${esc(d)}</li>`).join('')}</ul>${m.note ? `<p class="tvc-note">${esc(m.note)}</p>` : ''}</div>`;
-    exCard.querySelector('.pw-src').innerHTML = srcLine(m.src);
-  }};
-  exCard.innerHTML = `<div class="tvc-sel" role="tablist" aria-label="Mô hình kinh doanh">${V.models.map(m => `<button type="button" role="tab" data-vc-m="${m.id}">${esc(m.label)}</button>`).join('')}</div><div class="tvc-ex-body"></div><div class="pw-src"></div>`;
-  exCard.addEventListener('click', e => { const b = e.target.closest('[data-vc-m]'); if (b) explorer.select(b.dataset.vcM);
-    const t = e.target.closest('[data-vc-tk]'); if (t) { const lk = CO.get(t.dataset.vcTk)?.go; if (lk) { const a = document.createElement('a'); a.dataset.vtGo = lk[1]; a.hidden = true; exCard.append(a); a.click(); a.remove(); } } });
-  explorer.select('towerco');
-
-  /* ======================= 0.3 Ma trận mức liên quan ======================= */
+  /* ======================= 0.2 Ma trận mức liên quan ======================= */
   const DR = V.drivers, ORDER = V.companies.map(c => c.ticker).filter(t => V.exposures[t]);
   const score = t => DR.reduce((a, d) => a + ({d: 3, i: 2, l: 0, n: 0}[V.exposures[t][d.id]?.lvl] || 0), 0);
   ORDER.sort((a, b) => score(b) - score(a));
@@ -240,7 +159,7 @@ function mount(p, X) {
   mx.addEventListener('click', e => { const b = e.target.closest('.tvc-c[data-t]'); if (b) chain(b.dataset.t, b.dataset.d);
     const t = e.target.closest('[data-vc-tk]'); if (t) { const lk = CO.get(t.dataset.vcTk)?.go; if (lk) { const a = document.createElement('a'); a.dataset.vtGo = lk[1]; a.hidden = true; mx.append(a); a.click(); a.remove(); } } });
   chain('CTR', 'ten');
-  fit(mx, 'tvc-narrow', 760); fit(exCard, 'tvc-stack', 860);
+  fit(mx, 'tvc-narrow', 760);
 
   /* ======================= Ghép vào tab ======================= */
   const listedN = V.companies.length, opsN = NODE.get('mobile').unlisted.slice(0, 3).join(', ');
@@ -248,12 +167,9 @@ function mount(p, X) {
   const by = lvl => DR.map(d => [d.label, ORDER.filter(t => V.exposures[t][d.id]?.lvl === lvl)]).filter(x => x[1].length);
   const q1 = X.qpanel('0.1', 'Doanh nghiệp niêm yết nằm ở khâu nào của chuỗi?', [eco],
     `${listedN} mã niêm yết nằm ở hạ tầng, thiết bị, dịch vụ và nhà mạng nước ngoài; nhà mạng di động trong nước (${esc(opsN)}) chưa niêm yết. Vì vậy, chi tiêu đầu tư mạng của nhà mạng đến cổ phiếu niêm yết chủ yếu qua <b>CTR</b> (xây lắp, vận hành, cho thuê trạm), còn cước thuê bao Internet cố định qua <b>FOX</b>.`);
-  const q2 = X.qpanel('0.2', 'Mỗi mô hình kinh doanh kiếm tiền thế nào?', [exCard]);
-  const q3 = X.qpanel('0.3', 'Doanh nghiệp nào chịu tác động trực tiếp từ từng yếu tố ngành?', [mx],
+  const q2 = X.qpanel('0.2', 'Doanh nghiệp nào chịu tác động trực tiếp từ từng yếu tố ngành?', [mx],
     `Liên quan trực tiếp: ${by('d').map(([l, a]) => `${esc(l)} – ${a.map(t => `<b>${t}</b>`).join(', ')}`).join('; ')}. Ô xám nhạt là ít liên quan, ô trống là chưa đủ cơ sở để xếp mức.`);
-  [q1, q2, q3].forEach(q => q && p.append(q));
-  q2?.setAttribute('id', 'vt-ov-models-q');
-  return {explorer};
+  [q1, q2].forEach(q => q && p.append(q));
 }
 
 const CSS = `
@@ -277,33 +193,10 @@ const CSS = `
 .tvc-x{display:none;float:right;border:0;background:transparent;font-size:22px;line-height:1;cursor:pointer;color:var(--muted,#7a8399)}
 .tvc-dh{margin:12px 0 6px;font:700 10.5px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#7a8399)}.tvc-dh small{text-transform:none;letter-spacing:0;font-weight:500;margin-left:6px}
 .tvc-fl{list-style:none;margin:0;padding:0}.tvc-fl li{display:flex;flex-direction:column;padding:4px 0;border-bottom:1px dashed var(--line,#e3e7f0)}.tvc-fl em{font-style:normal;color:#1D2678;font-weight:700}.tvc-fl small{color:var(--muted,#7a8399)}
-.tvc-kpis{list-style:none;margin:0;padding:0}.tvc-kpis li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 6px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line,#eef0f5)}
-.tvc-kl{font-size:12.5px}.tvc-kpis b{font:700 14px Inter,sans-serif;font-variant-numeric:tabular-nums;text-align:right}.tvc-ku{font-size:11.5px;color:var(--muted,#7a8399)}.tvc-kp{grid-column:1/-1;font-size:11px;color:var(--muted,#7a8399)}
 .tvc-st{font-style:normal;padding:0 5px;border-radius:4px;background:#eef1fa;color:#1D2678}.tvc-st-estimate,.tvc-st-plan{background:#fff4dc;color:#7a5200}.tvc-st-assumption{background:#fde8ec;color:#8c1d36}.tvc-st-derived{background:#e4f5f5;color:#1d6f72}.tvc-st-published{background:#efeff3;color:#3d4653}
 .tvc-links{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:10px}.tvc-lnk{border:0;background:transparent;padding:0;font:600 12px Inter,sans-serif;color:#2938A8;cursor:pointer}
 .tvc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:11.5px;color:var(--muted,#7a8399);align-items:center}.tvc-legend i{display:inline-block;vertical-align:middle;margin-right:6px}
 .tvc-lsv{width:22px;border-top:2px solid #9AA3BD}.tvc-lcs{width:22px;border-top:2px dashed ${CASH}}.tvc-lhl{width:22px;border-top:3px solid #1D2678}
-.tvc-sel{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line,#d6dbe8);margin-bottom:14px}
-.tvc-sel button{border:0;border-bottom:2px solid transparent;background:transparent;padding:7px 12px;font:600 13px Inter,sans-serif;color:var(--muted,#7a8399);cursor:pointer;margin-bottom:-1px}.tvc-sel button.active{color:#1D2678;border-bottom-color:#1D2678}
-.tvc-ex-body{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:28px;align-items:center}
-.tvc-viz-svg{display:block;width:100%;height:auto;max-height:360px}
-.tvc-tw{fill:none;stroke:#5a6682;stroke-width:2.2;stroke-linejoin:round}.tvc-arc{fill:none;stroke:#2938A8;stroke-width:1.5;opacity:.6}.tvc-ln{fill:none;stroke:#9AA3BD;stroke-width:2}.tvc-ln.tvc-cash{stroke:${CASH};stroke-dasharray:5 4}
-.tvc-box{fill:var(--card,#fff);stroke:var(--line,#c9d0e0)}.tvc-win{fill:#c9d0ee}.tvc-pp{fill:none;stroke:#2938A8;stroke-width:1.8}
-.tvc-t1{font:600 12px Inter,sans-serif;fill:var(--ink,#1d2333)}.tvc-t2{font:400 11px Inter,sans-serif;fill:var(--muted,#7a8399)}.tvc-warn{fill:#8c1d36}
-.tvc-bar-r{fill:#2938A8}.tvc-bar-c{fill:#9AA3BD}.tvc-bar-c2{fill:${CASH}}
-.tvc-fib{fill:none;stroke:#2a9fa3;stroke-width:4}.tvc-fib.thin{stroke-width:2}.tvc-split{fill:var(--card,#fff);stroke:#2a9fa3;stroke-width:2}
-.tvc-h{fill:var(--card,#fff);stroke:#9AA3BD;stroke-width:1.4}.tvc-h.on{fill:#2a9fa3;stroke:#1d6f72}.tvc-drop{stroke:#2a9fa3;stroke-width:1.5}
-.tvc-dot{fill:var(--card,#fff);stroke:#2938A8;stroke-width:2}.tvc-dot.rec{fill:#2938A8}.tvc-dot.pay{fill:${CASH};stroke:${CASH}}.tvc-gap{stroke:#8c1d36;stroke-width:1.5;stroke-dasharray:3 3;fill:none}
-.tvc-loop{fill:none;stroke:#2a9fa3;stroke-width:1.8}.tvc-pill{fill:var(--card,#fff);stroke:#2a9fa3;stroke-width:1.4}.tvc-pill.cash{stroke:${CASH};stroke-width:2}
-.tvc-fx{display:flex;flex-direction:column;padding:6px 10px;margin-bottom:6px;border-left:3px solid #2938A8;background:color-mix(in srgb,var(--card,#fff) 92%,#2938A8 5%);border-radius:4px}.tvc-fx b{font-size:12px}.tvc-fx span{font:600 13px Inter,sans-serif;color:var(--ink,#1d2333)}
-.tvc-drl{margin:0;padding-left:18px;font-size:13px;line-height:1.8}.tvc-drv{display:flex;flex-wrap:wrap;gap:5px}.tvc-drv span{font-size:12px;padding:2px 8px;border-radius:12px;background:color-mix(in srgb,var(--card,#fff) 88%,#2a9fa3 10%)}
-.tvc-fn,.tvc-note{font-size:11.5px;color:var(--muted,#7a8399);margin:6px 0 0;line-height:1.5}.tvc-note{color:var(--ink2,#3b4256);font-size:12.5px}
-.tvc-ue{display:flex;flex-direction:column;gap:5px}.tvc-ub{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:12px}.tvc-ub i{display:block;height:14px;border-radius:3px;background:#2938A8}.tvc-ub i.c{background:#9AA3BD}.tvc-ub i.g{background:#1A7A50}.tvc-ub i.x{background:#5a6682}.tvc-ub b{text-align:right;font-variant-numeric:tabular-nums}.tvc-ub.sep{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line,#d6dbe8)}
-.tvc-wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:24px;border-top:1px solid var(--line,#e3e7f0);padding-top:4px}.tvc-sim{margin-top:0}.tvc-ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px 14px}
-.tvc-in{display:flex;flex-direction:column;gap:3px;font-size:12px}.tvc-in span{display:flex;flex-direction:column}.tvc-in small{font-size:10.5px;color:var(--muted,#7a8399)}
-.tvc-in input{width:100%;box-sizing:border-box;padding:5px 8px;border:1px solid var(--line,#d6dbe8);border-radius:6px;background:var(--card,#fff);color:var(--ink,#1d2333);font:600 13px Inter,sans-serif}.tvc-in.sm{max-width:240px;margin-top:8px}
-.tvc-out{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}.tvc-out>div{padding:6px 10px;border-radius:6px;background:color-mix(in srgb,var(--card,#fff) 92%,#1D2678 6%)}.tvc-out small{display:block;font-size:11px;color:var(--muted,#7a8399)}.tvc-out b{font:700 16px Inter,sans-serif}.tvc-out span{font-size:11px;color:var(--muted,#7a8399)}.tvc-out p{grid-column:1/-1;margin:0;font-size:12px;color:var(--ink2,#3b4256)}
-.tvc-reset{margin-top:8px}.tvc-slider{margin-top:6px;font-size:12px}.tvc-slider label{display:flex;gap:10px;align-items:center}.tvc-slider input[type=range]{flex:1;accent-color:#2a9fa3}.tvc-slider>small{display:block;color:var(--muted,#7a8399);margin-top:2px}
 .tvc-mxw{overflow-x:auto}.tvc-mxt{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed}.tvc-mxt th{font:600 11.5px Inter,sans-serif;color:var(--ink2,#3b4256);text-align:center;vertical-align:bottom;padding:2px}.tvc-mxt th[scope=row]{text-align:left;width:64px}.tvc-mxt thead th:first-child{width:64px}
 .tvc-mx table.tvc-mxt{display:table!important;min-width:0!important}.tvc-mx .tvc-mxt td,.tvc-mx .tvc-mxt th{padding:1px!important;border:0!important;background:transparent!important}.tvc-c{display:block;width:100%;height:28px;border-radius:5px;border:1px solid transparent;cursor:pointer;padding:0}
 .tvc-c-d{background:${LV.d}!important}.tvc-c-i{background:${LV.i}!important}.tvc-c-l{background:${LV.l}!important}.tvc-c-n{background:transparent!important;border:1px dashed var(--line,#c9d0e0)!important}
@@ -318,7 +211,6 @@ const CSS = `
 :root[data-theme=dark] .tvc-c-d{background:#6f82ff!important}:root[data-theme=dark] .tvc-c-i{background:#3f4c95!important}:root[data-theme=dark] .tvc-c-l{background:#2a3150!important}:root[data-theme=dark] .tvc-st{background:#26306b;color:#dfe4ff}
 :root[data-theme=dark] .tvc-seg button[aria-checked=true],:root[data-theme=dark] .tvc-tkb[aria-pressed=true]{background:#3a4590!important}
 .tvc-stack .tvc-eco-body{grid-template-columns:1fr}.tvc-stack .tvc-detail{border-left:0;border-top:1px solid var(--line,#d6dbe8);padding:12px 0 0;min-height:0}
-.tvc-ex.tvc-stack .tvc-ex-body,.tvc-ex.tvc-stack .tvc-wide{grid-template-columns:1fr}.tvc-mx.tvc-narrow .tvc-steps{grid-template-columns:1fr}.tvc-mx.tvc-narrow .tvc-steps li::after{display:none}
 .tvc-narrow .tvc-eco-svg{display:none}.tvc-narrow .tvc-eco-list{display:grid;gap:10px}
 .tvc-mx.tvc-narrow .tvc-mxt th span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:120px;font-size:10.5px}.tvc-mx.tvc-narrow .tvc-mxt th[scope=row],.tvc-mx.tvc-narrow .tvc-mxt thead th:first-child{width:52px}.tvc-mx.tvc-narrow .tvc-c{height:24px}.tvc-mx.tvc-narrow .tvc-mxt{border-spacing:2px}
  .tvc-lg>b{display:block;font:700 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
