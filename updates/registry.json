@@ -7564,8 +7564,7 @@
     "blocks": [
      "bl-40",
      "bl-06",
-     "bl-07",
-     "bl-27"
+     "bl-07"
     ]
    },
    "how": "company-quarterly.json + build_sector_public.py (đọc data/raw/public/fao-fpma.json). · bl-06, bl-07 (Σ theo nhóm), bl-26 (biên gộp HAX, SVC), bl-27 (biên gộp PNJ cạnh SJC so cùng kỳ) tự tính trong Ban-le/app/retail-dashboard.js từ window.COMPANY_QUARTERLY; không nhập tay.",

@@ -57,15 +57,12 @@ const TREE = {
       {stage: 'store'},
       {q: 'Mở thêm bao nhiêu điểm bán, mỗi điểm bán được bao nhiêu?', id: 'rf-q-stores', meta: 'số điểm cuối kỳ · tỷ đồng/cửa hàng/tháng · ● công bố ○ tự tính (mẫu số cuối kỳ làm chuỗi mở nhanh bị tính thấp)', take: ['bl-14', 'bl-15']},
     ]},
-    {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng truyền vào lợi nhuận PNJ qua đâu? Giá vàng, chênh lệch với thế giới, biên gộp PNJ. Ô tô – Xe máy có dashboard riêng.',
-      flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['margin', 'Biên', 'Biên gộp PNJ'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
+    {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng trong nước, chênh lệch với thế giới và mạng lưới cửa hàng PNJ. Ô tô – Xe máy có dashboard riêng.',
+      flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
       {q: 'Vàng, bạc, kim cương, đá quý đi qua những khâu nào trước khi tới người mua?', id: 'rf-q-jw-chain', meta: 'bấm nút để xem riêng từng luồng · rê chuột vào khâu để xem mô tả · nét đứt: vòng tái chế vàng', take: ['bl-jwc']},
       {stage: 'gold'},
       {q: 'Giá vàng trong nước đang đi đâu?', id: 'rf-q-gold', meta: 'triệu đồng/lượng · SJC miếng và nhẫn, điểm cuối tháng (WiData)', take: ['bl-24', 'bl-23']},
       {q: 'Vàng trong nước đắt hơn thế giới bao nhiêu?', id: 'rf-q-gap', meta: 'một ngày đã đối chiếu (11/10/2026) · quy đổi tự tính và số bài nguồn đặt cạnh nhau', take: ['bl-42']},
-      {stage: 'margin'},
-      {q: 'Giá vàng truyền vào biên gộp PNJ qua đâu?', id: 'rf-q-pnj', meta: '% · biên gộp hợp nhất PNJ cạnh giá SJC so cùng kỳ', take: ['bl-27'],
-        after: NOTE('<b>Cơ chế:</b> biên gộp PNJ = cơ cấu (trang sức biên cao, vàng 24K biên thấp) × chênh giá bán với giá vốn tồn kho. <b>Chỉ báo cần kiểm tiếp:</b> tỷ trọng doanh thu vàng 24K theo quý, tồn kho vàng (18.855 tỷ cuối Q3), dự phòng thu đổi kim cương còn lại — chưa có chuỗi công bố theo quý trong repo.')},
       {stage: 'stores'},
       {q: 'PNJ đang mở thêm hay đóng bớt cửa hàng?', id: 'rf-q-pnj-stores', meta: 'cửa hàng · số PNJ công bố cuối kỳ', take: ['bl-80']},
       {q: 'Cửa hàng PNJ nằm ở đâu?', id: 'rf-q-pnj-geo', meta: 'Bizmap ghi nhận theo tỉnh/thành và 3 miền · đối thủ trang sức ở 05 Mạng lưới bán lẻ', take: ['bl-81']},
@@ -121,7 +118,7 @@ const SECTION = {policy: ['mt2', 'policy'], tax: ['mt2', 'policy'], trade: ['mt2
 function topicLinks() {
   // Chủ đề nóng: sự kiện → nhóm mã → dòng mô hình có thể đổi → chỉ báo xác nhận → chart.
   const T = {
-    'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-pnj', 'Biên gộp PNJ cạnh giá vàng'], ['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
+    'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
     'bhx': ['Doanh thu (số cửa hàng × doanh thu/cửa hàng), chi phí bán hàng, biên ròng MWG, FRT, MSN', 'Số cửa hàng mở mới quý IV, doanh thu/cửa hàng, tỷ lệ cửa hàng mới hòa vốn', [['#rf-q-stores', 'Mạng lưới & năng suất']]],
     'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#pm-v-ecom', 'Luật TMĐT (1/7/2026)']]],
   };
