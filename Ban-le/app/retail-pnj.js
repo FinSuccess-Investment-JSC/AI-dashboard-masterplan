@@ -17,7 +17,7 @@ const src = (card, html) => { if (!card || card.querySelector('.pw-src')) return
 const STORES = [
   ["2017", 269, 202, "The Leader", "https://theleader.vn/chien-luoc-cua-pnj-the-gioi-di-dong-cua-nganh-vang-trang-suc-d31274.html"],
   ["2018", 324, null, "BSC", "https://www.bsc.com.vn/Report/ReportFile/6228"],
-  ["2019", null, null, "chưa đối chiếu được", ""],
+  ["2019", 346, 288, "PNJ – Báo cáo KQKD tháng 12/2019, trang 4", "https://cdn.pnj.io/images/quan-he-co-dong/2020/PNJ_December_Report-VNE.pdf#page=4"],
   ["2020", 339, 299, "VNDirect", "https://www.vndirect.com.vn/cmsupload/beta/PNJ_BCCapnhat_20210122.pdf"],
   ["2021", 341, 319, "Nhịp cầu Đầu tư", "https://nhipcaudautu.vn/en/companies/phu-nhuan-jewelry-reports-2021-after-tax-profit-at-over-vnd1-trillion-down-4-3343872"],
   ["2022", 364, 343, "VnEconomy", "https://vneconomy.vn/nam-2022-doanh-thu-vang-24k-cua-pnj-tang-gan-75.htm"],
