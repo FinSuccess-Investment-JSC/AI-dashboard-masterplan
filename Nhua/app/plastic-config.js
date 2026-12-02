@@ -26,7 +26,7 @@ const lastMilestone = id => { const t = new Date().toISOString().slice(0, 10), d
 
 window.PKG = {
   key: 'plastic', prefix: 'nh', label: 'Nhựa',
-  wide: ['nh-01', 'nh-05', 'nh-20', 'nh-52'],
+  wide: ['nh-01', 'nh-05', 'nh-20'],
   kpis: [
     {spark: 'spk-resin', price: 'resin_ppi', unit: '1982 = 100', digits: 1, color: C.plum, note: 'PPI hạt nhựa Mỹ'},
     {spark: 'spk-brent', price: 'brent', unit: 'USD/thùng', digits: 1, color: C.navy},
@@ -108,13 +108,6 @@ window.PKG = {
     {id: 'chNhPackVN', type: 'donut', items: [['Màng phức', 60, C.ink], ['Chai nhựa', 25, C.teal], ['Màng đơn', 15, C.sky]], digits: 0, center: ['Bao bì', '2023'], table: 'tbl-nh-packvn', src: [['FiinGroup', 'https://fiingroup.vn/'], FS]},
     {id: 'chNhSPC', type: 'donut', items: [['Việt Nam', 49.6, C.red], ['Trung Quốc', 28.1, C.ink], ['Thị trường khác', 22.3, C.grey]], hl: 'Việt Nam', table: 'tbl-nh-spc', src: [USITC, FS],
       method: 'Thị phần trong sản lượng sàn SPC Mỹ nhập khẩu năm 2024. Xuất khẩu sàn nhựa Việt Nam sang Mỹ năm 2024: 1,5 tỷ USD; 8T/2025 thị phần sàn nhựa Việt Nam 39,6% (+11,0 điểm % so với cuối 2024).'},
-    {id: 'nhTimeline', type: 'timeline', items: [
-      {d: '2025-01-06', name: 'Nghị định 05/2025/NĐ-CP (sửa NĐ 08/2022)', st: 'Đã ban hành', what: 'Nhà sản xuất, nhập khẩu bao bì phải tái chế theo tỷ lệ: PET cứng 22%; HDPE, LDPE, PP, PS cứng 15%; EPS, PVC cứng và nhựa mềm 10%; điều chỉnh 3 năm một lần', who: 'TPP, AAA, TDP', v: 'Chi phí nguyên liệu tái chế, biên gộp bao bì', url: LAW('05/2025/NĐ-CP')},
-      {d: '2025-07-08', name: 'Nghị định 199/2025/NĐ-CP', st: 'Đã ban hành', what: 'Thuế nhập khẩu ưu đãi HDPE, LLDPE 2% (trước 0%), PP 3% (không đổi)', who: 'BMP, NTP, AAA, TDP', v: 'Giá vốn hạt nhựa nhập', url: 'https://thuvienphapluat.vn/ma-so-thue/phap-luat-thue/sua-doi-phu-luc-bieu-thue-xuat-khau-bieu-thue-nhap-khau-uu-dai-tu-ngay-0872025-207655.html'},
-      {d: '2026-01-01', name: 'NĐ 08/2022: dừng túi ni lông khó phân hủy cỡ nhỏ', st: 'Đã ban hành', what: 'Không sản xuất, nhập khẩu túi ni lông khó phân hủy dưới 50 × 50 cm, màng dưới 50 µm (trừ xuất khẩu, đóng gói hàng hóa)', who: 'Bao bì màng đơn nội địa', v: 'Sản lượng túi nội địa', url: LAW('08/2022/NĐ-CP')},
-      {d: '2026-12-01', name: 'Anh: biện pháp tự vệ tạm thời với nhựa PET', st: 'Dự thảo', what: 'Hạn ngạch thuế quan; đề xuất thuế bổ sung 65% với lượng vượt hạn ngạch', who: 'Xuất khẩu hạt, chai PET', v: 'Xuất khẩu PET sang Anh', url: 'https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-nghiep-xuat-khau-nhua-can-gui-y-kien-cham-nhat-ngay-22-11-de-dam-bao-quyen-loi-171443.html'},
-      {d: '2030-12-31', label: 'sau 31/12/2030', name: 'NĐ 08/2022: dừng nhựa dùng một lần', st: 'Đã ban hành', what: 'Dừng sản xuất, nhập khẩu sản phẩm nhựa dùng một lần, bao bì nhựa khó phân hủy (trừ xuất khẩu, đóng gói hàng hóa)', who: 'Bao bì nội địa', v: 'Cơ cấu sản phẩm bao bì', url: LAW('08/2022/NĐ-CP')}],
-      method: 'Mốc là ngày hiệu lực.'},
 
     /* ---------- Tài chính ngành ---------- */
     {id: 'chNhRevBuild', type: 'revenue', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal], ['HCD', C.gold]], table: 'tbl-nh-rev-build', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng.'},
@@ -159,8 +152,8 @@ window.PKG = {
         {stage: 'ex'},
         {q: 'Xuất khẩu sản phẩm nhựa đang tăng hay giảm?', id: 'rf-q-export', meta: 'triệu USD · Hải quan sơ bộ', take: ['nh-34', 'nh-35']},
         {q: 'Túi nhựa và sàn nhựa xuất khẩu dựa vào thị trường nào?', id: 'rf-q-bag', pair: true, take: ['nh-37', 'nh-39']}]},
-      {k: 'policy', t: 'Chính sách', d: 'Văn bản nào đổi chi phí nguyên liệu, nghĩa vụ tái chế hoặc sản lượng bao bì?', asofLabel: 'Mốc hiệu lực gần nhất', asof: () => lastMilestone('nhTimeline'), items: [
-        {q: 'Mốc nào đổi chi phí hoặc sản lượng?', id: 'rf-q-policy', meta: '● đã ban hành · ○ dự thảo · ngày hiệu lực', take: ['nh-52']}]},
+      {k: 'policy', t: 'Chính sách', d: 'Văn bản nào đổi chi phí nguyên liệu, nghĩa vụ tái chế hoặc sản lượng bao bì?', asof: () => window.PLASTIC_POLICY?.as_of || null, items: [
+        {html: () => { const d = document.createElement('div'); d.id = 'plastic-policy'; window.NH_POLICY_MOUNT?.(d); return d; }}]},
     ]},
     mt14: {title: 'Tài chính ngành', subs: [
       {k: 'sector', t: 'Tài chính ngành', d: 'Kết quả kinh doanh, biên, CAPEX, vốn lưu động, nợ vay và tỷ suất sinh lời cộng gộp từ BCTC hợp nhất quý của 11 doanh nghiệp nhựa niêm yết.', items: [

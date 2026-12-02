@@ -9185,9 +9185,9 @@
    ]
   },
   {
-   "id": "plastic.policy",
+   "id": "plastic.policy-tab",
    "tier": "C",
-   "title": "Nhựa: NĐ 08/2022, NĐ 05/2025 tái chế bao bì, NĐ 199/2025 thuế nhập hạt nhựa, tự vệ PET của Anh",
+   "title": "Nhựa › Chính sách: thuế nhập khẩu hạt PE, tái chế bao bì, túi ni lông và nhựa dùng một lần, đầu tư công, phòng vệ thương mại xuất khẩu",
    "schedule": {
     "type": "watch",
     "note": "Mốc: 01/12/2026 Anh tự vệ PET; 31/12/2030 dừng nhựa dùng một lần"
@@ -9199,11 +9199,9 @@
    },
    "where": {
     "page": "Nhua/index.html",
-    "blocks": [
-     "nh-52"
-    ]
+    "blocks": ["nh-cs-01", "nh-cs-02", "nh-cs-03", "nh-cs-04", "nh-cs-05", "nh-cs-06"]
    },
-   "how": "Mở văn bản gốc; sửa mốc trong nhTimeline ở Nhua/app/plastic-config.js.",
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/plastic/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_plastic_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
