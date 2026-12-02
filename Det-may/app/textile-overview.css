@@ -1,0 +1,63 @@
+/* Dệt may · Tổng quan › 00 Bản đồ ngành: 0.1–0.4 (textile-overview.js). Dùng thêm .txf-*, .txm-* của textile-export.css. */
+.tov-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tov-svg{display:block;width:100%;min-width:900px;height:auto}
+.tov-svg text{font-family:Inter,system-ui,sans-serif}
+.tov-node{fill:var(--card,#fff);stroke:#C9D1E6;stroke-width:1.2;transition:stroke .2s}
+.tov-hd{fill:#EEF1FA}
+.tov-n{font-size:12px;font-weight:800;fill:#2938A8}
+.tov-t{font-size:13.5px;font-weight:700;fill:#1D2678}
+.tov-steps{font-size:11.5px;font-weight:600;fill:#2938A8}
+.tov-gh{font-size:11px;font-weight:700;fill:var(--muted,#6b7686);letter-spacing:.02em;text-transform:uppercase}
+.tov-it{font-size:12.5px;fill:var(--ink,#1D2433)}
+.tov-div{stroke:var(--line,#E3E7F0)}
+.tov-chip{fill:#E8ECFB;stroke:#B9C3E6}
+.tov-chip-t{font-size:10.5px;font-weight:700;fill:#1D2678}
+.tov-f{stroke-width:2;transition:opacity .2s}
+.tov-f-n{stroke:#2938A8}.tov-f-t{stroke:#1F9AA0}.tov-f-p{stroke:#9A7CC9}
+.tov-box rect{stroke-width:1.2;transition:opacity .2s}
+.tov-box{transition:opacity .2s}
+.tov-box-in rect{fill:#E6F5F5;stroke:#1F9AA0}.tov-box-out rect{fill:#F1ECF9;stroke:#9A7CC9}
+.tov-box-t{font-size:11.5px;font-weight:600;fill:var(--ink,#1D2433)}
+.tov-lane{font-size:11px;font-weight:700;letter-spacing:.02em}
+.tov-lane-in{fill:#1F9AA0}.tov-lane-out{fill:#7E5DB5}
+.tov-stage{cursor:default;outline:none}
+.tov-stage.on .tov-node,.tov-stage:focus-visible .tov-node{stroke:#2938A8;stroke-width:2}
+.tov-focus [data-rel]:not(.on){opacity:.18}
+.tov-legend{margin-top:8px}
+/* 0.2 */
+.tov-tools{margin-bottom:10px}
+.tov-trade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tov-trade .txm-row{grid-template-columns:118px minmax(0,1fr) auto;cursor:default}
+.tov-trade .txm-num{min-width:112px}
+.txm-fill.tov-imp{background:#1F9AA0}
+@media (max-width:1100px){.tov-trade{grid-template-columns:minmax(0,1fr)}}
+/* 0.3 */
+.tov-exp{display:grid;grid-template-columns:minmax(150px,1.3fr) repeat(var(--n),minmax(82px,1fr));min-width:720px;row-gap:2px}
+.tov-exp-h{font-size:11.5px;font-weight:700;color:var(--muted,#6b7686);padding:4px 6px 8px;text-align:center;border-bottom:1px solid var(--line,#E3E7F0)}
+.tov-exp-h.tov-exp-co{text-align:left}
+.tov-exp-tk{display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:baseline;padding:6px;outline:none;cursor:default}
+.tov-exp-tk b{font-size:13px;color:#1D2678}.tov-exp-tk span{font-size:10.5px;color:var(--muted,#6b7686)}
+.tov-exp-tk small{grid-column:1/-1;font-size:11px;color:var(--muted,#6b7686);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tov-exp-c{display:flex;align-items:center;padding:6px 0;outline:none}
+.tov-exp-c:nth-child(n){border-bottom:1px solid transparent}
+.tov-band{display:block;height:20px;width:100%;margin:0 3px;border-radius:5px}
+.tov-band.l{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.tov-band.r{margin-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
+.tov-direct{background:#2938A8}.tov-subsidiary{background:#7D8FC9}.tov-associate{background:#BFE3E4;box-shadow:inset 0 0 0 1px #1F9AA0}
+.tov-exp-c:focus-visible .tov-band,.tov-exp-c:hover .tov-band{filter:brightness(1.12)}
+.tov-empty-li .dot{background:transparent;box-shadow:inset 0 0 0 1px var(--line,#C9D1E6)}
+/* 0.4 */
+.tov-mx{display:grid;grid-template-columns:minmax(220px,2fr) repeat(var(--n),minmax(70px,1fr));min-width:640px;row-gap:4px}
+.tov-mx-h{font-size:11.5px;font-weight:700;color:var(--muted,#6b7686);padding:4px 6px 8px;text-align:center;border-bottom:1px solid var(--line,#E3E7F0)}
+.tov-mx-h.tov-mx-k{text-align:left}
+.tov-mx-k{padding:6px;display:flex;flex-direction:column;gap:2px}
+.tov-mx-k b{font-size:13px;color:#1D2678}.tov-mx-k small{font-size:11.5px;color:var(--muted,#6b7686);line-height:1.35}
+.tov-mx-c{display:flex;align-items:center;justify-content:center;padding:6px 3px}
+.tov-mx-on{display:block;width:100%;height:22px;border-radius:5px;background:#2938A8}
+.tov-mx-note{font-size:11.5px;color:var(--muted,#6b7686);margin:8px 0 0}
+#tovModels{overflow-x:auto}
+:root[data-theme=dark] .tov-hd{fill:#1E2440}:root[data-theme=dark] .tov-t,:root[data-theme=dark] .tov-exp-tk b,:root[data-theme=dark] .tov-mx-k b{fill:#E6E9FF;color:#E6E9FF}
+:root[data-theme=dark] .tov-box-in rect{fill:#10302F}:root[data-theme=dark] .tov-box-out rect{fill:#2A2140}:root[data-theme=dark] .tov-chip{fill:#232A45}
+/* Tiêu đề mục 0.x đã nêu tên; tiêu đề thẻ (giữ cho chia sẻ ảnh, nguồn) không hiện lặp. */
+.tov-sec .card > .chart-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tov-sec .card{position:relative}

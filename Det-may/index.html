@@ -26,6 +26,8 @@
 <script src="app/textile-fdi.js?v=30c67d83cfdc" defer></script>
 <script src="../data/textile-export.js?v=4da04b1831e9" defer></script>
 <script src="app/textile-export.js?v=803d32678687" defer></script>
+<script src="../data/textile-overview.js?v=12f504999c6f" defer></script>
+<script src="app/textile-overview.js?v=3fdfdbda6077" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -63,12 +65,12 @@
 <script src="../data/textile-policy.js?v=bda8ccde93a2" defer></script>
 <script src="app/textile-policy.js?v=b050261c33ea" defer></script>
 <link rel="stylesheet" href="app/textile-policy.css?v=2cd55f7f42aa">
-<script src="app/textile-frame.js?v=c93c90bc3cc9" defer></script>
+<script src="app/textile-frame.js?v=ed16d364d4d2" defer></script>
 <script src="../data/textile-news.js?v=b9cb139ef754" defer></script>
 <script src="app/textile-news.js?v=e315f77eecee" defer></script>
 <script src="app/legal-config.js?v=b06a7e37b411" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261202-cao-su-chuoi-gia-tri-2"></script>
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261202-cao-su-chuoi-gia-tri-3"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -88,6 +90,7 @@
 <link rel="stylesheet" href="app/textile-news.css?v=04fb4b3a26d3">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
 <link rel="stylesheet" href="app/textile-export.css?v=6607ea04f20b">
+<link rel="stylesheet" href="app/textile-overview.css?v=d1c990886ad4">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/textile.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="textile" defer></script>
@@ -130,10 +133,26 @@
   <div class="majorpane active" data-tab="mt1" id="pane-mt1">
     <div class="sectionhead"><div><h2>1. Tổng quan ngành dệt may</h2><p>Gia công xuất khẩu là chính: đơn hàng do nhãn hàng Mỹ, EU, Nhật quyết định; biên lợi nhuận do thuế quan, giá bông – xơ và lương quyết định. Sợi và may chạy theo hai lực khác nhau.</p></div></div>
     <div class="grid two">
-      <div class="card" data-block-id="dm-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3>
-        <p style="font-size:12.5px;line-height:1.6;margin:0">7 doanh nghiệp: may (TCM, TNG, MSH, GIL), sợi (STK, ADS), tập đoàn (VGT).</p>
-      </div>
+    <section class="ov-merge tov-sec" id="tov-01"><header class="ov-merge-h"><span class="ov-merge-n">0.1</span><div><h3>Chuỗi giá trị ngành dệt may</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-44" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Chuỗi giá trị ngành dệt may</div>
+        <div id="tovChain" class="cl-wide-src"></div>
+      </div></div></section>
+    <section class="ov-merge tov-sec" id="tov-02"><header class="ov-merge-h"><span class="ov-merge-n">0.2</span><div><h3>Cấu trúc xuất nhập khẩu</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-45" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cấu trúc xuất nhập khẩu</div>
+        <div id="tovTrade" class="cl-wide-src"></div>
+      </div></div></section>
+    <section class="ov-merge tov-sec" id="tov-03"><header class="ov-merge-h"><span class="ov-merge-n">0.3</span><div><h3>Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-46" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Vị trí doanh nghiệp niêm yết trong chuỗi giá trị</div>
+        <div id="tovExposure" class="cl-wide-src"></div>
+      </div></div></section>
+    <section class="ov-merge tov-sec" id="tov-04"><header class="ov-merge-h"><span class="ov-merge-n">0.4</span><div><h3>Các mô hình kinh doanh trong ngành may mặc</h3></div></header>
+      <div class="ov-merge-b"><div class="card" data-block-id="dm-47" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">Các mô hình kinh doanh trong ngành may mặc</div>
+        <div id="tovModels" class="cl-wide-src"></div>
+      </div></div></section>
       <div class="card" data-block-id="dm-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
         <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Xuất khẩu đi ngang, phân hóa.</mark> 9T/2026 dệt may <b>35,72 tỷ USD (+3,3%)</b>, nhanh hơn 6T (+1,7%); may mặc 28,24 tỷ USD (+2,2%). Mục tiêu phấn đấu của VITAS: <b>48 tỷ USD</b> (trước đây nêu 49–49,5); Q4 cần ~12,3 tỷ USD.</p>
