@@ -11177,6 +11177,35 @@
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
    ]
+  },
+  {
+   "id": "port.policy-tab",
+   "tier": "C",
+   "title": "Cảng & kho bãi › Chính sách: quy hoạch 2030, cảng Cần Giờ, Bộ luật Hàng hải sửa đổi, khung giá bốc dỡ, phí hạ tầng TP.HCM",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: Quốc hội thông qua Bộ luật Hàng hải và Đường thủy dự kiến kỳ họp 5/2027; miễn phí hạ tầng TP.HCM đến 30/06/2029"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Cang-bien/index.html",
+    "blocks": [
+     "cg-cs-01",
+     "cg-cs-02",
+     "cg-cs-03",
+     "cg-cs-04",
+     "cg-cs-05"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/port/policy.json (2 nhóm, 5 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_port_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
   }
  ]
 }
