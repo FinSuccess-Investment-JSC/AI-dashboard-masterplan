@@ -27,6 +27,9 @@ python scripts/fetch_realestate_backlog.py --sector construction || true
 if [ "$(date -u +%u)" = "1" ] && [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py --page-size 5000 || true; fi
 python scripts/build_pharma_extra.py || true
 python scripts/build_sector_public.py
+# Xe máy (03/12/2026): VAMM quý (vamm.vn), Honda Việt Nam tháng; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
+python scripts/fetch_motorcycle.py || true
+python scripts/build_motorcycle.py || true
 python scripts/fetch_bizmap.py || true
 python scripts/build_oil_public.py || true
 python scripts/build_plastic_prices.py || true

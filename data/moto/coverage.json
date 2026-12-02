@@ -1,0 +1,106 @@
+{
+ "built_at": "2026-12-02T21:06:33",
+ "checks": [
+  {
+   "k": "2021",
+   "want": 2492372,
+   "got": 2492372
+  },
+  {
+   "k": "2022",
+   "want": 3003160,
+   "got": 3003160
+  },
+  {
+   "k": "2023",
+   "want": 2516212,
+   "got": 2516212
+  },
+  {
+   "k": "2024",
+   "want": 2653607,
+   "got": 2653607
+  },
+  {
+   "k": "2025",
+   "want": 2615057,
+   "got": 2615057
+  },
+  {
+   "k": "2026-Q1",
+   "want": 729121,
+   "got": 729121
+  },
+  {
+   "k": "2026-Q2",
+   "want": 638431,
+   "got": 638431
+  },
+  {
+   "k": "2026-Q3",
+   "want": 686661,
+   "got": 686661
+  },
+  {
+   "k": "Honda 2024 (cả năm công bố)",
+   "want": 2147025,
+   "got": 2147025
+  },
+  {
+   "k": "Honda 2024 (cộng 12 tháng)",
+   "want": 2147025,
+   "got": 2147025,
+   "derived": [
+    "2024-02",
+    "2024-10"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "dataset": "honda_m",
+   "period": "2020-11",
+   "values": [
+    191416,
+    191415
+   ],
+   "chosen": 191415,
+   "rule": "thông cáo Honda > báo chí"
+  },
+  {
+   "dataset": "vinfast_global_q",
+   "period": "2023-Q2",
+   "values": [
+    10180,
+    10182
+   ],
+   "chosen": 10180,
+   "rule": "chọn bài công bố sau"
+  },
+  {
+   "dataset": "vinfast_global_q",
+   "period": "2023-Q3",
+   "values": [
+    28220,
+    28219
+   ],
+   "chosen": 28219,
+   "rule": "chọn bài công bố sau"
+  }
+ ],
+ "notes": [
+  "VAMM 2022: tổng 4 quý 3,003,157 lệch số năm công bố 3,003,160 (-3 xe) — dùng số năm công bố"
+ ],
+ "counts": {
+  "vamm_q": 36,
+  "honda_m": 94,
+  "honda_m_from_cum": 5,
+  "honda_exp": 35,
+  "honda_auto": 34,
+  "vinfast_global_q": 13,
+  "vinfast_vn": 2,
+  "prod_m": 105,
+  "imports_m": 154,
+  "vea_q": 31
+ }
+}

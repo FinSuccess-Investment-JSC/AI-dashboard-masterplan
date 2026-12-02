@@ -42,11 +42,6 @@ window.PKG = {
     {id: 'chCarMix', type: 'hbar', items: [['Xe hybrid', 64, C.teal], ['Xe nhập khẩu nguyên chiếc', 22, C.navy], ['Toàn bộ VAMA', 12, C.grey], ['Xe lắp ráp trong nước', 2, C.plum]], unit: '%', digits: 0, labelW: 200, src: [VAMA], period: '9T/2026',
       method: '% so cùng kỳ, cùng phạm vi thành viên VAMA. Hybrid là nhóm theo động cơ, chồng lên nhóm nhập khẩu/lắp ráp, nên không cộng các thanh.',
       insight: 'Cơ cấu nghiêng về xe nhập khẩu đổi biên đại lý tùy hãng phân phối, nên sản lượng chung tăng chưa đủ để kết luận lợi nhuận đại lý. Kiểm tiếp số xe bán theo hãng và biên gộp đại lý.'},
-    {id: 'chMoto', type: 'series', base: 'moto_output', series: [['Xe máy sản xuất', 'moto_output', C.teal, 'bar']], unit: 'nghìn chiếc', tableUnit: 'nghìn chiếc', digits: 0, table: 'tbl-moto', src: ['nso'],
-      method: 'Sản lượng sản xuất xe máy (NSO), toàn ngành.',
-      insight: 'Xe máy là chỉ báo sức mua của nhóm thu nhập trung bình; thị trường đã bão hòa, phần tăng chủ yếu từ xe điện. Kiểm tiếp số VAMM quý IV.'},
-    {id: 'motoTiles', type: 'tiles', items: [['VAMM bán ra · Q3/2026', '686.661 xe', '+10,4% so cùng kỳ'], ['VAMM bán ra · 9T/2026', '2.054.213 xe', 'thành viên VAMM']],
-      src: [VAMM], method: 'Số bán ra của thành viên Hiệp hội các nhà sản xuất xe máy, khác phạm vi với sản lượng sản xuất NSO.'},
     {id: 'chAutoGM', type: 'margin', syms: [['HAX', C.navy], ['SVC', C.teal], ['CTF', C.plum], ['TMT', C.gold]], table: 'tbl-auto-gm', src: ['cq'],
       method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý. HAX hợp nhất đại lý VinFast (Tương Lai Việt) từ cuối Q1/2026 nên cơ cấu doanh thu đổi từ quý này.',
       insight: 'Biên gộp đại lý phụ thuộc chiết khấu từ hãng và mức giảm giá cạnh tranh, nên có thể đi ngược sản lượng khi thị trường tăng nhờ khuyến mãi. Kiểm tiếp doanh số theo hãng và tồn kho xe trong BCTC quý.'},
@@ -94,12 +89,24 @@ window.PKG = {
         {q: 'Nguồn gốc xe bán ra và nước xuất xứ nhập khẩu', id: 'rf-q-origin', take: ['oto-109', 'oto-110']},
         {stage: 'co'},
         {q: 'Tăng trưởng ngành và doanh nghiệp', id: 'rf-q-cogrowth', meta: 'quy về quý: doanh số quý = tổng ba tháng', take: ['oto-113']}]},
-      {k: 'moto', t: 'Xe máy', d: 'Sản xuất trong nước (NSO) → bán ra của thành viên hiệp hội (VAMM).', kpis: ['spk-moto', 'spk-vamm'], asof: () => lastMonth(['moto_output']),
-        flow: [['prod', 'Sản xuất', 'Sản lượng sản xuất (NSO)'], ['sale', 'Đầu ra', 'Bán ra của hiệp hội (VAMM)']], items: [
-        {stage: 'prod'},
-        {q: 'Sản xuất xe máy đang tăng hay đi ngang?', id: 'rf-q-moto', meta: 'nghìn chiếc · NSO, toàn ngành', take: ['oto-14']},
-        {stage: 'sale'},
-        {q: 'Xe máy bán ra tăng bao nhiêu so với cùng kỳ?', id: 'rf-q-vamm', meta: 'bán ra (VAMM) khác phạm vi với sản xuất (NSO)', take: ['oto-15']}]},
+      // 03/12/2026: dữ liệu ngành xe máy cho phân tích buy-side (app/moto-sales.js, data/moto.js ← scripts/build_motorcycle.py):
+      // ô số → nhu cầu → cạnh tranh, xe điện → sản xuất, xuất nhập khẩu → VEA. Bỏ chart sản lượng NSO đơn lẻ và ô số VAMM gõ tay.
+      {k: 'moto', t: 'Xe máy', d: 'Doanh số VAMM, Honda Việt Nam → cạnh tranh và xe máy điện → sản xuất, xuất nhập khẩu → VEA.',
+        asof: () => { const q = Object.keys(window.MOTO?.vamm?.q || {}).sort().at(-1); return q ? 'Q' + q.slice(6) + '/' + q.slice(0, 4) : ''; },
+        flow: [['dem', 'Nhu cầu', 'VAMM, Honda, mùa vụ'], ['comp', 'Cạnh tranh', 'Honda trong VAMM, xe máy điện'], ['sup', 'Nguồn cung', 'Sản xuất, xuất nhập khẩu'], ['co', 'Doanh nghiệp', 'VEA (30% Honda Việt Nam)']], items: [
+        {html: () => window.MotoSales ? window.MotoSales.kpis() : document.createElement('div')},
+        {stage: 'dem'},
+        {q: 'Doanh số xe máy của thành viên VAMM', id: 'rf-q-mvamm', meta: 'thành viên Hiệp hội các nhà sản xuất xe máy · không gồm VinFast, xe điện ngoài hiệp hội · không gọi là toàn thị trường', take: ['oto-121']},
+        {q: 'Honda Việt Nam theo tháng và mùa vụ', id: 'rf-q-mhonda', meta: 'bán ra trong nước, không gồm xuất khẩu · năm dương lịch', take: ['oto-122', 'oto-123']},
+        {stage: 'comp'},
+        {q: 'Honda trong VAMM và xe máy điện VinFast', id: 'rf-q-mcomp', meta: 'tỷ trọng trong VAMM, cùng phạm vi · VinFast công bố riêng, không cộng vào VAMM', take: ['oto-124', 'oto-125']},
+        {q: 'Đóng góp tăng trưởng và VinFast toàn cầu', id: 'rf-q-mbridge', take: ['oto-126', 'oto-127']},
+        {stage: 'sup'},
+        {q: 'Sản xuất và bán ra', id: 'rf-q-mprod', meta: 'hai phạm vi khác nhau, không suy ra tồn kho', take: ['oto-128']},
+        {q: 'Xuất khẩu Honda và nhập khẩu xe máy, linh kiện', id: 'rf-q-mtrade', take: ['oto-129', 'oto-130']},
+        {stage: 'co'},
+        {q: 'VEA: lãi liên doanh, cổ tức nhận và lợi nhuận', id: 'rf-q-mvea', meta: 'tỷ đồng · không cộng các cột', take: ['oto-132']},
+        {q: 'Doanh số Honda và lãi liên doanh VEA', id: 'rf-q-mlink', meta: 'thống kê mô tả, không phải quan hệ nhân quả', take: ['oto-131', 'oto-133']}]},
       {k: 'margin', t: 'Biên đại lý', d: 'Sản lượng xe truyền vào lợi nhuận đại lý qua chiết khấu từ hãng, mức giảm giá và dịch vụ hậu mãi.', kpis: ['spk-dgm', 'spk-dnp', 'spk-pe'], asof: () => lastQuarter(['HAX', 'SVC', 'CTF', 'TMT']),
         flow: [['gm', 'Đầu ra', 'Biên gộp, biên ròng đại lý']], items: [
         // 01/12/2026: bỏ câu "Doanh số xe đang tăng ở nhóm nào?" (trùng 1.2 tab Ô tô) cùng thẻ bản sao oto-16, oto-17.
