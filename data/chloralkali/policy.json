@@ -1,0 +1,629 @@
+{
+ "as_of": "2026-12-02",
+ "note": "Nguồn duy nhất cho Xút – Clo › Bức tranh ngành › 04 Chính sách (Xut-clo/app/xc-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_chloralkali_policy.py",
+ "groups": [
+  {
+   "id": "input",
+   "n": 1,
+   "label": "Điện & muối",
+   "stage": "Đầu vào – chi phí sản xuất",
+   "modules": [
+    "1.1",
+    "1.2",
+    "1.3"
+   ]
+  },
+  {
+   "id": "rules",
+   "n": 2,
+   "label": "Quặng, thuế & pháp lý",
+   "stage": "Nguyên liệu P4, thuế xuất khẩu, luật chuyên ngành",
+   "modules": [
+    "2.1",
+    "2.2",
+    "2.3"
+   ]
+  }
+ ],
+ "aliases": {
+  "power": "1.1",
+  "salt": "1.3",
+  "apatit": "2.1",
+  "tax": "2.2",
+  "law": "2.3"
+ },
+ "modules": [
+  {
+   "id": "1.1",
+   "group": "input",
+   "block": "xc-cs-01",
+   "short": "Giá điện sản xuất",
+   "title": "Giá điện sản xuất đã tăng bao nhiêu qua các lần điều chỉnh, và lần 01/11/2026 đổi chiều thế nào?",
+   "insight": "Giá điện bình quân tăng từ 1.720,65 lên 2.204,07 đ/kWh (+28%) qua các quyết định 2017–2025, giá giờ bình thường cấp 110 kV tăng từ 1.434 lên 1.811 đ/kWh (+26%); lần 01/11/2026 giảm 2% còn 2.159,90 đ/kWh và cấp tương ứng (trên 35 kV đến dưới 220 kV) về 1.792 đ/kWh. Với định mức khoảng 2.216 kWh mỗi tấn NaOH, mỗi 100 đ/kWh đổi chi phí điện khoảng 0,22 triệu đồng/tấn xút.",
+   "viz": {
+    "type": "steps",
+    "title": "Giá điện bán lẻ sản xuất qua các quyết định điều chỉnh",
+    "sub": "đ/kWh · giá bình quân và giá giờ bình thường cấp điện áp cao · từ 01/11/2026 áp cấp mới (trên 35 kV đến dưới 220 kV), không nối thẳng với cấp 110 kV cũ",
+    "unit": "đ/kWh",
+    "digits": 0,
+    "x": [
+     "12/2017",
+     "3/2019",
+     "5/2023",
+     "11/2023",
+     "10/2024",
+     "5/2025",
+     "11/2026"
+    ],
+    "series": [
+     {
+      "name": "Giá bình quân",
+      "color": "#2938A8",
+      "values": [
+       1720.65,
+       1864.44,
+       1920.37,
+       2006.79,
+       2103.12,
+       2204.07,
+       2159.9
+      ]
+     },
+     {
+      "name": "Giá giờ bình thường, cấp 110 kV",
+      "color": "#59C5C8",
+      "values": [
+       1434,
+       1536,
+       1584,
+       1649,
+       1728,
+       1811,
+       1792
+      ]
+     }
+    ],
+    "src": [
+     0,
+     1
+    ]
+   },
+   "impacts": [
+    {
+     "seg": "Xút – clo (HVT, CSV)",
+     "dir": "up",
+     "note": "giá bình quân giảm 2% từ 01/11/2026; điện là khoản lớn trong giá vốn điện phân (khoảng 35% chi phí nguyên nhiên liệu của HVT 2019–2024)"
+    },
+    {
+     "seg": "P4 (DGC)",
+     "dir": "flat",
+     "note": "lò điện P4 cũng dùng điện sản xuất; mức giảm nhỏ so với các lần tăng trước"
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Biên"
+   ],
+   "tickers": [
+    {
+     "t": "HVT",
+     "k": "direct"
+    },
+    {
+     "t": "CSV",
+     "k": "direct"
+    },
+    {
+     "t": "DGC",
+     "k": "indirect"
+    }
+   ],
+   "explain": "Biểu giá bán lẻ điện do Bộ Công Thương quyết định; nhóm sản xuất trả theo cấp điện áp và khung giờ. QĐ 14/2025/QĐ-TTg (hiệu lực 29/5/2025) đổi cấu trúc cấp điện áp, lần áp dụng đầu tiên là QĐ 2892/QĐ-BCT từ 01/11/2026, nên chuỗi cấp 110 kV cũ và cấp mới chỉ so sánh gần đúng. Định mức điện phân màng theo tài liệu EU BREF 2014: trung vị khoảng 2.500 kWh/tấn clo, tức khoảng 2.216 kWh/tấn NaOH 100%.",
+   "legal": [
+    [
+     "Quyết định",
+     "4495/QĐ-BCT (2017), 648/QĐ-BCT (2019), 1062/QĐ-BCT và 2941/QĐ-BCT (2023), 2699/QĐ-BCT (2024), 1279/QĐ-BCT (2025), 2892/QĐ-BCT (hiệu lực 01/11/2026)"
+    ],
+    [
+     "Cơ cấu biểu giá",
+     "Quyết định 14/2025/QĐ-TTg, hiệu lực 29/5/2025"
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Bộ Công Thương: QĐ 1279/QĐ-BCT (09/05/2025) và các quyết định trước",
+     "url": "https://luatvietnam.vn/dien-luc/quyet-dinh-1279-qd-bct-cua-bo-cong-thuong-quy-dinh-ve-gia-ban-dien-399752-d1.html",
+     "date": "2026-11-26"
+    },
+    {
+     "label": "QĐ 2892/QĐ-BCT, SGGP 05/11/2026",
+     "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html",
+     "date": "2026-11-26"
+    },
+    {
+     "label": "EU BREF Chlor-alkali 2014",
+     "url": "https://en.prtr-es.miteco.gob.es/Data/images/BREF_Chlor_alkali_2014.pdf",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "1.2",
+   "group": "input",
+   "block": "xc-cs-02",
+   "short": "Khung giờ điện",
+   "title": "Khung giờ mới làm giá điện của nhà máy điện phân chạy đều thay đổi ra sao?",
+   "insight": "Ở cấp trên 35 kV đến dưới 220 kV, giờ cao điểm 3.218 đ/kWh gấp 2,9 lần giờ thấp điểm 1.123 đ/kWh; nhà máy chạy đều 24 giờ cả tuần trả bình quân gia quyền khoảng 1.879 đ/kWh, cao hơn giá giờ bình thường (1.792 đ/kWh) khoảng 5%, còn phần tải dồn sang thấp điểm chỉ trả bằng 63% giá giờ bình thường.",
+   "viz": {
+    "type": "hbars",
+    "title": "Giá điện sản xuất theo khung giờ, cấp trên 35 kV đến dưới 220 kV",
+    "sub": "đ/kWh · biểu giá QĐ 2892/QĐ-BCT từ 01/11/2026, khung giờ QĐ 963/QĐ-BCT · bình quân gia quyền tính cho tải đều (thứ Hai–thứ Bảy: cao điểm 5 giờ, thấp điểm 6 giờ; Chủ nhật không cao điểm)",
+    "unit": "đ/kWh",
+    "digits": 0,
+    "rows": [
+     {
+      "label": "Thấp điểm (0h–6h)",
+      "value": 1123,
+      "color": "#59C5C8"
+     },
+     {
+      "label": "Giờ bình thường",
+      "value": 1792,
+      "color": "#2938A8"
+     },
+     {
+      "label": "Cao điểm (17h30–22h30, thứ Hai–thứ Bảy)",
+      "value": 3218,
+      "color": "#861C52"
+     },
+     {
+      "label": "Bình quân gia quyền, tải đều 24/7",
+      "value": 1879,
+      "color": "#1D2678"
+     }
+    ],
+    "src": [
+     0,
+     1
+    ]
+   },
+   "impacts": [
+    {
+     "seg": "Điện phân chạy đều 24/7",
+     "dir": "down",
+     "note": "giá bình quân gia quyền cao hơn giá giờ bình thường khoảng 5%"
+    },
+    {
+     "seg": "Tải dồn sang thấp điểm",
+     "dir": "up",
+     "note": "giá thấp điểm bằng 63% giá giờ bình thường"
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Biên"
+   ],
+   "tickers": [
+    {
+     "t": "HVT",
+     "k": "direct"
+    },
+    {
+     "t": "CSV",
+     "k": "direct"
+    },
+    {
+     "t": "DGC",
+     "k": "indirect"
+    }
+   ],
+   "explain": "QĐ 963/QĐ-BCT (hiệu lực 22/4/2026) đổi khung giờ: cao điểm 17h30–22h30 thứ Hai–thứ Bảy, thấp điểm 0h–6h mọi ngày, Chủ nhật không có cao điểm. Giá bình quân gia quyền là phép tính theo số giờ mỗi khung với tải phẳng, không phải số liệu hóa đơn.",
+   "legal": [
+    [
+     "Biểu giá",
+     "QĐ 2892/QĐ-BCT, hiệu lực 01/11/2026"
+    ],
+    [
+     "Khung giờ",
+     "QĐ 963/QĐ-BCT, hiệu lực 22/4/2026"
+    ]
+   ],
+   "sources": [
+    {
+     "label": "QĐ 2892/QĐ-BCT, SGGP 05/11/2026",
+     "url": "https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html",
+     "date": "2026-11-26"
+    },
+    {
+     "label": "Bộ Công Thương: giờ cao điểm, thấp điểm",
+     "url": "https://moit.gov.vn/tin-tuc/quy-dinh-moi-ve-gio-cao-diem-thap-diem-cua-he-thong-dien-quoc-gia.html",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "group": "input",
+   "block": "xc-cs-03",
+   "short": "Hạn ngạch muối",
+   "title": "Hạn ngạch thuế quan muối nhập khẩu được nới ra bao nhiêu mỗi năm?",
+   "insight": "Hạn ngạch muối (HS 2501) tăng từ 80.000 tấn năm 2021 lên 97.020 tấn năm 2026 (+21%); hàng trong hạn ngạch chịu thuế 15%, ngoài hạn ngạch 50% (số 2023 và 2025).",
+   "viz": {
+    "type": "bars",
+    "title": "Hạn ngạch thuế quan nhập khẩu muối theo năm",
+    "sub": "nghìn tấn · HS 2501 · thông tư điều hành của Bộ Công Thương",
+    "unit": "nghìn tấn",
+    "digits": 2,
+    "x": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "series": [
+     {
+      "name": "Hạn ngạch",
+      "color": "#2938A8",
+      "values": [
+       80,
+       80,
+       84,
+       88,
+       92.4,
+       97.02
+      ]
+     }
+    ],
+    "src": [
+     0
+    ]
+   },
+   "impacts": [
+    {
+     "seg": "Xút – clo dùng muối nhập (HVT, CSV)",
+     "dir": "up",
+     "note": "hạn ngạch nới dần; thuế trong hạn ngạch 15% so với 50% ngoài hạn ngạch"
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Sản lượng"
+   ],
+   "tickers": [
+    {
+     "t": "HVT",
+     "k": "direct"
+    },
+    {
+     "t": "CSV",
+     "k": "direct"
+    }
+   ],
+   "explain": "Hạn ngạch thuế quan là lượng nhập khẩu được hưởng thuế suất thấp; phần vượt chịu thuế suất ngoài hạn ngạch. Lượng hằng năm do thông tư của Bộ Công Thương công bố.",
+   "legal": [
+    [
+     "2026",
+     "Thông tư 03/2026/TT-BCT (26/01/2026), hiệu lực 15/3–31/12/2026"
+    ],
+    [
+     "2025",
+     "Thông tư 01/2025/TT-BCT (15/01/2025)"
+    ],
+    [
+     "2024",
+     "Thông tư 37/2023/TT-BCT (22/12/2023)"
+    ],
+    [
+     "2023",
+     "Thông tư 13/2023/TT-BCT (09/6/2023)"
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Thông tư 03/2026/TT-BCT, LuatVietnam",
+     "url": "https://english.luatvietnam.vn/circular-no-03-2026-tt-bct-dated-january-26-2026-of-the-ministry-of-industry-and-trade-providing-the-import-tariff-rate-quotas-for-salt-and-birds-e-425073-doc1.html",
+     "date": "2026-11-26"
+    }
+   ]
+  },
+  {
+   "id": "2.1",
+   "group": "rules",
+   "block": "xc-cs-04",
+   "short": "Quặng apatit",
+   "title": "Mất khai trường quặng tự khai thác, lợi nhuận DGC chịu sức ép đến đâu?",
+   "insight": "Khai trường 25 tạm dừng để phục vụ điều tra nên DGC dùng toàn bộ quặng mua ngoài và nhập khẩu: biên lãi gộp quý 3/2026 xuống 20,5% từ 31,1%, lợi nhuận sau thuế 9 tháng 1.369,4 tỷ đồng (−45,9%) đã đạt 85,6% kế hoạch 1.600 tỷ, mức kế hoạch thấp hơn gần một nửa so với hơn 3.150 tỷ năm 2025.",
+   "viz": {
+    "type": "hbars",
+    "title": "Lợi nhuận sau thuế của DGC: thực tế 2025, kế hoạch và thực hiện 2026",
+    "sub": "tỷ đồng · báo cáo hợp nhất",
+    "unit": "tỷ đồng",
+    "digits": 1,
+    "rows": [
+     {
+      "label": "Thực hiện 2025 (hơn 3.150)",
+      "value": 3150,
+      "color": "#2938A8"
+     },
+     {
+      "label": "Kế hoạch 2026",
+      "value": 1600,
+      "color": "#8997D6"
+     },
+     {
+      "label": "Thực hiện 9 tháng 2026",
+      "value": 1369.4,
+      "color": "#59C5C8"
+     }
+    ],
+    "src": [
+     0,
+     1
+    ]
+   },
+   "viz2": {
+    "type": "bars",
+    "title": "Biên lãi gộp của DGC, quý 3",
+    "sub": "% doanh thu",
+    "unit": "%",
+    "digits": 1,
+    "x": [
+     "Quý 3/2025",
+     "Quý 3/2026"
+    ],
+    "series": [
+     {
+      "name": "Biên lãi gộp",
+      "color": "#2938A8",
+      "values": [
+       31.1,
+       20.5
+      ]
+     }
+    ],
+    "src": [
+     0
+    ]
+   },
+   "impacts": [
+    {
+     "seg": "DGC",
+     "dir": "down",
+     "note": "mua quặng ngoài và nhập khẩu làm giá vốn P4 tăng; Vietcap dựng kịch bản chưa có quặng tự chủ trong 2026–2028"
+    },
+    {
+     "seg": "Xút – clo (HVT, CSV)",
+     "dir": "flat",
+     "note": "không dùng quặng apatit"
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Biên",
+    "Sản lượng"
+   ],
+   "tickers": [
+    {
+     "t": "DGC",
+     "k": "direct"
+    }
+   ],
+   "explain": "DGC chưa nhận được kết luận chính thức của cơ quan chức năng về việc khai trường 25 tạm dừng nên chưa nêu thời điểm hoạt động lại; công ty cho biết vẫn mua quặng từ đơn vị được phép khai thác trong nước và nhập khẩu thêm. Chi phí lưu huỳnh, điện, than cốc, amoniac cũng tăng trong quý.",
+   "legal": [
+    [
+     "Kế hoạch 2026",
+     "Lợi nhuận sau thuế 1.600 tỷ đồng, thông qua tại ĐHĐCĐ ngày 13/08/2026"
+    ],
+    [
+     "Quy hoạch quặng",
+     "Quyết định 1893/QĐ-TTg phê duyệt quy hoạch thăm dò, khai thác, chế biến và sử dụng quặng apatit 2020–2030"
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Báo Pháp luật: DGC báo lãi giảm 37%, khai trường tạm dừng do điều tra",
+     "url": "https://doanhnhan.baophapluat.vn/hoa-chat-duc-giang-dgc-bao-lai-giam-37-khai-truong-quang-tam-dung-hoat-dong-do-dieu-tra.md",
+     "date": "2026-12-02"
+    },
+    {
+     "label": "Nhà đầu tư: DGC đặt kế hoạch lợi nhuận giảm gần một nửa (13/08/2026)",
+     "url": "https://nhadautu.vn/dgc-dat-ke-hoach-loi-nhuan-giam-gan-mot-nua-nguon-quang-tro-thanh-bien-so-d106952.html",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "id": "2.2",
+   "group": "rules",
+   "block": "xc-cs-05",
+   "short": "Thuế xuất khẩu P4",
+   "title": "Thuế xuất khẩu phốt pho vàng (P4) tăng lên bao nhiêu và DGC phụ thuộc xuất khẩu tới đâu?",
+   "insight": "Thuế xuất khẩu P4 đi từ 5% lên 10% từ 01/01/2026 và 15% từ 01/01/2027, trong khi 69% doanh thu hợp nhất của DGC năm 2025 (7.769 tỷ đồng) là xuất khẩu, mức đã giảm từ 82% năm 2022.",
+   "badge": "Sắp hiệu lực",
+   "viz": {
+    "type": "steps",
+    "title": "Thuế suất thuế xuất khẩu phốt pho vàng (P4)",
+    "sub": "% · Nghị định 199/2025/NĐ-CP sửa Nghị định 26/2023/NĐ-CP",
+    "unit": "%",
+    "digits": 0,
+    "x": [
+     "Đến 31/12/2025",
+     "Từ 01/01/2026",
+     "Từ 01/01/2027"
+    ],
+    "series": [
+     {
+      "name": "Thuế xuất khẩu P4",
+      "color": "#861C52",
+      "values": [
+       5,
+       10,
+       15
+      ]
+     }
+    ],
+    "src": [
+     0
+    ]
+   },
+   "viz2": {
+    "type": "bars",
+    "title": "Tỷ trọng doanh thu xuất khẩu trong doanh thu hợp nhất của DGC",
+    "sub": "% doanh thu · toàn doanh nghiệp, không chỉ P4",
+    "unit": "%",
+    "digits": 1,
+    "x": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "series": [
+     {
+      "name": "Tỷ trọng xuất khẩu",
+      "color": "#2938A8",
+      "values": [
+       78.5,
+       72.2,
+       81.9,
+       78.1,
+       68.4,
+       69
+      ]
+     }
+    ],
+    "src": [
+     1
+    ]
+   },
+   "impacts": [
+    {
+     "seg": "DGC (P4 xuất khẩu)",
+     "dir": "down",
+     "note": "thuế xuất khẩu gấp ba, từ 5% lên 15% sau hai bước, trừ khi hiệp định thương mại có lộ trình riêng"
+    }
+   ],
+   "channels": [
+    "Doanh thu",
+    "Biên",
+    "Sản lượng"
+   ],
+   "tickers": [
+    {
+     "t": "DGC",
+     "k": "direct"
+    }
+   ],
+   "explain": "Thuế xuất khẩu theo Biểu thuế xuất khẩu của Nghị định 26/2023/NĐ-CP, sửa bởi Nghị định 199/2025/NĐ-CP (ký 08/7/2025). Tỷ trọng xuất khẩu của DGC lấy từ báo cáo thường niên, gồm toàn bộ sản phẩm xuất khẩu, không riêng P4.",
+   "legal": [
+    [
+     "Nghị định",
+     "199/2025/NĐ-CP, ký 08/7/2025"
+    ],
+    [
+     "Mốc thuế",
+     "5% đến hết 2025; 10% từ 01/01/2026; 15% từ 01/01/2027"
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Báo Đại Đoàn Kết: tăng thuế suất thuế xuất khẩu, nhập khẩu một số mặt hàng",
+     "url": "https://daidoanket.vn/tang-thue-suat-thue-xuat-khau-nhap-khau-uu-dai-doi-voi-mot-so-mat-hang-10309977.html",
+     "date": "2026-12-02"
+    },
+    {
+     "label": "DGC: Báo cáo thường niên 2024, 2025 (qua WiData)",
+     "url": "https://mcp.widata.vn/nguon/AcTaBZcvFvoJdjEg7ml0SQ",
+     "date": "2026-12-02"
+    }
+   ]
+  },
+  {
+   "id": "2.3",
+   "group": "rules",
+   "block": "xc-cs-06",
+   "short": "Luật Hóa chất 2025",
+   "title": "Luật Hóa chất 2025 có hiệu lực khi nào và đặt thêm yêu cầu gì cho nhà máy xút, clo, P4?",
+   "insight": "Luật 69/2025/QH15 (48 điều) thông qua 14/06/2025, hiệu lực 01/01/2026; giấy phép kinh doanh hóa chất cần kiểm soát đặc biệt có thời hạn 5 năm, mọi giao dịch loại này phải lập phiếu kiểm soát mua, bán và đưa lên cơ sở dữ liệu chuyên ngành, và 3 nghị định cùng 2 thông tư hướng dẫn đã được ban hành.",
+   "badge": "Có hiệu lực",
+   "viz": {
+    "type": "timeline",
+    "title": "Tiến trình Luật Hóa chất 2025",
+    "sub": "mốc văn bản",
+    "points": [
+     {
+      "date": "2025-06-14",
+      "label": "Thông qua",
+      "text": "Quốc hội thông qua Luật 69/2025/QH15"
+     },
+     {
+      "date": "2026-01-01",
+      "label": "Hiệu lực",
+      "text": "Luật bắt đầu thi hành, 48 điều"
+     },
+     {
+      "date": "2026-01-19",
+      "label": "Hướng dẫn",
+      "text": "3 nghị định và 2 thông tư hướng dẫn đã ban hành"
+     }
+    ],
+    "src": [
+     0,
+     1
+    ]
+   },
+   "impacts": [
+    {
+     "seg": "Nhà máy xút, clo, P4",
+     "dir": "flat",
+     "note": "tác động tùy danh mục hóa chất cấm, cần kiểm soát đặc biệt và có điều kiện theo nghị định hướng dẫn; thêm yêu cầu kế hoạch ứng phó sự cố và khoảng cách an toàn"
+    }
+   ],
+   "channels": [
+    "Chi phí",
+    "Vốn đầu tư"
+   ],
+   "tickers": [
+    {
+     "t": "HVT",
+     "k": "indirect"
+    },
+    {
+     "t": "CSV",
+     "k": "indirect"
+    },
+    {
+     "t": "DGC",
+     "k": "indirect"
+    }
+   ],
+   "explain": "Luật bao quát toàn vòng đời hóa chất từ sản xuất, kinh doanh, xuất nhập khẩu, vận chuyển, tồn trữ, sử dụng đến xử lý chất thải; hóa chất được xếp thành hóa chất cấm, cần kiểm soát đặc biệt và có điều kiện. UBND cấp tỉnh được giao lộ trình áp dụng khoảng cách an toàn với cơ sở hiện hữu và xây dựng kế hoạch ứng phó sự cố cấp tỉnh.",
+   "legal": [
+    [
+     "Luật",
+     "69/2025/QH15, thông qua 14/06/2025, hiệu lực 01/01/2026"
+    ],
+    [
+     "Giấy phép",
+     "Hóa chất cần kiểm soát đặc biệt: thời hạn 5 năm"
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Bộ Công Thương: các điểm mới của Luật Hóa chất 2025",
+     "url": "https://moit.gov.vn/tin-tuc/cac-diem-moi-cua-luat-hoa-chat-2025.html",
+     "date": "2026-12-02"
+    },
+    {
+     "label": "LuatVietnam: Luật 69/2025/QH15 và văn bản hướng dẫn",
+     "url": "https://luatvietnam.vn/bai-viet-lien-quan/luat-69-2025-qh15-404589.html",
+     "date": "2026-12-02"
+    }
+   ]
+  }
+ ]
+}
