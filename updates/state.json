@@ -17,9 +17,11 @@
   "bank.eximbank": {},
   "comparison.financials": {},
   "bank.wi.daily": {
-   "lastAttempt": "2026-11-30T09:14:09+07:00",
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
    "lastSuccess": "2026-11-30T09:14:09+07:00",
-   "lastNote": "9/11 file Wi cập nhật tới 27-30/11 (TPCP, tỷ giá 30/11, lãi suất huy động 30/11, P/E ngân hàng 27/11); gbond_primary_auctions vẫn lỗi (Wi bỏ cột winning_yield khi null); sector_ratio_daily_107 rỗng giữ số cũ"
+   "lastNote": "9/11 file Wi cập nhật tới 27-30/11 (TPCP, tỷ giá 30/11, lãi suất huy động 30/11, P/E ngân hàng 27/11); gbond_primary_auctions vẫn lỗi (Wi bỏ cột winning_yield khi null); sector_ratio_daily_107 rỗng giữ số cũ",
+   "lastError": "gbond_primary_auctions: ingest báo thiếu cột winning_yield (phiên không trúng thầu không có lãi suất), gọi lại 1 lần vẫn lỗi, giữ số cũ (đến 21/10); 9 file còn lại đã merge đến 01–02/12/2026, tin tức CBTT/ai_news đã thay",
+   "attempts": 1
   },
   "bank.wi.monthly": {
    "lastAttempt": "2026-11-30T09:14:09+07:00",
@@ -188,14 +190,14 @@
    "attempts": 1
   },
   "realestate.wi.daily": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi BĐS: dư nợ/nợ chậm trả TPDN BĐS T11/2026 (đã khép), lãi tái cấp vốn 02/12; refi_hist/sector_ratio_older trùng lệnh khác nên builder báo thiếu, số giữ nguyên"
   },
   "realestate.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi BĐS cập nhật cùng lượt realestate.wi.daily (ngày 02/12/2026)"
   },
   "realestate.market-quarterly": {
    "lastAttempt": "2026-11-26T13:02:51+07:00",
@@ -245,14 +247,14 @@
    "lastNote": "Nguồn FIA chặn IP cloud; runner máy người dùng đã cập nhật Cục ĐTNN ngày 11/11/2026 (commit b941e3e). Không sửa trang."
   },
   "textile.wi.daily": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi dệt may đến T10/2026 (XK Hàn/TQ); xuất khẩu Mỹ theo năm 2025"
   },
   "textile.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi bông/xơ/PTA/MEG đến 01/12/2026"
   },
   "textile.trade-tariff": {
    "lastAttempt": "2026-12-01T13:02:40+07:00",
@@ -284,9 +286,9 @@
    "lastNote": "XK dệt may 9T/2026 35,72 tỷ USD +3,3%"
   },
   "port.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi cảng: BDI 01/12/2026, vận tải biển T10/2026, PortWatch (ingest)"
   },
   "port.freight": {
    "lastAttempt": "2026-11-20T13:02:17+07:00",
@@ -319,9 +321,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
   },
   "agri.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi nông sản: heo hơi 02/12 (54,2 nghìn/kg), cà phê/ngô/đậu nành đến 01–02/12/2026"
   },
   "port.wi.monthly": {
    "lastAttempt": "2026-11-27T09:19:55+07:00",
@@ -334,14 +336,14 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "seafood.wi.monthly": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastSuccess": "2026-11-27T09:19:55+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi thủy sản: XK thủy sản T10/2026 1.263,6 triệu USD; nhập khẩu Mỹ/EU đến T9/2026"
   },
   "seafood.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi cá tra/tôm đến 27/11/2026"
   },
   "seafood.duties": {
    "lastAttempt": "2026-10-09T23:21:14+07:00",
@@ -366,34 +368,34 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 09/10/2026 (Wi mới + evidence.json); không cần rà lần đầu"
   },
   "port.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "agri.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "seafood.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "shipping.wi.daily": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "Wi vận tải biển: BDI 3.049, Brent 94,41 (02/12/2026), BDTI/BCTI đến 01/12"
   },
   "shipping.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "Wi vận tải biển cập nhật cùng lượt (ngày 02/12/2026)"
   },
   "shipping.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "shipping.outlook": {
    "lastAttempt": "2026-12-01T13:02:41+07:00",
@@ -433,14 +435,14 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "construction.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "Wi xây dựng: nhựa đường/than/thép đến 01/12/2026; xi măng/đá/cát chỉ đến T10"
   },
   "construction.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "construction.disbursement": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -477,9 +479,9 @@
    "lastNote": "Đã dựng và kiểm chứng ngày 11/10/2026"
   },
   "insurance.wi.quarterly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "Wi bảo hiểm: ratio_ins đã gọi lại; sector_fs_ins trả rỗng (cây v3), giữ số cũ"
   },
   "insurance.wi.monthly": {
    "lastAttempt": "2026-11-27T09:19:56+07:00",
@@ -487,14 +489,14 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "insurance.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "Wi lợi suất TPCP 10Y 4,541% (02/12/2026); huy động 12T nhóm NHTM lớn T11 5,64%"
   },
   "insurance.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "insurance.market": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -531,14 +533,14 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "retail.wi.weekly": {
-   "lastAttempt": "2026-11-27T09:19:56+07:00",
-   "lastSuccess": "2026-11-27T09:19:56+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "Wi bán lẻ: tổng mức bán lẻ T10/2026 695.472 tỷ; CPI T10 5,09% YoY"
   },
   "retail.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:45+07:00",
+   "lastSuccess": "2026-12-02T09:17:45+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "retail.market": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -582,9 +584,9 @@
    "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
   },
   "pharma.wi.valuation": {
-   "lastAttempt": "2026-11-27T09:19:57+07:00",
-   "lastSuccess": "2026-11-27T09:19:57+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastSuccess": "2026-12-02T09:17:46+07:00",
+   "lastNote": "sector_ratio_daily trả rỗng (cây Wi v3), giữ giá trị cũ"
   },
   "pharma.market": {
    "lastAttempt": "2026-10-29T13:12:41+07:00",
@@ -673,9 +675,9 @@
   },
   "steel.ai.cycle": {},
   "steel.wi.weekly": {
-   "lastAttempt": "2026-11-17T09:23:00+07:00",
-   "lastSuccess": "2026-11-17T09:23:00+07:00",
-   "lastNote": "Wi 17/11: build_steel_wi đủ lời gọi (to_time 17/11)"
+   "lastAttempt": "2026-12-02T09:17:44+07:00",
+   "lastSuccess": "2026-12-02T09:17:44+07:00",
+   "lastNote": "Wi thép/quặng/than cốc/phế đến 01–02/12/2026; sản lượng thép VN T10/2026"
   },
   "steel.wi.monthly": {
    "lastAttempt": "2026-11-17T09:23:00+07:00",
@@ -712,9 +714,9 @@
    "lastNote": "Mở hhv.com.vn: bản tin mới nhất Q3/2026 (30/10/2026) và chỉ số Bắc Ninh Q3/2026 đã có trên trang; chưa có Q4"
   },
   "insurance.wi.ratio": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastSuccess": "2026-11-27T09:19:55+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastSuccess": "2026-12-02T09:17:46+07:00",
+   "lastNote": "ratio_ins gọi lại đến 2026"
   },
   "insurance.reinsurance": {
    "lastAttempt": "2026-11-18T13:04:21+07:00",
@@ -722,9 +724,9 @@
    "lastNote": "Mở guycarp.com: chỉ có index 1/1/2026; chưa có index 1/1/2027, trang giữ 1/7/2026 -16% toàn cầu"
   },
   "retail.wi.gold": {
-   "lastAttempt": "2026-11-27T09:19:55+07:00",
-   "lastSuccess": "2026-11-27T09:19:55+07:00",
-   "lastNote": "Wi 27/11/2026 build xong; sector_ratio v3 rỗng, giữ số cũ (nếu có)"
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastSuccess": "2026-12-02T09:17:46+07:00",
+   "lastNote": "Vàng SJC 130.000 nghìn/lượng (02/12/2026), vàng nhẫn 129.800"
   },
   "retail.calendar": {
    "lastAttempt": "2026-11-26T13:02:51+07:00",
@@ -747,9 +749,9 @@
    "lastNote": "Mở vanban.chinhphu.vn trang 1 (văn bản 15–24/11/2026): không có văn bản khung giá dịch vụ cảng biển mới (chỉ TT 71/2026/TT-BCT về phân hạng trung tâm logistics). Chưa có số công suất bến mới. Không sửa trang."
   },
   "shipping.wi.fearnleys": {
-   "lastAttempt": "2026-12-01T09:13:14+07:00",
-   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys (gọi lại 01/12); giữ số cũ",
-   "attempts": 17,
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastError": "Wi trả 404 cho cả 19 chỉ tiêu Fearnleys (02/12/2026); giữ số cũ, các khối BDI/Brent/cước dầu đã cập nhật",
+   "attempts": 18,
    "stuck": true
   },
   "shipping.derived": {
@@ -884,8 +886,16 @@
   "aviation.caa": {},
   "aviation.documents": {},
   "beer.market": {},
-  "chloralkali.wi.p4": {},
-  "chloralkali.wi.naoh": {},
+  "chloralkali.wi.p4": {
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastSuccess": "2026-12-02T09:17:46+07:00",
+   "lastNote": "P4 28.329,67 CNY/tấn (01/12/2026), ghi đè monthly/weekly"
+  },
+  "chloralkali.wi.naoh": {
+   "lastAttempt": "2026-12-02T09:17:46+07:00",
+   "lastSuccess": "2026-12-02T09:17:46+07:00",
+   "lastNote": "NaOH 560 CNY/tấn (01/12/2026), ghi đè monthly/weekly"
+  },
   "oil.hot-news": {},
   "shipping.hot-news": {},
   "port.hot-news": {},
@@ -7230,16 +7240,6 @@
    "signals": []
   },
   {
-   "id": "steel.wi.weekly",
-   "tier": "B",
-   "title": "Wi: CB300, tôn Hoa Sen, thép phế, than cốc, quặng, mạ kẽm TQ",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "construction.hot-topics",
    "tier": "C",
    "title": "Chủ đề nóng: luồng tin dự án, giải ngân, nhà thầu, vật liệu (Tiêu điểm → Tin mới nhất → Chủ đề đang theo dõi)",
@@ -7430,226 +7430,6 @@
    "signals": []
   },
   {
-   "id": "realestate.wi.daily",
-   "tier": "B",
-   "title": "Wi: TPDN BĐS (phát hành, dư nợ, chậm trả), vĩ mô (FDI, GDP, CPI nhà ở, tín dụng, lãi suất), định giá 4 phân ngành",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "realestate.wi.weekly",
-   "tier": "B",
-   "title": "Wi: lịch đáo hạn TPDN BĐS 2026–2027, giá thép, xi măng",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.wi.daily",
-   "tier": "B",
-   "title": "Wi: xuất nhập khẩu dệt may theo tháng và thị trường, sản lượng, IIP, bán lẻ quần áo Mỹ, định giá hai phân ngành",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "textile.wi.weekly",
-   "tier": "B",
-   "title": "Wi: giá bông ICE, sợi và bông Trung Quốc, xơ PSF, PTA, MEG",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.wi.weekly",
-   "tier": "B",
-   "title": "Wi: Baltic Dry Index",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "agri.wi.weekly",
-   "tier": "B",
-   "title": "Wi: heo hơi, gạo nội địa, Robusta, TSR20, ngô, khô đậu CBOT",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.wi.monthly",
-   "tier": "B",
-   "title": "Wi: XK thủy sản tổng và theo Mỹ, Trung Quốc, Nhật, Hàn",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 28/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.wi.weekly",
-   "tier": "B",
-   "title": "Wi: giá cá tra nguyên liệu, cá giống, tôm thẻ 50 con; khô đậu, ngô CBOT",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "port.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "agri.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "seafood.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.daily",
-   "tier": "B",
-   "title": "Wi: BDTI, BCTI, BDI; vận chuyển đường biển, chỉ số giá vận tải, XNK",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.weekly",
-   "tier": "B",
-   "title": "Wi: Brent, dầu nhiên liệu Trung Quốc",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "shipping.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành vận tải đường thủy, cảng (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "construction.wi.weekly",
-   "tier": "B",
-   "title": "Wi: thép CB300 Hòa Phát, HRC, quặng, than cốc, than Newcastle, thép phế, nhựa đường; xi măng, đá (Sở XD)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "construction.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành thép, xi măng, đá, xây dựng (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.quarterly",
-   "tier": "B",
-   "title": "Wi: phí, bồi thường, lãi tài chính tổng hợp ngành bảo hiểm niêm yết",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.weekly",
-   "tier": "B",
-   "title": "Wi: lợi suất TPCP 10 năm",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành bảo hiểm (P/E, P/B, vốn hóa) theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.wi.weekly",
-   "tier": "B",
-   "title": "Wi: đường thô, dầu cọ, khô đậu nành, ngô",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.wi.valuation",
-   "tier": "B",
-   "title": "Wi: định giá phân ngành bán lẻ, phân phối, xe, sữa, bia theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "pharma.wi.valuation",
-   "tier": "B",
-   "title": "Wi: P/E, P/B ngành dược theo phiên",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
    "id": "livestock.policy",
    "tier": "C",
    "title": "Chăn nuôi: thuế nhập khẩu ngô, khô đậu; dịch tả heo châu Phi",
@@ -7693,26 +7473,6 @@
    "id": "construction.disbursement-race",
    "tier": "C",
    "title": "Đường đua giải ngân % KH: mốc tuần Bộ Tài chính (TBTCVN)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 30/11 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "insurance.wi.ratio",
-   "tier": "B",
-   "title": "Wi: tỷ lệ bồi thường thuần, cơ cấu lợi nhuận, danh mục đầu tư, cơ cấu phí từng mã (ratio_ins)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lịch 01/12 07:00"
-   ],
-   "signals": []
-  },
-  {
-   "id": "retail.wi.gold",
-   "tier": "B",
-   "title": "Wi: vàng SJC, vàng nhẫn",
    "since": "2026-12-01T14:31:54+07:00",
    "reasons": [
     "lịch 30/11 07:00"
@@ -8334,26 +8094,6 @@
    "signals": []
   },
   {
-   "id": "chloralkali.wi.p4",
-   "tier": "B",
-   "title": "Wi: giá phốt pho vàng (P4) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73965)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
-   "id": "chloralkali.wi.naoh",
-   "tier": "B",
-   "title": "Wi: giá xút (NaOH) giao ngay Trung Quốc (Sunsirs, chỉ tiêu 73964)",
-   "since": "2026-12-01T14:31:54+07:00",
-   "reasons": [
-    "lần đầu: rà soát số đang hiển thị"
-   ],
-   "signals": []
-  },
-  {
    "id": "oil.hot-news",
    "tier": "C",
    "title": "Dầu khí · Chủ đề nóng: luồng tin bài gốc → sự kiện → chủ đề (bố cục Điện, §42)",
@@ -8564,5 +8304,5 @@
    "signals": []
   }
  ],
- "updatedAt": "2026-12-01T23:46:55+07:00"
+ "updatedAt": "2026-12-02T09:17:46+07:00"
 }

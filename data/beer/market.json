@@ -1,20 +1,20 @@
 {
  "schema": 1,
- "built_at": "2026-11-27",
+ "built_at": "2026-12-02",
  "sources": {
   "euro_2025_t5": {
    "name": "Euromonitor, Beer in Vietnam 2025",
    "table": "bảng 5, sản lượng theo kênh",
    "url": "https://www.scribd.com/document/956217174/Beer-in-Vietnam",
    "published": "2025",
-   "check": "Tỷ trọng kênh đối chiếu khớp Shinhan SAB Update 11/08/2026, tr.9 (https://shinhansec.com.vn/uploads/report/SAB_Update__Q2_2026.pdf); số lít tuyệt đối chưa đối chiếu được bản đầy đủ"
+   "check": "Tỷ trọng kênh đối chiếu khớp Shinhan SAB Update 11/08/2026, tr.9 (https://shinhansec.com.vn/uploads/report/SAB_Update__Q2_2026.pdf); số lít tuyệt đối chưa đối chiếu được bản đầy đủ · Soát 02/12/2026: Euromonitor đã ra bản 2026 (số năm 2025, trả phí) nhưng chưa có nguồn công khai dẫn lại sản lượng theo kênh năm 2025 cùng định nghĩa; không ghép nguồn khác (sản lượng SẢN XUẤT của NSO/VBA khác định nghĩa tiêu thụ; thị phần 48%/29% năm 2025 trong tóm tắt 'Alcoholic Drinks in Vietnam' 09/2026 là toàn nhóm đồ uống có cồn, làm tròn), nên chuỗi giữ đến 2024"
   },
   "euro_2025_t11": {
    "name": "Euromonitor qua Shinhan Securities (SAB Update 11/08/2026)",
    "table": "thị phần sản lượng, tr.9",
    "url": "https://shinhansec.com.vn/uploads/report/SAB_Update__Q2_2026.pdf",
    "published": "2026-08-11",
-   "check": "Khác = 100 − 4 hãng"
+   "check": "Khác = 100 − 4 hãng · Soát 02/12/2026: Euromonitor đã ra bản 2026 (số năm 2025, trả phí) nhưng chưa có nguồn công khai dẫn lại thị phần 4 hãng toàn thị trường năm 2025 cùng định nghĩa; không ghép nguồn khác (sản lượng SẢN XUẤT của NSO/VBA khác định nghĩa tiêu thụ; thị phần 48%/29% năm 2025 trong tóm tắt 'Alcoholic Drinks in Vietnam' 09/2026 là toàn nhóm đồ uống có cồn, làm tròn), nên chuỗi giữ đến 2024"
   },
   "euro_2026_off": {
    "name": "Euromonitor qua Markettimes",
@@ -28,7 +28,7 @@
    "table": "thị phần thương hiệu",
    "url": "https://www.scribd.com/document/956217174/Beer-in-Vietnam",
    "published": "2025",
-   "check": "Chưa đối chiếu được bản đầy đủ"
+   "check": "Chưa đối chiếu được bản đầy đủ · Soát 02/12/2026: Euromonitor đã ra bản 2026 (số năm 2025, trả phí) nhưng chưa có nguồn công khai dẫn lại thị phần thương hiệu năm 2025 cùng định nghĩa; không ghép nguồn khác (sản lượng SẢN XUẤT của NSO/VBA khác định nghĩa tiêu thụ; thị phần 48%/29% năm 2025 trong tóm tắt 'Alcoholic Drinks in Vietnam' 09/2026 là toàn nhóm đồ uống có cồn, làm tròn), nên chuỗi giữ đến 2024"
   },
   "ducvn_2026h1": {
    "name": "Đồ uống Việt Nam (VBA)",
@@ -54,7 +54,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -73,7 +73,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -92,7 +92,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -111,7 +111,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -130,7 +130,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -149,7 +149,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -168,7 +168,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -187,7 +187,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -206,7 +206,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -225,7 +225,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -244,7 +244,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -263,7 +263,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -282,7 +282,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -301,7 +301,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -320,7 +320,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -339,7 +339,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -358,7 +358,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -377,7 +377,7 @@
    "source_table": "bảng 5, sản lượng theo kênh",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -396,7 +396,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -415,7 +415,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -434,7 +434,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -453,7 +453,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -472,7 +472,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -491,7 +491,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -510,7 +510,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -529,7 +529,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -548,7 +548,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -567,7 +567,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -586,7 +586,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -605,7 +605,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -624,7 +624,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -643,7 +643,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -662,7 +662,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -681,7 +681,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -700,7 +700,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -719,7 +719,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -738,7 +738,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -757,7 +757,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -776,7 +776,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -795,7 +795,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -814,7 +814,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -833,7 +833,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -852,7 +852,7 @@
    "source_table": "thị phần sản lượng, tr.9",
    "publication_date": "2026-08-11",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -871,7 +871,7 @@
    "source_table": "thị phần kênh mua mang về",
    "publication_date": "2026-11-23",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -890,7 +890,7 @@
    "source_table": "thị phần kênh mua mang về",
    "publication_date": "2026-11-23",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -909,7 +909,7 @@
    "source_table": "thị phần kênh mua mang về",
    "publication_date": "2026-11-23",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -928,7 +928,7 @@
    "source_table": "thị phần kênh mua mang về",
    "publication_date": "2026-11-23",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -947,7 +947,7 @@
    "source_table": "thị phần kênh mua mang về",
    "publication_date": "2026-11-23",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -966,7 +966,7 @@
    "source_table": "thị phần kênh mua mang về",
    "publication_date": "2026-11-23",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -985,7 +985,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1004,7 +1004,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1023,7 +1023,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1042,7 +1042,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1061,7 +1061,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1080,7 +1080,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1099,7 +1099,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1118,7 +1118,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1137,7 +1137,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1156,7 +1156,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1175,7 +1175,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1194,7 +1194,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1213,7 +1213,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1232,7 +1232,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1251,7 +1251,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1270,7 +1270,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1289,7 +1289,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1308,7 +1308,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1327,7 +1327,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1346,7 +1346,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1365,7 +1365,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1384,7 +1384,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1403,7 +1403,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1422,7 +1422,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1441,7 +1441,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1460,7 +1460,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1479,7 +1479,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1498,7 +1498,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1517,7 +1517,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1536,7 +1536,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1555,7 +1555,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1574,7 +1574,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1593,7 +1593,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1612,7 +1612,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1631,7 +1631,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1650,7 +1650,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1669,7 +1669,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1688,7 +1688,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1707,7 +1707,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1726,7 +1726,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1745,7 +1745,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1764,7 +1764,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1783,7 +1783,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1802,7 +1802,7 @@
    "source_table": "thị phần thương hiệu",
    "publication_date": "2025",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1821,7 +1821,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1841,7 +1841,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-02"
   },
   {
    "period": "2026H1",
@@ -1859,7 +1859,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1879,7 +1879,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-02"
   },
   {
    "period": "2026H1",
@@ -1897,7 +1897,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1917,7 +1917,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-02"
   },
   {
    "period": "2026H1",
@@ -1935,7 +1935,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27",
+   "last_updated": "2026-12-02",
    "calculation_method": ""
   },
   {
@@ -1955,7 +1955,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-02"
   },
   {
    "period": "2026H1",
@@ -1974,7 +1974,7 @@
    "source_table": "sản xuất 6T/2026 theo chủng loại",
    "publication_date": "2026-10-15",
    "geography": "Việt Nam",
-   "last_updated": "2026-11-27"
+   "last_updated": "2026-12-02"
   }
  ]
 }

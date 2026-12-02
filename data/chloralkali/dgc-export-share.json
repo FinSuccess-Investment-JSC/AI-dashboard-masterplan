@@ -1,0 +1,47 @@
+{
+ "generated": "2026-12-02",
+ "metric": "Tỷ trọng doanh thu xuất khẩu (quy VND) trong doanh thu hợp nhất DGC",
+ "unit": "% doanh thu DGC",
+ "definition": "DGC tự công bố trong BCTN, mục 'Chi tiết cơ cấu doanh thu theo thị trường trong nước và xuất khẩu' (Doanh thu xuất khẩu quy VND ÷ Doanh thu hợp nhất). Nối tiếp chuỗi FPTS (fpts.json p4.dgc_export_share, 2019–2023): đã đối chiếu, số FPTS là số BCTN DGC làm tròn đến 1% — 2020: 78,5% (BCTN 2021) → 79; 2021: 72,2% (BCTN 2022) → 72; 2022: 81,9% (BCTN 2022) → 82; 2023: 78,1% (BCTN 2023) → 78. Giữ nguyên số lẻ DGC công bố, không làm tròn.",
+ "rows": [
+  {
+   "year": 2024,
+   "value": 68.4,
+   "export_bn_vnd": 6746,
+   "domestic_bn_vnd": 3118,
+   "total_bn_vnd": 9864,
+   "sources": [
+    {
+     "title": "DGC – Báo cáo thường niên năm 2024, mục 1.3 Chi tiết cơ cấu doanh thu theo thị trường trong nước và xuất khẩu, tr. 24 (đọc qua Cơ sở dữ liệu thông tin của Wi)",
+     "url": "https://mcp.widata.vn/nguon/Aa7OerXpARgzlI2QUHVnUPs",
+     "published": "2025-03-15"
+    },
+    {
+     "title": "DGC – Báo cáo thường niên năm 2025 (bản điều chỉnh), tr. 22: cột so sánh năm 2024 giữ nguyên 68,4%",
+     "url": "https://mcp.widata.vn/nguon/AcTaBZcvFvoJdjEg7ml0SQ",
+     "published": "2026-06-26"
+    }
+   ]
+  },
+  {
+   "year": 2025,
+   "value": 69,
+   "export_bn_vnd": 7769,
+   "domestic_bn_vnd": 3493,
+   "total_bn_vnd": 11262,
+   "note": "DGC ghi tỷ trọng 69% (làm tròn đến 1%); 7.769 ÷ 11.262 = 69,0%.",
+   "sources": [
+    {
+     "title": "DGC – Báo cáo thường niên năm 2025 (bản điều chỉnh), mục Chi tiết cơ cấu doanh thu theo thị trường trong nước và xuất khẩu, tr. 22 (đọc qua Cơ sở dữ liệu thông tin của Wi)",
+     "url": "https://mcp.widata.vn/nguon/AcTaBZcvFvoJdjEg7ml0SQ",
+     "published": "2026-06-26"
+    },
+    {
+     "title": "DGC – Báo cáo thường niên năm 2025 (bản đầu), tr. 22: cùng số",
+     "url": "https://mcp.widata.vn/nguon/AemsBZ0rFsvti3QsVyHcfg",
+     "published": "2026-04-08"
+    }
+   ]
+  }
+ ]
+}

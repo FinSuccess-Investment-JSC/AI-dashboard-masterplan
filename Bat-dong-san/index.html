@@ -14,7 +14,7 @@
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
 <script src="app/chart-types.js?v=0a5ba7e6a996"></script>
 <script src="../data/daily-data.js?v=d0a12796739b" defer></script>
-<script src="../data/realestate-public-data.js?v=1f777e19f2f9" defer></script>
+<script src="../data/realestate-public-data.js?v=f0fe512b5beb" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
@@ -22,7 +22,7 @@
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/realestate-market-history.js?v=ad8024a4d701" defer></script>
-<script src="app/realestate-market-history.js?v=735e18211ab0" defer></script>
+<script src="app/realestate-market-history.js?v=2b9978811cb6" defer></script>
 <script src="../data/realestate-backlog.js?v=8e3ee87916ce" defer></script>
 <script src="app/realestate-dashboard.js?v=814e2d746412" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
@@ -60,12 +60,12 @@
 <script src="app/re-finance.js?v=f87eb475ae91" defer></script>
 <script src="app/re-frame.js?v=6d701e259835" defer></script>
 <script src="../data/re-map.js?v=a6cfe343acd7" defer></script>
-<script src="app/re-map.js?v=7d25ed1da772" defer></script>
+<script src="app/re-map.js?v=e5d41da7a824" defer></script>
 <script src="app/re-policy.js?v=770460b9291f" defer></script>
 <script src="app/re-legal.js?v=231d5f1dd91a" defer></script>
 <script src="../data/realestate-news.js?v=37495f729893" defer></script>
 <script src="app/re-news.js?v=45b6e140a97c" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-ca-tra-dev5"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="2026.12.02-kcn-top-pane"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -94,7 +94,7 @@
 <script src="app/compact-layout.js?v=aca9b3bc9b70" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
-<link rel="stylesheet" href="app/re-map.css?v=05807c808e89">
+<link rel="stylesheet" href="app/re-map.css?v=7f29ae17ac83">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
@@ -302,10 +302,10 @@
         <div class="source-note">Nguồn: <a href="https://doanhnhan.baophapluat.vn/nguon-cung-nha-ha-noi-lap-dinh-5-nam-phan-khuc-cao-cap-tiep-tuc-chiem-uu-the.html" target="_blank" rel="noopener">CBRE Hà Nội</a> (sơ cấp 95, +12% QoQ, +21% YoY; thứ cấp 60, −3% QoQ — lần đầu giảm từ cuối 2022) · <a href="https://cafef.vn/gia-can-ho-tphcm-lap-mat-bang-moi-76-trieu-dong-m-90-nguon-hang-duoc-hap-thu-188260707164106882.chn" target="_blank" rel="noopener">CBRE TP.HCM</a> (76, +8% QoQ, +16% YoY) · <a href="https://cafef.vn/chung-cu-ha-noi-vang-bong-can-ho-duoi-70-trieu-dong-m2-188260814143655062.chn" target="_blank" rel="noopener">Savills Hà Nội</a> (116, +27% YoY) · <a href="https://vov.vn/kinh-te/bat-dong-san-quy-ii2026-giao-dich-dat-nen-giam-hon-40-ton-kho-464-post1326015.vov" target="_blank" rel="noopener">Bộ Xây dựng</a> (Hà Nội ~123, TP.HCM ~108, Hưng Yên ~69). Mỗi nguồn một rổ dự án; không nối thành chuỗi.</div>
       </div>
       <div class="card" data-block-id="bds-13b" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Giá căn hộ sơ cấp — Hà Nội, TP.HCM 2019–2023</div>
-        <div class="chart-sub">USD/m² · CBRE báo giá bằng USD đến Q1/2023 (Hà Nội), Q4/2022 (TP.HCM)</div>
-        <div id="chCbrePriceUsd"></div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cbre-price-usd"></table></div></details>
+        <div class="chart-title">Giá căn hộ sơ cấp — Hà Nội, TP.HCM Q1/2019–Q3/2026</div>
+        <div class="chart-sub">CBRE · USD/m² (trục trái, nét đứt) tới Q1/2023 (Hà Nội), Q4/2022 (TP.HCM); triệu đ/m² (trục phải, nét liền) từ đó · TP.HCM từ Q1/2026 là thành phố sau sáp nhập</div>
+        <div id="chCbrePriceAll"></div>
+        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cbre-price-all"></table></div></details>
       </div>
     </div>
     <div class="grid two" style="margin-top:14px">

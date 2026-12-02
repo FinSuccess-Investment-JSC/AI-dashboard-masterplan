@@ -27,6 +27,12 @@ const binColor = n => BINS.find(b => n <= b[0])[1];
 const REGIONS = [['vn', 'Việt Nam'], ['N', 'Bắc'], ['C', 'Trung'], ['S', 'Nam']];
 const SHOW = [['hosp', 'hospitality_mixed', 'Nghỉ dưỡng và hỗn hợp'], ['hist', 'historical', 'Lịch sử'], ['review', 'review', 'Đang rà soát (chỉ danh sách)']];
 const AREA_TOT = /^Toàn khu/;  // tổng ha chỉ cộng diện tích toàn khu của hồ sơ gốc
+// 02/12/2026: lớp hạ tầng (OpenStreetMap, data/re-infra-geo.js, scripts/build_re_infra.py), mặc định tắt, nạp khi bật lần đầu. Theo mẫu kcn-map.js.
+// Khác KCN: mỗi đường là {n: tên hoặc '', p: [[lat, lon], …]}; vành đai, metro có tên thì rê chuột hiện tên + trạng thái.
+const INFRA = [['mw', 'Cao tốc'], ['ring', 'Vành đai'], ['metro', 'Metro'], ['air', 'Sân bay']];
+const INFRA_SRC = '../data/re-infra-geo.js';
+const IC = {mw: '#B45309', ring: '#7C3AED', metro: '#0E7C86', air: '#1D2678'};
+const IW = {mw: 2.0, ring: 2.2, metro: 3.0}, IDASH = {mw: '6 5', ring: '6 4', metro: '4 4'};
 
 /* ---------- dữ liệu ---------- */
 const PRJ = new Map(M.projects.map(p => [p.id, p]));
@@ -41,10 +47,10 @@ const alias = p => [...String(p.note || '').matchAll(/(?:Tên hồ sơ|Alias)\s+
 const hay = p => fold([p.name, p.id, p.locality, alias(p), p.links.map(l => l.ticker).join(' '), (p.relations || []).map(r => r.legal_or_related_entity).join(' ')].join(' '));
 const HAY = new Map(M.projects.map(p => [p.id, hay(p)]));
 
-const st = {region: 'vn', prov: null, ticker: 'all', seg: 'all', state: 'all', show: [], layer: 'province', q: '', sel: null};
+const st = {region: 'vn', prov: null, ticker: 'all', seg: 'all', state: 'all', show: [], layer: 'province', q: '', sel: null, infra: []};
 const tks = () => (st.ticker === 'all' ? [] : st.ticker.split(','));
 const one = () => (tks().length === 1 ? tks()[0] : null);
-const P = {region: 'remap_region', prov: 'remap_province', ticker: 'remap_ticker', seg: 'remap_seg', state: 'remap_state', show: 'remap_show', layer: 'remap_layer', q: 'remap_q'};
+const P = {region: 'remap_region', prov: 'remap_province', ticker: 'remap_ticker', seg: 'remap_seg', state: 'remap_state', show: 'remap_show', layer: 'remap_layer', q: 'remap_q', infra: 'remap_infra'};
 function readUrl() {
   const u = new URL(location.href).searchParams;
   st.region = REGIONS.some(r => r[0] === u.get(P.region)) ? u.get(P.region) : 'vn';
@@ -55,13 +61,14 @@ function readUrl() {
   st.show = (u.get(P.show) || '').split(',').filter(x => SHOW.some(s => s[0] === x));
   st.layer = u.get(P.layer) === 'site' ? 'site' : 'province';
   st.q = u.get(P.q) || '';
+  st.infra = (u.get(P.infra) || '').split(',').filter(x => INFRA.some(i => i[0] === x));
 }
-function writeUrl() {
+function writeUrl(replace) {  // replace: đổi lớp hạ tầng không tạo bước Back (Back giữ nguyên khung nhìn)
   const u = new URL(location.href);
   const val = {region: st.region === 'vn' ? '' : st.region, prov: st.prov ? PROV.get(st.prov)?.slug : '', ticker: st.ticker === 'all' ? '' : st.ticker, seg: st.seg === 'all' ? '' : st.seg,
-    state: st.state === 'all' ? '' : st.state, show: st.show.join(','), layer: st.layer === 'province' ? '' : st.layer, q: st.q.trim()};
+    state: st.state === 'all' ? '' : st.state, show: st.show.join(','), layer: st.layer === 'province' ? '' : st.layer, q: st.q.trim(), infra: st.infra.join(',')};
   Object.entries(P).forEach(([k, p]) => { if (val[k]) u.searchParams.set(p, val[k]); else u.searchParams.delete(p); });
-  if (u.href !== location.href) history.pushState({remap: 1}, '', u);
+  if (u.href !== location.href) history[replace ? 'replaceState' : 'pushState']({remap: 1}, '', u);
 }
 const groupOn = g => g === 'housing' || st.show.includes(SHOW.find(s => s[1] === g)?.[0]);
 // Hồ sơ khớp bộ lọc. onMap = chỉ hồ sơ được tô/đếm trên bản đồ (bỏ nhóm Đang rà soát, bỏ hồ sơ chưa rõ tỉnh).
@@ -95,6 +102,7 @@ function skeleton() {
   </div>
   <div class="km-tks" role="group" aria-label="Chọn mã"><span class="km-tkl">Mã</span><div class="km-tkb"></div></div>
   <div class="km-bar km-bar2"><div class="km-show" role="group" aria-label="Nhóm hiển thị"></div><div class="km-seg" data-k="layer" role="group" aria-label="Lớp dữ liệu"></div></div>
+  <div class="km-tks km-infra" role="group" aria-label="Lớp hạ tầng"><span class="km-tkl">Hạ tầng</span><div class="km-ifb"></div></div>
   <div class="km-grid">
     <div class="card km-mapcard" data-block-id="re-map" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
       <div class="km-map" tabindex="0" aria-label="Bản đồ dự án nhà ở theo tỉnh"></div>
@@ -123,6 +131,7 @@ function controls() {
   const chip = t => `<label class="km-tkc" title="${esc(M.exchange[t] || '')}"><input type="checkbox" value="${t}"><span>${t}</span></label>`;
   $('.km-tkb', root).innerHTML = `<button type="button" class="km-tkall">Tất cả mã</button>${core.map(chip).join('')}<span class="km-tksep">Mở rộng</span>${ext.map(chip).join('')}`;
   $('.km-show', root).innerHTML = '<span class="km-chip km-on1">Nhà ở</span>' + SHOW.map(([k, , t]) => `<label class="km-tkc"><input type="checkbox" value="${k}"><span>${esc(t)}</span></label>`).join('');
+  $('.km-ifb', root).innerHTML = INFRA.map(([k, t]) => `<label class="km-tkc km-if${st.infra.includes(k) ? ' on' : ''}"><input type="checkbox" value="${k}"${st.infra.includes(k) ? ' checked' : ''}><i class="km-ifi km-ifi-${k}" aria-hidden="true"></i><span>${esc(t)}</span></label>`).join('');
   $('.km-q input', root).value = st.q;
 }
 function bind() {
@@ -135,7 +144,9 @@ function bind() {
     const c = e.target.closest('[data-rm-top]'); if (c && e.target.closest('summary') && !e.target.closest('.km-kid')) { st.sel = c.dataset.rmTop; focusTop(st.sel); }
   });
   root.addEventListener('change', e => {
-    const s = e.target.closest('select[data-k]'); if (s) { st[s.dataset.k] = s.value || (s.dataset.k === 'prov' ? null : 'all'); if (s.dataset.k === 'prov') moved = false; update(true, s.dataset.k === 'prov'); return; }
+    // Lớp hạ tầng: chỉ vẽ lại lớp đường/ghim + chú giải, không đụng bộ lọc hồ sơ, không căn lại khung.
+    if (e.target.closest('.km-ifb input')) { st.infra = $$('.km-ifb input:checked', root).map(x => x.value); $$('.km-ifb label', root).forEach(l => l.classList.toggle('on', l.querySelector('input').checked)); writeUrl(true); infraFailed = false; infra(); return; }
+    const s =e.target.closest('select[data-k]'); if (s) { st[s.dataset.k] = s.value || (s.dataset.k === 'prov' ? null : 'all'); if (s.dataset.k === 'prov') moved = false; update(true, s.dataset.k === 'prov'); return; }
     if (e.target.closest('.km-tkb input')) { setTk($$('.km-tkb input:checked', root).map(x => x.value)); return; }
     if (e.target.closest('.km-show input')) { st.show = $$('.km-show input:checked', root).map(x => x.value); update(true); }
   });
@@ -150,6 +161,7 @@ function update(push, fit) {
   $$('.km-tkb input', root).forEach(x => { x.checked = tks().includes(x.value); x.parentElement.classList.toggle('on', x.checked); });
   $('.km-tkall', root).setAttribute('aria-pressed', String(st.ticker === 'all'));
   $$('.km-show input', root).forEach(x => { x.checked = st.show.includes(x.value); x.parentElement.classList.toggle('on', x.checked); });
+  $$('.km-ifb input', root).forEach(x => { x.checked = st.infra.includes(x.value); x.parentElement.classList.toggle('on', x.checked); });
   panel(); if (map) { drawMap(); if (fit) fitView(); }
 }
 
@@ -229,6 +241,10 @@ function initMap() {
   lay.top = L.layerGroup().addTo(map);
   Object.values(G.meta.islands || {}).forEach(i => L.marker(i.at, {interactive: false, icon: L.divIcon({className: 'km-label isl', html: esc(i.name), iconSize: null})}).addTo(lay.top));
   lay.marks = L.layerGroup().addTo(map);
+  // Canvas phủ kín khung nên chặn rê chuột/bấm vào tỉnh ở lớp dưới: tắt nhận chuột cả pane; đường có tên (vành đai, metro) vẽ bằng SVG
+  // cùng pane vì path .leaflet-interactive vẫn nhận chuột. Thêm canvas trước SVG để đường có tên luôn nằm trên.
+  const ip = map.createPane('kmInfra'); ip.style.zIndex = 430; ip.style.pointerEvents = 'none';
+  lay.infra = L.layerGroup().addTo(map); lay.rInfra = L.canvas({pane: 'kmInfra'}).addTo(map); lay.rInfraHit = L.svg({pane: 'kmInfra'}).addTo(map);
   const card = $('.km-mapcard', root);
   $('.km-tools', root).addEventListener('click', e => {
     const t = e.target.closest('button')?.dataset.t; if (!t) return;
@@ -255,7 +271,30 @@ function styleProv() {
     if (n === st.prov) ly.bringToFront();
   });
 }
-function drawMap() { styleProv(); drawMarks(); legend(); }
+function drawMap() { styleProv(); drawMarks(); legend(); infra(); }
+/* ---------- lớp hạ tầng (OSM) ---------- */
+let infraLoading = null, infraKey = null, infraAttr = false, infraFailed = false;  // infraFailed: tải hỏng thì chỉ thử lại khi người dùng bấm chip
+function infra() {
+  if (!map || !lay.infra) return;
+  if (st.infra.length && !window.RE_INFRA) { if (!infraLoading && !infraFailed) infraLoading = loadScript(INFRA_SRC).then(() => infra()).catch(e => { infraLoading = null; infraFailed = true; console.warn(e); }); return; }
+  const I = window.RE_INFRA;
+  if (I && !infraAttr) { infraAttr = true; map.attributionControl.addAttribution('Hạ tầng: © OpenStreetMap contributors'); }
+  // Đường/ghim không phụ thuộc bộ lọc hồ sơ: chỉ vẽ lại khi đổi lớp bật.
+  const key = I ? st.infra.join(',') : ''; if (key === infraKey) return; infraKey = key;
+  lay.infra.clearLayers(); legend();
+  if (!I || !st.infra.length) return;
+  const line = (e, k, build) => {
+    if (!e || !Array.isArray(e.p) || e.p.length < 2) return;
+    const tip = (k === 'ring' || k === 'metro') && e.n;
+    const pl = L.polyline(e.p, {renderer: tip ? lay.rInfraHit : lay.rInfra, pane: 'kmInfra', interactive: !!tip, color: IC[k], weight: IW[k], opacity: 0.9, dashArray: build ? IDASH[k] : null});
+    if (tip) pl.bindTooltip(`<b>${esc(e.n)}</b><div class="km-mut">${build ? 'Đang xây dựng' : 'Đang khai thác'}</div>`, {sticky: true, className: 'km-tip', direction: 'top', offset: [0, -6]});
+    pl.addTo(lay.infra);
+  };
+  // Thứ tự vẽ: cao tốc, vành đai, metro trên cùng.
+  ['mw', 'ring', 'metro'].filter(k => st.infra.includes(k)).forEach(k => { ((I.lines || {})[k + '_open'] || []).forEach(e => line(e, k, false)); ((I.lines || {})[k + '_build'] || []).forEach(e => line(e, k, true)); });
+  if (st.infra.includes('air')) (I.airports || []).filter(a => Array.isArray(a.at)).forEach(a => L.marker(a.at, {pane: 'markerPane', keyboard: false, icon: L.divIcon({className: 'km-ifm km-ifm-air', html: '✈', iconSize: [18, 18], iconAnchor: [9, 9]})})
+    .bindTooltip(`<b>${esc(a.name || a.iata)}</b>${a.iata ? `<div class="km-mut">Mã IATA ${esc(a.iata)}</div>` : ''}`, {className: 'km-tip', direction: 'top', offset: [0, -8]}).addTo(lay.infra));
+}
 function drawMarks() {
   lay.marks.clearLayers();
   const cnt = byProv(tops(match(true)));
@@ -271,7 +310,16 @@ function legend() {
     ? (one() ? `<b>Hiện diện theo tỉnh · ${esc(one())}</b>${sw(NAVY, 'Tỉnh/thành có hồ sơ trong bộ lọc')}<small>Nhãn: mã · số hồ sơ</small>`
       : `<b>Hồ sơ cấp tổng hợp theo tỉnh</b>${BIN_L.map((t, i) => sw(BINS[i][1], t)).join('')}`)
     : `<b>Vị trí dự án</b>${sw(NAVY, 'Có tọa độ xác minh: 0 hồ sơ', 'c')}${sw('#fff', 'Vị trí cấp tỉnh (số trên tỉnh)', 'c pl')}<small>Dữ liệu chỉ cấp tỉnh nên chưa có ghim dự án.</small>`) +
-    `${sw(getComputedStyle(root).getPropertyValue('--km-land').trim() || '#eef0f3', 'Chưa có dữ liệu trong phạm vi theo dõi')}<small>Ranh giới 34 tỉnh hiện hành</small>`;
+    `${sw(getComputedStyle(root).getPropertyValue('--km-land').trim() || '#eef0f3', 'Chưa có dữ liệu trong phạm vi theo dõi')}`;
+  const I = window.RE_INFRA;
+  if (st.infra.length && I) {
+    const ln = (k, t, dash) => `<div class="km-sw"><i class="km-ln" style="border-top:${k === 'metro' ? 3 : 2.5}px ${dash ? 'dashed' : 'solid'} ${IC[k]}"></i>${esc(t)}</div>`;
+    const both = k => { const t = INFRA.find(i => i[0] === k)[1]; return st.infra.includes(k) ? ln(k, t + ' đang khai thác') + ln(k, t + ' đang xây dựng', true) : ''; };
+    lg.innerHTML += '<b class="km-lgh">Hạ tầng</b>' + both('mw') + both('ring') + both('metro')
+      + (st.infra.includes('air') ? '<div class="km-sw"><i class="km-ifi km-ifi-air"></i>Sân bay (có mã IATA)</div>' : '')
+      + `<small>Hạ tầng: OpenStreetMap, trích ${esc(((I.meta || {}).fetched || '').split('-').reverse().join('/'))}; trạng thái theo nhãn OSM</small>`;
+  }
+  lg.innerHTML += '<small>Ranh giới 34 tỉnh hiện hành</small>';
 }
 function fitView() {
   if (!map) return;
