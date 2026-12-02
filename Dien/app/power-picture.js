@@ -699,7 +699,8 @@ function build() {
       bar.innerHTML = live.map(([id, k, t], i) => `${i ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#mt2-pp-${key}-${id}" class="pp-flow-s" data-pp-stage="mt2-pp-${key}-${id}"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
       tabs[key].append(bar);
     }
-    live.forEach(([id, k, t]) => { const h = el('div', 'pp-stage', `<span>${k}</span><h3>${esc(t)}</h3>`); h.id = `mt2-pp-${key}-${id}`; tabs[key].append(h); put(key, st[id].filter(q => q?.querySelector('.card'))); });
+    // Sản lượng (Sản xuất) lên đầu tab loại hình, rồi mới tới Đầu vào, Đầu ra (03/12/2026 theo yêu cầu người dùng); thanh luồng giữ thứ tự chuỗi giá trị.
+    [...live.filter(x => x[0] === 'make'), ...live.filter(x => x[0] !== 'make')].forEach(([id, k, t]) => { const h = el('div', 'pp-stage', `<span>${k}</span><h3>${esc(t)}</h3>`); h.id = `mt2-pp-${key}-${id}`; tabs[key].append(h); put(key, st[id].filter(q => q?.querySelector('.card'))); });
   });
 
   // 06 Chính sách: nội dung tab lớn Chính sách cũ (#mt4) dời xuống đây.

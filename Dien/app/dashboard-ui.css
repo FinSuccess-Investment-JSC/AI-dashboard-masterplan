@@ -396,3 +396,13 @@ html[data-theme="dark"] .pv-toc a.on::before{background:#59C5C8;border-color:#59
 .pp-compact .pp-div-row{grid-template-columns:86px minmax(0,1fr) 62px;gap:8px;padding:3px 0;font-size:12px}.pp-compact .pp-div-row em{grid-column:2/4;font-size:11px;margin-top:-2px}
 .pp-compact .pp-div-t{height:12px}.pp-compact .pp-div-t i{top:1px;height:10px}
 
+
+/* Điện › Tài chính ngành: cơ cấu chi phí dạng biểu đồ tròn (03/12/2026) */
+.pf-pie-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin:6px 0 4px}
+.pf-pie{margin:0;flex:1 1 220px;max-width:320px;text-align:center}
+.pf-pie-box{position:relative;height:270px}
+.pf-pie-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.pf-pie-c b{font:700 20px/1.1 Inter,system-ui,sans-serif;color:var(--ink,#1B2150)}.pf-pie-c small{font-size:11.5px;color:var(--muted,#7a8399)}
+.pf-pie figcaption{font:600 13px Inter,system-ui,sans-serif;color:var(--ink2,#3b4256);margin-top:4px}
+.pf-pie-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:8px 0 2px;font-size:12.5px;color:var(--ink2,#3b4256)}
+.pf-pie-lg span{display:inline-flex;align-items:center;gap:6px}.pf-pie-lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
