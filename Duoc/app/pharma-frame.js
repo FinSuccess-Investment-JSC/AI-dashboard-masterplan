@@ -68,9 +68,8 @@ const PICT = [
     {stage: 'out'},
     {q: 'Bệnh viện tư mở rộng: doanh thu tăng, lợi nhuận ra sao?', id: 'duoc-q-tnh', take: ['duoc-22']},
   ]},
-  {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu, quản lý giá, đăng ký lưu hành và kinh doanh thuốc: các mốc đã và sắp có hiệu lực.', asof: [() => policyAsOf()], items: [
-    {q: 'Mốc chính sách nào đang được theo dõi?', id: 'duoc-q-policy', take: ['duoc-50']},
-    {q: 'Quy định đăng ký và kinh doanh thuốc thay đổi gì?', id: 'duoc-q-legal', take: ['.pharma-legal']},
+  {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu thuốc, BHYT và pháp lý đăng ký, kinh doanh thuốc: chính sách đánh vào doanh thu và biên của nhà sản xuất, nhà thuốc.', asof: [() => policyAsOf()], items: [
+    {raw: '#pharma-policy'},
   ]},
 ];
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
@@ -82,7 +81,7 @@ const ALIAS_SUB = {mt4: 'policy'};
 const SUBALIAS = {mt2: {pharma: 'mfg', health: 'care', world: 'all', vn: 'all'}, mt14: {total: 'fin', sector: 'fin', compare: 'companies', dn: 'companies'}};
 const subKey = (key, sub) => (SUBALIAS[key] || {})[sub] || sub;
 /* "Dữ liệu mới nhất" từ dữ liệu đã nạp: chuỗi tháng PHARMA_PUBLIC (ngày 01 → Tm/yyyy), BCTC quý (COMPANY_QUARTERLY), kết quả thầu Cục QLD
-   (PHARMA_EXTRA.dav_tenders.coverage.to), GDP y tế lũy kế theo quý, mốc văn bản mới nhất đã tới trong bảng chính sách (duoc-50, duoc-06). */
+   (PHARMA_EXTRA.dav_tenders.coverage.to), GDP y tế lũy kế theo quý, mốc văn bản mới nhất đã tới trong data/pharma-policy.js. */
 const SER = k => window.PHARMA_PUBLIC?.blocks?.macro?.series?.[k]?.records || [];
 const dmy = d => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
 const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) return null; const cs = (CQ.companies || []).filter(c => ['DHG', 'IMP', 'DBD', 'TRA', 'DMC'].includes(c.symbol));
@@ -90,7 +89,7 @@ const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) re
 const tenderAsOf = () => { const c = window.PHARMA_EXTRA?.dav_tenders?.coverage; return c?.to ? 'kết quả thầu ' + dmy(c.to) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
 const policyAsOf = () => { const today = new Date().toISOString().slice(0, 10);
-  const ds = [...document.querySelectorAll('[data-block-id="duoc-50"] td, [data-block-id="duoc-06"] td')].flatMap(td => [...td.textContent.matchAll(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g)].map(m => `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`)).filter(d => d <= today).sort();
+  const ds = (window.PHARMA_POLICY?.modules?.['1.1']?.chart?.items || []).map(x => x.date).filter(d => d <= today).sort();
   return ds.length ? 'mốc văn bản ' + dmy(ds.at(-1)) : null; };
 function asOfText(groups) {
   const parts = (groups || []).map(g => { if (typeof g === 'function') { try { return g(); } catch (e) { return null; } }
@@ -302,6 +301,7 @@ function buildPicture() {
     s.items.forEach(it => {
       if (it.stage) { stage = it.stage; return; }
       if (it.link) return;
+      if (it.raw) { const n = $(it.raw); if (n) { n.hidden = false; p.append(n); } return; }
       const grid = el('div', 'pp-main th-grid'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
       if (!grid.children.length) return;
       const panel = el('section', 'pp-panel pp-q'); panel.id = it.id; panel.append(grid);
