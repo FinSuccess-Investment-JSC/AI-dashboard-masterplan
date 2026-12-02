@@ -127,3 +127,19 @@ routine-notify:
       changes: [updates/routine-notify.txt]
   script:
     - python scripts/notify.py updates/routine-notify.txt
+
+# Mọi commit lên main trên GitLab (người làm, VN runner, routine) → đẩy sang GitHub để GitHub Pages
+# build như trước (website ngành vẫn phục vụ từ repo GitHub). Commit của bot đã tự đẩy trong job refresh.
+sync-github:
+  image: alpine:3.20
+  before_script: []
+  resource_group: sync-github
+  variables:
+    GIT_DEPTH: "0"
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $GITHUB_PUSH_KEY && $GITHUB_REPO_URL
+  script:
+    - apk add -q git openssh-client
+    - install -m 700 -d ~/.ssh && cp "$GITHUB_PUSH_KEY" ~/.ssh/gh && chmod 600 ~/.ssh/gh
+    - ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+    - GIT_SSH_COMMAND="ssh -i ~/.ssh/gh -o IdentitiesOnly=yes" git push -q "$GITHUB_REPO_URL" "$CI_COMMIT_SHA:refs/heads/main"
