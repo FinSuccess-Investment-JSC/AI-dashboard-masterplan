@@ -23,30 +23,7 @@ const idx=(rs,base)=>{const b=rs.find(r=>r.date.slice(0,7)>=base);return b&&b.va
 const SRC={nso:['Cục Thống kê (NSO)',macro.steel_rolled?.url||'https://www.nso.gov.vn/'],customs:['Hải quan Việt Nam',macro.steel_export?.url||'https://www.customs.gov.vn/'],shfe:['SHFE · dữ liệu giao dịch ngày','https://www.shfe.com.cn/eng/Market/Futures/'],wi:['WiData','https://widata.vn/']};
 
 // ---------- 1. Value chain ----------
-const chain=document.querySelector('[data-block-id="th-01"]');
-if(chain){
- const grid=chain.parentElement;if(grid&&grid.classList.contains('grid')){grid.before(chain);grid.style.gridTemplateColumns='1fr'}
- chain.classList.add('value-chain-card');const heading=chain.querySelector('h3');heading.classList.add('chart-title');
- [...chain.children].filter(e=>e!==heading).forEach(e=>{e.classList.add('conf-note');e.dataset.snapshotAt='04/11/2026'});
- const w=220,h=65;
- const nodes=[
-  ['ore',25,40,['Quặng sắt, than cốc','nhập khẩu · lò cao']],['scrap',25,290,['Thép phế, điện','lò điện']],
-  ['long',315,40,['Thép xây dựng','HPG · POM · TVN']],['hrc',315,165,['HRC','HPG · nhập khẩu Trung Quốc']],
-  ['coat',605,165,['Tôn mạ, ống thép','HSG · NKG · VGS']],['trade',605,40,['Thương mại thép','TLH · SMC']],['export',605,290,['Xuất khẩu','Mỹ · EU · ASEAN']],
-  ['build',895,40,['Xây dựng','đầu tư công · BĐS']],['home',895,165,['Mái, nhà xưởng, cơ khí','dân dụng · công nghiệp']],['tariff',895,290,['Thuế phòng vệ','CBPG · Mục 232 · CBAM']]
- ];
- const edges=[['ore','long'],['ore','hrc'],['scrap','long'],['hrc','coat'],['long','trade'],['coat','home'],['coat','export'],['trade','build'],['tariff','export',true]];
- const byId=Object.fromEntries(nodes.map(n=>[n[0],n]));
- const paths=edges.map(([a,b,dashed])=>{const A=byId[a],Bn=byId[b];let d;
-  if(A[2]===Bn[2]){const fw=Bn[1]>A[1];d=`M${A[1]+(fw?w:0)} ${A[2]+h/2} H${Bn[1]+(fw?0:w)}`}
-  else{const fw=Bn[1]>A[1],x1=A[1]+(fw?w:0),y1=A[2]+h/2,x2=Bn[1]+(fw?0:w),y2=Bn[2]+h/2,mid=(x1+x2)/2;d=`M${x1} ${y1} H${mid} V${y2} H${x2}`}
-  return `<path d="${d}" class="chain-edge${dashed?' dashed':''}" marker-end="url(#chain-arrow)"/>`}).join('');
- const boxes=nodes.map(([id,x,y,lines])=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" class="chain-node"/><text x="${x+w/2}" y="${y+27}" text-anchor="middle">${lines.map((t,i)=>`<tspan x="${x+w/2}" dy="${i?21:0}">${t.replace(/&/g,'&amp;')}</tspan>`).join('')}</text></g>`).join('');
- const figure=make('div','value-chain-scroll');figure.tabIndex=0;figure.setAttribute('aria-label','Sơ đồ chuỗi giá trị; có thể cuộn ngang trên màn hình nhỏ');
- figure.innerHTML=`<svg viewBox="0 0 1140 375" role="img" aria-labelledby="chain-title"><title id="chain-title">Chuỗi giá trị ngành thép</title><defs><marker id="chain-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="chain-arrow"/></marker></defs>${paths}${boxes}</svg>`;
- heading.after(figure);
- figure.after(make('div','source-note','Mũi tên liền: dòng thép · Mũi tên đứt: rào cản thương mại. Sơ đồ không biểu thị tỷ trọng.'));
-}
+// 02/12/2026: sơ đồ th-01 (vị trí doanh nghiệp niêm yết) gộp vào th-05 — app/steel-chain.js dựng một sơ đồ 5 cột thống nhất.
 
 // ---------- 2. Panes ----------
 const section=document.querySelector('.majorpane[data-tab="mt2"] .section');

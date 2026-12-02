@@ -23,7 +23,8 @@
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
 <script src="../data/steel/hrc-sales.js?v=843f51167b7a" defer></script>
-<script src="app/steel-dashboard.js?v=793a4977679e" defer></script>
+<script src="app/steel-dashboard.js?v=75de1df49145" defer></script>
+<script src="app/steel-chain.js?v=2129b37c4b88" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -33,7 +34,7 @@
 <script src="../data/company-comparison.js?v=5bc9f8ce6236" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=4216efdcaf2d" defer></script>
-<script src="app/steel-frame.js?v=74217ea2dac6" defer></script>
+<script src="app/steel-frame.js?v=d4f35deefddf" defer></script>
 <script src="../data/steel-policy.js?v=528e5e7af74d" defer></script>
 <link rel="stylesheet" href="app/steel-policy.css?v=ac18d62b0e15">
 <script src="app/steel-policy.js?v=cacdc90a15e1" defer></script>
@@ -67,13 +68,13 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-bia-sua-nang-cap-2"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-thep-chuoi-gia-tri"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
-<link rel="stylesheet" href="app/steel-chain.css?v=8b700c4ae108">
+<link rel="stylesheet" href="app/steel-chain.css?v=07c149a7909c">
 <link rel="stylesheet" href="app/sector-base.css?v=ba33835e530c">
 <link rel="stylesheet" href="app/fin-success-theme.css?v=e722de252efd">
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
@@ -126,45 +127,9 @@
     <div class="sectionhead"><div><h2>1. Tổng quan ngành thép</h2><p>Ba nhóm: thép xây dựng &amp; HRC (HPG, POM, TVN), tôn mạ &amp; ống (HSG, NKG, VGS), thương mại thép (TLH, SMC).</p></div></div>
     <section class="grid kpis"><div class="kpi"><div class="label">Thép CB300 Hòa Phát</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-rebar"></div></div><div class="kpi"><div class="label">HRC SHFE</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-hrc"></div></div><div class="kpi"><div class="label">Tôn lạnh Hoa Sen</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-ton"></div></div><div class="kpi"><div class="label">Quặng sắt</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-ore"></div></div><div class="kpi"><div class="label">Thép thanh, góc</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-bar"></div></div><div class="kpi"><div class="label">P/E thép</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div><!-- 28/11/2026: ô số thêm cho sub-tab Bức tranh ngành (steel-dashboard.js điền) --><div class="kpi"><div class="label">Xuất khẩu sắt thép</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-exp"></div></div><div class="kpi"><div class="label">Spread lò cao (ước)</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-spread"></div></div><div class="kpi"><div class="label">HRC 3 tháng</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-hrc3"></div></div><div class="kpi"><div class="label">Chênh tôn lạnh − HRC (ước)</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-coat"></div></div><div class="kpi"><div class="label">Mỹ nhập tôn mạ HS 7210 từ VN</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-us7210"></div></div></section>
     <div class="card steel-chain-card" data-block-id="th-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><div class="chart-title">Chuỗi giá trị ngành thép Việt Nam</div>
-      <div class="sc">
-        <div class="sc-band"><span class="sc-b sc-b1">Đầu vào</span><span class="sc-b sc-b2">Quá trình sản xuất</span><span class="sc-b sc-b3">Đầu ra</span></div>
-        <div class="sc-cols">
-          <section class="sc-col sc-in"><h4><span>1</span>Nguyên vật liệu đầu vào</h4>
-            <div class="sc-row"><span class="sc-box">Quặng sắt</span><span class="sc-box">Than cốc</span><span class="sc-box">Thép phế</span><span class="sc-box">Khác</span></div>
-            <p class="sc-lbl">Quặng sắt &amp; than cốc</p>
-            <p class="sc-note">Chủ yếu nhập khẩu từ Úc, Brazil và một số nước khu vực châu Á</p>
-            <ul class="sc-ctry"><li>Úc</li><li>Brazil</li><li>Trung Quốc</li><li>Nhật Bản</li></ul>
-            <p class="sc-lbl">Thép phế</p>
-            <p class="sc-note"><b class="sc-big">&gt; 50%</b> thép phế nhập khẩu từ các nước phát triển</p>
-            <ul class="sc-ctry"><li>Nhật Bản</li><li>Mỹ</li><li>Úc</li><li>Hồng Kông</li></ul>
-          </section>
-          <section class="sc-col sc-mid">
-            <div class="sc-grid">
-              <div class="sc-cell"><h4><span>2</span>Luyện gang</h4>
-                <p class="sc-note">Quặng sắt, than cốc nấu chảy trong <b>lò cao</b> thành gang lỏng; nguyên liệu trợ dung: đá vôi, dolomit.</p></div>
-              <div class="sc-cell"><h4><span>3</span>Luyện thép</h4>
-                <p class="sc-note">Gang lỏng luyện thành phôi theo 3 công nghệ chính:</p>
-                <div class="sc-row"><span class="sc-box">Lò cao – BOF</span><span class="sc-box">Lò hồ quang điện – EAF</span><span class="sc-box">Lò cảm ứng – IF</span></div>
-                <div class="sc-two"><div><p class="sc-lbl">Cơ cấu chi phí lò BOF</p><div class="sc-pie-w"><div class="sc-pie" role="img" aria-label="Than cốc 39%, Quặng sắt 20%, Thép phế 9%, Khí gas 7%, Điện 3%, Khác 22%" style="width:92px;height:92px;background:conic-gradient(#1D2678 0% 39%,#2F6FD0 39% 59%,#D2343B 59% 68%,#F2A0A3 68% 75%,#111827 75% 78%,#9AA0AB 78% 100%)"></div><ul class="sc-leg"><li><i style="background:#1D2678"></i>Than cốc <b>39%</b></li><li><i style="background:#2F6FD0"></i>Quặng sắt <b>20%</b></li><li><i style="background:#D2343B"></i>Thép phế <b>9%</b></li><li><i style="background:#F2A0A3"></i>Khí gas <b>7%</b></li><li><i style="background:#111827"></i>Điện <b>3%</b></li><li><i style="background:#9AA0AB"></i>Khác <b>22%</b></li></ul></div></div><div><p class="sc-lbl">Cơ cấu chi phí lò EAF</p><div class="sc-pie-w"><div class="sc-pie" role="img" aria-label="Thép phế 70%, Điện 10%, Khí gas 2%, Khác 18%" style="width:92px;height:92px;background:conic-gradient(#D2343B 0% 70%,#111827 70% 80%,#F2A0A3 80% 82%,#9AA0AB 82% 100%)"></div><ul class="sc-leg"><li><i style="background:#D2343B"></i>Thép phế <b>70%</b></li><li><i style="background:#111827"></i>Điện <b>10%</b></li><li><i style="background:#F2A0A3"></i>Khí gas <b>2%</b></li><li><i style="background:#9AA0AB"></i>Khác <b>18%</b></li></ul></div></div></div></div>
-              <div class="sc-cell"><h4><span>4</span>Luyện phôi thép</h4>
-                <div class="sc-row"><span class="sc-box">Phôi vuông</span><span class="sc-box">Phôi dẹt</span><span class="sc-box">Phôi bloom</span></div>
-                <p class="sc-note">Phôi cán tiếp thành thành phẩm hoặc bán ra thị trường.</p></div>
-              <div class="sc-cell"><h4><span>5</span>Thành phẩm</h4>
-                <div class="sc-row"><span class="sc-box">Thép xây dựng</span><span class="sc-box">Thép chữ I</span><span class="sc-box">Thép chữ U</span></div>
-                <div class="sc-hrc"><span class="sc-box sc-key">HRC</span><span class="sc-ar" aria-hidden="true">→</span><div class="sc-row"><span class="sc-box">CRC</span><span class="sc-box">Tôn mạ kẽm</span><span class="sc-box">Tôn mạ màu</span></div></div></div>
-            </div>
-          </section>
-          <section class="sc-col sc-right"><h4><span>6</span>Tiêu thụ trong nước</h4>
-            <div class="sc-pie-w"><div class="sc-pie" role="img" aria-label="Xây dựng dân dụng và cơ sở hạ tầng 52%, Cơ khí 16%, Ô tô 12%, Thiết bị gia dụng 2%, Lĩnh vực khác 18%" style="width:104px;height:104px;background:conic-gradient(#1D2678 0% 52%,#2F6FD0 52% 68%,#D2343B 68% 80%,#F2A0A3 80% 82%,#9AA0AB 82% 100%)"></div><ul class="sc-leg"><li><i style="background:#1D2678"></i>Xây dựng dân dụng và cơ sở hạ tầng <b>52%</b></li><li><i style="background:#2F6FD0"></i>Cơ khí <b>16%</b></li><li><i style="background:#D2343B"></i>Ô tô <b>12%</b></li><li><i style="background:#F2A0A3"></i>Thiết bị gia dụng <b>2%</b></li><li><i style="background:#9AA0AB"></i>Lĩnh vực khác <b>18%</b></li></ul></div>
-            <h4 class="sc-sub"><span>7</span>Xuất khẩu</h4>
-            <div class="sc-pie-w"><div class="sc-pie" role="img" aria-label="ASEAN 32%, EU 28%, Mỹ 9%, Hàn Quốc 6%, Trung Quốc (Hồng Kông) 5%, Đài Loan 4%, Khác 16%" style="width:104px;height:104px;background:conic-gradient(#1D2678 0% 32%,#2F6FD0 32% 60%,#D2343B 60% 69%,#F2A0A3 69% 75%,#9AA0AB 75% 80%,#C9CDD6 80% 84%,#0F1B4C 84% 100%)"></div><ul class="sc-leg"><li><i style="background:#1D2678"></i>ASEAN <b>32%</b></li><li><i style="background:#2F6FD0"></i>EU <b>28%</b></li><li><i style="background:#D2343B"></i>Mỹ <b>9%</b></li><li><i style="background:#F2A0A3"></i>Hàn Quốc <b>6%</b></li><li><i style="background:#9AA0AB"></i>Trung Quốc (Hồng Kông) <b>5%</b></li><li><i style="background:#C9CDD6"></i>Đài Loan <b>4%</b></li><li><i style="background:#0F1B4C"></i>Khác <b>16%</b></li></ul></div>
-          </section>
-        </div>
-      </div>
-      <div class="source-note">Nguồn: FinSuccess tự tổng hợp</div></div>
-    <div class="grid two">
-      <div class="card" data-block-id="th-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3><p style="font-size:12.5px;line-height:1.6;margin:0">8 doanh nghiệp theo ba nhóm.</p></div>
-    </div>
+      <!-- 02/12/2026: gộp th-05 (quy trình) + th-01 (vị trí doanh nghiệp niêm yết) thành một sơ đồ 5 cột + hàng 4 biểu đồ cơ cấu; app/steel-chain.js dựng. -->
+      <div id="steel-vc" class="svc-host"></div>
+      <div class="source-note">Nguồn: FinSuccess tự tổng hợp; mã theo nhà máy ở bản đồ năng lực sản xuất (data/steel/capacity/plants.json) và bảng Doanh nghiệp theo dõi. Tỷ trọng giữ nguyên bản tổng hợp gốc, bản gốc không ghi kỳ số liệu.</div></div>
     <div class="card sector-valuation" style="margin-top:14px" data-block-id="th-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot"><div class="chart-title">P/B các nhóm thép — theo phiên</div><div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên · P/E ở bảng</div><div id="chSectorVal"></div><details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details></div>
     <div class="card" style="margin-top:14px" data-block-id="th-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"><h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi</h3><div class="tablewrap"><table><thead><tr><th>Mã</th><th>Nhóm</th><th>Mô hình</th></tr></thead><tbody><tr><td><b>HPG</b></td><td>Thép xây dựng &amp; HRC</td><td>Lò cao tích hợp: HRC, thép xây dựng, phôi; ống, tôn mạ; nông nghiệp, điện lạnh. Thép 97% doanh thu, 77% lợi nhuận 9T</td></tr><tr><td><b>POM</b></td><td>Thép xây dựng &amp; HRC</td><td>Thép xây dựng, phôi lò điện/lò cao; đang tái khởi động với vốn Vingroup. Không có nguồn cho thấy sản xuất HRC</td></tr><tr><td><b>TVN</b></td><td>Thép xây dựng &amp; HRC</td><td>Tổng công ty nhiều đơn vị con, liên kết; thép cán dài, phôi. Không có nguồn cho thấy sản xuất HRC</td></tr><tr><td><b>HSG</b></td><td>Tôn mạ &amp; ống</td><td>Tôn mạ, ống; hệ thống 9 nhà máy; niên độ kết thúc 30/9</td></tr><tr><td><b>NKG</b></td><td>Tôn mạ &amp; ống</td><td>Tôn mạ, ống; xuất khẩu lớn, XK 6T -33%</td></tr><tr><td><b>VGS</b></td><td>Tôn mạ &amp; ống</td><td>Ống thép; tôn cán nguội, tôn mạ; thép xây dựng; cùng 3 dự án BĐS (nên ghi chú nhóm: có thép xây dựng)</td></tr><tr><td><b>TLH</b></td><td>Thương mại thép</td><td>Mô hình chi tiết chưa mở được nguồn; giữ nhóm thương mại theo đề bài</td></tr><tr><td><b>SMC</b></td><td>Thương mại thép</td><td>Thương mại thép khoảng một nửa doanh thu, biên gộp 0,1-0,2%; coil center khoảng 7,5%. Nhóm đúng hơn: Thương mại &amp; gia công</td></tr></tbody></table></div><div class="source-note">P/E, P/B cập nhật mỗi phiên (VNDirect); số BCTC chỉ cập nhật khi người dùng yêu cầu.</div></div>
   </div>
