@@ -436,7 +436,7 @@ function asofOf(key) {
     market: [['GDP xây dựng', gdp ? `${+gdp.slice(5, 7)}T/${gdp.slice(0, 4)}` : null], ['tín dụng', mL(lastOf(M.credit_construction?.records))]],
     civil: [['giá thép, xi măng', mL(kb)], ['', qOf(CIV)]],
     infra: [['vốn NSNN', mL(lastOf(S.pi))], ['rổ vật liệu', mL(kb)], ['', qOf(INF)]],
-    policy: [['rà soát văn bản', H.updated_at ? dmy(H.updated_at) : null]],
+    policy: [['văn bản', window.XD_POLICY?.as_of ? dmy(window.XD_POLICY.as_of) : null]],
     industry: [['sản lượng xi măng', mL(lastOf(S.cem))], ['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(MAT)]],
     cement: [['than', lastOf(S.coal) ? dmy(lastOf(S.coal)) : null], ['sản lượng', mL(lastOf(S.cem))], ['', qOf(CEM)]],
     stone: [['giá đá', mL(lastOf(WIC.stone_1x2?.records))], ['', qOf(STN)]],
@@ -450,7 +450,7 @@ const GOALS = {
   market: 'Nhu cầu xây dựng chung: chuỗi số so cùng kỳ, hoạt động và tín dụng ngành.',
   civil: 'CTD, HBC: giá vật liệu → doanh thu và biên gộp → tiền thu từ chủ đầu tư.',
   infra: 'VCG, FCN, DPG, C4G, LCG: vốn đầu tư công và giá vật liệu → biên gộp → tiền thu từ chủ đầu tư.',
-  policy: 'Văn bản về giao vốn, đấu thầu và PPP đang áp dụng, khâu và nhóm doanh nghiệp chịu tác động.',
+  policy: 'Vốn đầu tư công, đấu thầu và giá hợp đồng tác động thế nào tới doanh thu, biên gộp của nhà thầu và vật liệu.',
   industry: 'Bốn nhóm vật liệu cùng lúc: chuỗi số so cùng kỳ, doanh thu và biên gộp theo nhóm.',
   cement: 'HT1, BCC: giá than → sản lượng → tiêu thụ nội địa, xuất khẩu → biên gộp.',
   stone: 'VLB, KSB, DHA: công suất mỏ → giá đá → biên gộp.',
@@ -584,17 +584,15 @@ function glassPane(p) {
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
     panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.'), gap('báo cáo bộ phận theo quý của VGC chưa có trong dữ liệu.')]));
 }
-// Chính sách (sub-tab cuối): văn bản theo nhóm khâu từ data/construction/hub.json; trang Xây dựng: giao vốn, đấu thầu & PPP.
+// Chính sách (sub-tab cuối): 03/12/2026 theo khuôn Điện. Khối #xd-policy (app/xd-policy.js vẽ từ data/xd-policy.js, nguồn data/construction/policy.json)
+// được dời vào đây; 3 nhóm × 6 module, mỗi module một chart. Bảng văn bản cũ (xd-50) đã gỡ; văn bản vẫn ở data/construction/hub.json.
 function policyPane(p) {
-  const G = {capital: ['Giao vốn', 'Kế hoạch vốn, giải ngân'], bidding: ['Đấu thầu, PPP', 'Chọn nhà thầu, nhà đầu tư, cơ chế đặc thù'], mine: ['Cấp mỏ', 'Cấp phép khai thác cát, đá']};
-  const ST = {effective: 'Có hiệu lực', draft: 'Dự thảo', expired: 'Hết hiệu lực'};
-  const tbl = list => card(`<div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Văn bản</th><th>Trạng thái</th><th>Hiệu lực</th><th>Nội dung</th><th>Khâu bị tác động</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody>${list.map(x => `<tr><td><b>${esc(x.title)}</b></td><td><span class="xd-chip xd-ps-${x.status}">${ST[x.status]}</span></td><td>${x.effective ? dmy(x.effective) : '<span class="xd-na">chưa xác định</span>'}</td><td>${esc(x.content)}</td><td>${esc(x.stage)}</td><td>${esc(x.tickers)}</td><td>${ext(x.source[0], x.source[1])}</td></tr>`).join('')}</tbody></table></div><div class="pw-src">Nguồn: cột Nguồn từng dòng</div>`);
-  const groups = Object.entries(G).filter(([k]) => !CFG.policyGroups || CFG.policyGroups.includes(k));
-  const body = groups.map(([k, [t, d]], i) => { const L = (H.policies || []).filter(x => x.group === k);
-    return panel('pol-' + k, '9.' + (i + 1), `${t}: văn bản nào đang áp dụng?`, [L.length ? tbl(L) : null, (H.policy_gaps || {})[k] ? gap(H.policy_gaps[k]) : null], d); });
-  const b = block('xd-50'); if (b) b.remove(); // dòng giá vật liệu thương mại → Đá & cát, thuế clinker → Xi măng; văn bản còn lại ở bảng trên
-  if (body[0]) { body[0].dataset.blockId = 'xd-50'; }
-  p.append(...body, el('p', 'xd-na', 'Giá vật liệu thương mại, thuế xuất khẩu clinker ở dashboard Vật liệu xây dựng (Đá & cát, Xi măng). Văn bản cấp mỏ cát, đá chưa mở được. Phòng vệ thương mại thép ở dashboard Thép.'));
+  const n = document.getElementById('xd-policy');
+  if (!n) { LOG('thiếu xd-policy'); return; }
+  const b = block('xd-50'); if (b) b.remove();
+  n.classList.add('of-wide'); p.append(n);
+  const q = new URL(location.href).searchParams;
+  const k = q.get('pm') || q.get('policy'); if (k) window.XdPolicy?.open(k); else window.XdPolicy?.open(null);
 }
 
 /* ---------- Tài chính ngành (#mt14): 4 tab loại hình doanh nghiệp (26/11/2026, người dùng) ----------

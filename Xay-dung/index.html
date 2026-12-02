@@ -60,8 +60,11 @@
 <script src="app/xd-finance.js?v=da31f3127125" defer></script>
 <script src="app/xd-news.js?v=0b27ae2990d8" defer></script>
 <script src="app/xd-flow.js?v=406637e89c94" defer></script>
-<script src="app/xd-frame.js?v=a1f91265efc0" defer></script>
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-vlxd-chinh-sach"></script>
+<script src="../data/xd-policy.js?v=66fdb51345f7" defer></script>
+<script src="app/xd-policy.js?v=b7b4872f8a1f" defer></script>
+<link rel="stylesheet" href="app/xd-policy.css?v=fee716374b89">
+<script src="app/xd-frame.js?v=68a6b461aa72" defer></script>
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-xaydung-chinh-sach"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -262,14 +265,32 @@
   </section>
   </div>
   <div class="majorpane" data-tab="mt4" id="pane-mt4">
+  <!-- Chính sách: app/xd-frame.js dời #xd-policy vào Cung – Cầu › Chính sách; hình và chữ do app/xd-policy.js vẽ từ data/xd-policy.js. -->
   <section id="policy" class="section">
-    <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Luật đầu tư công, đấu thầu, cơ chế đặc thù. Phòng vệ thương mại thép ở <a href="../Thep/">dashboard Thép</a>.</p></div></div>
-    <div class="card" data-block-id="xd-50" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-      <h3 style="margin-top:0;font-size:13.5px">Đầu tư công, đấu thầu, vật liệu</h3>
-      <div class="tablewrap"><table><thead><tr><th>Văn bản</th><th>Hiệu lực</th><th>Nội dung</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>Luật Đầu tư công 58/2024/QH15</b></td><td>01/01/2025</td><td>Khung giao, điều chuyển và giải ngân vốn đầu tư công</td><td>Nhà thầu hạ tầng</td><td><a href="https://caselaw.vn/van-ban-phap-luat/411499-luat-dau-tu-cong-so-58-2024-qh15-ngay-29-11-2024-cua-quoc-hoi" target="_blank" rel="noopener">Caselaw</a></td></tr><tr><td><b>Luật 90/2025/QH15</b> sửa Luật Đấu thầu, PPP, Đầu tư công…</td><td>01/07/2025</td><td>Sửa nhiều luật cùng lúc để rút thủ tục đấu thầu, đầu tư</td><td>Cả ngành</td><td><a href="https://baodauthau.vn/thuc-hien-thong-suot-cong-tac-dau-thau-trong-boi-canh-moi-post181281.html" target="_blank" rel="noopener">Báo Đấu thầu</a></td></tr><tr><td><b>Cơ chế đặc thù đường sắt tốc độ cao</b></td><td>NQ 206/2025/QH15 (24/6/2025); dự thảo nghị quyết mới</td><td>Cơ chế riêng cho dự án đường sắt tốc độ cao Bắc–Nam</td><td>DPG · HPG · nhà thầu lớn</td><td><a href="https://vneconomy.vn/hoan-thien-co-che-dac-thu-cho-du-an-duong-sat-toc-do-cao-bac-nam.htm" target="_blank" rel="noopener">VnEconomy</a></td></tr><tr><td><b>Giá vật liệu</b></td><td>T6/2025 so T5</td><td>Cát +29,95–58,45%, đá +7,3–11,11%</td><td>▼ nhà thầu · ▲ VLB · KSB · DHA</td><td><a href="https://baodauthau.vn/nha-thau-sot-ruot-vi-gia-da-tang-nhanh-post184572.html" target="_blank" rel="noopener">Báo Đấu thầu</a></td></tr><tr><td><b>Thuế xuất khẩu clinker</b></td><td>Đến hết 2026</td><td>Giảm 10% → 5%</td><td>▲ HT1 · BCC</td><td><a href="https://thesaigontimes.vn/saigontimes/thue-xuat-khau-clinker-xi-mang-duoc-giam-con-5/" target="_blank" rel="noopener">Saigon Times</a></td></tr></tbody></table></div>
-      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Văn bản về cấp mỏ cát, đá cho cao tốc chưa mở được. Kế hoạch vốn 2027 và trung hạn 2026–2030 chưa có tổng số trong các trang đã mở.</div></details>
+    <div id="xd-policy" data-policy-layout data-no-fold>
+    <nav class="xp-subnav" id="xp-tabs"></nav>
+    <div class="xp-tabpane" data-pane="capital" id="xp-pane-capital">
+      <aside class="xp-toc"></aside>
+      <div class="xp-mods">
+        <section class="xp-module" id="xp-m-1-1" data-mod="1.1" data-block-id="xd-cs-01" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="xp-module" id="xp-m-1-2" data-mod="1.2" data-block-id="xd-cs-02" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
     </div>
-    
+    <div class="xp-tabpane" data-pane="bidding" id="xp-pane-bidding">
+      <aside class="xp-toc"></aside>
+      <div class="xp-mods">
+        <section class="xp-module" id="xp-m-2-1" data-mod="2.1" data-block-id="xd-cs-03" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="xp-module" id="xp-m-2-2" data-mod="2.2" data-block-id="xd-cs-04" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="xp-tabpane" data-pane="price" id="xp-pane-price">
+      <aside class="xp-toc"></aside>
+      <div class="xp-mods">
+        <section class="xp-module" id="xp-m-3-1" data-mod="3.1" data-block-id="xd-cs-05" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="xp-module" id="xp-m-3-2" data-mod="3.2" data-block-id="xd-cs-06" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    </div>
   </section>
   </div>
   <div class="majorpane" data-tab="mt6" id="pane-mt6">
