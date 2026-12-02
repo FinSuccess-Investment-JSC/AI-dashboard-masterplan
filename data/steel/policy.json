@@ -1,0 +1,468 @@
+{
+  "as_of": "2026-12-02",
+  "about": "Nguồn duy nhất của sub-tab Bức tranh ngành › 05 Chính sách trang Thép (Thep/app/steel-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_steel_policy.py → data/steel-policy.js. Số trên chart phải lấy từ văn bản/nguồn ghi ở sources của module.",
+  "tickers": ["HPG", "POM", "TVN", "HSG", "NKG", "VGS", "TLH", "SMC"],
+  "groups": [
+    {"id": "domestic", "n": 1, "label": "Phòng vệ thị trường trong nước", "modules": ["1.1", "1.2", "1.3"]},
+    {"id": "export", "n": 2, "label": "Rào cản ở thị trường xuất khẩu", "modules": ["2.1", "2.2", "2.3", "2.4"]},
+    {"id": "demand", "n": 3, "label": "Cầu nội địa & định hướng ngành", "modules": ["3.1", "3.2"]}
+  ],
+  "modules": [
+    {
+      "id": "1.1",
+      "block": "th-50",
+      "short": "Thuế CBPG theo sản phẩm",
+      "title": "Thuế chống bán phá giá đẩy giá thép nhập khẩu lên bao nhiêu?",
+      "insight": "HRC Trung Quốc chịu 23,10–27,83%, tôn mạ Trung Quốc tới 37,13%, cán nguội 4,43–25,22%: hàng nhập từ nhà sản xuất không được miễn đắt thêm khoảng một phần tư trị giá, lợi thế giá thuộc về HRC của Hòa Phát và tôn mạ của Hoa Sen, Nam Kim.",
+      "chart": {
+        "title": "Thuế chống bán phá giá thép nhập khẩu đang áp dụng",
+        "sub": "% trên trị giá nhập khẩu · dải: mức theo từng doanh nghiệp · chấm viền đậm: mức áp cho doanh nghiệp không có tên",
+        "type": "ranges",
+        "unit": "%",
+        "digits": 2,
+        "rows": [
+          {"label": "HRC Trung Quốc (rộng ≤1.880 mm)", "low": 23.10, "high": 27.83, "def": 27.83, "color": "navy", "note": "Liuzhou 23,10%; Anfeng, Baotou 27,83%; còn lại 27,83%"},
+          {"label": "HRC khổ rộng 1.880–2.300 mm", "low": 27.83, "high": 27.83, "def": 27.83, "color": "navy", "note": "Thuế chống lẩn tránh, mức như HRC Trung Quốc"},
+          {"label": "Tôn mạ Trung Quốc", "low": 0, "high": 37.13, "def": 37.13, "color": "teal", "note": "Boxing Hengrui, Yieh Phui 0%; Baoshan và còn lại 37,13%"},
+          {"label": "Tôn mạ Hàn Quốc", "low": 0, "high": 15.67, "def": 15.67, "color": "teal", "note": "POSCO, KG Dongbu, Dongkuk 0%; Hyundai Steel 12%; còn lại 15,67%"},
+          {"label": "Thép cán nguội Trung Quốc", "low": 4.43, "high": 25.22, "color": "light", "note": "Gia hạn 5 năm từ 28/12/2025"}
+        ],
+        "legend": [["navy", "HRC (thép cán nóng)"], ["teal", "Tôn mạ"], ["light", "Thép cán nguội"]],
+        "sources": [
+          {"label": "Bộ Công Thương (QĐ 1959)", "url": "https://moit.gov.vn/tin-tuc/ap-dung-thue-chong-ban-pha-gia-chinh-thuc-doi-voi-mot-so-san-pham-thep-can-nong-co-xuat-xu-tu-cong-hoa-nhan-dan-trung-ho.html"},
+          {"label": "Caselaw (QĐ 2310)", "url": "https://caselaw.vn/bai-viet/bo-cong-thuong-ap-dung-thue-chong-ban-pha-gia-thep-ma-tu-trung-quoc-va-han-quoc"},
+          {"label": "VnEconomy (QĐ 3765)", "url": "https://vneconomy.vn/gia-han-ap-thue-chong-ban-pha-gia-doi-voi-thep-can-nguoi-nhap-khau-them-5-nam.htm"}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "seg": "HRC trong nước", "label": "Có lợi", "text": "HRC Trung Quốc đắt thêm 23,10–27,83%; khổ rộng 1.880–2.300 mm bị chặn đường lẩn tránh"},
+        {"dir": "up", "seg": "Tôn mạ trong nước", "label": "Có lợi", "text": "Tôn mạ Trung Quốc 37,13%, Hàn Quốc tới 15,67%"},
+        {"dir": "down", "seg": "Cán nguội, mạ dùng HRC nhập", "label": "Chi phí tăng", "text": "Doanh nghiệp tôn mạ mua HRC Trung Quốc chịu thêm thuế ở đầu vào"},
+        {"dir": "flat", "seg": "Thương mại thép", "label": "Đổi nguồn hàng", "text": "Nhà phân phối chuyển sang HRC trong nước hoặc nguồn được miễn"}
+      ],
+      "channels": ["Doanh thu", "Biên lợi nhuận", "Sản lượng"],
+      "tickers": [
+        {"t": "HPG", "k": "direct", "n": "Bán HRC Dung Quất thay hàng nhập; tôn mạ, cán nguội"},
+        {"t": "HSG", "k": "direct", "n": "Tôn mạ được bảo vệ; một phần HRC đầu vào nhập khẩu"},
+        {"t": "NKG", "k": "direct", "n": "Tôn mạ được bảo vệ; một phần HRC đầu vào nhập khẩu"},
+        {"t": "VGS", "k": "indirect", "n": "Ống thép, tôn mạ dùng HRC đầu vào"},
+        {"t": "SMC", "k": "indirect", "n": "Thương mại, gia công thép dẹt"},
+        {"t": "TLH", "k": "indirect", "n": "Thương mại thép"}
+      ],
+      "quick": "Thuế chống bán phá giá (CBPG) cộng vào giá nhập khẩu theo % trị giá tính thuế, áp theo từng nhà sản xuất nước ngoài. Doanh nghiệp được miễn hoặc có mức riêng thấp vẫn bán vào Việt Nam được; phần còn lại phải chịu mức cao nhất (mức áp cho doanh nghiệp không có tên). Thuế áp 5 năm, có thể rà soát giữa kỳ và cuối kỳ.",
+      "pitfall": "Mức thuế không cố định theo nước mà theo từng doanh nghiệp; một phần HRC Trung Quốc (Liuzhou) chỉ chịu 23,10%, và tôn mạ của Boxing Hengrui, Yieh Phui, POSCO, KG Dongbu, Dongkuk được miễn.",
+      "basis": [
+        ["HRC Trung Quốc", "QĐ 1959/QĐ-BCT ngày 4/7/2025, hiệu lực 6/7/2025, 5 năm; HRC không mạ dày 1,2–25,4 mm, rộng không quá 1.880 mm, carbon ≤0,30%; 23,10–27,83% (Liuzhou 23,10%; Anfeng, Baotou 27,83%; mặc định 27,83%). Thuế tạm thời trước đó theo QĐ 460/QĐ-BCT ngày 21/2/2025. Chấm dứt điều tra với Ấn Độ vì lượng nhập dưới 3%."],
+        ["HRC khổ rộng", "Chống lẩn tránh: tạm thời theo QĐ 612/QĐ-BCT ngày 2/4/2026 (hiệu lực 17/4/2026); chính thức theo QĐ 1917/QĐ-BCT, hiệu lực 28/7/2026; 27,83% với HRC Trung Quốc rộng trên 1.880 mm đến 2.300 mm; không áp với thép tấm dày từ 10 mm. Đơn của Hòa Phát và Formosa Hà Tĩnh."],
+        ["Tôn mạ", "QĐ 2310/QĐ-BCT, hiệu lực 14/8/2025, 5 năm. Trung Quốc: Boxing Hengrui, Yieh Phui 0%; Baoshan và các doanh nghiệp khác 37,13%. Hàn Quốc: POSCO, KG Dongbu, Dongkuk 0%; Hyundai Steel 12%; còn lại 15,67%. Loại trừ thép phủ crôm, thép không gỉ, thép mạ điện phân và một số mác chuyên dụng."],
+        ["Thép cán nguội", "Biện pháp gốc QĐ 3390/QĐ-BCT ngày 21/12/2020; gia hạn 5 năm theo kết quả rà soát cuối kỳ QĐ 3765/QĐ-BCT ngày 26/12/2025 (hiệu lực 28/12/2025); 4,43–25,22% tùy doanh nghiệp."]
+      ],
+      "docs": [
+        {"label": "Bộ Công Thương: thuế CBPG chính thức HRC Trung Quốc", "url": "https://moit.gov.vn/tin-tuc/ap-dung-thue-chong-ban-pha-gia-chinh-thuc-doi-voi-mot-so-san-pham-thep-can-nong-co-xuat-xu-tu-cong-hoa-nhan-dan-trung-ho.html"},
+        {"label": "Caselaw: QĐ 1959/QĐ-BCT, mức theo doanh nghiệp", "url": "https://caselaw.vn/bai-viet/chinh-thuc-ap-thue-chong-ban-pha-gia-voi-thep-can-nong-trung-quoc-tu-06-7-2025-theo-quyet-dinh-1959-qd-bct-cham-dut-dieu-tra-voi-thep-an-do"},
+        {"label": "Saigon Times: chống lẩn tránh HRC khổ rộng 27,83%", "url": "https://thesaigontimes.vn/viet-nam-ap-thue-gan-28-voi-thep-hrc-kho-rong-trung-quoc/"},
+        {"label": "SMM: QĐ 1917/QĐ-BCT, hiệu lực 28/7/2026", "url": "https://news.metal.com/newscontent/104034024-vietnam-imposes-2783-anti-circumvention-duty-on-certain-chinese-hot-rolled-steel"},
+        {"label": "Caselaw: QĐ 2310/QĐ-BCT tôn mạ", "url": "https://caselaw.vn/bai-viet/bo-cong-thuong-ap-dung-thue-chong-ban-pha-gia-thep-ma-tu-trung-quoc-va-han-quoc"},
+        {"label": "VnEconomy: gia hạn CBPG thép cán nguội 5 năm", "url": "https://vneconomy.vn/gia-han-ap-thue-chong-ban-pha-gia-doi-voi-thep-can-nguoi-nhap-khau-them-5-nam.htm"}
+      ]
+    },
+    {
+      "id": "1.2",
+      "block": "th-cs-02",
+      "short": "HRC trong nước sau thuế",
+      "title": "Từ khi áp thuế, HRC sản xuất trong nước bán thêm được bao nhiêu?",
+      "insight": "Bán hàng HRC của nhà sản xuất trong nước Q3/2026 khoảng 3,11 triệu tấn, gấp 1,5 lần Q2/2025 (2,07 triệu tấn), quý cuối trước khi thuế chính thức có hiệu lực; 9T/2026 khoảng 8,45 triệu tấn, tăng 42,9% so với cùng kỳ.",
+      "chart": {
+        "title": "Sản lượng bán hàng HRC toàn ngành theo quý và các mốc thuế",
+        "sub": "triệu tấn · bán nội địa + xuất khẩu của nhà sản xuất trong nước · cột nhạt: số ước tính",
+        "type": "columns",
+        "unit": "triệu tấn",
+        "digits": 2,
+        "from_hrc_sales": "2024-Q1",
+        "markers": [
+          {"at": "2025-Q1", "label": "Thuế tạm thời (21/2/2025)"},
+          {"at": "2025-Q3", "label": "Thuế chính thức (6/7/2025)"},
+          {"at": "2026-Q2", "label": "Chống lẩn tránh khổ rộng (17/4/2026)"}
+        ],
+        "sources": [
+          {"label": "VSA", "url": "https://vsa.com.vn/"},
+          {"label": "VietnamBiz", "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/08/19/bao-cao-thi-truong-thep-quy-ii-2026-final-20260819110930743.pdf"}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "seg": "Lò cao làm HRC", "label": "Sản lượng tăng", "text": "Q3/2026 ước 3,11 triệu tấn so với 2,07 triệu tấn Q2/2025"},
+        {"dir": "down", "seg": "HRC nhập khẩu Trung Quốc", "label": "Mất thị phần", "text": "Thuế 23,10–27,83% làm hàng nhập kém cạnh tranh"}
+      ],
+      "channels": ["Sản lượng", "Doanh thu"],
+      "tickers": [
+        {"t": "HPG", "k": "direct", "n": "Nhà sản xuất HRC niêm yết duy nhất (Dung Quất 1, 2)"},
+        {"t": "HSG", "k": "indirect", "n": "Khách mua HRC làm nguyên liệu"},
+        {"t": "NKG", "k": "indirect", "n": "Khách mua HRC làm nguyên liệu"}
+      ],
+      "quick": "Sản lượng bán hàng HRC toàn ngành gồm bán nội địa và xuất khẩu của các nhà sản xuất trong nước (Hòa Phát, Formosa Hà Tĩnh), không gồm HRC nhập khẩu. Tăng trưởng còn do Dung Quất 2 của Hòa Phát vào vận hành, nên không quy hết phần tăng cho thuế.",
+      "pitfall": "Q4/2025 và Q1/2026 là số tính từ lũy kế; Q3/2026 là ước (9T/2026 khoảng 8,45 triệu tấn trừ 6T/2026). Cả năm 2025 theo VSA 8.454.546 tấn.",
+      "basis": [
+        ["Mốc thuế", "Khởi xướng điều tra 26/7/2024 (QĐ 1985/QĐ-BCT); thuế tạm thời QĐ 460/QĐ-BCT ngày 21/2/2025; thuế chính thức QĐ 1959/QĐ-BCT hiệu lực 6/7/2025; chống lẩn tránh khổ rộng hiệu lực 17/4/2026 (tạm thời), 28/7/2026 (chính thức)."],
+        ["Số liệu", "Q2/2025: 2.065.295 tấn; Q2/2026: 2.857.789 tấn; Q3/2026 ước 3.112.000 tấn; 9T/2026 khoảng 8,45 triệu tấn, +42,9% (VSA)."]
+      ],
+      "docs": [
+        {"label": "Caselaw: diễn biến vụ việc AD20", "url": "https://caselaw.vn/bai-viet/da-co-ket-qua-ap-thue-chong-ban-gia-pha-chinh-thuc-vu-viec-ad20-sau-khi-dieu-tra-chong-ban-pha-gia-voi-thep-can-nong-tu-trung-quoc-va-an-do"},
+        {"label": "VietnamBiz: thị trường thép quý II/2026", "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/08/19/bao-cao-thi-truong-thep-quy-ii-2026-final-20260819110930743.pdf"}
+      ]
+    },
+    {
+      "id": "1.3",
+      "block": "th-52",
+      "short": "Lịch vụ việc trong nước",
+      "title": "Biện pháp nào còn hiệu lực, vụ nào sắp có kết luận?",
+      "insight": "Thuế với HRC, tôn mạ, cán nguội đều còn hiệu lực đến 2030; bốn vụ đang mở sẽ có kết luận trong năm 2027: rà soát thuế HRC, thép thanh dự ứng lực, rà soát cuối kỳ thép hình chữ H, và thép không gỉ cán nguội (khởi xướng 6/11/2026).",
+      "chart": {
+        "title": "Biện pháp phòng vệ thép đang áp dụng và vụ việc đang mở tại Việt Nam",
+        "sub": "theo tháng · thanh đậm: thuế đang hiệu lực · thanh xanh ngọc: điều tra, rà soát · nét đứt: hạn kết luận ước theo thời hạn 12 tháng · đường đỏ: 02/12/2026",
+        "type": "gantt",
+        "from": "2025-01",
+        "to": "2031-01",
+        "rows": [
+          {"label": "CBPG HRC Trung Quốc", "sub": "23,10–27,83%", "start": "2025-07", "end": "2030-07", "kind": "force", "events": [{"at": "2026-07", "label": "Rà soát lần 1 (QĐ 1902/QĐ-BCT, 27/7/2026)"}]},
+          {"label": "Chống lẩn tránh HRC khổ rộng", "sub": "27,83%", "start": "2026-04", "end": "2030-07", "kind": "force", "note": "Thời hạn theo biện pháp HRC gốc", "events": [{"at": "2026-07", "label": "Chính thức từ 28/7/2026 (QĐ 1917/QĐ-BCT)"}]},
+          {"label": "CBPG tôn mạ TQ, Hàn Quốc", "sub": "0–37,13%", "start": "2025-08", "end": "2030-08", "kind": "force"},
+          {"label": "CBPG thép cán nguội TQ", "sub": "4,43–25,22%", "start": "2020-12", "end": "2030-12", "kind": "force", "events": [{"at": "2025-12", "label": "Gia hạn 5 năm (QĐ 3765/QĐ-BCT, 26/12/2025)"}, {"at": "2026-11", "label": "Hết hạn nhận hồ sơ yêu cầu rà soát (25/11/2026)"}]},
+          {"label": "Rà soát lần 1 thuế HRC", "sub": "AR01.AD20", "start": "2026-07", "est_end": "2027-07", "kind": "probe", "events": [{"at": "2026-10", "label": "Hết hạn đăng ký bên liên quan (21/10/2026)"}]},
+          {"label": "Rà soát cuối kỳ thép hình chữ H TQ", "sub": "QĐ 1454/QĐ-BCT", "start": "2026-06", "est_end": "2027-06", "kind": "probe"},
+          {"label": "Điều tra thép thanh dự ứng lực TQ", "sub": "AD24 · QĐ 1903/QĐ-BCT", "start": "2026-07", "est_end": "2027-07", "kind": "probe"},
+          {"label": "Điều tra inox cán nguội TQ, Indonesia, Đài Loan", "sub": "AD25 · QĐ 2948/QĐ-BCT", "start": "2026-11", "est_end": "2027-11", "kind": "probe", "events": [{"at": "2027-01", "label": "Hạn đăng ký bên liên quan (5/1/2027)"}]}
+        ],
+        "sources": [
+          {"label": "Trung tâm WTO", "url": "https://trungtamwto.vn/chuyen-de/33118-bct-ban-hanh-quyet-dinh-ra-soat-lan-thu-nhat-viec-ap-dung-bien-phap-cbpg-doi-voi-can-nong-co-xuat-xu-tu-trung-quoc-ar01ad20"},
+          {"label": "Bộ Công Thương", "url": "https://moit.gov.vn/tin-tuc/bo-truong-bo-cong-thuong-ban-hanh-quyet-dinh-dieu-tra-chong-ban-pha-gia-thep-khong-gi-can-nguoi-tu-trung-quoc-indoneisa-.html"},
+          {"label": "Cục Phòng vệ thương mại", "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=27845546-6d36-4c53-a8dc-8ec1d27b2201"}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "seg": "Thép thanh dự ứng lực", "label": "Chờ kết luận", "text": "Đơn của doanh nghiệp Hòa Phát; nếu áp thuế, hàng Trung Quốc đắt thêm"},
+        {"dir": "flat", "seg": "HRC", "label": "Rà soát mức thuế", "text": "Kết luận rà soát lần 1 có thể giữ, tăng hoặc giảm mức 23,10–27,83%"},
+        {"dir": "flat", "seg": "Thép không gỉ", "label": "Ngoài 8 mã theo dõi", "text": "Vụ AD25 không trực tiếp chạm doanh nghiệp thép niêm yết đang theo dõi"}
+      ],
+      "channels": ["Doanh thu", "Biên lợi nhuận"],
+      "tickers": [
+        {"t": "HPG", "k": "direct", "n": "HRC (rà soát AR01), thanh thép dự ứng lực (AD24)"},
+        {"t": "HSG", "k": "indirect", "n": "Tôn mạ, cán nguội; mua HRC"},
+        {"t": "NKG", "k": "indirect", "n": "Tôn mạ, cán nguội; mua HRC"}
+      ],
+      "quick": "Theo Nghị định 86/2025/NĐ-CP, điều tra CBPG kết luận trong 12 tháng (có thể gia hạn); biện pháp áp tối đa 5 năm, có thể gia hạn sau rà soát cuối kỳ như thép cán nguội cuối năm 2025. Các mốc kết luận trên chart là ước theo thời hạn 12 tháng, chưa có văn bản ấn định ngày.",
+      "pitfall": "Rà soát không có nghĩa là bỏ thuế: kết quả có thể giữ nguyên, tăng hoặc giảm mức thuế theo từng doanh nghiệp.",
+      "basis": [
+        ["Rà soát HRC", "QĐ 1902/QĐ-BCT ngày 27/7/2026, mã AR01.AD20; đăng ký bên liên quan đến 21/10/2026."],
+        ["Thép dự ứng lực", "QĐ 1903/QĐ-BCT ngày 27/7/2026, mã AD24, hàng Trung Quốc; đơn của doanh nghiệp dự ứng lực thuộc Hòa Phát."],
+        ["Thép hình chữ H", "QĐ 1454/QĐ-BCT ngày 19/6/2026: rà soát cuối kỳ biện pháp CBPG với một số sản phẩm thép hình chữ H Trung Quốc sau 4 năm áp dụng."],
+        ["Inox cán nguội", "QĐ 2948/QĐ-BCT ngày 6/11/2026, mã AD25, hàng Trung Quốc, Indonesia, Đài Loan; bản câu hỏi chọn mẫu ngày 13/11/2026 (234/TB-PVTM); đăng ký bên liên quan đến 5/1/2027."],
+        ["Thép cán nguội", "Cục Phòng vệ thương mại nhận hồ sơ yêu cầu rà soát đến 25/11/2026 (Điều 51 NĐ 86/2025/NĐ-CP)."]
+      ],
+      "docs": [
+        {"label": "Trung tâm WTO: rà soát lần 1 CBPG HRC (AR01.AD20)", "url": "https://trungtamwto.vn/chuyen-de/33118-bct-ban-hanh-quyet-dinh-ra-soat-lan-thu-nhat-viec-ap-dung-bien-phap-cbpg-doi-voi-can-nong-co-xuat-xu-tu-trung-quoc-ar01ad20"},
+        {"label": "Trung tâm WTO: điều tra thanh thép dự ứng lực (AD24)", "url": "https://trungtamwto.vn/chuyen-de/33117-bct-quyet-dinh-dieu-tra-ap-dung-bien-phap-cbpg-doi-voi-thanh-thep-du-ung-luc-nhap-khau-tu-trung-quoc"},
+        {"label": "Bộ Công Thương: rà soát cuối kỳ thép hình chữ H", "url": "https://moit.gov.vn/tin-tuc/bo-cong-thuong-ban-hanh-quyet-dinh-ra-soat-cuoi-ky-viec-ap-dung-bien-phap-chong-ban-pha-gia-doi-voi-mot-so-san-pham-thep.html"},
+        {"label": "Bộ Công Thương: điều tra inox cán nguội (AD25)", "url": "https://moit.gov.vn/tin-tuc/bo-truong-bo-cong-thuong-ban-hanh-quyet-dinh-dieu-tra-chong-ban-pha-gia-thep-khong-gi-can-nguoi-tu-trung-quoc-indoneisa-.html"},
+        {"label": "TRAV: chọn mẫu vụ AD25 (13/11/2026)", "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=4e22b95e-09ff-43ee-9842-c957fb86744b"},
+        {"label": "TRAV: nhận hồ sơ rà soát CBPG thép cán nguội", "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=27845546-6d36-4c53-a8dc-8ec1d27b2201"}
+      ]
+    },
+    {
+      "id": "2.1",
+      "block": "th-51",
+      "short": "Mỹ: Mục 232 + CBPG",
+      "title": "Thép Việt Nam vào Mỹ chịu tổng thuế bao nhiêu?",
+      "insight": "Tôn mạ Hoa Sen vào Mỹ chịu khoảng 160% (50% Mục 232 + 110,19% CBPG), Nam Kim và Tôn Hòa Phát 146%, thép thanh Hòa Phát 180%; Mỹ nhập tôn mạ HS 7210 từ Việt Nam từ 31–88 triệu USD mỗi tháng năm 2024 xuống dưới 3 triệu USD ở hầu hết các tháng từ 2025.",
+      "chart": {
+        "title": "Tổng thuế Mỹ áp lên thép Việt Nam theo doanh nghiệp",
+        "sub": "% trên trị giá · Mục 232 + chống bán phá giá (mức ký quỹ) + chống trợ cấp",
+        "type": "stack",
+        "unit": "%",
+        "digits": 2,
+        "parts": [["Mục 232", "grey"], ["Chống bán phá giá", "navy"], ["Chống trợ cấp", "purple"]],
+        "rows": [
+          {"label": "Tôn mạ · Hoa Sen", "values": [50, 110.19, 0], "note": "Chống trợ cấp 0,30% dưới ngưỡng tối thiểu, không áp"},
+          {"label": "Tôn mạ · Nam Kim, Tôn Hòa Phát", "values": [50, 94.89, 1.29]},
+          {"label": "Tôn mạ · Tôn Đông Á", "values": [50, 87.07, 1.29]},
+          {"label": "Tôn mạ · mức chung toàn quốc", "values": [50, 162.96, 1.29], "note": "Chống bán phá giá theo dữ kiện bất lợi"},
+          {"label": "Thép thanh · Hòa Phát", "values": [50, 123.49, 6.80]},
+          {"label": "Thép thanh · mức chung toàn quốc", "values": [50, 131.53, 6.80]}
+        ],
+        "sources": [
+          {"label": "ITA (tôn mạ)", "url": "https://www.trade.gov/final-determinations-antidumping-and-countervailing-duty-investigations-corrosion-resistant-steel"},
+          {"label": "ITA (thép thanh)", "url": "https://www.trade.gov/final-affirmative-determinations-antidumping-and-countervailing-duty-investigations-steel-concrete"},
+          {"label": "Federal Register", "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/pdf/2025-23430.pdf"}
+        ]
+      },
+      "impacts": [
+        {"dir": "down", "seg": "Tôn mạ xuất khẩu Mỹ", "label": "Gần như đóng", "text": "Tổng thuế 138–214% tùy doanh nghiệp"},
+        {"dir": "down", "seg": "Thép thanh xuất khẩu Mỹ", "label": "Bất lợi", "text": "Tổng thuế 180–188%; lệnh áp thuế từ 9/2026"},
+        {"dir": "flat", "seg": "Thuế đối ứng", "label": "Không cộng thêm", "text": "Thép thuộc Mục 232 không chịu thuế đối ứng; thuế đối ứng theo IEEPA bị Tòa án Tối cao Mỹ hủy 2/2026"}
+      ],
+      "channels": ["Doanh thu", "Sản lượng"],
+      "tickers": [
+        {"t": "HSG", "k": "direct", "n": "Chống bán phá giá 110,19%"},
+        {"t": "NKG", "k": "direct", "n": "Chống bán phá giá 94,89%, chống trợ cấp 1,29%"},
+        {"t": "HPG", "k": "direct", "n": "Tôn Hòa Phát 94,89% + 1,29%; thép thanh 123,49% + 6,80%"},
+        {"t": "TVN", "k": "potential", "n": "VNSTEEL – Tôn Thăng Long trong nhóm chống trợ cấp 257,83% theo dữ kiện bất lợi"}
+      ],
+      "quick": "Thuế Mục 232 (an ninh quốc gia) áp cho thép mọi nước, cộng dồn với thuế chống bán phá giá và chống trợ cấp của từng doanh nghiệp. Mức trên chart là mức ký quỹ khi nhập khẩu; mức cuối cùng xác định qua các kỳ rà soát hành chính hằng năm.",
+      "pitfall": "Thuế đối ứng 20% với hàng Việt Nam (theo IEEPA) không cộng vào thép Mục 232, và đã bị Tòa án Tối cao Mỹ hủy tháng 2/2026; thuế thay thế 10% theo Mục 122 bị Tòa Thương mại Quốc tế tuyên vô hiệu ngày 7/5/2026. Thuế với thép vẫn là Mục 232.",
+      "basis": [
+        ["Mục 232", "25% từ 3/2018; 50% từ 4/6/2025; tuyên bố hiệu lực 6/4/2026 giữ 50% với sản phẩm kim loại cơ bản và tính trên toàn bộ trị giá hải quan (trước đây chỉ phần thép trong sản phẩm phái sinh)."],
+        ["Tôn mạ (A-552-843, C-552-844)", "Bộ Thương mại kết luận cuối cùng 26/8/2025; lệnh chống bán phá giá và chống trợ cấp hiệu lực 19/12/2025 (90 FR 59494, 90 FR 59488). Chống bán phá giá: Hoa Sen 110,19%; Tôn Đông Á 87,07%; Nam Kim, Tôn Hòa Phát, China Steel Nippon Steel, Maruichi Sun và 7 doanh nghiệp khác 94,89%; toàn quốc 162,96%. Chống trợ cấp: Hoa Sen 0,30% (không áp); Tôn Đông Á và còn lại 1,29%; 6 doanh nghiệp gồm VNSTEEL – Tôn Thăng Long 257,83% theo dữ kiện bất lợi."],
+        ["Thép thanh (A-552-853, C-552-854)", "Bộ Thương mại kết luận 28/7/2026: chống bán phá giá Hòa Phát 123,49% (ký quỹ), toàn quốc 131,53%; chống trợ cấp 6,80%. ITC biểu quyết có thiệt hại 26/8/2026; lệnh chống bán phá giá công bố 9/2026, áp cho hàng nhập từ 13/3/2026."],
+        ["Điều tra lẩn tránh", "Ngày 27/3/2026 Mỹ khởi xướng điều tra tôn mạ hoàn thiện ở Indonesia từ thép cán nguội Việt Nam (xem 2.4)."]
+      ],
+      "docs": [
+        {"label": "ITA: kết luận cuối cùng tôn mạ", "url": "https://www.trade.gov/final-determinations-antidumping-and-countervailing-duty-investigations-corrosion-resistant-steel"},
+        {"label": "Federal Register: lệnh chống trợ cấp tôn mạ (19/12/2025)", "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-19/pdf/2025-23430.pdf"},
+        {"label": "ITA: kết luận cuối cùng thép thanh", "url": "https://www.trade.gov/final-affirmative-determinations-antidumping-and-countervailing-duty-investigations-steel-concrete"},
+        {"label": "SteelOrbis: lệnh chống bán phá giá thép thanh", "url": "https://www.steelorbis.com/steel-news/latest-news/us-issues-ad-orders-on-rebar-from-bulgaria-egypt-and-vietnam-1478623.htm"},
+        {"label": "Trung tâm WTO: Mục 232 thép", "url": "https://trungtamwto.vn/chuyen-de/28961-bien-phap-thue-quan-hoa-ky-ap-dung-doi-voi-nhom-va-thep"},
+        {"label": "Miller Nash: Mục 232 từ 6/4/2026, Mục 122", "url": "https://www.millernash.com/firm-news/news/tariffs-in-flux-ieepa-and-section-122-struck-down-section-232-duties-expand"}
+      ]
+    },
+    {
+      "id": "2.2",
+      "block": "th-cs-05",
+      "short": "EU: CBPG cán nguội, hạn ngạch",
+      "title": "EU áp thuế thép cán nguội Việt Nam cao hơn hay thấp hơn đối thủ?",
+      "insight": "Từ 17/11/2026 thép cán nguội Việt Nam vào EU chịu 16% chống bán phá giá, cao hơn Ấn Độ (9,5%) và Thổ Nhĩ Kỳ (3–7,8%), thấp hơn Đài Loan (20,7–27%) và Nhật Bản (27,9%); cùng lúc hạn ngạch thép toàn khối giảm khoảng 47% xuống 18,35 triệu tấn/năm, vượt hạn ngạch chịu 50%.",
+      "chart": {
+        "title": "Thuế chống bán phá giá EU với thép cán nguội theo nước",
+        "sub": "% · hiệu lực 17/11/2026 · dải: mức theo doanh nghiệp",
+        "type": "ranges",
+        "unit": "%",
+        "digits": 1,
+        "rows": [
+          {"label": "Thổ Nhĩ Kỳ", "low": 3, "high": 7.8, "color": "grey"},
+          {"label": "Ấn Độ", "low": 9.5, "high": 9.5, "color": "grey"},
+          {"label": "Việt Nam", "low": 16, "high": 16, "color": "purple", "hl": true},
+          {"label": "Đài Loan", "low": 20.7, "high": 27, "color": "grey"},
+          {"label": "Nhật Bản", "low": 27.9, "high": 27.9, "color": "grey"}
+        ],
+        "sources": [
+          {"label": "TRAV", "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=7de920b5-ba44-46d4-bd4b-6747de529d71"},
+          {"label": "CafeF", "url": "https://cafef.vn/eu-ap-thue-16-voi-thep-can-nguoi-viet-nam-188261117210422458.chn"}
+        ]
+      },
+      "impacts": [
+        {"dir": "down", "seg": "Cán nguội xuất khẩu EU", "label": "Bất lợi", "text": "16%; kim ngạch nhập từ Việt Nam khoảng 125 triệu euro"},
+        {"dir": "down", "seg": "Thép ngoài hạn ngạch EU", "label": "Thuế 50%", "text": "Hạn ngạch 18.345.922 tấn/năm, thấp hơn 2024 khoảng 47%"},
+        {"dir": "flat", "seg": "Xuất xứ theo nơi nấu luyện", "label": "Theo dõi", "text": "Quy chế mới xét xuất xứ theo nơi nấu, đúc thép; tôn mạ dùng HRC nhập cần chứng minh nguồn"}
+      ],
+      "channels": ["Doanh thu", "Sản lượng", "Biên lợi nhuận"],
+      "tickers": [
+        {"t": "HSG", "k": "direct", "n": "Cán nguội, tôn mạ xuất khẩu EU"},
+        {"t": "NKG", "k": "direct", "n": "Cán nguội, tôn mạ xuất khẩu EU"},
+        {"t": "HPG", "k": "indirect", "n": "HRC, thép xây dựng chịu hạn ngạch chung"}
+      ],
+      "quick": "EU có hai lớp: thuế chống bán phá giá theo từng sản phẩm (cán nguội 16% với Việt Nam) và quy chế thép mới thay biện pháp tự vệ từ 1/7/2026 (hạn ngạch thuế quan theo nước, vượt hạn ngạch chịu 50%, trước đây 25%).",
+      "pitfall": "Hạn ngạch chia theo quý và theo nước; số dư hạn ngạch riêng của Việt Nam xem ở trang tham vấn hạn ngạch của EU, không phải con số 18,35 triệu tấn toàn khối.",
+      "basis": [
+        ["CBPG cán nguội", "Quy định thực thi (EU) 2026/2547, hiệu lực 17/11/2026: Việt Nam 16%; Ấn Độ 9,5%; Nhật Bản 27,9%; Đài Loan 20,7–27%; Thổ Nhĩ Kỳ 3–7,8%. Khởi xướng 18/9/2025 theo đơn EUROFER; thời kỳ điều tra 1/7/2024–30/6/2025. Đề xuất tháng 8/2026 ở mức 5,6–28%."],
+        ["Quy chế thép mới", "Quy định (EU) 2026/1384: hiệu lực 25/6/2026, áp dụng từ 1/7/2026, thay biện pháp tự vệ 2019/159 (hết 30/6/2026); tổng hạn ngạch 18.345.922 tấn/năm, thấp hơn 2024 khoảng 47%; vượt hạn ngạch hoặc không có hạn ngạch chịu 50%; xét xuất xứ theo nơi nấu, đúc thép. Phân bổ theo nước ở Quy định thực thi (EU) 2026/1457 cho 1/7–31/12/2026; hạn ngạch mở theo quý (1/1, 1/4, 1/7, 1/10)."],
+        ["Mở rộng phạm vi", "EU lấy ý kiến mở rộng thêm 4 nhóm hàng và xét xuất xứ theo nguyên liệu đến 30/9/2026."]
+      ],
+      "docs": [
+        {"label": "TRAV: EU CBPG chính thức thép cán nguội (17/11/2026)", "url": "https://trav.gov.vn/default.aspx?page=news-detail&do=detail&id=7de920b5-ba44-46d4-bd4b-6747de529d71"},
+        {"label": "CafeF: EU áp thuế 16% thép cán nguội Việt Nam", "url": "https://cafef.vn/eu-ap-thue-16-voi-thep-can-nguoi-viet-nam-188261117210422458.chn"},
+        {"label": "Ủy ban châu Âu: biện pháp mới với thép nhập khẩu", "url": "https://trade.ec.europa.eu/access-to-markets/en/news/new-eu-safeguards-steel-imports-third-countries"},
+        {"label": "EU: tham vấn số dư hạn ngạch", "url": "https://ec.europa.eu/taxation_customs/dds2/taric/quota_consultation.jsp?Lang=en"},
+        {"label": "SMM: EU lấy ý kiến mở rộng phạm vi", "url": "https://news.metal.com/en/newscontent/104044326-eu-consults-on-steel-regulation-scope-posing-new-compliance-risks-for-vietnam"}
+      ]
+    },
+    {
+      "id": "2.3",
+      "block": "th-cs-06",
+      "short": "EU: lộ trình CBAM",
+      "title": "Thuế carbon CBAM của EU tăng dần thế nào tới 2034?",
+      "insight": "Năm 2026 nhà nhập khẩu EU chỉ mua chứng chỉ CBAM cho 2,5% phát thải của thép; tỷ lệ lên 10% năm 2028, 48,5% năm 2030 và 100% từ 2034, nên chi phí carbon dồn vào nửa sau thập kỷ.",
+      "chart": {
+        "title": "Phần phát thải phải mua chứng chỉ CBAM theo năm",
+        "sub": "% phát thải tính cho hàng nhập · phần bù của hạn ngạch phát thải miễn phí cấp cho nhà sản xuất EU",
+        "type": "columns",
+        "unit": "%",
+        "digits": 1,
+        "cats": ["2026", "2027", "2028", "2029", "2030", "2031", "2032", "2033", "2034"],
+        "series": [{"name": "Phần phải mua chứng chỉ", "color": "navy", "values": [2.5, 5, 10, 22.5, 48.5, 61, 73.5, 86, 100]}],
+        "sources": [
+          {"label": "Chỉ thị 2003/87/EC, Điều 10a(1a)", "url": "https://eur-lex.europa.eu/eli/dir/2003/87/oj"},
+          {"label": "Quy định (EU) 2023/956", "url": "https://eur-lex.europa.eu/eli/reg/2023/956/oj"}
+        ]
+      },
+      "badges": [{"t": "Dự thảo: giãn lộ trình từ 2028", "tip": "Đề xuất COM(2026) 616 của Ủy ban châu Âu (7/2026): giữ 2026–2027, giãn mức giảm hạn ngạch miễn phí từ 2028 tới 2038; chưa thông qua."}],
+      "impacts": [
+        {"dir": "down", "seg": "Lò cao (BF-BOF)", "label": "Chi phí cao hơn", "text": "Phát thải trên tấn thép cao hơn lò điện nên phần phải trả lớn hơn"},
+        {"dir": "up", "seg": "Lò điện (EAF)", "label": "Lợi thế tương đối", "text": "Phát thải thấp hơn trên tấn thép"},
+        {"dir": "down", "seg": "Xuất khẩu EU", "label": "Chi phí tuân thủ", "text": "Phải khai phát thải thực tế, nếu không dùng giá trị mặc định"}
+      ],
+      "channels": ["Chi phí", "Biên lợi nhuận"],
+      "tickers": [
+        {"t": "HSG", "k": "direct", "n": "Xuất khẩu tôn mạ sang EU"},
+        {"t": "NKG", "k": "direct", "n": "Xuất khẩu tôn mạ sang EU"},
+        {"t": "HPG", "k": "potential", "n": "Lò cao; xuất khẩu sang EU"}
+      ],
+      "quick": "CBAM bắt nhà nhập khẩu EU mua chứng chỉ tương ứng phát thải trong hàng nhập, theo giá carbon của EU. Phần phải trả tăng dần đúng bằng phần hạn ngạch miễn phí bị cắt của nhà sản xuất EU, để hai bên chịu chi phí carbon ngang nhau.",
+      "pitfall": "Năm 2026 là năm đầu của giai đoạn chính thức nhưng tỷ lệ phải trả chỉ 2,5%; tác động lớn tới từ 2029–2030. Đề xuất giãn lộ trình từ 2028 vẫn là dự thảo.",
+      "basis": [
+        ["Văn bản", "Quy định (EU) 2023/956 về CBAM; lộ trình cắt hạn ngạch miễn phí tại Điều 10a(1a) Chỉ thị 2003/87/EC: còn 97,5% (2026), 95% (2027), 90% (2028), 77,5% (2029), 51,5% (2030), 39% (2031), 26,5% (2032), 14% (2033), 0% từ 2034."],
+        ["Giai đoạn", "Chuyển tiếp (chỉ báo cáo) đến hết 2025; chính thức từ 1/1/2026."],
+        ["Dự thảo", "Đề xuất COM(2026) 616 (7/2026) giữ 2026–2027, giãn mức giảm từ 2028 đến 2038; chưa thông qua."]
+      ],
+      "docs": [
+        {"label": "EUR-Lex: Quy định (EU) 2023/956", "url": "https://eur-lex.europa.eu/eli/reg/2023/956/oj"},
+        {"label": "EUR-Lex: Chỉ thị 2003/87/EC (bản hợp nhất)", "url": "https://eur-lex.europa.eu/eli/dir/2003/87/oj"},
+        {"label": "Eurometal: đề xuất nới hệ số CBAM", "url": "https://eurometal.net/proposed-cbam-factor-relaxation-maintains-import-risk/"}
+      ]
+    },
+    {
+      "id": "2.4",
+      "block": "th-cs-07",
+      "short": "Vụ việc ở thị trường khác",
+      "title": "Thị trường xuất khẩu nào đang mở thêm vụ việc với thép Việt Nam?",
+      "insight": "Năm 2026 thép Việt Nam gặp thêm vụ việc ở Mỹ (lẩn tránh tôn mạ qua Indonesia), Canada (hạn ngạch, vượt chịu 50%) và Ukraine (lẩn tránh dây thép, từ 3/11/2026); Úc chấm dứt điều tra tôn kẽm chỉ sau 4 tuần.",
+      "chart": {
+        "title": "Vụ việc phòng vệ thương mại với thép Việt Nam ở các thị trường khác",
+        "sub": "theo tháng · thanh đậm: biện pháp đang áp · thanh xanh ngọc: điều tra · thanh xám: đã chấm dứt · nét đứt: hạn kết luận ước · đường đỏ: 02/12/2026",
+        "type": "gantt",
+        "from": "2026-01",
+        "to": "2027-10",
+        "rows": [
+          {"label": "Mỹ · lẩn tránh tôn mạ qua Indonesia", "sub": "từ cán nguội Việt Nam", "start": "2026-03", "est_end": "2027-01", "kind": "probe", "note": "Kết luận ước theo thông lệ 300 ngày"},
+          {"label": "EU · lấy ý kiến mở rộng phạm vi", "sub": "4 nhóm hàng", "start": "2026-07", "end": "2026-09", "kind": "probe"},
+          {"label": "Canada · hạn ngạch thép", "sub": "vượt hạn ngạch 50%", "start": "2026-06", "end": "2027-06", "kind": "force"},
+          {"label": "Canada · CBPG ống dẫn dầu", "sub": "rà soát cuối kỳ: duy trì", "start": "before", "kind": "force", "events": [{"at": "2026-10", "label": "Kết luận duy trì (RR-2025-006, 10/2026)"}]},
+          {"label": "Úc · CBPG tôn kẽm", "sub": "chấm dứt 19/6/2026", "start": "2026-05", "end": "2026-06", "kind": "ended"},
+          {"label": "Ukraine · lẩn tránh dây thép", "sub": "silic-mangan", "start": "2026-11", "kind": "probe"}
+        ],
+        "sources": [
+          {"label": "SteelOrbis", "url": "https://www.steelorbis.com/steel-news/latest-news/us-initiates-circumvention-inquiry-on-core-from-vietnam-1444231.htm"},
+          {"label": "EY", "url": "https://taxnews.ey.com/news/2026-1505-canada-extends-steel-tariff-measures-for-an-additional-year"},
+          {"label": "Bộ Công Thương", "url": "https://moit.gov.vn/tin-tuc/ukraine-khoi-xuong-dieu-tra-chong-lan-tranh-bien-phap-chong-ban-pha-gia-doi-voi-mat-hang-day-thep-cua-viet-nam.html"},
+          {"label": "SMM", "url": "https://news.metal.com/en/newscontent/103967730-australia-terminates-anti-dumping-probe-on-south-korean-vietnamese-galvanised-steel-sheets"}
+        ]
+      },
+      "impacts": [
+        {"dir": "down", "seg": "Cán nguội bán sang Indonesia", "label": "Rủi ro lẩn tránh", "text": "Nếu kết luận lẩn tránh, tôn mạ Indonesia dùng cán nguội Việt Nam có thể chịu thuế tôn mạ Việt Nam"},
+        {"dir": "down", "seg": "Xuất khẩu Canada", "label": "Hạn ngạch", "text": "Nước có FTA: hạn ngạch 75% lượng 2024; không có FTA: 20%"},
+        {"dir": "up", "seg": "Tôn kẽm sang Úc", "label": "Không áp thuế", "text": "Úc chấm dứt điều tra 19/6/2026"}
+      ],
+      "channels": ["Sản lượng", "Doanh thu"],
+      "tickers": [
+        {"t": "HSG", "k": "direct", "n": "Tôn mạ, cán nguội xuất khẩu"},
+        {"t": "NKG", "k": "direct", "n": "Tôn mạ, cán nguội xuất khẩu"},
+        {"t": "HPG", "k": "potential", "n": "Thép xuất khẩu chịu hạn ngạch Canada"}
+      ],
+      "quick": "Ngoài Mỹ và EU, rào cản đến dưới ba dạng: hạn ngạch (Canada), điều tra chống lẩn tránh khi hàng Việt Nam bị nghi là hàng nước khác đi vòng (Ukraine) hoặc là nguyên liệu cho hàng đi vòng (Mỹ qua Indonesia), và điều tra CBPG mới (Úc, đã chấm dứt).",
+      "pitfall": "Hạn ngạch Canada chia theo nhóm nước có FTA và không có FTA; mức riêng của từng nước theo thông báo nhà nhập khẩu số 1163 của Canada.",
+      "basis": [
+        ["Mỹ · lẩn tránh", "Khởi xướng 27/3/2026: tôn mạ hoàn thiện ở Indonesia từ thép cán nguội Việt Nam có lẩn tránh lệnh tôn mạ Việt Nam hay không."],
+        ["Canada · hạn ngạch", "28/6/2026–27/6/2027, chia 4 quý; vượt hạn ngạch chịu phụ thu 50%; nước có FTA: 75% lượng 2024, không có FTA: 20%; Mỹ, Mexico được miễn."],
+        ["Canada · ống dẫn dầu", "Rà soát cuối kỳ RR-2025-006: duy trì thuế CBPG (10/2026)."],
+        ["Úc · tôn kẽm", "Khởi xướng 22/5/2026 với tôn kẽm Việt Nam, Hàn Quốc; chấm dứt 19/6/2026, không áp thuế."],
+        ["Ukraine · dây thép", "Quyết định AD-615/2026/441-01 ngày 3/11/2026: điều tra lẩn tránh thuế CBPG dây thép silic-mangan Trung Quốc (áp từ 13/7/2023) qua Việt Nam; nhà xuất khẩu Việt Nam phải ký quỹ từ ngày khởi xướng."]
+      ],
+      "docs": [
+        {"label": "SteelOrbis: Mỹ điều tra lẩn tránh tôn mạ", "url": "https://www.steelorbis.com/steel-news/latest-news/us-initiates-circumvention-inquiry-on-core-from-vietnam-1444231.htm"},
+        {"label": "EY: Canada gia hạn hạn ngạch thép", "url": "https://taxnews.ey.com/news/2026-1505-canada-extends-steel-tariff-measures-for-an-additional-year"},
+        {"label": "Tạp chí Thuế Hải quan: Canada duy trì thuế ống dẫn dầu", "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/canada-tiep-tuc-ap-thue-chong-ban-pha-gia-voi-ong-thep-dan-dau-viet-nam-170609.html"},
+        {"label": "SMM: Úc chấm dứt điều tra tôn kẽm", "url": "https://news.metal.com/en/newscontent/103967730-australia-terminates-anti-dumping-probe-on-south-korean-vietnamese-galvanised-steel-sheets"},
+        {"label": "Bộ Công Thương: Ukraine điều tra lẩn tránh dây thép", "url": "https://moit.gov.vn/tin-tuc/ukraine-khoi-xuong-dieu-tra-chong-lan-tranh-bien-phap-chong-ban-pha-gia-doi-voi-mat-hang-day-thep-cua-viet-nam.html"}
+      ]
+    },
+    {
+      "id": "3.1",
+      "block": "th-cs-08",
+      "short": "Giải ngân đầu tư công",
+      "title": "Đầu tư công năm nay giải ngân nhanh hơn năm trước bao nhiêu?",
+      "insight": "Vốn đầu tư từ ngân sách thực hiện 10T/2026 đạt 784 nghìn tỷ đồng, tăng 19,8% so với cùng kỳ, sau khi cả năm 2025 đạt 851 nghìn tỷ (+26,6%): cầu thép xây dựng, ống thép cho hạ tầng có nền cao hơn năm trước.",
+      "chart": {
+        "title": "Vốn đầu tư thực hiện từ ngân sách nhà nước, lũy kế từ đầu năm",
+        "sub": "nghìn tỷ đồng · theo tháng",
+        "type": "lines",
+        "unit": "nghìn tỷ đ",
+        "digits": 1,
+        "cats": ["T1", "T2", "T3", "T4", "T5", "T6", "T7", "T8", "T9", "T10", "T11", "T12"],
+        "series": [
+          {"name": "2024", "color": "light", "values": [32.3, 60.1, 97.6, 140.7, 188.7, 242.9, 301.7, 364.9, 430.2, 500.7, 581.0, 672.0]},
+          {"name": "2025", "color": "teal", "values": [36.2, 74.9, 118.9, 169.5, 228.5, 297.9, 378.3, 461.4, 556.0, 654.3, 736.4, 850.7]},
+          {"name": "2026", "color": "navy", "values": [43.1, 83.5, 133.2, 187.1, 254.1, 335.6, 445.5, 546.8, 661.8, 783.9, null, null]}
+        ],
+        "sources": [
+          {"label": "Cục Thống kê (Bộ Tài chính), WiData", "url": "https://www.nso.gov.vn/"}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "seg": "Thép xây dựng", "label": "Cầu tăng", "text": "Công trình hạ tầng dùng thép thanh, thép cuộn"},
+        {"dir": "up", "seg": "Ống thép", "label": "Cầu tăng", "text": "Cấp thoát nước, kết cấu công trình"},
+        {"dir": "flat", "seg": "Tôn mạ, HRC", "label": "Gián tiếp", "text": "Phụ thuộc nhiều hơn vào xây dựng dân dụng, nhà xưởng, xuất khẩu"}
+      ],
+      "channels": ["Sản lượng", "Doanh thu"],
+      "tickers": [
+        {"t": "HPG", "k": "direct", "n": "Thép xây dựng lớn nhất cả nước"},
+        {"t": "POM", "k": "indirect", "n": "Thép xây dựng"},
+        {"t": "TVN", "k": "indirect", "n": "Thép xây dựng (các đơn vị VNSTEEL)"},
+        {"t": "VGS", "k": "indirect", "n": "Ống thép, thép xây dựng"},
+        {"t": "SMC", "k": "indirect", "n": "Thương mại thép"},
+        {"t": "TLH", "k": "indirect", "n": "Thương mại thép"}
+      ],
+      "quick": "Vốn đầu tư thực hiện từ ngân sách là tiền đã giải ngân vào công trình (đường, cầu, cảng, công trình công cộng). Thép thanh, thép cuộn và ống thép là vật liệu chính của phần hạ tầng; nhịp giải ngân cuối năm thường mạnh nhất.",
+      "pitfall": "Từ 2025 số liệu theo cơ cấu ngân sách mới (cấp tỉnh, cấp xã, bộ ngành sau sắp xếp), nên so sánh theo tổng, không so từng bộ ngành với giai đoạn trước.",
+      "basis": [
+        ["Số liệu", "Lũy kế 10T/2026: 783.907 tỷ đồng; 10T/2025: 654.300 tỷ đồng (+19,8%). Cả năm 2025: 850.687 tỷ đồng; 2024: 672.030 tỷ đồng (+26,6%)."]
+      ],
+      "docs": [
+        {"label": "Cục Thống kê: số liệu thống kê hằng tháng", "url": "https://www.nso.gov.vn/"}
+      ]
+    },
+    {
+      "id": "3.2",
+      "block": "th-cs-09",
+      "short": "Chiến lược ngành 2030",
+      "title": "Sản lượng thép đã tới đâu so với mục tiêu Chiến lược ngành thép 2030?",
+      "insight": "Thép thô cả năm 2025 đạt 24,7 triệu tấn và 9T/2026 đã 23,2 triệu tấn (+29%), chạm dải mục tiêu 2030 là 25–26 triệu tấn của Chiến lược ngành thép (QĐ 261/QĐ-TTg); phần còn phải làm là tự đáp ứng 80–85% nhu cầu trong nước.",
+      "chart": {
+        "title": "Sản lượng thép so với mục tiêu năm 2030",
+        "sub": "triệu tấn · dải: mục tiêu QĐ 261/QĐ-TTg · chấm: thực tế",
+        "type": "ranges",
+        "unit": "triệu tấn",
+        "digits": 1,
+        "rows": [
+          {"label": "Thép thô · mục tiêu 2030", "low": 25, "high": 26, "color": "teal"},
+          {"label": "Thép thô · năm 2025", "low": 24.66, "high": 24.66, "color": "navy", "hl": true},
+          {"label": "Thép thô · 9T/2026", "low": 23.21, "high": 23.21, "color": "navy"},
+          {"label": "Thép thành phẩm · mục tiêu 2030", "low": 32, "high": 33, "color": "teal"},
+          {"label": "Thép thành phẩm · 7T/2026", "low": 21.4, "high": 21.4, "color": "navy"}
+        ],
+        "legend": [["teal", "Mục tiêu 2030"], ["navy", "Thực tế"]],
+        "sources": [
+          {"label": "worldsteel qua WiData", "url": "https://worldsteel.org/data/"},
+          {"label": "VCCI (QĐ 261)", "url": "https://vcci.com.vn/news/thep-tho-tang-truong-28-them-dong-luc-cho-cong-nghiep-che-tao"}
+        ]
+      },
+      "impacts": [
+        {"dir": "up", "seg": "Sản xuất trong nước", "label": "Ưu tiên", "text": "Mục tiêu đáp ứng khoảng 80–85% nhu cầu trong nước"},
+        {"dir": "up", "seg": "Xuất khẩu", "label": "Tăng dần", "text": "Chiến lược đặt hướng tăng dần tỷ trọng xuất khẩu, không có số cụ thể"},
+        {"dir": "flat", "seg": "Thép thô", "label": "Đã sát mục tiêu", "text": "2025 đạt 24,7 triệu tấn so với mục tiêu 25–26 triệu tấn năm 2030"}
+      ],
+      "channels": ["Sản lượng", "Vốn đầu tư"],
+      "tickers": [
+        {"t": "HPG", "k": "direct", "n": "Dung Quất 2 đóng góp phần lớn thép thô tăng thêm"},
+        {"t": "POM", "k": "potential", "n": "Tái khởi động lò thép"},
+        {"t": "TVN", "k": "potential", "n": "Các nhà máy luyện thép của VNSTEEL"}
+      ],
+      "quick": "Chiến lược ngành thép đến 2030 (QĐ 261/QĐ-TTg ngày 9/2/2026) đặt mục tiêu thép thô tăng bình quân 7–8%/năm, khoảng 25–26 triệu tấn/năm; thép thành phẩm tăng 5,5–6,5%/năm, khoảng 32–33 triệu tấn; sản phẩm trong nước đáp ứng khoảng 80–85% nhu cầu.",
+      "pitfall": "Số thép thô 2025 là tổng 12 tháng theo worldsteel; 7T/2026 thép thô 17,92 triệu tấn (+28%) và thép thành phẩm 21,4 triệu tấn (+15,4%) theo bài của VCCI.",
+      "basis": [
+        ["Văn bản", "QĐ 261/QĐ-TTg ngày 9/2/2026 phê duyệt Chiến lược phát triển ngành thép giai đoạn đến năm 2030, tầm nhìn đến năm 2050."],
+        ["Thực tế", "Thép thô 2025: 24,66 triệu tấn; 9T/2026: 23,21 triệu tấn, 9T/2025: 17,98 triệu tấn (worldsteel, cộng theo tháng)."]
+      ],
+      "docs": [
+        {"label": "VCCI: thép thô tăng 28%, Chiến lược ngành thép", "url": "https://vcci.com.vn/news/thep-tho-tang-truong-28-them-dong-luc-cho-cong-nghiep-che-tao"},
+        {"label": "worldsteel: số liệu sản lượng", "url": "https://worldsteel.org/data/"}
+      ]
+    }
+  ]
+}

@@ -3652,11 +3652,17 @@
     "blocks": [
      "th-50",
      "th-51",
-     "th-52"
+     "th-52",
+     "th-cs-02",
+     "th-cs-05",
+     "th-cs-06",
+     "th-cs-07",
+     "th-cs-08",
+     "th-cs-09"
     ],
-    "file": null
+    "file": "data/steel/policy.json"
    },
-   "how": "Mở văn bản/thông cáo gốc; cập nhật bảng và evidence.",
+   "how": "Mở văn bản/thông cáo gốc; sửa data/steel/policy.json rồi chạy PYTHONUTF8=1 python scripts/build_steel_policy.py (ghi data/steel-policy.js).",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
