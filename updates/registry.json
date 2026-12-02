@@ -2158,10 +2158,20 @@
      "bds-21",
      "bds-37",
      "bds-38",
-     "bds-42"
+     "bds-42",
+     "bds-cs-01",
+     "bds-cs-02",
+     "bds-cs-03",
+     "bds-cs-04",
+     "bds-cs-05",
+     "bds-cs-06",
+     "bds-cs-07",
+     "bds-cs-08",
+     "bds-cs-09",
+     "bds-cs-10"
     ]
    },
-   "how": "Kiểm văn bản mới (luật sửa đổi, nghị định, thông tư NHNN, nghị quyết bảng giá đất); cập nhật bảng Trước/Sau và chLandPrice; đổi 'chưa xác minh' thành số hiệu khi có",
+   "how": "Số và câu chữ của sub-tab Chính sách (Bức tranh ngành 05) nằm ở data/realestate/policy.json (4 nhóm, 10 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_realestate_policy.py. Chart giao dịch và trái phiếu đọc thêm data/realestate-market, REALESTATE_PUBLIC.",
    "gates": [
     "Số hiệu + ngày hiệu lực",
     "Link văn bản gốc hoặc bài có số hiệu"
