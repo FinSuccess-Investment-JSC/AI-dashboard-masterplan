@@ -657,13 +657,17 @@ function build() {
   const contrib = CB('dien-pp-contrib'), src11 = CB('dien-11-sources');
   const mixW = CB('dien-pp-mix')?.closest('.pp-main'), subst = CB('dien-pp-subst');
   if (mixW && subst) { const w = subst.parentElement, nw = el('div', 'pp-main'); nw.append(subst); mixW.after(nw); if (w && !w.children.length) w.remove(); }
-  if (contrib && src11 && mixToday) { const wrap = contrib.parentElement; contrib.classList.add('pp-compact'); src11.before(contrib); if (wrap && !wrap.children.length) wrap.remove(); }
+  // 03/12/2026 (lần 2) theo yêu cầu người dùng: bỏ "Đóng góp…" và "Sản lượng tăng chủ yếu từ nguồn nào?", đưa
+  // "Sản lượng điện nhập khẩu — so cùng tháng" vào chỗ đó; bỏ luôn mục "Vì sao các nguồn đó được huy động?".
+  const imports = CB('dien-07-imports');
+  if (contrib) { const wrap = contrib.parentElement; contrib.remove(); if (wrap && !wrap.children.length) wrap.remove(); }
+  if (src11) { if (imports) src11.before(imports); src11.remove(); }
   strip2('system', T.demand);
   const typeCards = ['dien-07', 'dien-07-coal', 'dien-07-gas', 'dien-07-renewables'].map(CB);
   const coalIn = [CB('fast-price'), CB('dien-12'), CB('dien-pp-fuel')], gasIn = CB('dien-13'), pipe = CB('dien-pp-pipeline-cod');
   [...typeCards, ...coalIn, gasIn, pipe].forEach(n => n?.remove());
   grp('system', 'Nhu cầu điện'); put('system', [QP('demand-momentum'), QP('demand-peak')]);
-  grp('system', 'Huy động theo nguồn'); put('system', [QP('dispatch-system'), QP('dispatch-why')]);
+  grp('system', 'Huy động theo nguồn'); put('system', [QP('dispatch-system')]);
   grp('system', 'Khí hậu'); put('system', [QP('hydro-climate')]);
   grp('system', 'Giá điện'); put('system', [QP('econ-prices'), QP('econ-retail')]);
   grp('system', 'Công suất & quy hoạch'); put('system', [QP('supply-cap'), QP('supply-pipe')]);  // 1.10 "Nếu dự án tiếp tục chậm, thiếu hụt lớn đến đâu?" bỏ 03/12/2026 theo yêu cầu người dùng
