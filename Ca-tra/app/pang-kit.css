@@ -1,0 +1,7 @@
+/* Cá tra: thẻ biểu đồ Chart.js của app/pang-*.js. */
+.pang-ctls{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.pang-ctls:empty{display:none}
+.pang-ctls .ctl{margin:0!important}
+.pang-cv{position:relative;height:290px;width:100%}
+.pang-cv.tall{height:360px}
+@media (max-width:640px){.pang-cv{height:250px}.pang-cv.tall{height:320px}}

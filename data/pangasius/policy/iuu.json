@@ -1,0 +1,24 @@
+{
+ "scope": "Thẻ vàng IUU của EC áp cho sản phẩm thủy sản khai thác của Việt Nam",
+ "scope_quote": "có thể gỡ bỏ được cảnh báo \"thẻ vàng\" đối với sản phẩm thủy sản khai thác của Việt Nam hay không",
+ "scope_url": "https://hatinh.gov.vn/vi/page/du-lich/bai-viet/ec-bat-dau-dot-kiem-tra-lan-thu-5-tai-viet-nam-ve-chong-khai-thac-iuu",
+ "events": [
+  {"date": "2017-10-23", "prec": "day", "kind": "card", "label": "EC cảnh báo thẻ vàng IUU", "url": "https://trungtamwto.vn/tin-tuc/24761-go-the-vang-iuu-no-luc-sap-thanh-hien-thuc", "source": "Trung tâm WTO",
+   "quote": "Ngày 23/10/2017, EC đã đưa ra cảnh báo về chống khai thác hải sản bất hợp pháp, không báo cáo và không theo quy định (chống khai thác IUU) với Việt Nam."},
+  {"date": "2018-05", "prec": "month", "kind": "inspect", "n": 1, "label": "Thanh tra lần 1", "url": "https://thuonghieucongluan.com.vn/ec-tiep-tuc-kiem-tra-cac-khuyen-nghi-ve-khai-thac-iuu-tai-viet-nam-a85277.html", "source": "Thương hiệu và Công luận",
+   "quote": "Đoàn Thanh tra EC khẳng định Việt Nam đã có nhiều tiến bộ so với đợt kiểm tra lần 1 (tháng 5/2018)"},
+  {"date": "2019-11-05", "end": "2019-11-14", "prec": "day", "kind": "inspect", "n": 2, "label": "Thanh tra lần 2", "url": "https://thuonghieucongluan.com.vn/ec-tiep-tuc-kiem-tra-cac-khuyen-nghi-ve-khai-thac-iuu-tai-viet-nam-a85277.html", "source": "Thương hiệu và Công luận",
+   "quote": "từ ngày 5 – 14/11/2019, Đoàn Thanh tra của Tổng vụ các vấn đề về Biển và Thuỷ sản của Ủy ban Châu Âu (Đoàn Thanh tra EC) đã làm việc tại Việt Nam"},
+  {"date": "2022-10", "prec": "month", "kind": "inspect", "n": 3, "label": "Thanh tra lần 3", "url": "https://trungtamwto.vn/tin-tuc/24761-go-the-vang-iuu-no-luc-sap-thanh-hien-thuc", "source": "Trung tâm WTO",
+   "quote": "Sau lần kiểm tra của EC vào tháng 10/2022, trong một năm qua, Ban chỉ đạo quốc gia cũng như lãnh đạo Chính phủ đã chủ trì bốn cuộc họp"},
+  {"date": "2023-10", "prec": "month", "kind": "inspect", "n": 4, "label": "Thanh tra lần 4", "url": "https://hatinh.gov.vn/vi/page/du-lich/bai-viet/ec-bat-dau-dot-kiem-tra-lan-thu-5-tai-viet-nam-ve-chong-khai-thac-iuu", "source": "Cổng TTĐT Hà Tĩnh",
+   "quote": "kiểm tra kết quả thực hiện các khuyến nghị của đoàn thanh tra của EC lần 4 vào tháng 10-2023"},
+  {"date": "2026-03-10", "end": "2026-03-19", "prec": "day", "kind": "inspect", "n": 5, "label": "Thanh tra lần 5", "url": "https://hatinh.gov.vn/vi/page/du-lich/bai-viet/ec-bat-dau-dot-kiem-tra-lan-thu-5-tai-viet-nam-ve-chong-khai-thac-iuu", "source": "Cổng TTĐT Hà Tĩnh (đăng 10/03/2026)",
+   "quote": "Từ hôm nay đến 19-3, đoàn thanh tra của Ủy ban châu Âu (EC) kiểm tra lần thứ 5 tại Việt Nam về chống khai thác thủy sản bất hợp pháp, không báo cáo và không theo quy định (chống khai thác IUU)."},
+  {"date": "2026-08-10", "prec": "day", "kind": "plan", "label": "QĐ 1516/QĐ-TTg: kế hoạch xử lý khuyến nghị sau thanh tra lần 5", "url": "https://en.vneconomy.vn/vietnam-targets-removal-of-eu-yellow-card-on-iuu-fishing-in-2026.htm", "source": "VnEconomy",
+   "quote": "Prime Ministerial Decision No. 1516/QD-TTg dated August 10, 2026, approving an action plan for addressing recommendations made by the European Commission (EC) following its fifth inspection"}
+ ],
+ "recommendations": {"asof": "2026-09-30", "total": 38, "done": 31, "in_progress": 5, "clarifying": 2,
+  "url": "https://baodauthau.vn/viet-nam-quyet-tam-go-the-vang-iuu-trong-nam-2026-post209853.html", "source": "Báo Đấu thầu (dẫn Bộ Nông nghiệp và Môi trường)",
+  "quote": "sau đợt thanh tra lần thứ 5, EC đưa ra 38 khuyến nghị cần khắc phục. Đến ngày 30/9/2026, Việt Nam đã thực hiện đầy đủ, có kết quả kiểm chứng 31 khuyến nghị; 5 khuyến nghị đang tiếp tục hoàn thiện và 2 khuyến nghị được trao đổi, làm rõ với EC."}
+}
