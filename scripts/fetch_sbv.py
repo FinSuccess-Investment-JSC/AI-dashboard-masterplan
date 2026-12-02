@@ -9,7 +9,9 @@ The SBV firewall rejects default curl user agents and blocks bursts, so every re
 12 s. Statistics articles exist from 01/2025 (balances in tỷ đồng). NHNN changed its money-supply method from
 10/2025; growth across that break is not comparable. Central rate is kept as the monthly average since 2023.
 
-    python3 scripts/fetch_sbv.py      # writes data/raw/public/sbv-monthly.json
+    python3 scripts/fetch_sbv.py                     # writes data/raw/public/sbv-monthly.json
+    python3 scripts/fetch_sbv.py --fx-only --fx-full # đọc lại toàn bộ tỷ giá trung tâm (sửa số đã lưu sai ngày)
+    python3 scripts/fetch_sbv.py --offline           # không gọi mạng, chỉ tính lại từ số đã lưu + file đối chiếu
 """
 import datetime as dt, json, re, subprocess, time
 from pathlib import Path
@@ -62,11 +64,43 @@ def articles(sid, fields):
     return out
 
 
-def central_rate(old, since='2023-01-01'):
+BACKFILL = ROOT / 'data/raw/public/sbv-central-rate-backfill.json'
+
+
+def fx_day(title, f):
+    """Ngày hiệu lực của tỷ giá (02/12/2026). Trường NgayBatDau (UTC, 17:00 hôm trước = 00:00 giờ Việt Nam) là ngày thật;
+    tiêu đề có lỗi gõ (vd. "29/05/2025" là số ngày 29/07/2025, "17/11/2026" đăng năm 2025) và có cả dạng d/m/yyyy
+    ("14/7/2025") mà bản cũ bỏ sót. Chỉ dùng tiêu đề khi thiếu NgayBatDau."""
+    nb = f.get('NgayBatDau') or ''
+    if re.match(r'\d{4}-\d\d-\d\dT\d\d:\d\d', nb):
+        t = dt.datetime.fromisoformat(nb.replace('Z', '+00:00')) + dt.timedelta(hours=7)
+        return t.date().isoformat()
+    m = re.match(r'(\d{1,2})/(\d{1,2})/(\d{4})$', (title or '').strip())
+    return m and f'{m.group(3)}-{int(m.group(2)):02d}-{int(m.group(1)):02d}'
+
+
+def apply_backfill(daily):
+    """Các tháng API sbv.gov.vn không trả đủ hoặc trả sai ngày (01–07/2025): dùng file số ngày NHNN đối chiếu
+    (lấy qua WiData, khớp API ở mọi ngày trùng trừ ngày gán sai). Không nội suy."""
+    if not BACKFILL.exists():
+        return daily
+    bf = json.loads(BACKFILL.read_text(encoding='utf-8'))
+    src = {d: float(v) for d, v in (bf.get('daily') or {}).items() if isinstance(v, (int, float))}
+    for m in bf.get('months') or []:
+        # Tháng có trong file đối chiếu: thay cả tháng. Số đã lưu của các tháng này có ngày gán sai theo tiêu đề cũ
+        # (vd. 14/01/2025 lưu 25.135, đúng là 24.346) mà API không đọc lại được hết (tường lửa chặn khi đọc nhiều trang).
+        for d in [d for d in daily if d[:7] == m]:
+            del daily[d]
+        daily.update({d: v for d, v in src.items() if d[:7] == m})
+    return daily
+
+
+def central_rate(old, since='2023-01-01', full=False):
     """Newest first, page by page, until the page reaches dates already stored (or `since`). While stored history
     does not reach back to `since` (an earlier run was cut off), page down to `since` again. A page that still fails
     after retries ends the walk with what was read so far; the next run continues the backfill."""
-    daily = dict(old)
+    # full=True (--fx-full): đọc lại toàn bộ từ `since` và bỏ số ngày đã lưu (đã lưu có ngày gán sai theo tiêu đề cũ).
+    daily = {} if full else dict(old)
     complete = daily and min(daily) <= (dt.date.fromisoformat(since) + dt.timedelta(days=10)).isoformat()
     stop = max(daily) if complete else since
     page = 1
@@ -75,13 +109,14 @@ def central_rate(old, since='2023-01-01'):
             d = get(FX, {'pageSize': 100, 'page': page, 'sort': 'datePublished:desc'})
         except subprocess.CalledProcessError as e:
             print('fx page', page, e)
+            if full:  # đọc lại toàn bộ bị đứt giữa chừng: giữ số cũ cho phần chưa đọc tới
+                daily = {**{k: v for k, v in old.items() if k < min(daily, default='9999')}, **daily}
             return {k: v for k, v in daily.items() if k >= since}
         dates = []
         for it in d.get('items', []):
             f = {c['name']: c['contentFieldValue'].get('data') for c in it['contentFields']}
-            m = re.match(r'(\d\d)/(\d\d)/(\d{4})$', it.get('title', ''))
-            k = m and f'{m.group(3)}-{m.group(2)}-{m.group(1)}'
-            if k and f.get('TyGiaSo') and k <= dt.date.today().isoformat():  # SBV titles carry typos, e.g. "17/11/2026" posted in 2025
+            k = fx_day(it.get('title', ''), f)
+            if k and f.get('TyGiaSo') and k <= dt.date.today().isoformat():
                 daily[k] = float(f['TyGiaSo'])
                 dates.append(k)
         if not dates or min(dates) < stop or page >= d.get('lastPage', 1):
@@ -126,9 +161,10 @@ def policy_rates(old):
 def main():
     import sys
     fx_only = '--fx-only' in sys.argv
+    offline = '--offline' in sys.argv  # không gọi mạng: tính lại bình quân tháng từ số ngày đã lưu + file đối chiếu
     old = json.loads(OUT.read_text()) if OUT.exists() else {}
     S = old.get('series', {})
-    for sid, fields in (() if fx_only else ((10034332, CREDIT), (10038520, MONEY))):
+    for sid, fields in (() if fx_only or offline else ((10034332, CREDIT), (10038520, MONEY))):
         try:
             for k, v in articles(sid, fields).items():
                 S.setdefault(k, {}).update(v)
@@ -137,15 +173,20 @@ def main():
     if S.get('deposits_firms') and S.get('household_deposits'):
         S['deposits_total'] = {m: S['deposits_firms'][m] + S['household_deposits'][m] for m in S['household_deposits'] if m in S['deposits_firms']}
     try:
+        if offline:
+            raise RuntimeError('offline')
         S['refi_rate'], refi_doc = policy_rates(S.get('refi_rate', {}))
     except Exception as e:
         print('refi', e)
         refi_doc = old.get('refi_decision')
     try:
-        daily = central_rate(old.get('central_rate_daily', {}))
+        if offline:
+            raise RuntimeError('offline')
+        daily = central_rate(old.get('central_rate_daily', {}), full='--fx-full' in sys.argv)
     except Exception as e:
         print('fx', e)
         daily = old.get('central_rate_daily', {})
+    daily = apply_backfill(daily)
     by = {}
     for d, v in daily.items():
         by.setdefault(d[:7], []).append(v)

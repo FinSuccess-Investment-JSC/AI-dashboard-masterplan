@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-11-30T02:12:11+00:00",
+  "checked_at": "2026-12-02T02:16:23+07:00",
   "blocks": {
     "funding": {
       "status": "loaded",
@@ -28,18 +28,18 @@
     },
     "services-demand": {
       "status": "loaded",
-      "latest_observation": "2026-11-27",
-      "data_hash": "4baaafd4cd6caf3df88700e798e7938bbb60c97ed449b65151884bf4616ea98d"
+      "latest_observation": "2026-12-01",
+      "data_hash": "b1d4796eba26f90b669899149648d8d3644dadd8e17b8fe073a8996ea2eb2319"
     },
     "deposit-rates": {
       "status": "loaded",
-      "latest_observation": "2026-11-30",
-      "data_hash": "c9c56577a1f100fbf5672431c09e9c51495a68b8741ada47539569566a5f1647"
+      "latest_observation": "2026-12-02",
+      "data_hash": "63e8d592d8205834c9fb4b1f772531815e51df425d5bfb6d6b64b773070e0afb"
     },
     "money-market": {
       "status": "loaded",
-      "latest_observation": "2026-11-27",
-      "data_hash": "a618f3194efc5cda3452fbb91821053a77f9468d8ff05006792cd90177a6475c"
+      "latest_observation": "2026-12-01",
+      "data_hash": "17b9703138e3f77db5919571e92709d9fc94e433e2f142d9f6e988e5579d1da6"
     },
     "bank-ratios": {
       "status": "loaded",
@@ -68,18 +68,18 @@
     },
     "omo": {
       "status": "loaded",
-      "latest_observation": "2026-11-27",
-      "data_hash": "c0b704f73f0245b88368c9557616dcc2c17be4b09cd829818af50ec6b81174d8"
+      "latest_observation": "2026-12-01",
+      "data_hash": "86c0f9507da892180d28bfd1402fb31eaf67296e81726969f524946119d4c59b"
     },
     "fx": {
       "status": "loaded",
-      "latest_observation": "2026-11-30",
-      "data_hash": "c026bb9fec5783431315c4e1ba2048effc2d4d9761e92ccb4a57fc687ebe8f97"
+      "latest_observation": "2026-12-02",
+      "data_hash": "28cbee2a5327be83fe095b0dec656586c90445b6fff164e9d88791581322bbbc"
     },
     "bonds-macro": {
       "status": "loaded",
-      "latest_observation": "2026-11-30",
-      "data_hash": "25f0d5ec8afa5da5f4f94291b3f15c75bd6a77ead838ebcbe20e63459d21cc94"
+      "latest_observation": "2026-12-02",
+      "data_hash": "21bca02c171a6efff4ac60a66a62855d907d225dbac29cf58b22307ebcecd096"
     },
     "macro": {
       "status": "loaded",
@@ -93,13 +93,13 @@
     },
     "news": {
       "status": "loaded",
-      "latest_observation": "2026-11-26",
-      "data_hash": "657f948c0bc2615222c58913afbe5d36731f759ba181c7b7a565c0a1a3ab4d0b"
+      "latest_observation": "2026-12-01",
+      "data_hash": "edc48f38642b117a854985ac7d8ff15d49f98a330026b3e4757857ecd9367dfb"
     },
     "valuation": {
       "status": "loaded",
-      "latest_observation": "2026-11-27",
-      "data_hash": "c3a36bd2a5db855c65667f300015dbc9f451d1108c198589b20f1b1fdd83f211"
+      "latest_observation": "2026-12-01",
+      "data_hash": "f1d25137c62b1002035d0a6c4046298b7136764be5d9991f69ee187a16253cd4"
     }
   }
 }
