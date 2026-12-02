@@ -3493,11 +3493,15 @@
    "where": {
     "page": "Van-tai-bien/index.html",
     "blocks": [
-     "vt-50",
-     "vt-51"
+     "vt-cs-01",
+     "vt-cs-02",
+     "vt-cs-03",
+     "vt-cs-04",
+     "vt-cs-05",
+     "vt-cs-06"
     ]
    },
-   "how": "Mở văn bản gốc hoặc hãng luật/P&I; cập nhật hai bảng và evidence.",
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/shipping/policy.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_shipping_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -9198,7 +9202,14 @@
    },
    "where": {
     "page": "Nhua/index.html",
-    "blocks": ["nh-cs-01", "nh-cs-02", "nh-cs-03", "nh-cs-04", "nh-cs-05", "nh-cs-06"]
+    "blocks": [
+     "nh-cs-01",
+     "nh-cs-02",
+     "nh-cs-03",
+     "nh-cs-04",
+     "nh-cs-05",
+     "nh-cs-06"
+    ]
    },
    "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/plastic/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_plastic_policy.py.",
    "gates": [
@@ -9221,7 +9232,14 @@
    },
    "where": {
     "page": "Cao-su/index.html",
-    "blocks": ["cs-cs-01", "cs-cs-02", "cs-cs-03", "cs-cs-04", "cs-cs-05", "cs-cs-06"]
+    "blocks": [
+     "cs-cs-01",
+     "cs-cs-02",
+     "cs-cs-03",
+     "cs-cs-04",
+     "cs-cs-05",
+     "cs-cs-06"
+    ]
    },
    "how": "Số và câu chữ của tab Chính sách nằm ở data/rubber/policy.json (2 nhóm, 6 module); số đất, bồi thường lấy từ data/rubber/ops.json và map/land_conversion.json. Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_rubber_policy.py.",
    "gates": [
