@@ -5661,8 +5661,6 @@
      "vt-ov-exposure",
      "vt-ov-models",
      "vt-ov-outlook",
-     "vt-pol-roadmap",
-     "vt-pol-spectrum",
      "vt-tw-bridge",
      "vt-tw-cotenant",
      "vt-tw-margin",
@@ -11249,6 +11247,36 @@
     ]
    },
    "how": "Số và câu chữ của tab Chính sách nằm ở data/port/policy.json (2 nhóm, 5 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_port_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "telecom.policy",
+   "tier": "C",
+   "title": "Viễn thông · Chính sách: đấu giá tần số 5G/700/900 MHz, tắt 2G, Luật Viễn thông 2023 và trung tâm dữ liệu, Nghị quyết 57, Starlink thí điểm",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo sự kiện: đấu giá tần số mới, hướng dẫn Luật Viễn thông, kết quả thí điểm Starlink (hạn 01/01/2031)"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Bộ Khoa học và Công nghệ (Cục Viễn thông, Cục Tần số vô tuyến điện)",
+    "url": "https://mst.gov.vn/"
+   },
+   "where": {
+    "page": "Vien-thong/index.html",
+    "blocks": [
+     "tl-cs-01",
+     "tl-cs-02",
+     "tl-cs-03",
+     "tl-cs-04",
+     "tl-cs-05",
+     "tl-cs-06"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/telecom/cs.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_telecom_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
