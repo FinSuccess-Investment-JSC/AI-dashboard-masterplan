@@ -61,6 +61,12 @@ a.fs-sb-i:hover,button.fs-sb-i:hover{background:#f2f4fa;color:#1D2678}
 [aria-expanded=true].fs-sb-tog::before,[aria-expanded=true] .fs-sb-chev::before{transform:rotate(45deg)}
 .fs-sb-i:focus-visible,.fs-sb-tog:focus-visible,.fs-sb-fold:focus-visible,.fs-sb-rail:focus-visible,.fs-sbchip:focus-visible,.fs-navpath a:focus-visible{outline:2px solid #59C5C8;outline-offset:1px}
 
+/* Phản hồi khi bấm: nháy một nhịp để biết mục đã nhận lệnh (JS thêm .fs-flash lúc bấm xuống / gõ phím) */
+@keyframes fs-sb-flash{0%{background-color:rgba(89,197,200,.62);box-shadow:0 0 0 3px rgba(89,197,200,.35)}60%{background-color:rgba(89,197,200,.28);box-shadow:0 0 0 3px rgba(89,197,200,0)}100%{background-color:transparent;box-shadow:0 0 0 3px rgba(89,197,200,0)}}
+.fs-sb-i.fs-flash,.fs-sb-tog.fs-flash,.fs-sbchip.fs-flash{animation:fs-sb-flash .42s ease-out}
+.fs-sb-i.on.fs-flash{animation-name:fs-sb-flash}
+a.fs-sb-i:active,button.fs-sb-i:active,.fs-sbchip:active{background:#cfeeee;color:#11605f}
+
 /* Đường dẫn trên đầu trang + bỏ logo trùng (logo đã ở cột trái) */
 .fs-navpath{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:500 13px/1.4 Inter,Arial,sans-serif;color:#7a8399;margin-right:auto;padding:4px 0}
 .fs-navpath a{color:#5a6682;text-decoration:none}.fs-navpath a:hover{color:#1D2678;text-decoration:underline}

@@ -92,6 +92,16 @@
       inner.prepend(crumb);
     }
 
+    // Nháy một nhịp lúc bấm xuống (chuột/chạm) hoặc gõ phím: thấy ngay mục đã nhận lệnh, kể cả khi trang kế tiếp tải chậm.
+    const flash = e => {
+      const el = e.target.closest && e.target.closest('a.fs-sb-i, button.fs-sb-i, .fs-sb-tog, .fs-sbchip'); if (!el || el.classList.contains('soon')) return;
+      el.classList.remove('fs-flash'); void el.offsetWidth; el.classList.add('fs-flash');
+      clearTimeout(el._fl); el._fl = setTimeout(() => el.classList.remove('fs-flash'), 480);
+    };
+    sb.addEventListener('pointerdown', e => { if (e.button === 0 || e.pointerType !== 'mouse') flash(e); });
+    strip.addEventListener('pointerdown', e => { if (e.button === 0 || e.pointerType !== 'mouse') flash(e); });
+    sb.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) flash(e); });
+    strip.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) flash(e); });
     sb.addEventListener('click', e => {
       const t = e.target.closest('[data-g]'); if (!t || t.closest('.fs-strip')) return;
       const id = t.dataset.g, kids = sb.querySelector('#fs-sb-' + id), open = kids.hidden;
