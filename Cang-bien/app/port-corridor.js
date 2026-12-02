@@ -432,4 +432,6 @@ function table() {
 function boot() { if (boot.done) return; boot.done = true; setup(); draw(); }
 if (window.SectorBoot) SectorBoot.add(1650, boot); else document.addEventListener('DOMContentLoaded', boot);
 window.addEventListener('port:frame', () => { if (!boot.done) boot(); });
+// Bấm mã ở dải doanh nghiệp niêm yết (port-anatomy.js): lọc tài sản của mã trên sơ đồ cụm cảng, không cuộn trang.
+window.addEventListener('port:ticker', e => { if (!boot.done) return; const tk = e.detail || ''; S.tk = tk && tickers().includes(tk) ? tk : ''; S.sel = null; draw(); });
 })();

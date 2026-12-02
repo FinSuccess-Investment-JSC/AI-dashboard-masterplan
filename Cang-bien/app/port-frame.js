@@ -24,12 +24,10 @@ const CFG = {
   finIntro: 'Số liệu tài chính của 12 doanh nghiệp cảng, kho bãi niêm yết, tổng hợp theo mảng, từ BCTC hợp nhất quý.',
   // Tổng quan ngành: thẻ .ov-nav. Doanh nghiệp niêm yết (cg-03, bảng so sánh) sang Tài chính ngành › 02.
   OV: [
-    {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Chủ hàng → hãng tàu → cảng → kho bãi, ICD; mỗi khâu gắn mã niêm yết.', items: [
-      {q: 'Hàng đi qua những ai, cảng thu tiền ở khâu nào?', id: 'cg-ov-road', main: ['.research-roadmap']},
-      {q: 'Doanh nghiệp niêm yết nằm ở khâu nào của chuỗi?', id: 'cg-ov-chain', main: ['cg-01']},
-    ]},  // 30/11/2026 bỏ mục 0.3 khung pháp lý (legal-config noMap)
-    {k: 'chain', t: 'Chuỗi giá trị', s: 'Cảng nước sâu · cảng hạ lưu · hàng không · kho bãi', d: 'Doanh thu từng mô hình cảng, kho bãi đến từ đâu, biến nào quyết định.', items: [
-      {q: 'Mỗi mô hình cảng, kho bãi kiếm tiền thế nào, biến nào quyết định?', id: 'cg-ov-models', main: ['.business-models']},
+    // 02/12/2026: Bản đồ ngành thay bằng 3 sơ đồ giải phẫu ngành (app/port-anatomy.js, thẻ cg-70). Bỏ 0.1 bản đồ 3 card (.research-roadmap),
+    // 0.2 sơ đồ chuỗi cũ (cg-01) và mục Chuỗi giá trị "Doanh nghiệp kiếm tiền như thế nào?" (.business-models): các khối này nằm trong of-rest ẩn.
+    {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Hàng hóa đi qua những khâu nào, mạng lưới cảng kết nối ra sao, bên trong cảng container làm gì.', items: [
+      {q: 'Hàng hóa đi qua ngành cảng biển như thế nào?', id: 'cg-ov-anat', main: ['cg-70']},
     ]},
     // 30/11/2026: sơ đồ hành lang cụm cảng (app/port-corridor.js, dữ liệu data/port-corridors.js); mọi thẻ đổi theo cụm chọn ở thẻ cg-60.
     {k: 'cluster', t: 'Cụm cảng', s: 'Hải Phòng · Cái Mép · TP.HCM · Hiệp Phước · Miền Trung', d: 'Cảng nằm trên luồng nào, ai sở hữu, cạnh tranh với ai, còn bao nhiêu công suất và nguồn cung mới nào sắp vào.', items: [
