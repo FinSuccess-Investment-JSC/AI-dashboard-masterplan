@@ -104,13 +104,10 @@ const CFG = {
       LINK('#of-mt1-outlook', 'Tổng quan ngành › 02 Triển vọng', 'Cung – cầu container hai cụm cảng chính', 'Công suất so sản lượng Hải Phòng, Cái Mép'),
     ]},
   ],
-  // Chính sách: sub-tab cuối của Bức tranh ngành; mỗi văn bản một mục trong thanh con (tóm tắt, bảng "Mới duyệt" do app/sector-legal.js thêm).
-  POLICY: {d: 'Mỗi văn bản pháp lý lớn: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', subs: [
-    {k: 'price', t: 'Giá bốc dỡ · TT 39/2023 & QĐ 810', ids: ['cg-20']},
-    {k: 'plan', t: 'Quy hoạch cảng biển · QĐ 1579 / 442', ids: ['cg-21']},
-    {k: 'invest', t: 'Chủ trương đầu tư cảng mới'},
-    {k: 'law', t: 'Bộ luật Hàng hải (sửa đổi)'},
-    {k: 'docs', t: 'Mới duyệt gần đây'},
+  // Chính sách: sub-tab cuối của Bức tranh ngành; 2 nhóm dạng nút, mỗi nhóm có cột trái liệt kê module (app/port-policy.js vẽ hình từ data/port-policy.js).
+  POLICY: {d: 'Quy hoạch, giá dịch vụ và phí cảng: mỗi chính sách một hình, kèm doanh nghiệp chịu tác động.', subs: [
+    {k: 'plan', t: 'Quy hoạch & đầu tư cảng', ids: ['cg-cs-01', 'cg-cs-02', 'cg-cs-03']},
+    {k: 'price', t: 'Giá dịch vụ & phí cảng', ids: ['cg-cs-04', 'cg-cs-05']},
   ]},
   FIN: {fin: 'Lợi nhuận, biên, đòn bẩy và dòng tiền của 12 doanh nghiệp cảng, kho bãi, cộng gộp theo mảng từ BCTC quý.',
     companies: 'Bảng so sánh, xu hướng theo quý, kế hoạch – kết quả, biến quyết định từng mã và P/E rổ.',
@@ -351,16 +348,17 @@ function buildPicture() {
   subs.forEach(x => { const a = x.s.policy ? x.head.querySelector('.pp-asof').textContent : asofText(x.s.asof, x.p); x.head.querySelector('.pp-asof').textContent = a; });
   SPARKS.splice(0).forEach(([id, v, c]) => { try { if (typeof window.sparkline === 'function') window.sparkline(id, v, c); else if (window.ChartTypes?.spark) ChartTypes.spark(document.getElementById(id), v, c); } catch (e) { console.error(e); } });
 }
-// Chính sách: thanh con .pp-subnav, mỗi văn bản một mục (#of-mt2-<k> .of-body: app/sector-legal.js gắn tóm tắt, bảng "Mới duyệt").
+// Chính sách: thanh con .pp-subnav, mỗi nhóm một mục (#of-mt2-<k> .of-body: cột trái .cgp-toc + .cgp-mods do app/port-policy.js điền).
 function buildPolicy(p, head) {
-  const recent = (window.SECTOR_LEGAL?.RECENT || []).map(r => String(r[0]).match(/^(\d{2})\/(\d{2})\/(\d{4})$/)).filter(Boolean).map(m => `${m[3]}-${m[2]}-${m[1]}`).filter(d => d <= TODAY).sort().at(-1);
-  head.querySelector('.pp-asof').textContent = recent ? `Dữ liệu mới nhất: ${fmt(recent)} (văn bản)` : '';
+  const asof = window.PORT_POLICY?.as_of, m = String(asof || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  head.querySelector('.pp-asof').textContent = m ? `Dữ liệu mới nhất: ${m[3]}/${m[2]}/${m[1]} (văn bản)` : '';
   const nav = el('nav', 'pp-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Chính sách: văn bản'); p.append(nav);
   const subs = CFG.POLICY.subs.map((s, i) => {
     const b = tabBtn('pp-subtab', `<span>${String(i + 1).padStart(2, '0')}</span>${esc(s.t)}`, `of-mt2-${s.k}-tab`, s.k);
     const q = pane('pol-pane', `of-mt2-${s.k}`, s.k, b); q.dataset.pol = s.k;
-    const body = el('div', 'of-body'); q.append(body);
-    (s.ids || []).forEach(id => { const n = take(id); if (n) { body.append(n); n.classList.add('of-wide'); } });
+    const body = el('div', 'cgp-tabpane'); q.append(body);
+    const toc = el('aside', 'cgp-toc'); toc.setAttribute('aria-label', 'Module của nhóm'); const mods = el('div', 'cgp-mods'); body.append(toc, mods);
+    (s.ids || []).forEach(id => { const n = take(id); if (n) mods.append(n); });
     nav.append(b); p.append(q);
     b.addEventListener('click', () => open('mt2', s.k, true));
     return {k: s.k, b, p: q};
