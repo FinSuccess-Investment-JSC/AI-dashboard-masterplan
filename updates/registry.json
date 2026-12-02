@@ -919,7 +919,7 @@
   {
    "id": "sugar.trade",
    "tier": "C",
-   "title": "Nhập lậu ước tính, HFCS, hạn ngạch thuế quan, mốc chính sách",
+   "title": "Nhập lậu ước tính, HFCS",
    "schedule": {
     "type": "window",
     "every": "weekly",
@@ -942,11 +942,10 @@
     "blocks": [
      "sugar-15",
      "sugar-16",
-     "sugar-17",
-     "sugar-18"
+     "sugar-17"
     ]
    },
-   "how": "Thêm năm mới cho HFCS, hạn ngạch TRQ; thêm mốc chính sách nếu có văn bản mới",
+   "how": "Thêm năm mới cho HFCS và ước tính nhập lậu; hạn ngạch và mốc chính sách cập nhật ở mục sugar.policy",
    "gates": [
     "Số hiệu văn bản",
     "Ước tính nhập lậu ghi rõ nguồn ước tính"
@@ -955,6 +954,46 @@
     "moit.sugar-trq",
     "vcbs.sector"
    ]
+  },
+  {
+   "id": "sugar.policy",
+   "tier": "C",
+   "title": "Tab Chính sách Đường: phòng vệ thương mại đường Thái Lan và ASEAN, hạn ngạch thuế quan, bậc thuế nhập khẩu, thuế TTĐB nước giải khát, HFCS",
+   "schedule": {
+    "type": "weekly",
+    "day": "mon",
+    "at": "07:00"
+   },
+   "publication": "Theo quyết định của Bộ Công Thương: hạn ngạch đường công bố khoảng tháng 8–10, đấu giá tháng 9–11; quyết định phòng vệ thương mại theo vụ việc (biện pháp hiện hành hết hạn 15/06/2031)",
+   "source": {
+    "name": "Bộ Công Thương, Cục Phòng vệ thương mại",
+    "url": "https://moit.gov.vn/"
+   },
+   "where": {
+    "page": "Sugar/index.html",
+    "blocks": [
+     "sugar-cs-01",
+     "sugar-cs-02",
+     "sugar-cs-03",
+     "sugar-cs-04",
+     "sugar-cs-05",
+     "sugar-cs-06",
+     "sugar-cs-07"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab nằm ở data/sugar/policy.json (3 nhóm, 7 module: câu hỏi, insight, chart, chip tác động, giải thích, căn cứ, nguồn). Văn bản mới: (1) mở văn bản gốc hoặc thông báo của Bộ Công Thương; (2) sửa dữ liệu chart của module liên quan (năm hạn ngạch mới thêm vào categories/bars/line của 2.1, quyết định phòng vệ mới thêm vào series/marks của 1.1 và events của 1.2), sửa insight cho khớp số; (3) cập nhật as_of; (4) chạy python scripts/build_sugar_policy.py (dừng nếu thiếu nguồn, tỷ lệ phân giao không khớp, block-id chưa có trong registry). Giao diện Sugar/app/sugar-policy.js không cần sửa.",
+   "gates": [
+    "Số hiệu văn bản, ngày ban hành, ngày hiệu lực đúng văn bản gốc",
+    "Tỷ lệ phân giao hạn ngạch khớp lượng phân giao / hạn ngạch công bố",
+    "Kiến nghị, dự thảo ghi rõ là chưa áp dụng",
+    "python scripts/build_sugar_policy.py chạy không lỗi"
+   ],
+   "watch": [
+    "moit.sugar-trq",
+    "moit.notices"
+   ],
+   "status": "manual",
+   "manual": "Chính sách: cập nhật khi có quyết định mới của Bộ Công Thương hoặc khi người dùng nhắn"
   },
   {
    "id": "bank.policy",
@@ -3650,11 +3689,17 @@
     "blocks": [
      "th-50",
      "th-51",
-     "th-52"
+     "th-52",
+     "th-cs-02",
+     "th-cs-05",
+     "th-cs-06",
+     "th-cs-07",
+     "th-cs-08",
+     "th-cs-09"
     ],
-    "file": null
+    "file": "data/steel/policy.json"
    },
-   "how": "Mở văn bản/thông cáo gốc; cập nhật bảng và evidence.",
+   "how": "Mở văn bản/thông cáo gốc; sửa data/steel/policy.json rồi chạy PYTHONUTF8=1 python scripts/build_steel_policy.py (ghi data/steel-policy.js).",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"

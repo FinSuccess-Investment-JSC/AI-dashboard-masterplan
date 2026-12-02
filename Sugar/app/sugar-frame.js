@@ -68,10 +68,7 @@ const PICT = [
     LINK('#sg-q-vnprice', 'Toàn ngành › 1.2', 'Giá bán đường trong nước', 'Giá đường trắng, tinh luyện và so sánh khu vực'),
     {q: 'Biên lợi nhuận doanh nghiệp đường niêm yết đang đi thế nào?', id: 'sg-q-finmargin', main: ['#chSgFinMargin']}
   ]},
-  {k: 'policy', t: 'Chính sách', d: 'Hạn ngạch thuế quan nhập khẩu đường và thuế phòng vệ thương mại với đường Thái Lan, ASEAN.', items: [
-    {q: 'Hạn ngạch nhập khẩu đường mở bao nhiêu, đã dùng hết chưa?', id: 'sg-q-trq', main: [B('chPolicyQuota')], sup: [B('sugar-17')]},
-    {q: 'Thuế phòng vệ với đường Thái Lan còn hiệu lực đến bao giờ?', id: 'sg-q-adcvd', main: [B('sugar-18')], sup: [B('chPolicyTax')], wide: true}
-  ]}
+  {k: 'policy', t: 'Chính sách', d: 'Phòng vệ thương mại, hạn ngạch thuế quan và thuế tiêu thụ đặc biệt: chính sách đánh vào giá, biên và sản lượng đường mía.', items: [{raw: '#sugar-policy'}]}
 ];
 const FIN = [
   {k: 'fin', t: 'Tài chính ngành', d: 'Số cộng gộp BCTC hợp nhất quý của doanh nghiệp đường niêm yết, theo nhóm mô hình.'},
@@ -223,6 +220,7 @@ function picture() {
     s.items.forEach(it => {
       if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
       if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `sg-st-${s.k}-${f[0]}`; p.append(h); return; }
+      if (it.raw) { const n = $(it.raw); if (n) p.append(n); return; }
       if (it.link) { const [href, where, t, sub] = it.link; const a = el('a', 'th-link', `<small>Xem chart ở ${esc(where)}</small><b>${esc(t)} →</b><span>${esc(sub)}</span>`); a.href = href; p.append(a); return; }
       const mains = (it.main || []).map(q => grab(C(q))).filter(Boolean);
       if (!mains.length) return;  // thiếu dữ liệu nguồn (vd. USDA lỗi): bỏ câu hỏi, không để khung rỗng

@@ -1,0 +1,19 @@
+{
+ "scope": "MMPA: Mỹ cấm nhập cá, sản phẩm cá đánh bắt bằng công nghệ khai thác thương mại làm chết, bị thương thú biển vượt chuẩn Mỹ",
+ "scope_quote": "The MMPA requires the United States to ban the importation of commercial fish or products from fish that have been caught with commercial fishing technology which results in the incidental kill or incidental serious injury of ocean mammals in excess of U.S. standards",
+ "scope_url": "https://www.federalregister.gov/d/2025-16776",
+ "events": [
+  {"date": "2016-08-15", "kind": "rule", "label": "NOAA ban hành quy định nhập khẩu theo MMPA", "doc": "2016-19158", "url": "https://www.federalregister.gov/d/2016-19158",
+   "quote": "Fish and Fish Product Import Provisions of the Marine Mammal Protection Act"},
+  {"date": "2025-09-02", "kind": "finding", "label": "NOAA công bố kết luận tương đương: Việt Nam được chấp thuận một phần nghề cá", "doc": "2025-16776", "url": "https://www.federalregister.gov/d/2025-16776",
+   "quote": "the following 34 nations have been issued comparability findings for some but not all of their Export fisheries on the LOFF: … and Vietnam."},
+  {"date": "2026-01-01", "kind": "ban", "label": "Lệnh cấm nhập có hiệu lực với nghề cá bị từ chối", "doc": "2025-16776", "url": "https://www.federalregister.gov/d/2025-16776",
+   "quote": "Nations whose fisheries were denied comparability findings will be prohibited from importing fish and fish products from those fisheries into the United States beginning January 1, 2026."},
+  {"date": "2026-05-12", "kind": "finding", "label": "NOAA chấp thuận lại nghề ghẹ Việt Nam (4 nghề cá sau khi tách)", "doc": "2026-09429", "url": "https://www.federalregister.gov/d/2026-09429",
+   "quote": "determined that the swimming crab fisheries in Vietnam (Fishery IDs 13164, 13206, 13204, and 13205), Indonesia (Fishery ID 12391), and Sri Lanka (Fishery ID 2705) are comparable in effectiveness to the U.S. regulatory program"}
+ ],
+ "fisheries": {"asof": "2026-01-01", "approved": 11, "denied": 12, "export_usd_m_2024": 511.5,
+  "url": "https://news.tuoitre.vn/us-bans-import-of-seafood-from-12-vietnamese-fisheries-from-january-1-103260102114049278.htm", "source": "Tuổi Trẻ (02/01/2026)",
+  "quote": "NOAA approved comparability findings for 11 Vietnamese fisheries but denied approval for 12 others … in 2024, which stood at $511.5 million.",
+  "note": "Sau 12/05/2026 nghề ghẹ (Fishery ID 2988 cũ, tách thành 4) được chấp thuận lại (FR 2026-09429); không cộng trừ lại số nghề cá vì danh sách chi tiết 12 nghề chưa mở."}
+}

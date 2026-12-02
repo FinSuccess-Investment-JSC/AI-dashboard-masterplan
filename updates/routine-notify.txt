@@ -1,6 +1,8 @@
-Routine tài liệu 01/12/2026: xử lý 7/10 mục, không sửa số liệu trên trang.
-Xong, không có số mới: shipping.outlook (BIMCO mới nhất vẫn là Dry Bulk 2/11), textile/port/seafood/shipping hot-topics (thẻ cũ đã ẩn, tin chạy qua *.hot-news).
-Lỗi: textile.trade-tariff (OTEXA không đọc được, báo chí đăng lại mâu thuẫn số Việt Nam/Bangladesh Jan-Sep 2026).
-Lỗi: power.calendar không có trong registry, cần người dùng xem.
-Còn trong hàng chờ: port.projects, construction.prices, insurance.hot-topics và các mục sau.
+Routine Wi 02/12/2026: cập nhật 29/31 mục (Bank + 9 ngành).
+Mới nhất: BDI 3.049 và Brent 94,41 (02/12), vàng SJC 130.000 nghìn/lượng, heo hơi 54,2 nghìn/kg, P4 28.330 / NaOH 560 CNY/tấn (01/12), TPCP 10Y 4,541%.
+Vĩ mô NSO mới nhất T10/2026 (bán lẻ 695.472 tỷ, CPI 5,09% YoY, XK thủy sản 1.263,6 triệu USD).
+Bank: lãi suất liên ngân hàng ON 30/11 7,16% (tăng 125 bps), huy động 12T nhóm NHTM lớn T11 5,64%; tin CBTT/ai_news đã thay.
+Lỗi 1: bank gbond_primary_auctions (ingest báo thiếu cột winning_yield), giữ số đến 21/10.
+Lỗi 2: Fearnleys vẫn 404 (19 chỉ tiêu), giữ số cũ.
+sector_ratio_daily/sector_fs_ins vẫn rỗng (cây Wi v3), P/E ngành giữ số cũ.
 Chưa kiểm giao diện bằng trình duyệt.

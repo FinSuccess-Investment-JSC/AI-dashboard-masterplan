@@ -3,7 +3,7 @@
  "unit": "CNY/tấn",
  "source": "Sunsirs (qua WiData, chỉ tiêu 73965 \"Phốt pho vàng\", bảng Hóa chất)",
  "source_url": "https://www.sunsirs.com/",
- "captured": "2026-11-27",
+ "captured": "2026-12-02",
  "method": "WiData trả chuỗi ngày đã nén về giá trị NGÀY CUỐI KỲ (quý với 2018–Q1/2024, tháng từ 03/2024, tuần từ 02/2026); không phải bình quân kỳ. Một số quý cũ có ngày quan sát cuối không trùng cuối quý (vd 01/11/2021).",
  "refresh": "Tier B (WiData qua MCP): gọi wi_data_commodity get_values indicator_id=73965, cập nhật file này rồi chạy scripts/build_chloralkali.py",
  "quarterly": [
@@ -238,15 +238,15 @@
    "value": 28233
   },
   {
-   "date": "2026-11-26",
+   "date": "2026-11-30",
    "value": 28363
+  },
+  {
+   "date": "2026-12-01",
+   "value": 28329.67
   }
  ],
  "weekly": [
-  {
-   "date": "2026-02-01",
-   "value": 23712.67
-  },
   {
    "date": "2026-02-08",
    "value": 23846
@@ -416,8 +416,12 @@
    "value": 28466.33
   },
   {
-   "date": "2026-11-26",
+   "date": "2026-11-29",
    "value": 28363
+  },
+  {
+   "date": "2026-12-01",
+   "value": 28329.67
   }
  ]
 }

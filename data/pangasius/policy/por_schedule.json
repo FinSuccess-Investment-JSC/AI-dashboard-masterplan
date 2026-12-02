@@ -1,0 +1,359 @@
+{
+ "case": "A-552-801",
+ "rule": {
+  "text": "19 CFR 351.213(h)(1): kết luận cuối trong 120 ngày sau ngày đăng sơ bộ",
+  "url": "https://www.ecfr.gov/current/title-19/chapter-III/part-351/subpart-B/section-351.213"
+ },
+ "rows": [
+  {
+   "por": 8,
+   "start": "2010-08-01",
+   "end": "2011-07-31",
+   "initiation": {
+    "doc": "2011-25432",
+    "date": "2011-10-03",
+    "url": "https://www.federalregister.gov/d/2011-25432",
+    "quote": "Socialist Republic of Vietnam: Certain Frozen Fish 8/1/10-7/31/11 Fillets,\\4\\ A-552-801  An Giang Agriculture and Foods Import-Export"
+   },
+   "preliminary": {
+    "doc": "2012-22484",
+    "date": "2012-09-12",
+    "url": "https://www.federalregister.gov/d/2012-22484",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of the Eighth Antidumping Duty Administrative Review and Ninth New Shipper Reviews, Partial Rescission of Review, and Intent To Revoke Order in Part"
+   },
+   "final": {
+    "doc": "2013-06550",
+    "date": "2013-03-21",
+    "url": "https://www.federalregister.gov/d/2013-06550",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review and New Shipper Reviews; 2010-2011"
+   }
+  },
+  {
+   "por": 9,
+   "start": "2011-08-01",
+   "end": "2012-07-31",
+   "initiation": {
+    "doc": "2012-23685",
+    "date": "2012-09-26",
+    "url": "https://www.federalregister.gov/d/2012-23685",
+    "quote": "Socialist Republic of Vietnam: Certain Frozen Fish 8/1/11-7/31/12 Fillets \\3\\ A-552-801  An Giang Fisheries Import and Export Joint Stock"
+   },
+   "preliminary": {
+    "doc": "2013-22123",
+    "date": "2013-09-11",
+    "url": "https://www.federalregister.gov/d/2013-22123",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of the Antidumping Duty Administrative Review and New Shipper Review; 2011-2012"
+   },
+   "final": {
+    "doc": "2014-07714",
+    "date": "2014-04-07",
+    "url": "https://www.federalregister.gov/d/2014-07714",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review and New Shipper Review; 2011-2012"
+   }
+  },
+  {
+   "por": 10,
+   "start": "2012-08-01",
+   "end": "2013-07-31",
+   "initiation": {
+    "doc": "2013-23782",
+    "date": "2013-10-02",
+    "url": "https://www.federalregister.gov/d/2013-23782",
+    "quote": "Socialist Republic of Vietnam: Certain Frozen Fish Fillets,\\3\\ A-552-801  8/1/12-7/31/13 An Giang Argriculture and Foods Import-Export"
+   },
+   "preliminary": {
+    "doc": "2014-16311",
+    "date": "2014-07-11",
+    "url": "https://www.federalregister.gov/d/2014-16311",
+    "quote": "Certain Frozen Fish Fillets from the Socialist Republic of Vietnam: Preliminary Results of the Antidumping Duty Administrative Review; 2012-2013"
+   },
+   "final": {
+    "doc": "2015-00649",
+    "date": "2015-01-16",
+    "url": "https://www.federalregister.gov/d/2015-00649",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review; 2012-2013"
+   }
+  },
+  {
+   "por": 11,
+   "start": "2013-08-01",
+   "end": "2014-07-31",
+   "initiation": {
+    "doc": "2014-23290",
+    "date": "2014-09-30",
+    "url": "https://www.federalregister.gov/d/2014-23290",
+    "quote": "SOCIALIST REPUBLIC OF VIETNAM: Certain Frozen 8/1/13-7/31/14 Fish Fillets A-552-801  An Giang Agriculture and Foods Import-"
+   },
+   "preliminary": {
+    "doc": "2015-22858",
+    "date": "2015-09-14",
+    "url": "https://www.federalregister.gov/d/2015-22858",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results and Partial Rescission of the Antidumping Duty Administrative Review; 2013-2014"
+   },
+   "final": {
+    "doc": "2016-07072",
+    "date": "2016-03-29",
+    "url": "https://www.federalregister.gov/d/2016-07072",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results and Partial Rescission of Antidumping Duty Administrative Review; 2013-2014"
+   }
+  },
+  {
+   "por": 12,
+   "start": "2014-08-01",
+   "end": "2015-07-31",
+   "initiation": {
+    "doc": "2015-25414",
+    "date": "2015-10-06",
+    "url": "https://www.federalregister.gov/d/2015-25414",
+    "quote": "RUSSIAN FEDERATION: Solid Urea \\4\\, A-821-801  7/1/14-6/30/15 SOCIALIST REPUBLIC OF VIETNAM: Frozen Fish Fillets, A- 8/1/14-7/31/15 552-801 "
+   },
+   "preliminary": {
+    "doc": "2016-22386",
+    "date": "2016-09-19",
+    "url": "https://www.federalregister.gov/d/2016-22386",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results and Partial Rescission of the Antidumping Duty Administrative Review; 2014-2015"
+   },
+   "final": {
+    "doc": "2017-05934",
+    "date": "2017-03-27",
+    "url": "https://www.federalregister.gov/d/2017-05934",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results and Partial Rescission of Antidumping Duty Administrative Review; 2014-2015"
+   }
+  },
+  {
+   "por": 13,
+   "start": "2015-08-01",
+   "end": "2016-07-31",
+   "initiation": {
+    "doc": "2016-24809",
+    "date": "2016-10-14",
+    "url": "https://www.federalregister.gov/d/2016-24809",
+    "quote": "S.C. Silcotub S.A. Socialist Republic of Vietnam: Frozen Fish Fillets, A- 8/1/15-7/31/16 552-801 "
+   },
+   "preliminary": {
+    "doc": "2017-19288",
+    "date": "2017-09-12",
+    "url": "https://www.federalregister.gov/d/2017-19288",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results, Preliminary Determination of No Shipments, and Partial Rescission of the Antidumping Duty Administrative Review; 2015-2016"
+   },
+   "final": {
+    "doc": "2018-05935",
+    "date": "2018-03-23",
+    "url": "https://www.federalregister.gov/d/2018-05935",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results, Final Results of No Shipments, and Partial Rescission of the Antidumping Duty Administrative Review; 2015-2016"
+   }
+  },
+  {
+   "por": 14,
+   "start": "2016-08-01",
+   "end": "2017-07-31",
+   "initiation": {
+    "doc": "2017-22327",
+    "date": "2017-10-16",
+    "url": "https://www.federalregister.gov/d/2017-22327",
+    "quote": "Socialist Republic of Vietnam: Certain Frozen Fish Fillets A-552-801  8/1/16-7/31/17 An Giang Agriculture and Foods Import-Export"
+   },
+   "preliminary": {
+    "doc": "2018-19931",
+    "date": "2018-09-13",
+    "url": "https://www.federalregister.gov/d/2018-19931",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of the Antidumping Duty Administrative Review, Preliminary Determination of No Shipments and Partial Rescission of the Antidumping Duty Administrative Review; 2016-2017"
+   },
+   "final": {
+    "doc": "2019-08576",
+    "date": "2019-04-29",
+    "url": "https://www.federalregister.gov/d/2019-08576",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results, and Final Results of No Shipments of the Antidumping Duty Administrative Review; 2016-2017"
+   }
+  },
+  {
+   "por": 15,
+   "start": "2017-08-01",
+   "end": "2018-07-31",
+   "initiation": {
+    "doc": "2018-21617",
+    "date": "2018-10-04",
+    "url": "https://www.federalregister.gov/d/2018-21617",
+    "quote": "Socialist Republic of Vietnam: Certain Frozen Fish 8/1/17-7/31/18 Fillets, A-552-801  An Giang Agriculture and Food Import-Export Joint"
+   },
+   "preliminary": {
+    "doc": "2019-22990",
+    "date": "2019-10-22",
+    "url": "https://www.federalregister.gov/d/2019-22990",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of the Antidumping Duty Administrative Review and Preliminary Determination of No Shipments; 2017-2018"
+   },
+   "final": {
+    "doc": "2020-09089",
+    "date": "2020-04-29",
+    "url": "https://www.federalregister.gov/d/2020-09089",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review and Final Determination of No Shipments; 2017-2018"
+   }
+  },
+  {
+   "por": 16,
+   "start": "2018-08-01",
+   "end": "2019-07-31",
+   "initiation": {
+    "doc": "2019-21822",
+    "date": "2019-10-07",
+    "url": "https://www.federalregister.gov/d/2019-21822",
+    "quote": "SOCIALIST REPUBLIC OF VIETMAN: Certain Frozen 8/1/18-7/31/19 Fish Fillets, A-552-801  An Giang Agriculture and Food Import-Export"
+   },
+   "preliminary": {
+    "doc": "2020-28592",
+    "date": "2020-12-28",
+    "url": "https://www.federalregister.gov/d/2020-28592",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of the Antidumping Duty Administrative Review, Preliminary Determination of no Shipments, and Partial Rescission of the Antidumping Duty Administrative Review; 2018-2019"
+   },
+   "final": {
+    "doc": "2021-14509",
+    "date": "2021-07-08",
+    "url": "https://www.federalregister.gov/d/2021-14509",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review and Final Determination of No Shipments; 2018-2019"
+   }
+  },
+  {
+   "por": 17,
+   "start": "2019-08-01",
+   "end": "2020-07-31",
+   "initiation": {
+    "doc": "2020-22178",
+    "date": "2020-10-06",
+    "url": "https://www.federalregister.gov/d/2020-22178",
+    "quote": "SOCIALIST REPUBLIC OF VIETNAM: Certain Frozen 8/1/19-7/31/20 Fish Fillets, A-552-801  An Giang Fisheries Import and Export Joint"
+   },
+   "preliminary": {
+    "doc": "2021-19519",
+    "date": "2021-09-10",
+    "url": "https://www.federalregister.gov/d/2021-19519",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of Antidumping Duty Administrative Review, Preliminary Determination of No Shipments, and Partial Rescission of Antidumping Duty Administrative Review; 2019-2020"
+   },
+   "final": {
+    "doc": "2022-05859",
+    "date": "2022-03-21",
+    "url": "https://www.federalregister.gov/d/2022-05859",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review and Final Determination of No Shipments; 2019-2020"
+   }
+  },
+  {
+   "por": 18,
+   "start": "2020-08-01",
+   "end": "2021-07-31",
+   "initiation": {
+    "doc": "2021-21900",
+    "date": "2021-10-07",
+    "url": "https://www.federalregister.gov/d/2021-21900",
+    "quote": "SOCIALIST REPUBLIC OF VIETNAM: Frozen Fish 8/1/20-7/31/21 Fillets, A-552-801  An Chau Co., Ltd."
+   },
+   "preliminary": {
+    "doc": "2022-10154",
+    "date": "2022-05-12",
+    "url": "https://www.federalregister.gov/d/2022-10154",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of Antidumping Duty Administrative Review, Preliminary Determination of No Shipments, and Partial Rescission of Antidumping Duty Administrative Review; 2020-2021"
+   },
+   "final": {
+    "doc": "2022-19773",
+    "date": "2022-09-13",
+    "url": "https://www.federalregister.gov/d/2022-19773",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results of Antidumping Duty Administrative Review; Final Determination of No Shipments; 2020-2021"
+   }
+  },
+  {
+   "por": 19,
+   "start": "2021-08-01",
+   "end": "2022-07-31",
+   "initiation": {
+    "doc": "2022-21999",
+    "date": "2022-10-11",
+    "url": "https://www.federalregister.gov/d/2022-21999",
+    "quote": "SOCIALIST REPUBLIC OF VIETNAM: Certain Frozen 8/1/21-7/31/22 Fish Fillets, A-552-801  An Chau Co., Ltd "
+   },
+   "preliminary": {
+    "doc": "2023-19337",
+    "date": "2023-09-07",
+    "url": "https://www.federalregister.gov/d/2023-19337",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of Antidumping Duty Administrative Review, Preliminary Determination of No Shipments, and Notice of Intent To Rescind, in Part; 2021-2022"
+   },
+   "final": {
+    "doc": "2024-05453",
+    "date": "2024-03-14",
+    "url": "https://www.federalregister.gov/d/2024-05453",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results and Partial Rescission of Administrative Review; 2021-2022"
+   }
+  },
+  {
+   "por": 20,
+   "start": "2022-08-01",
+   "end": "2023-07-31",
+   "initiation": {
+    "doc": "2023-22946",
+    "date": "2023-10-18",
+    "url": "https://www.federalregister.gov/d/2023-22946",
+    "quote": "Windar Renovables, S.A  SOCIALIST REPUBLIC OF VIETNAM: Frozen Fish Fillets, A- 8/1/22-7/31/23 552-801 "
+   },
+   "preliminary": {
+    "doc": "2024-21088",
+    "date": "2024-09-17",
+    "url": "https://www.federalregister.gov/d/2024-21088",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of Antidumping Duty Administrative Review and Rescission of Administrative Review, in Part; 2022-2023"
+   },
+   "final": {
+    "doc": "2025-11205",
+    "date": "2025-06-18",
+    "url": "https://www.federalregister.gov/d/2025-11205",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results and Partial Rescission of Administrative Review; 2022-2023"
+   }
+  },
+  {
+   "por": 21,
+   "start": "2023-08-01",
+   "end": "2024-07-31",
+   "initiation": {
+    "doc": "2024-21528",
+    "date": "2024-09-20",
+    "url": "https://www.federalregister.gov/d/2024-21528",
+    "quote": "Windar Renovables, S.A SOCIALIST REPUBLIC OF VIETNAM: Frozen Fish Fillets, A- 8/1/23-7/31/24 552-801 "
+   },
+   "preliminary": {
+    "doc": "2026-02772",
+    "date": "2026-02-11",
+    "url": "https://www.federalregister.gov/d/2026-02772",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results of Antidumping Duty Administrative Review; Preliminary Recission of Administrative Review; and Recission of Administrative Review, in Part; 2023-2024"
+   },
+   "final": {
+    "doc": "2026-16553",
+    "date": "2026-08-13",
+    "url": "https://www.federalregister.gov/d/2026-16553",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Final Results and Rescission, in Part, of Antidumping Duty Administrative Review; 2023-2024"
+   }
+  },
+  {
+   "por": 22,
+   "start": "2024-08-01",
+   "end": "2025-07-31",
+   "initiation": {
+    "doc": "2025-18641",
+    "date": "2025-09-25",
+    "url": "https://www.federalregister.gov/d/2025-18641",
+    "quote": "Shopping Bags,\\6\\ A-552-836  SOCIALIST REPUBLIC OF VIETNAM: Frozen Fish Fillets, 8/1/24-7/31/25 A-552-801 "
+   },
+   "preliminary": {
+    "doc": "2026-23257",
+    "date": "2026-11-16",
+    "url": "https://www.federalregister.gov/d/2026-23257",
+    "quote": "Certain Frozen Fish Fillets From the Socialist Republic of Vietnam: Preliminary Results and Rescission, in Part, of Antidumping Duty Administrative Review; 2024-2025"
+   }
+  },
+  {
+   "por": 23,
+   "start": "2025-08-01",
+   "end": "2026-07-31",
+   "initiation": {
+    "doc": "2026-20160",
+    "date": "2026-10-01",
+    "url": "https://www.federalregister.gov/d/2026-20160",
+    "quote": "SOCIALIST REPUBLIC OF VIETNAM: Frozen Fish 8/1/25-7/31/26 Fillets, A-552-801  An Chau Co., Ltd"
+   }
+  }
+ ]
+}
