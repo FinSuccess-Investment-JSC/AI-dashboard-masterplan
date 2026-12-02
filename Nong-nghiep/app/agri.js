@@ -187,7 +187,7 @@ function overview() {
   // 0.1 ma trận chuỗi giá trị 9 nông sản (app/agri-chain.js + app/agri-chain-data.js, 30/11/2026)
   const s1 = el('section', 'ov-sec', '<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Ngành trồng trọt kiếm tiền ở khâu nào, ai tham gia, biến số nào quyết định lợi nhuận?</h3></div></header>');
   const c1 = el('div', 'card nn-map'); c1.dataset.blockId = 'nn-02'; c1.dataset.updateKind = 'static'; c1.dataset.cadence = 'rare'; c1.id = 'nn-chain';
-  c1.innerHTML = `<div class="chart-title">Chuỗi giá trị nông nghiệp Việt Nam · 9 nông sản</div><div class="chart-sub">Bấm tên nông sản để mở sơ đồ chi tiết · chọn mã để xem công đoạn doanh nghiệp tham gia · chọn biến số để xem tác động</div><div class="nn-chain-host"></div>`
+  c1.innerHTML = `<div class="chart-title">Chuỗi giá trị nông nghiệp Việt Nam · 9 nông sản</div><div class="chart-sub">Bấm một nông sản để mở chuỗi giá trị riêng · Theo doanh nghiệp: công đoạn từng mã tham gia · Theo biến số: biến số chính và tác động</div><div class="nn-chain-host"></div>`
     + `<div class="pw-src">Nguồn: số liệu ${srcOf('NSO_JAN26')}; ${srcOf('NSO_YB25')}; ${SRC.customs}; ${SRC.wb} · doanh nghiệp theo BCTC, báo cáo thường niên; sàn, trạng thái giao dịch kiểm VNDirect ${dL(window.AGRI_CHAIN?.statusCheckedAt || '')}</div>`;
   s1.append(c1); pane.append(s1);
   if (window.AgriChain) AgriChain.mount(c1.querySelector('.nn-chain-host'));
