@@ -24,7 +24,9 @@
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
 <script src="../data/auto-model.js?v=05cf88934e43" defer></script>
 <script src="../data/auto-financials.js?v=01d659393738" defer></script>
-<script src="app/auto-config.js?v=f7f355f75f79" defer></script>
+<script src="../data/auto-sales.js?v=6844ce3ca58a" defer></script>
+<script src="app/auto-sales.js?v=ef9b935eb4af" defer></script>
+<script src="app/auto-config.js?v=cbf73baddf6d" defer></script>
 <script src="app/pkg-dashboard.js?v=e2b5f19327d5" defer></script>
 <script src="app/auto-chain-data.js?v=a6097d64ff0a" defer></script>
 <script src="app/auto-chain.js?v=ed2e253d83e1" defer></script>
@@ -61,7 +63,7 @@
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/pkg-frame.js?v=34872076f5fa" defer></script>
 <link rel="stylesheet" href="app/pkg-frame.css?v=60bdfd9c96e9">
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-oto-chinh-sach"></script>
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-banle-chinh-sach"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -72,6 +74,7 @@
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <link rel="stylesheet" href="app/auto-chain.css?v=aa8e915d79eb">
+<link rel="stylesheet" href="app/auto-sales.css?v=27320c26db77">
 <link rel="stylesheet" href="app/auto-vc.css?v=277005663288">
 <!-- 28/11/2026: Chủ đề nóng theo bố cục tin tức của Điện (data/auto/news.json → scripts/build_auto_news.py). -->
 <script src="../data/auto-news.js?v=677ad2b48b21" defer></script>
@@ -109,7 +112,7 @@
 <div class="container">
   <section class="hero">
     <h1>Bức tranh ngành <em>ô tô - xe máy</em> Việt Nam</h1>
-    <p>Doanh số xe, cơ cấu hãng và tín dụng quyết định doanh thu đại lý; chiết khấu hãng, giảm giá và lãi vay tồn kho quyết định biên.</p>
+    <p>Doanh số xe, cơ cấu hãng và nguồn cung quyết định doanh thu đại lý; chiết khấu hãng, giảm giá và lãi vay tồn kho quyết định biên.</p>
   </section>
   <div class="majorpane active" data-tab="mt1" id="pane-mt1">
     <div class="sectionhead"><div><h2>Tổng quan ngành ô tô - xe máy</h2></div></div>
@@ -124,27 +127,70 @@
         <div class="chart-sub">5 công đoạn · hậu mãi và vòng đời phương tiện · sở hữu vốn VEA · hệ sinh thái hỗ trợ</div>
         <div id="chAutoChain"></div>
       </div>
-      <div class="card" data-block-id="oto-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Ô tô: sản xuất trong nước và nhập khẩu nguyên chiếc</div>
-        <div class="chart-sub">theo tháng · không phải doanh số bán</div>
-        <div id="chCar"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-car"></table></div></details>
+      <div class="card" data-block-id="oto-101" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số ô tô theo nguồn công bố</div>
+        <div class="chart-sub">nghìn xe · VAMA công bố, Hyundai Thành Công, VinFast · đường: % so cùng kỳ trên phạm vi nhất quán</div>
+        <div id="asHero"></div>
       </div>
-      <div class="card" data-block-id="oto-11" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Doanh số ô tô bán ra: VAMA và VinFast</div>
-        <div class="chart-sub">xe · hai phạm vi riêng, không cộng</div>
-        <div id="carTiles"></div>
+      <div class="card" data-block-id="oto-102" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng doanh số VAMA công bố</div>
+        <div class="chart-sub">% so cùng kỳ · tháng, tổng 3 tháng, tổng 12 tháng</div>
+        <div id="asGrowth"></div>
       </div>
-      <div class="card" data-block-id="oto-12" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Xe nhập khẩu tăng nhanh hơn xe lắp ráp</div>
-        <div class="chart-sub">% so cùng kỳ · 9T/2026 · cùng phạm vi VAMA</div>
-        <div id="chCarMix"></div>
+      <div class="card" data-block-id="oto-103" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số VAMA công bố theo tháng và năm</div>
+        <div class="chart-sub">nghìn xe · so cùng kỳ · chỉ số mùa vụ</div>
+        <div id="asSeason"></div>
       </div>
-      <div class="card" data-block-id="oto-13" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Tổng tín dụng nền kinh tế</div>
-        <div class="chart-sub">% so cùng kỳ · theo tháng</div>
-        <div id="chCredit"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-credit"></table></div></details>
+      <div class="card" data-block-id="oto-104" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đóng góp tăng trưởng theo thương hiệu</div>
+        <div class="chart-sub">xe · kỳ gốc → thay đổi từng hãng → kỳ hiện tại</div>
+        <div id="asWaterfall"></div>
+      </div>
+      <div class="card" data-block-id="oto-105" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tỷ trọng doanh số theo thương hiệu, chủng loại, công nghệ, nguồn gốc</div>
+        <div class="chart-sub">% · 100%</div>
+        <div id="asShare"></div>
+      </div>
+      <div class="card" data-block-id="oto-106" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tỷ trọng và tăng trưởng doanh số theo thương hiệu</div>
+        <div class="chart-sub">trục ngang: tỷ trọng · trục dọc: % so cùng kỳ · cỡ: số xe</div>
+        <div id="asBubble"></div>
+      </div>
+      <div class="card" data-block-id="oto-107" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số theo công nghệ động cơ</div>
+        <div class="chart-sub">xe · thuần điện, hybrid, chưa phân loại · tỷ trọng thuần điện</div>
+        <div id="asPower"></div>
+      </div>
+      <div class="card" data-block-id="oto-108" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản xuất, nhập khẩu nguyên chiếc và doanh số</div>
+        <div class="chart-sub">nghìn xe · theo tháng · ba chuỗi khác phạm vi, không trừ ra tồn kho</div>
+        <div id="asSupply"></div>
+      </div>
+      <div class="card" data-block-id="oto-109" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số xe lắp ráp trong nước và nhập khẩu nguyên chiếc</div>
+        <div class="chart-sub">xe · tỷ trọng CBU trong doanh số VAMA công bố</div>
+        <div id="asOrigin"></div>
+      </div>
+      <div class="card" data-block-id="oto-110" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Nhập khẩu ô tô nguyên chiếc theo nước xuất xứ</div>
+        <div class="chart-sub">triệu USD · luồng 12 tháng gần nhất · cơ cấu theo quý</div>
+        <div id="asImport"></div>
+      </div>
+      <div class="card" data-block-id="oto-113" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng ngành và doanh nghiệp</div>
+        <div class="chart-sub">% so cùng kỳ theo quý · doanh số, doanh thu, lợi nhuận gộp</div>
+        <div id="asCoGrowth"></div>
+      </div>
+      <div class="card" data-block-id="oto-114" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tồn kho và vốn lưu động</div>
+        <div class="chart-sub">theo quý · HAX, SVC, CTF, TMT</div>
+        <div id="asCoInv"></div>
+      </div>
+      <div class="card" data-block-id="oto-115" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Chuyển hóa doanh thu thành lợi nhuận</div>
+        <div class="chart-sub">theo quý hoặc 4 quý · VEA: lãi liên doanh và dòng tiền</div>
+        <div id="asCoProfit"></div>
       </div>
       <div class="card" data-block-id="oto-14" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Xe máy sản xuất</div>

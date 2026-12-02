@@ -14,7 +14,9 @@ Database nhập tay trong data/retail/policy/ (mỗi bảng một file, quan h�
   parameters.json  thông số điều tiết (không ghi đè lịch sử: mỗi lần đổi một dòng mới)
   milestones.json  mốc lộ trình
   exposure.json    phạm vi áp dụng theo phân ngành (direct | conditional | none | unknown), mã niêm yết theo hoạt động thực tế
-Giao diện: Ban-le/app/policy-monitor.js (dùng lại được cho ngành khác) + Ban-le/app/retail-policy.js.
+  modules.json     trình bày theo flow Điện (02/12/2026): nhóm (2–4, theo chỗ chính sách đánh vào chuỗi giá trị) → module câu hỏi
+                   (tổng 5–10): insight 1 dòng, chart (viz.type), chip tác động (dir up|down|flat), kênh tài chính, mã, phần gập
+Giao diện: Ban-le/app/retail-policy.js + retail-policy.css (thay Policy Monitor 6 khối 01/12/2026).
 Kiểm tra (lỗi thì dừng, không ghi): khóa trùng, khóa tham chiếu không tồn tại, nhóm/trạng thái/phạm vi lạ, ngày sai định dạng,
 trường đánh giá (bullish, bearish, impact_score, investment_rating) bị cấm.
 """
@@ -40,6 +42,7 @@ def main():
     db = {'groups': cfg['groups'], 'subsectors': cfg['subsectors'], 'visuals': cfg['visuals'], 'indicators': cfg['indicators'],
           'documents': load('documents.json'), 'policies': load('policies.json'), 'parameters': load('parameters.json'),
           'milestones': load('milestones.json'), 'exposure': load('exposure.json')}
+    pres = load('modules.json')
     errs = []
 
     def uniq(rows, key, tab):
@@ -111,6 +114,8 @@ def main():
             if m not in M: errs.append(f"indicator {i['indicator_id']}: mốc {m}")
         ref = i.get('series_ref', '')
         if ref.startswith('param:') and ref.split(':')[1] not in P: errs.append(f"indicator {i['indicator_id']}: {ref}")
+    check_modules(pres, db, D, P, PA, M, errs)
+    db['presentation'] = pres
     if errs:
         print('build_retail_policy: dữ liệu không đạt:\n  ' + '\n  '.join(errs)); return 1
     db['meta'] = {'sector': 'retail', 'built_at': dt.date.today().isoformat(),
@@ -120,6 +125,59 @@ def main():
     print(f"build_retail_policy: {len(db['documents'])} văn bản, {len(db['policies'])} chính sách, {len(db['parameters'])} thông số, "
           f"{len(db['milestones'])} mốc, {len(db['exposure'])} ô phạm vi")
     return 0
+
+
+VIZ = {'pit', 'vat', 'excise', 'bands', 'ecomtax', 'timeline', 'wage', 'capital', 'pharmacy'}
+DIRS = {'up', 'down', 'flat'}
+TK = {'direct', 'indirect', 'potential'}
+NOTE_WORDS = ('cần xác minh', 'thiếu dữ liệu', 'nội bộ', 'model FISC', 'đối chiếu')
+
+
+def check_modules(pres, db, D, P, PA, M, errs):
+    """Khuôn Điện: 2–4 nhóm, mỗi nhóm 2–4 module, tổng 5–10; khóa tham chiếu tồn tại; block id duy nhất tiền tố bl-cs-."""
+    mods = {m.get('id'): m for m in pres.get('modules', [])}
+    if len(mods) != len(pres.get('modules', [])): errs.append('modules: trùng id')
+    if not 2 <= len(pres.get('groups', [])) <= 4: errs.append('modules: cần 2–4 nhóm')
+    if not 5 <= len(mods) <= 10: errs.append('modules: cần tổng 5–10 module')
+    used, blocks = [], set()
+    for g in pres.get('groups', []):
+        if not 2 <= len(g.get('modules', [])) <= 4: errs.append(f"nhóm {g.get('id')}: cần 2–4 module")
+        for i in g.get('modules', []):
+            if i not in mods: errs.append(f"nhóm {g.get('id')}: module {i} không có")
+            used.append(i)
+    for i, m in mods.items():
+        w = f'module {i}'
+        if used.count(i) != 1: errs.append(f'{w}: phải thuộc đúng một nhóm')
+        b = m.get('block', '')
+        if not b.startswith('bl-cs-') or b in blocks: errs.append(f'{w}: block {b} sai tiền tố hoặc trùng')
+        blocks.add(b)
+        if not m.get('title', '').endswith('?'): errs.append(f'{w}: tiêu đề phải là câu hỏi')
+        if not m.get('insight') or not any(c.isdigit() for c in m['insight']): errs.append(f'{w}: insight cần con số')
+        txt = json.dumps(m, ensure_ascii=False)
+        for k in NOTE_WORDS:
+            if k in txt: errs.append(f'{w}: chữ ghi chú nội bộ "{k}"')
+        if m.get('viz', {}).get('type') not in VIZ: errs.append(f"{w}: viz {m.get('viz', {}).get('type')}")
+        for x in m.get('impacts', []):
+            if x.get('dir') not in DIRS: errs.append(f"{w}: hướng tác động {x.get('dir')}")
+        for t in m.get('tickers', []):
+            if t.get('k') not in TK: errs.append(f"{w}: loại mã {t.get('k')}")
+        for s in m.get('sources', []):
+            if s.get('doc') and s['doc'] not in D: errs.append(f"{w}: nguồn {s['doc']} không có")
+            if not s.get('doc') and not str(s.get('url', '')).startswith('https://'): errs.append(f'{w}: nguồn thiếu link')
+        if not m.get('sources'): errs.append(f'{w}: thiếu nguồn')
+        for p in m.get('policies', []):
+            if p not in P: errs.append(f'{w}: policy {p} không có')
+        v = m.get('viz', {})
+        if v.get('policy') and v['policy'] not in P: errs.append(f"{w}: viz policy {v['policy']}")
+        for k in v.get('milestones', []):
+            if k not in M: errs.append(f'{w}: mốc {k} không có')
+        for lane in v.get('lanes', []):
+            for c in lane.get('cells', []):
+                if c[2] not in PA: errs.append(f'{w}: thông số {c[2]} không có')
+        for r in v.get('rows', []):
+            if r.get('param') and r['param'] not in PA: errs.append(f"{w}: thông số {r['param']} không có")
+        if v.get('insurance') and v['insurance'] not in PA: errs.append(f"{w}: thông số {v['insurance']}")
+        if v.get('indicator') and v['indicator'] not in {x['indicator_id'] for x in db['indicators']}: errs.append(f"{w}: chỉ báo {v['indicator']}")
 
 
 if __name__ == '__main__':
