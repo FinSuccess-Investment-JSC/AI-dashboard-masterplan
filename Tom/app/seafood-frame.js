@@ -164,6 +164,9 @@ const POL_AD = PANG
   ? {q: 'Mỗi doanh nghiệp cá tra chịu mức CBPG bao nhiêu?', id: 'sf-q-pangduty', meta: 'USD/kg · POR20 (8/2022–7/2023) → POR21 (8/2023–7/2024) · <b>cuối cùng</b> 13/08/2026 · áp riêng từng doanh nghiệp', take: ['ts-40', 'ts-42']}
   : {q: 'Tôm Việt Nam chịu CBPG, CVD cao hay thấp hơn Ecuador, Ấn Độ?', id: 'sf-q-shrimpduty', meta: '% giá trị · Việt Nam POR19 (2/2024–1/2025) <b>cuối cùng</b> 06/11/2026 · CVD Việt Nam <b>cuối cùng</b> 21/10/2024 · theo nhà xuất khẩu hoặc quốc gia', take: ['ts-41', 'ts-42']};
 const POL_LANDED = {q: 'Cộng các lớp thuế, tôm vào Mỹ chịu bao nhiêu?', id: 'sf-q-landed', meta: '% giá trị · cộng thẳng các mức đã có văn bản, không gộp kỳ · "chưa xác nhận" = chưa mở văn bản', take: ['ts-44']};
+// Tôm (03/12/2026): Chính sách làm lại theo khuôn Điện, app/shrimp-policy.js tự dựng card + đăng ký câu hỏi qua ShrimpKit.sections; chưa có thì giữ bố cục cũ.
+const REG = k => (window.ShrimpKit?.sections?.[k]) || [];
+const SHP_NEW = !PANG && REG('policy:ad').length > 0;
 const POLICY_SUBS = PANG ? [
     {k: 'ad', t: 'CBPG cá tra', d: 'Lệnh A-552-801: mức theo doanh nghiệp qua từng POR, ai đã thoát lệnh.', items: [POL_AD]},
     {k: 'por', t: 'Lịch rà soát & hoàng hôn', d: 'Kỳ POR sắp có kết luận, đếm ngược; rà soát hoàng hôn lần 4.', items: [Q_POR]},
@@ -171,6 +174,10 @@ const POLICY_SUBS = PANG ? [
     {k: 'iuu', t: 'Thẻ vàng IUU', d: 'Kế hoạch gỡ thẻ vàng EU; tác động gián tiếp tới cá tra.', items: [Q_IUU]},
     {k: 'mmpa', t: 'MMPA (NOAA)', d: '12 nghề cá bị cấm vào Mỹ từ 01/01/2026.', items: []},
     {k: 'docs', t: 'Mới duyệt gần đây', d: 'Văn bản, kết luận 12 tháng qua, mới nhất trước.', items: []}]
+  : SHP_NEW ? [
+    {k: 'ad', t: 'CBPG & CVD', d: 'Lệnh CBPG A-552-802 theo kỳ rà soát và doanh nghiệp; thuế chống trợ cấp so với Ecuador, Ấn Độ.', items: REG('policy:ad')},
+    {k: 'tariff', t: 'Thuế chung của Mỹ', d: 'Thuế đối ứng → Mục 122 → Mục 301 so với Ấn Độ, Indonesia, Ecuador; tổng các lớp thuế vào Mỹ.', items: REG('policy:tariff')},
+    {k: 'fta', t: 'EVFTA, CPTPP', d: 'Lộ trình thuế tôm vào EU, Nhật Bản, Canada.', items: REG('policy:fta')}]
   : [
     {k: 'ad', t: 'CBPG tôm', d: 'Lệnh A-552-802: mức theo nhà xuất khẩu, so với Ecuador, Ấn Độ.', items: [POL_AD]},
     {k: 'cvd', t: 'CVD tôm', d: 'Thuế chống trợ cấp kết luận 21/10/2024.', items: []},
@@ -178,9 +185,11 @@ const POLICY_SUBS = PANG ? [
     {k: 'por', t: 'Lịch rà soát POR', d: 'Kỳ POR sắp có kết luận và đếm ngược.', items: [Q_POR]},
     {k: 'iuu', t: 'IUU & MMPA', d: 'Thẻ vàng EU và cấm nhập theo MMPA — áp cho hải sản khai thác.', items: [Q_IUU]},
     {k: 'docs', t: 'Mới duyệt gần đây', d: 'Văn bản, kết luận 12 tháng qua, mới nhất trước.', items: []}];
-const POLICY = {k: 'policy', t: 'Chính sách', d: PANG ? 'CBPG cá tra theo doanh nghiệp → lịch POR, hoàng hôn → thuế Mỹ chung → IUU, MMPA; mỗi văn bản một mục.' : 'CBPG, CVD tôm → tổng thuế vào Mỹ → lịch POR → IUU, MMPA; mỗi văn bản một mục.',
+const POLICY = {k: 'policy', t: 'Chính sách', d: PANG ? 'CBPG cá tra theo doanh nghiệp → lịch POR, hoàng hôn → thuế Mỹ chung → IUU, MMPA; mỗi văn bản một mục.' : SHP_NEW ? 'CBPG, CVD tôm theo kỳ rà soát và doanh nghiệp → thuế chung của Mỹ so với đối thủ → EVFTA, CPTPP.' : 'CBPG, CVD tôm → tổng thuế vào Mỹ → lịch POR → IUU, MMPA; mỗi văn bản một mục.',
   asof: [['văn bản', '@fr', '@legal']], inner: POLICY_SUBS};
 const INNER = new Set(POLICY_SUBS.map(s => s.k));
+const POL_OLD = SHP_NEW ? {cvd: 'ad', por: 'ad', iuu: 'ad', docs: 'ad'} : {};   // khóa văn bản cũ của Tôm → nhóm mới
+POL_OLD && Object.keys(POL_OLD).forEach(k => INNER.add(k));
 const TREE = {
   mt1: {title: 'Tổng quan ngành', subs: [
     {k: 'map', t: 'Bản đồ ngành', s: PANG ? 'Giống, thức ăn → nuôi → phi lê → xuất khẩu' : 'Thức ăn → tôm nuôi → chế biến → xuất khẩu', d: PANG ? 'Thức ăn và giống → vùng nuôi → chế biến phi lê → thị trường xuất khẩu; vị trí doanh nghiệp cá tra và ASM (thức ăn, sở hữu IDI).' : 'Thức ăn → tôm nuôi (hộ nuôi, một phần tự nuôi) → chế biến → thị trường xuất khẩu; đối thủ Ecuador, Ấn Độ và thuế Mỹ.', items: [
@@ -472,8 +481,8 @@ function run() {
   lineFilter();
   const rest = [];
   ['mt1', 'mt2', 'mt14'].map(buildTab).forEach(b => rest.push(...commit(b)));
-  // Tab cũ Chính sách (mt4) và Thuế (mt10): thẻ đã dời; khối còn dữ liệu chưa dời gom vào of-rest, pane để trống (không còn trên thanh tab).
-  ['mt4', 'mt10'].forEach(k => { const p = $(`.majorpane[data-tab="${k}"]`); if (!p) return; [...p.children].forEach(n => { if (n.querySelector?.('[data-block-id]') || n.matches?.('[data-block-id]')) rest.push(n); }); p.replaceChildren(); });
+  // Tab cũ Chính sách (mt4) và Thuế (mt10): Tôm làm lại bằng app/shrimp-policy.js thì bỏ hẳn thẻ cũ (bảng chữ); khác: thẻ đã dời; khối còn dữ liệu chưa dời gom vào of-rest, pane để trống (không còn trên thanh tab).
+  ['mt4', 'mt10'].forEach(k => { const p = $(`.majorpane[data-tab="${k}"]`); if (!p) return; if (SHP_NEW) { p.replaceChildren(); return; } [...p.children].forEach(n => { if (n.querySelector?.('[data-block-id]') || n.matches?.('[data-block-id]')) rest.push(n); }); p.replaceChildren(); });
   parkRest(rest);
   sparks.forEach(f => f());
   groupMargin(); outlookFill(); briefScope();
