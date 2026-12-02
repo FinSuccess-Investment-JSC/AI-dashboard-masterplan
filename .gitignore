@@ -29,3 +29,4 @@ data/.bank-update.lock
 
 # WiMCP results captured by scripts/wi_capture.py (merged then deleted by wi_ingest.py)
 data/raw/wi/.inbox/
+.cache/

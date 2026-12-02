@@ -84,7 +84,7 @@ window.PKG = {
         flow: [['dem', 'Nhu cầu', 'Doanh số, tăng trưởng, mùa vụ'], ['comp', 'Cạnh tranh', 'Hãng, tỷ trọng, công nghệ'], ['sup', 'Nguồn cung', 'Sản xuất, nhập khẩu'], ['co', 'Doanh nghiệp', 'HAX, SVC, CTF, TMT, VEA']], items: [
         {html: () => window.AutoSales ? window.AutoSales.kpis() : document.createElement('div')},
         {stage: 'dem'},
-        {q: 'Doanh số ô tô theo nguồn công bố', id: 'rf-q-car', meta: 'VAMA công bố · Hyundai Thành Công · VinFast giao tại Việt Nam · không gọi là toàn thị trường', take: ['oto-101']},
+        {q: 'Doanh số ô tô theo nguồn công bố', id: 'rf-q-car', meta: 'VAMA toàn thị trường · Hyundai Thành Công · VinFast giao tại Việt Nam · không gọi là toàn thị trường', take: ['oto-101']},
         {q: 'Tăng trưởng và mùa vụ', id: 'rf-q-growth', meta: 'tổng nhiều tháng so với cùng kỳ, không lấy trung bình các tỷ lệ', take: ['oto-102', 'oto-103']},
         {stage: 'comp'},
         {q: 'Đóng góp tăng trưởng và dịch chuyển tỷ trọng', id: 'rf-q-contrib', meta: 'tập hãng có số ở cả hai kỳ · tổng đóng góp khớp chênh lệch · mỗi chế độ tỷ trọng một mẫu số riêng', take: ['oto-104', 'oto-105']},
@@ -93,8 +93,7 @@ window.PKG = {
         {q: 'Sản xuất, nhập khẩu và doanh số', id: 'rf-q-output', meta: 'số xe · không tính nguồn cung biểu kiến khi phạm vi khác nhau', take: ['oto-108']},
         {q: 'Nguồn gốc xe bán ra và nước xuất xứ nhập khẩu', id: 'rf-q-origin', take: ['oto-109', 'oto-110']},
         {stage: 'co'},
-        {q: 'Tăng trưởng ngành và doanh nghiệp', id: 'rf-q-cogrowth', meta: 'quy về quý: doanh số quý = tổng ba tháng', take: ['oto-113']},
-        {q: 'Tồn kho, vốn lưu động và lợi nhuận', id: 'rf-q-coinv', meta: 'BCTC hợp nhất quý · số ngày tồn kho dùng tồn kho bình quân', take: ['oto-114', 'oto-115']}]},
+        {q: 'Tăng trưởng ngành và doanh nghiệp', id: 'rf-q-cogrowth', meta: 'quy về quý: doanh số quý = tổng ba tháng', take: ['oto-113']}]},
       {k: 'moto', t: 'Xe máy', d: 'Sản xuất trong nước (NSO) → bán ra của thành viên hiệp hội (VAMM).', kpis: ['spk-moto', 'spk-vamm'], asof: () => lastMonth(['moto_output']),
         flow: [['prod', 'Sản xuất', 'Sản lượng sản xuất (NSO)'], ['sale', 'Đầu ra', 'Bán ra của hiệp hội (VAMM)']], items: [
         {stage: 'prod'},
