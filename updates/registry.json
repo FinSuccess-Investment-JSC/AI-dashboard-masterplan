@@ -4017,12 +4017,18 @@
    },
    "where": {
     "page": "Xay-dung/index.html",
+    "file": "data/construction/policy.json → data/xd-policy.js",
     "blocks": [
      "xd-23",
-     "xd-50"
+     "xd-cs-01",
+     "xd-cs-02",
+     "xd-cs-03",
+     "xd-cs-04",
+     "xd-cs-05",
+     "xd-cs-06"
     ]
    },
-   "how": "Mở văn bản/thông cáo gốc; cập nhật bảng và evidence.",
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/construction/policy.json (3 nhóm, 6 module; vốn NSNN thực hiện lấy từ data/construction-public-data.json). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_construction_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
