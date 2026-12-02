@@ -51,6 +51,7 @@ def parse(html, requested):
         name = label.get_text(' ', strip=True)
         if name.upper() == 'KHE BỐ':
             name = 'Khe Bố'
+        name = {'Ialy và Ialy mở rộng': 'Ialy'}.get(name, name)  # EVN đổi tên 11/2026; giữ tên cũ cho chuỗi liền
         match = re.fullmatch(r'(\d{2})/(\d{2})\s+(\d{2}):(\d{2})', cells[1].get_text(' ', strip=True))
         if not match:
             continue

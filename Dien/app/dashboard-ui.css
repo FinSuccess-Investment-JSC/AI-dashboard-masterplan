@@ -406,3 +406,35 @@ html[data-theme="dark"] .pv-toc a.on::before{background:#59C5C8;border-color:#59
 .pf-pie figcaption{font:600 13px Inter,system-ui,sans-serif;color:var(--ink2,#3b4256);margin-top:4px}
 .pf-pie-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:8px 0 2px;font-size:12.5px;color:var(--ink2,#3b4256)}
 .pf-pie-lg span{display:inline-flex;align-items:center;gap:6px}.pf-pie-lg i{width:10px;height:10px;border-radius:50%;display:inline-block}
+
+/* Điện › Thủy điện › Reservoir Monitor (hydro-reservoirs.js, 03/12/2026) */
+.rm-card{padding-top:14px}
+.rm-filter{display:flex;flex-wrap:wrap;gap:4px;padding:4px;margin:0 0 14px;border:1px solid var(--line,#e3e7f0);border-radius:10px;background:var(--card,#fff);width:max-content;max-width:100%}
+.rm-filter button{border:0;border-radius:7px;padding:6px 11px;background:transparent;color:var(--ink2,#3b4256);font:600 12.5px/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.rm-filter button[aria-pressed=true]{background:#35378F;color:#fff}
+.rm-top{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);gap:18px;align-items:start}
+.rm-col{min-width:0}.rm-flow-col{margin-top:20px;padding-top:16px;border-top:1px solid var(--line,#e3e7f0)}
+.rm-list{position:relative;max-height:440px;overflow-y:auto;margin:8px 0 4px;padding-right:4px;scrollbar-width:thin}
+.rm-row{display:grid;grid-template-columns:118px minmax(0,1fr) 52px;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;cursor:pointer;font-size:12.5px}
+.rm-row:hover{background:color-mix(in srgb,#35378F 6%,transparent)}.rm-row.on{background:color-mix(in srgb,#35378F 12%,transparent)}
+.rm-row:focus-visible{outline:2px solid #35378F;outline-offset:1px}
+.rm-name{display:flex;align-items:center;min-width:0;color:var(--ink,#1B2150);font-weight:600}.rm-name>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rm-name em{flex:0 0 auto;font-style:normal;font-weight:600;font-size:10.5px;color:#35378F;background:color-mix(in srgb,#35378F 10%,transparent);border-radius:4px;padding:1px 4px;margin-left:5px}
+.rm-track{position:relative;height:14px;border-radius:3px;background:color-mix(in srgb,#929AC5 16%,transparent)}
+.rm-bar{position:absolute;top:2px;bottom:2px;border-radius:2px;background:#35378F}.rm-bar.neg{background:#B4652B}
+.rm-z{position:absolute;top:0;bottom:0;width:1px;background:#b7bdcf}
+.rm-ref{position:absolute;top:-3px;bottom:-3px;width:2.5px;margin-left:-1px;background:#A38B48;border-radius:1px}
+.rm-val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink2,#3b4256)}
+.rm-kpis{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 6px}
+.rm-kpi small{display:block;font-size:11.5px;color:var(--muted,#7a8399)}.rm-kpi b{font:700 17px/1.25 Inter,system-ui,sans-serif;color:var(--ink,#1B2150);font-variant-numeric:tabular-nums}
+.rm-hist-box{position:relative;height:330px}.rm-flow-box{position:relative;height:300px}
+.rm-lg{display:flex;flex-wrap:wrap;gap:4px 8px;margin:8px 0 2px;font-size:12px}
+.rm-lg button,.rm-lg-ref{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line,#e3e7f0);border-radius:999px;padding:3px 10px;background:var(--card,#fff);color:var(--ink2,#3b4256);font:500 12px Inter,system-ui,sans-serif;cursor:pointer}
+.rm-lg-ref{cursor:default;border-style:dashed}
+.rm-lg button[aria-pressed=false]{opacity:.45}.rm-lg button i{width:18px;height:9px;border-radius:2px;display:inline-block}
+.rm-method{margin-top:14px;font-size:12.5px;color:var(--ink2,#3b4256)}.rm-method summary{cursor:pointer;font-weight:600;color:var(--muted,#7a8399)}.rm-method p{margin:6px 0}
+.rm-empty{padding:14px;color:var(--muted,#7a8399)}
+@media (max-width:900px){.rm-top{grid-template-columns:1fr}.rm-list{max-height:360px}}
+@media (max-width:480px){.rm-row{grid-template-columns:96px minmax(0,1fr) 46px}.rm-hist-box{height:280px}}
+:root[data-theme=dark] .rm-filter button[aria-pressed=true]{background:#6171C5}
+:root[data-theme=dark] .rm-bar{background:#8997D6}
