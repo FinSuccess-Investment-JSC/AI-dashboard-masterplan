@@ -8139,8 +8139,8 @@
    },
    "publication": "VAMA ~10–15 hằng tháng (báo chí dẫn); Thành Công ~5–12; VinFast ~5–10; Hải quan số tháng ~10–15",
    "source": {
-    "name": "VAMA (báo chí dẫn), Tập đoàn Thành Công, VinFast, Cục Hải quan, WiData, dulieukinhte.com, GitHub sea-auto-market-data",
-    "url": "https://thanhcong.vn/tin-tuc"
+    "name": "VAMA (báo cáo gốc), Tập đoàn Thành Công, VinFast, Cục Hải quan, WiData, dulieukinhte.com, GitHub sea-auto-market-data",
+    "url": "http://vama.org.vn/vn/bao-cao-ban-hang.html"
    },
    "where": {
     "page": "O-to-xe-may/index.html",
@@ -8156,12 +8156,10 @@
      "oto-108",
      "oto-109",
      "oto-110",
-     "oto-113",
-     "oto-114",
-     "oto-115"
+     "oto-113"
     ]
    },
-   "how": "python3 scripts/fetch_auto_sales.py (tc, dlkt, github; lỗi nguồn nào giữ dữ liệu cũ nguồn đó) → thêm dòng báo chí tháng mới vào data/auto/sales/raw/press_vama.csv, press_vinfast.csv, press_customs.csv (link bài, câu trích) → python3 scripts/build_auto_sales.py → xem data/auto/sales/coverage.json (xung đột, cách ly, thiếu tháng).",
+   "how": "python3 scripts/fetch_vama.py --pages 2 (báo cáo bán hàng VAMA gốc, http://vama.org.vn: thư bìa = toàn thị trường, Summary = thành viên) && python3 scripts/fetch_auto_sales.py (tc, dlkt, github) → báo chí chỉ lấp tháng thiếu (data/auto/sales/raw/press_*.csv) → python3 scripts/build_auto_sales.py → xem data/auto/sales/coverage.json.",
    "gates": [
     "Mỗi số có link nguồn và câu trích",
     "Số làm tròn (hơn, gần, khoảng) không vào chuỗi chính",

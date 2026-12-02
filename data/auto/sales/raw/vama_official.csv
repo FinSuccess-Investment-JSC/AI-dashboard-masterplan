@@ -1,0 +1,851 @@
+period,metric,value,check,source_url,quote
+2014-01,members_total,8900,,http://vama.org.vn/Data/upload/files/Document/Thang1-2014/VAMA%20report%20Jan%202014%20-%20Summary.pdf,"Total* 8,900"
+2014-02,market_cbu,2080,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2014/Cover%20Letter%20Sales%20report%202014%20Jan%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 2.080
+2014-02,market_ckd,5234,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2014/Cover%20Letter%20Sales%20report%202014%20Jan%20-%20VNese.pdf,lắp ráp trong nước đạt 5.234 xe
+2014-02,market_total,7314,,http://vama.org.vn/Data/upload/files/Document/Thang2-2014/Cover%20Letter%20Sales%20report%202014%20Jan%20-%20VNese.pdf,toàn thị trường đạt 7.314 xe
+2014-02,members_total,5908,,http://vama.org.vn/Data/upload/files/Document/Thang2-2014/VAMA%20report%20Feb%202014%20-%20summary.pdf,"Total* 5,908"
+2014-03,members_total,9313,,http://vama.org.vn/Data/upload/files/Document/Thang3-2014/VAMA%20report%20Mar%202014%20-%20summary.pdf,"Total* 9,313"
+2014-04,members_total,10116,,http://vama.org.vn/Data/upload/files/Document/Thang4-2014/VAMA%20report%20April%202014%20-%20Summary.pdf,"Total* 10,116"
+2014-05,market_cbu,3182,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2014/Cover%20Letter%20Sales%20report%202014%20May%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 3.182
+2014-05,market_ckd,8952,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2014/Cover%20Letter%20Sales%20report%202014%20May%20-%20VNese.pdf,lắp ráp trong nước đạt 8.952 xe
+2014-05,market_total,12134,,http://vama.org.vn/Data/upload/files/Document/Thang5-2014/Cover%20Letter%20Sales%20report%202014%20May%20-%20VNese.pdf,toàn thị trường đạt 12.134 xe
+2014-05,members_total,9849,,http://vama.org.vn/Data/upload/files/Document/Thang5-2014/VAMA%20report%20May%202014%20-%20Summary.pdf,"Total* 9,849"
+2014-06,market_cbu,2330,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2014/Cover%20Letter%20Sales%20report%202014%20June%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 2.330
+2014-06,market_ckd,9554,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2014/Cover%20Letter%20Sales%20report%202014%20June%20-%20VNese.pdf,lắp ráp trong nước đạt 9.554 xe
+2014-06,market_total,11884,,http://vama.org.vn/Data/upload/files/Document/Thang6-2014/Cover%20Letter%20Sales%20report%202014%20June%20-%20VNese.pdf,toàn thị trường đạt 11.884 xe
+2014-06,members_total,10853,,http://vama.org.vn/Data/upload/files/Document/Thang6-2014/VAMA%20report%20Jun%202014%20-%20summary.pdf,"Total* 10,853"
+2014-07,market_cbu,2897,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2014/Cover%20Letter%20Sales%20report%202014%20July%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 2.897
+2014-07,market_ckd,9712,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2014/Cover%20Letter%20Sales%20report%202014%20July%20-%20VNese.pdf,lắp ráp trong nước đạt 9.712 xe
+2014-07,market_total,12609,,http://vama.org.vn/Data/upload/files/Document/Thang7-2014/Cover%20Letter%20Sales%20report%202014%20July%20-%20VNese.pdf,toàn thị trường đạt 12.609 xe
+2014-07,members_total,11173,,http://vama.org.vn/Data/upload/files/Document/Thang7-2014/VAMA%20report%20Jul%202014%20-%20summary.pdf,"Total* 11,173"
+2014-08,market_cbu,2843,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2014/Cover%20Letter%20Sales%20report%202014%20August%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 2.843
+2014-08,market_ckd,9719,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2014/Cover%20Letter%20Sales%20report%202014%20August%20-%20VNese.pdf,lắp ráp trong nước đạt 9.719 xe
+2014-08,market_total,12562,,http://vama.org.vn/Data/upload/files/Document/Thang8-2014/Cover%20Letter%20Sales%20report%202014%20August%20-%20VNese.pdf,toàn thị trường đạt 12.562 xe
+2014-08,members_total,10991,,http://vama.org.vn/Data/upload/files/Document/Thang8-2014/VAMA%20report%20Aug%202014%20-%20summary.pdf,"Total* 10,991"
+2014-09,market_cbu,4917,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2014/Cover%20Letter%20Sales%20report%202014%20Sep%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 4.917
+2014-09,market_ckd,11232,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2014/Cover%20Letter%20Sales%20report%202014%20Sep%20-%20VNese.pdf,lắp ráp trong nước đạt 11.232 xe
+2014-09,market_total,16149,,http://vama.org.vn/Data/upload/files/Document/Thang9-2014/Cover%20Letter%20Sales%20report%202014%20Sep%20-%20VNese.pdf,toàn thị trường đạt 16.149 xe
+2014-09,members_total,12940,,http://vama.org.vn/Data/upload/files/Document/Thang9-2014/VAMA%20report%20September%202014%20-%20Summary.pdf,"Total* 12,940"
+2014-10,market_cbu,3182,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2014/Cover%20Letter%20Sales%20report%202014%20Oct%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 3.182
+2014-10,market_ckd,11756,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2014/Cover%20Letter%20Sales%20report%202014%20Oct%20-%20VNese.pdf,lắp ráp trong nước đạt 11.756 xe
+2014-10,market_total,14938,,http://vama.org.vn/Data/upload/files/Document/Thang10-2014/Cover%20Letter%20Sales%20report%202014%20Oct%20-%20VNese.pdf,toàn thị trường đạt 14.938 xe
+2014-10,members_total,13324,,http://vama.org.vn/Data/upload/files/Document/Thang10-2014/VAMA%20report%20October%202014%20-%20Summary.pdf,"Total* 13,324"
+2014-11,market_cbu,4363,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2014/Cover%20Letter%20Sales%20report%202014%20Nov%20-%20VNese.pdf,nhập khẩu nguyên chiếc là 4.363
+2014-11,market_ckd,11591,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2014/Cover%20Letter%20Sales%20report%202014%20Nov%20-%20VNese.pdf,lắp ráp trong nước đạt 11.591 xe
+2014-11,market_total,15954,,http://vama.org.vn/Data/upload/files/Document/Thang11-2014/Cover%20Letter%20Sales%20report%202014%20Nov%20-%20VNese.pdf,toàn thị trường đạt 15.954 xe
+2014-11,members_total,13689,,http://vama.org.vn/Data/upload/files/Document/Thang11-2014/VAMA%20report%20Nov%202014%20-%20Summary.pdf,"Total* 13,689"
+2014-12,market_cbu,6768,ok,http://vama.org.vn/Data/upload/files/Document/Thang12-2014/Cover%20Letter%20Sales%20report%20-%20Dec%202014-%20VNese.pdf,nhập khẩu nguyên chiếc là 6.768
+2014-12,market_ckd,13440,ok,http://vama.org.vn/Data/upload/files/Document/Thang12-2014/Cover%20Letter%20Sales%20report%20-%20Dec%202014-%20VNese.pdf,lắp ráp trong nước đạt 13.440 xe
+2014-12,market_total,20208,,http://vama.org.vn/Data/upload/files/Document/Thang12-2014/Cover%20Letter%20Sales%20report%20-%20Dec%202014-%20VNese.pdf,toàn thị trường đạt 20.208 xe
+2014-12,members_total,16413,,http://vama.org.vn/Data/upload/files/Document/Thang12-2014/VAMA%20report%20Dec%202014%20-%20summary.pdf,"Total* 16,413"
+2015-01,market_cbu,6492,ok,http://vama.org.vn/Data/upload/files/Document/Thang%201%20-%202015/Cover%20Letter%20Sales%20report%20-%20Jan%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 6.492
+2015-01,market_ckd,13487,ok,http://vama.org.vn/Data/upload/files/Document/Thang%201%20-%202015/Cover%20Letter%20Sales%20report%20-%20Jan%202015-%20VNese.pdf,lắp ráp trong nước đạt 13.487 xe
+2015-01,market_total,19979,,http://vama.org.vn/Data/upload/files/Document/Thang%201%20-%202015/Cover%20Letter%20Sales%20report%20-%20Jan%202015-%20VNese.pdf,toàn thị trường đạt 19.979 xe
+2015-01,members_total,21879,,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/VAMA%20report%20Jan%202015%20-%20Summary.pdf,"Total* 21,879"
+2015-02,market_cbu,4415,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2015/Cover%20Letter%20Sales%20report%20-%20Feb%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 4.415
+2015-02,market_ckd,7914,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2015/Cover%20Letter%20Sales%20report%20-%20Feb%202015-%20VNese.pdf,lắp ráp trong nước đạt 7.914 xe
+2015-02,market_total,12329,,http://vama.org.vn/Data/upload/files/Document/Thang2-2015/Cover%20Letter%20Sales%20report%20-%20Feb%202015-%20VNese.pdf,toàn thị trường đạt 12.329 xe
+2015-02,members_total,9607,,http://vama.org.vn/Data/upload/files/Document/Thang2-2015/VAMA%20report%20Feb%202015%20-%20Summary.pdf,"Total* 9,607"
+2015-03,market_cbu,3522,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2015/Cover%20Letter%20Sales%20report%20-%20Mar%202015-%20VNese.pdf,"nhập khẩu nguyên chiếc là 3,522"
+2015-03,market_ckd,12877,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2015/Cover%20Letter%20Sales%20report%20-%20Mar%202015-%20VNese.pdf,"lắp ráp trong nước đạt 12,877 xe"
+2015-03,market_total,16399,,http://vama.org.vn/Data/upload/files/Document/Thang3-2015/Cover%20Letter%20Sales%20report%20-%20Mar%202015-%20VNese.pdf,"toàn thị trường đạt 16,399 xe"
+2015-03,members_total,15201,,http://vama.org.vn/Data/upload/files/Document/Thang3-2015/VAMA%20report%20Mar%202015%20-%20summary.pdf,"Total* 15,201"
+2015-04,market_cbu,4198,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2015/Cover%20Letter%20Sales%20report%20-%20Apr%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 4.198
+2015-04,market_ckd,13980,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2015/Cover%20Letter%20Sales%20report%20-%20Apr%202015-%20VNese.pdf,lắp ráp trong nước đạt 13.980 xe
+2015-04,market_total,18178,,http://vama.org.vn/Data/upload/files/Document/Thang4-2015/Cover%20Letter%20Sales%20report%20-%20Apr%202015-%20VNese.pdf,toàn thị trường đạt 18.178 xe
+2015-04,members_total,16643,,http://vama.org.vn/Data/upload/files/Document/Thang4-2015/VAMA%20report%20Apr%202015%20-%20Summary.pdf,"Total* 16,643"
+2015-05,market_cbu,3889,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/Cover%20Letter%20Sales%20report%20-%20May%202015-%20VNese.pdf,"nhập khẩu nguyên chiếc là 3,889"
+2015-05,market_ckd,14032,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/Cover%20Letter%20Sales%20report%20-%20May%202015-%20VNese.pdf,lắp ráp trong nước đạt 14.032 xe
+2015-05,market_commercial,7796,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/Cover%20Letter%20Sales%20report%20-%20May%202015-%20VNese.pdf,bao gồm 8.946 xe du lịch; 7.796 xe thương mại và 1.179 xe chuyên dụng
+2015-05,market_passenger,8946,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/Cover%20Letter%20Sales%20report%20-%20May%202015-%20VNese.pdf,bao gồm 8.946 xe du lịch; 7.796 xe thương mại và 1.179 xe chuyên dụng
+2015-05,market_special,1179,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/Cover%20Letter%20Sales%20report%20-%20May%202015-%20VNese.pdf,bao gồm 8.946 xe du lịch; 7.796 xe thương mại và 1.179 xe chuyên dụng
+2015-05,market_total,17921,,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/Cover%20Letter%20Sales%20report%20-%20May%202015-%20VNese.pdf,toàn thị trường đạt 17.921 xe
+2015-05,members_total,74428,,http://vama.org.vn/Data/upload/files/Document/Thang5-2015/VAMA%20report%20May%202015%20-%20Summary.pdf,"Total* 74,428"
+2015-06,market_cbu,4238,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/Cover%20Letter%20Sales%20report%20-%20June%202015%20VNese.pdf,"nhập khẩu nguyên chiếc là 4,238"
+2015-06,market_ckd,14448,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/Cover%20Letter%20Sales%20report%20-%20June%202015%20VNese.pdf,"lắp ráp trong nước đạt 14,448 xe"
+2015-06,market_commercial,7834,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/Cover%20Letter%20Sales%20report%20-%20June%202015%20VNese.pdf,bao gồm 9.769 xe du lịch; 7.834 xe thương mại và 1.083 xe chuyên dụng
+2015-06,market_passenger,9769,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/Cover%20Letter%20Sales%20report%20-%20June%202015%20VNese.pdf,bao gồm 9.769 xe du lịch; 7.834 xe thương mại và 1.083 xe chuyên dụng
+2015-06,market_special,1083,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/Cover%20Letter%20Sales%20report%20-%20June%202015%20VNese.pdf,bao gồm 9.769 xe du lịch; 7.834 xe thương mại và 1.083 xe chuyên dụng
+2015-06,market_total,18686,,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/Cover%20Letter%20Sales%20report%20-%20June%202015%20VNese.pdf,toàn thị trường đạt 18.686 xe
+2015-06,members_total,91711,,http://vama.org.vn/Data/upload/files/Document/Thang6-2015/VAMA%20report%20June%202015%20-%20Summary.pdf,"Total* 91,711"
+2015-07,market_cbu,5336,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/Cover%20Letter%20Sales%20report%20-%20July%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 5.336
+2015-07,market_ckd,15013,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/Cover%20Letter%20Sales%20report%20-%20July%202015-%20VNese.pdf,lắp ráp trong nước đạt 15.013 xe
+2015-07,market_commercial,7862,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/Cover%20Letter%20Sales%20report%20-%20July%202015-%20VNese.pdf,bao gồm 11.647 xe du lịch; 7.862 xe thương mại và 840 xe chuyên dụng
+2015-07,market_passenger,11647,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/Cover%20Letter%20Sales%20report%20-%20July%202015-%20VNese.pdf,bao gồm 11.647 xe du lịch; 7.862 xe thương mại và 840 xe chuyên dụng
+2015-07,market_special,840,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/Cover%20Letter%20Sales%20report%20-%20July%202015-%20VNese.pdf,bao gồm 11.647 xe du lịch; 7.862 xe thương mại và 840 xe chuyên dụng
+2015-07,market_total,20349,,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/Cover%20Letter%20Sales%20report%20-%20July%202015-%20VNese.pdf,toàn thị trường đạt 20.349 xe
+2015-07,members_total,109399,,http://vama.org.vn/Data/upload/files/Document/Thang7-2015/VAMA%20report%20July%202015%20-%20Summary.pdf,"Total* 109,399"
+2015-08,market_cbu,4732,fail,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/Cover%20Letter%20Sales%20report%20-%20August%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 4.732
+2015-08,market_ckd,13516,fail,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/Cover%20Letter%20Sales%20report%20-%20August%202015-%20VNese.pdf,lắp ráp trong nước đạt 13.516 xe
+2015-08,market_commercial,7168,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/Cover%20Letter%20Sales%20report%20-%20August%202015-%20VNese.pdf,bao gồm 10.309 xe du lịch; 7.168 xe thương mại và 759 xe chuyên dụng
+2015-08,market_passenger,10309,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/Cover%20Letter%20Sales%20report%20-%20August%202015-%20VNese.pdf,bao gồm 10.309 xe du lịch; 7.168 xe thương mại và 759 xe chuyên dụng
+2015-08,market_special,759,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/Cover%20Letter%20Sales%20report%20-%20August%202015-%20VNese.pdf,bao gồm 10.309 xe du lịch; 7.168 xe thương mại và 759 xe chuyên dụng
+2015-08,market_total,18236,,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/Cover%20Letter%20Sales%20report%20-%20August%202015-%20VNese.pdf,toàn thị trường đạt 18.236 xe
+2015-08,members_total,125418,,http://vama.org.vn/Data/upload/files/Document/Thang8-2015/VAMA%20report%20Aug%202015%20-%20Summary.pdf,"Total* 125,418"
+2015-09,market_cbu,5430,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/Cover%20Letter%20Sales%20report%20-%20September%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 5.430
+2015-09,market_ckd,15936,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/Cover%20Letter%20Sales%20report%20-%20September%202015-%20VNese.pdf,lắp ráp trong nước đạt 15.936 xe
+2015-09,market_commercial,7594,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/Cover%20Letter%20Sales%20report%20-%20September%202015-%20VNese.pdf,bao gồm 12.789 xe du lịch; 7.594 xe thương mại và 983 xe chuyên dụng
+2015-09,market_passenger,12789,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/Cover%20Letter%20Sales%20report%20-%20September%202015-%20VNese.pdf,bao gồm 12.789 xe du lịch; 7.594 xe thương mại và 983 xe chuyên dụng
+2015-09,market_special,983,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/Cover%20Letter%20Sales%20report%20-%20September%202015-%20VNese.pdf,bao gồm 12.789 xe du lịch; 7.594 xe thương mại và 983 xe chuyên dụng
+2015-09,market_total,21366,,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/Cover%20Letter%20Sales%20report%20-%20September%202015-%20VNese.pdf,toàn thị trường đạt 21.366 xe
+2015-09,members_total,144674,,http://vama.org.vn/Data/upload/files/Document/Thang9-2015/VAMA%20report%20September%202015%20-%20Summary.pdf,"Total* 144,674"
+2015-10,market_cbu,6443,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/Cover%20Letter%20Sales%20report%20-%20October%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 6.443
+2015-10,market_ckd,15925,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/Cover%20Letter%20Sales%20report%20-%20October%202015-%20VNese.pdf,lắp ráp trong nước đạt 15.925 xe
+2015-10,market_commercial,8213,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/Cover%20Letter%20Sales%20report%20-%20October%202015-%20VNese.pdf,bao gồm 13.109 xe du lịch; 8.213 xe thương mại và 1.046 xe chuyên dụng
+2015-10,market_passenger,13109,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/Cover%20Letter%20Sales%20report%20-%20October%202015-%20VNese.pdf,bao gồm 13.109 xe du lịch; 8.213 xe thương mại và 1.046 xe chuyên dụng
+2015-10,market_special,1046,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/Cover%20Letter%20Sales%20report%20-%20October%202015-%20VNese.pdf,bao gồm 13.109 xe du lịch; 8.213 xe thương mại và 1.046 xe chuyên dụng
+2015-10,market_total,22368,,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/Cover%20Letter%20Sales%20report%20-%20October%202015-%20VNese.pdf,toàn thị trường đạt 22.368 xe
+2015-10,members_total,163855,,http://vama.org.vn/Data/upload/files/Document/Thang10-2015/VAMA%20report%20Oct%202015%20-%20Summary.pdf,"Total* 163,855"
+2015-11,market_cbu,12577,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/Cover%20Letter%20Sales%20report%20-%20Nov%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 12.577
+2015-11,market_ckd,17129,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/Cover%20Letter%20Sales%20report%20-%20Nov%202015-%20VNese.pdf,lắp ráp trong nước đạt 17.129 xe
+2015-11,market_commercial,9723,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/Cover%20Letter%20Sales%20report%20-%20Nov%202015-%20VNese.pdf,bao gồm 18.611 xe du lịch; 9.723 xe thương mại và 1.372 xe chuyên dụng
+2015-11,market_passenger,18611,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/Cover%20Letter%20Sales%20report%20-%20Nov%202015-%20VNese.pdf,bao gồm 18.611 xe du lịch; 9.723 xe thương mại và 1.372 xe chuyên dụng
+2015-11,market_special,1372,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/Cover%20Letter%20Sales%20report%20-%20Nov%202015-%20VNese.pdf,bao gồm 18.611 xe du lịch; 9.723 xe thương mại và 1.372 xe chuyên dụng
+2015-11,market_total,29706,,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/Cover%20Letter%20Sales%20report%20-%20Nov%202015-%20VNese.pdf,"toàn thị trường đạt 29,706 xe"
+2015-11,members_total,184787,,http://vama.org.vn/Data/upload/files/Document/Thang11-2015/VAMA%20report%20Nov%202015%20-%20summary.pdf,"Total* 184,787"
+2015-12,market_cbu,10614,ok,http://vama.org.vn/Data/upload/files/T12-2015/Cover%20Letter%20Sales%20report%20-%20Dec%202015-%20VNese.pdf,nhập khẩu nguyên chiếc là 10.614
+2015-12,market_ckd,18783,ok,http://vama.org.vn/Data/upload/files/T12-2015/Cover%20Letter%20Sales%20report%20-%20Dec%202015-%20VNese.pdf,"lắp ráp trong nước đạt 18,783 xe"
+2015-12,market_commercial,11469,ok,http://vama.org.vn/Data/upload/files/T12-2015/Cover%20Letter%20Sales%20report%20-%20Dec%202015-%20VNese.pdf,"bao gồm 16.795 xe du lịch; 11,469 xe thương mại và 1.133 xe chuyên dụng"
+2015-12,market_passenger,16795,ok,http://vama.org.vn/Data/upload/files/T12-2015/Cover%20Letter%20Sales%20report%20-%20Dec%202015-%20VNese.pdf,"bao gồm 16.795 xe du lịch; 11,469 xe thương mại và 1.133 xe chuyên dụng"
+2015-12,market_special,1133,ok,http://vama.org.vn/Data/upload/files/T12-2015/Cover%20Letter%20Sales%20report%20-%20Dec%202015-%20VNese.pdf,"bao gồm 16.795 xe du lịch; 11,469 xe thương mại và 1.133 xe chuyên dụng"
+2015-12,market_total,29397,,http://vama.org.vn/Data/upload/files/T12-2015/Cover%20Letter%20Sales%20report%20-%20Dec%202015-%20VNese.pdf,"toàn thị trường đạt 29,397 xe"
+2016-01,market_cbu,5786,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/Cover%20Letter%20Sales%20report%20-%20Jan%202016-%20VNese.pdf,nhập khẩu nguyên chiếc là 5.786
+2016-01,market_ckd,17379,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/Cover%20Letter%20Sales%20report%20-%20Jan%202016-%20VNese.pdf,lắp ráp trong nước đạt 17.379 xe
+2016-01,market_commercial,8200,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/Cover%20Letter%20Sales%20report%20-%20Jan%202016-%20VNese.pdf,bao gồm 14.090 xe du lịch; 8.200 xe thương mại và 875 xe chuyên dụng
+2016-01,market_passenger,14090,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/Cover%20Letter%20Sales%20report%20-%20Jan%202016-%20VNese.pdf,bao gồm 14.090 xe du lịch; 8.200 xe thương mại và 875 xe chuyên dụng
+2016-01,market_special,875,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/Cover%20Letter%20Sales%20report%20-%20Jan%202016-%20VNese.pdf,bao gồm 14.090 xe du lịch; 8.200 xe thương mại và 875 xe chuyên dụng
+2016-01,market_total,23165,,http://vama.org.vn/Data/upload/files/Document/Thang1-2016/Cover%20Letter%20Sales%20report%20-%20Jan%202016-%20VNese.pdf,toàn thị trường đạt 23.165 xe
+2016-02,market_cbu,2475,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/Cover%20Letter%20Sales%20report%20-%20Feb%202016-%20VNese.pdf,nhập khẩu nguyên chiếc là 2.475
+2016-02,market_ckd,9243,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/Cover%20Letter%20Sales%20report%20-%20Feb%202016-%20VNese.pdf,lắp ráp trong nước đạt 9.243 xe
+2016-02,market_commercial,4599,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/Cover%20Letter%20Sales%20report%20-%20Feb%202016-%20VNese.pdf,bao gồm 6.446 xe du lịch; 4.599 xe thương mại và 673 xe chuyên dụng
+2016-02,market_passenger,6446,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/Cover%20Letter%20Sales%20report%20-%20Feb%202016-%20VNese.pdf,bao gồm 6.446 xe du lịch; 4.599 xe thương mại và 673 xe chuyên dụng
+2016-02,market_special,673,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/Cover%20Letter%20Sales%20report%20-%20Feb%202016-%20VNese.pdf,bao gồm 6.446 xe du lịch; 4.599 xe thương mại và 673 xe chuyên dụng
+2016-02,market_total,11718,,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/Cover%20Letter%20Sales%20report%20-%20Feb%202016-%20VNese.pdf,toàn thị trường đạt 11.718 xe
+2016-02,members_total,33072,,http://vama.org.vn/Data/upload/files/Document/Thang2-2016/VAMA%20report%20Feb%202016%20-%20Summary.pdf,"Total* 33,072"
+2016-03,market_cbu,4807,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2016/Cover%20Letter%20Sales%20report%20-%20Mar%202016%20(Vietnamese).pdf,nhập khẩu nguyên chiếc là 4.807
+2016-03,market_ckd,19995,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2016/Cover%20Letter%20Sales%20report%20-%20Mar%202016%20(Vietnamese).pdf,lắp ráp trong nước đạt 19.995 xe
+2016-03,market_commercial,9206,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2016/Cover%20Letter%20Sales%20report%20-%20Mar%202016%20(Vietnamese).pdf,bao gồm 13.246 xe du lịch; 9.206 xe thương mại và 2.350 xe chuyên dụng
+2016-03,market_passenger,13246,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2016/Cover%20Letter%20Sales%20report%20-%20Mar%202016%20(Vietnamese).pdf,bao gồm 13.246 xe du lịch; 9.206 xe thương mại và 2.350 xe chuyên dụng
+2016-03,market_special,2350,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2016/Cover%20Letter%20Sales%20report%20-%20Mar%202016%20(Vietnamese).pdf,bao gồm 13.246 xe du lịch; 9.206 xe thương mại và 2.350 xe chuyên dụng
+2016-03,market_total,24802,,http://vama.org.vn/Data/upload/files/Document/Thang3-2016/Cover%20Letter%20Sales%20report%20-%20Mar%202016%20(Vietnamese).pdf,toàn thị trường đạt 24.802 xe
+2016-04,market_cbu,6225,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/Cover%20Letter%20Sales%20report%20-%20Apr%202016-%20VNese.pdf,nhập khẩu nguyên chiếc là 6.225
+2016-04,market_ckd,19500,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/Cover%20Letter%20Sales%20report%20-%20Apr%202016-%20VNese.pdf,lắp ráp trong nước đạt 19.500 xe
+2016-04,market_commercial,9663,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/Cover%20Letter%20Sales%20report%20-%20Apr%202016-%20VNese.pdf,bao gồm 13.743 xe du lịch; 9.663 xe thương mại và 2.319 xe chuyên dụng
+2016-04,market_passenger,13743,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/Cover%20Letter%20Sales%20report%20-%20Apr%202016-%20VNese.pdf,bao gồm 13.743 xe du lịch; 9.663 xe thương mại và 2.319 xe chuyên dụng
+2016-04,market_special,2319,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/Cover%20Letter%20Sales%20report%20-%20Apr%202016-%20VNese.pdf,bao gồm 13.743 xe du lịch; 9.663 xe thương mại và 2.319 xe chuyên dụng
+2016-04,market_total,25725,,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/Cover%20Letter%20Sales%20report%20-%20Apr%202016-%20VNese.pdf,toàn thị trường đạt 25.725 xe
+2016-04,members_total,79247,,http://vama.org.vn/Data/upload/files/Document/Thang4-2016/VAMA%20report%20April%202016%20-%20Summary.pdf,"Total* 79,247"
+2016-05,market_cbu,6911,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/Cover%20Letter%20Sales%20report%20-%20May%202016-%20VNese.pdf,nhập khẩu nguyên chiếc là 6.911
+2016-05,market_ckd,19117,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/Cover%20Letter%20Sales%20report%20-%20May%202016-%20VNese.pdf,lắp ráp trong nước đạt 19.117 xe
+2016-05,market_commercial,10312,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/Cover%20Letter%20Sales%20report%20-%20May%202016-%20VNese.pdf,bao gồm 14.039 xe du lịch; 10.312 xe thương mại và 1.677 xe chuyên dụng
+2016-05,market_passenger,14039,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/Cover%20Letter%20Sales%20report%20-%20May%202016-%20VNese.pdf,bao gồm 14.039 xe du lịch; 10.312 xe thương mại và 1.677 xe chuyên dụng
+2016-05,market_special,1677,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/Cover%20Letter%20Sales%20report%20-%20May%202016-%20VNese.pdf,bao gồm 14.039 xe du lịch; 10.312 xe thương mại và 1.677 xe chuyên dụng
+2016-05,market_total,26028,,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/Cover%20Letter%20Sales%20report%20-%20May%202016-%20VNese.pdf,toàn thị trường đạt 26.028 xe
+2016-05,members_total,101800,,http://vama.org.vn/Data/upload/files/Document/Thang5-2016/VAMA%20report%20May%202016%20-%20Summary.pdf,"Total* 101,800"
+2016-06,market_cbu,6407,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/Cover%20Letter%20Sales%20report%20-%20June%202016-%20VNese.pdf,nhập khẩu nguyên chiếc là 6.407
+2016-06,market_ckd,18014,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/Cover%20Letter%20Sales%20report%20-%20June%202016-%20VNese.pdf,lắp ráp trong nước đạt 18.014 xe
+2016-06,market_commercial,10325,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/Cover%20Letter%20Sales%20report%20-%20June%202016-%20VNese.pdf,bao gồm 12.916 xe du lịch; 10.325 xe thương mại và 1.180 xe chuyên dụng
+2016-06,market_passenger,12916,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/Cover%20Letter%20Sales%20report%20-%20June%202016-%20VNese.pdf,bao gồm 12.916 xe du lịch; 10.325 xe thương mại và 1.180 xe chuyên dụng
+2016-06,market_special,1180,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/Cover%20Letter%20Sales%20report%20-%20June%202016-%20VNese.pdf,bao gồm 12.916 xe du lịch; 10.325 xe thương mại và 1.180 xe chuyên dụng
+2016-06,market_total,24421,,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/Cover%20Letter%20Sales%20report%20-%20June%202016-%20VNese.pdf,toàn thị trường đạt 24.421 xe
+2016-06,members_total,123661,,http://vama.org.vn/Data/upload/files/Document/Thang6-2016/VAMA%20report%20June%202016%20-%20Summary.pdf,"Total* 123,661"
+2016-07,market_cbu,7278,ok,http://vama.org.vn/Data/upload/files/2016/Cover%20Letter%20Sales%20report%20-%20July%202016-%20VNese.pdf,"nhập khẩu nguyên chiếc là xe, 7.278"
+2016-07,market_ckd,20726,ok,http://vama.org.vn/Data/upload/files/2016/Cover%20Letter%20Sales%20report%20-%20July%202016-%20VNese.pdf,lắp ráp trong nước đạt 20.726 xe
+2016-07,market_commercial,9334,ok,http://vama.org.vn/Data/upload/files/2016/Cover%20Letter%20Sales%20report%20-%20July%202016-%20VNese.pdf,bao gồm 17.514 xe du lịch; 9.334 xe thương mại và 1.156 xe chuyên dụng
+2016-07,market_passenger,17514,ok,http://vama.org.vn/Data/upload/files/2016/Cover%20Letter%20Sales%20report%20-%20July%202016-%20VNese.pdf,bao gồm 17.514 xe du lịch; 9.334 xe thương mại và 1.156 xe chuyên dụng
+2016-07,market_special,1156,ok,http://vama.org.vn/Data/upload/files/2016/Cover%20Letter%20Sales%20report%20-%20July%202016-%20VNese.pdf,bao gồm 17.514 xe du lịch; 9.334 xe thương mại và 1.156 xe chuyên dụng
+2016-07,market_total,28004,,http://vama.org.vn/Data/upload/files/2016/Cover%20Letter%20Sales%20report%20-%20July%202016-%20VNese.pdf,toàn thị trường đạt 28.004 xe
+2016-07,members_total,147814,,http://vama.org.vn/Data/upload/files/Document/Thang7-2016/VAMA%20report%20July%202016%20-%20Summary.pdf,"Total* 147,814"
+2016-08,market_cbu,6009,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/Cover%20Letter%20Sales%20report%20-%20Aug%202016-%20VNese.pdf,"nhập khẩu nguyên chiếc là xe, 6.009"
+2016-08,market_ckd,17531,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/Cover%20Letter%20Sales%20report%20-%20Aug%202016-%20VNese.pdf,lắp ráp trong nước đạt 17.531 xe
+2016-08,market_commercial,7547,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/Cover%20Letter%20Sales%20report%20-%20Aug%202016-%20VNese.pdf,bao gồm 15.033 xe du lịch; 7.547 xe thương mại và 960 xe chuyên dụng
+2016-08,market_passenger,15033,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/Cover%20Letter%20Sales%20report%20-%20Aug%202016-%20VNese.pdf,bao gồm 15.033 xe du lịch; 7.547 xe thương mại và 960 xe chuyên dụng
+2016-08,market_special,960,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/Cover%20Letter%20Sales%20report%20-%20Aug%202016-%20VNese.pdf,bao gồm 15.033 xe du lịch; 7.547 xe thương mại và 960 xe chuyên dụng
+2016-08,market_total,23540,,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/Cover%20Letter%20Sales%20report%20-%20Aug%202016-%20VNese.pdf,toàn thị trường đạt 23.540 xe
+2016-08,members_total,168821,,http://vama.org.vn/Data/upload/files/Document/Thang8-2016/VAMA%20report%20August%202016%20-%20Summary.pdf,"Total* 168,821"
+2016-09,market_cbu,5985,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/Cover%20Letter%20Sales%20report%20-%20September%202016-%20VNese.pdf,"nhập khẩu nguyên chiếc là xe, 5.985,"
+2016-09,market_ckd,20566,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/Cover%20Letter%20Sales%20report%20-%20September%202016-%20VNese.pdf,lắp ráp trong nước đạt 20.566 xe
+2016-09,market_commercial,9117,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/Cover%20Letter%20Sales%20report%20-%20September%202016-%20VNese.pdf,bao gồm 16.327 xe du lịch; 9.117 xe thương mại và 1.107 xe chuyên dụng
+2016-09,market_passenger,16327,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/Cover%20Letter%20Sales%20report%20-%20September%202016-%20VNese.pdf,bao gồm 16.327 xe du lịch; 9.117 xe thương mại và 1.107 xe chuyên dụng
+2016-09,market_special,1107,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/Cover%20Letter%20Sales%20report%20-%20September%202016-%20VNese.pdf,bao gồm 16.327 xe du lịch; 9.117 xe thương mại và 1.107 xe chuyên dụng
+2016-09,market_total,26551,,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/Cover%20Letter%20Sales%20report%20-%20September%202016-%20VNese.pdf,toàn thị trường đạt 26.551 xe
+2016-09,members_total,192951,,http://vama.org.vn/Data/upload/files/Document/Thang9-2016/VAMA%20report%20September%202016%20-%20Summary.pdf,"Total* 192,951"
+2016-10,market_cbu,7404,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/Cover%20Letter%20Sales%20report%20-%20October%202016-%20VNese.pdf,"nhập khẩu nguyên chiếc là xe, 7.404,"
+2016-10,market_ckd,20879,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/Cover%20Letter%20Sales%20report%20-%20October%202016-%20VNese.pdf,lắp ráp trong nước đạt 20.879 xe
+2016-10,market_commercial,8928,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/Cover%20Letter%20Sales%20report%20-%20October%202016-%20VNese.pdf,bao gồm 18.134 xe du lịch; 8.928 xe thương mại và 1.221 xe chuyên dụng
+2016-10,market_passenger,18134,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/Cover%20Letter%20Sales%20report%20-%20October%202016-%20VNese.pdf,bao gồm 18.134 xe du lịch; 8.928 xe thương mại và 1.221 xe chuyên dụng
+2016-10,market_special,1221,ok,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/Cover%20Letter%20Sales%20report%20-%20October%202016-%20VNese.pdf,bao gồm 18.134 xe du lịch; 8.928 xe thương mại và 1.221 xe chuyên dụng
+2016-10,market_total,28283,,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/Cover%20Letter%20Sales%20report%20-%20October%202016-%20VNese.pdf,toàn thị trường đạt 28.283 xe
+2016-10,members_total,217378,,http://vama.org.vn/Data/upload/files/Document/Thang10-2016/VAMA%20report%20October%202016%20-%20Summary.pdf,"Total* 217,378"
+2016-11,market_cbu,6481,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/Cover%20Letter%20Sales%20report%20-%20November%202016-%20VNese.pdf,"nhập khẩu nguyên chiếc là xe, 6.481,"
+2016-11,market_ckd,21961,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/Cover%20Letter%20Sales%20report%20-%20November%202016-%20VNese.pdf,lắp ráp trong nước đạt 21.961 xe
+2016-11,market_commercial,9296,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/Cover%20Letter%20Sales%20report%20-%20November%202016-%20VNese.pdf,bao gồm 18.016 xe du lịch; 9.296 xe thương mại và 1.130 xe chuyên dụng
+2016-11,market_passenger,18016,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/Cover%20Letter%20Sales%20report%20-%20November%202016-%20VNese.pdf,bao gồm 18.016 xe du lịch; 9.296 xe thương mại và 1.130 xe chuyên dụng
+2016-11,market_special,1130,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/Cover%20Letter%20Sales%20report%20-%20November%202016-%20VNese.pdf,bao gồm 18.016 xe du lịch; 9.296 xe thương mại và 1.130 xe chuyên dụng
+2016-11,market_total,28442,,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/Cover%20Letter%20Sales%20report%20-%20November%202016-%20VNese.pdf,toàn thị trường đạt 28.442 xe
+2016-11,members_total,243675,,http://vama.org.vn/Data/upload/files/Document/Thang11-2016/VAMA%20report%20November%202016%20-%20Summary.pdf,"Total* 243,675"
+2016-12,market_cbu,9730,ok,http://vama.org.vn/Data/upload/files/T12-2016/Cover%20Letter%20Sales%20report%20-%20December%202016-%20VNese.pdf,"nhập khẩu nguyên chiếc là xe, 9.730,"
+2016-12,market_ckd,23565,ok,http://vama.org.vn/Data/upload/files/T12-2016/Cover%20Letter%20Sales%20report%20-%20December%202016-%20VNese.pdf,lắp ráp trong nước đạt 23.565 xe
+2016-12,market_commercial,9376,ok,http://vama.org.vn/Data/upload/files/T12-2016/Cover%20Letter%20Sales%20report%20-%20December%202016-%20VNese.pdf,bao gồm 22.838 xe du lịch; 9.376 xe thương mại và 1.081 xe chuyên dụng
+2016-12,market_passenger,22838,ok,http://vama.org.vn/Data/upload/files/T12-2016/Cover%20Letter%20Sales%20report%20-%20December%202016-%20VNese.pdf,bao gồm 22.838 xe du lịch; 9.376 xe thương mại và 1.081 xe chuyên dụng
+2016-12,market_special,1081,ok,http://vama.org.vn/Data/upload/files/T12-2016/Cover%20Letter%20Sales%20report%20-%20December%202016-%20VNese.pdf,bao gồm 22.838 xe du lịch; 9.376 xe thương mại và 1.081 xe chuyên dụng
+2016-12,market_total,33295,,http://vama.org.vn/Data/upload/files/T12-2016/Cover%20Letter%20Sales%20report%20-%20December%202016-%20VNese.pdf,toàn thị trường đạt 33.295 xe
+2017-01,market_cbu,5965,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/Cover%20Letter%20Sales%20report%20-%20January%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 5.965
+2017-01,market_ckd,14267,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/Cover%20Letter%20Sales%20report%20-%20January%202017-%20VN.pdf,lắp ráp trong nước đạt 14.267 xe
+2017-01,market_commercial,5098,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/Cover%20Letter%20Sales%20report%20-%20January%202017-%20VN.pdf,bao gồm 14.749 xe du lịch; 5.098 xe thương mại và 385 xe chuyên dụng
+2017-01,market_passenger,14749,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/Cover%20Letter%20Sales%20report%20-%20January%202017-%20VN.pdf,bao gồm 14.749 xe du lịch; 5.098 xe thương mại và 385 xe chuyên dụng
+2017-01,market_special,385,ok,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/Cover%20Letter%20Sales%20report%20-%20January%202017-%20VN.pdf,bao gồm 14.749 xe du lịch; 5.098 xe thương mại và 385 xe chuyên dụng
+2017-01,market_total,20232,,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/Cover%20Letter%20Sales%20report%20-%20January%202017-%20VN.pdf,toàn thị trường đạt 20.232 xe
+2017-01,members_total,19613,,http://vama.org.vn/Data/upload/files/Document/Thang1-2017/VAMA%20report%20January%202017-Summary.pdf,"Total* 19,613"
+2017-02,market_cbu,3966,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/Cover%20Letter%20Sales%20report%20-%20Feb%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 3.966
+2017-02,market_ckd,13659,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/Cover%20Letter%20Sales%20report%20-%20Feb%202017-%20VN.pdf,lắp ráp trong nước đạt 13.659 xe
+2017-02,market_commercial,6346,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/Cover%20Letter%20Sales%20report%20-%20Feb%202017-%20VN.pdf,bao gồm 10.046 xe du lịch; 6.346 xe thương mại và 1.233 xe chuyên dụng
+2017-02,market_passenger,10046,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/Cover%20Letter%20Sales%20report%20-%20Feb%202017-%20VN.pdf,bao gồm 10.046 xe du lịch; 6.346 xe thương mại và 1.233 xe chuyên dụng
+2017-02,market_special,1233,ok,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/Cover%20Letter%20Sales%20report%20-%20Feb%202017-%20VN.pdf,bao gồm 10.046 xe du lịch; 6.346 xe thương mại và 1.233 xe chuyên dụng
+2017-02,market_total,17625,,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/Cover%20Letter%20Sales%20report%20-%20Feb%202017-%20VN.pdf,toàn thị trường đạt 17.625 xe
+2017-02,members_total,36773,,http://vama.org.vn/Data/upload/files/Document/Thang2-2017/VAMA%20report%20February%202017-Summary.pdf,"Total* 36,773"
+2017-03,market_cbu,8484,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/Cover%20Letter%20Sales%20report%20-%20Mar%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 8.484
+2017-03,market_ckd,18388,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/Cover%20Letter%20Sales%20report%20-%20Mar%202017-%20VN.pdf,lắp ráp trong nước đạt 18.388 xe
+2017-03,market_commercial,8278,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/Cover%20Letter%20Sales%20report%20-%20Mar%202017-%20VN.pdf,bao gồm 16.805 xe du lịch; 8.278 xe thương mại và 1.789 xe chuyên dụng
+2017-03,market_passenger,16805,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/Cover%20Letter%20Sales%20report%20-%20Mar%202017-%20VN.pdf,bao gồm 16.805 xe du lịch; 8.278 xe thương mại và 1.789 xe chuyên dụng
+2017-03,market_special,1789,ok,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/Cover%20Letter%20Sales%20report%20-%20Mar%202017-%20VN.pdf,bao gồm 16.805 xe du lịch; 8.278 xe thương mại và 1.789 xe chuyên dụng
+2017-03,market_total,26872,,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/Cover%20Letter%20Sales%20report%20-%20Mar%202017-%20VN.pdf,toàn thị trường đạt 26.872 xe
+2017-03,members_total,59565,,http://vama.org.vn/Data/upload/files/Document/Thang3-2017/VAMA%20report%20March%202017-Summary.pdf,"Total* 59,565"
+2017-04,market_cbu,5489,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/Cover%20Letter%20Sales%20report%20-%20Apr%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 5.489
+2017-04,market_ckd,16453,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/Cover%20Letter%20Sales%20report%20-%20Apr%202017-%20VN.pdf,lắp ráp trong nước đạt 16.453 xe
+2017-04,market_commercial,9562,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/Cover%20Letter%20Sales%20report%20-%20Apr%202017-%20VN.pdf,bao gồm 10.705 xe du lịch; 9.562 xe thương mại và 1.675 xe chuyên dụng
+2017-04,market_passenger,10705,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/Cover%20Letter%20Sales%20report%20-%20Apr%202017-%20VN.pdf,bao gồm 10.705 xe du lịch; 9.562 xe thương mại và 1.675 xe chuyên dụng
+2017-04,market_special,1675,ok,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/Cover%20Letter%20Sales%20report%20-%20Apr%202017-%20VN.pdf,bao gồm 10.705 xe du lịch; 9.562 xe thương mại và 1.675 xe chuyên dụng
+2017-04,market_total,21942,,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/Cover%20Letter%20Sales%20report%20-%20Apr%202017-%20VN.pdf,toàn thị trường đạt 21.942 xe
+2017-04,members_total,80908,,http://vama.org.vn/Data/upload/files/Document/Thang4-2017/VAMA%20report%20April%202017%20-%20Summary.pdf,"Total* 80,908"
+2017-05,market_cbu,6576,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/Cover%20Letter%20Sales%20report%20-%20May%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 6.576
+2017-05,market_ckd,16656,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/Cover%20Letter%20Sales%20report%20-%20May%202017-%20VN.pdf,lắp ráp trong nước đạt 16.656 xe
+2017-05,market_commercial,9005,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/Cover%20Letter%20Sales%20report%20-%20May%202017-%20VN.pdf,bao gồm 12.915 xe du lịch; 9.005 xe thương mại và 1.312 xe chuyên dụng
+2017-05,market_passenger,12915,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/Cover%20Letter%20Sales%20report%20-%20May%202017-%20VN.pdf,bao gồm 12.915 xe du lịch; 9.005 xe thương mại và 1.312 xe chuyên dụng
+2017-05,market_special,1312,ok,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/Cover%20Letter%20Sales%20report%20-%20May%202017-%20VN.pdf,bao gồm 12.915 xe du lịch; 9.005 xe thương mại và 1.312 xe chuyên dụng
+2017-05,market_total,23232,,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/Cover%20Letter%20Sales%20report%20-%20May%202017-%20VN.pdf,toàn thị trường đạt 23.232 xe
+2017-05,members_total,102737,,http://vama.org.vn/Data/upload/files/Document/Thang5-2017-new/VAMA%20report%20May%202017-%20Summary.pdf,"Total* 102,737"
+2017-06,market_cbu,7085,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/Cover%20Letter%20Sales%20report%20-%20June%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 7.085
+2017-06,market_ckd,17280,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/Cover%20Letter%20Sales%20report%20-%20June%202017-%20VN.pdf,lắp ráp trong nước đạt 17.280 xe
+2017-06,market_commercial,9137,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/Cover%20Letter%20Sales%20report%20-%20June%202017-%20VN.pdf,bao gồm 14.179 xe du lịch; 9.137 xe thương mại và 1.049 xe chuyên dụng
+2017-06,market_passenger,14179,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/Cover%20Letter%20Sales%20report%20-%20June%202017-%20VN.pdf,bao gồm 14.179 xe du lịch; 9.137 xe thương mại và 1.049 xe chuyên dụng
+2017-06,market_special,1049,ok,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/Cover%20Letter%20Sales%20report%20-%20June%202017-%20VN.pdf,bao gồm 14.179 xe du lịch; 9.137 xe thương mại và 1.049 xe chuyên dụng
+2017-06,market_total,24365,,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/Cover%20Letter%20Sales%20report%20-%20June%202017-%20VN.pdf,toàn thị trường đạt 24.365 xe
+2017-06,members_total,125487,,http://vama.org.vn/Data/upload/files/Document/Thang6-2017-new/VAMA%20report%20June%202017%20-%20Summary.pdf,"Total* 125,487"
+2017-07,market_cbu,5883,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/Cover%20Letter%20Sales%20report%20-%20July%202017-%20VN%20-%20Updated.pdf,nhập khẩu nguyên chiếc là 5.883
+2017-07,market_ckd,14779,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/Cover%20Letter%20Sales%20report%20-%20July%202017-%20VN%20-%20Updated.pdf,lắp ráp trong nước đạt 14.779 xe
+2017-07,market_commercial,8489,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/Cover%20Letter%20Sales%20report%20-%20July%202017-%20VN%20-%20Updated.pdf,bao gồm 11.195 xe du lịch; 8.489 xe thương mại và 978 xe chuyên dụng
+2017-07,market_passenger,11195,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/Cover%20Letter%20Sales%20report%20-%20July%202017-%20VN%20-%20Updated.pdf,bao gồm 11.195 xe du lịch; 8.489 xe thương mại và 978 xe chuyên dụng
+2017-07,market_special,978,ok,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/Cover%20Letter%20Sales%20report%20-%20July%202017-%20VN%20-%20Updated.pdf,bao gồm 11.195 xe du lịch; 8.489 xe thương mại và 978 xe chuyên dụng
+2017-07,market_total,20662,,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/Cover%20Letter%20Sales%20report%20-%20July%202017-%20VN%20-%20Updated.pdf,toàn thị trường đạt 20.662 xe
+2017-07,members_total,144840,,http://vama.org.vn/Data/upload/files/Document/Thang7-2017-new/VAMA%20report%20July%202017%20-%20Summary.pdf,"Total* 144,840"
+2017-08,market_cbu,6605,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/Cover%20Letter%20Sales%20report%20-%20August%202017-%20VN.pdf,nhập khẩu nguyên chiếc là 6.605
+2017-08,market_ckd,15494,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/Cover%20Letter%20Sales%20report%20-%20August%202017-%20VN.pdf,lắp ráp trong nước đạt 15.494 xe
+2017-08,market_commercial,8687,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/Cover%20Letter%20Sales%20report%20-%20August%202017-%20VN.pdf,bao gồm 12.568 xe du lịch; 8.687 xe thương mại và 844 xe chuyên dụng
+2017-08,market_passenger,12568,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/Cover%20Letter%20Sales%20report%20-%20August%202017-%20VN.pdf,bao gồm 12.568 xe du lịch; 8.687 xe thương mại và 844 xe chuyên dụng
+2017-08,market_special,844,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/Cover%20Letter%20Sales%20report%20-%20August%202017-%20VN.pdf,bao gồm 12.568 xe du lịch; 8.687 xe thương mại và 844 xe chuyên dụng
+2017-08,market_total,22099,,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/Cover%20Letter%20Sales%20report%20-%20August%202017-%20VN.pdf,toàn thị trường đạt 22.099 xe
+2017-08,members_total,165586,,http://vama.org.vn/Data/upload/files/Document/Thang8-2017-new/VAMA%20report%20August%202017%20-%20Summary.pdf,"Total* 165,586"
+2017-09,market_cbu,6477,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/Cover%20Letter%20Sales%20report%20-%20September%202017-%20VIE.pdf,nhập khẩu nguyên chiếc là 6.477
+2017-09,market_ckd,14739,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/Cover%20Letter%20Sales%20report%20-%20September%202017-%20VIE.pdf,lắp ráp trong nước đạt 14.739 xe
+2017-09,market_commercial,8700,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/Cover%20Letter%20Sales%20report%20-%20September%202017-%20VIE.pdf,bao gồm 11.637 xe du lịch; 8.700 xe thương mại và 879 xe chuyên dụng
+2017-09,market_passenger,11637,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/Cover%20Letter%20Sales%20report%20-%20September%202017-%20VIE.pdf,bao gồm 11.637 xe du lịch; 8.700 xe thương mại và 879 xe chuyên dụng
+2017-09,market_special,879,ok,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/Cover%20Letter%20Sales%20report%20-%20September%202017-%20VIE.pdf,bao gồm 11.637 xe du lịch; 8.700 xe thương mại và 879 xe chuyên dụng
+2017-09,market_total,21216,,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/Cover%20Letter%20Sales%20report%20-%20September%202017-%20VIE.pdf,toàn thị trường đạt 21.216 xe
+2017-09,members_total,184843,,http://vama.org.vn/Data/upload/files/Document/Thang9-2017/VAMA%20report%20September%202017%20-%20Summary.pdf,"Total* 184,843"
+2017-10,members_total,204999,,http://vama.org.vn/Data/upload/files/Document/Thang10-2017/VAMA%20report%20October%202017-%20Summary.pdf,"Total* 204,999"
+2017-11,market_cbu,7055,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/Cover%20Letter%20Sales%20report%20-%20October%202017-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.055
+2017-11,market_ckd,17697,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/Cover%20Letter%20Sales%20report%20-%20October%202017-%20VIE.pdf,lắp ráp trong nước đạt 17.697 xe
+2017-11,market_commercial,10513,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/Cover%20Letter%20Sales%20report%20-%20October%202017-%20VIE.pdf,bao gồm 12.774 xe du lịch; 10.513 xe thương mại và 1.465 xe chuyên dụng
+2017-11,market_passenger,12774,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/Cover%20Letter%20Sales%20report%20-%20October%202017-%20VIE.pdf,bao gồm 12.774 xe du lịch; 10.513 xe thương mại và 1.465 xe chuyên dụng
+2017-11,market_special,1465,ok,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/Cover%20Letter%20Sales%20report%20-%20October%202017-%20VIE.pdf,bao gồm 12.774 xe du lịch; 10.513 xe thương mại và 1.465 xe chuyên dụng
+2017-11,market_total,24752,,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/Cover%20Letter%20Sales%20report%20-%20October%202017-%20VIE.pdf,toàn thị trường đạt 24.752 xe
+2017-11,members_total,226661,,http://vama.org.vn/Data/upload/files/Document/Thang11-2017/VAMA%20report%20November%202017%20-%20Summary.pdf,"Total* 226,661"
+2017-12,market_cbu,7835,ok,http://vama.org.vn/Data/upload/files/T12-2017/Cover%20Letter%20Sales%20report%20-%20December%202017-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.835
+2017-12,market_ckd,20047,ok,http://vama.org.vn/Data/upload/files/T12-2017/Cover%20Letter%20Sales%20report%20-%20December%202017-%20VIE.pdf,lắp ráp trong nước đạt 20.047 xe
+2017-12,market_commercial,11893,ok,http://vama.org.vn/Data/upload/files/T12-2017/Cover%20Letter%20Sales%20report%20-%20December%202017-%20VIE.pdf,bao gồm 14.621 xe du lịch; 11.893 xe thương mại và 1.368 xe chuyên dụng
+2017-12,market_passenger,14621,ok,http://vama.org.vn/Data/upload/files/T12-2017/Cover%20Letter%20Sales%20report%20-%20December%202017-%20VIE.pdf,bao gồm 14.621 xe du lịch; 11.893 xe thương mại và 1.368 xe chuyên dụng
+2017-12,market_special,1368,ok,http://vama.org.vn/Data/upload/files/T12-2017/Cover%20Letter%20Sales%20report%20-%20December%202017-%20VIE.pdf,bao gồm 14.621 xe du lịch; 11.893 xe thương mại và 1.368 xe chuyên dụng
+2017-12,market_total,27882,,http://vama.org.vn/Data/upload/files/T12-2017/Cover%20Letter%20Sales%20report%20-%20December%202017-%20VIE.pdf,toàn thị trường đạt 27.882 xe
+2018-01,market_cbu,5451,ok,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/Cover%20Letter%20Sales%20report%20-%20January%202018-%20VIE.pdf,nhập khẩu nguyên chiếc là 5.451
+2018-01,market_ckd,20586,ok,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/Cover%20Letter%20Sales%20report%20-%20January%202018-%20VIE.pdf,lắp ráp trong nước đạt 20.586 xe
+2018-01,market_commercial,7363,ok,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/Cover%20Letter%20Sales%20report%20-%20January%202018-%20VIE.pdf,bao gồm 18.371 xe du lịch; 7.363 xe thương mại và 303 xe chuyên dụng
+2018-01,market_passenger,18371,ok,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/Cover%20Letter%20Sales%20report%20-%20January%202018-%20VIE.pdf,bao gồm 18.371 xe du lịch; 7.363 xe thương mại và 303 xe chuyên dụng
+2018-01,market_special,303,ok,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/Cover%20Letter%20Sales%20report%20-%20January%202018-%20VIE.pdf,bao gồm 18.371 xe du lịch; 7.363 xe thương mại và 303 xe chuyên dụng
+2018-01,market_total,26037,,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/Cover%20Letter%20Sales%20report%20-%20January%202018-%20VIE.pdf,toàn thị trường đạt 26.037 xe
+2018-01,members_total,25381,,http://vama.org.vn/Data/upload/files/Document/Thang01-2018/VAMA%20report%20January%202018%20-%20Summary.pdf,"Total* 25,381"
+2018-02,market_cbu,1708,ok,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/Cover%20Letter%20Sales%20report%20-%20Feb%202018-%20VIE.pdf,nhập khẩu nguyên chiếc là 1.708
+2018-02,market_ckd,10686,ok,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/Cover%20Letter%20Sales%20report%20-%20Feb%202018-%20VIE.pdf,lắp ráp trong nước đạt 10.686 xe
+2018-02,market_commercial,3324,ok,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/Cover%20Letter%20Sales%20report%20-%20Feb%202018-%20VIE.pdf,bao gồm 8.660 xe du lịch; 3.324 xe thương mại và 410 xe chuyên dụng
+2018-02,market_passenger,8660,ok,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/Cover%20Letter%20Sales%20report%20-%20Feb%202018-%20VIE.pdf,bao gồm 8.660 xe du lịch; 3.324 xe thương mại và 410 xe chuyên dụng
+2018-02,market_special,410,ok,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/Cover%20Letter%20Sales%20report%20-%20Feb%202018-%20VIE.pdf,bao gồm 8.660 xe du lịch; 3.324 xe thương mại và 410 xe chuyên dụng
+2018-02,market_total,12394,,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/Cover%20Letter%20Sales%20report%20-%20Feb%202018-%20VIE.pdf,toàn thị trường đạt 12.394 xe
+2018-02,members_total,37602,,http://vama.org.vn/Data/upload/files/Document/Thang02-2018/VAMA%20report%20Feb%202018%20-%20Summary.pdf,"Total* 37,602"
+2018-03,market_cbu,2350,ok,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/Cover%20Letter%20Sales%20report%20-%20Mar%202018%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 2.350
+2018-03,market_ckd,18777,ok,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/Cover%20Letter%20Sales%20report%20-%20Mar%202018%20-%20VIE.pdf,lắp ráp trong nước đạt 18.777 xe
+2018-03,market_commercial,6949,ok,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/Cover%20Letter%20Sales%20report%20-%20Mar%202018%20-%20VIE.pdf,bao gồm 12.858 xe du lịch; 6.949 xe thương mại và 1.320 xe chuyên dụng
+2018-03,market_passenger,12858,ok,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/Cover%20Letter%20Sales%20report%20-%20Mar%202018%20-%20VIE.pdf,bao gồm 12.858 xe du lịch; 6.949 xe thương mại và 1.320 xe chuyên dụng
+2018-03,market_special,1320,ok,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/Cover%20Letter%20Sales%20report%20-%20Mar%202018%20-%20VIE.pdf,bao gồm 12.858 xe du lịch; 6.949 xe thương mại và 1.320 xe chuyên dụng
+2018-03,market_total,21127,,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/Cover%20Letter%20Sales%20report%20-%20Mar%202018%20-%20VIE.pdf,toàn thị trường đạt 21.127 xe
+2018-03,members_total,20956,,http://vama.org.vn/Data/upload/files/Document/Thang03-2018/VAMA%20report%20Mar%202018%20-%20Summary.pdf,"Total* 20,956"
+2018-04,market_cbu,3213,ok,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/Cover%20Letter%20Sales%20report%20-%20April%202018%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 3.213
+2018-04,market_ckd,17910,ok,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/Cover%20Letter%20Sales%20report%20-%20April%202018%20-%20VIE.pdf,lắp ráp trong nước đạt 17.910 xe
+2018-04,market_commercial,6357,ok,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/Cover%20Letter%20Sales%20report%20-%20April%202018%20-%20VIE.pdf,bao gồm 13.549 xe du lịch; 6.357 xe thương mại và 1.217 xe chuyên dụng
+2018-04,market_passenger,13549,ok,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/Cover%20Letter%20Sales%20report%20-%20April%202018%20-%20VIE.pdf,bao gồm 13.549 xe du lịch; 6.357 xe thương mại và 1.217 xe chuyên dụng
+2018-04,market_special,1217,ok,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/Cover%20Letter%20Sales%20report%20-%20April%202018%20-%20VIE.pdf,bao gồm 13.549 xe du lịch; 6.357 xe thương mại và 1.217 xe chuyên dụng
+2018-04,market_total,21123,,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/Cover%20Letter%20Sales%20report%20-%20April%202018%20-%20VIE.pdf,toàn thị trường đạt 21.123 xe
+2018-04,members_total,20557,,http://vama.org.vn/Data/upload/files/Document/Thang04-2018/VAMA%20report%20April%202018%20-%20Summary.pdf,"Total* 20,557"
+2018-05,market_cbu,3598,ok,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/Cover%20Letter%20Sales%20report%20-%20May%202018%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 3.598
+2018-05,market_ckd,19467,ok,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/Cover%20Letter%20Sales%20report%20-%20May%202018%20-%20VIE.pdf,lắp ráp trong nước đạt 19.467 xe
+2018-05,market_commercial,6890,ok,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/Cover%20Letter%20Sales%20report%20-%20May%202018%20-%20VIE.pdf,bao gồm 15.397 xe du lịch; 6.890 xe thương mại và 778 xe chuyên dụng
+2018-05,market_passenger,15397,ok,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/Cover%20Letter%20Sales%20report%20-%20May%202018%20-%20VIE.pdf,bao gồm 15.397 xe du lịch; 6.890 xe thương mại và 778 xe chuyên dụng
+2018-05,market_special,778,ok,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/Cover%20Letter%20Sales%20report%20-%20May%202018%20-%20VIE.pdf,bao gồm 15.397 xe du lịch; 6.890 xe thương mại và 778 xe chuyên dụng
+2018-05,market_total,23065,,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/Cover%20Letter%20Sales%20report%20-%20May%202018%20-%20VIE.pdf,toàn thị trường đạt 23.065 xe
+2018-05,members_total,101489,,http://vama.org.vn/Data/upload/files/Document/Thang-05-2018/VAMA%20report%20May%202018%20-%20Summary.pdf,"Total* 101,489"
+2018-06,market_cbu,2719,ok,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/Cover%20Letter%20Sales%20report%20-%20June%202018%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 2.719
+2018-06,market_ckd,19194,ok,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/Cover%20Letter%20Sales%20report%20-%20June%202018%20-%20VIE.pdf,lắp ráp trong nước đạt 19.194 xe
+2018-06,market_commercial,6281,ok,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/Cover%20Letter%20Sales%20report%20-%20June%202018%20-%20VIE.pdf,bao gồm 15.185 xe du lịch; 6.281 xe thương mại và 447 xe chuyên dụng
+2018-06,market_passenger,15185,ok,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/Cover%20Letter%20Sales%20report%20-%20June%202018%20-%20VIE.pdf,bao gồm 15.185 xe du lịch; 6.281 xe thương mại và 447 xe chuyên dụng
+2018-06,market_special,447,ok,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/Cover%20Letter%20Sales%20report%20-%20June%202018%20-%20VIE.pdf,bao gồm 15.185 xe du lịch; 6.281 xe thương mại và 447 xe chuyên dụng
+2018-06,market_total,21913,,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/Cover%20Letter%20Sales%20report%20-%20June%202018%20-%20VIE.pdf,toàn thị trường đạt 21.913 xe
+2018-06,members_total,123060,,http://vama.org.vn/Data/upload/files/Document/Thang-06-2018/VAMA%20report%20June%202018%20-%20Summary.pdf,"Total* 123,060"
+2018-07,market_cbu,3373,ok,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/Cover%20Letter%20Sales%20report%20-%20July2018%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 3.373
+2018-07,market_ckd,18093,ok,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/Cover%20Letter%20Sales%20report%20-%20July2018%20-%20VIE.pdf,lắp ráp trong nước đạt 18.093 xe
+2018-07,market_commercial,6948,ok,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/Cover%20Letter%20Sales%20report%20-%20July2018%20-%20VIE.pdf,bao gồm 14.124 xe du lịch; 6.948 xe thương mại và 394 xe chuyên dụng
+2018-07,market_passenger,14124,ok,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/Cover%20Letter%20Sales%20report%20-%20July2018%20-%20VIE.pdf,bao gồm 14.124 xe du lịch; 6.948 xe thương mại và 394 xe chuyên dụng
+2018-07,market_special,394,ok,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/Cover%20Letter%20Sales%20report%20-%20July2018%20-%20VIE.pdf,bao gồm 14.124 xe du lịch; 6.948 xe thương mại và 394 xe chuyên dụng
+2018-07,market_total,21466,,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/Cover%20Letter%20Sales%20report%20-%20July2018%20-%20VIE.pdf,toàn thị trường đạt 21.466 xe
+2018-07,members_total,143104,,http://vama.org.vn/Data/upload/files/Document/Thang-07-2018/VAMA%20report%20July%202018%20-%20Summary.pdf,"Total* 143,104"
+2018-09,members_total,186422,,http://vama.org.vn/Data/upload/files/Thang92018/VAMA%20report%20September%202018%20-%20Summary.pdf,"Total* 186,422"
+2018-12,market_cbu,12827,ok,http://vama.org.vn/Data/upload/files/T12-2018/Cover%20Letter%20Sales%20report%20-%20December%202018%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.827
+2018-12,market_ckd,21407,ok,http://vama.org.vn/Data/upload/files/T12-2018/Cover%20Letter%20Sales%20report%20-%20December%202018%20-%20VIE.pdf,lắp ráp trong nước đạt 21.407 xe
+2018-12,market_commercial,9745,ok,http://vama.org.vn/Data/upload/files/T12-2018/Cover%20Letter%20Sales%20report%20-%20December%202018%20-%20VIE.pdf,bao gồm 23.984 xe du lịch; 9.745 xe thương mại và 505 xe chuyên dụng
+2018-12,market_passenger,23984,ok,http://vama.org.vn/Data/upload/files/T12-2018/Cover%20Letter%20Sales%20report%20-%20December%202018%20-%20VIE.pdf,bao gồm 23.984 xe du lịch; 9.745 xe thương mại và 505 xe chuyên dụng
+2018-12,market_special,505,ok,http://vama.org.vn/Data/upload/files/T12-2018/Cover%20Letter%20Sales%20report%20-%20December%202018%20-%20VIE.pdf,bao gồm 23.984 xe du lịch; 9.745 xe thương mại và 505 xe chuyên dụng
+2018-12,market_total,34234,,http://vama.org.vn/Data/upload/files/T12-2018/Cover%20Letter%20Sales%20report%20-%20December%202018%20-%20VIE.pdf,toàn thị trường đạt 34.234 xe
+2019-01,members_total,31789,,http://vama.org.vn/Data/upload/files/Document/T1-2019/VAMA%20sales%20report%20January%202019%20-%20Summary.pdf,"Total* 31,789"
+2019-02,market_cbu,5458,ok,http://vama.org.vn/Data/upload/files/Document/T2-2019/Cover%20Letter%20Sales%20report%20-%20February%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 5.458
+2019-02,market_ckd,7685,ok,http://vama.org.vn/Data/upload/files/Document/T2-2019/Cover%20Letter%20Sales%20report%20-%20February%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 7.685 xe
+2019-02,market_commercial,3810,ok,http://vama.org.vn/Data/upload/files/Document/T2-2019/Cover%20Letter%20Sales%20report%20-%20February%202019%20-%20VIE.pdf,bao gồm 9.157 xe du lịch; 3.810 xe thương mại và 176 xe chuyên dụng
+2019-02,market_passenger,9157,ok,http://vama.org.vn/Data/upload/files/Document/T2-2019/Cover%20Letter%20Sales%20report%20-%20February%202019%20-%20VIE.pdf,bao gồm 9.157 xe du lịch; 3.810 xe thương mại và 176 xe chuyên dụng
+2019-02,market_special,176,ok,http://vama.org.vn/Data/upload/files/Document/T2-2019/Cover%20Letter%20Sales%20report%20-%20February%202019%20-%20VIE.pdf,bao gồm 9.157 xe du lịch; 3.810 xe thương mại và 176 xe chuyên dụng
+2019-02,market_total,13143,,http://vama.org.vn/Data/upload/files/Document/T2-2019/Cover%20Letter%20Sales%20report%20-%20February%202019%20-%20VIE.pdf,"toàn thị trường đạt 13,143 xe"
+2019-03,market_cbu,12539,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20March%202019%20-%20VIE.pdf,"nhập khẩu nguyên chiếc là 12,539"
+2019-03,market_ckd,19769,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20March%202019%20-%20VIE.pdf,"lắp ráp trong nước đạt 19,769 xe"
+2019-03,market_commercial,8917,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20March%202019%20-%20VIE.pdf,"bao gồm 22,528 xe du lịch; 8,917 xe thương mại và 863 xe chuyên dụng"
+2019-03,market_passenger,22528,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20March%202019%20-%20VIE.pdf,"bao gồm 22,528 xe du lịch; 8,917 xe thương mại và 863 xe chuyên dụng"
+2019-03,market_special,863,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20March%202019%20-%20VIE.pdf,"bao gồm 22,528 xe du lịch; 8,917 xe thương mại và 863 xe chuyên dụng"
+2019-03,market_total,32308,,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20March%202019%20-%20VIE.pdf,"toàn thị trường đạt 32,308 xe"
+2019-03,members_total,73297,,http://vama.org.vn/Data/upload/files/2019/VAMA%20sales%20report%20March%202019%20-%20Summary.pdf,"Total* 73,297"
+2019-04,market_cbu,6947,fail,http://vama.org.vn/Data/upload/files/Document/T4-2019/Cover%20Letter%20Sales%20report%20-%20April%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 6.947
+2019-04,market_ckd,14047,fail,http://vama.org.vn/Data/upload/files/Document/T4-2019/Cover%20Letter%20Sales%20report%20-%20April%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 14.047 xe
+2019-04,market_commercial,6079,ok,http://vama.org.vn/Data/upload/files/Document/T4-2019/Cover%20Letter%20Sales%20report%20-%20April%202019%20-%20VIE.pdf,bao gồm 14.362 xe du lịch; 6.079 xe thương mại và 580 xe chuyên dụng
+2019-04,market_passenger,14362,ok,http://vama.org.vn/Data/upload/files/Document/T4-2019/Cover%20Letter%20Sales%20report%20-%20April%202019%20-%20VIE.pdf,bao gồm 14.362 xe du lịch; 6.079 xe thương mại và 580 xe chuyên dụng
+2019-04,market_special,580,ok,http://vama.org.vn/Data/upload/files/Document/T4-2019/Cover%20Letter%20Sales%20report%20-%20April%202019%20-%20VIE.pdf,bao gồm 14.362 xe du lịch; 6.079 xe thương mại và 580 xe chuyên dụng
+2019-04,market_total,21021,,http://vama.org.vn/Data/upload/files/Document/T4-2019/Cover%20Letter%20Sales%20report%20-%20April%202019%20-%20VIE.pdf,toàn thị trường đạt 21.021 xe
+2019-04,members_total,93403,,http://vama.org.vn/Data/upload/files/Document/T4-2019/VAMA%20sales%20report%20April%202019%20-%20Summary.pdf,"Total* 93,403"
+2019-05,market_cbu,12211,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20May%202019%20-%20VIE%20-%20Revised.pdf,nhập khẩu nguyên chiếc là 12.211
+2019-05,market_ckd,15269,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20May%202019%20-%20VIE%20-%20Revised.pdf,lắp ráp trong nước đạt 15.269 xe
+2019-05,market_commercial,7345,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20May%202019%20-%20VIE%20-%20Revised.pdf,bao gồm 19.624 xe du lịch; 7.345 xe thương mại và 511 xe chuyên dụng
+2019-05,market_passenger,19624,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20May%202019%20-%20VIE%20-%20Revised.pdf,bao gồm 19.624 xe du lịch; 7.345 xe thương mại và 511 xe chuyên dụng
+2019-05,market_special,511,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20May%202019%20-%20VIE%20-%20Revised.pdf,bao gồm 19.624 xe du lịch; 7.345 xe thương mại và 511 xe chuyên dụng
+2019-05,market_total,27480,,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20May%202019%20-%20VIE%20-%20Revised.pdf,toàn thị trường đạt 27.480 xe
+2019-06,market_cbu,11358,ok,http://vama.org.vn/Data/upload/files/Document/T6-2019-bo-sung/Cover%20Letter%20Sales%20report%20-%20June%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 11.358
+2019-06,market_ckd,16162,ok,http://vama.org.vn/Data/upload/files/Document/T6-2019-bo-sung/Cover%20Letter%20Sales%20report%20-%20June%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 16.162 xe
+2019-06,market_commercial,6649,ok,http://vama.org.vn/Data/upload/files/Document/T6-2019-bo-sung/Cover%20Letter%20Sales%20report%20-%20June%202019%20-%20VIE.pdf,bao gồm 20.287 xe du lịch; 6.649 xe thương mại và 584 xe chuyên dụng
+2019-06,market_passenger,20287,ok,http://vama.org.vn/Data/upload/files/Document/T6-2019-bo-sung/Cover%20Letter%20Sales%20report%20-%20June%202019%20-%20VIE.pdf,bao gồm 20.287 xe du lịch; 6.649 xe thương mại và 584 xe chuyên dụng
+2019-06,market_special,584,ok,http://vama.org.vn/Data/upload/files/Document/T6-2019-bo-sung/Cover%20Letter%20Sales%20report%20-%20June%202019%20-%20VIE.pdf,bao gồm 20.287 xe du lịch; 6.649 xe thương mại và 584 xe chuyên dụng
+2019-06,market_total,27520,,http://vama.org.vn/Data/upload/files/Document/T6-2019-bo-sung/Cover%20Letter%20Sales%20report%20-%20June%202019%20-%20VIE.pdf,toàn thị trường đạt 27.520 xe
+2019-06,members_total,145811,,http://vama.org.vn/Data/upload/files/2019/Thang6-2019/VAMA%20sales%20report%20June%202019%20-%20Summary(1).pdf,"Total* 145,811"
+2019-07,market_cbu,11391,ok,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/Cover%20Letter%20Sales%20report%20-%20July%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 11.391
+2019-07,market_ckd,15275,ok,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/Cover%20Letter%20Sales%20report%20-%20July%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 15.275 xe
+2019-07,market_commercial,6812,ok,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/Cover%20Letter%20Sales%20report%20-%20July%202019%20-%20VIE.pdf,bao gồm 19.394 xe du lịch; 6.812 xe thương mại và 460 xe chuyên dụng
+2019-07,market_passenger,19394,ok,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/Cover%20Letter%20Sales%20report%20-%20July%202019%20-%20VIE.pdf,bao gồm 19.394 xe du lịch; 6.812 xe thương mại và 460 xe chuyên dụng
+2019-07,market_special,460,ok,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/Cover%20Letter%20Sales%20report%20-%20July%202019%20-%20VIE.pdf,bao gồm 19.394 xe du lịch; 6.812 xe thương mại và 460 xe chuyên dụng
+2019-07,market_total,26666,,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/Cover%20Letter%20Sales%20report%20-%20July%202019%20-%20VIE.pdf,toàn thị trường đạt 26.666 xe
+2019-07,members_total,171640,,http://vama.org.vn/Data/upload/files/2019/Thang7-2019/VAMA%20sales%20report%20July%202019%20-%20Summary.pdf,"Total* 171,640"
+2019-08,market_cbu,8889,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/Cover%20Letter%20Sales%20report%20-%20August%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.889
+2019-08,market_ckd,12594,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/Cover%20Letter%20Sales%20report%20-%20August%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 12.594 xe
+2019-08,market_commercial,5964,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/Cover%20Letter%20Sales%20report%20-%20August%202019%20-%20VIE.pdf,bao gồm 15.228 xe du lịch; 5.964 xe thương mại và 291 xe chuyên dụng
+2019-08,market_passenger,15228,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/Cover%20Letter%20Sales%20report%20-%20August%202019%20-%20VIE.pdf,bao gồm 15.228 xe du lịch; 5.964 xe thương mại và 291 xe chuyên dụng
+2019-08,market_special,291,ok,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/Cover%20Letter%20Sales%20report%20-%20August%202019%20-%20VIE.pdf,bao gồm 15.228 xe du lịch; 5.964 xe thương mại và 291 xe chuyên dụng
+2019-08,market_total,21483,,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/Cover%20Letter%20Sales%20report%20-%20August%202019%20-%20VIE.pdf,toàn thị trường đạt 21.483 xe
+2019-08,members_total,192147,,http://vama.org.vn/Data/upload/files/Document/Thang8-2019/VAMA%20sales%20report%20August%202019%20-%20Summary.pdf,"Total* 192,147"
+2019-09,members_total,219205,,http://vama.org.vn/Data/upload/files/2019/Thang9-2019/VAMA%20sales%20report%20September%202019%20-%20Summary.pdf,"Total* 219,205"
+2019-10,market_cbu,12542,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20October%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.542
+2019-10,market_ckd,16406,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20October%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 16.406 xe
+2019-10,market_commercial,7228,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20October%202019%20-%20VIE.pdf,bao gồm 21.355 xe du lịch; 7.228 xe thương mại và 365 xe chuyên dụng
+2019-10,market_passenger,21355,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20October%202019%20-%20VIE.pdf,bao gồm 21.355 xe du lịch; 7.228 xe thương mại và 365 xe chuyên dụng
+2019-10,market_special,365,ok,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20October%202019%20-%20VIE.pdf,bao gồm 21.355 xe du lịch; 7.228 xe thương mại và 365 xe chuyên dụng
+2019-10,market_total,28948,,http://vama.org.vn/Data/upload/files/2019/Cover%20Letter%20Sales%20report%20-%20October%202019%20-%20VIE.pdf,toàn thị trường đạt 28.948 xe
+2019-10,members_total,246708,,http://vama.org.vn/Data/upload/files/2019/Thang10-2019/VAMA%20sales%20report%20October%202019%20-%20Summary.pdf,"Total* 246,708"
+2019-11,market_cbu,13251,ok,http://vama.org.vn/Data/upload/files/2019/Thang-11/Cover%20Letter%20Sales%20report%20-%20November%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.251
+2019-11,market_ckd,16595,ok,http://vama.org.vn/Data/upload/files/2019/Thang-11/Cover%20Letter%20Sales%20report%20-%20November%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 16.595 xe
+2019-11,market_commercial,7203,ok,http://vama.org.vn/Data/upload/files/2019/Thang-11/Cover%20Letter%20Sales%20report%20-%20November%202019%20-%20VIE.pdf,bao gồm 22.312 xe du lịch; 7.203 xe thương mại và 331 xe chuyên dụng
+2019-11,market_passenger,22312,ok,http://vama.org.vn/Data/upload/files/2019/Thang-11/Cover%20Letter%20Sales%20report%20-%20November%202019%20-%20VIE.pdf,bao gồm 22.312 xe du lịch; 7.203 xe thương mại và 331 xe chuyên dụng
+2019-11,market_special,331,ok,http://vama.org.vn/Data/upload/files/2019/Thang-11/Cover%20Letter%20Sales%20report%20-%20November%202019%20-%20VIE.pdf,bao gồm 22.312 xe du lịch; 7.203 xe thương mại và 331 xe chuyên dụng
+2019-11,market_total,29846,,http://vama.org.vn/Data/upload/files/2019/Thang-11/Cover%20Letter%20Sales%20report%20-%20November%202019%20-%20VIE.pdf,toàn thị trường đạt 29.846 xe
+2019-11,members_total,274613,,http://vama.org.vn/Data/upload/files/2019/Thang-11/VAMA%20sales%20report%20November%202019%20-%20Summary.pdf,"Total* 274,613"
+2019-12,market_cbu,13459,ok,http://vama.org.vn/Data/upload/files/2019/Thang-12/Cover%20Letter%20Sales%20report%20-%20December%202019%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.459
+2019-12,market_ckd,19700,ok,http://vama.org.vn/Data/upload/files/2019/Thang-12/Cover%20Letter%20Sales%20report%20-%20December%202019%20-%20VIE.pdf,lắp ráp trong nước đạt 19.700 xe
+2019-12,market_commercial,7959,ok,http://vama.org.vn/Data/upload/files/2019/Thang-12/Cover%20Letter%20Sales%20report%20-%20December%202019%20-%20VIE.pdf,bao gồm 24.823 xe du lịch; 7.959 xe thương mại và 377 xe chuyên dụng
+2019-12,market_passenger,24823,ok,http://vama.org.vn/Data/upload/files/2019/Thang-12/Cover%20Letter%20Sales%20report%20-%20December%202019%20-%20VIE.pdf,bao gồm 24.823 xe du lịch; 7.959 xe thương mại và 377 xe chuyên dụng
+2019-12,market_special,377,ok,http://vama.org.vn/Data/upload/files/2019/Thang-12/Cover%20Letter%20Sales%20report%20-%20December%202019%20-%20VIE.pdf,bao gồm 24.823 xe du lịch; 7.959 xe thương mại và 377 xe chuyên dụng
+2019-12,market_total,33159,,http://vama.org.vn/Data/upload/files/2019/Thang-12/Cover%20Letter%20Sales%20report%20-%20December%202019%20-%20VIE.pdf,toàn thị trường đạt 33.159 xe
+2019-12,members_total,306073,,http://vama.org.vn/Data/upload/files/2019/Thang-12/VAMA%20sales%20report%20December%202019%20-%20Summary.pdf,"Total* 306,073"
+2020-01,market_cbu,6188,ok,http://vama.org.vn/Data/upload/files/2020/Thang1-2020-New/Cover%20Letter%20Sales%20report%20-%20Janurary%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 6.188
+2020-01,market_ckd,9599,ok,http://vama.org.vn/Data/upload/files/2020/Thang1-2020-New/Cover%20Letter%20Sales%20report%20-%20Janurary%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 9.599 xe
+2020-01,market_commercial,2757,ok,http://vama.org.vn/Data/upload/files/2020/Thang1-2020-New/Cover%20Letter%20Sales%20report%20-%20Janurary%202020%20-%20VIE.pdf,bao gồm 12.807 xe du lịch; 2.757xe thương mại và 223 xe chuyên dụng
+2020-01,market_passenger,12807,ok,http://vama.org.vn/Data/upload/files/2020/Thang1-2020-New/Cover%20Letter%20Sales%20report%20-%20Janurary%202020%20-%20VIE.pdf,bao gồm 12.807 xe du lịch; 2.757xe thương mại và 223 xe chuyên dụng
+2020-01,market_special,223,ok,http://vama.org.vn/Data/upload/files/2020/Thang1-2020-New/Cover%20Letter%20Sales%20report%20-%20Janurary%202020%20-%20VIE.pdf,bao gồm 12.807 xe du lịch; 2.757xe thương mại và 223 xe chuyên dụng
+2020-01,market_total,15787,,http://vama.org.vn/Data/upload/files/2020/Thang1-2020-New/Cover%20Letter%20Sales%20report%20-%20Janurary%202020%20-%20VIE.pdf,toàn thị trường đạt 15.787 xe
+2020-01,members_total,15211,,http://vama.org.vn/Data/upload/files/2020/Thang1-2020/VAMA%20sales%20report%20January%202020%20-%20Summary.pdf,"Total* 15,211"
+2020-02,market_cbu,5919,ok,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/Cover%20Letter%20Sales%20report%20-%20February%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 5.919
+2020-02,market_ckd,11697,ok,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/Cover%20Letter%20Sales%20report%20-%20February%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 11.697 xe
+2020-02,market_commercial,4812,ok,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/Cover%20Letter%20Sales%20report%20-%20February%202020%20-%20VIE.pdf,bao gồm 12.471 xe du lịch; 4.812 xe thương mại và 333 xe chuyên dụng
+2020-02,market_passenger,12471,ok,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/Cover%20Letter%20Sales%20report%20-%20February%202020%20-%20VIE.pdf,bao gồm 12.471 xe du lịch; 4.812 xe thương mại và 333 xe chuyên dụng
+2020-02,market_special,333,ok,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/Cover%20Letter%20Sales%20report%20-%20February%202020%20-%20VIE.pdf,bao gồm 12.471 xe du lịch; 4.812 xe thương mại và 333 xe chuyên dụng
+2020-02,market_total,17616,,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/Cover%20Letter%20Sales%20report%20-%20February%202020%20-%20VIE.pdf,"toàn thị trường đạt 17,616 xe"
+2020-02,members_total,31908,,http://vama.org.vn/Data/upload/files/2020/Thang2-2020/VAMA%20sales%20report%20February%202020%20-%20Summary.pdf,"Total* 31,908"
+2020-03,market_cbu,7276,ok,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/Cover%20Letter%20Sales%20report%20-%20March%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.276
+2020-03,market_ckd,11878,ok,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/Cover%20Letter%20Sales%20report%20-%20March%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 11.878 xe
+2020-03,market_commercial,5711,ok,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/Cover%20Letter%20Sales%20report%20-%20March%202020%20-%20VIE.pdf,bao gồm 13.071 xe du lịch; 5.711 xe thương mại và 372 xe chuyên dụng
+2020-03,market_passenger,13071,ok,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/Cover%20Letter%20Sales%20report%20-%20March%202020%20-%20VIE.pdf,bao gồm 13.071 xe du lịch; 5.711 xe thương mại và 372 xe chuyên dụng
+2020-03,market_special,372,ok,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/Cover%20Letter%20Sales%20report%20-%20March%202020%20-%20VIE.pdf,bao gồm 13.071 xe du lịch; 5.711 xe thương mại và 372 xe chuyên dụng
+2020-03,market_total,19154,,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/Cover%20Letter%20Sales%20report%20-%20March%202020%20-%20VIE.pdf,"toàn thị trường đạt 19,154 xe"
+2020-03,members_total,50009,,http://vama.org.vn/Data/upload/files/2020/Thang3-2020/VAMA%20sales%20report%20March%202020%20-%20Summary.pdf,"Total* 50,009"
+2020-04,market_cbu,4361,ok,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/Cover%20Letter%20Sales%20report%20-%20April%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 4.361
+2020-04,market_ckd,7400,ok,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/Cover%20Letter%20Sales%20report%20-%20April%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 7.400 xe
+2020-04,market_commercial,3652,ok,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/Cover%20Letter%20Sales%20report%20-%20April%202020%20-%20VIE.pdf,bao gồm 7.796 xe du lịch; 3.652 xe thương mại và 313 xe chuyên dụng
+2020-04,market_passenger,7796,ok,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/Cover%20Letter%20Sales%20report%20-%20April%202020%20-%20VIE.pdf,bao gồm 7.796 xe du lịch; 3.652 xe thương mại và 313 xe chuyên dụng
+2020-04,market_special,313,ok,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/Cover%20Letter%20Sales%20report%20-%20April%202020%20-%20VIE.pdf,bao gồm 7.796 xe du lịch; 3.652 xe thương mại và 313 xe chuyên dụng
+2020-04,market_total,11761,,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/Cover%20Letter%20Sales%20report%20-%20April%202020%20-%20VIE.pdf,"toàn thị trường đạt 11,761 xe"
+2020-04,members_total,60825,,http://vama.org.vn/Data/upload/files/2020/Thang4-2020/VAMA%20sales%20report%20April%202020%20-%20Summary.pdf,"Total* 60,825"
+2020-05,market_cbu,7986,ok,http://vama.org.vn/Data/upload/files/2020/Cover%20Letter%20Sales%20report%20-%20May%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.986
+2020-05,market_ckd,11095,ok,http://vama.org.vn/Data/upload/files/2020/Cover%20Letter%20Sales%20report%20-%20May%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 11.095 xe
+2020-05,market_commercial,5810,ok,http://vama.org.vn/Data/upload/files/2020/Cover%20Letter%20Sales%20report%20-%20May%202020%20-%20VIE.pdf,bao gồm 13.009 xe du lịch; 5.810 xe thương mại và 262 xe chuyên dụng
+2020-05,market_passenger,13009,ok,http://vama.org.vn/Data/upload/files/2020/Cover%20Letter%20Sales%20report%20-%20May%202020%20-%20VIE.pdf,bao gồm 13.009 xe du lịch; 5.810 xe thương mại và 262 xe chuyên dụng
+2020-05,market_special,262,ok,http://vama.org.vn/Data/upload/files/2020/Cover%20Letter%20Sales%20report%20-%20May%202020%20-%20VIE.pdf,bao gồm 13.009 xe du lịch; 5.810 xe thương mại và 262 xe chuyên dụng
+2020-05,market_total,19081,,http://vama.org.vn/Data/upload/files/2020/Cover%20Letter%20Sales%20report%20-%20May%202020%20-%20VIE.pdf,toàn thị trường đạt 19.081 xe
+2020-05,members_total,79396,,http://vama.org.vn/Data/upload/files/2020/VAMA%20sales%20report%20May%202020%20-%20Summary.pdf,"Total* 79,396"
+2020-06,market_cbu,8155,fail,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/Cover%20Letter%20Sales%20report%20-%20June%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.155
+2020-06,market_ckd,15874,fail,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/Cover%20Letter%20Sales%20report%20-%20June%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 15.874 xe
+2020-06,market_commercial,6109,ok,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/Cover%20Letter%20Sales%20report%20-%20June%202020%20-%20VIE.pdf,bao gồm 17.584 xe du lịch; 6.109 xe thương mại và 309 xe chuyên dụng
+2020-06,market_passenger,17584,ok,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/Cover%20Letter%20Sales%20report%20-%20June%202020%20-%20VIE.pdf,bao gồm 17.584 xe du lịch; 6.109 xe thương mại và 309 xe chuyên dụng
+2020-06,market_special,309,ok,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/Cover%20Letter%20Sales%20report%20-%20June%202020%20-%20VIE.pdf,bao gồm 17.584 xe du lịch; 6.109 xe thương mại và 309 xe chuyên dụng
+2020-06,market_total,24002,,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/Cover%20Letter%20Sales%20report%20-%20June%202020%20-%20VIE.pdf,"toàn thị trường đạt 24,002 xe"
+2020-06,members_total,102720,,http://vama.org.vn/Data/upload/files/2020/Thang06-2020/VAMA%20sales%20report%20June%202020%20-%20Summary.pdf,"Total* 102,720"
+2020-07,market_cbu,7977,ok,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/Cover%20Letter%20Sales%20report%20-%20July%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.977
+2020-07,market_ckd,16088,ok,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/Cover%20Letter%20Sales%20report%20-%20July%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 16.088 xe
+2020-07,market_commercial,6133,ok,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/Cover%20Letter%20Sales%20report%20-%20July%202020%20-%20VIE.pdf,bao gồm 17.593 xe du lịch; 6.133 xe thương mại và 339 xe chuyên dụng
+2020-07,market_passenger,17593,ok,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/Cover%20Letter%20Sales%20report%20-%20July%202020%20-%20VIE.pdf,bao gồm 17.593 xe du lịch; 6.133 xe thương mại và 339 xe chuyên dụng
+2020-07,market_special,339,ok,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/Cover%20Letter%20Sales%20report%20-%20July%202020%20-%20VIE.pdf,bao gồm 17.593 xe du lịch; 6.133 xe thương mại và 339 xe chuyên dụng
+2020-07,market_total,24065,,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/Cover%20Letter%20Sales%20report%20-%20July%202020%20-%20VIE.pdf,"toàn thị trường đạt 24,065 xe"
+2020-07,members_total,126088,,http://vama.org.vn/Data/upload/files/2020/Thang07-2020/VAMA%20sales%20report%20July%202020%20-%20Summary.pdf,"Total* 126,088"
+2020-08,market_cbu,7786,ok,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/Cover%20Letter%20Sales%20report%20-%20August%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.786
+2020-08,market_ckd,12869,ok,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/Cover%20Letter%20Sales%20report%20-%20August%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 12.869 xe
+2020-08,market_commercial,4966,ok,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/Cover%20Letter%20Sales%20report%20-%20August%202020%20-%20VIE.pdf,bao gồm 15.419 xe du lịch; 4.966 xe thương mại và 270 xe chuyên dụng
+2020-08,market_passenger,15419,ok,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/Cover%20Letter%20Sales%20report%20-%20August%202020%20-%20VIE.pdf,bao gồm 15.419 xe du lịch; 4.966 xe thương mại và 270 xe chuyên dụng
+2020-08,market_special,270,ok,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/Cover%20Letter%20Sales%20report%20-%20August%202020%20-%20VIE.pdf,bao gồm 15.419 xe du lịch; 4.966 xe thương mại và 270 xe chuyên dụng
+2020-08,market_total,20655,,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/Cover%20Letter%20Sales%20report%20-%20August%202020%20-%20VIE.pdf,toàn thị trường đạt 20.655 xe
+2020-08,members_total,145689,,http://vama.org.vn/Data/upload/files/2020/Thang08-2020/VAMA%20sales%20report%20August%202020%20-%20Summary.pdf,"Total* 145,689"
+2020-09,market_cbu,9426,ok,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/Cover%20Letter%20Sales%20report%20-%20September%202020%20-%20VIE.pdf,"nhập khẩu nguyên chiếc là 9,426"
+2020-09,market_ckd,17826,ok,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/Cover%20Letter%20Sales%20report%20-%20September%202020%20-%20VIE.pdf,"lắp ráp trong nước đạt 17,826 xe"
+2020-09,market_commercial,6396,ok,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/Cover%20Letter%20Sales%20report%20-%20September%202020%20-%20VIE.pdf,"bao gồm 20,630 xe du lịch; 6,396 xe thương mại và 226 xe chuyên dụng"
+2020-09,market_passenger,20630,ok,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/Cover%20Letter%20Sales%20report%20-%20September%202020%20-%20VIE.pdf,"bao gồm 20,630 xe du lịch; 6,396 xe thương mại và 226 xe chuyên dụng"
+2020-09,market_special,226,ok,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/Cover%20Letter%20Sales%20report%20-%20September%202020%20-%20VIE.pdf,"bao gồm 20,630 xe du lịch; 6,396 xe thương mại và 226 xe chuyên dụng"
+2020-09,market_total,27252,,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/Cover%20Letter%20Sales%20report%20-%20September%202020%20-%20VIE.pdf,"toàn thị trường đạt 27,252 xe"
+2020-09,members_total,172537,,http://vama.org.vn/Data/upload/files/2020/Thang09-2020/VAMA%20sales%20report%20September%202020%20-%20Summary.pdf,"Total* 172,537"
+2020-10,market_cbu,12756,ok,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/Cover%20Letter%20Sales%20report%20-%20October%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.756
+2020-10,market_ckd,20498,ok,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/Cover%20Letter%20Sales%20report%20-%20October%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 20.498xe
+2020-10,market_commercial,7528,ok,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/Cover%20Letter%20Sales%20report%20-%20October%202020%20-%20VIE.pdf,bao gồm 25.339 xe du lịch; 7.528 xe thương mại và 387 xe chuyên dụng
+2020-10,market_passenger,25339,ok,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/Cover%20Letter%20Sales%20report%20-%20October%202020%20-%20VIE.pdf,bao gồm 25.339 xe du lịch; 7.528 xe thương mại và 387 xe chuyên dụng
+2020-10,market_special,387,ok,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/Cover%20Letter%20Sales%20report%20-%20October%202020%20-%20VIE.pdf,bao gồm 25.339 xe du lịch; 7.528 xe thương mại và 387 xe chuyên dụng
+2020-10,market_total,33254,,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/Cover%20Letter%20Sales%20report%20-%20October%202020%20-%20VIE.pdf,toàn thị trường đạt 33.254 xe
+2020-10,members_total,204144,,http://vama.org.vn/Data/upload/files/2020/Thang10-2020/VAMA%20sales%20report%20October%202020%20-%20Summary.pdf,"Total* 204,144"
+2020-11,market_cbu,12850,ok,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/Cover%20Letter%20Sales%20report%20-%20November%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.850
+2020-11,market_ckd,23509,ok,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/Cover%20Letter%20Sales%20report%20-%20November%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 23.509 xe
+2020-11,market_commercial,7122,ok,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/Cover%20Letter%20Sales%20report%20-%20November%202020%20-%20VIE.pdf,bao gồm 28.755 xe du lịch; 7.122 xe thương mại và 482 xe chuyên dụng
+2020-11,market_passenger,28755,ok,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/Cover%20Letter%20Sales%20report%20-%20November%202020%20-%20VIE.pdf,bao gồm 28.755 xe du lịch; 7.122 xe thương mại và 482 xe chuyên dụng
+2020-11,market_special,482,ok,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/Cover%20Letter%20Sales%20report%20-%20November%202020%20-%20VIE.pdf,bao gồm 28.755 xe du lịch; 7.122 xe thương mại và 482 xe chuyên dụng
+2020-11,market_total,36359,,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/Cover%20Letter%20Sales%20report%20-%20November%202020%20-%20VIE.pdf,toàn thị trường đạt 36.359 xe
+2020-11,members_total,239004,,http://vama.org.vn/Data/upload/files/2020/Thang11-2020/VAMA%20sales%20report%20November%202020%20-%20Summary.pdf,"Total* 239,004"
+2020-12,market_cbu,18483,ok,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/Cover%20Letter%20Sales%20report%20-%20December%202020%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 18.483
+2020-12,market_ckd,29382,ok,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/Cover%20Letter%20Sales%20report%20-%20December%202020%20-%20VIE.pdf,lắp ráp trong nước đạt 29.382 xe
+2020-12,market_commercial,10673,ok,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/Cover%20Letter%20Sales%20report%20-%20December%202020%20-%20VIE.pdf,bao gồm 36.856 xe du lịch; 10.673 xe thương mại và 336 xe chuyên dụng
+2020-12,market_passenger,36856,ok,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/Cover%20Letter%20Sales%20report%20-%20December%202020%20-%20VIE.pdf,bao gồm 36.856 xe du lịch; 10.673 xe thương mại và 336 xe chuyên dụng
+2020-12,market_special,336,ok,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/Cover%20Letter%20Sales%20report%20-%20December%202020%20-%20VIE.pdf,bao gồm 36.856 xe du lịch; 10.673 xe thương mại và 336 xe chuyên dụng
+2020-12,market_total,47865,,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/Cover%20Letter%20Sales%20report%20-%20December%202020%20-%20VIE.pdf,"toàn thị trường đạt 47,865 xe"
+2020-12,members_total,283983,,http://vama.org.vn/Data/upload/files/2020/Thang12-2020/VAMA%20sales%20report%20December%202020%20-%20Summary.pdf,"Total* 283,983"
+2021-01,market_cbu,11920,ok,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/Cover%20Letter%20Sales%20report%20-%20January%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 11.920
+2021-01,market_ckd,14512,ok,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/Cover%20Letter%20Sales%20report%20-%20January%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 14.512 xe
+2021-01,market_commercial,5741,ok,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/Cover%20Letter%20Sales%20report%20-%20January%202021%20-%20VIE.pdf,bao gồm 20.398 xe du lịch; 5.741 xe thương mại và 293 xe chuyên dụng
+2021-01,market_passenger,20398,ok,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/Cover%20Letter%20Sales%20report%20-%20January%202021%20-%20VIE.pdf,bao gồm 20.398 xe du lịch; 5.741 xe thương mại và 293 xe chuyên dụng
+2021-01,market_special,293,ok,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/Cover%20Letter%20Sales%20report%20-%20January%202021%20-%20VIE.pdf,bao gồm 20.398 xe du lịch; 5.741 xe thương mại và 293 xe chuyên dụng
+2021-01,market_total,26432,,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/Cover%20Letter%20Sales%20report%20-%20January%202021%20-%20VIE.pdf,"toàn thị trường đạt 26,432 xe"
+2021-01,members_total,24216,,http://vama.org.vn/Data/upload/files/2021/Thang01-2021/VAMA%20sales%20report%20January%202021%20-%20Summary.pdf,"Total* 24,216"
+2021-02,market_cbu,4975,ok,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/Cover%20Letter%20Sales%20report%20-%20Febuary%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 4.975
+2021-02,market_ckd,8610,ok,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/Cover%20Letter%20Sales%20report%20-%20Febuary%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 8.610 xe
+2021-02,market_commercial,3767,ok,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/Cover%20Letter%20Sales%20report%20-%20Febuary%202021%20-%20VIE.pdf,bao gồm 9.639 xe du lịch; 3.767 xe thương mại và 179 xe chuyên dụng
+2021-02,market_passenger,9639,ok,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/Cover%20Letter%20Sales%20report%20-%20Febuary%202021%20-%20VIE.pdf,bao gồm 9.639 xe du lịch; 3.767 xe thương mại và 179 xe chuyên dụng
+2021-02,market_special,179,ok,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/Cover%20Letter%20Sales%20report%20-%20Febuary%202021%20-%20VIE.pdf,bao gồm 9.639 xe du lịch; 3.767 xe thương mại và 179 xe chuyên dụng
+2021-02,market_total,13585,,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/Cover%20Letter%20Sales%20report%20-%20Febuary%202021%20-%20VIE.pdf,toàn thị trường đạt 13.585 xe
+2021-02,members_total,37155,,http://vama.org.vn/Data/upload/files/2021/Thang02-2021/VAMA%20sales%20report%20February%202021%20-%20Summary.pdf,"Total* 37,155"
+2021-03,market_cbu,13795,ok,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/Cover%20Letter%20Sales%20report%20-%20March%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.795
+2021-03,market_ckd,17140,ok,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/Cover%20Letter%20Sales%20report%20-%20March%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 17.140 xe
+2021-03,market_commercial,9227,ok,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/Cover%20Letter%20Sales%20report%20-%20March%202021%20-%20VIE.pdf,bao gồm 21.089 xe du lịch; 9.227 xe thương mại và 619 xe chuyên dụng
+2021-03,market_passenger,21089,ok,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/Cover%20Letter%20Sales%20report%20-%20March%202021%20-%20VIE.pdf,bao gồm 21.089 xe du lịch; 9.227 xe thương mại và 619 xe chuyên dụng
+2021-03,market_special,619,ok,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/Cover%20Letter%20Sales%20report%20-%20March%202021%20-%20VIE.pdf,bao gồm 21.089 xe du lịch; 9.227 xe thương mại và 619 xe chuyên dụng
+2021-03,market_total,30935,,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/Cover%20Letter%20Sales%20report%20-%20March%202021%20-%20VIE.pdf,toàn thị trường đạt 30.935 xe
+2021-03,members_total,66191,,http://vama.org.vn/Data/upload/files/2021/Thang03-2021/VAMA%20sales%20report%20March%202021%20-%20Summary.pdf,"Total* 66,191"
+2021-04,market_cbu,12724,ok,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/Cover%20Letter%20Sales%20report%20-%20April%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.724
+2021-04,market_ckd,17341,ok,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/Cover%20Letter%20Sales%20report%20-%20April%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 17.341 xe
+2021-04,market_commercial,8887,ok,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/Cover%20Letter%20Sales%20report%20-%20April%202021%20-%20VIE.pdf,bao gồm 20.398 xe du lịch; 8.887 xe thương mại và 780 xe chuyên dụng
+2021-04,market_passenger,20398,ok,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/Cover%20Letter%20Sales%20report%20-%20April%202021%20-%20VIE.pdf,bao gồm 20.398 xe du lịch; 8.887 xe thương mại và 780 xe chuyên dụng
+2021-04,market_special,780,ok,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/Cover%20Letter%20Sales%20report%20-%20April%202021%20-%20VIE.pdf,bao gồm 20.398 xe du lịch; 8.887 xe thương mại và 780 xe chuyên dụng
+2021-04,market_total,30065,,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/Cover%20Letter%20Sales%20report%20-%20April%202021%20-%20VIE.pdf,toàn thị trường đạt 30.065 xe
+2021-04,members_total,92892,,http://vama.org.vn/Data/upload/files/2021/Thang04-2021/VAMA%20sales%20report%20April%202021%20-%20Summary.pdf,"Total* 92,892"
+2021-05,market_cbu,11760,fail,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/Cover%20Letter%20Sales%20report%20-%20May%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 11.760
+2021-05,market_ckd,13825,fail,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/Cover%20Letter%20Sales%20report%20-%20May%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 13.825 xe
+2021-05,market_commercial,7482,fail,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/Cover%20Letter%20Sales%20report%20-%20May%202021%20-%20VIE.pdf,bao gồm 17.581 xe du lịch; 7.482 xe thương mại và 522 xe chuyên dụng
+2021-05,market_passenger,17581,fail,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/Cover%20Letter%20Sales%20report%20-%20May%202021%20-%20VIE.pdf,bao gồm 17.581 xe du lịch; 7.482 xe thương mại và 522 xe chuyên dụng
+2021-05,market_special,522,fail,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/Cover%20Letter%20Sales%20report%20-%20May%202021%20-%20VIE.pdf,bao gồm 17.581 xe du lịch; 7.482 xe thương mại và 522 xe chuyên dụng
+2021-05,market_total,15585,,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/Cover%20Letter%20Sales%20report%20-%20May%202021%20-%20VIE.pdf,toàn thị trường đạt 15.585 xe
+2021-05,members_total,115044,,http://vama.org.vn/Data/upload/files/2021/Thang05-2021/VAMA%20sales%20report%20May%202021%20-%20Summary.pdf,"Total* 115,044"
+2021-06,market_cbu,10222,ok,http://vama.org.vn/Data/upload/files/2021/Cover%20Letter%20Sales%20report%20-%20June%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 10.222
+2021-06,market_ckd,13365,ok,http://vama.org.vn/Data/upload/files/2021/Cover%20Letter%20Sales%20report%20-%20June%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 13.365 xe
+2021-06,market_commercial,7131,ok,http://vama.org.vn/Data/upload/files/2021/Cover%20Letter%20Sales%20report%20-%20June%202021%20-%20VIE.pdf,bao gồm 15.802 xe du lịch; 7.131 xe thương mại và 654 xe chuyên dụng
+2021-06,market_passenger,15802,ok,http://vama.org.vn/Data/upload/files/2021/Cover%20Letter%20Sales%20report%20-%20June%202021%20-%20VIE.pdf,bao gồm 15.802 xe du lịch; 7.131 xe thương mại và 654 xe chuyên dụng
+2021-06,market_special,654,ok,http://vama.org.vn/Data/upload/files/2021/Cover%20Letter%20Sales%20report%20-%20June%202021%20-%20VIE.pdf,bao gồm 15.802 xe du lịch; 7.131 xe thương mại và 654 xe chuyên dụng
+2021-06,market_total,23587,,http://vama.org.vn/Data/upload/files/2021/Cover%20Letter%20Sales%20report%20-%20June%202021%20-%20VIE.pdf,toàn thị trường đạt 23.587 xe
+2021-06,members_total,135606,,http://vama.org.vn/Data/upload/files/2021/VAMA%20sales%20report%20June%202021%20-%20Summary.pdf,"Total* 135,606"
+2021-07,market_cbu,7011,ok,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/Cover%20Letter%20Sales%20report%20-%20July%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 7.011
+2021-07,market_ckd,9024,ok,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/Cover%20Letter%20Sales%20report%20-%20July%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 9.024 xe
+2021-07,market_commercial,5163,ok,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/Cover%20Letter%20Sales%20report%20-%20July%202021%20-%20VIE.pdf,bao gồm 10.411 xe du lịch; 5.163 xe thương mại và 461 xe chuyên dụng
+2021-07,market_passenger,10411,ok,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/Cover%20Letter%20Sales%20report%20-%20July%202021%20-%20VIE.pdf,bao gồm 10.411 xe du lịch; 5.163 xe thương mại và 461 xe chuyên dụng
+2021-07,market_special,461,ok,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/Cover%20Letter%20Sales%20report%20-%20July%202021%20-%20VIE.pdf,bao gồm 10.411 xe du lịch; 5.163 xe thương mại và 461 xe chuyên dụng
+2021-07,market_total,16035,,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/Cover%20Letter%20Sales%20report%20-%20July%202021%20-%20VIE.pdf,toàn thị trường đạt 16.035 xe
+2021-07,members_total,150063,,http://vama.org.vn/Data/upload/files/2021/Thang07-2021/VAMA%20sales%20report%20July%202021%20-%20Summary.pdf,"Total* 150,063"
+2021-08,market_cbu,3539,ok,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/Cover%20Letter%20Sales%20report%20-%20August%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 3.539
+2021-08,market_ckd,5345,ok,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/Cover%20Letter%20Sales%20report%20-%20August%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 5.345 xe
+2021-08,market_commercial,2344,ok,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/Cover%20Letter%20Sales%20report%20-%20August%202021%20-%20VIE.pdf,bao gồm 6.231 xe du lịch; 2.344 xe thương mại và 309 xe chuyên dụng
+2021-08,market_passenger,6231,ok,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/Cover%20Letter%20Sales%20report%20-%20August%202021%20-%20VIE.pdf,bao gồm 6.231 xe du lịch; 2.344 xe thương mại và 309 xe chuyên dụng
+2021-08,market_special,309,ok,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/Cover%20Letter%20Sales%20report%20-%20August%202021%20-%20VIE.pdf,bao gồm 6.231 xe du lịch; 2.344 xe thương mại và 309 xe chuyên dụng
+2021-08,market_total,8884,,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/Cover%20Letter%20Sales%20report%20-%20August%202021%20-%20VIE.pdf,toàn thị trường đạt 8.884 xe
+2021-08,members_total,157777,,http://vama.org.vn/Data/upload/files/2021/Thang08-2021/VAMA%20sales%20report%20August%202021%20-%20Summary.pdf,"Total* 157,777"
+2021-09,market_cbu,6221,ok,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/Cover%20Letter%20Sales%20report%20-%20September%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 6.221
+2021-09,market_ckd,7316,ok,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/Cover%20Letter%20Sales%20report%20-%20September%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 7.316 xe
+2021-09,market_commercial,4886,ok,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/Cover%20Letter%20Sales%20report%20-%20September%202021%20-%20VIE.pdf,bao gồm 8.347 xe du lịch; 4.886 xe thương mại và 304 xe chuyên dụng
+2021-09,market_passenger,8347,ok,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/Cover%20Letter%20Sales%20report%20-%20September%202021%20-%20VIE.pdf,bao gồm 8.347 xe du lịch; 4.886 xe thương mại và 304 xe chuyên dụng
+2021-09,market_special,304,ok,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/Cover%20Letter%20Sales%20report%20-%20September%202021%20-%20VIE.pdf,bao gồm 8.347 xe du lịch; 4.886 xe thương mại và 304 xe chuyên dụng
+2021-09,market_total,13537,,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/Cover%20Letter%20Sales%20report%20-%20September%202021%20-%20VIE.pdf,toàn thị trường đạt 13.537 xe
+2021-09,members_total,170073,,http://vama.org.vn/Data/upload/files/2021/Thang09-2021/VAMA%20sales%20report%20September%202021%20-%20Summary.pdf,"Total* 170,073"
+2021-10,market_cbu,14453,ok,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/Cover%20Letter%20Sales%20report%20-%20October%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 14.453
+2021-10,market_ckd,15344,ok,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/Cover%20Letter%20Sales%20report%20-%20October%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 15.344 xe
+2021-10,market_commercial,9492,fail,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/Cover%20Letter%20Sales%20report%20-%20October%202021%20-%20VIE.pdf,bao gồm 19.865 xe du lịch; 9.492 xe thương mại và 404 xe chuyên dụng
+2021-10,market_passenger,19865,fail,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/Cover%20Letter%20Sales%20report%20-%20October%202021%20-%20VIE.pdf,bao gồm 19.865 xe du lịch; 9.492 xe thương mại và 404 xe chuyên dụng
+2021-10,market_special,404,fail,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/Cover%20Letter%20Sales%20report%20-%20October%202021%20-%20VIE.pdf,bao gồm 19.865 xe du lịch; 9.492 xe thương mại và 404 xe chuyên dụng
+2021-10,market_total,29797,,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/Cover%20Letter%20Sales%20report%20-%20October%202021%20-%20VIE.pdf,toàn thị trường đạt 29.797 xe
+2021-10,members_total,197222,,http://vama.org.vn/Data/upload/files/2021/Thang10-2021/VAMA%20sales%20report%20October%202021%20-%20Summary.pdf,"Total* 197,222"
+2021-11,market_cbu,17691,ok,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/Cover%20Letter%20Sales%20report%20-%20November%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 17.691
+2021-11,market_ckd,20965,ok,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/Cover%20Letter%20Sales%20report%20-%20November%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 20.965 xe
+2021-11,market_commercial,10280,ok,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/Cover%20Letter%20Sales%20report%20-%20November%202021%20-%20VIE.pdf,bao gồm 27.764 xe du lịch; 10.280 xe thương mại và 612 xe chuyên dụng
+2021-11,market_passenger,27764,ok,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/Cover%20Letter%20Sales%20report%20-%20November%202021%20-%20VIE.pdf,bao gồm 27.764 xe du lịch; 10.280 xe thương mại và 612 xe chuyên dụng
+2021-11,market_special,612,ok,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/Cover%20Letter%20Sales%20report%20-%20November%202021%20-%20VIE.pdf,bao gồm 27.764 xe du lịch; 10.280 xe thương mại và 612 xe chuyên dụng
+2021-11,market_total,38656,,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/Cover%20Letter%20Sales%20report%20-%20November%202021%20-%20VIE.pdf,toàn thị trường đạt 38.656 xe
+2021-11,members_total,233676,,http://vama.org.vn/Data/upload/files/2021/Thang11-2021/VAMA%20sales%20report%20November%202021%20-%20Summary.pdf,"Total* 233,676"
+2021-12,market_cbu,21073,ok,http://vama.org.vn/Data/upload/files/2021/Thang12-2021/Cover%20Letter%20Sales%20report%20-%20December%202021%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 21.073
+2021-12,market_ckd,25686,ok,http://vama.org.vn/Data/upload/files/2021/Thang12-2021/Cover%20Letter%20Sales%20report%20-%20December%202021%20-%20VIE.pdf,lắp ráp trong nước đạt 25.686 xe
+2021-12,market_total,46759,,http://vama.org.vn/Data/upload/files/2021/Thang12-2021/Cover%20Letter%20Sales%20report%20-%20December%202021%20-%20VIE.pdf,toàn thị trường đạt 46.759 xe
+2021-12,members_total,277203,,http://vama.org.vn/Data/upload/files/2021/Thang12-2021/VAMA%20sales%20report%20December%202021%20-%20Summary.pdf,"Total* 277,203"
+2022-01,market_cbu,12960,ok,http://vama.org.vn/Data/upload/files/2022/T1-2022/Cover%20Letter%20Sales%20report%20-%20January%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.960
+2022-01,market_ckd,17782,ok,http://vama.org.vn/Data/upload/files/2022/T1-2022/Cover%20Letter%20Sales%20report%20-%20January%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 17.782 xe
+2022-01,market_total,30742,,http://vama.org.vn/Data/upload/files/2022/T1-2022/Cover%20Letter%20Sales%20report%20-%20January%202022%20-%20VIE.pdf,toàn thị trường đạt 30.742 xe
+2022-01,members_total,29676,,http://vama.org.vn/Data/upload/files/2022/T1-2022/VAMA%20sales%20report%20January%202022%20-%20Summary.pdf,"Total* 29,676"
+2022-02,market_cbu,8274,ok,http://vama.org.vn/Data/upload/files/2022/T2-2022/Cover%20Letter%20Sales%20report%20-%20February%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.274
+2022-02,market_ckd,14528,ok,http://vama.org.vn/Data/upload/files/2022/T2-2022/Cover%20Letter%20Sales%20report%20-%20February%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 14.528 xe
+2022-02,market_total,22802,,http://vama.org.vn/Data/upload/files/2022/T2-2022/Cover%20Letter%20Sales%20report%20-%20February%202022%20-%20VIE.pdf,toàn thị trường đạt 22.802 xe
+2022-02,members_total,50776,,http://vama.org.vn/Data/upload/files/2022/T2-2022/VAMA%20sales%20report%20February%202022%20-%20Summary.pdf,"Total* 50,776"
+2022-03,market_cbu,15099,ok,http://vama.org.vn/Data/upload/files/2022/T3-2022/Cover%20Letter%20Sales%20report%20-%20March%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 15.099
+2022-03,market_ckd,21863,ok,http://vama.org.vn/Data/upload/files/2022/T3-2022/Cover%20Letter%20Sales%20report%20-%20March%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 21.863 xe
+2022-03,market_total,36962,,http://vama.org.vn/Data/upload/files/2022/T3-2022/Cover%20Letter%20Sales%20report%20-%20March%202022%20-%20VIE.pdf,toàn thị trường đạt 36.962 xe
+2022-03,members_total,85797,,http://vama.org.vn/Data/upload/files/2022/T3-2022/VAMA%20sales%20report%20March%202022%20-%20Summary.pdf,"Total* 85,797"
+2022-04,market_cbu,17090,ok,http://vama.org.vn/Data/upload/files/2022/T4-2022/Cover%20Letter%20Sales%20report%20-%20April%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 17.090
+2022-04,market_ckd,25269,ok,http://vama.org.vn/Data/upload/files/2022/T4-2022/Cover%20Letter%20Sales%20report%20-%20April%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 25.269 xe
+2022-04,market_total,42359,,http://vama.org.vn/Data/upload/files/2022/T4-2022/Cover%20Letter%20Sales%20report%20-%20April%202022%20-%20VIE.pdf,toàn thị trường đạt 42.359 xe
+2022-04,members_total,123931,,http://vama.org.vn/Data/upload/files/2022/T4-2022/VAMA%20sales%20report%20April%202022%20-%20Summary.pdf,"Total* 123,931"
+2022-05,market_cbu,18236,ok,http://vama.org.vn/Data/upload/files/2022/T5-2022/Cover%20Letter%20Sales%20report%20-%20May%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 18.236
+2022-05,market_ckd,25580,ok,http://vama.org.vn/Data/upload/files/2022/T5-2022/Cover%20Letter%20Sales%20report%20-%20May%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 25.580 xe
+2022-05,market_total,43816,,http://vama.org.vn/Data/upload/files/2022/T5-2022/Cover%20Letter%20Sales%20report%20-%20May%202022%20-%20VIE.pdf,toàn thị trường đạt 43.816 xe
+2022-05,members_total,163400,,http://vama.org.vn/Data/upload/files/2022/T5-2022/VAMA%20sales%20report%20May%202022%20-%20Summary.pdf,"Total* 163,400"
+2022-06,market_cbu,14115,ok,http://vama.org.vn/Data/upload/files/2022/T6-2022/Cover%20Letter%20Sales%20report%20-%20June%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 14.115
+2022-06,market_ckd,11044,ok,http://vama.org.vn/Data/upload/files/2022/T6-2022/Cover%20Letter%20Sales%20report%20-%20June%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 11.044 xe
+2022-06,market_total,25159,,http://vama.org.vn/Data/upload/files/2022/T6-2022/Cover%20Letter%20Sales%20report%20-%20June%202022%20-%20VIE.pdf,toàn thị trường đạt 25.159 xe
+2022-07,market_cbu,16495,ok,http://vama.org.vn/Data/upload/files/2022/T7-2022/Cover%20Letter%20Sales%20report%20-%20July%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 16.495
+2022-07,market_ckd,13759,ok,http://vama.org.vn/Data/upload/files/2022/T7-2022/Cover%20Letter%20Sales%20report%20-%20July%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 13.759 xe
+2022-07,market_total,30254,,http://vama.org.vn/Data/upload/files/2022/T7-2022/Cover%20Letter%20Sales%20report%20-%20July%202022%20-%20VIE.pdf,toàn thị trường đạt 30.254 xe
+2022-07,members_total,209928,,http://vama.org.vn/Data/upload/files/2022/T7-2022/VAMA%20sales%20report%20July%202022%20-%20Summary.pdf,"Total* 209,928"
+2022-08,market_cbu,15347,ok,http://vama.org.vn/Data/upload/files/2022/T8-2022/Cover%20Letter%20Sales%20report%20-%20August%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 15.347
+2022-08,market_ckd,15499,ok,http://vama.org.vn/Data/upload/files/2022/T8-2022/Cover%20Letter%20Sales%20report%20-%20August%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 15.499 xe
+2022-08,market_total,30846,,http://vama.org.vn/Data/upload/files/2022/T8-2022/Cover%20Letter%20Sales%20report%20-%20August%202022%20-%20VIE.pdf,toàn thị trường đạt 30.846 xe
+2022-08,members_total,236195,,http://vama.org.vn/Data/upload/files/2022/T8-2022/VAMA%20sales%20report%20August%202022%20-%20Summary.pdf,"Total* 236,195"
+2022-09,market_cbu,16270,ok,http://vama.org.vn/Data/upload/files/2022/T9-2022/Cover%20Letter%20Sales%20report%20-%20September%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 16.270
+2022-09,market_ckd,17193,ok,http://vama.org.vn/Data/upload/files/2022/T9-2022/Cover%20Letter%20Sales%20report%20-%20September%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 17.193 xe
+2022-09,market_total,33463,,http://vama.org.vn/Data/upload/files/2022/T9-2022/Cover%20Letter%20Sales%20report%20-%20September%202022%20-%20VIE.pdf,toàn thị trường đạt 33.463 xe
+2022-09,members_total,264951,,http://vama.org.vn/Data/upload/files/2022/T9-2022/VAMA%20sales%20report%20September%202022%20-%20Summary.pdf,"Total* 264,951"
+2022-10,market_cbu,16509,ok,http://vama.org.vn/Data/upload/files/2022/T10-2022/Cover%20Letter%20Sales%20report%20-%20October%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 16.509
+2022-10,market_ckd,20051,ok,http://vama.org.vn/Data/upload/files/2022/T10-2022/Cover%20Letter%20Sales%20report%20-%20October%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 20.051 xe
+2022-10,market_total,36560,,http://vama.org.vn/Data/upload/files/2022/T10-2022/Cover%20Letter%20Sales%20report%20-%20October%202022%20-%20VIE.pdf,toàn thị trường đạt 36.560 xe
+2022-10,members_total,296574,,http://vama.org.vn/Data/upload/files/2022/T10-2022/VAMA%20sales%20report%20October%202022%20-%20Summary.pdf,"Total* 296,574"
+2022-11,market_cbu,17558,ok,http://vama.org.vn/Data/upload/files/2022/T11-2022/Cover%20Letter%20Sales%20report%20-%20November%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 17.558
+2022-11,market_ckd,18813,ok,http://vama.org.vn/Data/upload/files/2022/T11-2022/Cover%20Letter%20Sales%20report%20-%20November%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 18.813 xe
+2022-11,market_total,36371,,http://vama.org.vn/Data/upload/files/2022/T11-2022/Cover%20Letter%20Sales%20report%20-%20November%202022%20-%20VIE.pdf,toàn thị trường đạt 36.371 xe
+2022-11,members_total,327760,,http://vama.org.vn/Data/upload/files/2022/T11-2022/VAMA%20sales%20report%20November%202022%20-%20Summary.pdf,"Total* 327,760"
+2022-12,market_cbu,17635,ok,http://vama.org.vn/Data/upload/files/2022/T12-2022/Cover%20Letter%20Sales%20report%20-%20December%202022%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 17.635
+2022-12,market_ckd,17666,ok,http://vama.org.vn/Data/upload/files/2022/T12-2022/Cover%20Letter%20Sales%20report%20-%20December%202022%20-%20VIE.pdf,lắp ráp trong nước đạt 17.666 xe
+2022-12,market_total,35301,,http://vama.org.vn/Data/upload/files/2022/T12-2022/Cover%20Letter%20Sales%20report%20-%20December%202022%20-%20VIE.pdf,toàn thị trường đạt 35.301 xe
+2022-12,members_total,358063,,http://vama.org.vn/Data/upload/files/2022/T12-2022/VAMA%20sales%20report%20December%202022%20-%20Summary.pdf,"Total* 358,063"
+2023-01,market_cbu,9228,ok,http://vama.org.vn/Data/upload/files/2023/Cover%20Letter%20Sales%20report%20-%20January%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 9.228
+2023-01,market_ckd,8086,ok,http://vama.org.vn/Data/upload/files/2023/Cover%20Letter%20Sales%20report%20-%20January%20-%20VIE.pdf,lắp ráp trong nước đạt 8.086 xe
+2023-01,market_total,17314,,http://vama.org.vn/Data/upload/files/2023/Cover%20Letter%20Sales%20report%20-%20January%20-%20VIE.pdf,toàn thị trường đạt 17.314 xe
+2023-01,members_total,13998,,http://vama.org.vn/Data/upload/files/2023/T01-2023/VAMA%20sales%20report%20January%202023%20-%20Summary.pdf,"Total* 13,998"
+2023-02,members_total,34534,,http://vama.org.vn/Data/upload/files/VAMA%20sales%20report%20February%202023%20-%20Summary.pdf,"Total* 34,534"
+2023-03,market_cbu,13864,ok,http://vama.org.vn/Data/upload/files/2023/Cover%20Letter%20Sales%20report%20-%20March%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.864
+2023-03,market_ckd,16174,ok,http://vama.org.vn/Data/upload/files/2023/Cover%20Letter%20Sales%20report%20-%20March%20-%20VIE.pdf,lắp ráp trong nước đạt 16.174 xe
+2023-03,market_total,30038,,http://vama.org.vn/Data/upload/files/2023/Cover%20Letter%20Sales%20report%20-%20March%20-%20VIE.pdf,toàn thị trường đạt 30.038 xe
+2023-03,members_total,60800,,http://vama.org.vn/Data/upload/files/2023/T03-2023/VAMA%20sales%20report%20March%202023%20-%20Summary.pdf,"Total* 60,800"
+2023-04,market_cbu,9084,ok,http://vama.org.vn/Data/upload/files/2023/T4-2023/Cover%20Letter%20Sales%20report%20-%20April%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 9.084
+2023-04,market_ckd,13325,ok,http://vama.org.vn/Data/upload/files/2023/T4-2023/Cover%20Letter%20Sales%20report%20-%20April%20-%20VIE.pdf,lắp ráp trong nước đạt 13.325 xe
+2023-04,market_total,22409,,http://vama.org.vn/Data/upload/files/2023/T4-2023/Cover%20Letter%20Sales%20report%20-%20April%20-%20VIE.pdf,toàn thị trường đạt 22.409 xe
+2023-04,members_total,81467,,http://vama.org.vn/Data/upload/files/2023/T4-2023/VAMA%20sales%20report%20April%202023%20-%20Summary.pdf,"Total* 81,467"
+2023-05,market_cbu,8647,ok,http://vama.org.vn/Data/upload/files/2023/T5-2023/Cover%20Letter%20Sales%20report%20-%20May%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.647
+2023-05,market_ckd,12079,ok,http://vama.org.vn/Data/upload/files/2023/T5-2023/Cover%20Letter%20Sales%20report%20-%20May%20-%20VIE.pdf,lắp ráp trong nước đạt 12.079 xe
+2023-05,market_total,20726,,http://vama.org.vn/Data/upload/files/2023/T5-2023/Cover%20Letter%20Sales%20report%20-%20May%20-%20VIE.pdf,toàn thị trường đạt 20.726 xe
+2023-05,members_total,100733,,http://vama.org.vn/Data/upload/files/2023/T5-2023/VAMA%20sales%20report%20May%202023%20-%20Summary.pdf,"Total* 100,733"
+2023-06,market_cbu,8312,ok,http://vama.org.vn/Data/upload/files/2023/T6-2023/Cover%20Letter%20Sales%20report%20-%20June%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.312
+2023-06,market_ckd,15488,ok,http://vama.org.vn/Data/upload/files/2023/T6-2023/Cover%20Letter%20Sales%20report%20-%20June%20-%20VIE.pdf,lắp ráp trong nước đạt 15.488 xe
+2023-06,market_total,23800,,http://vama.org.vn/Data/upload/files/2023/T6-2023/Cover%20Letter%20Sales%20report%20-%20June%20-%20VIE.pdf,toàn thị trường đạt 23.800 xe
+2023-06,members_total,122626,,http://vama.org.vn/Data/upload/files/2023/T6-2023/VAMA%20sales%20report%20June%202023%20-%20Summary.pdf,"Total* 122,626"
+2023-07,market_cbu,11112,ok,http://vama.org.vn/Data/upload/files/2023/T7-2023/Cover%20Letter%20Sales%20report%20-%20July%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 11.112
+2023-07,market_ckd,13575,ok,http://vama.org.vn/Data/upload/files/2023/T7-2023/Cover%20Letter%20Sales%20report%20-%20July%20-%20VIE.pdf,lắp ráp trong nước đạt 13.575 xe
+2023-07,market_total,24687,,http://vama.org.vn/Data/upload/files/2023/T7-2023/Cover%20Letter%20Sales%20report%20-%20July%20-%20VIE.pdf,toàn thị trường đạt 24.687 xe
+2023-07,members_total,145496,,http://vama.org.vn/Data/upload/files/2023/T7-2023/VAMA%20sales%20report%20July%202023%20-%20Summary.pdf,"Total* 145,496"
+2023-08,market_cbu,9422,ok,http://vama.org.vn/Data/upload/files/2023/T8-2023/Cover%20Letter%20Sales%20report%20-%20August-%20VIE.pdf,nhập khẩu nguyên chiếc là 9.422
+2023-08,market_ckd,13118,ok,http://vama.org.vn/Data/upload/files/2023/T8-2023/Cover%20Letter%20Sales%20report%20-%20August-%20VIE.pdf,lắp ráp trong nước đạt 13.118 xe
+2023-08,market_total,22540,,http://vama.org.vn/Data/upload/files/2023/T8-2023/Cover%20Letter%20Sales%20report%20-%20August-%20VIE.pdf,toàn thị trường đạt 22.540 xe
+2023-08,members_total,166137,,http://vama.org.vn/Data/upload/files/2023/T8-2023/VAMA%20sales%20report%20August%202023%20-%20Summary.pdf,"Total* 166,137"
+2023-09,market_cbu,8783,ok,http://vama.org.vn/Data/upload/files/2023/T9-2023/Cover%20Letter%20Sales%20report%20-%20September%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.783
+2023-09,market_ckd,16592,ok,http://vama.org.vn/Data/upload/files/2023/T9-2023/Cover%20Letter%20Sales%20report%20-%20September%20-%20VIE.pdf,lắp ráp trong nước đạt 16.592 xe
+2023-09,market_total,25375,,http://vama.org.vn/Data/upload/files/2023/T9-2023/Cover%20Letter%20Sales%20report%20-%20September%20-%20VIE.pdf,toàn thị trường đạt 25.375 xe
+2023-09,members_total,190130,,http://vama.org.vn/Data/upload/files/2023/T9-2023/VAMA%20sales%20report%20-%20September%202023%20-%20Summary.pdf,"Total* 190,130"
+2023-10,market_cbu,8955,ok,http://vama.org.vn/Data/upload/files/2023/T10-2023/Cover%20Letter%20Sales%20report%20-%20October%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 8.955
+2023-10,market_ckd,16414,ok,http://vama.org.vn/Data/upload/files/2023/T10-2023/Cover%20Letter%20Sales%20report%20-%20October%20-%20VIE.pdf,lắp ráp trong nước đạt 16.414 xe
+2023-10,market_total,25369,,http://vama.org.vn/Data/upload/files/2023/T10-2023/Cover%20Letter%20Sales%20report%20-%20October%20-%20VIE.pdf,toàn thị trường đạt 25.369 xe
+2023-10,members_total,213588,,http://vama.org.vn/Data/upload/files/2023/T10-2023/VAMA%20sales%20report%20October%202023%20-%20Summary.pdf,"Total* 213,588"
+2023-11,market_cbu,9861,ok,http://vama.org.vn/Data/upload/files/2023/T11-2023/Cover%20Letter%20Sales%20report%20-%20November-%20VIE.pdf,nhập khẩu nguyên chiếc là 9.861
+2023-11,market_ckd,18092,ok,http://vama.org.vn/Data/upload/files/2023/T11-2023/Cover%20Letter%20Sales%20report%20-%20November-%20VIE.pdf,lắp ráp trong nước đạt 18.092 xe
+2023-11,market_total,27953,,http://vama.org.vn/Data/upload/files/2023/T11-2023/Cover%20Letter%20Sales%20report%20-%20November-%20VIE.pdf,toàn thị trường đạt 27.953 xe
+2023-11,members_total,240027,,http://vama.org.vn/Data/upload/files/2023/T11-2023/VAMA%20sales%20report%20November%202023%20-%20Summary.pdf,"Total* 240,027"
+2023-12,market_cbu,14696,ok,http://vama.org.vn/Data/upload/files/2023/Th%C3%A1ng%2012/Cover%20Letter%20Sales%20report%20-%20December-%20VIE.pdf,nhập khẩu nguyên chiếc là 14.696
+2023-12,market_ckd,24044,ok,http://vama.org.vn/Data/upload/files/2023/Th%C3%A1ng%2012/Cover%20Letter%20Sales%20report%20-%20December-%20VIE.pdf,lắp ráp trong nước đạt 24.044 xe
+2023-12,market_total,38740,,http://vama.org.vn/Data/upload/files/2023/Th%C3%A1ng%2012/Cover%20Letter%20Sales%20report%20-%20December-%20VIE.pdf,toàn thị trường đạt 38.740 xe
+2023-12,members_total,276377,,http://vama.org.vn/Data/upload/files/2023/Th%C3%A1ng%2012/VAMA%20sales%20report%20December%202023%20-%20Summary.pdf,"Total* 276,377"
+2024-01,members_total,16697,,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T1/VAMA%20sales%20report%20January%202024%20-%20Summary.pdf,"Total* 16,697"
+2024-02,market_cbu,4971,ok,http://vama.org.vn/Data/upload/files/2024/T2/T3/Cover%20Letter%20Sales%20report%20-%20February%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 4.971
+2024-02,market_ckd,6662,ok,http://vama.org.vn/Data/upload/files/2024/T2/T3/Cover%20Letter%20Sales%20report%20-%20February%20-%20VIE.pdf,lắp ráp trong nước đạt 6.662 xe
+2024-02,market_total,11633,,http://vama.org.vn/Data/upload/files/2024/T2/T3/Cover%20Letter%20Sales%20report%20-%20February%20-%20VIE.pdf,toàn thị trường đạt 11.633 xe
+2024-02,members_total,26714,,http://vama.org.vn/Data/upload/files/2024/T2/T3/VAMA%20sales%20report%20February%202024%20-%20Summary.pdf,"Total* 26,714"
+2024-03,market_cbu,12815,ok,http://vama.org.vn/Data/upload/files/2024/Sales%20data/Cover%20Letter%20Sales%20report%20-%20March-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.815
+2024-03,market_ckd,14474,ok,http://vama.org.vn/Data/upload/files/2024/Sales%20data/Cover%20Letter%20Sales%20report%20-%20March-%20VIE.pdf,lắp ráp trong nước đạt 14.474 xe
+2024-03,market_total,27289,,http://vama.org.vn/Data/upload/files/2024/Sales%20data/Cover%20Letter%20Sales%20report%20-%20March-%20VIE.pdf,toàn thị trường đạt 27.289 xe
+2024-03,members_total,50847,,http://vama.org.vn/Data/upload/files/2024/T3/VAMA%20sales%20report%20March%202024%20-%20Summary.pdf,"Total* 50,847"
+2024-04,market_cbu,12367,ok,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T4/Cover%20Letter%20Sales%20report%20-%20April%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 12.367
+2024-04,market_ckd,11983,ok,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T4/Cover%20Letter%20Sales%20report%20-%20April%20-%20VIE.pdf,lắp ráp trong nước đạt 11.983 xe
+2024-04,market_total,24350,,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T4/Cover%20Letter%20Sales%20report%20-%20April%20-%20VIE.pdf,toàn thị trường đạt 24.350 xe
+2024-04,members_total,71886,,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T4/VAMA%20sales%20report%20April%202024%20-%20Summary.pdf,"Total* 71,886"
+2024-05,market_cbu,13809,ok,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T5/Cover%20Letter%20Sales%20report%20-%20May%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.809
+2024-05,market_ckd,11985,ok,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T5/Cover%20Letter%20Sales%20report%20-%20May%20-%20VIE.pdf,lắp ráp trong nước đạt 11.985 xe
+2024-05,market_total,25794,,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T5/Cover%20Letter%20Sales%20report%20-%20May%20-%20VIE.pdf,toàn thị trường đạt 25.794 xe
+2024-05,members_total,93655,,http://vama.org.vn/Data/upload/files/2024/Sales%20data/T5/VAMA%20sales%20report%20May%202024%20-%20Summary.pdf,"Total* 93,655"
+2024-06,market_cbu,13613,ok,http://vama.org.vn/Data/upload/files/2024/T6-2024/Cover%20Letter%20Sales%20report%20-%20June%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.613
+2024-06,market_ckd,12962,ok,http://vama.org.vn/Data/upload/files/2024/T6-2024/Cover%20Letter%20Sales%20report%20-%20June%20-%20VIE.pdf,lắp ráp trong nước đạt 12.962 xe
+2024-06,market_total,26575,,http://vama.org.vn/Data/upload/files/2024/T6-2024/Cover%20Letter%20Sales%20report%20-%20June%20-%20VIE.pdf,toàn thị trường đạt 26.575 xe
+2024-06,members_total,115651,,http://vama.org.vn/Data/upload/files/2024/T6-2024/VAMA%20sales%20report%20Jun%202024%20-%20Summary.pdf,"Total* 115,651"
+2024-07,market_cbu,15132,ok,http://vama.org.vn/Data/upload/files/2024/T7-2024/Cover%20Letter%20Sales%20report%20-%20July%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 15.132
+2024-07,market_ckd,13788,ok,http://vama.org.vn/Data/upload/files/2024/T7-2024/Cover%20Letter%20Sales%20report%20-%20July%20-%20VIE.pdf,lắp ráp trong nước đạt 13.788 xe
+2024-07,market_total,28920,,http://vama.org.vn/Data/upload/files/2024/T7-2024/Cover%20Letter%20Sales%20report%20-%20July%20-%20VIE.pdf,toàn thị trường đạt 28.920 xe
+2024-07,members_total,140422,,http://vama.org.vn/Data/upload/files/2024/T7-2024/VAMA%20sales%20report%20Jul%202024%20-%20Summary.pdf,"Total* 140,422"
+2024-08,market_cbu,13132,ok,http://vama.org.vn/Data/upload/files/2024/T8-2024/Cover%20Letter%20Sales%20report%20-%20August%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 13.132
+2024-08,market_ckd,12064,ok,http://vama.org.vn/Data/upload/files/2024/T8-2024/Cover%20Letter%20Sales%20report%20-%20August%20-%20VIE.pdf,lắp ráp trong nước đạt 12.064 xe
+2024-08,market_total,25196,,http://vama.org.vn/Data/upload/files/2024/T8-2024/Cover%20Letter%20Sales%20report%20-%20August%20-%20VIE.pdf,toàn thị trường đạt 25.196 xe
+2024-08,members_total,161830,,http://vama.org.vn/Data/upload/files/2024/T8-2024/VAMA%20sales%20report%20Aug%202024%20-%20Summary.pdf,"Total* 161,830"
+2024-09,market_cbu,17085,ok,http://vama.org.vn/Data/upload/files/2024/T9-2024/Cover%20Letter%20Sales%20report%20-%20September%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 17.085
+2024-09,market_ckd,19500,ok,http://vama.org.vn/Data/upload/files/2024/T9-2024/Cover%20Letter%20Sales%20report%20-%20September%20-%20VIE.pdf,lắp ráp trong nước đạt 19.500 xe
+2024-09,market_total,36585,,http://vama.org.vn/Data/upload/files/2024/T9-2024/Cover%20Letter%20Sales%20report%20-%20September%20-%20VIE.pdf,toàn thị trường đạt 36.585 xe
+2024-09,members_total,193854,,http://vama.org.vn/Data/upload/files/2024/T9-2024/VAMA%20sales%20report%20Sep%202024%20-%20Summary.pdf,"Total* 193,854"
+2024-10,market_cbu,17648,ok,http://vama.org.vn/Data/upload/files/2024/T10-2024/Cover%20Letter%20Sales%20report%20-%20October%20-%20VIE.pdf,nhập khẩu nguyên chiếc là 17.648
+2024-10,market_ckd,21113,ok,http://vama.org.vn/Data/upload/files/2024/T10-2024/Cover%20Letter%20Sales%20report%20-%20October%20-%20VIE.pdf,lắp ráp trong nước đạt 21.113 xe
+2024-10,market_total,38761,,http://vama.org.vn/Data/upload/files/2024/T10-2024/Cover%20Letter%20Sales%20report%20-%20October%20-%20VIE.pdf,toàn thị trường đạt 38.761 xe
+2024-10,members_total,228968,,http://vama.org.vn/Data/upload/files/2024/T10-2024/VAMA%20sales%20report%20Oct%202024%20-%20Summary.pdf,"Total* 228,968"
+2024-11,market_cbu,19086,ok,http://vama.org.vn/Data/upload/files/2024/T11-2024/Cover%20Letter%20Sales%20report%20-%20November-%20VIE.pdf,nhập khẩu nguyên chiếc là 19.086
+2024-11,market_ckd,25114,ok,http://vama.org.vn/Data/upload/files/2024/T11-2024/Cover%20Letter%20Sales%20report%20-%20November-%20VIE.pdf,lắp ráp trong nước đạt 25.114 xe
+2024-11,market_total,44200,,http://vama.org.vn/Data/upload/files/2024/T11-2024/Cover%20Letter%20Sales%20report%20-%20November-%20VIE.pdf,toàn thị trường đạt 44.200 xe
+2024-11,members_total,268576,,http://vama.org.vn/Data/upload/files/2024/T11-2024/VAMA%20sales%20report%20Nov%202024%20-%20Summary.pdf,"Total* 268,576"
+2024-12,market_cbu,18736,ok,http://vama.org.vn/Data/upload/files/2024/T12-2024/Cover%20Letter%20Sales%20report%20-%20December-%20VIE.pdf,nhập khẩu nguyên chiếc là 18.736
+2024-12,market_ckd,12862,ok,http://vama.org.vn/Data/upload/files/2024/T12-2024/Cover%20Letter%20Sales%20report%20-%20December-%20VIE.pdf,lắp ráp trong nước đạt 12.862 xe
+2024-12,market_total,31598,,http://vama.org.vn/Data/upload/files/2024/T12-2024/Cover%20Letter%20Sales%20report%20-%20December-%20VIE.pdf,toàn thị trường đạt 31.598 xe
+2024-12,members_total,295979,,http://vama.org.vn/Data/upload/files/2024/T12-2024/VAMA%20sales%20report%20Dec%202024%20-%20Summary.pdf,"Total* 295,979"
+2025-01,market_cbu,9773,ok,http://vama.org.vn/Data/upload/files/2025/T1-2025/Cover%20Letter%20Sales%20report%20-%20January%20(VIE).pdf,nhập khẩu nguyên chiếc là 9.773
+2025-01,market_ckd,9120,ok,http://vama.org.vn/Data/upload/files/2025/T1-2025/Cover%20Letter%20Sales%20report%20-%20January%20(VIE).pdf,lắp ráp trong nước đạt 9.120 xe
+2025-01,market_commercial,4354,ok,http://vama.org.vn/Data/upload/files/2025/T1-2025/Cover%20Letter%20Sales%20report%20-%20January%20(VIE).pdf,bao gồm 14.201 xe du lịch; 4.354 xe thương mại và 338 xe chuyên dụng
+2025-01,market_passenger,14201,ok,http://vama.org.vn/Data/upload/files/2025/T1-2025/Cover%20Letter%20Sales%20report%20-%20January%20(VIE).pdf,bao gồm 14.201 xe du lịch; 4.354 xe thương mại và 338 xe chuyên dụng
+2025-01,market_special,338,ok,http://vama.org.vn/Data/upload/files/2025/T1-2025/Cover%20Letter%20Sales%20report%20-%20January%20(VIE).pdf,bao gồm 14.201 xe du lịch; 4.354 xe thương mại và 338 xe chuyên dụng
+2025-01,market_total,18893,,http://vama.org.vn/Data/upload/files/2025/T1-2025/Cover%20Letter%20Sales%20report%20-%20January%20(VIE).pdf,toàn thị trường đạt 18.893 xe
+2025-01,members_total,15676,,http://vama.org.vn/Data/upload/files/2025/T1-2025/VAMA%20sales%20report%20January%202025%20-%20Summary.pdf,"Total* 15,676"
+2025-02,market_cbu,10539,ok,http://vama.org.vn/Data/upload/files/2025/T2-2025/Cover%20Letter%20Sales%20report%20-%20February%20(VIE).pdf,nhập khẩu nguyên chiếc là 10.539
+2025-02,market_ckd,11067,ok,http://vama.org.vn/Data/upload/files/2025/T2-2025/Cover%20Letter%20Sales%20report%20-%20February%20(VIE).pdf,lắp ráp trong nước đạt 11.067 xe
+2025-02,market_commercial,6775,ok,http://vama.org.vn/Data/upload/files/2025/T2-2025/Cover%20Letter%20Sales%20report%20-%20February%20(VIE).pdf,bao gồm 14.549 xe du lịch; 6.775 xe thương mại và 282 xe chuyên dụng
+2025-02,market_passenger,14549,ok,http://vama.org.vn/Data/upload/files/2025/T2-2025/Cover%20Letter%20Sales%20report%20-%20February%20(VIE).pdf,bao gồm 14.549 xe du lịch; 6.775 xe thương mại và 282 xe chuyên dụng
+2025-02,market_special,282,ok,http://vama.org.vn/Data/upload/files/2025/T2-2025/Cover%20Letter%20Sales%20report%20-%20February%20(VIE).pdf,bao gồm 14.549 xe du lịch; 6.775 xe thương mại và 282 xe chuyên dụng
+2025-02,market_total,21606,,http://vama.org.vn/Data/upload/files/2025/T2-2025/Cover%20Letter%20Sales%20report%20-%20February%20(VIE).pdf,toàn thị trường đạt 21.606 xe
+2025-02,members_total,32857,,http://vama.org.vn/Data/upload/files/2025/T2-2025/VAMA%20sales%20report%20February%202025%20-%20Summary.pdf,"Total* 32,857"
+2025-03,market_cbu,16863,ok,http://vama.org.vn/Data/upload/files/2025/T3-2025/Cover%20Letter%20Sales%20report%20-%20Mar%20(VIE).pdf,nhập khẩu nguyên chiếc là 16.863
+2025-03,market_ckd,14887,ok,http://vama.org.vn/Data/upload/files/2025/T3-2025/Cover%20Letter%20Sales%20report%20-%20Mar%20(VIE).pdf,lắp ráp trong nước đạt 14.887 xe
+2025-03,market_commercial,9231,ok,http://vama.org.vn/Data/upload/files/2025/T3-2025/Cover%20Letter%20Sales%20report%20-%20Mar%20(VIE).pdf,bao gồm 22.339 xe du lịch; 9.231 xe thương mại và 180 xe chuyên dụng
+2025-03,market_passenger,22339,ok,http://vama.org.vn/Data/upload/files/2025/T3-2025/Cover%20Letter%20Sales%20report%20-%20Mar%20(VIE).pdf,bao gồm 22.339 xe du lịch; 9.231 xe thương mại và 180 xe chuyên dụng
+2025-03,market_special,180,ok,http://vama.org.vn/Data/upload/files/2025/T3-2025/Cover%20Letter%20Sales%20report%20-%20Mar%20(VIE).pdf,bao gồm 22.339 xe du lịch; 9.231 xe thương mại và 180 xe chuyên dụng
+2025-03,market_total,31750,,http://vama.org.vn/Data/upload/files/2025/T3-2025/Cover%20Letter%20Sales%20report%20-%20Mar%20(VIE).pdf,toàn thị trường đạt 31.750 xe
+2025-03,members_total,58936,,http://vama.org.vn/Data/upload/files/2025/T3-2025/VAMA%20sales%20report%20March%202025%20-%20Summary.pdf,"Total* 58,936"
+2025-04,market_cbu,15695,ok,http://vama.org.vn/Data/upload/files/2025/T4-2025/Cover%20Letter%20Sales%20report%20-%20April%20(VIE).pdf,nhập khẩu nguyên chiếc là 15.695
+2025-04,market_ckd,13890,ok,http://vama.org.vn/Data/upload/files/2025/T4-2025/Cover%20Letter%20Sales%20report%20-%20April%20(VIE).pdf,lắp ráp trong nước đạt 13.890 xe
+2025-04,market_commercial,8619,ok,http://vama.org.vn/Data/upload/files/2025/T4-2025/Cover%20Letter%20Sales%20report%20-%20April%20(VIE).pdf,bao gồm 20.766 xe du lịch; 8.619 xe thương mại và 200 xe chuyên dụng
+2025-04,market_passenger,20766,ok,http://vama.org.vn/Data/upload/files/2025/T4-2025/Cover%20Letter%20Sales%20report%20-%20April%20(VIE).pdf,bao gồm 20.766 xe du lịch; 8.619 xe thương mại và 200 xe chuyên dụng
+2025-04,market_special,200,ok,http://vama.org.vn/Data/upload/files/2025/T4-2025/Cover%20Letter%20Sales%20report%20-%20April%20(VIE).pdf,bao gồm 20.766 xe du lịch; 8.619 xe thương mại và 200 xe chuyên dụng
+2025-04,market_total,29585,,http://vama.org.vn/Data/upload/files/2025/T4-2025/Cover%20Letter%20Sales%20report%20-%20April%20(VIE).pdf,toàn thị trường đạt 29.585 xe
+2025-04,members_total,82122,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/T7/VAMA%20sales%20report%20April%202025%20-%20Summary.pdf,"Total* 82,122"
+2025-05,market_cbu,15410,ok,http://vama.org.vn/Data/upload/files/2025/T5-2025/Cover%20Letter%20Sales%20report%20-%20May%20(VIE).pdf,nhập khẩu nguyên chiếc là 15.410
+2025-05,market_ckd,13800,ok,http://vama.org.vn/Data/upload/files/2025/T5-2025/Cover%20Letter%20Sales%20report%20-%20May%20(VIE).pdf,lắp ráp trong nước đạt 13.800 xe
+2025-05,market_commercial,8983,ok,http://vama.org.vn/Data/upload/files/2025/T5-2025/Cover%20Letter%20Sales%20report%20-%20May%20(VIE).pdf,bao gồm 20.014 xe du lịch; 8.983 xe thương mại và 213 xe chuyên dụng
+2025-05,market_passenger,20014,ok,http://vama.org.vn/Data/upload/files/2025/T5-2025/Cover%20Letter%20Sales%20report%20-%20May%20(VIE).pdf,bao gồm 20.014 xe du lịch; 8.983 xe thương mại và 213 xe chuyên dụng
+2025-05,market_special,213,ok,http://vama.org.vn/Data/upload/files/2025/T5-2025/Cover%20Letter%20Sales%20report%20-%20May%20(VIE).pdf,bao gồm 20.014 xe du lịch; 8.983 xe thương mại và 213 xe chuyên dụng
+2025-05,market_total,29210,,http://vama.org.vn/Data/upload/files/2025/T5-2025/Cover%20Letter%20Sales%20report%20-%20May%20(VIE).pdf,toàn thị trường đạt 29.210 xe
+2025-05,members_total,104780,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/T7/VAMA%20sales%20report%20May%202025%20-%20Summary.pdf,"Total* 104,780"
+2025-06,market_cbu,17622,ok,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/Th%C3%A1ng%206/Cover%20Letter%20Sales%20report%20-%20Jun%20(VIE).pdf,nhập khẩu nguyên chiếc là 17.622
+2025-06,market_ckd,14355,ok,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/Th%C3%A1ng%206/Cover%20Letter%20Sales%20report%20-%20Jun%20(VIE).pdf,lắp ráp trong nước đạt 14.355 xe
+2025-06,market_commercial,8782,ok,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/Th%C3%A1ng%206/Cover%20Letter%20Sales%20report%20-%20Jun%20(VIE).pdf,bao gồm 22.934 xe du lịch; 8.782 xe thương mại và 261 xe chuyên dụng
+2025-06,market_passenger,22934,ok,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/Th%C3%A1ng%206/Cover%20Letter%20Sales%20report%20-%20Jun%20(VIE).pdf,bao gồm 22.934 xe du lịch; 8.782 xe thương mại và 261 xe chuyên dụng
+2025-06,market_special,261,ok,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/Th%C3%A1ng%206/Cover%20Letter%20Sales%20report%20-%20Jun%20(VIE).pdf,bao gồm 22.934 xe du lịch; 8.782 xe thương mại và 261 xe chuyên dụng
+2025-06,market_total,31977,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/Th%C3%A1ng%206/Cover%20Letter%20Sales%20report%20-%20Jun%20(VIE).pdf,toàn thị trường đạt 31.977 xe
+2025-06,members_total,130573,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/T7/VAMA%20sales%20report%20June%202025%20-%20Summary.pdf,"Total* 130,573"
+2025-07,market_cbu,16038,ok,http://vama.org.vn/Data/upload/files/2025/Cover%20Letter%20Sales%20report%20-%20July%20(VIE).pdf,nhập khẩu nguyên chiếc là 16.038
+2025-07,market_ckd,15701,ok,http://vama.org.vn/Data/upload/files/2025/Cover%20Letter%20Sales%20report%20-%20July%20(VIE).pdf,lắp ráp trong nước đạt 15.701 xe
+2025-07,market_commercial,8805,ok,http://vama.org.vn/Data/upload/files/2025/Cover%20Letter%20Sales%20report%20-%20July%20(VIE).pdf,bao gồm 22.292 xe du lịch; 8.805 xe thương mại và 642 xe chuyên dụng
+2025-07,market_passenger,22292,ok,http://vama.org.vn/Data/upload/files/2025/Cover%20Letter%20Sales%20report%20-%20July%20(VIE).pdf,bao gồm 22.292 xe du lịch; 8.805 xe thương mại và 642 xe chuyên dụng
+2025-07,market_special,642,ok,http://vama.org.vn/Data/upload/files/2025/Cover%20Letter%20Sales%20report%20-%20July%20(VIE).pdf,bao gồm 22.292 xe du lịch; 8.805 xe thương mại và 642 xe chuyên dụng
+2025-07,market_total,31739,,http://vama.org.vn/Data/upload/files/2025/Cover%20Letter%20Sales%20report%20-%20July%20(VIE).pdf,toàn thị trường đạt 31.739 xe
+2025-07,members_total,157146,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/T7/VAMA%20sales%20report%20July%202025%20-%20Summary.pdf,"Total* 157,146"
+2025-08,market_cbu,13302,ok,http://vama.org.vn/Data/upload/files/2025/T9/T8/Cover%20Letter%20Sales%20report%20-%20Aug%20(VIE).pdf,nhập khẩu nguyên chiếc là 13.302
+2025-08,market_ckd,12671,ok,http://vama.org.vn/Data/upload/files/2025/T9/T8/Cover%20Letter%20Sales%20report%20-%20Aug%20(VIE).pdf,lắp ráp trong nước đạt 12.671 xe
+2025-08,market_commercial,8367,ok,http://vama.org.vn/Data/upload/files/2025/T9/T8/Cover%20Letter%20Sales%20report%20-%20Aug%20(VIE).pdf,bao gồm 17.304 xe du lịch; 8.367 xe thương mại và 302 xe chuyên dụng
+2025-08,market_passenger,17304,ok,http://vama.org.vn/Data/upload/files/2025/T9/T8/Cover%20Letter%20Sales%20report%20-%20Aug%20(VIE).pdf,bao gồm 17.304 xe du lịch; 8.367 xe thương mại và 302 xe chuyên dụng
+2025-08,market_special,302,ok,http://vama.org.vn/Data/upload/files/2025/T9/T8/Cover%20Letter%20Sales%20report%20-%20Aug%20(VIE).pdf,bao gồm 17.304 xe du lịch; 8.367 xe thương mại và 302 xe chuyên dụng
+2025-08,market_total,25973,,http://vama.org.vn/Data/upload/files/2025/T9/T8/Cover%20Letter%20Sales%20report%20-%20Aug%20(VIE).pdf,toàn thị trường đạt 25.973 xe
+2025-08,members_total,178834,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/T8/VAMA%20sales%20report%20August%202025%20-%20Summary.pdf,"Total* 178,834"
+2025-09,market_cbu,16261,ok,http://vama.org.vn/Data/upload/files/2025/T9/Cover%20Letter%20Sales%20report%20-%20Sep(VIE).pdf,nhập khẩu nguyên chiếc là 16.261
+2025-09,market_ckd,14427,ok,http://vama.org.vn/Data/upload/files/2025/T9/Cover%20Letter%20Sales%20report%20-%20Sep(VIE).pdf,lắp ráp trong nước đạt 14.427 xe
+2025-09,market_commercial,9535,ok,http://vama.org.vn/Data/upload/files/2025/T9/Cover%20Letter%20Sales%20report%20-%20Sep(VIE).pdf,bao gồm 20.559 xe du lịch; 9.535 xe thương mại và 594 xe chuyên dụng
+2025-09,market_passenger,20559,ok,http://vama.org.vn/Data/upload/files/2025/T9/Cover%20Letter%20Sales%20report%20-%20Sep(VIE).pdf,bao gồm 20.559 xe du lịch; 9.535 xe thương mại và 594 xe chuyên dụng
+2025-09,market_special,594,ok,http://vama.org.vn/Data/upload/files/2025/T9/Cover%20Letter%20Sales%20report%20-%20Sep(VIE).pdf,bao gồm 20.559 xe du lịch; 9.535 xe thương mại và 594 xe chuyên dụng
+2025-09,market_total,30688,,http://vama.org.vn/Data/upload/files/2025/T9/Cover%20Letter%20Sales%20report%20-%20Sep(VIE).pdf,toàn thị trường đạt 30.688 xe
+2025-09,members_total,205125,,http://vama.org.vn/Data/upload/files/2025/T9/VAMA%20sales%20report%20September%202025%20-%20Summary.pdf,"Total* 205,125"
+2025-10,market_cbu,20781,ok,http://vama.org.vn/Data/upload/files/2025/T10/Cover%20Letter%20Sales%20report%20-%20Oct%20(VIE).pdf,nhập khẩu nguyên chiếc là 20.781
+2025-10,market_ckd,17129,ok,http://vama.org.vn/Data/upload/files/2025/T10/Cover%20Letter%20Sales%20report%20-%20Oct%20(VIE).pdf,lắp ráp trong nước đạt 17.129 xe
+2025-10,market_commercial,10162,ok,http://vama.org.vn/Data/upload/files/2025/T10/Cover%20Letter%20Sales%20report%20-%20Oct%20(VIE).pdf,bao gồm 27.246 xe du lịch; 10.162 xe thương mại và 502 xe chuyên dụng
+2025-10,market_passenger,27246,ok,http://vama.org.vn/Data/upload/files/2025/T10/Cover%20Letter%20Sales%20report%20-%20Oct%20(VIE).pdf,bao gồm 27.246 xe du lịch; 10.162 xe thương mại và 502 xe chuyên dụng
+2025-10,market_special,502,ok,http://vama.org.vn/Data/upload/files/2025/T10/Cover%20Letter%20Sales%20report%20-%20Oct%20(VIE).pdf,bao gồm 27.246 xe du lịch; 10.162 xe thương mại và 502 xe chuyên dụng
+2025-10,market_total,37910,,http://vama.org.vn/Data/upload/files/2025/T10/Cover%20Letter%20Sales%20report%20-%20Oct%20(VIE).pdf,toàn thị trường đạt 37.910 xe
+2025-10,members_total,236969,,http://vama.org.vn/Data/upload/files/2025/T10/VAMA%20sales%20report%20October%202025%20-%20Summary.pdf,"Total* 236,969"
+2025-11,market_cbu,20968,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Nov%20(VIE).pdf,nhập khẩu nguyên chiếc là 20.968
+2025-11,market_ckd,18370,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Nov%20(VIE).pdf,lắp ráp trong nước đạt 18.370 xe
+2025-11,market_commercial,10273,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Nov%20(VIE).pdf,bao gồm 28.577 xe du lịch; 10.273 xe thương mại và 488 xe chuyên dụng
+2025-11,market_passenger,28577,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Nov%20(VIE).pdf,bao gồm 28.577 xe du lịch; 10.273 xe thương mại và 488 xe chuyên dụng
+2025-11,market_special,488,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Nov%20(VIE).pdf,bao gồm 28.577 xe du lịch; 10.273 xe thương mại và 488 xe chuyên dụng
+2025-11,market_total,39338,,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Nov%20(VIE).pdf,toàn thị trường đạt 39.338 xe
+2025-11,members_total,270658,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/T12/VAMA%20sales%20report%20November%202025%20-%20Summary.pdf,"Total* 270,658"
+2025-12,market_cbu,23241,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Dec%20(VIE).pdf,nhập khẩu nguyên chiếc là 23.241
+2025-12,market_ckd,23826,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Dec%20(VIE).pdf,lắp ráp trong nước đạt 23.826 xe
+2025-12,market_commercial,10741,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Dec%20(VIE).pdf,bao gồm 35.803 xe du lịch; 10.741 xe thương mại và 523 xe chuyên dụng
+2025-12,market_passenger,35803,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Dec%20(VIE).pdf,bao gồm 35.803 xe du lịch; 10.741 xe thương mại và 523 xe chuyên dụng
+2025-12,market_special,523,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Dec%20(VIE).pdf,bao gồm 35.803 xe du lịch; 10.741 xe thương mại và 523 xe chuyên dụng
+2025-12,market_total,47067,,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20Dec%20(VIE).pdf,toàn thị trường đạt 47.067 xe
+2025-12,members_total,313359,,http://vama.org.vn/Data/upload/files/2025/B%C3%A1o%20c%C3%A1o%20b%C3%A1n%20h%C3%A0ng/VAMA%20sales%20report%20December%202025%20-%20Summary.pdf,"Total* 313,359"
+2026-01,market_cbu,18841,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Jan%20(VIE).pdf,nhập khẩu nguyên chiếc là 18.841
+2026-01,market_ckd,18034,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Jan%20(VIE).pdf,lắp ráp trong nước đạt 18.034 xe
+2026-01,market_commercial,10312,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Jan%20(VIE).pdf,bao gồm 26.102 xe du lịch; 10.312 xe thương mại và 461 xe chuyên dụng
+2026-01,market_passenger,26102,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Jan%20(VIE).pdf,bao gồm 26.102 xe du lịch; 10.312 xe thương mại và 461 xe chuyên dụng
+2026-01,market_special,461,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Jan%20(VIE).pdf,bao gồm 26.102 xe du lịch; 10.312 xe thương mại và 461 xe chuyên dụng
+2026-01,market_total,36875,,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Jan%20(VIE).pdf,toàn thị trường đạt 36.875 xe
+2026-01,members_total,29774,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20January%202026%20-%20Summary.pdf,"Total* 29,774"
+2026-02,market_cbu,10058,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Feb%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 10.058
+2026-02,market_ckd,9220,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Feb%202026%20(VIE).pdf,lắp ráp trong nước đạt 9.220 xe
+2026-02,market_commercial,6542,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Feb%202026%20(VIE).pdf,bao gồm 12.376 xe du lịch; 6.542 xe thương mại và 360 xe chuyên dụng
+2026-02,market_passenger,12376,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Feb%202026%20(VIE).pdf,bao gồm 12.376 xe du lịch; 6.542 xe thương mại và 360 xe chuyên dụng
+2026-02,market_special,360,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Feb%202026%20(VIE).pdf,bao gồm 12.376 xe du lịch; 6.542 xe thương mại và 360 xe chuyên dụng
+2026-02,market_total,19278,,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Feb%202026%20(VIE).pdf,toàn thị trường đạt 19.278 xe
+2026-02,members_total,45439,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20February%202026%20-%20Summary.pdf,"Total* 45,439"
+2026-03,market_cbu,23011,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Mar%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 23.011
+2026-03,market_ckd,15693,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Mar%202026%20(VIE).pdf,lắp ráp trong nước đạt 15.693 xe
+2026-03,market_commercial,13323,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Mar%202026%20(VIE).pdf,bao gồm 24.858 xe du lịch; 13.323 xe thương mại và 523 xe chuyên dụng
+2026-03,market_passenger,24858,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Mar%202026%20(VIE).pdf,bao gồm 24.858 xe du lịch; 13.323 xe thương mại và 523 xe chuyên dụng
+2026-03,market_special,523,ok,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Mar%202026%20(VIE).pdf,bao gồm 24.858 xe du lịch; 13.323 xe thương mại và 523 xe chuyên dụng
+2026-03,market_total,38704,,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/Cover%20Letter%20Sales%20report%20-%20Mar%202026%20(VIE).pdf,toàn thị trường đạt 38.704 xe
+2026-03,members_total,76790,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20Mar%202026%20-%20Summary.pdf,"Total* 76,790"
+2026-04,market_cbu,18013,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20April%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 18.013
+2026-04,market_ckd,13924,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20April%202026%20(VIE).pdf,lắp ráp trong nước đạt 13.924 xe
+2026-04,market_commercial,9805,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20April%202026%20(VIE).pdf,bao gồm 21.284 xe du lịch; 9.805 xe thương mại và 848 xe chuyên dụng
+2026-04,market_passenger,21284,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20April%202026%20(VIE).pdf,bao gồm 21.284 xe du lịch; 9.805 xe thương mại và 848 xe chuyên dụng
+2026-04,market_special,848,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20April%202026%20(VIE).pdf,bao gồm 21.284 xe du lịch; 9.805 xe thương mại và 848 xe chuyên dụng
+2026-04,market_total,31937,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20April%202026%20(VIE).pdf,toàn thị trường đạt 31.937 xe
+2026-04,members_total,101269,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20April%202026%20-%20Summary.pdf,"Total* 101,269"
+2026-05,market_cbu,16855,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20May%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 16.855
+2026-05,market_ckd,13080,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20May%202026%20(VIE).pdf,lắp ráp trong nước đạt 13.080 xe
+2026-05,market_commercial,10288,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20May%202026%20(VIE).pdf,bao gồm 19.182 xe du lịch; 10.288 xe thương mại và 465 xe chuyên dụng
+2026-05,market_passenger,19182,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20May%202026%20(VIE).pdf,bao gồm 19.182 xe du lịch; 10.288 xe thương mại và 465 xe chuyên dụng
+2026-05,market_special,465,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20May%202026%20(VIE).pdf,bao gồm 19.182 xe du lịch; 10.288 xe thương mại và 465 xe chuyên dụng
+2026-05,market_total,29935,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20May%202026%20(VIE).pdf,toàn thị trường đạt 29.935 xe
+2026-05,members_total,125405,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20May%202026%20-%20Summary.pdf,"Total* 125,405"
+2026-06,market_cbu,18563,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20June%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 18.563
+2026-06,market_ckd,12541,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20June%202026%20(VIE).pdf,lắp ráp trong nước đạt 12.541 xe
+2026-06,market_commercial,9526,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20June%202026%20(VIE).pdf,bao gồm 21.007 xe du lịch; 9.526 xe thương mại và 571 xe chuyên dụng
+2026-06,market_passenger,21007,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20June%202026%20(VIE).pdf,bao gồm 21.007 xe du lịch; 9.526 xe thương mại và 571 xe chuyên dụng
+2026-06,market_special,571,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20June%202026%20(VIE).pdf,bao gồm 21.007 xe du lịch; 9.526 xe thương mại và 571 xe chuyên dụng
+2026-06,market_total,31104,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20June%202026%20(VIE).pdf,"toàn thị trường đạt 31,104 xe"
+2026-06,members_total,149761,,http://vama.org.vn/Data/upload/files/2026/Ch%E1%BB%89nh%20s%E1%BB%ADa/VAMA%20sales%20report%20June%202026%20-%20%20Summary.pdf,"Total* 149,761"
+2026-07,market_cbu,19909,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20July%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 19.909
+2026-07,market_ckd,13798,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20July%202026%20(VIE).pdf,lắp ráp trong nước đạt 13.798 xe
+2026-07,market_commercial,7888,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20July%202026%20(VIE).pdf,bao gồm 25.190 xe du lịch; 7.888 xe thương mại và 629 xe chuyên dụng
+2026-07,market_passenger,25190,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20July%202026%20(VIE).pdf,bao gồm 25.190 xe du lịch; 7.888 xe thương mại và 629 xe chuyên dụng
+2026-07,market_special,629,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20July%202026%20(VIE).pdf,bao gồm 25.190 xe du lịch; 7.888 xe thương mại và 629 xe chuyên dụng
+2026-07,market_total,33707,,http://vama.org.vn/Data/upload/files/2026/BCBH/Edit/Cover%20Letter%20Sales%20report%20-%20July%202026%20(VIE).pdf,"toàn thị trường đạt 33,707 xe"
+2026-07,members_total,175007,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20July%202026%20-%20%20Summary.pdf,"Total* 175,007"
+2026-08,market_cbu,15435,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20August%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 15.435
+2026-08,market_ckd,9960,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20August%202026%20(VIE).pdf,lắp ráp trong nước đạt 9.960 xe
+2026-08,market_commercial,8258,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20August%202026%20(VIE).pdf,bao gồm 16.738 xe du lịch; 8.258xe thương mại và 399 xe chuyên dụng
+2026-08,market_passenger,16738,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20August%202026%20(VIE).pdf,bao gồm 16.738 xe du lịch; 8.258xe thương mại và 399 xe chuyên dụng
+2026-08,market_special,399,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20August%202026%20(VIE).pdf,bao gồm 16.738 xe du lịch; 8.258xe thương mại và 399 xe chuyên dụng
+2026-08,market_total,25395,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20August%202026%20(VIE).pdf,toàn thị trường đạt 25.395 xe
+2026-08,members_total,193898,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20August%202026%20-%20%20Summary.pdf,"Total* 193,898"
+2026-09,market_cbu,21310,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 21.310
+2026-09,market_ckd,13784,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,lắp ráp trong nước đạt 13.784 xe
+2026-09,market_commercial,9807,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,bao gồm 24.655 xe du lịch; 9.807 xe thương mại và 632 xe chuyên dụng
+2026-09,market_passenger,24655,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,bao gồm 24.655 xe du lịch; 9.807 xe thương mại và 632 xe chuyên dụng
+2026-09,market_special,632,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,bao gồm 24.655 xe du lịch; 9.807 xe thương mại và 632 xe chuyên dụng
+2026-09,market_total,35094,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20September%202026%20(VIE).pdf,toàn thị trường đạt 35.094 xe
+2026-09,members_total,220107,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20September%202026%20-%20%20Summary.pdf,"Total* 220,107"
+2026-10,market_cbu,16204,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,nhập khẩu nguyên chiếc là 16.204
+2026-10,market_ckd,12753,ok,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,lắp ráp trong nước đạt 12.753 xe
+2026-10,market_commercial,9698,fail,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 9.698 xe thương mại và 544 xe chuyên dụng
+2026-10,market_passenger,20715,fail,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 9.698 xe thương mại và 544 xe chuyên dụng
+2026-10,market_special,544,fail,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,bao gồm 20.715 xe du lịch; 9.698 xe thương mại và 544 xe chuyên dụng
+2026-10,market_total,28957,,http://vama.org.vn/Data/upload/files/2026/BCBH/Cover%20Letter%20Sales%20report%20-%20October%202026%20(VIE).pdf,toàn thị trường đạt 28.957 xe
+2026-10,members_total,242913,,http://vama.org.vn/Data/upload/files/2026/BCBH/VAMA%20sales%20report%20October%202026%20-%20%20Summary.pdf,"Total* 242,913"

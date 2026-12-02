@@ -141,7 +141,7 @@ def build_vinfast(dl):
             ytd[r['period']].add(ival(r['value']))
     for r in rd('press_vinfast.csv'):
         if r['metric'] == 'vinfast_vn_month' and PER.match(r['period']):
-            if is_rounded(r['value'], r['quote'], r['scope_note']) or re.search(r'hơn|khoảng|ước', r['scope_note'] or '', re.I):
+            if is_rounded(r['value'], r['quote'], r['scope_note']) or re.search(r'\bhơn\b|khoảng|ước', r['scope_note'] or '', re.I):
                 continue
             v = ival(r['value'])
             if v and v in ytd[r['period']]:
@@ -268,6 +268,57 @@ def main():
         if r['value'] not in ('', None):
             dl[r['series_id']][r['period']] = float(r['value'])
     vama = build_vama()
+    # Báo cáo gốc VAMA (scripts/fetch_vama.py) thay số báo chí: thư bìa = "toàn thị trường" (thành viên + xe nhập khẩu của
+    # đơn vị ngoài VAMA), Summary = thành viên. Tháng có số gốc mang đoạn 'O' (cùng định nghĩa, so cùng kỳ được với nhau);
+    # tháng chỉ có số báo chí giữ đoạn A/B/C theo cách báo chí dẫn, không so với tháng số gốc.
+    off = collections.defaultdict(dict)
+    for r in rd('vama_official.csv'):
+        off[r['period']][r['metric']] = r
+    vama['tier'] = {p: 'press' for p in vama['reported']}
+    press_head = collections.defaultdict(set)
+    for r in rd('press_vama.csv'):
+        if r['metric'] in ('vama_total', 'market_total') and ival(r['value']):
+            press_head[r['period']].add(ival(r['value']))
+    for p, m in off.items():
+        if 'market_total' in m:
+            v = ival(m['market_total']['value'])
+            # Thư bìa gõ nhầm tổng (vd 05/2021 ghi 15.585 xe, cả hai cách chia đều cộng ra 25.585): khi tổng du lịch + thương mại
+            # + chuyên dụng bằng tổng CKD + CBU mà khác số tổng ghi trên thư thì dùng tổng cấu phần, ghi xung đột.
+            g = lambda k: ival(m[k]['value']) if k in m else None
+            sa = [g('market_passenger'), g('market_commercial'), g('market_special')]
+            sb = [g('market_ckd'), g('market_cbu')]
+            if all(x is not None for x in sa + sb) and sum(sa) == sum(sb) and sum(sa) != v:
+                conflicts.append({'dataset': 'vama_official_total', 'period': p, 'values': [v, sum(sa)], 'chosen': sum(sa),
+                                  'rule': 'thư bìa gõ nhầm tổng: hai cách chia (chủng loại, CKD/CBU) cùng cộng ra một số'})
+                v = sum(sa)
+                for k in ('market_passenger', 'market_commercial', 'market_special', 'market_ckd', 'market_cbu'):
+                    m[k] = dict(m[k], check='ok')
+            if p in vama['reported'] and vama['reported'][p] != v:
+                conflicts.append({'dataset': 'vama_reported', 'period': p, 'values': [vama['reported'][p], v], 'chosen': v, 'rule': 'ưu tiên thư bìa báo cáo VAMA'})
+            vama['reported'][p], vama['src'][p], vama['seg'][p], vama['tier'][p] = v, m['market_total']['source_url'], 'O', 'official'
+            for k in ('passenger', 'commercial', 'special', 'ckd', 'cbu'):
+                vama[k].pop(p, None)
+                r = m.get('market_' + k)
+                if r and r['check'] == 'ok':
+                    vama[k][p] = ival(r['value'])
+                elif r:
+                    conflicts.append({'dataset': 'vama_official_' + k, 'period': p, 'values': [ival(r['value'])], 'chosen': None, 'rule': 'cấu phần không khớp tổng trong thư bìa: bỏ'})
+        if 'members_total' in m:
+            vama['members'][p] = ival(m['members_total']['value'])
+    # Summary đời cũ có tháng trích nhầm số lũy kế: số thành viên phải nằm trong 60–100% số toàn thị trường cùng tháng.
+    for p in list(vama['members']):
+        mk = vama['reported'].get(p)
+        if mk and not (0.6 * mk <= vama['members'][p] <= mk):
+            conflicts.append({'dataset': 'vama_members', 'period': p, 'values': [vama['members'][p], mk], 'chosen': None, 'rule': 'số thành viên ngoài 60–100% số toàn thị trường: bỏ'})
+            vama['members'].pop(p)
+    # Số báo chí trùng số "toàn thị trường" của thư bìa ở hầu hết tháng có cả hai (đếm ở coverage.json): tháng chỉ có số báo chí
+    # được coi cùng định nghĩa ('O'), so cùng kỳ được; vẫn ghi tier='press'.
+    same = sum(1 for p in vama['tier'] if vama['tier'][p] == 'official' and p in press_head and vama['reported'][p] in press_head[p])
+    both = sum(1 for p in vama['tier'] if vama['tier'][p] == 'official' and p in press_head)
+    notes.append(f'Số báo chí trùng số toàn thị trường của thư bìa VAMA ở {same}/{both} tháng có cả hai nguồn')
+    if both and same / both >= 0.9:
+        for p in vama['seg']:
+            vama['seg'][p] = 'O'
     for p, v in dl.get('33449', {}).items():  # số thành viên VAMA theo dulieukinhte (03–10/2026)
         if p not in ('2026-01', '2026-02'):
             vama['members'].setdefault(p, int(v))
@@ -306,16 +357,18 @@ def main():
     rp = json.loads((ROOT / 'data' / 'retail-public-data.json').read_text(encoding='utf-8'))
     prod = {r['date'][:7]: r['value'] for r in rp['blocks']['macro']['series']['car_output']['records']}
 
+    # Ranh giới phạm vi: tháng đổi giữa số gốc VAMA và số báo chí (hoặc giữa các đoạn báo chí).
+    ks = sorted(vama['seg'])
+    breaks = [{'period': k, 'note': 'số gốc VAMA' if vama['seg'][k] == 'O' else 'số báo chí dẫn'} for i, k in enumerate(ks) if i and vama['seg'][k] != vama['seg'][ks[i - 1]]]
     payload = {
         'schema': 'auto-sales/1', 'built_at': dt.date.today().isoformat(),
         'vama': vama, 'hyundai': hy, 'vinfast': vf,
         'brands': {'data': {b: dict(sorted(v.items())) for b, v in B.items() if v}, 'src': {b: next(iter(s.values())) for b, s in S.items() if s}, 'quarantine': bad},
         'hybrid': {'month': dict(sorted(hyb.items())), 'src': hyb_src},
         'production': prod, 'imports': {'units': imp_units, 'units_src': imp_src, 'usd': imp_usd, 'by_country_usd': by_country},
-        'breaks': [{'period': '2017-01', 'note': 'Báo chí dẫn số thành viên VAMA (2015–2016 là "toàn thị trường" theo VAMA)'},
-                   {'period': '2025-04', 'note': 'VAMA công bố "toàn thị trường": thành viên + xe nhập khẩu của hãng ngoài VAMA'}],
+        'breaks': breaks,
         'sources': {
-            'vama': 'Báo chí dẫn báo cáo bán hàng VAMA (link từng tháng)',
+            'vama': 'Báo cáo bán hàng VAMA (vama.org.vn: thư bìa, Summary); báo chí dẫn VAMA cho tháng không có báo cáo gốc',
             'hyundai': 'Tập đoàn Thành Công (thanhcong.vn), báo chí',
             'vinfast': 'Báo chí dẫn VinFast; dulieukinhte.com',
             'brands': 'Báo cáo VAMA chi tiết theo hãng qua GitHub Zephyr-Song/sea-auto-market-data và dulieukinhte.com',
