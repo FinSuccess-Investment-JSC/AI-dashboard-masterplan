@@ -3162,12 +3162,12 @@
  "gaps": [
   "2026-01: rubber_service_revenue_mvnd cột lũy kế in \"106.723\", nghi lỗi in nên để null",
   "2026-08: asp_published_mvnd_per_t cột tháng in \"641,47\", nghi lỗi in nên để null",
-  "2024-01: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)",
-  "2024-07: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)",
-  "2024-08: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)",
-  "2025-01: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)",
-  "2025-02: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)",
-  "2025-03: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)",
-  "2025-04: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug)"
+  "2024-01: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống",
+  "2024-07: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống",
+  "2024-08: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống",
+  "2025-01: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống",
+  "2025-02: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống",
+  "2025-03: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống",
+  "2025-04: không tìm thấy báo cáo tháng trên doruco.com.vn (đã quét danh mục 8 trang, tìm kiếm site nhiều từ khóa, thử slug). Kiểm lại 02/12/2026: /tim-kiem/ 6 trang × 4 từ khóa, bộ lọc năm, 15 mẫu slug, tìm web (Vietstock/HOSE): vẫn không có – để trống"
  ]
 }

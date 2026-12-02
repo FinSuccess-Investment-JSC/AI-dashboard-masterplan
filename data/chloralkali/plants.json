@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-26",
+ "generated": "2026-12-02",
  "plants": [
   {
    "id": "vedan",
@@ -1850,6 +1850,19 @@
    ]
   },
   {
+   "as_of": "2025-12-31",
+   "metric": "XDCB dở dang dự án Nghi Sơn (cột 31.12.2025 trong thuyết minh 11 BCTC hợp nhất quý 3/2026: 718.582.886.994 đồng; tổng XDCB dở dang 804,8 tỷ)",
+   "value": 718.6,
+   "unit": "tỷ đồng",
+   "sources": [
+    {
+     "title": "DGC – Báo cáo tài chính hợp nhất quý 3 năm 2026, thuyết minh 11 Chi phí xây dựng cơ bản dở dang, tr. 30 (đọc qua Cơ sở dữ liệu thông tin của Wi)",
+     "url": "https://mcp.widata.vn/nguon/Ac6MsgLs0gQeHsO80UkanW8T",
+     "published": "2026-10-29"
+    }
+   ]
+  },
+  {
    "as_of": "2026-03-31 (suy từ BCTC Q1/2026)",
    "metric": "XDCB dở dang dự án Nghi Sơn (91,4% tổng XDCB dở dang 1.033,5 tỷ)",
    "value": 944.5,
@@ -1887,11 +1900,16 @@
   },
   {
    "as_of": "2026-09-30",
-   "metric": "XDCB dở dang dự án Nghi Sơn",
-   "value": null,
+   "metric": "XDCB dở dang dự án Nghi Sơn (BCTC hợp nhất quý 3/2026, thuyết minh 11: dòng 'Dự án nhà máy hóa chất Nghi Sơn' 1.408.815.059.071 đồng; tổng XDCB dở dang 1.452,8 tỷ; đầu năm 718,6 tỷ)",
+   "value": 1408.8,
    "unit": "tỷ đồng",
-   "note": "Không tìm thấy số công bố trong các nguồn đã đọc",
-   "sources": []
+   "sources": [
+    {
+     "title": "DGC – Báo cáo tài chính hợp nhất quý 3 năm 2026, thuyết minh 11 Chi phí xây dựng cơ bản dở dang, tr. 30 (đọc qua Cơ sở dữ liệu thông tin của Wi)",
+     "url": "https://mcp.widata.vn/nguon/Ac6MsgLs0gQeHsO80UkanW8T",
+     "published": "2026-10-29"
+    }
+   ]
   }
  ],
  "nghison_products": {

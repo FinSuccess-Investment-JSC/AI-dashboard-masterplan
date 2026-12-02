@@ -8,6 +8,7 @@ const D = window.RE_MARKET_HISTORY;
 if (!D) return;
 const C = {navy: '#2938A8', teal: '#59C5C8', plum: '#861C52', gold: '#c29100', grey: '#6b7686'};
 const nf = (v, d = 0) => v == null ? '—' : Number(v).toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
+const n1 = v => v == null ? '—' : Number(v).toLocaleString('vi-VN', {maximumFractionDigits: 1});  // giữ 47,5; 50,8 như nguồn
 const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const note = text => { const d = make('details', 'note-icon'); d.append(make('summary', '', 'ⓘ Lưu ý dữ liệu'), make('div', '', text)); return d; };
 const qk = q => { const [n, y] = q.split('/'); return +y * 10 + +n.slice(1); };
@@ -78,16 +79,52 @@ if (hn.length && hcm.length) {
       {name: 'TP.HCM (cũ)', color: C.teal, kind: 'line', values: vq.map(q => pv(hcm, q, x => !merged(x)))},
       {name: 'TP.HCM (sau sáp nhập)', color: C.gold, kind: 'line', values: vq.map(q => pv(hcm, q, merged))}]});
   legend('chCbrePriceVnd', [['Hà Nội', C.navy], ['TP.HCM (cũ)', C.teal], ['TP.HCM sau sáp nhập', C.gold]]);
-  table('tbl-cbre-price', ['Quý', 'Hà Nội', 'TP.HCM', 'Ghi chú'], vq.slice().reverse().map(q => [q, nf(pv(hn, q)), nf(pv(hcm, q)), [by(hn, q).note, by(hcm, q).note].filter(Boolean).join(' | ')]));
+  table('tbl-cbre-price', ['Quý', 'Hà Nội', 'TP.HCM', 'Ghi chú'], vq.slice().reverse().map(q => [q, n1(pv(hn, q)), n1(pv(hcm, q)), [by(hn, q).note, by(hcm, q).note].filter(Boolean).join(' | ')]));
   sources('chCbrePriceVnd', [...hn, ...hcm].filter(r => isVnd(r)), 'Giảm Q4/2025 ở Hà Nội (90→78) do đại dự án Văn Giang chiếm >60% hàng mở bán, không phải giảm giá cùng dự án. TP.HCM 92→71 ở Q1/2026 là đổi phạm vi (thêm Bình Dương, Bà Rịa – Vũng Tàu cũ). Ô trống: CBRE chưa công bố hoặc chưa tìm được bài gốc.');
-  // USD giai đoạn trước
-  const uq = all.filter(q => qk(q) <= 20231);
+  // Toàn chuỗi CBRE từ 2019 tới quý mới nhất (02/12/2026: chart cũ dừng ở Q1/2023).
+  // CBRE báo USD/m² tới Q1/2023 (Hà Nội) / Q4/2022 (TP.HCM), sau đó triệu đ/m²: hai đơn vị, hai trục, không quy đổi tỷ giá.
+  // TP.HCM từ Q1/2026 là thành phố sau sáp nhập → đường riêng. Vạch dọc đánh dấu quý đổi đơn vị / đổi phạm vi.
   const pu = (rows, q) => { const r = by(rows, q); return r.price != null && !isVnd(r) ? r.price : null; };
-  chart('chCbrePriceUsd', {categories: uq, unit: 'USD/m²', digits: 0, zeroBase: false, aria: 'Giá căn hộ sơ cấp CBRE, USD/m²',
-    series: [{name: 'Hà Nội', color: C.navy, kind: 'line', values: uq.map(q => pu(hn, q))}, {name: 'TP.HCM', color: C.teal, kind: 'line', values: uq.map(q => pu(hcm, q))}]});
-  legend('chCbrePriceUsd', [['Hà Nội', C.navy], ['TP.HCM', C.teal]]);
-  table('tbl-cbre-price-usd', ['Quý', 'Hà Nội', 'TP.HCM'], uq.slice().reverse().map(q => [q, nf(pu(hn, q)), nf(pu(hcm, q))]));
-  sources('chCbrePriceUsd', [...hn, ...hcm].filter(r => qk(r.quarter) <= 20231 && !isVnd(r)), 'Không quy đổi sang VND để tránh thêm giả định tỷ giá; xem đoạn từ 2023 ở chart bên cạnh.');
+  const priced = all.filter(q => [hn, hcm].some(rows => by(rows, q).price != null));
+  const lq = priced.length ? all.filter(q => qk(q) >= qk(priced[0]) && qk(q) <= qk(priced[priced.length - 1])) : [];
+  const lhost = document.getElementById('chCbrePriceAll');
+  if (lhost && lq.length) {
+    const range = `${lq[0]}–${lq[lq.length - 1]}`;
+    const lcard = lhost.closest('.card'), ttl = lcard?.querySelector('.chart-title');
+    if (ttl) ttl.textContent = `Giá căn hộ sơ cấp — Hà Nội, TP.HCM ${range}`;
+    const first = (rows, f) => rows.find(r => r.price != null && f(r))?.quarter;
+    const marks = [[first(hcm, isVnd), 'TP.HCM đổi sang VND'], [first(hn, isVnd), 'Hà Nội đổi sang VND'], [first(hcm, r => isVnd(r) && merged(r.quarter)), 'TP.HCM sau sáp nhập']]
+      .filter(([q]) => q && lq.indexOf(q) > 0).map(([q, text]) => ({i: lq.indexOf(q), text}));
+    const L = [
+      {label: 'Hà Nội · USD/m²', axis: 'usd', color: C.navy, dash: [5, 4], values: lq.map(q => pu(hn, q))},
+      {label: 'TP.HCM · USD/m²', axis: 'usd', color: C.teal, dash: [5, 4], values: lq.map(q => pu(hcm, q))},
+      {label: 'Hà Nội · triệu đ/m²', axis: 'vnd', color: C.navy, values: lq.map(q => pv(hn, q))},
+      {label: 'TP.HCM (cũ) · triệu đ/m²', axis: 'vnd', color: C.teal, values: lq.map(q => pv(hcm, q, x => !merged(x)))},
+      {label: 'TP.HCM sau sáp nhập · triệu đ/m²', axis: 'vnd', color: C.gold, values: lq.map(q => pv(hcm, q, merged))}];
+    lhost.innerHTML = '<div style="position:relative;height:320px"><canvas role="img" aria-label="Giá căn hộ sơ cấp CBRE Hà Nội, TP.HCM theo quý: USD/m² trục trái, triệu đồng/m² trục phải"></canvas></div>';
+    const markPlugin = {id: 'reUnitBreaks', afterDatasetsDraw(ch) {
+      const x = ch.scales.x, ya = ch.scales.usd, ctx = ch.ctx; if (!x || !ya) return;
+      ctx.save(); ctx.font = '600 11px Inter, sans-serif'; ctx.fillStyle = '#5A6385'; ctx.strokeStyle = '#9AA1BC'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+      marks.forEach((m, k) => {
+        const px = (x.getPixelForValue(m.i - 1) + x.getPixelForValue(m.i)) / 2;
+        ctx.beginPath(); ctx.moveTo(px, ya.top); ctx.lineTo(px, ya.bottom); ctx.stroke();
+        const w = ctx.measureText(m.text).width, left = px + 4 + w > ch.chartArea.right;
+        ctx.fillText(m.text, left ? px - 4 - w : px + 4, ya.top + 12 + k * 14);
+      });
+      ctx.restore(); }};
+    const tick = {color: '#6B7392', font: {size: 11.5}};
+    if (window.Chart) new Chart(lhost.querySelector('canvas'), {type: 'line', plugins: [markPlugin],
+      data: {labels: lq, datasets: L.map(s => ({label: s.label, data: s.values, yAxisID: s.axis, borderColor: s.color, backgroundColor: s.color, borderDash: s.dash || [], pointStyle: s.axis === 'usd' ? 'rectRot' : 'circle', borderWidth: 2, pointRadius: s.axis === 'usd' ? 3 : 2.5, pointHoverRadius: 4, tension: 0, spanGaps: false}))},
+      options: {responsive: true, maintainAspectRatio: false, animation: false, interaction: {mode: 'index', intersect: false},
+        plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8, color: '#3B4256', font: {size: 12}}},
+          tooltip: {filter: c => c.raw != null, callbacks: {label: c => ` ${c.dataset.label}: ${n1(c.raw)}`}}},
+        scales: {x: {grid: {display: false}, ticks: {...tick, maxRotation: 0, autoSkip: true, maxTicksLimit: 10}},
+          usd: {position: 'left', title: {display: true, text: 'USD/m² (nét đứt)', color: '#6B7392', font: {size: 11.5}}, grid: {color: '#EEF0F6'}, ticks: {...tick, callback: v => n1(v)}},
+          vnd: {position: 'right', title: {display: true, text: 'triệu đ/m² (nét liền)', color: '#6B7392', font: {size: 11.5}}, grid: {display: false}, ticks: {...tick, callback: v => n1(v)}}}}});
+    table('tbl-cbre-price-all', ['Quý', 'Hà Nội · USD/m²', 'Hà Nội · triệu đ/m²', 'TP.HCM · USD/m²', 'TP.HCM · triệu đ/m²', 'Phạm vi TP.HCM'],
+      lq.slice().reverse().map(q => [q, n1(pu(hn, q)), n1(pv(hn, q)), n1(pu(hcm, q)), n1(pv(hcm, q)), merged(q) ? 'Sau sáp nhập (gồm Bình Dương, Bà Rịa – Vũng Tàu cũ)' : 'TP.HCM cũ']));
+    sources('chCbrePriceAll', [...hn, ...hcm].filter(r => r.price != null && lq.includes(r.quarter)), 'USD/m² và triệu đ/m² là hai trục riêng, không quy đổi tỷ giá; hai đoạn của cùng thành phố không nối với nhau. Ô trống: CBRE chưa công bố hoặc chưa tìm được bài gốc.');
+  }
   // Mở bán mới
   const sq = all.filter(q => by(hn, q).new_supply != null || by(hcm, q).new_supply != null);
   chart('chCbreSupply', {categories: sq, unit: 'căn', digits: 0, aria: 'Căn hộ mở bán mới theo quý',

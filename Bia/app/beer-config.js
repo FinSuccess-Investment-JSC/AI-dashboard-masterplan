@@ -85,8 +85,9 @@ window.PKG = {
     {id: 'chBeerPE', type: 'val', ids: [['120', 'Bia (SAB)', C.gold]], table: 'tbl-beer-pe', src: ['vnd'],
       method: 'Rổ "Bia" của VNDirect (SAB). P/E = vốn hóa ÷ lợi nhuận 4 quý. Vẽ mỗi 5 phiên.',
       insight: 'P/E bia đọc cùng lộ trình thuế: thị trường thường chiết khấu trước các bậc thuế dù lợi nhuận hiện tại còn tốt. Kiểm tiếp lợi nhuận quý I/2027.'},
-    {id: 'chBeerPlan', type: 'tiles', items: [['Kế hoạch 2026 · SAB', '28.959 / 4.937 tỷ', 'doanh thu / LNST (+8%); cổ tức 5.000 đ/cp'], ['Kết quả 6T/2026 · SAB', '2.489 tỷ LNST', '+21% so cùng kỳ · 50% kế hoạch'], ['Biên gộp 6T/2026 · SAB', '37,98%', 'cùng kỳ 34,24%; tăng giá 3 đợt (T4, T5, T7)']],
-      src: [SAB, ['Mekong ASEAN', 'https://mekongasean.vn/bien-loi-nhuan-gop-cua-sabeco-cai-thien-manh-57663.html']], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. SAB có hai số kế hoạch 2026 lệch nhau giữa các báo; ô dùng số ĐHĐCĐ.'},
+    {id: 'chBeerPlan', type: 'tiles', items: [['Kế hoạch 2026 · SAB', '28.959 / 4.937 tỷ', 'doanh thu / LNST (+8%); cổ tức 5.000 đ/cp'], ['Kết quả 9T/2026 · SAB', '3.761 tỷ LNST', '+8,9% so cùng kỳ · 76% kế hoạch'], ['Biên gộp 9T/2026 · SAB', '38%', 'cùng kỳ 35,2%; doanh thu thuần 20.029 tỷ (+5,1%)']],
+      // 02/12/2026: ô kết quả, biên gộp đổi từ 6T/2026 sang 9T/2026 (CafeF 30/10/2026; khớp BCTC hợp nhất quý SAB trong data/beer-financials.json).
+      src: [SAB, ['CafeF', 'https://cafef.vn/sabeco-lai-3761-ty-dong-sau-9-thang-tam-ung-co-tuc-tien-mat-30-188261030165655227.chn']], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. SAB có hai số kế hoạch 2026 lệch nhau giữa các báo; ô dùng số ĐHĐCĐ. % kế hoạch = LNST 9T/2026 ÷ LNST kế hoạch 2026 (3.761 ÷ 4.937).'},
   ],
   sourceManual: [[/^Chuỗi giá trị ngành bia/, 'FinSuccess tổng hợp']],
   topics: {'bia-t1': ['Giá bán, sản lượng bia; biên gộp SAB, BHN', 'Giá bán lẻ bia tháng 1/2027, sản lượng tháng 1–2, IIP đồ uống', [['#rf-q-sintax', 'Lộ trình thuế suất'], ['#rf-q-output', 'Sản lượng bia'], ['#rf-q-gm', 'Biên gộp']]]},
