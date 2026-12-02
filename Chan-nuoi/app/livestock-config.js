@@ -128,7 +128,8 @@ window.PKG = {
         {q: 'Đợt dịch tả heo châu Phi 2025 đã đi vào tổng đàn và giá heo ra sao?', id: 'rf-q-asf-2025', meta: '% so cùng kỳ · tổng đàn NSO, giá heo WiData · số ổ dịch, heo tiêu hủy ở bảng', take: ['cn-41']}]},
       // 28/11/2026 (khung chuẩn Điện): Chính sách là sub-tab cuối của Bức tranh ngành, như Điện › 06 Chính sách.
       {k: 'policy', t: 'Chính sách', d: 'Văn bản và sự kiện có thể đổi giá thành hoặc nguồn cung của cả chuỗi.', asof: ASOF.policy, items: [
-        {q: 'Mốc nào có thể đổi giá thành hoặc nguồn cung?', id: 'rf-q-policy', meta: '● đã ban hành / sự kiện · ngày hiệu lực', take: ['cn-52']}]},
+        // 02/12/2026: Chính sách theo flow Điện (3 nhóm, 7 module) từ app/livestock-policy.js; thẻ mốc cn-52 cũ nằm ẩn trong .rf-rest.
+        {html: () => { const d = document.createElement('div'); d.id = 'livestock-policy'; window.CN_POLICY_MOUNT?.(d); return d; }}]},
     ]},
     // 28/11/2026 (người dùng yêu cầu, theo chuẩn Điện/Thép/Dược): 01 Tổng quan ngành = chỉ số cộng gộp BCTC quý (app/livestock-finance.js,
     // window.LIVESTOCK_FIN từ scripts/build_livestock_financials.py) · 02 So sánh doanh nghiệp = từng mã · 03 Định giá = app/peer-valuation.js tự thêm.
