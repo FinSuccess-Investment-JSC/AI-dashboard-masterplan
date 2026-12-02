@@ -104,8 +104,8 @@ window.PKG = {
         {stage: 'gm'},
         {q: 'Biên gộp đại lý đang mở rộng hay thu hẹp?', id: 'rf-q-gm', meta: '% · BCTC hợp nhất quý từng mã', take: ['oto-20'],
           after: 'Lợi nhuận đại lý = số xe bán × (giá bán − giá nhập từ hãng) + dịch vụ, phụ tùng. Chỉ báo cần kiểm tiếp: doanh số theo hãng mà HAX, SVC, CTF phân phối (chưa có nguồn công khai theo tháng), tỷ trọng dịch vụ trong lãi gộp, tồn kho xe, chi phí lãi vay.'}]},
-      {k: 'policy', t: 'Chính sách & thuế', d: 'Mốc nào có thể đổi giá xe, doanh số hoặc cơ cấu xe điện/xe xăng?', asofLabel: 'Mốc hiệu lực gần nhất', asof: () => lastMilestone('autoTimeline'), items: [
-        {q: 'Mốc nào có thể đổi giá bán, sản lượng hoặc chi phí?', id: 'rf-q-policy', meta: '● đã ban hành · ○ dự thảo · ngày hiệu lực', take: ['oto-52']}]},
+      {k: 'policy', t: 'Chính sách & thuế', d: 'Mốc nào có thể đổi giá xe, doanh số hoặc cơ cấu xe điện/xe xăng?', asof: () => window.AUTO_POLICY?.as_of || null, items: [
+        {html: () => { const d = document.createElement('div'); d.id = 'auto-policy'; window.OTO_POLICY_MOUNT?.(d); return d; }}]},
     ]},
     mt14: {title: 'Tài chính ngành', subs: [
       {k: 'sector', t: 'Tài chính ngành', d: 'Kết quả kinh doanh, biên, CAPEX, vốn lưu động, nợ vay và tỷ suất sinh lời cộng gộp từ BCTC hợp nhất quý của HAX, SVC, CTF, TMT (bật thêm VEA ở bộ lọc).', items: [
