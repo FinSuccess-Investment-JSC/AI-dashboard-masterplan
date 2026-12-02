@@ -45,8 +45,52 @@ def vnum(t):
     return float(t.replace('.', '').replace(',', '.')) if re.match(r'^[\d.]+(,\d+)?$', t) else None
 
 
+CONFLICTS = []
+
+
+def pick_month_values(cands, label):
+    """Chọn một số cho mỗi tháng khi NHNN đăng nhiều bản bài cùng tháng (02/12/2026).
+    Vd. tín dụng 09/2025: một bản ghi tổng dư nợ 17.780.780,45 tỷ, hai bản khác ghi nhầm 7.623.871,93 tỷ (các cột ngành giống hệt);
+    bản cũ lấy bản đọc sau cùng nên YoY 09/2026 thành +172,4%.
+    - Nhiều bản khác nhau: lấy bản gần nhất (theo tỷ lệ) với trung vị các tháng kề có một số thống nhất; ghi lại xung đột.
+    - Một bản nhưng lệch quá 35% so với cả tháng trước lẫn tháng sau: để trống (không đưa số nghi sai vào chuỗi), ghi lại.
+    Không nội suy, không tự sửa số."""
+    import math, statistics
+    ks = sorted(cands)
+    # Bản chỉ khác nhau do làm tròn hoặc đính chính nhỏ (lệch < 1%) là một số: giữ cách chọn cũ (bản có phần lẻ đọc sau cùng).
+    same = lambda vs: max(vs) / min(vs) < 1.01
+    prec = lambda vs: ([x for x in vs if x != round(x)] or vs)[-1]
+    agreed = {k: prec(v) for k, v in cands.items() if same(v)}
+    def ref(k):
+        i = ks.index(k)
+        nb = [agreed[x] for x in ks[max(0, i - 2):i] + ks[i + 1:i + 3] if x in agreed]
+        return statistics.median(nb) if nb else None
+    out = {}
+    for k in ks:
+        vs = cands[k]
+        r = ref(k)
+        if not same(vs):
+            if r is None:
+                CONFLICTS.append({'series': label, 'month': k, 'values': sorted(set(vs)), 'chosen': None, 'rule': 'không có tháng kề để đối chiếu: để trống'})
+                continue
+            best = min(vs, key=lambda x: (round(abs(math.log(x / r)), 2), x == round(x)))
+            CONFLICTS.append({'series': label, 'month': k, 'values': sorted(set(vs)), 'chosen': best, 'rule': 'nhiều bản khác nhau: chọn bản gần trung vị tháng kề'})
+            out[k] = best
+            continue
+        v = agreed[k]
+        i = ks.index(k)
+        prev = agreed.get(ks[i - 1]) if i else None
+        nxt = agreed.get(ks[i + 1]) if i + 1 < len(ks) else None
+        far = [abs(math.log(v / x)) > math.log(1.35) for x in (prev, nxt) if x]
+        if far and all(far):
+            CONFLICTS.append({'series': label, 'month': k, 'values': [v], 'chosen': None, 'rule': 'lệch quá 35% so với cả hai tháng kề: để trống'})
+            continue
+        out[k] = v
+    return out
+
+
 def articles(sid, fields):
-    out = {k: {} for k in fields}
+    cands = {k: {} for k in fields}
     for a in get(ART.format(sid=sid))['articles']:
         f = a.get('fields', {})
         m = re.search(r'Tháng\s*(\d{1,2})\s*năm\s*(\d{4})', f.get('title', ''), re.I)
@@ -60,8 +104,8 @@ def articles(sid, fields):
         for k, name in fields.items():
             v = vnum(f.get(name))
             if v and v > 1000:
-                out[k][key] = v
-    return out
+                cands[k].setdefault(key, []).append(v)
+    return {k: pick_month_values(c, k) for k, c in cands.items()}
 
 
 BACKFILL = ROOT / 'data/raw/public/sbv-central-rate-backfill.json'
@@ -168,6 +212,9 @@ def main():
         try:
             for k, v in articles(sid, fields).items():
                 S.setdefault(k, {}).update(v)
+                for c in CONFLICTS:  # tháng để trống: bỏ cả số cũ đã lưu (có thể chính là số sai)
+                    if c['series'] == k and c['chosen'] is None:
+                        S[k].pop(c['month'], None)
         except Exception as e:
             print('articles', sid, e)
     if S.get('deposits_firms') and S.get('household_deposits'):
@@ -194,7 +241,8 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({'source': 'Ngân hàng Nhà nước (sbv.gov.vn) · số liệu thống kê', 'pages': PAGES,
                                'series': {k: dict(sorted(v.items())) for k, v in S.items()},
-                               'central_rate_daily': dict(sorted(daily.items())), 'refi_decision': refi_doc}, ensure_ascii=False, indent=0) + '\n')
+                               'central_rate_daily': dict(sorted(daily.items())), 'refi_decision': refi_doc,
+                               'conflicts': CONFLICTS or old.get('conflicts', [])}, ensure_ascii=False, indent=0) + '\n')
     print({k: (len(v), max(v) if v else None) for k, v in S.items()})
 
 
