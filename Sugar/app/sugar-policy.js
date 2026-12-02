@@ -24,7 +24,7 @@ const svg = (W, H, aria, body) => `<svg class="chart sp-svg" width="${W}" height
 const txt = (x, y, s, cls = 'lb', anchor = 'start', extra = '') => `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" class="${cls}" text-anchor="${anchor}"${extra}>${esc(s)}</text>`;
 function niceMax(v, steps = 5) { const raw = v / steps, p = 10 ** Math.floor(Math.log10(raw)), m = [1, 2, 2.5, 5, 10].find(k => k * p >= raw); return {max: m * p * steps, step: m * p}; }
 // Gán nhãn vào làn (lane) để không chồng nhau: trả về chỉ số làn cho từng [x0, x1].
-function lanes(spans, maxLane = 3) { const ends = []; return spans.map(([a, b]) => { let i = ends.findIndex(e => e + 6 < a); if (i < 0) { i = ends.length < maxLane ? ends.length : ends.indexOf(Math.min(...ends)); } ends[i] = b; return i; }); }
+function lanes(spans, maxLane = 3) { const ends = []; return spans.map(([a, b]) => { let i = ends.findIndex(e => e + 8 < a); if (i < 0) { i = ends.length < maxLane ? ends.length : ends.indexOf(Math.min(...ends)); } ends[i] = b; return i; }); }
 function yearTicks(t0, t1, X, minGap = 42) {
   const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(), out = [];
   const every = (X(Date.UTC(y0 + 1, 0, 1)) - X(Date.UTC(y0, 0, 1))) >= minGap ? 1 : 2;
@@ -83,15 +83,16 @@ function timelineChart(c, W) {
     });
     return svg(W, H, c.title, g);
   }
-  const L = 16, R = 16, H = 230, AY = 128, t0 = T(c.x0), t1 = T(c.x1), X = t => L + (W - L - R) * (t - t0) / (t1 - t0);
+  const L = 16, R = 16, H = 290, AY = 140, t0 = T(c.x0), t1 = T(c.x1), X = t => L + (W - L - R) * (t - t0) / (t1 - t0);
   let g = `<line x1="${L}" x2="${W - R}" y1="${AY}" y2="${AY}" class="axb"/>`;
   yearTicks(t0, t1, X, 50).forEach(([y, x]) => { g += `<line x1="${x}" x2="${x}" y1="${AY - 4}" y2="${AY + 4}" class="axl"/>` + txt(x, AY + 18, y, 'ax', 'middle'); });
-  if (c.now) { const x = X(T(NOW)); g += `<line x1="${x}" x2="${x}" y1="${AY - 44}" y2="${AY + 26}" class="now"/>` + txt(x + 4, AY + 30, 'Nay', 'nowl'); }
+  if (c.now) { const x = X(T(NOW)); g += `<line x1="${x}" x2="${x}" y1="${AY - 16}" y2="${AY + 22}" class="now"/>` + txt(x + 4, AY - 8, 'Nay', 'nowl'); }
   // Nhãn luân phiên trên/dưới trục, mỗi phía tối đa 2 làn.
   const xs = ev.map(e => X(T(e.date))), side = ev.map((_, i) => i % 2 ? 1 : -1);
   const wOf = e => Math.max(tw(e.label, 12), tw(dmy(e.date) + (e.doc ? ' · ' + e.doc : ''), 11)) + 8;
-  const laneUp = lanes(ev.map((e, i) => side[i] < 0 ? [xs[i] - 4, xs[i] + wOf(e)] : [1e9, 1e9]), 2);
-  const laneDn = lanes(ev.map((e, i) => side[i] > 0 ? [xs[i] - 4, xs[i] + wOf(e)] : [1e9, 1e9]), 2);
+  const spanOf = (e, x) => x + wOf(e) > W - R ? [x - 6 - wOf(e), x + 4] : [x - 4, x + wOf(e)];
+  const laneUp = lanes(ev.map((e, i) => side[i] < 0 ? spanOf(e, xs[i]) : [1e9, 1e9]), 3);
+  const laneDn = lanes(ev.map((e, i) => side[i] > 0 ? spanOf(e, xs[i]) : [1e9, 1e9]), 3);
   ev.forEach((e, i) => {
     const x = xs[i], col = KC[e.kind] || '#2938A8', up = side[i] < 0, ln = up ? laneUp[i] : laneDn[i];
     const y1 = up ? AY - 30 - ln * 40 : AY + 46 + ln * 40, w = wOf(e), anchorRight = x + w > W - R, tx = anchorRight ? x - 6 : x + 6, an = anchorRight ? 'end' : 'start';
