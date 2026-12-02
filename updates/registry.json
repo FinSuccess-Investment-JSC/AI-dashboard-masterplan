@@ -2497,6 +2497,36 @@
    ]
   },
   {
+   "id": "textile.policy-tab",
+   "tier": "C",
+   "title": "Dệt may › Chính sách: thuế Mỹ (IEEPA, Mục 122, Mục 301), EVFTA, CBPG sợi polyester, lương – BHXH – hoàn thuế, lịch mốc đến 2031",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của USTR, Bộ Công Thương, Chính phủ; bản tin Vinatex"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "blocks": [
+     "dm-cs-01",
+     "dm-cs-02",
+     "dm-cs-03",
+     "dm-cs-04",
+     "dm-cs-05",
+     "dm-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/textile/policy-tab.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_textile_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
    "id": "textile.hot-topics",
    "tier": "C",
    "title": "Chủ đề nóng dệt may: thuế Mỹ, dịch chuyển đơn, phòng vệ sợi, bông, lao động, EU xanh, Bangladesh",
