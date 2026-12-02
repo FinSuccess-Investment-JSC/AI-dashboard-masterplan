@@ -305,19 +305,68 @@ if(CQ_?.quarters?.length&&document.getElementById('chFinRev')){
  insight('chFinMargin','Biên gộp hàng tiêu dùng nhanh cao gấp đôi bán lẻ nhưng nhạy với giá nguyên liệu và thuế; bán lẻ hiện đại biên mỏng nên lãi đi theo chi phí vận hành mỗi cửa hàng. Kiểm tiếp biên gộp quý IV của nhóm tiêu dùng nhanh khi đường, sữa bột tăng lại.');
 }
 {const g=document.querySelector('[data-block-id="bl-23"] .rf-tiles');if(g){g.id='goldTiles';pwSrc('goldTiles',[LK.vov])}}
-// Tổng quan › Chuỗi giá trị theo loại hình doanh nghiệp: biên gộp quý gần nhất lấy từ COMPANY_QUARTERLY; số cửa hàng có evidence (bl-14).
+// Biên gộp quý gần nhất của một mã (COMPANY_QUARTERLY): Tổng quan › chTypeGM và Triển vọng.
 const lastGM=s=>{const c=cqRow(s);if(!c)return null;const q=CQ_.quarters;for(let i=c.gross_margin.length-1;i>=0;i--)if(Number.isFinite(c.gross_margin[i]))return [c.gross_margin[i],q[i]];return null};
-const gmTxt=syms=>syms.map(s=>{const g=lastGM(s);return g?`${s} ${nf(g[0],1)}% (${g[1]})`:null}).filter(Boolean).join(' · ');
+// Tổng quan › Chuỗi giá trị ngành bán lẻ Việt Nam (02/12/2026, thay bảng loại hình): luồng hàng Sản xuất & nguồn cung → Phân phối → Bán lẻ → Người tiêu dùng,
+// mỗi nhóm ngành hàng một làn. Mũi tên = luồng hàng ở cấp ngành, không phải quan hệ mua bán giữa từng cặp doanh nghiệp. Nét đứt = mua trực tiếp từ nhà sản xuất.
+// Chip: mã niêm yết nền navy nhạt; chưa niêm yết nền xám; nhóm/loại hình chữ xám viền chấm. Chấm màu = doanh nghiệp tham gia nhiều khâu/ngành hàng.
+// Danh sách là khung minh họa, không đầy đủ toàn thị trường. Không ghi số liệu trong sơ đồ (biên gộp: chTypeGM; số điểm bán: chStores ở Bức tranh ngành).
 if(document.getElementById('blTypeChain')){
- const T=[
-  ['Chuỗi bán lẻ','MWG · FRT · WinCommerce (trong MSN)',['Mua hàng từ hãng, nhà phân phối','điện thoại, điện máy, thực phẩm, thuốc'],['Vận hành chuỗi cửa hàng','Bách Hóa Xanh 3.904 · Long Châu 2.741 · Điện Máy Xanh 1.998 điểm (30/9/2026)'],['Bán qua cửa hàng và online','khách lẻ, trả góp'],['Biên gộp − thuê mặt bằng, nhân công',gmTxt(['MWG','FRT'])],'#rf-q-stores'],
-  ['Phân phối ICT, hàng tiêu dùng','DGW · PET',['Nhập từ hãng công nghệ, hàng tiêu dùng','hợp đồng phân phối'],['Kho, logistics, công nợ đại lý','vốn lưu động lớn'],['Bán sỉ cho đại lý, chuỗi bán lẻ','kênh B2B'],['Biên gộp mỏng, nhạy với giá linh kiện',gmTxt(['DGW','PET'])],'#rf-q-gm'],
-  ['Trang sức','PNJ',['Vàng nguyên liệu mua trong nước','chênh lệch với giá thế giới'],['Chế tác tại xưởng','trang sức, vàng 24K'],['Chuỗi cửa hàng, bán sỉ','424 cửa hàng PNJ (cuối Q3/2026)'],['Biên theo cơ cấu trang sức / vàng 24K',gmTxt(['PNJ'])],'#rf-q-pnj'],
-  ['Hàng tiêu dùng nhanh','MSN · KDC · QNS',['Nguyên liệu nông sản','đường, dầu cọ, khô đậu, ngô'],['Nhà máy chế biến','thực phẩm, đồ uống, dầu ăn, đường'],['Đại lý, siêu thị, tạp hóa','MSN có thêm WinCommerce'],['Biên theo giá nguyên liệu, thuế TTĐB',gmTxt(['MSN','KDC'])],'#rf-q-cost']];
- const host=document.getElementById('blTypeChain');host.className='rf-vc';
- host.innerHTML='<div class="rf-vc-head"><span></span><span>Đầu vào</span><span>Vận hành</span><span>Kênh bán</span><span>Biên lợi nhuận</span></div>'+T.map(([name,syms,a,b,c,m,link])=>`<div class="rf-vc-row"><div class="rf-vc-t"><b>${esc(name)}</b><small>${esc(syms)}</small><a href="${link}">Xem chart →</a></div>${[a,b,c,m].map(([x,y],i)=>`<div class="rf-vc-s${i===3?' rf-vc-m':''}"><b>${esc(x)}</b><small>${esc(y||'—')}</small></div>`).join('')}</div>`).join('');
- plainSrc('blTypeChain','FinSuccess tổng hợp; biên gộp: BCTC hợp nhất quý');
- host.after(make('div','source-note method-note','Biên gộp = lãi gộp ÷ doanh thu thuần, quý gần nhất có số của từng mã (BCTC hợp nhất). QNS chưa có BCTC quý trong bộ dữ liệu. Số cửa hàng do doanh nghiệp công bố.'));
+ const GRP={MWG:['#2938A8','MWG: Thế Giới Di Động, Điện Máy Xanh, Bách Hóa Xanh, An Khang, AVAKids'],FRT:['#2a9da0','FRT: FPT Shop (ICT), Long Châu (dược)'],MSN:['#861C52','MSN: Masan Consumer (MCH) sản xuất, WinCommerce bán lẻ'],PNJ:['#c29100','PNJ: chế tác, bán sỉ và bán lẻ trang sức']};
+ const co=(n,tip)=>({n,tip}),lt=(n,t,tip,g)=>({n,t,tip,g}),k=n=>({n,k:1});
+ const LANES=[
+  ['Điện thoại & ICT',[co('Apple'),co('Samsung'),co('OPPO'),co('Xiaomi'),co('ASUS'),co('Lenovo')],
+   [lt('Digiworld','DGW','CTCP Thế Giới Số (Digiworld): phân phối điện thoại, máy tính, thiết bị văn phòng'),lt('Petrosetco','PET','Petrosetco: phân phối thiết bị ICT qua công ty con PSD'),co('Synnex FPT','Synnex FPT: liên doanh giữa FPT và Synnex Technology (Đài Loan)')],
+   [lt('Thế Giới Di Động','MWG','Chuỗi Thế Giới Di Động của MWG','MWG'),lt('FPT Shop','FRT','FPT Shop: chuỗi ICT của FPT Retail (FRT)','FRT'),co('CellphoneS'),co('Viettel Store','Viettel Store: chuỗi bán lẻ của Tập đoàn Viettel')]],
+  ['Điện máy',[co('Samsung'),co('LG'),co('Panasonic'),co('Sony'),co('Daikin')],
+   [k('Nhà phân phối'),k('Nhập khẩu trực tiếp')],
+   [lt('Điện Máy Xanh','MWG','Điện Máy Xanh: chuỗi điện máy của MWG','MWG'),co('Nguyễn Kim','Nguyễn Kim: thuộc Central Retail (Thái Lan)'),co('MediaMart'),co('Điện Máy Chợ Lớn')]],
+  ['Thực phẩm & FMCG',[lt('Masan Consumer','MCH','Masan Consumer (MCH, UPCoM): công ty con của Masan Group (MSN)','MSN'),lt('Vinamilk','VNM','CTCP Sữa Việt Nam'),lt('Kido','KDC','CTCP Tập đoàn Kido'),lt('Đường Quảng Ngãi','QNS','CTCP Đường Quảng Ngãi'),lt('Sabeco','SAB','Tổng CTCP Bia – Rượu – Nước giải khát Sài Gòn'),co('Unilever'),co('P&G')],
+   [k('Nhà phân phối'),k('Đại lý'),k('Bán buôn')],
+   [lt('Bách Hóa Xanh','MWG','Bách Hóa Xanh: chuỗi thực phẩm, hàng tiêu dùng của MWG','MWG'),lt('WinMart · WinMart+','MSN','WinMart, WinMart+: chuỗi của WinCommerce, công ty con của Masan Group (MSN)','MSN'),co('Co.opmart','Co.opmart: Saigon Co.op'),co('GO!','GO!: Central Retail (Thái Lan)'),co('AEON','AEON Việt Nam (Nhật Bản)'),k('Tạp hóa')]],
+  ['Dược phẩm',[lt('Dược Hậu Giang','DHG','CTCP Dược Hậu Giang'),lt('Imexpharm','IMP','CTCP Dược phẩm Imexpharm'),lt('Bidiphar','DBD','CTCP Dược – Trang thiết bị y tế Bình Định'),lt('Domesco','DMC','CTCP Xuất nhập khẩu Y tế Domesco'),k('Hãng dược nước ngoài')],
+   [k('Nhà nhập khẩu'),k('Bán buôn dược phẩm')],
+   [lt('Long Châu','FRT','Long Châu: chuỗi nhà thuốc của FPT Retail (FRT)','FRT'),co('Pharmacity'),lt('An Khang','MWG','An Khang: chuỗi nhà thuốc của MWG','MWG'),k('Nhà thuốc độc lập')]],
+  ['Vàng & trang sức',[k('Vàng'),k('Bạc'),k('Kim cương'),k('Đá quý')],
+   [k('Nhập khẩu'),k('Thu mua'),lt('Chế tác, bán sỉ','PNJ','Xưởng chế tác và kênh bán sỉ của PNJ','PNJ'),k('Bán buôn')],
+   [lt('PNJ','PNJ','CTCP Vàng bạc Đá quý Phú Nhuận','PNJ'),co('DOJI'),co('SJC','Công ty Vàng bạc Đá quý Sài Gòn – SJC'),co('Bảo Tín Minh Châu'),k('Cửa hàng vàng độc lập')]],
+  ['Thời trang & hàng cá nhân',[k('Nhà sản xuất'),k('Thương hiệu trong nước'),k('Thương hiệu nước ngoài')],
+   [k('Nhập khẩu'),k('Phân phối'),k('Nhượng quyền')],
+   [co('Uniqlo','Uniqlo: Fast Retailing (Nhật Bản)'),co('Zara','Zara: Inditex (Tây Ban Nha)'),co('H&M','H&M (Thụy Điển)'),co('Canifa'),k('Cửa hàng độc lập')]],
+  ['Mẹ & bé',[k('Sữa'),k('Thực phẩm'),k('Tã bỉm'),k('Đồ dùng trẻ em')],
+   [k('Nhà phân phối'),k('Nhập khẩu')],
+   [co('Con Cưng'),co('Kids Plaza'),lt('AVAKids','MWG','AVAKids: chuỗi mẹ & bé của MWG','MWG')]]];
+ const chip=c=>{
+  if(c.k)return `<span class="vc-c vc-k">${esc(c.n)}</span>`;
+  if(!c.t)return `<span class="vc-c vc-u"${c.tip?` title="${esc(c.tip)}"`:''}>${esc(c.n)}</span>`;
+  const dot=c.g?`<i style="background:${GRP[c.g][0]}"></i>`:'';
+  return `<span class="vc-c vc-l"${c.g?` data-g="${c.g}"`:''} title="${esc(c.tip||c.n+' ('+c.t+')')}">${dot}${c.n===c.t?'':esc(c.n)+' '}<b>${esc(c.t)}</b></span>`};
+ const node=(st,cs,cls)=>`<div class="vc-n ${cls}" data-st="${st}">${cs.map(chip).join('')}</div>`;
+ const A=cls=>`<span class="vc-a${cls?' '+cls:''}" aria-hidden="true"></span>`;
+ const host=document.getElementById('blTypeChain');host.className='vc cl-wide-src';host.setAttribute('role','figure');host.setAttribute('aria-label','Chuỗi giá trị ngành bán lẻ Việt Nam: luồng hàng từ sản xuất tới người tiêu dùng theo nhóm ngành hàng');
+ host.innerHTML=`<div class="vc-map">
+  <div class="vc-hd"><span></span><b>Sản xuất &amp; nguồn cung</b>${A()}<b>Phân phối</b>${A()}<b>Bán lẻ</b>${A()}</div><b class="vc-hd-c">Người tiêu dùng</b>
+  ${LANES.map(([name,p,d,r])=>`<div class="vc-lane"><div class="vc-lb">${esc(name)}</div>${node('Sản xuất & nguồn cung',p,'vc-p')}${A('vc-a1')}${node('Phân phối',d,'vc-d')}${A('vc-a2')}${node('Bán lẻ',r,'vc-r')}${A('vc-a3')}<div class="vc-by" title="Một phần hàng đi thẳng từ nhà sản xuất (hoặc xưởng của chính doanh nghiệp) tới nhà bán lẻ, không qua nhà phân phối độc lập"><i></i><span>mua trực tiếp</span><i></i></div></div>`).join('')}
+  <div class="vc-cons"><b>Người tiêu dùng</b><small>cá nhân, hộ gia đình</small></div>
+ </div>
+ <div class="vc-ch" aria-label="Kênh bán hàng, áp dụng cho mọi ngành hàng"><b>Kênh bán hàng</b><span>Cửa hàng truyền thống</span><span>Chuỗi bán lẻ hiện đại</span><span>Website / App doanh nghiệp</span><span>Sàn TMĐT <small>Shopee · Lazada · TikTok Shop · Tiki</small></span><span>Social commerce</span><em>áp dụng xuyên ngành hàng</em></div>
+ <div class="vc-lg"><span><i class="vc-sw vc-l"></i>Mã niêm yết</span><span><i class="vc-sw vc-u"></i>Chưa niêm yết</span><span><i class="vc-sw vc-k"></i>Nhóm doanh nghiệp, sản phẩm</span><span><i class="vc-dash"></i>Mua trực tiếp, không qua nhà phân phối độc lập</span>${Object.entries(GRP).map(([g,[c,t]])=>`<span class="vc-g" data-g="${g}" title="${esc(t)}" tabindex="0"><i style="background:${c}"></i>${g}</span>`).join('')}<span class="vc-g-n">tham gia nhiều khâu hoặc ngành hàng</span></div>`;
+ // Rê chuột (hoặc focus) vào chip / chú giải của doanh nghiệp tích hợp: sáng mọi vị trí của doanh nghiệp đó trong chuỗi.
+ let hl=null;const mark=g=>{if(g===hl)return;hl=g;host.classList.toggle('vc-hl',!!g);host.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x.dataset.g===g))};
+ const pick=e=>mark(e.target.closest?.('[data-g]')?.dataset.g||null);
+ host.addEventListener('pointerover',pick);host.addEventListener('focusin',pick);host.addEventListener('pointerleave',()=>mark(null));host.addEventListener('focusout',()=>mark(null));
+ plainSrc('blTypeChain','FinSuccess tổng hợp từ công bố doanh nghiệp. Danh sách minh họa, không đầy đủ toàn thị trường; mũi tên thể hiện luồng hàng ở cấp ngành, không phải quan hệ mua bán giữa từng doanh nghiệp');
+}
+// Biên gộp quý gần nhất từng mã (COMPANY_QUARTERLY), tô theo mô hình kinh doanh. MSN là số hợp nhất cả tập đoàn, không phải WinCommerce.
+if(document.getElementById('chTypeGM')){
+ const GG=[['Chuỗi bán lẻ',C.navy,['MWG','FRT']],['Phân phối',C.teal,['DGW','PET']],['Trang sức',C.gold,['PNJ']],['Sản xuất hàng tiêu dùng & tập đoàn tích hợp',C.plum,['MSN','KDC']]];
+ const items=[],qs=new Set();
+ GG.forEach(([,c,ss])=>ss.forEach(s=>{const g=lastGM(s);if(!g)return;qs.add(g[1]);items.push({label:s+' · '+g[1],value:g[0],color:c})}));
+ if(items.length){
+  hbarCompare('chTypeGM',{items,unit:'%',digits:1,labelW:130,ariaLabel:'Biên lợi nhuận gộp quý gần nhất theo doanh nghiệp'});
+  legend('chTypeGM',GG.filter(([,,ss])=>ss.some(s=>lastGM(s))).map(([n,c])=>[n,c]));
+  sourceLine('chTypeGM',[['WiData · BCTC hợp nhất quý']],[...qs].join(', '),'Biên gộp = lợi nhuận gộp ÷ doanh thu thuần, quý gần nhất có số của từng mã. MSN là biên hợp nhất cả tập đoàn (Masan Consumer, WinCommerce, Masan MEATLife…), không phải biên riêng của WinCommerce. QNS chưa có BCTC quý trong bộ dữ liệu.',false);
+ }
 }
 // Tổng quan › Triển vọng: ba biến, số mới nhất lấy từ dữ liệu trên trang (cùng nguồn với chart).
 if(document.getElementById('blOutlook')){
