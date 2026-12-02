@@ -7,7 +7,7 @@
   if(window.FinShareImage)return;
   const H2C='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
   const NAVY='#1D2678',INK='#303540',MUTED='#596272',LINE='#dce1e9',TEAL='#59C5C8';
-  const RATIOS={fit:{w:0,h:0,label:'Vừa chart',hint:'Ảnh sát chart, không viền trắng'},wide:{w:1920,h:1080,label:'Ngang 16:9',hint:'X · Telegram · Zalo'},tall:{w:1080,h:1350,label:'Dọc 4:5',hint:'Facebook · Instagram'}};
+  const RATIOS={wide:{w:2560,h:1440,label:'Ngang 16:9',hint:'X · Telegram · Zalo'},tall:{w:1728,h:2160,label:'Dọc 4:5',hint:'Facebook · Instagram'}};
   const scriptSrc=(document.currentScript&&document.currentScript.src)||'';
   let lib=null,logo=null,state=null;
 
@@ -187,35 +187,35 @@ html.fs-zoom-lock{overflow:hidden}
   }
   async function snapshot(card,ratio){
     const h2c=await loadLib();
-    // Khung dọc: tạm thu hẹp card và kéo cao khung chart để chart lấp đầy 4:5, chụp xong trả lại như cũ.
+    // Khung ngang/dọc: tạm đổi bề rộng card và chiều cao khung chart để chart lấp đầy khung 16:9 / 4:5 (không chừa viền trắng), chụp xong trả lại như cũ.
     const restore=[];
-    if(ratio==='tall'){
-      const box=[...card.querySelectorAll('canvas,svg')].map(n=>n.parentElement).filter(n=>n&&n.offsetHeight>120)[0];
-      const width=Math.min(card.offsetWidth,620);
+    if(ratio==='tall'||ratio==='wide'){
+      const box=[...card.querySelectorAll('canvas'),...card.querySelectorAll('svg')].filter(n=>!n.closest('.fs-tools,button')).map(n=>n.parentElement).filter(n=>n&&n.offsetHeight>120)[0];
+      const width=ratio==='tall'?Math.min(card.offsetWidth,620):1200;
       restore.push([card,card.getAttribute('style')]);card.style.width=width+'px';card.style.maxWidth=width+'px';
       if(box){
-        const extra=Math.round(width*1.17)-card.offsetHeight;
-        if(extra>0){restore.push([box,box.getAttribute('style')]);box.style.height=(box.offsetHeight+extra)+'px';box.style.maxHeight='none'}
+        const extra=Math.round(width*(ratio==='tall'?1.17:0.42))-card.offsetHeight;
+        if(extra>0||ratio==='wide'){restore.push([box,box.getAttribute('style')]);box.style.setProperty('height',Math.max(190,box.offsetHeight+extra)+'px','important');box.style.setProperty('max-height','none','important');box.style.setProperty('min-height','0','important')}
       }
-      (window.Chart&&Chart.getChart?[...card.querySelectorAll('canvas')].map(c=>Chart.getChart(c)).filter(Boolean):[]).forEach(ch=>{ch.resize();ch.update('none')});
+      (window.Chart&&Chart.getChart?[...card.querySelectorAll('canvas')].map(c=>Chart.getChart(c)).filter(Boolean):[]).forEach(ch=>{ch.stop();ch.resize();ch.update('none')});
     }
     try{return await shoot(card,h2c)}
     finally{
       restore.reverse().forEach(([n,st])=>st==null?n.removeAttribute('style'):n.setAttribute('style',st));
-      if(restore.length)(window.Chart&&Chart.getChart?[...card.querySelectorAll('canvas')].map(c=>Chart.getChart(c)).filter(Boolean):[]).forEach(ch=>{ch.resize();ch.update('none')});
+      if(restore.length)(window.Chart&&Chart.getChart?[...card.querySelectorAll('canvas')].map(c=>Chart.getChart(c)).filter(Boolean):[]).forEach(ch=>{ch.stop();ch.resize();ch.update('none')});
     }
   }
   async function shoot(card,h2c){
     // Chụp đủ nét cho khung 1920px: tăng scale theo bề rộng card, vẽ lại Chart.js ở mật độ điểm cao rồi trả về như cũ.
-    const scale=Math.min(4,Math.max(2,1920*1.25/Math.max(1,card.offsetWidth)));
+    const scale=Math.min(4,Math.max(2,3200/Math.max(1,card.offsetWidth)));
     const charts=window.Chart&&Chart.getChart?[...card.querySelectorAll('canvas')].map(c=>Chart.getChart(c)).filter(Boolean):[];
     const dpr=charts.map(ch=>ch.options.devicePixelRatio);
     window.__fsShot=true; // watermark dưới cột (chart-explore) tạm tắt; compose() vẽ watermark lên trên vùng trống
-    charts.forEach(ch=>{ch.options.devicePixelRatio=scale;ch.resize();ch.update('none')});
+    charts.forEach(ch=>{ch.options.devicePixelRatio=scale;ch.stop();ch.resize();ch.update('none')});
     card.classList.add('fs-per-shot'); // thanh Chu kỳ/Số kỳ đang thu vào icon lịch: hiện tạm để ảnh vẫn có
     const selects=[...card.querySelectorAll('select')].map(el=>({text:el.selectedOptions[0]?el.selectedOptions[0].textContent:'',cs:getComputedStyle(el),w:el.offsetWidth,h:el.offsetHeight}));
     try{
-      return await h2c(card,{backgroundColor:'#ffffff',scale,useCORS:true,logging:false,onclone:(doc,node)=>{node.style.border='0';node.style.boxShadow='none';node.style.padding='4px';node.style.background='#fff';node.classList.add('fs-shot-clean');const st=doc.createElement('style');st.textContent='.fs-shot-clean,.fs-shot-clean *{background-image:none!important}.fs-shot-clean::before,.fs-shot-clean::after{display:none!important}'+(cardSource(card)?'.fs-shot-clean :is(.pw-src,.source-note,.chart-source,.srcrow){display:none!important}':'');doc.head.append(st);
+      return await h2c(card,{backgroundColor:'#ffffff',scale,useCORS:true,logging:false,onclone:(doc,node)=>{node.style.border='0';node.style.boxShadow='none';node.style.padding='4px';node.style.background='#fff';node.classList.add('fs-shot-clean');const st=doc.createElement('style');st.textContent='.fs-shot-clean,.fs-shot-clean *{background-image:none!important}.fs-shot-clean::before,.fs-shot-clean::after,.fs-shot-clean>.___html2canvas___pseudoelement_before,.fs-shot-clean>.___html2canvas___pseudoelement_after{display:none!important}'+(cardSource(card)?'.fs-shot-clean :is(.pw-src,.source-note,.chart-source,.srcrow){display:none!important}':'');doc.head.append(st);
         // Giữ thanh Chu kỳ / Số kỳ; bỏ cụm nút Trục.
         node.querySelectorAll('span').forEach(x=>{if(!x.children.length&&x.textContent.trim()==='Trục'&&x.parentElement)x.parentElement.remove()});
         // html2canvas vẽ <select> lệch chữ: thay bằng ô tĩnh cùng kích thước, chữ căn giữa dọc.
@@ -223,7 +223,7 @@ html.fs-zoom-lock{overflow:hidden}
           Object.assign(d.style,{display:'inline-flex',alignItems:'center',justifyContent:'space-between',gap:'8px',boxSizing:'border-box',width:o.w+'px',height:o.h+'px',padding:'0 10px',border:o.cs.border,borderRadius:o.cs.borderRadius,background:o.cs.backgroundColor,color:o.cs.color,font:o.cs.font,whiteSpace:'nowrap',overflow:'hidden',verticalAlign:'middle'});
           el.replaceWith(d)})},
         ignoreElements:n=>n.tagName==='BUTTON'&&!(n.closest&&n.closest('.cts-legend,.chart-legend,.multiple-legend,[class*="legend"]'))||n.classList&&(n.classList.contains('fs-share-btn')||n.classList.contains('chart-card-actions')||n.classList.contains('chart-source-details')||n.tagName==='DETAILS'&&!n.open)});
-    }finally{window.__fsShot=false;card.classList.remove('fs-per-shot');charts.forEach((ch,i)=>{ch.options.devicePixelRatio=dpr[i];ch.resize();ch.update('none')})}
+    }finally{window.__fsShot=false;card.classList.remove('fs-per-shot');charts.forEach((ch,i)=>{ch.options.devicePixelRatio=dpr[i];ch.stop();ch.resize();ch.update('none')})}
   }
   // Cắt bỏ viền trắng quanh nội dung của bản chụp (giữ lề nhỏ) để chart to nhất trong khung.
   function trim(cv){
@@ -406,7 +406,7 @@ html.fs-zoom-lock{overflow:hidden}
   const setZoom=z=>{if(state){state.zoom=Math.min(4,Math.max(.25,Math.round(z*100)/100));applyZoom()}};
   async function render(){
     const {ratio,p,ui}=state;ui.msg.textContent='';
-    const charts=state.items.filter(i=>i.card),mode=charts.length===1&&ratio==='tall'?'tall':'fit',blocks=[];
+    const charts=state.items.filter(i=>i.card),mode=charts.length===1?ratio:'fit',blocks=[];
     for(const it of state.items){
       if(it.card){it.shots=it.shots||{};if(!it.shots[mode])it.shots[mode]=trim(await snapshot(it.card,mode));blocks.push({shot:it.shots[mode],note:it.note,src:cardSource(it.card)})}
       else blocks.push({text:it.text});
@@ -597,7 +597,7 @@ html.fs-zoom-lock{overflow:hidden}
   async function open(cards,btn){
     if(state)close();
     cards=[].concat(cards);const card=cards[0],p=pageInfo(),c=cardInfo(card),url=pageUrl(),ui=buildModal();
-    state={card,p,c,url,ui,ratio:'fit',items:cards.map(cd=>({card:cd,note:''})),cols:2,message:'',shapes:[],undo:[],redo:[],sel:-1,drag:null,zoom:1,fit0:1,capDirty:false,file:fileName(p,c),focus:btn};
+    state={card,p,c,url,ui,ratio:'wide',items:cards.map(cd=>({card:cd,note:''})),cols:2,message:'',shapes:[],undo:[],redo:[],sel:-1,drag:null,zoom:1,fit0:1,capDirty:false,file:fileName(p,c),focus:btn};
     try{
       await render();if(!state||state.ui!==ui)return;ui.prev.replaceChildren(ui.stage);ui.busy(false);await showBase();syncBtns();
     }catch(e){ui.prev.replaceChildren(el('span','', 'Không tạo được ảnh: '+e.message))}
@@ -632,7 +632,7 @@ html.fs-zoom-lock{overflow:hidden}
     const zb=z.card.querySelector('.fs-tools [data-act="zoom"]');if(zb)zb.setAttribute('aria-pressed','false');
     resizeCharts(z.card);setTimeout(()=>resizeCharts(z.card),120);
   }
-  function resizeCharts(card){if(window.Chart&&Chart.getChart)card.querySelectorAll('canvas').forEach(c=>{const ch=Chart.getChart(c);if(ch){ch.resize();ch.update('none')}})}
+  function resizeCharts(card){if(window.Chart&&Chart.getChart)card.querySelectorAll('canvas').forEach(c=>{const ch=Chart.getChart(c);if(ch){ch.stop();ch.resize();ch.update('none')}})}
   function zoomCard(card){
     if(zoomed&&zoomed.card===card)return unzoom();unzoom();
     const bg=el('div','fs-zoom-bg'),x=el('button','fs-zoom-x','×');x.type='button';x.setAttribute('aria-label','Đóng phóng to');
