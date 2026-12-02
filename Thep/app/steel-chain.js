@@ -90,24 +90,28 @@ function draw() {
   E.forEach(e => { const [a, b, , k] = e; if (k === 'v') return;
     const ok = k === 'br' ? null : (e[2] === 'mk' ? a + ':mk' : a + ':' + b);
     if (ok && k !== 'br') ((outs[a] ||= new Map()).set(ok, k === 'top' ? -1 : k === 'bot' ? 1e6 : e[2] === 'mk' ? 1e5 : R[b].cy));
-    if (e[2] !== 'mk') ((ins[b] ||= new Map()).set(a + ':' + b, k === 'br' ? R[a].cy + 0.5 : R[a].cy)); else (ins[b] ||= new Map()).set('mk', 0); });
+    if (e[2] !== 'mk') ((ins[b] ||= new Map()).set(a + ':' + b, R[a].cy)); else (ins[b] ||= new Map()).set('mk', 0); });
   const port = (maps, node, key) => { const ks = [...maps[node]?.entries() || []].sort((x, y) => x[1] - y[1]).map(x => x[0]), i = ks.indexOf(key), rr = R[node], h = rr.b - rr.t, pad = Math.min(14, h / 4);
     return ks.length < 2 ? rr.cy : rr.t + pad + (h - 2 * pad) * i / (ks.length - 1); };
   const busX = R.dom.l - 14, gap = (R.trade.l - R.long.r);
   const topY = Math.min(R.trade.t, R.long.t) - 9, botY = Math.max(R.pipe.b, R.hrcimp.b) + 10;
-  let html = `<defs>${Object.entries(COL).map(([k, c]) => `<marker id="svc-a-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="${c}"/></marker>`).join('')}</defs>`;
+  let html = `<defs>${Object.entries(COL).map(([k, c]) => `<marker id="svc-a-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="${c}"/></marker>`).join('')}</defs>`;
   E.forEach(([a, b, kind, k, label]) => {
     const A = R[a], B = R[b]; let d, lx, ly;
     if (k === 'v') { const down = B.t > A.b, x = (Math.max(A.l, B.l) + Math.min(A.r, B.r)) / 2; d = `M${x} ${down ? A.b : A.t} L${x} ${down ? B.t - 2 : B.b + 2}`; }
-    else if (k === 'br') { const y1 = A.b - 12, y2 = port(ins, b, a + ':' + b), x0 = A.l - 9; d = orth([[A.l, y1], [x0, y1], [x0, y2], [B.l - 2, y2]], 5); }
+    else if (k === 'br') { const y1 = A.b - 12, y2 = port(ins, b, a + ':' + b), x0 = A.l - Math.min(7, gap * 0.25); d = orth([[A.l, y1], [x0, y1], [x0, y2], [B.l - 2, y2]], 5); }
     else if (kind === 'mk') {
       const y1 = port(outs, a, a + ':mk'), y2 = B.cy;
       if (k === 'top') { const gx = A.r + gap / 2; d = orth([[A.r, y1], [gx, y1], [gx, topY], [busX, topY], [busX, y2], [B.l - 2, y2]]); }
-      else if (k === 'bot') { const gx = A.r + 9; d = orth([[A.r, y1], [gx, y1], [gx, botY], [busX, botY], [busX, y2], [B.l - 2, y2]]); }
+      else if (k === 'bot') { const gx = A.r + gap * 0.18; d = orth([[A.r, y1], [gx, y1], [gx, botY], [busX, botY], [busX, y2], [B.l - 2, y2]]); }
       else d = orth([[A.r, y1], [busX, y1], [busX, y2], [B.l - 2, y2]]);
     } else {
       const y1 = port(outs, a, a + ':' + b), y2 = port(ins, b, a + ':' + b), x1 = A.r, x2 = B.l - 2, m = (x1 + x2) / 2;
-      d = Math.abs(y1 - y2) < 1.5 ? `M${x1} ${y1} L${x2} ${y2}` : `M${x1} ${y1} C${m} ${y1},${m} ${y2},${x2} ${y2}`;
+      if (a === 'hrc' && (b === 'crc' || b === 'pipe')) {
+        // Hai tuyến đi riêng trong khe HRC–hạ nguồn, chừa mép trái cho nhánh CRC → ống.
+        const lane = x1 + (x2 - x1) * (b === 'crc' ? 0.65 : 0.42);
+        d = orth([[x1, y1], [lane, y1], [lane, y2], [x2, y2]], 5);
+      } else d = Math.abs(y1 - y2) < 1.5 ? `M${x1} ${y1} L${x2} ${y2}` : `M${x1} ${y1} C${m} ${y1},${m} ${y2},${x2} ${y2}`;
       lx = m; ly = (y1 + y2) / 2 - 6;
     }
     html += `<path class="svc-e svc-e-${kind}" data-a="${a}" data-b="${b}" d="${d}" stroke="${COL[kind]}" marker-end="url(#svc-a-${kind})"${kind === 'imp' ? ' stroke-dasharray="5 4"' : ''}/>`;
