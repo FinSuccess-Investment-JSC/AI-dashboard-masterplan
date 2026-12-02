@@ -1,7 +1,7 @@
 {
   "source_url": "https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx",
   "requested_date": "2026-09-17",
-  "captured_at": "2026-11-11T17:13:51.444352+07:00",
+  "captured_at": "2026-12-02T14:57:09.388849+07:00",
   "rows": [
     {
       "reservoir": "A Vương",
@@ -272,6 +272,16 @@
       "inflow": 288.54,
       "spill": 0.0,
       "generation": 170.0
+    },
+    {
+      "reservoir": "Thượng Kon Tum",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-09-17T19:00:00+07:00",
+      "offset_hours": 19.0,
+      "level": 1148.84,
+      "inflow": 23.92,
+      "spill": 0.0,
+      "generation": 26.58
     },
     {
       "reservoir": "Trung Sơn",
