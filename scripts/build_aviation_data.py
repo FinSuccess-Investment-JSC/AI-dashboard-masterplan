@@ -9,7 +9,7 @@ Ba nhóm nguồn, mỗi nhóm một nhịp:
      khách quốc tế đến (tourists), theo đường không (visitors_air) và theo thị trường (vis_*). NSO ghi số "ước tính" cho tháng
      báo cáo, workbook tháng sau thay bằng "sơ bộ".
      data/raw/public/sbv-monthly.json (scripts/fetch_sbv.py): tỷ giá trung tâm USD/VND theo ngày và bình quân tháng;
-     các tháng ghi trong data/aviation/fx-central-backfill.json (01–07/2025) thay bằng số ngày NHNN ở file đó.
+     các tháng ghi trong data/raw/public/sbv-central-rate-backfill.json (01–07/2025) thay bằng số ngày NHNN ở file đó.
   2. Jet fuel EIA (tải khi chạy): EER_EPJK_PF4_RGC_DPG – U.S. Gulf Coast kerosene-type jet fuel spot FOB, USD/gallon, ngày
      và tháng (file xls của EIA). Lỗi tải thì giữ bản trước trong data/aviation-data.json.
   3. Số đọc tay từ bài công bố/PDF: data/aviation/observations.json (mỗi dòng: metric_id, entity, scope, segment,
@@ -25,7 +25,7 @@ OBS = ROOT / 'data/aviation/observations.json'
 AIRPORTS = ROOT / 'data/aviation/airports.json'
 NSO = ROOT / 'data/raw/public/nso-monthly.json'
 SBV = ROOT / 'data/raw/public/sbv-monthly.json'
-FX_BACKFILL = ROOT / 'data/aviation/fx-central-backfill.json'
+FX_BACKFILL = ROOT / 'data/raw/public/sbv-central-rate-backfill.json'
 OUT = ROOT / 'data/aviation-data.json'
 OUT_JS = ROOT / 'data/aviation-data.js'
 EIA = {'daily': 'https://www.eia.gov/dnav/pet/hist_xls/EER_EPJK_PF4_RGC_DPGd.xls',
@@ -94,7 +94,7 @@ def main():
     fx_daily = dict(sbv.get('central_rate_daily') or {})
     fx_method = 'Bình quân tháng = trung bình các ngày NHNN công bố trong tháng; tháng hiện tại tính đến ngày mới nhất.'
     # Tháng 01–07/2025: bản tải từ API sbv.gov.vn thiếu ngày hoặc mang tiêu đề sai ngày -> thay cả tháng bằng số ngày NHNN
-    # trong data/aviation/fx-central-backfill.json (đối chiếu khớp API ở các ngày trùng), rồi tính lại bình quân tháng.
+    # trong data/raw/public/sbv-central-rate-backfill.json (đối chiếu khớp API ở các ngày trùng), rồi tính lại bình quân tháng.
     if FX_BACKFILL.exists():
         bf = json.loads(FX_BACKFILL.read_text(encoding='utf-8'))
         months = set(bf.get('months') or [])
