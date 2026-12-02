@@ -45,7 +45,7 @@
 .txm-row.on{background:#E8ECFB}
 .txm-name{color:var(--ink2,#3b4256);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txm-track{height:14px;background:var(--soft,#F1F3F8);border-radius:3px;overflow:hidden}
-.txm-fill{height:100%;background:#315C91;border-radius:3px}
+.txm-fill{display:block;height:100%;background:#315C91;border-radius:3px}
 .txm-row.oth .txm-fill{background:#A7B0C2}
 .txm-num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink,#1D2433);text-align:right;min-width:158px}
 .txm-num s{text-decoration:none;color:var(--muted,#6b7686);margin:0 4px}
