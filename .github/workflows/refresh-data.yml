@@ -118,6 +118,7 @@ jobs:
           python scripts/fetch_plastic_financials.py && python scripts/build_plastic_financials.py || true
           python scripts/fetch_auto_financials.py && python scripts/build_auto_model.py && python scripts/build_auto_financials.py || true
           # Ô tô (02/12/2026): doanh số Hyundai (thanhcong.vn), dulieukinhte (trang công khai), GitHub sea-auto-market-data; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
+          python scripts/fetch_vama.py --pages 2 || true
           python scripts/fetch_auto_sales.py || true
           python scripts/build_auto_sales.py || true
           python scripts/build_aviation_data.py || true

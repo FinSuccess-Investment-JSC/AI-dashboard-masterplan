@@ -2,7 +2,7 @@
    Dữ liệu: window.AUTO_SALES (scripts/build_auto_sales.py) + window.AUTO_FIN (BCTC quý) + window.AUTO_MODEL (BCTC năm).
    Chỉ trình bày số liệu: không nhận định, không dự báo. Thiếu số là để trống (null), không nội suy, không tính 0.
    - Doanh số VAMA báo chí dẫn có 3 đoạn định nghĩa (2015–2016 · 2017–03/2025 · từ 04/2025); YoY không nối qua ranh giới.
-   - "Doanh số công bố tổng hợp" = VAMA công bố + Hyundai Thành Công + VinFast (hai hãng công bố riêng, ngoài VAMA);
+   - "Doanh số công bố tổng hợp" = VAMA toàn thị trường + Hyundai Thành Công + VinFast (hai hãng công bố riêng, ngoài VAMA);
      chỉ cộng khi đủ cả ba nguồn trong tháng.
    - Theo hãng: báo cáo chi tiết của VAMA (thành viên) + Hyundai + VinFast; tỷ trọng là trong tập hãng có số, không phải thị phần toàn thị trường.
    Dựng: AutoSales.mount() gọi từ cấu hình (auto-config.js) khi khung tab đã có thẻ; mỗi chart dựng một lần, đổi bộ chọn thì vẽ lại. */
@@ -27,7 +27,8 @@ const mAdd = (p, k) => { let [y, m] = p.split('-').map(Number); m += k; y += Mat
 const mRange = (a, b) => { const out = []; for (let p = a; p <= b; p = mAdd(p, 1)) out.push(p); return out; };
 const lab = (p, f = 'M') => f === 'M' ? 'T' + Number(p.slice(5)) + '/' + p.slice(2, 4) : p;
 const qOf = p => `Q${Math.ceil(Number(p.slice(5)) / 3)}/${p.slice(0, 4)}`;
-const SEG = p => p < '2017-01' ? 'A' : p < '2025-04' ? 'B' : 'C';
+// Đoạn định nghĩa từng tháng (data: 'O' = báo cáo gốc VAMA, A/B/C = số báo chí dẫn theo từng giai đoạn); chỉ so cùng kỳ trong cùng đoạn.
+const SEG = p => D.vama.seg?.[p] || (p < '2017-01' ? 'A' : p < '2025-04' ? 'B' : 'C');
 const lastOf = o => Object.keys(o || {}).sort().at(-1);
 const V = D.vama.reported, HY = D.hyundai.total, VF = D.vinfast.month;
 const LAST = lastOf(V);
@@ -101,7 +102,7 @@ const breakPlugin = labs => ({id: 'asBreak', afterDraw(ch) {
 const zeroPlugin = {id: 'asZero', afterDraw(ch) { const y = ch.scales.y || ch.scales.yp; if (!y || y.min > 0 || y.max < 0) return; const {ctx, chartArea: a} = ch; const py = y.getPixelForValue(0); ctx.save(); ctx.strokeStyle = '#8d96a8'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.left, py); ctx.lineTo(a.right, py); ctx.stroke(); ctx.restore(); }};
 // Trục % theo phân vị 2–98 để vài điểm cực đoan (vd so với đáy giãn cách 08/2021) không đè cả chart; số thật vẫn ở tooltip và Bảng.
 const pctRange = vals => { const v = vals.filter(fin).sort((a, b) => a - b); if (v.length < 8) return {}; const q = p => v[Math.min(v.length - 1, Math.max(0, Math.round(p * (v.length - 1))))]; const lo = q(0.02), hi = q(0.98), pad = (hi - lo) * 0.08; return {min: Math.floor((Math.min(lo, 0) - pad) / 10) * 10, max: Math.ceil((hi + pad) / 10) * 10}; };
-const breaksFor = (rows, f) => (D.breaks || []).map(b => { const r = rows.find(x => x.ms.includes(b.period)); return r ? [r.l, b.period === '2025-04' ? 'đổi phạm vi VAMA' : 'đổi phạm vi'] : null; }).filter(Boolean);
+const breaksFor = (rows, f) => (D.breaks || []).map(b => { const r = rows.find(x => x.ms.includes(b.period)); return r ? [r.l, b.note] : null; }).filter(Boolean);
 
 /* =============== Ô số đầu tab =============== */
 function combinedAt(p) { return [V[p], HY[p], VF[p]].every(fin) ? V[p] + HY[p] + VF[p] : null; }
@@ -127,7 +128,7 @@ function kpis() {
     else {
       const vm = mRange(y0, LAST).filter(p => fin(V[p]));
       const v = vm.reduce((a, p) => a + V[p], 0);
-      tile('Lũy kế năm, VAMA công bố', nf(v), ' xe', '', `${vm.length} tháng có số · ${y0.slice(0, 4)}`, vm.map(p => V[p]), C.blue);
+      tile('Lũy kế năm, VAMA toàn thị trường', nf(v), ' xe', '', `${vm.length} tháng có số · ${y0.slice(0, 4)}`, vm.map(p => V[p]), C.blue);
     }
   }
   // 3. Sản xuất nội địa (NSO).
@@ -168,18 +169,18 @@ function brandAgg(b, ms) { const s = BT.T[b] || {}; return ms.every(p => fin(s[p
 /* =============== 01 Doanh số theo nguồn công bố =============== */
 const hero = {src: 'VAMA', f: 'M'};
 function chHero() {
-  const f = frame('asHero', {src: `báo chí dẫn báo cáo bán hàng VAMA (link từng tháng trong Bảng); Tập đoàn Thành Công (${link('thanhcong.vn', 'https://thanhcong.vn/tin-tuc')}); VinFast qua báo chí; dulieukinhte.com`});
+  const f = frame('asHero', {src: `${link('báo cáo bán hàng VAMA', 'http://vama.org.vn/vn/bao-cao-ban-hang.html')} (toàn thị trường = thành viên + xe nhập khẩu của đơn vị ngoài VAMA; có thể trùng phần nhỏ xe Hyundai nhập nguyên chiếc), báo chí cho tháng thiếu báo cáo (link từng tháng trong Bảng); Tập đoàn Thành Công (${link('thanhcong.vn', 'https://thanhcong.vn/tin-tuc')}); VinFast qua báo chí; dulieukinhte.com`});
   if (!f) return;
   seg(f.ctl, 'src', [['all', 'Tất cả'], ['novf', 'Không gồm VinFast'], ['VAMA', 'VAMA'], ['HY', 'Hyundai'], ['VF', 'VinFast']], hero.src = 'all', v => { hero.src = v; render(); });
   seg(f.ctl, 'f', [['M', 'Tháng'], ['Q', 'Quý'], ['A', 'Năm']], hero.f, v => { hero.f = v; render(); });
   tableBtn(f, () => {
     const ms = mRange(startOf('2015-01'), LAST).reverse();
-    return tableHtml(['Tháng', 'VAMA công bố', 'Phạm vi', 'Hyundai TC', 'VinFast', 'Nguồn VAMA'], ms.map(p => [lab(p), nf(V[p]), SEG(p) === 'A' ? '2015–2016' : SEG(p) === 'B' ? 'thành viên' : 'thành viên + CBU ngoài VAMA', nf(HY[p]), nf(VF[p]), link('bài báo', D.vama.src[p])]));
+    return tableHtml(['Tháng', 'VAMA toàn thị trường', 'Phạm vi', 'Hyundai TC', 'VinFast', 'Nguồn VAMA'], ms.map(p => [lab(p), nf(V[p]), SEG(p) === 'A' ? '2015–2016' : SEG(p) === 'B' ? 'thành viên' : 'thành viên + CBU ngoài VAMA', nf(HY[p]), nf(VF[p]), link('bài báo', D.vama.src[p])]));
   });
   const cv = canvas(f, 330);
   function render() {
     const ms = mRange(startOf('2015-01'), LAST);
-    const parts = [{k: 'VAMA', n: 'VAMA công bố', d: V, c: C.navy, seg: true}, {k: 'HY', n: 'Hyundai Thành Công', d: HY, c: C.sky}, {k: 'VF', n: 'VinFast (giao tại VN)', d: VF, c: C.teal}]
+    const parts = [{k: 'VAMA', n: 'VAMA toàn thị trường', d: V, c: C.navy, seg: true}, {k: 'HY', n: 'Hyundai Thành Công', d: HY, c: C.sky}, {k: 'VF', n: 'VinFast (giao tại VN)', d: VF, c: C.teal}]
       .filter(s => hero.src === 'all' || (hero.src === 'novf' ? s.k !== 'VF' : s.k === hero.src));
     const rows = agg(V, hero.f, ms);
     const ds = parts.map(s => ({type: 'bar', label: s.n, data: agg(s.d, hero.f, ms).map(r => fin(r.v) ? r.v / 1000 : null), backgroundColor: s.c, stack: 's', yAxisID: 'y', order: 2}));
@@ -196,7 +197,7 @@ function chHero() {
 
 /* =============== 02 Tăng trưởng, động lượng =============== */
 function chGrowth() {
-  const f = frame('asGrowth', {src: 'báo chí dẫn báo cáo bán hàng VAMA; tự tính'}); if (!f) return;
+  const f = frame('asGrowth', {src: 'báo cáo bán hàng VAMA (vama.org.vn); tự tính'}); if (!f) return;
   tableBtn(f, () => { const r = rows(); return tableHtml(['Tháng', 'So cùng kỳ', '3 tháng', '12 tháng'], r.map(x => [lab(x.p), sg(x.a) + '%', sg(x.b) + '%', sg(x.c) + '%']).reverse()); });
   const cv = canvas(f, 280);
   const win = (p, n) => { const ms = mRange(mAdd(p, -n + 1), p); return yoyOf([{d: V, seg: true}], ms); };
@@ -217,7 +218,7 @@ let growthF;
 
 /* =============== 03 Mùa vụ =============== */
 function chSeason() {
-  const f = frame('asSeason', {src: 'báo chí dẫn báo cáo bán hàng VAMA; tự tính'}); if (!f) return;
+  const f = frame('asSeason', {src: 'báo cáo bán hàng VAMA (vama.org.vn); tự tính'}); if (!f) return;
   let mode = 'u';
   seg(f.ctl, 'mode', [['u', 'Số xe'], ['y', 'So cùng kỳ'], ['i', 'Chỉ số mùa vụ']], mode, v => { mode = v; render(); });
   const g = make('div', 'as-heat'); f.body.append(g);
@@ -313,11 +314,11 @@ function chShare() {
     } else if (mode === 'segm') {
       const vv = D.vama; ps = Object.keys(vv.passenger).filter(p => fin(vv.commercial[p]) && p >= startOf('2015-01')).sort();
       sets = [['Xe du lịch', vv.passenger, C.navy], ['Xe thương mại', vv.commercial, C.gold], ['Xe chuyên dụng', vv.special, C.grey]].map(([n, d, c]) => ({n, c, d: ps.map(p => d[p] ?? null)}));
-      note.textContent = 'Trong doanh số VAMA công bố, theo chủng loại VAMA phân loại.';
+      note.textContent = 'Trong doanh số VAMA toàn thị trường, theo chủng loại VAMA phân loại.';
     } else if (mode === 'orig') {
       const vv = D.vama; ps = Object.keys(vv.ckd).filter(p => fin(vv.cbu[p]) && p >= startOf('2015-01')).sort();
       sets = [['Lắp ráp trong nước (CKD)', vv.ckd, C.navy], ['Nhập khẩu nguyên chiếc (CBU)', vv.cbu, C.gold]].map(([n, d, c]) => ({n, c, d: ps.map(p => d[p] ?? null)}));
-      note.textContent = 'Trong doanh số VAMA công bố có phân loại nguồn gốc.';
+      note.textContent = 'Trong doanh số VAMA toàn thị trường có phân loại nguồn gốc.';
     } else {
       ps = BT.periods.filter(p => fin(HY[p]) && fin(VF[p]) && fin(D.hybrid.month[p]) && p >= startOf(BT.periods[0]));
       const bs = brandSum();
@@ -399,19 +400,23 @@ function chPower() {
 }
 let powerF;
 
-/* =============== 08 Nguồn cung và doanh số (small multiples) =============== */
+/* =============== 08 Nguồn cung và doanh số: một chart, chung trục nghìn xe =============== */
 function chSupply() {
-  const f = frame('asSupply', {src: `Cục Thống kê (sản lượng); Cục Hải quan qua bảng thống kê và báo chí (số xe nhập khẩu, link từng tháng trong Bảng); báo chí dẫn VAMA`}); if (!f) return;
-  const grid = make('div', 'as-mult'); f.body.append(grid);
-  const panels = [['Sản xuất trong nước (NSO)', p => fin(D.production[p]) ? D.production[p] : null, C.teal],
-    ['Nhập khẩu nguyên chiếc (Hải quan)', p => fin(D.imports.units[p]) ? D.imports.units[p] / 1000 : null, C.gold],
-    ['Doanh số VAMA công bố', p => fin(V[p]) ? V[p] / 1000 : null, C.navy]];
-  const cvs = panels.map(([t]) => { const w = make('div', 'as-mcell'); w.append(make('div', 'as-mt', esc(t) + ' · nghìn xe')); const c = make('div', 'as-cv'); c.style.height = '150px'; const cv = make('canvas'); c.append(cv); w.append(c); grid.append(w); return cv; });
-  tableBtn(f, () => { const ms = mRange(startOf('2018-01'), LAST).reverse(); return tableHtml(['Tháng', 'Sản xuất (nghìn)', 'Nhập khẩu (xe)', 'Nguồn nhập khẩu', 'VAMA công bố (xe)'], ms.map(p => [lab(p), nf(D.production[p], 1), nf(D.imports.units[p]), D.imports.units_src[p] ? link('nguồn', D.imports.units_src[p]) : '', nf(V[p])])); });
+  const f = frame('asSupply', {src: `Cục Thống kê (sản lượng); Cục Hải quan qua bảng thống kê và báo chí (số xe nhập khẩu, link từng tháng trong Bảng); VAMA`}); if (!f) return;
+  let fr = 'M';
+  seg(f.ctl, 'f', [['M', 'Tháng'], ['Q', 'Quý']], fr, v => { fr = v; render(); });
+  const cv = canvas(f, 320);
+  const P = {}; Object.entries(D.production).forEach(([k, v]) => { P[k] = v * 1000; });
+  tableBtn(f, () => { const ms = mRange(startOf('2018-01'), LAST).reverse(); return tableHtml(['Tháng', 'Sản xuất (xe)', 'Nhập khẩu (xe)', 'Nguồn nhập khẩu', 'Doanh số VAMA (xe)'], ms.map(p => [lab(p), nf(P[p]), nf(D.imports.units[p]), D.imports.units_src[p] ? link('nguồn', D.imports.units_src[p]) : '', nf(V[p])])); });
   function render() {
-    const ms = mRange(startOf('2018-01'), LAST);
-    panels.forEach(([t, fn, c], i) => draw('sup' + i, cvs[i], {type: 'bar', data: {labels: ms.map(p => lab(p)), datasets: [{label: t, data: ms.map(fn), backgroundColor: c}]},
-      options: baseOpts({scales: {x: {ticks: {maxRotation: 0, autoSkip: true, font: {size: 9}}, grid: {display: false}}, y: {beginAtZero: true, ticks: {font: {size: 9}}}}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: x => `${nf(x.raw, 1)} nghìn xe`}}}})}));
+    const ms = mRange(startOf('2018-01'), LAST), rows = agg(P, fr, ms);
+    const k = d => agg(d, fr, ms).map(r => fin(r.v) ? r.v / 1000 : null);
+    draw('supply', cv, {type: 'bar', data: {labels: rows.map(r => r.l), datasets: [
+      {type: 'bar', label: 'Sản xuất trong nước (NSO)', data: k(P), backgroundColor: C.teal, order: 2},
+      {type: 'bar', label: 'Nhập khẩu nguyên chiếc (Hải quan)', data: k(D.imports.units), backgroundColor: C.gold, order: 2},
+      {type: 'line', label: 'Doanh số VAMA toàn thị trường', data: k(V), borderColor: C.navy, backgroundColor: C.navy, pointRadius: 0, borderWidth: 2.2, spanGaps: false, order: 1}]},
+      options: baseOpts({scales: {x: {ticks: {maxRotation: 0, autoSkip: true, font: {size: 10}}, grid: {display: false}}, y: {beginAtZero: true, title: {display: true, text: 'nghìn xe'}, ticks: {font: {size: 10}}}},
+        plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {callbacks: {label: c => `${c.dataset.label}: ${fin(c.raw) ? nf(c.raw, 1) + ' nghìn xe' : 'chưa có số'}`}}}})});
     f.refreshTable?.();
   }
   f.render = render; supplyF = f; render();
@@ -420,7 +425,7 @@ let supplyF;
 
 /* =============== 09 CKD và CBU =============== */
 function chOrigin() {
-  const f = frame('asOrigin', {src: 'báo chí dẫn báo cáo bán hàng VAMA; tự tính'}); if (!f) return;
+  const f = frame('asOrigin', {src: 'báo cáo bán hàng VAMA (vama.org.vn); tự tính'}); if (!f) return;
   let mode = 'u'; const ck = D.vama.ckd, cb = D.vama.cbu;
   seg(f.ctl, 'mode', [['u', 'Số xe'], ['s', 'Tỷ trọng'], ['y', 'So cùng kỳ']], mode, v => { mode = v; render(); });
   const cv = canvas(f, 300);
@@ -457,8 +462,11 @@ function chImport() {
   tableBtn(f, () => tableHtml(['Quý', ...names, 'Nước khác', 'Tổng (triệu USD)'], qs().map(q => [q.k, ...[...names, 'Nước khác'].map(n => nf(val(n, q.ms), 1)), nf(q.ms.reduce((a, m) => a + TOT[m], 0), 1)]).reverse()));
   function sankey() {
     const ms = mRange(mAdd(LAST, -11), LAST).filter(m => fin(TOT[m])); if (!ms.length) { sk.innerHTML = ''; return; }
-    const rows = [...names, 'Nước khác'].map(n => ({n, v: val(n, ms)})).filter(x => x.v > 0.5).sort((a, b) => b.v - a.v), tot = rows.reduce((a, x) => a + x.v, 0);
-    const H = 190, W = 520, gap = 3, x0 = 150, x1 = W - 110, avail = H - gap * (rows.length - 1);
+    // Nước dưới 3% gộp vào "Nước khác" để luồng và nhãn không chồng nhau.
+    const all = [...names, 'Nước khác'].map(n => ({n, v: val(n, ms)})).filter(x => x.v > 0), tot = all.reduce((a, x) => a + x.v, 0);
+    const big = all.filter(x => x.n !== 'Nước khác' && x.v / tot >= 0.03).sort((a, b) => b.v - a.v);
+    const rest = tot - big.reduce((a, x) => a + x.v, 0), rows = rest > 0 ? [...big, {n: 'Nước khác', v: rest}] : big;
+    const H = 200, W = 520, gap = 6, x0 = 150, x1 = W - 110, avail = H - gap * (rows.length - 1);
     let y = 0, ty = (H - avail) / 2, s = '';
     rows.forEach(r => { const h = Math.max(1.5, r.v / tot * avail), th = r.v / tot * avail;
       s += `<path d="M${x0},${y} C${(x0 + x1) / 2},${y} ${(x0 + x1) / 2},${ty} ${x1},${ty} L${x1},${ty + th} C${(x0 + x1) / 2},${ty + th} ${(x0 + x1) / 2},${y + h} ${x0},${y + h} Z" fill="${CC[r.n] || C.grey}" fill-opacity=".55"><title>${esc(r.n)}: ${nf(r.v, 1)} triệu USD · ${nf(r.v / tot * 100, 1)}%</title></path>`;
@@ -490,13 +498,13 @@ function chCoGrowth() {
   seg(f.ctl, 't', [['HAX', 'HAX'], ['SVC', 'SVC'], ['CTF', 'CTF'], ['TMT', 'TMT']], t, v => { t = v; render(); });
   seg(f.ctl, 'mode', [['g', 'Tăng trưởng so cùng kỳ'], ['ttm', 'Doanh thu 4 quý']], mode, v => { mode = v; render(); });
   const cv = canvas(f, 300);
-  tableBtn(f, () => { const r = rows(); return tableHtml(['Quý', 'VAMA công bố', 'VinFast', 'Doanh thu', 'LN gộp'], r.map(x => [qLab(x.p), sg(x.ind) + '%', sg(x.vf) + '%', sg(x.rev) + '%', sg(x.gp) + '%']).reverse()); });
+  tableBtn(f, () => { const r = rows(); return tableHtml(['Quý', 'VAMA toàn thị trường', 'VinFast', 'Doanh thu', 'LN gộp'], r.map(x => [qLab(x.p), sg(x.ind) + '%', sg(x.vf) + '%', sg(x.rev) + '%', sg(x.gp) + '%']).reverse()); });
   const yq = (arr, i) => fin(arr[i]) && fin(arr[i - 4]) && arr[i - 4] > 0 ? (arr[i] / arr[i - 4] - 1) * 100 : null;
   const rows = () => QP.map((p, i) => ({p, ind: yoyOf([{d: V, seg: true}], qMonths(p)), vf: yoyOf([{d: VF}], qMonths(p)), rev: yq(qv(t, 'revenue'), i), gp: yq(qv(t, 'gross'), i)})).filter(x => x.p >= '2020Q1');
   function render() {
     const r = rows();
     let ds;
-    if (mode === 'g') ds = [{label: 'Doanh số VAMA công bố', data: r.map(x => x.ind), borderColor: C.grey, borderDash: [4, 3]}, ...(t === 'HAX' ? [{label: 'VinFast (hãng HAX phân phối)', data: r.map(x => x.vf), borderColor: C.teal, borderDash: [2, 2]}] : []),
+    if (mode === 'g') ds = [{label: 'Doanh số VAMA toàn thị trường', data: r.map(x => x.ind), borderColor: C.grey, borderDash: [4, 3]}, ...(t === 'HAX' ? [{label: 'VinFast (hãng HAX phân phối)', data: r.map(x => x.vf), borderColor: C.teal, borderDash: [2, 2]}] : []),
       {label: t + ' · doanh thu', data: r.map(x => x.rev), borderColor: C.navy}, {label: t + ' · lợi nhuận gộp', data: r.map(x => x.gp), borderColor: C.gold}];
     else { const rev = qv(t, 'revenue'); ds = [{label: t + ' · doanh thu 4 quý (tỷ đồng)', data: QP.map((p, i) => i >= 3 && [0, 1, 2, 3].every(k => fin(rev[i - k])) ? [0, 1, 2, 3].reduce((a, k) => a + rev[i - k], 0) : null).filter((_, i) => QP[i] >= '2020Q1'), borderColor: C.navy}]; }
     draw('cog', cv, {type: 'line', data: {labels: r.map(x => qLab(x.p)), datasets: ds.map(d => ({pointRadius: 2, borderWidth: 2, spanGaps: false, ...d}))},
@@ -506,83 +514,10 @@ function chCoGrowth() {
   }
   render();
 }
-function chCoInv() {
-  const f = frame('asCoInv', {src: 'BCTC hợp nhất quý (VNDirect finfo); tự tính'}); if (!f || !FIN) return;
-  const T = ['HAX', 'SVC', 'CTF', 'TMT'], TC = {HAX: C.navy, SVC: C.teal, CTF: C.plum, TMT: C.gold};
-  let k = 'dio';
-  seg(f.ctl, 'k', [['dio', 'Số ngày tồn kho'], ['inv', 'Tồn kho'], ['invy', 'Tồn kho so cùng kỳ'], ['debt', 'Vay ngắn hạn'], ['int', 'Chi phí lãi vay']], k, v => { k = v; render(); });
-  const grid = make('div', 'as-mult as-mult4'); f.body.append(grid);
-  const cvs = T.map(t => { const w = make('div', 'as-mcell'); w.append(make('div', 'as-mt', t)); const c = make('div', 'as-cv'); c.style.height = '130px'; const cv = make('canvas'); c.append(cv); w.append(c); grid.append(w); return cv; });
-  const sc = make('div', 'as-mcell as-scat'); sc.append(make('div', 'as-mt', 'Doanh thu và tồn kho, so cùng kỳ · quý gần nhất · đường Y = X')); const scw = make('div', 'as-cv'); scw.style.height = '240px'; const scv = make('canvas'); scw.append(scv); sc.append(scw); f.body.append(sc);
-  const val = (t, i) => { const inv = qv(t, 'inventory'), cogs = qv(t, 'cogs'), yr = p => Number(p.slice(0, 4)), qn = Number(QP[i].slice(5)), days = [90, 91, 92, 92][qn - 1] + (qn === 1 && yr(QP[i]) % 4 === 0 ? 1 : 0);
-    if (k === 'dio') return i > 0 && fin(inv[i]) && fin(inv[i - 1]) && cogs[i] > 0 ? (inv[i] + inv[i - 1]) / 2 / cogs[i] * days : null;
-    if (k === 'inv') return inv[i] ?? null;
-    if (k === 'invy') return fin(inv[i]) && fin(inv[i - 4]) && inv[i - 4] > 0 ? (inv[i] / inv[i - 4] - 1) * 100 : null;
-    if (k === 'debt') return qv(t, 'st_debt')[i] ?? null;
-    return qv(t, 'interest')[i] ?? null; };
-  const unit = () => ({dio: 'ngày', inv: 'tỷ đồng', invy: '%', debt: 'tỷ đồng', int: 'tỷ đồng'})[k];
-  tableBtn(f, () => tableHtml(['Quý', ...T], QP.map((p, i) => [qLab(p), ...T.map(t => nf(val(t, i), k === 'invy' ? 1 : 0))]).reverse()));
-  function render() {
-    const idx = QP.map((p, i) => i).filter(i => QP[i] >= '2020Q1');
-    T.forEach((t, j) => draw('inv' + t, cvs[j], {type: k === 'invy' || k === 'dio' ? 'line' : 'bar', data: {labels: idx.map(i => qLab(QP[i])), datasets: [{label: t + ' · ' + unit(), data: idx.map(i => val(t, i)), backgroundColor: TC[t], borderColor: TC[t], pointRadius: 0, borderWidth: 2}]},
-      options: baseOpts({scales: {x: {ticks: {maxRotation: 0, autoSkip: true, font: {size: 9}}, grid: {display: false}}, y: {ticks: {font: {size: 9}}}}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: c => `${nf(c.raw, k === 'invy' ? 1 : 0)} ${unit()}`}}}}), plugins: [zeroPlugin]}));
-    const i = QP.length - 1, inv = t => qv(t, 'inventory'), rev = t => qv(t, 'revenue');
-    const P = T.map(t => ({t, x: fin(rev(t)[i]) && rev(t)[i - 4] > 0 ? (rev(t)[i] / rev(t)[i - 4] - 1) * 100 : null, y: fin(inv(t)[i]) && inv(t)[i - 4] > 0 ? (inv(t)[i] / inv(t)[i - 4] - 1) * 100 : null, s: inv(t)[i]})).filter(p => fin(p.x) && fin(p.y));
-    const mxs = Math.max(...P.map(p => p.s), 1), lo = Math.min(...P.flatMap(p => [p.x, p.y]), 0) - 10, hi = Math.max(...P.flatMap(p => [p.x, p.y]), 0) + 10;
-    draw('invsc', scv, {type: 'bubble', data: {datasets: [...P.map(p => ({label: p.t, data: [{x: p.x, y: p.y, r: 5 + Math.sqrt(p.s / mxs) * 18}], backgroundColor: TC[p.t] + 'cc', borderColor: TC[p.t]})),
-      {type: 'line', label: 'Y = X', data: [{x: lo, y: lo}, {x: hi, y: hi}], borderColor: '#9aa3b5', borderDash: [4, 3], pointRadius: 0, borderWidth: 1}]},
-      options: baseOpts({interaction: {mode: 'nearest', intersect: true}, scales: {x: {type: 'linear', min: lo, max: hi, title: {display: true, text: 'Doanh thu, % so cùng kỳ'}, ticks: {font: {size: 10}}}, y: {min: lo, max: hi, title: {display: true, text: 'Tồn kho, % so cùng kỳ'}, ticks: {font: {size: 10}}}},
-        plugins: {legend: {position: 'bottom', labels: {boxWidth: 10, font: {size: 11}}}, tooltip: {callbacks: {label: c => { const p = P[c.datasetIndex]; return p ? `${p.t} ${qLab(QP[i])}: doanh thu ${sg(p.x)}%, tồn kho ${sg(p.y)}% (${nf(p.s)} tỷ)` : 'Y = X'; }}}}})});
-    f.refreshTable?.();
-  }
-  render();
-}
-function chCoProfit() {
-  const f = frame('asCoProfit', {src: 'BCTC hợp nhất quý và năm (VNDirect finfo); báo cáo VAMA theo hãng (Toyota, Honda, Ford); tự tính'}); if (!f || !FIN) return;
-  let t = 'HAX', per = 'q';
-  seg(f.ctl, 't', [['HAX', 'HAX'], ['SVC', 'SVC'], ['CTF', 'CTF'], ['TMT', 'TMT'], ['VEA', 'VEA']], t, v => { t = v; render(); });
-  seg(f.ctl, 'per', [['q', 'Quý'], ['ttm', '4 quý']], per, v => { per = v; render(); });
-  const vea = make('div', 'as-note as-vea');
-  const grid = make('div', 'as-mult as-mult4'); f.body.append(grid, vea);
-  const cells = [0, 1, 2, 3].map(() => { const w = make('div', 'as-mcell'), tt = make('div', 'as-mt'), c = make('div', 'as-cv'); c.style.height = '140px'; const cv = make('canvas'); c.append(cv); w.append(tt, c); grid.append(w); return {tt, cv}; });
-  const idx = () => QP.map((p, i) => i).filter(i => QP[i] >= '2020Q1');
-  const sum4 = (a, i) => [0, 1, 2, 3].every(k => fin(a[i - k])) ? [0, 1, 2, 3].reduce((s, k) => s + a[i - k], 0) : null;
-  const pick = (k, i) => per === 'q' ? (qv(t, k)[i] ?? null) : sum4(qv(t, k), i);
-  const ratio = (a, b, i) => { const x = pick(a, i), y = pick(b, i); return fin(x) && y > 0 ? x / y * 100 : null; };
-  const coreR = i => { const g = pick('gross', i), s = pick('selling', i), a = pick('admin', i), r = pick('revenue', i); return [g, s, a].every(fin) && r > 0 ? (g - s - a) / r * 100 : null; };
-  const brandQ = (b, p) => { const ms = qMonths(p); return ms.every(m => fin(D.brands.data[b]?.[m])) ? ms.reduce((a, m) => a + D.brands.data[b][m], 0) : null; };
-  function specs() {
-    vea.hidden = t !== 'VEA';
-    if (t !== 'VEA') return [['Biên lợi nhuận gộp (%)', i => ratio('gross', 'revenue', i), C.navy, 'line'], ['Biên hoạt động: gộp − bán hàng − quản lý (%)', coreR, C.teal, 'line'],
-      ['Chi phí lãi vay / doanh thu (%)', i => ratio('interest', 'revenue', i), C.red, 'line'], ['LNST thuộc cổ đông mẹ (tỷ đồng)', i => pick('npat_parent', i), C.gold, 'bar']];
-    return [['Lãi từ liên doanh, liên kết (tỷ đồng)', i => pick('assoc', i), C.plum, 'bar'], ['Lưu chuyển tiền từ hoạt động kinh doanh (tỷ đồng)', i => pick('cfo', i), C.teal, 'bar'],
-      ['Lưu chuyển tiền từ hoạt động đầu tư (tỷ đồng) · gồm cổ tức liên doanh nhận', i => pick('cfi', i), C.navy, 'bar'],
-      ['Doanh số ô tô Toyota, Honda, Ford theo báo cáo VAMA (xe/quý)', null, null, 'units']];
-  }
-  function render() {
-    const I = idx(), L = I.map(i => qLab(QP[i]));
-    specs().forEach(([title, fn, c, kind], j) => {
-      cells[j].tt.textContent = title;
-      if (kind === 'units') {
-        const Q = QP.filter(p => p >= '2024Q1');
-        draw('cop' + j, cells[j].cv, {type: 'bar', data: {labels: Q.map(qLab), datasets: [['Toyota', C.navy], ['Honda', C.red], ['Ford', C.sky]].map(([b, col]) => ({label: b, data: Q.map(p => brandQ(b, p)), backgroundColor: col}))},
-          options: baseOpts({scales: {x: {ticks: {font: {size: 9}}, grid: {display: false}}, y: {ticks: {font: {size: 9}}}}, plugins: {legend: {position: 'bottom', labels: {boxWidth: 8, font: {size: 10}}}}})});
-        return;
-      }
-      draw('cop' + j, cells[j].cv, {type: kind, data: {labels: L, datasets: [{label: title, data: I.map(fn), backgroundColor: c, borderColor: c, pointRadius: 0, borderWidth: 2}]},
-        options: baseOpts({scales: {x: {ticks: {maxRotation: 0, autoSkip: true, font: {size: 9}}, grid: {display: false}}, y: {ticks: {font: {size: 9}}}}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: x => nf(x.raw, /%/.test(title) ? 1 : 0)}}}}), plugins: [zeroPlugin]});
-    });
-  }
-  tableBtn(f, () => { const I = idx(), sp = specs().filter(s => s[1]); return tableHtml(['Quý', ...sp.map(s => s[0])], I.map(i => [qLab(QP[i]), ...sp.map(s => nf(s[1](i), /%/.test(s[0]) ? 1 : 0))]).reverse()); });
-  const div = AM.fin?.VEA ? Object.entries(AM.fin.VEA).filter(([y]) => /^\d{4}$/.test(y)).map(([y, r]) => `${y}: lãi liên doanh ${nf(r.assoc)} tỷ · tiền thu lãi, cổ tức ${nf(r.cash_div_int_recv)} tỷ`).slice(-3).join(' · ') : '';
-  vea.textContent = div ? 'VEA theo năm (không cộng hai dòng): ' + div : '';
-  render();
-}
-
 /* =============== Khởi động =============== */
 function redrawTime() { hero.render?.(); growthF?.render(); seasonF?.render(); shareF?.render(); powerF?.render(); supplyF?.render(); originF?.render(); importF?.render(); }
 const BUILDERS = {asHero: chHero, asGrowth: chGrowth, asSeason: chSeason, asWaterfall: chWaterfall, asShare: chShare, asBubble: chBubble, asPower: chPower,
-  asSupply: chSupply, asOrigin: chOrigin, asImport: chImport, asCoGrowth: chCoGrowth, asCoInv: chCoInv, asCoProfit: chCoProfit};
+  asSupply: chSupply, asOrigin: chOrigin, asImport: chImport, asCoGrowth: chCoGrowth};
 const done = new Set();
 function mount() {
   Object.entries(BUILDERS).forEach(([id, fn]) => { const el = document.getElementById(id); if (!el || done.has(id) || !el.offsetParent) return; done.add(id); try { fn(); } catch (e) { console.warn('auto-sales', id, e); } });
