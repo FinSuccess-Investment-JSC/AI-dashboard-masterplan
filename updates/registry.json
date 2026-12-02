@@ -10724,8 +10724,7 @@
     "file": "Nong-nghiep/app/agri-chain-data.js",
     "blocks": [
      "nn-06",
-     "nn-07",
-     "nn-70"
+     "nn-07"
     ]
    },
    "how": "Sửa Nong-nghiep/app/agri-chain-data.js (công đoạn, doanh nghiệp, tác động biến số; kiểm sàn/trạng thái mã qua VNDirect /v4/stocks) và HYP, chính sách trong Nong-nghiep/app/agri.js khi người dùng yêu cầu",
@@ -11061,6 +11060,38 @@
     ]
    },
    "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/livestock/policy.json (3 nhóm, 7 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_livestock_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "agri.policy-tab",
+   "tier": "C",
+   "title": "Nông nghiệp › Chính sách: miễn thuế đất, tín dụng không tài sản bảo đảm, Đề án 1 triệu ha lúa, thuế nhập gạo Philippines, chuyển thị trường gạo, EUDR",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của Quốc hội, Chính phủ, Bộ Nông nghiệp và Môi trường, EU; số liệu Hải quan"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ; Bộ Nông nghiệp và Môi trường; EUR-Lex",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "Nong-nghiep/app/agri-policy.js",
+    "blocks": [
+     "nn-cs-11",
+     "nn-cs-12",
+     "nn-cs-13",
+     "nn-cs-21",
+     "nn-cs-22",
+     "nn-cs-31",
+     "nn-cs-32"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab nằm ở data/agri/policy.json (3 nhóm, 7 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_agri_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"

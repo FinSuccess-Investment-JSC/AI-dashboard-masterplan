@@ -582,22 +582,7 @@ const PIC = {
       [o.metric_id === 'harvested_wood' ? 'Gỗ khai thác' : 'Rừng trồng mới tập trung', esc(o.period), o.unit === 'm3' ? nf(o.value / 1e3, 1) + ' nghìn m³' : nf(o.value / 1e3, 1) + ' nghìn ha', fin(o.yoy_pct) ? sg(o.yoy_pct) + '%' : '', `${esc(SEED[o.source_id].name)} ${badge(o.status)}`]));
     finish(p, 6);
   },
-  policy() {
-    const p = $('#nn-pp-policy');
-    const q1 = panel('·', 'Văn bản và quy định nào đang chi phối tiếp cận thị trường?');
-    const c1 = card('nn-70', 'Danh mục chính sách, quy định theo dõi', {sub: 'theo văn bản, ngày hiệu lực · mục chưa có số thực hiện ghi rõ', kind: 'event', cadence: 'weekly', source: 'Cổng văn bản Chính phủ; Cục Trồng trọt và BVTV; EU; FDA; GACC'});
-    q1.append(c1.el); p.append(q1);
-    const POL = [['Đề án 1 triệu ha lúa chất lượng cao, phát thải thấp ĐBSCL', 'Lúa gạo', 'Mục tiêu diện tích và thực hiện', 'Chưa có số thực hiện công bố định kỳ', 'https://chinhphu.vn/?docid=209054&pageid=27160'],
-      ['Nghị quyết 202/2025/QH15 sắp xếp đơn vị hành chính cấp tỉnh', 'Mọi chuỗi theo tỉnh', 'Địa giới 34 tỉnh; mapping 63 → 34', 'Áp cho bản đồ, bảng tỉnh', 'https://vanban.chinhphu.vn/?classid=0&docid=213930&pageid=27160'],
-      ['Danh sách mã số vùng trồng, cơ sở đóng gói', 'Trái cây xuất khẩu', 'Trạng thái cấp/đình chỉ/khôi phục theo thị trường', 'Chưa có bản máy đọc được; snapshot thủ công', 'https://pppd.mae.gov.vn/danh-sach-cac-vung-trong-va-co-so-dong-goi.html'],
-      ['GACC CIFER — đăng ký doanh nghiệp thực phẩm nhập vào Trung Quốc', 'Thực phẩm, nông sản', 'Thực thể khác mã vùng trồng', 'Chưa nạp', 'https://ciferquery.singlewindow.cn/'],
-      ['EU Deforestation Regulation (EUDR)', 'Cà phê, cao su, gỗ, ca cao', 'Nhóm sản phẩm và ngày hiệu lực hiện hành', 'Tra phụ lục và ngày hiệu lực khi đọc', 'https://environment.ec.europa.eu/topics/forests/deforestation/eu-deforestation-regulation-eudr_en'],
-      ['FDA Import Alerts', 'Thủy sản, thực phẩm', 'Cảnh báo, lô bị giữ', 'Chưa nạp', 'https://www.fda.gov/industry/actions-enforcement/import-alerts'],
-      ['RASFF (EU) cảnh báo an toàn thực phẩm', 'Nông sản xuất EU', 'Số cảnh báo, trả hàng', 'Chưa nạp', 'https://webgate.ec.europa.eu/rasff-window/screen/search'],
-      ['WTO Tariff & Trade Data', 'Mọi mặt hàng', 'Thuế MFN, ưu đãi theo HS', 'Chưa nạp', 'https://ttd.wto.org/en/download/idb']];
-    c1.host.innerHTML = table(['Văn bản / danh sách', 'Mặt hàng', 'Theo dõi gì', 'Trạng thái dữ liệu', 'Nguồn'], POL.map(r => [esc(r[0]), esc(r[1]), esc(r[2]), esc(r[3]), a(r[4], 'Mở ↗')]));
-    finish(p, 7);
-  },
+  policy() { /* 02/12/2026: tab Chính sách do app/agri-policy.js dựng từ data/agri-policy.js (khung tĩnh trong index.html) */ },
 };
 // Chuẩn §42: mỗi câu hỏi có chart chính .pp-main (thẻ đầu), chart phụ .pp-sup1, phần còn lại .pp-more.
 function mainify(root) {
@@ -713,7 +698,7 @@ function asof() {
     prod: () => `20/10/2026 (tiến độ vụ, ${pub('NSO_OCT26') || 'NSO'}) · ${pub('NSO_YB25')} (Niên giám 2025)`,
     price: () => `${mL(last('wb_coffee_robusta').date)} (World Bank, ${D.series.wb_coffee_robusta.release?.replace('Updated on ', '') || ''}) · ${mL(last('fao_rice_vn5').date)} (FAO)`,
     trade: () => `${mL(last('hq_x_coffee').date)} (Hải quan) · ${pub('MAE_OCT26')} (Bộ NN&MT)`, balance: () => `${pub('USDA_GRAIN_OCT26')} (USDA GAIN) · PSD cà phê ${dL(D.psd_coffee?.checked)}`,
-    broad: () => `${pub('NSO_YB25')} (Niên giám) · 10T/2026 (Cục Thống kê)`, policy: () => 'rà ngày 30/11/2026',
+    broad: () => `${pub('NSO_YB25')} (Niên giám) · 10T/2026 (Cục Thống kê)`, policy: () => 'rà ngày 02/12/2026',
     fin: () => F ? `BCTC đến ${qL(F.periods.at(-1))} · tải ${dL(F.captured)}` : '', listed: () => { const v = window.COMPANY_VALUATION?.companies?.SBT?.date; return `BCTC ${F ? qL(F.periods.at(-1)) : ''}${v ? ' · P/E ' + dL(v) : ''}`; }};
   $$('[data-asof]').forEach(n => { try { n.textContent = t[n.dataset.asof] ? 'Dữ liệu mới nhất: ' + t[n.dataset.asof]() : ''; } catch (e) { n.textContent = ''; } });
 }
