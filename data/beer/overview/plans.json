@@ -1,0 +1,49 @@
+{
+ "note": "Kế hoạch 2026 do ĐHĐCĐ thông qua (hoặc trình ĐHĐCĐ). Thực hiện 9T/2026 không nhập tay: trang đọc BCTC hợp nhất quý (window.BEER_FIN).",
+ "rows": [
+  {
+   "ticker": "SAB",
+   "metric": "revenue",
+   "period": "2026",
+   "value": 28959,
+   "unit": "tỷ đồng",
+   "scope": "doanh thu thuần, kế hoạch ĐHĐCĐ 23/4/2026 thông qua",
+   "source_name": "Thị trường Tài chính Tiền tệ, 23/04/2026",
+   "source_url": "https://thitruongtaichinhtiente.vn/sabeco-dat-muc-tieu-loi-nhuan-cao-nhat-4-nam-chia-co-tuc-tien-mat-ty-le-50-82388.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "metric": "npat",
+   "period": "2026",
+   "value": 4937,
+   "unit": "tỷ đồng",
+   "scope": "lợi nhuận sau thuế, kế hoạch ĐHĐCĐ 23/4/2026 thông qua",
+   "source_name": "Thị trường Tài chính Tiền tệ, 23/04/2026",
+   "source_url": "https://thitruongtaichinhtiente.vn/sabeco-dat-muc-tieu-loi-nhuan-cao-nhat-4-nam-chia-co-tuc-tien-mat-ty-le-50-82388.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "metric": "revenue",
+   "period": "2026",
+   "value": 7800,
+   "unit": "tỷ đồng",
+   "scope": "doanh thu thuần, kế hoạch tại ĐHĐCĐ 22/4/2026",
+   "source_name": "Mekong ASEAN, 22/04/2026",
+   "source_url": "https://mekongasean.vn/dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam-54350.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "metric": "npat",
+   "period": "2026",
+   "value": 234.4,
+   "unit": "tỷ đồng",
+   "scope": "lợi nhuận sau thuế, kế hoạch tại ĐHĐCĐ 22/4/2026; bài không ghi hợp nhất hay công ty mẹ (bản trước đại hội 212,6 tỷ)",
+   "source_name": "Mekong ASEAN, 22/04/2026",
+   "source_url": "https://mekongasean.vn/dhdcd-habeco-2026-chi-tieu-loi-nhuan-giam-sau-tham-vong-mo-rong-thi-phan-phia-nam-54350.html",
+   "last_verified": "2026-12-02"
+  }
+ ]
+}

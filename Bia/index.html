@@ -22,7 +22,16 @@
 <script src="../data/retail-public-data.js?v=fa08c25aae62" defer></script>
 <script src="app/sector-visuals.js?v=527a0e663b30" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
-<script src="app/beer-config.js?v=3691dfae6691" defer></script>
+<script src="app/beer-config.js?v=68140cbb78a9" defer></script>
+<script src="../data/beer-input.js?v=f228d0d8dce9" defer></script>
+<script src="app/beer-input.js?v=ca5d485f3c53" defer></script>
+<script src="../data/beer-demand.js?v=c9fa6105f724" defer></script>
+<script src="app/beer-demand.js?v=28b4ab82b6a5" defer></script>
+<script src="../data/beer-overview.js?v=677b7f7c8283" defer></script>
+<script src="app/beer-overview.js?v=266f336f8ffd" defer></script>
+<script src="../data/beer-policy.js?v=3a0690e2fe46" defer></script>
+<script src="app/policy-monitor.js?v=afcf049a0350" defer></script>
+<script src="app/beer-policy.js?v=fa70d67d9551" defer></script>
 <script src="app/pkg-dashboard.js?v=524e8aba9266" defer></script>
 <script src="../data/beer-market.js?v=597bd6df970b" defer></script>
 <script src="app/beer-market.js?v=26f915a2558c" defer></script>
@@ -64,7 +73,7 @@
 <script src="../data/beer-news.js?v=3c3b9d8d8a2a" defer></script>
 <script src="app/beer-news.js?v=94f3c843ecf5" defer></script>
 <link rel="stylesheet" href="app/beer-news.css?v=05342ac81635">
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261203-duong-chinh-sach"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-bia-sua-nang-cap-2"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -92,6 +101,10 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
 <script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<link rel="stylesheet" href="app/beer-input.css?v=8a6b08dd9958">
+<link rel="stylesheet" href="app/beer-demand.css?v=0fe313eb4ac7">
+<link rel="stylesheet" href="app/beer-overview.css?v=7088a630edb5">
+<link rel="stylesheet" href="app/policy-monitor.css?v=a9b92c44bafc">
 </head>
 <body data-sector="retail" data-pkg="beer">
 <nav data-site-navigation="beer" aria-label="Điều hướng dashboard ngành"></nav>
@@ -137,10 +150,6 @@
         <div class="chart-title">Chuỗi giá trị ngành bia</div>
         <div class="chart-sub">đầu vào → sản xuất → đầu ra → phân phối</div>
         <div id="chBeerChain"></div>
-      </div>
-      <div class="card" data-block-id="bia-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Mô hình kiếm tiền của doanh nghiệp bia niêm yết</div>
-        <div id="chBeerModels"></div>
       </div>
       <div class="card" data-block-id="bia-70" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
         <div class="chart-title">Cơ cấu sản lượng tiêu thụ theo kênh</div>
@@ -276,16 +285,6 @@
         <div class="chart-sub">% doanh thu thuần · SAB, BHN, SMB, HAD · BCTC hợp nhất</div>
         <div id="chBeerGM"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-gm"></table></div></details>
-      </div>
-      <div class="card" data-block-id="bia-53" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-        <div class="chart-title">Lộ trình thuế suất tiêu thụ đặc biệt với bia</div>
-        <div class="chart-sub">% thuế suất theo năm · Luật Thuế TTĐB 2025</div>
-        <div id="chSinTax"></div>
-      </div>
-      <div class="card" data-block-id="bia-52" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-        <div class="chart-title">Mốc hiệu lực: văn bản nào đổi giá bán, sản lượng hoặc chi phí</div>
-        <div class="chart-sub">● đã ban hành · ○ dự thảo</div>
-        <div id="beerTimeline"></div>
       </div>
       <div class="card" data-block-id="bia-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">P/E rổ bia theo phiên</div>

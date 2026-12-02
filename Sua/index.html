@@ -22,7 +22,16 @@
 <script src="../data/retail-public-data.js?v=fa08c25aae62" defer></script>
 <script src="app/sector-visuals.js?v=527a0e663b30" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
-<script src="app/dairy-config.js?v=91c44101b63a" defer></script>
+<script src="app/dairy-config.js?v=45c6799fd2eb" defer></script>
+<script src="../data/dairy-supply.js?v=24a8cd810f75" defer></script>
+<script src="app/dairy-supply.js?v=c3ab1768b54f" defer></script>
+<script src="../data/dairy-market.js?v=b2c38326e0a8" defer></script>
+<script src="app/dairy-market.js?v=3ae8cff77551" defer></script>
+<script src="../data/dairy-overview.js?v=d09218c02a22" defer></script>
+<script src="app/dairy-overview.js?v=2ea9bc8e4475" defer></script>
+<script src="../data/dairy-policy.js?v=32bef579baf1" defer></script>
+<script src="app/policy-monitor.js?v=afcf049a0350" defer></script>
+<script src="app/dairy-policy.js?v=b815716e4e7c" defer></script>
 <script src="app/pkg-dashboard.js?v=524e8aba9266" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
@@ -63,7 +72,7 @@
 <script src="../data/dairy-news.js?v=9174d2aec51c" defer></script>
 <script src="app/dairy-news.js?v=e6c1f42a8c2c" defer></script>
 <link rel="stylesheet" href="app/dairy-news.css?v=fe53b642a944">
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261203-duong-chinh-sach"></script>
+<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-bia-sua-nang-cap-2"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=e97f4910a558"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -92,6 +101,10 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
 <script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<link rel="stylesheet" href="app/dairy-supply.css?v=2f7f29d31dc9">
+<link rel="stylesheet" href="app/dairy-market.css?v=f4e99d518f91">
+<link rel="stylesheet" href="app/dairy-overview.css?v=9433bfebc880">
+<link rel="stylesheet" href="app/policy-monitor.css?v=a9b92c44bafc">
 </head>
 <body data-sector="retail" data-pkg="dairy">
 <nav data-site-navigation="dairy" aria-label="Điều hướng dashboard ngành"></nav>
@@ -131,10 +144,6 @@
         <div class="chart-sub">đầu vào → quy trình sản xuất → đầu ra</div>
         <div id="chDairyChain"></div>
       </div>
-      <div class="card" data-block-id="sua-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Mô hình kiếm tiền của doanh nghiệp sữa niêm yết</div>
-        <div id="chDairyModels"></div>
-      </div>
       <div class="card" data-block-id="sua-10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Sản lượng sữa tươi sản xuất</div>
         <div class="chart-sub">triệu lít · theo tháng · toàn ngành</div>
@@ -170,11 +179,6 @@
         <div class="chart-sub">chỉ số T1/2024 = 100 · bình quân quý, dịch sau 2 quý</div>
         <div id="chDairyLag"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-dairy-lag"></table></div></details>
-      </div>
-      <div class="card" data-block-id="sua-52" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
-        <div class="chart-title">Mốc hiệu lực: văn bản nào đổi giá bán, sản lượng hoặc chi phí</div>
-        <div class="chart-sub">● đã ban hành · ○ dự thảo</div>
-        <div id="dairyTimeline"></div>
       </div>
       <div class="card" data-block-id="sua-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">P/E rổ sữa theo phiên</div>

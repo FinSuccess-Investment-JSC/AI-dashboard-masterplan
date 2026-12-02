@@ -1,0 +1,35 @@
+{
+ "note": "Mục tiêu sản lượng bia cả nước theo Quyết định 3690/QĐ-BCT ngày 12/9/2016 (Quy hoạch phát triển ngành Bia – Rượu – Nước giải khát đến 2025, tầm nhìn 2035). Thực hiện = cộng 12 tháng sản lượng bia NSO (window.RETAIL_PUBLIC, beer_output).",
+ "rows": [
+  {
+   "metric": "beer_output",
+   "year": 2020,
+   "value": 4100,
+   "unit": "triệu lít",
+   "scope": "sản lượng bia sản xuất cả nước (mức khoảng)",
+   "source_name": "Quyết định 3690/QĐ-BCT ngày 12/9/2016 (toàn văn trên Hoatieu.vn)",
+   "source_url": "https://hoatieu.vn/phap-luat/quyet-dinh-3690-qd-bct-ve-quy-hoach-phat-trien-nganh-bia-ruou-nuoc-giai-khat-viet-nam-den-nam-2025-115644",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "beer_output",
+   "year": 2025,
+   "value": 4600,
+   "unit": "triệu lít",
+   "scope": "sản lượng bia sản xuất cả nước (mức khoảng)",
+   "source_name": "Quyết định 3690/QĐ-BCT ngày 12/9/2016 (toàn văn trên Hoatieu.vn)",
+   "source_url": "https://hoatieu.vn/phap-luat/quyet-dinh-3690-qd-bct-ve-quy-hoach-phat-trien-nganh-bia-ruou-nuoc-giai-khat-viet-nam-den-nam-2025-115644",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "beer_output",
+   "year": 2035,
+   "value": 5500,
+   "unit": "triệu lít",
+   "scope": "sản lượng bia sản xuất cả nước (mức khoảng)",
+   "source_name": "Quyết định 3690/QĐ-BCT ngày 12/9/2016 (toàn văn trên Hoatieu.vn)",
+   "source_url": "https://hoatieu.vn/phap-luat/quyet-dinh-3690-qd-bct-ve-quy-hoach-phat-trien-nganh-bia-ruou-nuoc-giai-khat-viet-nam-den-nam-2025-115644",
+   "last_verified": "2026-12-02"
+  }
+ ]
+}

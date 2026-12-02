@@ -1,0 +1,24 @@
+{
+  "dataset": "partners",
+  "title": "Thị trường xuất khẩu và nguồn nhập khẩu bia năm 2023",
+  "unit": "triệu USD",
+  "scope": "UN Comtrade, HS 2203, Việt Nam báo cáo năm 2023; entity = chiều (X xuất khẩu, M nhập khẩu) : mã ISO đối tác. Chỉ 8 đối tác lớn nhất mỗi chiều.",
+  "observations": [
+    {"period": "2023", "entity": "X:TH", "value": 24.88, "source": "comtrade"},
+    {"period": "2023", "entity": "X:ID", "value": 14.93, "source": "comtrade"},
+    {"period": "2023", "entity": "X:US", "value": 10.78, "source": "comtrade"},
+    {"period": "2023", "entity": "X:SG", "value": 10.00, "source": "comtrade"},
+    {"period": "2023", "entity": "X:PH", "value": 8.12, "source": "comtrade"},
+    {"period": "2023", "entity": "X:JP", "value": 7.03, "source": "comtrade"},
+    {"period": "2023", "entity": "X:KH", "value": 6.52, "source": "comtrade"},
+    {"period": "2023", "entity": "X:AU", "value": 6.07, "source": "comtrade"},
+    {"period": "2023", "entity": "M:CN", "value": 5.07, "source": "comtrade"},
+    {"period": "2023", "entity": "M:DE", "value": 0.82, "source": "comtrade"},
+    {"period": "2023", "entity": "M:CZ", "value": 0.81, "source": "comtrade"},
+    {"period": "2023", "entity": "M:BE", "value": 0.64, "source": "comtrade"},
+    {"period": "2023", "entity": "M:NL", "value": 0.33, "source": "comtrade"},
+    {"period": "2023", "entity": "M:AT", "value": 0.20, "source": "comtrade"},
+    {"period": "2023", "entity": "M:TH", "value": 0.19, "source": "comtrade"},
+    {"period": "2023", "entity": "M:RU", "value": 0.11, "source": "comtrade"}
+  ]
+}

@@ -1,0 +1,133 @@
+{
+ "note": "Doanh nghiệp theo khâu. Doanh thu, tỷ lệ sở hữu của mã niêm yết đọc từ window.BEER_FIN (consolidation, associates); thị phần hãng đọc từ window.BEER_MARKET (Euromonitor).",
+ "stages": [
+  {
+   "id": "brand",
+   "label": "Chủ thương hiệu",
+   "sub": "nấu bia, bán toàn quốc"
+  },
+  {
+   "id": "plant",
+   "label": "Nhà máy vùng",
+   "sub": "sản xuất theo nhãn của hãng mẹ"
+  },
+  {
+   "id": "trade",
+   "label": "Thương mại",
+   "sub": "bán buôn cho đại lý"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "sabeco",
+   "label": "Hệ Sabeco",
+   "share_key": "sabeco",
+   "nodes": [
+    {
+     "stage": "brand",
+     "ticker": "SAB",
+     "name": "Sabeco"
+    },
+    {
+     "stage": "plant",
+     "ticker": "BSQ",
+     "name": "Bia Sài Gòn – Quảng Ngãi",
+     "parent": "SAB"
+    },
+    {
+     "stage": "plant",
+     "ticker": "BSL",
+     "name": "Bia Sài Gòn – Sông Lam",
+     "parent": "SAB"
+    },
+    {
+     "stage": "plant",
+     "ticker": "WSB",
+     "name": "Bia Sài Gòn – Miền Tây",
+     "parent": "SAB"
+    },
+    {
+     "stage": "plant",
+     "ticker": "BSH",
+     "name": "Bia Sài Gòn – Hà Nội",
+     "parent": "SAB"
+    },
+    {
+     "stage": "plant",
+     "ticker": "SMB",
+     "name": "Bia Sài Gòn – Miền Trung",
+     "parent": "SAB"
+    },
+    {
+     "stage": "plant",
+     "ticker": "BSP",
+     "name": "Bia Sài Gòn – Phú Thọ",
+     "parent": "SAB"
+    },
+    {
+     "stage": "plant",
+     "ticker": "SBL",
+     "name": "Bia Sài Gòn – Bạc Liêu",
+     "parent": "WSB"
+    }
+   ]
+  },
+  {
+   "id": "habeco",
+   "label": "Hệ Habeco",
+   "share_key": "habeco",
+   "nodes": [
+    {
+     "stage": "brand",
+     "ticker": "BHN",
+     "name": "Habeco"
+    },
+    {
+     "stage": "plant",
+     "ticker": "HAD",
+     "name": "Bia Hà Nội – Hải Dương",
+     "parent": "BHN"
+    },
+    {
+     "stage": "plant",
+     "ticker": "THB",
+     "name": "Bia Thanh Hóa",
+     "parent": "BHN"
+    },
+    {
+     "stage": "trade",
+     "ticker": "HAT",
+     "name": "Thương mại Bia Hà Nội",
+     "parent": "BHN"
+    }
+   ]
+  },
+  {
+   "id": "heineken",
+   "label": "Heineken Việt Nam",
+   "share_key": "heineken",
+   "nodes": [
+    {
+     "stage": "brand",
+     "ticker": null,
+     "name": "Heineken Việt Nam"
+    }
+   ]
+  },
+  {
+   "id": "carlsberg",
+   "label": "Carlsberg Việt Nam",
+   "share_key": "carlsberg",
+   "nodes": [
+    {
+     "stage": "brand",
+     "ticker": null,
+     "name": "Carlsberg Việt Nam"
+    }
+   ]
+  }
+ ],
+ "source_name": "BCTC hợp nhất quý và cơ cấu cổ đông (VNDirect finfo)",
+ "source_url": "https://api-finfo.vndirect.com.vn/v4/financial_statements",
+ "last_verified": "2026-12-02"
+}

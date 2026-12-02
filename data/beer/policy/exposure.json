@@ -1,0 +1,410 @@
+[
+ {
+  "policy_id": "excise-beer",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [
+   "SAB",
+   "BHN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-beer",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [
+   "SMB",
+   "HAD"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Nộp thuế ở khâu sản xuất",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-beer",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Nộp ở khâu nhập khẩu",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-beer",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Bia hơi cùng thuế suất bia",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-beer",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Thuế thu ở khâu sản xuất, nhập khẩu",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-beer",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Thuế thu ở khâu sản xuất, nhập khẩu",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Hàng chịu thuế TTĐB không được giảm (NQ 204/2025)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Hàng chịu thuế TTĐB không được giảm (NQ 204/2025)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Hàng chịu thuế TTĐB không được giảm (NQ 204/2025)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Hàng chịu thuế TTĐB không được giảm (NQ 204/2025)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Hàng chịu thuế TTĐB không được giảm (NQ 204/2025)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "unknown",
+  "applicable_conditions": "Văn bản không tách riêng bia bán kèm dịch vụ ăn uống",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ads",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [
+   "SAB",
+   "BHN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ads",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [
+   "SMB",
+   "HAD"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ads",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ads",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ads",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi tự quảng cáo; biển hiệu cơ sở kinh doanh được trừ (Điều 13)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "ads",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi tự quảng cáo; biển hiệu cơ sở kinh doanh được trừ (Điều 13)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "sale",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [
+   "SAB",
+   "BHN"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán trực tiếp cho người tiêu dùng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "sale",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [
+   "SMB",
+   "HAD"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán trực tiếp cho người tiêu dùng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "sale",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi bán trực tiếp cho người tiêu dùng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "sale",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Bia hơi bán tại quán",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "sale",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Niêm yết, nhắc khách không lái xe (Điều 32)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "sale",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Bán qua mạng: khai báo tuổi (NĐ 24/2020 Điều 6)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "evfta",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Bia xuất xứ EU đáp ứng quy tắc xuất xứ",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "evfta",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "evfta",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "evfta",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "evfta",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "evfta",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [
+   "SAB",
+   "BHN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Lon nhôm, chai thủy tinh, thùng carton",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [
+   "SMB",
+   "HAD"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Nhà nhập khẩu chịu trách nhiệm tái chế",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Theo loại bao bì đưa ra thị trường; có ngưỡng loại trừ cơ sở quy mô nhỏ",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "national",
+  "business_model": "",
+  "tickers": [
+   "SAB",
+   "BHN"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "regional",
+  "business_model": "",
+  "tickers": [
+   "SMB",
+   "HAD"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "import",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "craft",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "on",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "off",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ }
+]

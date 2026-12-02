@@ -1,0 +1,571 @@
+[
+ {
+  "policy_id": "excise-ngk",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Sữa và sản phẩm từ sữa ngoài phạm vi TCVN 12828:2019",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-ngk",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Sữa và sản phẩm từ sữa ngoài phạm vi TCVN 12828:2019",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-ngk",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Sữa và sản phẩm từ sữa ngoài phạm vi TCVN 12828:2019",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-ngk",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Sữa và sản phẩm từ sữa ngoài phạm vi TCVN 12828:2019",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-ngk",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Nước giải khát có đường trên 5 g/100 ml, từ 1/1/2027",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "excise-ngk",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM",
+   "IDP",
+   "HNM"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Mặt hàng đang chịu thuế suất 10% được giảm; mặt hàng 5% hoặc không chịu thuế không thuộc diện",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Mặt hàng đang chịu thuế suất 10% được giảm; mặt hàng 5% hoặc không chịu thuế không thuộc diện",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Mặt hàng đang chịu thuế suất 10% được giảm; mặt hàng 5% hoặc không chịu thuế không thuộc diện",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Mặt hàng đang chịu thuế suất 10% được giảm; mặt hàng 5% hoặc không chịu thuế không thuộc diện",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Mặt hàng đang chịu thuế suất 10% được giảm; mặt hàng 5% hoặc không chịu thuế không thuộc diện",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "vat-cut",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Mặt hàng đang chịu thuế suất 10% được giảm; mặt hàng 5% hoặc không chịu thuế không thuộc diện",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "formula",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sữa công thức cho trẻ dưới 24 tháng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "formula",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Khi sản phẩm là sữa thay thế sữa mẹ cho trẻ dưới 24 tháng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "formula",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "formula",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "formula",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "formula",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "school-milk",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Sữa học đường chỉ dùng sữa tươi (QĐ 309/2026); địa phương chọn nhà cung cấp",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "school-milk",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Nguồn sữa tươi cho sữa học đường",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "school-milk",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "unknown",
+  "applicable_conditions": "Văn bản đã rà không nêu sữa bột",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "school-milk",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "school-milk",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "school-milk",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM",
+   "IDP",
+   "HNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sữa cô đặc, sữa đặc có đường",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "Không áp dụng cho sữa công thức trẻ đến 36 tháng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "liquid-qcvn",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM",
+   "IDP",
+   "HNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "food-safety",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "unknown",
+  "applicable_conditions": "Văn bản đã rà không tách riêng khâu sữa tươi nguyên liệu",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sữa tươi nguyên liệu 2.600 triệu lít (2030)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM",
+   "IDP",
+   "HNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sữa nước chế biến 4.200 triệu lít (2030)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "Sữa bột 245 nghìn tấn (2030)",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Thuộc ngành sữa, không có chỉ tiêu riêng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "conditional",
+  "applicable_conditions": "Thuộc ngành sữa, không có chỉ tiêu riêng",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "dairy-strategy",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM",
+   "IDP",
+   "HNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "epr",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [],
+  "applicable_scope": "none",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "liquid",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM",
+   "IDP",
+   "HNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "powder",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "yogurt",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "condensed",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "drinks",
+  "business_model": "",
+  "tickers": [
+   "VNM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ },
+ {
+  "policy_id": "min-wage",
+  "subsector_id": "farm",
+  "business_model": "",
+  "tickers": [
+   "VNM",
+   "MCM"
+  ],
+  "applicable_scope": "direct",
+  "applicable_conditions": "",
+  "legal_basis": null
+ }
+]

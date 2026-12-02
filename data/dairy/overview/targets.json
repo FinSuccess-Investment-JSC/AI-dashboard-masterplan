@@ -1,0 +1,85 @@
+{
+ "note": "Mục tiêu theo QĐ 309/QĐ-TTg (Chiến lược phát triển ngành sữa đến 2030, tầm nhìn 2045). Chỉ ghép với chuỗi NSO cùng khái niệm: sữa bột (milkpowder_output, nghìn tấn). Sữa lỏng chế biến, sữa tươi nguyên liệu, tiêu thụ bình quân không ghép với chuỗi NSO \"sữa tươi\" vì khác phạm vi.",
+ "rows": [
+  {
+   "metric": "milkpowder_output",
+   "year": 2030,
+   "value": 245,
+   "unit": "nghìn tấn",
+   "scope": "sản lượng sữa bột (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "milkpowder_output",
+   "year": 2045,
+   "value": 415,
+   "unit": "nghìn tấn",
+   "scope": "sản lượng sữa bột (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "liquid_milk",
+   "year": 2030,
+   "value": 4200,
+   "unit": "triệu lít",
+   "scope": "sản lượng sữa lỏng chế biến (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "liquid_milk",
+   "year": 2045,
+   "value": 9700,
+   "unit": "triệu lít",
+   "scope": "sản lượng sữa lỏng chế biến (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "raw_milk",
+   "year": 2030,
+   "value": 2600,
+   "unit": "triệu lít",
+   "scope": "sản lượng sữa tươi nguyên liệu trong nước (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "raw_milk",
+   "year": 2045,
+   "value": 8000,
+   "unit": "triệu lít",
+   "scope": "sản lượng sữa tươi nguyên liệu trong nước (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "per_capita",
+   "year": 2030,
+   "value": 40,
+   "unit": "lít/người/năm",
+   "scope": "tiêu thụ bình quân sữa và sản phẩm sữa (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "metric": "per_capita",
+   "year": 2045,
+   "value": 100,
+   "unit": "lít/người/năm",
+   "scope": "tiêu thụ bình quân sữa và sản phẩm sữa (mức khoảng)",
+   "source_name": "Quyết định 309/QĐ-TTg ngày 23/02/2026 (Bộ Công Thương)",
+   "source_url": "https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chien-luoc-phat-trien-nganh-sua-giai-doan-den-nam-2030-tam-nhin-den-nam-2045.html",
+   "last_verified": "2026-12-02"
+  }
+ ]
+}

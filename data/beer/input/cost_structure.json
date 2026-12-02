@@ -1,0 +1,711 @@
+{
+ "elements": {
+  "materials": "Nguyên vật liệu",
+  "labor": "Nhân công",
+  "depreciation": "Khấu hao",
+  "services": "Dịch vụ mua ngoài",
+  "other": "Chi phí khác"
+ },
+ "observations": [
+  {
+   "ticker": "SAB",
+   "year": 2019,
+   "element": "materials",
+   "value_vnd": 5902129918563,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2019,
+   "element": "labor",
+   "value_vnd": 1716805355987,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2019,
+   "element": "depreciation",
+   "value_vnd": 647247814181,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2019,
+   "element": "services",
+   "value_vnd": 3338684534370,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2019,
+   "element": "other",
+   "value_vnd": 1143628786976,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2020,
+   "element": "materials",
+   "value_vnd": 5367647284900,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2020,
+   "element": "labor",
+   "value_vnd": 1507607536510,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2020,
+   "element": "depreciation",
+   "value_vnd": 593451595931,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2020,
+   "element": "services",
+   "value_vnd": 2876725251113,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2020,
+   "element": "other",
+   "value_vnd": 542196698775,
+   "source_name": "Sabeco, Báo cáo thường niên 2020, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/Af2FjAGB9gFk-XToQVH1eDAw",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2021,
+   "element": "materials",
+   "value_vnd": 5271608295836,
+   "source_name": "Sabeco, Báo cáo thường niên 2021, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZabyQG28QJvobBENn3IWyuT",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2021,
+   "element": "labor",
+   "value_vnd": 1587526811957,
+   "source_name": "Sabeco, Báo cáo thường niên 2021, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZabyQG28QJvobBENn3IWyuT",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2021,
+   "element": "depreciation",
+   "value_vnd": 557477760126,
+   "source_name": "Sabeco, Báo cáo thường niên 2021, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZabyQG28QJvobBENn3IWyuT",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2021,
+   "element": "services",
+   "value_vnd": 3376124303125,
+   "source_name": "Sabeco, Báo cáo thường niên 2021, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZabyQG28QJvobBENn3IWyuT",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2021,
+   "element": "other",
+   "value_vnd": 403345950249,
+   "source_name": "Sabeco, Báo cáo thường niên 2021, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZabyQG28QJvobBENn3IWyuT",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2022,
+   "element": "materials",
+   "value_vnd": 7461216523155,
+   "source_name": "Sabeco, Báo cáo thường niên 2022, thuyết minh 36 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AcTfxQG06QJzFPFO4sBKSKDR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2022,
+   "element": "labor",
+   "value_vnd": 1736598759810,
+   "source_name": "Sabeco, Báo cáo thường niên 2022, thuyết minh 36 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AcTfxQG06QJzFPFO4sBKSKDR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2022,
+   "element": "depreciation",
+   "value_vnd": 561105325398,
+   "source_name": "Sabeco, Báo cáo thường niên 2022, thuyết minh 36 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AcTfxQG06QJzFPFO4sBKSKDR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2022,
+   "element": "services",
+   "value_vnd": 4533881056404,
+   "source_name": "Sabeco, Báo cáo thường niên 2022, thuyết minh 36 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AcTfxQG06QJzFPFO4sBKSKDR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2022,
+   "element": "other",
+   "value_vnd": 522704798166,
+   "source_name": "Sabeco, Báo cáo thường niên 2022, thuyết minh 36 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AcTfxQG06QJzFPFO4sBKSKDR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2023,
+   "element": "materials",
+   "value_vnd": 7257576280580,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2023,
+   "element": "labor",
+   "value_vnd": 1885467873714,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2023,
+   "element": "depreciation",
+   "value_vnd": 570032022357,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2023,
+   "element": "services",
+   "value_vnd": 4200413292415,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2023,
+   "element": "other",
+   "value_vnd": 619071592457,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2024,
+   "element": "materials",
+   "value_vnd": 7849174906031,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2024,
+   "element": "labor",
+   "value_vnd": 1717796120922,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2024,
+   "element": "depreciation",
+   "value_vnd": 548883626755,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2024,
+   "element": "services",
+   "value_vnd": 3878645958871,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2024,
+   "element": "other",
+   "value_vnd": 675003471040,
+   "source_name": "Sabeco, Báo cáo thường niên 2024, thuyết minh 37 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AbmUuAHwywJlKGfpjk282ELH",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2025,
+   "element": "materials",
+   "value_vnd": 9392816124244,
+   "source_name": "Sabeco, Báo cáo thường niên 2025, thuyết minh chi phí theo yếu tố qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZGVCr8rXpF5Jvan-IVf-A",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2025,
+   "element": "labor",
+   "value_vnd": 1952113865896,
+   "source_name": "Sabeco, Báo cáo thường niên 2025, thuyết minh chi phí theo yếu tố qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZGVCr8rXpF5Jvan-IVf-A",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2025,
+   "element": "depreciation",
+   "value_vnd": 730272467434,
+   "source_name": "Sabeco, Báo cáo thường niên 2025, thuyết minh chi phí theo yếu tố qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZGVCr8rXpF5Jvan-IVf-A",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2025,
+   "element": "services",
+   "value_vnd": 3826738803498,
+   "source_name": "Sabeco, Báo cáo thường niên 2025, thuyết minh chi phí theo yếu tố qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZGVCr8rXpF5Jvan-IVf-A",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "SAB",
+   "year": 2025,
+   "element": "other",
+   "value_vnd": 783554386906,
+   "source_name": "Sabeco, Báo cáo thường niên 2025, thuyết minh chi phí theo yếu tố qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZGVCr8rXpF5Jvan-IVf-A",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2019,
+   "element": "materials",
+   "value_vnd": 3123451981229,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2019,
+   "element": "labor",
+   "value_vnd": 583293532466,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2019,
+   "element": "depreciation",
+   "value_vnd": 471865692934,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2019,
+   "element": "services",
+   "value_vnd": 892822214915,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2019,
+   "element": "other",
+   "value_vnd": 658135635748,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2020,
+   "element": "materials",
+   "value_vnd": 2373506765567,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2020,
+   "element": "labor",
+   "value_vnd": 596277078235,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2020,
+   "element": "depreciation",
+   "value_vnd": 465317607667,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2020,
+   "element": "services",
+   "value_vnd": 832611124525,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2020,
+   "element": "other",
+   "value_vnd": 548000301905,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2020, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AaK2ogH7owIxvjrXaR0ljO73",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2021,
+   "element": "materials",
+   "value_vnd": 2199564853018,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2021, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AeL6ngGcnAIsZAYR6-3NYFpP",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2021,
+   "element": "labor",
+   "value_vnd": 524849331249,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2021, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AeL6ngGcnAIsZAYR6-3NYFpP",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2021,
+   "element": "depreciation",
+   "value_vnd": 464542037254,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2021, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AeL6ngGcnAIsZAYR6-3NYFpP",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2021,
+   "element": "services",
+   "value_vnd": 812371066354,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2021, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AeL6ngGcnAIsZAYR6-3NYFpP",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2021,
+   "element": "other",
+   "value_vnd": 429637259430,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2021, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AeL6ngGcnAIsZAYR6-3NYFpP",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2022,
+   "element": "materials",
+   "value_vnd": 2643720893567,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2022, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZS6kwG4hAIre0mDoUeoM-hM",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2022,
+   "element": "labor",
+   "value_vnd": 598619558328,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2022, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZS6kwG4hAIre0mDoUeoM-hM",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2022,
+   "element": "depreciation",
+   "value_vnd": 442731753886,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2022, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZS6kwG4hAIre0mDoUeoM-hM",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2022,
+   "element": "services",
+   "value_vnd": 988447795231,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2022, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZS6kwG4hAIre0mDoUeoM-hM",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2022,
+   "element": "other",
+   "value_vnd": 689540816029,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2022, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZS6kwG4hAIre0mDoUeoM-hM",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2023,
+   "element": "materials",
+   "value_vnd": 2598573750963,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2023, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AfupggGr7wEsXrCujrmJ_imR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2023,
+   "element": "labor",
+   "value_vnd": 587161542102,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2023, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AfupggGr7wEsXrCujrmJ_imR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2023,
+   "element": "depreciation",
+   "value_vnd": 415810127763,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2023, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AfupggGr7wEsXrCujrmJ_imR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2023,
+   "element": "services",
+   "value_vnd": 929485659196,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2023, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AfupggGr7wEsXrCujrmJ_imR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2023,
+   "element": "other",
+   "value_vnd": 594608162443,
+   "source_name": "Habeco, BCTC hợp nhất kiểm toán 2023, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AfupggGr7wEsXrCujrmJ_imR",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2024,
+   "element": "materials",
+   "value_vnd": 2655262144320,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn); từ 2024 BHN gộp công cụ dụng cụ vào nguyên vật liệu",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2024,
+   "element": "labor",
+   "value_vnd": 618745956041,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2024,
+   "element": "depreciation",
+   "value_vnd": 383094400520,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2024,
+   "element": "services",
+   "value_vnd": 1002944593164,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2024,
+   "element": "other",
+   "value_vnd": 681256950414,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 (cột năm trước) qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2025,
+   "element": "materials",
+   "value_vnd": 2643517950030,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn); từ 2024 BHN gộp công cụ dụng cụ vào nguyên vật liệu",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2025,
+   "element": "labor",
+   "value_vnd": 741692696649,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2025,
+   "element": "depreciation",
+   "value_vnd": 260120539521,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2025,
+   "element": "services",
+   "value_vnd": 1124759511213,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "BHN",
+   "year": 2025,
+   "element": "other",
+   "value_vnd": 626155072483,
+   "source_name": "Habeco, BCTC hợp nhất 2025, thuyết minh 12 qua WiData",
+   "source_url": "https://mcp.widata.vn/nguon/AZOiM_AJLt6cmEkKtopPJg",
+   "scope": "Chi phí sản xuất, kinh doanh theo yếu tố, hợp nhất (gồm cả chi phí bán hàng, quản lý; không phải riêng giá vốn)",
+   "last_verified": "2026-12-02"
+  }
+ ]
+}

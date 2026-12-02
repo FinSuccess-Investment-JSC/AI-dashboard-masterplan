@@ -1,0 +1,48 @@
+{
+ "note": "Tăng trưởng giá trị ngành sữa Việt Nam (bán lẻ, NielsenIQ) do Vinamilk dẫn trong báo cáo thường niên. Năm 2022 báo cáo chỉ ghi \"tăng trưởng một chữ số\" nên bỏ trống, không nội suy.",
+ "series": [
+  {
+   "key": "dairy_value_growth",
+   "title": "Tăng trưởng giá trị ngành sữa",
+   "unit": "% so năm trước",
+   "signed": true,
+   "scope": "Ngành sữa Việt Nam, giá trị bán ra tại điểm bán lẻ theo NielsenIQ, so với năm trước",
+   "source_name": "Vinamilk, báo cáo thường niên (dẫn NielsenIQ)",
+   "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+   "source_table": "mục Tổng quan ngành sữa của từng năm",
+   "last_verified": "2026-12-02",
+   "observations": [
+    {
+     "period": "2020",
+     "value": -6,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2020/BCTN/VN/VNM_Baocaothuongnien_2020.pdf",
+     "quote": "ngành hàng tiêu dùng nhanh ghi nhận mức giảm 7% về giá trị và riêng ngành sữa giảm 6% (AC Nielsen)"
+    },
+    {
+     "period": "2021",
+     "value": 1,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2021/BCTN/VN/VNM_Baocaothuongnien_2021.pdf",
+     "quote": "ngành sữa nhờ tính chất thiết yếu hơn vẫn duy trì mức tăng 1% (AC Nielsen)"
+    },
+    {
+     "period": "2023",
+     "value": -1,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2023/en/chap2.html",
+     "quote": "The dairy industry saw a slight decline of 1% (Source: NielsenIQ)"
+    },
+    {
+     "period": "2024",
+     "value": -0.3,
+     "source_url": "https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2024/en/business-review-in-2024.html",
+     "quote": "In the dairy industry, although consumer spending dipped slightly by 0.3% YoY in 2024"
+    },
+    {
+     "period": "2025",
+     "value": -2.4,
+     "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/VNM_Baocaothuongnien_2025.pdf",
+     "quote": "ngành sữa ghi nhận mức tăng trưởng -2,4% ... (1): NielsenIQ VN, FY25"
+    }
+   ]
+  }
+ ]
+}

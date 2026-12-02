@@ -1,0 +1,8 @@
+/* Tổng quan ngành › Mô hình kinh doanh (beer-overview.js / dairy-overview.js) */
+.bso-svg .bso-hit{fill:transparent}
+.bso-svg .bso-row{cursor:pointer}
+.bso-svg .bso-row:hover .bso-hit,.bso-svg .bso-row.on .bso-hit{fill:rgba(41,56,168,.06)}
+.bso-svg text.bso-in{fill:#fff;font-weight:600;font-size:10.5px}
+.bso-svg text.bso-neg{fill:#d1583f}
+.bso-svg text.bso-xl{font-size:10.5px}
+.bso-ctl{flex-wrap:wrap;gap:4px}

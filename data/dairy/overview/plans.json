@@ -1,0 +1,71 @@
+{
+ "note": "Kế hoạch 2026 do ĐHĐCĐ thông qua (hoặc trình ĐHĐCĐ). Thực hiện 9T/2026 không nhập tay: trang đọc BCTC hợp nhất quý (window.DAIRY_FIN).",
+ "rows": [
+  {
+   "ticker": "VNM",
+   "metric": "revenue",
+   "period": "2026",
+   "value": 66477,
+   "unit": "tỷ đồng",
+   "scope": "doanh thu hợp nhất, kế hoạch ĐHĐCĐ 22/4/2026",
+   "source_name": "Thị trường Tài chính Tiền tệ, 22/04/2026",
+   "source_url": "https://thitruongtaichinhtiente.vn/dhdcd-vinamilk-loi-nhuan-quy-i-tang-55-thi-truong-sua-viet-nam-con-nhieu-du-dia-82341.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "VNM",
+   "metric": "npat",
+   "period": "2026",
+   "value": 9828,
+   "unit": "tỷ đồng",
+   "scope": "lợi nhuận sau thuế hợp nhất, kế hoạch ĐHĐCĐ 22/4/2026",
+   "source_name": "Thị trường Tài chính Tiền tệ, 22/04/2026",
+   "source_url": "https://thitruongtaichinhtiente.vn/dhdcd-vinamilk-loi-nhuan-quy-i-tang-55-thi-truong-sua-viet-nam-con-nhieu-du-dia-82341.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "MCM",
+   "metric": "revenue",
+   "period": "2026",
+   "value": 3126,
+   "unit": "tỷ đồng",
+   "scope": "doanh thu, kế hoạch ĐHĐCĐ 2026",
+   "source_name": "VnBusiness, 22/04/2026",
+   "source_url": "https://vnbusiness.vn/moc-chau-milk-lai-cao-nhat-9-quy-van-chun-tay-dat-ke-hoach.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "MCM",
+   "metric": "npat",
+   "period": "2026",
+   "value": 241,
+   "unit": "tỷ đồng",
+   "scope": "lợi nhuận sau thuế, kế hoạch ĐHĐCĐ 2026",
+   "source_name": "VnBusiness, 22/04/2026",
+   "source_url": "https://vnbusiness.vn/moc-chau-milk-lai-cao-nhat-9-quy-van-chun-tay-dat-ke-hoach.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "IDP",
+   "metric": "revenue",
+   "period": "2026",
+   "value": 8300,
+   "unit": "tỷ đồng",
+   "scope": "doanh thu, kế hoạch trình ĐHĐCĐ 27/3/2026",
+   "source_name": "Doanh nhân & Pháp luật, 11/03/2026",
+   "source_url": "https://doanhnhan.baophapluat.vn/sua-quoc-te-lof-idp-dat-muc-tieu-lai-sau-thue-nam-2026-tang-gan-300.html",
+   "last_verified": "2026-12-02"
+  },
+  {
+   "ticker": "IDP",
+   "metric": "npat",
+   "period": "2026",
+   "value": 700,
+   "unit": "tỷ đồng",
+   "scope": "lợi nhuận sau thuế, kế hoạch trình ĐHĐCĐ 27/3/2026",
+   "source_name": "Doanh nhân & Pháp luật, 11/03/2026",
+   "source_url": "https://doanhnhan.baophapluat.vn/sua-quoc-te-lof-idp-dat-muc-tieu-lai-sau-thue-nam-2026-tang-gan-300.html",
+   "last_verified": "2026-12-02"
+  }
+ ]
+}
