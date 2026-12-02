@@ -1,0 +1,129 @@
+# Bản GitLab của .github/workflows/ (gitlab.fisc.vn, group finsuccess). Chưa thay GitHub:
+# lịch chỉ chạy khi biến CI/CD REFRESH_ENABLED = "true"; chạy tay (web/api) luôn được.
+#
+# Biến CI/CD (Settings → CI/CD → Variables):
+#   GITLAB_PUSH_TOKEN   Project access token (Maintainer, write_repository) — bot lưu dữ liệu về repo này
+#   GITHUB_PUSH_KEY     (File, tùy chọn) khóa deploy có quyền ghi repo GitHub AI-dashboard-masterplan.
+#   GITHUB_REPO_URL     (tùy chọn) git@github.com:FinSuccess-Investment-JSC/AI-dashboard-masterplan.git
+#                       Có hai biến này thì sau khi lưu, đẩy thêm sang GitHub → GitHub Pages tự build (website giữ link cũ).
+#   BIZMAP_API_KEY, ZALO_OA_TOKEN, ZALO_USER_ID, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+# Lịch (CI/CD → Schedules, múi giờ Asia/Ho_Chi_Minh):
+#   "30 7 * * *"  biến SLOT=am      "30 15 * * *"  biến SLOT=pm
+# Chạy tay: Run pipeline, tùy chọn FORCE_RELEASE=true, JOB=hydro (chụp hồ thủy điện EVN).
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_AUTHOR =~ /fisc-data-bot/
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "schedule" && $REFRESH_ENABLED != "true"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+default:
+  image: python:3.11-bookworm
+  before_script:
+    - pip install --quiet -r scripts/requirements.txt
+    - git config --global user.name "fisc-data-bot"
+    - git config --global user.email "data-bot@fisc.vn"
+
+.push_helper: &push_helper |
+  push_both() {
+    R="https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    git push -q "$R" "HEAD:$CI_DEFAULT_BRANCH" || return 1
+    if [ -n "$GITHUB_PUSH_KEY" ] && [ -n "$GITHUB_REPO_URL" ]; then
+      install -m 700 -d ~/.ssh; cp "$GITHUB_PUSH_KEY" ~/.ssh/gh && chmod 600 ~/.ssh/gh
+      ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+      GIT_SSH_COMMAND="ssh -i ~/.ssh/gh -o IdentitiesOnly=yes" git push -q "$GITHUB_REPO_URL" "HEAD:main"
+    fi
+  }
+
+# Tương đương refresh-data.yml
+refresh:
+  timeout: 75m
+  resource_group: dashboard-data-refresh
+  rules:
+    - if: $JOB == "hydro"
+      when: never
+    - if: $CI_PIPELINE_SOURCE =~ /^(schedule|web|api)$/
+  variables:
+    TZ: Asia/Ho_Chi_Minh
+    GITHUB_OUTPUT: $CI_PROJECT_DIR/.step-output
+  script:
+    - apt-get update -qq && apt-get install -y -qq tesseract-ocr poppler-utils nodejs openssh-client >/dev/null
+    - git checkout -B "$CI_DEFAULT_BRANCH"
+    - python scripts/update_power_news.py || true
+    - |
+      extra=(); [ "$FORCE_RELEASE" = true ] && extra+=(--force-release)
+      if [ "$CI_PIPELINE_SOURCE" != schedule ] || [ "$SLOT" = pm ]; then
+        python scripts/refresh_release.py --comparison --prepare-release --notify-file .notify.txt "${extra[@]}"
+      else
+        python scripts/refresh_release.py --prepare-release --notify-file .notify.txt "${extra[@]}"
+      fi
+    - DATA_CHANGED=$(sed -n 's/^changed=//p' .step-output 2>/dev/null | tail -1)
+    - python scripts/update_scheduler.py --run --watch --notify-file .notify.txt || true
+    - bash scripts/ci_public_feeds.sh || true
+    - |
+      if ! git diff --quiet -- 'data/*-public-data.js' data/daily-data.js data/rubber-data.js data/agri-data.js data/power-financials.js data/kcn-financials.js data/construction-financials.js data/telecom-financials.js data/telecom-benchmarks.js data/oil-financials.js data/re-financials.js data/aviation-data.js data/aviation-financials.js; then
+        python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
+      fi
+    - python -m unittest discover -s tests
+    - node tests/data-math.test.cjs
+    - node tests/financial-comparison.test.cjs
+    - *push_helper
+    - |
+      bash scripts/ci_stage_data.sh
+      if git diff --cached --quiet; then echo 'Không có thay đổi.'; exit 0; fi
+      if [ "$DATA_CHANGED" = true ]; then git commit -qm 'Refresh public dashboard observations'; else git commit -qm 'Update data schedule state'; fi
+      R="https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+      pushed=false
+      for attempt in 1 2 3; do
+        if git pull -q --rebase --autostash "$R" "$CI_DEFAULT_BRANCH"; then
+          push_both && { pushed=true; break; }; continue
+        fi
+        conflicted=$(git diff --name-only --diff-filter=U)
+        if [ -z "$conflicted" ] || echo "$conflicted" | grep -vqE '\.html$|^data/site-release\.json$'; then
+          echo 'Xung đột ngoài dòng phiên bản trang, dừng để không ghi đè dữ liệu.'; git rebase --abort || true; exit 1
+        fi
+        git checkout --ours -- $conflicted
+        python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
+        git add -A -- '*.html' data/site-release.json
+        GIT_EDITOR=true git rebase --continue || { git rebase --abort || true; exit 1; }
+        push_both && { pushed=true; break; }
+      done
+      [ "$pushed" = true ] || { echo 'Không đẩy được sau 3 lần'; exit 1; }
+    - python scripts/notify.py .notify.txt || true
+  after_script:
+    - |
+      if [ "$CI_JOB_STATUS" = failed ]; then
+        printf 'Job cập nhật dashboard ngành lỗi, không publish; dữ liệu cũ giữ nguyên.\n%s\n' "$CI_JOB_URL" > .notify.txt
+        python scripts/notify.py .notify.txt || true
+      fi
+
+# Tương đương hydro-reservoirs.yml (chỉ chạy tay; lượt hằng ngày chạy trên máy tại VN)
+hydro:
+  resource_group: dashboard-data-refresh
+  rules:
+    - if: $JOB == "hydro" && $CI_PIPELINE_SOURCE =~ /^(web|api)$/
+  script:
+    - apt-get update -qq && apt-get install -y -qq openssh-client >/dev/null
+    - git checkout -B "$CI_DEFAULT_BRANCH"
+    - python scripts/fetch_hydro_reservoirs.py
+    - python scripts/update_hydro_reservoirs.py
+    - |
+      if git diff --quiet -- data/hydro-reservoirs.js; then echo 'No new valid EVN observation.'; exit 0; fi
+      python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-hydro"
+      python -m unittest discover -s tests -q
+      git add data/raw/evn-reservoirs data/hydro-reservoirs.js data/site-release.json index.html 404.html Bank/index.html Dau-khi/index.html Sugar/index.html duong/index.html Dien/index.html Bat-dong-san/index.html Bat-dong-san-KCN/index.html Det-may/index.html
+      git commit -qm 'Update EVN reservoir 00h observations'
+      git pull -q --rebase --autostash "https://oauth2:${GITLAB_PUSH_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git" "$CI_DEFAULT_BRANCH"
+    - *push_helper
+    - push_both
+
+# Tương đương routine-notify.yml
+routine-notify:
+  before_script: []
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push"
+      changes: [updates/routine-notify.txt]
+  script:
+    - python scripts/notify.py updates/routine-notify.txt
