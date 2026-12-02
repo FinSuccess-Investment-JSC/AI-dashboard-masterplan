@@ -6,7 +6,7 @@ const power=document.body.dataset.sector==='power',oil=!power&&!!document.getEle
 const fmt=(v,n=2)=>v.toLocaleString('vi-VN',{maximumFractionDigits:n});
 const make=(tag,cls,text)=>{const e=document.createElement(tag);e.className=cls||'';if(text)e.textContent=text;return e};
 const chain=document.querySelector(`[data-block-id="${oil?'dau-khi':power?'dien':'sugar'}-01"]`);
-if(chain){
+if(chain&&!chain.dataset.custom){  // data-custom: thẻ do module riêng dựng (Dầu khí: app/oil-chain.js, 02/12/2026)
  const grid=chain.parentElement;grid.before(chain);chain.classList.add('value-chain-card');grid.style.gridTemplateColumns='1fr';
  const heading=chain.querySelector('h3');heading.classList.add('chart-title');
  const old=[...chain.children].filter(e=>e!==heading);old.forEach(e=>{e.classList.add('conf-note');e.dataset.snapshotAt=oil?'03/09/2026':power?'06/10/2026':'17/08/2026'});
