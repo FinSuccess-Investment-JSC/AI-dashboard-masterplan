@@ -1,125 +1,100 @@
-/* Ô tô – Xe máy · dữ liệu sơ đồ chuỗi giá trị (30/11/2026).
-   Chỉ có dữ liệu (công đoạn, mũi tên, ma trận kinh tế, hậu mãi, hệ sinh thái, ma trận độ nhạy); phần vẽ ở app/value-chain-chevron.js
-   (window.ChevronChain) để ngành khác tái dùng: chép file vẽ, viết một file dữ liệu cùng cấu trúc.
-   Quy ước: trường thay đổi theo phân khúc là object khóa theo phân khúc ({all, car, moto, ev}); thiếu phân khúc thì lấy 'all'.
-   Ma trận độ nhạy là đánh giá định tính theo cơ chế kinh tế (không chấm điểm): pos có lợi · neg bất lợi · mix hai chiều · low ít tác động trực tiếp.
-   Số liệu (BCTC, tỷ lệ sở hữu, cổ tức) không viết ở đây: app/auto-chain.js đọc từ data/auto-model.js khi dựng. */
+/* Ô tô – Xe máy · dữ liệu sơ đồ "Chuỗi giá trị ngành ô tô – xe máy Việt Nam" (oto-01). 02/12/2026, người dùng yêu cầu:
+   bỏ bảng chữ 5 hàng (nguồn doanh thu, biến số lợi nhuận, chi phí, KPI, rủi ro) và chế độ Biến số lợi nhuận; thay bằng sơ đồ 3 tầng
+   (chuỗi 5 công đoạn · dải hậu mãi và vòng đời phương tiện · sở hữu vốn VEA + hệ sinh thái). Phần vẽ: app/auto-chain.js.
+   Quy ước: trường đổi theo phân khúc là object khóa {all, car, moto, ev}; thiếu khóa thì lấy 'all'. Mảng seg = phân khúc hiển thị nút.
+   Nội dung chỉ lấy lại từ bản sơ đồ trước (30/11/2026) và ô vai trò mã niêm yết; không thêm số. Cơ chế doanh thu, chi phí giữ ở tooltip (tip).
+   Số liệu (tỷ lệ sở hữu, lãi liên doanh, cổ tức) không viết ở đây: app/auto-chain.js đọc từ data/auto-model.js. */
 window.AUTO_CHAIN_SPEC = {
-  id: 'auto',
-  aria: 'Chuỗi giá trị ngành ô tô, xe máy',
   segments: [['all', 'Toàn ngành'], ['car', 'Ô tô'], ['moto', 'Xe máy'], ['ev', 'Xe điện']],
-  modes: [['chain', 'Chuỗi giá trị'], ['cash', 'Dòng tiền'], ['own', 'Sở hữu vốn'], ['driver', 'Biến số lợi nhuận']],
-  // Mã niêm yết: vai trò; part = chỉ một phần doanh thu gắn với ô tô, xe máy; eq = sở hữu vốn; model = mô hình kinh doanh (liên kết chỉ hiện khi trang cấp ctx.onModel).
+  modes: [['chain', 'Chuỗi giá trị'], ['cash', 'Dòng tiền'], ['own', 'Sở hữu vốn']],
+  // Vai trò mã niêm yết (tooltip). rep = trong khâu linh kiện chủ yếu bán thị trường thay thế (chip viền nét đứt).
   tickers: {
-    TMT: {role: 'Lắp ráp và tự phân phối xe tải nhẹ, xe điện cỡ nhỏ (Wuling)', model: 'mfg'},
-    VEA: {role: 'Sở hữu vốn Honda VN 30%, Toyota VN 20%, Ford VN 25%; mảng trực tiếp: động cơ, máy nông nghiệp, cơ khí', model: 'equity', eq: true},
-    HAX: {role: 'Đại lý Mercedes-Benz, MG; hợp nhất đại lý VinFast (Tương Lai Việt) từ 3/2026', model: 'dealer'},
-    SVC: {role: 'Đại lý đa hãng ô tô: bán xe, dịch vụ, phụ tùng', model: 'dealer'},
-    CTF: {role: 'Đại lý ô tô (City Auto): bán xe, dịch vụ, phụ tùng', model: 'dealer'},
-    DRC: {role: 'Lốp ô tô tải, xe khách (OEM, thay thế, xuất khẩu)', part: true},
-    CSM: {role: 'Săm lốp ô tô, xe máy (OEM, thay thế, xuất khẩu)', part: true},
-    SRC: {role: 'Săm lốp xe máy, xe đạp, chủ yếu thị trường thay thế', part: true},
-    PAC: {role: 'Ắc quy khởi động ô tô, xe máy (OEM, thay thế) và ắc quy công nghiệp', part: true}
+    TMT: 'TMT · lắp ráp và tự phân phối xe tải nhẹ, xe điện cỡ nhỏ (Wuling)',
+    VEA: 'VEA · sở hữu vốn Honda VN 30%, Toyota VN 20%, Ford VN 25%; mảng trực tiếp: động cơ, máy nông nghiệp, cơ khí',
+    HAX: 'HAX · đại lý Mercedes-Benz, MG; hợp nhất đại lý VinFast (Tương Lai Việt) từ 3/2026',
+    SVC: 'SVC · đại lý đa hãng ô tô: bán xe, dịch vụ, phụ tùng',
+    CTF: 'CTF · đại lý ô tô (City Auto): bán xe, dịch vụ, phụ tùng',
+    DRC: 'DRC · lốp ô tô tải, xe khách (OEM, thay thế, xuất khẩu); chỉ một phần doanh thu gắn với xe trong nước',
+    CSM: 'CSM · săm lốp ô tô, xe máy (OEM, thay thế, xuất khẩu); chỉ một phần doanh thu gắn với xe trong nước',
+    SRC: 'SRC · săm lốp xe máy, xe đạp, chủ yếu thị trường thay thế',
+    PAC: 'PAC · ắc quy khởi động ô tô, xe máy (OEM, thay thế) và ắc quy công nghiệp'
   },
-  matrixRows: [['rev', 'Nguồn doanh thu'], ['profit', 'Biến số lợi nhuận'], ['cost', 'Chi phí chính'], ['kpi', 'KPI theo dõi'], ['risk', 'Rủi ro']],
-  stages: [
-    {id: 'parts', no: '01', icon: 'parts', t: 'Linh kiện', sens: 'parts',
-      sub: {all: 'Thép, cao su, lốp, ắc quy, động cơ', car: 'Thép tấm, kính, động cơ, hộp số, lốp', moto: 'Động cơ, lốp, ắc quy, phanh', ev: 'Pin · BMS · mô-tơ điện'},
-      icons: {ev: 'battery'},
-      items: {all: ['Nguyên vật liệu: thép, nhựa, cao su, kính', 'Linh kiện cơ khí: động cơ, hộp số, phanh', 'Lốp, ắc quy khởi động, điện tử'], moto: ['Thép, nhựa, cao su', 'Động cơ, phanh, khung', 'Săm lốp, ắc quy'],
-        ev: ['Cell pin (LFP, NMC) và gói pin', 'Hệ quản lý pin (BMS)', 'Mô-tơ điện, điện tử công suất (biến tần)', 'Bộ sạc trên xe']},
-      tickers: {all: ['DRC', 'CSM', 'SRC', 'PAC'], car: ['DRC', 'CSM', 'PAC'], moto: ['CSM', 'SRC', 'PAC'], ev: []},
-      m: {all: {rev: 'Bán OEM cho nhà lắp ráp, phụ tùng thay thế, xuất khẩu', profit: 'Chênh giá bán với nguyên liệu; tỷ lệ nội địa hóa', cost: 'Cao su, thép, chì; linh kiện nhập', kpi: 'Giá cao su, chì · sản lượng lắp ráp · tỷ trọng OEM/thay thế', risk: 'Linh kiện giá trị cao phần lớn nhập; xe điện giảm nhu cầu linh kiện động cơ đốt trong'},
-        ev: {rev: 'Bán cell, gói pin, mô-tơ cho hãng xe điện', profit: 'Công nghệ cell, quy mô sản xuất', cost: 'Lithium, nickel, cell nhập khẩu', kpi: 'Giá pin (USD/kWh) · tỷ lệ nội địa hóa pin', risk: 'Giá pin giảm nhanh; cell chủ yếu nhập khẩu'}},
-      econ: {all: 'Bán linh kiện cho nhà lắp ráp (OEM) theo hợp đồng và cho thị trường thay thế. Biên phụ thuộc giá nguyên liệu (cao su, thép, chì) và tỷ lệ nội địa hóa. Các mã niêm yết ở khâu này chỉ có một phần doanh thu gắn với xe trong nước.',
-        ev: 'Pin là hạng mục chi phí lớn nhất của xe điện; cell pin chủ yếu nhập khẩu, giá theo giá lithium và công nghệ (LFP, NMC). Chưa có mã niêm yết sản xuất pin, mô-tơ xe điện quy mô lớn.'}},
-    {id: 'mfg', no: '02', icon: 'factory', t: 'Sản xuất & nhập khẩu', sens: 'mfg',
-      sub: {all: 'Lắp ráp CKD · nhập nguyên chiếc CBU', car: 'Toyota, Ford, Hyundai, THACO, VinFast', moto: 'Honda VN, Yamaha, Piaggio, SYM', ev: 'VinFast, Wuling (TMT), BYD nhập'},
-      items: {all: ['CKD: lắp ráp trong nước từ bộ linh kiện', 'CBU: nhập nguyên chiếc (ASEAN, Trung Quốc…)', 'Hãng: Toyota, Honda, Ford, Hyundai, THACO, VinFast'], moto: ['Phần lớn sản xuất trong nước', 'CBU chủ yếu xe phân khối lớn', 'Hãng: Honda VN, Yamaha, Piaggio, Suzuki, SYM; xe máy điện VinFast, Yadea'],
-        ev: ['CKD: VinFast, Wuling (TMT lắp ráp)', 'CBU: BYD và hãng nhập khác', 'Thuế TTĐB xe điện thấp hơn xe xăng']},
-      tickers: {all: ['TMT', 'VEA'], car: ['TMT', 'VEA'], moto: ['VEA'], ev: ['TMT']},
-      m: {all: {rev: 'Số xe × giá bán buôn', profit: 'Công suất sử dụng (hấp thụ định phí), cơ cấu dòng xe', cost: 'Bộ linh kiện CKD theo USD, khấu hao, nhân công; thuế với xe CBU', kpi: 'Sản lượng · công suất sử dụng · tồn kho thành phẩm · CAPEX', risk: 'Xe CBU giá thấp, tỷ giá, thay đổi thuế TTĐB, lệ phí trước bạ'},
-        moto: {rev: 'Số xe × giá bán buôn cho HEAD', profit: 'Quy mô sản xuất, thị phần', risk: 'Hạn chế xe máy xăng ở nội đô; xe máy điện giá rẻ'},
-        ev: {profit: 'Quy mô sản xuất, giá pin', cost: 'Pin là hạng mục lớn nhất; khấu hao nhà máy', kpi: 'Doanh số VinFast · xe điện CBU nhập · giá bán', risk: 'Chiến tranh giá xe điện; ưu đãi lệ phí trước bạ hết sau 2030'}},
-      econ: {all: 'Doanh thu = số xe × giá bán buôn. Chi phí cố định (khấu hao, nhân công) dàn trên số xe nên biên nhạy với công suất sử dụng; giá linh kiện nhập theo tỷ giá. Xe CBU chịu thuế nhập khẩu (0% với xe ASEAN đủ xuất xứ) và thuế TTĐB.',
-        moto: 'Thị trường xe máy xăng đã bão hòa, Honda VN chiếm phần lớn doanh số VAMM. Lợi nhuận đến từ quy mô sản xuất lớn và mạng HEAD rộng.',
-        ev: 'Xe điện được miễn lệ phí trước bạ lần đầu đến hết 2030 (NĐ 51/2025) và chịu thuế TTĐB thấp hơn xe xăng; cạnh tranh chủ yếu bằng giá và hạ tầng sạc.'}},
-    {id: 'dist', no: '03', icon: 'truck', t: 'Phân phối', sens: 'dealer',
-      sub: {all: 'Giá bán buôn, chiết khấu, phân bổ', moto: 'Hãng phân bổ xe cho HEAD', ev: 'Hãng tự phân phối, đại lý ủy quyền'},
-      items: {all: ['Hãng hoặc nhà phân phối phân bổ xe về đại lý', 'Quyết giá bán buôn, chiết khấu, chỉ tiêu', 'Hỗ trợ bán hàng, khuyến mãi theo tháng'], moto: ['Hãng phân bổ xe cho HEAD', 'Giá bán buôn, chỉ tiêu, thưởng'], ev: ['VinFast bán qua đại lý từ 2023', 'TMT tự bán xe Wuling', 'Giá bán buôn, hỗ trợ bán hàng']},
-      tickers: {all: ['TMT'], car: ['TMT'], moto: [], ev: ['TMT']},
-      m: {all: {rev: 'Giá bán buôn cho đại lý', profit: 'Chính sách giá, chiết khấu, chỉ tiêu phân bổ', cost: 'Hỗ trợ bán hàng, khuyến mãi, vận chuyển', kpi: 'Giá bán buôn · chiết khấu theo tháng · chỉ tiêu', risk: 'Hãng giảm giá đồng loạt; đổi nhà phân phối'}},
-      econ: {all: 'Hãng hoặc nhà phân phối quyết giá bán buôn, chỉ tiêu, phân bổ xe, chiết khấu thương mại và hỗ trợ bán hàng: đây là nơi chính sách giá truyền xuống biên đại lý. Phần lớn do hãng hoặc nhà phân phối chưa niêm yết đảm nhận.'}},
-    {id: 'dealer', no: '04', icon: 'store', t: 'Đại lý', sens: 'dealer',
-      sub: {all: 'Showroom 3S/4S, HEAD', car: 'Showroom, đại lý ủy quyền 3S/4S', moto: 'HEAD, đại lý 3S (tư nhân)', ev: 'Đại lý VinFast, BYD…'},
-      items: {all: ['Showroom, đại lý ủy quyền 3S/4S', 'Bán cho cá nhân và doanh nghiệp', 'Xưởng dịch vụ, phụ tùng'], moto: ['HEAD Honda, đại lý 3S', 'Phần lớn tư nhân'], ev: ['Đại lý VinFast, BYD…', 'Bán xe, lắp sạc tại nhà, dịch vụ']},
-      tickers: {all: ['HAX', 'SVC', 'CTF'], car: ['HAX', 'SVC', 'CTF'], moto: [], ev: ['HAX']},
-      m: {all: {rev: 'Bán xe mới, dịch vụ, phụ tùng; thưởng từ hãng', profit: 'Lãi gộp/xe, thưởng doanh số, tỷ trọng dịch vụ', cost: 'Giá nhập xe, lãi vay tài trợ tồn kho, mặt bằng', kpi: 'Số xe · biên gộp · ngày tồn kho · vay ngắn hạn', risk: 'Lãi suất, giảm giá cạnh tranh, phụ thuộc một hãng'},
-        ev: {rev: 'Bán xe, lắp sạc tại nhà, dịch vụ', risk: 'Chiến tranh giá xe điện; phụ thuộc một hãng'}},
-      econ: {all: 'Mua xe từ hãng, bán lẻ: lãi gộp trên xe mới mỏng, cộng thưởng doanh số (ghi ở thu nhập khác), dịch vụ và phụ tùng; tồn kho xe tài trợ bằng vay ngắn hạn nên chi phí lãi vay chạy theo số ngày tồn kho.',
-        moto: 'Đại lý xe máy (HEAD, 3S) phần lớn là doanh nghiệp tư nhân: bán xe, phụ tùng và dịch vụ theo chỉ tiêu của hãng.'}},
-    {id: 'buyer', no: '05', icon: 'person', t: 'Người mua cuối', sens: null,
-      sub: {all: 'Tiêu dùng · đầu tư phương tiện', moto: 'Đi lại hằng ngày, giao hàng', ev: 'Cá nhân · đội taxi điện'},
-      items: {all: ['Tiêu dùng: cá nhân, hộ gia đình', 'Đầu tư phương tiện: vận tải, sản xuất kinh doanh'], moto: ['Đi lại hằng ngày', 'Giao hàng, xe công nghệ'], ev: ['Cá nhân', 'Đội taxi, xe dịch vụ điện']},
-      tickers: {all: []},
-      labels: {rev: 'Nhu cầu đến từ', profit: 'Khả năng chi trả', cost: 'Chi phí sở hữu xe'},
-      m: {all: {rev: 'Thu nhập, nhu cầu đi lại; đầu tư phương tiện của doanh nghiệp vận tải', profit: 'Lãi vay mua xe, tỷ lệ trả trước', cost: 'Giá lăn bánh: thuế TTĐB, lệ phí trước bạ, VAT; nhiên liệu', kpi: 'Doanh số VAMA, VAMM, VinFast · tín dụng', risk: 'Nhu cầu dồn vào kỳ ưu đãi rồi hụt; tín dụng thắt chặt'},
-        moto: {rev: 'Thu nhập nhóm trung bình, nhu cầu đi lại, giao hàng', kpi: 'Doanh số VAMM · lương tối thiểu vùng', risk: 'Hạn chế xe máy xăng ở nội đô'},
-        ev: {rev: 'Chi phí sử dụng thấp hơn xe xăng; miễn lệ phí trước bạ đến 2030', cost: 'Điện sạc, hạ tầng sạc', kpi: 'Doanh số xe điện · số cổng sạc', risk: 'Hạ tầng sạc ngoài đô thị chậm'}},
-      econ: {all: 'Tiêu dùng phụ thuộc thu nhập, lãi vay mua xe, lệ phí trước bạ. Đầu tư phương tiện (xe tải, xe khách, đội xe dịch vụ) phụ thuộc cước vận tải, xây dựng, logistics và tín dụng doanh nghiệp.'}}
+  rep: ['SRC'],
+  heads: [['parts', '01', 'parts', 'Linh kiện'], ['mfg', '02', 'factory', 'Sản xuất & nhập khẩu'], ['dist', '03', 'truck', 'Phân phối'], ['dealer', '04', 'store', 'Đại lý'], ['buyer', '05', 'person', 'Người mua cuối']],
+  headIcons: {ev: {parts: 'battery'}},
+  /* Tầng 1. Dòng "Bán trực tiếp của hãng" đứng đầu cột đại lý để đường vòng rãnh trên không cắt mũi tên phân phối → đại lý.
+     Nhóm (g) có nhiều dòng (rows: [id, tên, phụ đề, mã]); nút đơn (n) có kicker, tên, phụ đề, nhãn hãng (tags), mã. */
+  nodes: [
+    {id: 'parts', col: 1, g: true,
+      tip: {all: 'Doanh thu: bán OEM cho nhà lắp ráp, phụ tùng thay thế, xuất khẩu\nChi phí chính: cao su, thép, chì; linh kiện nhập', ev: 'Doanh thu: bán cell, gói pin, mô-tơ cho hãng xe điện\nChi phí chính: lithium, nickel, cell nhập khẩu'},
+      rows: {
+        all: [['p-mat', 'Thép, nhôm, nhựa', 'nguyên vật liệu'], ['p-tire', 'Lốp xe, cao su', '', ['DRC', 'CSM', 'SRC']], ['p-bat', 'Ắc quy', '', ['PAC']], ['p-eng', 'Động cơ, hộp số'], ['p-elec', 'Linh kiện điện tử'], ['p-ev', 'Pin, truyền động điện', 'xe điện']],
+        car: [['p-mat', 'Thép tấm, nhôm, nhựa, kính', 'nguyên vật liệu'], ['p-tire', 'Lốp ô tô', '', ['DRC', 'CSM']], ['p-bat', 'Ắc quy', '', ['PAC']], ['p-eng', 'Động cơ, hộp số'], ['p-elec', 'Linh kiện điện tử']],
+        moto: [['p-mat', 'Thép, nhựa, cao su', 'nguyên vật liệu'], ['p-tire', 'Săm lốp xe máy', '', ['CSM', 'SRC']], ['p-bat', 'Ắc quy', '', ['PAC']], ['p-eng', 'Động cơ, phanh, khung']],
+        ev: [['p-cell', 'Cell pin, bộ pin', 'LFP, NMC · chủ yếu nhập khẩu'], ['p-motor', 'Động cơ điện', 'mô-tơ, biến tần'], ['p-bms', 'Hệ thống điều khiển', 'quản lý pin (BMS), bộ sạc trên xe']]}},
+    {id: 'ckd', col: 2, kick: 'Tuyến sản xuất nội địa', t: 'Lắp ráp CKD, sản xuất trong nước',
+      s: {all: 'linh kiện → lắp ráp → xe thành phẩm', moto: 'phần lớn xe máy sản xuất trong nước', ev: 'ô tô điện, xe máy điện lắp ráp trong nước'},
+      tags: {all: ['Toyota', 'Honda', 'Ford', 'Hyundai', 'THACO', 'VinFast'], car: ['Toyota', 'Ford', 'Hyundai', 'THACO', 'VinFast'], moto: ['Honda VN', 'Yamaha', 'Piaggio', 'Suzuki', 'SYM'], ev: ['VinFast', 'Wuling (TMT)', 'Yadea']},
+      tk: {all: ['TMT'], car: ['TMT'], moto: [], ev: ['TMT']},
+      tip: {all: 'Doanh thu: số xe × giá bán buôn\nChi phí chính: bộ linh kiện CKD theo USD, khấu hao, nhân công', ev: 'Doanh thu: số xe × giá bán buôn\nChi phí chính: pin là hạng mục lớn nhất; khấu hao nhà máy'}},
+    {id: 'cbu', col: 2, kick: 'Tuyến nhập khẩu', t: 'Nhập khẩu xe nguyên chiếc CBU',
+      s: {all: 'từ nhà sản xuất nước ngoài: ASEAN, Trung Quốc…', moto: 'chủ yếu xe phân khối lớn', ev: 'từ nhà sản xuất nước ngoài'},
+      tags: {ev: ['BYD']},
+      tip: {all: 'Doanh thu: số xe nhập × giá bán buôn\nChi phí chính: giá xe nhập, thuế nhập khẩu (0% với xe ASEAN đủ xuất xứ), thuế TTĐB'}},
+    {id: 'dist', col: 3, g: true,
+      tip: {all: 'Doanh thu: giá bán buôn cho đại lý\nChi phí chính: hỗ trợ bán hàng, khuyến mãi, vận chuyển'},
+      rows: {
+        all: [['d-oem', 'Nhà phân phối chính hãng', 'hãng hoặc công ty phân phối của hãng', ['TMT']], ['d-imp', 'Nhà nhập khẩu và phân phối', 'xe nhập nguyên chiếc'], ['d-whs', 'Bán buôn phương tiện', 'giá buôn, chiết khấu, phân bổ chỉ tiêu']],
+        moto: [['d-oem', 'Hãng phân bổ xe cho HEAD', 'giá buôn, chỉ tiêu, thưởng'], ['d-imp', 'Nhà nhập khẩu xe phân khối lớn']],
+        ev: [['d-oem', 'Hãng tự phân phối', 'VinFast; TMT tự bán xe Wuling', ['TMT']], ['d-imp', 'Nhà nhập khẩu và phân phối', 'BYD và hãng nhập khác'], ['d-whs', 'Bán buôn phương tiện', 'giá buôn, hỗ trợ bán hàng']]}},
+    {id: 'dealer', col: 4, g: true,
+      tip: {all: 'Doanh thu: bán xe mới, dịch vụ, phụ tùng; thưởng từ hãng\nChi phí chính: giá nhập xe, lãi vay tài trợ tồn kho, mặt bằng'},
+      rows: {
+        all: [['r-direct', 'Bán trực tiếp của hãng', 'showroom của hãng'], ['r-car', 'Showroom, đại lý 3S/4S ô tô', '', ['HAX', 'SVC', 'CTF']], ['r-head', 'HEAD, đại lý xe máy', 'phần lớn tư nhân']],
+        car: [['r-direct', 'Bán trực tiếp của hãng', 'showroom của hãng'], ['r-car', 'Showroom, đại lý ủy quyền 3S/4S', 'bán xe, dịch vụ, phụ tùng', ['HAX', 'SVC', 'CTF']]],
+        moto: [['r-head', 'HEAD, đại lý 3S', 'phần lớn tư nhân'], ['r-retail', 'Cửa hàng bán lẻ xe máy', 'đa hãng, tư nhân']],
+        ev: [['r-direct', 'Bán trực tiếp của hãng', 'showroom của hãng'], ['r-ev', 'Đại lý xe điện', 'VinFast, BYD… · bán xe, lắp sạc tại nhà', ['HAX']]]}},
+    {id: 'buyer', col: 5, g: true,
+      tip: {all: 'Nhu cầu: thu nhập, lãi vay mua xe, tỷ lệ trả trước\nChi phí sở hữu: giá lăn bánh (thuế TTĐB, lệ phí trước bạ, VAT), nhiên liệu', ev: 'Nhu cầu: chi phí sử dụng thấp hơn xe xăng; miễn lệ phí trước bạ lần đầu đến hết 2030\nChi phí sở hữu: điện sạc, hạ tầng sạc'},
+      rows: {
+        all: [['b-ind', 'Khách hàng cá nhân', 'tiêu dùng, hộ gia đình'], ['b-biz', 'Doanh nghiệp và vận tải', 'đội xe, logistics, sản xuất kinh doanh']],
+        moto: [['b-ind', 'Khách hàng cá nhân', 'đi lại hằng ngày'], ['b-biz', 'Giao hàng, xe công nghệ', 'đội xe dịch vụ']],
+        ev: [['b-ind', 'Khách hàng cá nhân', 'tiêu dùng, hộ gia đình'], ['b-biz', 'Doanh nghiệp và vận tải', 'đội taxi, xe dịch vụ điện']]},
+      cash: 'giá lăn bánh gồm thuế TTĐB, VAT, lệ phí trước bạ'}
   ],
-  // Mũi tên giữa 5 công đoạn: chain = hàng hóa (trái → phải); cash = tiền (phải → trái), nhãn theo thứ tự công đoạn i → i+1.
-  edges: {
-    chain: {all: ['linh kiện', 'xe xuất xưởng', 'phân bổ xe', 'giao xe'], moto: ['động cơ, lốp', 'xe máy', 'phân bổ cho HEAD', 'giao xe'], ev: ['pin, mô-tơ', 'xe điện', 'phân bổ xe', 'giao xe, lắp sạc']},
-    cash: {all: ['tiền linh kiện (USD)', 'tiền xe', 'giá buôn − chiết khấu', 'giá lăn bánh'], ev: ['tiền pin, mô-tơ', 'tiền xe', 'giá buôn', 'giá lăn bánh']}
-  },
-  // Hậu mãi: vòng 3 nút (xe lưu hành → bảo dưỡng, sửa chữa → phụ tùng), doanh thu lặp lại suốt vòng đời xe.
-  after: {t: 'Hậu mãi', sens: 'after',
-    nodes: {all: [['Xe lưu hành', 'tập khách đã mua'], ['Bảo dưỡng, sửa chữa', 'xưởng dịch vụ đại lý'], ['Phụ tùng', 'lốp, ắc quy, chính hãng']],
-      moto: [['Xe lưu hành', 'tập khách đã mua'], ['Bảo dưỡng, sửa chữa', 'HEAD, tiệm sửa'], ['Phụ tùng', 'săm lốp, ắc quy']],
-      ev: [['Xe điện lưu hành', 'tập khách đã mua'], ['Bảo dưỡng ít hạng mục', 'không thay dầu, lọc'], ['Phụ tùng', 'lốp, phanh, pin']]},
-    money: ['phí dịch vụ', 'tiền phụ tùng'],
-    tickers: {all: ['HAX', 'SVC', 'CTF', 'DRC', 'CSM', 'SRC', 'PAC'], car: ['HAX', 'SVC', 'CTF', 'DRC', 'CSM', 'PAC'], moto: ['CSM', 'SRC', 'PAC'], ev: ['HAX']},
-    items: {all: ['Bảo dưỡng định kỳ', 'Sửa chữa, đồng sơn', 'Phụ tùng thay thế', 'Phụ kiện'], ev: ['Bảo dưỡng ít hạng mục hơn xe xăng', 'Lốp, phanh, đồng sơn', 'Bảo hành pin']},
-    m: {rev: 'Xe phục vụ × tần suất × chi tiêu mỗi lượt × tỷ lệ quay lại', kpi: 'Lượt vào xưởng · chi tiêu/lượt · tỷ lệ giữ chân · lãi gộp dịch vụ', risk: 'Xe điện ít hạng mục bảo dưỡng; garage ngoài hãng sau bảo hành'},
-    econ: {all: 'Doanh thu phát sinh suốt vòng đời xe, không chỉ lúc bán xe mới. Đại lý vận hành xưởng dịch vụ; nhà sản xuất lốp, ắc quy bán phụ tùng thay thế. Biên gộp dịch vụ cao hơn bán xe mới.',
-      ev: 'Xe điện không thay dầu, lọc, côn nên ít hạng mục bảo dưỡng hơn xe xăng; lốp, phanh, đồng sơn và bảo hành pin vẫn đưa xe quay lại xưởng.'}},
-  // Hệ sinh thái hỗ trợ: chỉ icon + nhãn; không phải công đoạn trong chuỗi.
+  /* Tầng 2: hậu mãi và vòng đời phương tiện (cột lưới như tầng 1; span = số cột chiếm). */
+  after: [
+    {id: 'a-cons', col: 1, t: {all: 'Lốp xe, ắc quy, vật tư tiêu hao', ev: 'Lốp, phanh, vật tư tiêu hao'}, s: {all: 'thị trường thay thế'},
+      tk: {all: ['DRC', 'CSM', 'SRC', 'PAC'], car: ['DRC', 'CSM', 'PAC'], moto: ['CSM', 'SRC', 'PAC'], ev: []}},
+    {id: 'a-parts', col: 2, span: 2, t: {all: 'Phụ tùng thay thế', ev: 'Phụ tùng, pin thay thế'}, s: {all: 'chính hãng qua hãng, nhà phân phối; phụ tùng ngoài hãng'}},
+    {id: 'a-svc', col: 4, t: {all: 'Bảo dưỡng, sửa chữa', ev: 'Bảo dưỡng, bảo hành pin'}, s: {all: 'xưởng dịch vụ đại lý, garage', moto: 'HEAD, tiệm sửa xe', ev: 'ít hạng mục: không thay dầu, lọc'},
+      tk: {all: ['HAX', 'SVC', 'CTF'], car: ['HAX', 'SVC', 'CTF'], moto: [], ev: ['HAX']},
+      tip: {all: 'Doanh thu: xe phục vụ × tần suất × chi tiêu mỗi lượt\nBiên gộp dịch vụ cao hơn bán xe mới'}},
+    {id: 'a-park', col: 5, t: {all: 'Xe đang lưu hành', ev: 'Xe điện đang lưu hành'}, s: {all: 'tạo nhu cầu bảo dưỡng, thay thế suốt vòng đời xe'}}
+  ],
+  /* Đường nối. k: h = ngang · top = vòng qua rãnh trên (bỏ qua cột phân phối) · v = dọc xuống tầng hậu mãi.
+     t: new = bán xe mới · after = hậu mãi · link = nối hai tầng. l = nhãn {chain, cash}; cash rỗng = không có dòng tiền riêng trên đường này. */
+  edges: [
+    {a: 'parts', b: 'ckd', t: 'new', k: 'h', l: {chain: {all: 'OEM', ev: 'pin, mô-tơ'}, cash: 'tiền linh kiện'}},
+    {a: 'ckd', b: 'd-oem', t: 'new', k: 'h', l: {chain: 'xe thành phẩm', cash: 'tiền xe'}},
+    {a: 'cbu', b: 'd-imp', t: 'new', k: 'h', l: {chain: 'xe nhập', cash: 'tiền xe'}},
+    {a: 'ckd', b: 'r-direct', t: 'new', k: 'top', dash: true, seg: ['all', 'car', 'ev'], l: {chain: 'bán trực tiếp, không qua nhà phân phối', cash: 'tiền xe'}},
+    {a: 'dist', b: 'dealer', t: 'new', k: 'h', l: {chain: {all: 'phân bổ xe', moto: 'phân bổ cho HEAD'}, cash: 'giá buôn − chiết khấu'}},
+    {a: 'dealer', b: 'buyer', t: 'new', k: 'h', l: {chain: 'giao xe', cash: 'giá lăn bánh'}},
+    {a: 'parts', b: 'a-cons', t: 'link', k: 'v', l: {chain: 'bán thị trường thay thế', cash: ''}},
+    {a: 'dealer', b: 'a-svc', t: 'link', k: 'v', l: {chain: 'xưởng dịch vụ của đại lý', cash: ''}},
+    {a: 'buyer', b: 'a-park', t: 'link', k: 'v', l: {chain: 'xe bán ra bổ sung số lưu hành', cash: ''}},
+    {a: 'a-cons', b: 'a-parts', t: 'after', k: 'h', l: {chain: {all: 'lốp, ắc quy', ev: 'lốp, phanh'}, cash: 'tiền hàng'}},
+    {a: 'a-parts', b: 'a-svc', t: 'after', k: 'h', l: {chain: 'phụ tùng', cash: 'tiền phụ tùng'}},
+    {a: 'a-svc', b: 'a-park', t: 'after', k: 'h', l: {chain: 'dịch vụ', cash: 'phí dịch vụ, phụ tùng'}}
+  ],
+  /* Tầng 3: hệ sinh thái hỗ trợ (icon nhỏ + nhóm + công đoạn liên quan). seg = phân khúc liên quan; hit = nút sáng khi rê chuột. */
   eco: [
-    {id: 'bank', icon: 'bank', t: 'Tín dụng', tip: 'Cho vay mua xe; cho đại lý vay tài trợ tồn kho'},
-    {id: 'ins', icon: 'shield', t: 'Bảo hiểm', tip: 'Bảo hiểm vật chất, TNDS bắt buộc'},
-    {id: 'fuel', icon: 'fuel', t: 'Nhiên liệu', tip: 'Giá xăng quyết định chi phí sử dụng xe xăng, hybrid'},
-    {id: 'charge', icon: 'plug', t: 'Hạ tầng sạc', tip: 'Mạng trạm sạc quyết định độ tiện dụng của xe điện', seg: ['ev']}
+    {id: 'bank', icon: 'bank', t: 'Tín dụng', s: 'Tài trợ mua xe, vốn tồn kho đại lý', cash: 'Người mua trả lãi vay mua xe; đại lý trả lãi vay tồn kho', hit: ['dealer', 'buyer']},
+    {id: 'ins', icon: 'shield', t: 'Bảo hiểm', s: 'Mua và sử dụng phương tiện', cash: 'Chủ xe trả phí bảo hiểm vật chất, TNDS bắt buộc', hit: ['buyer', 'a-park']},
+    {id: 'fuel', icon: 'fuel', t: 'Nhiên liệu', s: 'Vận hành xe động cơ đốt trong', cash: 'Chủ xe trả tiền xăng, dầu', hit: ['a-park'], seg: ['all', 'car', 'moto']},
+    {id: 'charge', icon: 'plug', t: 'Hạ tầng sạc', s: 'Vận hành xe điện', cash: 'Chủ xe trả phí sạc', hit: ['a-park', 'buyer'], seg: ['all', 'ev']}
   ],
-  // Ma trận độ nhạy: cột = mô hình kinh doanh; stages = công đoạn được tô màu trên chuỗi khi chọn biến số.
-  sens: {
-    cols: [
-      {k: 'parts', t: 'Linh kiện', tickers: ['DRC', 'CSM', 'SRC', 'PAC']},
-      {k: 'mfg', t: 'Lắp ráp', tickers: ['TMT']},
-      {k: 'dealer', t: 'Đại lý', tickers: ['HAX', 'SVC', 'CTF']},
-      {k: 'after', t: 'Hậu mãi', tickers: ['HAX', 'SVC', 'CTF']},
-      {k: 'own', t: 'Sở hữu vốn', tickers: ['VEA']}
-    ],
-    levels: {pos: ['Có lợi', '▲'], neg: ['Bất lợi', '▼'], mix: ['Hai chiều', '◆'], low: ['Ít tác động', '–']},
-    vars: [
-      {k: 'fx', t: 'USD/VND tăng', eco: [],
-        cells: {parts: ['mix', 'Linh kiện nhập đắt hơn; lốp xuất khẩu có lợi'], mfg: ['neg', 'Bộ linh kiện CKD, xe CBU tính bằng USD'], dealer: ['neg', 'Giá xe nhập tăng, khó chuyển hết vào giá bán'], after: ['mix', 'Phụ tùng nhập đắt hơn, có thể chuyển vào giá'], own: ['neg', 'Biên liên doanh co lại khi linh kiện nhập đắt']},
-        chain: ['USD/VND tăng', 'Giá linh kiện CKD, xe CBU tăng', 'Hãng khó tăng giá bán ngay', 'Biên gộp lắp ráp, liên doanh co lại']},
-      {k: 'rate', t: 'Lãi suất tăng', eco: ['bank'],
-        cells: {parts: ['low', 'Tác động gián tiếp qua sản lượng'], mfg: ['neg', 'Nhu cầu giảm, chi phí vốn tồn kho tăng'], dealer: ['neg', 'Áp lực kép: ít người vay mua xe, lãi vay tồn kho tăng'], after: ['low', 'Ít phụ thuộc vay'], own: ['mix', 'Thu lãi tiền gửi tăng; doanh số liên doanh giảm']},
-        chain: ['Lãi suất tăng', 'Người mua trả góp giảm', 'Chi phí tài trợ tồn kho tăng', 'Doanh số và lợi nhuận đại lý giảm']},
-      {k: 'demand', t: 'Nhu cầu xe tăng', eco: ['bank'],
-        cells: {parts: ['pos', 'Sản lượng OEM tăng'], mfg: ['pos', 'Công suất sử dụng tăng, định phí dàn trên nhiều xe'], dealer: ['pos', 'Số xe bán tăng, ít phải giảm giá'], after: ['pos', 'Xe lưu hành tăng, tác động có độ trễ'], own: ['pos', 'Lãi liên doanh tăng, cổ tức tăng theo độ trễ']},
-        chain: ['Nhu cầu xe tăng', 'Số xe bán tăng', 'Định phí dàn trên nhiều xe', 'Lợi nhuận tăng nhanh hơn doanh thu']},
-      {k: 'raw', t: 'Giá nguyên liệu tăng', eco: [],
-        cells: {parts: ['neg', 'Cao su, thép, chì tăng nhanh hơn giá bán'], mfg: ['neg', 'Giá linh kiện đầu vào tăng'], dealer: ['low', 'Tác động gián tiếp qua giá xe'], after: ['mix', 'Giá lốp, ắc quy thay thế tăng; biên nhà sản xuất co'], own: ['neg', 'Biên liên doanh co lại']},
-        chain: ['Cao su, thép, chì tăng', 'Giá linh kiện tăng', 'Giá bán chậm điều chỉnh', 'Biên nhà sản xuất linh kiện, lắp ráp co lại']},
-      {k: 'price', t: 'Cạnh tranh giá', eco: [],
-        cells: {parts: ['mix', 'Hãng ép giá linh kiện; sản lượng có thể tăng'], mfg: ['neg', 'Xe CBU giá thấp lấy thị phần xe lắp ráp'], dealer: ['neg', 'Biên gộp co, giảm giá trị tồn kho xe cũ'], after: ['low', 'Ít liên quan giá xe mới'], own: ['neg', 'Thị phần Toyota, Ford, Honda chịu áp lực']},
-        chain: ['Hãng giảm giá, xe nhập giá thấp', 'Giá bán xe giảm', 'Xe đã nhập theo giá cũ', 'Biên gộp đại lý, lắp ráp co lại']},
-      {k: 'ev', t: 'Tỷ trọng xe điện tăng', eco: ['charge', 'fuel'],
-        cells: {parts: ['mix', 'Pin, mô-tơ tăng; linh kiện động cơ đốt trong giảm'], mfg: ['mix', 'Có lợi với hãng có xe điện, bất lợi với CKD xe xăng'], dealer: ['mix', 'Tùy hãng phân phối: đại lý VinFast có lợi'], after: ['neg', 'Ít hạng mục bảo dưỡng hơn xe xăng'], own: ['neg', 'Liên doanh chủ yếu xe xăng, hybrid']},
-        chain: ['Tỷ trọng xe điện tăng', 'Cơ cấu linh kiện và thị phần hãng đổi', 'Hậu mãi ít hạng mục hơn', 'Lợi nhuận dịch chuyển về hãng có xe điện']}
-    ]
-  }
+  /* Chế độ Sở hữu vốn: nhãn quan hệ sở hữu đã xác nhận, gắn vào nút trên chuỗi (liên doanh VEA đọc từ data/auto-model.js). */
+  ownTags: [{at: 'r-car', seg: ['all', 'car'], t: 'HAX hợp nhất Tương Lai Việt (đại lý VinFast) từ 3/2026'}, {at: 'r-ev', seg: ['ev'], t: 'HAX hợp nhất Tương Lai Việt (đại lý VinFast) từ 3/2026'}]
 };
