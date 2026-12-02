@@ -224,7 +224,7 @@ function initMap() {
   const box = $('.km-map', root);
   map = L.map(box, {zoomControl: false, attributionControl: true, minZoom: 4, maxZoom: 12, zoomSnap: 0.25, preferCanvas: true});
   map.attributionControl.setPrefix('').addAttribution('Ranh giới: Natural Earth · NQ 202/2025/QH15');
-  map.createPane('kmLand').style.zIndex = 300; map.createPane('kmProv').style.zIndex = 400; map.createPane('kmInfra').style.zIndex = 430; map.createPane('kmTop').style.zIndex = 450;
+  map.createPane('kmLand').style.zIndex = 300; map.createPane('kmProv').style.zIndex = 400; map.createPane('kmInfra').style.zIndex = 430; map.getPane('kmInfra').style.pointerEvents = 'none'; /* canvas hạ tầng phủ cả bản đồ: không chặn rê chuột/bấm tỉnh (02/12/2026) */ map.createPane('kmTop').style.zIndex = 450;
   const css = getComputedStyle(root);
   L.geoJSON({type: 'FeatureCollection', features: G.land.map(f => ({type: 'Feature', properties: {code: f.code}, geometry: {type: 'MultiPolygon', coordinates: f.polys}}))},
     {renderer: L.canvas({pane: 'kmLand'}), pane: 'kmLand', interactive: false, style: f => ({color: css.getPropertyValue('--km-cty').trim() || '#9aa3b2', weight: 0.8, fillColor: f.properties.code === 'VNM' ? 'transparent' : (css.getPropertyValue('--km-land').trim() || '#eef0f3'), fillOpacity: 1})}).addTo(map);
