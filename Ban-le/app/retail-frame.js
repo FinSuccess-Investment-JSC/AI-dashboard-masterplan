@@ -46,15 +46,12 @@ const TREE = {
         fold: [['.fsv-heat', 'Bảng nhiệt: tăng trưởng so cùng kỳ của các chỉ báo theo tháng']]},
     ]},
     {k: 'modern', t: 'Bán lẻ hiện đại & điện máy', d: 'Doanh thu tăng nhờ mở thêm hay nhờ cửa hàng hiện hữu bán tốt hơn? MWG, FRT, WinCommerce (MSN) so theo đúng mô hình.',
-      flow: [['chan', 'Kênh', 'Thị phần kênh hiện đại'], ['store', 'Mạng lưới', 'Số điểm bán, doanh thu mỗi điểm'], ['sssg', 'Tăng trưởng', 'Cửa hàng hiện hữu hay mở mới']], items: [
+      flow: [['chan', 'Kênh', 'Thị phần kênh hiện đại'], ['store', 'Mạng lưới', 'Số điểm bán, doanh thu mỗi điểm']], items: [
       {q: 'Chuỗi giá trị bán lẻ ICT: hàng đi từ nhập khẩu, phân phối tới nhà bán lẻ và người mua thế nào?', id: 'rf-q-ict', meta: 'số 2025 · nhập khẩu (Cục Thống kê), thị phần bán lẻ và thương hiệu (công ty chứng khoán, Omdia) · ● sơ bộ, ước tính ghi ở từng số', take: ['bl-ict']},
       {stage: 'chan'},
       {q: 'Kênh hiện đại đang lấy thị phần từ kênh truyền thống nhanh tới đâu?', id: 'rf-q-channel', meta: '% doanh thu bán lẻ theo kênh · theo năm · số làm tròn, khác nguồn tổng hợp', take: ['bl-44']},
       {stage: 'store'},
       {q: 'Mở thêm bao nhiêu điểm bán, mỗi điểm bán được bao nhiêu?', id: 'rf-q-stores', meta: 'số điểm cuối kỳ · tỷ đồng/cửa hàng/tháng · ● công bố ○ tự tính (mẫu số cuối kỳ làm chuỗi mở nhanh bị tính thấp)', take: ['bl-14', 'bl-15']},
-      {stage: 'sssg'},
-      {q: 'Chuỗi nào tăng nhờ cửa hàng hiện hữu, chuỗi nào nhờ mở mới?', id: 'rf-q-sssg', meta: '% so cùng kỳ 9T/2026 · chỉ chuỗi công bố cả doanh thu và SSSG', take: ['bl-43'],
-        after: NOTE('<b>So theo mô hình:</b> điện máy – điện thoại (MWG khối ĐMX, FPT Shop) tăng nhờ năng suất cửa hàng, nên theo dõi SSSG và biên gộp; bách hóa (Bách Hóa Xanh, WinCommerce) và nhà thuốc (Long Châu) tăng nhờ mở mới, nên theo dõi tỷ lệ cửa hàng mới hòa vốn, chi phí bán hàng/doanh thu và doanh thu/cửa hàng sau 12 tháng. <b>Còn thiếu để dựng cầu nối:</b> số cửa hàng bình quân và SSSG theo quý của Long Châu, Bách Hóa Xanh, WinCommerce. Biên gộp từng nhóm: <a href="#rf-q-gm">Tài chính ngành › Doanh nghiệp niêm yết</a>.')},
     ]},
     {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng truyền vào lợi nhuận PNJ qua đâu? Giá vàng, chênh lệch với thế giới, biên gộp PNJ. Ô tô – Xe máy có dashboard riêng.',
       flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['margin', 'Biên', 'Biên gộp PNJ'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
@@ -121,7 +118,7 @@ function topicLinks() {
   // Chủ đề nóng: sự kiện → nhóm mã → dòng mô hình có thể đổi → chỉ báo xác nhận → chart.
   const T = {
     'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-pnj', 'Biên gộp PNJ cạnh giá vàng'], ['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
-    'bhx': ['Doanh thu (số cửa hàng × doanh thu/cửa hàng), chi phí bán hàng, biên ròng MWG, FRT, MSN', 'Số cửa hàng mở mới quý IV, doanh thu/cửa hàng, tỷ lệ cửa hàng mới hòa vốn', [['#rf-q-stores', 'Mạng lưới & năng suất'], ['#rf-q-sssg', 'SSSG so với tăng trưởng doanh thu']]],
+    'bhx': ['Doanh thu (số cửa hàng × doanh thu/cửa hàng), chi phí bán hàng, biên ròng MWG, FRT, MSN', 'Số cửa hàng mở mới quý IV, doanh thu/cửa hàng, tỷ lệ cửa hàng mới hòa vốn', [['#rf-q-stores', 'Mạng lưới & năng suất']]],
     'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#pm-v-ecom', 'Luật TMĐT (1/7/2026)']]],
   };
   $$('[data-block-id^="bl-t"]').forEach(card => {
@@ -136,7 +133,7 @@ function topicLinks() {
 
 /* ---------- Ô số và "Dữ liệu mới nhất" từng sub-tab (28/11/2026, khung chuẩn Điện) ----------
    Ô số dựng từ số đang có trên trang: chuỗi window.RETAIL_PUBLIC (NSO, IMF, WiData), window.RETAIL_BIZMAP, window.COMPANY_QUARTERLY (BCTC quý)
-   và bảng số doanh nghiệp công bố trong thẻ bl-14, bl-43. Không chép tay số. Mỗi ô mang kỳ quan sát (data-asof); "Dữ liệu mới nhất" của sub-tab
+   và bảng số doanh nghiệp công bố trong thẻ bl-14. Không chép tay số. Mỗi ô mang kỳ quan sát (data-asof); "Dữ liệu mới nhất" của sub-tab
    = kỳ mới nhất trong các ô (năm/tháng/quý giữ đúng độ chi tiết của nguồn). Dựng trước khi dời thẻ (bảng còn nằm trong trang). */
 const fin = v => typeof v === 'number' && Number.isFinite(v);
 const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '—';
@@ -177,12 +174,10 @@ const KT = {}, ASOF = {};
 function buildKpis() {
   const BZ = window.RETAIL_BIZMAP, bzDate = BZ?.source_updated || (BZ?.captured_at || '').slice(0, 10), chains = Object.values(BZ?.chains || {});
   const pct = v => `${sg(v, 1)}%`;
-  const ST = /^Chuỗi\|Số điểm bán\|Thời điểm/, SS = /^Chuỗi\|Doanh thu 9T[^|]*\|SSSG/;  // bảng của thẻ bl-14, bl-43 (labels-vi.js có thể đã đổi “YoY” thành “so cùng kỳ”)
-  const bhx = tableRow(ST, /^Bách Hóa Xanh/), dmx = tableRow(SS, /^Khối Điện Máy Xanh/), pnj = tableRow(ST, /^PNJ$/);
-  const sssgP = textDate(block('bl-43')?.querySelector('.chart-sub')?.textContent || '');
+  const ST = /^Chuỗi\|Số điểm bán\|Thời điểm/;
+  const bhx = tableRow(ST, /^Bách Hóa Xanh/), pnj = tableRow(ST, /^PNJ$/);
   KT.modern = [tileFin('MWG', 'revenue', 'Doanh thu MWG', {unit: 'tỷ đ'}), tileFin('FRT', 'revenue', 'Doanh thu FRT', {unit: 'tỷ đ'}),
-    bhx && tile({label: 'Bách Hóa Xanh: số cửa hàng', value: esc(bhx[1]), unit: 'cửa hàng', delta: esc(bhx[3] || ''), sub: `${esc(bhx[2])} · doanh nghiệp công bố`, date: textDate(bhx[2])}),
-    dmx && tile({label: `SSSG khối Điện Máy Xanh${sssgP ? ' · ' + (/^\d{4}-\d\d$/.test(sssgP) ? `${+sssgP.slice(5)}T/${sssgP.slice(0, 4)}` : showD(sssgP)) : ''}`, value: esc(dmx[2]), unit: 'so cùng kỳ', delta: `doanh thu ${esc(dmx[1])}`, sub: 'doanh nghiệp công bố · gồm EraBlue', date: sssgP})];
+    bhx && tile({label: 'Bách Hóa Xanh: số cửa hàng', value: esc(bhx[1]), unit: 'cửa hàng', delta: esc(bhx[3] || ''), sub: `${esc(bhx[2])} · doanh nghiệp công bố`, date: textDate(bhx[2])})];
   if (chains.length) {
     const tot = chains.reduce((a, c) => a + (c.stores || 0), 0), ls = chains.filter(c => c.listed), lt = ls.reduce((a, c) => a + (c.stores || 0), 0), top = [...chains].sort((a, b) => b.stores - a.stores)[0];
     KT.network = [tile({label: 'Điểm bán Bizmap ghi nhận', value: nf(tot), unit: 'điểm', delta: `${chains.length} chuỗi, ${Object.keys(BZ.groups || {}).length} nhóm cạnh tranh`, sub: `bizmap.live · ${dmy(bzDate)}`, date: bzDate}),
