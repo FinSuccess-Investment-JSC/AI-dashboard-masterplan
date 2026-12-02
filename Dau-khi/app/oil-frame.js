@@ -23,7 +23,7 @@ const TREE = {
   // 28/11/2026 (§42): Tổng quan chỉ 00 Bản đồ ngành · 01 Chuỗi giá trị; Doanh nghiệp niêm yết (.business-models) sang Tài chính ngành › 02.
   // Không có khối triển vọng (02 vị trí chu kỳ, 14 chế độ thị trường đã bỏ 26/11/2026) nên không có thẻ 02 Triển vọng. `sm` = dòng phụ trên thẻ.
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dầu khí', intro: 'Nhìn để hiểu ngành: chuỗi giá trị → cơ chế lợi nhuận từng khâu.', ov: true, subs: [
-    {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Thượng – trung – hạ nguồn, mã niêm yết', d: 'Thượng nguồn → trung nguồn → hạ nguồn, mỗi khâu gắn mã niêm yết.', sel: [], ids: ['dau-khi-01', 'dau-khi-oc-life']},
+    {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Hệ sinh thái, vòng đời dự án', d: 'Dòng dầu, dòng khí, dịch vụ và vận tải theo từng mắt xích có mã niêm yết; vị trí doanh nghiệp theo vòng đời dự án.', sel: [], ids: ['dau-khi-01', 'dau-khi-oc-life']},
     // 30/11/2026 (người dùng): bản đồ hệ thống khí + so sánh đường ống tách khỏi 00 thành sub-tab riêng; app/gas-map.js gắn vào #of-mt1-gasmap.
     {k: 'gasmap', n: '01', t: 'Hệ thống khí', sm: 'Mỏ → đường ống → hộ tiêu thụ, LNG', d: 'Bản đồ mỏ khí, đường ống, nhà máy xử lý, kho LNG và so sánh các tuyến ống theo bể.', ids: [], noGap: true, keep: true},  // keep: ngoại lệ §42.2 (người dùng 30/11/2026), sector-overview.js không gộp
     // 29/11/2026 (người dùng): bỏ sub-tab 01 Chuỗi giá trị (thẻ năm kênh dau-khi-38 vào "Nội dung khác" ẩn, không xóa), thay bằng 01 Triển vọng
