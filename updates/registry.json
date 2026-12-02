@@ -11253,6 +11253,36 @@
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
    ]
+  },
+  {
+   "id": "shrimp.policy-tab",
+   "tier": "C",
+   "title": "Tôm › Chính sách: CBPG A-552-802 theo kỳ rà soát và doanh nghiệp, CVD, thuế đối ứng/Mục 122/Mục 301 so Ấn Độ, Indonesia, Ecuador, EVFTA, CPTPP",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: kết quả sơ bộ kỳ rà soát 2025–2026 (dự kiến 2027); 01/08/2027 EVFTA về 0% với tôm chế biến"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Federal Register",
+    "url": "https://www.federalregister.gov/"
+   },
+   "where": {
+    "page": "Tom/index.html",
+    "blocks": [
+     "ts-cs-01",
+     "ts-cs-02",
+     "ts-cs-03",
+     "ts-cs-04",
+     "ts-cs-05",
+     "ts-cs-06"
+    ]
+   },
+   "how": "Mọi số của tab Chính sách nằm ở data/shrimp/policy.json (3 nhóm, 6 module). Kết quả rà soát mới: mở văn bản Federal Register, thêm kỳ vào ad_periods/ad_exporters, chạy python scripts/build_shrimp_policy.py.",
+   "gates": [
+    "Mở văn bản Federal Register",
+    "Ghi rõ sơ bộ hay cuối cùng, kỳ rà soát"
+   ]
   }
  ]
 }
