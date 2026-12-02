@@ -181,8 +181,18 @@ function s72() {
     const ms = ['revenue', 'opex_other', 'da', 'sga', 'interest', 'tax', 'npat'], pv = Object.fromEntries(ms.map(m => [m, E.per(m, x, mode)]));
     const gs = D.groups.filter(g => S.groups.includes(g.id)), row = g => { const ts = x.filter(t => E.groupOf[t] === g.id && ms.every(m => fin(pv[m][t][i]))), T = m => ts.reduce((a, t) => a + pv[m][t][i], 0), r = T('revenue'); return r ? ms.slice(1).map(m => T(m) / r * 100) : ms.slice(1).map(() => null); };
     const R = gs.map(row), names = ['Giá vốn trừ khấu hao', 'Khấu hao', 'Bán hàng & QLDN', 'Lãi vay', 'Thuế TNDN', 'LNST'], cols = ['#9AA3BD', '#3d4653', '#8997D6', '#c98a00', '#861C52', '#2938A8'];
-    const m = {key: 'dien-fin-cost', categories: gs.map(g => g.label), series: names.map((n, k) => ({name: n, color: cols[k], values: R.map(r => fin(r[k]) ? Math.round(r[k] * 10) / 10 : null)})), unit: 'đồng', digits: 1, stackable: true, native: 'stack', time: false, zeroBase: true};
-    if (window.ChartTypes) ChartTypes.mount(c3.host, m, () => { c3.host.innerHTML = ChartTypes.render(m, 'stack'); });
+    // Biểu đồ tròn (03/12/2026 theo yêu cầu người dùng): mỗi nhóm nguồn một vòng, lát là số đồng trên 100 đồng doanh thu.
+    (c3.pies || []).forEach(ch => ch.destroy()); c3.pies = [];
+    const ok = gs.map((g, j) => ({g, r: R[j]})).filter(o => o.r.every(fin) && o.r.some(v => v > 0));
+    const d1 = v => nf(v, 1);
+    c3.host.innerHTML = ok.length ? `<div class="pf-pie-grid">${ok.map(o => `<figure class="pf-pie"><div class="pf-pie-box"><canvas role="img" aria-label="Cơ cấu chi phí trên 100 đồng doanh thu, ${esc(o.g.label)}"></canvas><div class="pf-pie-c"><b>100</b><small>đồng doanh thu</small></div></div>${ok.length > 1 ? `<figcaption>${esc(o.g.label)}</figcaption>` : ''}</figure>`).join('')}</div>
+      <div class="pf-pie-lg">${names.map((n, k) => `<span><i style="background:${cols[k]}"></i>${esc(n)}</span>`).join('')}</div>` : '<div class="pf-unit">N/A</div>';
+    if (window.Chart) c3.host.querySelectorAll('canvas').forEach((cv, j) => { const r = ok[j].r;
+      c3.pies.push(new Chart(cv, {type: 'doughnut', data: {labels: names, datasets: [{data: r.map(v => Math.max(0, Math.round(v * 10) / 10)), backgroundColor: cols, borderColor: '#fff', borderWidth: 2, hoverOffset: 6}]},
+        options: {responsive: true, maintainAspectRatio: false, cutout: '58%', animation: {duration: 600}, layout: {padding: 8},
+          plugins: {legend: {display: false}, tooltip: {backgroundColor: '#1B2150', bodyFont: {family: 'Inter', size: 12}, padding: 10, callbacks: {label: it => ` ${it.label}: ${d1(r[it.dataIndex])} đồng`}}}},
+        plugins: [{id: 'pfPieLbl', afterDatasetsDraw(ch) { const {ctx} = ch; ctx.save(); ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#fff';
+          ch.getDatasetMeta(0).data.forEach((a, k) => { if ((a.endAngle - a.startAngle) < 0.32) return; const p = a.tooltipPosition(); ctx.fillText(d1(r[k]), p.x, p.y); }); ctx.restore(); }}]})); });
     foot(c3, `${mode === 'y' ? 'năm' : 'TTM'}; khoản còn lại (thu nhập tài chính, liên kết, khác, chi phí tài chính ngoài lãi vay) không vẽ nên tổng có thể khác 100; chưa tách chi phí nhiên liệu`); }
   renders.push(draw3);
   // Chart "Khấu hao và chi phí tài trợ so với doanh thu, EBITDA" bỏ 25/11/2026 theo yêu cầu người dùng.
@@ -196,7 +206,8 @@ function s73() {
   // Chart 1: CAPEX theo nhóm
   const c1 = card('dien-fin-capex', 'CAPEX toàn ngành theo nhóm nguồn (tỷ đồng)', 'Tiền chi mua sắm, xây dựng TSCĐ (LCTT) · quy mô, so cùng kỳ, tỷ trọng'); let v1 = 'abs';
   seg(c1, 'Cách xem', [['abs', 'Giá trị'], ['yoy', 'So cùng kỳ (%)'], ['share', 'Tỷ trọng (%)']], () => v1, k => { v1 = k; draw1(); });
-  function draw1() { const b = E.byGroup('capex', sel(), S.mode), tot = b.labels.map((_, i) => b.groups.reduce((a, g) => a + (fin(g.values[i]) ? g.values[i] : 0), 0));
+  // Tỷ trọng chia cho CAPEX toàn ngành (mọi nhóm nguồn), để chọn một nhóm không thành 100% (03/12/2026).
+  function draw1() { const b = E.byGroup('capex', sel(), S.mode), all = E.byGroup('capex', E.tickersOf(D.groups.map(g => g.id)), S.mode), tot = all.labels.map((_, i) => all.groups.reduce((a, g) => a + (fin(g.values[i]) ? g.values[i] : 0), 0));
     chart(c1.host, 'dien-fin-capex-' + v1, b.labels, b.groups.map(g => ({name: g.label, color: g.color, values: v1 === 'abs' ? g.values : v1 === 'yoy' ? (E.growth('capex', sel(), S.mode).groups.find(z => z.id === g.id)?.values || []) : g.values.map((v, i) => fin(v) && tot[i] ? v / tot[i] * 100 : null)})), {unit: v1 === 'abs' ? 'tỷ đ' : '%', digits: v1 === 'abs' ? 0 : 1, native: v1 === 'yoy' ? 'line' : 'stack', stackable: v1 !== 'yoy', zeroBase: v1 !== 'yoy'});
     foot(c1, `CAPEX tiền mặt ${modeName(S.mode)}; không gồm tăng tài sản do M&A, lãi vay vốn hóa chưa tách; LCTT quý dùng từ năm khớp số năm`); }
   renders.push(draw1);
