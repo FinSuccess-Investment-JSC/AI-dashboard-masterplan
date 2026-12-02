@@ -215,7 +215,7 @@ const ROWS = [['import', 'Lào, Trung Quốc'], ['coal', 'Than nội & nhập kh
 function map(host, ctx) {
   const {P, O, POL} = ctx, {nf, esc, CMP, PERIODS} = P, D = data(ctx), T = Object.fromEntries(O.technologies.map(t => [t.id, t])), N = O.map_nodes;
   const SUM = window.POWER_PLANT_SUMMARY?.types || {};
-  const y0 = 112, step = 56, h = 46, rowY = i => y0 + i * step, mid = i => rowY(i) + h / 2;
+  const y0 = 100, step = 50, h = 42, rowY = i => y0 + i * step, mid = i => rowY(i) + h / 2;
   const X = {src: 14, srcW: 150, pl: 200, plW: 392, tr: 636, trW: 78, di: 748, diW: 80, us: 862, usW: 104};
   const PB = rowY(6) + h, yPriv = PB + 14, yC = PB + 40, hC = 46, laneA = yC + hC + 12, laneB = yC + hC + 24, yE = laneB + 18, H2 = yE + 50;
   const shareOf = id => id === 'wind' ? D.share.wind : id === 'solar' ? D.share.solar : id === 'import' ? CMP.ytd?.get('imports')?.shareCur : id === 'gas' ? CMP.ytd?.get('gas')?.shareCur : id === 'lng' ? null : CMP.ytd?.get(T[id]?.mix)?.shareCur;
@@ -227,7 +227,7 @@ function map(host, ctx) {
   const box = (id, x, y, w, hh, t, s, cls = '', style = '') => `<g class="vm-node ${cls}" data-node="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" style="${style}"/><text x="${x + w / 2}" y="${y + (s ? hh / 2 - 3 : hh / 2 + 4)}" class="vm-t">${esc(t)}</text>${s ? `<text x="${x + w / 2}" y="${y + hh / 2 + 12}" class="vm-s">${esc(s)}</text>` : ''}</g>`;
   const plant = (id, i) => { const y = rowY(i), c = PAL[id];
     return `<g class="vm-node vm-plant" data-node="${id}" tabindex="0" role="button" aria-label="${esc(T[id].long)}"><rect x="${X.pl}" y="${y}" width="${X.plW}" height="${h}" rx="8" style="stroke:${c};fill:color-mix(in srgb,${c} 8%,var(--card,#fff))"/>
-      <text x="${X.pl + 12}" y="${y + 17}" class="vm-t vm-tl">${esc(T[id].long)}</text><text x="${X.pl + X.plW - 12}" y="${y + 17}" class="vm-s vm-sr">${esc(shareTxt(id))}</text>${chipsSvg(tks(id), X.pl + 12, y + 25, X.plW - 24)}</g>`; };
+      <text x="${X.pl + 12}" y="${y + 16}" class="vm-t vm-tl">${esc(T[id].long)}</text><text x="${X.pl + X.plW - 12}" y="${y + 16}" class="vm-s vm-sr">${esc(shareTxt(id))}</text>${chipsSvg(tks(id), X.pl + 12, y + 23, X.plW - 24)}</g>`; };
   const arr = (d, cls, mk, style = '') => `<path d="${d}" class="${cls}" ${style ? `style="${style}"` : ''} marker-end="url(#vmA-${mk})"/>`;
   const lab = (x, y, t, cls, anchor = 'middle') => `<text x="${x}" y="${y}" class="vm-lab ${cls}" text-anchor="${anchor}">${esc(t)}</text>`;
   const trB = rowY(4) + h, trMidX = X.tr + X.trW / 2, diMidX = X.di + X.diW / 2;
