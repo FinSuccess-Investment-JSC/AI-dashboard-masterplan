@@ -52,3 +52,8 @@
 :root[data-theme=dark] .as-seg button[aria-pressed=true],:root[data-theme=dark] .as-tbtn[aria-pressed=true]{background:#3a4bc9}
 @media (max-width:1100px){.as-top .as-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:760px){.as-top .as-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.as-mult,.as-mult4,.as-imp{grid-template-columns:minmax(0,1fr)}.as-tbtn{margin-left:0}.as-hrow{grid-template-columns:30px repeat(12,minmax(0,1fr))}.as-hcell{font-size:8.5px;padding:3px 0}}
+/* Xe máy (moto-sales.js, 03/12/2026): 5 ô số; heatmap VAMM theo quý 4 cột. */
+.as-top .ms-kpis{grid-template-columns:repeat(5,minmax(0,1fr))}
+.as-hrow.ms-h4{grid-template-columns:38px repeat(4,minmax(0,1fr))}
+@media (max-width:1100px){.as-top .ms-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.as-hrow.ms-h4{grid-template-columns:30px repeat(4,minmax(0,1fr))}}

@@ -1,0 +1,80 @@
+period,metric,value,source_url,published_date,quote
+2016-H1,vamm_half,1444182,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-tai-viet-nam-3/,11/07/2016,doanh số bán hàng 6 tháng đầu năm 2016 (tính từ tháng 1 năm 2016 đến hết tháng 6 năm 2016) là 1.444.182 xe
+2016-H2,vamm_half,1676838,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-tai-viet-nam-2/,10/01/2017,"doanh số bán hàng 6 tháng cuối năm 2016 (tính từ tháng 07 năm 2016 đến hết tháng 12 năm 2016) là 1,676,838 xe"
+2017-H1,vamm_half,1527288,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-tai-viet-nam/,10/07/2017,doanh số bán hàng 6 tháng đầu năm 2017 (tính từ đầu tháng 01 năm 2017 đến hết tháng 06 năm 2017) là 1.527.288 xe
+2017-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-nam-2017-tai-viet-nam/,,bao gồm 5 thành viên
+2017-Q4,vamm_quarter,899461,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-nam-2017-tai-viet-nam/,,"doanh số bán hàng Quý 4 năm 2017 (tính từ tháng 10 năm 2017 đến hết tháng 12 năm 2017) là 899,461 xe"
+2018-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-nam-2018-tai-viet-nam/,17/04/2018,bao gồm 5 thành viên
+2018-Q1,vamm_quarter,803204,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-nam-2018-tai-viet-nam/,17/04/2018,doanh số bán hàng Quý 1 năm 2018 (tính từ tháng 01 năm 2018 đến hết tháng 03 năm 2018) của 5 thành viên VAMM là 803.204 xe
+2018-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-ii-nam-2018-tai-viet-nam/,10/07/2018,bao gồm 5 thành viên
+2018-Q2,vamm_quarter,783940,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-ii-nam-2018-tai-viet-nam/,10/07/2018,doanh số bán hàng Quý 2 năm 2018 (tính từ tháng 04 năm 2018 đến hết tháng 06 năm 2018) của 5 thành viên VAMM là 783.940 xe
+2018-Q3,vamm_members,5,https://vamm.vn/bao-cao-doanh-so-ban-hang-quy-3-nam-2018-2/,10/10/2018,bao gồm 5 thành viên
+2018-Q3,vamm_quarter,864958,https://vamm.vn/bao-cao-doanh-so-ban-hang-quy-3-nam-2018-2/,10/10/2018,doanh số bán hàng Quý 3 năm 2018 (tính từ tháng 07 năm 2018 đến hết tháng 09 năm 2018) của 5 thành viên VAMM là 864.958 xe
+2018-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2018-va-ca-nam-2018-tai-viet-nam/,10/01/2018,bao gồm 5 thành viên
+2018-Q4,vamm_quarter,933996,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2018-va-ca-nam-2018-tai-viet-nam/,10/01/2018,doanh số bán hàng Quý 4 năm 2018 (tính từ tháng 10 năm 2018 đến hết tháng 12 năm 2018) của 5 thành viên VAMM là 933.996 xe
+2019-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2019-tai-viet-nam/,10/04/2019,bao gồm 5 thành viên
+2019-Q1,vamm_quarter,753934,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2019-tai-viet-nam/,10/04/2019,doanh số bán hàng Quý 1 năm 2019 (tính từ tháng 1 năm 2019 đến hết tháng 3 năm 2019) là 753.934 xe
+2019-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2019-tai-viet-nam/,10/07/2019,bao gồm 5 thành viên
+2019-Q2,vamm_quarter,749516,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2019-tai-viet-nam/,10/07/2019,doanh số bán hàng Quý 2 năm 2019 (tính từ tháng 4 năm 2019 đến hết tháng 6 năm 2019) là 749.516 xe
+2019-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2019-tai-viet-nam/,10/10/2019,bao gồm 5 thành viên
+2019-Q3,vamm_quarter,831440,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2019-tai-viet-nam/,10/10/2019,doanh số bán hàng Quý 3 năm 2019 (tính từ tháng 7 năm 2019 đến hết tháng 9 năm 2019) là 831.440 xe
+2019-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2019-tai-viet-nam/,13/01/2020,bao gồm 5 thành viên
+2019-Q4,vamm_quarter,920074,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2019-tai-viet-nam/,13/01/2020,doanh số bán hàng Quý 4 năm 2019 (tính từ tháng 10 năm 2019 đến hết tháng 12 năm 2019) là 920.074 xe
+2020-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2020-tai-viet-nam/,10/04/2020,bao gồm 5 thành viên
+2020-Q1,vamm_quarter,731077,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2020-tai-viet-nam/,10/04/2020,doanh số bán hàng Quý 1 năm 2020 (tính từ tháng 01 năm 2020 đến hết tháng 03 năm 2020) là 731.077 xe
+2020-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2020-tai-viet-nam/,10/07/2020,bao gồm 5 thành viên
+2020-Q2,vamm_quarter,518920,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2020-tai-viet-nam/,10/07/2020,doanh số bán hàng Quý 2 năm 2020 (tính từ tháng 04 năm 2020 đến hết tháng 06 năm 2020) là 518.920 xe
+2020-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2020-tai-viet-nam/,10/10/2020,bao gồm 5 thành viên
+2020-Q3,vamm_quarter,677739,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2020-tai-viet-nam/,10/10/2020,doanh số bán hàng Quý 3 năm 2020 (tính từ tháng 07 năm 2020 đến hết tháng 09 năm 2020) là 677.739 xe
+2020-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2020-va-ca-nam-2020-tai-viet-nam/,14/01/2021,bao gồm 5 thành viên
+2020-Q4,vamm_quarter,784878,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2020-va-ca-nam-2020-tai-viet-nam/,14/01/2021,doanh số bán hàng Quý 4 năm 2020 (tính từ tháng 10 năm 2020 đến hết tháng 12 năm 2020) là 784.878 xe
+2021-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2021-tai-viet-nam/,12/04/2021,bao gồm 5 thành viên
+2021-Q1,vamm_quarter,701454,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2021-tai-viet-nam/,12/04/2021,doanh số bán hàng Quý 1 năm 2021 (tính từ tháng 01 năm 2021 đến hết tháng 03 năm 2021) là 701.454 xe
+2021-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2021-tai-viet-nam/,13/07/2021,bao gồm 5 thành viên
+2021-Q2,vamm_quarter,667360,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2021-tai-viet-nam/,13/07/2021,"doanh số bán hàng Quý 2 năm 2021 (tính từ tháng 04 năm 2021 đến hết tháng 06 năm 2021) là 667,360 xe"
+2021-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2021-tai-viet-nam/,14/10/2021,bao gồm 5 thành viên
+2021-Q3,vamm_quarter,367037,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2021-tai-viet-nam/,14/10/2021,"doanh số bán hàng Quý 3 năm 2021 (tính từ tháng 07 năm 2021 đến hết tháng 09 năm 2021) là 367,037 xe"
+2021-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2021-va-ca-nam-2021-tai-viet-nam/,12/01/2022,bao gồm 5 thành viên
+2021-Q4,vamm_quarter,756521,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2021-va-ca-nam-2021-tai-viet-nam/,12/01/2022,"doanh số bán hàng Quý 4 năm 2021 (tính từ tháng 10 năm 2021 đến hết tháng 12 năm 2021) là 756,521 xe"
+2022,vamm_year,3003160,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2022-va-ca-nam-2022-tai-viet-nam/,15/01/2023,"Tổng doanh số bán hàng năm 2022 là 3,003,160 xe"
+2022-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2022-tai-viet-nam/,06/04/2022,bao gồm 5 thành viên
+2022-Q1,vamm_quarter,753571,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2022-tai-viet-nam/,06/04/2022,"doanh số bán hàng Quý 1 năm 2022 (tính từ tháng 01 năm 2022 đến hết tháng 03 năm 2022) là 753,571 xe"
+2022-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2022-tai-viet-nam/,15/07/2022,bao gồm 5 thành viên
+2022-Q2,vamm_quarter,655433,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2022-tai-viet-nam/,15/07/2022,"doanh số bán hàng Quý 2 năm 2022 (tính từ tháng 04 năm 2022 đến hết tháng 06 năm 2022) là 655,433 xe"
+2022-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2022-tai-viet-nam/,17/10/2022,bao gồm 5 thành viên
+2022-Q3,vamm_quarter,762154,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2022-tai-viet-nam/,17/10/2022,"doanh số bán hàng Quý 3 năm 2022 (tính từ tháng 07 năm 2022 đến hết tháng 09 năm 2022) là 762,154 xe"
+2022-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2022-va-ca-nam-2022-tai-viet-nam/,15/01/2023,bao gồm 5 thành viên
+2022-Q4,vamm_quarter,831999,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2022-va-ca-nam-2022-tai-viet-nam/,15/01/2023,"doanh số bán hàng Quý 4 năm 2022 (tính từ tháng 10 năm 2022 đến hết tháng 12 năm 2022) là 831,999 xe"
+2023,vamm_year,2516212,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2023-va-ca-nam-2023-tai-viet-nam/,06/01/2024,Tổng doanh số bán hàng năm 2023 là 2.516.212 xe
+2023-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2023-tai-viet-nam/,15/04/2023,bao gồm 5 thành viên
+2023-Q1,vamm_quarter,634688,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2023-tai-viet-nam/,15/04/2023,doanh số bán hàng Quý 1 năm 2023 (tính từ tháng 1 năm 2023 đến hết tháng 3 năm 2023) là 634.688 xe
+2023-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2023-tai-viet-nam/,14/07/2023,bao gồm 5 thành viên
+2023-Q2,vamm_quarter,588926,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2023-tai-viet-nam/,14/07/2023,doanh số bán hàng Quý 2 năm 2023 (tính từ tháng 4 năm 2023 đến hết tháng 6 năm 2023) là 588.926 xe
+2023-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2023-tai-viet-nam/,11/10/2023,bao gồm 5 thành viên
+2023-Q3,vamm_quarter,610635,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2023-tai-viet-nam/,11/10/2023,doanh số bán hàng Quý 3 năm 2023 (tính từ tháng 7 năm 2023 đến hết tháng 9 năm 2023) là 610.635 xe
+2023-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2023-va-ca-nam-2023-tai-viet-nam/,06/01/2024,bao gồm 5 thành viên
+2023-Q4,vamm_quarter,681963,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2023-va-ca-nam-2023-tai-viet-nam/,06/01/2024,doanh số bán hàng Quý 4 năm 2023 (tính từ tháng 10 năm 2023 đến hết tháng 12 năm 2023) là 681.963 xe
+2024,vamm_year,2653607,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-va-ca-nam-2024-tai-viet-nam/,10/01/2025,Tổng doanh số bán hàng năm 2024 là 2.653.607 xe
+2024-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2024-tai-viet-nam/,10/04/2024,bao gồm 5 thành viên
+2024-Q1,vamm_quarter,603745,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2024-tai-viet-nam/,10/04/2024,doanh số bán hàng Quý 1 năm 2024 (tính từ tháng 1 năm 2024 đến hết tháng 3 năm 2024) là 603.745 xe
+2024-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2024-tai-viet-nam/,10/07/2024,bao gồm 5 thành viên
+2024-Q2,vamm_quarter,603127,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2024-tai-viet-nam/,10/07/2024,doanh số bán hàng Quý 2 năm 2024 (tính từ tháng 4 năm 2024 đến hết tháng 6 năm 2024) là 603.127xe
+2024-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2024-tai-viet-nam/,10/10/2024,bao gồm 5 thành viên
+2024-Q3,vamm_quarter,686001,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2024-tai-viet-nam/,10/10/2024,doanh số bán hàng Quý 3 năm 2024 (tính từ tháng 7 năm 2024 đến hết tháng 9 năm 2024) là 686.001 xe
+2024-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-va-ca-nam-2024-tai-viet-nam/,10/01/2025,bao gồm 5 thành viên
+2024-Q4,vamm_quarter,760734,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-va-ca-nam-2024-tai-viet-nam/,10/01/2025,doanh số bán hàng Quý 4 năm 2024 (tính từ tháng 10 năm 2024 đến hết tháng 12 năm 2024) là 760.734 xe
+2025,vamm_year,2615057,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2025-tai-viet-nam/,13/01/2026,Tổng doanh số bán hàng năm 2025 là 2.615.057 xe
+2025-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2025-tai-viet-nam/,11/04/2025,bao gồm 5 thành viên
+2025-Q1,vamm_quarter,673055,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2025-tai-viet-nam/,11/04/2025,doanh số bán hàng Quý 1 năm 2025 (tính từ tháng 1 năm 2025 đến hết tháng 3 năm 2025) là 673.055 xe
+2025-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2025-tai-viet-nam/,10/07/2025,bao gồm 5 thành viên
+2025-Q2,vamm_quarter,611236,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2025-tai-viet-nam/,10/07/2025,doanh số bán hàng Quý 2 năm 2025 (tính từ tháng 4 năm 2025 đến hết tháng 6 năm 2025) là 611.236 xe
+2025-Q3,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2025-tai-viet-nam/,10/10/2025,bao gồm 5 thành viên
+2025-Q3,vamm_quarter,621732,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2025-tai-viet-nam/,10/10/2025,doanh số bán hàng Quý 3 năm 2025 (tính từ tháng 7 năm 2025 đến hết tháng 9 năm 2025) là 621.732 xe
+2025-Q4,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2025-tai-viet-nam/,13/01/2026,bao gồm 5 thành viên
+2025-Q4,vamm_quarter,709034,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-4-2025-tai-viet-nam/,13/01/2026,doanh số bán hàng Quý 4 năm 2025 (tính từ tháng 10 năm 2025 đến hết tháng 12 năm 2025) là 709.034 xe
+2026-Q1,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2026-tai-viet-nam/,10/04/2026,bao gồm 5 thành viên
+2026-Q1,vamm_quarter,729121,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-1-2026-tai-viet-nam/,10/04/2026,doanh số bán hàng Quý 1 năm 2026 (tính từ tháng 1 năm 2026 đến hết tháng 3 năm 2026) là 729.121 xe
+2026-Q2,vamm_members,5,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2026-tai-viet-nam/,10/07/2026,bao gồm 5 thành viên
+2026-Q2,vamm_quarter,638431,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-2-2026-tai-viet-nam/,10/07/2026,doanh số bán hàng Quý 2 năm 2026 (tính từ tháng 4 năm 2026 đến hết tháng 6 năm 2026) là 638.431 xe
+2026-Q3,vamm_members,6,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2026-tai-viet-nam/,09/10/2026,bao gồm 06 nhà sản xuất
+2026-Q3,vamm_quarter,686661,https://vamm.vn/vamm-cong-bo-doanh-so-ban-hang-quy-3-2026-tai-viet-nam/,09/10/2026,doanh số bán hàng Quý 3 năm 2026 (tính từ tháng 7 năm 2026 đến hết tháng 9 năm 2026) đạt 686.661 xe

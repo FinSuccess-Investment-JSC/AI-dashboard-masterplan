@@ -26,6 +26,8 @@
 <script src="../data/auto-financials.js?v=01d659393738" defer></script>
 <script src="../data/auto-sales.js?v=214af4249483" defer></script>
 <script src="app/auto-sales.js?v=946502e0da29" defer></script>
+<script src="../data/moto.js?v=1" defer></script>
+<script src="app/moto-sales.js?v=2" defer></script>
 <script src="app/auto-config.js?v=d7778b7fbaa5" defer></script>
 <script src="app/pkg-dashboard.js?v=e2b5f19327d5" defer></script>
 <script src="app/auto-chain-data.js?v=a6097d64ff0a" defer></script>
@@ -182,16 +184,70 @@
         <div class="chart-sub">% so cùng kỳ theo quý · doanh số, doanh thu, lợi nhuận gộp</div>
         <div id="asCoGrowth"></div>
       </div>
-      <div class="card" data-block-id="oto-14" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Xe máy sản xuất</div>
-        <div class="chart-sub">nghìn chiếc · theo tháng · toàn ngành</div>
-        <div id="chMoto"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-moto"></table></div></details>
+      <div class="card" data-block-id="oto-121" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số xe máy của thành viên VAMM</div>
+        <div class="chart-sub">nghìn xe · quý, năm, 4 quý cộng dồn · đường: % so cùng kỳ</div>
+        <div id="mHero"></div>
       </div>
-      <div class="card" data-block-id="oto-15" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Xe máy bán ra (VAMM)</div>
-        <div class="chart-sub">xe · số hiệp hội công bố</div>
-        <div id="motoTiles"></div>
+      <div class="card" data-block-id="oto-122" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Honda Việt Nam bán ra trong nước</div>
+        <div class="chart-sub">nghìn xe · tháng, quý, năm, 12 tháng cộng dồn · % so cùng kỳ</div>
+        <div id="mHonda"></div>
+      </div>
+      <div class="card" data-block-id="oto-123" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Mùa vụ doanh số</div>
+        <div class="chart-sub">Honda theo tháng · VAMM theo quý · số xe, % so cùng kỳ</div>
+        <div id="mSeason"></div>
+      </div>
+      <div class="card" data-block-id="oto-124" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Honda Việt Nam và thành viên khác trong VAMM</div>
+        <div class="chart-sub">% trong doanh số VAMM · theo quý</div>
+        <div id="mShare"></div>
+      </div>
+      <div class="card" data-block-id="oto-125" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">VAMM và xe máy điện VinFast tại Việt Nam</div>
+        <div class="chart-sub">nghìn xe · kỳ VinFast công bố số giao tại Việt Nam</div>
+        <div id="mEv"></div>
+      </div>
+      <div class="card" data-block-id="oto-126" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Đóng góp vào thay đổi doanh số VAMM</div>
+        <div class="chart-sub">xe · kỳ gốc → Honda → thành viên khác → kỳ này</div>
+        <div id="mBridge"></div>
+      </div>
+      <div class="card" data-block-id="oto-127" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">VinFast giao xe hai bánh điện toàn cầu</div>
+        <div class="chart-sub">nghìn xe · theo quý · 4 quý cộng dồn · % so cùng kỳ</div>
+        <div id="mVfGlobal"></div>
+      </div>
+      <div class="card" data-block-id="oto-128" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Sản xuất xe máy và bán ra của thành viên VAMM</div>
+        <div class="chart-sub">nghìn xe · theo quý</div>
+        <div id="mProd"></div>
+      </div>
+      <div class="card" data-block-id="oto-129" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Honda Việt Nam: bán trong nước và xuất khẩu</div>
+        <div class="chart-sub">xe nguyên chiếc · số xe, % so cùng kỳ, tỷ trọng xuất khẩu</div>
+        <div id="mExport"></div>
+      </div>
+      <div class="card" data-block-id="oto-130" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Nhập khẩu xe máy và linh kiện, phụ tùng</div>
+        <div class="chart-sub">triệu USD · theo tháng · 12 tháng cộng dồn</div>
+        <div id="mTrade"></div>
+      </div>
+      <div class="card" data-block-id="oto-131" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng Honda Việt Nam và lãi liên doanh VEA</div>
+        <div class="chart-sub">theo quý · % so cùng kỳ hoặc chỉ số</div>
+        <div id="mLink"></div>
+      </div>
+      <div class="card" data-block-id="oto-132" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">VEA: lãi liên doanh, cổ tức nhận bằng tiền, lợi nhuận</div>
+        <div class="chart-sub">tỷ đồng · năm, quý, 4 quý cộng dồn</div>
+        <div id="mVea"></div>
+      </div>
+      <div class="card" data-block-id="oto-133" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
+        <div class="chart-title">Doanh số Honda theo quý và lãi liên doanh VEA</div>
+        <div class="chart-sub">mỗi điểm một quý · độ trễ 0–2 quý</div>
+        <div id="mScatter"></div>
       </div>
       <div class="card" data-block-id="oto-20" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Biên gộp và biên ròng theo quý</div>

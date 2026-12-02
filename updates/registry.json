@@ -8082,9 +8082,7 @@
    "where": {
     "page": "O-to-xe-may/index.html",
     "file": "data/retail-public-data.js",
-    "blocks": [
-     "oto-14"
-    ]
+    "blocks": []
    },
    "how": "python3 scripts/fetch_nso.py && python3 scripts/fetch_customs.py && python3 scripts/fetch_sbv.py → build_sector_public.py (chạy trong refresh-data.yml) Trang Ô tô - Xe máy (O-to-xe-may/) dựng từ cùng nguồn qua O-to-xe-may/app/auto-config.js + pkg-dashboard.js.",
    "gates": [
@@ -8112,9 +8110,7 @@
    },
    "where": {
     "page": "O-to-xe-may/index.html",
-    "blocks": [
-     "oto-15"
-    ]
+    "blocks": []
    },
    "how": "Mở bài công bố mới; cập nhật bảng và chart chRetailMix, chStores trong Ban-le/app/retail-dashboard.js; thêm evidence. Trang Ô tô - Xe máy (O-to-xe-may/) dựng từ cùng nguồn qua O-to-xe-may/app/auto-config.js + pkg-dashboard.js.",
    "gates": [
@@ -8164,6 +8160,50 @@
     "Mỗi số có link nguồn và câu trích",
     "Số làm tròn (hơn, gần, khoảng) không vào chuỗi chính",
     "Không cộng trùng VAMA với Hyundai, VinFast",
+    "Thiếu là trống, không điền 0"
+   ]
+  },
+  {
+   "id": "auto.moto",
+   "tier": "C",
+   "title": "Xe máy: doanh số VAMM theo quý, Honda Việt Nam theo tháng, VinFast xe máy điện, sản xuất NSO, nhập khẩu, VEA",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     8,
+     20
+    ]
+   },
+   "publication": "VAMM ~10–15 tháng đầu quý sau; Honda Việt Nam ~5–10 hằng tháng; VinFast theo kết quả quý; NSO ngày 6; Hải quan ~10–15",
+   "source": {
+    "name": "VAMM, Honda Việt Nam, VinFast (IR, 6-K), NSO, Cục Hải quan (WiData), BCTC VEA",
+    "url": "https://vamm.vn/bao-cao-ban-hang/"
+   },
+   "where": {
+    "page": "O-to-xe-may/index.html",
+    "file": "data/moto.js",
+    "blocks": [
+     "oto-121",
+     "oto-122",
+     "oto-123",
+     "oto-124",
+     "oto-125",
+     "oto-126",
+     "oto-127",
+     "oto-128",
+     "oto-129",
+     "oto-130",
+     "oto-131",
+     "oto-132",
+     "oto-133"
+    ]
+   },
+   "how": "python3 scripts/fetch_motorcycle.py (vamm.vn sitemap + honda.com.vn, giữ dòng cũ khi lỗi) → số VinFast, báo chí Honda vào data/moto/raw/vinfast.csv, honda_press.csv (link + câu trích) → WiData nhập khẩu (92802) lưu nguyên văn vào data/raw/wi/moto → python3 scripts/build_motorcycle.py → xem data/moto/coverage.json.",
+   "gates": [
+    "Mỗi số có link nguồn",
+    "VAMM không gồm VinFast; VinFast Việt Nam và toàn cầu là hai chuỗi",
+    "Không chia quý ra tháng",
     "Thiếu là trống, không điền 0"
    ]
   },
