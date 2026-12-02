@@ -24,53 +24,53 @@ const wrap = (txt, size, weight, maxW) => { const out = []; let cur = '';
 // kind: màu nhóm; imp: nhập khẩu (nền trắng, nhãn "Nhập khẩu"); tk: mã niêm yết (đậm); use: doanh nghiệp tiêu thụ (nhạt, không phải doanh nghiệp trong chuỗi khai thác)
 const N = [
   // Lớp dịch vụ phát triển mỏ
-  {id: 'pvd', row: 'S', col: 0, kind: 'svc', t: 'Khoan dầu khí', tk: ['PVD'], d: ['Cho thuê giàn khoan', 'Dịch vụ kỹ thuật giếng khoan'],
+  {id: 'pvd', row: 'S', col: 0, kind: 'svc', t: 'Khoan dầu khí', tk: ['PVD'], d: ['Cho thuê giàn khoan · dịch vụ kỹ thuật giếng khoan'],
    tip: ['Giàn khoan, thiết bị và nhân lực khoan', 'Phí thuê giàn theo ngày, phí dịch vụ giếng khoan', 'Giá thuê giàn, tỷ lệ sử dụng giàn']},
-  {id: 'pvs', row: 'S', col: 1, kind: 'svc', t: 'Dịch vụ kỹ thuật dầu khí', tk: ['PVS'], d: ['Cơ khí, chế tạo, EPCI', 'Kho nổi FSO/FPSO', 'Vận hành công trình biển'],
+  {id: 'pvs', row: 'S', col: 1, kind: 'svc', t: 'Dịch vụ kỹ thuật dầu khí', tk: ['PVS'], d: ['Cơ khí, chế tạo, EPCI · kho nổi FSO/FPSO · vận hành công trình biển'],
    tip: ['Cơ sở chế tạo, tàu và kho nổi FSO/FPSO', 'Hợp đồng EPCI ghi nhận theo tiến độ, phí vận hành và bảo dưỡng', 'Khối lượng công việc đang thực hiện, tiến độ dự án']},
-  {id: 'pvb', row: 'S', col: 2, kind: 'svc', t: 'Bọc đường ống', tk: ['PVB'], d: ['Bọc ống dầu khí', 'Phục vụ dự án đường ống và phát triển mỏ'],
+  {id: 'pvb', row: 'S', col: 2, kind: 'svc', t: 'Bọc đường ống', tk: ['PVB'], d: ['Bọc ống dầu khí cho dự án đường ống và phát triển mỏ'],
    tip: ['Nhà máy bọc ống', 'Hợp đồng bọc ống theo dự án', 'Khối lượng ống bọc theo dự án']},
-  {id: 'pvc', row: 'S', col: 3, kind: 'svc', t: 'Hóa phẩm dầu khí', tk: ['PVC'], d: ['Hóa phẩm và dung dịch khoan', 'Dịch vụ kỹ thuật liên quan'],
+  {id: 'pvc', row: 'S', col: 3, kind: 'svc', t: 'Hóa phẩm dầu khí', tk: ['PVC'], d: ['Hóa phẩm, dung dịch khoan · dịch vụ kỹ thuật liên quan'],
    tip: ['Cơ sở sản xuất hóa phẩm, dung dịch khoan', 'Bán hóa phẩm và dịch vụ kỹ thuật theo hợp đồng', 'Khối lượng cung cấp, số giếng khoan được phục vụ']},
   // Dòng dầu
-  {id: 'o_imp', row: 'T', col: 1, cw: 168, kind: 'oil', imp: 1, t: 'Dầu thô nhập khẩu', d: ['Cấp thêm nguyên liệu cho nhà máy lọc dầu'],
+  {id: 'o_imp', row: 'T', col: 1, cw: 168, kind: 'oil', imp: 1, t: 'Dầu thô nhập khẩu', d: ['Nguyên liệu cho lọc dầu'],
    tip: ['Dầu thô mua từ nước ngoài', 'Do nhà máy lọc dầu và thương nhân nhập khẩu', 'Nguồn nhập, giá dầu thô nhập về']},
-  {id: 'o_pet', row: 'T', col: 2, kind: 'oil', t: 'Sản phẩm hóa dầu', d: ['Nguyên liệu cho nhựa và hóa chất'],
+  {id: 'o_pet', row: 'T', col: 2, kind: 'oil', t: 'Sản phẩm hóa dầu', d: ['Nguyên liệu cho nhựa, hóa chất'],
    tip: ['Sản phẩm hóa dầu từ nhà máy lọc hóa dầu', 'Bán cho các ngành sử dụng nguyên liệu hóa dầu', 'Sản lượng và giá sản phẩm hóa dầu']},
-  {id: 'o_plastic', row: 'T', col: 3, kind: 'oil', t: 'Ngành nhựa và hóa chất', d: ['Sử dụng sản phẩm hóa dầu làm nguyên liệu'],
+  {id: 'o_plastic', row: 'T', col: 3, kind: 'oil', t: 'Ngành nhựa và hóa chất', d: ['Dùng sản phẩm hóa dầu làm nguyên liệu'],
    tip: ['Ngành khác sử dụng nguyên liệu từ lọc hóa dầu', 'Không thuộc doanh nghiệp dầu khí', 'Xem dashboard Nhựa, Hóa chất']},
-  {id: 'o_ref', row: 'M', col: 1, kind: 'oil', t: 'Lọc hóa dầu', tk: ['BSR'], d: ['Dung Quất · Nghi Sơn (chưa niêm yết)', 'Chế biến dầu thô thành sản phẩm', 'Công suất · hiệu suất · crack spread'],
+  {id: 'o_ref', row: 'M', col: 1, kind: 'oil', t: 'Lọc hóa dầu', tk: ['BSR'], d: ['Dung Quất · Nghi Sơn (chưa niêm yết)', 'Công suất · hiệu suất · crack spread'],
    tip: ['Nhà máy lọc hóa dầu Dung Quất (BSR) và Nghi Sơn', 'Bán sản phẩm lọc dầu; kết quả phụ thuộc chênh lệch giá sản phẩm so với dầu thô', 'Công suất chạy, hiệu suất vận hành, crack spread']},
-  {id: 'o_dist', row: 'M', col: 2, kind: 'oil', t: 'Thương mại và phân phối', tk: ['PLX', 'OIL'], d: ['Đầu mối, kho chứa, bán buôn, bán lẻ', 'OIL: có thêm thương mại dầu thô', 'Mạng lưới và sản lượng tiêu thụ'],
+  {id: 'o_dist', row: 'M', col: 2, kind: 'oil', t: 'Thương mại và phân phối', tk: ['PLX', 'OIL'], d: ['Đầu mối, kho, bán buôn, bán lẻ', 'OIL: có thêm thương mại dầu thô'],
    tip: ['Kho xăng dầu, cửa hàng bán lẻ, đội xe và tàu vận chuyển; OIL còn kinh doanh dầu thô', 'Bán buôn và bán lẻ xăng dầu, biên theo cơ chế điều hành giá', 'Sản lượng tiêu thụ, số cửa hàng, lãi/lỗ hàng tồn kho']},
   {id: 'o_cust', row: 'M', col: 3, kind: 'oil', t: 'Khách hàng cuối', d: ['Giao thông vận tải · Hàng không', 'Công nghiệp · Người tiêu dùng'],
    tip: ['Người dùng cuối xăng dầu và nhiên liệu bay', 'Mua từ hệ thống phân phối', 'Nhu cầu theo nhóm khách hàng']},
-  {id: 'o_exp', row: 'B', col: 1, kind: 'oil', t: 'Xuất khẩu dầu thô', d: ['Dầu thô trong nước bán ra ngoài, không qua lọc dầu trong nước'],
+  {id: 'o_exp', row: 'B', col: 1, kind: 'oil', t: 'Xuất khẩu dầu thô', d: ['Dầu thô khai thác trong nước'],
    tip: ['Dầu thô khai thác trong nước', 'Bán cho khách hàng nước ngoài', 'Sản lượng dầu thô xuất khẩu']},
-  {id: 'o_impp', row: 'B', col: 2, kind: 'oil', imp: 1, t: 'Xăng dầu thành phẩm nhập khẩu', d: ['Bổ sung nguồn cho thương mại và phân phối'],
+  {id: 'o_impp', row: 'B', col: 2, kind: 'oil', imp: 1, t: 'Xăng dầu thành phẩm nhập khẩu', d: ['Bổ sung nguồn cho phân phối'],
    tip: ['Xăng dầu thành phẩm mua từ nước ngoài', 'Do thương nhân đầu mối nhập khẩu', 'Lượng nhập khẩu thành phẩm']},
   // Dòng khí
-  {id: 'g_proc', row: 'G', col: 1, kind: 'gas', t: 'Thu gom, xử lý và vận chuyển khí', tk: ['GAS'], d: ['Đường ống dẫn khí, nhà máy xử lý khí', 'Hạ tầng khí và kinh doanh khí'],
+  {id: 'g_proc', row: 'G', col: 1, kind: 'gas', t: 'Thu gom, xử lý và vận chuyển khí', tk: ['GAS'], d: ['Đường ống, nhà máy xử lý khí', 'Hạ tầng khí và kinh doanh khí'],
    tip: ['Đường ống dẫn khí, nhà máy xử lý khí, kho LNG', 'Bán khí, LPG, condensate và phí vận chuyển khí', 'Sản lượng khí, khối lượng vận chuyển']},
-  {id: 'g_dist', row: 'G', col: 2, kind: 'gas', t: 'Phân phối khí', tk: ['GAS', 'PGD', 'CNG'], d: ['Khí đường ống · khí thấp áp', 'Khí thiên nhiên nén CNG'],
+  {id: 'g_dist', row: 'G', col: 2, kind: 'gas', t: 'Phân phối khí', tk: ['GAS', 'PGD', 'CNG'], d: ['Khí đường ống · khí thấp áp · CNG'],
    tip: ['Mạng đường ống phân phối, trạm nén CNG', 'Bán khí cho khách hàng công nghiệp, dân dụng và phương tiện', 'Sản lượng khí bán ra']},
-  {id: 'g_cust', row: 'G', col: 3, kind: 'gas', t: 'Khách hàng', d: ['Nhà máy điện khí · Sản xuất phân đạm', 'Khách hàng công nghiệp'], use: 'Doanh nghiệp tiêu thụ khí: POW · NT2 · DPM · DCM',
+  {id: 'g_cust', row: 'G', col: 3, kind: 'gas', t: 'Khách hàng', d: ['Nhà máy điện khí · đạm · công nghiệp'], use: 'Doanh nghiệp tiêu thụ khí: POW · NT2 · DPM · DCM',
    tip: ['Nhà máy điện, nhà máy đạm, khách hàng công nghiệp', 'Mua khí làm nhiên liệu hoặc nguyên liệu', 'POW, NT2, DPM, DCM là doanh nghiệp tiêu thụ khí, không khai thác khí']},
   // LNG
-  {id: 'l_imp', row: 'L', col: 0, kind: 'gas', imp: 1, t: 'LNG nhập khẩu', d: ['Khí hóa lỏng mua từ nước ngoài'],
+  {id: 'l_imp', row: 'L', col: 0, kind: 'gas', imp: 1, t: 'LNG nhập khẩu', d: ['LNG mua từ nước ngoài'],
    tip: ['Hàng LNG nhập bằng tàu chuyên dụng', 'Không đi qua khâu thu gom khí ngoài khơi', 'Lượng LNG nhập, giá LNG nhập về']},
-  {id: 'l_term', row: 'L', col: 1, kind: 'gas', t: 'Kho tiếp nhận LNG', tk: ['GAS'], d: ['Kho LNG Thị Vải', 'Tiếp nhận và lưu chứa LNG'],
+  {id: 'l_term', row: 'L', col: 1, kind: 'gas', t: 'Kho tiếp nhận LNG', tk: ['GAS'], d: ['Kho LNG Thị Vải · tiếp nhận, lưu chứa'],
    tip: ['Kho tiếp nhận LNG Thị Vải', 'Phí tiếp nhận, lưu chứa và tái hóa LNG', 'Công suất tiếp nhận, lượng LNG qua kho']},
-  {id: 'l_regas', row: 'L', col: 2, kind: 'gas', t: 'Tái hóa khí', tk: ['GAS'], d: ['Chuyển LNG về dạng khí', 'Đưa vào hệ thống phân phối khí'],
+  {id: 'l_regas', row: 'L', col: 2, kind: 'gas', t: 'Tái hóa khí', tk: ['GAS'], d: ['Chuyển LNG về dạng khí, vào hệ thống phân phối'],
    tip: ['Hệ thống tái hóa LNG', 'Phí tái hóa và bán khí', 'Lượng khí tái hóa đưa vào hệ thống']},
   {id: 'l_truck', row: 'L', col: 3, kind: 'gas', t: 'LNG lỏng bằng xe bồn', tk: ['GAS', 'CNG'], d: ['Chở từ kho tiếp nhận tới khách hàng hoặc trạm tái hóa khí'],
    tip: ['Xe bồn chở LNG, trạm tái hóa quy mô nhỏ', 'Bán LNG và dịch vụ giao nhận cho khách hàng', 'Lượng LNG giao bằng xe bồn']},
   // LPG
-  {id: 'p_src', row: 'P', col: 0, kind: 'lpg', t: 'Nguồn LPG', d: ['Nhà máy xử lý khí', 'Nhà máy lọc dầu', 'LPG nhập khẩu'],
+  {id: 'p_src', row: 'P', col: 0, kind: 'lpg', t: 'Nguồn LPG', d: ['Nhà máy xử lý khí · nhà máy lọc dầu', 'LPG nhập khẩu'],
    tip: ['LPG tách ra từ nhà máy xử lý khí, nhà máy lọc dầu hoặc nhập khẩu', 'Bán cho đơn vị kho chứa và phân phối', 'Sản lượng theo từng nguồn']},
   {id: 'p_dist', row: 'P', col: 1, kind: 'lpg', t: 'Kho chứa và phân phối LPG', tk: ['GAS', 'PGC', 'PVG'], d: ['Kho chứa, phân phối LPG'],
    tip: ['Kho chứa, đội phân phối, mạng đại lý', 'Bán LPG chai và LPG rời', 'Sản lượng LPG tiêu thụ']},
-  {id: 'p_cust', row: 'P', col: 2, kind: 'lpg', t: 'Dân dụng và công nghiệp', d: ['Hộ dân dụng · Khách hàng công nghiệp'],
+  {id: 'p_cust', row: 'P', col: 2, kind: 'lpg', t: 'Dân dụng và công nghiệp', d: ['Hộ dân dụng · khách hàng công nghiệp'],
    tip: ['Hộ dân dụng và cơ sở công nghiệp', 'Mua LPG làm nhiên liệu', 'Nhu cầu LPG theo nhóm khách hàng']},
   // Logistics
   {id: 'log', row: 'LOG', col: 'full', kind: 'svc', t: 'Vận tải và logistics dầu khí · xuyên suốt chuỗi', tk: ['PVT', 'PVP', 'GSP', 'VTO', 'VIP'],
@@ -83,34 +83,37 @@ const TIES = [['log', 'o_imp'], ['log', 'o_exp'], ['log', 'o_impp'], ['log', 'o_
 /* ---------- Dựng sơ đồ 01 ---------- */
 function drawEco(host) {
   const W = 1160, PAD = 12, LH = 14.5;
-  const colsF = [{x: 8, w: 200}, {x: 270, w: 212}, {x: 552, w: 222}, {x: 846, w: 306}];
+  const colsF = [{x: 8, w: 200}, {x: 262, w: 236}, {x: 546, w: 236}, {x: 830, w: 322}];
   const colsS = [0, 1, 2, 3].map(i => ({x: 8 + i * 289.5, w: 275}));
   // chiều cao nút theo nội dung
   N.forEach(n => {
     const col = n.col === 'full' ? {x: 8, w: 1144} : n.row === 'S' ? colsS[n.col] : colsF[n.col];
     n.x = col.x; n.w = n.cw || col.w;
     const iw = n.w - PAD * 2 - 6;
-    if (n.col === 'full') { n.h = 96; return; }
+    if (n.col === 'full') { n.h = 82; return; }
     n.tl = wrap(n.t, 13, 700, iw);
+    // mã cổ phiếu cùng dòng với tên công đoạn nếu vừa chiều ngang (gọn chiều dọc), không thì mã xuống dòng riêng
+    n.tkW = n.tk ? n.tk.reduce((s, t) => s + measure(t, 16, 800) + 14, 0) : 0;
+    n.inline = !!n.tk && n.tl.length === 1 && n.tkW + measure(n.t, 13, 700) <= iw;
     n.dl = (n.d || []).flatMap(s => wrap(s, 11.5, 400, iw));
     n.ul = n.use ? wrap(n.use, 11, 600, iw) : [];
-    n.h = 12 + (n.imp ? 14 : 0) + n.tl.length * 16 + (n.tk ? 22 : 0) + n.dl.length * LH + (n.ul.length ? n.ul.length * LH + 4 : 0) + 14;
+    n.h = 11 + (n.inline ? 21 : n.tl.length * 16 + (n.tk ? 22 : 0)) + n.dl.length * LH + (n.ul.length ? n.ul.length * LH + 3 : 0) + 11;
   });
   const by = id => N.find(n => n.id === id);
-  const rowsDef = [['S', 0], ['T', 46], ['M', 30], ['B', 36], ['G', 44], ['L', 56], ['P', 46], ['LOG', 40]];
-  let y = 6; const R = {};
+  const rowsDef = [['S', 0], ['T', 36], ['M', 24], ['B', 26], ['G', 30], ['L', 34], ['P', 40], ['LOG', 24]];
+  let y = 4; const R = {};
   rowsDef.forEach(([k, gap]) => { y += gap; const ns = N.filter(n => n.row === k); const h = Math.max(...ns.map(n => n.h)); R[k] = {y, h}; y += h; ns.forEach(n => { n.y = y - h + (h - n.h) / 2; }); });
-  const H = y + 8;
+  const H = y + 4;
   // vị trí & kích thước khối chủ mỏ
   const blk = {x: 8, y: R.T.y, w: 200, h: R.G.y + R.G.h - R.T.y + 6};
   const cx = n => n.x + n.w / 2, cy = n => n.y + n.h / 2, L = n => [n.x, cy(n)], Rr = n => [n.x + n.w, cy(n)], Tt = (n, dx = 0) => [cx(n) + dx, n.y], Bt = (n, dx = 0) => [cx(n) + dx, n.y + n.h];
   // bước trong khối chủ mỏ, canh đáy theo hàng B/G
-  const stepH = 40, kyc = R.G.y - 14;
+  const stepH = 36, kyc = R.G.y - 12;
   const steps = [{id: 'k_dis', t: 'Thăm dò và thẩm lượng'}, {id: 'k_dev', t: 'Phát triển mỏ'}, {id: 'k_pro', t: 'Khai thác dầu khí'}];
-  const gapS = 26; steps.forEach((s, i) => { s.x = blk.x + 14; s.w = blk.w - 28; s.h = stepH; s.y = kyc - stepH / 2 - (2 - i) * (stepH + gapS); });
+  const gapS = 22; steps.forEach((s, i) => { s.x = blk.x + 14; s.w = blk.w - 28; s.h = stepH; s.y = kyc - stepH / 2 - (2 - i) * (stepH + gapS); });
   const kp = steps[2];
-  const oilOut = [kp.x + kp.w, kp.y + 13], gasOut = [kp.x + kp.w, kp.y + stepH - 13];
-  const trunkX = 244, gasX = 258;
+  const oilOut = [kp.x + kp.w, kp.y + 11], gasOut = [kp.x + kp.w, kp.y + stepH - 11];
+  const trunkX = 234, gasX = 248;
   // đường nối: p = điểm, k = nhóm màu, from/to = id nút (cho hover), dash = nét đứt
   const E = [];
   const edge = (pts, k, from, to, opt = {}) => E.push({pts, k, from: [].concat(from), to: [].concat(to), ...opt});
@@ -130,13 +133,13 @@ function drawEco(host) {
   edge([Rr(lI), L(lT)], 'gas', 'l_imp', 'l_term');
   edge([Rr(lT), L(lR)], 'gas', 'l_term', 'l_regas');
   edge([Tt(lR), Bt(gD)], 'gas', 'l_regas', 'g_dist');
-  const ty = R.L.y + R.L.h + 22;
+  const ty = R.L.y + R.L.h + 16;
   edge([Bt(lT), [cx(lT), ty], [cx(lK), ty], Bt(lK)], 'gas', 'l_term', 'l_truck');
   const pS = by('p_src'), pD = by('p_dist'), pC = by('p_cust');
   edge([Rr(pS), L(pD)], 'lpg', 'p_src', 'p_dist');
   edge([Rr(pD), L(pC)], 'lpg', 'p_dist', 'p_cust');
   // nối nét đứt lớp dịch vụ → khối chủ mỏ: mỗi nút có đoạn ngắn xuống thanh ngang, thanh ngang rẽ xuống khối
-  const svcIds = ['pvd', 'pvs', 'pvb', 'pvc'], busY = R.S.y + R.S.h + 20;
+  const svcIds = ['pvd', 'pvs', 'pvb', 'pvc'], busY = R.S.y + R.S.h + 18;
   svcIds.forEach(id => { const n = by(id); edge([Bt(n), [cx(n), busY]], 'svc', id, 'blk', {dash: 1, busLine: 1}); });
   edge([[blk.x + blk.w / 2, busY], [cx(by('pvc')), busY]], 'svc', svcIds, 'blk', {dash: 1, busLine: 1});
   edge([[blk.x + blk.w / 2, busY], [blk.x + blk.w / 2, blk.y]], 'svc', svcIds, 'blk', {dash: 1, busDrop: 1});
@@ -172,20 +175,21 @@ function drawEco(host) {
     mk('rect', {x: n.x, y: n.y, width: n.w, height: n.h, rx: 9, fill: n.imp ? '#fff' : c.fill, stroke: c.line, 'stroke-width': n.imp ? 1.2 : 1.4, 'stroke-dasharray': n.imp ? '' : ''}, g);
     mk('rect', {x: n.x, y: n.y + 6, width: 4, height: n.h - 12, rx: 2, fill: c.line}, g);
     if (n.col === 'full') {
-      mk('text', {x: n.x + 20, y: n.y + 26, class: 'oc-t', fill: c.ink}, g, n.t);
-      let tx = n.x + 20; n.tk.forEach(t => { const s = mk('text', {x: tx, y: n.y + 56, class: 'oc-tk', fill: c.ink, 'data-tk': t}, g, t); tx += measure(t, 17, 800) + 22; });
-      mk('text', {x: n.x + 20, y: n.y + 78, class: 'oc-d'}, g, n.d[0]);
-      let px = n.x + 470, py = n.y + 14; n.chips.forEach(ch => { const w = measure(ch, 11.5, 600) + 22; if (px + w > n.x + n.w - 14) { px = n.x + 470; py += 30; }
+      mk('text', {x: n.x + 20, y: n.y + 25, class: 'oc-t', fill: c.ink}, g, n.t);
+      let tx = n.x + 20; n.tk.forEach(t => { mk('text', {x: tx, y: n.y + 54, class: 'oc-tk', fill: c.ink, 'data-tk': t}, g, t); tx += measure(t, 16, 800) + 20; });
+      mk('text', {x: n.x + 20, y: n.y + 71, class: 'oc-d'}, g, n.d[0]);
+      let px = n.x + 470, py = n.y + 12; n.chips.forEach(ch => { const w = measure(ch, 11.5, 600) + 22; if (px + w > n.x + n.w - 14) { px = n.x + 470; py += 28; }
         mk('rect', {x: px, y: py, width: w, height: 22, rx: 11, fill: '#fff', stroke: c.line, 'stroke-width': 1}, g); mk('text', {x: px + w / 2, y: py + 15, 'text-anchor': 'middle', class: 'oc-chip'}, g, ch); px += w + 8; });
-      mk('text', {x: n.x + 470, y: n.y + n.h - 14, class: 'oc-note'}, g, n.note);
+      mk('text', {x: n.x + 470, y: n.y + 58, class: 'oc-note'}, g, n.note);
       return;
     }
-    let ty = n.y + 12;
-    if (n.imp) { mk('text', {x: n.x + PAD + 6, y: ty + 9, class: 'oc-imp'}, g, 'NHẬP KHẨU'); ty += 14; }
-    n.tl.forEach((ln, i) => mk('text', {x: n.x + PAD + 6, y: ty + 12 + i * 16, class: 'oc-t', fill: c.ink === C.svc.ink ? '#2d3652' : '#1c2340'}, g, ln)); ty += n.tl.length * 16;
-    if (n.tk) { let tx = n.x + PAD + 6; n.tk.forEach(t => { mk('text', {x: tx, y: ty + 17, class: 'oc-tk', fill: c.ink, 'data-tk': t}, g, t); tx += measure(t, 16, 800) + 14; }); ty += 22; }
-    n.dl.forEach((ln, i) => mk('text', {x: n.x + PAD + 6, y: ty + 12 + i * LH, class: 'oc-d'}, g, ln)); ty += n.dl.length * LH;
-    n.ul.forEach((ln, i) => mk('text', {x: n.x + PAD + 6, y: ty + 16 + i * LH, class: 'oc-use'}, g, ln));
+    let ty = n.y + 11; const x0 = n.x + PAD + 6, tcol = c.ink === C.svc.ink ? '#2d3652' : '#1c2340';
+    if (n.inline) { let tx = x0; n.tk.forEach(t => { mk('text', {x: tx, y: ty + 16, class: 'oc-tk', fill: c.ink, 'data-tk': t}, g, t); tx += measure(t, 16, 800) + 14; });
+      mk('text', {x: tx + 2, y: ty + 15, class: 'oc-t', fill: tcol}, g, n.t); ty += 21; }
+    else { n.tl.forEach((ln, i) => mk('text', {x: x0, y: ty + 12 + i * 16, class: 'oc-t', fill: tcol}, g, ln)); ty += n.tl.length * 16;
+      if (n.tk) { let tx = x0; n.tk.forEach(t => { mk('text', {x: tx, y: ty + 17, class: 'oc-tk', fill: c.ink, 'data-tk': t}, g, t); tx += measure(t, 16, 800) + 14; }); ty += 22; } }
+    n.dl.forEach((ln, i) => mk('text', {x: x0, y: ty + 12 + i * LH, class: 'oc-d'}, g, ln)); ty += n.dl.length * LH;
+    n.ul.forEach((ln, i) => mk('text', {x: x0, y: ty + 14 + i * LH, class: 'oc-use'}, g, ln));
   });
   // đường nối vẽ sau nút để mũi tên không bị nút che, nhưng nằm dưới nhãn: chèn trước nhóm nút
   E.forEach((e, i) => { e.i = i;
@@ -277,10 +281,10 @@ function style() {
   if (document.getElementById('oc-style')) return; const st = document.createElement('style'); st.id = 'oc-style';
   st.textContent = `
 .oc-host{position:relative}
-.oc-leg{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:2px 0 10px;font:600 12px ${FONT};color:#3d4764}
+.oc-leg{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin:0 0 6px;font:600 12px ${FONT};color:#3d4764}
 .oc-leg span{display:inline-flex;align-items:center;gap:6px}.oc-leg i{display:inline-block;width:22px;height:0;border-top:3px solid}
 .oc-leg i.d{border-top:2px dashed #6B7691;width:20px}.oc-leg i.im{width:14px;height:10px;border:1.4px solid #6B7691;border-radius:3px;background:#fff}
-.oc-scroll{overflow-x:auto;max-width:100%}.oc-scroll>.oc-svg{display:block;width:100%!important;min-width:1040px!important;max-width:none!important;height:auto}
+.oc-scroll{overflow-x:auto;max-width:100%}.oc-scroll>.oc-svg{display:block;width:100%!important;min-width:1040px!important;max-width:none!important;height:auto;max-height:max(82vh,680px)}
 .oc-svg text{font-family:${FONT}}
 .oc-svg .oc-t{font-size:13px;font-weight:700}.oc-svg .oc-d{font-size:11.5px;fill:#566079}.oc-svg .oc-tk{font-size:16px;font-weight:800;letter-spacing:.02em;cursor:pointer}
 .oc-svg .oc-own{font-size:13px;font-weight:700;fill:#2d3652}.oc-svg .oc-st{font-size:12px;font-weight:600;fill:#2d3652}.oc-svg .oc-use{font-size:11px;font-weight:600;fill:#12807F}
@@ -329,7 +333,7 @@ function mount() {
   const go = () => {
     if (eco && !eco.dataset.done) { eco.dataset.done = '1'; eco.classList.add('oc-host');
       const leg = document.createElement('div'); leg.className = 'oc-leg';
-      leg.innerHTML = `<span><i style="border-color:#1D2678"></i>Dòng dầu</span><span><i style="border-color:#1B9A98"></i>Dòng khí · LNG</span><span><i style="border-color:#B07D00"></i>LPG</span><span><i style="border-color:#6B7691"></i>Dịch vụ, logistics</span><span><i class="d"></i>Quan hệ cung cấp dịch vụ</span><span><i class="im"></i>Nguồn nhập khẩu</span><span style="font-weight:500;color:#6b7691">Rê chuột vào mắt xích hoặc mã cổ phiếu để xem các đường nối liên quan</span>`;
+      leg.innerHTML = `<span><i style="border-color:#1D2678"></i>Dòng dầu</span><span><i style="border-color:#1B9A98"></i>Dòng khí · LNG</span><span><i style="border-color:#B07D00"></i>LPG</span><span><i style="border-color:#6B7691"></i>Dịch vụ, logistics</span><span><i class="d"></i>Quan hệ cung cấp dịch vụ</span><span><i class="im"></i>Nguồn nhập khẩu</span>`;
       const sc = document.createElement('div'); sc.className = 'oc-scroll'; eco.append(leg, sc);
       const r = drawEco(eco); sc.append(r.svg);
       const src = document.createElement('div'); src.className = 'oc-src'; src.textContent = 'Nguồn: công bố thông tin, báo cáo thường niên của doanh nghiệp; FinSuccess tổng hợp'; eco.append(src); }
