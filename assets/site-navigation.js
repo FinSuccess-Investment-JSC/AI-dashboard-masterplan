@@ -291,6 +291,7 @@
   }
   // Ngày hiển thị dd/mm/yyyy (rule §3).
   function dmy(root) {
+    if (!root || !document.body) return;
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode: n => n.parentElement.closest('script,style,code,pre,textarea,select') ? 2 : (/\d{4}-\d{2}-\d{2}/.test(n.nodeValue) ? 1 : 2)});
     const list = []; while (w.nextNode()) list.push(w.currentNode);
     list.forEach(n => { n.nodeValue = n.nodeValue.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g, '$3/$2/$1'); });
