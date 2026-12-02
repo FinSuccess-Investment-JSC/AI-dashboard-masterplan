@@ -515,13 +515,22 @@ function leadCtrSeg() {
   const y = seg[0][1].y, tot = seg.reduce((a, [, x]) => a + (x.y === y ? x.v : 0), 0), d = seg.filter(([, x]) => fin(x.pv)).map(([n, x]) => [n, x.v - x.pv]).sort((a, b) => b[1] - a[1]);
   return `CTR năm ${y} (số theo mảng do CTR công bố): ${seg.map(([n, x]) => `${n} ${nf(x.v, 0)} tỷ (${nf(x.v / tot * 100, 0)}%)`).join(', ')}.${d.length ? ` Tăng so ${+y - 1} chủ yếu từ ${d.slice(0, 2).map(([n, v]) => `${n} ${sg(v, 0)} tỷ`).join(', ')}.` : ''} Doanh thu hạ tầng chia số trạm sở hữu cuối năm là chỉ số tham chiếu (tử số: doanh thu mảng cho thuê cả năm; mẫu số: trạm sở hữu cuối năm).`;
 }
-// Chính sách (03/12/2026): khuôn Điện — 2 nhóm, 6 module, mỗi module một chart; dữ liệu data/telecom/cs.json → app/telecom-policy.js.
+const DOC_GROUP = d => /65\/2025|Starlink|3168/.test(d) ? 'license' : /1132|193\/2025|2G/.test(d) ? 'roadmap' : 'market';
 function policyPane(p) {
   { const ds = [...(T.policy || []).map(x => x.issued || x.date), ...(T.spectrum || []).map(x => x.date), ...FG.filter(x => x.operator === 'Toàn quốc').map(x => x.date)].filter(d => d && d <= TODAY).sort();
     if (ds.length) p._asof = dmy(ds.at(-1)); }
-  const host = el('div', 'vt-policy-host'); p.append(host);
-  const mount = () => window.TelecomPolicy && window.TelecomPolicy.build(host);
-  if (!mount()) queue.push(mount);
+  const sp = T.spectrum || [];
+  const c1 = tableCard('vt-pol-spectrum', 'Đấu giá, cấp phép và phí tần số', ['Ngày', 'Băng tần', 'Doanh nghiệp', 'Giá trúng (tỷ đ)', 'Giá khởi điểm (tỷ đ)', 'Thời hạn', 'Nghĩa vụ'], sp.map(x => [dmy(x.date), esc(x.band), esc(x.winner), nf(x.price_bn_vnd, 1), nf(x.reserve_bn_vnd, 1), fin(x.term_years) ? x.term_years + ' năm' : '—', esc(x.obligation)]), sp.map(x => x.src));
+  const ST = {'in effect': 'Đã hiệu lực', draft: 'Dự thảo', plan: 'Kế hoạch'};
+  const docTable = (id, title, g) => { const r = [...(T.policy || [])].filter(x => DOC_GROUP(x.doc) === g).sort((a, b) => b.date.localeCompare(a.date));
+    return tableCard(id, title, ['Văn bản', 'Nội dung', 'Tác động đến hoạt động kinh doanh', 'Ban hành', 'Hiệu lực', 'Mốc nguồn ghi', 'Trạng thái'], r.map(x => [esc(x.doc), `<b>${esc(x.title)}</b>`, esc(x.effect), x.issued ? dmy(x.issued) : '—', x.effective ? dmy(x.effective) : '—', dmy(x.date), ST[x.status] || esc(x.status)]), r.map(x => x.src), 'Ngày ban hành, hiệu lực chỉ ghi khi văn bản nguồn nêu rõ'); };
+  const g2 = FG.filter(x => x.operator === 'Toàn quốc').sort((a, b) => a.date.localeCompare(b.date));
+  const c3 = tableCard('vt-pol-roadmap', 'Mốc toàn quốc: 5G và dừng 2G', ['Ngày', 'Giá trị', 'Nội dung', 'Loại'], g2.map(x => [dmy(x.date), fin(x.value) ? `${nf(x.value, x.value < 100 ? 1 : 0)} ${esc(x.unit)}` : '—', esc(x.text), x.status === 'target' ? 'Mục tiêu' : 'Thực tế']), g2.map(x => x.src));
+  stages(p, 'mt2', 'policy', [
+    ['license', 'Cấp phép', 'Cấp phép & phổ tần', [qpanel('5.1', 'Nhà mạng trả bao nhiêu cho tần số, kèm nghĩa vụ gì?', [c1, docTable('vt-pol-docs-license', 'Văn bản về tần số và cấp phép', 'license')], 'Biến số kinh doanh: <b>giá trúng đấu giá</b> là chi phí quyền sử dụng tần số trong thời hạn giấy phép; <b>CAPEX thực hiện nghĩa vụ</b> (xây trạm, phủ xã) là khoản riêng, nhà mạng chưa công bố số. Mốc và biến số cần theo dõi ở ' + go('Triển vọng', 'mt1:outlook') + '; diễn biến mới ở ' + go('Chủ đề nóng', 'mt7'))]],
+    ['roadmap', 'Lộ trình', 'Lộ trình & nghĩa vụ triển khai', [qpanel('5.2', 'Lộ trình 5G, dừng 2G và nghĩa vụ hạ tầng đang ở đâu?', [c3, docTable('vt-pol-docs-roadmap', 'Văn bản về lộ trình và nghĩa vụ triển khai', 'roadmap')], `Nghĩa vụ đo theo các tiêu chí khác nhau: <b>số trạm/BTS</b> (≥3.000 trạm 5G sau 2 năm với băng 5G; ≥5.500 BTS sau 2 năm với 900 MHz), <b>tỷ lệ xã có sóng</b> (900 MHz: 60% sau 2 năm, 100% sau 4 năm), <b>tỷ lệ dân số được phủ</b> (mục tiêu 99% năm 2030). Bảng văn bản tách ngày ban hành, ngày hiệu lực và mốc nguồn ghi; kỳ mục tiêu và hạn nghĩa vụ ở ${go('Triển vọng', 'mt1:outlook')}. ${go('Tiến độ 5G theo nhà mạng', 'mt2:mobile:network')}`)]],
+    ['market', 'Thị trường', 'Quy định về giá cước & cạnh tranh', [qpanel('5.3', 'Văn bản nào thay đổi luật chơi về giá, cạnh tranh và sở hữu?', [docTable('vt-pol-docs', 'Văn bản về thị trường, giá cước và sở hữu', 'market')], `Biến số kinh doanh: Luật Viễn thông 2023 cho phép Bộ hướng dẫn giá thuê hạ tầng kỹ thuật thụ động và yêu cầu chung cư bảo đảm tối thiểu 2 nhà mạng (tác động giá thuê hạ tầng, cạnh tranh tại tòa nhà); xác thực sinh trắc thuê bao (2026) tác động số SIM ghi nhận. Dự thảo chuyển quyền đại diện vốn VNPT về Bộ KH&CN chỉ có hiệu lực khi Chính phủ ban hành nghị định sửa Nghị định 55/2025 — văn bản cần kiểm tra tiếp.`)]]
+  ]);
 }
 // Danh mục bộ dữ liệu & phương pháp cập nhật (cuối Bức tranh ngành) bỏ 26/11/2026 theo yêu cầu người dùng.
 /* ================= Tài chính ngành ================= */
