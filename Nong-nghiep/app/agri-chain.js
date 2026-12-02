@@ -1,10 +1,11 @@
 /* Chuỗi giá trị nông nghiệp Việt Nam (Nông nghiệp › Tổng quan › Bản đồ ngành).
-   02/12/2026 thiết kế lại: bỏ ma trận lớn 9 nông sản × 5 cột, thay bằng 3 lớp
-     1. Overview toàn ngành: Đầu vào chung → 4 công đoạn + hạ tầng hỗ trợ (không chi tiết từng cây).
-     2. Thẻ nông sản (CommodityCard): số liệu năm gần nhất, bấm để mở chuỗi giá trị riêng (mỗi lần chỉ mở 1).
-     3. Chuỗi chi tiết (ValueChainDetail): 4 công đoạn + cột Doanh nghiệp niêm yết, mũi tên nối, phụ phẩm là dòng phụ.
-   Chế độ: Tổng quan · Theo doanh nghiệp (BusinessExposureMap: mã × công đoạn) · Theo biến số (DriverPanel: 3–5 biến/nông sản,
-   chọn kịch bản để xem tác động + / − / ± theo công đoạn).
+   02/12/2026 (lần 2) – Commodity Selector + Dynamic Value Chain, thay cơ chế thẻ bấm mở:
+     · dải nhỏ Đầu vào chung
+     · CommoditySelector: 9 nút nông sản luôn hiện trên một hàng, 1 click là đổi
+     · một vùng nội dung cố định (biến trạng thái duy nhất selectedCommodity): CommodityKPIStrip → DynamicValueChain
+       (4 công đoạn, mã cổ phiếu ngay tại công đoạn tham gia = CompanyTickerChips, nhánh nhập khẩu / phụ phẩm theo từng cây)
+     · dải Hạ tầng hỗ trợ (một lần cho cả section).
+   Hai chế độ Theo doanh nghiệp (BusinessExposureMap) và Theo biến số (DriverPanel) giữ nguyên.
    Dữ liệu: window.AGRI_CHAIN (app/agri-chain-data.js, mỗi nông sản là một object) + số liệu window.AGRI_DATA. Số thiếu thì bỏ dòng. */
 (() => {
 'use strict';
@@ -63,13 +64,13 @@ function ytd(key) {
   return {v: a, y: fin(a) && b ? (a / b - 1) * 100 : null, label: `${M}T/${Y}`, last};
 }
 const bench = b => { if (!b || !S[b[0]]) return null; const r = S[b[0]].records.at(-1); return {v: r.value, u: S[b[0]].unit, d: r.date, n: b[1]}; };
-// Các dòng số của một nông sản: [nhãn, giá trị, biến động, kỳ/ghi chú, nguồn]. Không có số thì bỏ dòng.
+// Các KPI của một nông sản: nhãn, kỳ, giá trị, đơn vị, YoY, nguồn. Không có số thì bỏ, không placeholder.
 function metrics(c) {
   const p = prodKpi(c.kpi.prod), x = c.kpi.exp && ytd(c.kpi.exp), m = c.kpi.imp && ytd(c.kpi.imp), b = bench(c.kpi.bench), out = [];
-  if (p && fin(p.v)) out.push({l: `Sản lượng ${c.kpi.prod.product !== c.name ? c.kpi.prod.product.toLowerCase() + ' ' : ''}${p.p || ''}`, v: nf(p.v / 1e6, 2) + ' tr.tấn', y: p.y, src: p.src || 'Cục Thống kê'});
-  if (x && fin(x.v)) out.push({l: `Xuất khẩu ${x.label}`, v: nf(x.v, 0) + ' tr.USD', y: x.y, src: 'Cục Hải quan, lũy kế so cùng kỳ'});
-  if (m && fin(m.v)) out.push({l: `Nhập khẩu ${m.label}`, v: nf(m.v, 0) + ' tr.USD', y: m.y, src: 'Cục Hải quan, nguyên liệu nhập'});
-  if (b && fin(b.v)) out.push({l: `${b.n.split(' (')[0]} ${mL(b.d)}`, v: nf(b.v, b.v < 20 ? 2 : 0) + ' ' + b.u.replace('USD/', '$/'), y: null, src: b.n + ', bình quân tháng'});
+  if (p && fin(p.v)) out.push({l: 'Sản lượng' + (c.kpi.prod.product !== c.name ? ' ' + c.kpi.prod.product.toLowerCase() : ''), p: p.p || '', v: nf(p.v / 1e6, 2), u: 'tr.tấn', y: p.y, src: p.src || 'Cục Thống kê'});
+  if (x && fin(x.v)) out.push({l: 'Xuất khẩu', p: x.label, v: nf(x.v, 0), u: 'tr.USD', y: x.y, src: 'Cục Hải quan, lũy kế so cùng kỳ'});
+  if (m && fin(m.v)) out.push({l: 'Nhập khẩu', p: m.label, v: nf(m.v, 0), u: 'tr.USD', y: m.y, src: 'Cục Hải quan, nguyên liệu nhập'});
+  if (b && fin(b.v)) out.push({l: b.n.split(' (')[0], p: mL(b.d), v: nf(b.v, b.v < 20 ? 2 : 0), u: b.u.replace('USD/', '$/'), y: null, src: b.n + ', bình quân tháng'});
   return out;
 }
 const yoyCls = y => fin(y) ? (y > 0 ? 'up' : y < 0 ? 'dn' : '') : '';
@@ -82,16 +83,17 @@ const allTk = [...new Set(CH.commodities.flatMap(tkOf).concat(CH.inputs.flatMap(
 const finTk = new Set((window.AGRI_FIN?.companies || []).map(c => c.ticker));
 const tkLink = t => finTk.has(t) ? `?sub=listed&tk=${t}#mt14` : (CH.companies[t]?.dash || '');
 const floorTxt = c => c.floor ? `${c.floor}${c.floor === 'UPCOM' ? ' · đăng ký giao dịch' : ' · niêm yết'}${c.status ? ' · ' + c.status : ''}` : '';
-// Chip mã: tooltip = tên + sàn + vai trò; dải 4 chấm = công đoạn tham gia trong nông sản đang xem.
-function chip(t, c, extra = '') {
+// CompanyTickerChips: mã tại một công đoạn; tooltip = tên + sàn + mọi công đoạn mã đó tham gia trong nông sản này.
+function chip(t, c) {
   const co = CH.companies[t] || {}, roles = c ? rolesOf(c, t) : [], inp = inputsOf(t);
   const role = [...inp.map(i => 'Đầu vào: ' + i.name), ...roles.map(s => s.short)].join(' · ');
-  const dots = c ? `<span class="ac-dots" aria-hidden="true">${ST.map(s => `<i style="--c:${s.color}"${roles.includes(s) ? ' class="on"' : ''}></i>`).join('')}</span>` : '';
-  return `<button type="button" class="ac-tk${st.tk === t && st.mode === 'company' ? ' on' : ''}${extra}" data-tk="${t}" data-tip-h="${esc(t + ' · ' + (co.name || ''))}" data-tip="${esc(floorTxt(co))}${role ? '&#10;Vai trò: ' + esc(role) : ''}"><b>${t}</b>${co.floor === 'UPCOM' || co.status ? `<em>${esc(co.status || 'UPCoM')}</em>` : ''}${dots}</button>`;
+  return `<button type="button" class="ac-tk${st.tk === t && st.mode === 'company' ? ' on' : ''}" data-tk="${t}" data-tip-h="${esc(t + ' · ' + (co.name || ''))}" data-tip="${esc(floorTxt(co))}${role ? '&#10;Tham gia: ' + esc(role) : ''}"><b>${t}</b>${co.floor === 'UPCOM' || co.status ? `<em>${esc(co.status || 'UPCoM')}</em>` : ''}</button>`;
 }
+const CompanyTickerChips = (c, sid) => { const t = c.stages[sid].tk; return t.length ? `<div class="ac-tks">${t.map(x => chip(x, c)).join('')}</div>` : ''; };
 
 /* ---------- trạng thái ---------- */
-const st = {mode: 'overview', open: CH.commodities[0].id, tk: '', drv: '', flt: ''};
+const st = {mode: 'overview', selectedCommodity: CH.commodities[0].id, tk: '', drv: '', flt: ''};
+const cur = () => CH.commodities.find(c => c.id === st.selectedCommodity) || CH.commodities[0];
 const impactOf = (c, d) => (c.impact && c.impact[d]) || CH.impactDefault[d];
 
 function bar() {
@@ -106,45 +108,52 @@ function bar() {
   return el('div', 'ac-bar', `<div class="ac-modes" role="tablist" aria-label="Chế độ xem">${[['overview', 'Tổng quan'], ['company', 'Theo doanh nghiệp'], ['driver', 'Theo biến số']].map(([k, t]) => `<button type="button" role="tab" data-mode="${k}" aria-selected="${st.mode === k}">${t}</button>`).join('')}</div>${ctl}<span class="ac-legend">${legend}</span>`);
 }
 
-/* ---------- Lớp 1: overview toàn ngành ---------- */
-function overviewFlow() {
-  const inputs = CH.inputs.map(i => `<${i.link ? `a href="${i.link[1]}"` : 'span'} class="ac-oi" data-tip-h="${esc(i.name)}" data-tip="${esc(i.note)}${i.tk.length ? '&#10;Mã niêm yết: ' + i.tk.join(', ') : i.who ? '&#10;' + esc(i.who) : ''}">${icon(i.icon, 15)}${esc(i.name)}</${i.link ? 'a' : 'span'}>`).join('');
-  const stages = ST.map((s, i) => `<div class="ac-on" style="--c:${s.color}" tabindex="0" data-tip-h="Cơ chế kinh tế" data-tip="${esc(s.econ)}"><span class="ac-onum">0${i + 1}</span><b>${esc(s.name)}</b><small>${esc(s.brief || '')}</small></div>`);
-  return el('div', 'ac-ov', `<div class="ac-flow">
-      <div class="ac-on ac-on-in" style="--c:${INP.color}"><span class="ac-onum">00</span><b>${INP.name}</b><div class="ac-ois">${inputs}</div></div>
-      ${stages.map(h => '<span class="ac-far" aria-hidden="true"></span>' + h).join('')}
-    </div>
-    <div class="ac-sup"><span class="ac-sup-h">${icon('building', 15)}Hạ tầng hỗ trợ toàn chuỗi</span>${CH.support.map(s => `<${s.link ? `a href="${s.link[1]}"` : 'span'} class="ac-sp">${icon(s.icon, 14)}${esc(s.name)}</${s.link ? 'a' : 'span'}>`).join('')}</div>`);
+/* ---------- Tổng quan ---------- */
+const inputStrip = () => el('div', 'ac-strip ac-strip-in', `<span class="ac-strip-h">${icon('seed', 15)}Đầu vào chung</span>${CH.inputs.map(i => `<${i.link ? `a href="${i.link[1]}"` : 'span'} class="ac-sp" tabindex="0" data-tip-h="${esc(i.name)}" data-tip="${esc(i.note)}${i.tk.length ? '&#10;Mã niêm yết: ' + i.tk.join(', ') : i.who ? '&#10;' + esc(i.who) : ''}">${icon(i.icon, 14)}${esc(i.name)}</${i.link ? 'a' : 'span'}>`).join('')}`);
+const supportStrip = () => el('div', 'ac-strip ac-strip-sup', `<span class="ac-strip-h">${icon('building', 15)}Hạ tầng hỗ trợ</span>${CH.support.map(s => `<${s.link ? `a href="${s.link[1]}"` : 'span'} class="ac-sp">${icon(s.icon, 14)}${esc(s.name)}</${s.link ? 'a' : 'span'}>`).join('')}`);
+function CommoditySelector() {
+  const s = el('div', 'ac-selr');
+  s.setAttribute('role', 'tablist'); s.setAttribute('aria-label', 'Chọn nông sản');
+  s.innerHTML = CH.commodities.map(c => { const on = c.id === st.selectedCommodity;
+    return `<button type="button" role="tab" class="ac-cbtn" data-c="${c.id}" aria-selected="${on}" aria-controls="ac-dyn" tabindex="${on ? 0 : -1}">${icon(c.icon, 20)}<span>${esc(c.name)}</span></button>`; }).join('');
+  return s;
 }
-
-/* ---------- Lớp 2: thẻ nông sản ---------- */
-function commodityCard(c) {
-  const ms = metrics(c).slice(0, 3), n = tkOf(c).length, open = st.open === c.id;
-  return `<button type="button" class="ac-card${open ? ' open' : ''}" data-open="${c.id}" aria-expanded="${open}" aria-controls="ac-panel">
-    <span class="ac-ch">${icon(c.icon, 24)}<span><b>${esc(c.name)}</b><small>${esc(c.group || '')}${n ? ` · ${n} mã niêm yết` : ''}</small></span></span>
-    <span class="ac-cm">${ms.map(m => `<span class="ac-m" data-tip-h="${esc(m.l)}" data-tip="Nguồn: ${esc(m.src)}"><span>${esc(m.l)}</span><b>${m.v}</b>${fin(m.y) ? `<em class="${yoyCls(m.y)}">${sg(m.y)}%</em>` : '<em></em>'}</span>`).join('')}</span>
-    <span class="ac-cf">${open ? 'Thu gọn chuỗi giá trị' : 'Xem chuỗi giá trị'}<i aria-hidden="true">${open ? '▴' : '▾'}</i></span>
-  </button>`;
+function CommodityKPIStrip(c) {
+  const ms = metrics(c);
+  return `<div class="ac-kpis"><div class="ac-kh">${icon(c.icon, 26)}<span><b>${esc(c.name)}</b><small>${esc(c.group || '')}</small></span></div>${ms.map(m => `<div class="ac-kpi" data-tip-h="${esc(m.l + ' ' + m.p)}" data-tip="Nguồn: ${esc(m.src)}"><small>${esc(m.l)} · ${esc(m.p)}</small><b>${m.v}<i>${esc(m.u)}</i></b>${fin(m.y) ? `<em class="${yoyCls(m.y)}">${sg(m.y)}% so cùng kỳ</em>` : ''}</div>`).join('')}</div>`;
 }
-
-/* ---------- Lớp 3: chuỗi giá trị chi tiết của 1 nông sản ---------- */
-function valueChainDetail(c) {
-  const stageCard = (s, i) => {
+// Nhánh vào (nguyên liệu nhập khẩu) và nhánh ra (phụ phẩm) đặt đúng cột công đoạn của từng nông sản.
+function DynamicValueChain(c) {
+  const col = sid => SID.indexOf(sid) * 2 + 1;
+  const imp = (c.importBranch || []).map(b => `<div class="ac-br ac-br-in" style="grid-column:${col(b.to)}" data-s="${b.to}"><small>Nhập khẩu</small>${esc(b.text)}</div>`).join('');
+  const stage = (s, i) => {
     const x = c.stages[s.id], items = s.id === 'process' && c.products.length ? c.products : x.steps;
-    const by = s.id === 'process' && c.byproducts.length ? `<div class="ac-by"><small>Phụ phẩm</small>${c.byproducts.map(b => `<span data-tip-h="${esc(b[0])}" data-tip="${esc(b[1])}">${esc(b[0])}</span>`).join('')}</div>` : '';
-    return `<div class="ac-dc" style="--c:${s.color}"><div class="ac-dh"><span>0${i + 1}</span>${esc(s.name)}</div><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${by}</div>`;
+    return `<div class="ac-stg" style="--c:${s.color}" data-s="${s.id}" tabindex="0" data-tip-h="${esc(s.name)} · cơ chế kinh tế" data-tip="${esc(s.econ)}"><div class="ac-dh"><span>0${i + 1}</span>${esc(s.name)}</div><ul>${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>${CompanyTickerChips(c, s.id)}</div>`;
   };
-  const tks = tkOf(c);
-  const dn = `<div class="ac-dc ac-dn"><div class="ac-dh"><span>05</span>Doanh nghiệp niêm yết tham gia</div>${tks.length
-    ? `<div class="ac-tks">${tks.map(t => chip(t, c)).join('')}</div><div class="ac-dkey">${ST.map(s => `<span style="--c:${s.color}"><i></i>${esc(s.short)}</span>`).join('')}</div>`
-    : '<p class="ac-none">Chưa có doanh nghiệp niêm yết nổi bật</p>'}</div>`;
+  const by = c.byproducts.length ? `<div class="ac-br ac-br-out" style="grid-column:${col('process')}" data-s="process"><small>Phụ phẩm</small>${c.byproducts.map(b => `<span>${esc(b[0])} <i>→ ${esc(b[1])}</i></span>`).join('')}</div>` : '';
+  return `<div class="ac-chain">${imp ? `<div class="ac-brow">${imp}</div>` : ''}<div class="ac-flow2">${ST.map(stage).join('<span class="ac-dar" aria-hidden="true"></span>')}</div>${by ? `<div class="ac-brow">${by}</div>` : ''}</div>`;
+}
+function panelBody(c) {
   const ms = metrics(c), srcs = [...new Set(ms.map(m => m.src.split(',')[0]))];
-  const p = el('div', 'ac-panel', `<div class="ac-ph">${icon(c.icon, 20)}<b>${esc(c.name)}</b><span>Chuỗi giá trị</span><button type="button" class="ac-x" data-open="${c.id}" aria-label="Đóng">×</button></div>
-    <div class="ac-dflow">${ST.map(stageCard).join('<span class="ac-dar" aria-hidden="true"></span>')}<span class="ac-dar ac-dar-dn" aria-hidden="true"></span>${dn}</div>
-    <div class="ac-dfoot"><span class="ac-kd"><small>Biến số chính</small>${c.drivers.slice(0, 5).map(t => `<span>${esc(t)}</span>`).join('')}</span>${c.link ? `<a href="${c.link[1]}">${esc(c.link[0])} →</a>` : ''}</div>
-    <div class="ac-src">Nguồn: ${srcs.length ? esc(srcs.join('; ')) + '; ' : ''}doanh nghiệp theo BCTC, báo cáo thường niên${c.note ? ` · <span data-tip-h="Ghi chú" data-tip="${esc(c.note)}" tabindex="0" class="ac-i">ⓘ</span>` : ''}</div>`);
-  p.id = 'ac-panel'; p.setAttribute('role', 'region'); p.setAttribute('aria-label', 'Chuỗi giá trị ' + c.name);
-  return p;
+  return `${CommodityKPIStrip(c)}${DynamicValueChain(c)}
+    <div class="ac-dfoot"><span class="ac-kd"><small>Biến số chính</small>${c.drivers.slice(0, 5).map(t => `<span>${esc(t)}</span>`).join('')}</span>${tkOf(c).length ? '' : '<span class="ac-none">Chưa có doanh nghiệp niêm yết nổi bật</span>'}${c.link ? `<a href="${c.link[1]}">${esc(c.link[0])} →</a>` : ''}</div>
+    <div class="ac-src">Nguồn: ${srcs.length ? esc(srcs.join('; ')) + '; ' : ''}doanh nghiệp theo BCTC, báo cáo thường niên${c.note ? ` · <span data-tip-h="Ghi chú" data-tip="${esc(c.note)}" tabindex="0" class="ac-i">ⓘ</span>` : ''}</div>`;
+}
+let dyn = null;
+// Giữ chiều cao vùng nội dung bằng nông sản cao nhất → đổi cây không làm trang nhảy.
+function lockHeight() {
+  if (!dyn || !dyn.offsetWidth) return;
+  const probe = el('div', 'ac-dyn'); probe.style.cssText = `position:absolute;visibility:hidden;left:-99999px;top:0;width:${dyn.offsetWidth}px;min-height:0`;
+  dyn.parentNode.append(probe);
+  let h = 0; CH.commodities.forEach(c => { probe.innerHTML = panelBody(c); h = Math.max(h, probe.offsetHeight); });
+  probe.remove(); dyn.style.minHeight = h + 'px';
+}
+function showCommodity(id, focus) {
+  st.selectedCommodity = id;
+  const host = dyn?.closest('.ac'); if (!host) return;
+  host.querySelectorAll('.ac-cbtn').forEach(b => { const on = b.dataset.c === id; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+  dyn.innerHTML = panelBody(cur());
+  dyn.classList.remove('ac-fade'); void dyn.offsetWidth; dyn.classList.add('ac-fade');
 }
 
 /* ---------- Theo doanh nghiệp: Business Exposure Map ---------- */
@@ -191,35 +200,21 @@ function driverPanel() {
 }
 
 /* ---------- vẽ ---------- */
-let grid = null;
-function placePanel() {
-  if (!grid) return;
-  const panel = grid.querySelector('.ac-panel'); if (!panel) return;
-  panel.remove();
-  const cards = [...grid.querySelectorAll('.ac-card')], i = cards.findIndex(x => x.dataset.open === st.open);
-  if (i < 0) return;
-  let last = i; const top = cards[i].offsetTop;
-  while (cards[last + 1] && cards[last + 1].offsetTop === top) last++;
-  cards[last].after(panel);
-}
-function render(host, focusPanel) {
-  const box = el('div', 'ac ac-v2');
+function render(host) {
+  const box = el('div', 'ac ac-v3');
   box.append(bar());
-  grid = null;
+  dyn = null;
   if (st.mode === 'overview') {
-    box.append(overviewFlow());
-    grid = el('div', 'ac-cards');
-    grid.innerHTML = CH.commodities.map(commodityCard).join('');
-    const c = CH.commodities.find(x => x.id === st.open);
-    if (c) grid.append(valueChainDetail(c));
-    box.append(grid);
+    box.append(inputStrip(), CommoditySelector());
+    dyn = el('div', 'ac-dyn'); dyn.id = 'ac-dyn'; dyn.setAttribute('role', 'tabpanel'); dyn.setAttribute('aria-live', 'polite');
+    dyn.innerHTML = panelBody(cur());
+    box.append(dyn, supportStrip());
   } else if (st.mode === 'company') box.append(exposureMap());
   else box.append(driverPanel());
   host.replaceChildren(box);
-  placePanel();
-  if (focusPanel) { const p = host.querySelector('.ac-panel'); if (p) { const r = p.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight - 120) p.scrollIntoView({block: 'nearest', behavior: 'smooth'}); } }
+  lockHeight();
 }
-// Tooltip chung cho [data-tip]: tên DN + vai trò, cơ chế kinh tế công đoạn, nguồn số liệu, phụ phẩm.
+// Tooltip chung cho [data-tip]: tên DN + vai trò, cơ chế kinh tế công đoạn, nguồn số liệu.
 function tips(host) {
   let tip = null;
   const show = e => { const h = e.target.closest('[data-tip],[data-tip-h]'); if (!h || !host.contains(h)) return; tip?.remove();
@@ -228,27 +223,48 @@ function tips(host) {
   const hide = () => { tip?.remove(); tip = null; };
   host.addEventListener('mouseover', show); host.addEventListener('focusin', show); host.addEventListener('mouseout', hide); host.addEventListener('focusout', hide);
 }
+// Rê vào công đoạn: sáng công đoạn đó + nhánh của nó; rê vào mã: sáng mọi công đoạn mã đó tham gia.
+function flowHighlight(host) {
+  const set = e => {
+    const chain = e.target.closest('.ac-chain'); if (!chain) return;
+    const tk = e.target.closest('.ac-tk[data-tk]'), sg = e.target.closest('[data-s]');
+    let on = null;
+    if (tk) on = new Set(rolesOf(cur(), tk.dataset.tk).map(s => s.id));
+    else if (sg) on = new Set([sg.dataset.s]);
+    chain.classList.toggle('hl', !!on);
+    chain.querySelectorAll('[data-s]').forEach(n => n.classList.toggle('on', !!on && on.has(n.dataset.s)));
+    chain.querySelectorAll('.ac-tk').forEach(n => n.classList.toggle('hit', !!tk && n.dataset.tk === tk.dataset.tk));
+  };
+  const clear = e => { const chain = e.target.closest('.ac-chain'); if (chain && !chain.contains(e.relatedTarget)) { chain.classList.remove('hl'); chain.querySelectorAll('.on,.hit').forEach(n => n.classList.remove('on', 'hit')); } };
+  host.addEventListener('mouseover', set); host.addEventListener('focusin', set); host.addEventListener('mouseout', clear); host.addEventListener('focusout', clear);
+}
 function mount(host) {
   if (!host) return;
   const Q = new URLSearchParams(location.search), q = k => Q.get(k);
   if (q('vtk') && allTk.includes(q('vtk').toUpperCase())) { st.mode = 'company'; st.tk = q('vtk').toUpperCase(); }
   if (q('vdrv') && CH.drivers.some(d => d.id === q('vdrv'))) { st.mode = 'driver'; st.drv = q('vdrv'); }
-  if (q('vc') && CH.commodities.some(c => c.id === q('vc'))) st.open = q('vc');
+  if (q('vc') && CH.commodities.some(c => c.id === q('vc'))) st.selectedCommodity = q('vc');
   const url = () => { const u = new URL(location.href); ['vtk', 'vdrv', 'vc'].forEach(k => u.searchParams.delete(k));
     if (st.mode === 'company' && st.tk) u.searchParams.set('vtk', st.tk);
     if (st.mode === 'driver' && st.drv) u.searchParams.set('vdrv', st.drv);
-    if (st.mode === 'overview' && st.open && st.open !== CH.commodities[0].id) u.searchParams.set('vc', st.open);
+    if (st.mode === 'overview' && st.selectedCommodity !== CH.commodities[0].id) u.searchParams.set('vc', st.selectedCommodity);
     history.replaceState(null, '', u.pathname + u.search + u.hash); };
   host.addEventListener('click', e => {
-    const m = e.target.closest('[data-mode]'), o = e.target.closest('[data-open]'), t = e.target.closest('[data-tk]');
+    const m = e.target.closest('[data-mode]'), cb = e.target.closest('.ac-cbtn'), t = e.target.closest('[data-tk]');
     if (m) { st.mode = m.dataset.mode; url(); render(host); return; }
-    if (o) { st.open = st.open === o.dataset.open ? null : o.dataset.open; url(); render(host, true); return; }
+    if (cb) { if (cb.dataset.c !== st.selectedCommodity) { showCommodity(cb.dataset.c); url(); } return; }
     if (t) { const k = t.dataset.tk; st.tk = st.mode === 'company' && st.tk === k ? '' : k; st.mode = 'company'; url(); render(host); }
   });
+  // Bàn phím trên thanh chọn: ← → Home End đổi nông sản.
+  host.addEventListener('keydown', e => {
+    const cb = e.target.closest('.ac-cbtn'); if (!cb) return;
+    const ids = CH.commodities.map(c => c.id), i = ids.indexOf(cb.dataset.c);
+    const j = {ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ids.length - 1}[e.key]; if (j == null) return;
+    e.preventDefault(); showCommodity(ids[(j + ids.length) % ids.length], true); url();
+  });
   host.addEventListener('change', e => { const s = e.target.closest('select[data-role]'); if (!s) return; st[s.dataset.role] = s.value; if (s.dataset.role === 'flt') st.tk = ''; url(); render(host); });
-  // Số thẻ mỗi hàng đổi theo bề rộng → đặt lại chỗ mở chuỗi chi tiết.
-  let w = 0; if (window.ResizeObserver) new ResizeObserver(en => { const nw = Math.round(en[0].contentRect.width); if (nw !== w) { w = nw; placePanel(); } }).observe(host);
-  tips(host); render(host);
+  let w = 0; if (window.ResizeObserver) new ResizeObserver(en => { const nw = Math.round(en[0].contentRect.width); if (nw !== w) { w = nw; lockHeight(); } }).observe(host);
+  tips(host); flowHighlight(host); render(host);
 }
 window.AgriChain = {mount};
 })();

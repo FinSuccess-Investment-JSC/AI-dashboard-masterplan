@@ -3,6 +3,7 @@
    Doanh nghiệp: chỉ gán vào công đoạn khi có hoạt động công khai (BCTC, báo cáo thường niên). Sàn/trạng thái kiểm qua VNDirect finfo
    /v4/stocks ngày 30/11/2026: HOSE, HNX = niêm yết; UPCOM = đăng ký giao dịch; LTG đã hủy đăng ký giao dịch; S33 hủy niêm yết (loại).
    VAF trong đề bài là Phân lân Văn Điển (phân bón) nên không gán vào chuỗi lúa gạo. Nông sản chưa tìm được mã phù hợp thì để trống.
+   importBranch: nhánh nguyên liệu nhập khẩu đi vào công đoạn `to` (chỉ ghi khi đã có trong mô tả/nguồn của nông sản).
    Tác động (impact): + tích cực · − tiêu cực · 0 trung lập · ~ phụ thuộc điều kiện; theo công đoạn [sản xuất, thu mua, chế biến, tiêu thụ]. */
 window.AGRI_CHAIN = {
   updatedAt: '2026-12-02',
@@ -144,6 +145,7 @@ window.AGRI_CHAIN = {
         process: {steps: ['Nhân điều', 'Điều rang', 'Tẩm vị', 'Đóng gói'], tk: ['LAF']},
         market: {steps: ['Nhà nhập khẩu', 'Nhà sản xuất thực phẩm', 'Nhà bán lẻ', 'Người tiêu dùng'], tk: ['LAF']},
       },
+      importBranch: [{to: 'collect', text: 'Điều thô nhập khẩu (châu Phi, Campuchia)'}],
       products: ['Nhân điều', 'Điều rang', 'Điều tẩm vị'],
       byproducts: [['Dầu vỏ hạt điều (CNSL)', 'công nghiệp'], ['Vỏ hạt', 'nhiên liệu sinh khối']],
       conversion: 'Điều thô → nhân: tỷ lệ thu hồi nhân (chưa có số có nguồn)',
@@ -177,6 +179,7 @@ window.AGRI_CHAIN = {
         process: {steps: ['Ép mía', 'Làm sạch, cô đặc', 'Kết tinh', 'Tinh luyện', 'Đường thô nhập khẩu → tinh luyện'], tk: ['SBT', 'QNS', 'LSS', 'SLS', 'KTS']},
         market: {steps: ['Doanh nghiệp FMCG', 'Nước giải khát', 'Nhà phân phối', 'Người tiêu dùng'], tk: ['SBT', 'QNS']},
       },
+      importBranch: [{to: 'process', text: 'Đường thô nhập khẩu → tinh luyện'}],
       products: ['Đường RS', 'Đường RE', 'Đường lỏng'],
       byproducts: [['Mật rỉ', 'cồn, thực phẩm, thức ăn chăn nuôi'], ['Bã mía', 'điện sinh khối'], ['Bùn lọc', 'phân hữu cơ']],
       conversion: 'Mía → đường: tỷ lệ tiêu hao mía/tấn đường theo CCS (xem dashboard Đường)',
@@ -194,6 +197,7 @@ window.AGRI_CHAIN = {
         process: {steps: ['Sắn lát', 'Tinh bột sắn', 'Tinh bột biến tính', 'Ethanol', 'Nguyên liệu thức ăn chăn nuôi'], tk: []},
         market: {steps: ['Thực phẩm', 'Giấy', 'Dệt may', 'Thức ăn chăn nuôi', 'Công nghiệp khác'], tk: []},
       },
+      importBranch: [{to: 'collect', text: 'Sắn nguyên liệu nhập khẩu'}],
       products: ['Sắn lát', 'Tinh bột sắn', 'Tinh bột biến tính', 'Ethanol'],
       byproducts: [['Bã sắn', 'thức ăn chăn nuôi']],
       conversion: 'Sắn củ → tinh bột: theo hàm lượng tinh bột (chưa có số có nguồn)',
