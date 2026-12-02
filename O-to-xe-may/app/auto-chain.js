@@ -213,11 +213,11 @@ function mount(host, spec, O) {
     } else if (f.startsWith('eco:')) U = new Set(spec.eco.find(e => e.id === f.slice(4))?.hit || []);
     else if (f.startsWith('col:')) { const c = f.slice(4), n = spec.nodes.filter(x => x.id === c || (c === 'mfg' && x.col === 2)).map(x => x.id); U = new Set(); n.forEach(id => related(id).forEach(x => U.add(x))); }
     else { U = related(f); if (wrap.querySelector(`[data-id="${f}"]`)?.dataset.p) U.add(f); }
-    host.querySelectorAll('.avc-n, .avc-box[data-id]').forEach(el => el.classList.toggle(U.has(el.dataset.id) ? 'on' : 'dim', true));
+    host.querySelectorAll('.avc-n, .avc-box[data-id]').forEach(el => el.classList.toggle('on', U.has(el.dataset.id)));
     host.querySelectorAll('.avc-r').forEach(el => { const self = f === el.dataset.id || (f.startsWith('tk:') && U.has(el.dataset.id)); el.classList.toggle('on', self); });
-    host.querySelectorAll('.avc-h').forEach(el => { const c = el.dataset.col, ids = c === 'mfg' ? ['ckd', 'cbu'] : [c]; el.classList.toggle(ids.some(i => U.has(i)) ? 'on' : 'dim', true); });
+    host.querySelectorAll('.avc-h').forEach(el => { const c = el.dataset.col, ids = c === 'mfg' ? ['ckd', 'cbu'] : [c]; el.classList.toggle('on', ids.some(i => U.has(i))); });
     const tk = f.startsWith('tk:') || f.startsWith('eco:');
-    host.querySelectorAll('.avc-e, .avc-el').forEach(el => { const on = !tk && U.has(grp(el.dataset.a)) && U.has(grp(el.dataset.b)); el.classList.toggle(on ? 'on' : 'dim', true); });
+    host.querySelectorAll('.avc-e, .avc-el').forEach(el => { const on = !tk && U.has(grp(el.dataset.a)) && U.has(grp(el.dataset.b)); el.classList.toggle('on', on); });
   }
 
   /* ---------- chế độ sở hữu vốn: nhãn quan hệ sở hữu trên nút ---------- */
@@ -270,7 +270,7 @@ function chainMap(host) {
   const card = host.closest('.card');
   if (card && !card.querySelector(':scope>.pw-src')) {
     const dv = DOC.vea?.dividends_by_jv, mix = Object.values(DOC.dealer_mix || {}).map(m => m.source).filter(Boolean);
-    card.append(make('div', 'pw-src', `Nguồn: FinSuccess tổng hợp; ${link(FSRC)} (lãi liên doanh VEA 2025); ${link(DOC.vea?.jv_source || ['VEA · Báo cáo thường niên 2024', ''])} (tỷ lệ sở hữu, ${esc(DOC.vea?.jv_period || '')}); ${dv ? link(dv.source) + ' (cổ tức theo liên doanh)' : ''}${DOC.tmt?.source ? '; ' + link(DOC.tmt.source) : ''}; ${mix.map(link).join('; ')}`));
+    card.append(make('div', 'pw-src', `Nguồn: FinSuccess tổng hợp; ${link(FSRC)} (lãi liên doanh VEA 2025); ${link(['VEA · Báo cáo thường niên 2024', DOC.vea?.jv_source?.[1] || ''])} (tỷ lệ sở hữu); ${dv ? link(dv.source) + ' (cổ tức theo liên doanh)' : ''}${DOC.tmt?.source ? '; ' + link(DOC.tmt.source) : ''}; ${mix.map(link).join('; ')}`));
     card.dataset.refreshStatus = 'loaded';
   }
 }
