@@ -34,9 +34,9 @@ window.PKG = {
     {spark: 'spk-hh', price: 'henry_hub', unit: 'USD/MMBtu', digits: 2, color: C.gold},
     {spark: 'spk-bag', fixed: ['1.080', 'triệu USD', '2024 · túi nhựa xuất khẩu', '+13,7% so với 2023'], spark2: [894.1, 910.0, 944.6, 1085.1, 949.7, 1080.0]},
     // Ô văn bản bắt buộc (tỷ lệ, thuế suất): không có chuỗi thời gian nên không vẽ sparkline.
-    {spark: 'spk-law1', fixed: ['22', '%', 'NĐ 05/2025/NĐ-CP · hiệu lực 06/01/2025', 'Tỷ lệ tái chế bắt buộc']},
-    {spark: 'spk-law2', fixed: ['15', '%', 'NĐ 05/2025/NĐ-CP · hiệu lực 06/01/2025', 'Tỷ lệ tái chế bắt buộc']},
-    {spark: 'spk-law3', fixed: ['2', '%', 'NĐ 199/2025/NĐ-CP · từ 08/07/2025', 'Trước đó 0%']},
+    {spark: 'spk-law1', fixed: ['22', '%', 'NĐ 05/2025 · từ 06/01/2025', 'tái chế bắt buộc']},
+    {spark: 'spk-law2', fixed: ['15', '%', 'NĐ 05/2025 · từ 06/01/2025', 'tái chế bắt buộc']},
+    {spark: 'spk-law3', fixed: ['2', '%', 'NĐ 199/2025 · từ 08/07/2025', 'trước đó 0%']},
   ],
   charts: [
     /* ---------- Tổng quan ---------- */
