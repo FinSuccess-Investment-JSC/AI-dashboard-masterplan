@@ -246,6 +246,8 @@ function mapPane(p) {
     p.querySelectorAll(':scope > .ov-head .ov-k, :scope > .ov-head p').forEach(n => n.remove());
     vc.replaceChildren(window.MatChain.draw(), el('div', 'pw-src', 'Nguồn: FinSuccess tổng hợp. Phân nhóm theo ứng dụng vật liệu tiêu biểu; doanh nghiệp mang tính đại diện.'));
     p.append(sec('chain', '0.1', 'Vật liệu xây dựng được sản xuất từ đâu và sử dụng ở đâu?', vc));
+    // 03/12/2026 người dùng: 0.2 vòng đời thi công (vlxd-life.js), ngay dưới chuỗi giá trị.
+    if (window.MatLife) { const c = el('div', 'card ml-card'); c.append(window.MatLife.draw()); p.append(sec('life', '0.2', 'Vật liệu xây dựng được tiêu thụ ở giai đoạn nào của dự án?', c)); }
     return;
   }
   const C = {pub: '#2938A8', civ: '#2a9fa3', bot: '#861C52', mat: '#c98a00', fin: '#5a6682', sub: '#3d4653'};
