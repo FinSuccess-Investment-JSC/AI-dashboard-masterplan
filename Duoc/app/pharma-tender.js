@@ -285,8 +285,10 @@ function priceExplorer() {
   const loadIndex = () => index ? Promise.resolve(index) : getJ('../data/pharma/tender/price-index.json').then(j => (index = j.map(r => ({r, f: fold(r.slice(2, 8).join(' '))}))));
   function list(q) { loadIndex().then(ix => { const ts = fold(q).split(/\s+/).filter(Boolean);
       const hs = ix.filter(x => ts.every(t => x.f.includes(t))).sort((a, b) => b.r[6] - a.r[6]).slice(0, 40);
-      hits.innerHTML = hs.length ? hs.map(x => `<button type="button" class="pm-hit" data-s="${esc(x.r[0])}" data-i="${x.r[1]}"><span title="${esc(x.r[2])}"><b>${esc(x.r[2])}</b></span><span title="${esc(x.r[3] + ' · ' + x.r[4])}">${esc(x.r[3] || '—')} · ${esc(x.r[4] || '—')}</span><span>${esc(x.r[5])}</span><span>${x.r[6]} dòng</span></button>`).join('') : '<div class="pm-lab" style="padding:8px 10px">Không có mặt hàng khớp (chỉ mặt hàng có đủ quan sát)</div>'; }).catch(() => { hits.innerHTML = ''; }); }
+      hits.innerHTML = hs.length ? hs.map(x => `<button type="button" class="pm-hit" data-s="${esc(x.r[0])}" data-i="${x.r[1]}"><span title="${esc(x.r[2])}"><b>${esc(x.r[2])}</b></span><span title="${esc(x.r[3] + ' · ' + x.r[4])}">${esc(x.r[3] || '—')} · ${esc(x.r[4] || '—')}</span><span>${esc(x.r[5])}</span><span>${x.r[6]} dòng</span></button>`).join('') : '<div class="pm-lab" style="padding:8px 10px">Không có mặt hàng khớp (chỉ mặt hàng có đủ quan sát)</div>'; if (auto) { auto = false; hits.querySelector('.pm-hit')?.click(); } }).catch(() => { hits.innerHTML = ''; }); }
   input.addEventListener('input', () => list(input.value));
+  // 03/12/2026: không để thẻ trống trước khi tìm — mở sẵn danh sách mặt hàng nhiều quan sát nhất và vẽ mặt hàng đầu.
+  let auto = true; list('');
   hits.addEventListener('click', e => { const b = e.target.closest('.pm-hit'); if (!b) return; hits.querySelectorAll('.pm-hit').forEach(x => x.setAttribute('aria-pressed', String(x === b))); show(b.dataset.s, +b.dataset.i); });
   function show(s, i) {
     (shards[s] ? Promise.resolve(shards[s]) : getJ('../data/pharma/tender/price-' + s + '.json').then(j => (shards[s] = j))).then(j => draw(j[i])).catch(() => { out.textContent = ''; });
