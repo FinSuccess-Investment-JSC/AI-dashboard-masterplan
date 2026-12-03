@@ -41,10 +41,11 @@ PGV_PLANTS = [  # (mã, tên, loại hình, màu)
 ]
 # Bản tin dựng bảng thành ảnh (không đọc được bằng máy): chép tay từ bảng gốc, (tháng, lũy kế) triệu kWh. Tháng chỉ dùng để đối chiếu, số tháng lấy từ hiệu lũy kế.
 PGV_MANUAL = {
+    (2024, 1): {'phumy': (378, 378), 'buonkuop': (159, 159), 'vt2': (473, 473), 'mongduong': (597, 597), 'dmt': (5.1, 5.1), 'baria': (0, 0), 'ninhbinh': (55, 55), 'lienket': (278, 278)},  # trang 3 bản tin tháng 1/2024 (bảng dựng thành ảnh)
     (2025, 4): {'phumy': (893, 2814), 'buonkuop': (119, 591), 'vt2': (763, 2668), 'mongduong': (726, 2440), 'dmt': (6.1, 22.0), 'baria': (2, 2), 'ninhbinh': (3, 3), 'lienket': (254, 1031)},
     (2025, 5): {'phumy': (749, 3563), 'buonkuop': (165, 755), 'vt2': (701, 3369), 'mongduong': (647, 3087), 'dmt': (5.1, 27.1), 'baria': (0, 2), 'ninhbinh': (30, 33), 'lienket': (253, 1284)},
     (2025, 7): {'phumy': (604, 4657), 'buonkuop': (272, 1300), 'vt2': (409, 4260), 'mongduong': (331, 3843), 'dmt': (4.4, 35.8), 'baria': (0, 2), 'ninhbinh': (28, 61), 'lienket': (245, 1775)},
-    (2025, 8): {'phumy': (567, 5224), 'buonkuop': (291, 1590), 'vt2': (480, 4740), 'mongduong': (299, 4142), 'dmt': (5.1, 40.9), 'baria': (27, 5), 'ninhbinh': (27, 88), 'lienket': (350, 2124)},
+    (2025, 8): {'phumy': (567, 5224), 'buonkuop': (291, 1590), 'vt2': (480, 4740), 'mongduong': (299, 4142), 'dmt': (5.1, 40.9), 'baria': (3, 5), 'ninhbinh': (27, 88), 'lienket': (350, 2124)},
     (2025, 9): {'phumy': (504, 5727), 'buonkuop': (384, 1974), 'vt2': (447, 5187), 'mongduong': (197, 4339), 'dmt': (4.4, 45.3), 'baria': (2, 7), 'ninhbinh': (0, 88), 'lienket': (341, 2466)},
     (2025, 10): {'phumy': (611, 6339), 'buonkuop': (404, 2377), 'vt2': (574, 5760), 'mongduong': (249, 4588), 'dmt': (4.1, 49.4), 'baria': (3, 10), 'ninhbinh': (0, 88), 'lienket': (312, 2777)},
     (2025, 11): {'phumy': (570, 6909), 'buonkuop': (373, 2750), 'vt2': (555, 6315), 'mongduong': (343, 4931), 'dmt': (3.0, 52.4), 'baria': (3, 13), 'ninhbinh': (0, 88), 'lienket': (330, 3107)},
@@ -138,16 +139,36 @@ def read_pgv(ir_dir):
             y, mo = int(mstr[:4]), int(mstr[5:])
             c1 = cum.get((y, mo), {}).get(code)
             c0 = 0 if mo == 1 else cum.get((y, mo - 1), {}).get(code)
-            v = None if c1 is None or c0 is None else round(c1 - c0, 1)
+            said = mon.get((y, mo), {}).get(code)  # số tháng bản tin ghi; không có (bản 2024 chỉ lũy kế, tháng thiếu bản tin) thì lấy hiệu lũy kế
+            v = said if said is not None else (None if c1 is None or c0 is None else round(c1 - c0, 1))
             if v is not None:
                 v = None if v < -2 else max(v, 0.0)  # lệch làm tròn nhỏ coi là 0; âm lớn là số không khớp giữa hai bản tin
             ser.append(v)
         out[code] = ser
+    # Tháng bản tin không công bố riêng (2, 3, 5, 6/2024): chia số lũy kế của hai tháng liền nhau.
+    # Tháng 2–3: Phú Mỹ chia theo lượng khí tiêu thụ từng tháng (bản tin Q1/2024: 90,51 và 198,6 triệu m3), các nhà máy khác chia theo số ngày (29:31).
+    # Tháng 5–6: toàn Tổng công ty tháng 6 đạt 2.176 triệu kWh (bản tin tháng 6/2024), tháng 5 là phần còn lại của lũy kế; mỗi nhà máy chia theo tỷ lệ đó.
+    est = []
+    def split(code, i0, i1, total, w0):
+        i_a, i_b = months.index(i0), months.index(i1)
+        if out[code][i_a] is None and out[code][i_b] is None and total is not None:
+            out[code][i_a] = round(total * w0, 1); out[code][i_b] = round(total * (1 - w0), 1)
+    c3, c4, c6 = cum.get((2024, 3), {}), cum.get((2024, 4), {}), cum.get((2024, 6), {})
+    for code, *_ in PGV_PLANTS:
+        jan = out[code][0]
+        if jan is not None and code in c3:
+            w = 90.51 / (90.51 + 198.6) if code == 'phumy' else 29 / 60
+            split(code, '2024-02', '2024-03', c3[code] - jan, w)
+        if code in c6 and code in c4 and 'tong' in c6 and 'tong' in c4:
+            share6 = 2176 / (c6['tong'] - c4['tong'])
+            split(code, '2024-05', '2024-06', c6[code] - c4[code], 1 - share6)
+    est = ['2024-02', '2024-03', '2024-05', '2024-06']
     last = max(i for i, m in enumerate(months) if any(out[c][i] is not None for c in out))
     months = months[:last + 1]
     plants = [{'id': i, 'name': n, 'type': t, 'color': c} for i, n, t, c in PGV_PLANTS]
-    return {'name': 'EVNGENCO3 (PGV)', 'plants': plants, 'months': months, 'output': {c: out[c][:last + 1] for c in out}, 'qc': None,
-            'source': 'Bản tin Nhà đầu tư hằng tháng của EVNGENCO3 (PGV); sản lượng tháng = hiệu số lũy kế hai bản tin liền kề'}
+    return {'name': 'EVNGENCO3 (PGV)', 'plants': plants, 'months': months, 'output': {c: out[c][:last + 1] for c in out}, 'qc': None, 'estimated': est,
+            'estimate_note': 'Tháng 2, 3, 5 và 6/2024 là số ước tính từ lũy kế của bản tin (các tháng này không công bố riêng từng nhà máy)',
+            'source': 'Bản tin Nhà đầu tư hằng tháng của EVNGENCO3 (PGV); sản lượng tháng theo bản tin; tháng bản tin chỉ có lũy kế thì lấy hiệu số lũy kế'}
 
 
 def main():
