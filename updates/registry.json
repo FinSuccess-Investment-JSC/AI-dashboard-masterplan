@@ -1847,7 +1847,6 @@
      "bl-01",
      "bl-90",
      "duoc-01",
-     "duoc-04",
      "duoc-90",
      "sua-01",
      "sua-90",
@@ -5188,6 +5187,16 @@
     "page": "Duoc/index.html",
     "file": "data/pharma-financials.js",
     "blocks": [
+     "duoc-bm",
+     "duoc-bm-bv-capex",
+     "duoc-bm-bv-ebitda",
+     "duoc-bm-bv-tnhrev",
+     "duoc-bm-dong-gmsel",
+     "duoc-bm-dong-rev",
+     "duoc-bm-nt-stores",
+     "duoc-bm-nt-vacc",
+     "duoc-bm-tan-gm",
+     "duoc-bm-tan-rev",
      "duoc-fin-breadth",
      "duoc-fin-capex",
      "duoc-fin-cip",
@@ -5834,6 +5843,49 @@
     "Thiếu nguồn thì để trống, không điền tay"
    ],
    "job": "refresh-data.yml (mỗi lượt refresh)"
+  },
+  {
+   "id": "pharma.market.monitor",
+   "tier": "A",
+   "title": "Pharmaceutical Market Monitor (Toàn ngành): nhập khẩu theo HS và nước, dân số già, chi tiêu y tế, IIP lũy kế, CPI y tế so cùng kỳ",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "NSO ngày 6 hằng tháng; Hải quan chậm ~2 tuần; World Bank và UN Comtrade theo năm",
+   "source": {
+    "name": "Cục Thống kê (NSO), Cục Hải quan, World Bank, UN Comtrade",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-market.js",
+    "blocks": [
+     "duoc-m-111",
+     "duoc-m-112",
+     "duoc-m-121",
+     "duoc-m-122",
+     "duoc-m-131",
+     "duoc-m-141",
+     "duoc-m-142",
+     "duoc-m-143",
+     "duoc-m-144",
+     "duoc-m-145",
+     "duoc-m-151"
+    ]
+   },
+   "how": "python3 scripts/fetch_nso.py && python3 scripts/fetch_customs.py && python3 scripts/fetch_pharma_market.py → build_pharma_market.py (chạy trong scripts/ci_public_feeds.sh)",
+   "gates": [
+    "Chỉ nguồn công khai gốc",
+    "Thiếu nguồn thì để trống, không nội suy",
+    "IIP là % so cùng kỳ, không tính YoY lần hai",
+    "Số chép tay (quy mô thị trường, kênh, BHYT) chỉ khi đã mở nguyên văn nguồn, lưu trong data/pharma/market/*.json"
+   ],
+   "job": "refresh-data (mỗi lượt refresh)"
   },
   {
    "id": "pharma.public.valuation",
@@ -8362,7 +8414,10 @@
     "page": "Duoc/index.html",
     "blocks": [
      "duoc-14",
-     "duoc-15"
+     "duoc-15",
+     "duoc-gmp",
+     "duoc-gmp-origin",
+     "duoc-gmp-tender"
     ]
    },
    "gates": [

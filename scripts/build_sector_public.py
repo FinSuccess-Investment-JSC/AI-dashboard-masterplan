@@ -64,6 +64,7 @@ NSO = {
     'iip_nonmetal': ('iip_nonmetal', 'IIP khoáng phi kim loại, so cùng kỳ', '%', 1), 'iip_metal': ('iip_metal', 'IIP sản xuất kim loại, so cùng kỳ', '%', 1),
     'iip_textile': ('iip_textile', 'IIP ngành dệt, so cùng kỳ', '%', 1), 'iip_apparel': ('iip_apparel', 'IIP sản xuất trang phục, so cùng kỳ', '%', 1),
     'iip_pharma': ('iip_pharma', 'IIP sản xuất thuốc, hóa dược và dược liệu', '% so cùng kỳ', 1),
+    'iip_pharma_ytd': ('iip_pharma_ytd', 'IIP sản xuất thuốc, hóa dược và dược liệu, lũy kế từ đầu năm', '% so cùng kỳ', 1),
     'pub_inv': ('pub_inv', 'Vốn đầu tư thực hiện từ NSNN trong tháng', 'tỷ VND', 1), 'pub_inv_central': ('pub_inv_central', 'Vốn NSNN Trung ương trong tháng', 'tỷ VND', 1),
     'pub_inv_local': ('pub_inv_local', 'Vốn NSNN Địa phương trong tháng', 'tỷ VND', 1), 'pub_inv_moc': ('pub_inv_moc', 'Vốn NSNN Bộ Xây dựng trong tháng', 'tỷ VND', 1),
     'cement_output': ('cement_output', 'Sản lượng xi măng', 'triệu tấn', 1), 'steel_rolled': ('steel_rolled', 'Sản lượng thép cán', 'nghìn tấn', 1),
@@ -86,6 +87,9 @@ NSO = {
     'ppi_sea': ('ppi_sea', 'Chỉ số giá vận tải ven biển và viễn dương, so cùng kỳ', '%', 1),
     'ppi_water': ('ppi_water', 'Chỉ số giá vận tải đường thủy, so cùng kỳ', '%', 1),
 }
+# 03/12/2026: NSO công bố IIP dưới dạng chỉ số "cùng kỳ năm trước = 100"; fetch_nso.py đã trừ 100 → giá trị lưu là TĂNG TRƯỞNG % SO CÙNG KỲ (YoY),
+# KHÔNG phải chỉ số mức. Gắn basis để mọi nơi dùng chuỗi biết không được tính YoY lần hai (lỗi heatmap −114%, −156%… trước đây).
+BASIS = {'iip_pharma': 'yoy_pct', 'iip_pharma_ytd': 'ytd_yoy_pct'}
 QUARTERLY = {k for k in NSO if k.startswith(('gdp_', 'ppi_'))}
 GDP_SINCE = '2024-01'  # earlier quarters were revised a lot after release; the workbooks only hold the release vintage
 MACRO = {
@@ -99,7 +103,7 @@ MACRO = {
     'seafood': ['iip_food'],
     'shipping': ['sea_freight', 'overseas_freight', 'sea_tonkm_ytd', 'ppi_sea', 'ppi_water'],
     'textile': ['fabric_natural', 'fabric_synthetic', 'garments', 'iip_textile', 'iip_apparel'],
-    'pharma': ['iip_pharma', 'cpi_health', 'gdp_health'],
+    'pharma': ['iip_pharma', 'iip_pharma_ytd', 'cpi_health', 'gdp_health'],
 }
 
 
@@ -113,9 +117,15 @@ def macro_series(sector):
         nk, name, unit, f = NSO[k]
         recs = [{'date': m + '-01', 'value': round(v * f, 4)} for m, v in sorted(d['series'].get(nk, {}).items())
                 if not (k.startswith('gdp_') and m < GDP_SINCE)]
+        if k == 'iip_pharma_ytd':  # tháng 1: lũy kế = chính tháng 1 (biểu NSO không có cột lũy kế riêng cho tháng 1)
+            have = {r['date'] for r in recs}
+            recs += [{'date': m + '-01', 'value': round(v, 4)} for m, v in d['series'].get('iip_pharma', {}).items() if m.endswith('-01') and m + '-01' not in have]
+            recs.sort(key=lambda r: r['date'])
         if recs:
             out[k] = {'name': name, 'unit': unit, 'time_type': 'quarterly' if k in QUARTERLY else 'monthly',
                       'source': d['source'], 'url': d['url'], 'records': recs}
+            if k in BASIS:
+                out[k]['basis'] = BASIS[k]
     if sector == 'construction' and 'pub_inv' in out:  # month vs same month last year, from the levels
         lv = {r['date']: r['value'] for r in out['pub_inv']['records']}
         recs = [{'date': dte, 'value': round((v / lv[f'{int(dte[:4]) - 1}{dte[4:]}'] - 1) * 100, 2)}
