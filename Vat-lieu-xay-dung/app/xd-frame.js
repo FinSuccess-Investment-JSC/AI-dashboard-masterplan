@@ -248,6 +248,8 @@ function mapPane(p) {
     p.append(sec('chain', '0.1', 'Vật liệu xây dựng được sản xuất từ đâu và sử dụng ở đâu?', vc));
     // 03/12/2026 người dùng: 0.2 vòng đời thi công (vlxd-life.js), ngay dưới chuỗi giá trị.
     if (window.MatLife) { const c = el('div', 'card ml-card'); c.append(window.MatLife.draw()); p.append(sec('life', '0.2', 'Vật liệu xây dựng được tiêu thụ ở giai đoạn nào của dự án?', c)); }
+    // 03/12/2026 người dùng: 0.3 bản đồ tài sản (vlxd-assetmap.js, data/vlxd-assets.js).
+    if (window.MatAssets && window.VLXD_ASSETS) { const m = window.MatAssets.draw(); if (m) { const c = el('div', 'card am-card'); c.append(m); p.append(sec('assets', '0.3', 'Bản đồ tài sản ngành vật liệu xây dựng Việt Nam', c)); } }
     return;
   }
   const C = {pub: '#2938A8', civ: '#2a9fa3', bot: '#861C52', mat: '#c98a00', fin: '#5a6682', sub: '#3d4653'};
