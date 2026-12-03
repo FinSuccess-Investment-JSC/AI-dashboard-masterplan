@@ -3715,7 +3715,6 @@
     "blocks": [
      "th-20",
      "th-21",
-     "th-40",
      "th-42"
     ]
    },
@@ -3812,8 +3811,7 @@
      "th-05",
      "th-01",
      "th-04",
-     "th-90",
-     "th-41"
+     "th-90"
     ],
     "file": null
    },
@@ -3877,7 +3875,6 @@
      "th-16",
      "th-20",
      "th-21",
-     "th-40",
      "th-42"
     ]
    },
@@ -8852,6 +8849,44 @@
     ]
    },
    "how": "Khi có số quý mới (hoặc lũy kế để tính), thêm dòng vào quarterly trong data/steel/hrc-sales.js kèm status, source, method; số cả năm thêm vào annual khi VSA công bố cả năm. Không cộng quý ra năm, không nội suy.",
+   "gates": [
+    "Mở trang gốc",
+    "Quote chứa số"
+   ]
+  },
+  {
+   "id": "steel.docs.hrc-monitor",
+   "tier": "C",
+   "title": "HRC Market Monitor: giá chào HPG/Formosa, HRC nhập khẩu CFR, bán HRC Hòa Phát, mốc AD20, nhập khẩu theo nước",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     10,
+     25
+    ],
+    "at": "13:00"
+   },
+   "publication": "HPG/Formosa chào giá ~đầu tháng; HPG CBTT sản lượng quý ~ngày 8–12 tháng đầu quý sau; Comtrade Việt Nam trễ nhiều năm",
+   "source": {
+    "name": "SteelOrbis, báo chí, báo cáo CTCK (WiData), Bộ Công Thương, UN Comtrade, WiData",
+    "url": "https://trav.gov.vn/"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-hrc-hpg",
+     "th-hrc-px",
+     "th-hrc-prem",
+     "th-hrc-imp",
+     "th-hrc-uv",
+     "th-hrc-net",
+     "th-hrc-heat",
+     "th-hrc-mirror",
+     "th-hrc-cn",
+     "th-hrc-uses"
+    ]
+   },
+   "how": "Thêm bản ghi mới (có URL + trích dẫn) vào data/steel/hrc/sources/*.json; nhập khẩu: chạy scripts/fetch_comtrade_vn_hrc.py khi Comtrade có năm mới, gọi lại 2 lời gọi WiData nước xuất khẩu (README); rồi PYTHONUTF8=1 python scripts/build_steel_hrc.py.",
    "gates": [
     "Mở trang gốc",
     "Quote chứa số"

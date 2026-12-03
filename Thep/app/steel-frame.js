@@ -54,15 +54,8 @@ const PICT = [
     {stage: 'out'},
     {q: 'Giá thép xây dựng CB300 đang tăng hay giảm?', id: 'th-q-rebar-px', take: ['th-20']},
   ]},
-  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Chi phí quặng, than cốc → sản lượng HRC Việt Nam → spread lò cao và biên gộp HPG.', asof: [['giá', ['hrc', 'iron_ore_cny', 'coke']]],
-   kpis: ['spk-hrc', 'spk-spread', 'spk-hrc3'], flow: [['in', 'Đầu vào', 'Chi phí quặng + than cốc'], ['prod', 'Sản xuất', 'Sản lượng HRC Việt Nam'], ['out', 'Đầu ra', 'Spread lò cao và biên gộp HPG']], items: [
-    {stage: 'in'},
-    {q: 'Chi phí quặng + than cốc so với giá HRC: spread lò cao còn bao nhiêu?', id: 'th-q-bf', take: ['th-40']},
-    {stage: 'prod'},
-    {q: 'Sản lượng bán hàng HRC toàn ngành biến động như thế nào?', id: 'th-q-hrc-vol', take: ['th-17']},
-    {stage: 'out'},
-    {q: 'Spread lò cao theo quý có đi cùng biên gộp HPG?', id: 'th-q-hrc-gm', take: ['th-41']},
-  ]},
+  // 03/12/2026: HRC Market Monitor — người dùng bỏ spread lò cao; nội dung do app/steel-hrc.js dựng vào #th-hrc-root khi tab con hiện.
+  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [], hrcmon: true},
   {k: 'coat', t: 'Tôn mạ & ống', goal: 'Giá HRC đầu vào → sản lượng tôn mạ, ống → chênh tôn − HRC và xuất khẩu sang Mỹ.', asof: [['giá', ['hrc', 'galv_cn', 'ton_lanh']], ['XK Mỹ', ['us_imp_7210']]],
    kpis: ['spk-ton', 'spk-coat', 'spk-us7210'], flow: [['in', 'Đầu vào', 'Giá HRC (nguyên liệu cán nguội, mạ)'], ['prod', 'Sản xuất', 'Sản lượng tôn mạ, ống thép'], ['out', 'Đầu ra', 'Chênh tôn lạnh − HRC, xuất khẩu sang Mỹ']], items: [
     {stage: 'in'},
@@ -287,6 +280,7 @@ function buildPicture() {
     bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#th-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
     if (s.flow.length) p.append(bar);
     if (s.china) { const host = el('div', 'cn-root'); host.id = 'th-cn-root'; p.append(host); cnHostEl = host; }
+    if (s.hrcmon) { const host = el('div', 'cn-root hrc-root'); host.id = 'th-hrc-root'; p.append(host); hrcHostEl = host; }
     let qn = 0;
     s.items.forEach(it => {
       if (it.raw) { const n = take(it.raw); if (n) p.append(n); return; }
@@ -325,6 +319,7 @@ function open(key, sub, push) {
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
   if (key === 'mt14') setTimeout(finBuild, 30);
   if (key === 'mt2' && hit.s.k === 'china') setTimeout(cnBuild, 30);
+  if (key === 'mt2' && hit.s.k === 'hrc') setTimeout(hrcBuild, 30);
 }
 // Dựng Tài chính ngành › 01 khi chỗ chứa đã hiện (đo đúng chiều rộng chart); mở thẳng ?sub=companies hoặc ?sub=valuation thì đợi tới khi bấm 01.
 let finHostEl = null;
@@ -371,6 +366,8 @@ function financePane() {
 
 // 03/12/2026: Thép Trung Quốc (tab con của Bức tranh ngành). Nội dung do app/steel-china.js dựng từ data/steel/china/china-steel.js khi tab con hiện.
 let cnHostEl = null;
+let hrcHostEl = null;
+const hrcBuild = () => { if (hrcHostEl && hrcHostEl.offsetParent !== null) window.SteelHRC?.build(hrcHostEl); };
 const cnBuild = () => { if (cnHostEl && cnHostEl.offsetParent !== null) window.SteelChina?.build(cnHostEl); };
 
 function nav(finHost) {
@@ -384,6 +381,7 @@ function nav(finHost) {
     [...bar.children].forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     if (key === 'mt14') setTimeout(finBuild, 30);  // dựng khi tab và sub-tab 01 hiện để đo đúng chiều rộng chart
     if (key === 'mt2') setTimeout(cnBuild, 30);   // cnBuild tự bỏ qua khi tab con Thép Trung Quốc đang ẩn
+    if (key === 'mt2') setTimeout(hrcBuild, 30);
     if (hash) { const u = new URL(location.href); u.searchParams.delete('sub'); /* đổi tab lớn: bỏ sub của tab trước */ u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
     return key;

@@ -24,7 +24,7 @@
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
 <script src="../data/steel/hrc-sales.js?v=843f51167b7a" defer></script>
-<script src="app/steel-dashboard.js?v=75de1df49145" defer></script>
+<script src="app/steel-dashboard.js?v=2bf4f31cd65e" defer></script>
 <script src="app/steel-chain.js?v=a2c25d4f7de5" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
@@ -35,9 +35,11 @@
 <script src="../data/company-comparison.js?v=5bc9f8ce6236" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=4216efdcaf2d" defer></script>
+<script src="../data/steel/hrc/hrc-monitor.js?v=73371e144a63" defer></script>
 <script src="../data/steel/china/china-steel.js?v=641a95e608f4" defer></script>
-<script src="app/steel-china.js?v=eec1210d87ed" defer></script>
-<script src="app/steel-frame.js?v=bb3847d99733" defer></script>
+<script src="app/steel-china.js?v=d7c249e99807" defer></script>
+<script src="app/steel-hrc.js?v=59809a8eccdf" defer></script>
+<script src="app/steel-frame.js?v=a7aaa1bf0152" defer></script>
 <script src="../data/steel-policy.js?v=528e5e7af74d" defer></script>
 <link rel="stylesheet" href="app/steel-policy.css?v=ac18d62b0e15">
 <script src="app/steel-policy.js?v=cacdc90a15e1" defer></script>
@@ -74,14 +76,14 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-dien-chuoi-gia-tri-3"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-dien-chuoi-gia-tri-4"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
 <link rel="stylesheet" href="app/steel-chain.css?v=07c149a7909c">
-<link rel="stylesheet" href="app/steel-china.css?v=bf46ffbc4c0b">
+<link rel="stylesheet" href="app/steel-china.css?v=41c653740640">
 <link rel="stylesheet" href="app/sector-base.css?v=ba33835e530c">
 <link rel="stylesheet" href="app/fin-success-theme.css?v=e722de252efd">
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
@@ -161,8 +163,6 @@
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hrc"></table></div></details></div></div>
     <div class="card" style="margin-top:14px" data-block-id="th-16" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
         <div class="chart-title">Quặng, than cốc, thép phế</div><div class="chart-sub">chỉ số T2/2024 = 100 · cuối tháng · chi phí nguyên liệu của lò cao và lò điện</div><div id="chInputRb"></div></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-17" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Sản lượng bán hàng HRC toàn ngành Việt Nam</div><div class="chart-sub">triệu tấn</div><details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Sản lượng bán hàng HRC = bán nội địa + xuất khẩu của các nhà sản xuất HRC trong nước (Hòa Phát, Formosa Hà Tĩnh), không gồm HRC nhập khẩu; không phải sản lượng sản xuất. Quý và năm là hai bộ số độc lập: số cả năm theo VSA công bố, không cộng từ bốn quý nên có thể chênh. Q4/2023 = cả năm 6.808.337 − 9T 4.949.604 tấn; Q4/2025 = 8.454.546 − 5.916.059; Q1/2026 = 6T/2026 5.338.374 − Q2/2026 2.857.789 (báo cáo quý I/2026 ban đầu ghi 2.360.616); Q3/2026 ≈ 9T/2026 8.450.000 − 5.338.374, làm tròn. Các quý năm 2022 (trừ Q3) và các năm 2017–2022 là số xấp xỉ đọc từ biểu đồ. 9T/2026 khoảng 8,45 triệu tấn, +42,9% so với cùng kỳ (VSA), chưa đưa vào chuỗi năm.</div></details><div id="chHrcSales"></div></div>
     <div class="card" style="margin-top:14px" data-block-id="th-18" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Sản lượng bán tôn mạ, ống thép của Hòa Phát</div><div class="chart-sub">triệu tấn theo quý · cột chồng</div><div id="chHpgCoat"></div></div>
     <div class="card" style="margin-top:14px" data-block-id="th-15" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
@@ -180,14 +180,6 @@
   </section>
   </div>
   <div class="majorpane" data-tab="mt3" id="pane-mt3"><section id="price" class="section"><div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Hai chênh lệch giá quyết định biên: lò cao (HRC − quặng, than cốc) và tôn mạ (tôn − HRC). Giá gốc từng nhóm ở Bức tranh ngành.</p></div></div>
-    <div class="grid two"><div class="card" data-block-id="th-40" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
-        <div class="chart-title">Spread lò cao: HRC − (1,6 × quặng + 0,5 × than cốc)</div><div class="chart-sub">CNY/tấn · cuối tháng · ước tính theo định mức lò cao</div><div id="chMetalSpread"></div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-metal-spread"></table></div></details>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Hệ số 1,6 tấn quặng và 0,5 tấn than cốc cho 1 tấn thép thô là định mức kỹ thuật phổ biến của lò cao, không phải định mức công bố của HPG. Quặng, than cốc là giá giao ngay Trung Quốc (CNY, có VAT), HRC là hợp đồng chính SHFE; chưa trừ chi phí chuyển đổi, nhiên liệu, khấu hao nên là spread "kim loại", không phải biên gộp. USD/tấn quy đổi theo CNY/USD cuối tháng (Fed H.10 qua FRED). Wi nén chuỗi ngày về cuối tháng.</div></details></div>
-      <div class="card" data-block-id="th-41" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Spread lò cao theo quý và biên gộp HPG</div><div class="chart-sub">cột: spread USD/tấn bình quân quý · đường: biên gộp hợp nhất HPG, đọc theo bảng (vẽ ×10 để cùng trục) · BCTC quý</div><div id="chSpreadMargin"></div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-spread-margin"></table></div></details>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Biên gộp HPG đọc từ <code>data/company-quarterly.json</code> (VNDirect, hợp nhất, gồm cả mảng ngoài thép); chỉ đọc, không cập nhật trong đợt này. Quý hiện tại chỉ có spread của các tháng đã qua.</div></details></div></div>
     <div class="grid two" style="margin-top:14px"><div class="card" data-block-id="th-42" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
         <div class="chart-title">Chênh tôn lạnh − HRC (ước)</div><div class="chart-sub">triệu đ/tấn · tôn lạnh Hoa Sen 0,45 mm bán lẻ quy đổi · HRC SHFE quy đổi VND</div><div id="chCoatSpread"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-coat-spread"></table></div></details>
