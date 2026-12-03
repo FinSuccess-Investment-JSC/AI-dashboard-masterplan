@@ -23,7 +23,7 @@
 <script src="../data/pharma-public-data.js?v=dea6f8648da9" defer></script>
 <script src="../data/pharma-extra-data.js?v=a81e0013bded" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
-<script src="app/pharma-dashboard.js?v=914603fea183" defer></script>
+<script src="app/pharma-dashboard.js?v=094d39440eb0" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -37,7 +37,7 @@
 <script src="app/research-layout.js?v=0c990cedf805" defer></script>
 <script src="../data/pharma-policy.js?v=df5a6f599e74" defer></script>
 <script src="app/pharma-policy.js?v=c2e97128bf75" defer></script>
-<script src="app/pharma-frame.js?v=699cfd3867a1" defer></script>
+<script src="app/pharma-frame.js?v=c96ea8ed75b6" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=90a4cea655a1" defer></script>
 <script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
@@ -52,6 +52,9 @@
 <script src="../data/valuation-daily/pharma.js?v=5d34a0d52893" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
 <script src="app/pharma-finance.js?v=003fda7faeaa" defer></script>
+<script src="../data/pharma-production.js?v=c0ad383b40b4" defer></script>
+<script src="app/pharma-production-math.js?v=62c89b3e2f94" defer></script>
+<script src="app/pharma-production.js?v=89602b4b5408" defer></script>
 <script src="../data/pharma-news.js?v=38d7becfcbb1" defer></script>
 <script src="app/pharma-news.js?v=b28b8b6ba4e3" defer></script>
 <link rel="stylesheet" href="app/pharma-policy.css?v=566625fec823">
@@ -67,7 +70,7 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-sba-level"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-sba-final"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -125,10 +128,7 @@
     <div class="sectionhead"><div><h2>1. Tổng quan ngành dược &amp; y tế</h2><p>8 doanh nghiệp: dược phẩm (DHG, IMP, DBD, TRA, DMC, DVN), dịch vụ y tế (FRT – Long Châu, TNH).</p></div></div>
     <section class="grid kpis">
       <div class="kpi"><div class="label">Thuốc nhập khẩu</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-import"></div></div>
-      <div class="kpi"><div class="label">Nguyên liệu dược nhập</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-api"></div></div>
       <div class="kpi"><div class="label">IIP sản xuất thuốc</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-iip"></div></div>
-      <div class="kpi"><div class="label">CPI thuốc &amp; y tế</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-cpi"></div></div>
-      <div class="kpi"><div class="label">Tỷ giá trung tâm</div><div class="value">—</div><div class="delta"></div><div class="sub">NHNN</div><div id="spk-fx"></div></div>
       <div class="kpi"><div class="label">P/E ngành dược</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
       <!-- 28/11/2026: ô số thêm cho sub-tab Bức tranh ngành (pharma-dashboard.js điền) -->
       <div class="kpi"><div class="label">Trúng thầu thuốc toàn quốc</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-tender"></div></div>
@@ -197,12 +197,6 @@
       </div>
     </div>
     <div class="grid two" style="margin-top:14px">
-      <div class="card" data-block-id="duoc-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Chi phí và giá bán: tỷ giá so CPI thuốc &amp; y tế</div>
-        <div class="chart-sub">chỉ số T1/2025 = 100 · theo tháng</div>
-        <div id="chCost"></div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cost"></table></div></details>
-      </div>
       <div class="card" data-block-id="duoc-13" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
         <div class="chart-title">Quy mô thị trường dược Việt Nam</div>
         <div class="chart-sub">tỷ USD · các mốc công bố</div>
@@ -253,29 +247,6 @@
     </div>
   </section>
   </div>
-  <div class="majorpane" data-tab="mt3" id="pane-mt3">
-  <section id="price" class="section">
-    <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Chi phí đầu vào là API nhập trả bằng USD; biên gộp cho thấy doanh nghiệp chuyển được chi phí vào giá hay không.</p></div></div>
-    <div class="grid two">
-      <div class="card" data-block-id="duoc-30" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Chỉ số chi phí API: tỷ giá × nguyên phụ liệu dược nhập</div>
-        <div class="chart-sub">nguyên phụ liệu nhập quy VND (tỷ đồng, cột) · tỷ giá trung tâm chỉ số T1/2025 = 100 (đường)</div>
-        <div id="chApiCost"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Proxy: kim ngạch nguyên phụ liệu dược nhập (Hải quan, triệu USD) × tỷ giá trung tâm bình quân tháng. Đây là tiền đầu vào, không phải đơn giá API (Hải quan không công bố lượng); tăng có thể do lượng nhập tăng chứ không chỉ do giá.</div></details>
-        <div class="source-note">Nguồn: <a href="https://www.customs.gov.vn/index.jsp?pageId=4&amp;cid=1294" target="_blank" rel="noopener">Hải quan</a> · <a href="https://www.sbv.gov.vn/" target="_blank" rel="noopener">NHNN tỷ giá trung tâm</a>.</div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-api-cost"></table></div></details>
-      </div>
-      <div class="card" data-block-id="duoc-31" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Biên gộp theo quý: nhà sản xuất dược</div>
-        <div class="chart-sub">% · lãi gộp ÷ doanh thu thuần · 8 quý gần nhất</div>
-        <div id="chPharmaGm"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Đọc từ data/company-quarterly.json đã có (không cập nhật BCTC mới trong đợt này). DVN không có trên nguồn quý nên không có đường.</div></details>
-        <div class="source-note">Nguồn: BCTC quý doanh nghiệp (data/company-quarterly.json, cùng nguồn chart xu hướng ở Tổng quan › So sánh tài chính).</div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-pharma-gm"></table></div></details>
-      </div>
-    </div>
-  </section>
-  </div>
   <div class="majorpane" data-tab="mt4" id="pane-mt4">
   <section id="policy" class="section">
     <div id="pharma-policy"></div>
@@ -287,7 +258,7 @@
       <tr><td>T10/2026</td><td class="after">Mời thầu tập trung quốc gia 2026–2028: 4 gói (<a href="https://baodauthau.vn/dau-thau-mua-sam-thuoc-tap-trung-can-co-che-linh-hoat-de-bao-dam-nguon-thuoc-post209755.html" target="_blank" rel="noopener">Báo Đấu thầu 13/10/2026</a>)</td><td>Thuốc nhóm 1–2 · IMP, DHG, DBD</td></tr>
       <tr><td>T12/2026 <small style="color:#7a8794">(chưa xác nhận)</small></td><td>Công bố kết quả thầu tập trung 2026–2028</td><td>Ai trúng → doanh thu ETC 2027–28</td></tr>
       <tr><td>Hằng tuần</td><td>Cục QLD công bố kết quả trúng thầu bệnh viện</td><td>Chart trúng thầu theo mã (Bức tranh ngành)</td></tr>
-      <tr><td>Từ 20/01/2027 · 20/04 · 20/07</td><td>BCTC quý IV/2026, I/2027, II/2027</td><td>Biên gộp vs chỉ số chi phí API</td></tr>
+      <tr><td>Từ 20/01/2027 · 20/04 · 20/07</td><td>BCTC quý IV/2026, I/2027, II/2027</td><td>Biên gộp quý nhà sản xuất dược</td></tr>
       <tr><td>Quý I/2027 <small style="color:#7a8794">(chưa xác nhận)</small></td><td>BHXH công bố chi KCB BHYT cả năm 2026</td><td>So 9T/2026: &gt;133.300 tỷ</td></tr>
       </tbody></table></div>
       <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Ngày đóng thầu và giá trị 4 gói (khoảng 7.105 tỷ theo kết quả tìm kiếm) chưa thấy trong trang gốc đã mở nên để trống; mốc kết quả là ước tính theo thời gian chấm thầu thông lệ. Lương cơ sở theo NĐ 161/2026/NĐ-CP qua trang tổng hợp, chưa mở văn bản gốc.</div></details>

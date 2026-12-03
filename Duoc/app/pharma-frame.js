@@ -42,13 +42,10 @@ const PICT = [
     {q: 'Thị trường dược Việt Nam lớn đến đâu?', id: 'duoc-q-size', take: ['duoc-13']},
     {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'duoc-q-heat', take: ['.fsv-heat']},
   ]},
-  {k: 'mfg', t: 'Sản xuất dược', goal: 'Nguyên liệu API trả bằng USD → sản xuất thuốc → giá bán và biên gộp nhà sản xuất.', asof: [['số tháng', ['import_api', 'usdvnd', 'cpi_health']], () => qtrGm()], kpis: ['spk-api', 'spk-fx', 'spk-cpi'], flow: [['in', 'Đầu vào', 'API nhập trả bằng USD'], ['prod', 'Sản xuất', 'Sản lượng thuốc, hóa dược, dược liệu'], ['out', 'Đầu ra', 'Giá bán và biên gộp']], items: [
-    {stage: 'in'},
-    {q: 'Chi phí nguyên liệu API quy đổi theo tỷ giá đang đi hướng nào?', id: 'duoc-q-api', take: ['duoc-30']},
-    {stage: 'prod'},
-    {stage: 'out'},
-    {q: 'Giá thuốc có theo kịp tỷ giá (chi phí API)?', id: 'duoc-q-price', take: ['duoc-12']},
-    {q: 'Biên gộp nhà sản xuất dược đang nới hay hẹp lại?', id: 'duoc-q-gm', take: ['duoc-31']},
+  /* 03/12/2026: làm lại theo luồng Nguyên liệu → Sản xuất → Lợi nhuận; nội dung do app/pharma-production.js dựng vào #pharma-production
+     (số từ data/pharma-production.js). Bỏ chỉ số chi phí API, tỷ giá so CPI và 3 ô số cũ vì kim ngạch nhập không phải giá. */
+  {k: 'mfg', t: 'Sản xuất dược', goal: 'Nguyên liệu nhập khẩu → sản xuất trong nước → kết quả kinh doanh của nhà sản xuất.', asof: [() => prodAsOf()], items: [
+    {raw: '#pharma-production'},
   ]},
   {k: 'etc', t: 'Kênh bệnh viện & đấu thầu', goal: 'Quỹ BHYT, quy định đấu thầu → cơ cấu trúng thầu theo nhóm → giá trị trúng thầu của doanh nghiệp niêm yết.', asof: [() => tenderAsOf()],
    kpis: ['spk-tender', 'spk-tender-co', 'spk-tender-fx'], flow: [['in', 'Đầu vào', 'Quỹ BHYT, quy định đấu thầu'], ['prod', 'Sản xuất', 'Cơ cấu trúng thầu nhóm 1–5'], ['out', 'Đầu ra', 'Giá trị trúng thầu theo mã']], items: [
@@ -86,6 +83,8 @@ const SER = k => window.PHARMA_PUBLIC?.blocks?.macro?.series?.[k]?.records || []
 const dmy = d => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
 const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) return null; const cs = (CQ.companies || []).filter(c => ['DHG', 'IMP', 'DBD', 'TRA', 'DMC'].includes(c.symbol));
   let i = CQ.quarters.length; while (i > 0 && !cs.some(c => c.revenue?.[i - 1] != null && c.gross_profit?.[i - 1] != null)) i--; return i ? 'BCTC ' + CQ.quarters[i - 1] : null; };
+const prodAsOf = () => { const P = window.PHARMA_PRODUCTION; if (!P) return null; const m = id => { const d = P.series?.[id]?.coverage?.to; return d ? 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4) : null; };
+  const q = P.financial?.coverage?.to; return ['nhập khẩu nguyên liệu ' + m('import_api'), 'IIP ' + m('iip_yoy'), q ? 'BCTC Q' + q.slice(-1) + '/' + q.slice(0, 4) : null].filter(x => !/null/.test(String(x)) && x).join(' · '); };
 const tenderAsOf = () => { const c = window.PHARMA_EXTRA?.dav_tenders?.coverage; return c?.to ? 'kết quả thầu ' + dmy(c.to) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
 const policyAsOf = () => { const today = new Date().toISOString().slice(0, 10);
