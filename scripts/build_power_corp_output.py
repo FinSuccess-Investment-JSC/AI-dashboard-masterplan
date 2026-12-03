@@ -41,6 +41,7 @@ PGV_PLANTS = [  # (mã, tên, loại hình, màu)
 ]
 # Bản tin dựng bảng thành ảnh (không đọc được bằng máy): chép tay từ bảng gốc, (tháng, lũy kế) triệu kWh. Tháng chỉ dùng để đối chiếu, số tháng lấy từ hiệu lũy kế.
 PGV_MANUAL = {
+    (2024, 1): {'phumy': (378, 378), 'buonkuop': (159, 159), 'vt2': (473, 473), 'mongduong': (597, 597), 'dmt': (5.1, 5.1), 'baria': (0, 0), 'ninhbinh': (55, 55), 'lienket': (278, 278)},  # trang 3 bản tin tháng 1/2024 (bảng dựng thành ảnh)
     (2025, 4): {'phumy': (893, 2814), 'buonkuop': (119, 591), 'vt2': (763, 2668), 'mongduong': (726, 2440), 'dmt': (6.1, 22.0), 'baria': (2, 2), 'ninhbinh': (3, 3), 'lienket': (254, 1031)},
     (2025, 5): {'phumy': (749, 3563), 'buonkuop': (165, 755), 'vt2': (701, 3369), 'mongduong': (647, 3087), 'dmt': (5.1, 27.1), 'baria': (0, 2), 'ninhbinh': (30, 33), 'lienket': (253, 1284)},
     (2025, 7): {'phumy': (604, 4657), 'buonkuop': (272, 1300), 'vt2': (409, 4260), 'mongduong': (331, 3843), 'dmt': (4.4, 35.8), 'baria': (0, 2), 'ninhbinh': (28, 61), 'lienket': (245, 1775)},
