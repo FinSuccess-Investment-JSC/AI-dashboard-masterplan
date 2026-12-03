@@ -5825,7 +5825,6 @@
     "blocks": [
      "duoc-10",
      "duoc-11",
-     "duoc-12",
      "duoc-21"
     ]
    },
@@ -6983,7 +6982,6 @@
     "blocks": [
      "duoc-10",
      "duoc-11",
-     "duoc-12",
      "duoc-21"
     ]
    },
@@ -8394,27 +8392,77 @@
    }
   },
   {
-   "id": "pharma.price-margin",
+   "id": "pharma.production.monthly",
+   "tier": "B",
+   "title": "Wi: nhập khẩu nguyên phụ liệu dược (tổng, Trung Quốc, Ấn Độ), nhập khẩu thuốc thành phẩm, IIP sản xuất thuốc (tháng, lũy kế)",
+   "wiBlocks": [
+    "production_trade",
+    "production_iip_ytd",
+    "production_recent"
+   ],
+   "wiContract": "data/pharma-wi-contract.json",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "NSO ngày 6 hằng tháng; Hải quan chi tiết mặt hàng và theo nước chậm ~2 tuần; WiData cập nhật sau công bố",
+   "source": {
+    "name": "WiData qua WiMCP (Hải quan, Cục Thống kê)",
+    "url": "https://widata.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-production.js",
+    "blocks": [
+     "duoc-p-api",
+     "duoc-p-origin",
+     "duoc-p-iip",
+     "duoc-p-drugs"
+    ]
+   },
+   "how": "Gọi lại đúng các lời gọi production_* trong data/pharma-wi-contract.json (lưu vào data/raw/wi/pharma/, đổi from_time của production_recent về đầu năm hoặc 3 tháng gần nhất), rồi python3 scripts/build_pharma_production.py. Chạy tăng dần: bản lưu mới ghi đè từng tháng, tháng cũ giữ nguyên.",
+   "gates": [
+    "Không chép tay số",
+    "Kim ngạch nhập khẩu không phải giá: không gọi là chi phí hay giá nguyên liệu",
+    "Cơ cấu theo nước: bỏ tháng có tổng các nước vượt tổng nhóm; số 9 tháng đối chiếu Trung Quốc ~76%, Ấn Độ ~12,7%",
+    "Wi không có chỉ số giá nhập khẩu nguyên liệu dược và chỉ số IIP mức tuyệt đối: chưa vẽ"
+   ]
+  },
+  {
+   "id": "pharma.production.financial",
    "tier": "A",
-   "title": "Chỉ số chi phí API (NPL nhập × tỷ giá), biên gộp quý",
+   "title": "Sản xuất dược: doanh thu, lợi nhuận gộp, cầu nối, chi phí, vốn lưu động, ROIC, dòng tiền (6 doanh nghiệp)",
    "schedule": {
     "type": "after",
     "items": [
-     "pharma.dav-tenders"
+     "pharma.industry-financials"
     ]
    },
    "where": {
     "page": "Duoc/index.html",
+    "file": "data/pharma-production.js",
     "blocks": [
-     "duoc-30",
-     "duoc-31"
+     "duoc-p-revenue",
+     "duoc-p-gross",
+     "duoc-p-bridge",
+     "duoc-p-opex",
+     "duoc-p-wc",
+     "duoc-p-roic",
+     "duoc-p-cash"
     ]
    },
-   "how": "Tự tính trong Duoc/app/pharma-dashboard.js từ PHARMA_PUBLIC và COMPANY_QUARTERLY",
+   "how": "python scripts/build_pharma_production.py sau scripts/build_pharma_financials.py; giao diện Duoc/app/pharma-production.js, phần tính Duoc/app/pharma-production-math.js (kiểm bằng tests/pharma-production.test.cjs)",
    "gates": [
-    "Không cập nhật BCTC trong đợt này"
+    "Số lấy từ data/pharma-financials.json, thiếu để null",
+    "Biên gộp tổng hợp = tổng lợi nhuận gộp ÷ tổng doanh thu cùng tập, không trung bình cộng biên",
+    "Cầu nối: ảnh hưởng doanh thu + ảnh hưởng biên = thay đổi lợi nhuận gộp, khớp tuyệt đối",
+    "Không có dòng chi phí nghiên cứu phát triển trong BCTC hợp nhất đã nạp: không vẽ"
    ],
-   "job": "Tự tính trong Duoc/app/pharma-dashboard.js từ PHARMA_PUBLIC và COMPANY_QUARTERLY"
+   "job": "Tự tính trong trình duyệt từ data/pharma-production.js"
   },
   {
    "id": "pharma.calendar",
