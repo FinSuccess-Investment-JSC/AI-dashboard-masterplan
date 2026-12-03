@@ -31,7 +31,12 @@ window.PKG = {
     {spark: 'spk-resin', price: 'resin_ppi', unit: '1982 = 100', digits: 1, color: C.plum, note: 'PPI hạt nhựa Mỹ'},
     {spark: 'spk-brent', price: 'brent', unit: 'USD/thùng', digits: 1, color: C.navy},
     {spark: 'spk-ex', fixed: ['6,94', 'tỷ USD', '10T/2026 · sản phẩm từ chất dẻo', '+12,7% so cùng kỳ'], spark2: [5.49, 5.18, 6.73, 7.47]},
-    {spark: 'spk-im', fixed: ['8,00', 'triệu tấn', '10T/2026 · chất dẻo nguyên liệu nhập', '11,55 tỷ USD'], spark2: [7.12, 6.81, 8.43, 9.66]},
+    {spark: 'spk-hh', price: 'henry_hub', unit: 'USD/MMBtu', digits: 2, color: C.gold},
+    {spark: 'spk-bag', fixed: ['1.080', 'triệu USD', '2024 · túi nhựa xuất khẩu', '+13,7% so với 2023'], spark2: [894.1, 910.0, 944.6, 1085.1, 949.7, 1080.0]},
+    // Ô văn bản bắt buộc (tỷ lệ, thuế suất): không có chuỗi thời gian nên không vẽ sparkline.
+    {spark: 'spk-law1', fixed: ['22', '%', 'NĐ 05/2025/NĐ-CP · hiệu lực 06/01/2025', 'Tỷ lệ tái chế bắt buộc']},
+    {spark: 'spk-law2', fixed: ['15', '%', 'NĐ 05/2025/NĐ-CP · hiệu lực 06/01/2025', 'Tỷ lệ tái chế bắt buộc']},
+    {spark: 'spk-law3', fixed: ['2', '%', 'NĐ 199/2025/NĐ-CP · từ 08/07/2025', 'Trước đó 0%']},
   ],
   charts: [
     /* ---------- Tổng quan ---------- */
@@ -78,19 +83,19 @@ window.PKG = {
     {id: 'chNhFcst', type: 'annual', categories: ['2022', '2023', '2024', '2025F', '2026F', '2027F', '2028F', '2029F', '2030F'],
       series: [['HDPE', [1178, 1032, 1013, 958, 940, 930, 930, 940, 940], C.navy, 'line'], ['PP', [1170, 998, 1001, 975, 940, 930, 940, 940, 940], C.teal, 'line'], ['PVC', [1144, 843, 806, 712, 715, 720, 750, 755, 755], C.red, 'line']],
       unit: 'USD/tấn', digits: 0, zeroBase: false, catLabel: 'Năm', table: 'tbl-nh-fcst', src: [BBG, FS], period: '2022 – 2030F', method: 'Giá bình quân năm; 2025F – 2030F là dự báo của Bloomberg.'},
-    {id: 'chNhResinType', type: 'donut', items: [['PE', 29.0, C.ink], ['PP', 21.2, C.teal], ['PVC', 14.3, C.red], ['PET', 6.9, C.sky], ['PUR', 5.9, C.gold], ['PS', 5.7, C.plum], ['Khác', 17.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resintype', src: [PE, FS]},
+    {id: 'chNhResinType', type: 'donut', pie: true, items: [['PE', 29.0, C.ink], ['PP', 21.2, C.teal], ['PVC', 14.3, C.red], ['PET', 6.9, C.sky], ['PUR', 5.9, C.gold], ['PS', 5.7, C.plum], ['Khác', 17.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resintype', src: [PE, FS]},
     {id: 'chNhPerCap', type: 'hbar', items: [['Châu Mỹ', 130, C.navy], ['Châu Âu', 124, C.navy], ['Trung Quốc', 73, C.navy], ['Thế giới', 61, C.gold], ['Châu Á (trừ Trung Quốc)', 37, C.navy], ['Đông Nam Á thu nhập trung bình thấp (gồm Việt Nam)', 34, C.red], ['Trung Đông và châu Phi', 21, C.navy]],
       unit: 'kg/người', digits: 0, labelW: 260, src: [OECD, FS], period: '2023'},
     {id: 'chNhCagr', type: 'hbar', items: [['Châu Á (trừ Trung Quốc)', 4.4, C.navy], ['Trung Đông và châu Phi', 3.8, C.navy], ['Trung Quốc', 3.1, C.navy], ['Thế giới', 2.7, C.gold], ['Châu Mỹ', 1.7, C.navy], ['Châu Âu', 1.2, C.navy]],
       unit: '%/năm', digits: 1, labelW: 200, src: [OECD, FS], period: 'dự báo 2022 – 2030F'},
-    {id: 'chNhUseWorld', type: 'donut', items: [['Bao bì', 32, C.ink], ['Xây dựng', 17, C.red], ['Kỹ thuật', 14, C.teal], ['Gia dụng', 10, C.sky], ['Khác', 27, C.grey]], digits: 0, total: 'Tổng sản lượng 2023: ~490 triệu tấn', table: 'tbl-nh-useworld', src: [OECD, FS]},
+    {id: 'chNhUseWorld', type: 'donut', pie: true, items: [['Bao bì', 32, C.ink], ['Xây dựng', 17, C.red], ['Kỹ thuật', 14, C.teal], ['Gia dụng', 10, C.sky], ['Khác', 27, C.grey]], digits: 0, total: 'Tổng sản lượng 2023: ~490 triệu tấn', table: 'tbl-nh-useworld', src: [OECD, FS]},
     {id: 'chNhPackRegion', type: 'donut', items: [['Châu Á – Thái Bình Dương', 45, C.ink], ['Bắc Mỹ', 27, C.teal], ['Châu Âu', 21, C.sky], ['Mỹ Latin', 5, C.gold], ['Trung Đông – châu Phi', 2, C.grey]], digits: 0, center: ['Bao bì', '2024'], table: 'tbl-nh-packreg', src: [['Precedence Research', 'https://www.precedenceresearch.com/'], FS]},
     {id: 'chNhPackUse', type: 'donut', items: [['Thực phẩm', 51, C.ink], ['Đồ uống', 19, C.teal], ['Chăm sóc cá nhân, gia đình', 12, C.sky], ['Y tế', 11, C.gold], ['Khác', 7, C.grey]], digits: 0, center: ['Bao bì', 'ứng dụng'], table: 'tbl-nh-packuse', src: [['Grand View Research', 'https://www.grandviewresearch.com/'], FS]},
     {id: 'chNhBuildCagr', type: 'hbar', items: [['Châu Á – Thái Bình Dương', 4.9, C.navy], ['Trung Đông và châu Phi', 3.9, C.navy], ['Thế giới', 3.8, C.gold], ['Mỹ Latin', 3.5, C.navy], ['Châu Âu', 2.9, C.navy], ['Bắc Mỹ', 2.4, C.navy]],
       unit: '%/năm', digits: 1, labelW: 200, src: [['Oxford Economics', 'https://www.oxfordeconomics.com/'], FS], period: 'dự báo 2024 – 2029F'},
 
     /* ---------- Việt Nam ---------- */
-    {id: 'chNhResinVN', type: 'donut', items: [['PE', 28.7, C.ink], ['PP', 25.6, C.teal], ['PVC', 12.6, C.red], ['Khác', 33.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resinvn', src: [FS]},
+    {id: 'chNhResinVN', type: 'donut', pie: true, items: [['PE', 28.7, C.ink], ['PP', 25.6, C.teal], ['PVC', 12.6, C.red], ['Khác', 33.1, C.grey]], center: ['Hạt nhựa', '2024'], table: 'tbl-nh-resinvn', src: [FS]},
     {id: 'chNhImport', type: 'annual', categories: YRS, series: [['Nhập khẩu', [7116.9, 6814.3, 8426.8, 9657.6, 7996.5], C.ink], ['Xuất khẩu', [1641.7, 1931.5, 2397.1, 2255.2, 2225.8], C.teal]],
       unit: 'nghìn tấn', digits: 0, catLabel: 'Kỳ', table: 'tbl-nh-import', src: [CUS_N, CUS], period: '10T/2026',
       method: 'Nhóm hàng "Chất dẻo nguyên liệu", Hải quan sơ bộ. Giá nhập bình quân (trị giá ÷ lượng): 1.741 USD/tấn (2022), 1.432 (2023), 1.398 (2024), 1.298 (2025), 1.445 (10T/2026).'},
@@ -130,19 +135,18 @@ window.PKG = {
         {q: 'Mỗi nhóm doanh nghiệp kiếm tiền từ đâu?', id: 'rf-q-model', take: ['nh-05']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
-      {k: 'world', t: 'Nhựa thế giới', d: 'Giá nguyên liệu, chủng loại hạt nhựa, nhu cầu theo khu vực và theo mảng.', kpis: ['spk-resin', 'spk-brent'], asof: () => lastPrice(['resin_ppi', 'brent', 'henry_hub']),
+      {k: 'world', t: 'Nhựa thế giới', d: 'Giá nguyên liệu, chủng loại hạt nhựa, nhu cầu theo khu vực và theo mảng.', kpis: ['spk-resin', 'spk-brent', 'spk-hh'], asof: () => lastPrice(['resin_ppi', 'brent', 'henry_hub']),
         flow: [['in', 'Đầu vào', 'Giá hạt nhựa, dầu, khí'], ['use', 'Tiêu thụ', 'Khu vực, mảng'], ['seg', 'Đầu ra', 'Bao bì, xây dựng']], items: [
         {stage: 'in'},
         {q: 'Giá hạt nhựa có đang đi theo giá dầu và khí?', id: 'rf-q-price', meta: '% thay đổi so với T1/2007 · theo tháng', take: ['nh-20']},
         {q: 'Giá HDPE, PP, PVC được dự báo đi đâu đến 2030?', id: 'rf-q-fcst', meta: 'USD/tấn · Bloomberg', take: ['nh-21']},
-        {q: 'Hạt nhựa nào chiếm phần lớn sản lượng thế giới?', id: 'rf-q-resintype', take: ['nh-22']},
+        {q: 'Hạt nhựa nào chiếm phần lớn, nhựa dùng vào đâu?', id: 'rf-q-resintype', pair: true, take: ['nh-22', 'nh-25']},
         {stage: 'use'},
         {q: 'Khu vực nào tiêu thụ nhiều, khu vực nào tăng nhanh?', id: 'rf-q-region', pair: true, take: ['nh-23', 'nh-24']},
-        {q: 'Nhựa dùng vào đâu?', id: 'rf-q-use', take: ['nh-25']},
         {stage: 'seg'},
         {q: 'Nhu cầu bao bì dồn vào khu vực và ứng dụng nào?', id: 'rf-q-pack', pair: true, take: ['nh-26', 'nh-27']},
         {q: 'Xây dựng ở khu vực nào tăng nhanh nhất?', id: 'rf-q-build', take: ['nh-29']}]},
-      {k: 'vn', t: 'Nhựa Việt Nam', d: 'Nguồn hạt nhựa, máy móc, sản phẩm và xuất khẩu.', kpis: ['spk-ex', 'spk-im'], asof: () => periodOf('chNhExport', 'Hải quan sơ bộ'),
+      {k: 'vn', t: 'Nhựa Việt Nam', d: 'Nguồn hạt nhựa, máy móc, sản phẩm và xuất khẩu.', kpis: ['spk-ex', 'spk-bag'], asof: () => periodOf('chNhExport', 'Hải quan sơ bộ'),
         flow: [['in', 'Đầu vào', 'Hạt nhựa, máy móc'], ['out', 'Sản xuất', 'Sản phẩm, thị phần'], ['ex', 'Đầu ra', 'Xuất khẩu, thị trường']], items: [
         {stage: 'in'},
         {q: 'Việt Nam phụ thuộc hạt nhựa nhập khẩu đến mức nào?', id: 'rf-q-resin', meta: 'nghìn tấn · Hải quan sơ bộ', take: ['nh-31', 'nh-30']},
@@ -152,7 +156,7 @@ window.PKG = {
         {stage: 'ex'},
         {q: 'Xuất khẩu sản phẩm nhựa đang tăng hay giảm?', id: 'rf-q-export', meta: 'triệu USD · Hải quan sơ bộ', take: ['nh-34', 'nh-35']},
         {q: 'Túi nhựa và sàn nhựa xuất khẩu dựa vào thị trường nào?', id: 'rf-q-bag', pair: true, take: ['nh-37', 'nh-39']}]},
-      {k: 'policy', t: 'Chính sách', d: 'Văn bản nào đổi chi phí nguyên liệu, nghĩa vụ tái chế hoặc sản lượng bao bì?', asof: () => window.PLASTIC_POLICY?.as_of || null, items: [
+      {k: 'policy', t: 'Chính sách', d: 'Văn bản nào đổi chi phí nguyên liệu, nghĩa vụ tái chế hoặc sản lượng bao bì?', kpis: ['spk-law1', 'spk-law2', 'spk-law3'], asof: () => window.PLASTIC_POLICY?.as_of || null, items: [
         {html: () => { const d = document.createElement('div'); d.id = 'plastic-policy'; window.NH_POLICY_MOUNT?.(d); return d; }}]},
     ]},
     mt14: {title: 'Tài chính ngành', subs: [
