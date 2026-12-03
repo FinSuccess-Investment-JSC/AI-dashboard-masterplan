@@ -76,7 +76,7 @@ const PICT = [
   // 02/12/2026: 05 Chính sách (flow Điện: 3 nhóm → module = câu hỏi + nhận định có số + chart); app/steel-policy.js dựng vào #steel-policy.
   {k: 'policy', t: 'Chính sách', goal: 'Phòng vệ thương mại trong nước, rào cản ở thị trường xuất khẩu, cầu nội địa: chính sách đánh vào doanh thu, biên và sản lượng từng nhóm sản phẩm.', flow: [], items: [{raw: '#steel-policy'}]},
 ];
-const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
+const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt15', 'Thép Trung Quốc'], ['mt7', 'Chủ đề nóng']];
 // 28/11/2026: bỏ tab Chính sách (người dùng yêu cầu); link cũ #mt4 về Tổng quan. Thẻ th-50, th-51, th-52 nằm lại trong pane ẩn.
 const ALIAS = {mt3: 'mt2', mt6: 'mt14', mt4: 'mt2'};  // 02/12/2026: #mt4 (Policy cũ) → Bức tranh ngành › 05 Chính sách (?sub=policy)
 // Khóa sub-tab cũ theo tab lớn. Tài chính ngành: total/compare (bản 27/11) → fin/companies (tên khóa như Điện ?fin=).
@@ -365,6 +365,16 @@ function financePane() {
   return host;
 }
 
+// 03/12/2026: tab lớn Thép Trung Quốc (#mt15). Nội dung do app/steel-china.js dựng từ data/steel/china/china-steel.js khi tab hiện.
+let cnHostEl = null;
+const cnBuild = () => { if (cnHostEl && cnHostEl.offsetParent !== null) window.SteelChina?.build(cnHostEl); };
+function chinaPane() {
+  let p = $('.majorpane[data-tab="mt15"]');
+  if (!p) { p = el('section', 'majorpane'); p.dataset.tab = 'mt15'; p.id = 'pane-mt15'; p.hidden = true; ($('.majorpane[data-tab="mt7"]') || $('.majorpane:last-of-type')).before(p); }
+  const host = el('div', 'cn-root'); host.id = 'th-cn-root';
+  p.replaceChildren(host); cnHostEl = host;
+}
+
 function nav(finHost) {
   const bar = $('.majortabbtn')?.parentElement; if (!bar) return;
   bar.replaceChildren();
@@ -374,6 +384,7 @@ function nav(finHost) {
     $$('.majorpane').forEach(p => { const on = p.dataset.tab === key; p.hidden = !on; p.classList.toggle('active', on); });
     [...bar.children].forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     if (key === 'mt14') setTimeout(finBuild, 30);  // dựng khi tab và sub-tab 01 hiện để đo đúng chiều rộng chart
+    if (key === 'mt15') setTimeout(cnBuild, 30);   // 03/12/2026: Thép Trung Quốc dựng khi tab hiện (steel-china.js)
     if (hash) { const u = new URL(location.href); u.searchParams.delete('sub'); /* đổi tab lớn: bỏ sub của tab trước */ u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
     return key;
@@ -418,6 +429,7 @@ function run() {
   buildTab('mt1');
   buildPicture();
   const finHost = financePane();
+  chinaPane();
   nav(finHost);
   window.dispatchEvent(new Event('steel:frame'));
 }
