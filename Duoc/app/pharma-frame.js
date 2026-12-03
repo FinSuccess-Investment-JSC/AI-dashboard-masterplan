@@ -32,14 +32,8 @@ const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
 /* 28/11/2026 chiều: goal = mục tiêu một câu dưới tiêu đề sub-tab; asof = [nhãn, khóa chuỗi PHARMA_PUBLIC] hoặc hàm → "Dữ liệu mới nhất"
    lấy quan sát mới nhất của dữ liệu vẽ trong sub-tab, không lấy ngày build. Ô số spk-* do pharma-dashboard.js điền. */
 const PICT = [
-  {k: 'all', t: 'Toàn ngành', goal: 'Thuốc, nguyên liệu nhập → sản xuất trong nước → quy mô thị trường: nhịp chung của ngành dược.', asof: [['số tháng', ['import_drugs', 'import_api', 'iip_pharma']]], kpis: ['spk-import', 'spk-iip', 'spk-pe'], flow: [['in', 'Đầu vào', 'Thuốc và nguyên liệu nhập khẩu'], ['prod', 'Sản xuất', 'Sản xuất thuốc trong nước'], ['out', 'Đầu ra', 'Quy mô thị trường, nền cầu']], items: [
-    {stage: 'in'},
-    {q: 'Nhập khẩu thuốc thành phẩm và nguyên liệu dược đang tăng hay giảm?', id: 'duoc-q-import', take: ['duoc-10']},
-    {stage: 'prod'},
-    {q: 'Sản xuất thuốc trong nước tăng hay giảm so cùng kỳ?', id: 'duoc-q-iip', take: ['duoc-11']},
-    {stage: 'out'},
-    {q: 'Thị trường dược Việt Nam lớn đến đâu?', id: 'duoc-q-size', take: ['duoc-13']},
-    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'duoc-q-heat', take: ['.fsv-heat']},
+  {k: 'all', t: 'Toàn ngành', goal: 'Pharmaceutical Market Monitor: quy mô và cấu trúc thị trường, nền cầu dài hạn, sản xuất trong nước, nhập khẩu thuốc và nguyên liệu.', asof: [['số tháng', ['import_drugs', 'import_api', 'iip_pharma']]], kpis: ['spk-mk-size', 'spk-mk-capita', 'spk-mk-iip', 'spk-mk-import', 'spk-mk-api', 'spk-mk-bhyt'], items: [
+    {raw: '#pharma-market'},
   ]},
   {k: 'mfg', t: 'Sản xuất dược', goal: 'Nguyên liệu API trả bằng USD → sản xuất thuốc → giá bán và biên gộp nhà sản xuất.', asof: [['số tháng', ['import_api', 'usdvnd', 'cpi_health']], () => qtrGm()], kpis: ['spk-api', 'spk-fx', 'spk-cpi'], flow: [['in', 'Đầu vào', 'API nhập trả bằng USD'], ['prod', 'Sản xuất', 'Sản lượng thuốc, hóa dược, dược liệu'], ['out', 'Đầu ra', 'Giá bán và biên gộp']], items: [
     {stage: 'in'},
@@ -292,7 +286,7 @@ function buildPicture() {
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.t)}</h2>${s.goal ? `<p>${esc(s.goal)}</p>` : ''}</div><span class="pp-asof">${esc(asof)}</span>`));
     // Ô số: chỉ ô đã có số (pharma-dashboard.js điền); ô còn "—" (thiếu dữ liệu) để lại trong khối ẩn, không bịa số.
     const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(sp => { const t = kpiTile(sp); if (t && /\d/.test(t.querySelector('.value')?.textContent || '')) g.append(t); });
-    if (g.children.length) { g.style.setProperty('--pp-n', Math.min(4, g.children.length)); p.append(g); }
+    if (g.children.length) { g.style.setProperty('--pp-n', Math.min(6, g.children.length)); p.append(g); }
     /* 28/11/2026 (người dùng: trang đưa khách xem): không đặt thẻ dẫn sang sub-tab khác; khâu không còn chart thì bỏ khỏi
        thanh luồng và không hiện tiêu đề khâu; mục dạng bảng (không có chart) dời xuống cuối sub-tab, sau mọi chart. */
     const isTable = n => !n.querySelector('[id^="ch"],canvas,svg') && !!n.querySelector('table');

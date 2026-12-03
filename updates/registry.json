@@ -5846,6 +5846,49 @@
    "job": "refresh-data.yml (mỗi lượt refresh)"
   },
   {
+   "id": "pharma.market.monitor",
+   "tier": "A",
+   "title": "Pharmaceutical Market Monitor (Toàn ngành): nhập khẩu theo HS và nước, dân số già, chi tiêu y tế, IIP lũy kế, CPI y tế so cùng kỳ",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "NSO ngày 6 hằng tháng; Hải quan chậm ~2 tuần; World Bank và UN Comtrade theo năm",
+   "source": {
+    "name": "Cục Thống kê (NSO), Cục Hải quan, World Bank, UN Comtrade",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-market.js",
+    "blocks": [
+     "duoc-m-111",
+     "duoc-m-112",
+     "duoc-m-121",
+     "duoc-m-122",
+     "duoc-m-131",
+     "duoc-m-141",
+     "duoc-m-142",
+     "duoc-m-143",
+     "duoc-m-144",
+     "duoc-m-145",
+     "duoc-m-151"
+    ]
+   },
+   "how": "python3 scripts/fetch_nso.py && python3 scripts/fetch_customs.py && python3 scripts/fetch_pharma_market.py → build_pharma_market.py (chạy trong scripts/ci_public_feeds.sh)",
+   "gates": [
+    "Chỉ nguồn công khai gốc",
+    "Thiếu nguồn thì để trống, không nội suy",
+    "IIP là % so cùng kỳ, không tính YoY lần hai",
+    "Số chép tay (quy mô thị trường, kênh, BHYT) chỉ khi đã mở nguyên văn nguồn, lưu trong data/pharma/market/*.json"
+   ],
+   "job": "refresh-data (mỗi lượt refresh)"
+  },
+  {
    "id": "pharma.public.valuation",
    "tier": "A",
    "title": "P/E, P/B ngành dược theo phiên",

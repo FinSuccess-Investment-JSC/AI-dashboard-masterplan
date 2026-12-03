@@ -20,9 +20,10 @@
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/pharma-public-data.js?v=dea6f8648da9" defer></script>
+<script src="../data/pharma-public-data.js?v=60b467b7d3c8" defer></script>
 <script src="../data/pharma-extra-data.js?v=a81e0013bded" defer></script>
-<script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
+<script src="../data/pharma-market.js?v=450daed333e5" defer></script>
+<script src="app/sector-visuals.js?v=88c3489d1c56" defer></script>
 <script src="app/pharma-dashboard.js?v=914603fea183" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
@@ -38,6 +39,7 @@
 <script src="../data/pharma-policy.js?v=df5a6f599e74" defer></script>
 <script src="app/pharma-policy.js?v=c2e97128bf75" defer></script>
 <script src="app/pharma-eco.js?v=ecojs0000001" defer></script>
+<script src="app/pharma-market.js?v=4d5bb7b5de3d" defer></script>
 <script src="app/pharma-frame.js?v=699cfd3867a1" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=90a4cea655a1" defer></script>
@@ -86,7 +88,8 @@
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="pharma" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=a22e22dce5ad">
 <style>
-  #pane-mt2 .pp-kpis,
+  /* 03/12/2026: sub-tab Toàn ngành (Pharmaceutical Market Monitor) giữ hàng 6 ô số theo đặc tả, không dùng dải tóm tắt tự sinh */
+  #pane-mt2 .pp-pane:not([data-sub="all"]) .pp-kpis,
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
@@ -131,6 +134,13 @@
       <div class="kpi"><div class="label">CPI thuốc &amp; y tế</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-cpi"></div></div>
       <div class="kpi"><div class="label">Tỷ giá trung tâm</div><div class="value">—</div><div class="delta"></div><div class="sub">NHNN</div><div id="spk-fx"></div></div>
       <div class="kpi"><div class="label">P/E ngành dược</div><div class="value">—</div><div class="delta"></div><div class="sub">—</div><div id="spk-pe"></div></div>
+      <!-- 03/12/2026: ô số Toàn ngành (pharma-market.js điền) -->
+      <div class="kpi"><div class="label">Quy mô thị trường dược</div><div class="value">—</div><div class="delta"></div><div class="sub">IMARC</div><div id="spk-mk-size"></div></div>
+      <div class="kpi"><div class="label">Chi tiêu thuốc bình quân</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-mk-capita"></div></div>
+      <div class="kpi"><div class="label">Tăng trưởng IIP sản xuất dược</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-mk-iip"></div></div>
+      <div class="kpi"><div class="label">Nhập khẩu dược phẩm</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-mk-import"></div></div>
+      <div class="kpi"><div class="label">Nhập khẩu nguyên phụ liệu dược</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-mk-api"></div></div>
+      <div class="kpi"><div class="label">Tỷ lệ bao phủ BHYT</div><div class="value">—</div><div class="delta"></div><div class="sub">BHXH</div><div id="spk-mk-bhyt"></div></div>
       <!-- 28/11/2026: ô số thêm cho sub-tab Bức tranh ngành (pharma-dashboard.js điền) -->
       <div class="kpi"><div class="label">Trúng thầu thuốc toàn quốc</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-tender"></div></div>
       <div class="kpi"><div class="label">Trúng thầu 6 mã dược niêm yết</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-tender-co"></div></div>
@@ -174,6 +184,7 @@
     </div>
   </div>
   <div class="majorpane" data-tab="mt2" id="pane-mt2">
+  <div id="pharma-market" hidden></div>
   <section class="section">
     <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Cầu là tiền thuốc, BHYT và lượt khám; cung là thuốc sản xuất trong nước, thuốc nhập và mạng lưới nhà thuốc, bệnh viện.</p></div></div>
     <h3 class="subhead">Dược phẩm</h3>
