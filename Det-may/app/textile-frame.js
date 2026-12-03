@@ -75,10 +75,10 @@ const PICT = [
   ]},
   {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí lao động → sản lượng vải, quần áo → mặt hàng xuất khẩu.',
     asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
-    flow: [['in', 'Đầu vào', 'Vải, phụ liệu nhập · chi phí lao động'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
+    flow: [['in', 'Đầu vào', 'Nguyên liệu và chi phí sản xuất'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
     {stage: 'in'},
-    {q: 'Nhà may có đang nhập thêm vải và phụ liệu?', id: 'tx-q-import', main: ['dm-07']},
-    {q: 'Chi phí lao động và năng lượng tăng bao nhiêu?', id: 'tx-q-labor', main: ['dm-14']},
+    {q: 'Diễn biến nhập khẩu nguyên liệu dệt may', id: 'tx-q-import', grid: {ids: ['dm-07', 'dm-48'], cols: 'minmax(0, 3fr) minmax(0, 2fr)'}},
+    {q: 'Áp lực chi phí sản xuất ngành dệt may', id: 'tx-q-labor', grid: {ids: ['dm-49', 'dm-50', 'dm-51', 'dm-52'], cols: 'minmax(0, 1fr) minmax(0, 1fr)'}},
     {stage: 'prod'},
     {q: 'Nhà dệt trong nước có sản xuất thêm vải?', id: 'tx-q-fabric', main: ['dm-09']},
     {q: 'Sản lượng quần áo đang tăng hay giảm?', id: 'tx-q-garment', main: ['dm-06']},
@@ -233,7 +233,8 @@ function takeOne(sel) {
 }
 // Câu hỏi đánh số: header.pp-ph > span.pp-num + h3 → .pp-main (chart trả lời chính) → .pp-sup1 (chart/bảng phụ).
 function question(it, num) {
-  const main = (it.main || []).map(takeOne).filter(Boolean); if (!main.length) return null;
+  // it.grid: nhiều thẻ chart trong một lưới (3.1 hai chart 60:40, 3.2 lưới 2×2); trải cả hàng (cl-wide-src) trong bố cục gọn.
+  const main = it.grid ? (() => { const cards = it.grid.ids.map(takeOne).filter(Boolean); if (!cards.length) return []; const g = el('div', 'tix-grid cl-wide-src' + (it.grid.ids.length === 2 ? ' tix-g31' : '')); g.style.setProperty('--cols', it.grid.cols); cards.forEach(c => g.append(c)); return [g]; })() : (it.main || []).map(takeOne).filter(Boolean); if (!main.length) return null;
   const sup = (it.sup || []).map(takeOne).filter(Boolean);
   const panel = el('section', 'pp-panel pp-q tx-q'); panel.id = it.id;
   panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${num}</span><div><h3>${esc(it.q)}</h3></div></header>`;

@@ -2326,6 +2326,7 @@
      "dm-05",
      "dm-06",
      "dm-07",
+     "dm-48",
      "dm-08",
      "dm-09",
      "dm-13",
@@ -2334,7 +2335,7 @@
      "dm-17"
     ]
    },
-   "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml)",
+   "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml) Lịch sử nhập khẩu trước 2019 (từ 01/2015): data/raw/public/customs-history.json do scripts/fetch_customs_import_history.py tạo (đọc theo toạ độ chữ, có phép kiểm cộng dồn và % cùng kỳ); tháng PDF lỗi lớp chữ: data/raw/public/customs-manual.json; build_sector_public.py chỉ điền ô còn trống.",
    "gates": [
     "Chỉ nguồn công khai gốc; không dùng số Wi",
     "Thiếu nguồn thì để trống, không điền tay"
@@ -2513,6 +2514,37 @@
    ]
   },
   {
+   "id": "textile.inputs",
+   "tier": "C",
+   "status": "manual",
+   "title": "Đầu vào: lương tối thiểu vùng, biểu giá điện ngành sản xuất, CPI, thu nhập bình quân người lao động",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Theo ngày hiệu lực của nghị định/quyết định; CPI hằng tháng; thu nhập hằng năm",
+   "source": {
+    "name": "Chính phủ · Bộ Công Thương · EVN · Cục Thống kê (qua WiData) · báo cáo thường niên doanh nghiệp",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "file": "data/textile-inputs.js",
+    "blocks": [
+     "dm-49",
+     "dm-50",
+     "dm-51",
+     "dm-52"
+    ]
+   },
+   "how": "Sửa data/textile/inputs.json: thêm mốc lương/biểu giá điện theo ngày hiệu lực (kèm số văn bản, link, doc_checked), thêm tháng CPI (chuỗi chỉ số 2024 = 100, đối chiếu NSO), thêm năm thu nhập (mỗi chuỗi một định nghĩa). Rồi python scripts/build_textile_inputs.py.",
+   "gates": [
+    "Mức lương/biểu giá đọc từ văn bản gốc (doc_checked) hoặc ghi rõ nguồn thứ cấp",
+    "Không nội suy giữa các lần điều chỉnh",
+    "Không ghép chuỗi thu nhập khác định nghĩa",
+    "CPI tháng mới phải khớp bản công bố của NSO trước khi đưa vào"
+   ]
+  },
+  {
    "id": "textile.policy",
    "tier": "C",
    "title": "Lương tối thiểu, BHXH, thuế, EPR, yêu cầu xanh EU, phòng vệ thương mại sợi",
@@ -2532,7 +2564,6 @@
    "where": {
     "page": "Det-may/index.html",
     "blocks": [
-     "dm-14",
      "dm-15",
      "dm-16",
      "dm-18"

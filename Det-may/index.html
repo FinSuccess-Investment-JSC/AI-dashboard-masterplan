@@ -20,13 +20,16 @@
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/textile-public-data.js?v=7331214b9174" defer></script>
+<script src="../data/textile-public-data.js?v=e1aa7874a3ba" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
-<script src="app/textile-dashboard.js?v=539520d59c4c" defer></script>
+<script src="app/textile-dashboard.js?v=aaa3e7ed6f2b" defer></script>
 <script src="../data/textile-fdi-export.js?v=6aaad8547d20" defer></script>
 <script src="app/textile-fdi.js?v=30c67d83cfdc" defer></script>
 <script src="../data/textile-export.js?v=4da04b1831e9" defer></script>
 <script src="app/textile-export.js?v=803d32678687" defer></script>
+<script src="../data/textile-inputs.js?v=d238a57444ab" defer></script>
+<script src="app/textile-inputs-calc.js?v=06941c1c762e" defer></script>
+<script src="app/textile-inputs.js?v=7ce916db6c39" defer></script>
 <script src="../data/textile-overview.js?v=12f504999c6f" defer></script>
 <script src="app/textile-overview.js?v=3fdfdbda6077" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
@@ -69,12 +72,12 @@
 <script src="../data/textile-policy.js?v=bda8ccde93a2" defer></script>
 <script src="app/textile-policy.js?v=b050261c33ea" defer></script>
 <link rel="stylesheet" href="app/textile-policy.css?v=2cd55f7f42aa">
-<script src="app/textile-frame.js?v=99c1c45730bb" defer></script>
+<script src="app/textile-frame.js?v=18c9147e78dd" defer></script>
 <script src="../data/textile-news.js?v=b9cb139ef754" defer></script>
 <script src="app/textile-news.js?v=e315f77eecee" defer></script>
 <script src="app/legal-config.js?v=b06a7e37b411" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-bot4"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-det-may-dau-vao"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -94,6 +97,7 @@
 <link rel="stylesheet" href="app/textile-news.css?v=04fb4b3a26d3">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
 <link rel="stylesheet" href="app/textile-export.css?v=dcb4b8941b1a">
+<link rel="stylesheet" href="app/textile-inputs.css?v=36af106ff9ad">
 <link rel="stylesheet" href="app/textile-overview.css?v=d1c990886ad4">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/textile.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
@@ -218,10 +222,34 @@
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-garment"></table></div></details>
       </div>
       <div class="card" data-block-id="dm-07" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Nhập khẩu nguyên liệu dệt may — theo tháng</div>
-        <div class="chart-sub">triệu USD · vải, nguyên phụ liệu, bông, xơ sợi</div>
+        <div class="chart-title">Giá trị nhập khẩu nguyên liệu dệt may</div>
+        <div class="chart-sub">triệu USD · tháng</div>
         <div id="chImport"></div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-import"></table></div></details>
+      </div>
+      <div class="card" data-block-id="dm-48" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng nhập khẩu nguyên liệu dệt may</div>
+        <div class="chart-sub">% so với cùng kỳ · tháng</div>
+        <div id="chImpYoy"></div>
+      </div>
+      <div class="card" data-block-id="dm-49" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Lương tối thiểu theo vùng</div>
+        <div class="chart-sub">triệu đồng/tháng · theo ngày hiệu lực</div>
+        <div id="chMinWage"></div>
+      </div>
+      <div class="card" data-block-id="dm-50" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Thu nhập bình quân người lao động</div>
+        <div class="chart-sub">triệu đồng/tháng · năm</div>
+        <div id="chIncome"></div>
+      </div>
+      <div class="card" data-block-id="dm-51" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
+        <div class="chart-title">Biểu giá điện ngành sản xuất</div>
+        <div class="chart-sub">đồng/kWh, chưa gồm VAT · theo ngày hiệu lực</div>
+        <div id="chPower"></div>
+      </div>
+      <div class="card" data-block-id="dm-52" data-update-kind="derived" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Chỉ số chi phí đầu vào</div>
+        <div class="chart-sub">năm gốc = 100 · bình quân năm</div>
+        <div id="chCostIdx"></div>
       </div>
     </div>
     <h3 class="subhead">Sợi</h3>
@@ -272,13 +300,6 @@
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-psf-spread"></table></div></details>
         <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Định mức 0,86 tấn PTA + 0,34 tấn MEG cho 1 tấn polyester là định mức ngành phổ biến, không phải số của STK. PSF là xơ ngắn; STK kéo sợi filament (POY/DTY) từ chip PET nên spread này là proxy cho giá đầu vào – đầu ra của cả chuỗi polyester Trung Quốc, chưa trừ điện, nhân công, khấu hao. Hợp đồng liên tục Trịnh Châu/Đại Liên có bước nhảy khi chuyển hợp đồng.</div></details>
       </div>
-    </div>
-    <div class="card" style="margin-top:14px" data-block-id="dm-14" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-      <div class="chart-title">Chi phí lao động và năng lượng</div>
-      <div class="chart-sub">mức áp dụng hiện hành</div>
-      <div class="tablewrap"><table class="compare-table"><thead><tr><th>Khoản</th><th>Trước</th><th>Sau</th><th>Hiệu lực</th></tr></thead><tbody><tr><td>Lương tối thiểu vùng I</td><td>4,96 triệu đ/tháng</td><td><b>5,31 triệu đ/tháng</b> (+350 nghìn)</td><td>01/01/2026 · NĐ 293/2025</td></tr><tr><td>Lương tối thiểu bình quân 4 vùng</td><td>—</td><td><b>+7,2%</b></td><td>01/01/2026</td></tr><tr><td>Giá điện bán lẻ bình quân</td><td>2.103,11 đ/kWh</td><td><b>2.204,07 đ/kWh</b> (+4,8%)</td><td>10/05/2025</td></tr><tr><td>Lương bình quân lao động dệt may</td><td>—</td><td>~11,7 triệu đ/tháng</td><td>2025</td></tr></tbody></table></div>
-      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Điều chỉnh giá điện năm 2026 chưa xác minh được. Vùng I trước 2026 lấy từ NĐ 74/2024 (4,96 triệu đ).</div></details>
-      <div class="source-note">Nguồn: <a href="https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html" target="_blank" rel="noopener">Báo Pháp luật – Tăng lương tối thiểu vùng từ 1/1/2026</a> · <a href="https://baophapluat.vn/gia-dien-ban-le-binh-quan-tang-48-len-hon-2204-dongkwh-tu-ngay-105-post547893.html" target="_blank" rel="noopener">Báo Pháp luật – giá điện +4,8% từ 10/5</a> · <a href="https://investvietnam.gov.vn/en/nghanh.nghd/30/textile-and-garment.html" target="_blank" rel="noopener">Invest Vietnam</a> · <a href="https://vietnamfinance.vn/lanh-dao-vitas-tra-luong-nhu-vincons-thi-doanh-nghiep-det-may-pha-san-d147242.html" target="_blank" rel="noopener">VietnamFinance – Lãnh đạo VITAS về lương</a></div>
     </div>
   </section>
   </div>
