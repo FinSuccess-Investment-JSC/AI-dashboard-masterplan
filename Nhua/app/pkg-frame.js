@@ -65,7 +65,15 @@ function buildTab(key) {
     const p = el('div', 'pp-pane rf-pane'); p.id = `rf-${key}-${s.k}`; p.dataset.sub = s.k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id);
     let asof = ''; try { asof = asofText(typeof s.asof === 'function' ? s.asof() : s.asof); } catch (e) { console.warn('asof', s.k, e); }
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${lab}</span><h2>${esc(s.t)}</h2><p>${esc(s.d)}</p></div><div class="rf-hside">${asof ? `<span class="pp-asof">${esc(s.asofLabel || 'Dữ liệu mới nhất')}: ${esc(asof)}</span>` : ''}<a class="rf-permalink" href="?sub=${s.k}#${key}" title="Link trực tiếp tới mục này">Link mục ↗</a></div>`));
-    if (s.kpis) { const g = el('section', 'grid kpis pp-kpis'); s.kpis.forEach(sp => { const c = kpi(sp); if (c) g.append(c); }); if (g.children.length) p.append(g); }
+    // Ô số đầu tab (03/12/2026): dạng ô nhỏ như dải tóm tắt (tr-tile), không biểu đồ nhỏ; số do pkg-dashboard.js điền vào thẻ .kpi nguồn rồi đọc lại ở đây.
+    if (s.kpis) {
+      const g = el('div', 'nh-recap'), esc2 = x => String(x ?? '').replace(/[&<>"]/g, ch => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[ch]));
+      s.kpis.forEach(sp => { const c = kpi(sp); if (!c) return;
+        const ve = c.querySelector('.value'), unit = ve.querySelector('.unit')?.textContent || '', val = [...ve.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(), sub = c.querySelector('.sub')?.textContent || '', dl = c.querySelector('.delta')?.textContent || '';
+        const t = el('div', 'tr-tile nh-tile', `<span class="tr-k">${esc2(c.querySelector('.label')?.textContent)}</span><span class="tr-v">${esc2(val)}${unit ? `<small>${esc2(unit)}</small>` : ''}</span><span class="tr-s">${esc2(sub)}${dl ? ' · ' + (/^[+]/.test(dl) ? `<span class="up">${esc2(dl)}</span>` : /^[−-]/.test(dl) ? `<span class="dn">${esc2(dl)}</span>` : esc2(dl)) : ''}</span>`);
+        g.append(t); c.remove(); });
+      if (g.children.length) p.append(g);
+    }
     if (s.flow) {
       const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
       bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#rf-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');

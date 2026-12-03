@@ -479,8 +479,8 @@ const SECTIONS = [
   ['coal', '03', 'Nhiệt điện than', 'Nhiệt điện than', 'Giá than → sản lượng nhiệt điện than → giá bán so với chi phí nhiên liệu.'],
   ['gas', '04', 'Nhiệt điện khí', 'Nhiệt điện khí & LNG', 'Giá khí, LNG → sản lượng điện khí → giá bán so với chi phí nhiên liệu, nguồn LNG mới.'],
   ['re', '05', 'Gió & mặt trời', 'Điện gió & mặt trời', 'Sản lượng gió, mặt trời → tỷ trọng trong hệ thống.'],
-  ['policy', '06', 'Chính sách', 'Chính sách', 'Quy hoạch & đầu tư, giá điện & hợp đồng.'],
-  ['corp', '07', 'Sản lượng doanh nghiệp', 'Sản lượng điện doanh nghiệp', 'Sản lượng phát và sản lượng hợp đồng Qc từng nhà máy của doanh nghiệp, theo tháng.']
+  ['corp', '06', 'Sản lượng doanh nghiệp', 'Sản lượng điện doanh nghiệp', 'Sản lượng phát và sản lượng hợp đồng Qc từng nhà máy của doanh nghiệp, theo tháng.'],
+  ['policy', '07', 'Chính sách', 'Chính sách', 'Quy hoạch & đầu tư, giá điện & hợp đồng.']
 ];
 // Ba khâu của từng loại nguồn; khâu không có chart thì không hiện.
 const FLOW = {
@@ -506,7 +506,7 @@ function build() {
   { const d25 = C('dien-25'); if (d25) { d25.hidden = true; d25.classList.add('pp-old'); } }  // chart thiếu hụt (1.10) bỏ 03/12/2026
   const moved = ['dien-24'].map(id => { const c = C(id); if (!c) return null; const note = el('div', 'card pp-moved', `<div class="chart-title">${esc(c.querySelector('.chart-title')?.textContent || '')}</div><p class="research-caption">Biểu đồ đã chuyển sang <a href="?section=system#mt2" data-pp-go="system">Bức tranh ngành › Toàn hệ thống</a>.</p>`); c.before(note); return c; });
 
-  if (head) head.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn hệ thống → thủy điện → nhiệt điện than → nhiệt điện khí → gió & mặt trời → chính sách → sản lượng doanh nghiệp. Mỗi loại nguồn đi theo luồng đầu vào → sản xuất → đầu ra. Toàn cảnh ngành: <a href="?ov=map#mt1" data-ov-go="map">← Tổng quan ngành</a>.</p></div>`;
+  if (head) head.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn hệ thống → thủy điện → nhiệt điện than → nhiệt điện khí → gió & mặt trời → sản lượng doanh nghiệp → chính sách. Mỗi loại nguồn đi theo luồng đầu vào → sản xuất → đầu ra. Toàn cảnh ngành: <a href="?ov=map#mt1" data-ov-go="map">← Tổng quan ngành</a>.</p></div>`;
   const nav = el('div', 'pp-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Nhóm câu hỏi phân tích');
   head ? head.after(nav) : section.prepend(nav);
   const tabs = {}; let anchor = nav;

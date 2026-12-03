@@ -158,7 +158,7 @@
   }
   function build(pane) {
     if (!pane.checkVisibility?.() && pane.offsetParent === null) return; // chỉ dựng tab đang mở
-    const canvases = [...pane.querySelectorAll('canvas')].filter(c => Chart.getChart(c) && !hiddenIn(c, pane));
+    const canvases = [...pane.querySelectorAll('canvas')].filter(c => Chart.getChart(c) && !hiddenIn(c, pane) && !c.closest('[data-no-recap]'));  // chart so sánh các năm theo tháng (Sản lượng doanh nghiệp) không có "kỳ mới nhất" để tóm tắt
     const sig = String(canvases.length);
     if (pane.dataset.trSig === sig) return;
     pane.dataset.trSig = sig;
