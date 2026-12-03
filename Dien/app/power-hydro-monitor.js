@@ -297,6 +297,7 @@
     const k = kpis(); if (k) host.append(k);
     const cards = []; [chart1, chart2, chart3, chart4, chart5, chart6, chart7, chart8, chart9].forEach(f => { try { f(cards); } catch (e) { console.error('[hydro-monitor]', f.name, e); } });
     const grid = el('div', 'phm-grid'); cards.forEach(c => grid.append(c)); host.append(grid);
+    if (st.co.has('TBC') && window.PowerTbc) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'TBC · Thác Bà 1 — dữ liệu quý')); const w = el('div'); box.append(w); host.append(box); window.PowerTbc.mount(w); }
     if (st.co.has('CHP') && window.PowerChp) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'CHP · A Lưới — dữ liệu vận hành chi tiết')); const w = el('div'); box.append(w); host.append(box); window.PowerChp.mount(w, 'chp-a-luoi'); }
     host.append(el('p', 'phm-foot', `Dữ liệu cập nhật đến ${esc((D.as_of || '').split('-').reverse().join('/'))}. Phạm vi là các doanh nghiệp trong bộ theo dõi (${D.companies.map(c => c.code).join(', ')}), không phải toàn ngành thủy điện. ${esc(D.notes?.PGV || '')}`));
   }

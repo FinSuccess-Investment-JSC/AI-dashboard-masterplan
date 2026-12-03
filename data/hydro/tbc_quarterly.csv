@@ -1,0 +1,24 @@
+period,ticker,plant,volume_million_kwh,asp_vnd_kwh,volume_status,asp_status
+2021Q1,TBC,Thac Ba 1,133.80,,derived,missing
+2021Q2,TBC,Thac Ba 1,86.50,,derived,missing
+2021Q3,TBC,Thac Ba 1,64.90,,derived,missing
+2021Q4,TBC,Thac Ba 1,52.30,,derived,missing
+2022Q1,TBC,Thac Ba 1,106.80,1017,derived,derived
+2022Q2,TBC,Thac Ba 1,92.10,1100,derived,derived
+2022Q3,TBC,Thac Ba 1,110.00,1226,derived,derived
+2022Q4,TBC,Thac Ba 1,96.20,1426,derived,derived
+2023Q1,TBC,Thac Ba 1,112.60,1045.1,derived,reported
+2023Q2,TBC,Thac Ba 1,56.60,614,derived,reported
+2023Q3,TBC,Thac Ba 1,72.10,410,derived,reported
+2023Q4,TBC,Thac Ba 1,61.80,1020,derived,reported
+2024Q1,TBC,Thac Ba 1,73.27,938.6,derived,derived
+2024Q2,TBC,Thac Ba 1,73.00,402,reported,reported
+2024Q3,TBC,Thac Ba 1,162.00,843,derived,reported
+2024Q4,TBC,Thac Ba 1,101.26,833,derived,reported
+2025Q1,TBC,Thac Ba 1,79.87,754,derived,reported
+2025Q2,TBC,Thac Ba 1,118.77,724,derived,reported
+2025Q3,TBC,Thac Ba 1,174.80,649,derived,reported
+2025Q4,TBC,Thac Ba 1,106.21,646,derived,reported
+2026Q1,TBC,Thac Ba 1,119.75,926,reported,reported
+2026Q2,TBC,Thac Ba 1,100.62,759,reported,reported
+2026Q3,TBC,Thac Ba 1,137.60,1040,reported,reported

@@ -81,3 +81,4 @@ for src in sbh sba vsh shp sjd pow_hydro others_a others_b; do
   if [ -f "scripts/hydro/fetch_${src}.py" ]; then HYDRO_NO_RAW=1 timeout 900 python "scripts/hydro/fetch_${src}.py" || true; fi
 done
 python scripts/build_hydro_monitor.py || true
+python scripts/hydro/check_tbc_new_quarter.py || true  # TBC: báo kỳ BCTC mới chưa nhập vào data/hydro/tbc_quarterly.csv
