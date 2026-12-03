@@ -5,6 +5,7 @@
     python scripts/build_sector_consensus.py steel dairy
 
 Đầu vào, không gõ tay số nào:
+  - Ưu tiên WiData; ngành chưa có dữ liệu WiData thì dùng data/raw/vnd/recommendations.json (scripts/fetch_vnd_recommendations.py, không có dự phóng LNST)
   - data/raw/wi/consensus/*.json   WiData co_reports (giá mục tiêu, khuyến nghị, dự phóng LNST của CTCK) và co_plans (kế hoạch ĐHĐCĐ),
     lưu nguyên văn bằng: python scripts/wi_capture_session.py --session-dir <phiên> --out data/raw/wi/consensus --endpoint co_reports,co_plans
   - data/<ngành>-financials.json   danh sách mã và nhóm doanh nghiệp của ngành (cùng khuôn IndustryFin)
@@ -82,12 +83,28 @@ def load_raw():
     return list(reports.values()), plans, asked
 
 
+VND = ROOT / 'data' / 'raw' / 'vnd' / 'recommendations.json'
+VND_REC = {'BUY': 'MUA', 'HOLD': 'TRUNG LẬP', 'SELL': 'BÁN'}
+
+
+def load_vnd():
+    """Khuyến nghị từ API VNDirect (scripts/fetch_vnd_recommendations.py), đổi về cùng khuôn với co_reports của WiData. Không có dự phóng LNST."""
+    if not VND.exists():
+        return {}
+    out = {}
+    for code, rows in json.loads(VND.read_text(encoding='utf-8')).get('tickers', {}).items():
+        out[code] = [{'symbol': code, 'source': r['firm'], 'report_title': None, 'recommendation': VND_REC.get(r.get('type'), 'KHÁC'),
+                      'recommendation_date': r['reportDate'], 'target_price': r['targetPrice'] * 1000 if r.get('targetPrice') else None,
+                      'target_price_adjusted': None, 'net_income_forecast': None, 'net_income_forecast_n1': None} for r in rows]
+    return out
+
+
 def med(v):
     v = [x for x in v if x is not None]
     return statistics.median(v) if v else None
 
 
-def build(key, reports, plans, asked, cv, vh):
+def build(key, reports, plans, asked, vnd, cv, vh):
     fin_name, label = SECTORS[key]
     fin = json.loads((ROOT / 'data' / f'{fin_name}.json').read_text(encoding='utf-8'))
     if fin_name.endswith('-data'):
@@ -96,12 +113,18 @@ def build(key, reports, plans, asked, cv, vh):
     groups = [{'id': g['id'], 'label': g['label'], 'color': g.get('color') or '#9AA3BD'} for g in fin['groups']]
     tick = {t for t, _ in firms}
     rep = [r for r in reports if r['symbol'] in tick]
-    if not tick <= asked:
-        print(f'{key}: chưa hỏi WiData đủ {len(tick - asked)}/{len(tick)} mã ({", ".join(sorted(tick - asked)[:6])}…), bỏ qua (tab Consensus chưa bật)')
-        return
-    if not rep:
-        print(f'{key}: chưa có báo cáo CTCK trong data/raw/wi/consensus, bỏ qua (tab Consensus chưa bật)')
-        return
+    source_name = 'WiData'
+    if not (tick <= asked and rep):
+        # Chưa có đủ dữ liệu WiData cho ngành này: dùng khuyến nghị VNDirect nếu đã lấy đủ mọi mã của ngành.
+        if tick <= set(vnd):
+            rep = [r for t in tick for r in vnd[t]]
+            source_name = 'VNDirect'
+        elif not tick <= asked:
+            print(f'{key}: chưa có dữ liệu CTCK đủ mọi mã ({", ".join(sorted(tick - asked - set(vnd))[:6])}…), bỏ qua (tab Consensus chưa bật)')
+            return
+        else:
+            print(f'{key}: chưa có báo cáo CTCK, bỏ qua (tab Consensus chưa bật)')
+            return
     as_of = max([r['recommendation_date'] for r in rep] + [cv['latest_observation']])
     since = (date.fromisoformat(as_of) - timedelta(days=WINDOW_DAYS)).isoformat()
     latest = {}
@@ -162,8 +185,8 @@ def build(key, reports, plans, asked, cv, vh):
     pb_all = sum(weight[s] * cv['companies'][s]['pb'] for s in weight if cv['companies'].get(s, {}).get('pb')) / sum(weight.values()) if weight else None
     cap_all = sum(c['market_cap'] for c in companies if c['market_cap'])
     out = {
-        'schema': 1, 'sector': key, 'sector_label': label, 'as_of': as_of, 'window_days': WINDOW_DAYS, 'min_ctck': MIN_CTCK, 'valuation_date': cv['latest_observation'],
-        'source': 'WiData co_reports (CTCK), co_plans (kế hoạch ĐHĐCĐ); giá, P/E, P/B, vốn hóa theo phiên',
+        'schema': 1, 'sector': key, 'sector_label': label, 'source_name': source_name, 'as_of': as_of, 'window_days': WINDOW_DAYS, 'min_ctck': MIN_CTCK, 'valuation_date': cv['latest_observation'],
+        'source': ('WiData co_reports (CTCK)' if source_name == 'WiData' else 'VNDirect finfo v4/recommendations (CTCK)') + ', WiData co_plans (kế hoạch ĐHĐCĐ); giá, P/E, P/B, vốn hóa theo phiên',
         'groups': groups, 'companies': companies,
         'sector_stats': {'pb_series': series, 'pb_now': round(pb_all, 3) if pb_all else None, 'pe_ttm': round(pe_sector, 2) if pe_sector else None,
                          'pb_now_covered': round(pb_now_cov, 3) if pb_now_cov else None, 'pb_target_covered': round(pb_tgt_cov, 3) if pb_tgt_cov else None,
@@ -172,16 +195,17 @@ def build(key, reports, plans, asked, cv, vh):
     }
     path = ROOT / 'data' / f'consensus-{key}.js'
     path.write_text('window.SECTOR_CONSENSUS=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
-    print(f'{key}: {len(companies)} mã, {sum(c["n_ctck"] > 0 for c in companies)} mã có GMT, {len(cov)} mã đủ đồng thuận; P/B ngành {pb_all and round(pb_all, 2)}x; {len(series)} điểm tuần; as_of {as_of}')
+    print(f'{key} [{source_name}]: {len(companies)} mã, {sum(c["n_ctck"] > 0 for c in companies)} mã có GMT, {len(cov)} mã đủ đồng thuận; P/B ngành {pb_all and round(pb_all, 2)}x; {len(series)} điểm tuần; as_of {as_of}')
 
 
 def main():
     keys = sys.argv[1:] or list(SECTORS)
     reports, plans, asked = load_raw()
+    vnd = load_vnd()
     cv = json.loads((ROOT / 'data' / 'company-valuation.json').read_text(encoding='utf-8'))
     vh = json.loads((ROOT / 'data' / 'valuation-history.json').read_text(encoding='utf-8'))
     for k in keys:
-        build(k, reports, plans, asked, cv, vh)
+        build(k, reports, plans, asked, vnd, cv, vh)
 
 
 if __name__ == '__main__':

@@ -44,26 +44,59 @@ MKTAB = """    // Tạo một sub-tab Định giá (hoặc tab phụ) trong than
       if (new URL(location.href).searchParams.get('sub') === sub) show(true);
       return body;
     };
-    let body = pane.querySelector('#of-mt14-valuation .of-body');
-    if (!body && nav) body = mkTab('valuation', 'Định giá');
-    if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
-    mount(body, D, opt);
-    body.querySelector('.pv-wrap')?.classList.add('of-wide');
+    // Trang đã dựng sẵn tab Định giá bằng khung riêng (Dệt may): chỉ thêm tab phụ, không dựng lại.
+    const pre = !!pane.querySelector('.pv-wrap');
+    if (!pre) {
+      let body = pane.querySelector('#of-mt14-valuation .of-body');
+      if (!body && nav) body = mkTab('valuation', 'Định giá');
+      if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
+      mount(body, D, opt);
+      body.querySelector('.pv-wrap')?.classList.add('of-wide');
+    }
     // Tab phụ do trang đăng ký ("Định giá · Consensus"), tách riêng khỏi tab Định giá.
     if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => { if (!pane.querySelector('#of-mt14-' + t.sub)) t.mount(mkTab(t.sub, t.label)); });
 """
 
 
+OLD_TAIL = """    let body = pane.querySelector('#of-mt14-valuation .of-body');
+    if (!body && nav) body = mkTab('valuation', 'Định giá');
+    if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
+    mount(body, D, opt);
+    body.querySelector('.pv-wrap')?.classList.add('of-wide');
+"""
+NEW_TAIL = """    // Trang đã dựng sẵn tab Định giá bằng khung riêng (Dệt may): chỉ thêm tab phụ, không dựng lại.
+    const pre = !!pane.querySelector('.pv-wrap');
+    if (!pre) {
+      let body = pane.querySelector('#of-mt14-valuation .of-body');
+      if (!body && nav) body = mkTab('valuation', 'Định giá');
+      if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
+      mount(body, D, opt);
+      body.querySelector('.pv-wrap')?.classList.add('of-wide');
+    }
+"""
+OLD_RET = "    if (pane?.querySelector('.pv-wrap')) return;  // trang đã gắn sẵn (Dệt may)\n"
+NEW_RET = "    if (pane?.querySelector('.pv-wrap') && !(window.VALUATION_EXTRA_TABS || []).length) return;  // trang đã gắn sẵn (Dệt may), không có tab phụ để thêm\n"
+
+
 def patch_pv(path):
     s = path.read_text(encoding='utf-8')
     if 'VALUATION_EXTRA_TABS' in s and 'noTables' in s:
-        return 'đã vá'
+        # Nâng cấp bản vá cũ: Dệt may dựng sẵn tab Định giá nên phải vẫn thêm được tab phụ.
+        if 'const pre = ' in s:
+            return 'đã vá'
+        if s.count(OLD_TAIL) != 1 or s.count(OLD_RET) != 1:
+            return 'KHÔNG nâng cấp được bản vá cũ'
+        s = s.replace(OLD_TAIL, NEW_TAIL).replace(OLD_RET, NEW_RET)
+        path.write_text(s, encoding='utf-8', newline='\n')
+        return 'nâng cấp bản vá'
     a = s.find("    let body = pane.querySelector('#of-mt14-valuation .of-body');")
     m = "    body.querySelector('.pv-wrap')?.classList.add('of-wide');\n"
     b = s.find(m, a)
     if a < 0 or b < 0:
         return 'KHÔNG tìm thấy khối tạo sub-tab trong peer-valuation.js'
     s = s[:a] + MKTAB + s[b + len(m):]
+    if s.count(OLD_RET) == 1:
+        s = s.replace(OLD_RET, NEW_RET)
     reps = [
         ("  if (P) { tbl = el('div', 'card pv-tcard',", "  // opt.noTables: bỏ hai bảng theo từng mã (So sánh theo mô hình kinh doanh; số nhập tay), chỉ giữ chart (03/12/2026, theo Điện).\n  if (P && !opt.noTables) { tbl = el('div', 'card pv-tcard',"),
         ("const MD = P?.manual && P.manual.cols.length ? window[P.manual.key] : null,", "const MD = P?.manual && P.manual.cols.length && !opt.noTables ? window[P.manual.key] : null,"),

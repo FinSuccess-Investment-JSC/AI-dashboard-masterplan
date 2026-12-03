@@ -74,3 +74,5 @@ python scripts/fetch_mdh_page_table.py china-steel-output-inventory-cisa-2648 da
 python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(date +%Y).csv || true
 [ "$(date +%m)" -le 02 ] && python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(( $(date +%Y) - 1 )).csv $(( $(date +%Y) - 1 )) || true
 python scripts/build_china_steel.py || true
+# Khuyến nghị CTCK (VNDirect) cho tab Định giá · Consensus của các ngành (03/12/2026); build_sector_consensus.py chạy trong refresh_release.py
+python scripts/fetch_vnd_recommendations.py || true
