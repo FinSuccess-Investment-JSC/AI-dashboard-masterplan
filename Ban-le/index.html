@@ -25,6 +25,8 @@
 <script src="../data/retail-policy.js?v=4f4e4e1ece3b" defer></script>
 <script src="app/retail-dashboard.js?v=c993b79f3fc4" defer></script>
 <script src="app/retail-chain.js?v=e16f8e5f1850" defer></script>
+<script src="../data/retail-fmcg-chain.js?v=717c316b91ae" defer></script>
+<script src="app/retail-fmcg-chain.js?v=65cfd6e2048d" defer></script>
 <script src="../data/retail-bizmap.js?v=83edad069a03" defer></script>
 <script src="app/retail-network.js?v=97da6c3c9ec1" defer></script>
 <script src="../data/retail-ict.js?v=e02d9fdafb42" defer></script>
@@ -56,7 +58,7 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/retail-frame.js?v=f7191c2f879c" defer></script>
+<script src="app/retail-frame.js?v=179bfd0aea67" defer></script>
 <script src="../data/retail-manual.js?v=ab6c2345d505" defer></script>
 <script src="../data/retail-financials.js?v=feed77ec88a8" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
@@ -68,7 +70,7 @@
 <script src="app/retail-finance.js?v=8559c94462ec" defer></script>
 <link rel="stylesheet" href="app/retail-policy.css?v=123afbd1df7d">
 <link rel="stylesheet" href="app/retail-frame.css?v=eebc6b59fedd">
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261202-nong-nghiep-chuoi-selector-2"></script>
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-ban-le-fmcg-chain"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -96,7 +98,7 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
 <script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
-<link rel="stylesheet" href="app/retail-chain.css?v=62a85957fb8a">
+<link rel="stylesheet" href="app/retail-chain.css?v=e0e24caf9893">
 </head>
 <body data-sector="retail">
 <nav data-site-navigation="retail" aria-label="Điều hướng dashboard ngành"></nav>
@@ -135,6 +137,9 @@
     </div>
     <div class="card" style="margin-top:14px" data-block-id="bl-08e" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
       <div id="blEcon"></div>
+    </div>
+    <div class="card" style="margin-top:14px" data-block-id="bl-30c" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+      <div id="blFmcgChain"></div>
     </div>
     <div class="card" style="margin-top:14px" data-block-id="bl-09" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
       <div class="chart-title">Ba biến cần theo dõi</div>
