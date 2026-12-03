@@ -23,9 +23,7 @@ COMPANIES = [
     ('SJD', 'Thủy điện Cần Đơn (SJD)', 'sjd', ['sjd-can-don', 'sjd-ry-ninh-2', 'sjd-na-loi', 'sjd-ha-tay']),
     ('POW', 'PV Power – thủy điện (Hủa Na, Đakđrinh, Nậm Nơn)', 'pow_hydro', ['pow-hua-na', 'pow-nam-non', 'pow-dakdrinh']),
     ('SEB', 'Đầu tư và Phát triển Điện Miền Trung (SEB)', 'others_a', ['seb-ea-krong-rou']),
-    ('TBC', 'Thủy điện Thác Bà (TBC)', 'others_a', ['tbc-thac-ba', 'mhp-muong-hum-ban-xeo']),
     ('VPD', 'Phát triển Điện lực Việt Nam (VPD)', 'others_a', ['vpd-khe-bo', 'vpd-bac-binh', 'vpd-nam-ma']),
-    ('CHP', 'Thủy điện miền Trung (CHP)', 'others_a', ['chp-a-luoi']),
     ('AVC', 'Thủy điện A Vương (AVC)', 'others_a', ['avc-a-vuong']),
     ('DRL', 'Thủy điện Hạ Long – Đrây H\'Linh 2 (DRL)', 'others_b', ['drl-dray-hlinh-2']),
     ('TDB', 'Thủy điện Định Bình (TDB)', 'others_b', ['tdb-dinh-binh']),
@@ -166,6 +164,29 @@ def main():
         if shown:
             out['companies'].append({'code': code, 'name': name, 'plants': shown, 'total': tot, 'last': d.get('last_data_date')})
             last = max(last, d.get('last_data_date') or '')
+    # CHP: số liệu A Lưới do người dùng cung cấp (data/hydro/chp.json); Cư Jút là điện mặt trời nên không vào nhóm thủy điện
+    chp = load('chp')
+    if chp:
+        pid = 'chp-a-luoi'
+        flagof = lambda st: 2 if st in ('chart_extracted', 'estimated', 'estimated_zero') else 0
+        q = {r['period'][:4] + 'Q' + r['period'][5]: [r['generation_gwh'], flagof(r['data_status'])] for r in chp['generation'] if r['plant_id'] == pid and r['frequency'] == 'quarter' and r.get('generation_gwh') is not None}
+        y = {r['period']: [r['commercial_generation_gwh'], 0] for r in chp['generation'] if r['plant_id'] == pid and r['frequency'] == 'year' and r.get('commercial_generation_gwh') is not None}
+        out['plants'][pid] = {'name': 'Thủy điện A Lưới', 'cap': 170, 'kind': 'commercial', 'company': 'CHP'}
+        out['series'][pid] = {'m': {}, 'q': dict(sorted(q.items())), 'y': dict(sorted(y.items()))}
+        out['companies'].append({'code': 'CHP', 'name': 'Thủy điện miền Trung (CHP)', 'plants': [pid], 'last': '2026-09-30'})
+        last = max(last, '2026-09-30')
+    # TBC: dữ liệu quý Thác Bà 1 (data/hydro/tbc.json, bộ số liệu sơ bộ); không gồm Thác Bà 2, Mường Hum, Bản Xèo
+    tbc = load('tbc')
+    if tbc:
+        pid = tbc['plants'][0]['plant_id']
+        q = {}
+        for r in tbc['points']:
+            if r['metric'] == 'volume_million_kwh' and r['value'] is not None:
+                q[r['period'][:4] + 'Q' + r['period'][5]] = [r['value'], 2 if r['data_status'] == 'derived' else 0]
+        out['plants'][pid] = {'name': 'Thủy điện Thác Bà 1', 'cap': 120, 'kind': 'commercial', 'company': 'TBC'}
+        out['series'][pid] = {'m': {}, 'q': dict(sorted(q.items())), 'y': {}}
+        out['companies'].append({'code': 'TBC', 'name': 'Thủy điện Thác Bà (TBC)', 'plants': [pid], 'last': '2026-09-30'})
+        last = max(last, '2026-09-30')
     # PGV: phần thủy điện của PGV (Buôn Kuốp, công ty liên kết VSH/TBC/S3A) chuyển sang nhóm thủy điện
     pg = ROOT / 'data' / 'power-corp-output.json'
     if pg.exists():

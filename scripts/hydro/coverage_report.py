@@ -38,14 +38,16 @@ def main():
         d = json.loads(f.read_text(encoding='utf-8'))
         if 'generation' not in d:
             continue
-        names = {p['plant_id']: p['name'] for p in d['plants']}
+        names = {p['plant_id']: p.get('name') or p.get('plant_name') for p in d['plants']}
         agg = {p['plant_id'] for p in d['plants'] if p.get('status') == 'aggregate' or p.get('aggregate_of')}
-        hyd = {r['plant_id'] for r in d.get('hydrology', []) if any(r.get(k) is not None for k in ('upstream_level_m', 'inflow_m3s', 'rainfall_mm', 'total_discharge_m3s'))}
-        rev = {r['plant_id'] for r in d.get('revenue', []) if r.get('revenue_vnd') is not None}
+        hyd = {r['plant_id'] for r in (d.get('hydrology') if isinstance(d.get('hydrology'), list) else []) if any(r.get(k) is not None for k in ('upstream_level_m', 'inflow_m3s', 'rainfall_mm', 'total_discharge_m3s'))}
+        rev = {r['plant_id'] for r in d.get('revenue', []) if r.get('revenue_vnd') is not None or r.get('revenue_bn') is not None}
+        if isinstance(d.get('hydrology'), dict) and d['hydrology'].get('plant_id'):
+            hyd.add(d['hydrology']['plant_id'])
         qc = {r['plant_id'] for r in d['generation'] if r.get('qc_gwh') is not None}
         grp = {}
         for r in d['generation']:
-            if r.get('status') in SKIP or r.get('generation_gwh') is None:
+            if r.get('status') in SKIP or (r.get('generation_gwh') is None and r.get('commercial_generation_gwh') is None):
                 continue
             grp.setdefault((r['plant_id'], r['frequency'], r.get('kind', '')), []).append(r['period_start'])
         for (pid, freq, kind), ks in sorted(grp.items()):
