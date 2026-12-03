@@ -1,0 +1,589 @@
+{
+ "industry": "asphalt",
+ "researched_at": "2026-12-03",
+ "assets": [
+  {
+   "asset_id": "asphalt-plc-thuong-ly",
+   "asset_name": "Nhà máy nhựa đường PLC Thượng Lý",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "Hải Phòng",
+   "province_old": null,
+   "region": "Bắc",
+   "district": "Hồng Bàng",
+   "address": null,
+   "latitude": 20.865,
+   "longitude": 106.66,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Thượng Lý; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    },
+    "storage_capacity_network_total": {
+     "value": 39650,
+     "unit": "m³",
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "tổng 7 nhà máy PLC, không phải riêng từng kho"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-plc-cua-lo",
+   "asset_name": "Nhà máy nhựa đường PLC Cửa Lò",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "Nghệ An",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Cửa Lò",
+   "address": null,
+   "latitude": 18.8,
+   "longitude": 105.72,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Cửa Lò; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-plc-tho-quang",
+   "asset_name": "Nhà máy nhựa đường PLC Thọ Quang",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "Đà Nẵng",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Sơn Trà",
+   "address": null,
+   "latitude": 16.12,
+   "longitude": 108.24,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Thọ Quang; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-plc-quy-nhon",
+   "asset_name": "Nhà máy nhựa đường PLC Quy Nhơn",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "Gia Lai",
+   "province_old": "Bình Định",
+   "region": "Trung",
+   "district": "Quy Nhơn",
+   "address": null,
+   "latitude": 13.76,
+   "longitude": 109.23,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Quy Nhơn; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-plc-cam-ranh",
+   "asset_name": "Nhà máy nhựa đường PLC Cam Ranh",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "Khánh Hòa",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Cam Ranh",
+   "address": null,
+   "latitude": 11.9,
+   "longitude": 109.15,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Cam Ranh; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-plc-nha-be",
+   "asset_name": "Nhà máy nhựa đường PLC Nhà Bè",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "TP Hồ Chí Minh",
+   "province_old": null,
+   "region": "Nam",
+   "district": "Nhà Bè",
+   "address": null,
+   "latitude": 10.69,
+   "longitude": 106.75,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Nhà Bè; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-plc-tra-noc",
+   "asset_name": "Nhà máy nhựa đường PLC Trà Nóc",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "legal_owner": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "operator": "Công ty Nhựa đường Petrolimex (đơn vị thuộc Tổng công ty Hóa dầu Petrolimex - PLC)",
+   "ultimate_parent": "Tập đoàn Xăng dầu Việt Nam (Petrolimex)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Petrolimex"
+   ],
+   "province": "Cần Thơ",
+   "province_old": null,
+   "region": "Nam",
+   "district": "Bình Thủy",
+   "address": null,
+   "latitude": 10.1,
+   "longitude": 105.72,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo khu vực Trà Nóc; chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "nhà máy nhựa đường lỏng (kho chứa, sản xuất nhũ tương, polymer, nhựa lỏng)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "trang giới thiệu Petrolimex"
+    },
+    "product_types": {
+     "value": "nhựa đường nhũ tương, nhựa polymer, nhựa lỏng; nhựa đặc 60/70, MC",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://petrolimex.com.vn/petrochemical.html",
+     "note": "nguồn không nêu sản phẩm theo từng nhà máy"
+    }
+   },
+   "source_url": "https://petrolimex.com.vn/petrochemical.html",
+   "source_document": "Trang web Petrolimex - Hóa dầu",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tổng sức chứa 7 nhà máy là 39.650 m3, nguồn không tách theo từng nhà máy; tên tỉnh theo nguồn Cam Ranh ghi 'Nha Trang'"
+  },
+  {
+   "asset_id": "asphalt-adco-hai-phong",
+   "asset_name": "Kho/nhà máy ADCo (Tipco Asphalt) Hải Phòng",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "ADCO",
+   "ticker": null,
+   "legal_owner": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "operator": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "ultimate_parent": "Tipco Asphalt PCL (Thái Lan)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "ADCo"
+   ],
+   "province": "Hải Phòng",
+   "province_old": null,
+   "region": "Bắc",
+   "district": null,
+   "address": null,
+   "latitude": 20.82,
+   "longitude": 106.75,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo địa danh trong danh sách cơ sở của Tipco; chưa xác định vị trí chính xác (tại Gò Dầu có thể là khu vực Phước Thái/Long Thành, chưa kiểm chứng)",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "kho và nhà máy (storage and manufacturing plant)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+     "note": "không nêu cầu cảng, công suất"
+    }
+   },
+   "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+   "source_document": "Tipco Asphalt - Where you can find us",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chỉ biết tên địa điểm cơ sở; không có công suất, địa chỉ; vị trí chỉ cấp khu vực"
+  },
+  {
+   "asset_id": "asphalt-adco-chan-may",
+   "asset_name": "Kho/nhà máy ADCo (Tipco Asphalt) Chân Mây",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "ADCO",
+   "ticker": null,
+   "legal_owner": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "operator": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "ultimate_parent": "Tipco Asphalt PCL (Thái Lan)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "ADCo"
+   ],
+   "province": "Huế",
+   "province_old": "Thừa Thiên Huế",
+   "region": "Trung",
+   "district": null,
+   "address": null,
+   "latitude": 16.33,
+   "longitude": 108.05,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo địa danh trong danh sách cơ sở của Tipco; chưa xác định vị trí chính xác (tại Gò Dầu có thể là khu vực Phước Thái/Long Thành, chưa kiểm chứng)",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "kho và nhà máy (storage and manufacturing plant)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+     "note": "không nêu cầu cảng, công suất"
+    }
+   },
+   "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+   "source_document": "Tipco Asphalt - Where you can find us",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chỉ biết tên địa điểm cơ sở; không có công suất, địa chỉ; vị trí chỉ cấp khu vực"
+  },
+  {
+   "asset_id": "asphalt-adco-cam-ranh",
+   "asset_name": "Kho/nhà máy ADCo (Tipco Asphalt) Cam Ranh",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "ADCO",
+   "ticker": null,
+   "legal_owner": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "operator": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "ultimate_parent": "Tipco Asphalt PCL (Thái Lan)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "ADCo"
+   ],
+   "province": "Khánh Hòa",
+   "province_old": null,
+   "region": "Trung",
+   "district": null,
+   "address": null,
+   "latitude": 11.9,
+   "longitude": 109.15,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo địa danh trong danh sách cơ sở của Tipco; chưa xác định vị trí chính xác (tại Gò Dầu có thể là khu vực Phước Thái/Long Thành, chưa kiểm chứng)",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "kho và nhà máy (storage and manufacturing plant)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+     "note": "không nêu cầu cảng, công suất"
+    }
+   },
+   "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+   "source_document": "Tipco Asphalt - Where you can find us",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chỉ biết tên địa điểm cơ sở; không có công suất, địa chỉ; vị trí chỉ cấp khu vực"
+  },
+  {
+   "asset_id": "asphalt-adco-go-dau",
+   "asset_name": "Kho/nhà máy ADCo (Tipco Asphalt) Gò Dầu",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "ADCO",
+   "ticker": null,
+   "legal_owner": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "operator": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "ultimate_parent": "Tipco Asphalt PCL (Thái Lan)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "ADCo"
+   ],
+   "province": "Đồng Nai",
+   "province_old": null,
+   "region": "Nam",
+   "district": null,
+   "address": null,
+   "latitude": 10.6,
+   "longitude": 106.9,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo địa danh trong danh sách cơ sở của Tipco; chưa xác định vị trí chính xác (tại Gò Dầu có thể là khu vực Phước Thái/Long Thành, chưa kiểm chứng) - độ chính xác thấp",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "kho và nhà máy (storage and manufacturing plant)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+     "note": "không nêu cầu cảng, công suất"
+    }
+   },
+   "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+   "source_document": "Tipco Asphalt - Where you can find us",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chỉ biết tên địa điểm cơ sở; không có công suất, địa chỉ; vị trí chỉ cấp khu vực"
+  },
+  {
+   "asset_id": "asphalt-adco-ho-chi-minh",
+   "asset_name": "Kho/nhà máy ADCo (Tipco Asphalt) TP Hồ Chí Minh",
+   "industry": "asphalt",
+   "asset_type": "storage",
+   "company_id": "ADCO",
+   "ticker": null,
+   "legal_owner": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "operator": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "ultimate_parent": "Tipco Asphalt PCL (Thái Lan)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "ADCo"
+   ],
+   "province": "TP Hồ Chí Minh",
+   "province_old": null,
+   "region": "Nam",
+   "district": null,
+   "address": null,
+   "latitude": 10.7,
+   "longitude": 106.75,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng theo địa danh trong danh sách cơ sở của Tipco; chưa xác định vị trí chính xác (tại Gò Dầu có thể là khu vực Phước Thái/Long Thành, chưa kiểm chứng) - độ chính xác thấp",
+   "operational_status": "operating",
+   "metrics": {
+    "receiving_facility_type": {
+     "value": "kho và nhà máy (storage and manufacturing plant)",
+     "unit": null,
+     "as_of": "2026",
+     "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+     "note": "không nêu cầu cảng, công suất"
+    }
+   },
+   "source_url": "https://www.tipcoasphalt.com/about-tipco-asphalt/where-you-can-find-us/?lang=en",
+   "source_document": "Tipco Asphalt - Where you can find us",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chỉ biết tên địa điểm cơ sở; không có công suất, địa chỉ; vị trí chỉ cấp khu vực"
+  }
+ ],
+ "companies": [
+  {
+   "company_id": "PLC",
+   "ticker": "PLC",
+   "name": "Tổng công ty Hóa dầu Petrolimex - CTCP",
+   "aliases": [
+    "Công ty Nhựa đường Petrolimex",
+    "Petrolimex Asphalt"
+   ],
+   "listed_exchange": "HNX",
+   "parent": "Petrolimex (PLX)",
+   "industry": "asphalt"
+  },
+  {
+   "company_id": "ADCO",
+   "ticker": null,
+   "name": "Asphalt Distribution Co., Ltd. (ADCo)",
+   "aliases": [
+    "ADCo",
+    "Tipco Asphalt Việt Nam"
+   ],
+   "listed_exchange": null,
+   "parent": "Tipco Asphalt PCL (niêm yết tại Thái Lan)",
+   "industry": "asphalt",
+   "short": "ADCo"
+  }
+ ],
+ "gaps": [
+  "Sức chứa riêng từng kho PLC: nguồn chỉ có tổng 39.650 m3 cho 7 nhà máy",
+  "Địa chỉ, tọa độ chính thức, công suất kho ADCo (Hải Phòng, Chân Mây, Cam Ranh, Gò Dầu, TP.HCM) không tìm thấy",
+  "Tipco Asphalt Việt Nam, Shell/Puma, Caltex: không tìm được nguồn xác nhận kho nhựa đường tại Việt Nam",
+  "Chưa có nguồn về cầu cảng tiếp nhận nhựa đường (asset_type port) và trung tâm phân phối",
+  "Số liệu sản lượng bán nhựa đường (annual_sales) chưa thu thập",
+  "Chưa xác nhận trực tiếp tình trạng niêm yết PLC qua sàn trong phiên này (PLC theo hiểu biết: HNX)"
+ ]
+}
