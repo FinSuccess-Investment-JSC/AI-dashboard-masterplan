@@ -25,7 +25,8 @@
   const get = (pid, freq, k) => D.series[pid]?.[freq]?.[k] || null;
   const range = pid => { const s = D.series[pid]; return Object.keys(s.m).length ? s.m : s.q; };
 
-  const st = {co: new Set(D.companies.map(c => c.code)), off: new Set(['pgv-lienket']),  // công ty liên kết của PGV đã gồm VSH: mặc định tắt để không cộng trùng
+  const OFF0 = ['pgv-lienket', 'pow-nam-non'];
+  const st = {co: new Set(D.companies.map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
      freq: 'm', n: 24, c1: 'abs', c2: 'abs', c4: 'yoy', c8: null, qcDiff: false, hy: null, hyN: 180, planYear: null};
   let host, charts = [];
   const sel = () => D.companies.filter(c => st.co.has(c.code));
@@ -49,7 +50,7 @@
     const set = new Set(); sel().forEach(c => { c.plants.forEach(p => Object.keys(D.series[p][freq] || {}).forEach(k => set.add(k))); if (c.total && freq !== 'm') Object.keys(D.series[c.total][freq] || {}).forEach(k => set.add(k)); });
     const ks = [...set].sort(); return st.n ? ks.slice(-st.n) : ks;
   }
-  const yoyOf = (freq, v, pv) => v && pv && v[1] === 0 && pv[1] === 0 && pv[0] > 0 ? (v[0] / pv[0] - 1) * 100 : null;
+  const yoyOf = (freq, v, pv) => v && pv && v[1] !== 1 && pv[1] !== 1 && pv[0] > 0 ? (v[0] / pv[0] - 1) * 100 : null;
   const kinds = () => [...new Set(selPlants().map(p => KIND[pl(p).kind]).filter(Boolean))];
   const srcLine = () => `Nguồn: công bố của ${sel().map(c => SRC_NAME[c.code] || c.code).join(', ')} (${kinds().join(' / ') || 'sản lượng'}). Phạm vi là các doanh nghiệp trong bộ theo dõi, không phải toàn ngành thủy điện.`;
 
@@ -76,13 +77,13 @@
   function kpis() {
     const ps = selPlants().filter(p => Object.keys(D.series[p].m).length); if (!ps.length) return null;
     // kỳ chung mới nhất: tháng đủ kỳ có số ở mọi nhà máy có chuỗi tháng và còn cập nhật
-    const lastOf = p => Object.keys(D.series[p].m).filter(k => D.series[p].m[k][1] === 0).pop();
+    const lastOf = p => Object.keys(D.series[p].m).filter(k => D.series[p].m[k][1] !== 1).pop();
     const lasts = ps.map(lastOf).filter(Boolean).sort(); if (!lasts.length) return null;
     const idx = k => +k.slice(0, 4) * 12 + +k.slice(5) - 1, fromIdx = i => `${Math.floor(i / 12)}-${String(i % 12 + 1).padStart(2, '0')}`;
     const latest = lasts[lasts.length - 1], live = ps.filter(p => lastOf(p) && idx(lastOf(p)) >= idx(latest) - 3);  // nguồn còn cập nhật trong 3 tháng gần nhất
     let ref = latest;  // kỳ chung mới nhất: tháng gần nhất đủ kỳ mà ít nhất 60% nhà máy còn cập nhật đã có số
-    for (let i = idx(latest); i >= idx(latest) - 3; i--) { const k = fromIdx(i); if (live.filter(p => { const v = get(p, 'm', k); return v && !v[1]; }).length >= Math.ceil(live.length * .6)) { ref = k; break; } }
-    const use = live.filter(p => { const v = get(p, 'm', ref); return v && !v[1]; }), m = ref;
+    for (let i = idx(latest); i >= idx(latest) - 3; i--) { const k = fromIdx(i); if (live.filter(p => { const v = get(p, 'm', k); return v && v[1] !== 1; }).length >= Math.ceil(live.length * .6)) { ref = k; break; } }
+    const use = live.filter(p => { const v = get(p, 'm', ref); return v && v[1] !== 1; }), m = ref;
     const tot = k => { let s = 0; for (const p of use) { const v = get(p, 'm', k); if (!v) return null; s += v[0]; } return s; };
     const cur = tot(m), prev = tot(prevKey('m', m));
     const y = m.slice(0, 4), mo = +m.slice(5);
@@ -110,12 +111,12 @@
     const c = card('Sản lượng thủy điện theo doanh nghiệp', st.c1 === 'abs' ? 'GWh · cột; đường là tăng trưởng YoY của tổng các doanh nghiệp có số' : '% so cùng kỳ năm trước', [
       pills([['abs', 'Sản lượng'], ['yoy', 'Tăng trưởng YoY']], k => k === st.c1, k => { st.c1 = k; }, 'Chỉ tiêu')]);
     const val = (co, k) => compVal(co, st.freq, k), yoy = (co, k) => yoyOf(st.freq, val(co, k), val(co, prevKey(st.freq, k)));
-    const ds = cos.map((co, i) => ({label: co.code, backgroundColor: st.c1 === 'abs' ? ks.map(k => { const v = val(co, k); return v && v[1] ? tint(PAL[i % PAL.length], .45) : PAL[i % PAL.length]; }) : PAL[i % PAL.length], borderRadius: 2,
+    const ds = cos.map((co, i) => ({label: co.code, backgroundColor: st.c1 === 'abs' ? ks.map(k => { const v = val(co, k); return v && v[1] === 1 ? tint(PAL[i % PAL.length], .45) : PAL[i % PAL.length]; }) : PAL[i % PAL.length], borderRadius: 2,
       data: ks.map(k => st.c1 === 'abs' ? (val(co, k)?.[0] ?? null) : yoy(co, k)), stack: 's', order: 2}));
     if (!ds.some(d => d.data.some(fin))) return;
     if (st.c1 === 'abs') {
       const all = ks.map(k => { let s = 0; for (const co of cos) { const v = val(co, k); if (!v) return null; s += v[0]; } return s; });
-      const tp = ks.map(k => { let a = 0, b = 0; for (const co of cos) { const v = val(co, k), p = val(co, prevKey(st.freq, k)); if (!v || !p || v[1] || p[1]) return null; a += v[0]; b += p[0]; } return b ? (a / b - 1) * 100 : null; });
+      const tp = ks.map(k => { let a = 0, b = 0; for (const co of cos) { const v = val(co, k), p = val(co, prevKey(st.freq, k)); if (!v || !p || v[1] === 1 || p[1] === 1) return null; a += v[0]; b += p[0]; } return b ? (a / b - 1) * 100 : null; });
       if (tp.some(fin)) ds.push({type: 'line', label: 'Tăng trưởng YoY (%)', data: tp, yAxisID: 'y2', borderColor: '#B8443A', backgroundColor: '#B8443A', pointRadius: 2, borderWidth: 2, tension: .25, order: 1, spanGaps: false});
     } else ds.forEach(d => { d.stack = undefined; });
     const o = base({scales: {x: scaleX({stacked: st.c1 === 'abs'}), y: scaleY(st.c1 === 'abs' ? 'GWh' : '%', {stacked: st.c1 === 'abs'}), ...(ds.some(d => d.yAxisID) ? {y2: scaleY('YoY (%)', {position: 'right', grid: {drawOnChartArea: false}})} : {})}});
@@ -141,7 +142,7 @@
   function chart3(out) {
     const ps = selPlants().filter(p => Object.keys(D.series[p].m).length); if (!ps.length) return;
     const years = [...new Set(ps.flatMap(p => Object.keys(D.series[p].m).map(k => +k.slice(0, 4))))].sort((a, b) => a - b);
-    const monthSum = (y, m) => { let s = 0, n = 0; for (const p of ps) { const ks = Object.keys(D.series[p].m); if (y < +ks[0].slice(0, 4) || y > +ks[ks.length - 1].slice(0, 4)) continue; const v = get(p, 'm', `${y}-${String(m).padStart(2, '0')}`); if (!v || v[1]) return null; s += v[0]; n++; } return n ? s : null; };
+    const monthSum = (y, m) => { let s = 0, n = 0; for (const p of ps) { const ks = Object.keys(D.series[p].m); if (y < +ks[0].slice(0, 4) || y > +ks[ks.length - 1].slice(0, 4)) continue; const v = get(p, 'm', `${y}-${String(m).padStart(2, '0')}`); if (!v || v[1] === 1) return null; s += v[0]; n++; } return n ? s : null; };
     const lastFull = years.slice().reverse().find(y => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].some(m => monthSum(y, m) != null)); if (lastFull == null) return;
     const cy = lastFull, hist = years.filter(y => y < cy).slice(-5);
     const M = Array.from({length: 12}, (_, i) => i + 1), pick = y => M.map(m => monthSum(y, m));
@@ -160,7 +161,7 @@
   }
 
   /* ---- Chart 4: heatmap YoY / Capacity Factor ---- */
-  function cfOf(p, freq, k) { const v = get(p, freq, k), cap = pl(p).cap; return v && cap && !v[1] ? v[0] * 1000 / (cap * hoursOf(freq, k)) * 100 : null; }
+  function cfOf(p, freq, k) { const v = get(p, freq, k), cap = pl(p).cap; return v && cap && v[1] !== 1 ? v[0] * 1000 / (cap * hoursOf(freq, k)) * 100 : null; }
   function chart4(out) {
     const ks = periodKeys(st.freq).slice(-(st.freq === 'm' ? 18 : st.freq === 'q' ? 12 : 12)), ps = selPlants().filter(p => Object.keys(D.series[p][st.freq] || {}).length);
     if (!ps.length) return;
@@ -182,7 +183,7 @@
     const c = card('Capacity Factor theo nhà máy', '% công suất đặt · số giờ thực tế của từng kỳ (kể cả năm nhuận)', []);
     const ds = ps.map((p, i) => ({label: pl(p).name, data: ks.map(k => cfOf(p, st.freq, k)), borderColor: PAL[i % PAL.length], backgroundColor: PAL[i % PAL.length], borderWidth: 2, pointRadius: 2, tension: .2, spanGaps: false}));
     // CF cấp doanh nghiệp: tổng sản lượng ÷ tổng (công suất × giờ), không lấy trung bình CF từng nhà máy
-    if (sel().length === 1 && ps.length > 1) ds.unshift({label: 'Cả doanh nghiệp', data: ks.map(k => { let g = 0, h = 0; for (const p of ps) { const v = get(p, st.freq, k); if (!v || v[1]) return null; g += v[0]; h += pl(p).cap * hoursOf(st.freq, k); } return h ? g * 1000 / h * 100 : null; }), borderColor: '#111827', backgroundColor: '#111827', borderWidth: 3, pointRadius: 0, tension: .2, borderDash: [5, 3]});
+    if (sel().length === 1 && ps.length > 1) ds.unshift({label: 'Cả doanh nghiệp', data: ks.map(k => { let g = 0, h = 0; for (const p of ps) { const v = get(p, st.freq, k); if (!v || v[1] === 1) return null; g += v[0]; h += pl(p).cap * hoursOf(st.freq, k); } return h ? g * 1000 / h * 100 : null; }), borderColor: '#111827', backgroundColor: '#111827', borderWidth: 3, pointRadius: 0, tension: .2, borderDash: [5, 3]});
     const o = base({scales: {x: scaleX({}), y: scaleY('%', {beginAtZero: true})}}); o.plugins.tooltip.callbacks.label = i => `${i.dataset.label}: ${nf(i.parsed.y, 1)}%`;
     mk(canvas(c), {type: 'line', data: {labels: ks.map(k => label(st.freq, k)), datasets: ds}, options: o});
     const k2 = kinds(); c.note.textContent = srcLine() + (k2.includes('sản lượng thương phẩm') ? ' CF của nguồn công bố thương phẩm tính theo sản lượng thương phẩm. ' : ' ') + 'Công suất đặt theo trang giới thiệu/báo cáo của doanh nghiệp; nhà máy chưa có công suất không có đường.'; out.push(c.el);
@@ -193,7 +194,7 @@
     const ps = selPlants().filter(p => D.plan[p] && Object.keys(D.series[p].m).length); if (!ps.length) return;
     const years = [...new Set(ps.flatMap(p => Object.keys(D.plan[p])))].sort(); const yr = years.includes(st.planYear) ? st.planYear : years[years.length - 1]; st.planYear = yr;
     const rows = ps.map(p => {
-      let ytd = 0, last = 0; for (let m = 1; m <= 12; m++) { const v = get(p, 'm', `${yr}-${String(m).padStart(2, '0')}`); if (!v || v[1]) break; ytd += v[0]; last = m; }
+      let ytd = 0, last = 0; for (let m = 1; m <= 12; m++) { const v = get(p, 'm', `${yr}-${String(m).padStart(2, '0')}`); if (!v || v[1] === 1) break; ytd += v[0]; last = m; }
       const full = get(p, 'm', `${yr}-12`) && last === 12; return fin(D.plan[p][yr]) && last ? {p, ytd, plan: D.plan[p][yr], last, full} : null;
     }).filter(Boolean);
     if (!rows.length) return;
@@ -242,7 +243,7 @@
     const gen = ks.map(k => { const v = get(st.hy, 'm', k); return v ? v[0] : null; });
     if (gen.some(fin)) {
       const o2 = base({scales: {x: scaleX({}), y: scaleY('GWh', {beginAtZero: true})}}); o2.plugins.tooltip.callbacks.label = i => `${i.dataset.label}: ${nf(i.parsed.y, 1)} GWh`;
-      mk(canvas(c, 200), {type: 'bar', data: {labels: lab, datasets: [{label: 'Sản lượng tháng (GWh)', data: gen, backgroundColor: ks.map(k => { const v = get(st.hy, 'm', k); return v && v[1] ? 'rgba(41,56,168,.35)' : 'rgba(41,56,168,.7)'; }), borderRadius: 2}]}, options: o2});
+      mk(canvas(c, 200), {type: 'bar', data: {labels: lab, datasets: [{label: 'Sản lượng tháng (GWh)', data: gen, backgroundColor: ks.map(k => { const v = get(st.hy, 'm', k); return v && v[1] === 1 ? 'rgba(41,56,168,.35)' : 'rgba(41,56,168,.7)'; }), borderRadius: 2}]}, options: o2});
     } else c.body.append(el('p', 'phm-foot', 'Nhà máy này chưa có sản lượng theo tháng.'));
     c.note.textContent = `Nguồn: mực nước, nước về, xả theo số liệu EVN (hồ ${h.reservoir}, một quan sát 00h mỗi ngày, bình quân tháng; chỉ tháng có từ 20 ngày); ${srcLine().replace(/^Nguồn: /, 'sản lượng: ')} Lưu lượng nước về hồ không đồng nghĩa nước đi qua turbine.`; out.push(c.el);
   }
@@ -255,7 +256,7 @@
     const ks = [...new Set(use.flatMap(p => Object.keys(D.revenue[p])))].sort().slice(-(st.n || 999));
     const c = card('Doanh thu và giá bán điện bình quân', 'cột: doanh thu phát điện (tỷ đồng) · đường: giá bình quân (đồng/kWh) = doanh thu ÷ sản lượng', [pills([['all', 'Tổng'], ...ps.map(p => [p, pl(p).name])].slice(0, ps.length > 1 ? 99 : 0), k => k === st.c8, k => { st.c8 = k; }, 'Nhà máy')]);
     const rev = ks.map(k => { let s = 0; for (const p of use) { const v = D.revenue[p][k]; if (!fin(v)) return null; s += v; } return s; });
-    const price = ks.map(k => { let r = 0, g = 0; for (const p of use) { const v = D.revenue[p][k], gv = get(p, 'm', k); if (!fin(v) || !gv || gv[1]) return null; r += v; g += gv[0]; } return g > 0 ? r * 1e9 / (g * 1e6) : null; });
+    const price = ks.map(k => { let r = 0, g = 0; for (const p of use) { const v = D.revenue[p][k], gv = get(p, 'm', k); if (!fin(v) || !gv || gv[1] === 1) return null; r += v; g += gv[0]; } return g > 0 ? r * 1e9 / (g * 1e6) : null; });
     const o = base({scales: {x: scaleX({}), y: scaleY('tỷ đồng', {beginAtZero: true}), y2: scaleY('đồng/kWh', {position: 'right', grid: {drawOnChartArea: false}})}});
     o.plugins.tooltip.callbacks.label = i => i.dataset.yAxisID === 'y2' ? `${i.dataset.label}: ${nf(i.parsed.y, 0)} đ/kWh` : `${i.dataset.label}: ${nf(i.parsed.y, 1)} tỷ đồng`;
     mk(canvas(c), {type: 'bar', data: {labels: ks.map(k => label('m', k)), datasets: [{label: 'Doanh thu phát điện (tỷ đồng)', data: rev, backgroundColor: 'rgba(41,56,168,.7)', borderRadius: 2, order: 2},
@@ -283,8 +284,8 @@
     const row1 = el('div', 'phm-row'); row1.append(el('span', 'phm-l', 'Doanh nghiệp'));
     const all = cos.every(c => st.co.has(c.code));
     const mkp = (t, on, fn) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); paint(); }); return b; };
-    const g1 = el('div', 'phm-pills'); g1.append(mkp('Toàn bộ', all, () => { cos.forEach(c => st.co.add(c.code)); st.off.clear(); st.off.add('pgv-lienket'); }));
-    cos.forEach(c => g1.append(mkp(c.code, !all && st.co.has(c.code), () => { if (all) { st.co.clear(); } st.co.has(c.code) && !all ? (st.co.size > 1 && st.co.delete(c.code)) : st.co.add(c.code); st.off.clear(); })));
+    const g1 = el('div', 'phm-pills'); g1.append(mkp('Toàn bộ', all, () => { cos.forEach(c => st.co.add(c.code)); st.off.clear(); OFF0.forEach(p => st.off.add(p)); }));
+    cos.forEach(c => g1.append(mkp(c.code, !all && st.co.has(c.code), () => { if (all) { st.co.clear(); } st.co.has(c.code) && !all ? (st.co.size > 1 && st.co.delete(c.code)) : st.co.add(c.code); st.off.clear(); st.off.add('pow-nam-non'); if (!(st.co.size === 1 && st.co.has('PGV'))) st.off.add('pgv-lienket'); })));
     row1.append(g1); bar.append(row1);
     const row2 = el('div', 'phm-row'); row2.append(el('span', 'phm-l', 'Nhà máy'));
     const g2 = el('div', 'phm-pills'); sel().forEach(c => c.plants.forEach(p => g2.append(mkp(pl(p).name, !st.off.has(p), () => { st.off.has(p) ? st.off.delete(p) : (selPlants().length > 1 && st.off.add(p)); })))); if (sel().length <= 3) { row2.append(g2); bar.append(row2); }

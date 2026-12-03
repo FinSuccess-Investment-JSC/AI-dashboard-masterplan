@@ -81,14 +81,14 @@ def series_of(gen_rows, pid, kind=None):
             continue
         yy, qq = int(k[:4]), int(k[5])
         ms = [f'{yy}-{3 * (qq - 1) + i:02d}' for i in (1, 2, 3)]
-        if all(x in m and m[x][1] == 0 for x in ms):
-            q[k] = [round(sum(m[x][0] for x in ms), 3), 0]
+        if all(x in m and m[x][1] != 1 for x in ms):
+            q[k] = [round(sum(m[x][0] for x in ms), 3), max(m[x][1] for x in ms)]
     for yy in {mm[:4] for mm in m}:
         if yy in y:
             continue
         ms = [f'{yy}-{i:02d}' for i in range(1, 13)]
-        if all(x in m and m[x][1] == 0 for x in ms):
-            y[yy] = [round(sum(m[x][0] for x in ms), 3), 0]
+        if all(x in m and m[x][1] != 1 for x in ms):
+            y[yy] = [round(sum(m[x][0] for x in ms), 3), max(m[x][1] for x in ms)]
     return {'m': dict(sorted(m.items())), 'q': dict(sorted(q.items())), 'y': dict(sorted(y.items()))}
 
 
