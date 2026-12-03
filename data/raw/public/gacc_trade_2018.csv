@@ -1,0 +1,637 @@
+date,value,unit,value_usd_k,ytd_qty,ytd_value_usd_k,qty_yoy_pct_ytd,value_yoy_pct_ytd,flow,commodity,source_url
+2018-01,48721.0,T,101361.0,48721.0,101361.0,13.7,25.5,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,38161.0,T,82251.0,86882.0,183612.0,30.8,49.9,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,46197.0,T,97298.0,133079.0,280909.0,1.3,13.3,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,43630.0,T,95150.0,176707.0,376053.0,-4.8,10.2,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,42597.0,T,92589.0,219304.0,468642.0,-14.9,-2.8,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,47813.0,T,107118.0,267117.0,575760.0,-18.1,-4.0,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,43212.0,T,96578.0,309794.0,671288.0,-17.3,-4.9,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,45379.0,T,101127.0,355173.0,772416.0,-9.0,5.4,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,37193.0,T,83721.0,392366.0,856136.0,-17.6,-4.7,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,45848.0,T,102061.0,438214.0,958198.0,12.8,27.3,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,67329.0,T,142247.0,505544.0,1100445.0,44.1,53.3,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,57150.0,T,115895.0,562500.0,1216041.0,28.1,26.6,export,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,28.0,10000T,186706.0,28.0,186706.0,-31.9,-5.7,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,25.0,10000T,168877.0,53.0,355583.0,3.1,35.6,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,28.0,10000T,184932.0,81.0,540383.0,-31.7,-13.9,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,30.0,10000T,206155.0,112.0,744527.0,-5.3,16.8,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,33.0,10000T,233695.0,145.0,977664.0,3.7,25.7,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,35.0,10000T,244802.0,179.0,1217062.0,23.6,50.7,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,30.0,10000T,214393.0,209.0,1431398.0,3.5,25.8,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,32.0,10000T,225257.0,241.0,1656248.0,33.9,57.2,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,29.0,10000T,205295.0,269.0,1854540.0,25.6,44.1,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,28.0,10000T,199138.0,294.0,2028440.0,51.1,68.0,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,29.0,10000T,204556.0,323.0,2242959.0,22.6,32.2,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,29.0,10000T,200298.0,352.0,2430216.0,9.6,12.4,export,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,258.0,T,2059.0,258.0,2059.0,512.3,402.3,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,219.0,T,1751.0,476.0,3810.0,235.5,216.2,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,43.0,T,401.0,520.0,4211.0,-87.1,-81.2,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,75.0,T,659.0,594.0,4870.0,-78.4,-69.3,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,46.0,T,435.0,640.0,5305.0,-92.1,-89.1,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,40.0,T,401.0,680.0,5706.0,-94.8,-91.9,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,52.0,T,427.0,732.0,6132.0,-83.8,-78.7,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,565.0,T,4592.0,1297.0,10724.0,140.3,213.7,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,1493.0,T,12101.0,2790.0,22826.0,1361.7,1321.0,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,864.0,T,7166.0,3655.0,29992.0,3099.8,2021.7,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,1111.0,T,9189.0,4765.0,39181.0,2532.5,2447.4,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,560.0,T,4432.0,5326.0,43614.0,2374.2,2130.7,export,"Antimony, unwrought, waste and scrap",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,73.0,10000T,499659.0,73.0,499659.0,-61.8,-39.1,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,96.0,10000T,634892.0,169.0,1134551.0,-40.6,-11.8,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,128.0,10000T,814449.0,297.0,1949001.0,-37.1,-15.3,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,137.0,10000T,891032.0,434.0,2839593.0,6.0,32.5,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,144.0,10000T,936122.0,578.0,3774865.0,-5.7,21.3,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,150.0,10000T,966050.0,728.0,4739032.0,18.2,46.4,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,108.0,10000T,722722.0,836.0,5461779.0,-13.3,10.4,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,103.0,10000T,723332.0,939.0,6184899.0,-8.4,12.8,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,102.0,10000T,718031.0,1041.0,6896946.0,7.8,30.6,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,89.0,10000T,622366.0,1128.0,7506765.0,-9.8,4.0,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,77.0,10000T,557754.0,1206.0,8069245.0,-27.5,-16.4,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,70.0,10000T,502621.0,1275.0,8567444.0,-34.1,-30.0,export,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,28.0,10000T,57236.0,28.0,57236.0,-53.0,-18.4,export,Coal and lignite,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,47.0,10000T,60354.0,75.0,117589.0,-1.4,39.1,export,Coal and lignite,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,22.0,10000T,47307.0,97.0,164926.0,-84.1,-64.5,export,Coal and lignite,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,51.0,10000T,81335.0,148.0,246231.0,-36.0,-24.2,export,Coal and lignite,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,53.0,10000T,74445.0,201.0,320587.0,-59.4,-67.6,export,Coal and lignite,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,35.0,10000T,69584.0,236.0,390171.0,-51.6,-51.0,export,Coal and lignite,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,42.0,10000T,60287.0,279.0,450458.0,-11.7,-3.0,export,Coal and lignite,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,49.0,10000T,70320.0,327.0,520778.0,745.3,514.4,export,Coal and lignite,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,18.0,10000T,34811.0,345.0,555554.0,-74.3,-56.5,export,Coal and lignite,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,48.0,10000T,68048.0,393.0,623582.0,313.3,195.8,export,Coal and lignite,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,69.0,10000T,110211.0,462.0,733774.0,-8.6,21.7,export,Coal and lignite,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,31.0,10000T,53501.0,493.0,787301.0,-55.6,-43.6,export,Coal and lignite,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,69.0,10000T,199219.0,69.0,199219.0,-12.6,3.0,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,65.0,10000T,197442.0,133.0,395587.0,-20.5,-16.4,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,94.0,10000T,306159.0,227.0,701514.0,136.7,208.2,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,81.0,10000T,251854.0,309.0,953215.0,9.3,35.3,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,84.0,10000T,252567.0,387.0,1186260.0,29.3,57.0,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,96.0,10000T,285646.0,479.0,1459400.0,36.1,54.1,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,82.0,10000T,249581.0,561.0,1708565.0,14.0,38.4,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,79.0,10000T,230868.0,640.0,1938785.0,70.7,107.4,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,53.0,10000T,159035.0,693.0,2097525.0,13.7,33.9,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,84.0,10000T,253112.0,776.0,2349581.0,146.7,154.6,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,87.0,10000T,274658.0,864.0,2623986.0,-9.6,-3.6,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,112.0,10000T,353962.0,975.0,2973995.0,9.1,18.7,export,Coke and semi-coke,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,15.0,10000T,35511.0,15.0,35511.0,11.2,39.5,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,11.0,10000T,22694.0,26.0,58205.0,27.5,84.2,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,6.0,10000T,14606.0,32.0,72811.0,-28.5,-35.2,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,13.0,10000T,28957.0,44.0,101767.0,-59.3,-57.4,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,2.0,10000T,4316.0,47.0,106083.0,-97.0,-97.4,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,10.0,10000T,20982.0,57.0,127065.0,-77.4,-80.1,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,5.0,10000T,9648.0,62.0,136713.0,83.2,79.1,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,7.0,10000T,15013.0,69.0,151726.0,298.9,238.1,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,9.0,10000T,16790.0,78.0,168516.0,-40.8,-22.8,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,7.0,10000T,13946.0,85.0,182461.0,7.1,-2.4,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,20.0,10000T,43516.0,105.0,225977.0,70.9,98.2,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,3.0,10000T,6626.0,108.0,232604.0,51.4,92.3,export,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,38512.0,T,273822.0,38512.0,273822.0,117.7,172.2,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,19060.0,T,135625.0,57571.0,409447.0,-56.6,-45.2,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,22575.0,T,159488.0,80146.0,567473.0,-48.7,-35.8,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,21245.0,T,146985.0,101388.0,714316.0,12.7,35.6,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,16714.0,T,115748.0,118102.0,830134.0,-0.7,19.7,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,22154.0,T,154584.0,140256.0,984746.0,-23.7,-6.9,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,30282.0,T,202294.0,170538.0,1186858.0,89.3,121.0,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,18338.0,T,117483.0,188877.0,1304280.0,-41.8,-37.0,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,23295.0,T,144307.0,212172.0,1448880.0,-12.2,-17.6,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,17080.0,T,106970.0,229251.0,1556450.0,-41.4,-45.4,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,23889.0,T,149172.0,253140.0,1705577.0,1.2,-7.4,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,28708.0,T,178652.0,281849.0,1884505.0,-29.8,-36.7,export,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,5.0,10000T,108430.0,5.0,108430.0,78.6,86.2,export,Ferro-alloys,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,5.0,10000T,107240.0,11.0,215669.0,114.4,104.3,export,Ferro-alloys,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,9.0,10000T,208656.0,20.0,424326.0,103.7,119.4,export,Ferro-alloys,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,9.0,10000T,191451.0,28.0,615776.0,143.0,118.6,export,Ferro-alloys,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,9.0,10000T,188706.0,38.0,804482.0,125.4,105.6,export,Ferro-alloys,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,8.0,10000T,153984.0,46.0,959058.0,50.3,59.1,export,Ferro-alloys,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,7.0,10000T,145851.0,52.0,1105161.0,2.7,44.3,export,Ferro-alloys,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,7.0,10000T,141048.0,59.0,1246209.0,30.4,49.3,export,Ferro-alloys,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,8.0,10000T,158435.0,67.0,1404400.0,42.4,52.3,export,Ferro-alloys,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,7.0,10000T,147256.0,74.0,1551656.0,36.4,52.1,export,Ferro-alloys,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,6.0,10000T,146130.0,80.0,1702770.0,0.7,21.2,export,Ferro-alloys,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,6.0,10000T,136668.0,86.0,1839488.0,-4.5,21.1,export,Ferro-alloys,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,77021.0,T,10227.0,77021.0,10227.0,113106.6,26735.1,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,51518.0,T,7547.0,128539.0,17774.0,,,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,34530.0,T,5016.0,164183.0,22844.0,8232.9,4285.3,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,86982.0,T,13539.0,249510.0,36036.0,466.3,541.2,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,76033.0,T,11357.0,323750.0,47248.0,-5.1,14.9,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,7182.0,T,1018.0,331807.0,48166.0,-96.4,-95.8,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,1639.0,T,220.0,333114.0,48354.0,-99.0,-98.7,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,1697.0,T,217.0,333018.0,48426.0,-99.6,-99.5,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,1335.0,T,214.0,334049.0,48482.0,-99.7,-99.6,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,502.0,T,90.0,332784.0,48333.0,-99.8,-99.8,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,295.0,T,68.0,332081.0,48236.0,-99.9,-99.9,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,298.0,T,34.0,332343.0,48231.0,-99.8,-99.9,export,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,37404.0,T,88065.0,37404.0,88065.0,-0.6,-4.3,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,26207.0,T,63469.0,63611.0,151534.0,-34.1,-29.6,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,36621.0,T,90880.0,100232.0,242414.0,-16.3,-9.8,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,36223.0,T,90429.0,135031.0,329864.0,-10.8,-4.3,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,40976.0,T,100730.0,176004.0,430591.0,11.3,19.7,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,36506.0,T,91384.0,211432.0,519427.0,-10.3,-0.2,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,36638.0,T,92102.0,248070.0,611529.0,-5.3,5.7,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,32412.0,T,83133.0,280423.0,694518.0,-5.0,5.8,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,36576.0,T,92596.0,312741.0,777490.0,37.8,43.3,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,38223.0,T,95677.0,323934.0,805448.0,-6.5,-1.5,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,43634.0,T,112959.0,374505.0,935349.0,20.7,32.0,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,44862.0,T,118860.0,409788.0,1031498.0,15.4,28.2,export,Magnesium and articles thereof(including waste and scrap),http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,35445.0,T,60052.0,35445.0,60052.0,2.0,-20.9,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,21060.0,T,38036.0,56505.0,98088.0,-34.1,-41.7,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,38048.0,T,68616.0,94553.0,166704.0,40.6,29.4,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,35965.0,T,68207.0,130518.0,234911.0,-12.9,-11.8,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,40761.0,T,75959.0,171279.0,310870.0,50.8,47.9,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,36652.0,T,70018.0,207932.0,380888.0,7.2,11.9,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,31607.0,T,64891.0,239539.0,445779.0,-13.5,5.1,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,31468.0,T,71829.0,271007.0,517607.0,-41.9,-17.9,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,35830.0,T,84757.0,306838.0,602364.0,-18.1,20.2,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,35732.0,T,84293.0,342570.0,686657.0,32.6,92.1,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,41781.0,T,93699.0,384350.0,780357.0,11.9,46.5,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,40036.0,T,77945.0,424387.0,858302.0,-1.3,14.2,export,"Manganese,unwrought",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,768.0,T,7859.0,768.0,7859.0,202.2,234.7,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,496.0,T,5738.0,1264.0,13597.0,-58.5,-46.9,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,1848.0,T,19924.0,3111.0,33521.0,14.4,49.2,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,794.0,T,9331.0,3905.0,42853.0,-49.7,-33.9,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,1074.0,T,12964.0,4979.0,55817.0,22.6,68.0,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,292.0,T,3750.0,5271.0,59567.0,-66.0,-39.7,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,1570.0,T,19502.0,6841.0,79070.0,401.4,795.3,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,829.0,T,10763.0,7670.0,89833.0,86.6,204.6,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,1047.0,T,11640.0,8465.0,97476.0,560.3,695.1,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,592.0,T,8576.0,9057.0,106052.0,70.1,223.7,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,245.0,T,2628.0,9302.0,108680.0,-38.6,-18.8,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,528.0,T,6456.0,9829.0,115135.0,28.4,90.6,export,Molybdenum ores and concentrates,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,3.0,10000T,3401.0,3.0,3401.0,-86.1,-67.7,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,29.0,10000T,26300.0,32.0,29701.0,6.2,53.0,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,2.0,10000T,2204.0,34.0,31905.0,-98.1,-96.2,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,21.0,10000T,18019.0,55.0,49924.0,-35.8,-6.8,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,28.0,10000T,26611.0,83.0,76535.0,-26.3,-35.4,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,,10000T,,83.0,76535.0,,,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,23.0,10000T,23040.0,106.0,99575.0,8.8,32.1,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,25.0,10000T,23551.0,131.0,123126.0,60977.5,83089.3,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,1.0,10000T,1655.0,132.0,124781.0,-96.6,-95.1,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,29.0,10000T,30073.0,161.0,154854.0,27068.9,22790.7,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,36.0,10000T,39795.0,197.0,194649.0,-22.5,-6.2,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,9.0,10000T,10828.0,206.0,205476.0,-69.4,-57.1,export,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,,10000T,,,,,,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,0.0,10000T,1.0,0.0,1.0,-100.0,-100.0,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,0.0,10000T,125.0,0.0,126.0,-95.9,-89.9,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,,10000T,,0.0,126.0,,,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,,10000T,,0.0,126.0,,,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,0.0,10000T,5.0,0.0,131.0,-100.0,-99.6,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,0.0,10000T,140.0,0.0,272.0,-99.1,-97.7,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,0.0,10000T,310.0,0.0,582.0,-97.6,-93.9,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,0.0,10000T,19.0,0.0,602.0,-83.3,-84.5,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,0.0,10000T,173.0,0.0,775.0,-17.6,-3.5,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,0.0,10000T,0.0,0.0,775.0,-100.0,-99.9,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,,10000T,,0.0,775.0,,,export,Pig iron and spiegeleisen,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,465.0,10000T,4256645.0,465.0,4256645.0,-36.6,-6.3,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,485.0,10000T,4221080.0,950.0,8477225.0,-14.9,19.9,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,565.0,10000T,4705684.0,1515.0,13182491.0,-25.2,-7.9,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,648.0,10000T,5501895.0,2161.0,18670033.0,0.0,15.9,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,688.0,10000T,5983989.0,2849.0,24651239.0,-1.2,18.9,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,694.0,10000T,5924888.0,3542.0,30547584.0,2.0,22.9,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,589.0,10000T,5238782.0,4131.0,35785297.0,-15.4,9.7,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,588.0,10000T,5180256.0,4718.0,40956194.0,-9.8,10.1,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,595.0,10000T,5289762.0,5308.0,46191942.0,15.8,35.5,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,550.0,10000T,4826481.0,5841.0,50866384.0,10.5,21.7,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,532.0,10000T,4838507.0,6382.0,55764700.0,-0.3,9.1,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,556.0,10000T,4926150.0,6934.0,60600642.0,-1.9,-0.2,export,"Products, of steel or iron",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,0.0,10000T,281.0,0.0,281.0,712.6,211.8,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,0.0,10000T,714.0,0.0,995.0,-36.0,-34.2,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,0.0,10000T,629.0,0.0,1624.0,150.2,258.8,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,0.0,10000T,2212.0,0.0,3837.0,5126.9,2837.5,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,0.0,10000T,334.0,0.0,4170.0,-48.2,-1.3,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,0.0,10000T,671.0,0.0,4841.0,-27.0,-27.2,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,0.0,10000T,990.0,1.0,5831.0,-70.3,-52.6,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,0.0,10000T,230.0,1.0,6061.0,-8.1,-37.9,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,0.0,10000T,1359.0,1.0,7410.0,1647.5,1125.1,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,0.0,10000T,542.0,1.0,7952.0,246.0,30.6,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,1.0,10000T,4748.0,1.0,12700.0,916.9,335.1,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,0.0,10000T,407.0,1.0,13108.0,201.6,68.3,export,Semi-finished steel products,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,259.0,10000T,2154510.0,259.0,2154510.0,-33.9,-8.2,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,273.0,10000T,2169676.0,532.0,4324047.0,-14.5,7.8,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,329.0,10000T,2677197.0,861.0,7001552.0,-18.0,-3.4,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,375.0,10000T,2990072.0,1236.0,9990518.0,1.5,13.9,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,387.0,10000T,3152396.0,1623.0,13142315.0,-0.9,15.2,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,394.0,10000T,3110184.0,2017.0,16244636.0,-3.6,15.9,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,337.0,10000T,2741886.0,2354.0,18986152.0,-21.2,2.9,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,341.0,10000T,2701301.0,2695.0,21684374.0,-14.9,3.7,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,351.0,10000T,2778529.0,3044.0,24453938.0,16.6,34.6,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,330.0,10000T,2564430.0,3371.0,26997695.0,15.0,22.4,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,316.0,10000T,2468901.0,3688.0,29461015.0,2.4,5.4,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,336.0,10000T,2505344.0,4023.0,31936726.0,7.4,2.1,export,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,48833.0,T,330139.0,48833.0,330139.0,8.4,12.8,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,40699.0,T,263973.0,89387.0,592312.0,134.7,145.0,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,27749.0,T,206478.0,116204.0,781759.0,-23.4,-13.4,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,44362.0,T,320468.0,159708.0,1093205.0,3.5,13.4,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,50471.0,T,349195.0,210152.0,1442259.0,-0.2,12.6,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,46881.0,T,341473.0,254453.0,1752505.0,1.1,14.0,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,47594.0,T,320044.0,302050.0,2072564.0,4.5,6.1,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,50006.0,T,323241.0,352002.0,2394121.0,-2.8,3.7,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,52096.0,T,326792.0,403711.0,2715758.0,8.3,4.9,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,49088.0,T,326064.0,451938.0,3021509.0,8.3,17.5,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,50063.0,T,378090.0,502386.0,3396286.0,6.1,8.4,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,52346.0,T,389618.0,553232.0,3738071.0,4.0,-2.3,export,"Stainless steel ware for table,kitchen and other household use",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,27.0,10000T,524596.0,27.0,524596.0,8.6,24.8,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,25.0,10000T,494450.0,53.0,1018811.0,90.9,122.2,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,17.0,10000T,352303.0,69.0,1370489.0,-29.5,-12.3,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,26.0,10000T,529827.0,96.0,1893590.0,6.2,25.9,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,30.0,10000T,605541.0,126.0,2496358.0,6.9,26.1,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,31.0,10000T,629205.0,157.0,3121141.0,14.2,34.8,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,28.0,10000T,567482.0,185.0,3688461.0,6.2,22.3,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,30.0,10000T,597437.0,215.0,4284855.0,17.9,31.1,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,30.0,10000T,593255.0,245.0,4873017.0,65.2,67.0,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,27.0,10000T,546890.0,270.0,5387785.0,22.5,36.6,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,30.0,10000T,606277.0,302.0,6018156.0,10.5,17.9,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,28.0,10000T,584198.0,329.0,6586795.0,-2.3,5.5,export,"Standard fasteners of iron, steel or copper",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,568.0,T,2922.0,568.0,2922.0,,,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,747.0,T,4059.0,1315.0,6981.0,14601.8,467.9,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,649.0,T,3706.0,1964.0,10687.0,532.5,87.3,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,40.0,T,209.0,2005.0,10896.0,-67.5,-90.7,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,571.0,T,3009.0,2576.0,13905.0,161.7,-24.3,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,570.0,T,6565.0,3146.0,20470.0,474.2,248.7,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,348.0,T,1923.0,3494.0,22393.0,-1.3,-13.7,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,707.0,T,4051.0,4201.0,26444.0,97.2,92.1,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,415.0,T,2388.0,4615.0,28832.0,-2.1,-3.2,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,611.0,T,5092.0,5227.0,33923.0,52.9,134.6,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,686.0,T,10383.0,5912.0,44306.0,686.8,1783.8,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,192.0,T,1755.0,6105.0,46060.0,1822.5,663.5,export,"Tin and its alloys,unwrought",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,15.0,10000T,407012.0,15.0,407012.0,12.7,23.3,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,13.0,10000T,371019.0,28.0,777997.0,70.4,102.2,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,9.0,10000T,254476.0,37.0,1031912.0,-27.3,-12.2,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,14.0,10000T,387707.0,51.0,1417094.0,-4.3,14.6,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,16.0,10000T,448468.0,67.0,1865330.0,9.3,24.7,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,16.0,10000T,443433.0,82.0,2307915.0,8.3,22.7,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,15.0,10000T,436859.0,98.0,2744788.0,5.4,20.9,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,15.0,10000T,445905.0,113.0,3190551.0,0.2,18.4,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,16.0,10000T,436417.0,128.0,3606517.0,26.1,35.4,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,14.0,10000T,397408.0,142.0,3992394.0,10.6,19.6,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,16.0,10000T,457858.0,158.0,4457868.0,17.9,23.4,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,16.0,10000T,453127.0,174.0,4906766.0,1.1,8.2,export,"Tube or pipe fittings, of steel or iron",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,2194.0,T,82197.0,2194.0,82197.0,-0.6,56.7,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,1922.0,T,64615.0,4115.0,141747.0,45.5,106.0,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,2398.0,T,83413.0,6514.0,225137.0,-12.3,32.8,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,2636.0,T,96899.0,9150.0,322037.0,-11.6,41.9,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,3175.0,T,112351.0,12324.0,434364.0,4.7,56.2,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,3128.0,T,113070.0,15452.0,547432.0,-0.2,47.9,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,3071.0,T,111731.0,18523.0,659163.0,19.6,74.8,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,3266.0,T,115690.0,21790.0,774853.0,28.0,78.7,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,2796.0,T,99389.0,24579.0,874100.0,33.1,65.2,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,2766.0,T,97136.0,27334.0,971161.0,39.0,56.3,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,2821.0,T,94963.0,30165.0,1066178.0,7.0,15.9,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,2258.0,T,74775.0,32426.0,1141024.0,-0.6,2.5,export,Tungsten ores and articles,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,,T,,,,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,,T,,,,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,48.0,T,564.0,48.0,564.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,,T,,48.0,564.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,44.0,T,559.0,92.0,1123.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,,T,,92.0,1123.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,48.0,T,617.0,139.0,1740.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,34.0,T,308.0,174.0,2047.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,,T,,174.0,2047.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,,T,,174.0,2047.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,,T,,174.0,2047.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,10.0,T,74.0,184.0,2121.0,,,export,Tungsten ores and concentrates,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,44.0,10000T,1280240.0,44.0,1280240.0,14.3,20.7,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,37.0,10000T,1086830.0,82.0,2366941.0,43.0,57.7,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,45.0,10000T,1299667.0,127.0,3666368.0,10.1,20.1,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,45.0,10000T,1306316.0,172.0,4971663.0,4.7,16.5,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,48.0,10000T,1403053.0,220.0,6378578.0,5.6,16.0,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,51.0,10000T,1479294.0,271.0,7853456.0,11.8,23.6,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,52.0,10000T,1480639.0,323.0,9332806.0,17.9,26.5,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,52.0,10000T,1456973.0,375.0,10789225.0,26.7,32.2,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,51.0,10000T,1437165.0,425.0,12225557.0,37.9,38.8,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,48.0,10000T,1350957.0,473.0,13572139.0,35.8,31.4,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,54.0,10000T,1470724.0,527.0,15040695.0,42.1,32.3,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,53.0,10000T,1434595.0,580.0,16467330.0,20.1,11.3,export,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,81514.0,T,635097.0,81514.0,635097.0,41.9,60.4,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,56150.0,T,459284.0,137663.0,1094200.0,-23.3,-1.0,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,62615.0,T,491728.0,200277.0,1584591.0,-28.4,-15.0,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,64939.0,T,523139.0,264958.0,2104591.0,6.0,21.1,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,63959.0,T,523355.0,328790.0,2621348.0,0.2,16.6,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,69820.0,T,564347.0,398594.0,3185424.0,-4.7,12.8,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,72970.0,T,566310.0,471567.0,3751563.0,27.5,41.0,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,60631.0,T,471499.0,532169.0,4222779.0,-12.5,-1.3,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,66683.0,T,497680.0,598809.0,4718983.0,8.0,9.8,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,55044.0,T,414053.0,653222.0,5129359.0,-14.2,-13.4,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,69397.0,T,517264.0,723053.0,5649386.0,12.5,7.9,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,68984.0,T,505140.0,791734.0,6150594.0,-19.2,-22.2,export,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,17.0,10000T,196570.0,17.0,196570.0,9.6,39.3,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,14.0,10000T,166263.0,32.0,362698.0,30.3,68.2,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,13.0,10000T,153534.0,45.0,516406.0,-27.4,-7.0,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,20.0,10000T,233022.0,65.0,745829.0,11.7,41.5,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,22.0,10000T,249976.0,87.0,995803.0,12.0,38.9,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,20.0,10000T,231096.0,107.0,1223841.0,-4.8,22.3,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,19.0,10000T,208199.0,125.0,1432063.0,-3.9,13.3,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,18.0,10000T,204464.0,143.0,1636068.0,-0.8,15.7,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,17.0,10000T,205725.0,160.0,1837068.0,8.6,25.7,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,15.0,10000T,180627.0,171.0,1971671.0,-2.1,9.4,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,17.0,10000T,205481.0,190.0,2195598.0,13.3,18.1,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,18.0,10000T,212396.0,207.0,2391427.0,7.8,14.5,export,Wire of steel or iron,http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,838.0,T,2779.0,838.0,2779.0,-36.3,-16.5,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/36fda88f-b086-4b14-a2c4-0daf54310be8.html
+2018-02,703.0,T,2516.0,1541.0,5295.0,9.6,53.4,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/fc8bbbc8-a11b-476d-8b89-651cbf0be182.html
+2018-03,2278.0,T,7812.0,3819.0,13113.0,-6.5,18.5,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/7cd83b25-ebb0-475c-9607-f6d1d64d07e5.html
+2018-04,2007.0,T,6701.0,5827.0,19813.0,11.1,32.6,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/ca285bb7-06c1-4cfc-9c0f-29a7e3949b0b.html
+2018-05,2543.0,T,8314.0,8369.0,28125.0,-35.0,-24.3,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/036c51a2-feab-4d5c-8620-8d6ec004e69c.html
+2018-06,2970.0,T,9729.0,11339.0,37868.0,256.6,322.3,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/c0e35b87-58b2-406a-939a-a534b3399a09.html
+2018-07,2841.0,T,8870.0,14180.0,46738.0,245.6,268.0,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/423abb22-9941-4d34-bc91-1ca22bb64e96.html
+2018-08,2435.0,T,6843.0,16615.0,53580.0,118.4,103.7,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/dccd32e7-6878-40a7-b2c1-e7b8c4792a68.html
+2018-09,3716.0,T,10258.0,20331.0,63838.0,588.3,445.4,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/ec849ec1-7148-4ddc-af04-e385b8003fc0.html
+2018-10,1214.0,T,3454.0,21542.0,67280.0,245.8,168.3,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/bd1af23c-bd95-4caa-b0f8-849f1abf00ef.html
+2018-11,1483.0,T,4302.0,23029.0,71592.0,146.0,107.5,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/d34eb010-18f6-4a50-a40c-fbcbed589fca.html
+2018-12,1254.0,T,3590.0,24283.0,75182.0,-38.8,-47.8,export,"Zinc and its alloys,unwrought",http://english.customs.gov.cn/Statics/c5b640b9-7f19-464d-a95a-20b959cf15ae.html
+2018-01,12187.0,T,29102.0,12187.0,29102.0,-60.9,-50.3,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,8147.0,T,19208.0,20333.0,48310.0,-37.5,-27.9,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,9941.0,T,24757.0,30274.0,73035.0,-31.0,-19.1,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,8368.0,T,20182.0,38642.0,93217.0,-29.3,-20.6,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,10237.0,T,24778.0,48879.0,117995.0,-25.5,-14.1,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,13091.0,T,32675.0,61970.0,150670.0,-12.8,-1.3,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,11796.0,T,28318.0,73767.0,178988.0,-13.1,-3.3,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,15047.0,T,35147.0,88834.0,214179.0,13.4,20.1,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,12422.0,T,29130.0,101255.0,243330.0,-32.2,-28.8,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,27633.0,T,60762.0,128888.0,304092.0,117.6,111.3,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,35087.0,T,72067.0,163975.0,376160.0,136.2,117.6,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,35345.0,T,73365.0,199320.0,449530.0,147.5,127.0,import,"Aluminium and its alloys,unwrought",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,4.0,10000T,33803.0,4.0,33803.0,53.0,80.1,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,2.0,10000T,18008.0,6.0,51811.0,-41.0,-30.7,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,4.0,10000T,38593.0,10.0,90404.0,-8.7,9.5,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,3.0,10000T,26642.0,13.0,117046.0,15.4,25.2,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,3.0,10000T,29028.0,16.0,146074.0,-35.6,-20.2,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,3.0,10000T,30025.0,19.0,176099.0,4.7,13.5,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,3.0,10000T,25670.0,22.0,201772.0,11.1,13.0,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,3.0,10000T,26604.0,24.0,228398.0,-22.0,-3.0,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,3.0,10000T,26886.0,27.0,255295.0,-25.6,-8.5,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,3.0,10000T,26091.0,30.0,281385.0,-19.4,-8.9,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,3.0,10000T,27333.0,32.0,308718.0,-8.3,-1.8,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,2.0,10000T,23914.0,35.0,332632.0,-39.8,-29.6,import,"Angles, shapes and sections, of steel or iron",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,9.0,10000T,156331.0,9.0,156331.0,10.6,48.5,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,7.0,10000T,105494.0,16.0,261825.0,-28.9,-20.4,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,9.0,10000T,161469.0,26.0,423295.0,-24.9,-1.2,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,9.0,10000T,151488.0,35.0,572744.0,-18.1,5.0,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,11.0,10000T,179655.0,45.0,752392.0,-4.7,15.7,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,9.0,10000T,167461.0,55.0,919848.0,-12.6,5.5,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,9.0,10000T,162055.0,64.0,1079199.0,-2.8,9.5,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,10.0,10000T,184707.0,73.0,1264025.0,4.6,18.4,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,9.0,10000T,161606.0,82.0,1425641.0,-8.5,5.1,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,9.0,10000T,151264.0,91.0,1576937.0,3.3,4.9,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,9.0,10000T,166762.0,101.0,1743680.0,-6.2,-5.7,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,8.0,10000T,144857.0,109.0,1887176.0,-19.3,-16.1,import,Bars and rods of steel or iron,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,124.0,10000T,245969.0,124.0,245969.0,-18.9,-44.7,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,119.0,10000T,237032.0,243.0,482915.0,-7.9,-44.1,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,155.0,10000T,328812.0,398.0,812046.0,53.9,-3.7,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,129.0,10000T,297379.0,527.0,1109850.0,78.4,21.0,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,123.0,10000T,277614.0,649.0,1390510.0,3.2,-24.8,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,103.0,10000T,227678.0,752.0,1618041.0,22.6,12.5,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,137.0,10000T,276742.0,889.0,1894183.0,42.0,64.7,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,127.0,10000T,255767.0,1016.0,2148425.0,25.9,49.4,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,85.0,10000T,161517.0,1101.0,2310800.0,-35.8,-32.5,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,99.0,10000T,168331.0,1200.0,2478030.0,-32.5,-43.2,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,109.0,10000T,185209.0,1308.0,2661262.0,-16.0,-34.1,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,121.0,10000T,206456.0,1429.0,2864750.0,0.5,-20.5,import,Chromium ores and concentrates,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,2781.0,10000T,2322601.0,2781.0,2322601.0,11.5,-1.4,import,Coal and lignite,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,2091.0,10000T,1783532.0,4871.0,4107150.0,18.3,10.9,import,Coal and lignite,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,2670.0,10000T,2265713.0,7541.0,6379911.0,20.9,20.7,import,Coal and lignite,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,2228.0,10000T,1910561.0,9768.0,8300841.0,-9.7,-11.4,import,Coal and lignite,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,2233.0,10000T,2023013.0,12073.0,10406803.0,0.7,23.9,import,Coal and lignite,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,2547.0,10000T,2235581.0,14619.0,12651824.0,18.8,32.0,import,Coal and lignite,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,2901.0,10000T,2767011.0,17520.0,15420238.0,49.5,71.7,import,Coal and lignite,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,2868.0,10000T,2673000.0,20382.0,18096030.0,13.2,34.9,import,Coal and lignite,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,2514.0,10000T,2164646.0,22896.0,20263098.0,-7.3,2.7,import,Coal and lignite,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,2308.0,10000T,1964193.0,25204.0,22230212.0,8.5,14.2,import,Coal and lignite,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,1915.0,10000T,1640662.0,27119.0,23877489.0,-13.1,-13.0,import,Coal and lignite,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,1023.0,10000T,734980.0,28123.0,24606150.0,-54.7,-63.9,import,Coal and lignite,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,506.0,10000T,735629.0,506.0,735629.0,-15.5,-26.6,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,291.0,10000T,466974.0,797.0,1202621.0,-32.8,-36.3,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,402.0,10000T,570868.0,1205.0,1786108.0,-37.4,-36.3,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,454.0,10000T,617079.0,1657.0,2410708.0,-45.8,-41.6,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,608.0,10000T,902048.0,2281.0,3342264.0,30.8,82.6,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,625.0,10000T,956954.0,2904.0,4307138.0,9.2,41.3,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,744.0,10000T,1212502.0,3662.0,5530092.0,35.8,67.7,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,700.0,10000T,1092918.0,4362.0,6624010.0,24.8,52.5,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,661.0,10000T,918202.0,5033.0,7553481.0,9.5,18.9,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,608.0,10000T,839997.0,5691.0,8435465.0,15.7,15.8,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,489.0,10000T,721902.0,6179.0,9161009.0,-8.8,-0.7,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,313.0,10000T,317117.0,6490.0,9477503.0,-48.9,-61.4,import,"Coking coal, not agglomerated",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,39.0,10000T,2767606.0,39.0,2767606.0,14.8,40.2,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,32.0,10000T,2248811.0,71.0,5015092.0,6.8,29.0,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,39.0,10000T,2737167.0,110.0,7751536.0,3.8,23.3,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,40.0,10000T,2746433.0,149.0,10494521.0,53.5,82.5,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,43.0,10000T,2936796.0,192.0,13430277.0,24.6,50.0,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,40.0,10000T,2822999.0,232.0,16247924.0,17.6,43.2,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,40.0,10000T,2696320.0,272.0,18934514.0,16.9,32.4,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,37.0,10000T,2372266.0,310.0,21291112.0,11.1,12.2,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,47.0,10000T,2925199.0,357.0,24200471.0,27.0,18.3,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,38.0,10000T,2353352.0,395.0,26542845.0,35.9,25.7,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,41.0,10000T,2550482.0,436.0,29080274.0,-2.7,-11.9,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,39.0,10000T,2421195.0,475.0,31487018.0,-3.3,-12.6,import,"Copper and its alloys,unwrought",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,162.0,10000T,2855627.0,162.0,2855627.0,24.9,51.8,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,145.0,10000T,2577765.0,307.0,5433392.0,1.6,25.6,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,160.0,10000T,2749923.0,468.0,8195314.0,-1.6,20.2,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,155.0,10000T,2632872.0,623.0,10827907.0,15.6,35.0,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,158.0,10000T,2766393.0,781.0,13590412.0,37.1,64.7,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,176.0,10000T,3116354.0,955.0,16681016.0,25.1,50.8,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,185.0,10000T,3165061.0,1140.0,19827858.0,33.3,55.0,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,166.0,10000T,2754237.0,1306.0,22525985.0,15.9,19.3,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,193.0,10000T,3038742.0,1499.0,25452606.0,31.0,21.4,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,157.0,10000T,2407626.0,1656.0,27782977.0,14.9,7.9,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,170.0,10000T,2609800.0,1825.0,30250405.0,-4.2,-13.2,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,146.0,10000T,2238497.0,1972.0,32313942.0,-11.4,-22.4,import,Copper ores and concentrates,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,10.0,10000T,58797.0,10.0,58797.0,-52.4,-34.0,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,19.0,10000T,100133.0,29.0,158974.0,-30.7,-17.0,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,17.0,10000T,82417.0,46.0,241420.0,-19.3,-29.7,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,12.0,10000T,68779.0,58.0,313281.0,-45.0,-39.6,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,20.0,10000T,110489.0,78.0,424777.0,-8.4,7.2,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,8.0,10000T,50758.0,86.0,475712.0,-56.7,-51.8,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,8.0,10000T,46848.0,93.0,522561.0,-46.2,-39.6,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,8.0,10000T,52493.0,101.0,575054.0,-41.4,-31.7,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,7.0,10000T,42292.0,108.0,617368.0,-54.2,-47.8,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,7.0,10000T,42178.0,115.0,662142.0,-59.3,-57.9,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,8.0,10000T,47478.0,123.0,714858.0,-58.1,-56.4,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,12.0,10000T,65421.0,134.0,780332.0,-49.6,-54.7,import,Ferrous waste and scrap,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,10034.0,10000T,6912308.0,10034.0,6912308.0,9.3,-4.7,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,8427.0,10000T,6197858.0,18474.0,13121343.0,1.0,-8.5,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,8579.0,10000T,6300929.0,27051.0,19473992.0,-10.1,-20.9,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,8292.0,10000T,5877543.0,35340.0,25436608.0,1.0,-10.7,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,9413.0,10000T,6261919.0,44751.0,31792404.0,2.8,-0.4,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,8324.0,10000T,5448076.0,53073.0,37287640.0,-12.1,-2.9,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,8996.0,10000T,5885766.0,62065.0,43223570.0,4.4,14.9,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,8935.0,10000T,6040552.0,70992.0,49270545.0,0.9,0.0,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,9347.0,10000T,6588918.0,80334.0,55837827.0,-9.1,-10.3,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,8840.0,10000T,6395135.0,89169.0,62283297.0,11.2,14.6,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,8625.0,10000T,6526580.0,97789.0,68882509.0,-8.7,4.0,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,8665.0,10000T,6568603.0,106447.0,75539600.0,3.0,16.8,import,Iron ores and concentrates,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,9.0,10000T,127953.0,9.0,127953.0,-15.5,-5.5,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,8.0,10000T,134421.0,17.0,262373.0,-21.6,-0.5,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,8.0,10000T,126095.0,25.0,388469.0,-29.8,-3.2,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,10.0,10000T,175832.0,35.0,560727.0,8.3,34.9,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,9.0,10000T,140449.0,45.0,699700.0,0.2,19.2,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,7.0,10000T,93560.0,52.0,788040.0,-40.0,-37.5,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,10.0,10000T,149816.0,62.0,937281.0,-4.7,7.6,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,14.0,10000T,187994.0,76.0,1123336.0,-6.5,-1.8,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,12.0,10000T,154270.0,89.0,1274168.0,58.7,37.1,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,10.0,10000T,125859.0,99.0,1398166.0,0.9,-11.0,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,12.0,10000T,136053.0,111.0,1530983.0,0.9,-28.2,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,12.0,10000T,146766.0,123.0,1676851.0,42.4,15.9,import,Lead ores and concentrates,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,228.0,10000T,430690.0,228.0,430690.0,15.8,-10.0,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,188.0,10000T,367300.0,417.0,798275.0,15.7,-15.2,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,190.0,10000T,406625.0,606.0,1207386.0,-16.8,-2.7,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,202.0,10000T,445729.0,808.0,1655961.0,43.4,118.2,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,223.0,10000T,493623.0,1031.0,2152688.0,52.7,138.3,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,198.0,10000T,480137.0,1228.0,2634685.0,4.4,59.9,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,251.0,10000T,538909.0,1479.0,3175167.0,35.1,60.9,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,235.0,10000T,497675.0,1714.0,3670977.0,25.2,44.5,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,209.0,10000T,422043.0,1923.0,4095092.0,30.6,35.3,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,286.0,10000T,580974.0,2208.0,4674370.0,92.7,124.3,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,298.0,10000T,612345.0,2506.0,5283779.0,38.3,50.8,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,259.0,10000T,542490.0,2763.0,5819937.0,58.0,75.8,import,Manganese ores and concentrates,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,748.0,10000T,650562.0,748.0,650562.0,13.9,6.0,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,632.0,10000T,597079.0,1380.0,1248106.0,25.2,45.0,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,825.0,10000T,777301.0,2198.0,2019069.0,44.6,82.0,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,501.0,10000T,464209.0,2701.0,2484168.0,-27.3,-16.2,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,514.0,10000T,454312.0,3281.0,3000067.0,-24.3,-11.8,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,682.0,10000T,577980.0,3963.0,3578896.0,4.9,19.0,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,791.0,10000T,704770.0,4740.0,4275213.0,23.1,45.3,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,892.0,10000T,787555.0,5633.0,5064397.0,27.7,55.5,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,661.0,10000T,550556.0,6289.0,5609155.0,-9.4,-3.9,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,654.0,10000T,564447.0,6902.0,6137286.0,38.8,49.3,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,461.0,10000T,374027.0,7395.0,6536228.0,-19.3,-25.3,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,254.0,10000T,171740.0,7650.0,6708979.0,-65.7,-74.2,import,"Other bituminous coal, not agglomerated",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,119.0,10000T,1488133.0,119.0,1488133.0,8.9,38.0,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,103.0,10000T,1263864.0,222.0,2752107.0,-5.8,11.4,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,123.0,10000T,1560369.0,345.0,4312674.0,-4.9,11.3,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,104.0,10000T,1318137.0,450.0,5628813.0,-2.8,11.5,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,113.0,10000T,1458094.0,563.0,7086856.0,2.0,17.3,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,104.0,10000T,1321794.0,667.0,8408801.0,-8.2,2.4,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,103.0,10000T,1293743.0,770.0,9699983.0,4.3,9.3,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,106.0,10000T,1353902.0,876.0,11054374.0,7.7,11.7,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,120.0,10000T,1491261.0,997.0,12545581.0,-2.6,3.2,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,114.0,10000T,1337296.0,1110.0,13882220.0,19.6,19.1,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,106.0,10000T,1336061.0,1216.0,15217801.0,-6.9,-3.7,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,101.0,10000T,1219906.0,1317.0,16436332.0,-16.3,-18.1,import,"Products, of steel or iron",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,17.0,10000T,168838.0,17.0,168838.0,770.5,453.0,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,10.0,10000T,113661.0,27.0,282500.0,216.3,526.3,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,9.0,10000T,75491.0,36.0,357991.0,510.0,481.6,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,11.0,10000T,136439.0,47.0,494430.0,357.9,399.1,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,11.0,10000T,131075.0,58.0,625505.0,272.9,365.4,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,10.0,10000T,159962.0,68.0,785467.0,176.3,485.6,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,8.0,10000T,117862.0,75.0,903329.0,343.5,577.8,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,7.0,10000T,86105.0,83.0,989434.0,-0.3,-3.0,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,7.0,10000T,102794.0,90.0,1092205.0,4.8,13.9,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,3.0,10000T,20262.0,92.0,1112467.0,-66.8,-81.9,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,2.0,10000T,36699.0,95.0,1149165.0,-59.2,-48.2,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,11.0,10000T,84695.0,105.0,1233847.0,155.1,111.7,import,Semi-finished steel products,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,100.0,10000T,1041983.0,100.0,1041983.0,7.1,36.3,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,90.0,10000T,932964.0,190.0,1975087.0,-1.8,20.3,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,104.0,10000T,1086677.0,294.0,3061892.0,-2.1,11.4,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,87.0,10000T,878326.0,382.0,3940256.0,-2.0,6.5,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,94.0,10000T,963138.0,476.0,4903337.0,3.8,14.2,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,86.0,10000T,875106.0,562.0,5778532.0,-8.3,-1.1,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,86.0,10000T,856333.0,648.0,6635005.0,5.5,8.8,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,89.0,10000T,896243.0,737.0,7531517.0,10.3,14.5,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,103.0,10000T,1038416.0,840.0,8569996.0,-1.5,5.8,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,97.0,10000T,950142.0,937.0,9520079.0,23.8,25.5,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,88.0,10000T,908657.0,1025.0,10430475.0,-6.7,-2.8,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,85.0,10000T,833719.0,1111.0,11264224.0,-15.5,-19.6,import,"Sheets and plates, of steel or iron",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,27600.0,T,291106.0,27600.0,291106.0,23.5,36.4,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,20226.0,T,207642.0,47826.0,488059.0,-22.2,-12.7,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,29138.0,T,290108.0,76988.0,778281.0,-3.3,2.5,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,27233.0,T,278410.0,104194.0,1056656.0,6.7,15.7,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,29879.0,T,300354.0,134063.0,1356865.0,18.2,21.8,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,27788.0,T,275537.0,161852.0,1632283.0,-0.8,3.0,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,28446.0,T,285274.0,190296.0,1917503.0,10.6,15.9,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,26462.0,T,279283.0,216762.0,2196761.0,1.1,5.8,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,29592.0,T,296535.0,246346.0,2492404.0,0.1,3.9,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,24433.0,T,254858.0,270765.0,2741674.0,-2.0,2.4,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,26890.0,T,268975.0,297646.0,3010394.0,-6.6,-5.9,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,19742.0,T,210017.0,317352.0,3220122.0,-34.5,-30.4,import,Standard fasteners of steel or iron,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,8481.0,T,37726.0,8481.0,37726.0,-14.6,4.1,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,6394.0,T,26779.0,14875.0,64499.0,-42.6,-46.6,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,10176.0,T,37497.0,25050.0,101993.0,-17.4,-1.4,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,9613.0,T,38383.0,34658.0,140351.0,-1.3,34.4,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,10973.0,T,41729.0,45626.0,182033.0,4.9,10.6,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,12584.0,T,45505.0,58210.0,227537.0,28.1,23.5,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,12436.0,T,54514.0,70658.0,281828.0,32.6,65.7,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,11873.0,T,50069.0,82607.0,331900.0,35.3,27.9,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,13391.0,T,49074.0,95100.0,370020.0,49.0,34.9,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,12525.0,T,43272.0,107589.0,413258.0,42.3,20.8,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,14185.0,T,51007.0,121710.0,464276.0,32.2,26.5,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,13093.0,T,42101.0,134798.0,506283.0,31.3,13.8,import,"Structures & the parts,of iron/steel/aluminium",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,3.0,10000T,126023.0,3.0,126023.0,12.9,17.5,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,3.0,10000T,119481.0,6.0,245470.0,-1.4,9.8,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,3.0,10000T,132476.0,10.0,377963.0,-14.4,14.8,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,3.0,10000T,139002.0,13.0,516965.0,10.3,45.2,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,4.0,10000T,156596.0,17.0,673561.0,28.0,46.6,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,3.0,10000T,135955.0,20.0,809588.0,-2.9,21.8,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,3.0,10000T,132105.0,24.0,941690.0,-8.7,5.5,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,3.0,10000T,123528.0,27.0,1065243.0,-11.7,-10.4,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,4.0,10000T,146393.0,31.0,1211664.0,5.1,-12.9,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,3.0,10000T,102115.0,34.0,1313149.0,6.9,8.4,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,3.0,10000T,121916.0,38.0,1433024.0,-9.8,-2.6,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,3.0,10000T,106209.0,41.0,1539234.0,-0.8,-14.0,import,"Tubes, pipes and hollow profiles, of steel or iron",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,47822.0,T,261842.0,47822.0,261842.0,-17.4,24.6,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,37638.0,T,209373.0,85460.0,471214.0,-15.4,6.8,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,44520.0,T,266784.0,129980.0,737953.0,-7.1,18.7,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,41316.0,T,238324.0,171296.0,976276.0,-2.9,14.4,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,47102.0,T,270000.0,218398.0,1246254.0,-0.8,14.7,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,46823.0,T,267285.0,265210.0,1513410.0,-7.5,4.9,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,45151.0,T,276801.0,310370.0,1790290.0,-0.2,18.9,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,50772.0,T,279336.0,361135.0,2067346.0,6.5,8.7,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,51324.0,T,276211.0,412455.0,2343465.0,-3.5,-1.7,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,56406.0,T,268637.0,468861.0,2612108.0,30.9,15.9,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,63347.0,T,267258.0,532251.0,2879826.0,20.1,-2.4,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,64186.0,T,271168.0,596437.0,3151000.0,28.7,3.3,import,Unwrought aluminium and aluminium products,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,44.0,10000T,3290078.0,44.0,3290078.0,16.1,40.6,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,35.0,10000T,2634764.0,79.0,5923517.0,2.8,21.5,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,44.0,10000T,3280671.0,123.0,9203689.0,3.0,20.8,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,44.0,10000T,3257490.0,167.0,12457649.0,46.3,68.7,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,47.0,10000T,3460239.0,215.0,15916728.0,21.7,42.3,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,45.0,10000T,3320205.0,260.0,19231078.0,14.1,35.1,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,45.0,10000T,3267861.0,305.0,22489523.0,15.7,30.1,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,42.0,10000T,2906277.0,347.0,25380561.0,8.9,10.4,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,52.0,10000T,3467050.0,399.0,28828914.0,22.0,14.0,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,42.0,10000T,2826961.0,441.0,31644585.0,29.4,19.6,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,46.0,10000T,3034831.0,487.0,34665048.0,-3.6,-11.6,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,43.0,10000T,2836068.0,530.0,37484549.0,-5.5,-14.3,import,Unwrought copper and copper products,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,19.0,10000T,277440.0,19.0,277440.0,11.0,41.8,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,12.0,10000T,189373.0,31.0,466818.0,-28.7,-1.0,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,18.0,10000T,296290.0,49.0,763203.0,-5.6,35.2,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,13.0,10000T,219659.0,62.0,983155.0,-23.1,-0.9,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,11.0,10000T,186601.0,73.0,1169834.0,-40.5,-26.5,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,11.0,10000T,183797.0,84.0,1355043.0,-41.1,-25.7,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,12.0,10000T,207250.0,96.0,1563012.0,-25.6,-5.5,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,13.0,10000T,220736.0,110.0,1784798.0,-23.4,-4.2,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,10.0,10000T,159104.0,119.0,1944616.0,-46.9,-35.6,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,9.0,10000T,144784.0,128.0,2089989.0,-48.8,-41.0,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,13.0,10000T,198253.0,142.0,2288533.0,-32.7,-27.5,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,15.0,10000T,222301.0,157.0,2510855.0,-26.7,-21.7,import,Waste and scrap of aluminium,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,20.0,10000T,836603.0,20.0,836603.0,-27.5,44.3,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,13.0,10000T,522686.0,33.0,1358170.0,-52.4,-15.5,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,22.0,10000T,938356.0,55.0,2294882.0,-37.7,13.5,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,18.0,10000T,812135.0,74.0,3102589.0,-36.7,20.0,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,21.0,10000T,840300.0,95.0,3934052.0,-33.3,16.0,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,20.0,10000T,763413.0,115.0,4702301.0,-39.8,-3.7,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,21.0,10000T,859439.0,136.0,5555251.0,-26.8,20.1,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,22.0,10000T,848089.0,158.0,6404162.0,-29.7,10.6,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,20.0,10000T,747173.0,178.0,7150975.0,-38.9,-15.4,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,17.0,10000T,614961.0,195.0,7759073.0,-32.6,-22.0,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,22.0,10000T,800409.0,217.0,8547405.0,-18.5,-10.0,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,25.0,10000T,812422.0,241.0,9353289.0,-6.3,-9.7,import,Waste and scrap of copper,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,49.0,10000T,1179272.0,49.0,1179272.0,-25.1,36.2,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,44.0,10000T,815424.0,93.0,1993626.0,-38.5,-12.5,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,57.0,10000T,1321460.0,150.0,3313567.0,-24.6,13.1,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,44.0,10000T,1104226.0,194.0,4416739.0,-35.9,8.9,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,52.0,10000T,1140443.0,246.0,5549431.0,-27.7,5.3,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,40.0,10000T,1001012.0,286.0,6556868.0,-44.5,-12.8,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,41.0,10000T,1116939.0,327.0,7668038.0,-31.0,10.1,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,43.0,10000T,1126628.0,370.0,8796538.0,-30.5,4.7,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,36.0,10000T,950680.0,406.0,9747594.0,-44.6,-21.7,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,33.0,10000T,803878.0,439.0,10547796.0,-45.0,-29.3,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,43.0,10000T,1049794.0,482.0,11591041.0,-33.7,-17.7,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,51.0,10000T,1103859.0,534.0,12688435.0,-26.5,-17.2,import,Waste and scrap of metals,http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
+2018-01,1.0,10000T,2686.0,1.0,2686.0,-99.1,-99.1,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/b93a3883-f103-46f0-be4c-adebc309c292.html
+2018-02,0.0,10000T,98.0,1.0,2783.0,-100.0,-100.0,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/1cb262a0-0b23-4a6c-8aa6-f9663727f909.html
+2018-03,0.0,10000T,2949.0,1.0,5732.0,-99.5,-99.3,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/76e7c78e-4e05-4971-8803-e4d70be1bacd.html
+2018-04,0.0,10000T,2057.0,1.0,7802.0,-99.5,-99.4,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/de785ead-a655-4049-ab46-3e7d3719a281.html
+2018-05,0.0,10000T,1886.0,1.0,9687.0,-99.6,-99.5,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/c9533386-375f-4da3-811c-69ae9ec41d00.html
+2018-06,0.0,10000T,2745.0,2.0,12433.0,-99.3,-99.2,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/90cf18ee-70a2-4220-a983-068fdffbabd0.html
+2018-07,1.0,10000T,4398.0,2.0,16843.0,-98.7,-98.1,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/5720e7b5-e4f1-43b3-a80f-b45cb68f155f.html
+2018-08,1.0,10000T,4680.0,3.0,21523.0,-98.9,-98.5,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/350912f8-0a72-4275-b62e-671a4838b5b3.html
+2018-09,0.0,10000T,3273.0,3.0,24806.0,-99.0,-98.8,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/aa5f19ce-ee7e-4d1b-83bb-4331ac31ba70.html
+2018-10,1.0,10000T,3998.0,4.0,28803.0,-98.3,-97.7,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/f93d12cd-874c-44eb-ac7f-aace198554cf.html
+2018-11,0.0,10000T,3976.0,4.0,32779.0,-98.0,-97.0,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/8a85825e-77ec-443d-8a90-39a7f8906c6e.html
+2018-12,1.0,10000T,6277.0,5.0,39056.0,-96.1,-93.7,import,"Waste, parings and scrap, of plastics",http://english.customs.gov.cn/Statics/87acc42a-18ac-41d2-b426-1295a38f13f8.html
