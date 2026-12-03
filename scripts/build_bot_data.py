@@ -364,6 +364,17 @@ def build():
         if pid in projects and not projects[pid].get('prov'):
             projects[pid]['prov'] = prov
             projects[pid]['region'] = region_of(prov) or projects[pid].get('region')
+    gantt = []
+    for g in (ov.get('pipeline_gantt') or []):
+        if g.get('p') not in projects:
+            report['warnings'].append(f"gantt: dự án {g.get('p')} không có -> bỏ")
+            continue
+        for k in ('build', 'op'):
+            for kk in ('start', 'end'):
+                v = (g.get(k) or {}).get(kk)
+                if v is not None and not re.fullmatch(r'\d{4}(-\d{2}(-\d{2})?)?', str(v)):
+                    raise SystemExit(f"gantt {g['p']}: ngày {v!r} sai định dạng")
+        gantt.append(g)
     plist = sorted(projects.values(), key=lambda p: (-(p.get('inv') or 0), p['id']))
     for p in plist:
         p.pop('agents', None)
@@ -374,7 +385,7 @@ def build():
     out = {'updated': '2026-12-03', 'companyOrder': order_t, 'companies': companies, 'sources': sources, 'projects': plist,
            'stations': list(stations.values()), 'stationName': {k: v['name'] for k, v in stations.items()},
            'ops': [{k: v for k, v in r.items() if k != 'agent'} for r in ops.values()], 'fin': [{k: v for k, v in r.items() if k != 'agent'} for r in fin.values()],
-           'sched': sched, 'pipe': list(pipe.values()), 'geo': geo}
+           'sched': sched, 'pipe': list(pipe.values()), 'geo': geo, 'gantt': gantt}
     for p in plist:
         for o in p['owners']:
             o.pop('agent', None)

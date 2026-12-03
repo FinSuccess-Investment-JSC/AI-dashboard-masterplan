@@ -1,4 +1,4 @@
-/* BOT Monitor · 4.4 Hoạt động khai thác và 4.5 Thực hiện phương án tài chính.
+/* BOT Monitor · 4.4 Hoạt động khai thác (4.5 phương án tài chính đã bỏ theo yêu cầu 03/12/2026).
    Một dự án ở một kỳ chỉ lấy một cấp dữ liệu (dự án hoặc cộng các trạm), không cộng hai cấp. Thiếu số thì không vẽ. */
 (() => {
 'use strict';
@@ -131,24 +131,27 @@ XdBot.register('ops', 40, X => {
     const bar = el('div', 'xb-bar2'); bar.append(X.segBar(types.map(t => [t, {month: 'Tháng', quarter: 'Quý'}[t]]), st.hp, k => { st.hp = k; drawHeat(); }, 'Kỳ'));
     bar.append(X.segBar([['project', 'Theo dự án'], ['station', 'Theo trạm']], st.hrows, k => { st.hrows = k; drawHeat(); }, 'Hàng')); b.append(bar);
     const per = H.periodsFor(L, st.hp, 'traffic').slice(-(st.hp === 'month' ? 12 : 8));
-    const rows = []; L.forEach(p => { if (st.hrows === 'project') { const m = opsByPeriod(p.id, st.hp); rows.push({id: p.id, name: p.name, p, get: k => { const a = m.get(k), q = m.get(H.prevKey(k, st.hp)); return a && q && fin(a.traffic) && fin(q.traffic) && q.traffic > 0 ? {cur: a.traffic, prev: q.traffic, rev: a.rev} : (a && fin(a.traffic) ? {cur: a.traffic, prev: null} : null); }}); }
+    const rows = []; const lastT = p => { const m = opsByPeriod(p.id, st.hp); const k = [...m.keys()].sort().pop(); return k && fin(m.get(k).traffic) ? m.get(k).traffic : 0; };
+    (st.heatAll ? L : L.slice().sort((a, c) => lastT(c) - lastT(a)).slice(0, 12)).forEach(p => { if (st.hrows === 'project') { const m = opsByPeriod(p.id, st.hp); rows.push({id: p.id, name: p.name, p, get: k => { const a = m.get(k), q = m.get(H.prevKey(k, st.hp)); return a && q && fin(a.traffic) && fin(q.traffic) && q.traffic > 0 ? {cur: a.traffic, prev: q.traffic, rev: a.rev} : (a && fin(a.traffic) ? {cur: a.traffic, prev: null} : null); }}); }
       else { const stIds = [...new Set(D.ops.filter(o => o.p === p.id && o.scope === 'station' && o.type === st.hp && o.s).map(o => o.s))]; stIds.forEach(sid => rows.push({id: p.id, name: D.stationName[sid] || sid, p, get: k => { const a = D.ops.find(o => o.s === sid && o.type === st.hp && o.per === k && o.scope === 'station'), q = D.ops.find(o => o.s === sid && o.type === st.hp && o.per === H.prevKey(k, st.hp) && o.scope === 'station'); return a && fin(a.traffic) ? {cur: a.traffic, prev: q && fin(q.traffic) && q.traffic > 0 ? q.traffic : null, rev: a.rev} : null; }})); } });
     const usable = rows.filter(r => per.some(k => { const g = r.get(k); return g && g.prev; }));
     setSub(cHeat, `Tăng trưởng lượt xe so với cùng kỳ năm trước (%) · ${st.hrows === 'station' ? 'từng trạm' : 'từng dự án'} · xám: thiếu số`);
     if (!usable.length) { cHeat.hidden = true; return; }
     const col = v => { if (!fin(v)) return '#e6e9f0'; const t = Math.min(1, Math.abs(v) / 40); return v >= 0 ? `rgba(42,159,163,${(.18 + .72 * t).toFixed(2)})` : `rgba(196,70,52,${(.18 + .72 * t).toFixed(2)})`; };
     const html = `<div class="xb-heat" style="grid-template-columns:180px repeat(${per.length},minmax(36px,1fr))"><span></span>${per.map(k => `<b>${esc(H.lab(k, st.hp))}</b>`).join('')}${usable.map(r => `<span class="xb-hl" title="${esc(r.name)}">${esc(r.name)}</span>${per.map(k => { const g = r.get(k), y = g && g.prev ? (g.cur / g.prev - 1) * 100 : null; return `<i style="background:${col(y)}" data-xbtip="${esc(`<b>${esc(r.name)}</b>${tipRows([['Kỳ', H.lab(k, st.hp)], ['Lượt xe kỳ này', g ? nf(g.cur, 0) : ''], ['Lượt xe cùng kỳ', g && g.prev ? nf(g.prev, 0) : ''], ['Tăng trưởng', fin(y) ? (y > 0 ? '+' : '') + nf(y, 1) + '%' : 'thiếu số cùng kỳ'], ['Doanh thu thu phí tương ứng', g && fin(g.rev) ? nf(g.rev, 1) + ' tỷ đồng' : '']])}`)}">${fin(y) ? nf(y, 0) : ''}</i>`; }).join('')}`).join('')}</div>`;
+    if (L.length > 12 && st.hrows === 'project') { const mb = el('button', 'xb-link', st.heatAll ? 'Chỉ hiện 12 dự án lưu lượng lớn nhất' : `Xem tất cả ${L.length} dự án`); mb.type = 'button'; mb.addEventListener('click', () => { st.heatAll = !st.heatAll; drawHeat(); }); b.append(mb); }
     b.insertAdjacentHTML('beforeend', html + `<div class="xb-leg"><span><i style="background:rgba(196,70,52,.8)"></i>Giảm</span><span><i style="background:#e6e9f0"></i>Thiếu số</span><span><i style="background:rgba(42,159,163,.8)"></i>Tăng</span></div>`);
     caption(b, 'Màu đậm khi chênh lệch từ 40% trở lên. Dịch chuyển giữa các tuyến có thể liên quan đến tuyến mới đi vào khai thác; sự kiện chỉ ghi khi có nguồn xác thực.');
   }
 
   /* --- 4.4.4 doanh thu bình quân trên lượt xe --- */
+  const revSum = p => [...opsByPeriod(p.id, 'year').values()].reduce((t, v) => t + (fin(v.rev) ? v.rev : 0), 0);
   function drawAvg() {
     const L = scope(), b = body(cAvg); cAvg.hidden = false;
     const types = ['month', 'quarter', 'year'].filter(t => L.some(p => [...opsByPeriod(p.id, t).values()].some(v => fin(v.rev) && fin(v.traffic) && v.traffic > 0)));
     if (!types.length) { cAvg.hidden = true; return; }
     if (!types.includes(st.ap)) st.ap = types[types.length - 1];
-    const cand = L.filter(p => [...opsByPeriod(p.id, st.ap).values()].some(v => fin(v.rev) && fin(v.traffic) && v.traffic > 0));
+    const cand = L.filter(p => [...opsByPeriod(p.id, st.ap).values()].some(v => fin(v.rev) && fin(v.traffic) && v.traffic > 0)).sort((a, c) => revSum(c) - revSum(a)).slice(0, 12);
     if (!st.apick.size || ![...st.apick].some(id => cand.some(p => p.id === id))) { st.apick = new Set(cand.slice(0, 5).map(p => p.id)); }
     const bar = el('div', 'xb-bar2'); bar.append(X.segBar(types.map(t => [t, {month: 'Tháng', quarter: 'Quý', year: 'Năm'}[t]]), st.ap, k => { st.ap = k; drawAvg(); }, 'Kỳ')); b.append(bar);
     const pickRow = el('div', 'xb-picks'); pickRow.innerHTML = cand.map((p, i) => `<button type="button" data-id="${esc(p.id)}" aria-pressed="${st.apick.has(p.id)}" style="--c:${PALETTE[i % PALETTE.length]}">${esc(p.name)}</button>`).join(''); pickRow.addEventListener('click', e => { const bt = e.target.closest('[data-id]'); if (!bt) return; st.apick.has(bt.dataset.id) ? st.apick.delete(bt.dataset.id) : st.apick.add(bt.dataset.id); drawAvg(); }); b.append(pickRow);
@@ -164,51 +167,10 @@ XdBot.register('ops', 40, X => {
     caption(b, 'Doanh thu bình quân thực tế trên mỗi lượt ghi nhận, không phải mức phí niêm yết của một loại xe. Chỉ tiêu thay đổi theo biểu giá, cơ cấu loại xe, quãng đường, miễn giảm, vé tháng và vé quý.');
   }
 
-  /* --- 4.5 phương án tài chính --- */
-  const s5 = sec('4.5', 'Thực hiện phương án tài chính BOT');
-  const anyPlan = D.ops.some(o => fin(o.plan) && fin(o.rev));
-  const cBul = mkCard('Doanh thu thực tế so với phương án tài chính'), cCombo = mkCard('Doanh thu thu phí thực tế và doanh thu theo phương án tài chính');
-  const row5 = el('div', 'xb-two'); row5.append(cBul, cCombo); s5.append(row5);
-  const st5 = {tp: 'month', per: '', proj: ''};
-  function drawBullet() {
-    const L = scope(), b = body(cBul); cBul.hidden = false;
-    const okType = t => L.some(p => [...opsByPeriod(p.id, t).values()].some(v => fin(v.rev) && fin(v.plan) && v.plan > 0));
-    const types = ['month', 'quarter', 'year', 'ytd'].filter(okType); if (!types.length) { cBul.hidden = true; return; }
-    if (!types.includes(st5.tp)) st5.tp = types[types.length - 1];
-    const pers = [...new Set(L.flatMap(p => [...opsByPeriod(p.id, st5.tp).entries()].filter(([, v]) => fin(v.rev) && fin(v.plan) && v.plan > 0).map(([k]) => k)))].sort(); if (!pers.includes(st5.per)) st5.per = pers[pers.length - 1];
-    const bar = el('div', 'xb-bar2'); bar.append(X.segBar(types.map(t => [t, {month: 'Tháng', quarter: 'Quý', year: 'Năm', ytd: 'Lũy kế'}[t]]), st5.tp, k => { st5.tp = k; st5.per = ''; drawBullet(); }, 'Kỳ'));
-    const sel = el('select', 'xb-sel2'); sel.innerHTML = pers.slice().reverse().map(k => `<option value="${esc(k)}"${k === st5.per ? ' selected' : ''}>${esc(H.lab(k, st5.tp))}</option>`).join(''); sel.addEventListener('change', () => { st5.per = sel.value; drawBullet(); }); bar.append(sel); b.append(bar);
-    const rows = L.map(p => ({p, r: opsByPeriod(p.id, st5.tp).get(st5.per)})).filter(x => x.r && fin(x.r.rev) && fin(x.r.plan) && x.r.plan > 0).map(x => ({...x, ratio: x.r.rev / x.r.plan * 100})).sort((a, c) => c.ratio - a.ratio);
-    setSub(cBul, `Tỷ lệ thực hiện = doanh thu thu phí thực tế ÷ doanh thu theo phương án tài chính cùng kỳ, ${H.lab(st5.per, st5.tp)}`);
-    if (!rows.length) { b.append(emptyNote('Chưa có doanh thu theo phương án tài chính cho kỳ này.')); return; }
-    const max = Math.max(150, ...rows.map(r => r.ratio)) * 1.02;
-    b.insertAdjacentHTML('beforeend', `<div class="xb-bullet">${rows.map(r => `<div class="xb-hb-r" data-pid="${esc(r.p.id)}" tabindex="0" role="button" data-xbtip="${esc(`<b>${esc(r.p.name)}</b>${tipRows([['Kỳ', H.lab(st5.per, st5.tp)], ['Doanh thu thực tế', nf(r.r.rev, 1) + ' tỷ đồng'], ['Doanh thu theo phương án tài chính', nf(r.r.plan, 1) + ' tỷ đồng'], ['Chênh lệch', (r.r.rev - r.r.plan > 0 ? '+' : '') + nf(r.r.rev - r.r.plan, 1) + ' tỷ đồng'], ['Tỷ lệ thực hiện', nf(r.ratio, 1) + '%'], ['Phiên bản phương án', r.r.planVer || 'chưa ghi'], ['Cơ sở', (r.r.vat === 'incl_vat' ? 'gồm VAT' : r.r.vat === 'excl_vat' ? 'chưa VAT' : 'VAT chưa rõ') + ' · ' + (r.r.level === 'project' ? 'cấp dự án' : 'cộng các trạm')]])}`)}"><span class="xb-hb-l">${esc(r.p.name)}</span><span class="xb-hb-t xb-bt"><i style="width:${(r.ratio / max * 100).toFixed(2)}%;background:${r.ratio >= 100 ? '#1D2678' : '#c2703a'}"></i><u style="left:${(100 / max * 100).toFixed(2)}%"></u></span><span class="xb-hb-v">${nf(r.ratio, 1)}%</span></div>`).join('')}</div><div class="xb-leg"><span><i style="background:#1D2678"></i>Từ 100% trở lên</span><span><i style="background:#c2703a"></i>Dưới 100%</span><span><i class="xb-refsw"></i>Mốc 100% phương án</span></div>`);
-    b.querySelector('.xb-bullet').addEventListener('click', e => { const r = e.target.closest('[data-pid]'); if (r) X.openPanel(r.dataset.pid, 'ops'); });
-    caption(b, 'So cùng kỳ, cùng cơ sở VAT và cùng phạm vi dự án; không dùng kế hoạch kinh doanh của doanh nghiệp thay cho doanh thu theo phương án tài chính BOT.');
-  }
-  function drawCombo() {
-    const L = scope().filter(p => D.ops.some(o => o.p === p.id && fin(o.plan) && fin(o.rev))), b = body(cCombo); cCombo.hidden = false;
-    if (!L.length) { cCombo.hidden = true; return; }
-    if (!L.some(p => p.id === st5.proj)) st5.proj = L[0].id;
-    const p = P.get(st5.proj); const types = ['month', 'quarter', 'year'].filter(t => [...opsByPeriod(p.id, t).values()].some(v => fin(v.plan) && fin(v.rev)));
-    if (!types.length) { cCombo.hidden = true; return; } if (!types.includes(st5.ct)) st5.ct = types[types.length - 1];
-    const bar = el('div', 'xb-bar2'); const sel = el('select', 'xb-sel2'); sel.innerHTML = L.map(x => `<option value="${esc(x.id)}"${x.id === st5.proj ? ' selected' : ''}>${esc(x.name)}</option>`).join(''); sel.addEventListener('change', () => { st5.proj = sel.value; drawCombo(); }); bar.append(sel, X.segBar(types.map(t => [t, {month: 'Tháng', quarter: 'Quý', year: 'Năm'}[t]]), st5.ct, k => { st5.ct = k; drawCombo(); }, 'Kỳ')); b.append(bar);
-    const m = opsByPeriod(p.id, st5.ct), per = [...m.keys()].filter(k => fin(m.get(k).plan) && fin(m.get(k).rev)).sort().slice(-(st5.ct === 'month' ? 14 : 8));
-    setSub(cCombo, `${p.name} · tỷ đồng · cột: thực tế, đường: theo phương án tài chính`);
-    const W = 560, Hh = 290, ml = 56, mr = 14, mt = 22, mb = 40, hi = Math.max(...per.flatMap(k => [m.get(k).rev, m.get(k).plan])) * 1.15;
-    const sy = v => Hh - mb - v / hi * (Hh - mb - mt), cw = (W - ml - mr) / per.length, bw = Math.min(40, cw * .6), x = i => ml + i * cw + cw / 2;
-    const mag = Math.pow(10, Math.floor(Math.log10(hi / 4))), stp = [1, 2, 5, 10].map(k => k * mag).find(k => hi / k <= 6) || mag * 10; const yt = []; for (let v = 0; v <= hi; v += stp) yt.push(v);
-    const pts = per.map((k, i) => [x(i), sy(m.get(k).plan)]);
-    b.insertAdjacentHTML('beforeend', `<svg class="xb-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Doanh thu thực tế và theo phương án tài chính">${yt.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${sy(v)}" y2="${sy(v)}" class="xb-g-grid"/><text x="${ml - 6}" y="${sy(v) + 3}" text-anchor="end" class="xb-g-ax">${nf(v, 0)}</text>`).join('')}
-      ${per.map((k, i) => { const r = m.get(k); return `<rect x="${(x(i) - bw / 2).toFixed(1)}" y="${sy(r.rev).toFixed(1)}" width="${bw.toFixed(1)}" height="${(sy(0) - sy(r.rev)).toFixed(1)}" rx="2" fill="#2a9fa3" data-xbtip="${esc(`<b>${esc(H.lab(k, st5.ct))}</b>${tipRows([['Doanh thu thực tế', nf(r.rev, 1) + ' tỷ đồng'], ['Theo phương án tài chính', nf(r.plan, 1) + ' tỷ đồng'], ['Tỷ lệ thực hiện', nf(r.rev / r.plan * 100, 1) + '%'], ['Phiên bản phương án', r.planVer || 'chưa ghi']])}`)}" tabindex="0"/><text x="${x(i)}" y="${Hh - mb + 16}" text-anchor="middle" class="xb-g-ax">${esc(H.lab(k, st5.ct))}</text><text x="${x(i)}" y="${sy(Math.max(r.rev, r.plan)) - 6}" text-anchor="middle" class="xb-g-ratio">${nf(r.rev / r.plan * 100, 0)}%</text>`; }).join('')}
-      <path d="${pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ',' + q[1].toFixed(1)).join('')}" class="xb-line"/>${pts.map(q => `<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.5" class="xb-dot"/>`).join('')}</svg><div class="xb-leg"><span><i style="background:#2a9fa3"></i>Doanh thu thực tế</span><span><i class="xb-lsw"></i>Theo phương án tài chính</span><span>% trên cột: tỷ lệ thực hiện</span></div>`);
-    caption(b, 'Mỗi kỳ dùng phiên bản phương án tài chính có hiệu lực tại kỳ đó (ghi ở chú giải); không thay kế hoạch lịch sử bằng phương án điều chỉnh sau này khi không có ghi chú.');
-  }
-  const wrapDraw = () => { drawRev(); drawTrf(); drawHeat(); drawAvg(); drawBullet(); drawCombo(); };
+  const wrapDraw = () => { drawRev(); drawTrf(); drawHeat(); drawAvg(); };
   onChange(wrapDraw); wrapDraw();
-  const frag = document.createDocumentFragment(); frag.append(s); if (anyPlan && (!cBul.hidden || !cCombo.hidden)) frag.append(s5);
-  const holder = el('div', 'xb-group'); holder.append(s, s5);
-  const upd = () => { s5.hidden = cBul.hidden && cCombo.hidden; s.hidden = cRev.hidden && cTrf.hidden && cHeat.hidden && cAvg.hidden; };
+  const holder = el('div', 'xb-group'); holder.append(s);
+  const upd = () => { s.hidden = cRev.hidden && cTrf.hidden && cHeat.hidden && cAvg.hidden; };
   onChange(upd); upd();
   return holder;
 });

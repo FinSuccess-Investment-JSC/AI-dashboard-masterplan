@@ -1,4 +1,4 @@
-/* BOT Monitor · 4.6 Cơ cấu vốn và tài trợ dự án, 4.7 Danh mục dự án BOT mới.
+/* BOT Monitor · 4.5 Cơ cấu vốn và tài trợ dự án, 4.6 Gantt các dự án BOT mới.
    Dấu "—" của nguồn là chưa công bố riêng, không phải 0; không ép tổng khớp; không dùng hạn mức tín dụng thay dư nợ. */
 (() => {
 'use strict';
@@ -12,7 +12,7 @@ XdBot.register('fin', 50, X => {
   const holder = el('div', 'xb-group');
 
   /* ===== 4.6 ===== */
-  const s6 = sec('4.6', 'Cơ cấu vốn đầu tư và dư nợ BOT');
+  const s6 = sec('4.5', 'Cơ cấu vốn đầu tư và dư nợ BOT');
   const cCap = card('Cơ cấu nguồn vốn từng dự án'); cCap.classList.add('xb-wide');
   const cDebt = card('Dư nợ vay theo từng dự án'); cDebt.classList.add('xb-half');
   const cSched = card('Lịch trả nợ dự án'); cSched.classList.add('xb-half');
@@ -60,58 +60,54 @@ XdBot.register('fin', 50, X => {
     b.insertAdjacentHTML('beforeend', `<div class="xb-bullet">${L.map(({p, f}) => `<div class="xb-hb-r"><span class="xb-hb-l">${esc(p.name)}</span><span class="xb-hb-t xb-bt"><i style="width:${(f.dscr / max * 100).toFixed(1)}%;background:#1D2678"></i><u style="left:${(1 / max * 100).toFixed(1)}%"></u></span><span class="xb-hb-v">${nf(f.dscr, 2)}x</span></div>`).join('')}</div>`);
   }
 
-  /* ===== 4.7 ===== */
-  const s7 = sec('4.7', 'Danh mục dự án BOT mới');
-  const cPipe = card('Quy mô đầu tư các dự án BOT mới'); cPipe.classList.add('xb-wide');
-  const cGantt = card('Tiến độ triển khai và thời điểm khai thác'); cGantt.classList.add('xb-wide');
-  const cMile = card('Các mốc bổ sung tài sản thu phí trong tương lai'); cMile.classList.add('xb-wide');
-  s7.append(cPipe, cGantt, cMile);
-  const PST = {contract_signed: ['Đã ký hợp đồng', '#1D2678'], under_construction: ['Đang thi công', '#c9902c'], proposed: ['Có đề xuất đầu tư', '#7fb6ee'], not_approved: ['Chưa được phê duyệt', '#b9c0d0']};
-  const pipeOf = p => (D.pipe || []).find(x => x.p === p.id);
-  const pipeStatus = p => { const q = pipeOf(p); if (q && q.status) return q.status; return p.status === 'under_construction' ? 'under_construction' : p.status === 'preparing' ? 'proposed' : p.status === 'completed_not_tolling' ? 'under_construction' : null; };
-  let pm = 'inv';
-  function drawPipe() {
-    const L = scope().filter(p => pipeStatus(p)), b = body(cPipe);
-    if (!L.length) { cPipe.hidden = true; return; } cPipe.hidden = false;
-    const val = (p, m) => { const q = pipeOf(p) || {}, f = latestFin(p.id) || {}; if (m === 'inv') return fin(p.inv) ? p.inv : null; if (m === 'equity') return fin(f.equity) ? f.equity : null; if (m === 'cap') return X.capOf(p); if (m === 'disb') return fin(q.disb) ? q.disb : null; if (m === 'rest') return fin(p.inv) && fin(q.disb) ? p.inv - q.disb : null; return null; };
-    const METR = [['inv', 'Tổng mức đầu tư'], ['equity', 'Vốn chủ sở hữu'], ['cap', 'Vốn doanh nghiệp tham gia'], ['disb', 'Vốn đã giải ngân'], ['rest', 'Vốn đầu tư còn lại']].filter(([k]) => L.some(p => fin(val(p, k))));
-    if (!METR.some(x => x[0] === pm)) pm = METR[0][0];
-    const bar = el('div', 'xb-bar2'); bar.append(segBar(METR, pm, k => { pm = k; drawPipe(); }, 'Chỉ tiêu')); b.append(bar);
-    const rows = L.map(p => ({p, v: val(p, pm), st: pipeStatus(p)})).filter(r => fin(r.v)).sort((a, c) => c.v - a.v); const max = Math.max(...rows.map(r => r.v)) || 1;
-    setSub(cPipe, `${METR.find(x => x[0] === pm)[1]} (tỷ đồng) · dự án chưa đưa vào khai thác · ${rows.length}/${L.length} dự án có số`);
-    b.insertAdjacentHTML('beforeend', `<div class="xb-hb">${rows.map(r => `<div class="xb-hb-r" data-pid="${esc(r.p.id)}" tabindex="0" role="button" data-xbtip="${esc(`<b>${esc(r.p.name)}</b>${tipRows([['Giai đoạn', PST[r.st][0]], ['Tổng mức đầu tư', fin(r.p.inv) ? nf(r.p.inv, 0) + ' tỷ đồng (toàn dự án)' : ''], ['Doanh nghiệp', owners(r.p).map(o => o.t).join(', ')], ['Bắt đầu thu phí dự kiến', (pipeOf(r.p) || {}).planToll || r.p.opPlan]])}`)}"><span class="xb-hb-l"><i class="xb-gl" style="color:${PST[r.st][1]}">●</i>${esc(r.p.name)}</span><span class="xb-hb-t"><i style="width:${Math.max(.8, r.v / max * 100).toFixed(2)}%;background:${PST[r.st][1]}"></i></span><span class="xb-hb-v">${nf(r.v, 0)}</span></div>`).join('')}</div><div class="xb-leg">${Object.values(PST).map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`);
-    b.querySelector('.xb-hb').addEventListener('click', e => { const r = e.target.closest('[data-pid]'); if (r) X.openPanel(r.dataset.pid, 'overview'); });
-    const committed = rows.filter(r => ['contract_signed', 'under_construction'].includes(r.st));
-    caption(b, `Dự án mới đề xuất hoặc chưa phê duyệt không được cộng vào danh mục đầu tư cam kết${committed.length ? ` (đã ký hoặc đang thi công: ${committed.length} dự án)` : ''}. Tổng mức đầu tư là quy mô toàn dự án; không suy vốn chủ sở hữu doanh nghiệp phải góp từ tổng mức nhân tỷ lệ sở hữu.`);
-  }
+  /* ===== 4.6: một Gantt các dự án BOT mới ===== */
+  const s7 = sec('4.6', 'Dự án BOT mới: khi nào vào khai thác, vòng đời kinh tế đến khi nào');
+  const cGantt = card('Thi công và vòng đời khai thác dự kiến của các dự án BOT mới'); cGantt.classList.add('xb-wide');
+  s7.append(cGantt);
+  const PT = s => { const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(s || '')); return m ? {y: +m[1], dec: +m[1] + (m[2] ? (+m[2] - 1) / 12 : 0), prec: m[3] ? 'day' : m[2] ? 'month' : 'year', raw: s} : null; };
   function drawGantt() {
-    const L = scope().map(p => ({p, q: pipeOf(p) || {}})).filter(x => pipeStatus(x.p) && (x.p.cs || x.q.planDone || x.p.opPlan || x.q.planToll) ), b = body(cGantt);
-    const T = s => { const m = /^(\d{4})(?:-(\d{2}))?/.exec(String(s || '')); return m ? +m[1] + (m[2] ? (+m[2] - 1) / 12 : 0) : null; };
-    const rows = L.map(x => ({p: x.p, q: x.q, a: T(x.p.cs), b: T(x.q.actDone || x.q.planDone), c: T(x.q.actToll || x.q.planToll || x.p.opPlan), cReal: !!(x.q.actToll), bReal: !!x.q.actDone})).filter(r => [r.a, r.b, r.c].filter(v => v != null).length >= 2);
+    const rows = (D.gantt || []).map(g => ({g, p: P.get(g.p), b0: PT(g.build && g.build.start), b1: PT(g.build && g.build.end), o0: PT(g.op && g.op.start), o1: PT(g.op && g.op.end)}))
+      .filter(r => r.p && scope().some(x => x.id === r.p.id) && (r.b0 || r.b1 || r.o0)).sort((a, c) => (a.o0 ? a.o0.dec : 9999) - (c.o0 ? c.o0.dec : 9999));
+    const b = body(cGantt);
     if (!rows.length) { cGantt.hidden = true; return; } cGantt.hidden = false;
-    setSub(cGantt, 'Mốc ngày thực tế (đặc) và kế hoạch (nét đứt); chỉ vẽ khoảng có hai mốc công bố trở lên');
-    const lo = Math.min(...rows.flatMap(r => [r.a, r.b, r.c].filter(v => v != null)), NOW_Y) - .5, hi = Math.max(...rows.flatMap(r => [r.a, r.b, r.c].filter(v => v != null)), NOW_Y) + .6;
-    const W = 1000, LW = 230, TW = W - LW - 20, RH = 34, TOP = 26, Hh = TOP + rows.length * RH + 8, x = v => LW + (v - lo) / (hi - lo) * TW; const ticks = []; for (let y = Math.ceil(lo); y <= hi; y++) ticks.push(y);
-    b.innerHTML = `<svg class="xb-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Tiến độ dự án BOT mới">${ticks.map(y => `<line x1="${x(y)}" x2="${x(y)}" y1="${TOP - 6}" y2="${Hh - 4}" class="xb-g-grid"/><text x="${x(y)}" y="12" text-anchor="middle" class="xb-g-ax">${y}</text>`).join('')}
-      ${rows.map((r, i) => { const y0 = TOP + i * RH + 7, h = RH - 14, segs = []; const mid = [r.a, r.b, r.c];
-        if (r.a != null && (r.b != null || r.c != null)) { const e = r.b != null ? r.b : r.c; segs.push(`<rect x="${x(r.a)}" y="${y0}" width="${Math.max(2, x(e) - x(r.a))}" height="${h}" rx="4" class="${r.bReal || e < NOW_Y ? 'xb-g-done' : 'xb-g-plan'}"/>`); }
-        if (r.b != null && r.c != null && r.c > r.b) segs.push(`<rect x="${x(r.b)}" y="${y0}" width="${x(r.c) - x(r.b)}" height="${h}" rx="4" class="xb-g-plan"/>`);
-        if (r.c != null) segs.push(`<path d="M${x(r.c)} ${y0 - 2} l6 ${h / 2 + 2} l-6 ${h / 2 + 2} l-6 -${h / 2 + 2} z" fill="#2a9fa3"/>`);
-        const prog = fin(r.q.prog) ? `${nf(r.q.prog, 1)}%` : ''; return `<g class="xb-g-row" data-pid="${esc(r.p.id)}" tabindex="0" role="button" data-xbtip="${esc(`<b>${esc(r.p.name)}</b>${tipRows([['Khởi công', r.p.cs], ['Hoàn thành', (r.bReal ? '' : 'kế hoạch ') + (r.q.actDone || r.q.planDone || '')], ['Bắt đầu thu phí', (r.cReal ? '' : 'dự kiến ') + (r.q.actToll || r.q.planToll || r.p.opPlan || '')], ['Tỷ lệ hoàn thành thực tế', prog], ['Giải phóng mặt bằng', fin(r.q.site) ? nf(r.q.site, 1) + '%' : '']])}`)}"><rect x="0" y="${TOP + i * RH}" width="${W}" height="${RH}" class="xb-g-hit"/><text x="${LW - 10}" y="${y0 + h / 2 + 4}" text-anchor="end" class="xb-g-lab">${esc(r.p.name.length > 34 ? r.p.name.slice(0, 33) + '…' : r.p.name)}</text>${segs.join('')}${prog ? `<text x="${x(r.a ?? r.b) + 6}" y="${y0 + h / 2 + 4}" class="xb-g-ratio" fill="#fff">${prog}</text>` : ''}</g>`; }).join('')}
-      <line x1="${x(NOW_Y)}" x2="${x(NOW_Y)}" y1="${TOP - 8}" y2="${Hh - 4}" class="xb-g-now"/></svg><div class="xb-leg"><span><i style="background:#9aa3b5"></i>Đã diễn ra</span><span><i class="xb-dashsw"></i>Kế hoạch</span><span><i style="background:#2a9fa3;transform:rotate(45deg)"></i>Bắt đầu thu phí</span><span><i class="xb-nowsw"></i>Hiện tại</span></div>`;
+    setSub(cGantt, 'Trục ngang theo năm · thanh vàng: thi công · thanh xanh nét đứt: thời gian khai thác dự kiến (vòng đời kinh tế) · dự án chưa vận hành, không dự báo doanh thu');
+    const all = rows.flatMap(r => [r.b0, r.b1, r.o0, r.o1].filter(Boolean).map(v => v.dec));
+    const lo = Math.floor(Math.min(...all, NOW_Y) - 1), hi = Math.ceil(Math.max(...all, NOW_Y) + 3);
+    const W = 1000, LW = 250, RW = 175, TW = W - LW - RW, RH = 62, TOP = 30, Hh = TOP + rows.length * RH + 6;
+    const x = v => LW + (v - lo) / (hi - lo) * TW;
+    const step = hi - lo > 22 ? 5 : 2, ticks = []; for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) ticks.push(y);
+    const fmtD = t => t ? (t.prec === 'year' ? String(t.y) : t.prec === 'month' ? `${String(+t.raw.slice(5, 7)).padStart(2, '0')}/${t.y}` : `${t.raw.slice(8, 10)}/${t.raw.slice(5, 7)}/${t.y}`) : '';
+    const life = r => r.o0 && r.o1 ? Math.round((r.o1.dec - r.o0.dec) * 10) / 10 : null;
+    const svgRows = rows.map((r, i) => {
+      const y0 = TOP + i * RH, ym = y0 + RH / 2, own = X.owners(r.p).map(o => o.t).join(', ');
+      const g = r.g, segs = [];
+      // thi công: phần đã diễn ra (xám đặc, chỉ khi có ngày khởi công thực tế), phần kế hoạch (vàng nét đứt)
+      if (r.b1) {
+        const bs = r.b0 ? r.b0.dec : null;
+        if (bs != null && g.build.start_actual && bs < NOW_Y) { const e = Math.min(r.b1.dec, NOW_Y); segs.push(`<rect x="${x(bs).toFixed(1)}" y="${ym - 20}" width="${Math.max(2, x(e) - x(bs)).toFixed(1)}" height="16" rx="3" class="xb-g-done"/>`); if (r.b1.dec > NOW_Y) segs.push(`<rect x="${x(NOW_Y).toFixed(1)}" y="${ym - 20}" width="${(x(r.b1.dec) - x(NOW_Y)).toFixed(1)}" height="16" rx="3" class="xb-g-plan"/>`); }
+        else if (bs != null) segs.push(`<rect x="${x(bs).toFixed(1)}" y="${ym - 20}" width="${(x(r.b1.dec) - x(bs)).toFixed(1)}" height="16" rx="3" class="xb-g-plan"/>`);
+        else segs.push(`<path d="M${x(r.b1.dec).toFixed(1)} ${ym - 22} l7 10 l-7 10 l-7 -10 z" class="xb-g-ms"/>`);
+        segs.push(`<text x="${(x(r.b1.dec) + (bs == null ? 12 : 5)).toFixed(1)}" y="${ym - 8}" class="xb-g-yr">hoàn thành ${esc(fmtD(r.b1))}${g.build.start_actual ? '' : ' (kế hoạch)'}</text>`);
+        if (bs != null) segs.push(`<text x="${(x(bs) - 5).toFixed(1)}" y="${ym - 8}" text-anchor="end" class="xb-g-yr">${esc(fmtD(r.b0))}</text>`);
+      }
+      // khai thác: từ ngày bắt đầu thu phí đến hết thời hạn (dự kiến)
+      if (r.o0) {
+        if (r.o1) segs.push(`<rect x="${x(r.o0.dec).toFixed(1)}" y="${ym + 4}" width="${(x(r.o1.dec) - x(r.o0.dec)).toFixed(1)}" height="16" rx="3" class="xb-g-op"/><text x="${(x(r.o1.dec) + 5).toFixed(1)}" y="${ym + 16}" class="xb-g-yr">hết ${esc(fmtD(r.o1))}${life(r) ? ' · ~' + nf(life(r), 0) + ' năm khai thác' : ''}</text>`);
+        else segs.push(`<path d="M${x(r.o0.dec).toFixed(1)} ${ym + 2} l7 10 l-7 10 l-7 -10 z" fill="#2a9fa3"/><text x="${(x(r.o0.dec) + 12).toFixed(1)}" y="${ym + 16}" class="xb-g-yr">thời hạn thu phí chưa công bố</text>`);
+        segs.push(`<text x="${(x(r.o0.dec) - 5).toFixed(1)}" y="${ym + 16}" text-anchor="end" class="xb-g-yr">${r.o1 ? 'thu phí từ ' : 'thu phí dự kiến '}${esc(fmtD(r.o0))}</text>`);
+      }
+      const tip = `<b>${esc(r.p.name)}</b>${tipRows([['Doanh nghiệp', own], ['Tổng mức đầu tư', fin(r.p.inv) ? nf(r.p.inv, 0) + ' tỷ đồng (toàn dự án)' : ''], ['Khởi công', r.b0 ? fmtD(r.b0) + (g.build.start_actual ? '' : ' (kế hoạch)') : 'chưa công bố'], ['Hoàn thành dự kiến', fmtD(r.b1)], ['Bắt đầu thu phí dự kiến', fmtD(r.o0)], ['Kết thúc thu phí dự kiến', r.o1 ? fmtD(r.o1) : 'chưa công bố'], ['Nguồn', g.source]])}`;
+      return `<g class="xb-g-row${S.sel === r.p.id ? ' sel' : ''}" data-pid="${esc(r.p.id)}" tabindex="0" role="button" data-xbtip="${esc(tip)}"><rect x="0" y="${y0}" width="${W}" height="${RH}" class="xb-g-hit"/><line x1="0" x2="${W}" y1="${y0 + RH}" y2="${y0 + RH}" class="xb-g-grid"/>
+        <text x="${LW - 12}" y="${ym - 3}" text-anchor="end" class="xb-g-lab">${esc(r.p.name.length > 36 ? r.p.name.slice(0, 35) + '…' : r.p.name)}</text>
+        <text x="${LW - 12}" y="${ym + 12}" text-anchor="end" class="xb-g-yr">${esc(own)}${fin(r.p.inv) ? ' · ' + nf(r.p.inv, 0) + ' tỷ đồng' : ''}</text>${segs.join('')}</g>`;
+    }).join('');
+    b.innerHTML = `<svg class="xb-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Thi công và thời gian khai thác dự kiến của các dự án BOT mới">${ticks.map(y => `<line x1="${x(y).toFixed(1)}" x2="${x(y).toFixed(1)}" y1="${TOP - 6}" y2="${Hh - 4}" class="xb-g-grid"/><text x="${x(y).toFixed(1)}" y="14" text-anchor="middle" class="xb-g-ax">${y}</text>`).join('')}${svgRows}<line x1="${x(NOW_Y).toFixed(1)}" x2="${x(NOW_Y).toFixed(1)}" y1="${TOP - 8}" y2="${Hh - 4}" class="xb-g-now"/><text x="${(x(NOW_Y) + 4).toFixed(1)}" y="${TOP - 10}" class="xb-g-nowt">hiện tại</text></svg>
+      <div class="xb-leg"><span><i style="background:#9aa3b5"></i>Thi công đã diễn ra</span><span><i class="xb-dashsw"></i>Thi công theo kế hoạch</span><span><i class="xb-opsw"></i>Khai thác dự kiến (vòng đời kinh tế)</span><span><i class="xb-nowsw"></i>Hiện tại</span></div>`;
     b.querySelector('svg').addEventListener('click', e => { const g = e.target.closest('[data-pid]'); if (g) X.openPanel(g.dataset.pid, 'overview'); });
+    b.querySelector('svg').addEventListener('keydown', e => { if (e.key === 'Enter') { const g = e.target.closest('[data-pid]'); if (g) X.openPanel(g.dataset.pid, 'overview'); } });
+    caption(b, 'Mốc ngày theo kế hoạch và công bố của doanh nghiệp, chỉ có năm thì không tự thêm ngày, tháng. Thời hạn khai thác là kế hoạch, không phải doanh thu hay hiệu quả đầu tư dự báo. Nguồn từng dự án ở chú giải khi rê chuột.');
   }
-  function drawMile() {
-    const L = scope().filter(p => pipeStatus(p)).map(p => ({p, y: (() => { const q = pipeOf(p) || {}; const m = /^(\d{4})/.exec(String(q.actToll || q.planToll || p.opPlan || '')); return m ? +m[1] : null; })()})).filter(r => r.y), b = body(cMile);
-    if (!L.length) { cMile.hidden = true; return; } cMile.hidden = false;
-    setSub(cMile, 'Mỗi dự án đặt vào năm dự kiến bắt đầu thu phí · kích thước bóng: tổng mức đầu tư · không dự báo doanh thu dự án chưa vận hành');
-    const ys = L.map(r => r.y), lo = Math.min(...ys, Math.floor(NOW_Y)) , hi = Math.max(...ys, Math.floor(NOW_Y)) + 1, imax = Math.max(...L.map(r => r.p.inv || 0), 1); const W = 1000, Hh = 160 + Math.ceil(L.length / 8) * 30, ml = 40, mr = 40, x = v => ml + (v - lo) / (hi - lo) * (W - ml - mr);
-    const by = {}; L.forEach(r => { (by[r.y] = by[r.y] || []).push(r); });
-    b.innerHTML = `<svg class="xb-svg" viewBox="0 0 ${W} ${Hh}"><line x1="${ml}" x2="${W - mr}" y1="90" y2="90" class="xb-zero"/>${Array.from({length: hi - lo + 1}, (_, i) => lo + i).map(y => `<text x="${x(y)}" y="${Hh - 8}" text-anchor="middle" class="xb-g-ax">${y}</text><line x1="${x(y)}" x2="${x(y)}" y1="80" y2="100" class="xb-g-grid"/>`).join('')}
-      ${Object.entries(by).map(([y, rs]) => rs.map((r, i) => { const rad = 7 + Math.sqrt((r.p.inv || 0) / imax) * 20; return `<circle cx="${x(+y)}" cy="${90 - 30 - i * 30}" r="${rad.toFixed(1)}" fill="${colorOf((owners(r.p)[0] || {}).t)}" fill-opacity=".7" stroke="${colorOf((owners(r.p)[0] || {}).t)}" data-pid="${esc(r.p.id)}" tabindex="0" role="button" class="xb-bub" data-xbtip="${esc(`<b>${esc(r.p.name)}</b>${tipRows([['Năm dự kiến thu phí', y], ['Tổng mức đầu tư', fin(r.p.inv) ? nf(r.p.inv, 0) + ' tỷ đồng' : ''], ['Doanh nghiệp', owners(r.p).map(o => o.t).join(', ')]])}`)}"/>`; }).join('')).join('')}</svg>`;
-    b.querySelector('svg').addEventListener('click', e => { const g = e.target.closest('[data-pid]'); if (g) X.openPanel(g.dataset.pid, 'overview'); });
-  }
-  const all = () => { drawCap(); drawDebt(); drawSched(); drawDscr(); drawPipe(); drawGantt(); drawMile(); s6.hidden = [cCap, cDebt, cSched, cDscr].every(c => c.hidden); s7.hidden = [cPipe, cGantt, cMile].every(c => c.hidden); };
+  const all = () => { drawCap(); drawDebt(); drawSched(); drawDscr(); drawGantt(); s6.hidden = [cCap, cDebt, cSched, cDscr].every(c => c.hidden); s7.hidden = cGantt.hidden; };
   onChange(all); all();
   holder.append(s6, s7);
   return holder;
