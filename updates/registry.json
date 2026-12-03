@@ -8907,11 +8907,9 @@
     "blocks": [
      "th-hrc-hpg",
      "th-hrc-px",
-     "th-hrc-prem",
      "th-hrc-imp",
      "th-hrc-uv",
      "th-hrc-net",
-     "th-hrc-heat",
      "th-hrc-mirror",
      "th-hrc-cn",
      "th-hrc-uses"
