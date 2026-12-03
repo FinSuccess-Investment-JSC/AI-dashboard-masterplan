@@ -2424,39 +2424,14 @@
     "page": "Det-may/index.html",
     "blocks": [
      "dm-28",
-     "dm-29",
      "dm-32",
      "dm-33"
     ]
    },
-   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và bảng dm-29, chart chBrands.",
+   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và chart chBrands (dm-28).",
    "gates": [
     "Link thông cáo hãng hoặc báo dẫn",
     "Ghi kỳ tài chính và ngày kết thúc kỳ"
-   ]
-  },
-  {
-   "id": "textile.companies",
-   "tier": "C",
-   "status": "manual",
-   "title": "Doanh nghiệp dệt may: khách hàng, kế hoạch, kết quả kinh doanh",
-   "schedule": {
-    "type": "none"
-   },
-   "publication": "BCTC quý; chỉ cập nhật khi người dùng yêu cầu",
-   "source": {
-    "name": "BCTC công bố",
-    "url": "https://www.hsx.vn/"
-   },
-   "where": {
-    "page": "Det-may/index.html",
-    "blocks": [
-     "dm-30"
-    ]
-   },
-   "how": "Khi người dùng nhắn: cập nhật companies trong data/textile/orders.json và bảng dm-30.",
-   "gates": [
-    "Link BCTC hoặc bài dẫn"
    ]
   },
   {

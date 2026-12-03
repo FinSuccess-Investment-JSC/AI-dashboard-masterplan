@@ -92,11 +92,10 @@ const PICT = [
     {stage: 'in'},
     {q: 'Người Mỹ đang mua thêm hay bớt quần áo?', id: 'tx-q-usretail', main: ['dm-27']},
     {q: 'Kho bán lẻ quần áo Mỹ đang thừa hay thiếu hàng?', id: 'tx-q-usis', main: ['dm-32']},
-    {q: 'Nhãn hàng lớn đang xả kho hay tích kho?', id: 'tx-q-brands', main: ['dm-28'], sup: ['dm-29']},
+    {q: 'Nhãn hàng lớn đang xả kho hay tích kho?', id: 'tx-q-brands', main: ['dm-28']},
     {stage: 'prod'},
     {q: 'Kho Mỹ có báo trước đơn hàng của Việt Nam?', id: 'tx-q-leadlag', main: ['dm-35']},
-    {q: 'Nhãn hàng nào đặt đơn ở doanh nghiệp nào?', id: 'tx-q-link', main: ['dm-33']},
-    TWIN('Khách hàng, kế hoạch và kết quả 2026 của từng doanh nghiệp', 'tx-q-plan', 'dm-30'),
+    {q: 'Doanh nghiệp dệt may có khách hàng là ai?', id: 'tx-q-link', main: ['dm-33']},
     {stage: 'out'},
     {q: 'Xuất khẩu đang dựa vào thị trường nào?', id: 'tx-q-mkt', main: ['dm-05'], sup: ['dm-22']},
     {q: 'Xuất khẩu sang Mỹ năm nay nhanh hay chậm hơn năm trước?', id: 'tx-q-usytd', main: ['dm-23']},
@@ -107,7 +106,7 @@ const PICT = [
 const POLICY = {k: 'policy', t: 'Chính sách', title: 'Chính sách', goal: 'Thuế Mỹ, FTA và xuất xứ, chi phí trong nước, phòng vệ thương mại sợi, văn bản mới duyệt.'};
 /* ---------- Tài chính ngành: 01 · 02 · 03 ---------- */
 const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}];
-const LISTED = ['.business-models', 'dm-03', '.financial-comparison', 'dm-30', 'dm-13'];  // P/E rổ (dm-13) cuối cùng như Thép, Chăn nuôi
+const LISTED = ['.business-models', 'dm-03', '.financial-comparison', 'dm-13'];  // P/E rổ (dm-13) cuối cùng như Thép, Chăn nuôi
 
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 // Tab cũ → [tab mới, sub-tab mặc định]
@@ -343,10 +342,9 @@ function financePane() {
     return {s, b, p: sp, body};
   });
   const host = el('div', 'of-fin of-wide'); host.id = 'dm-fin-root'; subs[0].body.append(host);  // app/textile-finance.js dựng khi tab hiện
-  // 02 Doanh nghiệp niêm yết: mô hình kinh doanh (dời từ Tổng quan), bảng so sánh + xu hướng quý, kế hoạch – kết quả (dm-30), P/E rổ (dm-13) cuối.
+  // 02 Doanh nghiệp niêm yết: mô hình kinh doanh (dời từ Tổng quan), bảng so sánh + xu hướng quý, P/E rổ (dm-13) cuối.
   const cb = subs[1].body;
   LISTED.forEach(sel => { const n = takeOne(sel); if (!n) return; if (n.matches('.financial-comparison,.business-models') || isTable(n)) n.classList.add('of-wide'); cb.append(n); });
-  const plan = block('dm-30'); if (plan && !plan.id) plan.id = 'tx-fin-plan';
   if (!cb.children.length) cb.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu so sánh doanh nghiệp.'));
   { let run = []; const flush = () => { if (run.length % 2) run.at(-1).classList.add('of-span'); run = []; };
     [...cb.children].forEach(n => { if (n.matches('.of-wide,.of-gap,details,table,.tablewrap')) flush(); else run.push(n); }); flush(); }
