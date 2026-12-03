@@ -70,6 +70,8 @@ const TREE = {
     ]},
     {k: 'fmcg', t: 'Hàng tiêu dùng nhanh', d: 'Giá đầu vào đang tác động thế nào lên biên gộp MSN, KDC? Chỉ số sản xuất → giá nguyên liệu cạnh biên gộp. Sữa, Bia có dashboard riêng.',
       flow: [['prod', 'Sản xuất', 'IIP thực phẩm, đồ uống'], ['cost', 'Đầu vào → biên', 'Giá nguyên liệu cạnh biên gộp']], items: [
+      // 03/12/2026 (người dùng): chuỗi giá trị ngành FMCG lên đầu tab (app/retail-fmcg-chain.js, dữ liệu data/retail-fmcg-chain.js).
+      {q: 'Hàng tiêu dùng nhanh đi từ nguyên liệu tới người tiêu dùng thế nào?', id: 'rf-q-fmcg-chain', meta: 'sơ đồ cấp ngành · rê chuột vào một khâu để xem các luồng liên quan', take: ['bl-30c']},
       {stage: 'prod'},
       {q: 'Chỉ số sản xuất thực phẩm, đồ uống đang tăng hay giảm?', id: 'rf-q-output', meta: '<b>chỉ số sản xuất</b> IIP (% so cùng kỳ) · NSO, toàn ngành, không phải sản lượng bán của doanh nghiệp', take: ['bl-31']},
       {stage: 'cost'},
