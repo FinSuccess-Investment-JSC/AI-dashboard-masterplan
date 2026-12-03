@@ -161,21 +161,20 @@
     c.note.textContent = srcLine() + ` Chỉ tính các tháng đủ kỳ có số ở mọi nhà máy đang chọn; trung bình và Min–Max lấy từ tối đa 5 năm trước ${cy} (cần ít nhất 3 năm). Tháng chưa kết thúc không đưa vào.`; out.push(c.el);
   }
 
-  /* ---- Chart 4: heatmap YoY / Capacity Factor ---- */
+  /* ---- Chart 4: tăng trưởng YoY (đường) ---- */
   function cfOf(p, freq, k) { const v = get(p, freq, k), cap = pl(p).cap; return v && cap && v[1] !== 1 ? v[0] * 1000 / (cap * hoursOf(freq, k)) * 100 : null; }
   function chart4(out) {
-    const ks = periodKeys(st.freq).slice(-(st.freq === 'm' ? 18 : st.freq === 'q' ? 12 : 12)), ps = selPlants().filter(p => Object.keys(D.series[p][st.freq] || {}).length);
-    if (!ps.length) return;
-    const isY = st.c4 === 'yoy';
-    const c = card(isY ? 'Heatmap tăng trưởng sản lượng (YoY)' : 'Heatmap Capacity Factor', isY ? 'xanh: tăng · đỏ: giảm · xám: thiếu số' : '% công suất đặt · xám: thiếu số hoặc chưa có công suất', [pills([['yoy', 'Tăng trưởng YoY'], ['cf', 'Capacity Factor']], k => k === st.c4, k => { st.c4 = k; }, 'Chỉ tiêu')]);
-    const cell = (p, k) => {
-      const v = get(p, st.freq, k); if (isY) { const pv = get(p, st.freq, prevKey(st.freq, k)), y = yoyOf(st.freq, v, pv); return {x: y, t: y == null ? 'Thiếu số hoặc chưa đủ kỳ' : `${pl(p).name} · ${label(st.freq, k)}\nSản lượng ${nf(v[0], 1)} GWh · cùng kỳ ${nf(pv[0], 1)} GWh\nChênh ${nf(v[0] - pv[0], 1)} GWh · YoY ${sgn(y)}`}; }
-      const f = cfOf(p, st.freq, k); return {x: f, t: f == null ? 'Thiếu số hoặc chưa có công suất' : `${pl(p).name} · ${label(st.freq, k)}\nSản lượng ${nf(v[0], 1)} GWh · công suất ${nf(pl(p).cap, 1)} MW\nCF ${nf(f, 1)}%`};
-    };
-    const colour = x => x == null ? '#E5E7EB' : isY ? (x >= 0 ? `rgba(30,142,90,${Math.min(.9, .18 + Math.abs(x) / 60)})` : `rgba(192,57,43,${Math.min(.9, .18 + Math.abs(x) / 60)})`) : `rgba(41,56,168,${Math.min(.92, .12 + x / 100)})`;
-    const rows = ps.map(p => `<tr><th>${esc(pl(p).name)}</th>${ks.map(k => { const r = cell(p, k); return `<td title="${esc(r.t)}" style="background:${colour(r.x)};color:${r.x != null && Math.abs(r.x) > (isY ? 30 : 55) ? '#fff' : '#1d2333'}">${r.x == null ? '' : isY ? nf(r.x, 0) : nf(r.x, 0)}</td>`; }).join('')}</tr>`).join('');
-    const w = el('div', 'phm-heat'); w.innerHTML = `<table data-no-fold><thead><tr><th></th>${ks.map(k => `<th>${esc(label(st.freq, k))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`; c.body.append(w);
-    c.note.textContent = srcLine() + (isY ? ' YoY chỉ tính khi cả hai kỳ là số công bố đủ kỳ.' : ' CF = sản lượng ÷ (công suất đặt × số giờ thực tế của kỳ); nhà máy chưa có công suất đặt để trống.'); out.push(c.el);
+    // Tăng trưởng sản lượng so cùng kỳ: đường theo từng nhà máy (tối đa 6), nhiều hơn thì theo doanh nghiệp. Chỉ tính khi cả hai kỳ là số đủ kỳ.
+    const ks = periodKeys(st.freq), ps = selPlants().filter(p => Object.keys(D.series[p][st.freq] || {}).length); if (!ps.length) return;
+    const byCo = ps.length > 6, cos = sel();
+    const c = card('Tăng trưởng sản lượng so cùng kỳ', `% so với cùng kỳ năm trước · đường ${byCo ? 'theo doanh nghiệp' : 'theo nhà máy'}; kỳ thiếu số để trống`, []);
+    const series = byCo ? cos.map(co => ({name: co.code, f: k => compVal(co, st.freq, k), pf: k => compVal(co, st.freq, prevKey(st.freq, k))})) : ps.map(p => ({name: pl(p).name, f: k => get(p, st.freq, k), pf: k => get(p, st.freq, prevKey(st.freq, k))}));
+    const ds = series.map((s, i) => ({label: s.name, data: ks.map(k => yoyOf(st.freq, s.f(k), s.pf(k))), borderColor: PAL[i % PAL.length], backgroundColor: PAL[i % PAL.length], borderWidth: 2, pointRadius: 2.5, tension: .2, spanGaps: false, _s: s}));
+    if (!ds.some(d => d.data.some(fin))) return;
+    const o = base({scales: {x: scaleX({}), y: scaleY('%', {grid: {color: ctx => ctx.tick.value === 0 ? '#64748B' : '#EEF0F6', lineWidth: ctx => ctx.tick.value === 0 ? 1.5 : 1}})}});
+    o.plugins.tooltip.callbacks.label = i => { const s = i.dataset._s, k = ks[i.dataIndex], v = s.f(k), pv = s.pf(k); return `${i.dataset.label}: ${sgn(i.parsed.y)}${v && pv ? ` (${nf(v[0], 1)} so ${nf(pv[0], 1)} GWh)` : ''}`; };
+    mk(canvas(c), {type: 'line', data: {labels: ks.map(k => label(st.freq, k)), datasets: ds}, options: o});
+    c.note.textContent = srcLine() + ' YoY chỉ tính khi cả hai kỳ là số công bố đủ kỳ; tháng/quý chưa hết kỳ không đưa vào.'; out.push(c.el);
   }
 
   /* ---- Chart 5: Capacity Factor ---- */
