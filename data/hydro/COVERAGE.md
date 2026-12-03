@@ -4,6 +4,10 @@ Sinh tự động bởi scripts/hydro/coverage_report.py. Số kỳ thiếu = k�
 
 | Mã | Nhà máy | Nguồn (file) | Tần suất | Loại sản lượng | Từ | Đến | Số quan sát | Kỳ thiếu | Doanh thu | Thủy văn | Qc |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+| CHP | Thủy điện A Lưới | chp | quarter |  | 2019-01-01 | 2026-07-01 | 31 | 0 | có | có | — |
+| CHP | Thủy điện A Lưới | chp | year |  | 2019-01-01 | 2025-01-01 | 12 | 0 | có | có | — |
+| CHP | Điện mặt trời Cư Jút | chp | quarter |  | 2019-04-01 | 2026-07-01 | 30 | 0 | có | — | — |
+| CHP | Điện mặt trời Cư Jút | chp | year |  | 2019-01-01 | 2025-01-01 | 13 | 0 | có | — | — |
 | TBC,SEB,VPD,AVC,CHP | Thủy điện A Vương | others_a | year | commercial | 2022-01-01 | 2025-01-01 | 3 | 1 | — | — | — |
 | TBC,SEB,VPD,AVC,CHP | Thủy điện A Vương | others_a | year | generated | 2022-01-01 | 2025-01-01 | 3 | 1 | — | — | — |
 | TBC,SEB,VPD,AVC,CHP | Thủy điện A Lưới | others_a | day | generated | 2026-12-02 | 2026-12-02 | 1 | 0 | — | — | — |

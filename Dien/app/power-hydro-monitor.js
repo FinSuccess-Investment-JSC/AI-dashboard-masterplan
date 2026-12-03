@@ -297,6 +297,7 @@
     const k = kpis(); if (k) host.append(k);
     const cards = []; [chart1, chart2, chart3, chart4, chart5, chart6, chart7, chart8, chart9].forEach(f => { try { f(cards); } catch (e) { console.error('[hydro-monitor]', f.name, e); } });
     const grid = el('div', 'phm-grid'); cards.forEach(c => grid.append(c)); host.append(grid);
+    if (st.co.has('CHP') && window.PowerChp) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'CHP · A Lưới — dữ liệu vận hành chi tiết')); const w = el('div'); box.append(w); host.append(box); window.PowerChp.mount(w, 'chp-a-luoi'); }
     host.append(el('p', 'phm-foot', `Dữ liệu cập nhật đến ${esc((D.as_of || '').split('-').reverse().join('/'))}. Phạm vi là các doanh nghiệp trong bộ theo dõi (${D.companies.map(c => c.code).join(', ')}), không phải toàn ngành thủy điện. ${esc(D.notes?.PGV || '')}`));
   }
 
@@ -314,7 +315,7 @@
 .phm-heat{overflow-x:auto}.phm-heat table{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:100%}.phm-heat th{font-weight:600;color:var(--ink2,#3b4256);text-align:center;padding:2px 3px;white-space:nowrap}.phm-heat th:first-child,.phm-heat tbody th{text-align:left;position:sticky;left:0;background:var(--card,#fff)}.phm-heat td{text-align:center;padding:7px 3px;border-radius:3px;min-width:34px;font-variant-numeric:tabular-nums}
 .phm-bullets{display:grid;gap:10px}.phm-bl{display:grid;grid-template-columns:minmax(110px,170px) 1fr 48px;gap:2px 10px;align-items:center;font-size:13px}.phm-bl small{grid-column:2/4;color:var(--muted,#7a8399);font-size:11.5px}.phm-bn{font-weight:600}
 .phm-bt{position:relative;height:14px;border-radius:7px;background:#E9ECF6;overflow:visible}.phm-bt i{display:block;height:100%;border-radius:7px;background:#2938A8}.phm-bt b{position:absolute;top:-3px;width:2px;height:20px;background:#111827}.phm-bv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.phm-foot{font-size:12px;color:var(--muted,#7a8399);margin:14px 0 0}
+.phm-chp{margin-top:22px}.phm-h3{font-size:15.5px;margin:0 0 10px}.phm-foot{font-size:12px;color:var(--muted,#7a8399);margin:14px 0 0}
 @media (max-width:1100px){.phm-grid{grid-template-columns:1fr}.phm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:640px){.phm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
   const sty = document.createElement('style'); sty.textContent = CSS; document.head.append(sty);
 })();
