@@ -311,6 +311,7 @@ function buildPicture() {
     const p = tabPane('pp-pane of-pane', `of-mt2-${s.k}`, s.k, b);
     const asof = s === POLICY ? asofText([['văn bản', dmy(legalLast())]]) : s.asof();
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p></div><span class="pp-asof">${asof ? 'Dữ liệu mới nhất: ' + esc(asof) : ''}</span>`));
+    if (s.k === 'all') { const k = window.TX_KPIS?.(); if (k) p.append(k); }  // ô số xuất khẩu ở đầu sub-tab (textile-export.js), không để trong chart
     if (s === POLICY) buildPolicy(p);
     else {
       let qn = 0;
