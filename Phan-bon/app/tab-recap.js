@@ -34,6 +34,8 @@
     if (all(SEASON)) return 'p';
     return '';
   };
+  // Nhãn 3 chữ hoa không phải mã doanh nghiệp (chỉ số, giá, hàng hóa): vẫn được dùng.
+  const NOT_TICKER = new Set(['FMP', 'SMP', 'CAN', 'LNG', 'USD', 'VND', 'TTF', 'HRC', 'WTI', 'CPI', 'GDP', 'PMI', 'JKM', 'EUR', 'CNY', 'JPY', 'KRW', 'CFR', 'FOB', 'CIF', 'DAP', 'NPK', 'MOP', 'PVC', 'PET', 'CPO', 'RSS', 'SVR', 'TSR', 'LME', 'WCI', 'BDI', 'VNI']);
   const lag = {m: 12, q: 4, d: 7};
   const GROWTH = /tăng trưởng|so cùng kỳ|yoy|thay đổi|biến động|chênh lệch/i;
   // Kỳ ghi thống nhất: T11/26 → T11/2026, 10/26 (tháng/năm) → T10/2026.
@@ -50,11 +52,12 @@
   const isPct = (u, t) => /%|đ\.p\.|điểm %/.test(u) || /\(%\)/.test(t);
   const lastIdx = (a, from = a.length - 1) => { for (let i = Math.min(from, a.length - 1); i >= 0; i--) if (fin(num(a[i]))) return i; return -1; };
 
-  function tileFrom(ch, card) {
+  function tileFrom(ch, card, pick) {
     const titleRaw = cleanTitle(card.querySelector('.chart-title, h3, h4')?.textContent);
     if (!titleRaw || /^[A-Z][A-Z0-9]{2}/.test(titleRaw)) return null; // chart của một mã ("FOX so với…")
     const labels = (ch.data.labels || []).map(x => (Array.isArray(x) ? x.join(' ') : String(x)));
-    const ds = (ch.data.datasets || []).filter(d => Array.isArray(d.data) && d.data.length && !d.hidden);
+    let ds = (ch.data.datasets || []).filter(d => Array.isArray(d.data) && d.data.length && !d.hidden);
+    if (pick != null) ds = ds[pick] ? [ds[pick]] : []; // chart đường nhiều chuỗi: mỗi chuỗi một ô
     if (!ds.length || labels.length < 3) return null;
     // Đơn vị: ngoặc cuối tiêu đề → ngoặc trong tên chuỗi → tên trục dọc → dòng phụ dưới tiêu đề.
     const yt = (() => { const sc = ch.options?.scales || {}; for (const k of Object.keys(sc)) { const t = sc[k]?.title; if (k !== 'x' && t?.display !== false && t?.text) return String(Array.isArray(t.text) ? t.text.join(' ') : t.text); } return ''; })();
@@ -86,17 +89,42 @@
       const absDiff = !pct && (p <= 0 || value <= 0 || /chênh|spread|crack|−|lãi\/lỗ|lợi nhuận ròng/i.test(titleRaw));
       if (fin(p) && !growth) { delta = pct || absDiff ? value - p : (p ? (value - p) / Math.abs(p) * 100 : null); basis = yoy ? (f === 'd' ? '7 ngày trước' : 'cùng kỳ') : 'kỳ trước'; }
       var absMode = absDiff;
-      const series = ds.length === 2 ? String(d.label || '').replace(/\s*\([^()]*\)\s*$/, '').trim() : '';
+      const series = ds.length === 2 || pick != null ? String(d.label || '').replace(/\s*\([^()]*\)\s*$/, '').trim() : '';
       // Số của từng mã (GAS, PVT…): không đưa lên ô tóm tắt (người dùng không muốn lộ số từng doanh nghiệp).
-      if (ds.some(x => /^[A-Z][A-Z0-9]{2}$/.test(String(x.label || '').trim()))) return null;
+      if (ds.some(x => { const l = String(x.label || '').trim(); return /^[A-Z][A-Z0-9]{2}$/.test(l) && !NOT_TICKER.has(l); })) return null;
       const base = labelOf(titleRaw);
-      if (series && series.length < 28 && !base.toLowerCase().includes(series.toLowerCase())) return {key: base + ' · ' + series, value, unit, period, delta, basis, pct, growth, abs: absMode};
-      return {key: base, value, unit, period, delta, basis, pct, growth, abs: absMode};
+      if (series && series.length < 28 && !base.toLowerCase().includes(series.toLowerCase())) return {key: base + ' · ' + series, ser: series, value, unit, period, delta, basis, pct, growth, abs: absMode};
+      return {key: base, ser: String(d.label || '').replace(/\s*\([^()]*\)\s*$/, '').trim(), value, unit, period, delta, basis, pct, growth, abs: absMode};
     }
     return {key: labelOf(titleRaw), value, unit, period, delta, basis, pct};
   }
 
   // Khối đang ẩn trong tab (display:none ở tổ tiên nằm dưới tab con) thì bỏ.
+  // Số ở ô tóm tắt chạy từ 0 lên giá trị thật (như KPI ngành Bảo hiểm): chỉ đổi chữ số, giữ nguyên đơn vị <small>; khung cuối trả đúng chữ gốc.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function countTile(v) {
+    if (reduceMotion || v.dataset.trCounted) return;
+    const tn = [...v.childNodes].find(n => n.nodeType === 3); if (!tn) return;
+    const txt = tn.nodeValue, m = txt.match(/\d[\d.]*(,\d+)?/); if (!m) return;
+    const raw = m[0], dec = (raw.split(',')[1] || '').length, val = parseFloat(raw.replace(/\./g, '').replace(',', '.'));
+    if (!isFinite(val) || val === 0) return;
+    v.dataset.trCounted = '1';
+    const go = () => {
+      const t0 = performance.now(), dur = 800; let mine = txt;
+      const step = now => {
+        if (tn.nodeValue !== mine) return;  // chỗ khác vừa ghi số mới: dừng, không ghi đè
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        mine = k < 1 ? txt.replace(raw, nf(val * e, dec)) : txt;
+        tn.nodeValue = mine;
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } });
+      io.observe(v);
+    } else go();
+  }
   const hiddenIn = (el, pane) => { for (let n = el; n && n !== pane; n = n.parentElement) { if (n.hidden || getComputedStyle(n).display === 'none') return true; } return false; };
   const PANES = '.pane-subpane, .pp-pane, .ov-pane, .rf-pane';
   function targets() {
@@ -120,12 +148,22 @@
     for (const c of canvases) {
       if (tiles.length >= MAX) break;
       const card = c.closest('.card'); if (!card || card.closest('.tr-recap')) continue;
-      let t = null; try { t = tileFrom(Chart.getChart(c), card); } catch (_) {}
-      if (!t || !fin(t.value) || seen.has(t.key)) continue;
-      // Bỏ ô chỉ nhắc lại tốc độ tăng đã có ở ô khác (vd. chart tăng trưởng của cùng chuỗi).
-      if (t.growth && tiles.some(o => fin(o.delta) && Math.abs(o.delta - t.value) < 0.06)) continue;
-      if (tiles.some(o => Math.abs(o.value - t.value) < 1e-9)) continue; // cùng một số đã có ở chart khác
-      seen.add(t.key); t.card = card; tiles.push(t);
+      const chart = Chart.getChart(c);
+      // Chart đường 3–6 chuỗi (giá theo nước, theo mặt hàng…): lấy tối đa 2 chuỗi đầu, mỗi chuỗi một ô. Chart cột chồng/cơ cấu vẫn bỏ.
+      const live = (chart.data.datasets || []).filter(d => !d.hidden && Array.isArray(d.data) && d.data.length);
+      const multi = live.length > 2 && live.every(d => (d.type || chart.config.type) === 'line');
+      for (const pick of multi ? [0, 1] : [null]) {
+        if (tiles.length >= MAX) break;
+        let t = null; try { t = tileFrom(chart, card, pick); } catch (_) {}
+        if (!t || !fin(t.value)) continue;
+        // Hai chart cùng tên (vd. giá nhiên liệu + tỷ giá chung một tiêu đề): thêm tên chuỗi để khỏi trùng khóa.
+        if (seen.has(t.key) && t.ser && !t.key.toLowerCase().includes(t.ser.toLowerCase())) t.key += ' · ' + t.ser;
+        if (seen.has(t.key)) continue;
+        // Bỏ ô chỉ nhắc lại tốc độ tăng đã có ở ô khác (vd. chart tăng trưởng của cùng chuỗi).
+        if (t.growth && tiles.some(o => fin(o.delta) && Math.abs(o.delta - t.value) < 0.06)) continue;
+        if (tiles.some(o => Math.abs(o.value - t.value) < 1e-9)) continue; // cùng một số đã có ở chart khác
+        seen.add(t.key); t.card = card; tiles.push(t);
+      }
     }
     if (tiles.length < 2) return;
     const box = document.createElement('div');
@@ -138,6 +176,7 @@
       b.addEventListener('click', () => { t.card.scrollIntoView({behavior: 'smooth', block: 'center'}); t.card.classList.remove('tr-flash'); void t.card.offsetWidth; t.card.classList.add('tr-flash'); });
       box.append(b);
     });
+    box.querySelectorAll('.tr-v').forEach(countTile);
     // Đặt ngay đầu nội dung tab con (sau tiêu đề/ thanh tab con nếu có).
     const head = pane.querySelector(':scope > .pp-head, :scope > .ov-head, :scope > .sectionhead, :scope > .section > .sectionhead');
     if (head && head.parentElement === pane) head.after(box);
