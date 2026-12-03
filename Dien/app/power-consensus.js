@@ -69,8 +69,8 @@ function mount(body) {
       ${card('dien-cs-rec', 'Khuyến nghị theo mã', 'Số CTCK theo khuyến nghị trong báo cáo mới nhất của từng CTCK')}
     </div>
     <div class="card pc-card pc-table-card" data-block-id="dien-cs-table" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
-      <div class="chart-title">Chi tiết theo mã</div>
-      <div class="tablewrap"><table class="pc-table" data-no-fold><thead><tr><th>Mã</th><th>CTCK</th><th>MUA / TL / BÁN</th><th>GMT trung vị</th><th>GMT thấp – cao</th><th>Giá</th><th>Upside</th><th>P/B hiện tại</th><th>P/B tại GMT</th><th>LNST 26F (tỷ)</th><th>KH LNST 26 (tỷ)</th><th>P/E fwd</th><th>Báo cáo mới nhất</th></tr></thead><tbody></tbody></table></div>
+      <details class="table-fold pc-fold"><summary><span class="table-fold-label">Chi tiết theo mã</span><span class="table-fold-meta">${C.length} mã</span></summary><div class="table-fold-body">
+      <div class="tablewrap"><table class="pc-table" data-no-fold><thead><tr><th>Mã</th><th>CTCK</th><th>MUA / TL / BÁN</th><th>GMT trung vị</th><th>GMT thấp – cao</th><th>Giá</th><th>Upside</th><th>P/B hiện tại</th><th>P/B tại GMT</th><th>LNST 26F (tỷ)</th><th>KH LNST 26 (tỷ)</th><th>P/E fwd</th><th>Báo cáo mới nhất</th></tr></thead><tbody></tbody></table></div></div></details>
       <div class="source-note">${esc(SRC)}</div></div>
     <details class="pc-method"><summary>Dữ liệu &amp; phương pháp</summary><div>
       <p>Mỗi CTCK chỉ tính báo cáo doanh nghiệp mới nhất của từng mã trong ${D.window_days} ngày gần nhất. Giá mục tiêu (GMT) dùng bản đã điều chỉnh cổ tức, phát hành thêm nếu có. Nhãn khuyến nghị là nhãn gộp của WiData (MUA, TRUNG LẬP, BÁN); bản không nêu khuyến nghị tính vào "khác" và không đếm.</p>
