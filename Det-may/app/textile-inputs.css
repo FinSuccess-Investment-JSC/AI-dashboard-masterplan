@@ -1,0 +1,39 @@
+/* Dệt may · Đầu vào (textile-inputs.js). Dùng thêm .txf-seg, .txf-legend, .txf-zero... của textile-export.css. */
+.tix-grid{display:grid;grid-template-columns:var(--cols,1fr 1fr);gap:14px;align-items:stretch}
+.tix-grid>.card{margin:0;min-width:0;display:flex;flex-direction:column}
+.tix-grid>.card>.pw-src{margin-top:auto}
+.tix-host{min-width:0}
+.tix-bar{display:flex;align-items:flex-start;gap:6px 10px;flex-wrap:wrap;margin:2px 0 4px}
+.tix-bar .txf-gap{display:none}
+.tix-lg{flex:1 1 100%;min-width:0;display:flex;flex-wrap:wrap;gap:4px 12px}
+.tix-li{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:2px 0;font:inherit;font-size:12px;color:var(--ink2,#3b4256);cursor:pointer;text-align:left}
+.tix-li[aria-pressed=false]{opacity:.38;text-decoration:line-through}
+.tix-li:disabled{cursor:default;opacity:1;text-decoration:none}
+.tix-li:disabled[aria-pressed=false]{opacity:.38;text-decoration:line-through}
+.tix-ctrl{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-start}
+.tix-sel{font:500 12px/1 Inter,system-ui,sans-serif;padding:5px 8px;border:1px solid var(--line,#D6DBE8);border-radius:8px;background:var(--card,#fff);color:var(--ink2,#3b4256);max-width:240px}
+.tix-tb{font:500 12px/1 Inter,system-ui,sans-serif;padding:6px 10px;border:1px solid var(--line,#D6DBE8);border-radius:8px;background:var(--card,#fff);color:var(--ink2,#3b4256);cursor:pointer}
+.tix-tb[aria-pressed=true]{background:#E8ECFB;color:#1D2678;font-weight:700}
+.tix-scope{font-size:11.5px;color:var(--muted,#6b7686);margin:0 0 4px;line-height:1.4}
+.tix-scope b{color:var(--ink2,#3b4256);font-weight:600}
+.tix-plot{width:100%}
+.tix-svg text{font-family:Inter,system-ui,sans-serif}
+.tix-end{font-size:11px;font-weight:700}
+.tix-guide{stroke:var(--muted,#9AA3B5);stroke-width:1;stroke-dasharray:3 3}
+.tix-mark{stroke:var(--muted,#9AA3B5);stroke-width:1;stroke-dasharray:1.5 3;opacity:.45}
+.tix-mk{opacity:.9}
+.tix-collab{font-size:11px;font-weight:700;fill:#fff}
+.tix-ml{font-size:9px;fill:var(--muted,#6b7686)}
+.tix-empty{font-size:12.5px;color:var(--muted,#6b7686);padding:26px 0;text-align:center}
+.tix-table{max-height:260px;overflow:auto;margin-top:8px;border:1px solid var(--line,#E3E7F0);border-radius:8px}
+.tix-table table{width:100%;border-collapse:collapse;font-size:12px}
+.tix-table th,.tix-table td{padding:5px 8px;border-bottom:1px solid var(--line,#E3E7F0);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tix-table th:first-child,.tix-table td:first-child,.tix-table td:nth-child(2),.tix-table th:nth-child(2){text-align:left}
+.tix-table thead th{position:sticky;top:0;background:var(--soft,#F4F6FB);color:var(--muted,#6b7686);font-weight:700}
+/* chart 1 dùng bộ chart chung: khoảng thời gian do 1Y–ALL bên dưới tiêu đề điều khiển nên ẩn ô "Số kỳ" */
+.tix-range{margin:2px 0 6px;display:flex}
+.ct-switch[data-ct-for="chImport"] .ct-period label:nth-child(2){display:none}
+/* 3.1 (60:40) xuống một cột sớm hơn lưới 2×2 của 3.2: chart tăng trưởng cần chiều rộng tối thiểu */
+@media (max-width:1180px){.tix-grid.tix-g31{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:980px){.tix-grid{grid-template-columns:minmax(0,1fr)}}
+:root[data-theme=dark] .tix-tb[aria-pressed=true]{background:#2938A8;color:#fff}

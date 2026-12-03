@@ -115,16 +115,7 @@ if(gar.length&&document.getElementById('chGarment')){
  sourceLine('chGarment',[SRC.nso],mon(gar.at(-1).date),'Sản lượng quần áo mặc thường và IIP sản xuất trang phục so cùng kỳ. IIP nhân 10 để cùng trục.');
  insight('chGarment','Sản lượng đo việc làm của nhà máy, xuất khẩu đo doanh thu: sản lượng tăng nhanh hơn kim ngạch nghĩa là đơn giá gia công đang giảm hoặc chuyển sang hàng đơn giản.');
 }
-// Nhập khẩu nguyên liệu
-const imp=[['imp_fabric','Vải',C.navy],['imp_materials','Nguyên phụ liệu dệt, may, da, giày',C.gold],['imp_cotton','Bông',C.teal],['imp_yarn','Xơ, sợi',C.plum]];
-if(S('imp_fabric').length&&document.getElementById('chImport')){
- const base=S('imp_fabric').slice(-24),maps=imp.map(([k])=>byMonth(S(k)));
- stack('chImport',{categories:base.map(r=>mon(r.date)),series:imp.map(([k,n,c],i)=>({name:n,color:c,values:base.map(r=>maps[i][ym(r.date)]?.value??null)})),unit:'triệu USD',digits:0,aria:'Nhập khẩu nguyên liệu dệt may'});
- legend('chImport',imp.map(([,n,c])=>[n,c]));
- fillTable('tbl-import',['Tháng',...imp.map(x=>x[1])],S('imp_fabric').slice().reverse().map(r=>[mon(r.date),...maps.map(m=>nf(m[ym(r.date)]?.value,0))]));
- sourceLine('chImport',[SRC.customs],mon(S('imp_fabric').at(-1).date),'Nhập khẩu vải, nguyên phụ liệu dệt may da giày, bông, xơ sợi.');
- insight('chImport','Nhập vải và phụ liệu là chỉ báo đơn hàng sớm 1–2 tháng của khâu may: nhà may nhập vải trước khi cắt may. Nhập bông là chỉ báo sản lượng của nhà sợi bông như ADS.');
-}
+// Nhập khẩu nguyên liệu: chart giá trị + tăng trưởng nằm ở app/textile-inputs.js (Đầu vào 3.1, lịch sử từ 2015, lọc 1Y–ALL).
 // Sợi
 const yx=S('exp_yarn');
 if(yx.length&&document.getElementById('chYarnExp')){

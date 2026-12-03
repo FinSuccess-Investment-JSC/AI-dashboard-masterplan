@@ -133,24 +133,7 @@ function priceChart(g) {
   draw();
 }
 
-/* ---------- 3.3.2 Chênh lệch giá chào nội địa − giá nhập khẩu CFR (cột quanh 0) ---------- */
-function premium(g) {
-  const PR = H.premium; if (!PR?.hpg?.length && !PR?.fhs?.length) return;
-  const {bar, body} = K.card(g, {title: 'Chênh lệch giá chào nội địa so với HRC nhập khẩu CFR', id: 'th-hrc-prem', src: 'SteelOrbis, báo chí (giá chào, giá tham chiếu CFR)', last: dmy((PR.hpg.at(-1) || PR.fhs.at(-1))[0]),
-    note: 'Chênh lệch = mức chào gần nhất trong tháng − bình quân các mức tham chiếu HRC nhập khẩu CFR Việt Nam trong cùng tháng. So với giá CFR chưa gồm thuế nhập khẩu và thuế chống bán phá giá (thiếu dữ liệu để tính giá nhập khẩu sau thuế theo từng xuất xứ, nhà sản xuất). Không phải spread nguyên liệu.'});
-  let who = PR.hpg?.length ? 'hpg' : 'fhs', years = 3;
-  const draw = () => {
-    let rows = PR[who] || []; if (years) { const last = rows.at(-1)?.[0]; if (last) { const y0 = (+last.slice(0, 4) - years) + last.slice(4); rows = rows.filter(r => r[0] > y0); } }
-    const opt = K.baseOpts('USD/tấn'); opt.plugins.legend.display = false;
-    opt.plugins.tooltip.callbacks = {title: x => dmy(rows[x[0].dataIndex][0]), label: x => { const r = rows[x.dataIndex]; return ['Chênh lệch: ' + (r[1] > 0 ? '+' : '') + K.nf(r[1], 0) + ' USD/tấn', 'Giá chào: ' + K.nf(r[2], 0), 'CFR bình quân tháng: ' + K.nf(r[3], 0) + ' (' + r[4] + ' mức)']; }, footer: () => 'Nguồn: SteelOrbis, báo chí'};
-    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: rows.map(r => 'T' + (+r[0].slice(5)) + '/' + r[0].slice(2, 4)), datasets: [{data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[1] >= 0 ? (who === 'hpg' ? HPG : FHS) : '#d1495b'), borderRadius: 2}]}, options: opt});
-  };
-  K.seg(bar, [['hpg', 'Hòa Phát'], ['fhs', 'Formosa']].filter(([k]) => PR[k]?.length), who, w => { who = w; draw(); });
-  K.seg(bar, [[1, '1N'], [3, '3N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
-  K.csvBtn(bar, 'hrc-premium', () => [['Tháng', 'Doanh nghiệp', 'Chênh lệch USD/tấn', 'Giá chào', 'CFR bình quân', 'Số mức CFR'], ...['hpg', 'fhs'].flatMap(k => (PR[k] || []).map(r => [r[0], k === 'hpg' ? 'Hòa Phát' : 'Formosa', r[1], r[2], r[3], r[4]]))]);
-  draw();
-}
-
+// 03/12/2026: bỏ chart chênh lệch giá chào nội địa − CFR (người dùng: không phải chỉ báo tốt).
 /* ---------- 3.4 Nhập khẩu theo nước (khi có số) ---------- */
 function importCharts(g) {
   const I = H.imports; if (!I) return;
@@ -191,27 +174,7 @@ function netImports(g) {
   draw();
 }
 
-/* ---------- 3.4.3 Heatmap tăng trưởng nhập khẩu theo xuất xứ (quý, so cùng kỳ) ---------- */
-function importHeat(g) {
-  const I = H.imports; if (!I) return;
-  const qs = [...new Set(I.periods.map(qOf))];
-  const full = q => I.periods.filter(p => qOf(p) === q).length === 3;
-  const qv = (arr) => Object.fromEntries(qs.map(q => { const v = I.periods.map((p, j) => qOf(p) === q ? arr[j] : undefined).filter(x => x !== undefined && K.fin(x)); return [q, full(q) && v.length ? v.reduce((a, b) => a + b, 0) : null]; }));
-  const tot = qv(I.world_tonnes);
-  const top = I.origins.map(o => [o, I.tonnes[o].filter(K.fin).reduce((a, b) => a + b, 0)]).sort((a, b) => b[1] - a[1]).slice(0, 8).map(x => x[0]);
-  const {bar, body} = K.card(g, {title: 'Dịch chuyển nguồn nhập khẩu HRC: tăng trưởng theo quý', id: 'th-hrc-heat', wide: true, src: 'UN Comtrade (Việt Nam báo cáo)', last: QL(qs.at(-1)),
-    note: 'Ô = khối lượng nhập khẩu quý so cùng kỳ năm trước. Xanh: tăng, đỏ nhạt: giảm, xám: không có số hoặc cùng kỳ bằng 0 (không tính). Tám xuất xứ lớn nhất 2018–2023.'});
-  let h = '<div class="cn-heat"><table><thead><tr><th></th>' + qs.map(q => `<th>${QL(q).replace('/20', '/')}</th>`).join('') + '</tr></thead><tbody>';
-  top.forEach(o => { const v = qv(I.tonnes[o]), u = qv(I.usd[o]); h += `<tr><th style="width:84px">${K.esc(o)}</th>`;
-    qs.forEach(q => { const p = (+q.slice(0, 4) - 1) + q.slice(4), cur = v[q], prev = v[p];
-      const y = K.fin(cur) && K.fin(prev) && prev > 0 ? (cur / prev - 1) * 100 : null;
-      const col = !K.fin(y) ? '#eceef3' : y >= 0 ? `rgba(31,122,77,${.12 + .7 * Math.min(1, y / 100)})` : `rgba(209,73,91,${.12 + .6 * Math.min(1, -y / 100)})`;
-      const tip = `${o} · ${QL(q)}: ` + (K.fin(cur) ? K.nf(cur / 1e3, 1) + ' nghìn tấn' : 'không có số') + (K.fin(y) ? ' · so cùng kỳ ' + K.pct(y) : '') + (K.fin(cur) && tot[q] ? ' · tỷ trọng ' + K.nf(cur / tot[q] * 100, 1) + '%' : '') + (K.fin(cur) && cur > 0 && K.fin(u[q]) ? ' · giá bình quân ' + K.nf(u[q] / cur, 0) + ' USD/tấn' : '');
-      h += `<td style="background:${col}" title="${K.esc(tip)}"></td>`; }); h += '</tr>'; });
-  body.innerHTML = h + '</tbody></table><div class="cn-heat-leg"><span style="background:rgba(31,122,77,.6)"></span>Tăng so cùng kỳ <span style="background:rgba(209,73,91,.55);margin-left:10px"></span>Giảm <span style="background:#eceef3;margin-left:10px"></span>Không tính được</div></div>';
-  K.csvBtn(bar, 'hrc-import-heat', () => [['Xuất xứ', ...qs], ...top.map(o => { const v = qv(I.tonnes[o]); return [o, ...qs.map(q => v[q] ?? '')]; })]);
-}
-
+// 03/12/2026: bỏ heatmap tăng trưởng nhập khẩu theo xuất xứ (người dùng yêu cầu).
 /* ---------- 3.4 Nước xuất khẩu báo cáo xuất HS 7208 sang Việt Nam (2018–2026), mốc phòng vệ thương mại ---------- */
 function mirrorChart(g) {
   const M = H.mirror; if (!M) return;
@@ -258,8 +221,8 @@ function build(host) {
   const root = K.el('div', 'cn-wrap hrc-wrap'); host.append(root);
   kpis(root);
   let g = K.section(root, 'hrc-31', '3.1', 'Cân đối cung cầu HRC'); vsaSales(g); hpgSales(g); K.drop(g);
-  g = K.section(root, 'hrc-33', '3.3', 'Giá HRC và cạnh tranh với hàng nhập khẩu'); priceChart(g); premium(g); K.drop(g);
-  g = K.section(root, 'hrc-34', '3.4', 'Nhập khẩu HRC và dịch chuyển nguồn cung'); importCharts(g); netImports(g); importHeat(g); mirrorChart(g); K.drop(g);
+  g = K.section(root, 'hrc-33', '3.3', 'Giá HRC và cạnh tranh với hàng nhập khẩu'); priceChart(g); K.drop(g);
+  g = K.section(root, 'hrc-34', '3.4', 'Nhập khẩu HRC và dịch chuyển nguồn cung'); importCharts(g); netImports(g); mirrorChart(g); K.drop(g);
   g = K.section(root, 'hrc-35', '3.5', 'Nhu cầu HRC từ các ngành hạ nguồn'); usesMap(g); K.drop(g);
   // Hàng lẻ: card cuối chiếm cả hàng.
   root.querySelectorAll('.cn-grid').forEach(gr => { let run = 0; [...gr.children].forEach(c => { if (c.matches('.cn-wide')) { if (run % 2) c.previousElementSibling?.classList.add('cn-wide'); run = 0; } else run++; });
