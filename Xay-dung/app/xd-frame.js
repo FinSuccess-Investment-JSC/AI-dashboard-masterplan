@@ -308,14 +308,14 @@ const MODEL_ROWS = [
   ['Vốn bị giữ ở khâu nào', 'Phải thu khách hàng, chi phí dở dang (trong hàng tồn kho), bảo lãnh, giữ lại bảo hành', 'Phải thu, dở dang; vốn ứng trước cho thầu phụ, vật liệu', 'Tài sản BOT (XDCB dở dang, TSCĐ) và nợ vay dài hạn đến hết thời gian thu phí', 'Lò nung, mỏ, quyền khai thác (TSCĐ); hàng tồn kho nguyên liệu'],
   ['Xem số liệu', `${go('Dân dụng & nhà xưởng', '?section=civil#mt2')}`, `${go('Thi công hạ tầng', '?section=infra#mt2')}`, `${go('BOT & thu phí', '?section=bot#mt2')}`, `${go('Xi măng', '?section=cement#mt2')} · ${go('Đá & cát', '?section=stone#mt2')}`]
 ];
+// Tên các mô hình hiển thị ở đầu mục 01: trang Xây dựng có 3 mô hình (hạ tầng, dân dụng & nhà xưởng, BOT) theo xd-models.js.
+const modelNames = () => VAR === 'contractor' && window.XdModels ? window.XdModels.businessModelLifecycles.map(m => m.label).join(' · ') : CFG.models.map(i => MODELS[i][0]).join(' · ');
 function modelPane(p, pane1) {
   const cols = CFG.models;
-  if (window.XdFlow && window.XD_FLOW_CFG && VAR === 'contractor') {
-    const v = window.XdFlow.modelView({...window.XD_FLOW_CFG.model, source: 'Nguồn: cơ chế ghi nhận theo ' + ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx')}, {link: flowLink});
-    // Đầu mục do sector-overview.js dựng (số 0.x + "Chuỗi giá trị theo mô hình"); bỏ đầu khung cũ và dòng quay lại để không lặp tiêu đề.
+  if (window.XdModels && VAR === 'contractor') {
+    // 03/12/2026 (người dùng): section 01 chỉ còn vòng đời dự án (Gantt, 3 tab) + 3 biểu đồ dòng tiền minh họa; bỏ cơ chế lợi nhuận, thu hồi vốn, công thức, hàng chỉ số.
     p.querySelectorAll(':scope > .ov-head').forEach(n => n.remove());
-    const s = el('section', 'ov-sec xf-sec'); s.id = 'ov-models'; s.append(el('h3', 'xf-q', 'Hợp đồng chuyển thành doanh thu, lợi nhuận và dòng tiền thế nào?'), v); p.append(s);
-    // 02/12/2026 người dùng bỏ: hàng chỉ số, động lực, truyền dẫn, bảng so sánh, ghi chú mô hình bản 11/10/2026.
+    const s = el('section', 'ov-sec xf-sec'); s.id = 'ov-models'; s.append(window.XdModels.view({source: 'Nguồn: cơ chế ghi nhận theo ' + ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx')})); p.append(s);
     [pane1.querySelector('.business-models'), pane1.querySelector('.research-roadmap')].forEach(n => n?.remove());
     return;
   }
@@ -772,10 +772,10 @@ function build() {
   const oldBar = p1.querySelector('.pane-subtabs'), oldPanes = $$(':scope>.pane-subpane', p1);
   if (head1) head1.innerHTML = `<div><h2 class="sec">Tổng quan ngành ${esc(CFG.full)}</h2><p>${CFG.ov}</p></div>`;
   const h1 = $('.research-header h1'); if (h1) h1.textContent = CFG.name;
-  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', CFG.models.map(i => MODELS[i][0]).join(' · ')], ['forward', '02', 'Triển vọng', 'Mốc dự án sắp tới']], 'ov');
+  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', modelNames()], ['forward', '02', 'Triển vọng', 'Mốc dự án sắp tới']], 'ov');
   if (head1 || db) (head1 || db).after(T1.nav); else p1.prepend(T1.nav);
   let anchor = T1.nav;
-  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + CFG.models.map(i => MODELS[i][0]).join(' · '), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', '02 · Mốc dự án sắp tới', 'Triển vọng', 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
+  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + modelNames(), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', '02 · Mốc dự án sắp tới', 'Triển vọng', 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
     const p = T1.P[k]; p.innerHTML = `<header class="ov-head"><div><span class="ov-k">${esc(kk)}</span><h2>${esc(h)}</h2><p>${esc(q)}</p></div>${k !== 'map' ? '<a href="?ov=map#mt1" data-xd-href="?ov=map#mt1" class="ov-back">← Bản đồ ngành</a>' : ''}</header>`; anchor.after(p); anchor = p; });
   // Tài chính ngành (#mt14)
   p14.append(el('div', 'sectionhead', `<div><h2 class="sec">Tài chính ngành</h2><p>BCTC hợp nhất ${CODES().length} doanh nghiệp niêm yết (${CODES().join(', ')}); doanh nghiệp niêm yết, định giá${VAR === 'materials' ? '' : ', hợp đồng'}.</p></div>`));

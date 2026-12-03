@@ -1,0 +1,73 @@
+/* Xây dựng · 01 Chuỗi giá trị theo mô hình: vòng đời (Gantt) + dòng tiền minh họa. Màu: navy, teal, cam đất, vàng nâu, xám. */
+.xm-root{--ink:#1f2433;--mut:#6b7486;--ln:#e3e7f0;--navy:#1D2678;--teal:#2a9fa3;--earth:#c2703a;--ochre:#a8842c;--grey:#8a93a6;position:relative;font-size:13px;color:var(--ink)}
+.xm-sec+.xm-sec{margin-top:26px}
+.xm-sec>.xf-q{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-size:15px;line-height:1.35}
+.xm-n{font:700 11px Inter,sans-serif;color:#fff;background:var(--navy);border-radius:5px;padding:2px 6px;flex:none}
+
+/* tab mô hình */
+.xm-tabs{display:inline-flex;flex-wrap:wrap;gap:4px;border:1px solid var(--ln);border-radius:10px;padding:3px;background:#f6f7fb;margin:0 0 10px}
+.xm-tabs button{border:0;background:none;padding:7px 14px;border-radius:7px;font:600 12.5px Inter,system-ui,sans-serif;color:var(--mut);cursor:pointer}
+.xm-tabs button[aria-selected=true]{background:#fff;color:var(--navy);box-shadow:0 0 0 1px #d6dbe8}
+.xm-tabs button:focus-visible{outline:2px solid #2938A8;outline-offset:1px}
+.xm-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 10px}
+.xm-meta small{color:var(--mut);font-size:11.5px;margin-right:2px}.xm-mix{flex-basis:100%}
+.xm-tk{font:700 11.5px Inter,sans-serif;color:var(--navy);background:#eef0fa;border-radius:5px;padding:2px 8px}
+
+/* Gantt vòng đời: toàn chiều rộng */
+.xm-scroll{overflow-x:auto}
+.xm-grid{min-width:760px}
+.xm-row{display:grid;grid-template-columns:190px minmax(0,1fr);gap:10px;align-items:center}
+.xm-lab{font:600 12px/1.25 Inter,sans-serif;color:#2b3142;overflow-wrap:anywhere}
+.xm-head{margin-bottom:6px}
+.xm-ph-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.xm-ph{border:0;background:#e9ecf6;color:var(--navy);font:700 12px Inter,sans-serif;padding:8px 14px 8px 12px;text-align:left;cursor:pointer;min-width:0;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%)}
+.xm-ph:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%)}
+.xm-ph small{display:block;font-size:10px;color:var(--mut);font-weight:600}
+.xm-ph[aria-pressed=true]{background:var(--navy);color:#fff}.xm-ph[aria-pressed=true] small{color:#c8cff0}
+.xm-ph:focus-visible{outline:2px solid #2938A8;outline-offset:-2px}
+.xm-body{position:relative}
+.xm-guides{position:absolute;top:0;bottom:0;left:200px;right:0;pointer-events:none}
+.xm-guides u{position:absolute;top:0;bottom:0;border-left:1px dashed #cfd5e4;text-decoration:none}
+.xm-guides u:nth-child(1){left:20%}.xm-guides u:nth-child(2){left:40%}.xm-guides u:nth-child(3){left:60%}.xm-guides u:nth-child(4){left:80%}
+.xm-body .xm-row{height:36px;transition:opacity .18s}
+.xm-row.xm-dim{opacity:.32}
+.xm-track{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));align-items:center;height:30px;background:#f1f3f8;border-radius:6px}
+.xm-bar{grid-row:1;height:26px;box-sizing:border-box;display:flex;align-items:center;min-width:0;background:var(--c,var(--navy));border-radius:6px;padding:0 8px;color:#fff;cursor:default;outline-offset:2px;animation:xm-grow .22s ease-out both;animation-delay:var(--d,0ms)}
+.xm-bar:focus-visible{outline:2px solid #e0a100}
+.xm-bar em{font:600 11px Inter,sans-serif;font-style:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.xm-fade{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 38%,#fff))}
+.xm-open{border-top-right-radius:0;border-bottom-right-radius:0;background:linear-gradient(90deg,var(--c) 70%,color-mix(in srgb,var(--c) 45%,#fff))}
+.xm-dash{background:color-mix(in srgb,var(--c) 14%,#fff);border:1.5px dashed var(--c);color:#7a4a1e}
+.xm-enter{animation:xm-fadein .18s ease-out both}
+@keyframes xm-grow{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes xm-fadein{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+/* dòng tiền: ba biểu đồ cạnh nhau */
+.xm-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:11.5px;color:var(--mut);margin:0 0 10px}
+.xm-legend span{display:inline-flex;align-items:center;gap:6px}
+.xm-sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.xm-ln{width:22px;height:0;border-top:2.5px solid var(--navy);display:inline-block}
+.xm-ln-d{border-top:2.5px dashed var(--navy)}
+.xm-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.xm-cf{margin:0;border:1px solid var(--ln);border-radius:10px;padding:10px 10px 4px;background:#fff;transition:border-color .18s,box-shadow .18s}
+.xm-cf.xm-on{border-color:var(--navy);box-shadow:0 0 0 1px var(--navy)}
+.xm-cf figcaption{font:700 12.5px Inter,sans-serif;color:var(--navy);margin:0 0 4px}
+.xm-cf svg{display:block;width:100%;height:auto;aspect-ratio:360/250}
+.xm-cin{fill:var(--teal)}.xm-cout{fill:var(--earth)}
+.xm-zero{stroke:#9aa3b5;stroke-width:1}.xm-zl{font:600 9px Inter,sans-serif;fill:#8a93a6}
+.xm-gl{stroke:#d5dae7;stroke-width:1;stroke-dasharray:3 3}
+.xm-line{fill:none;stroke:var(--navy);stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}
+.xm-post{stroke-width:2;stroke-dasharray:5 4}
+.xm-sl{font:600 9.5px Inter,sans-serif;fill:#4a5263}
+.xm-hit{fill:transparent;outline:none}.xm-hit:hover,.xm-hit:focus-visible{fill:rgba(29,38,120,.06)}
+.xm-note{margin:10px 0 0;color:var(--mut);font-size:11.5px;line-height:1.5}
+
+/* tooltip */
+.xm-tip{position:absolute;z-index:20;max-width:300px;pointer-events:none;background:#1f2433;color:#fff;border-radius:8px;padding:8px 10px;font:12px/1.45 Inter,sans-serif;box-shadow:0 4px 14px rgba(20,30,60,.25);display:flex;flex-direction:column;gap:3px}
+.xm-tip[hidden]{display:none}
+.xm-tip b{font-weight:700}.xm-tip span{color:#dfe3f2}
+.xm-t-in{font-style:normal;font-weight:700;color:#7fd6d9}.xm-t-out{font-style:normal;font-weight:700;color:#f0b48d}
+
+@media (max-width:1080px){.xm-charts{grid-template-columns:minmax(0,1fr)}.xm-cf svg{max-width:520px}}
+@media (max-width:760px){.xm-row{grid-template-columns:150px minmax(0,1fr)}.xm-guides{left:160px}.xm-grid{min-width:680px}}
+@media (prefers-reduced-motion:reduce){.xm-bar,.xm-enter{animation:none}.xm-body .xm-row,.xm-cf{transition:none}}
