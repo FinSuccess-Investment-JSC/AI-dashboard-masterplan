@@ -438,3 +438,38 @@ html[data-theme="dark"] .pv-toc a.on::before{background:#59C5C8;border-color:#59
 @media (max-width:480px){.rm-row{grid-template-columns:96px minmax(0,1fr) 46px}.rm-hist-box{height:280px}}
 :root[data-theme=dark] .rm-filter button[aria-pressed=true]{background:#6171C5}
 :root[data-theme=dark] .rm-bar{background:#8997D6}
+
+/* Điện › Tài chính ngành › Định giá · Consensus (power-consensus.js, 03/12/2026) */
+.pc-wrap{display:block}
+.pc-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:6px 0 16px}
+.pc-kpi{border:1px solid var(--line,#e3e7f0);border-radius:14px;padding:16px 18px;background:var(--card,#fff)}
+.pc-kpi small{display:block;font:600 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5d6580}
+.pc-kpi b{display:block;margin:8px 0 6px;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#1B2150;font-variant-numeric:tabular-nums}
+.pc-kpi span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted,#7a8399)}.pc-kpi span.up{color:#2f7d4f}.pc-kpi span.dn{color:#b5402f}
+.pc-card{margin:0 0 16px;padding:16px 18px 12px}
+.pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 0}
+.pc-grid>.pc-card{min-width:0}
+.pc-box{position:relative;height:380px;margin:8px 0 4px}
+.pc-ranges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:4px 0 2px}
+.pc-ranges button,.pc-lg button{border:1px solid var(--line,#e3e7f0);border-radius:999px;padding:4px 12px;background:var(--card,#fff);color:#3b4256;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.pc-ranges button[aria-pressed=true]{background:#1B2150;border-color:#1B2150;color:#fff}
+.pc-lg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:6px 0 2px;font-size:12px;color:#3b4256}
+.pc-lg span,.pc-lg button{display:inline-flex;align-items:center;gap:6px}.pc-lg button[aria-pressed=false]{opacity:.45}
+.pc-lg i{width:12px;height:10px;border-radius:2px;display:inline-block}.pc-lg i.pc-dash{width:22px;height:0;border-top:2px dashed;border-radius:0}
+.pc-lg i.pc-ring{width:11px;height:11px;border-radius:50%;border:2px solid;background:#fff}
+.pc-table-card .tablewrap{overflow-x:auto}
+.pc-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.pc-table th{padding:8px 10px;text-align:right;font:600 11.5px Inter,system-ui,sans-serif;color:#5d6580;border-bottom:1px solid var(--line,#e3e7f0);white-space:nowrap}
+.pc-table td{padding:9px 10px;text-align:right;border-bottom:1px solid #f0f2f7;white-space:nowrap}
+.pc-table th:first-child,.pc-table td:first-child,.pc-table th:last-child,.pc-table td:last-child{text-align:left}
+.pc-table td:first-child b{display:block;color:#1B2150;font-size:13px}.pc-table td.up{color:#2f7d4f;font-weight:600}.pc-table td.dn{color:#b5402f;font-weight:600}
+.pc-more{display:block;margin-top:2px;border:0;padding:0;background:none;color:#5d6580;font:500 11px Inter,system-ui,sans-serif;cursor:pointer}
+.pc-sub td{padding:6px 10px 12px;background:#f7f8fc}.pc-sub-t{width:100%;font-size:12px}.pc-sub-t th,.pc-sub-t td{padding:4px 8px;border:0;text-align:left;white-space:normal;background:none}
+.pc-method{margin:6px 0 0;font-size:12.5px;color:var(--ink2,#3b4256)}.pc-method summary{cursor:pointer;font-weight:600;color:var(--muted,#7a8399)}.pc-method p{margin:6px 0}
+:root[data-theme=dark] .pc-kpi b,:root[data-theme=dark] .pc-table td:first-child b{color:#dfe3ff}:root[data-theme=dark] .pc-sub td{background:#171c38}
+@media (max-width:1100px){.pc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.pc-grid{grid-template-columns:1fr}.pc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pc-box{height:320px}}
+@media (max-width:480px){.pc-kpis{grid-template-columns:1fr}.pc-kpi b{font-size:26px}}
+
+.pc-groups{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:12.5px;color:#3b4256}
+.pc-groups span{display:inline-flex;align-items:center;gap:7px}.pc-groups i{width:12px;height:12px;border-radius:3px;display:inline-block}
