@@ -26,6 +26,7 @@ python scripts/fetch_realestate_backlog.py --sector realestate || true
 python scripts/fetch_realestate_backlog.py --sector construction || true
 if [ "$(date -u +%u)" = "1" ] && [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py --page-size 5000 || true; fi
 python scripts/build_pharma_extra.py || true
+python scripts/fetch_cmd_prices.py || true   # 03/12/2026: giá hàng hóa trang Vĩ mô (stock-dashboard, Vercel) → build_sector_public.py thay chuỗi cùng loại
 python scripts/build_sector_public.py
 # Pharmaceutical Market Monitor (03/12/2026): World Bank + UN Comtrade (tải thêm theo năm, đã có thì bỏ qua) rồi dựng data/pharma-market.js từ NSO, Hải quan đã tải ở trên
 python scripts/fetch_pharma_market.py || true

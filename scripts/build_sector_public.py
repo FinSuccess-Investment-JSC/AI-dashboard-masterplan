@@ -512,6 +512,49 @@ def merge_wi(sector, blocks):
     return filled
 
 
+# 03/12/2026: giá hàng hóa từ trang Vĩ mô FinSuccess (repo stock-dashboard, cập nhật hằng ngày; scripts/fetch_cmd_prices.py
+# → data/raw/public/cmd-prices.json). Chỉ thay chuỗi CÙNG loại giá, cùng đơn vị; quy về phiên cuối mỗi tháng như các chuỗi đang có.
+# Không thay khi bản Vĩ mô thiếu hoặc kỳ cuối cũ hơn chuỗi đang có (giữ nguồn cũ).
+CMD_FILE = ROOT / 'data/raw/public/cmd-prices.json'
+CMD_SINCE = '2016-01'  # lịch sử dài hơn chuỗi cũ nhưng không kéo trục chart về 1987
+CMD_MAP = {
+    'steel': {'hrc': 'hrc_shfe', 'rebar_cn': 'rebar_shfe'},
+    'shipping': {'brent': 'brent_spot', 'bdi': 'bdi', 'bdti': 'bdti', 'bcti': 'bcti'},
+    'port': {'bdi': 'bdi'},
+    'retail': {'sugar': 'sugar'},
+    'agri': {'hog': 'hog'},
+    'seafood': {'pangasius_wi': 'pangasius', 'pangasius_fry_wi': 'pang_fry'},
+}
+
+
+def cmd_override(sector, blocks):
+    if sector not in CMD_MAP or not CMD_FILE.exists():
+        return []
+    items = json.loads(CMD_FILE.read_text(encoding='utf-8')).get('items', {})
+    ser = blocks.setdefault('commodity', {'series': {}}).setdefault('series', {})
+    done = []
+    for key, ck in CMD_MAP[sector].items():
+        it = items.get(ck)
+        if not it or not it.get('d'):
+            continue
+        last = {}
+        for d, v in zip(it['d'], it['v']):
+            if v is not None:
+                last[d[:7]] = (d, v)  # phiên cuối cùng có số trong tháng
+        recs = [{'date': d, 'value': v} for m, (d, v) in sorted(last.items()) if m >= CMD_SINCE]
+        if not recs:
+            continue
+        have = ser.get(key) or {}
+        hr = have.get('records') or []
+        if hr and recs[-1]['date'] < hr[-1]['date']:
+            continue
+        src = it['src'].replace('Wi MCP', 'WiData') + ' · bảng giá hàng hóa Vĩ mô FinSuccess'
+        ser[key] = {**have, 'name': have.get('name') or it['n'], 'unit': have.get('unit') or it['u'], 'time_type': 'monthly',
+                    'source': src, 'url': '', 'records': recs, 'via': 'cmd'}
+        done.append(key)
+    return done
+
+
 def fearnleys_pdf(blocks):
     """16/11/2026: chuỗi Fearnleys (Wi bảng 362) dừng 23/10 khi Wi lỗi. Nối các tuần Fearnleys Weekly Report PDF
     (scripts/fetch_shipping_daily.py) vào sau chuỗi Wi: cùng định nghĩa (tuần 43 khớp Wi ở cả 17 chuỗi); chỉ thêm kỳ
@@ -634,10 +677,11 @@ def main():
             blocks['sector_ratio'] = sr
         agri_seafood_extra(sector, blocks)
         wi_filled = merge_wi(sector, blocks)
+        cmd_filled = cmd_override(sector, blocks)
         if sector == 'shipping':
             fearnleys_pdf(blocks)
         bundle = {'schema': 1, 'built_at': now, 'provider': 'Nguồn công khai (IMF/FRED, EIA, ICE, VNDirect)' + (' + WiData lấp chỗ thiếu' if wi_filled else ''),
-                  'blocks': blocks, 'wi_filled': wi_filled,
+                  'blocks': blocks, 'wi_filled': wi_filled, 'cmd_filled': cmd_filled,
                   'absent': [k for k in ('macro', 'sector_ratio', 'commodity') if k not in blocks]}
         text = json.dumps(bundle, ensure_ascii=False, separators=(',', ':'))
         (ROOT / f'data/{sector}-public-data.json').write_text(text + '\n')
