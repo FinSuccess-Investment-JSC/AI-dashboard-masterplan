@@ -1991,13 +1991,13 @@
  },
  {
   "block": "xd-61",
-  "claim": "Tân Cang 3: mỏ trữ lượng lớn nhất",
-  "value": "35,6 triệu m3",
-  "url": "https://www.bsc.com.vn/Report/ReportFile/14278",
-  "opened_at": "2026-10-19",
-  "quote": "Là mỏ có trữ lượng lớn nhất (35.6 triệu m3) đang thực hiện thủ tục: điều chỉnh giấy chứng nhận",
+  "claim": "Tân Cang 3: trữ lượng còn lại đến 31/12/2024",
+  "value": "8,2 triệu m3",
+  "url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+  "opened_at": "2026-12-03",
+  "quote": "Mỏ Tân Cang 3 có trữ lượng lớn nhất với khoảng 8,2 triệu m³ và thời hạn khai thác đến năm 2037",
   "status": "match",
-  "note": "DHA. BSC, báo cáo cập nhật 29/08/2025 (cũ, bối cảnh)"
+  "note": "DHA. FPTS, báo cáo định giá lần đầu 21/08/2025, tr. 7. Sửa 03/12/2026: số 35,6 triệu m³ ghi trước đây lấy nhầm dòng — trong phụ lục BSC 29/08/2025 đó là mỏ Thạnh Phú 1 của VLB"
  },
  {
   "block": "xd-61",
