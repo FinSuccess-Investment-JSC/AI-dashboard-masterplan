@@ -3715,7 +3715,6 @@
     "blocks": [
      "th-20",
      "th-21",
-     "th-40",
      "th-42"
     ]
    },
@@ -3812,8 +3811,7 @@
      "th-05",
      "th-01",
      "th-04",
-     "th-90",
-     "th-41"
+     "th-90"
     ],
     "file": null
    },
@@ -3877,7 +3875,6 @@
      "th-16",
      "th-20",
      "th-21",
-     "th-40",
      "th-42"
     ]
    },
@@ -8858,6 +8855,145 @@
    ]
   },
   {
+   "id": "steel.docs.hrc-monitor",
+   "tier": "C",
+   "title": "HRC Market Monitor: giá chào HPG/Formosa, HRC nhập khẩu CFR, bán HRC Hòa Phát, mốc AD20, nhập khẩu theo nước",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     10,
+     25
+    ],
+    "at": "13:00"
+   },
+   "publication": "HPG/Formosa chào giá ~đầu tháng; HPG CBTT sản lượng quý ~ngày 8–12 tháng đầu quý sau; Comtrade Việt Nam trễ nhiều năm",
+   "source": {
+    "name": "SteelOrbis, báo chí, báo cáo CTCK (WiData), Bộ Công Thương, UN Comtrade, WiData",
+    "url": "https://trav.gov.vn/"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-hrc-hpg",
+     "th-hrc-px",
+     "th-hrc-prem",
+     "th-hrc-imp",
+     "th-hrc-uv",
+     "th-hrc-net",
+     "th-hrc-heat",
+     "th-hrc-mirror",
+     "th-hrc-cn",
+     "th-hrc-uses"
+    ]
+   },
+   "how": "Thêm bản ghi mới (có URL + trích dẫn) vào data/steel/hrc/sources/*.json; nhập khẩu: chạy scripts/fetch_comtrade_vn_hrc.py khi Comtrade có năm mới, gọi lại 2 lời gọi WiData nước xuất khẩu (README); rồi PYTHONUTF8=1 python scripts/build_steel_hrc.py.",
+   "gates": [
+    "Mở trang gốc",
+    "Quote chứa số"
+   ]
+  },
+  {
+   "id": "steel.wi.china",
+   "tier": "C",
+   "title": "Thép Trung Quốc: số NBS, hải quan, worldsteel, BĐS, Việt Nam nhập từ TQ (WiData, tháng)",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     18,
+     25
+    ],
+    "at": "13:00"
+   },
+   "publication": "NBS ~ngày 15–17; hải quan TQ ~ngày 7–20; worldsteel ~ngày 22–25 tháng sau",
+   "source": {
+    "name": "WiData (NBS, GACC, worldsteel, Hải quan VN)",
+    "url": "https://widata.vn/"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-cn-01",
+     "th-cn-10",
+     "th-cn-11",
+     "th-cn-12",
+     "th-cn-13",
+     "th-cn-14",
+     "th-cn-15",
+     "th-cn-20",
+     "th-cn-21",
+     "th-cn-22",
+     "th-cn-25",
+     "th-cn-26",
+     "th-cn-27",
+     "th-cn-28",
+     "th-cn-29",
+     "th-cn-40",
+     "th-cn-41",
+     "th-cn-42",
+     "th-cn-43",
+     "th-cn-44",
+     "th-cn-45",
+     "th-cn-46",
+     "th-cn-50",
+     "th-cn-51",
+     "th-cn-52",
+     "th-cn-53",
+     "th-cn-54",
+     "th-cn-55",
+     "th-cn-56",
+     "th-cn-57"
+    ]
+   },
+   "how": "Gọi lại các lời gọi trong data/steel/china/wi-contract.json, lưu nguyên văn vào data/raw/wi/china-steel/, chạy scripts/build_china_steel.py; kiểm kỳ cuối mới, không có chuỗi rỗng.",
+   "gates": [
+    "Mở trang gốc",
+    "Kỳ cuối mới hơn bản cũ"
+   ]
+  },
+  {
+   "id": "steel.public.china",
+   "tier": "C",
+   "title": "Thép Trung Quốc: CISA 10 ngày (MacroDataHub) + hải quan TQ theo lượng (CI)",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     2,
+     12,
+     22
+    ],
+    "at": "13:00"
+   },
+   "publication": "CISA 10 ngày/lần; hải quan TQ bảng (13)(14) ~ngày 18–20 tháng sau",
+   "source": {
+    "name": "CISA qua MacroDataHub; Hải quan Trung Quốc (english.customs.gov.cn)",
+    "url": "http://english.customs.gov.cn/statics/report/monthly.html"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-cn-02",
+     "th-cn-17",
+     "th-cn-18",
+     "th-cn-19",
+     "th-cn-23",
+     "th-cn-24",
+     "th-cn-30",
+     "th-cn-31",
+     "th-cn-58",
+     "th-cn-59",
+     "th-cn-60",
+     "th-cn-61",
+     "th-cn-62",
+     "th-cn-63"
+    ]
+   },
+   "how": "CI (scripts/ci_public_feeds.sh) chạy fetch_mdh_page_table.py (tích lũy CISA) + fetch_gacc_commodity.py (năm hiện tại) rồi build_china_steel.py; nếu CI lỗi thì chạy tay ba lệnh đó.",
+   "gates": [
+    "Mở trang gốc",
+    "Kỳ cuối mới hơn bản cũ"
+   ]
+  },
+  {
    "id": "steel.capacity-map",
    "tier": "C",
    "title": "bản đồ năng lực sản xuất thép: công suất theo nhà máy, sản phẩm, dự án",
@@ -10881,7 +11017,6 @@
      "nn-52",
      "nn-54",
      "nn-60",
-     "nn-61",
      "nn-62"
     ]
    },

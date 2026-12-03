@@ -73,12 +73,40 @@
       sel.dispatchEvent(new Event('change', {bubbles: true}));
     });
   }
+  // Chừa chỗ cho bộ công cụ theo tab con có dòng "Dữ liệu mới nhất" dài nhất, không đổi khi chuyển tab con:
+  // trước đây chừa theo tab con đang mở nên hàng tab xuống dòng khác nhau mỗi lần chuyển, trang nhảy (03/12/2026).
+  function reserve(nav) {
+    const tools = nav._clTools, at = tools.querySelector('.cl-asof'), per = tools.querySelector('.cl-period');
+    const texts = panesOf(nav).map(p => { const a = p.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof'); return a ? a.textContent.trim() : ''; });
+    const key = innerWidth + '|' + hostOf(nav).clientWidth + '|' + texts.join('|');
+    if (nav._clW && nav._clW.key === key) return nav._clW.w;
+    const keepPos = tools.style.position; tools.style.position = 'absolute'; // đo ở dạng cạnh hàng tab (khi xếp dưới hàng tab, khối này rộng cả hàng)
+    at.style.cssText = 'overflow:hidden;text-overflow:ellipsis;min-width:0'; per.style.flexShrink = '0'; tools.style.maxWidth = '';
+    const keepT = at.textContent, keepH = per.hidden; let w = 0;
+    per.hidden = false;
+    texts.forEach(t => { at.textContent = t; w = Math.max(w, tools.offsetWidth); });
+    at.textContent = keepT; per.hidden = keepH; tools.style.position = keepPos;
+    // Không chừa quá 40% bề ngang hàng tab: dòng ngày dữ liệu dài thì cắt "…", rê chuột xem đủ.
+    w = Math.min(w, Math.round(hostOf(nav).clientWidth * .4));
+    tools.style.maxWidth = w + 'px';
+    nav._clW = {key, w};
+    return w;
+  }
   function place(nav) {
     const tools = nav._clTools; if (!tools || !nav.offsetHeight) return;
     if (matchMedia('(max-width:760px)').matches) { tools.style.top = ''; nav.style.paddingRight = ''; return; }
-    const top = Math.round(nav.offsetTop + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
+    // Hàng tab con dính (sticky): offsetTop khi đang dính là vị trí đã trượt xuống, bộ chọn Số kỳ từng rơi vào giữa nội dung (02/12/2026).
+    // Đo vị trí gốc bằng cách tạm tắt sticky.
+    // Hàng tab con luôn một hàng (tab Chính sách không rớt xuống dòng dưới): đủ chỗ cho bộ chọn Số kỳ cùng hàng thì để cùng hàng, không đủ thì xếp bộ chọn dưới hàng tab.
+    nav.classList.remove('cl-stack'); nav.style.removeProperty('padding-right');
+    const vt = [...nav.querySelectorAll('.tabbtn')].filter(b => b.getClientRects().length), nr0 = nav.getBoundingClientRect();
+    const need = vt.length ? vt[vt.length - 1].getBoundingClientRect().right - nr0.left + nav.scrollLeft : 0, room = hostOf(nav).clientWidth - reserve(nav) - 16;
+    const stack = need > room; nav.classList.toggle('cl-stack', stack);
+    if (stack) { tools.style.top = ''; return; }
+    const pos = nav.style.position; nav.style.position = 'static'; const natural = nav.offsetTop; nav.style.position = pos;
+    const top = Math.round(natural + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
     if (tools.style.top !== top) tools.style.top = top;
-    const pr = (tools.offsetWidth + 16) + 'px';
+    const pr = (reserve(nav) + 16) + 'px';
     if (nav.style.paddingRight !== pr) nav.style.setProperty('padding-right', pr, 'important');
   }
   function syncTools(nav) {
@@ -87,7 +115,7 @@
     const pane = activePane(nav);
     const asof = pane && pane.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof');
     const at = tools.querySelector('.cl-asof'), atx = asof ? asof.textContent.trim() : '';
-    if (at.textContent !== atx) at.textContent = atx;
+    if (at.textContent !== atx) { at.textContent = atx; at.title = atx; }
     const has = !!(pane && pane.querySelector('.ct-switch select[data-ct-count]'));
     tools.querySelector('.cl-period').hidden = !has;
     if (pane) { pane.classList.toggle('cl-has-period', has); applyCount(pane); }
@@ -97,6 +125,7 @@
   const navs = () => [...document.querySelectorAll('.cl-nav')];
   function subRows() {
     document.querySelectorAll('.ov-nav, .pp-nav').forEach(nav => {
+      nav.querySelectorAll('.tabbtn').forEach(b => b.classList.toggle('cl-policy', /chính sách/i.test(b.textContent))); // khung nổi bật cho tab Chính sách
       if (nav._clTools || !panesOf(nav).length) return;
       const tools = el('div', 'cl-tools');
       const per = el('div', 'cl-period');

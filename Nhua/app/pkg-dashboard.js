@@ -133,7 +133,7 @@ T.models = c => {
 /* ---------- Thêm cho Nhựa (26/11/2026): chuỗi năm tĩnh có bảng, cơ cấu dạng vòng, giá Brent – khí – hạt nhựa (FRED) ---------- */
 // Chuỗi năm/kỳ tĩnh: c.categories, c.series [[tên, giá trị[], màu, 'line'?]]; bảng tự dựng từ cùng số.
 T.annual = c => {
-  barLineChart(c.id, {categories: c.categories, series: c.series.map(([name, values, color, kind]) => ({name, values, color, kind})), unit: c.unit || '', digits: c.digits ?? 0, height: c.height || 260, rotateLabels: false, stackable: !!c.stackable, zeroBase: c.zeroBase ?? true});
+  barLineChart(c.id, {categories: c.categories, series: c.series.map(([name, values, color, kind]) => ({name, values, color, kind, confArr: c.categories.some(k => /F$/.test(k)) ? c.categories.map(k => !/F$/.test(k)) : undefined})), unit: c.unit || '', digits: c.digits ?? 0, height: c.height || 260, rotateLabels: false, stackable: !!c.stackable, zeroBase: c.zeroBase ?? true});
   legend(c.id, c.series.map(([n, , col]) => [n, col]));
   if (c.table) fillTable(c.table, [c.catLabel || 'Kỳ', ...c.series.map(([n]) => n + (c.unit ? ' (' + c.unit + ')' : ''))], c.categories.map((k, i) => [k, ...c.series.map(([, v]) => nf(v[i], c.digits ?? 0))]).reverse());
   finish(c, c.period);
@@ -143,6 +143,16 @@ T.annual = c => {
 T.donut = c => {
   const h = document.getElementById(c.id); if (!h) return;
   const d = c.digits ?? 1, max = Math.max(...c.items.map(x => x[1])) || 1;
+  if (c.pie) {  // pie chart (03/12/2026, người dùng chọn cho 3 chart cơ cấu): màu theo từng phần, chú giải sát biểu đồ, không kéo hết bề ngang
+    const tot = c.items.reduce((a, x) => a + x[1], 0), R = 84, cx = 90, cy = 90; let a0 = -Math.PI / 2;
+    const segs = c.items.map(([n, v, col]) => { const a1 = a0, a2 = a0 + v / tot * Math.PI * 2; a0 = a2; const p = a => [cx + R * Math.cos(a), cy + R * Math.sin(a)], [x1, y1] = p(a1), [x2, y2] = p(a2);
+      return `<path d="M${cx},${cy}L${x1.toFixed(1)},${y1.toFixed(1)}A${R},${R} 0 ${a2 - a1 > Math.PI ? 1 : 0} 1 ${x2.toFixed(1)},${y2.toFixed(1)}Z" fill="${col}"><title>${esc(n)}: ${nf(v, d)}%</title></path>`; }).join('');
+    h.className = 'nh-pie';
+    h.innerHTML = (c.total ? `<p class="nh-share-t">${esc(c.total)}</p>` : '') + `<div class="nh-pie-b"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(c.items.map(([n, v]) => n + ' ' + nf(v, d) + '%').join(', '))}">${segs}</svg>`
+      + `<ul>${c.items.map(([n, v, col]) => `<li><i style="background:${col}"></i><span>${esc(n)}</span><b>${nf(v, d)}%</b></li>`).join('')}</ul></div>`;
+    if (c.table) fillTable(c.table, ['Hạng mục', 'Tỷ trọng (%)'], c.items.map(([n, v]) => [n, nf(v, d)]));
+    pwSrc(c.id, c.src || []); if (c.method) h.after(make('div', 'source-note method-note', c.method)); return;
+  }
   const col = n => /^(Khác|Thị trường khác|Loại khác)$/.test(n) ? C.grey : (c.hl && c.hl === n ? '#C0272D' : '#1D2678');
   h.className = 'nh-share';
   h.setAttribute('role', 'img'); h.setAttribute('aria-label', c.items.map(([n, v]) => n + ' ' + nf(v, d) + '%').join(', '));

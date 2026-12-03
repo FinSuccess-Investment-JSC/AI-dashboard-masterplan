@@ -27,7 +27,7 @@ const cos = D.companies.map(c => {
 // Lần đầu gặp bộ số này thì đặt lại: 6 mã lớn nhất mỗi khâu, biên gộp, 12 quý gần nhất.
 try { const K = 'company_trend_v2:agri', M = K + ':src'; if (localStorage.getItem(M) !== 'vnd') {
   localStorage.setItem(K, JSON.stringify({mode: 'Q', metric: 'gross_margin', type: 'line', fit: false, agg: false, yoy: false,
-    selected: ['GVR', 'DBC', 'VHC', 'SBT', 'HAG', 'PAN'].filter(t => D.companies.some(c => c.ticker === t)), hidden: [], from: Math.max(0, P.length - 12), to: P.length - 1}));
+    selected: ['GVR', 'DBC', 'SBT', 'HAG', 'PAN'].filter(t => D.companies.some(c => c.ticker === t)), hidden: [], from: Math.max(0, P.length - 12), to: P.length - 1}));
   localStorage.setItem(M, 'vnd'); } } catch (e) {}
 window.COMPANY_QUARTERLY = {schema: 1, source: D.source || SRC.vnd.name, sources: {...(Q?.sources || {}), ...SRC}, captured_at: (D.built_at || '').slice(0, 10),
   unit: 'tỷ VND', quarters: QL, missing: [], companies: cos};

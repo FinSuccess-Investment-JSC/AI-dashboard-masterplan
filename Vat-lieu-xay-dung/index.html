@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Vật liệu xây dựng Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
 <script src="app/sector-boot.js?v=e24b91b2110c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
@@ -46,14 +47,15 @@
 <script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
 <script src="app/layout-balance.js?v=1266e321a8da" defer></script>
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
-<link rel="stylesheet" href="app/site-sidebar.css?v=8aa94d8239db">
+<link rel="stylesheet" href="app/site-sidebar.css?v=dbd8253cb88d">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
 <script src="app/source-gap.js?v=f5423408804a" defer></script>
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
-<script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="vật liệu xây dựng"></script>
+<script src="app/peer-valuation.js?v=d1e7273bab98" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/construction.js?v=77daa41b4aab" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
@@ -63,10 +65,13 @@
 <script src="app/vlxd-policy.js?v=7eb4a741a75f" defer></script>
 <link rel="stylesheet" href="app/vlxd-policy.css?v=49f13f768d23">
 <script src="app/vlxd-chain.js?v=0389359b7a48" defer></script>
-<script src="app/xd-frame.js?v=925282e5298c" defer></script>
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-dien-dn-xuong-cuoi"></script>
-<script src="../data/site-nav.js?v=2c124209b0fe"></script>
-<script src="app/site-sidebar.js?v=a61b8f9296de"></script>
+<script src="app/vlxd-life.js?v=c19e0e8b455c" defer></script>
+<script src="../data/vlxd-assets.js?v=acc44db12b13" defer></script>
+<script src="app/vlxd-assetmap.js?v=38708ea2d474" defer></script>
+<script src="app/xd-frame.js?v=20c0b8333da5" defer></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-dien-dn"></script>
+<script src="../data/site-nav.js?v=a41076d424fb"></script>
+<script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
@@ -76,6 +81,8 @@
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <link rel="stylesheet" href="app/xd-frame.css?v=9ea8add5c239">
 <link rel="stylesheet" href="app/vlxd-chain.css?v=78163493c64e">
+<link rel="stylesheet" href="app/vlxd-life.css?v=1aedf5373830">
+<link rel="stylesheet" href="app/vlxd-assetmap.css?v=d82bbe6597fd">
 <link rel="stylesheet" href="app/xd-overview.css?v=552fffc3401a">
 <link rel="stylesheet" href="app/xd-news.css?v=5679aabe61a5">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
@@ -88,14 +95,14 @@
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
-<link rel="stylesheet" href="app/compact-layout.css?v=cf6fd4bf5aa0">
-<script src="app/compact-layout.js?v=aca9b3bc9b70" data-groups="materials" defer></script>
+<link rel="stylesheet" href="app/compact-layout.css?v=8d4235b32bd9">
+<script src="app/compact-layout.js?v=4a34d5616681" data-groups="materials" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
-<script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
 </head>
 <body data-sector="construction" data-xd-variant="materials">
 <nav data-site-navigation="materials" aria-label="Điều hướng dashboard ngành"></nav>
@@ -214,7 +221,7 @@
     </div>
     <div class="card" style="margin-top:14px" data-block-id="xd-63" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
       <h3 style="margin-top:0;font-size:13.5px">Đá: mỏ, kế hoạch, kết quả 6T/2026</h3>
-      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Công suất / mỏ</th><th>Kế hoạch 2026 (DT / LN, tỷ)</th><th>KQ 6T/2026 (LNST, tỷ · YoY · %KH)</th><th>Động lực, rủi ro</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>VLB</b></td><td>5 mỏ, trữ lượng >86 triệu m³, 5,7 triệu m³/năm; cấp đá Long Thành 1,6 triệu m³</td><td>1.411 / LNTT 280</td><td><b>449 · LNTT 561 = 2 lần KH</b> (gồm 344 tỷ hoàn tiền cấp quyền, một lần)</td><td>Giá tính thuế tài nguyên 90.000 → 123.000 đ/m³; cổ tức 2025 49%</td><td><a href="https://doanhnhan.baophapluat.vn/xay-dung-va-san-xuat-vat-lieu-xay-dung-bien-hoa-vlb-bao-lai-rong-quy-ii-2026-dat-374-ty-dong-hoan-nhap-344-ty-dong-tien-cap-quyen-khai-thac.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://24hmoney.vn/news/dhdcd-vlb-loi-nhuan-tang-vot-nho-xac-dinh-lai-tien-cap-quyen-khai-thac-khoang-san-c1a2795420.html" target="_blank" rel="noopener">24hMoney</a></td></tr><tr><td><b>KSB</b></td><td>Đá 2026 ~4 triệu m³; Tân Mỹ 2,2 triệu m³/năm</td><td>1.018 / LNTT 208</td><td>128,6 · +63% (BCTC)</td><td>Giá bán +5.000–8.000 đ/tấn; <b>giấy phép mỏ Phước Vĩnh hết 6/2027</b>; chào bán 114,4 triệu cp</td><td><a href="https://nhadautu.vn/gia-cat-da-tang-manh-doanh-nghiep-so-huu-mo-lon-but-toc-loi-nhuan-d107091.html" target="_blank" rel="noopener">Nhà đầu tư</a> · <a href="https://doanhnhan.baophapluat.vn/khoang-san-binh-duong-ksb-don-luc-hon-1-000-ty-dong-mo-rong-cum-mo-da-va-khu-cong-nghiep.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr><tr><td><b>DHA</b></td><td>3 mỏ 1,606 triệu m³/năm; Tân Cang 3 trữ lượng 35,6 triệu m³ (2025)</td><td>Chưa có trong nguồn mở được</td><td>53,1 · −6% (Q2 26,9, −17%)</td><td>Long Thành cần ~18 triệu m³ đá (số 2025)</td><td><a href="https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-22026-dha-loi-nhuan-sau-thue-cong-ty-me-q22026-dat-2693-ty-dong-giam-1658-so-voi-cung-ky-35253135" target="_blank" rel="noopener">DNSE</a> · <a href="https://www.bsc.com.vn/Report/ReportFile/14278" target="_blank" rel="noopener">BSC 8/2025</a></td></tr></tbody></table></div><details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>KSB có số ước tại ĐHĐCĐ (~65% KH) và số BCTC; bảng dùng BCTC. DHA: kế hoạch 2026, thời hạn giấy phép mỏ chưa có; trữ lượng và nhu cầu Long Thành là số 2025. Lợi nhuận VLB 6T gồm khoản ghi nhận một lần.</div></details>
+      <div class="tablewrap"><table><thead><tr><th>Mã</th><th>Công suất / mỏ</th><th>Kế hoạch 2026 (DT / LN, tỷ)</th><th>KQ 6T/2026 (LNST, tỷ · YoY · %KH)</th><th>Động lực, rủi ro</th><th>Nguồn</th></tr></thead><tbody><tr><td><b>VLB</b></td><td>5 mỏ, trữ lượng >86 triệu m³, 5,7 triệu m³/năm; cấp đá Long Thành 1,6 triệu m³</td><td>1.411 / LNTT 280</td><td><b>449 · LNTT 561 = 2 lần KH</b> (gồm 344 tỷ hoàn tiền cấp quyền, một lần)</td><td>Giá tính thuế tài nguyên 90.000 → 123.000 đ/m³; cổ tức 2025 49%</td><td><a href="https://doanhnhan.baophapluat.vn/xay-dung-va-san-xuat-vat-lieu-xay-dung-bien-hoa-vlb-bao-lai-rong-quy-ii-2026-dat-374-ty-dong-hoan-nhap-344-ty-dong-tien-cap-quyen-khai-thac.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://24hmoney.vn/news/dhdcd-vlb-loi-nhuan-tang-vot-nho-xac-dinh-lai-tien-cap-quyen-khai-thac-khoang-san-c1a2795420.html" target="_blank" rel="noopener">24hMoney</a></td></tr><tr><td><b>KSB</b></td><td>Đá 2026 ~4 triệu m³; Tân Mỹ 2,2 triệu m³/năm</td><td>1.018 / LNTT 208</td><td>128,6 · +63% (BCTC)</td><td>Giá bán +5.000–8.000 đ/tấn; <b>giấy phép mỏ Phước Vĩnh hết 6/2027</b>; chào bán 114,4 triệu cp</td><td><a href="https://nhadautu.vn/gia-cat-da-tang-manh-doanh-nghiep-so-huu-mo-lon-but-toc-loi-nhuan-d107091.html" target="_blank" rel="noopener">Nhà đầu tư</a> · <a href="https://doanhnhan.baophapluat.vn/khoang-san-binh-duong-ksb-don-luc-hon-1-000-ty-dong-mo-rong-cum-mo-da-va-khu-cong-nghiep.html" target="_blank" rel="noopener">DN&amp;PL</a></td></tr><tr><td><b>DHA</b></td><td>3 mỏ 1,606 triệu m³/năm; Tân Cang 3 trữ lượng còn lại ~8,2 triệu m³ (31/12/2024)</td><td>Chưa có trong nguồn mở được</td><td>53,1 · −6% (Q2 26,9, −17%)</td><td>Long Thành cần ~18 triệu m³ đá (số 2025)</td><td><a href="https://www.dnse.com.vn/senses/tin-tuc/bctc-quy-22026-dha-loi-nhuan-sau-thue-cong-ty-me-q22026-dat-2693-ty-dong-giam-1658-so-voi-cung-ky-35253135" target="_blank" rel="noopener">DNSE</a> · <a href="https://www.bsc.com.vn/Report/ReportFile/14278" target="_blank" rel="noopener">BSC 8/2025</a> · FPTS 21/08/2025 (trữ lượng)</td></tr></tbody></table></div><details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>KSB có số ước tại ĐHĐCĐ (~65% KH) và số BCTC; bảng dùng BCTC. DHA: kế hoạch 2026, thời hạn giấy phép mỏ chưa có; trữ lượng Tân Cang 3 là số còn lại đến 31/12/2024 (FPTS); nhu cầu Long Thành là số 2025. Lợi nhuận VLB 6T gồm khoản ghi nhận một lần.</div></details>
     </div>
     <h3 class="subhead">Nhựa đường</h3>
     <div class="grid two" style="margin-top:14px"><div class="card" data-block-id="xd-22" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">

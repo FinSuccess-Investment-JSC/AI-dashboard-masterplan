@@ -123,27 +123,7 @@ const spread=hrc.map(r=>{const k=ym(r.date),o=oreM[k],c=cokeM[k],f=lastAt(fxM,k)
 const spL=spread.at(-1),spUsd=spL?.usd,sp3=spread.at(-4);
 const quarterOf=d=>d.slice(0,4)+'Q'+Math.ceil(Number(d.slice(5,7))/3);
 const qLabel=q=>'Q'+q.slice(5)+'/'+q.slice(2,4);
-if(spread.length&&document.getElementById('chMetalSpread')){
- const rs=spread.slice(-30);
- barLineChart('chMetalSpread',{categories:rs.map(r=>mon(r.date)),series:[{name:'Spread lò cao (ước)',color:C.navy,values:rs.map(r=>Math.round(r.cny))},{name:'HRC SHFE',color:C.teal,kind:'line',values:rs.map(r=>r.hrc)},{name:'Chi phí quặng + cốc (1,6 q + 0,5 c)',color:C.gold,kind:'line',values:rs.map(r=>Math.round(1.6*r.ore+0.5*r.coke))}],unit:'CNY/tấn',digits:0,height:260,rotateLabels:true});
- legend('chMetalSpread',[['Spread lò cao',C.navy],['HRC SHFE',C.teal],['1,6 × quặng + 0,5 × than cốc',C.gold]]);
- fillTable('tbl-metal-spread',['Kỳ','HRC SHFE (CNY/t)','Quặng (CNY/t)','Than cốc (CNY/t)','Spread (CNY/t)','Spread (USD/t)'],spread.slice().reverse().map(r=>[short(r.date),nf(r.hrc,0),nf(r.ore,1),nf(r.coke,1),nf(r.cny,0),nf(r.usd,0)]));
- sourceLine('chMetalSpread',[SRC.shfe,SRC.wi,['FRED · CNY/USD',com.cny_usd?.url||'https://fred.stlouisfed.org/series/DEXCHUS']],short(spL.date),'Ước tính: HRC − (1,6 tấn quặng + 0,5 tấn than cốc) theo định mức lò cao phổ biến; chưa trừ phế liệu thu hồi, nhiên liệu, nhân công, khấu hao. Giá Trung Quốc, chưa phải giá bán và giá vốn của HPG.');
- insight('chMetalSpread','Spread '+nf(spL.cny,0)+' CNY/t ('+(spUsd!=null?nf(spUsd,0)+' USD/t':'—')+(sp3?', 3 tháng trước '+nf(sp3.cny,0):'')+'). Đây là lợi nhuận gộp lý thuyết mỗi tấn HRC của một lò cao mua quặng, than theo giá Trung Quốc: nới rộng thì HPG có dư địa biên dù giá bán đứng yên; co hẹp thì HPG phải dựa vào sản lượng Dung Quất 2.');
-}
-// Spread theo quý chồng biên gộp HPG (BCTC quý, data/company-quarterly.js; chỉ đọc)
-const CQ=window.COMPANY_QUARTERLY||{},hpgQ=(CQ.companies||[]).find(c=>c.symbol==='HPG');
-if(spread.length&&document.getElementById('chSpreadMargin')){
- const byQ={};spread.forEach(r=>{(byQ[quarterOf(r.date)]=byQ[quarterOf(r.date)]||[]).push(r)});
- const qs=Object.keys(byQ).sort().slice(-10);
- const gm=q=>{if(!hpgQ)return null;const i=(CQ.quarters||[]).indexOf('Q'+q.slice(5)+'/'+q.slice(0,4));/* company-quarterly ghi Q3/2024, nhãn chart Q3/24 */return i>=0?hpgQ.gross_margin[i]:null};
- const spQ=q=>avg(byQ[q].map(r=>r.usd));
- barLineChart('chSpreadMargin',{categories:qs.map(qLabel),series:[{name:'Spread lò cao BQ quý (USD/t)',color:C.navy,values:qs.map(q=>spQ(q)==null?null:Math.round(spQ(q)))},{name:'Biên gộp HPG (%) ×10',color:C.plum,kind:'line',values:qs.map(q=>gm(q)==null?null:gm(q)*10)}],unit:'',digits:0,height:260,rotateLabels:false});
- legend('chSpreadMargin',[['Spread BQ quý (USD/t)',C.navy],['Biên gộp HPG (%) ×10',C.plum]]);
- fillTable('tbl-spread-margin',['Quý','Spread BQ (USD/t)','Số tháng','Biên gộp HPG (%)'],qs.slice().reverse().map(q=>[qLabel(q),nf(spQ(q),0),String(byQ[q].length),nf(gm(q),1)]));
- sourceLine('chSpreadMargin',[SRC.shfe,SRC.wi,['VNDirect · BCTC quý',CQ.source_url||'https://dstock.vndirect.com.vn/']],qs.length?qLabel(qs.at(-1)):'—','Biên gộp hợp nhất HPG (gồm nông nghiệp, điện lạnh, BĐS); quý đang dở chỉ có số tháng đã qua. Biên nhân 10 để cùng trục.');
- insight('chSpreadMargin','Nếu biên gộp HPG đi cùng chiều spread Trung Quốc, giá nguyên liệu nhập là biến giải thích chính; khi biên tách khỏi spread (như 2025–2026), phần chênh đến từ giá bán trong nước được thuế chống bán phá giá bảo hộ và sản lượng Dung Quất 2 hạ khấu hao mỗi tấn.');
-}
+// 03/12/2026: bỏ chart spread lò cao (chMetalSpread, chSpreadMargin) và chart VSA cũ (chHrcSales) — tab HRC do steel-hrc.js dựng; biến spread còn dùng cho KPI/Tổng quan.
 // Spread tôn − HRC (ước, kênh bán lẻ) và HRC 3 tháng
 const KG_M2=0.45e-3*7850; // 0,45 mm × 7.850 kg/m³ = 3,53 kg/m²
 const tonT=ton.map(r=>({date:r.date,value:r.value*1000/KG_M2/1e6*1000})); // nghìn đ/m² → triệu đ/tấn
@@ -187,45 +167,6 @@ if(document.getElementById('chHpgVol')){
  });
  insight('chHpgVol','HRC Hòa Phát từ 1,4 lên hơn 2 triệu tấn/quý khi Dung Quất 2 chạy, còn nhập khẩu sắt thép cả nước '+signed(ytdYo(imp),0)+'% lũy kế: hàng nội thay hàng nhập là cơ chế của thuế chống bán phá giá HRC. HRC xuất khẩu chiếm 24,6% sản lượng quý 3, nên quota EU và thuế Mỹ vẫn chạm tới HPG.');
 }
-// 01/12/2026: 3.2 Sản lượng bán hàng HRC toàn ngành Việt Nam (VSA), Quý | Năm. Dữ liệu: data/steel/hrc-sales.js.
-(()=>{
- const H=window.STEEL_HRC_SALES,host=document.getElementById('chHrcSales');if(!H||!host)return;
- const SRC=H.sources||{},ST={derived:'Tính từ số lũy kế',approximate:'Số xấp xỉ (biểu đồ hoặc số làm tròn)'};
- const lab=(r,q)=>q?r.period.replace(/^(\d{4})-Q(\d)$/,'Q$2/$1'):r.period;
- const pct=v=>(v>0?'+':'')+v.toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
- const mio=v=>(v/1e6).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2});
- const build=q=>{
-  const rows=q?H.quarterly:H.annual,by={};rows.forEach(r=>{by[lab(r,q)]=r});
-  const keyOf=r=>q?r.period:+r.period,idx={};rows.forEach((r,i)=>{idx[r.period]=i});
-  const prev=(r,lag)=>{ // kỳ so sánh hợp lệ: đúng kỳ trước / cùng kỳ năm trước, có số
-   if(q){const [y,k]=r.period.split('-Q').map(Number);let yy=y,kk=k-lag;while(kk<1){kk+=4;yy--}const p=rows[idx[yy+'-Q'+kk]];return p&&p.value>0?p:null}
-   const p=rows[idx[String(+r.period-1)]];return p&&p.value>0?p:null};
-  const tip=c=>{const r=by[c];if(!r)return[];const out=[],y=prev(r,4);
-   if(y)out.push((q?'So cùng kỳ: ':'So năm trước: ')+pct((r.value/y.value-1)*100));
-   if(q){const p=prev(r,1);if(p)out.push('So quý trước: '+pct((r.value/p.value-1)*100))}
-   const s=SRC[r.source];if(s)out.push('Nguồn: '+s[0]);
-   if(ST[r.status])out.push('Trạng thái: '+ST[r.status]+(r.method?' — '+r.method:''));
-   return out};
-  const cats=rows.map(r=>lab(r,q));
-  return {key:'thep-hrc-sales-'+(q?'q':'y'),categories:cats,series:[{name:'Sản lượng bán hàng HRC',color:C.navy,values:rows.map(r=>r.value/1e6)}],
-   unit:'triệu tấn',digits:2,height:340,rotateLabels:false,allTicks:true,aria:'Sản lượng bán hàng HRC toàn ngành Việt Nam'+(q?' theo quý':' theo năm'),tipExtra:tip,
-   tableCols:[{name:'Tấn',get:c=>by[c]?by[c].value.toLocaleString('vi-VN'):null},{name:q?'So cùng kỳ':'So năm trước',get:c=>{const r=by[c],y=r&&prev(r,4);return y?pct((r.value/y.value-1)*100):null}},
-    ...(q?[{name:'So quý trước',get:c=>{const r=by[c],p=r&&prev(r,1);return p?pct((r.value/p.value-1)*100):null}}]:[]),
-    {name:'Trạng thái',get:c=>{const r=by[c];return r?({reported:'Công bố',derived:'Tính từ lũy kế',approximate:'Xấp xỉ'}[r.status]||r.status)+(r.method?' ('+r.method+')':''):null}},
-    {name:'Nguồn',get:c=>{const r=by[c];return r&&SRC[r.source]?SRC[r.source][0]:null}}]};
- };
- const seg=document.createElement('span');seg.className='hrc-seg';seg.setAttribute('role','group');seg.setAttribute('aria-label','Chu kỳ');
- seg.innerHTML='<button type="button" data-k="q" aria-pressed="true">Quý</button><button type="button" data-k="y" aria-pressed="false">Năm</button>';
- const draw=q=>{const m=build(q);
-  if(window.ChartTypes)ChartTypes.mount(host,{...m,native:'bar'},()=>{host.innerHTML=ChartTypes.render(m,'bar')});else barLineChart('chHrcSales',m);
-  host.querySelector('.ct-switch')?.prepend(seg);
-  seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k==='q')===q)))};
- seg.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b||b.getAttribute('aria-pressed')==='true')return;draw(b.dataset.k==='q')});
- draw(true);
- legend('chHrcSales',[['Sản lượng bán hàng HRC',C.navy]]);
- const last=H.quarterly.at(-1);
- sourceLine('chHrcSales',[SRC.vsa,['VietnamBiz',SRC.vbq226[1]],SRC.vietcap,['VNDIRECT',SRC.vnd[1]]],lab(last,true),'');
-})();
 // Mỹ nhập khẩu tôn mạ HS 7210 từ Việt Nam (Wi bảng 312, USD)
 if(us7210.length&&document.getElementById('chUs7210')){
  const months=[];{const d=new Date(us7210[0].date.slice(0,7)+'-01T00:00:00Z'),end=us7210.at(-1).date.slice(0,7);for(let k=d.toISOString().slice(0,7);k<=end;d.setUTCMonth(d.getUTCMonth()+1),k=d.toISOString().slice(0,7))months.push(k)}

@@ -20,7 +20,7 @@ PREFIX = 'window.AGRI_POLICY='
 
 # 25 mã theo dõi ở Tài chính ngành của trang Nông nghiệp (data/agri-data.js › fin.companies).
 TICKERS = {'NSC', 'SSC', 'TAR', 'LTG', 'VSF', 'SBT', 'QNS', 'LSS', 'SLS', 'GVR', 'PHR', 'DPR', 'TRC', 'HAG', 'HNG',
-           'PAN', 'CAP', 'DBC', 'BAF', 'MML', 'VHC', 'ANV', 'FMC', 'MPC', 'PTB'}
+           'PAN', 'CAP', 'DBC', 'BAF', 'MML', 'PTB'}
 STATUS = {'Draft', 'Issued', 'Effective', 'Expired', 'Superseded'}
 DIRS = {'up', 'down', 'flat'}
 KINDS = {'direct', 'indirect', 'potential'}

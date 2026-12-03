@@ -59,8 +59,8 @@
   }
   function redirectHubAlias() {
     const isHub = location.pathname === root.pathname || location.pathname === root.pathname+'index.html';
-    // Hub opens straight into a sector, like the Stock dashboard opens a ticker; default Bán lẻ.
-    const key = aliases[location.hash.slice(1).toLowerCase()] || 'retail';
+    // Hub opens straight into a sector, like the Stock dashboard opens a ticker; default Điện (03/12/2026, người dùng yêu cầu; trước đó là Bán lẻ).
+    const key = aliases[location.hash.slice(1).toLowerCase()] || 'power';
     if (!isHub) return false;
     document.documentElement.dataset.redirecting = 'true';
     location.replace(href(key));
@@ -379,16 +379,18 @@
 
   /* ---- Số KPI đếm lên (giữ nguyên chữ gốc ở khung cuối) ---- */
   function countUp(el) {
-    if (el.children.length) return;  // chỉ ô số thuần chữ, không phá phần tử con
-    const txt = el.textContent, m = txt.match(/-?[\d.]+(,\d+)?/); if (!m) return;
+    // Ô có đơn vị <small>/<span> đi kèm (vd. "76,7<small> %</small>"): chỉ chạy số ở nút chữ đầu, giữ nguyên phần tử con.
+    const tn = [...el.childNodes].find(n => n.nodeType === 3 && /\d/.test(n.nodeValue)); if (!tn) return;
+    if (el.children.length && tn !== el.firstChild) return;
+    const txt = tn.nodeValue, m = txt.match(/-?[\d.]+(,\d+)?/); if (!m) return;
     const raw = m[0], dec = (raw.split(',')[1] || '').length, val = parseFloat(raw.replace(/\./g, '').replace(',', '.'));
     if (!isFinite(val)) return;
     const t0 = performance.now(), dur = 750; let mine = txt;
     const step = now => {
-      if (el.textContent !== mine) return;  // script dữ liệu vừa ghi số mới: dừng, không ghi đè
+      if (tn.nodeValue !== mine) return;  // script dữ liệu vừa ghi số mới: dừng, không ghi đè
       const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
       mine = k < 1 ? txt.replace(raw, (val * e).toLocaleString('vi-VN', {minimumFractionDigits: dec, maximumFractionDigits: dec})) : txt;
-      el.textContent = mine;
+      tn.nodeValue = mine;
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
