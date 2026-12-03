@@ -9,7 +9,7 @@
 Việc làm cho mỗi thư mục ngành (chạy lại nhiều lần không sao):
  1. chép scripts/sector_package/{sector-consensus.js, sector-companies.js, sector-fin-tabs.css} vào <Ngành>/app/;
  2. vá <Ngành>/app/peer-valuation.js: hàm mkTab (tạo sub-tab), đọc window.VALUATION_EXTRA_TABS, opt.noTables = true;
- 3. thêm vào <Ngành>/index.html: link sector-fin-tabs.css, script data/consensus-<khóa>.js, sector-consensus.js, sector-companies.js (trước peer-valuation.js).
+ 3. thêm vào <Ngành>/index.html: link sector-fin-tabs.css, sector-companies.js (trước peer-valuation.js); script data/consensus-<khóa>.js + sector-consensus.js chỉ khi file dữ liệu đó đã có.
 Dữ liệu consensus: python scripts/build_sector_consensus.py <khóa>. Sau đó chạy scripts/prepare_release.py để cập nhật mã ?v=.
 Điện (Dien/) là bản gốc, có power-consensus.js riêng, không chạy script này cho Dien.
 """
@@ -23,9 +23,13 @@ TPL = ROOT / 'scripts' / 'sector_package'
 FILES = ['sector-consensus.js', 'sector-companies.js', 'sector-fin-tabs.css']
 # thư mục → (khóa consensus, tên ngành trong câu chữ). Thêm ngành: thêm một dòng ở đây và ở scripts/build_sector_consensus.py.
 SECTORS = {
-    'Thep': ('steel', 'thép'),
-    'Sua': ('dairy', 'sữa'),
-    'Hang-khong': ('aviation', 'hàng không'),
+    'Thep': ('steel', 'thép'), 'Sua': ('dairy', 'sữa'), 'Hang-khong': ('aviation', 'hàng không'),
+    'Ban-le': ('retail', 'bán lẻ'), 'Bat-dong-san': ('re', 'bất động sản'), 'Bat-dong-san-KCN': ('kcn', 'khu công nghiệp'), 'Bia': ('beer', 'bia'),
+    'Ca-tra': ('seafood', 'cá tra'), 'Tom': ('seafood', 'tôm'), 'Cang-bien': ('port', 'cảng biển'), 'Chan-nuoi': ('livestock', 'chăn nuôi'),
+    'Dau-khi': ('oil', 'dầu khí'), 'Det-may': ('textile', 'dệt may'), 'Duoc': ('pharma', 'dược'), 'Nhua': ('plastic', 'nhựa'),
+    'O-to-xe-may': ('auto', 'ô tô – xe máy'), 'Sugar': ('sugar', 'đường'), 'Van-tai-bien': ('ship', 'vận tải biển'),
+    'Vat-lieu-xay-dung': ('construction', 'vật liệu xây dựng'), 'Xay-dung': ('construction', 'xây dựng'), 'Vien-thong': ('telecom', 'viễn thông'),
+    'Cao-su': ('rubber', 'cao su'), 'Nong-nghiep': ('agri', 'nông nghiệp'), 'Phan-bon': ('fertilizer', 'phân bón'), 'Xut-clo': ('chloralkali', 'hóa chất'),
 }
 
 MKTAB = """    // Tạo một sub-tab Định giá (hoặc tab phụ) trong thanh sub-tab của tab Tài chính ngành; trả về phần thân để dựng nội dung.
@@ -79,19 +83,29 @@ def patch_pv(path):
 
 
 def patch_html(path, key, label):
+    """Thêm link CSS và sector-companies.js (luôn); thẻ Consensus (data + sector-consensus.js) chỉ khi đã có data/consensus-<khóa>.js."""
     s = path.read_text(encoding='utf-8')
-    if 'sector-consensus.js' in s:
-        return 'đã có thẻ'
     pv = re.search(r'<script src="app/peer-valuation\.js[^>]*></script>', s)
     css = re.search(r'<link rel="stylesheet" href="app/dashboard-ui\.css[^>]*>', s)
     if not pv or not css:
         return 'KHÔNG thấy thẻ peer-valuation.js hoặc dashboard-ui.css'
-    tags = (f'<script src="../data/consensus-{key}.js?v=0" defer></script>\n<script src="app/sector-consensus.js?v=0" defer></script>\n'
-            f'<script src="app/sector-companies.js?v=0" defer data-label="{label}"></script>\n')
-    s = s[:pv.start()] + tags + s[pv.start():]
-    s = s[:css.end()] + '\n<link rel="stylesheet" href="app/sector-fin-tabs.css?v=0">' + s[css.end():]
+    add, tags = [], ''
+    if 'sector-companies.js' not in s:
+        tags += f'<script src="app/sector-companies.js?v=0" defer data-label="{label}"></script>\n'
+        add.append('companies')
+    if 'sector-consensus.js' not in s and (ROOT / 'data' / f'consensus-{key}.js').exists():
+        tags += f'<script src="../data/consensus-{key}.js?v=0" defer></script>\n<script src="app/sector-consensus.js?v=0" defer></script>\n'
+        add.append('consensus')
+    if tags:
+        s = s[:pv.start()] + tags + s[pv.start():]
+    if 'sector-fin-tabs.css' not in s:
+        css = re.search(r'<link rel="stylesheet" href="app/dashboard-ui\.css[^>]*>', s)
+        s = s[:css.end()] + '\n<link rel="stylesheet" href="app/sector-fin-tabs.css?v=0">' + s[css.end():]
+        add.append('css')
+    if not add:
+        return 'đã đủ thẻ'
     path.write_text(s, encoding='utf-8', newline='\n')
-    return 'đã thêm thẻ'
+    return 'thêm ' + '+'.join(add)
 
 
 def main():
@@ -107,7 +121,8 @@ def main():
         app = ROOT / d / 'app'
         for f in FILES:
             shutil.copyfile(TPL / f, app / f)
-        print(f'{d}: peer-valuation.js {patch_pv(app / "peer-valuation.js")}; index.html {patch_html(ROOT / d / "index.html", key, label)}')
+        has = 'có Consensus' if (ROOT / 'data' / f'consensus-{key}.js').exists() else 'chưa có dữ liệu Consensus'
+        print(f'{d}: peer-valuation.js {patch_pv(app / "peer-valuation.js")}; index.html {patch_html(ROOT / d / "index.html", key, label)} ({has})')
 
 
 if __name__ == '__main__':
