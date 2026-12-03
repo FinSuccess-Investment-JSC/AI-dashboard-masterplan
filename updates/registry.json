@@ -11665,6 +11665,33 @@
    ]
   },
   {
+   "id": "livestock.footprint",
+   "tier": "C",
+   "status": "manual",
+   "title": "Chăn nuôi: phạm vi tham gia chuỗi giá trị của doanh nghiệp niêm yết (DBC, BAF, HPA, HAG, MML)",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Báo cáo thường niên, BCTC, báo cáo phân tích; cập nhật khi doanh nghiệp công bố báo cáo mới",
+   "source": {
+    "name": "Tài liệu doanh nghiệp (từng ô ghi tài liệu, ngày)",
+    "url": "#rf-q-co"
+   },
+   "where": {
+    "page": "Chan-nuoi/index.html",
+    "file": "data/livestock/footprint.json",
+    "blocks": [
+     "cn-01"
+    ]
+   },
+   "how": "Sửa data/livestock/footprint.json (trạng thái direct/subsidiary/affiliate/none/unverified + tài liệu), chạy scripts/build_livestock_public.py.",
+   "gates": [
+    "Mỗi ô có tài liệu đã đọc",
+    "Không mặc định chuỗi 3F",
+    "Ô chưa xác minh để unverified"
+   ]
+  },
+  {
    "id": "aviation.policy-tab",
    "tier": "C",
    "title": "Hàng không › Chính sách: thuế nhiên liệu bay, phụ thu, Long Thành (lộ trình, giá dịch vụ), điều hành giá vé Tết, miễn thị thực",

@@ -47,9 +47,8 @@ window.PKG = {
       return {value: nf1(l.value, 0), unit: l.unit, sub: pLab(l.period) + ' · NSO ' + (l.status || ''), delta: Number.isFinite(l.yoy_pct) ? sgn(l.yoy_pct) + '% so cùng kỳ (NSO)' : '', spark: q.slice(-8).map(o => o.value), color: C.plum}; }},
   ],
   charts: [
-    // 28/11/2026: sơ đồ luồng vẽ bằng window.CN_DRAW_CHAIN (cuối file) khi Bản đồ ngành dựng xong.
-    {id: 'chLiveChain', type: 'html', src: [['FinSuccess tổng hợp; tỷ trọng chi phí: VCBS 11/05/2023', '#rf-q-feed-cost']],
-      method: '% trên mũi tên vào trại nuôi: tỷ trọng trong chi phí nuôi một con heo (VCBS T5/2023, trại chuyên nghiệp; số lịch sử, không phải hiện tại). Số trong ô: kỳ mới nhất của chart cùng khâu. Rê chuột xem luồng của khâu, bấm khâu xem mã niêm yết; nút dưới sơ đồ mở chart của khâu.',
+    // 03/12/2026: bản đồ chuỗi giá trị đa tầng + Corporate Value Chain Footprint vẽ bằng window.CN_DRAW_CHAIN (app/livestock-chain.js) khi Bản đồ ngành dựng xong.
+    {id: 'chLiveChain', type: 'html', src: [['FinSuccess tổng hợp từ báo cáo thường niên, BCTC, báo cáo phân tích của doanh nghiệp (từng ô ở Footprint)', '#rf-q-co']],
       render: () => '<div class="cn-vc" id="cnVcHost"></div>'},
     {id: 'chLiveModels', type: 'models', items: [
       ['Chuỗi khép kín thức ăn – giống – heo', 'DBC', 'Thức ăn chăn nuôi, con giống, heo thịt, thịt chế biến; có thêm mảng bất động sản', 'Giá heo hơi; giá ngô, khô đậu nhập (biên thức ăn và giá thành heo); dịch bệnh', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-feed-cost', 'Cơ cấu chi phí nuôi']]],
@@ -149,57 +148,3 @@ window.PKG = {
   },
 };
 })();
-/* Sơ đồ chuỗi giá trị chăn nuôi heo (28/11/2026, người dùng yêu cầu trực quan hơn): luồng Đầu vào → Thức ăn → Chăn nuôi → Đầu ra
-   vẽ bằng ValueChain.draw (app/value-chain.js, cùng kiểu Điện, Phân bón, Cá tra). Mỗi ô có số mới nhất của chart cùng khâu (window.AGRI_PUBLIC).
-   % trên mũi tên vào trại = tỷ trọng trong chi phí nuôi một con heo, VCBS 11/05/2023 tr. 5, cột T5/2023 trại chuyên nghiệp:
-   thức ăn 2.685.000 (64%) · giống 1.235.000 (29%) · thú y + nhân công 306.000 (7%) đ/con trên tổng các dòng 4.226.000 (cùng số với chart cơ cấu chi phí cn-f2). */
-window.CN_DRAW_CHAIN = () => {
-  const host = document.getElementById('cnVcHost'); if (!host || !window.ValueChain || host.dataset.done) return; host.dataset.done = '1';
-  const A = window.AGRI_PUBLIC?.blocks || {}, S = k => A.macro?.series?.[k]?.records || A.commodity?.series?.[k]?.records || [];
-  const nf = (v, d = 0) => Number.isFinite(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : null;
-  const per = r => r ? 'T' + Number(r.date.slice(5, 7)) + '/' + r.date.slice(2, 4) : '';
-  const yoy = k => { const rs = S(k), l = rs.at(-1); if (!l) return null; const p = rs.find(x => x.date.slice(0, 7) === (Number(l.date.slice(0, 4)) - 1) + l.date.slice(4, 7)); return p ? (l.value / p.value - 1) * 100 : null; };
-  const sg = v => Number.isFinite(v) ? (v >= 0 ? '+' : '−') + nf(Math.abs(v), 0) + '%' : null;
-  const line = (k, unit, d = 0) => { const r = S(k).at(-1); return r ? `${nf(r.value, d)} ${unit} · ${per(r)}` : 'chưa có số'; };
-  const chg = (k, alt) => { const y = sg(yoy(k)); return y ? y + ' so cùng kỳ' : alt; };
-  const hog = S('hog').at(-1);
-  const IN = '#2a9fa3', FEED = '#c98a00', FARM = '#2f8f4e', OUT = '#2938A8', IMP = '#861C52', H = 74;
-  const N = [
-    ['corn', 24, 52, 236, IN, 'leaf', 'Ngô nhập khẩu', 'NK ' + line('imp_corn', 'tr. USD'), chg('imp_corn', 'chủ yếu từ Mỹ, Brazil, Argentina')],
-    ['soy', 24, 140, 236, IN, 'leaf', 'Đậu tương, khô đậu', 'NK ' + line('imp_soy', 'tr. USD'), chg('imp_soy', 'nguồn đạm chính của cám')],
-    ['piglet', 24, 252, 236, IN, 'box', 'Con giống', 'trại tự sản xuất hoặc mua', 'DBC tự sản xuất giống'],
-    ['vet', 24, 340, 236, IN, 'pill', 'Thú y, nhân công', 'vaccine, an toàn sinh học', 'rủi ro: dịch tả heo'],
-    ['mill', 292, 96, 200, FEED, 'factory', 'Nhà máy thức ăn', line('feed', 'nghìn tấn'), (sg(yoy('feed')) ? sg(yoy('feed')) + ' · ' : '') + 'DBC, BAF, HPA tự cung'],
-    ['farm', 520, 96, 196, FARM, 'home', 'Trại doanh nghiệp', 'quy mô lớn, khép kín', 'DBC · BAF · HPA · MML · HAG'],
-    ['house', 520, 296, 196, FARM, 'home', 'Gia trại, hộ nhỏ', 'mua cám, mua giống', 'giá thành cao hơn'],
-    ['trader', 750, 52, 204, OUT, 'truck', 'Heo hơi', hog ? `${nf(hog.value, 1)} nghìn đ/kg · ${per(hog)}` : 'giá heo hơi', chg('hog', 'bán cho thương lái, lò mổ')],
-    ['slaughter', 750, 186, 204, OUT, 'factory', 'Giết mổ, chế biến', 'thịt mát, thịt chế biến', 'DBC · MML (MEATDeli)'],
-    ['import', 750, 336, 204, IMP, 'ship', 'Thịt heo nhập khẩu', 'HS 0203 · cạnh tranh giá', 'xem nước xuất xứ ở chart'],
-    ['market', 982, 120, 172, OUT, 'store', 'Chợ, siêu thị', 'cửa hàng thịt', 'kênh bán lẻ'],
-    ['consumer', 982, 290, 172, OUT, 'home', 'Người tiêu dùng', 'thịt heo, gia cầm', 'gia cầm là hàng thay thế'],
-  ];
-  const E = [
-    ['corn', 'mill', IN], ['soy', 'mill', IN],
-    ['mill', 'farm', FEED], ['mill', 'house', FEED],
-    ['piglet', 'farm', IN], ['piglet', 'house', IN], ['vet', 'farm', IN], ['vet', 'house', IN],
-    ['farm', 'trader', FARM], ['house', 'trader', FARM], ['farm', 'slaughter', FARM],
-    ['trader', 'slaughter', OUT], ['slaughter', 'market', OUT], ['import', 'market', IMP], ['market', 'consumer', OUT],
-  ];
-  const W = {'mill>farm': 6, 'mill>house': 6, 'piglet>farm': 3.5, 'piglet>house': 3.5};
-  const fig = ValueChain.draw({N, E, H, height: 440,
-    lanes: [['ĐẦU VÀO', 10, 264, '#eef6f6', '#2a9fa3'], ['THỨC ĂN', 284, 214, '#fbf4e4', '#c98a00'], ['CHĂN NUÔI', 506, 224, '#edf6ee', '#2f8f4e'], ['ĐẦU RA', 740, 424, '#eaf0f8', '#2938A8']],
-    labels: [[500, 150, '64%'], [500, 268, '29%'], [500, 372, '7%']],
-    width: (a, b) => W[a + '>' + b] || null,
-    legend: [[IN, 'Nguyên liệu, giống, thú y'], [FEED, 'Thức ăn (64% chi phí nuôi)'], [FARM, 'Heo hơi từ trại'], [OUT, 'Thịt đến người tiêu dùng'], [IMP, 'Thịt nhập khẩu cạnh tranh']],
-    title: 'Chuỗi giá trị ngành chăn nuôi heo',
-    desc: 'Ngô, đậu tương nhập khẩu vào nhà máy thức ăn; thức ăn, con giống, thú y vào trại doanh nghiệp và gia trại; heo hơi qua thương lái, giết mổ, chế biến tới chợ, siêu thị và người tiêu dùng; thịt nhập khẩu cạnh tranh ở khâu bán lẻ.'});
-  host.replaceChildren(fig);
-  // Nút mở chart của từng khâu (chart nằm ở Bức tranh ngành).
-  const go = [['#rf-q-input', 'Giá ngô, khô đậu'], ['#rf-q-feedimp', 'Nhập khẩu nguyên liệu'], ['#rf-q-feed', 'Sản lượng thức ăn'], ['#rf-q-herd', 'Tổng đàn'], ['#rf-q-out', 'Xuất chuồng'], ['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-import', 'Thịt nhập khẩu'], ['#rf-q-asf', 'Dịch tả heo châu Phi']];
-  const nav = document.createElement('p'); nav.className = 'cn-vc-go';
-  nav.innerHTML = '<b>Xem chart từng khâu:</b> ' + go.map(([h, t]) => `<a href="${h}">${t} →</a>`).join('');
-  host.append(nav);
-  if (!document.getElementById('cn-vc-style')) { const st = document.createElement('style'); st.id = 'cn-vc-style';
-    st.textContent = '.cn-vc-go{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:10px 0 0;font-size:12.5px}.cn-vc-go b{color:var(--ink2,#3b4256);margin-right:4px}.cn-vc-go a{padding:4px 10px;border:1px solid var(--line,#d6dbe8);border-radius:999px;background:var(--card,#fff);color:#2938A8;text-decoration:none;font-weight:600}.cn-vc-go a:hover{border-color:#2938A8}';
-    document.head.append(st); }
-};

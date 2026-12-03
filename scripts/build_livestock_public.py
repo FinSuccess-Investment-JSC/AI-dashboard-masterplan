@@ -49,7 +49,7 @@ def main():
 
     out = {
         'schema': 1,
-        'built_from': ['data/raw/public/hog-prices.json', 'data/raw/public/pinksheet-feed.json', 'data/agri-public-data.json', 'data/livestock/observations.json'],
+        'built_from': ['data/raw/public/hog-prices.json', 'data/raw/public/pinksheet-feed.json', 'data/agri-public-data.json', 'data/livestock/observations.json', 'data/livestock/footprint.json'],
         'hog': {'sources': hog.get('sources', {}), 'checks': hog.get('checks', [])[-14:], 'revisions': hog.get('revisions', []),
                 'series': {k: {**{m: v for m, v in s.items() if m != 'points'}, 'points': [[d, v] for d, v in s['points'].items()]} for k, s in hog['series'].items()}},
         'pinksheet': pink,
@@ -57,6 +57,7 @@ def main():
         'hog_monthly_wi': mseries(com.get('hog')),
         'feed_imports': {k: mseries(macro.get(k)) for k in ('imp_corn', 'imp_soy', 'imp_feed')},
         'feed_output': mseries(macro.get('feed')),
+        'footprint': load('data/livestock/footprint.json', {}),
         'evidence': {'note': ev.get('note'), 'observations': sorted(ev['observations'], key=lambda o: (o.get('group', ''), o['key']))},
     }
     text = json.dumps(out, ensure_ascii=False, separators=(',', ':'))

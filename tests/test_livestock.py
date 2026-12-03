@@ -58,6 +58,21 @@ class LivestockDataTests(unittest.TestCase):
             self.assertTrue(all(re.fullmatch(r'\d{4}-\d{2}', m) for m, _ in pts))
             self.assertTrue(all(50 < v < 1500 for _, v in pts))
 
+    def test_footprint_complete_and_traceable(self):
+        """Footprint doanh nghiệp: đủ 7 công đoạn, trạng thái hợp lệ, mỗi ô khác 'unverified' phải có tài liệu và URL."""
+        fp = self.d['footprint']
+        stages = fp['stages']
+        self.assertEqual(stages, ['ingredient', 'feed', 'breed', 'farm', 'slaughter', 'process', 'distribution'])
+        self.assertTrue({'DBC', 'BAF', 'HPA', 'HAG', 'MML'} <= {c['ticker'] for c in fp['companies']})
+        for co in fp['companies']:
+            for st in stages:
+                with self.subTest(f"{co['ticker']}:{st}"):
+                    cell = co['cells'][st]
+                    self.assertIn(cell['s'], {'direct', 'subsidiary', 'affiliate', 'none', 'unverified'})
+                    if cell['s'] != 'unverified':
+                        self.assertTrue(cell.get('ev'), 'thiếu tài liệu')
+                        self.assertTrue(all(e['url'].startswith('http') and e.get('doc') for e in cell['ev']))
+
 
 if __name__ == '__main__':
     unittest.main()
