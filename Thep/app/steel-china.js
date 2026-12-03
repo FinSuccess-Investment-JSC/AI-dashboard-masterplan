@@ -17,8 +17,10 @@ const pct = v => fin(v) ? (v > 0 ? '+' : '') + nf(v, 1) + '%' : '—';
 const TET = {2015: '2015-02-19', 2016: '2016-02-08', 2017: '2017-01-28', 2018: '2018-02-16', 2019: '2019-02-05', 2020: '2020-01-25', 2021: '2021-02-12', 2022: '2022-02-01', 2023: '2023-01-22', 2024: '2024-02-10', 2025: '2025-01-29', 2026: '2026-02-17', 2027: '2027-02-06'};
 
 let D = null;
-const S = k => { const s = D?.series?.[k]; return s && s.pts && s.pts.some(p => fin(p[1])) ? s : null; };
-const R = k => { const r = D?.ranks?.[k]; return r && r.rows && r.rows.length ? r : null; };
+// 03/12/2026: bộ chart dùng chung với tab HRC (steel-hrc.js) — chuỗi của module khác đăng ký qua SteelChina.kit.add().
+const REG = {series: {}, ranks: {}};
+const S = k => { const s = REG.series[k] || (D || window.STEEL_CN)?.series?.[k]; return s && s.pts && s.pts.some(p => fin(p[1])) ? s : null; };
+const R = k => { const r = REG.ranks[k] || (D || window.STEEL_CN)?.ranks?.[k]; return r && r.rows && r.rows.length ? r : null; };
 
 /* ---------- thời gian ---------- */
 const toDate = d => new Date((d.length === 7 ? d + '-01' : d) + 'T00:00:00Z');
@@ -422,5 +424,9 @@ const SPECS = {
 const KIND = {barYoy, lines, stacked, rank: rankBars, world: worldShare, multiples, seasonal, heatmap};
 function draw(g, o) { try { KIND[o.kind]?.(g, o); } catch (e) { console.warn('steel-china', o.title, e); } }
 
-window.SteelChina = {build};
+window.SteelChina = {build, kit: {
+  el, esc, fin, nf, pct, lab, longLab, toDate, cutRange, yoyMap, RANGES, PAL, C: {NAVY, BLUE, TEAL, GOLD, PLUM, GREY, GREEN, RED},
+  S, R, card, seg, csvBtn, seriesCsv, canvas, baseOpts, mk, tipFooter, kpis, KIND, draw,
+  add: (series = {}, ranks = {}) => { Object.assign(REG.series, series); Object.assign(REG.ranks, ranks); },
+  section: (root, id, num, title) => { const g = section(root, id, num, title); g.closest('.cn-sec').id = id; return g; }, drop}};
 })();
