@@ -560,14 +560,13 @@ function asphaltPane(p) {
     panel('asph-m', '4.2', 'Biên gộp PLC có giữ được khi giá nhựa đường tăng không?', [gmChart(ASP, 'Biên gộp PLC theo quý (%)', 'Số hợp nhất toàn doanh nghiệp, gồm dầu nhờn, hóa chất; chưa có số riêng mảng nhựa đường theo quý.'), revChart(ASP, 'Doanh thu thuần PLC theo quý (tỷ đồng)')]));
 }
 function glassPane(p) {
+  block('xd-65')?.remove(); // 03/12/2026 (người dùng): bỏ bảng 5.1 "VGC: kính, gạch, sứ, kế hoạch, kết quả 6T/2026" cùng nhóm Đầu vào · Công suất
   p.append(kpiTiles([kIip(), kRev(GLS, 'Doanh thu quý VGC', '?section=glass&g=glass-eff#mt2'), kGm(GLS, 'Biên gộp VGC (hợp nhất)', '?section=glass&g=glass-eff#mt2')]) || '',
-    flow([['xd-st-glass-cap', 'Đầu vào', 'Công suất'], ['xd-st-glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'], ['xd-st-glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC']]),
-    stage('glass-cap', 'Đầu vào', 'Công suất'),
-    panel('glass-c', '5.1', 'VGC có công suất, kế hoạch và kết quả thế nào?', take('xd-65')),
+    flow([['xd-st-glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'], ['xd-st-glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC']]),
     stage('glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'),
-    panel('glass-s', '5.2', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
+    panel('glass-s', '5.1', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
-    panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
+    panel('glass-e', '5.2', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
 }
 // Chính sách (sub-tab cuối): văn bản theo nhóm khâu từ data/construction/hub.json; trang Xây dựng: giao vốn, đấu thầu & PPP.
 function policyPane(p) {
