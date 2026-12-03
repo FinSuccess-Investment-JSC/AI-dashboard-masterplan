@@ -204,13 +204,16 @@
 
   /* ---- Chart 7: thủy văn + sản lượng ngày ---- */
   function chart7(out) {
-    const dp = selPlants().filter(p => D.daily[p]); if (!dp.length) return;
+    const dp = selPlants().filter(p => D.daily[p] || D.hyd?.[p]); if (!dp.length) return;
     if (!dp.includes(st.hy)) st.hy = dp[0];
+    const modes = [...(D.daily[st.hy] ? [['day', 'Theo ngày']] : []), ...(D.hyd?.[st.hy] ? [['month', 'Theo tháng']] : [])];
+    if (!modes.some(x => x[0] === st.hyMode)) st.hyMode = modes[0][0];
+    if (st.hyMode === 'month') return chart7m(out, dp, modes);
     const d = D.daily[st.hy], N = Math.min(st.hyN, d.gen.length), a = d.gen.length - N, dates = [], t0 = new Date(d.from + 'T00:00:00');
     for (let i = a; i < d.gen.length; i++) dates.push(new Date(t0.getTime() + i * 864e5).toISOString().slice(0, 10));
     const sl = arr => arr ? arr.slice(a) : null, gen = sl(d.gen);
     const ma7 = gen.map((_, i) => { const w = gen.slice(Math.max(0, i - 6), i + 1); return w.length === 7 && w.every(fin) ? w.reduce((s, v) => s + v, 0) / 7 : null; });
-    const c = card('Thủy văn và sản lượng phát điện theo ngày', 'trên: mực nước và lưu lượng · dưới: sản lượng ngày', [pills(dp.map(p => [p, pl(p).name]), k => k === st.hy, k => { st.hy = k; }, 'Nhà máy'), pills([[90, '90 ngày'], [180, '180 ngày'], [365, '1 năm'], [760, 'Tất cả']], k => k === st.hyN, k => { st.hyN = k; }, 'Khoảng')]);
+    const c = card('Thủy văn và sản lượng phát điện theo ngày', 'trên: mực nước và lưu lượng · dưới: sản lượng ngày', [pills(dp.map(p => [p, pl(p).name]), k => k === st.hy, k => { st.hy = k; }, 'Nhà máy'), ...(modes.length > 1 ? [pills(modes, k => k === st.hyMode, k => { st.hyMode = k; }, 'Chế độ')] : []), pills([[90, '90 ngày'], [180, '180 ngày'], [365, '1 năm'], [760, 'Tất cả']], k => k === st.hyN, k => { st.hyN = k; }, 'Khoảng')]);
     const top = [];
     if (d.inflow) top.push({label: 'Lưu lượng nước về hồ (m³/s)', data: sl(d.inflow), borderColor: '#2E8B8B', backgroundColor: '#2E8B8B', yAxisID: 'y', pointRadius: 0, borderWidth: 1.6, spanGaps: false});
     if (d.discharge) top.push({label: 'Lưu lượng xả (m³/s)', data: sl(d.discharge), borderColor: '#C98A00', backgroundColor: '#C98A00', yAxisID: 'y', pointRadius: 0, borderWidth: 1.2, spanGaps: false});
@@ -224,6 +227,24 @@
     const o2 = base({scales: {x: scaleX({}), y: scaleY('GWh/ngày', {beginAtZero: true})}}); o2.plugins.tooltip.callbacks.label = i => `${i.dataset.label}: ${nf(i.parsed.y, 2)} GWh`;
     mk(canvas(c, 220), {type: 'bar', data: {labels: lab, datasets: [{label: 'Sản lượng ngày (GWh)', data: gen, backgroundColor: 'rgba(41,56,168,.55)', order: 2}, {type: 'line', label: 'Trung bình 7 ngày', data: ma7, borderColor: '#861C52', backgroundColor: '#861C52', pointRadius: 0, borderWidth: 2, order: 1, spanGaps: false}]}, options: o2});
     c.note.textContent = srcLine() + ' Chỉ vẽ ngày có số; ngày chưa công bố để trống. Lưu lượng nước về hồ không đồng nghĩa nước đi qua turbine.'; out.push(c.el);
+  }
+
+  function chart7m(out, dp, modes) {
+    const h = D.hyd[st.hy], ks = Object.keys(h.m).slice(-(st.hyM || 36));
+    const c = card('Thủy văn và sản lượng phát điện theo tháng', 'trên: mực nước hồ, nước về và xả (bình quân tháng) · dưới: sản lượng tháng', [pills(dp.map(p => [p, pl(p).name]), k => k === st.hy, k => { st.hy = k; }, 'Nhà máy'),
+      ...(modes.length > 1 ? [pills(modes, k => k === st.hyMode, k => { st.hyMode = k; }, 'Chế độ')] : []), pills([[12, '12 tháng'], [24, '24 tháng'], [36, '36 tháng'], [0, 'Tất cả']], k => k === (st.hyM ?? 36), k => { st.hyM = k; }, 'Khoảng')]);
+    const lab = ks.map(k => label('m', k)), top = [];
+    top.push({label: 'Nước về hồ (m³/s)', data: ks.map(k => h.m[k][1]), borderColor: '#2E8B8B', backgroundColor: '#2E8B8B', yAxisID: 'y', pointRadius: 2, borderWidth: 2, tension: .2, spanGaps: false});
+    if (ks.some(k => fin(h.m[k][2]) && h.m[k][2] > 0)) top.push({label: 'Lưu lượng xả (m³/s)', data: ks.map(k => h.m[k][2]), borderColor: '#C98A00', backgroundColor: '#C98A00', yAxisID: 'y', pointRadius: 2, borderWidth: 1.6, tension: .2, spanGaps: false});
+    top.push({label: 'Mực nước hồ (m)', data: ks.map(k => h.m[k][0]), borderColor: '#1D2678', backgroundColor: '#1D2678', yAxisID: 'y2', pointRadius: 2, borderWidth: 2, tension: .2, spanGaps: false});
+    const o = base({scales: {x: scaleX({}), y: scaleY('m³/s', {beginAtZero: true}), y2: scaleY('m', {position: 'right', grid: {drawOnChartArea: false}})}}); o.plugins.tooltip.callbacks.label = i => `${i.dataset.label}: ${nf(i.parsed.y, 1)}`;
+    mk(canvas(c, 240), {type: 'line', data: {labels: lab, datasets: top}, options: o});
+    const gen = ks.map(k => { const v = get(st.hy, 'm', k); return v ? v[0] : null; });
+    if (gen.some(fin)) {
+      const o2 = base({scales: {x: scaleX({}), y: scaleY('GWh', {beginAtZero: true})}}); o2.plugins.tooltip.callbacks.label = i => `${i.dataset.label}: ${nf(i.parsed.y, 1)} GWh`;
+      mk(canvas(c, 200), {type: 'bar', data: {labels: lab, datasets: [{label: 'Sản lượng tháng (GWh)', data: gen, backgroundColor: ks.map(k => { const v = get(st.hy, 'm', k); return v && v[1] ? 'rgba(41,56,168,.35)' : 'rgba(41,56,168,.7)'; }), borderRadius: 2}]}, options: o2});
+    } else c.body.append(el('p', 'phm-foot', 'Nhà máy này chưa có sản lượng theo tháng.'));
+    c.note.textContent = `Nguồn: mực nước, nước về, xả theo số liệu EVN (hồ ${h.reservoir}, một quan sát 00h mỗi ngày, bình quân tháng; chỉ tháng có từ 20 ngày); ${srcLine().replace(/^Nguồn: /, 'sản lượng: ')} Lưu lượng nước về hồ không đồng nghĩa nước đi qua turbine.`; out.push(c.el);
   }
 
   /* ---- Chart 8: doanh thu & giá bán ---- */

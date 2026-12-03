@@ -182,6 +182,20 @@ def main():
                 out['series'][pid] = {'m': m, 'q': {}, 'y': {}}
                 shown.append(pid)
             out['companies'].append({'code': 'PGV', 'name': 'EVNGENCO3 – phần thủy điện (PGV)', 'plants': shown, 'last': c['months'][-1] + '-28'})
+    # Mực nước, nước về hồ, xả (bình quân tháng) lấy lại từ dữ liệu EVN đã có trong Dashboard (data/hydro-reservoirs.js, Reservoir Monitor) cho nhà máy khớp đúng tên hồ
+    evn = ROOT / 'data' / 'hydro-reservoirs.js'
+    if evn.exists():
+        txt0 = evn.read_text(encoding='utf-8')
+        rows = json.loads(txt0[txt0.index('=') + 1:].rstrip().rstrip(';'))['monthly']
+        MAP = {'sbh-ba-ha': 'Sông Ba Hạ', 'vsh-song-hinh': 'Sông Hinh', 'vsh-thuong-kon-tum': 'Thượng Kon Tum', 'pgv-buonkuop': 'Buôn Kuốp',
+               'avc-a-vuong': 'A Vương', 'tbc-thac-ba': 'Thác Bà', 'vpd-khe-bo': 'Khe Bố'}
+        out['hyd'] = {}
+        for pid, rname in MAP.items():
+            if pid not in out['plants']:
+                continue
+            m = {r['month']: [r.get('level'), r.get('inflow'), r.get('spill'), r.get('level_n')] for r in rows if r['reservoir'] == rname and r.get('days', 0) >= 20}
+            if m:
+                out['hyd'][pid] = {'reservoir': rname, 'm': dict(sorted(m.items()))}
     out['notes'] = {'PGV': 'Công ty liên kết (VSH, TBC, S3A) của PGV đã gồm sản lượng VSH: không cộng với VSH.'}
     out['as_of'] = last
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
