@@ -82,6 +82,14 @@ class BotDataTest(unittest.TestCase):
             for lng, lat in pts:
                 self.assertTrue(BBOX[0] <= lat <= BBOX[2] and BBOX[1] <= lng <= BBOX[3], g['name'])
 
+    def test_gantt_dates(self):
+        for g in self.d.get('gantt', []):
+            self.assertIn(g['p'], self.pids)
+            ys = [int(str(v)[:4]) for k in ('build', 'op') for v in (g.get(k) or {}).values() if isinstance(v, str)]
+            self.assertTrue(ys and all(2000 <= y <= 2100 for y in ys), g['p'])
+            if g['op'].get('start') and g['op'].get('end'):
+                self.assertLess(int(g['op']['start'][:4]), int(g['op']['end'][:4]), g['p'])
+
     def test_sources_referenced_exist(self):
         for p in self.d['projects']:
             for k, m in p['m'].items():

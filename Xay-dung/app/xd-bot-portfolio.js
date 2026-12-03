@@ -124,9 +124,7 @@ XdBot.register('concession', 30, X => {
   const s = sec('4.3', 'Thời hạn khai thác BOT');
   const c1 = card('Thời hạn khai thác theo dự án'); c1.classList.add('xb-wide');
   const bar = el('div', 'xb-bar2'); const body = el('div'); c1.append(bar, body);
-  const c2 = card('Quy mô tài sản theo thời hạn khai thác còn lại'); c2.classList.add('xb-wide');
-  const body2 = el('div'); c2.append(body2);
-  s.append(c1, c2);
+  s.append(c1);
   let sortKey = 'rem';
   const ND = H.parseT;
   function term(p) {
@@ -174,30 +172,7 @@ XdBot.register('concession', 30, X => {
     const sub = c1.querySelector('.chart-sub') || c1.querySelector('.chart-title').after(el('div', 'chart-sub', '')) || c1.querySelector('.chart-sub');
     (c1.querySelector('.chart-sub') || sub) && (c1.querySelector('.chart-sub').textContent = `Trục ngang theo năm; mỗi hàng một dự án. Thời hạn lấy theo nguồn ghi ở chú giải; thông tin chỉ có năm thì không tự thêm ngày, tháng · ${rows.length}/${L.length} dự án có đủ mốc`);
   }
-  function draw2() {
-    const L = scope(), ry = H.revYear(L);
-    const pts = L.map(p => ({p, t: term(p), rev: H.revOf(p, ry)})).filter(r => r.t && r.t.b.dec > NOW_Y && fin(r.rev) && fin(r.p.inv));
-    body2.replaceChildren();
-    if (pts.length < 2) { c2.hidden = true; return; } c2.hidden = false;
-    c2.querySelector('.chart-sub')?.remove();
-    c2.querySelector('.chart-title').after(el('div', 'chart-sub', `Trục X: số năm thu phí còn lại · Trục Y: doanh thu thu phí năm ${ry} (tỷ đồng) · kích thước: tổng mức đầu tư · ${pts.length}/${L.length} dự án có đủ dữ liệu`));
-    const W = 1000, Hh = 360, ml = 60, mr = 20, mt = 16, mb = 40;
-    const xmax = Math.max(...pts.map(r => r.t.rem)) * 1.08 || 1, ymax = Math.max(...pts.map(r => r.rev)) * 1.12 || 1, imax = Math.max(...pts.map(r => r.p.inv));
-    const sx = v => ml + v / xmax * (W - ml - mr), sy = v => Hh - mb - v / ymax * (Hh - mb - mt), rr = v => 6 + Math.sqrt(v / imax) * 26;
-    const xt = []; for (let v = 0; v <= xmax; v += xmax > 25 ? 5 : 2) xt.push(v);
-    const yt = []; const ys = (() => { const m = ymax, mag = Math.pow(10, Math.floor(Math.log10(m / 4))); return [1, 2, 5, 10].map(k => k * mag).find(k => m / k <= 6) || mag * 10; })(); for (let v = 0; v <= ymax; v += ys) yt.push(v);
-    const multi = true;
-    body2.innerHTML = `<svg class="xb-svg" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Doanh thu thu phí so với thời hạn khai thác còn lại">
-      ${xt.map(v => `<line x1="${sx(v)}" x2="${sx(v)}" y1="${mt}" y2="${Hh - mb}" class="xb-g-grid"/><text x="${sx(v)}" y="${Hh - mb + 16}" text-anchor="middle" class="xb-g-ax">${nf(v, 0)}</text>`).join('')}
-      ${yt.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${sy(v)}" y2="${sy(v)}" class="xb-g-grid"/><text x="${ml - 6}" y="${sy(v) + 3}" text-anchor="end" class="xb-g-ax">${nf(v, 0)}</text>`).join('')}
-      <text x="${(ml + W - mr) / 2}" y="${Hh - 4}" text-anchor="middle" class="xb-g-ax">Số năm thu phí còn lại</text>
-      <text transform="translate(12 ${(mt + Hh - mb) / 2}) rotate(-90)" text-anchor="middle" class="xb-g-ax">Doanh thu thu phí (tỷ đồng)</text>
-      ${pts.sort((a, b) => b.p.inv - a.p.inv).map(r => `<circle cx="${sx(r.t.rem).toFixed(1)}" cy="${sy(r.rev).toFixed(1)}" r="${rr(r.p.inv).toFixed(1)}" fill="${H.coColor(r.p)}" fill-opacity=".62" stroke="${H.coColor(r.p)}" stroke-width="1.5" class="xb-bub${S.sel === r.p.id ? ' sel' : ''}" data-pid="${esc(r.p.id)}" tabindex="0" role="button" aria-label="${esc(r.p.name)}" data-xbtip="${esc(`<b>${esc(r.p.name)}</b>${tipRows([['Còn lại', nf(r.t.rem, 1) + ' năm'], ['Doanh thu thu phí ' + ry, nf(r.rev, 1) + ' tỷ đồng'], ['Tổng mức đầu tư', nf(r.p.inv, 0) + ' tỷ đồng (toàn dự án)'], ['Doanh nghiệp', X.owners(r.p).map(o => o.t).join(', ')]])}`)}"/>`).join('')}
-      </svg><div class="xb-leg">${[...new Set(pts.map(r => X.owners(r.p)[0] && X.owners(r.p)[0].t).filter(Boolean))].map(t => `<span><i style="background:${colorOf(t)}"></i>${esc(t)}</span>`).join('')}</div>`;
-    body2.querySelector('svg').addEventListener('click', e => { const g = e.target.closest('[data-pid]'); if (g) X.openPanel(g.dataset.pid, 'overview'); });
-    caption(body2, 'Mỗi bóng một dự án, màu theo doanh nghiệp niêm yết sở hữu chính; chỉ gồm dự án đang khai thác có đủ doanh thu, tổng mức đầu tư và thời hạn kết thúc thu phí.');
-  }
-  onChange(() => { draw1(); draw2(); }); draw1(); draw2();
+  onChange(draw1); draw1();
   return s;
 });
 })();
