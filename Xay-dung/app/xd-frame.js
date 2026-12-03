@@ -36,11 +36,11 @@ const PAGES = {contractor: 'Xay-dung/', materials: 'Vat-lieu-xay-dung/'};
 const GONE = 'publicbot';
 const goneHref = h => { try { const u = new URL(h, location.href); return HOME[u.searchParams.get('section')] === GONE || GROUP_HOME[u.searchParams.get('m')] === GONE; } catch (e) { return false; } };
 // 28/11/2026: Chính sách (giao vốn, đấu thầu) về trang Xây dựng; VLXD thêm 01 Toàn ngành.
-const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', policy: 'contractor', industry: 'materials', cement: 'materials', stone: 'materials', asphalt: 'materials', glass: 'materials', public: 'publicbot', projects: 'publicbot', bot: 'publicbot'};
+const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', policy: 'contractor', industry: 'materials', cement: 'materials', stone: 'materials', asphalt: 'materials', glass: 'materials', public: 'publicbot', projects: 'publicbot', bot: 'contractor'};
 const GROUP_HOME = {civil: 'contractor', infra: 'contractor', materials: 'materials', bot: 'publicbot'};
 const CFG = {
   contractor: {name: 'Xây dựng', full: 'xây dựng', groups: ['civil', 'infra'], brief: ['gdp', 'cred', 'disb', 'basket'], models: [0, 1],
-    mt2: [['market', 'Toàn thị trường'], ['civil', 'Dân dụng & nhà xưởng'], ['infra', 'Thi công hạ tầng'], ['policy', 'Chính sách']], policyGroups: ['capital', 'bidding'],
+    mt2: [['market', 'Toàn thị trường'], ['civil', 'Dân dụng & nhà xưởng'], ['infra', 'Thi công hạ tầng'], ['bot', 'Đầu tư & khai thác BOT'], ['policy', 'Chính sách']], policyGroups: ['capital', 'bidding'],
     topics: ['contractor-cash', 'rail-airport'], seg: ['Dân dụng & nhà xưởng', 'Thi công hạ tầng'],
     ov: 'Nhà thầu dân dụng, nhà xưởng (CTD, HBC) và nhà thầu hạ tầng (VCG, FCN, DPG, C4G, LCG). Vật liệu ở dashboard <a href="../Vat-lieu-xay-dung/">VLXD</a>, thép ở <a href="../Thep/">Thép</a>.'},
   materials: {name: 'Vật liệu xây dựng', full: 'vật liệu xây dựng', groups: ['materials'], brief: ['cem', 'coal', 'asph', 'stone'], models: [3],
@@ -515,6 +515,9 @@ function infraPane(p) {
     stage('infra-out', 'Đầu ra', 'Tiền thu từ chủ đầu tư'),
     panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', recvChart(INF)));
 }
+// 03/12/2026 (người dùng): tab 04 Đầu tư & khai thác BOT của trang Xây dựng là BOT Infrastructure Monitor (xd-bot*.js, data/bot-data.js);
+// trang Đầu tư công & BOT cũ (variant publicbot) giữ botPane.
+function botTabPane(p) { if (VAR === 'contractor' && window.XdBot && window.BOT_DATA) { XdBot.mount(p); return; } botPane(p); }
 function botPane(p) {
   p.append(stage('bot-toll', 'Khâu 1', 'Vận hành, thu phí'),
     panel('bot-t', '3.1', 'Doanh thu thu phí và lưu lượng trạm thay đổi thế nào?', take('xd-70')),
@@ -798,7 +801,7 @@ function build() {
   // Nội dung từng tab con (mỗi phần riêng try để một lỗi không làm mất cả trang)
   const run = (name, fn) => { try { fn(); } catch (e) { LOG(name + ':' + e.message); console.error(e); } };
   run('map', () => mapPane(T1.P.map)); run('model', () => modelPane(T1.P.model, p1)); run('forward', () => forwardPane(T1.P.forward));
-  const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane};
+  const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botTabPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane};
   T2.keys.forEach(k => run(k, () => PANES[k](T2.P[k])));
   run('companies', () => companiesPane(T14.P.companies));
   // Số mục theo vị trí tab con của trang này (2.1, 2.2 …).
