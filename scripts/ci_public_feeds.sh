@@ -30,6 +30,10 @@ python scripts/build_sector_public.py
 # Pharmaceutical Market Monitor (03/12/2026): World Bank + UN Comtrade (tải thêm theo năm, đã có thì bỏ qua) rồi dựng data/pharma-market.js từ NSO, Hải quan đã tải ở trên
 python scripts/fetch_pharma_market.py || true
 python scripts/build_pharma_market.py || true
+# Nhà thuốc & dịch vụ y tế (03/12/2026): World Bank giường, bác sĩ rồi dựng data/pharma-care.js từ số chép tay trong data/pharma/care/
+python scripts/fetch_pharma_care.py || true
+python scripts/fetch_vaccine_prices.py || true
+python scripts/build_pharma_care.py || true
 # Xe máy (03/12/2026): VAMM quý (vamm.vn), Honda Việt Nam tháng; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
 python scripts/fetch_motorcycle.py || true
 python scripts/build_motorcycle.py || true

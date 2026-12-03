@@ -1,6 +1,6 @@
 /* Dược & y tế · khung 4 tab theo trang Điện (28/11/2026, người dùng: "tham khảo theo cách tổ chức thông tin theo ngành điện").
    Tab lớn: Tổng quan ngành (00 Bản đồ ngành · 01 Chuỗi giá trị theo mô hình · 02 Triển vọng)
-          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & bệnh viện · 05 Chính sách — buildPicture(), cây PICT;
+          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & dịch vụ y tế · 05 Chính sách — buildPicture(), cây PICT;
             như Điện chia theo loại nguồn và để Chính sách là sub-tab cuối)
           · Tài chính ngành (#mt14: 01 Tổng quan ngành = app/pharma-finance.js · 02 So sánh doanh nghiệp) · Chủ đề nóng.
    Engine chép từ Thep/app/steel-frame.js (28/11/2026) ← Cang-bien/app/port-frame.js ← Dau-khi/app/oil-frame.js.
@@ -49,14 +49,10 @@ const PICT = [
     {stage: 'out'},
     {q: 'Doanh nghiệp niêm yết trúng thầu bao nhiêu mỗi quý?', id: 'duoc-q-tender-co', take: ['duoc-14']},
   ]},
-  {k: 'care', t: 'Nhà thuốc & bệnh viện', goal: 'Chi tiêu y tế → mạng lưới nhà thuốc, bệnh viện → doanh thu, lợi nhuận dịch vụ y tế.', asof: [() => gdpAsOf()],
-   kpis: ['spk-gdp', 'spk-lc', 'spk-pop65'], flow: [['in', 'Đầu vào', 'Thuốc thành phẩm, chi tiêu y tế'], ['prod', 'Sản xuất', 'Mạng lưới nhà thuốc, bệnh viện'], ['out', 'Đầu ra', 'Doanh thu, lợi nhuận dịch vụ y tế']], items: [
-    {stage: 'in'},
-    {q: 'Chi tiêu cho y tế đang tăng nhanh hay chậm lại?', id: 'duoc-q-gdp', take: ['duoc-21']},
-    {stage: 'prod'},
-    {q: 'Long Châu mở thêm bao nhiêu nhà thuốc và trung tâm tiêm chủng?', id: 'duoc-q-lc', take: ['duoc-20']},
-    {stage: 'out'},
-    {q: 'Bệnh viện tư mở rộng: doanh thu tăng, lợi nhuận ra sao?', id: 'duoc-q-tnh', take: ['duoc-22']},
+  /* 03/12/2026: làm lại thành "Nhà thuốc & dịch vụ y tế": 4.1 Nhu cầu · 4.2 Bán lẻ dược · 4.3 Tiêm chủng · 4.4 Bệnh viện, mỗi mục đi từ quy mô → hiệu suất → doanh thu → lợi nhuận → vốn.
+     Nội dung do app/pharma-care.js dựng vào #pharma-care (số từ data/pharma-care.js); bỏ khung Đầu vào–Sản xuất–Đầu ra và chart TNH so kế hoạch (duoc-22). */
+  {k: 'care', t: 'Nhà thuốc & dịch vụ y tế', goal: 'Nhu cầu chăm sóc sức khỏe, bán lẻ dược, tiêm chủng và bệnh viện: quy mô, hiệu suất vận hành, doanh thu, lợi nhuận và hiệu quả sử dụng vốn.', asof: [() => careAsOf()], items: [
+    {raw: '#pharma-care'},
   ]},
   {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu thuốc, BHYT và pháp lý đăng ký, kinh doanh thuốc: chính sách đánh vào doanh thu và biên của nhà sản xuất, nhà thuốc.', asof: [() => policyAsOf()], items: [
     {raw: '#pharma-policy'},
@@ -79,6 +75,8 @@ const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) re
 const prodAsOf = () => { const P = window.PHARMA_PRODUCTION; if (!P) return null; const m = id => { const d = P.series?.[id]?.coverage?.to; return d ? 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4) : null; };
   const q = P.financial?.coverage?.to; return ['nhập khẩu nguyên liệu ' + m('import_api'), 'IIP ' + m('iip_yoy'), q ? 'BCTC Q' + q.slice(-1) + '/' + q.slice(0, 4) : null].filter(x => !/null/.test(String(x)) && x).join(' · '); };
 const tenderAsOf = () => { const c = window.PHARMA_EXTRA?.dav_tenders?.coverage; return c?.to ? 'kết quả thầu ' + dmy(c.to) : null; };
+const careAsOf = () => { const C = window.PHARMA_CARE; if (!C) return null; const ps = [...C.pharmacy.network, ...C.vaccination.centers].map(r => r.period).filter(p => /^\d{4}Q\d$/.test(p)).sort(), q = ps.at(-1);
+  return q ? 'số nhà thuốc, trung tâm tiêm chủng Q' + q.slice(5) + '/' + q.slice(0, 4) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
 const policyAsOf = () => { const today = new Date().toISOString().slice(0, 10);
   const ds = (window.PHARMA_POLICY?.modules?.['1.1']?.chart?.items || []).map(x => x.date).filter(d => d <= today).sort();
