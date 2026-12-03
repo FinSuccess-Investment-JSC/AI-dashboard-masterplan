@@ -64,9 +64,9 @@ Sinh tự động bởi scripts/hydro/coverage_report.py. Số kỳ thiếu = k�
 | SBA | NMTĐ Khe Diên | sba | day | generated | 2011-01-01 | 2026-12-02 | 5812 | 3 | — | có | — |
 | SBA | NMTĐ Khe Diên | sba | month | generated | 2011-01-01 | 2026-12-01 | 192 | 0 | — | có | — |
 | SBA | NMTĐ Khe Diên | sba | year | generated | 2011-01-01 | 2026-01-01 | 16 | 0 | — | có | — |
-| SBA | NMTĐ Krông H'Năng | sba | day | generated | 2011-01-02 | 2026-12-02 | 5810 | 4 | — | có | — |
-| SBA | NMTĐ Krông H'Năng | sba | month | generated | 2011-01-01 | 2026-12-01 | 192 | 0 | — | có | — |
-| SBA | NMTĐ Krông H'Năng | sba | year | generated | 2011-01-01 | 2026-01-01 | 16 | 0 | — | có | — |
+| SBA | NMTĐ Krông H'Năng | sba | day | commercial | 2011-01-02 | 2026-12-02 | 5810 | 4 | — | có | — |
+| SBA | NMTĐ Krông H'Năng | sba | month | commercial | 2011-01-01 | 2026-12-01 | 192 | 0 | — | có | — |
+| SBA | NMTĐ Krông H'Năng | sba | year | commercial | 2011-01-01 | 2026-01-01 | 16 | 0 | — | có | — |
 | SBH | Thủy điện Sông Ba Hạ | sbh | day | generated | 2017-06-01 | 2026-12-02 | 3304 | 168 | — | có | — |
 | SBH | Thủy điện Sông Ba Hạ | sbh | month | generated | 2017-01-01 | 2026-12-01 | 116 | 4 | — | có | — |
 | SBH | Thủy điện Sông Ba Hạ | sbh | quarter | generated | 2017-07-01 | 2026-10-01 | 35 | 3 | — | có | — |
