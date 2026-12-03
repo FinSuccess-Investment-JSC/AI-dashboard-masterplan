@@ -12,7 +12,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
-<script src="app/chart-types.js?v=ae396dfd6051"></script>
+<script src="app/chart-types.js?v=e02a4ca8a12b"></script>
 <script src="../data/daily-data.js?v=d0a12796739b" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
@@ -23,8 +23,8 @@
 <script src="../data/plastic-prices.js?v=dd4863125b49" defer></script>
 <script src="app/sector-visuals.js?v=03ffbb5e1454" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
-<script src="app/plastic-config.js?v=d502b5b2fb97" defer></script>
-<script src="app/pkg-dashboard.js?v=df3a1bb204b9" defer></script>
+<script src="app/plastic-config.js?v=5dcbb666e011" defer></script>
+<script src="app/pkg-dashboard.js?v=9f2f7bd35ae8" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -58,8 +58,8 @@
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/pkg-frame.js?v=e56237c4d90f" defer></script>
-<link rel="stylesheet" href="app/pkg-frame.css?v=ad5a662db598">
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261202-nong-nghiep-chuoi-selector-2"></script>
+<link rel="stylesheet" href="app/pkg-frame.css?v=aed19e01c1ac">
+<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-nhua-du-bao-pie"></script>
 <script src="../data/site-nav.js?v=2c124209b0fe"></script>
 <script src="app/site-sidebar.js?v=a61b8f9296de"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -83,7 +83,6 @@
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="plastic" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=a22e22dce5ad">
 <style>
-  #pane-mt2 .pp-kpis,
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
@@ -121,7 +120,11 @@
       <div class="kpi"><div class="label">Giá hạt nhựa (PPI Mỹ)</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-resin"></div></div>
       <div class="kpi"><div class="label">Dầu Brent</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-brent"></div></div>
       <div class="kpi"><div class="label">Xuất khẩu sản phẩm nhựa</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-ex"></div></div>
-      <div class="kpi"><div class="label">Nhập khẩu hạt nhựa</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-im"></div></div>
+      <div class="kpi"><div class="label">Khí Henry Hub</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-hh"></div></div>
+      <div class="kpi"><div class="label">Xuất khẩu túi nhựa</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-bag"></div></div>
+      <div class="kpi"><div class="label">Tái chế bắt buộc: PET cứng</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-law1"></div></div>
+      <div class="kpi"><div class="label">Tái chế bắt buộc: HDPE, LDPE, PP, PS cứng</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-law2"></div></div>
+      <div class="kpi"><div class="label">Thuế nhập khẩu ưu đãi: HDPE, LLDPE</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-law3"></div></div>
     </section>
     <!-- research-layout.js dựng lưới giá vào #supply-world / #supply-vietnam (khung chung của gói); để rỗng -->
     <div class="supply-pane" id="supply-world"></div><div class="supply-pane" id="supply-vietnam"></div>
@@ -154,7 +157,7 @@
       </div>
       <div class="card" data-block-id="nh-21" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Dự báo giá hạt nhựa HDPE, PP, PVC</div>
-        <div class="chart-sub">USD/tấn · bình quân năm</div>
+        <div class="chart-sub">USD/tấn · bình quân năm · nét đứt, nền xanh: dự báo 2025F – 2030F</div>
         <div id="chNhFcst"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-nh-fcst"></table></div></details>
       </div>
