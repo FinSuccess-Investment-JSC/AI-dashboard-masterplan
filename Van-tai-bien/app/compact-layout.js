@@ -92,9 +92,10 @@
     nav._clW = {key, w};
     return w;
   }
+  function unstick(tools) { tools.classList.remove('cl-sticky'); tools.style.top = ''; tools.style.removeProperty('margin-top'); tools.style.removeProperty('margin-bottom'); }
   function place(nav) {
     const tools = nav._clTools; if (!tools || !nav.offsetHeight) return;
-    if (matchMedia('(max-width:760px)').matches) { tools.style.top = ''; nav.style.paddingRight = ''; return; }
+    if (matchMedia('(max-width:760px)').matches) { unstick(tools); nav.style.paddingRight = ''; return; }
     // Hàng tab con dính (sticky): offsetTop khi đang dính là vị trí đã trượt xuống, bộ chọn Số kỳ từng rơi vào giữa nội dung (02/12/2026).
     // Đo vị trí gốc bằng cách tạm tắt sticky.
     // Hàng tab con luôn một hàng (tab Chính sách không rớt xuống dòng dưới): đủ chỗ cho bộ chọn Số kỳ cùng hàng thì để cùng hàng, không đủ thì xếp bộ chọn dưới hàng tab.
@@ -102,10 +103,13 @@
     const vt = [...nav.querySelectorAll('.tabbtn')].filter(b => b.getClientRects().length), nr0 = nav.getBoundingClientRect();
     const need = vt.length ? vt[vt.length - 1].getBoundingClientRect().right - nr0.left + nav.scrollLeft : 0, room = hostOf(nav).clientWidth - reserve(nav) - 16;
     const stack = need > room; nav.classList.toggle('cl-stack', stack);
-    if (stack) { tools.style.top = ''; return; }
-    const pos = nav.style.position; nav.style.position = 'static'; const natural = nav.offsetTop; nav.style.position = pos;
-    const top = Math.round(natural + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
-    if (tools.style.top !== top) tools.style.top = top;
+    if (stack) { unstick(tools); return; }
+    // Bộ chọn Số kỳ nằm cùng hàng và dính cùng hàng tab con (04/12/2026): sticky + margin âm để chồng lên đúng hàng tab.
+    const cs = getComputedStyle(nav), Hn = nav.offsetHeight, Ht = tools.offsetHeight, Mb = parseFloat(cs.marginBottom) || 0, off = (Hn - Ht) / 2;
+    tools.classList.add('cl-sticky');
+    tools.style.top = Math.round((parseFloat(cs.top) || 0) + off) + 'px';
+    tools.style.setProperty('margin-top', Math.round(off - Hn - Mb) + 'px', 'important');
+    tools.style.setProperty('margin-bottom', Math.round(off + Mb) + 'px', 'important');
     const pr = (reserve(nav) + 16) + 'px';
     if (nav.style.paddingRight !== pr) nav.style.setProperty('padding-right', pr, 'important');
   }
