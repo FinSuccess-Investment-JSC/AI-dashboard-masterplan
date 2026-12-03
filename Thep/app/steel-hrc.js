@@ -133,24 +133,7 @@ function priceChart(g) {
   draw();
 }
 
-/* ---------- 3.3.2 Chênh lệch giá chào nội địa − giá nhập khẩu CFR (cột quanh 0) ---------- */
-function premium(g) {
-  const PR = H.premium; if (!PR?.hpg?.length && !PR?.fhs?.length) return;
-  const {bar, body} = K.card(g, {title: 'Chênh lệch giá chào nội địa so với HRC nhập khẩu CFR', id: 'th-hrc-prem', src: 'SteelOrbis, báo chí (giá chào, giá tham chiếu CFR)', last: dmy((PR.hpg.at(-1) || PR.fhs.at(-1))[0]),
-    note: 'Chênh lệch = mức chào gần nhất trong tháng − bình quân các mức tham chiếu HRC nhập khẩu CFR Việt Nam trong cùng tháng. So với giá CFR chưa gồm thuế nhập khẩu và thuế chống bán phá giá (thiếu dữ liệu để tính giá nhập khẩu sau thuế theo từng xuất xứ, nhà sản xuất). Không phải spread nguyên liệu.'});
-  let who = PR.hpg?.length ? 'hpg' : 'fhs', years = 3;
-  const draw = () => {
-    let rows = PR[who] || []; if (years) { const last = rows.at(-1)?.[0]; if (last) { const y0 = (+last.slice(0, 4) - years) + last.slice(4); rows = rows.filter(r => r[0] > y0); } }
-    const opt = K.baseOpts('USD/tấn'); opt.plugins.legend.display = false;
-    opt.plugins.tooltip.callbacks = {title: x => dmy(rows[x[0].dataIndex][0]), label: x => { const r = rows[x.dataIndex]; return ['Chênh lệch: ' + (r[1] > 0 ? '+' : '') + K.nf(r[1], 0) + ' USD/tấn', 'Giá chào: ' + K.nf(r[2], 0), 'CFR bình quân tháng: ' + K.nf(r[3], 0) + ' (' + r[4] + ' mức)']; }, footer: () => 'Nguồn: SteelOrbis, báo chí'};
-    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: rows.map(r => 'T' + (+r[0].slice(5)) + '/' + r[0].slice(2, 4)), datasets: [{data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[1] >= 0 ? (who === 'hpg' ? HPG : FHS) : '#d1495b'), borderRadius: 2}]}, options: opt});
-  };
-  K.seg(bar, [['hpg', 'Hòa Phát'], ['fhs', 'Formosa']].filter(([k]) => PR[k]?.length), who, w => { who = w; draw(); });
-  K.seg(bar, [[1, '1N'], [3, '3N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
-  K.csvBtn(bar, 'hrc-premium', () => [['Tháng', 'Doanh nghiệp', 'Chênh lệch USD/tấn', 'Giá chào', 'CFR bình quân', 'Số mức CFR'], ...['hpg', 'fhs'].flatMap(k => (PR[k] || []).map(r => [r[0], k === 'hpg' ? 'Hòa Phát' : 'Formosa', r[1], r[2], r[3], r[4]]))]);
-  draw();
-}
-
+// 03/12/2026: bỏ chart chênh lệch giá chào nội địa − CFR (người dùng: không phải chỉ báo tốt).
 /* ---------- 3.4 Nhập khẩu theo nước (khi có số) ---------- */
 function importCharts(g) {
   const I = H.imports; if (!I) return;
@@ -238,7 +221,7 @@ function build(host) {
   const root = K.el('div', 'cn-wrap hrc-wrap'); host.append(root);
   kpis(root);
   let g = K.section(root, 'hrc-31', '3.1', 'Cân đối cung cầu HRC'); vsaSales(g); hpgSales(g); K.drop(g);
-  g = K.section(root, 'hrc-33', '3.3', 'Giá HRC và cạnh tranh với hàng nhập khẩu'); priceChart(g); premium(g); K.drop(g);
+  g = K.section(root, 'hrc-33', '3.3', 'Giá HRC và cạnh tranh với hàng nhập khẩu'); priceChart(g); K.drop(g);
   g = K.section(root, 'hrc-34', '3.4', 'Nhập khẩu HRC và dịch chuyển nguồn cung'); importCharts(g); netImports(g); mirrorChart(g); K.drop(g);
   g = K.section(root, 'hrc-35', '3.5', 'Nhu cầu HRC từ các ngành hạ nguồn'); usesMap(g); K.drop(g);
   // Hàng lẻ: card cuối chiếm cả hàng.
