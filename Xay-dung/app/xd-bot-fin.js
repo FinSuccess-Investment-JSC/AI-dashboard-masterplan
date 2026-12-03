@@ -72,7 +72,7 @@ XdBot.register('fin', 50, X => {
     if (!rows.length) { cGantt.hidden = true; return; } cGantt.hidden = false;
     setSub(cGantt, 'Trục ngang theo năm · thanh vàng: thi công · thanh xanh nét đứt: thời gian khai thác dự kiến (vòng đời kinh tế) · dự án chưa vận hành, không dự báo doanh thu');
     const all = rows.flatMap(r => [r.b0, r.b1, r.o0, r.o1].filter(Boolean).map(v => v.dec));
-    const lo = Math.floor(Math.min(...all, NOW_Y) - 1), hi = Math.ceil(Math.max(...all, NOW_Y) + 3);
+    const lo = Math.floor(Math.min(...all, NOW_Y) - 5), hi = Math.ceil(Math.max(...all, NOW_Y) + 3); // chừa chỗ bên trái cho nhãn ngày khởi công, không đè tên dự án
     const W = 1000, LW = 250, RW = 175, TW = W - LW - RW, RH = 62, TOP = 30, Hh = TOP + rows.length * RH + 6;
     const x = v => LW + (v - lo) / (hi - lo) * TW;
     const step = hi - lo > 22 ? 5 : 2, ticks = []; for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) ticks.push(y);
