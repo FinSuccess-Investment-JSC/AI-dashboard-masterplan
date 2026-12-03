@@ -83,22 +83,25 @@ const mlab = m => 'T' + Number(m.slice(5, 7)) + '/' + m.slice(2, 4);
 const qOf = m => m.slice(0, 4) + 'Q' + Math.ceil(Number(m.slice(5, 7)) / 3);
 const qlab = q => 'Q' + q.slice(5) + '/' + q.slice(0, 4);
 const prevYear = m => (Number(m.slice(0, 4)) - 1) + m.slice(4);
+/* Độ bao phủ so sánh được: số quyết định (cộng theo tháng) của hai kỳ lệch không quá 25% thì mới tính so cùng kỳ. */
+const decOf = ms => ms.reduce((a, m) => a + (T.uniq[m]?.dec || 0), 0);
+const comparable = (ms, pm) => { const a = decOf(ms), b = decOf(pm); return a > 0 && b > 0 && a / b >= 0.8 && a / b <= 1.25; };
 /* Chuỗi kỳ cho chế độ tháng / quý / năm: chỉ kỳ đủ tháng; năm chưa đủ gọi "kT/yyyy" (lũy kế từ T1) và chỉ so với cùng k tháng năm trước. */
 function periods(mode) {
   const out = [];
-  if (mode === 'm') fullMonths.forEach(m => out.push({key: m, label: mlab(m), months: [m], prev: fullSet.has(prevYear(m)) ? [prevYear(m)] : null}));
+  if (mode === 'm') fullMonths.forEach(m => out.push({key: m, label: mlab(m), months: [m], prev: fullSet.has(prevYear(m)) && comparable([m], [prevYear(m)]) ? [prevYear(m)] : null}));
   else if (mode === 'q') {
     const qs = [...new Set(fullMonths.map(qOf))].sort();
     qs.forEach(q => { const y = +q.slice(0, 4), k = +q.slice(5), ms = [1, 2, 3].map(i => y + '-' + String((k - 1) * 3 + i).padStart(2, '0'));
       if (!ms.every(m => fullSet.has(m))) return;
-      const pm = ms.map(prevYear); out.push({key: q, label: qlab(q), months: ms, prev: pm.every(m => fullSet.has(m)) ? pm : null}); });
+      const pm = ms.map(prevYear); out.push({key: q, label: qlab(q), months: ms, prev: pm.every(m => fullSet.has(m)) && comparable(ms, pm) ? pm : null}); });
   } else {
     [...new Set(fullMonths.map(m => m.slice(0, 4)))].sort().forEach(y => {
       const ms = fullMonths.filter(m => m.startsWith(y)); const k = ms.length;
       const contiguous = ms.every((m, i) => +m.slice(5) === i + 1) && ms[0].endsWith('-01');
       if (!contiguous || k < 3) return;
       const pm = ms.map(prevYear);
-      out.push({key: y, label: k === 12 ? y : k + 'T/' + y, months: ms, prev: pm.every(m => fullSet.has(m)) ? pm : null});
+      out.push({key: y, label: k === 12 ? y : k + 'T/' + y, months: ms, prev: pm.every(m => fullSet.has(m)) && comparable(ms, pm) ? pm : null});
     });
   }
   return out;
@@ -108,7 +111,7 @@ const PERS = [['m', 'Tháng'], ['q', 'Quý'], ['y', 'Năm']];
 const sumM = (src, ms, f) => ms.reduce((a, m) => a + Object.entries(src[m] || {}).reduce((b, [g, c]) => b + f(g, c), 0), 0);
 const pick = {val: (g, c) => c[0], vn: (g, c) => c[2], fx: (g, c) => c[0] - c[2], n: (g, c) => c[1]};
 const yoy = (a, b) => fin(a) && fin(b) && b > 0 ? (a / b - 1) * 100 : null;
-const covNote = () => 'Mẫu: các quyết định trúng thầu Cục Quản lý Dược đã công bố, theo ngày quyết định, từ ' + T.decision_date_min.split('-').reverse().join('/') + ' đến ' + T.decision_date_max.split('-').reverse().join('/') + '. ' + (partial.size ? 'Tháng ' + [...partial].map(mlab).join(', ') + ' chưa đủ ngày nên không vẽ. ' : '') + 'Giá trị là thành tiền theo công bố (chưa rõ gồm VAT hay không), không phải doanh thu của nhà thầu.';
+const covNote = () => 'Mẫu: các quyết định trúng thầu Cục Quản lý Dược đã công bố, theo ngày quyết định, từ ' + T.decision_date_min.split('-').reverse().join('/') + ' đến ' + T.decision_date_max.split('-').reverse().join('/') + '. ' + (partial.size ? 'Tháng ' + [...partial].map(mlab).join(', ') + ' chưa đủ ngày nên không vẽ. ' : '') + 'Đã bỏ dòng thành tiền 0, dòng trùng hoàn toàn và 46 dòng ≥ 5 tỷ đồng của trạm y tế / phòng khám khu vực (số lượng nhập nhầm, danh sách trong data/pharma/tender/coverage.json). Giá trị là thành tiền theo công bố (chưa rõ gồm VAT hay không), không phải doanh thu của nhà thầu.';
 
 /* ---------- KPI ---------- */
 function kpi(id, value, unit, sub, delta) {
@@ -140,7 +143,7 @@ function cardValue() {
   seg(card, 'Kỳ', PERS, st.p, k => { st.p = k; draw(); }); draw(); return card;
 }
 function cardYoy() {
-  const card = mkCard('duoc-t-315', 'Tăng trưởng giá trị trúng thầu so cùng kỳ', {info: 'Chỉ tính khi kỳ cùng kỳ năm trước đủ tháng trong mẫu đã tải; kỳ không so sánh được thì không vẽ. ' + covNote()});
+  const card = mkCard('duoc-t-315', 'Tăng trưởng giá trị trúng thầu so cùng kỳ', {info: 'Chỉ tính khi kỳ cùng kỳ năm trước đủ tháng và số quyết định công bố của hai kỳ lệch không quá 25%; kỳ không so sánh được thì không vẽ. Công bố của Cục QLD phụ thuộc tiến độ các cơ sở y tế gửi kết quả nên độ bao phủ từng tháng khác nhau. ' + covNote()});
   const st = {p: 'q'};
   const ok = mode => periods(mode).filter(p => p.prev);
   const draw = () => { const ps = ok(st.p); if (!ps.length) { card.host.textContent = ''; return; }

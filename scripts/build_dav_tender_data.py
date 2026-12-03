@@ -24,6 +24,9 @@ N_EXTRA = 8            # số doanh nghiệp chưa niêm yết mở rộng theo 
 PRICE_MIN_OBS = 12     # chỉ số giá: tối thiểu số quan sát cho một mặt hàng kỹ thuật
 
 
+PRIMARY = re.compile(r'^(Tyt|Pkđkkv|Pkdkkv|Điểm Y Tế|Trạm Y Tế|Phòng Khám|Pk )', re.I)
+
+
 def nfc(s):
     return re.sub(r'\s+', ' ', unicodedata.normalize('NFC', str(s or ''))).strip()
 
@@ -87,6 +90,7 @@ def main():
         sys.exit('không có dữ liệu')
     # ---------- làm sạch ----------
     stats = Counter()
+    anomalies = []
     seen_fp, rows = {}, []
     for rid in sorted(raw):
         r = raw[rid]
@@ -100,6 +104,9 @@ def main():
             stats['bad_value'] += 1; continue
         if tt == 0:
             stats['zero_value_line'] += 1; continue   # dòng số lượng 0 / thành tiền 0: không tính giá trị, số dòng, mặt hàng
+        # Cơ sở tuyến cơ sở (trạm y tế, phòng khám khu vực, điểm y tế) có dòng ≥ 5 tỷ: số lượng nhập nhầm (vd 100 triệu viên, 6 triệu lọ insulin)
+        if PRIMARY.match(nfc(r.get('bv'))) and tt >= 5e9:
+            stats['anomaly_primary_care_line'] += 1; anomalies.append({k: r.get(k) for k in ('id', 'qd', 'd', 'ten', 'bv', 'nt', 'sl', 'dg', 'tt')}); continue
         fp = (r.get('qd'), r.get('bv'), r.get('sdk'), r.get('ten'), r.get('nsx'), r.get('nt'), r.get('g'), r.get('qc'), r.get('dvt'), sl, dg, tt, r.get('hl'))
         if fp in seen_fp:
             stats['duplicate_line'] += 1; continue
@@ -192,7 +199,7 @@ def main():
     dmin, dmax = min(r['d'] for r in rows), max(r['d'] for r in rows)
     state = json.loads(F.STATE.read_text(encoding='utf-8')) if F.STATE.exists() else {}
     coverage = {'built': dt.datetime.now().astimezone().isoformat(timespec='seconds'), 'source_state': state,
-                'decision_date_min': dmin, 'decision_date_max': dmax, 'cleaning': dict(stats), 'by_month': cov,
+                'decision_date_min': dmin, 'decision_date_max': dmax, 'cleaning': dict(stats), 'excluded_anomalies': anomalies, 'by_month': cov,
                 'notes': ['Số gói thầu = số cặp (số quyết định, nhóm); nguồn không có mã gói/mã phần/lô.',
                           'Nguồn không có: ngày công bố, thời hạn hợp đồng, trạng thái hủy/điều chỉnh, VAT, mã hợp đồng.']}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -246,6 +253,8 @@ def main():
     last = max(r['d'] for r in rows); ly, lm = int(last[:4]), int(last[5:7])
     eom = (dt.date(ly + (lm == 12), lm % 12 + 1, 1) - dt.timedelta(days=1)).isoformat()
     partial_months = [last[:7]] if last < (dt.date.fromisoformat(eom) - dt.timedelta(days=2)).isoformat() else []
+    if not cutoff and dmin[8:10] > '05':
+        partial_months.insert(0, dmin[:7])         # tháng đầu dữ liệu bắt đầu giữa tháng
     data = {'partial_months': partial_months, 'hcg': hcgo, 'unit': 'triệu đồng', 'groups': GROUPS, 'months': mths, 'decision_date_min': dmin, 'decision_date_max': dmax,
             'tickers': {k: mapping['entities'][k]['name'] for k in TICKERS}, 'labels': labels,
             'total': total, 'uniq': uq, 'entities': entities, 'tops': topout, 'buyers': topbuy,
