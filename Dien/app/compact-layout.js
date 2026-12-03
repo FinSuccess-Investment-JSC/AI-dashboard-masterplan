@@ -73,6 +73,24 @@
       sel.dispatchEvent(new Event('change', {bubbles: true}));
     });
   }
+  // Chừa chỗ cho bộ công cụ theo tab con có dòng "Dữ liệu mới nhất" dài nhất, không đổi khi chuyển tab con:
+  // trước đây chừa theo tab con đang mở nên hàng tab xuống dòng khác nhau mỗi lần chuyển, trang nhảy (03/12/2026).
+  function reserve(nav) {
+    const tools = nav._clTools, at = tools.querySelector('.cl-asof'), per = tools.querySelector('.cl-period');
+    const texts = panesOf(nav).map(p => { const a = p.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof'); return a ? a.textContent.trim() : ''; });
+    const key = innerWidth + '|' + hostOf(nav).clientWidth + '|' + texts.join('|');
+    if (nav._clW && nav._clW.key === key) return nav._clW.w;
+    at.style.cssText = 'overflow:hidden;text-overflow:ellipsis;min-width:0'; per.style.flexShrink = '0'; tools.style.maxWidth = '';
+    const keepT = at.textContent, keepH = per.hidden; let w = 0;
+    per.hidden = false;
+    texts.forEach(t => { at.textContent = t; w = Math.max(w, tools.offsetWidth); });
+    at.textContent = keepT; per.hidden = keepH;
+    // Không chừa quá 40% bề ngang hàng tab: dòng ngày dữ liệu dài thì cắt "…", rê chuột xem đủ.
+    w = Math.min(w, Math.round(hostOf(nav).clientWidth * .4));
+    tools.style.maxWidth = w + 'px';
+    nav._clW = {key, w};
+    return w;
+  }
   function place(nav) {
     const tools = nav._clTools; if (!tools || !nav.offsetHeight) return;
     if (matchMedia('(max-width:760px)').matches) { tools.style.top = ''; nav.style.paddingRight = ''; return; }
@@ -81,7 +99,7 @@
     const pos = nav.style.position; nav.style.position = 'static'; const natural = nav.offsetTop; nav.style.position = pos;
     const top = Math.round(natural + (nav.offsetHeight - tools.offsetHeight) / 2) + 'px';
     if (tools.style.top !== top) tools.style.top = top;
-    const pr = (tools.offsetWidth + 16) + 'px';
+    const pr = (reserve(nav) + 16) + 'px';
     if (nav.style.paddingRight !== pr) nav.style.setProperty('padding-right', pr, 'important');
   }
   function syncTools(nav) {
@@ -90,7 +108,7 @@
     const pane = activePane(nav);
     const asof = pane && pane.querySelector(':scope > .pp-head .pp-asof, :scope > .ov-head .ov-asof');
     const at = tools.querySelector('.cl-asof'), atx = asof ? asof.textContent.trim() : '';
-    if (at.textContent !== atx) at.textContent = atx;
+    if (at.textContent !== atx) { at.textContent = atx; at.title = atx; }
     const has = !!(pane && pane.querySelector('.ct-switch select[data-ct-count]'));
     tools.querySelector('.cl-period').hidden = !has;
     if (pane) { pane.classList.toggle('cl-has-period', has); applyCount(pane); }
