@@ -69,7 +69,7 @@
 <script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
 </head>
 <!-- Dashboard Nông nghiệp Việt Nam (30/11/2026, đề bài "Prompt triển khai dashboard Nông nghiệp Việt Nam cho Finsuccess"), khung chuẩn Điện §42.
-     Trồng trọt là đối tượng chính; công tắc phạm vi Trồng trọt · Nông–lâm–thủy sản. Chăn nuôi, Cao su, Đường, Cá tra, Tôm, Phân bón, Sữa có dashboard riêng (drill-down).
+     Trồng trọt là đối tượng chính; công tắc phạm vi Trồng trọt · Nông–lâm–thủy sản. Chăn nuôi, Cao su, Đường, Phân bón, Sữa có dashboard riêng; thủy sản (Cá tra, Tôm) bỏ khỏi trang này 03/12/2026 (drill-down).
      app/agri.js dựng Tổng quan + Bức tranh ngành; app/agri-finance.js tab Tài chính ngành; app/peer-valuation.js 03 Định giá; app/agri-news.js Chủ đề nóng.
      Dữ liệu: data/agri-data.js (scripts/build_agri.py từ data/agri/seed-observations.csv + Pink Sheet, Hải quan, FAO, USDA, VNDirect). -->
 <body data-sector="agri">
@@ -117,7 +117,7 @@
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="price" aria-selected="false"><span>03</span>Giá &amp; đầu vào</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="trade" aria-selected="false"><span>04</span>Xuất nhập khẩu</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="balance" aria-selected="false"><span>05</span>Cung cầu &amp; mùa vụ</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="broad" aria-selected="false"><span>06</span>Chăn nuôi · thủy sản · lâm nghiệp</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="broad" aria-selected="false"><span>06</span>Chăn nuôi · lâm nghiệp</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>07</span>Chính sách</button>
       </div>
       <div class="pane-subpane pp-pane" id="nn-pp-all" data-sub="all">
@@ -136,7 +136,7 @@
         <header class="pp-head"><div><span class="pp-k">05</span><h2>Cung cầu &amp; mùa vụ</h2></div><span class="pp-asof" data-asof="balance"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="nn-pp-broad" data-sub="broad" hidden>
-        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chăn nuôi · thủy sản · lâm nghiệp</h2></div><span class="pp-asof" data-asof="broad"></span></header>
+        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chăn nuôi · lâm nghiệp</h2></div><span class="pp-asof" data-asof="broad"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="nn-pp-policy" data-sub="policy" hidden>
         <header class="pp-head"><div><span class="pp-k">07</span><h2>Chính sách</h2></div><span class="pp-asof" data-asof="policy"></span></header>
