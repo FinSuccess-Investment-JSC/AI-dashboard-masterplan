@@ -479,7 +479,8 @@ const SECTIONS = [
   ['coal', '03', 'Nhiệt điện than', 'Nhiệt điện than', 'Giá than → sản lượng nhiệt điện than → giá bán so với chi phí nhiên liệu.'],
   ['gas', '04', 'Nhiệt điện khí', 'Nhiệt điện khí & LNG', 'Giá khí, LNG → sản lượng điện khí → giá bán so với chi phí nhiên liệu, nguồn LNG mới.'],
   ['re', '05', 'Gió & mặt trời', 'Điện gió & mặt trời', 'Sản lượng gió, mặt trời → tỷ trọng trong hệ thống.'],
-  ['policy', '06', 'Chính sách', 'Chính sách', 'Quy hoạch & đầu tư, giá điện & hợp đồng.']
+  ['policy', '06', 'Chính sách', 'Chính sách', 'Quy hoạch & đầu tư, giá điện & hợp đồng.'],
+  ['corp', '07', 'Sản lượng doanh nghiệp', 'Sản lượng điện doanh nghiệp', 'Sản lượng phát và sản lượng hợp đồng Qc từng nhà máy của doanh nghiệp, theo tháng.']
 ];
 // Ba khâu của từng loại nguồn; khâu không có chart thì không hiện.
 const FLOW = {
@@ -492,7 +493,7 @@ const FLOW = {
 const RMAP = {demand: 'system', dispatch: 'system', economics: 'coal', supply: 'gas'};
 const ALIAS = {demand: 'system', dispatch: 'system', economics: 'system', supply: 'system', evn: 'system'};
 [...Object.keys(RMAP), ...SECTIONS.map(s => s[0])].forEach(k => { renders[k] = renders[k] || []; });
-const asOf = {system: lastDay, hydro: H?.last_observation, coal: coal3?.date ? 'giá than ' + dm(coal3.date) : null, gas: jkm3?.date ? 'giá LNG ' + dm(jkm3.date) : null, re: lastDay, policy: window.POWER_POLICY?.as_of || null};
+const asOf = {system: lastDay, hydro: H?.last_observation, coal: coal3?.date ? 'giá than ' + dm(coal3.date) : null, gas: jkm3?.date ? 'giá LNG ' + dm(jkm3.date) : null, re: lastDay, policy: window.POWER_POLICY?.as_of || null, corp: (m => m ? 'tháng ' + m.slice(5, 7).replace(/^0/, '') + '/' + m.slice(0, 4) : null)(Object.values(window.POWER_CORP_OUTPUT?.companies || {}).map(c => c.months.at(-1)).sort().at(-1))};
 
 function build() {
   const pane = document.querySelector('.majorpane[data-tab="mt2"]'), section = pane?.querySelector(':scope>.section'); if (!section || pane.querySelector('.pp-nav')) return;
@@ -505,7 +506,7 @@ function build() {
   { const d25 = C('dien-25'); if (d25) { d25.hidden = true; d25.classList.add('pp-old'); } }  // chart thiếu hụt (1.10) bỏ 03/12/2026
   const moved = ['dien-24'].map(id => { const c = C(id); if (!c) return null; const note = el('div', 'card pp-moved', `<div class="chart-title">${esc(c.querySelector('.chart-title')?.textContent || '')}</div><p class="research-caption">Biểu đồ đã chuyển sang <a href="?section=system#mt2" data-pp-go="system">Bức tranh ngành › Toàn hệ thống</a>.</p>`); c.before(note); return c; });
 
-  if (head) head.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn hệ thống → thủy điện → nhiệt điện than → nhiệt điện khí → gió & mặt trời → chính sách. Mỗi loại nguồn đi theo luồng đầu vào → sản xuất → đầu ra. Toàn cảnh ngành: <a href="?ov=map#mt1" data-ov-go="map">← Tổng quan ngành</a>.</p></div>`;
+  if (head) head.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn hệ thống → thủy điện → nhiệt điện than → nhiệt điện khí → gió & mặt trời → chính sách → sản lượng doanh nghiệp. Mỗi loại nguồn đi theo luồng đầu vào → sản xuất → đầu ra. Toàn cảnh ngành: <a href="?ov=map#mt1" data-ov-go="map">← Tổng quan ngành</a>.</p></div>`;
   const nav = el('div', 'pp-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Nhóm câu hỏi phân tích');
   head ? head.after(nav) : section.prepend(nav);
   const tabs = {}; let anchor = nav;
@@ -663,8 +664,8 @@ function build() {
   [...typeCards, ...coalIn, gasIn, pipe].forEach(n => n?.remove());
   grp('system', 'Nhu cầu điện'); put('system', [QP('demand-momentum'), QP('demand-peak')]);
   grp('system', 'Huy động theo nguồn'); put('system', [QP('dispatch-system')]);
-  grp('system', 'Khí hậu'); put('system', [QP('hydro-climate')]);
   grp('system', 'Giá điện'); put('system', [QP('econ-prices'), QP('econ-retail')]);
+  grp('system', 'Khí hậu'); put('system', [QP('hydro-climate')]);  // Khí hậu xuống sau Giá điện (03/12/2026, theo yêu cầu người dùng)
   grp('system', 'Công suất & quy hoạch'); put('system', [QP('supply-cap'), QP('supply-pipe')]);  // 1.10 "Nếu dự án tiếp tục chậm, thiếu hụt lớn đến đâu?" bỏ 03/12/2026 theo yêu cầu người dùng
   const pipePanel = tabs.system.querySelector('#pp-supply-pipe');
   if (pipePanel) { const d24 = pipePanel.querySelector('[data-block-id="dien-24"]'); if (d24) { pipePanel.querySelector('h3').textContent = 'Dự án nguồn điện trong quy hoạch đang ở giai đoạn nào?'; pipePanel.querySelector('.pp-sup1')?.classList.add('pp-main'); } else pipePanel.remove(); }
@@ -701,6 +702,9 @@ function build() {
   // 06 Chính sách: nội dung tab lớn Chính sách cũ (#mt4) dời xuống đây.
   const pol = document.getElementById('power-policy'); if (pol) tabs.policy.append(pol);
   const oldPolicy = document.querySelector('.majorpane[data-tab="mt4"]'); if (oldPolicy) oldPolicy.hidden = true;
+
+  // 07 Sản lượng điện doanh nghiệp (03/12/2026): dựng khi mở sub-tab lần đầu.
+  renders.corp.push(() => window.PowerCorpOutput?.mount(tabs.corp));
 
   // Đánh lại số câu hỏi theo sub-tab; dọn lưới chart phụ còn 0–1 card.
   SECTIONS.forEach(([key, num]) => tabs[key].querySelectorAll(':scope>.pp-panel .pp-num').forEach((n, i) => { n.textContent = `${+num}.${i + 1}`; }));
