@@ -1,0 +1,39 @@
+{
+ "note": "Số chép tay từ nguồn đã mở nguyên văn (xem evidence_quote); không nội suy.",
+ "observations": [
+  {
+   "series_id": "bhyt_coverage",
+   "indicator_name": "Tỷ lệ dân số tham gia BHYT",
+   "period": "2022",
+   "frequency": "annual",
+   "value": 92.04,
+   "unit": "% dân số",
+   "data_definition": "Số người tham gia BHYT / dân số",
+   "geographic_scope": "Việt Nam",
+   "source_url": "https://baohiemxahoi.gov.vn:4545/File_Server_BHXH/documents/31510_Phu luc I Thong tin ket qua thuc hien chinh sach cua nganh BHXH.pdf",
+   "source_document": "BHXH Việt Nam, Phụ lục I kết quả nhiệm vụ năm 2023 (kỳ họp 6 Quốc hội XV)",
+   "publication_date": "2023",
+   "data_status": "actual",
+   "evidence_quote": "Năm 2022, đạt tỷ lệ bao phủ 92,04% dân số.",
+   "opened_at": "2026-12-03",
+   "last_updated": "2026-12-03"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "indicator_name": "Tỷ lệ dân số tham gia BHYT",
+   "period": "2025",
+   "frequency": "annual",
+   "value": 95.1,
+   "unit": "% dân số",
+   "data_definition": "Số người tham gia BHYT / dân số; \"trên 95,1%\"",
+   "geographic_scope": "Việt Nam",
+   "source_url": "https://daibieunhandan.vn/bao-hiem-xa-hoi-viet-nam-no-luc-but-pha-vung-tru-cot-an-sinh-10401248.html",
+   "source_document": "Báo Đại biểu Nhân dân dẫn BHXH Việt Nam",
+   "publication_date": "2026",
+   "data_status": "estimate",
+   "evidence_quote": "BHYT đạt trên 95,1% dân số, đưa Việt Nam sớm hoàn thành mục tiêu BHYT toàn dân.",
+   "opened_at": "2026-12-03",
+   "last_updated": "2026-12-03"
+  }
+ ]
+}
