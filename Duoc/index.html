@@ -21,10 +21,11 @@
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/pharma-public-data.js?v=1e7511dfcd12" defer></script>
-<script src="../data/pharma-extra-data.js?v=a81e0013bded" defer></script>
+<script src="../data/pharma-extra-data.js?v=f446f5eb8361" defer></script>
 <script src="../data/pharma-market.js?v=84791af2dded" defer></script>
+<script src="../data/pharma-tender.js?v=10a457d9ba5a" defer></script>
 <script src="app/sector-visuals.js?v=1c4c07bad966" defer></script>
-<script src="app/pharma-dashboard.js?v=5bea9306c4e1" defer></script>
+<script src="app/pharma-dashboard.js?v=3ff369dbc2ad" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -40,7 +41,8 @@
 <script src="app/pharma-policy.js?v=c2e97128bf75" defer></script>
 <script src="app/pharma-eco.js?v=767543660532" defer></script>
 <script src="app/pharma-market.js?v=80ef7467dbaa" defer></script>
-<script src="app/pharma-frame.js?v=77d7aa51caf4" defer></script>
+<script src="app/pharma-tender.js?v=1a6d6c2783b8" defer></script>
+<script src="app/pharma-frame.js?v=5298c9dad4b6" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=90a4cea655a1" defer></script>
 <script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
@@ -75,7 +77,7 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-chan-nuoi-chuoi-gia-tri"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-duoc-tender-2"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -93,8 +95,8 @@
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="pharma" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=a22e22dce5ad">
 <style>
-  /* 03/12/2026: sub-tab Toàn ngành (Pharmaceutical Market Monitor) giữ hàng 6 ô số theo đặc tả, không dùng dải tóm tắt tự sinh */
-  #pane-mt2 .pp-pane:not([data-sub="all"]) .pp-kpis,
+  /* 03/12/2026: sub-tab Toàn ngành (Pharmaceutical Market Monitor) và Kênh bệnh viện & đấu thầu (Tender Monitor) giữ hàng 6 ô số theo đặc tả, không dùng dải tóm tắt tự sinh */
+  #pane-mt2 .pp-pane:not([data-sub="all"]):not([data-sub="etc"]) .pp-kpis,
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
@@ -144,9 +146,13 @@
       <div class="kpi"><div class="label">Nhập khẩu nguyên phụ liệu dược</div><div class="value">—</div><div class="delta"></div><div class="sub">Hải quan</div><div id="spk-mk-api"></div></div>
       <div class="kpi"><div class="label">Tỷ lệ bao phủ BHYT</div><div class="value">—</div><div class="delta"></div><div class="sub">BHXH</div><div id="spk-mk-bhyt"></div></div>
       <!-- 28/11/2026: ô số thêm cho sub-tab Bức tranh ngành (pharma-dashboard.js điền) -->
-      <div class="kpi"><div class="label">Trúng thầu thuốc toàn quốc</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-tender"></div></div>
-      <div class="kpi"><div class="label">Trúng thầu 6 mã dược niêm yết</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-tender-co"></div></div>
-      <div class="kpi"><div class="label">Thuốc ngoại trong nhóm 1–2</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-tender-fx"></div></div>
+      <!-- 03/12/2026: ô số Pharmaceutical Tender Monitor (pharma-tender.js điền) -->
+      <div class="kpi"><div class="label">Giá trị trúng thầu thuốc</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-total"></div></div>
+      <div class="kpi"><div class="label">Giá trị thuốc sản xuất trong nước</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-vn"></div></div>
+      <div class="kpi"><div class="label">Tỷ trọng thuốc trong nước</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-vnshare"></div></div>
+      <div class="kpi"><div class="label">Tỷ trọng nhóm generic 1 và 2</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-g12"></div></div>
+      <div class="kpi"><div class="label">Cơ sở mua sắm có dữ liệu</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-buy"></div></div>
+      <div class="kpi"><div class="label">Mặt hàng trúng thầu</div><div class="value">—</div><div class="delta"></div><div class="sub">Cục QLD</div><div id="spk-td-prod"></div></div>
       <div class="kpi"><div class="label">GDP y tế &amp; cứu trợ xã hội</div><div class="value">—</div><div class="delta"></div><div class="sub">NSO</div><div id="spk-gdp"></div></div>
       <div class="kpi"><div class="label">Nhà thuốc Long Châu</div><div class="value">—</div><div class="delta"></div><div class="sub">FRT</div><div id="spk-lc"></div></div>
       <div class="kpi"><div class="label">Dân số từ 65 tuổi</div><div class="value">—</div><div class="delta"></div><div class="sub">World Bank</div><div id="spk-pop65"></div></div>
@@ -187,6 +193,7 @@
   </div>
   <div class="majorpane" data-tab="mt2" id="pane-mt2">
   <div id="pharma-market" hidden></div>
+  <div id="pharma-tender" hidden></div>
   <div id="pharma-care" hidden></div>
   <section class="section">
     <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Cầu là tiền thuốc, BHYT và lượt khám; cung là thuốc sản xuất trong nước, thuốc nhập và mạng lưới nhà thuốc, bệnh viện.</p></div></div>
@@ -212,24 +219,6 @@
         <div id="chMarket"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Mốc</th><th>Tỷ USD</th><th>Nguồn</th></tr></thead><tbody><tr><td>2015</td><td>2,7</td><td>PLO</td></tr><tr><td>2022</td><td>7</td><td>PLO</td></tr><tr><td>2025 (IMARC ước)</td><td>7,98</td><td>Stockbiz</td></tr><tr><td>2026 (dự báo)</td><td>&gt;10</td><td>PLO</td></tr><tr><td>Tiền thuốc bình quân 2025</td><td>78,3 USD/người</td><td>Cục QLD qua Stockbiz</td></tr></tbody></table></div></details>
         <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Các mốc từ nguồn khác nhau (Bộ Y tế qua PLO, IMARC), không phải một chuỗi thống nhất; 2026 là dự báo. Chưa có số chính thức 2025 của Cục Quản lý Dược.</div></details>
-      </div>
-    </div>
-    <div class="grid two" style="margin-top:14px">
-      <div class="card" data-block-id="duoc-14" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
-        <div class="chart-title">Giá trị trúng thầu thuốc theo quý, theo mã</div>
-        <div class="chart-sub">tỷ đồng · tổng thành tiền các dòng thuốc mà nhà thầu là doanh nghiệp niêm yết · theo ngày quyết định trúng thầu</div>
-        <div id="chTenderTicker"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu · phương pháp</summary><div>Từ API công khai của Cục Quản lý Dược (công bố kết quả trúng thầu cơ sở y tế gửi về). Lần tải 05/11/2026 dừng ở <b>100.000/199.879 bản ghi mới nhất</b> (QĐ từ 30/10/2025 đến 02/10/2026; trang sau trả lỗi) nên mới có <b>4 quý</b>, Q4/2025 chỉ gồm 30–31/10 trở đi và Q3/2026 có thể chưa đủ do bệnh viện gửi trễ. Gán mã theo tên pháp lý nhà thầu: DHG "Dược Hậu Giang"; IMP "Imexpharm"; DBD "Bidiphar"/"Dược – TTBYT Bình Định"; TRA "Traphaco"; DMC "Domesco"; DVN "Tổng công ty Dược Việt Nam", "CPC1", "Codupha" (con hợp nhất; công ty liên kết không tính). Giá trị là trúng thầu (trần mua của bệnh viện), không phải doanh thu đã giao. TRA gần như không đứng tên nhà thầu (bán qua nhà phân phối).</div></details>
-        <div class="source-note">Nguồn: <a href="https://dichvucong.dav.gov.vn/congbotrungthau" target="_blank" rel="noopener">Cục Quản lý Dược · công bố kết quả trúng thầu thuốc</a> (scripts/fetch_dav_tenders.py).</div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tender-ticker"></table></div></details>
-      </div>
-      <div class="card" data-block-id="duoc-15" data-update-kind="public" data-cadence="weekly" data-refresh-status="snapshot">
-        <div class="chart-title">Cơ cấu trúng thầu theo nhóm 1–5: thuốc nội vs ngoại</div>
-        <div class="chart-sub">tỷ đồng · quý đủ gần nhất · nội = nước sản xuất Việt Nam</div>
-        <div id="chTenderGroup"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Nhóm theo tiêu chí kỹ thuật TT 07/2024 → TT 40/2025 (nhóm 1 EU-GMP/SRA, nhóm 4 tương đương sinh học, nhóm 5 còn lại). Dòng không ghi nhóm (biệt dược gốc, dược liệu…) gộp "Khác". Cùng giới hạn tải như chart bên trái.</div></details>
-        <div class="source-note">Nguồn: <a href="https://dichvucong.dav.gov.vn/congbotrungthau" target="_blank" rel="noopener">Cục Quản lý Dược</a>.</div>
-        <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-tender-group"></table></div></details>
       </div>
     </div>
     <h3 class="subhead">Dịch vụ y tế</h3>

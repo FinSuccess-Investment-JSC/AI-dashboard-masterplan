@@ -8442,30 +8442,39 @@
   {
    "id": "pharma.dav-tenders",
    "tier": "A",
-   "title": "Trúng thầu thuốc Cục QLD theo mã, nhóm, nội/ngoại",
+   "title": "Pharmaceutical Tender Monitor: kết quả trúng thầu thuốc Cục QLD (tăng dần theo id, dựng tổng hợp, chỉ số giá)",
    "schedule": {
-    "type": "weekly",
-    "day": "mon",
-    "at": "07:30"
+    "type": "daily",
+    "at": "07:30",
+    "days": "mon-fri"
    },
-   "job": "python3 scripts/fetch_dav_tenders.py --page-size 5000 && python3 scripts/build_pharma_extra.py",
+   "job": "python3 scripts/fetch_dav_tenders.py && python3 scripts/build_dav_tender_data.py && python3 scripts/build_pharma_extra.py",
    "source": {
     "name": "Cục Quản lý Dược · công bố kết quả trúng thầu",
-    "url": "https://dichvucong.dav.gov.vn/congbotrungthau"
+    "url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index"
    },
    "where": {
     "page": "Duoc/index.html",
     "blocks": [
-     "duoc-14",
-     "duoc-15",
+     "duoc-t-311",
+     "duoc-t-312",
+     "duoc-t-313",
+     "duoc-t-314",
+     "duoc-t-315",
+     "duoc-t-321",
+     "duoc-t-331",
+     "duoc-t-332",
+     "duoc-t-341",
+     "duoc-t-351",
+     "duoc-t-361",
      "duoc-gmp",
      "duoc-gmp-origin",
      "duoc-gmp-tender"
     ]
    },
    "gates": [
-    "Chỉ ghi khi tải ≥1 trang hợp lệ; lỗi giữ last-good",
-    "Trang skip≥100000 trả lỗi 05/11/2026: ghi coverage.complete=false"
+    "Lỗi nguồn thì giữ kho dòng cũ, ghi data/raw/public/dav-tenders/state.json (status=error); phân trang có lọc nhóm mới đọc sâu được",
+    "Chỉ nhận trang đúng schema (items, totalCount); dedupe theo id; dòng thành tiền 0 và dòng trùng bị bỏ khi dựng"
    ],
    "runner": "vn"
   },
