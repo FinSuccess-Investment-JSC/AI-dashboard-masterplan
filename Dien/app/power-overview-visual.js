@@ -212,66 +212,126 @@ function settlement(host, ctx, tech) {
 // từng nút phát điện (mã lấy từ danh sách nhà máy đã rà ở mục 0.4, chỉ nhà máy đang vận hành, sở hữu trực tiếp). Nhập khẩu là nhánh nguồn cung
 // riêng, không phải nhà máy. Gió, mặt trời đấu nối cả lưới phân phối; DPPA có hai dạng (qua lưới quốc gia, qua đường dây riêng).
 const ROWS = [['import', 'Lào, Trung Quốc'], ['coal', 'Than nội & nhập khẩu'], ['gas', 'Khí mỏ trong nước'], ['lng', 'LNG nhập khẩu'], ['hydro', 'Nước về hồ'], ['wind', 'Gió'], ['solar', 'Bức xạ mặt trời']];
+// 03/12/2026 theo yêu cầu người dùng: sơ đồ phủ toàn bộ chiều rộng khung (hệ toạ độ tính lại theo chiều rộng thật, không kéo giãn SVG),
+// cột nhà máy rộng nhất (18% · 37% · 13% · 15% · 17%), bộ lọc luồng + nút đặt lại, highlight luồng khi rê chuột, chip "+N" mở popover.
+// Nguyên nhân khoảng trắng hai bên trước đây: viewBox cố định 980 px kết hợp max-height của .ov-imap .vm-svg → SVG bị thu nhỏ vào giữa khung.
 function map(host, ctx) {
-  const {P, O, POL} = ctx, {nf, esc, CMP, PERIODS} = P, D = data(ctx), T = Object.fromEntries(O.technologies.map(t => [t.id, t])), N = O.map_nodes;
+  const {P, O, POL} = ctx, {nf, esc, CMP, PERIODS, fin} = P, D = data(ctx), T = Object.fromEntries(O.technologies.map(t => [t.id, t])), N = O.map_nodes;
   const SUM = window.POWER_PLANT_SUMMARY?.types || {};
-  const y0 = 100, step = 50, h = 42, rowY = i => y0 + i * step, mid = i => rowY(i) + h / 2;
-  const X = {src: 14, srcW: 150, pl: 200, plW: 392, tr: 636, trW: 78, di: 748, diW: 80, us: 862, usW: 104};
-  const PB = rowY(6) + h, yPriv = PB + 14, yC = PB + 40, hC = 46, laneA = yC + hC + 12, laneB = yC + hC + 24, yE = laneB + 18, H2 = yE + 50;
+  const h = 46, step = 52, y0 = 100, rowY = i => y0 + i * step, mid = i => rowY(i) + h / 2;
   const shareOf = id => id === 'wind' ? D.share.wind : id === 'solar' ? D.share.solar : id === 'import' ? CMP.ytd?.get('imports')?.shareCur : id === 'gas' ? CMP.ytd?.get('gas')?.shareCur : id === 'lng' ? null : CMP.ytd?.get(T[id]?.mix)?.shareCur;
   const shareTxt = id => id === 'lng' ? 'gộp trong nhóm khí (EVN không tách)' : id === 'gas' ? `khí, dầu & LNG ${nf(shareOf(id), 1)}% sản lượng` : `${nf(shareOf(id), 1)}% sản lượng`;
   const tks = id => (SUM[id]?.tickers || []).map(x => x.t);
-  const chipsSvg = (list, x, y, maxW) => { let cx = x, out = '', shown = 0;
-    for (const t of list) { const w = t.length * 6.6 + 12; if (cx + w > x + maxW - 30) break; out += `<g class="vm-chip"><title>${esc(t)}</title><rect x="${cx}" y="${y}" width="${w}" height="15" rx="4"/><text x="${cx + w / 2}" y="${y + 11}">${esc(t)}</text></g>`; cx += w + 4; shown++; }
-    if (list.length > shown) out += `<text x="${cx + 2}" y="${y + 11}" class="vm-more">+${list.length - shown}</text>`; return out; };
+  const TYPE_OF = {};
+  ['coal', 'gas', 'lng', 'hydro', 'wind', 'solar'].forEach(id => (SUM[id]?.tickers || []).forEach(x => (TYPE_OF[x.t] ||= []).push({id, mw: x.mw})));
+  const st = {off: new Set(), pin: null, on: null, W: 0};
+  const PRE = 10, GAP = 22;
+  // Chiều rộng cột theo tỷ lệ 18 · 37 · 13 · 15 · 17 (chưa tính khoảng cách); cột cuối nhận phần còn lại.
+  const geo = W => { const U = W - 2 * PRE - 4 * GAP, r = k => Math.round(U * k), X = {src: PRE, srcW: r(.18), plW: r(.37), trW: r(.13), diW: r(.15)};
+    X.pl = X.src + X.srcW + GAP; X.tr = X.pl + X.plW + GAP; X.di = X.tr + X.trW + GAP; X.us = X.di + X.diW + GAP; X.usW = W - PRE - X.us; return X; };
+  const chipsSvg = (list, id, x, y, maxW) => { let cx = x, out = '', shown = 0; const CW = t => Math.round(t.length * 6.9 + 14), SP = 6, MORE = 40;
+    for (const t of list) { const w = CW(t), rest = list.length - shown - 1; if (cx + w + (rest > 0 ? SP + MORE : 0) > x + maxW) break;
+      out += `<g class="vm-chip" data-t="${esc(t)}" data-tech="${id}"><rect x="${cx}" y="${y}" width="${w}" height="16" rx="4"/><text x="${cx + w / 2}" y="${y + 11.5}">${esc(t)}</text></g>`; cx += w + SP; shown++; }
+    if (list.length > shown) out += `<g class="vm-chip vm-more-chip" data-more="${id}" tabindex="0" role="button" aria-label="Xem đủ ${list.length} doanh nghiệp"><rect x="${cx}" y="${y}" width="${MORE}" height="16" rx="4"/><text x="${cx + MORE / 2}" y="${y + 11.5}">+${list.length - shown}</text></g>`;
+    return out; };
   const box = (id, x, y, w, hh, t, s, cls = '', style = '') => {
-    const lines = Array.isArray(s) ? s : s ? [s] : [];
-    const cx = x + w / 2;
-    const titleY = y + hh / 2 + 4 - lines.length * 7;
+    const lines = Array.isArray(s) ? s : s ? [s] : [], cx = x + w / 2, titleY = y + hh / 2 + 4 - lines.length * 7;
     return `<g class="vm-node ${cls}" data-node="${id}" tabindex="0" role="button" aria-label="${esc(t)}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" style="${style}"/><text x="${cx}" y="${titleY}" class="vm-t">${esc(t)}</text>${lines.map((line, i) => `<text x="${cx}" y="${titleY + 15 + i * 11}" class="vm-s">${esc(line)}</text>`).join('')}</g>`;
   };
-  const plant = (id, i) => { const y = rowY(i), c = PAL[id];
-    return `<g class="vm-node vm-plant" data-node="${id}" tabindex="0" role="button" aria-label="${esc(T[id].long)}"><rect x="${X.pl}" y="${y}" width="${X.plW}" height="${h}" rx="8" style="stroke:${c};fill:color-mix(in srgb,${c} 8%,var(--card,#fff))"/>
-      <text x="${X.pl + 12}" y="${y + 16}" class="vm-t vm-tl">${esc(T[id].long)}</text><text x="${X.pl + X.plW - 12}" y="${y + 16}" class="vm-s vm-sr">${esc(shareTxt(id))}</text>${chipsSvg(tks(id), X.pl + 12, y + 23, X.plW - 24)}</g>`; };
   const arr = (d, cls, mk, style = '') => `<path d="${d}" class="${cls}" ${style ? `style="${style}"` : ''} marker-end="url(#vmA-${mk})"/>`;
   const lab = (x, y, t, cls, anchor = 'middle') => `<text x="${x}" y="${y}" class="vm-lab ${cls}" style="text-anchor:${anchor}">${esc(t)}</text>`;
-  const trB = rowY(4) + h, trMidX = X.tr + X.trW / 2, diMidX = X.di + X.diW / 2;
-  const svg = `<svg class="vm-svg" viewBox="0 0 980 ${H2}" role="group" aria-label="Sơ đồ ngành điện Việt Nam: điều độ, luồng vật lý, thương mại">
-    <defs>${[['p', '#5b6378'], ['c', PAL.commercial], ['d', PAL.dispatch], ['e', PAL.infra]].map(([k, c]) => `<marker id="vmA-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('')}</defs>
+
+  function svgFor(W) {
+    const X = geo(W), plant = (id, i) => { const y = rowY(i), c = PAL[id];
+      return `<g class="vm-node vm-plant" data-node="${id}" tabindex="0" role="button" aria-label="${esc(T[id].long)}"><rect x="${X.pl}" y="${y}" width="${X.plW}" height="${h}" rx="8" style="stroke:${c};fill:color-mix(in srgb,${c} 8%,var(--card,#fff))"/>
+        <text x="${X.pl + 14}" y="${y + 18}" class="vm-t vm-tl">${esc(T[id].long)}</text><text x="${X.pl + X.plW - 14}" y="${y + 18}" class="vm-s vm-sr">${esc(shareTxt(id))}</text>${chipsSvg(tks(id), id, X.pl + 14, y + 25, X.plW - 28)}</g>`; };
+    const PB = rowY(6) + h, yPriv = PB + 14, yC = PB + 40, hC = 48, laneA = yC + hC + 12, laneB = laneA + 14, yE = laneB + 20, H = yE + 50;
+    const trB = rowY(4) + h, trMidX = X.tr + X.trW / 2, diMidX = X.di + X.diW / 2, plMidX = X.pl + X.plW / 2;
+    const hd = rowY(0) - 8, tipY = rowY(0) - 22;
+    const moitW = Math.max(230, Math.round(X.plW * .46)), nsX = X.pl + Math.round(X.plW * .56), q1 = X.pl + 40, q2 = nsX + 40, q3 = X.tr + X.trW - 12;
+    // tầng 3: ba ô trong cột nhà máy, ô thu tiền điện dưới cột phân phối
+    const gW = 10, dW = Math.round(X.plW * .27), sW = Math.round(X.plW * .30), eW = X.plW - dW - sW - 2 * gW, dX = X.pl, sX = dX + dW + gW, eX = sX + sW + gW;
+    const pcX = X.di, pcW = X.diW, ux = X.us + Math.round(X.usW * .35), ex = eX + Math.round(eW / 2);
+    const defs = [['p', '#5b6378'], ['c', PAL.commercial], ['d', PAL.dispatch], ['e', PAL.infra]].map(([k, c]) => `<marker id="vmA-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join('');
+    const rows = ROWS.map(([id, src], i) => `<g class="vm-row" data-tech="${id}">${box(id, X.src, rowY(i), X.srcW, h, src, '', 'vm-src', `stroke:${PAL[id]}`)}${id === 'import'
+      ? `${arr(`M${X.src + X.srcW} ${mid(i)}H${X.tr - 4}`, 'vm-l-p', 'p', `stroke:${PAL.import}`)}${lab((X.src + X.srcW + X.tr) / 2, mid(i) - 6, `Nhập khẩu điện · ${nf(shareOf('import'), 1)}% sản lượng · đấu nối thẳng lưới`, 'vm-lp')}`
+      : `${plant(id, i)}${arr(`M${X.src + X.srcW} ${mid(i)}H${X.pl - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`)}${i <= 4 ? arr(`M${X.pl + X.plW} ${mid(i)}H${X.tr - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`) : arr(`M${X.pl + X.plW} ${mid(i)}H${X.di - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`)}${id === 'wind' ? `${arr(`M${X.pl + X.plW + GAP / 2} ${mid(5)}V${trB + 4}`, 'vm-l-p vm-thin', 'p', `stroke:${PAL.wind}`)}${lab(X.pl + X.plW + GAP / 2 + 6, trB + 18, '220 kV', 'vm-lp', 'start')}` : ''}`}</g>`).join('');
+    return `<svg class="vm-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Sơ đồ ngành điện Việt Nam: điều độ, luồng vật lý, thương mại">
+    <defs>${defs}</defs>
     <g class="vm-layer vm-dis">
-      ${box('moit', X.pl, 8, 190, 44, N.moit.t, ['Quy hoạch · khung pháp lý', 'Cơ chế giá'], 'vm-dis')}${box('nsmo', 430, 8, X.tr + X.trW - 430, 44, 'NSMO', 'điều độ hệ thống · vận hành thị trường điện', 'vm-dis')}
-      ${arr(`M${X.pl + 190} 30H426`, 'vm-l-d', 'd')}${arr(`M260 52V${rowY(1) - 4}`, 'vm-l-d', 'd')}${lab(268, 70, 'quy hoạch · khung giá', 'vm-ld', 'start')}
-      ${arr(`M470 52V${rowY(1) - 4}`, 'vm-l-d', 'd')}${lab(478, 70, 'lệnh huy động', 'vm-ld', 'start')}${arr(`M${X.tr + X.trW - 6} 52V${rowY(0) - 4}`, 'vm-l-d', 'd')}${lab(X.tr + X.trW - 12, 70, 'vận hành hệ thống', 'vm-ld', 'end')}</g>
-    <text x="${X.src + X.srcW / 2}" y="${rowY(0) - 8}" class="vm-col">Nguồn đầu vào</text><text x="${X.pl + X.plW / 2}" y="${rowY(1) - 8}" class="vm-col">Nhà máy phát điện · doanh nghiệp niêm yết</text>
-    <text x="${trMidX - 10}" y="${rowY(0) - 8}" class="vm-col">Truyền tải</text><text x="${diMidX}" y="${rowY(0) - 8}" class="vm-col">Phân phối</text><text x="${X.us + X.usW / 2}" y="${rowY(0) - 8}" class="vm-col">Khách hàng</text>
+      ${box('moit', X.pl, 8, moitW, 44, N.moit.t, ['Quy hoạch · khung pháp lý', 'Cơ chế giá'], 'vm-dis')}${box('nsmo', nsX, 8, X.tr + X.trW - nsX, 44, 'NSMO', 'điều độ hệ thống · vận hành thị trường điện', 'vm-dis')}
+      ${arr(`M${X.pl + moitW} 30H${nsX - 4}`, 'vm-l-d', 'd')}${arr(`M${q1} 52V${tipY}`, 'vm-l-d', 'd')}${lab(q1 + 8, 68, 'quy hoạch · khung giá', 'vm-ld', 'start')}
+      ${arr(`M${q2} 52V${tipY}`, 'vm-l-d', 'd')}${lab(q2 + 8, 68, 'lệnh huy động', 'vm-ld', 'start')}${arr(`M${q3} 52V${tipY}`, 'vm-l-d', 'd')}${lab(q3 - 8, 68, 'vận hành hệ thống', 'vm-ld', 'end')}</g>
+    <text x="${X.src + X.srcW / 2}" y="${hd}" class="vm-col">Nguồn đầu vào</text><text x="${plMidX}" y="${hd}" class="vm-col">Nhà máy phát điện · doanh nghiệp niêm yết</text>
+    <text x="${trMidX}" y="${hd}" class="vm-col">Truyền tải</text><text x="${diMidX}" y="${hd}" class="vm-col">Phân phối</text><text x="${X.us + X.usW / 2}" y="${hd}" class="vm-col">Khách hàng</text>
     <g class="vm-layer vm-phy">
-      ${ROWS.map(([id, src], i) => `<g class="vm-row" data-tech="${id}">${box(id === 'import' ? 'import' : id, X.src, rowY(i), X.srcW, h, src, '', 'vm-src', `stroke:${PAL[id]}`)}${id === 'import'
-        ? `${arr(`M${X.src + X.srcW} ${mid(i)}H${X.tr - 4}`, 'vm-l-p', 'p', `stroke:${PAL.import}`)}${lab((X.src + X.srcW + X.tr) / 2, mid(i) - 6, `Nhập khẩu điện · ${nf(shareOf('import'), 1)}% sản lượng · đấu nối thẳng lưới`, 'vm-lp')}`
-        : `${plant(id, i)}${arr(`M${X.src + X.srcW} ${mid(i)}H${X.pl - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`)}${i <= 4 ? arr(`M${X.pl + X.plW} ${mid(i)}H${X.tr - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`) : arr(`M${X.pl + X.plW} ${mid(i)}H${X.di - 4}`, 'vm-l-p', 'p', `stroke:${PAL[id]}`)}`}</g>`).join('')}
-      ${arr(`M${X.pl + X.plW + 16} ${mid(5)}V${trB + 4}`, 'vm-l-p vm-thin', 'p', `stroke:${PAL.wind}`)}${lab(X.pl + X.plW + 22, trB + 18, '220 kV', 'vm-lp', 'start')}${lab(X.tr + 2, mid(6) - 6, '110 kV trở xuống', 'vm-lp', 'start')}
-      ${box('trans', X.tr, rowY(0), X.trW, trB - rowY(0), 'EVNNPT', '500/220 kV', 'vm-grid')}${box('dist', X.di, rowY(0), X.diW, PB - rowY(0), 'Điện lực', '≤110 kV', 'vm-grid')}${box('user', X.us, rowY(0), X.usW, PB - rowY(0), 'Khách hàng', 'sản xuất · sinh hoạt', 'vm-grid')}
-      ${arr(`M${X.tr + X.trW} ${mid(2)}H${X.di - 4}`, 'vm-l-p vm-thick', 'p')}${arr(`M${X.di + X.diW} ${mid(3)}H${X.us - 4}`, 'vm-l-p vm-thick', 'p')}
-      ${arr(`M${X.pl + X.plW - 40} ${PB}V${yPriv}H${X.us + 18}V${PB + 4}`, 'vm-l-p vm-priv', 'p', `stroke:${PAL.solar}`)}${lab(X.tr + 4, yPriv - 4, 'đường dây kết nối riêng (DPPA)', 'vm-lp', 'start')}</g>
+      ${rows}
+      <g class="vm-down">${lab(X.tr + 2, mid(6) - 6, '110 kV trở xuống', 'vm-lp', 'start')}
+        ${box('trans', X.tr, rowY(0), X.trW, trB - rowY(0), 'EVNNPT', '500/220 kV', 'vm-grid')}${box('dist', X.di, rowY(0), X.diW, PB - rowY(0), 'Điện lực', '≤110 kV', 'vm-grid')}${box('user', X.us, rowY(0), X.usW, PB - rowY(0), 'Khách hàng', 'sản xuất · sinh hoạt', 'vm-grid')}
+        ${arr(`M${X.tr + X.trW} ${mid(2)}H${X.di - 4}`, 'vm-l-p vm-thick', 'p')}${arr(`M${X.di + X.diW} ${mid(3)}H${X.us - 4}`, 'vm-l-p vm-thick', 'p')}</g>
+      <g class="vm-priv-g">${arr(`M${X.pl + X.plW - 40} ${PB}V${yPriv}H${X.us + 18}V${PB + 4}`, 'vm-l-p vm-priv', 'p', `stroke:${PAL.solar}`)}${lab(X.tr + 4, yPriv - 4, 'đường dây kết nối riêng (DPPA)', 'vm-lp', 'start')}</g></g>
     <g class="vm-layer vm-com">
-      ${box('dppa', X.pl, yC, 122, hC, 'DPPA', ['Qua lưới', 'Qua đường dây riêng'], 'vm-com')}${box('settle', X.pl + 132, yC, 130, hC, 'Thị trường điện', 'SMP, CAN → FMP', 'vm-com')}${box('eptc', X.pl + 272, yC, X.plW - 272, hC, 'EVN / EPTC', ['Mua buôn', 'Hợp đồng PPA'], 'vm-com')}
-      ${box('pc', X.di - 48, yC, 120, hC, 'Thu tiền điện', 'tổng công ty điện lực', 'vm-com')}
-      ${arr(`M${X.pl + 61} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${arr(`M${X.pl + 197} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${arr(`M${X.pl + 332} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${lab(X.pl + 337, yC - 6, 'thanh toán PPA', 'vm-lc', 'start')}
-      ${arr(`M${X.us + 68} ${PB}V${yC + hC / 2}H${X.di + 76}`, 'vm-l-c', 'c')}${lab(X.us + 72, yC + hC / 2 - 6, 'tiền điện', 'vm-lc', 'start')}
-      ${arr(`M${X.di + 12} ${yC + hC}V${laneA}H${X.pl + 352}V${yC + hC + 4}`, 'vm-l-c', 'c')}${lab(X.pl + 470, laneA - 4, 'tiền mua buôn', 'vm-lc', 'start')}
-      ${arr(`M${X.pl + 30} ${yC + hC}V${laneB}H${X.us + X.usW - 12}V${PB + 4}`, 'vm-l-c', 'c')}${lab(X.us + X.usW - 16, laneB - 4, 'hợp đồng DPPA với khách hàng lớn', 'vm-lc', 'end')}</g>
-    <g class="vm-layer vm-epc">${box('epc', X.pl, yE, X.di + X.diW - X.pl, 34, 'EPC – Tư vấn – Xây lắp – Thiết bị điện', 'PC1 · TV2 · TV3 · TV4 · GEX · GEE · hỗ trợ phát triển, vận hành tài sản điện', 'vm-epc')}
-      ${[X.pl + X.plW / 2, trMidX, diMidX].map((x, k) => `${arr(`M${x} ${yE}V${yE - 9}`, 'vm-l-e', 'e')}${lab(x + 4, yE - 2, ['nhà máy', 'truyền tải', 'phân phối'][k], 'vm-le', 'start')}`).join('')}</g>
+      ${box('dppa', dX, yC, dW, hC, 'DPPA', ['Qua lưới', 'Qua đường dây riêng'], 'vm-com')}${box('settle', sX, yC, sW, hC, 'Thị trường điện', 'SMP, CAN → FMP', 'vm-com')}${box('eptc', eX, yC, eW, hC, 'EVN / EPTC', ['Mua buôn', 'Hợp đồng PPA'], 'vm-com')}
+      ${box('pc', pcX, yC, pcW, hC, 'Thu tiền điện', 'tổng công ty điện lực', 'vm-com')}
+      ${arr(`M${dX + dW / 2} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${arr(`M${sX + sW / 2} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${arr(`M${ex} ${yC}V${PB + 4}`, 'vm-l-c', 'c')}${lab(ex + 8, yC - 8, 'thanh toán PPA', 'vm-lc', 'start')}
+      ${arr(`M${ux} ${PB}V${yC + hC / 2}H${pcX + pcW + 4}`, 'vm-l-c', 'c')}${lab(ux + 8, yC + hC / 2 - 6, 'tiền điện', 'vm-lc', 'start')}
+      ${arr(`M${pcX + 16} ${yC + hC}V${laneA}H${ex - 12}V${yC + hC + 4}`, 'vm-l-c', 'c')}${lab((pcX + ex) / 2, laneA - 4, 'tiền mua buôn', 'vm-lc')}
+      ${arr(`M${dX + 30} ${yC + hC}V${laneB}H${X.us + X.usW - 14}V${PB + 4}`, 'vm-l-c', 'c')}${lab(X.us + X.usW - 20, laneB - 4, 'hợp đồng DPPA với khách hàng lớn', 'vm-lc', 'end')}</g>
+    <g class="vm-layer vm-epc">${box('epc', X.pl, yE, X.di + X.diW - X.pl, 36, 'EPC – Tư vấn – Xây lắp – Thiết bị điện', 'PC1 · TV2 · TV3 · TV4 · GEX · GEE · hỗ trợ phát triển, vận hành tài sản điện', 'vm-epc')}
+      ${[plMidX, trMidX, diMidX].map((x, k) => `${arr(`M${x} ${yE}V${yE - 9}`, 'vm-l-e', 'e')}${lab(x + 6, yE - 2, ['nhà máy', 'truyền tải', 'phân phối'][k], 'vm-le', 'start')}`).join('')}</g>
   </svg>`;
+  }
+
   const per = PERIODS?.ytd?.name ? `Tỷ trọng sản lượng ${PERIODS.ytd.name} (EVN, cùng ngày đối chiếu với mục 0.3)` : '';
-  host.innerHTML = `<div class="vm-ctl" role="group" aria-label="Lớp luồng">${Object.entries(FLOW).map(([k, v]) => `<button type="button" data-layer="${k}" aria-pressed="true"><i class="vm-k-${k}"></i>${v[0]}<small>${v[1]}</small></button>`).join('')}${per ? `<span class="vm-per">${esc(per)}</span>` : ''}</div>
-    <div class="vm-scroll">${svg}</div><div class="vm-detail" aria-live="polite"><span class="muted">Bấm một khâu để xem vai trò; bấm một loại hình phát điện để mở chuỗi giá trị chi tiết (mục 0.2).</span></div>`;
-  const s = host.querySelector('svg'), det = host.querySelector('.vm-detail');
-  host.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); s.classList.toggle('vm-off-' + b.dataset.layer, !on); }));
+  host.innerHTML = `<div class="vm-ctl" role="group" aria-label="Lớp luồng">${Object.entries(FLOW).map(([k, v]) => `<button type="button" data-layer="${k}" aria-pressed="true"><i class="vm-k-${k}"></i>${v[0]}<small>${v[1]}</small></button>`).join('')}<button type="button" class="vm-reset" title="Bật lại cả ba luồng và bỏ chọn">Đặt lại</button>${per ? `<span class="vm-per">${esc(per)}</span>` : ''}</div>
+    <div class="vm-wrap"><div class="vm-scroll"></div><div class="vm-pop" hidden></div><div class="vm-tip" hidden></div></div><div class="vm-detail" aria-live="polite"><span class="muted">Bấm một khâu để xem vai trò; bấm một loại hình phát điện để mở chuỗi giá trị chi tiết (mục 0.2). Rê chuột để làm nổi luồng liên quan; Esc để bỏ chọn.</span></div>`;
+  const scroll = host.querySelector('.vm-scroll'), wrap = host.querySelector('.vm-wrap'), det = host.querySelector('.vm-detail'), pop = host.querySelector('.vm-pop'), tip = host.querySelector('.vm-tip');
+  let s = null;
+
+  // ---- Highlight luồng: rê chuột (tạm) hoặc bấm (ghim) ----
+  const FOCUS = ['vm-focus', 'vm-focus-t', 'vm-focus-d', 'vm-focus-c'];
+  const clearHl = () => { if (!s) return; s.classList.remove(...FOCUS); s.querySelectorAll('.hl').forEach(n => n.classList.remove('hl')); };
+  const applyHl = k => { clearHl(); if (!s || !k) return;
+    if (k.tech) { s.classList.add('vm-focus'); s.querySelector(`.vm-row[data-tech="${k.tech}"]`)?.classList.add('hl'); s.querySelectorAll(`.vm-node[data-node="${k.tech}"]`).forEach(n => n.classList.add('hl')); }
+    else if (k.t) { s.classList.add('vm-focus', 'vm-focus-t'); s.querySelectorAll(`.vm-chip[data-t="${k.t}"]`).forEach(c => { c.classList.add('hl'); c.closest('.vm-row')?.classList.add('hl'); }); }
+    else if (k.layer === 'dispatch') s.classList.add('vm-focus-d');
+    else if (k.layer === 'commercial') s.classList.add('vm-focus-c'); };
+  const keyOf = el => { const c = el.closest('.vm-chip'); if (c?.dataset.t) return {t: c.dataset.t};
+    const n = el.closest('.vm-node'); if (!n) return null; const id = n.dataset.node;
+    if (T[id] || id === 'import') return {tech: id}; if (id === 'moit' || id === 'nsmo') return {layer: 'dispatch'}; if (['eptc', 'settle', 'dppa', 'pc'].includes(id)) return {layer: 'commercial'}; return null; };
+  const hideTip = () => { tip.hidden = true; };
+  const showTip = chip => { const t = chip.dataset.t, types = (TYPE_OF[t] || []).map(x => `${esc(T[x.id].long)}${fin(x.mw) ? ` ${nf(x.mw, 0)} MW` : ''}`);
+    tip.innerHTML = `<b>${esc(t)}</b>${types.length ? `<span>${types.join('<br>')}</span>` : ''}`; tip.hidden = false;
+    const wr = wrap.getBoundingClientRect(), cr = chip.getBoundingClientRect(); tip.style.left = Math.max(4, Math.min(cr.left - wr.left, wr.width - tip.offsetWidth - 4)) + 'px'; tip.style.top = (cr.top - wr.top - tip.offsetHeight - 6) + 'px'; };
+  const hidePop = () => { pop.hidden = true; };
+  const showPop = id => { const g = SUM[id], list = g?.tickers || [], more = host.querySelector(`.vm-more-chip[data-more="${id}"]`); if (!list.length || !more) return;
+    pop.innerHTML = `<div class="vm-pop-h"><b>${esc(T[id].long)}</b><span>${list.length} doanh nghiệp niêm yết</span><button type="button" class="vm-pop-x" aria-label="Đóng">×</button></div><div class="vm-pop-b">${list.map(x => `${ctx.chip(x.t, `${x.t}: ${nf(x.mw, 0)} MW ${T[id].long.toLowerCase()}`)}`).join('')}</div>`; pop.hidden = false;
+    const wr = wrap.getBoundingClientRect(), cr = more.getBoundingClientRect(); pop.style.left = Math.max(4, Math.min(cr.left - wr.left - 8, wr.width - pop.offsetWidth - 4)) + 'px'; pop.style.top = (cr.bottom - wr.top + 6) + 'px';
+    pop.querySelector('.vm-pop-x').addEventListener('click', hidePop); };
+  const releaseAll = () => { st.pin = null; st.on = null; hidePop(); hideTip(); if (s) { s.querySelectorAll('.vm-node.on').forEach(n => n.classList.remove('on')); } applyHl(null); };
+
+  function render(W) {
+    st.W = W; scroll.innerHTML = svgFor(W); s = scroll.querySelector('svg');
+    [...st.off].forEach(k => s.classList.add('vm-off-' + k));
+    s.querySelectorAll('.vm-node').forEach(n => n.classList.toggle('on', n.dataset.node === st.on));
+    applyHl(st.pin);
+  }
+  // Chiều rộng vẽ = chiều rộng thật của khung (tối thiểu 980; hẹp hơn thì cuộn ngang trong khung). Khung ẩn (tab chưa mở) có clientWidth 0: vẽ tạm 1280, vẽ lại khi hiện ra.
+  const width = () => { const cw = Math.floor(scroll.clientWidth || 0); return cw ? Math.min(2400, Math.max(980, cw)) : 1280; };
+  const fit = () => { if (!host.isConnected || !scroll.clientWidth) return; const w = width(); if (Math.abs(w - st.W) >= 6) { hidePop(); hideTip(); render(w); } };
+  render(width());
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(scroll);
+  if (window.IntersectionObserver) new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) fit(); }).observe(wrap);
+  addEventListener('resize', fit); [600, 1800, 4000].forEach(ms => setTimeout(fit, ms));
+
+  host.querySelectorAll('[data-layer]').forEach(b => b.addEventListener('click', () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(on)); on ? st.off.delete(b.dataset.layer) : st.off.add(b.dataset.layer); s.classList.toggle('vm-off-' + b.dataset.layer, !on); }));
+  host.querySelector('.vm-reset').addEventListener('click', () => { st.off.clear(); host.querySelectorAll('[data-layer]').forEach(b => b.setAttribute('aria-pressed', 'true')); FLOW_KEYS.forEach(k => s.classList.remove('vm-off-' + k)); releaseAll(); det.innerHTML = '<span class="muted">Bấm một khâu để xem vai trò; bấm một loại hình phát điện để mở chuỗi giá trị chi tiết (mục 0.2). Rê chuột để làm nổi luồng liên quan; Esc để bỏ chọn.</span>'; });
+  const FLOW_KEYS = Object.keys(FLOW);
   const EXTRA = {
     settle: {t: 'Thị trường điện', d: 'Nhà máy tham gia trực tiếp thị trường điện chào giá; NSMO tính giá thị trường (SMP) và giá công suất (CAN), FMP = SMP + CAN. Phần sản lượng hợp đồng (Qc) thanh toán theo hợp đồng sai khác với EVN/EPTC, phần còn lại theo giá thị trường. Nhà máy BOT, thủy điện chiến lược đa mục tiêu, điện gió và mặt trời hưởng giá FIT không chào giá trực tiếp: thanh toán theo PPA.'}
   };
   const pick = id => {
-    s.querySelectorAll('.vm-node').forEach(n => n.classList.toggle('on', n.dataset.node === id)); s.querySelectorAll('.vm-row').forEach(r => r.classList.toggle('dim', !!T[id] || id === 'import' ? r.dataset.tech !== id : false));
+    st.on = id; s.querySelectorAll('.vm-node').forEach(n => n.classList.toggle('on', n.dataset.node === id));
     const t = T[id];
     if (t) { const g = SUM[id]; det.innerHTML = `<div class="vm-dh" style="--c:${PAL[id]}"><b>${esc(t.long)}</b><span>${esc(t.source)} · ${esc(shareTxt(id))}${g ? ` · ${nf(g.op_mw, 0)} MW đang vận hành trong danh sách nhà máy` : ''}</span></div>
       <p>${tks(id).map(x => ctx.chip(x)).join(' ') || '<span class="muted">Không có doanh nghiệp niêm yết sở hữu trực tiếp.</span>'}</p><a class="ov-more" href="?ov=tech&t=${id}#mt1" data-ov-tech="${id}">Mở chuỗi giá trị ${esc(t.long.toLowerCase())} →</a>`; return; }
@@ -280,8 +340,22 @@ function map(host, ctx) {
     const tk = id === 'epc' ? ['PC1', 'TV2', 'TV3', 'TV4', 'GEX', 'GEE'] : n.tickers;
     det.innerHTML = `<div class="vm-dh"><b>${esc(n.t)}</b></div><p>${esc(n.d)}</p>${dp}${tk ? `<p>${tk.map(x => ctx.chip(x)).join(' ')}</p>` : ''}`;
   };
-  s.addEventListener('click', e => { const n = e.target.closest('.vm-node'); if (n) pick(n.dataset.node); });
-  s.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.vm-node')) { e.preventDefault(); pick(e.target.closest('.vm-node').dataset.node); } });
+  // Rê chuột: làm nổi tạm (bị bỏ qua khi đã ghim); chip "+N" mở popover; bấm nút/loại hình ghim highlight và mở chi tiết.
+  wrap.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const chip = e.target.closest('.vm-chip[data-t]'); if (chip) showTip(chip); else hideTip(); if (st.pin) return; applyHl(keyOf(e.target)); });
+  wrap.addEventListener('pointerleave', () => { hideTip(); if (!st.pin) applyHl(null); });
+  wrap.addEventListener('click', e => {
+    const more = e.target.closest('.vm-more-chip'); if (more) { e.stopPropagation(); pop.hidden ? showPop(more.dataset.more) : hidePop(); return; }
+    if (e.target.closest('.vm-pop')) return; hidePop();
+    const n = e.target.closest('.vm-node'), c = e.target.closest('.vm-chip');
+    if (!n && !c) { if (st.pin || st.on) releaseAll(); return; }
+    const k = keyOf(e.target); st.pin = k; applyHl(k); if (n) pick(n.dataset.node);
+  });
+  wrap.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.vm-more-chip')) { e.preventDefault(); showPop(e.target.closest('.vm-more-chip').dataset.more); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('.vm-node')) { e.preventDefault(); const n = e.target.closest('.vm-node'), k = keyOf(n); st.pin = k; applyHl(k); pick(n.dataset.node); } });
+  const outside = e => { if (!host.isConnected) { document.removeEventListener('click', outside, true); document.removeEventListener('keydown', esc2, true); return; } if (!host.contains(e.target) && (st.pin || st.on || !pop.hidden)) releaseAll(); };
+  const esc2 = e => { if (e.key === 'Escape' && (st.pin || st.on || !pop.hidden)) releaseAll(); };
+  document.addEventListener('click', outside, true); document.addEventListener('keydown', esc2, true);
 }
 
 /* ===================== Module 01 · chuỗi giá trị theo công nghệ (0.2) ===================== */
