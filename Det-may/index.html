@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Dệt may Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
 <script src="app/sector-boot.js?v=e24b91b2110c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
@@ -57,7 +58,8 @@
 <script src="../data/textile-financials.js?v=9e97db90c208" defer></script>
 <script src="app/textile-listed-data.js?v=3f852897633b" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
-<script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="dệt may"></script>
+<script src="app/peer-valuation.js?v=d1e7273bab98" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/textile.js?v=451afd78be92" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
@@ -65,12 +67,12 @@
 <script src="../data/textile-policy.js?v=bda8ccde93a2" defer></script>
 <script src="app/textile-policy.js?v=b050261c33ea" defer></script>
 <link rel="stylesheet" href="app/textile-policy.css?v=2cd55f7f42aa">
-<script src="app/textile-frame.js?v=ed16d364d4d2" defer></script>
+<script src="app/textile-frame.js?v=99c1c45730bb" defer></script>
 <script src="../data/textile-news.js?v=b9cb139ef754" defer></script>
 <script src="app/textile-news.js?v=e315f77eecee" defer></script>
 <script src="app/legal-config.js?v=b06a7e37b411" defer></script>
 <script src="app/sector-legal.js?v=37028112dd61" defer></script>
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-dien-cs-dropbox"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-dien-db"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -96,15 +98,15 @@
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="textile" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=a22e22dce5ad">
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
-<link rel="stylesheet" href="app/compact-layout.css?v=cf6fd4bf5aa0">
-<script src="app/compact-layout.js?v=aca9b3bc9b70" defer></script>
+<link rel="stylesheet" href="app/compact-layout.css?v=8d4235b32bd9">
+<script src="app/compact-layout.js?v=4a34d5616681" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <script src="app/textile-listed.js?v=220e09a00ee9" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
-<script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
 </head>
 <body data-sector="textile">
 <nav data-site-navigation="textile"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="../Bat-dong-san/">Bất động sản</a><a data-site-route="textile" href="./" aria-current="page">Dệt may</a><a data-site-route="port" href="../Cang-bien/">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>

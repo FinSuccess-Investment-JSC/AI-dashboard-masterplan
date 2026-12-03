@@ -1,0 +1,797 @@
+{
+ "industry": "aggregate",
+ "researched_at": "2026-12-03",
+ "assets": [
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 15",
+   "notes": "Hạn 31/07/2042 khớp thời hạn sử dụng đất theo QĐ 1538/QĐ-UBND (Stockbiz). Trữ lượng 35,59 triệu m³ là mốc 1/1/2025.",
+   "company_id": "VLB",
+   "ticker": "VLB",
+   "legal_owner": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "operator": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "ultimate_parent": null,
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+   "source_document": "FPTS - Báo cáo cập nhật định giá VLB (06/04/2026), phụ lục I",
+   "reporting_date": null,
+   "publication_date": "2026-04-06",
+   "operational_status": "operating",
+   "asset_id": "agg-vlb-thanh-phu-1",
+   "asset_name": "Mỏ đá Thạnh Phú 1 (VLB)",
+   "district": "xã Thạnh Phú / xã Thiện Tân, huyện Vĩnh Cửu (cũ)",
+   "address": "Thạnh Phú - Thiện Tân, Vĩnh Cửu (FPTS ghi phường Trảng Dài sau sáp nhập)",
+   "latitude": 10.985,
+   "longitude": 106.845,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng khu vực xã Thạnh Phú, huyện Vĩnh Cửu (tên xã theo QĐ 1538/QĐ-UBND qua Stockbiz); chưa có tọa độ trong giấy phép",
+   "metrics": {
+    "mining_area": {
+     "value": 83.7,
+     "unit": "ha",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "diện tích khai thác theo VLB/FPTS"
+    },
+    "licensed_annual_capacity": {
+     "value": 1800000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2042-07-31",
+     "unit": null,
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": null
+    },
+    "remaining_reserves": {
+     "value": 35590000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2025-01-01",
+     "source_url": "https://stockbiz.vn/tin-tuc/vlb-vua-bao-lai-khung-nam-2024-vlb-duoc-go-vuong-mo-da-thanh-phu-1/32384948",
+     "note": "trữ lượng nguyên khối còn lại đến 1/1/2025 (nguồn báo chí dẫn số Đồng Nai/VLB)"
+    },
+    "actual_production": {
+     "value": 2300000,
+     "unit": "m³ (sản lượng tiêu thụ)",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "FPTS: Thạnh Phú 1 đạt 2,3 triệu m³ năm 2025"
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 15",
+   "notes": "Trữ lượng 22,7 triệu m³ mốc 1/1/2025 (nguồn báo chí).",
+   "company_id": "VLB",
+   "ticker": "VLB",
+   "legal_owner": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "operator": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "ultimate_parent": null,
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+   "source_document": "FPTS - Báo cáo cập nhật định giá VLB (06/04/2026), phụ lục I",
+   "reporting_date": null,
+   "publication_date": "2026-04-06",
+   "operational_status": "operating",
+   "asset_id": "agg-vlb-thien-tan-2",
+   "asset_name": "Mỏ đá Thiện Tân 2 (VLB)",
+   "district": "xã Thiện Tân, huyện Vĩnh Cửu (cũ)",
+   "address": "Thiện Tân, Vĩnh Cửu",
+   "latitude": 10.995,
+   "longitude": 106.865,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng khu vực xã Thiện Tân, huyện Vĩnh Cửu; chưa có tọa độ trong giấy phép",
+   "metrics": {
+    "mining_area": {
+     "value": 65.0,
+     "unit": "ha",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "diện tích khai thác theo VLB/FPTS"
+    },
+    "licensed_annual_capacity": {
+     "value": 1500000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2038-06-30",
+     "unit": null,
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": null
+    },
+    "remaining_reserves": {
+     "value": 22700000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2025-01-01",
+     "source_url": "https://stockbiz.vn/tin-tuc/vlb-vua-bao-lai-khung-nam-2024-vlb-duoc-go-vuong-mo-da-thanh-phu-1/32384948",
+     "note": "trữ lượng nguyên khối còn lại đến 1/1/2025 (nguồn báo chí dẫn số Đồng Nai/VLB)"
+    },
+    "actual_production": {
+     "value": 2200000,
+     "unit": "m³ (sản lượng tiêu thụ)",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "FPTS: Thiện Tân 2 đạt 2,2 triệu m³ năm 2025"
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 15",
+   "notes": "Tháng 2/2025 Giám đốc VLB nói trữ lượng còn hơn 24 triệu m³ (Stockbiz), khác mốc thời điểm. Có khoảng 1,5 triệu m³ vật liệu san lấp tồn tại mỏ chưa được cấp phép thương mại hóa (FPTS).",
+   "company_id": "VLB",
+   "ticker": "VLB",
+   "legal_owner": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "operator": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "ultimate_parent": null,
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+   "source_document": "FPTS - Báo cáo cập nhật định giá VLB (06/04/2026), phụ lục I",
+   "reporting_date": null,
+   "publication_date": "2026-04-06",
+   "operational_status": "operating",
+   "asset_id": "agg-vlb-tan-cang-1",
+   "asset_name": "Mỏ đá Tân Cang 1 (VLB)",
+   "district": "phường Phước Tân, TP Biên Hòa (cũ)",
+   "address": "Phước Tân, Biên Hòa",
+   "latitude": 10.915,
+   "longitude": 106.945,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng cụm mỏ Tân Cang - Phước Tân, Biên Hòa; chưa có tọa độ trong giấy phép",
+   "metrics": {
+    "mining_area": {
+     "value": 62.9,
+     "unit": "ha",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "diện tích khai thác theo VLB/FPTS"
+    },
+    "licensed_annual_capacity": {
+     "value": 1500000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2039-01-01",
+     "unit": null,
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": null
+    },
+    "remaining_reserves": {
+     "value": 22650000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2025-01-01",
+     "source_url": "https://stockbiz.vn/tin-tuc/vlb-vua-bao-lai-khung-nam-2024-vlb-duoc-go-vuong-mo-da-thanh-phu-1/32384948",
+     "note": "trữ lượng nguyên khối còn lại đến 1/1/2025 (nguồn báo chí dẫn số Đồng Nai/VLB)"
+    },
+    "actual_production": {
+     "value": 2430000,
+     "unit": "m³ (sản lượng tiêu thụ)",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "FPTS: sản lượng tiêu thụ Tân Cang 1 năm 2025 giảm xuống 2,43 triệu m³; độ sâu tối đa cho phép -80m"
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 15",
+   "notes": "Sản lượng 2025 chỉ có số tổng cụm Soklu 2+5 khoảng 0,66 triệu m³ (FPTS), không tách từng mỏ. Giấy phép Soklu bị Thanh tra Chính phủ nêu sai phạm, tỉnh rà soát (thoibaotaichinhvietnam.vn). Trữ lượng 2,3 triệu m³ mốc 1/1/2025.",
+   "company_id": "VLB",
+   "ticker": "VLB",
+   "legal_owner": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "operator": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "ultimate_parent": null,
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+   "source_document": "FPTS - Báo cáo cập nhật định giá VLB (06/04/2026), phụ lục I",
+   "reporting_date": null,
+   "publication_date": "2026-04-06",
+   "operational_status": "operating",
+   "asset_id": "agg-vlb-soklu-2",
+   "asset_name": "Mỏ đá Soklu 2 (VLB)",
+   "district": "xã Gia Kiệm, huyện Thống Nhất",
+   "address": "Gia Kiệm, Thống Nhất",
+   "latitude": 11.02,
+   "longitude": 107.15,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "gần trung tâm xã Gia Kiệm, huyện Thống Nhất (cũ) theo địa chỉ mỏ; sửa 03/12 (tọa độ trước lệch ~13 km về phía tây)",
+   "metrics": {
+    "mining_area": {
+     "value": 17.8,
+     "unit": "ha",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "diện tích khai thác theo VLB/FPTS"
+    },
+    "licensed_annual_capacity": {
+     "value": 400000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2031-11-28",
+     "unit": null,
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": null
+    },
+    "remaining_reserves": {
+     "value": 2300000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2025-01-01",
+     "source_url": "https://stockbiz.vn/tin-tuc/vlb-vua-bao-lai-khung-nam-2024-vlb-duoc-go-vuong-mo-da-thanh-phu-1/32384948",
+     "note": "trữ lượng nguyên khối còn lại đến 1/1/2025 (nguồn báo chí dẫn số Đồng Nai/VLB)"
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 15",
+   "notes": "Ngừng khai thác từ 3/2025 do hết hạn giấy phép; gia hạn theo QĐ 473/QĐ-UBND (Đồng Nai), hoạt động lại từ Q3/2025 (FPTS). Trữ lượng hơn 1,72 triệu m³ mốc 1/1/2025.",
+   "company_id": "VLB",
+   "ticker": "VLB",
+   "legal_owner": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "operator": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "ultimate_parent": null,
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+   "source_document": "FPTS - Báo cáo cập nhật định giá VLB (06/04/2026), phụ lục I",
+   "reporting_date": null,
+   "publication_date": "2026-04-06",
+   "operational_status": "operating",
+   "asset_id": "agg-vlb-soklu-5",
+   "asset_name": "Mỏ đá Soklu 5 (VLB)",
+   "district": "xã Gia Kiệm, huyện Thống Nhất",
+   "address": "Gia Kiệm, Thống Nhất",
+   "latitude": 11.03,
+   "longitude": 107.16,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "gần trung tâm xã Gia Kiệm, huyện Thống Nhất (cũ) theo địa chỉ mỏ; sửa 03/12 (tọa độ trước lệch ~13 km về phía tây)",
+   "metrics": {
+    "mining_area": {
+     "value": 29.4,
+     "unit": "ha",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "diện tích khai thác theo VLB/FPTS"
+    },
+    "licensed_annual_capacity": {
+     "value": 500000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2029-08-28",
+     "unit": null,
+     "as_of": "2026-04",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2026/04/06/VLBBao_cao_cap_nhat_dinh_giaHieuLT4Final_e13afe95.pdf",
+     "note": null
+    },
+    "remaining_reserves": {
+     "value": 1720000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2025-01-01",
+     "source_url": "https://stockbiz.vn/tin-tuc/vlb-vua-bao-lai-khung-nam-2024-vlb-duoc-go-vuong-mo-da-thanh-phu-1/32384948",
+     "note": "trữ lượng nguyên khối còn lại đến 1/1/2025 (nguồn báo chí dẫn số Đồng Nai/VLB)"
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 6-7",
+   "notes": "Hạn chỉ có năm 2037. Trữ lượng 8,2 triệu m³ (cuối 2024), không phải 35,6 triệu m³ (35,59 triệu m³ là của mỏ Thạnh Phú 1 của VLB). Độ sâu 80m.",
+   "company_id": "DHA",
+   "ticker": "DHA",
+   "legal_owner": "CTCP Hóa An",
+   "operator": "CTCP Hóa An",
+   "ultimate_parent": null,
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+   "source_document": "FPTS - Báo cáo định giá lần đầu DHA (21/08/2025)",
+   "reporting_date": "2024-12-31",
+   "publication_date": "2025-08-21",
+   "operational_status": "operating",
+   "asset_id": "agg-dha-tan-cang-3",
+   "asset_name": "Mỏ đá Tân Cang 3 (DHA)",
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "district": "phường Tam Phước, TP Biên Hòa (cũ)",
+   "address": "phường Tam Phước, TP Biên Hòa (cũ)",
+   "latitude": 10.91,
+   "longitude": 106.97,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng cụm mỏ Tân Cang - Tam Phước; vị trí theo báo cáo phân tích, chưa có tọa độ giấy phép",
+   "metrics": {
+    "remaining_reserves": {
+     "value": 8200000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2024-12-31",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": "trữ lượng còn lại"
+    },
+    "licensed_annual_capacity": {
+     "value": 488000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2025-08",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2037",
+     "unit": null,
+     "as_of": "2025-08",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": null
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 6-7",
+   "notes": "Đã đạt độ sâu tối đa 80m; FPTS dự báo sản lượng 2025-2026 giảm hơn 40% so 2024. Một báo cáo khác ghi hạn 09/2026, chưa xác minh được; ghi theo FPTS (02/2027).",
+   "company_id": "DHA",
+   "ticker": "DHA",
+   "legal_owner": "CTCP Hóa An",
+   "operator": "CTCP Hóa An",
+   "ultimate_parent": null,
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+   "source_document": "FPTS - Báo cáo định giá lần đầu DHA (21/08/2025)",
+   "reporting_date": "2024-12-31",
+   "publication_date": "2025-08-21",
+   "operational_status": "operating",
+   "asset_id": "agg-dha-thanh-phu-2",
+   "asset_name": "Mỏ đá Thạnh Phú 2 (DHA)",
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "district": "xã Thiện Tân, huyện Vĩnh Cửu (cũ)",
+   "address": "xã Thiện Tân, huyện Vĩnh Cửu (cũ)",
+   "latitude": 10.99,
+   "longitude": 106.855,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng khu vực xã Thiện Tân, Vĩnh Cửu; vị trí theo báo cáo phân tích",
+   "metrics": {
+    "remaining_reserves": {
+     "value": 2800000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2024-12-31",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": "trữ lượng còn lại"
+    },
+    "licensed_annual_capacity": {
+     "value": 818000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2025-08",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2027-02",
+     "unit": null,
+     "as_of": "2025-08",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": null
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": "tr. 6-7",
+   "notes": "Độ sâu 50m. Hạn chỉ có năm 2038 (một nguồn cũ ghi 08/2025, dữ liệu cũ).",
+   "company_id": "DHA",
+   "ticker": "DHA",
+   "legal_owner": "CTCP Hóa An",
+   "operator": "CTCP Hóa An",
+   "ultimate_parent": null,
+   "region": "Nam",
+   "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+   "source_document": "FPTS - Báo cáo định giá lần đầu DHA (21/08/2025)",
+   "reporting_date": "2024-12-31",
+   "publication_date": "2025-08-21",
+   "operational_status": "operating",
+   "asset_id": "agg-dha-nui-gio",
+   "asset_name": "Mỏ đá Núi Gió (DHA)",
+   "province": "Đồng Nai",
+   "province_old": "Bình Phước",
+   "district": "xã Tân Lợi, huyện Hớn Quản (cũ)",
+   "address": "xã Tân Lợi, huyện Hớn Quản (cũ)",
+   "latitude": 11.62,
+   "longitude": 106.62,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng khu vực huyện Hớn Quản (cũ), Bình Phước; xã Tân Lợi theo tổng hợp báo cáo phân tích, chưa kiểm chứng bằng văn bản giấy phép",
+   "metrics": {
+    "remaining_reserves": {
+     "value": 5300000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2024-12-31",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": "trữ lượng còn lại"
+    },
+    "licensed_annual_capacity": {
+     "value": 300000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2025-08",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": "công suất cấp phép"
+    },
+    "license_expiry": {
+     "value": "2038",
+     "unit": null,
+     "as_of": "2025-08",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/08/21/DHABao_cao_dinh_gia_lan_dauNhiVY_dfd15e1c.pdf",
+     "note": null
+    }
+   }
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": null,
+   "notes": "Số liệu nền cũ (2021); chưa có trữ lượng còn lại mới.",
+   "company_id": "KSB",
+   "ticker": "KSB",
+   "legal_owner": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "operator": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "ultimate_parent": null,
+   "region": "Nam",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bình Dương",
+   "operational_status": "operating",
+   "asset_id": "agg-ksb-tan-my",
+   "asset_name": "Mỏ đá Tân Mỹ (KSB)",
+   "district": "cụm mỏ Tân Mỹ - Thường Tân, huyện Bắc Tân Uyên (cũ)",
+   "address": "Tân Mỹ, Bắc Tân Uyên",
+   "latitude": 11.2,
+   "longitude": 106.85,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng trung tâm huyện Bắc Tân Uyên; chỉ biết cụm Tân Mỹ - Thường Tân (FPTS-NNC)",
+   "metrics": {
+    "mining_area": {
+     "value": 40.96,
+     "unit": "ha",
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "409.600 m2 theo bảng MBS"
+    },
+    "licensed_reserves": {
+     "value": 22000000,
+     "unit": "m³",
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "theo MBS, không rõ nguyên khối hay thành phẩm; không phải trữ lượng còn lại hiện tại"
+    },
+    "licensed_annual_capacity": {
+     "value": 2200000,
+     "unit": "m³/năm",
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "MBS; ĐHĐCĐ 2026 nói nâng từ 2,2 lên 2,7 triệu m³/năm tùy thị trường"
+    },
+    "license_expiry": {
+     "value": "2029-08-28",
+     "unit": null,
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "ĐHĐCĐ 2026 cũng nêu giấy phép đến 2029, khai thác xuống sâu 120m"
+    }
+   },
+   "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+   "source_document": "MBS - Báo cáo lần đầu KSB (số liệu đến 31/12/2021); ĐHĐCĐ KSB 19/06/2026 qua Báo Pháp luật",
+   "reporting_date": "2021-12-31",
+   "publication_date": null
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": null,
+   "notes": "Trữ lượng/công suất là số 2021 của MBS.",
+   "company_id": "KSB",
+   "ticker": "KSB",
+   "legal_owner": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "operator": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "ultimate_parent": null,
+   "region": "Nam",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bình Dương",
+   "operational_status": "operating",
+   "asset_id": "agg-ksb-phuoc-vinh",
+   "asset_name": "Mỏ đá Phước Vĩnh (KSB)",
+   "district": "thị trấn Phước Vĩnh, huyện Phú Giáo (cũ)",
+   "address": "Phước Vĩnh, Phú Giáo",
+   "latitude": 11.3,
+   "longitude": 106.8,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng thị trấn Phước Vĩnh, Phú Giáo; chưa có tọa độ giấy phép",
+   "metrics": {
+    "mining_area": {
+     "value": 29.62,
+     "unit": "ha",
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "296.200 m2"
+    },
+    "licensed_reserves": {
+     "value": 6000000,
+     "unit": "m³",
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "MBS"
+    },
+    "licensed_annual_capacity": {
+     "value": 940000,
+     "unit": "m³/năm",
+     "as_of": "2021-12-31",
+     "source_url": "https://mbs.com.vn/media/og2nxt3v/báo-cáo-lần-đầu-ksb-công-ty-cổ-phần-khoáng-sản-và-xây-dựng-bình-dương.pdf",
+     "note": "MBS"
+    },
+    "license_expiry": {
+     "value": "2027-06",
+     "unit": null,
+     "as_of": "2026-06-19",
+     "source_url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.md",
+     "note": "ĐHĐCĐ KSB 2026: giấy phép hiện tại hết hạn 6/2027, đang xin thăm dò và khai thác xuống sâu 100m (MBS 2021 ghi 13/01/2023, số cũ)"
+    }
+   },
+   "source_url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.md",
+   "source_document": "ĐHĐCĐ KSB 19/06/2026 (Báo Pháp luật 21/06/2026); MBS báo cáo lần đầu",
+   "reporting_date": null,
+   "publication_date": "2026-06-21"
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": null,
+   "notes": "Nguồn 2024 là chấp thuận chủ trương đầu tư (thời hạn 9 năm), không phải giấy phép; một nguồn khác nêu trữ lượng 10,7 triệu m³, chưa khớp nên không dùng.",
+   "company_id": "KSB",
+   "ticker": "KSB",
+   "legal_owner": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "operator": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "ultimate_parent": null,
+   "region": "Nam",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bình Dương",
+   "operational_status": "operating",
+   "asset_id": "agg-ksb-tam-lap-3",
+   "asset_name": "Mỏ đá Tam Lập 3 (KSB)",
+   "district": "thị trấn Phước Vĩnh và xã Tam Lập, huyện Phú Giáo (cũ)",
+   "address": "Phước Vĩnh - Tam Lập, Phú Giáo",
+   "latitude": 11.325,
+   "longitude": 106.815,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "tọa độ ước lượng giữa thị trấn Phước Vĩnh và xã Tam Lập; chưa có tọa độ giấy phép",
+   "metrics": {
+    "mining_area": {
+     "value": 36.65,
+     "unit": "ha",
+     "as_of": "2024-01",
+     "source_url": "https://tapchicongthuong.vn/khoang-san-va-xay-dung-binh-duong--ksb--duoc-cap-phep-mo-da-moi-cong-suat-gan-1-5-trieu-m3-nam-115805.htm",
+     "note": "theo quyết định chấp thuận chủ trương đầu tư"
+    },
+    "licensed_reserves": {
+     "value": 7500000,
+     "unit": "m³ đá xây dựng",
+     "as_of": "2024-01",
+     "source_url": "https://tapchicongthuong.vn/khoang-san-va-xay-dung-binh-duong--ksb--duoc-cap-phep-mo-da-moi-cong-suat-gan-1-5-trieu-m3-nam-115805.htm",
+     "note": "gần 7,5 triệu m³ huy động vào thiết kế (ngoài 1,6 triệu m³ lớp phủ)"
+    },
+    "licensed_annual_capacity": {
+     "value": 1000000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2024-01",
+     "source_url": "https://tapchicongthuong.vn/khoang-san-va-xay-dung-binh-duong--ksb--duoc-cap-phep-mo-da-moi-cong-suat-gan-1-5-trieu-m3-nam-115805.htm",
+     "note": "tương đương hơn 1,47 triệu m³ đá nguyên khai/năm"
+    },
+    "license_start": {
+     "value": "2025",
+     "unit": null,
+     "as_of": "2026-06",
+     "source_url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.md",
+     "note": "khai thác từ giữa 2025"
+    },
+    "actual_production": {
+     "value": 80000,
+     "unit": "m³/tháng",
+     "as_of": "đầu 2026",
+     "source_url": "https://doanhnhan.baophapluat.vn/dhdcd-ksb-2026-uoc-lai-6-thang-vuot-65-ke-hoach-don-luc-phat-trien-khu-cong-nghiep-va-tang-cong-suat-mo-da.md",
+     "note": "dự kiến nâng 120.000 m³/tháng từ 7/2026"
+    }
+   },
+   "source_url": "https://tapchicongthuong.vn/khoang-san-va-xay-dung-binh-duong--ksb--duoc-cap-phep-mo-da-moi-cong-suat-gan-1-5-trieu-m3-nam-115805.htm",
+   "source_document": "Tạp chí Công Thương 08/01/2024; ĐHĐCĐ KSB 2026",
+   "reporting_date": null,
+   "publication_date": "2024-01-08"
+  },
+  {
+   "industry": "aggregate",
+   "asset_type": "stone_quarry",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "last_verified": "2026-12-03",
+   "source_page": null,
+   "notes": "Doanh thu 2024 mỏ Mũi Tàu 219 tỷ đồng (78% doanh thu NNC). Xã Tân Lập chưa kiểm bằng văn bản giấy phép.",
+   "asset_id": "agg-nnc-mui-tau",
+   "asset_name": "Mỏ đá Mũi Tàu (NNC)",
+   "company_id": "NNC",
+   "ticker": "NNC",
+   "legal_owner": "CTCP Đá Núi Nhỏ",
+   "operator": "CTCP Đá Núi Nhỏ (Chi nhánh Bình Phước)",
+   "ultimate_parent": null,
+   "province": "Đồng Nai",
+   "province_old": "Bình Phước",
+   "region": "Nam",
+   "district": "huyện Đồng Phú (cũ), cụm Đồng Phú - Phú Giáo",
+   "address": "Tân Lập, Đồng Phú",
+   "latitude": 11.5,
+   "longitude": 106.88,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "tọa độ ước lượng khu vực huyện Đồng Phú (cũ); FPTS xếp mỏ trong cụm Đồng Phú - Phú Giáo; xã Tân Lập theo tin báo chí, chưa có tọa độ giấy phép",
+   "operational_status": "operating",
+   "metrics": {
+    "licensed_reserves": {
+     "value": 22509000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2019",
+     "source_url": "https://static1.vietstock.vn/edocs/18527/DuyNHKBao_cao_dinh_gia_lan_dau_NNC_c0067741.pdf",
+     "note": "trữ lượng khai thác theo giấy phép 01/2019"
+    },
+    "remaining_reserves": {
+     "value": 20200000,
+     "unit": "m³ nguyên khối",
+     "as_of": "2025",
+     "source_url": "https://static1.vietstock.vn/edocs/18527/DuyNHKBao_cao_dinh_gia_lan_dau_NNC_c0067741.pdf",
+     "note": "FPTS; độ sâu -20m"
+    },
+    "licensed_annual_capacity": {
+     "value": 1000000,
+     "unit": "m³ nguyên khối/năm",
+     "as_of": "2026-01",
+     "source_url": "https://static1.vietstock.vn/edocs/18527/DuyNHKBao_cao_dinh_gia_lan_dau_NNC_c0067741.pdf",
+     "note": "tương đương 1,4 triệu m³ thành phẩm/năm"
+    },
+    "license_expiry": {
+     "value": "2043",
+     "unit": null,
+     "as_of": "2019",
+     "source_url": "https://static1.vietstock.vn/edocs/18527/DuyNHKBao_cao_dinh_gia_lan_dau_NNC_c0067741.pdf",
+     "note": null
+    },
+    "license_start": {
+     "value": "2019-01",
+     "unit": null,
+     "as_of": "2019",
+     "source_url": "https://static1.vietstock.vn/edocs/18527/DuyNHKBao_cao_dinh_gia_lan_dau_NNC_c0067741.pdf",
+     "note": "giấy phép nâng trữ lượng/công suất; mỏ hoạt động từ 2007"
+    }
+   },
+   "source_url": "https://static1.vietstock.vn/edocs/18527/DuyNHKBao_cao_dinh_gia_lan_dau_NNC_c0067741.pdf",
+   "source_document": "FPTS - Báo cáo định giá lần đầu NNC (07/01/2026)",
+   "reporting_date": "2025-12-26",
+   "publication_date": "2026-01-07"
+  }
+ ],
+ "companies": [
+  {
+   "company_id": "VLB",
+   "ticker": "VLB",
+   "name": "CTCP Xây dựng và Sản xuất Vật liệu xây dựng Biên Hòa",
+   "aliases": [
+    "Biên Hòa Building Materials"
+   ],
+   "listed_exchange": "UPCOM",
+   "parent": null,
+   "industry": "aggregate"
+  },
+  {
+   "company_id": "DHA",
+   "ticker": "DHA",
+   "name": "CTCP Hóa An",
+   "aliases": [
+    "Hóa An"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": null,
+   "industry": "aggregate"
+  },
+  {
+   "company_id": "KSB",
+   "ticker": "KSB",
+   "name": "CTCP Khoáng sản và Xây dựng Bình Dương",
+   "aliases": [
+    "Khoáng sản Bình Dương"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": null,
+   "industry": "aggregate"
+  },
+  {
+   "company_id": "NNC",
+   "ticker": "NNC",
+   "name": "CTCP Đá Núi Nhỏ",
+   "aliases": [
+    "Núi Nhỏ"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": null,
+   "industry": "aggregate"
+  }
+ ],
+ "gaps": [
+  "Mỏ cát: chưa tìm được quyết định/giấy phép chính thức có số liệu rõ nguồn từ cổng địa phương; không đưa tài sản cát nào.",
+  "C32, DND: không tìm thấy nguồn công khai về mỏ đá của hai doanh nghiệp này; bỏ.",
+  "Mỏ Núi Nhỏ (NNC, dừng khai thác từ 2021, giấy phép hết 31/12/2019) và mỏ Tân Đông Hiệp (KSB, ngừng 2019-2020): nguồn không nêu rõ vị trí xã/huyện; không đưa vào.",
+  "Mỏ Thiện Tân 7 (KSB, hạn 29/01/2035, trữ lượng 4 triệu m³ theo MBS 2021) và mỏ Tây Kà Rôm 1 (Ánh Dương, DHA đang mua, 13,3 triệu m³, đến 28/08/2049): chưa xác minh vị trí/sở hữu hiện tại; không đưa vào.",
+  "Phước Hòa, Cường Thuận IDICO (CTI: Thiện Tân 10, Tân Cang 8) và các mỏ khác: chưa có số liệu rõ nguồn.",
+  "Tọa độ tất cả mỏ là ước lượng cấp xã/huyện, chưa có tọa độ trong giấy phép/ĐTM.",
+  "Đối chiếu số gợi ý dashboard: VLB 5,7 triệu m³ nguyên khối/năm (= 7,9 triệu m³ thành phẩm) và 5 mỏ đúng theo FPTS 04/2026; tổng trữ lượng 5 mỏ đến 1/1/2025 cộng từ Stockbiz là ~85,0 triệu m³ (FPTS-DHA ghi VLB 85,2 triệu m³ cuối 2024; DSC ghi >86). KSB Tân Mỹ 2,2 triệu m³/năm đúng nhưng là số MBS 2021; Phước Vĩnh hết 6/2027 đúng. DHA 3 mỏ 1,606 triệu m³/năm đúng nhưng Tân Cang 3 trữ lượng 35,6 triệu m³ là SAI (8,2 triệu m³ cuối 2024; 35,59 triệu là Thạnh Phú 1 của VLB).",
+  "KSB sở hữu 22,1% VLB qua Công ty TNHH Đầu tư KSB (FPTS 04/2026); không cộng vào mỏ VLB, economic_ownership_pct để null vì nguồn không nêu tỷ lệ cấp tài sản.",
+  "Ngày đăng bài Stockbiz (trữ lượng VLB 1/1/2025) khoảng 05/2025, không chắc; số liệu VLB giấy phép lấy từ phụ lục FPTS, chưa đối chiếu quyết định gốc."
+ ]
+}

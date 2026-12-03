@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Hàng không Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
 <script src="app/sector-boot.js?v=e24b91b2110c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
@@ -23,7 +24,10 @@
 <script src="../data/aviation-manual.js?v=9fd03086b3ee" defer></script>
 <script src="../data/aviation-financials.js?v=f21eaea51c7a" defer></script>
 <script src="app/industry-fin.js?v=3c889c562923" defer></script>
-<script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="../data/consensus-aviation.js?v=dae6c1c9442c" defer></script>
+<script src="app/sector-consensus.js?v=92f02c983bcc" defer></script>
+<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="hàng không"></script>
+<script src="app/peer-valuation.js?v=d1e7273bab98" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/aviation.js?v=774aa04eb137" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
@@ -32,8 +36,9 @@
 <script src="app/aviation-listed.js?v=9c1a01707ae1" defer></script>
 <script src="app/sector-visuals.js?v=600d63e56c74" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
-<script src="app/aviation-config.js?v=33bc66967082" defer></script>
-<script src="app/pkg-dashboard.js?v=0039461a9a4b" defer></script>
+<script src="app/aviation-models.js?v=c840ed0f2544" defer></script>
+<script src="app/aviation-config.js?v=3542aba4aadd" defer></script>
+<script src="app/pkg-dashboard.js?v=12bdad719a89" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -67,8 +72,8 @@
 <script src="app/link-twin.js?v=87a83a6b7654" defer></script>
 <script src="app/aviation-map.js?v=c14e4a38859e" defer></script>
 <script src="app/pkg-frame.js?v=85e9ec0dba1f" defer></script>
-<link rel="stylesheet" href="app/pkg-frame.css?v=0b739e1151d5">
-<script src="app/site-navigation.js?v=76e564a6b0f8" data-release="20261203-dien-cs-dropbox"></script>
+<link rel="stylesheet" href="app/pkg-frame.css?v=b44b749d8256">
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-dien-db"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -92,14 +97,14 @@
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
-<link rel="stylesheet" href="app/compact-layout.css?v=cf6fd4bf5aa0">
-<script src="app/compact-layout.js?v=aca9b3bc9b70" defer></script>
+<link rel="stylesheet" href="app/compact-layout.css?v=8d4235b32bd9">
+<script src="app/compact-layout.js?v=4a34d5616681" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
-<script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
 </head>
 <body data-sector="retail" data-pkg="aviation">
 <nav data-site-navigation="aviation" aria-label="Điều hướng dashboard ngành"></nav>
@@ -148,7 +153,6 @@
       </div>
       <div class="card" data-block-id="hk-05" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Mô hình kiếm tiền theo loại hình kinh doanh</div>
-        <div class="chart-sub">hãng bay truyền thống · hãng chi phí thấp · cảng hàng không · nhà ga hàng hóa · phục vụ mặt đất · bán lẻ nhà ga</div>
         <div id="hkModels"></div>
       </div>
       <div class="card" data-block-id="hk-10" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
@@ -173,6 +177,7 @@
         <div class="chart-title">Thị phần quốc tế của hãng Việt</div>
         <div class="chart-sub">% · khách quốc tế do hãng Việt vận chuyển ÷ khách quốc tế vận chuyển toàn thị trường, cùng kỳ</div>
         <div id="hkIntlShare"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-intlshare"></table></div></details>
       </div>
       <div class="card" data-block-id="hk-13" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Khách quốc tế đến Việt Nam theo thị trường</div>

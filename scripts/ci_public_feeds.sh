@@ -68,3 +68,9 @@ python scripts/fetch_rubber_markets.py --arbc-recent 2 || true
 python scripts/fetch_rubber_financials.py || true
 python scripts/build_rubber.py || true
 python scripts/build_rubber_policy.py || true   # dựng lại sau số cao su mới, nếu không test_rubber_policy lệch (lỗi 02/12/2026)
+# Thép Trung Quốc (03/12/2026): CISA 10 ngày (trang công khai MacroDataHub, tích lũy dần — không gọi /api/ vì robots.txt chặn);
+# hải quan TQ bảng (13)(14) theo lượng năm hiện tại (tháng 1–2 lấy thêm năm trước để đủ tháng 12); dựng lại data/steel/china/china-steel.js
+python scripts/fetch_mdh_page_table.py china-steel-output-inventory-cisa-2648 data/raw/public/cisa_tenday_long.csv || true
+python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(date +%Y).csv || true
+[ "$(date +%m)" -le 02 ] && python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(( $(date +%Y) - 1 )).csv $(( $(date +%Y) - 1 )) || true
+python scripts/build_china_steel.py || true

@@ -2,7 +2,7 @@
    Thay nội dung tab Định giá cũ bằng: 5 thẻ KPI, P/B ngành theo tuần (±1σ, đoạn nét đứt tới P/B tại giá mục tiêu), Upside theo mã,
    P/E forward 2026, P/B hiện tại so với tại giá mục tiêu, P/B theo nhóm, LNST 2026 dự phóng so với kế hoạch ĐHĐCĐ, khuyến nghị theo mã, bảng chi tiết.
    Dữ liệu: window.POWER_CONSENSUS (scripts/build_power_consensus.py từ WiData co_reports, co_plans và file định giá theo phiên).
-   Peer-valuation.js gọi window.VALUATION_TAB_MOUNT(body) khi có. Chỉ mô tả số liệu, không kết luận; thiếu số ghi N/A. Chart.js có sẵn trên trang. */
+   Tab riêng "Định giá · Consensus" (04), đứng sau tab Định giá; peer-valuation.js đọc window.VALUATION_EXTRA_TABS. Chỉ mô tả số liệu, không kết luận; thiếu số ghi N/A. Chart.js có sẵn trên trang. */
 (() => {
 'use strict';
 const D = window.POWER_CONSENSUS;
@@ -80,7 +80,6 @@ function mount(body) {
     </div></details>`;
   body.append(root);
   fillTable(root);
-  setTimeout(() => { const t = document.getElementById('of-mt14-valuation-tab'); if (t) t.innerHTML = t.innerHTML.replace(/Định giá(?! ·).*$/, 'Định giá · Consensus'); }, 0);
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); build(root); } }, {threshold: 0.05}); io.observe(root);
   const iv = setInterval(() => { if (built) return clearInterval(iv); if (root.checkVisibility?.() && root.getBoundingClientRect().height > 0) { clearInterval(iv); build(root); } }, 700);
 }
@@ -206,6 +205,7 @@ function buildRec(root) {
   lg.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i, on = !ch.isDatasetVisible(i); ch.setDatasetVisibility(i, on); b.setAttribute('aria-pressed', String(on)); ch.update('none'); }));
 }
 
-window.VALUATION_TAB_MOUNT = mount;
+// Đăng ký thành tab riêng sau tab Định giá (peer-valuation.js đọc danh sách này khi dựng sub-tab).
+(window.VALUATION_EXTRA_TABS ||= []).push({sub: 'consensus', label: 'Định giá · Consensus', mount});
 window.PowerConsensus = {mount};
 })();
