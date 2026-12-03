@@ -1,7 +1,7 @@
 /* Xuất khẩu hàng dệt, may theo loại hình doanh nghiệp (FDI – trong nước) · thẻ dm-41.
    Dữ liệu: window.TEXTILE_FDI_EXPORT (data/textile-fdi-export.js ← data/textile/fdi_export.json,
    scripts/build_textile_fdi_export.py), lưu triệu USD; đổi sang tỷ USD chỉ khi hiển thị.
-   Thứ tự: ô số năm cuối → cột chồng FDI/trong nước + đường tỷ trọng FDI (hoặc cơ cấu 100%) → dải lũy kế năm dở → nguồn.
+   Ô số năm cuối nằm ở đầu sub-tab (TX_KPIS trong textile-export.js). Thứ tự: cột chồng FDI/trong nước + đường tỷ trọng FDI (hoặc cơ cấu 100%) → dải lũy kế năm dở → nguồn.
    Mọi số (tỷ trọng, YoY, điểm %) tính từ dataset; năm thiếu không đổi thành 0, không nội suy.
    Chỉ mô tả dữ liệu, không nhận định. Vẽ SVG theo chiều rộng thật của khung, vẽ lại khi đổi cỡ.
    Kiểu chung với textile-export.js: app/textile-export.css (.txf-*). */
@@ -41,17 +41,6 @@ const sub = card?.querySelector('.chart-sub');
 if (sub) sub.textContent = `Việt Nam | ${ROWS[0].year}–${LAST.year}`;
 host.classList.add('txf');
 
-const kpis = make('div', 'txf-kpis');
-const KPI = [
-  ['Tổng kim ngạch xuất khẩu', `${nf(bn(LAST.total), 2)} tỷ USD`, LAST.yoyTotal, '%'],
-  ['Xuất khẩu FDI', `${nf(bn(LAST.fdi), 2)} tỷ USD`, LAST.yoyFdi, '%'],
-  ['Xuất khẩu trong nước', `${nf(bn(LAST.domestic), 2)} tỷ USD`, LAST.yoyDom, '%'],
-  ['Tỷ trọng FDI', `${nf(LAST.share, 1)}%`, LAST.dShare, ' điểm %'],
-];
-KPI.forEach(([l, v, d, u]) => kpis.append(make('div', 'txf-kpi',
-  `<span class="txf-kl">${l} · ${LAST.year}</span><b class="txf-kv">${v}</b>` +
-  (Number.isFinite(d) ? `<span class="txf-kd ${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${sg(d, 1)}${u} so với ${LAST.year - 1}</span>` : ''))));
-
 const bar = make('div', 'txf-bar');
 const rangeSeg = make('div', 'txf-seg'); rangeSeg.setAttribute('role', 'group'); rangeSeg.setAttribute('aria-label', 'Khoảng thời gian');
 const modeSeg = make('div', 'txf-seg'); modeSeg.setAttribute('role', 'group'); modeSeg.setAttribute('aria-label', 'Chế độ hiển thị');
@@ -69,7 +58,7 @@ const legend = make('div', 'txf-legend');
 bar.append(legend, make('span', 'txf-gap'), rangeSeg, modeSeg);
 
 const plot = make('div', 'txf-plot');
-host.replaceChildren(kpis, bar, plot);
+host.replaceChildren(bar, plot);
 
 const y = D.ytd;
 if (y && Number.isFinite(y.total)) {

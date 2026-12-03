@@ -3,9 +3,6 @@
      XdFlow.capitalMap(cfg, hooks)   – CapitalFlowMap: SwimlaneDiagram (tuyến kinh tế × NGUỒN VỐN → CHỦ ĐẦU TƯ → NHÀ THẦU),
                                        FlowNode, FlowConnector (đổi theo chế độ Dòng vốn / Hợp đồng / Thi công), SupplierStrip,
                                        CompanyTicker (bấm: tô sáng tuyến + DetailPanel).
-     XdFlow.modelView(cfg, hooks)    – ContractLifecycle + EconomicTimeline (4 track định tính), ProfitDriverTree,
-                                       hàng chỉ số (số do xd-frame.js tính từ BCTC, không có số thì không vẽ),
-                                       DriverTransmission, EconomicComparison.
    Dữ liệu (tuyến, nút, quan hệ, mã, driver) nằm trong XD_FLOW_CFG bên dưới; phần vẽ không biết gì về ngành.
    Quy tắc: không độ dày đường ngụ ý giá trị, không tỷ trọng tự đặt; độ dài thanh ở vòng đời hợp đồng chỉ là trình tự. */
 (() => {
@@ -111,47 +108,6 @@ function capitalMap(C, hooks = {}) {
   return root;
 }
 
-/* ======================= Mô hình kiếm tiền ======================= */
-function modelView(M, hooks = {}) {
-  const root = el('div', 'xf-model');
-  let cur = M.models[0].id;
-  const top = el('div', 'xf-bar');
-  top.append(seg(M.models.map(m => [m.id, m.label]), cur, k => { cur = k; render(); }, 'Mô hình nhà thầu'));
-  const tks = el('div', 'xf-mtks'); top.append(tks); root.append(top);
-
-  // ContractLifecycle + EconomicTimeline (trái) · ProfitDriverTree (phải); hẹp thì xếp dọc.
-  const duo = el('div', 'xf-duo'); root.append(duo);
-  const life = el('section', 'xf-life'); duo.append(life);
-  life.innerHTML = `<h4 class="xf-t">Vòng đời hợp đồng xây dựng</h4>
-    <ol class="xf-chev">${M.stages.map((s, i) => `<li><button type="button" data-st="${i}"><small>${String(i + 1).padStart(2, '0')}</small>${esc(s.name)}</button></li>`).join('')}</ol>
-    <div class="xf-tracks">${M.tracks.map(t => `<div class="xf-tr" data-tr="${esc(t.id)}"><span class="xf-tr-l">${esc(t.label)}</span><div class="xf-tr-b">${t.spans.map(([a, b, txt, cls]) => `<i class="${cls || ''}" style="grid-column:${a + 1} / ${b + 1};--c:${t.color}" title="${esc(txt || '')}">${txt ? `<em>${esc(txt)}</em>` : ''}</i>`).join('')}</div></div>`).join('')}
-      <div class="xf-tr xf-wc"><span class="xf-tr-l"></span><div class="xf-tr-b"><i style="grid-column:${M.wc[0] + 1} / ${M.wc[1] + 1}"></i><em style="grid-column:${M.wc[0] + 1} / ${M.wc[1] + 1}">${esc(M.wc[2])}</em></div></div></div>
-    <div class="xf-st-panel" aria-live="polite"></div>
-    <p class="xf-cap">${esc(M.lifeNote)}</p>`;
-  const tree = el('section', 'xf-tree'); duo.append(tree);
-  tree.innerHTML = `<h4 class="xf-t">Cơ chế tạo lợi nhuận của nhà thầu</h4>
-    <div class="xf-bl">${M.backlogEq.map(([op, t]) => `<span><em>${esc(op)}</em>${esc(t)}</span>`).join('')}</div>
-    ${M.tree.map(r => `<div class="xf-trow ${r.cls || ''}">${r.items.map(([id, op, t]) => `<div class="xf-tn" data-tn="${esc(id)}">${op ? `<em>${esc(op)}</em>` : ''}${esc(t)}</div>`).join('')}</div>${r.arrow ? '<div class="xf-tarrow" aria-hidden="true">↓</div>' : ''}`).join('')}
-    <p class="xf-cap">${esc(M.treeNote)}</p>`;
-
-  if (M.source) root.append(el('div', 'pw-src', M.source));
-
-  function stage(i) {
-    life.querySelectorAll('.xf-chev button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.st === i)));
-    const s = M.stages[i], p = life.querySelector('.xf-st-panel');
-    p.innerHTML = i == null ? '' : `<div><h5>${esc(s.name)}</h5><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div class="xf-st-k"><small>Chỉ tiêu theo dõi</small><b>${esc(s.kpi)}</b></div>`;
-  }
-  life.querySelector('.xf-chev').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.st; stage(b.getAttribute('aria-pressed') === 'true' ? null : i); });
-
-  function render() {
-    const m = M.models.find(x => x.id === cur);
-    root.dataset.model = cur;
-    tks.innerHTML = `<small>Doanh nghiệp tham chiếu</small>${m.tickers.map(t => `<span class="xf-tk" style="--c:${m.color}">${esc(t)}</span>`).join('')}${m.mixedNote ? `<small class="xf-mix">${esc(m.mixedNote)}</small>` : ''}`;
-  }
-  render();
-  return root;
-}
-
 /* ======================= Cấu hình ngành Xây dựng ======================= */
 const COL = {pub: '#2938A8', priv: '#2a9fa3', bot: '#861C52', sup: '#b8801f'};
 window.XD_FLOW_CFG = {
@@ -191,39 +147,7 @@ window.XD_FLOW_CFG = {
       {id: 'glass', name: 'Kính, gạch, sứ', tk: ['VGC']}, {id: 'steel', name: 'Thép xây dựng', desc: 'xem dashboard Thép'}, {id: 'subcon', name: 'Thầu phụ', desc: 'Nền móng, cơ điện, hoàn thiện'}]},
   },
   // Mã → vai trò; lanes để tô sáng tuyến. href: dữ liệu doanh nghiệp đang có (xd-frame dịch thành link).
-  tickers: {},
-  model: {
-    models: [
-      {id: 'infra', label: 'Nhà thầu hạ tầng', color: COL.pub, tickers: ['VCG', 'FCN', 'DPG', 'C4G', 'LCG'], mixedNote: 'VCG, DPG, LCG có thêm mảng bất động sản, năng lượng: số hợp nhất gồm mảng khác'},
-      {id: 'civil', label: 'Nhà thầu dân dụng & nhà xưởng', color: COL.priv, tickers: ['CTD', 'HBC']}
-    ],
-    stages: [
-      {name: 'Trúng thầu', items: ['Ký hợp đồng, hình thành backlog', 'Xác định giá trị hợp đồng', 'Điều khoản thanh toán, cơ chế điều chỉnh giá'], kpi: 'Giá trị hợp đồng ký mới, backlog'},
-      {name: 'Huy động', items: ['Nhận tạm ứng nếu hợp đồng quy định', 'Huy động nhân công, máy móc', 'Chuẩn bị vật liệu, tổ chức công trường'], kpi: 'Tạm ứng, nhu cầu vốn lưu động'},
-      {name: 'Thi công', items: ['Phát sinh chi phí, thực hiện khối lượng', 'Backlog chuyển thành doanh thu khi đủ điều kiện ghi nhận', 'Hình thành dở dang hoặc phải thu tùy hợp đồng, phương pháp kế toán'], kpi: 'Sản lượng thi công, chi phí, biên lợi nhuận'},
-      {name: 'Nghiệm thu', items: ['Xác nhận khối lượng thực hiện', 'Hoàn thiện hồ sơ thanh toán', 'Xác định quyền thu tiền theo hợp đồng'], kpi: 'Khối lượng nghiệm thu, công nợ'},
-      {name: 'Thu tiền', items: ['Thu theo tiến độ, thu hồi công nợ', 'Thanh toán nhà cung cấp', 'Giải phóng vốn lưu động; khoản giữ lại bảo hành theo hợp đồng'], kpi: 'CFO, số ngày phải thu, lợi nhuận chuyển thành tiền'}
-    ],
-    // spans: [cột bắt đầu, cột kết thúc] trên lưới 10 ô (mỗi giai đoạn 2 ô); chỉ là trình tự, không phải thời gian.
-    tracks: [
-      {id: 'backlog', label: 'Backlog', color: '#1D2678', spans: [[0, 10, 'giảm dần khi thực hiện', 'xf-fade']]},
-      {id: 'rev', label: 'Doanh thu', color: '#2938A8', spans: [[4, 8, 'ghi nhận theo tiến độ, nhiều lần']]},
-      {id: 'cost', label: 'Chi phí', color: '#c0392b', spans: [[2, 8, 'vật liệu, nhân công, máy, thầu phụ']]},
-      {id: 'cash', label: 'Dòng tiền', color: '#2a9fa3', spans: [[2, 3, 'tạm ứng'], [6, 10, 'thanh toán, thu nợ, bảo hành']]}
-    ],
-    wc: [3, 8, 'Vốn lưu động bị chiếm dụng: chi phí đã chi trước khi tiền về'],
-    lifeNote: 'Sơ đồ định tính về trình tự và sự chồng lấn; độ dài thanh không thể hiện số tháng hay giá trị. Doanh thu, nghiệm thu, thanh toán diễn ra nhiều lần trong quá trình thi công.',
-    backlogEq: [['', 'Backlog đầu kỳ'], ['+', 'hợp đồng ký mới'], ['−', 'giá trị đã thực hiện'], ['±', 'điều chỉnh'], ['=', 'backlog cuối kỳ']],
-    tree: [
-      {items: [['backlog', '', 'Backlog'], ['progress', '', 'Tiến độ'], ['done', '', 'Giá trị thực hiện']], arrow: true},
-      {cls: 'xf-key', items: [['rev', '', 'Doanh thu xây dựng']], arrow: true},
-      {cls: 'xf-cost', items: [['mat', '−', 'Vật liệu'], ['labor', '−', 'Nhân công'], ['mach', '−', 'Máy, thầu phụ'], ['ovh', '−', 'Chi phí chung']], arrow: true},
-      {cls: 'xf-key', items: [['gross', '=', 'Lãi gộp công trình']], arrow: true},
-      {cls: 'xf-cost', items: [['opex', '−', 'Chi phí quản lý, hoạt động'], ['fin', '−', 'Chi phí tài trợ vốn']], arrow: true},
-      {cls: 'xf-end', items: [['pbt', '=', 'Lợi nhuận trước thuế lõi']]}
-    ],
-    treeNote: 'Sơ đồ giản lược, không phải đối chiếu đầy đủ BCTC; lãi vay đã vốn hóa hoặc nằm trong giá vốn không trừ thêm lần nữa.',
-  }
+  tickers: {}
 };
 // Vai trò từng mã (ghép với nhóm ở data/construction-financials: companies[].note).
 const T = window.XD_FLOW_CFG.tickers, add = (codes, o) => codes.forEach(c => { T[c] = {...o, ...(o.per?.[c] || {})}; delete T[c].per; });
@@ -238,5 +162,5 @@ add(['VLB', 'KSB', 'DHA'], {lanes: ['pub', 'priv', 'bot'], color: COL.sup, href:
 add(['PLC'], {lanes: ['pub', 'bot'], color: COL.sup, href: '?fin=companies&m=materials#mt14', role: 'Phân phối nhựa đường (kèm hóa chất, dầu nhờn): bán cho nhà thầu làm đường.', drivers: ['Giá nhựa đường quốc tế', 'Khối lượng thi công đường']});
 add(['VGC'], {lanes: ['priv'], color: COL.sup, href: '?fin=companies&m=materials#mt14', role: 'Kính, gạch, sứ cho công trình dân dụng; kèm khu công nghiệp.', drivers: ['Sản lượng nhà ở, công trình dân dụng', 'Giá khí, điện'], note: 'Số hợp nhất gồm mảng khu công nghiệp.'});
 
-window.XdFlow = {capitalMap, modelView};
+window.XdFlow = {capitalMap};
 })();

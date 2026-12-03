@@ -54,3 +54,6 @@
 :root[data-theme=dark] .txm-row.on{background:#232A45}
 @media (max-width:900px){.txm{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.txm-row{grid-template-columns:72px minmax(0,1fr)}.txm-num{grid-column:1/-1;text-align:left;min-width:0}}
+
+/* Ô số đầu sub-tab Toàn ngành: 5 ô, tự xuống hàng khi hẹp (ghi đè lưới 4 cột chung của sector-frame.css) */
+html body .pp-pane>.pp-kpis.txk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}

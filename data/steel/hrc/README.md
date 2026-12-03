@@ -30,6 +30,6 @@ dữ liệu `data/steel/hrc/hrc-monitor.js` (`window.STEEL_HRC`) dựng bởi `s
 ## Ghi chú phương pháp
 
 - Mỗi quý HPG chọn một số chính: ưu tiên một nguồn ghi đủ tổng + nội địa + xuất khẩu (để cộng khớp), rồi số công bố trực tiếp, chính xác nhất; nguồn khác ghi ở `alt`. Bỏ Q3/2020 (100.000 tấn tròn, mâu thuẫn mốc ra mắt).
-- Chênh lệch giá = mức chào gần nhất trong tháng − bình quân các mức tham chiếu CFR trong tháng; so với CFR chưa thuế (chưa đủ dữ liệu tính giá nhập khẩu sau thuế theo xuất xứ/nhà sản xuất).
+- 03/12/2026: bỏ chart chênh lệch giá chào nội địa − CFR (lệch thời điểm: giá chào chốt đầu tháng so với bình quân CFR cả tháng). Dữ liệu `premium` vẫn dựng trong hrc-monitor.js nhưng không hiển thị.
 - Giá nhập khẩu bình quân theo nước = tổng trị giá ÷ tổng khối lượng cùng tháng.
 - Mốc chính sách dùng ngày hiệu lực; khi chỉ có ngày ký thì ghi rõ "ký".
