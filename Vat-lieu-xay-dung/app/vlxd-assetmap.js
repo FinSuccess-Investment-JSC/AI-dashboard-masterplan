@@ -53,6 +53,7 @@ function metricOf(a, k, attr) {
   let v = m.value; if (attr) { if (!fin(a.economic_ownership_pct)) return null; v = v * a.economic_ownership_pct / 100; }
   return {value: v, unit: m.unit, base: u.base, f: u.f, as_of: m.as_of};
 }
+const pname = n => String(n || '').replace(/^(Thành phố|TP\.?)\s+/i, '').trim();
 const fmtM = m => m == null ? '—' : fin(m.value) ? `${nf(m.value)} ${esc(m.unit || '')}` : esc(m.value);
 
 /* ---------- Dựng ---------- */
@@ -154,12 +155,23 @@ function draw() {
 
   function initMap() {
     const box = $('.am-map');
-    Promise.all([load(LEAF_CSS, true), load(MC_CSS, true), load(LEAF_JS), window.GAS_BASE ? null : load('app/vn-base.js')]).then(() => load(MC_JS)).then(() => {
+    Promise.all([load(LEAF_CSS, true), load(MC_CSS, true), load(LEAF_JS), window.GAS_BASE ? null : load('app/vn-base.js'), window.KCN_PARKS_GEO ? null : load('../data/kcn-parks-geo.js').catch(() => null)]).then(() => load(MC_JS)).then(() => {
       L = window.L;
       map = L.map(box, {zoomSnap: .25, minZoom: 5, maxZoom: 13, attributionControl: false, scrollWheelZoom: false, maxBounds: [[3, 98], [26, 118]], maxBoundsViscosity: .9});
       map.fitBounds(VN, {padding: [6, 6]});
-      L.control.attribution({prefix: false}).addAttribution('Nền: Natural Earth').addTo(map);
+      L.control.attribution({prefix: false}).addAttribution('Nền, ranh giới tỉnh: Natural Earth, hợp nhất theo NQ 202/2025/QH15').addTo(map);
       L.geoJSON(window.GAS_BASE, {interactive: false, style: f => { const ro = f.properties.role; return ro === 'vn' || ro === 'vn-isl' ? {color: '#b9c3d8', weight: .9, fillColor: '#ffffff', fillOpacity: 1} : {color: '#e1e5ee', weight: .6, fillColor: '#f2f4f8', fillOpacity: 1}; }}).addTo(map);
+      // 03/12/2026 người dùng: chia ranh giới địa phương — 34 tỉnh/thành hiện hành (data/kcn-parks-geo.js: Natural Earth 63 tỉnh cũ hợp nhất theo NQ 202/2025/QH15).
+      const G = window.KCN_PARKS_GEO;
+      if (G?.provinces?.length) {
+        const pv = L.geoJSON({type: 'FeatureCollection', features: G.provinces.map(p => ({type: 'Feature', properties: {name: p.name}, geometry: {type: 'MultiPolygon', coordinates: p.polys}}))},
+          {style: () => ({color: '#c3cbdc', weight: .8, fillColor: '#ffffff', fillOpacity: .01}), bubblingMouseEvents: false,
+           onEachFeature: (f, ly) => {
+             ly.bindTooltip(() => { const nm = pname(f.properties.name), n = scope().filter(a => pname(a.province) === nm).length; return `<b>${esc(f.properties.name)}</b><span>${n ? n + ' tài sản trong bộ lọc' : 'Chưa có tài sản trong bộ lọc'}</span>`; }, {sticky: true, className: 'am-tt am-tt-pv', direction: 'top', offset: [0, -8]});
+             ly.on('mouseover', () => ly.setStyle({color: '#6f7fa8', weight: 1.4, fillColor: '#eef2fb', fillOpacity: .55}));
+             ly.on('mouseout', () => pv.resetStyle(ly));
+           }}).addTo(map);
+      }
       [['QĐ. Hoàng Sa (Việt Nam)', [16.45, 112.05]], ['QĐ. Trường Sa (Việt Nam)', [9.9, 114.2]]].forEach(([t, p]) => L.marker(p, {interactive: false, icon: L.divIcon({className: 'am-isl', html: esc(t), iconSize: null})}).addTo(map));
       cluster = L.markerClusterGroup({maxClusterRadius: 34, showCoverageOnHover: false, spiderfyOnMaxZoom: true, disableClusteringAtZoom: 10,
         iconCreateFunction: c => { const n = c.getChildCount(), s = n < 10 ? 28 : n < 50 ? 34 : 40; return L.divIcon({className: 'am-cl', html: `<span>${n}</span>`, iconSize: [s, s]}); }}).addTo(map);
@@ -247,20 +259,27 @@ function draw() {
     return `<ul class="am-list">${list.map((a, i) => { const m = vals[i], g = m && groups[a.asset_type + '|' + m.base], exp = a.metrics?.license_expiry?.value;
       return `<li><button type="button" data-asset="${esc(a.asset_id)}"><b>${esc(a.asset_name)}</b><span>${esc(a.province)}${a.district ? ' · ' + esc(a.district) : ''}${exp ? ` · hết hạn ${esc(String(exp).slice(0, 4))}` : ''}${STATUS[a.operational_status] && a.operational_status !== 'operating' ? ` · ${esc(STATUS[a.operational_status])}` : ''}</span>${m ? `<em>${fmtM(m)}</em><i class="am-mb"><s style="width:${g ? Math.max(3, m.value * m.f / g * 100) : 0}%"></s></i>` : ''}</button></li>`; }).join('')}</ul>`;
   }
+  // 03/12/2026 người dùng: ô chọn doanh nghiệp nổi bật ở đầu panel; chọn xong panel hiện ngay nhà máy, mỏ, kho của doanh nghiệp đó.
+  function picker() {
+    const cos = coCandidates(), cur = S.cos.length === 1 ? S.cos[0] : '';
+    const grp = {}; cos.forEach(([id, n]) => { const k = baseScope().find(a => a.company_id === id)?.industry || 'cement'; (grp[k] ||= []).push([id, n]); });
+    const opt = ([id, n]) => `<option value="${esc(id)}"${id === cur ? ' selected' : ''}>${esc(CO.get(id)?.ticker ? CO.get(id).ticker + ' — ' + strip(CO.get(id).name) : coShort(id))} (${n})</option>`;
+    return `<div class="am-pick"><label for="am-pick-sel">Chọn doanh nghiệp để xem nhà máy, mỏ, kho</label><select id="am-pick-sel" class="am-pick-sel">
+      <option value=""${S.cos.length ? '' : ' selected'}>Tất cả doanh nghiệp (${cos.length})</option>${S.cos.length > 1 ? `<option value="__cmp" selected disabled>Đang so sánh: ${esc(S.cos.map(coShort).join(', '))}</option>` : ''}
+      ${Object.keys(IND).filter(k => grp[k]).map(k => `<optgroup label="${esc(IND[k].label)}">${grp[k].map(opt).join('')}</optgroup>`).join('')}</select></div>`;
+  }
   function panelRender() {
     if (S.asset) return panelAsset(A.find(a => a.asset_id === S.asset));
     const list = scope(), ind = IND[S.ind];
     if (!S.cos.length) {
-      const cos = coCandidates();
-      panel.innerHTML = `<header><small>${ind ? 'Nhóm ngành' : 'Toàn ngành'}</small><h4>${esc(ind ? ind.label : 'Vật liệu xây dựng')}</h4></header>
+      panel.innerHTML = picker() + `<header><small>${ind ? 'Nhóm ngành' : 'Toàn ngành'}</small><h4>${esc(ind ? ind.label : 'Vật liệu xây dựng')}</h4></header>
         <div class="am-kv am-kv2"><div><span>Tài sản đã thu thập</span><b>${list.length}</b></div><div><span>Doanh nghiệp</span><b>${new Set(list.map(a => a.company_id)).size}</b></div></div>
         ${S.ind === 'all' ? `<div class="am-kv">${Object.entries(IND).map(([k, v]) => `<span class="am-ind"><i style="background:${v.color}"></i>${esc(v.label)} <b>${list.filter(a => a.industry === k).length}</b> ${esc(v.unitLabel)}</span>`).join('')}</div>` : statBlock(list, ind)}
         <h5>Phân bố theo khu vực</h5>${regionBars(list)}
-        <h5>Doanh nghiệp</h5><div class="am-cos">${cos.map(([id, n]) => `<button type="button" data-pick="${esc(id)}" title="${esc(CO.get(id)?.name || id)}">${esc(coShort(id))}<em>${n}</em></button>`).join('')}</div>
         <p class="am-note">Phạm vi là các tài sản đã thu thập có nguồn kiểm chứng, không đại diện cho toàn bộ ngành.</p>`;
       return;
     }
-    panel.innerHTML = S.cos.map(id => { const own = list.filter(a => a.company_id === id), op = own.filter(a => a.operational_status === 'operating').length, inds = [...new Set(own.map(a => a.industry))];
+    panel.innerHTML = picker() + S.cos.map(id => { const own = list.filter(a => a.company_id === id), op = own.filter(a => a.operational_status === 'operating').length, inds = [...new Set(own.map(a => a.industry))];
       return `<section class="am-cosec${S.focusCo === id ? ' on' : ''}" style="--c:${S.cos.length > 1 ? coColor(id) : '#1D2678'}"><header><button type="button" class="am-coh" data-focus="${esc(id)}" title="Tô sáng và thu phóng tới tài sản"><b>${esc(coName(id))}</b></button><small>${own.length} tài sản đã thống kê · ${op} đang hoạt động</small></header>
         ${inds.map(k => statBlock(own.filter(a => a.industry === k), IND[k])).join('')}${assetRows(own)}</section>`; }).join('');
   }
@@ -296,6 +315,8 @@ function draw() {
     const pk = e.target.closest('[data-pick]'); if (pk) { const id = pk.dataset.pick; if (!S.cos.includes(id)) S.cos = [...S.cos, id]; S.asset = null; update(true); return; }
     const fc = e.target.closest('[data-focus]'); if (fc) { const id = fc.dataset.focus; S.focusCo = S.focusCo === id ? null : id; hlCo(S.focusCo); panelRender(); if (S.focusCo) fitTo(scope().filter(a => a.company_id === id)); }
   });
+  panel.addEventListener('change', e => { if (!e.target.matches('.am-pick-sel')) return; const v = e.target.value; if (v === '__cmp') return;
+    S.cos = v ? [v] : []; S.asset = null; S.focusCo = null; update(true); panel.scrollTop = 0; });
   panel.addEventListener('pointerover', e => { const b = e.target.closest('[data-asset]'); if (b) hl(b.dataset.asset, true); });
   panel.addEventListener('pointerout', e => { const b = e.target.closest('[data-asset]'); if (b && !b.contains(e.relatedTarget)) hl(b.dataset.asset, false); });
 
