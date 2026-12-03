@@ -91,3 +91,4 @@
 .km .km-legend{bottom:40px;max-height:calc(100% - 62px);overflow-y:auto}
 .km .km-map .leaflet-control-attribution{max-width:62%;font-size:10px;line-height:1.3;white-space:normal;text-align:right}
 @media (max-width:520px){.km .km-legend{max-width:62%;font-size:11px;padding:6px 8px}}
+.km-pop .km-pplist{margin:6px 0 0;padding-left:16px}.km-pop .km-pplist li{margin:3px 0}.km-pop .km-pp{color:inherit;text-decoration:none}.km-pop .km-pp:hover{text-decoration:underline}

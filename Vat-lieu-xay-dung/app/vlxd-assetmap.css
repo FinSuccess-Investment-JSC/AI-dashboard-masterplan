@@ -81,3 +81,10 @@
 html.am-noscroll{overflow:hidden}
 /* Khung hẹp: bản đồ trên, panel dưới */
 @media (max-width:900px){.am-main{grid-template-columns:minmax(0,1fr);height:auto}.am-mapbox{height:440px}.am-panel{max-height:460px}}
+/* 03/12/2026: ô chọn doanh nghiệp nổi bật đầu panel + tooltip tỉnh */
+.am-pick{margin:-2px 0 12px;padding:10px 11px;border-radius:10px;background:linear-gradient(180deg,#eef1fb,#f7f8fd);border:1.5px solid #2938A8;box-shadow:0 2px 8px rgba(41,56,168,.12)}
+.am-pick label{display:block;font-size:11.5px;font-weight:700;letter-spacing:.02em;color:#1D2678;margin:0 0 6px;text-transform:uppercase}
+.am-pick-sel{width:100%;appearance:none;-webkit-appearance:none;border:1px solid #2938A8;border-radius:8px;padding:8px 30px 8px 10px;font:600 13.5px Inter,sans-serif;color:#1D2678;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232938A8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 10px center}
+.am-pick-sel:focus{outline:2px solid rgba(41,56,168,.3);outline-offset:1px}
+.am-pick-sel optgroup{font-weight:700;color:#4a5263}.am-pick-sel option{font-weight:500;color:#1f2433}
+.leaflet-tooltip.am-tt-pv{padding:5px 8px;white-space:nowrap;max-width:none}.leaflet-tooltip.am-tt-pv span{font-size:11.5px}
