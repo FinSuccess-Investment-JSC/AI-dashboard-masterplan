@@ -23,7 +23,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const C = D.companies.map(c => ({...c, color: c.n_ctck >= 2 ? GCOL[c.group] || GREY : GREY}));
 const cov = C.filter(c => c.consensus && fin(c.upside));
 const S = D.sector_stats;
-const SRC = `Nguồn: WiData · báo cáo của CTCK (đến ${dmy(D.as_of)}); giá, P/E, P/B theo phiên ${dmy(D.valuation_date)}; định giá tự tính`;
+const SRCN = D.source_name || 'WiData', HAS_LNST = C.some(c => c.n_lnst > 0);
+const SRC = `Nguồn: ${SRCN} · khuyến nghị của CTCK (đến ${dmy(D.as_of)}); giá, P/E, P/B theo phiên ${dmy(D.valuation_date)}; định giá tự tính`;
 const font = {family: 'Inter, system-ui, sans-serif', size: 11};
 const AX = {ticks: {font, color: '#7a8399'}, grid: {color: '#eceff5'}, border: {display: false}};
 const TT = {backgroundColor: NAVY, titleFont: {...font, size: 12, weight: '700'}, bodyFont: {...font, size: 12}, padding: 10, displayColors: false};
@@ -49,7 +50,7 @@ function mount(body) {
     <div class="scn-kpis">
       ${kpi('Mã có ≥ 2 CTCK định giá', String(cov.length), `trên ${nTarget} mã có giá mục tiêu · ${C.length} mã theo dõi`)}
       ${kpi('Upside trung vị', sg(upM, 1, '%'), 'mã có ≥ 2 giá mục tiêu', upM > 0 ? 'up' : upM < 0 ? 'dn' : '')}
-      ${kpi('P/E fwd trung vị', xm(peF, 1), `P/E TTM ngành ${xm(S.pe_ttm, 1)}`)}
+      ${HAS_LNST ? kpi('P/E fwd trung vị', xm(peF, 1), `P/E TTM ngành ${xm(S.pe_ttm, 1)}`) : kpi('P/E TTM ngành', xm(S.pe_ttm, 1), 'tổng vốn hóa ÷ tổng lợi nhuận TTM')}
       ${kpi('P/B tại giá mục tiêu trung vị', xm(pbT), `P/B hiện tại trung vị ${xm(pbN)} · ngành ${xm(S.pb_now)}`)}
       ${kpi('Khuyến nghị', `${recAll.mua} MUA`, `${recAll.tl} trung lập · ${recAll.ban} bán (theo CTCK)`)}
     </div>
@@ -73,7 +74,7 @@ function mount(body) {
       <div class="tablewrap"><table class="scn-table" data-no-fold><thead><tr><th>Mã</th><th>CTCK</th><th>MUA / TL / BÁN</th><th>GMT trung vị</th><th>GMT thấp – cao</th><th>Giá</th><th>Upside</th><th>P/B hiện tại</th><th>P/B tại GMT</th><th>LNST dự phóng (tỷ)</th><th>KH LNST 26 (tỷ)</th><th>P/E fwd</th><th>Báo cáo mới nhất</th></tr></thead><tbody></tbody></table></div></div></details>
       <div class="source-note">${esc(SRC)}</div></div>
     <details class="scn-method"><summary>Dữ liệu &amp; phương pháp</summary><div>
-      <p>Mỗi CTCK chỉ tính báo cáo doanh nghiệp mới nhất của từng mã trong ${D.window_days} ngày gần nhất. Giá mục tiêu (GMT) dùng bản đã điều chỉnh cổ tức, phát hành thêm nếu có. Nhãn khuyến nghị là nhãn gộp của WiData (MUA, TRUNG LẬP, BÁN); bản không nêu khuyến nghị tính vào "khác" và không đếm.</p>
+      <p>Mỗi CTCK chỉ tính báo cáo mới nhất của từng mã trong ${D.window_days} ngày gần nhất. ${SRCN === 'WiData' ? 'Giá mục tiêu (GMT) dùng bản đã điều chỉnh cổ tức, phát hành thêm nếu có. Nhãn khuyến nghị là nhãn gộp của WiData (MUA, TRUNG LẬP, BÁN); bản không nêu khuyến nghị tính vào "khác" và không đếm.' : 'Khuyến nghị và giá mục tiêu (GMT) lấy từ API công khai finfo (BUY = MUA, HOLD = TRUNG LẬP, SELL = BÁN); nguồn này không có dự phóng LNST nên tab không có chart P/E forward và LNST dự phóng.'}</p>
       <p>Mã "đủ đồng thuận" khi có từ ${D.min_ctck} CTCK cùng có GMT; mã chỉ 1 CTCK vẫn hiện nhưng tô xám và không vào số trung vị. Upside = GMT trung vị ÷ giá đóng cửa − 1. P/B tại GMT = P/B hiện tại × GMT ÷ giá. P/E forward = vốn hóa ÷ LNST năm báo cáo dự phóng trung vị.</p>
       <p>P/B ngành = P/B gộp ${C.length} doanh nghiệp, quyền số là vốn chủ sở hữu hiện tại suy từ vốn hóa ÷ P/B; tuần nào doanh nghiệp chưa niêm yết thì bỏ khỏi tuần đó. P/E TTM ngành = tổng vốn hóa ÷ tổng lợi nhuận TTM của các mã có lãi. Đầu mút nét đứt ở chart đầu là P/B gộp tại GMT của ${S.covered_n} mã đủ đồng thuận (${nf(S.covered_cap_pct, 0)}% vốn hóa), P/B hiện tại của cùng nhóm là ${xm(S.pb_now_covered)}.</p>
       <p>Kế hoạch LNST lấy từ tài liệu đại hội cổ đông và báo cáo thường niên do WiData tổng hợp; doanh nghiệp không có số thì để N/A. Mã chỉ có 1–3 CTCK thì trung vị nhạy với từng báo cáo.</p>
@@ -187,6 +188,7 @@ function buildGroup(root) {
 }
 
 function buildLnst(root) {
+  if (!HAS_LNST) { dropCard(root, 'sector-cs-lnst'); return; }
   const rows = C.filter(c => fin(c.lnst26f) || fin(c.plan_lnst26)).sort((a, b) => (b.lnst26f ?? b.plan_lnst26) - (a.lnst26f ?? a.plan_lnst26));
   const mx = Math.max(0, ...rows.flatMap(r => [r.lnst26f, r.plan_lnst26]).filter(fin));
   hbar(root, 'sector-cs-lnst', rows.map(r => ({...r, n_ctck: r.n_lnst, color: r.n_lnst >= 2 ? GCOL[r.group] || GREY : GREY})), {n: true, value: r => r.lnst26f, label: i => fin(rows[i].lnst26f) ? nf(rows[i].lnst26f, 0) : null, tick: v => nf(v, 0), unit: 'tỷ đồng', min: 0, max: mx * 1.18,

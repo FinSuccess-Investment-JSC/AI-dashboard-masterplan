@@ -361,7 +361,7 @@ function auto() {
   const D = window[key], start = Date.now();
   const tick = () => {
     const pane = document.querySelector('.majorpane[data-tab="mt14"]');
-    if (pane?.querySelector('.pv-wrap')) return;  // trang đã gắn sẵn (Dệt may)
+    if (pane?.querySelector('.pv-wrap') && !(window.VALUATION_EXTRA_TABS || []).length) return;  // trang đã gắn sẵn (Dệt may), không có tab phụ để thêm
     // Hai kiểu thanh sub-tab: khung mới (.of-nav/.of-tab/.of-pane) và kiểu cũ (.pane-subtabs/.tabbtn/.pane-subpane, trang Điện, Thép).
     // Kiểu thứ ba: .pp-nav/.pp-tab/.pp-pane (trang Điện, Viễn thông).
     const nav = pane?.querySelector('.of-nav') || pane?.querySelector('.pp-nav') || pane?.querySelector(':scope > .pane-subtabs'), late = Date.now() - start > 8000, old = !!nav && !nav.matches('.of-nav'), pp = !!nav?.matches('.pp-nav');
@@ -379,11 +379,15 @@ function auto() {
       if (new URL(location.href).searchParams.get('sub') === sub) show(true);
       return body;
     };
-    let body = pane.querySelector('#of-mt14-valuation .of-body');
-    if (!body && nav) body = mkTab('valuation', 'Định giá');
-    if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
-    mount(body, D, opt);
-    body.querySelector('.pv-wrap')?.classList.add('of-wide');
+    // Trang đã dựng sẵn tab Định giá bằng khung riêng (Dệt may): chỉ thêm tab phụ, không dựng lại.
+    const pre = !!pane.querySelector('.pv-wrap');
+    if (!pre) {
+      let body = pane.querySelector('#of-mt14-valuation .of-body');
+      if (!body && nav) body = mkTab('valuation', 'Định giá');
+      if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
+      mount(body, D, opt);
+      body.querySelector('.pv-wrap')?.classList.add('of-wide');
+    }
     // Tab phụ do trang đăng ký ("Định giá · Consensus"), tách riêng khỏi tab Định giá.
     if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => { if (!pane.querySelector('#of-mt14-' + t.sub)) t.mount(mkTab(t.sub, t.label)); });
   };
