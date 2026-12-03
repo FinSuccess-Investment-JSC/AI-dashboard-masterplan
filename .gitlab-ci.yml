@@ -13,7 +13,7 @@
 
 workflow:
   rules:
-    - if: $CI_COMMIT_AUTHOR =~ /fisc-data-bot/
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_AUTHOR =~ /fisc-data-bot/
       when: never
     - if: $CI_PIPELINE_SOURCE == "schedule" && $REFRESH_ENABLED != "true"
       when: never
