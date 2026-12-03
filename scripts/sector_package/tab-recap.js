@@ -163,7 +163,7 @@
     if (pane.dataset.trSig === sig) return;
     pane.dataset.trSig = sig;
     pane.querySelector(':scope > .tr-recap')?.remove();
-    const kp = [...pane.querySelectorAll('.pp-kpis, .grid.kpis, .kpis')].some(k => !hiddenIn(k, pane) && k.children.length >= 3);
+    const kp = [...pane.querySelectorAll('.pp-kpis, .grid.kpis, .kpis, .nh-recap')].some(k => !hiddenIn(k, pane) && (k.children.length >= 3 || k.classList.contains('nh-recap')));
     if (kp) return;
     const tiles = [], seen = new Set();
     const add = (t, card) => {
