@@ -84,7 +84,7 @@
     ['data', 'Dữ liệu & phương pháp', 'Số nào là thực tế, số nào ước tính; nguồn, định nghĩa và quy tắc kiểm soát.']
   ];
   const APPLY = {market: [], overview: ['r', 'src', 'from', 'to'], demand: ['r', 'src', 'from', 'to'], supply: ['r', 'from', 'to', 'seg', 'prov', 'stage'], rent: ['r', 'from', 'to', 'seg', 'prov'], landbank: ['co', 'prov'], data: ['r', 'src', 'from', 'to', 'prov', 'co']};
-  const MOVE = {rent: ['bds-45']};  // 02/12/2026: bds-46 (đất cao su VDSC) thay bằng mục B dữ liệu Cao su; // 01/12/2026: Nhu cầu bỏ bds-09/10/47, IIP vẽ lại trong Chỉ báo bổ trợ; Quỹ đất bỏ bds-44 (dự phóng 2025F) // bds-41 (định giá) dời sang Tài chính ngành › Doanh nghiệp niêm yết
+  const MOVE = {};  // 03/12/2026: bỏ 4.2 Giá chào dự án mở bán 2026 (bds-45) theo yêu cầu người dùng;  // 02/12/2026: bds-46 (đất cao su VDSC) thay bằng mục B dữ liệu Cao su; // 01/12/2026: Nhu cầu bỏ bds-09/10/47, IIP vẽ lại trong Chỉ báo bổ trợ; Quỹ đất bỏ bds-44 (dự phóng 2025F) // bds-41 (định giá) dời sang Tài chính ngành › Doanh nghiệp niêm yết
   const MOVE_TITLE = {demand: 'Chỉ báo cập nhật hằng tháng: FDI chế biến chế tạo, vốn thực hiện, IIP (Cục ĐTNN, NSO) · FDI theo quốc gia (VDSC)', supply: 'Đất cao su chuyển sang KCN (VDSC 01/2026): trình bày theo mốc pháp lý và triển khai; chưa cộng vào cung sẵn sàng khi chưa có trạng thái dự án làm căn cứ',
     rent: 'Giá chào thuê các KCN mở bán 2026 (VDSC 01/2026, nguồn khác C&W): USD/m² cho cả thời hạn thuê còn lại, giá chào chứ không phải giá giao dịch', landbank: 'Ký mới thực tế 2024 và dự phóng 2025–2026 của VDSC: thực hiện và kế hoạch/dự phóng ghi riêng, không ghép'};
 
@@ -1205,7 +1205,7 @@
   const FLOWK = {
     demand: [['abs', 'Cầu thực tế', 'Hấp thụ đất', [1]], ['fdi', 'Chỉ báo sớm', 'FDI chế biến chế tạo', [2]], ['mon', 'Hằng tháng', 'FDI, vốn thực hiện, IIP', ['m']]],
     supply: [['now', 'Hiện hữu', 'Nguồn cung và lấp đầy', [1]], ['rub', 'Pháp lý', 'Đất cao su chuyển sang KCN', [2]]],
-    rent: [['reg', 'Theo vùng', 'Xu hướng giá chào thuê', [1]], ['proj', 'Theo dự án', 'Giá chào dự án mở bán 2026', ['m']]],
+    rent: [['reg', 'Theo vùng', 'Xu hướng giá chào thuê', [1]]],
     landbank: [['in', 'Quỹ đất', 'Đất chưa lấp đầy · cho thuê thực hiện', [1]], ['out', 'Đầu ra', 'Bàn giao, doanh thu, tiền', [2]]]
   };
   const stageEl = (key, id, k, t) => { const h = el('div', 'pp-stage', `<span>${esc(k)}</span><h3>${esc(t)}</h3>`); h.id = `mt2-pp-${key}-${id}`; return h; };
@@ -1325,7 +1325,7 @@
     $$('#supply-world, #supply-vietnam, .supply-tabs', pane).forEach(n => { n.hidden = true; n.style.display = 'none'; });
     // 02/12/2026: thẻ cũ đã bỏ khỏi các tab con (MOVE) nhưng còn nằm ở khung chung #pane-mt2, hiện lặp dưới mọi tab con → gỡ hẳn.
     // bds-09/10/11/47: FDI, IIP (vẽ lại trong Nhu cầu › Chỉ báo bổ trợ); bds-44: dự phóng ký mới 2025F.
-    ['bds-09', 'bds-10', 'bds-11', 'bds-47', 'bds-44', 'bds-46'].forEach(id => { const c = pane.querySelector(`[data-block-id="${id}"]`); if (!c) return; const g = c.parentElement; c.remove();
+    ['bds-09', 'bds-10', 'bds-11', 'bds-47', 'bds-44', 'bds-46', 'bds-45'].forEach(id => { const c = pane.querySelector(`[data-block-id="${id}"]`); if (!c) return; const g = c.parentElement; c.remove();
       if (g && g !== pane && !g.querySelector('[data-block-id], .card')) { const s = g.closest('.section'); g.remove(); if (s && s.parentElement === pane && !s.querySelector('[data-block-id], .card, canvas')) s.remove(); } });
     nav.addEventListener('click', e => { const b = e.target.closest('[data-kc-tab]'); if (b) select(b.dataset.kcTab, true); });
     root.addEventListener('click', e => { const b = e.target.closest('[data-kc-stage]'); if (!b) return; e.preventDefault(); document.getElementById(b.dataset.kcStage)?.scrollIntoView({block: 'start'}); });

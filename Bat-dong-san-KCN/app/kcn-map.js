@@ -234,7 +234,7 @@ function initMap() {
        ly.bindTooltip(() => tipProv(f.properties.name), {sticky: true, className: 'km-tip', direction: 'top', offset: [0, -6]});
        ly.on('mouseover', () => ly.setStyle({weight: 2, color: NAVY}));
        ly.on('mouseout', () => styleProv());
-       ly.on('click', () => { if (noCat()) return; const n = f.properties.name; st.prov = st.prov === n ? null : n; st.sel = null; update(true); });
+       ly.on('click', e => { if (noCat()) return; const n = f.properties.name; st.prov = st.prov === n ? null : n; st.sel = null; update(true); provPop(st.prov, e.latlng); });
      }}).addTo(map);
   lay.top = L.layerGroup().addTo(map);
   Object.values(G.meta.islands || {}).forEach(i => L.marker(i.at, {interactive: false, icon: L.divIcon({className: 'km-label isl', html: esc(i.name), iconSize: null})}).addTo(lay.top));
@@ -255,6 +255,14 @@ function initMap() {
   const refit = () => { if (box.offsetWidth) { map.invalidateSize(); if (!moved) fitView(); } };
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting && refit())).observe(box);
   let last = 0; new ResizeObserver(() => { const w = box.offsetWidth; if (!w || Math.abs(w - last) < 30) return; last = w; refit(); }).observe(box);
+}
+/* Bấm tỉnh: hiện ngay KCN của (các) doanh nghiệp đang chọn trong tỉnh đó; bấm KCN trong hộp để mở thẻ chi tiết (03/12/2026). */
+function provPop(name, at) {
+  map.closePopup(); if (!name) return;
+  const ps = parksOf(rows(false)); if (!ps.length) return;
+  const li = ps.map(o => `<li><a href="#" class="km-pp" data-id="${esc(o.p.park_id)}"><b>${esc(o.p.name)}</b></a> <span class="km-mut">${[...new Set([...o.rels.values()].map(r => r.ticker))].join(', ')} · ${esc([...new Set([...o.phases.values()].map(f => f.status_label))].join(', '))}</span></li>`).join('');
+  const pop = L.popup({className: 'km-pop', maxWidth: 320, autoPan: true}).setLatLng(at).setContent(`<b>${esc(name)}</b><div class="km-mut">${ps.length} KCN${st.ticker === 'all' ? '' : ' · ' + esc(tks().join(', '))}</div><ul class="km-pplist">${li}</ul>`).openOn(map);
+  pop.getElement()?.addEventListener('click', e => { const a = e.target.closest('.km-pp'); if (!a) return; e.preventDefault(); st.sel = a.dataset.id; panel(); scrollCard(st.sel); });
 }
 function tipProv(name) {
   const pv = PROV.get(name), n = noCat() ? null : byProv(parksOf(rows(true))).get(name) || 0;
