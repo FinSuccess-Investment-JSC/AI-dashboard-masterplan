@@ -1,0 +1,455 @@
+{
+ "conflicts": [
+  {
+   "project": "ha-noi-bac-giang",
+   "field": "name",
+   "kept": "BOT cải tạo, nâng cấp QL1 đoạn Hà Nội - Bắc Giang",
+   "kept_from": "others",
+   "other": "Dự án đầu tư xây dựng công trình cải tạo, nâng cấp, mở rộng Quốc lộ 1 đoạn Hà Nội - Bắc Giang theo hình thức BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ha-noi-bac-giang",
+   "field": "route",
+   "kept": "Quốc lộ 1 (Km113+985 nút giao QL31 - Km159+100)",
+   "kept_from": "others",
+   "other": "Quốc lộ 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ql1a-nghi-son-cau-giat",
+   "field": "name",
+   "kept": "BOT mở rộng QL1A Km368+400 (Nghi Sơn) - Km402+330 (Cầu Giát)",
+   "kept_from": "others",
+   "other": "Dự án đầu tư xây dựng công trình mở rộng QL1 đoạn Km368+400 (Nghi Sơn) - Km402+330 (Cầu Giát) theo hình thức hợp đồng BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ql1a-nghi-son-cau-giat",
+   "field": "route",
+   "kept": "BOT mở rộng QL1A Km368+400 (Nghi Sơn) - Km402+330 (Cầu Giát)",
+   "kept_from": "others",
+   "other": "Quốc lộ 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "phuoc-tuong-phu-gia",
+   "field": "name",
+   "kept": "Hầm Phước Tượng – Phú Gia",
+   "kept_from": "hhv",
+   "other": "Xây dựng hầm đường bộ Phước Tượng Phú Gia, QL1 tỉnh Thừa Thiên Huế theo hình thức hợp đồng BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "phuoc-tuong-phu-gia",
+   "field": "route",
+   "kept": "QL1A",
+   "kept_from": "hhv",
+   "other": "Quốc lộ 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "chuoi-ham-deo-ca",
+   "field": "name",
+   "kept": "Chuỗi hầm Đèo Cả",
+   "kept_from": "hhv",
+   "other": "Xây dựng hầm Đèo Cả QL 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ql1-khanh-hoa",
+   "field": "name",
+   "kept": "Mở rộng QL1 đoạn qua Khánh Hòa",
+   "kept_from": "hhv",
+   "other": "Đầu tư xây dựng công trình mở rộng QL1 đoạn Km1374+525-Km1392 và Km1405 - Km1425, tỉnh Khánh Hòa",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ql1-khanh-hoa",
+   "field": "route",
+   "kept": "QL1",
+   "kept_from": "hhv",
+   "other": "Quốc lộ 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "bot-ninh-thuan-2",
+   "field": "name",
+   "kept": "Mở rộng QL1 đoạn qua Ninh Thuận (BOT Ninh Thuận 2, trạm Cà Ná)",
+   "kept_from": "cii",
+   "other": "Dự án đầu tư xây dựng công trình mở rộng Quốc lộ 1 các đoạn qua tỉnh Ninh Thuận",
+   "other_from": "drvn"
+  },
+  {
+   "project": "bot-ninh-thuan-2",
+   "field": "route",
+   "kept": "QL1 Km1525+000 – Km1588+500 (hành lang trên trang dự án; các đoạn trái phiếu CP và tuyến tránh Phan Rang không thuộc dự án)",
+   "kept_from": "cii",
+   "other": "Quốc lộ 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "tuyen-tranh-bien-hoa",
+   "field": "name",
+   "kept": "BOT QL1 - Tuyến tránh thành phố Biên Hòa",
+   "kept_from": "others",
+   "other": "Dự án mở rộng QL1A đoạn tránh TP Biên Hòa, tỉnh Đồng Nai",
+   "other_from": "drvn"
+  },
+  {
+   "project": "tuyen-tranh-bien-hoa",
+   "field": "route",
+   "kept": "Quốc lộ 1 (tuyến tránh Biên Hòa)",
+   "kept_from": "others",
+   "other": "Quốc lộ 1",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ql3-thai-nguyen-cho-moi",
+   "field": "name",
+   "kept": "BOT Thái Nguyên - Chợ Mới (Bắc Kạn), QL3",
+   "kept_from": "others",
+   "other": "Dự án đầu tư xây dựng tuyến Thái Nguyên - Chợ Mới (Bắc Kạn) và Nâng cấp, mở rộng QL3 đoạn Km75-Km100 theo hình thức hợp đồng BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "ql3-thai-nguyen-cho-moi",
+   "field": "route",
+   "kept": "BOT Thái Nguyên - Chợ Mới (Bắc Kạn), QL3",
+   "kept_from": "others",
+   "other": "Quốc lộ 3",
+   "other_from": "drvn"
+  },
+  {
+   "project": "quoc-lo-10-hai-phong",
+   "field": "name",
+   "kept": "BOT cải tạo nâng cấp QL10 từ cầu Quán Toan đến cầu Nghìn (Hải Phòng)",
+   "kept_from": "others",
+   "other": "Cải tạo, nâng cấp QL 10 đoạn từ cầu Quán Toan đến cầu Cầu Nghìn, thành phố Hải Phòng",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cau-thai-ha",
+   "field": "name",
+   "kept": "BOT cầu Thái Hà (sông Hồng; nối Thái Bình - Hà Nam với cao tốc Cầu Giẽ - Ninh Bình)",
+   "kept_from": "others",
+   "other": "Dự án cầu Thái Hà, Quốc lộ 39 vượt sông Hồng trên đường nối hai tỉnh Thái Bình, Hà Nam giai đoạn I theo hình thức hợp đồng BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cau-thai-ha",
+   "field": "route",
+   "kept": "Cầu Thái Hà + đường dẫn",
+   "kept_from": "others",
+   "other": "Quốc lộ 39",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cau-rach-mieu",
+   "field": "name",
+   "kept": "Mở rộng QL60 nối cầu Rạch Miễu – cầu Cổ Chiên (thu phí tại cầu Rạch Miễu)",
+   "kept_from": "cii",
+   "other": "Xây dựng cầu Rạch Miễu",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cau-rach-mieu",
+   "field": "route",
+   "kept": "QL60 – 4 đoạn tuyến, thu phí tại cầu Rạch Miễu",
+   "kept_from": "cii",
+   "other": "Quốc lộ 60",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cau-co-chien",
+   "field": "name",
+   "kept": "Cầu Cổ Chiên (QL60)",
+   "kept_from": "cii",
+   "other": "Dự án đầu tư xây dựng công trình cầu Cổ Chiên, Quốc lộ 60, tỉnh Bến Tre và Trà Vinh theo hình thức hợp đồng BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cau-co-chien",
+   "field": "route",
+   "kept": "QL60, Km9+695,4 – Km11+294,6",
+   "kept_from": "cii",
+   "other": "Quốc lộ 60",
+   "other_from": "drvn"
+  },
+  {
+   "project": "qa-lo-91-can-tho",
+   "field": "name",
+   "kept": "BOT Quốc lộ 91 Cần Thơ - An Giang (Km14+000 - Km50+889)",
+   "kept_from": "others",
+   "other": "Dự án đầu tư xây dựng công trình cải tạo, nâng cấp Quốc lộ 91 đoạn Km14+000 đến Km50+889 theo hình thức BOT",
+   "other_from": "drvn"
+  },
+  {
+   "project": "qa-lo-91-can-tho",
+   "field": "route",
+   "kept": "Quốc lộ 91 (Km14+000 - Km50+889)",
+   "kept_from": "others",
+   "other": "Quốc lộ 91",
+   "other_from": "drvn"
+  },
+  {
+   "project": "cam-lam-vinh-hao",
+   "field": "name",
+   "kept": "Cao tốc Cam Lâm – Vĩnh Hảo",
+   "kept_from": "hhv",
+   "other": "Cao tốc Cam Lâm - Vĩnh Hảo",
+   "other_from": "drvn"
+  },
+  {
+   "project": "chuoi-ham-deo-ca",
+   "owner": "HHV",
+   "field": "econ",
+   "kept": 74.49,
+   "other": 74.24,
+   "other_from": "hhv"
+  },
+  {
+   "project": "bac-giang-lang-son",
+   "owner": "HHV",
+   "field": "econ",
+   "kept": 65.07,
+   "other": 65.04,
+   "other_from": "hhv"
+  },
+  {
+   "project": "ql1-khanh-hoa",
+   "owner": "HHV",
+   "field": "econ",
+   "kept": 47.45,
+   "other": 47.42,
+   "other_from": "hhv"
+  },
+  {
+   "project": "dong-dang-tra-linh",
+   "owner": "HHV",
+   "field": "econ",
+   "kept": 40.0,
+   "other": 42.31,
+   "other_from": "hhv"
+  },
+  {
+   "project": "ha-noi-bac-giang",
+   "owner": "DSH",
+   "field": "direct",
+   "kept": 25.0,
+   "other": 58.0,
+   "other_from": "others"
+  },
+  {
+   "ops": [
+    "phuoc-tuong-phu-gia",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 529.607173,
+   "kept_from": "drvn",
+   "other": 182.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "phuoc-tuong-phu-gia",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 619.511478,
+   "kept_from": "drvn",
+   "other": 234.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "chuoi-ham-deo-ca",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 1338.017142,
+   "kept_from": "drvn",
+   "other": 1269.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "chuoi-ham-deo-ca",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 1444.866736,
+   "kept_from": "drvn",
+   "other": 1362.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "ql1-khanh-hoa",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 399.406764,
+   "kept_from": "drvn",
+   "other": 370.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "ql1-khanh-hoa",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 246.67520800000003,
+   "kept_from": "drvn",
+   "other": 228.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "cam-lam-vinh-hao",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 311.964829,
+   "kept_from": "drvn",
+   "other": 289.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "cam-lam-vinh-hao",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 644.995792,
+   "kept_from": "drvn",
+   "other": 652.0,
+   "other_from": "hhv"
+  },
+  {
+   "ops": [
+    "cau-rach-mieu",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 210.76395300000001,
+   "kept_from": "drvn",
+   "other": 210.76,
+   "other_from": "cii"
+  },
+  {
+   "ops": [
+    "bot-ninh-thuan-2",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 177.346943,
+   "kept_from": "drvn",
+   "other": 176.79,
+   "other_from": "cii"
+  },
+  {
+   "ops": [
+    "cau-co-chien",
+    null,
+    "2025",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 155.62914600000002,
+   "kept_from": "drvn",
+   "other": 155.63,
+   "other_from": "cii"
+  },
+  {
+   "ops": [
+    "cau-rach-mieu",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 278.970412,
+   "kept_from": "drvn",
+   "other": 278.97,
+   "other_from": "cii"
+  },
+  {
+   "ops": [
+    "bot-ninh-thuan-2",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 245.81044200000002,
+   "kept_from": "drvn",
+   "other": 245.73,
+   "other_from": "cii"
+  },
+  {
+   "ops": [
+    "cau-co-chien",
+    null,
+    "2024",
+    "year",
+    "project"
+   ],
+   "field": "rev",
+   "kept": 146.17803,
+   "kept_from": "drvn",
+   "other": 146.18,
+   "other_from": "cii"
+  },
+  {
+   "fin": [
+    "chuoi-ham-deo-ca",
+    "2026-09-30"
+   ],
+   "note": "hai bản ghi cùng dự án và ngày: giữ bản ghi đầu, không trộn trường",
+   "dropped_total": 21612.008175,
+   "from": "hhv"
+  }
+ ],
+ "dropped": [],
+ "warnings": [
+  "ql21-my-loc: trạng thái None không hợp lệ -> bỏ",
+  "duong-39b: trạng thái None không hợp lệ -> bỏ",
+  "ownership cii: dự án (holding) không có trong bot_projects"
+ ]
+}
