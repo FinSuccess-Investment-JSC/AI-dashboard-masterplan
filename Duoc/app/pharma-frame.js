@@ -91,7 +91,17 @@ function asOfText(groups) {
 }
 function style() {
   const st = el('style'); st.id = 'port-frame-style';
-  st.textContent = `.of-lead{margin:6px 0 4px;font-size:14px;line-height:1.6;color:#3B4256}.of-lead b{color:#1F2A5C}.of-lead b.neg{color:#B3303F}.of-lead b.pos{color:#17784A}
+  st.textContent = `/* 03/12/2026 người dùng: ô số đầu sub-tab Bức tranh ngành to quá → gọn như dải ô số các ngành (tr-tile ~134px): xếp dọc (lưới brand.css đặt sai hàng, hàng cuối 1fr kéo giãn), chữ số 22px, bỏ sparkline (sector-visuals thêm trùng sparkline thứ hai). */
+body[data-pharma-frame] .majorpane .grid.kpis{gap:10px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi{display:flex!important;flex-direction:column!important;align-content:start!important;gap:2px!important;padding:12px 14px!important;min-height:0!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.label{order:0;font-size:11.5px!important;line-height:1.3!important;letter-spacing:.05em!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.value{order:1;font-size:22px!important;line-height:1.15!important;margin:2px 0 0!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.value :is(small,.unit){font-size:12px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.sub{order:2}body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.delta{order:3;margin-top:4px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>:is(.sub,.delta){font-size:12px!important;line-height:1.35!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.delta:empty{display:none}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>:is(svg,[id^=spk-]){display:none!important}
+.of-lead{margin:6px 0 4px;font-size:14px;line-height:1.6;color:#3B4256}.of-lead b{color:#1F2A5C}.of-lead b.neg{color:#B3303F}.of-lead b.pos{color:#17784A}
 .dv-row.dv-total{border-bottom:2px solid #DCE1EE}.dv-row.dv-total .dv-l b{font-weight:800}.dv-row.dv-total .dv-bar{opacity:1}
 .dv{margin:10px 0 4px}.dv-axis{display:grid;grid-template-columns:260px 1fr;margin-bottom:4px}.dv-axis{position:relative}.dv-axis span{font:600 11.5px Inter,sans-serif;color:#9AA1BC}
 .dv-axis{display:flex;justify-content:space-between;padding-left:276px}.dv-g{margin:12px 0 4px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2938A8}
