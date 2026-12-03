@@ -33,7 +33,7 @@ const tk = (code, label) => ({code, label: label || code});
 const NAME = {A: 'Nguyên liệu tân dược', B: 'Nguyên liệu đông dược', C: 'Bao bì và phụ liệu', P1: 'Sản xuất tân dược', P2: 'Sản xuất đông dược', F: 'Nhà sản xuất nước ngoài – thuốc thành phẩm nhập khẩu', X: 'Xuất khẩu dược phẩm', D: 'Nhập khẩu và phân phối', K1: 'Kênh bệnh viện', K2: 'Kênh nhà thuốc', U: 'Bệnh nhân và người tiêu dùng'};
 const TIP = {
   frame: 'Bào chế · Đóng gói · Kiểm nghiệm · Kiểm soát chất lượng',
-  who: 'WHO-GMP\nDBD – dây chuyền thuốc tiêm ung thư tại Nhơn Hội đạt GMP-WHO.',
+  who: 'WHO-GMP\nThực hành tốt sản xuất thuốc theo khuyến nghị của Tổ chức Y tế Thế giới.',
   eu: 'EU-GMP\nDHG – nhà máy Betalactam (công bố 22/12/2025); nhà máy Non-Betalactam (5/6 dây chuyền EU-GMP/Japan-GMP).\nIMP – 12 dây chuyền tại IMP2, IMP3, IMP4.\nDMC – nhà máy Non-Betalactam 1 (30/07/2026).',
   jp: 'Japan-GMP\nDHG – dây chuyền Non-Betalactam (thuộc 5/6 dây chuyền EU-GMP/Japan-GMP, BCTN 2025); 2 dây chuyền viên nén, viên bao phim được Cục QLD công nhận từ 2020.',
   gacp: 'TRA: 14 vùng trồng dược liệu đạt GACP-WHO (Nhân Dân, 23/11/2026).',
@@ -343,7 +343,7 @@ function ownersOf() { if (_owners) return _owners; _owners = {}; Object.entries(
 /* ============ Mục 03: tiêu chuẩn sản xuất và tiếp cận thị trường ============ */
 const GMP = [
   {k: 'who', t: 'WHO-GMP', d: 'Thực hành tốt sản xuất thuốc theo khuyến nghị của Tổ chức Y tế Thế giới.',
-   rows: [['DBD', 'Dây chuyền thuốc tiêm ung thư tại Nhơn Hội đạt GMP-WHO', 'ĐHĐCĐ 2025/2026']], todo: [['DBD', 'nâng cấp dây chuyền lên EU-GMP']]},
+   rows: [], todo: []},  // 03/12/2026: DBD GMP-WHO chỉ thấy qua đoạn trích tìm kiếm, trang nguồn dựng bằng JS không đọc được nguyên văn → không hiện
   {k: 'eu', t: 'EU-GMP', d: 'Thực hành tốt sản xuất thuốc theo hướng dẫn của Liên minh châu Âu.',
    rows: [['DHG', 'Nhà máy Betalactam đạt EU-GMP (công bố 22/12/2025); nhà máy Non-Betalactam: 5/6 dây chuyền EU-GMP/Japan-GMP', 'BCTN 2025, ZNews'], ['IMP', '12 dây chuyền EU-GMP tại IMP2, IMP3, IMP4', 'Imexpharm, 02/2026'], ['DMC', 'Nhà máy Non-Betalactam 1 đạt EU-GMP', 'Diễn đàn Doanh nghiệp, 30/07/2026']],
    todo: [['TRA', 'dự án nhà máy EU-GMP tại Hưng Yên']]},
@@ -364,8 +364,8 @@ function buildGmp() {
   s.insertAdjacentHTML('beforeend', `<div class="eco-flow" aria-label="Chuỗi từ tiêu chuẩn nhà máy đến doanh thu">${FLOW.map((t, i) => `<div class="eco-flow-s"><span>${i + 1}</span>${esc(t)}</div>`).join('')}</div>`);
   // 3.1 ba thẻ GMP
   const cards = el('div', 'eco-gmp3');
-  cards.innerHTML = GMP.map(g => `<div class="eco-gc" data-k="${g.k}"><button type="button" class="eco-gc-h" aria-expanded="false"><span class="eco-gc-t">${esc(g.t)}</span><span class="eco-gc-d">${esc(g.d)}</span><span class="eco-gc-tk">${g.rows.map(r => `<span class="eco-tk${LISTED.has(r[0]) ? '' : ' un'}">${esc(r[0])}</span>`).join('')}</span><span class="eco-gc-m">Xem danh sách</span></button><div class="eco-gc-l" hidden>${g.rows.map(([c, t, src]) => `<div class="eco-gr"><span class="eco-tk" data-x>${esc(c)}</span><span class="eco-gr-t">${esc(t)}</span><span class="eco-gr-s">${esc(src)}</span></div>`).join('')}${g.todo.length ? `<div class="eco-gr-h">Đang triển khai</div>${g.todo.map(([c, t]) => `<div class="eco-gr"><span class="eco-tk" data-x>${esc(c)}</span><span class="eco-gr-t">${esc(t)}</span></div>`).join('')}` : ''}</div></div>`).join('');
-  cards.addEventListener('click', e => { const t = e.target.closest('.eco-tk[data-tk]'); if (t) { e.stopPropagation(); popover(t, ownersOf()); return; } const h = e.target.closest('.eco-gc-h'); if (!h) return; const l = h.nextElementSibling, open = l.hidden; l.hidden = !open; h.setAttribute('aria-expanded', String(open)); $('.eco-gc-m', h).textContent = open ? 'Thu gọn' : 'Xem danh sách'; });
+  cards.innerHTML = GMP.map(g => `<div class="eco-gc" data-k="${g.k}"><button type="button" class="eco-gc-h" aria-expanded="false"><span class="eco-gc-t">${esc(g.t)}</span><span class="eco-gc-d">${esc(g.d)}</span><span class="eco-gc-tk">${g.rows.map(r => `<span class="eco-tk${LISTED.has(r[0]) ? '' : ' un'}">${esc(r[0])}</span>`).join('')}</span>${g.rows.length ? '<span class="eco-gc-m">Xem danh sách</span>' : ''}</button><div class="eco-gc-l" hidden>${g.rows.map(([c, t, src]) => `<div class="eco-gr"><span class="eco-tk" data-x>${esc(c)}</span><span class="eco-gr-t">${esc(t)}</span><span class="eco-gr-s">${esc(src)}</span></div>`).join('')}${g.todo.length ? `<div class="eco-gr-h">Đang triển khai</div>${g.todo.map(([c, t]) => `<div class="eco-gr"><span class="eco-tk" data-x>${esc(c)}</span><span class="eco-gr-t">${esc(t)}</span></div>`).join('')}` : ''}</div></div>`).join('');
+  cards.addEventListener('click', e => { const t = e.target.closest('.eco-tk[data-tk]'); if (t) { e.stopPropagation(); popover(t, ownersOf()); return; } const h = e.target.closest('.eco-gc-h'); if (!h || !$('.eco-gc-m', h)) return; const l = h.nextElementSibling, open = l.hidden; l.hidden = !open; h.setAttribute('aria-expanded', String(open)); $('.eco-gc-m', h).textContent = open ? 'Thu gọn' : 'Xem danh sách'; });
   s.append(cards);
   // 3.2 bốn hộp
   const box = el('div', 'eco-boxes');
