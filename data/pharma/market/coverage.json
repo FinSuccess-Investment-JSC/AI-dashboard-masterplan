@@ -1,0 +1,189 @@
+{
+ "built": "2026-12-03",
+ "datasets": [
+  {
+   "dataset": "SP.POP.TOTL",
+   "name": "Dân số",
+   "frequency": "annual",
+   "first": "1960",
+   "last": "2025",
+   "n": 66,
+   "missing": [],
+   "source": "World Bank Open Data (WDI)"
+  },
+  {
+   "dataset": "SP.POP.65UP.TO",
+   "name": "Dân số từ 65 tuổi trở lên",
+   "frequency": "annual",
+   "first": "1960",
+   "last": "2025",
+   "n": 66,
+   "missing": [],
+   "source": "World Bank Open Data (WDI)"
+  },
+  {
+   "dataset": "SP.POP.65UP.TO.ZS",
+   "name": "Dân số từ 65 tuổi trở lên, % tổng dân số",
+   "frequency": "annual",
+   "first": "1960",
+   "last": "2025",
+   "n": 66,
+   "missing": [],
+   "source": "World Bank Open Data (WDI)"
+  },
+  {
+   "dataset": "SH.XPD.CHEX.PC.CD",
+   "name": "Chi tiêu y tế hiện hành bình quân đầu người (USD giá hiện hành)",
+   "frequency": "annual",
+   "first": "2000",
+   "last": "2023",
+   "n": 24,
+   "missing": [],
+   "source": "World Bank Open Data (WHO GHED qua WDI)"
+  },
+  {
+   "dataset": "SH.XPD.CHEX.PP.CD",
+   "name": "Chi tiêu y tế hiện hành bình quân đầu người (USD PPP giá hiện hành)",
+   "frequency": "annual",
+   "first": "2000",
+   "last": "2023",
+   "n": 24,
+   "missing": [],
+   "source": "World Bank Open Data (WHO GHED qua WDI)"
+  },
+  {
+   "dataset": "SH.XPD.CHEX.GD.ZS",
+   "name": "Chi tiêu y tế hiện hành, % GDP",
+   "frequency": "annual",
+   "first": "2000",
+   "last": "2023",
+   "n": 24,
+   "missing": [],
+   "source": "World Bank Open Data (WHO GHED qua WDI)"
+  },
+  {
+   "dataset": "SH.XPD.OOPC.CH.ZS",
+   "name": "Chi tiêu y tế tự chi trả (OOP), % chi tiêu y tế hiện hành",
+   "frequency": "annual",
+   "first": "2000",
+   "last": "2023",
+   "n": 24,
+   "missing": [],
+   "source": "World Bank Open Data (WHO GHED qua WDI)"
+  },
+  {
+   "dataset": "import_drugs",
+   "name": "Nhập khẩu dược phẩm (nhóm hàng Hải quan \"dược phẩm\")",
+   "frequency": "monthly",
+   "first": "2019-01",
+   "last": "2026-09",
+   "n": 92,
+   "missing": [
+    "2025-01"
+   ],
+   "source": "Cục Hải quan, số liệu thống kê xuất nhập khẩu hằng tháng (biểu nhóm hàng)"
+  },
+  {
+   "dataset": "import_api",
+   "name": "Nhập khẩu nguyên phụ liệu dược phẩm (nhóm hàng Hải quan)",
+   "frequency": "monthly",
+   "first": "2019-01",
+   "last": "2026-09",
+   "n": 92,
+   "missing": [
+    "2025-01"
+   ],
+   "source": "Cục Hải quan, số liệu thống kê xuất nhập khẩu hằng tháng (biểu nhóm hàng)"
+  },
+  {
+   "dataset": "iip_pharma",
+   "name": "IIP sản xuất thuốc, hóa dược và dược liệu: tháng so cùng tháng năm trước",
+   "frequency": "monthly",
+   "first": "2019-01",
+   "last": "2026-11",
+   "n": 95,
+   "missing": [],
+   "source": "Cục Thống kê (NSO), biểu số liệu kinh tế – xã hội hằng tháng"
+  },
+  {
+   "dataset": "iip_pharma_ytd",
+   "name": "IIP sản xuất thuốc, hóa dược và dược liệu: lũy kế từ đầu năm so cùng kỳ",
+   "frequency": "monthly",
+   "first": "2019-01",
+   "last": "2026-11",
+   "n": 93,
+   "missing": [],
+   "source": "Cục Thống kê (NSO), biểu số liệu kinh tế – xã hội hằng tháng"
+  },
+  {
+   "dataset": "cpi_health_yoy",
+   "name": "CPI nhóm thuốc và dịch vụ y tế: so cùng tháng năm trước (gồm cả giá dịch vụ khám chữa bệnh)",
+   "frequency": "monthly",
+   "first": "2019-01",
+   "last": "2026-11",
+   "n": 93,
+   "missing": [],
+   "source": "Cục Thống kê (NSO), biểu số liệu kinh tế – xã hội hằng tháng"
+  },
+  {
+   "dataset": "cpi_health",
+   "name": "CPI nhóm thuốc và dịch vụ y tế (gồm cả giá dịch vụ khám chữa bệnh)",
+   "frequency": "monthly",
+   "first": "2018-01",
+   "last": "2026-11",
+   "n": 97,
+   "missing": [],
+   "source": "Cục Thống kê (NSO), biểu số liệu kinh tế – xã hội hằng tháng"
+  },
+  {
+   "dataset": "comtrade-hs",
+   "name": "Nhập/xuất khẩu theo mã HS và nước đối tác (UN Comtrade)",
+   "frequency": "annual",
+   "first": "2012",
+   "last": "2023",
+   "n": 12,
+   "missing": [],
+   "source": "UN Comtrade (API công khai, bản preview)"
+  },
+  {
+   "dataset": "market-size",
+   "name": "market-size",
+   "frequency": "annual",
+   "first": "2015",
+   "last": "2026",
+   "n": 5,
+   "missing": [],
+   "source": "chép tay có trích nguyên văn"
+  },
+  {
+   "dataset": "channel-mix",
+   "name": "channel-mix",
+   "frequency": "annual",
+   "first": "2023",
+   "last": "2023",
+   "n": 1,
+   "missing": [],
+   "source": "chép tay có trích nguyên văn"
+  },
+  {
+   "dataset": "capita-spend",
+   "name": "capita-spend",
+   "frequency": "annual",
+   "first": "2025",
+   "last": "2025",
+   "n": 1,
+   "missing": [],
+   "source": "chép tay có trích nguyên văn"
+  },
+  {
+   "dataset": "bhyt",
+   "name": "bhyt",
+   "frequency": "annual",
+   "first": "2022",
+   "last": "2025",
+   "n": 2,
+   "missing": [],
+   "source": "chép tay có trích nguyên văn"
+  }
+ ]
+}

@@ -41,6 +41,8 @@ SPEC = {
     'iip_nonmetal': ('iip', r'^sản xuất sản phẩm từ khoáng phi kim', 'yoy'),
     'iip_metal': ('iip', r'^sản xuất kim loại$', 'yoy'),
     'iip_pharma': ('iip', r'^sản xuất thuốc', 'yoy'),
+    # 03/12/2026: cột lũy kế "so với cùng kỳ năm trước" của NSO (chỉ số cùng kỳ = 100, trừ 100 như 'yoy'); chỉ dùng cho IIP thuốc
+    'iip_pharma_ytd': ('iip', r'^sản xuất thuốc', 'ytdyoy'),
     'cement_output': ('prod', r'^xi măng', 'cur'),
     'steel_rolled': ('prod', r'^thép cán', 'cur'),
     'steel_bar': ('prod', r'^thép thanh', 'cur'),
@@ -206,6 +208,8 @@ def columns(kind, hs, y, m):
         if ytd(h):
             if not cmp_(h) and 'ytd' not in col:
                 col['ytd'] = i
+            elif cmp_(h) and 'ytdyoy' not in col:
+                col['ytdyoy'] = i
             continue
         if has(h, m) and not cmp_(h) and 'cur' not in col:
             col['cur'] = i
@@ -341,6 +345,9 @@ def parse(path):
                 if field == 'yoy':
                     cv, pv = get('yoy'), get('pyoy')
                     v = {'cur': cv - 100 if cv is not None else None, 'prev': pv - 100 if pv is not None else None}
+                elif field == 'ytdyoy':
+                    cv = get('ytdyoy')
+                    v = {'cur': cv - 100 if cv is not None else None}
                 elif field == 'idx':  # index 2024 = 100 only; earlier bases are rebuilt from YoY below
                     v = {'cur': get('idx') if col.get('base2024') else None}
                 elif field == 'ytd':
