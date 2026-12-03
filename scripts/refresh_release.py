@@ -109,6 +109,8 @@ def main():
     results['power_consensus'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_power_consensus.py')], cwd=ROOT).returncode
     # Tab Định giá · Consensus của các ngành khác (khuôn Điện): chỉ đọc file đã có, không gọi mạng.
     results['sector_consensus'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_sector_consensus.py')], cwd=ROOT).returncode
+    # 03/12/2026: tab Chính sách Xây dựng đọc chuỗi vĩ mô (vốn đầu tư công) vừa cập nhật → dựng lại để khớp test.
+    results['construction_policy'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_construction_policy.py')], cwd=ROOT).returncode
     if args.comparison:
         results['comparison'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'update_company_comparison.py')], cwd=ROOT).returncode
     after = signature(args.comparison)

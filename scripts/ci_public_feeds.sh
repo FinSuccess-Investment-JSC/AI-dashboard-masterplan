@@ -28,10 +28,16 @@ python scripts/fetch_realestate_backlog.py --sector construction || true
 if [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py || echo "::warning::fetch_dav_tenders lỗi, giữ dữ liệu cũ (xem data/raw/public/dav-tenders/state.json)"; fi
 python scripts/build_dav_tender_data.py || echo "::warning::build_dav_tender_data lỗi"
 python scripts/build_pharma_extra.py || true
+python scripts/fetch_cmd_prices.py || true   # 03/12/2026: giá hàng hóa trang Vĩ mô (stock-dashboard, Vercel) → build_sector_public.py thay chuỗi cùng loại
+python scripts/cmd_daily_tail.py || true   # nối đuôi Brent/WTI giao ngay (EIA qua bảng Vĩ mô) vào daily-data.js, trước build_rubber
 python scripts/build_sector_public.py
 # Pharmaceutical Market Monitor (03/12/2026): World Bank + UN Comtrade (tải thêm theo năm, đã có thì bỏ qua) rồi dựng data/pharma-market.js từ NSO, Hải quan đã tải ở trên
 python scripts/fetch_pharma_market.py || true
 python scripts/build_pharma_market.py || true
+# Nhà thuốc & dịch vụ y tế (03/12/2026): World Bank giường, bác sĩ rồi dựng data/pharma-care.js từ số chép tay trong data/pharma/care/
+python scripts/fetch_pharma_care.py || true
+python scripts/fetch_vaccine_prices.py || true
+python scripts/build_pharma_care.py || true
 # Xe máy (03/12/2026): VAMM quý (vamm.vn), Honda Việt Nam tháng; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
 python scripts/fetch_motorcycle.py || true
 python scripts/build_motorcycle.py || true

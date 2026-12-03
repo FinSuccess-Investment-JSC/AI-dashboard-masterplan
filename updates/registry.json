@@ -5888,6 +5888,76 @@
    "job": "refresh-data (mỗi lượt refresh)"
   },
   {
+   "id": "pharma.care.monitor",
+   "tier": "A",
+   "title": "Nhà thuốc & dịch vụ y tế: số nhà thuốc, trung tâm tiêm chủng, doanh thu chuỗi, BHYT, vận hành và BCTC bệnh viện TNH",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "FRT, MWG, TNH theo quý (tháng sau quý); BHXH theo tháng/năm; World Bank theo năm; NSO theo quý",
+   "source": {
+    "name": "FRT, MWG, Mekong Capital, TNH, BHXH Việt Nam, Cục Thống kê (NSO), World Bank",
+    "url": "https://frt.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-care.js",
+    "blocks": [
+     "duoc-c-111",
+     "duoc-c-112",
+     "duoc-c-113",
+     "duoc-c-114",
+     "duoc-c-115",
+     "duoc-c-116",
+     "duoc-c-117",
+     "duoc-c-118",
+     "duoc-c-121",
+     "duoc-c-122",
+     "duoc-c-123",
+     "duoc-c-124",
+     "duoc-c-125",
+     "duoc-c-127",
+     "duoc-c-128",
+     "duoc-c-129",
+     "duoc-c-131",
+     "duoc-c-132",
+     "duoc-c-133",
+     "duoc-c-134",
+     "duoc-c-135",
+     "duoc-c-136",
+     "duoc-c-141",
+     "duoc-c-142",
+     "duoc-c-143",
+     "duoc-c-144",
+     "duoc-c-145",
+     "duoc-c-146",
+     "duoc-c-147",
+     "duoc-c-148",
+     "duoc-c-149",
+     "duoc-c-14b",
+     "duoc-c-14c",
+     "duoc-c-14d",
+     "duoc-c-14e",
+     "duoc-c-14f",
+     "duoc-c-14g",
+     "duoc-c-14h"
+    ]
+   },
+   "how": "Số công bố dạng văn bản: mở bài/báo cáo mới, thêm quan sát có trích nguyên văn vào data/pharma/care/*.json rồi chạy python scripts/build_pharma_care.py; World Bank: scripts/fetch_pharma_care.py; bảng giá vaccine VNVC: scripts/fetch_vaccine_prices.py (một snapshot mỗi lượt, chạy trong scripts/ci_public_feeds.sh)",
+   "gates": [
+    "Chỉ nguồn công khai gốc; mở trang/tài liệu và chép nguyên văn",
+    "Thiếu nguồn thì để trống, không nội suy, không điền số không kiểm chứng",
+    "Doanh thu quý của chuỗi chỉ tính từ hiệu hai mốc lũy kế do doanh nghiệp công bố",
+    "Chi phí BHYT là chi phí quỹ, không phải doanh thu bệnh viện; lượt khám không phải số người"
+   ],
+   "job": "refresh-data (mỗi lượt refresh)"
+  },
+  {
    "id": "pharma.public.valuation",
    "tier": "A",
    "title": "P/E, P/B ngành dược theo phiên",
@@ -5936,8 +6006,7 @@
     "blocks": [
      "duoc-05",
      "duoc-13",
-     "duoc-20",
-     "duoc-22"
+     "duoc-20"
     ]
    },
    "how": "Mở bài/công bố mới; cập nhật bảng và window.PHARMA_DOCS trong Duoc/index.html; thêm evidence.",

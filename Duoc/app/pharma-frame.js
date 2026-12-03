@@ -1,6 +1,6 @@
 /* Dược & y tế · khung 4 tab theo trang Điện (28/11/2026, người dùng: "tham khảo theo cách tổ chức thông tin theo ngành điện").
    Tab lớn: Tổng quan ngành (00 Bản đồ ngành · 01 Chuỗi giá trị theo mô hình · 02 Triển vọng)
-          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & bệnh viện · 05 Chính sách — buildPicture(), cây PICT;
+          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & dịch vụ y tế · 05 Chính sách — buildPicture(), cây PICT;
             như Điện chia theo loại nguồn và để Chính sách là sub-tab cuối)
           · Tài chính ngành (#mt14: 01 Tổng quan ngành = app/pharma-finance.js · 02 So sánh doanh nghiệp) · Chủ đề nóng.
    Engine chép từ Thep/app/steel-frame.js (28/11/2026) ← Cang-bien/app/port-frame.js ← Dau-khi/app/oil-frame.js.
@@ -46,14 +46,10 @@ const PICT = [
    kpis: ['spk-td-total', 'spk-td-vn', 'spk-td-vnshare', 'spk-td-g12', 'spk-td-buy', 'spk-td-prod'], items: [
     {raw: '#pharma-tender'},
   ]},
-  {k: 'care', t: 'Nhà thuốc & bệnh viện', goal: 'Chi tiêu y tế → mạng lưới nhà thuốc, bệnh viện → doanh thu, lợi nhuận dịch vụ y tế.', asof: [() => gdpAsOf()],
-   kpis: ['spk-gdp', 'spk-lc', 'spk-pop65'], flow: [['in', 'Đầu vào', 'Thuốc thành phẩm, chi tiêu y tế'], ['prod', 'Sản xuất', 'Mạng lưới nhà thuốc, bệnh viện'], ['out', 'Đầu ra', 'Doanh thu, lợi nhuận dịch vụ y tế']], items: [
-    {stage: 'in'},
-    {q: 'Chi tiêu cho y tế đang tăng nhanh hay chậm lại?', id: 'duoc-q-gdp', take: ['duoc-21']},
-    {stage: 'prod'},
-    {q: 'Long Châu mở thêm bao nhiêu nhà thuốc và trung tâm tiêm chủng?', id: 'duoc-q-lc', take: ['duoc-20']},
-    {stage: 'out'},
-    {q: 'Bệnh viện tư mở rộng: doanh thu tăng, lợi nhuận ra sao?', id: 'duoc-q-tnh', take: ['duoc-22']},
+  /* 03/12/2026: làm lại thành "Nhà thuốc & dịch vụ y tế": 4.1 Nhu cầu · 4.2 Bán lẻ dược · 4.3 Tiêm chủng · 4.4 Bệnh viện, mỗi mục đi từ quy mô → hiệu suất → doanh thu → lợi nhuận → vốn.
+     Nội dung do app/pharma-care.js dựng vào #pharma-care (số từ data/pharma-care.js); bỏ khung Đầu vào–Sản xuất–Đầu ra và chart TNH so kế hoạch (duoc-22). */
+  {k: 'care', t: 'Nhà thuốc & dịch vụ y tế', goal: 'Nhu cầu chăm sóc sức khỏe, bán lẻ dược, tiêm chủng và bệnh viện: quy mô, hiệu suất vận hành, doanh thu, lợi nhuận và hiệu quả sử dụng vốn.', asof: [() => careAsOf()], items: [
+    {raw: '#pharma-care'},
   ]},
   {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu thuốc, BHYT và pháp lý đăng ký, kinh doanh thuốc: chính sách đánh vào doanh thu và biên của nhà sản xuất, nhà thuốc.', asof: [() => policyAsOf()], items: [
     {raw: '#pharma-policy'},
@@ -76,6 +72,8 @@ const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) re
 const prodAsOf = () => { const P = window.PHARMA_PRODUCTION; if (!P) return null; const m = id => { const d = P.series?.[id]?.coverage?.to; return d ? 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4) : null; };
   const q = P.financial?.coverage?.to; return ['nhập khẩu nguyên liệu ' + m('import_api'), 'IIP ' + m('iip_yoy'), q ? 'BCTC Q' + q.slice(-1) + '/' + q.slice(0, 4) : null].filter(x => !/null/.test(String(x)) && x).join(' · '); };
 const tenderAsOf = () => { const t = window.PHARMA_TENDER; return t?.decision_date_max ? 'kết quả thầu ' + dmy(t.decision_date_max) : null; };
+const careAsOf = () => { const C = window.PHARMA_CARE; if (!C) return null; const ps = [...C.pharmacy.network, ...C.vaccination.centers].map(r => r.period).filter(p => /^\d{4}Q\d$/.test(p)).sort(), q = ps.at(-1);
+  return q ? 'số nhà thuốc, trung tâm tiêm chủng Q' + q.slice(5) + '/' + q.slice(0, 4) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
 const policyAsOf = () => { const today = new Date().toISOString().slice(0, 10);
   const ds = (window.PHARMA_POLICY?.modules?.['1.1']?.chart?.items || []).map(x => x.date).filter(d => d <= today).sort();
@@ -88,7 +86,17 @@ function asOfText(groups) {
 }
 function style() {
   const st = el('style'); st.id = 'port-frame-style';
-  st.textContent = `.of-lead{margin:6px 0 4px;font-size:14px;line-height:1.6;color:#3B4256}.of-lead b{color:#1F2A5C}.of-lead b.neg{color:#B3303F}.of-lead b.pos{color:#17784A}
+  st.textContent = `/* 03/12/2026 người dùng: ô số đầu sub-tab Bức tranh ngành to quá → gọn như dải ô số các ngành (tr-tile ~134px): xếp dọc (lưới brand.css đặt sai hàng, hàng cuối 1fr kéo giãn), chữ số 22px, bỏ sparkline (sector-visuals thêm trùng sparkline thứ hai). */
+body[data-pharma-frame] .majorpane .grid.kpis{gap:10px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi{display:flex!important;flex-direction:column!important;align-content:start!important;gap:2px!important;padding:12px 14px!important;min-height:0!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.label{order:0;font-size:11.5px!important;line-height:1.3!important;letter-spacing:.05em!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.value{order:1;font-size:22px!important;line-height:1.15!important;margin:2px 0 0!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.value :is(small,.unit){font-size:12px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.sub{order:2}body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.delta{order:3;margin-top:4px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>:is(.sub,.delta){font-size:12px!important;line-height:1.35!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.delta:empty{display:none}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>:is(svg,[id^=spk-]){display:none!important}
+.of-lead{margin:6px 0 4px;font-size:14px;line-height:1.6;color:#3B4256}.of-lead b{color:#1F2A5C}.of-lead b.neg{color:#B3303F}.of-lead b.pos{color:#17784A}
 .dv-row.dv-total{border-bottom:2px solid #DCE1EE}.dv-row.dv-total .dv-l b{font-weight:800}.dv-row.dv-total .dv-bar{opacity:1}
 .dv{margin:10px 0 4px}.dv-axis{display:grid;grid-template-columns:260px 1fr;margin-bottom:4px}.dv-axis{position:relative}.dv-axis span{font:600 11.5px Inter,sans-serif;color:#9AA1BC}
 .dv-axis{display:flex;justify-content:space-between;padding-left:276px}.dv-g{margin:12px 0 4px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2938A8}

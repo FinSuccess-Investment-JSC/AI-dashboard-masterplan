@@ -26,10 +26,11 @@
   const range = pid => { const s = D.series[pid]; return Object.keys(s.m).length ? s.m : s.q; };
 
   const OFF0 = ['pgv-lienket', 'pow-nam-non'];
-  const st = {co: new Set(D.companies.map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
+  const COS = D.companies.filter(c => !c.hidden);  // VSH ẩn khỏi bộ lọc (đã nằm trong dòng liên kết gộp của PGV)
+  const st = {co: new Set(COS.map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
      freq: 'm', n: 24, c1: 'abs', c2: 'abs', c4: 'yoy', c8: null, qcDiff: false, hy: null, hyN: 180, planYear: null};
   let host, charts = [];
-  const sel = () => D.companies.filter(c => st.co.has(c.code));
+  const sel = () => COS.filter(c => st.co.has(c.code));
   const selPlants = () => sel().flatMap(c => c.plants.filter(p => !st.off.has(p)));
 
   /* ---- giá trị cấp công ty: chỉ cộng khi mọi nhà máy đang chọn (và đã có số lịch sử ở kỳ đó) đều có số ---- */
@@ -160,21 +161,20 @@
     c.note.textContent = srcLine() + ` Chỉ tính các tháng đủ kỳ có số ở mọi nhà máy đang chọn; trung bình và Min–Max lấy từ tối đa 5 năm trước ${cy} (cần ít nhất 3 năm). Tháng chưa kết thúc không đưa vào.`; out.push(c.el);
   }
 
-  /* ---- Chart 4: heatmap YoY / Capacity Factor ---- */
+  /* ---- Chart 4: tăng trưởng YoY (đường) ---- */
   function cfOf(p, freq, k) { const v = get(p, freq, k), cap = pl(p).cap; return v && cap && v[1] !== 1 ? v[0] * 1000 / (cap * hoursOf(freq, k)) * 100 : null; }
   function chart4(out) {
-    const ks = periodKeys(st.freq).slice(-(st.freq === 'm' ? 18 : st.freq === 'q' ? 12 : 12)), ps = selPlants().filter(p => Object.keys(D.series[p][st.freq] || {}).length);
-    if (!ps.length) return;
-    const isY = st.c4 === 'yoy';
-    const c = card(isY ? 'Heatmap tăng trưởng sản lượng (YoY)' : 'Heatmap Capacity Factor', isY ? 'xanh: tăng · đỏ: giảm · xám: thiếu số' : '% công suất đặt · xám: thiếu số hoặc chưa có công suất', [pills([['yoy', 'Tăng trưởng YoY'], ['cf', 'Capacity Factor']], k => k === st.c4, k => { st.c4 = k; }, 'Chỉ tiêu')]);
-    const cell = (p, k) => {
-      const v = get(p, st.freq, k); if (isY) { const pv = get(p, st.freq, prevKey(st.freq, k)), y = yoyOf(st.freq, v, pv); return {x: y, t: y == null ? 'Thiếu số hoặc chưa đủ kỳ' : `${pl(p).name} · ${label(st.freq, k)}\nSản lượng ${nf(v[0], 1)} GWh · cùng kỳ ${nf(pv[0], 1)} GWh\nChênh ${nf(v[0] - pv[0], 1)} GWh · YoY ${sgn(y)}`}; }
-      const f = cfOf(p, st.freq, k); return {x: f, t: f == null ? 'Thiếu số hoặc chưa có công suất' : `${pl(p).name} · ${label(st.freq, k)}\nSản lượng ${nf(v[0], 1)} GWh · công suất ${nf(pl(p).cap, 1)} MW\nCF ${nf(f, 1)}%`};
-    };
-    const colour = x => x == null ? '#E5E7EB' : isY ? (x >= 0 ? `rgba(30,142,90,${Math.min(.9, .18 + Math.abs(x) / 60)})` : `rgba(192,57,43,${Math.min(.9, .18 + Math.abs(x) / 60)})`) : `rgba(41,56,168,${Math.min(.92, .12 + x / 100)})`;
-    const rows = ps.map(p => `<tr><th>${esc(pl(p).name)}</th>${ks.map(k => { const r = cell(p, k); return `<td title="${esc(r.t)}" style="background:${colour(r.x)};color:${r.x != null && Math.abs(r.x) > (isY ? 30 : 55) ? '#fff' : '#1d2333'}">${r.x == null ? '' : isY ? nf(r.x, 0) : nf(r.x, 0)}</td>`; }).join('')}</tr>`).join('');
-    const w = el('div', 'phm-heat'); w.innerHTML = `<table data-no-fold><thead><tr><th></th>${ks.map(k => `<th>${esc(label(st.freq, k))}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`; c.body.append(w);
-    c.note.textContent = srcLine() + (isY ? ' YoY chỉ tính khi cả hai kỳ là số công bố đủ kỳ.' : ' CF = sản lượng ÷ (công suất đặt × số giờ thực tế của kỳ); nhà máy chưa có công suất đặt để trống.'); out.push(c.el);
+    // Tăng trưởng sản lượng so cùng kỳ: đường theo từng nhà máy (tối đa 6), nhiều hơn thì theo doanh nghiệp. Chỉ tính khi cả hai kỳ là số đủ kỳ.
+    const ks = periodKeys(st.freq), ps = selPlants().filter(p => Object.keys(D.series[p][st.freq] || {}).length); if (!ps.length) return;
+    const byCo = ps.length > 6, cos = sel();
+    const c = card('Tăng trưởng sản lượng so cùng kỳ', `% so với cùng kỳ năm trước · đường ${byCo ? 'theo doanh nghiệp' : 'theo nhà máy'}; kỳ thiếu số để trống`, []);
+    const series = byCo ? cos.map(co => ({name: co.code, f: k => compVal(co, st.freq, k), pf: k => compVal(co, st.freq, prevKey(st.freq, k))})) : ps.map(p => ({name: pl(p).name, f: k => get(p, st.freq, k), pf: k => get(p, st.freq, prevKey(st.freq, k))}));
+    const ds = series.map((s, i) => ({label: s.name, data: ks.map(k => yoyOf(st.freq, s.f(k), s.pf(k))), borderColor: PAL[i % PAL.length], backgroundColor: PAL[i % PAL.length], borderWidth: 2, pointRadius: 2.5, tension: .2, spanGaps: false, _s: s}));
+    if (!ds.some(d => d.data.some(fin))) return;
+    const o = base({scales: {x: scaleX({}), y: scaleY('%', {grid: {color: ctx => ctx.tick.value === 0 ? '#64748B' : '#EEF0F6', lineWidth: ctx => ctx.tick.value === 0 ? 1.5 : 1}})}});
+    o.plugins.tooltip.callbacks.label = i => { const s = i.dataset._s, k = ks[i.dataIndex], v = s.f(k), pv = s.pf(k); return `${i.dataset.label}: ${sgn(i.parsed.y)}${v && pv ? ` (${nf(v[0], 1)} so ${nf(pv[0], 1)} GWh)` : ''}`; };
+    mk(canvas(c), {type: 'line', data: {labels: ks.map(k => label(st.freq, k)), datasets: ds}, options: o});
+    c.note.textContent = srcLine() + ' YoY chỉ tính khi cả hai kỳ là số công bố đủ kỳ; tháng/quý chưa hết kỳ không đưa vào.'; out.push(c.el);
   }
 
   /* ---- Chart 5: Capacity Factor ---- */
@@ -280,7 +280,7 @@
   function destroy() { charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã hủy */ } }); charts = []; }
   function paint() {
     destroy(); host.innerHTML = '';
-    const cos = D.companies, bar = el('div', 'phm-filter');
+    const cos = COS, bar = el('div', 'phm-filter');
     const row1 = el('div', 'phm-row'); row1.append(el('span', 'phm-l', 'Doanh nghiệp'));
     const all = cos.every(c => st.co.has(c.code));
     const mkp = (t, on, fn) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); paint(); }); return b; };
@@ -289,6 +289,7 @@
     row1.append(g1); bar.append(row1);
     const row2 = el('div', 'phm-row'); row2.append(el('span', 'phm-l', 'Nhà máy'));
     const g2 = el('div', 'phm-pills'); sel().forEach(c => c.plants.forEach(p => g2.append(mkp(pl(p).name, !st.off.has(p), () => { st.off.has(p) ? st.off.delete(p) : (selPlants().length > 1 && st.off.add(p)); })))); if (sel().length <= 3) { row2.append(g2); bar.append(row2); }
+    if (st.co.has('PGV') && st.co.size < COS.length) bar.append(el('p', 'phm-note', esc(D.notes?.VSH || '')));
     const row3 = el('div', 'phm-row'); row3.append(el('span', 'phm-l', 'Kỳ'));
     row3.append(pills([['m', 'Tháng'], ['q', 'Quý'], ['y', 'Năm']], k => k === st.freq, k => { st.freq = k; st.n = k === 'm' ? 24 : k === 'q' ? 16 : 0; }, 'Tần suất'));
     const nOpts = st.freq === 'm' ? [[12, '12'], [24, '24'], [36, '36'], [60, '60'], [0, 'Tất cả']] : st.freq === 'q' ? [[8, '8'], [16, '16'], [32, '32'], [0, 'Tất cả']] : [[5, '5'], [10, '10'], [0, 'Tất cả']];
@@ -299,7 +300,7 @@
     const grid = el('div', 'phm-grid'); cards.forEach(c => grid.append(c)); host.append(grid);
     if (st.co.has('TBC') && window.PowerTbc) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'TBC · Thác Bà 1 — dữ liệu quý')); const w = el('div'); box.append(w); host.append(box); window.PowerTbc.mount(w); }
     if (st.co.has('CHP') && window.PowerChp) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'CHP · A Lưới — dữ liệu vận hành chi tiết')); const w = el('div'); box.append(w); host.append(box); window.PowerChp.mount(w, 'chp-a-luoi'); }
-    host.append(el('p', 'phm-foot', `Dữ liệu cập nhật đến ${esc((D.as_of || '').split('-').reverse().join('/'))}. Phạm vi là các doanh nghiệp trong bộ theo dõi (${D.companies.map(c => c.code).join(', ')}), không phải toàn ngành thủy điện. ${esc(D.notes?.PGV || '')}`));
+    host.append(el('p', 'phm-foot', `Dữ liệu cập nhật đến ${esc((D.as_of || '').split('-').reverse().join('/'))}. Phạm vi là các doanh nghiệp trong bộ theo dõi (${COS.map(c => c.code).join(', ')}), không phải toàn ngành thủy điện. ${esc(D.notes?.PGV || '')}`));
   }
 
   function mount(pane) {
@@ -316,7 +317,7 @@
 .phm-heat{overflow-x:auto}.phm-heat table{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:100%}.phm-heat th{font-weight:600;color:var(--ink2,#3b4256);text-align:center;padding:2px 3px;white-space:nowrap}.phm-heat th:first-child,.phm-heat tbody th{text-align:left;position:sticky;left:0;background:var(--card,#fff)}.phm-heat td{text-align:center;padding:7px 3px;border-radius:3px;min-width:34px;font-variant-numeric:tabular-nums}
 .phm-bullets{display:grid;gap:10px}.phm-bl{display:grid;grid-template-columns:minmax(110px,170px) 1fr 48px;gap:2px 10px;align-items:center;font-size:13px}.phm-bl small{grid-column:2/4;color:var(--muted,#7a8399);font-size:11.5px}.phm-bn{font-weight:600}
 .phm-bt{position:relative;height:14px;border-radius:7px;background:#E9ECF6;overflow:visible}.phm-bt i{display:block;height:100%;border-radius:7px;background:#2938A8}.phm-bt b{position:absolute;top:-3px;width:2px;height:20px;background:#111827}.phm-bv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
-.phm-chp{margin-top:22px}.phm-h3{font-size:15.5px;margin:0 0 10px}.phm-foot{font-size:12px;color:var(--muted,#7a8399);margin:14px 0 0}
+.phm-chp{margin-top:22px}.phm-h3{font-size:15.5px;margin:0 0 10px}.phm-note{margin:0;font-size:12px;color:var(--muted,#7a8399);line-height:1.5}.phm-foot{font-size:12px;color:var(--muted,#7a8399);margin:14px 0 0}
 @media (max-width:1100px){.phm-grid{grid-template-columns:1fr}.phm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (max-width:640px){.phm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
   const sty = document.createElement('style'); sty.textContent = CSS; document.head.append(sty);
 })();

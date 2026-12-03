@@ -14,7 +14,7 @@
 <script src="app/font-system.js?v=67608d33c0b6"></script>
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
 <script src="app/chart-types.js?v=ae396dfd6051"></script>
-<script src="../data/daily-data.js?v=d0a12796739b" defer></script>
+<script src="../data/daily-data.js?v=1725fb85af49" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
@@ -60,6 +60,8 @@
 <script src="../data/pharma-production.js?v=c0ad383b40b4" defer></script>
 <script src="app/pharma-production-math.js?v=62c89b3e2f94" defer></script>
 <script src="app/pharma-production.js?v=89602b4b5408" defer></script>
+<script src="../data/pharma-care.js?v=21835f7552cc" defer></script>
+<script src="app/pharma-care.js?v=e0e3c3da18d4" defer></script>
 <script src="../data/pharma-news.js?v=38d7becfcbb1" defer></script>
 <script src="app/pharma-news.js?v=b28b8b6ba4e3" defer></script>
 <link rel="stylesheet" href="app/pharma-policy.css?v=566625fec823">
@@ -75,7 +77,7 @@
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
 <script src="app/chart-unfold.js?v=6d7e15bddbff" defer></script>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-chp-tbc-fix"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261203-yoy-final"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -192,6 +194,7 @@
   <div class="majorpane" data-tab="mt2" id="pane-mt2">
   <div id="pharma-market" hidden></div>
   <div id="pharma-tender" hidden></div>
+  <div id="pharma-care" hidden></div>
   <section class="section">
     <div class="sectionhead"><div><h2>2. Cung – Cầu</h2><p>Cầu là tiền thuốc, BHYT và lượt khám; cung là thuốc sản xuất trong nước, thuốc nhập và mạng lưới nhà thuốc, bệnh viện.</p></div></div>
     <h3 class="subhead">Dược phẩm</h3>
@@ -232,13 +235,6 @@
         <div id="chGdpHealth"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-gdp"></table></div></details>
       </div>
-    </div>
-    <div class="card" style="margin-top:14px" data-block-id="duoc-22" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-      <div class="chart-title">TNH: doanh thu tăng, vẫn lỗ khi mở bệnh viện mới</div>
-      <div class="chart-sub">tỷ đồng · kỳ công bố gần nhất</div>
-      <div id="chTnh"></div>
-      <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table class="compare-table"><thead><tr><th>Chỉ tiêu</th><th>Số</th></tr></thead><tbody><tr><td>Bệnh viện · giường cấp phép</td><td><b>3 bệnh viện · 700 giường</b> (2025) + Lạng Sơn <b>300 giường</b>, khai trương 23/7/2026 <a href="https://doanhnhan.baophapluat.vn/tap-doan-benh-vien-tnh-doi-ten-co-so-day-manh-mo-rong-he-thong-82248.html" target="_blank" rel="noopener">DN&amp;PL</a> · <a href="https://www.tinnhanhchungkhoan.vn/tnh-khai-truong-benh-vien-thu-tu-tai-lang-son-post394569.html" target="_blank" rel="noopener">ĐTCK</a></td></tr><tr><td>Doanh thu Q2/2026</td><td>159 tỷ (+30%)</td></tr><tr><td>Lỗ sau thuế Q2/2026</td><td>25,3 tỷ (quý lỗ thứ 7 liên tiếp)</td></tr><tr><td>Doanh thu 6T/2026</td><td>276 tỷ (+28%)</td></tr><tr><td>Kế hoạch 2026</td><td>doanh thu 836 tỷ (+64%), lỗ 51 tỷ</td></tr></tbody></table></div></details>
-      <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Giường cấp phép, chưa có số giường thực kê. Tổng sau Lạng Sơn (~1.000 giường) là cộng từ hai nguồn, TNH chưa công bố.</div></details>
     </div>
   </section>
   </div>
@@ -319,7 +315,6 @@
 window.PHARMA_DOCS={charts:[
  {id:'chMarket',title:'Quy mô thị trường dược',kind:'bar',categories:['2015','2022','2025 (IMARC)','2026 (dự báo)'],series:[['Tỷ USD',[2.7,7,7.98,10]]],unit:'tỷ USD',digits:1,period:'2015–2026',sources:[['PLO','https://tuoitre.vn/plo/thi-truong-duoc-pham-viet-nam-du-bao-dat-hon-10-ti-usd-nam-2026-post757134.html'],['Stockbiz','https://stockbiz.vn/tin-tuc/cuoc-chien-moi-cua-nganh-duoc/40361759']],method:'Mốc rời từ nguồn khác nhau; 2026 là dự báo "hơn 10 tỷ USD".',insight:'Thị trường gần gấp ba sau 7 năm; tiền thuốc bình quân 78,3 USD/người (2025) vẫn thấp so khu vực — dư địa tăng theo thu nhập và dân số già.'},
  {id:'chStores',title:'Long Châu mạng lưới',kind:'bar',categories:['2020','2021','2022','2023','2024','2025','T6/2026'],series:[['Nhà thuốc',[200,400,937,1497,1943,2417,2639]],['Trung tâm tiêm chủng',[null,null,null,10,126,223,236]]],unit:'điểm',digits:0,period:'cuối năm, T6/2026',sources:[['BSC','https://www.bsc.com.vn/Report/ReportFile/9692'],['ABS','https://www.abs.vn/wp-content/uploads/2023/04/Bao-cao-cap-nhat-DHCD-2023-FRT.pdf'],['ACBS','https://acbs.com.vn/Files/Domains/ACBS/WFL-1585/240422081145-1015-1015000013.pdf'],['Mekong ASEAN','https://mekongasean.vn/fpt-retail-gan-quay-ve-dinh-loi-nhuan-co-1943-nha-thuoc-long-chau-37786.html'],['DN&PL 2025','https://doanhnhan.baophapluat.vn/fpt-retail-frt-vuot-ke-hoach-kinh-doanh-nam-2025.html'],['DN&PL T6/2026','https://doanhnhan.baophapluat.vn/doanh-thu-fpt-retail-frt-vuot-30-700-ty-dong-ban-nien-2026-chuoi-long-chau-tiep-tuc-dan-dat-da-tang-truong.html']],method:'Số cuối năm; trung tâm tiêm chủng bắt đầu từ 2023 (10 trung tâm mở trong năm).',insight:'Mỗi năm mở thêm 450–550 nhà thuốc; 6T/2026 doanh thu bình quân 1,3 tỷ đồng/nhà thuốc/tháng.'},
- {id:'chTnh',title:'TNH doanh thu và lỗ',kind:'bar',categories:['Q2/2026','6T/2026','KH 2026'],series:[['Doanh thu',[159,276,836]]],unit:'tỷ',digits:0,period:'Q2/2026',sources:[['Nhà đầu tư','https://nhadautu.vn/them-benh-vien-moi-di-vao-van-hanh-tap-doan-tnh-noi-dai-chuoi-lo-sang-quy-thu-7-d106808.html'],['VietnamFinance','https://vietnamfinance.vn/benh-vien-duy-nhat-tren-hose-len-ke-hoach-lo-51-ty-dong-trong-nam-2026-d144699.html']],method:'Q2/2026 lỗ sau thuế 25,3 tỷ; kế hoạch 2026 lỗ 51 tỷ.',insight:'Doanh thu tăng 28–30% nhưng chi phí khấu hao, nhân sự của bệnh viện mới đi trước doanh thu; TNH cần công suất lấp đầy trước khi có lãi.'}
 ]};
 </script>
 

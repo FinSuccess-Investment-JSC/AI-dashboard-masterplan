@@ -28,6 +28,8 @@ COMPANIES = [
     ('DRL', 'Thủy điện Hạ Long – Đrây H\'Linh 2 (DRL)', 'others_b', ['drl-dray-hlinh-2']),
     ('TDB', 'Thủy điện Định Bình (TDB)', 'others_b', ['tdb-dinh-binh']),
 ]
+# Doanh nghiệp có dữ liệu nhưng không hiện ở bộ lọc: số của VSH đã nằm trong dòng "Công ty liên kết (VSH, TBC, S3A)" PGV công bố gộp (03/12/2026, theo yêu cầu người dùng)
+HIDDEN = {'VSH'}
 SKIP_STATUS = {'plan'}
 RANK = {'actual': 0, 'calculated_from_cumulative': 1, 'provisional': 2}
 
@@ -162,7 +164,7 @@ def main():
             out['plants'][tot] = {'name': 'Tổng VSH (thương phẩm)', 'cap': 356, 'kind': 'commercial', 'company': code, 'agg': True}
             out['series'][tot] = series_of(gens, tot, pick_kind(gens, tot))
         if shown:
-            out['companies'].append({'code': code, 'name': name, 'plants': shown, 'total': tot, 'last': d.get('last_data_date')})
+            out['companies'].append({'code': code, 'name': name, 'plants': shown, 'total': tot, 'last': d.get('last_data_date'), **({'hidden': True} if code in HIDDEN else {})})
             last = max(last, d.get('last_data_date') or '')
     # CHP: số liệu A Lưới do người dùng cung cấp (data/hydro/chp.json); Cư Jút là điện mặt trời nên không vào nhóm thủy điện
     chp = load('chp')
@@ -217,7 +219,7 @@ def main():
             m = {r['month']: [r.get('level'), r.get('inflow'), r.get('spill'), r.get('level_n')] for r in rows if r['reservoir'] == rname and r.get('days', 0) >= 20}
             if m:
                 out['hyd'][pid] = {'reservoir': rname, 'm': dict(sorted(m.items()))}
-    out['notes'] = {'PGV': 'Công ty liên kết (VSH, TBC, S3A) của PGV đã gồm sản lượng VSH: không cộng với VSH.'}
+    out['notes'] = {'PGV': 'Công ty liên kết (VSH, TBC, S3A) là số PGV công bố gộp, đã gồm VSH nên VSH không hiển thị riêng.', 'VSH': 'VSH không hiển thị riêng trong bộ lọc: sản lượng VSH nằm trong dòng "Công ty liên kết (VSH, TBC, S3A)" của PGV (PGV sở hữu 30,55% VSH). Số liệu VSH vẫn lưu trong data/hydro/vsh.json.'}
     out['as_of'] = last
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text('window.HYDRO_MONITOR=' + txt + ';\n', encoding='utf-8', newline='\n')
