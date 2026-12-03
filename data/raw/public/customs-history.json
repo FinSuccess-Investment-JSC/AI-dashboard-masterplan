@@ -1,0 +1,612 @@
+{
+"about": "Nhập khẩu tháng theo mặt hàng (triệu USD) trước 2019, đọc theo toạ độ chữ từ biểu 2N của Cục Hải quan; script scripts/fetch_customs_import_history.py. build_sector_public.py chỉ điền vào tháng còn trống của customs-monthly.json.",
+"source": "Cục Hải quan · Nhập khẩu hàng hóa theo tháng (biểu 2N)",
+"url": "https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294",
+"checks": {
+"cong_don": "số tháng = cộng dồn m − cộng dồn m−1, mọi tháng, 5 mục",
+"yoy_thang_12": {
+"2016.imports": {
+"in_bieu": 5.6,
+"tinh_lai": 5.6
+},
+"2016.imp_cotton": {
+"in_bieu": 2.4,
+"tinh_lai": 2.4
+},
+"2016.imp_yarn": {
+"in_bieu": 5.9,
+"tinh_lai": 5.9
+},
+"2016.imp_fabric": {
+"in_bieu": 3.2,
+"tinh_lai": 3.2
+},
+"2016.imp_materials": {
+"in_bieu": 1.1,
+"tinh_lai": 1.1
+},
+"2017.imports": {
+"in_bieu": 21.9,
+"tinh_lai": 21.9
+},
+"2017.imp_cotton": {
+"in_bieu": 42.1,
+"tinh_lai": 42.1
+},
+"2017.imp_yarn": {
+"in_bieu": 13.2,
+"tinh_lai": 13.2
+},
+"2017.imp_fabric": {
+"in_bieu": 8.6,
+"tinh_lai": 8.6
+},
+"2017.imp_materials": {
+"in_bieu": 7.3,
+"tinh_lai": 7.3
+},
+"2018.imports": {
+"in_bieu": 11.2,
+"tinh_lai": 11.2
+},
+"2018.imp_cotton": {
+"in_bieu": 27.5,
+"tinh_lai": 27.5
+},
+"2018.imp_yarn": {
+"in_bieu": 32.8,
+"tinh_lai": 32.8
+},
+"2018.imp_fabric": {
+"in_bieu": 12.2,
+"tinh_lai": 12.2
+},
+"2018.imp_materials": {
+"in_bieu": 5.2,
+"tinh_lai": 5.2
+}
+}
+},
+"files": {
+"2015-01": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/616/2015-T01T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-02": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/746/2015-T02T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-03": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/639/2015-T03T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-04": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/650/2015-T04T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-05": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/661/2015-T05T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-06": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/672/2015-T06T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-07": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/683/2015-T07T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-08": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/694/2015-T08T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-09": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/705/2015-T09T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-10": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/716/2015-T10T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-11": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/727/2015-T11T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2015-12": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/738/2015-T12T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-01": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/765/2016-T01T-2N(VN-CT)_26-4-2017.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-02": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/774/2016-T02T-2N(VN-CT)26-04-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-03": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/784/2016-T03T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-04": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/795/2016-T04T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-05": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/806/2016-T05T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-06": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/817/2016-T06T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-07": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/828/2016-T07T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-08": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/839/2016-T08T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-09": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/851/2016-T09T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-10": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/862/2016-T10T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-11": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/871/2016-T11T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2016-12": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/884/2016-T12T-2N(VN-CT)%2026-4-17.pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-01": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/895/2017-t01t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-02": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/906/2017-t02t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-03": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/917/2017-t03t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-04": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/928/2017-t04t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-05": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/939/2017-t05t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-06": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/950/2017-t06t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-07": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/961/2017-t07t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-08": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/974/2017-t08t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-09": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/984/2017-t09t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-10": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/999/2017-t10t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-11": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1011/2017-t11t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2017-12": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1022/2017-t12t-2n(vn-ct).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-01": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1035/2018-T01T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-02": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1046/2018-T02T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-03": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1057/2018-T03T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-04": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1068/2018-T04T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-05": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1079/2018-T05T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-06": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1090/2018-T06T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-07": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1101/2018-T07T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-08": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1112/2018-T08T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-09": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1123/2018-T09T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-10": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1134/2018-T10T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-11": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1145/2018-T11T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+},
+"2018-12": {
+"2N": {
+"url": "https://files.customs.gov.vn/TONG_CUC/Lists/ThongKeHaiQuanLichCongBo/Attachments/1156/2018-T12T-2N(VN-CT).pdf",
+"status": "fileChinhThuc"
+}
+}
+},
+"series": {
+"imports": {
+"2015-01": 14122.5345,
+"2015-02": 10295.2732,
+"2015-03": 14581.0963,
+"2015-04": 13045.3248,
+"2015-05": 14873.0063,
+"2015-06": 14200.5798,
+"2015-07": 14786.1407,
+"2015-08": 14128.2443,
+"2015-09": 13757.3481,
+"2015-10": 13848.3049,
+"2015-11": 13689.1348,
+"2015-12": 14243.4342,
+"2016-01": 12773.5584,
+"2016-02": 10260.7142,
+"2016-03": 14429.045,
+"2016-04": 14131.8778,
+"2016-05": 14560.1948,
+"2016-06": 14800.4211,
+"2016-07": 14409.7807,
+"2016-08": 15550.6161,
+"2016-09": 14611.5368,
+"2016-10": 15863.4667,
+"2016-11": 16414.6558,
+"2016-12": 16997.9321,
+"2017-01": 13176.6255,
+"2017-02": 15269.3299,
+"2017-03": 18551.6795,
+"2017-04": 17398.0608,
+"2017-05": 18525.8009,
+"2017-06": 18161.8595,
+"2017-07": 17438.298,
+"2017-08": 18286.9266,
+"2017-09": 18332.679,
+"2017-10": 18223.8359,
+"2017-11": 19515.6362,
+"2017-12": 20125.9855,
+"2018-01": 20177.0891,
+"2018-02": 14039.0023,
+"2018-03": 19014.1181,
+"2018-04": 17509.9175,
+"2018-05": 21043.4908,
+"2018-06": 19277.9036,
+"2018-07": 21329.9466,
+"2018-08": 21204.3894,
+"2018-09": 19458.1631,
+"2018-10": 21744.7564,
+"2018-11": 21526.52,
+"2018-12": 20543.5589
+},
+"imp_cotton": {
+"2015-01": 129.4697,
+"2015-02": 79.3447,
+"2015-03": 174.3745,
+"2015-04": 159.8299,
+"2015-05": 157.8834,
+"2015-06": 153.271,
+"2015-07": 140.7304,
+"2015-08": 145.6453,
+"2015-09": 164.4859,
+"2015-10": 114.1963,
+"2015-11": 103.149,
+"2015-12": 100.3687,
+"2016-01": 147.8519,
+"2016-02": 115.4769,
+"2016-03": 143.6797,
+"2016-04": 140.7284,
+"2016-05": 132.2211,
+"2016-06": 116.9852,
+"2016-07": 138.4886,
+"2016-08": 170.8347,
+"2016-09": 127.9672,
+"2016-10": 149.555,
+"2016-11": 131.8412,
+"2016-12": 146.5787,
+"2017-01": 161.9815,
+"2017-02": 207.9475,
+"2017-03": 200.8121,
+"2017-04": 207.4184,
+"2017-05": 242.2186,
+"2017-06": 213.4794,
+"2017-07": 179.214,
+"2017-08": 216.828,
+"2017-09": 216.95,
+"2017-10": 186.0771,
+"2017-11": 141.7253,
+"2017-12": 187.7558,
+"2018-01": 252.382,
+"2018-02": 200.8682,
+"2018-03": 298.496,
+"2018-04": 242.2835,
+"2018-05": 275.4619,
+"2018-06": 280.9814,
+"2018-07": 325.2288,
+"2018-08": 281.9506,
+"2018-09": 213.898,
+"2018-10": 207.353,
+"2018-11": 205.0462,
+"2018-12": 227.7789
+},
+"imp_yarn": {
+"2015-01": 134.4073,
+"2015-02": 87.3355,
+"2015-03": 134.8742,
+"2015-04": 126.5726,
+"2015-05": 134.4234,
+"2015-06": 138.5953,
+"2015-07": 133.2287,
+"2015-08": 123.9665,
+"2015-09": 122.6957,
+"2015-10": 126.8356,
+"2015-11": 127.1648,
+"2015-12": 128.9358,
+"2016-01": 122.0992,
+"2016-02": 86.7923,
+"2016-03": 132.7332,
+"2016-04": 131.6324,
+"2016-05": 136.7532,
+"2016-06": 144.096,
+"2016-07": 138.5476,
+"2016-08": 153.0072,
+"2016-09": 126.2674,
+"2016-10": 137.0757,
+"2016-11": 146.8792,
+"2016-12": 153.1229,
+"2017-01": 114.0904,
+"2017-02": 135.6915,
+"2017-03": 169.3294,
+"2017-04": 143.516,
+"2017-05": 168.5907,
+"2017-06": 149.3681,
+"2017-07": 140.8362,
+"2017-08": 152.9522,
+"2017-09": 149.0697,
+"2017-10": 151.9773,
+"2017-11": 167.668,
+"2017-12": 178.4654,
+"2018-01": 197.2838,
+"2018-02": 128.7074,
+"2018-03": 202.9937,
+"2018-04": 190.0529,
+"2018-05": 234.1079,
+"2018-06": 200.9755,
+"2018-07": 206.7784,
+"2018-08": 217.6231,
+"2018-09": 200.2732,
+"2018-10": 221.5813,
+"2018-11": 209.7526,
+"2018-12": 208.5138
+},
+"imp_fabric": {
+"2015-01": 774.0043,
+"2015-02": 562.6323,
+"2015-03": 743.1839,
+"2015-04": 872.7268,
+"2015-05": 1105.6958,
+"2015-06": 915.6859,
+"2015-07": 905.9861,
+"2015-08": 772.6472,
+"2015-09": 824.8689,
+"2015-10": 904.6318,
+"2015-11": 888.1464,
+"2015-12": 884.1642,
+"2016-01": 783.8633,
+"2016-02": 523.6569,
+"2016-03": 827.7585,
+"2016-04": 992.7533,
+"2016-05": 1024.833,
+"2016-06": 909.3178,
+"2016-07": 896.6779,
+"2016-08": 870.2418,
+"2016-09": 760.1992,
+"2016-10": 946.8515,
+"2016-11": 1003.6412,
+"2016-12": 943.4801,
+"2017-01": 659.4466,
+"2017-02": 692.5483,
+"2017-03": 995.3948,
+"2017-04": 991.1289,
+"2017-05": 1141.3568,
+"2017-06": 1010.0302,
+"2017-07": 969.5192,
+"2017-08": 899.9947,
+"2017-09": 910.6128,
+"2017-10": 995.5622,
+"2017-11": 1090.2906,
+"2017-12": 1025.2038,
+"2018-01": 1039.4795,
+"2018-02": 735.3163,
+"2018-03": 896.276,
+"2018-04": 1102.4151,
+"2018-05": 1356.9823,
+"2018-06": 1142.3809,
+"2018-07": 1149.0285,
+"2018-08": 992.7793,
+"2018-09": 1001.8423,
+"2018-10": 1152.9924,
+"2018-11": 1145.927,
+"2018-12": 1056.4892
+},
+"imp_materials": {
+"2015-01": 369.8411,
+"2015-02": 287.6755,
+"2015-03": 430.7254,
+"2015-04": 450.5237,
+"2015-05": 527.8384,
+"2015-06": 436.4437,
+"2015-07": 472.7091,
+"2015-08": 405.0746,
+"2015-09": 404.2048,
+"2015-10": 438.2505,
+"2015-11": 404.4918,
+"2015-12": 375.0528,
+"2016-01": 352.0048,
+"2016-02": 285.3076,
+"2016-03": 474.3054,
+"2016-04": 481.2908,
+"2016-05": 501.6569,
+"2016-06": 414.0067,
+"2016-07": 411.3688,
+"2016-08": 428.4034,
+"2016-09": 397.0498,
+"2016-10": 447.6111,
+"2016-11": 440.1915,
+"2016-12": 425.608,
+"2017-01": 320.8469,
+"2017-02": 401.9246,
+"2017-03": 522.44,
+"2017-04": 482.8309,
+"2017-05": 525.5474,
+"2017-06": 474.974,
+"2017-07": 475.3852,
+"2017-08": 431.8379,
+"2017-09": 450.6332,
+"2017-10": 471.3263,
+"2017-11": 454.1232,
+"2017-12": 416.6413,
+"2018-01": 439.7315,
+"2018-02": 314.5612,
+"2018-03": 491.4266,
+"2018-04": 501.8568,
+"2018-05": 582.7646,
+"2018-06": 493.3382,
+"2018-07": 503.3343,
+"2018-08": 462.5466,
+"2018-09": 471.7443,
+"2018-10": 522.9397,
+"2018-11": 489.7421,
+"2018-12": 437.3729
+}
+}
+}

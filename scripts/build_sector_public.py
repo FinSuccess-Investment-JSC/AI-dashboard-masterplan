@@ -127,6 +127,7 @@ def macro_series(sector):
 
 CUSTOMS_FILE = ROOT / 'data/raw/public/customs-monthly.json'
 CUSTOMS_MANUAL = ROOT / 'data/raw/public/customs-manual.json'
+CUSTOMS_HISTORY = ROOT / 'data/raw/public/customs-history.json'
 SHFE_FILE = ROOT / 'data/raw/public/shfe-monthly.json'
 CUS_NAMES = {
     'exports': 'Xuất khẩu hàng hóa', 'imports': 'Nhập khẩu hàng hóa', 'exp_rice': 'Xuất khẩu gạo', 'exp_coffee': 'Xuất khẩu cà phê',
@@ -160,11 +161,13 @@ def customs_series(sector):
         return {}
     d = json.loads(CUSTOMS_FILE.read_text())
     S = d['series']
-    # Tháng có file PDF không đọc tự động được (data/raw/public/customs-manual.json, có link biểu gốc): chỉ lấp ô trống.
-    if CUSTOMS_MANUAL.exists():
-        for k, months in json.loads(CUSTOMS_MANUAL.read_text(encoding='utf-8')).get('series', {}).items():
-            for m, v in months.items():
-                S.setdefault(k, {}).setdefault(m, v)
+    # Chỉ lấp ô còn trống, không ghi đè customs-monthly.json: customs-history.json (nhập khẩu trước 2019, đọc theo toạ độ chữ,
+    # scripts/fetch_customs_import_history.py) và customs-manual.json (tháng PDF không đọc tự động được, có link biểu gốc).
+    for extra in (CUSTOMS_HISTORY, CUSTOMS_MANUAL):
+        if extra.exists():
+            for k, months in json.loads(extra.read_text(encoding='utf-8')).get('series', {}).items():
+                for m, v in months.items():
+                    S.setdefault(k, {}).setdefault(m, v)
     meta = lambda name, unit, recs, tt='monthly': {'name': name, 'unit': unit, 'time_type': tt, 'source': d['source'], 'url': d['url'], 'records': recs}
     out = {}
     for k in CUSTOMS.get(sector, []):
