@@ -820,7 +820,8 @@ function build() {
   const left = [...oldPanes.flatMap(w => [...w.children]), ...$$('#supply-world,#supply-vietnam,#supply-trade,#supply-asphalt,#supply-glass,#supply-build', p2).flatMap(w => [...w.querySelectorAll(':scope .card[data-block-id]')])].filter(n => n.matches?.('.card, [data-block-id]') && !n.closest('.ov-pane, .pp-pane'));
   if (left.length) { document.documentElement.dataset.xdLeftover = left.map(n => n.dataset.blockId || n.className).join(','); left.forEach(n => n.remove()); }
   oldPanes.forEach(w => w.remove()); oldBar?.remove();
-  $$(':scope>.section>.supply-tabs, .supply-tabs', p2).forEach(n => { if (!n.closest('.pp-pane')) { n.hidden = true; n.style.display = 'none'; } });
+  // 03/12/2026 (người dùng): hàng nút Đầu tư công · Xi măng · … cuối tab bấm không được → gỡ hẳn (trước chỉ hidden, CSS .sticky-geography display!important vẫn hiện lại).
+  $$(':scope>.section>.supply-tabs, .supply-tabs', p2).forEach(n => { if (!n.closest('.pp-pane')) n.parentNode.removeChild(n); });
   $$('#supply-world,#supply-vietnam,#supply-trade,#supply-asphalt,#supply-glass,#supply-build', p2).forEach(n => { n.hidden = true; n.style.display = 'none'; });
   ['mt3', 'mt4', 'mt6', 'mt8', 'mt10'].forEach(k => { const p = document.getElementById('pane-' + k); if (p && p.querySelector('[data-block-id]') && VAR === 'publicbot') LOG('còn khối ở pane-' + k); p?.remove(); }); // khối chính sách cũ (xd-50) chỉ thuộc trang Đầu tư công & BOT
   // Tìm nhanh: mục của Tài chính ngành (dựng khi mở) có trong chỉ mục ngay từ đầu.
