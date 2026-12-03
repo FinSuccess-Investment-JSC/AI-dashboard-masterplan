@@ -1,19 +1,37 @@
 {
  "about": "Số Hải quan nhập tay cho tháng mà file PDF không đọc tự động được. build_sector_public.py chỉ điền vào ô customs-monthly.json còn trống, không ghi đè. Triệu USD.",
  "series": {
-  "imp_cotton": {"2025-01": 225.965},
-  "imp_yarn": {"2025-01": 193.2305},
-  "imp_fabric": {"2025-01": 1079.7032},
-  "imp_materials": {"2025-01": 491.1756}
+  "imp_cotton": {
+   "2025-01": 225.965
+  },
+  "imp_yarn": {
+   "2025-01": 193.2305
+  },
+  "imp_fabric": {
+   "2025-01": 1079.7032
+  },
+  "imp_materials": {
+   "2025-01": 491.1756
+  },
+  "steel_import": {
+   "2025-01": 686.1737
+  }
  },
  "evidence": {
   "2025-01": {
    "report": "2N · Nhập khẩu hàng hóa theo tháng, tháng 1/2025, bản chính thức (in 06/05/2026), trang 2",
    "url": "https://files.customs.gov.vn/CustomsCMS/TONG_CUC/2026/5/18/2025-T01T-2N(VN-CT).pdf",
    "why": "Lớp chữ của cả 3 bản (sơ bộ, điều chỉnh, chính thức) lệch một hàng nên pdftotext gán số sang mặt hàng kế bên; tiêu đề danh mục có 2 dấu cách nên fetch_customs.py không lấy file này.",
-   "values_usd": {"Bông các loại": 225964972, "Xơ, sợi dệt các loại": 193230531, "Vải các loại": 1079703236, "Nguyên phụ liệu dệt, may, da, giày": 491175600},
+   "values_usd": {
+    "Bông các loại": 225964972,
+    "Xơ, sợi dệt các loại": 193230531,
+    "Vải các loại": 1079703236,
+    "Nguyên phụ liệu dệt, may, da, giày": 491175600,
+    "Sắt thép các loại": 686173652
+   },
    "check": "So cùng kỳ in trong biểu (−22,1%, −13,1%, −8,5%, −13,4%) khớp số tháng 1/2024 trong customs-monthly.json",
-   "entered": "2026-12-02"
+   "entered": "2026-12-02",
+   "steel_note": "03/12/2026: lớp chữ PDF xáo trộn nhiều hàng; trị giá sắt thép 686.173.652 USD in ở dòng 43 trong pdftotext, đối chiếu khớp WiData 92755 (Hải quan Việt Nam) 686,17366 triệu USD; các tháng 12/2024, 02/2025 của WiData khớp customs-monthly.json."
   }
  }
 }
