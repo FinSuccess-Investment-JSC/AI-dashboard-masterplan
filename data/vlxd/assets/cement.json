@@ -1,0 +1,1303 @@
+{
+ "industry": "cement",
+ "researched_at": "2026-12-03",
+ "assets": [
+  {
+   "asset_id": "cement-ha-tien-kien-luong",
+   "asset_name": "Nhà máy xi măng Kiên Lương (VICEM Hà Tiên)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "HT1",
+   "ticker": "HT1",
+   "legal_owner": "CTCP Xi măng VICEM Hà Tiên",
+   "operator": "CTCP Xi măng VICEM Hà Tiên",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Hà Tiên"
+   ],
+   "province": "An Giang",
+   "province_old": "Kiên Giang",
+   "region": "Nam",
+   "district": "Kiên Lương",
+   "address": "Quốc lộ 80, Ấp Lò Bom, thị trấn Kiên Lương (nay xã Kiên Lương)",
+   "latitude": 10.23,
+   "longitude": 104.63,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Trung tâm thị trấn/xã Kiên Lương, nơi đặt nhà máy theo BCTN 2025",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 4000,
+     "unit": "tấn clinker/ngày",
+     "as_of": "2009",
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+     "note": "Chỉ dây chuyền HT2.2 (khởi công 4/2009, vận hành 9/2012), thiết kế; chưa gồm dây chuyền HT1.1 cũ"
+    },
+    "lines": {
+     "value": null,
+     "unit": "dây chuyền",
+     "as_of": "2025",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-tien-436.html",
+     "note": "Chưa có nguồn xác nhận số dây chuyền hiện hành"
+    }
+   },
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+   "source_document": "Báo cáo thường niên 2025 Vicem Hà Tiên",
+   "source_page": "tr. 38-40, 54",
+   "reporting_date": "2025-12-31",
+   "publication_date": "2026-04-07",
+   "last_verified": "2026-12-03",
+   "notes": "Công suất riêng từng nhà máy không công bố; toàn công ty khoảng 4,6 triệu tấn clinker và 7,5 triệu tấn xi măng/năm (theo tóm tắt tìm kiếm BCTN)."
+  },
+  {
+   "asset_id": "cement-ha-tien-binh-phuoc",
+   "asset_name": "Nhà máy xi măng Bình Phước (VICEM Hà Tiên)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "HT1",
+   "ticker": "HT1",
+   "legal_owner": "CTCP Xi măng VICEM Hà Tiên",
+   "operator": "CTCP Xi măng VICEM Hà Tiên",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Hà Tiên"
+   ],
+   "province": "Đồng Nai",
+   "province_old": "Bình Phước",
+   "region": "Nam",
+   "district": "Bình Long",
+   "address": "Ấp Thanh Bình, xã Thanh Lương, thị xã Bình Long (BCTN 2025: phường An Lộc, Đồng Nai)",
+   "latitude": 11.64,
+   "longitude": 106.6,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu vực thị xã Bình Long (Thanh Lương/An Lộc), chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 1.76,
+     "unit": "triệu tấn/năm",
+     "as_of": "2007",
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+     "note": "Công suất thiết kế khi khởi công 3/2007"
+    },
+    "cement_capacity": {
+     "value": 2.0,
+     "unit": "triệu tấn/năm",
+     "as_of": "2007",
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+     "note": "Thiết kế gồm 1 dây chuyền tại Bình Phước và 1 tại Phú Hữu"
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-tien-436.html",
+     "note": null
+    }
+   },
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+   "source_document": "Báo cáo thường niên 2025 Vicem Hà Tiên",
+   "source_page": "tr. 38-40, 54",
+   "reporting_date": "2025-12-31",
+   "publication_date": "2026-04-07",
+   "last_verified": "2026-12-03",
+   "notes": "Dự án nhiệt dư phát điện khởi công 12/2025."
+  },
+  {
+   "asset_id": "cement-ha-tien-phu-huu",
+   "asset_name": "Trạm nghiền Phú Hữu (VICEM Hà Tiên)",
+   "industry": "cement",
+   "asset_type": "grinding",
+   "company_id": "HT1",
+   "ticker": "HT1",
+   "legal_owner": "CTCP Xi măng VICEM Hà Tiên",
+   "operator": "CTCP Xi măng VICEM Hà Tiên",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Hà Tiên"
+   ],
+   "province": "TP Hồ Chí Minh",
+   "province_old": "TP Hồ Chí Minh",
+   "region": "Nam",
+   "district": "",
+   "address": "Phường Long Trường (trước là Phú Hữu, Quận 9), TP Hồ Chí Minh",
+   "latitude": 10.795,
+   "longitude": 106.82,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Phường Long Trường/Phú Hữu gần cảng ITC (BCTN 2025)",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 1.0,
+     "unit": "triệu tấn/năm",
+     "as_of": "2007",
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+     "note": "Công suất khi khởi công 3/2007"
+    },
+    "lines": {
+     "value": 2,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-tien-436.html",
+     "note": "2 dây chuyền nghiền xi măng"
+    }
+   },
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+   "source_document": "Báo cáo thường niên 2025 Vicem Hà Tiên",
+   "source_page": "tr. 38-40, 54",
+   "reporting_date": "2025-12-31",
+   "publication_date": "2026-04-07",
+   "last_verified": "2026-12-03",
+   "notes": null
+  },
+  {
+   "asset_id": "cement-ha-tien-long-an",
+   "asset_name": "Trạm nghiền Long An (VICEM Hà Tiên)",
+   "industry": "cement",
+   "asset_type": "grinding",
+   "company_id": "HT1",
+   "ticker": "HT1",
+   "legal_owner": "CTCP Xi măng VICEM Hà Tiên",
+   "operator": "CTCP Xi măng VICEM Hà Tiên",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Hà Tiên"
+   ],
+   "province": "Tây Ninh",
+   "province_old": "Long An",
+   "region": "Nam",
+   "district": "",
+   "address": "Ấp 4, KCN Long Định, xã Long Cang, tỉnh Tây Ninh",
+   "latitude": 10.56,
+   "longitude": 106.62,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "KCN Long Định (Long An cũ); xã Long Cang theo BCTN 2025, chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 0.5,
+     "unit": "triệu tấn/năm",
+     "as_of": "2009",
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+     "note": "Dây chuyền nghiền 500.000 tấn đưa vào hoạt động 12/6/2009"
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-tien-436.html",
+     "note": null
+    }
+   },
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+   "source_document": "Báo cáo thường niên 2025 Vicem Hà Tiên",
+   "source_page": "tr. 38-40, 54",
+   "reporting_date": "2025-12-31",
+   "publication_date": "2026-04-07",
+   "last_verified": "2026-12-03",
+   "notes": null
+  },
+  {
+   "asset_id": "cement-ha-tien-cam-ranh",
+   "asset_name": "Trạm nghiền Cam Ranh (VICEM Hà Tiên)",
+   "industry": "cement",
+   "asset_type": "grinding",
+   "company_id": "HT1",
+   "ticker": "HT1",
+   "legal_owner": "CTCP Xi măng VICEM Hà Tiên",
+   "operator": "CTCP Xi măng VICEM Hà Tiên",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Hà Tiên"
+   ],
+   "province": "Khánh Hòa",
+   "province_old": "Khánh Hòa",
+   "region": "Trung",
+   "district": "",
+   "address": "Thôn Hòn Quy, xã Nam Cam Ranh, tỉnh Khánh Hòa",
+   "latitude": 11.93,
+   "longitude": 109.15,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Thôn Hòn Quy, ven biển Cam Ranh (BCTN 2025, trang vicem.vn)",
+   "operational_status": "operating",
+   "metrics": {
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-tien-436.html",
+     "note": null
+    },
+    "cement_capacity": {
+     "value": null,
+     "unit": "triệu tấn/năm",
+     "as_of": "2025",
+     "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+     "note": "Không có số riêng"
+    }
+   },
+   "source_url": "https://static2.vietstock.vn/vietstock/2026/4/7/20260407___ht1___bao_cao_thuong_nien_2025.pdf",
+   "source_document": "Báo cáo thường niên 2025 Vicem Hà Tiên",
+   "source_page": "tr. 38-40, 54",
+   "reporting_date": "2025-12-31",
+   "publication_date": "2026-04-07",
+   "last_verified": "2026-12-03",
+   "notes": null
+  },
+  {
+   "asset_id": "cement-bim-son",
+   "asset_name": "Nhà máy xi măng Bỉm Sơn",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "BCC",
+   "ticker": "BCC",
+   "legal_owner": "CTCP Xi măng Bỉm Sơn",
+   "operator": "CTCP Xi măng Bỉm Sơn",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Bỉm Sơn"
+   ],
+   "province": "Thanh Hóa",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Bỉm Sơn",
+   "address": "Khu phố 7, phường Bỉm Sơn, tỉnh Thanh Hóa",
+   "latitude": 19.91,
+   "longitude": 105.86,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Khu vực phường Bỉm Sơn (địa chỉ nhà máy trang vicem.vn)",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 3.8,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-bim-son-316.html",
+     "note": "Sản phẩm, 2 dây chuyền lò quay khô; BCC còn có trạm nghiền Quảng Trị 250 nghìn tấn/năm và cổ phần chi phối Xi măng Miền Trung 500 nghìn tấn/năm"
+    },
+    "lines": {
+     "value": 2,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-bim-son-316.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-bim-son-316.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "FPTS (4/2025) ghi công suất công ty 4,5 triệu tấn/năm; trang VICEM ghi 3,8 triệu tấn. Chưa có công suất clinker. Tỷ lệ VICEM chưa xác nhận."
+  },
+  {
+   "asset_id": "cement-but-son",
+   "asset_name": "Nhà máy xi măng Bút Sơn",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "BTS",
+   "ticker": "BTS",
+   "legal_owner": "CTCP Xi măng VICEM Bút Sơn",
+   "operator": "CTCP Xi măng VICEM Bút Sơn",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Bút Sơn"
+   ],
+   "province": "Ninh Bình",
+   "province_old": "Hà Nam",
+   "region": "Bắc",
+   "district": "Kim Bảng",
+   "address": "Thôn Hồng Sơn, phường Lý Thường Kiệt, tỉnh Ninh Bình",
+   "latitude": 20.585,
+   "longitude": 105.86,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Khu vực Kim Bảng (Hà Nam cũ), theo địa chỉ nhà máy trên trang vicem.vn",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 4000,
+     "unit": "tấn clinker/ngày",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-but-son-412.html",
+     "note": "Mỗi lò (2 lò), thiết kế"
+    },
+    "cement_capacity": {
+     "value": 3.0,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-but-son-412.html",
+     "note": "Dây chuyền 1: 1,4; dây chuyền 2: 1,6"
+    },
+    "lines": {
+     "value": 2,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-but-son-412.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-but-son-412.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Niêm yết HNX (BTS). Tỷ lệ VICEM chưa xác nhận."
+  },
+  {
+   "asset_id": "cement-hoang-mai",
+   "asset_name": "Nhà máy xi măng Hoàng Mai",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "HOM",
+   "ticker": "HOM",
+   "legal_owner": "CTCP Xi măng VICEM Hoàng Mai",
+   "operator": "CTCP Xi măng VICEM Hoàng Mai",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Hoàng Mai"
+   ],
+   "province": "Nghệ An",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Hoàng Mai",
+   "address": "Khối Tân Tiến, phường Hoàng Mai (BCTN: phường Quỳnh Thiện), tỉnh Nghệ An",
+   "latitude": 19.245,
+   "longitude": 105.705,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Khu vực phường Quỳnh Thiện/Hoàng Mai (trang vicem.vn, BCTN)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 1.26,
+     "unit": "triệu tấn/năm",
+     "as_of": "2020",
+     "source_url": "https://static2.vietstock.vn/data/HNX/2020/BCTN/VN/HOM_Baocaothuongnien_2020.pdf",
+     "note": "BCTN: 1,26 triệu tấn clinker/năm; lò 4.000 tấn/ngày"
+    },
+    "cement_capacity": {
+     "value": 1.4,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-hoang-mai-416.html",
+     "note": null
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-hoang-mai-416.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-hoang-mai-416.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Nhà nước/VICEM nắm 70,96% vốn (theo trang năm 2019). Dự án Hoàng Mai 2 chưa đưa vào."
+  },
+  {
+   "asset_id": "cement-hoang-thach",
+   "asset_name": "Nhà máy xi măng Hoàng Thạch",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VICEM_HOANGTHACH",
+   "ticker": null,
+   "legal_owner": "Công ty TNHH MTV Xi măng VICEM Hoàng Thạch",
+   "operator": "Công ty TNHH MTV Xi măng VICEM Hoàng Thạch",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Hải Phòng",
+   "province_old": "Hải Dương",
+   "region": "Bắc",
+   "district": "Kinh Môn",
+   "address": "Khu Bích Nhôi 2, phường Nhị Chiểu, Hải Phòng",
+   "latitude": 21.045,
+   "longitude": 106.51,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Khu vực phường Nhị Chiểu/Minh Tân, Kinh Môn (trang vicem.vn)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 9700,
+     "unit": "tấn clinker/ngày",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hoang-thach-408.html",
+     "note": "Tổng 3 dây chuyền: 3.100 + 3.300 + 3.300 (tự cộng từ nguồn)"
+    },
+    "lines": {
+     "value": 3,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hoang-thach-408.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hoang-thach-408.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "VICEM sở hữu 100% (theo trang). FPTS: công suất xi măng 6,0 triệu tấn/năm."
+  },
+  {
+   "asset_id": "cement-vicem-hai-phong",
+   "asset_name": "Nhà máy xi măng VICEM Hải Phòng",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VICEM_HAIPHONG",
+   "ticker": null,
+   "legal_owner": "Công ty TNHH MTV Xi măng VICEM Hải Phòng",
+   "operator": "Công ty TNHH MTV Xi măng VICEM Hải Phòng",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Hải Phòng",
+   "province_old": null,
+   "region": "Bắc",
+   "district": "Thủy Nguyên",
+   "address": "Phường Bạch Đằng, Hải Phòng (Tràng Kênh, Minh Đức)",
+   "latitude": 20.99,
+   "longitude": 106.62,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Nhà máy mới tại Tràng Kênh, thị trấn Minh Đức, Thủy Nguyên (cũ); tọa độ gần đúng khu Tràng Kênh — sửa 03/12 vì tọa độ trước trỏ nội thành (nhà máy cũ Thượng Lý đã di dời)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 1.05,
+     "unit": "triệu tấn/năm",
+     "as_of": "2018",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hai-phong-320.html",
+     "note": null
+    },
+    "cement_capacity": {
+     "value": 1.4,
+     "unit": "triệu tấn/năm",
+     "as_of": "2018",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hai-phong-320.html",
+     "note": null
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2018",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hai-phong-320.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-hai-phong-320.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Số liệu trang cập nhật 2018."
+  },
+  {
+   "asset_id": "cement-tam-diep",
+   "asset_name": "Nhà máy xi măng VICEM Tam Điệp",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VICEM_TAMDIEP",
+   "ticker": null,
+   "legal_owner": "Công ty TNHH MTV Xi măng VICEM Tam Điệp",
+   "operator": "Công ty TNHH MTV Xi măng VICEM Tam Điệp",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Ninh Bình",
+   "province_old": null,
+   "region": "Bắc",
+   "district": "Tam Điệp",
+   "address": "Xã Quang Sơn, Tam Điệp (trụ sở 27 Chi Lăng, phường Tam Điệp)",
+   "latitude": 20.17,
+   "longitude": 105.92,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu vực Tam Điệp (xã Quang Sơn theo trang vicem.vn)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 4000,
+     "unit": "tấn clinker/ngày",
+     "as_of": "2018",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-tam-diep-420.html",
+     "note": "Lò quay khô"
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2018",
+     "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-tam-diep-420.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-xi-mang-vicem-tam-diep-420.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "VICEM sở hữu 100%. Có tin đang xem xét tái cơ cấu."
+  },
+  {
+   "asset_id": "cement-song-thao",
+   "asset_name": "Nhà máy xi măng VICEM Sông Thao",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VICEM_SONGTHAO",
+   "ticker": null,
+   "legal_owner": "CTCP Xi măng VICEM Sông Thao",
+   "operator": "CTCP Xi măng VICEM Sông Thao",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Phú Thọ",
+   "province_old": null,
+   "region": "Bắc",
+   "district": "Thanh Ba",
+   "address": "Xã Hoàng Cương, Khu 9 Ninh Dân, Phú Thọ",
+   "latitude": 21.39,
+   "longitude": 105.15,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu vực Hoàng Cương, huyện Thanh Ba (gần đúng, chưa có tọa độ chính thức)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 0.75,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-song-thao-432.html",
+     "note": "Thiết kế lò 2.500 tấn/ngày"
+    },
+    "cement_capacity": {
+     "value": 0.91,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-song-thao-432.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-song-thao-432.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "VICEM tiếp nhận vốn nhà nước 6/2017; tỷ lệ chưa xác nhận."
+  },
+  {
+   "asset_id": "cement-ha-long",
+   "asset_name": "Nhà máy xi măng VICEM Hạ Long",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VICEM_HALONG",
+   "ticker": null,
+   "legal_owner": "CTCP Xi măng VICEM Hạ Long",
+   "operator": "CTCP Xi măng VICEM Hạ Long",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Quảng Ninh",
+   "province_old": null,
+   "region": "Bắc",
+   "district": "Hoành Bồ",
+   "address": "Xã Thống Nhất, Quảng Ninh",
+   "latitude": 21.05,
+   "longitude": 107.03,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu vực xã Thống Nhất (Hoành Bồ cũ), gần đúng",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 1.732,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-long-428.html",
+     "note": "5.500 tấn/ngày"
+    },
+    "cement_capacity": {
+     "value": 2.07,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-long-428.html",
+     "note": null
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-long-428.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-ha-long-428.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Đã có tin dừng lò do nhu cầu yếu."
+  },
+  {
+   "asset_id": "cement-hai-van",
+   "asset_name": "Nhà máy xi măng VICEM Hải Vân",
+   "industry": "cement",
+   "asset_type": "grinding",
+   "company_id": "HVX",
+   "ticker": "HVX",
+   "legal_owner": "CTCP Xi măng VICEM Hải Vân",
+   "operator": "CTCP Xi măng VICEM Hải Vân",
+   "ultimate_parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "economic_ownership_pct": 100,
+   "brands": [],
+   "province": "Đà Nẵng",
+   "province_old": "Đà Nẵng",
+   "region": "Trung",
+   "district": "Liên Chiểu",
+   "address": "65 Nguyễn Văn Cừ, phường Hải Vân, Đà Nẵng",
+   "latitude": 16.095,
+   "longitude": 108.13,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Khu vực phường Hải Vân (địa chỉ trên trang vicem.vn)",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 0.52,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-hai-van-356.html",
+     "note": "Thiết kế"
+    },
+    "lines": {
+     "value": 1,
+     "unit": "dây chuyền",
+     "as_of": "2019",
+     "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-hai-van-356.html",
+     "note": null
+    }
+   },
+   "source_url": "http://vicem.vn/cong-ty-co-phan-xi-mang-vicem-hai-van-356.html",
+   "source_document": "Trang giới thiệu thành viên VICEM",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Mã HVX (HOSE) theo FPTS 4/2025, chưa kiểm tra lại hiện trạng niêm yết. Có nhà máy Vạn Ninh (540 nghìn tấn clinker/năm), chưa xác minh vị trí nên không đưa vào. VICEM nắm 76,44% khi cổ phần hóa 2008 (số cũ)."
+  },
+  {
+   "asset_id": "cement-hon-chong",
+   "asset_name": "Nhà máy xi măng Hòn Chông (INSEE)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "INSEE_VN",
+   "ticker": null,
+   "legal_owner": "Siam City Cement (Vietnam) Limited (INSEE Việt Nam)",
+   "operator": "Siam City Cement (Vietnam) Limited (INSEE Việt Nam)",
+   "ultimate_parent": "Siam City Cement Public Company Limited (SCCC)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "INSEE"
+   ],
+   "province": "An Giang",
+   "province_old": "Kiên Giang",
+   "region": "Nam",
+   "district": "Kiên Lương",
+   "address": "Xã Kiên Lương, tỉnh An Giang",
+   "latitude": 10.205,
+   "longitude": 104.6,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu vực Hòn Chông, huyện Kiên Lương (gần đúng)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 1.4,
+     "unit": "triệu tấn/năm",
+     "as_of": "2024",
+     "source_url": "https://www.cemnet.com/News/story/182096/sccc-expands-its-vietnam-footprint.html",
+     "note": "Hiện hữu; mở rộng dây chuyền 2-3 đang xin chủ trương"
+    },
+    "cement_capacity": {
+     "value": 2.25,
+     "unit": "triệu tấn/năm",
+     "as_of": "2024",
+     "source_url": "https://www.cemnet.com/News/story/182096/sccc-expands-its-vietnam-footprint.html",
+     "note": null
+    }
+   },
+   "source_url": "https://siamcitycement.com/vietnam/en/media/detail/insee-vietnam-reaches-a-new-investment-milestone-in-an-giang-province",
+   "source_document": "Thông cáo INSEE Việt Nam 2026",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Ngày 17/5/2026 nhận quyết định chủ trương đầu tư hợp nhất DC1 và DC2-3 (16,51 nghìn tỷ đồng). Số công suất lấy từ tóm tắt CemNet (không mở trực tiếp được trang)."
+  },
+  {
+   "asset_id": "cement-nghi-son",
+   "asset_name": "Nhà máy xi măng Nghi Sơn",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "NSCC",
+   "ticker": null,
+   "legal_owner": "Công ty Xi măng Nghi Sơn",
+   "operator": "Công ty Xi măng Nghi Sơn",
+   "ultimate_parent": "Liên doanh VICEM – Taiheiyo Cement – Mitsubishi Materials",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Thanh Hóa",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Tĩnh Gia",
+   "address": "Xã Hải Thượng, Tĩnh Gia (nay thuộc Nghi Sơn)",
+   "latitude": 19.4,
+   "longitude": 105.75,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu vực Hải Thượng, Tĩnh Gia theo nguồn tìm kiếm",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 4.4,
+     "unit": "triệu tấn/năm",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/FPTSCement_Industry_ReportApr2025_c2df7cb4.pdf",
+     "note": "2 dây chuyền (FPTS/VNCA)"
+    },
+    "lines": {
+     "value": 2,
+     "unit": "dây chuyền",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/FPTSCement_Industry_ReportApr2025_c2df7cb4.pdf",
+     "note": null
+    }
+   },
+   "source_url": "https://vneconomy.vn/cong-ty-lien-doanh-xi-mang-nghi-son.htm",
+   "source_document": "VNEconomy; FPTS Cement Industry Report 4/2025",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chủ sở hữu theo tóm tắt VNEconomy; tỷ lệ sở hữu và tình trạng niêm yết chưa xác minh (ticker null)."
+  },
+  {
+   "asset_id": "cement-cong-thanh",
+   "asset_name": "Nhà máy xi măng Công Thanh",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "CONGTHANH",
+   "ticker": null,
+   "legal_owner": "CTCP Xi măng Công Thanh",
+   "operator": "CTCP Xi măng Công Thanh",
+   "ultimate_parent": "Tập đoàn Công Thanh",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Thanh Hóa",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Tĩnh Gia",
+   "address": "Khu kinh tế Nghi Sơn, Thanh Hóa",
+   "latitude": 19.42,
+   "longitude": 105.72,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Khu kinh tế Nghi Sơn (nguồn không nêu xã)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 14500,
+     "unit": "tấn clinker/ngày",
+     "as_of": "2015",
+     "source_url": "https://baodautu.vn/xi-mang-cong-thanh-sap-dua--day-chuyen-2-vao-hoat-dong-d27109.html",
+     "note": "DC1 2.500 + DC2 12.000 tấn/ngày (tự cộng); bài 2015, DC2 dự kiến vận hành Q3/2015"
+    },
+    "cement_capacity": {
+     "value": 4.91,
+     "unit": "triệu tấn/năm",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/FPTSCement_Industry_ReportApr2025_c2df7cb4.pdf",
+     "note": "2 dây chuyền (FPTS/VNCA)"
+    },
+    "lines": {
+     "value": 2,
+     "unit": "dây chuyền",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/FPTSCement_Industry_ReportApr2025_c2df7cb4.pdf",
+     "note": null
+    }
+   },
+   "source_url": "https://baodautu.vn/xi-mang-cong-thanh-sap-dua--day-chuyen-2-vao-hoat-dong-d27109.html",
+   "source_document": "Báo Đầu tư 20/05/2015; FPTS 4/2025",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Có thêm trạm nghiền KCN Ông Kèo, Nhơn Trạch (hơn 1 triệu tấn/năm), không đưa vào."
+  },
+  {
+   "asset_id": "cement-long-son",
+   "asset_name": "Nhà máy xi măng Long Sơn",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "LONGSON",
+   "ticker": null,
+   "legal_owner": "Công ty TNHH Xi măng Long Sơn",
+   "operator": "Công ty TNHH Xi măng Long Sơn",
+   "ultimate_parent": null,
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Thanh Hóa",
+   "province_old": null,
+   "region": "Trung",
+   "district": "Bỉm Sơn",
+   "address": "Phường Đông Sơn, Bỉm Sơn, Thanh Hóa",
+   "latitude": 19.925,
+   "longitude": 105.885,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Phường Đông Sơn, nhà máy xây trên 53 ha (báo chí)",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 10.5,
+     "unit": "triệu tấn/năm",
+     "as_of": "2020",
+     "source_url": "https://tapchicongthuong.vn/xi-mang-long-son--tu-loi-the-bim-son-den-nhung-chuyen-hang-vuon-bien-lon-546432.htm",
+     "note": "4 dây chuyền; DC3 nhóm lò 31/12/2020. FPTS ghi 8,8 triệu tấn/năm (không thống nhất)"
+    },
+    "lines": {
+     "value": 4,
+     "unit": "dây chuyền",
+     "as_of": "2020",
+     "source_url": "https://tapchicongthuong.vn/xi-mang-long-son--tu-loi-the-bim-son-den-nhung-chuyen-hang-vuon-bien-lon-546432.htm",
+     "note": null
+    }
+   },
+   "source_url": "https://tapchicongthuong.vn/xi-mang-long-son--tu-loi-the-bim-son-den-nhung-chuyen-hang-vuon-bien-lon-546432.htm",
+   "source_document": "Tạp chí Công Thương",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chưa niêm yết. Không có công suất clinker riêng."
+  },
+  {
+   "asset_id": "cement-xuan-thanh-ha-nam",
+   "asset_name": "Nhà máy xi măng Xuân Thành (Hà Nam)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "XUANTHANH",
+   "ticker": null,
+   "legal_owner": "CTCP Xi măng Xuân Thành",
+   "operator": "CTCP Xi măng Xuân Thành",
+   "ultimate_parent": "Tập đoàn Xuân Thành",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Ninh Bình",
+   "province_old": "Hà Nam",
+   "region": "Bắc",
+   "district": "Thanh Liêm",
+   "address": "Xã Thanh Nghị, huyện Thanh Liêm",
+   "latitude": 20.47,
+   "longitude": 105.94,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Xã Thanh Nghị, Thanh Liêm (theo Báo Đầu tư 2017)",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 12500,
+     "unit": "tấn clinker/ngày",
+     "as_of": "2017",
+     "source_url": "https://baodautu.vn/van-hanh-day-chuyen-xi-mang-10800-ty-dong-cong-suat-45-trieu-tan-tai-ha-nam-d70565.html",
+     "note": "Chỉ dây chuyền 2; lò nhóm 9/10/2017"
+    },
+    "cement_capacity": {
+     "value": 10.9,
+     "unit": "triệu tấn/năm",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/FPTSCement_Industry_ReportApr2025_c2df7cb4.pdf",
+     "note": "Cả công ty 3 dây chuyền (FPTS/VNCA) tại Hà Nam"
+    }
+   },
+   "source_url": "https://baodautu.vn/van-hanh-day-chuyen-xi-mang-10800-ty-dong-cong-suat-45-trieu-tan-tai-ha-nam-d70565.html",
+   "source_document": "Báo Đầu tư 04/10/2017; FPTS 4/2025",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chưa niêm yết. Số 10,9 triệu tấn của FPTS gộp 3 dây chuyền."
+  },
+  {
+   "asset_id": "cement-thanh-thang",
+   "asset_name": "Nhà máy xi măng Thành Thắng (Thanh Liêm)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "THANHTHANG",
+   "ticker": null,
+   "legal_owner": "CTCP Xi măng Thành Thắng Group",
+   "operator": "CTCP Xi măng Thành Thắng Group",
+   "ultimate_parent": null,
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Ninh Bình",
+   "province_old": "Hà Nam",
+   "region": "Bắc",
+   "district": "Thanh Liêm",
+   "address": "Huyện Thanh Liêm (không rõ xã)",
+   "latitude": 20.43,
+   "longitude": 105.92,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Trung tâm huyện Thanh Liêm; nguồn không nêu xã",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 2.3,
+     "unit": "triệu tấn/năm",
+     "as_of": "2024",
+     "source_url": "https://vcci.com.vn/tin-tuc/xi-mang-thanh-thang-van-hanh-day-chuyen-5-cong-suat-2-3-trieu-tan-nam",
+     "note": "Mỗi dây chuyền 4 và 5 (DC5 nhóm lò 9/2024); công ty công bố tổng khoảng 10 triệu tấn/năm"
+    },
+    "lines": {
+     "value": 5,
+     "unit": "dây chuyền",
+     "as_of": "2025",
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/11/FPTSCement_Industry_ReportApr2025_c2df7cb4.pdf",
+     "note": "FPTS: 5 dây chuyền, 9,25 triệu tấn/năm"
+    }
+   },
+   "source_url": "https://vcci.com.vn/tin-tuc/xi-mang-thanh-thang-van-hanh-day-chuyen-5-cong-suat-2-3-trieu-tan-nam",
+   "source_document": "VCCI 17/09/2024",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chưa niêm yết. Mức 2,3 triệu tấn chỉ là một dây chuyền, không phải cả nhà máy."
+  },
+  {
+   "asset_id": "cement-vissai-thanh-liem",
+   "asset_name": "Nhà máy xi măng Vissai Hà Nam (Vissai 2)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VISSAI",
+   "ticker": null,
+   "legal_owner": "CTCP Tập đoàn Xi măng The Vissai",
+   "operator": "CTCP Tập đoàn Xi măng The Vissai",
+   "ultimate_parent": "The Vissai Group",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Ninh Bình",
+   "province_old": "Hà Nam",
+   "region": "Bắc",
+   "district": "Thanh Liêm",
+   "address": "Huyện Thanh Liêm (không rõ xã)",
+   "latitude": 20.45,
+   "longitude": 105.93,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Trung tâm huyện Thanh Liêm; nguồn không nêu xã",
+   "operational_status": "operating",
+   "metrics": {
+    "clinker_capacity": {
+     "value": 2.74,
+     "unit": "triệu tấn/năm",
+     "as_of": "2024",
+     "source_url": "https://www.gem.wiki/Vissai_Ninh_Binh_Thanh_Li%C3%AAm_Cement_Plant",
+     "note": "Theo tóm tắt GEM, không mở trực tiếp được trang"
+    },
+    "cement_capacity": {
+     "value": 3.0,
+     "unit": "triệu tấn/năm",
+     "as_of": "2024",
+     "source_url": "https://www.gem.wiki/Vissai_Ninh_Binh_Thanh_Li%C3%AAm_Cement_Plant",
+     "note": "Theo tóm tắt GEM; FPTS ghi cả tập đoàn 11,73 triệu tấn/năm, 8 dây chuyền"
+    }
+   },
+   "source_url": "https://www.gem.wiki/Vissai_Ninh_Binh_Thanh_Li%C3%AAm_Cement_Plant",
+   "source_document": "Global Energy Monitor wiki",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Độ tin cậy thấp hơn các dòng khác: nguồn thứ cấp, chưa đối chiếu hồ sơ chính thức."
+  },
+  {
+   "asset_id": "cement-vissai-gia-vien",
+   "asset_name": "Nhà máy xi măng Vissai Ninh Bình (Vissai 1)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "VISSAI",
+   "ticker": null,
+   "legal_owner": "CTCP Tập đoàn Xi măng The Vissai",
+   "operator": "CTCP Tập đoàn Xi măng The Vissai",
+   "ultimate_parent": "The Vissai Group",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "province": "Ninh Bình",
+   "province_old": null,
+   "region": "Bắc",
+   "district": "Gia Viễn",
+   "address": "Lô C7, cụm công nghiệp Gián Khẩu, Gia Viễn",
+   "latitude": 20.3,
+   "longitude": 105.9,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "Cụm công nghiệp Gián Khẩu, huyện Gia Viễn (gần đúng)",
+   "operational_status": "operating",
+   "metrics": {
+    "lines": {
+     "value": null,
+     "unit": "dây chuyền",
+     "as_of": "2025",
+     "source_url": "https://www.gem.wiki/Vissai_Ninh_Binh_Gia_Vi%E1%BB%85n_Cement_Plant",
+     "note": null
+    }
+   },
+   "source_url": "https://www.gem.wiki/Vissai_Ninh_Binh_Gia_Vi%E1%BB%85n_Cement_Plant",
+   "source_document": "Global Energy Monitor wiki; hồ sơ VILAS",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Chưa có công suất theo nguồn."
+  },
+  {
+   "asset_id": "cement-song-gianh",
+   "asset_name": "Nhà máy xi măng Sông Gianh (SCG)",
+   "industry": "cement",
+   "asset_type": "integrated",
+   "company_id": "SONGGIANH",
+   "ticker": null,
+   "legal_owner": "CTCP Xi măng Sông Gianh",
+   "operator": "CTCP Xi măng Sông Gianh",
+   "ultimate_parent": "SCG (Siam Cement Group)",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Sông Gianh"
+   ],
+   "province": "Quảng Trị",
+   "province_old": "Quảng Bình",
+   "region": "Trung",
+   "district": "Tuyên Hóa",
+   "address": "Thôn Cương Trung C, xã Tiến Hóa, huyện Tuyên Hóa",
+   "latitude": 17.88,
+   "longitude": 106.07,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "Xã Tiến Hóa, Tuyên Hóa (gần đúng)",
+   "operational_status": "operating",
+   "metrics": {
+    "cement_capacity": {
+     "value": 3.0,
+     "unit": "triệu tấn/năm",
+     "as_of": "2019",
+     "source_url": "https://baodautu.vn/scg-xay-thanh-tri-chiem-thi-truong-xi-mang-mien-trung-d100164.html",
+     "note": "Theo tóm tắt báo chí; SCG kiểm soát từ 2017"
+    }
+   },
+   "source_url": "https://baodautu.vn/scg-xay-thanh-tri-chiem-thi-truong-xi-mang-mien-trung-d100164.html",
+   "source_document": "Báo Đầu tư",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Không phải thành viên VICEM. Chưa kiểm tra hiện trạng niêm yết."
+  }
+ ],
+ "companies": [
+  {
+   "company_id": "HT1",
+   "ticker": "HT1",
+   "name": "CTCP Xi măng VICEM Hà Tiên",
+   "aliases": [
+    "Hà Tiên",
+    "VICEM Hà Tiên 1"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "industry": "cement"
+  },
+  {
+   "company_id": "BCC",
+   "ticker": "BCC",
+   "name": "CTCP Xi măng Bỉm Sơn",
+   "aliases": [
+    "Bỉm Sơn"
+   ],
+   "listed_exchange": "HNX",
+   "parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "industry": "cement"
+  },
+  {
+   "company_id": "BTS",
+   "ticker": "BTS",
+   "name": "CTCP Xi măng VICEM Bút Sơn",
+   "aliases": [
+    "Bút Sơn"
+   ],
+   "listed_exchange": "HNX",
+   "parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "industry": "cement"
+  },
+  {
+   "company_id": "HOM",
+   "ticker": "HOM",
+   "name": "CTCP Xi măng VICEM Hoàng Mai",
+   "aliases": [
+    "Hoàng Mai"
+   ],
+   "listed_exchange": "HNX",
+   "parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "industry": "cement"
+  },
+  {
+   "company_id": "HVX",
+   "ticker": "HVX",
+   "name": "CTCP Xi măng VICEM Hải Vân",
+   "aliases": [
+    "Hải Vân"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": "Tổng công ty Công nghiệp Xi măng Việt Nam (VICEM)",
+   "industry": "cement"
+  },
+  {
+   "company_id": "VICEM_HOANGTHACH",
+   "ticker": null,
+   "name": "Công ty TNHH MTV Xi măng VICEM Hoàng Thạch",
+   "aliases": [
+    "Hoàng Thạch"
+   ],
+   "listed_exchange": null,
+   "parent": "VICEM",
+   "industry": "cement"
+  },
+  {
+   "company_id": "VICEM_HAIPHONG",
+   "ticker": null,
+   "name": "Công ty TNHH MTV Xi măng VICEM Hải Phòng",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "VICEM",
+   "industry": "cement"
+  },
+  {
+   "company_id": "VICEM_TAMDIEP",
+   "ticker": null,
+   "name": "Công ty TNHH MTV Xi măng VICEM Tam Điệp",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "VICEM",
+   "industry": "cement"
+  },
+  {
+   "company_id": "VICEM_SONGTHAO",
+   "ticker": null,
+   "name": "CTCP Xi măng VICEM Sông Thao",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "VICEM",
+   "industry": "cement"
+  },
+  {
+   "company_id": "VICEM_HALONG",
+   "ticker": null,
+   "name": "CTCP Xi măng VICEM Hạ Long",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "VICEM",
+   "industry": "cement"
+  },
+  {
+   "company_id": "INSEE_VN",
+   "ticker": null,
+   "name": "Siam City Cement (Vietnam) Limited",
+   "aliases": [
+    "INSEE Việt Nam",
+    "INSEE"
+   ],
+   "listed_exchange": null,
+   "parent": "Siam City Cement PCL",
+   "industry": "cement"
+  },
+  {
+   "company_id": "NSCC",
+   "ticker": null,
+   "name": "Công ty Xi măng Nghi Sơn",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "VICEM/Taiheiyo/Mitsubishi Materials",
+   "industry": "cement"
+  },
+  {
+   "company_id": "CONGTHANH",
+   "ticker": null,
+   "name": "CTCP Xi măng Công Thanh",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "Tập đoàn Công Thanh",
+   "industry": "cement"
+  },
+  {
+   "company_id": "LONGSON",
+   "ticker": null,
+   "name": "Công ty TNHH Xi măng Long Sơn",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": null,
+   "industry": "cement"
+  },
+  {
+   "company_id": "XUANTHANH",
+   "ticker": null,
+   "name": "CTCP Xi măng Xuân Thành",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "Tập đoàn Xuân Thành",
+   "industry": "cement"
+  },
+  {
+   "company_id": "THANHTHANG",
+   "ticker": null,
+   "name": "CTCP Xi măng Thành Thắng Group",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": null,
+   "industry": "cement"
+  },
+  {
+   "company_id": "VISSAI",
+   "ticker": null,
+   "name": "CTCP Tập đoàn Xi măng The Vissai",
+   "aliases": [
+    "Vissai"
+   ],
+   "listed_exchange": null,
+   "parent": "The Vissai Group",
+   "industry": "cement"
+  },
+  {
+   "company_id": "SONGGIANH",
+   "ticker": null,
+   "name": "CTCP Xi măng Sông Gianh",
+   "aliases": [],
+   "listed_exchange": null,
+   "parent": "SCG",
+   "industry": "cement"
+  }
+ ],
+ "gaps": [
+  "Công suất clinker/xi măng riêng từng nhà máy của HT1 (Kiên Lương, Bình Phước) không công bố trong BCTN 2025; chỉ có số thiết kế lịch sử và tổng công ty.",
+  "Trạm nghiền Thủ Đức (HT1) đã dừng từ 1/1/2017 chờ bàn giao nên không đưa vào.",
+  "INSEE: trạm nghiền Cát Lái, Hiệp Phước, Nhơn Trạch, Thị Vải; Chinfon Hiệp Phước; Thăng Long: chưa có nguồn mở được về công suất/địa chỉ chính xác nên không đưa vào.",
+  "Vissai Sông Lam (Nghệ An), Vissai Đồng Bành (Lạng Sơn), Xuân Thành Quảng Nam/Bình Phước, Long Sơn Nghệ An, trạm nghiền Công Thanh, VICEM Hải Vân Vạn Ninh, Xi măng La Hiên (CLH), Xi măng Thái Bình (TBX), Đại Dương: chưa xác minh được nguồn vị trí/công suất.",
+  "Trang vicem.vn cập nhật 2018-2019 nên công suất VICEM có thể đã đổi; tỷ lệ sở hữu của VICEM tại BCC, BTS, HVX, Sông Thao, Hạ Long chưa xác nhận từ BCTN mới.",
+  "Toàn bộ tọa độ là gần đúng (cấp xã/huyện), không có tọa độ trong hồ sơ chính thức; một số dựa hiểu biết địa lý, cần kiểm lại trên bản đồ.",
+  "Các trang gem.wiki, cemnet.com không mở trực tiếp được (HTTP 403); số liệu từ các nguồn này lấy qua tóm tắt tìm kiếm."
+ ]
+}

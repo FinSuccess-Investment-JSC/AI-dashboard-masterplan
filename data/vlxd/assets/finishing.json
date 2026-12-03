@@ -1,0 +1,784 @@
+{
+ "industry": "finishing",
+ "researched_at": "2026-12-03",
+ "assets": [
+  {
+   "industry": "finishing",
+   "operator": "VFG",
+   "economic_ownership_pct": 100,
+   "brands": [
+    "Viglacera",
+    "VFG"
+   ],
+   "district": "KCN Quế Võ (khu mở rộng), huyện Quế Võ",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "VFG trước là liên doanh Viglacera–NSG (1995); VGC nâng lên 100% năm 2025. Từ 15/7/2026 VFG nhận chuyển nhượng 65% PFG.",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "glass-vfg-que-vo",
+   "asset_name": "Nhà máy kính nổi VFG (Công ty TNHH Kính nổi Việt Nam)",
+   "asset_type": "glass",
+   "company_id": "VGC",
+   "ticker": "VGC",
+   "legal_owner": "Công ty TNHH Kính nổi Việt Nam (VFG)",
+   "province": "Bắc Ninh",
+   "province_old": "Bắc Ninh",
+   "region": "Bắc",
+   "latitude": 21.14,
+   "longitude": 106.15,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "vị trí KCN Quế Võ (khu mở rộng) theo danh bạ doanh nghiệp; chưa có địa chỉ chi tiết trong tài liệu chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 500,
+     "unit": "tấn thủy tinh lỏng/ngày",
+     "as_of": "2025",
+     "source_url": "https://kbsec.com.vn/pic/Service/KBSV_VGC_Baocaolandau_250226.pdf",
+     "note": "thiết kế; KBSV quy đổi ~30 triệu m² QTC/năm; nguồn khác ghi ~145.000 tấn kính/năm"
+    },
+    "product_type": {
+     "value": "kính nổi trắng, kính nổi màu",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "kính nổi (float)",
+     "unit": null
+    }
+   },
+   "source_url": "https://doanhnhan.baophapluat.vn/viglacera-vgc-hoan-tat-chuyen-nhuong-quyen-so-huu-tai-pfg.md",
+   "source_document": "Báo Pháp Luật: VGC hoàn tất chuyển nhượng quyền sở hữu tại PFG (VGC sở hữu trực tiếp 100% VFG tại 31/3/2026); công suất theo KBSV"
+  },
+  {
+   "industry": "finishing",
+   "operator": "PFG",
+   "economic_ownership_pct": 65,
+   "brands": [
+    "Viglacera",
+    "kính siêu trắng"
+   ],
+   "district": "thị xã Phú Mỹ",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "VGC nắm 65% vốn PFG; từ 15/7/2026 chuyển toàn bộ cho VFG (giá trị sổ sách 575,9 tỷ đồng) nên không còn là công ty con trực tiếp. KBSV nêu cổ đông còn lại gồm Khải Thành, IDICO (chưa kiểm chứng).",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "glass-pfg-phu-my",
+   "asset_name": "Nhà máy kính nổi siêu trắng Phú Mỹ (PFG)",
+   "asset_type": "glass",
+   "company_id": "VGC",
+   "ticker": "VGC",
+   "legal_owner": "Công ty Kính nổi siêu trắng Phú Mỹ (PFG)",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bà Rịa – Vũng Tàu",
+   "region": "Nam",
+   "latitude": 10.58,
+   "longitude": 107.05,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "trung tâm khu vực Phú Mỹ (nhà máy tại Phú Mỹ, BRVT cũ); chưa xác định KCN cụ thể",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 1500,
+     "unit": "tấn thủy tinh lỏng/ngày",
+     "as_of": "2020",
+     "source_url": "https://viglacera.com.vn/en/blog/met-vuong-kinh-sieu-trang-dau-tien-tai-viet-nam-da-ra-lo-tai-nha-may-kinh-noi-sieu-trang-phu-my",
+     "note": "tổng thiết kế 2 giai đoạn: GĐ1 600 tấn/ngày (vận hành 11/2020), GĐ2 900 tấn/ngày (kế hoạch)"
+    },
+    "product_type": {
+     "value": "kính nổi siêu trắng, kính tiết kiệm năng lượng, Solar Control",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "kính nổi (float)",
+     "unit": null
+    }
+   },
+   "source_url": "https://doanhnhan.baophapluat.vn/viglacera-vgc-hoan-tat-chuyen-nhuong-quyen-so-huu-tai-pfg.md",
+   "source_document": "Báo Pháp Luật: VGC chuyển nhượng quyền sở hữu PFG cho VFG (15/07/2026)"
+  },
+  {
+   "industry": "finishing",
+   "operator": "Viglacera",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera"
+   ],
+   "district": "khu sản xuất Tân Đông Hiệp, Dĩ An",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "KBSV: dừng hoạt động từ 2023 (bảo trì/nâng cấp). Vị trí Tân Đông Hiệp suy từ hồ sơ Viglacera về cùng khu; cần đối chiếu BCTN. Tình trạng hiện tại chưa xác nhận.",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "glass-vifg-di-an",
+   "asset_name": "Nhà máy kính nổi Viglacera (VIFG) Bình Dương",
+   "asset_type": "glass",
+   "company_id": "VGC",
+   "ticker": "VGC",
+   "legal_owner": "Tổng công ty Viglacera – CTCP (Công ty Kính nổi Viglacera)",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bình Dương",
+   "region": "Nam",
+   "latitude": 10.915,
+   "longitude": 106.775,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "khu sản xuất Tân Đông Hiệp, Dĩ An (hồ sơ Viglacera); tọa độ trung tâm khu vực",
+   "operational_status": "suspended",
+   "metrics": {
+    "design_capacity": {
+     "value": 420,
+     "unit": "tấn/ngày",
+     "as_of": "2025",
+     "source_url": "https://kbsec.com.vn/pic/Service/KBSV_VGC_Baocaolandau_250226.pdf",
+     "note": "KBSV ghi ~24,5 triệu m² QTC/năm; Viglacera 2010 kế hoạch sửa nguội 350 → ~420 tấn/ngày"
+    },
+    "product_type": {
+     "value": "kính nổi trắng, màu, phản quang",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "kính nổi (float)",
+     "unit": null
+    }
+   },
+   "source_url": "https://kbsec.com.vn/pic/Service/KBSV_VGC_Baocaolandau_250226.pdf",
+   "source_document": "Báo cáo KBSV về VGC (25/02/2026), Bảng 9/Bảng 12 (nguồn thứ cấp, số liệu do VGC cung cấp)"
+  },
+  {
+   "industry": "finishing",
+   "operator": "Viglacera",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera Low-E",
+    "Solar Control"
+   ],
+   "district": "KCN Tân Đông Hiệp, Dĩ An",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": "2016-07-26",
+   "last_verified": "2026-12-03",
+   "notes": "Bài báo 2016; KBSV (2026) ghi GĐ1 vận hành 2017; một bài 24hmoney nêu kế hoạch chuyển dây chuyền Low-E sang pháp nhân khác, chưa xác minh.",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "glass-lowe-di-an",
+   "asset_name": "Nhà máy kính tiết kiệm năng lượng Low-E Viglacera (Dĩ An)",
+   "asset_type": "glass",
+   "company_id": "VGC",
+   "ticker": "VGC",
+   "legal_owner": "Tổng công ty Viglacera – CTCP",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bình Dương",
+   "region": "Nam",
+   "latitude": 10.915,
+   "longitude": 106.775,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "KCN/khu sản xuất Tân Đông Hiệp, Dĩ An theo bài báo khánh thành 26/7/2016",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 2300000,
+     "unit": "m²/năm",
+     "as_of": "2016",
+     "source_url": "https://tapchicongthuong.vn/viglacera-opens-vietnam-s-first-energy-efficient-glass-factory-46196.htm?print=print",
+     "note": "giai đoạn 1; dự án 2 giai đoạn ~5 triệu m²/năm, GĐ2 dự kiến tại Đáp Cầu, Bắc Ninh"
+    },
+    "product_type": {
+     "value": "kính Low-E, Solar Control",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "phủ phún xạ chân không (dây chuyền Von Ardenne, Đức)",
+     "unit": null
+    }
+   },
+   "source_url": "https://tapchicongthuong.vn/viglacera-opens-vietnam-s-first-energy-efficient-glass-factory-46196.htm?print=print",
+   "source_document": "Tạp chí Công Thương, 26/7/2016"
+  },
+  {
+   "industry": "finishing",
+   "operator": "CTCP Kính Đáp Cầu",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera"
+   ],
+   "district": "phường Đáp Cầu, TP Bắc Ninh",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Tỷ lệ 86,4% theo KBSV (chưa đối chiếu BCTC VGC); hàng này trong bảng KBSV có thể lệch cột.",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "glass-dsg-dap-cau",
+   "asset_name": "Nhà máy kính Đáp Cầu (CTCP Kính Đáp Cầu)",
+   "asset_type": "glass",
+   "company_id": "DSG",
+   "ticker": "DSG",
+   "legal_owner": "CTCP Kính Đáp Cầu",
+   "province": "Bắc Ninh",
+   "province_old": "Bắc Ninh",
+   "region": "Bắc",
+   "latitude": 21.205,
+   "longitude": 106.075,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "khu vực Đáp Cầu, TP Bắc Ninh (chưa có địa chỉ chi tiết)",
+   "operational_status": "operating",
+   "metrics": {
+    "product_type": {
+     "value": "gia công kính xây dựng cao cấp (kính hộp, kính dán, cường lực…)",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "gia công kính",
+     "unit": null
+    }
+   },
+   "source_url": "https://kbsec.com.vn/pic/Service/KBSV_VGC_Baocaolandau_250226.pdf",
+   "source_document": "Báo cáo KBSV về VGC (25/02/2026), Bảng 9/Bảng 12 (nguồn thứ cấp, số liệu do VGC cung cấp); Vietstock hồ sơ VGC liệt kê CTCP Kính Đáp Cầu (UPCoM: DSG)"
+  },
+  {
+   "industry": "finishing",
+   "operator": "Công ty CP Kính nổi Chu Lai",
+   "economic_ownership_pct": null,
+   "brands": [],
+   "district": "KCN Bắc Chu Lai, huyện Núi Thành",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": "2010-02-23",
+   "last_verified": "2026-12-03",
+   "notes": "Nguồn 2010; tình trạng vận hành và công suất hiện tại chưa kiểm chứng.",
+   "ultimate_parent": "INDEVCO",
+   "asset_id": "glass-chu-lai",
+   "asset_name": "Nhà máy kính nổi Chu Lai (INDEVCO)",
+   "asset_type": "glass",
+   "company_id": "CHULAI",
+   "ticker": null,
+   "legal_owner": "Công ty CP Kính nổi Chu Lai",
+   "province": "Đà Nẵng",
+   "province_old": "Quảng Nam",
+   "region": "Trung",
+   "latitude": 15.42,
+   "longitude": 108.7,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "KCN Bắc Chu Lai, huyện Núi Thành (VnEconomy 2010; VOV nêu xã Tam Hiệp)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 900,
+     "unit": "tấn/ngày",
+     "as_of": "2010",
+     "source_url": "https://vneconomy.vn/nha-may-kinh-noi-lon-nhat-dong-nam-a-di-vao-hoat-dong.htm",
+     "note": "thiết kế khi khánh thành 22/2/2010"
+    },
+    "product_type": {
+     "value": "kính nổi xây dựng",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "kính nổi (float)",
+     "unit": null
+    }
+   },
+   "source_url": "https://vneconomy.vn/nha-may-kinh-noi-lon-nhat-dong-nam-a-di-vao-hoat-dong.htm",
+   "source_document": "VnEconomy 23/02/2010"
+  },
+  {
+   "industry": "finishing",
+   "operator": "CTCP CMC",
+   "economic_ownership_pct": null,
+   "brands": [
+    "CMC",
+    "Loucia",
+    "Luxurio"
+   ],
+   "district": "KCN Thụy Vân, TP Việt Trì (phường Nông Trang)",
+   "address": "Lô B10–B11, KCN Thụy Vân, phường Nông Trang, tỉnh Phú Thọ",
+   "source_page": null,
+   "reporting_date": "2025-12-31",
+   "publication_date": "2026-04-17",
+   "last_verified": "2026-12-03",
+   "notes": "CVT chuyển từ HNX sang HOSE 5/10/2017 (theo BCTN). Nhà máy gạch số 1 (~5 triệu m²/năm) chưa tìm được địa chỉ nên chưa đưa vào.",
+   "ultimate_parent": null,
+   "asset_id": "ceramic-cvt-thuy-van",
+   "asset_name": "Nhà máy gạch CMC số 2 (KCN Thụy Vân)",
+   "asset_type": "ceramic",
+   "company_id": "CVT",
+   "ticker": "CVT",
+   "legal_owner": "CTCP CMC",
+   "province": "Phú Thọ",
+   "province_old": "Phú Thọ",
+   "region": "Bắc",
+   "latitude": 21.335,
+   "longitude": 105.335,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "KCN Thụy Vân, Việt Trì (địa chỉ nêu trong BCTN)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 21,
+     "unit": "triệu m²/năm",
+     "as_of": "2025",
+     "source_url": "https://cmctiles.vn/wp-content/uploads/2026/04/20260417-CVT-Annual-Report-2025-cb.pdf",
+     "note": "nhà máy số 2 sau dây chuyền số 5 (2022); tổng công suất công ty 26 triệu m²/năm gồm nhà máy cũ ~5 triệu"
+    },
+    "product_type": {
+     "value": "gạch ceramic, semi-porcelain, porcelain, granite muối tan",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "ép bán khô; granite muối tan, vi tinh",
+     "unit": null
+    }
+   },
+   "source_url": "https://cmctiles.vn/wp-content/uploads/2026/04/20260417-CVT-Annual-Report-2025-cb.pdf",
+   "source_document": "Báo cáo thường niên 2025 CTCP CMC"
+  },
+  {
+   "industry": "finishing",
+   "operator": "CTCP Viglacera Tiên Sơn",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera"
+   ],
+   "district": "KCN Tiên Sơn, xã Đại Đồng",
+   "address": "KCN Tiên Sơn, xã Đại Đồng, tỉnh Bắc Ninh",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": "2025-10-22",
+   "last_verified": "2026-12-03",
+   "notes": "VIT niêm yết HNX. Sáp nhập VIH + TLT: hợp đồng 12/11/2025; VIH/TLT ngừng giao dịch UPCoM từ 04/02/2026, dự kiến hủy đăng ký giao dịch 10/04/2026 (chưa xác nhận hoàn tất). Sau sáp nhập VIT quản lý các nhà máy Tiên Sơn, Yên Phong, Thái Bình, Hải Dương, Mỹ Đức, Thăng Long, Eurotile.",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "granite-vit-tien-son",
+   "asset_name": "Nhà máy gạch granite Viglacera Tiên Sơn (Bắc Ninh)",
+   "asset_type": "granite",
+   "company_id": "VIT",
+   "ticker": "VIT",
+   "legal_owner": "CTCP Viglacera Tiên Sơn",
+   "province": "Bắc Ninh",
+   "province_old": "Bắc Ninh",
+   "region": "Bắc",
+   "latitude": 21.105,
+   "longitude": 105.965,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "KCN Tiên Sơn, Đại Đồng (địa chỉ nêu trong tài liệu ĐHĐCĐ 2025)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": null,
+     "unit": "triệu m²/năm",
+     "as_of": null,
+     "source_url": null,
+     "note": "không tìm được số riêng nhà máy"
+    },
+    "product_type": {
+     "value": "gạch granite",
+     "unit": null
+    },
+    "production_technology": {
+     "value": null,
+     "unit": null
+    }
+   },
+   "source_url": "https://static2.vietstock.vn/vietstock/2025/10/22/4_vit_2025_10_22_e197f1b_vi_tailieuhopdaihoidongcodongbatthuong_2025.pdf",
+   "source_document": "Tài liệu ĐHĐCĐ bất thường VIT 2025 (phương án sáp nhập VIH, TLT)"
+  },
+  {
+   "industry": "finishing",
+   "operator": "CTCP Viglacera Tiên Sơn",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera"
+   ],
+   "district": "KCN Tiền Hải – Đông Lâm, huyện Tiền Hải",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": "2015-03-07",
+   "last_verified": "2026-12-03",
+   "notes": "Số liệu năm 2015; KBSV 2026 ghi 2 triệu m²/năm (có thể lệch bảng).",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "granite-vit-thai-binh",
+   "asset_name": "Nhà máy gạch granite Viglacera Thái Bình",
+   "asset_type": "granite",
+   "company_id": "VIT",
+   "ticker": "VIT",
+   "legal_owner": "CTCP Viglacera Tiên Sơn",
+   "province": "Hưng Yên",
+   "province_old": "Thái Bình",
+   "region": "Bắc",
+   "latitude": 20.38,
+   "longitude": 106.56,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "KCN Tiền Hải – Đông Lâm, Tiền Hải (tin khởi công GĐ2 6/3/2015)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 3.5,
+     "unit": "triệu m²/năm",
+     "as_of": "2015",
+     "source_url": "https://tapchicongthuong.vn/viglacera-khoi-cong--nha-may-xanh----san-xuat-gach-granite-cao-cap-tai-thai-binh-25054.htm",
+     "note": "tổng sau GĐ2 (GĐ1 1,5 triệu m²/năm); một nguồn ghi GĐ2 là 2 triệu"
+    },
+    "product_type": {
+     "value": "gạch granite cao cấp",
+     "unit": null
+    },
+    "production_technology": {
+     "value": null,
+     "unit": null
+    }
+   },
+   "source_url": "https://vtcnews.vn/viglacera-khoi-cong-nha-may-xanh--san-xuat-gach-granite-cao-cap-tai-thai-binh-ar197225.html",
+   "source_document": "VTC News 07/03/2015"
+  },
+  {
+   "industry": "finishing",
+   "operator": "Prime Group",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Prime"
+   ],
+   "district": "huyện Đại Lộc",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Số liệu cũ; trạng thái vận hành chưa kiểm chứng gần đây. Prime chưa niêm yết.",
+   "ultimate_parent": null,
+   "asset_id": "ceramic-prime-dai-loc",
+   "asset_name": "Nhà máy gạch Prime Đại Lộc",
+   "asset_type": "ceramic",
+   "company_id": "PRIME",
+   "ticker": null,
+   "legal_owner": "Công ty CP Prime Group",
+   "province": "Đà Nẵng",
+   "province_old": "Quảng Nam",
+   "region": "Trung",
+   "latitude": 15.88,
+   "longitude": 108.09,
+   "coordinate_accuracy": "approx_district",
+   "coordinate_basis": "huyện Đại Lộc (hồ sơ giới thiệu Prime Group, VNA)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 24,
+     "unit": "triệu m²/năm",
+     "as_of": "2009",
+     "source_url": "https://vietnam.vnanet.vn/english/prime-group-joint-stock-company/32240.html",
+     "note": "công suất khi đầu tư năm 2009 theo hồ sơ giới thiệu; chưa có số cập nhật"
+    },
+    "product_type": {
+     "value": "gạch ốp lát (ceramic)",
+     "unit": null
+    },
+    "production_technology": {
+     "value": null,
+     "unit": null
+    }
+   },
+   "source_url": "https://vietnam.vnanet.vn/english/prime-group-joint-stock-company/32240.html",
+   "source_document": "VNA – hồ sơ Prime Group"
+  },
+  {
+   "industry": "finishing",
+   "operator": "Prime Group",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Prime"
+   ],
+   "district": "KCN Bình Xuyên, thị trấn Hương Canh, huyện Bình Xuyên",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Nguồn là danh bạ doanh nghiệp, cần đối chiếu nguồn chính thức.",
+   "ultimate_parent": null,
+   "asset_id": "ceramic-prime-binh-xuyen",
+   "asset_name": "Nhà máy gạch Prime Bình Xuyên",
+   "asset_type": "ceramic",
+   "company_id": "PRIME",
+   "ticker": null,
+   "legal_owner": "Công ty CP Prime Group",
+   "province": "Phú Thọ",
+   "province_old": "Vĩnh Phúc",
+   "region": "Bắc",
+   "latitude": 21.303,
+   "longitude": 105.69,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "KCN Bình Xuyên, Hương Canh (theo danh bạ doanh nghiệp)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": null,
+     "unit": "triệu m²/năm",
+     "as_of": null,
+     "source_url": null,
+     "note": "không tìm được số riêng nhà máy"
+    },
+    "product_type": {
+     "value": "gạch ceramic",
+     "unit": null
+    },
+    "production_technology": {
+     "value": null,
+     "unit": null
+    }
+   },
+   "source_url": "https://yellowpages.vn/pdetail/1310733/gạch-men.html",
+   "source_document": "Danh bạ Yellow Pages Việt Nam (nguồn yếu)"
+  },
+  {
+   "industry": "finishing",
+   "operator": "CTCP Công nghiệp Gốm sứ Taicera",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Taicera"
+   ],
+   "district": "KCN Gò Dầu, xã Phước Thái, huyện Long Thành",
+   "address": "KCN Gò Dầu, xã Phước Thái, Đồng Nai",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Nhà máy tại KCN Gò Dầu (Đồng Nai), không phải Bình Dương.",
+   "ultimate_parent": null,
+   "asset_id": "granite-tcr-go-dau",
+   "asset_name": "Nhà máy gạch Taicera (KCN Gò Dầu)",
+   "asset_type": "granite",
+   "company_id": "TCR",
+   "ticker": "TCR",
+   "legal_owner": "CTCP Công nghiệp Gốm sứ Taicera",
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "region": "Nam",
+   "latitude": 10.76,
+   "longitude": 107.04,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "KCN Gò Dầu, Phước Thái (địa chỉ theo Vietstock)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 30000,
+     "unit": "m²/ngày",
+     "as_of": "2025",
+     "source_url": "https://simplize.vn/co-phieu/TCR",
+     "note": "trung bình, 3 xưởng sản xuất + 1 xưởng gia công; nguồn thứ cấp (Simplize), chưa đối chiếu BCTN"
+    },
+    "product_type": {
+     "value": "gạch men, gạch thạch anh (ép bán khô)",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "ép bán khô",
+     "unit": null
+    }
+   },
+   "source_url": "https://finance.vietstock.vn/TCR-ctcp-cong-nghiep-gom-su-taicera.htm",
+   "source_document": "Vietstock hồ sơ TCR; BCTN 2024 (TCR niêm yết HOSE)"
+  },
+  {
+   "industry": "finishing",
+   "operator": "CTCP Sứ Viglacera Thanh Trì",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera"
+   ],
+   "district": "đường Nguyễn Khoái, phường Vĩnh Hưng",
+   "address": "Đường Nguyễn Khoái, phường Vĩnh Hưng, Hà Nội",
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "TVA giao dịch UPCoM từ 11/04/2017. Tỷ lệ VGC tại TVA không có trong nguồn đọc được. Hàng sứ trong bảng KBSV có thể lệch cột.",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "sanitary-tva-thanh-tri",
+   "asset_name": "Nhà máy sứ vệ sinh Viglacera Thanh Trì",
+   "asset_type": "sanitary",
+   "company_id": "TVA",
+   "ticker": "TVA",
+   "legal_owner": "CTCP Sứ Viglacera Thanh Trì",
+   "province": "Hà Nội",
+   "province_old": "Hà Nội",
+   "region": "Bắc",
+   "latitude": 20.987,
+   "longitude": 105.876,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "địa chỉ công ty theo Vietstock (nhà máy cùng khu); chưa có tọa độ chính thức",
+   "operational_status": "operating",
+   "metrics": {
+    "product_type": {
+     "value": "sứ vệ sinh (bồn cầu, chậu rửa, phụ kiện sứ)",
+     "unit": null
+    },
+    "production_technology": {
+     "value": "Sacmi (Ý), men nano",
+     "unit": null
+    }
+   },
+   "source_url": "https://finance.vietstock.vn/TVA-ctcp-su-viglacera-thanh-tri.htm",
+   "source_document": "Vietstock hồ sơ TVA; KBSV VGC 2026"
+  },
+  {
+   "industry": "finishing",
+   "operator": "Viglacera",
+   "economic_ownership_pct": null,
+   "brands": [
+    "Viglacera"
+   ],
+   "district": "KCN Mỹ Xuân A, Tân Thành",
+   "address": null,
+   "source_page": null,
+   "reporting_date": null,
+   "publication_date": null,
+   "last_verified": "2026-12-03",
+   "notes": "Đơn vị pháp lý vận hành chưa xác định rõ (chi nhánh VGC hay công ty con).",
+   "ultimate_parent": "Tổng công ty Viglacera – CTCP",
+   "asset_id": "sanitary-viglacera-my-xuan",
+   "asset_name": "Nhà máy sứ vệ sinh Viglacera Mỹ Xuân",
+   "asset_type": "sanitary",
+   "company_id": "VGC",
+   "ticker": "VGC",
+   "legal_owner": "Tổng công ty Viglacera – CTCP (Nhà máy sứ Mỹ Xuân)",
+   "province": "TP Hồ Chí Minh",
+   "province_old": "Bà Rịa – Vũng Tàu",
+   "region": "Nam",
+   "latitude": 10.6,
+   "longitude": 107.047,
+   "coordinate_accuracy": "approx_commune",
+   "coordinate_basis": "KCN Mỹ Xuân A (đất 50.155 m² theo tin khởi công)",
+   "operational_status": "operating",
+   "metrics": {
+    "design_capacity": {
+     "value": 750000,
+     "unit": "sản phẩm/năm",
+     "as_of": "2025",
+     "source_url": "https://kbsec.com.vn/pic/Service/KBSV_VGC_Baocaolandau_250226.pdf",
+     "note": "KBSV: mở cửa trở lại đầu 2025; tin khởi công cũng nêu 750.000 sản phẩm/năm"
+    },
+    "product_type": {
+     "value": "sứ vệ sinh cao cấp, xuất khẩu",
+     "unit": null
+    },
+    "production_technology": {
+     "value": null,
+     "unit": null
+    }
+   },
+   "source_url": "https://vnbusiness.vn/khoi-cong-nha-may-su-viglacera-my-xuan-tai-ba-ria-vung-tau.html",
+   "source_document": "VnBusiness: khởi công nhà máy sứ Viglacera Mỹ Xuân; KBSV 2026"
+  }
+ ],
+ "companies": [
+  {
+   "company_id": "VGC",
+   "ticker": "VGC",
+   "name": "Tổng công ty Viglacera – CTCP",
+   "aliases": [
+    "Viglacera",
+    "VFG",
+    "PFG"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": "Gelex",
+   "industry": "finishing"
+  },
+  {
+   "company_id": "VIT",
+   "ticker": "VIT",
+   "name": "CTCP Viglacera Tiên Sơn",
+   "aliases": [
+    "Viglacera Hà Nội (VIH)",
+    "Viglacera Thăng Long (TLT)"
+   ],
+   "listed_exchange": "HNX",
+   "parent": "VGC",
+   "industry": "finishing"
+  },
+  {
+   "company_id": "DSG",
+   "ticker": "DSG",
+   "name": "CTCP Kính Đáp Cầu",
+   "aliases": [
+    "Kính VGC Đáp Cầu"
+   ],
+   "listed_exchange": "UPCOM",
+   "parent": "VGC",
+   "industry": "finishing"
+  },
+  {
+   "company_id": "TVA",
+   "ticker": "TVA",
+   "name": "CTCP Sứ Viglacera Thanh Trì",
+   "aliases": [],
+   "listed_exchange": "UPCOM",
+   "parent": "VGC",
+   "industry": "finishing"
+  },
+  {
+   "company_id": "CVT",
+   "ticker": "CVT",
+   "name": "CTCP CMC",
+   "aliases": [
+    "CMC Tiles"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": null,
+   "industry": "finishing"
+  },
+  {
+   "company_id": "TCR",
+   "ticker": "TCR",
+   "name": "CTCP Công nghiệp Gốm sứ Taicera",
+   "aliases": [
+    "Taicera"
+   ],
+   "listed_exchange": "HOSE",
+   "parent": null,
+   "industry": "finishing"
+  },
+  {
+   "company_id": "PRIME",
+   "ticker": null,
+   "name": "Công ty CP Prime Group",
+   "aliases": [
+    "Prime"
+   ],
+   "listed_exchange": null,
+   "parent": null,
+   "industry": "finishing"
+  },
+  {
+   "company_id": "CHULAI",
+   "ticker": null,
+   "name": "Công ty CP Kính nổi Chu Lai",
+   "aliases": [
+    "INDEVCO"
+   ],
+   "listed_exchange": null,
+   "parent": "INDEVCO",
+   "industry": "finishing"
+  }
+ ],
+ "gaps": [
+  "Gạch Đồng Tâm (không niêm yết, OTC): không tìm được công suất từng nhà máy từ nguồn mở; chỉ có địa chỉ Long An (Bến Lức) qua danh bạ, bỏ.",
+  "Catalan (Bắc Ninh), Hoàn Mỹ, Toko, Vitto, Thạch Bàn, Kamado (Bình Định, 18 triệu m²/năm theo tin báo): chưa có nguồn xác nhận chủ sở hữu/địa điểm/công suất, chưa đưa vào.",
+  "Viglacera Yên Phong, Hải Dương, Thăng Long, Hà Nội (VIH): tài liệu VIT 2025 nêu các nhà máy nhưng không có địa chỉ/công suất; KBSV có công suất nhưng bảng bị lệch cột, chưa đưa vào.",
+  "Viglacera Eurotile tách riêng với Bạch Mã/Mỹ Đức 2: nguồn mâu thuẫn, hiện gộp một dòng kèm cảnh báo.",
+  "CMC nhà máy gạch số 1 (~5 triệu m²/năm): không có địa chỉ.",
+  "Tỷ lệ sở hữu của VGC tại TVA, VIT, DSG (86,4% theo KBSV) chưa đối chiếu BCTC; Vietstock che phần trăm.",
+  "Kính: chưa tìm được nhà máy kính nổi khác (Đạt Phương, Kala, Hưng Phát…) có nguồn đủ; Chu Lai chỉ có nguồn 2010.",
+  "Không truy cập được website viglacera.com.vn qua WebFetch (lỗi chứng chỉ) và BCTN VGC gốc; công suất Viglacera chủ yếu dựa báo cáo KBSV (thứ cấp).",
+  "VIT/VIH/TLT: sáp nhập dự kiến hoàn tất ~04/2026 nhưng chưa xác nhận; VIT vẫn là mã niêm yết HNX.",
+  "03/12 bỏ khi rà: Bạch Mã/Mỹ Đức 2/Eurotile (nguồn mâu thuẫn), sứ Việt Trì và Bình Dương (không có nguồn chính thức), công suất sứ Thanh Trì và Kính Đáp Cầu + tỷ lệ 86,4% (bảng KBSV lệch cột)"
+ ]
+}
