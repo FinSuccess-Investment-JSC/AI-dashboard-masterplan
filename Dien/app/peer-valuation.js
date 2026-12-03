@@ -366,22 +366,25 @@ function auto() {
     const nav = pane?.querySelector('.of-nav') || pane?.querySelector('.pp-nav') || pane?.querySelector(':scope > .pane-subtabs'), late = Date.now() - start > 8000, old = !!nav && !nav.matches('.of-nav'), pp = !!nav?.matches('.pp-nav');
     if (!pane || (!nav && !late)) return setTimeout(tick, 400);
     const opt = {highlight: D.companies[0].ticker, skip: NO_EV.includes(key) ? [3] : [], src: `<a href="${D.url || 'https://api-finfo.vndirect.com.vn/v4/financial_statements'}" target="_blank" rel="noopener">${esc(D.source || 'BCTC hợp nhất theo quý')}</a>`};
-    let body = pane.querySelector('#of-mt14-valuation .of-body');
-    if (!body && nav) {
-      const sec = nav.parentElement, TAB = pp ? '.pp-tab' : old ? '.tabbtn' : '.of-tab', PANE = pp ? ':scope > .pp-pane' : old ? ':scope > .pane-subpane' : ':scope > .of-pane', n = nav.querySelectorAll(TAB).length + 1;
-      const b = el('button', pp ? 'tabbtn pp-tab' : old ? 'tabbtn' : 'of-tab', pp ? `<span>${String(n).padStart(2, '0')}</span>Định giá` : old ? 'Định giá' : `<span class="of-n">${String(n).padStart(2, '0')}</span><b>Định giá</b>`); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = 'valuation'; b.id = 'of-mt14-valuation-tab'; b.setAttribute('aria-selected', 'false');
-      const sp = el('div', pp ? 'pane-subpane pp-pane' : 'pane-subpane of-pane'); sp.id = 'of-mt14-valuation'; sp.dataset.sub = 'valuation'; sp.setAttribute('role', 'tabpanel'); sp.hidden = true; body = el('div', 'of-body'); sp.append(body);
+    // Tạo một sub-tab Định giá (hoặc tab phụ) trong thanh sub-tab của tab Tài chính ngành; trả về phần thân để dựng nội dung.
+    const mkTab = (sub, label) => {
+      const id = 'of-mt14-' + sub, sec = nav.parentElement, TAB = pp ? '.pp-tab' : old ? '.tabbtn' : '.of-tab', PANE = pp ? ':scope > .pp-pane' : old ? ':scope > .pane-subpane' : ':scope > .of-pane', n = nav.querySelectorAll(TAB).length + 1;
+      const b = el('button', pp ? 'tabbtn pp-tab' : old ? 'tabbtn' : 'of-tab', pp ? `<span>${String(n).padStart(2, '0')}</span>${esc(label)}` : old ? esc(label) : `<span class="of-n">${String(n).padStart(2, '0')}</span><b>${esc(label)}</b>`); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.sub = sub; b.id = id + '-tab'; b.setAttribute('aria-selected', 'false');
+      const sp = el('div', pp ? 'pane-subpane pp-pane' : 'pane-subpane of-pane'); sp.id = id; sp.dataset.sub = sub; sp.setAttribute('role', 'tabpanel'); sp.hidden = true; const body = el('div', 'of-body'); sp.append(body);
       nav.append(b); const panes = sec.querySelectorAll(PANE); (panes[panes.length - 1] || nav).after(sp);
       const show = on => { sp.hidden = !on; sp.style.display = on ? '' : 'none'; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); if (on) { sec.querySelectorAll(PANE).forEach(p => { if (p !== sp) { p.hidden = true; p.classList.remove('active'); } }); nav.querySelectorAll(TAB).forEach(x => { if (x !== b) { x.setAttribute('aria-selected', 'false'); x.classList.remove('active'); } });
-        const u = new URL(location.href); u.searchParams.set('sub', 'valuation'); history.replaceState(null, '', u.pathname + u.search + u.hash); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } };
+        const u = new URL(location.href); u.searchParams.set('sub', sub); history.replaceState(null, '', u.pathname + u.search + u.hash); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); } };
       nav.addEventListener('click', e => { const t = e.target.closest(TAB); if (t) show(t === b); }, true);
-      if (new URL(location.href).searchParams.get('sub') === 'valuation') show(true);
-    }
+      if (new URL(location.href).searchParams.get('sub') === sub) show(true);
+      return body;
+    };
+    let body = pane.querySelector('#of-mt14-valuation .of-body');
+    if (!body && nav) body = mkTab('valuation', 'Định giá');
     if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
-    // Điện (03/12/2026): tab Định giá dựng theo khuôn Consensus CTCK (power-consensus.js), không dùng 4 chart so sánh mẫu.
-    if (typeof window.VALUATION_TAB_MOUNT === 'function') { window.VALUATION_TAB_MOUNT(body); return; }
     mount(body, D, opt);
     body.querySelector('.pv-wrap')?.classList.add('of-wide');
+    // Tab phụ do trang đăng ký (Điện: "Định giá · Consensus", 03/12/2026), tách riêng khỏi tab Định giá.
+    if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => { if (!pane.querySelector('#of-mt14-' + t.sub)) t.mount(mkTab(t.sub, t.label)); });
   };
   tick();
 }
