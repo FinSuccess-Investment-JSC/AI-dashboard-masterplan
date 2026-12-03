@@ -28,10 +28,31 @@ RAW = ROOT / 'data' / 'raw' / 'wi' / 'consensus'
 WINDOW_DAYS = 180
 MIN_CTCK = 2
 # khóa → (file tài chính, tên ngành hiển thị trong câu chữ). Thêm ngành: thêm một dòng.
+# File tài chính: data/<tên>.json; tên kết thúc bằng '-data' nghĩa là khối tài chính nằm ở khóa 'fin' trong file đó (Cao su, Nông nghiệp, Phân bón, Hóa chất).
 SECTORS = {
     'steel': ('steel-financials', 'thép'),
     'dairy': ('dairy-financials', 'sữa'),
     'aviation': ('aviation-financials', 'hàng không'),
+    'retail': ('retail-financials', 'bán lẻ'),
+    're': ('re-financials', 'bất động sản'),
+    'kcn': ('kcn-financials', 'khu công nghiệp'),
+    'beer': ('beer-financials', 'bia'),
+    'seafood': ('seafood-financials', 'thủy sản'),
+    'port': ('port-financials', 'cảng biển'),
+    'livestock': ('livestock-financials', 'chăn nuôi'),
+    'oil': ('oil-financials', 'dầu khí'),
+    'textile': ('textile-financials', 'dệt may'),
+    'pharma': ('pharma-financials', 'dược'),
+    'plastic': ('plastic-financials', 'nhựa'),
+    'auto': ('auto-financials', 'ô tô – xe máy'),
+    'sugar': ('sugar-financials', 'đường'),
+    'ship': ('ship-financials', 'vận tải biển'),
+    'construction': ('construction-financials', 'xây dựng'),
+    'telecom': ('telecom-financials', 'viễn thông'),
+    'rubber': ('rubber-data', 'cao su'),
+    'agri': ('agri-data', 'nông nghiệp'),
+    'fertilizer': ('fertilizer-data', 'phân bón'),
+    'chloralkali': ('chloralkali-data', 'hóa chất'),
 }
 
 
@@ -43,16 +64,22 @@ def table(resp):
 
 
 def load_raw():
-    reports, plans = {}, {}
+    """Trả về (báo cáo, kế hoạch, tập mã đã hỏi WiData ở co_reports). Ngành chỉ dựng khi mọi mã của nó đã được hỏi, tránh bản nửa vời."""
+    reports, plans, asked = {}, {}, set()
     for f in sorted(RAW.glob('*.json')):
         cap = json.loads(f.read_text(encoding='utf-8'))
         ep = cap['input'].get('endpoint_name')
+        if ep == 'co_reports':
+            try:
+                asked |= {x.strip() for x in json.loads(cap['input'].get('filters') or '{}').get('symbol', '').split(',') if x.strip()}
+            except ValueError:
+                pass
         for r in table(cap['response']):
             if ep == 'co_reports':
                 reports[(r['symbol'], r['source'], r['recommendation_date'], r.get('report_title'))] = r
             elif ep == 'co_plans':
                 plans[(r['symbol'], r['year'])] = r
-    return list(reports.values()), plans
+    return list(reports.values()), plans, asked
 
 
 def med(v):
@@ -60,13 +87,21 @@ def med(v):
     return statistics.median(v) if v else None
 
 
-def build(key, reports, plans, cv, vh):
+def build(key, reports, plans, asked, cv, vh):
     fin_name, label = SECTORS[key]
     fin = json.loads((ROOT / 'data' / f'{fin_name}.json').read_text(encoding='utf-8'))
+    if fin_name.endswith('-data'):
+        fin = fin['fin']
     firms = [(c['ticker'], c['group']) for c in fin['companies']]
     groups = [{'id': g['id'], 'label': g['label'], 'color': g.get('color') or '#9AA3BD'} for g in fin['groups']]
     tick = {t for t, _ in firms}
     rep = [r for r in reports if r['symbol'] in tick]
+    if not tick <= asked:
+        print(f'{key}: chưa hỏi WiData đủ {len(tick - asked)}/{len(tick)} mã ({", ".join(sorted(tick - asked)[:6])}…), bỏ qua (tab Consensus chưa bật)')
+        return
+    if not rep:
+        print(f'{key}: chưa có báo cáo CTCK trong data/raw/wi/consensus, bỏ qua (tab Consensus chưa bật)')
+        return
     as_of = max([r['recommendation_date'] for r in rep] + [cv['latest_observation']])
     since = (date.fromisoformat(as_of) - timedelta(days=WINDOW_DAYS)).isoformat()
     latest = {}
@@ -142,11 +177,11 @@ def build(key, reports, plans, cv, vh):
 
 def main():
     keys = sys.argv[1:] or list(SECTORS)
-    reports, plans = load_raw()
+    reports, plans, asked = load_raw()
     cv = json.loads((ROOT / 'data' / 'company-valuation.json').read_text(encoding='utf-8'))
     vh = json.loads((ROOT / 'data' / 'valuation-history.json').read_text(encoding='utf-8'))
     for k in keys:
-        build(k, reports, plans, cv, vh)
+        build(k, reports, plans, asked, cv, vh)
 
 
 if __name__ == '__main__':

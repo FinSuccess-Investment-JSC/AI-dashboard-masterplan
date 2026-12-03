@@ -83,7 +83,11 @@ function start() {
   const findPane = () => {
     for (const id of ['of-mt14-companies', 'rf-mt14-listed', 'mt14-fn-companies']) { const n = document.getElementById(id); if (n) return n; }
     const btn = [...document.querySelectorAll('.pp-nav button, .of-nav button, .pane-subtabs button, [role=tab]')].find(b => /Doanh nghiệp niêm yết/.test(b.textContent) && b.closest('#pane-mt14, .majorpane[data-tab="mt14"]'));
-    return btn ? (document.getElementById(btn.id.replace(/-tab$/, '')) || btn.closest('.section')?.querySelector(`[data-sub="${btn.dataset.sub}"]:not(button)`)) : null;
+    if (!btn) return null;
+    const byId = btn.id && document.getElementById(btn.id.replace(/-tab$/, '')), sec = btn.parentElement.parentElement;
+    // Nút không có id (Cao su, Nông nghiệp, Phân bón, Hóa chất): ô tương ứng là ô thứ n cùng khối với thanh tab.
+    const panes = sec ? [...sec.querySelectorAll(':scope > .pane-subpane, :scope > .pp-pane, :scope > [role=tabpanel]')] : [];
+    return byId || (btn.dataset.sub && sec?.querySelector(`[data-sub="${btn.dataset.sub}"]:not(button)`)) || panes[[...btn.parentElement.children].indexOf(btn)] || null;
   };
   const tick = () => {
     const pane = findPane();

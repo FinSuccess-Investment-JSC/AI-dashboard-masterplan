@@ -350,7 +350,7 @@ function financePane() {
     [...cb.children].forEach(n => { if (n.matches('.of-wide,.of-gap,details,table,.tablewrap')) flush(); else run.push(n); }); flush(); }
   p.replaceChildren(sec);
   // 03 Định giá: 4 chart so sánh mã (app/peer-valuation.js); bản tự gắn (data-auto) thấy .pv-wrap thì bỏ qua.
-  if (window.PeerValuation && window.TEXTILE_FIN) PeerValuation.mount(subs[2].body, window.TEXTILE_FIN, {highlight: 'TNG', src: '<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC hợp nhất theo quý (VNDirect finfo)</a>'});
+  if (window.PeerValuation && window.TEXTILE_FIN) PeerValuation.mount(subs[2].body, window.TEXTILE_FIN, {noTables: true, highlight: 'TNG', src: '<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC hợp nhất theo quý (VNDirect finfo)</a>'});
   subs[2].body.querySelector('.pv-wrap')?.classList.add('of-wide');
   if (!subs[2].body.children.length) subs[2].body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu định giá.'));
   TABS.mt14 = subs;
