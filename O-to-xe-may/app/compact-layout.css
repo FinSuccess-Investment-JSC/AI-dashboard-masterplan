@@ -42,6 +42,8 @@ html.fs-compact .ov-nav .tabbtn.active,html.fs-compact .pp-nav .tabbtn.active{ba
 html.fs-compact .ov-nav .tabbtn.active>span:first-child,html.fs-compact .pp-nav .tabbtn.active>span:first-child{opacity:.75}
 .cl-tools{display:flex;align-items:center;gap:10px;position:absolute;right:0;top:0;z-index:2}
 .cl-tools:has(.cl-period[hidden]):not(:has(.cl-asof:not(:empty))){display:none}
+.cl-tools.cl-sticky{position:sticky;right:auto;margin-left:auto;width:fit-content;max-width:100%;z-index:7}
+html.fs-compact .cl-navhost>.cl-nav.ov-nav,html.fs-compact .cl-navhost>.cl-nav.pp-nav{background:var(--fs-page,#fff)!important;padding-top:4px!important;padding-bottom:4px!important;z-index:7}
 .cl-asof{font:500 12px/1 Inter,system-ui,sans-serif;color:var(--muted,#6b7280);white-space:nowrap}
 .cl-period{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line,#dce1e9);border-radius:8px;overflow:hidden;background:var(--card,#fff)}
 .cl-period[hidden]{display:none}
