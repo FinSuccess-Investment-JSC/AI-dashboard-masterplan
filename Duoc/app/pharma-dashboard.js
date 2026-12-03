@@ -104,21 +104,7 @@ const impY=ytdYo(imp),apiY=ytdYo(api),fxY=yoyAt(fx,fL),cpiY=yoyAt(cpi,cL),iipQ=i
 kpi('spk-import',iL?nf(iL.value,0):'—',iL?'triệu USD thuốc nhập · '+mon(iL.date):'—',iL?'lũy kế '+signed(impY,0)+'%':'',imp.slice(-12).map(r=>r.value));
 kpi('spk-iip',pL?signed(pL.value,1)+'%':'—',pL?'IIP sản xuất thuốc · '+mon(pL.date):'—',pL?'TB 3 tháng '+signed(iipQ,1)+'%':'',iip.slice(-12).map(r=>r.value),C.teal);
 kpi('spk-pe',vL?nf(vL[1],1)+'x':'—',vL?'P/E ngành dược · '+short(vL[0]):'—',vL?'P/B '+nf(vL[2],2)+'x':'',v222.slice(-30).map(r=>r[1]),C.grey);
-// 28/11/2026 (khung chuẩn Điện: mỗi sub-tab Bức tranh ngành 2–4 ô số): ô từ dữ liệu đã nạp và đã vẽ ở chart cùng sub-tab, không số mới.
-// Kênh bệnh viện: kết quả trúng thầu Cục QLD (PHARMA_EXTRA.dav_tenders, cùng cách chọn quý như chart duoc-14, duoc-15; ghi rõ mức tải chưa đủ).
-{const T=(window.PHARMA_EXTRA||{}).dav_tenders;
- if(T&&T.quarters){
-  const qs=Object.keys(T.quarters).filter(q=>T.quarters[q].n>=1000),last=qs.at(-1),prev=qs.at(-2),ql=q=>'Q'+q.slice(6)+'/'+q.slice(0,4);
-  const TK=['DVN','DBD','DHG','IMP','DMC','TRA'],co=q=>TK.reduce((a,t)=>a+Object.values(T.by_ticker?.[t]?.[q]||{}).reduce((x,c)=>x+c.value,0),0);
-  const cov=T.coverage||{},covTxt=cov.complete===false&&cov.total_count?'tải '+nf(cov.fetched/cov.total_count*100,0)+'% bản ghi Cục QLD':'';
-  if(last){
-   kpi('spk-tender',nf(T.quarters[last].value/1e9,0),'tỷ đồng · trúng thầu toàn quốc '+ql(last),covTxt,qs.map(q=>T.quarters[q].value/1e9),C.navy);
-   kpi('spk-tender-co',nf(co(last)/1e9,0),'tỷ đồng · 6 mã niêm yết '+ql(last),nf(co(last)/T.quarters[last].value*100,1)+'% toàn quốc',qs.map(q=>co(q)/1e9),C.teal);
-   const gq=prev&&T.quarters[last].n<T.quarters[prev].n*0.6?prev:last,g=T.by_group_origin?.[gq]||{};
-   const f12=['Nhóm 1','Nhóm 2'].reduce((a,k)=>a+(g[k]?.foreign.value||0),0),t12=['Nhóm 1','Nhóm 2'].reduce((a,k)=>a+(g[k]?g[k].vn.value+g[k].foreign.value:0),0);
-   if(t12)kpi('spk-tender-fx',nf(f12/t12*100,0)+'%','thuốc ngoại, nhóm 1–2 · '+ql(gq),'giá trị trúng thầu',[],C.gold);
-  }
- }}
+// Kênh bệnh viện & đấu thầu: ô số và chart do app/pharma-tender.js dựng từ data/pharma-tender.js (03/12/2026).
 // Nhà thuốc & bệnh viện: GDP y tế (chart duoc-21), mạng lưới Long Châu (PHARMA_DOCS chStores, duoc-20), dân số 65+ (World Bank qua FRED).
 {const g9=gdp.filter(r=>r.date.slice(5,7)==='09'),gl=g9.at(-1),gp=g9.at(-2);
  if(gl)kpi('spk-gdp',nf(gl.value/1000,0),'nghìn tỷ đồng · 9T/'+gl.date.slice(0,4),gp?signed((gl.value/gp.value-1)*100,0)+'% so cùng kỳ':'',g9.map(r=>r.value/1000),C.teal);
@@ -161,23 +147,7 @@ const mon=d=>'T'+Number(d.slice(5,7))+'/'+d.slice(2,4);
 const ym=d=>d.slice(0,7);
 const byMonth=rs=>{const m={};rs.forEach(r=>{m[r.date.slice(0,7)]=r});return m};
 const C={navy:'#2938A8',teal:'#59C5C8',plum:'#861C52',gold:'#c29100',grey:'#6b7686',green:'#27af95',red:'#d1583f'};
-const X=window.PHARMA_EXTRA||{},T=X.dav_tenders,nf2=(v,d=0)=>v==null||!isFinite(v)?'—':v.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
-const TK=['DVN','DBD','DHG','IMP','DMC','TRA'],TC={DVN:'#861C52',DBD:'#2938A8',DHG:'#59C5C8',IMP:'#c29100',DMC:'#27af95',TRA:'#6b7686'};
-const ql=q=>'Q'+q.slice(6)+'/'+q.slice(0,4);
-if(T&&document.getElementById('chTenderTicker')){
- const qs=Object.keys(T.quarters).filter(q=>T.quarters[q].n>=1000).slice(-8);
- const sum=(t,q)=>{const g=T.by_ticker[t]?.[q];return g?Object.values(g).reduce((a,c)=>a+c.value,0)/1e9:0};
- barLineChart('chTenderTicker',{categories:qs.map(ql),series:TK.map(t=>({name:t,color:TC[t],values:qs.map(q=>+sum(t,q).toFixed(1))})),unit:'tỷ đồng',digits:1,height:260,stackable:true,rotateLabels:false});
- fillTable('tbl-tender-ticker',['Mã',...qs.map(ql),'Số dòng thuốc'],TK.map(t=>[t,...qs.map(q=>nf2(sum(t,q),1)),nf2(qs.reduce((a,q)=>a+Object.values(T.by_ticker[t]?.[q]||{}).reduce((x,c)=>x+c.n,0),0))]));
- const last=qs.at(-1),prev=qs.at(-2),top=TK.map(t=>[t,sum(t,last)]).sort((a,b)=>b[1]-a[1])[0];
- insight('chTenderTicker',`${ql(last)}: ${top[0]} trúng nhiều nhất trong nhóm niêm yết (${nf2(top[1],0)} tỷ). Tổng toàn quốc cùng quý ${nf2(T.quarters[last].value/1e9,0)} tỷ — 6 mã chỉ chiếm phần nhỏ, phần lớn thuộc nhà phân phối và hãng ngoại. Giá trị trúng thầu dẫn doanh thu ETC 1–4 quý; số quý gần nhất có thể còn tăng khi bệnh viện gửi bổ sung.`);
- const g=T.by_group_origin[prev&&T.quarters[last].n<T.quarters[prev].n*0.6?prev:last],G=['Nhóm 1','Nhóm 2','Nhóm 3','Nhóm 4','Nhóm 5','Khác'].filter(k=>g[k]);
- const gq=prev&&T.quarters[last].n<T.quarters[prev].n*0.6?prev:last;
- barLineChart('chTenderGroup',{categories:G,series:[{name:'Sản xuất trong nước',color:'#2938A8',values:G.map(k=>+(g[k].vn.value/1e9).toFixed(0))},{name:'Nhập khẩu',color:'#c29100',values:G.map(k=>+(g[k].foreign.value/1e9).toFixed(0))}],unit:'tỷ đồng',digits:0,height:260,stackable:true,rotateLabels:false});
- fillTable('tbl-tender-group',['Nhóm ('+ql(gq)+')','Nội (tỷ)','Ngoại (tỷ)','% ngoại'],G.map(k=>{const v=g[k].vn.value,f=g[k].foreign.value;return [k,nf2(v/1e9),nf2(f/1e9),nf2(f/(v+f)*100,0)+'%']}));
- const f12=['Nhóm 1','Nhóm 2'].reduce((a,k)=>a+(g[k]?.foreign.value||0),0),t12=['Nhóm 1','Nhóm 2'].reduce((a,k)=>a+(g[k]?g[k].vn.value+g[k].foreign.value:0),0);
- insight('chTenderGroup',`Thuốc ngoại chiếm ${nf2(f12/t12*100,0)}% giá trị nhóm 1–2 (${ql(gq)}): đây là phần EU-GMP nội (IMP, DHG, DBD) có thể giành thêm; nhóm 4 là sân của thuốc nội.`);
-}
+const X=window.PHARMA_EXTRA||{},nf2=(v,d=0)=>v==null||!isFinite(v)?'—':v.toLocaleString('vi-VN',{maximumFractionDigits:d,minimumFractionDigits:d});
 const P=X.pop65?.records||[];
 if(P.length&&document.getElementById('chPop65')){
  const rs=P.filter(r=>r.date>='2000');

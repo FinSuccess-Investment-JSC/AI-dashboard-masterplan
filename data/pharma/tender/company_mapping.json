@@ -1,0 +1,20 @@
+{
+ "note": "Quy về mã niêm yết theo tên pháp nhân (đã chuẩn hóa NFC, viết hoa, gộp khoảng trắng). Chỉ quy về công ty mẹ khi có nguồn sở hữu; pháp nhân chưa xác minh sở hữu để ở nhóm 'unverified' và KHÔNG cộng vào mã. Áp dụng riêng cho hai vai: nhà sản xuất (coSoSanXuat) và nhà thầu cung ứng (tenNhaThau); hai vai không cộng với nhau.",
+ "entities": {
+  "IMP": {"name": "Imexpharm", "patterns": ["(?<![A-Z])IMEXPHARM"], "valid_from": "2020-01-01", "ownership_source": "Chính pháp nhân niêm yết (Công ty CP Dược phẩm Imexpharm)", "includes": ["Imexpharm"]},
+  "DHG": {"name": "Dược Hậu Giang", "patterns": ["DƯỢC HẬU GIANG", "DHG PHARMA"], "valid_from": "2020-01-01", "ownership_source": "Chính pháp nhân niêm yết", "includes": ["Dược Hậu Giang"]},
+  "DBD": {"name": "Bidiphar", "patterns": ["BIDIPHAR", "TRANG THIẾT BỊ Y TẾ BÌNH ĐỊNH", "TTBYT BÌNH ĐỊNH"], "valid_from": "2020-01-01", "ownership_source": "Chính pháp nhân niêm yết (Công ty CP Dược - Trang thiết bị Y tế Bình Định)", "includes": ["Bidiphar"]},
+  "DMC": {"name": "Domesco", "patterns": ["DOMESCO"], "valid_from": "2020-01-01", "ownership_source": "Chính pháp nhân niêm yết", "includes": ["Domesco"]},
+  "TRA": {"name": "Traphaco", "patterns": ["TRAPHACO"], "valid_from": "2020-01-01", "ownership_source": "Chính pháp nhân niêm yết", "includes": ["Traphaco"]},
+  "DP3": {"name": "Dược phẩm Trung ương 3", "patterns": ["DƯỢC PHẨM TRUNG ƯƠNG (SỐ )?3(?![0-9])", "DƯỢC PHẨM TW ?3(?![0-9])", "(?<![A-Z])DP3(?![0-9A-Z])"], "valid_from": "2020-01-01", "ownership_source": "Chính pháp nhân niêm yết; là công ty con của DVN (~65%) nhưng tách riêng thành mã DP3, không cộng vào DVN (tránh đếm hai lần)", "includes": ["Dược phẩm Trung ương 3"]},
+  "DVN": {"name": "Tổng công ty Dược Việt Nam (gồm CPC1 Hà Nội, Codupha)", "patterns": ["TỔNG CÔNG TY DƯỢC VIỆT NAM", "VINAPHARM", "CPC1", "CODUPHA"], "valid_from": "2024-01-01", "ownership_source": "Báo cáo thường niên 2024 của DVN (static2.vietstock.vn/vietstock/2025/4/21/1_dvn_2025_4_21_2e1e568_vi_baocaothuongnien_2024.pdf): CPC1 Hà Nội ~65,4%, Codupha ~66,35% do DVN nắm giữ; Dược phẩm Trung ương 3 tách thành mã DP3", "includes": ["Tổng công ty Dược Việt Nam", "CPC1 Hà Nội", "Codupha"]}
+ },
+ "unverified": {
+  "note": "Chưa xác minh sở hữu trong kỳ dữ liệu nên không quy về mã niêm yết.",
+  "items": [
+   {"name": "Pymepharco", "maybe_parent": "IMP", "reason": "Quan hệ sở hữu chưa xác minh bằng nguồn"},
+   {"name": "Sanofi Việt Nam", "maybe_parent": "DVN", "reason": "Công ty liên kết của DVN, không hợp nhất"},
+   {"name": "Dược Danapha, Agimexpharm, Vĩnh Phúc, ...", "maybe_parent": null, "reason": "Không phải công ty thuộc rổ mã theo dõi"}
+  ]
+ }
+}

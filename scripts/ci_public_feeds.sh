@@ -24,7 +24,9 @@ python scripts/fetch_federal_register.py || true
 python scripts/fetch_fred_pop65.py || true
 python scripts/fetch_realestate_backlog.py --sector realestate || true
 python scripts/fetch_realestate_backlog.py --sector construction || true
-if [ "$(date -u +%u)" = "1" ] && [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py --page-size 5000 || true; fi
+# Pharmaceutical Tender Monitor (03/12/2026): kho dòng trúng thầu Cục QLD, tăng dần theo id mỗi slot sáng; lỗi nguồn thì giữ kho cũ + ghi state.json (không nuốt im lặng)
+if [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py || echo "::warning::fetch_dav_tenders lỗi, giữ dữ liệu cũ (xem data/raw/public/dav-tenders/state.json)"; fi
+python scripts/build_dav_tender_data.py || echo "::warning::build_dav_tender_data lỗi"
 python scripts/build_pharma_extra.py || true
 python scripts/build_sector_public.py
 # Pharmaceutical Market Monitor (03/12/2026): World Bank + UN Comtrade (tải thêm theo năm, đã có thì bỏ qua) rồi dựng data/pharma-market.js từ NSO, Hải quan đã tải ở trên

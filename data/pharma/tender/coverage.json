@@ -1,0 +1,100 @@
+{
+ "built": "2026-12-03T17:48:07+07:00",
+ "source_state": {},
+ "decision_date_min": "2026-02-01",
+ "decision_date_max": "2026-10-02",
+ "cleaning": {
+  "raw": 107411,
+  "zero_value_line": 21541,
+  "duplicate_line": 330,
+  "kept": 85540,
+  "partial_cutoff_2026-02-01": 44618
+ },
+ "by_month": [
+  {
+   "month": "2026-02",
+   "decisions": 323,
+   "bid_packages_qd_group": 672,
+   "lines": 9333,
+   "buyers": 252,
+   "value_million_vnd": 4174823,
+   "latest_decision_date": "2026-02-28"
+  },
+  {
+   "month": "2026-03",
+   "decisions": 179,
+   "bid_packages_qd_group": 317,
+   "lines": 2920,
+   "buyers": 124,
+   "value_million_vnd": 1122154,
+   "latest_decision_date": "2026-03-31"
+  },
+  {
+   "month": "2026-04",
+   "decisions": 281,
+   "bid_packages_qd_group": 505,
+   "lines": 4652,
+   "buyers": 232,
+   "value_million_vnd": 1148533,
+   "latest_decision_date": "2026-04-30"
+  },
+  {
+   "month": "2026-05",
+   "decisions": 262,
+   "bid_packages_qd_group": 495,
+   "lines": 4862,
+   "buyers": 240,
+   "value_million_vnd": 942974,
+   "latest_decision_date": "2026-05-28"
+  },
+  {
+   "month": "2026-06",
+   "decisions": 476,
+   "bid_packages_qd_group": 923,
+   "lines": 8887,
+   "buyers": 405,
+   "value_million_vnd": 4714911,
+   "latest_decision_date": "2026-06-30"
+  },
+  {
+   "month": "2026-07",
+   "decisions": 201,
+   "bid_packages_qd_group": 358,
+   "lines": 2664,
+   "buyers": 215,
+   "value_million_vnd": 4241204,
+   "latest_decision_date": "2026-07-31"
+  },
+  {
+   "month": "2026-08",
+   "decisions": 442,
+   "bid_packages_qd_group": 818,
+   "lines": 5750,
+   "buyers": 383,
+   "value_million_vnd": 1581666,
+   "latest_decision_date": "2026-08-31"
+  },
+  {
+   "month": "2026-09",
+   "decisions": 383,
+   "bid_packages_qd_group": 782,
+   "lines": 5364,
+   "buyers": 365,
+   "value_million_vnd": 1617753,
+   "latest_decision_date": "2026-09-30"
+  },
+  {
+   "month": "2026-10",
+   "decisions": 14,
+   "bid_packages_qd_group": 22,
+   "lines": 186,
+   "buyers": 14,
+   "value_million_vnd": 16977,
+   "latest_decision_date": "2026-10-02"
+  }
+ ],
+ "notes": [
+  "Số gói thầu = số cặp (số quyết định, nhóm); nguồn không có mã gói/mã phần/lô.",
+  "Nguồn không có: ngày công bố, thời hạn hợp đồng, trạng thái hủy/điều chỉnh, VAT, mã hợp đồng."
+ ]
+}
