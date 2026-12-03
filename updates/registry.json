@@ -7493,32 +7493,6 @@
    ]
   },
   {
-   "id": "livestock.sim",
-   "tier": "C",
-   "status": "manual",
-   "title": "Chăn nuôi: mô phỏng kinh tế một con heo (preset VCBS 11/05/2023)",
-   "schedule": {
-    "type": "none"
-   },
-   "publication": "Preset lịch sử; số hiện tại do người dùng nhập",
-   "source": {
-    "name": "VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023",
-    "url": "#cn-s1"
-   },
-   "where": {
-    "page": "Chan-nuoi/index.html",
-    "blocks": [
-     "cn-s1",
-     "cn-f2",
-     "cn-s2"
-    ]
-   },
-   "how": "Thêm preset trong Chan-nuoi/app/hog-dashboard.js (PRESETS) khi có giá cám, giá giống cùng kỳ có nguồn.",
-   "gates": [
-    "Ghi nguồn và cách tách số"
-   ]
-  },
-  {
    "id": "construction.backlog",
    "tier": "A",
    "title": "Ứng trước, phải thu ÷ doanh thu 10 mã nhà thầu",
@@ -11664,6 +11638,30 @@
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "livestock.costmix",
+   "tier": "C",
+   "status": "manual",
+   "title": "Chăn nuôi: cơ cấu chi phí nuôi một con heo (VCBS 11/05/2023, số lịch sử)",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Số lịch sử; chỉ thêm kỳ mới khi có nguồn công bố giá cám, giá giống cùng kỳ",
+   "source": {
+    "name": "VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023, tr. 5",
+    "url": "#rf-q-feed-cost"
+   },
+   "where": {
+    "page": "Chan-nuoi/index.html",
+    "blocks": [
+     "cn-f2"
+    ]
+   },
+   "how": "Thêm cột kỳ mới trong costMix() của Chan-nuoi/app/hog-dashboard.js khi có nguồn.",
+   "gates": [
+    "Ghi nguồn và kỳ"
    ]
   },
   {

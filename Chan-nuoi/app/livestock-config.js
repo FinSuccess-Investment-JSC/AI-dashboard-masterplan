@@ -32,7 +32,7 @@ window.PKG = {
   // Bức tranh ngành chia sub-tab theo khâu sản phẩm (01 Thức ăn chăn nuôi · 02 Chăn nuôi heo), mỗi sub-tab có luồng Đầu vào → Sản xuất → Đầu ra;
   // nội dung không thuộc luồng (bản đồ, mô hình kinh doanh, mốc chính sách) về Tổng quan. Bỏ tab Chi phí & biên (#mt11) và Doanh nghiệp (#mt14 đổi tên).
   routes: [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']],
-  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-s1', 'cn-s2', 'cn-d1', 'cn-42', 'cn-41', 'cn-f1', 'cn-10'],
+  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-d1', 'cn-42', 'cn-41', 'cn-f1', 'cn-10'],
   kpis: [
     {spark: 'spk-hog', series: 'hog', unit: 'nghìn đ/kg', digits: 1, ytd: false, color: C.red},
     {spark: 'spk-feed', series: 'feed', unit: 'nghìn tấn', digits: 0},
@@ -48,11 +48,11 @@ window.PKG = {
   ],
   charts: [
     // 28/11/2026: sơ đồ luồng vẽ bằng window.CN_DRAW_CHAIN (cuối file) khi Bản đồ ngành dựng xong.
-    {id: 'chLiveChain', type: 'html', src: [['FinSuccess tổng hợp; tỷ trọng chi phí: VCBS 11/05/2023', '#rf-q-sim']],
+    {id: 'chLiveChain', type: 'html', src: [['FinSuccess tổng hợp; tỷ trọng chi phí: VCBS 11/05/2023', '#rf-q-feed-cost']],
       method: '% trên mũi tên vào trại nuôi: tỷ trọng trong chi phí nuôi một con heo (VCBS T5/2023, trại chuyên nghiệp; số lịch sử, không phải hiện tại). Số trong ô: kỳ mới nhất của chart cùng khâu. Rê chuột xem luồng của khâu, bấm khâu xem mã niêm yết; nút dưới sơ đồ mở chart của khâu.',
       render: () => '<div class="cn-vc" id="cnVcHost"></div>'},
     {id: 'chLiveModels', type: 'models', items: [
-      ['Chuỗi khép kín thức ăn – giống – heo', 'DBC', 'Thức ăn chăn nuôi, con giống, heo thịt, thịt chế biến; có thêm mảng bất động sản', 'Giá heo hơi; giá ngô, khô đậu nhập (biên thức ăn và giá thành heo); dịch bệnh', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-sim', 'Lãi một con heo']]],
+      ['Chuỗi khép kín thức ăn – giống – heo', 'DBC', 'Thức ăn chăn nuôi, con giống, heo thịt, thịt chế biến; có thêm mảng bất động sản', 'Giá heo hơi; giá ngô, khô đậu nhập (biên thức ăn và giá thành heo); dịch bệnh', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-feed-cost', 'Cơ cấu chi phí nuôi']]],
       // 28/11/2026 (người dùng sửa): BAF cùng mô hình khép kín với DBC; thêm HPA, MML cho khớp rổ Tài chính ngành.
       ['Chuỗi khép kín thức ăn – giống – heo', 'BAF', 'Thức ăn tự sản xuất, con giống, heo thịt từ trang trại công nghệ cao', 'Giá heo hơi; số đầu heo xuất bán; giá ngô, khô đậu', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-co-gm', 'Biên gộp']]],
       ['Chuỗi khép kín thức ăn – giống – heo', 'HPA', 'Thức ăn chăn nuôi, heo giống và heo thịt, bò, trứng gà (công ty con của HPG)', 'Giá heo hơi; giá ngô, khô đậu nhập; giá trứng, giá bò', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-input', 'Giá ngô, khô đậu']]],
@@ -82,11 +82,11 @@ window.PKG = {
       src: [CAFEF_DBC, KH_BAF, TCCT_BAF, MA_HAG], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. Kết quả 9T/2026 xem bảng so sánh tài chính bên trên.'},
   ],
   sourceManual: [[/^Chuỗi giá trị ngành chăn nuôi/, 'FinSuccess tổng hợp']],
-  topics: {'cn-t1': ['Giá bán thực nhận và biên gộp mảng heo của BAF, DBC', 'Giá heo BQ 7 ngày ba miền, độ rộng theo tỉnh, xuất chuồng quý IV', [['#rf-q-hog', 'Giá heo ba miền'], ['#rf-q-breadth', 'Độ rộng theo tỉnh'], ['#rf-q-sim', 'Mô phỏng một con heo']]]},
+  topics: {'cn-t1': ['Giá bán thực nhận và biên gộp mảng heo của BAF, DBC', 'Giá heo BQ 7 ngày ba miền, độ rộng theo tỉnh, xuất chuồng quý IV', [['#rf-q-hog', 'Giá heo ba miền'], ['#rf-q-breadth', 'Độ rộng theo tỉnh'], ['#rf-q-feed-cost', 'Cơ cấu chi phí nuôi']]]},
   // Link cũ: tab lớn (#mtN) và ?section= của bố cục 5 tab; khóa sub-tab cũ ở subAlias ('tab/sub' → [tab, sub]).
   // 28/11/2026 (khung chuẩn Điện): Mốc chính sách & dịch bệnh rời Tổng quan → sub-tab cuối "Chính sách" của Bức tranh ngành (#mt4, ?sub=policy#mt1 cũ về đây).
-  alias: {mt3: ['mt2', 'heo', 'rf-q-sim'], mt4: ['mt2', 'policy'], mt6: ['mt14', 'sector'], mt9: ['mt14', 'sector'], mt11: ['mt2', 'feed']},
-  section: {price: ['mt2', 'heo', 'rf-q-hog'], breadth: ['mt2', 'heo', 'rf-q-breadth'], supply: ['mt2', 'heo', 'rf-st-heo-prod'], import: ['mt2', 'heo', 'rf-q-import'], asf: ['mt2', 'heo', 'rf-q-asf'], policy: ['mt2', 'policy'], input: ['mt2', 'feed'], feed: ['mt2', 'feed'], sim: ['mt2', 'heo', 'rf-q-sim'], companies: ['mt14', 'dn'], listed: ['mt14', 'sector']},
+  alias: {mt3: ['mt2', 'heo'], mt4: ['mt2', 'policy'], mt6: ['mt14', 'sector'], mt9: ['mt14', 'sector'], mt11: ['mt2', 'feed']},
+  section: {price: ['mt2', 'heo', 'rf-q-hog'], breadth: ['mt2', 'heo', 'rf-q-breadth'], supply: ['mt2', 'heo', 'rf-st-heo-prod'], import: ['mt2', 'heo', 'rf-q-import'], asf: ['mt2', 'heo', 'rf-q-asf'], policy: ['mt2', 'policy'], input: ['mt2', 'feed'], feed: ['mt2', 'feed'], sim: ['mt2', 'heo'], companies: ['mt14', 'dn'], listed: ['mt14', 'sector']},
   subAlias: {'mt1/gia': ['mt2', 'heo'], 'mt1/rong': ['mt2', 'heo'], 'mt2/dan': ['mt2', 'heo'], 'mt2/nk': ['mt2', 'heo'], 'mt2/asf': ['mt2', 'heo'], 'mt11/nl': ['mt2', 'feed'], 'mt11/sim': ['mt2', 'heo'], 'mt1/policy': ['mt2', 'policy']},
   // cn-h3 (chHerdS) và cn-h4 (chPigOutS) là bản rút gọn của cn-21h, cn-22h (cùng hàm herd()/output(), cùng số NSO) → không dời, nằm ẩn trong .rf-rest.
   tree: {
@@ -107,10 +107,11 @@ window.PKG = {
         {q: 'Sản lượng thức ăn chăn nuôi đang tăng hay giảm?', id: 'rf-q-feed', meta: '<b>sản lượng sản xuất</b> toàn ngành (NSO)', take: ['cn-11']},
         {stage: 'out'},
         {q: 'Cầu thức ăn đi theo tổng đàn heo thế nào?', id: 'rf-q-feed-herd', meta: '% so cùng kỳ · NSO, cùng số với Chăn nuôi heo › tổng đàn', take: ['cn-f1']},
-        {q: 'Cám chiếm bao nhiêu trong chi phí nuôi một con heo?', id: 'rf-q-feed-cost', meta: 'triệu đ/con · VCBS 11/05/2023 (lịch sử); mô phỏng theo giá hiện tại ở Chăn nuôi heo', take: ['cn-f2']}]},
-      {k: 'heo', t: 'Chăn nuôi heo', d: 'Thức ăn, con giống, dịch bệnh → tổng đàn, xuất chuồng → giá heo hơi, cạnh tranh của thịt nhập khẩu, lãi một con heo.', asof: ASOF.heo, kpis: ['spk-hog', 'spk-herd', 'spk-pigout'],
-        flow: [['prod', 'Sản xuất', 'Tổng đàn và heo xuất chuồng'], ['out', 'Đầu ra', 'Giá heo hơi, thịt cạnh tranh, lãi một con heo']], items: [
+        {q: 'Cám chiếm bao nhiêu trong chi phí nuôi một con heo?', id: 'rf-q-feed-cost', meta: 'triệu đ/con · VCBS 11/05/2023 (lịch sử)', take: ['cn-f2']}]},
+      {k: 'heo', t: 'Chăn nuôi heo', d: 'Thức ăn, con giống, dịch bệnh → tổng đàn, xuất chuồng → giá heo hơi, cạnh tranh của thịt nhập khẩu.', asof: ASOF.heo, kpis: ['spk-hog', 'spk-herd', 'spk-pigout'],
+        flow: [['prod', 'Sản xuất', 'Tổng đàn và heo xuất chuồng'], ['out', 'Đầu ra', 'Giá heo hơi, thịt nhập khẩu cạnh tranh']], items: [
         // 01/12/2026: bỏ câu giá ngô, khô đậu tương (cn-h0) — trùng 1.1 Thức ăn chăn nuôi (cn-h2), cùng chuỗi World Bank.
+        {q: 'Giá hiện tại đứng đâu trong nhiều năm?', id: 'rf-q-long', meta: 'nghìn đ/kg · bình quân tháng, nguồn khác chuỗi ngày', take: ['cn-10']},
         {stage: 'prod'},
         {q: 'Tổng đàn heo cuối kỳ tăng bao nhiêu so với cùng kỳ?', id: 'rf-q-herd', meta: 'số tồn cuối tháng · % so cùng kỳ, NSO ước tính', take: ['cn-21h']},
         {q: 'Sản lượng heo hơi xuất chuồng tăng hay giảm?', id: 'rf-q-out', meta: 'dòng chảy trong kỳ · NSO', take: ['cn-22h']},
@@ -118,10 +119,8 @@ window.PKG = {
         {q: 'Giá heo hơi ba miền đang ở đâu?', id: 'rf-q-hog', meta: 'đ/kg tại chuồng · bình quân 7 ngày, bật giá ngày ở nút trên chart', take: ['cn-h1']},
         {q: 'Giá hồi ở diện rộng hay chỉ một số tỉnh?', id: 'rf-q-breadth', meta: 'tỉnh × tuần · % tỉnh tăng/giảm so với 7 ngày trước, mẫu số ở bảng', take: ['cn-h6', 'cn-h7']},
         {q: 'Các nguồn báo giá cùng ngày có khớp nhau?', id: 'rf-q-ref', meta: 'khác phạm vi tỉnh và cách lấy giá — đối chiếu, không ghép', take: ['cn-h8']},
-        {q: 'Giá hiện tại đứng đâu trong nhiều năm?', id: 'rf-q-long', meta: 'nghìn đ/kg · bình quân tháng, nguồn khác chuỗi ngày', take: ['cn-10']},
         {q: 'Thịt heo nhập khẩu cạnh tranh bao nhiêu, giá bao nhiêu, từ đâu?', id: 'rf-q-import', meta: 'HS 0203 · tấn và USD/tấn; phụ phẩm, tổng thịt là chuỗi riêng', take: ['cn-30', 'cn-31', 'cn-32']},
         {q: 'Cung protein thay thế (gia cầm) đi thế nào?', id: 'rf-q-poultry', meta: 'NSO · chỉ báo cung, không đo sức mua', take: ['cn-24']},
-        {q: 'Một con heo lãi bao nhiêu, giá heo và giá cám đổi thì lãi đổi thế nào?', id: 'rf-q-sim', meta: '<b>mô phỏng</b> · preset lịch sử VCBS hoặc số tự nhập · các yếu tố khác giữ cố định', take: ['cn-s1', 'cn-s2']},
         // 28/11/2026 (người dùng yêu cầu): dịch tả heo châu Phi đưa xuống cuối sub-tab.
         {grp: 'Rủi ro dịch bệnh'},
         {q: 'Mỗi loại dịch bệnh tác động đến ngành thế nào?', id: 'rf-q-asf', meta: 'theo loại dịch: nguồn cung, giá heo, chi phí, ai chịu · đặc điểm bệnh theo WOAH', take: ['cn-42']},
@@ -153,7 +152,7 @@ window.PKG = {
 /* Sơ đồ chuỗi giá trị chăn nuôi heo (28/11/2026, người dùng yêu cầu trực quan hơn): luồng Đầu vào → Thức ăn → Chăn nuôi → Đầu ra
    vẽ bằng ValueChain.draw (app/value-chain.js, cùng kiểu Điện, Phân bón, Cá tra). Mỗi ô có số mới nhất của chart cùng khâu (window.AGRI_PUBLIC).
    % trên mũi tên vào trại = tỷ trọng trong chi phí nuôi một con heo, VCBS 11/05/2023 tr. 5, cột T5/2023 trại chuyên nghiệp:
-   thức ăn 2.685.000 (64%) · giống 1.235.000 (29%) · thú y + nhân công 306.000 (7%) đ/con trên tổng các dòng 4.226.000 — cùng preset mô phỏng cn-s1. */
+   thức ăn 2.685.000 (64%) · giống 1.235.000 (29%) · thú y + nhân công 306.000 (7%) đ/con trên tổng các dòng 4.226.000 (cùng số với chart cơ cấu chi phí cn-f2). */
 window.CN_DRAW_CHAIN = () => {
   const host = document.getElementById('cnVcHost'); if (!host || !window.ValueChain || host.dataset.done) return; host.dataset.done = '1';
   const A = window.AGRI_PUBLIC?.blocks || {}, S = k => A.macro?.series?.[k]?.records || A.commodity?.series?.[k]?.records || [];
@@ -196,7 +195,7 @@ window.CN_DRAW_CHAIN = () => {
     desc: 'Ngô, đậu tương nhập khẩu vào nhà máy thức ăn; thức ăn, con giống, thú y vào trại doanh nghiệp và gia trại; heo hơi qua thương lái, giết mổ, chế biến tới chợ, siêu thị và người tiêu dùng; thịt nhập khẩu cạnh tranh ở khâu bán lẻ.'});
   host.replaceChildren(fig);
   // Nút mở chart của từng khâu (chart nằm ở Bức tranh ngành).
-  const go = [['#rf-q-input', 'Giá ngô, khô đậu'], ['#rf-q-feedimp', 'Nhập khẩu nguyên liệu'], ['#rf-q-feed', 'Sản lượng thức ăn'], ['#rf-q-herd', 'Tổng đàn'], ['#rf-q-out', 'Xuất chuồng'], ['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-import', 'Thịt nhập khẩu'], ['#rf-q-sim', 'Lãi một con heo'], ['#rf-q-asf', 'Dịch tả heo châu Phi']];
+  const go = [['#rf-q-input', 'Giá ngô, khô đậu'], ['#rf-q-feedimp', 'Nhập khẩu nguyên liệu'], ['#rf-q-feed', 'Sản lượng thức ăn'], ['#rf-q-herd', 'Tổng đàn'], ['#rf-q-out', 'Xuất chuồng'], ['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-import', 'Thịt nhập khẩu'], ['#rf-q-asf', 'Dịch tả heo châu Phi']];
   const nav = document.createElement('p'); nav.className = 'cn-vc-go';
   nav.innerHTML = '<b>Xem chart từng khâu:</b> ' + go.map(([h, t]) => `<a href="${h}">${t} →</a>`).join('');
   host.append(nav);
