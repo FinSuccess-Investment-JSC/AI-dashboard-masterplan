@@ -378,6 +378,8 @@ function auto() {
       if (new URL(location.href).searchParams.get('sub') === 'valuation') show(true);
     }
     if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
+    // Điện (03/12/2026): tab Định giá dựng theo khuôn Consensus CTCK (power-consensus.js), không dùng 4 chart so sánh mẫu.
+    if (typeof window.VALUATION_TAB_MOUNT === 'function') { window.VALUATION_TAB_MOUNT(body); return; }
     mount(body, D, opt);
     body.querySelector('.pv-wrap')?.classList.add('of-wide');
   };

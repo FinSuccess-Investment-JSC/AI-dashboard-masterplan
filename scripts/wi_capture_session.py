@@ -6,7 +6,8 @@ Numbers are never retyped: each saved file is the exact tool input + JSON respon
     python scripts/wi_capture_session.py --session-dir <~/.claude/projects/.../<session-id>> \
         --out data/raw/wi/pangasius --ids 203092,203105 [--ids ...]
 
-Only successful `get_values` / `get_data` / `rank` calls whose indicator_id (or table_id) contains one of --ids are saved.
+Only successful `get_values` / `get_data` / `rank` calls whose indicator_id (or table_id) contains one of --ids, or whose
+endpoint_name is one of --endpoint (wi_data_companies, e.g. co_reports), are saved.
 File name: <tool>_<from>_<to>_<hash>.json; re-running overwrites the same file (idempotent).
 """
 import argparse
@@ -61,9 +62,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--session-dir', required=True)
     ap.add_argument('--out', required=True)
-    ap.add_argument('--ids', action='append', required=True, help='CSV of indicator/table ids to keep')
+    ap.add_argument('--ids', action='append', help='CSV of indicator/table ids to keep')
+    ap.add_argument('--endpoint', action='append', help='CSV of endpoint_name values to keep (wi_data_companies/stock/sector get_data), e.g. co_reports,co_plans')
     a = ap.parse_args()
-    want = {x.strip() for s in a.ids for x in s.split(',') if x.strip()}
+    if not a.ids and not a.endpoint:
+        ap.error('give --ids and/or --endpoint')
+    want = {x.strip() for s in (a.ids or []) for x in s.split(',') if x.strip()}
+    want_ep = {x.strip() for s in (a.endpoint or []) for x in s.split(',') if x.strip()}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     n = 0
@@ -72,7 +77,7 @@ def main():
             if inp.get('action') not in ('get_values', 'get_data', 'rank'):
                 continue
             keys = set(re.split(r'[,\s]+', str(inp.get('indicator_id', '')) + ',' + str(inp.get('table_id', ''))))
-            if not keys & want:
+            if not (keys & want) and inp.get('endpoint_name') not in want_ep:
                 continue
             h = hashlib.md5(json.dumps(inp, sort_keys=True).encode()).hexdigest()[:8]
             name = f"{tool}_{inp.get('from_time', '')}_{inp.get('to_time', '')}_{h}.json"
