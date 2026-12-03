@@ -59,8 +59,8 @@
   }
   function redirectHubAlias() {
     const isHub = location.pathname === root.pathname || location.pathname === root.pathname+'index.html';
-    // Hub opens straight into a sector, like the Stock dashboard opens a ticker; default Bán lẻ.
-    const key = aliases[location.hash.slice(1).toLowerCase()] || 'retail';
+    // Hub opens straight into a sector, like the Stock dashboard opens a ticker; default Điện (03/12/2026, người dùng yêu cầu; trước đó là Bán lẻ).
+    const key = aliases[location.hash.slice(1).toLowerCase()] || 'power';
     if (!isHub) return false;
     document.documentElement.dataset.redirecting = 'true';
     location.replace(href(key));
