@@ -1,5 +1,7 @@
 /* Tab con tài chính ngành dùng chung (03/12/2026): "Doanh nghiệp niêm yết" kiểu Điện (sector-companies.js, lớp .sc-*) và "Định giá · Consensus" (sector-consensus.js, lớp .scn-*).
    Chép từ Dien/app/power-overview.css (.vc-* → .sc-*) và dashboard-ui.css (.pc-* → .scn-*). */
+/* Thân tab của một số khung (of-body) là lưới: khối phải chiếm trọn chiều ngang, không co theo nội dung. */
+.scn-wrap,.sc-wrap{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box}
 .sc-wrap{margin:0 0 18px}.sc-head{display:flex;gap:10px;align-items:center;margin:6px 0 10px}.sc-num{display:inline-flex;min-width:30px;height:24px;align-items:center;justify-content:center;border-radius:6px;background:#2938A8;color:#fff;font:700 12px Inter,sans-serif}
 .sc-head h3{margin:0;font:700 16px/1.3 Inter,sans-serif}.sc-sub{margin:2px 0 8px;font-size:12.5px;color:var(--muted,#7a8399)}
 .sc-card{border:1px solid var(--line,#e3e7f0);border-radius:14px;padding:14px 16px;background:var(--card,#fff)}
