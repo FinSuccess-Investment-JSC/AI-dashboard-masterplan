@@ -1,0 +1,278 @@
+{
+ "note": "Số tính từ số công bố trong các file cùng thư mục; mỗi mục có phương pháp.",
+ "built": "2026-12-03",
+ "lc_revenue_quarterly": [
+  {
+   "period": "2025Q1",
+   "value": 8054,
+   "method": "công bố trực tiếp"
+  },
+  {
+   "period": "2025Q2",
+   "value": 8024,
+   "method": "lũy kế kỳ này − lũy kế kỳ liền trước (cả hai do FRT công bố)"
+  },
+  {
+   "period": "2025Q3",
+   "value": 8726,
+   "method": "lũy kế kỳ này − lũy kế kỳ liền trước (cả hai do FRT công bố)"
+  },
+  {
+   "period": "2025Q4",
+   "value": 9697,
+   "method": "lũy kế kỳ này − lũy kế kỳ liền trước (cả hai do FRT công bố)"
+  },
+  {
+   "period": "2026Q1",
+   "value": 10343,
+   "method": "công bố trực tiếp",
+   "yoy_pct": 28.42
+  },
+  {
+   "period": "2026Q2",
+   "value": 11105,
+   "method": "lũy kế kỳ này − lũy kế kỳ liền trước (cả hai do FRT công bố)",
+   "yoy_pct": 38.4
+  },
+  {
+   "period": "2026Q3",
+   "value": 11960,
+   "method": "lũy kế kỳ này − lũy kế kỳ liền trước (cả hai do FRT công bố)",
+   "yoy_pct": 37.06
+  }
+ ],
+ "net_adds_pharmacy": {
+  "LC": [
+   {
+    "period": "2025Q1",
+    "value": 79,
+    "from": "2024Q4",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2025Q2",
+    "value": 169,
+    "from": "2025Q1",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2025Q3",
+    "value": 126,
+    "from": "2025Q2",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2025Q4",
+    "value": 100,
+    "from": "2025Q3",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q1",
+    "value": 100,
+    "from": "2025Q4",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q2",
+    "value": 122,
+    "from": "2026Q1",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q3",
+    "value": 102,
+    "from": "2026Q2",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   }
+  ],
+  "AK": [
+   {
+    "period": "2025Q4",
+    "value": 35,
+    "from": "2025Q3",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q1",
+    "value": 27,
+    "from": "2025Q4",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q2",
+    "value": 6,
+    "from": "2026Q1",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q3",
+    "value": 23,
+    "from": "2026Q2",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   }
+  ],
+  "PC": []
+ },
+ "yoy_pharmacy": {
+  "LC": [
+   {
+    "period": "2021Q4",
+    "value": 100.0,
+    "base": "2020Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2022Q4",
+    "value": 134.25,
+    "base": "2021Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2023Q4",
+    "value": 59.77,
+    "base": "2022Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2024Q4",
+    "value": 29.79,
+    "base": "2023Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2025Q4",
+    "value": 24.4,
+    "base": "2024Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q1",
+    "value": 24.48,
+    "base": "2025Q1",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q2",
+    "value": 20.45,
+    "base": "2025Q2",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q3",
+    "value": 18.3,
+    "base": "2025Q3",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   }
+  ],
+  "AK": [
+   {
+    "period": "2025Q4",
+    "value": 17.18,
+    "base": "2024Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q3",
+    "value": 26.22,
+    "base": "2025Q3",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   }
+  ],
+  "PC": []
+ },
+ "net_adds_vaccination": {
+  "LC": [
+   {
+    "period": "2025Q1",
+    "value": 18,
+    "from": "2024Q4",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2025Q2",
+    "value": 34,
+    "from": "2025Q1",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2025Q3",
+    "value": 25,
+    "from": "2025Q2",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2025Q4",
+    "value": 20,
+    "from": "2025Q3",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q1",
+    "value": 5,
+    "from": "2025Q4",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q2",
+    "value": 8,
+    "from": "2026Q1",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   },
+   {
+    "period": "2026Q3",
+    "value": 8,
+    "from": "2026Q2",
+    "method": "số cuối kỳ − số cuối kỳ liền trước (cả hai do doanh nghiệp công bố); là tăng ròng, chưa tách mở mới và đóng"
+   }
+  ]
+ },
+ "yoy_vaccination": {
+  "LC": [
+   {
+    "period": "2025Q4",
+    "value": 76.98,
+    "base": "2024Q4",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q1",
+    "value": 58.33,
+    "base": "2025Q1",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q2",
+    "value": 32.58,
+    "base": "2025Q2",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   },
+   {
+    "period": "2026Q3",
+    "value": 20.2,
+    "base": "2025Q3",
+    "method": "số cuối kỳ ÷ số cuối cùng kỳ năm trước − 1"
+   }
+  ]
+ },
+ "cost_per_visit_2026M8": [
+  {
+   "part": "total",
+   "value": 902.8,
+   "unit": "nghìn đồng/lượt",
+   "method": "tổng chi KCB BHYT ÷ số lượt KCB BHYT, cùng nguồn BHXH, cùng kỳ lũy kế 8 tháng/2026"
+  },
+  {
+   "part": "out",
+   "value": 382.8,
+   "unit": "nghìn đồng/lượt",
+   "method": "tổng chi KCB BHYT ÷ số lượt KCB BHYT, cùng nguồn BHXH, cùng kỳ lũy kế 8 tháng/2026"
+  },
+  {
+   "part": "in",
+   "value": 5379.7,
+   "unit": "nghìn đồng/lượt",
+   "method": "tổng chi KCB BHYT ÷ số lượt KCB BHYT, cùng nguồn BHXH, cùng kỳ lũy kế 8 tháng/2026"
+  }
+ ]
+}

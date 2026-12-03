@@ -1,0 +1,60 @@
+{
+ "dataset": "hospital_market_capacity",
+ "note": "Cơ sở KCB không đồng nghĩa với bệnh viện. Chuỗi giường/bác sĩ theo World Bank (WHO) nằm trong data/raw/public/pharma-care/worldbank.json do scripts/fetch_pharma_care.py tải.",
+ "observations": [
+  {
+   "series_id": "beds_per_10k_moh",
+   "entity": "VN",
+   "period": "2020",
+   "frequency": "annual",
+   "value": 30.7,
+   "unit": "giường/10.000 dân",
+   "scope": "cả nước, công lập và tư nhân",
+   "data_definition": "",
+   "source_url": "https://daibieunhandan.vn/kien-tao-nen-y-te-hien-dai-ben-vung-vi-mot-viet-nam-khoe-manh-10405586.html",
+   "source_document": "Báo Đại biểu Nhân dân dẫn Bộ Y tế",
+   "publication_date": "2026-02-01",
+   "opened_at": "2026-12-03",
+   "last_verified": "2026-12-03",
+   "data_status": "actual",
+   "evidence_quote": "Số giường bệnh trên 10.000 dân tăng từ 30,7 giường bệnh năm 2020 lên 34 giường bệnh năm 2024",
+   "note": ""
+  },
+  {
+   "series_id": "beds_per_10k_moh",
+   "entity": "VN",
+   "period": "2024",
+   "frequency": "annual",
+   "value": 34,
+   "unit": "giường/10.000 dân",
+   "scope": "cả nước, công lập và tư nhân",
+   "data_definition": "",
+   "source_url": "https://daibieunhandan.vn/kien-tao-nen-y-te-hien-dai-ben-vung-vi-mot-viet-nam-khoe-manh-10405586.html",
+   "source_document": "Báo Đại biểu Nhân dân dẫn Bộ Y tế",
+   "publication_date": "2026-02-01",
+   "opened_at": "2026-12-03",
+   "last_verified": "2026-12-03",
+   "data_status": "actual",
+   "evidence_quote": "Số giường bệnh trên 10.000 dân tăng từ 30,7 giường bệnh năm 2020 lên 34 giường bệnh năm 2024",
+   "note": ""
+  },
+  {
+   "series_id": "private_bed_share",
+   "entity": "VN",
+   "period": "2024",
+   "frequency": "annual",
+   "value": 6,
+   "unit": "%",
+   "scope": "tỷ trọng giường tư nhân trên tổng giường, \"khoảng\"",
+   "data_definition": "",
+   "source_url": "https://daibieunhandan.vn/kien-tao-nen-y-te-hien-dai-ben-vung-vi-mot-viet-nam-khoe-manh-10405586.html",
+   "source_document": "Báo Đại biểu Nhân dân dẫn Bộ Y tế",
+   "publication_date": "2026-02-01",
+   "opened_at": "2026-12-03",
+   "last_verified": "2026-12-03",
+   "data_status": "actual",
+   "evidence_quote": "trong đó giường bệnh tư nhân chiếm khoảng 6%",
+   "note": "Bài không ghi rõ năm của tỷ trọng; đặt theo bối cảnh số liệu 2024"
+  }
+ ]
+}
