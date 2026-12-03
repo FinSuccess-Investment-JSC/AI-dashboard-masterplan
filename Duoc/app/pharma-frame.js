@@ -40,14 +40,11 @@ const PICT = [
   {k: 'mfg', t: 'Sản xuất dược', goal: 'Nguyên liệu nhập khẩu → sản xuất trong nước → kết quả kinh doanh của nhà sản xuất.', asof: [() => prodAsOf()], items: [
     {raw: '#pharma-production'},
   ]},
-  {k: 'etc', t: 'Kênh bệnh viện & đấu thầu', goal: 'Quỹ BHYT, quy định đấu thầu → cơ cấu trúng thầu theo nhóm → giá trị trúng thầu của doanh nghiệp niêm yết.', asof: [() => tenderAsOf()],
-   kpis: ['spk-tender', 'spk-tender-co', 'spk-tender-fx'], flow: [['in', 'Đầu vào', 'Quỹ BHYT, quy định đấu thầu'], ['prod', 'Sản xuất', 'Cơ cấu trúng thầu nhóm 1–5'], ['out', 'Đầu ra', 'Giá trị trúng thầu theo mã']], items: [
-    {stage: 'in'},
-    {q: 'BHYT chi bao nhiêu và thuốc vào bệnh viện được mua thế nào?', id: 'duoc-q-tender-rule', take: ['.pharma-tender']},
-    {stage: 'prod'},
-    {q: 'Thuốc nội hay thuốc ngoại đang trúng thầu nhiều hơn, ở nhóm nào?', id: 'duoc-q-tender-mix', take: ['duoc-15']},
-    {stage: 'out'},
-    {q: 'Doanh nghiệp niêm yết trúng thầu bao nhiêu mỗi quý?', id: 'duoc-q-tender-co', take: ['duoc-14']},
+  /* 03/12/2026: Pharmaceutical Tender Monitor; nội dung do app/pharma-tender.js dựng vào #pharma-tender (số từ data/pharma-tender.js
+     ← scripts/build_dav_tender_data.py). Thay bảng BHYT/quy định tĩnh và hai chart trúng thầu cũ (duoc-14, duoc-15). */
+  {k: 'etc', t: 'Kênh bệnh viện & đấu thầu', goal: 'Pharmaceutical Tender Monitor: kết quả trúng thầu thuốc tại cơ sở y tế công lập theo nhóm kỹ thuật, nguồn gốc, doanh nghiệp, hoạt chất và đơn giá.', asof: [() => tenderAsOf()],
+   kpis: ['spk-td-total', 'spk-td-vn', 'spk-td-vnshare', 'spk-td-g12', 'spk-td-buy', 'spk-td-prod'], items: [
+    {raw: '#pharma-tender'},
   ]},
   /* 03/12/2026: làm lại thành "Nhà thuốc & dịch vụ y tế": 4.1 Nhu cầu · 4.2 Bán lẻ dược · 4.3 Tiêm chủng · 4.4 Bệnh viện, mỗi mục đi từ quy mô → hiệu suất → doanh thu → lợi nhuận → vốn.
      Nội dung do app/pharma-care.js dựng vào #pharma-care (số từ data/pharma-care.js); bỏ khung Đầu vào–Sản xuất–Đầu ra và chart TNH so kế hoạch (duoc-22). */
@@ -74,7 +71,7 @@ const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) re
   let i = CQ.quarters.length; while (i > 0 && !cs.some(c => c.revenue?.[i - 1] != null && c.gross_profit?.[i - 1] != null)) i--; return i ? 'BCTC ' + CQ.quarters[i - 1] : null; };
 const prodAsOf = () => { const P = window.PHARMA_PRODUCTION; if (!P) return null; const m = id => { const d = P.series?.[id]?.coverage?.to; return d ? 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4) : null; };
   const q = P.financial?.coverage?.to; return ['nhập khẩu nguyên liệu ' + m('import_api'), 'IIP ' + m('iip_yoy'), q ? 'BCTC Q' + q.slice(-1) + '/' + q.slice(0, 4) : null].filter(x => !/null/.test(String(x)) && x).join(' · '); };
-const tenderAsOf = () => { const c = window.PHARMA_EXTRA?.dav_tenders?.coverage; return c?.to ? 'kết quả thầu ' + dmy(c.to) : null; };
+const tenderAsOf = () => { const t = window.PHARMA_TENDER; return t?.decision_date_max ? 'kết quả thầu ' + dmy(t.decision_date_max) : null; };
 const careAsOf = () => { const C = window.PHARMA_CARE; if (!C) return null; const ps = [...C.pharmacy.network, ...C.vaccination.centers].map(r => r.period).filter(p => /^\d{4}Q\d$/.test(p)).sort(), q = ps.at(-1);
   return q ? 'số nhà thuốc, trung tâm tiêm chủng Q' + q.slice(5) + '/' + q.slice(0, 4) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
