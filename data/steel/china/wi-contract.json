@@ -1,0 +1,158 @@
+{
+ "schema": 1,
+ "about": "Các lời gọi WiMCP cho tab Thép Trung Quốc (Thep/ #mt15). Routine Claude gọi lại đúng các lời gọi này, lưu nguyên văn vào data/raw/wi/china-steel/ (thay tệp cùng số thứ tự), rồi chạy PYTHONUTF8=1 python scripts/build_china_steel.py. Không chép tay số.",
+ "calls": [
+  {
+   "raw_file": "001_wi_data_macro_get_values_8c580932.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "196302,196303,196304,196305,196306,196307,196308,196309,196264,249802,196340,196297",
+    "from_time": "2010-01-01",
+    "to_time": "<hôm nay>",
+    "limit": 220
+   }
+  },
+  {
+   "raw_file": "002_wi_data_macro_get_values_fadfcf3f.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "193820,226028,195343,226012",
+    "from_time": "2010-01-01",
+    "to_time": "<hôm nay>",
+    "limit": 220
+   }
+  },
+  {
+   "raw_file": "003_wi_data_macro_get_values_8b685765.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "193968,193967,193969,196970,231304,232970,197245,195101,195471",
+    "from_time": "2012-01-01",
+    "to_time": "<hôm nay>",
+    "limit": 200
+   }
+  },
+  {
+   "raw_file": "004_wi_data_commodity_get_values_a28391d2.json",
+   "tool": "wi_data_commodity",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "203221,73987,203131,203148,74362,74143,74403,203129,203142",
+    "from_time": "2016-01-01",
+    "to_time": "<hôm nay>",
+    "limit": 1000
+   }
+  },
+  {
+   "raw_file": "007_wi_data_industry_supply_and_demand_get_values_9df983eb.json",
+   "tool": "wi_data_industry_supply_and_demand",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "1273179,1273299,1273479,1273575",
+    "from_time": "2010-01-01",
+    "limit": 220
+   }
+  },
+  {
+   "raw_file": "016_wi_data_macro_get_values_d8e6b1ea.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "841641,841648,841655,841662,841676,841683",
+    "from_time": "2015-01-01",
+    "limit": 150
+   }
+  },
+  {
+   "raw_file": "017_wi_data_macro_rank_489fc912.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "rank",
+    "table_id": "317",
+    "hs_code": "7208",
+    "from_time": "2025-10-01",
+    "to_time": "<hôm nay>",
+    "top_n": 15
+   }
+  },
+  {
+   "raw_file": "019_wi_data_macro_rank_9abede59.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "rank",
+    "table_id": "318",
+    "hs_code": "2601",
+    "from_time": "2025-01-01",
+    "to_time": "<hôm nay>",
+    "top_n": 8
+   }
+  },
+  {
+   "raw_file": "020_wi_data_macro_rank_05ba6c8d.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "rank",
+    "table_id": "318",
+    "hs_code": "2701",
+    "from_time": "2025-01-01",
+    "to_time": "<hôm nay>",
+    "top_n": 8
+   }
+  },
+  {
+   "raw_file": "022_wi_data_macro_rank_7b056d00.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "rank",
+    "table_id": "317",
+    "hs_code": "7210",
+    "from_time": "2025-10-01",
+    "to_time": "<hôm nay>",
+    "top_n": 15
+   }
+  },
+  {
+   "raw_file": "025_wi_data_macro_get_values_97c07a4a.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "193944,193943,193945,196954",
+    "from_time": "2012-01-01",
+    "limit": 200
+   }
+  },
+  {
+   "raw_file": "033_wi_data_macro_get_values_57f6a3b7.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "306664,1309882,1329268,306658,1329244,306661",
+    "from_time": "2015-01-01",
+    "limit": 150
+   }
+  },
+  {
+   "raw_file": "040_wi_data_macro_get_values_0a9504a4.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "97252,92755,93005",
+    "from_time": "2015-01-01",
+    "limit": 150
+   }
+  },
+  {
+   "raw_file": "041_wi_data_macro_get_values_f202c65d.json",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "1310278,306717,1329400,306718,306713,1329424",
+    "from_time": "2015-01-01",
+    "limit": 150
+   }
+  }
+ ]
+}
