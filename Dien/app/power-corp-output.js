@@ -19,11 +19,17 @@
     let code = codes[0], metric = 'output', picked = null;
     const bar = el('div', 'pp-ctl pco-co'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Doanh nghiệp');
     const body = el('div', 'pco-body');
-    pane.append(bar, body);
+    // Hai nhóm: Nhiệt điện (POW, PGV) và Thủy điện (Hydropower Generation Monitor, power-hydro-monitor.js)
+    const group = el('div', 'pp-ctl pco-group'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Nhóm doanh nghiệp');
+    const thermal = el('div', 'pco-thermal'), hydro = el('div', 'pco-hydro'); hydro.hidden = true;
+    const setGroup = g => { thermal.hidden = g !== 'thermal'; hydro.hidden = g !== 'hydro'; group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); if (g === 'hydro') window.PowerHydroMonitor?.mount(hydro); window.dispatchEvent(new Event('resize')); };
+    [['thermal', 'Nhiệt điện'], ['hydro', 'Thủy điện']].forEach(([g, tx]) => { const b = el('button', '', tx); b.type = 'button'; b.dataset.g = g; b.setAttribute('aria-pressed', String(g === 'thermal')); b.addEventListener('click', () => setGroup(g)); group.append(b); });
+    pane.append(group, thermal, hydro); thermal.append(bar, body);
     const mkBar = () => { bar.hidden = codes.length < 2; bar.innerHTML = '<span>Doanh nghiệp</span>'; codes.forEach(c => { const b = el('button', '', esc(c)); b.type = 'button'; b.setAttribute('aria-pressed', String(c === code)); b.addEventListener('click', () => { code = c; metric = 'output'; picked = null; mkBar(); paint(); }); bar.append(b); }); };
 
     function paint() {
-      const co = D.companies[code]; body.innerHTML = '';
+      const co0 = D.companies[code], co = {...co0, plants: co0.plants.filter(p => p.type !== 'hydro')};  // nhóm nhiệt điện: phần thủy điện (Buôn Kuốp, VSH…) chuyển sang nhóm Thủy điện
+      body.innerHTML = '';
       const hasQc = !!co.qc; picked = picked || new Set(co.plants.map(p => p.id));
       const tp = [...new Set(co.plants.map(p => TYPE[p.type] || p.type))].join(', ');
       const head = el('div', 'pco-head', `<b>${esc(co.name)}</b><span>${esc(tp)} · ${co.plants.length} nhà máy · ${esc(lab(co.months[0]))} – ${esc(lab(co.months.at(-1)))}</span>`);
@@ -64,6 +70,7 @@
   window.PowerCorpOutput = {mount};
   const CSS = `.pco-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 12px}.pco-head b{font-size:16px}.pco-head span{color:var(--muted,#7a8399);font-size:13px}
 .pco-co{margin:0 0 12px}.pco-co>span{font-size:12px;color:var(--muted,#7a8399);margin-right:4px}.pco-co[hidden],.pco-metric[hidden]{display:none}
+.pco-group{margin:0 0 14px}.pco-group button{font-size:13px;padding:6px 16px}.pco-group button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}.pco-hydro[hidden],.pco-thermal[hidden]{display:none}
 .pco-plants button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}`;
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
 })();

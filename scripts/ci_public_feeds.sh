@@ -76,3 +76,8 @@ python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(date +%Y).cs
 python scripts/build_china_steel.py || true
 # Khuyến nghị CTCK (VNDirect) cho tab Định giá · Consensus của các ngành (03/12/2026); build_sector_consensus.py chạy trong refresh_release.py
 python scripts/fetch_vnd_recommendations.py || true
+# Hydropower Generation Monitor (03/12/2026): mỗi nguồn chạy incremental, gộp vào data/hydro/<nguồn>.json; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
+for src in sbh sba vsh shp sjd pow_hydro others_a others_b; do
+  if [ -f "scripts/hydro/fetch_${src}.py" ]; then HYDRO_NO_RAW=1 timeout 900 python "scripts/hydro/fetch_${src}.py" || true; fi
+done
+python scripts/build_hydro_monitor.py || true
