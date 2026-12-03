@@ -1,51 +1,51 @@
 /* Cây ngành cho thanh điều hướng bên trái (scripts/sector_package/site-sidebar.js). Một nguồn duy nhất cho mọi trang.
    key = khóa route trong site-navigation.js (DashboardSite.href). sub/hash = mở thẳng sub-tab trong trang ngành.
-   soon = ngành chưa có dashboard: hiện mờ, không bấm được. Thêm ngành mới: thêm một dòng ở đây. */
+   icon = tên biểu tượng trong ICONS của site-sidebar.js. soon = ngành chưa có dashboard: hiện mờ, không bấm được. Thêm ngành mới: thêm một dòng ở đây. */
 window.FS_SITE_NAV = {
-  version: '2026-11-30',
+  version: '2026-12-03',
   groups: [
     {title: 'Ngành', items: [
-      {key: 'bank', label: 'Ngân hàng'},
-      {key: 'securities', label: 'Chứng khoán'},
-      {key: 'insurance', label: 'Bảo hiểm'},
-      {key: 'steel', label: 'Thép'},
-      {label: 'Bất động sản', children: [
-        {key: 'realestate', label: 'Dân dụng'},
-        {key: 'industrial', label: 'Khu công nghiệp'}
+      {key: 'bank', label: 'Ngân hàng', icon: 'bank'},
+      {key: 'securities', label: 'Chứng khoán', icon: 'candle'},
+      {key: 'insurance', label: 'Bảo hiểm', icon: 'shield'},
+      {key: 'steel', label: 'Thép', icon: 'beam'},
+      {label: 'Bất động sản', icon: 'building', children: [
+        {key: 'realestate', label: 'Dân dụng', icon: 'home'},
+        {key: 'industrial', label: 'Khu công nghiệp', icon: 'factory'}
       ]},
-      {label: 'Xây dựng - Đầu tư công', children: [
-        {key: 'construction', label: 'Xây dựng'},
-        {key: 'materials', label: 'Vật liệu xây dựng'},
-        {key: 'plastic', label: 'Nhựa'}
+      {label: 'Xây dựng - Đầu tư công', icon: 'crane', children: [
+        {key: 'construction', label: 'Xây dựng', icon: 'hardhat'},
+        {key: 'materials', label: 'Vật liệu xây dựng', icon: 'bricks'},
+        {key: 'plastic', label: 'Nhựa', icon: 'bottle'}
       ]},
-      {key: 'retail', label: 'Bán lẻ'},
-      {key: 'auto', label: 'Ô tô - Xe máy'},
-      {key: 'power', label: 'Điện'},
-      {key: 'oil', label: 'Dầu khí'},
-      {label: 'Vận tải', children: [
-        {key: 'port', label: 'Cảng & kho bãi'},
-        {key: 'shipping', label: 'Vận tải biển'},
-        {key: 'aviation', label: 'Hàng không'}
+      {key: 'retail', label: 'Bán lẻ', icon: 'bag'},
+      {key: 'auto', label: 'Ô tô - Xe máy', icon: 'car'},
+      {key: 'power', label: 'Điện', icon: 'zap'},
+      {key: 'oil', label: 'Dầu khí', icon: 'drop'},
+      {label: 'Vận tải', icon: 'truck', children: [
+        {key: 'port', label: 'Cảng & kho bãi', icon: 'anchor'},
+        {key: 'shipping', label: 'Vận tải biển', icon: 'ship'},
+        {key: 'aviation', label: 'Hàng không', icon: 'plane'}
       ]},
-      {key: 'agri', label: 'Nông nghiệp'},
-      {key: 'rubber', label: 'Cao su'},
-      {key: 'textile', label: 'Dệt may'},
-      {label: 'Thủy sản', children: [
-        {key: 'pangasius', label: 'Cá tra'},
-        {key: 'shrimp', label: 'Tôm'}
+      {key: 'agri', label: 'Nông nghiệp', icon: 'sprout'},
+      {key: 'rubber', label: 'Cao su', icon: 'leaf'},
+      {key: 'textile', label: 'Dệt may', icon: 'shirt'},
+      {label: 'Thủy sản', icon: 'fish', children: [
+        {key: 'pangasius', label: 'Cá tra', icon: 'fish'},
+        {key: 'shrimp', label: 'Tôm', icon: 'shrimp'}
       ]},
-      {label: 'Hóa chất', children: [
-        {key: 'fertilizer', label: 'Phân bón'},
-        {key: 'chloralkali', label: 'Hóa chất'}
+      {label: 'Hóa chất', icon: 'flask', children: [
+        {key: 'fertilizer', label: 'Phân bón', icon: 'sack'},
+        {key: 'chloralkali', label: 'Hóa chất', icon: 'atom'}
       ]},
-      {label: 'Thực phẩm & đồ uống', children: [
-        {key: 'sugar', label: 'Đường'},
-        {key: 'dairy', label: 'Sữa'},
-        {key: 'beer', label: 'Bia'}
+      {label: 'Thực phẩm & đồ uống', icon: 'utensils', children: [
+        {key: 'sugar', label: 'Đường', icon: 'cube'},
+        {key: 'dairy', label: 'Sữa', icon: 'carton'},
+        {key: 'beer', label: 'Bia', icon: 'beer'}
       ]},
-      {key: 'livestock', label: 'Chăn nuôi'},
-      {key: 'pharma', label: 'Dược & y tế'},
-      {key: 'telecom', label: 'Viễn thông'}
+      {key: 'livestock', label: 'Chăn nuôi', icon: 'pig'},
+      {key: 'pharma', label: 'Dược & y tế', icon: 'pill'},
+      {key: 'telecom', label: 'Viễn thông', icon: 'tower'}
     ]}
   ]
 };
