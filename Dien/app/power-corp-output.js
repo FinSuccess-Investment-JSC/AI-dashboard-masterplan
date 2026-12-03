@@ -36,7 +36,12 @@
       const draw = () => {
         const data = metric === 'qc' ? co.qc : co.output;
         const years = [...new Set(co.months.map(m => m.slice(0, 4)))];
-        const series = years.map(y => ({name: y, color: YEAR_COLOR[y] || '#7a8399', values: MONTHS.map((_, k) => {
+        const est = new Set(co.estimated || []);
+        const estMonths = new Set([...est].map(e => +e.slice(5)));
+        const cats = MONTHS.map((m, k) => estMonths.has(k + 1) ? m + '*' : m);  // * = tháng có số ước tính ở ít nhất một năm
+        const series = years.map(y => ({name: y, color: YEAR_COLOR[y] || '#7a8399',
+          conf: MONTHS.map((_, k) => !est.has(`${y}-${String(k + 1).padStart(2, '0')}`)),  // false = số ước tính, vẽ cột nhạt
+          values: MONTHS.map((_, k) => {
           const i = co.months.indexOf(`${y}-${String(k + 1).padStart(2, '0')}`);
           if (i < 0) return null;
           let s = 0, n = 0; co.plants.forEach(p => { if (picked.has(p.id)) { const v = data[p.id][i]; if (fin(v)) { s += v; n++; } } });
@@ -44,9 +49,9 @@
         })}));
         const names = co.plants.filter(p => picked.has(p.id)).map(p => p.name);
         title.textContent = `${metric === 'qc' ? 'Sản lượng Qc' : 'Sản lượng phát'} theo tháng (triệu kWh)`;
-        const model = {key: `pco-${code}-${metric}-${[...picked].sort().join('+')}`, categories: MONTHS, series, unit: 'triệu kWh', digits: 0, stackable: false, native: 'bar', zeroBase: true, aria: `${co.name}: ${title.textContent}. ${names.join(', ')}`};
+        const model = {key: `pco-${code}-${metric}-${[...picked].sort().join('+')}`, categories: cats, series, unit: 'triệu kWh', digits: 0, stackable: false, native: 'bar', zeroBase: true, aria: `${co.name}: ${title.textContent}. ${names.join(', ')}`};
         if (window.ChartTypes) ChartTypes.mount(host, model, () => { host.innerHTML = ChartTypes.render(model, 'bar'); }); else host.textContent = '';
-        note.textContent = 'Nguồn: ' + (co.source || D.source) + (co.estimate_note ? '. ' + co.estimate_note : '');
+        note.textContent = 'Nguồn: ' + (co.source || D.source) + (co.estimate_note ? '. ' + co.estimate_note + ' (cột nhạt, tháng có dấu *)' : '');
       };
       const pills = (box, items, isOn, toggle) => { box.innerHTML = ''; items.forEach(([k, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(isOn(k))); b.addEventListener('click', () => { toggle(k); pills(box, items, isOn, toggle); draw(); }); box.append(b); }); };
       pills(mBox, metrics, k => k === metric, k => { metric = k; });
