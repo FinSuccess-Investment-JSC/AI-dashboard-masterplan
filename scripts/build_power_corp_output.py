@@ -145,10 +145,29 @@ def read_pgv(ir_dir):
                 v = None if v < -2 else max(v, 0.0)  # lệch làm tròn nhỏ coi là 0; âm lớn là số không khớp giữa hai bản tin
             ser.append(v)
         out[code] = ser
+    # Tháng bản tin không công bố riêng (2, 3, 5, 6/2024): chia số lũy kế của hai tháng liền nhau.
+    # Tháng 2–3: Phú Mỹ chia theo lượng khí tiêu thụ từng tháng (bản tin Q1/2024: 90,51 và 198,6 triệu m3), các nhà máy khác chia theo số ngày (29:31).
+    # Tháng 5–6: toàn Tổng công ty tháng 6 đạt 2.176 triệu kWh (bản tin tháng 6/2024), tháng 5 là phần còn lại của lũy kế; mỗi nhà máy chia theo tỷ lệ đó.
+    est = []
+    def split(code, i0, i1, total, w0):
+        i_a, i_b = months.index(i0), months.index(i1)
+        if out[code][i_a] is None and out[code][i_b] is None and total is not None:
+            out[code][i_a] = round(total * w0, 1); out[code][i_b] = round(total * (1 - w0), 1)
+    c3, c4, c6 = cum.get((2024, 3), {}), cum.get((2024, 4), {}), cum.get((2024, 6), {})
+    for code, *_ in PGV_PLANTS:
+        jan = out[code][0]
+        if jan is not None and code in c3:
+            w = 90.51 / (90.51 + 198.6) if code == 'phumy' else 29 / 60
+            split(code, '2024-02', '2024-03', c3[code] - jan, w)
+        if code in c6 and code in c4 and 'tong' in c6 and 'tong' in c4:
+            share6 = 2176 / (c6['tong'] - c4['tong'])
+            split(code, '2024-05', '2024-06', c6[code] - c4[code], 1 - share6)
+    est = ['2024-02', '2024-03', '2024-05', '2024-06']
     last = max(i for i, m in enumerate(months) if any(out[c][i] is not None for c in out))
     months = months[:last + 1]
     plants = [{'id': i, 'name': n, 'type': t, 'color': c} for i, n, t, c in PGV_PLANTS]
-    return {'name': 'EVNGENCO3 (PGV)', 'plants': plants, 'months': months, 'output': {c: out[c][:last + 1] for c in out}, 'qc': None,
+    return {'name': 'EVNGENCO3 (PGV)', 'plants': plants, 'months': months, 'output': {c: out[c][:last + 1] for c in out}, 'qc': None, 'estimated': est,
+            'estimate_note': 'Tháng 2, 3, 5 và 6/2024 là số ước tính từ lũy kế của bản tin (các tháng này không công bố riêng từng nhà máy)',
             'source': 'Bản tin Nhà đầu tư hằng tháng của EVNGENCO3 (PGV); sản lượng tháng theo bản tin; tháng bản tin chỉ có lũy kế thì lấy hiệu số lũy kế'}
 
 
