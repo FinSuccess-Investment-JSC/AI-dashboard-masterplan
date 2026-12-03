@@ -51,3 +51,17 @@
 /* Chừa chỗ cho nút Phóng to · Ghép · Chia sẻ ảnh (.fs-tools) ở góc phải để tiêu đề không bị đè; tiêu đề dài thì xuống dòng. */
 .cn-card>.chart-title{padding-right:320px;white-space:normal;overflow:visible;text-overflow:clip}
 .cn-card>.pw-src.cn-src{text-align:right}
+/* 03/12/2026: HRC Market Monitor (steel-hrc.js) */
+.hrc-uses-row{display:flex;align-items:center;gap:14px;padding:6px 0 4px}
+.hrc-uses-src{flex:0 0 150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:92px;border-radius:12px;background:var(--fs-navy,#1D2678);color:#fff;text-align:center;padding:10px}
+.hrc-uses-src b{font:800 20px/1.1 var(--fs-font)}.hrc-uses-src span{font:500 11px/1.3 var(--fs-font);opacity:.85}
+.hrc-uses-ar{flex:0 0 36px;height:2px;background:var(--fs-navy,#1D2678);position:relative}
+.hrc-uses-ar::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--fs-navy,#1D2678);border-right:0}
+.hrc-uses-grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.hrc-uses-g{border:1px solid var(--fs-line,#dce1e9);border-radius:12px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:4px;min-width:0}
+.hrc-uses-g span{font:700 11px/1 var(--fs-font);color:var(--fs-muted,#596272)}
+.hrc-uses-g b{font:700 13.5px/1.3 var(--fs-font);color:var(--fs-navy,#1D2678)}
+.hrc-uses-g small{font:500 12px/1.4 var(--fs-font);color:#303540}
+.hrc-evtip hr{border:0;border-top:1px solid rgba(255,255,255,.25);margin:6px 0}
+.hrc-evtip{max-width:340px}
+@media (max-width:900px){.hrc-uses-row{flex-direction:column;align-items:stretch}.hrc-uses-src{flex-basis:auto;min-height:0}.hrc-uses-ar{display:none}.hrc-uses-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
