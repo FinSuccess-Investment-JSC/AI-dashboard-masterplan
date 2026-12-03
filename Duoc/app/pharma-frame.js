@@ -22,9 +22,8 @@ const byCanvas = id => $('#' + id)?.closest('.card,.viz-block');
 const GAP = t => `<p class="data-gap of-gap">${t}</p>`;
 const TREE = {
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dược & y tế', intro: '', subs: [
-    {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'API → sản xuất → ETC, OTC → người bệnh', ids: ['duoc-01'], sel: ['.research-roadmap']},
-    {k: 'chain', n: '01', t: 'Chuỗi giá trị theo mô hình', small: 'Sản xuất dược · nhà thuốc · bệnh viện', sel: ['.business-models'], ids: ['duoc-04'], rest: true},
-    {k: 'outlook', n: '02', t: 'Triển vọng', small: 'Vị trí chu kỳ · lịch 12 tháng', ids: ['duoc-02', 'duoc-51']},
+    {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'Nguyên liệu → sản xuất → phân phối → kênh → người dùng', ids: ['duoc-01', 'duoc-bm', 'duoc-gmp']},
+    {k: 'outlook', n: '01', t: 'Triển vọng', small: 'Vị trí chu kỳ · lịch 12 tháng', ids: ['duoc-02', 'duoc-51']},
   ]},
 };
 /* Bức tranh ngành theo khung trang Điện: sub-tab theo phân khúc như Điện chia theo loại nguồn; mỗi sub-tab có ô số,

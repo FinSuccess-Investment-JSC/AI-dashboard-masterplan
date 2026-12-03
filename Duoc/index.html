@@ -37,6 +37,7 @@
 <script src="app/research-layout.js?v=0c990cedf805" defer></script>
 <script src="../data/pharma-policy.js?v=df5a6f599e74" defer></script>
 <script src="app/pharma-policy.js?v=c2e97128bf75" defer></script>
+<script src="app/pharma-eco.js?v=ecojs0000001" defer></script>
 <script src="app/pharma-frame.js?v=699cfd3867a1" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=90a4cea655a1" defer></script>
@@ -79,7 +80,7 @@
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <script src="app/price-ticker.js?v=9869fca8a959" defer></script>
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
-<link rel="stylesheet" href="app/pharma-chain.css?v=423c02868362">
+<link rel="stylesheet" href="app/pharma-eco.css?v=ecocss000001">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/pharma.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="pharma" defer></script>
@@ -139,10 +140,7 @@
       <div class="kpi"><div class="label">Dân số từ 65 tuổi</div><div class="value">—</div><div class="delta"></div><div class="sub">World Bank</div><div id="spk-pop65"></div></div>
     </section>
     <div class="grid two">
-      <div class="card" data-block-id="duoc-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <h3 style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3>
-        <p style="font-size:12.5px;line-height:1.6;margin:0">API nhập → sản xuất → ETC / OTC → người bệnh, BHYT.</p>
-      </div>
+      <div data-block-id="duoc-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot"></div>
       <div class="card" data-block-id="duoc-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
         <p style="font-size:12.5px;line-height:1.65"><mark class="key-phrase">Cầu phòng thủ, tăng đều.</mark> Tiền thuốc bình quân <b>78,3 USD/người</b> (2025, Cục Quản lý Dược); chi KCB BHYT 2025 ước <b>161.628 tỷ đồng, +14,3%</b>; bao phủ BHYT <b>95,1%</b> dân số.</p>
@@ -152,16 +150,13 @@
         <div class="source-note">Nguồn: <a href="https://stockbiz.vn/tin-tuc/cuoc-chien-moi-cua-nganh-duoc/40361759" target="_blank" rel="noopener">Stockbiz – Cục QLD</a> · <a href="https://daibieunhandan.vn/bao-hiem-xa-hoi-viet-nam-no-luc-but-pha-vung-tru-cot-an-sinh-10401248.html" target="_blank" rel="noopener">Đại biểu Nhân dân – BHXH</a> · <a href="https://vcci.com.vn/tin-tuc/nhieu-diem-sang-trong-buc-tranh-ban-nien-2026-cua-nganh-duoc" target="_blank" rel="noopener">VCCI</a></div>
       </div>
     </div>
+    <div data-block-id="duoc-bm" data-update-kind="public" data-cadence="quarterly" data-refresh-status="snapshot"></div>
+    <div data-block-id="duoc-gmp" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot"></div>
     <div class="card sector-valuation" style="margin-top:14px" data-block-id="duoc-03" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">Định giá ngành dược — theo phiên</div>
         <div class="chart-sub">lần · rổ mã theo dõi (VNDirect) · mỗi 5 phiên</div>
         <div id="chSectorVal"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-sector-val"></table></div></details>
-    </div>
-    <div class="card" style="margin-top:14px" data-block-id="duoc-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-      <h3 style="margin-top:0;font-size:13.5px">Doanh nghiệp theo dõi và biến quyết định</h3>
-      <div class="tablewrap"><table><thead><tr><th>Nhóm</th><th>Mã</th><th>Doanh thu đến từ</th><th>Biến quyết định</th></tr></thead><tbody><tr><td><b>Dược phẩm</b></td><td>DHG · IMP · DBD · TRA · DMC · DVN</td><td>Thuốc generic, kháng sinh, thuốc ung thư (DBD), đông dược (TRA); bán qua bệnh viện (ETC) và nhà thuốc (OTC); DVN là tổng công ty nắm cổ phần nhiều doanh nghiệp dược</td><td>Giá API nhập, tỷ giá, nhóm tiêu chí kỹ thuật khi đấu thầu, số đăng ký lưu hành, giá trúng thầu</td></tr><tr><td><b>Dịch vụ y tế</b></td><td>FRT · TNH</td><td>Chuỗi nhà thuốc và tiêm chủng Long Châu (FRT, cùng FPT Shop); bệnh viện tư Thái Nguyên và các bệnh viện mới (TNH)</td><td>Số nhà thuốc, doanh thu/nhà thuốc; lượt khám, công suất giường, thanh toán BHYT</td></tr></tbody></table></div>
-      <div class="source-note">FRT cũng theo dõi ở dashboard Bán lẻ &amp; tiêu dùng. P/E, P/B, vốn hóa cập nhật mỗi phiên; số BCTC chỉ cập nhật khi người dùng yêu cầu.</div>
     </div>
     <div class="pharma-tender">
       <div class="card" data-block-id="duoc-05" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">

@@ -588,5 +588,75 @@
   "quote": "Tổng quy mô giường bệnh toàn hệ thống đạt 750 giường",
   "status": "match",
   "note": ""
+ },
+ {
+  "block": "duoc-01",
+  "claim": "TRA: số vùng trồng dược liệu đạt GACP-WHO",
+  "value": "14",
+  "url": "https://special.nhandan.vn/54-nam-traphaco-ben-bi-doi-moi/index.md",
+  "opened_at": "2026-12-03",
+  "quote": "Đến nay, Traphaco có 14 vùng trồng dược liệu đạt tiêu chuẩn GACP-WHO.",
+  "status": "match",
+  "note": "Nhân Dân 23/11/2026; diện tích không nêu"
+ },
+ {
+  "block": "duoc-01",
+  "claim": "IMP: dây chuyền EU-GMP tại IMP2, IMP3, IMP4",
+  "value": "12",
+  "url": "https://www.imexpharm.com/en-US/news/imexpharm-news/the-generics-manufacturing-industry-seeks-new-growth-drivers",
+  "opened_at": "2026-12-03",
+  "quote": "with 12 lines across its IMP2, IMP3, and IMP4 manufacturing complexes",
+  "status": "match",
+  "note": "Trang IR của Imexpharm 12/02/2026"
+ },
+ {
+  "block": "duoc-01",
+  "claim": "DMC: nhà máy Non-Betalactam 1 đạt EU-GMP",
+  "value": "Non-Betalactam 1",
+  "url": "https://diendandoanhnghiep.vn/domesco-ghi-dau-buoc-tien-moi-khi-nha-may-non-betalactam-1-dat-chuan-eu-gmp-10182618.html",
+  "opened_at": "2026-12-03",
+  "quote": "Việc Nhà máy Non-Betalactam 1 đạt chứng nhận EU-GMP đánh dấu bước tiến quan trọng của DOMESCO",
+  "status": "match",
+  "note": "30/07/2026"
+ },
+ {
+  "block": "duoc-01",
+  "claim": "DHG: nhà máy Betalactam đạt EU-GMP",
+  "value": "Betalactam",
+  "url": "https://znews.vn/dhg-pharma-cong-bo-nha-may-betalactam-dat-tieu-chuan-quoc-te-eu-gmp-post1613649.html",
+  "opened_at": "2026-12-03",
+  "quote": "DHG Pharma chính thức công bố nhà máy Betalactam đạt tiêu chuẩn quốc tế EU GMP",
+  "status": "match",
+  "note": "Công bố 22/12/2025"
+ },
+ {
+  "block": "duoc-01",
+  "claim": "Pharmacity: số cửa hàng cuối 6/2026",
+  "value": "1.118",
+  "url": "https://viettimes.vn/the-tran-giang-co-giua-long-chau-pharmacity-an-khang-tren-thi-truong-duoc-pham-post205148.html",
+  "opened_at": "2026-12-03",
+  "quote": "Tính đến cuối tháng 6, hệ thống đạt 1.118 cửa hàng",
+  "status": "match",
+  "note": "Viettimes 31/08/2026"
+ },
+ {
+  "block": "duoc-01",
+  "claim": "DVN giao dịch UPCoM từ 05/2017",
+  "value": "05/2017",
+  "url": "https://simplize.vn/co-phieu/DVN",
+  "opened_at": "2026-12-03",
+  "quote": "DVN được giao dịch trên thị trường UPCOM từ tháng 05/2017.",
+  "status": "match",
+  "note": "Công ty con CPC1, Codupha, Dược TW3 theo Simplize"
+ },
+ {
+  "block": "duoc-01",
+  "claim": "DBD: dây chuyền thuốc tiêm đạt GMP-WHO",
+  "value": "GMP-WHO",
+  "url": "https://24hmoney.vn/news/dhdcd-bidiphar-ke-hoach-lai-truoc-thue-335-ty-day-manh-phan-phoi-da-kenh-c2a2561603",
+  "opened_at": "2026-12-03",
+  "quote": "Với dây chuyền thuốc tiêm đã đạt chứng nhận GMP-WHO.",
+  "status": "match",
+  "note": "Chỉ đọc qua đoạn trích tìm kiếm"
  }
 ]

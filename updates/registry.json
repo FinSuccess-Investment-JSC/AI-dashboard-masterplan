@@ -1847,7 +1847,6 @@
      "bl-01",
      "bl-90",
      "duoc-01",
-     "duoc-04",
      "duoc-90",
      "sua-01",
      "sua-90",
@@ -5188,6 +5187,16 @@
     "page": "Duoc/index.html",
     "file": "data/pharma-financials.js",
     "blocks": [
+     "duoc-bm",
+     "duoc-bm-bv-capex",
+     "duoc-bm-bv-ebitda",
+     "duoc-bm-bv-tnhrev",
+     "duoc-bm-dong-gmsel",
+     "duoc-bm-dong-rev",
+     "duoc-bm-nt-stores",
+     "duoc-bm-nt-vacc",
+     "duoc-bm-tan-gm",
+     "duoc-bm-tan-rev",
      "duoc-fin-breadth",
      "duoc-fin-capex",
      "duoc-fin-cip",
@@ -8364,7 +8373,10 @@
     "page": "Duoc/index.html",
     "blocks": [
      "duoc-14",
-     "duoc-15"
+     "duoc-15",
+     "duoc-gmp",
+     "duoc-gmp-origin",
+     "duoc-gmp-tender"
     ]
    },
    "gates": [
