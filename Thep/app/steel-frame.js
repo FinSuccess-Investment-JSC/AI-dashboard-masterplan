@@ -73,12 +73,14 @@ const PICT = [
     {q: 'Chênh lệch tôn lạnh − HRC đang nới hay hẹp lại?', id: 'th-q-coat-sp', take: ['th-42']},
     {q: 'Mỹ còn nhập bao nhiêu tôn mạ Việt Nam?', id: 'th-q-us', take: ['th-32']},
   ]},
+  // 03/12/2026: Thép Trung Quốc là tab con của Bức tranh ngành (người dùng chuyển từ tab lớn #mt15); app/steel-china.js dựng vào #th-cn-root khi tab con hiện.
+  {k: 'china', t: 'Thép Trung Quốc', goal: 'Nguyên liệu → sản xuất → tồn kho → tiêu thụ → xuất nhập khẩu của thép Trung Quốc, và phần đi vào Việt Nam.', flow: [], items: [], china: true},
   // 02/12/2026: 05 Chính sách (flow Điện: 3 nhóm → module = câu hỏi + nhận định có số + chart); app/steel-policy.js dựng vào #steel-policy.
   {k: 'policy', t: 'Chính sách', goal: 'Phòng vệ thương mại trong nước, rào cản ở thị trường xuất khẩu, cầu nội địa: chính sách đánh vào doanh thu, biên và sản lượng từng nhóm sản phẩm.', flow: [], items: [{raw: '#steel-policy'}]},
 ];
-const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt15', 'Thép Trung Quốc'], ['mt7', 'Chủ đề nóng']];
+const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 // 28/11/2026: bỏ tab Chính sách (người dùng yêu cầu); link cũ #mt4 về Tổng quan. Thẻ th-50, th-51, th-52 nằm lại trong pane ẩn.
-const ALIAS = {mt3: 'mt2', mt6: 'mt14', mt4: 'mt2'};  // 02/12/2026: #mt4 (Policy cũ) → Bức tranh ngành › 05 Chính sách (?sub=policy)
+const ALIAS = {mt3: 'mt2', mt6: 'mt14', mt4: 'mt2', mt15: 'mt2'};  // 02/12/2026: #mt4 (Policy cũ) → Bức tranh ngành › 05 Chính sách (?sub=policy)
 // Khóa sub-tab cũ theo tab lớn. Tài chính ngành: total/compare (bản 27/11) → fin/companies (tên khóa như Điện ?fin=).
 const SUBALIAS = {mt2: {input: 'all', trade: 'all', flat: 'coat', margin: 'hrc'}, mt14: {total: 'fin', sector: 'fin', compare: 'companies', dn: 'companies'}};
 const subKey = (key, sub) => (SUBALIAS[key] || {})[sub] || sub;
@@ -284,6 +286,7 @@ function buildPicture() {
     const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
     bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#th-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
     if (s.flow.length) p.append(bar);
+    if (s.china) { const host = el('div', 'cn-root'); host.id = 'th-cn-root'; p.append(host); cnHostEl = host; }
     let qn = 0;
     s.items.forEach(it => {
       if (it.raw) { const n = take(it.raw); if (n) p.append(n); return; }
@@ -321,6 +324,7 @@ function open(key, sub, push) {
   if (push && !$(`.majorpane[data-tab="${key}"]`)?.hidden) { const u = new URL(location.href); u.searchParams.set('sub', hit.s.k); u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
   setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
   if (key === 'mt14') setTimeout(finBuild, 30);
+  if (key === 'mt2' && hit.s.k === 'china') setTimeout(cnBuild, 30);
 }
 // Dựng Tài chính ngành › 01 khi chỗ chứa đã hiện (đo đúng chiều rộng chart); mở thẳng ?sub=companies hoặc ?sub=valuation thì đợi tới khi bấm 01.
 let finHostEl = null;
@@ -365,26 +369,21 @@ function financePane() {
   return host;
 }
 
-// 03/12/2026: tab lớn Thép Trung Quốc (#mt15). Nội dung do app/steel-china.js dựng từ data/steel/china/china-steel.js khi tab hiện.
+// 03/12/2026: Thép Trung Quốc (tab con của Bức tranh ngành). Nội dung do app/steel-china.js dựng từ data/steel/china/china-steel.js khi tab con hiện.
 let cnHostEl = null;
 const cnBuild = () => { if (cnHostEl && cnHostEl.offsetParent !== null) window.SteelChina?.build(cnHostEl); };
-function chinaPane() {
-  let p = $('.majorpane[data-tab="mt15"]');
-  if (!p) { p = el('section', 'majorpane'); p.dataset.tab = 'mt15'; p.id = 'pane-mt15'; p.hidden = true; ($('.majorpane[data-tab="mt7"]') || $('.majorpane:last-of-type')).before(p); }
-  const host = el('div', 'cn-root'); host.id = 'th-cn-root';
-  p.replaceChildren(host); cnHostEl = host;
-}
 
 function nav(finHost) {
   const bar = $('.majortabbtn')?.parentElement; if (!bar) return;
   bar.replaceChildren();
   const select = (key, hash) => {
     if (key === 'mt4' && TABS.mt2) open('mt2', 'policy', false);
+    if (key === 'mt15' && TABS.mt2) open('mt2', 'china', false);  // link cũ tab lớn Thép Trung Quốc
     key = ALIAS[key] || key; if (!ROUTES.some(r => r[0] === key)) key = 'mt1';
     $$('.majorpane').forEach(p => { const on = p.dataset.tab === key; p.hidden = !on; p.classList.toggle('active', on); });
     [...bar.children].forEach(b => { const on = b.dataset.tab === key; b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
     if (key === 'mt14') setTimeout(finBuild, 30);  // dựng khi tab và sub-tab 01 hiện để đo đúng chiều rộng chart
-    if (key === 'mt15') setTimeout(cnBuild, 30);   // 03/12/2026: Thép Trung Quốc dựng khi tab hiện (steel-china.js)
+    if (key === 'mt2') setTimeout(cnBuild, 30);   // cnBuild tự bỏ qua khi tab con Thép Trung Quốc đang ẩn
     if (hash) { const u = new URL(location.href); u.searchParams.delete('sub'); /* đổi tab lớn: bỏ sub của tab trước */ u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
     return key;
@@ -399,8 +398,10 @@ function nav(finHost) {
   });
   window.showMajorTab = k => select(k, true);
   window.addEventListener('hashchange', () => select(location.hash.slice(1)));
-  const key = select(location.hash.slice(1) || 'mt1');
-  if (TABS[key]) open(key, new URL(location.href).searchParams.get('sub'));
+  // Link cũ trỏ tab lớn đã thành tab con (#mt4 → Chính sách, #mt15 → Thép Trung Quốc): mở đúng tab con và đổi URL sang ?sub=…#mt2.
+  const h0 = location.hash.slice(1), OLD = {mt4: 'policy', mt15: 'china'};
+  const key = select(h0 || 'mt1');
+  if (TABS[key]) { if (OLD[h0]) open(key, OLD[h0], true); else open(key, new URL(location.href).searchParams.get('sub')); }
   // Link trỏ vào thẻ đã dời: mở đúng tab lớn + sub-tab rồi cuộn tới.
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
@@ -429,7 +430,6 @@ function run() {
   buildTab('mt1');
   buildPicture();
   const finHost = financePane();
-  chinaPane();
   nav(finHost);
   window.dispatchEvent(new Event('steel:frame'));
 }

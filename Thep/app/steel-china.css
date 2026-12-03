@@ -1,6 +1,6 @@
 /* Thép › tab Thép Trung Quốc (#mt15) — steel-china.js. 03/12/2026. */
 .cn-wrap{display:flex;flex-direction:column;gap:22px}
-.cn-flow{position:sticky;top:var(--of-top,64px);z-index:6;display:flex;gap:0;background:var(--fs-page,#F5F6FA);padding:6px 0}
+.cn-flow{position:relative;display:flex;gap:0;background:var(--fs-page,#F5F6FA);padding:6px 0}
 .cn-flow button{flex:1 1 0;position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 18px 6px 26px;border:0;background:#e9ecf6;color:var(--fs-navy,#1D2678);font:600 13px/1.2 var(--fs-font);cursor:pointer;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);transition:background .15s}
 .cn-flow button:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);padding-left:14px}
 .cn-flow button+button{margin-left:-8px}

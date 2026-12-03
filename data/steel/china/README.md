@@ -1,7 +1,7 @@
 # Thép Trung Quốc — báo cáo kỹ thuật (03/12/2026)
 
-Tab lớn **Thép Trung Quốc** (`Thep/#mt15`) trên dashboard ngành Thép. Giao diện: `Thep/app/steel-china.js` + `steel-china.css`;
-tab gắn vào khung ở `Thep/app/steel-frame.js` (ROUTES, `chinaPane()`, dựng khi tab hiện). Dữ liệu: `data/steel/china/china-steel.js`
+Tab con **Thép Trung Quốc** trong Bức tranh ngành (`Thep/?sub=china#mt2`; link cũ `#mt15` tự chuyển tới đây). Giao diện: `Thep/app/steel-china.js` + `steel-china.css`;
+tab con khai báo trong PICT của `Thep/app/steel-frame.js` (khóa `china`, dựng khi tab con hiện). Dữ liệu: `data/steel/china/china-steel.js`
 (`window.STEEL_CN`), dựng bởi `scripts/build_china_steel.py` từ tệp gốc đã lưu, không gõ tay số.
 
 ## Đường dữ liệu
