@@ -30,3 +30,5 @@ data/.bank-update.lock
 # WiMCP results captured by scripts/wi_capture.py (merged then deleted by wi_ingest.py)
 data/raw/wi/.inbox/
 .cache/
+# Hydro Monitor: bản gốc tải về (PDF/HTML, vài GB) chỉ là cache cục bộ
+data/raw/hydro/
