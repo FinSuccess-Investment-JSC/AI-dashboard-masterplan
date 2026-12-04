@@ -32,3 +32,5 @@ data/raw/wi/.inbox/
 .cache/
 # Hydro Monitor: bản gốc tải về (PDF/HTML, vài GB) chỉ là cache cục bộ
 data/raw/hydro/
+# Gas Supply Monitor: PDF bản tin PGV tải bù (cache cục bộ)
+data/raw/gas/
