@@ -209,6 +209,8 @@ T.cum = c => {
   finish({...c, src: srcOf(c.views.flatMap(([m]) => obsOf(m))).concat(c.src || [])}, last);
 };
 // Nhu cầu vận tải (04/12/2026): 6 chart hàng 1–3 do app/aviation-demand.js vẽ (role c1…c6); ở đây chỉ gắn dòng nguồn.
+// Thị phần nội địa theo hãng (04/12/2026): app/aviation-domshare.js vẽ chart + bảng có link tài liệu gốc.
+T.domshare = c => { const r = window.HK_DSH && window.HK_DSH.register(c); if (r) finish({...c}, r.period); };
 T.demand = c => { const r = window.HK_DEM && window.HK_DEM.register(c); if (r) finish({...c}, r.period); };
 // Chuỗi tháng NSO, bật/tắt Sản lượng | So cùng kỳ: c.series [[tên, khóa, màu, 'line'?]].
 T.mseries = c => {

@@ -359,3 +359,8 @@ a.hkx-k.hkx-link:hover{background:#D5EEEF}
 .dem-ctl .rf-tog[disabled]{opacity:.4;cursor:not-allowed}
 .dem-empty{padding:40px 10px;text-align:center}
 @media (min-width:1101px){html.fs-compact #rf-q-carried.pp-panel.pp-q,html.fs-compact #rf-q-port.pp-panel.pp-q{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+/* 2.5 Thị phần nội địa: bảng dữ liệu gốc có link tài liệu */
+.tablewrap:has(#tbl-share){overflow:auto;max-height:420px}
+#tbl-share td,#tbl-share th{white-space:nowrap}#tbl-share td:nth-child(5),#tbl-share td:nth-child(10){white-space:normal;min-width:220px;font-size:12px}
+#tbl-share .ds-grp td{background:#F3F5FB;font-weight:700;color:#252B70}
+#tbl-share a{color:#427C83;text-decoration:underline;text-underline-offset:2px}

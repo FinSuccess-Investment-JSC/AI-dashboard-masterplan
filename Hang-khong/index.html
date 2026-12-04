@@ -13,14 +13,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
-<script src="app/chart-types.js?v=0554924057f9"></script>
+<script src="app/chart-types.js?v=b10f79b51734"></script>
 <script src="../data/daily-data.js?v=1725fb85af49" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/aviation-data.js?v=92fa03309b6f" defer></script>
+<script src="../data/aviation-data.js?v=9ce84957cd8c" defer></script>
 <script src="../data/aviation-manual.js?v=9fd03086b3ee" defer></script>
 <script src="../data/aviation-financials.js?v=f21eaea51c7a" defer></script>
 <script src="app/industry-fin.js?v=3c889c562923" defer></script>
@@ -37,9 +37,10 @@
 <script src="app/sector-visuals.js?v=600d63e56c74" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
 <script src="app/aviation-models.js?v=af0d85fa7dc1" defer></script>
-<script src="app/aviation-demand.js?v=215b0b5a68f8" defer></script>
-<script src="app/aviation-config.js?v=3b48e95731c9" defer></script>
-<script src="app/pkg-dashboard.js?v=3d610c316c74" defer></script>
+<script src="app/aviation-demand.js?v=dba1eaeaafe3" defer></script>
+<script src="app/aviation-domshare.js?v=e1b076939a98" defer></script>
+<script src="app/aviation-config.js?v=fa6dee448c24" defer></script>
+<script src="app/pkg-dashboard.js?v=d3bc2ff9e782" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=8bdc252eb42c" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -73,8 +74,8 @@
 <script src="app/link-twin.js?v=87a83a6b7654" defer></script>
 <script src="app/aviation-map.js?v=c14e4a38859e" defer></script>
 <script src="app/pkg-frame.js?v=85e9ec0dba1f" defer></script>
-<link rel="stylesheet" href="app/pkg-frame.css?v=3518cf52709b">
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261204-hang-khong-nhu-cau-van-tai-2"></script>
+<link rel="stylesheet" href="app/pkg-frame.css?v=892592ef7246">
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261204-hang-khong-thi-phan-noi-dia-2"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -210,9 +211,9 @@
       </div>
       <div class="card" data-block-id="hk-22" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Thị phần nội địa theo hãng</div>
-        <div class="chart-sub">% số khách · 2017–2024 (SHS tổng hợp)</div>
+        <div class="chart-sub">% số lượt khách nội địa · 2017–2025 · báo cáo thường niên (số CAAV)</div>
         <div id="hkShare"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-share"></table></div></details>
+        <details class="dtable"><summary>Chi tiết dữ liệu và nguồn</summary><div class="tablewrap"><table id="tbl-share"></table></div></details>
       </div>
       <div class="card" data-block-id="hk-24" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
         <div class="chart-title">Tàu bay: đăng ký, khai thác và theo hãng</div>
