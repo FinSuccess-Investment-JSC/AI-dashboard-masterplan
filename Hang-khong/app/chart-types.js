@@ -358,7 +358,7 @@
   }
   const isDefault = entry => !entry.zoom && !entry.calc && entry.type === native(entry.model) && !entry.hidden.size && entry.fit === entry.fit0 && !entry.count && !entry.labels && (entry.bw || 1) === 1 && (entry.ymult || 1) === 1;
   const viewState = entry => ({fit: entry.fit, hidden: [...entry.hidden], count: entry.count || 0, labels: !!entry.labels, bw: entry.bw || 1});
-  const restore = (v, model) => ({count: model.time ? (v.count || 0) : 0, labels: v.labels == null ? !!model.labels : !!v.labels, bw: v.bw || 1, ymult: 1});
+  const restore = (v, model) => ({count: model.time ? (v.count || 0) : 0, labels: v.labels == null ? !!model.labels : !!v.labels, bw: v.bw || model.barScale || 1, ymult: 1});
   function choose(model) {
     const want = saved(model.key);
     return want && TYPES.some(([t]) => t === want) && !reason(model, want) ? want : native(model);

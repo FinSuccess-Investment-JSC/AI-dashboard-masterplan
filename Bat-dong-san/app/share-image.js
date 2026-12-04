@@ -1186,6 +1186,8 @@ html.fs-zoom-lock{overflow:hidden}
   function init(){
     const st=el('style');st.textContent=css;document.head.append(st);
     scan();setTimeout(scan,1500);setTimeout(scan,4000);
+    // Tab dựng khi bấm (Tài chính ngành…): quét lại khi DOM đổi
+    if(window.MutationObserver){let t=0;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(scan,700)}).observe(document.body,{childList:true,subtree:true})}
     document.addEventListener('click',()=>setTimeout(()=>{if(picks.size)syncBar()},400));
   }
   window.FinShareImage={scan,open};
