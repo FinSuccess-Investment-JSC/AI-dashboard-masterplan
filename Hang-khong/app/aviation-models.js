@@ -70,7 +70,7 @@ const businessModels = [
       G('Nghĩa vụ thuê tàu trong tương lai', 'Tiền thuê các kỳ sau giao dịch, phần lớn bằng USD; đi vào chi phí thuê tàu.')]},
     costs: COSTS_AIR('Giá Jet A1 nhân mức tiêu hao nhiên liệu, quy đổi theo tỷ giá.', 'Thuê tàu bay (gồm nghĩa vụ thuê sau giao dịch bán và thuê lại) và khấu hao tàu sở hữu; phần lớn gắn với USD.'),
     metrics: [K('LF'), K('FARE'), K('ANCK'), K('UTIL'), K('RASK'), K('CASK'), K('CASKX')],
-    charts: [['#rf-q-sched', 'Lịch bay'], ['#rf-q-fleet', 'Đội tàu'], ['#rf-mt14-sector', 'Doanh thu, biên VJC']]},
+    charts: [['#rf-q-fleet', 'Đội tàu'], ['#rf-mt14-sector', 'Doanh thu, biên VJC']]},
 
   {id: 'acv', tab: 'Khai thác cảng', who: 'ACV',
     revenueStreams: [
@@ -116,12 +116,12 @@ const businessModels = [
       {n: 'Chi phí vận hành tại sân bay', v: 'Gồm phí nhượng quyền trả chủ cảng', d: 'Chi phí hoạt động tại từng sân bay, gồm phí nhượng quyền trả chủ cảng.'}
     ],
     metrics: [
-      {a: 'Chuyến phục vụ', n: 'Số chuyến bay phục vụ', u: 'chuyến', d: 'Số chuyến doanh nghiệp thực tế phục vụ tại mặt đất.', f: 'Tổng chuyến tại sân bay × tỷ lệ chuyến của hãng có hợp đồng', r: 'Sản lượng gốc của doanh thu; phụ thuộc hợp đồng với từng hãng.', href: '#rf-q-sched'},
+      {a: 'Chuyến phục vụ', n: 'Số chuyến bay phục vụ', u: 'chuyến', d: 'Số chuyến doanh nghiệp thực tế phục vụ tại mặt đất.', f: 'Tổng chuyến tại sân bay × tỷ lệ chuyến của hãng có hợp đồng', r: 'Sản lượng gốc của doanh thu; phụ thuộc hợp đồng với từng hãng.'},
       {a: 'Số hãng', n: 'Số hãng hàng không khách hàng', u: 'hãng', d: 'Số hãng bay có hợp đồng phục vụ mặt đất.', f: '—', r: 'Mức tập trung khách hàng quyết định rủi ro khi một hợp đồng mở hoặc đóng.'},
       {a: 'DT/chuyến', n: 'Doanh thu/chuyến', u: 'đồng/chuyến', d: 'Doanh thu dịch vụ bình quân trên mỗi chuyến được phục vụ.', f: 'Doanh thu dịch vụ ÷ số chuyến phục vụ', r: 'Phản ánh đơn giá và cơ cấu gói dịch vụ.'},
       {a: 'Sử dụng thiết bị', n: 'Mức sử dụng thiết bị', u: '%', d: 'Phần thời gian thiết bị hoạt động so với thời gian khả dụng.', f: 'Giờ thiết bị hoạt động ÷ giờ khả dụng', r: 'Quyết định hiệu quả sử dụng vốn thiết bị và khấu hao trên mỗi chuyến.'}
     ],
-    charts: [['#rf-q-sched', 'Lịch bay'], ['#rf-q-svc', 'Doanh thu dịch vụ']]},
+    charts: [['#rf-q-svc', 'Doanh thu dịch vụ']]},
 
   {id: 'cargo', tab: 'Nhà ga hàng hóa', who: 'SCS · NCT',
     revenueStreams: [
@@ -181,7 +181,7 @@ const businessModels = [
       {a: 'DT/suất', n: 'Doanh thu/suất ăn', u: 'đồng/suất', d: 'Doanh thu bình quân mỗi suất ăn.', f: 'Doanh thu ÷ số suất ăn', r: 'Phản ánh đơn giá và cơ cấu hạng suất ăn.'},
       {a: 'NL/suất', n: 'Chi phí nguyên liệu/suất ăn', u: 'đồng/suất', d: 'Chi phí nguyên liệu bình quân mỗi suất ăn.', f: 'Chi phí nguyên liệu ÷ số suất ăn', r: 'Biến chi phí chính của mô hình, theo giá nguyên liệu và định lượng.'}
     ],
-    charts: [['#rf-q-sched', 'Lịch bay']]}
+    charts: []}
 ];
 
 // ----- Dựng HTML -----
@@ -212,7 +212,7 @@ const panelHtml = i => {
   return `<section class="hkx-sec">${sh('01')}Động cơ doanh thu</h5>${m.revenueStreams.map(rowHtml).join('')}${m.strip && m.strip.pos === 'rev' ? stripHtml(m.strip) : ''}</section>
     <section class="hkx-sec">${sh('02')}Cấu trúc chi phí</h5><div class="hkx-costs">${m.costs.map(costHtml).join('')}</div>${profit}</section>
     <section class="hkx-sec">${sh('03')}Chỉ tiêu vận hành</h5><div class="hkx-kpis">${m.metrics.map(kpiHtml).join('')}</div>${m.strip && m.strip.pos === 'end' ? stripHtml(m.strip) : ''}</section>
-    <nav class="hkx-nav"><span>Theo dõi dữ liệu:</span>${m.charts.map(([h, l]) => `<a href="${esc(h)}">${esc(l)} ›</a>`).join('')}</nav>`;
+    ${m.charts.length ? `<nav class="hkx-nav"><span>Theo dõi dữ liệu:</span>${m.charts.map(([h, l]) => `<a href="${esc(h)}">${esc(l)} ›</a>`).join('')}</nav>` : ''}`;
 };
 const html = () => `<div class="hkx" id="hkBizExplorer">
   <div class="hkx-legend" aria-hidden="true"><span class="hkx-v">Sản lượng, vận hành</span><span class="hkx-r">Doanh thu, lợi nhuận</span><span class="hkx-c">Chi phí</span><span class="hkx-g">Biến điều chỉnh, ngoại tệ, giao dịch đặc biệt</span></div>

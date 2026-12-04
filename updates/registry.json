@@ -9804,7 +9804,8 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation-data.js",
     "blocks": [
-     "hk-11",
+     "hk-d1",
+     "hk-d2",
      "hk-13",
      "hk-14",
      "hk-21",
@@ -9883,13 +9884,15 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation/observations.json",
     "blocks": [
-     "hk-10",
-     "hk-12",
-     "hk-15",
-     "hk-20",
      "hk-24",
      "hk-26",
-     "hk-50"
+     "hk-50",
+     "hk-d1",
+     "hk-d2",
+     "hk-d3",
+     "hk-d4",
+     "hk-d5",
+     "hk-d6"
     ]
    },
    "how": "Đọc bài mới trên caa.gov.vn (hoạt động ngành, báo cáo thống kê); thêm dòng vào data/aviation/observations.json (giữ dòng cũ, period_label theo kỳ), rồi python3 scripts/build_aviation_data.py.",
@@ -9916,7 +9919,6 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation/observations.json",
     "blocks": [
-     "hk-22",
      "hk-25",
      "hk-42",
      "hk-43",
@@ -11839,6 +11841,37 @@
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "aviation.domshare",
+   "tier": "C",
+   "title": "Hàng không: thị phần nội địa theo hãng (báo cáo thường niên Vietjet, Vietnam Airlines; số CAAV)",
+   "schedule": {
+    "type": "monthly",
+    "at": "09:00",
+    "days": [
+     28
+    ]
+   },
+   "publication": "Báo cáo thường niên Vietjet, Vietnam Airlines công bố tháng 4–5 hằng năm; Cục Hàng không đăng báo cáo tổng kết cuối năm và báo cáo thị phần tháng",
+   "source": {
+    "name": "BCTN Vietjet, BCTN Vietnam Airlines, Cục Hàng không Việt Nam",
+    "url": "https://ir.vietjetair.com/Home/Menu/bao-cao-thuong-nien"
+   },
+   "where": {
+    "page": "Hang-khong/index.html",
+    "file": "data/aviation/observations.json",
+    "blocks": [
+     "hk-22"
+    ]
+   },
+   "how": "Đọc bảng/biểu đồ thị phần trong BCTN mới (ghi trang PDF), thêm dòng metric dom_share (và dom_share_vna_group) vào data/aviation/observations.json kèm source_page, coverage, note; rồi python3 scripts/build_aviation_data.py (sinh data/aviation/domestic-share.csv).",
+   "gates": [
+    "Ghi số trang tài liệu gốc",
+    "Không gán nguồn CAAV khi chỉ có báo cáo doanh nghiệp dẫn lại",
+    "Ô không có số để trống, không điền 0",
+    "Tổng thị phần mỗi kỳ xấp xỉ 100%"
    ]
   }
  ]
