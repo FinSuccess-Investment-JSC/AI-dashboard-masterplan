@@ -1,0 +1,111 @@
+/* Cá tra · chuỗi giá trị (app/pang-vc.js), 04/12/2026. Lưới 4 cột 22/22/27/29, khe giữa cột chứa đường nối SVG; dưới 1000px khung cuộn ngang.
+   Bảng màu: navy #303B70 · teal #55978E · nuôi trồng #EDF5F2 · xuất khẩu #E4EAF6 · nền #F7F9FC · viền #D8E0EB · chữ #314264 / #78869A. */
+.pvc{--nv:#303B70;--tl:#55978E;--gy:#98A3B6;--farm-bg:#EDF5F2;--exp-bg:#E4EAF6;--bg:#F7F9FC;--bd:#D8E0EB;--tx:#314264;--tx2:#78869A;--card:#fff;
+  position:relative;font-size:12.5px;color:var(--tx);margin-top:6px}
+:root[data-theme=dark] .pvc,html[data-theme=dark] .pvc{--nv:#9FB0F0;--tl:#6fb8ad;--gy:#7b8699;--farm-bg:#16231f;--exp-bg:#1a2036;--bg:#141414;--bd:#2c3140;--tx:#E6EAF5;--tx2:#9aa5ba;--card:#181a20}
+.pvc *{box-sizing:border-box}
+.pvc-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0!important;padding-bottom:2px}
+.pvc-scroll:focus-visible{outline:2px solid var(--tl);outline-offset:2px}
+.pvc-wrap{position:relative;min-width:900px;display:grid;grid-template-columns:minmax(0,22fr) minmax(0,22fr) minmax(0,27fr) minmax(0,29fr);column-gap:clamp(36px,4.4%,56px);row-gap:10px;padding:2px 0 6px}
+.pvc .pvc-scroll .pvc-svg{position:absolute;inset:0;display:block;width:auto;min-width:0;pointer-events:none;overflow:visible;z-index:2;fill:none}
+.pvc-ln{fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,stroke-width .25s}
+.pvc-ln.strong{stroke-width:2.2}
+.pvc-dot{transition:opacity .25s}
+.pvc-h{display:flex;align-items:baseline;gap:8px;padding:0 2px 8px;border-bottom:1px solid var(--bd);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--nv)}
+.pvc-h b{color:var(--tl);font-weight:800;letter-spacing:.02em}
+.pvc-n{position:relative;z-index:1;min-width:0;background:var(--card);border:1px solid var(--bd);border-radius:10px;box-shadow:0 1px 2px rgba(48,59,112,.05);padding:10px 12px;display:flex;flex-direction:column;justify-content:center;gap:5px;outline:none;transition:opacity .25s,box-shadow .25s,border-color .25s}
+.pvc-n:focus-visible{box-shadow:0 0 0 2px var(--tl)}
+.pvc-t{display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;line-height:1.3;color:var(--tx)}
+.pvc-s{font-size:11.5px;line-height:1.45;color:var(--tx2)}
+.pvc .pvc-ic{flex:0 0 17px;width:17px;height:17px;min-width:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pvc .pvc-ic.in,.pvc .pvc-ic.farm{color:var(--tl)}.pvc .pvc-ic.navy{color:var(--nv)}.pvc .pvc-ic.grey{color:var(--tx2)}.pvc .pvc-ic.wht{color:#fff}
+/* 01 Đầu vào */
+.pvc-mini{border-left:3px solid var(--tl)}
+/* 02 Nuôi trồng */
+.pvc-farm{background:var(--farm-bg);border-color:#CFE3DC;justify-content:flex-start;gap:8px;padding:10px 12px 12px}
+:root[data-theme=dark] .pvc-farm{border-color:#27403a}
+.pvc-art{margin:0 -4px;border-radius:8px;background:rgba(255,255,255,.55);padding:4px 6px 0;display:flex;justify-content:center}
+:root[data-theme=dark] .pvc-art{background:rgba(255,255,255,.04)}
+.pvc .pvc-fish{width:100%;min-width:0;max-width:200px;height:auto;display:block}
+.pvc-fish .w{fill:none;stroke:var(--tl);stroke-width:1.4;opacity:.55;stroke-linecap:round}
+.pvc-fish .w2{opacity:.3}
+.pvc-fish .b{fill:var(--tl);opacity:.9}
+.pvc-fish .f{fill:var(--nv);opacity:.7}
+.pvc-fish .l,.pvc-fish .g{fill:none;stroke:var(--nv);stroke-width:1.3;stroke-linecap:round;opacity:.65}
+.pvc-fish .g{stroke:#fff;opacity:.5}
+.pvc-fish .e{fill:#fff}
+.pvc-grp{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:6px}
+.pvc-grp li{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid #D4E6DF;border-radius:8px;padding:7px 9px;font-size:12px;line-height:1.35;font-weight:600}
+:root[data-theme=dark] .pvc-grp li{border-color:#27403a}
+.pvc-trader{background:var(--bg);border-style:dashed;margin-top:18px}
+/* 03 Chế biến: điểm nhấn của sơ đồ */
+.pvc-plant{padding:0;overflow:hidden;border:1.5px solid var(--nv);box-shadow:0 3px 12px rgba(48,59,112,.14);justify-content:flex-start;gap:0}
+.pvc-ph{display:flex;align-items:center;gap:9px;background:var(--nv);color:#fff;padding:12px 14px;font-weight:700;font-size:14px}
+:root[data-theme=dark] .pvc-ph{background:#303B70;color:#fff}
+.pvc-pb{flex:1;display:flex;flex-direction:column;gap:9px;padding:12px 14px 14px}
+.pvc-prod{display:flex;flex-direction:column;gap:5px;border:1px solid var(--bd);border-radius:8px;padding:9px 11px;background:var(--bg)}
+.pvc-prod b{font-size:13px;font-weight:700}
+.pvc-prod1{background:var(--exp-bg);border-color:#CBD5EC}
+:root[data-theme=dark] .pvc-prod1{border-color:#2d3a63}
+.pvc-tag{align-self:flex-start;font-size:10.5px;line-height:1.6;font-weight:600;color:var(--tx2);border:1px solid var(--bd);background:var(--card);border-radius:5px;padding:0 6px}
+.pvc-tag.main{color:var(--nv);border-color:#B9C6E8}
+.pvc-tks{margin-top:auto;display:flex;flex-direction:column;gap:6px;padding-top:10px;border-top:1px solid var(--bd)}
+.pvc-tks em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--tx2)}
+.pvc-tks>span{display:flex;flex-wrap:wrap;gap:6px}
+.pvc .pvc-tk{font-weight:700;font-size:11.5px;line-height:1.6;font-family:inherit;letter-spacing:.03em;color:var(--nv);background:var(--card);border:1px solid #B9C6E8;border-radius:999px;padding:1px 11px;margin:0;min-height:0;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.pvc .pvc-tk:hover,.pvc .pvc-tk:focus-visible{background:var(--nv);color:#fff;border-color:var(--nv);outline:none}
+/* Phụ phẩm: teal nhạt, nhánh ngang từ nhà máy sang vùng đầu ra */
+.pvc-by{background:#E7F2EF;border-color:#C6DFD8;margin-top:16px;gap:8px}
+:root[data-theme=dark] .pvc-by{background:#14231f;border-color:#27403a}
+.pvc-conv{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pvc-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pvc-chips i{font-style:normal;font-size:11.5px;font-weight:600;line-height:1.6;padding:1px 9px;border-radius:999px;background:var(--card);border:1px solid #C6DFD8;color:var(--tx)}
+:root[data-theme=dark] .pvc-chips i{border-color:#27403a}
+.pvc-chips.out i{background:var(--tl);border-color:var(--tl);color:#fff}
+.pvc-arrow{flex:0 0 28px;height:10px;position:relative}
+.pvc-arrow::before{content:"";position:absolute;left:0;right:4px;top:4px;height:1.5px;background:var(--tl)}
+.pvc-arrow::after{content:"";position:absolute;right:0;top:0;border:5px solid transparent;border-left:7px solid var(--tl);border-right:0}
+/* 04 Thị trường */
+.pvc-exp{background:var(--exp-bg);border-color:#C9D4EC;border-width:1.25px;justify-content:flex-start;gap:10px;padding:12px 14px}
+:root[data-theme=dark] .pvc-exp{border-color:#2d3a63}
+.pvc-mk{list-style:none;margin:0;padding:0;display:grid;gap:7px;flex:1;align-content:space-evenly}
+.pvc-mk li{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid #D2DBEF;border-radius:8px;padding:7px 10px;font-weight:600;font-size:12.5px;transition:border-color .2s,background .2s;cursor:default}
+:root[data-theme=dark] .pvc-mk li{border-color:#2d3a63}
+.pvc-mk li:hover{border-color:var(--nv)}
+.pvc-mk i{flex:0 0 28px;font-style:normal;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.04em;line-height:1.7;color:var(--nv);background:var(--exp-bg);border-radius:5px}
+.pvc-dom{background:var(--bg);justify-content:flex-start;gap:7px}
+.pvc-dl{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.pvc-dl li{display:flex;align-items:center;gap:8px;font-size:12px;line-height:1.35;color:var(--tx)}
+.pvc .pvc-dl .pvc-ic{width:15px;height:15px;flex-basis:15px}
+/* Biến số kinh tế: chỉ chữ, chấm nhỏ và khoảng trắng */
+.pvc-vt{margin-top:14px;padding-top:12px;border-top:1px solid var(--bd);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--nv)}
+.pvc-v{min-width:0}
+.pvc-vh{font-size:12.5px;line-height:1.35;color:var(--tx2);margin-bottom:5px}
+.pvc-vh b{color:var(--tx);font-weight:700}
+.pvc-v ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.pvc-v li{position:relative;padding-left:12px;font-size:12px;line-height:1.4;color:var(--tx)}
+.pvc-v li::before{content:"";position:absolute;left:1px;top:.55em;width:4px;height:4px;border-radius:50%;background:var(--tl)}
+.pvc-v:nth-of-type(n) li::before{background:var(--tl)}
+/* Chú giải */
+.pvc-leg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-top:10px;font-size:11.5px;color:var(--tx2)}
+.pvc-leg span{display:inline-flex;align-items:center;gap:6px}
+.pvc-leg i{display:inline-block;width:20px;height:0;border-top:2px solid}
+.pvc-leg i.navy{border-color:var(--nv)}.pvc-leg i.teal{border-color:var(--tl)}.pvc-leg i.grey{border-color:var(--gy)}
+.pvc-leg .hint{margin-left:auto}
+/* Làm nổi khi rê chuột / lấy tiêu điểm */
+.pvc.is-focus .pvc-n:not(.on),.pvc.is-focus .pvc-vt,.pvc.is-focus .pvc-v{opacity:.4}
+.pvc.is-focus .pvc-n.on{box-shadow:0 3px 12px rgba(48,59,112,.16);border-color:var(--nv)}
+.pvc.is-focus .pvc-plant.on{box-shadow:0 4px 16px rgba(48,59,112,.24)}
+.pvc.is-focus .pvc-e:not(.on) .pvc-ln,.pvc.is-focus .pvc-dot{opacity:.15}
+.pvc.is-focus .pvc-e.on .pvc-ln{stroke-width:2.6;opacity:1;stroke-dasharray:7 5;animation:pvc-flow .9s linear infinite}
+.pvc.is-focus .pvc-e.on .pvc-ln.strong{stroke-width:3}
+.pvc.is-focus .pvc-dot.on{opacity:1}
+@keyframes pvc-flow{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){.pvc.is-focus .pvc-e.on .pvc-ln{animation:none;stroke-dasharray:none}.pvc *{transition:none!important}}
+/* Tooltip */
+.pvc-tip{position:absolute;z-index:6;max-width:340px;padding:9px 11px;border-radius:8px;background:#26305f;color:#fff;font-size:12px;line-height:1.45;pointer-events:none;box-shadow:0 6px 18px rgba(24,33,80,.28)}
+.pvc-tip b{font-size:12.5px}
+.pvc-tip .r{margin-top:4px}
+.pvc-tip u{text-decoration:none;font-weight:700;color:#A9DCD2;margin-right:3px}
+.pvc-tip small{color:#b9c3e6;font-size:11px}
+@media (max-width:900px){.pvc-leg .hint{display:none}}
