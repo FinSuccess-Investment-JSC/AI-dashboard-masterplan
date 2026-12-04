@@ -372,8 +372,8 @@
     },
     {
      "product": "NPK",
-     "capacity_kt": 600,
-     "capacity_note": "Suy ra: tổng 600 (gồm Hải Dương 150) + NPK số 4 150 (2018); chưa có số theo site",
+     "capacity_kt": 450,
+     "capacity_note": "Suy ra: công suất NPK cả công ty 600 nghìn tấn/năm (BCTN LAS 2017, tổng sau đầu tư) trừ Xí nghiệp Hải Dương 150 nghìn tấn (đã tính riêng) = 450; tránh cộng trùng. Chưa có số công bố riêng theo site.",
      "source": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf"
     },
     {

@@ -239,7 +239,8 @@ const PIC = {
     // 01/12/2026: bỏ câu "Giá urê, DAP, kali đang cao hay thấp so với năm 2024?" (bản twin pb-n-idx-t) — trùng 1.1 Toàn ngành (pb-c-npk-idx).
     stage(p, 'npk', 'make', 'Sản xuất', 'Sản lượng và công suất NPK');
     output(p, 'npk_output', 'Phân NPK', 'pb-33', 'pb-34', 'pb-35', C.teal);
-    capacity(p, 'pb-n-cap', 'NPK', ['NPK']);
+    // 04/12/2026: 5.4 thành thanh ngang xếp chồng theo doanh nghiệp và nhà máy (app/fert-npkcap.js); hàm capacity() là bản dự phòng.
+    if (!(window.FertNpkCap && FertNpkCap.build(p, {card, panel}))) capacity(p, 'pb-n-cap', 'NPK', ['NPK']);
     stage(p, 'npk', 'out', 'Đầu ra', 'Biên gộp & tồn kho');
     if (window.FertCost) FertCost.render('npkMargin', p);
     finish(p, 5);
