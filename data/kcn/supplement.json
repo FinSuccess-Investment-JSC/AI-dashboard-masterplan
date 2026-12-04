@@ -105,6 +105,14 @@
    "url": "https://assets.cushmanwakefield.com/-/media/cw/marketbeat-pdfs/2026/q3/apac-and-gc/hn-industrial-q3-2026-en.pdf?rev=c905e530b50045ff9c059416318e32cd",
    "checked": "2026-11-12",
    "note": "Bổ sung từ tra cứu web; xem data/kcn/evidence.json"
+  },
+  "HSC_IP_1226": {
+   "what": "HSC Research, Sector Brief – Real Estate Development: IPs 1Q27 tariff decision in focus (01/12/2026)",
+   "cls": "SECONDARY/BROKER",
+   "use": "PUBLISHED",
+   "url": "https://www.hsc.com.vn/",
+   "checked": "2026-12-04",
+   "note": "PDF người dùng gửi, không công khai; lại trích C&W, CBRE, NSO, FIA. Chỉ lấy số liệu, không lấy giá mục tiêu, RNAV, dự phóng lợi nhuận (DASHBOARD_WORKFLOW §45)."
   }
  },
  "rows": [
