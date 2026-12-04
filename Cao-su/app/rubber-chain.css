@@ -53,13 +53,13 @@
 /* dải doanh nghiệp: cùng lưới 5 cột với chuỗi */
 .rc-band{margin-top:16px;padding-top:12px;border-top:1px solid var(--rc-line)}
 .rc-band-h{font:600 11.5px Inter,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--rc-mut);margin-bottom:8px}
-.rc-lanes{display:grid;gap:6px}
+.rc-lanes{display:grid;gap:7px}
 .rc-lane{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:38px}
-.rc-bar{position:relative;display:flex;align-items:center;min-height:24px}
-.rc-bar::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:color-mix(in srgb,var(--rc-nat) 35%,transparent)}
-.rc-bar.tire::before{background:color-mix(in srgb,var(--rc-dist) 35%,transparent)}
-.rc-bar.one::before{display:none}
-.rc-bar .rc-span{display:none}
+/* 04/12/2026: thanh đặc có màu + ghi khoảng công đoạn (vạch xám mảnh cũ trông như thanh trống) */
+.rc-bar{position:relative;display:flex;align-items:center;gap:8px;min-height:30px;padding:3px;border-radius:8px;min-width:0;
+  background:color-mix(in srgb,var(--rc-nat) 12%,var(--rc-bg));border:1px solid color-mix(in srgb,var(--rc-nat) 38%,var(--rc-line))}
+.rc-bar.tire{background:color-mix(in srgb,var(--rc-dist) 12%,var(--rc-bg));border-color:color-mix(in srgb,var(--rc-dist) 38%,var(--rc-line))}
+.rc-bar .rc-span{font-size:11.5px;color:var(--rc-mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .rc-chip{position:relative;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.02em;color:var(--rc-ink);background:var(--rc-bg);border:1px solid var(--rc-line);border-radius:6px;padding:5px 8px;cursor:pointer;transition:border-color 180ms ease,background 180ms ease,color 180ms ease}
 .rc-chip:hover,.rc-chip:focus-visible,.rc-chip.hl{border-color:var(--rc-ext)}
 .rc-chip.sel{background:var(--rc-ink);border-color:var(--rc-ink);color:#fff}
@@ -125,8 +125,7 @@
   .rc-lane{display:contents}
   .rc-bar.tire{order:2}
   .rc-bar{grid-column:1 / -1!important;gap:8px}
-  .rc-bar::before{display:none}
-  .rc-bar .rc-span{display:inline;font-size:11.5px;color:var(--rc-mut)}
+  .rc-bar .rc-span{white-space:normal}
   .rc-flowL{grid-template-columns:1fr;row-gap:10px}
   .rc-lc,.rc-lr > *{grid-column:1!important;grid-row:auto!important}
   .rc-lr > .rc-node.br{margin-top:10px}
