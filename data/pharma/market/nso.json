@@ -396,7 +396,7 @@
   "first": "2019-01",
   "last": "2026-11",
   "n": 95,
-  "last_updated": "2026-12-03"
+  "last_updated": "2026-12-04"
  },
  "iip_pharma_ytd": {
   "series_id": "iip_pharma_ytd",
@@ -787,7 +787,7 @@
   "first": "2019-01",
   "last": "2026-11",
   "n": 93,
-  "last_updated": "2026-12-03"
+  "last_updated": "2026-12-04"
  },
  "cpi_health_yoy": {
   "series_id": "cpi_health_yoy",
@@ -1178,7 +1178,7 @@
   "first": "2019-01",
   "last": "2026-11",
   "n": 93,
-  "last_updated": "2026-12-03"
+  "last_updated": "2026-12-04"
  },
  "cpi_health": {
   "series_id": "cpi_health",
@@ -1585,6 +1585,6 @@
   "first": "2018-01",
   "last": "2026-11",
   "n": 97,
-  "last_updated": "2026-12-03"
+  "last_updated": "2026-12-04"
  }
 }
