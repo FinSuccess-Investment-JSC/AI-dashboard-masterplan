@@ -217,23 +217,9 @@ function chart21() {
   c.seg([['m', 'Tháng'], ['q', 'Quý'], ['y', 'Năm'], ['y0', 'Lũy kế YTD']], 'm', v => { mode = v; draw(); });
   draw(); return c;
 }
-function chart22() {
-  const c = mk({id: 'pb-all-22', q: 'Động lượng nguồn cung và tiêu thụ biểu kiến đang tăng tốc hay chậm lại?', src: `${SRC.nso}; ${SRC.hq}; tự tính`, span: 12,
-    note: 'Bình quân trượt tính trên mức tháng rồi mới so cùng kỳ năm trước, để giảm nhiễu mùa vụ. Biểu hải quan đã nạp thiếu số nhập khẩu T1/2025 (không nội suy), nên đường nhập khẩu và tiêu thụ biểu kiến bị đứt ở các kỳ có chứa tháng này: 12 tháng liền sau T1/2025 với bình quân trượt 12 tháng, và T1/2025 cùng T1/2026 với số tháng.'});
-  let ma = 12;
-  const draw = () => {
-    const f = m => yoyMap(ma > 1 ? maOf(m, ma) : m), ks = months(ma === 12 ? '2021-12' : '2020-01', LM), set = [['Sản xuất (urê + NPK)', PROD, C.prod], ['Nhập khẩu', IM, C.imp], ['Xuất khẩu', EX, C.exp], ['Tiêu thụ biểu kiến', CONS, C.cons]];
-    const vs = set.map(([n, m, col]) => { const y = f(m); return {n, c: col, v: ks.map(k => y[k] ?? null), w: n.startsWith('Tiêu') ? 2.4 : 1.6, dash: n.startsWith('Tiêu') ? '' : ''}; });
-    c.chart({cats: ks.map(mL), lines: vs, unit: '%', d: 0, zero: true, h: 280, aria: 'Tăng trưởng YoY cung cầu', every: 6, fmt: v => nf(v, 0) + '%', noUnitTip: true,
-      refs: []});
-    const k = LM; c.ins(`${mL(k)} (${ma === 1 ? 'số tháng' : 'bình quân trượt ' + ma + ' tháng'}): sản xuất ${sg(vs[0].v.at(-1))}%, nhập khẩu ${sg(vs[1].v.at(-1))}%, xuất khẩu ${sg(vs[2].v.at(-1))}%, tiêu thụ biểu kiến ${sg(vs[3].v.at(-1))}% so cùng kỳ.`);
-    c.sub(`% so cùng kỳ năm trước · kỳ mới nhất ${mL(LM)}`);
-  };
-  c.seg([[12, 'Bình quân trượt 12 tháng'], [3, 'Bình quân trượt 3 tháng'], [1, 'Số tháng (nhiễu)']], '12', v => { ma = +v; draw(); }); draw(); return c;
-}
 function section2() {
   const p = panel('02', 'Cân đối cung cầu', 'Thị trường đang mở rộng hay thu hẹp, tăng trưởng đến từ đâu, phụ thuộc nguồn cung bên ngoài tới mức nào.');
-  p.append(grid(chart21(), chart22()));
+  p.append(grid(chart21()));
   return p;
 }
 
