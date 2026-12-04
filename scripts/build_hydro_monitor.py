@@ -26,10 +26,10 @@ COMPANIES = [
     ('VPD', 'Phát triển Điện lực Việt Nam (VPD)', 'others_a', ['vpd-khe-bo', 'vpd-bac-binh', 'vpd-nam-ma']),
     ('AVC', 'Thủy điện A Vương (AVC)', 'others_a', ['avc-a-vuong']),
     ('DRL', 'Thủy điện Hạ Long – Đrây H\'Linh 2 (DRL)', 'others_b', ['drl-dray-hlinh-2']),
-    ('TDB', 'Thủy điện Định Bình (TDB)', 'others_b', ['tdb-dinh-binh']),
 ]
 # Doanh nghiệp có dữ liệu nhưng không hiện ở bộ lọc: số của VSH đã nằm trong dòng "Công ty liên kết (VSH, TBC, S3A)" PGV công bố gộp (03/12/2026, theo yêu cầu người dùng)
 HIDDEN = {'VSH'}
+# TDB (Định Bình) bỏ khỏi Monitor 04/12/2026 theo yêu cầu người dùng: chuỗi quý/tháng rời rạc, nhiều điểm nghi sai (xem issues trong data/hydro/others_b.json); dữ liệu gốc vẫn giữ trong others_b.json
 SKIP_STATUS = {'plan'}
 RANK = {'actual': 0, 'calculated_from_cumulative': 1, 'provisional': 2}
 
@@ -75,6 +75,28 @@ def series_of(gen_rows, pid, kind=None):
     for d in (m, q, y):
         for k in d:
             d[k] = d[k][:2]
+    # Tháng không có bài công bố riêng nhưng có số lũy kế công bố của hai mốc liền kề cùng năm: suy ra, gắn cờ 2 (suy từ lũy kế).
+    # Tháng k = lũy kế(k+1) − lũy kế(k−1) − tháng(k+1); tháng 12 = số năm − lũy kế(11). Chỉ làm khi đủ số gốc, kết quả phải hợp lý (>= 0).
+    ytd = {r['period_start'][:7]: r['ytd_gwh'] for r in gen_rows if r['plant_id'] == pid and r['frequency'] == 'month' and r.get('ytd_gwh') is not None and (not kind or r.get('kind') == kind)}
+    prm = lambda k: f'{int(k[:4]) - 1}-12' if k[5:] == '01' else f"{k[:4]}-{int(k[5:]) - 1:02d}"
+    nxt = lambda k: f"{k[:4]}-{int(k[5:]) + 1:02d}"
+    if m:
+        first, last = min(m), max(m)
+        cur = first
+        while cur < last:
+            cur = f"{int(cur[:4]) + (int(cur[5:]) // 12)}-{(int(cur[5:]) % 12) + 1:02d}"
+            if cur in m:
+                continue
+            mo = int(cur[5:])
+            v = None
+            if mo == 1:
+                continue
+            if mo < 12 and nxt(cur) in m and nxt(cur) in ytd and prm(cur) in ytd:
+                v = ytd[nxt(cur)] - ytd[prm(cur)] - m[nxt(cur)][0]
+            elif mo == 12 and cur[:4] in y and prm(cur) in ytd:
+                v = y[cur[:4]][0] - ytd[prm(cur)]
+            if v is not None and -0.02 <= v:
+                m[cur] = [round(max(v, 0), 3), 2]
     # quý/năm cộng từ tháng chỉ khi đủ tháng và mọi tháng đều là số công bố đủ kỳ
     for k in {f"{mm[:4]}Q{(int(mm[5:7]) - 1) // 3 + 1}" for mm in m}:
         if k in q:
