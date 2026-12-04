@@ -85,24 +85,9 @@
     });
   }
 
-  /* Bia (04/12/2026): gộp line chart "Sản lượng bia sản xuất (triệu lít)" vào thẻ tăng trưởng, cùng 24 tháng với bảng bên dưới. */
-  function volLine(rows, months) {
-    const s = rows.find(r => r.id === 'beer_output'); if (!s || document.body.dataset.pkg !== 'beer') return '';
-    const pts = months.map(m => { const p = s.pts.find(x => x[0] === m); return p ? p[1] : null; });
-    const ok = pts.filter(v => v != null); if (ok.length < 3) return '';
-    const W = 900, H = 170, L = 38, R = 14, T = 18, B = 26, hi = Math.ceil(Math.max(...ok) / 50) * 50, lo = Math.floor(Math.min(...ok) / 50) * 50;
-    const X = i => L + (W - L - R) * i / (months.length - 1), Y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
-    const d = pts.map((v, i) => v == null ? '' : `${pts.slice(0, i).some(x => x != null) && pts[i - 1] != null ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join('');
-    const grid = [lo, (lo + hi) / 2, hi].map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e7f0"/><text x="${L - 6}" y="${Y(v) + 3}" text-anchor="end" font-size="10" fill="#7a8399">${nf(v, 0)}</text>`).join('');
-    const xs = months.map((m, i) => i % 3 === 0 || i === months.length - 1 ? `<text x="${X(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="#7a8399">${mlabel(m)}</text>` : '').join('');
-    const dots = pts.map((v, i) => v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="${i === pts.length - 1 ? 4 : 2.2}" fill="#c98a00"><title>${mlabel(months[i])}: ${nf(v, 0)} triệu lít</title></circle>`).join('');
-    const last = pts.length - 1;
-    return `<div class="fsv-vol"><div class="fsv-vol-t">Sản lượng bia sản xuất <span>(triệu lít)</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sản lượng bia sản xuất theo tháng, triệu lít" style="width:100%;height:auto;display:block">${grid}${xs}<path d="${d}" fill="none" stroke="#c98a00" stroke-width="2.2" stroke-linejoin="round"/>${dots}${pts[last] != null ? `<text x="${X(last) - 8}" y="${Y(pts[last]) - 9}" text-anchor="end" font-size="11" font-weight="700" fill="#8a5a00">${nf(pts[last], 0)}</text>` : ''}</svg></div>`;
-  }
-
   /* ---------- 3. Heatmap tăng trưởng YoY ---------- */
   function heatmap() {
-    const pane = document.getElementById('pane-mt2'); if (!pane || pane.querySelector('.fsv-heat')) return;
+    const pane = document.getElementById('pane-mt2'); if (!pane || document.querySelector('.fsv-heat')) return;
     // 27/11/2026: mỗi ngành chỉ giữ hàng hóa/chỉ tiêu tác động trực tiếp tới ngành (dữ liệu dùng chung RETAIL_PUBLIC cho Bán lẻ, Sữa, Bia, Ô tô).
     const KEEP = {dairy: ['smp', 'wmp', 'milk_output', 'milkpowder_output'], beer: ['beer_output'], auto: ['car_output', 'moto_output', 'car_import'],
       retail: ['retail_total', 'retail_goods', 'tourists', 'gold_sjc', 'palm_oil', 'soymeal', 'corn']};
@@ -121,8 +106,10 @@
     const card = document.createElement('section'); card.className = 'card fsv-heat';
     card.innerHTML = `<div class="chart-title">Tăng trưởng so với cùng kỳ theo tháng (%)</div>
       <p class="fsv-note">Mỗi ô = tháng đó so với cùng tháng năm trước, tính từ chuỗi gốc trên trang. Xanh tăng, đỏ giảm; đậm hơn khi thay đổi lớn hơn.</p>
-      ${volLine(rows, months)}
       <div class="fsv-heat-wrap" data-no-fold><table><thead><tr><th></th>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+    // Bia (04/12/2026): bảng tăng trưởng gộp vào thẻ "Sản lượng bia sản xuất (triệu lít)", dưới biểu đồ cột, không tạo thẻ riêng.
+    const bh = document.body.dataset.pkg === 'beer' ? document.getElementById('chBeer') : null;
+    if (bh) { card.className = 'fsv-heat fsv-inline'; (bh.closest('.card') ? bh : null)?.after(card); if (card.isConnected) return; }
     const anchor = pane.querySelector('.grid.kpis');
     anchor ? anchor.after(card) : pane.prepend(card);
   }
