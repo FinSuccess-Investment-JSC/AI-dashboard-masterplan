@@ -11,7 +11,7 @@
   const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const PAL = ['#1D2678', '#2E8B8B', '#C98A00', '#861C52', '#6171C5', '#B8443A', '#7FB7B7', '#E0A526', '#4B6BC9', '#9A5BA5', '#5E7D3A', '#A0784B'];
   const KIND = {generated: 'sản lượng phát', commercial: 'sản lượng thương phẩm'};
-  const SRC_NAME = {SBH: 'SBH', VSH: 'VSH', SHP: 'SHP', SBA: 'SBA', SJD: 'SJD', POW: 'PV Power', DRL: 'DRL', TDB: 'TDB', PGV: 'EVNGENCO3'};
+  const SRC_NAME = {REE: 'REE', SBH: 'SBH', VSH: 'VSH', SHP: 'SHP', SBA: 'SBA', SJD: 'SJD', POW: 'PV Power', DRL: 'DRL', TDB: 'TDB', PGV: 'EVNGENCO3'};
 
   const MONTH_DAYS = (y, m) => new Date(y, m, 0).getDate();
   const pl = id => D.plants[id];
@@ -32,7 +32,8 @@
   COS.forEach(c => { c.grp = finest(c); });
   const GRP = {m: ['Số liệu tháng', ['m', 'q', 'y'], 24], q: ['Số liệu quý', ['q', 'y'], 16], y: ['Số liệu năm', ['y'], 0]};
   const grpCos = g => COS.filter(c => c.grp === g);
-  const st = {grp: 'm', co: new Set(grpCos('m').map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
+  const grpMain = g => grpCos(g).filter(c => !c.overlap);  // "Toàn bộ nhóm" không gồm doanh nghiệp trùng phạm vi với doanh nghiệp khác (REE)
+  const st = {grp: 'm', co: new Set(grpMain('m').map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
      freq: 'm', n: 24, c1: 'abs', c2: 'abs', c4: 'yoy', c8: null, qcDiff: false, hy: null, hyN: 180, planYear: null};
   let host, charts = [];
   const sel = () => COS.filter(c => st.co.has(c.code));
@@ -287,12 +288,12 @@
     destroy(); host.innerHTML = '';
     const cos = grpCos(st.grp), bar = el('div', 'phm-filter');
     const rowG = el('div', 'phm-row'); rowG.append(el('span', 'phm-l', 'Nhóm dữ liệu'));
-    rowG.append(pills(Object.keys(GRP).filter(g => grpCos(g).length).map(g => [g, GRP[g][0]]), k => k === st.grp, k => { st.grp = k; st.co = new Set(grpCos(k).map(c => c.code)); st.off = new Set(OFF0); st.freq = GRP[k][1][0]; st.n = GRP[k][2]; st.hy = null; st.planYear = null; }, 'Nhóm dữ liệu')); bar.append(rowG);
+    rowG.append(pills(Object.keys(GRP).filter(g => grpCos(g).length).map(g => [g, GRP[g][0]]), k => k === st.grp, k => { st.grp = k; st.co = new Set(grpMain(k).map(c => c.code)); st.off = new Set(OFF0); st.freq = GRP[k][1][0]; st.n = GRP[k][2]; st.hy = null; st.planYear = null; }, 'Nhóm dữ liệu')); bar.append(rowG);
     const row1 = el('div', 'phm-row'); row1.append(el('span', 'phm-l', 'Doanh nghiệp'));
-    const all = cos.every(c => st.co.has(c.code));
+    const main = cos.filter(c => !c.overlap), all = main.every(c => st.co.has(c.code)) && !cos.some(c => c.overlap && st.co.has(c.code));
     const mkp = (t, on, fn) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); paint(); }); return b; };
-    const g1 = el('div', 'phm-pills'); g1.append(mkp('Toàn bộ nhóm', all, () => { cos.forEach(c => st.co.add(c.code)); st.off.clear(); OFF0.forEach(p => st.off.add(p)); }));
-    cos.forEach(c => g1.append(mkp(c.code, !all && st.co.has(c.code), () => { if (all) { st.co.clear(); } st.co.has(c.code) && !all ? (st.co.size > 1 && st.co.delete(c.code)) : st.co.add(c.code); st.off.clear(); st.off.add('pow-nam-non'); if (!(st.co.size === 1 && st.co.has('PGV'))) st.off.add('pgv-lienket'); })));
+    const g1 = el('div', 'phm-pills'); g1.append(mkp('Toàn bộ nhóm', all, () => { st.co = new Set(main.map(c => c.code)); st.off.clear(); OFF0.forEach(p => st.off.add(p)); }));
+    cos.forEach(c => g1.append(mkp(c.code, !all && st.co.has(c.code), () => { if (all || c.overlap || cos.some(x => x.overlap && st.co.has(x.code))) { st.co.clear(); } st.co.has(c.code) && !all ? (st.co.size > 1 && st.co.delete(c.code)) : st.co.add(c.code); st.off.clear(); st.off.add('pow-nam-non'); if (!(st.co.size === 1 && st.co.has('PGV'))) st.off.add('pgv-lienket'); })));
     row1.append(g1); bar.append(row1);
     const row2 = el('div', 'phm-row'); row2.append(el('span', 'phm-l', 'Nhà máy'));
     const g2 = el('div', 'phm-pills'); sel().forEach(c => c.plants.forEach(p => g2.append(mkp(pl(p).name, !st.off.has(p), () => { st.off.has(p) ? st.off.delete(p) : (selPlants().length > 1 && st.off.add(p)); })))); if (sel().length <= 3) { row2.append(g2); bar.append(row2); }
@@ -306,6 +307,7 @@
     const cards = []; [chart1, chart2, chart3, chart4, chart5, chart6, chart7, chart8, chart9].forEach(f => { try { f(cards); } catch (e) { console.error('[hydro-monitor]', f.name, e); } });
     const grid = el('div', 'phm-grid'); cards.forEach(c => grid.append(c)); host.append(grid);
     if (st.co.has('TBC') && window.PowerTbc) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'TBC · Thác Bà 1 — dữ liệu quý')); const w = el('div'); box.append(w); host.append(box); window.PowerTbc.mount(w); }
+    if (st.co.has('REE') && window.PowerRee) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'REE · danh mục thủy điện')); const w = el('div'); box.append(w); host.append(box); window.PowerRee.mountHydro(w); }
     if (st.co.has('CHP') && window.PowerChp) { const box = el('div', 'phm-chp'); box.append(el('h3', 'phm-h3', 'CHP · A Lưới — dữ liệu vận hành chi tiết')); const w = el('div'); box.append(w); host.append(box); window.PowerChp.mount(w, 'chp-a-luoi'); }
     host.append(el('p', 'phm-foot', `Dữ liệu cập nhật đến ${esc((D.as_of || '').split('-').reverse().join('/'))}. Phạm vi là các doanh nghiệp trong bộ theo dõi (${COS.map(c => c.code).join(', ')}), không phải toàn ngành thủy điện. ${esc(D.notes?.PGV || '')}`));
   }

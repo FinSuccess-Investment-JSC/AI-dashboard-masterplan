@@ -211,6 +211,16 @@ def main():
         out['series'][pid] = {'m': {}, 'q': dict(sorted(q.items())), 'y': {}}
         out['companies'].append({'code': 'TBC', 'name': 'Thủy điện Thác Bà (TBC)', 'plants': [pid], 'last': '2026-09-30'})
         last = max(last, '2026-09-30')
+    # REE: sản lượng mảng thủy điện (số 100% nhà máy trong danh mục, trùng với VSH, TBC, SBH, CHP, TMP, SHP...) từ model của người dùng; không cộng với các doanh nghiệp đó (overlap)
+    ree = load('ree')
+    if ree:
+        pid = 'ree-hydro'
+        qh = {p[:4] + 'Q' + p[5]: [v['value'], 2] for p, v in ree['quarter_calculated'].get('hydro', {}).items()}
+        yh = {y: [v['value'], 0] for y, v in ree['annual'].get('hydro', {}).items()}
+        out['plants'][pid] = {'name': 'REE – thủy điện (số 100% nhà máy)', 'cap': None, 'kind': 'generated', 'company': 'REE'}
+        out['series'][pid] = {'m': {}, 'q': dict(sorted(qh.items())), 'y': dict(sorted(yh.items()))}
+        out['companies'].append({'code': 'REE', 'name': 'REE – danh mục thủy điện (số 100% nhà máy)', 'plants': [pid], 'last': '2026-09-30', 'overlap': True})
+        last = max(last, '2026-09-30')
     # PGV: phần thủy điện của PGV (Buôn Kuốp, công ty liên kết VSH/TBC/S3A) chuyển sang nhóm thủy điện
     pg = ROOT / 'data' / 'power-corp-output.json'
     if pg.exists():
