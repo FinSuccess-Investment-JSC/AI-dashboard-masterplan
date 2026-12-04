@@ -558,9 +558,10 @@ html.fs-zoom-lock{overflow:hidden}
   const AUTOC={wide:[1,2,3,2,3,3],tall:[1,1,2,2,2,2]};
   function colsFor(n,ratio){const c=state.cols;return c&&c!=='auto'?Math.max(1,Math.min(+c,n)):AUTOC[ratio][Math.max(0,Math.min(5,n-1))]}
   const hasGrow=()=>state.shapes.some(s=>s.t==='grow');
+  function ratio0(){return state&&state.ratio}
   function needSnap(){
     const ch=state.items.filter(i=>i.card);
-    return ch.length>1||state.items.some(i=>!i.card)||!!state.forceSnap||hasGrow()||state.rng!=='cur'||ch.some(i=>i.ed&&((i.ed.mode&&i.ed.mode!=='global')||i.ed.type));
+    return ch.length>1||(ratio0()!=='fit'&&ch.length>0&&ch.every(i=>mainChart(i.card)))||state.items.some(i=>!i.card)||!!state.forceSnap||hasGrow()||state.rng!=='cur'||ch.some(i=>i.ed&&((i.ed.mode&&i.ed.mode!=='global')||i.ed.type));
   }
   /* ---------- Nhận định có định dạng (04/12/2026, theo Vĩ mô): **đậm**, *nghiêng*, __gạch chân__, ==tô màu==, dòng "- " = gạch đầu dòng ---------- */
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -739,8 +740,8 @@ html.fs-zoom-lock{overflow:hidden}
   // Ghép nhiều chart / khối nhận định trực tiếp trong khung ảnh: mỗi chart vẽ lại đúng ô lưới nên không chừa viền trắng.
   async function composeSnap(ratio,p,opts){
     const R=RATIOS[ratio],W=R.w,H=R.h,fk=ratio==='tall'?1.2:1,K=W/1280,u=K*fk,zs=K*(ratio==='tall'?1.7:1);
-    const lg=await loadLogo(),pad=Math.round(30*K),barH=Math.round(5*K),logoH=Math.round(34*K),logoW=lg?Math.round(logoH*lg.width/lg.height):Math.round(logoH*3.4);
-    const hdrH=Math.round(logoH+pad*0.9),srcF=Math.round(10.5*u),titleF=Math.round(15*u),noteF=Math.round(12.5*u),msgF=Math.round(24*u),textF=Math.round(15*u);
+    const lg=await loadLogo(),pad=Math.round((state.items.filter(i=>i.card).length===1?24:30)*K),barH=Math.round(5*K),logoH=Math.round(34*K),logoW=lg?Math.round(logoH*lg.width/lg.height):Math.round(logoH*3.4);
+    const hdrH=Math.round(logoH+pad*0.9),srcF=Math.round(10.5*u),titleF=Math.round((state.items.filter(i=>i.card).length===1?26:15)*u),noteF=Math.round(12.5*u),msgF=Math.round(24*u),textF=Math.round(15*u);
     const innerW=W-2*pad,gap=Math.round(pad*0.6),cgap=Math.round(pad*0.7);
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),tmp=document.createElement('canvas').getContext('2d');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
