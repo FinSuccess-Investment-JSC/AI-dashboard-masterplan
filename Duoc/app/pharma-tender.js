@@ -40,7 +40,7 @@ css.textContent = `#pharma-tender{display:block}#pharma-tender .pm-row{display:g
 #pharma-tender .pm-sub{font:700 13px Inter,sans-serif;color:#1F2A5C;margin:0 0 6px}
 #pharma-tender .pm-search{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 10px}#pharma-tender .pm-search input{flex:1 1 280px;border:1px solid #D5DAEC;border-radius:8px;padding:7px 10px;font:13px Inter,sans-serif;color:#1F2A5C}
 #pharma-tender .pm-hits{display:flex;flex-direction:column;gap:2px;max-height:230px;overflow:auto;border:1px solid #E6E9F2;border-radius:8px;margin-bottom:10px}
-#pharma-tender .pm-hit{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 100px 60px;gap:8px;padding:6px 10px;font:12px Inter,sans-serif;color:#1F2A5C;cursor:pointer;border:0;background:#fff;text-align:left}
+#pharma-tender .pm-hit{flex:0 0 auto;min-height:30px;display:grid;align-items:center;grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 100px 60px;gap:8px;padding:6px 10px;font:12px Inter,sans-serif;color:#1F2A5C;cursor:pointer;border:0;background:#fff;text-align:left}
 #pharma-tender .pm-hit:hover,#pharma-tender .pm-hit[aria-pressed="true"]{background:#EEF1FD}#pharma-tender .pm-hit span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #pharma-tender .pm-box svg{display:block;width:100%;height:auto}
 @media (max-width:900px){#pharma-tender .pm-row,#pharma-tender .pm-ex{grid-template-columns:minmax(0,1fr)}#pharma-tender .pm-hit{grid-template-columns:1fr 1fr}}`;
