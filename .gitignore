@@ -32,3 +32,4 @@ data/raw/wi/.inbox/
 .cache/
 # Hydro Monitor: bản gốc tải về (PDF/HTML, vài GB) chỉ là cache cục bộ
 data/raw/hydro/
+fdp-export/
