@@ -5,10 +5,10 @@
   data/<ngành>-financials.json        → dim_sector_company, fact_sector_fs (BCTC từng DN theo quý + LCTT năm)
   data/*-public-data.json (+ shipping-daily) → dim_sector_series, fact_sector_series (chuỗi vĩ mô/hàng hóa/ngành)
   data/company-valuation.json          → fact_company_valuation (giá, P/E, P/B, vốn hóa theo phiên)
-Mặc định KHÔNG xuất chuỗi lấy từ Wi (wi_filled, via Wi) và file *-wi-*.json; --include-wi để xuất kèm cờ.
+Chuỗi lấy qua Wi (wi_filled, khối via WiData) được xuất kèm cờ via_wi = true (người dùng chốt 04/12/2026); --exclude-wi để bỏ.
 Ghi CSV + catalog.json + schema.sql (schema fdp_sector) vào fdp-export/sector/.
 
-  python3 scripts/export_fdp.py [--out DIR] [--include-wi]
+  python3 scripts/export_fdp.py [--out DIR] [--exclude-wi]
 """
 import argparse, csv, glob, hashlib, json, re
 from datetime import datetime, timezone
@@ -82,7 +82,7 @@ def sector_of(path, suffix):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--out', default=str(ROOT / 'fdp-export' / 'sector'))
-    ap.add_argument('--include-wi', action='store_true')
+    ap.add_argument('--exclude-wi', action='store_true')
     a = ap.parse_args()
     rows = {k: [] for k in TABLES}
     skipped_wi = 0
@@ -138,7 +138,7 @@ def main():
                 if not isinstance(s, dict) or not isinstance(s.get('records'), list):
                     continue
                 via_wi = f'{bname}.{skey}' in wi_filled or bool(WI_RE.search(block_via + ' ' + str(s.get('source') or '')))
-                if via_wi and not a.include_wi:
+                if via_wi and a.exclude_wi:
                     skipped_wi += 1
                     continue
                 sid = f'{sec}.{bname}.{skey}'
@@ -174,7 +174,7 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     now = datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds')
     catalog = {'platform': 'FDP — FinSuccess Data Platform', 'domain': 'sector', 'generated_at': now,
-               'wi_series_excluded': 0 if a.include_wi else skipped_wi, 'tables': {}}
+               'wi_series_excluded': skipped_wi, 'tables': {}}
     ddl = ['-- FDP — bảng ngành (sinh bởi scripts/export_fdp.py)', 'CREATE SCHEMA IF NOT EXISTS fdp_sector;', '']
     for name, spec in TABLES.items():
         cols = list(spec['cols'])
@@ -197,8 +197,8 @@ def main():
         print(f'{name:24s} {len(rows[name]):>9,} dòng')
     (out / 'schema.sql').write_text('\n'.join(ddl), encoding='utf-8')
     json.dump(catalog, open(out / 'catalog.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    if not a.include_wi:
-        print(f'Bỏ {skipped_wi} chuỗi lấy qua Wi (dùng --include-wi để xuất kèm cờ via_wi).')
+    if a.exclude_wi:
+        print(f'Bỏ {skipped_wi} chuỗi lấy qua Wi.')
     print(f'→ {out}')
 
 
