@@ -829,14 +829,58 @@ function vnMonthly() {
 // Sub-tab đã có chart bổ sung thì ẩn ô "Chưa có dữ liệu cho mục này".
 function hideEmptyGaps() { $$('.of-body').forEach(b => { if (b.querySelector('[data-of-added], #of-tax')) b.querySelectorAll(':scope > .of-gap').forEach(g => { if (/Chưa có dữ liệu cho mục này/.test(g.textContent)) g.hidden = true; }); }); }
 
+// 04/12/2026 (người dùng): thẻ "Kho LNG Thị Vải — năng lực nhập và tái hóa" thay bằng Gantt lộ trình mở rộng công suất.
+// Ba dòng: giai đoạn 1 (đã vận hành), nâng cấp tái hóa (đã hoàn thành, đơn vị tấn/giờ — KHÔNG cộng với triệu tấn/năm), giai đoạn 2 (đã phê duyệt, chưa xác nhận khởi công).
+function thivaiGantt(host) {
+  if (!host || $('#of-ops-thivai')) return;
+  const Y0 = 2023, Y1 = 2030, SPAN = Y1 - Y0 + 1, T = iso => { const d = iso ? Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) : Date.now(); return (d - Date.UTC(Y0, 0, 1)) / (365.25 * 864e5); };
+  const pct = iso => Math.min(Math.max(T(iso) / SPAN * 100, 0), 100), nowIso = new Date().toISOString().slice(0, 10);
+  const esc = s => s.replace(/"/g, '&quot;');
+  const PVG = '<a href="https://www.pvgas.com.vn/bai-viet/artmid/576/articleid/14478" target="_blank" rel="noopener">PV GAS 07/04/2026</a>', DTM = '<a href="https://www.pvgas.com.vn/sanpham-dichvu/Nhap-khau-khi" target="_blank" rel="noopener">PV GAS · Nhập khẩu khí</a>';
+  const tip = (t, l, s) => esc(`<b>${t}</b>${l.map(x => `<div>${x}</div>`).join('')}<div class="tv-ts">Nguồn: ${s}</div>`);
+  const rows = [
+    {n: 'Kho LNG giai đoạn 1', s: 'Đã vận hành', it: [
+      {k: 'bar', c: 'run', a: '2023-01-01', b: nowIso, l: '1 triệu tấn/năm', tp: tip('Kho LNG giai đoạn 1', ['Vận hành từ 2023', 'Công suất: 1 triệu tấn LNG/năm', 'Trạng thái: đã vận hành'], DTM)}]},
+    {n: 'Nâng cấp hệ thống tái hóa', s: 'Đã hoàn thành', it: [
+      {k: 'ms', c: 'run', a: '2026-04-07', l: '171 → 288 tấn/giờ (+68,4%)', l2: '≈ 9,5 triệu Sm³/ngày', tp: tip('Nâng cấp hệ thống tái hóa', ['Hoàn thành tháng 4/2026 (PV GAS công bố 07/04/2026)', 'Công suất tái hóa: 171 → 288 tấn/giờ (+68,4%), tương đương 9,5 triệu Sm³/ngày', 'Chỉ tiêu tái hóa theo giờ, khác công suất qua kho theo năm nên không cộng với triệu tấn/năm'], PVG)}]},
+    {n: 'Kho LNG giai đoạn 2', s: 'Đã phê duyệt dự án, chưa xác nhận khởi công thực tế', it: [
+      {k: 'bar', c: 'plan', a: '2025-05-19', b: '2029-08-31', l: 'Dự kiến → tổng 3 triệu tấn/năm', tp: tip('Kho LNG giai đoạn 2 · thời gian triển khai dự kiến', ['Từ phê duyệt 19/05/2025 đến dự kiến hoàn thành tháng 8/2029', 'Chưa xác nhận khởi công thực tế'], DTM)},
+      {k: 'ms', c: 'appr', a: '2025-05-19', l: '', tp: tip('Phê duyệt dự án', ['Ngày 19/05/2025 · Quyết định 555/QĐ-KVN của PV GAS (hồ sơ ĐTM mở rộng 1 → 3 triệu tấn/năm)', 'Trạng thái: đã phê duyệt dự án'], DTM)},
+      {k: 'bar', c: 'add', a: '2029-08-31', b: (Y1 + 1) + '-01-01', l: '+2', tp: tip('Công suất bổ sung giai đoạn 2', ['Tăng thêm 2 triệu tấn/năm, nâng tổng công suất lên 3 triệu tấn/năm', 'Dự kiến hoàn thành tháng 8/2029 · kế hoạch, chưa vận hành'], DTM)}]}];
+  const axis = Array.from({length: SPAN}, (_, i) => `<span style="left:${i / SPAN * 100}%;width:${100 / SPAN}%">${Y0 + i}</span>`).join('');
+  const lane = r => `<div class="tv-lane">${Array.from({length: SPAN}, (_, i) => `<i class="tv-g" style="left:${i / SPAN * 100}%"></i>`).join('')}<i class="tv-now" style="left:${pct(nowIso)}%"></i>${r.it.map(x => x.k === 'ms'
+    ? `<span class="tv-ms ${x.c}" tabindex="0" style="left:${pct(x.a)}%" data-tip="${x.tp}"></span>${x.l ? `<span class="tv-lb" style="left:calc(${pct(x.a)}% + 14px)">${x.l}${x.l2 ? `<small>${x.l2}</small>` : ''}</span>` : ''}`
+    : `<span class="tv-bar ${x.c}" tabindex="0" style="left:${pct(x.a)}%;width:${pct(x.b) - pct(x.a)}%" data-tip="${x.tp}">${x.l ? `<b>${x.l}</b>` : ''}</span>`).join('')}</div>`;
+  if (!$('#tv-style')) { const st = el('style'); st.id = 'tv-style'; st.textContent = `.tv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 12px}.tv-kpis>div{border:1px solid #E6E9F2;border-radius:10px;padding:9px 12px;background:#FAFBFE;display:flex;flex-direction:column;gap:2px}
+.tv-kpis span{font:600 12px Inter,sans-serif;color:#6B7392}.tv-kpis b{font:700 20px/1.2 Inter,sans-serif;color:#1F2A5C}.tv-kpis b small{font:600 12px Inter,sans-serif;color:#6B7392;margin-left:4px}
+.tv-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#3B4256;margin:2px 0 8px}.tv-leg span{display:inline-flex;align-items:center;gap:6px}.tv-leg i{width:18px;height:10px;border-radius:3px;display:inline-block}
+.tv-g-run{background:#2E8B6E}.tv-g-plan{background:#E4DEF7;border:1.5px dashed #8B7FD0}.tv-g-add{background:#3A2E9C}.tv-leg .tv-g-now{width:2px;height:14px;background:#E5484D;border-radius:0}
+.tv{border:1px solid #E6E9F2;border-radius:10px;background:#fff;overflow:hidden}.tv-head,.tv-row{display:grid;grid-template-columns:minmax(150px,26%) 1fr}
+.tv-head{background:#F5F7FC;border-bottom:1px solid #DCE1EE}.tv-axis{position:relative;height:32px}.tv-axis span{position:absolute;top:8px;text-align:center;font:600 12px Inter,sans-serif;color:#6B7392;border-left:1px solid #E6E9F2;box-sizing:border-box}
+.tv-row{min-height:66px;border-bottom:1px solid #F0F2F8}.tv-row:last-child{border-bottom:0}.tv-name{padding:8px 12px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #DCE1EE}
+.tv-name b{font:700 13.5px/1.3 Inter,sans-serif;color:#1F2A5C}.tv-name small{font-size:12px;color:#6B7392;line-height:1.4}.tv-lane{position:relative;height:66px}.tv-g{position:absolute;top:0;bottom:0;border-left:1px solid #F0F2F8}.tv-now{position:absolute;top:0;bottom:0;border-left:2px dashed #E5484D;opacity:.75;z-index:2;pointer-events:none}
+.tv-bar{position:absolute;top:20px;height:26px;border-radius:7px;box-sizing:border-box;display:flex;align-items:center;padding:0 8px;overflow:hidden;cursor:pointer;z-index:1}.tv-bar b{font:700 12px Inter,sans-serif;white-space:nowrap}.tv-bar.plan{justify-content:flex-end}.tv-lb small{display:block;font:500 11.5px Inter,sans-serif;color:#6B7392}
+.tv-bar.run{background:#2E8B6E;color:#fff}.tv-bar.plan{background:#E4DEF7;border:2px dashed #8B7FD0;color:#3A2E9C}.tv-bar.add{background:#3A2E9C;color:#fff;border-radius:0 7px 7px 0}
+.tv-ms{position:absolute;top:26px;width:14px;height:14px;margin-left:-7px;transform:rotate(45deg);border-radius:2px;z-index:3;cursor:pointer}.tv-ms.run{background:#2E8B6E}.tv-ms.appr{background:#3A2E9C;border:2px solid #fff;box-shadow:0 0 0 1px #3A2E9C}
+.tv-lb{position:absolute;top:16px;line-height:1.3;white-space:nowrap;font:600 12.5px Inter,sans-serif;color:#3B4256;z-index:1;pointer-events:none}.tv-tip{position:fixed;z-index:9999;max-width:360px;background:#fff;color:#3B4256;border:1px solid #D9DEF0;border-radius:10px;box-shadow:0 8px 28px rgba(31,42,92,.2);padding:10px 14px;font:13px/1.5 Inter,sans-serif}
+.tv-tip b{display:block;color:#1F2A5C;font-size:14px;margin-bottom:3px}.tv-tip div{margin:2px 0}.tv-ts{font-size:12px;color:#6B7392;border-top:1px solid #EDF0F7;padding-top:5px;margin-top:6px!important}
+@media (max-width:700px){.tv-kpis{grid-template-columns:1fr}.tv-head,.tv-row{grid-template-columns:120px 1fr}.tv-lb{font-size:11.5px}}`; document.head.append(st); }
+  const c = el('div', 'card of-wide of-ops'); c.id = 'of-ops-thivai'; c.dataset.ofAdded = 'of-ops-thivai';
+  c.innerHTML = `<div class="chart-title">Kho LNG Thị Vải – Lộ trình mở rộng công suất</div>
+    <div class="tv-kpis"><div><span>Công suất hiện hữu</span><b>1<small>triệu tấn LNG/năm</small></b></div><div><span>Công suất mục tiêu năm 2029</span><b>3<small>triệu tấn LNG/năm</small></b></div><div><span>Công suất tăng thêm</span><b>+200%</b></div></div>
+    <div class="tv-leg"><span><i class="tv-g-run"></i>Đã vận hành</span><span><i class="tv-g-plan"></i>Tiến độ kế hoạch</span><span><i class="tv-g-add"></i>Công suất dự kiến bổ sung</span><span><i class="tv-g-now"></i>Hôm nay</span></div>
+    <div class="tv"><div class="tv-head"><div></div><div class="tv-axis">${axis}</div></div>${rows.map(r => `<div class="tv-row"><div class="tv-name"><b>${r.n}</b><small>${r.s}</small></div>${lane(r)}</div>`).join('')}</div>
+    <div class="pw-src">Nguồn: ${PVG} · Quyết định 555/QĐ-KVN ngày 19/05/2025 (PV GAS, hồ sơ ĐTM) · ${DTM}. Công suất tái hóa (tấn/giờ) và công suất qua kho (triệu tấn/năm) là hai chỉ tiêu khác nhau, không cộng với nhau.</div>`;
+  c.querySelectorAll('[data-tip]').forEach(n => { const h = n.dataset.tip, show = e => { let t = $('.tv-tip'); if (!t) { t = el('div', 'tv-tip'); document.body.append(t); } t.innerHTML = h; t.hidden = false; const r = e.currentTarget.getBoundingClientRect(); t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, r.left + r.width / 2 - t.offsetWidth / 2)) + 'px'; t.style.top = (r.bottom + t.offsetHeight + 12 > innerHeight ? r.top - t.offsetHeight - 8 : r.bottom + 8) + 'px'; }, hide = () => { const t = $('.tv-tip'); if (t) t.hidden = true; };
+    n.addEventListener('mouseenter', show); n.addEventListener('focus', show); n.addEventListener('mouseleave', hide); n.addEventListener('blur', hide); });
+  host.append(c);
+}
+
 // Chỉ số vận hành doanh nghiệp (nhập tay, đã mở trang gốc; xem data/oil/evidence.json khối dau-khi-ops).
 function opsCards() {
   const kpi = (host, id, title, items, src) => { if (!host || $('#' + id)) return; const c = el('div', 'card of-wide of-ops'); c.id = id; c.dataset.ofAdded = id;
     c.innerHTML = `<div class="chart-title">${title}</div><div class="of-ops-grid">${items.map(([k, v, u, note]) => `<div class="of-ops-i"><span>${k}</span><b>${v}<small>${u}</small></b><em>${note}</em></div>`).join('')}</div><div class="pw-src">Nguồn: ${src} · số doanh nghiệp công bố, báo chí trích lại; BCTC quý chưa kiểm toán</div>`; host.append(c); };
-  kpi($('#of-mt2-gas .of-body'), 'of-ops-thivai', 'Kho LNG Thị Vải (PV GAS) — năng lực nhập và tái hóa LNG', [
-    ['Công suất tái hóa hiện tại', '288', ' tấn/giờ', 'chạy thử thành công, công bố 07/04/2026'], ['Công suất thiết kế ban đầu', '171', ' tấn/giờ', 'tăng khoảng 68% sau nâng cấp'],
-    ['Tương đương', '9,5', ' triệu m³ khí/ngày', 'quy đổi theo công bố của PV GAS'], ['Giai đoạn 2', '1 → 3', ' triệu tấn/năm', 'dự kiến hoàn thành 2029']],
-    '<a href="https://vir.com.vn/pv-gas-increases-capacity-of-thi-vai-lng-terminal-150173.html" target="_blank" rel="noopener">VIR 08/04/2026</a> · <a href="https://baonghean.vn/en/doan-cong-tac-tinh-nghe-an-khao-sat-kho-cang-lng-thi-vai-10330025.html" target="_blank" rel="noopener">Báo Nghệ An 25/03/2026</a>');
+  thivaiGantt($('#of-mt2-gas .of-body'));  // 04/12/2026: Gantt lộ trình mở rộng công suất thay thẻ KPI cũ
   // 04/12/2026: mục 2.3 = PVD Rig Contract & Utilization Tracker (app/pvd-rigs.js; thẻ KPI doanh thu, lãi gộp, LNST cũ đã bỏ)
   window.PvdRigs?.mount($('#of-mt2-upstream .of-body'));
   kpi($('#of-mt2-gas .of-body'), 'of-ops-gas', 'PV GAS (GAS) — quý 3/2026', [
