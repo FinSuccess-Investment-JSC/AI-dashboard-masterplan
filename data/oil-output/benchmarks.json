@@ -1,0 +1,12 @@
+{
+ "note": "Số kiểm tra người dùng giao 04/12/2026, tính từ chuỗi tháng CSV (nghìn tấn, triệu m3)",
+ "continuous_months": 137,
+ "periods": {
+  "FY2024": {"oil_thousand_tons": 8121.76, "gas_million_m3": 6349.69},
+  "FY2025": {"oil_thousand_tons": 8173.00, "gas_million_m3": 5942.00},
+  "11M2025": {"oil_thousand_tons": 7468.31, "gas_million_m3": 5423.29},
+  "11M2026": {"oil_thousand_tons": 8175.89, "gas_million_m3": 5906.52}
+ },
+ "yoy_11M2026": {"oil": 9.47, "gas": 8.91},
+ "month_2026_11": {"oil_thousand_tons": 752.13, "gas_million_m3": 562.10, "oil_yoy": 5.00, "gas_yoy": 11.17}
+}
