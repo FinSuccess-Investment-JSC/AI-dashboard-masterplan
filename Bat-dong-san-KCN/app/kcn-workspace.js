@@ -544,11 +544,13 @@
      Bằng chứng từng khối: data/kcn/evidence.json (status user_pdf, trang PDF). Không có giá mục tiêu, RNAV, dự phóng lợi nhuận (DASHBOARD_WORKFLOW §45).
      Mọi số nhập từ build; chart/bảng chỉ đọc D.hsc, không tự tính. */
   const HSC_SRC = ['HSC_IP_1226'];
-  const hscCard = (o, h) => card({kind: 'document', cadence: 'quarterly', srcs: HSC_SRC, srcText: `HSC 01/12/2026, trang ${h.page}, ${o.fig}`, unit: o.unit || '', ...o});
+  // Dòng nguồn ghi đúng nguồn gốc HSC nêu dưới từng hình (o.orig): HSC chỉ đứng tên khi chính HSC tổng hợp/ước tính; số của bên khác ghi bên đó, HSC là nơi dẫn lại.
+  const hscCard = (o, h) => card({kind: 'document', cadence: 'quarterly', srcs: HSC_SRC, unit: o.unit || '', ...o,
+    srcHtml: `${o.orig} · dẫn lại trong <a href="${esc(D.sources.HSC_IP_1226.url)}" target="_blank" rel="noopener">báo cáo HSC 01/12/2026</a>, trang ${h.page}, ${o.fig}`});
   function hscFdiProvince() {
     const h = (D.hsc || {}).fdi_province; if (!h) return null;
     const R = h.rows, nat = h.national, labels = R.map(r => r.name);
-    return hscCard({id: 'kcn-de-fdiprov', fig: 'Hình 7', title: 'FDI đăng ký theo tỉnh, 10T/2026', unit: `tỷ USD · vốn đăng ký gồm góp vốn cổ phần · cả nước ${nf(nat.total, 1)} (cấp mới ${nf(nat.new, 1)})`, height: 300,
+    return hscCard({id: 'kcn-de-fdiprov', fig: 'Hình 7', orig: 'Cục Thống kê (NSO), HSC Research tổng hợp', title: 'FDI đăng ký theo tỉnh, 10T/2026', unit: `tỷ USD · vốn đăng ký gồm góp vốn cổ phần · cả nước ${nf(nat.total, 1)} (cấp mới ${nf(nat.new, 1)})`, height: 300,
       legend: `<span><i style="background:${C.navy}"></i>Tổng vốn đăng ký</span><span><i style="background:${C.teal}"></i>Trong đó cấp mới</span>`,
       table: () => ({head: ['Tỉnh/thành', 'Tổng vốn (tỷ USD)', 'Tỷ trọng cả nước (%)', 'Cấp mới (tỷ USD)', 'Dự án neo (tỷ USD)'], rows: R.map(r => [r.name, r.total, r.share, r.new, r.anchors])}),
       draw: x => draw(x, combo({labels, horizontal: true, sets: [{label: 'Tổng vốn đăng ký', type: 'bar', color: C.navy, data: R.map(r => r.total), meta: R.map(r => ({period: '2026M10', src: 'HSC_IP_1226', extra: [`${nf(r.share, 1)}% cả nước`, `Dự án neo: ${r.anchors}`]}))},
@@ -558,7 +560,7 @@
     const h = (D.hsc || {}).fdi_flow; if (!h) return null;
     const est = h.years.map(y => y >= h.forecast_from), YL = h.years.map((y, i) => est[i] ? y + 'F' : String(y));
     const meta = () => h.years.map((y, i) => ({period: String(y), src: 'HSC_IP_1226', extra: est[i] ? [`Dự phóng ${h.forecast_by}`] : ['Số thực tế (NSO, FIA)']}));
-    return hscCard({id: 'kcn-de-fdiflow', fig: 'Hình 11', title: 'FDI đăng ký và thực hiện, 2022–2028F', unit: 'tỷ USD (cột) · thực hiện ÷ đăng ký % (đường, trục phải) · cột gạch chéo: dự phóng HSC Macro', height: 300,
+    return hscCard({id: 'kcn-de-fdiflow', fig: 'Hình 11', orig: 'Số thực tế 2022–2025: Cục Thống kê (NSO), Cục Đầu tư nước ngoài (FIA, Bộ Tài chính) · dự phóng 2026–2028: HSC Macro', title: 'FDI đăng ký và thực hiện, 2022–2028F', unit: 'tỷ USD (cột) · thực hiện ÷ đăng ký % (đường, trục phải) · cột gạch chéo: dự phóng HSC Macro', height: 300,
       legend: `<span><i style="background:${C.navy}"></i>Vốn đăng ký</span><span><i style="background:${C.teal}"></i>Vốn thực hiện</span><span><i style="background:${C.amber}"></i>Thực hiện ÷ đăng ký</span>`,
       table: () => ({head: ['Năm', 'Vốn đăng ký (tỷ USD)', 'Vốn thực hiện (tỷ USD)', 'Thực hiện ÷ đăng ký (%)', 'Loại số'], rows: h.years.map((y, i) => [y, h.committed[i], h.implemented[i], h.ratio[i], est[i] ? 'Dự phóng' : 'Thực tế'])}),
       draw: x => draw(x, combo({labels: YL, allTicks: true, sets: [{label: 'Vốn đăng ký', type: 'bar', color: C.navy, data: h.committed, est, meta: meta()}, {label: 'Vốn thực hiện', type: 'bar', color: C.teal, data: h.implemented, est, meta: meta()},
@@ -567,14 +569,14 @@
   function hscTariff() {
     const h = (D.hsc || {}).tariff; if (!h) return null;
     const R = h.rows.slice().sort((a, b) => b.v - a.v);
-    return hscCard({id: 'kcn-de-tariff', fig: 'Hình 14', title: 'Thuế hiệu dụng Mỹ theo nhóm hàng xuất khẩu của Việt Nam', unit: `% · ${h.regime}`, height: 300,
+    return hscCard({id: 'kcn-de-tariff', fig: 'Hình 14', orig: 'USTR, Hải quan Mỹ (CBP), HSC Macro ước tính (20/11/2026)', title: 'Thuế hiệu dụng Mỹ theo nhóm hàng xuất khẩu của Việt Nam', unit: `% · ${h.regime}`, height: 300,
       table: () => ({head: ['Nhóm hàng', 'Thuế hiệu dụng (%)', 'Tỷ trọng xuất khẩu sang Mỹ (%)'], rows: R.map(r => [r.k, r.v, r.share])}),
       draw: x => draw(x, combo({labels: R.map(r => r.k), horizontal: true, sets: [{label: 'Thuế hiệu dụng', type: 'bar', color: C.plum, data: R.map(r => r.v), meta: R.map(r => ({period: '2026', src: 'HSC_IP_1226', extra: [`${nf(r.share, 1)}% xuất khẩu sang Mỹ`]}))}], y: {unit: '%', fmt: v => nf(v, 1)}, labelsCfg: {show: true, fmt: v => nf(v, 1) + '%'}}))}, h);
   }
   function hscEff() {
     const h = (D.hsc || {}).peers, e = h && h.eff; if (!e) return null;
     const R = e.rows.slice().sort((a, b) => b.v - a.v);
-    return hscCard({id: 'kcn-de-efftariff', fig: 'Hình 16', title: 'Thuế hiệu dụng Mỹ theo thuế công suất dư thừa đề xuất', unit: `% · ước tính của HSC Macro 27/11/2026, không phải số công bố`, height: 300,
+    return hscCard({id: 'kcn-de-efftariff', fig: 'Hình 16', orig: 'USTR, HSC Macro ước tính (27/11/2026)', title: 'Thuế hiệu dụng Mỹ theo thuế công suất dư thừa đề xuất', unit: `% · ước tính của HSC Macro 27/11/2026, không phải số công bố`, height: 300,
       table: () => ({head: ['Nền kinh tế', 'Thuế hiệu dụng (%)'], rows: R.map(r => [r.k, r.v])}),
       draw: x => draw(x, combo({labels: R.map(r => r.k), horizontal: true, sets: [{label: 'Thuế hiệu dụng', type: 'bar', color: C.blue, data: R.map(r => r.v), meta: R.map(() => ({period: '2027', src: 'HSC_IP_1226', extra: ['Ước tính, không phải số công bố']}))}], y: {unit: '%', fmt: v => nf(v, 1)}, labelsCfg: {show: true, fmt: v => nf(v, 1) + '%'}}))}, {...h, page: e.page});
   }
