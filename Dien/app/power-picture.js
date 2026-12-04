@@ -704,6 +704,8 @@ function build() {
   const oldPolicy = document.querySelector('.majorpane[data-tab="mt4"]'); if (oldPolicy) oldPolicy.hidden = true;
 
   // 07 Sản lượng điện doanh nghiệp (03/12/2026): dựng khi mở sub-tab lần đầu.
+  // Theo dõi nguồn cung khí cho nhiệt điện (Gas Supply Monitor, 04/12/2026): đặt ngay dưới tiêu đề tab Nhiệt điện khí, trước các biểu đồ sản lượng và huy động.
+  { const gh = el('div', 'gsm-host'); tabs.gas.querySelector('.pp-head')?.after(gh); renders.gas.push(() => window.PowerGasSupply?.mount(gh)); }
   renders.corp.push(() => window.PowerCorpOutput?.mount(tabs.corp));
 
   // Đánh lại số câu hỏi theo sub-tab; dọn lưới chart phụ còn 0–1 card.

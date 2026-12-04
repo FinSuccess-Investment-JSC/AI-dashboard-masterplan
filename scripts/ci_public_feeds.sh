@@ -93,3 +93,6 @@ for src in sbh sba vsh shp sjd pow_hydro others_a others_b; do
 done
 python scripts/build_hydro_monitor.py || true
 python scripts/hydro/check_tbc_new_quarter.py || true  # TBC: báo kỳ BCTC mới chưa nhập vào data/hydro/tbc_quarterly.csv
+# Gas Supply Monitor (04/12/2026): bản tin PGV mới → data/gas/pgv_gas.json (incremental, lỗi giữ nguyên dữ liệu cũ), rồi dựng data/gas-supply.js
+CI=1 python scripts/gas/build_pgv_gas.py || true
+python scripts/build_gas_supply.py || true
