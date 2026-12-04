@@ -1,0 +1,18 @@
+{
+  "dataset": "refinery_product_profitability",
+  "last_updated": "2026-12-04",
+  "period": "9T2026", "frequency": "cumulative-9m", "unit": "tỷ đồng", "geographic_coverage": "BSR hợp nhất",
+  "metric_definition": "Doanh thu và biên lợi nhuận gộp theo sản phẩm, lũy kế 9 tháng 2026 (thuyết minh BCTC hợp nhất quý 3/2026 do báo chí trích lại)",
+  "calculation_method": "Còn lại = doanh thu thuần hợp nhất − tổng các sản phẩm liệt kê (LPG, polypropylene, sản phẩm khác; tự tính). Lãi gộp ước = doanh thu × biên công bố; xăng RON 95, RON 92 dùng lãi gộp công bố.",
+  "source": "Tạp chí Hàng không 10/11/2026, trích BCTC hợp nhất Q3/2026 của BSR", "source_url": "https://tapchihangkhong.vn/cung-ung-hon-30-nhien-lieu-bay-trong-nuoc-jet-a-1-mang-ve-hon-11300-ty-dong-d15391.html",
+  "data_status": "báo chí trích BCTC; chưa đối chiếu PDF BCTC (PDF không có lớp văn bản)",
+  "total_revenue": 164216.53,
+  "products": [
+    {"id": "diesel", "name": "Diesel DO 0,05S", "revenue": 74414.72, "gross_margin_pct": 25.3, "gross_profit": null},
+    {"id": "ron95", "name": "Xăng RON 95", "revenue": 27326.45, "gross_margin_pct": 10.9, "gross_profit": 2985},
+    {"id": "ron92", "name": "Xăng E5 RON 92", "revenue": 22399.22, "gross_margin_pct": 9.1, "gross_profit": 2037},
+    {"id": "jet", "name": "Jet A-1", "revenue": 11332.46, "gross_margin_pct": 25.8, "gross_profit": null, "revenue_9t2025": 7369.63, "gross_margin_9t2025_pct": 13.9},
+    {"id": "jetk", "name": "Jet A-1K", "revenue": 496.35, "gross_margin_pct": null, "gross_profit": null}
+  ],
+  "note": "Tài liệu tham chiếu ghi xăng 58.801 và LPG 7.114, PP và khác 12.182 tỷ đồng; nguồn đã đọc tách xăng thành RON 95 (27.326) và E5 RON 92 (22.399), tổng 49.726 — khác 58.801, nên số tham chiếu không dùng. Chưa có LPG, PP riêng. Diesel và Jet có biên công bố nhưng lãi gộp tuyệt đối chỉ là ước."
+}

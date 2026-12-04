@@ -309,18 +309,29 @@ const PICT = [
       {q: 'PV GAS bán nhiều khí hơn và lãi hơn cùng kỳ không?', id: 'gasq', main: ['#of-ops-gas']},
       L('#of-mt4-plan', 'Nhu cầu khí cho phát điện đến 2030', 'Quy hoạch điện VIII điều chỉnh: nhiệt điện LNG và khí trong nước'),
     ]},
-  {k: 'refining', t: 'Lọc dầu', goal: 'Dầu thô đầu vào, công suất hai nhà máy lọc dầu và biên lọc (crack spread).',
-    kpis: [['crack'], ['old', 'Crack diesel'], ['old', 'Tồn kho distillate Mỹ'], ['cus', 'imp_crude', 'Nhập khẩu dầu thô']],
+  // 04/12/2026 (người dùng): làm lại cả sub-tab thành Vietnam Refinery Intelligence — thẻ do app/oil-refinery.js dựng (vùng chờ #rf-stage),
+  // các thẻ cũ (dau-khi-18 "70% nhu cầu", dau-khi-20/singapore-crack, #chImpCrude, #of-ops-bsr) không xóa, vào details.of-rest ẩn như quy ước.
+  {k: 'refining', t: 'Lọc dầu', goal: 'Vietnam Refinery Intelligence: nguyên liệu → công suất và vận hành → crack spread → hiệu quả BSR → mở rộng công suất.',
+    kpis: [], rf: true,
     asof: {sd: ['singapore_cracks', 'diesel', 'gasoline', 'distillate_stock'], cus: ['imp_crude']},
-    flow: [['in', 'Đầu vào', 'Dầu thô nhập khẩu'], ['prod', 'Sản xuất', 'Công suất, sản lượng BSR và Nghi Sơn'], ['out', 'Đầu ra', 'Crack spread và biên lọc']],
+    flow: [['in', 'Nguyên liệu', 'Dầu thô nhập khẩu, Brent – Dubai'], ['prod', 'Công suất & vận hành', 'Hai nhà máy, lịch bảo dưỡng'], ['out', 'Crack spread', 'Singapore, Mỹ, tồn kho sản phẩm'], ['perf', 'Hiệu quả BSR', 'Biên gộp, tồn kho'], ['exp', 'Mở rộng', 'Dự án nâng cấp Dung Quất']],
     items: [
       {stage: 'in'},
-      {q: 'Nhập khẩu dầu thô cho lọc dầu đang tăng hay giảm?', id: 'crudeimp', main: ['#chImpCrude']},
+      {q: 'Nhập khẩu dầu thô cho lọc dầu đang tăng hay giảm?', id: 'crudeimp', main: ['#chRfImport']},
+      {q: 'Giá dầu chuẩn Brent và Dubai chênh nhau bao nhiêu?', id: 'brentdubai', main: ['#chRfBrentDubai']},
       {stage: 'prod'},
-      {q: 'Hai nhà máy lọc dầu đáp ứng được bao nhiêu nhu cầu trong nước?', id: 'balance', main: ['dau-khi-18']},
-      {q: 'BSR đang sản xuất và tiêu thụ bao nhiêu?', id: 'bsr', main: ['#of-ops-bsr']},
+      {q: 'Hai nhà máy đang vận hành ở mức nào so với công suất thiết kế?', id: 'assets', main: ['#rf-assets']},
+      {q: 'Khi nào các nhà máy dừng để bảo dưỡng?', id: 'outage', main: ['#rf-outage']},
       {stage: 'out'},
-      {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['dau-khi-singapore-crack'], sup: ['dau-khi-20'], gap: true},
+      {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['#chRfCrack']},
+      {q: 'Tồn kho sản phẩm đang thắt chặt hay dư?', id: 'stock', main: ['#chRfStock']},
+      {stage: 'perf'},
+      {q: 'Sản phẩm nào đóng góp doanh thu và biên gộp lớn nhất?', id: 'product', main: ['#chRfProduct']},
+      {q: 'Crack thị trường chuyển thành biên lợi nhuận BSR ra sao?', id: 'margin', main: ['#chRfMargin']},
+      {q: 'BSR đang giữ bao nhiêu ngày tồn kho?', id: 'invbsr', main: ['#chRfInvBsr']},
+      {stage: 'exp'},
+      {q: 'Dự án nâng cấp, mở rộng Dung Quất đang ở bước nào?', id: 'expansion', main: ['#rf-expansion']},
+      {raw: '#rf-gaps'},
     ]},
   {k: 'retail', t: 'Phân phối xăng dầu', goal: 'Vietnam Fuel Distribution Tracker: nguồn cung và giá nhập khẩu, cầu và mạng lưới phân phối, giá thế giới và giá bán lẻ.',
     kpis: [['fuel', 'cons'], ['fuel', 'imp'], ['fuel', 'ipx'], ['fuel', 'ret']],
@@ -452,6 +463,7 @@ function buildPicture() {
     b.addEventListener('click', () => open('mt2', s.k, true));
     b.addEventListener('keydown', e => { const dd = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!dd) return; e.preventDefault(); const j = (i + dd + PIC.length) % PIC.length; nav.children[j].click(); nav.children[j].focus(); });
     const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(sp => { const t = makeKpi(sp, oldTiles); if (t && !used.has(t)) { used.add(t); g.append(t); } }); if (g.children.length) p.append(g);
+    if (s.rf) { const k = pick('#rf-kpis'); if (k) p.append(k); }  // 04/12/2026: hàng KPI + bộ lọc thời gian chung của Lọc dầu (app/oil-refinery.js)
     const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
     bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#dk-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${t}</b></a>`).join('');
     p.append(bar);
@@ -462,6 +474,7 @@ function buildPicture() {
       if (it.link) { const [href, t, sub] = it.link, tgt = href.slice(1);
         const where = qnum[tgt] ? `${qnum[tgt][0]} › ${qnum[tgt][1]}` : 'tab Chính sách › ' + (TREE.mt4.subs.find(x => 'of-mt4-' + x.k === tgt)?.t || '');
         const a = el('a', 'th-link', `<small>Xem ở ${where}</small><b>${t} →</b><span>${sub}</span>`); a.href = href; p.append(a); return; }
+      if (it.raw) { const n = pick(it.raw); if (n) { n.classList.add('of-wide'); p.append(n); } return; }  // khối không đánh số câu hỏi (KPI, ghi chú dữ liệu)
       let main = (it.main || []).map(pick).filter(Boolean); const sup = (it.sup || []).map(pick).filter(Boolean), more = (it.more || []).map(pick).filter(Boolean);
       if (!main.length && sup.length) main = [sup.shift()];
       if (!main.length && more.length) main = [more.shift()];
