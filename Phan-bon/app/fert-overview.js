@@ -219,17 +219,17 @@ function chart21() {
 }
 function chart22() {
   const c = mk({id: 'pb-all-22', q: 'Động lượng nguồn cung và tiêu thụ biểu kiến đang tăng tốc hay chậm lại?', src: `${SRC.nso}; ${SRC.hq}; tự tính`, span: 12,
-    note: 'Bình quân trượt tính trên mức tháng rồi mới so cùng kỳ năm trước, để giảm nhiễu mùa vụ.'});
-  let ma = 1;
+    note: 'Bình quân trượt tính trên mức tháng rồi mới so cùng kỳ năm trước, để giảm nhiễu mùa vụ. Biểu hải quan đã nạp thiếu số nhập khẩu T1/2025 (không nội suy), nên đường nhập khẩu và tiêu thụ biểu kiến bị đứt ở các kỳ có chứa tháng này: 12 tháng liền sau T1/2025 với bình quân trượt 12 tháng, và T1/2025 cùng T1/2026 với số tháng.'});
+  let ma = 12;
   const draw = () => {
-    const f = m => yoyMap(ma > 1 ? maOf(m, ma) : m), ks = months('2020-01', LM), set = [['Sản xuất (urê + NPK)', PROD, C.prod], ['Nhập khẩu', IM, C.imp], ['Xuất khẩu', EX, C.exp], ['Tiêu thụ biểu kiến', CONS, C.cons]];
+    const f = m => yoyMap(ma > 1 ? maOf(m, ma) : m), ks = months(ma === 12 ? '2021-12' : '2020-01', LM), set = [['Sản xuất (urê + NPK)', PROD, C.prod], ['Nhập khẩu', IM, C.imp], ['Xuất khẩu', EX, C.exp], ['Tiêu thụ biểu kiến', CONS, C.cons]];
     const vs = set.map(([n, m, col]) => { const y = f(m); return {n, c: col, v: ks.map(k => y[k] ?? null), w: n.startsWith('Tiêu') ? 2.4 : 1.6, dash: n.startsWith('Tiêu') ? '' : ''}; });
     c.chart({cats: ks.map(mL), lines: vs, unit: '%', d: 0, zero: true, h: 280, aria: 'Tăng trưởng YoY cung cầu', every: 6, fmt: v => nf(v, 0) + '%', noUnitTip: true,
       refs: []});
     const k = LM; c.ins(`${mL(k)} (${ma === 1 ? 'số tháng' : 'bình quân trượt ' + ma + ' tháng'}): sản xuất ${sg(vs[0].v.at(-1))}%, nhập khẩu ${sg(vs[1].v.at(-1))}%, xuất khẩu ${sg(vs[2].v.at(-1))}%, tiêu thụ biểu kiến ${sg(vs[3].v.at(-1))}% so cùng kỳ.`);
     c.sub(`% so cùng kỳ năm trước · kỳ mới nhất ${mL(LM)}`);
   };
-  c.seg([[1, 'Số tháng'], [3, 'Bình quân trượt 3 tháng'], [12, 'Bình quân trượt 12 tháng']], '1', v => { ma = +v; draw(); }); draw(); return c;
+  c.seg([[12, 'Bình quân trượt 12 tháng'], [3, 'Bình quân trượt 3 tháng'], [1, 'Số tháng (nhiễu)']], '12', v => { ma = +v; draw(); }); draw(); return c;
 }
 function section2() {
   const p = panel('02', 'Cân đối cung cầu', 'Thị trường đang mở rộng hay thu hẹp, tăng trưởng đến từ đâu, phụ thuộc nguồn cung bên ngoài tới mức nào.');
@@ -474,12 +474,16 @@ function section4() {
 function chart51() {
   const c = mk({id: 'pb-all-51', q: 'ENSO đang ở pha nào của chu kỳ?', span: 12, src: SRC.noaa, note: 'Oceanic Niño Index = chênh lệch nhiệt độ mặt biển vùng Niño 3.4, trung bình trượt 3 tháng; ngưỡng NOAA CPC: ≥ +0,5 °C là El Niño, ≤ −0,5 °C là La Niña. Mỗi điểm đặt tại tháng giữa của kỳ 3 tháng. Không mặc định pha ENSO làm nhu cầu phân bón tăng hay giảm.'});
   const O = X.noaa_oni?.series || {}, ks = Object.keys(O).sort(), v = ks.map(k => O[k]), l = ks.at(-1);
-  const zones = []; let st = 0, ph = null; const phase = x => x >= .5 ? 'El' : x <= -.5 ? 'La' : 'N';
-  v.forEach((x, i) => { const p0 = phase(x); if (p0 !== ph) { if (ph && ph !== 'N') zones.push({x0: st, x1: i, c: ph === 'El' ? '#C0504D' : '#2938A8', op: .1}); st = i; ph = p0; } }); if (ph !== 'N') zones.push({x0: st, x1: v.length, c: ph === 'El' ? '#C0504D' : '#2938A8', op: .1});
-  c.chart({cats: ks.map(k => `${k.slice(5)}/${k.slice(0, 4)}`), h: 280, d: 1, unit: '°C', zero: true, every: 24, aria: 'Oceanic Niño Index', zones, refs: [{y: .5, t: 'El Niño ≥ +0,5', c: '#C0504D'}, {y: -.5, t: 'La Niña ≤ −0,5', c: '#2938A8'}], lines: [{n: 'ONI', c: C.cur, v, w: 2}], fmt: x => nf(x, 1)});
+  const phase = x => x >= .5 ? 'El' : x <= -.5 ? 'La' : 'N';
+  // Cùng kiểu biểu đồ ONI của trang Điện (ChartTypes.balance): cột dương/âm quanh 0, nhãn theo mùa 3 tháng (DJF 2010…).
+  const SEAS = ['DJF', 'JFM', 'FMA', 'MAM', 'AMJ', 'MJJ', 'JJA', 'JAS', 'ASO', 'SON', 'OND', 'NDJ'], labels = ks.map(k => `${SEAS[+k.slice(5) - 1]} ${k.slice(0, 4)}`);
+  c.spec = {cats: labels, lines: [{n: 'ONI (°C)', v}], d: 2};
+  const render = () => { c.body.dataset.view = ''; if (window.Chart && window.ChartTypes && ChartTypes.balance(c.body, {labels, values: v, unit: '°C', digits: 2, minScale: 1, name: 'ONI'})) return; c.chart({cats: labels, h: 280, d: 1, unit: '°C', zero: true, every: 24, aria: 'Oceanic Niño Index', lines: [{n: 'ONI', c: C.cur, v, w: 2}], fmt: x => nf(x, 1)}); };
+  c.body.dataset.view = ''; render();
+  const tb = c.el.querySelector('.fo-tb'); if (tb) tb.onclick = () => { const on = c.body.dataset.view !== 'table'; tb.setAttribute('aria-pressed', String(on)); if (on) { c.body.dataset.view = 'table'; c.body.innerHTML = tableOf(c.spec); } else render(); };
   const cur = O[l], run = (() => { let n = 0; for (let i = ks.length - 1; i >= 0 && phase(O[ks[i]]) === phase(cur); i--) n++; return n; })();
   c.ins(`ONI tháng ${l.slice(5)}/${l.slice(0, 4)} = <b>${nf(cur, 2)} °C</b>: pha ${phase(cur) === 'El' ? 'El Niño' : phase(cur) === 'La' ? 'La Niña' : 'trung tính'}, đã ${nf(run)} kỳ liên tiếp trong pha này; cực đại từ 2010 là ${nf(Math.max(...v), 2)} °C (${ks[v.indexOf(Math.max(...v))].slice(5)}/${ks[v.indexOf(Math.max(...v))].slice(0, 4)}), cực tiểu ${nf(Math.min(...v), 2)} °C.`);
-  c.sub(`°C · kỳ mới nhất ${l.slice(5)}/${l.slice(0, 4)} · nền đỏ: El Niño, nền xanh: La Niña`);
+  c.sub(`°C · kỳ mới nhất ${l.slice(5)}/${l.slice(0, 4)} · cột dương (≥ +0,5): El Niño · cột âm (≤ −0,5): La Niña`);
   return c;
 }
 const RAIN = [['mekong', 'Đồng bằng sông Cửu Long'], ['highland', 'Tây Nguyên'], ['southeast', 'Đông Nam Bộ'], ['red', 'Đồng bằng sông Hồng'], ['central', 'Bắc Trung Bộ và Duyên hải miền Trung']];
