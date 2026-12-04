@@ -86,7 +86,6 @@ const TREE = {
       {q: 'Mạng lưới từng chuỗi dồn vào miền nào?', id: 'rf-q-net-geo', meta: 'Bắc · Trung · Nam theo 34 tỉnh/thành từ 01/07/2025 · cùng nhóm cạnh tranh đang chọn', take: ['bl-74']},
       {stage: 'check'},
       {q: 'Số Bizmap ghi nhận lệch bao nhiêu so với số doanh nghiệp công bố?', id: 'rf-q-net-official', meta: 'số công bố dùng cho doanh thu/cửa hàng · Bizmap dùng cho phân bố địa lý', take: ['bl-73']},
-      {q: 'Mạng lưới đang mở rộng thế nào?', id: 'rf-q-net-hist', meta: 'ảnh chụp hằng tuần · điểm mới ghi nhận chưa chắc là cửa hàng mới khai trương', take: ['bl-77']},
     ]},
     // 02/12/2026: flow Chính sách của Điện (app/retail-policy.js): 3 nhóm × 3 module câu hỏi dựng vào chỗ chứa này từ data/retail-policy.js.
     {k: 'policy', t: 'Chính sách', d: 'Chính sách đi vào ngành qua ba cửa: cầu và giá bán, kênh bán và cạnh tranh, chi phí và điều kiện kinh doanh.', items: [
