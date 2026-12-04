@@ -32,7 +32,8 @@ const CFG = {
     // 30/11/2026: sơ đồ hành lang cụm cảng (app/port-corridor.js, dữ liệu data/port-corridors.js); mọi thẻ đổi theo cụm chọn ở thẻ cg-60.
     {k: 'cluster', t: 'Cụm cảng', s: 'Hải Phòng · Cái Mép · TP.HCM · Hiệp Phước · Miền Trung', d: 'Cảng nằm trên luồng nào, ai sở hữu, cạnh tranh với ai, còn bao nhiêu công suất và nguồn cung mới nào sắp vào.', items: [
       {q: 'Cảng nằm ở đâu trên luồng, ai sở hữu, cạnh tranh với ai?', id: 'cg-ov-corr', main: ['cg-60']},
-      {q: 'Cảng nào chiếm thị phần, còn bao nhiêu dư địa công suất?', id: 'cg-ov-share', main: ['cg-61'], sup: ['cg-62']},
+      // 04/12/2026 bỏ chart thị phần theo cảng (cg-61); giữ công suất so với sản lượng.
+      {q: 'Công suất từng cảng còn dư địa bao nhiêu?', id: 'cg-ov-share', main: ['cg-62']},
       // 01/12/2026 bỏ 'Sản lượng dịch chuyển giữa các vùng cảng ra sao?' (cg-63): không cụm nào đủ sản lượng năm theo vùng.
       {q: 'Công suất mới nào sắp vào, so với nhu cầu thế nào?', id: 'cg-ov-supply', main: ['cg-64']},
       {q: 'Mã niêm yết có bao nhiêu lợi ích kinh tế trong cụm?', id: 'cg-ov-expo', main: ['cg-65']},
@@ -55,7 +56,7 @@ const CFG = {
       {q: 'Tàu container cập cảng nhiều hơn hay ít hơn cùng kỳ?', id: 'cg-q-calls', main: ['cg-22']},
       {stage: 'out'},
       {q: 'Hàng container qua cảng Việt Nam tăng bao nhiêu?', id: 'cg-q-box', main: ['cg-23'], sup: ['cg-11']},
-      {q: 'Cụm cảng, doanh nghiệp nào tăng sản lượng nhanh nhất?', id: 'cg-q-cluster', main: ['cg-12']},
+      // 04/12/2026 bỏ 'Cụm cảng, doanh nghiệp nào tăng sản lượng nhanh nhất?' (bảng cg-12, nằm trong of-rest ẩn).
     ]},
     {k: 'tariff', t: 'Giá bốc xếp & cạnh tranh', d: 'Khung giá sàn tàu mẹ, giá thực tế, chỉ số giá dịch vụ và thị phần trong cụm Cái Mép.', kpis: ['spk-cg-ppih', 'spk-cg-caimep'],
       asof: [['chỉ số giá', () => [MAC().ppi_handling], 'q'], ['lượt tàu Cái Mép', () => [PWP().port903], 'd']],
@@ -65,7 +66,7 @@ const CFG = {
       {q: 'Giá bốc xếp thực tế có theo kịp giá sàn?', id: 'cg-q-floorgap', main: ['cg-24']},
       {stage: 'prod'},
       {q: 'Giá dịch vụ bốc xếp, kho bãi tăng bao nhiêu so với cùng kỳ?', id: 'cg-q-ppi', main: ['cg-07']},
-      {q: 'Cảng nước sâu thu cao hơn khu vực I bao nhiêu?', id: 'cg-q-deep', main: ['cg-25']},
+      // 04/12/2026 bỏ 'Cảng nước sâu thu cao hơn khu vực I bao nhiêu?' (bảng cg-25, nằm trong of-rest ẩn).
       {stage: 'out'},
       {q: 'Ai đang giành thị phần tàu mẹ ở Cái Mép – Thị Vải?', id: 'cg-q-caimep', main: ['cg-08']},
     ]},
