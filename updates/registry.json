@@ -2852,6 +2852,38 @@
     "Không cộng TEU với tấn, không đếm trùng phân kỳ"
    ]
   },
+ {
+  "id": "port.hah",
+  "tier": "C",
+  "title": "HAH: đội tàu, lịch bàn giao tàu mới, hợp đồng cho thuê, giá thuê tàu thị trường",
+  "schedule": {
+   "type": "monthly",
+   "at": "07:00",
+   "days": [
+    20
+   ]
+  },
+  "publication": "BCTN, bản tin IR, báo cáo CTCK HAH theo quý; thông báo bàn giao, tái ký theo sự kiện",
+  "source": {
+   "name": "Hải An (HAH), ACBS, TCBS, Rồng Việt, Linerlytica",
+   "url": "https://haiants.vn/"
+  },
+  "where": {
+   "page": "Cang-bien/index.html",
+   "file": "data/port-hah.js",
+   "blocks": [
+    "cg-76",
+    "cg-77",
+    "cg-78"
+   ]
+  },
+  "how": "Sửa đúng dòng trong data/port/hah/*.json (mỗi dòng có source_url; hợp đồng tái ký thêm dòng mới, không ghi đè), rồi chạy python scripts/build_port_hah.py.",
+  "gates": [
+   "Mỗi điểm dữ liệu có nguồn truy xuất được",
+   "Không suy diễn ngày hợp đồng, không gán giá thuê trung bình cho từng tàu",
+   "Không lẫn giá thuê tàu với cước vận tải"
+  ]
+ },
   {
    "id": "port.companies",
    "tier": "C",

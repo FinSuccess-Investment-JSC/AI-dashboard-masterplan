@@ -78,7 +78,8 @@ const CFG = {
       {q: 'Cước container giao ngay đang tăng hay giảm?', id: 'cg-q-wci', main: ['cg-05'], sup: ['cg-04']},
       {q: 'Tuyến nào đắt nhất, thay đổi nhanh nhất?', id: 'cg-q-fbx', main: ['cg-15']},
       {stage: 'out'},
-      {q: 'HAH mở rộng đội tàu ra sao, giá thuê tàu thế nào?', id: 'cg-q-hah', main: ['cg-16']},
+      // 04/12/2026: 3.4 thành Fleet & Charter Tracker (app/port-hah.js): Gantt bàn giao tàu mới, công suất, giá thuê, Gantt hợp đồng.
+      {q: 'HAH mở rộng đội tàu ra sao, giá thuê tàu thế nào?', id: 'cg-q-hah', main: ['cg-16'], sup: ['cg-76'], more: ['cg-77', 'cg-78']},
     ]},
     {k: 'logistics', t: 'Kho bãi & hàng không', d: 'Hàng hàng không, đường thủy nội địa, kho hàng không và mốc Long Thành.', kpis: ['spk-air', 'spk-cg-inland', 'spk-cg-ppiw'],
       asof: [['', () => [MAC().air_freight, MAC().inland_freight], 'm'], ['giá kho bãi', () => [MAC().ppi_warehouse], 'q']],
@@ -87,7 +88,7 @@ const CFG = {
       {q: 'Hàng hàng không của hãng Việt Nam tăng bao nhiêu?', id: 'cg-q-air', main: ['cg-17']},
       {q: 'Hàng thủy nội địa, dòng gom hàng cho cảng, đi hướng nào?', id: 'cg-q-inland', main: ['cg-18']},
       {stage: 'prod'},
-      {q: 'Kho hàng không còn bao nhiêu công suất, Long Thành khi nào vào?', id: 'cg-q-warehouse', main: ['cg-19']},
+      // 04/12/2026 bỏ 'Kho hàng không còn bao nhiêu công suất, Long Thành khi nào vào?' (bảng cg-19, nằm trong of-rest ẩn).
       {stage: 'out'},
       LINK('#cg-q-ppi', 'Giá bốc xếp & cạnh tranh › 2.3', 'Giá kho bãi so cùng kỳ', 'Dòng kho bãi trong chart chỉ số giá dịch vụ'),
     ]},
@@ -99,7 +100,7 @@ const CFG = {
       {q: 'Công suất container mới vào năm nào, bao nhiêu?', id: 'cg-q-newcap', main: ['cg-40'], more: ['cg-42']},
       {stage: 'out'},
       {q: 'Bến nào đang chạy vượt công suất thiết kế?', id: 'cg-q-util', main: ['cg-43']},
-      LINK('#of-mt1-outlook', 'Tổng quan ngành › 02 Triển vọng', 'Cung – cầu container hai cụm cảng chính', 'Công suất so sản lượng Hải Phòng, Cái Mép'),
+      // 04/12/2026 bỏ thẻ 'Cung – cầu container hai cụm cảng chính' (bản vẽ lại của cg-09, có cột Ý nghĩa) ở Dự án cảng mới.
     ]},
   ],
   // Chính sách: sub-tab cuối của Bức tranh ngành; 2 nhóm dạng nút, mỗi nhóm có cột trái liệt kê module (app/port-policy.js vẽ hình từ data/port-policy.js).

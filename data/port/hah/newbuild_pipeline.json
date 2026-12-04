@@ -1,0 +1,387 @@
+[
+ {
+  "vessel_id": "YZJ2025-1744",
+  "spec_alias": "YZJ2025-1744",
+  "shipyard": "Yangzijiang Shipbuilding Group - Jiangsu New Yangzi Shipbuilding Co., Ltd (TQ)",
+  "capacity_teu": 3000,
+  "design_teu": 3006,
+  "contract_date": "2025-05",
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2027-12",
+  "actual_delivery_date": null,
+  "date_precision": "month",
+  "contract_value": null,
+  "contract_value_note": "Giá từng tàu chưa công bố. Tham chiếu: tổng giá trị tài sản 3 tàu 1744/1746/1747 = 3.825 tỷ VND (~1.275 tỷ/tàu, tính lại); HĐQT 04/2025 ước tổng đầu tư 1 tàu 3.000 TEU 46 triệu USD (tapchicongthuong 21/04/2025).",
+  "currency": null,
+  "economic_interest_pct": 60,
+  "investment_type": "BCC",
+  "project_status": "planned",
+  "payment_progress": null,
+  "delivery_history": [
+   {
+    "date": "2025-05-07",
+    "expected_delivery": "2027-12 (tàu đầu)",
+    "source_url": "https://haiants.vn/tin-noi-bo/hai-an-ky-ket-hop-dong-dong-moi-02-tau-container-3.000-teu-tai-trung-quoc-n5683.html"
+   },
+   {
+    "date": "2026-03-06",
+    "expected_delivery": "2027-12 (tàu đầu)",
+    "source_url": "https://static2.vietstock.vn/vietstock/2026/3/9/20260306___hah___bao_cao_thuong_nien_nam_2025.pdf"
+   },
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2027-12",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf | https://baodautu.vn/viconship-hop-tac-hai-an-dau-tu-5-tau-container-d545816.html",
+  "source_page": "ACBS p.5 (bảng); TCBS p.5; baodautu 17/03/2026",
+  "publication_date": "2026-11-05",
+  "note": "Chưa có tin cắt thép/đặt ky/hạ thủy (tìm đến 04/12/2026). design 3.006 TEU lấy từ bài haiants 07/05/2025 cho lớp tàu 3.000 TEU. Hợp đồng đóng tàu gốc 05/2025 (HĐQT 0204-2025/NQ-HĐQT 16/04/2025); hợp đồng hợp tác BCC với VSC ký 03/2026 (cho 1744, 1746, 1747).",
+  "payment_note": "Vốn góp BCC với Viconship cho 3 tàu 1744/1746/1747: vốn góp 1.570 tỷ trên tổng giá trị tài sản 3.825 tỷ (HAH 60% = 942 tỷ; VSC 40%); vay NH 2.255 tỷ (65% giá đóng tàu cho 1744 và 1746, 50% cho 1747); nghị quyết 30/09/2026 (TCBS p.5; 24hmoney 01/10/2026). Theo mốc thanh toán hợp đồng đóng tàu; % đã thanh toán chưa công bố."
+ },
+ {
+  "vessel_id": "YZJ2025-1745",
+  "spec_alias": "YZJ2025-1745",
+  "shipyard": "Yangzijiang Shipbuilding Group - Jiangsu New Yangzi Shipbuilding Co., Ltd (TQ)",
+  "capacity_teu": 3000,
+  "design_teu": 3006,
+  "contract_date": "2025-05",
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2028-03",
+  "actual_delivery_date": null,
+  "date_precision": "month",
+  "contract_value": null,
+  "contract_value_note": "Giá từng tàu chưa công bố. Tham chiếu: tổng giá trị tài sản 3 tàu 1744/1746/1747 = 3.825 tỷ VND (~1.275 tỷ/tàu, tính lại); HĐQT 04/2025 ước tổng đầu tư 1 tàu 3.000 TEU 46 triệu USD (tapchicongthuong 21/04/2025).",
+  "currency": null,
+  "economic_interest_pct": 100,
+  "investment_type": "direct",
+  "project_status": "planned",
+  "payment_progress": null,
+  "delivery_history": [
+   {
+    "date": "2025-05-07",
+    "expected_delivery": "2028-03 (tàu thứ 2)",
+    "source_url": "https://haiants.vn/tin-noi-bo/hai-an-ky-ket-hop-dong-dong-moi-02-tau-container-3.000-teu-tai-trung-quoc-n5683.html"
+   },
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2028-03",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://doanhnhan.baophapluat.vn/van-tai-va-xep-do-hai-an-hah-du-chi-70-trieu-usd-dong-2-tau-container-ban-giao-vao-nam-2029.html",
+  "source_page": "ACBS p.5; baophapluat 18/10/2026 (đoạn YZJ2025-1745)",
+  "publication_date": "2026-11-05",
+  "note": "ACBS ghi HAH (không BCC); thực chất qua BCC với công ty con HACT nên lợi ích ~100% với giả định HACT hợp nhất - tỷ lệ sở hữu HACT chưa kiểm tra. haiants.vn 07/05/2025: HATS ký 1 tàu, HACT ký 1 tàu; AR2025: 4 tàu = 3 HATS + 1 HACT.",
+  "payment_note": "HĐQT 09/10/2026 thông qua phụ lục BCC với Cty TNHH Vận tải Container Hải An (HACT, công ty con) để đầu tư/khai thác YZJ2025-1745; vốn góp theo mốc thanh toán hợp đồng đóng tàu (baophapluat 18/10/2026). Chưa có % đã trả."
+ },
+ {
+  "vessel_id": "YZJ2025-1746",
+  "spec_alias": "YZJ2025-1746",
+  "shipyard": "Yangzijiang Shipbuilding Group - Jiangsu New Yangzi Shipbuilding Co., Ltd (TQ)",
+  "capacity_teu": 3000,
+  "design_teu": 3006,
+  "contract_date": null,
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2028-06",
+  "actual_delivery_date": null,
+  "date_precision": "month",
+  "contract_value": null,
+  "contract_value_note": "Giá từng tàu chưa công bố. Tham chiếu: tổng giá trị tài sản 3 tàu 1744/1746/1747 = 3.825 tỷ VND (~1.275 tỷ/tàu, tính lại); HĐQT 04/2025 ước tổng đầu tư 1 tàu 3.000 TEU 46 triệu USD (tapchicongthuong 21/04/2025).",
+  "currency": null,
+  "economic_interest_pct": 60,
+  "investment_type": "BCC",
+  "project_status": "planned",
+  "payment_progress": null,
+  "delivery_history": [
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2028-06",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf",
+  "source_page": "ACBS p.5; TCBS p.5",
+  "publication_date": "2026-11-05",
+  "note": "Ngày ký hợp đồng riêng của thân tàu này không công bố (haiants 05/2025: 2 tàu chắc chắn + 2 quyền chọn; AR2025: 4 hợp đồng đã ký trong 2025).",
+  "payment_note": "Vốn góp BCC với Viconship cho 3 tàu 1744/1746/1747: vốn góp 1.570 tỷ trên tổng giá trị tài sản 3.825 tỷ (HAH 60% = 942 tỷ; VSC 40%); vay NH 2.255 tỷ (65% giá đóng tàu cho 1744 và 1746, 50% cho 1747); nghị quyết 30/09/2026 (TCBS p.5; 24hmoney 01/10/2026). Theo mốc thanh toán hợp đồng đóng tàu; % đã thanh toán chưa công bố."
+ },
+ {
+  "vessel_id": "YZJ2025-1747",
+  "spec_alias": "YZJ2025-1747",
+  "shipyard": "Yangzijiang Shipbuilding Group - Jiangsu New Yangzi Shipbuilding Co., Ltd (TQ)",
+  "capacity_teu": 3000,
+  "design_teu": 3006,
+  "contract_date": null,
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2028-09",
+  "actual_delivery_date": null,
+  "date_precision": "month",
+  "contract_value": null,
+  "contract_value_note": "Giá từng tàu chưa công bố. Tham chiếu: tổng giá trị tài sản 3 tàu 1744/1746/1747 = 3.825 tỷ VND (~1.275 tỷ/tàu, tính lại); HĐQT 04/2025 ước tổng đầu tư 1 tàu 3.000 TEU 46 triệu USD (tapchicongthuong 21/04/2025).",
+  "currency": null,
+  "economic_interest_pct": 60,
+  "investment_type": "BCC",
+  "project_status": "planned",
+  "payment_progress": null,
+  "delivery_history": [
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2028-09",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf",
+  "source_page": "ACBS p.5; TCBS p.5",
+  "publication_date": "2026-11-05",
+  "note": "Vay NH chỉ 50% giá đóng tàu (thấp hơn 1744/1746).",
+  "payment_note": "Vốn góp BCC với Viconship cho 3 tàu 1744/1746/1747: vốn góp 1.570 tỷ trên tổng giá trị tài sản 3.825 tỷ (HAH 60% = 942 tỷ; VSC 40%); vay NH 2.255 tỷ (65% giá đóng tàu cho 1744 và 1746, 50% cho 1747); nghị quyết 30/09/2026 (TCBS p.5; 24hmoney 01/10/2026). Theo mốc thanh toán hợp đồng đóng tàu; % đã thanh toán chưa công bố."
+ },
+ {
+  "vessel_id": "C7100-15",
+  "spec_alias": "Hải An Green 01",
+  "shipyard": "China Shipbuilding Trading Co. (CSTC) / Dalian Shipbuilding Industry Co. (DSIC), TQ",
+  "capacity_teu": 7100,
+  "design_teu": 7165,
+  "contract_date": "2025-11-12",
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2028-06",
+  "actual_delivery_date": null,
+  "date_precision": "month",
+  "contract_value": 86.6,
+  "contract_value_note": "AR2025 mục Đầu tư: 86,6 triệu USD/tàu cho 2 tàu 7.100 TEU của Hải An Green.",
+  "currency": "USD",
+  "economic_interest_pct": 40,
+  "investment_type": "green_shipping",
+  "project_status": "planned",
+  "payment_progress": "Góp thêm 193,3 tỷ đồng vào Hải An Green trước đợt thanh toán 2 (HĐQT 07/2026)",
+  "delivery_history": [
+   {
+    "date": "2025-11-17",
+    "expected_delivery": "2028-06 (tàu 1)",
+    "source_url": "https://haiants.vn/tin-noi-bo/hai-an-ky-hop-dong-dong-moi-tau-container-7.100-teu-buoc-tien-chien-luoc-vuon-tam-khu-vuc-cho-doi-tau-n6294.html"
+   },
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2028-06 (ACBS ghi tên N/a)",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   },
+   {
+    "date": "2026-12-04",
+    "expected_delivery": "2028-2030 (trang Green gộp 4 tàu 7.100)",
+    "source_url": "https://haiants.vn/cong-ty-tnhh-hai-an-green-shipping-lines--m31.html"
+   }
+  ],
+  "source_url": "https://haiants.vn/tin-noi-bo/hai-an-ky-hop-dong-dong-moi-tau-container-7.100-teu-buoc-tien-chien-luoc-vuon-tam-khu-vuc-cho-doi-tau-n6294.html | https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://thuonghieucongluan.com.vn/hah-rot-them-gan-200-ty-dong-vao-lien-doanh-voi-viconship-tang-toc-dong-moi-doi-tau-container-a325519.html",
+  "source_page": "ACBS p.5; haiants 17/11/2025; thuonghieucongluan 07/07/2026",
+  "publication_date": "2026-11-05",
+  "note": "Thứ tự C7100-15=06/2028 và C7100-16=09/2028 là GIẢ ĐỊNH theo số hiệu (nguồn chỉ nói 2 tàu 06/2028 và 09/2028). XUNG ĐỘT NHÃN: HĐQT 07/2026 gán C7100-15/16 cho Hải An Green, nhưng bảng ACBS ghi C7100-15/16 vào nhóm BCC 2029 và để Green là N/a. Ngày ký 12/11/2025 theo haiants 17/11/2025; báo chí khác ghi 20/03/2026 (thuộc cặp BCC). Có quyền chọn thêm 2 tàu cùng loại. DWT 81.000, 4.164 TEU boong + 3.001 TEU hầm.",
+  "payment_note": "HĐQT 07/2026 góp thêm 193,3 tỷ đồng vào Hải An Green (2026-27) trước thời điểm thanh toán đợt 2 cho C7100-15 và C7100-16 (thuonghieucongluan 07/07/2026). % đã thanh toán chưa công bố."
+ },
+ {
+  "vessel_id": "C7100-16",
+  "spec_alias": "Hải An Green 02",
+  "shipyard": "CSTC / DSIC, TQ",
+  "capacity_teu": 7100,
+  "design_teu": 7165,
+  "contract_date": "2025-11-12",
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2028-09",
+  "actual_delivery_date": null,
+  "date_precision": "month",
+  "contract_value": 86.6,
+  "contract_value_note": "AR2025 mục Đầu tư: 86,6 triệu USD/tàu.",
+  "currency": "USD",
+  "economic_interest_pct": 40,
+  "investment_type": "green_shipping",
+  "project_status": "planned",
+  "payment_progress": "Góp thêm 193,3 tỷ đồng vào Hải An Green trước đợt thanh toán 2 (HĐQT 07/2026)",
+  "delivery_history": [
+   {
+    "date": "2025-11-17",
+    "expected_delivery": "2028-09 (tàu 2)",
+    "source_url": "https://haiants.vn/tin-noi-bo/hai-an-ky-hop-dong-dong-moi-tau-container-7.100-teu-buoc-tien-chien-luoc-vuon-tam-khu-vuc-cho-doi-tau-n6294.html"
+   },
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2028-09 (ACBS)",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://haiants.vn/tin-noi-bo/hai-an-ky-hop-dong-dong-moi-tau-container-7.100-teu-buoc-tien-chien-luoc-vuon-tam-khu-vuc-cho-doi-tau-n6294.html | https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://thuonghieucongluan.com.vn/hah-rot-them-gan-200-ty-dong-vao-lien-doanh-voi-viconship-tang-toc-dong-moi-doi-tau-container-a325519.html",
+  "source_page": "ACBS p.5; haiants 17/11/2025",
+  "publication_date": "2026-11-05",
+  "note": "Xem ghi chú C7100-15 về nhãn và thứ tự.",
+  "payment_note": "Như C7100-15 (đợt thanh toán 2, góp vốn Green 193,3 tỷ)."
+ },
+ {
+  "vessel_id": "C7100-17",
+  "spec_alias": "BCC 7100-01",
+  "shipyard": "CSTC / DSIC, TQ (Dalian)",
+  "capacity_teu": 7100,
+  "design_teu": 7165,
+  "contract_date": "2026-03-20",
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2029",
+  "actual_delivery_date": null,
+  "date_precision": "year",
+  "contract_value": null,
+  "contract_value_note": "Tổng vốn đầu tư tối đa 184 triệu USD cho 2 tàu (HĐQT 16/03/2026; ~92 triệu/tàu tính lại, không phải giá hợp đồng công bố từng tàu). Vay hợp vốn Bank SinoPac tối đa 121,24 triệu USD.",
+  "currency": "USD",
+  "economic_interest_pct": 60,
+  "investment_type": "BCC",
+  "project_status": "planned",
+  "payment_progress": "Đã đặt cọc 907 tỷ đồng tại Dalian cho nhóm tàu BCC 7.100 TEU (30/09/2026)",
+  "delivery_history": [
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2029 (ACBS, gọi là C7100-15)",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   },
+   {
+    "date": "2026-11-03",
+    "expected_delivery": "TCBS gọi C7100-17/18, không nêu ngày giao",
+    "source_url": "https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+   },
+   {
+    "date": "2026-12-04",
+    "expected_delivery": "2028-2030 (trang Green gộp 4 tàu 7.100)",
+    "source_url": "https://haiants.vn/cong-ty-tnhh-hai-an-green-shipping-lines--m31.html"
+   }
+  ],
+  "source_url": "https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf | https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://baodautu.vn/viconship-hop-tac-hai-an-dau-tu-5-tau-container-d545816.html",
+  "source_page": "TCBS p.2,4,5; ACBS p.5; baodautu 17/03/2026",
+  "publication_date": "2026-11-05",
+  "note": "BCC với Viconship: mỗi hợp đồng VSC góp 40% (baodautu 17/03/2026), HAH điều hành. Ngày ký 20/03/2026 theo báo chí (baophapluat/vietbao), chưa đối chiếu nghị quyết gốc. Nhãn C7100-17/18 theo TCBS và baodautu; ACBS gọi cặp BCC 7100 là C7100-15/16. Giao hàng từ cuối 2027 theo tài liệu ĐHĐCĐ 2026 nói chung (báo chí).",
+  "payment_note": "TCBS p.2/p.4: đến 30/09/2026 đặt cọc 907 tỷ đồng tại Dalian Shipbuilding (trả trước dài hạn cho người bán 1.603 tỷ). Tính lại ~19% của 184 triệu USD (giả định ~26.300 VND/USD, KHÔNG phải số công bố). HAH dự kiến góp ~1.987 tỷ cho 5 tàu BCC; vốn vay 50-70% giá đóng mới, phần lớn trả khi nhận tàu (ACBS p.5)."
+ },
+ {
+  "vessel_id": "C7100-18",
+  "spec_alias": "BCC 7100-02",
+  "shipyard": "CSTC / DSIC, TQ (Dalian)",
+  "capacity_teu": 7100,
+  "design_teu": 7165,
+  "contract_date": "2026-03-20",
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2029",
+  "actual_delivery_date": null,
+  "date_precision": "year",
+  "contract_value": null,
+  "contract_value_note": "Xem C7100-17.",
+  "currency": "USD",
+  "economic_interest_pct": 60,
+  "investment_type": "BCC",
+  "project_status": "planned",
+  "payment_progress": "Đã đặt cọc 907 tỷ đồng tại Dalian cho nhóm tàu BCC 7.100 TEU (30/09/2026)",
+  "delivery_history": [
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2029 (ACBS, gọi là C7100-16)",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf | https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf | https://baodautu.vn/viconship-hop-tac-hai-an-dau-tu-5-tau-container-d545816.html",
+  "source_page": "TCBS p.5; ACBS p.5",
+  "publication_date": "2026-11-05",
+  "note": "Xem ghi chú C7100-17.",
+  "payment_note": "Như C7100-17."
+ },
+ {
+  "vessel_id": "H2692",
+  "spec_alias": "H2692",
+  "shipyard": "Guangzhou Wenchong Shipyard (CSSC), Quảng Châu TQ",
+  "capacity_teu": 1900,
+  "design_teu": 1928,
+  "contract_date": null,
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2029-10-31",
+  "actual_delivery_date": null,
+  "date_precision": "day",
+  "contract_value": 33.5,
+  "contract_value_note": "LOI 18/08/2026 ~67 triệu USD cho 2 tàu (~33,5 triệu/tàu); tổng vốn đầu tư tối đa 70 triệu USD (HĐQT 16/10/2026).",
+  "currency": "USD",
+  "economic_interest_pct": 100,
+  "investment_type": "direct",
+  "project_status": "planned",
+  "payment_progress": null,
+  "delivery_history": [
+   {
+    "date": "2026-10-18",
+    "expected_delivery": "chậm nhất 2029-10-31",
+    "source_url": "https://doanhnhan.baophapluat.vn/van-tai-va-xep-do-hai-an-hah-du-chi-70-trieu-usd-dong-2-tau-container-ban-giao-vao-nam-2029.html"
+   },
+   {
+    "date": "2026-11-03",
+    "expected_delivery": "chậm nhất 31/10/2029",
+    "source_url": "https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf"
+   },
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2029-10",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://doanhnhan.baophapluat.vn/van-tai-va-xep-do-hai-an-hah-du-chi-70-trieu-usd-dong-2-tau-container-ban-giao-vao-nam-2029.html | https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf | https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf",
+  "source_page": "TCBS p.2,5; ACBS p.5; baophapluat 18/10/2026",
+  "publication_date": "2026-11-03",
+  "note": "Thiết kế 1.928 TEU (644 hầm + 1.284 boong), sức chở khai thác ~1.343 TEU theo báo Pháp Luật. chậm nhất là hạn bàn giao hợp đồng, không phải lịch dự kiến.",
+  "payment_note": "Mới LOI + HĐQT phê duyệt 16/10/2026; chưa có thanh toán công bố."
+ },
+ {
+  "vessel_id": "H2693",
+  "spec_alias": "H2693",
+  "shipyard": "Guangzhou Wenchong Shipyard (CSSC), Quảng Châu TQ",
+  "capacity_teu": 1900,
+  "design_teu": 1928,
+  "contract_date": null,
+  "construction_start": null,
+  "keel_laying_date": null,
+  "launching_date": null,
+  "expected_delivery_date": "2029-11-30",
+  "actual_delivery_date": null,
+  "date_precision": "day",
+  "contract_value": 33.5,
+  "contract_value_note": "Xem H2692.",
+  "currency": "USD",
+  "economic_interest_pct": 100,
+  "investment_type": "direct",
+  "project_status": "planned",
+  "payment_progress": null,
+  "delivery_history": [
+   {
+    "date": "2026-10-18",
+    "expected_delivery": "chậm nhất 2029-11-30",
+    "source_url": "https://doanhnhan.baophapluat.vn/van-tai-va-xep-do-hai-an-hah-du-chi-70-trieu-usd-dong-2-tau-container-ban-giao-vao-nam-2029.html"
+   },
+   {
+    "date": "2026-11-05",
+    "expected_delivery": "2029-11",
+    "source_url": "https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf"
+   }
+  ],
+  "source_url": "https://doanhnhan.baophapluat.vn/van-tai-va-xep-do-hai-an-hah-du-chi-70-trieu-usd-dong-2-tau-container-ban-giao-vao-nam-2029.html | https://static1.vietstock.vn/edocs/22812/20261103_HAH_Bao_cao_cap_nhat_KQKD_Q3_2026.pdf | https://acbs.com.vn/acbsmedia/2026/11/HAH_Cap-nhat-Q3-2026.pdf",
+  "source_page": "TCBS p.2,5; ACBS p.5",
+  "publication_date": "2026-11-03",
+  "note": "Xem H2692.",
+  "payment_note": "Xem H2692."
+ }
+]

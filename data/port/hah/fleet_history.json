@@ -1,0 +1,74 @@
+[
+ {
+  "year": 2018,
+  "ships": 5,
+  "teu": 5200,
+  "as_of": "2018-12-31",
+  "source_url": "https://static2.vietstock.vn/vietstock/2024/2/27/20240227_20240227___hah___bao_cao_thuong_nien_nam_2023.pdf",
+  "note": "TÍNH LẠI (derived) từ mốc mua tàu AR2023 tr.3-4 + TEU từng tàu: PARK 787, SONG 1.121, TIME 1.032, BELL 1.200, LINK 1.060. HAIAN FAIR bán 03/2018 (AR2018). Chưa có số tổng công bố."
+ },
+ {
+  "year": 2019,
+  "ships": 6,
+  "teu": 6994,
+  "as_of": "2019-12-31",
+  "source_url": "https://static2.vietstock.vn/vietstock/2024/2/27/20240227_20240227___hah___bao_cao_thuong_nien_nam_2023.pdf",
+  "note": "Derived: +HAIAN MIND 1.794 (5/2019). Không có số tổng công bố."
+ },
+ {
+  "year": 2020,
+  "ships": 7,
+  "teu": 8571,
+  "as_of": "2020-12-31",
+  "source_url": "https://static2.vietstock.vn/vietstock/2024/2/27/20240227_20240227___hah___bao_cao_thuong_nien_nam_2023.pdf",
+  "note": "Derived: +HAIAN VIEW 1.577 (7/2020). Khớp: AR2023 nói HAIAN EAST (4/2021) là tàu thứ 8."
+ },
+ {
+  "year": 2021,
+  "ships": 9,
+  "teu": 12013,
+  "as_of": "2021-12-31",
+  "source_url": "https://static2.vietstock.vn/vietstock/2024/2/27/20240227_20240227___hah___bao_cao_thuong_nien_nam_2023.pdf",
+  "note": "Số tàu công bố: HAIAN WEST (29/04/2021) là tàu thứ 9 (AR2023 tr.5). TEU derived: +EAST 1.702 +WEST 1.740."
+ },
+ {
+  "year": 2022,
+  "ships": 11,
+  "teu": 16000,
+  "as_of": "2022-11-11",
+  "source_url": "https://static2.vietstock.vn/vietstock/2024/2/27/20240227_20240227___hah___bao_cao_thuong_nien_nam_2023.pdf",
+  "note": "CÔNG BỐ: sau HAIAN ROSE đội tàu 11 chiếc, gần 16.000 TEU (AR2023 tr.5). Cộng dồn danh sách 12 tàu = 17.092 TEU nên suy ra 1 tàu (HAIAN SONG 1.121 TEU) rời đội tàu trong 2022 - ngày bán KHÔNG tìm thấy trong nguồn."
+ },
+ {
+  "year": 2023,
+  "ships": 12,
+  "teu": 17752,
+  "as_of": "2023-12-31",
+  "source_url": "https://static2.vietstock.vn/vietstock/2024/2/27/20240227_20240227___hah___bao_cao_thuong_nien_nam_2023.pdf",
+  "note": "Derived: 11 tàu (~15.971 TEU) + HAIAN ALFA 1.781 (15/12/2023)."
+ },
+ {
+  "year": 2024,
+  "ships": 16,
+  "teu": 26500,
+  "as_of": "2024-12-31",
+  "source_url": "https://doanhnhan.baophapluat.vn/doanh-nghiep-co-doi-tau-container-top-100-the-gioi-dang-kinh-doanh-nhu-the-nao-78274.html",
+  "note": "Báo Pháp Luật (qua tìm kiếm, chưa mở bài gốc): 2024 nhận 4 tàu (BETA, SKY, OPUS + GAMA), 16 tàu/26.500 TEU. Cộng derived 26.495 TEU khớp. ACBS cuối 8/2024: 15 tàu/23.000 TEU (snippet)."
+ },
+ {
+  "year": 2025,
+  "ships": 18,
+  "teu": 29300,
+  "as_of": "2025-12-31",
+  "source_url": "https://static2.vietstock.vn/vietstock/2026/3/9/20260306___hah___bao_cao_thuong_nien_nam_2025.pdf",
+  "note": "AR2025 mốc quan trọng: 18 tàu / 29.300 TEU; AR2025 mục Đầu tư ghi 29.400 TEU (nội bộ lệch 100 TEU). 04/2025: 17 tàu/28.200 TEU (tapchicongthuong 21/04/2025). Cộng derived 29.297."
+ },
+ {
+  "year": 2026,
+  "ships": 21,
+  "teu": 35700,
+  "as_of": "2026-12-04",
+  "source_url": "https://haiants.vn",
+  "note": "Website haiants.vn (mở 04/12/2026): 21 tàu, 35.700 TEU = 18 tàu hợp nhất (~29.300) + 3 tàu Hải An Green (6.560; HAH 40%). Mốc 05/2026: 20 tàu/33.077 TEU (sau GREEN TIME). Cộng derived 35.857; ACBS 05/11/2026 ghi ~36.000 TEU gồm tàu liên doanh."
+ }
+]
