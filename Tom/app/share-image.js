@@ -558,9 +558,10 @@ html.fs-zoom-lock{overflow:hidden}
   const AUTOC={wide:[1,2,3,2,3,3],tall:[1,1,2,2,2,2]};
   function colsFor(n,ratio){const c=state.cols;return c&&c!=='auto'?Math.max(1,Math.min(+c,n)):AUTOC[ratio][Math.max(0,Math.min(5,n-1))]}
   const hasGrow=()=>state.shapes.some(s=>s.t==='grow');
+  function ratio0(){return state&&state.ratio}
   function needSnap(){
     const ch=state.items.filter(i=>i.card);
-    return ch.length>1||state.items.some(i=>!i.card)||!!state.forceSnap||hasGrow()||state.rng!=='cur'||ch.some(i=>i.ed&&((i.ed.mode&&i.ed.mode!=='global')||i.ed.type));
+    return ch.length>1||(ratio0()!=='fit'&&ch.length>0&&ch.every(i=>mainChart(i.card)))||state.items.some(i=>!i.card)||!!state.forceSnap||hasGrow()||state.rng!=='cur'||ch.some(i=>i.ed&&((i.ed.mode&&i.ed.mode!=='global')||i.ed.type));
   }
   /* ---------- Nhận định có định dạng (04/12/2026, theo Vĩ mô): **đậm**, *nghiêng*, __gạch chân__, ==tô màu==, dòng "- " = gạch đầu dòng ---------- */
   const esc=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
