@@ -1,7 +1,7 @@
 /* Phân bón · Bức tranh ngành › 01 Toàn ngành (Industry Monitor, 04/12/2026, yêu cầu người dùng).
    6 phần: 01 Bức tranh nhanh · 02 Cân đối cung cầu · 03 Mùa vụ và chu kỳ tiêu thụ · 04 Động lực nhu cầu từ nông nghiệp · 05 Thời tiết, nguồn nước · 06 Chu kỳ giá, thương mại toàn cầu.
    Dữ liệu: window.FERT_DATA (scripts/build_fertilizer.py, fetch_fertilizer_extra.py, fetch_fertilizer_crop_progress.py). Không nội suy, không dùng số dự báo.
-   Biểu đồ thiếu dữ liệu hiện thẻ "Chưa đủ dữ liệu" kèm nguồn cần bổ sung; không vẽ số minh họa. Không nhắc doanh nghiệp hay mã cổ phiếu.
+   Biểu đồ chưa đủ dữ liệu thì không dựng (không thẻ rỗng, không số minh họa). Không nhắc doanh nghiệp hay mã cổ phiếu.
    Tiêu thụ biểu kiến = sản xuất nội địa + nhập khẩu − xuất khẩu. Sản xuất chỉ gồm urê và NPK (phạm vi Cục Thống kê công bố hằng tháng) nên là proxy, ghi rõ trên thẻ. */
 (() => {
 'use strict';
@@ -132,10 +132,8 @@ function mk(o) {
   if (window.ResizeObserver) { let w = 0; new ResizeObserver(() => { const nw = body.clientWidth; if (nw && Math.abs(nw - w) > 8) { w = nw; if (api.spec && body.dataset.view !== 'table' && body.querySelector('.fo-svg')) plot(body, api.spec); } }).observe(body); }
   return api;
 }
-const gap = (id, q, why, need, span = 12) => { const c = mk({id, q, span, kind: 'static', cadence: 'rare', src: need.map(n => n[1] ? `<a href="${n[1]}" target="_blank" rel="noopener">${esc(n[0])}</a>` : esc(n[0])).join('; '), noTable: true});
-  c.el.classList.add('fo-gap'); c.body.innerHTML = `<div class="data-gap fo-gapbox"><b>Chưa đủ dữ liệu để vẽ biểu đồ này</b><p>${why}</p><p class="fo-need">Nguồn cần bổ sung: ${need.map(n => esc(n[0])).join(' · ')}</p></div>`; c.sub('Chưa có kỳ dữ liệu'); return c; };
 const panel = (num, title, sub) => el('section', 'pp-panel fo-sec', `<header class="pp-ph"><span class="pp-num">${num}</span><div><h3>${esc(title)}</h3>${sub ? `<p>${sub}</p>` : ''}</div></header>`);
-const grid = (...cards) => { const g = el('div', 'fo-grid12'); cards.forEach(c => g.append(c.el || c)); return g; };
+const grid = (...cards) => { const g = el('div', 'fo-grid12'); cards.forEach(c => { if (c) g.append(c.el || c); }); return g; };
 const note = t => `${t}`;
 
 /* ============ 01 BỨC TRANH NHANH ============ */
@@ -234,10 +232,8 @@ function chart22() {
   c.seg([[1, 'Số tháng'], [3, 'Bình quân trượt 3 tháng'], [12, 'Bình quân trượt 12 tháng']], '1', v => { ma = +v; draw(); }); draw(); return c;
 }
 function section2() {
-  const p = panel('02', 'Cân đối cung cầu và cấu trúc thị trường', 'Thị trường đang mở rộng hay thu hẹp, tăng trưởng đến từ đâu, phụ thuộc nguồn cung bên ngoài tới mức nào.');
-  p.append(grid(chart21(), chart22(),
-    gap('pb-all-23a', 'Nhu cầu phân bón phân bổ theo chủng loại thế nào?', 'Chưa có chuỗi tiêu thụ theo chủng loại (urê, DAP, NPK, kali…) đồng nhất về phạm vi và kỳ; không suy diễn tỷ trọng còn thiếu.', [['Hiệp hội Phân bón Việt Nam / Cục Bảo vệ thực vật', null], ['Hải quan theo mã HS 3102–3105', null]], 6),
-    gap('pb-all-23b', 'Nguồn cung nội địa và nhập khẩu khác nhau thế nào theo chủng loại?', 'Sản xuất công bố hằng tháng chỉ có urê và NPK; nhập khẩu theo chủng loại cần bóc từ biểu hải quan theo mã HS. Chưa đủ để ghép cùng cơ sở.', [['Cục Hải quan · nhập khẩu theo mã HS', 'https://www.customs.gov.vn/'], ['Cục Thống kê · sản xuất DAP, lân', null]], 6)));
+  const p = panel('02', 'Cân đối cung cầu', 'Thị trường đang mở rộng hay thu hẹp, tăng trưởng đến từ đâu, phụ thuộc nguồn cung bên ngoài tới mức nào.');
+  p.append(grid(chart21(), chart22()));
   return p;
 }
 
@@ -502,8 +498,8 @@ function chart52() {
 }
 function section5() {
   const p = panel('05', 'Thời tiết, nguồn nước và rủi ro mùa vụ', 'Chỉ báo dẫn dắt về điều kiện canh tác; không mặc định hiện tượng khí hậu làm nhu cầu phân bón tăng hay giảm.');
-  p.append(grid(chart51(), chart52(),
-    gap('pb-all-53', 'Hạn hán, xâm nhập mặn, nguồn nước và thiên tai đang ở mức nào theo từng vùng?', 'Chưa có chuỗi quan trắc hoặc bản tin cảnh báo công bố dạng dữ liệu có cấu trúc (mực nước sông, độ mặn, hạn, ngập, bão) có thể nạp tự động và đối chiếu ngày công bố. Không vẽ thẻ vùng bằng số ước đoán.', [['Trung tâm Dự báo KTTV Quốc gia', 'https://nchmf.gov.vn/'], ['Bộ Nông nghiệp và Môi trường · bản tin hạn, mặn ĐBSCL', 'https://mae.gov.vn/'], ['Cục Quản lý và Xây dựng công trình thủy lợi', null]]))); return p;
+  p.append(grid(chart51(), chart52()));
+  return p;
 }
 
 /* ============ 06 CHU KỲ GIÁ, THƯƠNG MẠI TOÀN CẦU ============ */
@@ -549,7 +545,7 @@ function chart64() {
 function tradeChart(id, key, q, color, short) {
   const CT = ((D.comtrade || {}).series || {})[key], url = '<a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>';
   const ks0 = CT ? Object.keys(CT.data).sort() : [];
-  if (ks0.length < 30) return gap(id, q, 'Chưa nạp đủ chuỗi tháng từ nguồn thống kê thương mại chính thức; không vẽ số ước tính.', [[short + ' · UN Comtrade (HS 31)', 'https://comtradeplus.un.org/']], 6);
+  if (ks0.length < 30) return null;
   const c = mk({id, q, span: 6, src: `${url} · HS 31 (phân bón), trị giá USD, số do quốc gia báo cáo`, note: 'Chỉ có trị giá (triệu USD), chưa có khối lượng; trị giá chịu ảnh hưởng của giá phân bón nên không đồng nghĩa với thay đổi sản lượng. Chưa có nguồn chính thức đã đối chiếu cho các mốc thay đổi chính sách hay đấu thầu quy mô lớn nên không đánh dấu annotation.'});
   const m = CT.data, last = ks0.at(-1); let mode = 'm';
   const draw = () => {
@@ -568,8 +564,8 @@ function section6() {
   p.append(grid(chart61(), chart62(),
     tradeChart('pb-all-63a', 'cn_exp', 'Nguồn cung quốc tế đang mở rộng hay thắt chặt? Xuất khẩu phân bón của Trung Quốc', C.imp, 'Xuất khẩu của Trung Quốc'),
     tradeChart('pb-all-63b', 'in_imp', 'Cầu nhập khẩu lớn nhất thế giới đang mạnh hay yếu? Nhập khẩu phân bón của Ấn Độ', C.pot, 'Nhập khẩu của Ấn Độ'),
-    chart64(),
-    gap('pb-all-64b', 'Cơ cấu nhập khẩu và xuất khẩu phân bón theo quốc gia', 'Chưa có chuỗi theo quốc gia và mặt hàng phân bón; biểu hải quan 5X chỉ nạp cho một số mặt hàng khác.', [['Cục Hải quan · biểu 5X (xuất khẩu theo nước) và biểu nhập khẩu theo nước', 'https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294']]))); return p;
+    chart64()));
+  return p;
 }
 
 function build(pane) {
