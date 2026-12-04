@@ -4,7 +4,7 @@
  "tickers": [
   "SHP"
  ],
- "retrieved_at": "2026-12-03T14:53:40+07:00",
+ "retrieved_at": "2026-12-04T11:10:20+07:00",
  "last_data_date": "2026-10-31",
  "plants": [
   {
@@ -16746,7 +16746,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/list_pNN.html"
   },
   {
@@ -16756,7 +16756,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/annual.html"
   },
   {
@@ -16766,7 +16766,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/plant_shp-da-siat.html"
   },
   {
@@ -16776,7 +16776,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/plant_shp-da-dang-2.html"
   },
   {
@@ -16786,7 +16786,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/plant_shp-da-mbri.html"
   },
   {
@@ -17476,7 +17476,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": "2026-10-05",
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/2026-09_202610054129.html"
   },
   {
@@ -17486,7 +17486,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": "2026-11-06",
-   "retrieved_at": "2026-12-03T14:53:40+07:00",
+   "retrieved_at": "2026-12-04T11:10:20+07:00",
    "raw_file": "data/raw/hydro/shp/2026-10_202611064131.html"
   }
  ],
@@ -17611,7 +17611,7 @@
   },
   {
    "level": "warn",
-   "text": "2024-08 gen: tổng 3 NM 87.32000000000001 ≠ dòng tổng 88.139 (GWh)"
+   "text": "2024-08 gen: tổng 3 NM 87.32 ≠ dòng tổng 88.139 (GWh)"
   },
   {
    "level": "warn",

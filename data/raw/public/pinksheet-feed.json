@@ -3,7 +3,7 @@
  "source": "World Bank Commodity Price Data (The Pink Sheet), monthly",
  "page": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet",
  "file": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
- "updated": "Updated on November 03, 2026",
+ "updated": "Updated on December 02, 2026",
  "status": "tham chiếu thị trường",
  "series": {
   "maize": {
@@ -576,7 +576,11 @@
     ],
     [
      "2026-10",
-     226.5
+     220.3
+    ],
+    [
+     "2026-11",
+     211.8
     ]
    ]
   },
@@ -1151,6 +1155,10 @@
     [
      "2026-10",
      453.0
+    ],
+    [
+     "2026-11",
+     450.0
     ]
    ]
   }
