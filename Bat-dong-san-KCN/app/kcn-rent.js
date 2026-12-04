@@ -353,7 +353,8 @@
         regs.forEach(r => sets.push({label: `Hấp thụ ròng CBRE · Miền ${H.REG[r]}`, type: 'bar', data: labels.map(q => C[r][C.quarters.indexOf(q)]), backgroundColor: colorR(r), borderRadius: 3, maxBarThickness: 26, yAxisID: 'y', kcLab: 'ha'}));
         regs.forEach(r => { const ol = occLine(r, labels); if (ol.data.some(fin)) sets.push(ol); }); }
       else {
-        labels = [...new Set(D.market.map(m => m.period).concat(hist().filter(x => x.source === 'CW' && x.market_level === 'region').map(x => x.period)))].sort((a, b) => K.qk(a) - K.qk(b)).filter(inR);
+        labels = [...new Set(D.market.map(m => m.period).concat(hist().filter(x => x.source === 'CW' && x.market_level === 'region').map(x => x.period)))].sort((a, b) => K.qk(a) - K.qk(b)).filter(inR)
+          .filter(q => D.market.some(m => m.period === q) || hist().some(x => x.source === 'CW' && x.market_level === 'region' && x.period === q && (fin(x.new_supply_ha) || fin(x.net_absorption_ha) || fin(x.occupancy_rate))));  // bỏ quý không có số nào (04/12/2026)
         const at = (r, q) => D.market.find(m => m.region === r && m.period === q);
         const histAt = (r, q, f) => (srcKey() === 'CW' ? (hist().find(x => x.source === 'CW' && x.market_level === 'region' && x.region === r && x.period === q && fin(x[f]) && !NOTPUB.test(x.note || '')) || {})[f] : null);
         const sup = regs.map(r => labels.map(q => histAt(r, q, 'new_supply_ha') ?? null));
@@ -488,7 +489,7 @@
   /* ===================== Điểm vào ===================== */
   function render(box, helpers) {
     H = helpers; D = H.D; K = H.K; st = H.st;
-    box.append(H.el('div', '', H.kpis(kpiList())));
+    box.append(H.el('div', 'kr-kpiwrap', H.kpis(kpiList()).replace('pp-kpis', 'pp-kpis kr-kpis')));  // class kr-kpis: index.html gỡ ẩn riêng hàng ô số này (04/12/2026)
     box.append(H.section('A', 'Giá thuê KCN đang tăng ở đâu và có được nhu cầu thực hỗ trợ không?', 'Đất KCN: giá chào cho cả thời hạn thuê còn lại, không phải tiền thuê hằng tháng; giá giao dịch chưa có nguồn công khai.'));
     const g1 = H.el('div', 'kc-grid kc-mk2'), g2 = H.el('div', 'kc-grid kc-mk2');
     g1.append(trendCard(), growthCard()); g2.append(powerCard(), supplyCard());
