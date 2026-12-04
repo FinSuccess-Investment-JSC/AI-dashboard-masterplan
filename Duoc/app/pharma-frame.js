@@ -22,7 +22,7 @@ const byCanvas = id => $('#' + id)?.closest('.card,.viz-block');
 const GAP = t => `<p class="data-gap of-gap">${t}</p>`;
 const TREE = {
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dược & y tế', intro: '', subs: [
-    {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'Nguyên liệu → sản xuất → phân phối → kênh → người dùng', ids: ['duoc-01', 'duoc-bm', 'duoc-gmp']},
+    {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'Nguyên liệu → sản xuất → phân phối → kênh → người dùng', ids: ['duoc-01', 'duoc-gmp']},
     {k: 'outlook', n: '01', t: 'Triển vọng', small: 'Vị trí chu kỳ · lịch 12 tháng', ids: ['duoc-02', 'duoc-51']},
   ]},
 };
