@@ -1,0 +1,10 @@
+﻿Mục,Tình trạng,Khoảng thiếu / nguyên tắc,Nguồn tiếp tục khai thác
+01_Thi_truong,Một phần,2015–2024 thiếu chuỗi tiêu thụ năm; 2025–2026 thiếu tháng độc lập. 2025 số ước; phân biệt nguồn đầu mối và nguồn vật chất.,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html
+02_San_luong,Một phần,PLX 2024–25 có đầy đủ phân tổ chính; PVOIL 2021–25 rời rạc. Không tự tính thị phần hoặc bán buôn. 29.006 m³ là PTH.,https://www.pvoil.com.vn/bao-cao-thuong-nien
+03_Cua_hang,Một phần,"PVOIL 2021–2025, 2026 H1/9M; 986 chưa xác minh. 610/611 xung đột. PLX thiếu chuỗi trực thuộc. Không tính năng suất với cửa hàng cuối kỳ khi chưa rõ phạm vi.",https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf
+04_Gia_the_gioi,Một phần,5 kỳ gần nhất từ 05/11 tới 03/12/2026; chưa có chuỗi 2015–2026. Giá mazut USD/tấn. Dầu hỏa không công bố giá cơ sở từ 29/04/2026 theo TT 21/2026/TT-BCT.,https://moit.gov.vn/tin-tuc/thong-bao
+05_Gia_noi_dia,Một phần,"Kỳ 26/11 giá trần Bộ Công Thương, không phải giá vùng PLX. Chưa trích ảnh bảng Vùng 1/2. E10 PVOIL thí điểm 01/08/2025; toàn hệ thống 15/05/2026; lộ trình quốc gia theo TT 50/2025/TT-BCT từ 01/06/2026 (cần đối chiếu văn bản sửa đổi).",https://ppms.petrolimex.com.vn/nd/thong-cao-bao-chi.html
+06_Cau_phan_thue,Một phần,"Quỹ BOG kỳ 26/11; thuế TTĐB 0% theo thông cáo PLX, chưa đối chiếu nghị quyết gốc. Chưa có lịch sử thuế và cấu phần giá.",https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf
+07_Nhap_khau,Chưa có số,Khung 2025–11/2026 để nhập dữ liệu HS; chưa lấy được bảng chi tiết. Không biến tổng nhập khẩu thành số theo loại.,
+Quy tắc ETL,Bắt buộc,"Chỉ dùng reported hoặc official_estimate theo đúng mục đích; reported_approx/lower_bound là số xấp xỉ/cận dưới; conflict và exclude_from_PLX không tự động lên chart; missing = null. Ngày công bố chưa kiểm được để trống, không lấy ngày sự kiện thay thế.",
+Ngày khóa dữ liệu,2026-12-04,"File bổ sung một phần, không phải bộ lịch sử hoàn chỉnh.",
