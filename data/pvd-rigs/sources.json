@@ -1,0 +1,65 @@
+{
+ "psi": {
+  "name": "PSI · Cập nhật PVD Q3/2026 (Gantt \"Kế hoạch khoan\": PVD, PSI tổng hợp)",
+  "url": "https://www.psi.vn/uploads/bao-cao/PSI_BC%20cap%20nhat%20PVD_Q3.2026.pdf",
+  "publication_date": "2026-11-20",
+  "page": 4,
+  "kind": "cttk"
+ },
+ "vnd": {
+  "name": "Update (VNDirect 15/06/2026) PVD ngày 15/06/2026 (Figure 9: PVD’s busy drilling schedule for 2026-27)",
+  "url": "https://www.vndirect.com.vn/PVD_Update_20260615.pdf",
+  "publication_date": "2026-06-15",
+  "page": 6,
+  "kind": "cttk"
+ },
+ "bsc": {
+  "name": "BSC · PVD Analyst Meeting Q3/2026",
+  "url": "https://www.bsc.com.vn/Report/ReportFile/16107",
+  "publication_date": "2026-11-02",
+  "page": 3,
+  "kind": "cttk"
+ },
+ "vis": {
+  "name": "VIS Rating · Báo cáo xếp hạng tín nhiệm PV Drilling",
+  "url": "https://cms.visrating.com/ket-qua-xep-hang-tin-nhiem/bao-cao/bao-cao-ket-qua-xep-hang-tin-nhiem-pv-drilling-25112026.200.html",
+  "publication_date": "2026-11-25",
+  "page": null,
+  "kind": "cttk"
+ },
+ "pvd_gt": {
+  "name": "PV Drilling · Giải trình BCTC hợp nhất và công ty mẹ Q3/2026 (công bố HOSE)",
+  "url": "https://www.pvdrilling.com.vn/Data/Sites/1/media/qhcd/thong-tin-cong-bo/2026/20261029%20-%20PVD%20-%20Giai%20trinh%20BCTC%20Hop%20nhat%20va%20Cty%20Me%20-%20Q3-26_Signed.pdf",
+  "publication_date": "2026-10-29",
+  "page": 2,
+  "kind": "company"
+ },
+ "pvd_web": {
+  "name": "PV Drilling · trang giàn khoan (pvdrilling.com.vn/gian-khoan)",
+  "url": "https://www.pvdrilling.com.vn/gian-khoan",
+  "publication_date": "2026-12-04",
+  "page": null,
+  "kind": "company"
+ },
+ "oe_idemitsu": {
+  "name": "Offshore Engineer · Idemitsu Taps PV Drilling for Vietnam’s Offshore Drilling Campaign (trích công bố ký hợp đồng 16/10/2026)",
+  "url": "https://www.oedigital.com/news/543887-idemitsu-taps-pv-drilling-for-vietnam-s-offshore-drilling-campaign",
+  "publication_date": "2026-10-26",
+  "page": null,
+  "kind": "press"
+ },
+ "oe_zaru": {
+  "name": "Offshore Engineer · PV Drilling Secures Jack-Up Rig Deal from Zarubezhneft off Vietnam",
+  "url": "https://www.oedigital.com/news/539200-pv-drilling-secures-jack-up-rig-deal-from-zarubezhneft-off-vietnam",
+  "publication_date": "2026-05-14",
+  "page": null,
+  "kind": "press"
+ },
+ "user": {
+  "name": "Bảng tham chiếu ban đầu do người dùng cung cấp (từ báo cáo phân tích cuối năm 2026), chưa xác minh từng ngày",
+  "url": null,
+  "publication_date": "2026-12-04",
+  "page": null,
+  "kind": "reference"
+ }
+}
