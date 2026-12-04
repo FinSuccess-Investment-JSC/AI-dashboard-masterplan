@@ -290,7 +290,7 @@ const PICT = [
       L('#of-mt4-law', 'Luật Dầu khí 2026', 'Phân cấp cho Petrovietnam, ưu đãi mỏ cận biên: tác động ở đầu nguồn chu kỳ đầu tư'),
       {stage: 'prod'},
       {q: 'Sản lượng khai thác dầu khí trong nước đang tăng hay giảm?', id: 'output', main: ['dau-khi-15'], more: ['#chVnOutputM']},
-      {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#of-ops-pvd'], gap: true},
+      {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#pvd-gantt', '#pvd-cover'], more: ['#pvd-price', '#pvd-util']},
       {stage: 'out'},
       {q: 'Xuất khẩu dầu thô đang tăng hay giảm?', id: 'export', main: ['#chExpCrude']},
     ]},
@@ -322,19 +322,20 @@ const PICT = [
       {stage: 'out'},
       {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['dau-khi-singapore-crack'], sup: ['dau-khi-20'], gap: true},
     ]},
-  {k: 'retail', t: 'Phân phối xăng dầu', goal: 'Nguồn hàng nhập khẩu, cơ chế điều hành và giá bán lẻ xăng dầu trong nước.',
-    kpis: [['rf', 'ron95', 'E10 RON 95-III'], ['rf', 'diesel', 'DO 0,05S-II'], ['cus', 'imp_fuel', 'Nhập khẩu xăng dầu']],
+  {k: 'retail', t: 'Phân phối xăng dầu', goal: 'Vietnam Fuel Distribution Tracker: nguồn cung và giá nhập khẩu, cầu và mạng lưới phân phối, giá thế giới và giá bán lẻ.',
+    kpis: [['fuel', 'cons'], ['fuel', 'imp'], ['fuel', 'ipx'], ['fuel', 'ret']],
     asof: {sd: ['retail_fuel'], cus: ['imp_fuel']},
-    flow: [['in', 'Đầu vào', 'Hai nhà máy trong nước, nhập khẩu thành phẩm'], ['prod', 'Phân phối', 'Điều hành giá theo kỳ, thuế'], ['out', 'Đầu ra', 'Giá bán lẻ trong nước']],
+    flow: [['in', 'Nguồn cung và chi phí đầu vào', 'Nhập khẩu thành phẩm, giá nhập khẩu'], ['prod', 'Cầu và phân phối', 'Tiêu thụ, sản lượng PLX và OIL, cửa hàng'], ['out', 'Giá', 'Giá thế giới, giá bán lẻ, quỹ bình ổn giá']],
     items: [
       {stage: 'in'},
-      {q: 'Nhập khẩu xăng dầu thành phẩm đang tăng hay giảm?', id: 'fuelimp', main: ['#chImpFuel']},
-      L('#dk-q-balance', 'Hai nhà máy lọc dầu đáp ứng khoảng 70% nhu cầu', 'Phần còn lại phải nhập khẩu thành phẩm'),
+      {q: 'Nhập khẩu xăng dầu thành phẩm và giá nhập khẩu đang thế nào?', id: 'fuelimp', main: [], more: ['#fuel-imp-card', '#fuel-ipx-card']},
       {stage: 'prod'},
-      L('#of-mt4-price', 'Kinh doanh xăng dầu & điều hành giá', 'Giá trần bán lẻ theo kỳ, chênh lệch diesel – RON95, mức điều chỉnh từng kỳ'),
-      L('#of-mt4-tax', 'Thuế xăng dầu đang giảm đến khi nào', 'Thuế bảo vệ môi trường, GTGT, tiêu thụ đặc biệt và mốc hết hạn'),
+      {q: 'Cung – cầu xăng dầu năm 2025 gồm những cấu phần nào?', id: 'fuelbal', main: ['#fuel-bal-card']},
+      {q: 'Petrolimex và PVOIL bán bao nhiêu, cơ cấu ra sao?', id: 'fuelvol', main: [], more: ['#fuel-vol-card', '#fuel-mix-card']},
+      {q: 'Mạng lưới cửa hàng PVOIL đang mở rộng thế nào?', id: 'fuelstore', main: [], more: ['#fuel-store-card', '#fuel-net-card']},
       {stage: 'out'},
-      {q: 'Giá bán lẻ xăng dầu trong nước đang tăng hay giảm?', id: 'retail', main: ['dau-khi-22'], gap: true},
+      {q: 'Giá thế giới và giá bán lẻ trong nước diễn biến ra sao?', id: 'retail', main: ['#fuel-world-card', '#fuel-retail-card']},
+      {q: 'Quỹ bình ổn giá và thuế đang ở mức nào?', id: 'fuelbog', main: ['#fuel-bog-card'], gap: true},
     ]},
   {k: 'flows', t: 'Vận tải & dòng chảy', goal: 'Dầu thô Trung Đông đi qua các eo biển nào, lưu lượng tàu và cước tàu dầu.',
     kpis: [['hz', 'hormuz', 'Tàu dầu qua Hormuz'], ['hz', 'bab_el_mandeb', 'Tàu dầu qua Bab el-Mandeb'], ['bdti']],
@@ -398,6 +399,7 @@ function makeKpi(spec, oldTiles) {
     const r = rec.at(-1), a = yearAgo(rec, r.date), ch = a ? r.gasoil_crack - a.gasoil_crack : null;
     return kpiTile('Crack gasoil Singapore', nfv(r.gasoil_crack, 1), ch == null ? 'gasoil 10ppm − Dubai' : `${arrow(ch)} ${sgn(ch, 1)} USD so cùng kỳ`, `USD/thùng · gasoil 10ppm − Dubai · ${dmy(r.date)} · ${A(src.source_url, 'nguồn')}`);
   }
+  if (kind === 'fuel') return window.FuelTracker?.kpi(key) || null;  // 04/12/2026: tab 05 Vietnam Fuel Distribution Tracker
   if (kind === 'rf') {  // giá bán lẻ Petrolimex Vùng 1, cùng chuỗi chart 5.2
     const src = S.retail_fuel, rec = (src?.records || []).filter(x => x[key] != null); if (!rec.length) return null;
     const r = rec.at(-1), p = rec.at(-2), ch = p ? r[key] - p[key] : null;
@@ -807,7 +809,7 @@ function vnMonthly() {
     lineCard(host, {id, title, sub: `Tháng ${lab(last).slice(1)}: ${q ? Math.round(q[last] / 1000).toLocaleString('vi-VN') + ' nghìn tấn · ' : ''}${Math.round(v[last]).toLocaleString('vi-VN')} triệu USD${yoy ? ` (${v[last] >= yoy ? '+' : ''}${Math.round((v[last] / yoy - 1) * 100)}% so cùng kỳ)` : ''}`,
       labels: ms.map(lab), series: [...(q ? [{name: 'Lượng (nghìn tấn)', type: 'bar', color: color, fill: color + '99', values: ms.map(m => q[m] != null ? q[m] / 1000 : null)}] : []), {name: 'Trị giá (triệu USD)', type: 'line', color: '#1F2A5C', axis: q ? 'y2' : 'y', values: ms.map(m => v[m])}],
       y2: q ? 'triệu USD' : null, yTitle: q ? 'nghìn tấn' : 'triệu USD', zero: true, digits: 0, src: cusSrc}); };
-  pair($('#of-mt2-retail .of-body'), 'chImpFuel', 'Nhập khẩu xăng dầu thành phẩm theo tháng', 'imp_fuel', 'imp_fuel_q', '#2938A8');
+  window.FuelTracker?.mount($('#of-mt2-retail .of-body'));  // thay chart nhập khẩu cũ
   pair($('#of-mt2-refining .of-body'), 'chImpCrude', 'Nhập khẩu dầu thô theo tháng (nguyên liệu lọc dầu)', 'imp_crude', 'imp_crude_q', '#7C3AED');
   pair($('#of-mt2-gas .of-body'), 'chImpLpg', 'Nhập khẩu khí đốt hóa lỏng (LPG) theo tháng', 'imp_lpg', 'imp_lpg_q', '#59C5C8');
   pair($('#of-mt2-upstream .of-body'), 'chExpCrude', 'Xuất khẩu dầu thô theo tháng', 'exp_crude', 'exp_crude_q', '#D4A72C');
@@ -826,10 +828,8 @@ function opsCards() {
     ['Công suất tái hóa hiện tại', '288', ' tấn/giờ', 'chạy thử thành công, công bố 07/04/2026'], ['Công suất thiết kế ban đầu', '171', ' tấn/giờ', 'tăng khoảng 68% sau nâng cấp'],
     ['Tương đương', '9,5', ' triệu m³ khí/ngày', 'quy đổi theo công bố của PV GAS'], ['Giai đoạn 2', '1 → 3', ' triệu tấn/năm', 'dự kiến hoàn thành 2029']],
     '<a href="https://vir.com.vn/pv-gas-increases-capacity-of-thi-vai-lng-terminal-150173.html" target="_blank" rel="noopener">VIR 08/04/2026</a> · <a href="https://baonghean.vn/en/doan-cong-tac-tinh-nghe-an-khao-sat-kho-cang-lng-thi-vai-10330025.html" target="_blank" rel="noopener">Báo Nghệ An 25/03/2026</a>');
-  kpi($('#of-mt2-upstream .of-body'), 'of-ops-pvd', 'PV Drilling (PVD) — quý 3/2026', [
-    ['Hiệu suất sử dụng giàn', '91', '%', 'cùng kỳ 87%'], ['Giàn thuê hoạt động bình quân', '3,7', ' giàn', 'cùng kỳ 1,1 giàn'],
-    ['Doanh thu thuần', '3.213,5', ' tỷ đồng', '+25% so cùng kỳ'], ['Lãi gộp', '410,5', ' tỷ đồng', '−32,6% so cùng kỳ'], ['LNST hợp nhất', '81,7', ' tỷ đồng', '−70,5% so cùng kỳ']],
-    '<a href="https://doanhnhan.baophapluat.vn/pv-drilling-pvd-loi-nhuan-quy-iii-lao-doc-70-vi-ganh-nang-lai-vay.html" target="_blank" rel="noopener">Doanh nhân · Báo Pháp luật 03/11/2026, trích BCTC hợp nhất Q3/2026 và giải trình của PVD</a> · PVD không công bố giá thuê giàn bình quân trong BCTC');
+  // 04/12/2026: mục 2.3 = PVD Rig Contract & Utilization Tracker (app/pvd-rigs.js; thẻ KPI doanh thu, lãi gộp, LNST cũ đã bỏ)
+  window.PvdRigs?.mount($('#of-mt2-upstream .of-body'));
   kpi($('#of-mt2-gas .of-body'), 'of-ops-gas', 'PV GAS (GAS) — quý 3/2026', [
     ['Khí khô và LNG tiêu thụ', '+24', '%', 'so cùng kỳ'], ['Brent bình quân quý', '97', ' USD/thùng', 'cùng kỳ 69'],
     ['Doanh thu thuần', '39.708', ' tỷ đồng', '+11,26% so cùng kỳ'], ['LNST', '4.569', ' tỷ đồng', '+74,86% so cùng kỳ'], ['Biên lãi gộp', '15,66', '%', 'cùng kỳ 11,49%']],

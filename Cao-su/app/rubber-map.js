@@ -113,6 +113,7 @@ function skeleton(pane) {
     <div class="rm-grp"><span class="rm-lbl">Phạm vi</span><div class="rm-seg" data-k="scope"></div></div>
     <div class="rm-grp"><span class="rm-lbl">Lớp dữ liệu</span><div class="rm-seg" data-k="layer"></div></div>
     <div class="rm-grp rm-ygrp"><span class="rm-lbl">Năm</span><select data-k="year" aria-label="Năm dữ liệu"></select></div>
+    <div class="rm-grp rm-cogrp"><span class="rm-lbl">Doanh nghiệp</span><div class="rm-chips rm-tk" role="group" aria-label="Chọn doanh nghiệp niêm yết"></div></div>
   </div>
   <div class="rm-grid">
     <div class="card rm-mapcard" data-block-id="${BLOCK.map}" data-update-kind="manual" data-cadence="yearly" data-refresh-status="snapshot">
@@ -128,7 +129,7 @@ function skeleton(pane) {
       <div class="card rm-hcard" hidden><div class="rm-h4">Lịch sử</div><div class="rm-hist"><canvas></canvas></div><div class="rm-hsel rm-chips"></div></div>
       <div class="card"><div class="rm-h4 rm-rank-t"></div><div class="rm-rank"></div></div>
       <div class="card"><div class="rm-h4 rm-share-t"></div><div class="rm-share"></div><div class="rm-shleg"></div></div>
-      <div class="card"><div class="rm-h4 rm-co-t">Doanh nghiệp niêm yết hiện diện</div><div class="rm-chips rm-tk"></div><div class="rm-cos"></div></div>
+      <div class="card"><div class="rm-h4 rm-co-t">Doanh nghiệp niêm yết hiện diện</div><div class="rm-cos"></div></div>
     </aside>
   </div>
   <div class="pw-src rm-src"></div>`;

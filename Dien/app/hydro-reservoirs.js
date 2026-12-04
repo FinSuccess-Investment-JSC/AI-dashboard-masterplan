@@ -61,9 +61,9 @@
       </div>
     </div>
     <div class="rm-col rm-flow-col">
-      <div class="chart-title">Lưu lượng nước về hồ so với trung bình 5 năm</div>
-      <div class="chart-sub">% · trung vị các hồ trong vùng · mỗi hồ so trung bình cùng tháng 5 năm trước · 12 tháng gần nhất</div>
-      <div class="rm-flow-box"><canvas role="img" aria-label="Lưu lượng nước về hồ so với trung bình 5 năm theo vùng"></canvas></div>
+      <div class="chart-title">Nước về hồ so với mức bình thường cùng tháng (%)</div>
+      <div class="chart-sub">0% = bằng mức trung bình của đúng tháng đó trong 5 năm trước · dưới 0% là nước về ít hơn bình thường · mỗi vùng lấy giá trị ở giữa (trung vị) của các hồ · 12 tháng gần nhất</div>
+      <div class="rm-flow-box"><canvas role="img" aria-label="Nước về hồ so với mức bình thường cùng tháng, theo vùng"></canvas></div>
       <div class="rm-lg rm-flow-lg"></div>
       <div class="source-note">Nguồn: ${SRC}</div>
     </div>

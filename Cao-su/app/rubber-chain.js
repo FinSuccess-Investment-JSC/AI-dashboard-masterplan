@@ -159,7 +159,7 @@ function chainViz() {
   // dải doanh nghiệp
   const {rows, lanes} = companyRows(), host = card.querySelector('.rc-lanes');
   lanes.forEach(L => { const ln = el('div', 'rc-lane'); L.forEach(r => {
-    const lbl = STAGES.slice(r.s - 1, r.e).map(x => x[2]); const span = lbl.length > 1 ? `${lbl[0]} → ${lbl.at(-1)}` : lbl[0];
+    const lbl = STAGES.slice(r.s - 1, r.e).map(x => x[2]); const span = r.tire ? 'Săm lốp' : lbl.length > 1 ? `${lbl[0]} → ${lbl.at(-1)}` : lbl[0];
     const b = el('div', 'rc-bar' + (r.s === r.e ? ' one' : '') + (r.tire ? ' tire' : ''), `<button type="button" class="rc-chip" data-tk="${r.tk}" aria-label="${r.tk}: ${span}">${r.tk}</button><span class="rc-span">${span}</span>`);
     b.style.gridColumn = `${r.s} / ${r.e + 1}`; b.dataset.s = r.s; b.dataset.e = r.e; ln.append(b); }); host.append(ln); });
   const stagesOf = r => STAGES.slice(r.s - 1, r.e).map(s => s[0]);
