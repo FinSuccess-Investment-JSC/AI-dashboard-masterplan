@@ -191,7 +191,7 @@ const agg = (m, mode, M0) => {  // trả về {cats, v}
 };
 function chart21() {
   const c = mk({id: 'pb-all-21', q: 'Nguồn cung phân bón nội địa đang tăng hay giảm so với nhu cầu biểu kiến?', src: `${SRC.nso} (sản lượng urê, NPK); ${SRC.hq} (nhập, xuất khẩu); tự tính`, span: 12,
-    note: 'Tiêu thụ biểu kiến = sản xuất nội địa + nhập khẩu − xuất khẩu, chưa điều chỉnh tồn kho, không đồng nhất với lượng nông dân thực dùng. Sản xuất chỉ gồm urê và NPK (Cục Thống kê chưa công bố DAP, supe lân, lân nung chảy theo tháng); nhập khẩu gồm cả nguyên liệu dùng sản xuất NPK. Vì vậy đây là proxy, không phải cân đối đầy đủ. Dữ liệu hải quan nạp được từ 01/2019.' + (MISS.length ? ` Biểu hải quan đã nạp thiếu số nhập khẩu ${MISS.map(mL).join(', ')}, nên các kỳ lũy kế (YTD) chứa tháng này không tính được.` : '')});
+    note: 'Tiêu thụ biểu kiến = sản xuất + nhập khẩu − xuất khẩu, chưa trừ tồn kho. Sản xuất chỉ có urê và NPK, nhập khẩu gồm cả nguyên liệu làm NPK nên đây chỉ là proxy. Hải quan từ 01/2019.' + (MISS.length ? ` Thiếu nhập khẩu ${MISS.map(mL).join(', ')}, nên YTD có tháng này không tính được.` : '')});
   let mode = 'm';
   const draw = () => {
     let cats, P, I, E, Cn, unit = 'nghìn tấn';
@@ -238,7 +238,7 @@ function activity(key) {
 const GROW = {};
 function gantt() {
   const c = mk({id: 'pb-all-31', q: 'Nhu cầu phân bón phát sinh vào những tháng nào trong năm?', cls: 'fo-wide', span: 12, src: `Gieo cấy, thu hoạch: ${SRC.nso} (biểu Sản xuất nông nghiệp đến ngày…); bón phân lúa ĐBSCL: ${SRC.q4043}; cà phê Tây Nguyên: kết quả mô hình ICM của Viện KHKT Nông Lâm nghiệp Tây Nguyên (<a href="https://b.vjst.vn/index.php/ban_b/article/download/202/194/773" target="_blank" rel="noopener">VJST</a>)`, noTable: true, kind: 'static', cadence: 'rare',
-    note: 'Khung gieo cấy và thu hoạch được suy ra từ các mốc công bố tiến độ của Cục Thống kê (tháng có tiến độ tăng từ 8% tổng vụ trở lên); tháng không có mốc công bố thì không hiển thị. “Miền Bắc” và “miền Nam” theo cách chia của Cục Thống kê, không đồng nhất với từng vùng kinh tế. Chỉ vẽ lịch bón phân khi có tài liệu kỹ thuật đã đối chiếu; không gán cường độ nhu cầu. Vùng, cây trồng chưa có tiến độ hoặc tài liệu kỹ thuật đã đối chiếu thì không hiển thị.'});
+    note: 'Khung gieo cấy, thu hoạch suy ra từ mốc công bố tiến độ của Cục Thống kê (tháng tăng từ 8% tổng vụ); “Miền Bắc” theo cách chia của Cục Thống kê. Chỉ vẽ lịch bón phân khi có tài liệu kỹ thuật đã đối chiếu.'});
   const A = {dx_s: activity('sow_dongxuan|mekong') || activity('sow_dongxuan|south') || activity('sow_dongxuan|all'), dx_h: activity('harv_dongxuan|mekong'), ht_s: activity('sow_hethu|mekong'), ht_h: activity('harv_hethu|mekong'), td_s: activity('sow_thudong|all'),
     n_x: activity('sow_dongxuan|north'), n_xh: activity('harv_dongxuan|north'), n_m: activity('sow_mua|north'), n_mh: activity('harv_mua|north')};
   const R = [  // vùng, cây, vụ, các lớp [loại, tháng[], nhãn, tooltip, pre?]
@@ -289,7 +289,7 @@ const FA = (X.fao_area || {}).series || {};
 const CROPS = [['rice', 'Lúa', '#2938A8'], ['maize', 'Ngô', '#C98A00'], ['coffee', 'Cà phê', '#861C52'], ['rubber', 'Cao su', '#4F5D75'], ['pepper', 'Hồ tiêu', '#B5483A'], ['cashew', 'Điều', '#8997D6'], ['fruit', 'Cây ăn quả (nhóm quả)', '#2A9FA3'], ['veg', 'Rau (nhóm rau)', '#7FB069'], ['cassava', 'Sắn', '#D9B97A'], ['sugarcane', 'Mía', '#A6A6A6'], ['tea', 'Chè', '#5E8C61'], ['coconut', 'Dừa', '#B9A57C']];
 function chart41() {
   const c = mk({id: 'pb-all-41', q: 'Diện tích các nhóm cây trồng chủ lực đang mở rộng hay thu hẹp?', span: 12, kind: 'periodic', cadence: 'annual', src: SRC.fao,
-    note: 'Diện tích thu hoạch (Area harvested) theo FAOSTAT: lúa và rau tính theo từng vụ thu hoạch nên cộng dồn nhiều vụ trong năm; cây lâu năm là diện tích cho thu hoạch, không phải diện tích hiện có hay diện tích đất canh tác. Chỉ so cùng một định nghĩa, không cộng thành “diện tích canh tác”. Số mới nhất của FAOSTAT là năm 2024.'});
+    note: 'Diện tích thu hoạch theo FAOSTAT (lúa, rau cộng dồn các vụ; cây lâu năm là diện tích cho thu hoạch), không phải diện tích đất canh tác. Số mới nhất: 2024.'});
   const Ys = months('2010-01', '2024-01').filter(k => k.endsWith('-01')).map(k => k.slice(0, 4)); let mode = 'abs';
   const have = CROPS.filter(([k]) => FA[k]);
   const draw = () => {
@@ -318,7 +318,7 @@ function chart41() {
 const PX = [['exp_rice', 'Gạo', '#2938A8', 'xuất khẩu'], ['exp_coffee', 'Cà phê', '#861C52', 'xuất khẩu'], ['exp_pepper', 'Hồ tiêu', '#B5483A', 'xuất khẩu'], ['exp_rubber', 'Cao su', '#4F5D75', 'xuất khẩu']];
 function chart42() {
   const c = mk({id: 'pb-all-42', q: 'Giá nông sản chủ lực đang hỗ trợ hay gây áp lực lên sức mua phân bón?', span: 12, src: `${SRC.hq} (đơn giá xuất khẩu bình quân = trị giá ÷ lượng); ${SRC.giews} (gạo 5% tấm An Giang)`,
-    note: 'Chưa có giá nông sản nội địa tại vùng sản xuất theo tháng cho cà phê, hồ tiêu, cao su và ngô. Đơn giá xuất khẩu hải quan là proxy, chịu ảnh hưởng của cơ cấu chủng loại và thời điểm giao hàng, không phải giá nông dân nhận. Giá gạo bán buôn An Giang là giá nội địa nhưng chỉ có một vùng. Chưa có giá ngô nội địa.'});
+    note: 'Đơn giá xuất khẩu hải quan chỉ là proxy, không phải giá nông dân nhận. Chưa có giá nội địa tại vùng sản xuất cho cà phê, hồ tiêu, cao su, ngô; gạo An Giang chỉ là một vùng.'});
   let mode = 'px'; const ks = months('2019-01', LM_PX());
   function LM_PX() { return lastKey(mapOf('exp_rice', 'px')); }
   const draw = () => {
@@ -347,7 +347,7 @@ function chart42() {
 }
 function chart44() {
   const c = mk({id: 'pb-all-44', q: 'Cường độ sử dụng phân bón của Việt Nam so với các nước trong khu vực?', span: 12, kind: 'periodic', cadence: 'annual', src: `${SRC.wbha}; ${SRC.faof}`,
-    note: 'Đơn vị là kg chất dinh dưỡng (N + P₂O₅ + K₂O), không phải khối lượng phân bón thương phẩm. World Bank chia cho đất canh tác (arable land), FAOSTAT chia cho đất trồng trọt (cropland, gồm cả cây lâu năm); hai mẫu số khác nhau nên không so trực tiếp giữa hai đường.'});
+    note: 'Đơn vị là kg chất dinh dưỡng (N + P₂O₅ + K₂O). World Bank chia cho đất canh tác, FAOSTAT chia cho đất trồng trọt (gồm cây lâu năm) nên không so trực tiếp hai đường.'});
   const W = (X.wb_fert_ha || {}).series || {}, FF = (X.fao_fert || {}).series || {};
   const Ys = Array.from({length: 25}, (_, i) => String(2000 + i)), nm = {VNM: 'Việt Nam', THA: 'Thái Lan', IDN: 'Indonesia', CHN: 'Trung Quốc', IND: 'Ấn Độ', PHL: 'Philippines', MYS: 'Malaysia', BGD: 'Bangladesh'}, cl = {VNM: '#1D2678', THA: '#C98A00', IDN: '#2A9FA3', CHN: '#861C52', IND: '#7FB069', PHL: '#8997D6', MYS: '#B5483A', BGD: '#A6A6A6'};
   let mode = 'cmp'; c.body._hid = new Set(['Malaysia']);
@@ -367,7 +367,7 @@ function section4() {
 
 /* ============ 05 THỜI TIẾT, NGUỒN NƯỚC ============ */
 function chart51() {
-  const c = mk({id: 'pb-all-51', q: 'ENSO đang ở pha nào của chu kỳ?', span: 12, src: SRC.noaa, note: 'Oceanic Niño Index = chênh lệch nhiệt độ mặt biển vùng Niño 3.4, trung bình trượt 3 tháng; ngưỡng NOAA CPC: ≥ +0,5 °C là El Niño, ≤ −0,5 °C là La Niña. Mỗi điểm đặt tại tháng giữa của kỳ 3 tháng. Không mặc định pha ENSO làm nhu cầu phân bón tăng hay giảm.'});
+  const c = mk({id: 'pb-all-51', q: 'ENSO đang ở pha nào của chu kỳ?', span: 12, src: SRC.noaa, note: 'ONI = chênh lệch nhiệt độ mặt biển vùng Niño 3.4, trung bình trượt 3 tháng; ≥ +0,5 °C là El Niño, ≤ −0,5 °C là La Niña (NOAA CPC). Không mặc định ENSO làm nhu cầu phân bón tăng hay giảm.'});
   const O = X.noaa_oni?.series || {}, ks = Object.keys(O).sort(), v = ks.map(k => O[k]), l = ks.at(-1);
   const phase = x => x >= .5 ? 'El' : x <= -.5 ? 'La' : 'N';
   // Cùng kiểu biểu đồ ONI của trang Điện (ChartTypes.balance): cột dương/âm quanh 0, nhãn theo mùa 3 tháng (DJF 2010…).
@@ -385,7 +385,7 @@ const RAIN = [['mekong', 'Đồng bằng sông Cửu Long'], ['highland', 'Tây 
 function chart52() {
   const R = (X.rain || {}).regions || {};
   const c = mk({id: 'pb-all-52', q: 'Mưa các vùng trọng điểm đang cao hay thấp hơn trung bình nhiều năm?', span: 12, src: `${SRC.om} (điểm lưới đại diện mỗi vùng)`, noTable: false,
-    note: 'Lượng mưa là số tái phân tích ERA5 tại hai điểm lưới đại diện mỗi vùng (bình quân), không phải số trạm quan trắc của Trung tâm Dự báo KTTV Quốc gia; có thể lệch so với số trạm. Trung bình nhiều năm và biên độ tính trên 1991–năm trước cho cùng tháng. Chỉ nhận tháng đủ ngày.'});
+    note: 'Mưa là số tái phân tích ERA5 tại 2 điểm lưới mỗi vùng, không phải số trạm của Trung tâm Dự báo KTTV Quốc gia. Trung bình và biên độ tính 1991 đến năm trước, cùng tháng.'});
   const box = c.body; let win = 36;
   const draw = () => {
     box.dataset.view = ''; box.innerHTML = '<div class="fo-sm fo-sm3"></div>'; const g = box.firstChild; let rows = [];
@@ -413,7 +413,7 @@ function section5() {
 /* ============ 06 CHU KỲ GIÁ, THƯƠNG MẠI TOÀN CẦU ============ */
 function chart61() {
   const W = X.wb_cmo?.series || {}, fi = W.fert_index || {};
-  const c = mk({id: 'pb-all-61', q: 'Mặt bằng giá phân bón thế giới đang ở đâu trong chu kỳ?', span: 12, src: `${SRC.wb} · Fertilizers Index (2010 = 100) và giá urê, DAP, kali (USD/tấn)`, note: 'Chỉ số giá phân bón World Bank gồm trọng số các loại phân đã công bố; đây là số danh nghĩa theo USD. Trung vị và phân vị tính trên toàn bộ chuỗi từ 01/2010.'});
+  const c = mk({id: 'pb-all-61', q: 'Mặt bằng giá phân bón thế giới đang ở đâu trong chu kỳ?', span: 12, src: `${SRC.wb} · Fertilizers Index (2010 = 100) và giá urê, DAP, kali (USD/tấn)`, note: 'Chỉ số World Bank, số danh nghĩa theo USD. Trung vị và phân vị tính trên toàn chuỗi từ 01/2010.'});
   let mode = 'idx';
   const draw = () => {
     if (mode === 'idx') { const ks = Object.keys(fi).sort(), v = ks.map(k => fi[k]), med = q(v, .5), p25 = q(v, .25), p75 = q(v, .75), cur = v.at(-1), mx = Math.max(...v), mn = Math.min(...v);
@@ -425,7 +425,7 @@ function chart61() {
   c.seg([['idx', 'Chỉ số phân bón'], ['px', 'Urê, DAP, kali']], 'idx', v => { mode = v; draw(); }); draw(); return c;
 }
 function chart62() {
-  const W = X.wb_cmo?.series || {}, c = mk({id: 'pb-all-62', q: 'Giá hiện tại cao hay thấp so với các giai đoạn lịch sử?', span: 12, src: SRC.wb, noTable: true, note: 'Mỗi dòng có thang riêng (từ thấp nhất đến cao nhất trong khoảng chọn). Đổi khoảng để kiểm tra ảnh hưởng của giai đoạn giá đột biến 2021–2022; không dùng một năm làm mốc duy nhất.'});
+  const W = X.wb_cmo?.series || {}, c = mk({id: 'pb-all-62', q: 'Giá hiện tại cao hay thấp so với các giai đoạn lịch sử?', span: 12, src: SRC.wb, noTable: true, note: 'Mỗi dòng có thang riêng (thấp nhất đến cao nhất trong khoảng chọn). Đổi khoảng để thấy ảnh hưởng của giai đoạn giá đột biến 2021–2022.'});
   let hz = 120;
   const rows = [['Chỉ số giá phân bón', W.fert_index, '2010=100', 0], ['Urê', W.urea, 'USD/tấn', 0], ['DAP', W.dap, 'USD/tấn', 0], ['Kali clorua (MOP)', W.potash, 'USD/tấn', 0]];
   const draw = () => {
@@ -438,7 +438,7 @@ function chart62() {
   c.seg([[60, '5 năm'], [120, '10 năm'], [203, 'Toàn chuỗi (từ 2010)']], '120', v => { hz = +v; draw(); }); draw(); return c;
 }
 function chart64() {
-  const c = mk({id: 'pb-all-64', q: 'Dòng chảy thương mại phân bón của Việt Nam đang đổi chiều ra sao?', span: 12, src: SRC.hq, note: 'Đơn giá bình quân = trị giá ÷ lượng của cả nhóm “phân bón các loại”; biến động có thể đến từ thay đổi cơ cấu sản phẩm, không nhất thiết phản ánh giá từng chủng loại. Biểu hải quan đã nạp chưa tách theo quốc gia (cần biểu 5X, 5N theo mặt hàng phân bón).'});
+  const c = mk({id: 'pb-all-64', q: 'Dòng chảy thương mại phân bón của Việt Nam đang đổi chiều ra sao?', span: 12, src: SRC.hq, note: 'Đơn giá = trị giá ÷ lượng của cả nhóm “phân bón các loại”, có thể đổi do cơ cấu sản phẩm. Chưa tách theo quốc gia.'});
   let mode = 'q';
   const draw = () => {
     const ks = months('2019-01', lastKey(IM)), f = k => ks.map(m => mapOf(k, mode === 'q' ? 'qty' : mode === 'v' ? 'value' : 'px')[m] ?? null);
@@ -454,7 +454,7 @@ function tradeChart(id, key, q, color, short) {
   const CT = ((D.comtrade || {}).series || {})[key], url = '<a href="https://comtradeplus.un.org/" target="_blank" rel="noopener">UN Comtrade</a>';
   const ks0 = CT ? Object.keys(CT.data).sort() : [];
   if (ks0.length < 30) return null;
-  const c = mk({id, q, span: 6, src: `${url} · HS 31 (phân bón), trị giá USD, số do quốc gia báo cáo`, note: 'Chỉ có trị giá (triệu USD), chưa có khối lượng; trị giá chịu ảnh hưởng của giá phân bón nên không đồng nghĩa với thay đổi sản lượng. Chưa có nguồn chính thức đã đối chiếu cho các mốc thay đổi chính sách hay đấu thầu quy mô lớn nên không đánh dấu annotation.'});
+  const c = mk({id, q, span: 6, src: `${url} · HS 31 (phân bón), trị giá USD, số do quốc gia báo cáo`, note: 'Chỉ có trị giá (triệu USD), chưa có khối lượng; trị giá chịu ảnh hưởng của giá phân bón. Chưa có mốc chính sách đã đối chiếu nên không đánh dấu.'});
   const m = CT.data, last = ks0.at(-1); let mode = 'm';
   const draw = () => {
     const ks = months(ks0[0], last);
