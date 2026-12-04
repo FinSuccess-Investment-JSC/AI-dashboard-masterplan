@@ -195,7 +195,7 @@ function row2() {
   const tip3 = i => { const p = pts[i], l = [`Hãng Việt: ${nf(p.vn, 2)} triệu · hãng nước ngoài: ${nf(p.mk - p.vn, 2)} triệu khách quốc tế`];
     if (Number.isFinite(p.prev)) l.push(`Thay đổi thị phần so cùng kỳ: ${sg(p.sh - p.prev)} điểm %`); if (p.d) l.push('Có số tính toán từ tổng trừ vế còn lại'); return l; };
   mount('c3', {categories: cats, series: [{name: 'Hãng Việt', color: COL.vn, values: pts.map(p => r2(p.sh))}, {name: 'Hãng nước ngoài', color: COL.foreign, noLabel: true, values: pts.map(p => r2(100 - p.sh))}],
-    unit: '%', digits: 1, stackable: true, native: 'stack', types: ['stack'], labels: true, yMax: 100, time: false, aria: `Thị phần khách quốc tế của hãng Việt, ${lenName(s.len)}`, tip: tip3});
+    unit: '%', digits: 1, stackable: true, native: 'stack', types: ['stack'], labels: true, labelsInside: true, yMax: 100, yMaxHard: 100, time: false, aria: `Thị phần khách quốc tế của hãng Việt, ${lenName(s.len)}`, tip: tip3});
   const gp = pts.map(p => ({...p, ok: Number.isFinite(p.gv?.g) && Number.isFinite(p.gm?.g)})).filter(p => p.ok);
   if (!gp.length) { note(HOSTS.c4, 'Chưa có cặp tăng trưởng cùng kỳ cho kỳ này.'); return; }
   mount('c4', {categories: gp.map(p => String(p.y)), tickLabels: gp.map(p => p.y + (p.gv.g < p.gm.g ? ' ▼' : '')),
@@ -217,7 +217,7 @@ function row3() {
   const pts = portPts(s.scope, s.len), mix = s.mode === 'mix', cats = pts.map(p => String(p.y));
   mount('c5', {categories: cats, series: mix ? [{name: 'Nội địa', color: COL.dom, values: pts.map(p => r2(p.dom / p.tot * 100))}, {name: 'Quốc tế', color: COL.intl, values: pts.map(p => r2(p.intl / p.tot * 100))}]
       : [{name: 'Nội địa', color: COL.dom, values: pts.map(p => p.dom)}, {name: 'Quốc tế', color: COL.intl, values: pts.map(p => p.intl)}],
-    unit: mix ? '%' : 'triệu lượt', digits: 1, stackable: true, native: 'stack', yMax: mix ? 100 : undefined, time: false, aria: `Lượt khách thông qua cảng, ${NAME[s.scope]}, ${lenName(s.len)}`,
+    unit: mix ? '%' : 'triệu lượt', digits: 1, stackable: true, native: 'stack', yMax: mix ? 100 : undefined, yMaxHard: mix ? 100 : undefined, time: false, aria: `Lượt khách thông qua cảng, ${NAME[s.scope]}, ${lenName(s.len)}`,
     tip: i => { const p = pts[i], l = [`Tổng: ${nf(p.tot, 1)} triệu lượt${p.g && Number.isFinite(p.g.g) ? ' · ' + sg(p.g.g) + '% so cùng kỳ' : ''}`, `Tỷ trọng quốc tế: ${nf(p.intl / p.tot * 100)}%`];
       if (p.d) l.push('Có số tính toán từ tổng trừ vế còn lại'); return l; }});
   // Chart 6: cầu nối tăng trưởng

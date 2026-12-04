@@ -9919,7 +9919,6 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation/observations.json",
     "blocks": [
-     "hk-22",
      "hk-25",
      "hk-42",
      "hk-43",
@@ -11842,6 +11841,37 @@
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "aviation.domshare",
+   "tier": "C",
+   "title": "Hàng không: thị phần nội địa theo hãng (báo cáo thường niên Vietjet, Vietnam Airlines; số CAAV)",
+   "schedule": {
+    "type": "monthly",
+    "at": "09:00",
+    "days": [
+     28
+    ]
+   },
+   "publication": "Báo cáo thường niên Vietjet, Vietnam Airlines công bố tháng 4–5 hằng năm; Cục Hàng không đăng báo cáo tổng kết cuối năm và báo cáo thị phần tháng",
+   "source": {
+    "name": "BCTN Vietjet, BCTN Vietnam Airlines, Cục Hàng không Việt Nam",
+    "url": "https://ir.vietjetair.com/Home/Menu/bao-cao-thuong-nien"
+   },
+   "where": {
+    "page": "Hang-khong/index.html",
+    "file": "data/aviation/observations.json",
+    "blocks": [
+     "hk-22"
+    ]
+   },
+   "how": "Đọc bảng/biểu đồ thị phần trong BCTN mới (ghi trang PDF), thêm dòng metric dom_share (và dom_share_vna_group) vào data/aviation/observations.json kèm source_page, coverage, note; rồi python3 scripts/build_aviation_data.py (sinh data/aviation/domestic-share.csv).",
+   "gates": [
+    "Ghi số trang tài liệu gốc",
+    "Không gán nguồn CAAV khi chỉ có báo cáo doanh nghiệp dẫn lại",
+    "Ô không có số để trống, không điền 0",
+    "Tổng thị phần mỗi kỳ xấp xỉ 100%"
    ]
   }
  ]

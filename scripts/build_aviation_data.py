@@ -157,6 +157,15 @@ def main():
         for o in pax:
             w.writerow([o['period_end'], o['period_label'], o['frequency'], o['metric_id'], o['segment'], o.get('entity', ''), o.get('scope', ''), o['value'], o['unit'],
                         o.get('yoy', ''), o.get('source_name', ''), o['source_url'], o.get('published_at', ''), o.get('status', '')])
+    # Thị phần nội địa theo hãng (04/12/2026): một dòng một điểm dữ liệu, kèm trang tài liệu gốc.
+    shr = [o for o in obs if o['metric_id'] in ('dom_share', 'dom_share_vna_group')]
+    shr.sort(key=lambda o: (o['metric_id'], o['period_end'], o['segment']))
+    with open(ROOT / 'data/aviation/domestic-share.csv', 'w', encoding='utf-8-sig', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n')
+        w.writerow(['Period', 'Airline', 'Market_Share', 'Passenger_Volume', 'Coverage', 'Source', 'Source_URL', 'Source_Page', 'Publication_Date', 'Data_Status', 'Series', 'Note'])
+        for o in shr:
+            w.writerow([o['period_label'], o['segment'], o['value'], o.get('passengers', ''), o.get('coverage', ''), o.get('source_name', ''), o['source_url'], o.get('source_page', ''),
+                        o.get('published_at', ''), o.get('status', ''), 'VNA Group (phạm vi riêng)' if o['metric_id'] == 'dom_share_vna_group' else 'Chuỗi các hãng nội địa', o.get('note', '')])
     print(OUT.relative_to(ROOT), len(series), 'chuỗi tháng;', len(obs), 'quan sát;', 'jet fuel', (fuel.get('daily') or [[None]])[-1][0],
           {k: len(v) for k, v in checks.items()})
 
