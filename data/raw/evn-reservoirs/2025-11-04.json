@@ -1,0 +1,387 @@
+{
+  "source_url": "https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx",
+  "requested_date": "2025-11-04",
+  "captured_at": "2026-12-02T14:57:09.388849+07:00",
+  "rows": [
+    {
+      "reservoir": "A Vương",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 380.0,
+      "inflow": 452.79,
+      "spill": 373.79,
+      "generation": 79.0
+    },
+    {
+      "reservoir": "An Khê",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 428.98,
+      "inflow": 61.1,
+      "spill": 12.0,
+      "generation": 46.87
+    },
+    {
+      "reservoir": "Buôn Kuốp",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 411.45,
+      "inflow": 454.0,
+      "spill": 129.0,
+      "generation": 290.0
+    },
+    {
+      "reservoir": "Buôn Tua Srah",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 487.27,
+      "inflow": 217.0,
+      "spill": 52.5,
+      "generation": 158.0
+    },
+    {
+      "reservoir": "Bản Chát",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 474.92,
+      "inflow": 69.0,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
+      "reservoir": "Bản Vẽ",
+      "region": "Bắc Trung Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 198.62,
+      "inflow": 180.0,
+      "spill": 0.0,
+      "generation": 10.0
+    },
+    {
+      "reservoir": "Huội Quảng",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 369.84,
+      "inflow": 39.0,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
+      "reservoir": "Hàm Thuận",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 604.57,
+      "inflow": 152.11,
+      "spill": 25.71,
+      "generation": 122.8
+    },
+    {
+      "reservoir": "Hòa Bình",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 116.81,
+      "inflow": 1110.0,
+      "spill": 0.0,
+      "generation": 533.0
+    },
+    {
+      "reservoir": "Ialy",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 514.23,
+      "inflow": 729.0,
+      "spill": 213.0,
+      "generation": 600.0
+    },
+    {
+      "reservoir": "Kanak",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 508.72,
+      "inflow": 83.6,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
+      "reservoir": "Khe Bố",
+      "region": "Bắc Trung Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 64.57,
+      "inflow": 262.2,
+      "spill": 0.0,
+      "generation": 95.5
+    },
+    {
+      "reservoir": "Lai Châu",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 295.0,
+      "inflow": 2847.0,
+      "spill": 1198.0,
+      "generation": 1649.0
+    },
+    {
+      "reservoir": "Pleikrông",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 569.52,
+      "inflow": 429.0,
+      "spill": 155.0,
+      "generation": 204.0
+    },
+    {
+      "reservoir": "Quảng Trị",
+      "region": "Bắc Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 476.95,
+      "inflow": 146.0,
+      "spill": 237.0,
+      "generation": 19.0
+    },
+    {
+      "reservoir": "Srêpốk 3",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 271.89,
+      "inflow": 618.0,
+      "spill": 226.0,
+      "generation": 388.0
+    },
+    {
+      "reservoir": "Sê San 3",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 304.5,
+      "inflow": 901.0,
+      "spill": 415.0,
+      "generation": 486.0
+    },
+    {
+      "reservoir": "Sê San 3A",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 239.0,
+      "inflow": 919.0,
+      "spill": 299.0,
+      "generation": 620.0
+    },
+    {
+      "reservoir": "Sê San 4",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 214.5,
+      "inflow": 1123.0,
+      "spill": 448.0,
+      "generation": 675.0
+    },
+    {
+      "reservoir": "Sông Ba Hạ",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 102.48,
+      "inflow": 380.0,
+      "spill": 100.0,
+      "generation": 240.0
+    },
+    {
+      "reservoir": "Sông Bung 2",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 604.44,
+      "inflow": 113.47,
+      "spill": 72.0,
+      "generation": 34.0
+    },
+    {
+      "reservoir": "Sông Bung 4",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 222.5,
+      "inflow": 771.0,
+      "spill": 615.0,
+      "generation": 156.0
+    },
+    {
+      "reservoir": "Sông Hinh",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 206.78,
+      "inflow": 103.28,
+      "spill": 50.0,
+      "generation": 53.28
+    },
+    {
+      "reservoir": "Sông Tranh 2",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 175.0,
+      "inflow": 526.79,
+      "spill": 323.0,
+      "generation": 198.0
+    },
+    {
+      "reservoir": "Sơn La",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 215.45,
+      "inflow": 3341.0,
+      "spill": 0.0,
+      "generation": 894.0
+    },
+    {
+      "reservoir": "Thác Bà",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 58.13,
+      "inflow": 245.0,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
+      "reservoir": "Thượng Kon Tum",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 1157.0,
+      "inflow": 98.35,
+      "spill": 199.2,
+      "generation": 26.34
+    },
+    {
+      "reservoir": "Trung Sơn",
+      "region": "Bắc Trung Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 159.64,
+      "inflow": 375.0,
+      "spill": 35.0,
+      "generation": 272.0
+    },
+    {
+      "reservoir": "Trị An",
+      "region": "Đông Nam Bộ",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 61.37,
+      "inflow": 1090.0,
+      "spill": 160.0,
+      "generation": 760.0
+    },
+    {
+      "reservoir": "Tuyên Quang",
+      "region": "Đông Bắc Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 119.97,
+      "inflow": 377.0,
+      "spill": 0.0,
+      "generation": 372.74
+    },
+    {
+      "reservoir": "Vĩnh Sơn A",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 775.38,
+      "inflow": 24.33,
+      "spill": 11.79,
+      "generation": 10.21
+    },
+    {
+      "reservoir": "Vĩnh Sơn B",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 822.76,
+      "inflow": 26.6,
+      "spill": 0.0,
+      "generation": null
+    },
+    {
+      "reservoir": "Vĩnh Sơn C",
+      "region": "Nam Trung Bộ",
+      "evn_time": "2025-11-03T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 978.02,
+      "inflow": 18.93,
+      "spill": 0.0,
+      "generation": null
+    },
+    {
+      "reservoir": "Đa Mi",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 325.07,
+      "inflow": 127.1,
+      "spill": 3.72,
+      "generation": 120.32
+    },
+    {
+      "reservoir": "Đơn Dương",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 1039.62,
+      "inflow": 64.5,
+      "spill": 20.0,
+      "generation": 36.7
+    },
+    {
+      "reservoir": "Đại Ninh",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 878.28,
+      "inflow": 151.0,
+      "spill": 200.0,
+      "generation": 55.0
+    },
+    {
+      "reservoir": "Đồng Nai 3",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 589.89,
+      "inflow": 305.31,
+      "spill": 100.0,
+      "generation": 176.2
+    },
+    {
+      "reservoir": "Đồng Nai 4",
+      "region": "Tây Nguyên",
+      "evn_time": "2025-11-04T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 475.33,
+      "inflow": 281.2,
+      "spill": 100.0,
+      "generation": 181.2
+    }
+  ]
+}

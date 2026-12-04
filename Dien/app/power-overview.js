@@ -171,30 +171,31 @@ function mapPane(p) {
   if (VIS) VIS.map(host, ctx); else host.append(gap('không tải được module hình ảnh.'));
   // 0.2 Sơ đồ chuỗi giá trị và vị trí doanh nghiệp niêm yết (thẻ value-chain-card dùng chung, cùng dạng trang Dầu khí):
   // đưa lại 25/11/2026 theo yêu cầu người dùng, hiện thẳng dưới mục 0.1 (không thu gọn).
-  const vc = document.querySelector('#pane-mt1 .value-chain-card');
-  if (vc) { const h = vc.querySelector('h3'); const tn = h && [...h.childNodes].find(n => n.nodeType === 3 && n.nodeValue.trim() === 'Chuỗi giá trị'); if (tn) tn.nodeValue = 'Chuỗi giá trị và vị trí doanh nghiệp niêm yết'; renders.map.push(() => setTimeout(() => window.dispatchEvent(new Event('resize')), 60)); }
+  // 02/12/2026: bỏ mục 0.2 "Các doanh nghiệp nằm trên chuỗi giá trị thế nào?" (trùng cấu trúc với 0.1); doanh nghiệp gắn thẳng vào nút phát điện ở 0.1.
+  // Thẻ value-chain-card gốc vẫn ở trong trang (không xóa dữ liệu), chỉ không đưa lên Bản đồ ngành.
+  const vc = null;
   // Công suất đặt khác sản lượng thực phát
-  const MIX = [['coal', 'Than', '#3d4653'], ['hydro', 'Thủy điện', '#2938A8'], ['re', 'Gió & mặt trời', '#2a9fa3'], ['gas', 'Khí, dầu & khác', '#c98a00'], ['imports', 'Nhập khẩu', '#9AA3BD']];
+  const PC = window.POWER_COLORS || {};
+  const MIX = [['coal', 'Than', PC.coal || '#3d4653'], ['hydro', 'Thủy điện', PC.hydro || '#2938A8'], ['re', 'Gió & mặt trời', PC.wind || '#2a9fa3'], ['gas', 'Khí, dầu & khác', PC.gas || '#b07a1e'], ['imports', 'Nhập khẩu', PC.import || '#9AA3BD']];
   const gm = card('dien-ov-genmix', 'ov-genmix', `<div class="ov-ctl" role="group" aria-label="Kỳ so sánh">${Object.entries(PERIODS).map(([k, x]) => `<button type="button" data-p="${k}" aria-pressed="${k === 'ytd'}">${esc(x.label)}</button>`).join('')}</div><div class="ov-bars"></div><div class="ov-legend">${MIX.map(m => `<span><i style="background:${m[2]}"></i>${m[1]}</span>`).join('')}</div><p class="ov-note"></p>`);
   const bars = gm.querySelector('.ov-bars');
-  const bar = (label, parts, sub) => { const t = sum(parts.map(x => x[1] || 0)); return `<div class="ov-gbar"><div class="ov-bar-l"><b>${esc(label)}</b><small>${sub}</small></div><div class="ov-bar-t" role="img" aria-label="${esc(label)}: ${parts.map(x => `${x[0]} ${nf(x[1] / t * 100, 1)}%`).join(', ')}">${parts.filter(x => x[1] > 0).map(x => `<i style="width:${x[1] / t * 100}%;background:${MIX.find(m => m[1] === x[0])[2]}" title="${esc(x[0])} ${nf(x[1] / t * 100, 1)}%">${x[1] / t > 0.07 ? nf(x[1] / t * 100, 0) + '%' : ''}</i>`).join('')}</div></div>`; };
+  const bar = (label, parts, sub, unit) => { const t = sum(parts.map(x => x[1] || 0)); return `<div class="ov-gbar"><div class="ov-bar-l"><b>${esc(label)}</b><small>${sub}</small></div><div class="ov-bar-t" role="img" aria-label="${esc(label)}: ${parts.map(x => `${x[0]} ${nf(x[1] / t * 100, 1)}%`).join(', ')}">${parts.filter(x => x[1] > 0).map(x => `<i style="width:${x[1] / t * 100}%;background:${MIX.find(m => m[1] === x[0])[2]}" title="${esc(x[0])}: ${nf(x[1], 0)} ${unit} (${nf(x[1] / t * 100, 1)}%)">${x[1] / t > 0.07 ? nf(x[1] / t * 100, 0) + '%' : ''}</i>`).join('')}</div></div>`; };
   const draw = k => { const r = CMP[k]; gm.querySelectorAll('[data-p]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === k)));
     if (!r?.n) { bars.replaceChildren(gap('chưa đủ ngày đối chiếu.')); return; }
     const gen = key => MIX.map(([mk, name]) => [name, mk === 'gas' ? r.get('gas')[key] + r.get('other')[key] : r.get(mk)[key]]);
-    bars.innerHTML = (capItems ? bar('Công suất đặt cuối 2025', [['Than', capItems[0][1]], ['Thủy điện', capItems[1][1]], ['Gió & mặt trời', capItems[2][1]], ['Khí, dầu & khác', capItems[3][1]], ['Nhập khẩu', 0]], `${nf(capTotal, 0)} MW`) : '') +
-      bar('Sản lượng ' + PERIODS[k].name, gen('cur'), `${nf(r.curT, 0)} triệu kWh`) + bar('Cùng kỳ năm trước', gen('prev'), `${nf(r.prevT, 0)} triệu kWh`);
+    bars.innerHTML = (capItems ? bar('Công suất đặt cuối 2025', [['Than', capItems[0][1]], ['Thủy điện', capItems[1][1]], ['Gió & mặt trời', capItems[2][1]], ['Khí, dầu & khác', capItems[3][1]]], `${nf(capTotal, 0)} MW · nhà máy trong nước, không gồm nhập khẩu`, 'MW') : '') +
+      bar('Sản lượng ' + PERIODS[k].name, gen('cur'), `${nf(r.curT, 0)} triệu kWh · toàn hệ thống, gồm nhập khẩu`, 'triệu kWh') + bar('Cùng kỳ năm trước', gen('prev'), `${nf(r.prevT, 0)} triệu kWh · cùng ngày đối chiếu`, 'triệu kWh');
   };
   gm.querySelectorAll('[data-p]').forEach(b => b.addEventListener('click', () => draw(b.dataset.p)));
   renders.map.push(() => draw('ytd'));
   p.append(sec('map', '0.1', 'Điện đi từ đâu, tiền đi qua ai, ai quyết định huy động?', host, {sub: 'Ba lớp luồng tách riêng, bật/tắt từng lớp. Bấm một loại hình để mở chuỗi giá trị chi tiết.',
       method: 'Tỷ trọng sản lượng từ đầu năm theo bản tin vận hành ngày EVN (cùng ngày đối chiếu với tab Bức tranh ngành; gió và mặt trời tách từ số EVN, mái nhà là số EVN ước tính). Khí, dầu và LNG gộp trong bản tin EVN. Vai trò các đơn vị theo Luật Điện lực 61/2024, TT 29/2026/TT-BCT và bảng 18 doanh nghiệp.'}),
-    ...(vc ? [sec('chain', '0.2', 'Các doanh nghiệp nằm trên chuỗi giá trị thế nào?', vc, {sub: 'Rê chuột vào một khâu để xem luồng; bấm khâu để xem các mã niêm yết.'})] : []),
     techSec(),
-    sec('mix', '0.4', 'Công suất đặt khác sản lượng thực phát thế nào?', gm, {method: 'Công suất đặt cuối 2025 theo biểu đồ "Công suất nguồn cuối 2025" (Bức tranh ngành › Cung dài hạn); "Khí, dầu & khác" là phần còn lại của tổng 87.600 MW; nhóm NLTT của công suất đặt có thể gồm sinh khối, điện rác. Sản lượng: các ngày có bản tin đủ nguồn ở cả hai năm.'}));
+    sec('mix', '0.3', 'Công suất đặt khác sản lượng thực phát thế nào?', gm, {method: 'Công suất đặt cuối 2025 theo biểu đồ "Công suất nguồn cuối 2025" (Bức tranh ngành › Cung dài hạn); "Khí, dầu & khác" là phần còn lại của tổng 87.600 MW; nhóm NLTT của công suất đặt có thể gồm sinh khối, điện rác. Sản lượng: các ngày có bản tin đủ nguồn ở cả hai năm.'}));
   // 0.4 Bản đồ phân bổ nguồn điện (26/11/2026, theo yêu cầu người dùng): module power-plant-map.js, dữ liệu data/power-plants.js nạp khi mở mục.
   const pm = card('dien-ov-plantmap', 'ov-plantmap', '');
   renders.map.push(() => { if (window.PowerPlantMap) window.PowerPlantMap.mount(pm); else pm.append(gap('không tải được module bản đồ.')); });
-  p.append(sec('plants', '0.5', 'Nhà máy điện phân bổ ở đâu, ai sở hữu?', pm, {method: 'Phạm vi: nhiệt điện than, khí, LNG, dầu và điện gió theo danh sách rà soát từng nhà máy (GEM, EVN, MOIT, QĐ 768/QĐ-TTg, chủ đầu tư); thủy điện, điện mặt trời là nhà máy từ 10 MW có trên OpenStreetMap, cộng tài sản của doanh nghiệp niêm yết. Tổng trên bản đồ vì vậy thấp hơn công suất đặt toàn hệ thống (không gồm điện mặt trời mái nhà, thủy điện nhỏ). Sở hữu: BCTN, BCTC hợp nhất 2025 và Q3/2026 của từng mã; tỷ lệ là sở hữu kinh tế, qua công ty trung gian thì nhân theo chuỗi. Nhiều mã cùng sở hữu một nhà máy thì công suất vật lý chỉ tính một lần. Miền theo vùng phục vụ của 3 tổng công ty điện lực EVN (ranh giới 63 tỉnh trước sáp nhập 2025). Một số tọa độ là tâm xã hoặc vị trí cụm, ghi rõ trong chi tiết nhà máy.'}));
+  p.append(sec('plants', '0.4', 'Nhà máy điện phân bổ ở đâu, ai sở hữu?', pm, {method: 'Phạm vi: nhiệt điện than, khí, LNG, dầu và điện gió theo danh sách rà soát từng nhà máy (GEM, EVN, MOIT, QĐ 768/QĐ-TTg, chủ đầu tư); thủy điện, điện mặt trời là nhà máy từ 10 MW có trên OpenStreetMap, cộng tài sản của doanh nghiệp niêm yết. Tổng trên bản đồ vì vậy thấp hơn công suất đặt toàn hệ thống (không gồm điện mặt trời mái nhà, thủy điện nhỏ). Sở hữu: BCTN, BCTC hợp nhất 2025 và Q3/2026 của từng mã; tỷ lệ là sở hữu kinh tế, qua công ty trung gian thì nhân theo chuỗi. Nhiều mã cùng sở hữu một nhà máy thì công suất vật lý chỉ tính một lần. Miền theo vùng phục vụ của 3 tổng công ty điện lực EVN (ranh giới 63 tỉnh trước sáp nhập 2025). Một số tọa độ là tâm xã hoặc vị trí cụm, ghi rõ trong chi tiết nhà máy.'}));
 }
 
 /* ===================== 6. Chuỗi giá trị theo công nghệ: mục 0.3 của Bản đồ ngành ===================== */
@@ -203,7 +204,7 @@ let techApi = null;
 function techSec() {
   const host = card('dien-ov-tech', 'ov-tech', '');
   renders.map.push(() => { if (!VIS) { host.append(gap('không tải được module hình ảnh.')); return; } const u = new URL(location.href); techApi = VIS.tech(host, ctx, u.searchParams.get('t'), u.searchParams.get('s')); });
-  return sec('tech', '0.3', 'Mỗi loại nhà máy tạo doanh thu và tốn chi phí ở khâu nào?', host, {sub: 'Chọn công nghệ → bấm từng khâu: chức năng kinh tế, chi phí, chỉ số vận hành, biểu đồ dữ liệu, tác động lên doanh thu/lợi nhuận, doanh nghiệp. ● = khâu có biểu đồ dữ liệu.'});
+  return sec('tech', '0.2', 'Mỗi loại nhà máy tạo doanh thu và tốn chi phí ở khâu nào?', host, {sub: 'Chọn loại nhà máy → bấm công đoạn để đổi ô số và biểu đồ.'});
 }
 
 /* ===================== 7. 02 · Doanh nghiệp niêm yết ===================== */
@@ -215,8 +216,9 @@ function transmission(p) {
   const dn = block('dien-03')?.closest('.section') || block('dien-03');
   const dnFold = dn ? el('details', 'research-fold ov-dnfold', '<summary>Bảng 18 doanh nghiệp: tài sản phát điện, biến lợi nhuận, sự kiện 2025–26</summary>') : null;
   if (dnFold) { dnFold.id = 'ov-companies'; dnFold.append(dn); dn.querySelectorAll(':scope .grid.two').forEach(g => { if (!g.children.length) g.remove(); }); }
-  p.append(sec('co-dash', '2.1', '18 doanh nghiệp điện: định giá, hiệu quả, lợi nhuận', host, {sub: 'Bấm nhóm để lọc mọi biểu đồ.'}),
-    sec('tr-data', '2.2', 'Bảng so sánh chi tiết và xu hướng theo quý', [fc, dnFold].filter(Boolean)));
+  // 03/12/2026 theo yêu cầu người dùng: bảng so sánh chi tiết lên trước, khối 18 doanh nghiệp (định giá, hiệu quả, lợi nhuận) xuống cuối tab.
+  p.append(sec('tr-data', '2.1', 'Bảng so sánh chi tiết và xu hướng theo quý', [fc, dnFold].filter(Boolean)),
+    sec('co-dash', '2.2', '18 doanh nghiệp điện: định giá, hiệu quả, lợi nhuận', host, {sub: 'Bấm nhóm để lọc mọi biểu đồ.'}));
 }
 
 /* ===================== 8. 05 · Forward Monitor ===================== */
@@ -391,7 +393,7 @@ function build() {
   if (s0) { if (!location.hash || location.hash === '#' || location.hash === '#mt1') { history.replaceState(null, '', location.pathname + location.search + '#mt1'); window.showMajorTab?.('mt1'); } }
   select(s0 === 'transmission' ? 'map' : (s0 || 'map'), false);
   if (s0 === 'transmission') fin?.open('companies', false);
-  if (s0 === 'tech') setTimeout(() => document.getElementById('ov-tech')?.scrollIntoView({block: 'start'}), 300);  // link cũ ?ov=tech
+  if (s0 === 'tech') setTimeout(() => document.getElementById('ov-tech')?.scrollIntoView({block: 'start'}), 1500);  // link cũ ?ov=tech
   const setTop = () => { const t = document.querySelector('.majortabs'); const cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   document.documentElement.dataset.ovReady = '1';

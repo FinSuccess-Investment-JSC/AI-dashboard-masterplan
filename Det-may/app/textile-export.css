@@ -45,7 +45,7 @@
 .txm-row.on{background:#E8ECFB}
 .txm-name{color:var(--ink2,#3b4256);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .txm-track{height:14px;background:var(--soft,#F1F3F8);border-radius:3px;overflow:hidden}
-.txm-fill{height:100%;background:#315C91;border-radius:3px}
+.txm-fill{display:block;height:100%;background:#315C91;border-radius:3px}
 .txm-row.oth .txm-fill{background:#A7B0C2}
 .txm-num{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink,#1D2433);text-align:right;min-width:158px}
 .txm-num s{text-decoration:none;color:var(--muted,#6b7686);margin:0 4px}
@@ -54,3 +54,6 @@
 :root[data-theme=dark] .txm-row.on{background:#232A45}
 @media (max-width:900px){.txm{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.txm-row{grid-template-columns:72px minmax(0,1fr)}.txm-num{grid-column:1/-1;text-align:left;min-width:0}}
+
+/* Ô số đầu sub-tab Toàn ngành: 5 ô, tự xuống hàng khi hẹp (ghi đè lưới 4 cột chung của sector-frame.css) */
+html body .pp-pane>.pp-kpis.txk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}

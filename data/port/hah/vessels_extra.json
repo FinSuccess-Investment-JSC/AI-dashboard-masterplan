@@ -1,0 +1,149 @@
+[
+ {
+  "vessel_name": "HAIAN MIND",
+  "imo": 9503691,
+  "build_year": 2012,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9503691",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp (2012). Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN WEST",
+  "imo": 9357860,
+  "build_year": 2007,
+  "source_url": "https://www.vesselfinder.com/vessels/HANSA-CLOPPENBURG-IMO-9357860-MMSI-636091413",
+  "note": "build_year: tracker 2007 vs KBSV bảng 9 ghi 2008 Trung Quốc: lệch; giữ 2007 theo tracker."
+ },
+ {
+  "vessel_name": "HAIAN EAST",
+  "imo": 9363144,
+  "build_year": 2008,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9363144",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN ROSE",
+  "imo": 9444962,
+  "build_year": 2008,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9444962",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "ANBIEN BAY",
+  "imo": 9444950,
+  "build_year": 2008,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9444950",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN OPUS",
+  "imo": 1019113,
+  "build_year": 2024,
+  "source_url": "https://atlas.flexport.com/vessel/imo:1019113/mmsi:352003237/name:haian-opus",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "ANBIEN SKY",
+  "imo": 1019101,
+  "build_year": 2024,
+  "source_url": "https://www.vesselfinder.com/vessels/details/1019101",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN GAMA",
+  "imo": 9322516,
+  "build_year": 2007,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9322516",
+  "note": "Năm đóng 2007 khớp KBSV (Hàn Quốc); sức chở tracker ~3.400 TEU vs báo cáo 3.500."
+ },
+ {
+  "vessel_name": "HAIAN ZETA",
+  "imo": 9354648,
+  "build_year": 2010,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9354648",
+  "note": "build_year 2010 (VesselFinder và KBSV); IMO 9354648 khớp số IMO tàu mua 02/2025 trong BCTN 2025 HAH."
+ },
+ {
+  "vessel_name": "HAIAN IRIS",
+  "imo": 9609419,
+  "build_year": 2011,
+  "source_url": "https://www.tradlinx.com/vessel-tracking/5008-HAIAN-IRIS-MMSI-574006250-IMO-9609419",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "GREEN PARK",
+  "imo": 9522776,
+  "build_year": 2009,
+  "source_url": "https://maritimeoptima.com/public/vessels/pages/imo:9522776/mmsi:574005870/TRANSIMEX_SUN.html",
+  "note": "ex TRANSIMEX SUN; IMO từ tracker (qua kết quả tìm kiếm); công ty không nêu IMO; năm đóng 2009 tracker."
+ },
+ {
+  "vessel_name": "GREEN TIME",
+  "imo": 9481532,
+  "build_year": 2011,
+  "source_url": "https://www.vesselfinder.com/vessels/details/9481532",
+  "note": "ex HAMMONIA BALTICA; IMO từ tracker; năm đóng 2011 (KBSV: 2011 Đức)."
+ },
+ {
+  "vessel_name": "GREEN VIEW",
+  "imo": 9377145,
+  "build_year": 2008,
+  "source_url": "https://haiants.vn/internal-news/hai-an-takes-delivery-of-container-vessel-green-view-increasing-fleet-capacity-to-35700-teu-n6833.html",
+  "note": "IMO/năm đóng do công ty công bố (haiants.vn 13/11/2026); ex BUXMELODY."
+ },
+ {
+  "vessel_name": "HAIAN BELL",
+  "imo": 9248942,
+  "build_year": 2003,
+  "source_url": "https://atlas.flexport.com/vessel/imo:9248942/mmsi:574003500/name:haian-bell",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN LINK",
+  "imo": 9522788,
+  "build_year": 2010,
+  "source_url": "https://atlas.flexport.com/vessel/imo:9522788/mmsi:574004050/name:haian-link",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN VIEW",
+  "imo": 9470727,
+  "build_year": 2009,
+  "source_url": "https://atlas.flexport.com/vessel/imo:9470727/mmsi:574004780/name:haian-view",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN BETA",
+  "imo": 9967055,
+  "build_year": 2024,
+  "source_url": "https://atlas.flexport.com/vessel/imo:9967055/mmsi:574006040/name:haian-beta",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN ALFA",
+  "imo": 9967043,
+  "build_year": 2023,
+  "source_url": "https://atlas.flexport.com/vessel/imo:9967043/mmsi:574005940/name:haian-alfa",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN DELL (ex HAIAN CITY)",
+  "imo": 9445007,
+  "build_year": 2008,
+  "source_url": "https://www.vesselfinder.com/vessels/HAIAN-CITY-IMO-9445007-MMSI-574005640",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN TIME",
+  "imo": 9245158,
+  "build_year": 2001,
+  "source_url": "https://atlas.flexport.com/vessel/imo:9245158/mmsi:574002850/name:haian-time",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ },
+ {
+  "vessel_name": "HAIAN PARK",
+  "imo": 9207560,
+  "build_year": 2001,
+  "source_url": "https://www.vesselfinder.com/sr/vessels/HAIAN-PARK-IMO-9207560-MMSI-574002240",
+  "note": "IMO theo trang tracker (kết quả tìm kiếm, trang không mở hết); năm đóng tracker đối chiếu KBSV 19/06/2026 bảng 9 (finance.vietstock.vn/downloadedoc/20871) khớp. Chưa đối chiếu Equasis."
+ }
+]

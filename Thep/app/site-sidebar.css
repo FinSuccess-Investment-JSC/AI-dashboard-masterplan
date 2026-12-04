@@ -43,6 +43,14 @@
 .fs-sb-i{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;box-sizing:border-box;padding:8px 10px 8px 12px;border:0;border-radius:9px;background:none;color:inherit;text-decoration:none;font:500 13.5px/1.3 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
 .fs-sb-i>i{flex:0 0 5px;height:5px;border-radius:50%;background:#b6bdcd}
 .fs-sb-i>span{flex:1 1 auto;min-width:0}
+.fs-sb-i>i.fs-ico{flex:0 0 18px;width:18px;height:18px;border-radius:0;background:none;color:#7a8399;display:grid;place-items:center}
+.fs-sb-i>i.fs-ico svg{width:18px;height:18px}
+.fs-sb-i.kid>i.fs-ico,.fs-sb-i.kid>i.fs-ico svg{width:16px;height:16px;flex-basis:16px}
+.fs-sb-i:hover>i.fs-ico,.fs-sb-i.in>i.fs-ico{color:#1D2678}
+.fs-sb-i.on>i.fs-ico{color:#11605f;background:none}
+.fs-sb-i.soon>i.fs-ico{color:#b6bdcd}
+html[data-theme="dark"] .fs-sb-i>i.fs-ico{color:#9aa3bd}
+html[data-theme="dark"] .fs-sb-i:hover>i.fs-ico,html[data-theme="dark"] .fs-sb-i.on>i.fs-ico{color:#8fd8da}
 .fs-sb-i.kid{padding-left:28px;min-height:36px;font-size:13px}
 a.fs-sb-i:hover,button.fs-sb-i:hover{background:#f2f4fa;color:#1D2678}
 .fs-sb-i.on{background:#e6f5f5;color:#11605f;font-weight:700}
@@ -60,6 +68,12 @@ a.fs-sb-i:hover,button.fs-sb-i:hover{background:#f2f4fa;color:#1D2678}
 .fs-sb-chev::before{left:3px;top:3px}
 [aria-expanded=true].fs-sb-tog::before,[aria-expanded=true] .fs-sb-chev::before{transform:rotate(45deg)}
 .fs-sb-i:focus-visible,.fs-sb-tog:focus-visible,.fs-sb-fold:focus-visible,.fs-sb-rail:focus-visible,.fs-sbchip:focus-visible,.fs-navpath a:focus-visible{outline:2px solid #59C5C8;outline-offset:1px}
+
+/* Phản hồi khi bấm: nháy một nhịp để biết mục đã nhận lệnh (JS thêm .fs-flash lúc bấm xuống / gõ phím) */
+@keyframes fs-sb-flash{0%{background-color:rgba(89,197,200,.62);box-shadow:0 0 0 3px rgba(89,197,200,.35)}60%{background-color:rgba(89,197,200,.28);box-shadow:0 0 0 3px rgba(89,197,200,0)}100%{background-color:transparent;box-shadow:0 0 0 3px rgba(89,197,200,0)}}
+.fs-sb-i.fs-flash,.fs-sb-tog.fs-flash,.fs-sbchip.fs-flash{animation:fs-sb-flash .42s ease-out}
+.fs-sb-i.on.fs-flash{animation-name:fs-sb-flash}
+a.fs-sb-i:active,button.fs-sb-i:active,.fs-sbchip:active{background:#cfeeee;color:#11605f}
 
 /* Đường dẫn trên đầu trang + bỏ logo trùng (logo đã ở cột trái) */
 .fs-navpath{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font:500 13px/1.4 Inter,Arial,sans-serif;color:#7a8399;margin-right:auto;padding:4px 0}

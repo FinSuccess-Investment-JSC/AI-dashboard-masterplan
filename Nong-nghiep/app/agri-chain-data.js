@@ -1,17 +1,18 @@
-/* Dữ liệu ma trận chuỗi giá trị nông nghiệp (Nông nghiệp › Tổng quan › Bản đồ ngành), tách khỏi phần vẽ (app/agri-chain.js).
+/* Dữ liệu chuỗi giá trị nông nghiệp (Nông nghiệp › Tổng quan › Bản đồ ngành), tách khỏi phần vẽ (app/agri-chain.js). Mỗi nông sản là một object trong commodities (thêm nông sản = thêm object).
    30/11/2026, đề bài "REDESIGN – AGRICULTURE VALUE CHAIN". Chỉ mô tả cơ chế (định tính); số liệu lấy từ window.AGRI_DATA qua khóa `kpi`.
    Doanh nghiệp: chỉ gán vào công đoạn khi có hoạt động công khai (BCTC, báo cáo thường niên). Sàn/trạng thái kiểm qua VNDirect finfo
    /v4/stocks ngày 30/11/2026: HOSE, HNX = niêm yết; UPCOM = đăng ký giao dịch; LTG đã hủy đăng ký giao dịch; S33 hủy niêm yết (loại).
    VAF trong đề bài là Phân lân Văn Điển (phân bón) nên không gán vào chuỗi lúa gạo. Nông sản chưa tìm được mã phù hợp thì để trống.
+   importBranch: nhánh nguyên liệu nhập khẩu đi vào công đoạn `to` (chỉ ghi khi đã có trong mô tả/nguồn của nông sản).
    Tác động (impact): + tích cực · − tiêu cực · 0 trung lập · ~ phụ thuộc điều kiện; theo công đoạn [sản xuất, thu mua, chế biến, tiêu thụ]. */
 window.AGRI_CHAIN = {
-  updatedAt: '2026-11-30',
+  updatedAt: '2026-12-02',
   statusCheckedAt: '2026-11-30',
   stages: [
-    {id: 'prod', name: 'Vùng nguyên liệu & sản xuất', short: 'Sản xuất', color: '#3f8f5a', econ: 'Giá bán × sản lượng thu hoạch − chi phí canh tác (giống, phân, thuốc, nước, nhân công, khấu hao vườn cây)'},
-    {id: 'collect', name: 'Thu mua & sơ chế', short: 'Thu mua', color: '#2a9fa3', econ: 'Chênh lệch giá mua – bán − hao hụt − chi phí logistics, sấy, lưu kho'},
-    {id: 'process', name: 'Chế biến & thành phẩm', short: 'Chế biến', color: '#1D2678', econ: 'Doanh thu thành phẩm + phụ phẩm − nguyên liệu quy đổi theo tỷ lệ thu hồi − chi phí chế biến'},
-    {id: 'market', name: 'Thị trường & khách hàng cuối', short: 'Tiêu thụ', color: '#2938A8', econ: 'Thương mại: giá bán − giá mua − chi phí tài trợ, vận chuyển · Thương hiệu: giá bán − giá vốn − marketing − phân phối'},
+    {id: 'prod', name: 'Vùng nguyên liệu & sản xuất', short: 'Sản xuất', brief: 'Trồng, chăm sóc, thu hoạch', color: '#3f8f5a', econ: 'Giá bán × sản lượng thu hoạch − chi phí canh tác (giống, phân, thuốc, nước, nhân công, khấu hao vườn cây)'},
+    {id: 'collect', name: 'Thu mua & sơ chế', short: 'Thu mua', brief: 'Gom hàng, sơ chế, lưu kho', color: '#2a9fa3', econ: 'Chênh lệch giá mua – bán − hao hụt − chi phí logistics, sấy, lưu kho'},
+    {id: 'process', name: 'Chế biến & thành phẩm', short: 'Chế biến', brief: 'Thành phẩm và phụ phẩm', color: '#1D2678', econ: 'Doanh thu thành phẩm + phụ phẩm − nguyên liệu quy đổi theo tỷ lệ thu hồi − chi phí chế biến'},
+    {id: 'market', name: 'Thị trường & khách hàng cuối', short: 'Tiêu thụ', brief: 'Nội địa và xuất khẩu', color: '#6a51a3', econ: 'Thương mại: giá bán − giá mua − chi phí tài trợ, vận chuyển · Thương hiệu: giá bán − giá vốn − marketing − phân phối'},
   ],
   companies: {
     NSC: {name: 'Giống cây trồng Trung ương', floor: 'HOSE'}, SSC: {name: 'Giống cây trồng Miền Nam', floor: 'HOSE'},
@@ -33,6 +34,7 @@ window.AGRI_CHAIN = {
     SBT: {name: 'TTC AgriS', floor: 'HOSE', dash: '../Sugar/'}, QNS: {name: 'Đường Quảng Ngãi', floor: 'UPCOM', dash: '../Sugar/'},
     LSS: {name: 'Mía đường Lam Sơn', floor: 'HOSE', dash: '../Sugar/'}, SLS: {name: 'Mía đường Sơn La', floor: 'HNX', dash: '../Sugar/'},
     KTS: {name: 'Đường Kon Tum', floor: 'HNX', dash: '../Sugar/'},
+    LAF: {name: 'Chế biến hàng xuất khẩu Long An (Lafooco)', floor: 'HOSE'},
   },
   inputs: [
     {id: 'seed', name: 'Giống cây trồng', note: 'Năng suất, kháng bệnh', tk: ['NSC', 'SSC', 'LTG'], icon: 'seed'},
@@ -68,31 +70,31 @@ window.AGRI_CHAIN = {
   },
   commodities: [
     {
-      id: 'rice', name: 'Lúa gạo', icon: 'rice',
+      id: 'rice', name: 'Lúa gạo', icon: 'rice', group: 'Cây hằng năm',
       kpi: {prod: {product: 'Lúa', metric: 'production', source: 'NSO_YB25'}, exp: 'hq_x_rice', bench: ['wb_rice_vn5', 'Gạo VN 5% (World Bank)']},
       stages: {
-        prod: {steps: ['Giống lúa', 'Canh tác theo vụ', 'Thu hoạch lúa tươi', 'Vùng nguyên liệu (cánh đồng lớn)'], tk: ['LTG', 'TAR', 'NSC']},
+        prod: {steps: ['Giống lúa', 'Canh tác theo vụ', 'Thu hoạch lúa tươi', 'Vùng nguyên liệu, cánh đồng lớn'], tk: ['LTG', 'TAR', 'NSC']},
         collect: {steps: ['Thương lái', 'Hợp tác xã', 'Thu gom lúa', 'Sấy và lưu kho'], tk: ['TAR', 'VSF', 'FCS']},
         process: {steps: ['Xay xát', 'Đánh bóng', 'Phân loại', 'Đóng gói'], tk: ['TAR', 'VSF', 'LTG']},
         market: {steps: ['Nhà phân phối nội địa', 'Siêu thị', 'Doanh nghiệp thực phẩm', 'Nhà nhập khẩu quốc tế'], tk: ['VSF', 'TAR', 'FCS']},
       },
-      products: ['Gạo trắng', 'Gạo thơm, chất lượng cao', 'Gạo tấm'],
+      products: ['Gạo trắng', 'Gạo thơm, gạo chất lượng cao'],
       byproducts: [['Cám gạo', 'thức ăn chăn nuôi, dầu cám'], ['Trấu', 'nhiên liệu sinh khối']],
       conversion: 'Lúa → gạo: tỷ lệ thu hồi xay xát (chưa có số có nguồn trong dashboard)',
-      drivers: ['Giá lúa đầu vào', 'Giá gạo xuất khẩu', 'Chênh giá bán – lúa quy đổi', 'Tỷ lệ thu hồi gạo', 'Product mix', 'Công suất xay xát', 'Vòng quay tồn kho'],
+      drivers: ['Giá lúa đầu vào', 'Giá gạo xuất khẩu', 'Chênh giá bán – lúa quy đổi', 'Tỷ lệ thu hồi gạo', 'Cơ cấu sản phẩm', 'Công suất xay xát', 'Vòng quay tồn kho'],
       costs: ['Lúa nguyên liệu', 'Sấy, xay xát (điện, nhân công)', 'Bao bì', 'Vận chuyển, lưu kho', 'Lãi vay vốn lưu động'],
       impact: {price: [['+', '~', '~', '~'], 'Giá lúa tăng có lợi cho người trồng; doanh nghiệp xay xát – xuất khẩu phụ thuộc chênh lệch giá gạo bán ra với lúa mua vào.'], fx: [['0', '0', '+', '+'], 'Doanh thu xuất khẩu USD; nguyên liệu mua bằng VND.']},
     },
     {
-      id: 'coffee', name: 'Cà phê', icon: 'coffee',
+      id: 'coffee', name: 'Cà phê', icon: 'coffee', group: 'Cây lâu năm',
       kpi: {prod: {product: 'Cà phê', metric: 'production', source: 'NSO_JAN26'}, exp: 'hq_x_coffee', bench: ['wb_coffee_robusta', 'Robusta (World Bank)']},
       stages: {
         prod: {steps: ['Vườn Robusta', 'Vườn Arabica', 'Thu hoạch quả'], tk: []},
-        collect: {steps: ['Thu gom quả', 'Phơi, sấy', 'Chế biến ướt/khô', 'Tách vỏ', 'Phân loại nhân'], tk: []},
+        collect: {steps: ['Thu gom quả', 'Phơi, sấy', 'Chế biến ướt/khô', 'Tách vỏ'], tk: []},
         process: {steps: ['Cà phê nhân xuất khẩu', 'Rang xay', 'Hòa tan, đồ uống'], tk: ['VCF', 'MCH']},
         market: {steps: ['Nhà rang xay quốc tế', 'Doanh nghiệp FMCG', 'Chuỗi cà phê', 'Người tiêu dùng'], tk: ['VCF', 'MCH']},
       },
-      products: ['Cà phê nhân', 'Cà phê rang xay', 'Cà phê hòa tan, đồ uống'],
+      products: ['Cà phê nhân', 'Cà phê rang xay', 'Cà phê hòa tan', 'Đồ uống từ cà phê'],
       byproducts: [['Vỏ cà phê', 'phân hữu cơ, nhiên liệu']],
       conversion: 'Quả tươi → nhân: tỷ lệ quy đổi (chưa có số có nguồn)',
       drivers: ['Giá Robusta, Arabica', 'Năng suất/ha', 'Giá thu mua nhân', 'Giá bán thành phẩm', 'Tỷ trọng chế biến sâu', 'Chi phí năng lượng', 'Tồn kho, tỷ giá'],
@@ -101,7 +103,7 @@ window.AGRI_CHAIN = {
       impact: {price: [['+', '~', '−', '~'], 'Giá cà phê tăng có lợi cho nhà vườn; VCF, MCH (mua nhân làm nguyên liệu) chịu chi phí cao hơn nếu không tăng giá bán.']},
     },
     {
-      id: 'rubber', name: 'Cao su', icon: 'rubber',
+      id: 'rubber', name: 'Cao su', icon: 'rubber', group: 'Cây lâu năm',
       kpi: {prod: {product: 'Cao su', metric: 'production', source: 'NSO_JAN26'}, exp: 'hq_x_rubber', bench: ['wb_rubber_tsr20', 'TSR 20 (World Bank)']},
       stages: {
         prod: {steps: ['Vườn kiến thiết cơ bản', 'Vườn khai thác', 'Cạo mủ', 'Mủ nước, mủ đông'], tk: ['GVR', 'PHR', 'DPR', 'TRC', 'DRI', 'DRG', 'HRC', 'TNC', 'BRR', 'RTB']},
@@ -110,7 +112,7 @@ window.AGRI_CHAIN = {
         market: {steps: ['Lốp xe', 'Găng tay', 'Linh kiện cao su', 'Công nghiệp'], tk: ['DRC', 'CSM', 'SRC']},
       },
       products: ['SVR', 'RSS', 'Latex cô đặc', 'Cao su hỗn hợp'],
-      byproducts: [['Thanh lý cây → gỗ cao su', 'thu nhập khác'], ['Tái canh → vườn mới', 'CAPEX'], ['Chuyển đổi đất đủ pháp lý → KCN, dự án khác', 'giá trị tài sản riêng, không phải công đoạn sản xuất']],
+      byproducts: [['Gỗ cao su', 'thanh lý vườn cây'], ['Quỹ đất chuyển đổi', 'KCN, dự án khác']],
       conversion: 'Mủ nước → cao su khô: theo hàm lượng cao su khô (DRC), khác nhau theo vườn',
       drivers: ['Giá cao su thiên nhiên', 'Sản lượng khai thác', 'Năng suất tấn/ha', 'Chi phí nhân công', 'Tuổi vườn cây', 'Chi phí tái canh', 'Giá trị, tiến độ chuyển đổi đất'],
       costs: ['Nhân công cạo mủ', 'Phân bón', 'Khấu hao vườn cây', 'Chế biến (điện, hóa chất)'],
@@ -118,15 +120,15 @@ window.AGRI_CHAIN = {
       link: ['Dashboard Cao su', '../Cao-su/'],
     },
     {
-      id: 'fruit', name: 'Rau quả', icon: 'fruit',
+      id: 'fruit', name: 'Rau quả', icon: 'fruit', group: 'Rau quả',
       kpi: {prod: {product: 'Sầu riêng', metric: 'production', source: 'NSO_JAN26'}, exp: 'hq_x_fruit', bench: null},
       stages: {
-        prod: {steps: ['Sầu riêng, chuối, thanh long, xoài, dừa, dứa, rau củ', 'Nhà kính, canh tác công nghệ cao', 'Thu hoạch'], tk: ['HAG', 'HNG']},
-        collect: {steps: ['Hợp tác xã, thương lái', 'Rửa, phân loại', 'Kiểm định', 'Đóng gói', 'Bảo quản lạnh'], tk: ['NAF']},
+        prod: {steps: ['Sầu riêng, chuối, thanh long', 'Xoài, dứa, dừa, rau củ', 'Nhà kính, công nghệ cao', 'Thu hoạch'], tk: ['HAG', 'HNG']},
+        collect: {steps: ['Hợp tác xã, thương lái', 'Rửa, phân loại', 'Kiểm định', 'Đóng gói'], tk: ['NAF']},
         process: {steps: ['Trái cây tươi', 'Đông lạnh', 'Sấy', 'Nước ép, puree', 'Đồ hộp'], tk: ['NAF']},
         market: {steps: ['Siêu thị', 'Chợ đầu mối', 'Nhà nhập khẩu', 'Nhà sản xuất thực phẩm, đồ uống'], tk: ['HAG', 'NAF']},
       },
-      products: ['Trái cây tươi', 'Đông lạnh', 'Sấy', 'Nước ép, puree', 'Đồ hộp'],
+      products: ['Trái cây tươi', 'Đông lạnh', 'Sấy', 'Nước ép, puree'],
       byproducts: [['Hàng không đạt chuẩn xuất khẩu', 'bán nội địa hoặc chế biến']],
       conversion: 'Tỷ lệ đạt chuẩn xuất khẩu, hao hụt (chưa có số có nguồn)',
       drivers: ['Năng suất vùng trồng', 'Giá tại vườn', 'Tỷ lệ đạt chuẩn xuất khẩu', 'Tỷ lệ hao hụt', 'Mã số vùng trồng', 'Công suất chế biến', 'Logistics lạnh', 'Chính sách nước nhập'],
@@ -135,24 +137,25 @@ window.AGRI_CHAIN = {
       impact: {price: [['+', '~', '−', '~'], 'Giá trái cây tăng có lợi cho nhà vườn (HAG, HNG); doanh nghiệp chế biến (NAF) chịu chi phí nguyên liệu.'], logistics: [['0', '−', '−', '−'], 'Chi phí logistics lạnh là khoản lớn của trái cây tươi xuất khẩu.']},
     },
     {
-      id: 'cashew', name: 'Hạt điều', icon: 'cashew',
+      id: 'cashew', name: 'Hạt điều', icon: 'cashew', group: 'Cây lâu năm',
       kpi: {prod: {product: 'Điều', metric: 'production', source: 'NSO_JAN26'}, exp: 'hq_x_cashew', imp: 'hq_m_cashew', bench: null},
       stages: {
         prod: {steps: ['Điều thô trong nước', 'Điều thô nhập khẩu (châu Phi, Campuchia)'], tk: []},
-        collect: {steps: ['Phân loại', 'Hấp', 'Tách vỏ', 'Sấy', 'Bóc vỏ lụa'], tk: []},
-        process: {steps: ['Nhân điều', 'Điều rang', 'Tẩm vị', 'Đóng gói'], tk: []},
-        market: {steps: ['Nhà nhập khẩu', 'Nhà sản xuất thực phẩm', 'Nhà bán lẻ', 'Người tiêu dùng'], tk: []},
+        collect: {steps: ['Phân loại', 'Hấp', 'Tách vỏ', 'Sấy'], tk: ['LAF']},
+        process: {steps: ['Nhân điều', 'Điều rang', 'Tẩm vị', 'Đóng gói'], tk: ['LAF']},
+        market: {steps: ['Nhà nhập khẩu', 'Nhà sản xuất thực phẩm', 'Nhà bán lẻ', 'Người tiêu dùng'], tk: ['LAF']},
       },
+      importBranch: [{to: 'collect', text: 'Điều thô nhập khẩu (châu Phi, Campuchia)'}],
       products: ['Nhân điều', 'Điều rang', 'Điều tẩm vị'],
       byproducts: [['Dầu vỏ hạt điều (CNSL)', 'công nghiệp'], ['Vỏ hạt', 'nhiên liệu sinh khối']],
       conversion: 'Điều thô → nhân: tỷ lệ thu hồi nhân (chưa có số có nguồn)',
       drivers: ['Giá điều thô nhập khẩu', 'Giá nhân xuất khẩu', 'Tỷ lệ thu hồi nhân', 'Chất lượng nguyên liệu', 'Chi phí nhân công', 'Tỷ giá', 'Vốn lưu động'],
       costs: ['Điều thô (phần lớn nhập khẩu)', 'Nhân công bóc tách', 'Năng lượng', 'Lãi vay tồn kho'],
-      note: 'Phân tích theo mô hình nhập nguyên liệu – chế biến – tái xuất, không chỉ theo diện tích điều trong nước. Chưa có mã niêm yết thuần ngành điều đã xác minh.',
+      note: 'Phân tích theo mô hình nhập nguyên liệu – chế biến – tái xuất, không chỉ theo diện tích điều trong nước. LAF (Lafooco, HOSE): nhà máy chế biến hạt điều 25.000 tấn nguyên liệu/năm tại Long An (hồ sơ doanh nghiệp WiData, 02/12/2026).',
       impact: {importraw: [['0', '0', '−', '0'], 'Điều thô nhập khẩu đắt lên làm tăng giá vốn nhà chế biến nếu giá nhân xuất khẩu không tăng tương ứng.'], fx: [['0', '0', '~', '+'], 'Mua điều thô và bán nhân đều bằng USD: tác động ròng phụ thuộc phần chi phí VND (nhân công).'], price: [['+', '~', '~', '~'], 'Giá nhân điều tăng có lợi khi điều thô đã mua với giá thấp hơn.']},
     },
     {
-      id: 'pepper', name: 'Hồ tiêu', icon: 'pepper',
+      id: 'pepper', name: 'Hồ tiêu', icon: 'pepper', group: 'Cây lâu năm',
       kpi: {prod: {product: 'Hồ tiêu', metric: 'production', source: 'NSO_JAN26'}, exp: 'hq_x_pepper', bench: null},
       stages: {
         prod: {steps: ['Vườn tiêu', 'Thu hoạch'], tk: []},
@@ -168,7 +171,7 @@ window.AGRI_CHAIN = {
       note: 'Chưa có mã niêm yết thuần ngành hồ tiêu đã xác minh.',
     },
     {
-      id: 'sugar', name: 'Mía đường', icon: 'sugar',
+      id: 'sugar', name: 'Mía đường', icon: 'sugar', group: 'Cây hằng năm',
       kpi: {prod: null, exp: null, bench: ['wb_sugar_world', 'Đường thế giới (World Bank)']},
       stages: {
         prod: {steps: ['Vùng nguyên liệu mía', 'Trồng mía', 'Thu hoạch'], tk: ['SBT', 'LSS', 'SLS', 'KTS', 'QNS']},
@@ -176,6 +179,7 @@ window.AGRI_CHAIN = {
         process: {steps: ['Ép mía', 'Làm sạch, cô đặc', 'Kết tinh', 'Tinh luyện', 'Đường thô nhập khẩu → tinh luyện'], tk: ['SBT', 'QNS', 'LSS', 'SLS', 'KTS']},
         market: {steps: ['Doanh nghiệp FMCG', 'Nước giải khát', 'Nhà phân phối', 'Người tiêu dùng'], tk: ['SBT', 'QNS']},
       },
+      importBranch: [{to: 'process', text: 'Đường thô nhập khẩu → tinh luyện'}],
       products: ['Đường RS', 'Đường RE', 'Đường lỏng'],
       byproducts: [['Mật rỉ', 'cồn, thực phẩm, thức ăn chăn nuôi'], ['Bã mía', 'điện sinh khối'], ['Bùn lọc', 'phân hữu cơ']],
       conversion: 'Mía → đường: tỷ lệ tiêu hao mía/tấn đường theo CCS (xem dashboard Đường)',
@@ -185,14 +189,15 @@ window.AGRI_CHAIN = {
       link: ['Dashboard Đường', '../Sugar/'],
     },
     {
-      id: 'cassava', name: 'Sắn', icon: 'cassava',
+      id: 'cassava', name: 'Sắn', icon: 'cassava', group: 'Cây hằng năm',
       kpi: {prod: null, exp: 'hq_x_cassava', imp: 'hq_m_cassava', bench: null},
       stages: {
         prod: {steps: ['Vùng trồng sắn', 'Thu hoạch củ'], tk: []},
         collect: {steps: ['Thu gom', 'Rửa', 'Nghiền, tách bã'], tk: []},
         process: {steps: ['Sắn lát', 'Tinh bột sắn', 'Tinh bột biến tính', 'Ethanol', 'Nguyên liệu thức ăn chăn nuôi'], tk: []},
-        market: {steps: ['Thực phẩm', 'Giấy', 'Dệt may', 'Thức ăn chăn nuôi', 'Nhà nhập khẩu (Trung Quốc)'], tk: []},
+        market: {steps: ['Thực phẩm', 'Giấy', 'Dệt may', 'Thức ăn chăn nuôi', 'Công nghiệp khác'], tk: []},
       },
+      importBranch: [{to: 'collect', text: 'Sắn nguyên liệu nhập khẩu'}],
       products: ['Sắn lát', 'Tinh bột sắn', 'Tinh bột biến tính', 'Ethanol'],
       byproducts: [['Bã sắn', 'thức ăn chăn nuôi']],
       conversion: 'Sắn củ → tinh bột: theo hàm lượng tinh bột (chưa có số có nguồn)',
@@ -202,7 +207,7 @@ window.AGRI_CHAIN = {
       impact: {demand: [['+', '+', '+', '+'], 'Nhu cầu của Trung Quốc quyết định phần lớn lượng xuất khẩu sắn và tinh bột.']},
     },
     {
-      id: 'tea', name: 'Chè', icon: 'tea',
+      id: 'tea', name: 'Chè', icon: 'tea', group: 'Cây lâu năm',
       kpi: {prod: {product: 'Chè búp', metric: 'production', source: 'NSO_JAN26'}, exp: 'hq_x_tea', bench: ['wb_tea_avg', 'Chè bình quân 3 sàn (World Bank)']},
       stages: {
         prod: {steps: ['Vùng trồng chè', 'Thu hoạch búp'], tk: []},

@@ -287,7 +287,34 @@ def main():
     # Bản .json để đọc, đối chiếu: không kèm đa giác tỉnh (chỉ nằm trong bản .js mà trang nạp).
     OUT.write_text(json.dumps({k: v for k, v in data.items() if k != 'regions'}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     OUTJS.write_text('/* Sinh bởi scripts/build_power_plants.py — không sửa tay. */\nwindow.POWER_PLANTS = ' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
+    # Tóm tắt theo loại hình cho Tổng quan ngành (sơ đồ 0.1, chuỗi giá trị theo công nghệ): MW theo trạng thái, theo miền, mã sở hữu trực tiếp.
+    # Mã trên một loại hình: sở hữu ≥1 nhà máy ĐANG VẬN HÀNH qua quan hệ trực thuộc / công ty con, hoặc liên kết trực tiếp khi không có mã
+    # niêm yết khác nắm nhà máy đó (vd REE nắm Phả Lại qua PPC thì không tính cho REE). Bỏ quan hệ gián tiếp, chỉ vận hành, mã đã hủy niêm yết.
+    TG = {'coal': 'coal', 'gas': 'gas', 'oil': 'gas', 'lng': 'lng', 'hydro': 'hydro', 'wind': 'wind', 'solar': 'solar'}
+    listed = {t for t, v in data['tickers'].items() if v.get('listed') is not False}
+    summ = {}
+    for p in out:
+        if p.get('agg'): continue
+        k = TG.get(p['type'], 'other'); g = summ.setdefault(k, {'op_mw': 0, 'con_mw': 0, 'plan_mw': 0, 'n_op': 0, 'region_op_mw': {'N': 0, 'C': 0, 'S': 0}, 'region_con_mw': {'N': 0, 'C': 0, 'S': 0}, 'tk': {}})
+        mw = p.get('mw') or 0
+        g[p['status'] + '_mw'] += mw
+        if p.get('region') in ('N', 'C', 'S') and p['status'] in ('op', 'con'): g['region_' + p['status'] + '_mw'][p['region']] += mw
+        if p['status'] != 'op': continue
+        g['n_op'] += 1
+        os_ = [o for o in p.get('owners', []) if o['t'] in listed and o.get('rel') in ('own', 'subsidiary', 'associate')]
+        direct = {o['t'] for o in os_ if o['rel'] in ('own', 'subsidiary')}
+        for o in os_:
+            if o['rel'] == 'associate' and direct - {o['t']}: continue
+            g['tk'][o['t']] = g['tk'].get(o['t'], 0) + mw
+    for g in summ.values():
+        g['tickers'] = [{'t': t, 'mw': round(m)} for t, m in sorted(g.pop('tk').items(), key=lambda x: -x[1])]
+        for kk in ('op_mw', 'con_mw', 'plan_mw'): g[kk] = round(g[kk])
+        for kk in ('region_op_mw', 'region_con_mw'): g[kk] = {r: round(v) for r, v in g[kk].items()}
+    SUMJS = ROOT / 'data/power-plant-summary.js'
+    SUMJS.write_text('/* Sinh bởi scripts/build_power_plants.py — không sửa tay. Tóm tắt nhà máy theo loại hình cho Tổng quan ngành Điện. */\nwindow.POWER_PLANT_SUMMARY = ' +
+                     json.dumps({'checked_at': data['meta']['checked_at'], 'rule': 'MW theo danh sách nhà máy của bản đồ 0.4 (phạm vi ghi ở mục đó); mã: sở hữu nhà máy đang vận hành qua trực thuộc, công ty con hoặc liên kết trực tiếp.', 'types': summ}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
     import collections
+    print('summary:', {k: (v['op_mw'], [x['t'] for x in v['tickers']][:8]) for k, v in summ.items()})
     print(len(out), 'plants;', collections.Counter(p['type'] for p in out), collections.Counter(p['status'] for p in out), collections.Counter(p.get('region') for p in out))
     print('no coords:', sum(1 for p in out if p.get('lat') is None), '| ownership rows not matched to a mapped plant:', len(unmatched), unmatched[:40])
     print('size', OUTJS.stat().st_size)

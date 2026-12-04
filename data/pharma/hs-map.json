@@ -1,0 +1,52 @@
+{
+ "note": "Bảng mã HS dùng cho UN Comtrade (HS 4 số). Hải quan Việt Nam dùng nhóm hàng riêng \"dược phẩm\" và \"nguyên phụ liệu dược phẩm\" không công bố mã HS tương ứng; hai bộ KHÔNG cộng và KHÔNG nối chuỗi với nhau.",
+ "codes": {
+  "3004": {
+   "group": "finished",
+   "name": "Thuốc đã đóng gói theo liều lượng hoặc bán lẻ (thành phẩm)",
+   "note": "không gồm vaccine (3002)"
+  },
+  "3003": {
+   "group": "bulk",
+   "name": "Thuốc chưa đóng gói theo liều lượng hoặc bán lẻ",
+   "note": "thuốc rời/bán thành phẩm"
+  },
+  "3002": {
+   "group": "biologic",
+   "name": "Máu, kháng huyết thanh, vaccine, độc tố, sản phẩm miễn dịch",
+   "note": "gồm vaccine (3002.41…) và cả mã không phải vaccine"
+  },
+  "2936": {
+   "group": "active",
+   "name": "Provitamin, vitamin và dẫn xuất",
+   "note": "một phần dùng ngoài dược"
+  },
+  "2937": {
+   "group": "active",
+   "name": "Hormon, prostaglandin và dẫn xuất",
+   "note": ""
+  },
+  "2939": {
+   "group": "active",
+   "name": "Alkaloid thực vật và dẫn xuất",
+   "note": ""
+  },
+  "2941": {
+   "group": "active",
+   "name": "Kháng sinh",
+   "note": ""
+  }
+ },
+ "groups": {
+  "finished": [
+   "3004"
+  ],
+  "active": [
+   "2936",
+   "2937",
+   "2939",
+   "2941"
+  ]
+ },
+ "excluded": "Tá dược và phần lớn hoạt chất khác (nhóm HS 2933, 2934, 2930...) không tách được khỏi hóa chất dùng ngoài dược nên không đưa vào."
+}

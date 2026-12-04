@@ -1,6 +1,6 @@
 /* Dược & y tế · khung 4 tab theo trang Điện (28/11/2026, người dùng: "tham khảo theo cách tổ chức thông tin theo ngành điện").
    Tab lớn: Tổng quan ngành (00 Bản đồ ngành · 01 Chuỗi giá trị theo mô hình · 02 Triển vọng)
-          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & bệnh viện · 05 Chính sách — buildPicture(), cây PICT;
+          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & dịch vụ y tế · 05 Chính sách — buildPicture(), cây PICT;
             như Điện chia theo loại nguồn và để Chính sách là sub-tab cuối)
           · Tài chính ngành (#mt14: 01 Tổng quan ngành = app/pharma-finance.js · 02 So sánh doanh nghiệp) · Chủ đề nóng.
    Engine chép từ Thep/app/steel-frame.js (28/11/2026) ← Cang-bien/app/port-frame.js ← Dau-khi/app/oil-frame.js.
@@ -22,9 +22,8 @@ const byCanvas = id => $('#' + id)?.closest('.card,.viz-block');
 const GAP = t => `<p class="data-gap of-gap">${t}</p>`;
 const TREE = {
   mt1: {label: 'Tổng quan ngành', title: 'Tổng quan ngành dược & y tế', intro: '', subs: [
-    {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'API → sản xuất → ETC, OTC → người bệnh', ids: ['duoc-01'], sel: ['.research-roadmap']},
-    {k: 'chain', n: '01', t: 'Chuỗi giá trị theo mô hình', small: 'Sản xuất dược · nhà thuốc · bệnh viện', sel: ['.business-models'], ids: ['duoc-04'], rest: true},
-    {k: 'outlook', n: '02', t: 'Triển vọng', small: 'Vị trí chu kỳ · lịch 12 tháng', ids: ['duoc-02', 'duoc-51']},
+    {k: 'map', n: '00', t: 'Bản đồ ngành', small: 'Nguyên liệu → sản xuất → phân phối → kênh → người dùng', ids: ['duoc-01', 'duoc-gmp']},
+    {k: 'outlook', n: '01', t: 'Triển vọng', small: 'Vị trí chu kỳ · lịch 12 tháng', ids: ['duoc-02', 'duoc-51']},
   ]},
 };
 /* Bức tranh ngành theo khung trang Điện: sub-tab theo phân khúc như Điện chia theo loại nguồn; mỗi sub-tab có ô số,
@@ -33,44 +32,27 @@ const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
 /* 28/11/2026 chiều: goal = mục tiêu một câu dưới tiêu đề sub-tab; asof = [nhãn, khóa chuỗi PHARMA_PUBLIC] hoặc hàm → "Dữ liệu mới nhất"
    lấy quan sát mới nhất của dữ liệu vẽ trong sub-tab, không lấy ngày build. Ô số spk-* do pharma-dashboard.js điền. */
 const PICT = [
-  {k: 'all', t: 'Toàn ngành', goal: 'Thuốc, nguyên liệu nhập → sản xuất trong nước → quy mô thị trường: nhịp chung của ngành dược.', asof: [['số tháng', ['import_drugs', 'import_api', 'iip_pharma']]], kpis: ['spk-import', 'spk-iip', 'spk-pe'], flow: [['in', 'Đầu vào', 'Thuốc và nguyên liệu nhập khẩu'], ['prod', 'Sản xuất', 'Sản xuất thuốc trong nước'], ['out', 'Đầu ra', 'Quy mô thị trường, nền cầu']], items: [
-    {stage: 'in'},
-    {q: 'Nhập khẩu thuốc thành phẩm và nguyên liệu dược đang tăng hay giảm?', id: 'duoc-q-import', take: ['duoc-10']},
-    {stage: 'prod'},
-    {q: 'Sản xuất thuốc trong nước tăng hay giảm so cùng kỳ?', id: 'duoc-q-iip', take: ['duoc-11']},
-    {stage: 'out'},
-    {q: 'Thị trường dược Việt Nam lớn đến đâu?', id: 'duoc-q-size', take: ['duoc-13']},
-    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'duoc-q-heat', take: ['.fsv-heat']},
+  {k: 'all', t: 'Toàn ngành', goal: 'Pharmaceutical Market Monitor: quy mô và cấu trúc thị trường, nền cầu dài hạn, sản xuất trong nước, nhập khẩu thuốc và nguyên liệu.', asof: [['số tháng', ['import_drugs', 'import_api', 'iip_pharma']]], kpis: ['spk-mk-size', 'spk-mk-capita', 'spk-mk-iip', 'spk-mk-import', 'spk-mk-api', 'spk-mk-bhyt'], items: [
+    {raw: '#pharma-market'},
   ]},
-  {k: 'mfg', t: 'Sản xuất dược', goal: 'Nguyên liệu API trả bằng USD → sản xuất thuốc → giá bán và biên gộp nhà sản xuất.', asof: [['số tháng', ['import_api', 'usdvnd', 'cpi_health']], () => qtrGm()], kpis: ['spk-api', 'spk-fx', 'spk-cpi'], flow: [['in', 'Đầu vào', 'API nhập trả bằng USD'], ['prod', 'Sản xuất', 'Sản lượng thuốc, hóa dược, dược liệu'], ['out', 'Đầu ra', 'Giá bán và biên gộp']], items: [
-    {stage: 'in'},
-    {q: 'Chi phí nguyên liệu API quy đổi theo tỷ giá đang đi hướng nào?', id: 'duoc-q-api', take: ['duoc-30']},
-    {stage: 'prod'},
-    {stage: 'out'},
-    {q: 'Giá thuốc có theo kịp tỷ giá (chi phí API)?', id: 'duoc-q-price', take: ['duoc-12']},
-    {q: 'Biên gộp nhà sản xuất dược đang nới hay hẹp lại?', id: 'duoc-q-gm', take: ['duoc-31']},
+  /* 03/12/2026: làm lại theo luồng Nguyên liệu → Sản xuất → Lợi nhuận; nội dung do app/pharma-production.js dựng vào #pharma-production
+     (số từ data/pharma-production.js). Bỏ chỉ số chi phí API, tỷ giá so CPI và 3 ô số cũ vì kim ngạch nhập không phải giá. */
+  {k: 'mfg', t: 'Sản xuất dược', goal: 'Nguyên liệu nhập khẩu → sản xuất trong nước → kết quả kinh doanh của nhà sản xuất.', asof: [() => prodAsOf()], items: [
+    {raw: '#pharma-production'},
   ]},
-  {k: 'etc', t: 'Kênh bệnh viện & đấu thầu', goal: 'Quỹ BHYT, quy định đấu thầu → cơ cấu trúng thầu theo nhóm → giá trị trúng thầu của doanh nghiệp niêm yết.', asof: [() => tenderAsOf()],
-   kpis: ['spk-tender', 'spk-tender-co', 'spk-tender-fx'], flow: [['in', 'Đầu vào', 'Quỹ BHYT, quy định đấu thầu'], ['prod', 'Sản xuất', 'Cơ cấu trúng thầu nhóm 1–5'], ['out', 'Đầu ra', 'Giá trị trúng thầu theo mã']], items: [
-    {stage: 'in'},
-    {q: 'BHYT chi bao nhiêu và thuốc vào bệnh viện được mua thế nào?', id: 'duoc-q-tender-rule', take: ['.pharma-tender']},
-    {stage: 'prod'},
-    {q: 'Thuốc nội hay thuốc ngoại đang trúng thầu nhiều hơn, ở nhóm nào?', id: 'duoc-q-tender-mix', take: ['duoc-15']},
-    {stage: 'out'},
-    {q: 'Doanh nghiệp niêm yết trúng thầu bao nhiêu mỗi quý?', id: 'duoc-q-tender-co', take: ['duoc-14']},
+  /* 03/12/2026: Pharmaceutical Tender Monitor; nội dung do app/pharma-tender.js dựng vào #pharma-tender (số từ data/pharma-tender.js
+     ← scripts/build_dav_tender_data.py). Thay bảng BHYT/quy định tĩnh và hai chart trúng thầu cũ (duoc-14, duoc-15). */
+  {k: 'etc', t: 'Kênh bệnh viện & đấu thầu', goal: 'Pharmaceutical Tender Monitor: kết quả trúng thầu thuốc tại cơ sở y tế công lập theo nhóm kỹ thuật, nguồn gốc, doanh nghiệp, hoạt chất và đơn giá.', asof: [() => tenderAsOf()],
+   kpis: ['spk-td-total', 'spk-td-vn', 'spk-td-vnshare', 'spk-td-g12', 'spk-td-buy', 'spk-td-prod'], items: [
+    {raw: '#pharma-tender'},
   ]},
-  {k: 'care', t: 'Nhà thuốc & bệnh viện', goal: 'Chi tiêu y tế → mạng lưới nhà thuốc, bệnh viện → doanh thu, lợi nhuận dịch vụ y tế.', asof: [() => gdpAsOf()],
-   kpis: ['spk-gdp', 'spk-lc', 'spk-pop65'], flow: [['in', 'Đầu vào', 'Thuốc thành phẩm, chi tiêu y tế'], ['prod', 'Sản xuất', 'Mạng lưới nhà thuốc, bệnh viện'], ['out', 'Đầu ra', 'Doanh thu, lợi nhuận dịch vụ y tế']], items: [
-    {stage: 'in'},
-    {q: 'Chi tiêu cho y tế đang tăng nhanh hay chậm lại?', id: 'duoc-q-gdp', take: ['duoc-21']},
-    {stage: 'prod'},
-    {q: 'Long Châu mở thêm bao nhiêu nhà thuốc và trung tâm tiêm chủng?', id: 'duoc-q-lc', take: ['duoc-20']},
-    {stage: 'out'},
-    {q: 'Bệnh viện tư mở rộng: doanh thu tăng, lợi nhuận ra sao?', id: 'duoc-q-tnh', take: ['duoc-22']},
+  /* 03/12/2026: làm lại thành "Nhà thuốc & dịch vụ y tế": 4.1 Nhu cầu · 4.2 Bán lẻ dược · 4.3 Tiêm chủng · 4.4 Bệnh viện, mỗi mục đi từ quy mô → hiệu suất → doanh thu → lợi nhuận → vốn.
+     Nội dung do app/pharma-care.js dựng vào #pharma-care (số từ data/pharma-care.js); bỏ khung Đầu vào–Sản xuất–Đầu ra và chart TNH so kế hoạch (duoc-22). */
+  {k: 'care', t: 'Nhà thuốc & dịch vụ y tế', goal: 'Nhu cầu chăm sóc sức khỏe, bán lẻ dược, tiêm chủng và bệnh viện: quy mô, hiệu suất vận hành, doanh thu, lợi nhuận và hiệu quả sử dụng vốn.', asof: [() => careAsOf()], items: [
+    {raw: '#pharma-care'},
   ]},
-  {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu, quản lý giá, đăng ký lưu hành và kinh doanh thuốc: các mốc đã và sắp có hiệu lực.', asof: [() => policyAsOf()], items: [
-    {q: 'Mốc chính sách nào đang được theo dõi?', id: 'duoc-q-policy', take: ['duoc-50']},
-    {q: 'Quy định đăng ký và kinh doanh thuốc thay đổi gì?', id: 'duoc-q-legal', take: ['.pharma-legal']},
+  {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu thuốc, BHYT và pháp lý đăng ký, kinh doanh thuốc: chính sách đánh vào doanh thu và biên của nhà sản xuất, nhà thuốc.', asof: [() => policyAsOf()], items: [
+    {raw: '#pharma-policy'},
   ]},
 ];
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
@@ -82,15 +64,19 @@ const ALIAS_SUB = {mt4: 'policy'};
 const SUBALIAS = {mt2: {pharma: 'mfg', health: 'care', world: 'all', vn: 'all'}, mt14: {total: 'fin', sector: 'fin', compare: 'companies', dn: 'companies'}};
 const subKey = (key, sub) => (SUBALIAS[key] || {})[sub] || sub;
 /* "Dữ liệu mới nhất" từ dữ liệu đã nạp: chuỗi tháng PHARMA_PUBLIC (ngày 01 → Tm/yyyy), BCTC quý (COMPANY_QUARTERLY), kết quả thầu Cục QLD
-   (PHARMA_EXTRA.dav_tenders.coverage.to), GDP y tế lũy kế theo quý, mốc văn bản mới nhất đã tới trong bảng chính sách (duoc-50, duoc-06). */
+   (PHARMA_EXTRA.dav_tenders.coverage.to), GDP y tế lũy kế theo quý, mốc văn bản mới nhất đã tới trong data/pharma-policy.js. */
 const SER = k => window.PHARMA_PUBLIC?.blocks?.macro?.series?.[k]?.records || [];
 const dmy = d => d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4);
 const qtrGm = () => { const CQ = window.COMPANY_QUARTERLY; if (!CQ?.quarters) return null; const cs = (CQ.companies || []).filter(c => ['DHG', 'IMP', 'DBD', 'TRA', 'DMC'].includes(c.symbol));
   let i = CQ.quarters.length; while (i > 0 && !cs.some(c => c.revenue?.[i - 1] != null && c.gross_profit?.[i - 1] != null)) i--; return i ? 'BCTC ' + CQ.quarters[i - 1] : null; };
-const tenderAsOf = () => { const c = window.PHARMA_EXTRA?.dav_tenders?.coverage; return c?.to ? 'kết quả thầu ' + dmy(c.to) : null; };
+const prodAsOf = () => { const P = window.PHARMA_PRODUCTION; if (!P) return null; const m = id => { const d = P.series?.[id]?.coverage?.to; return d ? 'T' + Number(d.slice(5, 7)) + '/' + d.slice(0, 4) : null; };
+  const q = P.financial?.coverage?.to; return ['nhập khẩu nguyên liệu ' + m('import_api'), 'IIP ' + m('iip_yoy'), q ? 'BCTC Q' + q.slice(-1) + '/' + q.slice(0, 4) : null].filter(x => !/null/.test(String(x)) && x).join(' · '); };
+const tenderAsOf = () => { const t = window.PHARMA_TENDER; return t?.decision_date_max ? 'kết quả thầu ' + dmy(t.decision_date_max) : null; };
+const careAsOf = () => { const C = window.PHARMA_CARE; if (!C) return null; const ps = [...C.pharmacy.network, ...C.vaccination.centers].map(r => r.period).filter(p => /^\d{4}Q\d$/.test(p)).sort(), q = ps.at(-1);
+  return q ? 'số nhà thuốc, trung tâm tiêm chủng Q' + q.slice(5) + '/' + q.slice(0, 4) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
 const policyAsOf = () => { const today = new Date().toISOString().slice(0, 10);
-  const ds = [...document.querySelectorAll('[data-block-id="duoc-50"] td, [data-block-id="duoc-06"] td')].flatMap(td => [...td.textContent.matchAll(/\b(\d{1,2})\/(\d{1,2})\/(20\d\d)\b/g)].map(m => `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`)).filter(d => d <= today).sort();
+  const ds = (window.PHARMA_POLICY?.modules?.['1.1']?.chart?.items || []).map(x => x.date).filter(d => d <= today).sort();
   return ds.length ? 'mốc văn bản ' + dmy(ds.at(-1)) : null; };
 function asOfText(groups) {
   const parts = (groups || []).map(g => { if (typeof g === 'function') { try { return g(); } catch (e) { return null; } }
@@ -100,7 +86,17 @@ function asOfText(groups) {
 }
 function style() {
   const st = el('style'); st.id = 'port-frame-style';
-  st.textContent = `.of-lead{margin:6px 0 4px;font-size:14px;line-height:1.6;color:#3B4256}.of-lead b{color:#1F2A5C}.of-lead b.neg{color:#B3303F}.of-lead b.pos{color:#17784A}
+  st.textContent = `/* 03/12/2026 người dùng: ô số đầu sub-tab Bức tranh ngành to quá → gọn như dải ô số các ngành (tr-tile ~134px): xếp dọc (lưới brand.css đặt sai hàng, hàng cuối 1fr kéo giãn), chữ số 22px, bỏ sparkline (sector-visuals thêm trùng sparkline thứ hai). */
+body[data-pharma-frame] .majorpane .grid.kpis{gap:10px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi{display:flex!important;flex-direction:column!important;align-content:start!important;gap:2px!important;padding:12px 14px!important;min-height:0!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.label{order:0;font-size:11.5px!important;line-height:1.3!important;letter-spacing:.05em!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.value{order:1;font-size:22px!important;line-height:1.15!important;margin:2px 0 0!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.value :is(small,.unit){font-size:12px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.sub{order:2}body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.delta{order:3;margin-top:4px!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>:is(.sub,.delta){font-size:12px!important;line-height:1.35!important}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>.delta:empty{display:none}
+body[data-pharma-frame] .majorpane .grid.kpis>.kpi>:is(svg,[id^=spk-]){display:none!important}
+.of-lead{margin:6px 0 4px;font-size:14px;line-height:1.6;color:#3B4256}.of-lead b{color:#1F2A5C}.of-lead b.neg{color:#B3303F}.of-lead b.pos{color:#17784A}
 .dv-row.dv-total{border-bottom:2px solid #DCE1EE}.dv-row.dv-total .dv-l b{font-weight:800}.dv-row.dv-total .dv-bar{opacity:1}
 .dv{margin:10px 0 4px}.dv-axis{display:grid;grid-template-columns:260px 1fr;margin-bottom:4px}.dv-axis{position:relative}.dv-axis span{font:600 11.5px Inter,sans-serif;color:#9AA1BC}
 .dv-axis{display:flex;justify-content:space-between;padding-left:276px}.dv-g{margin:12px 0 4px;font:700 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2938A8}
@@ -294,7 +290,7 @@ function buildPicture() {
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.t)}</h2>${s.goal ? `<p>${esc(s.goal)}</p>` : ''}</div><span class="pp-asof">${esc(asof)}</span>`));
     // Ô số: chỉ ô đã có số (pharma-dashboard.js điền); ô còn "—" (thiếu dữ liệu) để lại trong khối ẩn, không bịa số.
     const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(sp => { const t = kpiTile(sp); if (t && /\d/.test(t.querySelector('.value')?.textContent || '')) g.append(t); });
-    if (g.children.length) { g.style.setProperty('--pp-n', Math.min(4, g.children.length)); p.append(g); }
+    if (g.children.length) { g.style.setProperty('--pp-n', Math.min(6, g.children.length)); p.append(g); }
     /* 28/11/2026 (người dùng: trang đưa khách xem): không đặt thẻ dẫn sang sub-tab khác; khâu không còn chart thì bỏ khỏi
        thanh luồng và không hiện tiêu đề khâu; mục dạng bảng (không có chart) dời xuống cuối sub-tab, sau mọi chart. */
     const isTable = n => !n.querySelector('[id^="ch"],canvas,svg') && !!n.querySelector('table');
@@ -302,6 +298,7 @@ function buildPicture() {
     s.items.forEach(it => {
       if (it.stage) { stage = it.stage; return; }
       if (it.link) return;
+      if (it.raw) { const n = $(it.raw); if (n) { n.hidden = false; p.append(n); } return; }
       const grid = el('div', 'pp-main th-grid'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
       if (!grid.children.length) return;
       const panel = el('section', 'pp-panel pp-q'); panel.id = it.id; panel.append(grid);

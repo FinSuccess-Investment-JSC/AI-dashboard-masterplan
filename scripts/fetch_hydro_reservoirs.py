@@ -20,6 +20,7 @@ URL = 'https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx'
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / 'data' / 'raw' / 'evn-reservoirs'
 TZ = ZoneInfo('Asia/Ho_Chi_Minh')
+SAME_DAY_H = 24  # hồ không có số quanh 00h: nhận số báo muộn hơn trong cùng ngày
 FIELDS = {'level': 2, 'inflow': 5, 'spill': 7, 'generation': 8}
 
 def number(text):
@@ -30,7 +31,8 @@ def number(text):
     except ValueError:
         return None
 
-def parse(html, requested):
+def parse(html, requested, lo=-2, hi=2):
+    """Rows whose EVN time is within [lo, hi] hours of `requested` (00:00 of the day)."""
     table = BeautifulSoup(html, 'html.parser').select_one('table.tblgridtd')
     if table is None:
         raise ValueError('EVN reservoir table missing')
@@ -51,6 +53,7 @@ def parse(html, requested):
         name = label.get_text(' ', strip=True)
         if name.upper() == 'KHE BỐ':
             name = 'Khe Bố'
+        name = {'Ialy và Ialy mở rộng': 'Ialy'}.get(name, name)  # EVN đổi tên 11/2026; giữ tên cũ cho chuỗi liền
         match = re.fullmatch(r'(\d{2})/(\d{2})\s+(\d{2}):(\d{2})', cells[1].get_text(' ', strip=True))
         if not match:
             continue
@@ -66,7 +69,7 @@ def parse(html, requested):
             continue
         at = min(options, key=lambda d: abs((d-requested).total_seconds()))
         offset = (at-requested).total_seconds()/3600
-        if abs(offset) > 2:
+        if offset < lo or offset > hi:
             continue
         values = {key: number(cells[index].get_text(' ',strip=True)) for key,index in FIELDS.items()}
         if all(v is None for v in values.values()):
@@ -120,6 +123,11 @@ def main():
 
 def capture(requested, now, html=None, dry_run=False):
     rows = parse(html if html is not None else fetch(requested), requested)
+    # Hồ chỉ báo một lần/ngày, thường buổi sáng (Trung Sơn, Quảng Trị, Sông Bung, Kanak, Thác Mơ…), không có số quanh 00h:
+    # hỏi lại lúc 23:59 cùng ngày, nhận số báo trong ngày (sau 02h) cho các hồ còn thiếu (03/12/2026).
+    if html is None:
+        have = {r['reservoir'] for r in rows}
+        rows += [r for r in parse(fetch(requested + timedelta(hours=23, minutes=59)), requested, lo=2.0001, hi=SAME_DAY_H) if r['reservoir'] not in have]
     print(f'{requested.date()}: {len(rows)} valid EVN rows within ±2h of 00:00')
     if dry_run:
         return

@@ -43,7 +43,7 @@ const dmy = d => d ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) 
 const ltDate = () => { const m = String((EX.longthanh_progress || [])[0]?.[2] || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
 const ASOF = {
   demand: () => latest([mLast('air_pax'), mLast('visitors_air'), lastObs('caa_pax_carried_vn'), lastObs('caa_pax_carried_mkt'), lastObs('caa_pax_airport')]),
-  supply: () => latest([mLast('air_paxkm'), lastObs('caa_sched_intl'), lastObs('caa_sched_dom'), lastObs('caa_aircraft_registered'), lastObs('caa_fleet_airline'), lastObs('caa_otp'), lastObs('dom_share')]),
+  supply: () => latest([mLast('air_paxkm'), lastObs('caa_aircraft_registered'), lastObs('caa_fleet_airline'), lastObs('caa_otp'), lastObs('dom_share')]),
   cost: () => latest([W.fuel?.daily?.at(-1)?.[0], W.fuel?.monthly?.at(-1)?.[0], W.fx?.daily?.at(-1)?.[0], W.fx?.monthly?.at(-1)?.[0]]),
   airport: () => latest([ltDate(), lastObs('acv_pax'), lastObs('acv_cargo'), finQ('ACV')]),
   cargo: () => latest([mLast('air_freight'), lastObs('caa_cargo_airport'), lastObs('scs_tonnage'), ...['SCS', 'NCT', 'SGN', 'AST', 'SAS'].map(finQ)]),
@@ -56,12 +56,17 @@ const scsTot = () => { const by = {}; obs('scs_tonnage').forEach(o => { const k 
 window.PKG = {
   key: 'aviation', prefix: 'hk', label: 'Hàng không', dataVar: 'AVIATION_DATA',
   ticker: {commodity: [], ratio: []},
-  wide: ['hk-01', 'hk-05', 'hk-13', 'hk-20', 'hk-24', 'hk-30', 'hk-40', 'hk-62'],
+  wide: ['hk-01', 'hk-05', 'hk-13', 'hk-24', 'hk-30', 'hk-40', 'hk-62'],
   kpis: [
     {spark: 'spk-pax', series: 'air_pax', unit: 'nghìn lượt', digits: 0, note: 'NSO', color: C.navy},
     {spark: 'spk-visair', series: 'visitors_air', unit: 'nghìn lượt', div: 1000, digits: 0, note: 'NSO', color: C.teal},
     {spark: 'spk-cargo', series: 'air_freight', unit: 'nghìn tấn', digits: 1, note: 'NSO', color: C.plum},
     // 28/11/2026: ô số mới cho các sub-tab còn thiếu (cùng số với chart trong sub-tab đó; không có số thì ô giữ "—").
+    // 04/12/2026: 4 ô số đầu tab Nhu cầu vận tải, mỗi ô lấy kỳ gần nhất có số của chính nó (kỳ và phạm vi ghi ở dòng phụ).
+    {spark: 'spk-dem-total', calc: () => window.HK_DEM && HK_DEM.kpi('total')},
+    {spark: 'spk-dem-dom', calc: () => window.HK_DEM && HK_DEM.kpi('dom')},
+    {spark: 'spk-dem-intl', calc: () => window.HK_DEM && HK_DEM.kpi('intl')},
+    {spark: 'spk-dem-share', calc: () => window.HK_DEM && HK_DEM.kpi('share')},
     {spark: 'spk-carried', calc: cumKpi('caa_pax_carried_vn', 'triệu lượt', 'Cục Hàng không', C.navy)},
     {spark: 'spk-sched', calc: () => { const o = obs('caa_sched_intl', {segment: 'total'}).sort((a, b) => a.period_start < b.period_start ? -1 : 1).at(-1); if (!o) return null;
       return {value: nf(o.value, 0), unit: 'chuyến khứ hồi/tuần', sub: o.period_label + ' · lịch bay Cục HK duyệt, công bố ' + dmy(o.published_at), delta: Number.isFinite(o.yoy) ? sg(o.yoy) + '% so cùng mùa năm trước' : ''}; }},
@@ -127,119 +132,28 @@ window.PKG = {
 </div>`;
       }},
     {id: 'hkModels', type: 'html', src: [SHS, VND, ['Cục Hàng không – đội tàu 15/10/2026', CAA10[1]]],
-      method: 'Sơ đồ định tính: các khối nối bằng công thức (×, =) hoặc mũi tên, không vẽ theo tỷ trọng vì doanh nghiệp không công bố đủ số tách mảng theo quý. Màu: xanh ngọc = lưu lượng, xanh đậm = doanh thu, đỏ = chi phí, vàng = gắn với USD/VND.',
-      render: e => {
-        const n = (F.periods || []).length, lp = (F.periods || [])[n - 1], ql = p => p ? 'Q' + p.slice(-1) + '/' + p.slice(0, 4) : '';
-        const ttm = (t, k) => { const r = F.data?.[t]?.[k]; if (!r || n < 4) return null; const v = r.slice(n - 4); return v.every(Number.isFinite) ? v.reduce((a, b) => a + b, 0) : null; };
-        const pt = (t, k) => { const r = F.data?.[t]?.[k]; return r && Number.isFinite(r[n - 1]) ? r[n - 1] : null; };
-        // Khối: [nhãn, đơn vị/ghi chú ngắn, loại flow|rev|cost|lever, giải thích khi rê/chạm, cờ]
-        const N = (l, u, k, tip, f = {}) => ({l, u, k, tip, ...f}), O = t => ({op: t});
-        const chip = x => x.op ? `<span class="hkm-op${/[→↘]/.test(x.op) ? ' hkm-arr' : ''}" aria-hidden="true">${e(x.op)}</span>`
-          : `<span class="hkm-n hkm-${x.k}${x.main ? ' hkm-main' : ''}" tabindex="0"${x.tip ? ` data-tip="${e(x.tip)}"` : ''} aria-label="${e(x.l + (x.u ? ', ' + x.u : '') + (x.tip ? '. ' + x.tip : ''))}"><b>${e(x.l)}</b>${x.u ? `<small>${e(x.u)}</small>` : ''}${x.fx ? '<i class="hkm-fx">USD/VND</i>' : ''}</span>`;
-        const lane = (t, seq, cls = '') => `<div class="hkm-lane ${cls}"><span class="hkm-lt">${e(t)}</span><div class="hkm-seq">${seq.map(chip).join('')}</div></div>`;
-        const margin = (from, costs, out) => `<div class="hkm-lane hkm-cost"><span class="hkm-lt">Biên</span><div class="hkm-seq">${chip(N(from, '', 'rev'))}<span class="hkm-op">−</span><span class="hkm-group">${costs.map(chip).join('')}</span><span class="hkm-op">=</span>${chip(N(out, '', 'rev', '', {main: 1}))}</div></div>`;
-        const kpis = (tks, scope) => `<div class="hkm-kpi"><p class="hkm-kh">BCTC hợp nhất · doanh thu, biên: 4 quý đến ${ql(lp)} · nợ vay ròng: cuối ${ql(lp)}${scope ? ' · ' + e(scope) : ''} · tỷ đồng</p>${tks.map(([t, where]) => { const rev = ttm(t, 'revenue'), gp = ttm(t, 'gross'), np = ttm(t, 'npat'), debt = (pt(t, 'st_debt') ?? 0) + (pt(t, 'lt_debt') ?? 0), cash = (pt(t, 'cash') ?? 0) + (pt(t, 'st_invest') ?? 0);
-          return `<div class="hk-mfin"><b>${e(t)}</b>${where ? `<em>${e(where)}</em>` : ''}<span><i>Doanh thu</i>${nf(rev, 0)}</span><span><i>Biên gộp</i>${rev ? nf(gp / rev * 100, 1) + '%' : '—'}</span><span><i>Biên ròng</i>${rev ? nf(np / rev * 100, 1) + '%' : '—'}</span><span><i>Nợ vay ròng</i>${nf(debt - cash, 0)}</span></div>`; }).join('')}</div>`;
-        const scsY = scsQ.yld.at(-1), scsP = scsQ.cats.at(-1);
-        const M = [
-          {t: 'Hãng bay truyền thống', who: 'HVN', kp: [['HVN', 'hợp nhất Pacific Airlines, VASCO']],
-            lanes: [lane('Vé hành khách', [N('ASK', 'ghế-km cung ứng', 'flow', 'Số ghế × km bay. HVN chưa công bố ASK năm 2026.'), O('×'), N('Hệ số tải', 'RPK ÷ ASK', 'flow', 'Tỷ lệ ghế có khách.'), O('='), N('RPK', 'khách-km', 'flow', 'Số khách × km thực bay.'), O('×'), N('Yield', 'đồng/khách-km', 'rev', 'Giá vé bình quân trên mỗi khách-km; cao hơn ở hạng thương gia, thấp hơn ở chặng dài.'), O('='), N('Doanh thu vé', 'nội địa · quốc tế', 'rev', 'Quốc tế đường dài thân rộng (châu Âu, Úc, Đông Bắc Á) và hạng ghế quyết định mix; nội địa chịu trần giá vé.', {main: 1})]),
-              lane('Hàng hóa khoang bụng', [N('Tấn-km hàng', 'khoang bụng tàu', 'flow', 'Chủ yếu trên tàu thân rộng đường quốc tế.'), O('×'), N('Cước', 'đồng/tấn-km', 'rev'), O('='), N('Doanh thu hàng hóa', '', 'rev', '', {main: 1})]),
-              lane('Phụ trợ', [N('Khách', 'lượt', 'flow'), O('×'), N('Phụ trợ/khách', 'hành lý, đổi vé, phòng chờ', 'rev'), O('='), N('Doanh thu phụ trợ', '', 'rev', '', {main: 1})]),
-              margin('Doanh thu', [N('Nhiên liệu', 'giá USD', 'cost', 'Khoản chi lớn nhất, theo giá jet fuel.', {fx: 1}), N('Thuê tàu, khấu hao', 'phần lớn USD', 'cost', 'Thuê hoạt động, thuê tài chính, khấu hao tàu sở hữu.', {fx: 1}), N('Bảo dưỡng, động cơ', 'USD', 'cost', '', {fx: 1}), N('Phí sân bay, nhân công', 'theo chuyến', 'cost')], 'Biên khai thác')],
-            close: 'Hệ số tải, yield và cơ cấu đường bay quyết định doanh thu trên năng lực khai thác.',
-            links: [['#rf-q-carried', 'Khách vận chuyển'], ['#rf-q-fuel', 'Nhiên liệu, tỷ giá'], ['#rf-mt14-sector', 'Doanh thu, biên HVN']]},
-          {t: 'Hãng bay chi phí thấp', who: 'VJC', kp: [['VJC', 'số hợp nhất, gồm giao dịch tàu bay']],
-            lanes: [lane('Khai thác bay', [N('Khách bay', 'lượt', 'flow'), O('×'), N('Giá vé cơ bản', 'đồng/khách', 'rev', 'Giá thấp, chưa gồm hành lý ký gửi, suất ăn.'), O('+'), N('Phụ trợ/khách', 'hành lý, chọn chỗ, suất ăn, bảo hiểm', 'rev', 'Phần bù cho giá vé cơ bản thấp; VJC chưa công bố số 2026.'), O('='), N('Doanh thu vé, phụ trợ', '+ hàng hóa (bổ sung)', 'rev', '', {main: 1})]),
-              lane('Giao dịch tàu bay', [N('Tàu bàn giao', 'chiếc trong kỳ', 'flow', 'Tàu mới từ nhà sản xuất.'), O('→'), N('Bán và thuê lại', 'SLB', 'lever', 'Bán tàu cho bên cho thuê rồi thuê lại để khai thác.'), O('→'), N('Ghi nhận theo kỳ', 'doanh thu, lãi bán tàu', 'rev', 'Không đều theo quý, làm KPI hợp nhất biến động.', {main: 1}), O('↘'), N('Nghĩa vụ thuê sau giao dịch', 'tiền thuê USD', 'cost', 'Chi phí thuê tàu các kỳ sau.', {fx: 1})], 'hkm-alt'),
-              margin('Doanh thu khai thác', [N('Nhiên liệu', 'giá USD', 'cost', '', {fx: 1}), N('Mức sử dụng tàu', 'giờ bay/tàu/ngày', 'lever', 'Bay càng dày, chi phí cố định trên ghế càng thấp.'), N('Chi phí thuê tàu', 'USD', 'cost', '', {fx: 1})], 'Biên khai thác')],
-            close: 'Theo dõi phụ trợ/khách để đọc sức kiếm tiền của hoạt động bay, và số tàu bàn giao để giải thích biến động do bán và thuê lại tàu.',
-            links: [['#rf-q-sched', 'Lịch bay'], ['#rf-q-fleet', 'Đội tàu'], ['#rf-mt14-sector', 'Doanh thu, biên VJC']]},
-          {t: 'Khai thác cảng hàng không', who: 'ACV', kp: [['ACV', '21/22 cảng']],
-            lanes: [lane('Khách trả', [N('Khách nội địa, quốc tế', 'lượt qua cảng', 'flow'), O('→'), N('Phí phục vụ hành khách', 'thu qua giá vé', 'rev', 'Hãng thu hộ trong giá vé rồi nộp lại; mức quốc tế cao hơn nhiều nội địa.', {main: 1})]),
-              lane('Hãng bay trả', [N('Chuyến bay', 'cất hạ cánh', 'flow'), O('→'), N('Phí cất hạ cánh, sân đỗ', 'theo chuyến, trọng tải', 'rev', '', {main: 1})]),
-              lane('Bên thuê trả', [N('Bên thuê, nhượng quyền', 'bán lẻ, ăn uống, kho, mặt đất', 'flow'), O('→'), N('Mặt bằng, thương mại', 'theo hợp đồng', 'rev', '', {main: 1})]),
-              lane('Đầu tư', [N('Capex', 'Long Thành, nhà ga', 'cost', 'Tiền chi xây dựng, ghi vào XDCB dở dang.'), O('→'), N('Đưa vào sử dụng', 'chuyển thành tài sản', 'lever'), O('→'), N('Khấu hao', 'chi phí hằng năm', 'cost')], 'hkm-alt'),
-              lane('Công suất', [N('Công suất mới', 'triệu khách/năm', 'lever'), O('→'), N('Lưu lượng thực tế', 'lượt qua cảng', 'flow', 'Tốc độ lấp công suất quyết định doanh thu bù được khấu hao mới.'), O('→'), N('Doanh thu khai thác', '', 'rev', '', {main: 1})], 'hkm-alt')],
-            foot: 'Khi đối chiếu biên ròng: lãi tiền gửi làm tăng lợi nhuận; chênh lệch tỷ giá trên nợ vay ngoại tệ có thể làm tăng hoặc giảm.',
-            close: 'Mix khách quốc tế tác động đến doanh thu, còn tốc độ lấp công suất mới quyết định mức hấp thụ khấu hao.',
-            links: [['#rf-q-acv', 'Khách qua ACV'], ['#rf-q-lt', 'Long Thành']]},
-          {t: 'Nhà ga hàng hóa', who: 'SCS · NCT', kp: [['SCS', 'Tân Sơn Nhất'], ['NCT', 'Nội Bài']],
-            lanes: [lane('Sản lượng', [N('Hàng qua sân bay', 'tấn', 'flow'), O('×'), N('Thị phần nhà ga', '% tại sân bay', 'lever', 'Mỗi sân bay có nhà ga cạnh tranh; hãng bay chọn nhà ga theo hợp đồng.'), O('='), N('Tấn xử lý', 'quốc tế · nội địa', 'flow', 'Hàng quốc tế phí cao hơn nội địa.')]),
-              lane('Giá', [N('Tấn quốc tế', '', 'flow'), O('×'), N('Doanh thu/tấn quốc tế', 'phí xử lý', 'rev'), O('+'), N('Tấn nội địa', '', 'flow'), O('×'), N('Doanh thu/tấn nội địa', '', 'rev'), O('+'), N('Lưu kho, dịch vụ cộng thêm', 'nếu tính riêng', 'rev'), O('='), N('Doanh thu', Number.isFinite(scsY) ? `SCS ${scsP}: ~${nf(scsY / 1000, 1)} triệu đ/tấn` : '', 'rev', 'Doanh thu thuần SCS ÷ tổng tấn qua nhà ga SCSC cùng quý; gồm cả dịch vụ khác nên là số gần đúng.', {main: 1})]),
-              margin('Doanh thu', [N('Khấu hao nhà ga', 'cố định', 'cost'), N('Mặt bằng, nhượng quyền', 'cố định', 'cost'), N('Nhân công', '', 'cost')], 'Biên (đòn bẩy theo sản lượng)')],
-            close: 'Hàng qua sân bay tăng chỉ truyền sang doanh thu doanh nghiệp theo thị phần nhà ga, mix hàng và giá dịch vụ.',
-            links: [['#rf-q-cargo', 'Hàng qua cảng'], ['#rf-q-scs', 'Sản lượng, doanh thu/tấn']]},
-          {t: 'Phục vụ mặt đất', who: 'SGN', kp: [['SGN', 'nhiều sân bay']],
-            lanes: [lane('Bộ lọc hợp đồng', [N('Tổng chuyến tại sân bay', 'chuyến', 'flow'), O('→'), N('Chuyến của hãng có hợp đồng', 'mở mới · gia hạn · mất hợp đồng', 'lever', 'Bước quyết định: hợp đồng với từng hãng mở ra hoặc đóng lại phần chuyến SGN được phục vụ.'), O('→'), N('Chuyến được phục vụ', 'chuyến thực tế', 'flow'), O('×'), N('Đơn giá', 'theo loại tàu, gói dịch vụ', 'rev'), O('='), N('Doanh thu', '', 'rev', '', {main: 1})]),
-              margin('Doanh thu', [N('Nhân công', 'phần lớn chi phí', 'cost'), N('Thiết bị mặt đất', 'khấu hao, bảo dưỡng', 'cost'), N('Phí nhượng quyền', 'trả chủ cảng', 'cost')], 'Biên')],
-            close: 'Số chuyến của hãng khách hàng và hiệu lực hợp đồng là hai biến cần kiểm tra trước khi suy từ lịch bay sang doanh thu SGN.',
-            links: [['#rf-q-sched', 'Lịch bay'], ['#rf-q-svc', 'Doanh thu dịch vụ']]},
-          {t: 'Bán lẻ, ẩm thực và dịch vụ nhà ga', who: 'AST · SAS', kp: [['AST', 'nhiều nhà ga ACV'], ['SAS', 'Tân Sơn Nhất']],
-            lanes: [lane('Bán lẻ, ẩm thực', [N('Khách qua khu có điểm bán', 'lượt', 'flow', 'Chỉ tính khách đi qua khu vực có cửa hàng, không phải toàn bộ khách của sân bay.'), O('×'), N('Tỷ lệ mua', '%', 'lever'), O('='), N('Số giao dịch', '', 'flow'), O('×'), N('Giá trị hóa đơn', 'đồng/giao dịch', 'rev', 'Khách quốc tế chi tiêu cao hơn.'), O('='), N('Doanh thu bán lẻ, miễn thuế, ẩm thực', '', 'rev', '', {main: 1})]),
-              lane('Phòng chờ', [N('Lượt sử dụng', 'lượt', 'flow'), O('×'), N('Doanh thu/lượt', 'hãng trả, thẻ, khách trả', 'rev', 'Mức thu tùy cơ chế: hãng bay trả cho khách hạng cao, chủ thẻ hoặc khách mua lẻ.'), O('='), N('Doanh thu phòng chờ', '', 'rev', '', {main: 1})], 'hkm-alt'),
-              margin('Doanh thu', [N('Giá vốn hàng bán', '', 'cost'), N('Nhân công', '', 'cost'), N('Phí mặt bằng, nhượng quyền', 'thường gắn doanh thu', 'cost')], 'Biên')],
-            close: 'Lưu lượng chỉ chuyển thành lợi nhuận khi doanh nghiệp có vị trí tiếp cận khách và giữ được biên sau phí mặt bằng.',
-            links: [['#rf-q-share', 'Khách qua cảng'], ['#rf-q-svc', 'Doanh thu dịch vụ']]},
-        ];
-        const legend = '<div class="hkm-legend"><span class="hkm-flow">Lưu lượng</span><span class="hkm-rev">Doanh thu</span><span class="hkm-cost">Chi phí</span><span class="hkm-lever">Biến điều chỉnh</span><span class="hkm-fxl">Gắn USD/VND</span></div>';
-        return `<div class="hk-models">${legend}${M.map((m, i) => `<article class="hk-model hkm" id="hkm-${i + 1}"><header><span>${i + 1}</span><h4>${e(m.t)}</h4><p><b>${e(m.who)}</b></p></header>
-          <div class="hkm-diagram">${m.lanes.join('')}</div>
-          <nav><span>Theo dõi dữ liệu:</span>${m.links.map(([h, l]) => `<a href="${h}">${e(l)} ›</a>`).join('')}</nav></article>`).join('')}</div>`;
-      }},
-    {id: 'hkCarried', type: 'cum', byYear: true, table: 'tbl-carried', views: [['caa_pax_carried_vn', 'Hãng Việt vận chuyển'], ['caa_pax_carried_mkt', 'Toàn thị trường (gồm hãng nước ngoài)']].filter(([m]) => obs(m).length),
-      segs: [['dom', 'Nội địa', C.navy], ['intl', 'Quốc tế', C.teal]], stackable: true,
-      method: 'Khách vận chuyển: đếm theo hãng chở. "Toàn thị trường" gồm hãng nước ngoài, chỉ có ở kỳ Cục Hàng không công bố. Số lũy kế giữ nguyên kỳ công bố, đặt cạnh cùng kỳ năm trước (cùng độ dài kỳ, tính từ 01/01); không trừ lũy kế để ra số tháng. Vế nội địa hoặc quốc tế thiếu thì lấy tổng trừ vế còn lại cùng nguồn (ghi "suy" trong bảng).'},
-    {id: 'hkAirPax', type: 'mseries', table: 'tbl-airpax', unit: 'nghìn lượt', digits: 0, months: 36, src: [NSO],
-      series: [['Khách vận chuyển đường hàng không', 'air_pax', C.navy]],
-      method: 'Biểu "Vận tải hành khách" hằng tháng của NSO, dòng Hàng không: khách do doanh nghiệp vận tải Việt Nam chở (nội địa và quốc tế gộp). Tháng mới nhất là số ước tính, tháng sau NSO thay bằng sơ bộ.'},
-    {id: 'hkThrough', type: 'cum', byYear: true, table: 'tbl-through', views: [['caa_pax_airport', 'Lượt khách qua cảng']], segs: [['dom', 'Nội địa', C.navy], ['intl', 'Quốc tế', C.teal]], stackable: true,
-      method: 'Lượt khách thông qua cảng hàng không: một chuyến nội địa tính ở cả cảng đi và cảng đến, nên lớn hơn số khách vận chuyển. Chuỗi này dùng theo dõi ACV và dịch vụ sân bay. Drill-down theo từng cảng: chưa có số tháng theo cảng từ Cục Hàng không, ACV; bản đồ ở mục Sân bay ghi các số theo cảng đã xác minh.'},
-    {id: 'hkIntlShare', type: 'brief', src: [CAA10],
-      method: 'Công thức: khách quốc tế do hãng Việt vận chuyển ÷ khách quốc tế vận chuyển toàn thị trường (gồm hãng nước ngoài), cùng kỳ, cùng phạm vi Cục Hàng không. Không dùng lượt khách quốc tế qua cảng làm mẫu số (chuỗi riêng).',
-      render: () => {
-        // 01/12/2026: so cùng kỳ. Mỗi hàng = một độ dài kỳ lũy kế (Quý 1, 6 tháng, …, Cả năm); chấm = thị phần từng năm trên cùng thang;
-        // bên phải: tăng trưởng khách quốc tế hãng Việt và toàn thị trường so cùng kỳ (chỉ khi có cả hai năm).
-        const v = obs('caa_pax_carried_vn', {segment: 'intl'}), m = obs('caa_pax_carried_mkt', {segment: 'intl'});
-        const len = o => o.frequency === 'annual' ? 12 : (+((o.period_label.match(/^(\d+)T\//) || [])[1]) || (/^Q1\//.test(o.period_label) ? 3 : 0));
-        const kname = n => n === 12 ? 'Cả năm' : n === 3 ? 'Quý 1' : n + ' tháng';
-        const pts = v.map(o => { const q = m.find(x => x.period_start === o.period_start && x.period_end === o.period_end); return q && len(o) ? {n: len(o), y: +o.period_end.slice(0, 4), vn: o.value, mk: q.value, gv: o.yoy, gm: q.yoy, sh: o.value / q.value * 100, lab: o.period_label} : null; }).filter(Boolean);
-        if (!pts.length) return '<p class="rf-note">Chưa đủ số cùng kỳ.</p>';
-        const lens = [...new Set(pts.map(p => p.n))].sort((a, b) => a - b), years = [...new Set(pts.map(p => p.y))].sort();
-        const YC = {2023: '#DDE2EA', 2024: '#9AA3BD', 2025: '#59C5C8', 2026: C.navy};
-        const lo = Math.floor((Math.min(...pts.map(p => p.sh)) - 3) / 5) * 5, hi = Math.ceil((Math.max(...pts.map(p => p.sh)) + 3) / 5) * 5, X = x => ((x - lo) / (hi - lo) * 100).toFixed(2);
-        const ticks = []; for (let t = lo; t <= hi; t += 5) ticks.push(t);
-        // Tăng trưởng: ưu tiên % so cùng kỳ nguồn công bố (số tuyệt đối đã làm tròn), không có thì tính từ hai kỳ.
-        const g = (a, b) => (a / b - 1) * 100, gV = (l, p) => Number.isFinite(l.gv) ? l.gv : g(l.vn, p.vn), gM = (l, p) => Number.isFinite(l.gm) ? l.gm : g(l.mk, p.mk);
-        const rows = lens.map(n => {
-          const ps = pts.filter(p => p.n === n).sort((a, b) => a.y - b.y), last = ps.at(-1), prev = ps.find(p => p.y === last.y - 1);
-          const seg = prev ? `<i class="hk-db-ln" style="left:${X(Math.min(prev.sh, last.sh))}%;width:${(X(Math.max(prev.sh, last.sh)) - X(Math.min(prev.sh, last.sh))).toFixed(2)}%"></i>` : '';
-          const dots = ps.map(p => `<span class="hk-db-dot" style="left:${X(p.sh)}%;background:${YC[p.y] || C.grey}" title="${esc(p.lab)}: hãng Việt ${nf(p.vn, 2)} ÷ toàn thị trường ${nf(p.mk, 2)} triệu khách quốc tế = ${nf(p.sh, 1)}%"><b class="${p === last ? 'hk-db-on' : ''}">${nf(p.sh, 1)}%</b></span>`).join('');
-          const right = prev ? `<span class="hk-db-g"><span><small>Hãng Việt</small><b class="${gV(last, prev) < gM(last, prev) ? 'hk-dn' : 'hk-up'}">${sg(gV(last, prev), 1)}%</b></span><span><small>Thị trường</small><b>${sg(gM(last, prev), 1)}%</b></span><span><small>Thị phần</small><b>${sg(last.sh - prev.sh, 1)} đ%</b></span></span>` : `<span class="hk-db-na">chưa có số cùng kỳ ${last.y - 1}</span>`;
-          return `<div class="hk-db-r"><span class="hk-db-k">${esc(kname(n))}</span><span class="hk-db-t">${seg}${dots}</span>${right}</div>`;
-        }).join('');
-        return `<div class="hk-db"><div class="legend">${years.map(y => `<span class="li"><span class="dot" style="background:${YC[y] || C.grey}"></span>${y}</span>`).join('')}<span class="hk-db-note">thị phần khách quốc tế của hãng Việt, lũy kế từ đầu năm · dòng dưới: khách quốc tế so cùng kỳ, thay đổi thị phần (điểm %)</span></div>
-          <div class="hk-db-r hk-db-h"><span></span><span class="hk-db-ax">${ticks.map(t => `<i style="left:${X(t)}%">${t}%</i>`).join('')}</span></div>${rows}</div>`;
-      }},
+      // 03/12/2026: Business Model Explorer (app/aviation-models.js): một khung có tab chọn mô hình, 3 khu vực thống nhất; công thức, biến và tooltip nằm ở window.HK_BIZ.
+      method: 'Sơ đồ định tính, không vẽ theo tỷ trọng chi phí vì doanh nghiệp không công bố đủ số tách mảng theo quý. Màu: xanh ngọc = sản lượng, vận hành; xanh navy = doanh thu, lợi nhuận; cam = chi phí; xám = biến điều chỉnh, ngoại tệ, giao dịch đặc biệt. Rê chuột hoặc chạm vào biến để xem định nghĩa, công thức, đơn vị. Doanh nghiệp tham chiếu của nhóm dịch vụ chỉ để minh họa mô hình.',
+      render: () => (window.HK_BIZ ? window.HK_BIZ.html() : '<p class="rf-note">Chưa tải được bộ dựng mô hình kinh doanh.</p>')},
+    // 04/12/2026: tab Nhu cầu vận tải = 6 chart (3 hàng) vẽ bởi app/aviation-demand.js; chart cũ hkCarried, hkAirPax, hkThrough, hkIntlShare đã gỡ.
+    {id: 'hkD1', type: 'demand', role: 'c1', src: [['Cục Hàng không Việt Nam', 'https://caa.gov.vn/hoat-dong-nganh.htm'], NSO, ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/passengers.csv']],
+      method: 'Quý = số lũy kế kỳ này trừ số lũy kế kỳ liền trước, cùng nguồn Cục Hàng không và cùng phạm vi; chỉ tính khi có đủ hai đầu, không phân bổ khi thiếu kỳ giữa. Nội địa hoặc quốc tế thiếu một vế thì lấy tổng trừ vế còn lại cùng kỳ. "Hãng Việt" là khách do hãng bay Việt Nam chở; "Toàn thị trường" gồm cả hãng nước ngoài bay quốc tế. Tháng (NSO) chỉ có tổng khách hãng Việt, chưa tách nội địa và quốc tế.'},
+    {id: 'hkD2', type: 'demand', role: 'c2', src: [['Cục Hàng không Việt Nam', 'https://caa.gov.vn/hoat-dong-nganh.htm'], ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/passengers.csv']],
+      method: 'Tăng trưởng so cùng kỳ: ưu tiên % nguồn công bố; không có thì tính từ hai kỳ cùng nguồn. Cùng phạm vi và tần suất với chart bên trái; đường 0% là mốc tham chiếu.'},
+    {id: 'hkD3', type: 'demand', role: 'c3', src: [['Cục Hàng không Việt Nam', 'https://caa.gov.vn/hoat-dong-nganh.htm'], ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/passengers.csv']],
+      method: 'Thị phần = khách quốc tế do hãng Việt vận chuyển ÷ khách quốc tế toàn thị trường (gồm hãng nước ngoài), cùng kỳ lũy kế từ 01/01, cùng phạm vi Cục Hàng không. Chọn độ dài kỳ để so các năm; không đặt Quý 1, 6 tháng, 9 tháng, cả năm lên cùng một trục. Không dùng lượt khách quốc tế qua cảng làm mẫu số.'},
+    {id: 'hkD4', type: 'demand', role: 'c4', src: [['Cục Hàng không Việt Nam', 'https://caa.gov.vn/hoat-dong-nganh.htm'], ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/passengers.csv']],
+      method: 'Tăng trưởng khách quốc tế so cùng kỳ của hãng Việt và toàn thị trường, ưu tiên % nguồn công bố, cùng độ dài kỳ với chart bên trái. ▼ đánh dấu kỳ hãng Việt tăng thấp hơn thị trường; chênh lệch = tăng trưởng hãng Việt − tăng trưởng thị trường (điểm %).'},
+    {id: 'hkD5', type: 'demand', role: 'c5', src: [['Cục Hàng không Việt Nam', 'https://caa.gov.vn/hoat-dong-nganh.htm'], ['ACV – báo cáo thường niên', 'https://acv.vn/'], ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/passengers.csv']],
+      method: 'Lượt khách thông qua cảng: mỗi chuyến nội địa tính ở cả cảng đi và cảng đến nên lớn hơn khách vận chuyển. "Toàn hệ thống" theo Cục Hàng không; "Hệ thống ACV" theo báo cáo ACV (không coi toàn bộ khách qua cảng cả nước là sản lượng ACV). Chọn độ dài kỳ lũy kế; kỳ thiếu số thì bỏ, không nội suy.'},
+    {id: 'hkD6', type: 'demand', role: 'c6', src: [['Cục Hàng không Việt Nam', 'https://caa.gov.vn/hoat-dong-nganh.htm'], ['ACV – báo cáo thường niên', 'https://acv.vn/'], ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/passengers.csv']],
+      method: 'Cầu nối so cùng kỳ năm trước: chênh lệch nội địa + chênh lệch quốc tế = chênh lệch tổng. Đóng góp (%) = chênh lệch từng phân khúc ÷ tổng chênh lệch (xem ở tooltip). Chỉ dựng cho kỳ có số của hai năm, cùng nguồn.'},
     {id: 'hkVisHeat', type: 'heat', table: 'tbl-visheat', months: 18, src: [NSO], aria: 'Khách quốc tế đến theo thị trường và tháng',
       rows: [['vis_cn', 'Trung Quốc'], ['vis_kr', 'Hàn Quốc'], ['vis_tw', 'Đài Loan'], ['vis_jp', 'Nhật Bản'], ['vis_ru', 'Nga'], ['vis_us', 'Hoa Kỳ'], ['vis_in', 'Ấn Độ'], ['vis_kh', 'Cam-pu-chia'], ['vis_ph', 'Phi-li-pin'], ['vis_au', 'Úc'], ['vis_my', 'Ma-lai-xi-a'], ['vis_sg', 'Xin-ga-po'], ['vis_th', 'Thái Lan']],
       method: 'Khách quốc tế đến Việt Nam theo quốc tịch, mọi phương tiện (đường không chiếm phần lớn), NSO. Đây là khách nhập cảnh, khác khách vận chuyển và lượt khách qua cảng. Tần suất lịch bay theo từng thị trường chưa có số công bố theo quốc gia nên chưa đặt cạnh.'},
     {id: 'hkVisAir', type: 'mseries', table: 'tbl-visair', unit: 'nghìn lượt', div: 1000, digits: 0, months: 36, src: [NSO],
       series: [['Đến bằng đường không', 'visitors_air', C.teal], ['Tổng khách quốc tế đến', 'tourists', C.grey, 'line']],
       method: 'NSO, biểu Khách quốc tế đến Việt Nam, phân theo phương tiện đến. Số tháng mới nhất là ước tính.'},
-    {id: 'hkSched', type: 'brief', src: [['Cục Hàng không – lịch bay mùa Đông 2026 (25/11/2026)', 'https://caa.gov.vn/hoat-dong-nganh/thi-truong-van-tai-hang-khong-viet-nam-tiep-tuc-tang-truong-mo-rong-ket-noi-trong-lich-bay-mua-dong-2026-20261125192204982.htm'], ['VTV – lịch bay mùa Hè 2026 (dẫn Cục HK)', 'https://vtv.vn/hon-45-trieu-luot-hanh-khach-di-may-bay-trong-6-thang-100260722155525504.htm']],
-      render: () => {
-        const panel = (title, unit, rows, col, foot) => { const mx = Math.max(...rows.map(r => r[1]), 1); return `<section class="hk-sp"><h5>${esc(title)}</h5><p class="hk-spu">${esc(unit)}</p>${rows.map(([l, v, badge]) => `<div class="hk-spr" title="${esc(l)}: ${nf(v, 0)} ${esc(unit)}"><span class="hk-spl">${esc(l)}</span><span class="hk-spb"><i style="width:${(v / mx * 100).toFixed(1)}%;background:${col}"></i></span><span class="hk-spv"><b>${nf(v, 0)}</b>${badge ? `<small>${esc(badge)}</small>` : ''}</span></div>`).join('')}</section>`; };
-        const si = obs('caa_sched_intl').sort((a, b) => a.period_start < b.period_start ? -1 : 1);
-        const mk = obs('caa_sched_market').sort((a, b) => b.value - a.value), al = obs('caa_sched_airline_intl')[0], dm = obs('caa_sched_dom').filter(o => o.segment !== 'total').sort((a, b) => b.value - a.value), dt = obs('caa_sched_dom', {segment: 'total'})[0];
-        const short = t => t.replace(' (gồm VASCO)', ' (gồm VASCO)').replace(' Airlines', '').replace(' Airways', '');
-        return `<div class="hk-sps">
-          ${panel('Quốc tế theo mùa', 'chuyến khứ hồi/tuần', si.map(o => [o.period_label, o.value, o.yoy != null ? sg(o.yoy, 1) + '% so cùng mùa' : '']).concat(al ? [['Sun PhuQuoc (Đông 2026)', al.value, '']] : []), C.navy)}
-          ${panel('Quốc tế Đông 2026 · 3 thị trường lớn nhất', 'chuyến khứ hồi/tuần', mk.map(o => [o.segment, o.value]), C.teal)}
-          ${panel('Nội địa Đông 2026 theo hãng', 'chuyến/tuần' + (dt ? ' · tổng ' + nf(dt.value, 0) : ''), dm.map(o => [short(o.segment), o.value]), C.gold)}
-        </div>`;
-      },
-      method: 'Lịch bay Cục Hàng không cấp phép theo mùa IATA (mùa Hè, mùa Đông); quốc tế tính chuyến khứ hồi/tuần, nội địa tính chuyến/tuần. Đây là cung dự kiến, khác số chuyến đã thực hiện (chart OTP bên dưới). Cục Hàng không chỉ nêu ba thị trường lớn nhất, không tách số chuyến quốc tế của hãng Việt và hãng nước ngoài; mùa Hè 2026 lấy từ VTV dẫn Cục HK. Không có số tuyệt đối mùa Đông, Hè 2025 nên chỉ ghi mức tăng nguồn công bố.'},
     {id: 'hkOtpHeat', type: 'brief', src: [['Cục Hàng không – báo cáo thống kê đúng giờ, chậm, hủy chuyến', 'https://caa.gov.vn/bao-cao-thong-ke.htm']],
       render: () => {
         const o = obs('caa_otp'), f = obs('caa_flights'), months = [...new Set(o.map(x => x.period_start))].sort(), als = [...new Set(o.map(x => x.segment))];
@@ -252,10 +166,9 @@ window.PKG = {
     {id: 'hkRpk', type: 'mseries', table: 'tbl-rpk', unit: '', digits: 0, months: 36, src: [NSO], rawLabel: 'Giá trị',
       series: [['Luân chuyển (triệu HK.km)', 'air_paxkm', C.plum], ['Khách vận chuyển (nghìn lượt)', 'air_pax', C.navy, 'line']],
       method: 'NSO: luân chuyển hành khách đường hàng không (triệu HK.km, tương đương RPK của doanh nghiệp vận tải Việt Nam) và số khách. HK.km tăng nhanh hơn số khách nghĩa là cự ly bình quân dài ra. Thiếu ASK và hệ số tải 2026 (HVN, VJC chưa công bố) nên chưa tính RPK/ASK, chưa có yield.'},
-    {id: 'hkShare', type: 'annual', table: 'tbl-share', unit: '%', digits: 1, stackable: true, period: '2024', src: [SHS],
-      categories: ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'],
-      series: ['Vietjet Air', 'Vietnam Airlines', 'Pacific Airlines', 'Bamboo Airways', 'Khác'].map((al, i) => [al, ['2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024'].map(y => obs('dom_share', {segment: al}).find(o => o.period_label === y)?.value ?? null), [C.red, C.navy, C.sky, C.green, C.grey][i]]),
-      method: 'SHS tr. 23 (SHS tổng hợp). Vietnam Airlines và Pacific Airlines ghi riêng như bảng gốc; SHS không tách VASCO. Nhóm Vietnam Airlines = Vietnam Airlines + Pacific Airlines (+ VASCO nếu có trong "Khác"). Tổng một số năm khác 100% do làm tròn ở nguồn.'},
+    // 04/12/2026: 2.5 thay nguồn SHS bằng BCTN Vietjet 2024, 2025 (số CAAV); chart 100% chồng hoặc đường; bảng dữ liệu gốc có link tài liệu và số trang.
+    {id: 'hkShare', type: 'domshare', table: 'tbl-share', src: [['BCTN Vietjet 2024, 2025 (số CAAV); BCTN Vietnam Airlines (VNA Group, ở bảng)', 'https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-thuong-nien-parent/bao-cao-thuong-nien/VJ%20BAO%20CAO%2024_VIET_DOUBLE%20PAGE%20-%20compressed%20(1).pdf'], ['BCTN Vietjet 2025 (số CAAV)', 'https://ir.vietjetair.com/File_Upload/thong-tin-tai-chinh/bao-cao-thuong-nien-parent/bao-cao-thuong-nien/20260417_VJC_AR2025_VN_Final%201.pdf'], ['BCTN Vietnam Airlines (VNA Group, chỉ ở bảng)', 'https://www.vietnamairlines.com/content/dam/vna/vna-footer/investor-relations/bao-cao-thuong-nien/2026/BCTN2025.TIENGVIET.pdf'], ['Dữ liệu chuẩn hóa (CSV)', '../data/aviation/domestic-share.csv']],
+      method: 'Thị phần vận chuyển hành khách nội địa theo số lượt khách (không phải số chuyến, ghế hay doanh thu). 2017–2024 lấy từ bảng thị phần các hãng trong BCTN Vietjet 2024 (cùng số với bản SHS đã dùng, trừ Vietjet 2019 = 36,9 và Khác 2019 = 0,0); 2025 lấy từ biểu đồ CAAV trong BCTN Vietjet 2025. Vietnam Airlines là hãng riêng lẻ, không gồm Pacific; 2025 Pacific, VASCO, Sun PhuQuoc, Vietravel nằm chung trong "Khác" nên có chế độ gộp Pacific + khác xuyên suốt chuỗi. Ô trống là nguồn không in số (không phải 0). Tổng mỗi năm xấp xỉ 100% do làm tròn ở nguồn. Thị phần "VNA Group" trong BCTN Vietnam Airlines có phạm vi và mẫu số khác nên chỉ nằm ở bảng chi tiết. Chưa có số từng hãng cho 2026.'},
     {id: 'hkFleetReg', type: 'brief', src: [CAA10],
       render: () => {
         // 01/12/2026: thay 8 thẻ số bằng 2 hình: cột tàu đăng ký theo ngày (phần khai thác tô đậm khi có số cùng ngày) + thanh đội tàu theo hãng, chia theo dòng tàu.
@@ -329,33 +242,32 @@ window.PKG = {
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Ai thu tiền từ một chuyến bay', d: 'Cách từng doanh nghiệp thu tiền từ một chuyến bay.', items: [
         {q: 'Một chuyến bay tạo doanh thu cho những ai?', id: 'rf-q-map', take: ['hk-01']}]},
-      {k: 'model', t: 'Mô hình kiếm tiền', sub: '6 mô hình: hãng bay, cảng, nhà ga, dịch vụ', d: 'Sáu sơ đồ: ai trả tiền, tính tiền theo đơn vị nào, biến nào làm doanh thu tăng, chi phí nào quyết định biên.', items: [
+      {k: 'model', t: 'Mô hình kiếm tiền', sub: '7 mô hình: hãng bay, cảng, nhà ga, dịch vụ', d: 'Bảy mô hình: ai trả tiền, tính tiền theo đơn vị nào, biến nào làm doanh thu tăng, chi phí nào quyết định biên.', items: [
         {q: 'Mỗi doanh nghiệp kiếm tiền từ đâu, biến nào quyết định biên?', id: 'rf-q-model', take: ['hk-05']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
-      {k: 'demand', t: 'Nhu cầu vận tải', d: 'Khách vận chuyển, lượt khách qua cảng, khách quốc tế đến: ba phép đo khác nhau.', asof: ASOF.demand, kpis: ['spk-pax', 'spk-visair', 'spk-carried'], items: [
-        {grp: 'Khách vận chuyển'},
-        {q: 'Cầu tăng nhờ nội địa hay quốc tế?', id: 'rf-q-carried', meta: 'triệu lượt khách · Cục Hàng không, năm và lũy kế · nghìn lượt/tháng · NSO', take: ['hk-10', 'hk-11']},
-        {grp: 'Thị phần quốc tế'},
-        {q: 'Hãng Việt có tăng cùng tốc độ với thị trường quốc tế?', id: 'rf-q-share', meta: 'thị phần = khách QT hãng Việt ÷ khách QT vận chuyển toàn thị trường', take: ['hk-15', 'hk-12']},
+      {k: 'demand', t: 'Nhu cầu vận tải', d: 'Khách vận chuyển, lượt khách qua cảng, khách quốc tế đến: ba phép đo khác nhau.', asof: ASOF.demand, kpis: ['spk-dem-total', 'spk-dem-dom', 'spk-dem-intl', 'spk-dem-share'], items: [
+        {grp: 'Nhu cầu thị trường'},
+        {q: 'Tăng trưởng khách đến từ nội địa hay quốc tế?', id: 'rf-q-carried', meta: 'triệu khách · Cục Hàng không (quý tính từ số lũy kế), NSO theo tháng', more: ['hk-d1', 'hk-d2']},
+        {grp: 'Thị phần và khả năng cạnh tranh'},
+        {q: 'Hãng Việt có hưởng lợi từ tăng trưởng quốc tế?', id: 'rf-q-share', meta: 'thị phần = khách quốc tế hãng Việt ÷ khách quốc tế toàn thị trường', more: ['hk-d3', 'hk-d4']},
+        {grp: 'Khai thác cảng hàng không'},
+        {q: 'Lượt khách qua cảng tăng từ phân khúc nào?', id: 'rf-q-port', meta: 'triệu lượt · toàn hệ thống (Cục Hàng không), hệ thống ACV', more: ['hk-d5', 'hk-d6']},
         {grp: 'Thị trường nguồn'},
         {q: 'Khách quốc tế đến Việt Nam tập trung ở thị trường nào?', id: 'rf-q-vis', meta: 'nghìn lượt · NSO theo quốc tịch', take: ['hk-13', 'hk-14']}]},
-      {k: 'supply', t: 'Cung ghế, đội bay & cạnh tranh', d: 'Đội tàu bay → lịch bay, chuyến bay → khách-km, thị phần và đúng giờ.', asof: ASOF.supply, kpis: ['spk-sched', 'spk-rpk', 'spk-fleet'],
-        flow: [['in', 'Đầu vào', 'Đội tàu bay'], ['prod', 'Sản xuất', 'Lịch bay và chuyến bay'], ['out', 'Đầu ra', 'Khách-km và thị phần']], items: [
+      {k: 'supply', t: 'Cung ghế, đội bay & cạnh tranh', d: 'Đội tàu bay → chuyến bay, đúng giờ → khách-km và thị phần.', asof: ASOF.supply, kpis: ['spk-rpk', 'spk-fleet'],
+        flow: [['in', 'Đầu vào', 'Đội tàu bay'], ['prod', 'Sản xuất', 'Chuyến bay, đúng giờ'], ['out', 'Đầu ra', 'Khách-km và thị phần']], items: [
         {stage: 'in'},
         {q: 'Đội tàu bay đang tăng hay giảm?', id: 'rf-q-fleet', meta: 'tàu bay · số dư tại ngày, Cục Hàng không', take: ['hk-24']},
         {stage: 'prod'},
-        {q: 'Cung ghế quốc tế mùa này tăng bao nhiêu, ai tăng?', id: 'rf-q-sched', meta: 'chuyến khứ hồi/tuần · lịch bay được duyệt', take: ['hk-20']},
         {q: 'Hãng nào khai thác nhiều chuyến, bay đúng giờ?', id: 'rf-q-otp', meta: '% chuyến cất cánh đúng giờ · theo tháng (Cục Hàng không), năm 2024 (SHS)', take: ['hk-26', 'hk-25']},
         {stage: 'out'},
         {q: 'Khách-km có tăng nhanh hơn số khách?', id: 'rf-q-rpk', meta: 'triệu HK.km, nghìn lượt · NSO', take: ['hk-21']},
         {q: 'Thị phần nội địa dịch chuyển về hãng nào?', id: 'rf-q-domshare', meta: '% thị phần nội địa · SHS tổng hợp', take: ['hk-22']}]},
       {k: 'cost', t: 'Nhiên liệu & tỷ giá', d: 'Jet fuel và USD/VND → chi phí trên mỗi chuyến bay → biên và nợ vay của hãng bay.', asof: ASOF.cost, kpis: ['spk-fuel', 'spk-iata', 'spk-fx'],
-        flow: [['in', 'Đầu vào', 'Jet fuel và USD/VND'], ['prod', 'Sản xuất', 'Chi phí khai thác chuyến bay'], ['out', 'Đầu ra', 'Biên và nợ vay hãng bay']], items: [
+        flow: [['in', 'Đầu vào', 'Jet fuel và USD/VND'], ['out', 'Đầu ra', 'Biên, nợ vay và mô hình kiếm tiền']], items: [
         {stage: 'in'},
         {q: 'Giá nhiên liệu bay và tỷ giá đang ở đâu?', id: 'rf-q-fuel', meta: 'USD/gallon (EIA), đồng/USD (NHNN) · bình quân tháng; bảng bình quân quý', take: ['hk-30']},
-        {stage: 'prod'},
-        {link: ['#rf-q-sched', 'Cung ghế, đội bay › 2.2', 'Số chuyến theo lịch bay mùa', 'Khối lượng bay quyết định lượng nhiên liệu tiêu thụ']},
         {stage: 'out'},
         // Câu rf-q-fin, rf-q-debt bị aviation-finance.js dời vào cụm 1 và 5 khi dựng → dẫn tới sub-tab, không tới id câu.
         {link: ['#rf-mt14-sector', 'Tài chính ngành › 01', 'Biên lợi nhuận và nợ vay của hãng bay', 'Biên gộp, biên ròng, nợ vay ròng cộng gộp và từng mã (HVN, VJC)']},
@@ -370,7 +282,7 @@ window.PKG = {
         {q: 'Các cảng nằm đâu, ai khai thác?', id: 'rf-q-airmap', take: ['hk-40']},
         {stage: 'out'},
         {q: 'Lưu lượng qua ACV tăng bao nhiêu, quốc tế hay nội địa?', id: 'rf-q-acv', meta: 'triệu lượt, nghìn tấn · năm và lũy kế', take: ['hk-43']},
-        {link: ['#rf-q-share', 'Nhu cầu vận tải › 1.2', 'Lượt khách qua mọi cảng (Cục Hàng không)', 'Nội địa, quốc tế; gồm cảng không do ACV quản lý']}]},
+        {link: ['#rf-q-port', 'Nhu cầu vận tải › 3.1', 'Lượt khách qua mọi cảng (Cục Hàng không)', 'Nội địa, quốc tế; gồm cảng không do ACV quản lý']}]},
       {k: 'cargo', t: 'Hàng hóa & dịch vụ sân bay', d: 'Hàng hãng chở, hàng qua cảng → nhà ga xử lý → doanh thu doanh nghiệp dịch vụ.', asof: ASOF.cargo, kpis: ['spk-cargo', 'spk-cargoport', 'spk-scs'],
         flow: [['in', 'Đầu vào', 'Hàng hãng chở, hàng qua cảng'], ['prod', 'Sản xuất', 'Nhà ga hàng hóa xử lý'], ['out', 'Đầu ra', 'Doanh thu dịch vụ sân bay']], items: [
         {stage: 'in'},
@@ -379,6 +291,9 @@ window.PKG = {
         {q: 'Nhà ga SCSC xử lý bao nhiêu, thu bao nhiêu trên mỗi tấn?', id: 'rf-q-scs', meta: 'tấn · nghìn đ/tấn', take: ['hk-52', 'hk-53']},
         {stage: 'out'},
         {q: 'Doanh nghiệp dịch vụ sân bay tăng trưởng ra sao?', id: 'rf-q-svc', meta: 'tỷ đồng, % · BCTC hợp nhất quý', take: ['hk-54']}]},
+      // 02/12/2026: Chính sách là sub-tab cuối Bức tranh ngành (theo Điện), dựng bởi app/aviation-policy.js từ data/aviation-policy.js; link cũ ?section=policy, #mt4 tự về đây (pkg-frame ALIAS/SECTION).
+      {k: 'policy', t: 'Chính sách', d: 'Thuế nhiên liệu, giá vé, Long Thành, miễn thị thực: chính sách nào đổi chi phí, sản lượng và doanh thu của hãng bay, cảng.', asof: () => window.AVIATION_POLICY?.as_of || null, items: [
+        {html: () => { const d = document.createElement('div'); d.id = 'aviation-policy'; window.HK_POLICY_MOUNT?.(d); return d; }}]},
     ]},
     mt14: {title: 'Tài chính ngành', subs: [
       {k: 'sector', t: 'Tài chính ngành', d: 'Rổ doanh nghiệp theo dõi (mặc định cả 8 mã: hãng bay, cảng, nhà ga hàng hóa, dịch vụ sân bay): nhóm nào kéo lợi nhuận, chuyển lợi nhuận thành tiền, đầu tư và cần thêm vốn; bấm xuống từng mã.', items: [

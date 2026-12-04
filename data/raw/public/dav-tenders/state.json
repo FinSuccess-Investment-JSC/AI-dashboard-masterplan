@@ -1,0 +1,20 @@
+{
+ "source": "Cục Quản lý Dược · công bố kết quả trúng thầu thuốc",
+ "url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index",
+ "api": "https://dichvucong.dav.gov.vn/api/services/app/davCongBoTrungThauThuoc/frontEnd_GetAllServerPaging",
+ "checked": "2026-12-04T10:45:44+07:00",
+ "status": "ok",
+ "rows": 199879,
+ "max_id": 377656,
+ "decision_date_min": "2024-01-31",
+ "decision_date_max": "2026-10-02",
+ "api_total": 199879,
+ "api_total_by_group": {
+  "Nhóm 1": 50132,
+  "Nhóm 2": 33143,
+  "Nhóm 3": 14723,
+  "Nhóm 4": 96493,
+  "Nhóm 5": 5388
+ },
+ "new_rows": 0
+}

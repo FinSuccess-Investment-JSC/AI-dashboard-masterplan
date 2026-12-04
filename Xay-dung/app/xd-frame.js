@@ -36,11 +36,11 @@ const PAGES = {contractor: 'Xay-dung/', materials: 'Vat-lieu-xay-dung/'};
 const GONE = 'publicbot';
 const goneHref = h => { try { const u = new URL(h, location.href); return HOME[u.searchParams.get('section')] === GONE || GROUP_HOME[u.searchParams.get('m')] === GONE; } catch (e) { return false; } };
 // 28/11/2026: Chính sách (giao vốn, đấu thầu) về trang Xây dựng; VLXD thêm 01 Toàn ngành.
-const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', policy: 'contractor', industry: 'materials', cement: 'materials', stone: 'materials', asphalt: 'materials', glass: 'materials', public: 'publicbot', projects: 'publicbot', bot: 'publicbot'};
+const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', policy: 'contractor', industry: 'materials', cement: 'materials', stone: 'materials', asphalt: 'materials', glass: 'materials', public: 'publicbot', projects: 'publicbot', bot: 'contractor'};
 const GROUP_HOME = {civil: 'contractor', infra: 'contractor', materials: 'materials', bot: 'publicbot'};
 const CFG = {
   contractor: {name: 'Xây dựng', full: 'xây dựng', groups: ['civil', 'infra'], brief: ['gdp', 'cred', 'disb', 'basket'], models: [0, 1],
-    mt2: [['market', 'Toàn thị trường'], ['civil', 'Dân dụng & nhà xưởng'], ['infra', 'Thi công hạ tầng'], ['policy', 'Chính sách']], policyGroups: ['capital', 'bidding'],
+    mt2: [['market', 'Toàn thị trường'], ['civil', 'Dân dụng & nhà xưởng'], ['infra', 'Thi công hạ tầng'], ['bot', 'Đầu tư & khai thác BOT'], ['policy', 'Chính sách']], policyGroups: ['capital', 'bidding'],
     topics: ['contractor-cash', 'rail-airport'], seg: ['Dân dụng & nhà xưởng', 'Thi công hạ tầng'],
     ov: 'Nhà thầu dân dụng, nhà xưởng (CTD, HBC) và nhà thầu hạ tầng (VCG, FCN, DPG, C4G, LCG). Vật liệu ở dashboard <a href="../Vat-lieu-xay-dung/">VLXD</a>, thép ở <a href="../Thep/">Thép</a>.'},
   materials: {name: 'Vật liệu xây dựng', full: 'vật liệu xây dựng', groups: ['materials'], brief: ['cem', 'coal', 'asph', 'stone'], models: [3],
@@ -308,14 +308,14 @@ const MODEL_ROWS = [
   ['Vốn bị giữ ở khâu nào', 'Phải thu khách hàng, chi phí dở dang (trong hàng tồn kho), bảo lãnh, giữ lại bảo hành', 'Phải thu, dở dang; vốn ứng trước cho thầu phụ, vật liệu', 'Tài sản BOT (XDCB dở dang, TSCĐ) và nợ vay dài hạn đến hết thời gian thu phí', 'Lò nung, mỏ, quyền khai thác (TSCĐ); hàng tồn kho nguyên liệu'],
   ['Xem số liệu', `${go('Dân dụng & nhà xưởng', '?section=civil#mt2')}`, `${go('Thi công hạ tầng', '?section=infra#mt2')}`, `${go('BOT & thu phí', '?section=bot#mt2')}`, `${go('Xi măng', '?section=cement#mt2')} · ${go('Đá & cát', '?section=stone#mt2')}`]
 ];
+// Tên các mô hình hiển thị ở đầu mục 01: trang Xây dựng có 3 mô hình (hạ tầng, dân dụng & nhà xưởng, BOT) theo xd-models.js.
+const modelNames = () => VAR === 'contractor' && window.XdModels ? window.XdModels.businessModelLifecycles.map(m => m.label).join(' · ') : CFG.models.map(i => MODELS[i][0]).join(' · ');
 function modelPane(p, pane1) {
   const cols = CFG.models;
-  if (window.XdFlow && window.XD_FLOW_CFG && VAR === 'contractor') {
-    const v = window.XdFlow.modelView({...window.XD_FLOW_CFG.model, source: 'Nguồn: cơ chế ghi nhận theo ' + ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx')}, {link: flowLink});
-    // Đầu mục do sector-overview.js dựng (số 0.x + "Chuỗi giá trị theo mô hình"); bỏ đầu khung cũ và dòng quay lại để không lặp tiêu đề.
+  if (window.XdModels && VAR === 'contractor') {
+    // 03/12/2026 (người dùng): section 01 chỉ còn vòng đời dự án (Gantt, 3 tab) + 3 biểu đồ dòng tiền minh họa; bỏ cơ chế lợi nhuận, thu hồi vốn, công thức, hàng chỉ số.
     p.querySelectorAll(':scope > .ov-head').forEach(n => n.remove());
-    const s = el('section', 'ov-sec xf-sec'); s.id = 'ov-models'; s.append(el('h3', 'xf-q', 'Hợp đồng chuyển thành doanh thu, lợi nhuận và dòng tiền thế nào?'), v); p.append(s);
-    // 02/12/2026 người dùng bỏ: hàng chỉ số, động lực, truyền dẫn, bảng so sánh, ghi chú mô hình bản 11/10/2026.
+    const s = el('section', 'ov-sec xf-sec'); s.id = 'ov-models'; s.append(window.XdModels.view({source: 'Nguồn: cơ chế ghi nhận theo ' + ext('VAS 15 – Hợp đồng xây dựng', 'https://thuvienphapluat.vn/van-ban/Ke-toan-Kiem-toan/Quyet-dinh-165-2002-QD-BTC-ban-hanh-cong-bo-sau-chuan-muc-ke-toan-Viet-Nam-dot-3-50001.aspx')})); p.append(s);
     [pane1.querySelector('.business-models'), pane1.querySelector('.research-roadmap')].forEach(n => n?.remove());
     return;
   }
@@ -436,7 +436,7 @@ function asofOf(key) {
     market: [['GDP xây dựng', gdp ? `${+gdp.slice(5, 7)}T/${gdp.slice(0, 4)}` : null], ['tín dụng', mL(lastOf(M.credit_construction?.records))]],
     civil: [['giá thép, xi măng', mL(kb)], ['', qOf(CIV)]],
     infra: [['vốn NSNN', mL(lastOf(S.pi))], ['rổ vật liệu', mL(kb)], ['', qOf(INF)]],
-    policy: [['rà soát văn bản', H.updated_at ? dmy(H.updated_at) : null]],
+    policy: [['văn bản', window.XD_POLICY?.as_of ? dmy(window.XD_POLICY.as_of) : null]],
     industry: [['sản lượng xi măng', mL(lastOf(S.cem))], ['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(MAT)]],
     cement: [['than', lastOf(S.coal) ? dmy(lastOf(S.coal)) : null], ['sản lượng', mL(lastOf(S.cem))], ['', qOf(CEM)]],
     stone: [['giá đá', mL(lastOf(WIC.stone_1x2?.records))], ['', qOf(STN)]],
@@ -450,7 +450,7 @@ const GOALS = {
   market: 'Nhu cầu xây dựng chung: chuỗi số so cùng kỳ, hoạt động và tín dụng ngành.',
   civil: 'CTD, HBC: giá vật liệu → doanh thu và biên gộp → tiền thu từ chủ đầu tư.',
   infra: 'VCG, FCN, DPG, C4G, LCG: vốn đầu tư công và giá vật liệu → biên gộp → tiền thu từ chủ đầu tư.',
-  policy: 'Văn bản về giao vốn, đấu thầu và PPP đang áp dụng, khâu và nhóm doanh nghiệp chịu tác động.',
+  policy: 'Vốn đầu tư công, đấu thầu và giá hợp đồng tác động thế nào tới doanh thu, biên gộp của nhà thầu và vật liệu.',
   industry: 'Bốn nhóm vật liệu cùng lúc: chuỗi số so cùng kỳ, doanh thu và biên gộp theo nhóm.',
   cement: 'HT1, BCC: giá than → sản lượng → tiêu thụ nội địa, xuất khẩu → biên gộp.',
   stone: 'VLB, KSB, DHA: công suất mỏ → giá đá → biên gộp.',
@@ -515,6 +515,9 @@ function infraPane(p) {
     stage('infra-out', 'Đầu ra', 'Tiền thu từ chủ đầu tư'),
     panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', recvChart(INF)));
 }
+// 03/12/2026 (người dùng): tab 04 Đầu tư & khai thác BOT của trang Xây dựng là BOT Infrastructure Monitor (xd-bot*.js, data/bot-data.js);
+// trang Đầu tư công & BOT cũ (variant publicbot) giữ botPane.
+function botTabPane(p) { if (VAR === 'contractor' && window.XdBot && window.BOT_DATA) { XdBot.mount(p); return; } botPane(p); }
 function botPane(p) {
   p.append(stage('bot-toll', 'Khâu 1', 'Vận hành, thu phí'),
     panel('bot-t', '3.1', 'Doanh thu thu phí và lưu lượng trạm thay đổi thế nào?', take('xd-70')),
@@ -549,7 +552,7 @@ function stonePane(p) {
   const cap = card(`<div class="chart-title">Công suất khai thác được phép và vùng cung ứng</div><div class="chart-sub">theo công bố doanh nghiệp · vùng theo vị trí mỏ</div><div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Mã</th><th>Công suất khai thác</th><th>Vùng</th><th>Công trình được cung ứng (có nguồn xác nhận)</th><th>Nguồn</th></tr></thead><tbody>
     <tr><td><span class="xd-tk">VLB</span></td><td>5,7 triệu m³/năm; 5 mỏ, trữ lượng trên 86 triệu m³</td><td>Đồng Nai</td><td>Sân bay Long Thành: cấp 1,6 triệu m³</td><td>${srcOfTk('VLB')}</td></tr>
     <tr><td><span class="xd-tk">KSB</span></td><td>Đá 2026 ~4 triệu m³; mỏ Tân Mỹ 2,2 triệu m³/năm; giấy phép mỏ Phước Vĩnh hết 6/2027</td><td>Bình Dương cũ (TP.HCM)</td><td><span class="xd-na">Chưa có nguồn xác nhận quan hệ cung ứng</span></td><td>${srcOfTk('KSB')}</td></tr>
-    <tr><td><span class="xd-tk">DHA</span></td><td>3 mỏ 1,606 triệu m³/năm; Tân Cang 3 trữ lượng 35,6 triệu m³ (2025)</td><td>Đồng Nai</td><td><span class="xd-na">Chưa có nguồn xác nhận; nhu cầu đá Long Thành ~18 triệu m³ (số 2025) là nhu cầu dự án, không phải hợp đồng của DHA</span></td><td>${srcOfTk('DHA')}</td></tr></tbody></table></div><div class="pw-src">Nguồn: cột Nguồn từng dòng</div>`);
+    <tr><td><span class="xd-tk">DHA</span></td><td>3 mỏ 1,606 triệu m³/năm; Tân Cang 3 trữ lượng còn lại ~8,2 triệu m³ (31/12/2024)</td><td>Đồng Nai</td><td><span class="xd-na">Chưa có nguồn xác nhận; nhu cầu đá Long Thành ~18 triệu m³ (số 2025) là nhu cầu dự án, không phải hợp đồng của DHA</span></td><td>${srcOfTk('DHA')} · FPTS 21/08/2025 (trữ lượng)</td></tr></tbody></table></div><div class="pw-src">Nguồn: cột Nguồn từng dòng</div>`);
   x63?.remove();
   // 26/11/2026 (người dùng): bỏ khâu "Giá, chi phí giao tới công trình" (giá công bố Hà Nội xd-24, giá tại công trình phía Nam xd-62,
   // biến động giá T6/2025). Giá đá 1x2, cát vàng Hà Nội vẫn ở ô số đầu tab.
@@ -584,17 +587,15 @@ function glassPane(p) {
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
     panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.'), gap('báo cáo bộ phận theo quý của VGC chưa có trong dữ liệu.')]));
 }
-// Chính sách (sub-tab cuối): văn bản theo nhóm khâu từ data/construction/hub.json; trang Xây dựng: giao vốn, đấu thầu & PPP.
+// Chính sách (sub-tab cuối): 03/12/2026 theo khuôn Điện. Khối #xd-policy (app/xd-policy.js vẽ từ data/xd-policy.js, nguồn data/construction/policy.json)
+// được dời vào đây; 3 nhóm × 6 module, mỗi module một chart. Bảng văn bản cũ (xd-50) đã gỡ; văn bản vẫn ở data/construction/hub.json.
 function policyPane(p) {
-  const G = {capital: ['Giao vốn', 'Kế hoạch vốn, giải ngân'], bidding: ['Đấu thầu, PPP', 'Chọn nhà thầu, nhà đầu tư, cơ chế đặc thù'], mine: ['Cấp mỏ', 'Cấp phép khai thác cát, đá']};
-  const ST = {effective: 'Có hiệu lực', draft: 'Dự thảo', expired: 'Hết hiệu lực'};
-  const tbl = list => card(`<div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Văn bản</th><th>Trạng thái</th><th>Hiệu lực</th><th>Nội dung</th><th>Khâu bị tác động</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody>${list.map(x => `<tr><td><b>${esc(x.title)}</b></td><td><span class="xd-chip xd-ps-${x.status}">${ST[x.status]}</span></td><td>${x.effective ? dmy(x.effective) : '<span class="xd-na">chưa xác định</span>'}</td><td>${esc(x.content)}</td><td>${esc(x.stage)}</td><td>${esc(x.tickers)}</td><td>${ext(x.source[0], x.source[1])}</td></tr>`).join('')}</tbody></table></div><div class="pw-src">Nguồn: cột Nguồn từng dòng</div>`);
-  const groups = Object.entries(G).filter(([k]) => !CFG.policyGroups || CFG.policyGroups.includes(k));
-  const body = groups.map(([k, [t, d]], i) => { const L = (H.policies || []).filter(x => x.group === k);
-    return panel('pol-' + k, '9.' + (i + 1), `${t}: văn bản nào đang áp dụng?`, [L.length ? tbl(L) : null, (H.policy_gaps || {})[k] ? gap(H.policy_gaps[k]) : null], d); });
-  const b = block('xd-50'); if (b) b.remove(); // dòng giá vật liệu thương mại → Đá & cát, thuế clinker → Xi măng; văn bản còn lại ở bảng trên
-  if (body[0]) { body[0].dataset.blockId = 'xd-50'; }
-  p.append(...body, el('p', 'xd-na', 'Giá vật liệu thương mại, thuế xuất khẩu clinker ở dashboard Vật liệu xây dựng (Đá & cát, Xi măng). Văn bản cấp mỏ cát, đá chưa mở được. Phòng vệ thương mại thép ở dashboard Thép.'));
+  const n = document.getElementById('xd-policy');
+  if (!n) { LOG('thiếu xd-policy'); return; }
+  const b = block('xd-50'); if (b) b.remove();
+  n.classList.add('of-wide'); p.append(n);
+  const q = new URL(location.href).searchParams;
+  const k = q.get('pm') || q.get('policy'); if (k) window.XdPolicy?.open(k); else window.XdPolicy?.open(null);
 }
 
 /* ---------- Tài chính ngành (#mt14): 4 tab loại hình doanh nghiệp (26/11/2026, người dùng) ----------
@@ -774,10 +775,10 @@ function build() {
   const oldBar = p1.querySelector('.pane-subtabs'), oldPanes = $$(':scope>.pane-subpane', p1);
   if (head1) head1.innerHTML = `<div><h2 class="sec">Tổng quan ngành ${esc(CFG.full)}</h2><p>${CFG.ov}</p></div>`;
   const h1 = $('.research-header h1'); if (h1) h1.textContent = CFG.name;
-  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', CFG.models.map(i => MODELS[i][0]).join(' · ')], ['forward', '02', 'Triển vọng', 'Mốc dự án sắp tới']], 'ov');
+  const T1 = tabset(p1, 'mt1', 'ov', [['map', '00', 'Bản đồ ngành', 'Chuỗi giá trị ngành'], ['model', '01', 'Chuỗi giá trị theo mô hình', modelNames()], ['forward', '02', 'Triển vọng', 'Mốc dự án sắp tới']], 'ov');
   if (head1 || db) (head1 || db).after(T1.nav); else p1.prepend(T1.nav);
   let anchor = T1.nav;
-  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + CFG.models.map(i => MODELS[i][0]).join(' · '), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', '02 · Mốc dự án sắp tới', 'Triển vọng', 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
+  [['map', '00 · Chuỗi giá trị ngành', 'Bản đồ ngành', 'Vốn, hợp đồng, vật liệu và tiền đi qua những ai?'], ['model', '01 · ' + modelNames(), 'Chuỗi giá trị theo mô hình', 'Mỗi mô hình kiếm tiền ở khâu nào, vốn bị giữ ở đâu?'], ['forward', '02 · Mốc dự án sắp tới', 'Triển vọng', 'Dự án nào sắp có mốc, ở bước nào?']].forEach(([k, kk, h, q]) => {
     const p = T1.P[k]; p.innerHTML = `<header class="ov-head"><div><span class="ov-k">${esc(kk)}</span><h2>${esc(h)}</h2><p>${esc(q)}</p></div>${k !== 'map' ? '<a href="?ov=map#mt1" data-xd-href="?ov=map#mt1" class="ov-back">← Bản đồ ngành</a>' : ''}</header>`; anchor.after(p); anchor = p; });
   // Tài chính ngành (#mt14)
   p14.append(el('div', 'sectionhead', `<div><h2 class="sec">Tài chính ngành</h2><p>BCTC hợp nhất ${CODES().length} doanh nghiệp niêm yết (${CODES().join(', ')}); doanh nghiệp niêm yết, định giá${VAR === 'materials' ? '' : ', hợp đồng'}.</p></div>`));
@@ -800,7 +801,7 @@ function build() {
   // Nội dung từng tab con (mỗi phần riêng try để một lỗi không làm mất cả trang)
   const run = (name, fn) => { try { fn(); } catch (e) { LOG(name + ':' + e.message); console.error(e); } };
   run('map', () => mapPane(T1.P.map)); run('model', () => modelPane(T1.P.model, p1)); run('forward', () => forwardPane(T1.P.forward));
-  const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane};
+  const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botTabPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane};
   T2.keys.forEach(k => run(k, () => PANES[k](T2.P[k])));
   run('companies', () => companiesPane(T14.P.companies));
   // Số mục theo vị trí tab con của trang này (2.1, 2.2 …).
@@ -819,7 +820,8 @@ function build() {
   const left = [...oldPanes.flatMap(w => [...w.children]), ...$$('#supply-world,#supply-vietnam,#supply-trade,#supply-asphalt,#supply-glass,#supply-build', p2).flatMap(w => [...w.querySelectorAll(':scope .card[data-block-id]')])].filter(n => n.matches?.('.card, [data-block-id]') && !n.closest('.ov-pane, .pp-pane'));
   if (left.length) { document.documentElement.dataset.xdLeftover = left.map(n => n.dataset.blockId || n.className).join(','); left.forEach(n => n.remove()); }
   oldPanes.forEach(w => w.remove()); oldBar?.remove();
-  $$(':scope>.section>.supply-tabs, .supply-tabs', p2).forEach(n => { if (!n.closest('.pp-pane')) { n.hidden = true; n.style.display = 'none'; } });
+  // 03/12/2026 (người dùng): hàng nút Đầu tư công · Xi măng · … cuối tab bấm không được → gỡ hẳn (trước chỉ hidden, CSS .sticky-geography display!important vẫn hiện lại).
+  $$(':scope>.section>.supply-tabs, .supply-tabs', p2).forEach(n => { if (!n.closest('.pp-pane')) n.parentNode.removeChild(n); });
   $$('#supply-world,#supply-vietnam,#supply-trade,#supply-asphalt,#supply-glass,#supply-build', p2).forEach(n => { n.hidden = true; n.style.display = 'none'; });
   ['mt3', 'mt4', 'mt6', 'mt8', 'mt10'].forEach(k => { const p = document.getElementById('pane-' + k); if (p && p.querySelector('[data-block-id]') && VAR === 'publicbot') LOG('còn khối ở pane-' + k); p?.remove(); }); // khối chính sách cũ (xd-50) chỉ thuộc trang Đầu tư công & BOT
   // Tìm nhanh: mục của Tài chính ngành (dựng khi mở) có trong chỉ mục ngay từ đầu.

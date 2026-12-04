@@ -293,11 +293,6 @@
     "om",
     "sol"
    ],
-   "models": [
-    "towerco",
-    "build",
-    "om"
-   ],
    "service": "Xây lắp trạm và cáp, vận hành khai thác mạng, cho thuê trạm BTS, giải pháp tích hợp",
    "payer": "Tập đoàn Viettel (khách hàng lớn nhất), các nhà mạng khác, khách doanh nghiệp và hộ gia đình",
    "recognition": "Xây lắp theo tiến độ nghiệm thu; vận hành theo phí dịch vụ định kỳ; cho thuê trạm theo hợp đồng thuê dài hạn",
@@ -338,9 +333,6 @@
     "conn",
     "tv",
     "dc"
-   ],
-   "models": [
-    "ftth"
    ],
    "service": "Internet cáp quang, truyền hình FPT Play, trung tâm dữ liệu, cáp biển",
    "payer": "Hộ gia đình và doanh nghiệp trả cước tháng; khách thuê chỗ đặt máy chủ",
@@ -389,9 +381,6 @@
    "nodes": [
     "intl"
    ],
-   "models": [
-    "mobile"
-   ],
    "service": "Nhà mạng di động ở 9 thị trường nước ngoài (Metfone, Unitel, Mytel, Bitel, Natcom, Movitel, Halotel, Lumitel, Telemor)",
    "payer": "Thuê bao tại nước sở tại",
    "recognition": "Cước di động ghi nhận theo kỳ sử dụng, bằng nội tệ, quy đổi sang đồng",
@@ -428,9 +417,6 @@
    "nodes": [
     "om",
     "vas"
-   ],
-   "models": [
-    "om"
    ],
    "service": "Dịch vụ kỹ thuật, vận hành mạng và dịch vụ cho MobiFone",
    "payer": "MobiFone (cổ đông lớn nhất 31,17%)",
@@ -472,7 +458,6 @@
     "entnet",
     "sol"
    ],
-   "models": [],
    "service": "Hạ tầng viễn thông, CNTT cho các KCN của Becamex; hợp tác VNPT, không sở hữu mạng riêng",
    "payer": "Doanh nghiệp trong KCN Becamex",
    "recognition": "Phí dịch vụ kết nối, CNTT theo hợp đồng",
@@ -501,7 +486,6 @@
    "nodes": [
     "sol"
    ],
-   "models": [],
    "service": "Dịch vụ viễn thông, giải pháp kỹ thuật",
    "payer": "Khách doanh nghiệp, nhà mạng",
    "recognition": "Theo hợp đồng dịch vụ, giải pháp",
@@ -527,7 +511,6 @@
    "nodes": [
     "vas"
    ],
-   "models": [],
    "service": "Dịch vụ giá trị gia tăng, nội dung số trên mạng di động",
    "payer": "Người dùng trả qua cước nhà mạng; nhà mạng chia lại doanh thu",
    "recognition": "Theo phần doanh thu được nhà mạng chia",
@@ -555,7 +538,6 @@
     "dc",
     "entnet"
    ],
-   "models": [],
    "service": "Viễn thông, CNTT, KCN; đang rút khỏi thương mại thiết bị và xây lắp, dự trữ 5–20 ha đất cho trung tâm dữ liệu",
    "payer": "Doanh nghiệp thuê hạ tầng KCN, khách CNTT",
    "recognition": "Theo hợp đồng thuê, dịch vụ",
@@ -583,7 +565,6 @@
    "nodes": [
     "sol"
    ],
-   "models": [],
    "service": "Chủ yếu hệ thống giao thông thông minh, quản lý sân bay; nguồn đã mở không nêu mảng viễn thông riêng",
    "payer": "Chủ đầu tư dự án qua đấu thầu",
    "recognition": "Theo dự án, nghiệm thu",
@@ -611,7 +592,6 @@
    "nodes": [
     "equip"
    ],
-   "models": [],
    "service": "Phân phối thiết bị, giải pháp viễn thông",
    "payer": "Nhà mạng, doanh nghiệp",
    "recognition": "Khi giao hàng, nghiệm thu",
@@ -637,7 +617,6 @@
    "nodes": [
     "equip"
    ],
-   "models": [],
    "service": "Thiết bị viễn thông, cáp và tủ",
    "payer": "Nhà mạng, doanh nghiệp",
    "recognition": "Khi giao hàng, nghiệm thu",
@@ -655,111 +634,6 @@
    "src": [],
    "flows": [
     "equip>mobile"
-   ]
-  }
- ],
- "models": [
-  {
-   "id": "mobile",
-   "label": "Di động",
-   "tickers": [
-    "VGI",
-    "MFS",
-    "CTR"
-   ],
-   "drivers": [
-    "Thuê bao hoạt động",
-    "ARPU",
-    "Tỷ lệ dùng data, 5G",
-    "Phủ sóng",
-    "Chi phí phổ tần",
-    "CAPEX mạng",
-    "Chi phí vận hành trạm (điện, thuê vị trí)"
-   ],
-   "src": [
-    "com:42",
-    "pol:28"
-   ]
-  },
-  {
-   "id": "ftth",
-   "label": "Internet cố định",
-   "tickers": [
-    "FOX"
-   ],
-   "drivers": [
-    "Hộ đã phủ cáp",
-    "Take-up",
-    "Giá thực thu",
-    "Tỷ lệ rời mạng",
-    "CAPEX mỗi hộ phủ",
-    "Chi phí lắp đặt mỗi thuê bao"
-   ],
-   "sim": {
-    "passed": 20
-   },
-   "src": [
-    "com:19",
-    "com:27"
-   ]
-  },
-  {
-   "id": "towerco",
-   "label": "TowerCo",
-   "tickers": [
-    "CTR"
-   ],
-   "drivers": [
-    "Số trạm",
-    "Tenancy",
-    "Giá thuê",
-    "Thời hạn hợp đồng",
-    "Chi phí vận hành trạm",
-    "CAPEX mỗi trạm",
-    "Mức tập trung khách thuê"
-   ],
-   "src": [
-    "com:7",
-    "com:6",
-    "com:12"
-   ]
-  },
-  {
-   "id": "build",
-   "label": "Xây lắp",
-   "tickers": [
-    "CTR"
-   ],
-   "drivers": [
-    "CAPEX nhà mạng",
-    "Giá trị hợp đồng ký mới",
-    "Tiến độ thi công",
-    "Biên gộp hợp đồng",
-    "Vòng quay phải thu"
-   ],
-   "src": [
-    "com:7",
-    "com:9"
-   ]
-  },
-  {
-   "id": "om",
-   "label": "Vận hành khai thác",
-   "tickers": [
-    "CTR",
-    "MFS"
-   ],
-   "drivers": [
-    "Số trạm vận hành",
-    "Đơn giá dịch vụ",
-    "SLA",
-    "Chi phí nhân sự kỹ thuật",
-    "Gia hạn hợp đồng"
-   ],
-   "note": "Là hợp đồng dịch vụ: bên vận hành không sở hữu trạm, khác cho thuê tài sản.",
-   "src": [
-    "com:7",
-    "com:48"
    ]
   }
  ],

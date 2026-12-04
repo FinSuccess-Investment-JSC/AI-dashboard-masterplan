@@ -108,11 +108,12 @@ function natAvgYield(y) { const n = national(y); return n?.yield_kg_per_ha ?? nu
 /* ---------- dựng khung ---------- */
 function skeleton(pane) {
   const q = el('section', 'ov-sec rm');
-  q.innerHTML = `<header class="ov-sh"><span class="ov-num">0.2</span><div><h3>Nguồn cung cao su nằm ở đâu, vùng nào cho năng suất cao và doanh nghiệp niêm yết hiện diện ở đâu?</h3></div></header>
+  q.innerHTML = `<header class="ov-sh"><span class="ov-num">0.4</span><div><h3>Nguồn cung cao su nằm ở đâu, vùng nào cho năng suất cao và doanh nghiệp niêm yết hiện diện ở đâu?</h3></div></header>
   <div class="rm-bar">
     <div class="rm-grp"><span class="rm-lbl">Phạm vi</span><div class="rm-seg" data-k="scope"></div></div>
     <div class="rm-grp"><span class="rm-lbl">Lớp dữ liệu</span><div class="rm-seg" data-k="layer"></div></div>
     <div class="rm-grp rm-ygrp"><span class="rm-lbl">Năm</span><select data-k="year" aria-label="Năm dữ liệu"></select></div>
+    <div class="rm-grp rm-cogrp"><span class="rm-lbl">Doanh nghiệp</span><div class="rm-chips rm-tk" role="group" aria-label="Chọn doanh nghiệp niêm yết"></div></div>
   </div>
   <div class="rm-grid">
     <div class="card rm-mapcard" data-block-id="${BLOCK.map}" data-update-kind="manual" data-cadence="yearly" data-refresh-status="snapshot">
@@ -128,13 +129,13 @@ function skeleton(pane) {
       <div class="card rm-hcard" hidden><div class="rm-h4">Lịch sử</div><div class="rm-hist"><canvas></canvas></div><div class="rm-hsel rm-chips"></div></div>
       <div class="card"><div class="rm-h4 rm-rank-t"></div><div class="rm-rank"></div></div>
       <div class="card"><div class="rm-h4 rm-share-t"></div><div class="rm-share"></div><div class="rm-shleg"></div></div>
-      <div class="card"><div class="rm-h4 rm-co-t">Doanh nghiệp niêm yết hiện diện</div><div class="rm-chips rm-tk"></div><div class="rm-cos"></div></div>
+      <div class="card"><div class="rm-h4 rm-co-t">Doanh nghiệp niêm yết hiện diện</div><div class="rm-cos"></div></div>
     </aside>
   </div>
   <div class="pw-src rm-src"></div>`;
-  const chain = [...pane.querySelectorAll(':scope > .ov-sec')].find(s => s.querySelector('.value-chain-card'));
+  const chain = [...pane.querySelectorAll(':scope > .ov-sec')].filter(s => s.dataset.chain || s.querySelector('.value-chain-card')).at(-1);  // 02/12: sau 3 sơ đồ 0.1–0.3
   if (chain) chain.after(q); else pane.append(q);
-  const s2 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.3</span><div><h3>Nguồn cung tập trung ở đâu, vùng nào năng suất cao và đất cao su đang chuyển đổi ra sao?</h3></div></header><div class="rm-ins"></div><p class="pw-src-note">Số trong các thẻ lấy từ dữ liệu trên bản đồ, tự đổi khi dữ liệu cập nhật.</p>`);
+  const s2 = el('section', 'ov-sec rm', `<header class="ov-sh"><span class="ov-num">0.5</span><div><h3>Nguồn cung tập trung ở đâu, vùng nào năng suất cao và đất cao su đang chuyển đổi ra sao?</h3></div></header><div class="rm-ins"></div><p class="pw-src-note">Số trong các thẻ lấy từ dữ liệu trên bản đồ, tự đổi khi dữ liệu cập nhật.</p>`);
   q.after(s2);  // 0.4 Số liệu vùng trồng chi tiết (bảng, CSV, từ điển) bỏ 30/11/2026 theo yêu cầu người dùng
   return q;
 }

@@ -8,26 +8,30 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Nông nghiệp Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
 <script src="app/sector-boot.js?v=e24b91b2110c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
 <script src="app/chart-types.js?v=ae396dfd6051"></script>
-<script src="../data/agri-data.js?v=6e52a2be0bf6" defer></script>
-<script src="app/agri-listed-data.js?v=a2b3b721988e" defer></script>
+<script src="app/share-image.js?v=6577c5faa969" defer></script>
+<script src="../data/agri-data.js?v=aa1f54ccd980" defer></script>
+<script src="app/agri-listed-data.js?v=970e00ef4a4b" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
 <script src="app/agri-finance.js?v=8f65cd88fd50" defer></script>
-<script src="app/agri-chain-data.js?v=a68d041adb87" defer></script>
-<script src="app/agri-chain.js?v=1b1fd4985397" defer></script>
-<script src="app/agri.js?v=65606806a533" defer></script>
-<script src="../data/agri-news.js?v=4c332ede33aa" defer></script>
+<script src="app/agri-chain-data.js?v=fcc73857aa86" defer></script>
+<script src="app/agri-chain.js?v=6d999e2a6687" defer></script>
+<script src="app/agri.js?v=6c4c58f50e37" defer></script>
+<script src="../data/agri-news.js?v=06c86aa1c8d2" defer></script>
 <script src="app/agri-news.js?v=5231ed72d8b3" defer></script>
+<script src="../data/agri-policy.js?v=8c2a6e322a06" defer></script>
+<script src="app/agri-policy.js?v=96f02c8e1f1d" defer></script>
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
-<link rel="stylesheet" href="app/site-sidebar.css?v=ad6932e79af1">
+<link rel="stylesheet" href="app/site-sidebar.css?v=dbd8253cb88d">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-kcn-chuoi-gia-tri"></script>
-<script src="../data/site-nav.js?v=2c124209b0fe"></script>
-<script src="app/site-sidebar.js?v=e97f4910a558"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261204T092318Z-data"></script>
+<script src="../data/site-nav.js?v=a41076d424fb"></script>
+<script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
 <link rel="stylesheet" href="app/sector-base.css?v=ba33835e530c">
@@ -35,16 +39,20 @@
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <link rel="stylesheet" href="app/overview.css?v=eff54e08565b">
-<link rel="stylesheet" href="app/agri.css?v=78661a5bd175">
+<link rel="stylesheet" href="app/agri.css?v=82dea2d4baa8">
 <link rel="stylesheet" href="app/agri-news.css?v=d4df5e82d07e">
-<script src="../data/company-valuation.js?v=09567fd1d140" defer></script>
+<link rel="stylesheet" href="app/agri-policy.css?v=1922f38c9cb0">
+<script src="../data/company-valuation.js?v=0ddd1bd9ab13" defer></script>
 <script src="app/listed-compare.js?v=b0de580c385a" defer></script>
-<script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="nông nghiệp"></script>
+<script src="../data/consensus-agri.js?v=1726aa00aa84" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=2d1e377aac1b" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/agri.js?v=417d08a67f81" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
 <script src="app/company-trend.js?v=6248020314f2" defer></script>
-<script src="app/agri-listed.js?v=480c706bebbf" defer></script>
+<script src="app/agri-listed.js?v=4690329447e4" defer></script>
 <script src="app/price-ticker.js?v=ba6f36d984d3" defer></script>
 <script src="app/sector-assessment.js?v=bcce877d2f3f" data-assessment="agri" defer></script>
 <link rel="stylesheet" href="app/sector-assessment.css?v=a22e22dce5ad">
@@ -55,17 +63,17 @@
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
-<link rel="stylesheet" href="app/compact-layout.css?v=cf6fd4bf5aa0">
-<script src="app/compact-layout.js?v=aca9b3bc9b70" defer></script>
+<link rel="stylesheet" href="app/compact-layout.css?v=5a4ffe061a74">
+<script src="app/compact-layout.js?v=196cbc4d77f3" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
-<link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
-<script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
 </head>
 <!-- Dashboard Nông nghiệp Việt Nam (30/11/2026, đề bài "Prompt triển khai dashboard Nông nghiệp Việt Nam cho Finsuccess"), khung chuẩn Điện §42.
-     Trồng trọt là đối tượng chính; công tắc phạm vi Trồng trọt · Nông–lâm–thủy sản. Chăn nuôi, Cao su, Đường, Cá tra, Tôm, Phân bón, Sữa có dashboard riêng (drill-down).
+     Trồng trọt là đối tượng chính; công tắc phạm vi Trồng trọt · Nông–lâm–thủy sản. Chăn nuôi, Cao su, Đường, Phân bón, Sữa có dashboard riêng; thủy sản (Cá tra, Tôm) bỏ khỏi trang này 03/12/2026 (drill-down).
      app/agri.js dựng Tổng quan + Bức tranh ngành; app/agri-finance.js tab Tài chính ngành; app/peer-valuation.js 03 Định giá; app/agri-news.js Chủ đề nóng.
      Dữ liệu: data/agri-data.js (scripts/build_agri.py từ data/agri/seed-observations.csv + Pink Sheet, Hải quan, FAO, USDA, VNDirect). -->
 <body data-sector="agri">
@@ -113,7 +121,7 @@
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="price" aria-selected="false"><span>03</span>Giá &amp; đầu vào</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="trade" aria-selected="false"><span>04</span>Xuất nhập khẩu</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="balance" aria-selected="false"><span>05</span>Cung cầu &amp; mùa vụ</button>
-        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="broad" aria-selected="false"><span>06</span>Chăn nuôi · thủy sản · lâm nghiệp</button>
+        <button class="tabbtn pp-tab" type="button" role="tab" data-sub="broad" aria-selected="false"><span>06</span>Chăn nuôi · lâm nghiệp</button>
         <button class="tabbtn pp-tab" type="button" role="tab" data-sub="policy" aria-selected="false"><span>07</span>Chính sách</button>
       </div>
       <div class="pane-subpane pp-pane" id="nn-pp-all" data-sub="all">
@@ -132,10 +140,41 @@
         <header class="pp-head"><div><span class="pp-k">05</span><h2>Cung cầu &amp; mùa vụ</h2></div><span class="pp-asof" data-asof="balance"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="nn-pp-broad" data-sub="broad" hidden>
-        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chăn nuôi · thủy sản · lâm nghiệp</h2></div><span class="pp-asof" data-asof="broad"></span></header>
+        <header class="pp-head"><div><span class="pp-k">06</span><h2>Chăn nuôi · lâm nghiệp</h2></div><span class="pp-asof" data-asof="broad"></span></header>
       </div>
       <div class="pane-subpane pp-pane" id="nn-pp-policy" data-sub="policy" hidden>
         <header class="pp-head"><div><span class="pp-k">07</span><h2>Chính sách</h2></div><span class="pp-asof" data-asof="policy"></span></header>
+      <div id="agri-policy" data-policy-layout data-no-fold>
+        <nav class="ap-groups" id="ap-groups"></nav>
+        <div class="ap-pane" data-group="input" id="ap-pane-input" hidden>
+          <div class="ap-layout">
+            <aside class="ap-toc"></aside>
+            <div class="ap-mods">
+              <section class="ap-module" id="ap-m-1-1" data-mod="1.1" data-block-id="nn-cs-11" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-1-2" data-mod="1.2" data-block-id="nn-cs-12" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-1-3" data-mod="1.3" data-block-id="nn-cs-13" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+            </div>
+          </div>
+        </div>
+        <div class="ap-pane" data-group="rice" id="ap-pane-rice" hidden>
+          <div class="ap-layout">
+            <aside class="ap-toc"></aside>
+            <div class="ap-mods">
+              <section class="ap-module" id="ap-m-2-1" data-mod="2.1" data-block-id="nn-cs-21" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-2-2" data-mod="2.2" data-block-id="nn-cs-22" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+            </div>
+          </div>
+        </div>
+        <div class="ap-pane" data-group="market" id="ap-pane-market" hidden>
+          <div class="ap-layout">
+            <aside class="ap-toc"></aside>
+            <div class="ap-mods">
+              <section class="ap-module" id="ap-m-3-1" data-mod="3.1" data-block-id="nn-cs-31" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+              <section class="ap-module" id="ap-m-3-2" data-mod="3.2" data-block-id="nn-cs-32" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+            </div>
+          </div>
+        </div>
+      </div>
       </div>
     </section>
   </section>

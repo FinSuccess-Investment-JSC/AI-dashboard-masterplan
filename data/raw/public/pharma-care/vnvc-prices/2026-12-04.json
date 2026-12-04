@@ -1,0 +1,651 @@
+{
+"chain":"VNVC",
+"source_url":"https://vnvc.vn/bang-gia-vac-xin/",
+"snapshot_date":"2026-12-04",
+"fetched_at":"2026-12-04T08:59:36Z",
+"unit":"VNĐ/liều",
+"effective_from":"2026-12-01",
+"n":64,
+"rows":[
+{
+"stt":1,
+"disease":"Cúm (Chuyên biệt cho người cao tuổi, người có bệnh nền)",
+"vaccine":"Fluzone High-Dose",
+"country":"Mỹ",
+"listed_price":1150000,
+"preorder_price":1380000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/fluzone-high-dose/"
+},
+{
+"stt":2,
+"disease":"Cúm (Dạng xịt công nghệ mới)",
+"vaccine":"Flumist",
+"country":"Mỹ",
+"listed_price":888000,
+"preorder_price":1066000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-cum-dang-xit-flumist/"
+},
+{
+"stt":3,
+"disease":"Tay chân miệng",
+"vaccine":"Envacgen",
+"country":"Đài Loan",
+"listed_price":1850000,
+"preorder_price":2220000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/dang-ky-tiem-vac-xin-tay-chan-mieng/?utm_campaign=vnvc-tq-website-taychanmieng2026-branding&amp;utm_source=website&amp;utm_medium=button-icon"
+},
+{
+"stt":4,
+"disease":"Bạch hầu, ho gà, uốn ván, bại liệt, viêm màng não mủ, viêm phổi do Hib, viêm gan B",
+"vaccine":"Infanrix Hexa (6in1)",
+"country":"Bỉ",
+"listed_price":1098000,
+"preorder_price":1318000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/infanrix-vac-xin-6-trong-1/"
+},
+{
+"stt":5,
+"disease":"Bạch hầu, ho gà, uốn ván, bại liệt, viêm màng não mủ, viêm phổi do Hib, viêm gan B",
+"vaccine":"Hexaxim (6in1)",
+"country":"Pháp",
+"listed_price":995000,
+"preorder_price":1194000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/hexaxim-vac-xin-6-trong-1/"
+},
+{
+"stt":6,
+"disease":"Tiêu chảy cấp do Rota virus",
+"vaccine":"Rotateq",
+"country":"Mỹ",
+"listed_price":665000,
+"preorder_price":798000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-rotateq/"
+},
+{
+"stt":7,
+"disease":"Tiêu chảy cấp do Rota virus",
+"vaccine":"Rotarix",
+"country":"Bỉ",
+"listed_price":928000,
+"preorder_price":1114000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-rotarix/"
+},
+{
+"stt":8,
+"disease":"Tiêu chảy cấp do Rota virus",
+"vaccine":"Rotavin",
+"country":"Việt Nam",
+"listed_price":490000,
+"preorder_price":588000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/rotavin-m1-vac-xin-phong-benh-tieu-chay-cap-rotavirus/"
+},
+{
+"stt":9,
+"disease":"Các bệnh viêm phổi, viêm màng não, nhiễm khuẩn huyết… do phế cầu",
+"vaccine":"Prevenar 13",
+"country":"Bỉ",
+"listed_price":1190000,
+"preorder_price":1428000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/prevenar-13-vac-xin-phong-benh-viem-phoi-viem-mang-nao-viem-tai-giua-nhiem-khuan-huyet-phe-cau-khuan/"
+},
+{
+"stt":10,
+"disease":"Các bệnh viêm phổi, viêm màng não, nhiễm khuẩn huyết… do phế cầu",
+"vaccine":"Vaxneuvance",
+"country":"Ireland",
+"listed_price":1650000,
+"preorder_price":1980000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-vaxneuvance-15/"
+},
+{
+"stt":11,
+"disease":"Các bệnh viêm phổi, viêm màng não, nhiễm khuẩn huyết… do phế cầu",
+"vaccine":"Prevenar 20",
+"country":"Bỉ",
+"listed_price":1750000,
+"preorder_price":2100000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-prevenar-20/"
+},
+{
+"stt":12,
+"disease":"Các bệnh viêm phổi, viêm màng não, nhiễm khuẩn huyết… do phế cầu",
+"vaccine":"Pneumovax 23",
+"country":"Mỹ",
+"listed_price":1450000,
+"preorder_price":1740000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/vac-xin-pneumovax-23/"
+},
+{
+"stt":13,
+"disease":"Lao",
+"vaccine":"Ivactuber",
+"country":"Việt Nam",
+"listed_price":165000,
+"preorder_price":198000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/ivactuber-vac-xin-phong-lao/"
+},
+{
+"stt":14,
+"disease":"Viêm gan B người lớn",
+"vaccine":"Gene Hbvax 1ml",
+"country":"Việt Nam",
+"listed_price":268000,
+"preorder_price":322000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-gene-hbvax/"
+},
+{
+"stt":15,
+"disease":"Viêm gan B người lớn",
+"vaccine":"Heberbiovac 1ml",
+"country":"Cu ba",
+"listed_price":295000,
+"preorder_price":354000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/heberbiovac-hb/"
+},
+{
+"stt":16,
+"disease":"Viêm gan B trẻ em",
+"vaccine":"Gene Hbvax 0.5ml",
+"country":"Việt Nam",
+"listed_price":245000,
+"preorder_price":294000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-gene-hbvax/"
+},
+{
+"stt":17,
+"disease":"Viêm gan B trẻ em",
+"vaccine":"Heberbiovac 0.5ml",
+"country":"Cu Ba",
+"listed_price":270000,
+"preorder_price":324000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/heberbiovac-hb/"
+},
+{
+"stt":18,
+"disease":"Viêm gan B trẻ em",
+"vaccine":"Huyết thanh ImmunoHBs 180IU/ml",
+"country":"Ý",
+"listed_price":2500000,
+"preorder_price":3000000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/huyet-thanh-khang-virus-viem-gan-b-immunohbs-180-ui-1ml/"
+},
+{
+"stt":19,
+"disease":"Viêm màng não do não mô cầu nhóm B",
+"vaccine":"Bexsero",
+"country":"Ý",
+"listed_price":1820000,
+"preorder_price":2184000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-bexsero/"
+},
+{
+"stt":20,
+"disease":"Viêm màng não do não mô cầu nhóm B,C",
+"vaccine":"VA-Mengoc-BC",
+"country":"Cu Ba",
+"listed_price":396000,
+"preorder_price":475000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/va-mengoc-bc-vac-xin-phong-viem-mang-nao-nao-mo-cau-b-c/"
+},
+{
+"stt":21,
+"disease":"Viêm màng não do não mô cầu nhóm A, C, Y, W-135",
+"vaccine":"Nimenrix",
+"country":"Bỉ",
+"listed_price":1750000,
+"preorder_price":2100000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-nimenrix/"
+},
+{
+"stt":22,
+"disease":"Viêm màng não do não mô cầu nhóm A, C, Y, W-135",
+"vaccine":"MenQuadfi",
+"country":"Mỹ",
+"listed_price":1750000,
+"preorder_price":2100000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-menquadfi/"
+},
+{
+"stt":23,
+"disease":"Sởi",
+"vaccine":"MVVac (Lọ 5ml)",
+"country":"Việt Nam",
+"listed_price":438000,
+"preorder_price":526000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-mvvac/"
+},
+{
+"stt":24,
+"disease":"Sởi",
+"vaccine":"MVVac (Liều 0.5ml)",
+"country":"Việt Nam",
+"listed_price":265000,
+"preorder_price":318000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-mvvac/"
+},
+{
+"stt":25,
+"disease":"Sởi - Quai bị - Rubella",
+"vaccine":"MMR II",
+"country":"Mỹ",
+"listed_price":495000,
+"preorder_price":594000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/mmr-ii-vac-xin-phong-3-benh-soi-quai-bi-rubella/"
+},
+{
+"stt":26,
+"disease":"Sởi - Quai bị - Rubella",
+"vaccine":"Priorix",
+"country":"Bỉ",
+"listed_price":531000,
+"preorder_price":637000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/vac-xin-priorix/"
+},
+{
+"stt":27,
+"disease":"Thủy đậu",
+"vaccine":"Varivax",
+"country":"Mỹ",
+"listed_price":1118000,
+"preorder_price":1342000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/varivax-vac-xin-phong-thuy-dau/"
+},
+{
+"stt":28,
+"disease":"Thủy đậu",
+"vaccine":"Varilrix",
+"country":"Bỉ",
+"listed_price":1155000,
+"preorder_price":1386000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/varilrix-vac-xin-phong-benh-thuy-dau/"
+},
+{
+"stt":29,
+"disease":"Thủy đậu",
+"vaccine":"Barycela",
+"country":"Hàn Quốc",
+"listed_price":875000,
+"preorder_price":1050000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/vac-xin-barycela/"
+},
+{
+"stt":30,
+"disease":"Sởi - Quai bị - Rubella - Thủy đậu",
+"vaccine":"ProQuad",
+"country":"Mỹ",
+"listed_price":2450000,
+"preorder_price":2940000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-proquad/"
+},
+{
+"stt":31,
+"disease":"Zona thần kinh (Giời leo)",
+"vaccine":"Shingrix",
+"country":"Bỉ",
+"listed_price":3680000,
+"preorder_price":4416000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-shingrix/"
+},
+{
+"stt":32,
+"disease":"Cúm",
+"vaccine":"Vaxigrip",
+"country":"Pháp",
+"listed_price":356000,
+"preorder_price":427000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-vaxigrip/"
+},
+{
+"stt":33,
+"disease":"Cúm",
+"vaccine":"Influvac",
+"country":"Hà Lan",
+"listed_price":356000,
+"preorder_price":427000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/influvac/"
+},
+{
+"stt":34,
+"disease":"Cúm",
+"vaccine":"GC Flu",
+"country":"Hàn Quốc",
+"listed_price":350000,
+"preorder_price":420000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/gcflu-quadrivalent/"
+},
+{
+"stt":35,
+"disease":"Cúm",
+"vaccine":"Ivacflu-S",
+"country":"Việt Nam",
+"listed_price":315000,
+"preorder_price":378000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/vac-xin-ivacflu-s/"
+},
+{
+"stt":36,
+"disease":"Ung thư cổ tử cung, ung thư hầu họng, sùi mào gà, ung thư hậu môn do HPV",
+"vaccine":"Gardasil",
+"country":"Mỹ",
+"listed_price":1790000,
+"preorder_price":2148000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/gardasil-vac-xin-phong-ung-thu-co-tu-cung/"
+},
+{
+"stt":37,
+"disease":"Ung thư cổ tử cung, ung thư hầu họng, sùi mào gà, ung thư hậu môn do HPV",
+"vaccine":"Gardasil 9",
+"country":"Mỹ",
+"listed_price":2948000,
+"preorder_price":3538000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-gardasil-9/"
+},
+{
+"stt":38,
+"disease":"Sốt xuất huyết",
+"vaccine":"Qdenga",
+"country":"Nhật Bản",
+"listed_price":1290000,
+"preorder_price":1548000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-qdenga/"
+},
+{
+"stt":39,
+"disease":"Vắc xin phòng viêm phổi nặng, viêm tiểu phế quản do virus hợp bào hô hấp RSV",
+"vaccine":"Abrysvo",
+"country":"Bỉ",
+"listed_price":5358000,
+"preorder_price":6550000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-abrysvo/"
+},
+{
+"stt":40,
+"disease":"Vắc xin phòng viêm phổi nặng, viêm tiểu phế quản do virus hợp bào hô hấp RSV",
+"vaccine":"Arexvy",
+"country":"Bỉ",
+"listed_price":4760000,
+"preorder_price":5832000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-arexvy/"
+},
+{
+"stt":41,
+"disease":"Kháng thể đơn dòng phòng viêm phổi nặng, viêm tiểu phế quản do virus hợp bào hô hấp RSV",
+"vaccine":"Beyfortus 50mg/0,5ml",
+"country":"Mỹ",
+"listed_price":8800000,
+"preorder_price":10680000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/khang-the-don-dong-rsv-beyfortus/"
+},
+{
+"stt":42,
+"disease":"Kháng thể đơn dòng phòng viêm phổi nặng, viêm tiểu phế quản do virus hợp bào hô hấp RSV",
+"vaccine":"Beyfortus 100mg/1ml",
+"country":"Mỹ",
+"listed_price":8800000,
+"preorder_price":10680000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/khang-the-don-dong-rsv-beyfortus/"
+},
+{
+"stt":43,
+"disease":"Uốn ván",
+"vaccine":"Vắc xin uốn ván hấp phụ (TT)",
+"country":"Việt Nam",
+"listed_price":189000,
+"preorder_price":227000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-vat/"
+},
+{
+"stt":44,
+"disease":"Uốn ván",
+"vaccine":"Huyết thanh uốn ván (SAT)",
+"country":"Việt Nam",
+"listed_price":280000,
+"preorder_price":336000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/huyet-thanh-uon-van-sat/"
+},
+{
+"stt":45,
+"disease":"Viêm não Nhật Bản",
+"vaccine":"Imojev",
+"country":"Thái Lan",
+"listed_price":968000,
+"preorder_price":1162000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/imojev-vac-xin-phong-viem-nao-nhat-ban-moi/"
+},
+{
+"stt":46,
+"disease":"Viêm não Nhật Bản",
+"vaccine":"Jeev",
+"country":"Ấn Độ",
+"listed_price":498000,
+"preorder_price":598000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/vac-xin-jeev/"
+},
+{
+"stt":47,
+"disease":"Viêm não Nhật Bản",
+"vaccine":"Jevax",
+"country":"Việt Nam",
+"listed_price":198000,
+"preorder_price":238000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/jevax-vac-xin-phong-viem-nao-nhat-ban-b/"
+},
+{
+"stt":48,
+"disease":"Dại",
+"vaccine":"Verorab (Tiêm bắp)",
+"country":"Pháp",
+"listed_price":538000,
+"preorder_price":646000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/verorab-vac-xin-phong-dai/"
+},
+{
+"stt":49,
+"disease":"Dại",
+"vaccine":"Verorab (Tiêm trong da)",
+"country":"Pháp",
+"listed_price":438000,
+"preorder_price":526000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/verorab-vac-xin-phong-dai/"
+},
+{
+"stt":50,
+"disease":"Dại",
+"vaccine":"Abhayrab (Tiêm bắp)",
+"country":"Ấn Độ",
+"listed_price":438000,
+"preorder_price":526000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-abhayrab/"
+},
+{
+"stt":51,
+"disease":"Dại",
+"vaccine":"Abhayrab (Tiêm trong da)",
+"country":"Ấn Độ",
+"listed_price":338000,
+"preorder_price":406000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-abhayrab/"
+},
+{
+"stt":52,
+"disease":"Bạch hầu - Uốn ván - Ho gà",
+"vaccine":"Adacel",
+"country":"Canada",
+"listed_price":798000,
+"preorder_price":958000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-adacel/"
+},
+{
+"stt":53,
+"disease":"Bạch hầu - Uốn ván - Ho gà",
+"vaccine":"Boostrix",
+"country":"Bỉ",
+"listed_price":856000,
+"preorder_price":1027000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/boostrix/"
+},
+{
+"stt":54,
+"disease":"Bạch hầu - Ho gà - Uốn ván - Bại liệt",
+"vaccine":"Tetraxim",
+"country":"Pháp",
+"listed_price":668000,
+"preorder_price":802000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-tetraxim/"
+},
+{
+"stt":55,
+"disease":"Bạch hầu - Uốn ván",
+"vaccine":"Uốn ván, bạch hầu hấp phụ (Td) - Lọ 0.5ml",
+"country":"Việt Nam",
+"listed_price":265000,
+"preorder_price":318000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-uon-van-bach-hau-hap-phu-td-viet-nam/"
+},
+{
+"stt":56,
+"disease":"Bạch hầu - Uốn ván",
+"vaccine":"Uốn ván, bạch hầu hấp phụ (Td) - Liều",
+"country":"Việt Nam",
+"listed_price":245000,
+"preorder_price":294000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-uon-van-bach-hau-hap-phu-td-viet-nam/"
+},
+{
+"stt":57,
+"disease":"Viêm gan A + B",
+"vaccine":"Twinrix",
+"country":"Bỉ",
+"listed_price":768000,
+"preorder_price":922000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/twinrix-vac-xin-phong-viem-gan-ab/"
+},
+{
+"stt":58,
+"disease":"Viêm gan A",
+"vaccine":"Havax",
+"country":"Việt Nam",
+"listed_price":295000,
+"preorder_price":354000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-havax/"
+},
+{
+"stt":59,
+"disease":"Viêm gan A",
+"vaccine":"Avaxim 80U",
+"country":"Pháp",
+"listed_price":685000,
+"preorder_price":822000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/avaxim-vac-xin-phong-viem-gan/"
+},
+{
+"stt":60,
+"disease":"Thương hàn",
+"vaccine":"Typhoid VI",
+"country":"Việt Nam",
+"listed_price":338000,
+"preorder_price":406000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/typhoid-vi-polysaccharide-vi-vac-xin-phong-benh-thuong-han/"
+},
+{
+"stt":61,
+"disease":"Thương hàn",
+"vaccine":"Typhim VI",
+"country":"Pháp",
+"listed_price":438000,
+"preorder_price":526000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/typhim-vi-vac-xin-phong-thuong-han/"
+},
+{
+"stt":62,
+"disease":"Viêm phổi, viêm màng não mủ... do vi khuẩn Hib",
+"vaccine":"Quimi-Hib",
+"country":"Cu Ba",
+"listed_price":448000,
+"preorder_price":538000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/vac-xin-quimi-hib/"
+},
+{
+"stt":63,
+"disease":"Tả",
+"vaccine":"Morcvax",
+"country":"Việt Nam",
+"listed_price":198000,
+"preorder_price":238000,
+"status":"Đầy đủ",
+"product_url":"https://vnvc.vn/morcvax-vac-xin-phong-benh-ta/"
+},
+{
+"stt":64,
+"disease":"Sốt vàng",
+"vaccine":"Stamaril",
+"country":"Pháp",
+"listed_price":650000,
+"preorder_price":780000,
+"status":"Đầy đủ*",
+"product_url":"https://vnvc.vn/stamaril-vac-xin-phong-benh-sot-vang/"
+}
+]
+}

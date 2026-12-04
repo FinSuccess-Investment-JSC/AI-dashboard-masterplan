@@ -633,15 +633,40 @@
      "dau-khi-15"
     ]
    },
-   "how": "Lấy sản lượng dầu thô (triệu tấn) và khí (tỷ m³) lũy kế năm từ báo cáo NSO tháng mới nhất; cập nhật nhãn số tháng của cột năm hiện tại",
+   "how": "Bot refresh-data: scripts/fetch_nso.py trích hai dòng \"Dầu mỏ thô khai thác\" và \"Khí đốt thiên nhiên dạng khí\" từ biểu NSO hằng tháng → scripts/build_oil_output.py ghép với chuỗi gốc (data/oil-output/*.csv), thêm số ước tính tháng mới, cập nhật số thực hiện tháng trước (ghi revision: source_url, kỳ tham chiếu, đơn vị, trạng thái), tự tính lại YoY, lũy kế, TTM ở trang. Bảng năm: data/oil-output/annual.csv, nhập tay khi có niên giám hoặc báo cáo cả năm mới",
    "gates": [
-    "Đúng đơn vị triệu tấn / tỷ m³",
-    "Ghi rõ YTD bao nhiêu tháng",
-    "Link báo cáo NSO đúng tháng"
+    "Đúng đơn vị nghìn tấn / triệu m³ (tháng), triệu tấn / tỷ m³ (năm)",
+    "python scripts/build_oil_output.py --check: 137 tháng liên tục, số kiểm tra khớp",
+    "Không ép tổng tháng khớp số năm; khí trùng giá trị tháng liền trước thì cờ dup_prev, đối chiếu báo cáo gốc"
    ],
    "watch": [
     "nso.rss"
    ]
+  },
+  {
+   "id": "oil.pvd-rigs",
+   "tier": "C",
+   "title": "PVD: lịch hợp đồng đội giàn, tỷ lệ công suất đã có hợp đồng, giá thuê và hiệu suất giàn",
+   "schedule": {
+    "type": "watch"
+   },
+   "publication": "PVD công bố thông tin khi ký hoặc gia hạn hợp đồng khoan; giải trình BCTC quý ≤20 ngày; báo cáo CTCK (PSI, VNDirect, BSC) sau kết quả quý",
+   "source": {
+    "name": "PV Drilling · thông tin công bố",
+    "url": "https://www.pvdrilling.com.vn/quan-he-co-dong/thong-tin-cong-bo"
+   },
+   "where": {
+    "page": "Dau-khi/index.html",
+    "blocks": []
+   },
+   "how": "Sửa data/pvd-rigs/rig_contracts.json (thêm dòng mới, giữ dòng cũ đổi trạng thái; ghi source_id, trang, ngày công bố), rig_events.json, pvd_operating_metrics.json → python scripts/build_pvd_rigs.py (kiểm schema, tính tỷ lệ công suất, ghi history.json)",
+   "gates": [
+    "Mỗi thanh có nguồn, trang, ngày công bố; không tự điền ngày hay giá thuê",
+    "Quyền chọn, kỳ vọng không tính vào hợp đồng chắc chắn; nguồn mâu thuẫn ghi unconfirmed_conflict",
+    "Hiệu suất sử dụng (PVD công bố) khác tỷ lệ công suất có hợp đồng khác hiệu suất kỹ thuật"
+   ],
+   "status": "manual",
+   "manual": "Lịch hợp đồng nhập tay từ công bố của PVD và báo cáo CTCK khi có hợp đồng hoặc báo cáo mới; chưa có nguồn máy đọc được"
   },
   {
    "id": "oil.pvgas-annual",
@@ -1801,7 +1826,9 @@
    "where": {
     "page": "Dau-khi/index.html, Sugar/index.html, Bank/index.html, Dien/index.html, Bat-dong-san/index.html, Det-may/index.html, Cang-bien/index.html, Nong-nghiep/index.html, Thuy-san/index.html, Van-tai-bien/index.html, Xay-dung/index.html, Bao-hiem/index.html, Ban-le/index.html, Duoc/index.html, Sua/index.html, Bia/index.html, O-to-xe-may/index.html, Chan-nuoi/index.html, Hang-khong/index.html",
     "blocks": [
+     "cg-70",
      "dau-khi-01",
+     "dau-khi-oc-life",
      "dau-khi-03",
      "dau-khi-04",
      "dau-khi-26",
@@ -1815,7 +1842,10 @@
      "kcn-03",
      "kcn-04",
      "bds-40",
-     "dm-01",
+     "dm-44",
+     "dm-45",
+     "dm-46",
+     "dm-47",
      "dm-03",
      "dm-40",
      "cg-01",
@@ -1842,7 +1872,6 @@
      "bl-01",
      "bl-90",
      "duoc-01",
-     "duoc-04",
      "duoc-90",
      "sua-01",
      "sua-90",
@@ -1860,7 +1889,9 @@
      "bl-08",
      "sugar-vc",
      "sugar-vc-co",
-     "bl-jwc"
+     "bl-jwc",
+     "bl-08e",
+     "bl-30c"
     ]
    }
   },
@@ -2074,13 +2105,12 @@
      "kcn-su-rbf",
      "kcn-su-pipe",
      "kcn-su-proj",
-     "kcn-re-usd",
-     "kcn-re-vnd",
+     "kcn-re-trend",
+     "kcn-re-growth",
+     "kcn-re-power",
+     "kcn-re-supply",
+     "kcn-re-expo",
      "kcn-re-rbf",
-     "kcn-re-provocc",
-     "kcn-re-heat",
-     "kcn-re-matrix",
-     "kcn-re-compare",
      "kcn-da-explorer",
      "kcn-da-qa",
      "kcn-da-checks",
@@ -2132,6 +2162,39 @@
    ]
   },
   {
+   "id": "realestate.kcn-policy",
+   "tier": "C",
+   "status": "manual",
+   "title": "Chính sách ngành KCN: phê duyệt KCN mới, ngưỡng lấp đầy, thuế đối ứng Mỹ, thuế tối thiểu toàn cầu và Quỹ Hỗ trợ đầu tư, ưu đãi TNDN, tiền thuê đất, mốc Luật Đất đai sửa đổi",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Theo văn bản và theo sự kiện (USTR, Quốc hội, Chính phủ, Bộ Tài chính)",
+   "source": {
+    "name": "Cổng thông tin điện tử Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Bat-dong-san-KCN/index.html",
+    "file": "data/kcn-policy.js",
+    "blocks": [
+     "kcn-cs-01",
+     "kcn-cs-02",
+     "kcn-cs-03",
+     "kcn-cs-04",
+     "kcn-cs-05",
+     "kcn-cs-06",
+     "kcn-cs-07"
+    ]
+   },
+   "how": "Số và câu chữ nằm ở data/kcn/policy.json (3 nhóm, 7 module); số lấp đầy, doanh thu chưa thực hiện, trạng thái dự án lấy từ data/kcn-market.json, data/kcn-financials.json, data/kcn/project-status.json. Văn bản mới: mở văn bản gốc, sửa JSON, cập nhật as_of, chạy python scripts/build_kcn_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực; dự thảo gắn nhãn Dự thảo",
+    "Mốc dự án theo văn bản hoặc tin chính thức của cổng tỉnh"
+   ]
+  },
+  {
    "id": "realestate.policy",
    "tier": "C",
    "title": "Luật Đất đai, Nhà ở, KD BĐS, bảng giá đất, tín dụng BĐS, thuế BĐS",
@@ -2156,10 +2219,20 @@
      "bds-21",
      "bds-37",
      "bds-38",
-     "bds-42"
+     "bds-42",
+     "bds-cs-01",
+     "bds-cs-02",
+     "bds-cs-03",
+     "bds-cs-04",
+     "bds-cs-05",
+     "bds-cs-06",
+     "bds-cs-07",
+     "bds-cs-08",
+     "bds-cs-09",
+     "bds-cs-10"
     ]
    },
-   "how": "Kiểm văn bản mới (luật sửa đổi, nghị định, thông tư NHNN, nghị quyết bảng giá đất); cập nhật bảng Trước/Sau và chLandPrice; đổi 'chưa xác minh' thành số hiệu khi có",
+   "how": "Số và câu chữ của sub-tab Chính sách (Bức tranh ngành 05) nằm ở data/realestate/policy.json (4 nhóm, 10 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_realestate_policy.py. Chart giao dịch và trái phiếu đọc thêm data/realestate-market, REALESTATE_PUBLIC.",
    "gates": [
     "Số hiệu + ngày hiệu lực",
     "Link văn bản gốc hoặc bài có số hiệu"
@@ -2276,6 +2349,7 @@
      "dm-05",
      "dm-06",
      "dm-07",
+     "dm-48",
      "dm-08",
      "dm-09",
      "dm-13",
@@ -2284,7 +2358,7 @@
      "dm-17"
     ]
    },
-   "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml)",
+   "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml) Lịch sử nhập khẩu trước 2019 (từ 01/2015): data/raw/public/customs-history.json do scripts/fetch_customs_import_history.py tạo (đọc theo toạ độ chữ, có phép kiểm cộng dồn và % cùng kỳ); tháng PDF lỗi lớp chữ: data/raw/public/customs-manual.json; build_sector_public.py chỉ điền ô còn trống.",
    "gates": [
     "Chỉ nguồn công khai gốc; không dùng số Wi",
     "Thiếu nguồn thì để trống, không điền tay"
@@ -2373,39 +2447,14 @@
     "page": "Det-may/index.html",
     "blocks": [
      "dm-28",
-     "dm-29",
      "dm-32",
      "dm-33"
     ]
    },
-   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và bảng dm-29, chart chBrands.",
+   "how": "Thêm kỳ báo cáo mới vào data/textile/orders.json (brands, order_signals) và chart chBrands (dm-28).",
    "gates": [
     "Link thông cáo hãng hoặc báo dẫn",
     "Ghi kỳ tài chính và ngày kết thúc kỳ"
-   ]
-  },
-  {
-   "id": "textile.companies",
-   "tier": "C",
-   "status": "manual",
-   "title": "Doanh nghiệp dệt may: khách hàng, kế hoạch, kết quả kinh doanh",
-   "schedule": {
-    "type": "none"
-   },
-   "publication": "BCTC quý; chỉ cập nhật khi người dùng yêu cầu",
-   "source": {
-    "name": "BCTC công bố",
-    "url": "https://www.hsx.vn/"
-   },
-   "where": {
-    "page": "Det-may/index.html",
-    "blocks": [
-     "dm-30"
-    ]
-   },
-   "how": "Khi người dùng nhắn: cập nhật companies trong data/textile/orders.json và bảng dm-30.",
-   "gates": [
-    "Link BCTC hoặc bài dẫn"
    ]
   },
   {
@@ -2463,6 +2512,37 @@
    ]
   },
   {
+   "id": "textile.inputs",
+   "tier": "C",
+   "status": "manual",
+   "title": "Đầu vào: lương tối thiểu vùng, biểu giá điện ngành sản xuất, CPI, thu nhập bình quân người lao động",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Theo ngày hiệu lực của nghị định/quyết định; CPI hằng tháng; thu nhập hằng năm",
+   "source": {
+    "name": "Chính phủ · Bộ Công Thương · EVN · Cục Thống kê (qua WiData) · báo cáo thường niên doanh nghiệp",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "file": "data/textile-inputs.js",
+    "blocks": [
+     "dm-49",
+     "dm-50",
+     "dm-51",
+     "dm-52"
+    ]
+   },
+   "how": "Sửa data/textile/inputs.json: thêm mốc lương/biểu giá điện theo ngày hiệu lực (kèm số văn bản, link, doc_checked), thêm tháng CPI (chuỗi chỉ số 2024 = 100, đối chiếu NSO), thêm năm thu nhập (mỗi chuỗi một định nghĩa). Rồi python scripts/build_textile_inputs.py.",
+   "gates": [
+    "Mức lương/biểu giá đọc từ văn bản gốc (doc_checked) hoặc ghi rõ nguồn thứ cấp",
+    "Không nội suy giữa các lần điều chỉnh",
+    "Không ghép chuỗi thu nhập khác định nghĩa",
+    "CPI tháng mới phải khớp bản công bố của NSO trước khi đưa vào"
+   ]
+  },
+  {
    "id": "textile.policy",
    "tier": "C",
    "title": "Lương tối thiểu, BHXH, thuế, EPR, yêu cầu xanh EU, phòng vệ thương mại sợi",
@@ -2482,7 +2562,6 @@
    "where": {
     "page": "Det-may/index.html",
     "blocks": [
-     "dm-14",
      "dm-15",
      "dm-16",
      "dm-18"
@@ -2492,6 +2571,36 @@
    "gates": [
     "Số hiệu + ngày hiệu lực",
     "Link văn bản gốc"
+   ]
+  },
+  {
+   "id": "textile.policy-tab",
+   "tier": "C",
+   "title": "Dệt may › Chính sách: thuế Mỹ (IEEPA, Mục 122, Mục 301), EVFTA, CBPG sợi polyester, lương – BHXH – hoàn thuế, lịch mốc đến 2031",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của USTR, Bộ Công Thương, Chính phủ; bản tin Vinatex"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "blocks": [
+     "dm-cs-01",
+     "dm-cs-02",
+     "dm-cs-03",
+     "dm-cs-04",
+     "dm-cs-05",
+     "dm-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/textile/policy-tab.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_textile_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
    ]
   },
   {
@@ -2753,7 +2862,6 @@
     "file": "data/port-corridors.js",
     "blocks": [
      "cg-60",
-     "cg-61",
      "cg-62",
      "cg-63",
      "cg-64",
@@ -2767,6 +2875,38 @@
     "Không cộng TEU với tấn, không đếm trùng phân kỳ"
    ]
   },
+ {
+  "id": "port.hah",
+  "tier": "C",
+  "title": "HAH: đội tàu, lịch bàn giao tàu mới, hợp đồng cho thuê, giá thuê tàu thị trường",
+  "schedule": {
+   "type": "monthly",
+   "at": "07:00",
+   "days": [
+    20
+   ]
+  },
+  "publication": "BCTN, bản tin IR, báo cáo CTCK HAH theo quý; thông báo bàn giao, tái ký theo sự kiện",
+  "source": {
+   "name": "Hải An (HAH), ACBS, TCBS, Rồng Việt, Linerlytica",
+   "url": "https://haiants.vn/"
+  },
+  "where": {
+   "page": "Cang-bien/index.html",
+   "file": "data/port-hah.js",
+   "blocks": [
+    "cg-76",
+    "cg-77",
+    "cg-78"
+   ]
+  },
+  "how": "Sửa đúng dòng trong data/port/hah/*.json (mỗi dòng có source_url; hợp đồng tái ký thêm dòng mới, không ghi đè), rồi chạy python scripts/build_port_hah.py.",
+  "gates": [
+   "Mỗi điểm dữ liệu có nguồn truy xuất được",
+   "Không suy diễn ngày hợp đồng, không gán giá thuê trung bình cho từng tàu",
+   "Không lẫn giá thuê tàu với cước vận tải"
+  ]
+ },
   {
    "id": "port.companies",
    "tier": "C",
@@ -3461,11 +3601,15 @@
    "where": {
     "page": "Van-tai-bien/index.html",
     "blocks": [
-     "vt-50",
-     "vt-51"
+     "vt-cs-01",
+     "vt-cs-02",
+     "vt-cs-03",
+     "vt-cs-04",
+     "vt-cs-05",
+     "vt-cs-06"
     ]
    },
-   "how": "Mở văn bản gốc hoặc hãng luật/P&I; cập nhật hai bảng và evidence.",
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/shipping/policy.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_shipping_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -3631,7 +3775,6 @@
     "blocks": [
      "th-20",
      "th-21",
-     "th-40",
      "th-42"
     ]
    },
@@ -3728,8 +3871,7 @@
      "th-05",
      "th-01",
      "th-04",
-     "th-90",
-     "th-41"
+     "th-90"
     ],
     "file": null
    },
@@ -3793,7 +3935,6 @@
      "th-16",
      "th-20",
      "th-21",
-     "th-40",
      "th-42"
     ]
    },
@@ -3981,12 +4122,18 @@
    },
    "where": {
     "page": "Xay-dung/index.html",
+    "file": "data/construction/policy.json → data/xd-policy.js",
     "blocks": [
      "xd-23",
-     "xd-50"
+     "xd-cs-01",
+     "xd-cs-02",
+     "xd-cs-03",
+     "xd-cs-04",
+     "xd-cs-05",
+     "xd-cs-06"
     ]
    },
-   "how": "Mở văn bản/thông cáo gốc; cập nhật bảng và evidence.",
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/construction/policy.json (3 nhóm, 6 module; vốn NSNN thực hiện lấy từ data/construction-public-data.json). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_construction_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -5623,10 +5770,7 @@
      "vt-gr-yoy",
      "vt-ov-eco",
      "vt-ov-exposure",
-     "vt-ov-models",
      "vt-ov-outlook",
-     "vt-pol-roadmap",
-     "vt-pol-spectrum",
      "vt-tw-bridge",
      "vt-tw-cotenant",
      "vt-tw-margin",
@@ -5735,7 +5879,6 @@
     "blocks": [
      "duoc-10",
      "duoc-11",
-     "duoc-12",
      "duoc-21"
     ]
    },
@@ -5745,6 +5888,119 @@
     "Thiếu nguồn thì để trống, không điền tay"
    ],
    "job": "refresh-data.yml (mỗi lượt refresh)"
+  },
+  {
+   "id": "pharma.market.monitor",
+   "tier": "A",
+   "title": "Pharmaceutical Market Monitor (Toàn ngành): nhập khẩu theo HS và nước, dân số già, chi tiêu y tế, IIP lũy kế, CPI y tế so cùng kỳ",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "NSO ngày 6 hằng tháng; Hải quan chậm ~2 tuần; World Bank và UN Comtrade theo năm",
+   "source": {
+    "name": "Cục Thống kê (NSO), Cục Hải quan, World Bank, UN Comtrade",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-market.js",
+    "blocks": [
+     "duoc-m-111",
+     "duoc-m-112",
+     "duoc-m-121",
+     "duoc-m-122",
+     "duoc-m-131",
+     "duoc-m-141",
+     "duoc-m-142",
+     "duoc-m-143",
+     "duoc-m-144",
+     "duoc-m-145",
+     "duoc-m-151"
+    ]
+   },
+   "how": "python3 scripts/fetch_nso.py && python3 scripts/fetch_customs.py && python3 scripts/fetch_pharma_market.py → build_pharma_market.py (chạy trong scripts/ci_public_feeds.sh)",
+   "gates": [
+    "Chỉ nguồn công khai gốc",
+    "Thiếu nguồn thì để trống, không nội suy",
+    "IIP là % so cùng kỳ, không tính YoY lần hai",
+    "Số chép tay (quy mô thị trường, kênh, BHYT) chỉ khi đã mở nguyên văn nguồn, lưu trong data/pharma/market/*.json"
+   ],
+   "job": "refresh-data (mỗi lượt refresh)"
+  },
+  {
+   "id": "pharma.care.monitor",
+   "tier": "A",
+   "title": "Nhà thuốc & dịch vụ y tế: số nhà thuốc, trung tâm tiêm chủng, doanh thu chuỗi, BHYT, vận hành và BCTC bệnh viện TNH",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "FRT, MWG, TNH theo quý (tháng sau quý); BHXH theo tháng/năm; World Bank theo năm; NSO theo quý",
+   "source": {
+    "name": "FRT, MWG, Mekong Capital, TNH, BHXH Việt Nam, Cục Thống kê (NSO), World Bank",
+    "url": "https://frt.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-care.js",
+    "blocks": [
+     "duoc-c-111",
+     "duoc-c-112",
+     "duoc-c-113",
+     "duoc-c-114",
+     "duoc-c-115",
+     "duoc-c-116",
+     "duoc-c-117",
+     "duoc-c-118",
+     "duoc-c-121",
+     "duoc-c-122",
+     "duoc-c-123",
+     "duoc-c-124",
+     "duoc-c-125",
+     "duoc-c-127",
+     "duoc-c-128",
+     "duoc-c-129",
+     "duoc-c-131",
+     "duoc-c-132",
+     "duoc-c-133",
+     "duoc-c-134",
+     "duoc-c-135",
+     "duoc-c-136",
+     "duoc-c-141",
+     "duoc-c-142",
+     "duoc-c-143",
+     "duoc-c-144",
+     "duoc-c-145",
+     "duoc-c-146",
+     "duoc-c-147",
+     "duoc-c-148",
+     "duoc-c-149",
+     "duoc-c-14b",
+     "duoc-c-14c",
+     "duoc-c-14d",
+     "duoc-c-14e",
+     "duoc-c-14f",
+     "duoc-c-14g",
+     "duoc-c-14h"
+    ]
+   },
+   "how": "Số công bố dạng văn bản: mở bài/báo cáo mới, thêm quan sát có trích nguyên văn vào data/pharma/care/*.json rồi chạy python scripts/build_pharma_care.py; World Bank: scripts/fetch_pharma_care.py; bảng giá vaccine VNVC: scripts/fetch_vaccine_prices.py (một snapshot mỗi lượt, chạy trong scripts/ci_public_feeds.sh)",
+   "gates": [
+    "Chỉ nguồn công khai gốc; mở trang/tài liệu và chép nguyên văn",
+    "Thiếu nguồn thì để trống, không nội suy, không điền số không kiểm chứng",
+    "Doanh thu quý của chuỗi chỉ tính từ hiệu hai mốc lũy kế do doanh nghiệp công bố",
+    "Chi phí BHYT là chi phí quỹ, không phải doanh thu bệnh viện; lượt khám không phải số người"
+   ],
+   "job": "refresh-data (mỗi lượt refresh)"
   },
   {
    "id": "pharma.public.valuation",
@@ -5795,8 +6051,7 @@
     "blocks": [
      "duoc-05",
      "duoc-13",
-     "duoc-20",
-     "duoc-22"
+     "duoc-20"
     ]
    },
    "how": "Mở bài/công bố mới; cập nhật bảng và window.PHARMA_DOCS trong Duoc/index.html; thêm evidence.",
@@ -5824,11 +6079,15 @@
    "where": {
     "page": "Duoc/index.html",
     "blocks": [
-     "duoc-06",
-     "duoc-50"
+     "duoc-cs-01",
+     "duoc-cs-02",
+     "duoc-cs-03",
+     "duoc-cs-04",
+     "duoc-cs-05",
+     "duoc-cs-06"
     ]
    },
-   "how": "Mở văn bản gốc; cập nhật bảng duoc-06, duoc-50 và evidence.",
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/pharma/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_pharma_policy.py (dừng nếu số trên chart không có trong đoạn trích evidence). Chart 1.2 và 2.1 tự tính từ data/pharma-financials.js và data/pharma-extra-data.js.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -6889,7 +7148,6 @@
     "blocks": [
      "duoc-10",
      "duoc-11",
-     "duoc-12",
      "duoc-21"
     ]
    },
@@ -7280,32 +7538,6 @@
    ]
   },
   {
-   "id": "livestock.sim",
-   "tier": "C",
-   "status": "manual",
-   "title": "Chăn nuôi: mô phỏng kinh tế một con heo (preset VCBS 11/05/2023)",
-   "schedule": {
-    "type": "none"
-   },
-   "publication": "Preset lịch sử; số hiện tại do người dùng nhập",
-   "source": {
-    "name": "VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023",
-    "url": "#cn-s1"
-   },
-   "where": {
-    "page": "Chan-nuoi/index.html",
-    "blocks": [
-     "cn-s1",
-     "cn-f2",
-     "cn-s2"
-    ]
-   },
-   "how": "Thêm preset trong Chan-nuoi/app/hog-dashboard.js (PRESETS) khi có giá cám, giá giống cùng kỳ có nguồn.",
-   "gates": [
-    "Ghi nguồn và cách tách số"
-   ]
-  },
-  {
    "id": "construction.backlog",
    "tier": "A",
    "title": "Ứng trước, phải thu ÷ doanh thu 10 mã nhà thầu",
@@ -7528,8 +7760,7 @@
     "blocks": [
      "bl-40",
      "bl-06",
-     "bl-07",
-     "bl-27"
+     "bl-07"
     ]
    },
    "how": "company-quarterly.json + build_sector_public.py (đọc data/raw/public/fao-fpma.json). · bl-06, bl-07 (Σ theo nhóm), bl-26 (biên gộp HAX, SVC), bl-27 (biên gộp PNJ cạnh SJC so cùng kỳ) tự tính trong Ban-le/app/retail-dashboard.js từ window.COMPANY_QUARTERLY; không nhập tay.",
@@ -7607,7 +7838,6 @@
      "bl-72",
      "bl-73",
      "bl-74",
-     "bl-77",
      "bl-81",
      "bl-82"
     ]
@@ -7996,11 +8226,7 @@
    "where": {
     "page": "O-to-xe-may/index.html",
     "file": "data/retail-public-data.js",
-    "blocks": [
-     "oto-10",
-     "oto-13",
-     "oto-14"
-    ]
+    "blocks": []
    },
    "how": "python3 scripts/fetch_nso.py && python3 scripts/fetch_customs.py && python3 scripts/fetch_sbv.py → build_sector_public.py (chạy trong refresh-data.yml) Trang Ô tô - Xe máy (O-to-xe-may/) dựng từ cùng nguồn qua O-to-xe-may/app/auto-config.js + pkg-dashboard.js.",
    "gates": [
@@ -8028,11 +8254,7 @@
    },
    "where": {
     "page": "O-to-xe-may/index.html",
-    "blocks": [
-     "oto-11",
-     "oto-12",
-     "oto-15"
-    ]
+    "blocks": []
    },
    "how": "Mở bài công bố mới; cập nhật bảng và chart chRetailMix, chStores trong Ban-le/app/retail-dashboard.js; thêm evidence. Trang Ô tô - Xe máy (O-to-xe-may/) dựng từ cùng nguồn qua O-to-xe-may/app/auto-config.js + pkg-dashboard.js.",
    "gates": [
@@ -8041,6 +8263,92 @@
    ],
    "watch": [
     "news.retail"
+   ]
+  },
+  {
+   "id": "auto.sales",
+   "tier": "C",
+   "title": "Ô tô: doanh số VAMA, Hyundai Thành Công, VinFast theo tháng; theo hãng, mẫu xe; nhập khẩu theo nước; truyền dẫn doanh nghiệp",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     12,
+     20
+    ]
+   },
+   "publication": "VAMA ~10–15 hằng tháng (báo chí dẫn); Thành Công ~5–12; VinFast ~5–10; Hải quan số tháng ~10–15",
+   "source": {
+    "name": "VAMA (báo cáo gốc), Tập đoàn Thành Công, VinFast, Cục Hải quan, WiData, dulieukinhte.com, GitHub sea-auto-market-data",
+    "url": "http://vama.org.vn/vn/bao-cao-ban-hang.html"
+   },
+   "where": {
+    "page": "O-to-xe-may/index.html",
+    "file": "data/auto-sales.js",
+    "blocks": [
+     "oto-101",
+     "oto-102",
+     "oto-103",
+     "oto-104",
+     "oto-105",
+     "oto-106",
+     "oto-107",
+     "oto-108",
+     "oto-109",
+     "oto-110",
+     "oto-113"
+    ]
+   },
+   "how": "python3 scripts/fetch_vama.py --pages 2 (báo cáo bán hàng VAMA gốc, http://vama.org.vn: thư bìa = toàn thị trường, Summary = thành viên) && python3 scripts/fetch_auto_sales.py (tc, dlkt, github) → báo chí chỉ lấp tháng thiếu (data/auto/sales/raw/press_*.csv) → python3 scripts/build_auto_sales.py → xem data/auto/sales/coverage.json.",
+   "gates": [
+    "Mỗi số có link nguồn và câu trích",
+    "Số làm tròn (hơn, gần, khoảng) không vào chuỗi chính",
+    "Không cộng trùng VAMA với Hyundai, VinFast",
+    "Thiếu là trống, không điền 0"
+   ]
+  },
+  {
+   "id": "auto.moto",
+   "tier": "C",
+   "title": "Xe máy: doanh số VAMM theo quý, Honda Việt Nam theo tháng, VinFast xe máy điện, sản xuất NSO, nhập khẩu, VEA",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     8,
+     20
+    ]
+   },
+   "publication": "VAMM ~10–15 tháng đầu quý sau; Honda Việt Nam ~5–10 hằng tháng; VinFast theo kết quả quý; NSO ngày 6; Hải quan ~10–15",
+   "source": {
+    "name": "VAMM, Honda Việt Nam, VinFast (IR, 6-K), NSO, Cục Hải quan (WiData), BCTC VEA",
+    "url": "https://vamm.vn/bao-cao-ban-hang/"
+   },
+   "where": {
+    "page": "O-to-xe-may/index.html",
+    "file": "data/moto.js",
+    "blocks": [
+     "oto-121",
+     "oto-122",
+     "oto-123",
+     "oto-124",
+     "oto-125",
+     "oto-126",
+     "oto-127",
+     "oto-128",
+     "oto-129",
+     "oto-130",
+     "oto-131",
+     "oto-132",
+     "oto-133"
+    ]
+   },
+   "how": "python3 scripts/fetch_motorcycle.py (vamm.vn sitemap + honda.com.vn, giữ dòng cũ khi lỗi) → số VinFast, báo chí Honda vào data/moto/raw/vinfast.csv, honda_press.csv (link + câu trích) → WiData nhập khẩu (92802) lưu nguyên văn vào data/raw/wi/moto → python3 scripts/build_motorcycle.py → xem data/moto/coverage.json.",
+   "gates": [
+    "Mỗi số có link nguồn",
+    "VAMM không gồm VinFast; VinFast Việt Nam và toàn cầu là hai chuỗi",
+    "Không chia quý ra tháng",
+    "Thiếu là trống, không điền 0"
    ]
   },
   {
@@ -8178,27 +8486,39 @@
   {
    "id": "pharma.dav-tenders",
    "tier": "A",
-   "title": "Trúng thầu thuốc Cục QLD theo mã, nhóm, nội/ngoại",
+   "title": "Pharmaceutical Tender Monitor: kết quả trúng thầu thuốc Cục QLD (tăng dần theo id, dựng tổng hợp, chỉ số giá)",
    "schedule": {
-    "type": "weekly",
-    "day": "mon",
-    "at": "07:30"
+    "type": "daily",
+    "at": "07:30",
+    "days": "mon-fri"
    },
-   "job": "python3 scripts/fetch_dav_tenders.py --page-size 5000 && python3 scripts/build_pharma_extra.py",
+   "job": "python3 scripts/fetch_dav_tenders.py && python3 scripts/build_dav_tender_data.py && python3 scripts/build_pharma_extra.py",
    "source": {
     "name": "Cục Quản lý Dược · công bố kết quả trúng thầu",
-    "url": "https://dichvucong.dav.gov.vn/congbotrungthau"
+    "url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index"
    },
    "where": {
     "page": "Duoc/index.html",
     "blocks": [
-     "duoc-14",
-     "duoc-15"
+     "duoc-t-311",
+     "duoc-t-312",
+     "duoc-t-313",
+     "duoc-t-314",
+     "duoc-t-315",
+     "duoc-t-321",
+     "duoc-t-331",
+     "duoc-t-332",
+     "duoc-t-341",
+     "duoc-t-351",
+     "duoc-t-361",
+     "duoc-gmp",
+     "duoc-gmp-origin",
+     "duoc-gmp-tender"
     ]
    },
    "gates": [
-    "Chỉ ghi khi tải ≥1 trang hợp lệ; lỗi giữ last-good",
-    "Trang skip≥100000 trả lỗi 05/11/2026: ghi coverage.complete=false"
+    "Lỗi nguồn thì giữ kho dòng cũ, ghi data/raw/public/dav-tenders/state.json (status=error); phân trang có lọc nhóm mới đọc sâu được",
+    "Chỉ nhận trang đúng schema (items, totalCount); dedupe theo id; dòng thành tiền 0 và dòng trùng bị bỏ khi dựng"
    ],
    "runner": "vn"
   },
@@ -8223,27 +8543,77 @@
    }
   },
   {
-   "id": "pharma.price-margin",
+   "id": "pharma.production.monthly",
+   "tier": "B",
+   "title": "Wi: nhập khẩu nguyên phụ liệu dược (tổng, Trung Quốc, Ấn Độ), nhập khẩu thuốc thành phẩm, IIP sản xuất thuốc (tháng, lũy kế)",
+   "wiBlocks": [
+    "production_trade",
+    "production_iip_ytd",
+    "production_recent"
+   ],
+   "wiContract": "data/pharma-wi-contract.json",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     15
+    ]
+   },
+   "publication": "NSO ngày 6 hằng tháng; Hải quan chi tiết mặt hàng và theo nước chậm ~2 tuần; WiData cập nhật sau công bố",
+   "source": {
+    "name": "WiData qua WiMCP (Hải quan, Cục Thống kê)",
+    "url": "https://widata.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-production.js",
+    "blocks": [
+     "duoc-p-api",
+     "duoc-p-origin",
+     "duoc-p-iip",
+     "duoc-p-drugs"
+    ]
+   },
+   "how": "Gọi lại đúng các lời gọi production_* trong data/pharma-wi-contract.json (lưu vào data/raw/wi/pharma/, đổi from_time của production_recent về đầu năm hoặc 3 tháng gần nhất), rồi python3 scripts/build_pharma_production.py. Chạy tăng dần: bản lưu mới ghi đè từng tháng, tháng cũ giữ nguyên.",
+   "gates": [
+    "Không chép tay số",
+    "Kim ngạch nhập khẩu không phải giá: không gọi là chi phí hay giá nguyên liệu",
+    "Cơ cấu theo nước: bỏ tháng có tổng các nước vượt tổng nhóm; số 9 tháng đối chiếu Trung Quốc ~76%, Ấn Độ ~12,7%",
+    "Wi không có chỉ số giá nhập khẩu nguyên liệu dược và chỉ số IIP mức tuyệt đối: chưa vẽ"
+   ]
+  },
+  {
+   "id": "pharma.production.financial",
    "tier": "A",
-   "title": "Chỉ số chi phí API (NPL nhập × tỷ giá), biên gộp quý",
+   "title": "Sản xuất dược: doanh thu, lợi nhuận gộp, cầu nối, chi phí, vốn lưu động, ROIC, dòng tiền (6 doanh nghiệp)",
    "schedule": {
     "type": "after",
     "items": [
-     "pharma.dav-tenders"
+     "pharma.industry-financials"
     ]
    },
    "where": {
     "page": "Duoc/index.html",
+    "file": "data/pharma-production.js",
     "blocks": [
-     "duoc-30",
-     "duoc-31"
+     "duoc-p-revenue",
+     "duoc-p-gross",
+     "duoc-p-bridge",
+     "duoc-p-opex",
+     "duoc-p-wc",
+     "duoc-p-roic",
+     "duoc-p-cash"
     ]
    },
-   "how": "Tự tính trong Duoc/app/pharma-dashboard.js từ PHARMA_PUBLIC và COMPANY_QUARTERLY",
+   "how": "python scripts/build_pharma_production.py sau scripts/build_pharma_financials.py; giao diện Duoc/app/pharma-production.js, phần tính Duoc/app/pharma-production-math.js (kiểm bằng tests/pharma-production.test.cjs)",
    "gates": [
-    "Không cập nhật BCTC trong đợt này"
+    "Số lấy từ data/pharma-financials.json, thiếu để null",
+    "Biên gộp tổng hợp = tổng lợi nhuận gộp ÷ tổng doanh thu cùng tập, không trung bình cộng biên",
+    "Cầu nối: ảnh hưởng doanh thu + ảnh hưởng biên = thay đổi lợi nhuận gộp, khớp tuyệt đối",
+    "Không có dòng chi phí nghiên cứu phát triển trong BCTC hợp nhất đã nạp: không vẽ"
    ],
-   "job": "Tự tính trong Duoc/app/pharma-dashboard.js từ PHARMA_PUBLIC và COMPANY_QUARTERLY"
+   "job": "Tự tính trong trình duyệt từ data/pharma-production.js"
   },
   {
    "id": "pharma.calendar",
@@ -8690,6 +9060,143 @@
    ]
   },
   {
+   "id": "steel.docs.hrc-monitor",
+   "tier": "C",
+   "title": "HRC Market Monitor: giá chào HPG/Formosa, HRC nhập khẩu CFR, bán HRC Hòa Phát, mốc AD20, nhập khẩu theo nước",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     10,
+     25
+    ],
+    "at": "13:00"
+   },
+   "publication": "HPG/Formosa chào giá ~đầu tháng; HPG CBTT sản lượng quý ~ngày 8–12 tháng đầu quý sau; Comtrade Việt Nam trễ nhiều năm",
+   "source": {
+    "name": "SteelOrbis, báo chí, báo cáo CTCK (WiData), Bộ Công Thương, UN Comtrade, WiData",
+    "url": "https://trav.gov.vn/"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-hrc-hpg",
+     "th-hrc-px",
+     "th-hrc-imp",
+     "th-hrc-uv",
+     "th-hrc-net",
+     "th-hrc-mirror",
+     "th-hrc-cn",
+     "th-hrc-uses"
+    ]
+   },
+   "how": "Thêm bản ghi mới (có URL + trích dẫn) vào data/steel/hrc/sources/*.json; nhập khẩu: chạy scripts/fetch_comtrade_vn_hrc.py khi Comtrade có năm mới, gọi lại 2 lời gọi WiData nước xuất khẩu (README); rồi PYTHONUTF8=1 python scripts/build_steel_hrc.py.",
+   "gates": [
+    "Mở trang gốc",
+    "Quote chứa số"
+   ]
+  },
+  {
+   "id": "steel.wi.china",
+   "tier": "C",
+   "title": "Thép Trung Quốc: số NBS, hải quan, worldsteel, BĐS, Việt Nam nhập từ TQ (WiData, tháng)",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     18,
+     25
+    ],
+    "at": "13:00"
+   },
+   "publication": "NBS ~ngày 15–17; hải quan TQ ~ngày 7–20; worldsteel ~ngày 22–25 tháng sau",
+   "source": {
+    "name": "WiData (NBS, GACC, worldsteel, Hải quan VN)",
+    "url": "https://widata.vn/"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-cn-01",
+     "th-cn-10",
+     "th-cn-11",
+     "th-cn-12",
+     "th-cn-13",
+     "th-cn-14",
+     "th-cn-15",
+     "th-cn-20",
+     "th-cn-21",
+     "th-cn-22",
+     "th-cn-25",
+     "th-cn-26",
+     "th-cn-27",
+     "th-cn-28",
+     "th-cn-29",
+     "th-cn-40",
+     "th-cn-41",
+     "th-cn-42",
+     "th-cn-43",
+     "th-cn-44",
+     "th-cn-45",
+     "th-cn-46",
+     "th-cn-50",
+     "th-cn-51",
+     "th-cn-52",
+     "th-cn-53",
+     "th-cn-54",
+     "th-cn-55",
+     "th-cn-56",
+     "th-cn-57"
+    ]
+   },
+   "how": "Gọi lại các lời gọi trong data/steel/china/wi-contract.json, lưu nguyên văn vào data/raw/wi/china-steel/, chạy scripts/build_china_steel.py; kiểm kỳ cuối mới, không có chuỗi rỗng.",
+   "gates": [
+    "Mở trang gốc",
+    "Kỳ cuối mới hơn bản cũ"
+   ]
+  },
+  {
+   "id": "steel.public.china",
+   "tier": "C",
+   "title": "Thép Trung Quốc: CISA 10 ngày (MacroDataHub) + hải quan TQ theo lượng (CI)",
+   "schedule": {
+    "type": "monthly",
+    "days": [
+     2,
+     12,
+     22
+    ],
+    "at": "13:00"
+   },
+   "publication": "CISA 10 ngày/lần; hải quan TQ bảng (13)(14) ~ngày 18–20 tháng sau",
+   "source": {
+    "name": "CISA qua MacroDataHub; Hải quan Trung Quốc (english.customs.gov.cn)",
+    "url": "http://english.customs.gov.cn/statics/report/monthly.html"
+   },
+   "where": {
+    "page": "Thep/index.html",
+    "blocks": [
+     "th-cn-02",
+     "th-cn-17",
+     "th-cn-18",
+     "th-cn-19",
+     "th-cn-23",
+     "th-cn-24",
+     "th-cn-30",
+     "th-cn-31",
+     "th-cn-58",
+     "th-cn-59",
+     "th-cn-60",
+     "th-cn-61",
+     "th-cn-62",
+     "th-cn-63"
+    ]
+   },
+   "how": "CI (scripts/ci_public_feeds.sh) chạy fetch_mdh_page_table.py (tích lũy CISA) + fetch_gacc_commodity.py (năm hiện tại) rồi build_china_steel.py; nếu CI lỗi thì chạy tay ba lệnh đó.",
+   "gates": [
+    "Mở trang gốc",
+    "Kỳ cuối mới hơn bản cũ"
+   ]
+  },
+  {
    "id": "steel.capacity-map",
    "tier": "C",
    "title": "bản đồ năng lực sản xuất thép: công suất theo nhà máy, sản phẩm, dự án",
@@ -8913,7 +9420,8 @@
      "cs-16",
      "cs-17",
      "cs-18",
-     "cs-19"
+     "cs-19",
+     "cs-03"
     ]
    },
    "how": "python3 scripts/fetch_rubber_markets.py && python3 scripts/fetch_rubber_comtrade.py && python3 scripts/fetch_rubber_financials.py && python3 scripts/build_rubber.py (chạy tay; chưa gắn vào refresh-data.yml)",
@@ -9018,7 +9526,8 @@
      "cs-53",
      "cs-54",
      "cs-55",
-     "cs-57"
+     "cs-57",
+     "cs-02"
     ]
    },
    "how": "Mở PDF scan, đọc từng trang (đơn vị, cột tháng/lũy kế), nhập vào data/rubber/dpr-monthly.json, ops.json có source_url + source_locator; rồi python3 scripts/build_rubber.py",
@@ -9149,9 +9658,9 @@
    ]
   },
   {
-   "id": "plastic.policy",
+   "id": "plastic.policy-tab",
    "tier": "C",
-   "title": "Nhựa: NĐ 08/2022, NĐ 05/2025 tái chế bao bì, NĐ 199/2025 thuế nhập hạt nhựa, tự vệ PET của Anh",
+   "title": "Nhựa › Chính sách: thuế nhập khẩu hạt PE, tái chế bao bì, túi ni lông và nhựa dùng một lần, đầu tư công, phòng vệ thương mại xuất khẩu",
    "schedule": {
     "type": "watch",
     "note": "Mốc: 01/12/2026 Anh tự vệ PET; 31/12/2030 dừng nhựa dùng một lần"
@@ -9164,10 +9673,105 @@
    "where": {
     "page": "Nhua/index.html",
     "blocks": [
-     "nh-52"
+     "nh-cs-01",
+     "nh-cs-02",
+     "nh-cs-03",
+     "nh-cs-04",
+     "nh-cs-05",
+     "nh-cs-06"
     ]
    },
-   "how": "Mở văn bản gốc; sửa mốc trong nhTimeline ở Nhua/app/plastic-config.js.",
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/plastic/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_plastic_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "auto.policy-tab",
+   "tier": "C",
+   "title": "Ô tô - Xe máy › Chính sách: thuế TTĐB (Luật 66/2025), lệ phí trước bạ xe điện (NĐ 202/2026), thuế nhập khẩu ASEAN, vùng phát thải thấp Hà Nội, khí thải ô tô",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 01/03/2027 NĐ 202/2026 hiệu lực; 01/01/2028 vành đai 1 Hà Nội"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Thư viện pháp luật",
+    "url": "https://thuvienphapluat.vn/"
+   },
+   "where": {
+    "page": "O-to-xe-may/index.html",
+    "blocks": [
+     "oto-cs-01",
+     "oto-cs-02",
+     "oto-cs-03",
+     "oto-cs-04",
+     "oto-cs-05",
+     "oto-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/auto/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_auto_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "vlxd.policy-tab",
+   "tier": "C",
+   "title": "Vật liệu xây dựng › Chính sách: thuế xuất khẩu clinker (NĐ 108/2025), CBAM với xi măng, giá điện 01/11/2026, nhiên liệu thay thế, cấp phép mỏ nhóm IV (Luật 54/2024), trần công suất Chiến lược VLXD (QĐ 1266)",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 31/12/2026 hết hạn thuế xuất khẩu clinker 5%; 30/09/2027 hạn nộp CBAM đầu tiên"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Thư viện pháp luật",
+    "url": "https://thuvienphapluat.vn/"
+   },
+   "where": {
+    "page": "Vat-lieu-xay-dung/index.html",
+    "blocks": [
+     "vlxd-cs-01",
+     "vlxd-cs-02",
+     "vlxd-cs-03",
+     "vlxd-cs-04",
+     "vlxd-cs-05",
+     "vlxd-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/vlxd/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_vlxd_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "caosu.policy-tab",
+   "tier": "C",
+   "title": "Cao su › Chính sách: tiền đất chuyển đổi sang KCN (GVR, PHR, DPR), EUDR, phân loại rủi ro, thị trường EU",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 30/12/2026 EUDR áp dụng với doanh nghiệp lớn, vừa; 30/6/2027 với doanh nghiệp nhỏ, siêu nhỏ"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "EUR-Lex",
+    "url": "https://eur-lex.europa.eu/"
+   },
+   "where": {
+    "page": "Cao-su/index.html",
+    "blocks": [
+     "cs-cs-01",
+     "cs-cs-02",
+     "cs-cs-03",
+     "cs-cs-04",
+     "cs-cs-05",
+     "cs-cs-06"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/rubber/policy.json (2 nhóm, 6 module); số đất, bồi thường lấy từ data/rubber/ops.json và map/land_conversion.json. Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_rubber_policy.py.",
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
@@ -9254,7 +9858,8 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation-data.js",
     "blocks": [
-     "hk-11",
+     "hk-d1",
+     "hk-d2",
      "hk-13",
      "hk-14",
      "hk-21",
@@ -9333,13 +9938,15 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation/observations.json",
     "blocks": [
-     "hk-10",
-     "hk-12",
-     "hk-15",
-     "hk-20",
      "hk-24",
      "hk-26",
-     "hk-50"
+     "hk-50",
+     "hk-d1",
+     "hk-d2",
+     "hk-d3",
+     "hk-d4",
+     "hk-d5",
+     "hk-d6"
     ]
    },
    "how": "Đọc bài mới trên caa.gov.vn (hoạt động ngành, báo cáo thống kê); thêm dòng vào data/aviation/observations.json (giữ dòng cũ, period_label theo kỳ), rồi python3 scripts/build_aviation_data.py.",
@@ -9366,7 +9973,6 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation/observations.json",
     "blocks": [
-     "hk-22",
      "hk-25",
      "hk-42",
      "hk-43",
@@ -9593,6 +10199,37 @@
     "Không chép tay số",
     "Ngày quan sát mới không lùi so với bản cũ",
     "Giữ nghĩa giá trị ngày cuối kỳ (không đổi sang bình quân)"
+   ]
+  },
+  {
+   "id": "chloralkali.policy",
+   "tier": "C",
+   "title": "Chính sách Xút – Clo: giá điện sản xuất (QĐ 2892/QĐ-BCT), hạn ngạch muối, DGC quặng apatit, thuế xuất khẩu P4 (NĐ 199/2025), Luật Hóa chất 69/2025/QH15",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: 01/01/2027 thuế xuất khẩu P4 lên 15%; lần điều chỉnh giá điện tiếp theo; thông tư hạn ngạch muối 2027; kết luận điều tra khai trường 25 của DGC"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Bộ Công Thương",
+    "url": "https://moit.gov.vn/"
+   },
+   "where": {
+    "page": "Xut-clo/index.html",
+    "file": "data/chloralkali/policy.json",
+    "blocks": [
+     "xc-cs-01",
+     "xc-cs-02",
+     "xc-cs-03",
+     "xc-cs-04",
+     "xc-cs-05",
+     "xc-cs-06"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/chloralkali/policy.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_chloralkali_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
    ]
   },
   {
@@ -10585,7 +11222,6 @@
      "nn-52",
      "nn-54",
      "nn-60",
-     "nn-61",
      "nn-62"
     ]
    },
@@ -10718,8 +11354,7 @@
     "file": "Nong-nghiep/app/agri-chain-data.js",
     "blocks": [
      "nn-06",
-     "nn-07",
-     "nn-70"
+     "nn-07"
     ]
    },
    "how": "Sửa Nong-nghiep/app/agri-chain-data.js (công đoạn, doanh nghiệp, tác động biến số; kiểm sàn/trạng thái mã qua VNDirect /v4/stocks) và HYP, chính sách trong Nong-nghiep/app/agri.js khi người dùng yêu cầu",
@@ -10992,6 +11627,305 @@
    "gates": [
     "Chỉ số kiểm chứng được, có nguồn từng quan sát; thiếu để trống, không nội suy",
     "Sửa JSON nguồn rồi chạy script dựng; test kiểm file JS khớp"
+   ]
+  },
+  {
+   "id": "oil.policy",
+   "tier": "C",
+   "title": "Tab Chính sách Dầu khí: ưu đãi nhà thầu Luật Dầu khí, tiến độ khí Lô B – Cá Voi Xanh, sản lượng hợp đồng tối thiểu điện LNG, điều hành giá, E10, thuế xăng dầu",
+   "schedule": {
+    "type": "weekly",
+    "day": "mon",
+    "at": "07:00"
+   },
+   "publication": "Theo công bố của Quốc hội, Chính phủ, Bộ Công Thương, Bộ Tài chính; giá bán lẻ Petrolimex điều chỉnh hằng tuần (thứ Năm)",
+   "source": {
+    "name": "Bộ Công Thương, Bộ Tài chính, Petrolimex",
+    "url": "https://moit.gov.vn/"
+   },
+   "where": {
+    "page": "Dau-khi/index.html",
+    "blocks": [
+     "dk-cs-01",
+     "dk-cs-02",
+     "dk-cs-03",
+     "dk-cs-04",
+     "dk-cs-05",
+     "dk-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab nằm ở data/oil/policy.json (2 nhóm, 6 module: câu hỏi, insight, chart, chip tác động, giải thích, căn cứ, nguồn). Văn bản mới: (1) mở văn bản gốc; (2) sửa dữ liệu chart của module liên quan (bậc thuế, mốc, hộp sản lượng), sửa insight cho khớp số; (3) cập nhật as_of; (4) chạy python scripts/build_oil_policy.py. Mục 2.1 và 2.2 tự vẽ từ chuỗi giá bán lẻ và giá Singapore của dữ liệu ngày. Giao diện Dau-khi/app/oil-policy.js không cần sửa.",
+   "gates": [
+    "Số hiệu văn bản, ngày ban hành, ngày hiệu lực đúng văn bản gốc",
+    "Dự thảo ghi rõ là chưa áp dụng",
+    "python scripts/build_oil_policy.py chạy không lỗi"
+   ],
+   "watch": [],
+   "status": "manual",
+   "manual": "Chính sách: cập nhật khi có văn bản mới hoặc khi người dùng nhắn"
+  },
+  {
+   "id": "livestock.policy-tab",
+   "tier": "C",
+   "title": "Chăn nuôi › Chính sách: thuế ngô, khô đậu, GTGT thức ăn, dịch tả heo châu Phi, thịt nhập khẩu, giết mổ TP.HCM",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của Chính phủ, Bộ Nông nghiệp và Môi trường, số liệu Hải quan, Thống kê"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Chan-nuoi/index.html",
+    "blocks": [
+     "cn-cs-01",
+     "cn-cs-02",
+     "cn-cs-03",
+     "cn-cs-04",
+     "cn-cs-05",
+     "cn-cs-06",
+     "cn-cs-07"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/livestock/policy.json (3 nhóm, 7 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_livestock_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "livestock.costmix",
+   "tier": "C",
+   "status": "manual",
+   "title": "Chăn nuôi: cơ cấu chi phí nuôi một con heo (VCBS 11/05/2023, số lịch sử)",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Số lịch sử; chỉ thêm kỳ mới khi có nguồn công bố giá cám, giá giống cùng kỳ",
+   "source": {
+    "name": "VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023, tr. 5",
+    "url": "#rf-q-feed-cost"
+   },
+   "where": {
+    "page": "Chan-nuoi/index.html",
+    "blocks": [
+     "cn-f2"
+    ]
+   },
+   "how": "Thêm cột kỳ mới trong costMix() của Chan-nuoi/app/hog-dashboard.js khi có nguồn.",
+   "gates": [
+    "Ghi nguồn và kỳ"
+   ]
+  },
+  {
+   "id": "livestock.footprint",
+   "tier": "C",
+   "status": "manual",
+   "title": "Chăn nuôi: phạm vi tham gia chuỗi giá trị của doanh nghiệp niêm yết (DBC, BAF, HPA, HAG, MML)",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Báo cáo thường niên, BCTC, báo cáo phân tích; cập nhật khi doanh nghiệp công bố báo cáo mới",
+   "source": {
+    "name": "Tài liệu doanh nghiệp (từng ô ghi tài liệu, ngày)",
+    "url": "#rf-q-co"
+   },
+   "where": {
+    "page": "Chan-nuoi/index.html",
+    "file": "data/livestock/footprint.json",
+    "blocks": [
+     "cn-01"
+    ]
+   },
+   "how": "Sửa data/livestock/footprint.json (trạng thái direct/subsidiary/affiliate/none/unverified + tài liệu), chạy scripts/build_livestock_public.py.",
+   "gates": [
+    "Mỗi ô có tài liệu đã đọc",
+    "Không mặc định chuỗi 3F",
+    "Ô chưa xác minh để unverified"
+   ]
+  },
+  {
+   "id": "aviation.policy-tab",
+   "tier": "C",
+   "title": "Hàng không › Chính sách: thuế nhiên liệu bay, phụ thu, Long Thành (lộ trình, giá dịch vụ), điều hành giá vé Tết, miễn thị thực",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của Chính phủ, Bộ Xây dựng, Cục Hàng không; số liệu Cục Thống kê"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Hang-khong/index.html",
+    "blocks": [
+     "hk-cs-01",
+     "hk-cs-02",
+     "hk-cs-03",
+     "hk-cs-04",
+     "hk-cs-05",
+     "hk-cs-06"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab Chính sách nằm ở data/aviation/policy.json (3 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_aviation_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "agri.policy-tab",
+   "tier": "C",
+   "title": "Nông nghiệp › Chính sách: miễn thuế đất, tín dụng không tài sản bảo đảm, Đề án 1 triệu ha lúa, thuế nhập gạo Philippines, chuyển thị trường gạo, EUDR",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo văn bản mới của Quốc hội, Chính phủ, Bộ Nông nghiệp và Môi trường, EU; số liệu Hải quan"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ; Bộ Nông nghiệp và Môi trường; EUR-Lex",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Nong-nghiep/index.html",
+    "file": "Nong-nghiep/app/agri-policy.js",
+    "blocks": [
+     "nn-cs-11",
+     "nn-cs-12",
+     "nn-cs-13",
+     "nn-cs-21",
+     "nn-cs-22",
+     "nn-cs-31",
+     "nn-cs-32"
+    ]
+   },
+   "how": "Mọi số và câu chữ của tab nằm ở data/agri/policy.json (3 nhóm, 7 module). Văn bản mới: mở văn bản gốc, sửa module liên quan, cập nhật as_of, chạy python scripts/build_agri_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "port.policy-tab",
+   "tier": "C",
+   "title": "Cảng & kho bãi › Chính sách: quy hoạch 2030, cảng Cần Giờ, Bộ luật Hàng hải sửa đổi, khung giá bốc dỡ, phí hạ tầng TP.HCM",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: Quốc hội thông qua Bộ luật Hàng hải và Đường thủy dự kiến kỳ họp 5/2027; miễn phí hạ tầng TP.HCM đến 30/06/2029"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Cổng văn bản Chính phủ",
+    "url": "https://vanban.chinhphu.vn/"
+   },
+   "where": {
+    "page": "Cang-bien/index.html",
+    "blocks": [
+     "cg-cs-01",
+     "cg-cs-02",
+     "cg-cs-03",
+     "cg-cs-04",
+     "cg-cs-05"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/port/policy.json (2 nhóm, 5 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_port_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "shrimp.policy-tab",
+   "tier": "C",
+   "title": "Tôm › Chính sách: CBPG A-552-802 theo kỳ rà soát và doanh nghiệp, CVD, thuế đối ứng/Mục 122/Mục 301 so Ấn Độ, Indonesia, Ecuador, EVFTA, CPTPP",
+   "schedule": {
+    "type": "watch",
+    "note": "Mốc: kết quả sơ bộ kỳ rà soát 2025–2026 (dự kiến 2027); 01/08/2027 EVFTA về 0% với tôm chế biến"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Federal Register",
+    "url": "https://www.federalregister.gov/"
+   },
+   "where": {
+    "page": "Tom/index.html",
+    "blocks": [
+     "ts-cs-01",
+     "ts-cs-02",
+     "ts-cs-03",
+     "ts-cs-04",
+     "ts-cs-05",
+     "ts-cs-06"
+    ]
+   },
+   "how": "Mọi số của tab Chính sách nằm ở data/shrimp/policy.json (3 nhóm, 6 module). Kết quả rà soát mới: mở văn bản Federal Register, thêm kỳ vào ad_periods/ad_exporters, chạy python scripts/build_shrimp_policy.py.",
+   "gates": [
+    "Mở văn bản Federal Register",
+    "Ghi rõ sơ bộ hay cuối cùng, kỳ rà soát"
+   ]
+  },
+  {
+   "id": "telecom.policy",
+   "tier": "C",
+   "title": "Viễn thông · Chính sách: đấu giá tần số 5G/700/900 MHz, tắt 2G, Luật Viễn thông 2023 và trung tâm dữ liệu, Nghị quyết 57, Starlink thí điểm",
+   "schedule": {
+    "type": "watch",
+    "note": "Theo sự kiện: đấu giá tần số mới, hướng dẫn Luật Viễn thông, kết quả thí điểm Starlink (hạn 01/01/2031)"
+   },
+   "publication": "Theo sự kiện",
+   "source": {
+    "name": "Bộ Khoa học và Công nghệ (Cục Viễn thông, Cục Tần số vô tuyến điện)",
+    "url": "https://mst.gov.vn/"
+   },
+   "where": {
+    "page": "Vien-thong/index.html",
+    "blocks": [
+     "tl-cs-01",
+     "tl-cs-02",
+     "tl-cs-03",
+     "tl-cs-04",
+     "tl-cs-05",
+     "tl-cs-06"
+    ]
+   },
+   "how": "Số và câu chữ của tab Chính sách nằm ở data/telecom/cs.json (2 nhóm, 6 module). Văn bản mới: mở văn bản gốc, sửa module, cập nhật as_of, chạy python scripts/build_telecom_policy.py.",
+   "gates": [
+    "Mở văn bản gốc",
+    "Ghi ngày hiệu lực"
+   ]
+  },
+  {
+   "id": "aviation.domshare",
+   "tier": "C",
+   "title": "Hàng không: thị phần nội địa theo hãng (báo cáo thường niên Vietjet, Vietnam Airlines; số CAAV)",
+   "schedule": {
+    "type": "monthly",
+    "at": "09:00",
+    "days": [
+     28
+    ]
+   },
+   "publication": "Báo cáo thường niên Vietjet, Vietnam Airlines công bố tháng 4–5 hằng năm; Cục Hàng không đăng báo cáo tổng kết cuối năm và báo cáo thị phần tháng",
+   "source": {
+    "name": "BCTN Vietjet, BCTN Vietnam Airlines, Cục Hàng không Việt Nam",
+    "url": "https://ir.vietjetair.com/Home/Menu/bao-cao-thuong-nien"
+   },
+   "where": {
+    "page": "Hang-khong/index.html",
+    "file": "data/aviation/observations.json",
+    "blocks": [
+     "hk-22"
+    ]
+   },
+   "how": "Đọc bảng/biểu đồ thị phần trong BCTN mới (ghi trang PDF), thêm dòng metric dom_share (và dom_share_vna_group) vào data/aviation/observations.json kèm source_page, coverage, note; rồi python3 scripts/build_aviation_data.py (sinh data/aviation/domestic-share.csv).",
+   "gates": [
+    "Ghi số trang tài liệu gốc",
+    "Không gán nguồn CAAV khi chỉ có báo cáo doanh nghiệp dẫn lại",
+    "Ô không có số để trống, không điền 0",
+    "Tổng thị phần mỗi kỳ xấp xỉ 100%"
    ]
   }
  ]

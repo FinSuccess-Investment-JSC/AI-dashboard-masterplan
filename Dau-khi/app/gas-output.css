@@ -1,0 +1,6 @@
+/* Dầu khí › Khí & LNG › ĐẦU RA (04/12/2026) — dùng lại lớp .rf-* của app/oil-refinery.css; chỉ thêm phần riêng. */
+.go-kpi{position:relative}.go-spark{margin-top:4px;display:block}
+.go-kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.go-events{margin:10px 0 2px;padding:10px 12px;border:1px solid #E6E9F2;border-radius:10px;background:#FAFBFE;font-size:12.5px;line-height:1.5;color:#3B4256}
+.go-events b{display:block;color:#1F2A5C;margin-bottom:4px;font-size:13px}.go-events div{margin:3px 0}.go-events i{font-style:normal;font-weight:700;color:#2938A8;margin-right:6px}
+:root[data-theme=dark] .go-events{background:#141A36;border-color:#2B3358;color:#C4C9E2}

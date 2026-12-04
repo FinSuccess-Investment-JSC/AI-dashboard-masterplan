@@ -1,7 +1,7 @@
 /* Cảng & kho bãi · Tổng quan ngành › 01 Cụm cảng: sơ đồ hành lang luồng sông (30/11/2026, prompt "Port Corridor Visualization").
    Dữ liệu: window.PORT_CORRIDORS (data/port-corridors.js, dựng bởi scripts/build_port_corridors.py từ data/port/corridors/<cụm>.json
    + data/port/corridor-layout.json). Tọa độ địa lý (lat/lon) nằm trong dataset; tọa độ sơ đồ nằm riêng trong layout.
-   Thẻ (data-block-id) cg-60 sơ đồ · cg-61 thị phần · cg-62 công suất vs sản lượng · cg-63 dịch chuyển thị phần · cg-64 công suất mới
+   Thẻ (data-block-id) cg-60 sơ đồ · cg-62 công suất vs sản lượng · cg-63 dịch chuyển thị phần · cg-64 công suất mới
    · cg-65 lợi ích kinh tế mã niêm yết · cg-66 bảng so sánh. Mọi thẻ đổi theo cụm đang chọn; thẻ không có dữ liệu ở cụm thì ẩn cả câu hỏi.
    Quy tắc: không tự tạo số; trường null không hiện; không cộng TEU với tấn; thị phần chỉ tính khi có tổng cụm cùng kỳ, cùng loại hàng;
    lợi ích kinh tế = công suất/sản lượng × tỷ lệ sở hữu kinh tế, không cộng chéo giữa các mã. */
@@ -99,7 +99,7 @@ const sg = v => (v > 0 ? '+' : '') + nf(v, 1) + '%';
 /* ---------- khung ---------- */
 const H = {};
 function setup() {
-  ['cg-60', 'cg-61', 'cg-62', 'cg-64', 'cg-65', 'cg-66'].forEach(b => H[b] = $(`[data-block-id="${b}"]`));
+  ['cg-60', 'cg-62', 'cg-64', 'cg-65', 'cg-66'].forEach(b => H[b] = $(`[data-block-id="${b}"]`));
   const m = H['cg-60'];
   m.innerHTML = `<div class="pc-top"><div class="pc-cl" role="tablist" aria-label="Cụm cảng">${ORDER.filter(k => D.clusters[k]).map(k => `<button type="button" role="tab" data-cl="${k}">${CL_NAME[k]}</button>`).join('')}</div>
     <div class="pc-filters"><label>Doanh nghiệp<select data-f="tk"></select></label><label>Loại hàng<select data-f="cargo"><option value="">Tất cả</option>${Object.entries(CARGO).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></label>
@@ -363,22 +363,13 @@ function card(b, title, sub, body, urls) {
 const CN = () => CL_NAME[S.cl];
 // Câu hỏi bị ẩn ở cụm đang chọn (thẻ không có dữ liệu) thì các câu sau đánh số lại liên tục (01/12/2026, không để khoảng trống số mục).
 function renum() {
-  const ps = ['cg-60', 'cg-61', 'cg-62', 'cg-64', 'cg-65', 'cg-66'].map(b => H[b]?.closest('.pp-panel')).filter((p, i, a) => p && a.indexOf(p) === i);
+  const ps = ['cg-60', 'cg-62', 'cg-64', 'cg-65', 'cg-66'].map(b => H[b]?.closest('.pp-panel')).filter((p, i, a) => p && a.indexOf(p) === i);
   const head = ps[0]?.querySelector('.pp-num'), base = head && (head.dataset.base || head.textContent).split('.')[0]; if (!base) return;
   let n = 0; ps.forEach(p => { const s = p.querySelector('.pp-num'); if (!s) return; s.dataset.base = s.dataset.base || s.textContent; if (!p.hidden) s.textContent = base + '.' + (++n); });
   dispatchEvent(new Event('pv:toc'));
 }
 function charts() {
   const P = curP(), tot = clusterTotal(), terms = T().filter(match);
-  // 1. Thị phần theo cảng (cùng kỳ, cùng đơn vị với tổng cụm)
-  if (tot && (fin(tot.teu) || fin(tot.ton))) {
-    const u = fin(tot.teu) ? 'teu' : 'ton', rs = units().map(t => [t, thrOf(t.id)]).filter(([, r]) => r && fin(r[u])).sort((a, b) => b[1][u] - a[1][u]);
-    const sum = rs.reduce((s, x) => s + x[1][u], 0), rest = tot[u] - sum;
-    if (rs.length && sum <= tot[u] * 1.02) { const cats = rs.map(([t]) => t.short || t.name), vals = rs.map(([, r]) => r[u] / tot[u] * 100); if (rest > tot[u] * 0.005) { cats.push('Cảng khác trong cụm'); vals.push(rest / tot[u] * 100); }
-      card('cg-61', `Thị phần sản lượng ${u === 'teu' ? 'container' : 'hàng hóa'} theo cảng · ${CN()} · ${tot.period}`, `% tổng ${u === 'teu' ? 'TEU' : 'tấn'} qua cụm`,
-        {native: 'hbar', categories: cats, series: [{name: 'Thị phần', color: '#2938A8', values: vals}], unit: '%', digits: 1, labels: true, aria: 'Thị phần theo cảng'}, [tot.src, ...rs.map(([, r]) => r.src)]); }
-    else card('cg-61');
-  } else card('cg-61');
   // 2. Công suất vs sản lượng
   { const rs = units().filter(match).filter(t => isCont(t) && t.status === 'operating' && fin(t.cap_teu)).map(t => [t, thrOf(t.id)]).filter(([, r]) => r && fin(r.teu));
     if (rs.length && P) { const k = P.mo / 12; rs.sort((a, b) => b[0].cap_teu - a[0].cap_teu);
@@ -414,9 +405,10 @@ function charts() {
 }
 
 /* ---------- bảng so sánh ---------- */
+// Bảng so sánh chỉ liệt kê cảng (ICD, kho xem trên sơ đồ).
 function table() {
   const h = H['cg-66']; if (!h) return;
-  const rs = units().filter(match).map(t => { const c = capOf(t), r = thrOf(t.id); return {t, cap: c ? c[0] : null, cu: c ? c[1] : '', thr: r ? (fin(r.teu) ? r.teu : r.ton) : null, tu: r ? (fin(r.teu) ? 'TEU' : 'tấn') : '', yoy: yoyOf(t.id), share: shareOf(t), util: utilOf(t), depth: t.berth_depth_m, dwt: t.max_dwt}; });
+  const rs = units().filter(match).filter(t => t.zone !== 'icd' && t.zone !== 'wh').map(t => { const c = capOf(t), r = thrOf(t.id); return {t, cap: c ? c[0] : null, cu: c ? c[1] : '', thr: r ? (fin(r.teu) ? r.teu : r.ton) : null, tu: r ? (fin(r.teu) ? 'TEU' : 'tấn') : '', yoy: yoyOf(t.id), share: shareOf(t), util: utilOf(t), depth: t.berth_depth_m, dwt: t.max_dwt}; });
   if (!rs.length) { card('cg-66'); return; }
   const [k, d] = S.sort, ug = r => (k === 'cap' ? r.cu : k === 'thr' ? r.tu : 'TEU') === 'TEU' ? 0 : 1;  // TEU và tấn không so chung: nhóm TEU trước
   rs.sort((a, b) => { if (fin(a[k]) && fin(b[k]) && ug(a) !== ug(b)) return ug(a) - ug(b); const x = a[k], y = b[k]; if (!fin(x) && !fin(y)) return (a.t.upstream_order || 0) - (b.t.upstream_order || 0); if (!fin(x)) return 1; if (!fin(y)) return -1; return (x - y) * d; });
@@ -432,4 +424,6 @@ function table() {
 function boot() { if (boot.done) return; boot.done = true; setup(); draw(); }
 if (window.SectorBoot) SectorBoot.add(1650, boot); else document.addEventListener('DOMContentLoaded', boot);
 window.addEventListener('port:frame', () => { if (!boot.done) boot(); });
+// Bấm mã ở dải doanh nghiệp niêm yết (port-anatomy.js): lọc tài sản của mã trên sơ đồ cụm cảng, không cuộn trang.
+window.addEventListener('port:ticker', e => { if (!boot.done) return; const tk = e.detail || ''; S.tk = tk && tickers().includes(tk) ? tk : ''; S.sel = null; draw(); });
 })();

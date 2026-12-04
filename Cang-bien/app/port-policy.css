@@ -1,0 +1,85 @@
+/* Cảng & kho bãi · Bức tranh ngành › 06 Chính sách (02/12/2026). Chép có chủ đích khuôn Dien/app/power-policy.css (tiền tố cgp-):
+   cột trái mục lục module · thẻ module (câu hỏi, nhận định, hình, chip, phần gập). Màu brand navy/teal/xám; chế độ tối; vừa 390px. */
+#port-policy-root,.cgp-tabpane{--cgp-card:#fff;--cgp-line:#E3E7F2;--cgp-ink:#1F2A5C;--cgp-ink2:#3B4256;--cgp-muted:#6B7392;--cgp-soft:#F3F5FC;--cgp-navy:#1D2678;--cgp-blue:#2938A8;--cgp-teal:#59C5C8}
+.cgp-tabpane{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.cgp-mods{min-width:0;display:flex;flex-direction:column;gap:14px}
+.cgp-toc{position:sticky;top:calc(var(--of-top,0px) + 56px);padding:12px;border:1px solid var(--cgp-line);border-radius:12px;background:var(--cgp-card);max-height:calc(100vh - 140px);overflow:auto}
+.cgp-toc-q{margin:0 0 8px;font-size:12px;line-height:1.45;color:var(--cgp-muted)}
+.cgp-toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cgp-toc a{display:flex;gap:6px;padding:6px 8px;border-radius:8px;font-size:12.5px;color:var(--cgp-ink2);text-decoration:none;line-height:1.35}
+.cgp-toc a span{flex:0 0 auto;font-weight:700;color:var(--cgp-blue);font-size:11.5px}
+.cgp-toc a:hover{background:var(--cgp-soft)}
+.cgp-toc a.active{background:#E3F5F5;font-weight:700;color:var(--cgp-ink)}
+.cgp-module{background:var(--cgp-card);border:1px solid var(--cgp-line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,64,.04);min-width:0;scroll-margin-top:calc(var(--of-top,0px) + 64px)}
+.cgp-mh{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px}
+.cgp-code{display:inline-block;padding:1px 7px;border-radius:6px;background:var(--cgp-soft);color:var(--cgp-blue);font-size:11px;font-weight:700}
+html body .cgp-module h3.cgp-title{margin:0;flex:1 1 300px;font:700 16px/1.35 Inter,system-ui,sans-serif;color:var(--cgp-ink)}
+.cgp-badge{padding:1px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.cgp-badge.st-on{background:#E6F4EE;color:#1f7a4d}.cgp-badge.st-issued{background:#E8ECFA;color:#2938A8}.cgp-badge.st-draft{background:#FFF6DB;color:#8a6100}
+html body .cgp-module p.cgp-concl{margin:8px 0 12px;padding:9px 12px;border-left:3px solid var(--cgp-blue);background:var(--cgp-soft);border-radius:0 8px 8px 0;font-size:13.5px!important;line-height:1.5!important;font-weight:600;color:var(--cgp-ink)!important}
+.cgp-vis{min-width:0;margin:0;padding:0;border:0}
+html body .cgp-vis .chart-title{font-size:13.5px!important;margin:0 0 2px}
+.cgp-viz{min-width:0;width:100%}
+.cgp-svg{display:block;width:100%;max-width:100%;height:auto;overflow:visible}
+.cgp-svg .lb{font:500 12px Inter,system-ui,sans-serif;fill:#3B4256}
+.cgp-svg .vl{font:700 12px Inter,system-ui,sans-serif}
+.cgp-svg .ax{font:400 11px Inter,system-ui,sans-serif;fill:#6B7392}
+.cgp-svg .cgp-axs{font-size:10px}
+.cgp-svg .gl{stroke:#E3E7F2;stroke-width:1}
+.cgp-svg .cgp-act{stroke:#1F2A5C;stroke-width:3}
+.cgp-svg .cgp-actl{font:700 11.5px Inter,system-ui,sans-serif;fill:#1F2A5C}
+.cgp-svg .cgp-need{stroke:#861C52;stroke-width:1.5;stroke-dasharray:4 3}
+.cgp-svg .cgp-needl{font:700 11px Inter,system-ui,sans-serif;fill:#861C52}
+.cgp-svg .cgp-split{stroke:#B8BED3;stroke-dasharray:3 3}
+.cgp-svg .cgp-br{fill:none;stroke:#1D2678;stroke-width:1.2}.cgp-svg .cgp-br.t{stroke:#16898c}
+.cgp-svg .cgp-brl{font:700 11.5px Inter,system-ui,sans-serif}
+.cgp-src{text-align:right;margin-top:6px!important}
+.cgp-legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:11.5px;color:var(--cgp-muted);margin-top:6px}
+.cgp-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.cgp-legend i.k-act{width:3px;height:12px;border-radius:0;background:#1F2A5C}
+.cgp-legend i.k-hatch{background:repeating-linear-gradient(45deg,#59C5C8 0 2px,transparent 2px 5px);border:1px solid #59C5C8}
+.cgp-ctl{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}
+.cgp-ctl button{font:500 12px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;border:1px solid var(--cgp-line);background:var(--cgp-card);color:var(--cgp-ink2);cursor:pointer}
+.cgp-ctl button[aria-pressed=true]{background:#E8ECFB;border-color:#2938A8;color:#1D2678;font-weight:700}
+.cgp-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.cgp-h5{font-size:12px;font-weight:700;color:var(--cgp-ink2);margin:2px 0 8px}
+.cgp-own{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px}
+.cgp-own i{display:flex;align-items:center;justify-content:center;min-width:0;font-style:normal}
+.cgp-own b{color:#fff;font-size:12.5px}
+.cgp-note-k{font-size:12px;color:var(--cgp-muted);margin-top:8px;line-height:1.5}
+.cgp-note-k b{color:var(--cgp-ink)}
+.cgp-tl{list-style:none;margin:14px 0 0;padding:14px 0 0;display:flex;gap:10px;position:relative;border-top:1px dashed var(--cgp-line)}
+.cgp-tl li{flex:1 1 0;min-width:0;position:relative;padding-left:16px;font-size:12px;line-height:1.4;color:var(--cgp-ink2)}
+.cgp-tl li::before{content:"";position:absolute;left:0;top:3px;width:9px;height:9px;border-radius:50%;background:var(--cgp-blue)}
+.cgp-tl li.next::before{background:#fff;border:2px solid #861C52;width:7px;height:7px}
+.cgp-tl li b{display:block;color:var(--cgp-ink);font-size:12px}
+.cgp-tl li.next b{color:#861C52}
+.cgp-foot{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:12px;padding-top:10px;border-top:1px solid var(--cgp-line)}
+.cgp-fk{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--cgp-muted);margin-right:2px}
+.cgp-sep{width:1px;height:16px;background:var(--cgp-line);margin:0 4px}
+.cgp-dc{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;border:1px solid var(--cgp-line);background:#fff;font-size:11.5px;font-weight:600;color:var(--cgp-ink2);cursor:help}
+.cgp-dc b{font-size:10px}
+.cgp-dc.d-up{border-color:#cfe7da;background:#F1F8F4}.cgp-dc.d-up b{color:#1f7a4d}
+.cgp-dc.d-down{border-color:#f1d0cc;background:#FDF3F2}.cgp-dc.d-down b{color:#b8443a}
+.cgp-dc.d-flat b{color:#4354B7}
+.cgp-chan{padding:2px 8px;border-radius:999px;background:#F3E8EF;color:#861C52;font-size:11px;font-weight:700}
+.cgp-chip{padding:2px 8px;border-radius:6px;background:var(--cgp-navy);color:#fff;font-size:11.5px;font-weight:700}
+.cgp-detail{margin-top:10px}
+.cgp-detail .research-detail{display:flex;flex-direction:column;gap:8px;padding-bottom:10px}
+.cgp-detail .research-detail p{margin:0}
+.cgp-who p{margin:0 0 6px!important}
+.cgp-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:0;font-size:13px}
+.cgp-kv dt{font-weight:700;color:var(--cgp-ink)}.cgp-kv dd{margin:0;color:var(--cgp-ink2)}
+.cgp-srcs{font-size:12px!important;color:var(--cgp-muted)!important}
+@media (max-width:1100px){.cgp-tabpane{grid-template-columns:minmax(0,1fr)}.cgp-toc{position:static;max-height:none}.cgp-toc ol{flex-direction:row;flex-wrap:wrap;gap:6px}.cgp-toc-q{display:none}.cgp-toc a{border:1px solid var(--cgp-line);padding:4px 8px}}
+@media (max-width:760px){.cgp-two{grid-template-columns:minmax(0,1fr);gap:14px}.cgp-tl{flex-direction:column;gap:8px}}
+@media (max-width:640px){.cgp-module{padding:14px;border-radius:12px}.cgp-kv{grid-template-columns:minmax(0,1fr)}.cgp-kv dd{margin-bottom:4px}.cgp-sep{display:none}}
+/* Chế độ tối */
+:root[data-theme=dark] :is(#port-policy-root,.cgp-tabpane){--cgp-card:#161616;--cgp-line:#2A2A2A;--cgp-ink:#E8EBFA;--cgp-ink2:#C4C9E2;--cgp-muted:#9AA1BC;--cgp-soft:#1F1F1F}
+:root[data-theme=dark] .cgp-svg :is(.lb){fill:#C4C9E2}:root[data-theme=dark] .cgp-svg .ax{fill:#9AA1BC}:root[data-theme=dark] .cgp-svg .gl{stroke:#2A2A2A}
+:root[data-theme=dark] .cgp-svg .cgp-act{stroke:#E8EBFA}:root[data-theme=dark] .cgp-svg .cgp-actl{fill:#E8EBFA}
+:root[data-theme=dark] .cgp-svg [fill="#1D2678"]{fill:#8997D6}:root[data-theme=dark] .cgp-svg .cgp-br{stroke:#8997D6}
+:root[data-theme=dark] :is(.cgp-dc,.cgp-ctl button){background:#1F1F1F;color:#E8EBFA;border-color:#2A2A2A}
+:root[data-theme=dark] .cgp-ctl button[aria-pressed=true],:root[data-theme=dark] .cgp-toc a.active{background:#2938A8;color:#fff}
+:root[data-theme=dark] .cgp-legend i.k-act{background:#E8EBFA}
+:root[data-theme=dark] .cgp-tl li.next::before{background:#161616}

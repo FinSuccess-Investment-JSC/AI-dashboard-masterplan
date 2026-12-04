@@ -64,6 +64,7 @@ NSO = {
     'iip_nonmetal': ('iip_nonmetal', 'IIP khoáng phi kim loại, so cùng kỳ', '%', 1), 'iip_metal': ('iip_metal', 'IIP sản xuất kim loại, so cùng kỳ', '%', 1),
     'iip_textile': ('iip_textile', 'IIP ngành dệt, so cùng kỳ', '%', 1), 'iip_apparel': ('iip_apparel', 'IIP sản xuất trang phục, so cùng kỳ', '%', 1),
     'iip_pharma': ('iip_pharma', 'IIP sản xuất thuốc, hóa dược và dược liệu', '% so cùng kỳ', 1),
+    'iip_pharma_ytd': ('iip_pharma_ytd', 'IIP sản xuất thuốc, hóa dược và dược liệu, lũy kế từ đầu năm', '% so cùng kỳ', 1),
     'pub_inv': ('pub_inv', 'Vốn đầu tư thực hiện từ NSNN trong tháng', 'tỷ VND', 1), 'pub_inv_central': ('pub_inv_central', 'Vốn NSNN Trung ương trong tháng', 'tỷ VND', 1),
     'pub_inv_local': ('pub_inv_local', 'Vốn NSNN Địa phương trong tháng', 'tỷ VND', 1), 'pub_inv_moc': ('pub_inv_moc', 'Vốn NSNN Bộ Xây dựng trong tháng', 'tỷ VND', 1),
     'cement_output': ('cement_output', 'Sản lượng xi măng', 'triệu tấn', 1), 'steel_rolled': ('steel_rolled', 'Sản lượng thép cán', 'nghìn tấn', 1),
@@ -86,6 +87,9 @@ NSO = {
     'ppi_sea': ('ppi_sea', 'Chỉ số giá vận tải ven biển và viễn dương, so cùng kỳ', '%', 1),
     'ppi_water': ('ppi_water', 'Chỉ số giá vận tải đường thủy, so cùng kỳ', '%', 1),
 }
+# 03/12/2026: NSO công bố IIP dưới dạng chỉ số "cùng kỳ năm trước = 100"; fetch_nso.py đã trừ 100 → giá trị lưu là TĂNG TRƯỞNG % SO CÙNG KỲ (YoY),
+# KHÔNG phải chỉ số mức. Gắn basis để mọi nơi dùng chuỗi biết không được tính YoY lần hai (lỗi heatmap −114%, −156%… trước đây).
+BASIS = {'iip_pharma': 'yoy_pct', 'iip_pharma_ytd': 'ytd_yoy_pct'}
 QUARTERLY = {k for k in NSO if k.startswith(('gdp_', 'ppi_'))}
 GDP_SINCE = '2024-01'  # earlier quarters were revised a lot after release; the workbooks only hold the release vintage
 MACRO = {
@@ -99,7 +103,7 @@ MACRO = {
     'seafood': ['iip_food'],
     'shipping': ['sea_freight', 'overseas_freight', 'sea_tonkm_ytd', 'ppi_sea', 'ppi_water'],
     'textile': ['fabric_natural', 'fabric_synthetic', 'garments', 'iip_textile', 'iip_apparel'],
-    'pharma': ['iip_pharma', 'cpi_health', 'gdp_health'],
+    'pharma': ['iip_pharma', 'iip_pharma_ytd', 'cpi_health', 'gdp_health'],
 }
 
 
@@ -113,9 +117,15 @@ def macro_series(sector):
         nk, name, unit, f = NSO[k]
         recs = [{'date': m + '-01', 'value': round(v * f, 4)} for m, v in sorted(d['series'].get(nk, {}).items())
                 if not (k.startswith('gdp_') and m < GDP_SINCE)]
+        if k == 'iip_pharma_ytd':  # tháng 1: lũy kế = chính tháng 1 (biểu NSO không có cột lũy kế riêng cho tháng 1)
+            have = {r['date'] for r in recs}
+            recs += [{'date': m + '-01', 'value': round(v, 4)} for m, v in d['series'].get('iip_pharma', {}).items() if m.endswith('-01') and m + '-01' not in have]
+            recs.sort(key=lambda r: r['date'])
         if recs:
             out[k] = {'name': name, 'unit': unit, 'time_type': 'quarterly' if k in QUARTERLY else 'monthly',
                       'source': d['source'], 'url': d['url'], 'records': recs}
+            if k in BASIS:
+                out[k]['basis'] = BASIS[k]
     if sector == 'construction' and 'pub_inv' in out:  # month vs same month last year, from the levels
         lv = {r['date']: r['value'] for r in out['pub_inv']['records']}
         recs = [{'date': dte, 'value': round((v / lv[f'{int(dte[:4]) - 1}{dte[4:]}'] - 1) * 100, 2)}
@@ -126,6 +136,8 @@ def macro_series(sector):
 
 
 CUSTOMS_FILE = ROOT / 'data/raw/public/customs-monthly.json'
+CUSTOMS_MANUAL = ROOT / 'data/raw/public/customs-manual.json'
+CUSTOMS_HISTORY = ROOT / 'data/raw/public/customs-history.json'
 SHFE_FILE = ROOT / 'data/raw/public/shfe-monthly.json'
 CUS_NAMES = {
     'exports': 'Xuất khẩu hàng hóa', 'imports': 'Nhập khẩu hàng hóa', 'exp_rice': 'Xuất khẩu gạo', 'exp_coffee': 'Xuất khẩu cà phê',
@@ -159,6 +171,13 @@ def customs_series(sector):
         return {}
     d = json.loads(CUSTOMS_FILE.read_text())
     S = d['series']
+    # Chỉ lấp ô còn trống, không ghi đè customs-monthly.json: customs-history.json (nhập khẩu trước 2019, đọc theo toạ độ chữ,
+    # scripts/fetch_customs_import_history.py) và customs-manual.json (tháng PDF không đọc tự động được, có link biểu gốc).
+    for extra in (CUSTOMS_HISTORY, CUSTOMS_MANUAL):
+        if extra.exists():
+            for k, months in json.loads(extra.read_text(encoding='utf-8')).get('series', {}).items():
+                for m, v in months.items():
+                    S.setdefault(k, {}).setdefault(m, v)
     meta = lambda name, unit, recs, tt='monthly': {'name': name, 'unit': unit, 'time_type': tt, 'source': d['source'], 'url': d['url'], 'records': recs}
     out = {}
     for k in CUSTOMS.get(sector, []):
@@ -493,6 +512,49 @@ def merge_wi(sector, blocks):
     return filled
 
 
+# 03/12/2026: giá hàng hóa từ trang Vĩ mô FinSuccess (repo stock-dashboard, cập nhật hằng ngày; scripts/fetch_cmd_prices.py
+# → data/raw/public/cmd-prices.json). Chỉ thay chuỗi CÙNG loại giá, cùng đơn vị; quy về phiên cuối mỗi tháng như các chuỗi đang có.
+# Không thay khi bản Vĩ mô thiếu hoặc kỳ cuối cũ hơn chuỗi đang có (giữ nguồn cũ).
+CMD_FILE = ROOT / 'data/raw/public/cmd-prices.json'
+CMD_SINCE = '2016-01'  # lịch sử dài hơn chuỗi cũ nhưng không kéo trục chart về 1987
+CMD_MAP = {
+    'steel': {'hrc': 'hrc_shfe', 'rebar_cn': 'rebar_shfe', 'hrc_us': 'hrc_us'},
+    'shipping': {'brent': 'brent_spot', 'bdi': 'bdi', 'bdti': 'bdti', 'bcti': 'bcti'},
+    'port': {'bdi': 'bdi'},
+    'retail': {'sugar': 'sugar'},
+    'agri': {'hog': 'hog'},
+    'seafood': {'pangasius_wi': 'pangasius', 'pangasius_fry_wi': 'pang_fry'},
+}
+
+
+def cmd_override(sector, blocks):
+    if sector not in CMD_MAP or not CMD_FILE.exists():
+        return []
+    items = json.loads(CMD_FILE.read_text(encoding='utf-8')).get('items', {})
+    ser = blocks.setdefault('commodity', {'series': {}}).setdefault('series', {})
+    done = []
+    for key, ck in CMD_MAP[sector].items():
+        it = items.get(ck)
+        if not it or not it.get('d'):
+            continue
+        last = {}
+        for d, v in zip(it['d'], it['v']):
+            if v is not None:
+                last[d[:7]] = (d, v)  # phiên cuối cùng có số trong tháng
+        recs = [{'date': d, 'value': v} for m, (d, v) in sorted(last.items()) if m >= CMD_SINCE]
+        if not recs:
+            continue
+        have = ser.get(key) or {}
+        hr = have.get('records') or []
+        if hr and recs[-1]['date'] < hr[-1]['date']:
+            continue
+        src = it['src'].replace('Wi MCP', 'WiData') + ' · bảng giá hàng hóa Vĩ mô FinSuccess'
+        ser[key] = {**have, 'name': have.get('name') or it['n'], 'unit': have.get('unit') or it['u'], 'time_type': 'monthly',
+                    'source': src, 'url': '', 'records': recs, 'via': 'cmd'}
+        done.append(key)
+    return done
+
+
 def fearnleys_pdf(blocks):
     """16/11/2026: chuỗi Fearnleys (Wi bảng 362) dừng 23/10 khi Wi lỗi. Nối các tuần Fearnleys Weekly Report PDF
     (scripts/fetch_shipping_daily.py) vào sau chuỗi Wi: cùng định nghĩa (tuần 43 khớp Wi ở cả 17 chuỗi); chỉ thêm kỳ
@@ -615,10 +677,11 @@ def main():
             blocks['sector_ratio'] = sr
         agri_seafood_extra(sector, blocks)
         wi_filled = merge_wi(sector, blocks)
+        cmd_filled = cmd_override(sector, blocks)
         if sector == 'shipping':
             fearnleys_pdf(blocks)
         bundle = {'schema': 1, 'built_at': now, 'provider': 'Nguồn công khai (IMF/FRED, EIA, ICE, VNDirect)' + (' + WiData lấp chỗ thiếu' if wi_filled else ''),
-                  'blocks': blocks, 'wi_filled': wi_filled,
+                  'blocks': blocks, 'wi_filled': wi_filled, 'cmd_filled': cmd_filled,
                   'absent': [k for k in ('macro', 'sector_ratio', 'commodity') if k not in blocks]}
         text = json.dumps(bundle, ensure_ascii=False, separators=(',', ':'))
         (ROOT / f'data/{sector}-public-data.json').write_text(text + '\n')

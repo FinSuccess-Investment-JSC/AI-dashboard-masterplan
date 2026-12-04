@@ -24,17 +24,16 @@ const CFG = {
   finIntro: 'Số liệu tài chính của 12 doanh nghiệp cảng, kho bãi niêm yết, tổng hợp theo mảng, từ BCTC hợp nhất quý.',
   // Tổng quan ngành: thẻ .ov-nav. Doanh nghiệp niêm yết (cg-03, bảng so sánh) sang Tài chính ngành › 02.
   OV: [
-    {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Chủ hàng → hãng tàu → cảng → kho bãi, ICD; mỗi khâu gắn mã niêm yết.', items: [
-      {q: 'Hàng đi qua những ai, cảng thu tiền ở khâu nào?', id: 'cg-ov-road', main: ['.research-roadmap']},
-      {q: 'Doanh nghiệp niêm yết nằm ở khâu nào của chuỗi?', id: 'cg-ov-chain', main: ['cg-01']},
-    ]},  // 30/11/2026 bỏ mục 0.3 khung pháp lý (legal-config noMap)
-    {k: 'chain', t: 'Chuỗi giá trị', s: 'Cảng nước sâu · cảng hạ lưu · hàng không · kho bãi', d: 'Doanh thu từng mô hình cảng, kho bãi đến từ đâu, biến nào quyết định.', items: [
-      {q: 'Mỗi mô hình cảng, kho bãi kiếm tiền thế nào, biến nào quyết định?', id: 'cg-ov-models', main: ['.business-models']},
+    // 02/12/2026: Bản đồ ngành thay bằng 3 sơ đồ giải phẫu ngành (app/port-anatomy.js, thẻ cg-70). Bỏ 0.1 bản đồ 3 card (.research-roadmap),
+    // 0.2 sơ đồ chuỗi cũ (cg-01) và mục Chuỗi giá trị "Doanh nghiệp kiếm tiền như thế nào?" (.business-models): các khối này nằm trong of-rest ẩn.
+    {k: 'map', t: 'Bản đồ ngành', s: 'Toàn cảnh ngành', d: 'Hàng hóa đi qua những khâu nào, mạng lưới cảng kết nối ra sao, bên trong cảng container làm gì.', items: [
+      {q: 'Hàng hóa đi qua ngành cảng biển như thế nào?', id: 'cg-ov-anat', main: ['cg-70']},
     ]},
     // 30/11/2026: sơ đồ hành lang cụm cảng (app/port-corridor.js, dữ liệu data/port-corridors.js); mọi thẻ đổi theo cụm chọn ở thẻ cg-60.
     {k: 'cluster', t: 'Cụm cảng', s: 'Hải Phòng · Cái Mép · TP.HCM · Hiệp Phước · Miền Trung', d: 'Cảng nằm trên luồng nào, ai sở hữu, cạnh tranh với ai, còn bao nhiêu công suất và nguồn cung mới nào sắp vào.', items: [
       {q: 'Cảng nằm ở đâu trên luồng, ai sở hữu, cạnh tranh với ai?', id: 'cg-ov-corr', main: ['cg-60']},
-      {q: 'Cảng nào chiếm thị phần, còn bao nhiêu dư địa công suất?', id: 'cg-ov-share', main: ['cg-61'], sup: ['cg-62']},
+      // 04/12/2026 bỏ chart thị phần theo cảng (cg-61); giữ công suất so với sản lượng.
+      {q: 'Công suất từng cảng còn dư địa bao nhiêu?', id: 'cg-ov-share', main: ['cg-62']},
       // 01/12/2026 bỏ 'Sản lượng dịch chuyển giữa các vùng cảng ra sao?' (cg-63): không cụm nào đủ sản lượng năm theo vùng.
       {q: 'Công suất mới nào sắp vào, so với nhu cầu thế nào?', id: 'cg-ov-supply', main: ['cg-64']},
       {q: 'Mã niêm yết có bao nhiêu lợi ích kinh tế trong cụm?', id: 'cg-ov-expo', main: ['cg-65']},
@@ -57,7 +56,7 @@ const CFG = {
       {q: 'Tàu container cập cảng nhiều hơn hay ít hơn cùng kỳ?', id: 'cg-q-calls', main: ['cg-22']},
       {stage: 'out'},
       {q: 'Hàng container qua cảng Việt Nam tăng bao nhiêu?', id: 'cg-q-box', main: ['cg-23'], sup: ['cg-11']},
-      {q: 'Cụm cảng, doanh nghiệp nào tăng sản lượng nhanh nhất?', id: 'cg-q-cluster', main: ['cg-12']},
+      // 04/12/2026 bỏ 'Cụm cảng, doanh nghiệp nào tăng sản lượng nhanh nhất?' (bảng cg-12, nằm trong of-rest ẩn).
     ]},
     {k: 'tariff', t: 'Giá bốc xếp & cạnh tranh', d: 'Khung giá sàn tàu mẹ, giá thực tế, chỉ số giá dịch vụ và thị phần trong cụm Cái Mép.', kpis: ['spk-cg-ppih', 'spk-cg-caimep'],
       asof: [['chỉ số giá', () => [MAC().ppi_handling], 'q'], ['lượt tàu Cái Mép', () => [PWP().port903], 'd']],
@@ -67,7 +66,7 @@ const CFG = {
       {q: 'Giá bốc xếp thực tế có theo kịp giá sàn?', id: 'cg-q-floorgap', main: ['cg-24']},
       {stage: 'prod'},
       {q: 'Giá dịch vụ bốc xếp, kho bãi tăng bao nhiêu so với cùng kỳ?', id: 'cg-q-ppi', main: ['cg-07']},
-      {q: 'Cảng nước sâu thu cao hơn khu vực I bao nhiêu?', id: 'cg-q-deep', main: ['cg-25']},
+      // 04/12/2026 bỏ 'Cảng nước sâu thu cao hơn khu vực I bao nhiêu?' (bảng cg-25, nằm trong of-rest ẩn).
       {stage: 'out'},
       {q: 'Ai đang giành thị phần tàu mẹ ở Cái Mép – Thị Vải?', id: 'cg-q-caimep', main: ['cg-08']},
     ]},
@@ -80,7 +79,8 @@ const CFG = {
       {q: 'Cước container giao ngay đang tăng hay giảm?', id: 'cg-q-wci', main: ['cg-05'], sup: ['cg-04']},
       {q: 'Tuyến nào đắt nhất, thay đổi nhanh nhất?', id: 'cg-q-fbx', main: ['cg-15']},
       {stage: 'out'},
-      {q: 'HAH mở rộng đội tàu ra sao, giá thuê tàu thế nào?', id: 'cg-q-hah', main: ['cg-16']},
+      // 04/12/2026: 3.4 thành Fleet & Charter Tracker (app/port-hah.js): Gantt bàn giao tàu mới, công suất, giá thuê, Gantt hợp đồng.
+      {q: 'HAH mở rộng đội tàu ra sao, giá thuê tàu thế nào?', id: 'cg-q-hah', main: ['cg-16'], sup: ['cg-76'], more: ['cg-77', 'cg-78']},
     ]},
     {k: 'logistics', t: 'Kho bãi & hàng không', d: 'Hàng hàng không, đường thủy nội địa, kho hàng không và mốc Long Thành.', kpis: ['spk-air', 'spk-cg-inland', 'spk-cg-ppiw'],
       asof: [['', () => [MAC().air_freight, MAC().inland_freight], 'm'], ['giá kho bãi', () => [MAC().ppi_warehouse], 'q']],
@@ -89,7 +89,7 @@ const CFG = {
       {q: 'Hàng hàng không của hãng Việt Nam tăng bao nhiêu?', id: 'cg-q-air', main: ['cg-17']},
       {q: 'Hàng thủy nội địa, dòng gom hàng cho cảng, đi hướng nào?', id: 'cg-q-inland', main: ['cg-18']},
       {stage: 'prod'},
-      {q: 'Kho hàng không còn bao nhiêu công suất, Long Thành khi nào vào?', id: 'cg-q-warehouse', main: ['cg-19']},
+      // 04/12/2026 bỏ 'Kho hàng không còn bao nhiêu công suất, Long Thành khi nào vào?' (bảng cg-19, nằm trong of-rest ẩn).
       {stage: 'out'},
       LINK('#cg-q-ppi', 'Giá bốc xếp & cạnh tranh › 2.3', 'Giá kho bãi so cùng kỳ', 'Dòng kho bãi trong chart chỉ số giá dịch vụ'),
     ]},
@@ -101,16 +101,13 @@ const CFG = {
       {q: 'Công suất container mới vào năm nào, bao nhiêu?', id: 'cg-q-newcap', main: ['cg-40'], more: ['cg-42']},
       {stage: 'out'},
       {q: 'Bến nào đang chạy vượt công suất thiết kế?', id: 'cg-q-util', main: ['cg-43']},
-      LINK('#of-mt1-outlook', 'Tổng quan ngành › 02 Triển vọng', 'Cung – cầu container hai cụm cảng chính', 'Công suất so sản lượng Hải Phòng, Cái Mép'),
+      // 04/12/2026 bỏ thẻ 'Cung – cầu container hai cụm cảng chính' (bản vẽ lại của cg-09, có cột Ý nghĩa) ở Dự án cảng mới.
     ]},
   ],
-  // Chính sách: sub-tab cuối của Bức tranh ngành; mỗi văn bản một mục trong thanh con (tóm tắt, bảng "Mới duyệt" do app/sector-legal.js thêm).
-  POLICY: {d: 'Mỗi văn bản pháp lý lớn: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', subs: [
-    {k: 'price', t: 'Giá bốc dỡ · TT 39/2023 & QĐ 810', ids: ['cg-20']},
-    {k: 'plan', t: 'Quy hoạch cảng biển · QĐ 1579 / 442', ids: ['cg-21']},
-    {k: 'invest', t: 'Chủ trương đầu tư cảng mới'},
-    {k: 'law', t: 'Bộ luật Hàng hải (sửa đổi)'},
-    {k: 'docs', t: 'Mới duyệt gần đây'},
+  // Chính sách: sub-tab cuối của Bức tranh ngành; 2 nhóm dạng nút, mỗi nhóm có cột trái liệt kê module (app/port-policy.js vẽ hình từ data/port-policy.js).
+  POLICY: {d: 'Quy hoạch, giá dịch vụ và phí cảng: mỗi chính sách một hình, kèm doanh nghiệp chịu tác động.', subs: [
+    {k: 'plan', t: 'Quy hoạch & đầu tư cảng', ids: ['cg-cs-01', 'cg-cs-02', 'cg-cs-03']},
+    {k: 'price', t: 'Giá dịch vụ & phí cảng', ids: ['cg-cs-04', 'cg-cs-05']},
   ]},
   FIN: {fin: 'Lợi nhuận, biên, đòn bẩy và dòng tiền của 12 doanh nghiệp cảng, kho bãi, cộng gộp theo mảng từ BCTC quý.',
     companies: 'Bảng so sánh, xu hướng theo quý, kế hoạch – kết quả, biến quyết định từng mã và P/E rổ.',
@@ -351,16 +348,17 @@ function buildPicture() {
   subs.forEach(x => { const a = x.s.policy ? x.head.querySelector('.pp-asof').textContent : asofText(x.s.asof, x.p); x.head.querySelector('.pp-asof').textContent = a; });
   SPARKS.splice(0).forEach(([id, v, c]) => { try { if (typeof window.sparkline === 'function') window.sparkline(id, v, c); else if (window.ChartTypes?.spark) ChartTypes.spark(document.getElementById(id), v, c); } catch (e) { console.error(e); } });
 }
-// Chính sách: thanh con .pp-subnav, mỗi văn bản một mục (#of-mt2-<k> .of-body: app/sector-legal.js gắn tóm tắt, bảng "Mới duyệt").
+// Chính sách: thanh con .pp-subnav, mỗi nhóm một mục (#of-mt2-<k> .of-body: cột trái .cgp-toc + .cgp-mods do app/port-policy.js điền).
 function buildPolicy(p, head) {
-  const recent = (window.SECTOR_LEGAL?.RECENT || []).map(r => String(r[0]).match(/^(\d{2})\/(\d{2})\/(\d{4})$/)).filter(Boolean).map(m => `${m[3]}-${m[2]}-${m[1]}`).filter(d => d <= TODAY).sort().at(-1);
-  head.querySelector('.pp-asof').textContent = recent ? `Dữ liệu mới nhất: ${fmt(recent)} (văn bản)` : '';
+  const asof = window.PORT_POLICY?.as_of, m = String(asof || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  head.querySelector('.pp-asof').textContent = m ? `Dữ liệu mới nhất: ${m[3]}/${m[2]}/${m[1]} (văn bản)` : '';
   const nav = el('nav', 'pp-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Chính sách: văn bản'); p.append(nav);
   const subs = CFG.POLICY.subs.map((s, i) => {
     const b = tabBtn('pp-subtab', `<span>${String(i + 1).padStart(2, '0')}</span>${esc(s.t)}`, `of-mt2-${s.k}-tab`, s.k);
     const q = pane('pol-pane', `of-mt2-${s.k}`, s.k, b); q.dataset.pol = s.k;
-    const body = el('div', 'of-body'); q.append(body);
-    (s.ids || []).forEach(id => { const n = take(id); if (n) { body.append(n); n.classList.add('of-wide'); } });
+    const body = el('div', 'cgp-tabpane'); q.append(body);
+    const toc = el('aside', 'cgp-toc'); toc.setAttribute('aria-label', 'Module của nhóm'); const mods = el('div', 'cgp-mods'); body.append(toc, mods);
+    (s.ids || []).forEach(id => { const n = take(id); if (n) mods.append(n); });
     nav.append(b); p.append(q);
     b.addEventListener('click', () => open('mt2', s.k, true));
     return {k: s.k, b, p: q};

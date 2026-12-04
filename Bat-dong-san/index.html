@@ -8,32 +8,33 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Bất động sản dân cư · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
 <script src="app/sector-boot.js?v=e24b91b2110c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
 <script src="app/chart-types.js?v=0a5ba7e6a996"></script>
-<script src="../data/daily-data.js?v=d0a12796739b" defer></script>
-<script src="../data/realestate-public-data.js?v=f0fe512b5beb" defer></script>
+<script src="../data/daily-data.js?v=5d7f50e1998a" defer></script>
+<script src="../data/realestate-public-data.js?v=67b65304f300" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/realestate-market-history.js?v=9a93879ecec8" defer></script>
+<script src="../data/realestate-market-history.js?v=ad8024a4d701" defer></script>
 <script src="app/realestate-market-history.js?v=2b9978811cb6" defer></script>
-<script src="../data/realestate-backlog.js?v=59937faf22ac" defer></script>
+<script src="../data/realestate-backlog.js?v=8e3ee87916ce" defer></script>
 <script src="app/realestate-dashboard.js?v=814e2d746412" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
-<script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
+<script src="app/share-image.js?v=6577c5faa969" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
 <script src="app/dashboard-ui.js?v=b055702d13e1" defer></script>
 <script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
-<script src="../data/company-valuation.js?v=09567fd1d140" defer></script>
-<script src="../data/company-comparison.js?v=5bc9f8ce6236" defer></script>
-<script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
+<script src="../data/company-valuation.js?v=0ddd1bd9ab13" defer></script>
+<script src="../data/company-comparison.js?v=52b16db6912c" defer></script>
+<script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
 <script src="app/ticker-scope.js?v=6668f0e2c31a" defer></script>
 <script src="app/company-trend.js?v=cbd06a3f5d6f" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
@@ -46,7 +47,7 @@
 <script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
 <script src="app/layout-balance.js?v=1266e321a8da" defer></script>
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
-<link rel="stylesheet" href="app/site-sidebar.css?v=ad6932e79af1">
+<link rel="stylesheet" href="app/site-sidebar.css?v=dbd8253cb88d">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
 <script src="app/source-gap.js?v=f5423408804a" defer></script>
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
@@ -54,20 +55,26 @@
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
 <script src="app/link-twin.js?v=87a83a6b7654" defer></script>
 <script src="../data/re-manual.js?v=187b3d29cbf1" defer></script>
-<script src="../data/re-financials.js?v=2ec6e58b8d4b" defer></script>
+<script src="../data/re-financials.js?v=b90f274cbfc1" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
-<script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="bất động sản"></script>
+<script src="../data/consensus-re.js?v=bca61296c75a" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=2d1e377aac1b" defer data-auto></script>
 <script src="app/re-finance.js?v=f87eb475ae91" defer></script>
-<script src="app/re-frame.js?v=6d701e259835" defer></script>
+<script src="app/re-frame.js?v=b5e80d4610f7" defer></script>
 <script src="../data/re-map.js?v=a6cfe343acd7" defer></script>
 <script src="app/re-map.js?v=e5d41da7a824" defer></script>
 <script src="app/re-policy.js?v=770460b9291f" defer></script>
+<script src="../data/realestate-policy.js?v=3a0958e0ffc4" defer></script>
+<script src="app/re-policy-tab.js?v=78fd5f87bbc8" defer></script>
+<link rel="stylesheet" href="app/re-policy-tab.css?v=6262acaf2511">
 <script src="app/re-legal.js?v=231d5f1dd91a" defer></script>
 <script src="../data/realestate-news.js?v=37495f729893" defer></script>
 <script src="app/re-news.js?v=45b6e140a97c" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-kcn-chuoi-gia-tri"></script>
-<script src="../data/site-nav.js?v=2c124209b0fe"></script>
-<script src="app/site-sidebar.js?v=e97f4910a558"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261204T092318Z-data"></script>
+<script src="../data/site-nav.js?v=a41076d424fb"></script>
+<script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
@@ -90,15 +97,15 @@
   html.fs-compact body .pp-nav .tabbtn[hidden], html.fs-compact body .ov-nav .tabbtn[hidden] { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
-<link rel="stylesheet" href="app/compact-layout.css?v=cf6fd4bf5aa0">
-<script src="app/compact-layout.js?v=aca9b3bc9b70" defer></script>
+<link rel="stylesheet" href="app/compact-layout.css?v=5a4ffe061a74">
+<script src="app/compact-layout.js?v=196cbc4d77f3" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <link rel="stylesheet" href="app/re-map.css?v=7f29ae17ac83">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
-<link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
-<script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
 </head>
 <body data-sector="realestate">
 <nav data-site-navigation="realestate"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="./" aria-current="page">Bất động sản</a><a data-site-route="industrial" href="../Bat-dong-san-KCN/">BĐS KCN</a><a data-site-route="textile" href="../Det-may/">Dệt may</a><a data-site-route="port" href="../Cang-bien/">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>
@@ -344,6 +351,40 @@
 
   <div class="majorpane" data-tab="mt4" id="pane-mt4">
   <section id="policy" class="section">
+  <!-- Chính sách: app/re-frame.js dời #re-policy vào Bức tranh ngành › 05 Chính sách; hình và chữ do app/re-policy-tab.js vẽ từ data/realestate-policy.js. -->
+    <div id="re-policy" data-policy-layout data-no-fold>
+    <nav class="rp-subnav" id="rp-tabs"></nav>
+    <div class="rp-tabpane" data-pane="land" id="rp-pane-land">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-1-1" data-mod="1.1" data-block-id="bds-cs-01" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-1-2" data-mod="1.2" data-block-id="bds-cs-02" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-1-3" data-mod="1.3" data-block-id="bds-cs-03" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="rp-tabpane" data-pane="legal" id="rp-pane-legal">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-2-1" data-mod="2.1" data-block-id="bds-cs-04" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-2-2" data-mod="2.2" data-block-id="bds-cs-05" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="rp-tabpane" data-pane="sales" id="rp-pane-sales">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-3-1" data-mod="3.1" data-block-id="bds-cs-06" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-3-2" data-mod="3.2" data-block-id="bds-cs-07" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-3-3" data-mod="3.3" data-block-id="bds-cs-08" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    <div class="rp-tabpane" data-pane="capital" id="rp-pane-capital">
+      <aside class="rp-toc"></aside>
+      <div class="rp-mods">
+        <section class="rp-module" id="rp-m-4-1" data-mod="4.1" data-block-id="bds-cs-09" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+        <section class="rp-module" id="rp-m-4-2" data-mod="4.2" data-block-id="bds-cs-10" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot"></section>
+      </div>
+    </div>
+    </div>
     <div class="sectionhead"><div><h2>4. Policy / Trade / Tax</h2><p>Ba khung quyết định dòng tiền: giá đất và tiền sử dụng đất, điều kiện kinh doanh nhà ở và nhà ở xã hội, tín dụng và trái phiếu.</p></div></div>
     <div class="card" data-block-id="bds-19" data-update-kind="event" data-cadence="event" data-refresh-status="snapshot">
       <h3 style="margin-top:0;font-size:13.5px">Luật Đất đai 2024 và bảng giá đất mới từ 01/01/2026</h3>

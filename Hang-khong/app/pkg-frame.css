@@ -234,12 +234,6 @@
 .hk-shr-last .hk-shb{box-shadow:0 0 0 2px #1D2678}
 .hk-shn{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted,#6b7686);font-size:11.5px}
 .hk-shnote{margin:8px 0 0;font-size:11.5px;color:var(--muted,#7a8399)}
-.hk-sps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.hk-sp{border:1px solid var(--line,#e2e7f1);border-radius:10px;padding:12px 14px;background:var(--bg2,#f8f9fc)}
-.hk-sp h5{margin:0;font-size:13px;color:#1D2678;line-height:1.35}.hk-spu{margin:2px 0 10px;font-size:11.5px;color:var(--muted,#7a8399)}
-.hk-spr{display:grid;grid-template-columns:minmax(70px,34%) minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 8px;font-size:12.5px}
-.hk-spl{line-height:1.3}.hk-spb{height:14px;background:var(--line,#e6e9f1);border-radius:4px;overflow:hidden}.hk-spb i{display:block;height:100%;border-radius:4px}
-.hk-spv{text-align:right;font-variant-numeric:tabular-nums;line-height:1.2}.hk-spv b{display:block}.hk-spv small{display:block;font-size:10.5px;color:#27af95;font-weight:600;white-space:nowrap}
 .hk-spf{margin:8px 0 0;font-size:11.5px;color:var(--muted,#6b7686)}
 @media (max-width:520px){.hk-shr{grid-template-columns:56px minmax(0,1fr)}.hk-shn{grid-column:2;text-align:left;margin-top:-4px}}
 
@@ -248,38 +242,85 @@
 .rf-tiles.hk-fleet .rf-tile b{font-size:20px}
 @media (max-width:760px){.rf-tiles.hk-fleet{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 27/11/2026: Mô hình kiếm tiền = 6 sơ đồ (lane công thức, màu lưu lượng/doanh thu/chi phí) */
-.hkm-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink2,#3b4256);margin:0 0 4px}
-.hkm-legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:2px solid}
-.hkm-legend .hkm-flow::before{background:#e6f6f6;border-color:#59C5C8}.hkm-legend .hkm-rev::before{background:#e8ebfa;border-color:#2938A8}
-.hkm-legend .hkm-cost::before{background:#fbe9e5;border-color:#d1583f}.hkm-legend .hkm-lever::before{background:#fff;border-color:#8a93a6;border-style:dashed}
-.hkm-legend .hkm-fxl::before{background:#c29100;border-color:#c29100}
-.hkm-diagram{display:grid;gap:8px;margin:10px 0 8px}
-.hkm-lane{display:grid;grid-template-columns:128px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--bg2,#f6f8fd)}
-.hkm-lane.hkm-alt{background:#f9f7f0}.hkm-lane.hkm-cost{background:#fdf4f2}
-.hkm-lt{font:700 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#6b7686)}
-.hkm-seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.hkm-group{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border:1px dashed #e3b5aa;border-radius:10px}
-.hkm-op{font:700 16px Inter,sans-serif;color:#7a8399;min-width:12px;text-align:center}
-.hkm-n{position:relative;display:inline-flex;flex-direction:column;gap:1px;padding:6px 10px;border-radius:8px;border:2px solid;background:#fff;min-width:0;max-width:220px;line-height:1.25;cursor:default;outline:none}
-.hkm-n b{font-size:12.8px;color:var(--ink,#1d2333)}.hkm-n small{font-size:11px;color:var(--muted,#6b7686)}
-.hkm-flow{border-color:#59C5C8;background:#effafa}.hkm-rev{border-color:#2938A8;background:#eef0fb}.hkm-cost{border-color:#d1583f;background:#fdf0ed}.hkm-lever{border-color:#8a93a6;border-style:dashed}
-.hkm-n.hkm-main{box-shadow:0 0 0 2px rgba(41,56,168,.18)}.hkm-n.hkm-main b{color:#1D2678}
-.hkm-fx{display:inline-block;align-self:flex-start;margin-top:3px;font:700 9.5px Inter,sans-serif;font-style:normal;color:#fff;background:#c29100;border-radius:4px;padding:1px 5px}
-.hkm-n[data-tip]{cursor:help}.hkm-n[data-tip]::after{content:"ⓘ";position:absolute;top:2px;right:4px;font-size:9px;color:#8a93a6}
-.hkm-n[data-tip]:hover::before,.hkm-n[data-tip]:focus::before{content:attr(data-tip);position:absolute;left:0;top:calc(100% + 6px);z-index:20;width:240px;padding:8px 10px;border-radius:8px;background:#1d2333;color:#fff;font:400 12px/1.45 Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.hkm-foot{margin:0 0 6px;font-size:12px;color:var(--muted,#6b7686)}
-.hkm-close{margin:6px 0 8px;padding:8px 12px;border-left:3px solid #2938A8;background:#f3f5fd;font-size:13.5px;font-weight:600;color:#1d2678;line-height:1.5}
-.hkm-kpi .hkm-kh{margin:0 0 2px;font-size:11px;color:var(--muted,#7a8399)}
-.hk-mfin em{font-style:normal;font-size:11.5px;color:var(--muted,#7a8399)}
-.hk-model.hkm nav span{font-size:12px;color:var(--muted,#7a8399)}
-@media (max-width:760px){
- .hkm-lane{grid-template-columns:1fr;gap:6px}
- .hkm-seq,.hkm-group{flex-direction:column;align-items:stretch}
- .hkm-n{max-width:none}
- .hkm-op{line-height:1}
- .hkm-op.hkm-arr{transform:rotate(90deg)}
- .hkm-n[data-tip]:hover::before,.hkm-n[data-tip]:focus::before{width:auto;right:0}
+/* 03/12/2026: Business Model Explorer (Hàng không 1.1): tab + 3 khu vực, ít viền, 4 nhóm màu. */
+.hkx{position:relative;--hx-teal:#E3F4F4;--hx-teal-t:#17545B;--hx-navy:#252B70;--hx-navy-l:#ECEFFA;--hx-cost:#FBEEE6;--hx-cost-t:#8A4524;--hx-gray:#F0F2F6;--hx-gray-t:#566074;--hx-line:#E3E8F1;color:#303B50}
+.hkx-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 12px;font-size:12px;color:#64748B}
+.hkx-legend span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.hkx-legend .hkx-v::before{background:var(--hx-teal);box-shadow:inset 0 0 0 1px #59C5C8}
+.hkx-legend .hkx-r::before{background:var(--hx-navy)}
+.hkx-legend .hkx-c::before{background:#E8A27E}
+.hkx-legend .hkx-g::before{background:#C2C9D6}
+.hkx-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.hkx-tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;flex:1 1 calc(25% - 8px);min-width:0;padding:9px 14px;border:1px solid var(--hx-line);border-radius:10px;background:#fff;color:#303B50;font:inherit;text-align:left;cursor:pointer;transition:background-color .15s,border-color .15s,color .15s}
+.hkx .hkx-tab b{font-size:13.5px;font-weight:650;color:inherit!important}
+.hkx .hkx-tab span{font-size:11.5px;color:#64748B!important;letter-spacing:.02em}
+.hkx-tab:hover{border-color:#9FB0D9;background:#F7F9FD}
+.hkx-tab.on{background:var(--hx-navy);border-color:var(--hx-navy);color:#fff}
+.hkx .hkx-tab.on span{color:#C9D0F2!important}
+.hkx .hkx-tab.on b{color:#fff!important}
+.hkx-tab:focus-visible,.hkx-t:focus-visible,.hkx-cc:focus-visible,.hkx-k:focus-visible{outline:2px solid #4A5BD4;outline-offset:2px}
+.hkx-panel{transition:opacity .18s ease}
+.hkx-panel.hkx-out{opacity:0;transition-duration:.12s}
+.hkx-sec{padding:14px 0 6px;border-top:1px solid var(--hx-line)}
+.hkx-sec:first-child{border-top:0}
+.hkx-h{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:700;color:var(--hx-navy)}
+.hkx-h i{font:700 11px Inter,sans-serif;font-style:normal;color:#64748B;letter-spacing:.06em}
+.hkx-grp{margin:12px 0 6px;font:700 11.5px Inter,sans-serif;color:#64748B;letter-spacing:.04em;text-transform:uppercase}
+.hkx-row{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(190px,auto);gap:12px;align-items:center;min-height:46px;padding:6px 0}
+.hkx-row + .hkx-row{border-top:1px solid #F0F3F8}
+.hkx-rn{font-size:13px;font-weight:650;color:#303B50}
+.hkx-hot .hkx-rn::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border-radius:50%;background:#59C5C8;vertical-align:1px}
+.hkx-f{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.hkx-note{font-size:12.5px;color:#64748B}
+.hkx-res{display:flex;align-items:center;gap:8px}
+.hkx-tags{margin:5px 0 0;font-size:11.5px;color:#64748B}
+.hkx-u{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.hkx-op{font:600 15px Inter,sans-serif;color:#8693A8;min-width:12px;text-align:center}
+.hkx-t{display:inline-flex;align-items:center;padding:5px 10px;border-radius:7px;font-size:13px;font-weight:600;line-height:1.25;cursor:default}
+.hkx-t[data-tt]{cursor:help}
+.hkx-t.hkx-v{background:var(--hx-teal);color:var(--hx-teal-t)}
+.hkx-t.hkx-r{background:var(--hx-navy-l);color:var(--hx-navy)}
+.hkx-t.hkx-r.hkx-main{background:var(--hx-navy);color:#fff!important}
+.hkx-t.hkx-c{background:var(--hx-cost);color:var(--hx-cost-t)}
+.hkx-t.hkx-g{background:var(--hx-gray);color:var(--hx-gray-t)}
+.hkx-strip{margin:8px 0 10px;padding:10px 12px;border-radius:10px;background:#F6F7FA}
+.hkx-strip p{margin:0 0 7px;font:700 11.5px Inter,sans-serif;color:#64748B;letter-spacing:.03em}
+.hkx-strip > div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.hkx-arr{color:#94A3B8;font-size:14px}
+.hkx-strip .hkx-t{background:#fff;box-shadow:inset 0 0 0 1px #DCE3EF}
+.hkx-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px}
+.hkx-cc{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:9px;background:var(--hx-cost);cursor:help}
+.hkx .hkx-cc b{font-size:13px;color:var(--hx-cost-t)!important;line-height:1.25}
+.hkx .hkx-cc span{font-size:11.5px;color:#7B6458!important;line-height:1.35}
+.hkx-fx{align-self:flex-start;margin-top:2px;padding:1px 7px;border-radius:999px;background:#EDEFF4;font:600 10px Inter,sans-serif;font-style:normal;color:#5B6478}
+.hkx-pf{display:grid;gap:8px;padding:10px 0 2px}
+.hkx-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin:0 0 10px}
+.hkx-k{display:flex;flex-direction:column;gap:1px;padding:9px 12px;border-radius:9px;background:var(--hx-teal);color:var(--hx-teal-t);text-decoration:none;cursor:help}
+.hkx .hkx-k b{font-size:15px;font-weight:700;line-height:1.25;color:var(--hx-teal-t)!important}
+.hkx .hkx-k span{font-size:12px;color:#2B6B72!important;line-height:1.3}
+.hkx .hkx-k small{font-size:10.5px;color:#5E8A8F!important}
+a.hkx-k.hkx-link{cursor:pointer;box-shadow:inset 0 0 0 1px #59C5C8}
+a.hkx-k.hkx-link:hover{background:#D5EEEF}
+.hkx-nav{display:flex;flex-wrap:wrap;gap:4px 16px;padding:8px 0 0;font-size:12.5px;border-top:1px solid var(--hx-line)}
+.hkx-nav span{color:#64748B}
+.hkx-nav a{color:#427C83;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.hkx-tip{position:absolute;z-index:20;max-width:300px;padding:9px 12px;border-radius:9px;background:#1F2547;color:#fff;font-size:12px;line-height:1.45;box-shadow:0 6px 18px rgba(20,25,60,.25);pointer-events:none}
+.hkx-tip[hidden]{display:none}
+.hkx .hkx-tip,.hkx .hkx-tip b,.hkx .hkx-tip p{color:#fff!important}
+.hkx-tip b{display:block;margin-bottom:3px;font-size:12.5px}
+.hkx-tip p{margin:2px 0}
+.hkx .hkx-tip i{font-style:normal;font-weight:700;color:#9FB0F0!important;margin-right:5px}
+@media (max-width:900px){
+ .hkx-row{grid-template-columns:minmax(0,1fr);gap:6px;padding:9px 0}
+ .hkx-res{flex-wrap:wrap}
+}
+@media (min-width:1700px){.hkx-tab{flex:1 1 0}}
+@media (max-width:640px){
+ .hkx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ .hkx-tab{padding:7px 8px}
+ .hkx .hkx-tab b{font-size:11.5px;line-height:1.25}
+ .hkx .hkx-tab span{font-size:10.5px}
+ .hkx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Đầu sub-tab: "Dữ liệu mới nhất" cạnh nút Link mục (28/11/2026, khung chuẩn Điện) */
 .rf-hside{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
@@ -305,21 +346,21 @@
 .hkf-ab i:last-child{border-right:0}
 @media (max-width:900px){.hkf{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.hkf-cols{gap:6px}.hkf-col > span{font-size:10px}.hkf-col > small{display:none}.hkf-al{grid-template-columns:96px minmax(0,1fr)}}
-/* Hàng không 1.2 Thị phần quốc tế (01/12/2026): chấm theo năm trên cùng thang, mỗi hàng một độ dài kỳ */
-.hk-db .legend{margin:0 0 6px;align-items:center}.hk-db-note{font-size:11.5px;color:#64748B;margin-left:6px}
-.hk-db-r{display:grid;grid-template-columns:64px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;padding:14px 8px 8px 0;border-bottom:1px solid #EEF1F6}
-.hk-db-g,.hk-db-na{grid-column:2}
-.hk-db-h{padding:0 8px 0 0;border-bottom:0}
-.hk-db-k{font-weight:650;font-size:13px;color:#303B50}
-.hk-db-t,.hk-db-ax{position:relative;height:30px}
-.hk-db-t::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #DCE3EF}
-.hk-db-ax i{position:absolute;bottom:2px;transform:translateX(-50%);font-size:11px;font-style:normal;color:#94A3B8}
-.hk-db-ln{position:absolute;top:calc(50% - 2px);height:4px;background:#C9D6EE;border-radius:2px}
-.hk-db-dot{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(37,43,112,.25)}
-.hk-db-dot b{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:600;color:#64748B;white-space:nowrap}
-.hk-db-dot b.hk-db-on{color:#252B70;font-size:12.5px;font-weight:700}
-.hk-db-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hk-db-g span{display:flex;flex-direction:column}.hk-db-g small{font-size:10.5px;color:#94A3B8}.hk-db-g b{font-size:13px;color:#303B50}
-.hk-db-g b.hk-up{color:#1f8a6e}.hk-db-g b.hk-dn{color:#c2453a}.hk-db-na{display:block;font-size:12px;color:#94A3B8}
-.hk-db-gh{display:none}
-.hk-db-g{grid-template-columns:auto auto auto;justify-content:start;column-gap:22px}.hk-db-g span{flex-direction:row;align-items:baseline;gap:5px;white-space:nowrap}
-@media (max-width:420px){.hk-db-g{grid-template-columns:1fr;row-gap:2px}}
+/* 04/12/2026: tab Nhu cầu vận tải, 3 hàng × 2 chart (60:40, 50:50, 60:40), chart cùng hàng cao bằng nhau */
+#rf-q-carried .pp-more,#rf-q-port .pp-more{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+#rf-q-share .pp-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rf-q-carried .pp-more,#rf-q-share .pp-more,#rf-q-port .pp-more{align-items:stretch}
+#rf-q-carried .pp-more>.card,#rf-q-share .pp-more>.card,#rf-q-port .pp-more>.card{height:100%;margin:0}
+#rf-q-carried .pp-main:empty,#rf-q-share .pp-main:empty,#rf-q-port .pp-main:empty{display:none}
+@media (max-width:900px){#rf-q-carried .pp-more,#rf-q-share .pp-more,#rf-q-port .pp-more{grid-template-columns:minmax(0,1fr)}}
+.dem-ctl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 8px}
+.dem-g{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dem-gl{font-size:11px;color:#64748B;margin-right:2px}
+.dem-ctl .rf-tog[disabled]{opacity:.4;cursor:not-allowed}
+.dem-empty{padding:40px 10px;text-align:center}
+@media (min-width:1101px){html.fs-compact #rf-q-carried.pp-panel.pp-q,html.fs-compact #rf-q-port.pp-panel.pp-q{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}
+/* 2.5 Thị phần nội địa: bảng dữ liệu gốc có link tài liệu */
+.tablewrap:has(#tbl-share){overflow:auto;max-height:420px}
+#tbl-share td,#tbl-share th{white-space:nowrap}#tbl-share td:nth-child(5),#tbl-share td:nth-child(10){white-space:normal;min-width:220px;font-size:12px}
+#tbl-share .ds-grp td{background:#F3F5FB;font-weight:700;color:#252B70}
+#tbl-share a{color:#427C83;text-decoration:underline;text-underline-offset:2px}

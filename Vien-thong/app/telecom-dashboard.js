@@ -48,7 +48,7 @@ function route(u = new URL(location.href)) {
   if (sec === 'finance' && (!r.tab || r.tab === 'mt2')) { r.tab = 'mt14'; r.sub = 'fin'; return r; }
   if (!r.tab) r.tab = fn ? 'mt14' : sec ? 'mt2' : 'mt1';
   if (r.tab === 'mt1' && ov) r.sub = ov;
-  if (r.tab === 'mt1' && ov === 'chain') { r.sub = 'map'; r.anchor = 'vt-ov-models-q'; }  // tab con cũ, gộp vào Bản đồ ngành 30/11/2026
+  if (r.tab === 'mt1' && ov === 'chain') r.sub = 'map';  // tab con cũ, gộp vào Bản đồ ngành 30/11/2026
   if (r.tab === 'mt2' && sec && !r.sub) { const a = SEC_ALIAS[sec]; if (a) { r.sub = a[0]; r.stage = a[1]; } }
   if (r.tab === 'mt14' && fn) r.sub = fn;
   return r;
@@ -293,7 +293,7 @@ function dataBrief() {
   return s;
 }
 // 30/11/2026: Bản đồ ngành = 3 module (app/telecom-valuechain.js, dữ liệu window.TELECOM.vc từ data/telecom/value-chain.json):
-// 0.1 hệ sinh thái (thay sơ đồ ValueChain + bảng doanh nghiệp theo khâu), 0.2 mô hình kinh doanh (thay tab con "Chuỗi giá trị theo mô hình"), 0.3 ma trận mức liên quan.
+// 0.1 hệ sinh thái (thay sơ đồ ValueChain + bảng doanh nghiệp theo khâu), 0.2 ma trận mức liên quan (02/12 bỏ mục mô hình kinh doanh).
 function mapPane(p) {
   if (!window.VTValueChain || !T.vc) return;
   VTValueChain.mount(p, {T, F, FE, fin, nf, sg, esc, el, per, dmy, go, srcLine, yearly, LQ, FIN_SRC, qpanel});
@@ -515,22 +515,13 @@ function leadCtrSeg() {
   const y = seg[0][1].y, tot = seg.reduce((a, [, x]) => a + (x.y === y ? x.v : 0), 0), d = seg.filter(([, x]) => fin(x.pv)).map(([n, x]) => [n, x.v - x.pv]).sort((a, b) => b[1] - a[1]);
   return `CTR năm ${y} (số theo mảng do CTR công bố): ${seg.map(([n, x]) => `${n} ${nf(x.v, 0)} tỷ (${nf(x.v / tot * 100, 0)}%)`).join(', ')}.${d.length ? ` Tăng so ${+y - 1} chủ yếu từ ${d.slice(0, 2).map(([n, v]) => `${n} ${sg(v, 0)} tỷ`).join(', ')}.` : ''} Doanh thu hạ tầng chia số trạm sở hữu cuối năm là chỉ số tham chiếu (tử số: doanh thu mảng cho thuê cả năm; mẫu số: trạm sở hữu cuối năm).`;
 }
-const DOC_GROUP = d => /65\/2025|Starlink|3168/.test(d) ? 'license' : /1132|193\/2025|2G/.test(d) ? 'roadmap' : 'market';
+// Chính sách (03/12/2026): khuôn Điện — 2 nhóm, 6 module, mỗi module một chart; dữ liệu data/telecom/cs.json → app/telecom-policy.js.
 function policyPane(p) {
   { const ds = [...(T.policy || []).map(x => x.issued || x.date), ...(T.spectrum || []).map(x => x.date), ...FG.filter(x => x.operator === 'Toàn quốc').map(x => x.date)].filter(d => d && d <= TODAY).sort();
     if (ds.length) p._asof = dmy(ds.at(-1)); }
-  const sp = T.spectrum || [];
-  const c1 = tableCard('vt-pol-spectrum', 'Đấu giá, cấp phép và phí tần số', ['Ngày', 'Băng tần', 'Doanh nghiệp', 'Giá trúng (tỷ đ)', 'Giá khởi điểm (tỷ đ)', 'Thời hạn', 'Nghĩa vụ'], sp.map(x => [dmy(x.date), esc(x.band), esc(x.winner), nf(x.price_bn_vnd, 1), nf(x.reserve_bn_vnd, 1), fin(x.term_years) ? x.term_years + ' năm' : '—', esc(x.obligation)]), sp.map(x => x.src));
-  const ST = {'in effect': 'Đã hiệu lực', draft: 'Dự thảo', plan: 'Kế hoạch'};
-  const docTable = (id, title, g) => { const r = [...(T.policy || [])].filter(x => DOC_GROUP(x.doc) === g).sort((a, b) => b.date.localeCompare(a.date));
-    return tableCard(id, title, ['Văn bản', 'Nội dung', 'Tác động đến hoạt động kinh doanh', 'Ban hành', 'Hiệu lực', 'Mốc nguồn ghi', 'Trạng thái'], r.map(x => [esc(x.doc), `<b>${esc(x.title)}</b>`, esc(x.effect), x.issued ? dmy(x.issued) : '—', x.effective ? dmy(x.effective) : '—', dmy(x.date), ST[x.status] || esc(x.status)]), r.map(x => x.src), 'Ngày ban hành, hiệu lực chỉ ghi khi văn bản nguồn nêu rõ'); };
-  const g2 = FG.filter(x => x.operator === 'Toàn quốc').sort((a, b) => a.date.localeCompare(b.date));
-  const c3 = tableCard('vt-pol-roadmap', 'Mốc toàn quốc: 5G và dừng 2G', ['Ngày', 'Giá trị', 'Nội dung', 'Loại'], g2.map(x => [dmy(x.date), fin(x.value) ? `${nf(x.value, x.value < 100 ? 1 : 0)} ${esc(x.unit)}` : '—', esc(x.text), x.status === 'target' ? 'Mục tiêu' : 'Thực tế']), g2.map(x => x.src));
-  stages(p, 'mt2', 'policy', [
-    ['license', 'Cấp phép', 'Cấp phép & phổ tần', [qpanel('5.1', 'Nhà mạng trả bao nhiêu cho tần số, kèm nghĩa vụ gì?', [c1, docTable('vt-pol-docs-license', 'Văn bản về tần số và cấp phép', 'license')], 'Biến số kinh doanh: <b>giá trúng đấu giá</b> là chi phí quyền sử dụng tần số trong thời hạn giấy phép; <b>CAPEX thực hiện nghĩa vụ</b> (xây trạm, phủ xã) là khoản riêng, nhà mạng chưa công bố số. Mốc và biến số cần theo dõi ở ' + go('Triển vọng', 'mt1:outlook') + '; diễn biến mới ở ' + go('Chủ đề nóng', 'mt7'))]],
-    ['roadmap', 'Lộ trình', 'Lộ trình & nghĩa vụ triển khai', [qpanel('5.2', 'Lộ trình 5G, dừng 2G và nghĩa vụ hạ tầng đang ở đâu?', [c3, docTable('vt-pol-docs-roadmap', 'Văn bản về lộ trình và nghĩa vụ triển khai', 'roadmap')], `Nghĩa vụ đo theo các tiêu chí khác nhau: <b>số trạm/BTS</b> (≥3.000 trạm 5G sau 2 năm với băng 5G; ≥5.500 BTS sau 2 năm với 900 MHz), <b>tỷ lệ xã có sóng</b> (900 MHz: 60% sau 2 năm, 100% sau 4 năm), <b>tỷ lệ dân số được phủ</b> (mục tiêu 99% năm 2030). Bảng văn bản tách ngày ban hành, ngày hiệu lực và mốc nguồn ghi; kỳ mục tiêu và hạn nghĩa vụ ở ${go('Triển vọng', 'mt1:outlook')}. ${go('Tiến độ 5G theo nhà mạng', 'mt2:mobile:network')}`)]],
-    ['market', 'Thị trường', 'Quy định về giá cước & cạnh tranh', [qpanel('5.3', 'Văn bản nào thay đổi luật chơi về giá, cạnh tranh và sở hữu?', [docTable('vt-pol-docs', 'Văn bản về thị trường, giá cước và sở hữu', 'market')], `Biến số kinh doanh: Luật Viễn thông 2023 cho phép Bộ hướng dẫn giá thuê hạ tầng kỹ thuật thụ động và yêu cầu chung cư bảo đảm tối thiểu 2 nhà mạng (tác động giá thuê hạ tầng, cạnh tranh tại tòa nhà); xác thực sinh trắc thuê bao (2026) tác động số SIM ghi nhận. Dự thảo chuyển quyền đại diện vốn VNPT về Bộ KH&CN chỉ có hiệu lực khi Chính phủ ban hành nghị định sửa Nghị định 55/2025 — văn bản cần kiểm tra tiếp.`)]]
-  ]);
+  const host = el('div', 'vt-policy-host'); p.append(host);
+  const mount = () => window.TelecomPolicy && window.TelecomPolicy.build(host);
+  if (!mount()) queue.push(mount);
 }
 // Danh mục bộ dữ liệu & phương pháp cập nhật (cuối Bức tranh ngành) bỏ 26/11/2026 theo yêu cầu người dùng.
 /* ================= Tài chính ngành ================= */
@@ -617,7 +608,7 @@ const BTAB = [
   ['policy', '05', 'Chính sách', 'Chính sách', 'Cấp phép và phổ tần → lộ trình, nghĩa vụ triển khai → quy định về giá cước và cạnh tranh', policyPane]
 ];
 const OTAB = [
-  ['map', '00', 'Bản đồ ngành', 'Bản đồ ngành', 'Hệ sinh thái → mô hình kinh doanh → mức liên quan của từng doanh nghiệp với yếu tố ngành', mapPane, 'Hệ sinh thái · mô hình · mức liên quan'],
+  ['map', '00', 'Bản đồ ngành', 'Bản đồ ngành', 'Hệ sinh thái → mức liên quan của từng doanh nghiệp với yếu tố ngành', mapPane, 'Hệ sinh thái · mức liên quan'],
   ['outlook', '01', 'Triển vọng', 'Triển vọng', 'Cấp phép, nghĩa vụ phủ sóng, mục tiêu 5G và kế hoạch doanh nghiệp phía trước', outlookPane, 'Mốc cấp phép, 5G, kế hoạch']
 ];
 const FTAB = [
@@ -629,7 +620,7 @@ function start() {
   const st = el('style'); st.textContent = CSS; document.head.append(st);
   const pane = k => document.querySelector(`.majorpane[data-tab="${k}"]`);
   document.querySelectorAll('.majortabbtn').forEach(b => { b.setAttribute('role', 'tab'); b.addEventListener('click', () => showTab(b.dataset.tab, true)); });
-  const p1 = pane('mt1'); if (p1) { const b = dataBrief(); if (b) p1.append(b); head(p1, 'Tổng quan ngành viễn thông', 'Bản đồ ngành → chuỗi giá trị từng mô hình → triển vọng. Doanh nghiệp niêm yết ở tab Tài chính ngành.'); subtabs(p1, 'mt1', OTAB); }
+  const p1 = pane('mt1'); if (p1) { const b = dataBrief(); if (b) p1.append(b); head(p1, 'Tổng quan ngành viễn thông', 'Bản đồ ngành → triển vọng. Doanh nghiệp niêm yết ở tab Tài chính ngành.'); subtabs(p1, 'mt1', OTAB); }
   const p2 = pane('mt2'); if (p2) { head(p2, 'Bức tranh ngành', 'Mỗi mục đi theo các khâu; mỗi nhóm trả lời một câu hỏi bằng dữ liệu, biểu đồ đặt ngay bên dưới.'); subtabs(p2, 'mt2', BTAB); }
   const p14 = pane('mt14'); if (p14) { head(p14, 'Tài chính ngành', 'Số tổng hợp từ BCTC hợp nhất của rổ doanh nghiệp niêm yết đang chọn; không đại diện toàn thị trường viễn thông Việt Nam.'); subtabs(p14, 'mt14', FTAB); }
   const p7 = pane('mt7'); if (p7) { const s = el('section', 'section'); s.innerHTML = '<div id="vt-news" aria-label="Tin ngành Viễn thông"><p role="status">Đang tải tin ngành Viễn thông…</p></div>'; p7.append(s); }

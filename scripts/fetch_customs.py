@@ -61,7 +61,8 @@ def tonum(t):
 
 def curl(url, out=None):
     args = ['curl', '-sfL', '-m', '120', url] + (['-o', str(out)] if out else [])
-    return subprocess.run(args, check=True, capture_output=True, text=out is None).stdout
+    r = subprocess.run(args, check=True, capture_output=True).stdout
+    return r.decode('utf-8') if out is None else r  # 03/12/2026: giải mã UTF-8 tường minh (Windows mặc định cp1252 làm hỏng tiêu đề)
 
 
 def pick_file(e):
@@ -82,7 +83,7 @@ def releases(since, recent=0):
                                        when(e.get('ngayChinhThuc')) if str(e.get('fileChinhThuc') or '').startswith('https://files.') else dt.date.min) >= cut]
     out, alt = {}, []
     for e in rows:
-        m = re.search(r'tháng (\d{1,2})/(\d{4})', e.get('tieuDe') or '')
+        m = re.search(r'tháng\s+(\d{1,2})/(\d{4})', e.get('tieuDe') or '')  # 03/12/2026: tiêu đề 2N T1/2025 có 2 dấu cách ("tháng  01/2025") → trước đây bỏ sót
         u, kind = pick_file(e)
         if not m or not u:
             continue
@@ -110,7 +111,8 @@ def releases(since, recent=0):
 
 
 def lines(pdf):
-    return subprocess.run(['pdftotext', '-layout', str(pdf), '-'], check=True, capture_output=True, text=True).stdout.split('\n')
+    # 03/12/2026: -enc UTF-8 + giải mã tường minh (trên Windows mặc định không phải UTF-8).
+    return subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(pdf), '-'], check=True, capture_output=True).stdout.decode('utf-8', 'replace').split('\n')
 
 
 def parse(pdf, report):
@@ -165,7 +167,7 @@ def main():
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
     rel = releases(a.since, a.recent)
-    old = json.loads(OUT.read_text()) if a.recent and OUT.exists() else {'series': {}, 'files': {}}
+    old = json.loads(OUT.read_text(encoding='utf-8')) if a.recent and OUT.exists() else {'series': {}, 'files': {}}
     series, files = {k: dict(v) for k, v in old['series'].items()}, dict(old.get('files', {}))
     for (report, y, m), (u, kind) in sorted(rel.items()):
         f = cache / re.sub(r'[^\w.()-]', '_', u.split('TONG_CUC/')[-1])
@@ -194,7 +196,7 @@ def main():
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({'source': 'Cục Hải quan · số liệu thống kê xuất nhập khẩu hằng tháng', 'url': PAGE,
                                'files': files, 'series': {k: dict(sorted(v.items())) for k, v in sorted(series.items())}},
-                              ensure_ascii=False, indent=0) + '\n')
+                              ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
     print(len(files), 'months', {k: len(v) for k, v in series.items()})
 
 

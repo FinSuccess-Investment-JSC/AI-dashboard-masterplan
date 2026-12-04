@@ -1,5 +1,11 @@
 # Project instructions
 
+## Repo ở GitLab công ty (từ 02/12/2026)
+- Repo nguồn nằm ở **gitlab.fisc.vn** (group `finsuccess`): `origin` phải là GitLab. Trước khi sửa `git pull origin main`, xong `git push origin main`. **Không đẩy lên GitHub** (GitHub chỉ còn phục vụ website; main bị khóa ghi, đẩy vào sẽ báo GH013).
+- Clone mới: `git clone https://gitlab.fisc.vn/finsuccess/AI-dashboard-masterplan.git`. Nếu `git remote -v` còn trỏ github.com thì đổi: `git remote set-url origin https://gitlab.fisc.vn/finsuccess/AI-dashboard-masterplan.git`.
+- Không dùng `gh`/PR GitHub; dùng Merge Request trên GitLab. CI chạy bằng `.gitlab-ci.yml` (GitHub Actions đã tắt).
+
+
 - **Dữ liệu Wi (người dùng chốt 26/10/2026):** được dùng lại WiMCP/WiData/Wifeed cho mọi dashboard (bỏ lệnh cấm ngoài Bank ngày 16/10/2026). Các script nguồn công khai (`scripts/build_sector_public.py`, `scripts/fetch_public_fs.py`) vẫn giữ làm nguồn bổ sung/đối chiếu.
 
 

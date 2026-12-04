@@ -1,0 +1,22 @@
+{
+ "note": "Số chép tay từ nguồn đã mở nguyên văn (xem evidence_quote); không nội suy.",
+ "observations": [
+  {
+   "series_id": "capita_dav",
+   "indicator_name": "Chi tiêu thuốc bình quân đầu người (Cục Quản lý Dược)",
+   "period": "2025",
+   "frequency": "annual",
+   "value": 78.3,
+   "unit": "USD/người/năm",
+   "data_definition": "Số dẫn báo cáo Cục QLD; phạm vi giá không nêu",
+   "geographic_scope": "Việt Nam",
+   "source_url": "https://stockbiz.vn/tin-tuc/cuoc-chien-moi-cua-nganh-duoc/40361759",
+   "source_document": "Stockbiz dẫn báo cáo Cục Quản lý Dược",
+   "publication_date": null,
+   "data_status": "estimate",
+   "evidence_quote": "chi tiêu bình quân của Việt Nam đạt 78,3 USD/người vào năm 2025",
+   "opened_at": "2026-10-12",
+   "last_updated": "2026-12-03"
+  }
+ ]
+}

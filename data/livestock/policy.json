@@ -1,0 +1,290 @@
+{
+  "as_of": "2026-12-02",
+  "note": "Nguồn duy nhất của Chăn nuôi › Bức tranh ngành › 03 Chính sách (Chan-nuoi/app/livestock-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_livestock_policy.py",
+  "groups": [
+    {"id": "input", "n": 1, "label": "Thức ăn & đầu vào", "modules": ["1.1", "1.2"]},
+    {"id": "farm", "n": 2, "label": "Trang trại & dịch bệnh", "modules": ["2.1", "2.2"]},
+    {"id": "meat", "n": 3, "label": "Thịt & thương mại", "modules": ["3.1", "3.2", "3.3"]}
+  ],
+  "modules": [
+    {
+      "id": "1.1",
+      "block": "cn-cs-01",
+      "short": "Thuế nhập khẩu ngô, khô đậu",
+      "title": "Bỏ thuế nhập khẩu ngô, khô đậu tương giúp nhà máy cám tiết kiệm bao nhiêu?",
+      "insight": "Ngô hạt và khô dầu đậu tương về thuế MFN 0% từ 31/3/2025 (NĐ 73/2025). Argentina và Brazil, hai nước không có FTA với Việt Nam, cung 81% trong 11,91 triệu tấn ngô nhập năm 2025 (khoảng 2,38 tỷ USD): mức 2% cũ trên phần này tương đương ~47 triệu USD/năm, ~5 USD/tấn ngô.",
+      "badge": "",
+      "viz": [
+        {"kind": "dumbbell", "title": "Thuế nhập khẩu MFN trước và sau NĐ 73/2025", "sub": "% trị giá nhập khẩu · từ 31/3/2025", "unit": "%",
+          "rows": [
+            {"label": "Ngô hạt", "before": [2, 2], "after": 0},
+            {"label": "Khô dầu đậu tương", "before": [1, 2], "after": 0}
+          ],
+          "source": "Chính phủ (NĐ 73/2025/NĐ-CP)"},
+        {"kind": "hbar", "title": "Ngô nhập khẩu năm 2025 theo nước xuất xứ", "sub": "triệu tấn · % tổng lượng 11,91 triệu tấn", "unit": "triệu tấn", "digits": 2,
+          "rows": [
+            {"label": "Argentina", "value": 5.54, "text": "5,54 · 46,5%", "color": "plum"},
+            {"label": "Brazil", "value": 4.15, "text": "4,15 · 34,8%", "color": "plum"},
+            {"label": "Thị trường khác", "value": 2.22, "text": "2,22 · 18,7%", "color": "grey"}
+          ],
+          "legend": [["plum", "Không có FTA với Việt Nam: chịu thuế MFN"], ["grey", "Gồm nước có FTA (Campuchia…)"]],
+          "source": "Cục Hải quan"}
+      ],
+      "impacts": [
+        {"dir": "up", "who": "Nhà máy thức ăn chăn nuôi", "text": "Giá ngô, khô đậu nhập rẻ đi đúng bằng mức thuế cũ (~5 USD/tấn ngô)."},
+        {"dir": "up", "who": "Trại heo mua cám", "text": "Hưởng một phần qua giá cám, tùy cạnh tranh giữa các hãng cám."},
+        {"dir": "flat", "who": "Ngô từ nước có FTA", "text": "Hàng ASEAN đã hưởng 0% từ trước, không đổi."}
+      ],
+      "channels": ["Chi phí", "Biên gộp"],
+      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}],
+      "explain": "Thuế MFN áp cho hàng từ nước không có hiệp định thương mại tự do với Việt Nam (Argentina, Brazil). NĐ 73/2025 sửa Biểu thuế nhập khẩu ưu đãi: ngô hạt 2% → 0%; khô dầu đậu tương 1% và 2% → 0%. Giá nhập bình quân ngô năm 2025 là 248,1 USD/tấn nên mức 2% cũ tương đương ~5 USD/tấn.",
+      "pitfall": "Thuế về 0% không có nghĩa giá cám giảm: giá thức ăn chăn nuôi vẫn tăng bình quân 1.000–1.200 đ/kg từ đầu năm 2026 do giá ngô, đậu tương nhập tăng; 10 tháng 2026 kim ngạch nhập ngô tăng 26,5%, đậu tương tăng 43,6%.",
+      "legal": [
+        ["Văn bản", "Nghị định 73/2025/NĐ-CP sửa đổi mức thuế suất thuế nhập khẩu ưu đãi một số mặt hàng"],
+        ["Hiệu lực", "31/3/2025 (ngày ký)"],
+        ["Nội dung", "Ngô hạt 2% → 0%; khô dầu đậu tương 1%, 2% → 0%"]
+      ],
+      "sources": [
+        {"label": "VnEconomy: Giảm thuế nhập khẩu nhiều mặt hàng từ 31/3/2025", "url": "https://vneconomy.vn/giam-thue-nhap-khau-nhieu-mat-hang-tu-31-3-2025.htm", "date": ""},
+        {"label": "Tạp chí Công Thương: Giảm thuế nhập khẩu một số mặt hàng từ 31/3/2025", "url": "https://tapchicongthuong.vn/giam-thue-nhap-khau-mot-so-mat-hang-tu-31-3-2025-138889.htm", "date": ""},
+        {"label": "Báo Hà Tĩnh (số liệu Cục Hải quan): Nhập khẩu ngô năm 2025 đạt 11,91 triệu tấn", "url": "https://baohatinh.vn/tv/nhap-khau-ngo-nam-2025-dat-1191-trieu-tan-kim-ngach-giam-gan-3-33608.html", "date": "2026-01-10"},
+        {"label": "VnBusiness: Giá lợn hơi giảm sâu, giá thức ăn tăng 1.000–1.200 đ/kg", "url": "https://vnbusiness.vn/gia-lon-hoi-giam-sau-tren-ca-nuoc-nhieu-noi-xuong-45000-dongkg.html", "date": "2026-10-26"},
+        {"label": "MekongAsean: nhập khẩu nông sản 10 tháng 2026", "url": "https://mekongasean.vn/nhung-nhom-hang-nong-lam-thuy-san-xuat-sieu-trong-10-thang-61518.html", "date": "2026-11-05"}
+      ]
+    },
+    {
+      "id": "1.2",
+      "block": "cn-cs-02",
+      "short": "Thuế GTGT thức ăn chăn nuôi",
+      "title": "Thức ăn chăn nuôi không chịu thuế GTGT: vì sao giá cám nội lại đắt thêm 3–5%?",
+      "insight": "Thức ăn chăn nuôi vẫn thuộc diện không chịu thuế GTGT nên nhà máy cám trong nước không được khấu trừ, hoàn thuế GTGT đã trả ở đầu vào; Hiệp hội Gia cầm ước giá thành cám nội tăng khoảng 3–5% và kiến nghị sửa (8/11/2026). Nông sản thô dùng làm thức ăn đã trở lại cách tính cũ từ 1/1/2026 (Luật 149/2025).",
+      "badge": "Đang kiến nghị sửa",
+      "viz": [
+        {"kind": "regime", "title": "Thuế GTGT ở khâu thức ăn chăn nuôi qua ba giai đoạn luật", "sub": "theo ngày áp dụng · rê chuột xem nội dung", "from": "2025-01", "to": "2026-12",
+          "rows": [
+            {"label": "Thức ăn chăn nuôi (thành phẩm)", "spans": [
+              {"from": "2025-01", "to": "2026-12", "text": "Không chịu thuế · không khấu trừ thuế đầu vào", "color": "plum"}]},
+            {"label": "Nông sản thô dùng làm thức ăn, khâu thương mại", "spans": [
+              {"from": "2025-01", "to": "2025-06", "text": "Không chịu thuế", "tip": "Luật Thuế GTGT 2008 (sửa đổi), áp dụng đến 30/6/2025", "color": "teal"},
+              {"from": "2025-07", "to": "2025-12", "text": "Như nông sản thô", "tip": "Luật 48/2024/QH15, 1/7–31/12/2025: áp nguyên tắc chung như sản phẩm nông nghiệp thô", "color": "gold"},
+              {"from": "2026-01", "to": "2026-12", "text": "Trở lại cách tính trước 7/2025", "tip": "Luật 149/2025/QH15 từ 1/1/2026: bãi bỏ quy định áp nguyên tắc chung cho nông sản dùng làm thức ăn chăn nuôi", "color": "teal"}]}
+          ],
+          "marks": [{"date": "2026-11", "text": "8/11/2026: Hiệp hội Gia cầm kiến nghị"}],
+          "range": {"label": "Giá thành cám nội tăng vì không khấu trừ thuế đầu vào", "low": 3, "high": 5, "unit": "%", "max": 10, "note": "ước tính của Hiệp hội Gia cầm Việt Nam"},
+          "source": "Quốc hội (Luật 48/2024, Luật 149/2025); Hiệp hội Gia cầm Việt Nam"}
+      ],
+      "impacts": [
+        {"dir": "down", "who": "Nhà máy cám trong nước", "text": "Thuế GTGT trả cho bao bì, dịch vụ, máy móc thành chi phí, không được khấu trừ, hoàn."},
+        {"dir": "down", "who": "Trại heo mua cám", "text": "Gánh phần chi phí cộng vào giá cám."},
+        {"dir": "flat", "who": "Ngô, đậu tương ở khâu thương mại", "text": "Từ 1/1/2026 trở lại cách tính trước tháng 7/2025."}
+      ],
+      "channels": ["Chi phí", "Biên gộp"],
+      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}],
+      "explain": "Doanh nghiệp bán hàng không chịu thuế GTGT thì không được khấu trừ, hoàn thuế GTGT đã trả khi mua đầu vào; khoản thuế này nằm lại trong giá vốn. Hiệp hội Gia cầm Việt Nam gửi kiến nghị qua VCCI (8/11/2026): sửa cơ chế để nhà máy cám được khấu trừ thuế đầu vào, khôi phục ân hạn 30 ngày nộp thuế nhập khẩu nguyên liệu thức ăn và thuốc thú y. Khoảng 70–80% khô dầu đậu tương, ngô và lúa mì dùng làm thức ăn là hàng nhập.",
+      "pitfall": "\"Không chịu thuế\" khác \"thuế suất 0%\": hàng chịu thuế 0% vẫn được khấu trừ, hoàn thuế đầu vào; hàng không chịu thuế thì không.",
+      "legal": [
+        ["Đến 30/6/2025", "Luật Thuế GTGT 2008 (sửa đổi): thức ăn chăn nuôi không chịu thuế"],
+        ["1/7–31/12/2025", "Luật Thuế GTGT 48/2024/QH15: thức ăn chăn nuôi không chịu thuế; nông sản thô dùng làm thức ăn áp nguyên tắc chung như nông sản thô"],
+        ["Từ 1/1/2026", "Luật 149/2025/QH15 sửa đổi Luật Thuế GTGT (thông qua 11/12/2025): bỏ quy định riêng cho nông sản dùng làm thức ăn; ngưỡng doanh thu hộ kinh doanh không chịu thuế nâng từ 200 lên 500 triệu đồng/năm"],
+        ["Kiến nghị", "Hiệp hội Gia cầm Việt Nam, 8/11/2026: cho khấu trừ thuế đầu vào, ân hạn 30 ngày thuế nhập khẩu nguyên liệu"]
+      ],
+      "sources": [
+        {"label": "EY Việt Nam: Tin nhanh về thuế tháng 12/2025, Luật sửa đổi Luật Thuế GTGT", "url": "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/luat-sua-doi-luat-thue-gia-tri-gia-tang", "date": ""},
+        {"label": "Báo Nông nghiệp và Môi trường: VPA kiến nghị tháo gỡ vướng mắc về thuế và hải quan", "url": "https://nongnghiepmoitruong.vn/vpa-kien-nghi-thao-go-vuong-mac-ve-thue-va-hai-quan-d840425.html", "date": "2026-11-08"}
+      ]
+    },
+    {
+      "id": "2.1",
+      "block": "cn-cs-03",
+      "short": "Dịch tả heo châu Phi",
+      "title": "Đợt dịch tả heo châu Phi 2025 lớn đến đâu so với 2019?",
+      "insight": "Năm 2025 khoảng 1,27 triệu con heo chết, tiêu hủy vì dịch tả heo châu Phi, bằng ~21% đợt 2019 (gần 6 triệu con); riêng quý III/2025 hơn 946 nghìn con. Dịch chưa dứt: đến 26/10/2026 còn 26 địa phương có dịch chưa qua 21 ngày.",
+      "badge": "",
+      "viz": [
+        {"kind": "bars", "title": "Heo chết, tiêu hủy do dịch tả heo châu Phi", "sub": "nghìn con · theo kỳ số liệu công bố", "unit": "nghìn con", "digits": 0, "stacked": true,
+          "categories": ["2019", "2020", "2025", "2T/2026"],
+          "series": [
+            {"name": "Cả kỳ", "color": "plum", "values": [6000, 90, null, 12.7], "labels": ["gần 6.000", "≈90", "", "12,7"]},
+            {"name": "Quý III/2025", "color": "navy", "values": [null, null, 946, null], "labels": ["", "", "946", ""]},
+            {"name": "Các quý còn lại 2025", "color": "lblue", "values": [null, null, 324, null], "labels": ["", "", "324", ""]}
+          ],
+          "totals": ["gần 6.000", "≈90", "1.270", "12,7"],
+          "source": "Tổng cục Thống kê; Cục Chăn nuôi và Thú y"}
+      ],
+      "impacts": [
+        {"dir": "down", "who": "Hộ, gia trại nhỏ", "text": "Ổ dịch chủ yếu bùng phát ở hộ chăn nuôi nhỏ lẻ: mất đàn, tái đàn chậm."},
+        {"dir": "up", "who": "Trại lớn an toàn sinh học", "text": "Cung heo giảm đẩy giá heo hơi khi dịch lan rộng."},
+        {"dir": "down", "who": "Khâu giết mổ, chế biến", "text": "Giá heo nguyên liệu tăng khi cung hụt."}
+      ],
+      "channels": ["Sản lượng", "Giá bán", "Chi phí"],
+      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}, {"t": "HAG", "k": "direct"}, {"t": "MML", "k": "indirect"}],
+      "explain": "Công cụ chính sách khi có dịch: tiêu hủy bắt buộc, hỗ trợ người nuôi theo kg heo hơi (mục 2.2) và vaccine. Năm 2019 tổng đàn heo tháng 12 giảm khoảng 25,5% so với cùng kỳ; năm 2020 số heo tiêu hủy chỉ bằng 1,5% năm 2019. Tháng 7/2025 phát sinh 571 ổ dịch, gần 73,5 nghìn con chết, tiêu hủy trong tháng; đến tháng 8/2025 cả nước có 1.094 ổ dịch tại 33/34 địa phương. Hai tháng đầu 2026: 225 ổ dịch tại 23 tỉnh, 12.676 con. Vaccine AVAC ASF LIVE sản xuất trong nước đã xuất khoảng 1,3 triệu liều sang Philippines.",
+      "pitfall": "Số 2020 là ước tính từ tỷ lệ 1,5% của năm 2019 do Tổng cục Thống kê công bố; quý còn lại 2025 = cả năm 1,27 triệu trừ quý III.",
+      "legal": [
+        ["Số liệu", "Tổng cục Thống kê (báo cáo kinh tế – xã hội), Cục Chăn nuôi và Thú y"],
+        ["Hỗ trợ", "Nghị định 116/2025/NĐ-CP (mục 2.2)"]
+      ],
+      "sources": [
+        {"label": "Tổng cục Thống kê: Tình hình kinh tế – xã hội quý IV và năm 2025", "url": "https://www.nso.gov.vn/bai-top/2026/01/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/", "date": ""},
+        {"label": "Tổng cục Thống kê: Báo cáo kinh tế – xã hội quý III và 9 tháng 2025", "url": "https://www.nso.gov.vn/bai-top/2025/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2025/", "date": ""},
+        {"label": "Tổng cục Thống kê: Chăn nuôi lợn đang đà hồi phục", "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/04/chan-nuoi-lon-dang-da-hoi-phuc/", "date": ""},
+        {"label": "SGGP: 2 tháng đầu năm 2026 gần 12.700 con heo chết, buộc tiêu hủy", "url": "https://www.sggp.org.vn/2-thang-dau-nam-2026-ca-nuoc-co-gan-12700-con-heo-chet-buoc-tieu-huy-vi-dich-post840883.html", "date": ""},
+        {"label": "Nhân Dân: Sản xuất nông, lâm nghiệp và thủy sản tháng 10/2026", "url": "https://nhandan.vn/san-xuat-nong-lam-nghiep-va-thuy-san-thang-102026-dat-ket-qua-tich-cuc-post999972.html", "date": ""},
+        {"label": "Báo Nông nghiệp và Môi trường: Hoàn tất đơn hàng 300.000 liều vaccine ASF xuất sang Philippines", "url": "https://nongnghiepmoitruong.vn/hoan-tat-don-hang-300000-lieu-vaccine-asf-xuat-khau-sang-philippines-d835785.html", "date": "2026-10-12"}
+      ]
+    },
+    {
+      "id": "2.2",
+      "block": "cn-cs-04",
+      "short": "Hỗ trợ heo tiêu hủy",
+      "title": "Heo phải tiêu hủy vì dịch được nhà nước hỗ trợ bao nhiêu mỗi kg?",
+      "insight": "Từ 25/7/2025 heo buộc tiêu hủy được hỗ trợ 40.000 đ/kg hơi (NĐ 116/2025, thay mức 38.000 đ/kg của NĐ 02/2017), bằng khoảng 70–77% giá heo hơi 52.000–57.000 đ/kg ngày 28/11/2026; phần chênh còn lại người nuôi tự chịu.",
+      "badge": "",
+      "viz": [
+        {"kind": "hbar", "title": "Mức hỗ trợ heo buộc tiêu hủy do dịch qua các văn bản", "sub": "đ/kg heo hơi · dải xám: giá heo hơi ngày 28/11/2026", "unit": "đ/kg hơi", "digits": 0, "max": 60000,
+          "rows": [
+            {"label": "NĐ 02/2017 (từ 25/2/2017)", "value": 38000, "text": "38.000", "color": "lblue"},
+            {"label": "QĐ 793/2019 · heo thịt", "value": 25000, "text": "25.000", "color": "lblue"},
+            {"label": "QĐ 793/2019 · heo nái, đực giống", "value": 30000, "text": "30.000", "color": "lblue"},
+            {"label": "NĐ 116/2025 (từ 25/7/2025)", "value": 40000, "text": "40.000", "color": "navy"}
+          ],
+          "band": {"low": 52000, "high": 57000, "text": "Giá heo hơi 52.000–57.000"},
+          "source": "Chính phủ (NĐ 02/2017, NĐ 116/2025); Thủ tướng (QĐ 793/2019); Báo Lào Cai"}
+      ],
+      "impacts": [
+        {"dir": "up", "who": "Người nuôi có heo bị tiêu hủy", "text": "Được bù 40.000 đ/kg hơi, cao hơn mức 38.000 đ/kg trước đây."},
+        {"dir": "down", "who": "Người nuôi", "text": "Vẫn mất phần chênh với giá bán và chi phí tái đàn; nghị định không hỗ trợ tái đàn."},
+        {"dir": "flat", "who": "Doanh nghiệp niêm yết", "text": "Mức bù tính theo kg hơi, có điều kiện; tác động chính vẫn là giá heo."}
+      ],
+      "channels": ["Dòng tiền", "Chi phí"],
+      "tickers": [{"t": "DBC", "k": "potential"}, {"t": "BAF", "k": "potential"}, {"t": "HPA", "k": "potential"}],
+      "explain": "Nghị định 116/2025/NĐ-CP (ký 5/6/2025) quy định mức hỗ trợ khắc phục dịch bệnh động vật: heo 40.000 đ/kg hơi; trâu, bò, ngựa, dê 50.000 đ/kg; gà, vịt, ngan, ngỗng, bồ câu 35.000 đ/kg. Nhà nước hỗ trợ một phần thiệt hại, không đền bù toàn bộ; người tham gia chống dịch được trả thù lao theo ngày. Đợt dịch tả heo châu Phi 2019 áp dụng riêng QĐ 793/QĐ-TTg (27/6/2019): heo con, heo thịt 25.000 đ/kg; heo nái, đực giống đang khai thác 30.000 đ/kg.",
+      "pitfall": "Mức hỗ trợ trả theo kg heo hơi bị tiêu hủy, không theo giá thị trường; giá heo càng cao, phần thiệt hại người nuôi tự gánh càng lớn.",
+      "legal": [
+        ["Hiện hành", "Nghị định 116/2025/NĐ-CP, Điều 6 khoản 1 điểm c: heo 40.000 đ/kg hơi; hiệu lực 25/7/2025"],
+        ["Thay thế", "Nghị định 02/2017/NĐ-CP: heo 38.000 đ/kg hơi"],
+        ["Riêng dịch 2019", "Quyết định 793/QĐ-TTg ngày 27/6/2019: 25.000–30.000 đ/kg hơi, áp dụng đến 31/12/2019"]
+      ],
+      "sources": [
+        {"label": "LuatVietnam: Nghị định 116/2025/NĐ-CP chính sách hỗ trợ khắc phục dịch bệnh động vật", "url": "https://luatvietnam.vn/chinh-sach/nghi-dinh-116-2025-nd-cp-chinh-sach-ho-tro-khac-phuc-dich-benh-dong-vat-hieu-qua-402296-d1.html", "date": "2025-06-05"},
+        {"label": "Báo Đầu tư: Heo bị tiêu hủy do dịch bệnh được hỗ trợ 40.000 đồng/kg", "url": "https://baodautu.vn/heo-bi-tieu-huy-do-dich-benh-duoc-ho-tro-40000-dongkg-d299079.html", "date": "2025-06-08"},
+        {"label": "LawNet: mức hỗ trợ theo Nghị định 02/2017/NĐ-CP", "url": "https://lawnet.vn/thong-tin-phap-luat/en/tu-van-luat/rates-of-assistance-in-agricultural-production-for-the-revival-of-production-of-areas-suffering-from-losses-caused-by-natural-disasters-and-epidemics-in-vietnam-122296.html", "date": ""},
+        {"label": "Tuổi Trẻ: Hỗ trợ người có heo bị dịch tả châu Phi từ 25.000–30.000 đồng/kg", "url": "https://tuoitre.vn/ho-tro-nguoi-co-heo-bi-dich-ta-chau-phi-tu-25-000-30-000-dong-kg-20190627211651095.htm", "date": "2019-06-27"},
+        {"label": "Báo Lào Cai: Giá lợn hơi ngày 28/11/2026", "url": "https://baolaocai.vn/gia-lon-hoi-hom-nay-28112026-tang-tai-ca-ba-mien-cao-nhat-57000-dongkg-post915659.html", "date": "2026-11-28"}
+      ]
+    },
+    {
+      "id": "3.1",
+      "block": "cn-cs-05",
+      "short": "Thuế thịt heo nhập theo FTA",
+      "title": "Thịt heo đông lạnh nhập khẩu chịu thuế bao nhiêu theo từng hiệp định?",
+      "insight": "Năm 2026 thịt heo đông lạnh từ Nga (VN–EAEU) và các nước CPTPP vào Việt Nam với thuế 0%, từ EU, Anh 1,8% và về 0% từ 2027; hàng từ nước không có FTA như Brazil chịu MFN 10%.",
+      "badge": "Sắp hiệu lực: EU, Anh 0% từ 2027",
+      "viz": [
+        {"kind": "steps", "title": "Thuế nhập khẩu thịt heo đông lạnh theo năm", "sub": "% · HS 0203.29 · mức áp dụng từng năm", "unit": "%", "digits": 1,
+          "categories": ["2022", "2023", "2024", "2025", "2026", "2027"],
+          "series": [
+            {"name": "MFN (Brazil, nước không có FTA)", "color": "plum", "values": [10, 10, 10, 10, 10, 10]},
+            {"name": "EVFTA, UKVFTA (EU, Anh)", "color": "navy", "values": [9.3, 7.5, 5.6, 3.7, 1.8, 0]},
+            {"name": "CPTPP (Canada…)", "color": "teal", "values": [7.5, 5.6, 3.7, 1.8, 0, 0]},
+            {"name": "VN–EAEU (Nga)", "color": "gold", "values": [0, 0, 0, 0, 0, 0]}
+          ],
+          "source": "Chính phủ (NĐ 115/2022, NĐ 116/2022); Biểu thuế xuất nhập khẩu"}
+      ],
+      "impacts": [
+        {"dir": "down", "who": "Trại heo trong nước", "text": "Thịt đông lạnh EU, CPTPP, Nga vào gần như không thuế, cạnh tranh trực tiếp ở kênh chế biến, bếp ăn."},
+        {"dir": "up", "who": "Nhập khẩu, chế biến thịt", "text": "Nguyên liệu thịt nhập rẻ hơn khi thuế FTA về 0%."},
+        {"dir": "flat", "who": "Thịt mát, thịt nóng", "text": "Thịt nhập chủ yếu đông lạnh; kênh chợ thịt nóng ít bị thay thế."}
+      ],
+      "channels": ["Giá bán", "Sản lượng"],
+      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}, {"t": "HAG", "k": "direct"}, {"t": "MML", "k": "indirect"}],
+      "explain": "Mã HS 0203.29 (thịt heo đông lạnh loại khác) chịu thuế MFN 10%, thuế thông thường 15%. EVFTA cắt thuế thịt heo đông lạnh về 0% sau 7 năm kể từ khi hiệp định có hiệu lực (8/2020): 9,3% năm 2022 → 1,8% năm 2026 → 0% năm 2027; UKVFTA cùng lộ trình. CPTPP về 0% từ 2026; VN–EAEU (Nga) 0% suốt giai đoạn 2022–2027. Hàng chỉ được hưởng mức FTA khi có chứng nhận xuất xứ.",
+      "pitfall": "Thuế không phải rào chắn chính: Brazil chịu MFN 10% nhưng vẫn là nguồn lớn nhất năm 2026 nhờ giá rẻ (mục 3.2).",
+      "legal": [
+        ["EVFTA", "Nghị định 116/2022/NĐ-CP, Biểu thuế ưu đãi đặc biệt 2022–2027"],
+        ["CPTPP", "Nghị định 115/2022/NĐ-CP, Biểu thuế ưu đãi đặc biệt 2022–2027"],
+        ["MFN", "Biểu thuế nhập khẩu ưu đãi hiện hành: 10%; thuế thông thường 15%"]
+      ],
+      "sources": [
+        {"label": "HSCIQ: HS 02032900, lộ trình EVFTA, UKVFTA, CPTPP, VN–EAEU", "url": "https://hsciq.com/en/HSVN/Code/02032900", "date": "2026-08-09"},
+        {"label": "Caselaw: mã HS 02032900, thuế suất hiện hành 2026", "url": "https://caselaw.vn/chi-tiet-ma-hs/02032900", "date": "2026-12-02"},
+        {"label": "Báo Đầu tư: thuế thịt heo đông lạnh từ EU về 0% sau 7 năm", "url": "https://baodautu.vn/thue-nhap-khau-thit-bo-tu-eu-ve-0-sau-3-nam-evfta-co-hieu-luc-d116266.html", "date": ""}
+      ]
+    },
+    {
+      "id": "3.2",
+      "block": "cn-cs-06",
+      "short": "Thịt nhập theo xuất xứ",
+      "title": "Thịt heo nhập khẩu đến từ đâu, và thuế có chặn được không?",
+      "insight": "8 tháng 2026 nhập 124.100 tấn thịt heo (+18,8%). Phần từ EU (Tây Ban Nha, Đức) tăng từ 6,6% năm 2025 lên 24,5% lượng khi thuế EVFTA còn 1,8%; Brazil chịu MFN 10% vẫn chiếm 45,1% nhờ giá rẻ: giá nhập bình quân 7 tháng ~43.000 đ/kg, thấp hơn heo hơi trong nước khoảng 28%.",
+      "badge": "",
+      "viz": [
+        {"kind": "share100", "title": "Cơ cấu lượng thịt heo nhập khẩu theo xuất xứ", "sub": "% lượng · HS 0203 · màu theo mức thuế năm 2026", "unit": "%",
+          "categories": ["Năm 2025 · 183.400 tấn", "8T/2026 · 124.100 tấn"],
+          "series": [
+            {"name": "Brazil · MFN 10%", "color": "plum", "values": [30.91, 45.1]},
+            {"name": "Nga · VN–EAEU 0%", "color": "gold", "values": [48.44, 21.24]},
+            {"name": "EU (Tây Ban Nha, Đức, Hà Lan) · EVFTA 1,8%", "color": "navy", "values": [6.61, 24.45]},
+            {"name": "Canada · CPTPP 0%", "color": "teal", "values": [4.0, null]},
+            {"name": "Khác", "color": "grey", "values": [10.04, 9.21]}
+          ],
+          "source": "Bộ Công Thương (bản tin thị trường nông, lâm, thủy sản); Cục Hải quan"}
+      ],
+      "impacts": [
+        {"dir": "down", "who": "Trại heo trong nước", "text": "Thịt nhập rẻ hơn heo hơi trong nước ~28% kéo giá heo, nhất là khi cung trong nước đã tăng."},
+        {"dir": "up", "who": "Chế biến, bếp ăn công nghiệp", "text": "Có nguồn nguyên liệu rẻ, đa dạng nước cung."},
+        {"dir": "flat", "who": "Giá heo hơi", "text": "Cục Chăn nuôi và Thú y: chưa có cơ sở khẳng định thịt nhập là nguyên nhân giá giảm."}
+      ],
+      "channels": ["Giá bán", "Sản lượng"],
+      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}, {"t": "MML", "k": "indirect"}],
+      "explain": "Năm 2025 nhập 183.400 tấn thịt heo (HS 0203), trị giá 418,5 triệu USD; Nga 48,4%, Brazil 30,9%, Đức 4,0%, Canada 4,0%, Hà Lan 2,6% lượng. 8 tháng 2026: Brazil 45,1%, Nga 21,2%, Tây Ban Nha 19,9%, Đức 4,6%. 7 tháng 2026 giá nhập bình quân khoảng 1.638 USD/tấn (~43.000 đ/kg) so với heo hơi trong nước khoảng 59.000 đ/kg. So sánh thịt nhập với heo hơi chỉ là tham chiếu vì khác dạng hàng.",
+      "pitfall": "Canada năm 2026 nằm trong nhóm Khác vì bản tin chỉ nêu bốn nước lớn nhất.",
+      "legal": [
+        ["Thuế áp dụng", "Mục 3.1: MFN 10%; EVFTA 1,8% (2026); CPTPP, VN–EAEU 0%"]
+      ],
+      "sources": [
+        {"label": "Bộ Công Thương: Bản tin thị trường nông, lâm, thủy sản 30/01/2026 (cả năm 2025)", "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_01_2026_e76ce.pdf", "date": "2026-01-30"},
+        {"label": "Bộ Công Thương: Bản tin thị trường nông, lâm, thủy sản 30/9/2026 (8 tháng 2026)", "url": "https://moit.gov.vn/upload/2005517/fck/files/B___n_tin_Th____tr_____ng_NLTS_s____ra_ng__y_30_9_2026_47bae.pdf", "date": "2026-09-30"},
+        {"label": "VnBusiness: Việt Nam nhập hơn 124 nghìn tấn thịt heo", "url": "https://vnbusiness.vn/viet-nam-nhap-hon-124-nghin-tan-thit-heo-gia-heo-hoi-trong-nuoc-giam-sau.html", "date": "2026-10-06"},
+        {"label": "Vietstock: Cheap imported pork adds pressure on domestic farmers", "url": "https://en.vietstock.vn/2026/09/cheap-imported-pork-adds-pressure-on-domestic-farmers-970-642953.htm", "date": "2026-09-10"},
+        {"label": "VOV: Người chăn nuôi ứng phó áp lực chi phí, cạnh tranh hàng ngoại", "url": "https://vov.vn/kinh-te/nguoi-chan-nuoi-ung-pho-ap-luc-chi-phi-canh-tranh-hang-ngoai-post1343366.vov", "date": "2026-10-21"}
+      ]
+    },
+    {
+      "id": "3.3",
+      "block": "cn-cs-07",
+      "short": "Giết mổ tập trung",
+      "title": "TP.HCM gom lò giết mổ: thịt heo dồn về đâu?",
+      "insight": "QĐ 3308/QĐ-UBND (4/6/2026) giảm cơ sở giết mổ động vật ở TP.HCM từ 86 xuống 57 vào giai đoạn 2028–2030: cơ sở nhỏ 64 → 29, cơ sở công suất trung bình 15 → 21, cơ sở lớn giữ 7. Giết mổ dồn về lò công suất lớn hơn, thuận cho chuỗi thịt mát như MEATDeli (MML).",
+      "badge": "",
+      "viz": [
+        {"kind": "bars", "title": "Cơ sở giết mổ động vật ở TP.HCM theo quy mô", "sub": "số cơ sở · hiện trạng và mục tiêu QĐ 3308/QĐ-UBND", "unit": "cơ sở", "digits": 0, "stacked": true,
+          "categories": ["Hiện nay (2026)", "Mục tiêu 2028–2030"],
+          "series": [
+            {"name": "Công suất lớn", "color": "navy", "values": [7, 7]},
+            {"name": "Công suất trung bình", "color": "teal", "values": [15, 21]},
+            {"name": "Công suất nhỏ", "color": "grey", "values": [64, 29]}
+          ],
+          "totals": ["86", "57"],
+          "source": "UBND TP.HCM (QĐ 3308/QĐ-UBND); Báo Nông nghiệp và Môi trường"}
+      ],
+      "impacts": [
+        {"dir": "up", "who": "Chuỗi thịt mát, giết mổ công nghiệp", "text": "Lò nhỏ đóng bớt, sản lượng dồn về lò lớn và trung bình."},
+        {"dir": "down", "who": "Lò nhỏ, thương lái", "text": "Số cơ sở nhỏ giảm hơn một nửa (64 → 29)."},
+        {"dir": "flat", "who": "Trại heo", "text": "Bán heo qua ít đầu mối hơn; giá vẫn theo cung cầu heo hơi."}
+      ],
+      "channels": ["Sản lượng", "Thị phần"],
+      "tickers": [{"t": "MML", "k": "direct"}, {"t": "BAF", "k": "indirect"}, {"t": "DBC", "k": "indirect"}],
+      "explain": "Theo QĐ 3308/QĐ-UBND ngày 4/6/2026, TP.HCM sắp xếp lại hệ thống giết mổ động vật: từ 86 cơ sở hiện nay (7 lớn, 15 trung bình, 64 nhỏ) xuống 63 cơ sở giai đoạn 2026–2028 và 57 cơ sở giai đoạn 2028–2030 (7 lớn, 21 trung bình, 29 nhỏ). Ở cấp tỉnh, các địa phương cũng đặt trần mật độ chăn nuôi theo Luật số 146/2025/QH15, ví dụ Khánh Hòa tối đa 1,5 đơn vị vật nuôi/ha đất nông nghiệp giai đoạn 2026–2030 (QĐ 101/2026/QĐ-UBND, hiệu lực 24/11/2026).",
+      "pitfall": "Quyết định giảm số cơ sở, không giảm công suất giết mổ của thành phố.",
+      "legal": [
+        ["TP.HCM", "Quyết định 3308/QĐ-UBND ngày 4/6/2026 sắp xếp hệ thống cơ sở giết mổ động vật đến năm 2030"],
+        ["Mật độ chăn nuôi", "Luật 146/2025/QH15 sửa đổi 15 luật lĩnh vực nông nghiệp và môi trường; Khánh Hòa QĐ 101/2026/QĐ-UBND: ≤1,5 đơn vị vật nuôi/ha"]
+      ],
+      "sources": [
+        {"label": "Báo Nông nghiệp và Môi trường: TP.HCM sắp xếp lại hệ thống giết mổ động vật đến năm 2030", "url": "https://nongnghiepmoitruong.vn/tphcm-sap-xep-lai-he-thong-giet-mo-dong-vat-den-nam-2030-d839284.html", "date": "2026-11-02"},
+        {"label": "Báo Nông nghiệp và Môi trường: Khánh Hòa quy định mật độ chăn nuôi không quá 1,5 đơn vị vật nuôi/ha", "url": "https://nongnghiepmoitruong.vn/khanh-hoa-quy-dinh-mat-do-chan-nuoi-khong-qua-15-don-vi-vat-nuoi-ha-d842266.html", "date": "2026-11-19"}
+      ]
+    }
+  ]
+}

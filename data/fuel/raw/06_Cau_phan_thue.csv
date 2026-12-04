@@ -1,0 +1,15 @@
+﻿period,entity,metric,product,value,unit,scope,source_url,publication_date,status,note
+2026-11-01,Chính phủ,excise_tax,gasoline,0,%,Xăng các loại,https://fzz.petrolimex.com.vn/ndi/thong-cao-bao-chi/petrolimex-dieu-chinh-gia-xang-dau-tu-15-gio-00-phut-ngay-26-11-2026.html,2026-11-26,reported,"NQ 45/2026/NQ-CP, hiệu lực 01/11/2026–31/03/2027; thông cáo doanh nghiệp, chưa đối chiếu văn bản luật gốc"
+2026-11-26,BCT,VAT,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán
+2026-11-26,BCT,base_price,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán
+2026-11-26,BCT,bog_contribution,Diesel,500,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN
+2026-11-26,BCT,bog_contribution,Mazut,1000,VND/kg,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN
+2026-11-26,BCT,bog_contribution,Xăng sinh học,1400,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN
+2026-11-26,BCT,bog_draw,Diesel,0,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN
+2026-11-26,BCT,bog_draw,Mazut,0,VND/kg,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN
+2026-11-26,BCT,bog_draw,Xăng sinh học,0,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN
+2026-11-26,BCT,environment_tax,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán
+2026-11-26,BCT,excise_tax_component,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán
+2026-11-26,BCT,import_tax,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán
+2026-11-26,BCT,normative_cost,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán
+2026-11-26,BCT,normative_profit,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán

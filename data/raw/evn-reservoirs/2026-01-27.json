@@ -1,7 +1,7 @@
 {
   "source_url": "https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx",
   "requested_date": "2026-01-27",
-  "captured_at": "2026-10-12T09:37:56.874768+07:00",
+  "captured_at": "2026-12-02T14:57:09.388849+07:00",
   "rows": [
     {
       "reservoir": "A Vương",
@@ -12,6 +12,36 @@
       "inflow": 26.3,
       "spill": 0.0,
       "generation": 1.9
+    },
+    {
+      "reservoir": "An Khê",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 428.48,
+      "inflow": 35.32,
+      "spill": 4.0,
+      "generation": 24.0
+    },
+    {
+      "reservoir": "Buôn Kuốp",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 409.99,
+      "inflow": 105.0,
+      "spill": 10.95,
+      "generation": 208.0
+    },
+    {
+      "reservoir": "Buôn Tua Srah",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 487.34,
+      "inflow": 38.0,
+      "spill": 0.0,
+      "generation": 84.0
     },
     {
       "reservoir": "Bản Chát",
@@ -44,6 +74,16 @@
       "generation": 338.0
     },
     {
+      "reservoir": "Hàm Thuận",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 603.84,
+      "inflow": 17.17,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
       "reservoir": "Hòa Bình",
       "region": "Tây Bắc Bộ",
       "evn_time": "2026-01-27T00:00:00+07:00",
@@ -62,6 +102,16 @@
       "inflow": 50.0,
       "spill": 0.0,
       "generation": 203.0
+    },
+    {
+      "reservoir": "Kanak",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 514.38,
+      "inflow": 8.38,
+      "spill": 0.0,
+      "generation": 27.0
     },
     {
       "reservoir": "Khe Bố",
@@ -102,6 +152,16 @@
       "inflow": 5.0,
       "spill": 0.0,
       "generation": 18.0
+    },
+    {
+      "reservoir": "Srêpốk 3",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 271.45,
+      "inflow": 123.0,
+      "spill": 0.86,
+      "generation": 140.0
     },
     {
       "reservoir": "Sê San 3",
@@ -214,6 +274,16 @@
       "generation": 87.0
     },
     {
+      "reservoir": "Thượng Kon Tum",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T19:00:00+07:00",
+      "offset_hours": 19.0,
+      "level": 1160.0,
+      "inflow": 31.49,
+      "spill": 3.82,
+      "generation": 26.27
+    },
+    {
       "reservoir": "Trung Sơn",
       "region": "Bắc Trung Bộ",
       "evn_time": "2026-01-27T00:00:00+07:00",
@@ -272,6 +342,56 @@
       "inflow": 0.49,
       "spill": 0.0,
       "generation": null
+    },
+    {
+      "reservoir": "Đa Mi",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 323.87,
+      "inflow": 0.36,
+      "spill": 0.0,
+      "generation": 60.05
+    },
+    {
+      "reservoir": "Đơn Dương",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 1041.11,
+      "inflow": 18.8,
+      "spill": 0.0,
+      "generation": 36.6
+    },
+    {
+      "reservoir": "Đại Ninh",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 878.44,
+      "inflow": 9.0,
+      "spill": 0.0,
+      "generation": 27.0
+    },
+    {
+      "reservoir": "Đồng Nai 3",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-26T23:00:00+07:00",
+      "offset_hours": -1.0,
+      "level": 589.02,
+      "inflow": 63.97,
+      "spill": 0.0,
+      "generation": 93.4
+    },
+    {
+      "reservoir": "Đồng Nai 4",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-01-27T00:00:00+07:00",
+      "offset_hours": 0.0,
+      "level": 475.49,
+      "inflow": 19.45,
+      "spill": 0.0,
+      "generation": 200.26
     }
   ]
 }

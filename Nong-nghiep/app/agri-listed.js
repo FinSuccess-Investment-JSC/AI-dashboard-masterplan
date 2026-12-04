@@ -4,7 +4,7 @@
 'use strict';
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
-const CORE_DEFAULT = ['GVR', 'DBC', 'VHC', 'SBT', 'HAG'];  // Lõi chung: mã lớn mỗi nhóm, các mã khác bật qua chú giải
+const CORE_DEFAULT = ['GVR', 'DBC', 'SBT', 'HAG'];  // Lõi chung: mã lớn mỗi nhóm, các mã khác bật qua chú giải
 
 function build(host) {
   const D = window.AGRI_FIN, CT = window.CompanyTrend, Q = window.COMPANY_QUARTERLY;

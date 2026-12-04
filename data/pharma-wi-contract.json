@@ -4,7 +4,10 @@
  "calls": [
   {"block": "macro_pharma", "tool": "wi_data_macro", "input": {"action": "get_values", "indicator_id": "202911,92777,92771,79925", "from_time": "2021-01-01", "limit": 72}, "cadence": "monthly", "match_keys": ["action", "indicator_id", "from_time"]},
   {"block": "macro_pharma_cpi_fx", "tool": "wi_data_macro", "input": {"action": "get_values", "indicator_id": "75779,242638", "from_time": "2023-01-01", "limit": 48}, "cadence": "monthly", "match_keys": ["action", "indicator_id", "from_time"], "note": "CPI thuốc & dịch vụ y tế (chỉ số 2024=100, đổi gốc từ T1/2025: không tính YoY qua mốc này) và tỷ giá trung tâm bình quân tháng."},
-  {"block": "sector_ratio_pharma", "tool": "wi_data_sector", "input": {"action": "get_data", "endpoint_name": "sector_ratio_daily", "filters": "{\"sector_id\":\"222\"}", "columns": "sector_id,trading_date,pe,pb", "by_time": "trading_date", "from_time": "2026-04-01", "to_time": "2026-10-12", "limit": 300}, "cadence": "daily", "match_keys": ["action", "endpoint_name", "filters", "from_time"], "pick": "max_to_time", "note": "GICS 222 Dược phẩm. Bán lẻ thuốc (115) trống trên Wi; cơ sở y tế (178) có P/E âm vì lỗ ngành nên không vẽ."}
+  {"block": "sector_ratio_pharma", "tool": "wi_data_sector", "input": {"action": "get_data", "endpoint_name": "sector_ratio_daily", "filters": "{\"sector_id\":\"222\"}", "columns": "sector_id,trading_date,pe,pb", "by_time": "trading_date", "from_time": "2026-04-01", "to_time": "2026-10-12", "limit": 300}, "cadence": "daily", "match_keys": ["action", "endpoint_name", "filters", "from_time"], "pick": "max_to_time", "note": "GICS 222 Dược phẩm. Bán lẻ thuốc (115) trống trên Wi; cơ sở y tế (178) có P/E âm vì lỗ ngành nên không vẽ."},
+  {"block": "production_trade", "tool": "wi_data_macro", "input": {"action": "get_values", "indicator_id": "92771,97234,98833", "from_time": "2018-01-01", "limit": 120}, "cadence": "monthly", "match_keys": ["action", "indicator_id", "from_time"], "note": "Tab Sản xuất dược: nhập khẩu nguyên phụ liệu dược phẩm (tổng, bảng 63) và từ Trung Quốc, Ấn Độ (bảng 64). Chuỗi dài để tính so cùng kỳ; chạy lại để lấy tháng mới."},
+  {"block": "production_iip_ytd", "tool": "wi_data_macro", "input": {"action": "get_values", "indicator_id": "202948", "from_time": "2019-01-01", "limit": 120}, "cadence": "monthly", "match_keys": ["action", "indicator_id", "from_time"], "note": "IIP sản xuất thuốc, hóa dược, dược liệu: so cùng kỳ lũy kế từ đầu năm (bảng 38). Wi không có chỉ số IIP mức tuyệt đối."},
+  {"block": "production_recent", "tool": "wi_data_macro", "input": {"action": "get_values", "indicator_id": "92777,202911", "from_time": "2026-07-01", "limit": 12}, "cadence": "monthly", "match_keys": ["action", "indicator_id", "from_time"], "note": "Tháng mới nhất của nhập khẩu dược phẩm thành phẩm và IIP theo tháng; ghi đè lên lịch sử trong pharma-public-data (đổi from_time khi chạy lại)."}
  ],
  "indicators": {
   "202911": ["iip_pharma", "IIP sản xuất thuốc, hóa dược và dược liệu", "% so cùng kỳ", "monthly"],
@@ -12,7 +15,10 @@
   "92771": ["import_api", "Nhập khẩu nguyên phụ liệu dược phẩm", "triệu USD", "monthly"],
   "79925": ["gdp_health", "GDP y tế và cứu trợ xã hội (danh nghĩa, lũy kế năm)", "tỷ VND", "ytd"],
   "75779": ["cpi_health", "CPI thuốc và dịch vụ y tế", "chỉ số 2024=100", "monthly"],
-  "242638": ["usdvnd", "Tỷ giá trung tâm USD/VND (bình quân tháng)", "VND", "monthly"]
+  "242638": ["usdvnd", "Tỷ giá trung tâm USD/VND (bình quân tháng)", "VND", "monthly"],
+  "97234": ["import_api_cn", "Nhập khẩu nguyên phụ liệu dược phẩm từ Trung Quốc", "triệu USD", "monthly"],
+  "98833": ["import_api_in", "Nhập khẩu nguyên phụ liệu dược phẩm từ Ấn Độ", "triệu USD", "monthly"],
+  "202948": ["iip_pharma_ytd", "IIP sản xuất thuốc, hóa dược và dược liệu (lũy kế từ đầu năm)", "% so cùng kỳ", "ytd"]
  },
  "sectors": {"222": "Dược phẩm"}
 }

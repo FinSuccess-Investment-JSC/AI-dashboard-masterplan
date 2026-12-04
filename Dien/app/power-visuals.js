@@ -84,29 +84,87 @@ function hydroMap() {
   }));
 }
 
-/* ---- 5. Heatmap tăng trưởng sản lượng theo tháng ---- */
+/* ---- 5. Diễn biến tăng trưởng sản lượng theo tháng (thay heatmap, 03/12/2026 theo yêu cầu người dùng) ----
+   Mỗi đường một năm (3 năm gần nhất), trục T1–T12, % so cùng tháng năm trước. Cách tính giữ như heatmap cũ: bình quân ngày của các ngày có
+   bản tin trong tháng (tháng cần ≥60% số ngày) so với bình quân ngày cùng tháng năm trước. Tháng thiếu để trống, không nối, không nội suy.
+   Năm mới nhất tự xác định từ dữ liệu; vẽ dần trái → phải lần đầu hiện (tôn trọng prefers-reduced-motion). Chart.js có sẵn trên trang. */
 function heatmap() {
   const anchor = document.querySelector('[data-block-id="dien-08"]')?.closest('.grid'); if (!anchor || daily.length < 400) return;
   const mon = {};
   daily.forEach(r => { if (!isFinite(r.output_mkwh)) return; const k = r.date.slice(0, 7); (mon[k] ||= {s: 0, n: 0}); mon[k].s += r.output_mkwh; mon[k].n++; });
   const dim = k => new Date(+k.slice(0, 4), +k.slice(5), 0).getDate();
-  // So bình quân ngày để tháng thiếu bản tin vẫn so được; tháng có dưới 60% số ngày thì bỏ.
   const avg = k => mon[k] && mon[k].n >= .6 * dim(k) ? mon[k].s / mon[k].n : null;
   const keys = Object.keys(mon).sort(), ys = [...new Set(keys.map(k => k.slice(0, 4)))].slice(-3);
-  const cell = v => v == null ? '#EEF0F6' : v >= 15 ? '#1D2678' : v >= 10 ? '#2938A8' : v >= 5 ? '#6171C5' : v >= 0 ? '#B3BDE8' : v >= -5 ? '#f3c3ad' : '#dd7f4e';
-  let best = null;
-  const grid = ys.map(y => `<div class="pv-hm-row"><span class="pv-hm-y">${y}</span>${Array.from({length: 12}, (_, i) => {
-    const k = `${y}-${String(i + 1).padStart(2, '0')}`, a = avg(k), b = avg(`${+y - 1}-${String(i + 1).padStart(2, '0')}`), v = a && b ? (a / b - 1) * 100 : null, part = mon[k] && mon[k].n < dim(k);
-    if (v != null && (!best || v > best.v)) best = {k, v};
-    return `<span class="pv-hm-c" style="background:${cell(v)};color:${v != null && v >= 5 ? '#fff' : '#303540'}" title="${i + 1}/${y}: ${v == null ? 'chưa đủ dữ liệu' : (v > 0 ? '+' : '') + nf(v) + '% so cùng kỳ'}">${v == null ? '' : (v > 0 ? '+' : '') + nf(v, 0)}</span>`;
-  }).join('')}</div>`).join('');
-  const c = el('div', 'card pv-hm');
+  const yoy = (y, i) => { const m = String(i + 1).padStart(2, '0'), a = avg(`${y}-${m}`), b = avg(`${+y - 1}-${m}`); return a && b ? Math.round((a / b - 1) * 1000) / 10 : null; };
+  const series = ys.map(y => ({y, v: Array.from({length: 12}, (_, i) => yoy(y, i))})).filter(s => s.v.some(v => v != null));
+  if (!series.length) return;
+  const latest = series.at(-1);
+  const STYLE = [{c: '#9AB6B1', w: 1.5, d: [3, 3]}, {c: '#929BAC', w: 1.8, d: [6, 4]}];
+  const sty = (s, i) => s === latest ? {c: '#35378F', w: 3, d: []} : STYLE[Math.max(0, STYLE.length - (series.length - 1 - i))] || STYLE[0];
+  const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + nf(Math.abs(v), 1) + '%';
+  const c = el('div', 'card pv-sg');
   c.dataset.blockId = 'dien-output-heatmap'; c.dataset.updateKind = 'public'; c.dataset.cadence = 'daily'; c.style.marginTop = '14px';
-  c.innerHTML = `<div class="chart-title">Sản lượng điện tăng bao nhiêu so cùng kỳ, từng tháng</div>
-    <div class="chart-sub">% · bình quân ngày so cùng tháng năm trước${best ? ` · cao nhất ${+best.k.slice(5)}/${best.k.slice(0, 4)}: <b>+${nf(best.v)}%</b>` : ''}</div>
-    <div class="pv-hm-grid"><div class="pv-hm-row pv-hm-head"><span class="pv-hm-y"></span>${Array.from({length: 12}, (_, i) => `<span>T${i + 1}</span>`).join('')}</div>${grid}</div>
-    <div class="source-note">Nguồn: ${link(src.vn_power_daily.source_url, 'EVN · bản tin vận hành ngày')}, cộng theo tháng như chart sản lượng tháng bên trên.</div>`;
+  c.innerHTML = `<div class="chart-title">Diễn biến tăng trưởng sản lượng điện theo tháng</div>
+    <div class="chart-sub">Tăng trưởng sản lượng điện bình quân ngày so với cùng tháng năm trước (% YoY)</div>
+    <div class="pv-sg-box"><canvas role="img" aria-label="Tăng trưởng sản lượng điện theo tháng, ${series.map(s => s.y).join(', ')}"></canvas></div>
+    <div class="pv-sg-legend" role="group" aria-label="Bật/tắt từng năm">${series.map((s, i) => { const t = sty(s, i); return `<button type="button" data-i="${i}" aria-pressed="true"><svg width="26" height="8" aria-hidden="true"><line x1="1" y1="4" x2="25" y2="4" stroke="${t.c}" stroke-width="${Math.max(2, t.w)}" stroke-dasharray="${t.d.join(' ')}"/></svg>${s.y}</button>`; }).join('')}</div>
+    <div class="source-note">Nguồn: ${link(src.vn_power_daily.source_url, 'EVN · bản tin vận hành ngày')}; tháng cần ≥60% số ngày có bản tin.</div>`;
   anchor.after(c);
+  const vals = series.flatMap(s => s.v).filter(v => v != null), lo = Math.floor((Math.min(0, ...vals) - 1) / 5) * 5, hi = Math.ceil((Math.max(0, ...vals) + 1) / 5) * 5;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let progress = reduce ? 1 : 0, hoverI = null;
+  // Nhãn: cao nhất, thấp nhất, tháng gần nhất của năm mới nhất (không lặp).
+  const lv = latest.v.map((v, i) => [v, i]).filter(x => x[0] != null);
+  const picks = [...new Set([lv.reduce((a, b) => b[0] > a[0] ? b : a)[1], lv.reduce((a, b) => b[0] < a[0] ? b : a)[1], lv.at(-1)[1]])];
+  const plug = {
+    id: 'pvSeasonal',
+    beforeDatasetsDraw(ch) { const {ctx, chartArea: a, scales: {y}} = ch; ctx.save();
+      const y0 = y.getPixelForValue(0); ctx.strokeStyle = '#8a92a6'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.left, y0); ctx.lineTo(a.right, y0); ctx.stroke();
+      if (hoverI != null) { const x = ch.scales.x.getPixelForValue(hoverI); ctx.strokeStyle = '#c9cfdd'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, a.top); ctx.lineTo(x, a.bottom); ctx.stroke(); }
+      ctx.beginPath(); ctx.rect(a.left - 6, a.top - 10, (a.width + 12) * progress, a.height + 20); ctx.clip(); },
+    afterDatasetsDraw(ch) { const {ctx, chartArea: a} = ch; ctx.restore(); if (progress < 1) return;
+      const di = series.indexOf(latest); if (!ch.isDatasetVisible(di)) return; const meta = ch.getDatasetMeta(di);
+      ctx.save(); ctx.font = '600 11px Inter, system-ui, sans-serif'; ctx.textBaseline = 'middle';
+      picks.forEach(i => { const p = meta.data[i]; if (!p) return; const t = `T${i + 1}/${latest.y}: ${pct(latest.v[i])}`, w = ctx.measureText(t).width + 12, h = 20;
+        let bx = Math.min(Math.max(p.x - w / 2, a.left), a.right - w), by = latest.v[i] >= 0 ? p.y - h - 10 : p.y + 10;
+        if (by < a.top) by = p.y + 10; if (by + h > a.bottom) by = p.y - h - 10;
+        ctx.fillStyle = '#35378F'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(bx, by, w, h, 4) : ctx.rect(bx, by, w, h); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t, bx + 6, by + h / 2); });
+      ctx.restore(); }
+  };
+  let chart = null;
+  const build = () => {
+    if (chart || !window.Chart) return;
+    const cv = c.querySelector('canvas');
+    chart = new Chart(cv, {type: 'line', plugins: [plug],
+      data: {labels: Array.from({length: 12}, (_, i) => 'T' + (i + 1)), datasets: series.map((s, i) => { const t = sty(s, i), main = s === latest;
+        return {label: s.y, data: s.v, borderColor: t.c, borderWidth: t.w, borderDash: t.d, tension: 0, spanGaps: false, order: main ? 0 : 1,
+          pointRadius: main ? 3.5 : 0, pointHoverRadius: main ? 5.5 : 4, pointBackgroundColor: t.c, pointBorderColor: '#fff', pointBorderWidth: main ? 1.5 : 1,
+          fill: main ? {target: {value: 0}} : false, backgroundColor: main ? 'rgba(53,55,143,0.07)' : 'transparent'}; })},
+      options: {responsive: true, maintainAspectRatio: false, animation: false, layout: {padding: {top: 6, right: 8}},
+        interaction: {mode: 'index', intersect: false},
+        onHover: (e, els) => { const i = els.length ? els[0].index : null; if (i !== hoverI) { hoverI = i; chart.draw(); } },
+        scales: {x: {grid: {display: false}, ticks: {font: {family: 'Inter', size: 11}, color: '#7a8399'}},
+          y: {min: lo, max: hi, ticks: {stepSize: 5, callback: v => v + '%', font: {family: 'Inter', size: 11}, color: '#7a8399'}, grid: {color: '#eceff5'}, border: {display: false, dash: [4, 4]}}},
+        plugins: {legend: {display: false},
+          tooltip: {backgroundColor: '#1B2150', titleFont: {family: 'Inter', weight: '700', size: 12}, bodyFont: {family: 'Inter', size: 12}, padding: 10, boxWidth: 10, boxHeight: 2,
+            filter: it => it.raw != null, itemSort: (a, b) => b.dataset.label.localeCompare(a.dataset.label),
+            callbacks: {title: it => 'Tháng ' + (it[0].dataIndex + 1), label: it => `${it.dataset.label}: ${pct(it.raw)}`, labelColor: it => ({borderColor: it.dataset.borderColor, backgroundColor: it.dataset.borderColor})}}}}});
+    cv.addEventListener('mouseleave', () => { hoverI = null; chart.draw(); });
+    if (!reduce) { const t0 = performance.now(), D = 800; const step = now => { progress = Math.min(1, (now - t0) / D); chart.draw(); if (progress < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }
+  };
+  // Dựng khi card hiện ra lần đầu (tab con đang ẩn thì chờ), để vẽ dần trái → phải đúng lúc người xem thấy.
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); build(); } }, {threshold: 0.25});
+  io.observe(c);
+  // Dự phòng khi IntersectionObserver không báo (trang nhúng, tab nền): kiểm định kỳ đến khi dựng xong.
+  const poll = setInterval(() => { if (chart) { clearInterval(poll); return; } const r = c.getBoundingClientRect();
+    if ((c.checkVisibility ? c.checkVisibility() : c.offsetParent) && r.height && r.top < innerHeight && r.bottom > 0) { io.disconnect(); build(); } }, 800);
+  // Chú thích: rê chuột làm nổi một năm, bấm để bật/tắt.
+  const lg = c.querySelector('.pv-sg-legend');
+  const emph = i => { if (!chart) return; chart.data.datasets.forEach((d, k) => { const t = sty(series[k], k); d.borderColor = i == null || k === i ? t.c : t.c + '40'; d.backgroundColor = series[k] === latest ? (i == null || k === i ? 'rgba(53,55,143,0.07)' : 'rgba(53,55,143,0.02)') : 'transparent'; }); chart.update('none'); };
+  lg.querySelectorAll('button').forEach(b => {
+    b.addEventListener('mouseenter', () => emph(+b.dataset.i)); b.addEventListener('mouseleave', () => emph(null));
+    b.addEventListener('click', () => { if (!chart) return; const i = +b.dataset.i, on = !chart.isDatasetVisible(i); chart.setDatasetVisibility(i, on); b.setAttribute('aria-pressed', String(on)); chart.update('none'); });
+  });
 }
 
 /* ---- 7. Bảng doanh nghiệp: chip mã theo nhóm, cột P/E và vốn hóa (data bar do site-navigation.js vẽ) ---- */
@@ -290,6 +348,6 @@ function keyPlayers() {
     `<div class="source-note">Định giá phiên ${d ? dm(d) : '—'}; vốn hóa nhóm là tổng các mã, chỉ số khác là trung vị.</div>`;
 }
 
-function run() { topRow(); hydroMap(); heatmap(); table(); businessCards(); spread(); keyPlayers(); DienBoot.add(500, companyCards); }
+function run() { topRow(); heatmap();  /* hydroMap() (thẻ vùng, chấm, danh sách hồ) bỏ 03/12/2026: thay bằng Reservoir Monitor */ table(); businessCards(); spread(); keyPlayers(); DienBoot.add(500, companyCards); }
 DienBoot.add(300, run); // dien-boot.js
 })();

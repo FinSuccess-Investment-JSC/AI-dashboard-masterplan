@@ -1,0 +1,66 @@
+/* Tab con tài chính ngành dùng chung (03/12/2026): "Doanh nghiệp niêm yết" kiểu Điện (sector-companies.js, lớp .sc-*) và "Định giá · Consensus" (sector-consensus.js, lớp .scn-*).
+   Chép từ Dien/app/power-overview.css (.vc-* → .sc-*) và dashboard-ui.css (.pc-* → .scn-*). */
+/* Thân tab của một số khung (of-body) là lưới: khối phải chiếm trọn chiều ngang, không co theo nội dung. */
+.scn-wrap,.sc-wrap{grid-column:1/-1;width:100%;min-width:0;box-sizing:border-box}
+.sc-wrap{margin:0 0 18px}.sc-head{display:flex;gap:10px;align-items:center;margin:6px 0 10px}.sc-num{display:inline-flex;min-width:30px;height:24px;align-items:center;justify-content:center;border-radius:6px;background:#2938A8;color:#fff;font:700 12px Inter,sans-serif}
+.sc-head h3{margin:0;font:700 16px/1.3 Inter,sans-serif}.sc-sub{margin:2px 0 8px;font-size:12.5px;color:var(--muted,#7a8399)}
+.sc-card{border:1px solid var(--line,#e3e7f0);border-radius:14px;padding:14px 16px;background:var(--card,#fff)}
+.vz-none{min-height:90px;display:flex;align-items:center;justify-content:center;color:var(--muted,#7a8399);font-size:12.5px}
+.vz-take{font-size:12.5px;margin:2px 0 6px;line-height:1.45}.vz-unit{font-size:11px;color:var(--muted,#7a8399);margin:0 0 6px}
+.sc-wrap .muted{color:var(--muted,#7a8399);font-size:12.5px}
+.sc-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}.sc-btns label{font-size:12.5px;color:var(--ink2,#3b4256);display:flex;gap:6px;align-items:center}
+.sc-btns select{font:500 12.5px Inter,sans-serif;padding:3px 6px;border-radius:6px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:inherit;max-width:60vw}
+.sc-btns button i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:0}
+.sc-ctl{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;margin-bottom:10px;font-size:12px}.sc-ctl .sc-ctl{margin:0}
+.sc-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sc-g{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;border:1px solid var(--line,#e3e7f0);border-top:4px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;min-width:0;transition:opacity .15s,box-shadow .15s}
+.sc-g:hover{box-shadow:0 2px 10px rgba(29,38,120,.12)}.sc-g.on{box-shadow:0 0 0 2px var(--c)}.sc-g.dim{opacity:.45}
+.sc-g>b{font-size:13px}.sc-big{font:700 22px/1.2 Inter,sans-serif;font-variant-numeric:tabular-nums}.sc-big small{font-size:11px;font-weight:500;color:var(--muted,#7a8399)}
+.sc-kv{display:flex;justify-content:space-between;width:100%;font-size:12px;font-variant-numeric:tabular-nums;border-top:1px solid var(--line,#eef0f6);padding-top:3px}.sc-kv em{font-style:normal;color:var(--muted,#7a8399)}.sc-kv i{font-style:normal;margin-left:6px;font-weight:600}
+.sc-two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.sc-box{border:1px solid var(--line,#e3e7f0);border-radius:12px;padding:12px;background:var(--card,#fff);min-width:0;margin-bottom:14px}.sc-two .sc-box{margin-bottom:0}.sc-box h4{margin:0 0 2px;font-size:14px}
+.sc-svg{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}.sc-grid{stroke:var(--line,#e3e7f0);stroke-width:1}.sc-med{stroke:#9AA3BD;stroke-width:1.2;stroke-dasharray:5 4}
+.sc-ax{font:500 10.5px Inter,sans-serif;fill:var(--muted,#7a8399);text-anchor:middle}.sc-pt circle{fill-opacity:.78;stroke:#fff;stroke-width:1.5}.sc-pt:hover circle{fill-opacity:1}
+.sc-lb{font:700 9.5px Inter,sans-serif;fill:#fff;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px}
+.sc-yoy{display:grid;gap:3px;margin-top:6px}.sc-yr{display:grid;grid-template-columns:86px 1fr 62px 58px;gap:8px;align-items:center;font-size:12px}.sc-yr>span{display:flex;flex-direction:column;gap:1px}.sc-yr small{font-size:10px;color:var(--muted,#7a8399)}
+.sc-yt{position:relative;height:14px;background:linear-gradient(90deg,transparent calc(50% - .5px),#b9c1d0 calc(50% - .5px),#b9c1d0 calc(50% + .5px),transparent calc(50% + .5px))}.sc-yt i{position:absolute;top:1px;height:12px;border-radius:3px}
+.sc-yr b{text-align:right;font-variant-numeric:tabular-nums}.sc-yr em{font-style:normal;text-align:right;color:var(--muted,#6b7390);font-variant-numeric:tabular-nums}
+table.sc-ht{border-collapse:separate;border-spacing:2px;font-size:11.5px;width:100%}.sc-ht th{font-weight:600;white-space:nowrap;color:var(--muted,#6b7390)}.sc-ht tbody th{text-align:left;border-left:3px solid var(--c);padding:0 6px;color:var(--ink,#1a1f36)}
+.sc-ht td{text-align:center;height:24px;min-width:40px;border-radius:4px;font-variant-numeric:tabular-nums;border:1px solid var(--line,#eef0f6)}
+.sc-note{margin:0;font-size:11.5px;line-height:1.4;color:var(--ink2,#3b4256);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sc-m{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px;font-size:12px;font-variant-numeric:tabular-nums}.sc-m span{display:flex;flex-direction:column}.sc-m em{font-style:normal;font-size:10.5px;color:var(--muted,#7a8399)}.sc-m b,.sc-m i{font-style:normal}
+.sc-m span:last-child{grid-column:1/-1}.sc-m i{margin-left:4px;font-weight:600}
+/* Điện › Tài chính ngành › Định giá · Consensus (power-consensus.js, 03/12/2026) */
+.scn-wrap{display:block}
+.scn-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin:6px 0 16px}
+.scn-kpi{border:1px solid var(--line,#e3e7f0);border-radius:14px;padding:16px 18px;background:var(--card,#fff)}
+.scn-kpi small{display:block;font:600 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5d6580}
+.scn-kpi b{display:block;margin:8px 0 6px;font:700 30px/1.1 Inter,system-ui,sans-serif;color:#1B2150;font-variant-numeric:tabular-nums}
+.scn-kpi span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted,#7a8399)}.scn-kpi span.up{color:#2f7d4f}.scn-kpi span.dn{color:#b5402f}
+.scn-card{margin:0 0 16px;padding:16px 18px 12px}
+.scn-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 0}
+.scn-grid>.scn-card{min-width:0}
+.scn-box{position:relative;height:380px;margin:8px 0 4px}
+.scn-ranges{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;margin:4px 0 2px}
+.scn-ranges button,.scn-lg button{border:1px solid var(--line,#e3e7f0);border-radius:999px;padding:4px 12px;background:var(--card,#fff);color:#3b4256;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.scn-ranges button[aria-pressed=true]{background:#1B2150;border-color:#1B2150;color:#fff}
+.scn-lg{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:6px 0 2px;font-size:12px;color:#3b4256}
+.scn-lg span,.scn-lg button{display:inline-flex;align-items:center;gap:6px}.scn-lg button[aria-pressed=false]{opacity:.45}
+.scn-lg i{width:12px;height:10px;border-radius:2px;display:inline-block}.scn-lg i.scn-dash{width:22px;height:0;border-top:2px dashed;border-radius:0}
+.scn-lg i.scn-ring{width:11px;height:11px;border-radius:50%;border:2px solid;background:#fff}
+.scn-table-card .tablewrap{overflow-x:auto}
+.scn-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.scn-table th{padding:8px 10px;text-align:right;font:600 11.5px Inter,system-ui,sans-serif;color:#5d6580;border-bottom:1px solid var(--line,#e3e7f0);white-space:nowrap}
+.scn-table td{padding:9px 10px;text-align:right;border-bottom:1px solid #f0f2f7;white-space:nowrap}
+.scn-table th:first-child,.scn-table td:first-child,.scn-table th:last-child,.scn-table td:last-child{text-align:left}
+.scn-table td:first-child b{display:block;color:#1B2150;font-size:13px}.scn-table td.up{color:#2f7d4f;font-weight:600}.scn-table td.dn{color:#b5402f;font-weight:600}
+.scn-more{display:block;margin-top:2px;border:0;padding:0;background:none;color:#5d6580;font:500 11px Inter,system-ui,sans-serif;cursor:pointer}
+.scn-sub td{padding:6px 10px 12px;background:#f7f8fc}.scn-sub-t{width:100%;font-size:12px}.scn-sub-t th,.scn-sub-t td{padding:4px 8px;border:0;text-align:left;white-space:normal;background:none}
+.scn-method{margin:6px 0 0;font-size:12.5px;color:var(--ink2,#3b4256)}.scn-method summary{cursor:pointer;font-weight:600;color:var(--muted,#7a8399)}.scn-method p{margin:6px 0}
+:root[data-theme=dark] .scn-kpi b,:root[data-theme=dark] .scn-table td:first-child b{color:#dfe3ff}:root[data-theme=dark] .scn-sub td{background:#171c38}
+@media (max-width:1100px){.scn-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){.scn-grid{grid-template-columns:1fr}.scn-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.scn-box{height:320px}}
+@media (max-width:480px){.scn-kpis{grid-template-columns:1fr}.scn-kpi b{font-size:26px}}
+
+.scn-groups{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;font-size:12.5px;color:#3b4256}
+.scn-groups span{display:inline-flex;align-items:center;gap:7px}.scn-groups i{width:12px;height:12px;border-radius:3px;display:inline-block}

@@ -1,0 +1,77 @@
+{
+ "display": {
+  "chuoi-ham-deo-ca": "Chuỗi hầm Đèo Cả",
+  "phuoc-tuong-phu-gia": "Hầm Phước Tượng – Phú Gia",
+  "dong-dang-tra-linh": "Cao tốc Đồng Đăng – Trà Lĩnh",
+  "bac-giang-lang-son": "Cao tốc Bắc Giang – Lạng Sơn",
+  "cam-lam-vinh-hao": "Cao tốc Cam Lâm – Vĩnh Hảo",
+  "ql1-khanh-hoa": "QL1 đoạn Khánh Hòa",
+  "cao-toc-huu-nghi-chi-lang": "Cao tốc Hữu Nghị – Chi Lăng"
+ },
+ "province": {},
+ "idmap": {
+  "ql1-ha-noi-bac-giang": "ha-noi-bac-giang",
+  "ql1-ninh-thuan-ca-na": "bot-ninh-thuan-2",
+  "cau-thai-ha-ql39": "cau-thai-ha",
+  "ql1-nghi-son-cau-giat": "ql1a-nghi-son-cau-giat",
+  "thai-nguyen-cho-moi": "ql3-thai-nguyen-cho-moi",
+  "ham-deo-ca": "chuoi-ham-deo-ca",
+  "ham-cu-mong": "chuoi-ham-deo-ca",
+  "ham-hai-van": "chuoi-ham-deo-ca",
+  "bot-duong-319": "duong-319-noi-dai"
+ },
+ "geo": {
+  "drop": [
+   "Đường cao tốc/QL1 mới Hà Nội - Bắc Giang",
+   "Cầu Rạch Miễu 2 (tham chiếu)",
+   "Đường cao tốc TP.HCM - Trung Lương"
+  ],
+  "project": {
+   "Trạm thu phí An Dân (Thạch Bàn)": "chuoi-ham-deo-ca"
+  }
+ },
+ "pipeline_gantt": [
+  {
+   "p": "mo-rong-hcm-trung-luong-my-thuan",
+   "build": {
+    "start": "2025-12-19",
+    "end": "2028",
+    "start_actual": true
+   },
+   "op": {
+    "start": "2029",
+    "end": "2041"
+   },
+   "source": "CII: trang dự án cao tốc TP.HCM – Trung Lương – Mỹ Thuận giai đoạn 2 (thi công 2025–2028, thu phí 2029–2041, dự kiến); BCTN CII 2025 tr.36 (khởi công 19/12/2025)",
+   "status": "management_guidance"
+  },
+  {
+   "p": "dong-dang-tra-linh",
+   "build": {
+    "start": "2023-12-19",
+    "end": "2026-12-15",
+    "start_actual": true
+   },
+   "op": {
+    "start": "2026",
+    "end": "2048"
+   },
+   "source": "HHV: bản tin IR Q3/2026 tr.7 (thời gian thu phí 2026–2048 là kế hoạch, chưa thu phí); BCTC hợp nhất Q3/2026 (thi công theo phương án tổ chức thi công 19/12/2023 – 15/12/2026)",
+   "status": "contractual_plan"
+  },
+  {
+   "p": "bot-quoc-lo-13",
+   "build": {
+    "start": null,
+    "end": "2028",
+    "start_actual": false
+   },
+   "op": {
+    "start": "2029",
+    "end": null
+   },
+   "source": "CII: Liên danh CII là nhà đầu tư Quốc lộ 13 (báo chí 08/2026); hoàn thành 2028 và thu phí 2029 là kế hoạch, thời hạn thu phí chưa công bố",
+   "status": "management_guidance"
+  }
+ ]
+}

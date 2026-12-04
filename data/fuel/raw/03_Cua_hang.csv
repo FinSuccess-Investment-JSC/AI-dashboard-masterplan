@@ -1,0 +1,33 @@
+﻿period,entity,metric,product,value,unit,scope,source_url,publication_date,status,note
+2015,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2015,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2016,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2016,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2017,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2017,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2018,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2018,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2019,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2019,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2020,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2020,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2021,OIL,stores_direct,all,611,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,conflict,Biểu đồ tr.31; 2021 lệch biểu đồ khác
+2021,OIL,stores_direct,all,610,cửa hàng,Hệ thống trực thuộc,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=36,2026-03-31,conflict,Biểu đồ tr.35–36; giữ cả 610 và 611
+2021,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2022,OIL,stores_direct,all,655,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác
+2022,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2023,OIL,stores_direct,all,756,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác
+2023,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2024,OIL,stores_direct,all,838,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác
+2024,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2024,PLX,stores_network,all,4300,cửa hàng,"Toàn quốc, chưa tách sở hữu/nhượng quyền",https://hadon.petrolimex.com.vn/bctn-2024.html,,reported_lower_bound,Hơn 4.300; không dùng làm mẫu số năng suất trực thuộc
+2024,PLX,stores_new,all,93,cửa hàng,Đầu tư phát triển mới đưa vào hoạt động,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,
+2025,OIL,stores_agents_franchise,all,1600,cửa hàng,Đại lý/nhượng quyền,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=9,2026-03-31,reported_approx,Gần 1.600
+2025,OIL,stores_direct,all,950,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác
+2025,OIL,stores_network,all,2500,cửa hàng,Trực thuộc + đại lý/nhượng quyền,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=9,2026-03-31,reported_approx,Khoảng 2.500
+2025,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh
+2025,PLX,stores_new,all,76,cửa hàng,Đầu tư phát triển mới đưa vào hoạt động,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,
+2025-04,OIL,stores_direct,all,871,cửa hàng,Hệ thống CHXD PVOIL,https://www.pvoil.com.vn/dang-bo-tong-cong-ty-dau-viet-nam-to-chuc-thanh-cong-dai-hoi-dai-bieu-lan-thu-iv-nhiem-ky-2025-2030,,reported,Cuối tháng 4
+2026-9M,OIL,stores_direct,all,1082,cửa hàng,Hệ thống CHXD PVOIL,https://pvoil.com.vn/pvoil-gan-cong-tac-xay-dung-dang-voi-muc-tieu-tang-truong-tap-trung-hoan-thanh-ke-hoach-nam-2026,,reported,Báo cáo 9 tháng; ngày đăng chưa xác minh
+2026-H1,OIL,stores_direct,all,1037,cửa hàng,Hệ thống CHXD PVOIL,https://pvoil.com.vn/pvoil-so-ket-6-thang-dau-nam-2026-vuot-qua-kho-khan-nam-bat-co-hoi-no-luc-hoan-thanh-ke-hoach-nam-2026,,reported,Họp 06/07/2026; ngày đăng chưa xác minh
+2026-Q1,OIL,stores_direct,all,,cửa hàng,Hệ thống CHXD PVOIL,https://www.pvoil.com.vn/quy-i-nam-2026-pvoil-linh-hoat-dieu-hanh-dam-bao-on-dinh-nguon-cung,,missing,986 do người dùng cung cấp; chưa xác minh nguồn

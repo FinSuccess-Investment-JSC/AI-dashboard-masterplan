@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Danh sách nguồn công khai của dashboard ngành, dùng cho .gitlab-ci.yml.
+# Bản chép từ bước "Refresh public sector commodities…" trong .github/workflows/refresh-data.yml:
+# sửa một bên thì sửa cả bên kia (đến khi tắt GitHub Actions).
+# SLOT=am (07:30) | pm (15:30). Lỗi từng nguồn không chặn lượt chạy.
+python scripts/fetch_nso.py --recent 70 || true
+python scripts/fetch_customs.py --recent 45 || true
+python scripts/fetch_shfe.py || true
+python scripts/fetch_hnx_yield.py || true
+python scripts/fetch_cbonds.py || true
+python scripts/fetch_markets.py || true
+python scripts/fetch_shipping_daily.py || true
+python scripts/fetch_sbv.py || true
+python scripts/fetch_fia.py || true
+python scripts/fetch_sxd_hanoi.py || true
+python scripts/fetch_vfa_rice.py || true
+python scripts/fetch_vasep_prices.py || true
+python scripts/fetch_drewry_wci.py || true
+python scripts/fetch_portwatch_ports.py || true
+python scripts/fetch_fbx.py || true
+python scripts/fetch_fao_fpma.py || true
+python scripts/fetch_usda_psd_coffee.py || true
+python scripts/fetch_federal_register.py || true
+python scripts/fetch_fred_pop65.py || true
+python scripts/fetch_realestate_backlog.py --sector realestate || true
+python scripts/fetch_realestate_backlog.py --sector construction || true
+# Pharmaceutical Tender Monitor (03/12/2026): kho dòng trúng thầu Cục QLD, tăng dần theo id mỗi slot sáng; lỗi nguồn thì giữ kho cũ + ghi state.json (không nuốt im lặng)
+if [ "${SLOT:-am}" = am ]; then python scripts/fetch_dav_tenders.py || echo "::warning::fetch_dav_tenders lỗi, giữ dữ liệu cũ (xem data/raw/public/dav-tenders/state.json)"; fi
+python scripts/build_dav_tender_data.py || echo "::warning::build_dav_tender_data lỗi"
+python scripts/build_pharma_extra.py || true
+python scripts/fetch_cmd_prices.py || true   # 03/12/2026: giá hàng hóa trang Vĩ mô (stock-dashboard, Vercel) → build_sector_public.py thay chuỗi cùng loại
+python scripts/cmd_daily_tail.py || true   # nối đuôi Brent/WTI giao ngay (EIA qua bảng Vĩ mô) vào daily-data.js, trước build_rubber
+python scripts/build_sector_public.py
+# Pharmaceutical Market Monitor (03/12/2026): World Bank + UN Comtrade (tải thêm theo năm, đã có thì bỏ qua) rồi dựng data/pharma-market.js từ NSO, Hải quan đã tải ở trên
+python scripts/fetch_pharma_market.py || true
+python scripts/build_pharma_market.py || true
+# Nhà thuốc & dịch vụ y tế (03/12/2026): World Bank giường, bác sĩ rồi dựng data/pharma-care.js từ số chép tay trong data/pharma/care/
+python scripts/fetch_pharma_care.py || true
+python scripts/fetch_vaccine_prices.py || true
+python scripts/build_pharma_care.py || true
+# Xe máy (03/12/2026): VAMM quý (vamm.vn), Honda Việt Nam tháng; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
+python scripts/fetch_motorcycle.py || true
+python scripts/build_motorcycle.py || true
+python scripts/fetch_bizmap.py || true
+python scripts/build_oil_public.py || true
+python scripts/build_plastic_prices.py || true
+python scripts/fetch_hog_prices.py || true
+python scripts/fetch_pinksheet.py || true
+python scripts/build_livestock_public.py || true
+python scripts/fetch_agri_pinksheet.py || true
+python scripts/fetch_agri_customs.py --recent 60 || true
+python scripts/fetch_agri_financials.py || true
+python scripts/build_agri.py || true
+python scripts/build_agri_news.py || true
+python scripts/fetch_public_fs.py && python scripts/build_company_quarterly.py
+python scripts/fetch_power_financials.py && python scripts/build_power_financials.py || true
+python scripts/fetch_kcn_financials.py && python scripts/build_kcn_financials.py || true
+python scripts/fetch_xd_financials.py && python scripts/build_xd_financials.py || true
+python scripts/fetch_telecom_financials.py && python scripts/build_telecom_financials.py || true
+python scripts/fetch_oil_financials.py && python scripts/build_oil_financials.py || true
+python scripts/fetch_textile_financials.py && python scripts/build_textile_financials.py || true
+python scripts/fetch_sugar_financials.py && python scripts/build_sugar_financials.py || true
+python scripts/fetch_steel_financials.py && python scripts/build_steel_financials.py || true
+python scripts/fetch_pharma_financials.py && python scripts/build_pharma_financials.py || true
+python scripts/fetch_livestock_financials.py && python scripts/build_livestock_financials.py || true
+python scripts/fetch_re_financials.py && python scripts/build_re_financials.py || true
+python scripts/fetch_retail_financials.py && python scripts/build_retail_financials.py || true
+python scripts/fetch_seafood_financials.py && python scripts/build_seafood_financials.py || true
+python scripts/fetch_beer_financials.py && python scripts/build_beer_financials.py || true
+python scripts/fetch_dairy_financials.py && python scripts/build_dairy_financials.py || true
+python scripts/fetch_plastic_financials.py && python scripts/build_plastic_financials.py || true
+python scripts/fetch_auto_financials.py && python scripts/build_auto_model.py && python scripts/build_auto_financials.py || true
+python scripts/build_aviation_data.py || true
+python scripts/fetch_aviation_financials.py && python scripts/build_aviation_financials.py || true
+python scripts/build_aviation_valuation.py || true
+python scripts/fetch_telecom_benchmarks.py && python scripts/build_telecom_industry.py || true
+# Cao su (01/12/2026): giá ngày ARBC (2 tháng gần nhất), SHFE/INE, World Bank, tỷ giá; BCTC 13 mã; Brent ngày lấy từ data/daily-data.js
+python scripts/fetch_rubber_markets.py --arbc-recent 2 || true
+python scripts/fetch_rubber_financials.py || true
+python scripts/build_rubber.py || true
+python scripts/build_rubber_policy.py || true   # dựng lại sau số cao su mới, nếu không test_rubber_policy lệch (lỗi 02/12/2026)
+# Thép Trung Quốc (03/12/2026): CISA 10 ngày (trang công khai MacroDataHub, tích lũy dần — không gọi /api/ vì robots.txt chặn);
+# hải quan TQ bảng (13)(14) theo lượng năm hiện tại (tháng 1–2 lấy thêm năm trước để đủ tháng 12); dựng lại data/steel/china/china-steel.js
+python scripts/fetch_mdh_page_table.py china-steel-output-inventory-cisa-2648 data/raw/public/cisa_tenday_long.csv || true
+python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(date +%Y).csv || true
+[ "$(date +%m)" -le 02 ] && python scripts/fetch_gacc_commodity.py data/raw/public/gacc_trade_$(( $(date +%Y) - 1 )).csv $(( $(date +%Y) - 1 )) || true
+python scripts/build_china_steel.py || true
+# Khuyến nghị CTCK (VNDirect) cho tab Định giá · Consensus của các ngành (03/12/2026); build_sector_consensus.py chạy trong refresh_release.py
+python scripts/fetch_vnd_recommendations.py || true
+# Hydropower Generation Monitor (03/12/2026): mỗi nguồn chạy incremental, gộp vào data/hydro/<nguồn>.json; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
+for src in sbh sba vsh shp sjd pow_hydro others_a others_b; do
+  if [ -f "scripts/hydro/fetch_${src}.py" ]; then HYDRO_NO_RAW=1 timeout 900 python "scripts/hydro/fetch_${src}.py" || true; fi
+done
+python scripts/build_hydro_monitor.py || true
+python scripts/hydro/check_tbc_new_quarter.py || true  # TBC: báo kỳ BCTC mới chưa nhập vào data/hydro/tbc_quarterly.csv
+# Gas Supply Monitor (04/12/2026): bản tin PGV mới → data/gas/pgv_gas.json (incremental, lỗi giữ nguyên dữ liệu cũ), rồi dựng data/gas-supply.js
+CI=1 python scripts/gas/build_pgv_gas.py || true
+python scripts/build_gas_supply.py || true

@@ -66,17 +66,11 @@ const ROUNDED = new Set(Object.keys(D.notes || {}).flatMap(k => { const m = k.ma
   const card = host.closest('.card');
   const sub = card?.querySelector('.chart-sub'); if (sub) sub.textContent = `Việt Nam | ${FIRST.year}–${LAST.year}`;
   const st = {range: 'all'};
-  const kpis = make('div', 'txf-kpis');
-  const cg = cagr(FIRST, LAST);
-  [[`Kim ngạch xuất khẩu · ${LAST.year}`, `${nf(bn(LAST.total), 2)} tỷ USD`, Number.isFinite(LAST.diff) ? `<span class="txf-kd ${cls(LAST.diff)}">${sg(bn(LAST.diff), 2)} tỷ USD so với ${LAST.year - 1}</span>` : ''],
-   [`Tăng trưởng · ${LAST.year}`, `${sg(LAST.yoy, 1)}%`, `<span class="txf-kd">so với ${LAST.year - 1}</span>`],
-   [`CAGR ${FIRST.year}–${LAST.year}`, `${nf(cg, 1)}%/năm`, `<span class="txf-kd">${LAST.year - FIRST.year} năm</span>`]]
-    .forEach(([l, v, d]) => kpis.append(make('div', 'txf-kpi', `<span class="txf-kl">${l}</span><b class="txf-kv">${v}</b>${d}`)));
   const legend = make('div', 'txf-legend', `<span class="li"><span class="dot" style="background:${NAVY}"></span>Kim ngạch (tỷ USD)</span><span class="li"><span class="ln" style="background:${ORANGE}"></span>Tăng trưởng so với năm trước (trục phải)</span>`);
   const plot = make('div', 'txf-plot');
   const bar = make('div', 'txf-bar');
   bar.append(legend, make('span', 'txf-gap'), seg('Khoảng thời gian', [['5', '5 năm'], ['10', '10 năm'], ['all', 'Tất cả']], () => st.range, k => { st.range = k; draw(); }));
-  host.replaceChildren(kpis, bar, plot);
+  host.replaceChildren(bar, plot);
   if (Y && Number.isFinite(Y.total)) host.append(make('div', 'txf-ytd', `<strong>${Y.period}</strong><span><i>Kim ngạch</i> <b>${nf(bn(Y.total), 2)} tỷ USD</b>${Number.isFinite(Y.yoy) ? ` <em class="${cls(Y.yoy)}">${sg(Y.yoy, 1)}% so với cùng kỳ</em>` : ''}</span>`));
   source(card, Y ? Y.period : String(LAST.year));
 
@@ -124,6 +118,24 @@ const ROUNDED = new Set(Object.keys(D.notes || {}).flatMap(k => { const m = k.ma
   }
   sizer(plot, draw);
 })();
+
+/* ---------- Ô số đầu sub-tab Toàn ngành (textile-frame.js gọi TX_KPIS) ----------
+   Gộp ô số của 1.1 (kim ngạch, tăng trưởng, CAGR) và 1.2 (FDI, trong nước, tỷ trọng FDI); tính từ dữ liệu, không nhập tay. */
+window.TX_KPIS = function () {
+  const F = window.TX_FDI?.rows, f = F && F.at(-1), cg = cagr(FIRST, LAST);
+  if (!Number.isFinite(LAST.total)) return null;
+  const tile = (label, val, unit, delta, sub) => `<div class="kpi pp-kpi"><div class="label l">${label}</div><div class="value v">${val}${unit ? `<small> ${unit}</small>` : ''}</div><div class="delta">${delta || ''}</div><div class="sub s">${sub || ''}</div></div>`;
+  const vs = `so với ${LAST.year - 1}`, same = f && f.year === LAST.year;
+  const g = make('section', 'grid kpis pp-kpis txk');
+  g.innerHTML = [
+    tile(`Kim ngạch xuất khẩu · ${LAST.year}`, nf(bn(LAST.total), 2), 'tỷ USD', Number.isFinite(LAST.yoy) ? `${sg(LAST.yoy, 1)}%${Number.isFinite(LAST.diff) ? ` (${sg(bn(LAST.diff), 2)} tỷ USD)` : ''} ${vs}` : '', ''),
+    tile(`CAGR ${FIRST.year}–${LAST.year}`, nf(cg, 1), '%/năm', '', `${LAST.year - FIRST.year} năm`),
+    same ? tile(`Xuất khẩu FDI · ${f.year}`, nf(bn(f.fdi), 2), 'tỷ USD', Number.isFinite(f.yoyFdi) ? `${sg(f.yoyFdi, 1)}% ${vs}` : '', '') : '',
+    same ? tile(`Xuất khẩu trong nước · ${f.year}`, nf(bn(f.domestic), 2), 'tỷ USD', Number.isFinite(f.yoyDom) ? `${sg(f.yoyDom, 1)}% ${vs}` : '', '') : '',
+    same ? tile(`Tỷ trọng FDI · ${f.year}`, nf(f.share, 1), '%', Number.isFinite(f.dShare) ? `${sg(f.dShare, 1)} điểm % ${vs}` : '', '') : '',
+  ].join('');
+  return g;
+};
 
 /* ---------- Module 2 · Thị trường ---------- */
 (function markets() {

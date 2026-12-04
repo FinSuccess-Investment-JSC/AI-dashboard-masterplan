@@ -152,40 +152,11 @@ function brief() {
     if (window.ChartTypes) requestAnimationFrame(() => ChartTypes.spark(c.querySelector('.db-spark'), sp, col));
   });
 }
-function chain(host) {
-  if (!window.ValueChain) return;
-  const K = {tree: C.green, latex: C.teal, proc: C.blue, exp: C.gold, tire: C.plum, land: C.bronze, syn: C.grey}, H = 74;
-  const N = [
-    ['garden', 20, 40, 230, K.tree, 'leaf', 'Vườn cây cao su', 'VN • Lào • Campuchia'],
-    ['buy', 20, 140, 230, K.latex, 'truck', 'Mủ thu mua', 'Tiểu điền, đại lý'],
-    ['land', 20, 290, 230, K.land, 'tool', 'Đất vườn cây', 'Thanh lý, chuyển KCN'],
-    ['tap', 318, 40, 262, K.latex, 'factory', 'Mủ nước • mủ tạp', 'GVR • PHR • DPR • TRC • DRI'],
-    ['proc', 318, 140, 262, K.proc, 'refinery', 'Chế biến SVR • latex • RSS', 'Nhà máy của doanh nghiệp'],
-    ['kcn', 318, 290, 262, K.land, 'factory', 'Khu công nghiệp • đền bù', 'GVR • PHR • DPR'],
-    ['export', 672, 40, 218, K.exp, 'ship', 'Xuất khẩu', 'Trung Quốc ~70% lượng'],
-    ['tire', 672, 160, 218, K.tire, 'factory', 'Săm lốp trong nước', 'DRC • CSM • SRC'],
-    ['syn', 672, 290, 218, K.syn, 'box', 'Cao su tổng hợp', 'Butadiene từ dầu mỏ'],
-    ['oem', 935, 100, 222, K.tire, 'truck', 'Lốp xe • găng tay • công nghiệp', 'Nhu cầu cuối'],
-    ['price', 935, 260, 222, K.exp, 'law', 'Giá thế giới', 'SGX TSR 20 • SHFE • INE'],
-  ];
-  const E2 = [['garden', 'tap', K.tree], ['tap', 'proc', K.latex, () => `M${318 + 131} ${40 + H} V140`], ['buy', 'proc', K.latex], ['land', 'kcn', K.land],
-    ['proc', 'export', K.exp, (R, cy) => `M${R('proc')} ${cy('proc')} C626 ${cy('proc')},626 ${cy('export')},672 ${cy('export')}`], ['proc', 'tire', K.tire],
-    ['export', 'oem', K.exp], ['tire', 'oem', K.tire], ['syn', 'oem', K.syn, (R, cy) => `M${R('syn')} ${cy('syn')} C912 ${cy('syn')},912 ${cy('oem') + 16},935 ${cy('oem') + 16}`],
-    ['price', 'export', K.exp, () => `M935 ${260 + H / 2} C910 ${260 + H / 2},910 ${40 + H / 2 + 12},890 ${40 + H / 2 + 12}`, true]];
-  const fig = ValueChain.draw({N, E: E2, H, height: 400, pct: () => null, width: () => null, table: 'cs-04',
-    lanes: [['NGUYÊN LIỆU • ĐẤT', 0, 270, '#eef7f0', '#3f8f5a'], ['KHAI THÁC • CHẾ BIẾN', 285, 320, '#eefaf9', '#2a9fa3'], ['TIÊU THỤ • GIÁ', 620, 550, '#fbf6ea', '#b8801f']],
-    labels: [], legend: [[K.tree, 'Vườn cây'], [K.latex, 'Mủ'], [K.proc, 'Chế biến'], [K.exp, 'Xuất khẩu, giá'], [K.tire, 'Săm lốp'], [K.land, 'Đất, KCN'], [K.syn, 'Tổng hợp']],
-    title: 'Chuỗi giá trị ngành cao su tự nhiên', desc: 'Vườn cây tự khai thác và mủ thu mua đi vào nhà máy chế biến SVR, latex, RSS; phần lớn xuất khẩu, phần còn lại bán cho doanh nghiệp săm lốp; đất vườn cây thanh lý chuyển sang khu công nghiệp và đền bù.',
-    foot: ''});
-  host.replaceChildren(fig);
-}
 // 30/11/2026 (người dùng): chuỗi giá trị đứng đầu 00 Bản đồ ngành (0.1); bản đồ vùng trồng (app/rubber-map.js, SectorBoot 20) nối sau, 0.2–0.4.
 function overview() {
   const pane = $('#cs-ov-map'); if (!pane) return;
-  const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Cao su đi từ vườn cây nào, qua khâu nào, tới ai?</h3></div></header>`);
-  const c1 = el('div', 'card value-chain-card'); c1.dataset.blockId = 'cs-01'; c1.dataset.updateKind = 'static'; c1.dataset.cadence = 'rare';
-  c1.innerHTML = '<h3 class="chart-title" style="margin-top:0;font-size:13.5px">Chuỗi giá trị và vị trí doanh nghiệp niêm yết</h3><div class="fb-chain"></div><div class="pw-src">Nguồn: ' + SRC.ar + '</div>';
-  s1.append(c1); pane.append(s1); chain(c1.querySelector('.fb-chain'));
+  // 02/12/2026: 3 sơ đồ 0.1 Chuỗi giá trị · 0.2 Tài sản vườn cây · 0.3 Hệ sinh thái thị trường (app/rubber-chain.js) thay sơ đồ ValueChain cũ.
+  if (window.RubberChain) RubberChain.build(pane);
 }
 // Doanh nghiệp niêm yết (cs-04): 28/11/2026 dời từ Tổng quan › 01 sang Tài chính ngành › 02, câu 2.1.
 function listed() {
@@ -216,6 +187,9 @@ function listed() {
 const ARBC = [['vn_svr10', 'SVR 10 Việt Nam', C.navy], ['th_str20', 'STR 20 Thái Lan', C.teal], ['my_smr20', 'SMR 20 Malaysia', C.gold], ['id_sir20', 'SIR 20 Indonesia', C.plum],
   ['sg_tsr20', 'TSR 20 Singapore', C.sky], ['th_rss3', 'RSS 3 Thái Lan', C.grey], ['sg_rss3', 'RSS 3 Singapore', C.slate]];
 const PIC = {
+  policy() {
+    const root = $('#rubber-policy'); if (root && window.CS_POLICY_MOUNT) window.CS_POLICY_MOUNT(root);
+  },
   price() {
     const p = $('#cs-pp-price'), t = last('wb_tsr20'), sv = last('vn_svr10'), sm = last('my_smr20'), ru = last('shfe_ru');
     const {y: svy, m: svm} = mtdYoy('vn_svr10'), {y: smy} = mtdYoy('my_smr20');

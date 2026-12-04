@@ -1,0 +1,708 @@
+{
+ "built": "2026-12-04T15:57:12+07:00",
+ "source_state": {
+  "source": "Cục Quản lý Dược · công bố kết quả trúng thầu thuốc",
+  "url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index",
+  "api": "https://dichvucong.dav.gov.vn/api/services/app/davCongBoTrungThauThuoc/frontEnd_GetAllServerPaging",
+  "checked": "2026-12-04T10:45:44+07:00",
+  "status": "ok",
+  "rows": 199879,
+  "max_id": 377656,
+  "decision_date_min": "2024-01-31",
+  "decision_date_max": "2026-10-02",
+  "api_total": 199879,
+  "api_total_by_group": {
+   "Nhóm 1": 50132,
+   "Nhóm 2": 33143,
+   "Nhóm 3": 14723,
+   "Nhóm 4": 96493,
+   "Nhóm 5": 5388
+  },
+  "new_rows": 0
+ },
+ "decision_date_min": "2025-05-23",
+ "decision_date_max": "2026-10-02",
+ "cleaning": {
+  "raw": 199879,
+  "zero_value_line": 45047,
+  "duplicate_line": 342,
+  "anomaly_primary_care_line": 46,
+  "kept": 154444
+ },
+ "excluded_anomalies": [
+  {
+   "id": 190504,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Fabamox 1g",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN KINH DOANH DƯỢC VIỆT NAM",
+   "sl": 40000000.0,
+   "dg": 3480.0,
+   "tt": 139200000000.0
+  },
+  {
+   "id": 190505,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Amoxfap 500",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM TAMY",
+   "sl": 100000000.0,
+   "dg": 2100.0,
+   "tt": 210000000000.0
+  },
+  {
+   "id": 190506,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Imefed 250mg/31,25mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM TAMY",
+   "sl": 20000000.0,
+   "dg": 7399.0,
+   "tt": 147980000000.0
+  },
+  {
+   "id": 190507,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Bi-Daphazyl",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC DANAPHA",
+   "sl": 10000000.0,
+   "dg": 4200.0,
+   "tt": 42000000000.0
+  },
+  {
+   "id": 190508,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Acyclovir 3%",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM TAMY",
+   "sl": 1000000.0,
+   "dg": 43750.0,
+   "tt": 43750000000.0
+  },
+  {
+   "id": 190509,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Piroxicam ODT DWP 20mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM TÂN AN",
+   "sl": 30000000.0,
+   "dg": 1491.0,
+   "tt": 44730000000.0
+  },
+  {
+   "id": 190510,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Adrenalin",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM VĨNH PHÚC",
+   "sl": 11000000.0,
+   "dg": 1200.0,
+   "tt": 13200000000.0
+  },
+  {
+   "id": 190511,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Moxiphar DT 500",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CP DƯỢC VÀ THIẾT BỊ Y TẾ ĐỒNG TÂM",
+   "sl": 120000000.0,
+   "dg": 1990.0,
+   "tt": 238800000000.0
+  },
+  {
+   "id": 190512,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Fabadroxil 500",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM TAMY",
+   "sl": 120000000.0,
+   "dg": 2352.0,
+   "tt": 282240000000.0
+  },
+  {
+   "id": 190513,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Cloram drop 0,5%",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty Cổ phần Dược phẩm CPC1 Hà Nội",
+   "sl": 5000000.0,
+   "dg": 5500.0,
+   "tt": 27500000000.0
+  },
+  {
+   "id": 190514,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Atirlic",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM TÂN AN",
+   "sl": 10000000.0,
+   "dg": 2625.0,
+   "tt": 26250000000.0
+  },
+  {
+   "id": 190515,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Papaverin 2%",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC DANAPHA",
+   "sl": 10000000.0,
+   "dg": 2250.0,
+   "tt": 22500000000.0
+  },
+  {
+   "id": 190516,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Zinc 15",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty cổ phần dược phẩm Trung Ương Codupha",
+   "sl": 5000000.0,
+   "dg": 4500.0,
+   "tt": 22500000000.0
+  },
+  {
+   "id": 190518,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Medrol",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty cổ phần Dược phẩm Thiết bị y tế Hà Nội",
+   "sl": 20000000.0,
+   "dg": 3672.0,
+   "tt": 73440000000.0
+  },
+  {
+   "id": 190519,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Natri clorid 0,9%",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Liên danh thầu Công ty cổ phần thương mại Minh Dân – Công ty cổ phần dược phẩm Minh Dân",
+   "sl": 10000000.0,
+   "dg": 1300.0,
+   "tt": 13000000000.0
+  },
+  {
+   "id": 190520,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Agi-Bromhexine 16",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM TÂN AN",
+   "sl": 50000000.0,
+   "dg": 630.0,
+   "tt": 31500000000.0
+  },
+  {
+   "id": 190521,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Novahexin 8",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM MIỀN TRUNG",
+   "sl": 15000000.0,
+   "dg": 2680.0,
+   "tt": 40200000000.0
+  },
+  {
+   "id": 190522,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Vinphatoxin",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM VĨNH PHÚC",
+   "sl": 15000000.0,
+   "dg": 6300.0,
+   "tt": 94500000000.0
+  },
+  {
+   "id": 190523,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Pain-tavic",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM EOC VIỆT NAM",
+   "sl": 100000000.0,
+   "dg": 2200.0,
+   "tt": 220000000000.0
+  },
+  {
+   "id": 190524,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Metronidazol DWP 375mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty TNHH Dược phẩm Thế Anh",
+   "sl": 200000000.0,
+   "dg": 483.0,
+   "tt": 96600000000.0
+  },
+  {
+   "id": 190525,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Erythromycin EC DWP 500 mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty TNHH Dược phẩm Stabled",
+   "sl": 5000000.0,
+   "dg": 2499.0,
+   "tt": 12495000000.0
+  },
+  {
+   "id": 190526,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Losartan Plus DWP 100mg/12,5 mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM TÂN AN",
+   "sl": 120000000.0,
+   "dg": 1785.0,
+   "tt": 214200000000.0
+  },
+  {
+   "id": 190527,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Perindopril OD DWP 5 mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty TNHH Dược phẩm Thế Anh",
+   "sl": 30000000.0,
+   "dg": 2982.0,
+   "tt": 89460000000.0
+  },
+  {
+   "id": 190528,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Bifudin",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC - TRANG THIẾT BỊ Y TẾ BÌNH ĐỊNH (BIDIPHAR)",
+   "sl": 1000000.0,
+   "dg": 26775.0,
+   "tt": 26775000000.0
+  },
+  {
+   "id": 190529,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Amcoda 200",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM SAVI",
+   "sl": 2000000.0,
+   "dg": 2750.0,
+   "tt": 5500000000.0
+  },
+  {
+   "id": 190530,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Ambroxol S DWP 60 mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty TNHH Dược phẩm Thế Anh",
+   "sl": 10000000.0,
+   "dg": 1995.0,
+   "tt": 19950000000.0
+  },
+  {
+   "id": 190531,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "AD Tamy",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM TAMY",
+   "sl": 40000000.0,
+   "dg": 560.0,
+   "tt": 22400000000.0
+  },
+  {
+   "id": 190532,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Cimetidin DWP 800mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty TNHH Dược phẩm Thế Anh",
+   "sl": 100000000.0,
+   "dg": 3381.0,
+   "tt": 338100000000.0
+  },
+  {
+   "id": 190534,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Lidocain hydroclorid 40mg/2ml",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty cổ phần dược phẩm Trung Ương Codupha",
+   "sl": 15000000.0,
+   "dg": 480.0,
+   "tt": 7200000000.0
+  },
+  {
+   "id": 190535,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Diclofenac methyl",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM TÂN AN",
+   "sl": 6000000.0,
+   "dg": 7200.0,
+   "tt": 43200000000.0
+  },
+  {
+   "id": 190536,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Parazacol DT.",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty TNHH Y Dược Quang Minh",
+   "sl": 100000000.0,
+   "dg": 860.0,
+   "tt": 86000000000.0
+  },
+  {
+   "id": 190537,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Agimol 150",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM TAMY",
+   "sl": 100000000.0,
+   "dg": 1500.0,
+   "tt": 150000000000.0
+  },
+  {
+   "id": 190550,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Pallas 250mg",
+   "bv": "Tyt Mậu Đức",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM ATIPHARM",
+   "sl": 40000000.0,
+   "dg": 1785.0,
+   "tt": 71400000000.0
+  },
+  {
+   "id": 190551,
+   "qd": "KQ2500138835_2506230956",
+   "d": "2025-06-23",
+   "ten": "Efsolphab",
+   "bv": "Tyt Mậu Đức",
+   "nt": "Công ty cổ phần dược phẩm Trung Ương Codupha",
+   "sl": 10000000.0,
+   "dg": 2500.0,
+   "tt": 25000000000.0
+  },
+  {
+   "id": 226649,
+   "qd": "481/QĐ-TTYT",
+   "d": "2025-08-12",
+   "ten": "Statripsine",
+   "bv": "Điểm Y Tế Xuân Nội",
+   "nt": "Công ty Dược phẩm và vật tư y tế Phương Anh",
+   "sl": 10000000.0,
+   "dg": 670.0,
+   "tt": 6700000000.0
+  },
+  {
+   "id": 226651,
+   "qd": "481/QĐ-TTYT",
+   "d": "2025-08-12",
+   "ten": "Agi-Bromhexine 16",
+   "bv": "Điểm Y Tế Xuân Nội",
+   "nt": "Công ty TNHH Dược phẩm Tân An",
+   "sl": 20000000.0,
+   "dg": 630.0,
+   "tt": 12600000000.0
+  },
+  {
+   "id": 227829,
+   "qd": "481/QĐ-TTYT",
+   "d": "2025-08-12",
+   "ten": "Brosuvon 8mg",
+   "bv": "Điểm Y Tế Lăng Hiếu",
+   "nt": "Công ty TNHH Dược phẩm Bảo Lan 88",
+   "sl": 5000000.0,
+   "dg": 50000.0,
+   "tt": 250000000000.0
+  },
+  {
+   "id": 236483,
+   "qd": "176/QĐ-TTYTKV",
+   "d": "2025-08-27",
+   "ten": "Cordaflex",
+   "bv": "Tyt Đồng Thịnh",
+   "nt": "CÔNG TY TNHH DƯỢC PHẨM U.N.I VIỆT NAM",
+   "sl": 15000000.0,
+   "dg": 1350.0,
+   "tt": 20250000000.0
+  },
+  {
+   "id": 259060,
+   "qd": "225/QĐ-TTYT",
+   "d": "2025-09-25",
+   "ten": "Metronidazol DWP 375mg",
+   "bv": "Tyt Quỳnh Trang",
+   "nt": "Công ty TNHH Dược phẩm Thế Anh",
+   "sl": 15000000.0,
+   "dg": 483.0,
+   "tt": 7245000000.0
+  },
+  {
+   "id": 259061,
+   "qd": "225/QĐ-TTYT",
+   "d": "2025-09-25",
+   "ten": "Metilone-4",
+   "bv": "Tyt Quỳnh Trang",
+   "nt": "Công ty TNHH Dược phẩm và trang thiết bị y tế Hoàng Đức",
+   "sl": 15000000.0,
+   "dg": 482.0,
+   "tt": 7230000000.0
+  },
+  {
+   "id": 358998,
+   "qd": "184/QĐ-TTYT",
+   "d": "2026-07-17",
+   "ten": "Scilin M30 (30/70)",
+   "bv": "Pkđkkv Hưng Khánh",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM THIẾT BỊ Y TẾ HÀ NỘI",
+   "sl": 6000000.0,
+   "dg": 315497.0,
+   "tt": 1892982000000.0
+  },
+  {
+   "id": 359154,
+   "qd": "184/QĐ-TTYT",
+   "d": "2026-07-17",
+   "ten": "Scilin M30 (30/70)",
+   "bv": "Pkđkkv Hưng Khánh",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM THIẾT BỊ Y TẾ HÀ NỘI",
+   "sl": 6000000.0,
+   "dg": 315497.0,
+   "tt": 1892982000000.0
+  },
+  {
+   "id": 359218,
+   "qd": "184/QĐ-TTYT",
+   "d": "2026-07-17",
+   "ten": "Scilin M30 (30/70)",
+   "bv": "Pkđkkv Việt Cường",
+   "nt": "CÔNG TY CỔ PHẦN DƯỢC PHẨM THIẾT BỊ Y TẾ HÀ NỘI",
+   "sl": 6000000.0,
+   "dg": 315497.0,
+   "tt": 1892982000000.0
+  },
+  {
+   "id": 376043,
+   "qd": "21/QĐ-TTYTĐT",
+   "d": "2026-09-09",
+   "ten": "Fabamox 500",
+   "bv": "Điểm Y Tế Trường Sơn (Thuộc Tyt Đức Minh)",
+   "nt": "Công ty TNHH Astra Pharma",
+   "sl": 6000000.0,
+   "dg": 1390.0,
+   "tt": 8340000000.0
+  },
+  {
+   "id": 376068,
+   "qd": "21/QĐ-TTYTĐT",
+   "d": "2026-09-09",
+   "ten": "Fabamox 500",
+   "bv": "Điểm Y Tế Tùng Châu (Thuộc Tyt Đức Minh)",
+   "nt": "Công ty TNHH Astra Pharma",
+   "sl": 6000000.0,
+   "dg": 1390.0,
+   "tt": 8340000000.0
+  },
+  {
+   "id": 376069,
+   "qd": "21/QĐ-TTYTĐT",
+   "d": "2026-09-09",
+   "ten": "Fabamox 500",
+   "bv": "Điểm Y Tế Tùng Châu (Thuộc Tyt Đức Minh)",
+   "nt": "Công ty TNHH Astra Pharma",
+   "sl": 6000000.0,
+   "dg": 1390.0,
+   "tt": 8340000000.0
+  }
+ ],
+ "by_month": [
+  {
+   "month": "2025-05",
+   "decisions": 135,
+   "bid_packages_qd_group": 256,
+   "lines": 4347,
+   "buyers": 201,
+   "value_million_vnd": 783178,
+   "latest_decision_date": "2025-05-31"
+  },
+  {
+   "month": "2025-06",
+   "decisions": 430,
+   "bid_packages_qd_group": 799,
+   "lines": 10016,
+   "buyers": 481,
+   "value_million_vnd": 2840403,
+   "latest_decision_date": "2025-06-30"
+  },
+  {
+   "month": "2025-07",
+   "decisions": 467,
+   "bid_packages_qd_group": 954,
+   "lines": 15980,
+   "buyers": 460,
+   "value_million_vnd": 5422619,
+   "latest_decision_date": "2025-07-31"
+  },
+  {
+   "month": "2025-08",
+   "decisions": 552,
+   "bid_packages_qd_group": 1106,
+   "lines": 16908,
+   "buyers": 607,
+   "value_million_vnd": 7771249,
+   "latest_decision_date": "2025-08-31"
+  },
+  {
+   "month": "2025-09",
+   "decisions": 475,
+   "bid_packages_qd_group": 931,
+   "lines": 16016,
+   "buyers": 570,
+   "value_million_vnd": 2516425,
+   "latest_decision_date": "2025-09-30"
+  },
+  {
+   "month": "2025-10",
+   "decisions": 443,
+   "bid_packages_qd_group": 878,
+   "lines": 11710,
+   "buyers": 423,
+   "value_million_vnd": 4496059,
+   "latest_decision_date": "2025-10-31"
+  },
+  {
+   "month": "2025-11",
+   "decisions": 344,
+   "bid_packages_qd_group": 648,
+   "lines": 4862,
+   "buyers": 317,
+   "value_million_vnd": 840919,
+   "latest_decision_date": "2025-11-29"
+  },
+  {
+   "month": "2025-12",
+   "decisions": 383,
+   "bid_packages_qd_group": 777,
+   "lines": 11814,
+   "buyers": 307,
+   "value_million_vnd": 6889563,
+   "latest_decision_date": "2025-12-31"
+  },
+  {
+   "month": "2026-01",
+   "decisions": 492,
+   "bid_packages_qd_group": 1023,
+   "lines": 18181,
+   "buyers": 496,
+   "value_million_vnd": 4894491,
+   "latest_decision_date": "2026-01-31"
+  },
+  {
+   "month": "2026-02",
+   "decisions": 323,
+   "bid_packages_qd_group": 672,
+   "lines": 9333,
+   "buyers": 252,
+   "value_million_vnd": 4174823,
+   "latest_decision_date": "2026-02-28"
+  },
+  {
+   "month": "2026-03",
+   "decisions": 179,
+   "bid_packages_qd_group": 317,
+   "lines": 2920,
+   "buyers": 124,
+   "value_million_vnd": 1122154,
+   "latest_decision_date": "2026-03-31"
+  },
+  {
+   "month": "2026-04",
+   "decisions": 281,
+   "bid_packages_qd_group": 505,
+   "lines": 4652,
+   "buyers": 232,
+   "value_million_vnd": 1148533,
+   "latest_decision_date": "2026-04-30"
+  },
+  {
+   "month": "2026-05",
+   "decisions": 262,
+   "bid_packages_qd_group": 495,
+   "lines": 4862,
+   "buyers": 240,
+   "value_million_vnd": 942974,
+   "latest_decision_date": "2026-05-28"
+  },
+  {
+   "month": "2026-06",
+   "decisions": 475,
+   "bid_packages_qd_group": 922,
+   "lines": 8886,
+   "buyers": 405,
+   "value_million_vnd": 4714911,
+   "latest_decision_date": "2026-06-30"
+  },
+  {
+   "month": "2026-07",
+   "decisions": 201,
+   "bid_packages_qd_group": 358,
+   "lines": 2662,
+   "buyers": 215,
+   "value_million_vnd": 455240,
+   "latest_decision_date": "2026-07-31"
+  },
+  {
+   "month": "2026-08",
+   "decisions": 442,
+   "bid_packages_qd_group": 818,
+   "lines": 5749,
+   "buyers": 383,
+   "value_million_vnd": 1581657,
+   "latest_decision_date": "2026-08-31"
+  },
+  {
+   "month": "2026-09",
+   "decisions": 382,
+   "bid_packages_qd_group": 781,
+   "lines": 5360,
+   "buyers": 363,
+   "value_million_vnd": 1592726,
+   "latest_decision_date": "2026-09-30"
+  },
+  {
+   "month": "2026-10",
+   "decisions": 14,
+   "bid_packages_qd_group": 22,
+   "lines": 186,
+   "buyers": 14,
+   "value_million_vnd": 16977,
+   "latest_decision_date": "2026-10-02"
+  }
+ ],
+ "notes": [
+  "Số gói thầu = số cặp (số quyết định, nhóm); nguồn không có mã gói/mã phần/lô.",
+  "Nguồn không có: ngày công bố, thời hạn hợp đồng, trạng thái hủy/điều chỉnh, VAT, mã hợp đồng."
+ ]
+}

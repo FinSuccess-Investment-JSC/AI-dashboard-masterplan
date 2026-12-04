@@ -1,0 +1,883 @@
+{
+ "schema": 1,
+ "checked": "2026-12-03",
+ "method": "Phạm vi tham gia từng công đoạn theo tài liệu doanh nghiệp và báo cáo phân tích đã đọc (ghi ở từng ô). Không mặc định doanh nghiệp chăn nuôi sở hữu chuỗi 3F; ô chưa có tài liệu để \"unverified\".",
+ "stages": [
+  "ingredient",
+  "feed",
+  "breed",
+  "farm",
+  "slaughter",
+  "process",
+  "distribution"
+ ],
+ "companies": [
+  {
+   "ticker": "DBC",
+   "name": "Tập đoàn Dabaco Việt Nam",
+   "short": "Dabaco",
+   "cells": {
+    "ingredient": {
+     "s": "subsidiary",
+     "note": "Công ty TNHH DVTM Bắc Ninh (100%) kinh doanh nguyên liệu TACN và siêu thị; dữ liệu 2022, chưa có bản mới.",
+     "doc": "Dabaco - Báo cáo thường niên 2022 (2023)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+       "doc": "Dabaco - Báo cáo thường niên 2022",
+       "doc_date": "2023",
+       "quote": "Công ty TNHH Dịch vụ thương mại Bắc Ninh hoạt động chính trong các lĩnh vực: Kinh doanh nguyên liệu sản xuất thức ăn chăn nuôi, sản xuất đậu tương ép đùn và kinh doanh siêu thị."
+      }
+     ]
+    },
+    "feed": {
+     "s": "subsidiary",
+     "note": "Nhiều nhà máy TACN qua công ty con (vd. Nasaco Hà Nam 100%, 350.000 tấn/năm); tổng công suất trên 1 triệu tấn/năm.",
+     "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký  (2026-04)",
+     "ev": [
+      {
+       "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1873181",
+       "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký số 14/04/2026)",
+       "doc_date": "2026-04",
+       "quote": "Dabaco sở hữu hệ thống Nhà máy thức ăn chăn nuôi tại các địa bàn trọng yếu từ Bắc vào Nam, với tổng công suất trên 1 triệu tấn/năm"
+      },
+      {
+       "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+       "doc": "Dabaco - Báo cáo thường niên 2022",
+       "doc_date": "2023",
+       "quote": "Công ty chế biến thức ăn chăn nuôi Nasaco Hà Nam được đầu tư xây dựng trên diện tích 68.000m2, công suất 350.000 tấn/năm"
+      },
+      {
+       "url": "https://dabaco.com.vn/",
+       "doc": "Trang chủ dabaco.com.vn (đọc 2026-12-03)",
+       "doc_date": "2026-12",
+       "quote": "Với công suất 1,5 triệu tấn/năm và hệ thống nhà máy tự động hóa tại các vị trí chiến lược, Dabaco dẫn đầu ngành thức ăn chăn nuôi Việt Nam"
+      }
+     ]
+    },
+    "breed": {
+     "s": "subsidiary",
+     "note": "Lợn giống hạt nhân DABACO (100%) giữ đàn giống gốc/cụ kỵ/ông bà; web nêu đàn GGP đến thương phẩm.",
+     "doc": "Dabaco - Báo cáo thường niên 2022 (2023)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+       "doc": "Dabaco - Báo cáo thường niên 2022",
+       "doc_date": "2023",
+       "quote": "Công ty TNHH Lợn giống hạt nhân DABACO có quy mô đàn lợn hạt nhân lớn nhất cả nước hiện nay với 4.500 lợn giống gốc, lợn giống cụ kỵ, ông bà các chủng loại"
+      },
+      {
+       "url": "https://dabaco.com.vn/",
+       "doc": "Trang chủ dabaco.com.vn (đọc 2026-12-03)",
+       "doc_date": "2026-12",
+       "quote": "Dabaco xây dựng chuỗi 3F+ từ đàn giống GGP đến thương phẩm, với quy mô 80.000 lợn nái, 2 triệu lợn thịt, 60 triệu gà giống và 300 triệu quả trứng mỗi năm."
+      }
+     ]
+    },
+    "farm": {
+     "s": "subsidiary",
+     "note": "Trại nái/heo thịt qua các công ty con Lợn giống DABACO (Phú Thọ, Hà Nam...); gia công heo qua hộ chưa có chứng cứ.",
+     "doc": "Dabaco - Báo cáo thường niên 2022 (2023)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+       "doc": "Dabaco - Báo cáo thường niên 2022",
+       "doc_date": "2023",
+       "quote": "Đây là Khu chăn nuôi lợn giống và Thương phẩm ứng dụng Công nghệ cao, qui mô lớn"
+      },
+      {
+       "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1873181",
+       "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký số 14/04/2026)",
+       "doc_date": "2026-04",
+       "quote": "Hoàn thiện và đi vào hoạt động dự án Khu chăn nuôi lợn giống và thương phẩm ứng dụng công nghệ cao tại huyện Thạch Thành, tỉnh Thanh Hóa"
+      }
+     ]
+    },
+    "slaughter": {
+     "s": "unverified",
+     "note": "Chỉ thấy lò mổ gà (2002) và dòng 'Giết mổ và chế biến thực phẩm'; chưa có tài liệu về lò mổ lợn.",
+     "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký  (2026-04)",
+     "ev": [
+      {
+       "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1873181",
+       "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký số 14/04/2026)",
+       "doc_date": "2026-04",
+       "quote": "Khánh thành nhà máy giết mổ gà, Công ty TNHH Bất động sản DABACO, Công ty TNHH ĐTXD&PT Hạ Tầng DABACO, Trung tâm thương mại DABACO Lý Thái Tổ."
+      }
+     ]
+    },
+    "process": {
+     "s": "affiliate",
+     "note": "CTCP Chế biến thực phẩm Dabaco (49,57%, theo BCTN 2022) cung cấp thực phẩm chế biến; web: trên 12.000 tấn/năm.",
+     "doc": "Dabaco - Báo cáo thường niên 2022 (2023)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+       "doc": "Dabaco - Báo cáo thường niên 2022",
+       "doc_date": "2023",
+       "quote": "Tỷ lệ sở hữu: 49,57% vốn điều lệ"
+      },
+      {
+       "url": "https://dabaco.com.vn/",
+       "doc": "Trang chủ dabaco.com.vn (đọc 2026-12-03)",
+       "doc_date": "2026-12",
+       "quote": "Với hơn 12.000 tấn sản phẩm chế biến và 100 triệu lít dầu ăn mỗi năm, Dabaco Food khẳng định chế biến chuyên sâu"
+      },
+      {
+       "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1873181",
+       "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký số 14/04/2026)",
+       "doc_date": "2026-04",
+       "quote": "Dabaco hỗ trợ đồng bào Điện Biên 2.400 hộp thịt chế biến.",
+       "paraphrased": true
+      }
+     ]
+    },
+    "distribution": {
+     "s": "subsidiary",
+     "note": "Siêu thị/cửa hàng thực phẩm sạch DABACO (nêu trong chiến lược); siêu thị do công ty con DVTM Bắc Ninh kinh doanh; quy mô chưa rõ.",
+     "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký  (2026-04)",
+     "ev": [
+      {
+       "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1873181",
+       "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký số 14/04/2026)",
+       "doc_date": "2026-04",
+       "quote": "song song với phát triển hệ thống bán lẻ hiện đại theo mô hình Siêu thị và Cửa hàng thực phẩm sạch DABACO"
+      },
+      {
+       "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+       "doc": "Dabaco - Báo cáo thường niên 2022",
+       "doc_date": "2023",
+       "quote": "Kinh doanh nguyên liệu sản xuất thức ăn chăn nuôi, sản xuất đậu tương ép đùn và kinh doanh siêu thị."
+      }
+     ]
+    }
+   },
+   "subsidiaries": [
+    {
+     "name": "Công ty TNHH Lợn giống hạt nhân DABACO",
+     "ownership_pct": 100,
+     "activity": "Giống hạt nhân/ông bà",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf"
+    },
+    {
+     "name": "Công ty TNHH Lợn giống DABACO Phú Thọ",
+     "ownership_pct": 100,
+     "activity": "6.200 nái ông bà/bố mẹ, 70.000 heo thịt (2022)",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf"
+    },
+    {
+     "name": "Công ty TNHH Lợn giống DABACO Hà Nam",
+     "ownership_pct": 100,
+     "activity": "3.200 nái",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf"
+    },
+    {
+     "name": "Công ty TNHH TĂCN NASACO Hà Nam",
+     "ownership_pct": 100,
+     "activity": "Nhà máy TACN 350.000 tấn/năm",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf"
+    },
+    {
+     "name": "Công ty TNHH Dịch vụ thương mại Bắc Ninh",
+     "ownership_pct": 100,
+     "activity": "Nguyên liệu TACN, siêu thị",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf"
+    },
+    {
+     "name": "CTCP Chế biến thực phẩm DABACO (Dabaco Food)",
+     "ownership_pct": 49.57,
+     "activity": "Chế biến thực phẩm (liên kết/chi phối chưa rõ)",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf"
+    }
+   ],
+   "doc_set": [
+    {
+     "doc": "Báo cáo phát triển bền vững 2025 của Tập đoàn Dabaco (file ký số 14/04/2026)",
+     "date": "2026-04-14",
+     "url": "https://mobiv2.fireant.vn/News/NewsAttachedFile/1873181",
+     "note": "là báo cáo PTBV, không phải BCTN đầy đủ; không có bảng công ty con"
+    },
+    {
+     "doc": "Dabaco - Báo cáo thường niên 2022",
+     "date": "2023",
+     "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTN/VN/DBC_Baocaothuongnien_2022.pdf",
+     "note": "lỗi thời, dùng cho tên/tỷ lệ công ty con"
+    },
+    {
+     "doc": "Trang chủ dabaco.com.vn (đọc 2026-12-03)",
+     "date": "2026-12-03",
+     "url": "https://dabaco.com.vn/"
+    }
+   ],
+   "caveats": [
+    "Chưa đọc được BCTC hợp nhất Q3/2026 hay BCTN 2025 đầy đủ: danh sách công ty con và % lấy từ BCTN 2022 (có thể đã đổi).",
+    "Lò mổ lợn, gia công heo qua hộ và quy mô bán lẻ không có tài liệu xác nhận.",
+    "Trích dẫn lấy từ PDF/HTML đã trích xuất; câu về 2.400 hộp thịt chế biến là diễn giải."
+   ]
+  },
+  {
+   "ticker": "BAF",
+   "name": "CTCP Nông nghiệp BAF Việt Nam",
+   "short": "BaF",
+   "cells": {
+    "ingredient": {
+     "s": "none",
+     "note": "Dừng hoàn toàn kinh doanh nông sản từ 2025, không còn doanh thu mảng này.",
+     "doc": "Doanh nghiệp & Hội nhập - tường thuật ĐHĐCĐ BAF (2025-04-23)",
+     "ev": [
+      {
+       "url": "https://doanhnghiephoinhap.vn/vi-sao-nong-nghiep-baf-viet-nam-ngung-kinh-doanh-nong-san-102199.html",
+       "doc": "Doanh nghiệp & Hội nhập - tường thuật ĐHĐCĐ BAF",
+       "doc_date": "2025-04-23",
+       "quote": "Công ty Cổ phần Nông nghiệp BAF Việt Nam quyết định dừng hoàn toàn hoạt động kinh doanh nông sản.",
+       "paraphrased": true
+      },
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "Trong quý 3/2025, BAF đã ngừng bán nông sản và bán lợn giống ra thị trường"
+      }
+     ]
+    },
+    "feed": {
+     "s": "direct",
+     "note": "3 nhà máy TACN (Tây Ninh, Nghệ An, Gia Lai); Bình Định 300.000 tấn/năm vận hành từ Q1/2026; pháp nhân chưa xác minh.",
+     "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03) (2026-11)",
+     "ev": [
+      {
+       "url": "https://baf.vn/linh-vuc-kinh-doanh/",
+       "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03)",
+       "doc_date": "2026-11",
+       "quote": "Với 03 nhà máy sản xuất thức ăn chăn nuôi tại Tây Ninh, Nghệ An và Gia Lai, bố trí gần hệ thống trang trại, BAF tự chủ toàn bộ nguồn cung"
+      },
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "Công suất thiết kế: 450.000 tấn/năm"
+      }
+     ]
+    },
+    "breed": {
+     "s": "unverified",
+     "note": "Có ~70.000 nái; ngừng bán heo giống ra thị trường từ Q3/2025; chưa thấy tài liệu về đàn GGP/GP.",
+     "doc": "Vietcap - Báo cáo cập nhật BAF (2026-01-15)",
+     "ev": [
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "Tổng đàn heo thịt/nái: 520.000/70.000 con"
+      },
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "Trong quý 3/2025, BAF đã ngừng bán nông sản và bán lợn giống ra thị trường"
+      }
+     ]
+    },
+    "farm": {
+     "s": "direct",
+     "note": "40 trại nuôi heo (cuối 11/2025), công suất ~820.000 heo thịt/năm; trại cao tầng hợp tác Muyuan (công nghệ).",
+     "doc": "Vietcap - Báo cáo cập nhật BAF (2026-01-15)",
+     "ev": [
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "BAF sở hữu chuỗi giá trị 3F với 2 nhà máy thức ăn chăn nuôi, 40 trang trại chăn nuôi lợn và 3 cơ sở/nhà máy giết mổ & chế biến tại Việt Nam"
+      },
+      {
+       "url": "https://baf.vn/linh-vuc-kinh-doanh/",
+       "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03)",
+       "doc_date": "2026-11",
+       "quote": "chuyển giao từ Tập đoàn chăn nuôi - thực phẩm lớn nhất thế giới Muyuan."
+      }
+     ]
+    },
+    "slaughter": {
+     "s": "subsidiary",
+     "note": "3 cơ sở giết mổ-chế biến (Hà Nội, Đồng Nai, Long An), 240 con/ngày; pháp nhân theo báo chí là công ty con chế biến thực phẩm.",
+     "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03) (2026-11)",
+     "ev": [
+      {
+       "url": "https://baf.vn/linh-vuc-kinh-doanh/",
+       "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03)",
+       "doc_date": "2026-11",
+       "quote": "Kiểm soát mọi quy trình giết mổ, chế biến & logistics giúp sản phẩm tươi ngon đến tận điểm phân phối."
+      },
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "Công suất: 240 con pha lóc/ngày"
+      },
+      {
+       "url": "https://vneconomy.vn/baf-viet-nam-rot-30-ty-mo-them-mot-cong-ty-ve-che-bien-thit-tai-tay-ninh.htm",
+       "doc": "VnEconomy - BAF rót 30 tỷ mở công ty chế biến thịt Tây Ninh",
+       "doc_date": "",
+       "quote": "Công ty TNHH chế biến thực phẩm BAF Tây Ninh, vốn điều lệ 30 tỷ đồng, BAF góp 100%.",
+       "paraphrased": true
+      }
+     ]
+    },
+    "process": {
+     "s": "subsidiary",
+     "note": "Thịt sạch ủ mát và sản phẩm chế biến từ thịt (anfarm); thương hiệu BaF Meat.",
+     "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03) (2026-11)",
+     "ev": [
+      {
+       "url": "https://baf.vn/linh-vuc-kinh-doanh/",
+       "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03)",
+       "doc_date": "2026-11",
+       "quote": "Đa dạng từ thịt sạch ủ mát đến các sản phẩm chế biến từ thịt sạch, tiện lợi & dinh dưỡng cho cuộc sống bận rộn."
+      }
+     ]
+    },
+    "distribution": {
+     "s": "affiliate",
+     "note": "Nhượng quyền BAF Meatshop cho tiểu thương (đối tác); chuỗi Siba của Tân Long, quan hệ sở hữu mâu thuẫn giữa các nguồn.",
+     "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03) (2026-11)",
+     "ev": [
+      {
+       "url": "https://baf.vn/linh-vuc-kinh-doanh/",
+       "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03)",
+       "doc_date": "2026-11",
+       "quote": "Mô hình nhượng quyền kinh doanh dành cho những tiểu thương, hộ kinh doanh, chủ cửa hàng thực phẩm."
+      },
+      {
+       "url": "https://static1.vietstock.vn/edocs/16462/BAF_Initiation_VN.pdf",
+       "doc": "Shinhan Securities - BAF Initiation",
+       "doc_date": "2025-07-09",
+       "quote": "góp vốn vào công ty liên kết là CTCP Siba Food Việt Nam với ngành nghề chính là kinh doanh hệ thống siêu thị, thực phẩm."
+      },
+      {
+       "url": "https://finance.vietstock.vn/downloadedoc/18571",
+       "doc": "Vietcap - Báo cáo cập nhật BAF",
+       "doc_date": "2026-01-15",
+       "quote": "Chuỗi cửa hàng của Siba Holdings"
+      }
+     ]
+    }
+   },
+   "subsidiaries": [
+    {
+     "name": "Công ty TNHH chế biến thực phẩm BAF Tây Ninh",
+     "ownership_pct": 100,
+     "activity": "Chế biến thịt (theo báo chí, vốn 30 tỷ)",
+     "url": "https://vneconomy.vn/baf-viet-nam-rot-30-ty-mo-them-mot-cong-ty-ve-che-bien-thit-tai-tay-ninh.htm"
+    },
+    {
+     "name": "CTCP Siba Food Việt Nam",
+     "ownership_pct": null,
+     "activity": "Siêu thị/Meatshop; 'công ty liên kết' theo Shinhan 2025, nguồn khác nói thuộc Siba Holdings",
+     "url": "https://static1.vietstock.vn/edocs/16462/BAF_Initiation_VN.pdf"
+    }
+   ],
+   "doc_set": [
+    {
+     "doc": "Trang Lĩnh vực kinh doanh baf.vn (đọc 2026-12-03)",
+     "date": "2026-12-03",
+     "url": "https://baf.vn/linh-vuc-kinh-doanh/"
+    },
+    {
+     "doc": "Vietcap - Báo cáo cập nhật BAF",
+     "date": "2026-01-15",
+     "url": "https://finance.vietstock.vn/downloadedoc/18571",
+     "note": "báo cáo CTCK, thứ cấp"
+    },
+    {
+     "doc": "Shinhan Securities - BAF Initiation",
+     "date": "2025-07-09",
+     "url": "https://static1.vietstock.vn/edocs/16462/BAF_Initiation_VN.pdf",
+     "note": "thứ cấp"
+    },
+    {
+     "doc": "Tường thuật ĐHĐCĐ BAF",
+     "date": "2025-04-23",
+     "url": "https://doanhnghiephoinhap.vn/vi-sao-nong-nghiep-baf-viet-nam-ngung-kinh-doanh-nong-san-102199.html"
+    }
+   ],
+   "caveats": [
+    "Không tải được BCTN 2025 (sustainabilityreports.com trả 403) và chưa đọc thuyết minh BCTC: danh sách công ty con (BAF có hàng chục công ty con) chưa xác minh, các % lấy từ báo chí.",
+    "Số liệu đàn/trại từ Vietcap (thứ cấp, cuối 11/2025).",
+    "Siba Food: Shinhan gọi là công ty liên kết (2021), Vietcap xếp vào hệ sinh thái Tân Long; cần đối chiếu BCTC.",
+    "Cơ sở giết mổ: pháp nhân vận hành chưa xác nhận từ tài liệu gốc."
+   ]
+  },
+  {
+   "ticker": "HPA",
+   "name": "CTCP Phát triển Nông nghiệp Hòa Phát",
+   "short": "Hòa Phát Agri",
+   "cells": {
+    "ingredient": {
+     "s": "unverified",
+     "note": "MBS nói HPA chủ động nhập khẩu NVL (ngô, khô đậu, cám mì) cho TACN nội bộ; không thấy đây là mảng kinh doanh riêng.",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Doanh nghiệp chủ động từ khâu nhập khẩu nguyên vật liệu (NVL) đầu vào (NVL sản xuất TACN, con giống chăn nuôi,..) cho đến chăn nuôi và sản xuất (trứng)"
+      }
+     ]
+    },
+    "feed": {
+     "s": "direct",
+     "note": "2 nhà máy TACN tổng công suất 600.000 tấn/năm (Hưng Yên, Đồng Nai); >50% sản lượng bán nội bộ. Chưa thấy công ty con riêng trong tài liệu đọc.",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "2 nhà máy sản xuất thức ăn chăn nuôi với tổng CS = 600.000 tấn/năm"
+      },
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Khách hàng của HPA khá ổn định với hơn 50% sản lượng bán ra cho nội bộ"
+      }
+     ]
+    },
+    "breed": {
+     "s": "direct",
+     "note": "Tự chủ 100% chọn giống, lai tạo (cụ kỵ, ông bà); bán heo hậu bị/heo con ~20% doanh thu heo; 23.250 nái.",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "HPA sở hữu mô hình chăn nuôi khép kín khi tự chủ 100% trong khâu chọn giống, lai tạo giống và tạo ra heo thịt thương phẩm."
+      },
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "~20% còn lại là lợn hậu bị, lợn con thương phẩm được bán cho các trang trại, hộ chăn nuôi"
+      }
+     ]
+    },
+    "farm": {
+     "s": "direct",
+     "note": "7 trang trại lợn, 23.250 nái, 146.000 lợn thịt, ~656.000 con/năm; không dùng liên kết nông dân.",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Lợn: 7 trang trại lợn với 23,250 lợn nái và 146,000 lợn thịt, tổng CS ~656,000 con/năm"
+      },
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Không sử dụng mô hình liên kết nông dân"
+      }
+     ]
+    },
+    "slaughter": {
+     "s": "none",
+     "note": "Bảng so sánh MBS (12/2025): HPA chưa có cơ sở giết mổ và chế biến; bán lợn hơi/thương lái. Cần xác nhận bằng BCTN/BCTC HPA.",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Chưa có cơ sở giết mổ và chế biến"
+      },
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": ">80% doanh thu là lợn hơi với khách hàng (doanh nghiệp, thương lái, nhỏ lẻ) chủ yếu ở khu vực miền Bắc"
+      }
+     ]
+    },
+    "process": {
+     "s": "none",
+     "note": "Như trên: MBS ghi HPA chưa có cơ sở chế biến thịt; sản phẩm heo là heo hơi/heo giống. Bằng chứng gián tiếp (bảng so sánh).",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Chưa có cơ sở giết mổ và chế biến"
+      }
+     ]
+    },
+    "distribution": {
+     "s": "none",
+     "note": "MBS: HPA không có hệ thống bán lẻ (BAF/DBC có); trứng Hòa Phát Smile bán qua kênh truyền thống/hiện đại, không liên quan thịt heo.",
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS) (2025-12-08)",
+     "ev": [
+      {
+       "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf",
+       "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+       "doc_date": "2025-12-08",
+       "quote": "Hệ thống bán lẻ Không có"
+      }
+     ]
+    }
+   },
+   "subsidiaries": [],
+   "doc_set": [
+    {
+     "doc": "MBS Research - Báo cáo cổ phiếu HPA (nguồn: HPA, MBS)",
+     "date": "2025-12-08",
+     "url": "https://mbs.com.vn/files/uploads/2025/12/HPA_BCGT_20251208.pdf"
+    },
+    {
+     "doc": "Tin niêm yết HOSE 06/02/2026 (kết quả tìm kiếm, chưa mở trang gốc)",
+     "date": "2026-02",
+     "url": "https://vneconomy.vn/285-trieu-co-phieu-hpa-len-san-hose-ngay-62-toi.htm",
+     "paraphrased": true
+    }
+   ],
+   "caveats": [
+    "Không đọc được BCTN 2025 / BCTC hợp nhất / bản cáo bạch của HPA trong ngân sách; mọi ô dựa trên 1 báo cáo phân tích MBS (nguồn dẫn: HPA) -> mức tin cậy trung bình.",
+    "Chưa đối chiếu danh sách công ty con; tỷ lệ HPG sở hữu: nguồn báo chí nêu 99,99% (trước IPO) và 94,99% (sau IPO), chưa đọc tài liệu gốc.",
+    "Ngoài heo: HPA có bò Úc (3 trại), gà/trứng, đều không thuộc 7 khâu."
+   ]
+  },
+  {
+   "ticker": "HAG",
+   "name": "CTCP Hoàng Anh Gia Lai",
+   "short": "HAGL",
+   "cells": {
+    "ingredient": {
+     "s": "unverified",
+     "note": "Không thấy mảng kinh doanh nguyên liệu TACN riêng; chuối loại thải dùng làm nguồn thức ăn cho heo (nguyên liệu tự có).",
+     "doc": "HAGL Annual Report 2024 (bản tiếng Anh) (2025-04)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf",
+       "doc": "HAGL Annual Report 2024 (bản tiếng Anh)",
+       "doc_date": "2025-04",
+       "quote": "The rejected bananas are not discarded but turned into a valuable feed source for livestock farms."
+      }
+     ]
+    },
+    "feed": {
+     "s": "unverified",
+     "note": "Chỉ thấy khẩu phần dùng bột chuối; không thấy nhà máy TACN của HAG. Tra Ba Livestock Food Processing JSC (97,49%) chưa rõ hoạt động.",
+     "doc": "HAGL Annual Report 2024 (bản tiếng Anh) (2025-04)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf",
+       "doc": "HAGL Annual Report 2024 (bản tiếng Anh)",
+       "doc_date": "2025-04",
+       "quote": "Tra Ba Livestock Food Processing JSC"
+      }
+     ]
+    },
+    "breed": {
+     "s": "unverified",
+     "note": "AR 2024 nói tái đàn, không nêu rõ khâu giống/nái; không có số liệu GGP/GP/PS.",
+     "doc": "HAGL Annual Report 2024 (bản tiếng Anh) (2025-04)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf",
+       "doc": "HAGL Annual Report 2024 (bản tiếng Anh)",
+       "doc_date": "2025-04",
+       "quote": "During the year, HAGL focused on restocking the pig herd and did not build any new barn facilities."
+      }
+     ]
+    },
+    "farm": {
+     "s": "subsidiary",
+     "note": "Gia Lai Livestock JSC và Lo Pang Livestock JSC (chăn nuôi); hệ thống công suất 500.000 heo; bán 181.400 con 2024, 72.231 con 2025; không xây thêm chuồng 2026.",
+     "doc": "HAGL Annual Report 2024 (bản tiếng Anh) (2025-04)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf",
+       "doc": "HAGL Annual Report 2024 (bản tiếng Anh)",
+       "doc_date": "2025-04",
+       "quote": "A pig farming system with a capacity of 500,000 pigs."
+      },
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf",
+       "doc": "HAGL Annual Report 2024 (bản tiếng Anh)",
+       "doc_date": "2025-04",
+       "quote": "Gia Lai Livestock Joint Stock Company and Lo Pang Livestock Joint Stock Company in Vietnam"
+      },
+      {
+       "url": "https://nguoiquansat.vn/tu-nam-2025-den-nay-dan-heo-cua-bau-duc-khong-mang-ve-mot-dong-lai-nao-306792.html",
+       "doc": "Người Quan Sát (trích BCTN 2025 & BCTC Q2/2026)",
+       "doc_date": "2026-07-28",
+       "quote": "Theo Báo cáo thường niên năm 2025, sản lượng heo tiêu thụ của HAGL đạt 72.231 con."
+      }
+     ]
+    },
+    "slaughter": {
+     "s": "unverified",
+     "note": "Không thấy cơ sở giết mổ của HAG trong AR 2024; chưa đọc BCTN 2025."
+    },
+    "process": {
+     "s": "unverified",
+     "note": "AR 2024 chỉ nhắc đối tác King Food Market phân phối 'sản phẩm chế biến từ thịt'; không thấy nhà máy chế biến của HAG.",
+     "doc": "The Investor (2024-11)",
+     "ev": [
+      {
+       "url": "https://theinvestor.vn/vietnam-agribusiness-hagl-trains-focus-on-domestic-market-inks-pact-with-kingfoodmart-d13184.html",
+       "doc": "The Investor",
+       "doc_date": "2024-11",
+       "quote": "HAGL sẽ cung cấp cho Kingfoodmart heo ăn chuối, gà, bưởi, sầu riêng, cá tầm và các sản phẩm chế biến từ thịt, gà, cá.",
+       "paraphrased": true
+      }
+     ]
+    },
+    "distribution": {
+     "s": "affiliate",
+     "note": "Hợp tác chiến lược King Food Market (11/2024); Bapi HAGL (cửa hàng) đã thoái hết vốn cuối 2023; bán online heoanchuoihagl.com theo báo chí.",
+     "doc": "HAGL Annual Report 2024 (bản tiếng Anh) (2025-04)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf",
+       "doc": "HAGL Annual Report 2024 (bản tiếng Anh)",
+       "doc_date": "2025-04",
+       "quote": "Enter into a strategic partnership with King Food Market Joint Stock Company to distribute the Group's agro products through the Kingfoodmart supermarket system."
+      },
+      {
+       "url": "https://stockbiz.vn/tin-tuc/hag-su-bien-mat-cua-chuoi-cua-hang-heo-an-chuoi---giac-mong-mot-thoi-cua-bau-duc/32330937",
+       "doc": "Stockbiz/báo chí về Bapi",
+       "doc_date": "2025",
+       "quote": "Cuối năm 2023, HAGL thông báo hoàn tất việc chuyển nhượng toàn bộ 2,75 triệu cổ phần sở hữu tại BAPI HAGL.",
+       "paraphrased": true
+      }
+     ]
+    }
+   },
+   "subsidiaries": [
+    {
+     "name": "CTCP Gia Lai Livestock (Gia Lai Livestock JSC)",
+     "ownership_pct": "không rõ (bảng AR 2024 khó đối chiếu, 85-99,91%)",
+     "activity": "Cultivation and livestock farming",
+     "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf"
+    },
+    {
+     "name": "CTCP Lo Pang Livestock",
+     "ownership_pct": "không rõ (như trên)",
+     "activity": "Cultivation and livestock farming",
+     "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf"
+    },
+    {
+     "name": "Tra Ba Livestock Food Processing JSC",
+     "ownership_pct": "97,49",
+     "activity": "chưa rõ (tên: chế biến thực phẩm chăn nuôi)",
+     "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf"
+    }
+   ],
+   "doc_set": [
+    {
+     "doc": "HAGL Annual Report 2024 (EN)",
+     "date": "2025-04",
+     "url": "https://static2.vietstock.vn/vietstock/2025/4/22/20250422_hag_250422_annual_report_2024.pdf"
+    },
+    {
+     "doc": "Người Quan Sát: heo HAGL (BCTN 2025, BCTC Q2/2026)",
+     "date": "2026-07-28",
+     "url": "https://nguoiquansat.vn/tu-nam-2025-den-nay-dan-heo-cua-bau-duc-khong-mang-ve-mot-dong-lai-nao-306792.html"
+    }
+   ],
+   "caveats": [
+    "Không đọc được BCTN 2025 gốc của HAG (chỉ AR 2024 + báo chí trích dẫn); các khâu giống/TACN/giết mổ/chế biến để unverified.",
+    "Mảng heo thu hẹp: doanh thu heo 2025 209 tỷ (-79%), 2,8% tổng doanh thu, giá vốn 371 tỷ; Q2/2026 doanh thu 76,5 tỷ < giá vốn 97,6 tỷ; không xây chuồng mới 2026.",
+    "Bapi HAGL không còn là công ty liên kết từ cuối 2023; nguồn này chỉ là báo chí/tool paraphrase."
+   ]
+  },
+  {
+   "ticker": "MML",
+   "name": "CTCP Masan MEATLife",
+   "short": "Masan MEATLife",
+   "cells": {
+    "ingredient": {
+     "s": "unverified",
+     "note": "Không thấy mảng nguyên liệu TACN riêng; mảng TACN đã chuyển giao cho De Heus (11/2025).",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Masan MEATLife chuyển giao mảng thức ăn chăn nuôi và hợp tác chiến lược với Công ty TNHH De Heus"
+      }
+     ]
+    },
+    "feed": {
+     "s": "affiliate",
+     "note": "Đã chuyển giao mảng TACN cho De Heus; De Heus cung ứng thức ăn và heo thịt cho các tổ hợp trong 5 năm tới (đối tác, không phải công ty con).",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Nguồn thức ăn chăn nuôi được xây dựng bởi đối tác chiến lược - Tập đoàn Deheus (Hà Lan)"
+      },
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "trong việc tổ chức cung ứng nguồn thức ăn chăn nuôi và heo thịt để phục vụ cho các tổ hợp chế biến thịt ủ mát và thịt ủ mát chế biến của Masan MEATLife trong 5 năm tới."
+      }
+     ]
+    },
+    "breed": {
+     "s": "subsidiary",
+     "note": "MML Farm Nghệ An (100%): ngành 'chăn nuôi lợn và sản xuất giống lợn'; bán giống chưa nêu số liệu.",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Công ty TNHH MML Farm Nghệ An (“FNA”)"
+      },
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Chăn nuôi lợn và sản xuất giống lợn"
+      }
+     ]
+    },
+    "farm": {
+     "s": "subsidiary",
+     "note": "MML Farm Nghệ An 100%: 2 trại công nghệ cao, 245 ha, công suất 230.000 heo xuất chuồng/năm.",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "MML Farm Nghệ An có công suất 230.000 con heo xuất chuồng mỗi năm."
+      }
+     ]
+    },
+    "slaughter": {
+     "s": "subsidiary",
+     "note": "MEATDeli HN (100%, Ninh Bình/Hà Nam) và MEATDeli Sài Gòn (100%, Tây Ninh/Long An); mỗi tổ hợp 1,4 triệu heo/năm.",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Công suất giết mổ lợn là 1,4 triệu con/năm, tương đương 140.000 tấn/năm"
+      },
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Công ty TNHH MEATDeli HN (“MHN”)"
+      }
+     ]
+    },
+    "process": {
+     "s": "subsidiary",
+     "note": "MEATDeli HN/Sài Gòn: giò chả, xúc xích, đồ chế biến; Masan Jinju 74,99% chế biến thịt; Vissan 24,94% là công ty liên kết.",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Sản xuất chế biến các sản phẩm từ thịt quy mô 105.000 tấn/năm"
+      },
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Công ty Cổ phần Masan JinJu (“MSJ”)"
+      }
+     ]
+    },
+    "distribution": {
+     "s": "affiliate",
+     "note": "Kênh chủ lực là WinCommerce (WCM): công ty cùng hệ Masan, bên liên quan, không phải công ty con của MML; thêm ~1.200 điểm siêu thị/CVS bên thứ ba.",
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (2026-04-06)",
+     "ev": [
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Là thành viên của hệ sinh thái Masan, Masan MEATLife tận dụng lợi thế từ hệ thống bán lẻ hiện đại WinCommerce với hơn 4.600 cửa hàng và siêu thị WinMart, WinMart+, WiN trên toàn quốc."
+      },
+      {
+       "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf",
+       "doc": "Báo cáo thường niên 2025 Masan MEATLife",
+       "doc_date": "2026-04-06",
+       "quote": "Công ty Cổ phần Dịch vụ Thương mại Tổng hợp WinCommerce 338.776.265.387"
+      }
+     ]
+    }
+   },
+   "subsidiaries": [
+    {
+     "name": "Công ty TNHH MML Farm Nghệ An",
+     "ownership_pct": "100",
+     "activity": "Chăn nuôi lợn và sản xuất giống lợn",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    },
+    {
+     "name": "Công ty TNHH MEATDeli HN",
+     "ownership_pct": "100",
+     "activity": "Giết mổ, chế biến thịt",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    },
+    {
+     "name": "Công ty TNHH MEATDeli Sài Gòn (gián tiếp)",
+     "ownership_pct": "100",
+     "activity": "Giết mổ, chế biến thịt",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    },
+    {
+     "name": "Công ty CP Masan JinJu",
+     "ownership_pct": "74.99",
+     "activity": "Chế biến thịt",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    },
+    {
+     "name": "Công ty CP 3F VIỆT / TNHH Thực phẩm 3F VIỆT",
+     "ownership_pct": "51",
+     "activity": "Chăn nuôi gia cầm (không phải heo)",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    },
+    {
+     "name": "CTCP Việt Nam Kỹ nghệ Súc sản Vissan (liên kết)",
+     "ownership_pct": "24.94",
+     "activity": "Sản xuất, bán buôn, bán lẻ thực phẩm",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    },
+    {
+     "name": "MNS Meat, MNS Meat Processing, MNS Farm",
+     "ownership_pct": "99.99",
+     "activity": "Tư vấn quản lý đầu tư; đang giải thể (MNS Meat xong 13/01/2026)",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    }
+   ],
+   "doc_set": [
+    {
+     "doc": "Báo cáo thường niên 2025 Masan MEATLife (gồm BCTC hợp nhất, thuyết minh công ty con)",
+     "date": "2026-04-06",
+     "url": "https://static2.vietstock.vn/vietstock/2026/4/6/1_mml_2026_4_6_5c263a2_vi_baocaothuongnien_2025.pdf"
+    }
+   ],
+   "caveats": [
+    "'MNS Farm' trong dashboard là shell đang giải thể; trại heo thực là MML Farm Nghệ An (đôi chỗ AR cũng ghi 'MNS Farm Nghệ An' - trùng tên).",
+    "Không có xác nhận khoản mua heo ngoài / hộ nuôi gia công; nguồn heo thịt còn từ De Heus theo hợp đồng.",
+    "WCM là bên liên quan (phải thu 338,8 tỷ đồng tại 31/12/2025), không phải công ty con MML.",
+    "Đọc AR FY2025 (năm tài chính = năm lịch); chưa đọc BCTC Q3/2026."
+   ]
+  }
+ ]
+}

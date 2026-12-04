@@ -16,7 +16,6 @@ GROUPS = [
     {'id': 'fruit', 'label': 'Cây ăn trái & đa ngành', 'color': '#2938A8', 'default': True},
     {'id': 'food', 'label': 'Chế biến nông sản', 'color': '#5a6682', 'default': True},
     {'id': 'livestock', 'label': 'Chăn nuôi & thức ăn', 'color': '#b8801f', 'default': False},
-    {'id': 'seafood', 'label': 'Thủy sản', 'color': '#8997D6', 'default': False},
     {'id': 'wood', 'label': 'Gỗ & lâm sản', 'color': '#3d4653', 'default': False},
 ]
 COMPANIES = [
@@ -40,10 +39,6 @@ COMPANIES = [
     {'ticker': 'DBC', 'group': 'livestock', 'note': 'Dabaco: thức ăn, giống, heo'},
     {'ticker': 'BAF', 'group': 'livestock', 'note': 'BAF: chăn nuôi heo khép kín'},
     {'ticker': 'MML', 'group': 'livestock', 'note': 'Masan MEATLife: chăn nuôi, chế biến thịt'},
-    {'ticker': 'VHC', 'group': 'seafood', 'note': 'Vĩnh Hoàn: cá tra'},
-    {'ticker': 'ANV', 'group': 'seafood', 'note': 'Nam Việt: cá tra'},
-    {'ticker': 'FMC', 'group': 'seafood', 'note': 'Sao Ta: tôm'},
-    {'ticker': 'MPC', 'group': 'seafood', 'note': 'Minh Phú: tôm'},
     {'ticker': 'PTB', 'group': 'wood', 'note': 'Phú Tài: gỗ, đá, ô tô (gỗ là một phân khúc)'},
 ]
 TICKERS = [c['ticker'] for c in COMPANIES]

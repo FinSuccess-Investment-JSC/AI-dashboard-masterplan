@@ -305,20 +305,9 @@ if(CQ_?.quarters?.length&&document.getElementById('chFinRev')){
  insight('chFinMargin','Biên gộp hàng tiêu dùng nhanh cao gấp đôi bán lẻ nhưng nhạy với giá nguyên liệu và thuế; bán lẻ hiện đại biên mỏng nên lãi đi theo chi phí vận hành mỗi cửa hàng. Kiểm tiếp biên gộp quý IV của nhóm tiêu dùng nhanh khi đường, sữa bột tăng lại.');
 }
 {const g=document.querySelector('[data-block-id="bl-23"] .rf-tiles');if(g){g.id='goldTiles';pwSrc('goldTiles',[LK.vov])}}
-// Tổng quan › Chuỗi giá trị theo loại hình doanh nghiệp: biên gộp quý gần nhất lấy từ COMPANY_QUARTERLY; số cửa hàng có evidence (bl-14).
+// Biên gộp quý gần nhất của một mã (COMPANY_QUARTERLY): Tổng quan › chTypeGM và Triển vọng.
 const lastGM=s=>{const c=cqRow(s);if(!c)return null;const q=CQ_.quarters;for(let i=c.gross_margin.length-1;i>=0;i--)if(Number.isFinite(c.gross_margin[i]))return [c.gross_margin[i],q[i]];return null};
-const gmTxt=syms=>syms.map(s=>{const g=lastGM(s);return g?`${s} ${nf(g[0],1)}% (${g[1]})`:null}).filter(Boolean).join(' · ');
-if(document.getElementById('blTypeChain')){
- const T=[
-  ['Chuỗi bán lẻ','MWG · FRT · WinCommerce (trong MSN)',['Mua hàng từ hãng, nhà phân phối','điện thoại, điện máy, thực phẩm, thuốc'],['Vận hành chuỗi cửa hàng','Bách Hóa Xanh 3.904 · Long Châu 2.741 · Điện Máy Xanh 1.998 điểm (30/9/2026)'],['Bán qua cửa hàng và online','khách lẻ, trả góp'],['Biên gộp − thuê mặt bằng, nhân công',gmTxt(['MWG','FRT'])],'#rf-q-stores'],
-  ['Phân phối ICT, hàng tiêu dùng','DGW · PET',['Nhập từ hãng công nghệ, hàng tiêu dùng','hợp đồng phân phối'],['Kho, logistics, công nợ đại lý','vốn lưu động lớn'],['Bán sỉ cho đại lý, chuỗi bán lẻ','kênh B2B'],['Biên gộp mỏng, nhạy với giá linh kiện',gmTxt(['DGW','PET'])],'#rf-q-gm'],
-  ['Trang sức','PNJ',['Vàng nguyên liệu mua trong nước','chênh lệch với giá thế giới'],['Chế tác tại xưởng','trang sức, vàng 24K'],['Chuỗi cửa hàng, bán sỉ','424 cửa hàng PNJ (cuối Q3/2026)'],['Biên theo cơ cấu trang sức / vàng 24K',gmTxt(['PNJ'])],'#rf-q-pnj'],
-  ['Hàng tiêu dùng nhanh','MSN · KDC · QNS',['Nguyên liệu nông sản','đường, dầu cọ, khô đậu, ngô'],['Nhà máy chế biến','thực phẩm, đồ uống, dầu ăn, đường'],['Đại lý, siêu thị, tạp hóa','MSN có thêm WinCommerce'],['Biên theo giá nguyên liệu, thuế TTĐB',gmTxt(['MSN','KDC'])],'#rf-q-cost']];
- const host=document.getElementById('blTypeChain');host.className='rf-vc';
- host.innerHTML='<div class="rf-vc-head"><span></span><span>Đầu vào</span><span>Vận hành</span><span>Kênh bán</span><span>Biên lợi nhuận</span></div>'+T.map(([name,syms,a,b,c,m,link])=>`<div class="rf-vc-row"><div class="rf-vc-t"><b>${esc(name)}</b><small>${esc(syms)}</small><a href="${link}">Xem chart →</a></div>${[a,b,c,m].map(([x,y],i)=>`<div class="rf-vc-s${i===3?' rf-vc-m':''}"><b>${esc(x)}</b><small>${esc(y||'—')}</small></div>`).join('')}</div>`).join('');
- plainSrc('blTypeChain','FinSuccess tổng hợp; biên gộp: BCTC hợp nhất quý');
- host.after(make('div','source-note method-note','Biên gộp = lãi gộp ÷ doanh thu thuần, quý gần nhất có số của từng mã (BCTC hợp nhất). QNS chưa có BCTC quý trong bộ dữ liệu. Số cửa hàng do doanh nghiệp công bố.'));
-}
+// Tổng quan › Chuỗi giá trị: app/retail-chain.js (03/12/2026).
 // Tổng quan › Triển vọng: ba biến, số mới nhất lấy từ dữ liệu trên trang (cùng nguồn với chart).
 if(document.getElementById('blOutlook')){
  const rL_=rt.at(-1),cL_=cpi.at(-1),gL_=gS.at(-1),pg=lastGM('PNJ');
