@@ -82,20 +82,6 @@ function charts(ctx, D) {
     mount(host.querySelector('.vz-host'), {key: 'vz-share-' + keys.map(k => k[0]).join(''), categories: L.map(m => ms(m.m)), unit: '%', digits: 1, zeroBase: false, time: true, height: 230, aria: title,
       series: keys.map(([k, n, c]) => ({name: n, color: c, kind: 'line', values: L.map(m => m.share[k])}))});
   };
-  const fuelVsFmp = kind => host => { // chi phí nhiên liệu biến đổi ước tính (đ/kWh) so với FMP
-    if (!FP) { host.innerHTML = gap('chưa nạp tham số nhiên liệu (power-visuals.js).').outerHTML; return; }
-    const rows = fmp.slice(-24).map(r => { const w = wb.find(x => x.date.slice(0, 7) === r.period), f = fxm.get(r.period)?.v;
-      const cost = !w || !f ? null : kind === 'coal' ? (fin(w.coal_au) ? w.coal_au * f / 1000 * FP.HR_COAL / FP.HHV_NC : null) : (fin(w.lng_japan) ? (w.lng_japan + FP.FEE_USD) * FP.HR_GAS / 1e6 * f : null);
-      return {p: r.period, fmp: r.fmp, cost}; });
-    const dom = kind === 'coal' ? FP.COAL_DOM / 1000 * FP.HR_COAL / FP.HHV_DOM : (FP.GAS_USD + FP.FEE_USD) * FP.HR_GAS / 1e6 * FP.FX_QD;
-    const l = [...rows].reverse().find(r => fin(r.cost));
-    host.innerHTML = card(kind === 'coal' ? 'Chi phí than/kWh (ước) so với giá thị trường FMP' : 'Chi phí LNG/kWh (ước) so với giá thị trường FMP', 'đ/kWh · tháng',
-      `Ước tính theo tham số khung giá: ${kind === 'coal' ? 'than Úc (World Bank) × tỷ giá × 2.411,6 kcal/kWh ÷ 6.000 kcal/kg (QĐ 1692/QĐ-BCT); mốc than nội 2026' : '(LNG Nhật World Bank + cước 1,87 USD/MMBtu) × 6.542,96 BTU/kWh × tỷ giá (QĐ 1882/QĐ-BCT); mốc khí nội 2026'} ≈ ${nf(dom, 0)} đ/kWh. FMP: PGV. Không phải chi phí thực của nhà máy nào.`,
-      l ? `${ml(l.p)}: chi phí ${kind === 'coal' ? 'than nhập' : 'LNG'} ≈ <b>${nf(l.cost, 0)}</b> đ/kWh, FMP <b>${nf(l.fmp, 0)}</b> → chênh ${sg(l.fmp - l.cost, 0)} đ/kWh.` : '');
-    mount(host.querySelector('.vz-host'), {key: 'vz-fuel-' + kind, categories: rows.map(r => r.p), tickLabels: rows.map(r => ms(r.p)), unit: 'đ/kWh', digits: 0, zeroBase: true, time: true, height: 240, aria: 'Chi phí nhiên liệu so với FMP',
-      series: [{name: 'FMP', color: '#861C52', kind: 'line', values: rows.map(r => r.fmp)}, {name: kind === 'coal' ? 'Than nhập (ước)' : 'LNG (ước)', color: kind === 'coal' ? '#3d4653' : PAL.lng, kind: 'line', values: rows.map(r => r.cost)},
-        {name: kind === 'coal' ? 'Mốc than nội 2026' : 'Mốc khí nội 2026', color: '#C9CFDD', kind: 'line', values: rows.map(() => dom)}]});
-  };
   const ceilingOf = (re, year) => (POL.price_frameworks || []).filter(f => re.test(f.label) && f.year === year);
   const transitional = () => { const t = (POL.price_types || []).find(x => /chuyển tiếp/.test(x.type))?.latest || ''; const g = re => { const m = t.match(re); return m ? +m[1].replace(/\./g, '').replace(',', '.') : null; };
     return {ground: g(/Mặt đất ([\d.,]+)/), floating: g(/nổi ([\d.,]+)/), onshore: g(/gió đất liền ([\d.,]+)/), offshore: g(/gió trên biển ([\d.,]+)/)}; };
@@ -114,29 +100,11 @@ function charts(ctx, D) {
   return {
     coal_price: host => { const L = wb.slice(-36); host.innerHTML = card('Giá than Úc (World Bank)', 'USD/tấn · bình quân tháng', 'Nguồn: World Bank Pink Sheet; Newcastle: ICE (hợp đồng tương lai).', coal3 ? `Newcastle ${nf(coal3.now, 1)} USD/tấn (${dm(coal3.date)}), <b>${pc(coal3.pct)}</b> trong ≈3 tháng.` : '');
       mount(host.querySelector('.vz-host'), {key: 'vz-coalpx', categories: L.map(r => r.date.slice(0, 7)), tickLabels: L.map(r => ms(r.date.slice(0, 7))), unit: 'USD/tấn', digits: 1, zeroBase: false, time: true, height: 230, aria: 'Giá than', series: [{name: 'Than Úc', color: '#3d4653', kind: 'line', values: L.map(r => r.coal_au)}]}); },
-    coal_cost: fuelVsFmp('coal'),
     coal_share: shareChart([['coal', 'Than', '#3d4653'], ['hydro', 'Thủy điện', '#2938A8']], 'Tỷ trọng than và thủy điện theo tháng'),
     hydro_share: shareChart([['hydro', 'Thủy điện', '#2938A8'], ['coal', 'Than', '#3d4653']], 'Tỷ trọng thủy điện theo mùa'),
     gas_out: seasonChart('gas', 'Khí & dầu (gồm LNG)', PAL.gas, '; khí & dầu gồm cả Nhơn Trạch 3&4 từ 01/2026'),
-    gas_cost: host => { if (!FP) { host.innerHTML = gap('chưa nạp tham số nhiên liệu.').outerHTML; return; }
-      const dom = (FP.GAS_USD + FP.FEE_USD) * FP.HR_GAS / 1e6 * FP.FX_QD, ceil = ceilingOf(/^Khí thiên nhiên/, 2026)[0];
-      host.innerHTML = `<figure class="vz-fig"><figcaption><b>Một kWh điện khí nội: chi phí nhiên liệu, giá thị trường, trần khung giá</b><span>đ/kWh</span></figcaption>
-        <p class="vz-take">Chi phí khí/kWh theo tham số khung giá ≈ ${nf(dom, 0)} đ, ${fmpLast && dom > fmpLast.fmp ? 'cao hơn' : 'thấp hơn'} FMP ${fmpLast ? ml(fmpLast.period) : ''}: phần bán ngoài Qc ${fmpLast && dom > fmpLast.fmp ? 'khó có lãi' : 'có biên dương'} khi giá khí ở mức này.</p>
-        ${bars([{l: 'Chi phí khí/kWh (11,98 + 1,87 USD/MMBtu, QĐ 1882)', v: dom, c: PAL.gas}, ...(fmpLast ? [{l: `FMP ${ml(fmpLast.period)}`, v: fmpLast.fmp, c: '#861C52'}] : []), ...(fmpYtd ? [{l: `FMP bình quân ${fmpYtd.n} tháng`, v: fmpYtd.cur, c: '#C98FB0'}] : []), ...(ceil ? [{l: `Trần khung giá khí ${ceil.year} (${ceil.decision})`, v: ceil.ceiling, c: '#1D2678'}] : [])], 'đ/kWh')}
-        <div class="source-note">Tham số QĐ 1882/QĐ-BCT (giá khí 11,98 USD/MMBtu, cước 1,87, suất hao 6.542,96 BTU/kWh, tỷ giá 26.378); NT2 công bố giá khí bình quân 9,908 USD/triệu BTU tháng 8/2026 — giá khí từng nhà máy khác tham số.</div></figure>`; },
     lng_price: host => { const L = rec('lng_jkm').slice(-260); host.innerHTML = card('Giá LNG JKM', 'USD/MMBtu · giá đóng cửa phiên, 1 năm', 'Nguồn: ICE (hợp đồng tương lai), cập nhật tự động; LNG Nhật bình quân tháng: World Bank.', jkm3 ? `JKM ${nf(jkm3.now, 2)} USD/MMBtu (${dm(jkm3.date)}), <b>${pc(jkm3.pct)}</b> trong ≈3 tháng.` : '');
       mount(host.querySelector('.vz-host'), {key: 'vz-jkm', categories: L.map(r => r.date), tickLabels: L.map(r => r.date.slice(8, 10) + '/' + r.date.slice(5, 7)), unit: 'USD/MMBtu', digits: 2, zeroBase: false, time: true, height: 230, aria: 'Giá JKM', series: [{name: 'JKM', color: PAL.lng, kind: 'line', values: L.map(r => r.value)}]}); },
-    lng_buildup: host => {
-      if (!FP) { host.innerHTML = gap('chưa nạp tham số nhiên liệu.').outerHTML; return; }
-      const w = [...wb].reverse().find(r => fin(r.lng_japan)), f = fxLast?.[1]?.v, ceil = ceilingOf(/^LNG/, 2025)[0];
-      if (!w || !f) { host.innerHTML = gap('thiếu giá LNG Nhật hoặc tỷ giá tháng.').outerHTML; return; }
-      const gasP = w.lng_japan + FP.FEE_USD, cost = gasP * FP.HR_GAS / 1e6 * f, part = v => v / gasP * 100;
-      host.innerHTML = `<figure class="vz-fig"><figcaption><b>Giá LNG đi vào chi phí một kWh như thế nào? (ước tính)</b><span>${ms(w.date.slice(0, 7))} · tỷ giá ${ms(fxLast[0])}</span></figcaption>
-        <div class="vz-build"><div class="vz-stack" role="img" aria-label="Cấu thành giá khí đến nhà máy"><i style="width:${part(w.lng_japan)}%;background:#a35f00">LNG ${nf(w.lng_japan, 2)}</i><i style="width:${part(FP.FEE_USD)}%;background:#d9a54a">cước ${nf(FP.FEE_USD, 2)}</i></div>
-          <div class="vz-eq"><span>= ${nf(gasP, 2)} USD/MMBtu đến nhà máy</span><span>× ${nf(FP.HR_GAS, 0)} BTU/kWh × ${nf(f, 0)} đ/USD</span><b>≈ ${nf(cost, 0)} đ/kWh nhiên liệu</b></div></div>
-        ${bars([{l: 'Chi phí LNG/kWh (ước)', v: cost, c: PAL.lng}, ...(fmpLast ? [{l: `FMP ${ml(fmpLast.period)}`, v: fmpLast.fmp, c: '#861C52'}] : []), ...(ceil ? [{l: `Trần khung giá LNG ${ceil.year} (${ceil.decision})`, v: ceil.ceiling, c: '#1D2678'}] : [])], 'đ/kWh')}
-        <p class="vz-take">Phí kho cảng, tái hóa khí và điều khoản bao tiêu của hợp đồng thực tế chưa công bố; cước dùng tham số khí nội QĐ 1882 nên chi phí thực có thể cao hơn.</p>
-        <div class="source-note">LNG Nhật: World Bank; tham số: QĐ 1882/QĐ-BCT; trần LNG: QĐ 1313/QĐ-BCT (2025, khung 2026 chưa ban hành). Không phải giá nhiên liệu của Nhơn Trạch 3&4.</div></figure>`; },
     oni: host => { const L = oni.slice(-72); host.innerHTML = card('ONI — chỉ số El Niño / La Niña', '°C · trung bình trượt 3 tháng; ≥ +0,5 El Niño, ≤ −0,5 La Niña', 'Nguồn: NOAA CPC (ERSSTv5).', L.length ? `${L.at(-1).season} ${L.at(-1).year}: <b>${sg(L.at(-1).oni, 2)} °C</b>.` : '');
       mount(host.querySelector('.vz-host'), {key: 'vz-oni', categories: L.map(r => r.date.slice(0, 7)), tickLabels: L.map(r => r.season + ' ' + String(r.year).slice(2)), unit: '°C', digits: 2, zeroBase: true, time: true, height: 230, aria: 'ONI', series: [{name: 'ONI', color: '#b8443a', kind: 'bar', values: L.map(r => r.oni)}]}); },
     inflow: host => { const L = D.inflow.filter(x => x.med != null); host.innerHTML = card('Nước về các hồ so với trung bình 5 năm', '% · trung vị các hồ đủ số liệu, theo tháng', 'Nguồn: EVN hồ chứa (ảnh chụp 00h); tháng cần ≥80% ngày, nền ≥3 năm, ≥10 hồ.', L.length ? `${ml(L.at(-1).m)}: <b>${pc(L.at(-1).med, 0)}</b> (${L.at(-1).n} hồ).` : '');
