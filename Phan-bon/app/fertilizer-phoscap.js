@@ -35,7 +35,7 @@ function build(panel) {
     <div class="fb-info" hidden>Mỗi thanh là một sản phẩm tại một nhà máy hoặc dây chuyền. Tỷ trọng là tỷ trọng công suất thiết kế, không phải thị phần tiêu thụ hay sản lượng. Không cộng công suất DAP, MAP, supe lân và lân nung chảy thành một tổng ngành. DAP 64% của DDV là sản phẩm nâng cấp trên dây chuyền DAP hiện hữu, không tính thêm công suất. Công suất DAP của DGC lấy từ báo cáo VNDIRECT 02/06/2025.</div>
     <div class="fb-pc-bar"><div class="fb-gm-seg" role="group" aria-label="Nhóm sản phẩm">${['Tất cả', ...GROUPS].map((g, i) => `<button type="button" data-v="${g}" aria-pressed="${!i}">${g}</button>`).join('')}</div></div>
     <div class="fb-pc-kpi"></div><div class="pp-host" id="pb-p-cap-host"></div>
-    <div class="pw-src">Nguồn: báo cáo phân tích DDV của VNDIRECT; Vinachem; DAP – Vinachem; báo cáo thường niên LAS; Tạp chí Công Thương; VnEconomy</div>`;
+    <div class="pw-src">Nguồn: FinSuccess tổng hợp</div>`;
   panel.append(c);
   const ib = c.querySelector('.fb-info-btn'); ib.addEventListener('click', () => { const i = c.querySelector('.fb-info'); i.hidden = !i.hidden; ib.setAttribute('aria-expanded', String(!i.hidden)); });
   const host = c.querySelector('.pp-host'), kpi = c.querySelector('.fb-pc-kpi');

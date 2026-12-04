@@ -48,7 +48,7 @@
    "source_url": "https://ktck.1cdn.vn/2025/06/02/dap.pdf",
    "source_type": "Báo cáo phân tích + doanh nghiệp",
    "verification_status": "verified",
-   "notes": "DAP 64% (18-46) công bố 16/11/2026 là sản phẩm nâng cấp trên dây chuyền DAP hiện hữu, không cộng thêm công suất."
+   "notes": "DAP 64% (18-46) công bố 16/11/2026 là sản phẩm nâng cấp trên dây chuyền DAP hiện hữu, không cộng thêm công suất. Đối chiếu 04/12/2026: tổng DAP Vinachem 660.000 tấn/năm = 2 nhà máy x 330.000 (VietnamPlus), khớp."
   },
   {
    "plant_id": "dap2",
@@ -71,7 +71,7 @@
    "source_url": "https://www.vinachem.com.vn/nd/tin-tap-doan/khanh-thanh-nha-may-dap-so-2-lao-cai.html",
    "source_type": "Báo cáo phân tích + doanh nghiệp",
    "verification_status": "verified",
-   "notes": "Chưa niêm yết; không gán mã."
+   "notes": "Chưa niêm yết; không gán mã. Công suất 330.000 tấn/năm, vận hành thương mại từ 01/7/2015; DAP trong nước 660.000 tấn/năm gồm hai nhà máy Vinachem (VietnamPlus). Đối chiếu 04/12/2026: khớp."
   },
   {
    "plant_id": "dgc",
@@ -94,7 +94,7 @@
    "source_url": "https://ktck.1cdn.vn/2025/06/02/dap.pdf",
    "source_type": "Báo cáo phân tích",
    "verification_status": "verified",
-   "notes": "Số tham chiếu từ báo cáo phân tích, chưa đối chiếu hồ sơ thiết kế gốc của doanh nghiệp."
+   "notes": "Số tham chiếu từ báo cáo phân tích VNDIRECT, chưa đối chiếu được nguồn thứ hai ngoài báo cáo đó (04/12/2026); chưa có hồ sơ thiết kế gốc của doanh nghiệp."
   },
   {
    "plant_id": "ddv",
@@ -163,7 +163,7 @@
    "source_url": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf",
    "source_type": "Doanh nghiệp",
    "verification_status": "verified",
-   "notes": "Tổng supe lân sau mở rộng 1999–2004."
+   "notes": "Tổng supe lân 750.000 tấn/năm sau mở rộng 1999–2004 (BCTN LAS 2017, mục lịch sử). Sản lượng thực tế 2017: 600.691 tấn. Đối chiếu 04/12/2026: khớp."
   },
   {
    "plant_id": "las_lamthao",
@@ -186,7 +186,7 @@
    "source_url": "https://static2.vietstock.vn/vietstock/2018/4/13/1.LAS_2018.4.13_822bb92_LAS_Bao_cao_TN_2017.pdf",
    "source_type": "Doanh nghiệp",
    "verification_status": "verified",
-   "notes": "Dây chuyền đầu tư năm 2010."
+   "notes": "Dây chuyền lân nung chảy 300.000 tấn/năm đầu tư năm 2010 (BCTN LAS 2017). Sản lượng thực tế 2017: 80.772 tấn. Đối chiếu 04/12/2026: khớp."
   },
   {
    "plant_id": "vaf",
@@ -204,12 +204,12 @@
    "commercial_operation_date": null,
    "shared_capacity_group": null,
    "data_as_of": null,
-   "publication_date": null,
+   "publication_date": "2016-10-12",
    "source_name": "Tạp chí Công Thương",
    "source_url": "https://tapchicongthuong.vn/phan-lan-van-dien--di-dau-trong-doi-moi-khoa-hoc-cong-nghe-phuc-vu-nong-nghiep-xanh-45045.htm",
    "source_type": "Báo chí",
    "verification_status": "verified",
-   "notes": "Tổng công suất công ty 450 nghìn tấn/năm (gồm NPK)."
+   "notes": "Tổng công suất công ty 450 nghìn tấn/năm, trong đó 300 nghìn tấn lân nung chảy và 150 nghìn tấn NPK (Tạp chí Công Thương, 12/10/2016). Đối chiếu 04/12/2026: khớp."
   },
   {
    "plant_id": "nfc",
@@ -227,12 +227,12 @@
    "commercial_operation_date": null,
    "shared_capacity_group": null,
    "data_as_of": null,
-   "publication_date": null,
+   "publication_date": "2012-11-22",
    "source_name": "VnEconomy",
    "source_url": "https://vneconomy.vn/cong-ty-co-phan-phan-lan-ninh-binh-niferco.htm",
    "source_type": "Báo chí",
    "verification_status": "verified",
-   "notes": null
+   "notes": "Công suất lân nung chảy (FMP) 300 nghìn tấn/năm; NPK 150 nghìn tấn/năm (VnEconomy, 22/11/2012). Số công bố cũ, chưa có nguồn mới hơn. Đối chiếu 04/12/2026: khớp với bài."
   },
   {
    "plant_id": "sfg_longthanh",
@@ -250,12 +250,12 @@
    "commercial_operation_date": null,
    "shared_capacity_group": null,
    "data_as_of": null,
-   "publication_date": null,
+   "publication_date": "2026-04-18",
    "source_name": "Tạp chí Công Thương",
    "source_url": "https://tapchicongthuong.vn/cong-ty-cp-phan-bon-mien-nam--50-nam-tu-hao-truyen-thong--vung-buoc-tuong-lai-510897.htm",
    "source_type": "Báo chí",
    "verification_status": "verified",
-   "notes": "Nâng lên 200 nghìn tấn/năm sau dây chuyền axit 2 (2005)."
+   "notes": "Nguồn ghi 'nâng sản lượng supe lân lên 200.000 tấn/năm' sau dây chuyền axit 2 (2005), dùng chữ 'sản lượng', không nêu rõ công suất thiết kế (Tạp chí Công Thương, 18/04/2026). Sản lượng thực tế 2023: 73.261 tấn (BCTN SFG 2023). Đối chiếu 04/12/2026."
   },
   {
    "plant_id": "apromaco_laocai",
