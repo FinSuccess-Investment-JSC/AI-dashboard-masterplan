@@ -405,9 +405,10 @@ function charts() {
 }
 
 /* ---------- bảng so sánh ---------- */
+// Bảng so sánh chỉ liệt kê cảng (ICD, kho xem trên sơ đồ).
 function table() {
   const h = H['cg-66']; if (!h) return;
-  const rs = units().filter(match).filter(t => t.zone !== 'icd' && t.zone !== 'wh').map(t => { const c = capOf(t), r = thrOf(t.id);  // bảng so sánh cảng: ICD, kho xem trên sơ đồ return {t, cap: c ? c[0] : null, cu: c ? c[1] : '', thr: r ? (fin(r.teu) ? r.teu : r.ton) : null, tu: r ? (fin(r.teu) ? 'TEU' : 'tấn') : '', yoy: yoyOf(t.id), share: shareOf(t), util: utilOf(t), depth: t.berth_depth_m, dwt: t.max_dwt}; });
+  const rs = units().filter(match).filter(t => t.zone !== 'icd' && t.zone !== 'wh').map(t => { const c = capOf(t), r = thrOf(t.id); return {t, cap: c ? c[0] : null, cu: c ? c[1] : '', thr: r ? (fin(r.teu) ? r.teu : r.ton) : null, tu: r ? (fin(r.teu) ? 'TEU' : 'tấn') : '', yoy: yoyOf(t.id), share: shareOf(t), util: utilOf(t), depth: t.berth_depth_m, dwt: t.max_dwt}; });
   if (!rs.length) { card('cg-66'); return; }
   const [k, d] = S.sort, ug = r => (k === 'cap' ? r.cu : k === 'thr' ? r.tu : 'TEU') === 'TEU' ? 0 : 1;  // TEU và tấn không so chung: nhóm TEU trước
   rs.sort((a, b) => { if (fin(a[k]) && fin(b[k]) && ug(a) !== ug(b)) return ug(a) - ug(b); const x = a[k], y = b[k]; if (!fin(x) && !fin(y)) return (a.t.upstream_order || 0) - (b.t.upstream_order || 0); if (!fin(x)) return 1; if (!fin(y)) return -1; return (x - y) * d; });
