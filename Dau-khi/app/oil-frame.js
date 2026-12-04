@@ -323,18 +323,18 @@ const PICT = [
       {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['dau-khi-singapore-crack'], sup: ['dau-khi-20'], gap: true},
     ]},
   {k: 'retail', t: 'Phân phối xăng dầu', goal: 'Nguồn hàng nhập khẩu, cơ chế điều hành và giá bán lẻ xăng dầu trong nước.',
-    kpis: [['rf', 'ron95', 'E10 RON 95-III'], ['rf', 'diesel', 'DO 0,05S-II'], ['cus', 'imp_fuel', 'Nhập khẩu xăng dầu']],
+    kpis: [['fuel', 'cons'], ['fuel', 'imp'], ['fuel', 'ipx'], ['fuel', 'ret']],
     asof: {sd: ['retail_fuel'], cus: ['imp_fuel']},
     flow: [['in', 'Đầu vào', 'Hai nhà máy trong nước, nhập khẩu thành phẩm'], ['prod', 'Phân phối', 'Điều hành giá theo kỳ, thuế'], ['out', 'Đầu ra', 'Giá bán lẻ trong nước']],
     items: [
       {stage: 'in'},
-      {q: 'Nhập khẩu xăng dầu thành phẩm đang tăng hay giảm?', id: 'fuelimp', main: ['#chImpFuel']},
+      {q: 'Nhập khẩu xăng dầu thành phẩm và giá nhập khẩu đang thế nào?', id: 'fuelimp', main: [], more: ['#fuel-imp-card', '#fuel-ipx-card']},
       L('#dk-q-balance', 'Hai nhà máy lọc dầu đáp ứng khoảng 70% nhu cầu', 'Phần còn lại phải nhập khẩu thành phẩm'),
       {stage: 'prod'},
       L('#of-mt4-price', 'Kinh doanh xăng dầu & điều hành giá', 'Giá trần bán lẻ theo kỳ, chênh lệch diesel – RON95, mức điều chỉnh từng kỳ'),
       L('#of-mt4-tax', 'Thuế xăng dầu đang giảm đến khi nào', 'Thuế bảo vệ môi trường, GTGT, tiêu thụ đặc biệt và mốc hết hạn'),
       {stage: 'out'},
-      {q: 'Giá bán lẻ xăng dầu trong nước đang tăng hay giảm?', id: 'retail', main: ['dau-khi-22'], gap: true},
+      {q: 'Giá bán lẻ xăng dầu trong nước đang tăng hay giảm?', id: 'retail', main: ['#fuel-retail-card'], gap: true},
     ]},
   {k: 'flows', t: 'Vận tải & dòng chảy', goal: 'Dầu thô Trung Đông đi qua các eo biển nào, lưu lượng tàu và cước tàu dầu.',
     kpis: [['hz', 'hormuz', 'Tàu dầu qua Hormuz'], ['hz', 'bab_el_mandeb', 'Tàu dầu qua Bab el-Mandeb'], ['bdti']],
@@ -398,6 +398,7 @@ function makeKpi(spec, oldTiles) {
     const r = rec.at(-1), a = yearAgo(rec, r.date), ch = a ? r.gasoil_crack - a.gasoil_crack : null;
     return kpiTile('Crack gasoil Singapore', nfv(r.gasoil_crack, 1), ch == null ? 'gasoil 10ppm − Dubai' : `${arrow(ch)} ${sgn(ch, 1)} USD so cùng kỳ`, `USD/thùng · gasoil 10ppm − Dubai · ${dmy(r.date)} · ${A(src.source_url, 'nguồn')}`);
   }
+  if (kind === 'fuel') return window.FuelTracker?.kpi(key) || null;  // 04/12/2026: tab 05 Vietnam Fuel Distribution Tracker
   if (kind === 'rf') {  // giá bán lẻ Petrolimex Vùng 1, cùng chuỗi chart 5.2
     const src = S.retail_fuel, rec = (src?.records || []).filter(x => x[key] != null); if (!rec.length) return null;
     const r = rec.at(-1), p = rec.at(-2), ch = p ? r[key] - p[key] : null;
@@ -807,7 +808,7 @@ function vnMonthly() {
     lineCard(host, {id, title, sub: `Tháng ${lab(last).slice(1)}: ${q ? Math.round(q[last] / 1000).toLocaleString('vi-VN') + ' nghìn tấn · ' : ''}${Math.round(v[last]).toLocaleString('vi-VN')} triệu USD${yoy ? ` (${v[last] >= yoy ? '+' : ''}${Math.round((v[last] / yoy - 1) * 100)}% so cùng kỳ)` : ''}`,
       labels: ms.map(lab), series: [...(q ? [{name: 'Lượng (nghìn tấn)', type: 'bar', color: color, fill: color + '99', values: ms.map(m => q[m] != null ? q[m] / 1000 : null)}] : []), {name: 'Trị giá (triệu USD)', type: 'line', color: '#1F2A5C', axis: q ? 'y2' : 'y', values: ms.map(m => v[m])}],
       y2: q ? 'triệu USD' : null, yTitle: q ? 'nghìn tấn' : 'triệu USD', zero: true, digits: 0, src: cusSrc}); };
-  pair($('#of-mt2-retail .of-body'), 'chImpFuel', 'Nhập khẩu xăng dầu thành phẩm theo tháng', 'imp_fuel', 'imp_fuel_q', '#2938A8');
+  window.FuelTracker?.mount($('#of-mt2-retail .of-body'));  // thay chart nhập khẩu cũ
   pair($('#of-mt2-refining .of-body'), 'chImpCrude', 'Nhập khẩu dầu thô theo tháng (nguyên liệu lọc dầu)', 'imp_crude', 'imp_crude_q', '#7C3AED');
   pair($('#of-mt2-gas .of-body'), 'chImpLpg', 'Nhập khẩu khí đốt hóa lỏng (LPG) theo tháng', 'imp_lpg', 'imp_lpg_q', '#59C5C8');
   pair($('#of-mt2-upstream .of-body'), 'chExpCrude', 'Xuất khẩu dầu thô theo tháng', 'exp_crude', 'exp_crude_q', '#D4A72C');
