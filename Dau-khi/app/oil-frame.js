@@ -290,7 +290,7 @@ const PICT = [
       L('#of-mt4-law', 'Luật Dầu khí 2026', 'Phân cấp cho Petrovietnam, ưu đãi mỏ cận biên: tác động ở đầu nguồn chu kỳ đầu tư'),
       {stage: 'prod'},
       {q: 'Sản lượng khai thác dầu khí trong nước đang tăng hay giảm?', id: 'output', main: ['dau-khi-15'], more: ['#chVnOutputM']},
-      {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#of-ops-pvd'], gap: true},
+      {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#pvd-gantt', '#pvd-cover'], more: ['#pvd-price', '#pvd-util']},
       {stage: 'out'},
       {q: 'Xuất khẩu dầu thô đang tăng hay giảm?', id: 'export', main: ['#chExpCrude']},
     ]},
@@ -826,10 +826,8 @@ function opsCards() {
     ['Công suất tái hóa hiện tại', '288', ' tấn/giờ', 'chạy thử thành công, công bố 07/04/2026'], ['Công suất thiết kế ban đầu', '171', ' tấn/giờ', 'tăng khoảng 68% sau nâng cấp'],
     ['Tương đương', '9,5', ' triệu m³ khí/ngày', 'quy đổi theo công bố của PV GAS'], ['Giai đoạn 2', '1 → 3', ' triệu tấn/năm', 'dự kiến hoàn thành 2029']],
     '<a href="https://vir.com.vn/pv-gas-increases-capacity-of-thi-vai-lng-terminal-150173.html" target="_blank" rel="noopener">VIR 08/04/2026</a> · <a href="https://baonghean.vn/en/doan-cong-tac-tinh-nghe-an-khao-sat-kho-cang-lng-thi-vai-10330025.html" target="_blank" rel="noopener">Báo Nghệ An 25/03/2026</a>');
-  kpi($('#of-mt2-upstream .of-body'), 'of-ops-pvd', 'PV Drilling (PVD) — quý 3/2026', [
-    ['Hiệu suất sử dụng giàn', '91', '%', 'cùng kỳ 87%'], ['Giàn thuê hoạt động bình quân', '3,7', ' giàn', 'cùng kỳ 1,1 giàn'],
-    ['Doanh thu thuần', '3.213,5', ' tỷ đồng', '+25% so cùng kỳ'], ['Lãi gộp', '410,5', ' tỷ đồng', '−32,6% so cùng kỳ'], ['LNST hợp nhất', '81,7', ' tỷ đồng', '−70,5% so cùng kỳ']],
-    '<a href="https://doanhnhan.baophapluat.vn/pv-drilling-pvd-loi-nhuan-quy-iii-lao-doc-70-vi-ganh-nang-lai-vay.html" target="_blank" rel="noopener">Doanh nhân · Báo Pháp luật 03/11/2026, trích BCTC hợp nhất Q3/2026 và giải trình của PVD</a> · PVD không công bố giá thuê giàn bình quân trong BCTC');
+  // 04/12/2026: mục 2.3 = PVD Rig Contract & Utilization Tracker (app/pvd-rigs.js; thẻ KPI doanh thu, lãi gộp, LNST cũ đã bỏ)
+  window.PvdRigs?.mount($('#of-mt2-upstream .of-body'));
   kpi($('#of-mt2-gas .of-body'), 'of-ops-gas', 'PV GAS (GAS) — quý 3/2026', [
     ['Khí khô và LNG tiêu thụ', '+24', '%', 'so cùng kỳ'], ['Brent bình quân quý', '97', ' USD/thùng', 'cùng kỳ 69'],
     ['Doanh thu thuần', '39.708', ' tỷ đồng', '+11,26% so cùng kỳ'], ['LNST', '4.569', ' tỷ đồng', '+74,86% so cùng kỳ'], ['Biên lãi gộp', '15,66', '%', 'cùng kỳ 11,49%']],
