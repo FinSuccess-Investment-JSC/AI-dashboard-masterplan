@@ -104,6 +104,7 @@
   // Chart cột theo nhóm (không có trục thời gian): ô lấy mục có số mới nhất (nhãn là kỳ) hoặc mục lớn nhất; bỏ chart có nhãn là mã doanh nghiệp.
   const PERIOD_END = /(?:^|\s)(?:19|20)\d{2}(?:\/\d{2})?\*?$|^\d{1,2}T\/\d{4}$|^Q[1-4]\b|^T\d{1,2}\b/;
   function catTile(ch, card) {
+    if (ch.config?.type === 'doughnut' || ch.config?.type === 'pie') return null;   // donut cơ cấu (cá tra 0.2, 0.3): không lấy 'mục lớn nhất' làm ô số
     const titleRaw = cleanTitle(card.querySelector('.chart-title, h3, h4')?.textContent);
     if (!titleRaw || (/^[A-Z][A-Z0-9]{2}/.test(titleRaw) && !NOT_TICKER.has(titleRaw.slice(0, 3))) || tickerish(titleRaw)) return null;
     const labels = (ch.data.labels || []).map(x => (Array.isArray(x) ? x.join(' ') : String(x)));

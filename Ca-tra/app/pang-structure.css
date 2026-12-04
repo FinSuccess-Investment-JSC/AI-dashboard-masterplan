@@ -1,0 +1,37 @@
+/* Cá tra · mục 0.2 và 0.3 (app/pang-structure.js): donut 45% + bảng tỷ trọng; hai thẻ cùng cỡ donut, chữ và khoảng cách. */
+.pang-cv.ps{height:auto;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:12px;align-items:center}
+.ps-donut{position:relative;height:250px;min-width:0}
+.ps-side{min-width:0;font-size:12px;color:var(--ink,#334155)}
+.ps-th,.ps-r{display:grid;grid-template-columns:minmax(0,1fr) 44px 46px 46px;gap:4px;align-items:center;padding:5px 2px}
+.ps-th{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a8399;border-bottom:1px solid #D6DDE8}
+.ps-th span:nth-child(n+2),.ps-r span:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+.ps-r{border-bottom:1px solid #EEF1F6;font-weight:600}
+.ps-r .up{color:#1a9a6c;font-weight:700}.ps-r .dn{color:#d32f2f;font-weight:700}.ps-r .na{color:#9aa3b5}
+.ps-n{display:flex;align-items:center;gap:7px;min-width:0}
+.ps-n i{flex:0 0 10px;height:10px;border-radius:3px}
+.ps-r.sub{font-weight:500;font-size:11.5px;color:#6b7686;padding:2px 2px 2px 19px}
+.ps-r.tot{border-bottom:0;border-top:1px solid #D6DDE8;font-weight:800;color:#1D2678}
+.ps-note{margin-top:6px;font-size:11px;line-height:1.45;color:#7a8399}
+.ps-r[data-i],.ps-cr{cursor:default;transition:background .2s}.ps-r[data-i]:hover,.ps-cr:hover{background:rgba(41,56,168,.05)}
+/* 0.3 */
+.ps-badge{display:inline-block;margin-bottom:8px;font-size:11px;font-weight:700;color:#8a5a12;background:#fdf3e1;border:1px solid #f0d9ad;border-radius:6px;padding:1px 8px}
+.ps-cr{padding:6px 2px 7px;border-bottom:1px solid #EEF1F6}
+.ps-cl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:12.5px}
+.ps-cl b{font-size:15px;font-variant-numeric:tabular-nums;color:#1D2678}
+.ps-bar{height:6px;margin-top:5px;border-radius:3px;background:#EEF1F6;overflow:hidden}
+.ps-bar s{display:block;height:100%;border-radius:3px}
+.ps-fx{display:grid;gap:5px;margin-top:10px;padding-top:10px;border-top:1px solid #E3E8F1;font-size:12px;line-height:1.4}
+.ps-fx div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}
+.ps-fx b{color:#1D2678;font-weight:700}.ps-fx span{color:#596272}
+.ps-kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.ps-kpi>div:not(.ps-kp){border:1px solid #D6DDE8;border-radius:9px;padding:7px 10px;background:#F8FAFD}
+.ps-kpi .k{display:block;font-size:11px;color:#6b7686;line-height:1.35}
+.ps-kpi b{display:block;margin-top:2px;font-size:15px;color:#1D2678;font-variant-numeric:tabular-nums}
+.ps-kpi small{font-size:11px;font-weight:600;color:#6b7686}
+.ps-kp{grid-column:1 / -1;font-size:11px;color:#7a8399}
+.ps-kp a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+:root[data-theme=dark] .ps-th,:root[data-theme=dark] .ps-r,:root[data-theme=dark] .ps-cr,:root[data-theme=dark] .ps-fx{border-color:#2c3140}
+:root[data-theme=dark] .ps-kpi>div:not(.ps-kp){background:#1b1e26;border-color:#2c3140}
+:root[data-theme=dark] .ps-bar{background:#2c3140}
+:root[data-theme=dark] .ps-cl b,:root[data-theme=dark] .ps-kpi b,:root[data-theme=dark] .ps-fx b,:root[data-theme=dark] .ps-r.tot{color:#c9d3ff}
+@media (max-width:640px){.pang-cv.ps{grid-template-columns:1fr}.ps-donut{height:230px}.ps-fx div{grid-template-columns:1fr;gap:0}}

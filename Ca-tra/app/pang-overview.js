@@ -25,48 +25,8 @@ function fishQuarter() {
 }
 
 /* ---------- 00 Bản đồ ngành ---------- */
-// pg-501 Kim ngạch xuất khẩu cá tra theo năm / lũy kế 2026 (VASEP).
-{const E = D?.exports, fy = (E?.fy || []).filter(r => fin(r[1])), ytd = (E?.ytd || []).filter(r => r[0].startsWith('2026') && fin(r[1]));
- if (fy.length >= 3) {
-  const c = K.card('pg-501', 'Kim ngạch xuất khẩu cá tra (triệu USD)', 'Toàn ngành · theo năm hoặc lũy kế từ đầu năm 2026');
-  const render = k => {
-   const rows = k === 'ytd' ? ytd : fy, labs = rows.map(r => k === 'ytd' ? ytdLab(r[0]) : String(r[0]));
-   K.draw(c, {data: {labels: labs, datasets: [
-     {type: 'bar', label: k === 'ytd' ? 'Lũy kế 2026 (triệu USD)' : 'Kim ngạch năm (triệu USD)', data: rows.map(r => r[1]), backgroundColor: rows.map((r, i) => i === rows.length - 1 ? C.navy : C.light), borderRadius: 4, yAxisID: 'y', order: 2},
-     {type: 'line', label: '% so cùng kỳ', data: rows.map(r => fin(r[2]) ? r[2] : null), borderColor: C.red, backgroundColor: C.red, borderWidth: 2, pointRadius: 3, spanGaps: true, yAxisID: 'y1', order: 1}]},
-    options: {plugins: {tooltip: {callbacks: {label: x => x.dataset.yAxisID === 'y1' ? `% so cùng kỳ: ${sg(x.raw, 0)}%` : `${x.dataset.label}: ${nf(x.raw, 0)}`}}},
-     scales: {x: K.xAxis(), y: K.axis('triệu USD', {beginAtZero: true}), y1: pctAxis('% so cùng kỳ', {position: 'right', grid: {display: false}})}}});
-  };
-  if (ytd.length >= 2) K.seg(c, [['fy', 'Theo năm'], ['ytd', 'Lũy kế 2026']], 'fy', render);
-  render('fy');
-  const last = fy.at(-1), peak = fy.reduce((a, b) => b[1] > a[1] ? b : a), lo = fy.reduce((a, b) => b[1] < a[1] ? b : a), y = ytd.at(-1);
-  K.insight(c, `Năm ${last[0]} xuất khẩu cá tra đạt ${nf(last[1], 0)} triệu USD (${sg(last[2], 0)}% so năm trước), ${last === peak ? 'cao nhất' : `thấp hơn đỉnh ${peak[0]} (${nf(peak[1], 0)} triệu USD), cao hơn đáy ${lo[0]} (${nf(lo[1], 0)} triệu USD)`} trong giai đoạn ${fy[0][0]}–${last[0]}.`
-   + (y ? ` Lũy kế ${ytdFull(y[0])} đạt ${nf(y[1], 0)} triệu USD, ${sg(y[2], 0)}% so cùng kỳ.` : ''));
-  K.src(c, 'VASEP (số Hải quan), bài tổng kết năm và bản tin tháng; lũy kế 10T/2026 theo câu "còn cách mốc 2 tỷ USD 36 triệu USD"');
-  MAP.push({q: 'Xuất khẩu cá tra lớn cỡ nào, năm nay đang đi đâu?', id: 'pg-q-501', meta: `triệu USD · năm ${fy[0][0]}–${last[0]} và lũy kế 2026 · toàn ngành`, take: ['pg-501']});
- }}
-
-// pg-502 Doanh nghiệp cá tra niêm yết: doanh thu × biên gộp × LNST (WiData BCTC quý).
-{const F = D?.firms || {}, ts = Object.keys(FIRM).filter(t => F[t]);
- const sum = (t, qs) => { const r = qs.map(q => F[t]?.[q]); if (r.some(x => !x || !fin(x[0]) || !fin(x[1]) || !fin(x[2]))) return null; return r.reduce((a, x) => [a[0] + x[0], a[1] + x[1], a[2] + x[2]], [0, 0, 0]); };
- const PER = [['2025', 'Năm 2025', ['2025Q1', '2025Q2', '2025Q3', '2025Q4']], ['9T26', '9T/2026', ['2026Q1', '2026Q2', '2026Q3']]]
-  .filter(p => ts.filter(t => sum(t, p[2])).length >= 3);
- if (PER.length) {
-  const c = K.card('pg-502', 'Doanh thu và biên gộp doanh nghiệp cá tra niêm yết', 'Trục ngang: doanh thu thuần (tỷ đồng, thang log) · trục dọc: biên gộp (%) · kích thước: LNST cổ đông công ty mẹ');
-  c.querySelector('.pang-cv').classList.add('tall');
-  const pts = k => { const p = PER.find(x => x[0] === k); return ts.map(t => { const s = sum(t, p[2]); return s && s[0] > 0 ? {t, rev: s[0], gm: s[1] / s[0] * 100, np: s[2]} : null; }).filter(Boolean); };
-  const render = k => {
-   const P = pts(k), mx = Math.max(...P.map(p => Math.abs(p.np)), 1);
-   K.draw(c, {type: 'bubble', data: {datasets: P.map(p => ({label: p.t, data: [{x: p.rev, y: p.gm, r: 5 + 22 * Math.sqrt(Math.abs(p.np) / mx), np: p.np}], backgroundColor: FIRM[p.t] + 'aa', borderColor: FIRM[p.t]}))},
-    options: {interaction: {mode: 'nearest', intersect: true}, plugins: {tooltip: {callbacks: {label: x => `${x.dataset.label}: doanh thu ${nf(x.raw.x, 0)} tỷ đ · biên gộp ${nf(x.raw.y, 1)}% · LNST cổ đông mẹ ${nf(x.raw.np, 0)} tỷ đ`}}},
-     scales: {x: K.axis('Doanh thu thuần (tỷ đồng)', {type: 'logarithmic', ticks: {font: K.font, callback: v => [100, 300, 1000, 3000, 10000, 30000].includes(v) ? nf(v, 0) : ''}}), y: pctAxis('Biên gộp (%)', {beginAtZero: true})}}});
-   const top = P.reduce((a, b) => b.rev > a.rev ? b : a), hi = P.reduce((a, b) => b.gm > a.gm ? b : a), lo = P.reduce((a, b) => b.gm < a.gm ? b : a);
-   K.insight(c, `${PER.find(x => x[0] === k)[1]}: ${top.t} lớn nhất với doanh thu ${nf(top.rev, 0)} tỷ đồng, biên gộp ${nf(top.gm, 1)}%; biên gộp cao nhất là ${hi.t} (${nf(hi.gm, 1)}%), thấp nhất ${lo.t} (${nf(lo.gm, 1)}%).`);
-  };
-  K.seg(c, PER.map(p => [p[0], p[1]]), PER[0][0], render); render(PER[0][0]);
-  K.src(c, 'WiData (BCTC quý hợp nhất; AAM báo cáo riêng lẻ): doanh thu thuần, lợi nhuận gộp, LNST cổ đông công ty mẹ, cộng các quý');
-  MAP.push({q: 'Doanh nghiệp cá tra niêm yết lớn cỡ nào, biên gộp ra sao?', id: 'pg-q-502', meta: 'tỷ đồng, % · năm 2025 hoặc 9T/2026 · VHC, ANV, IDI, ACL, AAM', take: ['pg-502']});
- }}
+// pg-501 (0.2 cơ cấu thị trường xuất khẩu) và pg-502 (0.3 cơ cấu giá thành nuôi): donut, app/pang-structure.js, dữ liệu data/pangasius-structure.js (04/12/2026).
+window.PangStructure?.(K, MAP);
 
 /* ---------- 01 Triển vọng: biến cần theo dõi ---------- */
 // pg-511 Giá cá nguyên liệu so với đơn giá EU nhập phi lê từ Việt Nam (% so cùng kỳ).
