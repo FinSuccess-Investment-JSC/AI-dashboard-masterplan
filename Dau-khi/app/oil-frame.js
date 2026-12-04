@@ -314,7 +314,7 @@ const PICT = [
   {k: 'refining', t: 'Lọc dầu', goal: 'Vietnam Refinery Intelligence: nguyên liệu → công suất và vận hành → crack spread → hiệu quả BSR → mở rộng công suất.',
     kpis: [], rf: true,
     asof: {sd: ['singapore_cracks', 'diesel', 'gasoline', 'distillate_stock'], cus: ['imp_crude']},
-    flow: [['in', 'Nguyên liệu', 'Dầu thô nhập khẩu, Brent – Dubai'], ['prod', 'Công suất & vận hành', 'Hai nhà máy, lịch bảo dưỡng'], ['out', 'Crack spread', 'Singapore, Mỹ, tồn kho sản phẩm'], ['perf', 'Hiệu quả BSR', 'Biên gộp, tồn kho'], ['exp', 'Mở rộng', 'Dự án nâng cấp Dung Quất']],
+    flow: [['in', 'Nguyên liệu', 'Dầu thô nhập khẩu, Brent – Dubai'], ['prod', 'Công suất & vận hành', 'Hai nhà máy, lịch bảo dưỡng'], ['out', 'Crack spread', 'Singapore, Mỹ, tồn kho sản phẩm'], ['perf', 'Hiệu quả BSR', 'Biên gộp, tồn kho']],
     items: [
       {stage: 'in'},
       {q: 'Nhập khẩu dầu thô cho lọc dầu đang tăng hay giảm?', id: 'crudeimp', main: ['#chRfImport']},
@@ -329,8 +329,6 @@ const PICT = [
       {q: 'Sản phẩm nào đóng góp doanh thu và biên gộp lớn nhất?', id: 'product', main: ['#chRfProduct']},
       {q: 'Crack thị trường chuyển thành biên lợi nhuận BSR ra sao?', id: 'margin', main: ['#chRfMargin']},
       {q: 'BSR đang giữ bao nhiêu ngày tồn kho?', id: 'invbsr', main: ['#chRfInvBsr']},
-      {stage: 'exp'},
-      {q: 'Dự án nâng cấp, mở rộng Dung Quất đang ở bước nào?', id: 'expansion', main: ['#rf-expansion']},
       {raw: '#rf-gaps'},
     ]},
   {k: 'retail', t: 'Phân phối xăng dầu', goal: 'Vietnam Fuel Distribution Tracker: nguồn cung và giá nhập khẩu, cầu và mạng lưới phân phối, giá thế giới và giá bán lẻ.',

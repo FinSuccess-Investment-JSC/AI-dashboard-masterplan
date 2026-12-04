@@ -430,7 +430,7 @@ function build() {
   if (document.getElementById('rf-stage')) return;
   stage = el('div'); stage.id = 'rf-stage'; stage.setAttribute('aria-hidden', 'true'); document.body.append(stage);
   const safe = f => { try { f(); } catch (e) { console.error('[oil-refinery]', f.name, e); } };
-  [kpis, chartImport, chartBrentDubai, assets, outageGantt, chartCrack, chartStock, chartProduct, chartMargin, chartInventory, expansion, gaps].forEach(safe);
+  [kpis, chartImport, chartBrentDubai, assets, outageGantt, chartCrack, chartStock, chartProduct, chartMargin, chartInventory, gaps].forEach(safe);
   window.dispatchEvent(new Event('oil:refinery'));
 }
 if (window.SectorBoot) SectorBoot.add(1590, build);
