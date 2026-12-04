@@ -344,7 +344,6 @@ const PICT = [
       {q: 'Mạng lưới cửa hàng PVOIL đang mở rộng thế nào?', id: 'fuelstore', main: [], more: ['#fuel-store-card', '#fuel-net-card']},
       {stage: 'out'},
       {q: 'Giá thế giới và giá bán lẻ trong nước diễn biến ra sao?', id: 'retail', main: ['#fuel-world-card', '#fuel-retail-card']},
-      {q: 'Quỹ bình ổn giá và thuế đang ở mức nào?', id: 'fuelbog', main: ['#fuel-bog-card'], gap: true},
     ]},
   {k: 'flows', t: 'Vận tải & dòng chảy', goal: 'Dầu thô Trung Đông đi qua các eo biển nào, lưu lượng tàu và cước tàu dầu.',
     kpis: [['hz', 'hormuz', 'Tàu dầu qua Hormuz'], ['hz', 'bab_el_mandeb', 'Tàu dầu qua Bab el-Mandeb'], ['bdti']],
