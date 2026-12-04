@@ -170,12 +170,11 @@ function section1() {
   const yy = ytdSum(PROD, ys, +L.slice(5)), M = +L.slice(5), mm = String(M).padStart(2, '0');
   const hist = ys0 => ytdSum(PROD, ys0, M), avg5 = mean([1, 2, 3, 4, 5].map(i => hist(ys - i)));
   const impY = ytdSum(IM, ys, M), impPrev = ytdSum(IM, ys - 1, M), expY = ytdSum(EX, ys, M), expPrev = ytdSum(EX, ys - 1, M);
-  const seasIdx = (() => { const v = CONS[L], a = mean([1, 2, 3, 4, 5].map(i => CONS[`${ys - i}-${mm}`])); return fin(v) && a ? (v / a - 1) * 100 : null; })();
   const idxArr = Object.keys(fi).filter(k => k >= ymAdd(FL, -119) && k <= FL).map(k => fi[k]);
   const pr = pctRank(idxArr, fi[FL]);
   const pulse = [
     ['Nguồn cung nội địa', `Sản xuất urê + NPK ${M} tháng ${ys}: <b>${nf(yy)}</b> nghìn tấn (${sg((yy / hist(ys - 1) - 1) * 100)}% so cùng kỳ; bình quân cùng kỳ 5 năm trước ${nf(avg5)} nghìn tấn). Nhập khẩu ${M} tháng ${nf(impY)} nghìn tấn (${sg((impY / impPrev - 1) * 100)}%), xuất khẩu ${nf(expY)} nghìn tấn (${sg((expY / expPrev - 1) * 100)}%).`],
-    ['Nhu cầu và mùa vụ', `Tiêu thụ biểu kiến ${mL(L)}: <b>${nf(CONS[L])}</b> nghìn tấn, ${sg(seasIdx)}% so với bình quân cùng tháng 5 năm trước (proxy, chưa điều chỉnh tồn kho).` + (sa ? ` Gieo cấy ${SEASON[sa.k.split('_')[1].split('|')[0]]} đến ${sa.r.d}/${sa.r.m}: ${nf(sa.r.cur, 1)} nghìn ha, ${sg((sa.r.cur / sa.r.prev - 1) * 100)}% so cùng kỳ.` : '')],
+    ['Nhu cầu và mùa vụ', `Tiêu thụ biểu kiến ${mL(L)} (proxy, chưa điều chỉnh tồn kho): <b>${nf(CONS[L])}</b> nghìn tấn, ${sg(yoyOf(CONS, L))}% so cùng kỳ.` + (sa ? ` Gieo cấy ${SEASON[sa.k.split('|')[0].split('_')[1]]} đến ${sa.r.d}/${sa.r.m}: ${nf(sa.r.cur, 1)} nghìn ha, ${sg((sa.r.cur / sa.r.prev - 1) * 100)}% so cùng kỳ.` : '')],
     ['Xu hướng mặt bằng giá', `Chỉ số giá phân bón World Bank ${mL(FL)}: <b>${nf(fi[FL], 1)}</b> (2010 = 100), ${sg(yoyOf(fi, FL))}% so cùng kỳ, ở phân vị ${nf(pr, 0)} của 10 năm gần nhất (${nf(Math.min(...idxArr), 1)} – ${nf(Math.max(...idxArr), 1)}).`]];
   p.append(el('div', 'fo-pulse', pulse.map(([t, h]) => `<div class="fo-pu"><b>${t}</b><p>${h.replace(/–%/g, '–')}</p></div>`).join('')));
   return p;
