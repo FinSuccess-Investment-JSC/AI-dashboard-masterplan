@@ -145,6 +145,8 @@ function mount(role, model) {
   if (window.ChartTypes) ChartTypes.mount(host, model, () => { host.innerHTML = ChartTypes.render(model, model.native); });
   else note(host, 'Không tải được bộ vẽ chart.');
 }
+// Ít kỳ thì cột dày hơn để chart không trông thưa (người xem vẫn chỉnh được bằng nút +/−).
+const bs = n => n <= 3 ? 2 : n <= 6 ? 1.5 : 1;
 const pctAx = (cats, series, extra) => ({categories: cats, series, unit: '%', digits: 1, zeroBase: true, ...extra});
 
 // ---------- Hàng 1 ----------
@@ -169,17 +171,23 @@ function row1() {
     return l; };
   const series = monthly ? [{name: 'Hãng Việt vận chuyển (NSO)', color: COL.dom, values: items.map(i => r2(i.tot.v))}]
     : [{name: 'Nội địa', color: COL.dom, values: items.map(i => i.dom.v)}, {name: 'Quốc tế', color: COL.intl, values: items.map(i => i.intl.v)}];
-  mount('c1', {categories: cats, series, unit, digits: monthly ? 2 : 1, stackable: !monthly, native: monthly ? 'bar' : 'stack', time: true, aria: `Khách vận chuyển ${sc}`, tip});
+  mount('c1', {barScale: bs(cats.length), allTicks: true, labels: !monthly, labelsInside: !monthly, categories: cats, series, unit, digits: monthly ? 2 : 1, stackable: !monthly, native: monthly ? 'bar' : 'stack', time: true, aria: `Khách vận chuyển ${sc}`, tip});
   // Chart 2: tăng trưởng so cùng kỳ, cùng tần suất và phạm vi với chart 1
   const g = (key) => items.map(i => { const x = i.g[key]; return x && Number.isFinite(x.g) ? r2(x.g) : null; });
   const ser2 = monthly ? [{name: 'Hãng Việt vận chuyển, % so cùng kỳ', color: COL.dom, kind: 'line', noSpan: true, values: g('total')}] : [{name: 'Nội địa', color: COL.dom, kind: 'line', noSpan: true, values: g('dom')}, {name: 'Quốc tế', color: COL.intl, kind: 'line', noSpan: true, values: g('intl')}];
   if (monthly && s.ma) { const v = g('total'); ser2.push({name: 'Trung bình trượt 3 tháng', color: COL.ma, kind: 'line', values: v.map((_, i) => { const w = v.slice(Math.max(0, i - 2), i + 1); return i >= 2 && w.every(Number.isFinite) ? r2(w.reduce((a, b) => a + b, 0) / 3) : null; })}); }
-  ser2.push({name: 'Mốc 0%', color: COL.ref, kind: 'line', noLabel: true, noTip: true, values: cats.map(() => 0)});
+  // Quá ít điểm có tăng trưởng (số cùng kỳ chưa đủ): vẽ cột ghép cho dễ đọc, không nối đường qua các kỳ thiếu số.
+  const pts2 = ser2.reduce((a, x) => a + x.values.filter(Number.isFinite).length, 0), asBars = !monthly && pts2 < 10;
+  if (asBars) ser2.forEach(x => { delete x.kind; delete x.noSpan; });
+  else ser2.push({name: 'Mốc 0%', color: COL.ref, kind: 'line', noLabel: true, noTip: true, values: cats.map(() => 0)});
+  // Chỉ giữ kỳ có ít nhất một số tăng trưởng (kỳ chưa có số cùng kỳ bỏ ra, không để khoảng trống giữa các cột).
+  const keep = cats.map((_, i) => ser2.some(x => x.name !== 'Mốc 0%' && Number.isFinite(x.values[i]))), kidx = keep.map((k, i) => k ? i : -1).filter(i => i >= 0);
+  const cats2 = kidx.map(i => cats[i]), ser2k = ser2.map(x => ({...x, values: kidx.map(i => x.values[i])}));
   if (HOSTS.c2) {
     ctl('c2', monthly ? [{label: 'Đường trung bình', cur: s.ma, set: v => { s.ma = v; }, opts: [[false, 'Tắt'], [true, 'TB trượt 3 tháng']]}] : []);
-    if (ser2.slice(0, -1).every(x => x.values.every(v => v == null))) note(HOSTS.c2, 'Chưa có cặp kỳ cùng kỳ để tính tăng trưởng.');
-    else mount('c2', {categories: cats, series: ser2, unit: '%', digits: 1, zeroBase: false, native: 'line', time: true, aria: 'Tăng trưởng khách vận chuyển so cùng kỳ',
-      tip: i => { const it = items[i], l = []; if (!monthly) { const a = it.g.dom, b = it.g.intl; if (a && b) l.push(`Chênh lệch tăng trưởng quốc tế − nội địa: ${sg(b.g - a.g)} điểm %`); } if (Object.values(it.g).some(x => x && !x.pub)) l.push('Tăng trưởng tính từ hai kỳ cùng nguồn'); return l; }});
+    if (ser2.filter(x => x.name !== 'Mốc 0%').every(x => x.values.every(v => v == null))) note(HOSTS.c2, 'Chưa có cặp kỳ cùng kỳ để tính tăng trưởng.');
+    else mount('c2', {key: HOSTS.c2.id + (asBars ? '-bar' : '-line'), barScale: bs(cats2.length), allTicks: true, categories: cats2, series: ser2k, unit: '%', digits: 1, zeroBase: asBars, native: asBars ? 'bar' : 'line', labels: asBars, time: true, aria: 'Tăng trưởng khách vận chuyển so cùng kỳ',
+      tip: j => { const i = kidx[j], it = items[i], l = []; if (!monthly) { const a = it.g.dom, b = it.g.intl; if (a && b) l.push(`Chênh lệch tăng trưởng quốc tế − nội địa: ${sg(b.g - a.g)} điểm %`); } if (Object.values(it.g).some(x => x && !x.pub)) l.push('Tăng trưởng tính từ hai kỳ cùng nguồn'); return l; }});
   }
 }
 
@@ -194,11 +202,11 @@ function row2() {
   const pts = sharePts(s.len), cats = pts.map(p => String(p.y));
   const tip3 = i => { const p = pts[i], l = [`Hãng Việt: ${nf(p.vn, 2)} triệu · hãng nước ngoài: ${nf(p.mk - p.vn, 2)} triệu khách quốc tế`];
     if (Number.isFinite(p.prev)) l.push(`Thay đổi thị phần so cùng kỳ: ${sg(p.sh - p.prev)} điểm %`); if (p.d) l.push('Có số tính toán từ tổng trừ vế còn lại'); return l; };
-  mount('c3', {categories: cats, series: [{name: 'Hãng Việt', color: COL.vn, values: pts.map(p => r2(p.sh))}, {name: 'Hãng nước ngoài', color: COL.foreign, noLabel: true, values: pts.map(p => r2(100 - p.sh))}],
+  mount('c3', {barScale: bs(cats.length), categories: cats, series: [{name: 'Hãng Việt', color: COL.vn, values: pts.map(p => r2(p.sh))}, {name: 'Hãng nước ngoài', color: COL.foreign, noLabel: true, values: pts.map(p => r2(100 - p.sh))}],
     unit: '%', digits: 1, stackable: true, native: 'stack', types: ['stack'], labels: true, labelsInside: true, yMax: 100, yMaxHard: 100, time: false, aria: `Thị phần khách quốc tế của hãng Việt, ${lenName(s.len)}`, tip: tip3});
   const gp = pts.map(p => ({...p, ok: Number.isFinite(p.gv?.g) && Number.isFinite(p.gm?.g)})).filter(p => p.ok);
   if (!gp.length) { note(HOSTS.c4, 'Chưa có cặp tăng trưởng cùng kỳ cho kỳ này.'); return; }
-  mount('c4', {categories: gp.map(p => String(p.y)), tickLabels: gp.map(p => p.y + (p.gv.g < p.gm.g ? ' ▼' : '')),
+  mount('c4', {barScale: bs(gp.length * 2), categories: gp.map(p => String(p.y)), tickLabels: gp.map(p => p.y + (p.gv.g < p.gm.g ? ' ▼' : '')),
     series: [{name: 'Toàn thị trường', color: COL.mkt, values: gp.map(p => r2(p.gm.g))}, {name: 'Hãng Việt', color: COL.vn, values: gp.map(p => r2(p.gv.g))}],
     unit: '%', digits: 1, zeroBase: true, native: 'bar', time: false, labels: true, aria: `Tăng trưởng khách quốc tế, ${lenName(s.len)}`,
     tip: i => { const p = gp[i], l = [`Chênh lệch (hãng Việt − thị trường): ${sg(p.gv.g - p.gm.g)} điểm %`]; if (p.gv.g < p.gm.g) l.push('▼ Hãng Việt tăng thấp hơn toàn thị trường'); if (!p.gv.pub || !p.gm.pub) l.push('Có số tăng trưởng tính từ hai kỳ cùng nguồn'); return l; }});
@@ -215,7 +223,7 @@ function row3() {
   ctl('c5', [scopeG, {label: 'Hiển thị', cur: s.mode, set: v => { s.mode = v; }, opts: [['abs', 'Sản lượng'], ['mix', 'Cơ cấu 100%']]},
     {label: 'Kỳ', cur: s.len, set: v => { s.len = +v; }, opts: [3, 6, 9, 10, 11, 12].filter(n => L.includes(n)).map(n => [n, lenName(n)])}]);
   const pts = portPts(s.scope, s.len), mix = s.mode === 'mix', cats = pts.map(p => String(p.y));
-  mount('c5', {categories: cats, series: mix ? [{name: 'Nội địa', color: COL.dom, values: pts.map(p => r2(p.dom / p.tot * 100))}, {name: 'Quốc tế', color: COL.intl, values: pts.map(p => r2(p.intl / p.tot * 100))}]
+  mount('c5', {barScale: bs(cats.length), labels: true, labelsInside: true, categories: cats, series: mix ? [{name: 'Nội địa', color: COL.dom, values: pts.map(p => r2(p.dom / p.tot * 100))}, {name: 'Quốc tế', color: COL.intl, values: pts.map(p => r2(p.intl / p.tot * 100))}]
       : [{name: 'Nội địa', color: COL.dom, values: pts.map(p => p.dom)}, {name: 'Quốc tế', color: COL.intl, values: pts.map(p => p.intl)}],
     unit: mix ? '%' : 'triệu lượt', digits: 1, stackable: true, native: 'stack', yMax: mix ? 100 : undefined, yMaxHard: mix ? 100 : undefined, time: false, aria: `Lượt khách thông qua cảng, ${NAME[s.scope]}, ${lenName(s.len)}`,
     tip: i => { const p = pts[i], l = [`Tổng: ${nf(p.tot, 1)} triệu lượt${p.g && Number.isFinite(p.g.g) ? ' · ' + sg(p.g.g) + '% so cùng kỳ' : ''}`, `Tỷ trọng quốc tế: ${nf(p.intl / p.tot * 100)}%`];
@@ -227,7 +235,7 @@ function row3() {
   const lo = (a, c) => Math.min(a, c);
   const base = [0, lo(p0, p0 + dd), lo(p0 + dd, p0 + dd + di), 0];
   const cp = x => dt ? x / dt * 100 : null;
-  mount('c6', {categories: ['Cùng kỳ', 'Nội địa', 'Quốc tế', 'Kỳ này'], tickLabels: [`${lenShort(b.n)}/${b.y - 1}`, `Nội địa ${sg(dd)}`, `Quốc tế ${sg(di)}`, `${lenShort(b.n)}/${b.y}`],
+  mount('c6', {barScale: 1.5, labels: true, allTicks: true, flatTicks: true, categories: ['Cùng kỳ', 'Nội địa', 'Quốc tế', 'Kỳ này'], tickLabels: [`${lenShort(b.n)}/${b.y - 1}`, 'Nội địa', 'Quốc tế', `${lenShort(b.n)}/${b.y}`],
     series: [{name: '', color: 'transparent', noLabel: true, noTip: true, values: base},
       {name: 'Cùng kỳ năm trước', color: COL.base, values: [r2(p0), null, null, null]},
       {name: 'Chênh lệch nội địa', color: COL.dom, values: [null, r2(Math.abs(dd)), null, null]},

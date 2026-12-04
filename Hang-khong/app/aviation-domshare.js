@@ -46,7 +46,7 @@ function draw() {
     return l;
   };
   const model = {categories: Y, series: S.map(s => line ? {...s, kind: 'line'} : s), unit: '%', digits: 1, time: true, tip, aria: 'Thị phần nội địa theo hãng, % số lượt khách',
-    key: HOST.id + (line ? '-line' : '-stack'), zeroBase: true, types: ['stack', 'line'], stackable: true};
+    key: HOST.id + (line ? '-line' : '-stack'), barScale: 1.4, zeroBase: true, types: ['stack', 'line'], stackable: true};
   if (line) model.native = 'line';
   else Object.assign(model, {native: 'stack', yMax: 100, yMaxHard: 100, labels: true, labelsInside: true, series: S.map(s => ({...s, labelMin: 4}))});
   if (window.ChartTypes) ChartTypes.mount(HOST, model, () => { HOST.innerHTML = ChartTypes.render(model, model.native); });
