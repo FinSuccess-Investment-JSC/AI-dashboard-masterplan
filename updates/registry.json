@@ -633,11 +633,11 @@
      "dau-khi-15"
     ]
    },
-   "how": "Lấy sản lượng dầu thô (triệu tấn) và khí (tỷ m³) lũy kế năm từ báo cáo NSO tháng mới nhất; cập nhật nhãn số tháng của cột năm hiện tại",
+   "how": "Bot refresh-data: scripts/fetch_nso.py trích hai dòng \"Dầu mỏ thô khai thác\" và \"Khí đốt thiên nhiên dạng khí\" từ biểu NSO hằng tháng → scripts/build_oil_output.py ghép với chuỗi gốc (data/oil-output/*.csv), thêm số ước tính tháng mới, cập nhật số thực hiện tháng trước (ghi revision: source_url, kỳ tham chiếu, đơn vị, trạng thái), tự tính lại YoY, lũy kế, TTM ở trang. Bảng năm: data/oil-output/annual.csv, nhập tay khi có niên giám hoặc báo cáo cả năm mới",
    "gates": [
-    "Đúng đơn vị triệu tấn / tỷ m³",
-    "Ghi rõ YTD bao nhiêu tháng",
-    "Link báo cáo NSO đúng tháng"
+    "Đúng đơn vị nghìn tấn / triệu m³ (tháng), triệu tấn / tỷ m³ (năm)",
+    "python scripts/build_oil_output.py --check: 137 tháng liên tục, số kiểm tra khớp",
+    "Không ép tổng tháng khớp số năm; khí trùng giá trị tháng liền trước thì cờ dup_prev, đối chiếu báo cáo gốc"
    ],
    "watch": [
     "nso.rss"

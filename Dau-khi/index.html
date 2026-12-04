@@ -63,6 +63,8 @@
 <script src="../data/oil-policy.js?v=87a80c4dfbae" defer></script>
 <link rel="stylesheet" href="app/oil-policy.css?v=e174b7281cc2">
 <script src="app/oil-policy.js?v=e618116569e7" defer></script>
+<script src="../data/oil-output.js" defer></script>
+<script src="app/oil-output.js" defer></script>
 <script src="app/oil-frame.js?v=1c8a57991911" defer></script>
 <script src="app/oil-listed.js?v=c2056f3665c0" defer></script>
 <script src="app/oil-legal.js?v=d6db2cac7edb" defer></script>
@@ -1209,13 +1211,7 @@ barLineChart("chRetailFuel",{categories:retailDates,series:[{name:"E5 RON 92-II"
 fillTable("tbl-retailyear",["Năm","E5 RON 92-II","RON95/E10 RON95-III","DO 0,05S-II","Mốc"],retailYears.map((l,i)=>[l,retailE5Y[i]==null?"—":fmt(retailE5Y[i],0),retailRon95Y[i]==null?"—":fmt(retailRon95Y[i],0),retailDieselY[i]==null?"—":fmt(retailDieselY[i],0),l==="2026"?"03/09/2026":"mốc cuối năm"]));
 fillTable("tbl-retailfuel",["Mốc giá","E5 RON 92-II","E10 RON 95-III","DO 0,05S-II"],retailDates.map((l,i)=>[l,fmt(retailE5[i],0),fmt(retailRon95[i],0),fmt(retailDiesel[i],0)]));
 
-/* Khai thác dầu thô và khí Việt Nam */
-const vnYears=["2020","2021","2022","2023","2024","2025E","9T/26"];
-const vnOil=[11.47,10.97,10.84,10.41,9.87,9.95,6.66];
-const vnGas=[9.16,7.46,8.08,7.47,9.87,null,4.86];
-const vnConf=[true,true,true,true,true,false,false];
-barLineChart("chVnUpstream",{categories:vnYears,series:[{name:"Khai thác dầu thô (triệu tấn)",color:S2,values:vnOil,confArr:vnConf},{name:"Khai thác khí (tỷ m³)",color:S1,values:vnGas,confArr:vnConf}],digits:2,height:250});
-fillTable("tbl-vnup",["Kỳ","Dầu thô (triệu tấn)","Khí (tỷ m³)","Ghi chú"],vnYears.map((l,i)=>[l,vnOil[i]==null?"—":fmt(vnOil[i],2),vnGas[i]==null?"—":fmt(vnGas[i],2),l==="2025E"?"ước từ tăng trưởng dầu thô +0,8%":l==="9T/26"?"lũy kế 9 tháng (NSO, ước tính), không annualize":"số năm"]));
+/* Khai thác dầu thô và khí Việt Nam trong nước: chart năm + chart tháng do app/oil-output.js dựng từ data/oil-output.js (04/12/2026) */
 
 /* Sản lượng khí vào bờ và LNG */
 const gasYears=["2021","2022","2023","2024","2025","2026 KH"];
