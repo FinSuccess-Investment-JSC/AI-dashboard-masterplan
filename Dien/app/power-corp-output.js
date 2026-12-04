@@ -12,23 +12,25 @@
   const YEAR_COLOR = {2023: '#9AA3C7', 2024: '#3A3AA0', 2025: '#86C5C5', 2026: '#7A2850'};
   const MONTHS = Array.from({length: 12}, (_, i) => 'T' + (i + 1));
 
-  function mount(pane) {
+  function mount(pane, only) {  // only='solar': chỉ phần điện mặt trời của các doanh nghiệp nhiệt điện (vd. Điện mặt trời Vĩnh Tân 2 của PGV)
     if (!pane || pane.dataset.pcoDone || !D?.companies) return;
     pane.dataset.pcoDone = '1';
-    const codes = Object.keys(D.companies);
+    const kindOk = p => only === 'solar' ? p.type === 'solar' : (p.type !== 'hydro' && p.type !== 'solar');
+    const codes = Object.keys(D.companies).filter(c => D.companies[c].plants.some(kindOk));
+    if (!codes.length) return;
     let code = codes[0], metric = 'output', picked = null;
     const bar = el('div', 'pp-ctl pco-co'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Doanh nghiệp');
     const body = el('div', 'pco-body');
     // Hai nhóm: Nhiệt điện (POW, PGV) và Thủy điện (Hydropower Generation Monitor, power-hydro-monitor.js)
     const group = el('div', 'pp-ctl pco-group'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Nhóm doanh nghiệp');
     const thermal = el('div', 'pco-thermal'), hydro = el('div', 'pco-hydro'), solar = el('div', 'pco-solar'); hydro.hidden = true; solar.hidden = true;
-    const setGroup = g => { thermal.hidden = g !== 'thermal'; hydro.hidden = g !== 'hydro'; solar.hidden = g !== 'solar'; if (g === 'solar' && !solar.dataset.done) { solar.dataset.done = '1'; solar.append(el('div', 'pco-head', '<b>Điện gió và điện mặt trời</b><span>CHP (Cư Jút) và REE · số liệu vận hành lịch sử</span>')); const w = el('div'); solar.append(w); window.PowerChp?.mount(w, 'chp-cu-jut'); const w2 = el('div', 'pco-ree'); w2.style.marginTop = '22px'; solar.append(w2); window.PowerRee?.mountRenew(w2); } group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); if (g === 'hydro') window.PowerHydroMonitor?.mount(hydro); window.dispatchEvent(new Event('resize')); };
+    const setGroup = g => { thermal.hidden = g !== 'thermal'; hydro.hidden = g !== 'hydro'; solar.hidden = g !== 'solar'; if (g === 'solar' && !solar.dataset.done) { solar.dataset.done = '1'; solar.append(el('div', 'pco-head', '<b>Điện gió và điện mặt trời</b><span>CHP (Cư Jút) và REE · số liệu vận hành lịch sử</span>')); const w = el('div'); solar.append(w); window.PowerChp?.mount(w, 'chp-cu-jut'); const w2 = el('div', 'pco-ree'); w2.style.marginTop = '22px'; solar.append(w2); window.PowerRee?.mountRenew(w2); const w3 = el('div', 'pco-sol-thermal'); w3.style.marginTop = '22px'; solar.append(w3); mount(w3, 'solar'); } group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); if (g === 'hydro') window.PowerHydroMonitor?.mount(hydro); window.dispatchEvent(new Event('resize')); };
     [['thermal', 'Nhiệt điện'], ['hydro', 'Thủy điện'], ['solar', 'Điện gió & mặt trời']].forEach(([g, tx]) => { const b = el('button', '', tx); b.type = 'button'; b.dataset.g = g; b.setAttribute('aria-pressed', String(g === 'thermal')); b.addEventListener('click', () => setGroup(g)); group.append(b); });
-    pane.append(group, thermal, hydro, solar); thermal.append(bar, body);
+    if (only) { pane.append(bar, body); } else { pane.append(group, thermal, hydro, solar); thermal.append(bar, body); }
     const mkBar = () => { bar.hidden = codes.length < 2; bar.innerHTML = '<span>Doanh nghiệp</span>'; codes.forEach(c => { const b = el('button', '', esc(c)); b.type = 'button'; b.setAttribute('aria-pressed', String(c === code)); b.addEventListener('click', () => { code = c; metric = 'output'; picked = null; mkBar(); paint(); }); bar.append(b); }); };
 
     function paint() {
-      const co0 = D.companies[code], co = {...co0, plants: co0.plants.filter(p => p.type !== 'hydro')};  // nhóm nhiệt điện: phần thủy điện (Buôn Kuốp, VSH…) chuyển sang nhóm Thủy điện
+      const co0 = D.companies[code], co = {...co0, plants: co0.plants.filter(kindOk)};  // nhóm nhiệt điện: phần thủy điện (Buôn Kuốp, VSH…) chuyển sang nhóm Thủy điện
       body.innerHTML = '';
       const hasQc = !!co.qc; picked = picked || new Set(co.plants.map(p => p.id));
       const tp = [...new Set(co.plants.map(p => TYPE[p.type] || p.type))].join(', ');
