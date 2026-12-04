@@ -339,7 +339,6 @@ const PICT = [
       {stage: 'in'},
       {q: 'Nhập khẩu xăng dầu thành phẩm và giá nhập khẩu đang thế nào?', id: 'fuelimp', main: [], more: ['#fuel-imp-card', '#fuel-ipx-card']},
       {stage: 'prod'},
-      {q: 'Cung – cầu xăng dầu năm 2025 gồm những cấu phần nào?', id: 'fuelbal', main: ['#fuel-bal-card']},
       {q: 'Petrolimex và PVOIL bán bao nhiêu, cơ cấu ra sao?', id: 'fuelvol', main: [], more: ['#fuel-vol-card', '#fuel-mix-card']},
       {q: 'Mạng lưới cửa hàng PVOIL đang mở rộng thế nào?', id: 'fuelstore', main: [], more: ['#fuel-store-card', '#fuel-net-card']},
       {stage: 'out'},
