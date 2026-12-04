@@ -2,7 +2,7 @@
 "schema":1,
 "source":"sba",
 "tickers":["SBA"],
-"retrieved_at":"2026-12-04T04:10:11Z",
+"retrieved_at":"2026-12-04T09:21:46Z",
 "last_data_date":"2026-12-03",
 "plants":[
 {"plant_id":"sba-khe-dien","name":"NMTĐ Khe Diên","aliases":["Khe Diên"],"owner_ticker":"SBA","economic_ownership_pct":null,"installed_capacity_mw":15.0,"capacity_source":"s_day","province":"Đà Nẵng (xã Quế Phước; trước đây Quảng Nam)","river_basin":"Khe Diên","cod":"2007-05-28","status":"operating"},
@@ -23712,11 +23712,11 @@
 {"plant_id":"sba-krong-hnang","year":2026,"plan_gwh":165.0,"plan_revenue_vnd":null,"version":"không rõ","source_id":"s_day"}
 ],
 "sources":[
-{"source_id":"s_month","url":"https://www.songba.vn/tinh-hinh-san-xuat","document":"Tình hình sản xuất - thông tin theo tháng (POST thsx=month, factory_id, date_month)","page":null,"extraction_method":"form_post","publication_date":null,"retrieved_at":"2026-12-04T04:10:11Z","raw_file":"data/raw/hydro/sba/month/f{1|2}_YYYY-MM.html"},
-{"source_id":"s_day","url":"https://www.songba.vn/tinh-hinh-san-xuat","document":"Tình hình sản xuất - thông tin theo ngày (POST thsx=day, date_day)","page":null,"extraction_method":"form_post","publication_date":null,"retrieved_at":"2026-12-04T04:10:11Z","raw_file":"data/raw/hydro/sba/day/YYYY-MM.html (khối thẻ nhà máy từng ngày, đã bỏ form/token)"},
-{"source_id":"s_chart","url":"https://www.songba.vn/tinh-hinh-san-xuat-chart","document":"Biểu đồ 15 ngày gần nhất (trục ghi 'triệu KWh')","page":null,"extraction_method":"api_json","publication_date":null,"retrieved_at":"2026-12-04T04:10:11Z","raw_file":"data/raw/hydro/sba/chart/chart_YYYY-MM-DD.json"},
-{"source_id":"s_plants","url":"https://www.songba.vn/gioi-thieu/cac-nha-may","document":"Giới thiệu các nhà máy (thông số thiết kế)","page":null,"extraction_method":"html_parser","publication_date":null,"retrieved_at":"2026-12-04T04:10:11Z","raw_file":"data/raw/hydro/sba/pages/cac-nha-may.html"},
-{"source_id":"s_ar2025","url":"https://www.songba.vn/quan-he-co-dong/bao-cao-thuong-nien/1042-bao-cao-thuong-nien-nam-2025-annual-report-2025","document":"Báo cáo thường niên 2025 SBA (PDF Google Drive), dùng đối chiếu đơn vị/sản lượng thương phẩm","page":18,"extraction_method":"pdf_table","publication_date":"2026-03-24","retrieved_at":"2026-12-04T04:10:11Z","raw_file":"data/raw/hydro/sba/pages/ar2025.pdf"}
+{"source_id":"s_month","url":"https://www.songba.vn/tinh-hinh-san-xuat","document":"Tình hình sản xuất - thông tin theo tháng (POST thsx=month, factory_id, date_month)","page":null,"extraction_method":"form_post","publication_date":null,"retrieved_at":"2026-12-04T09:21:46Z","raw_file":"data/raw/hydro/sba/month/f{1|2}_YYYY-MM.html"},
+{"source_id":"s_day","url":"https://www.songba.vn/tinh-hinh-san-xuat","document":"Tình hình sản xuất - thông tin theo ngày (POST thsx=day, date_day)","page":null,"extraction_method":"form_post","publication_date":null,"retrieved_at":"2026-12-04T09:21:46Z","raw_file":"data/raw/hydro/sba/day/YYYY-MM.html (khối thẻ nhà máy từng ngày, đã bỏ form/token)"},
+{"source_id":"s_chart","url":"https://www.songba.vn/tinh-hinh-san-xuat-chart","document":"Biểu đồ 15 ngày gần nhất (trục ghi 'triệu KWh')","page":null,"extraction_method":"api_json","publication_date":null,"retrieved_at":"2026-12-04T09:21:46Z","raw_file":"data/raw/hydro/sba/chart/chart_YYYY-MM-DD.json"},
+{"source_id":"s_plants","url":"https://www.songba.vn/gioi-thieu/cac-nha-may","document":"Giới thiệu các nhà máy (thông số thiết kế)","page":null,"extraction_method":"html_parser","publication_date":null,"retrieved_at":"2026-12-04T09:21:46Z","raw_file":"data/raw/hydro/sba/pages/cac-nha-may.html"},
+{"source_id":"s_ar2025","url":"https://www.songba.vn/quan-he-co-dong/bao-cao-thuong-nien/1042-bao-cao-thuong-nien-nam-2025-annual-report-2025","document":"Báo cáo thường niên 2025 SBA (PDF Google Drive), dùng đối chiếu đơn vị/sản lượng thương phẩm","page":18,"extraction_method":"pdf_table","publication_date":"2026-03-24","retrieved_at":"2026-12-04T09:21:46Z","raw_file":"data/raw/hydro/sba/pages/ar2025.pdf"}
 ],
 "coverage":[
 {"plant_id":"sba-khe-dien","frequency":"day","first":"2011-01-01","last":"2026-12-03","n_obs":5813,"missing_periods":["2012-07-24","2015-02-19","2016-05-19"]},

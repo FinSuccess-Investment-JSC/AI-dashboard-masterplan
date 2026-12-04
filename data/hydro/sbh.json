@@ -4,7 +4,7 @@
  "tickers": [
   "SBH"
  ],
- "retrieved_at": "2026-12-04T04:09:49+00:00",
+ "retrieved_at": "2026-12-04T09:21:23+00:00",
  "last_data_date": "2026-12-03",
  "plants": [
   {
@@ -101915,7 +101915,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-04T04:09:49+00:00",
+   "retrieved_at": "2026-12-04T09:21:23+00:00",
    "raw_file": "data/raw/hydro/sbh/2026-12.html"
   },
   {
@@ -103945,7 +103945,7 @@
    "page": null,
    "extraction_method": "form_post",
    "publication_date": null,
-   "retrieved_at": "2026-12-04T04:09:47+00:00",
+   "retrieved_at": "2026-12-04T09:21:22+00:00",
    "raw_file": "data/raw/hydro/sbh/2026-11.html"
   },
   {
@@ -103955,7 +103955,7 @@
    "page": null,
    "extraction_method": "form_post",
    "publication_date": null,
-   "retrieved_at": "2026-12-04T04:09:49+00:00",
+   "retrieved_at": "2026-12-04T09:21:23+00:00",
    "raw_file": "data/raw/hydro/sbh/2026-12.html"
   }
  ],
