@@ -14,7 +14,7 @@ import urllib.request
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL = 'https://bank-dashboard-kappa-seven.vercel.app/data/cmd-data.js'
 OUT = os.path.join(ROOT, 'data', 'raw', 'public', 'cmd-prices.json')
-KEEP = ('hrc_shfe', 'rebar_shfe', 'brent_spot', 'wti_spot', 'bdi', 'bdti', 'bcti', 'sugar', 'hog', 'pangasius', 'pang_fry')
+KEEP = ('hrc_shfe', 'rebar_shfe', 'hrc_us', 'brent_spot', 'wti_spot', 'bdi', 'bdti', 'bcti', 'sugar', 'hog', 'pangasius', 'pang_fry')
 
 
 def main():

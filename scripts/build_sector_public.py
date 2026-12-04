@@ -518,7 +518,7 @@ def merge_wi(sector, blocks):
 CMD_FILE = ROOT / 'data/raw/public/cmd-prices.json'
 CMD_SINCE = '2016-01'  # lịch sử dài hơn chuỗi cũ nhưng không kéo trục chart về 1987
 CMD_MAP = {
-    'steel': {'hrc': 'hrc_shfe', 'rebar_cn': 'rebar_shfe'},
+    'steel': {'hrc': 'hrc_shfe', 'rebar_cn': 'rebar_shfe', 'hrc_us': 'hrc_us'},
     'shipping': {'brent': 'brent_spot', 'bdi': 'bdi', 'bdti': 'bdti', 'bcti': 'bcti'},
     'port': {'bdi': 'bdi'},
     'retail': {'sugar': 'sugar'},

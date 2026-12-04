@@ -44,6 +44,8 @@ const PICT = [
     {q: 'Hòa Phát bán bao nhiêu theo từng sản phẩm?', id: 'th-q-hpgvol', take: ['th-15']},
     {stage: 'out'},
     {q: 'Xuất khẩu và nhập khẩu sắt thép đang tăng hay giảm?', id: 'th-q-trade', take: ['th-30']},
+    // 04/12/2026: xuất khẩu sắt thép theo thị trường — app/steel-export.js dựng vào #th-xk-root khi tab con hiện.
+    {q: 'Xuất khẩu sắt thép đi những thị trường nào?', id: 'th-q-xkmkt', exp: true},
   ]},
   // 01/12/2026: bỏ câu 2.1 "Giá quặng sắt, than cốc, thép phế…" (th-16, trùng chart th-10 ở 1.2 Toàn ngành) cùng khâu Đầu vào;
   // th-16 nằm lại trong fold ẩn .of-rest (không xóa khỏi DOM). Sub-tab còn 2.1 Sản lượng · 2.2 Giá CB300.
@@ -284,6 +286,9 @@ function buildPicture() {
     let qn = 0;
     s.items.forEach(it => {
       if (it.raw) { const n = take(it.raw); if (n) p.append(n); return; }
+      if (it.exp) { const panel = el('section', 'pp-panel pp-q'); panel.id = it.id; qn++;
+        panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${i + 1}.${qn}</span><div><h3>${esc(it.q)}</h3></div></header>`;
+        const host = el('div', 'pp-main cn-root xk-root cl-wide-src'); host.id = 'th-xk-root'; panel.append(host); p.append(panel); xkHostEl = host; return; }
       if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `th-st-${s.k}-${f[0]}`; p.append(h); return; }
       if (it.link) { const [href, k, t, sub] = it.link; const a = el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sub)}</span>`); a.href = href; p.append(a); return; }
       const grid = el('div', 'pp-main th-grid'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
@@ -320,6 +325,7 @@ function open(key, sub, push) {
   if (key === 'mt14') setTimeout(finBuild, 30);
   if (key === 'mt2' && hit.s.k === 'china') setTimeout(cnBuild, 30);
   if (key === 'mt2' && hit.s.k === 'hrc') setTimeout(hrcBuild, 30);
+  if (key === 'mt2' && hit.s.k === 'all') setTimeout(xkBuild, 30);
 }
 // Dựng Tài chính ngành › 01 khi chỗ chứa đã hiện (đo đúng chiều rộng chart); mở thẳng ?sub=companies hoặc ?sub=valuation thì đợi tới khi bấm 01.
 let finHostEl = null;
@@ -367,6 +373,8 @@ function financePane() {
 // 03/12/2026: Thép Trung Quốc (tab con của Bức tranh ngành). Nội dung do app/steel-china.js dựng từ data/steel/china/china-steel.js khi tab con hiện.
 let cnHostEl = null;
 let hrcHostEl = null;
+let xkHostEl = null;
+const xkBuild = () => { if (xkHostEl && xkHostEl.offsetParent !== null) window.SteelExport?.build(xkHostEl); };
 const hrcBuild = () => { if (hrcHostEl && hrcHostEl.offsetParent !== null) window.SteelHRC?.build(hrcHostEl); };
 const cnBuild = () => { if (cnHostEl && cnHostEl.offsetParent !== null) window.SteelChina?.build(cnHostEl); };
 
@@ -382,6 +390,7 @@ function nav(finHost) {
     if (key === 'mt14') setTimeout(finBuild, 30);  // dựng khi tab và sub-tab 01 hiện để đo đúng chiều rộng chart
     if (key === 'mt2') setTimeout(cnBuild, 30);   // cnBuild tự bỏ qua khi tab con Thép Trung Quốc đang ẩn
     if (key === 'mt2') setTimeout(hrcBuild, 30);
+    if (key === 'mt2') setTimeout(xkBuild, 30);
     if (hash) { const u = new URL(location.href); u.searchParams.delete('sub'); /* đổi tab lớn: bỏ sub của tab trước */ u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
     return key;

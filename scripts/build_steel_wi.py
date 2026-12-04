@@ -66,6 +66,7 @@ def main():
     ind = contract['indicators']
     put('macro', ['macro_steel', 'us_hs_steel'], lambda r: build_macro(r, ind))
     put('commodity', ['commodity_steel'], lambda r: build_macro(r, ind))
+    put('export_markets', ['export_markets'], lambda r: build_macro(r, ind))  # XK sắt thép theo thị trường (04/12/2026)
     bundle = {'schema': 1, 'built_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'provider': 'WiMCP (Widata)',
               'contract': str(CONTRACT.relative_to(ROOT)), 'calls': status, 'blocks': blocks}
     text = json.dumps(bundle, ensure_ascii=False, separators=(',', ':'))
