@@ -213,6 +213,25 @@ def main():
         im = dict(series['gacc_imp']['pts'])
         series['gacc_net'] = {'series_id': 'calc:gacc_exp-gacc_imp', 'name': 'Xuất khẩu ròng thép thành phẩm', 'unit': 'triệu tấn', 'freq': 'M', 'source': GA, 'coverage': 'Toàn quốc',
                               'method': 'Xuất khẩu − nhập khẩu thép thành phẩm cùng tháng (khối lượng).', 'status': 'derived', 'pts': [(d, round(v - im[d], 4)) for d, v in series['gacc_exp']['pts'] if d in im], 'jf': series['gacc_exp'].get('jf', []), 'captured_at': ''}
+    # Bổ sung kỳ mới nhất từ nguồn công khai khi WiData chưa chạy (data/steel/china/public-supplement.json); số Wi cùng tháng luôn thắng.
+    sup = P('data', 'steel', 'china', 'public-supplement.json')
+    if os.path.exists(sup):
+        for it in json.load(open(sup, encoding='utf-8')).get('points', []):
+            s = series.get(it['key']) or old.get(it['key'])
+            if not s:
+                continue
+            series.setdefault(it['key'], s)
+            if it.get('copy_from'):
+                src = dict(series.get(it['copy_from'], {}).get('pts', []))
+                if it['date'] not in src:
+                    continue
+                val = round(src[it['date']], it.get('digits', 2))
+            else:
+                val = it['value']
+            if s['pts'] and it['date'] <= s['pts'][-1][0]:
+                continue
+            s['pts'] = list(s['pts']) + [[it['date'], val]]
+            s.setdefault('supplement', []).append({'date': it['date'], 'source': it['source'], 'url': it['url']})
     # Giữ chuỗi cũ khi lần này thiếu tệp gốc.
     for k, s in old.items():
         if k not in series:

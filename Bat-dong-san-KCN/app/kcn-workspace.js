@@ -289,7 +289,7 @@
   // Một card chart: tiêu đề · đơn vị/kỳ · công cụ (cảnh báo dữ liệu, nguồn, bảng, CSV) · chart · một dòng nhận định.
   // Dòng "Nguồn: …" hiện sẵn dưới mọi thẻ (quy tắc trang Điện, 26/11/2026): gộp mã nguồn của workbook thành tên tổ chức, link tới bản gần nhất.
   const SRC_ORG = [[/^CWDN$/, 'Ban quản lý các KCN Đồng Nai'], [/^(WEB_)?CW/, 'Cushman & Wakefield'], [/CBRE/, 'CBRE'], [/^VIETCAP/, 'Vietcap'], [/^SSI/, 'SSI Research'], [/^MFGHIST$/, 'Vietnam Briefing (số Bộ KH&ĐT)'],
-    [/^NSO/, 'Cục Thống kê'], [/^IDICO/, 'BCTN IDICO'], [/^VGC$/, 'Viglacera'], [/^SHINHAN$/, 'Shinhan Securities'], [/^HPADMIN$/, 'UBND Hải Phòng']];
+    [/^NSO/, 'Cục Thống kê'], [/^HSC/, 'HSC Research'], [/^IDICO/, 'BCTN IDICO'], [/^VGC$/, 'Viglacera'], [/^SHINHAN$/, 'Shinhan Securities'], [/^HPADMIN$/, 'UBND Hải Phòng']];
   function srcLine(o) {
     const ids = [...new Set((o.srcs || []).filter(Boolean))], by = new Map();
     ids.forEach(id => { const org = (SRC_ORG.find(([re]) => re.test(id)) || [])[1] || id, u = D && D.sources[id] && D.sources[id].url; if (!by.has(org) || u) by.set(org, u || by.get(org)); });
@@ -539,6 +539,48 @@
         `<td>${esc(MILE[x.mile][2])}</td><td class="kc-na">${src(x)}</td></tr>`).join('') || `<tr><td colspan="8">${opt.empty || 'Không có dự án trong bộ lọc.'}</td></tr>`) + '</tbody></table></div>';
   }
 
+
+  /* ===================== Số từ báo cáo HSC 01/12/2026 (D.hsc) =====================
+     Bằng chứng từng khối: data/kcn/evidence.json (status user_pdf, trang PDF). Không có giá mục tiêu, RNAV, dự phóng lợi nhuận (DASHBOARD_WORKFLOW §45).
+     Mọi số nhập từ build; chart/bảng chỉ đọc D.hsc, không tự tính. */
+  const HSC_SRC = ['HSC_IP_1226'];
+  // Dòng nguồn ghi đúng nguồn gốc HSC nêu dưới từng hình (o.orig): HSC chỉ đứng tên khi chính HSC tổng hợp/ước tính; số của bên khác ghi bên đó, HSC là nơi dẫn lại.
+  const hscCard = (o, h) => card({kind: 'document', cadence: 'quarterly', srcs: HSC_SRC, unit: o.unit || '', ...o,
+    srcHtml: `${o.orig} · dẫn lại trong <a href="${esc(D.sources.HSC_IP_1226.url)}" target="_blank" rel="noopener">báo cáo HSC 01/12/2026</a>, trang ${h.page}, ${o.fig}`});
+  function hscFdiProvince() {
+    const h = (D.hsc || {}).fdi_province; if (!h) return null;
+    const R = h.rows, nat = h.national, labels = R.map(r => r.name);
+    return hscCard({id: 'kcn-de-fdiprov', fig: 'Hình 7', orig: 'Cục Thống kê (NSO), HSC Research tổng hợp', title: 'FDI đăng ký theo tỉnh, 10T/2026', unit: `tỷ USD · vốn đăng ký gồm góp vốn cổ phần · cả nước ${nf(nat.total, 1)} (cấp mới ${nf(nat.new, 1)})`, height: 300,
+      legend: `<span><i style="background:${C.navy}"></i>Tổng vốn đăng ký</span><span><i style="background:${C.teal}"></i>Trong đó cấp mới</span>`,
+      table: () => ({head: ['Tỉnh/thành', 'Tổng vốn (tỷ USD)', 'Tỷ trọng cả nước (%)', 'Cấp mới (tỷ USD)', 'Dự án neo (tỷ USD)'], rows: R.map(r => [r.name, r.total, r.share, r.new, r.anchors])}),
+      draw: x => draw(x, combo({labels, horizontal: true, sets: [{label: 'Tổng vốn đăng ký', type: 'bar', color: C.navy, data: R.map(r => r.total), meta: R.map(r => ({period: '2026M10', src: 'HSC_IP_1226', extra: [`${nf(r.share, 1)}% cả nước`, `Dự án neo: ${r.anchors}`]}))},
+        {label: 'Trong đó cấp mới', type: 'bar', color: C.teal, data: R.map(r => r.new), meta: R.map(r => ({period: '2026M10', src: 'HSC_IP_1226'}))}], y: {unit: 'tỷ USD', fmt: v => nf(v, 1)}, labelsCfg: {show: true, fmt: v => nf(v, 1)}}))}, h);
+  }
+  function hscFdiFlow() {
+    const h = (D.hsc || {}).fdi_flow; if (!h) return null;
+    const est = h.years.map(y => y >= h.forecast_from), YL = h.years.map((y, i) => est[i] ? y + 'F' : String(y));
+    const meta = () => h.years.map((y, i) => ({period: String(y), src: 'HSC_IP_1226', extra: est[i] ? [`Dự phóng ${h.forecast_by}`] : ['Số thực tế (NSO, FIA)']}));
+    return hscCard({id: 'kcn-de-fdiflow', fig: 'Hình 11', orig: 'Số thực tế 2022–2025: Cục Thống kê (NSO), Cục Đầu tư nước ngoài (FIA, Bộ Tài chính) · dự phóng 2026–2028: HSC Macro', title: 'FDI đăng ký và thực hiện, 2022–2028F', unit: 'tỷ USD (cột) · thực hiện ÷ đăng ký % (đường, trục phải) · cột gạch chéo: dự phóng HSC Macro', height: 300,
+      legend: `<span><i style="background:${C.navy}"></i>Vốn đăng ký</span><span><i style="background:${C.teal}"></i>Vốn thực hiện</span><span><i style="background:${C.amber}"></i>Thực hiện ÷ đăng ký</span>`,
+      table: () => ({head: ['Năm', 'Vốn đăng ký (tỷ USD)', 'Vốn thực hiện (tỷ USD)', 'Thực hiện ÷ đăng ký (%)', 'Loại số'], rows: h.years.map((y, i) => [y, h.committed[i], h.implemented[i], h.ratio[i], est[i] ? 'Dự phóng' : 'Thực tế'])}),
+      draw: x => draw(x, combo({labels: YL, allTicks: true, sets: [{label: 'Vốn đăng ký', type: 'bar', color: C.navy, data: h.committed, est, meta: meta()}, {label: 'Vốn thực hiện', type: 'bar', color: C.teal, data: h.implemented, est, meta: meta()},
+        {label: 'Thực hiện ÷ đăng ký', type: 'line', axis: 'y2', color: C.amber, data: h.ratio, est, meta: meta()}], y: {unit: 'tỷ USD', fmt: v => nf(v, 1)}, y2: {unit: '%', zero: false, min: 40, max: 90, fmt: v => nf(v, 1)}}))}, h);
+  }
+  function hscTariff() {
+    const h = (D.hsc || {}).tariff; if (!h) return null;
+    const R = h.rows.slice().sort((a, b) => b.v - a.v);
+    return hscCard({id: 'kcn-de-tariff', fig: 'Hình 14', orig: 'USTR, Hải quan Mỹ (CBP), HSC Macro ước tính (20/11/2026)', title: 'Thuế hiệu dụng Mỹ theo nhóm hàng xuất khẩu của Việt Nam', unit: `% · ${h.regime}`, height: 300,
+      table: () => ({head: ['Nhóm hàng', 'Thuế hiệu dụng (%)', 'Tỷ trọng xuất khẩu sang Mỹ (%)'], rows: R.map(r => [r.k, r.v, r.share])}),
+      draw: x => draw(x, combo({labels: R.map(r => r.k), horizontal: true, sets: [{label: 'Thuế hiệu dụng', type: 'bar', color: C.plum, data: R.map(r => r.v), meta: R.map(r => ({period: '2026', src: 'HSC_IP_1226', extra: [`${nf(r.share, 1)}% xuất khẩu sang Mỹ`]}))}], y: {unit: '%', fmt: v => nf(v, 1)}, labelsCfg: {show: true, fmt: v => nf(v, 1) + '%'}}))}, h);
+  }
+  function hscEff() {
+    const h = (D.hsc || {}).peers, e = h && h.eff; if (!e) return null;
+    const R = e.rows.slice().sort((a, b) => b.v - a.v);
+    return hscCard({id: 'kcn-de-efftariff', fig: 'Hình 16', orig: 'USTR, HSC Macro ước tính (27/11/2026)', title: 'Thuế hiệu dụng Mỹ theo thuế công suất dư thừa đề xuất', unit: `% · ước tính của HSC Macro 27/11/2026, không phải số công bố`, height: 300,
+      table: () => ({head: ['Nền kinh tế', 'Thuế hiệu dụng (%)'], rows: R.map(r => [r.k, r.v])}),
+      draw: x => draw(x, combo({labels: R.map(r => r.k), horizontal: true, sets: [{label: 'Thuế hiệu dụng', type: 'bar', color: C.blue, data: R.map(r => r.v), meta: R.map(() => ({period: '2027', src: 'HSC_IP_1226', extra: ['Ước tính, không phải số công bố']}))}], y: {unit: '%', fmt: v => nf(v, 1)}, labelsCfg: {show: true, fmt: v => nf(v, 1) + '%'}}))}, {...h, page: e.page});
+  }
+
   /* ===================== 2. Nhu cầu & FDI ===================== */
   function renderDemand(box) {
     const fdiNew = D.fdi_snap.find(f => f.sector === 'FDI_MFG' && f.ctype === 'registered_new'), fdiAll = D.fdi_snap.find(f => f.sector === 'FDI_MFG' && f.ctype === 'registered_all' && f.period === '2026M9');
@@ -598,6 +640,12 @@
         draw: h => draw(h, combo({labels: CB.quarters.slice(3).map(QL), allTicks: true, sets: rgs.map(rg => ({label: `${REG[rg]} · 4 quý trượt`, type: 'line', color: RCOL[rg], data: roll(rg).slice(3), meta: CB.quarters.slice(3).map(p => ({period: p, extra: ['Tổng 4 quý liên tiếp đến quý này, số hóa xấp xỉ']}))})), y: {unit: 'ha'}}))}));
     }
     box.append(g1b);
+    // 04/12/2026 (người dùng gửi báo cáo HSC 01/12/2026): FDI theo tỉnh, đăng ký/thực hiện, khách thuê neo, thuế quan Mỹ, so với nước cạnh tranh.
+    if (D.hsc) {
+      box.append(section('2', 'FDI, khách thuê neo và thuế quan Mỹ', 'Vốn đăng ký lớn nhưng không toàn bộ là nhu cầu đất KCN: xem phần không tính TP.HCM, chế biến chế tạo và vốn thực hiện.'));
+      const gh = el('div', 'kc-grid kc-mk1'); [hscFdiProvince(), hscFdiFlow()].filter(Boolean).forEach(c => gh.append(c)); box.append(gh);
+      const gx = el('div', 'kc-grid kc-mk1'); [hscTariff(), hscEff()].filter(Boolean).forEach(c => gx.append(c)); box.append(gx);
+    }
 
     // 3. Chỉ báo bổ trợ (mở khi bấm): FDI chế biến chế tạo theo năm, IIP chế biến chế tạo.
     const fold = el('details', 'kc-fold'); fold.innerHTML = '<summary>Chỉ báo bổ trợ: FDI chế biến chế tạo, IIP</summary>';

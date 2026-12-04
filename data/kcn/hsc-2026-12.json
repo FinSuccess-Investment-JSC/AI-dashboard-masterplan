@@ -1,0 +1,468 @@
+{
+ "about": "Số liệu từ báo cáo HSC (01/12/2026), dùng cho các thẻ Nhu cầu & FDI, Nguồn cung, Quỹ đất. Mỗi khối có bằng chứng trích nguyên văn trong data/kcn/evidence.json (claim = ev). Không có giá mục tiêu, RNAV, dự phóng lợi nhuận.",
+ "source": "HSC_IP_1226",
+ "report": "HSC, Sector Brief – Real Estate Development (IPs), 01/12/2026",
+ "fdi_province": {
+  "period": "2026M10",
+  "unit": "tỷ USD",
+  "page": 5,
+  "ev": "hsc-fdi-prov",
+  "national": {
+   "total": 54.9,
+   "new": 30.7
+  },
+  "rows": [
+   {
+    "geo": "HCMC",
+    "name": "TP.HCM",
+    "total": 20.1,
+    "share": 36.7,
+    "new": 10.3,
+    "anchors": "AIC-KBC AI DC 2,1; TikTok logistics 1,0; Zhongce 0,5"
+   },
+   {
+    "geo": "Thai Nguyen",
+    "name": "Thái Nguyên",
+    "total": 8.0,
+    "share": 14.6,
+    "new": 5.8,
+    "anchors": "Samsung Electro-Mech. 3,0; POSCO Future M 0,28"
+   },
+   {
+    "geo": "Bac Ninh",
+    "name": "Bắc Ninh",
+    "total": 4.6,
+    "share": 8.3,
+    "new": 1.9,
+    "anchors": "Foxconn 1,0; Cooler Master 0,23; Amphenol 0,19"
+   },
+   {
+    "geo": "Ha Noi",
+    "name": "Hà Nội",
+    "total": 4.2,
+    "share": 7.6,
+    "new": 0.7,
+    "anchors": "Chủ yếu góp vốn cổ phần"
+   },
+   {
+    "geo": "Hai Phong",
+    "name": "Hải Phòng",
+    "total": 3.9,
+    "share": 7.2,
+    "new": 2.3,
+    "anchors": "LG Innotek 1,0; GE Vernova (HVDC); USI 0,12"
+   },
+   {
+    "geo": "Nghe An",
+    "name": "Nghệ An",
+    "total": 2.5,
+    "share": 4.5,
+    "new": 2.4,
+    "anchors": "Nhà máy điện LNG Quỳnh Lập"
+   }
+  ]
+ },
+ "fdi_ip": {
+  "period": "10T/2026 so 10T/2025",
+  "unit": "tỷ USD",
+  "page": 7,
+  "ev": "hsc-fdi-ip",
+  "rows": [
+   {
+    "k": "Tổng vốn đăng ký",
+    "prior": 31.5,
+    "cur": 54.9,
+    "gtext": "+74,0%"
+   },
+   {
+    "k": "Trong đó TP.HCM",
+    "prior": 4.8,
+    "cur": 20.1,
+    "gtext": "×4,2"
+   },
+   {
+    "k": "Vốn đăng ký không tính TP.HCM",
+    "prior": 26.7,
+    "cur": 34.7,
+    "gtext": "+30,2%"
+   },
+   {
+    "k": "Vốn đăng ký chế biến chế tạo",
+    "prior": 18.2,
+    "cur": 25.2,
+    "gtext": "+38%"
+   },
+   {
+    "k": "Trong đó cấp mới",
+    "prior": 8.0,
+    "cur": 14.6,
+    "gtext": "+83%"
+   },
+   {
+    "k": "Vốn thực hiện",
+    "prior": 21.3,
+    "cur": 24.1,
+    "gtext": "+13,1%"
+   }
+  ],
+  "note": "Không tính TP.HCM là cận dưới (địa giới TP.HCM mới gồm cả vành đai KCN Bình Dương, Bà Rịa-Vũng Tàu cũ); chế biến chế tạo là cận trên. Vốn đăng ký gồm góp vốn cổ phần."
+ },
+ "fdi_flow": {
+  "unit": "tỷ USD",
+  "page": 7,
+  "ev": "hsc-fdi-flow",
+  "years": [
+   2022,
+   2023,
+   2024,
+   2025,
+   2026,
+   2027,
+   2028
+  ],
+  "forecast_from": 2026,
+  "committed": [
+   27.7,
+   39.4,
+   38.2,
+   38.4,
+   61.4,
+   67.7,
+   72.3
+  ],
+  "implemented": [
+   22.4,
+   23.2,
+   25.4,
+   27.6,
+   31.4,
+   37.3,
+   42.6
+  ],
+  "ratio": [
+   80.8,
+   58.9,
+   66.4,
+   71.8,
+   51.1,
+   55.1,
+   59.0
+  ],
+  "forecast_by": "HSC Macro (20/11/2026)",
+  "scenarios": [
+   {
+    "k": "Thuận lợi (kịch bản cơ sở của HSC Macro)",
+    "rule": "Thỏa thuận thương mại giữ thuế ở 20%, phán quyết IP không bất lợi, vốn đăng ký được giải ngân đúng tiến độ",
+    "g": 18.6,
+    "v": 37.3
+   },
+   {
+    "k": "Bất lợi",
+    "rule": "Không có thỏa thuận, thuế đến 35% và/hoặc phán quyết IP bất lợi, nhà đầu tư giữ lại",
+    "g": 9.0,
+    "v": 34.2
+   }
+  ],
+  "scen_ev": "hsc-fdi-scen"
+ },
+ "anchors": {
+  "page": 8,
+  "ev": "hsc-anchors",
+  "rows": [
+   {
+    "tenant": "Samsung Electro-Mechanics",
+    "origin": "Hàn Quốc",
+    "loc": "Thái Nguyên (Yên Bình)",
+    "commit": "3,0 tỷ USD",
+    "product": "PCB, đế FCBGA"
+   },
+   {
+    "tenant": "LG Innotek",
+    "origin": "Hàn Quốc",
+    "loc": "Hải Phòng (Đình Vũ - Cát Hải)",
+    "commit": "1,0 tỷ USD; 32 ha",
+    "product": "Đế chip (sản xuất từ 3Q28)"
+   },
+   {
+    "tenant": "Foxconn (Fulian)",
+    "origin": "Đài Loan",
+    "loc": "Bắc Ninh (Quang Châu)",
+    "commit": "Bổ sung 1,0 tỷ USD",
+    "product": "Thiết bị truyền thông"
+   },
+   {
+    "tenant": "Luxshare-ICT",
+    "origin": "Trung Quốc",
+    "loc": "Bắc Ninh (KBC Quế Võ 2 mở rộng)",
+    "commit": "Bàn giao 50,8 ha",
+    "product": "Điện tử"
+   },
+   {
+    "tenant": "POSCO Future M",
+    "origin": "Hàn Quốc",
+    "loc": "Thái Nguyên (VGC Sông Công II)",
+    "commit": "0,28 tỷ USD; 37 ha",
+    "product": "Vật liệu anode pin"
+   },
+   {
+    "tenant": "Meiko",
+    "origin": "Nhật Bản",
+    "loc": "Phú Thọ",
+    "commit": "Trên 0,5 tỷ USD",
+    "product": "Chip cho AI và vũ trụ"
+   }
+  ]
+ },
+ "tariff": {
+  "page": 9,
+  "ev": "hsc-tariff",
+  "unit": "% thuế hiệu dụng Mỹ trên hàng xuất khẩu của Việt Nam",
+  "regime": "thuế \"lao động cưỡng bức\" hiệu lực từ 24/7/2026; chưa gồm thuế công suất dư thừa đang đề xuất",
+  "rows": [
+   {
+    "k": "Dệt may",
+    "v": 30.0,
+    "share": 9.2
+   },
+   {
+    "k": "Kim loại",
+    "v": 27.5,
+    "share": 2.1
+   },
+   {
+    "k": "Giày dép, mũ",
+    "v": 25.4,
+    "share": 5.2
+   },
+   {
+    "k": "Da",
+    "v": 23.9,
+    "share": 0.8
+   },
+   {
+    "k": "Nội thất, chiếu sáng",
+    "v": 18.3,
+    "share": 6.9
+   },
+   {
+    "k": "Nhựa, cao su",
+    "v": 15.5,
+    "share": 3.1
+   },
+   {
+    "k": "Máy móc, thiết bị điện",
+    "v": 3.6,
+    "share": 60.7
+   }
+  ],
+  "note": "Smartphone, laptop, máy tính, chip được miễn ở cả 60 nền kinh tế; HSC Macro ước 84,6% xuất khẩu máy móc và điện của Việt Nam sang Mỹ nằm ngoài mức thuế 12,5%. Tỷ trọng trong ngoặc là phần của nhóm hàng trong xuất khẩu sang Mỹ."
+ },
+ "peers": {
+  "page": 10,
+  "ev": "hsc-peers",
+  "cols": [
+   "Trung Quốc",
+   "Việt Nam",
+   "Thái Lan",
+   "Indonesia",
+   "Ấn Độ",
+   "Malaysia"
+  ],
+  "rows": [
+   {
+    "k": "Chi phí lao động (USD/năm, 2025)",
+    "v": [
+     "12.667",
+     "5.270",
+     "8.815",
+     "6.272",
+     "5.202",
+     "9.081"
+    ],
+    "src": "JETRO"
+   },
+   {
+    "k": "Giá điện kinh doanh (USD/kWh)",
+    "v": [
+     "0,12",
+     "0,08",
+     "0,12",
+     "0,06",
+     "0,11",
+     "0,14"
+    ],
+    "src": "GlobalPetrolPrices, 12/2025"
+   },
+   {
+    "k": "Giá đất công nghiệp (USD/m²)",
+    "v": [
+     "70–380",
+     "70–300",
+     "70–270",
+     "140–350",
+     "70–270",
+     "70–350"
+    ],
+    "src": "JETRO"
+   },
+   {
+    "k": "Thuế Mỹ đang áp (10/2026)",
+    "v": [
+     "37,5%",
+     "12,5%",
+     "12,5%",
+     "10%",
+     "10%",
+     "10%"
+    ],
+    "src": "USTR"
+   },
+   {
+    "k": "Thuế đề xuất Mục 301 công suất dư thừa",
+    "v": [
+     "20%",
+     "35% (20% nếu có thỏa thuận)",
+     "18%",
+     "18%",
+     "25%",
+     "18%"
+    ],
+    "src": "USTR 25/11/2026"
+   },
+   {
+    "k": "Nền kinh tế đối tác hàng hải",
+    "v": [
+     "94",
+     "48",
+     "38",
+     "28",
+     "n.a.",
+     "n.a."
+    ],
+    "src": "Ngân hàng Thế giới (LPI 2024)"
+   },
+   {
+    "k": "FTA có hiệu lực",
+    "v": [
+     "23",
+     "16",
+     "15",
+     "17",
+     "16",
+     "19"
+    ],
+    "src": "ADB ARIC"
+   }
+  ],
+  "eff": {
+   "ev": "hsc-eff",
+   "page": 10,
+   "unit": "% thuế hiệu dụng Mỹ ước tính theo thuế Mục 301 đề xuất",
+   "rows": [
+    {
+     "k": "Bangladesh",
+     "v": 33.1
+    },
+    {
+     "k": "Trung Quốc",
+     "v": 26.6
+    },
+    {
+     "k": "Campuchia",
+     "v": 24.7
+    },
+    {
+     "k": "Indonesia",
+     "v": 18.7
+    },
+    {
+     "k": "Việt Nam (20%, cơ sở)",
+     "v": 15.5
+    },
+    {
+     "k": "Việt Nam (35%, không thỏa thuận)",
+     "v": 23.2
+    },
+    {
+     "k": "Thái Lan",
+     "v": 11.7
+    },
+    {
+     "k": "Malaysia",
+     "v": 8.2
+    }
+   ],
+   "note": "Kịch bản cơ sở của HSC Macro áp mức thấp đề xuất cho mọi nền kinh tế, gồm 20% cho Việt Nam; kịch bản không thỏa thuận chỉ áp 35% cho Việt Nam. Ước tính của HSC Macro (27/11/2026), không phải số công bố."
+  }
+ },
+ "snapshot": {
+  "period": "2026Q3",
+  "page": 4,
+  "ev": "hsc-snap",
+  "rows": [
+   {
+    "region": "North",
+    "cbre_occ": 81.7,
+    "cbre_occ_yoy_pp": 3.5,
+    "cbre_rent": 144,
+    "cbre_rent_yoy": 0.8,
+    "cw_hi": "Hà Nội 100%",
+    "cw_lo": "Hải Phòng 55%"
+   },
+   {
+    "region": "South",
+    "cbre_occ": 86.3,
+    "cbre_occ_yoy_pp": null,
+    "cbre_rent": 185,
+    "cbre_rent_yoy": 1.5,
+    "cw_hi": "TP.HCM 85,1%",
+    "cw_lo": "Tây Ninh 60,9%"
+   }
+  ],
+  "note": "Lấp đầy cao nhất, thấp nhất theo tỉnh là của C&W; lấp đầy và giá thuê CBRE là thị trường cấp 1 nên khác phạm vi C&W (miền Bắc 65,0%, miền Nam 75,8%). CBRE miền Nam 86,3% đọc từ nhãn chart (Hình 3)."
+ },
+ "company": {
+  "page": 11,
+  "ev": "hsc-company",
+  "period": "9T/2026",
+  "rows": [
+   {
+    "t": "VGC",
+    "metric": "Bàn giao KCN 3Q/2026",
+    "v": "45 ha",
+    "note": "biên lợi nhuận gộp 74,9%"
+   },
+   {
+    "t": "IDC",
+    "metric": "Bàn giao KCN 3Q/2026",
+    "v": "18,5 ha",
+    "note": "doanh thu KCN 3Q/2026 gần giảm một nửa"
+   },
+   {
+    "t": "KBC",
+    "metric": "Bàn giao KCN 3Q/2026",
+    "v": "55,3 ha",
+    "note": "trong đó 50,8 ha tại Quế Võ mở rộng cho Luxshare; còn 170 ha backlog"
+   },
+   {
+    "t": "SIP",
+    "metric": "Bán trước 9T/2026",
+    "v": "48,0 ha",
+    "note": "đã bàn giao 46 ha"
+   },
+   {
+    "t": "IDC",
+    "metric": "Bán trước 9T/2026",
+    "v": "55 ha",
+    "note": "doanh thu chưa thực hiện 5,6 nghìn tỷ đồng"
+   },
+   {
+    "t": "SIP",
+    "metric": "Tiện ích trong doanh thu thuần 3Q/2026",
+    "v": "91,5%",
+    "note": "doanh thu chưa thực hiện dài hạn 14,6 nghìn tỷ đồng"
+   }
+  ],
+  "note": "Số công bố của doanh nghiệp, HSC tổng hợp; kỳ ghi theo từng dòng. Không kèm dự phóng lợi nhuận hay giá mục tiêu của HSC."
+ }
+}

@@ -248,5 +248,105 @@
   "quote": "Average asking rent reached VND 124,200/m²/month, up 0.3% QoQ and 2.3% YoY.",
   "status": "match",
   "note": "Đoạn kho xây sẵn (RBW) miền Nam."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-fdi-prov",
+  "value": "54.9",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "HCMC 20.1 36.7% 10.3 AIC-KBC AI DC 2.1; TikTok logistics 1.0; Zhongce 0.5 Thai Nguyen 8.0 14.6% 5.8 Samsung Electro-Mech. 3.0; POSCO Future M 0.28 Bac Ninh 4.6 8.3% 1.9 Foxconn 1.0; Cooler Master 0.23; Amphenol 0.19 Ha Noi 4.2 7.6% 0.7 Mostly share capital contribution Hai Phong 3.9 7.2% 2.3 LG Innotek 1.0; GE Vernova (HVDC); USI 0.12 Nghe An 2.5 4.5% 2.4 Quynh Lap LNG power plant Vietnam 54.9 100% 30.7",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 5. Hình 7 (NSO, HSC). Vốn đăng ký gồm góp vốn cổ phần."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-fdi-ip",
+  "value": "34.7",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "Total committed FDI (10M) 31.5 54.9 74.0% of which HCMC (10M) 4.8 20.1 4.2x Committed FDI excl. HCMC (10M) 26.7 34.7 30.2% Committed manufacturing FDI (10M) 18.2 25.2 38% of which newly committed (10M) 8.0 14.6 83% Implemented FDI (10M) 21.3 24.1 13.1%",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 7. Hình 10 (NSO, FIA, HSC)."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-fdi-flow",
+  "value": "61.4",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "27.7 39.4 38.2 38.4 61.4 67.7 72.3 22.4 23.2 25.4 27.6 31.4 37.3 42.6 80.8% 58.9% 66.4% 71.8% 51.1% 55.1% 59.0% 2022 2023 2024 2025 2026F 2027F 2028F Committed FDI (USDbn) Implemented FDI (USDbn), HSC Macro",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 7. Hình 11; nhãn cột đọc theo thứ tự năm 2022–2028F; 2025 khớp fdi_snap (đăng ký 38,4; thực hiện 27,6)."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-fdi-scen",
+  "value": "37.3",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "Benign (HSC Macro) Trade deal caps tariff at 20%; benign IP ruling; commitments realized on schedule 18.6% 37.3 Adverse No deal; up to 35% tariff and/or adverse IP ruling; investors hold back 9% 34.2",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 8. Hình 12; tăng trên vốn thực hiện FY26F 31,4 tỷ USD."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-anchors",
+  "value": "0.28",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "Samsung Electro- Mechanics Korea Thai Nguyen (Yen Binh) USD3.0bn PCBs, FCBGA substrates LG Innotek Korea Hai Phong (Dinh Vu-Cat Hai) USD1.0bn; 32 ha Chip substrates (output from 3Q28) Foxconn (Fulian) Taiwan Bac Ninh (Quang Chau) USD1.0bn added Communications equipment Luxshare-ICT China Bac Ninh (KBC Que Vo 2 Exp.) 50.8 ha handed over Electronics POSCO Future M Korea Thai Nguyen (VGC Song Cong II) USD0.28bn; 37 ha Battery anode materials Meiko Japan Phu Tho Over USD0.5bn Chips for AI and space",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 8. Hình 13 (báo cáo HSC, công bố của doanh nghiệp)."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-tariff",
+  "value": "60.7",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "30.0% 27.5% 25.4% 23.9% 18.3% 15.5% 3.6% Textiles (9.2% of US-bound exports) Metals (2.1% of US-bound exports) Footwear, headgear (5.2% of US-bound exports) Leather, hides (0.8% of US-bound exports) Furniture, lighting (6.9% of US-bound exports) Plastics, rubbers (3.1% of US-bound exports) Machinery, electricals (60.7% of US-bound exports)",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 9. Hình 14 (USTR, CBP, HSC Macro 20/11/2026). Giá trị gán theo thứ tự thanh; dệt may, giày dép, nội thất, nhựa-cao su, máy móc khớp văn bản báo cáo; kim loại 27,5% và da 23,9% suy từ thứ tự."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-peers",
+  "value": "5,270",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "Worker cost (USD/yr, 2025) 12,667 5,270 8,815 6,272 5,202 9,081 Business power (USD/kWh) 0.12 0.08 0.12 0.06 0.11 0.14 Industrial land (USD/sqm) 70-380 70-300 70-270 140-350 70-270 70-350 US tariff in force (Oct-26) 37.5% 12.5% 12.5% 10% 10% 10% Proposed S.301 overcapacity 20% 35% 18% 18% 25% 18% Maritime partner economies 94 48 38 28 n.a. n.a. FTAs in force 23 16 15 17 16 19",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 10. Hình 15 (JETRO, GlobalPetrolPrices, USTR, World Bank, ADB, HSC)."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-eff",
+  "value": "26.6",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "33.1% 26.6% 24.7% 18.7% 15.5% 23.2% 11.7% 8.2% Bangladesh China Cambodia Indonesia Vietnam (20%, base case) Vietnam (35%, no deal) Thailand Malaysia",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 10. Hình 16 (USTR, HSC Macro 27/11/2026). Văn bản báo cáo xác nhận Việt Nam 15,5% và 23,2%, Trung Quốc 26,6%, Indonesia 18,7%, Thái Lan 11,7%, Malaysia 8,2%."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-snap",
+  "value": "81.7",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "CBRE puts Northern tier-1 occupancy at 81.7% in 3Q26, up 3.5ppt y/y (Figures 2-3), well above C&W’s 65%. CBRE estimates tier-1 rents at USD144/sqm in the North and USD185/sqm in the South, up 0.8% and 1.5% y/y, respectively. Highest occupancy 100% Hanoi 85.1% HCMC Lowest occupancy 55% Hai Phong 60.9% Tay Ninh 86.3%",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 4. Hình 3, Hình 4 và văn bản trang 4-5."
+ },
+ {
+  "block": "kcn-hsc",
+  "claim": "hsc-company",
+  "value": "18.5",
+  "url": "https://www.hsc.com.vn/",
+  "opened_at": "2026-12-04",
+  "quote": "VGC led, with net profit up 46.0% y/y as 3Q26 IP handovers reached 45 ha at a 74.9% gross margin. IDC lagged ... on only 18.5 ha of 3Q26 handovers, although 55 ha of presales and VND5.6tn of unearned revenue support future deliveries. SIP ... 48.0 ha of presales ... 46 ha handed over; utilities 91.5% of 3Q26 net sales and long-term unearned revenue reached VND14.6tn. KBC ... 55.3 ha of handovers, mainly 50.8 ha at Que Vo Expansion to Luxshare",
+  "status": "user_pdf",
+  "note": "Báo cáo HSC \"IPs: 1Q27 tariff decision in focus; the North keeps its edge\" (Sector Brief, 01/12/2026), file PDF người dùng gửi 04/12/2026; không có bản công khai, url là trang chủ HSC nên không xác minh tự động được (status user_pdf). Tr. 11. Trang 11 và 14-15 (Figure 17, Company snapshots)."
  }
 ]

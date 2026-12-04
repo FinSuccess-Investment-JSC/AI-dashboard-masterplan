@@ -145,3 +145,39 @@ sync-github:
     - install -m 700 -d ~/.ssh && cp "$GITHUB_PUSH_KEY" ~/.ssh/gh && chmod 600 ~/.ssh/gh
     - ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
     - GIT_SSH_COMMAND="ssh -i ~/.ssh/gh -o IdentitiesOnly=yes" git push -q "$GITHUB_REPO_URL" "$CI_COMMIT_SHA:refs/heads/main"
+
+# ── GitLab Pages (pages.fisc.vn/finsuccess/AI-dashboard-masterplan/) ──────────
+# Đăng bản website ngành song song với GitHub Pages: lấy HEAD mới nhất của main (sau job refresh nếu có),
+# chép các file được git theo dõi, bỏ thư mục/tệp bắt đầu bằng "." hoặc "_" (như Jekyll của GitHub Pages).
+# Chỉ đăng khi commit khác bản đang chạy (deploy-sha.txt); FORCE_PAGES=true để ép.
+pages:
+  stage: deploy
+  image: alpine:3.20
+  before_script: []
+  timeout: 20m
+  needs:
+    - job: refresh
+      optional: true
+  rules:
+    - if: $JOB == "hydro"
+      when: never
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  allow_failure:
+    exit_codes: 3
+  variables:
+    GIT_DEPTH: "1"
+  script:
+    - apk add -q git curl
+    - git fetch -q --depth=1 origin "$CI_DEFAULT_BRANCH" && git checkout -q FETCH_HEAD
+    - |
+      SHA=$(git rev-parse HEAD)
+      LIVE=$(curl -fsS -m 20 "${CI_PAGES_URL%/}/deploy-sha.txt" 2>/dev/null || true)
+      if [ "$SHA" = "$LIVE" ] && [ "$FORCE_PAGES" != true ]; then echo "Pages đã là bản $SHA, bỏ qua."; exit 3; fi
+    - mkdir public
+    - git ls-files | grep -vE '(^|/)[._]' | tar -cf - -T - | tar -xf - -C public
+    - git rev-parse HEAD > public/deploy-sha.txt
+    - du -sh public && find public -type f | wc -l
+  pages: true
+  artifacts:
+    paths: [public]
+    expire_in: 2 days

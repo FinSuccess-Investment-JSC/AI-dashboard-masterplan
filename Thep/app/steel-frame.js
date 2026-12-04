@@ -34,14 +34,12 @@ const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
    mới nhất của các chuỗi vẽ trong sub-tab (giá theo ngày dd/mm/yyyy, số tháng Tm/yyyy), không lấy ngày build. Ô số spk-* do steel-dashboard.js điền. */
 const PICT = [
   {k: 'all', t: 'Toàn ngành', goal: 'Nguyên liệu → sản xuất khu vực → xuất nhập khẩu: nhịp chung của cả ngành thép.', asof: [['giá', ['iron_ore_cny', 'coke', 'scrap']], ['số tháng', ['crude_cn', 'steel_export', 'steel_import']]],
-   kpis: ['spk-ore', 'spk-exp', 'spk-pe'], flow: [['in', 'Đầu vào', 'Quặng sắt, than cốc, thép phế'], ['prod', 'Sản xuất', 'Thép thô khu vực, sản lượng theo sản phẩm'], ['out', 'Đầu ra', 'Xuất nhập khẩu sắt thép']], items: [
+   kpis: ['spk-ore', 'spk-exp', 'spk-pe'], flow: [['in', 'Đầu vào', 'Quặng sắt, than cốc, thép phế'], ['out', 'Đầu ra', 'Xuất nhập khẩu sắt thép']], items: [
     // 30/11/2026 (người dùng yêu cầu): bảng tăng trưởng so với cùng kỳ lên đầu sub-tab Toàn ngành.
     {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'th-q-heat', take: ['.fsv-heat']},
     {stage: 'in'},
     {q: 'Giá quặng sắt, than cốc, thép phế đang đi hướng nào?', id: 'th-q-input', take: ['th-10']},
-    {stage: 'prod'},
-    {q: 'Trung Quốc đang sản xuất nhiều hơn hay ít hơn?', id: 'th-q-crude', take: ['th-11']},
-    {q: 'Hòa Phát bán bao nhiêu theo từng sản phẩm?', id: 'th-q-hpgvol', take: ['th-15']},
+    // 04/12/2026 (người dùng yêu cầu): bỏ 1.3 Trung Quốc sản xuất (th-11) và 1.4 Hòa Phát bán theo sản phẩm (th-15) khỏi Toàn ngành; thẻ nằm lại trong fold ẩn .of-rest.
     {stage: 'out'},
     {q: 'Xuất khẩu và nhập khẩu sắt thép đang tăng hay giảm?', id: 'th-q-trade', take: ['th-30']},
     // 04/12/2026: xuất khẩu sắt thép theo thị trường — app/steel-export.js dựng vào #th-xk-root khi tab con hiện.

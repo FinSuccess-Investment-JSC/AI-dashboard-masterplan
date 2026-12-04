@@ -21,7 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = sorted(ROOT.glob('data/*/evidence.json'))
-STATUSES = {'match', 'mismatch', 'unreachable', 'not_found'}
+STATUSES = {'match', 'user_pdf', 'mismatch', 'unreachable', 'not_found'}
+# user_pdf = số lấy từ file PDF người dùng gửi (không có bản công khai): vẫn kiểm quote chứa số, nhưng --fetch bỏ qua vì url chỉ là trang chủ nhà phát hành.
 
 
 def digits(text):
@@ -44,7 +45,7 @@ def problems(entry):
             out.append('thiếu ' + k)
     if entry.get('status') not in STATUSES:
         out.append('status lạ: %s' % entry.get('status'))
-    if entry.get('status') == 'match':
+    if entry.get('status') in ('match', 'user_pdf'):
         quote = entry.get('quote') or ''
         if not quote:
             out.append('match nhưng không có quote')
