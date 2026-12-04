@@ -253,7 +253,7 @@ function activity(key) {
 const GROW = {};
 function gantt() {
   const c = mk({id: 'pb-all-31', q: 'Nhu cầu phân bón phát sinh vào những tháng nào trong năm?', cls: 'fo-wide', span: 12, src: `Gieo cấy, thu hoạch: ${SRC.nso} (biểu Sản xuất nông nghiệp đến ngày…); bón phân lúa ĐBSCL: ${SRC.q4043}; cà phê Tây Nguyên: kết quả mô hình ICM của Viện KHKT Nông Lâm nghiệp Tây Nguyên (<a href="https://b.vjst.vn/index.php/ban_b/article/download/202/194/773" target="_blank" rel="noopener">VJST</a>)`, noTable: true, kind: 'static', cadence: 'rare',
-    note: 'Khung gieo cấy và thu hoạch được suy ra từ các mốc công bố tiến độ của Cục Thống kê (tháng có tiến độ tăng từ 8% tổng vụ trở lên); tháng không có mốc công bố thì không hiển thị. “Miền Bắc” và “miền Nam” theo cách chia của Cục Thống kê, không đồng nhất với từng vùng kinh tế. Chỉ vẽ lịch bón phân khi có tài liệu kỹ thuật đã đối chiếu; không gán cường độ nhu cầu. Hàng chưa có tài liệu đối chiếu được ghi rõ.'});
+    note: 'Khung gieo cấy và thu hoạch được suy ra từ các mốc công bố tiến độ của Cục Thống kê (tháng có tiến độ tăng từ 8% tổng vụ trở lên); tháng không có mốc công bố thì không hiển thị. “Miền Bắc” và “miền Nam” theo cách chia của Cục Thống kê, không đồng nhất với từng vùng kinh tế. Chỉ vẽ lịch bón phân khi có tài liệu kỹ thuật đã đối chiếu; không gán cường độ nhu cầu. Vùng, cây trồng chưa có tiến độ hoặc tài liệu kỹ thuật đã đối chiếu thì không hiển thị.'});
   const A = {dx_s: activity('sow_dongxuan|mekong') || activity('sow_dongxuan|south') || activity('sow_dongxuan|all'), dx_h: activity('harv_dongxuan|mekong'), ht_s: activity('sow_hethu|mekong'), ht_h: activity('harv_hethu|mekong'), td_s: activity('sow_thudong|all'),
     n_x: activity('sow_dongxuan|north'), n_xh: activity('harv_dongxuan|north'), n_m: activity('sow_mua|north'), n_mh: activity('harv_mua|north')};
   const R = [  // vùng, cây, vụ, các lớp [loại, tháng[], nhãn, tooltip, pre?]
@@ -271,11 +271,11 @@ function gantt() {
   });
   const LAY = [['sow', 'Xuống giống'], ['lot', 'Bón lót'], ['thuc', 'Bón thúc'], ['harv', 'Thu hoạch']];
   const state = {reg: 'all', crop: 'all', on: new Set(LAY.map(x => x[0]))};
-  const regs = [...new Set(R.map(r => r[0]))], crops = [...new Set(R.map(r => r[1]))];
+  const regs = [...new Set(rows.filter(r => !r.noDoc).map(r => r.reg))], crops = [...new Set(rows.filter(r => !r.noDoc).map(r => r.crop))];
   const body = c.body; body.classList.add('fo-gantt');
   const today = new Date(), doy = (today - new Date(today.getFullYear(), 0, 0)) / 864e5;
   const draw = () => {
-    const rs = rows.filter(r => (state.reg === 'all' || r.reg === state.reg) && (state.crop === 'all' || r.crop === state.crop));
+    const rs = rows.filter(r => !r.noDoc && (state.reg === 'all' || r.reg === state.reg) && (state.crop === 'all' || r.crop === state.crop));
     let h = `<div class="fo-gf"><label>Vùng <select data-f="reg"><option value="all">Tất cả</option>${regs.map(r => `<option${state.reg === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label><label>Cây trồng <select data-f="crop"><option value="all">Tất cả</option>${crops.map(r => `<option${state.crop === r ? ' selected' : ''}>${esc(r)}</option>`).join('')}</select></label>`
       + `<span class="fo-chips">${LAY.map(([k, t]) => `<button type="button" class="fo-chip g-${k}" aria-pressed="${state.on.has(k)}" data-k="${k}"><i></i>${t}</button>`).join('')}</span></div>`;
     h += `<div class="fo-gt"><div class="fo-gh"><span class="fo-gl"></span><div class="fo-gm">${MN.map(m => `<span>${m}</span>`).join('')}</div></div>`;
@@ -290,16 +290,20 @@ function gantt() {
       b.addEventListener('mousemove', show); b.addEventListener('focus', show); b.addEventListener('mouseleave', () => { tip().hidden = true; }); b.addEventListener('blur', () => { tip().hidden = true; }); });
   };
   c.sub(`12 tháng · vạch dọc là ngày hôm nay · khung gieo cấy, thu hoạch suy ra từ mốc công bố ${Object.values(CP).length ? 'đến ' + (() => { const r = Object.values(CP).flat().sort((a, b) => a.y * 1e4 + a.m * 100 + a.d - b.y * 1e4 - b.m * 100 - b.d).at(-1); return r.d + '/' + r.m + '/' + r.y; })() : ''}`);
-  draw(); c.ins('Lúa Đông Xuân và Hè Thu ở ĐBSCL dùng quy trình 4043 (bón lót trước sạ, thúc 3 lần trong 42 ngày sau sạ): nhu cầu phân bón của vụ tập trung trong các tháng gieo cấy và 1–2 tháng sau đó. Các hàng khác chưa đối chiếu được tài liệu kỹ thuật.');
+  draw(); c.ins('Lúa Đông Xuân và Hè Thu ở ĐBSCL dùng quy trình 4043 (bón lót trước sạ, thúc 3 lần trong 42 ngày sau sạ): nhu cầu phân bón của vụ tập trung trong các tháng gieo cấy và 1–2 tháng sau đó. Cà phê Tây Nguyên theo khuyến cáo ICM; các vùng, cây khác chưa đối chiếu được tài liệu kỹ thuật nên chưa hiển thị.');
   return c;
 }
 function progress() {
   const c = mk({id: 'pb-all-32', q: 'Tiến độ gieo cấy vụ lúa hiện tại nhanh hay chậm hơn cùng kỳ?', span: 12, src: `${SRC.nso} · biểu Sản xuất nông nghiệp đến ngày… (lũy kế từ đầu vụ)`, kind: 'periodic', cadence: 'monthly',
-    note: 'Cục Thống kê công bố theo mốc hằng tháng (ngày 15 hoặc 20), không phải số tuần; các đường nối giữa mốc không phải số quan sát. Dải min–max và bình quân tính trên 5 năm trước tại cùng tháng mốc (cần tối thiểu 3 năm). Chưa có số kế hoạch vụ nên không tính tỷ lệ hoàn thành.'});
+    note: 'Cục Thống kê công bố theo mốc hằng tháng (ngày 15 hoặc 20), không phải số tuần; các đường nối giữa mốc không phải số quan sát. Dải min–max và bình quân tính trên 5 năm trước tại cùng tháng mốc (cần tối thiểu 3 năm).'});
   const seas = [['sow_dongxuan', 'Gieo cấy Đông Xuân'], ['sow_hethu', 'Gieo cấy Hè Thu'], ['sow_mua', 'Gieo cấy Mùa'], ['sow_thudong', 'Gieo cấy Thu Đông'], ['harv_dongxuan', 'Thu hoạch Đông Xuân'], ['harv_hethu', 'Thu hoạch Hè Thu'], ['harv_mua', 'Thu hoạch Mùa']];
   const regs = [['all', 'Theo số công bố chung'], ['north', 'Miền Bắc'], ['south', 'Miền Nam'], ['mekong', 'ĐBSCL']];
-  const st = {s: (snapshotArea() || {k: 'sow_mua|all'}).k.split('|')[0], r: 'all'};
-  const kp = el('div', 'fo-kpis fo-kpis4'); c.el.querySelector('.fo-seg-row').before(kp);
+  const nPts = k => { const v = CP[k]; if (!v) return 0; const y = Math.max(...v.map(r => r.y)); return v.filter(r => r.y === y).length; };
+  const seasOk = seas.filter(([k]) => nPts(k + '|all') >= 4 || regs.some(([r]) => nPts(k + '|' + r) >= 4));
+  seas.length = 0; seas.push(...seasOk);
+  const sa0 = snapshotArea(), want = sa0 && sa0.k.split('|')[0];
+  const st = {s: (seas.find(x => x[0] === want && nPts(x[0] + '|all') >= 4) || seas.sort((a, b) => nPts(b[0] + '|all') - nPts(a[0] + '|all'))[0] || [''])[0], r: 'all'};
+  const kp = el('div', 'fo-kpis fo-kpis3'); c.el.querySelector('.fo-seg-row').before(kp);
   const draw = () => {
     const v = CP[`${st.s}|${st.r}`]; const box = c.body;
     if (!v || v.length < 3) { c.spec = null; box.innerHTML = '<div class="data-gap fo-gapbox"><b>Chưa có số liệu cho lựa chọn này</b><p>Cục Thống kê không công bố tiến độ cho vùng, vụ đã chọn trong các biểu đã nạp.</p></div>'; kp.innerHTML = ''; c.ins(''); return; }
@@ -310,16 +314,21 @@ function progress() {
     const prev = mset.map(m => cur.find(r => r.m === m).prev), now = mset.map(m => cur.find(r => r.m === m).cur);
     const hist = mset.map(m => [1, 2, 3, 4, 5].map(i => get(yr - i, m)).filter(fin));
     const ok = hist.map(a => a.length >= 3), avg = hist.map((a, i) => ok[i] ? mean(a) : null), mn = hist.map((a, i) => ok[i] ? Math.min(...a) : null), mx = hist.map((a, i) => ok[i] ? Math.max(...a) : null);
-    c.chart({cats, h: 300, d: 0, unit: 'nghìn ha', aria: 'Tiến độ gieo cấy lũy kế', zero: true,
+    c.chart({cats, h: 300, d: 0, unit: 'nghìn ha', aria: 'Tiến độ gieo cấy lũy kế', zero: false,
       bands: [{n: 'Khoảng min–max 5 năm trước', c: '#7F8AA3', lo: mn, hi: mx, op: .18}],
       lines: [{n: `Bình quân 5 năm trước`, c: C.avg, v: avg, w: 1.6, dash: '5 4', dots: true}, {n: `Cùng kỳ năm ${yr - 1}`, c: C.prev, v: prev, w: 2, dots: true}, {n: `Vụ hiện tại (${yr})`, c: C.cur, v: now, w: 2.6, dots: true}]});
     const lr = cur.at(-1), i = cur.length - 1, a = avg.at(-1);
-    kp.innerHTML = [['Diện tích đã gieo/thu hoạch', nf(lr.cur, 1) + ' nghìn ha'], ['So cùng kỳ năm trước', `${sg(lr.cur - lr.prev, 1)} nghìn ha (${sg((lr.cur / lr.prev - 1) * 100)}%)`], ['Tỷ lệ hoàn thành kế hoạch vụ', 'chưa có số kế hoạch'], ['Mốc công bố mới nhất', `${lr.d}/${lr.m}/${lr.y}`]].map(([t, x]) => `<div class="fo-k4"><span>${t}</span><b>${x}</b></div>`).join('');
+    kp.innerHTML = [['Diện tích đã gieo/thu hoạch', nf(lr.cur, 1) + ' nghìn ha'], ['So cùng kỳ năm trước', `${sg(lr.cur - lr.prev, 1)} nghìn ha (${sg((lr.cur / lr.prev - 1) * 100)}%)`], ['Mốc công bố mới nhất', `${lr.d}/${lr.m}/${lr.y}`]].map(([t, x]) => `<div class="fo-k4"><span>${t}</span><b>${x}</b></div>`).join('');
     c.ins(`Đến ${lr.d}/${lr.m}/${lr.y}: ${nf(lr.cur, 1)} nghìn ha, ${sg((lr.cur / lr.prev - 1) * 100)}% so cùng kỳ năm trước` + (fin(a) ? `, ${sg((lr.cur / a - 1) * 100)}% so bình quân 5 năm trước (${nf(a, 1)} nghìn ha; dải ${nf(mn.at(-1), 1)} – ${nf(mx.at(-1), 1)}).` : '; chưa đủ 3 năm lịch sử cùng mốc để so với bình quân.'));
     c.sub(`nghìn ha, lũy kế từ đầu vụ · mốc mới nhất ${lr.d}/${lr.m}/${lr.y}`);
   };
-  c.seg(seas.map(x => x), st.s, v => { st.s = v; draw(); }, 'Vụ');
-  c.seg(regs, 'all', v => { st.r = v; draw(); }, 'Vùng');
+  const sg1 = c.seg(seas.map(x => x), st.s, v => { st.s = v; sync(); draw(); }, 'Vụ');
+  const sg2 = c.seg(regs, 'all', v => { st.r = v; draw(); }, 'Vùng');
+  function sync() {  // chỉ hiện vùng có đủ mốc cho vụ đang chọn
+    sg2.querySelectorAll('button').forEach(b => { b.hidden = nPts(`${st.s}|${b.dataset.v}`) < 4; });
+    if (nPts(`${st.s}|${st.r}`) < 4) { st.r = 'all'; sg2.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === 'all'))); }
+  }
+  sync();
   draw(); return c;
 }
 function heat() {

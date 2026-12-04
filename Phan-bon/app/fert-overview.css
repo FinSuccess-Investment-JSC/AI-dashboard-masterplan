@@ -102,3 +102,6 @@
 @media (prefers-reduced-motion:reduce){.fo-svg,.fo-gb,.fo-prb i,.fo-hr .c{animation:none;transition:none}}
 
 .fo-kpi .fb-spark{overflow:hidden;max-width:100%}.fo-kpi .fb-spark svg{width:100%;height:auto;max-height:38px}.fo-kpi .l{letter-spacing:.03em;text-transform:none}
+
+.fo-kpis3{grid-template-columns:repeat(3,minmax(0,1fr));margin:2px 0 6px}
+.fo-seg button[hidden]{display:none}
