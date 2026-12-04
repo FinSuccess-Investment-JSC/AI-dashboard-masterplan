@@ -116,3 +116,11 @@
 :root[data-theme="dark"] .pc-tl,:root[data-theme="dark"] .pc-ts,:root[data-theme="dark"] .pc-hl2{fill:#E8EAF0;stroke:#1B1E24}
 :root[data-theme="dark"] .pc-panel{fill:#20242B;stroke:#353B46}
 :root[data-theme="dark"] .pc-riv{stroke:#3F6E95}
+
+/* 04/12/2026: câu hỏi bị ẩn (thẻ không có dữ liệu ở cụm đang chọn) phải biến mất hẳn; bố cục gọn (compact-layout) xếp 2 cột nên
+   sơ đồ, thị phần/công suất và bảng so sánh luôn đủ rộng, hai khối nhỏ (công suất mới, lợi ích kinh tế) đứng cạnh nhau, đứng một mình thì rộng cả hàng. */
+html body .cl-qgrid>.pp-panel[hidden],html body .pp-panel[hidden]{display:none!important}
+html body .cl-qgrid:has(#cg-ov-corr){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html body #cg-ov-corr,html body #cg-ov-share,html body #cg-ov-cmp{grid-column:1/-1!important}
+html body #cg-ov-supply[hidden]~#cg-ov-expo,html body #cg-ov-supply:has(+ #cg-ov-expo[hidden]){grid-column:1/-1!important}
+@media (max-width:900px){.cl-qgrid:has(#cg-ov-corr){grid-template-columns:minmax(0,1fr)!important}}
