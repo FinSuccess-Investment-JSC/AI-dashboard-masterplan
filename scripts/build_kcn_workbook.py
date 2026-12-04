@@ -87,6 +87,7 @@ def qkey(p):
 
 SUPPLEMENT = ROOT / 'data/kcn/supplement.json'
 EVIDENCE = ROOT / 'data/kcn/evidence.json'
+HSC = ROOT / 'data/kcn/hsc-2026-12.json'
 KEYS = {'market': ('period', 'region'), 'province': ('period', 'province'), 'absorption': ('period', 'region', 'reporter', 'coverage', 'ptype'),
         'cbre': ('period', 'region'), 'rbf': ('period', 'region', 'segment'), 'reported': ('period', 'region', 'reporter', 'metric')}
 
@@ -106,8 +107,8 @@ def apply_supplement(tables, sources, qa, errors, checks):
     for r in sup.get('rows', []):
         rid, tbl, mode = r['id'], r['table'], r['mode']
         e = ev.get(rid)
-        if not e or e.get('status') != 'match':
-            errors.append(f'supplement {rid}: thiếu bằng chứng status=match trong {EVIDENCE.name}'); continue
+        if not e or e.get('status') not in ('match', 'user_pdf'):
+            errors.append(f'supplement {rid}: thiếu bằng chứng status=match/user_pdf trong {EVIDENCE.name}'); continue
         if r.get('src') not in sources:
             errors.append(f'supplement {rid}: Source_ID {r.get("src")} chưa khai báo'); continue
         if e['url'] != sources[r['src']].get('url'):
@@ -643,6 +644,17 @@ def main(argv):
     supplement = apply_supplement({'market': market, 'province': province, 'absorption': absorption, 'cbre': cbre, 'rbf': rbf, 'reported': reported},
                                   sources, qa, errors, checks)
 
+    # ---- Số từ báo cáo HSC (data/kcn/hsc-2026-12.json): mỗi khối phải có bằng chứng trích dẫn (status match/user_pdf) trong evidence.json.
+    hsc = None
+    if HSC.exists():
+        hsc = json.loads(HSC.read_text(encoding='utf-8'))
+        evd = {e['claim']: e for e in json.loads(EVIDENCE.read_text(encoding='utf-8'))}
+        need = [v['ev'] for v in hsc.values() if isinstance(v, dict) and v.get('ev')] + [v['scen_ev'] for v in hsc.values() if isinstance(v, dict) and v.get('scen_ev')] +                [v['eff']['ev'] for v in hsc.values() if isinstance(v, dict) and isinstance(v.get('eff'), dict)]
+        for cid in need:
+            if evd.get(cid, {}).get('status') not in ('match', 'user_pdf'):
+                errors.append(f'hsc: thiếu bằng chứng {cid} trong {EVIDENCE.name}')
+        checks.append({'name': 'Số báo cáo HSC có bằng chứng trích dẫn', 'ok': not any(e.startswith('hsc:') for e in errors), 'detail': f'{len(need)} khối'})
+
     check(not errors, 'Không có lỗi chuẩn hóa', '; '.join(errors[:5]))
     if errors:
         print('\n'.join(errors), file=sys.stderr)
@@ -663,7 +675,7 @@ def main(argv):
         'chart_data': chart_data, 'qa': qa, 'playbook': playbook, 'dictionary': dictionary,
         'landbank': landbank, 'company': company, 'lease': lease, 'lease_history': lease_history, 'coverage': coverage, 'guide': guide,
         'facts': facts, 'dup': {'by_table': dup, 'unmatched': len(unmatched)}, 'conflicts': conflicts, 'checks': checks,
-        'supplement': supplement, 'reported': reported,
+        'supplement': supplement, 'reported': reported, 'hsc': hsc,
     }
     body = json.dumps(data, ensure_ascii=False, separators=(',', ':'), default=str)
     OUT_JSON.write_text(json.dumps(data, ensure_ascii=False, indent=1, default=str) + '\n', encoding='utf-8', newline='\n')
