@@ -219,11 +219,12 @@ function build(host) {
   K = window.SteelChina?.kit; H = window.STEEL_HRC; if (!K || !H || !window.Chart) return;
   host.dataset.built = '1';
   const root = K.el('div', 'cn-wrap hrc-wrap'); host.append(root);
+  // 04/12/2026 (người dùng yêu cầu): sơ đồ 'HRC được tiêu thụ ở đâu?' lên đầu tab, trước KPI; bỏ mục 3.5.
+  { const top = K.el('div', 'cn-grid'); usesMap(top); root.append(top); }
   kpis(root);
   let g = K.section(root, 'hrc-31', '3.1', 'Cân đối cung cầu HRC'); vsaSales(g); hpgSales(g); K.drop(g);
   g = K.section(root, 'hrc-33', '3.3', 'Giá HRC và cạnh tranh với hàng nhập khẩu'); priceChart(g); K.drop(g);
   g = K.section(root, 'hrc-34', '3.4', 'Nhập khẩu HRC và dịch chuyển nguồn cung'); importCharts(g); netImports(g); mirrorChart(g); K.drop(g);
-  g = K.section(root, 'hrc-35', '3.5', 'Nhu cầu HRC từ các ngành hạ nguồn'); usesMap(g); K.drop(g);
   // Hàng lẻ: card cuối chiếm cả hàng.
   root.querySelectorAll('.cn-grid').forEach(gr => { let run = 0; [...gr.children].forEach(c => { if (c.matches('.cn-wide')) { if (run % 2) c.previousElementSibling?.classList.add('cn-wide'); run = 0; } else run++; });
     if (run % 2) [...gr.children].reverse().find(c => c.matches('.cn-card'))?.classList.add('cn-wide'); });

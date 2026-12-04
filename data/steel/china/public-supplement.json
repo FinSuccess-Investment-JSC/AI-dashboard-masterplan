@@ -1,0 +1,8 @@
+{
+  "about": "Bổ sung kỳ mới nhất từ nguồn công khai khi WiData (WiMCP) chưa chạy được. Build chỉ thêm điểm có tháng LỚN HƠN điểm cuối của chuỗi Wi; lần chạy WiData tiếp theo có số tháng đó thì số Wi thay thế, mục này tự bị bỏ qua. Người dùng yêu cầu lấy từ mạng ngày 04/12/2026.",
+  "points": [
+    {"key": "ws_world_crude", "date": "2026-10", "value": 142.4, "source": "worldsteel, thông cáo ngày 24/11/2026 (70 nước báo cáo)", "url": "https://worldsteel.org/media/press-releases/2026/october-2026-crude-steel-production/"},
+    {"key": "ws_cn_crude", "date": "2026-10", "copy_from": "cn_crude", "digits": 2, "source": "NBS (cùng nguồn worldsteel dùng cho Trung Quốc); đối chiếu thông cáo worldsteel T10: Trung Quốc 70,8 triệu tấn", "url": "https://worldsteel.org/media/press-releases/2026/october-2026-crude-steel-production/"},
+    {"key": "ws_cn_pig", "date": "2026-10", "copy_from": "cn_pig", "digits": 2, "source": "NBS (cùng nguồn worldsteel dùng cho Trung Quốc)", "url": "https://www.stats.gov.cn/english/"}
+  ]
+}
