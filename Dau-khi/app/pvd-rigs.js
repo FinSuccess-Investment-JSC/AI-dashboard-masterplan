@@ -2,7 +2,7 @@
    Dữ liệu: data/pvd-rigs.js (scripts/build_pvd_rigs.py ← data/pvd-rigs/*.json). Bốn thẻ dựng bằng mount(host), oil-frame.js gọi:
      01 Gantt lịch hợp đồng (HTML, zoom Năm/Quý/Tháng, đường Hôm nay, bộ lọc, sắp xếp theo tên hoặc hạn hợp đồng)
      02 Tỷ lệ công suất đã có hợp đồng (Chart.js cột chồng theo quý; số ngày giàn / số giàn bình quân / tỷ lệ)
-     03 Giá thuê giàn khoan (thị trường PSI số hóa, PVD theo CTCK, hướng dẫn, dự báo)   04 Hiệu suất sử dụng giàn khoan (điểm theo kỳ, không nối)
+     03 Giá thuê giàn khoan (thị trường PSI số hóa, PVD theo CTCK)   04 Hiệu suất sử dụng giàn khoan (điểm theo kỳ, không nối)
    Không có dữ liệu thì để trống; mỗi thanh có nguồn, trang, ngày công bố; quyền chọn và kỳ vọng không tính vào hợp đồng chắc chắn. */
 (() => {
 'use strict';
@@ -244,13 +244,9 @@ function priceCard(card) {
     mk('mkt', 'Thị trường · PSI, Bloomberg (số ước đọc từ biểu đồ)', '#6B7692', {abs: MON.map(m => mval[m] ?? null), w: 2.4}),
     mk('sp', 'S&P Global · tự nâng cao cấp, bình quân 2025', '#9AA3B8', {abs: yr('2025', sp25?.day_rate_usd), w: 2, dash: [2, 4]}),
     mk('pvd25', 'PVD · bình quân JU 2025 (VNDirect 15/06/2026, số thực tế ước tính)', '#2E2A7A', {abs: yr('2025', ops('2025')?.average_day_rate_usd), w: 3.2}),
-    mk('f26', 'PVD · VNDirect dự báo 2026', '#6A5CC4', {abs: yr('2026', ops('2026F')?.average_day_rate_usd), w: 3, dash: [6, 4]}),
-    mk('f27', 'PVD · VNDirect dự báo 2027', '#6A5CC4', {abs: yr('2027', ops('2027F')?.average_day_rate_usd), w: 3, dash: [6, 4]}),
-    mk('lo', 'Khoảng 88–90 nghìn USD/ngày (BSC, PSI)', '#1B9A98', {abs: MON.map(m => m >= '2026-01' && m <= '2027-12' ? 88000 : null), w: 1.2, dash: [3, 3], band: true}),
-    mk('hi', '', '#1B9A98', {abs: MON.map(m => m >= '2026-01' && m <= '2027-12' ? 90000 : null), w: 1.2, dash: [3, 3], hide: true}),
   ];
   const yoyOf = s => { if (s.id === 'mkt') return MON.map((m, i) => { const a = s.abs[i], b = s.abs[MON.indexOf(`${+m.slice(0, 4) - 1}-${m.slice(5)}`)]; return a != null && b ? (a / b - 1) * 100 : null; });
-    if (s.id === 'f26') return yr('2026', (ops('2026F').average_day_rate_usd / ops('2025').average_day_rate_usd - 1) * 100); if (s.id === 'f27') return yr('2027', (ops('2027F').average_day_rate_usd / ops('2026F').average_day_rate_usd - 1) * 100); return null; };
+    return null; };
   const chart = new Chart($('canvas', card), {type: 'line', data: {labels: MON.map(lab), datasets: SER.map(s => ({label: s.label, data: s.abs, borderColor: s.color, backgroundColor: s.color, borderWidth: s.w, borderDash: s.dash || [], pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: false, hidden: false}))},
     options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, animation: {duration: 250}, plugins: {legend: {display: false}, tooltip: {filter: i => i.parsed.y != null && SER[i.datasetIndex].label, callbacks: {
       title: items => { const m = MON[items[0].dataIndex]; return `${m.slice(5)}/${m.slice(0, 4)}`; },
@@ -262,13 +258,12 @@ function priceCard(card) {
   function draw() {
     const yoy = S.mode === 'yoy';
     SER.forEach((s, i) => { const d = chart.data.datasets[i]; const data = yoy ? yoyOf(s) : s.abs; d.data = data || MON.map(() => null); d.hidden = S.off.has(s.id) || (yoy && !data); });
-    const ds = chart.data.datasets, band = SER.findIndex(s => s.id === 'lo'); ds[band].fill = !yoy && !S.off.has('lo') ? band + 1 : false; ds[band].backgroundColor = hexA('#1B9A98', .12); ds[band + 1].hidden = ds[band].hidden;
     const sc = chart.options.scales.y; sc.title.text = yoy ? 'So cùng kỳ (%)' : 'USD/ngày'; sc.ticks.callback = v => yoy ? nf(v, 0) + '%' : nf(v); sc.beginAtZero = false;
     chart.update();
-    sub.textContent = yoy ? 'tăng trưởng so cùng kỳ năm trước · thị trường theo tháng; dự báo PVD là tăng trưởng giữa các năm' : 'USD/ngày · tháng 11/2022 đến 10/2026 là chuỗi thị trường theo tháng; giá thuê của PVD chỉ có bình quân năm do CTCK tính, không có số theo quý';
+    sub.textContent = yoy ? 'tăng trưởng so cùng kỳ năm trước · thị trường theo tháng' : 'USD/ngày · tháng 11/2022 đến 10/2026 là chuỗi thị trường theo tháng; giá thuê của PVD chỉ có bình quân năm do CTCK tính, không có số theo quý';
     lg.innerHTML = '';
     SER.filter(s => s.label).forEach(s => { if (yoy && !yoyOf(s)) return; const b = el('button', S.off.has(s.id) ? 'off' : '', `<i style="background:${s.color}"></i>${esc(s.label)}`); b.type = 'button'; b.addEventListener('click', () => { S.off.has(s.id) ? S.off.delete(s.id) : S.off.add(s.id); draw(); }); lg.append(b); });
-    note.textContent = 'Hướng dẫn 88–90 nghìn USD/ngày là số BSC trích buổi analyst meeting, PSI nêu cùng khoảng; chưa có văn bản của PVD. PVD không công bố giá thuê từng giàn hay từng quý.';
+    note.textContent = 'PVD không công bố giá thuê từng giàn hay từng quý; số của PVD là bình quân năm do CTCK tính.';
   }
   draw();
 }
@@ -285,14 +280,13 @@ function utilCard(card) {
   const pt = (m, v) => MON.map(x => x === m ? v : null);
   const opQ = P.ops.filter(o => o.frequency === 'quarterly' && o.commercial_utilization_pct != null);
   const company = MON.map(() => null); opQ.forEach(o => { const i = MON.indexOf(qMid(o.period)); if (i >= 0) company[i] = o.commercial_utilization_pct; });
-  const fy = P.ops.find(o => o.period === '2025' && o.commercial_utilization_pct != null), f26 = P.ops.find(o => o.period === '2026F'), f27 = P.ops.find(o => o.period === '2027F');
+  const fy = P.ops.find(o => o.period === '2025' && o.commercial_utilization_pct != null);
   const seaS = P.market.find(m => m.geographic_coverage === 'Đông Nam Á' && m.utilization_pct);
   const vis = P.ops.find(o => o.period === '2023-1H2026');
   const SER = [
     {id: 'mkt', label: 'Thị trường · PSI, Bloomberg (số ước đọc từ biểu đồ)', color: '#6B7692', data: MON.map(m => mkt[m] ?? null), line: true, w: 2.2},
     {id: 'co', label: 'PVD · giàn tự nâng sở hữu, theo quý (PVD, VNDirect 15/06/2026)', color: '#2E2A7A', data: company, point: 'circle'},
     {id: 'fy', label: 'PVD · bình quân năm 2025 (VNDirect 15/06/2026)', color: '#2E2A7A', data: pt('2025-07', fy?.commercial_utilization_pct), point: 'rectRot'},
-    {id: 'fc', label: 'PVD · VNDirect dự báo 2026, 2027', color: '#6A5CC4', data: MON.map(m => m === '2026-07' ? f26?.commercial_utilization_pct : m === '2027-07' ? f27?.commercial_utilization_pct : null), point: 'triangle', hollow: true},
     {id: 'sea', label: 'Đông Nam Á · S&P Global (≈89%)', color: '#1B9A98', data: pt('2026-11', seaS?.utilization_pct), point: 'rect'},
   ];
   const chart = new Chart($('canvas', card), {type: 'line', data: {labels: MON.map(lab), datasets: SER.map(s => ({label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.hollow ? '#fff' : s.color, borderWidth: s.w || 0, showLine: !!s.line, pointStyle: s.point || 'circle', pointRadius: s.line ? 0 : 6, pointHoverRadius: s.line ? 4 : 8, pointBorderWidth: 2, tension: 0, spanGaps: false, yAxisID: 'y'}))
