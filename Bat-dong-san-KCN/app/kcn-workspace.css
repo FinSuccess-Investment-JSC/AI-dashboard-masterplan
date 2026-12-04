@@ -111,3 +111,30 @@
 :root[data-theme=dark] .kc-lsh{background:transparent;border-color:#2a3152}
 :root[data-theme=dark] .kc-lscov tr.kc-lsr-on td,:root[data-theme=dark] .kc-lscov tr.kc-lsr:hover td,:root[data-theme=dark] .kc-lscov tr.kc-lsc td{background:rgba(143,155,255,.08)}
 @media (max-width:760px){[data-block-id="kcn-lb-lease"] .kc-ctl label{flex:1 1 100%;min-width:0}[data-block-id="kcn-lb-lease"] .kc-ctl select{flex:1;min-width:0;width:100%;max-width:none}.kc-lsy,.kc-lscov{min-width:0}.kc-lsy thead,.kc-lscov thead{display:none}.kc-lsy tr,.kc-lscov tr{display:block;padding:6px 0;border-bottom:1px solid #e3e7f0}.kc-lsy td,.kc-lscov td{display:block;border:0;padding:3px 8px;text-align:left!important;white-space:normal!important}.kc-lsy td::before,.kc-lscov td::before{content:attr(data-th);display:block;font-weight:600;color:#5a6682;font-size:11px;text-transform:uppercase;letter-spacing:.03em}.kc-lscov tr.kc-lsc td:first-child{padding-left:8px}.kc-lscov tr.kc-lsc{margin-left:12px;border-left:2px solid #d9def4}}
+/* 04/12/2026 · tab 04 Giá thuê (kcn-rent.js): nhóm nút, ghi chú, heatmap exposure */
+.kc-ctl .kr-grp{display:inline-flex;gap:4px;flex-wrap:wrap}
+.kc-ctl .kr-grp button:disabled{opacity:.45;cursor:not-allowed}
+.kc-ctl .kr-sel{display:flex;gap:6px;align-items:center}
+.kc-legend .kr-note{color:#7a8399;font-size:11.5px}
+.kr-empty{display:flex;align-items:center;justify-content:center;height:100%;min-height:120px;text-align:center;margin:0;padding:8px}
+.kc-mk2>.kc-card .kc-plot{height:330px}
+.kr-ygrid{max-height:330px;overflow:auto}
+.kr-ygrid th,.kr-ygrid td{white-space:nowrap}.kr-ygrid .kr-na small{display:block;color:#7a8399;font-weight:500;font-size:11px;white-space:normal;max-width:240px}
+.kr-ygrid .kr-na b{color:#9aa3b5}.kr-ygrid .kr-ok b{color:#1D2678}
+.kr-hm-wrap{overflow:auto;max-width:100%;-webkit-overflow-scrolling:touch;max-height:560px}
+.kr-hm{border-collapse:separate;border-spacing:0;min-width:100%}
+.kr-hm th,.kr-hm td{padding:6px 10px;text-align:center;white-space:nowrap;border-bottom:1px solid #eef0f6}
+.kr-hm thead th{position:sticky;top:0;z-index:3;background:#fff;font-weight:700;color:#1D2678}
+.kr-hm thead th small{display:block;font-weight:500;font-size:11px;color:#7a8399}
+.kr-hm tbody th{position:sticky;left:0;z-index:2;background:#fff;text-align:left;font-weight:600;color:#1D2678;border-right:1px solid #e3e7f0}
+.kr-hm thead .kr-corner{left:0;z-index:4;text-align:left}
+.kr-hm .kr-yoyrow th{font-weight:500;font-size:12px;color:#5a6682}
+.kr-hm .kr-yoyrow td{font-size:12px;color:#303540}.kr-hm .kr-na{color:#b0b7c6}
+.kr-hm .kr-cell{cursor:pointer;font-weight:700;transition:filter .15s}.kr-hm .kr-cell:hover,.kr-hm .kr-cell:focus{filter:brightness(.93);outline:2px solid #FFD45D;outline-offset:-2px}
+.kr-hm .kr-nv{background:#f3f5fa;color:#9aa3b5}.kr-hm .kr-empty-c{background:transparent}
+.kr-hm .kr-hl{box-shadow:inset 0 2px 0 #FFD45D}
+.kr-defs{display:flex;flex-direction:column;gap:2px;margin:8px 2px 0;font-size:11.5px;color:#7a8399}
+.kr-tip{position:absolute;z-index:60;background:#1D2678;color:#fff;border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.45;box-shadow:0 6px 24px rgba(20,28,80,.25);pointer-events:none}
+.kr-tip ul{margin:4px 0 6px;padding-left:16px}.kr-tip[hidden]{display:none}
+@media (max-width:860px){.kc-mk2>.kc-card .kc-plot{height:300px}.kr-hm th,.kr-hm td{padding:6px 8px}}
+.kr-hm.kc-t tbody tr:nth-child(n) td.kr-cell{background:var(--b,transparent)!important}.kr-hm.kc-t tbody tr:nth-child(n) td.kr-nv{background:#f3f5fa!important}
