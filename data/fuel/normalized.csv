@@ -127,14 +127,14 @@ volumes,2020,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa c
 volumes,2020,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2021,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2021,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2021,OIL,sales_total,all,3154.0,nghìn m³,Theo thông cáo PVOIL,https://www.pvoil.com.vn/thong-cao-bao-chi-7,,reported,Đơn vị đúng nguyên văn nguồn; chưa xác minh ngày đăng,1
+volumes,2021,OIL,sales_total,all,3132.0,nghìn m³,Theo thông cáo PVOIL,https://www.pvoil.com.vn/thong-cao-bao-chi-7,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc; thay số cũ 3154",1
 volumes,2021,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2021,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2021,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,PLX,sales_domestic,all,8420000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2021,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2021,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2021,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2021,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,PLX,sales_retail,all,4990000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2021,PLX,sales_total,all,12400000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2021,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2022,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2022,OIL,retail_share,all,26.1,%,Toàn Tổng công ty; tỷ trọng bán lẻ theo nguồn,https://pvoil.com.vn/media/5/tai-lieu-dhdcd-thuong-nien-2023-cua-pvoil.pdf#page=46,,reported,Tài liệu ĐHĐCĐ 2023; bản chụp không kiểm được,1
@@ -144,23 +144,23 @@ volumes,2022,OIL,sales_total,all,4048.0,nghìn m³,Theo thông cáo PVOIL,https:
 volumes,2022,OIL,sales_total,all,4.048,triệu m³/tấn,Toàn Tổng công ty; tỷ trọng bán lẻ theo nguồn,https://pvoil.com.vn/media/5/tai-lieu-dhdcd-thuong-nien-2023-cua-pvoil.pdf#page=46,,reported,Tài liệu ĐHĐCĐ 2023; bản chụp không kiểm được,1
 volumes,2022,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2022,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2022,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,sales_domestic,all,10400000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2022,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2022,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2022,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2022,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,sales_total,all,13855617.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2022,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2023,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2023,OIL,retail_share,all,25.4,%,Tỷ trọng tổng sản lượng kinh doanh,https://www.pvoil.com.vn/tong-giam-doc-le-manh-hung-khao-sat-thuc-te-thuc-day-dich-chuyen-mo-hinh-kinh-doanh-trong-he-thong-phan-phoi-cua-pvoil-nham-nang-cao-san-luong-thi-phan-va-hieu-qua-kinh-doanh,,official_estimate,,1
+volumes,2023,OIL,retail_share,all,24.5,%,Tỷ trọng tổng sản lượng kinh doanh,https://www.pvoil.com.vn/tong-giam-doc-le-manh-hung-khao-sat-thuc-te-thuc-day-dich-chuyen-mo-hinh-kinh-doanh-trong-he-thong-phan-phoi-cua-pvoil-nham-nang-cao-san-luong-thi-phan-va-hieu-qua-kinh-doanh,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc; thay số cũ 25.4",1
 volumes,2023,OIL,sales_retail,all,1.05,triệu m³,Toàn hệ thống,https://www.pvoil.com.vn/tong-giam-doc-le-manh-hung-khao-sat-thuc-te-thuc-day-dich-chuyen-mo-hinh-kinh-doanh-trong-he-thong-phan-phoi-cua-pvoil-nham-nang-cao-san-luong-thi-phan-va-hieu-qua-kinh-doanh,,official_estimate,Ước năm 2023,1
-volumes,2023,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,OIL,sales_total,all,5.242,triệu m³/tấn,Toàn hệ thống,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2023,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2023,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2023,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,PLX,sales_domestic,all,10300000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2023,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2023,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2023,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
-volumes,2023,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,PLX,sales_reexport_transit,all,301347.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,PLX,sales_retail,all,7018214.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,PLX,sales_total,all,14395011.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
 volumes,2023,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2024,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
 volumes,2024,OIL,retail_share,all,25.8,%,Theo tỷ trọng bán lẻ công bố,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf,2026-03-31,reported,Không nhân tổng sản lượng khi chưa rõ mẫu số,1
