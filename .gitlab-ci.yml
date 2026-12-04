@@ -66,6 +66,8 @@ refresh:
       if ! git diff --quiet -- 'data/*-public-data.js' data/daily-data.js data/rubber-data.js data/agri-data.js data/power-financials.js data/kcn-financials.js data/construction-financials.js data/telecom-financials.js data/telecom-benchmarks.js data/oil-financials.js data/re-financials.js data/aviation-data.js data/aviation-financials.js; then
         python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
       fi
+    # Dựng lại các file đọc dữ liệu vĩ mô vừa cập nhật (xd-policy đọc construction-public-data.json)
+    - python scripts/build_construction_policy.py
     - python -m unittest discover -s tests
     - node tests/data-math.test.cjs
     - node tests/financial-comparison.test.cjs
