@@ -1,0 +1,33 @@
+{
+ "note": "Số chép tay từ nguồn đã mở nguyên văn (xem evidence_quote); không nội suy.",
+ "observations": [
+  {
+   "series_id": "channel_vdsc_2023",
+   "indicator_name": "Cơ cấu thị trường dược theo kênh, giá trị (VDSC)",
+   "period": "2023",
+   "frequency": "annual",
+   "unit": "% giá trị",
+   "data_definition": "ETC: kênh bệnh viện (thuốc đấu thầu, BHYT); OTC: kênh nhà thuốc bán lẻ. Kênh bệnh viện không đồng nghĩa hoàn toàn thuốc kê đơn; nhà thuốc không đồng nghĩa hoàn toàn thuốc không kê đơn",
+   "geographic_scope": "Việt Nam",
+   "source_url": "https://www.imexpharm.com/Data/Sites/1/media/ir/analyst%20report/vdsc_nganh-duoc_01jan2024_vie.pdf",
+   "source_document": "VDSC, Báo cáo ngành dược 01/2024",
+   "publication_date": "2024-01",
+   "data_status": "estimate",
+   "evidence_quote": "chiếm 40% (+4 pps YoY) quy mô thị trường",
+   "opened_at": "2026-10-12",
+   "parts": [
+    [
+     "Bệnh viện (ETC)",
+     40.0,
+     "3,4 tỷ USD"
+    ],
+    [
+     "Nhà thuốc (OTC)",
+     60.0,
+     "5,1 tỷ USD"
+    ]
+   ],
+   "last_updated": "2026-12-03"
+  }
+ ]
+}

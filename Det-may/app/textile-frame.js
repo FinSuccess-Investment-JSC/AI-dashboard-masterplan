@@ -39,8 +39,9 @@ const legalLast = () => { const now = new Date().toISOString().slice(0, 10);
 const asofText = parts => parts.filter(p => p[1]).map(p => `${p[0]} ${p[1]}`).join(' · ');
 /* ---------- Tổng quan ngành: .ov-nav 00 · 01 · 02 ---------- */
 const OV = [
-  {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Xơ → sợi → dệt nhuộm → may → nhãn hàng', take: ['.research-roadmap', 'dm-01']},
-  {k: 'chain', n: '01', t: 'Chuỗi giá trị', d: 'Dòng tiền qua từng khâu', take: ['.fsv-flow']},
+  // 02/12/2026: 0.1 chuỗi giá trị · 0.2 xuất nhập khẩu · 0.3 doanh nghiệp niêm yết · 0.4 mô hình may mặc (textile-overview.js);
+  // bỏ 3 thẻ mô tả (.research-roadmap), sơ đồ chuỗi cũ dm-01 và sơ đồ "dòng tiền" (.fsv-flow, dựng từ dm-01 nên không còn).
+  {k: 'map', n: '00', t: 'Bản đồ ngành', d: 'Nguyên liệu → sợi → dệt nhuộm → may → phân phối', take: ['#tov-01', '#tov-02', '#tov-03', '#tov-04']},
   {k: 'outlook', n: '02', t: 'Triển vọng', d: 'Vị trí trong chu kỳ', take: ['dm-02']},
 ];
 
@@ -74,10 +75,10 @@ const PICT = [
   ]},
   {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí lao động → sản lượng vải, quần áo → mặt hàng xuất khẩu.',
     asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
-    flow: [['in', 'Đầu vào', 'Vải, phụ liệu nhập · chi phí lao động'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
+    flow: [['in', 'Đầu vào', 'Nguyên liệu và chi phí sản xuất'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
     {stage: 'in'},
-    {q: 'Nhà may có đang nhập thêm vải và phụ liệu?', id: 'tx-q-import', main: ['dm-07']},
-    {q: 'Chi phí lao động và năng lượng tăng bao nhiêu?', id: 'tx-q-labor', main: ['dm-14']},
+    {q: 'Diễn biến nhập khẩu nguyên liệu dệt may', id: 'tx-q-import', grid: {ids: ['dm-07', 'dm-48'], cols: 'minmax(0, 3fr) minmax(0, 2fr)'}},
+    {q: 'Áp lực chi phí sản xuất ngành dệt may', id: 'tx-q-labor', grid: {ids: ['dm-49', 'dm-50', 'dm-51', 'dm-52'], cols: 'minmax(0, 1fr) minmax(0, 1fr)'}},
     {stage: 'prod'},
     {q: 'Nhà dệt trong nước có sản xuất thêm vải?', id: 'tx-q-fabric', main: ['dm-09']},
     {q: 'Sản lượng quần áo đang tăng hay giảm?', id: 'tx-q-garment', main: ['dm-06']},
@@ -91,11 +92,10 @@ const PICT = [
     {stage: 'in'},
     {q: 'Người Mỹ đang mua thêm hay bớt quần áo?', id: 'tx-q-usretail', main: ['dm-27']},
     {q: 'Kho bán lẻ quần áo Mỹ đang thừa hay thiếu hàng?', id: 'tx-q-usis', main: ['dm-32']},
-    {q: 'Nhãn hàng lớn đang xả kho hay tích kho?', id: 'tx-q-brands', main: ['dm-28'], sup: ['dm-29']},
+    {q: 'Nhãn hàng lớn đang xả kho hay tích kho?', id: 'tx-q-brands', main: ['dm-28']},
     {stage: 'prod'},
     {q: 'Kho Mỹ có báo trước đơn hàng của Việt Nam?', id: 'tx-q-leadlag', main: ['dm-35']},
-    {q: 'Nhãn hàng nào đặt đơn ở doanh nghiệp nào?', id: 'tx-q-link', main: ['dm-33']},
-    TWIN('Khách hàng, kế hoạch và kết quả 2026 của từng doanh nghiệp', 'tx-q-plan', 'dm-30'),
+    {q: 'Doanh nghiệp dệt may có khách hàng là ai?', id: 'tx-q-link', main: ['dm-33']},
     {stage: 'out'},
     {q: 'Xuất khẩu đang dựa vào thị trường nào?', id: 'tx-q-mkt', main: ['dm-05'], sup: ['dm-22']},
     {q: 'Xuất khẩu sang Mỹ năm nay nhanh hay chậm hơn năm trước?', id: 'tx-q-usytd', main: ['dm-23']},
@@ -103,24 +103,16 @@ const PICT = [
     {q: 'Ở EU, Nhật, Hàn Việt Nam còn dư địa bao nhiêu?', id: 'tx-q-other', main: ['dm-34']},
   ]},
 ];
-// 05 Chính sách: thanh con năm văn bản (khóa trùng legal-config.js; tóm tắt .re-sum và bảng "Mới duyệt" do app/sector-legal.js thêm vào #of-mt2-<k> .of-body).
-const POL = [
-  {k: 'us301', t: 'Thuế Mỹ · Mục 301', items: [{q: 'Thuế Mỹ với hàng may Việt Nam đang cao hay thấp hơn đối thủ?', id: 'tx-q-tariff', main: ['dm-21'], sup: ['dm-24']}]},
-  {k: 'fta', t: 'EVFTA · CPTPP & xuất xứ', items: [{q: 'Quy tắc xuất xứ và FTA ưu đãi gì cho dệt may Việt Nam?', id: 'tx-q-fta', main: ['dm-25'], sup: ['dm-26']}]},
-  {k: 'cost', t: 'Lương · BHXH · thuế · xanh EU', items: [{q: 'Chi phí trong nước và yêu cầu xanh EU tăng thêm những gì?', id: 'tx-q-cost', main: ['dm-15']}]},
-  {k: 'ad', t: 'CBPG sợi polyester', items: [{q: 'Sợi polyester được bảo hộ và bị điều tra ở đâu?', id: 'tx-q-ad', main: ['dm-16']}]},
-  {k: 'docs', t: 'Mới duyệt gần đây', items: [{q: 'Mốc thuế quan, ưu đãi và chi phí nào sắp tới?', id: 'tx-q-docs', main: ['dm-18']}]},
-];
 const POLICY = {k: 'policy', t: 'Chính sách', title: 'Chính sách', goal: 'Thuế Mỹ, FTA và xuất xứ, chi phí trong nước, phòng vệ thương mại sợi, văn bản mới duyệt.'};
 /* ---------- Tài chính ngành: 01 · 02 · 03 ---------- */
 const FIN = [{k: 'sector', t: 'Tài chính ngành'}, {k: 'listed', t: 'Doanh nghiệp niêm yết'}, {k: 'valuation', t: 'Định giá'}];
-const LISTED = ['.business-models', 'dm-03', '.financial-comparison', 'dm-30', 'dm-13'];  // P/E rổ (dm-13) cuối cùng như Thép, Chăn nuôi
+const LISTED = ['.business-models', 'dm-03', '.financial-comparison', 'dm-13'];  // P/E rổ (dm-13) cuối cùng như Thép, Chăn nuôi
 
 const ROUTES = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
 // Tab cũ → [tab mới, sub-tab mặc định]
 const ALIAS = {mt3: ['mt2', 'yarn'], mt4: ['mt2', 'policy'], mt10: ['mt2', 'market'], mt11: ['mt2', 'market'], mt5: ['mt1'], mt6: ['mt14', 'listed'], mt8: ['mt1']};
 // Khóa sub-tab cũ → [tab, sub]
-const SUBALIAS = {players: ['mt14', 'listed'], export: ['mt2', 'market'], orders: ['mt2', 'market'], total: ['mt14', 'sector'], compare: ['mt14', 'listed']};
+const SUBALIAS = {us301: ['mt2', 'policy'], fta: ['mt2', 'policy'], cost: ['mt2', 'policy'], ad: ['mt2', 'policy'], docs: ['mt2', 'policy'], players: ['mt14', 'listed'], export: ['mt2', 'market'], orders: ['mt2', 'market'], total: ['mt14', 'sector'], compare: ['mt14', 'listed']};
 
 function style() {
   const st = el('style'); st.id = 'tx-frame-style';
@@ -240,7 +232,8 @@ function takeOne(sel) {
 }
 // Câu hỏi đánh số: header.pp-ph > span.pp-num + h3 → .pp-main (chart trả lời chính) → .pp-sup1 (chart/bảng phụ).
 function question(it, num) {
-  const main = (it.main || []).map(takeOne).filter(Boolean); if (!main.length) return null;
+  // it.grid: nhiều thẻ chart trong một lưới (3.1 hai chart 60:40, 3.2 lưới 2×2); trải cả hàng (cl-wide-src) trong bố cục gọn.
+  const main = it.grid ? (() => { const cards = it.grid.ids.map(takeOne).filter(Boolean); if (!cards.length) return []; const g = el('div', 'tix-grid cl-wide-src' + (it.grid.ids.length === 2 ? ' tix-g31' : '')); g.style.setProperty('--cols', it.grid.cols); cards.forEach(c => g.append(c)); return [g]; })() : (it.main || []).map(takeOne).filter(Boolean); if (!main.length) return null;
   const sup = (it.sup || []).map(takeOne).filter(Boolean);
   const panel = el('section', 'pp-panel pp-q tx-q'); panel.id = it.id;
   panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${num}</span><div><h3>${esc(it.q)}</h3></div></header>`;
@@ -300,18 +293,12 @@ function buildOverview() {
 }
 
 /* ---------- Bức tranh ngành ---------- */
-function buildPolicy(p, idx) {
-  const sn = tablist(el('div', 'pp-subnav'), 'Văn bản chính sách'); p.append(sn);
-  let qn = 0;
-  POLSUBS = POL.map((s, i) => {
-    const b = tabBtn('', esc(s.t), `of-mt2-${s.k}-tab`, s.k);
-    const ip = tabPane('tx-pol of-pane', `of-mt2-${s.k}`, s.k, b), body = el('div', 'of-body'); ip.append(body);
-    s.items.forEach(it => { const q = question(it, `${idx}.${qn + 1}`); if (q) { qn++; body.append(q); } });
-    if (!body.children.length) body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu cho văn bản này.'));
-    sn.append(b); p.append(ip);
-    b.addEventListener('click', () => open('mt2', s.k, true)); arrows(sn, b, i, POL.length);
-    return {s, b, p: ip};
-  });
+function buildPolicy(p) {
+  // 02/12/2026: Chính sách = 3 nhóm module chart do app/textile-policy.js dựng từ data/textile-policy.js (nguồn data/textile/policy-tab.json).
+  // Bảng "Khung pháp lý chính" của sector-legal.js (lawsBefore) rơi vào #dm-law-sink nằm trong khối ẩn, không hiện trên tab này.
+  const host = el('div'); host.id = 'textile-policy'; p.append(host);
+  const sink = el('div'); sink.hidden = true; sink.innerHTML = '<i id="dm-law-sink"></i>'; p.append(sink);
+  window.DM_POLICY_MOUNT?.(host);
 }
 function buildPicture() {
   const sec = el('section', 'section of-section');
@@ -323,7 +310,8 @@ function buildPicture() {
     const p = tabPane('pp-pane of-pane', `of-mt2-${s.k}`, s.k, b);
     const asof = s === POLICY ? asofText([['văn bản', dmy(legalLast())]]) : s.asof();
     p.append(el('header', 'pp-head', `<div><span class="pp-k">${num}</span><h2>${esc(s.title)}</h2><p>${esc(s.goal)}</p></div><span class="pp-asof">${asof ? 'Dữ liệu mới nhất: ' + esc(asof) : ''}</span>`));
-    if (s === POLICY) buildPolicy(p, i + 1);
+    if (s.k === 'all') { const k = window.TX_KPIS?.(); if (k) p.append(k); }  // ô số xuất khẩu ở đầu sub-tab (textile-export.js), không để trong chart
+    if (s === POLICY) buildPolicy(p);
     else {
       let qn = 0;
       s.items.forEach(it => {
@@ -354,16 +342,15 @@ function financePane() {
     return {s, b, p: sp, body};
   });
   const host = el('div', 'of-fin of-wide'); host.id = 'dm-fin-root'; subs[0].body.append(host);  // app/textile-finance.js dựng khi tab hiện
-  // 02 Doanh nghiệp niêm yết: mô hình kinh doanh (dời từ Tổng quan), bảng so sánh + xu hướng quý, kế hoạch – kết quả (dm-30), P/E rổ (dm-13) cuối.
+  // 02 Doanh nghiệp niêm yết: mô hình kinh doanh (dời từ Tổng quan), bảng so sánh + xu hướng quý, P/E rổ (dm-13) cuối.
   const cb = subs[1].body;
   LISTED.forEach(sel => { const n = takeOne(sel); if (!n) return; if (n.matches('.financial-comparison,.business-models') || isTable(n)) n.classList.add('of-wide'); cb.append(n); });
-  const plan = block('dm-30'); if (plan && !plan.id) plan.id = 'tx-fin-plan';
   if (!cb.children.length) cb.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu so sánh doanh nghiệp.'));
   { let run = []; const flush = () => { if (run.length % 2) run.at(-1).classList.add('of-span'); run = []; };
     [...cb.children].forEach(n => { if (n.matches('.of-wide,.of-gap,details,table,.tablewrap')) flush(); else run.push(n); }); flush(); }
   p.replaceChildren(sec);
   // 03 Định giá: 4 chart so sánh mã (app/peer-valuation.js); bản tự gắn (data-auto) thấy .pv-wrap thì bỏ qua.
-  if (window.PeerValuation && window.TEXTILE_FIN) PeerValuation.mount(subs[2].body, window.TEXTILE_FIN, {highlight: 'TNG', src: '<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC hợp nhất theo quý (VNDirect finfo)</a>'});
+  if (window.PeerValuation && window.TEXTILE_FIN) PeerValuation.mount(subs[2].body, window.TEXTILE_FIN, {noTables: true, highlight: 'TNG', src: '<a href="https://api-finfo.vndirect.com.vn/v4/financial_statements" target="_blank" rel="noopener">BCTC hợp nhất theo quý (VNDirect finfo)</a>'});
   subs[2].body.querySelector('.pv-wrap')?.classList.add('of-wide');
   if (!subs[2].body.children.length) subs[2].body.insertAdjacentHTML('beforeend', GAP('Chưa có dữ liệu định giá.'));
   TABS.mt14 = subs;

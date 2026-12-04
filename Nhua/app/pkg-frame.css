@@ -155,7 +155,21 @@
 @media (max-width:560px){.dc-cols4,.dc-band4{grid-template-columns:minmax(0,1fr)}.dc-flow li{grid-template-columns:minmax(0,1fr) auto 96px}.dc-ctry{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Nhựa: cơ cấu % dạng thanh ngang xếp hạng (loại chart donut trong pkg-dashboard.js, 30/11/2026 bỏ vòng tròn) và ô công nghệ trong chuỗi giá trị */
-.card .nh-share[id]{min-height:0;margin:6px 0 10px}
+.card .nh-share[id],.card .nh-pie[id]{min-height:0;margin:6px 0 10px}
+.card:has(.nh-pie[id]){display:flex;flex-direction:column}
+.card .nh-pie[id]{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+/* tiêu đề dài xuống dòng thay vì bị nút Phóng to · Ghép · Chia sẻ che (03/12/2026) */
+.fs-share-host .chart-title,.fs-share-host>h3:first-of-type{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-height:32px;flex-wrap:wrap}
+.card:has(>.fs-tools.compact) .chart-title{margin-right:124px!important}
+.card:has(>.fs-tools:not(.compact)) .chart-title{margin-right:318px!important}
+.nh-pie-b{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:6px 0}
+.nh-pie svg{width:190px;height:190px;flex:0 0 auto}
+.nh-pie path{stroke:var(--card,#fff);stroke-width:2}
+.nh-pie ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13px}
+.nh-pie li{display:grid;grid-template-columns:12px auto auto;gap:8px;align-items:center}
+.nh-pie li i{width:12px;height:12px;border-radius:3px;display:block}
+.nh-pie li b{margin-left:14px;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink,#111827)}
+.nh-pie .nh-share-t{margin:0 0 4px;font-size:12px;color:var(--muted,#6b7a90)}
 .nh-share ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .nh-share li{display:grid;grid-template-columns:minmax(90px,30%) minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:13px}
 .nh-share li span{color:var(--ink2,#3b4256);line-height:1.25}
@@ -171,3 +185,7 @@
 .rf-hside{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
 /* Thẻ dẫn sang chart ở sub-tab khác (giao diện .th-link ở app/sector-frame.css). */
 .rf-xlink.th-link{scroll-margin-top:120px}
+/* Ô số đầu sub-tab Bức tranh: ô nhỏ như dải tóm tắt (tr-tile), không biểu đồ nhỏ (03/12/2026) */
+.nh-recap{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px;margin:0 0 16px}
+.nh-tile{cursor:default}
+@media (max-width:760px){.nh-recap{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}

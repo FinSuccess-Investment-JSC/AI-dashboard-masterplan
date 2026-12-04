@@ -68,6 +68,7 @@
   }
   function reason(model, type) {
     const main = model.series.filter(s => !s.overlay);
+    if (model.types && !model.types.includes(type)) return 'Biểu đồ này chỉ có kiểu vẽ riêng';
     if (type === 'stack' && main.length < 2) return 'Chỉ có một chuỗi cột';
     if (type === 'stack' && !model.stackable) return 'Các chuỗi không cộng được với nhau';
     if ((type === 'line' || type === 'area') && !model.time) return 'Không phải chuỗi thời gian';
@@ -86,7 +87,7 @@
   const valueLabels = {id: 'ctValueLabels', afterDatasetsDraw(ch) {
     const on = ch.options.plugins.ctValueLabels; if (!on?.show || !ch.$ctFmt) return;
     const c = ch.ctx; c.save(); c.font = '600 11px Inter,Arial,sans-serif'; c.fillStyle = '#334155'; c.textAlign = 'center'; c.textBaseline = 'bottom';
-    ch.data.datasets.forEach((d, k) => { if (!ch.isDatasetVisible(k)) return; ch.getDatasetMeta(k).data.forEach((p, i) => { const v = d.data[i]; if (num(v)) c.fillText(ch.$ctFmt(v), p.x, p.y - 4); }); });
+    ch.data.datasets.forEach((d, k) => { if (!ch.isDatasetVisible(k) || d.noLabel) return; ch.getDatasetMeta(k).data.forEach((p, i) => { const v = d.data[i]; if (!num(v)) return; if (d.labelMin != null && v < d.labelMin) return; if (on.inside && ch.options.indexAxis !== 'y' && Number.isFinite(p.base) && typeof d.backgroundColor === 'string') { if (Math.abs(p.base - p.y) < 16) return; c.fillStyle = inkOn(d.backgroundColor); c.textBaseline = 'middle'; c.fillText(ch.$ctFmt(v), p.x, (p.y + p.base) / 2); c.fillStyle = '#334155'; c.textBaseline = 'bottom'; return; } c.fillText(ch.$ctFmt(v), p.x, p.y - 4); }); });
     c.restore();
   }};
   const crosshair = {id: 'ctCrosshair', afterDatasetsDraw(ch) { const a = ch.tooltip?.getActiveElements?.()[0]; if (!a || ch.options.indexAxis === 'y') return; const c = ch.ctx, t = ch.chartArea; c.save(); c.strokeStyle = '#94A3B8'; c.setLineDash([3, 3]); c.beginPath(); c.moveTo(a.element.x, t.top); c.lineTo(a.element.x, t.bottom); c.stroke(); c.restore(); }};
@@ -99,15 +100,15 @@
       const line = s.overlay || type === 'line' || type === 'area';
       const dim = i => (s.conf && s.conf[i] === false ? s.color + '8C' : s.color);
       return line
-        ? {type: 'line', label: s.name || '', data: s.values, borderColor: s.color, backgroundColor: type === 'area' && !s.overlay ? s.color + '33' : s.color, fill: type === 'area' && !s.overlay, borderWidth: 2, pointRadius: vm.categories.length > 24 ? 0 : 2.5, pointHoverRadius: 4, tension: 0, spanGaps: true, order: 0}
-        : {type: 'bar', label: s.name || '', data: s.values, backgroundColor: s.conf ? s.values.map((_, i) => dim(i)) : s.color, borderRadius: 3, maxBarThickness: thick, order: 1, stack: stack ? 's' : undefined};
+        ? {type: 'line', label: s.name || '', data: s.values, borderColor: s.color, backgroundColor: type === 'area' && !s.overlay ? s.color + '33' : s.color, fill: type === 'area' && !s.overlay, borderWidth: 2, pointRadius: vm.categories.length > 24 ? 0 : 2.5, pointHoverRadius: 4, tension: 0, spanGaps: !s.noSpan, order: 0, noLabel: s.noLabel, noTip: s.noTip, labelMin: s.labelMin}
+        : {type: 'bar', label: s.name || '', data: s.values, backgroundColor: s.conf ? s.values.map((_, i) => dim(i)) : s.color, borderRadius: 3, maxBarThickness: thick, order: 1, stack: stack ? 's' : undefined, noLabel: s.noLabel, noTip: s.noTip, labelMin: s.labelMin};
     });
     const nums = vm.series.flatMap(s => s.values).filter(num), axis = {grid: {color: '#EEF0F6'}, border: {display: false}, beginAtZero: vm.zeroBase !== false, ticks: {color: '#64748B', font: {size: 12}, callback: v => Number(v).toLocaleString('vi-VN', {maximumFractionDigits: 2})}, stacked: stack};
-    if (vm.yMax != null) axis.suggestedMax = vm.yMax / mult; else if (mult !== 1 && nums.length) axis.suggestedMax = Math.max(...nums) / mult;
+    if (vm.yMaxHard != null) axis.max = vm.yMaxHard; else if (vm.yMax != null) axis.suggestedMax = vm.yMax / mult; else if (mult !== 1 && nums.length) axis.suggestedMax = Math.max(...nums) / mult;
     const cat = {grid: {display: false}, border: {color: '#D6DDE8'}, stacked: stack, ticks: {color: '#64748B', font: {size: 12}, autoSkip: !vm.allTicks, maxRotation: vm.flatTicks ? 0 : 45, autoSkipPadding: 8, ...(vm.flatTicks ? {maxTicksLimit: 8} : {})}};  // flatTicks: chuỗi theo phiên — nhãn ngang, thưa
     return {type: 'bar', data: {labels, datasets: sets}, plugins: [valueLabels, crosshair, endLabels], options: {responsive: true, maintainAspectRatio: false, animation: {duration: 250}, layout: {padding: {right: !h && !vm.labels && sets.some(d => d.type === 'line') ? 44 : 0}}, indexAxis: h ? 'y' : 'x', interaction: {mode: 'index', intersect: false, axis: h ? 'y' : 'x'},
       scales: h ? {x: axis, y: cat} : {x: cat, y: axis},
-      plugins: {legend: {display: false}, ctValueLabels: {show: !!vm.labels}, ctEndLabels: {show: !vm.labels && !h}, tooltip: {backgroundColor: '#1D2678', titleFont: {weight: '700'}, padding: 10, cornerRadius: 8, usePointStyle: true, filter: x => num(x.raw), callbacks: {title: x => String(vm.categories[x[0]?.dataIndex] ?? ''), label: x => (x.dataset.label ? x.dataset.label + ': ' : '') + f(x.raw) + (vm.unit ? ' ' + vm.unit : '')}}}}};
+      plugins: {legend: {display: false}, ctValueLabels: {show: !!vm.labels, inside: !!vm.labelsInside}, ctEndLabels: {show: !vm.labels && !h}, tooltip: {backgroundColor: '#1D2678', titleFont: {weight: '700'}, padding: 10, cornerRadius: 8, usePointStyle: true, filter: x => num(x.raw) && !x.dataset.noTip, callbacks: {title: x => String(vm.categories[x[0]?.dataIndex] ?? ''), label: x => { const c = vm.tipLabel ? vm.tipLabel(x.dataset.label, x.dataIndex + (vm.offset || 0), x.raw) : null; return c != null ? c : (x.dataset.label ? x.dataset.label + ': ' : '') + f(x.raw) + (vm.unit ? ' ' + vm.unit : ''); }, afterBody: x => (vm.tip && x[0] ? vm.tip(x[0].dataIndex + (vm.offset || 0)) : [])}}}}};
   }
   function drawChart(body, vm, type) {
     body.querySelectorAll('canvas').forEach(c => Chart.getChart(c)?.destroy());
@@ -357,7 +358,7 @@
   }
   const isDefault = entry => !entry.zoom && !entry.calc && entry.type === native(entry.model) && !entry.hidden.size && entry.fit === entry.fit0 && !entry.count && !entry.labels && (entry.bw || 1) === 1 && (entry.ymult || 1) === 1;
   const viewState = entry => ({fit: entry.fit, hidden: [...entry.hidden], count: entry.count || 0, labels: !!entry.labels, bw: entry.bw || 1});
-  const restore = (v, model) => ({count: model.time ? (v.count || 0) : 0, labels: !!v.labels, bw: v.bw || 1, ymult: 1});
+  const restore = (v, model) => ({count: model.time ? (v.count || 0) : 0, labels: v.labels == null ? !!model.labels : !!v.labels, bw: v.bw || model.barScale || 1, ymult: 1});
   function choose(model) {
     const want = saved(model.key);
     return want && TYPES.some(([t]) => t === want) && !reason(model, want) ? want : native(model);

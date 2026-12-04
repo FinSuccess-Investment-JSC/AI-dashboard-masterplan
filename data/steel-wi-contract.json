@@ -56,6 +56,25 @@
     "from_time"
    ],
    "note": "Bảng 312 (Mỹ nhập khẩu theo HS4 × đối tác, USD, tháng). Lời gọi chung với Thủy sản/Dệt may; builder Thép chỉ đọc 352711. limit=120 đủ từ 2019; khi quá 120 tháng thì tăng limit."
+  },
+  {
+   "block": "export_markets",
+   "tool": "wi_data_macro",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "83536,87985,90207,84569,84541,84595,89591,89558,88029,86234,88824,87136,88072,88757,86302,86201,90162,91005",
+    "from_time": "2018-01-01",
+    "to_time": "2026-12-04",
+    "limit": 120
+   },
+   "cadence": "monthly",
+   "match_keys": [
+    "action",
+    "indicator_id",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "XK sắt thép các loại theo thị trường (bảng 87, Hải quan qua WiData), triệu USD/tháng. to_time = hôm nay khi gọi lại."
   }
  ],
  "indicators": {
@@ -111,6 +130,114 @@
    "us_imp_7210",
    "Mỹ nhập khẩu tôn mạ HS 7210 từ Việt Nam",
    "USD",
+   "monthly"
+  ],
+  "83536": [
+   "xk_total_wi",
+   "Xuất khẩu sắt thép các loại",
+   "triệu USD",
+   "monthly"
+  ],
+  "87985": [
+   "xk_us",
+   "Hoa Kỳ",
+   "triệu USD",
+   "monthly"
+  ],
+  "90207": [
+   "xk_br",
+   "Brazil",
+   "triệu USD",
+   "monthly"
+  ],
+  "84569": [
+   "xk_it",
+   "Italia",
+   "triệu USD",
+   "monthly"
+  ],
+  "84541": [
+   "xk_be",
+   "Bỉ",
+   "triệu USD",
+   "monthly"
+  ],
+  "84595": [
+   "xk_es",
+   "Tây Ban Nha",
+   "triệu USD",
+   "monthly"
+  ],
+  "89591": [
+   "xk_uk",
+   "Anh",
+   "triệu USD",
+   "monthly"
+  ],
+  "89558": [
+   "xk_au",
+   "Australia",
+   "triệu USD",
+   "monthly"
+  ],
+  "88029": [
+   "xk_cn",
+   "Trung Quốc",
+   "triệu USD",
+   "monthly"
+  ],
+  "86234": [
+   "xk_kh",
+   "Campuchia",
+   "triệu USD",
+   "monthly"
+  ],
+  "88824": [
+   "xk_in",
+   "Ấn Độ",
+   "triệu USD",
+   "monthly"
+  ],
+  "87136": [
+   "xk_my",
+   "Malaysia",
+   "triệu USD",
+   "monthly"
+  ],
+  "88072": [
+   "xk_kr",
+   "Hàn Quốc",
+   "triệu USD",
+   "monthly"
+  ],
+  "88757": [
+   "xk_jp",
+   "Nhật Bản",
+   "triệu USD",
+   "monthly"
+  ],
+  "86302": [
+   "xk_id",
+   "Indonesia",
+   "triệu USD",
+   "monthly"
+  ],
+  "86201": [
+   "xk_th",
+   "Thái Lan",
+   "triệu USD",
+   "monthly"
+  ],
+  "90162": [
+   "xk_tw",
+   "Đài Loan",
+   "triệu USD",
+   "monthly"
+  ],
+  "91005": [
+   "xk_tr",
+   "Thổ Nhĩ Kỳ",
+   "triệu USD",
    "monthly"
   ]
  }

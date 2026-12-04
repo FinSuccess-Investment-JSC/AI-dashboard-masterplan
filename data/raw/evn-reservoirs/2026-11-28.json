@@ -1,7 +1,7 @@
 {
   "source_url": "https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx",
   "requested_date": "2026-11-28",
-  "captured_at": "2026-12-02T09:07:25.304607+07:00",
+  "captured_at": "2026-12-02T14:57:09.388849+07:00",
   "rows": [
     {
       "reservoir": "A Vương",
@@ -94,7 +94,7 @@
       "generation": 233.0
     },
     {
-      "reservoir": "Ialy và Ialy mở rộng",
+      "reservoir": "Ialy",
       "region": "Tây Nguyên",
       "evn_time": "2026-11-27T23:00:00+07:00",
       "offset_hours": -1.0,
@@ -262,6 +262,16 @@
       "inflow": 130.0,
       "spill": 0.0,
       "generation": 138.25
+    },
+    {
+      "reservoir": "Thượng Kon Tum",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-11-28T19:00:00+07:00",
+      "offset_hours": 19.0,
+      "level": 1159.12,
+      "inflow": 158.53,
+      "spill": 215.14,
+      "generation": 26.29
     },
     {
       "reservoir": "Trung Sơn",

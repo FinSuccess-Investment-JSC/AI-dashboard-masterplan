@@ -18,9 +18,10 @@
     if (!s || !Array.isArray(s.records) || s.time_type !== 'monthly') return;
     const pts = s.records.filter(r => r && r.value != null && isFinite(r.value)).map(r => [String(r.date).slice(0, 7), +r.value]);
     if (pts.length < 13) return;
-    series.push({id, blk, name: s.name, unit: s.unit || '', src: s.source, url: s.url, pts});
+    series.push({id, blk, name: s.name, unit: s.unit || '', src: s.source, url: s.url, basis: s.basis, pts});
   }));
   const yoyAt = (s, i) => {
+    if (s.basis === 'yoy_pct') return s.pts[i][1];  // 03/12/2026: chuỗi đã là % so cùng kỳ (NSO, chỉ số cùng kỳ = 100 trừ 100) — không tính YoY lần hai
     const [m, v] = s.pts[i], prev = String(+m.slice(0, 4) - 1) + m.slice(4), p = s.pts.find(x => x[0] === prev);
     if (!p || !p[1]) return null;
     return s.unit.trim() === '%' ? v - p[1] : (v / p[1] - 1) * 100;  // chuỗi % thì so điểm %
@@ -88,7 +89,8 @@
   /* ---------- 3. Heatmap tăng trưởng YoY ---------- */
   function heatmap() {
     const pane = document.getElementById('pane-mt2'); if (!pane || pane.querySelector('.fsv-heat')) return;
-    const seenName = new Set(), rows = series.filter(s => s.unit.trim() !== '%' && s.pts.length >= 25 && !seenName.has(s.name) && seenName.add(s.name)).slice(0, 12); if (rows.length < 3) return;
+    if (key === 'PHARMA_PUBLIC' && window.PHARMA_MARKET) return;  // Dược: heatmap 1.5 dựng ở pharma-market.js
+    const seenName = new Set(), rows = series.filter(s => s.unit.trim() !== '%' && s.basis !== 'ytd_yoy_pct' && s.pts.length >= 25 && !seenName.has(s.name) && seenName.add(s.name)).slice(0, 12); if (rows.length < 3) return;
     const months = [...new Set(rows.flatMap(s => s.pts.map(p => p[0])))].sort().slice(-24);
     const cell = v => {
       if (v == null) return '<td class="na">·</td>';

@@ -36,7 +36,7 @@ const PAGES = {contractor: 'Xay-dung/', materials: 'Vat-lieu-xay-dung/'};
 const GONE = 'publicbot';
 const goneHref = h => { try { const u = new URL(h, location.href); return HOME[u.searchParams.get('section')] === GONE || GROUP_HOME[u.searchParams.get('m')] === GONE; } catch (e) { return false; } };
 // 28/11/2026: Chính sách (giao vốn, đấu thầu) về trang Xây dựng; VLXD thêm 01 Toàn ngành.
-const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', policy: 'contractor', industry: 'materials', cement: 'materials', stone: 'materials', asphalt: 'materials', glass: 'materials', public: 'publicbot', projects: 'publicbot', bot: 'publicbot'};
+const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', policy: 'materials', industry: 'materials', cement: 'materials', stone: 'materials', asphalt: 'materials', glass: 'materials', public: 'publicbot', projects: 'publicbot', bot: 'publicbot'};
 const GROUP_HOME = {civil: 'contractor', infra: 'contractor', materials: 'materials', bot: 'publicbot'};
 const CFG = {
   contractor: {name: 'Xây dựng', full: 'xây dựng', groups: ['civil', 'infra'], brief: ['gdp', 'cred', 'disb', 'basket'], models: [0, 1],
@@ -44,7 +44,7 @@ const CFG = {
     topics: ['contractor-cash', 'rail-airport'], seg: ['Dân dụng & nhà xưởng', 'Thi công hạ tầng'],
     ov: 'Nhà thầu dân dụng, nhà xưởng (CTD, HBC) và nhà thầu hạ tầng (VCG, FCN, DPG, C4G, LCG). Vật liệu ở dashboard <a href="../Vat-lieu-xay-dung/">VLXD</a>, thép ở <a href="../Thep/">Thép</a>.'},
   materials: {name: 'Vật liệu xây dựng', full: 'vật liệu xây dựng', groups: ['materials'], brief: ['cem', 'coal', 'asph', 'stone'], models: [3],
-    mt2: [['industry', 'Toàn ngành'], ['cement', 'Xi măng'], ['stone', 'Đá & cát'], ['asphalt', 'Nhựa đường'], ['glass', 'Kính & gạch']],
+    mt2: [['industry', 'Toàn ngành'], ['cement', 'Xi măng'], ['stone', 'Đá & cát'], ['asphalt', 'Nhựa đường'], ['glass', 'Kính & gạch'], ['policy', 'Chính sách']],
     topics: ['materials'], seg: ['Xi măng', 'Đá & cát', 'Nhựa đường', 'Kính & gạch'],
     ov: 'Xi măng (HT1, BCC), đá xây dựng (VLB, KSB, DHA), nhựa đường (PLC), kính, gạch, sứ (VGC). Nhà thầu ở dashboard <a href="../Xay-dung/">Xây dựng</a>, thép ở <a href="../Thep/">Thép</a>.'},
   publicbot: {name: 'Đầu tư công & BOT', full: 'đầu tư công & BOT', groups: ['bot'], brief: ['pi', 'disb', 'toll'], models: [2],
@@ -241,6 +241,17 @@ function gmChart(codes, title, extra) {
 function mapPane(p) {
   const vc = block('xd-01'); if (!vc) { p.append(gap('không có sơ đồ chuỗi giá trị.')); return; }
   vc.closest('.grid')?.classList.remove('grid');
+  // 02/12/2026 người dùng: VLXD dùng chuỗi giá trị theo vật liệu (vlxd-chain.js), bỏ sơ đồ vốn – chủ đầu tư – tổng thầu và 4 thẻ vai trò.
+  if (window.MatChain && VAR === 'materials') {
+    p.querySelectorAll(':scope > .ov-head .ov-k, :scope > .ov-head p').forEach(n => n.remove());
+    vc.replaceChildren(window.MatChain.draw(), el('div', 'pw-src', 'Nguồn: FinSuccess tổng hợp. Phân nhóm theo ứng dụng vật liệu tiêu biểu; doanh nghiệp mang tính đại diện.'));
+    p.append(sec('chain', '0.1', 'Vật liệu xây dựng được sản xuất từ đâu và sử dụng ở đâu?', vc));
+    // 03/12/2026 người dùng: 0.2 vòng đời thi công (vlxd-life.js), ngay dưới chuỗi giá trị.
+    if (window.MatLife) { const c = el('div', 'card ml-card'); c.append(window.MatLife.draw()); p.append(sec('life', '0.2', 'Vật liệu xây dựng được tiêu thụ ở giai đoạn nào của dự án?', c)); }
+    // 03/12/2026 người dùng: 0.3 bản đồ tài sản (vlxd-assetmap.js, data/vlxd-assets.js).
+    if (window.MatAssets && window.VLXD_ASSETS) { const m = window.MatAssets.draw(); if (m) { const c = el('div', 'card am-card'); c.append(m); p.append(sec('assets', '0.3', 'Bản đồ tài sản ngành vật liệu xây dựng Việt Nam', c)); } }
+    return;
+  }
   const C = {pub: '#2938A8', civ: '#2a9fa3', bot: '#861C52', mat: '#c98a00', fin: '#5a6682', sub: '#3d4653'};
   const N = [
     ['nsnn', 20, 30, 230, C.pub, 'bank', 'Nhà nước (NSNN)', 'Kế hoạch vốn đầu tư công', 'Bộ Tài chính giải ngân'],
@@ -418,7 +429,7 @@ function asofOf(key) {
     market: [['GDP xây dựng', gdp ? `${+gdp.slice(5, 7)}T/${gdp.slice(0, 4)}` : null], ['tín dụng', mL(lastOf(M.credit_construction?.records))]],
     civil: [['giá thép, xi măng', mL(kb)], ['', qOf(CIV)]],
     infra: [['vốn NSNN', mL(lastOf(S.pi))], ['rổ vật liệu', mL(kb)], ['', qOf(INF)]],
-    policy: [['rà soát văn bản', H.updated_at ? dmy(H.updated_at) : null]],
+    policy: [['rà soát văn bản', VAR === 'materials' ? (window.VLXD_POLICY?.as_of ? dmy(window.VLXD_POLICY.as_of) : null) : H.updated_at ? dmy(H.updated_at) : null]],
     industry: [['sản lượng xi măng', mL(lastOf(S.cem))], ['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(MAT)]],
     cement: [['than', lastOf(S.coal) ? dmy(lastOf(S.coal)) : null], ['sản lượng', mL(lastOf(S.cem))], ['', qOf(CEM)]],
     stone: [['giá đá', mL(lastOf(WIC.stone_1x2?.records))], ['', qOf(STN)]],
@@ -432,7 +443,7 @@ const GOALS = {
   market: 'Nhu cầu xây dựng chung: chuỗi số so cùng kỳ, hoạt động và tín dụng ngành.',
   civil: 'CTD, HBC: giá vật liệu → doanh thu và biên gộp → tiền thu từ chủ đầu tư.',
   infra: 'VCG, FCN, DPG, C4G, LCG: vốn đầu tư công và giá vật liệu → biên gộp → tiền thu từ chủ đầu tư.',
-  policy: 'Văn bản về giao vốn, đấu thầu và PPP đang áp dụng, khâu và nhóm doanh nghiệp chịu tác động.',
+  policy: VAR === 'materials' ? 'Thuế xuất khẩu, CBAM, giá điện và than, cấp phép mỏ, trần công suất: tác động tới giá, chi phí và sản lượng của HT1, BCC, VLB, KSB, DHA.' : 'Văn bản về giao vốn, đấu thầu và PPP đang áp dụng, khâu và nhóm doanh nghiệp chịu tác động.',
   industry: 'Bốn nhóm vật liệu cùng lúc: chuỗi số so cùng kỳ, doanh thu và biên gộp theo nhóm.',
   cement: 'HT1, BCC: giá than → sản lượng → tiêu thụ nội địa, xuất khẩu → biên gộp.',
   stone: 'VLB, KSB, DHA: công suất mỏ → giá đá → biên gộp.',
@@ -549,17 +560,17 @@ function asphaltPane(p) {
     panel('asph-m', '4.2', 'Biên gộp PLC có giữ được khi giá nhựa đường tăng không?', [gmChart(ASP, 'Biên gộp PLC theo quý (%)', 'Số hợp nhất toàn doanh nghiệp, gồm dầu nhờn, hóa chất; chưa có số riêng mảng nhựa đường theo quý.'), revChart(ASP, 'Doanh thu thuần PLC theo quý (tỷ đồng)')]));
 }
 function glassPane(p) {
+  block('xd-65')?.remove(); // 03/12/2026 (người dùng): bỏ bảng 5.1 "VGC: kính, gạch, sứ, kế hoạch, kết quả 6T/2026" cùng nhóm Đầu vào · Công suất
   p.append(kpiTiles([kIip(), kRev(GLS, 'Doanh thu quý VGC', '?section=glass&g=glass-eff#mt2'), kGm(GLS, 'Biên gộp VGC (hợp nhất)', '?section=glass&g=glass-eff#mt2')]) || '',
-    flow([['xd-st-glass-cap', 'Đầu vào', 'Công suất'], ['xd-st-glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'], ['xd-st-glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC']]),
-    stage('glass-cap', 'Đầu vào', 'Công suất'),
-    panel('glass-c', '5.1', 'VGC có công suất, kế hoạch và kết quả thế nào?', take('xd-65')),
+    flow([['xd-st-glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'], ['xd-st-glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC']]),
     stage('glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'),
-    panel('glass-s', '5.2', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
+    panel('glass-s', '5.1', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
-    panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
+    panel('glass-e', '5.2', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
 }
 // Chính sách (sub-tab cuối): văn bản theo nhóm khâu từ data/construction/hub.json; trang Xây dựng: giao vốn, đấu thầu & PPP.
 function policyPane(p) {
+  if (VAR === 'materials') { const d = el('div'); d.id = 'vlxd-policy'; p.append(d); window.VLXD_POLICY_MOUNT?.(d); return; } // 03/12/2026: tab Chính sách VLXD theo khuôn Điện (app/vlxd-policy.js)
   const G = {capital: ['Giao vốn', 'Kế hoạch vốn, giải ngân'], bidding: ['Đấu thầu, PPP', 'Chọn nhà thầu, nhà đầu tư, cơ chế đặc thù'], mine: ['Cấp mỏ', 'Cấp phép khai thác cát, đá']};
   const ST = {effective: 'Có hiệu lực', draft: 'Dự thảo', expired: 'Hết hiệu lực'};
   const tbl = list => card(`<div class="tablewrap" data-no-fold><table class="xd-t" data-no-fold><thead><tr><th>Văn bản</th><th>Trạng thái</th><th>Hiệu lực</th><th>Nội dung</th><th>Khâu bị tác động</th><th>Mã chịu</th><th>Nguồn</th></tr></thead><tbody>${list.map(x => `<tr><td><b>${esc(x.title)}</b></td><td><span class="xd-chip xd-ps-${x.status}">${ST[x.status]}</span></td><td>${x.effective ? dmy(x.effective) : '<span class="xd-na">chưa xác định</span>'}</td><td>${esc(x.content)}</td><td>${esc(x.stage)}</td><td>${esc(x.tickers)}</td><td>${ext(x.source[0], x.source[1])}</td></tr>`).join('')}</tbody></table></div><div class="pw-src">Nguồn: cột Nguồn từng dòng</div>`);

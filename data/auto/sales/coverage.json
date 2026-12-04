@@ -1,0 +1,1777 @@
+{
+ "built_at": "2026-12-02",
+ "datasets": {
+  "vama_reported": {
+   "start": "2014-02",
+   "end": "2026-10",
+   "months": 150,
+   "missing": [
+    "2014-03",
+    "2014-04",
+    "2018-08"
+   ],
+   "coverage_pct": 98.0
+  },
+  "vama_members": {
+   "start": "2014-01",
+   "end": "2026-10",
+   "months": 35,
+   "missing": [
+    "2015-01",
+    "2015-05",
+    "2015-06",
+    "2015-07",
+    "2015-08",
+    "2015-09",
+    "2015-10",
+    "2015-11",
+    "2015-12",
+    "2016-01",
+    "2016-02",
+    "2016-03",
+    "2016-04",
+    "2016-05",
+    "2016-06",
+    "2016-07",
+    "2016-08",
+    "2016-09",
+    "2016-10",
+    "2016-11",
+    "2016-12",
+    "2017-02",
+    "2017-03",
+    "2017-04",
+    "2017-05",
+    "2017-06",
+    "2017-07",
+    "2017-08",
+    "2017-09",
+    "2017-10",
+    "2017-11",
+    "2017-12",
+    "2018-02",
+    "2018-05",
+    "2018-06",
+    "2018-07",
+    "2018-08",
+    "2018-09",
+    "2018-10",
+    "2018-11",
+    "2018-12",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2025-12",
+    "2026-02"
+   ],
+   "coverage_pct": 22.7
+  },
+  "vama_ckd_cbu": {
+   "start": "2014-02",
+   "end": "2026-10",
+   "months": 145,
+   "missing": [
+    "2014-03",
+    "2014-04",
+    "2015-08",
+    "2017-10",
+    "2018-08",
+    "2019-04",
+    "2020-06",
+    "2023-02"
+   ],
+   "coverage_pct": 94.8
+  },
+  "hyundai": {
+   "start": "2018-10",
+   "end": "2026-09",
+   "months": 71,
+   "missing": [
+    "2018-11",
+    "2018-12",
+    "2019-01",
+    "2019-02",
+    "2019-05",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-03",
+    "2020-04",
+    "2020-07",
+    "2020-08",
+    "2020-10",
+    "2020-11",
+    "2021-04",
+    "2021-05",
+    "2022-04",
+    "2022-05",
+    "2022-07",
+    "2024-12",
+    "2025-10"
+   ],
+   "coverage_pct": 74.0
+  },
+  "vinfast": {
+   "start": "2021-02",
+   "end": "2026-10",
+   "months": 41,
+   "missing": [
+    "2021-04",
+    "2021-05",
+    "2022-04",
+    "2022-07",
+    "2022-09",
+    "2022-10",
+    "2022-12",
+    "2023-02",
+    "2023-06",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12",
+    "2025-01",
+    "2025-03"
+   ],
+   "coverage_pct": 59.4
+  },
+  "brands_toyota": {
+   "start": "2024-01",
+   "end": "2026-10",
+   "months": 31,
+   "missing": [
+    "2025-05",
+    "2026-01",
+    "2026-02"
+   ],
+   "coverage_pct": 91.2
+  },
+  "hybrid_models": {
+   "start": "2024-01",
+   "end": "2026-10",
+   "months": 31,
+   "missing": [
+    "2025-05",
+    "2026-01",
+    "2026-02"
+   ],
+   "coverage_pct": 91.2
+  },
+  "import_units": {
+   "start": "2021-11",
+   "end": "2026-10",
+   "months": 47,
+   "missing": [
+    "2021-12",
+    "2022-01",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-12",
+    "2023-02",
+    "2023-11",
+    "2023-12",
+    "2024-10",
+    "2025-12"
+   ],
+   "coverage_pct": 78.3
+  },
+  "import_usd": {
+   "start": "2018-01",
+   "end": "2026-10",
+   "months": 106,
+   "missing": [],
+   "coverage_pct": 100.0
+  },
+  "production": {
+   "start": "2018-01",
+   "end": "2026-10",
+   "months": 105,
+   "missing": [
+    "2018-03"
+   ],
+   "coverage_pct": 99.1
+  }
+ },
+ "conflicts": [
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2016-06",
+   "sum": 33421,
+   "total": 24421,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2017-09",
+   "sum": 20011,
+   "total": 21216,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2019-09",
+   "sum": 37767,
+   "total": 27767,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_ckd_cbu",
+   "period": "2020-12",
+   "sum": 47865,
+   "total": 44978,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2020-12",
+   "sum": 47865,
+   "total": 44978,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-02",
+   "values": [
+    12939,
+    13585
+   ],
+   "chosen": 13585,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-08",
+   "values": [
+    7714,
+    8884
+   ],
+   "chosen": 7714,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-09",
+   "values": [
+    12296,
+    13537
+   ],
+   "chosen": 13537,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2025-07",
+   "sum": 32376,
+   "total": 31739,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2026-06",
+   "values": [
+    24356,
+    31104
+   ],
+   "chosen": 31104,
+   "rule": "ưu tiên số khớp CKD+CBU cùng bài, rồi số nhiều nguồn"
+  },
+  {
+   "dataset": "vama_passenger_commercial",
+   "period": "2026-06",
+   "sum": 21998,
+   "total": 31104,
+   "rule": "cấu phần không khớp tổng: bỏ cấu phần tháng này"
+  },
+  {
+   "dataset": "vama_official_ckd",
+   "period": "2015-08",
+   "values": [
+    13516
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_cbu",
+   "period": "2015-08",
+   "values": [
+    4732
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2017-02",
+   "values": [
+    17621,
+    17625
+   ],
+   "chosen": 17625,
+   "rule": "ưu tiên thư bìa báo cáo VAMA"
+  },
+  {
+   "dataset": "vama_official_ckd",
+   "period": "2019-04",
+   "values": [
+    14047
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_cbu",
+   "period": "2019-04",
+   "values": [
+    6947
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2019-05",
+   "values": [
+    27373,
+    27480
+   ],
+   "chosen": 27480,
+   "rule": "ưu tiên thư bìa báo cáo VAMA"
+  },
+  {
+   "dataset": "vama_official_ckd",
+   "period": "2020-06",
+   "values": [
+    15874
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_cbu",
+   "period": "2020-06",
+   "values": [
+    8155
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2020-12",
+   "values": [
+    44978,
+    47865
+   ],
+   "chosen": 47865,
+   "rule": "ưu tiên thư bìa báo cáo VAMA"
+  },
+  {
+   "dataset": "vama_official_total",
+   "period": "2021-05",
+   "values": [
+    15585,
+    25585
+   ],
+   "chosen": 25585,
+   "rule": "thư bìa gõ nhầm tổng: hai cách chia (chủng loại, CKD/CBU) cùng cộng ra một số"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-08",
+   "values": [
+    7714,
+    8884
+   ],
+   "chosen": 8884,
+   "rule": "ưu tiên thư bìa báo cáo VAMA"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2021-10",
+   "values": [
+    27149,
+    29797
+   ],
+   "chosen": 29797,
+   "rule": "ưu tiên thư bìa báo cáo VAMA"
+  },
+  {
+   "dataset": "vama_official_passenger",
+   "period": "2021-10",
+   "values": [
+    19865
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_commercial",
+   "period": "2021-10",
+   "values": [
+    9492
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_special",
+   "period": "2021-10",
+   "values": [
+    404
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_reported",
+   "period": "2025-03",
+   "values": [
+    26079,
+    31750
+   ],
+   "chosen": 31750,
+   "rule": "ưu tiên thư bìa báo cáo VAMA"
+  },
+  {
+   "dataset": "vama_official_passenger",
+   "period": "2026-10",
+   "values": [
+    20715
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_commercial",
+   "period": "2026-10",
+   "values": [
+    9698
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_official_special",
+   "period": "2026-10",
+   "values": [
+    544
+   ],
+   "chosen": null,
+   "rule": "cấu phần không khớp tổng trong thư bìa: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-12",
+   "values": [
+    283983,
+    47865
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-05",
+   "values": [
+    104780,
+    29210
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-09",
+   "values": [
+    205125,
+    30688
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-10",
+   "values": [
+    236969,
+    37910
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-01",
+   "values": [
+    21879,
+    19979
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-05",
+   "values": [
+    74428,
+    17921
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-06",
+   "values": [
+    91711,
+    18686
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-07",
+   "values": [
+    109399,
+    20349
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-08",
+   "values": [
+    125418,
+    18236
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-09",
+   "values": [
+    144674,
+    21366
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-10",
+   "values": [
+    163855,
+    22368
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2015-11",
+   "values": [
+    184787,
+    29706
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-02",
+   "values": [
+    33072,
+    11718
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-04",
+   "values": [
+    79247,
+    25725
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-05",
+   "values": [
+    101800,
+    26028
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-06",
+   "values": [
+    123661,
+    24421
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-07",
+   "values": [
+    147814,
+    28004
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-08",
+   "values": [
+    168821,
+    23540
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-09",
+   "values": [
+    192951,
+    26551
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-10",
+   "values": [
+    217378,
+    28283
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2016-11",
+   "values": [
+    243675,
+    28442
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-02",
+   "values": [
+    36773,
+    17625
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-03",
+   "values": [
+    59565,
+    26872
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-04",
+   "values": [
+    80908,
+    21942
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-05",
+   "values": [
+    102737,
+    23232
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-06",
+   "values": [
+    125487,
+    24365
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-07",
+   "values": [
+    144840,
+    20662
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-08",
+   "values": [
+    165586,
+    22099
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-09",
+   "values": [
+    184843,
+    21216
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-10",
+   "values": [
+    204999,
+    21868
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2017-11",
+   "values": [
+    226661,
+    24752
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2018-02",
+   "values": [
+    37602,
+    12394
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2018-05",
+   "values": [
+    101489,
+    23065
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2018-06",
+   "values": [
+    123060,
+    21913
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2018-07",
+   "values": [
+    143104,
+    21466
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2018-09",
+   "values": [
+    186422,
+    25351
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-03",
+   "values": [
+    73297,
+    32308
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-04",
+   "values": [
+    93403,
+    21021
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-06",
+   "values": [
+    145811,
+    27520
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-07",
+   "values": [
+    171640,
+    26666
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-08",
+   "values": [
+    192147,
+    21483
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-09",
+   "values": [
+    219205,
+    27767
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-10",
+   "values": [
+    246708,
+    28948
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-11",
+   "values": [
+    274613,
+    29846
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2019-12",
+   "values": [
+    306073,
+    33159
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-02",
+   "values": [
+    31908,
+    17616
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-03",
+   "values": [
+    50009,
+    19154
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-04",
+   "values": [
+    60825,
+    11761
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-05",
+   "values": [
+    79396,
+    19081
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-06",
+   "values": [
+    102720,
+    24002
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-07",
+   "values": [
+    126088,
+    24065
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-08",
+   "values": [
+    145689,
+    20655
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-09",
+   "values": [
+    172537,
+    27252
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-10",
+   "values": [
+    204144,
+    33254
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2020-11",
+   "values": [
+    239004,
+    36359
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-02",
+   "values": [
+    37155,
+    13585
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-03",
+   "values": [
+    66191,
+    30935
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-04",
+   "values": [
+    92892,
+    30065
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-05",
+   "values": [
+    115044,
+    25585
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-06",
+   "values": [
+    135606,
+    23587
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-07",
+   "values": [
+    150063,
+    16035
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-08",
+   "values": [
+    157777,
+    8884
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-09",
+   "values": [
+    170073,
+    13537
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-10",
+   "values": [
+    197222,
+    29797
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-11",
+   "values": [
+    233676,
+    38656
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2021-12",
+   "values": [
+    277203,
+    46759
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-02",
+   "values": [
+    50776,
+    22802
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-03",
+   "values": [
+    85797,
+    36962
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-04",
+   "values": [
+    123931,
+    42359
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-05",
+   "values": [
+    163400,
+    43816
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-07",
+   "values": [
+    209928,
+    30254
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-08",
+   "values": [
+    236195,
+    30846
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-09",
+   "values": [
+    264951,
+    33463
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-10",
+   "values": [
+    296574,
+    36560
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-11",
+   "values": [
+    327760,
+    36371
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2022-12",
+   "values": [
+    358063,
+    35301
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-02",
+   "values": [
+    34534,
+    20560
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-03",
+   "values": [
+    60800,
+    30038
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-04",
+   "values": [
+    81467,
+    22409
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-05",
+   "values": [
+    100733,
+    20726
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-06",
+   "values": [
+    122626,
+    23800
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-07",
+   "values": [
+    145496,
+    24687
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-08",
+   "values": [
+    166137,
+    22540
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-09",
+   "values": [
+    190130,
+    25375
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-10",
+   "values": [
+    213588,
+    25369
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-11",
+   "values": [
+    240027,
+    27953
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2023-12",
+   "values": [
+    276377,
+    38740
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-02",
+   "values": [
+    26714,
+    11633
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-03",
+   "values": [
+    50847,
+    27289
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-04",
+   "values": [
+    71886,
+    24350
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-05",
+   "values": [
+    93655,
+    25794
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-06",
+   "values": [
+    115651,
+    26575
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-07",
+   "values": [
+    140422,
+    28920
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-08",
+   "values": [
+    161830,
+    25196
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-09",
+   "values": [
+    193854,
+    36585
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-10",
+   "values": [
+    228968,
+    38761
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-11",
+   "values": [
+    268576,
+    44200
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2024-12",
+   "values": [
+    295979,
+    31598
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-02",
+   "values": [
+    32857,
+    21606
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-03",
+   "values": [
+    58936,
+    31750
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-04",
+   "values": [
+    82122,
+    29585
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-06",
+   "values": [
+    130573,
+    31977
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-07",
+   "values": [
+    157146,
+    31739
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-08",
+   "values": [
+    178834,
+    25973
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-11",
+   "values": [
+    270658,
+    39338
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2025-12",
+   "values": [
+    313359,
+    47067
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-02",
+   "values": [
+    45439,
+    19278
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-03",
+   "values": [
+    76790,
+    38704
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-04",
+   "values": [
+    101269,
+    31937
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-05",
+   "values": [
+    125405,
+    29935
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-06",
+   "values": [
+    149761,
+    31104
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-07",
+   "values": [
+    175007,
+    33707
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-08",
+   "values": [
+    193898,
+    25395
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-09",
+   "values": [
+    220107,
+    35094
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "vama_members",
+   "period": "2026-10",
+   "values": [
+    242913,
+    28957
+   ],
+   "chosen": null,
+   "rule": "số thành viên ngoài 60–100% số toàn thị trường: bỏ"
+  },
+  {
+   "dataset": "hyundai",
+   "period": "2023-07",
+   "values": [
+    3327,
+    4035
+   ],
+   "chosen": 4035,
+   "rule": "ưu tiên thông cáo Thành Công"
+  },
+  {
+   "dataset": "import_units",
+   "period": "2024-06",
+   "values": [
+    12901,
+    15890
+   ],
+   "chosen": 15890,
+   "rule": "ưu tiên bảng Hải quan"
+  },
+  {
+   "dataset": "import_units",
+   "period": "2025-03",
+   "values": [
+    21375,
+    21640
+   ],
+   "chosen": 21640,
+   "rule": "ưu tiên bảng Hải quan"
+  }
+ ],
+ "quarantine": [
+  {
+   "dataset": "hyundai",
+   "period": "2026-10",
+   "reason": "báo chí ghi hai số 3422 và 4322",
+   "source_url": "https://www.vietnamplus.vn/thi-truong-oto-giam-toc-trong-thang-10-cac-hang-tang-uu-dai-cuoi-nam-post1147700.vnp"
+  },
+  {
+   "dataset": "hyundai",
+   "period": "2024-12",
+   "reason": "67168 vượt 3 lần trung vị tháng lân cận (6518): khả năng là số lũy kế"
+  },
+  {
+   "dataset": "brands",
+   "period": "2025-05",
+   "reason": "bộ số theo hãng trùng y hệt 2025-01"
+  },
+  {
+   "dataset": "brands",
+   "period": "2026-01",
+   "reason": "hai nguồn tổng hợp ghi 01 và 02/2026 bằng nhau; báo chí dẫn VAMA 36.875 và 19.278 xe"
+  },
+  {
+   "dataset": "brands",
+   "period": "2026-02",
+   "reason": "hai nguồn tổng hợp ghi 01 và 02/2026 bằng nhau; báo chí dẫn VAMA 36.875 và 19.278 xe"
+  }
+ ],
+ "notes": [
+  "Số báo chí trùng số toàn thị trường của thư bìa VAMA ở 124/128 tháng có cả hai nguồn",
+  "Toyota 2025-03: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-04: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-06: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-07: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-08: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-09: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-10: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-11: tổng các mẫu xe (cấp hãng không có trong nguồn)",
+  "Toyota 2025-12: tổng các mẫu xe (cấp hãng không có trong nguồn)"
+ ],
+ "breaks": []
+}

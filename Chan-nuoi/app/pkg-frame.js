@@ -34,7 +34,7 @@ function topicLinks() {
 /* ---------- Dựng ---------- */
 const TABS = {}, used = new Set(), BUILDS = [];
 function take(sel) {
-  const n = /^[a-z]+-[0-9a-z]+$/.test(sel) ? block(sel) : $(sel);  // Chăn nuôi: id khối có chữ (cn-h1, cn-s1, cn-d1)
+  const n = /^[a-z]+-[0-9a-z]+$/.test(sel) ? block(sel) : $(sel);  // Chăn nuôi: id khối có chữ (cn-h1, cn-f1, cn-d1)
   if (!n || used.has(n) || [...used].some(u => u.contains(n))) return null;
   used.add(n); n.hidden = false; n.classList.remove('rf-hidden-legacy'); n.style.marginTop = '';
   if (/-5\d$/.test(sel)) unfold(n);

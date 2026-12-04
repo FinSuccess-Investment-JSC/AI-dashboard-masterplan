@@ -1,7 +1,7 @@
 {
   "source_url": "https://hochuathuydien.evn.com.vn/PageHoChuaThuyDienEmbedEVN.aspx",
   "requested_date": "2026-11-15",
-  "captured_at": "2026-11-26T13:55:02.181610+07:00",
+  "captured_at": "2026-12-02T14:57:09.388849+07:00",
   "rows": [
     {
       "reservoir": "A Vương",
@@ -44,11 +44,31 @@
       "generation": 172.0
     },
     {
+      "reservoir": "Bản Chát",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2026-11-15T17:00:00+07:00",
+      "offset_hours": 17.0,
+      "level": 471.4,
+      "inflow": 27.0,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
       "reservoir": "Bản Vẽ",
       "region": "Bắc Trung Bộ",
       "evn_time": "2026-11-14T23:00:00+07:00",
       "offset_hours": -1.0,
       "level": 199.31,
+      "inflow": 17.0,
+      "spill": 0.0,
+      "generation": 0.0
+    },
+    {
+      "reservoir": "Huội Quảng",
+      "region": "Tây Bắc Bộ",
+      "evn_time": "2026-11-15T17:00:00+07:00",
+      "offset_hours": 17.0,
+      "level": 368.81,
       "inflow": 17.0,
       "spill": 0.0,
       "generation": 0.0
@@ -252,6 +272,16 @@
       "inflow": null,
       "spill": 0.0,
       "generation": 81.0
+    },
+    {
+      "reservoir": "Thượng Kon Tum",
+      "region": "Tây Nguyên",
+      "evn_time": "2026-11-15T19:00:00+07:00",
+      "offset_hours": 19.0,
+      "level": 1158.57,
+      "inflow": 35.11,
+      "spill": 0.0,
+      "generation": 26.29
     },
     {
       "reservoir": "Trung Sơn",

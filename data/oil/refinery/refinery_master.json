@@ -1,0 +1,31 @@
+{
+  "dataset": "refinery_master",
+  "last_updated": "2026-12-04",
+  "refineries": [
+    {
+      "id": "dung-quat", "name": "Dung Quất", "operator": "BSR (Công ty cổ phần Lọc hóa dầu Bình Sơn)", "province": "Quảng Ngãi",
+      "capacity": [
+        {"metric": "crude_capacity_mtpa", "value": 6.5, "unit": "triệu tấn dầu thô/năm", "metric_definition": "Công suất thiết kế phân xưởng chưng cất dầu thô (CDU)", "data_status": "công bố doanh nghiệp", "source": "BSR · Báo cáo thường niên 2025", "source_url": "https://bsr.com.vn/c/document_library/get_file?uuid=bece7a50-0e45-ca15-d938-3a0b2f6929c5&groupId=37629&download=true", "source_page": "Mục Sơ đồ công nghệ NMLD Dung Quất (bảng phân xưởng, CDU)", "publication_date": "2026-04-15"},
+        {"metric": "crude_capacity_bpd", "value": 148000, "unit": "thùng/ngày", "metric_definition": "Công suất thiết kế CDU", "data_status": "công bố doanh nghiệp", "source": "BSR · Báo cáo thường niên 2025", "source_url": "https://bsr.com.vn/c/document_library/get_file?uuid=bece7a50-0e45-ca15-d938-3a0b2f6929c5&groupId=37629&download=true", "source_page": "Mục Sơ đồ công nghệ NMLD Dung Quất (bảng phân xưởng, CDU)", "publication_date": "2026-04-15"}
+      ],
+      "operations": [
+        {"period": "2025", "frequency": "annual", "metric": "operating_rate_pct", "value": 119, "unit": "% công suất thiết kế", "qualifier": "trên 119%", "metric_definition": "Công suất vận hành quy đổi bình quân năm so với công suất thiết kế (BCTN: trên 119%)", "geographic_coverage": "NMLD Dung Quất", "data_status": "thực hiện", "source": "BSR · Báo cáo thường niên 2025", "source_url": "https://bsr.com.vn/c/document_library/get_file?uuid=bece7a50-0e45-ca15-d938-3a0b2f6929c5&groupId=37629&download=true", "source_page": "Chương 02 · Điểm nhấn hoạt động SXKD 2025", "publication_date": "2026-04-15", "note": "Một số báo chí ghi 120%; dùng số trong BCTN."},
+        {"period": "2025", "frequency": "annual", "metric": "production_mt", "value": 7.94, "unit": "triệu tấn", "metric_definition": "Sản lượng sản xuất toàn BSR", "geographic_coverage": "BSR", "data_status": "thực hiện", "source": "BSR · Báo cáo thường niên 2025", "source_url": "https://bsr.com.vn/c/document_library/get_file?uuid=bece7a50-0e45-ca15-d938-3a0b2f6929c5&groupId=37629&download=true", "source_page": "Chương 02 · Báo cáo của Ban Tổng Giám đốc", "publication_date": "2026-04-15"},
+        {"period": "2025", "frequency": "annual", "metric": "consumption_mt", "value": 7.91, "unit": "triệu tấn", "metric_definition": "Sản lượng sản phẩm tiêu thụ toàn BSR", "geographic_coverage": "BSR", "data_status": "thực hiện", "source": "BSR · Báo cáo thường niên 2025", "source_url": "https://bsr.com.vn/c/document_library/get_file?uuid=bece7a50-0e45-ca15-d938-3a0b2f6929c5&groupId=37629&download=true", "source_page": "Chương 02 · Báo cáo của Ban Tổng Giám đốc", "publication_date": "2026-04-15"},
+        {"period": "9T2026", "frequency": "cumulative-9m", "metric": "production_mt", "value": 6.15, "unit": "triệu tấn", "qualifier": "khoảng", "metric_definition": "Sản lượng sản xuất lũy kế 9 tháng", "geographic_coverage": "BSR", "data_status": "báo chí trích doanh nghiệp, chưa đối chiếu tài liệu gốc", "source": "Giáo dục & Thời đại · hội thảo nhà đầu tư BSR 15/10/2026", "source_url": "https://giaoduc.net.vn/bsr-cung-co-noi-luc-mo-rong-khong-gian-tang-truong-post263415.gd", "publication_date": "2026-10-15"},
+        {"period": "9T2026", "frequency": "cumulative-9m", "metric": "consumption_mt", "value": 6.08, "unit": "triệu tấn", "qualifier": "khoảng", "metric_definition": "Sản lượng tiêu thụ lũy kế 9 tháng", "geographic_coverage": "BSR", "data_status": "báo chí trích doanh nghiệp, chưa đối chiếu tài liệu gốc", "source": "Giáo dục & Thời đại · hội thảo nhà đầu tư BSR 15/10/2026", "source_url": "https://giaoduc.net.vn/bsr-cung-co-noi-luc-mo-rong-khong-gian-tang-truong-post263415.gd", "publication_date": "2026-10-15"}
+      ]
+    },
+    {
+      "id": "nghi-son", "name": "Nghi Sơn", "operator": "NSRP (Công ty TNHH Lọc hóa dầu Nghi Sơn)", "province": "Thanh Hóa",
+      "capacity": [
+        {"metric": "crude_capacity_bpd", "value": 200000, "unit": "thùng/ngày", "metric_definition": "Công suất thiết kế", "data_status": "báo chí quốc tế (Reuters, qua The Investor)", "source": "The Investor · Nghi Son oil refinery to pause operations for maintenance", "source_url": "https://theinvestor.vn/nghi-son-oil-refinery-to-pause-operations-for-maintenance-d5945.html", "publication_date": "2023-08"},
+        {"metric": "crude_capacity_mtpa", "value": 10, "unit": "triệu tấn dầu thô/năm", "metric_definition": "Công suất thiết kế (con số thường dùng)", "data_status": "chưa đối chiếu trang NSRP", "source": "Dashboard hiện có (Dầu khí › Lọc dầu); chưa đối chiếu được nsrp.vn", "source_url": "https://nsrp.vn/", "publication_date": null}
+      ],
+      "operations": [
+        {"period": "8T2026", "frequency": "cumulative-8m", "metric": "operating_rate_pct", "value": 110.9, "unit": "% công suất thiết kế", "metric_definition": "Công suất vận hành bình quân 8 tháng đầu 2026", "geographic_coverage": "NSRP", "data_status": "báo chí trích doanh nghiệp", "source": "Vietnam News 14/10/2026", "source_url": "https://vietnamnews.vn/economy/1801913/nghi-son-refinery-to-undergo-48-day-turnaround-in-august-2027.html", "publication_date": "2026-10-14"},
+        {"period": "2026", "frequency": "peak", "metric": "operating_rate_peak_pct", "value": 125, "unit": "% công suất thiết kế", "metric_definition": "Công suất cao nhất đạt được (đỉnh tại một thời điểm, không phải bình quân kỳ)", "geographic_coverage": "NSRP", "data_status": "báo chí trích doanh nghiệp", "source": "Vietnam News 14/10/2026", "source_url": "https://vietnamnews.vn/economy/1801913/nghi-son-refinery-to-undergo-48-day-turnaround-in-august-2027.html", "publication_date": "2026-10-14"}
+      ]
+    }
+  ]
+}

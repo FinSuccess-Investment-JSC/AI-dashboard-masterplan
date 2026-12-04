@@ -8,26 +8,27 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" data-fs-font>
 <title>Ngành Đường Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=8b5f71b2e791">
+<link rel="stylesheet" href="app/sector-fin-tabs.css?v=baa3f6e77bc7">
 <script src="app/sector-boot.js?v=e24b91b2110c"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
 <script src="app/chart-lazy.js?v=588646b382f5"></script>
 <script src="app/chart-types.js?v=0a5ba7e6a996"></script>
-<script src="../data/daily-data.js?v=d0a12796739b" defer></script>
+<script src="../data/daily-data.js?v=5d7f50e1998a" defer></script>
 <script src="app/value-chain.js?v=a597c7c73610" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=e171c83d54f3" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
-<script src="app/share-image.js?v=8a02d0b54ef2" defer></script>
+<script src="app/share-image.js?v=6577c5faa969" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
 <script src="app/dashboard-ui.js?v=08a5cb16b308" defer></script>
 <script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
 <script src="app/sector-ticker.js?v=24097f7668e0" defer></script>
-<script src="../data/company-valuation.js?v=09567fd1d140" defer></script>
-<script src="../data/company-comparison.js?v=5bc9f8ce6236" defer></script>
-<script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
+<script src="../data/company-valuation.js?v=0ddd1bd9ab13" defer></script>
+<script src="../data/company-comparison.js?v=52b16db6912c" defer></script>
+<script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
 <script src="app/company-trend.js?v=cbd06a3f5d6f" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=83fa1523575f" defer></script>
@@ -41,7 +42,7 @@
 <script src="app/stock-dom.js?v=8e2aed9c870e" defer></script>
 <script src="app/layout-balance.js?v=1266e321a8da" defer></script>
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
-<link rel="stylesheet" href="app/site-sidebar.css?v=ad6932e79af1">
+<link rel="stylesheet" href="app/site-sidebar.css?v=dbd8253cb88d">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
 <script src="app/source-gap.js?v=f5423408804a" defer></script>
 <script src="app/labels-vi.js?v=1b42ffdeea84" defer></script>
@@ -52,18 +53,21 @@
 <link rel="stylesheet" href="app/sugar-policy.css?v=0ff61724a554">
 <script src="app/sugar-policy.js?v=e244e1223a0b" defer></script>
 <script src="../data/sugar-manual.js?v=fd9dc58785e3" defer></script>
-<script src="../data/sugar-financials.js?v=a0edaf9af2ae" defer></script>
+<script src="../data/sugar-financials.js?v=02d591559f8c" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
-<script src="app/peer-valuation.js?v=8ec2b9019e91" defer data-auto></script>
+<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="đường"></script>
+<script src="../data/consensus-sugar.js?v=2b4e9f93bacd" defer></script>
+<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
+<script src="app/peer-valuation.js?v=2d1e377aac1b" defer data-auto></script>
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/valuation-daily/sugar.js?v=2ef6dd2c475f" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
 <script src="app/sugar-finance.js?v=fe47be406321" defer></script>
 <script src="../data/sugar-news.js?v=798a9c2372a1" defer></script>
 <script src="app/sugar-news.js?v=871360b6799f" defer></script>
-<script src="app/site-navigation.js?v=5d51276564bc" data-release="20261202-kcn-chuoi-gia-tri"></script>
-<script src="../data/site-nav.js?v=2c124209b0fe"></script>
-<script src="app/site-sidebar.js?v=e97f4910a558"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261204-thep-tq-hrc"></script>
+<script src="../data/site-nav.js?v=a41076d424fb"></script>
+<script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
 <link rel="stylesheet" href="app/catalyst-board.css?v=3cbacede9079">
 <link rel="stylesheet" href="app/research-layout.css?v=a27a8ee6bc32">
@@ -84,14 +88,14 @@
   .majorpane[data-tab="mt2"] .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
-<link rel="stylesheet" href="app/compact-layout.css?v=cf6fd4bf5aa0">
-<script src="app/compact-layout.js?v=aca9b3bc9b70" defer></script>
+<link rel="stylesheet" href="app/compact-layout.css?v=5a4ffe061a74">
+<script src="app/compact-layout.js?v=196cbc4d77f3" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
-<link rel="stylesheet" href="app/tab-recap.css?v=89ca782c9150">
-<script src="app/tab-recap.js?v=f1f3b307b3d7" defer></script>
+<link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
+<script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
 </head>
 <body>
 <div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="sugar"><a href="../">Trang tổng</a><a href="../Dau-khi/">Dầu khí</a><a href="../Sugar/">Đường</a><a href="../Bank/">Ngân hàng</a><a href="../Dien/">Điện</a></nav><p class="site-release-note" data-release-label></p></div></div>
@@ -357,6 +361,7 @@
         <div id="trq" class="tabpane active">
           <p><b>2024:</b> hạn ngạch 126.000 tấn, đấu giá thành công 121.000 tấn (96,03%).</p>
           <p><b>2025:</b> hạn ngạch 133.000 tấn, đấu giá được 100.000 tấn tính đến 09/2025 (75,18%).</p>
+          <p><b>2026:</b> hạn ngạch công bố 139.000 tấn; phiên đấu giá <a href="https://moit.gov.vn/tin-tuc/thong-bao-ket-qua-phien-phan-giao-han-ngach-thue-quan-nhap-khau-duong-nam-2026-theo-phuong-thuc-dau-gia.html" target="_blank" rel="noopener">18/11/2026 (Bộ Công Thương)</a> phân giao 75.000 tấn (53,95%) cho 4 thương nhân: Đường Việt Nam 20.000, TTC Biên Hòa 20.000, Lam Sơn 15.000, Agris Ninh Hòa 20.000 tấn. Giá trúng thầu chưa công bố trong thông báo. Kiểm tra 02/12/2026.</p>
           <p class="note">Đây là hạn ngạch thuế ưu đãi — chỉ là một phần nhỏ trong tổng nhập khẩu chính ngạch (xem biểu đồ <a href="https://apps.fas.usda.gov/psdonline/app/index.html" target="_blank" rel="noopener">USDA PSD</a>, quy mô lớn hơn nhiều).</p>
         </div>
         <div id="share" class="tabpane">

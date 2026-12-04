@@ -1,0 +1,514 @@
+﻿group,period,entity,metric,product,value,unit,scope,source_url,publication_date,status,note,chart
+market,2015,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2015,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2015,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2015,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2016,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2016,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2016,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2016,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2017,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2017,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2017,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2017,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2018,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2018,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2018,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2018,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2019,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2019,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2019,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2019,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2020,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2020,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2020,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2020,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2021,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2021,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2021,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2021,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2022,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2022,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2022,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2022,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2023,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2023,Việt Nam,imports,all,10.2,triệu tấn,Cả nước,https://moit.gov.vn/tin-tuc/hoat-dong/bo-truong-nguyen-hong-dien-chu-tri-hoi-nghi-ve-viec-tap-trung-thuc-hien-cac-giai-phap-bao-dam-cung-ung-du-xang-dau-nam-2.html,,official_estimate,,1
+market,2023,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2023,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2023,Việt Nam,supply_traders,all,26.02,triệu m³/tấn,"Nhập khẩu, mua trong nước và pha chế",https://moit.gov.vn/tin-tuc/hoat-dong/bo-truong-nguyen-hong-dien-chu-tri-hoi-nghi-ve-viec-tap-trung-thuc-hien-cac-giai-phap-bao-dam-cung-ung-du-xang-dau-nam-2.html,,official_estimate,Họp 03/01/2024,1
+market,2023-8M,Việt Nam,supply_traders,all,18.17,triệu m³/tấn,Lũy kế; không phải tháng đơn lẻ,https://moit.gov.vn/tin-tuc/thi-truong-trong-nuoc/dam-bao-nguon-cung-xang-dau-trong-nhung-thang-cuoi-nam-2024.html,,reported,Số làm tròn theo nguồn,1
+market,2023-H1,Việt Nam,supply_traders,all,14.2,triệu m³/tấn,Lũy kế; không phải tháng đơn lẻ,https://moit.gov.vn/tin-tuc/thi-truong-trong-nuoc/bo-cong-thuong-tuyet-doi-khong-de-gian-doan-nguon-cung-xang-dau.html,,reported,Số làm tròn theo nguồn,1
+market,2024,Việt Nam,consumption,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2024,Việt Nam,imports,all,10.42,triệu tấn,Cả nước,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,reported,Ngày đăng chưa xác minh,1
+market,2024,Việt Nam,refinery_domestic_sales,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2024,Việt Nam,refinery_output,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2024,Việt Nam,supply_traders,all,,triệu m³/tấn,Cả nước,,,missing,Chưa thu thập được số năm từ nguồn gốc,0
+market,2024-8M,Việt Nam,consumption,all,18.0,triệu m³/tấn,Lũy kế; không phải tháng đơn lẻ,https://moit.gov.vn/tin-tuc/thi-truong-trong-nuoc/dam-bao-nguon-cung-xang-dau-trong-nhung-thang-cuoi-nam-2024.html,,reported,Số làm tròn theo nguồn,1
+market,2024-8M,Việt Nam,supply_traders,all,18.16,triệu m³/tấn,Lũy kế; không phải tháng đơn lẻ,https://moit.gov.vn/tin-tuc/thi-truong-trong-nuoc/dam-bao-nguon-cung-xang-dau-trong-nhung-thang-cuoi-nam-2024.html,,reported,Số làm tròn theo nguồn,1
+market,2024-H1,Việt Nam,consumption,all,13.2,triệu m³/tấn,Lũy kế; không phải tháng đơn lẻ,https://moit.gov.vn/tin-tuc/thi-truong-trong-nuoc/bo-cong-thuong-tuyet-doi-khong-de-gian-doan-nguon-cung-xang-dau.html,,reported,Số làm tròn theo nguồn,1
+market,2024-H1,Việt Nam,supply_traders,all,13.8,triệu m³/tấn,Lũy kế; không phải tháng đơn lẻ,https://moit.gov.vn/tin-tuc/thi-truong-trong-nuoc/bo-cong-thuong-tuyet-doi-khong-de-gian-doan-nguon-cung-xang-dau.html,,reported,Số làm tròn theo nguồn,1
+market,2025,Việt Nam,consumption,all,26.4,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,imports,all,12.24,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,imports,all,10.2,triệu tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,inventory,all,1.7,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,refinery_domestic_sales,all,17.76,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,refinery_domestic_sales,all,14.8,triệu tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,refinery_exports,all,0.438,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,refinery_output,all,18.06,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,refinery_output,all,15.05,triệu tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,supply_production_trade,all,29.8,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,supply_production_trade,all,24.82,triệu tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+market,2025,Việt Nam,supply_traders,all,28.6,triệu m³/tấn,Cả nước; hai nhà máy Dung Quất + Nghi Sơn đối với refinery,https://moit.gov.vn/tin-tuc/bo-cong-thuong-lam-viec-voi-cac-doanh-nghiep-xang-dau-ve-dam-bao-nguon-cung-dip-tet-va-nam-2026.html,,official_estimate,Họp 26/12/2025; ngày đăng chính xác chưa xác minh,1
+volumes,2015,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2015,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2016,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2017,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2018,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2019,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,OIL,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,sales_domestic,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,sales_total,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2020,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,OIL,sales_total,all,3132.0,nghìn m³,Theo thông cáo PVOIL,https://www.pvoil.com.vn/thong-cao-bao-chi-7,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc; thay số cũ 3154",1
+volumes,2021,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,PLX,sales_domestic,all,8420000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2021,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2021,PLX,sales_retail,all,4990000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2021,PLX,sales_total,all,12400000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2021,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,OIL,retail_share,all,26.1,%,Toàn Tổng công ty; tỷ trọng bán lẻ theo nguồn,https://pvoil.com.vn/media/5/tai-lieu-dhdcd-thuong-nien-2023-cua-pvoil.pdf#page=46,,reported,Tài liệu ĐHĐCĐ 2023; bản chụp không kiểm được,1
+volumes,2022,OIL,sales_domestic,all,3.77,triệu m³/tấn,Toàn Tổng công ty; tỷ trọng bán lẻ theo nguồn,https://pvoil.com.vn/media/5/tai-lieu-dhdcd-thuong-nien-2023-cua-pvoil.pdf#page=46,,reported,Tài liệu ĐHĐCĐ 2023; bản chụp không kiểm được,1
+volumes,2022,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,OIL,sales_total,all,4048.0,nghìn m³,Theo thông cáo PVOIL,https://www.pvoil.com.vn/thong-cao-bao-chi-7,,reported,Đơn vị đúng nguyên văn nguồn; chưa xác minh ngày đăng,1
+volumes,2022,OIL,sales_total,all,4.048,triệu m³/tấn,Toàn Tổng công ty; tỷ trọng bán lẻ theo nguồn,https://pvoil.com.vn/media/5/tai-lieu-dhdcd-thuong-nien-2023-cua-pvoil.pdf#page=46,,reported,Tài liệu ĐHĐCĐ 2023; bản chụp không kiểm được,1
+volumes,2022,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,sales_domestic,all,10400000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2022,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,sales_reexport_transit,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2022,PLX,sales_total,all,13855617.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2022,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,OIL,retail_share,all,24.5,%,Tỷ trọng tổng sản lượng kinh doanh,https://www.pvoil.com.vn/tong-giam-doc-le-manh-hung-khao-sat-thuc-te-thuc-day-dich-chuyen-mo-hinh-kinh-doanh-trong-he-thong-phan-phoi-cua-pvoil-nham-nang-cao-san-luong-thi-phan-va-hieu-qua-kinh-doanh,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc; thay số cũ 25.4",1
+volumes,2023,OIL,sales_retail,all,1.05,triệu m³,Toàn hệ thống,https://www.pvoil.com.vn/tong-giam-doc-le-manh-hung-khao-sat-thuc-te-thuc-day-dich-chuyen-mo-hinh-kinh-doanh-trong-he-thong-phan-phoi-cua-pvoil-nham-nang-cao-san-luong-thi-phan-va-hieu-qua-kinh-doanh,,official_estimate,Ước năm 2023,1
+volumes,2023,OIL,sales_total,all,5.242,triệu m³/tấn,Toàn hệ thống,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,PLX,sales_domestic,all,10300000.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,PLX,sales_international,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2023,PLX,sales_reexport_transit,all,301347.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,PLX,sales_retail,all,7018214.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,PLX,sales_total,all,14395011.0,m³/tấn,Tập đoàn; khối xăng dầu,,,reported,"Bảng bổ sung do người dùng cung cấp 04/12/2026 (số theo BCTN/công bố doanh nghiệp), chưa đối chiếu tài liệu gốc",1
+volumes,2023,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2024,OIL,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2024,OIL,retail_share,all,25.8,%,Theo tỷ trọng bán lẻ công bố,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf,2026-03-31,reported,Không nhân tổng sản lượng khi chưa rõ mẫu số,1
+volumes,2024,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2024,OIL,sales_total,all,5631.0,nghìn m³/tấn,Toàn hệ thống,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf,2026-03-31,reported,BCTN 2025 tr.26,1
+volumes,2024,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2024,PLX,market_share,all,50.0,%,Thị phần doanh nghiệp tự công bố,https://hadon.petrolimex.com.vn/bctn-2024.html,,reported,BCTN 2024; không tự tính,1
+volumes,2024,PLX,sales_domestic,all,10582700.0,m³/tấn,Tập đoàn; khối xăng dầu,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2024,PLX,sales_international,all,4788732.0,m³/tấn,Tập đoàn; khối xăng dầu,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2024,PLX,sales_reexport_transit,all,378493.0,m³/tấn,Tập đoàn; khối xăng dầu,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2024,PLX,sales_retail,all,7395922.0,m³/tấn,Tập đoàn; khối xăng dầu,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2024,PLX,sales_total,all,15749926.0,m³/tấn,Tập đoàn; khối xăng dầu,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2024,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2025,OIL,market_share,all,23.0,%,Thị trường kinh doanh nội địa,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf,2026-03-31,reported_approx,Khoảng 23%,1
+volumes,2025,OIL,retail_share,all,27.1,%,Theo tỷ trọng bán lẻ công bố,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf,2026-03-31,reported,Không nhân tổng sản lượng khi chưa rõ mẫu số,1
+volumes,2025,OIL,sales_retail,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2025,OIL,sales_total,all,6060.0,nghìn m³/tấn,Toàn hệ thống,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf,2026-03-31,reported,BCTN 2025 tr.26,1
+volumes,2025,OIL,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2025,PLX,market_share,all,,%,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2025,PLX,sales_domestic,all,11368581.0,m³/tấn,Tập đoàn; khối xăng dầu,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2025,PLX,sales_international,all,5791365.0,m³/tấn,Tập đoàn; khối xăng dầu,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2025,PLX,sales_reexport_transit,all,545064.0,m³/tấn,Tập đoàn; khối xăng dầu,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2025,PLX,sales_retail,all,7923048.0,m³/tấn,Tập đoàn; khối xăng dầu,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2025,PLX,sales_total,all,17705010.0,m³/tấn,Tập đoàn; khối xăng dầu,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,BCTN; ngày công bố chính xác chưa xác minh; bán lẻ không cộng vào phân tổ địa lý,1
+volumes,2025,PLX,sales_wholesale,all,,m³/tấn,Chưa xác định,,,missing,Chưa có số công bố trực tiếp,0
+volumes,2025,PTH,sales_total,all,29006.0,m³,"PTS Hà Tây, không phải PLX hợp nhất",https://files.petrolimex.com.vn/pdfs/88e1540226d440039e670981c7bd38c2/5a6e3002e4f14e5aaa19549a35dd914c/C%C3%B4ng%20b%E1%BB%91%20BCTN%202025.pdf#page=25,,exclude_from_PLX,Số đối chiếu; loại khỏi chart PLX,0
+stores,2015,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2015,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2016,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2016,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2017,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2017,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2018,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2018,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2019,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2019,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2020,OIL,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2020,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2021,OIL,stores_direct,all,611.0,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,conflict,Biểu đồ tr.31; 2021 lệch biểu đồ khác,0
+stores,2021,OIL,stores_direct,all,610.0,cửa hàng,Hệ thống trực thuộc,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=36,2026-03-31,conflict,Biểu đồ tr.35–36; giữ cả 610 và 611,0
+stores,2021,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2022,OIL,stores_direct,all,655.0,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác,1
+stores,2022,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2023,OIL,stores_direct,all,756.0,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác,1
+stores,2023,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2024,OIL,stores_direct,all,838.0,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác,1
+stores,2024,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2024,PLX,stores_network,all,4300.0,cửa hàng,"Toàn quốc, chưa tách sở hữu/nhượng quyền",https://hadon.petrolimex.com.vn/bctn-2024.html,,reported_lower_bound,Hơn 4.300; không dùng làm mẫu số năng suất trực thuộc,1
+stores,2024,PLX,stores_new,all,93.0,cửa hàng,Đầu tư phát triển mới đưa vào hoạt động,https://tayaninh.petrolimex.com.vn/bctn-2024-hoatdongtrongnam.html,,reported,,1
+stores,2025,OIL,stores_agents_franchise,all,1600.0,cửa hàng,Đại lý/nhượng quyền,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=9,2026-03-31,reported_approx,Gần 1.600,1
+stores,2025,OIL,stores_direct,all,950.0,cửa hàng,Hệ thống trực thuộc; không đồng nghĩa sở hữu pháp lý 100%,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=32,2026-03-31,reported,Biểu đồ tr.31; 2021 lệch biểu đồ khác,1
+stores,2025,OIL,stores_network,all,2500.0,cửa hàng,Trực thuộc + đại lý/nhượng quyền,https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf#page=9,2026-03-31,reported_approx,Khoảng 2.500,1
+stores,2025,PLX,stores_direct,all,,cửa hàng,Trực thuộc,,,missing,Chưa xác minh,0
+stores,2025,PLX,stores_new,all,76.0,cửa hàng,Đầu tư phát triển mới đưa vào hoạt động,https://phr.petrolimex.com.vn/bctn-2025-hoatdongtrongnam.html,,reported,,1
+stores,2025-04,OIL,stores_direct,all,871.0,cửa hàng,Hệ thống CHXD PVOIL,https://www.pvoil.com.vn/dang-bo-tong-cong-ty-dau-viet-nam-to-chuc-thanh-cong-dai-hoi-dai-bieu-lan-thu-iv-nhiem-ky-2025-2030,,reported,Cuối tháng 4,1
+stores,2026-9M,OIL,stores_direct,all,1082.0,cửa hàng,Hệ thống CHXD PVOIL,https://pvoil.com.vn/pvoil-gan-cong-tac-xay-dung-dang-voi-muc-tieu-tang-truong-tap-trung-hoan-thanh-ke-hoach-nam-2026,,reported,Báo cáo 9 tháng; ngày đăng chưa xác minh,1
+stores,2026-H1,OIL,stores_direct,all,1037.0,cửa hàng,Hệ thống CHXD PVOIL,https://pvoil.com.vn/pvoil-so-ket-6-thang-dau-nam-2026-vuot-qua-kho-khan-nam-bat-co-hoi-no-luc-hoan-thanh-ke-hoach-nam-2026,,reported,Họp 06/07/2026; ngày đăng chưa xác minh,1
+stores,2026-Q1,OIL,stores_direct,all,,cửa hàng,Hệ thống CHXD PVOIL,https://www.pvoil.com.vn/quy-i-nam-2026-pvoil-linh-hoat-dieu-hanh-dam-bao-on-dinh-nguon-cung,,missing,986 do người dùng cung cấp; chưa xác minh nguồn,0
+world,2026-11-05,BCT,world_price_avg,DO 0.05S,163.595,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-5-11.html,2026-11-05,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-05,BCT,world_price_avg,FO 180CST 3.5S,732.785,USD/tấn,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-5-11.html,2026-11-05,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-05,BCT,world_price_avg,RON92,112.615,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-5-11.html,2026-11-05,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-05,BCT,world_price_avg,RON95,113.865,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/mot-so-thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-5-11.html,2026-11-05,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-05,BCT,world_price_avg,kerosene,,USD/thùng,Dầu hỏa,,,not_applicable,Không còn là mặt hàng công bố giá cơ sở từ 29/04/2026,0
+world,2026-11-12,BCT,world_price_avg,DO 0.05S,152.28,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-12-11.html,2026-11-12,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-12,BCT,world_price_avg,FO 180CST 3.5S,620.545,USD/tấn,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-12-11.html,2026-11-12,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-12,BCT,world_price_avg,RON92,103.973,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-12-11.html,2026-11-12,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-12,BCT,world_price_avg,RON95,106.028,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-12-11.html,2026-11-12,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-12,BCT,world_price_avg,kerosene,,USD/thùng,Dầu hỏa,,,not_applicable,Không còn là mặt hàng công bố giá cơ sở từ 29/04/2026,0
+world,2026-11-19,BCT,world_price_avg,DO 0.05S,148.73,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hang-gia-xang-dau-ngay-19-11-2026.html,2026-11-19,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-19,BCT,world_price_avg,FO 180CST 3.5S,584.472,USD/tấn,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hang-gia-xang-dau-ngay-19-11-2026.html,2026-11-19,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-19,BCT,world_price_avg,RON92,100.784,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hang-gia-xang-dau-ngay-19-11-2026.html,2026-11-19,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-19,BCT,world_price_avg,RON95,103.216,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hang-gia-xang-dau-ngay-19-11-2026.html,2026-11-19,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-19,BCT,world_price_avg,kerosene,,USD/thùng,Dầu hỏa,,,not_applicable,Không còn là mặt hàng công bố giá cơ sở từ 29/04/2026,0
+world,2026-11-19,BCT,world_price_daily,DO 0.05S,138.73,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-19,BCT,world_price_daily,FO 180CST 3.5S,548.11,USD/tấn,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-19,BCT,world_price_daily,RON92,94.97,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-19,BCT,world_price_daily,RON95,97.23,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-20,BCT,world_price_daily,DO 0.05S,140.49,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-20,BCT,world_price_daily,FO 180CST 3.5S,536.8,USD/tấn,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-20,BCT,world_price_daily,RON92,92.69,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-20,BCT,world_price_daily,RON95,96.15,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-23,BCT,world_price_daily,DO 0.05S,138.57,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-23,BCT,world_price_daily,FO 180CST 3.5S,539.36,USD/tấn,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-23,BCT,world_price_daily,RON92,92.08,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-23,BCT,world_price_daily,RON95,95.54,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-24,BCT,world_price_daily,DO 0.05S,133.77,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-24,BCT,world_price_daily,FO 180CST 3.5S,516.03,USD/tấn,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-24,BCT,world_price_daily,RON92,89.06,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-24,BCT,world_price_daily,RON95,92.52,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-25,BCT,world_price_daily,DO 0.05S,131.63,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-25,BCT,world_price_daily,FO 180CST 3.5S,522.9,USD/tấn,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-25,BCT,world_price_daily,RON92,88.31,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-25,BCT,world_price_daily,RON95,90.13,USD/thùng,Phụ lục công văn kỳ 26/11/2026,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf#page=6,2026-11-26,reported,Đã đối chiếu ảnh trang 6,1
+world,2026-11-26,BCT,world_price_avg,DO 0.05S,136.638,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-26-11-2026.html,2026-11-26,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-26,BCT,world_price_avg,FO 180CST 3.5S,532.64,USD/tấn,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-26-11-2026.html,2026-11-26,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-26,BCT,world_price_avg,RON92,91.422,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-26-11-2026.html,2026-11-26,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-26,BCT,world_price_avg,RON95,94.314,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-ve-viec-dieu-hanh-gia-xang-dau-ngay-26-11-2026.html,2026-11-26,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-11-26,BCT,world_price_avg,kerosene,,USD/thùng,Dầu hỏa,,,not_applicable,Không còn là mặt hàng công bố giá cơ sở từ 29/04/2026,0
+world,2026-12-03,BCT,world_price_avg,DO 0.05S,137.898,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html,2026-12-03,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-12-03,BCT,world_price_avg,FO 180CST 3.5S,568.756,USD/tấn,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html,2026-12-03,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-12-03,BCT,world_price_avg,RON92,92.612,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html,2026-12-03,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-12-03,BCT,world_price_avg,RON95,96.12,USD/thùng,Bình quân giữa hai kỳ điều hành,https://moit.gov.vn/tin-tuc/thong-tin-dieu-hanh-gia-xang-dau-ngay-3-12-2026.html,2026-12-03,reported,"Mazut USD/tấn, không phải USD/thùng",1
+world,2026-12-03,BCT,world_price_avg,kerosene,,USD/thùng,Dầu hỏa,,,not_applicable,Không còn là mặt hàng công bố giá cơ sở từ 29/04/2026,0
+domestic,2026-11-26,BCT,retail_price_ceiling,DO 0.05S,24965.0,VND/lít,Giá tối đa BCT; không gắn nhãn giá PLX Vùng 1/2,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,Hiệu lực 15:00,1
+domestic,2026-11-26,BCT,retail_price_ceiling,E10RON95-III,19056.0,VND/lít,Giá tối đa BCT; không gắn nhãn giá PLX Vùng 1/2,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,Hiệu lực 15:00,1
+domestic,2026-11-26,BCT,retail_price_ceiling,E5RON92,18391.0,VND/lít,Giá tối đa BCT; không gắn nhãn giá PLX Vùng 1/2,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,Hiệu lực 15:00,1
+domestic,2026-11-26,BCT,retail_price_ceiling,FO 180CST 3.5S,17570.0,VND/kg,Giá tối đa BCT; không gắn nhãn giá PLX Vùng 1/2,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,Hiệu lực 15:00,1
+components,2026-11-01,Chính phủ,excise_tax,gasoline,0.0,%,Xăng các loại,https://fzz.petrolimex.com.vn/ndi/thong-cao-bao-chi/petrolimex-dieu-chinh-gia-xang-dau-tu-15-gio-00-phut-ngay-26-11-2026.html,2026-11-26,reported,"NQ 45/2026/NQ-CP, hiệu lực 01/11/2026–31/03/2027; thông cáo doanh nghiệp, chưa đối chiếu văn bản luật gốc",1
+components,2026-11-26,BCT,VAT,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+components,2026-11-26,BCT,base_price,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+components,2026-11-26,BCT,bog_contribution,Diesel,500.0,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN,1
+components,2026-11-26,BCT,bog_contribution,Mazut,1000.0,VND/kg,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN,1
+components,2026-11-26,BCT,bog_contribution,Xăng sinh học,1400.0,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN,1
+components,2026-11-26,BCT,bog_draw,Diesel,0.0,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN,1
+components,2026-11-26,BCT,bog_draw,Mazut,0.0,VND/kg,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN,1
+components,2026-11-26,BCT,bog_draw,Xăng sinh học,0.0,VND/lít,Quỹ BOG nguồn tạm ứng NSNN,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,reported,CV 10094/BCT-TTTN,1
+components,2026-11-26,BCT,environment_tax,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+components,2026-11-26,BCT,excise_tax_component,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+components,2026-11-26,BCT,import_tax,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+components,2026-11-26,BCT,normative_cost,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+components,2026-11-26,BCT,normative_profit,all,,,Chưa có bảng cấu phần chi tiết,https://moit.gov.vn/upload/2005517/20261126/cv_10094_dieu_hanh_ngay_26_11_2026_cd49e.pdf,2026-11-26,missing,Không suy ngược từ giá bán,0
+import_by_product,2025-01,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-01,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-02,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-03,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-04,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-05,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-06,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-07,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-08,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-09,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-10,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-11,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2025-12,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-01,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-02,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-03,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-04,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-05,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-06,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-07,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-08,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-09,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-10,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_value,diesel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_value,gasoline,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_value,jet_fuel,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_value,kerosene,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_value,mazut,,USD,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_volume,diesel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_volume,gasoline,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_volume,jet_fuel,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_volume,kerosene,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0
+import_by_product,2026-11,Việt Nam,import_volume,mazut,,tấn,Theo HS; chưa đối chiếu mã,,,missing,Chưa trích được bảng Hải quan cấp mã HS,0

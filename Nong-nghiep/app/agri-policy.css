@@ -1,0 +1,115 @@
+/* Nông nghiệp · Bức tranh ngành › 07 Chính sách. Chỉ áp trong #agri-policy; màu brand navy/teal/xám, có chế độ tối. */
+#agri-policy{--ap-navy:#1D2678;--ap-blue:#2938A8;--ap-teal:#59C5C8;--ap-ink:#303540;--ap-muted:#64748B;--ap-line:#E3E7F0;--ap-soft:#F5F7FC;--ap-card:#fff;--ap-neg:#B3303F;--ap-pos:#1F7A4D;--ap-sky:#8FA2DE;--ap-old:#B9C0D6;font-variant-numeric:tabular-nums;color:var(--ap-ink)}
+html[data-theme="dark"] #agri-policy,:root[data-theme="dark"] #agri-policy{--ap-navy:#C7CDF5;--ap-blue:#9FA9F0;--ap-ink:#F5F5F5;--ap-muted:#A3A3A3;--ap-line:#2A2A2A;--ap-soft:#1F1F1F;--ap-card:#161616;--ap-neg:#F08A93;--ap-pos:#4FD69C;--ap-sky:#5A6BB8;--ap-old:#3a3f55}
+#agri-policy .ap-groups{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+#agri-policy .ap-groups button{font:600 13.5px Inter,system-ui,sans-serif;padding:9px 14px;border:1px solid var(--ap-line);border-radius:999px;background:var(--ap-card);color:var(--ap-ink);cursor:pointer}
+#agri-policy .ap-groups button[aria-selected="true"]{background:var(--ap-navy);border-color:var(--ap-navy);color:#fff}
+html[data-theme="dark"] #agri-policy .ap-groups button[aria-selected="true"]{color:#0A0A0A}
+#agri-policy .ap-pane[hidden]{display:none}
+#agri-policy .ap-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;align-items:start}
+#agri-policy .ap-toc{position:sticky;top:12px}
+#agri-policy .ap-toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+#agri-policy .ap-toc a{display:flex;gap:8px;font:500 13px/1.35 Inter,system-ui,sans-serif;padding:9px 11px;border:1px solid var(--ap-line);border-radius:10px;background:var(--ap-card);color:var(--ap-ink);text-decoration:none}
+#agri-policy .ap-toc a span{font-weight:700;color:var(--ap-blue);flex:none}
+#agri-policy .ap-toc a.active{border-color:var(--ap-blue);background:var(--ap-soft);box-shadow:inset 3px 0 0 var(--ap-blue)}
+#agri-policy .ap-mods{display:flex;flex-direction:column;gap:16px;min-width:0}
+#agri-policy .ap-module{background:var(--ap-card);border:1px solid var(--ap-line);border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,24,64,.04);min-width:0;scroll-margin-top:70px}
+#agri-policy .ap-mh{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 10px}
+#agri-policy .ap-code{flex:none;padding:2px 8px;border-radius:7px;background:var(--ap-soft);color:var(--ap-blue);font:700 12px Inter,sans-serif;margin-top:3px}
+#agri-policy .ap-mh h3{margin:0;flex:1 1 300px;font:700 18px/1.35 Inter,system-ui,sans-serif;color:var(--ap-navy);background:none!important;padding:0!important;box-shadow:none!important;border:0!important}
+#agri-policy .ap-badge{padding:2px 9px;border-radius:999px;background:#FFF3C4;color:#7A5B00;font:600 11.5px Inter,sans-serif}
+#agri-policy .ap-badge.b-soon{background:#E3F5F5;color:#11393b}
+#agri-policy .ap-insight{margin:10px 0 14px;padding:10px 14px;border-left:4px solid var(--ap-teal);background:var(--ap-soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.6}
+#agri-policy .ap-viz{position:relative;margin:0 0 10px;padding:0;border:0;min-width:0}
+#agri-policy .ap-viz .chart-title{font:700 14px Inter,sans-serif;color:var(--ap-navy)}
+#agri-policy .ap-viz .chart-sub{font-size:12.5px;color:var(--ap-muted);margin:2px 0 8px}
+#agri-policy .ap-draw{width:100%;min-height:120px}
+#agri-policy .pw-src{margin-top:8px;text-align:right;font-size:11.5px;color:var(--ap-muted)}
+#agri-policy .ap-sub2{margin:14px 0 4px;font:600 13px Inter,sans-serif;color:var(--ap-navy)}
+#agri-policy .ap-svg{display:block;max-width:100%;height:auto;overflow:visible}
+#agri-policy .ap-svg text{font-family:Inter,system-ui,sans-serif;fill:var(--ap-ink)}
+#agri-policy .ap-svg .ax,#agri-policy .ap-svg .axl{font-size:11px;fill:var(--ap-muted)}
+#agri-policy .ap-svg .lb{font-size:12.5px;font-weight:500}
+#agri-policy .ap-svg .lb.b{font-weight:700}
+#agri-policy .ap-svg .lb.past{fill:var(--ap-muted)}
+#agri-policy .ap-svg .vl{font-size:11.5px;font-weight:700}
+#agri-policy .ap-svg .vl.in{fill:#fff}
+#agri-policy .ap-svg .vl.hl{fill:var(--ap-navy)}
+#agri-policy .ap-svg .vl.mut{fill:var(--ap-muted);font-weight:500}
+#agri-policy .ap-svg .vl.pos{fill:var(--ap-pos)}
+#agri-policy .ap-svg .vl.neg{fill:var(--ap-neg)}
+#agri-policy .ap-svg .vl.teal{fill:#1f7f83}
+#agri-policy .ap-svg .gl{stroke:var(--ap-line);stroke-width:1}
+#agri-policy .ap-svg line.axl{stroke:var(--ap-muted);stroke-width:1}
+#agri-policy .ap-svg .zero{stroke:var(--ap-muted);stroke-width:1}
+#agri-policy .ap-svg .now{stroke:#D83A4A;stroke-width:2}
+#agri-policy .ap-svg .band,#agri-policy .ap-svg .area{fill:rgba(89,197,200,.2)}
+#agri-policy .ap-svg circle.mk{fill:var(--ap-navy);stroke:var(--ap-card);stroke-width:1.5}
+#agri-policy .ap-svg .mkn{fill:#fff;font-size:11px;font-weight:700}
+html[data-theme="dark"] #agri-policy .ap-svg .mkn{fill:#0A0A0A}
+#agri-policy .ap-svg .tgt{stroke:var(--ap-teal);stroke-width:2;stroke-dasharray:4 3}
+#agri-policy .ap-svg .msl{stroke:var(--ap-navy);stroke-width:2}
+#agri-policy .ap-svg .msl.past{stroke:var(--ap-old)}
+#agri-policy .ap-svg .stepl{fill:none;stroke:var(--ap-navy);stroke-width:2.5}
+#agri-policy .ap-svg .ap-arrow-l{stroke:var(--ap-teal);stroke-width:2.5}
+#agri-policy .f-navy{fill:var(--ap-navy)}
+#agri-policy .f-sky{fill:var(--ap-sky)}
+#agri-policy .f-old{fill:var(--ap-old)}
+#agri-policy .f-teal{fill:var(--ap-teal)}
+#agri-policy .f-draft{fill:#FFD45D}
+#agri-policy .f-target{fill:none;stroke:var(--ap-teal);stroke-width:2;stroke-dasharray:4 3}
+#agri-policy .f-ring{fill:var(--ap-card);stroke:var(--ap-navy);stroke-width:2.5}
+#agri-policy .f-ring.past{stroke:var(--ap-old)}
+#agri-policy .ap-key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:12px;color:var(--ap-muted)}
+#agri-policy .ap-key i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-2px;border-radius:3px;background:var(--ap-sky)}
+#agri-policy .ap-key i.k-navy{background:var(--ap-navy)}
+#agri-policy .ap-key i.k-sky{background:var(--ap-sky)}
+#agri-policy .ap-key i.k-teal{background:var(--ap-teal)}
+#agri-policy .ap-key i.k-draft{background:#FFD45D}
+#agri-policy .ap-key i.k-target{background:none;border:2px dashed var(--ap-teal)}
+#agri-policy .ap-share{display:flex;gap:2px;margin:6px 0 2px;min-height:48px;border-radius:8px;overflow:hidden}
+#agri-policy .ap-share i{display:flex;flex-direction:column;justify-content:center;padding:6px 10px;font-style:normal;font-size:12px;min-width:0}
+#agri-policy .ap-share .s-eu{background:var(--ap-navy);color:#fff}
+#agri-policy .ap-share .s-rest{background:var(--ap-soft);color:var(--ap-ink)}
+html[data-theme="dark"] #agri-policy .ap-share .s-eu{color:#0A0A0A}
+#agri-policy .ap-share b{font-weight:700}
+#agri-policy .ap-tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+#agri-policy .ap-tl-i{padding:8px 11px;border:1px solid var(--ap-line);border-radius:10px;background:var(--ap-soft);font-size:12.5px;line-height:1.45}
+#agri-policy .ap-tl-i b{display:block;color:var(--ap-navy);margin-bottom:2px}
+#agri-policy .ap-tl-i b span{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;margin-right:6px;border-radius:50%;background:var(--ap-navy);color:#fff;font-size:11px}
+#agri-policy .ap-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:8px 0}
+#agri-policy .ap-dcs,#agri-policy .ap-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#agri-policy .ap-dc{display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border-radius:999px;font:500 12px Inter,sans-serif;border:1px solid var(--ap-line);cursor:help;background:var(--ap-soft)}
+#agri-policy .ap-dc.d-up{background:#E6F6EE;color:#17663F;border-color:#BFE5D0}
+#agri-policy .ap-dc.d-down{background:#FCE8EA;color:#9A2634;border-color:#F3C3C9}
+#agri-policy .ap-dc.d-flat{color:var(--ap-muted)}
+html[data-theme="dark"] #agri-policy .ap-dc.d-up{background:#12281E;color:#7FE0B0;border-color:#1F4A35}
+html[data-theme="dark"] #agri-policy .ap-dc.d-down{background:#2C1317;color:#F2A0A8;border-color:#5A2830}
+#agri-policy .ap-chan{padding:3px 9px;border-radius:999px;background:var(--ap-soft);color:var(--ap-blue);font:500 12px Inter,sans-serif;border:1px solid var(--ap-line)}
+#agri-policy .ap-sep{flex:1 0 12px}
+#agri-policy .ap-tk{padding:3px 9px;border-radius:7px;font:700 12px Inter,sans-serif;background:var(--ap-soft);color:var(--ap-navy);border:1px solid var(--ap-line);text-decoration:none}
+#agri-policy .ap-tk.t-direct{background:var(--ap-navy);color:#fff;border-color:var(--ap-navy)}
+html[data-theme="dark"] #agri-policy .ap-tk.t-direct{color:#0A0A0A}
+#agri-policy .ap-tk.t-potential{border-style:dashed}
+#agri-policy .ap-draftb{padding:3px 9px;border-radius:7px;background:#FFF3C4;color:#7A5B00;font:600 12px Inter,sans-serif}
+#agri-policy .ap-detail{margin-top:8px;border:1px solid var(--ap-line);border-radius:10px;padding:0 12px}
+#agri-policy .ap-detail summary{cursor:pointer;padding:10px 0;font:600 13px Inter,sans-serif;color:var(--ap-blue)}
+#agri-policy .ap-dbody{padding-bottom:10px;font-size:13px;line-height:1.65}
+#agri-policy .ap-dbody p{margin:6px 0}
+#agri-policy .ap-who{display:flex;flex-direction:column;gap:3px}
+#agri-policy .ap-who b.d-up{color:var(--ap-pos)}
+#agri-policy .ap-who b.d-down{color:var(--ap-neg)}
+#agri-policy .ap-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:8px 0}
+#agri-policy .ap-kv dt{font-weight:700;color:var(--ap-navy)}
+#agri-policy .ap-kv dd{margin:0}
+#agri-policy .ap-note,#agri-policy .ap-refs{color:var(--ap-muted);font-size:12.5px}
+#agri-policy .ap-refs a{color:var(--ap-blue)}
+@media (max-width:820px){
+  #agri-policy .ap-layout{grid-template-columns:minmax(0,1fr)}
+  #agri-policy .ap-toc{position:static}
+  #agri-policy .ap-toc ol{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+  #agri-policy .ap-toc a{white-space:nowrap}
+  #agri-policy .ap-module{padding:14px}
+  #agri-policy .ap-mh h3{font-size:16px}
+  #agri-policy .ap-kv{grid-template-columns:minmax(0,1fr)}
+}

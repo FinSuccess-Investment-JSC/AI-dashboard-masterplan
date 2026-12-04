@@ -42,6 +42,8 @@ html.fs-compact .ov-nav .tabbtn.active,html.fs-compact .pp-nav .tabbtn.active{ba
 html.fs-compact .ov-nav .tabbtn.active>span:first-child,html.fs-compact .pp-nav .tabbtn.active>span:first-child{opacity:.75}
 .cl-tools{display:flex;align-items:center;gap:10px;position:absolute;right:0;top:0;z-index:2}
 .cl-tools:has(.cl-period[hidden]):not(:has(.cl-asof:not(:empty))){display:none}
+.cl-tools.cl-sticky{position:sticky;right:auto;margin-left:auto;width:fit-content;max-width:100%;z-index:7}
+html.fs-compact .cl-navhost>.cl-nav.ov-nav,html.fs-compact .cl-navhost>.cl-nav.pp-nav{background:var(--fs-page,#fff)!important;padding-top:4px!important;padding-bottom:4px!important;z-index:7}
 .cl-asof{font:500 12px/1 Inter,system-ui,sans-serif;color:var(--muted,#6b7280);white-space:nowrap}
 .cl-period{display:inline-flex;align-items:center;gap:0;border:1px solid var(--line,#dce1e9);border-radius:8px;overflow:hidden;background:var(--card,#fff)}
 .cl-period[hidden]{display:none}
@@ -87,3 +89,16 @@ html.fs-compact .pp-panel.pp-q,html.fs-compact .ov-sec{content-visibility:auto;c
 
 /* Chế độ tối: nút đang chọn dùng màu nhấn sáng hơn */
 html[data-theme=dark] .ov-nav .tabbtn.active,html[data-theme=dark] .pp-nav .tabbtn.active,html[data-theme=dark] .cl-period>button[aria-pressed=true]{background:#3B4BC8!important;border-color:#3B4BC8!important;color:#fff!important}
+/* Hàng tab con luôn một hàng (03/12/2026): không để tab Chính sách rớt xuống dòng dưới; quá bề ngang thì cuộn ngang. Nút gọn lại để vừa 8 tab. */
+html.fs-compact .ov-nav,html.fs-compact .pp-nav{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:thin;max-width:100%}
+html.fs-compact .ov-nav .tabbtn,html.fs-compact .pp-nav .tabbtn{min-width:0!important;padding:0 14px!important;white-space:nowrap;flex:0 0 auto!important}
+/* Bộ chọn Số kỳ xếp dưới hàng tab khi hàng tab quá dài. */
+html.fs-compact .cl-nav.cl-stack{padding-right:0!important;margin-bottom:6px!important}
+html.fs-compact .cl-nav.cl-stack+.cl-tools{position:static;justify-content:flex-end;margin:0 0 12px;max-width:100%!important;top:auto}
+/* Tab Chính sách: khung vàng nổi bật để người xem biết mà bấm. */
+html.fs-compact .ov-nav .tabbtn.cl-policy,html.fs-compact .pp-nav .tabbtn.cl-policy{margin-left:10px;position:sticky;right:0;z-index:2;border:1.5px solid #c98a00!important;background:linear-gradient(180deg,#FFFBEF,#FFF0C7)!important;color:#6b4a00!important;box-shadow:0 2px 8px rgba(201,138,0,.28)!important}
+html.fs-compact .ov-nav .tabbtn.cl-policy::before,html.fs-compact .pp-nav .tabbtn.cl-policy::before{content:"§";font-weight:800;color:#c98a00;margin-right:2px}
+html.fs-compact .ov-nav .tabbtn.cl-policy:hover,html.fs-compact .pp-nav .tabbtn.cl-policy:hover{box-shadow:0 3px 12px rgba(201,138,0,.45)!important}
+html.fs-compact .ov-nav .tabbtn.cl-policy.active,html.fs-compact .pp-nav .tabbtn.cl-policy.active{background:#1D2678!important;border-color:#c98a00!important;color:#fff!important;box-shadow:0 0 0 2px rgba(201,138,0,.5)!important}
+html[data-theme=dark] .ov-nav .tabbtn.cl-policy:not(.active),html[data-theme=dark] .pp-nav .tabbtn.cl-policy:not(.active){background:#3a2f12!important;color:#ffd77a!important;border-color:#c98a00!important}
+@media (max-width:760px){html.fs-compact .ov-nav .tabbtn.cl-policy,html.fs-compact .pp-nav .tabbtn.cl-policy{margin-left:4px}}

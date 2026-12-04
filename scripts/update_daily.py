@@ -331,7 +331,7 @@ def load_sugar_world_shares():
 
 def merge_good(old, fresh, floor):
     latest=max(r['date'] for r in fresh['records'])
-    previous=old.get('latest_observation') or floor
+    previous=old.get('eia_latest') or old.get('latest_observation') or floor  # eia_latest: mốc EIA trước phần đuôi Vĩ mô (scripts/cmd_daily_tail.py)
     if latest<previous:raise ValueError(f'Source regressed: {latest} < {previous}')
     if old.get('records') and len(fresh['records'])<len(old['records'])*.8:raise ValueError('History unexpectedly truncated')
     fresh['latest_observation']=latest

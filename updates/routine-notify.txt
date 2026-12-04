@@ -1,8 +1,7 @@
-Routine Wi 02/12/2026: cập nhật 29/31 mục (Bank + 9 ngành).
-Mới nhất: BDI 3.049 và Brent 94,41 (02/12), vàng SJC 130.000 nghìn/lượng, heo hơi 54,2 nghìn/kg, P4 28.330 / NaOH 560 CNY/tấn (01/12), TPCP 10Y 4,541%.
-Vĩ mô NSO mới nhất T10/2026 (bán lẻ 695.472 tỷ, CPI 5,09% YoY, XK thủy sản 1.263,6 triệu USD).
-Bank: lãi suất liên ngân hàng ON 30/11 7,16% (tăng 125 bps), huy động 12T nhóm NHTM lớn T11 5,64%; tin CBTT/ai_news đã thay.
-Lỗi 1: bank gbond_primary_auctions (ingest báo thiếu cột winning_yield), giữ số đến 21/10.
-Lỗi 2: Fearnleys vẫn 404 (19 chỉ tiêu), giữ số cũ.
-sector_ratio_daily/sector_fs_ins vẫn rỗng (cây Wi v3), P/E ngành giữ số cũ.
+Routine 13:00 02/12/2026 — xử lý 6/10 mục đầu hàng chờ.
+Đường (sugar.trade): thêm TRQ 2026 — hạn ngạch 139.000 t, đấu giá 18/11 phân giao 75.000 t (53,95%), 4 thương nhân; chưa có giá trúng thầu.
+Cảng (port.projects): không có tiến độ mới xác minh được, giữ nguyên.
+Xây dựng (province-index-bot): bản tin HHV Q3/2026 đã có trong trang; chỉ số giá Bắc Ninh chưa kiểm.
+Lỗi: port.throughput (moc.gov.vn 503), sugar.crop (không tìm được bài gốc), power.calendar (không có trong registry).
+Test nền có 12 lỗi sẵn có (test_agri, test_bizmap... và khối bl-08m chưa có lịch); không do lượt này.
 Chưa kiểm giao diện bằng trình duyệt.

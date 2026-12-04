@@ -105,6 +105,12 @@ def main():
     # P/E, P/B dài hạn theo tuần (Tài chính ngành › So sánh doanh nghiệp › Định giá).
     results['valuation_history'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_valuation_history.py')], cwd=ROOT).returncode
     results['valuation_daily'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_valuation_daily.py')], cwd=ROOT).returncode  # 02/12/2026: P/E, P/B theo ngày cho Định giá mọi ngành
+    # 03/12/2026: tab Điện › Tài chính ngành › Định giá · Consensus; chỉ đọc file đã có (WiData chụp sẵn + định giá vừa cập nhật), không gọi mạng.
+    results['power_consensus'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_power_consensus.py')], cwd=ROOT).returncode
+    # Tab Định giá · Consensus của các ngành khác (khuôn Điện): chỉ đọc file đã có, không gọi mạng.
+    results['sector_consensus'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_sector_consensus.py')], cwd=ROOT).returncode
+    # 03/12/2026: tab Chính sách Xây dựng đọc chuỗi vĩ mô (vốn đầu tư công) vừa cập nhật → dựng lại để khớp test.
+    results['construction_policy'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'build_construction_policy.py')], cwd=ROOT).returncode
     if args.comparison:
         results['comparison'] = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'update_company_comparison.py')], cwd=ROOT).returncode
     after = signature(args.comparison)

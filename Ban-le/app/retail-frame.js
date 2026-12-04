@@ -1,6 +1,6 @@
 /* Bán lẻ & tiêu dùng · khung 4 tab theo mẫu Điện (26/11/2026), dựng từ khung Thủy sản (Thuy-san/app/seafood-frame.js).
    Tab lớn: Tổng quan ngành (#mt1: 00 Bản đồ ngành · 01 Chuỗi giá trị theo loại hình doanh nghiệp · 02 Triển vọng; bỏ Mô hình kiếm tiền, Vị trí chu kỳ 27/11/2026; Bản tin dữ liệu ở đầu)
-          · Bức tranh ngành (#mt2: 01 Toàn ngành · 02 Bán lẻ hiện đại & điện máy · 03 Trang sức · 04 Hàng tiêu dùng nhanh · 05 Mạng lưới bán lẻ · 06 Chính sách & thuế)
+          · Bức tranh ngành (#mt2: 01 Toàn ngành · 02 Bán lẻ hiện đại & điện máy · 03 Trang sức · 04 Hàng tiêu dùng nhanh · 05 Mạng lưới bán lẻ · 06 Chính sách)
           · Tài chính ngành (#mt14: 01 Tài chính ngành · 02 Doanh nghiệp niêm yết · 03 Định giá)
           · Chủ đề nóng (#mt7, giữ research-editorial; mỗi chủ đề thêm dòng mô hình bị tác động, chỉ báo xác nhận, link chart).
    Sữa, Bia, Ô tô – Xe máy tách thành dashboard riêng (Sua/, Bia/, O-to-xe-may/) 26/11/2026; ?sub=durable cũ → Trang sức.
@@ -29,8 +29,12 @@ const TREE = {
     {k: 'map', t: 'Bản đồ ngành', sub: 'Sức mua → loại hình → kênh → biên', d: 'Sức mua (thu nhập, khách, tín dụng) → ba nhóm doanh nghiệp → kênh bán → biên lợi nhuận.', items: [
       {q: 'Sức mua đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['bl-01']},
     ]},
-    {k: 'chain', t: 'Chuỗi giá trị theo loại hình doanh nghiệp', sub: 'Đầu vào → vận hành → kênh → biên', d: 'Mỗi loại hình doanh nghiệp đi từ đầu vào, vận hành, kênh bán đến biên lợi nhuận ra sao.', items: [
-      {q: 'Mỗi loại hình doanh nghiệp kiếm tiền ở khâu nào, biên ở mức nào?', id: 'rf-q-chain', meta: 'biên gộp quý gần nhất từ BCTC hợp nhất · số cửa hàng cuối Q3/2026', take: ['bl-08']},
+    // 02/12/2026 (người dùng): sơ đồ luồng hàng theo ngành hàng thay bảng loại hình; một tiêu đề duy nhất (bare: không có câu hỏi 1.1),
+    // biên gộp thành chart riêng (bl-08m); số điểm bán đã có ở Bức tranh › Bán lẻ hiện đại (bl-14) nên chỉ đặt thẻ dẫn, không nhân bản.
+    {k: 'chain', t: 'Chuỗi giá trị ngành bán lẻ Việt Nam', sub: '', d: 'Luồng hàng từ sản xuất, phân phối, bán lẻ tới người tiêu dùng theo từng nhóm ngành hàng.', items: [
+      // 03/12/2026 (người dùng): 01 cấu trúc ngành + 02 kinh tế vận hành theo mô hình (app/retail-chain.js); bỏ chart biên gộp bl-08m và thẻ dẫn.
+      {q: 'Hàng hóa đi từ đâu đến người tiêu dùng?', id: 'rf-q-chain', take: ['bl-08']},
+      {q: 'Mỗi mô hình kinh doanh tạo doanh thu và tốn chi phí ở đâu?', id: 'rf-q-econ', take: ['bl-08e']},
     ]},
     {k: 'outlook', t: 'Triển vọng', sub: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, kỳ cần kiểm tiếp.', items: [
       {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'rf-q-outlook', meta: 'số mới nhất tự lấy từ dữ liệu trên trang', take: ['bl-09']},
@@ -53,15 +57,12 @@ const TREE = {
       {stage: 'store'},
       {q: 'Mở thêm bao nhiêu điểm bán, mỗi điểm bán được bao nhiêu?', id: 'rf-q-stores', meta: 'số điểm cuối kỳ · tỷ đồng/cửa hàng/tháng · ● công bố ○ tự tính (mẫu số cuối kỳ làm chuỗi mở nhanh bị tính thấp)', take: ['bl-14', 'bl-15']},
     ]},
-    {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng truyền vào lợi nhuận PNJ qua đâu? Giá vàng, chênh lệch với thế giới, biên gộp PNJ. Ô tô – Xe máy có dashboard riêng.',
-      flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['margin', 'Biên', 'Biên gộp PNJ'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
+    {k: 'jewelry', t: 'Trang sức', d: 'Giá vàng trong nước, chênh lệch với thế giới và mạng lưới cửa hàng PNJ. Ô tô – Xe máy có dashboard riêng.',
+      flow: [['gold', 'Đầu vào', 'Giá vàng & chênh lệch thế giới'], ['stores', 'Mạng lưới', 'Cửa hàng PNJ']], items: [
       {q: 'Vàng, bạc, kim cương, đá quý đi qua những khâu nào trước khi tới người mua?', id: 'rf-q-jw-chain', meta: 'bấm nút để xem riêng từng luồng · rê chuột vào khâu để xem mô tả · nét đứt: vòng tái chế vàng', take: ['bl-jwc']},
       {stage: 'gold'},
       {q: 'Giá vàng trong nước đang đi đâu?', id: 'rf-q-gold', meta: 'triệu đồng/lượng · SJC miếng và nhẫn, điểm cuối tháng (WiData)', take: ['bl-24', 'bl-23']},
       {q: 'Vàng trong nước đắt hơn thế giới bao nhiêu?', id: 'rf-q-gap', meta: 'một ngày đã đối chiếu (11/10/2026) · quy đổi tự tính và số bài nguồn đặt cạnh nhau', take: ['bl-42']},
-      {stage: 'margin'},
-      {q: 'Giá vàng truyền vào biên gộp PNJ qua đâu?', id: 'rf-q-pnj', meta: '% · biên gộp hợp nhất PNJ cạnh giá SJC so cùng kỳ', take: ['bl-27'],
-        after: NOTE('<b>Cơ chế:</b> biên gộp PNJ = cơ cấu (trang sức biên cao, vàng 24K biên thấp) × chênh giá bán với giá vốn tồn kho. <b>Chỉ báo cần kiểm tiếp:</b> tỷ trọng doanh thu vàng 24K theo quý, tồn kho vàng (18.855 tỷ cuối Q3), dự phòng thu đổi kim cương còn lại — chưa có chuỗi công bố theo quý trong repo.')},
       {stage: 'stores'},
       {q: 'PNJ đang mở thêm hay đóng bớt cửa hàng?', id: 'rf-q-pnj-stores', meta: 'cửa hàng · số PNJ công bố cuối kỳ', take: ['bl-80']},
       {q: 'Cửa hàng PNJ nằm ở đâu?', id: 'rf-q-pnj-geo', meta: 'Bizmap ghi nhận theo tỉnh/thành và 3 miền · đối thủ trang sức ở 05 Mạng lưới bán lẻ', take: ['bl-81']},
@@ -69,6 +70,8 @@ const TREE = {
     ]},
     {k: 'fmcg', t: 'Hàng tiêu dùng nhanh', d: 'Giá đầu vào đang tác động thế nào lên biên gộp MSN, KDC? Chỉ số sản xuất → giá nguyên liệu cạnh biên gộp. Sữa, Bia có dashboard riêng.',
       flow: [['prod', 'Sản xuất', 'IIP thực phẩm, đồ uống'], ['cost', 'Đầu vào → biên', 'Giá nguyên liệu cạnh biên gộp']], items: [
+      // 03/12/2026 (người dùng): chuỗi giá trị ngành FMCG lên đầu tab (app/retail-fmcg-chain.js, dữ liệu data/retail-fmcg-chain.js).
+      {q: 'Hàng tiêu dùng nhanh đi từ nguyên liệu tới người tiêu dùng thế nào?', id: 'rf-q-fmcg-chain', meta: 'sơ đồ cấp ngành · rê chuột vào một khâu để xem các luồng liên quan', take: ['bl-30c']},
       {stage: 'prod'},
       {q: 'Chỉ số sản xuất thực phẩm, đồ uống đang tăng hay giảm?', id: 'rf-q-output', meta: '<b>chỉ số sản xuất</b> IIP (% so cùng kỳ) · NSO, toàn ngành, không phải sản lượng bán của doanh nghiệp', take: ['bl-31']},
       {stage: 'cost'},
@@ -83,10 +86,9 @@ const TREE = {
       {q: 'Mạng lưới từng chuỗi dồn vào miền nào?', id: 'rf-q-net-geo', meta: 'Bắc · Trung · Nam theo 34 tỉnh/thành từ 01/07/2025 · cùng nhóm cạnh tranh đang chọn', take: ['bl-74']},
       {stage: 'check'},
       {q: 'Số Bizmap ghi nhận lệch bao nhiêu so với số doanh nghiệp công bố?', id: 'rf-q-net-official', meta: 'số công bố dùng cho doanh thu/cửa hàng · Bizmap dùng cho phân bố địa lý', take: ['bl-73']},
-      {q: 'Mạng lưới đang mở rộng thế nào?', id: 'rf-q-net-hist', meta: 'ảnh chụp hằng tuần · điểm mới ghi nhận chưa chắc là cửa hàng mới khai trương', take: ['bl-77']},
     ]},
-    // 01/12/2026: Policy Monitor (app/policy-monitor.js + app/retail-policy.js) dựng 6 module 6.1–6.6 vào chỗ chứa này từ data/retail-policy.js.
-    {k: 'policy', t: 'Chính sách & thuế', d: 'Cơ chế chính sách → thông số điều tiết → trước và sau → phạm vi áp dụng → lộ trình hiệu lực → dữ liệu theo dõi. Bấm một nhóm ở 6.1 để lọc cả tab.', items: [
+    // 02/12/2026: flow Chính sách của Điện (app/retail-policy.js): 3 nhóm × 3 module câu hỏi dựng vào chỗ chứa này từ data/retail-policy.js.
+    {k: 'policy', t: 'Chính sách', d: 'Chính sách đi vào ngành qua ba cửa: cầu và giá bán, kênh bán và cạnh tranh, chi phí và điều kiện kinh doanh.', items: [
       {host: 'rf-pm-host', id: 'rf-pm-root'},
     ]},
   ]},
@@ -117,9 +119,9 @@ const SECTION = {policy: ['mt2', 'policy'], tax: ['mt2', 'policy'], trade: ['mt2
 function topicLinks() {
   // Chủ đề nóng: sự kiện → nhóm mã → dòng mô hình có thể đổi → chỉ báo xác nhận → chart.
   const T = {
-    'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-pnj', 'Biên gộp PNJ cạnh giá vàng'], ['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
+    'pnj-diamond': ['Biên gộp, chi phí dự phòng, lợi nhuận ròng PNJ; nợ vay khi huy động vốn', 'Biên gộp quý IV, dự phòng thu đổi còn lại, kết quả phát hành riêng lẻ', [['#rf-q-gap', 'Chênh lệch vàng trong nước – thế giới']]],
     'bhx': ['Doanh thu (số cửa hàng × doanh thu/cửa hàng), chi phí bán hàng, biên ròng MWG, FRT, MSN', 'Số cửa hàng mở mới quý IV, doanh thu/cửa hàng, tỷ lệ cửa hàng mới hòa vốn', [['#rf-q-stores', 'Mạng lưới & năng suất']]],
-    'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#pm-v-ecom', 'Luật TMĐT (1/7/2026)']]],
+    'ecommerce': ['Doanh thu kênh online và giá bán tại cửa hàng của MWG, FRT, DGW', 'Doanh số 4 sàn 9T/2026, tỷ trọng online trong doanh thu chuỗi', [['#rp-m-2-3', 'Luật TMĐT (1/7/2026)']]],
   };
   $$('[data-block-id^="bl-t"]').forEach(card => {
     if (card.querySelector('.rf-topic')) return;
@@ -248,8 +250,9 @@ function buildTab(key) {
       (it.fold || []).forEach(([sel, label]) => { const n = take(sel); if (!n) return; const d = el('details', 'rf-fold rf-wide'); d.append(el('summary', '', esc(label)), n); nodes.push(d); });
       if (it.build) BUILDS.push(it.build); // chạy sau khi pane đã gắn vào trang (thẻ đang tách khỏi document)
       if (!nodes.length) return; // không có thẻ nào (dữ liệu chưa đủ) → không hiện câu hỏi, không chiếm số
-      qn++; const pn = key === 'mt1' ? `${i}.${qn}` : `${i + 1}.${qn}`;
-      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${pn}</span><div><h3>${esc(it.q)}</h3>${it.meta ? `<p class="rf-meta">${it.meta}</p>` : ''}</div></header>`;
+      if (it.bare) panel.classList.add('rf-bare'); // không có câu hỏi: tiêu đề section là tiêu đề duy nhất, không chiếm số
+      else { qn++; const pn = key === 'mt1' ? `${i}.${qn}` : `${i + 1}.${qn}`;
+      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${pn}</span><div><h3>${esc(it.q)}</h3>${it.meta ? `<p class="rf-meta">${it.meta}</p>` : ''}</div></header>`; }
       const main = el('div', 'pp-main'); main.append(nodes[0]); panel.append(main);
       if (nodes[1]) { const w = el('div', 'pp-sup1'); w.append(nodes[1]); panel.append(w); }
       const ex = nodes.slice(2);  // như qpanel của Dien/app/power-picture.js: ≥2 thẻ → lưới 2 cột, 1 thẻ → một khối

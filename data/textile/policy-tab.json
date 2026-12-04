@@ -1,0 +1,309 @@
+{
+ "as_of": "2026-12-02",
+ "note": "Nguồn duy nhất của Dệt may › Bức tranh ngành › Chính sách (Det-may/app/textile-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_textile_policy.py",
+ "groups": [
+  {"id": "us", "n": 1, "label": "Thuế quan Mỹ", "modules": ["1.1", "1.2"]},
+  {"id": "trade", "n": 2, "label": "FTA & phòng vệ sợi", "modules": ["2.1", "2.2"]},
+  {"id": "cost", "n": 3, "label": "Chi phí & mốc sắp tới", "modules": ["3.1", "3.2"]}
+ ],
+ "modules": [
+  {
+   "id": "1.1",
+   "block": "dm-cs-01",
+   "short": "Thuế Mỹ qua 3 giai đoạn",
+   "title": "Thuế bổ sung của Mỹ với hàng may Việt Nam đã đổi thế nào từ 8/2025?",
+   "insight": "Thuế bổ sung của Mỹ với hàng may Việt Nam đi từ 20% (IEEPA) xuống 10% (Mục 122, 24/2–24/7/2026) rồi 12,5% (Mục 301, từ 24/7/2026); thuế chuyển tải 40% hết hiệu lực cùng IEEPA ngày 20/2/2026.",
+   "viz": [
+    {
+     "kind": "regime",
+     "title": "Thuế bổ sung của Mỹ với hàng Việt Nam theo giai đoạn",
+     "sub": "cộng thêm vào thuế MFN · rê chuột xem ngày hiệu lực",
+     "from": "2025-08",
+     "to": "2026-12",
+     "rows": [
+      {"label": "Thuế bổ sung với hàng Việt Nam", "spans": [
+       {"from": "2025-08", "to": "2026-01", "text": "20% · IEEPA (từ 8/2025)", "color": "grey", "tip": "IEEPA: thuế đối ứng 20% với Việt Nam từ 8/2025; hết hiệu lực khi Tòa Tối cao Mỹ bãi bỏ ngày 20/2/2026"},
+       {"from": "2026-02", "to": "2026-06", "text": "10% · Mục 122", "color": "lblue", "tip": "Mục 122: 10% từ 24/2/2026 đến 24/7/2026"},
+       {"from": "2026-07", "to": "2026-12", "text": "12,5% · Mục 301 (từ 24/7)", "color": "navy", "tip": "Mục 301: 12,5% với Việt Nam từ 24/7/2026, thay Mục 122, không cộng dồn"}
+      ]},
+      {"label": "Thuế chuyển tải", "spans": [
+       {"from": "2025-08", "to": "2026-01", "text": "40% · hết hiệu lực 20/2/2026", "color": "plum", "tip": "Thuế 40% với hàng bị coi là chuyển tải, ban hành 8/2025 theo IEEPA; mất hiệu lực cùng IEEPA"}
+      ]}
+     ],
+     "marks": [
+      {"date": "2026-02", "text": "20/2/2026: Tòa Tối cao Mỹ bãi bỏ thuế IEEPA"},
+      {"date": "2026-07", "text": "24/7/2026: Mục 301 thay Mục 122"}
+     ],
+     "source": "Kelley Drye (mức Mục 301 cuối cùng của USTR); GHY (Mục 122); WilmerHale (thuế đối ứng 8/2025)"
+    }
+   ],
+   "impacts": [
+    {"dir": "up", "who": "Nhà may xuất Mỹ", "text": "Thuế bổ sung thấp hơn giai đoạn IEEPA 7,5 điểm % (20% xuống 12,5%) và không còn thuế chuyển tải 40%."},
+    {"dir": "down", "who": "Nhà may xuất Mỹ (so với quý 1–2/2026)", "text": "Cao hơn giai đoạn Mục 122 2,5 điểm % (10% lên 12,5%)."}
+   ],
+   "channels": ["Doanh thu", "Biên gộp", "Đơn hàng"],
+   "tickers": [
+    {"t": "TNG", "k": "direct"}, {"t": "MSH", "k": "direct"}, {"t": "GIL", "k": "direct"},
+    {"t": "TCM", "k": "indirect"}, {"t": "ADS", "k": "indirect"}, {"t": "VGT", "k": "indirect"}
+   ],
+   "explain": "Tổng thuế là thuế MFN theo dòng hàng cộng thuế bổ sung. Mục 301 thay Mục 122 khi Mục 122 hết 150 ngày, hai thuế không cộng dồn. Mục 301 có thời hạn 4 năm kể từ 24/7/2026.",
+   "pitfall": "Một số báo ghi Mục 122 ở 15%; các nguồn đã mở (GHY, Kelley Drye) chỉ ghi 10%, 15% là mức trần luật định.",
+   "legal": [
+    ["Mục 301 (USTR)", "Việt Nam 12,5%, hiệu lực 24/7/2026, thời hạn 4 năm"],
+    ["Mục 122", "10%, từ 24/2/2026 đến 24/7/2026"],
+    ["IEEPA", "Thuế đối ứng 20% với Việt Nam từ 8/2025; bị Tòa Tối cao Mỹ bãi bỏ 20/2/2026"]
+   ],
+   "sources": [
+    {"label": "Kelley Drye – mức Mục 301 cuối cùng của USTR", "url": "https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas"},
+    {"label": "GHY – Mục 122 10%", "url": "https://www.ghy.com/trade-compliance/us-10-percent-section-122-tariff/"},
+    {"label": "WilmerHale – thuế đối ứng 8/2025", "url": "https://www.wilmerhale.com/en/insights/client-alerts/20250804-president-trump-announces-new-reciprocal-tariffs--set-to-take-effect-this-week"}
+   ]
+  },
+  {
+   "id": "1.2",
+   "block": "dm-cs-02",
+   "short": "Việt Nam so với đối thủ",
+   "title": "Thuế Mỹ làm Việt Nam đắt hơn hay rẻ hơn đối thủ may mặc?",
+   "insight": "Từ 24/7/2026 Việt Nam chịu thuế bổ sung 12,5%, cao hơn Bangladesh, Campuchia, Indonesia và Ấn Độ (10%) 2,5 điểm %; thời IEEPA khoảng cách với Bangladesh là 0 và với Campuchia, Indonesia chỉ 1 điểm %, còn Ấn Độ chịu tới 50%.",
+   "viz": [
+    {
+     "kind": "dumbbell",
+     "title": "Thuế bổ sung của Mỹ: IEEPA (8/2025) và Mục 301 (từ 24/7/2026)",
+     "sub": "% cộng thêm vào thuế MFN · Trung Quốc: mức tối thiểu",
+     "rows": [
+      {"label": "Việt Nam", "before": 20, "after": 12.5},
+      {"label": "Trung Quốc (tối thiểu)", "before": 20, "after": 12.5},
+      {"label": "Bangladesh", "before": 20, "after": 10},
+      {"label": "Campuchia", "before": 19, "after": 10},
+      {"label": "Indonesia", "before": 19, "after": 10},
+      {"label": "Ấn Độ", "before": 50, "after": 10}
+     ],
+     "source": "Kelley Drye (Mục 301 cuối cùng); WilmerHale (thuế đối ứng 8/2025); Thompson Coburn (Trung Quốc)"
+    }
+   ],
+   "impacts": [
+    {"dir": "down", "who": "Nhà may Việt Nam", "text": "Chịu mức thuế bổ sung cao hơn Bangladesh, Campuchia, Indonesia 2,5 điểm % và không có hạn ngạch miễn thuế dệt may."},
+    {"dir": "flat", "who": "Trung Quốc", "text": "Cùng mức tối thiểu 12,5%; thuế Mục 301 cũ của Trung Quốc chưa có nguồn đã mở nên chỉ ghi mức tối thiểu."},
+    {"dir": "down", "who": "Đơn hàng giá thấp", "text": "Ấn Độ hạ từ 50% xuống 10%, mất lợi thế riêng của Việt Nam so với Ấn Độ."}
+   ],
+   "channels": ["Đơn hàng", "Thị phần", "Doanh thu"],
+   "tickers": [
+    {"t": "TNG", "k": "direct"}, {"t": "MSH", "k": "direct"}, {"t": "GIL", "k": "direct"},
+    {"t": "VGT", "k": "indirect"}, {"t": "TCM", "k": "indirect"}
+   ],
+   "explain": "Thuế MFN theo dòng hàng như nhau với Việt Nam, Trung Quốc, Bangladesh, Campuchia, Indonesia và Ấn Độ (không nước nào có FTA với Mỹ), nên chênh lệch nằm ở thuế bổ sung. Bangladesh, Campuchia, Indonesia được hạn ngạch miễn thuế dệt may; Việt Nam không có. Mexico 10% nhưng hàng đạt xuất xứ USMCA được miễn.",
+   "legal": [
+    ["Mục 301 (USTR, từ 24/7/2026)", "Việt Nam 12,5%; Bangladesh, Campuchia, Indonesia, Ấn Độ 10%"],
+    ["IEEPA (8/2025)", "Việt Nam, Trung Quốc, Bangladesh 20%; Campuchia, Indonesia 19%; Ấn Độ 50% (25% đối ứng cộng 25% phạt dầu Nga)"]
+   ],
+   "sources": [
+    {"label": "Kelley Drye – mức Mục 301 và hạn ngạch", "url": "https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas"},
+    {"label": "WilmerHale – thuế đối ứng 8/2025", "url": "https://www.wilmerhale.com/en/insights/client-alerts/20250804-president-trump-announces-new-reciprocal-tariffs--set-to-take-effect-this-week"},
+    {"label": "Textalks – Việt Nam 12,5% Mục 301", "url": "https://textalks.com/?p=85234"}
+   ]
+  },
+  {
+   "id": "2.1",
+   "block": "dm-cs-03",
+   "short": "EVFTA về 0%",
+   "title": "EVFTA đưa thuế dệt may vào EU về 0% theo lộ trình nào?",
+   "insight": "Theo EVFTA (hiệu lực 1/8/2020), 77,3% giá trị xuất khẩu dệt may của Việt Nam về thuế 0% trong 5 năm đầu và 22,7% còn lại trong 7 năm, nên toàn bộ dòng hàng về 0% vào khoảng 2027.",
+   "viz": [
+    {
+     "kind": "share100",
+     "title": "Cơ cấu giá trị xuất khẩu dệt may sang EU theo thời điểm về thuế 0%",
+     "sub": "% giá trị xuất khẩu dệt may của Việt Nam",
+     "categories": ["Giá trị xuất khẩu dệt may sang EU"],
+     "series": [
+      {"name": "Về 0% trong 5 năm đầu (đến 8/2025)", "color": "teal", "values": [77.3]},
+      {"name": "Về 0% trong 7 năm (đến 8/2027)", "color": "navy", "values": [22.7]}
+     ],
+     "source": "Tạp chí Công Thương – cam kết xóa bỏ thuế EVFTA; Trung tâm WTO"
+    }
+   ],
+   "impacts": [
+    {"dir": "up", "who": "Nhà may xuất EU", "text": "Dòng hàng còn lại về 0% dần đến khoảng 2027, giảm chênh lệch thuế với nhóm nước có ưu đãi."},
+    {"dir": "flat", "who": "Quy tắc xuất xứ", "text": "EVFTA yêu cầu xuất xứ từ vải (hai công đoạn) và cho cộng gộp vải Hàn Quốc; CPTPP yêu cầu xuất xứ từ sợi."}
+   ],
+   "channels": ["Doanh thu", "Biên gộp"],
+   "tickers": [
+    {"t": "TCM", "k": "direct"}, {"t": "MSH", "k": "direct"}, {"t": "TNG", "k": "direct"},
+    {"t": "VGT", "k": "indirect"}
+   ],
+   "explain": "Cơ cấu lấy theo giá trị xuất khẩu dệt may của Việt Nam khi ký hiệp định. Quy tắc xuất xứ từ vải khiến hàng may hưởng ưu đãi EVFTA phải dùng vải từ Việt Nam, EU hoặc Hàn Quốc; CPTPP tính từ sợi.",
+   "pitfall": "Mức thuế dệt may năm 2026 theo CPTPP, UKVFTA, RCEP chưa có nguồn đã mở nên không đưa vào biểu đồ.",
+   "legal": [
+    ["EVFTA", "Hiệu lực 1/8/2020; dòng chiếm 77,3% giá trị về 0% trong 5 năm, 22,7% trong 7 năm"],
+    ["Quy tắc xuất xứ", "EVFTA: từ vải, cho cộng gộp vải Hàn Quốc; CPTPP: từ sợi"]
+   ],
+   "sources": [
+    {"label": "Tạp chí Công Thương – cam kết xóa bỏ thuế EVFTA", "url": "https://tapchicongthuong.vn/nhung-dieu-can-biet-ve-evfta--cam-ket-xoa-bo-thue-nhap-khau-cua-eu-72249.htm"},
+    {"label": "Trung tâm WTO – EVFTA mở rộng cánh cửa dệt may", "url": "https://trungtamwto.vn/chuyen-de/22400-hiep-dinh-evfta-mo-rong-canh-cua-cho-nganh-det-may"}
+   ]
+  },
+  {
+   "id": "2.2",
+   "block": "dm-cs-04",
+   "short": "Thuế CBPG sợi",
+   "title": "Sợi polyester được bảo hộ ở mức nào, và sợi Việt Nam bị điều tra ở đâu?",
+   "insight": "Thuế chống bán phá giá (CBPG) sợi filament polyester nhập khẩu được gia hạn 5 năm (16/10/2026–15/10/2031), mức trước gia hạn từ 6,4% (Malaysia) đến 60,6% (Indonesia); ngược lại sợi Việt Nam bị Mỹ (2,67–22,82%) và Brazil (39,3%) điều tra.",
+   "badge": "Gia hạn đến 15/10/2031",
+   "viz": [
+    {
+     "kind": "hbar",
+     "title": "Thuế CBPG Việt Nam áp lên sợi filament polyester nhập khẩu",
+     "sub": "% · mức trước gia hạn 16/10/2026",
+     "rows": [
+      {"label": "Indonesia", "value": 60.6, "text": "60,6%", "color": "navy"},
+      {"label": "Ấn Độ", "value": 54.9, "text": "54,9%", "color": "navy"},
+      {"label": "Trung Quốc", "value": 17, "text": "17%", "color": "navy"},
+      {"label": "Malaysia", "value": 6.4, "text": "6,4%", "color": "navy"}
+     ],
+     "source": "antidumping.vn; Viet Nam News 14/10/2026 (QĐ 2652/QĐ-BCT)"
+    },
+    {
+     "kind": "hbar",
+     "title": "Vụ điều tra CBPG nước ngoài với sợi Việt Nam",
+     "sub": "% biên độ phá giá",
+     "rows": [
+      {"label": "Brazil – xơ staple (cáo buộc)", "value": 39.3, "text": "39,3%", "color": "plum"},
+      {"label": "Mỹ – sợi dún (sơ bộ, cao nhất)", "value": 22.82, "text": "2,67–22,82%", "color": "plum"}
+     ],
+     "source": "Trench Rossi (Brazil, khởi xướng 21/3/2024); Haiphong News (Mỹ, kết luận sơ bộ)"
+    }
+   ],
+   "impacts": [
+    {"dir": "up", "who": "Sản xuất sợi filament nội địa", "text": "Sợi nhập từ Trung Quốc, Ấn Độ, Indonesia, Malaysia chịu thêm thuế CBPG đến 15/10/2031."},
+    {"dir": "down", "who": "Nhà dệt, may dùng sợi nhập", "text": "Chi phí sợi nhập khẩu từ các nước trên cao hơn."},
+    {"dir": "down", "who": "Xuất khẩu sợi Việt Nam", "text": "Bị điều tra tại Mỹ (sợi dún) và Brazil (xơ staple); Ấn Độ đã có kết luận cuối vụ sợi đàn hồi."}
+   ],
+   "channels": ["Chi phí", "Sản lượng", "Biên gộp"],
+   "tickers": [
+    {"t": "STK", "k": "direct"}, {"t": "TCM", "k": "indirect"}, {"t": "VGT", "k": "indirect"}
+   ],
+   "explain": "Quyết định 2652/QĐ-BCT ngày 13/10/2026 gia hạn thuế CBPG sợi filament polyester 5 năm; mức sau gia hạn nằm trong khoảng 3,36–54,9%, chưa có mức riêng từng nước. Ấn Độ: Cơ quan DGTR kết luận cuối ngày 18/3/2026, kiến nghị thuế 794–1.262 USD/tấn với sợi đàn hồi (spandex) của Việt Nam, Bộ Tài chính Ấn Độ chưa ban hành. Xơ staple polyester không phải sản phẩm chính của STK (STK làm sợi filament).",
+   "legal": [
+    ["QĐ 2652/QĐ-BCT (13/10/2026)", "Gia hạn CBPG sợi filament polyester 5 năm, 16/10/2026–15/10/2031; mức 3,36–54,9%"],
+    ["Mỹ – sợi dún polyester (HS 5402.33)", "Biên độ sơ bộ với Việt Nam 2,67–22,82%"],
+    ["Brazil – xơ staple polyester", "Khởi xướng 21/3/2024; biên độ cáo buộc 385,25 USD/tấn (39,3%)"]
+   ],
+   "sources": [
+    {"label": "antidumping.vn – VN áp thuế CBPG sợi polyester", "url": "https://antidumping.vn/vietnam-imposes-anti-dumping-duty-on-polyester-yarn-imports-n27719.html"},
+    {"label": "Viet Nam News 14/10/2026 – gia hạn 5 năm", "url": "https://vietnamnews.vn/economy/1801989/viet-nam-extends-anti-dumping-duties-on-polyester-filament-yarn-for-five-years.html"},
+    {"label": "Haiphong News – Mỹ kết luận sơ bộ PTY", "url": "https://haiphongnews.gov.vn/foreign-activities/us-gives-preliminary-conclusions-on-anti-dumping-of-local-pty-products-ct290.html"},
+    {"label": "Trench Rossi – Brazil PSF", "url": "https://www.trenchrossi.com/en/legal-alerts/now-open-antidumping-investigation-on-brazilian-imports-of-polyester-staple-fiber-psf-from-china-india-vietnam-malaysia-and-thailand/"},
+    {"label": "World Trade Scanner – DGTR Ấn Độ 18/3/2026", "url": "https://worldtradescanner.com/DGTR%20Issues%20Final%20Findings%20Recommending%20Anti-Dumping%20Duty%20on%20Elastomeric%20Filament%20Yarn.htm"}
+   ]
+  },
+  {
+   "id": "3.1",
+   "block": "dm-cs-05",
+   "short": "Lương, BHXH, hoàn thuế",
+   "title": "Chi phí lao động và vốn lưu động của nhà may tăng thêm bao nhiêu?",
+   "insight": "Lương tối thiểu vùng tăng 7,2% từ 1/1/2026 (NĐ 293/2025) và dự thảo 2027 tăng bình quân 7,8%, trong khi hoàn thuế GTGT 6 tháng đầu 2025 mới đạt 42% dự toán (74.084 trên 176.000 tỷ đồng).",
+   "badge": "Lương 2027: dự thảo",
+   "viz": [
+    {
+     "kind": "bars",
+     "title": "Mức tăng lương tối thiểu vùng",
+     "sub": "% so với năm trước",
+     "categories": ["2026 (NĐ 293)", "2027 (dự thảo)"],
+     "series": [{"name": "Tăng so với năm trước", "color": "navy", "values": [7.2, 7.8], "labels": ["+7,2%", "+7,8%"]}],
+     "totals": ["+7,2%", "+7,8%"],
+     "source": "Báo Pháp luật (NĐ 293/2025); Vinatex (dự thảo lương 2027)"
+    },
+    {
+     "kind": "hbar",
+     "title": "Hoàn thuế GTGT: đã hoàn so với dự toán năm 2025",
+     "sub": "tỷ đồng",
+     "rows": [
+      {"label": "Dự toán cả năm 2025", "value": 176000, "text": "176.000 tỷ", "color": "lblue"},
+      {"label": "Đã hoàn 6 tháng đầu", "value": 74084, "text": "74.084 tỷ (42%)", "color": "navy"}
+     ],
+     "source": "VCCI – hoàn thuế VAT mới đạt 42% dự toán"
+    }
+   ],
+   "impacts": [
+    {"dir": "down", "who": "Nhà may thâm dụng lao động", "text": "Sàn lương tăng 7,2% năm 2026 và dự thảo 7,8% năm 2027 đẩy chi phí gia công (CMT)."},
+    {"dir": "down", "who": "Doanh nghiệp xuất khẩu chờ hoàn thuế GTGT", "text": "Hoàn thuế chậm kéo dài thời gian chiếm dụng vốn lưu động."},
+    {"dir": "up", "who": "Toàn chuỗi (Luật Thuế TNDN 67/2025)", "text": "Thuế suất phổ thông 20%, mở rộng chi phí được trừ (R&D, môi trường), áp dụng kỳ tính thuế 2025."}
+   ],
+   "channels": ["Chi phí", "Biên gộp", "Vốn lưu động"],
+   "tickers": [
+    {"t": "TNG", "k": "direct"}, {"t": "MSH", "k": "direct"}, {"t": "GIL", "k": "direct"},
+    {"t": "TCM", "k": "indirect"}, {"t": "VGT", "k": "indirect"}, {"t": "ADS", "k": "indirect"}
+   ],
+   "explain": "Luật BHXH 41/2024/QH15 (hiệu lực 1/7/2025) mở rộng đối tượng bắt buộc, phạt chậm đóng 0,03%/ngày và đặt thời gian đóng tối thiểu hưởng hưu 15 năm. Lương tối thiểu vùng 2027 là dự thảo, đang thẩm định.",
+   "legal": [
+    ["NĐ 293/2025/NĐ-CP", "Lương tối thiểu vùng +7,2% từ 1/1/2026"],
+    ["Luật BHXH 41/2024/QH15", "Hiệu lực 1/7/2025; phạt chậm đóng 0,03%/ngày"],
+    ["Luật Thuế TNDN 67/2025/QH15", "Hiệu lực 1/10/2025; thuế suất phổ thông 20%"]
+   ],
+   "sources": [
+    {"label": "Báo Pháp luật – lương tối thiểu vùng 2026", "url": "https://baophapluat.vn/chinh-phu-quyet-dinh-tang-luong-toi-thieu-vung-tu-1-1-2026.html"},
+    {"label": "MISA AMIS – Luật BHXH 2024", "url": "https://amis.misa.vn/230823/luat-bao-hiem-xa-hoi-2024/"},
+    {"label": "MISA AMIS – Luật Thuế TNDN 2025", "url": "https://amis.misa.vn/232301/luat-thue-thu-nhap-doanh-nghiep-2025/"},
+    {"label": "VCCI – hoàn thuế VAT mới đạt 42% dự toán", "url": "https://vcci.com.vn/tin-tuc/hoan-thue-vat-moi-dat-42-du-toan-ca-nam"},
+    {"label": "Vinatex – cập nhật thị trường Q4/2026", "url": "https://vinatex.com.vn/cap-nhat-thi-truong-det-may-quy-iv-2026-va-mot-so-chi-dau-cho-nam-2027/"}
+   ]
+  },
+  {
+   "id": "3.2",
+   "block": "dm-cs-06",
+   "short": "Mốc chính sách sắp tới",
+   "title": "Những mốc chính sách nào sắp tới sẽ đổi thuế và chi phí của dệt may?",
+   "insight": "Mốc gần nhất là Bangladesh rời nhóm nước kém phát triển (LDC) ngày 24/11/2026 và lương vùng 2027 dự thảo +7,8% từ 1/1/2027; mốc xa là hết hạn 4 năm của Mục 301 (ước 24/7/2030) và CBPG sợi đến 15/10/2031.",
+   "badge": "Có mốc dự thảo",
+   "viz": [
+    {
+     "kind": "regime",
+     "title": "Lịch mốc thuế quan, ưu đãi và chi phí đến 2031",
+     "sub": "rê chuột xem căn cứ",
+     "from": "2026-10",
+     "to": "2031-10",
+     "rows": [
+      {"label": "Thuế Mỹ (Mục 301, Việt Nam 12,5%)", "spans": [
+       {"from": "2026-10", "to": "2030-07", "text": "Mục 301: 12,5% đến ước 24/7/2030", "color": "navy", "tip": "Thời hạn 4 năm kể từ 24/7/2026; hết hạn nếu không gia hạn (ước)"}
+      ]},
+      {"label": "Sợi polyester (CBPG Việt Nam)", "spans": [
+       {"from": "2026-10", "to": "2031-10", "text": "Gia hạn đến 15/10/2031", "color": "teal", "tip": "QĐ 2652/QĐ-BCT: 16/10/2026–15/10/2031; rà soát giữa kỳ có thể mở sớm hơn"}
+      ]},
+      {"label": "EVFTA: dòng dệt may còn lại", "spans": [
+       {"from": "2026-10", "to": "2027-08", "text": "EVFTA về 0%", "color": "lblue", "tip": "Toàn bộ dòng dệt may về 0% vào khoảng 2027 (lộ trình 7 năm từ 1/8/2020)"}
+      ]},
+      {"label": "Lương tối thiểu vùng 2027", "spans": [
+       {"from": "2027-01", "to": "2027-12", "text": "+7,8% (dự thảo)", "color": "gold", "tip": "Dự thảo tăng bình quân 7,8% từ 1/1/2027, đang thẩm định, chưa ban hành"}
+      ]}
+     ],
+     "marks": [
+      {"date": "2026-11", "text": "24/11/2026: Bangladesh rời nhóm LDC (EU)"},
+      {"date": "2030-07", "text": "24/7/2030 (ước): hết hạn 4 năm Mục 301"}
+     ],
+     "source": "Kelley Drye (Mục 301); Viet Nam News (CBPG sợi); Tạp chí Công Thương (EVFTA); Vinatex (lương 2027); Asia Times (Bangladesh)"
+    }
+   ],
+   "impacts": [
+    {"dir": "up", "who": "Nhà may xuất EU", "text": "Nếu EU không gia hạn ưu đãi sau khi Bangladesh rời LDC, thuế EU với may mặc Bangladesh có thể khoảng 12% (ước), đơn hàng có thể chuyển sang Việt Nam."},
+    {"dir": "down", "who": "Nhà may thâm dụng lao động", "text": "Lương vùng 2027 dự thảo +7,8% nếu được ban hành."},
+    {"dir": "up", "who": "Sản xuất sợi filament nội địa", "text": "Bảo hộ CBPG chắc chắn đến 15/10/2031."}
+   ],
+   "channels": ["Đơn hàng", "Chi phí", "Biên gộp"],
+   "tickers": [
+    {"t": "TCM", "k": "direct"}, {"t": "TNG", "k": "direct"}, {"t": "MSH", "k": "direct"},
+    {"t": "STK", "k": "direct"}, {"t": "GIL", "k": "indirect"}, {"t": "VGT", "k": "indirect"}
+   ],
+   "explain": "Mốc Bangladesh 24/11/2026 là ngày đã biết; mức thuế EU sau đó là ước và chưa có văn bản. Mốc hết hạn Mục 301 (ước 24/7/2030) tính từ thời hạn 4 năm. Lương vùng 2027 là dự thảo.",
+   "legal": [
+    ["Bangladesh rời LDC", "24/11/2026; EU chưa có văn bản về việc gia hạn ưu đãi EBA"],
+    ["Mục 301", "Thời hạn 4 năm từ 24/7/2026"],
+    ["QĐ 2652/QĐ-BCT", "CBPG sợi filament polyester đến 15/10/2031"]
+   ],
+   "sources": [
+    {"label": "Asia Times – Bangladesh và thương mại", "url": "https://asiatimes.com/2026/02/why-us-bangladesh-rushed-through-a-pre-election-trade-deal/"},
+    {"label": "Vinatex – cập nhật thị trường Q4/2026", "url": "https://vinatex.com.vn/cap-nhat-thi-truong-det-may-quy-iv-2026-va-mot-so-chi-dau-cho-nam-2027/"},
+    {"label": "Viet Nam News – gia hạn CBPG sợi", "url": "https://vietnamnews.vn/economy/1801989/viet-nam-extends-anti-dumping-duties-on-polyester-filament-yarn-for-five-years.html"},
+    {"label": "Kelley Drye – Mục 301", "url": "https://www.kelleydrye.com/viewpoints/blogs/trade-and-manufacturing-monitor/ustr-announces-final-tariff-rates-exclusions-and-tariff-rate-quotas"}
+   ]
+  }
+ ]
+}

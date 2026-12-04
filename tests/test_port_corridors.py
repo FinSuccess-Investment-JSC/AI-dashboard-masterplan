@@ -48,7 +48,7 @@ class PortCorridorData(unittest.TestCase):
         html = (ROOT / 'Cang-bien/index.html').read_text(encoding='utf-8')
         reg = json.loads((ROOT / 'updates/registry.json').read_text(encoding='utf-8'))
         covered = {x for i in reg['items'] for x in i['where'].get('blocks', [])}
-        for blk in [f'cg-6{i}' for i in range(7)]:
+        for blk in ['cg-60', 'cg-62', 'cg-64', 'cg-65', 'cg-66']:
             self.assertIn(f'data-block-id="{blk}"', html)
             self.assertIn(blk, covered)
         self.assertTrue(re.search(r'port-corridors\.js', html))

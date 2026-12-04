@@ -1,5 +1,5 @@
 /* Chăn nuôi heo · các khối chuyên sâu (26/11/2026): giá heo ba miền theo ngày, độ rộng theo tỉnh, ngô – khô đậu Pink Sheet,
-   tổng đàn – xuất chuồng – nhập khẩu HS 0203 (quan sát có kiểm), mô phỏng kinh tế một con heo, góc nhìn BAF / DBC / MML.
+   tổng đàn – xuất chuồng – nhập khẩu HS 0203 (quan sát có kiểm), góc nhìn BAF / DBC / MML.
    Dữ liệu: window.LIVESTOCK_DATA (scripts/build_livestock_public.py), window.COMPANY_QUARTERLY. Vẽ bằng barLineChart/fillTable của trang.
    Quy ước: màu ba miền cố định (Bắc navy, Trung vàng, Nam xanh lá); chuỗi tự tổng hợp từ giá tỉnh dùng trung vị/bình quân
    không trọng số và ghi mẫu số; kỳ thiếu để null; nhận định tự tính từ số đang hiển thị (quan sát → hệ quả → kiểm chứng tiếp). */
@@ -25,7 +25,7 @@ const SRC = {
   wi: ['WiData', 'https://widata.vn/'], nso: ['Cục Thống kê (NSO)', 'https://www.nso.gov.vn/category/nong-lam-nghiep-va-thuy-san/'],
   moit: ['Bộ Công Thương – Bản tin thị trường nông, lâm, thủy sản', 'https://moit.gov.vn/tin-tuc/ban-tin-thi-truong-nong-lam-thuy-san'],
   cq: ['BCTC hợp nhất quý (data/company-quarterly.js)', 'https://stockanalysis.com/'],
-  vcbs: ['VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023 (tr. 5)', '#cn-s1']};
+  vcbs: ['VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023 (tr. 5)', '#rf-q-feed-cost']};
 
 /* ---------- tiện ích thẻ ---------- */
 function srcLine(id, parts, period, note) {
@@ -239,7 +239,7 @@ function poultry() {
   srcLine('chPoultry', obsSrc(rs), pLab(rs.at(-1).period), 'Chỉ báo cung protein thay thế (NSO), không đo sức mua.');
 }
 /* ---------- 4b. Chart vẽ tại chỗ thay thẻ dẫn (30/11/2026, người dùng: "đưa dữ liệu ra chứ đừng nối link") ---------- */
-// Cơ cấu chi phí nuôi một con heo 10→100 kg, VCBS 11/05/2023 tr. 5 (cùng số preset mô phỏng): cám là khoản lớn nhất.
+// Cơ cấu chi phí nuôi một con heo 10→100 kg, VCBS 11/05/2023 tr. 5: cám là khoản lớn nhất.
 function costMix() {
   const id = 'chCostMix'; if (!$(id)) return;
   const cols = [['Trại chuyên nghiệp · Q4/2022', 2860000, 1400000, 338000], ['Trại chuyên nghiệp · T5/2023', 2685000, 1235000, 306000], ['Hộ đơn lẻ (VCBS)', 2860000, 1400000, 430000]];
@@ -297,7 +297,7 @@ function imports() {
   const vol = obs('imp_hs0203_t', o => o.area === 'Tổng'), val = obs('imp_hs0203_usd', o => o.area === 'Tổng'); if (!vol.length) return;
   const nM = p => { const m = p.match(/^(\d{4})-(\d+)M$/) || p.match(/^(\d{4})-(01)$/) || p.match(/^(\d{4})-(FY)$/); return m ? [m[1], m[2] === 'FY' ? 12 : Number(m[2])] : null; };
   const V = {}, U = {}; vol.forEach(o => { const k = nM(o.period); if (k) V[k.join('|')] = o; }); val.forEach(o => { const k = nM(o.period); if (k) U[k.join('|')] = o; });
-  const years = [...new Set(Object.keys(V).map(k => k.split('|')[0]))].sort().slice(-2), ms = [...new Set(Object.keys(V).map(k => +k.split('|')[1]))].sort((a, b) => a - b);
+  const years = [...new Set(Object.keys(V).map(k => k.split('|')[0]))].sort().slice(-2), ms = Array.from({length: 12}, (_, i) => i + 1);  // trục 1T…12T đều nhau; kỳ MOIT không công bố số lũy kế → để trống, không nội suy
   const col = {[years[0]]: '#9aa3c7', [years.at(-1)]: '#2938A8'};
   barLineChart('chImp', {categories: ms.map(m => m === 12 ? 'Cả năm' : m + 'T'), series: years.map(y => ({name: y, color: col[y], values: ms.map(m => V[y + '|' + m] ? V[y + '|' + m].value / 1000 : null)})), unit: 'nghìn tấn', digits: 1, height: 240, rotateLabels: false});
   legend('chImp', years.map(y => [y + ' (lũy kế)', col[y]]));
@@ -325,62 +325,6 @@ function asf() {
   const host = $('asfEvents'); if (!host) return; const rs = OBS.filter(o => o.group === 'asf').sort((a, b) => a.period < b.period ? 1 : -1); if (!rs.length) return;
   host.innerHTML = '<ol class="rf-tl">' + rs.map(o => `<li class="past"><time>${esc(pLab(o.period))}</time><div class="rf-ev"><div class="rf-ev-h"><b>${esc(o.label || o.indicator)}</b><span class="rf-st">● ${esc(o.status)}</span></div><p>${esc(nf(o.value, 0) + ' ' + o.unit + (o.area ? ' · ' + o.area : ''))}${o.note ? ' — ' + esc(o.note) : ''}</p><a href="${o.url}" target="_blank" rel="noopener">Nguồn ↗</a></div></li>`).join('') + '</ol>';
   srcLine('asfEvents', obsSrc(rs), pLab(rs[0].period), 'Lũy kế và số kỳ ghi riêng theo đúng nguồn; chưa có chuỗi tỉnh × tuần đồng nhất.');
-}
-
-/* ---------- 5. Mô phỏng kinh tế một con heo ---------- */
-// Doanh thu/con = giá heo × kg xuất chuồng; chi phí cám/con = kg cám × giá cám; lãi mô phỏng = doanh thu − mọi chi phí đã nhập;
-// giá hòa vốn/kg = tổng chi phí ÷ kg xuất chuồng. Preset VCBS: các dòng giữ nguyên số nguồn; tổng tính lại ghi riêng nếu lệch tổng báo cáo.
-const PRESETS = {
-  vcbs_farm: {label: 'VCBS T5/2023 · trại chuyên nghiệp (lịch sử)', mode: 'farm', price: 51900, kg: 100, feedKg: 2685000 / 15120, feedPx: 15120, piglet: 1235000, vet: 306000, other: 0,
-    note: 'VCBS 11/05/2023 tr. 5, cột T5.2023: thức ăn 2.685.000, con giống 1.235.000, thú y + nhân công 306.000; tổng báo cáo 4.200.000 đ/con, tổng các dòng tính lại 4.226.000 (lệch do làm tròn của nguồn). Doanh thu 5.190.000 đ/con heo 100 kg → giá hàm ý 51.900 đ/kg (văn bản nêu 52.700 đ/kg). Kg cám 177,6 = 2.685.000 ÷ 15.120 đ/kg (giá cám heo bình quân QI/2023, VCBS tr. 7) — tách lại để chạy độ nhạy, không phải số nguồn. Chi phí chưa gồm khấu hao nái, chuồng trại.'},
-  vcbs_household: {label: 'VCBS · hộ đơn lẻ mua cám và giống (lịch sử)', mode: 'household', price: 51900, kg: 100, feedKg: 2860000 / 15120, feedPx: 15120, piglet: 1400000, vet: 430000, other: 0,
-    note: 'VCBS 11/05/2023 tr. 5, cột Hộ đơn lẻ: thức ăn 2.860.000, con giống 1.400.000, thú y + nhân công 430.000; tổng 4.690.000 đ/con (khớp). Kg cám 189,2 = 2.860.000 ÷ 15.120 đ/kg — tách lại để chạy độ nhạy. Doanh thu theo giá 51.900 đ/kg như cột T5.2023.'},
-  test: {label: 'Kiểm tra độ nhạy chuẩn (100 kg, 250 kg cám)', mode: 'household', price: 50000, kg: 100, feedKg: 250, feedPx: 12000, piglet: 1300000, vet: 400000, other: 0,
-    note: 'Bộ số kiểm tra công thức, không phải số thị trường: heo 100 kg, 250 kg cám/con. Giá heo +1.000 đ/kg → doanh thu +100.000 đ/con; giá cám +500 đ/kg → chi phí +125.000 đ/con; cả hai → lãi −25.000 đ/con.'}};
-const FIELDS = [['price', 'Giá heo hơi', 'đ/kg', 500], ['kg', 'Kg xuất chuồng', 'kg/con', 1], ['feedKg', 'Kg cám tiêu thụ', 'kg/con', 1], ['feedPx', 'Giá cám', 'đ/kg', 100], ['piglet', 'Con giống', 'đ/con', 10000], ['vet', 'Thú y, nhân công', 'đ/con', 10000], ['other', 'Hao hụt phân bổ, chi phí khác', 'đ/con', 10000]];
-const sim = p => { const rev = p.price * p.kg, feed = p.feedKg * p.feedPx, cost = feed + p.piglet + p.vet + p.other; return {rev, feed, cost, profit: rev - cost, be: cost / p.kg}; };
-window.HogSim = {sim, PRESETS};  // để test tay trong console
-function simulator() {
-  const host = $('cn-sim'); if (!host) return;
-  let P = {...PRESETS.vcbs_farm}, preset = 'vcbs_farm';
-  const mkt = avg(regionKeys.map(k => rmap(k)[lastDay]));
-  host.innerHTML = `<div class="hd-sim-top"><label>Bộ tham số <select id="hdPreset">${Object.entries(PRESETS).map(([k, v]) => `<option value="${k}">${esc(v.label)}</option>`).join('')}</select></label>`
-    + (Number.isFinite(mkt) ? `<button type="button" class="rf-tog" id="hdUseMkt">Dùng giá heo hiện tại: ${nf(mkt)} đ/kg (BQ ba miền ${dm(lastDay)})</button>` : '') + `<span class="hd-badge">Chế độ: Mô phỏng</span></div>`
-    + `<div class="hd-sim-grid"><div class="hd-sim-in">${FIELDS.map(([k, l, u, st]) => `<label><span>${l}</span><input type="number" step="${st}" data-k="${k}" inputmode="decimal"><small>${u}</small></label>`).join('')}</div><div><div id="hdWf"></div><div class="hd-sim-out" id="hdOut"></div></div></div><p class="source-note method-note" id="hdNote"></p>`;
-  const inputs = [...host.querySelectorAll('input[data-k]')];
-  const sync = () => inputs.forEach(i => { const v = P[i.dataset.k]; i.value = Number.isInteger(v) ? v : Math.round(v * 100) / 100; });
-  const render = () => {
-    const r = sim(P);
-    // Waterfall: doanh thu → trừ từng dòng chi phí → lãi mô phỏng.
-    const steps = [['Doanh thu', r.rev, 'rev'], ['Cám', -r.feed], ['Con giống', -P.piglet], ['Thú y, nhân công', -P.vet], ...(P.other ? [['Chi phí khác', -P.other]] : []), ['Lãi mô phỏng', r.profit, 'end']];
-    const W = 400, rowH = 30, pad = 110, max = Math.max(r.rev, r.cost) * 1.05, X = v => pad + v / max * (W - pad - 70);
-    let run = 0; const bars = steps.map(([n, v, t], i) => { let a, b; if (t === 'rev') { a = 0; b = v; run = v; } else if (t === 'end') { a = Math.min(0, v); b = Math.max(0, v); } else { a = run + v; b = run; run += v; }
-      const col = t === 'rev' ? '#2938A8' : t === 'end' ? (v >= 0 ? '#27af95' : '#d1583f') : '#b3262d';
-      return `<g><text x="${pad - 8}" y="${i * rowH + 19}" text-anchor="end" class="axislabel">${n}</text><rect x="${X(Math.max(0, a))}" y="${i * rowH + 6}" width="${Math.max(2, X(Math.abs(b)) - X(Math.max(0, a)))}" height="${rowH - 12}" rx="3" fill="${col}"><title>${n}: ${nf(v)} đ/con</title></rect><text x="${X(Math.max(Math.abs(a), Math.abs(b))) + 6}" y="${i * rowH + 19}" class="endlabel">${sg(v / 1e6, 3).replace('+', t === 'rev' ? '' : '+')} tr</text></g>`; }).join('');
-    $('hdWf').innerHTML = `<svg viewBox="0 0 ${W} ${steps.length * rowH + 6}" class="chartsvg" role="img" aria-label="Thác nước doanh thu đến lãi mô phỏng một con heo">${bars}</svg>`;
-    $('hdOut').innerHTML = `<div><small>Doanh thu/con</small><b>${nf(r.rev)}</b></div><div><small>Tổng chi phí đã nhập</small><b>${nf(r.cost)}</b></div><div><small>Lãi mô phỏng/con</small><b class="${r.profit >= 0 ? 'up' : 'dn'}">${nf(r.profit)}</b></div><div><small>Giá hòa vốn mô phỏng</small><b>${nf(r.be)} đ/kg</b></div>`;
-    $('hdNote').textContent = (PRESETS[preset]?.note || 'Tham số do người dùng nhập.') + ' Đơn vị: đ.';
-    grid();
-  };
-  // Heatmap giá heo × giá cám: lãi mô phỏng/con, các yếu tố khác giữ cố định; ô viền = đang chọn, chữ đậm = ô gần hòa vốn.
-  const grid = () => {
-    const h = $('cn-sens'); if (!h) return;
-    const ps = [-10000, -7500, -5000, -2500, 0, 2500, 5000, 7500, 10000].map(d => P.price + d), fs = [-2000, -1000, -500, 0, 500, 1000, 2000].map(d => P.feedPx + d);
-    const vals = fs.map(f => ps.map(p => sim({...P, price: p, feedPx: f}).profit)), mx = Math.max(...vals.flat().map(Math.abs)) || 1;
-    const be = f => (sim({...P, feedPx: f}).cost) / P.kg;
-    h.innerHTML = `<div class="hd-heat-wrap" data-no-fold><table class="fintbl hd-sens"><thead><tr><th>Giá cám ↓ · Giá heo →</th>${ps.map(p => `<th>${nf(p)}</th>`).join('')}<th>Hòa vốn (đ/kg)</th></tr></thead><tbody>`
-      + fs.map((f, i) => `<tr><th>${nf(f)}</th>${ps.map((p, j) => { const v = vals[i][j], t = Math.min(1, Math.abs(v) / mx), bg = v >= 0 ? `rgba(39,175,149,${.12 + t * .7})` : `rgba(209,88,63,${.12 + t * .7})`; const sel = p === P.price && f === P.feedPx, near = Math.abs(p - be(f)) <= 1000;
-        return `<td class="${sel ? 'sel' : ''} ${near ? 'be' : ''}" style="--hd-bg:${bg}" title="Giá heo ${nf(p)} · giá cám ${nf(f)} → lãi ${nf(v)} đ/con">${nf(v / 1000)}</td>`; }).join('')}<td class="hd-be">${nf(be(f))}</td></tr>`).join('')
-      + `</tbody></table></div><p class="source-note">Ô: lãi mô phỏng, nghìn đ/con. Giữ cố định: ${nf(P.kg)} kg xuất chuồng, ${nf(P.feedKg, 1)} kg cám, giống ${nf(P.piglet)}, thú y + nhân công ${nf(P.vet)}${P.other ? ', khác ' + nf(P.other) : ''} đ/con. Ô viền đậm = bộ tham số đang chọn; chữ đậm = trong ±1.000 đ/kg quanh giá hòa vốn của hàng đó.</p>`;
-    fillTable('tbl-sens', ['Giá cám (đ/kg)', ...ps.map(p => 'Heo ' + nf(p)), 'Hòa vốn (đ/kg)'], fs.map((f, i) => [nf(f), ...vals[i].map(v => nf(v)), nf(be(f))]));
-  };
-  host.querySelector('#hdPreset').addEventListener('change', e => { preset = e.target.value; P = {...PRESETS[preset]}; sync(); render(); });
-  host.querySelector('#hdUseMkt')?.addEventListener('click', () => { P.price = Math.round(mkt / 100) * 100; preset = 'custom'; sync(); render(); });
-  inputs.forEach(i => i.addEventListener('input', () => { const v = Number(i.value); if (Number.isFinite(v)) { P[i.dataset.k] = v; preset = 'custom'; render(); } }));
-  sync(); render();
-  srcLine('cn-sim', ['vcbs'], 'preset T5/2023', 'Mô phỏng, không phải biên KQKD doanh nghiệp. Chưa có giá cám thành phẩm và giá giống cùng kỳ đủ tin cậy nên chưa dựng chuỗi biên theo thời gian.');
-  srcLine('cn-sens', ['vcbs'], 'theo bộ tham số đang chọn');
-  csv('tbl-sens', () => ({file: 'do-nhay-lai-mo-phong', 'Đơn vị': 'đ/con', 'Trạng thái': 'mô phỏng', 'Giữ cố định': `kg ${P.kg}, cám ${P.feedKg} kg, giống ${P.piglet}, thú y ${P.vet}, khác ${P.other}`}));
 }
 
 /* ---------- 6. Doanh nghiệp BAF / DBC / MML ---------- */
@@ -423,7 +367,7 @@ function companies() {
 }
 
 function run() {
-  [brief, hogMain, breadth, heat, crossCheck, () => grains('chGrain', 'tbl-grain', 120), () => herd('chHerdF', 'tbl-herdf'), costMix, asfImpact, diseaseMatrix, herd, output, () => herd('chHerdS', 'tbl-herds'), () => output('chPigOutS', 'tbl-pigouts'), poultry, imports, asf, simulator, companies]
+  [brief, hogMain, breadth, heat, crossCheck, () => grains('chGrain', 'tbl-grain', 120), () => herd('chHerdF', 'tbl-herdf'), costMix, asfImpact, diseaseMatrix, herd, output, () => herd('chHerdS', 'tbl-herds'), () => output('chPigOutS', 'tbl-pigouts'), poultry, imports, asf, companies]
     .forEach(f => { try { f(); } catch (e) { console.warn('hog-dashboard', f.name, e); } });
 }
 if (window.SectorBoot) SectorBoot.add(1100, run); else run();

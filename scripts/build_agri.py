@@ -240,7 +240,8 @@ def checks(F, pink, customs, agc=None):
         s2 = g['export_quantity'] + g['consumption_and_residual'] + g['ending_stocks']
         bal.append((y, s1 == g['total_supply'] == s2, s1, s2))
     add('usda_rice_balances_close', all(x[1] for x in bal), [f'{y}: {s1:,.0f} = {s2:,.0f}' for y, _, s1, s2 in bal])
-    if pink:
+    # Hai kiểm tra dưới đối chiếu file xlsx bản tháng 11/2026; khi World Bank ra bản mới (sửa số kỳ cũ) thì bỏ qua.
+    if pink and 'November' in pink.get('updated', '') and '2026' in pink.get('updated', ''):
         diffs = []
         for o in find(F, source_id='WB_PINK_NOV26', period_kind='month'):
             k = next((k for k, s in pink['series'].items() if s['name_csv'] == o['breakdown']), None)

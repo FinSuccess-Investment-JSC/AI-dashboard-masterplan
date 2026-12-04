@@ -1,0 +1,248 @@
+{
+ "source": "WiData bảng 63/62 (Tổng cục Hải quan), chỉ tiêu 92786 trị giá, 92997 giá nhập khẩu bình quân",
+ "fetched": "2026-12-04",
+ "unit_value": "triệu USD",
+ "unit_price": "USD/kg",
+ "records": [
+  {
+   "m": "2015-01",
+   "value_musd": 384.6,
+   "price_usd_kg": 0.52379
+  },
+  {
+   "m": "2015-02",
+   "value_musd": 427.4,
+   "price_usd_kg": 0.55435
+  },
+  {
+   "m": "2015-03",
+   "value_musd": 588.7,
+   "price_usd_kg": 0.61227
+  },
+  {
+   "m": "2015-04",
+   "value_musd": 612.3,
+   "price_usd_kg": 0.5768
+  },
+  {
+   "m": "2015-05",
+   "value_musd": 467.9,
+   "price_usd_kg": 0.66225
+  },
+  {
+   "m": "2015-06",
+   "value_musd": 459.3,
+   "price_usd_kg": 0.60066
+  },
+  {
+   "m": "2015-07",
+   "value_musd": 490.7,
+   "price_usd_kg": 0.54766
+  },
+  {
+   "m": "2015-08",
+   "value_musd": 258.4,
+   "price_usd_kg": 0.45066
+  },
+  {
+   "m": "2015-09",
+   "value_musd": 295.4,
+   "price_usd_kg": 0.47892
+  },
+  {
+   "m": "2015-10",
+   "value_musd": 483.4,
+   "price_usd_kg": 0.48302
+  },
+  {
+   "m": "2015-11",
+   "value_musd": 449.5,
+   "price_usd_kg": 0.47903
+  },
+  {
+   "m": "2015-12",
+   "value_musd": 430.1,
+   "price_usd_kg": 0.42156
+  },
+  {
+   "m": "2016-01",
+   "value_musd": 250.2,
+   "price_usd_kg": 0.33387
+  },
+  {
+   "m": "2016-02",
+   "value_musd": 292.8,
+   "price_usd_kg": 0.33266
+  },
+  {
+   "m": "2016-03",
+   "value_musd": 423.4,
+   "price_usd_kg": 0.37689
+  },
+  {
+   "m": "2016-04",
+   "value_musd": 546.5,
+   "price_usd_kg": 0.40188
+  },
+  {
+   "m": "2016-05",
+   "value_musd": 548.7,
+   "price_usd_kg": 0.44536
+  },
+  {
+   "m": "2016-06",
+   "value_musd": 489.8,
+   "price_usd_kg": 0.46831
+  },
+  {
+   "m": "2016-07",
+   "value_musd": 364.8,
+   "price_usd_kg": 0.4406
+  },
+  {
+   "m": "2016-08",
+   "value_musd": 315.3,
+   "price_usd_kg": 0.44349
+  },
+  {
+   "m": "2016-09",
+   "value_musd": 362.9,
+   "price_usd_kg": 0.45068
+  },
+  {
+   "m": "2016-10",
+   "value_musd": 392.9,
+   "price_usd_kg": 0.48056
+  },
+  {
+   "m": "2016-11",
+   "value_musd": 505.4,
+   "price_usd_kg": 0.47993
+  },
+  {
+   "m": "2016-12",
+   "value_musd": 593.8,
+   "price_usd_kg": 0.51744
+  },
+  {
+   "m": "2017-01",
+   "value_musd": 497.9,
+   "price_usd_kg": 0.57253
+  },
+  {
+   "m": "2017-02",
+   "value_musd": 441.0,
+   "price_usd_kg": 0.55829
+  },
+  {
+   "m": "2017-03",
+   "value_musd": 664.4,
+   "price_usd_kg": 0.52691
+  },
+  {
+   "m": "2017-04",
+   "value_musd": 535.1,
+   "price_usd_kg": 0.5228
+  },
+  {
+   "m": "2017-05",
+   "value_musd": 535.3,
+   "price_usd_kg": 0.50105
+  },
+  {
+   "m": "2017-06",
+   "value_musd": 644.4,
+   "price_usd_kg": 0.48426
+  },
+  {
+   "m": "2017-07",
+   "value_musd": 585.8,
+   "price_usd_kg": 0.50297
+  },
+  {
+   "m": "2017-08",
+   "value_musd": 591.2,
+   "price_usd_kg": 0.54115
+  },
+  {
+   "m": "2017-09",
+   "value_musd": 502.6,
+   "price_usd_kg": 0.54215
+  },
+  {
+   "m": "2017-10",
+   "value_musd": 604.5,
+   "price_usd_kg": 0.58248
+  },
+  {
+   "m": "2017-11",
+   "value_musd": 691.8,
+   "price_usd_kg": 0.62439
+  },
+  {
+   "m": "2017-12",
+   "value_musd": 757.7,
+   "price_usd_kg": 0.61334
+  },
+  {
+   "m": "2018-01",
+   "value_musd": 791.7,
+   "price_usd_kg": 0.66358
+  },
+  {
+   "m": "2018-02",
+   "value_musd": 661.9,
+   "price_usd_kg": 0.63097
+  },
+  {
+   "m": "2018-03",
+   "value_musd": 783.7,
+   "price_usd_kg": 0.61096
+  },
+  {
+   "m": "2018-04",
+   "value_musd": 631.5,
+   "price_usd_kg": 0.66116
+  },
+  {
+   "m": "2018-05",
+   "value_musd": 873.4,
+   "price_usd_kg": 0.7147
+  },
+  {
+   "m": "2018-06",
+   "value_musd": 958.6,
+   "price_usd_kg": 0.70721
+  },
+  {
+   "m": "2018-07",
+   "value_musd": 558.1,
+   "price_usd_kg": 0.67343
+  },
+  {
+   "m": "2018-08",
+   "value_musd": 524.5,
+   "price_usd_kg": 0.69084
+  },
+  {
+   "m": "2018-09",
+   "value_musd": 502.2,
+   "price_usd_kg": 0.73098
+  },
+  {
+   "m": "2018-10",
+   "value_musd": 489.3,
+   "price_usd_kg": 0.74858
+  },
+  {
+   "m": "2018-11",
+   "value_musd": 513.8,
+   "price_usd_kg": 0.68483
+  },
+  {
+   "m": "2018-12",
+   "value_musd": 383.9,
+   "price_usd_kg": 0.55892
+  }
+ ]
+}

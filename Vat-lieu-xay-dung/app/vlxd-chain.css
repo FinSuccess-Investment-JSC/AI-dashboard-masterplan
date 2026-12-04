@@ -1,0 +1,60 @@
+/* Vật liệu xây dựng · 0.1 chuỗi giá trị 3 cụm (vlxd-chain.js). Phẳng, không gradient, không bóng. */
+.mc-wrap{container-type:inline-size}
+.mc{--cols:30% 4% 35% 4% 27%;--ink:#1f2433;--mut:#6b7486;position:relative;font-size:13px;color:var(--ink);display:flex;flex-direction:column;gap:10px}
+.mc-head,.mc-g{display:grid;grid-template-columns:var(--cols);column-gap:0}
+.mc-head{font:700 11px Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 12px 2px 16px}
+.mc-head span{padding:0 10px}
+.mc-cl{background:var(--bg);border-left:3px solid var(--c);border-radius:8px;padding:8px 12px 10px 13px;transition:opacity .2s}
+.mc-t{margin:0 0 6px;font:700 11.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--c);display:flex;gap:8px;align-items:baseline}
+.mc-t b{font-variant-numeric:tabular-nums}
+.mc-g{row-gap:6px;align-items:center}
+.mc-src,.mc-mat,.mc-app{border-radius:6px;padding:7px 10px;min-width:0;transition:background .15s,box-shadow .15s,opacity .2s}
+.mc-src{grid-column:1;background:rgba(255,255,255,.72);border:1px solid color-mix(in srgb,var(--c) 18%,#fff)}
+.mc-src b{display:block;font-weight:600;font-size:12.5px;line-height:1.35}
+.mc-src small{display:block;color:var(--mut);font-size:11px;margin-top:1px}
+.mc-cn{grid-column:2;height:100%;display:flex;align-items:center;padding:0 3px}
+.mc-cn2{grid-column:4}
+.mc-mat{grid-column:3;background:var(--nd);cursor:default;outline:none}
+.mc-mat b{display:block;font-weight:700;font-size:13.5px;line-height:1.3}
+.mc-mat span{display:block;color:#5d6678;font-size:11.5px;margin-top:1px;letter-spacing:.01em}
+.mc-app{grid-column:5;align-self:stretch;display:flex;align-items:center;background:#fff;border:1px solid color-mix(in srgb,var(--c) 22%,#fff)}
+.mc-app ul{margin:0;padding-left:15px;line-height:1.5;font-size:12.5px}
+/* Đường nối: nét xám, đều; đoạn sáng chỉ chạy khi rê vào một luồng */
+.mc-ln{width:100%;height:12px;overflow:visible}
+.mc-ln .mc-base{stroke:#919BAB;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.mc-ln path{fill:#919BAB;transition:fill .15s}
+.mc-ln .mc-glow{stroke:var(--c);stroke-width:2.2;vector-effect:non-scaling-stroke;stroke-dasharray:14 140;stroke-dashoffset:14;opacity:0}
+/* Rê chuột: luồng được chọn đậm lên, phần còn lại nhạt vừa phải */
+.mc.mc-on .mc-cl:not(.mc-hit){opacity:.55}
+.mc.mc-on .mc-cl.mc-hit [data-row]:not(.mc-hit){opacity:.5}
+.mc-src.mc-hit{border-color:var(--c);background:#fff}
+.mc-mat.mc-hit{box-shadow:0 0 0 1.5px var(--c) inset}
+.mc-cl.mc-hit .mc-app{border-color:var(--c)}
+.mc-cn.mc-hit .mc-base{stroke:var(--c)}
+.mc-cn.mc-hit path{fill:var(--c)}
+.mc-cn.mc-hit .mc-glow{opacity:1;animation:mc-run 1.1s linear infinite}
+@keyframes mc-run{from{stroke-dashoffset:14}to{stroke-dashoffset:-92}}
+/* Quy trình sản xuất khi rê vào vật liệu */
+.mc-tip{position:absolute;z-index:5;width:270px;background:#fff;border:1px solid #d7dce6;border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;pointer-events:none}
+.mc-tip b{display:block;color:#1D2678;margin-bottom:3px}
+.mc-tip ol{margin:0;padding-left:17px}
+/* Xuất hiện lần đầu (~600ms, một lần) */
+.mc-pre .mc-cl{opacity:0;transform:translateY(6px)}
+.mc-pre .mc-ln line,.mc-pre .mc-ln path{opacity:0}
+.mc-in .mc-cl{animation:mc-fade .36s ease-out both;animation-delay:calc(var(--d) * 110ms)}
+.mc-in .mc-ln .mc-base{stroke-dasharray:100;animation:mc-draw .42s ease-out both;animation-delay:calc(var(--d) * 110ms + 140ms)}
+@keyframes mc-fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes mc-draw{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.mc-cl,.mc-ln *{animation:none!important;transition:none!important}}
+/* Khung hẹp (theo bề rộng khung chứa): mỗi luồng xếp dọc, mũi tên quay xuống */
+@container (max-width:640px){
+  .mc-head{display:none}
+  .mc-g{grid-template-columns:minmax(0,1fr);row-gap:0}
+  .mc-g>*{grid-row:auto!important;grid-column:1!important}
+  .mc-cn{height:22px;justify-content:center}
+  .mc-cn .mc-ln{display:none}
+  .mc-cn::before{content:'↓';color:#919BAB;font-weight:700;line-height:1}
+  .mc-cn.mc-hit::before{color:var(--c)}
+  .mc-app{margin-top:2px}
+  .mc-tip{width:auto;left:12px!important;right:12px}
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "at": "2026-12-02T20:23:24",
+  "source": "vamm",
+  "ok": true,
+  "rows": 78,
+  "sec": 114.0
+ },
+ {
+  "at": "2026-12-02T20:25:30",
+  "source": "vamm",
+  "ok": true,
+  "rows": 78,
+  "sec": 107.8
+ },
+ {
+  "at": "2026-12-02T20:28:19",
+  "source": "vamm",
+  "ok": true,
+  "rows": 79,
+  "sec": 106.1
+ },
+ {
+  "at": "2026-12-02T20:32:51",
+  "source": "honda",
+  "ok": true,
+  "rows": 101,
+  "sec": 272.3
+ },
+ {
+  "at": "2026-12-02T21:06:28",
+  "source": "honda",
+  "ok": true,
+  "rows": 102,
+  "sec": 272.1
+ },
+ {
+  "at": "2026-12-04T10:50:25",
+  "source": "vamm",
+  "ok": true,
+  "rows": 79,
+  "sec": 153.5
+ },
+ {
+  "at": "2026-12-04T10:55:42",
+  "source": "honda",
+  "ok": true,
+  "rows": 102,
+  "sec": 316.3
+ },
+ {
+  "at": "2026-12-04T16:01:50",
+  "source": "vamm",
+  "ok": true,
+  "rows": 79,
+  "sec": 133.4
+ },
+ {
+  "at": "2026-12-04T16:06:56",
+  "source": "honda",
+  "ok": true,
+  "rows": 102,
+  "sec": 305.5
+ }
+]

@@ -1,0 +1,342 @@
+{
+  "as_of": "2026-12-02",
+  "about": "Tab Chính sách ngành Nông nghiệp (Bức tranh ngành › 07). Một nhóm = một chỗ chính sách đánh vào chuỗi giá trị; mỗi module: câu hỏi, 1 dòng nhận định có số, 1 hình, chip tác động, phần gập Giải thích & căn cứ. Sửa file này rồi chạy scripts/build_agri_policy.py.",
+  "groups": [
+    {"id": "input", "n": 1, "label": "Đất, vốn & vùng lúa", "modules": ["1.1", "1.2", "1.3"]},
+    {"id": "rice", "n": 2, "label": "Xuất khẩu gạo", "modules": ["2.1", "2.2"]},
+    {"id": "market", "n": 3, "label": "Rào cản thị trường cà phê, cao su, gỗ", "modules": ["3.1", "3.2"]}
+  ],
+  "modules": {
+    "1.1": {
+      "block": "nn-cs-11",
+      "short": "Miễn thuế đất nông nghiệp",
+      "title": "Miễn thuế sử dụng đất nông nghiệp kéo dài đến bao giờ, nông hộ giữ lại bao nhiêu mỗi năm?",
+      "insight": "NQ 216/2025/QH15 nối thêm 5 năm miễn thuế, đến hết 31/12/2030; số thuế được miễn khoảng 7.500 tỷ đồng/năm, gấp 2,3 lần bình quân 3.268 tỷ đồng/năm thời 2001–2010.",
+      "status": "Effective",
+      "viz": {
+        "type": "windows",
+        "title": "Các đợt miễn thuế sử dụng đất nông nghiệp",
+        "sub": "theo năm áp dụng · vạch đỏ: 12/2026",
+        "axis": [2003, 2031],
+        "now": 2026.92,
+        "rows": [
+          {"label": "NQ 15/2003/QH11", "from": 2003, "to": 2010, "state": "past", "note": "miễn, giảm 2003–2010"},
+          {"label": "NQ 55/2010/QH12", "from": 2011, "to": 2020, "state": "past", "note": "miễn 2011–2020"},
+          {"label": "NQ 28/2016/QH14", "from": 2017, "to": 2020, "state": "past", "note": "sửa NQ 55, mở rộng đối tượng"},
+          {"label": "NQ 107/2020/QH14", "from": 2021, "to": 2025, "state": "past", "note": "kéo dài đến 31/12/2025"},
+          {"label": "NQ 216/2025/QH15", "from": 2026, "to": 2030, "state": "current", "note": "kéo dài đến 31/12/2030"}
+        ],
+        "bars_title": "Số thuế được miễn",
+        "bars_unit": "tỷ đồng/năm",
+        "bars": [
+          {"label": "Bình quân 2001–2010", "value": 3268, "text": "3.268"},
+          {"label": "Ba năm gần đây", "value": 7500, "text": "≈ 7.500", "hl": true}
+        ],
+        "source": "Quốc hội, NQ 216/2025/QH15; Bộ Tài chính; Báo Sài Gòn Giải Phóng"
+      },
+      "impacts": [
+        {"seg": "Hộ trồng lúa, cây hằng năm", "dir": "up", "note": "không phát sinh khoản thuế đất trên mỗi ha canh tác đến hết 2030"},
+        {"seg": "Đất giao nhưng cho thuê lại", "dir": "down", "note": "tổ chức, cá nhân được giao đất mà cho thuê lại phải nộp 100% thuế trong thời gian chưa bị thu hồi"},
+        {"seg": "Doanh nghiệp nông nghiệp niêm yết", "dir": "flat", "note": "nghị quyết giữ nguyên đối tượng miễn so với giai đoạn trước, không có thay đổi chi phí mới"}
+      ],
+      "channels": ["Chi phí", "Thu nhập nông hộ"],
+      "tickers": [],
+      "detail": {
+        "quick": "Thuế sử dụng đất nông nghiệp theo Luật 1993 tính bằng thóc trên mỗi ha theo hạng đất. Từ 2003 Quốc hội liên tục miễn, giảm bằng nghị quyết có thời hạn; NQ 216/2025/QH15 thông qua ngày 26/6/2025 (443/444 đại biểu tán thành), hiệu lực từ 01/01/2026, giữ nguyên đối tượng được miễn.",
+        "how": "Miễn thuế giữ chi phí cố định trên mỗi ha của nông hộ ở mức không. Với doanh nghiệp, tác động gián tiếp: giá nguyên liệu nông sản không phải gánh thêm khoản thuế đất của người trồng.",
+        "legal": [
+          ["Văn bản hiện hành", "NQ 216/2025/QH15 ngày 26/6/2025, hiệu lực 01/01/2026, miễn đến hết 31/12/2030"],
+          ["Văn bản trước", "NQ 55/2010/QH12, sửa đổi bởi NQ 28/2016/QH14; kéo dài bằng NQ 107/2020/QH14 đến hết 31/12/2025"],
+          ["Ngoại lệ", "Đất được giao nhưng cho thuê lại: nộp 100% thuế trong thời gian chưa bị thu hồi"],
+          ["Còn chờ", "Nghị định hướng dẫn NQ 216/2025/QH15 do Bộ Tài chính soạn; Quốc hội đề nghị tổng kết, cân nhắc sửa Luật thuế sử dụng đất nông nghiệp"]
+        ],
+        "sources": [
+          {"label": "Báo Sài Gòn Giải Phóng, 26/6/2025", "url": "https://www.sggp.org.vn/tiep-tuc-mien-thue-su-dung-dat-nong-nghiep-den-het-nam-2030-post801233.html"},
+          {"label": "Bộ Nông nghiệp và Môi trường", "url": "https://mae.gov.vn/thue-dat-nong-nghiep-duoc-mien-them-5-nam-keo-dai-toi-het-2030-18742.htm"},
+          {"label": "VnEconomy, 26/6/2025", "url": "https://vneconomy.vn/quoc-hoi-dong-y-keo-dai-thoi-han-mien-thue-su-dung-dat-nong-nghiep-den-het-31-12-2030.htm"}
+        ]
+      }
+    },
+    "1.2": {
+      "block": "nn-cs-12",
+      "short": "Tín dụng không thế chấp",
+      "title": "Nông hộ, hợp tác xã được vay không cần tài sản bảo đảm tối đa bao nhiêu?",
+      "insight": "Từ 01/7/2025 (NĐ 156/2025/NĐ-CP), hạn mức vay không tài sản bảo đảm tăng 1,5–5 lần: cá nhân, hộ gia đình từ 100–200 lên 300 triệu đồng; hợp tác xã từ 1–3 lên 5 tỷ đồng.",
+      "status": "Effective",
+      "viz": {
+        "type": "dumbbell",
+        "title": "Hạn mức cho vay không tài sản bảo đảm: trước và sau NĐ 156/2025",
+        "sub": "triệu đồng, thang log · dải xám: mức cũ theo NĐ 55/2015 và NĐ 116/2018 · chấm xanh: mức mới",
+        "unit": "triệu đồng",
+        "ticks": [100, 300, 500, 1000, 2000, 3000, 5000],
+        "rows": [
+          {"label": "Cá nhân, hộ gia đình", "old": [100, 200], "new": 300},
+          {"label": "Tổ hợp tác, hộ kinh doanh", "old": [300, 300], "new": 500},
+          {"label": "Chủ trang trại", "old": [1000, 2000], "new": 3000},
+          {"label": "Hợp tác xã, liên hiệp HTX", "old": [1000, 3000], "new": 5000}
+        ],
+        "source": "Chính phủ, NĐ 156/2025/NĐ-CP; Ngân hàng Nhà nước; Luật sư Việt Nam"
+      },
+      "impacts": [
+        {"seg": "Hộ nông dân, chủ trang trại", "dir": "up", "note": "vay được nhiều hơn mà không cần thế chấp sổ đỏ"},
+        {"seg": "Hợp tác xã", "dir": "up", "note": "hạn mức 5 tỷ đồng đủ cho vốn lưu động mùa vụ của HTX liên kết bao tiêu"},
+        {"seg": "Ngân hàng cho vay nông nghiệp", "dir": "flat", "note": "dư nợ tăng nhưng rủi ro tín chấp tăng theo"}
+      ],
+      "channels": ["Vốn lưu động", "Sản lượng"],
+      "tickers": [],
+      "detail": {
+        "quick": "NĐ 156/2025/NĐ-CP ngày 16/6/2025 sửa NĐ 55/2015/NĐ-CP về chính sách tín dụng phục vụ phát triển nông nghiệp, nông thôn, hiệu lực 01/7/2025. Ngoài nâng hạn mức, nghị định bổ sung cho vay không tài sản bảo đảm đến 70% giá trị dự án nông nghiệp hữu cơ, tuần hoàn.",
+        "how": "Hạn mức tín chấp cao hơn rút ngắn thời gian vay vốn mùa vụ của nông hộ, HTX; doanh nghiệp liên kết bao tiêu bớt phải ứng trước vật tư cho người trồng.",
+        "legal": [
+          ["Văn bản", "NĐ 156/2025/NĐ-CP ngày 16/6/2025 sửa NĐ 55/2015/NĐ-CP, hiệu lực 01/7/2025"],
+          ["Nội dung mới", "Hạn mức tín chấp theo đối tượng; dự án nông nghiệp hữu cơ, tuần hoàn vay không tài sản bảo đảm đến 70% giá trị dự án; sửa quy định cơ cấu lại nợ"],
+          ["Mức cũ", "NĐ 55/2015/NĐ-CP đã sửa bởi NĐ 116/2018/NĐ-CP"]
+        ],
+        "sources": [
+          {"label": "Luật sư Việt Nam, 03/7/2025", "url": "https://lsvn.vn/ho-nong-dan-duoc-vay-toi-da-300-trieu-dong-khong-tai-san-the-chap-a159331.html"},
+          {"label": "LuatVietnam, Decree 156/2025/ND-CP", "url": "https://english.luatvietnam.vn/tai-chinh/decree-156-2025-nd-cp-credit-policies-for-agricultural-and-rural-development-403168-d1.html"}
+        ]
+      }
+    },
+    "1.3": {
+      "block": "nn-cs-13",
+      "short": "Đề án 1 triệu ha lúa",
+      "title": "Đề án 1 triệu ha lúa chất lượng cao, phát thải thấp đã đi được bao xa?",
+      "insight": "Đến 3/2026 vùng chuyên canh đạt 354.839 ha, 197% mục tiêu giai đoạn đầu 180.000 ha; mô hình thí điểm giảm 40% chi phí đầu vào, lợi nhuận thêm khoảng 6 triệu đồng/ha/vụ, nhưng diện tích đăng ký đến 2030 chỉ còn hơn 869.000 ha.",
+      "status": "Effective",
+      "viz": {
+        "type": "progress",
+        "title": "Diện tích vùng lúa chất lượng cao, phát thải thấp ĐBSCL",
+        "sub": "nghìn ha · thực hiện đến 3/2026 so với mục tiêu QĐ 1490 · nét đứt: đề xuất chưa duyệt",
+        "unit": "nghìn ha",
+        "rows": [
+          {"label": "Mục tiêu giai đoạn 2024–2025", "value": 180, "kind": "target", "text": "180"},
+          {"label": "Đã đạt, 3/2026", "value": 354.839, "kind": "actual", "text": "354,8"},
+          {"label": "Đăng ký đến 2030", "value": 869, "kind": "plan", "text": "> 869"},
+          {"label": "Mục tiêu 2030", "value": 1000, "kind": "target", "text": "1.000"},
+          {"label": "Đề xuất mở rộng, 10/2026", "value": 1600, "kind": "draft", "text": "≈ 1.600"}
+        ],
+        "effects_title": "Kết quả mô hình thí điểm so với canh tác thông thường",
+        "effects_unit": "%",
+        "effects": [
+          {"label": "Lượng giống gieo sạ", "value": -45},
+          {"label": "Chi phí đầu vào", "value": -40},
+          {"label": "Phân bón", "value": -30},
+          {"label": "Năng suất", "value": 12}
+        ],
+        "source": "Bộ Nông nghiệp và Môi trường; VnEconomy; VOV"
+      },
+      "impacts": [
+        {"seg": "Nông hộ ĐBSCL trong vùng đề án", "dir": "up", "note": "chi phí đầu vào giảm khoảng 40%, lợi nhuận thêm khoảng 6 triệu đồng/ha/vụ ở mô hình thí điểm"},
+        {"seg": "Doanh nghiệp gạo liên kết vùng", "dir": "up", "note": "nguồn lúa đồng đều, truy xuất được, có thể bán gạo phát thải thấp"},
+        {"seg": "Bán giống, phân bón cho lúa", "dir": "down", "note": "lượng giống giảm khoảng 45%, phân bón khoảng 30% trên mỗi ha"}
+      ],
+      "channels": ["Chi phí", "Biên", "Sản lượng"],
+      "tickers": [{"t": "TAR", "k": "potential"}, {"t": "LTG", "k": "potential"}, {"t": "VSF", "k": "potential"}, {"t": "NSC", "k": "potential"}],
+      "draft": "Đề xuất mở rộng lên khoảng 1,6 triệu ha (trình Thủ tướng 10/2026, chưa duyệt)",
+      "detail": {
+        "quick": "QĐ 1490/QĐ-TTg ngày 27/11/2023 phê duyệt Đề án phát triển bền vững 1 triệu ha chuyên canh lúa chất lượng cao, phát thải thấp gắn với tăng trưởng xanh vùng ĐBSCL đến 2030. Sơ kết 2 năm (Cần Thơ, 8–9/3/2026): đạt 354.839 ha; giống giảm khoảng 45%, phân bón khoảng 30%, chi phí đầu vào khoảng 40%, năng suất tăng khoảng 12%, phát thải giảm 3–4 tấn CO₂/ha/vụ.",
+        "how": "Gieo sạ ít giống, bón phân theo nhu cầu, tưới ướt khô xen kẽ và thu gom rơm làm chi phí mỗi ha giảm trong khi năng suất tăng. Doanh nghiệp bao tiêu có vùng lúa đồng đều, kiểm chứng được phát thải để bán gạo xanh.",
+        "legal": [
+          ["Văn bản", "QĐ 1490/QĐ-TTg ngày 27/11/2023"],
+          ["Mục tiêu", "180.000 ha giai đoạn 2024–2025; 1 triệu ha đến 2030"],
+          ["Địa phương", "An Giang khoảng 151.000 ha đến cuối 2025, dự kiến thêm khoảng 183.000 ha trong 2026; Cần Thơ hơn 104.000 ha, mục tiêu gần 171.000 ha năm 2030"],
+          ["Đang xem xét", "Bộ Nông nghiệp và Môi trường trình phương án mở rộng lên khoảng 1,6 triệu ha (10/2026); vốn vay Ngân hàng Thế giới đang hoàn thiện thủ tục"]
+        ],
+        "sources": [
+          {"label": "VnEconomy, sơ kết 2 năm, 09/3/2026", "url": "https://vneconomy.vn/so-ket-2-nam-thuc-hien-de-an-phat-trien-ben-vung-1-trieu-ha-lua-chat-luong-cao.htm"},
+          {"label": "VOV, 15/10/2026", "url": "https://vov.vn/thuong-tru-nhap/mo-rong-de-an-lua-phat-thai-thap-phai-bao-dam-loi-ich-cho-nong-dan-post1341517.vov"},
+          {"label": "Cổng thông tin Chính phủ, QĐ 1490/QĐ-TTg", "url": "https://chinhphu.vn/?docid=209054&pageid=27160"}
+        ]
+      }
+    },
+    "2.1": {
+      "block": "nn-cs-21",
+      "short": "Philippines đóng, mở cửa",
+      "title": "Philippines dừng rồi mở lại nhập gạo làm gạo Việt mất bao nhiêu?",
+      "insight": "Bốn tháng dừng nhập (01/9–31/12/2025) kéo nhập khẩu gạo của Philippines từ 4,81 xuống 3,37 triệu tấn; gạo Việt sang Philippines giảm từ 4,22 xuống 3,21 triệu tấn (−24%), dù Philippines vẫn chiếm khoảng 40% lượng gạo xuất khẩu của Việt Nam.",
+      "status": "Effective",
+      "viz": {
+        "type": "step",
+        "title": "Thuế nhập khẩu gạo của Philippines và giai đoạn dừng nhập",
+        "sub": "% · vùng đỏ: dừng nhập gạo thường và gạo xát kỹ · chấm: mốc chính sách",
+        "unit": "%",
+        "from": 2024.0,
+        "to": 2027.0,
+        "now": 2026.92,
+        "steps": [
+          {"from": 2024.0, "to": 2024.5, "v": 35},
+          {"from": 2024.5, "to": 2027.0, "v": 15}
+        ],
+        "bands": [{"from": 2025.667, "to": 2026.0, "label": "Dừng nhập 4 tháng"}],
+        "marks": [
+          {"at": 2024.5, "label": "7/2024: thuế 35% → 15%"},
+          {"at": 2025.667, "label": "01/9/2025: dừng nhập 60 ngày"},
+          {"at": 2025.875, "label": "11/2025: gia hạn đến 31/12/2025"},
+          {"at": 2026.0, "label": "01/01/2026: mở lại, quản lý theo đợt"},
+          {"at": 2026.62, "label": "8/2026: điều tra tự vệ gạo nhập khẩu"}
+        ],
+        "pairs_title": "Nhập khẩu gạo của Philippines và gạo Việt sang Philippines",
+        "pairs_unit": "triệu tấn",
+        "pairs_a": "2024",
+        "pairs_b": "2025",
+        "pairs": [
+          {"label": "Philippines nhập khẩu, mọi nguồn", "a": 4.81, "b": 3.37},
+          {"label": "Việt Nam xuất sang Philippines", "a": 4.22, "b": 3.21}
+        ],
+        "source": "Bộ Nông nghiệp Philippines; Philstar; Báo Đầu tư; Bộ Công Thương"
+      },
+      "impacts": [
+        {"seg": "Doanh nghiệp xuất khẩu gạo", "dir": "down", "note": "mất đơn hàng 4 tháng cuối 2025, giá xuất khẩu bình quân giảm"},
+        {"seg": "Nông dân trồng lúa ĐBSCL", "dir": "down", "note": "giá lúa trong nước chịu áp lực khi thị trường lớn nhất đóng cửa"},
+        {"seg": "Thị trường châu Phi", "dir": "flat", "note": "hấp thụ một phần lượng dư, giá thấp hơn"}
+      ],
+      "channels": ["Doanh thu", "Sản lượng", "Giá bán"],
+      "tickers": [{"t": "VSF", "k": "indirect"}, {"t": "TAR", "k": "indirect"}, {"t": "LTG", "k": "indirect"}],
+      "detail": {
+        "quick": "Philippines hạ thuế nhập khẩu gạo từ 35% xuống 15% từ 7/2024 (EO 62). Ngày 01/9/2025 Tổng thống Marcos dừng nhập gạo thường và gạo xát kỹ 60 ngày, sau gia hạn đến hết 31/12/2025 (gạo đặc sản như gạo Nhật, gạo đen, basmati không bị dừng). Philippines quay lại thị trường từ 01/01/2026, đợt đầu cho phép 500.000 tấn, hàng phải về trong 60 ngày kể từ khi có giấy phép kiểm dịch (SPS-IC).",
+        "how": "Philippines quản lý nhập khẩu bằng thuế và nhịp cấp giấy phép kiểm dịch theo mùa thu hoạch trong nước; mỗi lần siết, lượng gạo Việt (khoảng 80% thị phần nhập khẩu của Philippines) giảm ngay trong quý.",
+        "legal": [
+          ["Thuế nhập khẩu", "15% từ 7/2024 (EO 62); mức 20% đã được nêu cho 2026 nhưng tới 09/01/2026 chưa được chính thức hóa"],
+          ["Dừng nhập", "01/9/2025 – 31/12/2025, gạo thường và gạo xát kỹ"],
+          ["2026", "Bộ Nông nghiệp Philippines cho biết không đình chỉ nhập khẩu trong năm 2026; đến 03/8/2026 đã nhập 3,3 triệu tấn"],
+          ["Đang diễn ra", "Ủy ban Thuế quan Philippines điều tra tự vệ gạo nhập khẩu, dự kiến điều trần công khai 9/2026; đoàn liên ngành Việt Nam làm việc tại Manila 19–21/8/2026"]
+        ],
+        "sources": [
+          {"label": "Philstar, 09/01/2026", "url": "https://www.philstar.com/headlines/2026/01/09/2499697/philippines-resumes-importing-rice-tariff-still-15"},
+          {"label": "Báo Đầu tư, 15/01/2026", "url": "https://baodautu.vn/philippines-duy-tri-ke-hoach-nhap-khau-gao-viet-nam-d490934.html"},
+          {"label": "The Star, 17/11/2025", "url": "https://www.thestar.com.my/aseanplus/aseanplus-news/2025/11/17/vietnam-exporters-wary-as-philippines-extends-rice-import-ban"},
+          {"label": "Bộ Công Thương, 8/2026", "url": "https://moit.gov.vn/tin-tuc/hoat-dong/doan-cong-tac-lien-nganh-viet-nam-lam-viec-tai-philippines-ve-thuong-mai-gao.html"},
+          {"label": "Báo Nông nghiệp và Môi trường, 06/8/2026", "url": "https://nongnghiepmoitruong.vn/co-hoi-cho-gao-viet-khi-philippines-tiep-tuc-mo-cua-nhap-khau-d824738.html"}
+        ]
+      }
+    },
+    "2.2": {
+      "block": "nn-cs-22",
+      "short": "Gạo chuyển thị trường",
+      "title": "Indonesia ngừng mua, Philippines giảm: gạo Việt chuyển sang đâu, giá ra sao?",
+      "insight": "11 tháng 2025, Philippines (−1,0 triệu tấn) và Indonesia (−0,98 triệu tấn, −96%) hụt gần 2 triệu tấn; Bờ Biển Ngà và Ghana chỉ bù thêm khoảng 0,85 triệu tấn, giá bình quân xuống khoảng 511 USD/tấn.",
+      "status": "Effective",
+      "viz": {
+        "type": "pairs",
+        "title": "Gạo Việt Nam theo thị trường: 11 tháng 2024 và 11 tháng 2025",
+        "sub": "triệu tấn · 2025 theo Cục Hải quan; 2024 tính ngược từ % so cùng kỳ",
+        "unit": "triệu tấn",
+        "a": "11T/2024",
+        "b": "11T/2025",
+        "rows": [
+          {"label": "Philippines", "a": 4.008, "b": 3.01},
+          {"label": "Indonesia", "a": 1.02, "b": 0.041},
+          {"label": "Malaysia", "a": 0.7, "b": 0.468},
+          {"label": "Bờ Biển Ngà", "a": 0.438, "b": 0.988},
+          {"label": "Ghana", "a": 0.573, "b": 0.873}
+        ],
+        "source": "Cục Hải quan; Trung tâm WTO và Hội nhập, VCCI"
+      },
+      "impacts": [
+        {"seg": "Xuất khẩu sang châu Á", "dir": "down", "note": "Indonesia gần như ngừng nhập từ 2025, Malaysia −33%"},
+        {"seg": "Xuất khẩu sang châu Phi", "dir": "up", "note": "Bờ Biển Ngà +126%, Ghana +52% về lượng"},
+        {"seg": "Biên lợi nhuận nhà xuất khẩu", "dir": "down", "note": "giá Philippines −20%, Bờ Biển Ngà −23%, Ghana −19%"}
+      ],
+      "channels": ["Doanh thu", "Giá bán", "Biên"],
+      "tickers": [{"t": "VSF", "k": "indirect"}, {"t": "TAR", "k": "indirect"}, {"t": "LTG", "k": "indirect"}],
+      "detail": {
+        "quick": "Năm 2025 Việt Nam xuất khẩu gần 8 triệu tấn gạo, khoảng 4,06 tỷ USD; giá bình quân giảm gần 19%. 11 tháng 2025 theo Cục Hải quan: Philippines khoảng 3,01 triệu tấn (−24,9%), Bờ Biển Ngà 988.073 tấn (+125,7%), Ghana 873.255 tấn (+52,4%), Malaysia 468.000 tấn (−33,1%), Indonesia 40.800 tấn (−96%). 10 tháng 2026: 6,8 triệu tấn (−4,6%), 3,31 tỷ USD, đơn giá 484 USD/tấn (−5,4%).",
+        "how": "Indonesia theo đuổi tự chủ gạo nên ngừng nhập; Philippines nhập theo đợt. Lượng dư chuyển sang châu Phi, nơi mua gạo giá thấp hơn, nên kim ngạch giảm mạnh hơn lượng.",
+        "legal": [
+          ["Điều hành xuất khẩu", "NĐ 107/2018/NĐ-CP, sửa bởi NĐ 01/2025/NĐ-CP (hiệu lực 01/3/2025): báo cáo tháng thay báo cáo tuần, bổ sung trường hợp thu hồi giấy chứng nhận"],
+          ["Đang soạn", "Bộ Công Thương soạn nghị định thay thế NĐ 107/2018 và NĐ 01/2025 về kinh doanh xuất khẩu gạo (lấy ý kiến 9/2025)"]
+        ],
+        "sources": [
+          {"label": "Trung tâm WTO và Hội nhập, 05/01/2026", "url": "https://trungtamwto.vn/chuyen-de/31536-viet-nam-thu-gan-41-ty-usd-tu-xuat-khau-gao"},
+          {"label": "Trung tâm WTO và Hội nhập, 14/01/2026", "url": "https://trungtamwto.vn/chuyen-de/31603-thay-gi-tu-hoat-dong-xuat-khau-gao-2025"},
+          {"label": "Bộ Nông nghiệp và Môi trường, 08/11/2026", "url": "https://en.mae.gov.vn/agriforestryaquatic-trade-surplus-hits-19-billion-usd-9844.htm"}
+        ]
+      }
+    },
+    "3.1": {
+      "block": "nn-cs-31",
+      "short": "Lộ trình EUDR",
+      "title": "EUDR áp dụng từ khi nào, bao nhiêu cà phê Việt phải chứng minh không phá rừng?",
+      "insight": "Sau hai lần lùi, EUDR áp dụng từ 30/12/2026 với doanh nghiệp lớn và vừa, 30/6/2027 với doanh nghiệp siêu nhỏ; EU chiếm 40,7% kim ngạch cà phê xuất khẩu 2025 của Việt Nam, khoảng 3,63 tỷ USD.",
+      "status": "Issued",
+      "badge": "Sắp hiệu lực",
+      "viz": {
+        "type": "milestones",
+        "title": "Ngày áp dụng EUDR qua các lần sửa đổi",
+        "sub": "◆ doanh nghiệp lớn, vừa · ○ doanh nghiệp nhỏ, siêu nhỏ · vạch đỏ: 02/12/2026",
+        "from": 2024.5,
+        "to": 2027.75,
+        "now": 2026.92,
+        "rows": [
+          {"label": "Bản gốc 2023/1115", "state": "past", "points": [{"at": 2024.997, "kind": "large", "label": "30/12/2024"}, {"at": 2025.495, "kind": "small", "label": "30/6/2025"}]},
+          {"label": "Lùi lần 1 · 2024/3234", "state": "past", "points": [{"at": 2025.997, "kind": "large", "label": "30/12/2025"}, {"at": 2026.495, "kind": "small", "label": "30/6/2026"}]},
+          {"label": "Lùi lần 2 · 2025/2650", "state": "current", "points": [{"at": 2026.997, "kind": "large", "label": "30/12/2026"}, {"at": 2027.495, "kind": "small", "label": "30/6/2027"}]}
+        ],
+        "share_title": "Cà phê xuất khẩu 2025 theo thị trường",
+        "share": {"part": 3.63, "part_label": "EU · 40,7%", "total_label": "thị trường khác", "pct": 40.7, "unit": "tỷ USD"},
+        "source": "Ủy ban châu Âu, Quy định (EU) 2025/2650; Bộ Nông nghiệp và Môi trường; VnEconomy"
+      },
+      "impacts": [
+        {"seg": "Doanh nghiệp xuất khẩu cà phê sang EU", "dir": "down", "note": "chi phí định vị vườn, truy xuất lô hàng; lô không truy xuất được thì không vào được EU"},
+        {"seg": "Doanh nghiệp có vùng nguyên liệu đã định vị", "dir": "up", "note": "giữ được khách châu Âu khi đối thủ chưa sẵn sàng"},
+        {"seg": "Cao su, gỗ xuất sang EU", "dir": "down", "note": "cùng phạm vi EUDR, cùng mốc 30/12/2026"}
+      ],
+      "channels": ["Chi phí", "Doanh thu"],
+      "tickers": [{"t": "GVR", "k": "indirect"}, {"t": "PHR", "k": "indirect"}, {"t": "DPR", "k": "indirect"}, {"t": "TRC", "k": "indirect"}, {"t": "PTB", "k": "potential"}],
+      "detail": {
+        "quick": "Quy định (EU) 2023/1115 yêu cầu cà phê, cao su, gỗ, ca cao, đậu tương, dầu cọ, gia súc vào EU phải chứng minh không trồng trên đất phá rừng sau 31/12/2020 và hợp pháp tại nước sản xuất. Quy định (EU) 2025/2650 (công bố 12/2025) lùi ngày áp dụng: 30/12/2026 với doanh nghiệp lớn, vừa, thương nhân và doanh nghiệp nhỏ đối với sản phẩm gỗ đã thuộc EUTR; 30/6/2027 với cá nhân, doanh nghiệp siêu nhỏ còn lại.",
+        "how": "Nhà nhập khẩu EU nộp tuyên bố thẩm định kèm tọa độ vườn (đa giác khép kín với lô từ 4 ha). Nhà xuất khẩu Việt phải gom dữ liệu từ hàng trăm nghìn nông hộ; lô không truy xuất được phải bán sang thị trường khác, thường với giá thấp hơn.",
+        "legal": [
+          ["Văn bản gốc", "Quy định (EU) 2023/1115"],
+          ["Sửa đổi", "Quy định (EU) 2024/3234 (lùi 12 tháng); Quy định (EU) 2025/2650 (lùi thêm 12 tháng, đơn giản hóa)"],
+          ["Đơn giản hóa", "Chỉ doanh nghiệp đưa hàng vào thị trường đầu tiên nộp tuyên bố; doanh nghiệp nhỏ, siêu nhỏ ở nước rủi ro thấp nộp một tờ khai đơn giản; lưu hồ sơ 5 năm"],
+          ["Mốc cắt phá rừng", "31/12/2020"]
+        ],
+        "sources": [
+          {"label": "Ủy ban châu Âu, Access2Markets", "url": "https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation"},
+          {"label": "EUR-Lex, Quy định (EU) 2025/2650", "url": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj"},
+          {"label": "VnEconomy, 12/4/2026", "url": "https://en.vneconomy.vn/higher-requirements-on-agro-exports-to-the-eu.htm"}
+        ]
+      }
+    },
+    "3.2": {
+      "block": "nn-cs-32",
+      "short": "Rủi ro thấp theo EUDR",
+      "title": "Được xếp rủi ro thấp theo EUDR, cà phê Việt lợi thế gì so với Brazil, Indonesia?",
+      "insight": "EU xếp Việt Nam rủi ro thấp (5/2025): tỷ lệ kiểm tra khoảng 1% doanh nghiệp, so với 3% với nước rủi ro tiêu chuẩn như Brazil, Indonesia và 9% với nước rủi ro cao; lô phối trộn với cà phê nước khác vẫn phải thẩm định đầy đủ.",
+      "status": "Effective",
+      "viz": {
+        "type": "hbars",
+        "title": "Tỷ lệ kiểm tra tối thiểu theo nhóm rủi ro EUDR",
+        "sub": "% doanh nghiệp được cơ quan EU kiểm tra mỗi năm",
+        "unit": "%",
+        "rows": [
+          {"label": "Rủi ro thấp · Việt Nam", "value": 1, "text": "1%", "hl": true},
+          {"label": "Rủi ro tiêu chuẩn · Brazil, Indonesia", "value": 3, "text": "3%"},
+          {"label": "Rủi ro cao", "value": 9, "text": "9%"}
+        ],
+        "source": "Ủy ban châu Âu, Quy định (EU) 2023/1115 và phân loại quốc gia 5/2025; VnEconomy"
+      },
+      "impacts": [
+        {"seg": "Cà phê Robusta nguyên chất Việt Nam", "dir": "up", "note": "thủ tục đơn giản hơn, ít bị kiểm tra hơn so với Robusta Brazil, Indonesia"},
+        {"seg": "Lô phối trộn nhiều xuất xứ", "dir": "flat", "note": "nhà rang EU trộn với cà phê nước rủi ro tiêu chuẩn vẫn phải thẩm định đầy đủ"},
+        {"seg": "Cao su, gỗ Việt Nam", "dir": "up", "note": "cùng hưởng xếp hạng rủi ro thấp của quốc gia"}
+      ],
+      "channels": ["Chi phí", "Doanh thu"],
+      "tickers": [{"t": "GVR", "k": "potential"}, {"t": "PHR", "k": "potential"}, {"t": "PTB", "k": "potential"}],
+      "detail": {
+        "quick": "Phân loại quốc gia theo EUDR công bố 5/2025 xếp Việt Nam rủi ro thấp; nhóm rủi ro cao gồm Belarus, Myanmar, Triều Tiên, Nga. Với hàng chỉ có xuất xứ rủi ro thấp, nhà nhập khẩu được thẩm định đơn giản hóa (không phải đánh giá và giảm thiểu rủi ro), nhưng vẫn phải có tọa độ vườn và bằng chứng hợp pháp.",
+        "how": "Ít bị kiểm tra và thủ tục nhẹ hơn làm chi phí tuân thủ của người mua EU thấp hơn khi mua cà phê Việt, tạo lợi thế khi đặt hàng Robusta so với nguồn từ nước rủi ro tiêu chuẩn.",
+        "legal": [
+          ["Căn cứ", "Điều 29 (phân loại quốc gia) và Điều 16 (tỷ lệ kiểm tra) Quy định (EU) 2023/1115; danh sách phân loại 5/2025"],
+          ["Điều kiện", "Thẩm định đơn giản chỉ áp dụng khi toàn bộ hàng có xuất xứ từ nước rủi ro thấp"]
+        ],
+        "sources": [
+          {"label": "VnEconomy, 12/4/2026", "url": "https://en.vneconomy.vn/higher-requirements-on-agro-exports-to-the-eu.htm"},
+          {"label": "Ủy ban châu Âu, EUDR", "url": "https://environment.ec.europa.eu/topics/forests/deforestation/regulation-deforestation-free-products_en"}
+        ]
+      }
+    }
+  }
+}

@@ -654,6 +654,663 @@
      "provinces": {}
     }
    }
+  },
+  {
+   "date": "2026-12-04",
+   "mode": "api",
+   "source_updated": "2026-12-04",
+   "chains": {
+    "bach-hoa-xanh": {
+     "stores": 4588,
+     "province_count": 27,
+     "regions": {
+      "Bắc": 869,
+      "Trung": 1078,
+      "Nam": 2620
+     },
+     "provinces": {
+      "Hồ Chí Minh": 1195,
+      "Đồng Nai": 298,
+      "Tây Ninh": 235,
+      "Cần Thơ": 223,
+      "Lâm Đồng": 209,
+      "Đồng Tháp": 193,
+      "Vĩnh Long": 190,
+      "An Giang": 188,
+      "Hà Nội": 181,
+      "Hải Phòng": 153,
+      "Đà Nẵng": 146,
+      "Bắc Ninh": 133,
+      "Phú Thọ": 119,
+      "Ninh Bình": 109,
+      "Nghệ An": 109,
+      "Đắk Lắk": 106,
+      "Cà Mau": 98,
+      "Khánh Hòa": 93,
+      "Hưng Yên": 91,
+      "Thanh Hóa": 89,
+      "Gia Lai": 85,
+      "Quảng Trị": 74,
+      "Hà Tĩnh": 73,
+      "Huế": 55,
+      "Quảng Ninh": 49,
+      "Quảng Ngãi": 39,
+      "Thái Nguyên": 34
+     }
+    },
+    "winmart-plus": {
+     "stores": 5143,
+     "province_count": 34,
+     "regions": {
+      "Bắc": 2650,
+      "Trung": 1173,
+      "Nam": 1319
+     },
+     "provinces": {
+      "Hà Nội": 1168,
+      "Hồ Chí Minh": 887,
+      "Đà Nẵng": 325,
+      "Hải Phòng": 302,
+      "Phú Thọ": 258,
+      "Thanh Hóa": 203,
+      "Hưng Yên": 197,
+      "Quảng Ninh": 190,
+      "Bắc Ninh": 142,
+      "Ninh Bình": 128,
+      "Cần Thơ": 125,
+      "Đồng Nai": 114,
+      "Nghệ An": 105,
+      "Gia Lai": 88,
+      "Quảng Trị": 79,
+      "Lâm Đồng": 77,
+      "Huế": 74,
+      "Hà Tĩnh": 73,
+      "An Giang": 67,
+      "Quảng Ngãi": 66,
+      "Thái Nguyên": 65,
+      "Tuyên Quang": 60,
+      "Khánh Hòa": 60,
+      "Lào Cai": 52,
+      "Vĩnh Long": 34,
+      "Sơn La": 34,
+      "Tây Ninh": 33,
+      "Cà Mau": 30,
+      "Đồng Tháp": 29,
+      "Đắk Lắk": 23,
+      "Lạng Sơn": 19,
+      "Điện Biên": 14,
+      "Lai Châu": 13,
+      "Cao Bằng": 8
+     }
+    },
+    "co-opmart": {
+     "stores": 138,
+     "province_count": 22,
+     "regions": {
+      "Bắc": 14,
+      "Trung": 27,
+      "Nam": 97
+     },
+     "provinces": {}
+    },
+    "co-op-food": {
+     "stores": 275,
+     "province_count": 16,
+     "regions": {
+      "Bắc": 37,
+      "Trung": 24,
+      "Nam": 214
+     },
+     "provinces": {}
+    },
+    "king-food-mart": {
+     "stores": 164,
+     "province_count": 2,
+     "regions": {
+      "Bắc": 1,
+      "Trung": 0,
+      "Nam": 163
+     },
+     "provinces": {}
+    },
+    "satrafoods": {
+     "stores": 59,
+     "province_count": 1,
+     "regions": {
+      "Bắc": 0,
+      "Trung": 0,
+      "Nam": 59
+     },
+     "provinces": {}
+    },
+    "lotte-mart": {
+     "stores": 21,
+     "province_count": 12,
+     "regions": {
+      "Bắc": 5,
+      "Trung": 5,
+      "Nam": 11
+     },
+     "provinces": {}
+    },
+    "aeon-maxvalu": {
+     "stores": 41,
+     "province_count": 3,
+     "regions": {
+      "Bắc": 36,
+      "Trung": 0,
+      "Nam": 5
+     },
+     "provinces": {}
+    },
+    "mm-mega-market": {
+     "stores": 20,
+     "province_count": 14,
+     "regions": {
+      "Bắc": 4,
+      "Trung": 7,
+      "Nam": 9
+     },
+     "provinces": {}
+    },
+    "circle-k": {
+     "stores": 527,
+     "province_count": 12,
+     "regions": {
+      "Bắc": 248,
+      "Trung": 16,
+      "Nam": 263
+     },
+     "provinces": {}
+    },
+    "gs25": {
+     "stores": 513,
+     "province_count": 7,
+     "regions": {
+      "Bắc": 95,
+      "Trung": 0,
+      "Nam": 418
+     },
+     "provinces": {}
+    },
+    "familymart": {
+     "stores": 267,
+     "province_count": 25,
+     "regions": {
+      "Bắc": 41,
+      "Trung": 26,
+      "Nam": 200
+     },
+     "provinces": {}
+    },
+    "ministop": {
+     "stores": 178,
+     "province_count": 6,
+     "regions": {
+      "Bắc": 1,
+      "Trung": 1,
+      "Nam": 176
+     },
+     "provinces": {}
+    },
+    "7-eleven": {
+     "stores": 137,
+     "province_count": 5,
+     "regions": {
+      "Bắc": 7,
+      "Trung": 2,
+      "Nam": 128
+     },
+     "provinces": {}
+    },
+    "dien-may-xanh": {
+     "stores": 2221,
+     "province_count": 34,
+     "regions": {
+      "Bắc": 674,
+      "Trung": 601,
+      "Nam": 945
+     },
+     "provinces": {
+      "Hồ Chí Minh": 254,
+      "Hà Nội": 147,
+      "Đồng Nai": 122,
+      "Cần Thơ": 108,
+      "An Giang": 107,
+      "Lâm Đồng": 107,
+      "Đồng Tháp": 102,
+      "Vĩnh Long": 101,
+      "Tây Ninh": 98,
+      "Hải Phòng": 78,
+      "Phú Thọ": 77,
+      "Đà Nẵng": 68,
+      "Ninh Bình": 66,
+      "Thanh Hóa": 65,
+      "Gia Lai": 65,
+      "Đắk Lắk": 59,
+      "Hưng Yên": 57,
+      "Cà Mau": 53,
+      "Nghệ An": 52,
+      "Quảng Ngãi": 47,
+      "Bắc Ninh": 42,
+      "Khánh Hòa": 41,
+      "Quảng Trị": 41,
+      "Lào Cai": 38,
+      "Quảng Ninh": 34,
+      "Tuyên Quang": 31,
+      "Thái Nguyên": 31,
+      "Huế": 30,
+      "Hà Tĩnh": 26,
+      "Sơn La": 20,
+      "Lạng Sơn": 20,
+      "Cao Bằng": 15,
+      "Điện Biên": 12,
+      "Lai Châu": 6
+     }
+    },
+    "the-gioi-di-dong": {
+     "stores": 1655,
+     "province_count": 34,
+     "regions": {
+      "Bắc": 612,
+      "Trung": 360,
+      "Nam": 683
+     },
+     "provinces": {
+      "Hồ Chí Minh": 283,
+      "Bắc Ninh": 142,
+      "Hà Nội": 128,
+      "Đồng Nai": 87,
+      "Tây Ninh": 70,
+      "Đồng Tháp": 62,
+      "Hải Phòng": 60,
+      "Lâm Đồng": 58,
+      "An Giang": 51,
+      "Vĩnh Long": 50,
+      "Cần Thơ": 48,
+      "Phú Thọ": 47,
+      "Đà Nẵng": 43,
+      "Gia Lai": 42,
+      "Khánh Hòa": 39,
+      "Đắk Lắk": 37,
+      "Thanh Hóa": 34,
+      "Quảng Ninh": 33,
+      "Ninh Bình": 32,
+      "Cà Mau": 32,
+      "Hưng Yên": 32,
+      "Lào Cai": 29,
+      "Quảng Ngãi": 27,
+      "Tuyên Quang": 26,
+      "Thái Nguyên": 25,
+      "Quảng Trị": 23,
+      "Nghệ An": 22,
+      "Huế": 20,
+      "Lạng Sơn": 16,
+      "Sơn La": 16,
+      "Hà Tĩnh": 15,
+      "Cao Bằng": 13,
+      "Lai Châu": 8,
+      "Điện Biên": 5
+     }
+    },
+    "fpt-shop": {
+     "stores": 632,
+     "province_count": 34,
+     "regions": {
+      "Bắc": 242,
+      "Trung": 165,
+      "Nam": 225
+     },
+     "provinces": {
+      "Hồ Chí Minh": 113,
+      "Hà Nội": 79,
+      "An Giang": 26,
+      "Hải Phòng": 26,
+      "Thanh Hóa": 26,
+      "Đồng Nai": 23,
+      "Lâm Đồng": 23,
+      "Đà Nẵng": 23,
+      "Bắc Ninh": 20,
+      "Phú Thọ": 19,
+      "Quảng Ninh": 18,
+      "Ninh Bình": 18,
+      "Đồng Tháp": 17,
+      "Tây Ninh": 16,
+      "Nghệ An": 16,
+      "Khánh Hòa": 15,
+      "Hưng Yên": 15,
+      "Đắk Lắk": 15,
+      "Gia Lai": 13,
+      "Lào Cai": 12,
+      "Cà Mau": 11,
+      "Quảng Ngãi": 11,
+      "Cần Thơ": 11,
+      "Thái Nguyên": 9,
+      "Hà Tĩnh": 9,
+      "Vĩnh Long": 8,
+      "Quảng Trị": 8,
+      "Tuyên Quang": 7,
+      "Lạng Sơn": 6,
+      "Huế": 6,
+      "Sơn La": 4,
+      "Điện Biên": 4,
+      "Lai Châu": 3,
+      "Cao Bằng": 2
+     }
+    },
+    "mediamart": {
+     "stores": 362,
+     "province_count": 24,
+     "regions": {
+      "Bắc": 264,
+      "Trung": 87,
+      "Nam": 11
+     },
+     "provinces": {}
+    },
+    "nguyen-kim": {
+     "stores": 40,
+     "province_count": 14,
+     "regions": {
+      "Bắc": 9,
+      "Trung": 4,
+      "Nam": 27
+     },
+     "provinces": {}
+    },
+    "dien-may-cho-lon": {
+     "stores": 21,
+     "province_count": 9,
+     "regions": {
+      "Bắc": 0,
+      "Trung": 2,
+      "Nam": 19
+     },
+     "provinces": {}
+    },
+    "cellphones": {
+     "stores": 186,
+     "province_count": 29,
+     "regions": {
+      "Bắc": 60,
+      "Trung": 25,
+      "Nam": 91
+     },
+     "provinces": {}
+    },
+    "viettel-store": {
+     "stores": 415,
+     "province_count": 34,
+     "regions": {
+      "Bắc": 179,
+      "Trung": 111,
+      "Nam": 125
+     },
+     "provinces": {}
+    },
+    "hoang-ha-mobile": {
+     "stores": 115,
+     "province_count": 31,
+     "regions": {
+      "Bắc": 58,
+      "Trung": 20,
+      "Nam": 37
+     },
+     "provinces": {}
+    },
+    "phong-vu": {
+     "stores": 149,
+     "province_count": 28,
+     "regions": {
+      "Bắc": 50,
+      "Trung": 35,
+      "Nam": 64
+     },
+     "provinces": {}
+    },
+    "long-chau": {
+     "stores": 2841,
+     "province_count": 34,
+     "regions": {
+      "Bắc": 989,
+      "Trung": 706,
+      "Nam": 1146
+     },
+     "provinces": {
+      "Hồ Chí Minh": 521,
+      "Hà Nội": 327,
+      "Đồng Nai": 137,
+      "Tây Ninh": 115,
+      "Lâm Đồng": 109,
+      "Phú Thọ": 108,
+      "An Giang": 96,
+      "Hải Phòng": 96,
+      "Đà Nẵng": 93,
+      "Bắc Ninh": 88,
+      "Ninh Bình": 85,
+      "Cần Thơ": 82,
+      "Đồng Tháp": 82,
+      "Gia Lai": 80,
+      "Vĩnh Long": 74,
+      "Đắk Lắk": 74,
+      "Khánh Hòa": 72,
+      "Nghệ An": 71,
+      "Thanh Hóa": 56,
+      "Thái Nguyên": 54,
+      "Hưng Yên": 51,
+      "Quảng Ninh": 48,
+      "Quảng Ngãi": 46,
+      "Quảng Trị": 46,
+      "Cà Mau": 39,
+      "Hà Tĩnh": 35,
+      "Tuyên Quang": 35,
+      "Lào Cai": 35,
+      "Huế": 24,
+      "Sơn La": 16,
+      "Lạng Sơn": 15,
+      "Lai Châu": 12,
+      "Điện Biên": 10,
+      "Cao Bằng": 9
+     }
+    },
+    "an-khang": {
+     "stores": 478,
+     "province_count": 20,
+     "regions": {
+      "Bắc": 30,
+      "Trung": 110,
+      "Nam": 338
+     },
+     "provinces": {
+      "Hồ Chí Minh": 130,
+      "An Giang": 41,
+      "Vĩnh Long": 33,
+      "Đồng Tháp": 32,
+      "Tây Ninh": 31,
+      "Đồng Nai": 30,
+      "Khánh Hòa": 28,
+      "Cần Thơ": 26,
+      "Lâm Đồng": 25,
+      "Đà Nẵng": 23,
+      "Hà Nội": 22,
+      "Đắk Lắk": 16,
+      "Cà Mau": 15,
+      "Gia Lai": 13,
+      "Quảng Ngãi": 5,
+      "Bắc Ninh": 3,
+      "Ninh Bình": 2,
+      "Hưng Yên": 1,
+      "Hải Phòng": 1,
+      "Phú Thọ": 1
+     }
+    },
+    "pharmacity": {
+     "stores": 1283,
+     "province_count": 25,
+     "regions": {
+      "Bắc": 303,
+      "Trung": 221,
+      "Nam": 759
+     },
+     "provinces": {}
+    },
+    "phuc-thien": {
+     "stores": 810,
+     "province_count": 32,
+     "regions": {
+      "Bắc": 147,
+      "Trung": 257,
+      "Nam": 406
+     },
+     "provinces": {}
+    },
+    "circa": {
+     "stores": 150,
+     "province_count": 21,
+     "regions": {
+      "Bắc": 9,
+      "Trung": 41,
+      "Nam": 100
+     },
+     "provinces": {}
+    },
+    "pnj": {
+     "stores": 433,
+     "province_count": 31,
+     "regions": {
+      "Bắc": 77,
+      "Trung": 117,
+      "Nam": 239
+     },
+     "provinces": {
+      "Hồ Chí Minh": 124,
+      "Hà Nội": 36,
+      "Đà Nẵng": 26,
+      "Đồng Nai": 24,
+      "An Giang": 18,
+      "Khánh Hòa": 18,
+      "Cần Thơ": 17,
+      "Lâm Đồng": 17,
+      "Đồng Tháp": 17,
+      "Tây Ninh": 16,
+      "Vĩnh Long": 13,
+      "Gia Lai": 13,
+      "Đắk Lắk": 11,
+      "Hải Phòng": 11,
+      "Cà Mau": 10,
+      "Quảng Trị": 8,
+      "Quảng Ngãi": 8,
+      "Huế": 7,
+      "Quảng Ninh": 7,
+      "Ninh Bình": 5,
+      "Phú Thọ": 5,
+      "Thanh Hóa": 5,
+      "Bắc Ninh": 5,
+      "Hà Tĩnh": 2,
+      "Hưng Yên": 2,
+      "Thái Nguyên": 2,
+      "Nghệ An": 2,
+      "Lào Cai": 1,
+      "Tuyên Quang": 1,
+      "Sơn La": 1,
+      "Lạng Sơn": 1
+     }
+    },
+    "doji": {
+     "stores": 96,
+     "province_count": 21,
+     "regions": {
+      "Bắc": 44,
+      "Trung": 22,
+      "Nam": 30
+     },
+     "provinces": {}
+    },
+    "the-gioi-kim-cuong": {
+     "stores": 118,
+     "province_count": 23,
+     "regions": {
+      "Bắc": 22,
+      "Trung": 29,
+      "Nam": 66
+     },
+     "provinces": {}
+    },
+    "huy-thanh-jewelry": {
+     "stores": 46,
+     "province_count": 13,
+     "regions": {
+      "Bắc": 22,
+      "Trung": 10,
+      "Nam": 14
+     },
+     "provinces": {}
+    },
+    "bao-tin-minh-chau": {
+     "stores": 29,
+     "province_count": 10,
+     "regions": {
+      "Bắc": 29,
+      "Trung": 0,
+      "Nam": 0
+     },
+     "provinces": {}
+    },
+    "avakids": {
+     "stores": 98,
+     "province_count": 13,
+     "regions": {
+      "Bắc": 0,
+      "Trung": 18,
+      "Nam": 80
+     },
+     "provinces": {
+      "Hồ Chí Minh": 46,
+      "An Giang": 8,
+      "Lâm Đồng": 7,
+      "Khánh Hòa": 6,
+      "Cần Thơ": 5,
+      "Đồng Nai": 5,
+      "Đồng Tháp": 5,
+      "Vĩnh Long": 4,
+      "Cà Mau": 4,
+      "Tây Ninh": 3,
+      "Gia Lai": 2,
+      "Đắk Lắk": 2,
+      "Quảng Ngãi": 1
+     }
+    },
+    "con-cung": {
+     "stores": 1268,
+     "province_count": 33,
+     "regions": {
+      "Bắc": 180,
+      "Trung": 370,
+      "Nam": 712
+     },
+     "provinces": {}
+    },
+    "kids-plaza": {
+     "stores": 242,
+     "province_count": 22,
+     "regions": {
+      "Bắc": 151,
+      "Trung": 9,
+      "Nam": 82
+     },
+     "provinces": {}
+    },
+    "bibo-mart": {
+     "stores": 157,
+     "province_count": 25,
+     "regions": {
+      "Bắc": 72,
+      "Trung": 21,
+      "Nam": 64
+     },
+     "provinces": {}
+    }
+   }
   }
  ]
 }
