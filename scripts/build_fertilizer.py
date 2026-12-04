@@ -136,6 +136,26 @@ def main():
     if sbv and sbv.get('series', {}).get('usdvnd'):
         S['usdvnd'] = {'name': 'Tỷ giá trung tâm USD/VND', 'unit': 'đồng/USD', 'freq': 'monthly', 'source': 'Ngân hàng Nhà nước',
                        'records': monthly(sbv['series']['usdvnd'])}
+    # 04/12/2026 · tab Toàn ngành: nhập/xuất khẩu phân bón (Hải quan, đã nạp ở dashboard Nông nghiệp), giá XK nông sản, dữ liệu bổ sung
+    ag = ROOT / 'data/agri-data.json'
+    if ag.exists():
+        A = json.loads(ag.read_text(encoding='utf-8')).get('series', {})
+        for k, ak, n in (('imp_fert', 'hq_m_fert', 'Nhập khẩu phân bón các loại'), ('exp_fert', 'hq_x_fert', 'Xuất khẩu phân bón các loại'),
+                         ('exp_rice', 'hq_x_rice', 'Xuất khẩu gạo'), ('exp_coffee', 'hq_x_coffee', 'Xuất khẩu cà phê'),
+                         ('exp_pepper', 'hq_x_pepper', 'Xuất khẩu hạt tiêu'), ('exp_rubber', 'hq_x_rubber', 'Xuất khẩu cao su')):
+            r = (A.get(ak) or {}).get('records')
+            if r:
+                S[k] = {'name': n, 'unit': 'triệu USD', 'qty_unit': 'nghìn tấn', 'freq': 'monthly', 'source': 'Cục Hải quan (biểu 2X/2N tháng)',
+                        'url': 'https://www.customs.gov.vn/index.jsp?pageId=4&cid=1294',
+                        'records': [{'date': x['date'], 'value': x['value'], 'qty': x.get('qty'), 'px': x.get('px'), 'status': x.get('status')} for x in r]}
+        r = (A.get('fao_rice5_angiang') or {}).get('records')
+        if r:
+            S['fao_rice5_angiang'] = {'name': A['fao_rice5_angiang']['name'], 'unit': A['fao_rice5_angiang']['unit'], 'freq': 'monthly',
+                                      'source': A['fao_rice5_angiang']['source'], 'url': A['fao_rice5_angiang'].get('url'), 'records': r}
+    for key, fn in (('extra', 'fertilizer-extra.json'), ('comtrade', 'fertilizer-comtrade.json'), ('crop_progress', 'fertilizer-crop-progress.json')):
+        v = load(fn)
+        if v:
+            out[key] = v
     f = load('fs_fertilizer_full_vndirect.json')
     if f:
         out['fin'] = financials(f)

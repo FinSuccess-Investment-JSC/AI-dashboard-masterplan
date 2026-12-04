@@ -107,48 +107,8 @@ function brief() {
     if (window.ChartTypes) requestAnimationFrame(() => ChartTypes.spark(c.querySelector('.db-spark'), sp, col));
   });
 }
-// Tỷ trọng doanh thu 4 quý gần nhất theo nhóm sản phẩm (chip % và độ dày luồng trên sơ đồ).
-function groupShare() {
-  if (!E) return {};
-  const r = E.byGroup('revenue', E.tickers, 'ttm'), i = r.labels.length - 1, tot = r.groups.reduce((a, g) => a + (g.values[i] || 0), 0);
-  return Object.fromEntries(r.groups.map(g => [g.id, tot ? g.values[i] / tot * 100 : null]));
-}
-function chain(host) {
-  if (!window.ValueChain) return;
-  const K = {gas: C.blue, coal: C.grey, phos: C.gold, pot: C.plum, npk: C.teal, out: C.slate, pol: C.bronze}, H = 74, share = groupShare();
-  const N = [
-    ['gas', 20, 40, 230, K.gas, 'gas', 'Khí tự nhiên', 'Mỏ khí trong nước'],
-    ['coal', 20, 140, 230, K.coal, 'coal', 'Than', 'Than antraxit trong nước'],
-    ['apatit', 20, 240, 230, K.phos, 'box', 'Quặng apatit • lưu huỳnh', 'Apatit Lào Cai'],
-    ['potash', 20, 340, 230, K.pot, 'ship', 'Kali (MOP)', 'Nhập khẩu'],
-    ['urea_gas', 318, 40, 262, K.gas, 'factory', 'Đạm urê từ khí', 'DPM • DCM'],
-    ['urea_coal', 318, 140, 262, K.coal, 'factory', 'Đạm urê từ than', 'DHB'],
-    ['phosphate', 318, 240, 262, K.phos, 'refinery', 'DAP • supe lân • lân nung chảy', 'DDV • LAS • VAF • NFC'],
-    ['npk', 318, 340, 262, K.npk, 'factory', 'NPK phối trộn', 'BFC • SFG'],
-    ['import', 672, 40, 218, K.pot, 'ship', 'Phân bón nhập khẩu', 'Urê • DAP • kali • NPK'],
-    ['dist', 672, 190, 218, K.out, 'truck', 'Phân phối • đại lý', 'Tổng công ty • đại lý cấp 1–2'],
-    ['export', 672, 340, 218, K.out, 'ship', 'Xuất khẩu', 'Thị trường nước ngoài'],
-    ['policy', 935, 40, 222, K.pol, 'law', 'Chính sách', 'Thuế GTGT 5% • giá khí'],
-    ['farm', 935, 190, 222, K.out, 'leaf', 'Nông dân', 'Lúa • cà phê • cây ăn trái'],
-  ];
-  const into = (id, c, o) => [id, 'dist', c, (R, cy) => `M${R(id)} ${cy(id)} C626 ${cy(id)},626 ${cy('dist') + o},672 ${cy('dist') + o}`];
-  const E2 = [
-    ['gas', 'urea_gas', K.gas], ['coal', 'urea_coal', K.coal], ['apatit', 'phosphate', K.phos], ['potash', 'npk', K.pot],
-    into('urea_gas', K.gas, -18), into('urea_coal', K.coal, -6), into('phosphate', K.phos, 6), into('npk', K.npk, 18),
-    ['urea_gas', 'npk', K.gas, () => `M${318 + 262} ${40 + H / 2 + 14} H606 V${340 + H / 2 - 10} H${318 + 262}`],
-    ['phosphate', 'npk', K.phos, () => `M${318 + 262} ${240 + H / 2 + 14} H598 V${340 + H / 2 + 8} H${318 + 262}`],
-    ['npk', 'export', K.npk], ['import', 'dist', K.pot, () => `M${672 + 109} ${40 + H} V190`],
-    ['dist', 'farm', K.out], ['policy', 'farm', K.pol, () => `M${935 + 111} ${40 + H} V190`, true],
-  ];
-  const pct = id => ({urea_gas: share.urea_gas, urea_coal: share.urea_coal, phosphate: share.phosphate, npk: share.npk})[id] ?? null;
-  const fig = ValueChain.draw({N, E: E2, H, height: 440, pct, width: (a, b) => b === 'dist' && fin(pct(a)) ? (3 + pct(a) * .3).toFixed(1) : null, table: 'pb-04',
-    lanes: [['NGUYÊN LIỆU', 0, 270, '#eef3fb', '#1D2678'], ['SẢN XUẤT PHÂN BÓN', 285, 320, '#eefaf9', '#2a9fa3'], ['PHÂN PHỐI · TIÊU THỤ', 620, 550, '#fbf6ea', '#b8801f']],
-    labels: [[781, 176, 'bán buôn'], [1046, 166, 'chi phí đầu vào, giá bán']],
-    legend: [[K.gas, 'Khí → urê'], [K.coal, 'Than → urê'], [K.phos, 'Apatit → lân, DAP'], [K.pot, 'Kali, hàng nhập'], [K.npk, 'NPK'], [K.out, 'Phân phối'], [K.pol, 'Chính sách', true]],
-    title: 'Chuỗi giá trị ngành phân bón', desc: 'Khí và than đi vào nhà máy đạm urê; quặng apatit và lưu huỳnh đi vào nhà máy DAP và lân; urê, lân và kali nhập khẩu được phối trộn thành NPK; phân bón qua hệ thống phân phối, đại lý tới nông dân, một phần xuất khẩu.',
-    foot: E ? `<div class="vc-day">Độ dày luồng và chip % = tỷ trọng doanh thu 4 quý gần nhất (đến ${qL(F.periods.at(-1))}) của 9 doanh nghiệp niêm yết, theo nhóm sản phẩm chính</div>` : ''});
-  host.replaceChildren(fig);
-}
+// Sơ đồ chuỗi giá trị 4 cột (app/fert-vc.js, 04/12/2026): bỏ chip và độ dày luồng theo tỷ trọng doanh thu.
+function chain(host) { if (window.FertVC) FertVC.build(host); }
 function overview() {
   const pane = $('#fb-ov-map'); if (!pane) return;
   const s1 = el('section', 'ov-sec', `<header class="ov-sh"><span class="ov-num">0.1</span><div><h3>Phân bón đi từ nguyên liệu nào, qua nhà máy nào, tới ai?</h3><p>Rê chuột vào một khâu để xem luồng; bấm khâu để xem các mã niêm yết.</p></div></header>`);
@@ -190,17 +150,9 @@ const BUILT = new Set();
 const PIC = {
   // 01 Toàn ngành (28/11/2026, khung chuẩn Điện): giá phân bón, nguyên liệu so với 2024 và ma trận tác động lên doanh nghiệp (sub-tab Ma trận tác động cũ).
   all() {
-    const p = $('#fb-pp-all'), u = last('urea'), d = last('dap'), k = last('potash'), g = last('gas_eu');
-    p.append(kpiRow([
-      kpi('Urê thế giới · ' + mL(u.date), nf(u.value), 'USD/tấn', `${sg(yoy('urea', u.date))}% so cùng kỳ`, 'FOB Trung Đông · World Bank', tail('urea', 24), C.blue),
-      kpi('DAP · ' + mL(d.date), nf(d.value), 'USD/tấn', `${sg(yoy('dap', d.date))}% so cùng kỳ`, 'FOB Mỹ vùng Vịnh · World Bank', tail('dap', 24), C.gold),
-      kpi('Kali clorua · ' + mL(k.date), nf(k.value), 'USD/tấn', `${sg(yoy('potash', k.date))}% so cùng kỳ`, 'MOP · World Bank', tail('potash', 24), C.plum),
-      kpi('Khí châu Âu (TTF) · ' + mL(g.date), nf(g.value, 1), 'USD/MMBtu', `${sg(yoy('gas_eu', g.date))}% so cùng kỳ`, 'World Bank', tail('gas_eu', 24), C.grey)]));
-    p.append(el('div', 'pp-grp', 'Giá phân bón và nguyên liệu'));
-    if (window.FertCost) FertCost.render('npkIn', p);
-    p.append(el('div', 'pp-grp', 'Tác động lên doanh nghiệp niêm yết'));
-    if (window.FertCost) FertCost.render('matrix', p);
-    finish(p, 1);
+    // 04/12/2026: thiết kế lại tab 01 Toàn ngành thành Industry Monitor (app/fert-overview.js); bỏ ma trận tác động doanh nghiệp.
+    const p = $('#fb-pp-all');
+    if (window.FertOverview) FertOverview.build(p);
   },
   // 02–04 từng loại phân theo luồng Đầu vào → Sản xuất → Đầu ra (như Điện, 26/11/2026). Khâu không có chart thì không hiện.
   urea() {
