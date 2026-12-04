@@ -234,12 +234,6 @@
 .hk-shr-last .hk-shb{box-shadow:0 0 0 2px #1D2678}
 .hk-shn{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted,#6b7686);font-size:11.5px}
 .hk-shnote{margin:8px 0 0;font-size:11.5px;color:var(--muted,#7a8399)}
-.hk-sps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
-.hk-sp{border:1px solid var(--line,#e2e7f1);border-radius:10px;padding:12px 14px;background:var(--bg2,#f8f9fc)}
-.hk-sp h5{margin:0;font-size:13px;color:#1D2678;line-height:1.35}.hk-spu{margin:2px 0 10px;font-size:11.5px;color:var(--muted,#7a8399)}
-.hk-spr{display:grid;grid-template-columns:minmax(70px,34%) minmax(0,1fr) auto;gap:8px;align-items:center;margin:0 0 8px;font-size:12.5px}
-.hk-spl{line-height:1.3}.hk-spb{height:14px;background:var(--line,#e6e9f1);border-radius:4px;overflow:hidden}.hk-spb i{display:block;height:100%;border-radius:4px}
-.hk-spv{text-align:right;font-variant-numeric:tabular-nums;line-height:1.2}.hk-spv b{display:block}.hk-spv small{display:block;font-size:10.5px;color:#27af95;font-weight:600;white-space:nowrap}
 .hk-spf{margin:8px 0 0;font-size:11.5px;color:var(--muted,#6b7686)}
 @media (max-width:520px){.hk-shr{grid-template-columns:56px minmax(0,1fr)}.hk-shn{grid-column:2;text-align:left;margin-top:-4px}}
 
@@ -352,3 +346,16 @@ a.hkx-k.hkx-link:hover{background:#D5EEEF}
 .hkf-ab i:last-child{border-right:0}
 @media (max-width:900px){.hkf{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:480px){.hkf-cols{gap:6px}.hkf-col > span{font-size:10px}.hkf-col > small{display:none}.hkf-al{grid-template-columns:96px minmax(0,1fr)}}
+/* 04/12/2026: tab Nhu cầu vận tải, 3 hàng × 2 chart (60:40, 50:50, 60:40), chart cùng hàng cao bằng nhau */
+#rf-q-carried .pp-more,#rf-q-port .pp-more{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+#rf-q-share .pp-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+#rf-q-carried .pp-more,#rf-q-share .pp-more,#rf-q-port .pp-more{align-items:stretch}
+#rf-q-carried .pp-more>.card,#rf-q-share .pp-more>.card,#rf-q-port .pp-more>.card{height:100%;margin:0}
+#rf-q-carried .pp-main:empty,#rf-q-share .pp-main:empty,#rf-q-port .pp-main:empty{display:none}
+@media (max-width:900px){#rf-q-carried .pp-more,#rf-q-share .pp-more,#rf-q-port .pp-more{grid-template-columns:minmax(0,1fr)}}
+.dem-ctl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:2px 0 8px}
+.dem-g{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.dem-gl{font-size:11px;color:#64748B;margin-right:2px}
+.dem-ctl .rf-tog[disabled]{opacity:.4;cursor:not-allowed}
+.dem-empty{padding:40px 10px;text-align:center}
+@media (min-width:1101px){html.fs-compact #rf-q-carried.pp-panel.pp-q,html.fs-compact #rf-q-port.pp-panel.pp-q{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}}

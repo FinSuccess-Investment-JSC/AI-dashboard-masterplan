@@ -37,6 +37,7 @@
 <script src="app/sector-visuals.js?v=600d63e56c74" defer></script>
 <script src="../data/company-quarterly.js?v=3644b297ab40" defer></script>
 <script src="app/aviation-models.js?v=c840ed0f2544" defer></script>
+<script src="app/aviation-demand.js?v=0" defer></script>
 <script src="app/aviation-config.js?v=3542aba4aadd" defer></script>
 <script src="app/pkg-dashboard.js?v=12bdad719a89" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
@@ -132,6 +133,10 @@
       <div class="kpi"><div class="label">Khách quốc tế đến bằng đường không</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-visair"></div></div>
       <div class="kpi"><div class="label">Hàng hóa vận chuyển đường hàng không</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-cargo"></div></div>
       <!-- 28/11/2026 (khung chuẩn Điện): ô số cho từng sub-tab Bức tranh ngành, số tính trong aviation-config.js (PKG.kpis) từ AVIATION_DATA, AVIATION_FIN -->
+      <div class="kpi"><div class="label">Tổng khách vận chuyển</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-dem-total"></div></div>
+      <div class="kpi"><div class="label">Khách nội địa</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-dem-dom"></div></div>
+      <div class="kpi"><div class="label">Khách quốc tế</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-dem-intl"></div></div>
+      <div class="kpi"><div class="label">Thị phần quốc tế của hãng Việt</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-dem-share"></div></div>
       <div class="kpi"><div class="label">Khách hãng Việt vận chuyển (lũy kế)</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-carried"></div></div>
       <div class="kpi"><div class="label">Lịch bay quốc tế theo mùa</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-sched"></div></div>
       <div class="kpi"><div class="label">Luân chuyển hành khách (RPK)</div><div class="value">—</div><div class="delta"></div><div class="sub"></div><div id="spk-rpk"></div></div>
@@ -155,29 +160,35 @@
         <div class="chart-title">Mô hình kiếm tiền theo loại hình kinh doanh</div>
         <div id="hkModels"></div>
       </div>
-      <div class="card" data-block-id="hk-10" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="card" data-block-id="hk-d1" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Khách vận chuyển nội địa và quốc tế</div>
-        <div class="chart-sub">triệu lượt khách · năm và lũy kế theo kỳ công bố của Cục Hàng không</div>
-        <div id="hkCarried"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-carried"></table></div></details>
+        <div class="chart-sub">triệu khách · quý tính từ số lũy kế Cục Hàng không; tháng theo NSO</div>
+        <div id="hkD1"></div>
       </div>
-      <div class="card" data-block-id="hk-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Khách vận chuyển đường hàng không theo tháng</div>
-        <div class="chart-sub">nghìn lượt khách · doanh nghiệp vận tải trong nước (NSO)</div>
-        <div id="hkAirPax"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-airpax"></table></div></details>
+      <div class="card" data-block-id="hk-d2" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng khách vận chuyển so cùng kỳ</div>
+        <div class="chart-sub">% · nội địa và quốc tế, cùng phạm vi và tần suất với chart bên trái</div>
+        <div id="hkD2"></div>
       </div>
-      <div class="card" data-block-id="hk-12" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Lượt khách qua cảng hàng không</div>
-        <div class="chart-sub">triệu lượt · nội địa và quốc tế · năm và lũy kế</div>
-        <div id="hkThrough"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-through"></table></div></details>
-      </div>
-      <div class="card" data-block-id="hk-15" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+      <div class="card" data-block-id="hk-d3" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Thị phần quốc tế của hãng Việt</div>
-        <div class="chart-sub">% · khách quốc tế do hãng Việt vận chuyển ÷ khách quốc tế vận chuyển toàn thị trường, cùng kỳ</div>
-        <div id="hkIntlShare"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-intlshare"></table></div></details>
+        <div class="chart-sub">% · khách quốc tế hãng Việt ÷ khách quốc tế toàn thị trường, cùng kỳ lũy kế</div>
+        <div id="hkD3"></div>
+      </div>
+      <div class="card" data-block-id="hk-d4" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Tăng trưởng khách quốc tế: hãng Việt so với toàn thị trường</div>
+        <div class="chart-sub">% so cùng kỳ</div>
+        <div id="hkD4"></div>
+      </div>
+      <div class="card" data-block-id="hk-d5" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Lượt khách thông qua cảng hàng không</div>
+        <div class="chart-sub">triệu lượt · mỗi chuyến nội địa tính ở cả cảng đi và cảng đến</div>
+        <div id="hkD5"></div>
+      </div>
+      <div class="card" data-block-id="hk-d6" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đóng góp tăng trưởng lượt khách qua cảng</div>
+        <div class="chart-sub">triệu lượt · cùng kỳ năm trước → chênh lệch nội địa, quốc tế → kỳ này</div>
+        <div id="hkD6"></div>
       </div>
       <div class="card" data-block-id="hk-13" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Khách quốc tế đến Việt Nam theo thị trường</div>
@@ -190,11 +201,6 @@
         <div class="chart-sub">lượt · theo tháng (NSO)</div>
         <div id="hkVisAir"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-visair"></table></div></details>
-      </div>
-      <div class="card" data-block-id="hk-20" data-update-kind="document" data-cadence="event" data-refresh-status="snapshot">
-        <div class="chart-title">Lịch bay theo mùa</div>
-        <div class="chart-sub">chuyến khứ hồi/tuần (quốc tế), chuyến/tuần (nội địa) · lịch bay được duyệt, không phải chuyến đã thực hiện</div>
-        <div id="hkSched"></div>
       </div>
       <div class="card" data-block-id="hk-21" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Luân chuyển hành khách (RPK) và số khách của hãng Việt</div>

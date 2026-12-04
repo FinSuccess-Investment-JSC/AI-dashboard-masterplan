@@ -147,6 +147,16 @@ def main():
     text = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
     OUT.write_text(text + '\n', encoding='utf-8', newline='\n')
     OUT_JS.write_text('window.AVIATION_DATA = ' + text + ';\n', encoding='utf-8', newline='\n')
+    # Bộ số khách chuẩn hóa (04/12/2026): một dòng một quan sát, đúng bộ trường Date, Period, Frequency, Metric, Segment, Carrier, Coverage, Value, Unit, YoY, Source, Source_URL, Publication_Date, Data_Status.
+    import csv
+    pax = [o for o in obs if o['metric_id'] in ('caa_pax_carried_mkt', 'caa_pax_carried_vn', 'caa_pax_airport', 'acv_pax')]
+    pax.sort(key=lambda o: (o['metric_id'], o['segment'], o['period_end'], o['frequency']))
+    with open(ROOT / 'data/aviation/passengers.csv', 'w', encoding='utf-8-sig', newline='') as fh:
+        w = csv.writer(fh, lineterminator='\n')
+        w.writerow(['Date', 'Period', 'Frequency', 'Metric', 'Segment', 'Carrier', 'Coverage', 'Value', 'Unit', 'YoY', 'Source', 'Source_URL', 'Publication_Date', 'Data_Status'])
+        for o in pax:
+            w.writerow([o['period_end'], o['period_label'], o['frequency'], o['metric_id'], o['segment'], o.get('entity', ''), o.get('scope', ''), o['value'], o['unit'],
+                        o.get('yoy', ''), o.get('source_name', ''), o['source_url'], o.get('published_at', ''), o.get('status', '')])
     print(OUT.relative_to(ROOT), len(series), 'chuỗi tháng;', len(obs), 'quan sát;', 'jet fuel', (fuel.get('daily') or [[None]])[-1][0],
           {k: len(v) for k, v in checks.items()})
 
