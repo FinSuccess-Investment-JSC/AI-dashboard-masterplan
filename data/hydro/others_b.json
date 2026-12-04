@@ -12,7 +12,7 @@
   "NTH",
   "GHC"
  ],
- "retrieved_at": "2026-12-03T14:57:50+07:00",
+ "retrieved_at": "2026-12-04T11:11:21+07:00",
  "last_data_date": "2026-08-31",
  "plants": [
   {
@@ -8028,6 +8028,24 @@
   {
    "level": "info",
    "text": "Sản lượng năm của BCTN dùng kind: 'commercial' khi nhãn 'thương phẩm/thương mại/bán ra', 'generated' khi nhãn 'sản xuất/khai thác'. DRL/TDB/BSA/S4A/BHA/NTH/GHC chỉ công bố thương phẩm."
+  },
+  {
+   "level": "warn",
+   "text": "Cùng kỳ có nhiều giá trị khác nhau: tmp-company-consolidated quarter 2020-07-01..2020-09-30 (generated): [176.86, 178.14] - giữ tất cả theo nguồn."
+  },
+  {
+   "level": "warn",
+   "text": "Cùng kỳ có nhiều giá trị khác nhau: tmp-company-separate quarter 2020-07-01..2020-09-30 (generated): [147.33, 148.6] - giữ tất cả theo nguồn."
+  },
+  {
+   "level": "info",
+   "text": "TMP: tài liệu mới chưa phân tích sản lượng: 01-04-2026 - Báo cáo tài chính hợp nhất 2025 đã được kiểm toán kèm giải trình",
+   "note_doc": "Báo cáo tài chính hợp nhất 2025 đã được kiểm toán kèm giải trình"
+  },
+  {
+   "level": "info",
+   "text": "TMP: tài liệu mới chưa phân tích sản lượng: 01-04-2026 - Báo cáo tài chính riêng 2025 đã được kiểm toán kèm giải trình",
+   "note_doc": "Báo cáo tài chính riêng 2025 đã được kiểm toán kèm giải trình"
   },
   {
    "level": "warn",
