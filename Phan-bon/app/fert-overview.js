@@ -384,22 +384,6 @@ function chart42() {
   c.seg([['px', 'Từng nông sản'], ['idx', 'Chuẩn hóa (2023 = 100)']], 'px', v => { mode = v; c.body.innerHTML = ''; draw(); });
   c.el.querySelector('.fo-tb')?.remove(); draw(); return c;
 }
-function chart43() {
-  const c = mk({id: 'pb-all-43', q: 'Người nông dân cần bán bao nhiêu kg nông sản để mua 1 kg phân bón?', span: 12, src: `${SRC.wb} (giá phân bón quốc tế); ${SRC.hq} (đơn giá xuất khẩu nông sản); tự tính`,
-    note: 'Đây là proxy, không phải sức mua thực tế của nông dân Việt Nam: giá phân bón là giá quốc tế (FOB, USD/tấn) còn giá nông sản là đơn giá xuất khẩu hải quan (USD/tấn); chưa có giá NPK và giá phân bón bán lẻ nội địa. Cả hai về cùng đơn vị USD/tấn nên tỷ lệ chính là kg nông sản/kg phân. Tỷ lệ tăng = phân bón đắt hơn tương đối; giảm = khả năng chi trả tương đối cải thiện. Trung vị và phân vị tính trên toàn bộ lịch sử có số (từ 01/2019).'});
-  const FE = X.wb_cmo?.series || {};
-  const PAIRS = [['urea_rice', 'Urê / gạo', FE.urea, 'exp_rice', 'urê (FOB Trung Đông)', 'gạo'], ['dap_coffee', 'DAP / cà phê', FE.dap, 'exp_coffee', 'DAP (FOB Mỹ vùng Vịnh)', 'cà phê'], ['kcl_pepper', 'Kali / hồ tiêu', FE.potash, 'exp_pepper', 'kali clorua (MOP)', 'hồ tiêu'], ['urea_rubber', 'Urê / cao su', FE.urea, 'exp_rubber', 'urê (FOB Trung Đông)', 'cao su']];
-  let sel = 'urea_rice';
-  const draw = () => {
-    const [id, lab, fm, ck, fn, cn] = PAIRS.find(p => p[0] === sel), cm = mapOf(ck, 'px'), ks = months('2019-01', lastKey(cm)).filter(k => fin(fm[k]) && fin(cm[k]));
-    const v = ks.map(k => fm[k] / cm[k]), p25 = q(v, .25), med = q(v, .5), p75 = q(v, .75), cur = v.at(-1);
-    c.chart({cats: ks.map(mL), h: 290, d: 2, unit: `kg ${cn}/kg phân`, zero: false, every: 6, aria: 'Khả năng chi trả phân bón',
-      bands: [{n: 'Vùng P25–P75 lịch sử', c: '#7F8AA3', lo: ks.map(() => p25), hi: ks.map(() => p75), op: .16}], lines: [{n: 'Trung vị lịch sử', c: C.avg, v: ks.map(() => med), dash: '5 4', w: 1.4}, {n: lab, c: C.cons, v, w: 2.2}], fmt: x => nf(x, 2)});
-    c.ins(`${mL(ks.at(-1))}: cần ${nf(cur, 2)} kg ${cn} để mua 1 kg ${fn}, ${cur > med ? 'cao hơn' : 'thấp hơn'} trung vị ${nf(med, 2)} (P25–P75: ${nf(p25, 2)} – ${nf(p75, 2)}); ở phân vị ${nf(pctRank(v, cur), 0)} của lịch sử, ${sg((cur / v[v.length - 13] - 1) * 100)}% so cùng kỳ năm trước.`);
-    c.sub(`kg nông sản cần bán để mua 1 kg phân bón · kỳ mới nhất ${mL(ks.at(-1))} · proxy giá quốc tế`);
-  };
-  c.seg(PAIRS.map(p => [p[0], p[1]]), sel, v => { sel = v; draw(); }); draw(); return c;
-}
 function chart44() {
   const c = mk({id: 'pb-all-44', q: 'Cường độ sử dụng phân bón của Việt Nam so với các nước trong khu vực?', span: 12, kind: 'periodic', cadence: 'annual', src: `${SRC.wbha}; ${SRC.faof}`,
     note: 'Đơn vị là kg chất dinh dưỡng (N + P₂O₅ + K₂O), không phải khối lượng phân bón thương phẩm. World Bank chia cho đất canh tác (arable land), FAOSTAT chia cho đất trồng trọt (cropland, gồm cả cây lâu năm); hai mẫu số khác nhau nên không so trực tiếp giữa hai đường.'});
@@ -416,8 +400,8 @@ function chart44() {
   c.seg([['cmp', 'So sánh khu vực'], ['vn', 'Việt Nam: N, P₂O₅, K₂O']], 'cmp', v => { mode = v; draw(); }); draw(); return c;
 }
 function section4() {
-  const p = panel('04', 'Các động lực nhu cầu từ nông nghiệp', 'Diện tích canh tác, giá nông sản và khả năng chi trả phân bón của nông dân.');
-  p.append(grid(chart41(), chart42(), chart43(), chart44())); return p;
+  const p = panel('04', 'Các động lực nhu cầu từ nông nghiệp', 'Diện tích canh tác, giá nông sản và cường độ sử dụng phân bón.');
+  p.append(grid(chart41(), chart42(), chart44())); return p;
 }
 
 /* ============ 05 THỜI TIẾT, NGUỒN NƯỚC ============ */
