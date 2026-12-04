@@ -22,6 +22,7 @@ const R = window.OIL_REFINERY || {}, P = window.OIL_PUBLIC, SD = window.SECTOR_D
 const state = {from: '2019'};
 const cards = [];  // {refresh}
 let stage;
+function ensureStage() { if (!stage) { stage = document.getElementById('rf-stage') || el('div'); stage.id = 'rf-stage'; stage.setAttribute('aria-hidden', 'true'); if (!stage.parentNode) document.body.append(stage); } return stage; }
 
 /* ---------- gộp kỳ, tiện ích chuỗi ---------- */
 function agg(recs, f, freq) {
@@ -53,7 +54,7 @@ function mkCard(id, o) {
     <div class="rf-ctl"></div><div class="ct-canvas" style="position:relative;height:${o.h || 320}px"><canvas id="${id}" role="img" aria-label="${esc(o.title)}"></canvas></div>
     ${o.note ? `<div class="rf-note">${o.note}</div>` : ''}<div class="pw-src">Nguồn: ${o.src}</div>
     <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table></table></div></details>`;
-  stage.append(c); return c;
+  ensureStage().append(c); return c;
 }
 // Điều khiển dạng nút phân đoạn. groups: [{g, label, opts:[[k, nhãn]], def}] → trả {get(g), set(g,k), disable(g,k,bool)}
 function controls(card, groups, onChange) {
@@ -426,13 +427,15 @@ function gaps() {
   stage.append(g);
 }
 
+let built = false;
 function build() {
-  if (document.getElementById('rf-stage')) return;
-  stage = el('div'); stage.id = 'rf-stage'; stage.setAttribute('aria-hidden', 'true'); document.body.append(stage);
+  if (built) return; built = true; ensureStage();
   const safe = f => { try { f(); } catch (e) { console.error('[oil-refinery]', f.name, e); } };
   [kpis, chartImport, chartBrentDubai, assets, outageGantt, chartCrack, chartStock, chartProduct, chartMargin, chartInventory, gaps].forEach(safe);
   window.dispatchEvent(new Event('oil:refinery'));
 }
+// Bộ dựng chart dùng chung cho các module cùng trang (vd. app/gas-output.js)
+window.RfKit = {el, nf, esc, link, vnd, C, PK, LB, agg, mkCard, controls, render, draw, setSub, ensureStage};
 if (window.SectorBoot) SectorBoot.add(1590, build);
 else if (document.readyState === 'complete') setTimeout(build, 1500); else window.addEventListener('load', () => setTimeout(build, 1500));
 })();
