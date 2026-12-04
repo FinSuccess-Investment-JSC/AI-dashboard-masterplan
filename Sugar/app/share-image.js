@@ -740,8 +740,8 @@ html.fs-zoom-lock{overflow:hidden}
   // Ghép nhiều chart / khối nhận định trực tiếp trong khung ảnh: mỗi chart vẽ lại đúng ô lưới nên không chừa viền trắng.
   async function composeSnap(ratio,p,opts){
     const R=RATIOS[ratio],W=R.w,H=R.h,fk=ratio==='tall'?1.2:1,K=W/1280,u=K*fk,zs=K*(ratio==='tall'?1.7:1);
-    const lg=await loadLogo(),pad=Math.round(30*K),barH=Math.round(5*K),logoH=Math.round(34*K),logoW=lg?Math.round(logoH*lg.width/lg.height):Math.round(logoH*3.4);
-    const hdrH=Math.round(logoH+pad*0.9),srcF=Math.round(10.5*u),titleF=Math.round(15*u),noteF=Math.round(12.5*u),msgF=Math.round(24*u),textF=Math.round(15*u);
+    const lg=await loadLogo(),pad=Math.round((state.items.filter(i=>i.card).length===1?24:30)*K),barH=Math.round(5*K),logoH=Math.round(34*K),logoW=lg?Math.round(logoH*lg.width/lg.height):Math.round(logoH*3.4);
+    const hdrH=Math.round(logoH+pad*0.9),srcF=Math.round(10.5*u),titleF=Math.round((state.items.filter(i=>i.card).length===1?26:15)*u),noteF=Math.round(12.5*u),msgF=Math.round(24*u),textF=Math.round(15*u);
     const innerW=W-2*pad,gap=Math.round(pad*0.6),cgap=Math.round(pad*0.7);
     const cv=document.createElement('canvas');cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),tmp=document.createElement('canvas').getContext('2d');
     ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
