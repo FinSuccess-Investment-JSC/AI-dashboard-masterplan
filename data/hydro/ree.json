@@ -10,7 +10,6 @@
  "segments": {
   "solar": "Điện mặt trời",
   "wind": "Điện gió",
-  "thermal": "Nhiệt điện",
   "hydro": "Thủy điện",
   "retail": "Điện bán lẻ"
  },
@@ -168,84 +167,6 @@
    },
    "2026Q3": {
     "value": 350.0,
-    "status": "reported_in_model"
-   }
-  },
-  "thermal": {
-   "2022Q1": {
-    "value": 792.0,
-    "status": "reported_in_model"
-   },
-   "2022Q2": {
-    "value": 1609.0,
-    "status": "reported_in_model"
-   },
-   "2022Q3": {
-    "value": 2385.0,
-    "status": "reported_in_model"
-   },
-   "2022Q4": {
-    "value": 3348.0,
-    "status": "reported_in_model"
-   },
-   "2023Q1": {
-    "value": 653.0,
-    "status": "reported_in_model"
-   },
-   "2023Q2": {
-    "value": 1492.0,
-    "status": "reported_in_model"
-   },
-   "2023Q3": {
-    "value": 2354.0,
-    "status": "reported_in_model"
-   },
-   "2023Q4": {
-    "value": 3506.0,
-    "status": "reported_in_model"
-   },
-   "2024Q1": {
-    "value": 1274.0,
-    "status": "reported_in_model"
-   },
-   "2024Q2": {
-    "value": 2720.0,
-    "status": "reported_in_model"
-   },
-   "2024Q3": {
-    "value": 3575.0,
-    "status": "reported_in_model"
-   },
-   "2024Q4": {
-    "value": 4575.0,
-    "status": "reported_in_model"
-   },
-   "2025Q1": {
-    "value": 855.0,
-    "status": "reported_in_model"
-   },
-   "2025Q2": {
-    "value": 1972.0,
-    "status": "reported_in_model"
-   },
-   "2025Q3": {
-    "value": 2853.0,
-    "status": "reported_in_model"
-   },
-   "2025Q4": {
-    "value": 3652.0,
-    "status": "reported_in_model"
-   },
-   "2026Q1": {
-    "value": 1.026,
-    "status": "suspected_unit_error"
-   },
-   "2026Q2": {
-    "value": 2531.0,
-    "status": "reported_in_model"
-   },
-   "2026Q3": {
-    "value": 3519.0,
     "status": "reported_in_model"
    }
   },
@@ -485,76 +406,6 @@
     "status": "calculated_from_cumulative"
    }
   },
-  "thermal": {
-   "2022Q1": {
-    "value": 792.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2022Q2": {
-    "value": 817.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2022Q3": {
-    "value": 776.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2022Q4": {
-    "value": 963.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2023Q1": {
-    "value": 653.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2023Q2": {
-    "value": 839.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2023Q3": {
-    "value": 862.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2023Q4": {
-    "value": 1152.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2024Q1": {
-    "value": 1274.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2024Q2": {
-    "value": 1446.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2024Q3": {
-    "value": 855.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2024Q4": {
-    "value": 1000.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2025Q1": {
-    "value": 855.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2025Q2": {
-    "value": 1117.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2025Q3": {
-    "value": 881.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2025Q4": {
-    "value": 799.0,
-    "status": "calculated_from_cumulative"
-   },
-   "2026Q3": {
-    "value": 988.0,
-    "status": "calculated_from_cumulative"
-   }
-  },
   "hydro": {
    "2022Q1": {
     "value": 1401.0,
@@ -634,6 +485,284 @@
    }
   }
  },
+ "revenue_quarter_bn": {
+  "wind": {
+   "2022Q1": 263.0,
+   "2022Q2": 115.0,
+   "2022Q3": 125.0,
+   "2022Q4": 194.0,
+   "2023Q1": 284.0,
+   "2023Q2": 130.0,
+   "2023Q3": 174.0,
+   "2023Q4": 254.0,
+   "2024Q1": 314.0,
+   "2024Q2": 112.0,
+   "2024Q3": 147.0,
+   "2024Q4": 222.0,
+   "2025Q1": 296.0,
+   "2025Q2": 140.0,
+   "2025Q3": 184.0,
+   "2025Q4": 202.0,
+   "2026Q1": 306.0,
+   "2026Q2": 178.0,
+   "2026Q3": 282.0
+  },
+  "solar": {
+   "2022Q1": 56.0,
+   "2022Q2": 62.0,
+   "2022Q3": 59.0,
+   "2022Q4": 54.0,
+   "2023Q1": 61.0,
+   "2023Q2": 70.0,
+   "2023Q3": 67.0,
+   "2023Q4": 58.0,
+   "2024Q1": 63.0,
+   "2024Q2": 78.0,
+   "2024Q3": 68.0,
+   "2024Q4": 62.0,
+   "2025Q1": 67.0,
+   "2025Q2": 74.0,
+   "2025Q3": 72.0,
+   "2025Q4": 60.0,
+   "2026Q1": 71.0,
+   "2026Q2": 79.0,
+   "2026Q3": 74.0
+  }
+ },
+ "asp_quarter_vnd_kwh": {
+  "wind": {
+   "2022Q1": {
+    "value": 2104.0,
+    "status": "calculated",
+    "revenue_bn": 263.0,
+    "volume_gwh": 125.0
+   },
+   "2022Q2": {
+    "value": 2090.9,
+    "status": "calculated",
+    "revenue_bn": 115.0,
+    "volume_gwh": 55.0
+   },
+   "2022Q3": {
+    "value": 2083.3,
+    "status": "calculated",
+    "revenue_bn": 125.0,
+    "volume_gwh": 60.0
+   },
+   "2022Q4": {
+    "value": 2155.6,
+    "status": "calculated",
+    "revenue_bn": 194.0,
+    "volume_gwh": 90.0
+   },
+   "2023Q1": {
+    "value": 2135.3,
+    "status": "calculated",
+    "revenue_bn": 284.0,
+    "volume_gwh": 133.0
+   },
+   "2023Q2": {
+    "value": 2166.7,
+    "status": "calculated",
+    "revenue_bn": 130.0,
+    "volume_gwh": 60.0
+   },
+   "2023Q3": {
+    "value": 2175.0,
+    "status": "calculated",
+    "revenue_bn": 174.0,
+    "volume_gwh": 80.0
+   },
+   "2023Q4": {
+    "value": 2152.5,
+    "status": "calculated",
+    "revenue_bn": 254.0,
+    "volume_gwh": 118.0
+   },
+   "2024Q1": {
+    "value": 2180.6,
+    "status": "calculated",
+    "revenue_bn": 314.0,
+    "volume_gwh": 144.0
+   },
+   "2024Q2": {
+    "value": 2196.1,
+    "status": "calculated",
+    "revenue_bn": 112.0,
+    "volume_gwh": 51.0
+   },
+   "2024Q3": {
+    "value": 2194.0,
+    "status": "calculated",
+    "revenue_bn": 147.0,
+    "volume_gwh": 67.0
+   },
+   "2024Q4": {
+    "value": 2176.5,
+    "status": "calculated",
+    "revenue_bn": 222.0,
+    "volume_gwh": 102.0
+   },
+   "2025Q1": {
+    "value": 2209.0,
+    "status": "calculated",
+    "revenue_bn": 296.0,
+    "volume_gwh": 134.0
+   },
+   "2025Q2": {
+    "value": 2258.1,
+    "status": "calculated",
+    "revenue_bn": 140.0,
+    "volume_gwh": 62.0
+   },
+   "2025Q3": {
+    "value": 2300.0,
+    "status": "calculated",
+    "revenue_bn": 184.0,
+    "volume_gwh": 80.0
+   },
+   "2025Q4": {
+    "value": 2269.7,
+    "status": "calculated",
+    "revenue_bn": 202.0,
+    "volume_gwh": 89.0
+   },
+   "2026Q1": {
+    "value": 2233.6,
+    "status": "calculated",
+    "revenue_bn": 306.0,
+    "volume_gwh": 137.0
+   },
+   "2026Q2": {
+    "value": 2170.7,
+    "status": "calculated",
+    "revenue_bn": 178.0,
+    "volume_gwh": 82.0
+   },
+   "2026Q3": {
+    "value": 2152.7,
+    "status": "calculated",
+    "revenue_bn": 282.0,
+    "volume_gwh": 131.0
+   }
+  },
+  "solar": {
+   "2022Q1": {
+    "value": 767.1,
+    "status": "calculated",
+    "revenue_bn": 56.0,
+    "volume_gwh": 73.0
+   },
+   "2022Q2": {
+    "value": 849.3,
+    "status": "calculated",
+    "revenue_bn": 62.0,
+    "volume_gwh": 73.0
+   },
+   "2022Q3": {
+    "value": 936.5,
+    "status": "calculated",
+    "revenue_bn": 59.0,
+    "volume_gwh": 63.0
+   },
+   "2022Q4": {
+    "value": 885.2,
+    "status": "calculated",
+    "revenue_bn": 54.0,
+    "volume_gwh": 61.0
+   },
+   "2023Q1": {
+    "value": 824.3,
+    "status": "calculated",
+    "revenue_bn": 61.0,
+    "volume_gwh": 74.0
+   },
+   "2023Q2": {
+    "value": 853.7,
+    "status": "calculated",
+    "revenue_bn": 70.0,
+    "volume_gwh": 82.0
+   },
+   "2023Q3": {
+    "value": 943.7,
+    "status": "calculated",
+    "revenue_bn": 67.0,
+    "volume_gwh": 71.0
+   },
+   "2023Q4": {
+    "value": 950.8,
+    "status": "calculated",
+    "revenue_bn": 58.0,
+    "volume_gwh": 61.0
+   },
+   "2024Q1": {
+    "value": 807.7,
+    "status": "calculated",
+    "revenue_bn": 63.0,
+    "volume_gwh": 78.0
+   },
+   "2024Q2": {
+    "value": 975.0,
+    "status": "calculated",
+    "revenue_bn": 78.0,
+    "volume_gwh": 80.0
+   },
+   "2024Q3": {
+    "value": 985.5,
+    "status": "calculated",
+    "revenue_bn": 68.0,
+    "volume_gwh": 69.0
+   },
+   "2024Q4": {
+    "value": 984.1,
+    "status": "calculated",
+    "revenue_bn": 62.0,
+    "volume_gwh": 63.0
+   },
+   "2025Q1": {
+    "value": 893.3,
+    "status": "calculated",
+    "revenue_bn": 67.0,
+    "volume_gwh": 75.0
+   },
+   "2025Q2": {
+    "value": 961.0,
+    "status": "calculated",
+    "revenue_bn": 74.0,
+    "volume_gwh": 77.0
+   },
+   "2025Q3": {
+    "value": 1043.5,
+    "status": "calculated",
+    "revenue_bn": 72.0,
+    "volume_gwh": 69.0
+   },
+   "2025Q4": {
+    "value": 1016.9,
+    "status": "calculated",
+    "revenue_bn": 60.0,
+    "volume_gwh": 59.0
+   },
+   "2026Q1": {
+    "value": 922.1,
+    "status": "calculated",
+    "revenue_bn": 71.0,
+    "volume_gwh": 77.0
+   },
+   "2026Q2": {
+    "value": 1026.0,
+    "status": "calculated",
+    "revenue_bn": 79.0,
+    "volume_gwh": 77.0
+   },
+   "2026Q3": {
+    "value": 1042.3,
+    "status": "calculated",
+    "revenue_bn": 74.0,
+    "volume_gwh": 71.0
+   }
+  }
+ },
  "annual": {
   "solar": {
    "2021": {
@@ -676,28 +805,6 @@
    },
    "2025": {
     "value": 365.0,
-    "status": "reported_in_model"
-   }
-  },
-  "thermal": {
-   "2021": {
-    "value": 3072.0,
-    "status": "reported_in_model"
-   },
-   "2022": {
-    "value": 3348.0,
-    "status": "reported_in_model"
-   },
-   "2023": {
-    "value": 3506.0,
-    "status": "reported_in_model"
-   },
-   "2024": {
-    "value": 4575.0,
-    "status": "reported_in_model"
-   },
-   "2025": {
-    "value": 3652.0,
     "status": "reported_in_model"
    }
   },
@@ -907,6 +1014,96 @@
     }
    }
   ],
+  "asp_annual_vnd_kwh": {
+   "VSH": {
+    "2021": 909.656,
+    "2022": 1192.962,
+    "2023": 1171.832,
+    "2024": 1073.573,
+    "2025": 968.474
+   },
+   "TBC": {
+    "2021": 872.404,
+    "2022": 1229.63,
+    "2023": 880.795,
+    "2024": 1292.683,
+    "2025": 721.414
+   },
+   "SBH": {
+    "2021": 1203.32,
+    "2022": 1227.712,
+    "2023": 1213.115,
+    "2024": 1266.129,
+    "2025": 1220.715
+   },
+   "CHP": {
+    "2021": 1103.943,
+    "2022": 1095.858,
+    "2023": 973.721,
+    "2024": 924.668,
+    "2025": 875.532
+   },
+   "TMP": {
+    "2021": 767.477,
+    "2022": 1068.605,
+    "2023": 816.94,
+    "2024": 704.301,
+    "2025": 840.0
+   },
+   "SHP": {
+    "2021": 1017.002,
+    "2022": 1108.47,
+    "2023": 1045.886,
+    "2024": 1044.925,
+    "2025": 974.436
+   },
+   "MHP": {
+    "2021": 1268.75,
+    "2022": 1259.669,
+    "2023": 1330.827,
+    "2024": 1304.054,
+    "2025": 1274.854
+   },
+   "ISH": {
+    "2021": 1034.783,
+    "2022": 953.571,
+    "2023": 921.26,
+    "2024": 891.892,
+    "2025": 865.079
+   },
+   "BDH": {
+    "2021": 968.912,
+    "2022": 1166.667,
+    "2023": 823.81,
+    "2024": 943.59,
+    "2025": 768.34
+   },
+   "SP2": {
+    "2023": 1188.976,
+    "2024": 1194.631,
+    "2025": 1191.781
+   },
+   "IED": {
+    "2021": 1166.667,
+    "2022": 1234.568,
+    "2023": 1333.333,
+    "2024": 1321.839,
+    "2025": 1303.371
+   },
+   "TBC2": {
+    "2025": 1136.364
+   },
+   "GE": {
+    "2025": 1294.118
+   }
+  },
+  "asp_annual_total": {
+   "2021": 985.297,
+   "2022": 1156.735,
+   "2023": 1068.211,
+   "2024": 1036.846,
+   "2025": 964.048
+  },
   "total_output_gwh": {
    "2021": 5373.0,
    "2022": 7082.0,
@@ -918,8 +1115,8 @@
  },
  "issues": [
   {
-   "level": "warn",
-   "text": "Nhiệt điện lũy kế Q1/2026 trong model ghi 1.026 (nghi 1.026 = 1.026 triệu kWh do dấu phân cách nghìn). Giữ số gốc, không dùng để tính số quý; cần xác minh trong model."
+   "level": "info",
+   "text": "Giá bán điện gió, mặt trời từng quý = doanh thu của mảng trong quý (tỷ đồng) ÷ sản lượng quý (tính từ hiệu số lũy kế) × 1.000, đơn vị đồng/kWh; là số tính toán, không phải giá hợp đồng. Thủy điện không có giá bán theo quý vì doanh thu mảng là số hợp nhất còn sản lượng gồm cả công ty liên kết (khác phạm vi); giá bán thủy điện chỉ có theo năm, theo nhà máy (doanh thu ÷ sản lượng, từ sheet Track hydro)."
   },
   {
    "level": "info",
