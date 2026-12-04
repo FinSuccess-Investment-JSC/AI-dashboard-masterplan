@@ -39,7 +39,7 @@
   "Đồng Nai": 1891938,
   "Đồng Tháp": 3403777
  },
- "captured_at": "2026-11-26T14:28:32+00:00",
+ "captured_at": "2026-12-04T06:33:14+00:00",
  "groups": {
   "grocery": "Bách hóa & minimart",
   "supermarket": "Siêu thị",
@@ -49,7 +49,7 @@
   "jewelry": "Trang sức",
   "mother": "Mẹ & bé"
  },
- "source_updated": "2026-11-26",
+ "source_updated": "2026-12-04",
  "tracking_since": "2026-11-26",
  "api_calls": 40,
  "chains": {
@@ -58,80 +58,84 @@
    "ticker": "MWG",
    "listed": true,
    "group": "grocery",
-   "stores": 4176,
-   "province_count": 23,
+   "stores": 4588,
+   "province_count": 27,
    "unassigned": 21,
    "provinces": {
-    "Hồ Chí Minh": 1191,
+    "Hồ Chí Minh": 1195,
     "Đồng Nai": 298,
     "Tây Ninh": 235,
     "Cần Thơ": 223,
-    "Lâm Đồng": 210,
+    "Lâm Đồng": 209,
     "Đồng Tháp": 193,
     "Vĩnh Long": 190,
     "An Giang": 188,
-    "Hải Phòng": 149,
-    "Đà Nẵng": 145,
-    "Phú Thọ": 117,
+    "Hà Nội": 181,
+    "Hải Phòng": 153,
+    "Đà Nẵng": 146,
+    "Bắc Ninh": 133,
+    "Phú Thọ": 119,
     "Ninh Bình": 109,
-    "Nghệ An": 107,
+    "Nghệ An": 109,
     "Đắk Lắk": 106,
-    "Cà Mau": 97,
+    "Cà Mau": 98,
     "Khánh Hòa": 93,
     "Hưng Yên": 91,
-    "Thanh Hóa": 88,
+    "Thanh Hóa": 89,
     "Gia Lai": 85,
     "Quảng Trị": 74,
-    "Hà Tĩnh": 72,
+    "Hà Tĩnh": 73,
     "Huế": 55,
-    "Quảng Ngãi": 39
+    "Quảng Ninh": 49,
+    "Quảng Ngãi": 39,
+    "Thái Nguyên": 34
    },
    "regions": {
-    "Bắc": 466,
-    "Trung": 1074,
-    "Nam": 2615
+    "Bắc": 869,
+    "Trung": 1078,
+    "Nam": 2620
    },
    "logo_url": "https://bizmap.live/logos/bach-hoa-xanh.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "winmart-plus": {
    "name": "WinMart+",
    "ticker": "MSN",
    "listed": true,
    "group": "grocery",
-   "stores": 5096,
+   "stores": 5143,
    "province_count": 34,
    "unassigned": 1,
    "provinces": {
-    "Hà Nội": 1161,
-    "Hồ Chí Minh": 879,
-    "Đà Nẵng": 320,
-    "Hải Phòng": 300,
-    "Phú Thọ": 253,
-    "Thanh Hóa": 204,
-    "Hưng Yên": 194,
-    "Quảng Ninh": 186,
+    "Hà Nội": 1168,
+    "Hồ Chí Minh": 887,
+    "Đà Nẵng": 325,
+    "Hải Phòng": 302,
+    "Phú Thọ": 258,
+    "Thanh Hóa": 203,
+    "Hưng Yên": 197,
+    "Quảng Ninh": 190,
     "Bắc Ninh": 142,
-    "Ninh Bình": 126,
-    "Cần Thơ": 123,
-    "Đồng Nai": 112,
-    "Nghệ An": 103,
+    "Ninh Bình": 128,
+    "Cần Thơ": 125,
+    "Đồng Nai": 114,
+    "Nghệ An": 105,
     "Gia Lai": 88,
     "Quảng Trị": 79,
-    "Lâm Đồng": 76,
+    "Lâm Đồng": 77,
     "Huế": 74,
     "Hà Tĩnh": 73,
     "An Giang": 67,
-    "Quảng Ngãi": 65,
-    "Thái Nguyên": 63,
+    "Quảng Ngãi": 66,
+    "Thái Nguyên": 65,
     "Tuyên Quang": 60,
     "Khánh Hòa": 60,
     "Lào Cai": 52,
+    "Vĩnh Long": 34,
     "Sơn La": 34,
     "Tây Ninh": 33,
-    "Vĩnh Long": 33,
+    "Cà Mau": 30,
     "Đồng Tháp": 29,
-    "Cà Mau": 29,
     "Đắk Lắk": 23,
     "Lạng Sơn": 19,
     "Điện Biên": 14,
@@ -139,23 +143,23 @@
     "Cao Bằng": 8
    },
    "regions": {
-    "Bắc": 2625,
-    "Trung": 1165,
-    "Nam": 1305
+    "Bắc": 2650,
+    "Trung": 1173,
+    "Nam": 1319
    },
    "logo_url": "https://bizmap.live/logos/winmart-plus.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "co-opmart": {
    "name": "Co.opmart",
    "ticker": null,
    "listed": false,
    "group": "supermarket",
-   "stores": 139,
+   "stores": 138,
    "province_count": 22,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 53,
+    "Hồ Chí Minh": 52,
     "Tây Ninh": 11,
     "Đồng Tháp": 9,
     "Hà Nội": 8,
@@ -181,10 +185,10 @@
    "regions": {
     "Bắc": 14,
     "Trung": 27,
-    "Nam": 98
+    "Nam": 97
    },
    "logo_url": "https://bizmap.live/logos/co-opmart.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "co-op-food": {
    "name": "Co.op Food",
@@ -200,16 +204,16 @@
     "Cần Thơ": 15,
     "Đắk Lắk": 12,
     "Đồng Nai": 4,
-    "Hà Tĩnh": 3,
     "Lâm Đồng": 3,
+    "Hà Tĩnh": 3,
     "Tây Ninh": 3,
+    "Khánh Hòa": 2,
     "Hưng Yên": 2,
     "Vĩnh Long": 2,
-    "Khánh Hòa": 2,
     "Thanh Hóa": 2,
     "Cà Mau": 1,
-    "Đà Nẵng": 1,
     "Gia Lai": 1,
+    "Đà Nẵng": 1,
     "An Giang": 1
    },
    "regions": {
@@ -218,27 +222,27 @@
     "Nam": 214
    },
    "logo_url": "https://bizmap.live/brand-logos/co-op-food?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "king-food-mart": {
    "name": "Kingfoodmart",
    "ticker": null,
    "listed": false,
    "group": "grocery",
-   "stores": 163,
+   "stores": 164,
    "province_count": 2,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 162,
+    "Hồ Chí Minh": 163,
     "Hà Nội": 1
    },
    "regions": {
     "Bắc": 1,
     "Trung": 0,
-    "Nam": 162
+    "Nam": 163
    },
    "logo_url": "https://bizmap.live/brand-logos/king-food-mart?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "satrafoods": {
    "name": "Satrafoods",
@@ -257,7 +261,7 @@
     "Nam": 59
    },
    "logo_url": "https://bizmap.live/brand-logos/satrafoods?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "lotte-mart": {
    "name": "Lotte Mart",
@@ -287,7 +291,7 @@
     "Nam": 11
    },
    "logo_url": "https://bizmap.live/brand-logos/lotte-mart?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "aeon-maxvalu": {
    "name": "AEON MaxValu",
@@ -308,7 +312,7 @@
     "Nam": 5
    },
    "logo_url": "https://bizmap.live/brand-logos/aeon-maxvalu?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "mm-mega-market": {
    "name": "MM Mega Market",
@@ -340,19 +344,19 @@
     "Nam": 9
    },
    "logo_url": "https://bizmap.live/brand-logos/mm-mega-market?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "circle-k": {
    "name": "Circle K",
    "ticker": null,
    "listed": false,
    "group": "convenience",
-   "stores": 525,
+   "stores": 527,
    "province_count": 12,
    "unassigned": 0,
    "provinces": {
     "Hồ Chí Minh": 234,
-    "Hà Nội": 208,
+    "Hà Nội": 210,
     "Hải Phòng": 18,
     "Khánh Hòa": 16,
     "Cần Thơ": 14,
@@ -365,12 +369,12 @@
     "Hưng Yên": 3
    },
    "regions": {
-    "Bắc": 246,
+    "Bắc": 248,
     "Trung": 16,
     "Nam": 263
    },
    "logo_url": "https://bizmap.live/brand-logos/circle-k?v=2",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "gs25": {
    "name": "GS25",
@@ -395,50 +399,50 @@
     "Nam": 418
    },
    "logo_url": "https://bizmap.live/logos/gs25.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "familymart": {
    "name": "FamilyMart",
    "ticker": null,
    "listed": false,
    "group": "convenience",
-   "stores": 268,
+   "stores": 267,
    "province_count": 25,
    "unassigned": 0,
    "provinces": {
     "Hồ Chí Minh": 187,
-    "Hà Nội": 13,
+    "Hà Nội": 12,
     "Đồng Nai": 8,
     "Hải Phòng": 7,
     "Quảng Trị": 6,
     "Đà Nẵng": 6,
-    "Ninh Bình": 5,
     "Thanh Hóa": 5,
-    "Bắc Ninh": 4,
+    "Ninh Bình": 5,
     "Hưng Yên": 4,
+    "Bắc Ninh": 4,
     "Vĩnh Long": 3,
     "Tuyên Quang": 3,
     "Lâm Đồng": 2,
     "Hà Tĩnh": 2,
     "Thái Nguyên": 2,
     "Quảng Ninh": 2,
-    "Tây Ninh": 1,
     "Khánh Hòa": 1,
-    "An Giang": 1,
     "Gia Lai": 1,
-    "Phú Thọ": 1,
+    "Tây Ninh": 1,
+    "An Giang": 1,
     "Lào Cai": 1,
+    "Phú Thọ": 1,
     "Huế": 1,
     "Đắk Lắk": 1,
     "Quảng Ngãi": 1
    },
    "regions": {
-    "Bắc": 42,
+    "Bắc": 41,
     "Trung": 26,
     "Nam": 200
    },
    "logo_url": "https://bizmap.live/logos/familymart.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "ministop": {
    "name": "Ministop",
@@ -451,8 +455,8 @@
    "provinces": {
     "Hồ Chí Minh": 173,
     "Gia Lai": 1,
-    "Tây Ninh": 1,
     "Cao Bằng": 1,
+    "Tây Ninh": 1,
     "Đồng Nai": 1,
     "Cần Thơ": 1
    },
@@ -462,7 +466,7 @@
     "Nam": 176
    },
    "logo_url": "https://bizmap.live/logos/ministop.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "7-eleven": {
    "name": "7-Eleven",
@@ -485,41 +489,41 @@
     "Nam": 128
    },
    "logo_url": "https://bizmap.live/brand-logos/7-eleven?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "dien-may-xanh": {
    "name": "Điện Máy Xanh",
    "ticker": "MWG",
    "listed": true,
    "group": "electronics",
-   "stores": 2200,
+   "stores": 2221,
    "province_count": 34,
    "unassigned": 1,
    "provinces": {
-    "Hồ Chí Minh": 253,
+    "Hồ Chí Minh": 254,
     "Hà Nội": 147,
-    "Đồng Nai": 121,
+    "Đồng Nai": 122,
     "Cần Thơ": 108,
+    "An Giang": 107,
     "Lâm Đồng": 107,
-    "An Giang": 106,
-    "Đồng Tháp": 101,
-    "Vĩnh Long": 100,
-    "Tây Ninh": 96,
+    "Đồng Tháp": 102,
+    "Vĩnh Long": 101,
+    "Tây Ninh": 98,
+    "Hải Phòng": 78,
     "Phú Thọ": 77,
-    "Hải Phòng": 76,
+    "Đà Nẵng": 68,
     "Ninh Bình": 66,
-    "Đà Nẵng": 65,
-    "Thanh Hóa": 64,
-    "Gia Lai": 61,
+    "Thanh Hóa": 65,
+    "Gia Lai": 65,
     "Đắk Lắk": 59,
     "Hưng Yên": 57,
     "Cà Mau": 53,
-    "Nghệ An": 51,
+    "Nghệ An": 52,
     "Quảng Ngãi": 47,
-    "Bắc Ninh": 41,
+    "Bắc Ninh": 42,
     "Khánh Hòa": 41,
-    "Quảng Trị": 40,
-    "Lào Cai": 37,
+    "Quảng Trị": 41,
+    "Lào Cai": 38,
     "Quảng Ninh": 34,
     "Tuyên Quang": 31,
     "Thái Nguyên": 31,
@@ -532,29 +536,29 @@
     "Lai Châu": 6
    },
    "regions": {
-    "Bắc": 670,
-    "Trung": 591,
-    "Nam": 938
+    "Bắc": 674,
+    "Trung": 601,
+    "Nam": 945
    },
    "logo_url": "https://bizmap.live/logos/dien-may-xanh.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "the-gioi-di-dong": {
    "name": "Thế Giới Di Động",
    "ticker": "MWG",
    "listed": true,
    "group": "electronics",
-   "stores": 1649,
+   "stores": 1655,
    "province_count": 34,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 282,
-    "Bắc Ninh": 141,
+    "Hồ Chí Minh": 283,
+    "Bắc Ninh": 142,
     "Hà Nội": 128,
-    "Đồng Nai": 86,
+    "Đồng Nai": 87,
     "Tây Ninh": 70,
     "Đồng Tháp": 62,
-    "Hải Phòng": 59,
+    "Hải Phòng": 60,
     "Lâm Đồng": 58,
     "An Giang": 51,
     "Vĩnh Long": 50,
@@ -564,13 +568,13 @@
     "Gia Lai": 42,
     "Khánh Hòa": 39,
     "Đắk Lắk": 37,
-    "Thanh Hóa": 33,
+    "Thanh Hóa": 34,
     "Quảng Ninh": 33,
-    "Cà Mau": 32,
     "Ninh Bình": 32,
+    "Cà Mau": 32,
     "Hưng Yên": 32,
     "Lào Cai": 29,
-    "Quảng Ngãi": 26,
+    "Quảng Ngãi": 27,
     "Tuyên Quang": 26,
     "Thái Nguyên": 25,
     "Quảng Trị": 23,
@@ -584,26 +588,26 @@
     "Điện Biên": 5
    },
    "regions": {
-    "Bắc": 610,
-    "Trung": 358,
-    "Nam": 681
+    "Bắc": 612,
+    "Trung": 360,
+    "Nam": 683
    },
    "logo_url": "https://bizmap.live/logos/the-gioi-di-dong.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "fpt-shop": {
    "name": "FPT Shop",
    "ticker": "FRT",
    "listed": true,
    "group": "electronics",
-   "stores": 629,
+   "stores": 632,
    "province_count": 34,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 112,
+    "Hồ Chí Minh": 113,
     "Hà Nội": 79,
-    "Hải Phòng": 26,
     "An Giang": 26,
+    "Hải Phòng": 26,
     "Thanh Hóa": 26,
     "Đồng Nai": 23,
     "Lâm Đồng": 23,
@@ -614,15 +618,15 @@
     "Ninh Bình": 18,
     "Đồng Tháp": 17,
     "Tây Ninh": 16,
-    "Nghệ An": 15,
-    "Đắk Lắk": 15,
+    "Nghệ An": 16,
+    "Khánh Hòa": 15,
     "Hưng Yên": 15,
-    "Khánh Hòa": 14,
+    "Đắk Lắk": 15,
     "Gia Lai": 13,
     "Lào Cai": 12,
-    "Cần Thơ": 11,
     "Cà Mau": 11,
     "Quảng Ngãi": 11,
+    "Cần Thơ": 11,
     "Thái Nguyên": 9,
     "Hà Tĩnh": 9,
     "Vĩnh Long": 8,
@@ -637,23 +641,23 @@
    },
    "regions": {
     "Bắc": 242,
-    "Trung": 163,
-    "Nam": 224
+    "Trung": 165,
+    "Nam": 225
    },
    "logo_url": null,
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "mediamart": {
    "name": "MediaMart",
    "ticker": null,
    "listed": false,
    "group": "electronics",
-   "stores": 360,
+   "stores": 362,
    "province_count": 24,
    "unassigned": 0,
    "provinces": {
     "Hà Nội": 50,
-    "Ninh Bình": 35,
+    "Ninh Bình": 36,
     "Thanh Hóa": 34,
     "Hải Phòng": 32,
     "Bắc Ninh": 28,
@@ -661,15 +665,15 @@
     "Hưng Yên": 26,
     "Quảng Ninh": 19,
     "Nghệ An": 16,
+    "Lào Cai": 14,
     "Thái Nguyên": 14,
-    "Lào Cai": 13,
     "Hồ Chí Minh": 11,
     "Tuyên Quang": 10,
     "Quảng Trị": 9,
     "Hà Tĩnh": 8,
     "Đà Nẵng": 7,
-    "Sơn La": 5,
     "Quảng Ngãi": 5,
+    "Sơn La": 5,
     "Huế": 3,
     "Gia Lai": 3,
     "Lạng Sơn": 3,
@@ -678,12 +682,12 @@
     "Khánh Hòa": 1
    },
    "regions": {
-    "Bắc": 262,
+    "Bắc": 264,
     "Trung": 87,
     "Nam": 11
    },
    "logo_url": "https://bizmap.live/brand-logos/mediamart?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "nguyen-kim": {
    "name": "Nguyễn Kim",
@@ -698,15 +702,15 @@
     "Hà Nội": 6,
     "Đồng Nai": 2,
     "Cà Mau": 2,
-    "Vĩnh Long": 2,
     "An Giang": 2,
+    "Vĩnh Long": 2,
     "Khánh Hòa": 1,
-    "Đà Nẵng": 1,
-    "Cần Thơ": 1,
     "Hải Phòng": 1,
+    "Cần Thơ": 1,
     "Đắk Lắk": 1,
-    "Ninh Bình": 1,
     "Thanh Hóa": 1,
+    "Đà Nẵng": 1,
+    "Ninh Bình": 1,
     "Hưng Yên": 1
    },
    "regions": {
@@ -715,23 +719,23 @@
     "Nam": 27
    },
    "logo_url": null,
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "dien-may-cho-lon": {
    "name": "Điện Máy Chợ Lớn",
    "ticker": null,
    "listed": false,
    "group": "electronics",
-   "stores": 19,
+   "stores": 21,
    "province_count": 9,
    "unassigned": 0,
    "provinces": {
     "Hồ Chí Minh": 6,
-    "Đồng Nai": 3,
+    "Đồng Nai": 4,
     "An Giang": 3,
     "Tây Ninh": 2,
+    "Vĩnh Long": 2,
     "Đồng Tháp": 1,
-    "Vĩnh Long": 1,
     "Cần Thơ": 1,
     "Đà Nẵng": 1,
     "Lâm Đồng": 1
@@ -739,19 +743,19 @@
    "regions": {
     "Bắc": 0,
     "Trung": 2,
-    "Nam": 17
+    "Nam": 19
    },
    "logo_url": "https://bizmap.live/brand-logos/dien-may-cho-lon?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "cellphones": {
    "name": "CellphoneS",
    "ticker": null,
    "listed": false,
    "group": "electronics",
-   "stores": 185,
+   "stores": 186,
    "province_count": 29,
-   "unassigned": 9,
+   "unassigned": 10,
    "provinces": {
     "Hồ Chí Minh": 59,
     "Hà Nội": 37,
@@ -789,45 +793,45 @@
     "Nam": 91
    },
    "logo_url": "https://bizmap.live/brand-logos/cellphones?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "viettel-store": {
    "name": "Viettel Store",
    "ticker": null,
    "listed": false,
    "group": "electronics",
-   "stores": 411,
+   "stores": 415,
    "province_count": 34,
    "unassigned": 0,
    "provinces": {
     "Hồ Chí Minh": 48,
-    "Hà Nội": 32,
+    "Hà Nội": 35,
     "Phú Thọ": 23,
-    "Đồng Nai": 20,
-    "Thái Nguyên": 16,
+    "Đồng Nai": 21,
     "Hải Phòng": 16,
+    "Thái Nguyên": 16,
+    "Quảng Ninh": 14,
     "Hưng Yên": 14,
     "Bắc Ninh": 14,
-    "Quảng Ninh": 14,
     "Đắk Lắk": 13,
-    "Thanh Hóa": 13,
     "Đà Nẵng": 13,
+    "Thanh Hóa": 13,
     "Đồng Tháp": 12,
     "Ninh Bình": 12,
-    "Nghệ An": 11,
     "Quảng Trị": 11,
+    "Nghệ An": 11,
     "Gia Lai": 11,
-    "Vĩnh Long": 10,
-    "Khánh Hòa": 10,
     "Cần Thơ": 10,
+    "Lâm Đồng": 10,
+    "Khánh Hòa": 10,
     "An Giang": 10,
-    "Lâm Đồng": 9,
     "Tuyên Quang": 9,
+    "Vĩnh Long": 9,
     "Tây Ninh": 8,
     "Quảng Ngãi": 8,
     "Hà Tĩnh": 8,
-    "Lào Cai": 7,
     "Cà Mau": 7,
+    "Lào Cai": 7,
     "Cao Bằng": 6,
     "Lạng Sơn": 5,
     "Sơn La": 4,
@@ -836,12 +840,12 @@
     "Lai Châu": 1
    },
    "regions": {
-    "Bắc": 176,
-    "Trung": 110,
+    "Bắc": 179,
+    "Trung": 111,
     "Nam": 125
    },
    "logo_url": "https://bizmap.live/brand-logos/viettel-store?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "hoang-ha-mobile": {
    "name": "Hoàng Hà Mobile",
@@ -890,87 +894,87 @@
     "Nam": 37
    },
    "logo_url": "https://bizmap.live/brand-logos/hoang-ha-mobile?v=2",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "phong-vu": {
    "name": "Phong Vũ",
    "ticker": null,
    "listed": false,
    "group": "electronics",
-   "stores": 145,
+   "stores": 149,
    "province_count": 28,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 27,
-    "Bắc Ninh": 9,
+    "Hồ Chí Minh": 28,
     "Hà Nội": 9,
     "Hải Phòng": 9,
+    "Bắc Ninh": 9,
     "Tây Ninh": 8,
-    "Lâm Đồng": 7,
     "Đồng Nai": 7,
+    "Lâm Đồng": 7,
+    "Đồng Tháp": 6,
+    "Thanh Hóa": 6,
     "Quảng Ninh": 6,
-    "Đồng Tháp": 5,
-    "Thanh Hóa": 5,
-    "Vĩnh Long": 5,
     "Cần Thơ": 5,
     "Huế": 5,
+    "Đắk Lắk": 5,
+    "Vĩnh Long": 5,
     "Hưng Yên": 4,
     "Khánh Hòa": 4,
-    "Đắk Lắk": 4,
-    "Thái Nguyên": 3,
     "Đà Nẵng": 3,
-    "Ninh Bình": 3,
+    "Thái Nguyên": 3,
     "An Giang": 3,
-    "Phú Thọ": 2,
+    "Ninh Bình": 3,
     "Nghệ An": 2,
-    "Sơn La": 2,
+    "Phú Thọ": 2,
     "Gia Lai": 2,
     "Cà Mau": 2,
+    "Sơn La": 2,
     "Lào Cai": 2,
     "Quảng Trị": 1,
     "Tuyên Quang": 1
    },
    "regions": {
     "Bắc": 50,
-    "Trung": 33,
-    "Nam": 62
+    "Trung": 35,
+    "Nam": 64
    },
    "logo_url": "https://bizmap.live/logos/phong-vu.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "long-chau": {
    "name": "Long Châu",
    "ticker": "FRT",
    "listed": true,
    "group": "pharmacy",
-   "stores": 2836,
+   "stores": 2841,
    "province_count": 34,
    "unassigned": 0,
    "provinces": {
     "Hồ Chí Minh": 521,
     "Hà Nội": 327,
     "Đồng Nai": 137,
-    "Tây Ninh": 113,
+    "Tây Ninh": 115,
     "Lâm Đồng": 109,
     "Phú Thọ": 108,
-    "Hải Phòng": 96,
     "An Giang": 96,
+    "Hải Phòng": 96,
     "Đà Nẵng": 93,
     "Bắc Ninh": 88,
     "Ninh Bình": 85,
-    "Đồng Tháp": 82,
     "Cần Thơ": 82,
-    "Gia Lai": 79,
-    "Đắk Lắk": 74,
+    "Đồng Tháp": 82,
+    "Gia Lai": 80,
     "Vĩnh Long": 74,
+    "Đắk Lắk": 74,
     "Khánh Hòa": 72,
-    "Nghệ An": 70,
-    "Thanh Hóa": 55,
+    "Nghệ An": 71,
+    "Thanh Hóa": 56,
     "Thái Nguyên": 54,
     "Hưng Yên": 51,
     "Quảng Ninh": 48,
-    "Quảng Trị": 46,
     "Quảng Ngãi": 46,
+    "Quảng Trị": 46,
     "Cà Mau": 39,
     "Hà Tĩnh": 35,
     "Tuyên Quang": 35,
@@ -984,11 +988,11 @@
    },
    "regions": {
     "Bắc": 989,
-    "Trung": 703,
-    "Nam": 1144
+    "Trung": 706,
+    "Nam": 1146
    },
    "logo_url": "https://bizmap.live/logos/long-chau.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "an-khang": {
    "name": "An Khang",
@@ -1026,7 +1030,7 @@
     "Nam": 338
    },
    "logo_url": "https://bizmap.live/brand-logos/an-khang?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "pharmacity": {
    "name": "Pharmacity",
@@ -1052,12 +1056,12 @@
     "Vĩnh Long": 18,
     "Thanh Hóa": 17,
     "Cà Mau": 16,
-    "Gia Lai": 15,
     "Đắk Lắk": 15,
+    "Gia Lai": 15,
     "Bắc Ninh": 14,
     "Huế": 12,
-    "Phú Thọ": 9,
     "Nghệ An": 9,
+    "Phú Thọ": 9,
     "Ninh Bình": 7,
     "Thái Nguyên": 6,
     "Quảng Ngãi": 5,
@@ -1069,57 +1073,57 @@
     "Nam": 759
    },
    "logo_url": "https://bizmap.live/logos/pharmacity.png",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "phuc-thien": {
    "name": "Phúc Thiện",
    "ticker": null,
    "listed": false,
    "group": "pharmacy",
-   "stores": 795,
+   "stores": 810,
    "province_count": 32,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 118,
-    "Đồng Nai": 60,
-    "Lâm Đồng": 44,
+    "Hồ Chí Minh": 121,
+    "Đồng Nai": 61,
+    "Lâm Đồng": 45,
     "Khánh Hòa": 44,
     "Vĩnh Long": 43,
-    "Cần Thơ": 41,
+    "Cần Thơ": 42,
     "Đắk Lắk": 41,
-    "Đồng Tháp": 40,
+    "Đồng Tháp": 41,
     "Tây Ninh": 39,
     "An Giang": 33,
-    "Đà Nẵng": 30,
+    "Đà Nẵng": 31,
     "Cà Mau": 26,
     "Hưng Yên": 25,
-    "Gia Lai": 23,
-    "Thanh Hóa": 22,
-    "Phú Thọ": 22,
+    "Gia Lai": 24,
+    "Phú Thọ": 23,
     "Hà Nội": 22,
+    "Thanh Hóa": 22,
     "Quảng Ngãi": 21,
-    "Quảng Ninh": 18,
+    "Quảng Ninh": 19,
     "Thái Nguyên": 14,
+    "Ninh Bình": 12,
     "Quảng Trị": 12,
-    "Ninh Bình": 11,
-    "Hải Phòng": 9,
+    "Hải Phòng": 11,
     "Nghệ An": 7,
     "Huế": 7,
-    "Bắc Ninh": 5,
+    "Bắc Ninh": 6,
     "Tuyên Quang": 4,
     "Lạng Sơn": 3,
-    "Lào Cai": 3,
     "Cao Bằng": 3,
+    "Lào Cai": 3,
     "Hà Tĩnh": 3,
     "Sơn La": 2
    },
    "regions": {
-    "Bắc": 141,
-    "Trung": 254,
-    "Nam": 400
+    "Bắc": 147,
+    "Trung": 257,
+    "Nam": 406
    },
    "logo_url": null,
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "circa": {
    "name": "Circa",
@@ -1148,9 +1152,9 @@
     "Quảng Trị": 1,
     "Hải Phòng": 1,
     "Thái Nguyên": 1,
+    "Quảng Ninh": 1,
     "Bắc Ninh": 1,
-    "Phú Thọ": 1,
-    "Quảng Ninh": 1
+    "Phú Thọ": 1
    },
    "regions": {
     "Bắc": 9,
@@ -1158,29 +1162,29 @@
     "Nam": 100
    },
    "logo_url": "https://bizmap.live/brand-logos/circa?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "pnj": {
    "name": "PNJ",
    "ticker": "PNJ",
    "listed": true,
    "group": "jewelry",
-   "stores": 430,
+   "stores": 433,
    "province_count": 31,
    "unassigned": 0,
    "provinces": {
-    "Hồ Chí Minh": 125,
+    "Hồ Chí Minh": 124,
     "Hà Nội": 36,
     "Đà Nẵng": 26,
     "Đồng Nai": 24,
     "An Giang": 18,
-    "Khánh Hòa": 17,
-    "Đồng Tháp": 17,
-    "Lâm Đồng": 17,
+    "Khánh Hòa": 18,
     "Cần Thơ": 17,
+    "Lâm Đồng": 17,
+    "Đồng Tháp": 17,
     "Tây Ninh": 16,
-    "Gia Lai": 13,
     "Vĩnh Long": 13,
+    "Gia Lai": 13,
     "Đắk Lắk": 11,
     "Hải Phòng": 11,
     "Cà Mau": 10,
@@ -1188,12 +1192,12 @@
     "Quảng Ngãi": 8,
     "Huế": 7,
     "Quảng Ninh": 7,
-    "Bắc Ninh": 5,
+    "Ninh Bình": 5,
+    "Phú Thọ": 5,
     "Thanh Hóa": 5,
-    "Phú Thọ": 4,
-    "Ninh Bình": 3,
-    "Hưng Yên": 2,
+    "Bắc Ninh": 5,
     "Hà Tĩnh": 2,
+    "Hưng Yên": 2,
     "Thái Nguyên": 2,
     "Nghệ An": 2,
     "Lào Cai": 1,
@@ -1202,116 +1206,123 @@
     "Lạng Sơn": 1
    },
    "regions": {
-    "Bắc": 74,
-    "Trung": 116,
-    "Nam": 240
+    "Bắc": 77,
+    "Trung": 117,
+    "Nam": 239
    },
    "logo_url": "https://bizmap.live/brand-logos/pnj?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "doji": {
    "name": "DOJI",
    "ticker": null,
    "listed": false,
    "group": "jewelry",
-   "stores": 92,
-   "province_count": 20,
+   "stores": 96,
+   "province_count": 21,
    "unassigned": 0,
    "provinces": {
-    "Hà Nội": 24,
     "Hồ Chí Minh": 24,
+    "Hà Nội": 24,
     "Hải Phòng": 7,
     "Đà Nẵng": 6,
     "Huế": 5,
     "Bắc Ninh": 4,
     "Quảng Ninh": 3,
     "Thanh Hóa": 3,
+    "Ninh Bình": 3,
     "Cần Thơ": 3,
     "Lâm Đồng": 2,
     "Đắk Lắk": 2,
-    "Đồng Tháp": 1,
+    "Quảng Trị": 2,
+    "Phú Thọ": 1,
     "Nghệ An": 1,
-    "Thái Nguyên": 1,
-    "An Giang": 1,
-    "Đồng Nai": 1,
-    "Quảng Trị": 1,
+    "Đồng Tháp": 1,
     "Lạng Sơn": 1,
+    "Đồng Nai": 1,
     "Quảng Ngãi": 1,
-    "Ninh Bình": 1
+    "Thái Nguyên": 1,
+    "An Giang": 1
    },
    "regions": {
-    "Bắc": 41,
-    "Trung": 21,
+    "Bắc": 44,
+    "Trung": 22,
     "Nam": 30
    },
    "logo_url": "https://bizmap.live/brand-logos/doji?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "the-gioi-kim-cuong": {
    "name": "Thế Giới Kim Cương",
    "ticker": null,
    "listed": false,
    "group": "jewelry",
-   "stores": 67,
-   "province_count": 20,
-   "unassigned": 0,
+   "stores": 118,
+   "province_count": 23,
+   "unassigned": 1,
    "provinces": {
-    "Hồ Chí Minh": 18,
-    "Hà Nội": 9,
-    "Tây Ninh": 4,
-    "Vĩnh Long": 4,
-    "Cà Mau": 4,
-    "Khánh Hòa": 4,
-    "Đồng Tháp": 3,
+    "Hồ Chí Minh": 35,
+    "Hà Nội": 15,
+    "Tây Ninh": 5,
+    "Khánh Hòa": 5,
+    "Cần Thơ": 5,
+    "Cà Mau": 5,
+    "Vĩnh Long": 5,
+    "Hải Phòng": 4,
+    "An Giang": 4,
+    "Đắk Lắk": 4,
+    "Đà Nẵng": 4,
+    "Đồng Tháp": 4,
     "Lâm Đồng": 3,
-    "Hải Phòng": 3,
-    "Quảng Trị": 2,
-    "Đồng Nai": 2,
-    "Cần Thơ": 2,
-    "An Giang": 2,
+    "Quảng Trị": 3,
+    "Gia Lai": 3,
+    "Đồng Nai": 3,
+    "Huế": 2,
+    "Nghệ An": 2,
+    "Quảng Ninh": 2,
     "Hà Tĩnh": 1,
-    "Đà Nẵng": 1,
-    "Gia Lai": 1,
-    "Huế": 1,
-    "Đắk Lắk": 1,
-    "Nghệ An": 1,
-    "Quảng Ngãi": 1
+    "Quảng Ngãi": 1,
+    "Thanh Hóa": 1,
+    "Lào Cai": 1
    },
    "regions": {
-    "Bắc": 12,
-    "Trung": 16,
-    "Nam": 39
+    "Bắc": 22,
+    "Trung": 29,
+    "Nam": 66
    },
    "logo_url": null,
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "huy-thanh-jewelry": {
    "name": "Huy Thanh",
    "ticker": null,
    "listed": false,
    "group": "jewelry",
-   "stores": 34,
-   "province_count": 10,
+   "stores": 46,
+   "province_count": 13,
    "unassigned": 0,
    "provinces": {
-    "Hà Nội": 13,
-    "Hồ Chí Minh": 9,
+    "Hà Nội": 18,
+    "Hồ Chí Minh": 13,
     "Đà Nẵng": 3,
     "Hải Phòng": 2,
     "Thanh Hóa": 2,
     "Nghệ An": 1,
-    "Bắc Ninh": 1,
-    "Cần Thơ": 1,
     "Quảng Ngãi": 1,
+    "Đắk Lắk": 1,
+    "Quảng Ninh": 1,
+    "Gia Lai": 1,
+    "Cần Thơ": 1,
+    "Bắc Ninh": 1,
     "Khánh Hòa": 1
    },
    "regions": {
-    "Bắc": 16,
-    "Trung": 8,
-    "Nam": 10
+    "Bắc": 22,
+    "Trung": 10,
+    "Nam": 14
    },
-   "logo_url": null,
-   "source_updated": "2026-11-26"
+   "logo_url": "https://bizmap.live/brand-logos/huy-thanh-jewelry?v=1",
+   "source_updated": "2026-12-04"
   },
   "bao-tin-minh-chau": {
    "name": "Bảo Tín Minh Châu",
@@ -1326,11 +1337,11 @@
     "Điện Biên": 3,
     "Phú Thọ": 3,
     "Lào Cai": 3,
-    "Hải Phòng": 2,
-    "Bắc Ninh": 2,
     "Thái Nguyên": 2,
     "Lạng Sơn": 2,
     "Ninh Bình": 2,
+    "Hải Phòng": 2,
+    "Bắc Ninh": 2,
     "Hưng Yên": 1
    },
    "regions": {
@@ -1339,7 +1350,7 @@
     "Nam": 0
    },
    "logo_url": null,
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "avakids": {
    "name": "AVAKids",
@@ -1355,8 +1366,8 @@
     "Lâm Đồng": 7,
     "Khánh Hòa": 6,
     "Cần Thơ": 5,
-    "Đồng Tháp": 5,
     "Đồng Nai": 5,
+    "Đồng Tháp": 5,
     "Vĩnh Long": 4,
     "Cà Mau": 4,
     "Tây Ninh": 3,
@@ -1370,7 +1381,7 @@
     "Nam": 80
    },
    "logo_url": "https://bizmap.live/brand-logos/avakids?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "con-cung": {
    "name": "Con Cưng",
@@ -1379,14 +1390,14 @@
    "group": "mother",
    "stores": 1268,
    "province_count": 33,
-   "unassigned": 7,
+   "unassigned": 6,
    "provinces": {
     "Hồ Chí Minh": 313,
     "Đồng Nai": 115,
-    "Lâm Đồng": 75,
+    "Lâm Đồng": 74,
     "Tây Ninh": 72,
     "Hà Nội": 64,
-    "Đồng Tháp": 50,
+    "Đồng Tháp": 51,
     "An Giang": 48,
     "Vĩnh Long": 46,
     "Cần Thơ": 45,
@@ -1401,9 +1412,9 @@
     "Cà Mau": 22,
     "Bắc Ninh": 18,
     "Phú Thọ": 17,
+    "Hưng Yên": 16,
     "Hà Tĩnh": 16,
     "Hải Phòng": 16,
-    "Hưng Yên": 15,
     "Ninh Bình": 15,
     "Huế": 14,
     "Quảng Ninh": 11,
@@ -1416,25 +1427,25 @@
     "Điện Biên": 1
    },
    "regions": {
-    "Bắc": 179,
-    "Trung": 371,
-    "Nam": 711
+    "Bắc": 180,
+    "Trung": 370,
+    "Nam": 712
    },
    "logo_url": "https://bizmap.live/brand-logos/con-cung?v=1",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "kids-plaza": {
    "name": "Kids Plaza",
    "ticker": null,
    "listed": false,
    "group": "mother",
-   "stores": 240,
+   "stores": 242,
    "province_count": 22,
    "unassigned": 0,
    "provinces": {
     "Hà Nội": 97,
     "Hồ Chí Minh": 68,
-    "Hải Phòng": 23,
+    "Hải Phòng": 25,
     "Bắc Ninh": 15,
     "Đồng Nai": 9,
     "Hưng Yên": 4,
@@ -1442,26 +1453,26 @@
     "Thái Nguyên": 3,
     "Phú Thọ": 2,
     "An Giang": 2,
-    "Đồng Tháp": 2,
     "Quảng Ninh": 2,
-    "Nghệ An": 1,
-    "Huế": 1,
+    "Đồng Tháp": 2,
     "Thanh Hóa": 1,
-    "Lâm Đồng": 1,
-    "Quảng Ngãi": 1,
     "Vĩnh Long": 1,
+    "Quảng Ngãi": 1,
     "Quảng Trị": 1,
     "Đà Nẵng": 1,
+    "Huế": 1,
+    "Nghệ An": 1,
     "Hà Tĩnh": 1,
+    "Lâm Đồng": 1,
     "Khánh Hòa": 1
    },
    "regions": {
-    "Bắc": 149,
+    "Bắc": 151,
     "Trung": 9,
     "Nam": 82
    },
    "logo_url": "https://bizmap.live/brand-logos/kids-plaza?v=2",
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   },
   "bibo-mart": {
    "name": "Bibo Mart",
@@ -1477,25 +1488,25 @@
     "Đồng Nai": 10,
     "Thanh Hóa": 5,
     "Khánh Hòa": 4,
-    "Bắc Ninh": 4,
     "Đà Nẵng": 4,
+    "Bắc Ninh": 4,
     "Cần Thơ": 3,
-    "Quảng Ninh": 3,
     "Hải Phòng": 3,
+    "Quảng Ninh": 3,
     "Ninh Bình": 3,
     "Thái Nguyên": 2,
     "An Giang": 2,
-    "Phú Thọ": 2,
-    "Nghệ An": 2,
     "Lâm Đồng": 2,
+    "Nghệ An": 2,
+    "Phú Thọ": 2,
+    "Đắk Lắk": 1,
+    "Hưng Yên": 1,
     "Lào Cai": 1,
     "Tây Ninh": 1,
-    "Tuyên Quang": 1,
-    "Đắk Lắk": 1,
     "Quảng Trị": 1,
-    "Hưng Yên": 1,
-    "Lạng Sơn": 1,
+    "Tuyên Quang": 1,
     "Hà Tĩnh": 1,
+    "Lạng Sơn": 1,
     "Huế": 1
    },
    "regions": {
@@ -1504,7 +1515,7 @@
     "Nam": 64
    },
    "logo_url": null,
-   "source_updated": "2026-11-26"
+   "source_updated": "2026-12-04"
   }
  }
 }
