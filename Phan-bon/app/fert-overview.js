@@ -1,5 +1,5 @@
 /* Phân bón · Bức tranh ngành › 01 Toàn ngành (Industry Monitor, 04/12/2026, yêu cầu người dùng).
-   6 phần: 01 Bức tranh nhanh · 02 Cân đối cung cầu · 03 Mùa vụ và chu kỳ tiêu thụ · 04 Động lực nhu cầu từ nông nghiệp · 05 Thời tiết, nguồn nước · 06 Chu kỳ giá, thương mại toàn cầu.
+   6 phần: 01 Bức tranh nhanh · 02 Cân đối cung cầu · 03 Mùa vụ · 04 Động lực nhu cầu từ nông nghiệp · 05 Thời tiết, nguồn nước · 06 Chu kỳ giá, thương mại toàn cầu.
    Dữ liệu: window.FERT_DATA (scripts/build_fertilizer.py, fetch_fertilizer_extra.py, fetch_fertilizer_crop_progress.py). Không nội suy, không dùng số dự báo.
    Biểu đồ chưa đủ dữ liệu thì không dựng (không thẻ rỗng, không số minh họa). Không nhắc doanh nghiệp hay mã cổ phiếu.
    Tiêu thụ biểu kiến = sản xuất nội địa + nhập khẩu − xuất khẩu. Sản xuất chỉ gồm urê và NPK (phạm vi Cục Thống kê công bố hằng tháng) nên là proxy, ghi rõ trên thẻ. */
@@ -317,45 +317,9 @@ function progress() {
   sync();
   draw(); return c;
 }
-function heat() {
-  const c = mk({id: 'pb-all-33', q: 'Nhu cầu phân bón biểu kiến mạnh nhất vào những tháng nào, năm nào?', span: 12, src: `${SRC.nso}; ${SRC.hq}; tự tính`, noTable: false,
-    note: 'Dùng tiêu thụ biểu kiến (sản xuất urê + NPK + nhập khẩu − xuất khẩu), không dùng sản lượng sản xuất làm đại diện cho nhu cầu. Chỉ số mùa vụ chỉ tính cho năm đủ 12 tháng. Dữ liệu từ 01/2019.'});
-  let mode = 'abs';
-  const draw = () => {
-    const Y = [...new Set(Object.keys(CONS).map(k => +k.slice(0, 4)))].sort(), body = c.body;
-    const full = y => months(`${y}-01`, `${y}-12`).every(k => fin(CONS[k]));
-    const val = (y, m) => { const k = `${y}-${String(m).padStart(2, '0')}`; if (!fin(CONS[k])) return null; if (mode === 'abs') return CONS[k]; if (mode === 'yoy') return yoyOf(CONS, k); if (!full(y)) return null; return CONS[k] / mean(months(`${y}-01`, `${y}-12`).map(x => CONS[x])) * 100; };
-    const all = []; Y.forEach(y => MN.forEach((_, i) => { const v = val(y, i + 1); if (fin(v)) all.push(v); }));
-    const lo = Math.min(...all), hi = Math.max(...all), mid = mode === 'abs' ? null : mode === 'yoy' ? 0 : 100;
-    const col = v => { if (!fin(v)) return '#EEF0F6'; if (mid == null) { const t = (v - lo) / ((hi - lo) || 1); return `rgb(${Math.round(235 - t * 206)},${Math.round(238 - t * 182)},${Math.round(250 - t * 130)})`; }
-      const span = Math.max(hi - mid, mid - lo) || 1, t = Math.max(-1, Math.min(1, (v - mid) / span)); return t >= 0 ? `rgb(${Math.round(240 - t * 200)},${Math.round(242 - t * 190)},${Math.round(250 - t * 120)})` : `rgb(${Math.round(250)},${Math.round(240 + t * 70)},${Math.round(232 + t * 130)})`; };
-    const f = v => mode === 'abs' ? nf(v) : mode === 'yoy' ? sg(v, 0) : nf(v, 0);
-    const dark = v => { const t = mid == null ? (v - lo) / ((hi - lo) || 1) : Math.abs(v - mid) / (Math.max(hi - mid, mid - lo) || 1); return t > .55; };
-    body.innerHTML = `<div class="fo-hm"><div class="fo-hr h"><span></span>${MN.map(m => `<span>${m}</span>`).join('')}</div>` + Y.map(y => `<div class="fo-hr"><span class="y">${y}</span>${MN.map((_, i) => { const v = val(y, i + 1); return `<span class="c" style="background:${col(v)};color:${fin(v) && dark(v) ? '#fff' : '#303540'}" title="${i + 1}/${y}: ${fin(v) ? f(v) + (mode === 'abs' ? ' nghìn tấn' : mode === 'yoy' ? '% so cùng kỳ' : ' (bình quân năm = 100)') : 'chưa có số'}">${fin(v) ? f(v) : ''}</span>`; }).join('')}</div>`).join('') + '</div>';
-    c.spec = {cats: Y.flatMap(y => MN.map((m) => `${m}/${y}`)), lines: [{n: 'Tiêu thụ biểu kiến', v: Y.flatMap(y => MN.map((_, i) => val(y, i + 1)))}], d: 0};
-    const Ly = +LM.slice(0, 4), arr = Y.filter(full).map(y => MN.map((_, i) => CONS[`${y}-${String(i + 1).padStart(2, '0')}`] / mean(months(`${y}-01`, `${y}-12`).map(x => CONS[x])) * 100));
-    const avgIdx = MN.map((_, i) => mean(arr.map(a => a[i]))), top = avgIdx.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => MN[x[1]]), bot = avgIdx.map((v, i) => [v, i]).sort((a, b) => a[0] - b[0]).slice(0, 2).map(x => MN[x[1]]);
-    c.ins(`Qua ${arr.length} năm đủ 12 tháng (${Y.filter(full)[0]}–${Y.filter(full).at(-1)}), tiêu thụ biểu kiến cao nhất vào ${top.join(', ')} (chỉ số mùa vụ bình quân ${nf(Math.max(...avgIdx), 0)}, bình quân năm = 100) và thấp nhất vào ${bot.join(', ')} (${nf(Math.min(...avgIdx), 0)}).`);
-    c.sub(`nghìn tấn · tiêu thụ biểu kiến (proxy) · kỳ mới nhất ${mL(LM)} · ${mode === 'abs' ? 'giá trị tuyệt đối' : mode === 'yoy' ? '% so cùng tháng năm trước' : 'chỉ số mùa vụ, bình quân tháng của năm = 100'}`);
-  };
-  c.seg([['abs', 'Giá trị tuyệt đối'], ['yoy', 'Tăng trưởng YoY'], ['idx', 'Chỉ số mùa vụ']], 'abs', v => { mode = v; draw(); });
-  c.el.querySelector('.fo-tb').onclick = () => {};
-  c.el.querySelector('.fo-tb')?.remove();
-  draw(); return c;
-}
-function curve() {
-  const c = mk({id: 'pb-all-34', q: 'Nhu cầu hiện tại đang cao hay thấp hơn quy luật mùa vụ thông thường?', span: 12, src: `${SRC.nso}; ${SRC.hq}; tự tính`, note: 'Tiêu thụ biểu kiến (proxy, xem ghi chú ở 2.1). Bình quân 5 năm là 5 năm đủ liền trước năm hiện tại.'});
-  const ys = +LM.slice(0, 4), cats = MN, g = y => cats.map((_, i) => CONS[`${y}-${String(i + 1).padStart(2, '0')}`] ?? null);
-  const avg = cats.map((_, i) => { const a = [1, 2, 3, 4, 5].map(j => g(ys - j)[i]); return a.every(fin) ? mean(a) : null; });
-  c.chart({cats, h: 290, d: 0, unit: 'nghìn tấn', aria: 'Đường cong mùa vụ tiêu thụ', every: 1, lines: [{n: `Bình quân ${ys - 5}–${ys - 1}`, c: C.avg, v: avg, w: 2, dash: '5 4'}, {n: String(ys - 1), c: C.prev, v: g(ys - 1), w: 1.8, dots: true}, {n: String(ys), c: C.cur, v: g(ys), w: 2.6, dots: true}]});
-  const M = +LM.slice(5), d = CONS[LM] / avg[M - 1] - 1, cum = ytdSum(CONS, ys, M), cumAvg = mean([1, 2, 3, 4, 5].map(j => ytdSum(CONS, ys - j, M)));
-  c.ins(`${mL(LM)}: ${nf(CONS[LM])} nghìn tấn, ${sg(d * 100)}% so bình quân cùng tháng 5 năm trước (${nf(avg[M - 1])}); lũy kế ${M} tháng ${nf(cum)} nghìn tấn, ${sg((cum / cumAvg - 1) * 100)}% so bình quân cùng kỳ 5 năm trước.`);
-  c.sub(`nghìn tấn/tháng · kỳ mới nhất ${mL(LM)}`);
-  return c;
-}
 function section3() {
-  const p = panel('03', 'Mùa vụ nông nghiệp và chu kỳ tiêu thụ phân bón', 'Phần trọng tâm: khi nào nhu cầu phát sinh, vụ này gieo cấy nhanh hay chậm, và tiêu thụ đang cao hay thấp so với quy luật mùa vụ.');
-  p.append(grid(gantt(), progress(), heat(), curve()));
+  const p = panel('03', 'Mùa vụ nông nghiệp', 'Phần trọng tâm: khi nào nhu cầu phân bón phát sinh trong năm và vụ này gieo cấy nhanh hay chậm so với cùng kỳ.');
+  p.append(grid(gantt(), progress()));
   return p;
 }
 
