@@ -27,7 +27,12 @@
 
   const OFF0 = ['pgv-lienket', 'pow-nam-non'];
   const COS = D.companies.filter(c => !c.hidden);  // VSH ẩn khỏi bộ lọc (đã nằm trong dòng liên kết gộp của PGV)
-  const st = {co: new Set(COS.map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
+  // Nhóm theo tần suất dữ liệu công bố mịn nhất của từng doanh nghiệp: tháng / quý / năm. Không trộn số tháng với số quý hay số năm trong cùng một chart.
+  const finest = c => { const n = f => c.plants.reduce((mx, p) => Math.max(mx, Object.keys(D.series[p][f] || {}).length), 0); return n('m') >= 12 ? 'm' : n('q') >= 2 ? 'q' : 'y'; };
+  COS.forEach(c => { c.grp = finest(c); });
+  const GRP = {m: ['Số liệu tháng', ['m', 'q', 'y'], 24], q: ['Số liệu quý', ['q', 'y'], 16], y: ['Số liệu năm', ['y'], 0]};
+  const grpCos = g => COS.filter(c => c.grp === g);
+  const st = {grp: 'm', co: new Set(grpCos('m').map(c => c.code)), off: new Set(OFF0),  // mặc định tắt: công ty liên kết của PGV (đã gồm VSH, tránh cộng trùng) và Nậm Nơn (POW chỉ có số làm tròn từ biểu đồ, thiếu nhiều tháng nên làm tổng của POW bị đứt)
      freq: 'm', n: 24, c1: 'abs', c2: 'abs', c4: 'yoy', c8: null, qcDiff: false, hy: null, hyN: 180, planYear: null};
   let host, charts = [];
   const sel = () => COS.filter(c => st.co.has(c.code));
@@ -280,18 +285,20 @@
   function destroy() { charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã hủy */ } }); charts = []; }
   function paint() {
     destroy(); host.innerHTML = '';
-    const cos = COS, bar = el('div', 'phm-filter');
+    const cos = grpCos(st.grp), bar = el('div', 'phm-filter');
+    const rowG = el('div', 'phm-row'); rowG.append(el('span', 'phm-l', 'Nhóm dữ liệu'));
+    rowG.append(pills(Object.keys(GRP).filter(g => grpCos(g).length).map(g => [g, GRP[g][0]]), k => k === st.grp, k => { st.grp = k; st.co = new Set(grpCos(k).map(c => c.code)); st.off = new Set(OFF0); st.freq = GRP[k][1][0]; st.n = GRP[k][2]; st.hy = null; st.planYear = null; }, 'Nhóm dữ liệu')); bar.append(rowG);
     const row1 = el('div', 'phm-row'); row1.append(el('span', 'phm-l', 'Doanh nghiệp'));
     const all = cos.every(c => st.co.has(c.code));
     const mkp = (t, on, fn) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(on)); b.addEventListener('click', () => { fn(); paint(); }); return b; };
-    const g1 = el('div', 'phm-pills'); g1.append(mkp('Toàn bộ', all, () => { cos.forEach(c => st.co.add(c.code)); st.off.clear(); OFF0.forEach(p => st.off.add(p)); }));
+    const g1 = el('div', 'phm-pills'); g1.append(mkp('Toàn bộ nhóm', all, () => { cos.forEach(c => st.co.add(c.code)); st.off.clear(); OFF0.forEach(p => st.off.add(p)); }));
     cos.forEach(c => g1.append(mkp(c.code, !all && st.co.has(c.code), () => { if (all) { st.co.clear(); } st.co.has(c.code) && !all ? (st.co.size > 1 && st.co.delete(c.code)) : st.co.add(c.code); st.off.clear(); st.off.add('pow-nam-non'); if (!(st.co.size === 1 && st.co.has('PGV'))) st.off.add('pgv-lienket'); })));
     row1.append(g1); bar.append(row1);
     const row2 = el('div', 'phm-row'); row2.append(el('span', 'phm-l', 'Nhà máy'));
     const g2 = el('div', 'phm-pills'); sel().forEach(c => c.plants.forEach(p => g2.append(mkp(pl(p).name, !st.off.has(p), () => { st.off.has(p) ? st.off.delete(p) : (selPlants().length > 1 && st.off.add(p)); })))); if (sel().length <= 3) { row2.append(g2); bar.append(row2); }
-    if (st.co.has('PGV') && st.co.size < COS.length) bar.append(el('p', 'phm-note', esc(D.notes?.VSH || '')));
+    if (st.co.has('PGV') && st.co.size < cos.length) bar.append(el('p', 'phm-note', esc(D.notes?.VSH || '')));
     const row3 = el('div', 'phm-row'); row3.append(el('span', 'phm-l', 'Kỳ'));
-    row3.append(pills([['m', 'Tháng'], ['q', 'Quý'], ['y', 'Năm']], k => k === st.freq, k => { st.freq = k; st.n = k === 'm' ? 24 : k === 'q' ? 16 : 0; }, 'Tần suất'));
+    row3.append(pills([['m', 'Tháng'], ['q', 'Quý'], ['y', 'Năm']].filter(x => GRP[st.grp][1].includes(x[0])), k => k === st.freq, k => { st.freq = k; st.n = k === 'm' ? 24 : k === 'q' ? 16 : 0; }, 'Tần suất'));
     const nOpts = st.freq === 'm' ? [[12, '12'], [24, '24'], [36, '36'], [60, '60'], [0, 'Tất cả']] : st.freq === 'q' ? [[8, '8'], [16, '16'], [32, '32'], [0, 'Tất cả']] : [[5, '5'], [10, '10'], [0, 'Tất cả']];
     row3.append(el('span', 'phm-l', 'Số kỳ')); row3.append(pills(nOpts, k => k === st.n, k => { st.n = k; }, 'Số kỳ')); bar.append(row3);
     host.append(bar);
