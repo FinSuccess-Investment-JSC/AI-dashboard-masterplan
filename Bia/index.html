@@ -21,11 +21,11 @@
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/retail-public-data.js?v=846204d3f5ee" defer></script>
-<script src="app/sector-visuals.js?v=527a0e663b30" defer></script>
+<script src="app/sector-visuals.js?v=dc880e0f371a" defer></script>
 <script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
-<script src="app/beer-config.js?v=68140cbb78a9" defer></script>
+<script src="app/beer-config.js?v=48118ccd609c" defer></script>
 <script src="../data/beer-input.js?v=3d95c3d318e5" defer></script>
-<script src="app/beer-input.js?v=ca5d485f3c53" defer></script>
+<script src="app/beer-input.js?v=53cb429b14b1" defer></script>
 <script src="../data/beer-demand.js?v=2e78b6197270" defer></script>
 <script src="app/beer-demand.js?v=28b4ab82b6a5" defer></script>
 <script src="../data/beer-overview.js?v=29348a89798f" defer></script>
@@ -35,7 +35,7 @@
 <script src="app/beer-policy.js?v=fa70d67d9551" defer></script>
 <script src="app/pkg-dashboard.js?v=524e8aba9266" defer></script>
 <script src="../data/beer-market.js?v=597bd6df970b" defer></script>
-<script src="app/beer-market.js?v=26f915a2558c" defer></script>
+<script src="app/beer-market.js?v=4e3aeedeb57e" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="app/share-image.js?v=6577c5faa969" defer></script>
 <script src="app/chart-arrange.js?v=bb5b95d73397" defer></script>
@@ -105,7 +105,7 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/beer-input.css?v=8a6b08dd9958">
 <link rel="stylesheet" href="app/beer-demand.css?v=0fe313eb4ac7">
-<link rel="stylesheet" href="app/beer-overview.css?v=7088a630edb5">
+<link rel="stylesheet" href="app/beer-overview.css?v=14267f3f86c3">
 <link rel="stylesheet" href="app/policy-monitor.css?v=a9b92c44bafc">
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
@@ -152,7 +152,7 @@
     <div class="supply-pane" id="supply-world"></div><div class="supply-pane" id="supply-vietnam"></div>
       <div class="card" data-block-id="bia-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
         <div class="chart-title">Chuỗi giá trị ngành bia</div>
-        <div class="chart-sub">đầu vào → sản xuất → đầu ra → phân phối</div>
+        <div class="chart-sub">đầu vào → sản xuất → thương hiệu &amp; sản phẩm → phân phối → tiêu dùng cuối cùng</div>
         <div id="chBeerChain"></div>
       </div>
       <div class="card" data-block-id="bia-70" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
@@ -166,18 +166,6 @@
         <div class="chart-sub">triệu lít · theo năm</div>
         <div id="chBeerChVol"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-chvol"></table></div></details>
-      </div>
-      <div class="card" data-block-id="bia-72" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Chỉ số sản lượng tiêu thụ theo kênh</div>
-        <div class="chart-sub">năm 2019 = 100</div>
-        <div id="chBeerChIdx"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-chidx"></table></div></details>
-      </div>
-      <div class="card" data-block-id="bia-73" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Cầu nối sản lượng tiêu thụ 2019 → 2024</div>
-        <div class="chart-sub">triệu lít · đóng góp từng kênh</div>
-        <div id="chBeerChBridge"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-chbridge"></table></div></details>
       </div>
       <div class="card" data-block-id="bia-74" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
         <div class="chart-title">Sản lượng sản xuất theo chủng loại</div>
@@ -203,12 +191,6 @@
         <div id="chBeerShare"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-share"></table></div></details>
       </div>
-      <div class="card" data-block-id="bia-78" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Thay đổi thị phần từng hãng</div>
-        <div class="chart-sub">điểm % · giữa hai năm chọn</div>
-        <div id="chBeerShareChg"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-sharechg"></table></div></details>
-      </div>
       <div class="card" data-block-id="bia-79" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
         <div class="chart-title">Cơ cấu thị phần năm gần nhất</div>
         <div class="chart-sub">% sản lượng toàn thị trường</div>
@@ -216,16 +198,10 @@
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-sharedonut"></table></div></details>
       </div>
       <div class="card" data-block-id="bia-80" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Thị phần Heineken và Sabeco: mốc đầu và mốc cuối</div>
-        <div class="chart-sub">% sản lượng · theo phạm vi chọn</div>
-        <div id="chBeerSlope"></div>
+        <div class="chart-title">Thị phần Heineken và Sabeco</div>
+        <div class="chart-sub">% sản lượng · mốc đầu và mốc cuối · theo phạm vi chọn</div>
+        <div class="bm-offwrap"><div id="chBeerSlope"></div><div class="bm-offtab" id="bmOffTab"></div></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-slope"></table></div></details>
-      </div>
-      <div class="card" data-block-id="bia-81" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Cơ cấu thị phần kênh mua mang về</div>
-        <div class="chart-sub">% sản lượng kênh mang về</div>
-        <div id="chBeerOffDonut"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-offdonut"></table></div></details>
       </div>
       <div class="card" data-block-id="bia-82" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
         <div class="chart-title">Thị phần theo hãng và thương hiệu</div>
@@ -243,17 +219,6 @@
         <div class="chart-sub">điểm % · giữa hai năm chọn</div>
         <div id="chBeerBrandChg"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-brandchg"></table></div></details>
-      </div>
-      <div class="card" data-block-id="bia-85" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Từ thị trường tới lợi nhuận doanh nghiệp</div>
-        <div class="chart-sub">chuỗi tác động</div>
-        <div id="beerFlow"></div>
-      </div>
-      <div class="card" data-block-id="bia-86" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
-        <div class="chart-title">Kịch bản thị phần: sản lượng, doanh thu, lợi nhuận đóng góp</div>
-        <div class="chart-sub">phân tích kịch bản · không phải dự báo</div>
-        <div id="beerSens"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-beer-sens"></table></div></details>
       </div>
       <div class="card" data-block-id="bia-02" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
         <div class="chart-title">Luận điểm đầu tư ngành bia</div>
@@ -306,6 +271,11 @@
         <div class="chart-title">Kế hoạch 2026 và kết quả gần nhất</div>
         <div class="chart-sub">tỷ đồng · số doanh nghiệp công bố</div>
         <div id="chBeerPlan"></div>
+      </div>
+      <div class="card" data-block-id="bia-91" data-update-kind="document" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Cơ cấu tiêu thụ bia theo phân khúc của SAB</div>
+        <div class="chart-sub">% sản lượng tiêu thụ · năm 2023 · chỉ SAB</div>
+        <div id="chBeerSabSeg"></div>
       </div>
   </section>
   </div>

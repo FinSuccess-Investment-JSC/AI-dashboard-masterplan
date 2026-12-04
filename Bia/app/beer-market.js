@@ -110,20 +110,6 @@ function channel() {
     sourceLine('chBeerChVol', SRC_CH, `${Y0}–${Y1}`, 'Sản lượng tiêu thụ (total volume), triệu lít. Tỷ trọng mang về tăng không có nghĩa tổng cầu tăng: đọc cùng tổng sản lượng.');
     insight('chBeerChVol', `Tổng tiêu thụ ${Y1} là ${nf(TOT[Y1], 0)} triệu lít, ${sg(chg(TOT[Y0], TOT[Y1]), 1)}% so với ${Y0}; mang về ${sg(chg(OFF[Y0], OFF[Y1]), 1)}%, tại chỗ ${sg(chg(ON[Y0], ON[Y1]), 1)}%. Kiểm tiếp tổng tiêu thụ năm ${Number(Y1) + 1} đã về mức ${Y0} chưa.`);
   }
-  if ($('chBeerChIdx')) {
-    const ix = d => YRS.map(y => fin(d[y]) && d[Y0] ? d[y] / d[Y0] * 100 : null);
-    barLineChart('chBeerChIdx', {categories: YRS, series: [['off_trade', OFF], ['on_trade', ON], ['total', TOT]].map(([k, d]) => ({name: CH[k][0], color: CH[k][1], kind: 'line', values: ix(d)})), unit: `${Y0} = 100`, digits: 1, height: 280, zeroBase: false, ariaLabel: 'Chỉ số sản lượng theo kênh'});
-    legend('chBeerChIdx', ['off_trade', 'on_trade', 'total'].map(k => CH[k]));
-    fillTable('tbl-beer-chidx', ['Năm', 'Mua mang về', 'Uống tại chỗ', 'Toàn thị trường'], YRS.map((y, i) => [y, ...[OFF, ON, TOT].map(d => nf(ix(d)[i], 1))]));
-    sourceLine('chBeerChIdx', SRC_CH, `${Y0}–${Y1}`, `Chỉ số = sản lượng năm ÷ sản lượng ${Y0} × 100, tính từ số Euromonitor.`);
-  }
-  if ($('chBeerChBridge')) {
-    const dOff = OFF[Y1] - OFF[Y0], dOn = ON[Y1] - ON[Y0];
-    live('chBeerChBridge', W => waterfall('chBeerChBridge', [[`Tổng ${Y0}`, TOT[Y0], 'total'], ['Mua mang về', dOff, 'step'], ['Uống tại chỗ', dOn, 'step'], [`Tổng ${Y1}`, TOT[Y1], 'total']], 'triệu lít', W));
-    fillTable('tbl-beer-chbridge', ['Bước', 'Triệu lít'], [[`Tổng ${Y0}`, nf(TOT[Y0], 1)], ['Thay đổi mua mang về', sg(dOff, 1)], ['Thay đổi uống tại chỗ', sg(dOn, 1)], [`Tổng ${Y1}`, nf(TOT[Y1], 1)]]);
-    pwSrc('chBeerChBridge', SRC_CH, `Cầu nối ${Y0} → ${Y1}: tổng ${Y0} + thay đổi từng kênh = tổng ${Y1}.`);
-    insight('chBeerChBridge', `${Y0}–${Y1}, mang về thêm ${nf(dOff, 0)} triệu lít nhưng tại chỗ mất ${nf(-dOn, 0)} triệu lít, nên tổng thị trường giảm ${nf(-(dOff + dOn), 0)} triệu lít: tỷ trọng mang về tăng chủ yếu vì tại chỗ thu hẹp.`);
-  }
 }
 
 /* ================= Module B: lon, chai, hơi (SẢN XUẤT) ================= */
@@ -173,16 +159,6 @@ function shares() {
     const a = TS[TY[0]], b = TS[TY.at(-1)];
     insight('chBeerShare', `${TY[0]}–${TY.at(-1)}: Heineken ${sg(b.heineken - a.heineken, 1)} điểm %, Sabeco ${sg(b.sabeco - a.sabeco, 1)}, Carlsberg ${sg(b.carlsberg - a.carlsberg, 1)}, Habeco ${sg(b.habeco - a.habeco, 1)}. Khoảng cách Heineken – Sabeco rộng nhất năm 2022 rồi thu hẹp; kiểm tiếp số ${Number(TY.at(-1)) + 1}.`);
   }
-  if ($('chBeerShareChg')) {
-    const host = $('chBeerShareChg'), ctl = make('div', 'rf-ctl bm-ctl');
-    ctl.innerHTML = `<label>Từ <select data-a>${TY.map(y => `<option${y === TY[0] ? ' selected' : ''}>${y}</option>`).join('')}</select></label><label>đến <select data-b>${TY.map(y => `<option${y === TY.at(-1) ? ' selected' : ''}>${y}</option>`).join('')}</select></label>`;
-    host.before(ctl);
-    const draw = () => { const a = ctl.querySelector('[data-a]').value, b = ctl.querySelector('[data-b]').value;
-      live('chBeerShareChg', W => diverging('chBeerShareChg', KEYS.map(k => [CO[k][0], TS[b][k] - TS[a][k], CO[k][1]]), 'điểm %', `${a} → ${b}`, W));
-      fillTable('tbl-beer-sharechg', ['Hãng', a + ' (%)', b + ' (%)', 'Thay đổi (điểm %)'], KEYS.map(k => [CO[k][0], nf(TS[a][k], 1), nf(TS[b][k], 1), sg(TS[b][k] - TS[a][k], 1)])); };
-    ctl.addEventListener('change', draw); draw();
-    pwSrc('chBeerShareChg', SRC_TS, 'Thay đổi thị phần toàn thị trường theo điểm %, giữa hai năm chọn.');
-  }
   if ($('chBeerShareDonut')) {
     const y = TY.at(-1);
     donut('chBeerShareDonut', KEYS.map(k => [CO[k][0], TS[y][k], CO[k][1]]), y, 'toàn thị trường', y, '%');
@@ -195,6 +171,7 @@ function shares() {
     const draw = sc => { const [, label, D, Y] = scopes.find(s => s[0] === sc); const a = Y[0], b = Y.at(-1), ks = KEYS.filter(k => fin(D[a]?.[k]) && fin(D[b]?.[k]));
       live('chBeerSlope', W => slope('chBeerSlope', a, b, ks.map(k => [CO[k][0], D[a][k], D[b][k], CO[k][1], k === 'heineken' || k === 'sabeco']), label, W));
       fillTable('tbl-beer-slope', ['Hãng', a + ' (%)', b + ' (%)', 'Thay đổi (điểm %)'], ks.map(k => [CO[k][0], nf(D[a][k], 0), nf(D[b][k], 0), sg(D[b][k] - D[a][k], 0)]));
+      const tb = $('bmOffTab'); if (tb) tb.innerHTML = `<table><thead><tr><th>Hãng</th><th>${a}</th><th>${b}</th><th>Đổi (điểm %)</th></tr></thead><tbody>${ks.map(k => { const d = D[b][k] - D[a][k]; return `<tr><th scope="row"><i style="background:${CO[k][1]}"></i>${esc(CO[k][0])}</th><td>${nf(D[a][k], 0)}%</td><td>${nf(D[b][k], 0)}%</td><td class="${d > 0 ? 'up' : d < 0 ? 'dn' : ''}">${sg(d, 0)}</td></tr>`; }).join('')}</tbody></table><p>${esc(label)} · % sản lượng</p>`;
       card.querySelector('.pw-src')?.remove(); pwSrc('chBeerSlope', sc === 'off_trade' ? SRC_OS : SRC_TS, `${label}: chỉ hai mốc ${a} và ${b} có số; không vẽ các năm giữa.`); };
     const card = host.closest('.card');
     scopes.forEach(([k, l, D, Y], i) => { const b = make('button', 'rf-tog' + (k === 'off_trade' ? ' on' : ''), esc(l)); b.type = 'button'; if (Y.length < 2) { b.disabled = true; b.title = 'Chưa có số thị phần kênh này'; }
@@ -202,12 +179,6 @@ function shares() {
     draw('off_trade');
     const a = OS[OY[0]], b = OS[OY.at(-1)];
     insight('chBeerSlope', `Kênh mang về chiếm phần lớn tiêu thụ, nhưng Sabeco mất ${nf(a.sabeco - b.sabeco, 0)} điểm % ở chính kênh này (${OY[0]}–${OY.at(-1)}), Heineken thêm ${nf(b.heineken - a.heineken, 0)} điểm % và dẫn ${nf(b.heineken - b.sabeco, 0)} điểm % năm ${OY.at(-1)}. Giả thuyết cần kiểm (chưa xác nhận): danh mục và độ phủ siêu thị, cửa hàng tiện lợi của Heineken; giá bán, khuyến mãi tại điểm bán và cơ cấu thương hiệu của Sabeco; khác biệt phân khúc giá.`);
-  }
-  if ($('chBeerOffDonut')) {
-    const y = OY.at(-1), ks = KEYS.filter(k => fin(OS[y][k]));
-    donut('chBeerOffDonut', ks.map(k => [CO[k][0], OS[y][k], CO[k][1]]), y, 'mua mang về', y, '%');
-    fillTable('tbl-beer-offdonut', ['Hãng', 'Thị phần kênh mang về ' + y + ' (%)'], ks.map(k => [CO[k][0], nf(OS[y][k], 0)]));
-    pwSrc('chBeerOffDonut', SRC_OS, 'Thị phần trong kênh mua mang về, không ghép với chuỗi thị phần toàn thị trường.');
   }
 }
 
@@ -304,13 +275,13 @@ function diverging(id, items, unit, period, W = 640) {
     <text x="${W - pr}" y="${H - 2}" text-anchor="end" class="u">${esc(unit)} · ${esc(period)}</text></svg>`;
 }
 function slope(id, a, b, rows, label, W = 640) {
-  const host = $(id); if (!host) return; const H = 330, xa = W * .3, xb = W * .66, pt = 36, pb = 20, max = Math.max(...rows.flatMap(r => [r[1], r[2]])) * 1.1, Y = v => pt + (1 - v / max) * (H - pt - pb);
+  const host = $(id); if (!host) return; const H = 300, xa = W * .3, xb = W * .66, pt = 36, pb = 20, max = Math.max(...rows.flatMap(r => [r[1], r[2]])) * 1.1, Y = v => pt + (1 - v / max) * (H - pt - pb);
   host.innerHTML = `<svg class="bm-svg bm-slope" viewBox="0 0 ${W} ${H}" role="img" aria-label="Thị phần ${esc(label)} ${a} và ${b}">
     <line x1="${xa}" x2="${xa}" y1="${pt - 8}" y2="${H - pb}" class="g"/><line x1="${xb}" x2="${xb}" y1="${pt - 8}" y2="${H - pb}" class="g"/>
     <text x="${xa}" y="18" text-anchor="middle" class="h">${a}</text><text x="${xb}" y="18" text-anchor="middle" class="h">${b}</text>
     ${rows.map(([n, v0, v1, col, hi]) => `<g opacity="${hi ? 1 : .55}"><line x1="${xa}" x2="${xb}" y1="${Y(v0)}" y2="${Y(v1)}" stroke="${col}" stroke-width="${hi ? 4 : 2}"/><circle cx="${xa}" cy="${Y(v0)}" r="${hi ? 6 : 4}" fill="${col}"/><circle cx="${xb}" cy="${Y(v1)}" r="${hi ? 6 : 4}" fill="${col}"/>
       <text x="${xa - 12}" y="${Y(v0) + 4}" text-anchor="end" class="${hi ? 'l' : ''}">${esc(n)} ${nf(v0, 0)}%</text><text x="${xb + 12}" y="${Y(v1) + 4}" class="${hi ? 'l' : ''}">${nf(v1, 0)}% (${sg(v1 - v0, 0)})</text></g>`).join('')}
-    <text x="${W / 2}" y="${H - 2}" text-anchor="middle" class="u">${esc(label)} · % sản lượng</text></svg>`;
+    </svg>`;
 }
 // Treemap dạng cắt lát xen kẽ (đủ cho ≤ 12 ô)
 function treemap(items, focus, W = 640) {
@@ -328,7 +299,7 @@ function treemap(items, focus, W = 640) {
 function flow() {
   const host = $('beerFlow'); if (!host) return;
   const S = [['Quy mô thị trường', 'tổng tiêu thụ', '#rf-q-channel'], ['Cơ cấu kênh', 'mang về · tại chỗ', '#rf-q-channel'], ['Thị phần theo kênh', 'Heineken · Sabeco…', '#rf-q-offshare'],
-    ['Sản lượng doanh nghiệp', 'SAB · BHN', '#rf-q-impact'], ['Giá bán & cơ cấu', 'lon · chai · hơi; phân khúc', '#rf-q-pack'], ['Doanh thu', '', '#rf-q-rev'], ['Lợi nhuận gộp', 'bao bì, malt, thuế TTĐB', '#rf-q-gm'],
+    ['Sản lượng doanh nghiệp', 'SAB · BHN', '#rf-q-offshare'], ['Giá bán & cơ cấu', 'lon · chai · hơi; phân khúc', '#rf-q-pack'], ['Doanh thu', '', '#rf-q-rev'], ['Lợi nhuận gộp', 'bao bì, malt, thuế TTĐB', '#rf-q-gm'],
     ['Chi phí bán hàng', 'khuyến mãi tại điểm bán', '#rf-q-gm'], ['Lợi nhuận hoạt động', '', '#rf-q-compare']];
   host.className = 'bm-flow';
   host.innerHTML = S.map(([t, d, a], i) => `${i ? '<span class="bm-ar" aria-hidden="true">→</span>' : ''}<a class="bm-step" href="${a}"><small>${i + 1}</small><b>${esc(t)}</b><span>${esc(d)}</span></a>`).join('');
