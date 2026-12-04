@@ -21,10 +21,10 @@
     const body = el('div', 'pco-body');
     // Hai nhóm: Nhiệt điện (POW, PGV) và Thủy điện (Hydropower Generation Monitor, power-hydro-monitor.js)
     const group = el('div', 'pp-ctl pco-group'); group.setAttribute('role', 'group'); group.setAttribute('aria-label', 'Nhóm doanh nghiệp');
-    const thermal = el('div', 'pco-thermal'), hydro = el('div', 'pco-hydro'), solar = el('div', 'pco-solar'), multi = el('div', 'pco-multi'); hydro.hidden = true; solar.hidden = true; multi.hidden = true;
-    const setGroup = g => { thermal.hidden = g !== 'thermal'; hydro.hidden = g !== 'hydro'; solar.hidden = g !== 'solar'; multi.hidden = g !== 'multi'; if (g === 'multi' && !multi.dataset.done) { multi.dataset.done = '1'; window.PowerRee?.mount(multi); } if (g === 'solar' && !solar.dataset.done) { solar.dataset.done = '1'; solar.append(el('div', 'pco-head', '<b>CTCP Thủy điện Miền Trung (CHP)</b><span>Điện mặt trời · số liệu vận hành lịch sử</span>')); const w = el('div'); solar.append(w); window.PowerChp?.mount(w, 'chp-cu-jut'); } group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); if (g === 'hydro') window.PowerHydroMonitor?.mount(hydro); window.dispatchEvent(new Event('resize')); };
-    [['thermal', 'Nhiệt điện'], ['hydro', 'Thủy điện'], ['solar', 'Điện mặt trời'], ['multi', 'Đa nguồn (REE)']].forEach(([g, tx]) => { const b = el('button', '', tx); b.type = 'button'; b.dataset.g = g; b.setAttribute('aria-pressed', String(g === 'thermal')); b.addEventListener('click', () => setGroup(g)); group.append(b); });
-    pane.append(group, thermal, hydro, solar, multi); thermal.append(bar, body);
+    const thermal = el('div', 'pco-thermal'), hydro = el('div', 'pco-hydro'), solar = el('div', 'pco-solar'); hydro.hidden = true; solar.hidden = true;
+    const setGroup = g => { thermal.hidden = g !== 'thermal'; hydro.hidden = g !== 'hydro'; solar.hidden = g !== 'solar'; if (g === 'solar' && !solar.dataset.done) { solar.dataset.done = '1'; solar.append(el('div', 'pco-head', '<b>Điện gió và điện mặt trời</b><span>CHP (Cư Jút) và REE · số liệu vận hành lịch sử</span>')); const w = el('div'); solar.append(w); window.PowerChp?.mount(w, 'chp-cu-jut'); const w2 = el('div', 'pco-ree'); w2.style.marginTop = '22px'; solar.append(w2); window.PowerRee?.mountRenew(w2); } group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); if (g === 'hydro') window.PowerHydroMonitor?.mount(hydro); window.dispatchEvent(new Event('resize')); };
+    [['thermal', 'Nhiệt điện'], ['hydro', 'Thủy điện'], ['solar', 'Điện gió & mặt trời']].forEach(([g, tx]) => { const b = el('button', '', tx); b.type = 'button'; b.dataset.g = g; b.setAttribute('aria-pressed', String(g === 'thermal')); b.addEventListener('click', () => setGroup(g)); group.append(b); });
+    pane.append(group, thermal, hydro, solar); thermal.append(bar, body);
     const mkBar = () => { bar.hidden = codes.length < 2; bar.innerHTML = '<span>Doanh nghiệp</span>'; codes.forEach(c => { const b = el('button', '', esc(c)); b.type = 'button'; b.setAttribute('aria-pressed', String(c === code)); b.addEventListener('click', () => { code = c; metric = 'output'; picked = null; mkBar(); paint(); }); bar.append(b); }); };
 
     function paint() {
@@ -70,7 +70,7 @@
   window.PowerCorpOutput = {mount};
   const CSS = `.pco-head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 12px}.pco-head b{font-size:16px}.pco-head span{color:var(--muted,#7a8399);font-size:13px}
 .pco-co{margin:0 0 12px}.pco-co>span{font-size:12px;color:var(--muted,#7a8399);margin-right:4px}.pco-co[hidden],.pco-metric[hidden]{display:none}
-.pco-group{margin:0 0 14px}.pco-group button{font-size:13px;padding:6px 16px}.pco-group button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}.pco-hydro[hidden],.pco-thermal[hidden],.pco-solar[hidden],.pco-multi[hidden]{display:none}
+.pco-group{margin:0 0 14px}.pco-group button{font-size:13px;padding:6px 16px}.pco-group button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}.pco-hydro[hidden],.pco-thermal[hidden],.pco-solar[hidden]{display:none}
 .pco-plants button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}`;
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
 })();
