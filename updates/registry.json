@@ -9804,7 +9804,8 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation-data.js",
     "blocks": [
-     "hk-11",
+     "hk-d1",
+     "hk-d2",
      "hk-13",
      "hk-14",
      "hk-21",
@@ -9883,13 +9884,15 @@
     "page": "Hang-khong/index.html",
     "file": "data/aviation/observations.json",
     "blocks": [
-     "hk-10",
-     "hk-12",
-     "hk-15",
-     "hk-20",
      "hk-24",
      "hk-26",
-     "hk-50"
+     "hk-50",
+     "hk-d1",
+     "hk-d2",
+     "hk-d3",
+     "hk-d4",
+     "hk-d5",
+     "hk-d6"
     ]
    },
    "how": "Đọc bài mới trên caa.gov.vn (hoạt động ngành, báo cáo thống kê); thêm dòng vào data/aviation/observations.json (giữ dòng cũ, period_label theo kỳ), rồi python3 scripts/build_aviation_data.py.",

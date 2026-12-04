@@ -191,7 +191,7 @@ const OBS = () => W.obs || [];
 const obsOf = (metric, f = {}) => OBS().filter(o => o.metric_id === metric && Object.entries(f).every(([k, v]) => o[k] === v));
 const srcOf = list => { const seen = new Map(); list.forEach(o => { if (o.source_url && !seen.has(o.source_url)) seen.set(o.source_url, [o.source_name + (o.published_at ? ' ' + short(o.published_at) : ''), o.source_url]); }); return [...seen.values()]; };
 // Số theo kỳ công bố (năm, lũy kế): c.views [[metric, nhãn]], c.segs [[segment, nhãn, màu]]. Cột = giá trị; so cùng kỳ do nguồn công bố ở bảng Chi tiết dữ liệu.
-T.cum = c => { if (c.byYear) return cumByYear(c);
+T.cum = c => {
   const order = rows => [...new Map(rows.slice().sort((a, b) => a.period_end < b.period_end ? -1 : a.period_end > b.period_end ? 1 : (a.period_start < b.period_start ? 1 : -1)).map(o => [o.period_label, o])).keys()];
   const draw = metric => {
     const rows = obsOf(metric), periods = order(rows).filter(p => !c.periods || c.periods.includes(p));
@@ -208,56 +208,8 @@ T.cum = c => { if (c.byYear) return cumByYear(c);
   legend(c.id, c.segs.map(([, n, col]) => [n, col]));
   finish({...c, src: srcOf(c.views.flatMap(([m]) => obsOf(m))).concat(c.src || [])}, last);
 };
-// Lũy kế so cùng kỳ (01/12/2026): trục ngang = độ dài kỳ (Quý 1, 6 tháng, …, Cả năm), mỗi năm một cột; nút Tổng | Nội địa | Quốc tế.
-// Thiếu một vế thì suy bằng phép cộng/trừ hai vế nguồn công bố cùng kỳ (ghi "suy" trong bảng).
-const cumLen = o => o.frequency === 'annual' ? 12 : (+((o.period_label.match(/^(\d+)T\//) || [])[1]) || (/^Q1\//.test(o.period_label) ? 3 : /^Q2\//.test(o.period_label) ? 6 : 0));
-const cumName = n => n === 12 ? 'Cả năm' : n === 3 ? 'Quý 1' : n + ' tháng';
-const YEAR_C = {2023: '#DDE2EA', 2024: '#B9C1CF', 2025: '#8997D6', 2026: C.navy};
-function cumByYear(c) {
-  const len = cumLen, kname = cumName, YC = YEAR_C;
-  const pick = (rows, n, y, sg) => {
-    const f = s2 => rows.find(o => len(o) === n && o.period_end.slice(0, 4) === String(y) && o.period_start.slice(5) === '01-01' && o.segment === s2);
-    const d = f(sg); if (d) return {v: d.value, o: d};
-    const t = f('total'), dm = f('dom'), it = f('intl');
-    if (sg === 'dom' && t && it) return {v: t.value - it.value, o: t, derived: true};
-    if (sg === 'intl' && t && dm) return {v: t.value - dm.value, o: t, derived: true};
-    if (sg === 'total' && dm && it) return {v: dm.value + it.value, o: dm, derived: true};
-    return null;
-  };
-  let metric = c.views[0][0], seg = 'total', last = null;
-  const draw = () => {
-    const rows = obsOf(metric), unit = rows[0]?.unit || '';
-    const lens = [...new Set(rows.map(len).filter(Boolean))].sort((a, b) => a - b);
-    const years = [...new Set(rows.map(o => +o.period_end.slice(0, 4)))].sort().filter(y => lens.some(n => pick(rows, n, y, seg)));
-    // needPair: chỉ vẽ độ dài kỳ có số của ít nhất hai năm (so được cùng kỳ), kỳ chỉ có một năm bỏ ra để chart không lẻ cột.
-    const cats = lens.filter(n => years.filter(y => pick(rows, n, y, seg)).length >= (c.needPair ? 2 : 1));
-    const ys = years.filter(y => cats.some(n => pick(rows, n, y, seg)));
-    barLineChart(c.id, {categories: cats.map(kname), series: ys.map(y => ({name: String(y), color: YC[y] || C.grey, values: cats.map(n => pick(rows, n, y, seg)?.v ?? null)})), unit, digits: c.digits ?? 1, height: 270, rotateLabels: false});
-    const lg = document.getElementById(c.id)?.parentElement?.querySelector(':scope > .legend[data-cy]');
-    const items = ys.map(y => [String(y), YC[y] || C.grey]);
-    if (lg) lg.innerHTML = items.map(([n, col]) => `<span class="li"><span class="dot" style="background:${col}"></span>${esc(n)}</span>`).join('');
-    const trs = []; cats.slice().reverse().forEach(n => ys.slice().reverse().forEach(y => { const r = pick(rows, n, y, seg); if (!r) return; const p = pick(rows, n, y - 1, seg); trs.push([kname(n) + ' ' + y, nf(r.v, 1) + (r.derived ? ' (suy)' : ''), p ? signed((r.v / p.v - 1) * 100, 1) : '—', short(r.o.published_at), r.o.status || '']); }));
-    fillTable(c.table, ['Kỳ', ({total: 'Tổng', dom: 'Nội địa', intl: 'Quốc tế'})[seg] + ' (' + unit + ')', 'So cùng kỳ (%)', 'Ngày công bố', 'Loại số'], trs);
-    const lp = rows.slice().sort((a, b) => a.period_end < b.period_end ? -1 : 1).at(-1); return lp?.period_label;
-  };
-  if (c.views.length > 1) toggles(c.id, c.views, v => { metric = v; const r = draw(); if (last == null) last = r; });
-  toggles(c.id, [['total', 'Tổng'], ['dom', 'Nội địa'], ['intl', 'Quốc tế']], v => { seg = v; const r = draw(); if (last == null) last = r; });
-  const host = document.getElementById(c.id); if (host) { const l = make('div', 'legend'); l.dataset.cy = '1'; host.after(l); draw(); }
-  finish({...c, src: srcOf(c.views.flatMap(([m]) => obsOf(m))).concat(c.src || [])}, last);
-}
-// Thị phần quốc tế của hãng Việt (03/12/2026): cột theo năm cho từng độ dài kỳ lũy kế, cùng kiểu chart khách vận chuyển; chi tiết (số hai vế, tăng trưởng) ở bảng.
-T.shareYear = c => {
-  const v = obsOf(c.vn).filter(o => o.segment === 'intl'), m = obsOf(c.mkt).filter(o => o.segment === 'intl');
-  const pts = v.map(o => { const q = m.find(x => x.period_start === o.period_start && x.period_end === o.period_end); return q && cumLen(o) ? {n: cumLen(o), y: +o.period_end.slice(0, 4), vn: o.value, mk: q.value, sh: o.value / q.value * 100, gv: o.yoy, gm: q.yoy, o, q} : null; }).filter(Boolean);
-  if (!pts.length) return;
-  const lens = [...new Set(pts.map(p => p.n))].sort((a, b) => a - b), years = [...new Set(pts.map(p => p.y))].sort();
-  barLineChart(c.id, {categories: lens.map(cumName), series: years.map(y => ({name: String(y), color: YEAR_C[y] || C.grey, values: lens.map(n => pts.find(p => p.n === n && p.y === y)?.sh ?? null)})), unit: '%', digits: 1, height: 260, rotateLabels: false});
-  legend(c.id, years.map(y => [String(y), YEAR_C[y] || C.grey]));
-  const rows = pts.slice().sort((a, b) => a.o.period_end < b.o.period_end ? 1 : a.o.period_end > b.o.period_end ? -1 : 0);
-  fillTable(c.table, ['Kỳ', 'Hãng Việt (triệu khách QT)', 'Toàn thị trường (triệu khách QT)', 'Thị phần (%)', 'Hãng Việt so cùng kỳ (%)', 'Toàn thị trường so cùng kỳ (%)', 'Ngày công bố', 'Loại số'],
-    rows.map(p => [p.o.period_label, nf(p.vn, 2), nf(p.mk, 2), nf(p.sh, 1), signed(p.gv, 1), signed(p.gm, 1), short(p.o.published_at), p.o.status || '']));
-  finish({...c, src: srcOf(v.concat(m)).concat(c.src || [])}, pts.slice().sort((a, b) => a.o.period_end < b.o.period_end ? -1 : 1).at(-1).o.period_label);
-};
+// Nhu cầu vận tải (04/12/2026): 6 chart hàng 1–3 do app/aviation-demand.js vẽ (role c1…c6); ở đây chỉ gắn dòng nguồn.
+T.demand = c => { const r = window.HK_DEM && window.HK_DEM.register(c); if (r) finish({...c}, r.period); };
 // Chuỗi tháng NSO, bật/tắt Sản lượng | So cùng kỳ: c.series [[tên, khóa, màu, 'line'?]].
 T.mseries = c => {
   const base = S(c.series[0][1]).slice(-(c.months || 36)); if (!base.length) return;
