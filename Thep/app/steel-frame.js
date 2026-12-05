@@ -47,13 +47,10 @@ const PICT = [
   ]},
   // 01/12/2026: bỏ câu 2.1 "Giá quặng sắt, than cốc, thép phế…" (th-16, trùng chart th-10 ở 1.2 Toàn ngành) cùng khâu Đầu vào;
   // th-16 nằm lại trong fold ẩn .of-rest (không xóa khỏi DOM). Sub-tab còn 2.1 Sản lượng · 2.2 Giá CB300.
-  {k: 'rebar', t: 'Thép xây dựng', goal: 'Sản lượng thép cán, thép thanh → giá bán CB300.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
-   kpis: ['spk-rebar', 'spk-bar'], flow: [['prod', 'Sản xuất', 'Sản lượng thép cán, thép thanh và thép góc'], ['out', 'Đầu ra', 'Giá bán thép CB300']], items: [
-    {stage: 'prod'},
-    {q: 'Sản lượng thép cán và thép xây dựng đang tăng hay giảm?', id: 'th-q-rebar-out', take: ['th-13']},
-    {stage: 'out'},
-    {q: 'Giá thép xây dựng CB300 đang tăng hay giảm?', id: 'th-q-rebar-px', take: ['th-20']},
-  ]},
+  // 05/12/2026 (người dùng yêu cầu): 02 Thép xây dựng thành Industry Monitor thuần chart (app/steel-rebar.js dựng vào #th-rb-root khi tab con hiện).
+  // th-13, th-20 cũ nằm lại trong fold ẩn .of-rest (không xóa); chart thay thế: th-rb-21 (sản lượng NSO), th-rb-27 (giá theo thương hiệu).
+  {k: 'rebar', t: 'Thép xây dựng', goal: 'Sản xuất, giá bán theo thương hiệu, nguyên liệu và nhu cầu xây dựng của thép xây dựng Việt Nam.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
+   flow: [], items: [], rbmon: true},
   // 03/12/2026: HRC Market Monitor — người dùng bỏ spread lò cao; nội dung do app/steel-hrc.js dựng vào #th-hrc-root khi tab con hiện.
   {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [], hrcmon: true},
   {k: 'coat', t: 'Tôn mạ & ống', goal: 'Giá HRC đầu vào → sản lượng tôn mạ, ống → chênh tôn − HRC và xuất khẩu sang Mỹ.', asof: [['giá', ['hrc', 'galv_cn', 'ton_lanh']], ['XK Mỹ', ['us_imp_7210']]],
@@ -280,6 +277,7 @@ function buildPicture() {
     bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#th-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${esc(t)}</b></a>`).join('');
     if (s.flow.length) p.append(bar);
     if (s.china) { const host = el('div', 'cn-root'); host.id = 'th-cn-root'; p.append(host); cnHostEl = host; }
+    if (s.rbmon) { const host = el('div', 'cn-root rb-root'); host.id = 'th-rb-root'; p.append(host); rbHostEl = host; }
     if (s.hrcmon) { const host = el('div', 'cn-root hrc-root'); host.id = 'th-hrc-root'; p.append(host); hrcHostEl = host; }
     let qn = 0;
     s.items.forEach(it => {
@@ -323,6 +321,7 @@ function open(key, sub, push) {
   if (key === 'mt14') setTimeout(finBuild, 30);
   if (key === 'mt2' && hit.s.k === 'china') setTimeout(cnBuild, 30);
   if (key === 'mt2' && hit.s.k === 'hrc') setTimeout(hrcBuild, 30);
+  if (key === 'mt2' && hit.s.k === 'rebar') setTimeout(rbBuild, 30);
   if (key === 'mt2' && hit.s.k === 'all') setTimeout(xkBuild, 30);
 }
 // Dựng Tài chính ngành › 01 khi chỗ chứa đã hiện (đo đúng chiều rộng chart); mở thẳng ?sub=companies hoặc ?sub=valuation thì đợi tới khi bấm 01.
@@ -371,8 +370,10 @@ function financePane() {
 // 03/12/2026: Thép Trung Quốc (tab con của Bức tranh ngành). Nội dung do app/steel-china.js dựng từ data/steel/china/china-steel.js khi tab con hiện.
 let cnHostEl = null;
 let hrcHostEl = null;
+let rbHostEl = null;
 let xkHostEl = null;
 const xkBuild = () => { if (xkHostEl && xkHostEl.offsetParent !== null) window.SteelExport?.build(xkHostEl); };
+const rbBuild = () => { if (rbHostEl && rbHostEl.offsetParent !== null) window.SteelRebar?.build(rbHostEl); };
 const hrcBuild = () => { if (hrcHostEl && hrcHostEl.offsetParent !== null) window.SteelHRC?.build(hrcHostEl); };
 const cnBuild = () => { if (cnHostEl && cnHostEl.offsetParent !== null) window.SteelChina?.build(cnHostEl); };
 
@@ -388,6 +389,7 @@ function nav(finHost) {
     if (key === 'mt14') setTimeout(finBuild, 30);  // dựng khi tab và sub-tab 01 hiện để đo đúng chiều rộng chart
     if (key === 'mt2') setTimeout(cnBuild, 30);   // cnBuild tự bỏ qua khi tab con Thép Trung Quốc đang ẩn
     if (key === 'mt2') setTimeout(hrcBuild, 30);
+    if (key === 'mt2') setTimeout(rbBuild, 30);
     if (key === 'mt2') setTimeout(xkBuild, 30);
     if (hash) { const u = new URL(location.href); u.searchParams.delete('sub'); /* đổi tab lớn: bỏ sub của tab trước */ u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);

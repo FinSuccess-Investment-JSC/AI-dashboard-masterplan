@@ -1,0 +1,300 @@
+/* Thép › Bức tranh ngành › 02 Thép xây dựng — Industry Monitor (05/12/2026).
+   Dữ liệu: window.STEEL_REBAR (data/steel/rebar/rebar-monitor.js, scripts/build_steel_rebar.py). Bộ chart dùng chung: window.SteelChina.kit (steel-china.js).
+   Nguyên tắc: thuần visualization, không nhận định; chỉ dựng chart có số thật, không nội suy, không kéo dài số cuối; tháng thiếu để trống.
+   Chart cần số VSA (sản xuất/bán hàng/tồn kho/thị phần...) chưa dựng vì chưa có số công bố dạng bảng: xem STEEL_REBAR.meta.hidden. */
+(() => {
+'use strict';
+let K = null, R = null;
+const NAVY = '#1D2678', GOLD = '#c98a00', TEAL = '#2a9fa3';
+const per = p => 'T' + (+p.slice(5, 7)) + '/' + p.slice(0, 4);
+const perS = p => 'T' + (+p.slice(5, 7)) + '/' + p.slice(2, 4);
+const prevY = p => (+p.slice(0, 4) - 1) + p.slice(4);
+const prevM = p => { const y = +p.slice(0, 4), m = +p.slice(5, 7); return m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0'); };
+const S = k => { const s = R?.series?.[k]; return s && s.pts?.length ? s : null; };
+const mp = s => new Map(s.pts);
+const chg = (m, p, back) => { const a = m.get(p), b = m.get(back(p)); return K.fin(a) && K.fin(b) && b ? (a / b - 1) * 100 : null; };
+const RANGES = [[1, '1N'], [3, '3N'], [0, 'Tất cả']];
+const cut = (pts, y) => y ? K.cutRange(pts, y) : pts;
+const srcOf = ss => [...new Set(ss.map(s => s.source))].join(' · ');
+
+
+/* ---------- KPI strip ---------- */
+function kpis(root) {
+  const row = K.el('div', 'cn-kpis kpis');
+  const add = (t, key, scale, unit, digits) => {
+    const s = S(key); if (!s) return;
+    const m = mp(s), l = s.pts.at(-1), v = l[1] / scale, mo = chg(m, l[0], prevM), yo = chg(m, l[0], prevY);
+    const ch = (x, lbl) => K.fin(x) ? `<b class="${x >= 0 ? 'up' : 'dn'}">${K.pct(x)}</b> ${lbl}` : '';
+    row.append(K.el('div', 'cn-kpi', `<div class="cn-kpi-t">${K.esc(t)}</div><div class="cn-kpi-v">${K.nf(v, digits)} <small>${K.esc(unit)}</small></div>
+      <div class="cn-kpi-s"><span>${per(l[0])}</span>${ch(mo, 'so tháng trước')} ${ch(yo, 'so cùng kỳ')}</div><div class="cn-kpi-src">${K.esc(s.source)}</div>`));
+  };
+  add('Sản lượng thép thanh, thép góc', 'steel_bar', 1, 'nghìn tấn', 1);
+  add('Sản lượng thép cán', 'steel_rolled', 1, 'nghìn tấn', 1);
+  add('Giá thép CB300 D10 Hòa Phát', 'cb300_hpg', 1, 'nghìn đ/kg', 2);
+  add('Vốn đầu tư thực hiện từ NSNN trong tháng', 'pub_inv', 1000, 'nghìn tỷ đồng', 1);
+  if (row.children.length) root.append(row);
+}
+
+/* ---------- 2.1 Sản lượng thép cán, thép thanh và thép góc (Cục Thống kê) ---------- */
+function outputChart(g) {
+  const a = S('steel_rolled'), b = S('steel_bar'); if (!a || !b) return;
+  const {bar, body} = K.card(g, {title: 'Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)', id: 'th-rb-21', src: srcOf([a, b]), last: per(a.pts.at(-1)[0]),
+    note: 'Số công nghiệp toàn ngành của Cục Thống kê, không phải số bán hàng VSA thành viên. Thép thanh, thép góc là một phần của thép cán. Chuỗi sản xuất–bán hàng–tồn kho theo VSA chưa dựng do chưa có số công bố dạng bảng.'});
+  let years = 3; const ma = mp(a), mb = mp(b);
+  const draw = () => {
+    const pts = cut(a.pts, years), dates = pts.map(p => p[0]), opt = K.baseOpts('nghìn tấn');
+    opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, ticks: {color: GOLD, font: {size: 11}, callback: v => v + '%'}};
+    opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]), label: x => x.dataset.yAxisID === 'y2' ? x.dataset.label + ': ' + K.pct(x.raw) : x.dataset.label + ': ' + K.nf(x.raw, 1) + ' nghìn tấn', footer: () => 'Nguồn: ' + srcOf([a, b])};
+    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: dates.map(perS), datasets: [
+      {label: 'Thép cán', data: dates.map(d => ma.get(d) ?? null), backgroundColor: NAVY, borderRadius: 2, yAxisID: 'y'},
+      {label: 'Thép thanh, thép góc', data: dates.map(d => mb.get(d) ?? null), backgroundColor: TEAL, borderRadius: 2, yAxisID: 'y'},
+      {type: 'line', label: 'Thép thanh, góc so cùng kỳ (%, trục phải)', data: dates.map(d => chg(mb, d, prevY)), borderColor: GOLD, backgroundColor: GOLD, pointRadius: 0, borderWidth: 1.6, yAxisID: 'y2', spanGaps: false}]}, options: opt});
+  };
+  K.seg(bar, RANGES.map(([y, t]) => [y, t]), years, y => { years = +y; draw(); });
+  K.csvBtn(bar, 'thep-san-luong-nso', K.seriesCsv ? () => csvOf(['steel_rolled', 'steel_bar']) : () => []);
+  draw();
+}
+
+function csvOf(keys) {
+  const ss = keys.map(S).filter(Boolean), dates = [...new Set(ss.flatMap(s => s.pts.map(p => p[0])))].sort(), ms = ss.map(mp);
+  return [['Kỳ', ...ss.map(s => `${s.name} (${s.unit})`)], ...dates.map(d => [d, ...ms.map(m => m.get(d) ?? '')]), [],
+    ['Nguồn', ...ss.map(s => s.source)], ['Nhóm sản phẩm', ...ss.map(s => s.category)], ['Phạm vi', ...ss.map(s => s.coverage)], ['Ngày thu thập', ...ss.map(s => s.pub)], ['Trạng thái', ...ss.map(s => s.status)]];
+}
+
+/* ---------- 2.3 Mùa vụ tiêu thụ thép xây dựng (bán hàng VSA theo tháng; thiếu thì dùng sản lượng NSO) ---------- */
+function seasonChart(g) {
+  const vs = R.meta?.vsa?.sales?.month || {}, useV = Object.keys(vs).length >= 20, nso = S('steel_bar');
+  if (!useV && !nso) return;
+  const get = useV ? p => vs[p]?.v : p => mp(nso).get(p);
+  const lastP = useV ? Object.keys(vs).sort().at(-1) : nso.pts.at(-1)[0], lastY = +lastP.slice(0, 4), ys = []; for (let y = lastY; y > lastY - 5; y--) ys.push(y);
+  const used = ys.filter(y => Array.from({length: 12}, (_, j) => get(y + '-' + String(j + 1).padStart(2, '0'))).some(v => v != null));
+  const title = useV ? 'Mùa vụ bán hàng thép xây dựng (nghìn tấn)' : 'Mùa vụ sản lượng thép thanh, thép góc (nghìn tấn)';
+  const {bar, body} = K.card(g, {title, id: 'th-rb-23', src: useV ? vsaFoot(['sales']) : nso.source, last: per(lastP),
+    note: (useV ? vsaNote + ' Mỗi đường một năm; tháng không có số để trống (năm 2025–2026 mới có vài tháng), không nối qua tháng thiếu.' : 'Sản lượng sản xuất (Cục Thống kê), chưa phải bán hàng.') + ' Năm hiện tại dừng ở tháng công bố gần nhất; bấm chú giải để ẩn/hiện từng năm.'});
+  const col = [NAVY, GOLD, TEAL, '#9aa3b2', '#c3c9d6'], w = [3.2, 1.8, 1.6, 1.4, 1.4];
+  const opt = K.baseOpts('nghìn tấn');
+  opt.plugins.tooltip.callbacks = {title: x => 'Tháng ' + x[0].label, label: x => 'Năm ' + x.dataset.label + ': ' + K.nf(x.raw, 1) + ' nghìn tấn', footer: () => 'Nguồn: ' + (useV ? 'VSA' : nso.source)};
+  K.mk(K.canvas(body, 320), {type: 'line', data: {labels: Array.from({length: 12}, (_, i) => 'T' + (i + 1)), datasets: used.map((y, i) => ({label: String(y),
+    data: Array.from({length: 12}, (_, j) => get(y + '-' + String(j + 1).padStart(2, '0')) ?? null), borderColor: col[ys.indexOf(y)], backgroundColor: col[ys.indexOf(y)], borderWidth: w[ys.indexOf(y)], pointRadius: 3, spanGaps: false, order: i}))}, options: opt});
+  K.csvBtn(bar, 'thep-xd-mua-vu', useV ? () => vsaCsv(['sales']) : () => csvOf(['steel_bar']));
+}
+
+/* ---------- 2.7 Giá thép xây dựng theo thương hiệu ---------- */
+const BRANDS = [['hpg', 'Hòa Phát', NAVY], ['vduc', 'Việt Đức', GOLD], ['vas', 'VAS', TEAL], ['pomina', 'Pomina', '#861C52'], ['kyoei', 'Kyoei', '#5b6bd6'],
+  ['viety', 'Việt Ý', '#5b8c2a'], ['vsing', 'Việt Sing', '#e07b39'], ['vjs', 'VJS', '#7a5af5'], ['tungho', 'Tung Ho', '#9aa3b2']];
+function brandChart(g) {
+  const first = S('cb300_hpg'); if (!first) return;
+  const {bar, body} = K.card(g, {title: 'Giá thép xây dựng theo thương hiệu (nghìn đ/kg)', id: 'th-rb-27', src: first.source, last: per(first.pts.at(-1)[0]),
+    note: 'Giá niêm yết cuối tháng theo từng thương hiệu (WiData). Nguồn không ghi đồng nhất khu vực, VAT và điều kiện giao hàng giữa thương hiệu; các thương hiệu cùng quy cách D10 (CB300) hoặc D6 (CB240). CB240 chỉ có Hòa Phát; CB400 chưa có số. Từ T7/2026 nhiều thương hiệu không đổi mức niêm yết; tháng không có điểm để trống, không nội suy.'});
+  let years = 3, prod = 'cb300';
+  const keysOf = p => p === 'cb240' ? [['hpg', 'Hòa Phát', NAVY]] : BRANDS.filter(b => S('cb300_' + b[0]));
+  const draw = () => {
+    const bs = keysOf(prod).filter(b => S(prod + '_' + b[0])), dates = cut(first.pts, years).map(p => p[0]);
+    const opt = K.baseOpts('nghìn đ/kg');
+    opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]), label: x => x.dataset.label + ': ' + K.nf(x.raw, 2) + ' nghìn đ/kg', footer: () => 'Nguồn: ' + first.source};
+    K.mk(K.canvas(body, 340), {type: 'line', data: {labels: dates.map(perS), datasets: bs.map(([k, n, c]) => { const m = mp(S(prod + '_' + k));
+      return {label: n, data: dates.map(d => m.get(d) ?? null), borderColor: c, backgroundColor: c, borderWidth: k === 'hpg' ? 3 : 1.6, pointRadius: 0, spanGaps: false}; })}, options: opt});
+  };
+  K.seg(bar, [['cb300', 'Thép thanh CB300'], ['cb240', 'Thép cuộn CB240']], prod, p => { prod = p; draw(); });
+  K.seg(bar, RANGES.map(([y, t]) => [y, t]), years, y => { years = +y; draw(); });
+  K.csvBtn(bar, 'thep-gia-thuong-hieu', () => csvOf(['cb300_' + 'hpg', ...BRANDS.slice(1).map(b => 'cb300_' + b[0]), 'cb240_hpg']));
+  draw();
+}
+
+/* ---------- 2.8 Giá thép xây dựng Việt Nam và Trung Quốc ---------- */
+function vsChina(g) {
+  const v = S('cb300_hpg'), c = S('cn_rebar'); if (!v || !c) return;
+  const {bar, body} = K.card(g, {title: 'Giá thép xây dựng Việt Nam và Trung Quốc', id: 'th-rb-28', src: srcOf([v, c]), last: per(c.pts.at(-1)[0]),
+    note: 'Việt Nam: thép thanh CB300 D10 Hòa Phát, giá niêm yết cuối tháng (nghìn đ/kg). Trung Quốc: rebar nội địa, giá cuối tháng (CNY/tấn), chưa ghi quy cách và điều kiện giao hàng. Chế độ giá tuyệt đối giữ đơn vị gốc trên hai trục, không quy đổi tiền tệ; chế độ chỉ số lấy tháng đầu của khoảng đang xem (cả hai chuỗi cùng có số) = 100.'});
+  let years = 0, mode = 'idx'; const mv = mp(v), mc = mp(c);
+  const draw = () => {
+    const dates = cut(v.pts, years).map(p => p[0]).filter(d => mc.has(d)), opt = K.baseOpts(mode === 'idx' ? 'Chỉ số (tháng đầu = 100)' : 'nghìn đ/kg');
+    const base = dates.find(d => mv.has(d) && mc.has(d)), bv = mv.get(base), bc = mc.get(base);
+    const dv = dates.map(d => mv.get(d) ?? null), dc = dates.map(d => mc.get(d) ?? null);
+    const cfg = mode === 'idx' ? [dv.map(x => x == null ? null : x / bv * 100), dc.map(x => x == null ? null : x / bc * 100)] : [dv, dc];
+    if (mode === 'abs') opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, title: {display: true, text: 'CNY/tấn', color: '#64748B', font: {size: 11}}, ticks: {color: TEAL, font: {size: 11}}};
+    opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]), label: x => mode === 'idx' ? x.dataset.label + ': ' + K.nf(x.raw, 1) : x.dataset.label + ': ' + K.nf(x.raw, 2) + (x.datasetIndex ? ' CNY/tấn' : ' nghìn đ/kg'),
+      footer: () => (mode === 'idx' ? 'Gốc: ' + per(base) + ' = 100 · ' : '') + 'Nguồn: ' + srcOf([v, c])};
+    K.mk(K.canvas(body, 340), {type: 'line', data: {labels: dates.map(perS), datasets: [
+      {label: 'Việt Nam · CB300 D10 Hòa Phát' + (mode === 'abs' ? ' (nghìn đ/kg)' : ''), data: cfg[0], borderColor: NAVY, backgroundColor: NAVY, borderWidth: 2.4, pointRadius: 0, yAxisID: 'y', spanGaps: false},
+      {label: 'Trung Quốc · rebar nội địa' + (mode === 'abs' ? ' (CNY/tấn, trục phải)' : ''), data: cfg[1], borderColor: TEAL, backgroundColor: TEAL, borderWidth: 2.4, pointRadius: 0, yAxisID: mode === 'abs' ? 'y2' : 'y', spanGaps: false}]}, options: opt});
+  };
+  K.seg(bar, [['idx', 'Chỉ số = 100'], ['abs', 'Giá tuyệt đối']], mode, m => { mode = m; draw(); });
+  K.seg(bar, [[1, '1N'], [3, '3N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
+  K.csvBtn(bar, 'thep-viet-nam-trung-quoc', () => csvOf(['cb300_hpg', 'cn_rebar']));
+  draw();
+}
+
+/* ---------- 2.9 Giá nguyên liệu đầu vào (small multiples) ---------- */
+function inputs(g) {
+  const items = [['iron_ore_wb', 'Quặng sắt 62% Fe CFR Trung Quốc', NAVY], ['coking_usd', 'Than luyện cốc premium low-vol FOB Úc', GOLD], ['hms_usd', 'Thép phế HMS 1/2 80:20 CFR Đông Á', TEAL], ['billet_usd', 'Phôi thép billet CFR Đông Nam Á', '#861C52']].filter(x => S(x[0]));
+  if (!items.length) return;
+  const ss = items.map(x => S(x[0]));
+  const {bar, body, c} = K.card(g, {title: 'Giá nguyên liệu đầu vào ngành thép', id: 'th-rb-29', wide: true, src: srcOf(ss), last: per(ss[0].pts.at(-1)[0]),
+    note: 'Mỗi nguyên liệu một trục giá riêng, chung trục thời gian, USD, đúng benchmark của nguồn; không gộp thành một chuỗi. Quặng sắt: giá bình quân tháng World Bank (USD/dmt); than luyện cốc, thép phế HMS, billet: bình quân tháng theo bảng giá (VietnamBiz), không phải giá ngày cuối tháng. Chuỗi kết thúc ở kỳ có số (billet, thép phế T11/2025; than luyện cốc T12/2025); T12/2024 chưa có số các chuỗi này. Chuỗi tháng nên không có trung bình trượt 30 ngày.'});
+  let years = 0, charts = [];
+  const wrap = K.el('div', 'rb-sm'); body.append(wrap);
+  const draw = () => {
+    charts.forEach(ch => ch.destroy()); charts = []; wrap.replaceChildren();
+    const all = [...new Set(ss.flatMap(s => s.pts.map(p => p[0])))].sort(), lastD = all.at(-1), from = years ? (+lastD.slice(0, 4) - years) + lastD.slice(4) : '', dates = all.filter(d => d > from);
+    items.forEach(([k, nm, col], i) => {
+      const s = ss[i], m = mp(s), l = s.pts.at(-1), mo = chg(m, l[0], prevM), yo = chg(m, l[0], prevY);
+      const ch = (x, t) => K.fin(x) ? `<b class="${x >= 0 ? 'up' : 'dn'}">${K.pct(x)}</b> ${t}` : '';
+      const cell = K.el('div', 'rb-sm-c', `<div class="rb-sm-h"><div><b>${K.esc(nm)}</b><small>${K.esc(s.unit)}</small></div><div class="rb-sm-v">${K.nf(l[1], 0)} <small>${per(l[0])}</small><span class="rb-sm-d">${ch(mo, 'MoM')} · ${ch(yo, 'YoY')}</span></div></div>`);
+      const w = K.el('div', 'cn-cv'); w.style.height = '190px'; const cv = document.createElement('canvas'); w.append(cv); cell.append(w); wrap.append(cell);
+      const opt = K.baseOpts(''); opt.plugins.legend.display = false;
+      opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]), label: x => nm + ': ' + K.nf(x.raw, 1) + ' ' + s.unit, footer: () => 'Nguồn: ' + s.source};
+      charts.push(K.mk(cv, {type: 'line', data: {labels: dates.map(perS), datasets: [{label: nm, data: dates.map(d => m.get(d) ?? null), borderColor: col, backgroundColor: col, borderWidth: 2, pointRadius: 0, spanGaps: false}]}, options: opt}));
+    });
+  };
+  K.seg(bar, [[1, '1N'], [3, '3N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
+  K.csvBtn(bar, 'thep-nguyen-lieu', () => csvOf(items.map(x => x[0])));
+  draw();
+}
+
+/* ---------- 2.10 Vốn đầu tư thực hiện từ NSNN ---------- */
+function publicInv(g) {
+  const s = S('pub_inv'), yo = S('pub_inv_yoy'); if (!s || !yo) return;
+  const {bar, body} = K.card(g, {title: 'Vốn đầu tư thực hiện từ ngân sách nhà nước (nghìn tỷ đồng)', id: 'th-rb-210', wide: true, src: s.source, last: per(s.pts.at(-1)[0]),
+    note: 'Vốn đầu tư thực hiện từ NSNN của Cục Thống kê, không phải số giải ngân đầu tư công của Bộ Tài chính; hai chỉ tiêu không nối thành một chuỗi (chưa dựng chuỗi giải ngân Bộ Tài chính). Chế độ lũy kế cộng dồn các tháng trong năm, chỉ tính khi đủ số từ tháng 1; tăng trưởng lũy kế so cùng kỳ chỉ tính khi cả hai năm đủ số.'});
+  let years = 5, mode = 'm'; const m = mp(s), my = mp(yo);
+  const months = s.pts.map(p => p[0]);
+  const cum = new Map(); { const acc = {}; months.forEach(d => { const y = d.slice(0, 4), n = +d.slice(5, 7); acc[y] = acc[y] || {s: 0, n: 0};
+    if (acc[y].n === n - 1) { acc[y].s += m.get(d); acc[y].n = n; cum.set(d, acc[y].s); } else acc[y].n = -99; }); }
+  const draw = () => {
+    const dates = cut(s.pts, years).map(p => p[0]), val = d => mode === 'm' ? m.get(d) : cum.get(d);
+    const yoy = d => mode === 'm' ? (my.get(d) ?? null) : (K.fin(cum.get(d)) && K.fin(cum.get(prevY(d))) && cum.get(prevY(d)) ? (cum.get(d) / cum.get(prevY(d)) - 1) * 100 : null);
+    const opt = K.baseOpts('nghìn tỷ đồng'); opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, ticks: {color: GOLD, font: {size: 11}, callback: v => v + '%'}};
+    opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]) + (mode === 'c' ? ' · lũy kế từ T1' : ''), label: x => x.datasetIndex ? 'So cùng kỳ: ' + K.pct(x.raw) : K.nf(x.raw, 1) + ' nghìn tỷ đồng', footer: () => 'Nguồn: ' + s.source};
+    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: dates.map(perS), datasets: [
+      {label: mode === 'm' ? 'Vốn thực hiện trong tháng' : 'Vốn thực hiện lũy kế từ đầu năm', data: dates.map(d => { const x = val(d); return K.fin(x) ? x / 1000 : null; }), backgroundColor: NAVY, borderRadius: 2, yAxisID: 'y'},
+      {type: 'line', label: 'So cùng kỳ (%, trục phải)', data: dates.map(yoy), borderColor: GOLD, backgroundColor: GOLD, pointRadius: 0, borderWidth: 1.6, yAxisID: 'y2', spanGaps: false}]}, options: opt});
+  };
+  K.seg(bar, [['m', 'Trong tháng'], ['c', 'Lũy kế từ đầu năm']], mode, x => { mode = x; draw(); });
+  K.seg(bar, [[3, '3N'], [5, '5N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
+  K.csvBtn(bar, 'thep-von-nsnn', () => csvOf(['pub_inv', 'pub_inv_yoy']));
+  draw();
+}
+
+/* ---------- Thị phần bán hàng thép xây dựng 9T/2026 (VSA, một kỳ lũy kế) ---------- */
+function shareChartSnapshot(g) {
+  const sh = R.meta?.share; if (!sh?.rows?.length) return;
+  const {bar, body} = K.card(g, {title: 'Thị phần bán hàng thép xây dựng theo doanh nghiệp (%)', id: 'th-rb-213', wide: true, src: sh.source, last: sh.period,
+    note: sh.coverage + '. Chỉ có một kỳ lũy kế, chưa có chuỗi theo thời gian nên chưa vẽ diễn biến thị phần; không áp cơ cấu kỳ này cho kỳ khác. Hòa Phát và VNSTEEL: sản lượng làm tròn theo bài báo (hơn 4,07 và hơn 1,42 triệu tấn).'});
+  const rows = sh.rows, opt = K.baseOpts('%'); opt.indexAxis = 'y'; opt.plugins.legend.display = false;
+  opt.scales.x = {grid: {color: '#EEF0F6'}, ticks: {color: '#64748B', font: {size: 11}, callback: v => v + '%'}}; delete opt.scales.y.title;
+  opt.scales.y = {grid: {display: false}, ticks: {color: '#1b2030', font: {size: 12}}};
+  opt.plugins.tooltip.callbacks = {label: x => K.nf(x.raw, 2) + '% · ' + K.nf(rows[x.dataIndex][2], 0) + ' nghìn tấn', footer: () => 'Nguồn: ' + sh.source};
+  K.mk(K.canvas(body, 230), {type: 'bar', data: {labels: rows.map(r => r[0]), datasets: [{data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[0] === 'Hòa Phát' ? NAVY : TEAL), borderRadius: 3}]}, options: opt});
+  K.csvBtn(bar, 'thep-thi-phan-9t2026', () => [['Doanh nghiệp', 'Thị phần (%)', 'Bán hàng (nghìn tấn)'], ...rows, [], ['Kỳ', sh.period], ['Nguồn', sh.source], ['URL', sh.url], ['Ngày đăng', sh.pub]]);
+}
+
+/* ---------- VSA: sản xuất, bán hàng, cơ cấu tiêu thụ (năm, 9 tháng, quý, tháng) ---------- */
+const VY = ['2020', '2021', '2022', '2023', '2024', '2025'], V9 = ['2023-9M', '2024-9M', '2025-9M', '2026-9M'];
+const VQ = ['2023-Q4', '2024-Q1', '2024-Q2', '2024-Q3', '2024-Q4', '2025-Q1', '2025-Q2', '2025-Q3', '2025-Q4', '2026-Q1'];
+const VM = (() => { const a = []; for (let y = 2023; y <= 2026; y++) for (let m = 1; m <= 12; m++) { const k = y + '-' + String(m).padStart(2, '0'); if (k <= '2026-03') a.push(k); } return a; })();
+const MODES = {y: ['year', VY, 'Năm'], ytd: ['ytd', V9, '9 tháng'], qt: ['quarter', VQ, 'Quý'], m: ['month', VM, 'Tháng']};
+const vsaPts = (key, mode) => (R.meta?.vsa?.[key]?.[MODES[mode][0]]) || {};
+const vLab = (p, mode) => mode === 'y' ? p : mode === 'ytd' ? '9T/' + p.slice(2, 4) : mode === 'qt' ? p.slice(5) + '/' + p.slice(2, 4) : 'T' + (+p.slice(5)) + '/' + p.slice(2, 4);
+const prevP = (p, mode) => mode === 'y' ? String(+p - 1) : (+p.slice(0, 4) - 1) + p.slice(4);
+const mainScope = o => /^VSA tổng hợp/.test(o?.sc || '');
+const alphaBars = (arr, col) => arr.map(o => o && !mainScope(o) ? col + '88' : col);
+const vsaFoot = keys => [...new Set(keys.flatMap(k => Object.keys(MODES).flatMap(m => Object.values(vsaPts(k, m)).map(o => o.src))))].join(' · ');
+const vsaNote = 'Số VSA qua VietnamBiz, báo cáo thị trường nội địa 2025 (Chính phủ) và báo chí. Phạm vi khác nhau theo kỳ: 2020 thành viên VSA; 2021–2022 thống kê thị trường theo báo cáo; 2023 trở đi chủ yếu VSA tổng hợp (chưa xác nhận thành viên hay toàn ngành); 9T/2026 theo bảng doanh nghiệp VSA; Q1/2026 thành viên VSA. Cột nhạt = phạm vi khác "VSA tổng hợp"; các kỳ khác phạm vi không nối thành chuỗi và không tính tăng trưởng với nhau. Kỳ không có số để trống, không nội suy; tháng và quý chưa liên tục.';
+function vsaCsv(keys) {
+  const NM = {prod: 'Sản xuất', sales: 'Bán hàng', dom: 'Nội địa', exp: 'Xuất khẩu'}, out = [['Chỉ tiêu', 'Tần suất', 'Kỳ', 'Giá trị (nghìn tấn)', 'Phạm vi', 'Nguồn', 'URL', 'Ngày đăng', 'Cách tính']];
+  keys.forEach(k => Object.entries(MODES).forEach(([m, [f]]) => Object.entries(R.meta.vsa[k]?.[f] || {}).sort().forEach(([p, o]) => out.push([NM[k], f, p, o.v, o.sc, o.src, o.url, o.pub, o.st]))));
+  return out;
+}
+const modeSeg = (bar, mode, cb) => K.seg(bar, Object.entries(MODES).map(([k, v]) => [k, v[2]]), mode, m => cb(m));
+const modeTitle = (m, p) => m === 'y' ? 'Năm ' + p : m === 'ytd' ? '9 tháng đầu năm ' + p.slice(0, 4) : m === 'qt' ? 'Quý ' + p.slice(5) + '/' + p.slice(0, 4) : per(p);
+const vsaXAxis = opt => { opt.scales.x.ticks.autoSkip = true; opt.scales.x.ticks.maxRotation = 0; };
+function vsaChart(g) {
+  const P = R.meta?.vsa; if (!P?.prod?.year || !P?.sales?.year) return;
+  const {bar, body} = K.card(g, {title: 'Sản lượng sản xuất và bán hàng thép xây dựng (nghìn tấn)', id: 'th-rb-21v', src: vsaFoot(['prod', 'sales']), last: 'T3/2026', note: vsaNote});
+  let mode = 'y';
+  const draw = () => {
+    const per_ = MODES[mode][1], pp = vsaPts('prod', mode), ss = vsaPts('sales', mode), opt = K.baseOpts('nghìn tấn'); vsaXAxis(opt);
+    const yoy = per_.map(p => { const a = ss[p], b = ss[prevP(p, mode)]; return a && b && a.sc === b.sc ? (a.v / b.v - 1) * 100 : null; });
+    opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, ticks: {color: GOLD, font: {size: 11}, callback: v => v + '%'}};
+    opt.plugins.tooltip.callbacks = {title: x => modeTitle(mode, per_[x[0].dataIndex]), label: x => x.datasetIndex === 2 ? 'Bán hàng so cùng kỳ (cùng phạm vi): ' + K.pct(x.raw) : x.dataset.label + ': ' + K.nf(x.raw, 0) + ' nghìn tấn',
+      afterBody: x => { const o = (x[0].datasetIndex === 0 ? pp : ss)[per_[x[0].dataIndex]]; return o ? ['Phạm vi: ' + o.sc, 'Nguồn: ' + o.src] : []; }};
+    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: per_.map(p => vLab(p, mode)), datasets: [
+      {label: 'Sản xuất', data: per_.map(p => pp[p]?.v ?? null), backgroundColor: alphaBars(per_.map(p => pp[p]), NAVY), borderRadius: 2, yAxisID: 'y'},
+      {label: 'Bán hàng', data: per_.map(p => ss[p]?.v ?? null), backgroundColor: alphaBars(per_.map(p => ss[p]), TEAL), borderRadius: 2, yAxisID: 'y'},
+      {type: 'line', label: 'Bán hàng so cùng kỳ (%, trục phải)', data: yoy, borderColor: GOLD, backgroundColor: GOLD, pointRadius: 3, borderWidth: 1.6, yAxisID: 'y2', spanGaps: false}]}, options: opt});
+  };
+  modeSeg(bar, mode, m => { mode = m; draw(); });
+  K.csvBtn(bar, 'thep-xd-vsa-san-xuat-ban-hang', () => vsaCsv(['prod', 'sales', 'dom', 'exp']));
+  draw();
+}
+function mixChart(g) {
+  const P = R.meta?.vsa; if (!P?.dom?.year || !P?.exp?.year) return;
+  const {bar, body} = K.card(g, {title: 'Cơ cấu tiêu thụ thép xây dựng: nội địa và xuất khẩu (nghìn tấn)', id: 'th-rb-22', src: vsaFoot(['dom', 'exp']), last: 'T3/2026',
+    note: vsaNote + ' Nội địa = bán hàng trừ xuất khẩu trong cùng bảng nguồn; tỷ trọng xuất khẩu = xuất khẩu / (nội địa + xuất khẩu). 9T/2026 chưa có số nội địa và xuất khẩu.'});
+  let mode = 'y';
+  const draw = () => {
+    const per_ = MODES[mode][1], dm = vsaPts('dom', mode), ex = vsaPts('exp', mode), opt = K.baseOpts('nghìn tấn'); vsaXAxis(opt);
+    const sh = per_.map(p => dm[p] && ex[p] ? ex[p].v / (dm[p].v + ex[p].v) * 100 : null);
+    opt.scales.x.stacked = true; opt.scales.y.stacked = true;
+    opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, min: 0, ticks: {color: GOLD, font: {size: 11}, callback: v => v + '%'}};
+    opt.plugins.tooltip.callbacks = {title: x => modeTitle(mode, per_[x[0].dataIndex]), label: x => x.datasetIndex === 2 ? 'Tỷ trọng xuất khẩu: ' + K.nf(x.raw, 1) + '%' : x.dataset.label + ': ' + K.nf(x.raw, 0) + ' nghìn tấn',
+      afterBody: x => { const o = dm[per_[x[0].dataIndex]]; return o ? ['Phạm vi: ' + o.sc] : []; }};
+    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: per_.map(p => vLab(p, mode)), datasets: [
+      {label: 'Bán hàng nội địa', data: per_.map(p => dm[p]?.v ?? null), backgroundColor: alphaBars(per_.map(p => dm[p]), NAVY), yAxisID: 'y', stack: 's'},
+      {label: 'Xuất khẩu', data: per_.map(p => ex[p]?.v ?? null), backgroundColor: alphaBars(per_.map(p => ex[p]), TEAL), yAxisID: 'y', stack: 's'},
+      {type: 'line', label: 'Tỷ trọng xuất khẩu (%, trục phải)', data: sh, borderColor: GOLD, backgroundColor: GOLD, pointRadius: 3, borderWidth: 1.6, yAxisID: 'y2', spanGaps: false}]}, options: opt});
+  };
+  modeSeg(bar, mode, m => { mode = m; draw(); });
+  K.csvBtn(bar, 'thep-xd-vsa-co-cau-tieu-thu', () => vsaCsv(['dom', 'exp']));
+  draw();
+}
+function gapChart(g) {
+  const P = R.meta?.vsa; if (!P?.prod?.year || !P?.sales?.year) return;
+  const {bar, body} = K.card(g, {title: 'Chênh lệch sản xuất và bán hàng thép xây dựng (nghìn tấn)', id: 'th-rb-25', src: vsaFoot(['prod', 'sales']), last: 'T3/2026',
+    note: vsaNote + ' Chênh lệch = sản xuất − bán hàng cùng kỳ, cùng phạm vi; không phải tồn kho. Dương: sản xuất lớn hơn bán hàng. Đường trung bình trượt 3 kỳ chỉ ở chế độ Tháng/Quý, tính khi đủ 3 kỳ liên tiếp.'});
+  let mode = 'y';
+  const draw = () => {
+    const per_ = MODES[mode][1], pp = vsaPts('prod', mode), ss = vsaPts('sales', mode), opt = K.baseOpts('nghìn tấn'); vsaXAxis(opt);
+    const d = per_.map(p => pp[p] && ss[p] && pp[p].sc === ss[p].sc ? pp[p].v - ss[p].v : null);
+    const ma = per_.map((_, i) => i >= 2 && d[i] != null && d[i - 1] != null && d[i - 2] != null && (mode === 'qt' || mode === 'm') ? (d[i] + d[i - 1] + d[i - 2]) / 3 : null);
+    opt.plugins.tooltip.callbacks = {title: x => modeTitle(mode, per_[x[0].dataIndex]), label: x => (x.datasetIndex ? 'Trung bình trượt 3 kỳ: ' : 'Sản xuất − bán hàng: ') + K.nf(x.raw, 0) + ' nghìn tấn', afterBody: x => { const o = pp[per_[x[0].dataIndex]]; return o ? ['Phạm vi: ' + o.sc] : []; }};
+    const ds = [{label: 'Sản xuất − bán hàng', data: d, backgroundColor: d.map(x => x == null || x >= 0 ? NAVY : '#d1495b'), borderRadius: 2}];
+    if (ma.some(x => x != null)) ds.push({type: 'line', label: 'Trung bình trượt 3 kỳ', data: ma, borderColor: GOLD, backgroundColor: GOLD, pointRadius: 2, borderWidth: 1.6, spanGaps: false});
+    K.mk(K.canvas(body, 300), {type: 'bar', data: {labels: per_.map(p => vLab(p, mode)), datasets: ds}, options: opt});
+  };
+  modeSeg(bar, mode, m => { mode = m; draw(); });
+  K.csvBtn(bar, 'thep-xd-chenh-lech-sx-bh', () => { const rows = [['Tần suất', 'Kỳ', 'Sản xuất', 'Bán hàng', 'Chênh lệch (nghìn tấn)', 'Phạm vi']];
+    Object.entries(MODES).forEach(([m, [f, pl]]) => pl.forEach(p => { const a = vsaPts('prod', m)[p], b = vsaPts('sales', m)[p]; if (a && b && a.sc === b.sc) rows.push([f, p, a.v, b.v, a.v - b.v, a.sc]); })); return rows; });
+  draw();
+}
+function shareChart(g) {
+  const SH = R.meta?.shares; if (!SH) return;
+  const order = ['2023', '2025-01', '2025-11M', '2026-9M'].filter(p => SH[p]); if (!order.length) return;
+  const NAMES = ['Hòa Phát', 'VNSTEEL', 'Vina Kyoei', 'Việt Đức', 'Việt Ý', 'Formosa', 'Posco Yamato Vina'], COL = {'Posco Yamato Vina': '#7a5af5', 'Hòa Phát': NAVY, 'VNSTEEL': TEAL, 'Vina Kyoei': GOLD, 'Việt Đức': '#861C52', 'Việt Ý': '#5b8c2a', 'Formosa': '#e07b39', 'Khác': '#c3c9d6'};
+  const lab = p => p === '2023' ? 'Năm 2023' : p === '2025-01' ? 'Tháng 1/2025' : p === '2025-11M' ? '11T/2025 (lũy kế)' : '9T/2026 (lũy kế)';
+  const {bar, body} = K.card(g, {title: 'Thị phần bán hàng thép xây dựng theo doanh nghiệp (%)', id: 'th-rb-213', wide: true, src: [...new Set(order.map(p => SH[p].src))].join(' · '), last: '9T/2026',
+    note: 'Thị phần VSA tại bốn kỳ có số (năm 2023, tháng 1/2025, 11 tháng 2025, 9 tháng 2026), mỗi cột là một kỳ riêng; chưa có chuỗi liên tục nên chưa vẽ diễn biến và không áp cơ cấu kỳ này cho kỳ khác. Pháp nhân/hợp nhất chưa xác nhận. "Khác" là số VSA công bố khi có, nếu không thì bằng 100% trừ các doanh nghiệp công bố. Doanh nghiệp không có số ở kỳ nào thì không có phần ở kỳ đó (Pomina, VAS chưa có số).'});
+  const opt = K.baseOpts('%'); opt.scales.x.stacked = true; opt.scales.y.stacked = true; opt.scales.y.max = 100; opt.scales.y.ticks.callback = v => v + '%';
+  const val = (p, n) => { const r = SH[p].rows; if (n === 'Khác') return r['Khác'] ?? Math.max(0, 100 - Object.values(r).reduce((s, v) => s + v, 0)); return r[n] ?? null; };
+  opt.plugins.tooltip.callbacks = {title: x => lab(order[x[0].dataIndex]), label: x => x.dataset.label + ': ' + K.nf(x.raw, 2) + '%', footer: x => 'Phạm vi: ' + SH[order[x[0].dataIndex]].sc};
+  K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: order.map(lab), datasets: [...NAMES, 'Khác'].map(n => ({label: n, data: order.map(p => val(p, n)), backgroundColor: COL[n], stack: 's'}))}, options: opt});
+  K.csvBtn(bar, 'thep-xd-thi-phan', () => [['Kỳ', 'Doanh nghiệp', 'Thị phần (%)', 'Phạm vi', 'Nguồn', 'URL', 'Ngày đăng'], ...order.flatMap(p => Object.entries(SH[p].rows).map(([n, v]) => [p, n, v, SH[p].sc, SH[p].src, SH[p].url, SH[p].pub]))]);
+}
+
+function build(host) {
+  if (host.dataset.built) return;
+  K = window.SteelChina?.kit; R = window.STEEL_REBAR; if (!K || !R || !window.Chart) return;
+  host.dataset.built = '1';
+  const root = K.el('div', 'cn-wrap rb-wrap'); host.append(root);
+  kpis(root);
+  let g = K.section(root, 'rb-sx', '01', 'Sản xuất'); vsaChart(g); mixChart(g); outputChart(g); gapChart(g); seasonChart(g); K.drop(g);
+  g = K.section(root, 'rb-gia', '02', 'Giá bán thép xây dựng'); brandChart(g); vsChina(g); K.drop(g);
+  g = K.section(root, 'rb-nl', '03', 'Nguyên liệu sản xuất'); inputs(g); K.drop(g);
+  g = K.section(root, 'rb-cau', '04', 'Nhu cầu xây dựng'); publicInv(g); K.drop(g);
+  g = K.section(root, 'rb-tp', '05', 'Thị phần và doanh nghiệp'); shareChart(g); K.drop(g);
+  root.querySelectorAll('.cn-grid').forEach(gr => { const n = [...gr.children].filter(c => !c.matches('.cn-wide')).length; if (n % 2) [...gr.children].reverse().find(c => !c.matches('.cn-wide'))?.classList.add('cn-wide'); });
+  if (R.meta?.hidden?.length) { const n = K.el('div', 'pw-src cn-src rb-hidden', 'Chưa hiển thị (chưa có số công bố đủ chuẩn): ' + R.meta.hidden.map(K.esc).join('; ') + '.'); n.dataset.tidied = n.innerHTML; root.append(n); }
+}
+window.SteelRebar = {build};
+})();
