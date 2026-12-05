@@ -107,7 +107,8 @@
     // Bộ chọn Số kỳ nằm cùng hàng và dính cùng hàng tab con (04/12/2026): sticky + margin âm để chồng lên đúng hàng tab.
     const cs = getComputedStyle(nav), Hn = nav.offsetHeight, Ht = tools.offsetHeight, Mb = parseFloat(cs.marginBottom) || 0, off = (Hn - Ht) / 2;
     tools.classList.add('cl-sticky');
-    tools.style.top = Math.round((parseFloat(cs.top) || 0) + off) + 'px';
+    const navTop = nav.style.top;   // nav dính theo --geography-top (calc): bộ chọn Số kỳ bám cùng công thức để không lệch hàng khi biến đổi giá trị
+    tools.style.top = navTop.includes('var(') ? `calc(${navTop} + ${Math.round(off)}px)` : Math.round((parseFloat(cs.top) || 0) + off) + 'px';
     tools.style.setProperty('margin-top', Math.round(off - Hn - Mb) + 'px', 'important');
     tools.style.setProperty('margin-bottom', Math.round(off + Mb) + 'px', 'important');
     const pr = (reserve(nav) + 16) + 'px';

@@ -394,7 +394,8 @@ function build() {
   select(s0 === 'transmission' ? 'map' : (s0 || 'map'), false);
   if (s0 === 'transmission') fin?.open('companies', false);
   if (s0 === 'tech') setTimeout(() => document.getElementById('ov-tech')?.scrollIntoView({block: 'start'}), 1500);  // link cũ ?ov=tech
-  const setTop = () => { const t = document.querySelector('.majortabs'); const cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+  // Dính DƯỚI cả thanh tiêu đề lẫn thanh tab chính (--geography-top do research-layout.js tính, tự cập nhật khi đổi kích thước). Trước đây chỉ cộng chiều cao tab chính nên hàng tab con nằm khuất sau thanh tiêu đề (05/12/2026).
+  const setTop = () => { nav.style.top = innerWidth > 700 ? 'calc(var(--geography-top, 0px) + 8px)' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   document.documentElement.dataset.ovReady = '1';
 }
@@ -439,7 +440,8 @@ function finTab() {
   // Mở tab lớn lần đầu: dựng chart khi pane đã hiện (để đo đúng chiều rộng).
   new MutationObserver(() => { if (!mp.hidden) { run(cur); refit(P2[cur]); window.dispatchEvent(new Event('pv:toc')); } }).observe(mp, {attributes: true, attributeFilter: ['hidden', 'class']});
   addEventListener('popstate', () => { if (location.hash === '#mt14') show(new URL(location.href).searchParams.get('fin') || 'fin', false); });
-  const setTop = () => { const t = document.querySelector('.majortabs'); const cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+  // Dính DƯỚI cả thanh tiêu đề lẫn thanh tab chính (--geography-top do research-layout.js tính, tự cập nhật khi đổi kích thước). Trước đây chỉ cộng chiều cao tab chính nên hàng tab con nằm khuất sau thanh tiêu đề (05/12/2026).
+  const setTop = () => { nav.style.top = innerWidth > 700 ? 'calc(var(--geography-top, 0px) + 8px)' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   show(new URL(location.href).searchParams.get('fin') || 'fin', false);
   // Link cũ Bức tranh ngành › Tài chính ngành (?section=finance#mt2).

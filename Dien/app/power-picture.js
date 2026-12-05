@@ -751,7 +751,8 @@ function build() {
   if (s0 === 'pulse') { history.replaceState(null, '', location.pathname + '?ov=map#mt1'); window.showMajorTab?.('mt1'); }
   select(s0 && s0 !== 'pulse' ? s0 : 'system', false);
   // Thanh sub-tab dính ngay dưới thanh tab chính (thanh tab chính chỉ dính ở desktop).
-  const setTop = () => { const t = document.querySelector('.majortabs'); const cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+  // Dính DƯỚI cả thanh tiêu đề lẫn thanh tab chính (--geography-top do research-layout.js tính, tự cập nhật khi đổi kích thước). Trước đây chỉ cộng chiều cao tab chính nên hàng tab con nằm khuất sau thanh tiêu đề (05/12/2026).
+  const setTop = () => { nav.style.top = innerWidth > 700 ? 'calc(var(--geography-top, 0px) + 8px)' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   document.documentElement.dataset.ppReady = '1';
 }
