@@ -1,23 +1,10 @@
 /* BĐS KCN · Tài chính ngành › 01: khối 'kpi' (4 ô số) và khối 'a' (Nguồn lợi nhuận). 05/12/2026.
    Đăng ký vào window.KcnFinBlocks (kcn-finance.js dựng theo order). Chỉ mô tả dữ liệu: không nhận định, không chấm điểm.
-   Số: window.KCN_FIN (BCTC quý VNDirect finfo) qua engine IndustryFin (ctx.E). Doanh thu theo mảng CHƯA có số trong repo: khối A chỉ
-   liệt kê tên mảng và trang thuyết minh (chép từ data/kcn/company-policy.json, kiểm 26/11/2026), không bịa số. */
+   Số: window.KCN_FIN (BCTC quý VNDirect finfo) qua engine IndustryFin (ctx.E); doanh thu, giá vốn, lợi nhuận gộp theo mảng từ
+   window.KCN_SEG (data/kcn/segments.js, dựng bằng scripts/build_kcn_segments.py từ file thuyết minh BCTC 05/12/2026): chỉ dùng kỳ có
+   tổng các dòng khớp doanh thu thuần; mã không có số theo mảng không được gộp vào mảng nào. */
 (() => {
 'use strict';
-const POLICY_CHECKED = '26/11/2026';
-// Mảng kinh doanh trong BCTC kiểm toán (data/kcn/company-policy.json › segments). n = [] nghĩa là BCTC không lập báo cáo bộ phận.
-const SEG = {
-  KBC: {n: [], note: 'Thuyết minh 4.27, trang 20: chỉ một bộ phận (bất động sản và dịch vụ tiện ích liên quan), không trình bày theo bộ phận'},
-  IDC: {n: ['Hoạt động kinh doanh khu công nghiệp', 'Hoạt động kinh doanh điện', 'Hoạt động xây lắp', 'Hoạt động thu phí đường bộ', 'Hoạt động kinh doanh bất động sản', 'Các hoạt động còn lại'], gp: true, p: '2024', ref: 'Thuyết minh 42 Thông tin theo bộ phận, trang 57-58'},
-  SZC: {n: ['Cho thuê đất khu công nghiệp và hoạt động khác', 'Golf và nhà hàng', 'Thu phí'], gp: false, p: '2025', ref: 'Thuyết minh 7 Báo cáo bộ phận, trang 46'},
-  SIP: {n: ['Cho thuê lại đất và cung cấp tiện ích khu công nghiệp', 'Khác'], gp: false, p: '2025', ref: 'Thuyết minh 36 Thông tin theo bộ phận, trang 55-56'},
-  LHG: {n: [], note: 'Thuyết minh 9.3, trang 45: không trình bày báo cáo bộ phận (BCTC riêng)'},
-  NTC: {n: [], note: 'Thuyết minh 2.27, trang 19: không lập báo cáo bộ phận; doanh thu và giá vốn nằm ở thuyết minh 24, 25 (BCTC riêng)'},
-  D2D: {n: ['Cho thuê đất và hạ tầng khu công nghiệp', 'Kinh doanh bất động sản', 'Các lĩnh vực khác'], gp: false, p: '2025', ref: 'Thuyết minh 6 Báo cáo bộ phận, trang 41-43'},
-  TIP: {n: [], note: 'Thuyết minh 2.27, trang 20: không lập báo cáo bộ phận; doanh thu và giá vốn nằm ở thuyết minh 24, 25'},
-  BCM: {n: ['Bất động sản và bất động sản đầu tư', 'Xây dựng', 'Thương mại', 'Sản xuất', 'Khác'], gp: false, p: '2025', ref: 'Phụ lục 07, trang 85-86'},
-  VGC: {n: ['Bất động sản và xây dựng', 'Kính, gương', 'Sứ, sen vòi, phụ kiện', 'Gạch ốp lát', 'Gạch, ngói đất sét nung', 'Khác'], gp: false, p: '2025', ref: 'Thuyết minh 34, trang 53-54'}
-};
 const SEPARATE = ['LHG', 'NTC', 'D2D'];
 
 window.KcnFinBlocks = window.KcnFinBlocks || [];
@@ -120,34 +107,97 @@ function install(ctx) {
     }
     ctx.renders.push(draw1);
 
-    // Chart phải: doanh thu theo mảng chưa có số, dựng ở trạng thái thu gọn
-    const c2 = ctx.card('kcn-fin-a-seg', 'Doanh thu theo mảng kinh doanh (chưa có số theo mảng)', 'Cột chồng 1 lần / phân bổ / nhà xưởng, kho / điện nước, dịch vụ / khác / chưa phân loại chưa dựng được · mở để xem phần đã có');
-    const det = el('details', 'pf-a-det');
-    det.innerHTML = '<summary class="pf-sum"></summary><div class="pf-a-body"></div>';
-    c2.host.append(det);
+    // Chart phải: doanh thu, giá vốn, lợi nhuận gộp theo mảng (data/kcn/segments.js, dựng từ file BCTC thuyết minh 05/12/2026)
+    const SD = window.KCN_SEG || {cats: [], rev_cost: [], balances: []};
+    const CATS = SD.cats.filter(c => c.id !== 'adj'), CATID = c => c === 'adj' ? 'other' : c;
+    const FAMLAB = k => k[0] === 'Y' ? `Năm ${k.slice(1)}` : k.startsWith('9M') ? `9T/${k.slice(2)}` : k.startsWith('6M') ? `6T/${k.slice(2)}` : `Quý ${k.slice(-1)}/${k.slice(1, 5)}`;
+    const famRank = k => (k[0] === 'Y' ? 0 : k[0] === '9' ? 1 : k[0] === '6' ? 2 : 3) * 10000 - Number(k.match(/\d{4}/)[0]);
+    const SS = {fam: null, metric: 'rev', view: 'abs'};
+    const c2 = ctx.card('kcn-fin-a-seg', 'Doanh thu, giá vốn, lợi nhuận gộp theo mảng kinh doanh (tỷ đồng)', 'Số theo thuyết minh doanh thu, giá vốn của BCTC · mỗi kỳ chỉ dùng khi tổng các dòng khớp doanh thu thuần · mã không có số theo mảng không được gộp vào mảng nào');
+    const segBody = el('div', 'pf-seg-body');
+    c2.host.append(segBody);
+    const sumCat = items => { const o = {}; (items || []).forEach(i => { if (i.add) { const c = CATID(i.cat); o[c] = (o[c] || 0) + i.v; } }); return o; };
+    const rowOf = (t, fam) => SD.rev_cost.find(r => r.t === t && r.key === fam && r.rev_status === 'ok');
+    const famsFor = st => [...new Set(SD.rev_cost.filter(r => st.includes(r.t) && r.rev_status === 'ok').map(r => r.key))].sort((a, b) => famRank(a) - famRank(b));
+    const aggRow = r => ({rev: sumCat(r.rev), cogs: sumCat(r.cogs), revT: r.rev_total, cogsOk: r.cogs_status === 'ok' && r.cogs.length > 0, cogsT: r.cogs_total});
+    // Tỷ trọng LN gộp từ tài sản KCN đang khai thác = (đất + nhà xưởng + điện nước, dịch vụ KCN) ÷ tổng LN gộp, trên mã có giá vốn đã đối chiếu tổng
+    const kcnShare = (st, fam) => {
+        const rows = st.map(t => { const r = rowOf(t, fam); return r ? {t, a: aggRow(r)} : null; }).filter(x => x && x.a.cogsOk);
+        if (!rows.length) return null;
+        let kcn = 0, tot = 0; const part = {land: 0, factory: 0, util: 0};
+        rows.forEach(x => { tot += x.a.revT - x.a.cogsT; ['land', 'factory', 'util'].forEach(c => { const g = (x.a.rev[c] || 0) - (x.a.cogs[c] || 0); kcn += g; part[c] += g; }); });
+        return {n: rows.length, tickers: rows.map(x => x.t), kcn, tot, part, r: tot > 0 ? kcn / tot : null};
+    };
     function draw2() {
-      const mode = S.mode, st = sel(), i = idxOf(mode), k = kOf(mode), pv = E.per('revenue', st, mode);
-      const rec = st.filter(t => i >= 0 && fin(pv[t][i])), segs = st.filter(t => SEG[t]?.n.length);
-      det.querySelector('summary').textContent = `Chưa có số doanh thu theo mảng · ${segs.length}/${st.length} mã có tên mảng trong BCTC · mở xem`;
-      const trows = st.map(t => { const a = i - k >= 0 ? pv[t][i - k] : null, b = i >= 0 ? pv[t][i] : null; return `<tr><td>${esc(t)}</td><td class="n">${fin(a) ? plain(a) : '—'}</td><td class="n">${fin(b) ? plain(b) : '—'}</td></tr>`; }).join('');
-      const both = st.filter(t => i - k >= 0 && fin(pv[t][i]) && fin(pv[t][i - k]));
-      const tp = sum(both.map(t => pv[t][i - k])), tc = sum(both.map(t => pv[t][i]));
-      const seg = st.map(t => { const g = SEG[t]; if (!g) return `<tr><td>${esc(t)}</td><td colspan="3">chưa có trong company-policy.json</td></tr>`;
-        return g.n.length ? `<tr><td>${esc(t)}</td><td>${g.n.map(esc).join('; ')}</td><td>${esc(g.ref)} (năm ${esc(g.p)})</td><td>Doanh thu${g.gp ? ', lợi nhuận gộp' : ', kết quả bộ phận'} từng mảng chưa nhập vào repo; chưa có giá vốn và diện tích theo mảng</td></tr>`
-          : `<tr><td>${esc(t)}</td><td><i>Không có báo cáo bộ phận</i></td><td>${esc(g.note)}</td><td>Cần doanh thu và giá vốn theo hoạt động ở thuyết minh doanh thu</td></tr>`; }).join('');
-      det.querySelector('.pf-a-body').innerHTML = `<p class="pf-a-note">Chưa có doanh thu theo mảng cho mã nào, nên không vẽ cột chồng và không gộp phần thiếu vào KCN. Đối chiếu duy nhất hiện có là doanh thu thuần (hợp nhất${st.some(t => SEPARATE.includes(t)) ? '; LHG, NTC, D2D là BCTC riêng' : ''}), ${esc(lab(mode, i))}; mã thiếu số không được cộng.</p>
-        <table class="pf-table"><thead><tr><th>Mã</th><th>${esc(lab(mode, i - k))}</th><th>${esc(lab(mode, i))}</th></tr></thead><tbody>${trows}<tr class="pf-a-tot"><td>Tổng ${both.length} mã đủ hai kỳ</td><td class="n">${both.length ? plain(tp) : '—'}</td><td class="n">${both.length ? plain(tc) : '—'}</td></tr></tbody></table>
-        <p class="pf-a-note">Doanh thu thuần ${esc(lab(mode, i))}: ${rec.length}/${st.length} mã có số. Tên mảng và trang thuyết minh chép từ BCTC kiểm toán (kiểm ${POLICY_CHECKED}):</p>
-        <table class="pf-table"><thead><tr><th>Mã</th><th>Mảng trong BCTC</th><th>Căn cứ (thuyết minh, trang)</th><th>Khoản còn thiếu</th></tr></thead><tbody>${seg}</tbody></table>`;
-      ctx.foot(c2, `doanh thu thuần ${lab(mode, i)}`);
+        const st = sel(), fams = famsFor(st);
+        if (!SD.rev_cost.length || !fams.length) { segBody.innerHTML = '<p class="kc-gap">Chưa có số doanh thu theo mảng cho các mã đang chọn.</p>'; ctx.foot(c2, 'chưa có số'); return; }
+        if (!SS.fam || !fams.includes(SS.fam)) SS.fam = fams[0];
+        const fam = SS.fam, have = st.map(t => ({t, r: rowOf(t, fam)})).filter(x => x.r), miss = st.filter(t => !have.some(x => x.t === t));
+        const metric = SS.metric, view = SS.view;
+        const data = have.map(x => ({t: x.t, r: x.r, a: aggRow(x.r)})).filter(x => metric === 'rev' ? true : metric === 'cogs' ? x.a.cogsOk : x.a.cogsOk);
+        const noCogs = have.filter(x => !data.some(d => d.t === x.t)).map(x => x.t);
+        const val = (a, c) => metric === 'rev' ? (a.rev[c] || 0) : metric === 'cogs' ? (a.cogs[c] || 0) : (a.rev[c] || 0) - (a.cogs[c] || 0);
+        const tot = a => metric === 'rev' ? a.revT : metric === 'cogs' ? a.cogsT : a.revT - a.cogsT;
+        const fmt = v => fin(v) ? nf(v, Math.abs(v) < 10 && v !== 0 ? 1 : 0) : '—';
+        const used = CATS.filter(c => data.some(d => (d.a.rev[c.id] || 0) !== 0 || (d.a.cogs[c.id] || 0) !== 0));
+        const lg = `<div class="pf-seg-lg">${used.map(c => `<span><i style="background:${c.color}"></i>${esc(c.label)}</span>`).join('')}</div>`;
+        const ctl = (name, opts, cur, key) => `<div class="pf-seg pf-box${key === 'view' ? ' pf-view' : ''}" role="group" aria-label="${name}">${opts.map(([k, t]) => `<button type="button" data-ctl="${key}" data-k="${esc(k)}" aria-pressed="${String(cur === k)}">${esc(t)}</button>`).join('')}</div>`;
+        const ctls = `<div class="pf-ctl pf-seg-ctl">${ctl('Kỳ', fams.map(k => [k, FAMLAB(k)]), fam, 'fam')}${ctl('Chỉ tiêu', [['rev', 'Doanh thu'], ['cogs', 'Giá vốn'], ['gp', 'Lợi nhuận gộp']], metric, 'metric')}${metric === 'gp' ? '' : ctl('Cách xem', [['abs', 'Tuyệt đối'], ['pct', 'Tỷ trọng']], view, 'view')}</div>`;
+        let chartHtml = '';
+        if (!data.length) chartHtml = `<p class="kc-gap">Không có mã nào đủ ${metric === 'rev' ? 'số' : 'giá vốn đã đối chiếu tổng'} cho ${esc(FAMLAB(fam))}.</p>`;
+        else if (metric === 'gp') {
+            const sample = {rev: {}, cogs: {}, revT: 0, cogsT: 0};
+            data.forEach(d => { CATS.forEach(c => { sample.rev[c.id] = (sample.rev[c.id] || 0) + (d.a.rev[c.id] || 0); sample.cogs[c.id] = (sample.cogs[c.id] || 0) + (d.a.cogs[c.id] || 0); }); sample.revT += d.a.revT; sample.cogsT += d.a.cogsT; });
+            const cell = (rv, cg) => { const g = rv - cg; if (!rv && !cg) return '<td class="n kd-na">—</td>'; return `<td class="n${g < 0 ? ' pf-neg' : ''}" title="Doanh thu ${fmt(rv)} − giá vốn ${fmt(cg)}">${g < 0 ? '−' : ''}${fmt(Math.abs(g))}${rv > 0 ? `<small> (${nf(g / rv * 100, 0)}%)</small>` : ''}</td>`; };
+            const trs = [...data.map(d => [d.t, d.a, SEPARATE.includes(d.t)]), [`Mẫu ${data.length} mã`, sample, false]].map(([t, a, sp], k, arr) => `<tr${k === arr.length - 1 ? ' class="pf-a-tot"' : ''}><td>${esc(t)}${sp ? ' <small>riêng</small>' : ''}</td>${used.map(c => cell(a.rev[c.id] || 0, a.cogs[c.id] || 0)).join('')}${cell(a.revT, a.cogsT)}</tr>`).join('');
+            chartHtml = `<div class="kd-cmp"><table class="pf-table"><thead><tr><th>Mã</th>${used.map(c => `<th title="${esc(c.label)}"><i class="pf-dot" style="background:${c.color}"></i>${esc(c.label)}</th>`).join('')}<th>Tổng lợi nhuận gộp</th></tr></thead><tbody>${trs}</tbody></table></div><div class="pf-unit">tỷ đồng, trong ngoặc là biên lợi nhuận gộp của mảng · lợi nhuận gộp = doanh thu − giá vốn của chính mảng</div>`;
+        } else {
+            const max = view === 'abs' ? Math.max(...data.map(d => tot(d.a))) : 100;
+            const bars = data.map(d => { const T = tot(d.a), parts = used.map(c => ({c, v: Math.max(0, val(d.a, c.id))})).filter(p => p.v > 0), P = parts.reduce((x, y) => x + y.v, 0) || 1;
+                const w = p => view === 'abs' ? p.v / max * 100 : p.v / P * 100;
+                return `<div class="pf-seg-r"><span class="kd-tk">${esc(d.t)}${SEPARATE.includes(d.t) ? ' <small>riêng</small>' : ''}</span><div class="pf-sbar">${parts.map(p => `<i style="width:${w(p)}%;background:${p.c.color}" title="${esc(p.c.label)}: ${fmt(p.v)} tỷ đ${T > 0 ? ` (${nf(p.v / T * 100, 0)}%)` : ''}"></i>`).join('')}</div><em>${fmt(T)}</em></div>`; }).join('');
+            const sm = {}; data.forEach(d => used.forEach(c => { sm[c.id] = (sm[c.id] || 0) + Math.max(0, val(d.a, c.id)); }));
+            const ST = data.reduce((x, d) => x + tot(d.a), 0), sparts = used.map(c => ({c, v: sm[c.id] || 0})).filter(p => p.v > 0), SP = sparts.reduce((x, y) => x + y.v, 0) || 1;
+            chartHtml = `<div class="pf-seg-liq">${bars}<div class="pf-seg-r pf-seg-s"><span class="kd-tk">Mẫu ${data.length} mã</span><div class="pf-sbar">${sparts.map(p => `<i style="width:${p.v / SP * 100}%;background:${p.c.color}" title="${esc(p.c.label)}: ${fmt(p.v)} tỷ đ${ST > 0 ? ` (${nf(p.v / ST * 100, 0)}%)` : ''}"></i>`).join('')}</div><em>${fmt(ST)}</em></div></div><div class="pf-unit">${view === 'abs' ? 'tỷ đồng, độ dài thanh theo mã lớn nhất' : 'tỷ trọng trong tổng của từng mã (các thanh dài bằng nhau)'} · số bên phải là tổng ${metric === 'rev' ? 'doanh thu thuần' : 'giá vốn'} của mã trong kỳ</div>`;
+        }
+        // Bảng kiểm: từng dòng thuyết minh xếp vào mảng nào
+        const audit = have.map(x => { const r = x.r, rows = [...r.rev.map(i => ({...i, k: 'Doanh thu'})), ...r.cogs.map(i => ({...i, k: 'Giá vốn'}))];
+            return `<tr class="pf-a-tot"><td colspan="5">${esc(x.t)} · ${esc(r.scope)} · ${esc(FAMLAB(fam))} · ${r.rev.length} dòng doanh thu cộng = ${fmt(r.rev_sum)} / doanh thu thuần BCTC ${fmt(r.rev_total)}${r.cogs.length ? ` · giá vốn ${fmt(r.cogs_sum)}${r.cogs_status === 'ok' ? ` khớp ${fmt(r.cogs_total)}${r.cogs_check === 'vnd' ? ' (đối chiếu VNDirect)' : ''}` : ' <b>chưa đối chiếu được tổng, không dùng cho lợi nhuận gộp</b>'}` : ' · chưa có giá vốn theo mảng'} · <a href="${esc(r.src.url)}" target="_blank" rel="noopener">${esc((r.src.page || '').split(' · ').pop() || 'BCTC')}</a></td></tr>` + rows.map(i => `<tr><td></td><td>${i.k}</td><td>${esc(i.n)}${i.add ? '' : ' <i>(đã nằm trong dòng khác, không cộng)</i>'}</td><td>${esc((SD.cats.find(c => c.id === CATID(i.cat)) || {}).label || '')}</td><td class="n">${fmt(i.v)}</td></tr>`).join(''); }).join('');
+        segBody.innerHTML = `${ctls}${lg}${chartHtml}
+          <p class="pf-a-note">${have.length}/${st.length} mã có số theo mảng ${esc(FAMLAB(fam))}${miss.length ? ` · không có: ${esc(miss.join(', '))}` : ''}${noCogs.length && metric !== 'rev' ? ` · chưa đủ giá vốn đã đối chiếu: ${esc(noCogs.join(', '))}` : ''}. Mã thiếu số không được gộp vào mảng nào. ${have.some(x => SEPARATE.includes(x.t)) ? 'LHG, NTC, D2D là BCTC riêng. ' : ''}Mảng xếp theo tên dòng trong thuyết minh (xem bảng kiểm).</p>
+          <details class="kd-det"><summary>Bảng kiểm: dòng thuyết minh, mảng được xếp, đối chiếu doanh thu thuần</summary><div class="pf-a-body"><table class="pf-table"><thead><tr><th>Mã</th><th>Loại</th><th>Dòng trong thuyết minh</th><th>Xếp vào mảng</th><th>Tỷ đồng</th></tr></thead><tbody>${audit}</tbody></table></div></details>`;
+        ctx.foot(c2, `${FAMLAB(fam)}; tỷ đồng`);
     }
+    segBody.addEventListener('click', e => { const b = e.target.closest('button[data-ctl]'); if (!b) return; SS[b.dataset.ctl] = b.dataset.k; draw2(); redrawTiles(); });
     ctx.renders.push(draw2);
 
-    // Hai chỉ tiêu chưa đủ dữ liệu
-    const na = (title, tip, need) => `<div class="kpi pp-kpi pf-na" title="${attr(tip)}"><div class="label l">${esc(title)} <span class="pf-info" title="${attr(tip)}" aria-label="Công thức">ⓘ</span></div><div class="value v">—</div><div class="sub s">Chưa đủ dữ liệu (cần: ${esc(need)})</div></div>`;
+    // Hai chỉ tiêu theo mảng
     const nas = el('div', 'grid two g2 pf-g2 pf-nas');
-    nas.innerHTML = na('Lợi nhuận gộp / ha ghi nhận', 'Công thức: lợi nhuận gộp từ cho thuê đất KCN trong kỳ ÷ diện tích đất thương phẩm đã ghi nhận doanh thu trong kỳ (ha).\nLợi nhuận gộp = doanh thu − giá vốn của chính mảng cho thuê đất KCN.\nKhông ước tính từ số toàn doanh nghiệp vì doanh thu và giá vốn còn gồm bất động sản đô thị, điện, nước, xây lắp.', 'giá vốn và doanh thu theo mảng cho thuê đất KCN, diện tích ghi nhận theo kỳ')
-      + na('Tỷ trọng LN gộp từ tài sản KCN đang khai thác', 'Công thức: lợi nhuận gộp của các mảng gắn với tài sản KCN đang khai thác (cho thuê đất, nhà xưởng, kho, điện nước, dịch vụ) ÷ tổng lợi nhuận gộp toàn doanh nghiệp.\nPhần mảng chưa phân loại hoặc không thuộc KCN không được cộng vào tử số.', 'lợi nhuận gộp theo mảng (một lần, phân bổ, nhà xưởng - kho, điện nước - dịch vụ, khác), phân loại mảng theo mã');
+    const tileHtml = (title, tip, valHtml, sub, na) => `<div class="kpi pp-kpi${na ? ' pf-na' : ''}" title="${attr(tip)}"><div class="label l">${esc(title)} <span class="pf-info" title="${attr(tip)}" aria-label="Công thức">ⓘ</span></div><div class="value v">${valHtml}</div><div class="sub s">${sub}</div></div>`;
+    const norm = n => n.toLowerCase().replace(/^(doanh thu|giá vốn|lợi nhuận gộp)\s+/, '').replace(/khu công nghiệp/g, 'kcn').replace(/\s+/g, ' ').trim();
+    function redrawTiles() {
+        const st = sel(), fams = famsFor(st), fam = SS.fam && fams.includes(SS.fam) ? SS.fam : fams[0];
+        // (1) Lợi nhuận gộp / ha ghi nhận: chỉ mã có diện tích đã ghi nhận khớp đúng dự án, kỳ với doanh thu và giá vốn của dòng đó
+        let ha = null;
+        if (fam && fam[0] === 'Y') {
+            const items = SD.balances.filter(b => b.g === 4 && st.includes(b.t) && b.period === fam.slice(1)).map(h => {
+                const r = rowOf(h.t, fam); if (!r) return null;
+                const rv = r.rev.find(i => i.add && norm(i.n).includes('chuyển quyền thuê lại đất')), cg = rv && r.cogs.find(i => i.add && norm(i.n) === norm(rv.n));
+                return rv && cg ? {t: h.t, ha: h.v, gp: rv.v - cg.v, rv: rv.v, cg: cg.v, period: h.period} : null;
+            }).filter(Boolean);
+            if (items.length) ha = {items, gp: items.reduce((x, y) => x + y.gp, 0), ha: items.reduce((x, y) => x + y.ha, 0)};
+        }
+        const haTip = 'Công thức: lợi nhuận gộp của mảng cho thuê đất KCN trong kỳ ÷ diện tích đã ghi nhận doanh thu trong kỳ (ha).\nChỉ tính mã có diện tích đã ghi nhận khớp đúng dự án và kỳ với doanh thu, giá vốn của chính dòng đó (không dùng diện tích ký MOU, hợp đồng, bàn giao).\nMã không có diện tích không được ước tính từ số toàn doanh nghiệp.';
+        const haEl = ha ? tileHtml('Lợi nhuận gộp / ha ghi nhận', haTip, `${nf(ha.gp / ha.ha, 1)}<small> tỷ đ/ha</small>`, `${esc(ha.items.map(i => `${i.t} năm ${i.period}`).join(', '))} · ${ha.items.length}/${st.length} mã có diện tích ghi nhận · ${nf(ha.gp, 0)} tỷ đ / ${nf(ha.ha, 1)} ha (doanh thu ${nf(ha.items[0].rv, 0)} − giá vốn ${nf(ha.items[0].cg, 0)})`, false)
+            : tileHtml('Lợi nhuận gộp / ha ghi nhận', haTip, '—', `Chưa đủ dữ liệu: 0/${st.length} mã có diện tích ghi nhận khớp doanh thu, giá vốn cho ${esc(fam ? FAMLAB(fam) : 'kỳ này')} (hiện chỉ có D2D, năm 2025)`, true);
+        // (2) Tỷ trọng LN gộp từ tài sản KCN đang khai thác
+        const kc = fam ? kcnShare(st, fam) : null;
+        const kcTip = 'Công thức: lợi nhuận gộp của các mảng gắn với tài sản KCN đang khai thác (cho thuê đất và hạ tầng, nhà xưởng - kho - văn phòng, điện - nước - xử lý nước thải - dịch vụ KCN) ÷ tổng lợi nhuận gộp của doanh nghiệp.\nBất động sản dân cư, điện phát, thu phí đường bộ, golf, xây lắp, chợ và dòng "khác" không được cộng vào tử số.\nChỉ tính mã có giá vốn theo mảng đã đối chiếu với tổng; tỷ lệ gộp tử ÷ mẫu trên cùng tập mã.';
+        const kcEl = kc && kc.r != null ? tileHtml('Tỷ trọng LN gộp từ tài sản KCN đang khai thác', kcTip, `${nf(kc.r * 100, 1)}<small> %</small>`, `${esc(FAMLAB(fam))} · ${kc.n}/${st.length} mã có dữ liệu (${esc(kc.tickers.join(', '))}) · ${nf(kc.kcn, 0)} / ${nf(kc.tot, 0)} tỷ đ · đất & hạ tầng ${nf(kc.part.land, 0)}; nhà xưởng ${nf(kc.part.factory, 0)}; điện nước, dịch vụ ${nf(kc.part.util, 0)}`, false)
+            : tileHtml('Tỷ trọng LN gộp từ tài sản KCN đang khai thác', kcTip, '—', `Chưa đủ dữ liệu: 0/${st.length} mã có giá vốn theo mảng đã đối chiếu cho ${esc(fam ? FAMLAB(fam) : 'kỳ này')}`, true);
+        nas.innerHTML = haEl + kcEl;
+    }
+    ctx.renders.push(redrawTiles);
     s.append(ctx.grid2(c1, c2), nas);
     return s;
   }
@@ -161,7 +211,7 @@ function style() {
 .pf-info{display:inline-block;margin-left:2px;color:var(--muted,#7a8399);cursor:help;font-size:12px}.pf-kpis4 .kpi{cursor:help}
 .pf-a-detail{margin:6px 0 0;padding:7px 10px;border:1px solid var(--line,#e3e7f0);border-radius:8px;font-size:12.5px;background:var(--card,#fff)}.pf-a-hint,.pf-a-chk{color:var(--muted,#7a8399);font-size:11.5px;border-style:dashed}
 .pf-a-det .pf-sum{cursor:pointer}.pf-a-note{margin:8px 0 4px;font-size:12px;color:var(--muted,#7a8399)}.pf-a-body{overflow-x:auto}.pf-a-body td,.pf-a-body th{vertical-align:top}.pf-a-tot td{font-weight:700}
-.pf-na{opacity:.85;border-style:dashed}.pf-na .v{color:var(--muted,#7a8399)}.pf-nas{margin-top:10px}`;
+.pf-seg-ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.pf-seg-liq{display:grid;gap:2px;margin:8px 0}.pf-seg-lg{display:flex;flex-wrap:wrap;gap:6px 14px;font:600 11.5px Inter,sans-serif;color:var(--muted,#7a8399)}.pf-seg-lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}.pf-seg-s{font-weight:700;border-top:1.5px solid var(--line,#d6dbe8)}.pf-seg-r{display:grid;grid-template-columns:52px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--line,#eef0f6)}.pf-seg-r em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.pf-sbar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:#f4f5f9}.pf-sbar i{display:block;height:100%}.pf-neg{color:#b3261e}.pf-dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}.pf-seg-body td small,.pf-seg-body th small{font-weight:400;color:var(--muted,#7a8399)}.pf-na{opacity:.85;border-style:dashed}.pf-na .v{color:var(--muted,#7a8399)}.pf-nas{margin-top:10px}`;
   document.head.append(st);
 }
 
