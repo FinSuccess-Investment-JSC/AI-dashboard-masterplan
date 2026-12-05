@@ -197,8 +197,8 @@ function install(ctx) {
             : tileHtml('Tỷ trọng LN gộp từ tài sản KCN đang khai thác', kcTip, '—', `Chưa đủ dữ liệu: 0/${st.length} mã có giá vốn theo mảng đã đối chiếu cho ${esc(fam ? FAMLAB(fam) : 'kỳ này')}`, true);
         nas.innerHTML = haEl + kcEl;
     }
-    ctx.renders.push(redrawTiles);
-    s.append(ctx.grid2(c1, c2), nas);
+    // 05/12/2026 (người dùng): bỏ hai ô số dưới chart theo mảng (LN gộp/ha, tỷ trọng LN gộp từ tài sản KCN); không gắn vào trang.
+    s.append(ctx.grid2(c1, c2));
     return s;
   }
   return {buildKpi, buildA};
