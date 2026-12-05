@@ -57,12 +57,11 @@ DAMS = {
 }
 # Hồ không dựng được (không có điểm đập xác định): lý do.
 UNRESOLVED = {
-    'Vĩnh Sơn A': 'OSM chỉ có đập "Vĩnh Sơn" (14,3563; 108,6905) và "Vĩnh Sơn 5"; chưa xác định được đập nào là hồ A, B hay C; ba hồ chung nhánh sông Kôn/Côn thượng nguồn',
-    'Vĩnh Sơn B': 'như Vĩnh Sơn A',
-    'Vĩnh Sơn C': 'như Vĩnh Sơn A',
-    'Đồng Nai 3/4 chung nhánh': None,
 }
-UNRESOLVED.pop('Đồng Nai 3/4 chung nhánh')
+# Vĩnh Sơn A/B/C (người dùng chốt 05/12/2026: "lấy một cái Vĩnh Sơn thôi"): OSM chỉ có đập "Vĩnh Sơn" (14,3563; 108,6905) và "Vĩnh Sơn 5", không phân biệt được đập từng hồ,
+# nên cả ba hồ dùng CHUNG một lưu vực tại đập "Vĩnh Sơn" (cùng nhánh sông Kôn thượng nguồn) → ba hồ cùng một số mưa; shared_subbasin_with ghi rõ.
+_VS = (14.3563, 108.6905, 'đập', 'OSM đập "Vĩnh Sơn" (Overpass 05/12/2026); dùng chung cho Vĩnh Sơn A/B/C vì chưa tách được đập từng hồ')
+DAMS.update({'Vĩnh Sơn A': _VS, 'Vĩnh Sơn B': _VS, 'Vĩnh Sơn C': _VS})
 # Diện tích lưu vực CÔNG BỐ có nguồn: hồ → (km², url, trích dẫn). Điền bởi bước đối chiếu; không có số = chưa đối chiếu.
 _VAWR = ('https://vawr.org.vn/Upload/BaibaoKH/le-van-nghi_89_2025.pdf', 'Tạp chí KH&CN Thủy lợi số 89/2025, Bảng 2: "Diện tích lưu vực Flv Km2 25.432 | 43.760 | 51.700 | 1.929 | 2.824" (Lai Châu, Sơn La, Hòa Bình, Bản Chát, Huội Quảng)')
 PUBLISHED = {

@@ -55,6 +55,7 @@ def main():
     D = json.loads(DAILY.read_text(encoding='utf-8'))
     days = D['days']; first = dt.date.fromisoformat(D['first']); last = dt.date.fromisoformat(D['last'])
     WEIGHTS = json.loads((ROOT / 'data/hydro/rainfall/weights.json').read_text(encoding='utf-8'))['basins']
+    SHARED = {f['properties']['reservoir']: f['properties'].get('shared_subbasin_with') for f in json.loads((ROOT / 'data/hydro/rainfall/basins.geojson').read_text(encoding='utf-8'))['features']}
     names = sorted({n for v in days.values() for n in v['mm'] if '|' not in n})   # lưu vực gia nhập ('hồ|incremental') chưa hiển thị ở giao diện
     n_days = (last - first).days + 1
     fc = json.loads(FCST.read_text(encoding='utf-8')) if FCST.exists() else None
@@ -100,7 +101,7 @@ def main():
         while end > first and mm[(end - first).days] is None:
             end -= dt.timedelta(1)
         wb = WEIGHTS.get(name) or {}
-        r = {'asof': end.isoformat(), 'basin': {'area_km2': wb.get('area_km2'), 'n_cells': wb.get('n_cells'), 'low_cells': (wb.get('n_cells') or 0) < LOW_CELLS},
+        r = {'asof': end.isoformat(), 'basin': {'area_km2': wb.get('area_km2'), 'n_cells': wb.get('n_cells'), 'low_cells': (wb.get('n_cells') or 0) < LOW_CELLS, 'shared_with': SHARED.get(name)},
              'metrics': {}, 'series': {}, 'heat': {}, 'daily': {}}
         for n in WINDOWS:
             r['metrics'][str(n)] = {k: stats(end, n, k) for k in BENCH}

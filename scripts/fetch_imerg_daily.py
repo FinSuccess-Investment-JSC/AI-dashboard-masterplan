@@ -17,6 +17,7 @@ import json
 import os
 import re
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -33,6 +34,7 @@ RANK = {'F': 3, 'L': 2, 'E': 1}
 FILL = -9999.9
 S = requests.Session()
 listing_cache = {}
+NC_LOCK = threading.Lock()
 
 
 def get(url, tries=4, **kw):
@@ -77,9 +79,10 @@ def fetch_grid(day, run, name, pid, cache):
     r = get(url)
     if r is None or r.status_code != 200:
         return None
-    d = netCDF4.Dataset('mem', memory=r.content)
-    a = np.array(d['precipitation'][0], dtype='float32')      # [lon][lat]
-    d.close()
+    with NC_LOCK:   # netCDF-C không an toàn khi đọc song song nhiều luồng (lỗi 'NetCDF: Not a valid ID'); tải song song, đọc tuần tự
+        d = netCDF4.Dataset('mem', memory=r.content)
+        a = np.array(d['precipitation'][0], dtype='float32')      # [lon][lat]
+        d.close()
     np.savez_compressed(p, p=a)
     return a
 

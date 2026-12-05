@@ -521,6 +521,63 @@
    "validation_status": "chưa đối chiếu",
    "shared_subbasin_with": null
   },
+  "Vĩnh Sơn A": {
+   "reservoir": "Vĩnh Sơn A",
+   "basin_id": "4121120430",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.3563,
+   "dam_longitude": 108.6905,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM đập \"Vĩnh Sơn\" (Overpass 05/12/2026); dùng chung cho Vĩnh Sơn A/B/C vì chưa tách được đập từng hồ",
+   "basin_area_km2": 388.1,
+   "hybas_up_area_km2": 389.5,
+   "n_subbasins": 3,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": [
+    "Vĩnh Sơn B",
+    "Vĩnh Sơn C"
+   ]
+  },
+  "Vĩnh Sơn B": {
+   "reservoir": "Vĩnh Sơn B",
+   "basin_id": "4121120430",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.3563,
+   "dam_longitude": 108.6905,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM đập \"Vĩnh Sơn\" (Overpass 05/12/2026); dùng chung cho Vĩnh Sơn A/B/C vì chưa tách được đập từng hồ",
+   "basin_area_km2": 388.1,
+   "hybas_up_area_km2": 389.5,
+   "n_subbasins": 3,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": [
+    "Vĩnh Sơn A",
+    "Vĩnh Sơn C"
+   ]
+  },
+  "Vĩnh Sơn C": {
+   "reservoir": "Vĩnh Sơn C",
+   "basin_id": "4121120430",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.3563,
+   "dam_longitude": 108.6905,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM đập \"Vĩnh Sơn\" (Overpass 05/12/2026); dùng chung cho Vĩnh Sơn A/B/C vì chưa tách được đập từng hồ",
+   "basin_area_km2": 388.1,
+   "hybas_up_area_km2": 389.5,
+   "n_subbasins": 3,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": [
+    "Vĩnh Sơn A",
+    "Vĩnh Sơn B"
+   ]
+  },
   "Đa Mi": {
    "reservoir": "Đa Mi",
    "basin_id": "4121147540",
@@ -602,13 +659,9 @@
    "shared_subbasin_with": null
   }
  },
- "unresolved": {
-  "Vĩnh Sơn A": "OSM chỉ có đập \"Vĩnh Sơn\" (14,3563; 108,6905) và \"Vĩnh Sơn 5\"; chưa xác định được đập nào là hồ A, B hay C; ba hồ chung nhánh sông Kôn/Côn thượng nguồn",
-  "Vĩnh Sơn B": "như Vĩnh Sơn A",
-  "Vĩnh Sơn C": "như Vĩnh Sơn A"
- },
+ "unresolved": {},
  "catalog_total": 39,
- "features": 36,
+ "features": 39,
  "incremental_features": 18,
  "incremental": {
   "An Khê": {
