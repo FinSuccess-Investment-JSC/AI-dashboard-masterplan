@@ -130,6 +130,7 @@ const MONTHS_OF = {6: 'T6', 12: '1N', 36: '3N', 60: '5N', 0: 'Tất cả'};
 const addM = (p, n) => { const y = +p.slice(0, 4), m = +p.slice(5, 7) - 1 + n; return (y + Math.floor(m / 12)) + '-' + String(((m % 12) + 12) % 12 + 1).padStart(2, '0'); };
 const monthRange = (a, b) => { const out = []; for (let p = a; p <= b; p = addM(p, 1)) out.push(p); return out; };
 function inputs(g) {
+  if (window.STEEL_INPUTS && window.SteelRebarInputs && window.SteelRebarInputs.build(g, {K, R})) return;   // 05/12/2026: Raw Materials Market Tracker (giá ngày); bản bình quân tháng bên dưới là phương án dự phòng
   const cells = [
     {key: 'iron_ore_wb', title: 'Quặng sắt 62% Fe CFR Trung Quốc', col: NAVY, extra: []},
     {key: 'coking_usd', title: 'Than luyện cốc Premium Low Vol FOB Úc', col: GOLD, extra: []},

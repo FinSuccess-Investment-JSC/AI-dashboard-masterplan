@@ -1,0 +1,57 @@
+{
+ "schema": 1,
+ "about": "Lời gọi WiMCP giá NGÀY nguyên liệu thép (Thép xây dựng › 03 Nguyên liệu). Routine gọi lại đúng lời gọi này với from_time = ngày quan sát cuối trong data/steel/rebar/inputs-daily-status.json trừ 10 ngày, to_time = hôm nay, rồi chạy scripts/build_steel_inputs_daily.py. Không chép tay số.",
+ "calls": [
+  {
+   "block": "steel_inputs_daily",
+   "tool": "wi_data_commodity",
+   "input": {
+    "action": "get_values",
+    "indicator_id": "73987,203221,203131,74403,203137",
+    "from_time": "2026-11-24",
+    "to_time": "2026-12-05",
+    "limit": 200
+   },
+   "cadence": "daily",
+   "match_keys": [
+    "action",
+    "indicator_id",
+    "from_time"
+   ],
+   "pick": "max_to_time",
+   "note": "Cửa sổ ≤95 ngày thì Wi giữ nguyên tần suất ngày (dài hơn bị nén thành tuần/tháng). to_time = hôm nay khi gọi lại."
+  }
+ ],
+ "indicators": {
+  "73987": [
+   "ore_dce",
+   "Quặng sắt DCE futures (chuỗi liên tục)",
+   "CNY/tấn",
+   "daily"
+  ],
+  "203221": [
+   "ore_spot",
+   "Quặng sắt giao ngay Trung Quốc",
+   "CNY/tấn",
+   "daily"
+  ],
+  "203131": [
+   "coal_spot",
+   "Than luyện cốc giao ngay Trung Quốc",
+   "CNY/tấn",
+   "daily"
+  ],
+  "74403": [
+   "scrap_lme",
+   "LME Steel Scrap futures SC",
+   "USD/tấn",
+   "daily"
+  ],
+  "203137": [
+   "rebar_spot",
+   "Cốt thép giao ngay Trung Quốc",
+   "CNY/tấn",
+   "daily"
+  ]
+ }
+}

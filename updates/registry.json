@@ -11927,6 +11927,38 @@
     "Ô không có số để trống, không điền 0",
     "Tổng thị phần mỗi kỳ xấp xỉ 100%"
    ]
-  }
+  },
+ {
+  "id": "steel.wi.daily",
+  "tier": "B",
+  "title": "Wi: giá ngày quặng sắt DCE/spot, than luyện cốc spot, thép phế LME SC, thép thanh spot TQ",
+  "wiBlocks": [
+   "steel_inputs_daily"
+  ],
+  "wiContract": "data/steel-wi-daily-contract.json",
+  "schedule": {
+   "type": "daily",
+   "at": "07:00",
+   "days": "mon-fri"
+  },
+  "publication": "Giá ngày EOD (nhà cung cấp Sunsir / LME qua WiData); SHFE RB do script tự chạy",
+  "source": {
+   "name": "WiData qua WiMCP",
+   "url": "https://widata.vn/"
+  },
+  "where": {
+   "page": "Thep/index.html",
+   "file": "data/steel/rebar/inputs-daily.js",
+   "blocks": [
+    "th-rb-29"
+   ]
+  },
+  "how": "Gọi lại đúng lời gọi trong data/steel-wi-daily-contract.json với from_time = ngày quan sát cuối (data/steel/rebar/inputs-daily-status.json) trừ 10 ngày, to_time = hôm nay (hook tự lưu vào data/raw/wi/.inbox), rồi python3 scripts/build_steel_inputs_daily.py. SHFE RB: scripts/fetch_shfe_daily.py chạy trong CI.",
+  "gates": [
+   "Không chép tay số",
+   "Không forward-fill, không nối spot với futures",
+   "Ngày quan sát cuối không lùi so với bản cũ"
+  ]
+ }
  ]
 }

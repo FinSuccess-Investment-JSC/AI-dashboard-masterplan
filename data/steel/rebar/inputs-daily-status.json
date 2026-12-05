@@ -1,0 +1,172 @@
+{
+ "checked_at": "2026-12-05",
+ "digest": "640f0f805957e0e8",
+ "series": {
+  "ore_dce": {
+   "last_obs": "2026-12-04",
+   "age_days": 1,
+   "stale": false,
+   "n_obs": 1667,
+   "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
+   "benchmark": "Dalian Commodity Exchange Iron Ore Futures (I), chuỗi liên tục do nhà cung cấp dựng",
+   "jumps_gt12pct": [
+    [
+     "2020-05-20",
+     -13.5
+    ],
+    [
+     "2021-08-06",
+     -13.6
+    ],
+    [
+     "2022-02-18",
+     -19.0
+    ],
+    [
+     "2022-09-09",
+     13.2
+    ],
+    [
+     "2023-05-22",
+     -12.4
+    ]
+   ],
+   "gaps_gt10d": [
+    [
+     "2020-01-23",
+     "2020-02-03"
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09"
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19"
+    ],
+    [
+     "2025-01-15",
+     "2025-02-05"
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24"
+    ]
+   ]
+  },
+  "ore_spot": {
+   "last_obs": "2026-12-04",
+   "age_days": 1,
+   "stale": false,
+   "n_obs": 1808,
+   "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
+   "benchmark": "China Iron Ore (Spot), giá đánh giá hằng ngày",
+   "jumps_gt12pct": [
+    [
+     "2021-05-10",
+     16.5
+    ],
+    [
+     "2021-09-22",
+     -12.2
+    ]
+   ],
+   "gaps_gt10d": []
+  },
+  "coal_spot": {
+   "last_obs": "2026-12-04",
+   "age_days": 1,
+   "stale": false,
+   "n_obs": 1784,
+   "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
+   "benchmark": "China Coking Coal (Spot), giá đánh giá hằng ngày",
+   "jumps_gt12pct": [],
+   "gaps_gt10d": [
+    [
+     "2025-01-24",
+     "2025-02-05"
+    ]
+   ]
+  },
+  "scrap_lme": {
+   "last_obs": "2026-12-04",
+   "age_days": 1,
+   "stale": false,
+   "n_obs": 1741,
+   "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
+   "benchmark": "LME Steel Scrap CFR Turkey (Platts) Futures (mã SC), chuỗi liên tục do nhà cung cấp dựng",
+   "jumps_gt12pct": [
+    [
+     "2020-12-01",
+     16.3
+    ],
+    [
+     "2021-01-04",
+     13.4
+    ],
+    [
+     "2021-02-01",
+     -14.5
+    ],
+    [
+     "2021-03-01",
+     13.2
+    ],
+    [
+     "2022-03-01",
+     16.1
+    ],
+    [
+     "2022-05-03",
+     -16.7
+    ]
+   ],
+   "gaps_gt10d": [
+    [
+     "2025-03-06",
+     "2025-03-26"
+    ]
+   ]
+  },
+  "rebar_spot": {
+   "last_obs": "2026-12-04",
+   "age_days": 1,
+   "stale": false,
+   "n_obs": 1808,
+   "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
+   "benchmark": "China Rebar (Spot), giá đánh giá hằng ngày",
+   "jumps_gt12pct": [],
+   "gaps_gt10d": []
+  },
+  "rb_shfe": {
+   "last_obs": "2026-12-04",
+   "age_days": 1,
+   "stale": false,
+   "n_obs": 1678,
+   "source": "Shanghai Futures Exchange (SHFE), file dữ liệu ngày công khai",
+   "benchmark": "SHFE Steel Rebar Futures (RB), hợp đồng chính = open interest lớn nhất trong ngày",
+   "jumps_gt12pct": [],
+   "gaps_gt10d": [
+    [
+     "2020-01-23",
+     "2020-02-03"
+    ],
+    [
+     "2023-09-28",
+     "2023-10-09"
+    ],
+    [
+     "2024-02-08",
+     "2024-02-19"
+    ],
+    [
+     "2026-02-13",
+     "2026-02-24"
+    ]
+   ],
+   "rolls": 21,
+   "max_abs_daily_ret_same_contract_pct": 7.28,
+   "max_raw_jump_at_roll_pct": 5.68
+  }
+ }
+}

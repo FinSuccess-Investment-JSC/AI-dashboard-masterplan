@@ -47,6 +47,8 @@ python scripts/build_plastic_prices.py || true
 python scripts/fetch_hog_prices.py || true
 python scripts/fetch_pinksheet.py || true
 python scripts/build_steel_rebar.py || true   # 05/12/2026: Thép xây dựng Monitor (quặng sắt World Bank từ Pink Sheet; số báo cáo nhập tay ở data/steel/rebar/sources); ghi data/steel/rebar/inputs-status.json, cảnh báo ::warning:: khi chuỗi nguyên liệu quá hạn
+python scripts/fetch_shfe_daily.py || echo "::warning::fetch_shfe_daily lỗi hoặc không có phiên mới, giữ dữ liệu cũ"   # 05/12/2026: SHFE RB mọi hợp đồng theo ngày (EOD), tăng dần
+python scripts/build_steel_inputs_daily.py || echo "::warning::build_steel_inputs_daily lỗi"   # giá ngày nguyên liệu thép: WiData (routine) + SHFE; không ghi file nếu không có quan sát mới; cảnh báo khi chuỗi quá hạn
 python scripts/build_livestock_public.py || true
 python scripts/fetch_agri_pinksheet.py || true
 python scripts/fetch_agri_customs.py --recent 60 || true
