@@ -5,6 +5,11 @@
 - Clone mới: `git clone https://gitlab.fisc.vn/finsuccess/AI-dashboard-masterplan.git`. Nếu `git remote -v` còn trỏ github.com thì đổi: `git remote set-url origin https://gitlab.fisc.vn/finsuccess/AI-dashboard-masterplan.git`.
 - Không dùng `gh`/PR GitHub; dùng Merge Request trên GitLab. CI chạy bằng `.gitlab-ci.yml` (GitHub Actions đã tắt).
 
+## Chế độ chỉ xem trong website tổng (05/12/2026)
+- fisc.vn (terminal, mục Ngành) gắn `?fisc_mode=view` vào URL iframe cho thành viên hạng Vàng, `?fisc_mode=full` cho Kim cương. Chỉ xem: cuộn, chuyển ngành (thanh ngành, Tra cứu ngành), tab, sub-tab, tab mô hình kinh doanh, nhóm/mục lục tab Chính sách, Mục lục ☰, link "→" mục tiếp theo, Gọn/Đầy đủ, `<details>`, ⓘ; khóa thao tác chart/bản đồ, Bảng, Phóng to, Ghép, Chia sẻ ảnh, bảng, Bố cục, ⌘K, sáng/tối, Khách/Analyst. Cùng cách làm với Stock dashboard (`_template/view-only.js` bên repo nguồn Stock).
+- Nguồn duy nhất `assets/view-only.js`; `python scripts/sync_view_only.py` chép vào `<Ngành>/app/` và nạp nó đầu tiên trong `<head>` mọi trang (rồi chạy `prepare_release.py`). **Ngành/trang mới phải chạy lại script này**; `--check` để kiểm. Vùng điều hướng mới cần bấm được thì thêm selector vào `ZONES`/`ITEMS` trong file đó.
+- Ngân hàng, Bảo hiểm, Chứng khoán: `site-navigation.js` chuyển tiếp `fisc_mode=view` vào iframe bank-dashboard; bên bank-dashboard tự xử lý (chưa có thì phần trong iframe vẫn tương tác được). Đây là giới hạn giao diện: link công khai mở thẳng vẫn dùng đầy đủ.
+
 
 - **Dữ liệu Wi (người dùng chốt 26/10/2026):** được dùng lại WiMCP/WiData/Wifeed cho mọi dashboard (bỏ lệnh cấm ngoài Bank ngày 16/10/2026). Các script nguồn công khai (`scripts/build_sector_public.py`, `scripts/fetch_public_fs.py`) vẫn giữ làm nguồn bổ sung/đối chiếu.
 

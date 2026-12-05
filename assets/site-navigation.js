@@ -179,6 +179,8 @@
     const band = document.createElement('div'); band.className = 'research-header fs-titleband';
     const h1 = document.createElement('h1'); h1.textContent = label; band.append(h1);
     const box = document.createElement('section'); box.className = 'fs-embed';
+    // Chế độ chỉ xem của website tổng (assets/view-only.js): chuyển tiếp sang bank-dashboard để bên đó tự khóa tương tác.
+    if (window.FS_VIEW_ONLY) src = src.replace(/(\?[^#]*)/, '$1&fisc_mode=view');
     const f = document.createElement('iframe'); f.src = src; f.title = 'Dashboard ' + label.toLowerCase(); box.append(f);
     document.querySelector('.fs-search, .fs-brandbar').after(band, box); document.body.classList.add('fs-embed-mode');
     const keep = el => el.matches('.fs-brandbar,.fs-search,.fs-titleband,.fs-embed,script,style,link');
