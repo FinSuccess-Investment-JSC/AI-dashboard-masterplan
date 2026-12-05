@@ -1,0 +1,479 @@
+{
+ "generated_utc": "2026-12-05T10:13:38Z",
+ "note": "GFS phân tích 1° (gfs_an) so với NASA POWER ở giai đoạn trùng; NASA POWER/mô hình so với Global Solar Atlas dài hạn. ERA5: chưa so (không có khóa CDS).",
+ "plants": {
+  "solar-geg-phong-dien": {
+   "name_vi": "Nhà máy điện mặt trời TTC Phong Điền (GEG)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.159,
+    "by_month": {
+     "1": 1.167,
+     "2": 1.213,
+     "3": 1.277,
+     "4": 1.265,
+     "5": 1.172,
+     "6": 1.055,
+     "7": 1.027,
+     "8": 1.004,
+     "9": 1.124,
+     "10": 1.402,
+     "11": 1.237,
+     "12": 1.151
+    },
+    "n_days_overlap": 949
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 4.16,
+    "mean_daily_ghi_gfs": 4.82,
+    "bias_pct": 16.0,
+    "rmse_kwh_m2": 1.17,
+    "r": 0.879
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1617.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1297.0,
+    "hist_ghi_kwh_m2_yr": 1540.0,
+    "hist_vs_gsa_ghi_pct": -4.8,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1148.0,
+    "model_vs_gsa_pvout_pct": -11.5
+   }
+  },
+  "solar-geg-krong-pa": {
+   "name_vi": "Nhà máy điện mặt trời TTC Krông Pa (GEG)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.138,
+    "by_month": {
+     "1": 1.059,
+     "2": 1.059,
+     "3": 1.134,
+     "4": 1.176,
+     "5": 1.128,
+     "6": 1.137,
+     "7": 1.207,
+     "8": 1.217,
+     "9": 1.159,
+     "10": 1.176,
+     "11": 1.119,
+     "12": 1.043
+    },
+    "n_days_overlap": 945
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 4.68,
+    "mean_daily_ghi_gfs": 5.32,
+    "bias_pct": 13.8,
+    "rmse_kwh_m2": 1.11,
+    "r": 0.837
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1782.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1423.0,
+    "hist_ghi_kwh_m2_yr": 1752.0,
+    "hist_vs_gsa_ghi_pct": -1.7,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1315.0,
+    "model_vs_gsa_pvout_pct": -7.6
+   }
+  },
+  "solar-geg-duc-hue-1": {
+   "name_vi": "Nhà máy điện mặt trời TTC Đức Huệ 1 (GEG)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.074,
+    "by_month": {
+     "1": 1.09,
+     "2": 1.062,
+     "3": 1.091,
+     "4": 1.084,
+     "5": 1.062,
+     "6": 1.059,
+     "7": 1.049,
+     "8": 1.024,
+     "9": 1.034,
+     "10": 1.115,
+     "11": 1.118,
+     "12": 1.102
+    },
+    "n_days_overlap": 929
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 4.99,
+    "mean_daily_ghi_gfs": 5.36,
+    "bias_pct": 7.4,
+    "rmse_kwh_m2": 1.0,
+    "r": 0.69
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1860.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1491.0,
+    "hist_ghi_kwh_m2_yr": 1856.0,
+    "hist_vs_gsa_ghi_pct": -0.2,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1368.0,
+    "model_vs_gsa_pvout_pct": -8.3
+   }
+  },
+  "solar-geg-ham-phu-2": {
+   "name_vi": "Nhà máy điện mặt trời TTC Hàm Phú 2 (GEG)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.136,
+    "by_month": {
+     "1": 1.057,
+     "2": 1.115,
+     "3": 1.092,
+     "4": 1.13,
+     "5": 1.111,
+     "6": 1.141,
+     "7": 1.196,
+     "8": 1.166,
+     "9": 1.157,
+     "10": 1.197,
+     "11": 1.205,
+     "12": 1.105
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 5.15,
+    "mean_daily_ghi_gfs": 5.85,
+    "bias_pct": 13.6,
+    "rmse_kwh_m2": 1.1,
+    "r": 0.78
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1962.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1567.0,
+    "hist_ghi_kwh_m2_yr": 1905.0,
+    "hist_vs_gsa_ghi_pct": -2.9,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1428.0,
+    "model_vs_gsa_pvout_pct": -8.9
+   }
+  },
+  "solar-geg-truc-son": {
+   "name_vi": "Nhà máy điện mặt trời Trúc Sơn (GEG)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.12,
+    "by_month": {
+     "1": 1.053,
+     "2": 1.036,
+     "3": 1.092,
+     "4": 1.156,
+     "5": 1.131,
+     "6": 1.203,
+     "7": 1.21,
+     "8": 1.231,
+     "9": 1.155,
+     "10": 1.097,
+     "11": 1.046,
+     "12": 1.027
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 4.85,
+    "mean_daily_ghi_gfs": 5.44,
+    "bias_pct": 12.0,
+    "rmse_kwh_m2": 1.11,
+    "r": 0.761
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1850.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1487.0,
+    "hist_ghi_kwh_m2_yr": 1817.0,
+    "hist_vs_gsa_ghi_pct": -1.8,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1369.0,
+    "model_vs_gsa_pvout_pct": -8.0
+   }
+  },
+  "solar-hdg-ha-do-ninh-phuoc": {
+   "name_vi": "Nhà máy điện mặt trời Hà Đô Ninh Phước (Phước Thái 1)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.1,
+    "by_month": {
+     "1": 1.004,
+     "2": 1.026,
+     "3": 1.073,
+     "4": 1.153,
+     "5": 1.134,
+     "6": 1.125,
+     "7": 1.158,
+     "8": 1.109,
+     "9": 1.151,
+     "10": 1.177,
+     "11": 1.106,
+     "12": 0.98
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 5.15,
+    "mean_daily_ghi_gfs": 5.66,
+    "bias_pct": 10.0,
+    "rmse_kwh_m2": 1.02,
+    "r": 0.807
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 2021.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1611.0,
+    "hist_ghi_kwh_m2_yr": 1905.0,
+    "hist_vs_gsa_ghi_pct": -5.8,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1437.0,
+    "model_vs_gsa_pvout_pct": -10.8
+   }
+  },
+  "solar-hdg-hong-phong-4": {
+   "name_vi": "Nhà máy điện mặt trời Hồng Phong 4 (Hà Đô)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.156,
+    "by_month": {
+     "1": 1.057,
+     "2": 1.13,
+     "3": 1.104,
+     "4": 1.156,
+     "5": 1.146,
+     "6": 1.167,
+     "7": 1.228,
+     "8": 1.193,
+     "9": 1.188,
+     "10": 1.218,
+     "11": 1.21,
+     "12": 1.11
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 5.15,
+    "mean_daily_ghi_gfs": 5.95,
+    "bias_pct": 15.6,
+    "rmse_kwh_m2": 1.18,
+    "r": 0.778
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 2105.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1687.0,
+    "hist_ghi_kwh_m2_yr": 1905.0,
+    "hist_vs_gsa_ghi_pct": -9.5,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1428.0,
+    "model_vs_gsa_pvout_pct": -15.3
+   }
+  },
+  "solar-tta-ho-bau-ngu": {
+   "name_vi": "Nhà máy điện mặt trời Hồ Bầu Ngứ (Trường Thành)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.117,
+    "by_month": {
+     "1": 1.01,
+     "2": 1.044,
+     "3": 1.083,
+     "4": 1.168,
+     "5": 1.156,
+     "6": 1.144,
+     "7": 1.182,
+     "8": 1.133,
+     "9": 1.173,
+     "10": 1.192,
+     "11": 1.117,
+     "12": 0.996
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 5.15,
+    "mean_daily_ghi_gfs": 5.75,
+    "bias_pct": 11.7,
+    "rmse_kwh_m2": 1.08,
+    "r": 0.799
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 2077.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1658.0,
+    "hist_ghi_kwh_m2_yr": 1905.0,
+    "hist_vs_gsa_ghi_pct": -8.3,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1437.0,
+    "model_vs_gsa_pvout_pct": -13.3
+   }
+  },
+  "solar-tta-ho-nui-mot-1": {
+   "name_vi": "Nhà máy điện mặt trời Hồ Núi Một 1 (Trường Thành)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.123,
+    "by_month": {
+     "1": 1.014,
+     "2": 1.052,
+     "3": 1.086,
+     "4": 1.169,
+     "5": 1.16,
+     "6": 1.151,
+     "7": 1.191,
+     "8": 1.143,
+     "9": 1.178,
+     "10": 1.195,
+     "11": 1.124,
+     "12": 1.006
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 5.15,
+    "mean_daily_ghi_gfs": 5.78,
+    "bias_pct": 12.3,
+    "rmse_kwh_m2": 1.09,
+    "r": 0.798
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 2032.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1629.0,
+    "hist_ghi_kwh_m2_yr": 1905.0,
+    "hist_vs_gsa_ghi_pct": -6.3,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1437.0,
+    "model_vs_gsa_pvout_pct": -11.8
+   }
+  },
+  "solar-chp-cu-jut": {
+   "name_vi": "Nhà máy điện mặt trời Cư Jút (CHP)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.123,
+    "by_month": {
+     "1": 1.055,
+     "2": 1.04,
+     "3": 1.094,
+     "4": 1.159,
+     "5": 1.132,
+     "6": 1.203,
+     "7": 1.209,
+     "8": 1.232,
+     "9": 1.156,
+     "10": 1.102,
+     "11": 1.051,
+     "12": 1.034
+    },
+    "n_days_overlap": 950
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 4.85,
+    "mean_daily_ghi_gfs": 5.45,
+    "bias_pct": 12.3,
+    "rmse_kwh_m2": 1.1,
+    "r": 0.764
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1846.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1486.0,
+    "hist_ghi_kwh_m2_yr": 1817.0,
+    "hist_vs_gsa_ghi_pct": -1.6,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1369.0,
+    "model_vs_gsa_pvout_pct": -7.9
+   }
+  },
+  "solar-tmp-thac-mo": {
+   "name_vi": "Nhà máy điện mặt trời Thác Mơ (TMP)",
+   "level": "B",
+   "gfs_over_nasa_ratio": {
+    "all": 1.105,
+    "by_month": {
+     "1": 1.039,
+     "2": 1.029,
+     "3": 1.06,
+     "4": 1.117,
+     "5": 1.084,
+     "6": 1.173,
+     "7": 1.234,
+     "8": 1.219,
+     "9": 1.164,
+     "10": 1.109,
+     "11": 1.057,
+     "12": 1.02
+    },
+    "n_days_overlap": 947
+   },
+   "gfs_vs_nasa": {
+    "n_days": 1824,
+    "period": [
+     "2021-09-02",
+     "2026-08-31"
+    ],
+    "mean_daily_ghi_nasa": 4.91,
+    "mean_daily_ghi_gfs": 5.43,
+    "bias_pct": 10.5,
+    "rmse_kwh_m2": 1.11,
+    "r": 0.68
+   },
+   "vs_gsa": {
+    "gsa_ghi_kwh_m2_yr": 1898.0,
+    "gsa_pvout_csi_kwh_kwp_yr": 1541.0,
+    "hist_ghi_kwh_m2_yr": 1831.0,
+    "hist_vs_gsa_ghi_pct": -3.5,
+    "n_years": 10,
+    "model_yield_kwh_kwp_yr": 1348.0,
+    "model_vs_gsa_pvout_pct": -12.5
+   }
+  }
+ }
+}

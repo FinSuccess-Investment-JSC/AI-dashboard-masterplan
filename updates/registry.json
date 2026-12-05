@@ -12019,6 +12019,38 @@
    "Ngày thiếu bước là null, không nội suy",
    "GFS và IMERG có sai khác hệ thống, không coi là một chuỗi"
   ]
+ },
+ {
+  "id": "solar.potential",
+  "tier": "A",
+  "title": "Tài nguyên bức xạ & tiềm năng phát điện mặt trời: GHI/POA/suất phát điện (pvlib), so cùng kỳ 5 năm/10 năm, dự báo GFS 14 ngày",
+  "job": "refresh-data (CI): scripts/fetch_solar_weather.py hist/gfs → scripts/build_solar_potential.py",
+  "schedule": {
+   "type": "daily",
+   "at": "07:00",
+   "days": "all",
+   "note": "Lịch sử NASA POWER + GFS phân tích chạy hằng ngày; dự báo GFS ra run mới mỗi 6 giờ (00/06/12/18Z, đủ file sau ~4,5 giờ) — scheduler gọi thêm `python scripts/fetch_solar_weather.py gfs && python scripts/build_solar_potential.py` mỗi 6 giờ"
+  },
+  "publication": "NASA POWER hourly (bức xạ trễ ~3 tháng); NOAA GFS run 4 lần/ngày",
+  "source": {
+   "name": "NASA POWER · NOAA GFS · Global Solar Atlas (đối chiếu)",
+   "url": "https://power.larc.nasa.gov/docs/services/api/temporal/hourly/"
+  },
+  "where": {
+   "page": "Dien/index.html",
+   "file": "data/solar-potential.js",
+   "blocks": [
+    "dien-solar-potential"
+   ]
+  },
+  "how": "python scripts/fetch_solar_weather.py hist; python scripts/fetch_solar_weather.py gfs; python scripts/build_solar_potential.py (đọc data/solar/master.json; raw ở data/raw/solar-weather/ không commit). Đoạn sau asof_final là GFS phân tích sơ bộ, tự thay bằng NASA POWER khi có.",
+  "gates": [
+   "Không dữ liệu giả, thiếu thì null, không nội suy rồi coi là số nguồn",
+   "Ngày VN UTC+7, chỉ ngày đủ 24 giờ",
+   "Level C không gwh/cf_ac_pct",
+   "Gia quyền MWp DC / MW AC, không trung bình đơn giản",
+   "Ngày quan sát cuối không lùi so với bản cũ"
+  ]
  }
  ]
 }

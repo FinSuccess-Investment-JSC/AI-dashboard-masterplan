@@ -106,3 +106,8 @@ python scripts/hydro/check_tbc_new_quarter.py || true  # TBC: báo kỳ BCTC m�
 # Gas Supply Monitor (04/12/2026): bản tin PGV mới → data/gas/pgv_gas.json (incremental, lỗi giữ nguyên dữ liệu cũ), rồi dựng data/gas-supply.js
 CI=1 python scripts/gas/build_pgv_gas.py || true
 python scripts/build_gas_supply.py || true
+# Tài nguyên bức xạ & tiềm năng điện mặt trời (05/12/2026): lịch sử NASA POWER (+ GFS phân tích lấp khoảng trống) hằng ngày, dự báo GFS 14 ngày;
+# GFS ra run mới mỗi 6 giờ (00/06/12/18Z, đủ file sau ~4,5 giờ) nên scheduler chỉ cần gọi `fetch_solar_weather.py gfs` thêm mỗi 6 giờ; ở đây chạy một lượt khi job chạy.
+python scripts/fetch_solar_weather.py hist || true
+python scripts/fetch_solar_weather.py gfs || true
+python scripts/build_solar_potential.py || true

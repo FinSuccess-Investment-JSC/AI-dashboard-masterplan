@@ -1,0 +1,15 @@
+{
+  "name": "Cấu hình tham chiếu chuẩn hóa (dùng khi nhà máy thiếu thông số)",
+  "description": "Hệ thống 1 kWp fixed-tilt, dùng để tính suất phát điện tương đối khi không có thông số riêng.",
+  "capacity_kwp": 1,
+  "mount": "fixed",
+  "tilt_rule": "tilt_deg = |vĩ độ| (làm tròn 1 chữ số thập phân)",
+  "azimuth_deg": 180,
+  "temp_coeff_pct_per_c": -0.4,
+  "system_losses_pct": 14,
+  "notes": [
+    "Hợp đồng: data/solar/SCHEMA.md mục 1 (cấu hình tham chiếu chuẩn hóa).",
+    "Thông số riêng của nhà máy (tilt, azimuth, hệ số nhiệt, mount) nếu có nguồn sẽ ghi đè cấu hình này.",
+    "Không dùng cấu hình tham chiếu để suy ra MW AC; GWh/CF chỉ tính cho mức A/B có công suất."
+  ]
+}

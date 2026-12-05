@@ -566,6 +566,7 @@ function build() {
   // 2.x Reservoir Monitor (03/12/2026 theo yêu cầu người dùng): một khối 3 hình (hydro-reservoirs.js); bỏ heatmap dien-31, thẻ vùng, danh sách hồ thiếu/dồi dào.
   panes.hydro.append(qpanel({id: 'hydro-vn', num: '2.2', q: 'Mực nước và trạng thái tích nước hồ thủy điện', main: C('dien-hydro-reservoirs')}));
   panes.hydro.append(qpanel({id: 'hydro-rain', num: '2.3', q: 'Lượng mưa trên lưu vực hồ thủy điện', main: C('dien-hydro-rainfall')}));  // 05/12/2026: mưa thực tế IMERG + dự báo GFS gộp theo lưu vực thượng nguồn (hydro-rainfall.js)
+  panes.hydro.append(qpanel({id: 're-solar', num: '5.2', q: 'Bức xạ đang thuận lợi hơn hay kém hơn lịch sử cho điện mặt trời?', main: C('dien-solar-potential')}));  // 05/12/2026: tài nguyên bức xạ và tiềm năng phát điện mặt trời (solar-potential.js), chỉ báo dẫn dắt, không phải sản lượng thực
 
   /* ---------- 03 Huy động ---------- */
   const yt = CMP.ytd, tth = thermal('ytd'), hY = G('hydro', 'ytd'), up = topContrib('ytd');
@@ -678,7 +679,7 @@ function build() {
       out: [qpanel({id: 'coal-spread', q: 'Giá thị trường điện so với chi phí nhiên liệu than nhập', main: spreadCard('coal')})]},
     gas: {in: [qpanel({id: 'gas-price', q: 'Giá khí & LNG quốc tế theo tháng', main: gasIn})], make: [qpanel({id: 'gas-output', q: 'Sản lượng điện khí & dầu từng tháng so với cùng kỳ', main: typeCards[2]})],
       out: [qpanel({id: 'gas-spread', q: 'Giá thị trường điện so với chi phí nhiên liệu LNG', main: spreadCard('gas')}), qpanel({id: 'gas-pipe', q: 'Dự án điện khí LNG theo trạng thái và năm vận hành', main: pipe})]},
-    re: {in: [], make: [qpanel({id: 're-output', q: 'Sản lượng gió & mặt trời từng tháng so với cùng kỳ', main: typeCards[3]})], out: [qpanel({id: 're-share', q: 'Tỷ trọng gió & mặt trời trong sản lượng hệ thống', main: reShareCard()})]}
+    re: {in: [QP('re-solar')], make: [qpanel({id: 're-output', q: 'Sản lượng gió & mặt trời từng tháng so với cùng kỳ', main: typeCards[3]})], out: [qpanel({id: 're-share', q: 'Tỷ trọng gió & mặt trời trong sản lượng hệ thống', main: reShareCard()})]}
   };
   const U2 = unitM, ciT2 = U2 ? PIr?.coalCost(U2.coalUsd, U2.fx, FUEL.HR_COAL, FUEL.HHV_NC) : null, lgT2 = U2 ? PIr?.gasCost(U2.lngUsd, FUEL.FEE_USD, FUEL.HR_GAS, U2.fx) : null;
   const strips = {

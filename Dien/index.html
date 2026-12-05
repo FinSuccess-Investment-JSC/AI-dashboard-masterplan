@@ -10,6 +10,7 @@
 <title>Ngành Điện Việt Nam · FinSuccess Research</title>
 <link rel="stylesheet" href="app/dashboard-ui.css?v=59eaa38e3c4f">
 <link rel="stylesheet" href="app/hydro-rainfall.css?v=a54ca38434e0">
+<link rel="stylesheet" href="app/solar-potential.css?v=e4641a7d92b3">
 <script src="app/dien-boot.js?v=879d35a413cb"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <script src="app/font-system.js?v=67608d33c0b6"></script>
@@ -18,6 +19,7 @@
 <script src="../data/daily-data.js?v=5d7f50e1998a" defer></script>
 <script src="../data/hydro-reservoirs.js?v=ee888b7cf548" defer></script>
 <script src="../data/hydro-rainfall.js?v=1f20089fdc9a" defer></script>
+<script src="../data/solar-potential.js?v=0ef373c6ebe6" defer></script>
 <script src="../data/hydro-reservoir-params.js?v=610a2963b595" defer></script>
 <script src="app/value-chain.js?v=e7fa6f46247a" defer></script>
 <script src="app/data-math.js?v=ed6356aac3af" defer></script>
@@ -31,6 +33,7 @@
 <script src="app/sector-ticker.js?v=24097f7668e0" defer></script>
 <script src="app/hydro-reservoirs.js?v=c003b22fed58" defer></script>
 <script src="app/hydro-rainfall.js?v=3096a64feeb9" defer></script>
+<script src="app/solar-potential.js?v=4b0fd06053c3" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
 <script src="../data/power-policy.js?v=8a883049e23d" defer></script>
 <script src="app/power-policy.js?v=f923475eb71b" defer></script>
@@ -81,7 +84,7 @@
 <script src="app/power-corp-output.js?v=54ab7d4fb946" defer></script>
 <script src="../data/gas-supply.js?v=f3cdd4542114" defer></script>
 <script src="app/power-gas-supply.js?v=04d854be5261" defer></script>
-<script src="app/power-picture.js?v=c9568d9146fc" defer></script>
+<script src="app/power-picture.js?v=e57689a8f6e9" defer></script>
 <script src="../data/power-overview.js?v=b84ece377c7e" defer></script>
 <script src="../data/power-plant-summary.js?v=81d17b4e78b6" defer></script>
 <script src="app/power-overview-visual.js?v=e3cbc2eb2805" defer></script>
@@ -89,7 +92,7 @@
 <script src="app/power-plant-map.js?v=bb658c9d1576" defer></script>
 <script src="app/power-chart-source.js?v=d5ff98ab4457" defer></script>
 <script src="app/power-labels.js?v=6e633cf95d7c" defer></script>
-<script src="app/site-navigation.js?v=5e80dd70efe3" data-release="20261205-hydro-rainfall-stale"></script>
+<script src="app/site-navigation.js?v=5e80dd70efe3" data-release="20261205-solar-potential"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -263,6 +266,9 @@
     </div>
     <div class="card rm-card cl-wide-src" data-block-id="dien-hydro-rainfall" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
       <div id="hydro-rainfall"></div>
+    </div>
+    <div class="card rm-card cl-wide-src" data-block-id="dien-solar-potential" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
+      <div id="solar-potential"></div>
     </div>
     <h3 class="subhead">Cung – cầu điện Việt Nam</h3>
     <div class="grid two">

@@ -1,0 +1,1005 @@
+{
+  "meta": {
+    "checked_at": "2026-12-05",
+    "sources": [
+      {
+        "id": "ree_bctn_2025",
+        "title": "REE Báo cáo thường niên 2025 (bản Vietstock 17/03/2026)",
+        "url": "https://static2.vietstock.vn/vietstock/2026/3/17/20260316___ree___bao_cao_thuong_nien_nam_2025.pdf",
+        "kind": "company_report",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "ree_bctn_2025_reecorp",
+        "title": "REE BCTN 2025 (reecorp.com)",
+        "url": "https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf",
+        "kind": "company_report",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vcbs_geg",
+        "title": "VCBS/BSC báo cáo cập nhật GEG (danh mục nhà máy điện mặt trời, 2025)",
+        "url": "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "kind": "analyst_report",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "tcct_geg_2025",
+        "title": "Tạp chí Công Thương 06/06/2025: GEG theo đuổi kế hoạch nâng công suất",
+        "url": "https://tapchicongthuong.vn/dien-gia-lai--geg--theo-duoi-ke-hoach-nang-cong-suat-nguon-dien-them-1-gw-141442.htm",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vneconomy_phong_dien",
+        "title": "VnEconomy 08/10/2018: Khánh thành NMĐMT TTC Phong Điền",
+        "url": "https://vneconomy.vn/khanh-thanh-nha-may-dien-mat-troi-ttc-phong-dien.htm",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "pvtech_phong_dien",
+        "title": "PV Tech: Sharp completes 48MW PV project in Vietnam for TTC Group",
+        "url": "https://www.pv-tech.org/sharps-48mw-pv-project-in-vietnam-begins-operation",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_phong_dien",
+        "title": "GEM wiki: Phong Điền solar farm (48 MWp, 2018, Gia Lai Electricity JSC)",
+        "url": "https://gem.wiki/Phong_%C4%90i%E1%BB%81n_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "wiki_krong_pa",
+        "title": "Wikipedia: TTC Krong Pa",
+        "url": "https://en.wikipedia.org/wiki/TTC_Krong_Pa",
+        "kind": "encyclopedia",
+        "licence": "CC BY-SA"
+      },
+      {
+        "id": "vnbusiness_krong_pa",
+        "title": "VnBusiness: TTC khánh thành nhà máy điện mặt trời thứ 2 (Krông Pa 49 MW / 69 MWp)",
+        "url": "https://vnbusiness.vn/ttc-khanh-thanh-nha-may-dien-mat-troi-thu-2.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "baodautu_krong_pa_panels",
+        "title": "Báo Đầu tư: TTC khánh thành NMĐMT hơn 1.400 tỷ (209.100 tấm 330 Wp)",
+        "url": "https://baodautu.vn/ttc-khanh-thanh-nha-may-dien-mat-troi-co-tong-von-dau-tu-hon-1400-ty-dong-d91921.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "baodautu_krong_pa_owner",
+        "title": "Báo Đầu tư: TTC chọn tổng thầu NMĐMT Krông Pa (chủ đầu tư GEC)",
+        "url": "https://baodautu.vn/tap-doan-ttc-da-chon-duoc-tong-thau-du-an-nha-may-dien-mat-troi-krong-pa-d77913.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_duc_hue_ttc",
+        "title": "GEM wiki: Đức Huệ TTC solar farm (49 MWp, 2019, tọa độ 10.9147 106.2701)",
+        "url": "https://www.gem.wiki/%C4%90%E1%BB%A9c_Hu%E1%BB%87_TTC_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "vneconomy_duc_hue",
+        "title": "VnEconomy: Hawee IDC tổng thầu EPC NMĐMT TTC Đức Huệ 1 (Long An)",
+        "url": "https://vneconomy.vn/hawee-idc-lam-tong-thau-epc-xay-dung-nha-may-dien-mat-troi-tai-long-an.htm",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_ham_phu",
+        "title": "GEM wiki: Ham Phu solar farm (49 MWp, 2019, tọa độ 11.1550 108.0701)",
+        "url": "https://gem.wiki/Ham_Phu_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "bizhub_ttc_ham_phu",
+        "title": "Viet Nam News/Bizhub: TTC Group opens solar power plant in Bình Thuận",
+        "url": "https://bizhub.vietnamnews.vn/ttc-group-opens-solar-power-plant-in-binh-thuan-post305895.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "tcct_truc_son",
+        "title": "Tạp chí Công Thương: GEC vận hành thương mại NMĐMT Trúc Sơn (44,4 MWp, 14/6/2019)",
+        "url": "https://tapchicongthuong.vn/gec-van-hanh-thuong-mai-nha-may-dien-mat-troi-truc-son-63602.htm",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_truc_son",
+        "title": "GEM wiki: Trúc Sơn solar farm (44 MWp, tọa độ 12.5901 107.926; chủ sở hữu GEM ghi khác GEG)",
+        "url": "https://gem.wiki/Tr%C3%BAc_S%C6%A1n_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "fpts_hdg",
+        "title": "FPTS HDG Quick Update 2025: Hồng Phong 4 hạch toán giá FiT1, chưa có kết luận giá bán",
+        "url": "https://file.fpts.com.vn/FileStore2/File/2025/11/19/HDGQuick_Update_Report202508_69f12d3f.pdf",
+        "kind": "analyst_report",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "hdg_baophapluat_2026",
+        "title": "Doanh nhân & Pháp luật 04/09/2026: HDG rà soát rủi ro thu hồi giá điện FiT",
+        "url": "https://doanhnhan.baophapluat.vn/lai-rong-tap-doan-ha-do-hdg-vot-len-386-ty-dong-sau-soat-xet-lo-rui-ro-thu-hoi-gia-dien-fit.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "dien_index_hdg",
+        "title": "Dien/index.html (repo): HDG 462 MW, mặt trời 98 MW",
+        "url": "Dien/index.html",
+        "kind": "internal",
+        "licence": "nội bộ"
+      },
+      {
+        "id": "nguoiquansat_hdg_hp4",
+        "title": "Người Quan Sát: Thanh tra Chính phủ nêu Hà Đô trong vi phạm ĐMT Bình Thuận (chủ đầu tư CTCP Hà Đô Bình Thuận, 100% HDG)",
+        "url": "https://nguoiquansat.vn/thanh-tra-chinh-phu-goi-ten-ha-do-hdg-trong-loat-vi-pham-dien-mat-troi-o-binh-thuan-107040.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "baobinhthuan_hp4",
+        "title": "Báo Bình Thuận: 48MWp solar power plant inaugurated in Hong Phong",
+        "url": "https://en.baobinhthuan.com.vn/print/90973.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "tinnhanh_hp4",
+        "title": "Tin nhanh chứng khoán: Nhà máy ĐMT Hồng Phong 4 hòa lưới điện quốc gia (07/06/2019)",
+        "url": "https://www.tinnhanhchungkhoan.vn/nha-may-dien-mat-troi-hong-phong-4-hoa-luoi-dien-quoc-gia-tag66459.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_hong_phong_4",
+        "title": "GEM wiki: Hong Phong 4 solar farm (48 MWp, Ha Do Group 100%)",
+        "url": "https://gem.wiki/Hong_Phong_4_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "vietnamnews_ninh_phuoc",
+        "title": "Viet Nam News 24/10/2020: One more solar power plant inaugurated in Ninh Thuận (Hà Đô Ninh Phước, 58,7 ha)",
+        "url": "https://vietnamnews.vn/economy/803883/one-more-solar-power-plant-inaugurated-in-ninh-thuan.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vtv_phuoc_thai_1",
+        "title": "VTV: Work starts on Phước Thái 1 solar farm (50 MWp, tấm đa tinh thể)",
+        "url": "https://english.vtv.vn/news/work-starts-on-phuoc-thai-1-solar-farm-20191002110426394.htm",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "pt_ha_do_ninh_phuoc",
+        "title": "Power Technology/GlobalData: Hà Đô Ninh Phước solar PV park",
+        "url": "https://www.power-technology.com/marketdata/ha-do-ninh-phuoc-solar-pv-park-vietnam",
+        "kind": "marketdata",
+        "licence": "tham khảo, không sao chép"
+      },
+      {
+        "id": "gem_phuoc_thai",
+        "title": "GEM wiki: Phước Thái solar farm (phase 1 = Hà Đô 50 MWp)",
+        "url": "https://gem.wiki/Ph%C6%B0%E1%BB%9Bc_Th%C3%A1i_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "tta_bctn_2025",
+        "title": "TTA BCTN 2025 (bản scan, chưa trích được chữ)",
+        "url": "https://truongthanhgroup.com.vn/wp-content/uploads/2026/04/20260410-TTA-CBTT-Bao-cao-thuong-nien-2025-che-tt.pdf",
+        "kind": "company_report",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vietnamnews_bau_ngu",
+        "title": "Viet Nam News 01/04/2018: Ninh Thuận kicks off solar project (Hồ Bầu Ngứ, Trường Thành BOO)",
+        "url": "https://vietnamnews.vn/economy/425526/ninh-thuan-kicks-off-solar-project-worth-50-8-million.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vietstock_tta_bau_ngu",
+        "title": "iWealth/Vietnamnet/Nangluongvietnam: Trường Thành Group, Hồ Bầu Ngứ ~62 MWp (61,776 MWp), vận hành Q4/2019",
+        "url": "https://nangluongvietnam.vn/co-hoi-dau-tu-co-phieu-truong-thanh-group-25222.html",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vietnambiz_ho_nui_mot",
+        "title": "Vietnambiz 29/12/2020: Hồ Núi Một 1 vận hành thương mại (50 MWp; 112.308 tấm 445 Wp; 12 trạm inverter 3,54 MW)",
+        "url": "https://vietnambiz.vn/du-an-dien-mat-troi-ho-nui-mot-1-chinh-thuc-van-hanh-thuong-mai-20201229102308708.htm",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "cafef_ho_nui_mot",
+        "title": "CafeF 29/12/2020: Trang trại ĐMT Hồ Núi Một 1 vận hành thương mại",
+        "url": "https://cafef.vn/trang-trai-dien-mat-troi-ho-nui-mot-1-van-hanh-thuong-mai-20201229171859857.chn",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "vov_cu_jut",
+        "title": "VOV: NMĐMT Cư Jút hòa lưới điện quốc gia (chủ đầu tư EVNCHP, 50 MWAC, 94,71 triệu kWh/năm)",
+        "url": "https://vov.vn/kinh-te/nha-may-dien-mat-troi-cu-jut-hoa-luoi-dien-quoc-gia-954617.vov",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "qdnd_cu_jut",
+        "title": "QDND: Solar power projects wake up potential of Central Highland district (Cư Jút ~187.000 tấm, ~65 ha)",
+        "url": "https://en.qdnd.vn/economy/special-reports/solar-power-projects-wake-up-potential-of-central-highland-district-510813",
+        "kind": "press",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_cu_jut",
+        "title": "GEM wiki: Cư Jut solar farm (50 MWac, 2019)",
+        "url": "https://gem.wiki/C%C6%B0_Jut_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "evn_thac_mo",
+        "title": "EVN: Thac Mo solar power plant energized to the national grid (07/12/2020)",
+        "url": "https://en.evn.com.vn/d6/news/Thac-Mo-solar-power-plant-energized-to-the-national-grid-66-163-2083.aspx",
+        "kind": "company_news",
+        "licence": "trích dẫn sự kiện"
+      },
+      {
+        "id": "gem_thac_mo",
+        "title": "GEM wiki: Thac Mo solar farm (50 MWp, 2020)",
+        "url": "https://gem.wiki/Thac_Mo_solar_farm",
+        "kind": "gem",
+        "licence": "CC BY 4.0 (kiểm tra TZ ID)"
+      },
+      {
+        "id": "osm_w881706485",
+        "title": "OSM way 881706485: Nhà máy điện mặt trời Hà Đô Ninh Phước",
+        "url": "https://www.openstreetmap.org/way/881706485",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_w1085800907",
+        "title": "OSM way 1085800907: Nhà máy điện mặt trời Hồng Phong 4",
+        "url": "https://www.openstreetmap.org/way/1085800907",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_r1318145126",
+        "title": "OSM relation 1318145126: Dự án điện mặt trời Hồ Núi Một",
+        "url": "https://www.openstreetmap.org/relation/1318145126",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_r18089020",
+        "title": "OSM relation 18089020: Điện mặt trời Bàu Ngư (tên viết khác Hồ Bầu Ngứ)",
+        "url": "https://www.openstreetmap.org/relation/18089020",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_w1318145067",
+        "title": "OSM way 1318145067: Nhà máy Điện mặt trời Cư Jút",
+        "url": "https://www.openstreetmap.org/way/1318145067",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_r16135954",
+        "title": "OSM relation 16135954: Nhà máy Điện mặt trời Thác Mơ",
+        "url": "https://www.openstreetmap.org/relation/16135954",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_w1273328704",
+        "title": "OSM way 1273328704: Nhà máy Điện mặt trời TTC Trúc Sơn",
+        "url": "https://www.openstreetmap.org/way/1273328704",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_w924409544",
+        "title": "OSM way 924409544: đa giác điện mặt trời không tên tại Hàm Phú (trùng GEM Ham Phu)",
+        "url": "https://www.openstreetmap.org/way/924409544",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_duc_hue_unnamed",
+        "title": "OSM way 1318145139 / 1318145138: đa giác điện mặt trời không tên cạnh toạ độ GEM Đức Huệ",
+        "url": "https://www.openstreetmap.org/way/1318145139",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_w1458698980",
+        "title": "OSM way 1458698980: đa giác điện mặt trời không tên, Krông Pa (ứng viên, chưa xác minh)",
+        "url": "https://www.openstreetmap.org/way/1458698980",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "osm_hue_cluster",
+        "title": "OSM ways 1458704040–1458704047: cụm đa giác điện mặt trời không tên, đông Phong Điền (ứng viên, chưa xác minh)",
+        "url": "https://www.openstreetmap.org/way/1458704040",
+        "kind": "osm",
+        "licence": "ODbL"
+      },
+      {
+        "id": "gem_summary_sheet",
+        "title": "GEM Global Solar Power Tracker (trang dự án, tải dữ liệu)",
+        "url": "https://globalenergymonitor.org/projects/global-solar-power-tracker",
+        "kind": "gem",
+        "licence": "CC BY 4.0; bản ghi TZ ID: CC BY-NC 4.0"
+      }
+    ],
+    "pilot": [
+      "REE",
+      "GEG",
+      "HDG",
+      "TTA"
+    ],
+    "licence_notes": [
+      "Global Energy Monitor – Global Solar Power Tracker: CC BY 4.0 (trích dẫn: 'Global Solar Power Tracker, Global Energy Monitor, February 2026 release'). Bản ghi có 'TZ ID' ở cột Other IDs là dữ liệu TransitionZero Solar Asset Mapper, giấy phép CC BY-NC 4.0 (chỉ phi thương mại). Mọi dòng chỉ dựa vào một bản ghi dẫn xuất TransitionZero được gắn licence_review=true và chưa dùng thương mại cho tới khi rà soát.",
+      "GEM dùng trong file này chỉ qua trang gem.wiki (tóm tắt) và bảng tổng hợp công khai; chưa tải được tệp Excel/CSV đầy đủ (cần biểu mẫu), nên chưa đối chiếu được cột TZ ID: dòng nào tọa độ hoặc công suất chỉ có nguồn GEM được gắn licence_review=true (thận trọng).",
+      "OpenStreetMap (tọa độ đa giác nhà máy qua Overpass API): ODbL 1.0, © OpenStreetMap contributors; cần ghi nguồn và chia sẻ tương tự cho cơ sở dữ liệu dẫn xuất.",
+      "NASA POWER (khí tượng/bức xạ lịch sử, nguồn dự phòng): dữ liệu mở của NASA, không giới hạn sử dụng, đề nghị ghi nguồn 'NASA POWER'.",
+      "ERA5 / Copernicus CDS: Giấy phép Copernicus (miễn phí, dùng thương mại được, bắt buộc ghi 'Contains modified Copernicus Climate Change Service information'); cần ~/.cdsapirc.",
+      "NOAA GFS: dữ liệu liên bang Hoa Kỳ, phạm vi công cộng, đề nghị ghi nguồn NOAA/NCEP.",
+      "Global Solar Atlas (PVOUT dài hạn): CC BY 4.0, © 2024 World Bank Group, cung cấp bởi Solargis; ghi nguồn 'Global Solar Atlas 2.0, Solar resource data: Solargis'.",
+      "Báo cáo thường niên/BCTC doanh nghiệp, báo chí, tài liệu EVN/VCBS: dùng làm nguồn dẫn chứng sự kiện (công suất, sở hữu, COD); chỉ trích dẫn số liệu, không sao chép nội dung có bản quyền."
+    ],
+    "region_rule": "Vùng theo phân vùng địa lý cũ (trước sáp nhập tỉnh 01/07/2025) của tỉnh nơi đặt nhà máy: Thừa Thiên Huế = Bắc Trung Bộ; Ninh Thuận, Bình Thuận = Nam Trung Bộ; Gia Lai, Đắk Nông = Tây Nguyên; Bình Phước = Đông Nam Bộ; Long An = Đồng bằng sông Cửu Long.",
+    "province_rule": "Trường province là tên tỉnh/thành sau sáp nhập (hiệu lực 01/07/2025); tên tỉnh cũ ghi ở province_old để đối chiếu nguồn báo chí/GEM.",
+    "notes": [
+      "Chưa tải được tệp đầy đủ của Global Solar Power Tracker (cần biểu mẫu); gem.wiki chặn truy cập tự động (HTTP 403). Số liệu GEM trong file chỉ lấy qua tóm tắt tìm kiếm của trang gem.wiki và luôn đối chiếu thêm nguồn khác khi có.",
+      "Tọa độ chủ yếu lấy tâm đa giác OpenStreetMap (Overpass API, ODbL) đối chiếu tên dự án; dòng nào chưa khớp tên/chủ sở hữu được đặt coord_estimated=true.",
+      "Không dòng nào đạt mức A: chưa tìm thấy nguồn công bố hệ số nhiệt (temp_coeff) của tấm pin cho bất kỳ nhà máy nào; dùng cấu hình tham chiếu -0,40 %/°C khi tính.",
+      "REE không sở hữu trực tiếp nhà máy điện mặt trời mặt đất quy mô lớn trong danh mục này: mảng mặt trời của REE là điện mặt trời áp mái phân tán (REE SE Holdings 118,7 MWp, nhiều địa điểm, không có tọa độ từng điểm) nên đưa vào excluded; REE chỉ có cổ phần gián tiếp ở TMP, CHP (tỷ lệ chưa xác minh nên stake_pct=null)."
+    ],
+    "generated_by": "scripts/build_solar_master.py",
+    "input": "data/solar/sources/plants.json",
+    "reference_config": "data/solar/reference-config.json",
+    "urls_used": [
+      "Dien/index.html",
+      "https://baodautu.vn/tap-doan-ttc-da-chon-duoc-tong-thau-du-an-nha-may-dien-mat-troi-krong-pa-d77913.html",
+      "https://baodautu.vn/ttc-khanh-thanh-nha-may-dien-mat-troi-co-tong-von-dau-tu-hon-1400-ty-dong-d91921.html",
+      "https://bizhub.vietnamnews.vn/ttc-group-opens-solar-power-plant-in-binh-thuan-post305895.html",
+      "https://cafef.vn/trang-trai-dien-mat-troi-ho-nui-mot-1-van-hanh-thuong-mai-20201229171859857.chn",
+      "https://doanhnhan.baophapluat.vn/lai-rong-tap-doan-ha-do-hdg-vot-len-386-ty-dong-sau-soat-xet-lo-rui-ro-thu-hoi-gia-dien-fit.html",
+      "https://en.baobinhthuan.com.vn/print/90973.html",
+      "https://en.evn.com.vn/d6/news/Thac-Mo-solar-power-plant-energized-to-the-national-grid-66-163-2083.aspx",
+      "https://en.qdnd.vn/economy/special-reports/solar-power-projects-wake-up-potential-of-central-highland-district-510813",
+      "https://en.wikipedia.org/wiki/TTC_Krong_Pa",
+      "https://english.vtv.vn/news/work-starts-on-phuoc-thai-1-solar-farm-20191002110426394.htm",
+      "https://file.fpts.com.vn/FileStore2/File/2025/11/19/HDGQuick_Update_Report202508_69f12d3f.pdf",
+      "https://gem.wiki/C%C6%B0_Jut_solar_farm",
+      "https://gem.wiki/Ham_Phu_solar_farm",
+      "https://gem.wiki/Hong_Phong_4_solar_farm",
+      "https://gem.wiki/Ph%C6%B0%E1%BB%9Bc_Th%C3%A1i_solar_farm",
+      "https://gem.wiki/Phong_%C4%90i%E1%BB%81n_solar_farm",
+      "https://gem.wiki/Thac_Mo_solar_farm",
+      "https://gem.wiki/Tr%C3%BAc_S%C6%A1n_solar_farm",
+      "https://nangluongvietnam.vn/co-hoi-dau-tu-co-phieu-truong-thanh-group-25222.html",
+      "https://new.bsc.com.vn/Report/ReportFile/12763832",
+      "https://nguoiquansat.vn/thanh-tra-chinh-phu-goi-ten-ha-do-hdg-trong-loat-vi-pham-dien-mat-troi-o-binh-thuan-107040.html",
+      "https://static2.vietstock.vn/vietstock/2026/3/17/20260316___ree___bao_cao_thuong_nien_nam_2025.pdf",
+      "https://tapchicongthuong.vn/gec-van-hanh-thuong-mai-nha-may-dien-mat-troi-truc-son-63602.htm",
+      "https://truongthanhgroup.com.vn/wp-content/uploads/2026/04/20260410-TTA-CBTT-Bao-cao-thuong-nien-2025-che-tt.pdf",
+      "https://vietnambiz.vn/du-an-dien-mat-troi-ho-nui-mot-1-chinh-thuc-van-hanh-thuong-mai-20201229102308708.htm",
+      "https://vietnamnews.vn/economy/425526/ninh-thuan-kicks-off-solar-project-worth-50-8-million.html",
+      "https://vietnamnews.vn/economy/803883/one-more-solar-power-plant-inaugurated-in-ninh-thuan.html",
+      "https://vnbusiness.vn/ttc-khanh-thanh-nha-may-dien-mat-troi-thu-2.html",
+      "https://vneconomy.vn/hawee-idc-lam-tong-thau-epc-xay-dung-nha-may-dien-mat-troi-tai-long-an.htm",
+      "https://vneconomy.vn/khanh-thanh-nha-may-dien-mat-troi-ttc-phong-dien.htm",
+      "https://vov.vn/kinh-te/nha-may-dien-mat-troi-cu-jut-hoa-luoi-dien-quoc-gia-954617.vov",
+      "https://www.gem.wiki/%C4%90%E1%BB%A9c_Hu%E1%BB%87_TTC_solar_farm",
+      "https://www.openstreetmap.org/relation/1318145126",
+      "https://www.openstreetmap.org/relation/16135954",
+      "https://www.openstreetmap.org/relation/18089020",
+      "https://www.openstreetmap.org/way/1085800907",
+      "https://www.openstreetmap.org/way/1273328704",
+      "https://www.openstreetmap.org/way/1318145067",
+      "https://www.openstreetmap.org/way/1318145139",
+      "https://www.openstreetmap.org/way/1458698980",
+      "https://www.openstreetmap.org/way/1458704040",
+      "https://www.openstreetmap.org/way/881706485",
+      "https://www.openstreetmap.org/way/924409544",
+      "https://www.power-technology.com/marketdata/ha-do-ninh-phuoc-solar-pv-park-vietnam",
+      "https://www.pv-tech.org/sharps-48mw-pv-project-in-vietnam-begins-operation",
+      "https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf",
+      "https://www.tinnhanhchungkhoan.vn/nha-may-dien-mat-troi-hong-phong-4-hoa-luoi-dien-quoc-gia-tag66459.html"
+    ]
+  },
+  "plants": [
+    {
+      "id": "solar-geg-phong-dien",
+      "name_vi": "Nhà máy điện mặt trời TTC Phong Điền (GEG)",
+      "province": "Thành phố Huế",
+      "region": "Bắc Trung Bộ",
+      "lat": 16.5935,
+      "lon": 107.4668,
+      "coord_estimated": true,
+      "mwp_dc": 48,
+      "mw_ac": 35,
+      "cod": "2018",
+      "owner": "Công ty CP Điện Gia Lai (GEG)",
+      "ticker": "GEG",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "Danh mục điện mặt trời GEG theo VCBS (2025) có Phong Điền 48 MWp (2018); VnEconomy 10/2018: chủ đầu tư GEC (thành viên TTC). Tỷ lệ sở hữu hiện tại chưa tìm thấy nguồn nên stake_pct=null (không mặc định 100%). Bắt đầu là liên doanh với Sharp và TTC (PV Tech 2018).",
+      "module_type": null,
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": 1.371,
+      "coord_source": "Ước tính: cụm đa giác OSM không tên (ways 1458704040–47) cách thị trấn Phong Điền ~12 km hướng đông; VnEconomy mô tả thôn Mỹ Hòa, xã Điền Lộc, cách trung tâm Phong Điền 16 km về phía đông. Chưa đối chiếu độc lập (GEM chỉ qua tóm tắt, không lấy được tọa độ).",
+      "ownership_source": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://vneconomy.vn/khanh-thanh-nha-may-dien-mat-troi-ttc-phong-dien.htm"
+      ],
+      "spec_sources": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://vneconomy.vn/khanh-thanh-nha-may-dien-mat-troi-ttc-phong-dien.htm",
+        "https://www.pv-tech.org/sharps-48mw-pv-project-in-vietnam-begins-operation",
+        "https://gem.wiki/Phong_%C4%90i%E1%BB%81n_solar_farm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: loại tấm pin, inverter, hệ số nhiệt",
+      "province_old": "Thừa Thiên Huế",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "35 MW (VnEconomy) coi là MW AC danh định, 48 MWp theo VCBS/GEM là DC (dc_ac 1,37). 145.560 tấm pin (VnEconomy) chưa nêu model; Sharp là nhà thầu/đối tác. Đóng điện 25/09/2018, khánh thành 05/10/2018 (COD pháp lý chưa xác minh nên ghi năm). Tọa độ cần xác minh bằng GEM hoặc ảnh vệ tinh.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/1458704040",
+        "https://vneconomy.vn/khanh-thanh-nha-may-dien-mat-troi-ttc-phong-dien.htm"
+      ]
+    },
+    {
+      "id": "solar-geg-krong-pa",
+      "name_vi": "Nhà máy điện mặt trời TTC Krông Pa (GEG)",
+      "province": "Gia Lai",
+      "region": "Tây Nguyên",
+      "lat": 13.2203,
+      "lon": 108.6043,
+      "coord_estimated": true,
+      "mwp_dc": 69,
+      "mw_ac": 49,
+      "cod": "2018-11",
+      "owner": "Công ty CP Điện Gia Lai (GEG)",
+      "ticker": "GEG",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "VCBS (2025) liệt kê Krông Pa 69 MWp (2018) trong điện mặt trời GEG; Báo Đầu tư 2018: chủ đầu tư GEC. Cảnh báo: dễ nhầm với Krông Pa (49 MW) của Bamboo Capital/BCG trên OSM/GEM (ownership GEM 'Krông Pa 2' = Bamboo). Tỷ lệ sở hữu chưa có nguồn.",
+      "module_type": "Tấm 330 Wp, 209.100 tấm (báo chí 2018; hãng/công nghệ chưa nêu)",
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": 1.408,
+      "coord_source": "Ước tính: đa giác OSM không tên (way 1458698980) gần mô tả 'cạnh QL25, cách thị trấn Phú Túc ~4 km về phía tây, xã Chư Gu' (Wikipedia); chưa xác minh khác với nhà máy Krông Pa/Krông Pa 2 của Bamboo Capital ở 13.23N 108.66E.",
+      "ownership_source": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://baodautu.vn/tap-doan-ttc-da-chon-duoc-tong-thau-du-an-nha-may-dien-mat-troi-krong-pa-d77913.html"
+      ],
+      "spec_sources": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://vnbusiness.vn/ttc-khanh-thanh-nha-may-dien-mat-troi-thu-2.html",
+        "https://baodautu.vn/ttc-khanh-thanh-nha-may-dien-mat-troi-co-tong-von-dau-tu-hon-1400-ty-dong-d91921.html",
+        "https://en.wikipedia.org/wiki/TTC_Krong_Pa"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: inverter, hệ số nhiệt",
+      "province_old": "Gia Lai",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "209.100 x 330 Wp = 69,0 MWp khớp 69 MWp (DC); 49 MW là MW AC (dc_ac 1,41, cao nhưng khớp số báo chí). Đóng điện 04/11/2018, khánh thành 12/2018. Sản lượng thiết kế ~103 triệu kWh/năm (Wikipedia/VnBusiness). Tọa độ ước tính, ưu tiên xác minh.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/1458698980",
+        "https://en.wikipedia.org/wiki/TTC_Krong_Pa"
+      ]
+    },
+    {
+      "id": "solar-geg-duc-hue-1",
+      "name_vi": "Nhà máy điện mặt trời TTC Đức Huệ 1 (GEG)",
+      "province": "Tây Ninh",
+      "region": "Đồng bằng sông Cửu Long",
+      "lat": 10.9147,
+      "lon": 106.2701,
+      "coord_estimated": true,
+      "mwp_dc": 49,
+      "mw_ac": null,
+      "cod": "2019",
+      "owner": "Công ty CP Điện Gia Lai (GEG)",
+      "ticker": "GEG",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "VCBS (2025) liệt kê Đức Huệ 1 (Long An, 49 MWp, 2019) trong điện mặt trời GEG. GEM ghi chủ sở hữu 'TTC Group 100%' còn Energy Monitor ghi Gia Lai Hydropower + TTC-Đức Huệ Long An Power: nguồn mâu thuẫn, tỷ lệ GEG chưa xác minh (stake_pct=null).",
+      "module_type": null,
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "GEM wiki (Đức Huệ TTC solar farm) 10.9147, 106.2701; có hai đa giác OSM không tên cạnh đó (10.917N 106.258E và 10.919N 106.266E). Chưa tải được tệp GEM để xác nhận cấp độ chính xác.",
+      "ownership_source": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832"
+      ],
+      "spec_sources": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://www.gem.wiki/%C4%90%E1%BB%A9c_Hu%E1%BB%87_TTC_solar_farm",
+        "https://vneconomy.vn/hawee-idc-lam-tong-thau-epc-xay-dung-nha-may-dien-mat-troi-tai-long-an.htm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, loại tấm pin, inverter, hệ số nhiệt",
+      "province_old": "Long An",
+      "checked_at": "2026-12-05",
+      "licence_flags": [
+        "gem_only"
+      ],
+      "licence_review": true,
+      "note": "Nối lưới 500 kV ngày 08/04/2019, khởi công 31/08/2018 (VnEconomy); EPC Hawee IDC, thiết bị Sharp tham gia. Không nhầm với TTC Đức Huệ 2 (49 MWp) và Europlast Long An (50 MW) ở gần đó. MW AC chưa có nguồn.",
+      "coord_ref_urls": [
+        "https://www.gem.wiki/%C4%90%E1%BB%A9c_Hu%E1%BB%87_TTC_solar_farm",
+        "https://www.openstreetmap.org/way/1318145139"
+      ]
+    },
+    {
+      "id": "solar-geg-ham-phu-2",
+      "name_vi": "Nhà máy điện mặt trời TTC Hàm Phú 2 (GEG)",
+      "province": "Lâm Đồng",
+      "region": "Nam Trung Bộ",
+      "lat": 11.1565,
+      "lon": 108.0722,
+      "coord_estimated": false,
+      "mwp_dc": 49,
+      "mw_ac": null,
+      "cod": "2019-04",
+      "owner": "Công ty CP Điện Gia Lai (GEG)",
+      "ticker": "GEG",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "VCBS (2025) liệt kê Hàm Phú 2 (Bình Thuận, 49 MWp, 2019) trong điện mặt trời GEG; GlobalData: chủ sở hữu Gia Lai Hydropower + TTC-Đức Huệ Long An Power. Tỷ lệ chưa xác minh.",
+      "module_type": null,
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM way 924409544 (11.1565, 108.0722) trùng GEM Ham Phu solar farm (11.1550, 108.0701), hai nguồn độc lập cách nhau ~0,3 km; xã Hàm Phú, huyện Hàm Thuận Bắc.",
+      "ownership_source": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832"
+      ],
+      "spec_sources": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://gem.wiki/Ham_Phu_solar_farm",
+        "https://bizhub.vietnamnews.vn/ttc-group-opens-solar-power-plant-in-binh-thuan-post305895.html"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, loại tấm pin, inverter, hệ số nhiệt",
+      "province_old": "Bình Thuận",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "Tổng vốn >43 triệu USD (Viet Nam News); đưa vào vận hành 04/2019. Không nhầm với 'Hàm Phú 1' (khác chủ). MW AC chưa có nguồn.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/924409544",
+        "https://gem.wiki/Ham_Phu_solar_farm"
+      ]
+    },
+    {
+      "id": "solar-geg-truc-son",
+      "name_vi": "Nhà máy điện mặt trời Trúc Sơn (GEG)",
+      "province": "Lâm Đồng",
+      "region": "Tây Nguyên",
+      "lat": 12.59,
+      "lon": 107.9274,
+      "coord_estimated": false,
+      "mwp_dc": 44.4,
+      "mw_ac": null,
+      "cod": "2019-06-14",
+      "owner": "Công ty CP Điện Gia Lai (GEG)",
+      "ticker": "GEG",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "VCBS (2025) liệt kê Trúc Sơn (Đắk Nông, 45 MWp, 2019) trong điện mặt trời GEG; Tạp chí Công Thương 2019: GEC vận hành thương mại. Mâu thuẫn: GEM ghi chủ sở hữu Thanh Niên Media/Univergy/Europe Clean Energies (liên doanh được cấp chủ trương 2018). Cần BCTN GEG để chốt tỷ lệ.",
+      "module_type": null,
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM way 1273328704 'TTC Trúc Sơn' (12.5900, 107.9274) trùng GEM Trúc Sơn (12.5901, 107.9260), xã Trúc Sơn, huyện Cư Jút.",
+      "ownership_source": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://tapchicongthuong.vn/gec-van-hanh-thuong-mai-nha-may-dien-mat-troi-truc-son-63602.htm"
+      ],
+      "spec_sources": [
+        "https://new.bsc.com.vn/Report/ReportFile/12763832",
+        "https://tapchicongthuong.vn/gec-van-hanh-thuong-mai-nha-may-dien-mat-troi-truc-son-63602.htm",
+        "https://gem.wiki/Tr%C3%BAc_S%C6%A1n_solar_farm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, loại tấm pin, inverter, hệ số nhiệt",
+      "province_old": "Đắk Nông",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "COD 14/06/2019 theo Tạp chí Công Thương; vốn 843 tỷ đồng (số liệu GEC) khác 1.107,9 tỷ (nguồn khác). VCBS làm tròn 45 MWp, các nguồn khác 44,4 MWp (dùng 44,4). MW AC chưa có nguồn.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/1273328704",
+        "https://gem.wiki/Tr%C3%BAc_S%C6%A1n_solar_farm"
+      ]
+    },
+    {
+      "id": "solar-hdg-ha-do-ninh-phuoc",
+      "name_vi": "Nhà máy điện mặt trời Hà Đô Ninh Phước (Phước Thái 1)",
+      "province": "Khánh Hòa",
+      "region": "Nam Trung Bộ",
+      "lat": 11.5847,
+      "lon": 108.8605,
+      "coord_estimated": false,
+      "mwp_dc": 50,
+      "mw_ac": null,
+      "cod": "2020-09",
+      "owner": "CTCP Tập đoàn Hà Đô (HDG)",
+      "ticker": "HDG",
+      "stake_pct": 100,
+      "ownership_verified": true,
+      "ownership_note": "GEM: phase 1 Hà Đô Group 100%; Dien/index.html: HDG mặt trời 98 MW = 50 (Ninh Phước) + 48 (Hồng Phong 4) khớp. Phase 2/3 Phước Thái là nhà máy khác (EVN), không tính. Mức sở hữu qua công ty con, chưa có trích BCTN riêng.",
+      "module_type": "Đa tinh thể (poly-Si) theo VTV 2019; hãng/công suất tấm chưa nêu",
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM way 881706485 'Nhà máy điện mặt trời Hà Đô Ninh Phước' (11.5847, 108.8605), xã Phước Thái/Phước Ninh, huyện Ninh Phước.",
+      "ownership_source": [
+        "Dien/index.html",
+        "https://doanhnhan.baophapluat.vn/lai-rong-tap-doan-ha-do-hdg-vot-len-386-ty-dong-sau-soat-xet-lo-rui-ro-thu-hoi-gia-dien-fit.html",
+        "https://gem.wiki/Ph%C6%B0%E1%BB%9Bc_Th%C3%A1i_solar_farm"
+      ],
+      "spec_sources": [
+        "https://english.vtv.vn/news/work-starts-on-phuoc-thai-1-solar-farm-20191002110426394.htm",
+        "https://vietnamnews.vn/economy/803883/one-more-solar-power-plant-inaugurated-in-ninh-thuan.html",
+        "https://www.power-technology.com/marketdata/ha-do-ninh-phuoc-solar-pv-park-vietnam",
+        "https://gem.wiki/Ph%C6%B0%E1%BB%9Bc_Th%C3%A1i_solar_farm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, inverter, hệ số nhiệt",
+      "province_old": "Ninh Thuận",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "Hòa lưới 01/09/2020, khánh thành 24/10/2020, đất 58,7 ha; sản lượng GlobalData ~92.000 MWh/năm. GlobalData ghi 'tracker IdeemaTec' nhưng nguồn đơn lẻ, chưa xác minh nên mount=null. MW AC chưa có nguồn.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/881706485",
+        "https://vietnamnews.vn/economy/803883/one-more-solar-power-plant-inaugurated-in-ninh-thuan.html"
+      ]
+    },
+    {
+      "id": "solar-hdg-hong-phong-4",
+      "name_vi": "Nhà máy điện mặt trời Hồng Phong 4 (Hà Đô)",
+      "province": "Lâm Đồng",
+      "region": "Nam Trung Bộ",
+      "lat": 11.0443,
+      "lon": 108.3225,
+      "coord_estimated": false,
+      "mwp_dc": 48,
+      "mw_ac": null,
+      "cod": "2019-06-04",
+      "owner": "CTCP Tập đoàn Hà Đô (HDG), qua CTCP Hà Đô Bình Thuận",
+      "ticker": "HDG",
+      "stake_pct": 100,
+      "ownership_verified": true,
+      "ownership_note": "Thanh tra Chính phủ: chủ đầu tư CTCP Hà Đô Bình Thuận, công ty con 100% vốn HDG; FPTS 2025: HDG còn hạch toán Hồng Phong 4 theo giá FiT1, chưa có kết luận giá bán; BCTC bán niên 2026 có lưu ý rà soát FiT (Dien/index.html).",
+      "module_type": null,
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM way 1085800907 'Nhà máy điện mặt trời Hồng Phong 4' (11.0443, 108.3225), xã Hồng Phong, huyện Bắc Bình.",
+      "ownership_source": [
+        "https://nguoiquansat.vn/thanh-tra-chinh-phu-goi-ten-ha-do-hdg-trong-loat-vi-pham-dien-mat-troi-o-binh-thuan-107040.html",
+        "https://file.fpts.com.vn/FileStore2/File/2025/11/19/HDGQuick_Update_Report202508_69f12d3f.pdf",
+        "Dien/index.html"
+      ],
+      "spec_sources": [
+        "https://en.baobinhthuan.com.vn/print/90973.html",
+        "https://www.tinnhanhchungkhoan.vn/nha-may-dien-mat-troi-hong-phong-4-hoa-luoi-dien-quoc-gia-tag66459.html",
+        "https://gem.wiki/Hong_Phong_4_solar_farm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, loại tấm pin, inverter, hệ số nhiệt",
+      "province_old": "Bình Thuận",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "COD 04/06/2019 theo báo Bình Thuận/Tin nhanh CK (GEM ghi 2021 là sai khác); đất 58,1 ha. Rủi ro pháp lý: Thanh tra Chính phủ nêu xây trên đất dự trữ khoáng sản, và rủi ro thu hồi giá FiT: chỉ ảnh hưởng tài chính, không ảnh hưởng mô hình bức xạ. MW AC chưa có nguồn (không dùng 40 MW vì không có nguồn).",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/1085800907",
+        "https://gem.wiki/Hong_Phong_4_solar_farm"
+      ]
+    },
+    {
+      "id": "solar-tta-ho-bau-ngu",
+      "name_vi": "Nhà máy điện mặt trời Hồ Bầu Ngứ (Trường Thành)",
+      "province": "Khánh Hòa",
+      "region": "Nam Trung Bộ",
+      "lat": 11.4699,
+      "lon": 108.963,
+      "coord_estimated": true,
+      "mwp_dc": 61.776,
+      "mw_ac": 50,
+      "cod": "2019",
+      "owner": "CTCP Trường Thành Việt Nam (TTA)",
+      "ticker": "TTA",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "Chủ tịch Trường Thành mô tả là dự án BOO của tập đoàn (Viet Nam News 2018). Dien/index.html ghi TTA mặt trời 111,8 MWp = 61,776 + 50 MWp (Hồ Núi Một 1) khớp. BCTN 2025 của TTA là bản scan, chưa trích được dòng gốc; tỷ lệ sở hữu chưa xác minh.",
+      "module_type": null,
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": 1.236,
+      "coord_source": "Tâm đa giác OSM relation 18089020 'Điện mặt trời Bàu Ngư' (11.4699, 108.9630); tên OSM viết khác 'Hồ Bầu Ngứ' nên coi là ước tính. Báo chí ghi xã Phước Đinh (Thuận Nam), GEM ghi Bắc Ái: mâu thuẫn hành chính, tọa độ cùng khu vực hồ.",
+      "ownership_source": [
+        "https://vietnamnews.vn/economy/425526/ninh-thuan-kicks-off-solar-project-worth-50-8-million.html",
+        "https://nangluongvietnam.vn/co-hoi-dau-tu-co-phieu-truong-thanh-group-25222.html",
+        "https://truongthanhgroup.com.vn/wp-content/uploads/2026/04/20260410-TTA-CBTT-Bao-cao-thuong-nien-2025-che-tt.pdf"
+      ],
+      "spec_sources": [
+        "https://vietnamnews.vn/economy/425526/ninh-thuan-kicks-off-solar-project-worth-50-8-million.html",
+        "https://nangluongvietnam.vn/co-hoi-dau-tu-co-phieu-truong-thanh-group-25222.html"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: loại tấm pin, inverter, hệ số nhiệt",
+      "province_old": "Ninh Thuận",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "61,776 MWp (DC) theo báo chí tổng hợp; 50 MW là mức đưa vào lưới theo VOV (coi là AC danh định). dc_ac = 1,24. Vốn ~1.150–1.457 tỷ đồng tùy nguồn. Khởi công 31/03/2018, vận hành Q4/2019 (ngày COD chưa xác minh).",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/relation/18089020",
+        "https://vietnamnews.vn/economy/425526/ninh-thuan-kicks-off-solar-project-worth-50-8-million.html"
+      ]
+    },
+    {
+      "id": "solar-tta-ho-nui-mot-1",
+      "name_vi": "Nhà máy điện mặt trời Hồ Núi Một 1 (Trường Thành)",
+      "province": "Khánh Hòa",
+      "region": "Nam Trung Bộ",
+      "lat": 11.4214,
+      "lon": 108.9597,
+      "coord_estimated": false,
+      "mwp_dc": 50,
+      "mw_ac": null,
+      "cod": "2020-12",
+      "owner": "CTCP Trường Thành Việt Nam (TTA)",
+      "ticker": "TTA",
+      "stake_pct": null,
+      "ownership_verified": true,
+      "ownership_note": "Hồ Núi Một 1 là dự án của Trường Thành Group (báo chí 12/2020); tổng với Hồ Bầu Ngứ khớp ô TTA 111,8 MWp trong Dien/index.html. BCTN 2025 là bản scan, chưa trích dòng gốc; tỷ lệ chưa xác minh.",
+      "module_type": "Tấm 445 Wp, 112.308 tấm (Vietnambiz 12/2020; hãng/công nghệ chưa nêu)",
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": "12 trạm inverter 3,54 MW mỗi trạm (Vietnambiz 12/2020; hãng/model chưa nêu)",
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM relation 1318145126 'Dự án điện mặt trời Hồ Núi Một' (11.4214, 108.9597), huyện Thuận Nam; khớp tên dự án nhưng OSM không gắn chủ sở hữu.",
+      "ownership_source": [
+        "https://vietnambiz.vn/du-an-dien-mat-troi-ho-nui-mot-1-chinh-thuc-van-hanh-thuong-mai-20201229102308708.htm",
+        "https://cafef.vn/trang-trai-dien-mat-troi-ho-nui-mot-1-van-hanh-thuong-mai-20201229171859857.chn",
+        "https://truongthanhgroup.com.vn/wp-content/uploads/2026/04/20260410-TTA-CBTT-Bao-cao-thuong-nien-2025-che-tt.pdf"
+      ],
+      "spec_sources": [
+        "https://vietnambiz.vn/du-an-dien-mat-troi-ho-nui-mot-1-chinh-thuc-van-hanh-thuong-mai-20201229102308708.htm",
+        "https://cafef.vn/trang-trai-dien-mat-troi-ho-nui-mot-1-van-hanh-thuong-mai-20201229171859857.chn"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, hệ số nhiệt",
+      "province_old": "Ninh Thuận",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "112.308 x 445 Wp = 49,98 MWp khớp 50 MWp (DC). 12 x 3,54 = 42,48 là tổng định mức trạm inverter (có thể là MVA), nên không dùng làm mw_ac (mw_ac=null). Đưa vào vận hành thương mại giữa 12/2020; sản lượng thiết kế >80 triệu kWh/năm.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/relation/1318145126",
+        "https://vietnambiz.vn/du-an-dien-mat-troi-ho-nui-mot-1-chinh-thuc-van-hanh-thuong-mai-20201229102308708.htm"
+      ]
+    },
+    {
+      "id": "solar-chp-cu-jut",
+      "name_vi": "Nhà máy điện mặt trời Cư Jút (CHP)",
+      "province": "Lâm Đồng",
+      "region": "Tây Nguyên",
+      "lat": 12.5981,
+      "lon": 107.8716,
+      "coord_estimated": false,
+      "mwp_dc": null,
+      "mw_ac": 50,
+      "cod": "2019-04",
+      "owner": "CTCP Thủy điện miền Trung (CHP)",
+      "ticker": "CHP",
+      "stake_pct": 100,
+      "ownership_verified": true,
+      "ownership_note": "REE BCTN 2025: CHP sở hữu NMĐMT Cư Jút (50 MWp, tỉnh Lâm Đồng, sản lượng 75 triệu kWh năm 2025, -8,2%); VOV: chủ đầu tư EVNCHP. CHP là công ty con REE ở mức cổ phần chưa xác minh trong file này; stake_pct=100 là tỷ lệ của CHP với nhà máy (nhà máy thuộc pháp nhân CHP).",
+      "module_type": "Khoảng 187.000 tấm pin (QDND; model chưa nêu)",
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": null,
+      "inverter_eff": null,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM way 1318145067 'Nhà máy Điện mặt trời Cư Jút' (12.5981, 107.8716), thị trấn Ea T'ling, huyện Cư Jút; khớp GEM (Ea T'ling, Cư Jút).",
+      "ownership_source": [
+        "https://static2.vietstock.vn/vietstock/2026/3/17/20260316___ree___bao_cao_thuong_nien_nam_2025.pdf",
+        "https://www.reecorp.com/wp-content/uploads/2026/03/20260330-ree-bao-cao-thuong-nien-nam-2025.pdf",
+        "https://vov.vn/kinh-te/nha-may-dien-mat-troi-cu-jut-hoa-luoi-dien-quoc-gia-954617.vov"
+      ],
+      "spec_sources": [
+        "https://static2.vietstock.vn/vietstock/2026/3/17/20260316___ree___bao_cao_thuong_nien_nam_2025.pdf",
+        "https://vov.vn/kinh-te/nha-may-dien-mat-troi-cu-jut-hoa-luoi-dien-quoc-gia-954617.vov",
+        "https://en.qdnd.vn/economy/special-reports/solar-power-projects-wake-up-potential-of-central-highland-district-510813",
+        "https://gem.wiki/C%C6%B0_Jut_solar_farm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MWp DC, inverter, hệ số nhiệt",
+      "province_old": "Đắk Nông",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "Mâu thuẫn công suất: REE BCTN 2025 ghi '50 MWp', VOV/GEM ghi 50 MWac, GlobalData ghi 62 MW; 187.000 tấm ngụ ý khoảng 60 MWp. Vì không thể phân biệt DC với AC nên chỉ ghi mw_ac=50 (VOV/GEM), mwp_dc=null; cần BCTN CHP/hồ sơ EVN để chốt MWp. Sản lượng thiết kế 94,71 triệu kWh/năm.",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/way/1318145067",
+        "https://gem.wiki/C%C6%B0_Jut_solar_farm"
+      ]
+    },
+    {
+      "id": "solar-tmp-thac-mo",
+      "name_vi": "Nhà máy điện mặt trời Thác Mơ (TMP)",
+      "province": "Đồng Nai",
+      "region": "Đông Nam Bộ",
+      "lat": 11.8578,
+      "lon": 107.0197,
+      "coord_estimated": false,
+      "mwp_dc": 50,
+      "mw_ac": null,
+      "cod": "2020-12",
+      "owner": "CTCP Thủy điện Thác Mơ (TMP)",
+      "ticker": "TMP",
+      "stake_pct": 100,
+      "ownership_verified": true,
+      "ownership_note": "REE BCTN 2025: TMP sở hữu dự án điện mặt trời mặt đất 50 MWp tại tỉnh Đồng Nai, COD 12/2020, sản lượng 70 triệu kWh năm 2025 (-2,1%); EVN: chủ đầu tư Thủy điện Thác Mơ (EVN Genco 2). Cổ phần REE/EVN Genco 2 trong TMP chưa nêu ở đây.",
+      "module_type": "Đơn tinh thể, hiệu suất >19% (EVN); hãng/model chưa nêu",
+      "temp_coeff_pct_per_c": null,
+      "tilt_deg": null,
+      "azimuth_deg": null,
+      "mount": null,
+      "inverter": "16 inverter, hiệu suất >98% (EVN); hãng/model chưa nêu",
+      "inverter_eff": 98,
+      "verified": "Một phần",
+      "status": "operating",
+      "dc_ac": null,
+      "coord_source": "Tâm đa giác OSM relation 16135954 'Nhà máy Điện mặt trời Thác Mơ' (11.8578, 107.0197), xã Đức Hạnh (Bù Gia Mập) và phường Thác Mơ (Phước Long).",
+      "ownership_source": [
+        "https://static2.vietstock.vn/vietstock/2026/3/17/20260316___ree___bao_cao_thuong_nien_nam_2025.pdf",
+        "https://en.evn.com.vn/d6/news/Thac-Mo-solar-power-plant-energized-to-the-national-grid-66-163-2083.aspx"
+      ],
+      "spec_sources": [
+        "https://static2.vietstock.vn/vietstock/2026/3/17/20260316___ree___bao_cao_thuong_nien_nam_2025.pdf",
+        "https://en.evn.com.vn/d6/news/Thac-Mo-solar-power-plant-energized-to-the-national-grid-66-163-2083.aspx",
+        "https://gem.wiki/Thac_Mo_solar_farm"
+      ],
+      "level": "B",
+      "level_reason": "có công suất, thiếu: MW AC, hệ số nhiệt",
+      "province_old": "Bình Phước",
+      "checked_at": "2026-12-05",
+      "licence_flags": [],
+      "licence_review": false,
+      "note": "Hòa lưới 07/12/2020; đất ~57 ha; đấu nối MBA 63 MVA mới + trạm 110 kV Thác Mơ; sản lượng thiết kế ~78 triệu kWh/năm. inverter_eff=98 là cận dưới '>98%' do nguồn công bố (không phải giá trị đo). MW AC chưa có nguồn (63 MVA là MBA, không dùng).",
+      "coord_ref_urls": [
+        "https://www.openstreetmap.org/relation/16135954",
+        "https://en.evn.com.vn/d6/news/Thac-Mo-solar-power-plant-energized-to-the-national-grid-66-163-2083.aspx"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "name": "REE SE Holdings: điện mặt trời áp mái (118,7 MWp, nhiều địa điểm, toàn quốc)",
+      "reason": "Phân tán, không có tọa độ từng điểm; REE BCTN 2025 chỉ công bố tổng. Chưa đủ điều kiện mô hình hóa theo nhà máy. Sản lượng 2025: 135 triệu kWh (-1%)."
+    },
+    {
+      "name": "GEG: điện mặt trời áp mái (~32 MWp, nhiều tỉnh)",
+      "reason": "Phân tán, không có tọa độ từng điểm (VCBS 2025)."
+    },
+    {
+      "name": "GEG: Đức Huệ 2 (49 MWp; VCBS ghi 39,2 MWp)",
+      "reason": "Bài Tạp chí Công Thương 06/06/2025 vẫn nêu vướng mắc pháp lý (chưa vận hành); thông tin 'vận hành nửa đầu 2026' chưa tìm được nguồn gốc. Chưa xác minh trạng thái vận hành nên chưa đưa vào danh mục."
+    },
+    {
+      "name": "Nhà máy gốc BCG/Bamboo Capital (Krông Pa 49 MW, Phù Mỹ 330 MW, Long An 1-2 141 MW, Vĩnh Long 49,3 MW, v.v.)",
+      "reason": "BCG hủy niêm yết HOSE 15/07/2026 nên không theo dõi như mã niêm yết; chủ sở hữu hiện hành của từng nhà máy chưa xác minh (OSM ghi operator Bamboo Capital Group có thể là lịch sử). Không giả định sở hữu cũ còn đúng."
+    },
+    {
+      "name": "Gelex Ninh Thuận (OSM relation 18092595)",
+      "reason": "Dien/index.html: GEX không còn nhà máy NLTT vận hành sau thoái vốn Sông Bung 4A (Q4/2025); nhà máy điện mặt trời Gelex Ninh Thuận chưa xác minh chủ sở hữu/công suất hiện tại; GEX BCTN 2025 không nêu nhà máy điện mặt trời."
+    },
+    {
+      "name": "Đa Nhim–Hàm Thuận–Đa Mi: điện mặt trời 47,5 MWp (OSM way 1085803919, operator 'DHD')",
+      "reason": "Chưa xác minh mã chứng khoán, trạng thái vận hành và công suất AC từ nguồn thứ hai."
+    },
+    {
+      "name": "TTC Đức Huệ 2 (49 MWp, Tây Ninh, giao dịch DPPA đầu tiên 06/2026)",
+      "reason": "Kết quả tìm kiếm lẫn lộn với Đức Huệ 2 của GEG (Long An); ranh giới sở hữu và trạng thái chưa xác minh nên không đưa vào."
+    },
+    {
+      "name": "Phước Thái 2 (100 MWp) và Phước Thái 3 (50 MWp)",
+      "reason": "GEM ghi thuộc Vietnam Electricity LLC (chưa xác minh); không phải HDG, không theo dõi mã niêm yết."
+    }
+  ]
+}
