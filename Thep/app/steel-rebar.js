@@ -125,30 +125,49 @@ function vsChina(g) {
   draw();
 }
 
-/* ---------- 2.9 Giá nguyên liệu đầu vào (small multiples) ---------- */
+/* ---------- 2.9 Giá nguyên liệu đầu vào (small multiples, trục thời gian chung, trục giá riêng) ---------- */
+const MONTHS_OF = {6: 'T6', 12: '1N', 36: '3N', 60: '5N', 0: 'Tất cả'};
+const addM = (p, n) => { const y = +p.slice(0, 4), m = +p.slice(5, 7) - 1 + n; return (y + Math.floor(m / 12)) + '-' + String(((m % 12) + 12) % 12 + 1).padStart(2, '0'); };
+const monthRange = (a, b) => { const out = []; for (let p = a; p <= b; p = addM(p, 1)) out.push(p); return out; };
 function inputs(g) {
-  const items = [['iron_ore_wb', 'Quặng sắt 62% Fe CFR Trung Quốc', NAVY], ['coking_usd', 'Than luyện cốc premium low-vol FOB Úc', GOLD], ['hms_usd', 'Thép phế HMS 1/2 80:20 CFR Đông Á', TEAL], ['billet_usd', 'Phôi thép billet CFR Đông Nam Á', '#861C52']].filter(x => S(x[0]));
-  if (!items.length) return;
-  const ss = items.map(x => S(x[0]));
-  const {bar, body, c} = K.card(g, {title: 'Giá nguyên liệu đầu vào ngành thép', id: 'th-rb-29', wide: true, src: srcOf(ss), last: per(ss[0].pts.at(-1)[0]),
-    note: 'Mỗi nguyên liệu một trục giá riêng, chung trục thời gian, USD, đúng benchmark của nguồn; không gộp thành một chuỗi. Quặng sắt: giá bình quân tháng World Bank (USD/dmt); than luyện cốc, thép phế HMS, billet: bình quân tháng theo bảng giá (VietnamBiz), không phải giá ngày cuối tháng. Chuỗi kết thúc ở kỳ có số (billet, thép phế T11/2025; than luyện cốc T12/2025); T12/2024 chưa có số các chuỗi này. Chuỗi tháng nên không có trung bình trượt 30 ngày.'});
-  let years = 0, charts = [];
+  const cells = [
+    {key: 'iron_ore_wb', title: 'Quặng sắt 62% Fe CFR Trung Quốc', col: NAVY, extra: []},
+    {key: 'coking_usd', title: 'Than luyện cốc Premium Low Vol FOB Úc', col: GOLD, extra: []},
+    {key: 'hms_vn_usd', title: 'Thép phế HMS 1/2 80:20', col: TEAL, extra: [['hms_usd', '#9aa3b2']], brk: [['2025-07', 'T7/2025: Platts đổi cảng tham chiếu Dangjin → Phú Mỹ']]},
+    {key: 'billet_usd', title: 'Phôi thép billet CFR Đông Nam Á', col: '#861C52', extra: [], brk: [['2026-05', '4/5/2026: Platts đổi quy cách 130×130 → 150×150 mm']]}].filter(c => S(c.key));
+  if (!cells.length) return;
+  const all = cells.flatMap(c => [c.key, ...c.extra.map(e => e[0])]).map(S).filter(Boolean);
+  const lastTxt = cells.map(c => { const s = S(c.key); return c.title.split(' ').slice(0, 2).join(' ') + ' ' + per(s.pts.at(-1)[0]); }).join(' · ');
+  const {bar, body} = K.card(g, {title: 'Giá nguyên liệu đầu vào ngành thép', id: 'th-rb-29', wide: true, src: srcOf(all), last: lastTxt,
+    note: 'Mỗi nguyên liệu một trục giá riêng (USD), chung trục thời gian; không gộp các benchmark thành một chuỗi. Quặng sắt: World Bank Pink Sheet, bình quân tháng (đơn vị gốc USD/dmtu), từ 2015. Than luyện cốc, thép phế, phôi thép: bình quân tháng in trong bảng giá nguyên liệu của báo cáo thị trường thép (VietnamBiz; VSA đến T11/2025, VNSteel tổng hợp từ 2026), chưa có chuỗi ngày/tuần nên chỉ xem theo tháng. Thép phế: bảng VSA dùng HMS 1/2 80:20 CFR Đông Á (đến T11/2025), bảng 2026 dùng CFR Việt Nam; hai benchmark được vẽ riêng (đường xám nhạt = CFR Đông Á), MoM/YoY chỉ tính trong cùng benchmark. Than luyện cốc và phôi thép tháng 2–4/2026 lấy từ bảng VNSteel nên YoY dùng số cùng kỳ ghi trong chính bảng đó. Cờ ⚑ trên chart đánh dấu thay đổi phương pháp của Platts đã xác minh qua ghi chú thuê bao công khai (thép phế: từ 2/7/2025 cảng tham chiếu đổi từ Dangjin, Hàn Quốc sang Phú Mỹ, Việt Nam; phôi thép: từ 4/5/2026 quy cách đổi từ 130×130 mm sang 150×150 mm); các bảng báo cáo có thể chưa phản ánh ngay. Tháng không có số để trống (đường đứt), không nội suy; chưa có số từ T5/2026 (báo cáo chưa phát hành) và T12/2024, T12/2025–T1/2026 chưa có số in trong báo cáo đã thu thập; không có Platts/CommodityScope/SteelOrbis (chặn truy cập hoặc trả phí).'});
+  let months = 36, charts = [];
+  K.seg(bar, [['d', 'Ngày'], ['w', 'Tuần'], ['m', 'Tháng']], 'm', () => {}).querySelectorAll('button').forEach(b => { if (b.dataset.k !== 'm') { b.disabled = true; b.title = 'Chưa có số ngày/tuần có nguồn công khai'; b.style.opacity = '.45'; b.style.cursor = 'not-allowed'; } });
   const wrap = K.el('div', 'rb-sm'); body.append(wrap);
+  const yoyOf = (s, p) => { const pm = s.pts_meta?.[p]?.prev; if (K.fin(pm)) return (mp(s).get(p) / pm - 1) * 100; return chg(mp(s), p, prevY); };
   const draw = () => {
     charts.forEach(ch => ch.destroy()); charts = []; wrap.replaceChildren();
-    const all = [...new Set(ss.flatMap(s => s.pts.map(p => p[0])))].sort(), lastD = all.at(-1), from = years ? (+lastD.slice(0, 4) - years) + lastD.slice(4) : '', dates = all.filter(d => d > from);
-    items.forEach(([k, nm, col], i) => {
-      const s = ss[i], m = mp(s), l = s.pts.at(-1), mo = chg(m, l[0], prevM), yo = chg(m, l[0], prevY);
+    const end = all.map(s => s.pts.at(-1)[0]).sort().at(-1), start = months ? addM(end, -months + 1) : all.map(s => s.pts[0][0]).sort()[0], dates = monthRange(start, end);
+    cells.forEach(c => {
+      const sers = [[c.key, c.col, true], ...c.extra.map(e => [e[0], e[1], false])].map(([k, col, main]) => ({s: S(k), col, main})).filter(x => x.s);
+      const m0 = sers[0].s, mm = mp(m0), l = m0.pts.at(-1), mo = chg(mm, l[0], prevM), yo = yoyOf(m0, l[0]);
       const ch = (x, t) => K.fin(x) ? `<b class="${x >= 0 ? 'up' : 'dn'}">${K.pct(x)}</b> ${t}` : '';
-      const cell = K.el('div', 'rb-sm-c', `<div class="rb-sm-h"><div><b>${K.esc(nm)}</b><small>${K.esc(s.unit)}</small></div><div class="rb-sm-v">${K.nf(l[1], 0)} <small>${per(l[0])}</small><span class="rb-sm-d">${ch(mo, 'MoM')} · ${ch(yo, 'YoY')}</span></div></div>`);
-      const w = K.el('div', 'cn-cv'); w.style.height = '190px'; const cv = document.createElement('canvas'); w.append(cv); cell.append(w); wrap.append(cell);
+      const cell = K.el('div', 'rb-sm-c', `<div class="rb-sm-h"><div><b>${K.esc(c.title)}</b><small>${K.esc(m0.unit)} · ${K.esc(m0.benchmark || m0.name)}</small>${c.extra.length ? `<small>Nét xám: ${K.esc(S(c.extra[0][0]).benchmark || '')} (đến ${per(S(c.extra[0][0]).pts.at(-1)[0])})</small>` : ''}</div>` +
+        `<div class="rb-sm-v">${K.nf(l[1], 1)} <small>${per(l[0])}</small><span class="rb-sm-d">${ch(mo, 'MoM')} · ${ch(yo, 'YoY')}</span></div></div>`);
+      const w = K.el('div', 'cn-cv'); w.style.height = '190px'; const cv = document.createElement('canvas'); w.append(cv); cell.append(w);
+      cell.append(K.el('div', 'rb-sm-s', 'Nguồn: ' + K.esc(m0.source))); wrap.append(cell);
+      if (!sers.some(x => dates.some(d => mp(x.s).has(d)))) { w.replaceChildren(K.el('div', 'rb-sm-empty', 'Chưa có số trong khoảng này (kỳ cuối ' + per(l[0]) + ')')); return; }
       const opt = K.baseOpts(''); opt.plugins.legend.display = false;
-      opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]), label: x => nm + ': ' + K.nf(x.raw, 1) + ' ' + s.unit, footer: () => 'Nguồn: ' + s.source};
-      charts.push(K.mk(cv, {type: 'line', data: {labels: dates.map(perS), datasets: [{label: nm, data: dates.map(d => m.get(d) ?? null), borderColor: col, backgroundColor: col, borderWidth: 2, pointRadius: 0, spanGaps: false}]}, options: opt}));
+      opt.plugins.tooltip.callbacks = {title: x => per(dates[x[0].dataIndex]), label: x => x.dataset.label + ': ' + K.nf(x.raw, 1) + ' ' + m0.unit,
+        footer: x => { const s = sers[x[0].datasetIndex].s, pm = s.pts_meta?.[dates[x[0].dataIndex]]; return pm ? 'Nguồn: ' + pm.src : 'Nguồn: ' + s.source; }};
+      const brk = (c.brk || []).filter(b => dates.includes(b[0]));
+      const brkPlugin = {id: 'brk', afterDatasetsDraw(chart) { if (!brk.length) return; const x = chart.scales.x, a = chart.chartArea, cx = chart.ctx; cx.save(); brk.forEach(b => { const px = x.getPixelForValue(dates.indexOf(b[0])); cx.strokeStyle = 'rgba(134,28,82,.6)'; cx.setLineDash([4, 3]); cx.lineWidth = 1; cx.beginPath(); cx.moveTo(px, a.top); cx.lineTo(px, a.bottom); cx.stroke(); cx.setLineDash([]); cx.fillStyle = 'rgba(134,28,82,.9)'; cx.font = '600 10px Inter, sans-serif'; cx.textAlign = px > (a.left + a.right) / 2 ? 'right' : 'left'; cx.fillText('⚑ ' + b[1], px + (cx.textAlign === 'right' ? -4 : 4), a.top + 10); }); cx.restore(); }};
+      charts.push(K.mk(cv, {plugins: [brkPlugin], type: 'line', data: {labels: dates.map(perS), datasets: sers.map(x => { const m = mp(x.s); return {label: x.s.benchmark || x.s.name, data: dates.map(d => m.get(d) ?? null), borderColor: x.col, backgroundColor: x.col,
+        borderWidth: x.main ? 2 : 1.6, pointRadius: dates.length <= 40 ? 2.5 : 0, spanGaps: false}; })}, options: opt}));
     });
   };
-  K.seg(bar, [[1, '1N'], [3, '3N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
-  K.csvBtn(bar, 'thep-nguyen-lieu', () => csvOf(items.map(x => x[0])));
+  K.seg(bar, Object.entries(MONTHS_OF).map(([k, t]) => [k, t]), months, y => { months = +y; draw(); });
+  K.csvBtn(bar, 'thep-nguyen-lieu', () => { const rows = [['Kỳ', 'Chuỗi', 'Benchmark', 'Giá trị', 'Đơn vị', 'Tần suất', 'Loại giá', 'Nguồn', 'URL nguồn', 'Ngày công bố', 'Trạng thái']];
+    all.forEach(s => s.pts.forEach(([p, v]) => { const pm = s.pts_meta?.[p]; rows.push([p, s.name, s.benchmark || '', v, s.unit, 'tháng', 'bình quân tháng đã công bố', pm ? pm.src : s.source, pm ? pm.url : s.url, pm ? pm.pub : s.pub, 'reported']); })); return rows; });
   draw();
 }
 
@@ -288,7 +307,7 @@ function build(host) {
   host.dataset.built = '1';
   const root = K.el('div', 'cn-wrap rb-wrap'); host.append(root);
   kpis(root);
-  let g = K.section(root, 'rb-sx', '01', 'Sản xuất'); vsaChart(g); mixChart(g); outputChart(g); gapChart(g); seasonChart(g); K.drop(g);
+  let g = K.section(root, 'rb-sx', '01', 'Sản xuất'); vsaChart(g); mixChart(g); outputChart(g); gapChart(g); K.drop(g);
   g = K.section(root, 'rb-gia', '02', 'Giá bán thép xây dựng'); brandChart(g); vsChina(g); K.drop(g);
   g = K.section(root, 'rb-nl', '03', 'Nguyên liệu sản xuất'); inputs(g); K.drop(g);
   g = K.section(root, 'rb-cau', '04', 'Nhu cầu xây dựng'); publicInv(g); K.drop(g);

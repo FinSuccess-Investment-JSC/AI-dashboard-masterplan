@@ -119,11 +119,42 @@ def main():
              'coverage': 'Bán hàng thép xây dựng của doanh nghiệp thành viên VSA; chỉ 5 doanh nghiệp lớn nhất được công bố (tổng gần 61%)',
              'rows': [['Hòa Phát', 35.0, 4070], ['VNSTEEL', 12.21, 1420], ['Vina Kyoei', 5.29, 615.707], ['Việt Đức', 4.96, 577.067], ['Việt Ý', 3.47, 403.932]]}
     col = collected()
-    add('iron_ore_wb', 'Quặng sắt ' + col['ore_meta']['bench'], sorted(col['ore'].items()), col['ore_meta']['unit'], 'M', 'Quặng sắt', 'Quốc tế', 'Giá bình quân tháng quốc tế, benchmark ' + col['ore_meta']['bench'],
-        col['ore_meta']['src'], col['ore_meta']['url'], '2026-12-05', method='Nguồn thứ cấp dẫn World Bank, ngày đăng nguồn không có.')
+    pink = json.loads((ROOT / 'data/raw/public/pinksheet-feed.json').read_text(encoding='utf-8'))
+    ore = pink['series']['iron_ore']
+    add('iron_ore_wb', 'Quặng sắt 62% Fe CFR (World Bank Pink Sheet)', [tuple(p) for p in ore['points'] if p[0] <= '2026-11'], ore['unit'], 'M', 'Quặng sắt', 'Quốc tế',
+        'Iron ore, cfr spot (62% Fe), giá bình quân tháng, đơn vị gốc ' + ore['unit'],
+        'World Bank Commodity Price Data (The Pink Sheet)', pink['file'], pink.get('updated', ''), method='Giá bình quân tháng World Bank; đối chiếu IndexMundi (chuỗi cũ) khác tối đa 0,05 do làm tròn.')
     for key, nm, cat in (('billet', 'Phôi thép billet', 'Phôi billet'), ('coking', 'Than luyện cốc', 'Than luyện cốc'), ('hms', 'Thép phế HMS 1/2', 'Thép phế')):
         i = col['inp'][key]
         add(key + '_usd', nm + ' ' + i['bench'], sorted(i['pts'].items()), i['unit'], 'M', cat, 'Quốc tế', 'Giá bình quân tháng quốc tế, benchmark ' + i['bench'], i['src'], i['url'], '2026-12-05', method=i['note'])
+    rep = json.loads((ROOT / 'data/steel/rebar/sources/steel_inputs_reports.json').read_text(encoding='utf-8'))
+    extra_meta = {}
+    for sid, x in rep['series'].items():
+        key = sid
+        if key not in series:
+            add(key, x['benchmark'], [], 'USD/tấn', 'M', 'Nguyên liệu', 'Quốc tế', 'Giá bình quân tháng quốc tế, benchmark ' + x['benchmark'], 'VietnamBiz báo cáo thị trường thép (VNSteel tổng hợp)', '', '', method='Bình quân tháng in trong bảng báo cáo.')
+        pm = extra_meta.setdefault(key, {})
+        for o in x['obs']:
+            r = rep['reports'][o['report']]
+            if all(p[0] != o['period'] for p in series[key]['pts']):
+                series[key]['pts'].append([o['period'], o['value']])
+            pm[o['period']] = {'src': r['title'], 'url': r['url'], 'pub': r['publication_date'], 'prev': o.get('prev')}
+        series[key]['pts'].sort()
+        series[key]['pts_meta'] = pm
+        series[key]['benchmark'] = x['benchmark']
+    for key, b in (('coking_usd', 'Premium Low Vol Hard Coking Coal FOB Australia'), ('billet_usd', 'Steel Billet CFR Southeast Asia'), ('hms_usd', 'HMS 1/2 80:20 CFR Đông Á')):
+        series[key]['benchmark'] = b
+    # trạng thái từng chuỗi: kỳ cuối, tuổi (tháng), cảnh báo khi quá hạn
+    import datetime as dt
+    now = dt.date.today(); status = {}
+    for key in ('iron_ore_wb', 'coking_usd', 'hms_usd', 'hms_vn_usd', 'billet_usd'):
+        last = series[key]['pts'][-1][0]; y, m = map(int, last.split('-')); age = (now.year - y) * 12 + now.month - m
+        status[key] = {'last_period': last, 'age_months': age, 'stale': age > (2 if key == 'iron_ore_wb' else 4) and key != 'hms_usd', 'n_obs': len(series[key]['pts']), 'source': series[key]['source']}
+        if status[key]['stale']: print('::warning::nguồn nguyên liệu không còn cập nhật:', key, last)
+    (ROOT / 'data/steel/rebar/inputs-status.json').write_text(json.dumps({'checked_at': now.isoformat(), 'series': status}, ensure_ascii=False, indent=1) + chr(10), encoding='utf-8')
+    breaks = {'hms_usd': [{'effective': '2025-07-02', 'note': 'Platts đổi địa điểm tham chiếu HMS 1/2 80:20 CFR East Asia từ Dangjin (Hàn Quốc) sang Phú Mỹ (Việt Nam)', 'url': 'https://www.spglobal.com/commodity-insights/en/pricing-benchmarks/our-methodology/subscriber-notes/070225-platts-updates-location-specification-of-hms-12-8020-cfr-east-asia-ferrous-scrap-assessment', 'verified': 'đoạn trích kết quả tìm kiếm, chưa mở toàn văn (S&P trả 403)'}],
+              'billet_usd': [{'effective': '2026-05-04', 'note': 'Platts đổi quy cách Steel Billet CFR Southeast Asia từ 130x130 mm sang 150x150 mm', 'url': 'https://www.spglobal.com/energy/en/pricing-benchmarks/our-methodology/subscriber-notes/050426-platts-updates-dimension-specification-of-steel-billet-cfr-southeast-asia-assessment', 'verified': 'đoạn trích kết quả tìm kiếm, chưa mở toàn văn (S&P trả 403)'}]}
+    for k, v in breaks.items(): series[k]['methodology_breaks'] = v
     meta = {'built': wi_at, 'house': col['house'], 'vsa': {k: col[k] for k in ('prod', 'sales', 'dom', 'exp')}, 'shares': col['share'], 'share': share, 'hidden': [
         'Chuỗi tháng/quý liên tục của VSA (đang có năm, 9 tháng và một phần tháng/quý; kỳ thiếu để trống)',
         'Tồn kho, công suất và tỷ lệ sử dụng công suất, sản lượng bán theo doanh nghiệp theo thời gian',

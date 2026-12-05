@@ -1,0 +1,150 @@
+{
+ "retrieved_at": "2026-12-05",
+ "note": "Số in sẵn trong bảng 'Giá bình quân các loại nguyên liệu thép' của báo cáo thị trường thép VietnamBiz (bảng là ảnh, đọc số in trong bảng, không ước lượng từ biểu đồ). Giá bình quân tháng đã công bố; không nội suy. Bảng VNSteel tổng hợp dùng nhãn HMS 'CFR Việt Nam' (bảng VSA 2024–11/2025 dùng 'CFR Đông Á') nên hai chuỗi HMS tách riêng, không nối. Tháng 3/2026 trong báo cáo T2/2026 (BQ=giá hiện tại, 219,0/370,0/472,8) là số tạm tháng chưa kết thúc, không dùng; dùng số tháng 3 trong báo cáo T4/2026. Bảng Q1/2026 (p.22) gán nhãn lệch hàng (số than cốc nằm ở hàng 'thép phế', số thép phế ở hàng 'phôi thép'), không dùng. T12/2025: báo cáo năm 2025 ghi thép phế 382 USD/tấn nhưng mâu thuẫn nội bộ (382,5 là số bình quân năm 2024), không dùng; phôi thép T12/2024 và T12/2025 không có số tháng trong báo cáo đã thu thập.",
+ "reports": {
+  "t2_2026": {
+   "title": "Báo cáo thị trường thép tháng 2/2026 – Bảng 8 (VNSteel tổng hợp tháng 3/2026)",
+   "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/04/11/bao-cao-thi-truong-thep-thang-2-2026-2026041108281055.pdf#page=19",
+   "publication_date": "2026-04-11"
+  },
+  "t4_2026": {
+   "title": "Báo cáo thị trường thép tháng 4/2026 – Bảng 10 (VNSteel tổng hợp tháng 5/2026)",
+   "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/06/20/bao-cao-thi-truong-thep-thang-4-2026-20260620180903561.pdf#page=15",
+   "publication_date": "2026-06-20"
+  },
+  "t1_2026": {
+   "title": "Báo cáo thị trường thép tháng 1/2026 – Bảng 5 (nhãn hàng bị lệch: hàng 'thép phế' là than luyện cốc, hàng 'phôi thép' là HMS CFR Việt Nam, hàng 'thép xây dựng' là phôi CFR ĐNÁ; đối chiếu bằng số tháng 2/2026 và văn bản trang 13)",
+   "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/04/08/bao-cao-thi-truong-thep-thang-1-2026-1-2026040810153716.pdf#page=14",
+   "publication_date": "2026-04-08"
+  },
+  "y2024": {
+   "title": "Báo cáo thị trường thép năm 2024 – văn bản trang 20 (giá bình quân tháng 12/2024)",
+   "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2025/02/10/bao-cao-thi-truong-thep-nam-2024-20250210093643171.pdf#page=20",
+   "publication_date": "2025-02-10"
+  }
+ },
+ "series": {
+  "coking_usd": {
+   "benchmark": "Premium Low Vol Hard Coking Coal FOB Australia",
+   "obs": [
+    {
+     "period": "2024-12",
+     "value": 200.2,
+     "report": "y2024"
+    },
+    {
+     "period": "2026-01",
+     "value": 230.8,
+     "prev": 192.6,
+     "report": "t1_2026"
+    },
+    {
+     "period": "2026-02",
+     "value": 250.1,
+     "prev": 188.3,
+     "report": "t2_2026"
+    },
+    {
+     "period": "2026-03",
+     "value": 224.9,
+     "prev": 175.2,
+     "report": "t4_2026"
+    },
+    {
+     "period": "2026-04",
+     "value": 237.5,
+     "prev": 182.5,
+     "report": "t4_2026"
+    }
+   ]
+  },
+  "billet_usd": {
+   "benchmark": "Steel Billet CFR Southeast Asia",
+   "obs": [
+    {
+     "period": "2026-01",
+     "value": 465.0,
+     "prev": 460.6,
+     "report": "t1_2026"
+    },
+    {
+     "period": "2026-02",
+     "value": 463.1,
+     "prev": 464.4,
+     "report": "t2_2026"
+    },
+    {
+     "period": "2026-03",
+     "value": 481.9,
+     "prev": 459.5,
+     "report": "t4_2026"
+    },
+    {
+     "period": "2026-04",
+     "value": 492.9,
+     "prev": 449.0,
+     "report": "t4_2026"
+    }
+   ]
+  },
+  "hms_vn_usd": {
+   "benchmark": "HMS 1/2 80:20 CFR Việt Nam",
+   "obs": [
+    {
+     "period": "2025-01",
+     "value": 355.0,
+     "report": "t1_2026"
+    },
+    {
+     "period": "2025-02",
+     "value": 362.5,
+     "report": "t2_2026"
+    },
+    {
+     "period": "2025-03",
+     "value": 367.5,
+     "report": "t4_2026"
+    },
+    {
+     "period": "2025-04",
+     "value": 351.5,
+     "report": "t4_2026"
+    },
+    {
+     "period": "2026-01",
+     "value": 351.7,
+     "prev": 355.0,
+     "report": "t1_2026"
+    },
+    {
+     "period": "2026-02",
+     "value": 355.8,
+     "prev": 362.5,
+     "report": "t2_2026"
+    },
+    {
+     "period": "2026-03",
+     "value": 373.3,
+     "prev": 367.5,
+     "report": "t4_2026"
+    },
+    {
+     "period": "2026-04",
+     "value": 400.0,
+     "prev": 351.5,
+     "report": "t4_2026"
+    }
+   ]
+  },
+  "hms_usd": {
+   "benchmark": "HMS 1/2 80:20 CFR Đông Á",
+   "obs": [
+    {
+     "period": "2024-12",
+     "value": 342.1,
+     "report": "y2024"
+    }
+   ]
+  }
+ }
+}

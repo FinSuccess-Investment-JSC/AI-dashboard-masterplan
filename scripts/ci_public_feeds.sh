@@ -46,6 +46,7 @@ python scripts/build_oil_public.py || true
 python scripts/build_plastic_prices.py || true
 python scripts/fetch_hog_prices.py || true
 python scripts/fetch_pinksheet.py || true
+python scripts/build_steel_rebar.py || true   # 05/12/2026: Thép xây dựng Monitor (quặng sắt World Bank từ Pink Sheet; số báo cáo nhập tay ở data/steel/rebar/sources); ghi data/steel/rebar/inputs-status.json, cảnh báo ::warning:: khi chuỗi nguyên liệu quá hạn
 python scripts/build_livestock_public.py || true
 python scripts/fetch_agri_pinksheet.py || true
 python scripts/fetch_agri_customs.py --recent 60 || true

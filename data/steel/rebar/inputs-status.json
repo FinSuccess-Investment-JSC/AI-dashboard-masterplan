@@ -1,0 +1,40 @@
+{
+ "checked_at": "2026-12-05",
+ "series": {
+  "iron_ore_wb": {
+   "last_period": "2026-11",
+   "age_months": 1,
+   "stale": false,
+   "n_obs": 143,
+   "source": "World Bank Commodity Price Data (The Pink Sheet)"
+  },
+  "coking_usd": {
+   "last_period": "2026-04",
+   "age_months": 8,
+   "stale": true,
+   "n_obs": 27,
+   "source": "VietnamBiz, báo cáo thị trường thép"
+  },
+  "hms_usd": {
+   "last_period": "2025-11",
+   "age_months": 13,
+   "stale": false,
+   "n_obs": 23,
+   "source": "VietnamBiz, báo cáo thị trường thép"
+  },
+  "hms_vn_usd": {
+   "last_period": "2026-04",
+   "age_months": 8,
+   "stale": true,
+   "n_obs": 8,
+   "source": "VietnamBiz báo cáo thị trường thép (VNSteel tổng hợp)"
+  },
+  "billet_usd": {
+   "last_period": "2026-04",
+   "age_months": 8,
+   "stale": true,
+   "n_obs": 26,
+   "source": "VietnamBiz, báo cáo thị trường thép"
+  }
+ }
+}

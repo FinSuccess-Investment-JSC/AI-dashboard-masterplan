@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/raw/public/pinksheet-feed.json'
 PAGE = 'https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet'
 UA = {'User-Agent': 'Mozilla/5.0 (compatible; FinSuccess-dashboard/1.0)'}
-WANT = {'maize': 'Maize', 'soymeal': 'Soybean meal'}
+WANT = {'maize': 'Maize', 'soymeal': 'Soybean meal', 'iron_ore': 'Iron ore, cfr spot'}  # iron_ore: Thép xây dựng › Nguyên liệu (05/12/2026)
 FIRST = '2015-01'
 
 
@@ -45,7 +45,7 @@ def main():
             v = row[j]
             if ym >= FIRST and isinstance(v, (int, float)): pts.append([ym, round(float(v), 2)])
         if len(pts) < 60: raise SystemExit(f'Pink Sheet {name}: quá ít kỳ ({len(pts)})')
-        out['series'][key] = {'name': name, 'unit': str(units[j]).strip('()').replace('$/mt', 'USD/tấn'), 'points': pts}
+        out['series'][key] = {'name': name, 'unit': str(units[j]).strip('()').replace('$/mt', 'USD/tấn').replace('$/dmtu', 'USD/dmtu'), 'points': pts}
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
     print('pinksheet', {k: v['points'][-1] for k, v in out['series'].items()}, updated)
