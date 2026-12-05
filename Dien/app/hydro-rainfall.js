@@ -239,6 +239,13 @@
 
   function foot() {
     const fr = anyFc ? `Dự báo ${esc(META.forecast_model || 'NOAA GFS')}${META.forecast_run_at ? ' chạy ' + esc(META.forecast_run_at) : ''}` : 'dự báo: chưa có dữ liệu';
+    // Cảnh báo quá hạn (05/12/2026, người dùng cần biết khi pipeline ngừng, vd hết hạn token Earthdata): mưa thực tế > 5 ngày, dự báo > 3 ngày so với hôm nay.
+    const age = iso => iso ? Math.floor((Date.now() - Date.parse(iso.length <= 10 ? iso + 'T00:00:00Z' : iso)) / 864e5) : null;
+    const aR = age(META.daily_last), aF = anyFc ? age(META.forecast_run_at) : null, msg = [];
+    if (aR != null && aR > 5) msg.push(`Mưa thực tế dừng ở ${dmy(META.daily_last)} (${aR} ngày trước): nguồn IMERG chưa được cập nhật, các chart thực tế không phản ánh những ngày sau đó.`);
+    if (aF != null && aF > 3) msg.push(`Dự báo GFS lấy từ lần chạy ${esc(String(META.forecast_run_at).slice(0, 10))} (${aF} ngày trước), không còn là dự báo hiện tại.`);
+    host.querySelector('.hr-stale')?.remove();
+    if (msg.length) host.insertAdjacentHTML('afterbegin', `<div class="hr-stale" role="status"><b>Dữ liệu quá hạn.</b> ${msg.join(' ')}</div>`);
     $('.hr-asof').innerHTML = `Dữ liệu mưa thực tế mới nhất: ${META.daily_last ? dmy(META.daily_last) : '—'}${META.daily_updated_at ? ' (cập nhật ' + esc(META.daily_updated_at.replace('T', ' ').slice(0, 16)) + ' UTC)' : ''} · ${fr} · ${srcLine.replace(/^Nguồn: /, 'Nguồn: ')}`;
   }
 

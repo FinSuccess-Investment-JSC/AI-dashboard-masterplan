@@ -186,6 +186,9 @@ def main():
     body = {'meta': meta, 'reservoirs': res}
     OUT_JSON.write_text(json.dumps(body, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='\n')
     OUT_JS.write_text('window.HYDRO_RAIN = ' + json.dumps(body, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
+    age = (dt.date.today() - last).days
+    if age > 5:
+        print(f'::warning::mưa lưu vực: dữ liệu IMERG thực tế dừng ở {last} ({age} ngày): kiểm EARTHDATA_TOKEN (hết hạn?) và log fetch_imerg_daily')
     print('ghi', OUT_JS, f'{OUT_JS.stat().st_size / 1e3:.0f} KB', len(res), 'hồ')
 
 
