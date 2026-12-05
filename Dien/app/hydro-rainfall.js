@@ -15,12 +15,17 @@
   const dm = iso => `${+iso.slice(8, 10)}/${+iso.slice(5, 7)}`, dmy = iso => `${dm(iso)}/${iso.slice(0, 4)}`;
   const addD = (iso, k) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tkOf = n => (window.POWER_HYDRO_ASSETS?.rows || []).find(a => a.reservoir === n && a.ticker && a.status === 'Đã xác minh')?.ticker;
+  const tkOf = n => (window.POWER_HYDRO_ASSETS?.rows || []).find(a => a.reservoir === (n === 'Vĩnh Sơn' ? 'Vĩnh Sơn A' : n) && a.ticker && a.status === 'Đã xác minh')?.ticker;
   const minMean = n => Math.max(5, .5 * n);
 
   // Danh mục = danh mục hồ đã có (EVN); hồ nào thiếu trong HYDRO_RAIN vẫn hiện, ghi chưa có dữ liệu.
   const regionOf = new Map(); (HR?.monthly || []).forEach(r => regionOf.set(r.reservoir, r.region));
-  const have = RN?.reservoirs || {};
+  const have = {...(RN?.reservoirs || {})};
+  // Vĩnh Sơn A/B/C dùng chung một lưu vực (cùng một số mưa) → hiển thị MỘT dòng "Vĩnh Sơn" (người dùng chốt 05/12/2026).
+  const VS = ['Vĩnh Sơn A', 'Vĩnh Sơn B', 'Vĩnh Sơn C'], vsRegion = regionOf.get('Vĩnh Sơn A') || 'Tây Nguyên';
+  if (have['Vĩnh Sơn A']) have['Vĩnh Sơn'] = {...have['Vĩnh Sơn A'], basin: {...have['Vĩnh Sơn A'].basin, shared_with: null}};
+  VS.forEach(n => { delete have[n]; regionOf.delete(n); });
+  if (have['Vĩnh Sơn'] || (HR?.monthly || []).some(r => VS.includes(r.reservoir))) regionOf.set('Vĩnh Sơn', vsRegion);
   Object.keys(have).forEach(n => { if (!regionOf.has(n)) regionOf.set(n, 'Khác'); });
   const NAMES = [...regionOf.keys()];
   const hasData = n => !!have[n];
