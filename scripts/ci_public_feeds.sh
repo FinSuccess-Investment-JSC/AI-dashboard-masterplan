@@ -49,6 +49,13 @@ python scripts/fetch_pinksheet.py || true
 python scripts/build_steel_rebar.py || true   # 05/12/2026: Thép xây dựng Monitor (quặng sắt World Bank từ Pink Sheet; số báo cáo nhập tay ở data/steel/rebar/sources); ghi data/steel/rebar/inputs-status.json, cảnh báo ::warning:: khi chuỗi nguyên liệu quá hạn
 python scripts/fetch_shfe_daily.py || echo "::warning::fetch_shfe_daily lỗi hoặc không có phiên mới, giữ dữ liệu cũ"   # 05/12/2026: SHFE RB mọi hợp đồng theo ngày (EOD), tăng dần
 python scripts/build_steel_inputs_daily.py || echo "::warning::build_steel_inputs_daily lỗi"   # giá ngày nguyên liệu thép: WiData (routine) + SHFE; không ghi file nếu không có quan sát mới; cảnh báo khi chuỗi quá hạn
+# 05/12/2026: mưa lưu vực hồ thủy điện (Điện › Thủy điện › 2.3), MỘT lần/ngày ở lượt chiều 15:30 (người dùng chốt; lượt sáng bỏ qua, chạy tay không đặt SLOT thì vẫn chạy).
+# IMERG cần biến CI EARTHDATA_TOKEN (hết hạn ~60 ngày); thiếu token thì bỏ qua, giữ dữ liệu cũ.
+if [ "${SLOT:-pm}" = pm ]; then
+  if [ -n "$EARTHDATA_TOKEN" ]; then python scripts/fetch_imerg_daily.py --since 2016-01-01 || echo "::warning::fetch_imerg_daily lỗi, giữ dữ liệu cũ"; else echo "::warning::thiếu EARTHDATA_TOKEN, bỏ qua IMERG"; fi
+  python scripts/fetch_gfs_forecast.py || echo "::warning::fetch_gfs_forecast lỗi, giữ dự báo cũ"
+  python scripts/build_hydro_rain_metrics.py || echo "::warning::build_hydro_rain_metrics lỗi"
+fi
 python scripts/build_livestock_public.py || true
 python scripts/fetch_agri_pinksheet.py || true
 python scripts/fetch_agri_customs.py --recent 60 || true

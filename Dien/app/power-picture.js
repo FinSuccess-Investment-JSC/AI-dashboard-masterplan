@@ -565,6 +565,7 @@ function build() {
       method: 'NOAA CPC: ONI (ERSSTv5, trung bình trượt 3 tháng) và Niño 3.4 tuần (OISST). Số quan sát; không trộn với dự báo.', limits: 'Chưa có chuỗi dự báo ENSO có ngày phát hành và chưa có RONI chính thức trên trang (thiếu dữ liệu); chưa có mô hình độ trễ ONI → lưu lượng.'}}));
   // 2.x Reservoir Monitor (03/12/2026 theo yêu cầu người dùng): một khối 3 hình (hydro-reservoirs.js); bỏ heatmap dien-31, thẻ vùng, danh sách hồ thiếu/dồi dào.
   panes.hydro.append(qpanel({id: 'hydro-vn', num: '2.2', q: 'Mực nước và trạng thái tích nước hồ thủy điện', main: C('dien-hydro-reservoirs')}));
+  panes.hydro.append(qpanel({id: 'hydro-rain', num: '2.3', q: 'Lượng mưa trên lưu vực hồ thủy điện', main: C('dien-hydro-rainfall')}));  // 05/12/2026: mưa thực tế IMERG + dự báo GFS gộp theo lưu vực thượng nguồn (hydro-rainfall.js)
 
   /* ---------- 03 Huy động ---------- */
   const yt = CMP.ytd, tth = thermal('ytd'), hY = G('hydro', 'ytd'), up = topContrib('ytd');
@@ -672,7 +673,7 @@ function build() {
 
   // 02–05: luồng Đầu vào → Sản xuất → Đầu ra.
   const stages = {
-    hydro: {in: [QP('hydro-vn')], make: [qpanel({id: 'hydro-output', q: 'Sản lượng thủy điện từng tháng so với cùng kỳ', main: typeCards[0]})], out: [qpanel({id: 'hydro-price', q: 'Sản lượng thủy điện và giá thị trường điện, so cùng kỳ', main: hydroEconCard()})]},
+    hydro: {in: [QP('hydro-vn'), QP('hydro-rain')], make: [qpanel({id: 'hydro-output', q: 'Sản lượng thủy điện từng tháng so với cùng kỳ', main: typeCards[0]})], out: [qpanel({id: 'hydro-price', q: 'Sản lượng thủy điện và giá thị trường điện, so cùng kỳ', main: hydroEconCard()})]},
     coal: {in: [qpanel({id: 'coal-price', q: 'Giá than nhập theo ngày và theo tháng', main: coalIn[0], explore: [coalIn[1], coalIn[2]]})], make: [qpanel({id: 'coal-output', q: 'Sản lượng nhiệt điện than từng tháng so với cùng kỳ', main: typeCards[1]})],
       out: [qpanel({id: 'coal-spread', q: 'Giá thị trường điện so với chi phí nhiên liệu than nhập', main: spreadCard('coal')})]},
     gas: {in: [qpanel({id: 'gas-price', q: 'Giá khí & LNG quốc tế theo tháng', main: gasIn})], make: [qpanel({id: 'gas-output', q: 'Sản lượng điện khí & dầu từng tháng so với cùng kỳ', main: typeCards[2]})],

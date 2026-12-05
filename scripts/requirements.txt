@@ -6,3 +6,8 @@ openpyxl>=3.1,<4
 requests>=2.31,<3
 beautifulsoup4>=4.12,<5
 pypdf>=4.0
+
+# Mưa lưu vực hồ thủy điện (IMERG, GFS)
+numpy>=1.26,<3
+netCDF4>=1.6
+eccodes>=2.38

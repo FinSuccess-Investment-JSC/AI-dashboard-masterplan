@@ -1,0 +1,726 @@
+{
+ "schema": 1,
+ "built_with": "scripts/build_hydro_basins.py",
+ "geometry_source": "HydroBASINS v1c cấp 12",
+ "snap_deg": 0.02,
+ "resolved": {
+  "A Vương": {
+   "reservoir": "A Vương",
+   "basin_id": "4121104000",
+   "basin_type": "upstream_total",
+   "dam_latitude": 15.7997,
+   "dam_longitude": 107.6173,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 479648364",
+   "basin_area_km2": 745.8,
+   "hybas_up_area_km2": 747.7,
+   "n_subbasins": 5,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "An Khê": {
+   "reservoir": "An Khê",
+   "basin_id": "4121587240",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.0141,
+   "dam_longitude": 108.6819,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 616800333",
+   "basin_area_km2": 1298.1,
+   "hybas_up_area_km2": 1302.7,
+   "n_subbasins": 8,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Buôn Kuốp": {
+   "reservoir": "Buôn Kuốp",
+   "basin_id": "4121137670",
+   "basin_type": "upstream_total",
+   "dam_latitude": 12.5255,
+   "dam_longitude": 107.9255,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 247363747",
+   "basin_area_km2": 8056.8,
+   "hybas_up_area_km2": 8086.3,
+   "n_subbasins": 65,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Buôn Tua Srah": {
+   "reservoir": "Buôn Tua Srah",
+   "basin_id": "4121139340",
+   "basin_type": "upstream_total",
+   "dam_latitude": 12.2829,
+   "dam_longitude": 108.0428,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 481251648",
+   "basin_area_km2": 3233.2,
+   "hybas_up_area_km2": 3244.4,
+   "n_subbasins": 24,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Bản Chát": {
+   "reservoir": "Bản Chát",
+   "basin_id": "4121010560",
+   "basin_type": "upstream_total",
+   "dam_latitude": 21.8615,
+   "dam_longitude": 103.8279,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1009757711",
+   "basin_area_km2": 2065.3,
+   "hybas_up_area_km2": 2070.2,
+   "n_subbasins": 15,
+   "basin_area_published_km2": 1929,
+   "basin_area_published_source": {
+    "url": "https://vawr.org.vn/Upload/BaibaoKH/le-van-nghi_89_2025.pdf",
+    "quote": "Tạp chí KH&CN Thủy lợi số 89/2025, Bảng 2: \"Diện tích lưu vực Flv Km2 25.432 | 43.760 | 51.700 | 1.929 | 2.824\" (Lai Châu, Sơn La, Hòa Bình, Bản Chát, Huội Quảng)"
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Bản Vẽ": {
+   "reservoir": "Bản Vẽ",
+   "basin_id": "4121055930",
+   "basin_type": "upstream_total",
+   "dam_latitude": 19.345,
+   "dam_longitude": 104.4834,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 477416657",
+   "basin_area_km2": 8738.3,
+   "hybas_up_area_km2": 8761.7,
+   "n_subbasins": 69,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Huội Quảng": {
+   "reservoir": "Huội Quảng",
+   "basin_id": "4121016410",
+   "basin_type": "upstream_total",
+   "dam_latitude": 21.6967,
+   "dam_longitude": 103.8778,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1009757713",
+   "basin_area_km2": 3091.9,
+   "hybas_up_area_km2": 3098.6,
+   "n_subbasins": 22,
+   "basin_area_published_km2": 2824,
+   "basin_area_published_source": {
+    "url": "https://vawr.org.vn/Upload/BaibaoKH/le-van-nghi_89_2025.pdf",
+    "quote": "Tạp chí KH&CN Thủy lợi số 89/2025, Bảng 2: \"Diện tích lưu vực Flv Km2 25.432 | 43.760 | 51.700 | 1.929 | 2.824\" (Lai Châu, Sơn La, Hòa Bình, Bản Chát, Huội Quảng)"
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Hàm Thuận": {
+   "reservoir": "Hàm Thuận",
+   "basin_id": "4121146790",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.3264,
+   "dam_longitude": 107.9339,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 481411200",
+   "basin_area_km2": 1341.8,
+   "hybas_up_area_km2": 1347.0,
+   "n_subbasins": 10,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Hòa Bình": {
+   "reservoir": "Hòa Bình",
+   "basin_id": "4121549500",
+   "basin_type": "upstream_total",
+   "dam_latitude": 20.8083,
+   "dam_longitude": 105.3265,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1316610168",
+   "basin_area_km2": 50616.5,
+   "hybas_up_area_km2": 50413.9,
+   "n_subbasins": 387,
+   "basin_area_published_km2": 51700,
+   "basin_area_published_source": {
+    "url": "https://vawr.org.vn/Upload/BaibaoKH/le-van-nghi_89_2025.pdf",
+    "quote": "Tạp chí KH&CN Thủy lợi số 89/2025, Bảng 2: \"Diện tích lưu vực Flv Km2 25.432 | 43.760 | 51.700 | 1.929 | 2.824\" (Lai Châu, Sơn La, Hòa Bình, Bản Chát, Huội Quảng)"
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Ialy": {
+   "reservoir": "Ialy",
+   "basin_id": "4121120800",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.2314,
+   "dam_longitude": 107.8307,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 52825333",
+   "basin_area_km2": 7388.1,
+   "hybas_up_area_km2": 7416.5,
+   "n_subbasins": 60,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Kanak": {
+   "reservoir": "Kanak",
+   "basin_id": "4121586600",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.1744,
+   "dam_longitude": 108.5769,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 485557418",
+   "basin_area_km2": 1031.9,
+   "hybas_up_area_km2": 1035.9,
+   "n_subbasins": 6,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Khe Bố": {
+   "reservoir": "Khe Bố",
+   "basin_id": "4121058700",
+   "basin_type": "upstream_total",
+   "dam_latitude": 19.1813,
+   "dam_longitude": 104.6631,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 578715824",
+   "basin_area_km2": 14102.5,
+   "hybas_up_area_km2": 14143.9,
+   "n_subbasins": 108,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Lai Châu": {
+   "reservoir": "Lai Châu",
+   "basin_id": "4121538720",
+   "basin_type": "upstream_total",
+   "dam_latitude": 22.1381,
+   "dam_longitude": 102.9838,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 685017384",
+   "basin_area_km2": 25612.6,
+   "hybas_up_area_km2": 25680.8,
+   "n_subbasins": 191,
+   "basin_area_published_km2": 25432,
+   "basin_area_published_source": {
+    "url": "https://vawr.org.vn/Upload/BaibaoKH/le-van-nghi_89_2025.pdf",
+    "quote": "Tạp chí KH&CN Thủy lợi số 89/2025, Bảng 2: \"Diện tích lưu vực Flv Km2 25.432 | 43.760 | 51.700 | 1.929 | 2.824\" (Lai Châu, Sơn La, Hòa Bình, Bản Chát, Huội Quảng)"
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Pleikrông": {
+   "reservoir": "Pleikrông",
+   "basin_id": "4121119260",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.4085,
+   "dam_longitude": 107.8628,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 479875580",
+   "basin_area_km2": 3225.8,
+   "hybas_up_area_km2": 3237.3,
+   "n_subbasins": 24,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Quảng Trị": {
+   "reservoir": "Quảng Trị",
+   "basin_id": "4121093200",
+   "basin_type": "upstream_total",
+   "dam_latitude": 16.6887,
+   "dam_longitude": 106.7043,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1100877163",
+   "basin_area_km2": 244.7,
+   "hybas_up_area_km2": 245.1,
+   "n_subbasins": 1,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Srêpốk 3": {
+   "reservoir": "Srêpốk 3",
+   "basin_id": "4121591840",
+   "basin_type": "upstream_total",
+   "dam_latitude": 12.7504,
+   "dam_longitude": 107.877,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 983091458",
+   "basin_area_km2": 9483.2,
+   "hybas_up_area_km2": 9518.7,
+   "n_subbasins": 76,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sê San 3": {
+   "reservoir": "Sê San 3",
+   "basin_id": "4121120740",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.2158,
+   "dam_longitude": 107.7217,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 480257813",
+   "basin_area_km2": 7730.4,
+   "hybas_up_area_km2": 7760.0,
+   "n_subbasins": 62,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sê San 3A": {
+   "reservoir": "Sê San 3A",
+   "basin_id": "4121122650",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.1065,
+   "dam_longitude": 107.6577,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 636253160",
+   "basin_area_km2": 8035.6,
+   "hybas_up_area_km2": 8065.5,
+   "n_subbasins": 64,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sê San 4": {
+   "reservoir": "Sê San 4",
+   "basin_id": "4121124250",
+   "basin_type": "upstream_total",
+   "dam_latitude": 13.9726,
+   "dam_longitude": 107.4944,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 636253158",
+   "basin_area_km2": 9303.5,
+   "hybas_up_area_km2": 9338.2,
+   "n_subbasins": 74,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sông Ba Hạ": {
+   "reservoir": "Sông Ba Hạ",
+   "basin_id": "4121132660",
+   "basin_type": "upstream_total",
+   "dam_latitude": 13.0236,
+   "dam_longitude": 108.9039,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 480785944",
+   "basin_area_km2": 11162.3,
+   "hybas_up_area_km2": 11201.7,
+   "n_subbasins": 82,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sông Bung 2": {
+   "reservoir": "Sông Bung 2",
+   "basin_id": "4121105180",
+   "basin_type": "upstream_total",
+   "dam_latitude": 15.715,
+   "dam_longitude": 107.3955,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 598499342",
+   "basin_area_km2": 554.8,
+   "hybas_up_area_km2": 557.5,
+   "n_subbasins": 3,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sông Bung 4": {
+   "reservoir": "Sông Bung 4",
+   "basin_id": "4121104080",
+   "basin_type": "upstream_total",
+   "dam_latitude": 15.698,
+   "dam_longitude": 107.6394,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 479647796",
+   "basin_area_km2": 1517.0,
+   "hybas_up_area_km2": 1523.2,
+   "n_subbasins": 11,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sông Hinh": {
+   "reservoir": "Sông Hinh",
+   "basin_id": "4121133960",
+   "basin_type": "upstream_total",
+   "dam_latitude": 12.9309,
+   "dam_longitude": 108.9449,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 480788290",
+   "basin_area_km2": 769.2,
+   "hybas_up_area_km2": 772.5,
+   "n_subbasins": 6,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sông Tranh 2": {
+   "reservoir": "Sông Tranh 2",
+   "basin_id": "4121581560",
+   "basin_type": "upstream_total",
+   "dam_latitude": 15.3647,
+   "dam_longitude": 108.1605,
+   "dam_point_kind": "nhà máy",
+   "dam_point_source": "data/power-plants.json (OSM); OSM không có đập Sông Tranh 2",
+   "basin_area_km2": 1565.6,
+   "hybas_up_area_km2": 1570.2,
+   "n_subbasins": 11,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Sơn La": {
+   "reservoir": "Sơn La",
+   "basin_id": "4121018430",
+   "basin_type": "upstream_total",
+   "dam_latitude": 21.4965,
+   "dam_longitude": 103.9969,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 485543356",
+   "basin_area_km2": 42441.5,
+   "hybas_up_area_km2": 42219.1,
+   "n_subbasins": 324,
+   "basin_area_published_km2": 43760,
+   "basin_area_published_source": {
+    "url": "https://vawr.org.vn/Upload/BaibaoKH/le-van-nghi_89_2025.pdf",
+    "quote": "Tạp chí KH&CN Thủy lợi số 89/2025, Bảng 2: \"Diện tích lưu vực Flv Km2 25.432 | 43.760 | 51.700 | 1.929 | 2.824\" (Lai Châu, Sơn La, Hòa Bình, Bản Chát, Huội Quảng)"
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Thác Bà": {
+   "reservoir": "Thác Bà",
+   "basin_id": "4121542300",
+   "basin_type": "upstream_total",
+   "dam_latitude": 21.748,
+   "dam_longitude": 105.0235,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 741224508",
+   "basin_area_km2": 6033.2,
+   "hybas_up_area_km2": 6048.2,
+   "n_subbasins": 42,
+   "basin_area_published_km2": 6430,
+   "basin_area_published_source": {
+    "url": "https://vi.wikipedia.org/wiki/Th%E1%BB%A7y_%C4%91i%E1%BB%87n_Th%C3%A1c_B%C3%A0",
+    "quote": "Wikipedia tiếng Việt, \"Thủy điện Thác Bà\": \"Diện tích lưu vực: 6.430km2\" (nguồn thứ cấp)"
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Thác Mơ": {
+   "reservoir": "Thác Mơ",
+   "basin_id": "4121142930",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.8541,
+   "dam_longitude": 107.0195,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 690221411",
+   "basin_area_km2": 2283.8,
+   "hybas_up_area_km2": 2292.2,
+   "n_subbasins": 21,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Thượng Kon Tum": {
+   "reservoir": "Thượng Kon Tum",
+   "basin_id": "4121584820",
+   "basin_type": "upstream_total",
+   "dam_latitude": 14.6931,
+   "dam_longitude": 108.2303,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 816420548",
+   "basin_area_km2": 398.4,
+   "hybas_up_area_km2": 400.5,
+   "n_subbasins": 3,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Trung Sơn": {
+   "reservoir": "Trung Sơn",
+   "basin_id": "4121036180",
+   "basin_type": "upstream_total",
+   "dam_latitude": 20.6096,
+   "dam_longitude": 104.8375,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 471402059",
+   "basin_area_km2": 14805.7,
+   "hybas_up_area_km2": 14847.5,
+   "n_subbasins": 113,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Trị An": {
+   "reservoir": "Trị An",
+   "basin_id": "4121147980",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.1046,
+   "dam_longitude": 107.0356,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 885639642",
+   "basin_area_km2": 14497.2,
+   "hybas_up_area_km2": 14555.3,
+   "n_subbasins": 106,
+   "basin_area_published_km2": 14776,
+   "basin_area_published_source": {
+    "url": "https://vjs.ac.vn/index.php/jse/article/download/3681/pdf/12691",
+    "quote": "Tạp chí Các Khoa học về Trái đất 35(3), 2013: \"diện tích lưu vực là 14.776 km2\""
+   },
+   "validation_status": "khớp",
+   "shared_subbasin_with": null
+  },
+  "Tuyên Quang": {
+   "reservoir": "Tuyên Quang",
+   "basin_id": "4121536930",
+   "basin_type": "upstream_total",
+   "dam_latitude": 22.3602,
+   "dam_longitude": 105.3982,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 482791233",
+   "basin_area_km2": 13279.4,
+   "hybas_up_area_km2": 13043.5,
+   "n_subbasins": 99,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Đa Mi": {
+   "reservoir": "Đa Mi",
+   "basin_id": "4121147540",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.2409,
+   "dam_longitude": 107.8396,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM relation 16828629",
+   "basin_area_km2": 1677.2,
+   "hybas_up_area_km2": 1683.8,
+   "n_subbasins": 12,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Đơn Dương": {
+   "reservoir": "Đơn Dương",
+   "basin_id": "4121595090",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.8532,
+   "dam_longitude": 108.6064,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 263276218 (Đập Đa Nhim); ánh xạ Đơn Dương = Đa Nhim suy từ MNDBT 1.042 m",
+   "basin_area_km2": 892.0,
+   "hybas_up_area_km2": 893.4,
+   "n_subbasins": 6,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Đại Ninh": {
+   "reservoir": "Đại Ninh",
+   "basin_id": "4121144240",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.6516,
+   "dam_longitude": 108.3198,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1207148487",
+   "basin_area_km2": 1402.5,
+   "hybas_up_area_km2": 1406.6,
+   "n_subbasins": 9,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Đồng Nai 3": {
+   "reservoir": "Đồng Nai 3",
+   "basin_id": "4121594790",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.8713,
+   "dam_longitude": 107.8887,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1205718203",
+   "basin_area_km2": 4172.8,
+   "hybas_up_area_km2": 4189.3,
+   "n_subbasins": 29,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  },
+  "Đồng Nai 4": {
+   "reservoir": "Đồng Nai 4",
+   "basin_id": "4121594680",
+   "basin_type": "upstream_total",
+   "dam_latitude": 11.8851,
+   "dam_longitude": 107.7289,
+   "dam_point_kind": "đập",
+   "dam_point_source": "OSM way 1205505956",
+   "basin_area_km2": 4388.0,
+   "hybas_up_area_km2": 4405.0,
+   "n_subbasins": 30,
+   "basin_area_published_km2": null,
+   "basin_area_published_source": null,
+   "validation_status": "chưa đối chiếu",
+   "shared_subbasin_with": null
+  }
+ },
+ "unresolved": {
+  "Vĩnh Sơn A": "OSM chỉ có đập \"Vĩnh Sơn\" (14,3563; 108,6905) và \"Vĩnh Sơn 5\"; chưa xác định được đập nào là hồ A, B hay C; ba hồ chung nhánh sông Kôn/Côn thượng nguồn",
+  "Vĩnh Sơn B": "như Vĩnh Sơn A",
+  "Vĩnh Sơn C": "như Vĩnh Sơn A"
+ },
+ "catalog_total": 39,
+ "features": 36,
+ "incremental_features": 18,
+ "incremental": {
+  "An Khê": {
+   "area_km2": 266.0,
+   "excludes_upstream_of": [
+    "Kanak"
+   ]
+  },
+  "Buôn Kuốp": {
+   "area_km2": 4824.3,
+   "excludes_upstream_of": [
+    "Buôn Tua Srah"
+   ]
+  },
+  "Huội Quảng": {
+   "area_km2": 1026.9,
+   "excludes_upstream_of": [
+    "Bản Chát"
+   ]
+  },
+  "Hòa Bình": {
+   "area_km2": 8175.3,
+   "excludes_upstream_of": [
+    "Sơn La"
+   ]
+  },
+  "Ialy": {
+   "area_km2": 3763.6,
+   "excludes_upstream_of": [
+    "Pleikrông",
+    "Thượng Kon Tum"
+   ]
+  },
+  "Khe Bố": {
+   "area_km2": 5364.5,
+   "excludes_upstream_of": [
+    "Bản Vẽ"
+   ]
+  },
+  "Srêpốk 3": {
+   "area_km2": 1427.0,
+   "excludes_upstream_of": [
+    "Buôn Kuốp"
+   ]
+  },
+  "Sê San 3": {
+   "area_km2": 341.6,
+   "excludes_upstream_of": [
+    "Ialy"
+   ]
+  },
+  "Sê San 3A": {
+   "area_km2": 305.4,
+   "excludes_upstream_of": [
+    "Sê San 3"
+   ]
+  },
+  "Sê San 4": {
+   "area_km2": 1267.7,
+   "excludes_upstream_of": [
+    "Sê San 3A"
+   ]
+  },
+  "Sông Ba Hạ": {
+   "area_km2": 9863.9,
+   "excludes_upstream_of": [
+    "An Khê"
+   ]
+  },
+  "Sông Bung 4": {
+   "area_km2": 962.5,
+   "excludes_upstream_of": [
+    "Sông Bung 2"
+   ]
+  },
+  "Sơn La": {
+   "area_km2": 13736.5,
+   "excludes_upstream_of": [
+    "Huội Quảng",
+    "Lai Châu"
+   ]
+  },
+  "Trị An": {
+   "area_km2": 8433.5,
+   "excludes_upstream_of": [
+    "Đa Mi",
+    "Đồng Nai 4"
+   ]
+  },
+  "Đa Mi": {
+   "area_km2": 336.0,
+   "excludes_upstream_of": [
+    "Hàm Thuận"
+   ]
+  },
+  "Đại Ninh": {
+   "area_km2": 511.0,
+   "excludes_upstream_of": [
+    "Đơn Dương"
+   ]
+  },
+  "Đồng Nai 3": {
+   "area_km2": 2770.5,
+   "excludes_upstream_of": [
+    "Đại Ninh"
+   ]
+  },
+  "Đồng Nai 4": {
+   "area_km2": 214.9,
+   "excludes_upstream_of": [
+    "Đồng Nai 3"
+   ]
+  }
+ }
+}

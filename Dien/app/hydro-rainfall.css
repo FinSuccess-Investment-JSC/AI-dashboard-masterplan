@@ -1,0 +1,46 @@
+/* Điện › Thủy văn › 2.3 Lượng mưa lưu vực hồ thủy điện — bổ sung cho .rm-* trong dashboard-ui.css (không sửa chúng). */
+.hr-bar{margin-top:30px!important;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 14px}
+.hr-bar .rm-filter{margin:0}
+.hr-bar-l{font:600 11.5px/1 Inter,system-ui,sans-serif;color:var(--muted,#7a8399);margin-right:2px}
+.hr-top{display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);gap:18px;align-items:start}
+.hr-fc{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:18px;align-items:start}
+.hr-row2,.hr-row3{margin-top:20px;padding-top:16px;border-top:1px solid var(--line,#e3e7f0)}
+.hr-row{display:grid;grid-template-columns:118px minmax(0,1fr) 78px;align-items:center;gap:8px;padding:5px 6px;border-radius:7px;cursor:pointer;font-size:12.5px}
+.hr-row:hover{background:color-mix(in srgb,#35378F 6%,transparent)}.hr-row.on{background:color-mix(in srgb,#35378F 12%,transparent)}
+.hr-row:focus-visible{outline:2px solid #35378F;outline-offset:1px}
+.hr-row.na{cursor:default;opacity:.7}.hr-row.na .rm-val{font-weight:500;font-size:11.5px;color:var(--muted,#7a8399)}
+.hr-row .rm-val{font-size:12px}
+.hr-list{max-height:440px}
+.hr-bar-neg{background:#B4652B}.hr-bar-pos{background:#23898A}
+.hr-b{position:absolute;top:2px;bottom:2px;border-radius:2px}
+.hr-ref{position:absolute;top:-3px;bottom:-3px;width:2.5px;margin-left:-1px;background:#A38B48;border-radius:1px}
+.hr-fbar{position:absolute;top:2px;bottom:2px;left:0;border-radius:2px;background:#35378F}
+.hr-chip{font-style:normal;font:600 10.5px/1 Inter,system-ui,sans-serif;border-radius:4px;padding:2px 5px;margin-left:6px;background:color-mix(in srgb,#23898A 14%,transparent);color:#1b6b6c;vertical-align:middle}
+.hr-chip.prov{background:color-mix(in srgb,#B4652B 16%,transparent);color:#8a4a1c}
+.hr-heat{overflow-x:auto;margin-top:8px}
+.hr-hg{display:grid;grid-template-columns:132px repeat(26,minmax(14px,1fr));gap:2px;min-width:640px;align-items:center}
+.hr-hh{font:500 10px/1 Inter,system-ui,sans-serif;color:var(--muted,#7a8399);white-space:nowrap;overflow:visible;height:16px}
+.hr-hn{display:flex;align-items:center;min-width:0;font-size:12px;font-weight:600;color:var(--ink,#1B2150);cursor:pointer;padding:1px 4px;border-radius:5px}
+.hr-hn>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.hr-hn em{flex:0 0 auto;font-style:normal;font-weight:600;font-size:10px;color:#35378F;background:color-mix(in srgb,#35378F 10%,transparent);border-radius:4px;padding:1px 4px;margin-left:5px}
+.hr-hn.on{background:color-mix(in srgb,#35378F 14%,transparent);box-shadow:inset 2px 0 0 #35378F}
+.hr-hn.na{opacity:.6;cursor:default;font-weight:500}
+.hr-hc{height:18px;border-radius:3px;background:#E9ECF3}
+.hr-hc.na{background:repeating-linear-gradient(135deg,#dfe3ed 0 3px,#eef0f6 3px 6px)}
+.hr-hc.sel{outline:1.5px solid #35378F;outline-offset:-1px}
+.hr-hc.prov{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.hr-hg-reg{grid-column:1/-1;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;color:var(--muted,#7a8399);padding:8px 0 2px}
+.hr-hg-none{grid-column:1/-1;font-size:11.5px;color:var(--muted,#7a8399);padding:2px 4px 0}
+.hr-scale{display:flex;flex-wrap:wrap;gap:4px 12px;margin:10px 0 0;font-size:11.5px;color:var(--ink2,#3b4256)}
+.hr-scale span{display:inline-flex;align-items:center;gap:5px}.hr-scale i{width:14px;height:10px;border-radius:2px;display:inline-block}
+.hr-fcnote{padding:14px;border:1px dashed var(--line,#e3e7f0);border-radius:8px;color:var(--muted,#7a8399);font-size:12.5px;margin:8px 0}
+.hr-sort{display:flex;flex-wrap:wrap;gap:8px 14px;margin:6px 0}
+.hr-sort .rm-filter{margin:0}
+.hr-note{font-size:12px;line-height:1.5;color:var(--muted,#7a8399);margin-top:6px}
+.hr-foot{margin-top:14px;padding-top:10px;border-top:1px solid var(--line,#e3e7f0)}
+@media (max-width:900px){.hr-top,.hr-fc{grid-template-columns:1fr}.hr-list{max-height:360px}}
+@media (max-width:480px){.hr-row{grid-template-columns:96px minmax(0,1fr) 66px}}
+:root[data-theme=dark] .hr-hc{background:#2b3050}:root[data-theme=dark] .hr-hc.na{background:repeating-linear-gradient(135deg,#2b3050 0 3px,#232842 3px 6px)}
+:root[data-theme=dark] .hr-fbar{background:#8997D6}:root[data-theme=dark] .hr-hn.on{background:color-mix(in srgb,#8997D6 18%,transparent)}
+.hr-row2c{grid-template-columns:118px minmax(0,1fr)}.hr-na{font-size:11.5px;color:var(--muted,#7a8399);font-style:italic}
+.hr-3a .hr-row{grid-template-columns:92px minmax(40px,1fr) 58px}
+@media (max-width:1100px){.hr-fc{grid-template-columns:1fr}}

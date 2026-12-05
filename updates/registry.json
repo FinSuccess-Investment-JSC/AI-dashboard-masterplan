@@ -11959,6 +11959,66 @@
    "Không forward-fill, không nối spot với futures",
    "Ngày quan sát cuối không lùi so với bản cũ"
   ]
+ },
+ {
+  "id": "hydro.rain.imerg",
+  "tier": "A",
+  "title": "Mưa ngày bình quân lưu vực hồ thủy điện (NASA GPM IMERG V07 Final/Late/Early), cộng dồn 7/14/30/90 ngày, anomaly, percentile, heatmap 26 tuần",
+  "schedule": {
+   "type": "daily",
+   "at": "15:00",
+   "days": "mon-sun"
+  },
+  "publication": "IMERG Early trễ ~1 ngày, Late ~1–2 ngày, Final sau vài tháng (hiện Final dừng ở giữa 2026); ngày UTC, không phải UTC+7. Phiên bản V07C. Trang cập nhật MỘT lần/ngày ở lượt CI 15:30 giờ VN (người dùng chốt 05/12/2026)",
+  "source": {
+   "name": "NASA GPM IMERG V07 (GES DISC) + HydroBASINS (ranh giới lưu vực)",
+   "url": "https://gpm.nasa.gov/data/imerg"
+  },
+  "where": {
+   "page": "Dien/index.html",
+   "blocks": [
+    "dien-hydro-rainfall"
+   ],
+   "file": "data/hydro-rainfall.js"
+  },
+  "job": "refresh-data (lượt CI 15:30): scripts/fetch_imerg_daily.py → scripts/build_hydro_rain_metrics.py",
+  "how": "python3 scripts/fetch_imerg_daily.py (cần biến CI EARTHDATA_TOKEN, hết hạn ~60 ngày; lấy lưới con qua OPeNDAP, áp trọng số data/hydro/rainfall/weights.json) → python3 scripts/build_hydro_rain_metrics.py. Ngày đã lưu ở Early/Late tự được thay khi Final xuất hiện. Đổi ranh giới lưu vực: scripts/build_hydro_basins.py → hydro_rain_weights.py → fetch_imerg_daily.py --recompute (máy có shapely/pyogrio, không chạy trong CI).",
+  "gates": [
+   "Không dùng mock/không tự tạo mưa lịch sử",
+   "Phân biệt 0 mm với thiếu dữ liệu; ngày độ phủ không gian <90% là thiếu",
+   "Không cộng dồn khi thiếu ngày",
+   "Early/Late gắn nhãn sơ bộ, Final riêng",
+   "Anomaly % chỉ khi trung bình benchmark đủ lớn"
+  ]
+ },
+ {
+  "id": "hydro.rain.gfs",
+  "tier": "A",
+  "title": "Dự báo mưa 14 ngày theo lưu vực hồ thủy điện (NOAA GFS 0,25°)",
+  "schedule": {
+   "type": "daily",
+   "at": "15:00",
+   "days": "mon-sun"
+  },
+  "publication": "GFS chạy 4 lần/ngày (00/06/12/18Z); trang chỉ cập nhật MỘT lần/ngày ở lượt CI 15:30 giờ VN (người dùng chốt 05/12/2026), lấy run mới nhất đã đủ file lúc đó",
+  "source": {
+   "name": "NOAA NOMADS GFS 0,25° (APCP)",
+   "url": "https://nomads.ncep.noaa.gov/gribfilter.php?ds=gfs_0p25"
+  },
+  "where": {
+   "page": "Dien/index.html",
+   "blocks": [
+    "dien-hydro-rainfall"
+   ],
+   "file": "data/hydro/rainfall/forecast.json"
+  },
+  "job": "refresh-data (lượt CI 15:30): scripts/fetch_gfs_forecast.py → scripts/build_hydro_rain_metrics.py",
+  "how": "python3 scripts/fetch_gfs_forecast.py (cần eccodes; dùng tổng APCP 0–h và lấy hiệu hai bước, không cộng trùng; ngày UTC) → python3 scripts/build_hydro_rain_metrics.py. Đổi lưu vực: chạy lại với --rebuild-weights.",
+  "gates": [
+   "Dự báo không trình bày như dữ liệu đã xảy ra",
+   "Ngày thiếu bước là null, không nội suy",
+   "GFS và IMERG có sai khác hệ thống, không coi là một chuỗi"
+  ]
  }
  ]
 }
