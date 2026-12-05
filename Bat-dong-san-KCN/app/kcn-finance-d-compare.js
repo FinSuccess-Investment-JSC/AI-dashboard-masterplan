@@ -234,5 +234,5 @@ function blockExtra(ctx) {
   return box;
 }
 
-(window.KcnFinBlocks = window.KcnFinBlocks || []).push({id: 'd', order: 50, build: blockD}, {id: 'compare', order: 60, build: blockCompare}, {id: 'extra', order: 70, build: blockExtra});
+(window.KcnFinBlocks = window.KcnFinBlocks || []).push({id: 'd', order: 50, build: blockD}, {id: 'extra', order: 70, build: blockExtra});
 })();

@@ -78,7 +78,8 @@ function buildB(ctx) {
   const c2 = card('kcn-fin-b-balance', 'Số dư phải thu, tiền khách trả trước và doanh thu chưa thực hiện (tỷ đồng)', 'Số dư cuối kỳ tương ứng · mỗi khoản mục một chuỗi riêng, không gộp');
   H.tag(c1, 'toàn DN'); H.tag(c2, 'toàn DN');
   const stackWrap = el('div', 'kb-stack'); stackWrap.append(c1.el, c2.el);
-  s.append(tiles, detail, stackWrap);
+  // 05/12/2026 (người dùng): bỏ 4 ô số (CFO/LNST 12 quý, khách trả trước/tồn kho, số năm DTCTH, tỷ lệ ứng trước); tiles không gắn vào trang.
+  s.append(detail, stackWrap);
 
   // Tổng CFO 12 quý ÷ tổng LNST 12 quý: CFO quý riêng (số quý khớp báo cáo năm, builder đã loại quý không khớp); thiếu quý thì thay bằng báo cáo năm
   // khi cả 4 quý của năm dương lịch đều nằm trong cửa sổ; không nội suy. Mã chỉ vào tử/mẫu khi đủ 12/12 quý cả CFO lẫn LNST.
