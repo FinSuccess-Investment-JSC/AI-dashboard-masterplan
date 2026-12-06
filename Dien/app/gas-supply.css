@@ -29,7 +29,7 @@
 .gas-card.full{grid-column:1/-1}
 .gas-card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .gas-card-t{display:flex;flex-direction:column;gap:2px;min-width:0}
-.gas-card .gas-card-h{background:none;border:0;box-shadow:none;padding-left:0;padding-top:0}
+.gas-card .gas-card-h{background:none;border:0;box-shadow:none;padding-left:0;padding-top:0;position:static;z-index:auto;backdrop-filter:none;-webkit-backdrop-filter:none}  /* header chung (sticky + blur) phủ lên nút công cụ nên làm mờ chúng */
 .gas-card-h h3{margin:0;font:600 16px Inter,sans-serif;color:#243878;line-height:1.4}  /* như .chart-title các tab khác (600, 16px, #243878), không đậm 700 */
 .gas-unit{font:600 11.5px Inter,sans-serif;color:var(--g-mut)}
 .gas-tools{display:flex;gap:4px;flex:none}
