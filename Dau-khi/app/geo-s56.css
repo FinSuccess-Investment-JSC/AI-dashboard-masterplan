@@ -1,0 +1,10 @@
+/* Geopolitical Energy Monitor · sub-tab 5 (An ninh hàng hải) và 6 (Giá & Cước): điều khiển phụ, panel nhỏ đồng bộ. */
+.gf-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px;font:500 12px/1.3 Inter,sans-serif;color:var(--gf-muted,#596272)}
+.gf-ctl label{display:inline-flex;align-items:center;gap:6px}
+.gf-ctl select,.gf-ctl input[type=date]{font:600 12px Inter,sans-serif;padding:5px 8px;border:1px solid var(--gf-line,#E6E9F2);border-radius:8px;background:var(--gf-card,#fff);color:inherit}
+.gf-ctl .gf-chip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--c,#888)}
+.gf-multi{display:flex;flex-direction:column;gap:2px}
+.gf-multi .gf-chart{height:150px}
+.gf-multi .gf-pt{font:700 11.5px Inter,sans-serif;color:var(--gf-muted,#596272);margin:8px 0 0}
+.gf-multi .gf-pt small{font-weight:500;margin-left:6px}
+.gf-miss{margin-top:2px}

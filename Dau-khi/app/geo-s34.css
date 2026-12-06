@@ -1,0 +1,7 @@
+/* Geopolitical Energy Monitor · sub-tab 3 & 4 (geo-s3.js, geo-s4.js). Bổ sung cho geo-flows.css. */
+.gf-body .gx-ctl.gf-seg{display:inline-flex;margin-bottom:8px}
+.gf-body .gx-ctl.gf-bar{padding:0 0 8px}
+.gf-body select{max-width:100%}
+.gf-pane .gf-grid>.gf-c3 .gf-card-title{font-size:14px}
+.gf-pane .gf-grid>.gf-c3 .gf-card-unit,.gf-pane .gf-grid>.gf-c4 .gf-card-unit{overflow-wrap:anywhere}
+.gf-pane .gf-grid>.gf-c3 .gf-foot,.gf-pane .gf-grid>.gf-c4 .gf-foot{font-size:11px}
