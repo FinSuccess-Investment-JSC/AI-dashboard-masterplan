@@ -35,7 +35,11 @@ ASSETS = [
  A('plant_dinh_co','Nhà máy xử lý khí Dinh Cố','Gas processing facility',region='Đông Nam Bộ',url='https://www.pvgas.com.vn/'),
  A('pipeline_block_b_o_mon','Đường ống Lô B – Ô Môn','Pipeline system',basin='Malay–Thổ Chu',region='Tây Nam Bộ',op='PVN/PV GAS (theo hồ sơ dự án)',first=None,st='Under construction',url='https://theinvestor.vn/12-bln-block-b-o-mon-gas-pipeline-project-due-to-come-on-stream-in-2027-d10468.html'),
  A('terminal_thi_vai','LNG Thị Vải','LNG terminal',region='Đông Nam Bộ',op='PV GAS',st='Operating',url='https://www.pvgas.com.vn/'),
- A('terminal_cai_mep','LNG Cái Mép','LNG terminal',region='Đông Nam Bộ',st=None,url='https://www.pvgas.com.vn/'),
+ A('terminal_cai_mep','LNG Cái Mép','LNG terminal',region='Đông Nam Bộ',op='AG&P LNG (Nebula 49%) / Hải Linh (51%)',st='Operating',url='https://giignl-documents.s3.fr-par.scw.cloud/public/giignl-2026-annual-report.pdf'),
+ A('terminal_son_my','LNG Sơn Mỹ','LNG terminal',op='Liên doanh PV GAS – AES (theo PV GAS)',st='Planned',url='https://www.pvgas.com.vn/bai-viet/nhap-khau-khi-1'),
+ A('terminal_vung_ang','LNG Vũng Áng','LNG terminal',region='Bắc Trung Bộ',op='PV GAS',st='Planned',url='https://www.pvgas.com.vn/bai-viet/nhap-khau-khi-1'),
+ A('field_ca_voi_xanh','Cá Voi Xanh (Lô 118)','Gas field',basin='Sông Hồng',st='Planned',url='https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/4/41815/49967-1-2024605-606338-qd-ttg.pdf'),
+ A('field_kinh_ngu_trang','Kình Ngư Trắng – Kình Ngư Trắng Nam','Oil and associated gas field',st='Operating',url='https://petrovietnam.vn/en/du-an-phat-trien-mo-kinh-ngu-trang-kinh-ngu-trang-nam-chinh-thuc-don-dong-dau-thuong-mai-dau-tien-29590'),
 ]
 def apply_goget(path):
     rows = list(csv.DictReader(open(path, encoding='utf-8-sig'))) if path.suffix == '.csv' else None

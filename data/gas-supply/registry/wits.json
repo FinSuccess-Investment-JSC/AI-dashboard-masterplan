@@ -1,0 +1,13 @@
+{
+ "source_name": "WITS (World Bank) – UN Comtrade, HS 271111 xuất khẩu của đối tác sang Việt Nam (mirror, năm)",
+ "source_url": "https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Exports/partner/VNM/product/271111",
+ "dataset": "lng_mirror_exports",
+ "expected_frequency": "annual",
+ "historical_start_date": "2024",
+ "latest_observation_date": "2025-12-31",
+ "last_successful_retrieval": "2026-12-06",
+ "typical_publication_lag": "Không xác định (trang WITS không nêu ngày công bố)",
+ "coverage": "2 năm (2024: Qatar, Indonesia, Brunei; 2025: Malaysia, Brunei). Cùng gốc UN Comtrade nên trùng tổng các dòng tháng của un_comtrade_mirror (Indonesia 2024, Malaysia 2025).",
+ "access_method": "Tự động: python scripts/gas_supply/lng_mirror.py --wits-only (tải trang công khai, không đăng nhập)",
+ "license_status": "Công khai (World Bank WITS / UN Comtrade)"
+}

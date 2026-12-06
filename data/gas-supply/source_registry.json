@@ -1,6 +1,6 @@
 {
  "dataset": "source_registry",
- "generated_at": "2026-12-06T13:37:39+00:00",
+ "generated_at": "2026-12-06T14:17:32+00:00",
  "sources": [
   {
    "source_name": "Global Energy Monitor – GOGET",
@@ -126,13 +126,18 @@
    "expected_frequency": "irregular (mốc lũy kế)",
    "historical_start_date": "2017-10-01",
    "latest_observation_date": "2025-12-08",
-   "last_successful_retrieval": "2026-12-06T13:37:39+00:00",
+   "last_successful_retrieval": "2026-12-06T14:15:24+00:00",
    "typical_publication_lag": null,
    "coverage": {
     "periods": [
      "2017-10-01",
      "2017-10-01",
-     "2025-12-08"
+     "2025-12-08",
+     "2024-06-17",
+     "2025-09-30",
+     "2025-09-30",
+     "2025-09-30",
+     "2025-04-10"
     ],
     "gaps": "không có chuỗi theo tháng/quý/năm chia khí đồng hành và khí mỏ; chưa tìm thấy bản công khai của PVN/PV GAS"
    },
@@ -220,10 +225,10 @@
    "dataset": "lng_imports_thirdparty",
    "expected_frequency": "annual",
    "historical_start_date": "2024",
-   "latest_observation_date": "2024-12-31",
-   "last_successful_retrieval": "2026-12-06T13:15:52+00:00",
+   "latest_observation_date": "2025-12-31",
+   "last_successful_retrieval": "2026-12-06T14:15:56+00:00",
    "typical_publication_lag": "~5-6 tháng sau cuối năm (báo cáo 2025 phát hành 06/2025)",
-   "coverage": "1 năm (2024); bản 2024 (dữ liệu 2023) không tải được từ giignl.org",
+   "coverage": "2 năm (2024, 2025) + cơ cấu theo nguồn 2025; bản 2024 (dữ liệu 2023) không tải được từ giignl.org",
    "access_method": "Bán tự động: tải PDF công khai, nhập số theo FACTS",
    "license_status": "PDF công khai, chỉ dùng trích số liệu có dẫn nguồn"
   },
@@ -1402,13 +1407,26 @@
    ]
   },
   {
+   "source_name": "Mốc dự án khí và công suất kho LNG (Petrovietnam, QĐ 338/QĐ-TTg, MOECO, PV GAS, GIIGNL, AG&P LNG) — đã đối chiếu trang gốc",
+   "source_url": "https://petrovietnam.vn/",
+   "dataset": "gas_project_milestones; gas_project_capacity; lng_terminal_capacity; lng_terminal_project_milestones",
+   "expected_frequency": "sự kiện (theo công bố)",
+   "historical_start_date": "2019",
+   "latest_observation_date": "2029-2030 (kế hoạch); mốc thực hiện gần nhất 2026-06-29 (giếng ST-9P)",
+   "last_successful_retrieval": "2026-12-06",
+   "typical_publication_lag": "Petrovietnam: vài ngày đến 3 tuần sau sự kiện (ST-9P 29/06/2026 đăng 20/07/2026); GIIGNL hằng năm",
+   "coverage": "Lô B – Ô Môn (FID, tuyến ống bờ, EPC Ô Môn IV, 3 mốc first gas kế hoạch kể cả mốc đã bị thay), Sư Tử Trắng 2B (giếng ST-9P), Cá Voi Xanh (first gas kế hoạch 2028 theo QĐ 338), Kình Ngư Trắng–Nam (First Oil), kho LNG Thị Vải/Cái Mép/Sơn Mỹ/Vũng Áng. Chưa đối chiếu: hàn mối đầu tiên 25/05/2026, FDP Sư Tử Trắng 2B 20/08/2025, mục tiêu GSPA cuối 2027, mốc Liên Chiểu/Cà Ná/Hải Phòng (trang gốc chưa mở được)",
+   "access_method": "Bán tự động: đọc trang Petrovietnam/PV GAS (pvgas.com.vn trả 403 cho curl; mở được bằng trình duyệt), PDF Công báo và GIIGNL; nhập seed trong scripts/gas_supply/projects.py và lng_terminal.py",
+   "license_status": "Tài liệu công khai, chỉ trích số liệu có dẫn nguồn"
+  },
+  {
    "source_name": "PV GAS – Chi nhánh Khí Tây Nam Bộ (qua báo chí)",
    "source_url": "https://www.pvgas.com.vn/",
    "dataset": null,
    "expected_frequency": "không định kỳ (báo cáo/hội nghị)",
    "historical_start_date": "2026-01-01",
    "latest_observation_date": "2026-06-30",
-   "last_successful_retrieval": "2026-12-06T12:02:20Z",
+   "last_successful_retrieval": "2026-12-06T14:14:36Z",
    "typical_publication_lag": null,
    "coverage": {
     "observations": 2,
@@ -1427,6 +1445,36 @@
    },
    "leads_unverified": [
     "PV GAS 2025: cung cấp >6,2 tỷ m3 khí khô + LNG tái hóa (gộp hai loại, không dùng cho series khí khô)"
+   ]
+  },
+  {
+   "source_name": "PV GAS – số toàn Tổng công ty, khu vực, công suất (qua báo chí đăng lại)",
+   "source_url": "https://www.pvgas.com.vn/",
+   "dataset": null,
+   "expected_frequency": "năm / lũy kế (hội nghị, tổng kết)",
+   "historical_start_date": "2024-01-01",
+   "latest_observation_date": "2026-07-31",
+   "last_successful_retrieval": "2026-12-06T14:14:36Z",
+   "typical_publication_lag": null,
+   "coverage": {
+    "observations": 10,
+    "note": "điểm lẻ năm/lũy kế; không có chuỗi tháng/quý; định nghĩa đổi giữa các năm"
+   },
+   "access_method": "pvgas.com.vn trả 403 (Cloudflare) – không vượt chặn; nhập tay từ báo chí; mỗi số đã được tìm đúng câu trong bản lưu",
+   "license_status": "thông tin công bố công khai, nguồn thứ cấp",
+   "registry_file": "pvgas_group_press",
+   "source_id": "pvgas_group_via_press",
+   "datasets": [
+    "regional_gas_deliveries",
+    "gas_system_capacity"
+   ],
+   "typical_publication_lag_days": {
+    "2024": "số dự kiến, trước hết năm",
+    "2025": 52,
+    "7M2026": 24
+   },
+   "leads_unverified": [
+    "Cửu Long: khí thu gom và vận chuyển lũy kế ~42 tỷ m3 (CSV ngoài, bài pvgas.com.vn 403, không tìm được bản đăng lại)"
    ]
   },
   {
@@ -1484,6 +1532,19 @@
     "annual": "0-14 days after year-end conference (estimate made in December)",
     "quarterly": "~65 days (Q1 2026 in 04/06/2026 article)"
    }
+  },
+  {
+   "source_name": "WITS (World Bank) – UN Comtrade, HS 271111 xuất khẩu của đối tác sang Việt Nam (mirror, năm)",
+   "source_url": "https://wits.worldbank.org/trade/comtrade/en/country/All/year/2025/tradeflow/Exports/partner/VNM/product/271111",
+   "dataset": "lng_mirror_exports",
+   "expected_frequency": "annual",
+   "historical_start_date": "2024",
+   "latest_observation_date": "2025-12-31",
+   "last_successful_retrieval": "2026-12-06",
+   "typical_publication_lag": "Không xác định (trang WITS không nêu ngày công bố)",
+   "coverage": "2 năm (2024: Qatar, Indonesia, Brunei; 2025: Malaysia, Brunei). Cùng gốc UN Comtrade nên trùng tổng các dòng tháng của un_comtrade_mirror (Indonesia 2024, Malaysia 2025).",
+   "access_method": "Tự động: python scripts/gas_supply/lng_mirror.py --wits-only (tải trang công khai, không đăng nhập)",
+   "license_status": "Công khai (World Bank WITS / UN Comtrade)"
   }
  ]
 }

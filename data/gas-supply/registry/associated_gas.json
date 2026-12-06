@@ -12,7 +12,7 @@
  "expected_frequency": "irregular (mốc lũy kế)",
  "historical_start_date": "2017-10-01",
  "latest_observation_date": "2025-12-08",
- "last_successful_retrieval": "2026-12-06T13:37:39+00:00",
+ "last_successful_retrieval": "2026-12-06T14:15:24+00:00",
  "typical_publication_lag_days": {
   "milestone": "1-2 ngày sau mốc"
  },
@@ -20,7 +20,12 @@
   "periods": [
    "2017-10-01",
    "2017-10-01",
-   "2025-12-08"
+   "2025-12-08",
+   "2024-06-17",
+   "2025-09-30",
+   "2025-09-30",
+   "2025-09-30",
+   "2025-04-10"
   ],
   "gaps": "không có chuỗi theo tháng/quý/năm chia khí đồng hành và khí mỏ; chưa tìm thấy bản công khai của PVN/PV GAS"
  },

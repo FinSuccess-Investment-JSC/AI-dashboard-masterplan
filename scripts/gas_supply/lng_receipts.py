@@ -54,6 +54,23 @@ EVENTS = [
      'https://tienphong.vn/gan-120000-tan-lng-lpg-cap-cang-giua-cao-diem-nong-ve-nang-luong-post1850627.tpo',
      'tienphong.vn 11/06/2026; nongnghiepmoitruong 14/08/2026', '2026-06-11',
      'Bài nêu "khoảng 73.000 tấn". Chuyến Australia ~15.000 t dự kiến 17-18/6 KHÔNG đưa vào (kế hoạch).'),
+    # --- Bổ sung 06/12/2026 từ danh sách do AI khác thu thập (data/raw/gas-supply/external-ai/), ĐÃ ĐỐI CHIẾU với nguồn thứ cấp (pvgas.com.vn trả 403 cho máy chủ nước ngoài):
+    ('thi_vai_2024-04-11_al-jassasiya', 'Al Jassasiya', '2024-04-11', '2024-04-11', 70000, None, 'Qatar (cảng Ras Laffan)',
+     'https://lngprime.com/lng-terminals/petrovietnam-gas-thi-vai-terminal-receives-second-lng-cargo/109620',
+     'lngprime.com (chuyến thứ 2, cập 8h sáng 11/04/2024); PV GAS EN articleid/13759; bài PV GAS 11/04/2024', '2024-04-11',
+     'Nguồn nêu "gần/khoảng 70.000 tấn" (tàu 145.700 m3); khối lượng thực nhận sau dỡ hàng không công bố. Cảng xếp hàng không đồng nghĩa xuất xứ hải quan.'),
+    ('thi_vai_2024-04-29_hoegh-gandria', 'Hoegh Gandria', '2024-04-29', '2024-04-29', 60000, None, 'Malaysia (cảng Bintulu)',
+     'https://lngprime.com/lng-terminals/petrovietnam-gas-says-thi-vai-terminal-gets-third-lng-cargo/111105',
+     'lngprime.com (chuyến thứ 3, giao 29/04/2024); bài PV GAS 30/04/2024', '2024-04-30',
+     'Nguồn nêu "gần 60.000 tấn"; hoàn tất nhập hàng 30/04/2024.'),
+    ('thi_vai_2024-05-13_point-fortin', 'Point Fortin', '2024-05-13', '2024-05-13', 60000, None, 'Indonesia (cảng Bontang)',
+     'https://www.pvgas.com.vn/news/pv-gas-receives-4th-lng-shipment',
+     'PV GAS EN "PV GAS receives 4th LNG shipment"; lngindustry.com 20/05/2024', '2024-05-14',
+     'Nguồn nêu "khoảng 60.000 tấn"; chuyến thứ 4; hoàn tất nhập hàng 14/05/2024; bến PV GAS ở Cái Mép–Thị Vải, gộp vào terminal Thị Vải.'),
+    ('thi_vai_2024-06-12_amani', 'AMANI', '2024-06-12', '2024-06-12', 70000, None, 'Brunei (cảng Lumut I)',
+     'https://lngprime.com/asia/petrochina-delivers-lng-cargo-to-petrovietnam-gas/114596',
+     'lngprime.com (giao 12/06 tại Thị Vải; PetroChina bán); bài PV GAS "chuyến tàu LNG thứ 5"', None,
+     'Nguồn nêu "gần 70.000 tấn". Chỉ xác minh được qua nguồn thứ cấp (lngprime); thứ tự "chuyến thứ 5" và năm 2024 dựa trên bài PV GAS do AI khác trích, chưa mở được trang gốc.'),
 ]
 # Số lũy kế/tổng hợp do PV GAS công bố: lưu riêng, KHÔNG cộng với lô.
 AGG = [
@@ -91,7 +108,8 @@ def build():
 NOTES = ('CONFIRMED RECEIPTS ONLY (Thị Vải terminal), phạm vi một phần: các lô lấy từ thông cáo PV GAS đăng báo; KHÔNG phải tổng nhập khẩu quốc gia '
          'và KHÔNG đầy đủ (lũy kế 6T/2026 = 354.000 t > tổng lô liệt kê). Không lấy lô dự kiến, hợp đồng, tàu ước bằng AIS. '
          'Chuyến cập 4/4/2025 (cafef 13/04/2025) chưa có khối lượng xác nhận nên không đưa vào. Dòng aggregate (metric lng_imported_*) là số tổng hợp '
-         'của PV GAS, không cộng với dòng lô. Chưa có lô terminal khác Thị Vải.')
+         'của PV GAS, không cộng với dòng lô. Chưa có lô terminal khác Thị Vải. 06/12/2026: thêm 4 lô 2024 (Al Jassasiya, Hoegh Gandria, Point Fortin, AMANI), xác minh qua nguồn thứ cấp; '
+         'các lô 2024 H2 và 2025 chưa đủ. Số "52 chuyến năm 2026" và "1,53 tỷ Sm3 ước 2026" trong danh sách do AI khác thu thập KHÔNG xác minh được nên không nạp.')
 
 if __name__ == '__main__':
     print('lng_confirmed_receipts', write_dataset('lng_confirmed_receipts', build(), NOTES))

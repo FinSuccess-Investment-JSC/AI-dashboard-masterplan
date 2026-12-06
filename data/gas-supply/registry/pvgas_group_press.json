@@ -1,0 +1,28 @@
+{
+ "registry_file": "pvgas_group_press",
+ "source_id": "pvgas_group_via_press",
+ "source_name": "PV GAS – số toàn Tổng công ty, khu vực, công suất (qua báo chí đăng lại)",
+ "source_url": "https://www.pvgas.com.vn/",
+ "datasets": [
+  "regional_gas_deliveries",
+  "gas_system_capacity"
+ ],
+ "expected_frequency": "năm / lũy kế (hội nghị, tổng kết)",
+ "historical_start_date": "2024-01-01",
+ "latest_observation_date": "2026-07-31",
+ "typical_publication_lag_days": {
+  "2024": "số dự kiến, trước hết năm",
+  "2025": 52,
+  "7M2026": 24
+ },
+ "coverage": {
+  "observations": 10,
+  "note": "điểm lẻ năm/lũy kế; không có chuỗi tháng/quý; định nghĩa đổi giữa các năm"
+ },
+ "access_method": "pvgas.com.vn trả 403 (Cloudflare) – không vượt chặn; nhập tay từ báo chí; mỗi số đã được tìm đúng câu trong bản lưu",
+ "license_status": "thông tin công bố công khai, nguồn thứ cấp",
+ "leads_unverified": [
+  "Cửu Long: khí thu gom và vận chuyển lũy kế ~42 tỷ m3 (CSV ngoài, bài pvgas.com.vn 403, không tìm được bản đăng lại)"
+ ],
+ "last_successful_retrieval": "2026-12-06T14:14:36Z"
+}
