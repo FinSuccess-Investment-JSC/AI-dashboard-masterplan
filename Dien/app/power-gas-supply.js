@@ -72,14 +72,14 @@
     const ctl = el('div', 'pp-ctl gsm-ctl'); wrap.append(ctl);
     const pill = (items, isOn, pick, aria) => { const g = el('div', 'gsm-pills'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', aria); items.forEach(([k, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(isOn(k))); b.addEventListener('click', () => { pick(k); draw(); }); g.append(b); }); return g; };
     const grid = el('div', 'gsm-grid'); wrap.append(grid);
-    const card = (title, sub, wide, extra) => { const c = el('div', 'card pp-card gsm-card' + (wide ? ' gsm-wide' : '')); c.dataset.noRecap = '1';
+    const card = (title, sub, wide, extra) => { const c = el('div', 'card pp-card gsm-card' + (wide ? ' gsm-wide' : '')); Object.assign(c.dataset, {noRecap: '1', blockId: 'gsm-' + (String(title).match(/^[A-Z]?\d+/)?.[0] || '').toLowerCase(), updateKind: 'public', cadence: 'monthly', refreshStatus: 'snapshot'});  // cùng bộ nhãn với Hydro monitor / Sản lượng doanh nghiệp: bản tin PGV công bố theo tháng
       c.innerHTML = `<div class="chart-title">${esc(title)}</div>${sub ? `<div class="chart-sub">${esc(sub)}</div>` : ''}<div class="pp-ctl gsm-cctl"></div><div class="gsm-cv"><canvas></canvas></div><div class="source-note"></div>`;
       const bar = c.querySelector('.gsm-cctl'); (extra || []).forEach(g => bar.append(g)); if (!extra?.length) bar.remove(); return {el: c, cv: c.querySelector('canvas'), note: c.querySelector('.source-note')}; };
     const opt = {responsive: true, maintainAspectRatio: false, animation: {duration: 200}, interaction: {mode: 'index', intersect: false}};
     const axY = (t, o = {}) => ({grid: {color: '#EEF0F6'}, border: {display: false}, ticks: {color: '#64748B'}, title: {display: !!t, text: t, color: '#64748B'}, ...o});
-    const axX = (o = {}) => ({grid: {display: false}, ticks: {color: '#64748B', maxRotation: 55, autoSkip: true}, ...o});
-    const leg = {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8}};
-    const mk = (c, cfg, h = 300) => { c.el.querySelector('.gsm-cv').style.height = h + 'px'; charts.push(new Chart(c.cv, cfg)); grid.append(c.el); };
+    const axX = (o = {}) => ({grid: {display: false}, ticks: {color: '#64748B', maxRotation: 55, autoSkip: true, maxTicksLimit: 14}, ...o});
+    const leg = {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8, font: {size: 12}}};
+    const mk = (c, cfg, h = 300) => { c.el.querySelector('.gsm-cv').style.height = h + 'px'; c.cv.setAttribute('role', 'img'); c.cv.setAttribute('aria-label', c.el.querySelector('.chart-title').textContent.replace(/^[A-Z]?\d+ · /, '')); charts.push(new Chart(c.cv, cfg)); grid.append(c.el); };
     const srcTxt = extra => { const u = rL?.source_url; return `Nguồn: bản tin nhà đầu tư EVNGENCO3 (PGV)${u ? ` — <a href="${esc(u)}" target="_blank" rel="noopener">bản tin ${esc(rL.bulletin || '')}</a>` : ''}${extra ? '. ' + extra : ''}`; };
 
     function chart1() {
@@ -145,6 +145,7 @@
 .gsm-pills button{border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);border-radius:999px;padding:4px 11px;font:600 12px Inter,sans-serif;cursor:pointer}.gsm-pills button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}
 .gsm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.gsm-grid>.card{margin:0;min-width:0}.gsm-wide{grid-column:1/-1}.gsm-cv{position:relative;margin-bottom:10px}
 .gsm-events{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:0 0 10px;font-size:12px;color:var(--ink2,#3b4256)}.gsm-ev{display:inline-flex;align-items:center;gap:5px}.gsm-ev i{width:9px;height:9px;border-radius:50%;background:#B8443A}.gsm-ev-plan i{background:transparent;border:2px solid #B8443A}
-@media (max-width:1100px){.gsm-grid{grid-template-columns:1fr}.gsm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
+.gsm-pills button:focus-visible{outline:2px solid #2938A8;outline-offset:2px}:root[data-theme=dark] .gsm-pills button[aria-pressed=true]{background:#6171C5;border-color:#6171C5}:root[data-theme=dark] .gsm-warn .gsm-sub{color:#E0A526}:root[data-theme=dark] .gsm-warn{border-color:#E0A526}
+@media (max-width:1100px){.gsm-grid{grid-template-columns:1fr}.gsm-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:640px){.gsm-title{font-size:15.5px}.gsm-events{font-size:11.5px}.gsm-cctl,.gsm-ctl{gap:6px 10px}}`;
   const sty = document.createElement('style'); sty.textContent = CSS; document.head.append(sty);
 })();
