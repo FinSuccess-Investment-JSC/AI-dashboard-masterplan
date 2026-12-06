@@ -589,12 +589,12 @@ def main():
             'sources': ['NASA POWER hourly API (power.larc.nasa.gov)', 'NOAA GFS 0,25° NOMADS gribfilter (dự báo)', 'NOAA GFS 1° kho AWS noaa-gfs-bdp-pds (phân tích lấp khoảng trống)',
                         'Global Solar Atlas LTA (đối chiếu bias, Solargis/World Bank CC BY 4.0)', 'ERA5 CDS: chưa bật (cần ~/.cdsapirc)'],
             'coverage': {'mwp_total': r(mwp_tot, 1), 'mwp_with_data': r(mwp_data, 1), 'pct': r(mwp_data / mwp_tot * 100.0, 1) if mwp_tot else None},
-            'notes': ['Ngày = ngày Việt Nam (UTC+7); chỉ tính ngày đủ 24 giờ dữ liệu.',
-                      'Đoạn gần nhất (sau asof_final) là GFS phân tích SƠ BỘ và dự báo GFS, KHÁC hệ thống với NASA POWER/CERES (GFS thường thiên cao về bức xạ ở VN): GHI của chúng được chia cho tỉ số GFS/NASA theo tháng (bias-report.json › gfs_over_nasa_ratio, ước từ giai đoạn trùng gần nhất) nên là số ĐÃ hiệu chỉnh thống kê, vẫn sơ bộ; plants[id].bias_adjusted cho biết có áp dụng; chạy --no-bias-adjust để xem số thô.',
-                      'GHI giờ của GFS (phân tích và dự báo) là khối 3 giờ chia theo chỉ số trời quang (mô hình hóa); DNI/DHI tách bằng Erbs.',
-                      'Dự báo 14 ngày từ GFS một run, không có dải bất định (ensemble = null); các ngày xa kém tin cậy. yield_hist/ghi_hist = trung bình cùng ngày 2021–2025.',
-                      'Level B/C dùng một hệ tham chiếu duy nhất (giả định); gwh/cf_ac_pct của level B là ước tính chưa cắt AC; level C chỉ tương đối.',
-                      'Anomaly công ty tính trên chuỗi ngày gia quyền MWp (suất phát điện) và MW AC (CF), không trung bình các anomaly.']}
+            'notes': ['Ngày tính theo giờ Việt Nam (UTC+7); chỉ tính những ngày có đủ 24 giờ dữ liệu.',
+                      'Các ngày gần nhất (sau mốc dữ liệu đã cố định, asof_final) lấy từ GFS: phần phân tích còn SƠ BỘ, kèm dự báo. GFS là hệ thống khác với NASA POWER/CERES và thường cho bức xạ cao hơn ở Việt Nam, nên GHI của GFS được chia cho tỷ số GFS/NASA theo tháng (bias-report.json › gfs_over_nasa_ratio, ước từ giai đoạn hai nguồn trùng nhau gần nhất). Vì vậy số đã được hiệu chỉnh thống kê nhưng vẫn là số sơ bộ. Trường plants[id].bias_adjusted cho biết có áp dụng hay không; chạy với --no-bias-adjust để xem số thô.',
+                      'GHI theo giờ của GFS (cả phân tích và dự báo) là số theo khối 3 giờ, được chia nhỏ theo chỉ số trời quang (mô hình hóa); DNI và DHI được tách bằng mô hình Erbs.',
+                      'Dự báo 14 ngày lấy từ một lần chạy GFS, chưa có dải bất định (ensemble = null); các ngày càng xa càng kém tin cậy. yield_hist và ghi_hist là trung bình cùng ngày trong giai đoạn 2021–2025.',
+                      'Nhà máy mức B và C dùng chung một cấu hình tham chiếu (là giả định). GWh và cf_ac_pct của mức B là ước tính, chưa tính cắt AC; mức C chỉ có chỉ số tương đối.',
+                      'Chênh lệch so với lịch sử (anomaly) của doanh nghiệp tính trên chuỗi ngày đã gia quyền: suất phát điện theo MWp, hệ số công suất (CF) theo MW AC; không lấy trung bình của các anomaly từng nhà máy.']}
     obj = {'meta': meta, 'plants': pl_out, 'companies': companies}
 
     def clean(o):
