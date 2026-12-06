@@ -27,9 +27,11 @@ const TREE = {
     {k: 'map', n: '00', t: 'Bản đồ ngành', sm: 'Hệ sinh thái, vòng đời dự án', d: 'Dòng dầu, dòng khí, dịch vụ và vận tải theo từng mắt xích có mã niêm yết; vị trí doanh nghiệp theo vòng đời dự án.', sel: [], ids: ['dau-khi-01', 'dau-khi-oc-life']},
     // 30/11/2026 (người dùng): bản đồ hệ thống khí + so sánh đường ống tách khỏi 00 thành sub-tab riêng; app/gas-map.js gắn vào #of-mt1-gasmap.
     {k: 'gasmap', n: '01', t: 'Hệ thống khí', sm: 'Mỏ → đường ống → hộ tiêu thụ, LNG', d: 'Bản đồ mỏ khí, đường ống, nhà máy xử lý, kho LNG và so sánh các tuyến ống theo bể.', ids: [], noGap: true, keep: true},  // keep: ngoại lệ §42.2 (người dùng 30/11/2026), sector-overview.js không gộp
+    // 06/12/2026 (người dùng): thêm tab Hệ thống dầu ngay sau Hệ thống khí; app/oil-map.js gắn vào #of-mt1-oilmap, dữ liệu data/oil/oil-system.json.
+    {k: 'oilmap', n: '02', t: 'Hệ thống dầu', sm: 'Mỏ → FPSO/FSO → lọc dầu → kho cảng → phân phối', d: 'Bản đồ hệ thống cung cấp dầu: mỏ dầu, FPSO/FSO, luồng dầu thô, nhà máy lọc hóa dầu, kho cảng, phân phối xăng dầu và dự án mới.', ids: [], noGap: true, keep: true},
     // 29/11/2026 (người dùng): bỏ sub-tab 01 Chuỗi giá trị (thẻ năm kênh dau-khi-38 vào "Nội dung khác" ẩn, không xóa), thay bằng 01 Triển vọng
     // cùng khuôn Bán lẻ: ba biến, số mới nhất lấy từ dữ liệu trên trang (outlook()).
-    {k: 'outlook', n: '02', t: 'Triển vọng', sm: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, mốc cần kiểm tiếp.', ids: [], rest: true},
+    {k: 'outlook', n: '03', t: 'Triển vọng', sm: 'Ba biến quyết định các quý tới', d: 'Ba biến cần theo dõi: số mới nhất, hàm ý với doanh nghiệp, mốc cần kiểm tiếp.', ids: [], rest: true},
   ]},
   mt2: {label: 'Bức tranh ngành', title: 'Bức tranh ngành', intro: 'Theo khâu: dầu thô toàn cầu → thượng nguồn Việt Nam → khí & LNG → lọc dầu → phân phối → vận tải → dòng chảy thương mại.', subs: [
     {k: 'crude', n: '01', t: 'Dầu thô toàn cầu', d: 'Cung OPEC+ và ngoài OPEC, cầu, tồn kho, Brent/WTI, đường cong kỳ hạn, vị thế quỹ.', ids: ['dau-khi-05', 'dau-khi-12', 'dau-khi-23', 'dau-khi-24', 'dau-khi-25', 'dau-khi-11', 'dau-khi-06', 'dau-khi-07', 'dau-khi-08', 'dau-khi-09', 'dau-khi-10', 'dau-khi-13'], canv: ['chFastPrice'], sel: ['.opec-drivers', '.inventory-group'], kpis: true},
