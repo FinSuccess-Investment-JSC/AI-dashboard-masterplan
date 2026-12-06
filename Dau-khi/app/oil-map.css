@@ -1,0 +1,38 @@
+/* Dầu khí · Tổng quan › 02 Hệ thống dầu (06/12/2026): bổ sung cho app/gas-map.css (dùng chung .fb-gm-*). Chỉ chứa phần riêng của bản đồ dầu: .fb-om-* */
+.fb-om-layers{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px;font:600 12px Inter,sans-serif;color:#3b4256}
+.fb-om-layers label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.fb-om-layers input{accent-color:var(--navy,#1D2678)}
+.fb-om-btns{position:absolute;top:10px;left:56px;display:flex;gap:6px;z-index:600}
+.fb-om-btns button{border:1px solid var(--line,#d6dbe8);background:#fff;border-radius:8px;padding:6px 10px;font:600 12px Inter,sans-serif;color:#1D2678;cursor:pointer;box-shadow:0 1px 4px rgba(20,30,70,.15)}
+.fb-om-btns button:hover{background:#eef0f6}
+.fb-om-legend{position:absolute;left:10px;bottom:10px;max-width:330px;max-height:60%;overflow:auto;background:rgba(255,255,255,.96);border:1px solid var(--line,#d6dbe8);border-radius:10px;box-shadow:0 4px 14px rgba(20,30,70,.15);z-index:600;font-size:11.5px}
+.fb-om-lgt{display:flex;width:100%;justify-content:space-between;align-items:center;border:0;background:none;padding:7px 10px;font:700 12px Inter,sans-serif;color:#1D2678;cursor:pointer}
+.fb-om-lgt i{width:8px;height:8px;border-right:2px solid #1D2678;border-bottom:2px solid #1D2678;transform:rotate(45deg);transition:transform .15s;margin-left:8px}
+.fb-om-legend:not(.open) .fb-om-lgt i{transform:rotate(-135deg)}
+.fb-om-lgb{display:none;flex-direction:column;gap:5px;padding:2px 10px 9px;color:#3b4256}
+.fb-om-legend.open .fb-om-lgb{display:flex}
+.fb-om-lgb span{display:inline-flex;align-items:center;gap:6px}
+.fb-om-note{margin:8px 0 2px;font-size:12px;color:#5a6682}
+/* nhãn: do declutter() ẩn khi chồng lấn; hiện bên phải, đổi sang trái khi cần */
+.fb-om-lab{position:absolute;left:100%;top:50%;transform:translate(4px,-50%);white-space:nowrap;font:600 11px Inter,sans-serif;color:#262b36;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff;pointer-events:none}
+.fb-om-lab.lf{left:auto;right:100%;transform:translate(-4px,-50%)}
+.fb-om-lab.lh{display:none}
+.fb-om-lab.big{font-size:13.5px;font-weight:800;color:#1d4fb8}
+.fb-om-lab.edge{font-weight:800;font-size:11.5px}
+.fb-om-ic.big svg{filter:drop-shadow(0 2px 3px rgba(37,99,235,.45))}
+.fb-om-dim svg{opacity:.55}
+.fb-om-off{pointer-events:auto}
+.fb-om-sel svg{outline:2.5px solid #1D2678;outline-offset:3px;border-radius:50%}
+.fb-om-comp{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:6px;display:none;flex-direction:column;gap:1px;width:max-content;max-width:230px;padding:5px 8px;background:rgba(255,255,255,.96);border:1px solid #c9d0ec;border-radius:7px;font:500 10.5px Inter,sans-serif;color:#262b36;text-align:left;white-space:normal;pointer-events:none}
+.fb-om-comp b{font-weight:700;color:#1d4fb8;margin-bottom:2px}
+.fb-gm-map.deep .fb-om-comp{display:flex}
+.fb-om-cty{margin-top:8px;font-size:12px}.fb-om-cty table{width:100%;border-collapse:collapse;margin-top:4px}
+.fb-om-cty td{padding:2px 4px;border-top:1px solid #eef0f6;vertical-align:top}.fb-om-cty td:nth-child(2){white-space:nowrap}.fb-om-cty small{color:#7a8296}
+.fb-gm-sup small{color:#7a8296;font-size:11px}
+/* toàn màn hình */
+.fb-gm-wrap.fs{position:fixed;inset:0;z-index:9999;background:#fff;padding:0}
+.fb-gm-wrap.fs .fb-gm-map{height:100vh;border-radius:0;border:0}
+.fb-gm-wrap.fs .fb-om-btns{top:12px}
+.fb-gm-wrap:fullscreen .fb-gm-map{height:100vh}
+@media (max-width:760px){.fb-om-btns{left:10px;top:auto;bottom:10px;flex-direction:column}.fb-om-legend{left:auto;right:10px;max-width:60%}.fb-gm-map{height:560px}}
+:root[data-theme=dark] .fb-om-legend,:root[data-theme=dark] .fb-om-comp,:root[data-theme=dark] .fb-om-btns button{background:#161a24;border-color:#2a2f3d;color:#e6e9f5}
