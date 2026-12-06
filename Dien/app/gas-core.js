@@ -111,6 +111,7 @@
         if (!end && !isMs && o.target_year) end = o.target_year + '-12-31';
         if (!end && !isMs) end = String(o.retrieved_at || '').slice(0, 10);
         if (v == null && isMs) v = 0; // mốc tiến độ không có giá trị số
+        if (v == null && o.value_min != null && o.value_max != null && isFinite(+o.value_min)) v = +o.value_min; // khoảng công bố: v = cận dưới, cận trên ở raw.value_max (UI-C)
         if (v == null || !isFinite(v) || !end) return; // thiếu ≠ 0: bỏ khỏi chuỗi số
         rows.push({
           ds, metric: o.metric_id, asset: o.asset_id, end, start: String(o.period_start || end).slice(0, 10), k: mkey(end),
@@ -284,9 +285,9 @@
           legend: { display: s.legend !== false, position: 'bottom', labels: { filter: it => s.datasets[it.datasetIndex].legend !== false, color: T, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8, padding: 12, font: { size: 11, weight: 600 } } },
           gasCross: s.group ? { group: s.group } : {},
           tooltip: {
-            backgroundColor: dark() ? '#0F1226' : '#1D2678', titleFont: { size: 11 }, bodyFont: { size: 11 }, padding: 8, filter: it => it.raw != null,
+            backgroundColor: dark() ? '#0F1226' : '#1D2678', titleFont: { size: 11 }, bodyFont: { size: 11 }, padding: 8, filter: it => it.raw != null && !s.datasets[it.datasetIndex].notip,
             callbacks: {
-              label: it => { const d = s.datasets[it.datasetIndex], ax = d.y === 'y2' ? s.y2 : s.y, v = it.raw; const f = ax && ax.tipfmt ? ax.tipfmt(v) : NS.fmt(v) + (ax && ax.pct ? '%' : ''); return ' ' + d.label + ': ' + f + (ax && !ax.pct && ax.unit ? ' ' + ax.unit : '') + (d.tip && d.tip[it.dataIndex] ? ' · ' + d.tip[it.dataIndex] : ''); }
+              label: it => { const d = s.datasets[it.datasetIndex], ax = d.y === 'y2' ? s.y2 : s.y, v = it.raw; if (d.tiponly) return ' ' + d.label + ': ' + ((d.tip && d.tip[it.dataIndex]) || ''); const f = ax && ax.tipfmt ? ax.tipfmt(v) : NS.fmt(v) + (ax && ax.pct ? '%' : ''); return ' ' + d.label + ': ' + f + (ax && !ax.pct && ax.unit ? ' ' + ax.unit : '') + (d.tip && d.tip[it.dataIndex] ? ' · ' + d.tip[it.dataIndex] : ''); }
             }
           }
         },
@@ -378,7 +379,7 @@
 
   /* gantt: {rows:[{label, sub?, items:[{date:'YYYY-MM-DD', label, done:bool}]}], min?, max?} — thanh nối các mốc: đặc = đã xong, nhạt = kế hoạch. */
   NS.gantt = (host, s) => {
-    const dts = []; s.rows.forEach(r => r.items.forEach(i => dts.push(Date.parse(i.date)))); dts.push(Date.now());
+    const dts = []; s.rows.forEach(r => r.items.forEach(i => { dts.push(Date.parse(i.date)); if (i.end) dts.push(Date.parse(i.end)); })); dts.push(Date.now());
     const y0 = new Date(Math.min(...dts)).getFullYear(), y1 = new Date(Math.max(...dts)).getFullYear() + 1, t0 = Date.UTC(s.min || y0, 0, 1), t1 = Date.UTC(s.max || y1, 0, 1);
     const L = 200, R = 20, rh = 54, T = 26, W = 1100, Hh = T + rh * s.rows.length + 10, X = t => L + ((t - t0) / (t1 - t0)) * (W - L - R);
     const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, class: 'gas-svg gas-gantt', role: 'img' });
@@ -388,12 +389,14 @@
       const cy = T + rh * i + rh / 2; if (i % 2 === 0) svg.append(S('rect', { x: 0, y: T + rh * i, width: W, height: rh, class: 'gas-band' }));
       svg.append(S('text', { x: 8, y: cy - 2, class: 'gas-rl' }, r.label.length > 30 ? r.label.slice(0, 29) + '…' : r.label)); if (r.sub) svg.append(S('text', { x: 8, y: cy + 13, class: 'gas-ax' }, r.sub));
       const it = r.items.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
-      for (let k = 0; k < it.length - 1; k++) { const a = it[k], b = it[k + 1], done = a.done && b.done; svg.append(S('line', { x1: X(Date.parse(a.date)), x2: X(Date.parse(b.date)), y1: cy, y2: cy, class: done ? 'gas-gbar' : 'gas-gbar plan' })); }
+      const itb = it.filter(m => !m.old); for (let k = 0; k < itb.length - 1; k++) { const a = itb[k], b = itb[k + 1], done = a.done && b.done; svg.append(S('line', { x1: X(Date.parse(a.date)), x2: X(Date.parse(b.date)), y1: cy, y2: cy, class: done ? 'gas-gbar' : 'gas-gbar plan' })); }
+      let lab = 0;
       it.forEach((m, k) => {
-        const x = X(Date.parse(m.date)), d = S('path', { d: `M${x} ${cy - 8}l8 8l-8 8l-8 -8z`, class: m.done ? 'gas-dia done' : 'gas-dia plan' });
-        const html = `<b>${esc(m.label)}</b><br>${esc(r.label)}<br>${esc(m.date)} · ${m.done ? 'Đã hoàn thành' : 'Kế hoạch công bố'}${m.src ? '<br>' + esc(m.src) : ''}`;
+        const x = X(Date.parse(m.date)); if (m.end && m.end > m.date) { const x2 = X(Date.parse(m.end)); if (x2 - x > 3) svg.append(S('rect', { x, y: cy - 5, width: x2 - x, height: 10, rx: 3, class: m.done ? 'gas-dia done' : 'gas-dia plan', opacity: .35 })); }
+        const d = S('path', m.old ? { d: `M${x} ${cy - 6}l6 6l-6 6l-6 -6z`, class: 'gas-dia plan', opacity: .45, 'stroke-dasharray': '2 2' } : { d: `M${x} ${cy - 8}l8 8l-8 8l-8 -8z`, class: m.done ? 'gas-dia done' : 'gas-dia plan' });
+        const html = `<b>${esc(m.label)}</b><br>${esc(r.label)}<br>${esc(m.txt || m.date)} · ${m.old ? 'Kế hoạch đã được thay bằng mốc mới hơn' : m.done ? 'Đã hoàn thành' : 'Kế hoạch công bố'}${m.src ? '<br>' + esc(m.src) : ''}`;
         d.addEventListener('mousemove', e => tip.show(e, html)); d.addEventListener('mouseleave', tip.hide); svg.append(d);
-        const up = k % 2 === 0; svg.append(S('text', { x, y: up ? cy - 13 : cy + 24, 'text-anchor': 'middle', class: 'gas-gl' }, m.short || m.label));
+        if (m.old) return; const up = lab++ % 2 === 0; svg.append(S('text', { x: m.end && m.end > m.date ? (x + X(Date.parse(m.end))) / 2 : x, y: up ? cy - 13 : cy + 24, 'text-anchor': 'middle', class: 'gas-gl' }, m.short || m.label));
       });
     });
     const xn = X(Date.now()); svg.append(S('line', { x1: xn, x2: xn, y1: T - 6, y2: Hh - 6, class: 'gas-today' })); svg.append(S('text', { x: xn + 3, y: Hh - 1, class: 'gas-ax' }, 'Hôm nay'));

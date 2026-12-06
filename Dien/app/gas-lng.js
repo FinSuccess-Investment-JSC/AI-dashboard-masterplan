@@ -15,6 +15,10 @@
     lng_receipt: ['lng_cargo_received_tonnes'], lng_regas: ['lng_regasified_volume']
   });
 
+  /* nhãn tiếng Việt cho kho cảng mới (UI-D, 06/12/2026); viAsset là bảng dùng chung của lõi */
+  Object.assign(D.viAsset || {}, { terminal_son_my: 'LNG Sơn Mỹ', terminal_vung_ang: 'LNG Vũng Áng' });
+  const srcName = u => { const s = String(u || ''); return /pvgas/i.test(s) ? 'PV GAS' : /chinhphu|congbao/i.test(s) ? 'QĐ 338/QĐ-TTg' : /giignl/i.test(s) ? 'GIIGNL' : /agplng/i.test(s) ? 'AG&P LNG' : /petrovietnam/i.test(s) ? 'Petrovietnam' : (s.match(/\/\/(?:www\.)?([^/]+)/) || [, 'nguồn'])[1]; };
+
   /* ---------- helpers ---------- */
   function ser(ds, metric, asset, freq, where) {
     const list = D.oneUnit(D.obs({ ds, metric: D.resolve(metric), asset, freq, where, exact: true })); if (!list.length) return null;
@@ -145,6 +149,12 @@
     return mk(s, { labels: lbls(s.keys, 'annual'), datasets: [{ label: 'LNG nhập khẩu (GIIGNL)', data: s.vals, type: 'bar', color: C.lng }], y: { title: s.unit }, legend: false, note: 'GIIGNL làm tròn 0,1 triệu tấn; series riêng, không cộng với số hải quan/mirror (Comtrade chưa có số Việt Nam từ 2024)' });
   } });
 
+  B.push({ id: 'l-b10', title: 'Cơ cấu nguồn LNG nhập khẩu Việt Nam theo năm (GIIGNL, không phải số hải quan)', time: false, build() {
+    const rows = D.oneUnit(D.obs({ ds: 'lng_imports_thirdparty', metric: 'lng_import_volume_giignl_by_origin', assetPrefix: 'partner_', freq: 'annual', exact: true }).filter(r => num(r.v))); if (rows.length < 2) return null;
+    const keys = D.axis(rows.map(r => r.k), 'annual'), by = D.groupBy(rows, r => r.asset), as = [...by.keys()].sort((a, b) => by.get(b).reduce((s, r) => s + r.v, 0) - by.get(a).reduce((s, r) => s + r.v, 0));
+    return { labels: lbls(keys, 'annual'), datasets: as.map((a, i) => ({ label: D.assetName(a), data: D.align(D.toMap(by.get(a)), keys), type: 'bar', stack: 's', color: colorOf(i) })), stacked: true, y: { title: ul(last(rows).unit) }, sources: D.sources(rows), meta: D.meta(rows), unit: ul(last(rows).unit), note: 'GIIGNL làm tròn 0,1 triệu tấn, theo nguồn cung (nước/khu vực xuất xứ trong ma trận GIIGNL) — không phải số hải quan, không cộng với mirror' };
+  } });
+
   /* ================= C. Origin ================= */
   const C_ = [];
   const stackDs = (p, map, f, n) => {
@@ -190,7 +200,7 @@
   const D_ = [];
   function mirror() {
     const all = D.obs({ ds: 'lng_mirror_exports', freq: 'monthly' }).filter(r => num(r.v)); if (!all.length) return null;
-    const ms = D.groupBy(all, r => r.metric), pick = [...ms.keys()].find(m => /volume|quantity|qty|weight|net/i.test(m)); if (!pick) return null;
+    const ms = D.groupBy(all, r => r.metric), pick = ms.has('lng_mirror_export_volume') ? 'lng_mirror_export_volume' : [...ms.keys()].find(m => /volume|quantity|qty|weight|net/i.test(m) && !/mmcf/i.test(m)); if (!pick) return null;
     const rows = D.oneUnit(ms.get(pick)), f = toKt(last(rows).unit); if (!f) return null;
     const bySrc = D.groupBy(rows, r => r.asset + '|' + r.src), best = new Map();
     bySrc.forEach((l, key) => { const a = key.split('|')[0]; if (!best.has(a) || best.get(a).length < l.length) best.set(a, l); });
@@ -202,6 +212,12 @@
   D_.push({ id: 'l-d1', title: 'Xuất khẩu LNG sang Việt Nam (mirror — số liệu phía đối tác, series riêng)', build() {
     const m = mirror(); if (!m) return null; const w = win(m.keys), as = m.assets.slice(0, 8);
     return { labels: lbls(w.keys, 'monthly'), datasets: as.map((a, i) => ({ label: m.names.get(a), data: w.cut(D.align(m.maps.get(a), m.keys)), type: 'bar', stack: 's', color: colorOf(i) })), stacked: true, y: { title: 'nghìn tấn' }, sources: m.src, meta: m.meta, unit: 'nghìn tấn', note: 'Không cộng vào nhập khẩu của Việt Nam' };
+  } });
+  D_.push({ id: 'l-d4', title: 'Xuất khẩu LNG sang Việt Nam theo năm (WITS/Comtrade, phía nước xuất khai báo)', time: false, build() {
+    const rows = D.oneUnit(D.obs({ ds: 'lng_mirror_exports', metric: 'lng_mirror_export_volume', freq: 'annual', exact: true, where: r => r.src === 'wits_comtrade_annual' && num(r.v) })); if (rows.length < 2) return null;
+    const k = toKt(last(rows).unit); if (!k) return null;
+    const keys = D.axis(rows.map(r => r.k), 'annual'), by = D.groupBy(rows, r => r.asset), as = [...by.keys()].sort((a, b) => by.get(b).reduce((s, r) => s + r.v, 0) - by.get(a).reduce((s, r) => s + r.v, 0));
+    return { labels: lbls(keys, 'annual'), datasets: as.map((a, i) => ({ label: D.assetName(a), data: D.align(new Map([...D.toMap(by.get(a))].map(([x, v]) => [x, v * k])), keys), type: 'bar', stack: 's', color: colorOf(i) })), stacked: true, y: { title: 'nghìn tấn' }, sources: D.sources(rows), meta: D.meta(rows), unit: 'nghìn tấn', note: 'Số do nước xuất khẩu khai báo (HS 271111), có thể lệch kỳ so với số nhập khẩu của Việt Nam do thời gian vận chuyển và khai báo hải quan; năm không có hàng của một nước = chưa có số, không phải 0; series riêng, không cộng vào nhập khẩu của Việt Nam' };
   } });
   D_.push({ id: 'l-d2', title: 'Xuất khẩu LNG của Mỹ sang Việt Nam (EIA)', build() {
     const rows = D.obs({ ds: 'lng_mirror_exports', freq: 'monthly', where: r => r.src === 'eia' && num(r.v) }); if (rows.length < 2) return null;
@@ -228,10 +244,10 @@
   const E_ = [];
   E_.push({ id: 'l-e1', title: 'Lô LNG tiếp nhận đã xác nhận (theo ngày giao nhận, chưa đầy đủ)', time: false, build() {
     const ev = receipts(); if (!ev.length) return null;
-    return { labels: ev.map(e => e.d), datasets: [{ label: 'Khối lượng lô đã xác nhận', data: ev.map(e => e.kt), type: 'bar', color: C.lng, tip: ev.map(e => D.assetName(e.asset)) }], y: { title: 'nghìn tấn' }, legend: false, sources: evSrc(ev), meta: evMeta(ev), unit: 'nghìn tấn', note: NOTE_E };
+    return { labels: ev.map(e => e.d), datasets: [{ label: 'Khối lượng lô đã xác nhận', data: ev.map(e => e.kt), type: 'bar', color: C.lng, tip: ev.map(e => D.assetName(e.asset) + (/gần|khoảng|~/i.test(String((e.r.raw && e.r.raw.note) || '')) ? ' · nguồn nêu "gần/khoảng", khối lượng thực nhận chưa công bố' : '')) }], y: { title: 'nghìn tấn' }, legend: false, sources: evSrc(ev), meta: evMeta(ev), unit: 'nghìn tấn', note: NOTE_E };
   } });
   const rolling = (id, days) => ({ id, title: 'Tiếp nhận LNG đã xác nhận, tổng ' + days + ' ngày gần nhất (chưa đầy đủ)', time: false, build() {
-    const ev = receipts(); if (ev.length < 3) return null; const ks = monthsBetween(ev[0].d, last(ev).d), t = ks.map(k => { const e = monthEnd(k); return ev.filter(x => Date.parse(x.d) <= e && Date.parse(x.d) > e - days * 864e5).reduce((s, x) => s + x.kt, 0); });
+    const ev = receipts(); if (ev.length < 3) return null; const ks = monthsBetween(ev[0].d, last(ev).d), t = ks.map(k => { const e = monthEnd(k); const w = ev.filter(x => Date.parse(x.d) <= e && Date.parse(x.d) > e - days * 864e5); return w.length ? w.reduce((s, x) => s + x.kt, 0) : null; });  /* không có lô xác nhận trong cửa sổ = chưa có số, không phải 0 */
     return { labels: lbls(ks, 'monthly'), datasets: [{ label: 'Tổng ' + days + ' ngày tới cuối tháng', data: t, color: C.lng, width: 2.2, fill: true }], y: { title: 'nghìn tấn' }, legend: false, sources: evSrc(ev), meta: evMeta(ev), unit: 'nghìn tấn', note: NOTE_E };
   } });
   E_.push(rolling('l-e2', 30)); E_.push(rolling('l-e3', 90));
@@ -278,18 +294,28 @@
     if (ps.length < 2) return null; const keys = D.axis(ps.map(p => p.k), 'annual'), map = new Map(ps.map(p => [p.k, p.u])), w = win(keys);
     return { labels: lbls(w.keys, 'annual'), datasets: [{ label: 'Throughput thực tế / công suất thiết kế cùng cơ sở', data: w.cut(D.align(map, keys)), color: C.lng, width: 2.2, point: true }], y: { title: '%', pct: true, min: 0 }, ref: [{ y: 100, color: C.base }], sources: D.sources(t), meta: D.meta(t), unit: '%' };
   } });
-  const MSN = { construction_start: 'Khởi công', first_lng_cargo: 'Lô LNG đầu tiên', inauguration: 'Khánh thành', regas_upgrade_7_7: 'Nâng tái hóa 7,7 triệu Sm³/ngày', regas_upgrade_288tph: 'Nâng tái hóa 288 t/giờ', phase2_3mtpa: 'Giai đoạn 2 · 3 Mt/năm', detail_plan_approved: 'Duyệt quy hoạch chi tiết' };
+  const MSN = { construction_start: 'Khởi công', first_lng_cargo: 'Lô LNG đầu tiên', inauguration: 'Khánh thành', regas_upgrade_7_7: 'Nâng tái hóa 7,7 triệu Sm³/ngày', regas_upgrade_288tph: 'Nâng tái hóa 288 t/giờ', phase2_3mtpa: 'Giai đoạn 2 · mở rộng công suất (kế hoạch)', detail_plan_approved: 'Duyệt quy hoạch chi tiết',
+    cai_mep_ops_giignl: 'Vận hành thương mại (theo GIIGNL)', cai_mep_ops_agp: 'Vận hành (theo AG&P LNG)', vung_ang_investment_policy: 'Chủ trương đầu tư', vung_ang_cod_planned: 'Vận hành thương mại (kế hoạch)' };
+  const PREC = { quarter: 'theo quý', year: 'theo năm', month: 'theo tháng', range: 'khoảng thời gian' };
+  const fm1 = v => String(v).replace('.', ',');
   const msKey = r => String((r.raw && (r.raw.milestone_type || r.raw.metric_id)) || r.metric).replace(/^milestone:/, '');
   F_.push({ id: 'l-f5', title: 'Mở rộng công suất kho cảng LNG', span: 'full', time: false, build() {
     const ms = D.obs({ ds: 'lng_terminal_project_milestones', status: 'any' }), cap = D.obs({ ds: 'lng_terminal_capacity', metric: 'design_throughput_mtpa', exact: true, status: 'any' }).filter(r => num(r.v));
     if (!ms.length && !cap.length) return null;
-    const items = r => ({ date: r.end, label: (MSN[msKey(r)] || msKey(r).replace(/_/g, ' ')), short: (MSN[msKey(r)] || msKey(r)).slice(0, 18), done: r.raw && r.raw.completed != null ? !!r.raw.completed : r.status !== 'planned milestone' });
-    const byA = new Map();
-    ms.forEach(r => { if (!byA.has(r.asset)) byA.set(r.asset, []); byA.get(r.asset).push(items(r)); });
-    cap.forEach(r => { if (!byA.has(r.asset)) byA.set(r.asset, []); const pl = r.status === 'planned capacity'; byA.get(r.asset).push({ date: r.end, label: (pl ? 'Công suất kế hoạch ' : 'Công suất thiết kế ') + r.v + ' Mt/năm', short: r.v + ' Mt/năm', done: !pl }); });
-    const rows = [...byA.entries()].map(([a, it]) => ({ label: D.assetName(a), sub: (D.assets()[a] || {}).operator || '', first: it.map(i => i.date).sort()[0], items: it.sort((x, y) => (x.date < y.date ? -1 : 1)) })).sort((a, b) => (a.first < b.first ? -1 : 1));
+    /* Mốc có ngày vẽ trên trục thời gian; mốc đã bị thay thế (superseded) không vẽ. Công suất không có ngày hiệu lực (ngày quan sát = ngày đăng) nên KHÔNG đặt lên trục: liệt kê bằng chữ cùng nguồn, kể cả khi các nguồn khác nhau. */
+    const items = r => { const p = r.raw && r.raw.date_precision, base = MSN[msKey(r)] || msKey(r).replace(/_/g, ' '); return { date: r.end, label: base + (p && PREC[p] ? ' (' + PREC[p] + ')' : ''), short: base.slice(0, 18), src: D.sources([r])[0] + (r.page ? ' · tr.' + r.page : ''), done: r.raw && r.raw.completed != null ? !!r.raw.completed : r.status !== 'planned milestone' }; };
+    const byA = new Map(), ensure = a => { if (!byA.has(a)) byA.set(a, []); return byA.get(a); };
+    const dated = r => !!(r.raw && (r.raw.period_end || r.raw.period_start));  /* ngày quan sát ≠ ngày xảy ra mốc: mốc không có ngày xảy ra thì không vẽ lên trục */
+    ms.filter(r => !(r.raw && r.raw.superseded)).forEach(r => { if (dated(r)) ensure(r.asset).push(items(r)); else ensure(r.asset); });
+    cap.forEach(r => ensure(r.asset));
+    const one = r => fm1(r.v) + ' Mt/năm (' + srcName(r.url) + (/next_phase/.test((r.raw && r.raw.measurement_basis) || '') ? ', giai đoạn tiếp theo' : '') + (r.raw && r.raw.superseded ? ', kế hoạch cũ đã được thay' : '') + ')';
+    const capTxt = a => { const c = cap.filter(r => r.asset === a), cur = c.filter(r => r.status !== 'planned capacity'), pl = c.filter(r => r.status === 'planned capacity');
+      return D.assetName(a) + ': ' + [cur.length ? 'hiện hữu ' + cur.map(one).join(' · ') : '', pl.length ? 'kế hoạch ' + pl.map(one).join(' · ') : ''].filter(Boolean).join('; '); };
+    const undated = ms.filter(r => !(r.raw && r.raw.superseded) && !dated(r)).map(r => String((r.raw && r.raw.original_value) || msKey(r)));
+    const noteTxt = [...byA.keys()].filter(a => cap.some(r => r.asset === a)).map(capTxt).join(' · ') + (undated.length ? ' — chưa có ngày công bố: ' + undated.join('; ') : '');
+    const rows = [...byA.entries()].map(([a, it]) => ({ label: D.assetName(a), sub: it.length ? ((D.assets()[a] || {}).operator || '') : 'chưa có mốc có ngày', first: it.map(i => i.date).sort()[0] || '9999', items: it.sort((x, y) => (x.date < y.date ? -1 : 1)) })).sort((a, b) => (a.first < b.first ? -1 : 1));
     const all = [...ms, ...cap];
-    return { custom: host => D.gantt(host, { rows }), sources: D.sources(all), meta: D.meta(all), unit: '◆ đặc = đã hoàn thành / hiện hữu · ◇ rỗng = kế hoạch công bố', csvRows: [['Kho cảng', 'Mốc', 'Ngày', 'Trạng thái'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.date, i.done ? 'Đã hoàn thành' : 'Kế hoạch']))] };
+    return { custom: host => D.gantt(host, { rows }), sources: D.sources(all), meta: D.meta(all), unit: '◆ đặc = đã hoàn thành / hiện hữu · ◇ rỗng = kế hoạch công bố', note: 'Công suất thiết kế (Mt/năm) theo từng nguồn, không tự chọn khi các nguồn khác nhau — ' + noteTxt, csvRows: [['Kho cảng', 'Mốc', 'Ngày', 'Trạng thái', 'Nguồn'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.date, i.done ? 'Đã hoàn thành' : 'Kế hoạch', i.src])), ...[...byA.keys()].filter(a => cap.some(r => r.asset === a)).map(a => [D.assetName(a), 'Công suất thiết kế', '', '', capTxt(a)])] };
   } });
 
   /* ================= G. LNG bù đắp khí nội địa ================= */

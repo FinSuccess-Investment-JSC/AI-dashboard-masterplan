@@ -28,6 +28,13 @@ DOCS = {
                        'Báo Đầu tư: Vietsovpetro đạt mốc sản lượng 50 tỷ mét khối khí'),
     'biendong_20bcm.html': ('https://thuonghieucongluan.com.vn/biendong-poc-can-moc-20-ty-m-khi-tai-cum-mo-hai-thach-moc-tinh-a294357.html', '2025-12-09',
                             'Thương hiệu & Công luận: BIENDONG POC cán mốc 20 tỷ m³ khí tại cụm mỏ Hải Thạch – Mộc Tinh'),
+    # NẠP-2 06/12/2026: ba trang đã mở trực tiếp (HTTP 200) và tìm thấy đúng câu
+    'vsp_milestones.html': ('https://www.vietsov.com.vn/Pages/Details.aspx?c=3&itemid=2009', None,
+                            'Vietsovpetro: Các cột mốc của Xí nghiệp Khai thác các công trình Khí (trang không ghi ngày đăng)'),
+    'vsp_gntt.html': ('https://gas.vietsov.com.vn/Pages/Details.aspx?c=1&itemid=1199', '2025-09-18',
+                      'Vietsovpetro XN Khí: Giàn nén khí Trung tâm (GNTT) – lịch sử vận hành và nâng cấp (ngày theo trang: 9/18/2025)'),
+    'moit_pm3caa.html': ('https://moit.gov.vn/tin-tuc/hoat-dong/thu-truong-bo-cong-thuong-nguyen-hoang-long-du-le-ky-thoa-thuan-nguyen-tac-chinh-gia-han-hop-dong-chia-san-pham-dau-khi-.html', '2025-04-10',
+                       'Bộ Công Thương: Lễ ký Thỏa thuận Nguyên tắc chính gia hạn Hợp đồng chia sản phẩm dầu khí (Lô PM3-CAA)'),
 }
 M = {
     'associated_gas_cumulative_collected': ('Khí đồng hành',
@@ -36,6 +43,13 @@ M = {
         'Phần khí đồng hành đưa về bờ lũy kế đến mốc (tập con của associated_gas_cumulative_collected; không cộng); giá trị "trên" = cận dưới'),
     'non_associated_gas_cumulative_commercial': ('Khí mỏ khí',
         'Sản lượng khí thương phẩm lũy kế từ đầu khai thác đến mốc; KHÔNG phải sản lượng một năm'),
+    # Nguồn không nêu loại khí (đồng hành hay khí mỏ khí) -> không phân loại
+    'gas_cumulative_output_unclassified': ('Không phân loại (nguồn không nêu)',
+        'Sản lượng khí lũy kế của đơn vị/hợp đồng đến mốc; nguồn không nêu là khí đồng hành hay khí mỏ khí; KHÔNG phải sản lượng một năm'),
+    'gas_cumulative_delivered_onshore_unclassified': ('Không phân loại (nguồn không nêu)',
+        'Phần khí đưa về bờ lũy kế của giàn nén đến mốc (tập con/thành phần của tổng; không cộng với tổng)'),
+    'gas_cumulative_gaslift_unclassified': ('Không phân loại (nguồn không nêu)',
+        'Khí gaslift lũy kế của giàn nén đến mốc (dùng lại tại mỏ, không đưa về bờ); không cộng với khí về bờ'),
 }
 # (doc, metric, asset, scope, mốc, value (tỷ m3), qualifier, proof)
 RECORDS = [
@@ -45,6 +59,28 @@ RECORDS = [
      'có trên 32 tỷ mét khối được đưa vào bờ'),
     ('biendong_20bcm.html', 'non_associated_gas_cumulative_commercial', 'field_hai_thach_moc_tinh', 'BIENDONG POC: cụm mỏ khí Hải Thạch – Mộc Tinh (Biển Đông 01, Lô 05-2/05-3)', '2025-12-08', 20.0, None,
      'sản lượng khai thác khí tích lũy đạt 20 tỷ m³ thương phẩm tại cụm mỏ Hải Thạch – Mộc Tinh'),
+    # --- NẠP-2 06/12/2026 (đối chiếu trực tiếp với trang gốc) ---
+    # Phần tử thứ 9 (dict) = thông tin riêng: start, status, pub_basis, note
+    ('vsp_milestones.html', 'gas_cumulative_output_unclassified', 'vsp', 'Vietsovpetro: Xí nghiệp Khai thác các công trình Khí (thu gom và nén khí về bờ); sản lượng khí lũy kế', '2024-06-17', 75.0, None,
+     'Ngày 17/06/2024: Đạt sản lượng 75 tỷ m 3 khí',
+     {'start': None, 'series': 'xn_khi', 'pub_basis': 'trang không ghi ngày đăng; ngày mốc 17/06/2024 do chính trang nêu',
+      'note': 'Mốc khác trên cùng trang: 65 tỷ (21/10/2021), 70 tỷ (22/01/2023); "dự kiến 1/11/2025: 80 tỷ" là kế hoạch, không nạp. Trang không nêu ngày bắt đầu tính lũy kế nên period_start để trống'}),
+    ('vsp_gntt.html', 'gas_cumulative_output_unclassified', 'vsp', 'Vietsovpetro XN Khí: Giàn nén khí Trung tâm (GNTT), tổng sản lượng khí ước tính từ khi vận hành', '2025-09-30', 64.06, None,
+     'tổng sản lượng khí ước tính đến tháng 9/2025 đạt 64,06 tỷ m³',
+     {'start': '1997-08-01', 'series': 'gntt', 'status': 'Official estimated actual', 'pub_basis': 'ngày trang (9/18/2025); mốc "đến tháng 9/2025" nên period_end = 30/09/2025, ngày chốt không rõ',
+      'note': 'Nguồn ghi "ước tính". Thành phần: về bờ 40,29 + gaslift 23 = 63,29 ≠ 64,06 (nguồn không giải thích phần chênh); không tự cân đối'}),
+    ('vsp_gntt.html', 'gas_cumulative_delivered_onshore_unclassified', 'vsp', 'Vietsovpetro XN Khí: GNTT, khí về bờ lũy kế', '2025-09-30', 40.29, None,
+     'sản lượng khí về bờ đạt 40,29 tỷ m³',
+     {'start': '1997-08-01', 'series': 'gntt', 'status': 'Official estimated actual', 'pub_basis': 'ngày trang (9/18/2025); ngày chốt không rõ',
+      'note': 'Nằm trong câu "tổng ... 64,06 tỷ m³ (trong đó sản lượng khí về bờ đạt 40,29 tỷ m³, lượng khí gaslift đạt 23 tỷ m³)"'}),
+    ('vsp_gntt.html', 'gas_cumulative_gaslift_unclassified', 'vsp', 'Vietsovpetro XN Khí: GNTT, khí gaslift lũy kế', '2025-09-30', 23.0, None,
+     'lượng khí gaslift đạt 23 tỷ m³',
+     {'start': '1997-08-01', 'series': 'gntt', 'status': 'Official estimated actual', 'pub_basis': 'ngày trang (9/18/2025); ngày chốt không rõ',
+      'note': 'Cùng câu với tổng 64,06 và về bờ 40,29'}),
+    ('moit_pm3caa.html', 'gas_cumulative_output_unclassified', 'pm3_caa', 'Hợp đồng PM3-CAA (Việt Nam – Malaysia): sản lượng khai thác cộng dồn của TOÀN hợp đồng (không phải phần Việt Nam hay phần Hibiscus)', '2025-04-10', 43.0, None,
+     'sản lượng khai thác cộng dồn đạt 250 triệu thùng dầu và 43 tỷ mét khối khí',
+     {'start': None, 'pub_basis': 'ngày đăng bài; period_end = ngày đăng vì nguồn không nêu ngày chốt',
+      'note': 'Cùng câu có 250 triệu thùng dầu (không nạp ở đây); "hơn 30 năm" nên không có ngày bắt đầu chính xác'}),
 ]
 
 
@@ -57,7 +93,9 @@ def text(f):
 def main():
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
     cache, obs, dropped = {}, [], []
-    for doc, mid, asset, scope, end, val, qual, proof in RECORDS:
+    for rec in RECORDS:
+        doc, mid, asset, scope, end, val, qual, proof = rec[:8]
+        ex = rec[8] if len(rec) > 8 else {}
         if not (RAW / doc).exists():
             dropped.append((doc, mid, 'raw missing')); continue
         cache.setdefault(doc, text(doc))
@@ -66,12 +104,12 @@ def main():
         url, pub, title = DOCS[doc]
         kind, basis = M[mid]
         obs.append({
-            'series_id': f'{asset}.{mid}', 'asset_id': asset, 'metric_id': mid, 'gas_type': kind, 'observation_date': end,
-            'period_start': None, 'period_end': end, 'original_fiscal_period': None, 'frequency': 'cumulative_to_date',
+            'series_id': f'{asset}.{ex["series"]}.{mid}' if ex.get('series') else f'{asset}.{mid}', 'asset_id': asset, 'metric_id': mid, 'gas_type': kind, 'observation_date': end,
+            'period_start': ex.get('start'), 'period_end': end, 'original_fiscal_period': None, 'frequency': 'cumulative_to_date',
             'value': val, 'original_value': val, 'value_qualifier': qual, 'unit': 'billion m3', 'original_unit': 'tỷ m³',
-            'measurement_basis': basis, 'scope': scope, 'data_status': 'Reported actual',
+            'measurement_basis': basis, 'scope': scope, 'data_status': ex.get('status', 'Reported actual'),
             'source_id': 'associated_gas_press', 'source_url': url, 'source_document': f'data/raw/gas-supply/associated/{doc} ({title})',
-            'source_page': None, 'publication_date': pub, 'publication_date_basis': 'ngày đăng bài báo',
+            'source_page': None, 'publication_date': pub, 'publication_date_basis': ex.get('pub_basis', 'ngày đăng bài báo'), 'note': ex.get('note'),
             'retrieved_at': now, 'revision_id': doc.split('.')[0], 'is_current': True,
         })
     OUT.write_text(json.dumps({

@@ -216,17 +216,74 @@ def abs_build():
     return out
 
 
+WITS = 'https://wits.worldbank.org/trade/comtrade/en/country/All/year/{y}/tradeflow/Exports/partner/VNM/product/271111'
+WITS_ISO = {'Qatar': 'qat', 'Indonesia': 'idn', 'Brunei': 'brn', 'Malaysia': 'mys', 'Australia': 'aus', 'United States': 'usa', 'Russian Federation': 'rus',
+            'Nigeria': 'nga', 'United Arab Emirates': 'are', 'Oman': 'omn', 'Papua New Guinea': 'png', 'Norway': 'nor', 'Trinidad and Tobago': 'tto'}
+
+
+def wits_fetch(years):
+    """Tải trang WITS (UN Comtrade, năm, HS 271111, xuất khẩu sang VNM) vào raw/wits; bỏ qua năm lỗi. Không giả User-Agent."""
+    (RAW / 'wits').mkdir(parents=True, exist_ok=True)
+    for y in years:
+        f = RAW / 'wits' / f'exports_to_vnm_271111_{y}.html'
+        try:
+            with urllib.request.urlopen(WITS.format(y=y), timeout=60) as r:
+                f.write_bytes(r.read())
+        except Exception as e:
+            print('wits', y, 'lỗi', e)
+
+
+def wits_build():
+    """Số NĂM do nước xuất khẩu báo (WITS/UN Comtrade) -> series riêng source_id=wits_comtrade_annual (không cộng với dòng tháng của un_comtrade_mirror)."""
+    import re
+    out = []
+    for f in sorted((RAW / 'wits').glob('exports_to_vnm_271111_*.html')):
+        y = int(f.stem[-4:])
+        cells = [re.sub(r'<[^>]+>|&nbsp;|\s+', ' ', x).strip() for x in re.findall(r'<td[^>]*>(.*?)</td>', f.read_text(encoding='utf-8', errors='replace'), re.S)]
+        stamp = dt.datetime.fromtimestamp(f.stat().st_mtime, dt.timezone.utc).replace(microsecond=0).isoformat()
+        for i, c in enumerate(cells):
+            if c != '271111' or cells[i - 1] != 'Export' or cells[i + 2] != str(y) or cells[i + 3] != 'Vietnam':
+                continue
+            label, usd_k, kg = cells[i - 2], float(cells[i + 4].replace(',', '')), int(cells[i + 5].replace(',', ''))
+            iso = WITS_ISO.get(label, label.lower().replace(' ', '_'))
+            base = dict(asset_id=f'partner_{iso}', observation_date=f'{y}-12-31', period_start=f'{y}-01-01', period_end=f'{y}-12-31', original_fiscal_period=None,
+                        frequency='annual', scope=f'{label}-reported HS 271111 exports to Vietnam, calendar year (mirror; not added to Vietnam imports)',
+                        data_status='Reported actual', source_id='wits_comtrade_annual', source_url=WITS.format(y=y),
+                        source_document=f'WITS (World Bank) / UN Comtrade, trang tổng hợp năm {y}, hàng {label} -> Vietnam, HS 271111', source_page=None,
+                        publication_date=None, publication_date_basis='trang WITS không nêu ngày công bố', retrieved_at=stamp, revision_id='wits-' + stamp[:10],
+                        partner_name=label, measurement_basis='Exporter customs-basis annual export, net weight kg / value 1000 USD (WITS)')
+            out.append({**base, 'series_id': f'wits.mirror.{iso}.lng_mirror_export_volume_annual', 'metric_id': 'lng_mirror_export_volume', 'value': round(kg / 1e6, 4),
+                        'original_value': kg, 'unit': 'kt', 'original_unit': 'kg'})
+            out.append({**base, 'series_id': f'wits.mirror.{iso}.lng_mirror_export_value_annual', 'metric_id': 'lng_mirror_export_value', 'value': round(usd_k / 1e3, 4),
+                        'original_value': usd_k, 'unit': 'musd', 'original_unit': '1000usd'})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--no-fetch', action='store_true')
+    ap.add_argument('--wits-only', action='store_true', help='chỉ cập nhật dòng WITS năm trong file hiện có (không gọi API Comtrade/EIA/ABS)')
     ap.add_argument('--since', type=int, default=2015)
     a = ap.parse_args()
+    if a.wits_only:
+        f = OUT / 'lng_mirror_exports.json'
+        doc = load(f)
+        if not a.no_fetch:
+            wits_fetch(range(2023, NOW.year + 1))
+        doc['observations'] = [r for r in doc['observations'] if r['source_id'] != 'wits_comtrade_annual'] + wits_build()
+        wn = 'WITS (World Bank) năm: source_id wits_comtrade_annual, tần suất năm, cùng gốc UN Comtrade nên Indonesia 2024 (131,173 kt) và Malaysia 2025 (154,058 kt) trùng với tổng các dòng tháng; Brunei 2024/2025 và Qatar 2024 chỉ có số năm. Không cộng dòng năm với dòng tháng, không cộng với nhập khẩu VN.'
+        doc['notes'] = [n for n in doc['notes'] if not n.startswith('WITS (World Bank)')] + [wn]
+        save(f, doc)
+        print('wits_comtrade_annual', sum(r['source_id'] == 'wits_comtrade_annual' for r in doc['observations']), 'obs')
+        return
     disc = load(RAW / 'comtrade/mirror_discovery.json') or {'years': {}}
     if not a.no_fetch:
         disc = ct_collect(a.since)
         eia_ok, abs_ok = eia(), abs_fetch()
     nm = areas()
-    rows = ct_build(nm) + eia_build() + abs_build()
+    if not a.no_fetch:
+        wits_fetch(range(2023, NOW.year + 1))
+    rows = ct_build(nm) + eia_build() + abs_build() + wits_build()
     ct = [r for r in rows if r['source_id'] == 'un_comtrade_mirror']
     by_src = {}
     for r in rows:
@@ -236,6 +293,7 @@ def main():
     notes = ['Mirror trade: xuất khẩu do nước đối tác báo cáo sang Việt Nam. Series riêng, không cộng vào nhập khẩu của Việt Nam; cơ sở ghi nhận khác (FOB/CIF, thời điểm hải quan, thời gian vận chuyển) nên có thể lệch kỳ và lệch giá trị.',
              'Comtrade: reporter có số liệu phát hiện động qua quét theo năm trên danh sách quét; reporter đang có dữ liệu: ' + (', '.join(rep) or 'không có') + '.',
              'EIA: volume MMcf giữ nguyên đơn vị gốc, không quy đổi sang tấn. ABS: SITC 343, không phải HS 271111 (metric riêng, đơn vị AUD).',
+             'WITS (World Bank) năm: source_id wits_comtrade_annual, tần suất năm, cùng gốc UN Comtrade nên Indonesia 2024 (131,173 kt) và Malaysia 2025 (154,058 kt) trùng với tổng các dòng tháng; Brunei 2024/2025 và Qatar 2024 chỉ có số năm. Không cộng dòng năm với dòng tháng, không cộng với nhập khẩu VN.',
              'Không kích hoạt DOSM Malaysia: open.dosm.gov.my chỉ công bố thương mại SITC 1 chữ số, không có đối tác/mã hàng LNG.',
              'Kỳ không có dữ liệu = không có observation (không phải 0).']
     save(OUT / 'lng_mirror_exports.json', {'dataset': 'lng_mirror_exports', 'generated_at': NOW.isoformat(), 'source_script': 'scripts/gas_supply/lng_mirror.py',

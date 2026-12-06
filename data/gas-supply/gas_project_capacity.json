@@ -1,6 +1,6 @@
 {
  "dataset": "gas_project_capacity",
- "generated_at": "2026-12-06T11:53:24+00:00",
+ "generated_at": "2026-12-06T14:15:36+00:00",
  "projects": [
   {
    "project_id": "block_b_o_mon",
@@ -10,9 +10,9 @@
   {
    "project_id": "ca_voi_xanh",
    "name": "Cá Voi Xanh",
-   "asset_id": null,
-   "source_url": "https://gem.wiki/Ca_Voi_Xanh_Gas_Field_(Vietnam)",
-   "milestones_status": "Chưa xác minh được mốc/ngày chính thức (không xác nhận FID); không tạo mốc"
+   "asset_id": "field_ca_voi_xanh",
+   "source_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/4/41815/49967-1-2024605-606338-qd-ttg.pdf",
+   "milestones_status": "Chỉ có first gas kế hoạch 2028 theo QĐ 338/QĐ-TTg; chưa xác nhận FID/EPC/thi công"
   },
   {
    "project_id": "su_tu_trang_2b",
@@ -22,9 +22,9 @@
   {
    "project_id": "kinh_ngu_trang_nam",
    "name": "Kình Ngư Trắng – Kình Ngư Trắng Nam",
-   "asset_id": null,
-   "source_url": "https://daibieunhandan.vn/pvep-ptag.html",
-   "milestones_status": "Chỉ thấy tin dòng DẦU đầu tiên (Vietsovpetro); chưa có mốc khí; không tạo mốc"
+   "asset_id": "field_kinh_ngu_trang",
+   "source_url": "https://petrovietnam.vn/en/du-an-phat-trien-mo-kinh-ngu-trang-kinh-ngu-trang-nam-chinh-thuc-don-dong-dau-thuong-mai-dau-tien-29590",
+   "milestones_status": "Chỉ có mốc First Oil 14/07/2025 (dầu); chưa có mốc khí"
   }
  ],
  "observations": [
@@ -38,7 +38,7 @@
    "data_status": "Planned capacity",
    "target_year": null,
    "source_url": "https://theinvestor.vn/vietnam-targets-fair-prices-for-gas-fired-power-prepares-first-gas-from-block-b-in-2026-d12981.html",
-   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "retrieved_at": "2026-12-06T14:15:36+00:00",
    "note": "Công suất thiết kế đường ống, không phải sản lượng thực tế; không quy đổi sang Sm³"
   },
   {
@@ -51,7 +51,7 @@
    "data_status": "Planned capacity",
    "target_year": null,
    "source_url": "https://nguoiquansat.vn/sieu-du-an-12-ty-usd-ngoai-khoi-viet-nam-bat-dau-hang-muc-quan-trong-huong-toi-5-06-ty-m3-khi-moi-nam-298080.html",
-   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "retrieved_at": "2026-12-06T14:15:36+00:00",
    "note": "Khối lượng cam kết GSA giai đoạn ổn định; không phải sản lượng"
   },
   {
@@ -64,8 +64,57 @@
    "data_status": "Planned capacity",
    "target_year": 2027,
    "source_url": "https://nguoiquansat.vn/viet-nam-sap-mo-van-khi-ngoai-khoi-cach-dat-lien-120km-bo-sung-1-2-ty-m3-nam-cho-nen-kinh-te-298963.html",
-   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "retrieved_at": "2026-12-06T14:15:36+00:00",
    "note": "Dự kiến từ 2027 theo báo chí; chưa có số thực hiện công bố"
+  },
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "metric_id": "pipeline_design_capacity_qd338",
+   "value": 6.4,
+   "unit": "tỷ m³/năm",
+   "original_unit": "tỷ m3/năm",
+   "data_status": "Planned capacity",
+   "target_year": null,
+   "source_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/4/41815/49967-1-2024605-606338-qd-ttg.pdf",
+   "retrieved_at": "2026-12-06T14:15:36+00:00",
+   "source_document": "QĐ 338/QĐ-TTg, Bảng 3 (trang PDF 14)",
+   "verification": "Đã đối chiếu với tài liệu gốc",
+   "note": "Công suất dự kiến đường ống Lô B – Ô Môn 6,4 tỷ m³/năm, dài 329 km theo quy hoạch 2024; khác số 18,3 triệu m³/ngày ở nguồn báo chí (khác cơ sở); không phải sản lượng"
+  },
+  {
+   "project_id": "ca_voi_xanh",
+   "asset_id": "field_ca_voi_xanh",
+   "metric_id": "pipeline_design_capacity_qd338",
+   "value": null,
+   "value_min": 7,
+   "value_max": 11,
+   "unit": "tỷ m³/năm",
+   "original_unit": "tỷ m3/năm",
+   "data_status": "Planned capacity",
+   "target_year": null,
+   "source_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/4/41815/49967-1-2024605-606338-qd-ttg.pdf",
+   "retrieved_at": "2026-12-06T14:15:36+00:00",
+   "source_document": "QĐ 338/QĐ-TTg, Bảng 3 (trang PDF 14)",
+   "verification": "Đã đối chiếu với tài liệu gốc",
+   "note": "Đường ống Lô 118 (Cá Voi Xanh) về bờ: công suất dự kiến 7–11 tỷ m³/năm, dài 90–110 km; khoảng giá trị, QĐ ghi rõ công suất cụ thể sẽ xác định ở giai đoạn chuẩn bị đầu tư; không phải sản lượng"
+  },
+  {
+   "project_id": "ca_voi_xanh",
+   "asset_id": "field_ca_voi_xanh",
+   "metric_id": "gas_plant_design_capacity_qd338",
+   "value": null,
+   "value_min": 9,
+   "value_max": 11,
+   "unit": "tỷ m³/năm",
+   "original_unit": "tỷ m3/năm",
+   "data_status": "Planned capacity",
+   "target_year": null,
+   "source_url": "https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2024/4/41815/49967-1-2024605-606338-qd-ttg.pdf",
+   "retrieved_at": "2026-12-06T14:15:36+00:00",
+   "source_document": "QĐ 338/QĐ-TTg, Bảng 6 (trang PDF 15)",
+   "verification": "Đã đối chiếu với tài liệu gốc",
+   "note": "Công suất dự kiến nhà máy xử lý khí Cá Voi Xanh 9–11 tỷ m³/năm; QĐ ghi công suất và địa điểm cụ thể sẽ xác định ở giai đoạn chuẩn bị đầu tư; không phải sản lượng"
   }
  ],
  "notes": [

@@ -1,0 +1,13 @@
+{
+ "source_name": "Mốc dự án khí và công suất kho LNG (Petrovietnam, QĐ 338/QĐ-TTg, MOECO, PV GAS, GIIGNL, AG&P LNG) — đã đối chiếu trang gốc",
+ "source_url": "https://petrovietnam.vn/",
+ "dataset": "gas_project_milestones; gas_project_capacity; lng_terminal_capacity; lng_terminal_project_milestones",
+ "expected_frequency": "sự kiện (theo công bố)",
+ "historical_start_date": "2019",
+ "latest_observation_date": "2029-2030 (kế hoạch); mốc thực hiện gần nhất 2026-06-29 (giếng ST-9P)",
+ "last_successful_retrieval": "2026-12-06",
+ "typical_publication_lag": "Petrovietnam: vài ngày đến 3 tuần sau sự kiện (ST-9P 29/06/2026 đăng 20/07/2026); GIIGNL hằng năm",
+ "coverage": "Lô B – Ô Môn (FID, tuyến ống bờ, EPC Ô Môn IV, 3 mốc first gas kế hoạch kể cả mốc đã bị thay), Sư Tử Trắng 2B (giếng ST-9P), Cá Voi Xanh (first gas kế hoạch 2028 theo QĐ 338), Kình Ngư Trắng–Nam (First Oil), kho LNG Thị Vải/Cái Mép/Sơn Mỹ/Vũng Áng. Chưa đối chiếu: hàn mối đầu tiên 25/05/2026, FDP Sư Tử Trắng 2B 20/08/2025, mục tiêu GSPA cuối 2027, mốc Liên Chiểu/Cà Ná/Hải Phòng (trang gốc chưa mở được)",
+ "access_method": "Bán tự động: đọc trang Petrovietnam/PV GAS (pvgas.com.vn trả 403 cho curl; mở được bằng trình duyệt), PDF Công báo và GIIGNL; nhập seed trong scripts/gas_supply/projects.py và lng_terminal.py",
+ "license_status": "Tài liệu công khai, chỉ trích số liệu có dẫn nguồn"
+}
