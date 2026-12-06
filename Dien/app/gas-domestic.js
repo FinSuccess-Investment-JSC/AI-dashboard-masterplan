@@ -14,7 +14,6 @@
     gas_availability: ['pgv_se_gas_availability_for_power_perday', 'pgv_se_gas_availability_for_power'],
     gross_gas_export_rate: ['pm3_gross_gas_export_rate'], net_gas_export_rate: ['pm3_net_gas_export_rate'],
     gas_sold_gross: ['pm3_total_gas_sold_gross'], gas_sold_net: ['pm3_total_gas_sold_net'], uptime_pct: ['pm3_avg_uptime_pct'],
-    gas_collected: ['vsp_gas_collected'], gas_delivered_onshore: ['vsp_gas_delivered_onshore'], natural_gas_extraction: ['vsp_natural_gas_extraction'], associated_gas_collected: ['vsp_associated_gas_block09_1_onshore']
   });
   /* nhãn tiếng Việt cho tài sản mới nạp (06/12/2026); dữ liệu gốc giữ nguyên asset_id */
   Object.assign(D.viAsset, { terminal_son_my: 'Kho LNG Sơn Mỹ', terminal_vung_ang: 'Kho LNG Vũng Áng', field_ca_voi_xanh: 'Cá Voi Xanh (Lô 118)', field_kinh_ngu_trang: 'Kình Ngư Trắng – Kình Ngư Trắng Nam', field_su_tu_trang: 'Sư Tử Trắng (giai đoạn 2B)', field_hai_thach_moc_tinh: 'Hải Thạch – Mộc Tinh', pvgas_group: 'PV GAS (toàn Tổng công ty)', plant_nam_con_son: 'Nhà máy xử lý khí Nam Côn Sơn', pipeline_nam_con_son: 'Đường ống Nam Côn Sơn', pipeline_block_b_o_mon: 'Lô B – Ô Môn (đường ống)' });
@@ -277,17 +276,6 @@
     return { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: 'Việt Nam', data: w.cut(D.align(v.map, keys)), type: 'bar', stack: 'a', color: C.gas }, { label: 'Malaysia', data: w.cut(D.align(m.map, keys)), type: 'bar', stack: 'a', color: C.mtc }], stacked: true, y: { title: v.unit }, unit: v.unit, sources: D.sources([...v.list, ...m.list]), meta: D.meta([...v.list, ...m.list]) };
   } });
 
-  /* ================= F. Vietsovpetro ================= */
-  const F_ = [];
-  F_.push(colCard('f1', 'F1 · Vietsovpetro: khí thu gom', 'gas_collected', 'vsp', C.gas, { label: 'Khí thu gom' }));
-  F_.push(colCard('f2', 'F2 · Vietsovpetro: khí đưa về bờ', 'gas_delivered_onshore', 'vsp', C.sh, { label: 'Khí đưa về bờ' }));
-  F_.push(colCard('f3', 'F3 · Vietsovpetro: khí thiên nhiên khai thác', 'natural_gas_extraction', 'vsp', C.cl, { label: 'Khí thiên nhiên khai thác' }));
-  F_.push(colCard('f4', 'F4 · Vietsovpetro: khí đồng hành thu gom', 'associated_gas_collected', 'vsp', C.mtc, { label: 'Khí đồng hành thu gom' }));
-  F_.push({ id: 'f5', title: 'F5 · Vietsovpetro: khí đưa về bờ so với cùng kỳ', init: {}, build(st) {
-    const r = fser('gas_delivered_onshore', 'vsp', st); if (!r) return null; const { s, f, fs } = r, y = D.yoy(s.vals, 12 / STEP[f]); if (!y.some(num)) return null; const w = win(s.keys);
-    return base(s, { labels: lbls(w.keys, f), datasets: [{ label: 'So cùng kỳ (%)', data: w.cut(y), type: 'bar', posneg: true }], y: { title: '%', pct: true }, ref: [{ y: 0 }], unit: '%', controls: freqCtl(fs, st) });
-  } });
-
   /* ================= G. Nguồn khí bổ sung ================= */
   const G_ = [], MS = { fid: 'FID', approval: 'Phê duyệt', epc: 'EPC', construction: 'Thi công', first_gas: 'Khí đầu tiên', cod: 'COD', ramp_up: 'Tăng sản lượng' }, MS_VI = { fid: 'FID', approval: 'Phê duyệt phát triển mỏ', epc: 'EPC', construction: 'Thi công', first_gas: 'Khí đầu tiên (First gas)', cod: 'Vận hành thương mại (COD)', ramp_up: 'Tăng sản lượng (Ramp-up)' };
   const msText = r => String(r.raw.milestone || r.raw.label || String(r.metric).replace(/^milestone:?/, '').replace(/_/g, ' ') || 'Mốc');
@@ -349,7 +337,7 @@
     mount(root) {
       root.innerHTML = ''; root.append(D.h('div', 'gas-sec-h', 'Tổng quan · KPI'));
       const kp = D.h('div', 'gas-kpi-wrap'); root.append(kp);
-      const sections = [['B · Sản lượng khí toàn quốc', B], ['C · Khí về bờ & khả năng cấp khí', C_], ['D · Tracking theo bể dầu khí và cụm mỏ', D_], ['E · Theo dõi khí PM3–CAA', E_], ['F · Theo dõi khí Vietsovpetro', F_], ['G · Nguồn khí nội địa bổ sung', G_]].map(([t, defs]) => { const sec = D.section(t, defs); root.append(sec); return sec; });
+      const sections = [['B · Sản lượng khí toàn quốc', B], ['C · Khí về bờ & khả năng cấp khí', C_], ['D · Tracking theo bể dầu khí và cụm mỏ', D_], ['E · Theo dõi khí PM3–CAA', E_], ['G · Nguồn khí nội địa bổ sung', G_]].map(([t, defs]) => { const sec = D.section(t, defs); root.append(sec); return sec; });
       const render = () => { kp.innerHTML = ''; kp.append(kpis()); };
       render(); sections.forEach(s => s.cards.forEach(c => c.refresh()));
       D.onRange(render);
