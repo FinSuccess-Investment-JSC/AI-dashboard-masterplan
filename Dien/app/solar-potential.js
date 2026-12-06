@@ -11,6 +11,7 @@
   const REGIONS = ['Bắc Bộ', 'Bắc Trung Bộ', 'Nam Trung Bộ', 'Tây Nguyên', 'Đông Nam Bộ', 'Đồng bằng sông Cửu Long'];
   const C = {cur: '#35378F', prev: '#80AAA6', avg: '#A38B48', band: '#929AC5', dry: '#B4652B', wet: '#23898A', fc: '#9DB4E3'};
   const LVD = {A: 'Mức A: đủ công suất DC/AC, tấm pin, inverter và hệ số nhiệt', B: 'Mức B: có công suất, thiếu một phần thông số kỹ thuật (dùng cấu hình tham chiếu cho phần thiếu)', C: 'Mức C: chỉ có tọa độ; chỉ hiện bức xạ và chỉ số tương đối, không có sản lượng tuyệt đối'};
+  const shortName = n => String(n).replace(/^Nhà máy (điện mặt trời|ĐMT)\s+/i, '').replace(/^Điện mặt trời\s+/i, '');
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fin = v => v != null && isFinite(v);
   const nf = (v, d = 1) => !fin(v) ? 'N/A' : v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d});
@@ -98,7 +99,7 @@
 
   /* ---- thực thể (nhà máy hoặc doanh nghiệp) ---- */
   function ents() {
-    if (mode === 'plant') return Object.entries(PL).map(([id, p]) => ({id, name: p.name_vi || p.name || prettyId(id), tk: p.ticker || null, region: p.region || 'Khác', o: p, lv: p.level || null}));
+    if (mode === 'plant') return Object.entries(PL).map(([id, p]) => ({id, name: shortName(p.name_vi || p.name || prettyId(id)), tk: p.ticker || null, region: p.region || 'Khác', o: p, lv: p.level || null}));
     return Object.entries(CO).map(([tk, c]) => { const v = c.views?.[view] || null; return {id: tk, name: tk, tk: null, region: 'Doanh nghiệp', o: v, lv: v?.level || null, cov: c.covered_pct, co: c}; });
   }
   const inRegion = e => mode === 'company' || region === 'all' || e.region === region;
