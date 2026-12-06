@@ -131,43 +131,10 @@
       }
     }
 
-    function chart2() {
-      const ms = months().filter(m => cMcm(R[m]) || fin(lng(R[m]))); if (!ms.length) return;
-      const c = card('02 · Cơ cấu nhiên liệu tiêu thụ tại cụm điện Phú Mỹ', 'triệu m³/tháng · cột chồng; đường là tỷ trọng LNG (chỉ khi có đủ khí nội địa và LNG)', false);
-      const dom = ms.map(m => cMcm(R[m])?.v ?? null), lg = ms.map(m => lng(R[m]));
-      const o = {...opt, scales: {x: axX({stacked: true}), y: axY('triệu m³/tháng', {stacked: true, beginAtZero: true}), y2: axY('% LNG', {position: 'right', grid: {drawOnChartArea: false}, beginAtZero: true, max: 100})}, plugins: {legend: leg, tooltip: {callbacks: {label: i => i.dataset.yAxisID === 'y2' ? `${i.dataset.label}: ${nf(i.parsed.y, 1)}%` : `${i.dataset.label}: ${nf(i.parsed.y, 1)} triệu m³`, afterBody: it => { const m = ms[it[0].dataIndex], cc = cMcm(R[m]), l = lng(R[m]), py = prevYear(m), cy = cMcm(R[py]); const L = [`Khí nội địa: ${cc ? nf(cc.v, 1) + (cc.derived ? ' (quy đổi từ bình quân ngày × số ngày)' : '') : '—'}`, `LNG: ${nf(l, 1)}`, `Tổng: ${cc && fin(l) ? nf(cc.v + l, 1) : '—'}`, `Tỷ trọng LNG: ${fin(lngShare(m)) ? nf(lngShare(m), 1) + '%' : '—'}`]; if (cc && cy) L.push(`Khí nội địa YoY: ${sg((cc.v / cy.v - 1) * 100)}`); return [...L, ...meta(R[m])]; }}}}};
-      mk(c, {type: 'bar', data: {labels: ms.map(lab), datasets: [{label: 'Khí nội địa', data: dom, backgroundColor: '#2938A8', stack: 's', borderRadius: 2, order: 2}, {label: 'LNG', data: lg, backgroundColor: '#E0A526', stack: 's', borderRadius: 2, order: 2}, {type: 'line', label: 'Tỷ trọng LNG (%)', data: ms.map(lngShare), yAxisID: 'y2', borderColor: '#B8443A', backgroundColor: '#B8443A', borderWidth: 2.5, pointRadius: 3, spanGaps: false, order: 1}]}, options: o});
-      c.note.innerHTML = srcTxt('Khí nội địa tháng = bình quân ngày × số ngày khi bản tin chỉ công bố bình quân ngày (số quy đổi). LNG tăng không đồng nghĩa thiếu khí nội địa.');
-    }
-
-    function chart3() {
-      const ms = months(), P = D.plants.filter(p => st.scope.has(p.id)); if (!P.length) return;
-      const out = m => { let s = 0, n = 0; P.forEach(p => { const v = D.output[p.id]?.[m]; if (fin(v)) { s += v; n++; } }); return n === P.length ? s : null; };
-      const pl = D.plants.map(p => [p.id, p.name]);
-      const c = card('03 · Khả năng cấp khí và huy động nhiệt điện khí', 'cột: sản lượng điện các nhà máy đang chọn (triệu kWh) · đường: khả năng cấp khí nội địa ĐNB (triệu m³/ngày)', false, [pill(pl, k => st.scope.has(k), k => { st.scope.has(k) ? (st.scope.size > 1 && st.scope.delete(k)) : st.scope.add(k); }, 'Nhà máy')]);
-      const est = new Set(D.estimated_output || []);
-      const o = {...opt, scales: {x: axX(), y: axY('triệu kWh', {beginAtZero: true}), y2: axY('triệu m³/ngày', {position: 'right', grid: {drawOnChartArea: false}})}, plugins: {legend: leg, tooltip: {callbacks: {label: i => i.dataset.yAxisID === 'y2' ? `${i.dataset.label}: ${isRange(R[ms[i.dataIndex]]) ? nf(sMin(R[ms[i.dataIndex]])) + '–' + nf(sMax(R[ms[i.dataIndex]])) : nf(i.parsed.y, 2)}` : `${i.dataset.label}: ${nf(i.parsed.y, 1)} triệu kWh`}}}};
-      mk(c, {type: 'bar', data: {labels: ms.map(lab), datasets: [{label: 'Sản lượng điện (triệu kWh)', data: ms.map(out), backgroundColor: ms.map(m => est.has(m) && P.some(p => p.company === 'PGV') ? tint('#2938A8', .45) : '#2938A8'), borderRadius: 2, order: 2}, {type: 'line', label: 'Khả năng cấp khí nội địa ĐNB (triệu m³/ngày)', data: ms.map(m => sVal(R[m])), yAxisID: 'y2', borderColor: '#B8443A', backgroundColor: '#B8443A', borderWidth: 2.5, pointRadius: 3, spanGaps: false, order: 1}]}, options: o});
-      c.note.innerHTML = srcTxt('Sản lượng điện từ số liệu nhà máy PGV (Phú Mỹ, Bà Rịa) và POW (Nhơn Trạch); tháng chỉ có đủ khi mọi nhà máy đang chọn có số. Chưa kiểm tra nhu cầu huy động, bảo dưỡng và giá điện nên không kết luận quan hệ nhân quả.');
-    }
-
-    function chart4() {
-      const ms = months().filter(m => fin(R[m]?.domestic_gas_price_usd_mmbtu) || fin(R[m]?.lng_price_usd_mmbtu)); if (!ms.length) return;
-      const hasL = ms.some(m => fin(R[m]?.lng_price_usd_mmbtu));
-      const c = card('04 · Giá khí nội địa và giá LNG', 'USD/mmBTU · giá khí nội địa thanh toán bình quân của cụm điện Phú Mỹ' + (hasL ? '; giá LNG giao đến nhà máy' : ''), true);
-      const ds = [{label: 'Giá khí nội địa Phú Mỹ', data: ms.map(m => R[m]?.domestic_gas_price_usd_mmbtu ?? null), borderColor: '#2938A8', backgroundColor: '#2938A8', borderWidth: 2.5, pointRadius: 2.5, tension: .15, spanGaps: false}];
-      if (hasL) {
-        ds.push({label: 'Giá LNG', data: ms.map(m => R[m]?.lng_price_usd_mmbtu ?? null), borderColor: '#E0A526', backgroundColor: '#E0A526', borderWidth: 2.5, pointRadius: 2.5, tension: .15, spanGaps: false});
-        ds.push({label: 'Chênh lệch LNG − khí nội địa', data: ms.map(m => fin(R[m]?.lng_price_usd_mmbtu) && fin(R[m]?.domestic_gas_price_usd_mmbtu) ? R[m].lng_price_usd_mmbtu - R[m].domestic_gas_price_usd_mmbtu : null), borderColor: '#B8443A', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, spanGaps: false});
-      }
-      mk(c, {type: 'line', data: {labels: ms.map(lab), datasets: ds}, options: {...opt, scales: {x: axX(), y: axY('USD/mmBTU')}, plugins: {legend: leg, tooltip: {callbacks: {label: i => `${i.dataset.label}: ${nf(i.parsed.y, 2)}`, afterBody: it => meta(R[ms[it[0].dataIndex]])}}}}}, 300);
-      c.note.innerHTML = srcTxt(hasL ? 'Giá LNG là giá giao đến nhà máy theo bản tin, không phải giá benchmark quốc tế.' : 'Bản tin PGV chưa công bố giá LNG giao đến nhà máy nên chưa vẽ giá LNG và chênh lệch; giá benchmark quốc tế (JKM, Henry Hub) xem ở mục Giá khí & LNG quốc tế.');
-    }
-
     function draw() {
       charts.forEach(c => c.destroy()); charts = []; grid.innerHTML = ''; ctl.innerHTML = '';
       ctl.append(pill([[12, '12 tháng'], [24, '24 tháng'], [36, '36 tháng'], [60, '60 tháng'], [0, 'Tất cả']], k => k === st.n, k => { st.n = k; }, 'Khoảng thời gian'));
-      [chart1, chart2, chart3, chart4].forEach(f => { try { f(); } catch (e) { console.error('[gas-supply]', f.name, e); } });
+      [chart1].forEach(f => { try { f(); } catch (e) { console.error('[gas-supply]', f.name, e); } });
     }
     draw();
   }
