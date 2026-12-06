@@ -874,7 +874,7 @@ function thivaiGantt(host) {
 .tv-kpis span{font:600 12px Inter,sans-serif;color:#6B7392}.tv-kpis b{font:700 20px/1.2 Inter,sans-serif;color:#1F2A5C}.tv-kpis b small{font:600 12px Inter,sans-serif;color:#6B7392;margin-left:4px}
 .tv-leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:#3B4256;margin:2px 0 8px}.tv-leg span{display:inline-flex;align-items:center;gap:6px}.tv-leg i{width:18px;height:10px;border-radius:3px;display:inline-block}
 .tv-g-run{background:#2E8B6E}.tv-g-plan{background:#E4DEF7;border:1.5px dashed #8B7FD0}.tv-g-add{background:#3A2E9C}.tv-leg .tv-g-now{width:2px;height:14px;background:#E5484D;border-radius:0}
-.tv{border:1px solid #E6E9F2;border-radius:10px;background:#fff;overflow:hidden}.tv-head,.tv-row{display:grid;grid-template-columns:minmax(150px,26%) 1fr}
+div.tv{border:1px solid #E6E9F2;border-radius:10px;background:#fff;overflow:hidden}.tv-head,.tv-row{display:grid;grid-template-columns:minmax(150px,26%) 1fr}
 .tv-head{background:#F5F7FC;border-bottom:1px solid #DCE1EE}.tv-axis{position:relative;height:32px}.tv-axis span{position:absolute;top:8px;text-align:center;font:600 12px Inter,sans-serif;color:#6B7392;border-left:1px solid #E6E9F2;box-sizing:border-box}
 .tv-row{min-height:66px;border-bottom:1px solid #F0F2F8}.tv-row:last-child{border-bottom:0}.tv-name{padding:8px 12px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #DCE1EE}
 .tv-name b{font:700 13.5px/1.3 Inter,sans-serif;color:#1F2A5C}.tv-name small{font-size:12px;color:#6B7392;line-height:1.4}.tv-lane{position:relative;height:66px}.tv-g{position:absolute;top:0;bottom:0;border-left:1px solid #F0F2F8}.tv-now{position:absolute;top:0;bottom:0;border-left:2px dashed #E5484D;opacity:.75;z-index:2;pointer-events:none}
