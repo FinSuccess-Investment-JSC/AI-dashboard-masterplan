@@ -329,7 +329,7 @@
 
   /* heatmap: {rows:[{label,cells:[{v,text?,tip?}|null]}], cols:[label], diverging, fmt, unit, scheme:'blue'|'amber'} */
   NS.heatmap = (host, s) => {
-    const cw = s.cols.length > 14 ? Math.max(26, Math.min(44, 900 / s.cols.length)) : 56, rh = 30, lw = 78, th = 24;
+    const avail = Math.max(host.clientWidth || 0, host.parentElement ? host.parentElement.clientWidth : 0) || 1400, cw = s.cols.length > 14 ? Math.max(26, Math.min(44, 900 / s.cols.length)) : Math.max(56, Math.min(160, (avail - 78 - 8) / s.cols.length)), rh = 30, lw = 78, th = 24; /* 07/12/2026: viewBox ≈ bề rộng thật để chữ không bị phóng to ~2,5 lần */
     const W = lw + cw * s.cols.length + 8, Hh = th + rh * s.rows.length + 6;
     const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, class: 'gas-svg', role: 'img' });
     const vals = []; s.rows.forEach(r => r.cells.forEach(c => { if (c && num(c.v)) vals.push(c.v); }));
