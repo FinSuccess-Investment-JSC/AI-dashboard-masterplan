@@ -46,7 +46,7 @@
 <script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
 <script src="app/company-trend.js?v=5d532da0b784" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
-<script src="app/research-layout.js?v=df0ba179ef3e" defer></script>
+<script src="app/research-layout.js?v=gas3rl" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=86662e805e05" defer></script>
 <script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
@@ -121,6 +121,12 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=7477cad7e1e0" defer></script>
+<link rel="stylesheet" href="app/gas-supply.css?v=gas7">
+<script src="../data/gas-tracker.js?v=gas12" defer></script>
+<script src="app/gas-core.js?v=gas7" defer></script>
+<script src="app/gas-domestic.js?v=gas11" defer></script>
+<script src="app/gas-lng.js?v=gas12" defer></script>
+<script src="app/gas-supply.js?v=gas7" defer></script>
 </head>
 <body data-sector="power">
 <div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="power"><a href="../">Trang tổng</a><a href="../Dau-khi/">Dầu khí</a><a href="../Sugar/">Đường</a><a href="../Bank/">Ngân hàng</a><a href="../Dien/">Điện</a></nav><p class="site-release-note" data-release-label></p></div></div>
@@ -136,6 +142,7 @@
   <button class="majortabbtn" onclick="showMajorTab('mt2',this)">2. Cung – Cầu</button>
   <button class="majortabbtn" onclick="showMajorTab('mt3',this)">3. Giá – Chi phí – Margin</button>
   <button class="majortabbtn" onclick="showMajorTab('mt4',this)">4. Policy / Trade / Tax</button>
+  <button class="majortabbtn" onclick="showMajorTab('mtgas',this)">5. Nguồn cung khí</button>
   <button class="majortabbtn" onclick="showMajorTab('mt6',this)">6. Key players</button>
   <button class="majortabbtn" onclick="showMajorTab('mt7',this)">7. Chủ đề nóng</button>
 </nav>
@@ -417,6 +424,8 @@
   </section>
   </div>
 
+
+  <div class="majorpane" data-tab="mtgas" id="pane-mtgas"></div>
 
   <div class="majorpane" data-tab="mt6" id="pane-mt6"></div>
 

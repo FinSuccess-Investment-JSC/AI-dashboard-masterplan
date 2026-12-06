@@ -1,0 +1,27 @@
+{
+ "registry_file": "petrovietnam",
+ "source_id": "petrovietnam_via_moit",
+ "source_name": "Petrovietnam (qua Bộ Công Thương)",
+ "source_url": "https://www.petrovietnam.vn/",
+ "datasets": [
+  "domestic_gas_landed"
+ ],
+ "expected_frequency": "monthly/quarterly (thông cáo tổng kết)",
+ "historical_start_date": "2021-01-01",
+ "latest_observation_date": "2026-09-30",
+ "typical_publication_lag_days": {
+  "9M2026": 41,
+  "note": "kỳ kết thúc 30/09/2026, bài MOIT ngày 10/11/2026; mẫu 1 điểm"
+ },
+ "coverage": {
+  "observations": 2,
+  "note": "chỉ 2 số lũy kế; chưa có chuỗi tháng/quý khí về bờ công khai đã kiểm chứng"
+ },
+ "access_method": "bán tự động: đọc thông cáo trên petrovietnam.vn / moit.gov.vn (HTTP 200), nhập RECORDS có trích dẫn",
+ "license_status": "thông tin công bố công khai",
+ "leads_unverified": [
+  "6T2025 khai thác khí 2,99 tỷ m3 (kết quả tìm kiếm tóm tắt, chưa mở được bài gốc)",
+  "Mục tiêu 2026-2030: khí trong nước 7-11 tỷ m3/năm (MOIT, planned – thuộc gas_project_capacity)"
+ ],
+ "last_successful_retrieval": "2026-12-06T12:02:20Z"
+}

@@ -1,0 +1,13 @@
+{
+ "source_name": "GIIGNL Annual Report (LNG nhập khẩu theo nước, nguồn thứ ba)",
+ "source_url": "https://giignl.org/",
+ "dataset": "lng_imports_thirdparty",
+ "expected_frequency": "annual",
+ "historical_start_date": "2024",
+ "latest_observation_date": "2024-12-31",
+ "last_successful_retrieval": "2026-12-06T13:15:52+00:00",
+ "typical_publication_lag": "~5-6 tháng sau cuối năm (báo cáo 2025 phát hành 06/2025)",
+ "coverage": "1 năm (2024); bản 2024 (dữ liệu 2023) không tải được từ giignl.org",
+ "access_method": "Bán tự động: tải PDF công khai, nhập số theo FACTS",
+ "license_status": "PDF công khai, chỉ dùng trích số liệu có dẫn nguồn"
+}

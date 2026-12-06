@@ -1,0 +1,1458 @@
+{
+ "dataset": "source_registry",
+ "generated_at": "2026-12-06T13:15:58+00:00",
+ "sources": [
+  {
+   "source_name": "Global Energy Monitor – GOGET",
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "dataset": "assets",
+   "expected_frequency": "semiannual",
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": "Asset master; không phải sản lượng tháng",
+   "access_method": "Tải thủ công qua form (không có link trực tiếp)",
+   "license_status": "Cần xác nhận trên trang tải"
+  },
+  {
+   "source_name": "Hồ sơ dự án khí (PVN/PVEP/MOIT, qua báo chí)",
+   "source_url": "https://www.petrovietnam.vn/",
+   "dataset": "gas_project_milestones, gas_project_capacity",
+   "expected_frequency": "weekly check",
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": "Lô B–Ô Môn, Sư Tử Trắng 2B; Cá Voi Xanh, Kình Ngư Trắng chưa có mốc xác minh",
+   "access_method": "Bán tự động",
+   "license_status": "Công khai"
+  },
+  {
+   "source_name": "Rystad UCube",
+   "source_url": "https://www.rystadenergy.com/",
+   "dataset": "vendor (optional)",
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "API có license",
+   "license_status": "Chưa có quyền truy cập — adapter tắt"
+  },
+  {
+   "source_name": "S&P Global EDIN",
+   "source_url": "https://www.spglobal.com/",
+   "dataset": "vendor (optional)",
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "API có license",
+   "license_status": "Chưa có quyền truy cập — adapter tắt"
+  },
+  {
+   "source_name": "Wood Mackenzie Lens",
+   "source_url": "https://www.woodmac.com/",
+   "dataset": "vendor (optional)",
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "API có license",
+   "license_status": "Chưa có quyền truy cập — adapter tắt"
+  },
+  {
+   "source_name": "Kpler",
+   "source_url": "https://www.kpler.com/",
+   "dataset": "vendor (optional)",
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "API có license",
+   "license_status": "Chưa có quyền truy cập — adapter tắt"
+  },
+  {
+   "source_name": "LSEG",
+   "source_url": "https://www.lseg.com/",
+   "dataset": "vendor (optional)",
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "API có license",
+   "license_status": "Chưa có quyền truy cập — adapter tắt"
+  },
+  {
+   "source_name": "ICIS",
+   "source_url": "https://www.icis.com/explore/commodities/energy/lng/",
+   "dataset": "vendor (optional)",
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "API có license",
+   "license_status": "Chưa có quyền truy cập — adapter tắt"
+  },
+  {
+   "source_name": "ABS – Merchandise Exports by SITC, Country (MERCH_EXP)",
+   "source_url": "https://www.abs.gov.au/",
+   "dataset": "lng_mirror_exports",
+   "expected_frequency": "monthly",
+   "historical_start_date": "2026-02",
+   "latest_observation_date": "2026-02",
+   "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+   "typical_publication_lag": null,
+   "coverage": "1 tháng; SITC 343 (không phải HS 271111), chỉ giá trị AUD",
+   "access_method": "Tự động (SDMX API công khai)",
+   "license_status": "Công khai (CC BY 4.0)"
+  },
+  {
+   "source_name": "UN Comtrade (Việt Nam nhập khẩu HS 271111)",
+   "source_url": "https://comtradeplus.un.org/",
+   "dataset": "lng_imports_monthly, lng_imports_by_origin",
+   "expected_frequency": "monthly",
+   "historical_start_date": "201611",
+   "latest_observation_date": "202307",
+   "last_successful_retrieval": "2026-12-06T11:56:52+00:00",
+   "typical_publication_lag": "Không xác định: API không cung cấp ngày công bố; VN có trong Comtrade tới 202312",
+   "coverage": "8 kỳ tháng có LNG; VN không có dữ liệu Comtrade theo tháng từ 2023-08 và theo năm từ 2024 tại thời điểm kiểm tra",
+   "access_method": "Tự động (API preview công khai, không khóa, ~1 gọi/3,5 giây)",
+   "license_status": "Công khai (điều khoản UN Comtrade)",
+   "mirror": {
+    "source_name": "UN Comtrade mirror (đối tác xuất khẩu HS 271111 sang VN)",
+    "dataset": "lng_mirror_exports",
+    "expected_frequency": "monthly",
+    "historical_start_date": "2023-07",
+    "latest_observation_date": "2026-09",
+    "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+    "typical_publication_lag": "Không xác định (API không trả ngày công bố)",
+    "coverage": "9 kỳ tháng; reporter: Indonesia, Malaysia",
+    "access_method": "Tự động (API preview công khai)",
+    "license_status": "Công khai"
+   }
+  },
+  {
+   "source_name": "Hải quan Việt Nam (customs.gov.vn)",
+   "source_url": "https://www.customs.gov.vn/",
+   "dataset": "lng_imports_monthly (không dùng)",
+   "expected_frequency": "monthly",
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": "Bản tin tháng chỉ có nhóm hàng (khí đốt hóa lỏng = LPG); không tách HS 271111 / LNG; không nhập vào dataset LNG",
+   "access_method": "Bán tự động (pipeline fetch_customs.py chỉ lấy nhóm hàng gộp)",
+   "license_status": "Công khai"
+  },
+  {
+   "source_name": "DOSM Malaysia open data",
+   "source_url": "https://open.dosm.gov.my/",
+   "dataset": "lng_mirror_exports (không kích hoạt)",
+   "expected_frequency": "monthly",
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": "Không có: catalogue thương mại chỉ có SITC 1 chữ số, không có quốc gia đối tác/mã LNG (trade_sitc_1d)",
+   "access_method": "Không dùng được",
+   "license_status": "CC BY 4.0"
+  },
+  {
+   "source_name": "EIA – U.S. LNG Exports to Vietnam",
+   "source_url": "https://www.eia.gov/dnav/ng/ng_move_poe2_dcu_nus-nvm_m.htm",
+   "dataset": "lng_mirror_exports",
+   "expected_frequency": "monthly",
+   "historical_start_date": "2026-09",
+   "latest_observation_date": "2026-09",
+   "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+   "typical_publication_lag": "Trang ghi Release Date 30/11/2026 cho kỳ 2026-09 (~2 tháng); chỉ một lần quan sát nên chưa đủ để kết luận",
+   "coverage": "1 tháng; chuỗi EIA chỉ có dữ liệu từ 2026-09",
+   "access_method": "Tự động (xls công khai)",
+   "license_status": "Công khai (US Gov)"
+  },
+  {
+   "source_name": "GIIGNL Annual Report (LNG nhập khẩu theo nước, nguồn thứ ba)",
+   "source_url": "https://giignl.org/",
+   "dataset": "lng_imports_thirdparty",
+   "expected_frequency": "annual",
+   "historical_start_date": "2024",
+   "latest_observation_date": "2024-12-31",
+   "last_successful_retrieval": "2026-12-06T13:15:52+00:00",
+   "typical_publication_lag": "~5-6 tháng sau cuối năm (báo cáo 2025 phát hành 06/2025)",
+   "coverage": "1 năm (2024); bản 2024 (dữ liệu 2023) không tải được từ giignl.org",
+   "access_method": "Bán tự động: tải PDF công khai, nhập số theo FACTS",
+   "license_status": "PDF công khai, chỉ dùng trích số liệu có dẫn nguồn"
+  },
+  {
+   "source_name": "Hibiscus Petroleum - Corporate and Business Update (quarterly)",
+   "source_url": "https://www.hibiscuspetroleum.com/investor-relations/",
+   "dataset": null,
+   "expected_frequency": "quarterly",
+   "historical_start_date": "2022-02-01",
+   "latest_observation_date": "2026-09-30",
+   "last_successful_retrieval": "2026-12-06T11:56:47+00:00",
+   "typical_publication_lag": null,
+   "coverage": {
+    "quarters_full": 18,
+    "partial_periods": [
+     "2022-02-01..2022-03-31"
+    ],
+    "gaps": "CBU Q1 FY2024 (Nov 2023) not on IR list; its quarter recovered from the Q2 FY2024 comparative column",
+    "note": "PM3 CAA acquired by Hibiscus 24/01/2022 (Repsol assets); earlier history not available in Hibiscus reports"
+   },
+   "access_method": "HTTP list scrape (iframe page) + PDF download + pdftotext -raw parse; scripts/gas_supply/hibiscus_pm3.py; automatic",
+   "license_status": "Public investor-relations disclosure; attribute to Hibiscus Petroleum Berhad",
+   "source_id": "hibiscus_cbu",
+   "document_list_url": "https://ir2.chartnexus.com/hibiscuspetroleum/corporate-business-updates.php",
+   "datasets": [
+    "pm3_caa_quarterly",
+    "gas_field_operational_uptime"
+   ],
+   "typical_publication_lag_days": {
+    "min": 47,
+    "max": 60,
+    "mean": 54.7,
+    "n": 17,
+    "basis": "first publication vs calendar quarter end; excludes Q1 FY2024 (Jul-Sep 2023) whose own CBU is not listed on the IR page - value only available from the Q2 FY2024 CBU (20/02/2024)"
+   }
+  },
+  {
+   "source_name": "Cục Thống kê - Báo cáo tình hình KT-XH hàng tháng (biểu SPCN)",
+   "source_url": "https://www.nso.gov.vn/bao-cao-tinh-hinh-kinh-te-xa-hoi-hang-thang/",
+   "dataset": "domestic_gas_production_monthly",
+   "expected_frequency": "monthly (kèm quý/năm)",
+   "historical_start_date": "2012-10",
+   "latest_observation_date": "2026-11-30",
+   "last_successful_retrieval": "2026-12-06T12:25:59+00:00",
+   "typical_publication_lag": {
+    "first_release_days_after_month_end": {
+     "median": 6.0,
+     "min": 0,
+     "max": 6,
+     "n": 32
+    }
+   },
+   "coverage": {
+    "months_with_nso_file": 168,
+    "months_wi_fill": 0,
+    "missing_months": [
+     "2012-11",
+     "2019-10"
+    ],
+    "quarter_reconciliation_max_abs_diff": 189.8,
+    "quarter_checks": 37,
+    "quarter_diffs_gt_1": [
+     {
+      "quarter": "2015Q1",
+      "sum3m": 2690.16,
+      "nso_quarter": 2599.0,
+      "diff": 91.16
+     },
+     {
+      "quarter": "2016Q1",
+      "sum3m": 2650.0,
+      "nso_quarter": 2710.0,
+      "diff": -60.0
+     },
+     {
+      "quarter": "2017Q1",
+      "sum3m": 2481.9,
+      "nso_quarter": 2520.0,
+      "diff": -38.1
+     },
+     {
+      "quarter": "2018Q1",
+      "sum3m": 2750.0,
+      "nso_quarter": 2675.0,
+      "diff": 75.0
+     },
+     {
+      "quarter": "2018Q2",
+      "sum3m": 2604.0,
+      "nso_quarter": 2624.7,
+      "diff": -20.7
+     },
+     {
+      "quarter": "2018Q4",
+      "sum3m": 2507.0,
+      "nso_quarter": 2493.7000000000007,
+      "diff": 13.3
+     },
+     {
+      "quarter": "2019Q3",
+      "sum3m": 2427.6,
+      "nso_quarter": 2430.6000000000013,
+      "diff": -3.0
+     },
+     {
+      "quarter": "2020Q2",
+      "sum3m": 2454.3,
+      "nso_quarter": 2459.0833333333317,
+      "diff": -4.78
+     },
+     {
+      "quarter": "2020Q3",
+      "sum3m": 2260.7,
+      "nso_quarter": 2240.7000000000003,
+      "diff": 20.0
+     },
+     {
+      "quarter": "2020Q4",
+      "sum3m": 2090.0,
+      "nso_quarter": 1958.599999999999,
+      "diff": 131.4
+     },
+     {
+      "quarter": "2021Q4",
+      "sum3m": 1753.6,
+      "nso_quarter": 1563.8000000000002,
+      "diff": 189.8
+     },
+     {
+      "quarter": "2023Q4",
+      "sum3m": 1704.9,
+      "nso_quarter": 1717.1200000000035,
+      "diff": -12.22
+     },
+     {
+      "quarter": "2024Q4",
+      "sum3m": 1540.45,
+      "nso_quarter": 1510.73,
+      "diff": 29.72
+     },
+     {
+      "quarter": "2025Q4",
+      "sum3m": 1554.66,
+      "nso_quarter": 1606.33,
+      "diff": -51.67
+     },
+     {
+      "quarter": "2026Q3",
+      "sum3m": 1619.91,
+      "nso_quarter": 1671.7237500000003,
+      "diff": -51.81
+     }
+    ]
+   },
+   "access_method": "HTTP scrape trang kho báo cáo + tải xlsx/xls đính kèm (scripts/gas_supply/nso_gas.py)",
+   "license_status": "Dữ liệu công khai của cơ quan thống kê nhà nước; ghi nguồn khi dùng",
+   "source_id": "nso_monthly_report"
+  },
+  {
+   "source_name": "WiData macro indicator 82080 (bản sao NSO)",
+   "source_url": "WiMCP wi_data_macro",
+   "dataset": "domestic_gas_production_monthly",
+   "expected_frequency": "monthly",
+   "historical_start_date": "2013-01",
+   "latest_observation_date": "2026-11",
+   "last_successful_retrieval": "2026-12-06",
+   "typical_publication_lag": null,
+   "coverage": {
+    "diffs_vs_nso_gt_0_5": [
+     {
+      "month": "2025-06",
+      "nso_latest": 464.89,
+      "wi": 481.96116
+     },
+     {
+      "month": "2024-11",
+      "nso_latest": 496.59,
+      "wi": 481.71342
+     },
+     {
+      "month": "2024-10",
+      "nso_latest": 471.49,
+      "wi": 502.0065
+     },
+     {
+      "month": "2024-09",
+      "nso_latest": 394.75,
+      "wi": 378.5424
+     },
+     {
+      "month": "2024-07",
+      "nso_latest": 519.0,
+      "wi": 552.3616
+     },
+     {
+      "month": "2024-06",
+      "nso_latest": 537.195,
+      "wi": 500.67106
+     },
+     {
+      "month": "2024-03",
+      "nso_latest": 618.0,
+      "wi": 590.32362
+     },
+     {
+      "month": "2024-02",
+      "nso_latest": 514.695,
+      "wi": 513.78258
+     },
+     {
+      "month": "2024-01",
+      "nso_latest": 552.36,
+      "wi": 481.1678
+     },
+     {
+      "month": "2023-12",
+      "nso_latest": 507.9,
+      "wi": 653.73482
+     },
+     {
+      "month": "2023-11",
+      "nso_latest": 577.0,
+      "wi": 647.88086
+     },
+     {
+      "month": "2023-10",
+      "nso_latest": 620.0,
+      "wi": 621.72874
+     },
+     {
+      "month": "2023-09",
+      "nso_latest": 482.56,
+      "wi": 484.134
+     },
+     {
+      "month": "2023-08",
+      "nso_latest": 497.96,
+      "wi": 424.72201
+     },
+     {
+      "month": "2023-07",
+      "nso_latest": 624.51,
+      "wi": 614.352
+     },
+     {
+      "month": "2023-06",
+      "nso_latest": 720.0,
+      "wi": 663.378
+     },
+     {
+      "month": "2023-05",
+      "nso_latest": 750.0,
+      "wi": 762.454
+     },
+     {
+      "month": "2023-04",
+      "nso_latest": 722.85,
+      "wi": 734.699
+     },
+     {
+      "month": "2023-03",
+      "nso_latest": 762.0,
+      "wi": 738.999
+     },
+     {
+      "month": "2023-02",
+      "nso_latest": 659.05,
+      "wi": 741.352
+     },
+     {
+      "month": "2023-01",
+      "nso_latest": 544.7,
+      "wi": 480.90297
+     },
+     {
+      "month": "2022-12",
+      "nso_latest": 741.0,
+      "wi": 721.54
+     },
+     {
+      "month": "2022-11",
+      "nso_latest": 727.0,
+      "wi": 702.017
+     },
+     {
+      "month": "2022-10",
+      "nso_latest": 642.2,
+      "wi": 658.031
+     },
+     {
+      "month": "2022-09",
+      "nso_latest": 584.5,
+      "wi": 583.527
+     },
+     {
+      "month": "2022-08",
+      "nso_latest": 625.2,
+      "wi": 526.439
+     },
+     {
+      "month": "2022-07",
+      "nso_latest": 629.1,
+      "wi": 578.887
+     },
+     {
+      "month": "2022-06",
+      "nso_latest": 645.39,
+      "wi": 581.787
+     },
+     {
+      "month": "2022-05",
+      "nso_latest": 698.17,
+      "wi": 867.411
+     },
+     {
+      "month": "2022-04",
+      "nso_latest": 751.34,
+      "wi": 725.987
+     },
+     {
+      "month": "2022-03",
+      "nso_latest": 820.0,
+      "wi": 855.322
+     },
+     {
+      "month": "2022-02",
+      "nso_latest": 560.0,
+      "wi": 640.2
+     },
+     {
+      "month": "2022-01",
+      "nso_latest": 656.1,
+      "wi": 469.17344
+     },
+     {
+      "month": "2021-12",
+      "nso_latest": 755.0,
+      "wi": 725.166
+     },
+     {
+      "month": "2021-11",
+      "nso_latest": 554.8,
+      "wi": 437.939
+     },
+     {
+      "month": "2021-10",
+      "nso_latest": 443.8,
+      "wi": 517.727
+     },
+     {
+      "month": "2021-09",
+      "nso_latest": 396.2,
+      "wi": 383.899
+     },
+     {
+      "month": "2021-08",
+      "nso_latest": 550.0,
+      "wi": 459.37101
+     },
+     {
+      "month": "2021-07",
+      "nso_latest": 670.0,
+      "wi": 666.154
+     },
+     {
+      "month": "2021-06",
+      "nso_latest": 680.0,
+      "wi": 599.78
+     },
+     {
+      "month": "2021-05",
+      "nso_latest": 700.0,
+      "wi": 894.238
+     },
+     {
+      "month": "2021-04",
+      "nso_latest": 780.0,
+      "wi": 786.551
+     },
+     {
+      "month": "2021-03",
+      "nso_latest": 767.0,
+      "wi": 858.758
+     },
+     {
+      "month": "2021-02",
+      "nso_latest": 573.0,
+      "wi": 823.939
+     },
+     {
+      "month": "2021-01",
+      "nso_latest": 700.0,
+      "wi": 531.3404
+     },
+     {
+      "month": "2020-12",
+      "nso_latest": 821.4,
+      "wi": 1093.574
+     },
+     {
+      "month": "2020-11",
+      "nso_latest": 600.0,
+      "wi": 509.962
+     },
+     {
+      "month": "2020-10",
+      "nso_latest": 668.6,
+      "wi": 721.068
+     },
+     {
+      "month": "2020-09",
+      "nso_latest": 700.0,
+      "wi": 667.651
+     },
+     {
+      "month": "2020-08",
+      "nso_latest": 730.0,
+      "wi": 552.793
+     },
+     {
+      "month": "2020-07",
+      "nso_latest": 830.7,
+      "wi": 801.629
+     },
+     {
+      "month": "2020-06",
+      "nso_latest": 830.0,
+      "wi": 714.024
+     },
+     {
+      "month": "2020-05",
+      "nso_latest": 840.0,
+      "wi": 1164.372
+     },
+     {
+      "month": "2020-04",
+      "nso_latest": 784.3,
+      "wi": 732.357
+     },
+     {
+      "month": "2020-03",
+      "nso_latest": 840.0,
+      "wi": 1002.051
+     },
+     {
+      "month": "2020-02",
+      "nso_latest": 805.0,
+      "wi": 1113.174
+     },
+     {
+      "month": "2020-01",
+      "nso_latest": 730.0,
+      "wi": 617.5039
+     },
+     {
+      "month": "2019-12",
+      "nso_latest": 836.35,
+      "wi": 1319.148
+     },
+     {
+      "month": "2019-11",
+      "nso_latest": 780.0,
+      "wi": 607.09801
+     },
+     {
+      "month": "2019-09",
+      "nso_latest": 715.0,
+      "wi": 699.111
+     },
+     {
+      "month": "2019-08",
+      "nso_latest": 835.0,
+      "wi": 638.329
+     },
+     {
+      "month": "2019-07",
+      "nso_latest": 877.6,
+      "wi": 858.275
+     },
+     {
+      "month": "2019-06",
+      "nso_latest": 907.35,
+      "wi": 784.642
+     },
+     {
+      "month": "2019-05",
+      "nso_latest": 900.0,
+      "wi": 1338.359
+     },
+     {
+      "month": "2019-04",
+      "nso_latest": 873.0,
+      "wi": 816.451
+     },
+     {
+      "month": "2019-03",
+      "nso_latest": 986.8,
+      "wi": 1165.175
+     },
+     {
+      "month": "2019-02",
+      "nso_latest": 730.0,
+      "wi": 1042.297
+     },
+     {
+      "month": "2019-01",
+      "nso_latest": 930.0,
+      "wi": 760.47266
+     },
+     {
+      "month": "2018-12",
+      "nso_latest": 853.3,
+      "wi": 1176.76
+     },
+     {
+      "month": "2018-11",
+      "nso_latest": 870.0,
+      "wi": 676.80901
+     },
+     {
+      "month": "2018-10",
+      "nso_latest": 783.7,
+      "wi": 895.221
+     },
+     {
+      "month": "2018-09",
+      "nso_latest": 750.0,
+      "wi": 857.805
+     },
+     {
+      "month": "2018-08",
+      "nso_latest": 623.3,
+      "wi": 505.40701
+     },
+     {
+      "month": "2018-07",
+      "nso_latest": 830.0,
+      "wi": 809.693
+     },
+     {
+      "month": "2018-06",
+      "nso_latest": 880.0,
+      "wi": 758.841
+     },
+     {
+      "month": "2018-05",
+      "nso_latest": 854.0,
+      "wi": 1306.991
+     },
+     {
+      "month": "2018-04",
+      "nso_latest": 870.0,
+      "wi": 798.095
+     },
+     {
+      "month": "2018-03",
+      "nso_latest": 980.0,
+      "wi": 1159.378
+     },
+     {
+      "month": "2018-02",
+      "nso_latest": 830.0,
+      "wi": 1128.027
+     },
+     {
+      "month": "2018-01",
+      "nso_latest": 940.0,
+      "wi": 803.03347
+     },
+     {
+      "month": "2017-12",
+      "nso_latest": 880.0,
+      "wi": 1274.823
+     },
+     {
+      "month": "2017-11",
+      "nso_latest": 740.0,
+      "wi": 578.871
+     },
+     {
+      "month": "2017-10",
+      "nso_latest": 910.0,
+      "wi": 1102.239
+     },
+     {
+      "month": "2017-09",
+      "nso_latest": 640.0,
+      "wi": 857.805
+     },
+     {
+      "month": "2017-08",
+      "nso_latest": 670.0,
+      "wi": 482.77701
+     },
+     {
+      "month": "2017-07",
+      "nso_latest": 760.0,
+      "wi": 680.879
+     },
+     {
+      "month": "2017-06",
+      "nso_latest": 840.0,
+      "wi": 801.957
+     },
+     {
+      "month": "2017-05",
+      "nso_latest": 910.0,
+      "wi": 1438.608
+     },
+     {
+      "month": "2017-04",
+      "nso_latest": 890.0,
+      "wi": 843.963
+     },
+     {
+      "month": "2017-03",
+      "nso_latest": 1000.0,
+      "wi": 1188.954
+     },
+     {
+      "month": "2017-02",
+      "nso_latest": 750.0,
+      "wi": 1064.355
+     },
+     {
+      "month": "2017-01",
+      "nso_latest": 731.9,
+      "wi": 657.6169
+     },
+     {
+      "month": "2016-12",
+      "nso_latest": 980.0,
+      "wi": 1542.379
+     },
+     {
+      "month": "2016-11",
+      "nso_latest": 690.0,
+      "wi": 588.884
+     },
+     {
+      "month": "2016-10",
+      "nso_latest": 860.0,
+      "wi": 908.439
+     },
+     {
+      "month": "2016-09",
+      "nso_latest": 660.0,
+      "wi": 1002.56
+     },
+     {
+      "month": "2016-08",
+      "nso_latest": 720.0,
+      "wi": 562.022
+     },
+     {
+      "month": "2016-07",
+      "nso_latest": 900.0,
+      "wi": 806.304
+     },
+     {
+      "month": "2016-06",
+      "nso_latest": 960.0,
+      "wi": 916.522
+     },
+     {
+      "month": "2016-05",
+      "nso_latest": 950.0,
+      "wi": 1533.462
+     },
+     {
+      "month": "2016-04",
+      "nso_latest": 900.0,
+      "wi": 910.423
+     },
+     {
+      "month": "2016-03",
+      "nso_latest": 930.0,
+      "wi": 1166.483
+     },
+     {
+      "month": "2016-02",
+      "nso_latest": 740.0,
+      "wi": 1135.312
+     },
+     {
+      "month": "2016-01",
+      "nso_latest": 980.0,
+      "wi": 859.28557
+     },
+     {
+      "month": "2015-12",
+      "nso_latest": 970.0,
+      "wi": 1492.11801
+     },
+     {
+      "month": "2015-11",
+      "nso_latest": 870.0,
+      "wi": 759.575
+     },
+     {
+      "month": "2015-10",
+      "nso_latest": 870.0,
+      "wi": 961.255
+     },
+     {
+      "month": "2015-09",
+      "nso_latest": 720.0,
+      "wi": 1275.521
+     },
+     {
+      "month": "2015-08",
+      "nso_latest": 740.0,
+      "wi": 608.857
+     },
+     {
+      "month": "2015-07",
+      "nso_latest": 940.0,
+      "wi": 752.851
+     },
+     {
+      "month": "2015-06",
+      "nso_latest": 930.0,
+      "wi": 887.881
+     },
+     {
+      "month": "2015-05",
+      "nso_latest": 919.0,
+      "wi": 1501.178
+     },
+     {
+      "month": "2015-04",
+      "nso_latest": 930.0,
+      "wi": 920.54899
+     },
+     {
+      "month": "2015-03",
+      "nso_latest": 930.0,
+      "wi": 1135.126
+     },
+     {
+      "month": "2015-02",
+      "nso_latest": 850.0,
+      "wi": 1165.996
+     },
+     {
+      "month": "2015-01",
+      "nso_latest": 910.16,
+      "wi": 831.86207
+     },
+     {
+      "month": "2014-12",
+      "nso_latest": 940.0,
+      "wi": 1445.201
+     },
+     {
+      "month": "2014-11",
+      "nso_latest": 930.0,
+      "wi": 759.575
+     },
+     {
+      "month": "2014-10",
+      "nso_latest": 723.3,
+      "wi": 828.66799
+     },
+     {
+      "month": "2014-09",
+      "nso_latest": 677.0,
+      "wi": 1261.643
+     },
+     {
+      "month": "2014-08",
+      "nso_latest": 750.0,
+      "wi": 608.03501
+     },
+     {
+      "month": "2014-07",
+      "nso_latest": 835.8,
+      "wi": 637.469
+     },
+     {
+      "month": "2014-06",
+      "nso_latest": 955.1,
+      "wi": 868.78701
+     },
+     {
+      "month": "2014-05",
+      "nso_latest": 959.6,
+      "wi": 1509.346
+     },
+     {
+      "month": "2014-04",
+      "nso_latest": 945.7,
+      "wi": 915.244
+     },
+     {
+      "month": "2014-03",
+      "nso_latest": 867.0,
+      "wi": 1147.332
+     },
+     {
+      "month": "2014-02",
+      "nso_latest": 849.96,
+      "wi": 1104.267
+     },
+     {
+      "month": "2014-01",
+      "nso_latest": 849.18,
+      "wi": 786.52154
+     },
+     {
+      "month": "2013-12",
+      "nso_latest": 910.2,
+      "wi": 1414.432
+     },
+     {
+      "month": "2013-11",
+      "nso_latest": 734.8,
+      "wi": 612.56
+     },
+     {
+      "month": "2013-10",
+      "nso_latest": 647.0,
+      "wi": 764.35
+     },
+     {
+      "month": "2013-09",
+      "nso_latest": 640.1,
+      "wi": 1191.088
+     },
+     {
+      "month": "2013-08",
+      "nso_latest": 752.0,
+      "wi": 605.278
+     },
+     {
+      "month": "2013-07",
+      "nso_latest": 896.2833,
+      "wi": 559.658
+     },
+     {
+      "month": "2013-06",
+      "nso_latest": 824.95,
+      "wi": 790.634
+     },
+     {
+      "month": "2013-05",
+      "nso_latest": 950.0,
+      "wi": 1454.433
+     },
+     {
+      "month": "2013-04",
+      "nso_latest": 860.0,
+      "wi": 913.58499
+     },
+     {
+      "month": "2013-03",
+      "nso_latest": 935.0,
+      "wi": 1212.824
+     },
+     {
+      "month": "2013-02",
+      "nso_latest": 840.715,
+      "wi": 970.837
+     },
+     {
+      "month": "2013-01",
+      "nso_latest": 939.632,
+      "wi": 852.41162
+     }
+    ]
+   },
+   "access_method": "MCP (cần phiên có WiMCP; bán tự động)",
+   "license_status": "Theo điều khoản WiData; CHỈ đối chiếu, không đưa vào chuỗi chart (lệch NSO)",
+   "source_id": "wi_macro_82080"
+  },
+  {
+   "source_name": "EIA dry gas production qua WiData industry table 355",
+   "source_url": "https://www.eia.gov/international/data/country/VNM",
+   "dataset": "domestic_gas_production_annual",
+   "expected_frequency": "annual",
+   "historical_start_date": "2000",
+   "latest_observation_date": "2025",
+   "last_successful_retrieval": "2026-12-06",
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": "MCP (bán tự động)",
+   "license_status": "EIA công khai; qua Wi",
+   "source_id": "wi_industry_1265367"
+  },
+  {
+   "source_name": "Thống kê địa phương (thongkehochiminh.nso.gov.vn) - đối chiếu theo địa bàn",
+   "source_url": "https://thongkehochiminh.nso.gov.vn/",
+   "dataset": null,
+   "expected_frequency": null,
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": null,
+   "access_method": null,
+   "license_status": null,
+   "source_id": "nso_local_stats",
+   "status": "chưa ingest (xem reports/data-1.md)"
+  },
+  {
+   "source_name": "Petrovietnam (qua Bộ Công Thương)",
+   "source_url": "https://www.petrovietnam.vn/",
+   "dataset": null,
+   "expected_frequency": "monthly/quarterly (thông cáo tổng kết)",
+   "historical_start_date": "2021-01-01",
+   "latest_observation_date": "2026-09-30",
+   "last_successful_retrieval": "2026-12-06T12:02:20Z",
+   "typical_publication_lag": null,
+   "coverage": {
+    "observations": 2,
+    "note": "chỉ 2 số lũy kế; chưa có chuỗi tháng/quý khí về bờ công khai đã kiểm chứng"
+   },
+   "access_method": "bán tự động: đọc thông cáo trên petrovietnam.vn / moit.gov.vn (HTTP 200), nhập RECORDS có trích dẫn",
+   "license_status": "thông tin công bố công khai",
+   "registry_file": "petrovietnam",
+   "source_id": "petrovietnam_via_moit",
+   "datasets": [
+    "domestic_gas_landed"
+   ],
+   "typical_publication_lag_days": {
+    "9M2026": 41,
+    "note": "kỳ kết thúc 30/09/2026, bài MOIT ngày 10/11/2026; mẫu 1 điểm"
+   },
+   "leads_unverified": [
+    "6T2025 khai thác khí 2,99 tỷ m3 (kết quả tìm kiếm tóm tắt, chưa mở được bài gốc)",
+    "Mục tiêu 2026-2030: khí trong nước 7-11 tỷ m3/năm (MOIT, planned – thuộc gas_project_capacity)"
+   ]
+  },
+  {
+   "source_name": "EVNGENCO3 (PGV) – Bản tin nhà đầu tư",
+   "source_url": "https://www.genco3.com/quan-he-nha-dau-tu/ban-tin-nha-dau-tu.html",
+   "dataset": null,
+   "expected_frequency": "monthly",
+   "historical_start_date": "2020-07-01",
+   "latest_observation_date": "2026-10-31",
+   "last_successful_retrieval": "2026-12-06T12:02:21Z",
+   "typical_publication_lag": null,
+   "coverage": {
+    "observations": 280,
+    "availability_months": 53,
+    "months": [
+     "2021-01",
+     "2021-02",
+     "2021-03",
+     "2022-02",
+     "2022-03",
+     "2022-04",
+     "2022-05",
+     "2022-06",
+     "2022-07",
+     "2022-08",
+     "2022-09",
+     "2022-10",
+     "2022-11",
+     "2022-12",
+     "2023-01",
+     "2023-02",
+     "2023-03",
+     "2023-04",
+     "2023-05",
+     "2023-06",
+     "2023-07",
+     "2023-08",
+     "2023-09",
+     "2023-10",
+     "2023-11",
+     "2023-12",
+     "2024-04",
+     "2024-06",
+     "2024-07",
+     "2024-08",
+     "2024-09",
+     "2024-10",
+     "2024-11",
+     "2025-02",
+     "2025-03",
+     "2025-04",
+     "2025-05",
+     "2025-06",
+     "2025-07",
+     "2025-08",
+     "2025-09",
+     "2025-10",
+     "2025-11",
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09",
+     "2026-10"
+    ]
+   },
+   "access_method": "HTTP công khai (PDF); bán tự động: parse bằng PyMuPDF find_tables + regex theo 3 định dạng bản tin",
+   "license_status": "công bố công khai trên trang IR của PGV; chỉ dùng số liệu, không sao chép nội dung",
+   "source_id": "pgv_investor_bulletin",
+   "datasets": [
+    "regional_gas_availability",
+    "regional_gas_deliveries"
+   ],
+   "typical_publication_lag_days": {
+    "median": 22,
+    "min": 14,
+    "max": 144,
+    "note": "tính từ ngày trong đường dẫn file tới cuối kỳ"
+   },
+   "skipped_files": [
+    {
+     "file": "data_files_20240417_638489610342749588_0.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "data_files_20260504_639134907794556043_0.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "data_files_20260618_639173887851279048_0.pdf",
+     "reason": "PDF ảnh/không có text"
+    },
+    {
+     "file": "data_files_20260618_639173889889285818_0.pdf",
+     "reason": "PDF ảnh/không có text"
+    },
+    {
+     "file": "data_files_20260624_639179085290317446_0.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "data_files_20260727_639207632495161617_0.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "data_files_20260730_639210251041812398_0.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "data_files_20260925_639259517871530254_0.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "data_files_20261031_639290439396298226_0.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "data_files_20261031_639290440255717920_0.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_05_14_bản-tin-nhà-đầu-tư-t4-2019.pdf",
+     "reason": "kỳ (2019, 4): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_06_12_bản-tin-nhà-đầu-tư-t5-2019.pdf",
+     "reason": "kỳ (2019, 5): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_07_16_bản-tin-nhà-đầu-tư-t6-2019.pdf",
+     "reason": "kỳ (2019, 6): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_08_12_bản-tin-nhà-đầu-tư-t7-2019.pdf",
+     "reason": "kỳ (2019, 7): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_09_06_bản-tin-nhà-đầu-tư-t8-2019.pdf",
+     "reason": "kỳ (2019, 8): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_11_12_bản-tin-nhà-đầu-tư-t10-2019.pdf",
+     "reason": "kỳ (2019, 10): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_12_12_bản-tin-nhà-đầu-tư-t11-2019.pdf",
+     "reason": "kỳ (2019, 11): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2020_01_13_bản-tin-nhà-đầu-tư-t12-2019.pdf",
+     "reason": "kỳ (2019, 12): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_BCTN_EVNGENCO 3 2018.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_bản-tin-nhà-đầu-tư-9-tháng-năm-2019.pdf",
+     "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_bản-tin-nhà-đầu-tư-tháng-3-2019-(r3-cap-nhat-bctc-q1).pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_investor-bulletins-nov-2019.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_02_11_bản-tin-nhà-đầu-tư-t01-2020.pdf",
+     "reason": "kỳ (2020, 1): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_03_11_bản-tin-nhà-đầu-tư-t2-2020.pdf",
+     "reason": "kỳ (2020, 2): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_04_14_bản-tin-nhà-đầu-tư-t3-2020.pdf",
+     "reason": "kỳ (2020, 3): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_05_12_bản-tin-nhà-đầu-tư-t4-2020-(1).pdf",
+     "reason": "kỳ (2020, 4): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_06_04_bản-tin-nhà-đầu-tư-t5-2020.pdf",
+     "reason": "kỳ (2020, 5): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_07_03_bản-tin-nhà-đầu-tư-t6-2020.pdf",
+     "reason": "kỳ (2020, 6): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_08_06_bản-tin-nhà-đầu-tư-6t-2020.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_11_11_bản-tin-nhà-đầu-tư-9t-2020.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_12_09_bản-tin-nhà-đầu-tư-t11-2020.pdf",
+     "reason": "kỳ (2020, 11): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2021_01_12_bản-tin-nhà-đầu-tư-12t-2020.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_investor-bulletin-of-2020-(edit).pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2021_2021-2-8-thu-chuc-tet-tan-suu-2021---quy-co-dong.pdf",
+     "reason": "PDF ảnh/không có text"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t02-2019.pdf",
+     "reason": "kỳ (2019, 2): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t10-2018.pdf",
+     "reason": "kỳ (2018, 10): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t11-2018.pdf",
+     "reason": "kỳ (2018, 11): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t8-2018.pdf",
+     "reason": "kỳ (2018, 8): không có số khí"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_pgv---ban-tin-ndt-quy-3---2018.pdf",
+     "reason": "không xác định kỳ bản tin"
+    },
+    {
+     "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_pgv---ban-tin-ndt-thang-12---2018.pdf",
+     "reason": "không xác định kỳ bản tin"
+    }
+   ]
+  },
+  {
+   "source_name": "PV GAS – Chi nhánh Khí Tây Nam Bộ (qua báo chí)",
+   "source_url": "https://www.pvgas.com.vn/",
+   "dataset": null,
+   "expected_frequency": "không định kỳ (báo cáo/hội nghị)",
+   "historical_start_date": "2026-01-01",
+   "latest_observation_date": "2026-06-30",
+   "last_successful_retrieval": "2026-12-06T12:02:20Z",
+   "typical_publication_lag": null,
+   "coverage": {
+    "observations": 2,
+    "note": "một điểm bán niên; chưa có chuỗi tháng/quý"
+   },
+   "access_method": "pvgas.com.vn trả 403 (Cloudflare) cho client tự động – không vượt chặn; nhập tay từ báo chí trích báo cáo gốc",
+   "license_status": "số liệu công bố công khai, nguồn thứ cấp",
+   "registry_file": "pvgas",
+   "source_id": "pvgas_ktn_via_press",
+   "datasets": [
+    "domestic_gas_landed",
+    "regional_gas_deliveries"
+   ],
+   "typical_publication_lag_days": {
+    "H1-2026": "báo 10/06/2026, trước hết kỳ (số ước)"
+   },
+   "leads_unverified": [
+    "PV GAS 2025: cung cấp >6,2 tỷ m3 khí khô + LNG tái hóa (gộp hai loại, không dùng cho series khí khô)"
+   ]
+  },
+  {
+   "source_name": "PV GAS / Petrovietnam thông cáo (qua báo chí, bản gốc lưu tại data/raw/gas-supply/pvgas-lng/)",
+   "source_url": "https://www.pvgas.com.vn/",
+   "dataset": null,
+   "expected_frequency": "event (lô LNG), quarterly/annual (tái hóa, nếu công bố)",
+   "historical_start_date": "2023-07-10",
+   "latest_observation_date": "2026-06-07",
+   "last_successful_retrieval": "2026-12-06",
+   "typical_publication_lag": "0-4 ngày với lô LNG (thông cáo ngay sau cập cảng); 1-2 tháng với số lũy kế",
+   "coverage": "Lô: 5 lô xác nhận (2023-07, 2026-03, 2026-04 x2, 2026-06) + 3 số tổng hợp PV GAS. Tái hóa: 1 điểm (5T/2025). Throughput terminal: không có. Công suất/mốc: Thị Vải đầy đủ, Vũng Áng 1 mốc.",
+   "access_method": "WebSearch + tải HTML bài báo/thông cáo; WiData news_feed để phát hiện bài mới. pvgas.com.vn chặn tải trực tiếp (HTTP lỗi) nên dùng bản đăng lại.",
+   "license_status": "Thông tin công bố công khai; trích số liệu, dẫn nguồn",
+   "source_id": "pvgas_press",
+   "datasets": [
+    "lng_confirmed_receipts",
+    "lng_regasified_volume",
+    "lng_terminal_throughput",
+    "lng_terminal_capacity",
+    "lng_terminal_project_milestones",
+    "gas_supply_derived_metrics",
+    "lng_replacement_metrics",
+    "lng_trade_derived_metrics"
+   ],
+   "update_mode": "semi-automatic (danh sách EVENTS curated trong scripts/gas_supply/lng_receipts.py; daily check PV GAS LNG receipt)"
+  },
+  {
+   "source_name": "Vietsovpetro production disclosures (year-end conference / quarterly, via press)",
+   "source_url": "https://www.vietsov.com.vn/",
+   "dataset": null,
+   "expected_frequency": "annual/irregular",
+   "historical_start_date": "2024-01-01",
+   "latest_observation_date": "2026-03-31",
+   "last_successful_retrieval": "2026-12-06T11:56:47+00:00",
+   "typical_publication_lag": null,
+   "coverage": {
+    "periods": [
+     "FY2024",
+     "FY2025",
+     "Q1 2026"
+    ],
+    "gaps": "no monthly/quarterly series; no gas collected / compressed (gaslift) figures"
+   },
+   "access_method": "Manual/semi-automatic: article archived to data/raw, record added to RECORDS with verbatim proof string. Daily gas reports are on internal intranet (svodka.vsp) - not accessed; no daily pipeline.",
+   "license_status": "Public press reports quoting Vietsovpetro; internal daily reports not accessible (not attempted)",
+   "source_id": "vietsovpetro_press",
+   "secondary_urls": [
+    "https://gas.vietsov.com.vn/Pages/Home.aspx"
+   ],
+   "datasets": [
+    "vsp_gas"
+   ],
+   "typical_publication_lag_days": {
+    "annual": "0-14 days after year-end conference (estimate made in December)",
+    "quarterly": "~65 days (Q1 2026 in 04/06/2026 article)"
+   }
+  }
+ ]
+}

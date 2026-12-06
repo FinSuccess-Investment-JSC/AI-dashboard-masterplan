@@ -1,0 +1,29 @@
+{
+ "source_id": "vietsovpetro_press",
+ "source_name": "Vietsovpetro production disclosures (year-end conference / quarterly, via press)",
+ "source_url": "https://www.vietsov.com.vn/",
+ "secondary_urls": [
+  "https://gas.vietsov.com.vn/Pages/Home.aspx"
+ ],
+ "datasets": [
+  "vsp_gas"
+ ],
+ "expected_frequency": "annual/irregular",
+ "historical_start_date": "2024-01-01",
+ "latest_observation_date": "2026-03-31",
+ "last_successful_retrieval": "2026-12-06T11:56:47+00:00",
+ "typical_publication_lag_days": {
+  "annual": "0-14 days after year-end conference (estimate made in December)",
+  "quarterly": "~65 days (Q1 2026 in 04/06/2026 article)"
+ },
+ "coverage": {
+  "periods": [
+   "FY2024",
+   "FY2025",
+   "Q1 2026"
+  ],
+  "gaps": "no monthly/quarterly series; no gas collected / compressed (gaslift) figures"
+ },
+ "access_method": "Manual/semi-automatic: article archived to data/raw, record added to RECORDS with verbatim proof string. Daily gas reports are on internal intranet (svodka.vsp) - not accessed; no daily pipeline.",
+ "license_status": "Public press reports quoting Vietsovpetro; internal daily reports not accessible (not attempted)"
+}

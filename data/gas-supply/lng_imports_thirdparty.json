@@ -1,0 +1,36 @@
+{
+ "dataset": "lng_imports_thirdparty",
+ "generated_at": "2026-12-06T13:15:52+00:00",
+ "source_script": "scripts/gas_supply/lng_thirdparty.py",
+ "notes": [
+  "Nguồn thứ ba (GIIGNL), năm, làm tròn 0,1 Mt. Không gộp với lng_imports_monthly (hải quan, tháng).",
+  "Số 2025 chưa có số công bố chính thức; số ước từ nhà cung cấp dữ liệu thương mại không đưa vào (Vendor estimated)."
+ ],
+ "observations": [
+  {
+   "series_id": "giignl.vn_import.annual.vn_total.lng_import_volume_giignl",
+   "asset_id": "vn_total",
+   "metric_id": "lng_import_volume_giignl",
+   "observation_date": "2024-12-31",
+   "period_start": "2024-01-01",
+   "period_end": "2024-12-31",
+   "original_fiscal_period": null,
+   "frequency": "annual",
+   "value": 300.0,
+   "original_value": 0.3,
+   "unit": "kt",
+   "original_unit": "Mt",
+   "measurement_basis": "GIIGNL: LNG nhập khẩu theo nước nhập (làm tròn 0,1 triệu tấn), không phải cơ sở hải quan; không cộng với series hải quan/mirror",
+   "scope": "Vietnam LNG imports, all origins, calendar year",
+   "data_status": "Reported actual",
+   "source_id": "giignl_annual_report",
+   "source_url": "https://www.connaissancedesenergies.org/sites/connaissancedesenergies.org/files/pdf-actualites/GIIGNL-Livre-2025-20250610.pdf",
+   "source_document": "GIIGNL Annual Report 2025 (dữ liệu 2024); trích: Vietnam imported 0.3 MT (+0.2 MT vs 2023)",
+   "source_page": 13,
+   "publication_date": "2025-06-10",
+   "publication_date_basis": "tên file PDF công khai (20250610)",
+   "retrieved_at": "2026-12-06T13:15:52+00:00",
+   "revision_id": "giignl-2025-report"
+  }
+ ]
+}

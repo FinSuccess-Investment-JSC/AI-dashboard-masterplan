@@ -1,0 +1,148 @@
+{
+ "dataset": "gas_project_milestones",
+ "generated_at": "2026-12-06T11:53:24+00:00",
+ "projects": [
+  {
+   "project_id": "block_b_o_mon",
+   "name": "Lô B – Ô Môn",
+   "asset_id": "pipeline_block_b_o_mon"
+  },
+  {
+   "project_id": "ca_voi_xanh",
+   "name": "Cá Voi Xanh",
+   "asset_id": null,
+   "source_url": "https://gem.wiki/Ca_Voi_Xanh_Gas_Field_(Vietnam)",
+   "milestones_status": "Chưa xác minh được mốc/ngày chính thức (không xác nhận FID); không tạo mốc"
+  },
+  {
+   "project_id": "su_tu_trang_2b",
+   "name": "Sư Tử Trắng giai đoạn 2B",
+   "asset_id": "field_su_tu_trang"
+  },
+  {
+   "project_id": "kinh_ngu_trang_nam",
+   "name": "Kình Ngư Trắng – Kình Ngư Trắng Nam",
+   "asset_id": null,
+   "source_url": "https://daibieunhandan.vn/pvep-ptag.html",
+   "milestones_status": "Chỉ thấy tin dòng DẦU đầu tiên (Vietsovpetro); chưa có mốc khí; không tạo mốc"
+  }
+ ],
+ "observations": [
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "milestone": "FID (Mitsui/MOECO công bố)",
+   "data_status": "Reported actual",
+   "date": null,
+   "date_precision": "unverified",
+   "completed": true,
+   "source_url": "https://www.energynewsbulletin.net/global/news/4193217/vietnams-mega-block-b-gas-project-takes-fid",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": "Mitsui công bố FID sau các thỏa thuận thương mại ký 28/03/2024; ngày FID chính xác chưa xác minh"
+  },
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "milestone": "Thi công đường ống: hàn mối đầu tiên LBV05–Ô Môn GDC",
+   "data_status": "Reported actual",
+   "date": "2026-05-25",
+   "date_precision": "day",
+   "completed": true,
+   "source_url": "https://theinvestor.vn/vietnam-targets-fair-prices-for-gas-fired-power-prepares-first-gas-from-block-b-in-2026-d12981.html",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": "Theo bản tin PTSC trích trong kết quả tìm kiếm"
+  },
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "milestone": "First gas (mục tiêu công bố, nguồn 1: Q4/2026)",
+   "data_status": "Planned milestone",
+   "date": null,
+   "date_precision": "unverified",
+   "completed": false,
+   "source_url": "https://theinvestor.vn/vietnam-targets-fair-prices-for-gas-fired-power-prepares-first-gas-from-block-b-in-2026-d12981.html",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": "Petrovietnam cam kết dòng khí đầu tiên Q4/2026"
+  },
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "milestone": "First gas (mục tiêu công bố, nguồn 2: Q3/2027)",
+   "data_status": "Planned milestone",
+   "date": null,
+   "date_precision": "unverified",
+   "completed": false,
+   "source_url": "https://nguoiquansat.vn/sieu-du-an-khi-dien-12-ty-usd-hoan-thanh-hang-muc-then-chot-tang-toc-don-dong-khi-dau-tien-vao-nam-2027-296453.html",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": "Hai mục tiêu mâu thuẫn, chưa rõ bản mới nhất; không chọn hộ"
+  },
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "milestone": "COD Ô Môn IV (nhà máy điện liên quan)",
+   "data_status": "Planned milestone",
+   "date": "2028-12",
+   "date_precision": "month",
+   "completed": false,
+   "source_url": "https://finance.yahoo.com/news/petrovietnam-begins-1bn-o-mon-085007527.html",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": null
+  },
+  {
+   "project_id": "su_tu_trang_2b",
+   "asset_id": "field_su_tu_trang",
+   "milestone": "Phê duyệt kế hoạch phát triển mỏ (FDP) bởi Bộ Công Thương",
+   "data_status": "Reported actual",
+   "date": "2025-08-20",
+   "date_precision": "day",
+   "completed": true,
+   "source_url": "https://vcci.com.vn/tin-tuc/chinh-thuc-don-nhan-dong-khi-dau-tien-vuot-xa-du-kien-tu-mo-su-tu-trang-giai-doan-2b",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": null
+  },
+  {
+   "project_id": "su_tu_trang_2b",
+   "asset_id": "field_su_tu_trang",
+   "milestone": "First gas (đạt sớm hơn kế hoạch 1 ngày; giếng ST-9P)",
+   "data_status": "Reported actual",
+   "date": null,
+   "date_precision": "unverified",
+   "completed": true,
+   "source_url": "https://vcci.com.vn/tin-tuc/chinh-thuc-don-nhan-dong-khi-dau-tien-vuot-xa-du-kien-tu-mo-su-tu-trang-giai-doan-2b",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": "Trang hiển thị 01/08/2026 nhưng ngày đăng và ngày first gas chưa xác minh"
+  },
+  {
+   "project_id": "su_tu_trang_2b",
+   "asset_id": "field_su_tu_trang",
+   "milestone": "Mục tiêu dòng khí đầu tiên theo GSPA (nguồn báo chí khác: cuối 2027)",
+   "data_status": "Planned milestone",
+   "date": "2027-12",
+   "date_precision": "month",
+   "completed": false,
+   "source_url": "https://tienphong.vn/petrovietnam-ky-ket-cac-hop-dong-quan-trong-tao-dong-luc-bao-dam-an-ninh-nang-luong-va-muc-tieu-tang-truong-2-con-so-post1854761.tpo",
+   "publication_date": null,
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "verification": "Tin báo chí dẫn công bố; cần đối chiếu nguồn chính thức (PVN/PVEP/MOIT) trước khi dùng ngày chính xác",
+   "note": "Mâu thuẫn với first gas đã đạt ở nguồn khác; cần đối chiếu"
+  }
+ ],
+ "notes": [
+  "Planned milestone chỉ dùng trong module dự án (Gantt).",
+  "Không có dự báo ngày do AI tạo; date=null nếu chưa xác minh."
+ ]
+}

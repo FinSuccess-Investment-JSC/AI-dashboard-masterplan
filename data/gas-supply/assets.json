@@ -1,0 +1,388 @@
+{
+ "dataset": "asset_master",
+ "generated_at": "2026-12-06T11:51:46+00:00",
+ "assets": [
+  {
+   "asset_id": "vn_total",
+   "asset_name": "Việt Nam (toàn quốc)",
+   "asset_type": "Gas supply region",
+   "basin": null,
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.petrovietnam.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "region_dong_nam_bo",
+   "asset_name": "Đông Nam Bộ",
+   "asset_type": "Gas supply region",
+   "basin": null,
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "region_tay_nam_bo",
+   "asset_name": "Tây Nam Bộ",
+   "asset_type": "Gas supply region",
+   "basin": null,
+   "gas_supply_region": "Tây Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "basin_cuu_long",
+   "asset_name": "Bể Cửu Long",
+   "asset_type": "Field cluster",
+   "basin": "Cửu Long",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Cuu Long Basin"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "basin_nam_con_son",
+   "asset_name": "Bể Nam Côn Sơn",
+   "asset_type": "Field cluster",
+   "basin": "Nam Côn Sơn",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Nam Con Son Basin"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "basin_malay_tho_chu",
+   "asset_name": "Bể Malay–Thổ Chu",
+   "asset_type": "Field cluster",
+   "basin": "Malay–Thổ Chu",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Malay-Tho Chu Basin"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "basin_song_hong",
+   "asset_name": "Bể Sông Hồng",
+   "asset_type": "Field cluster",
+   "basin": "Sông Hồng",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Song Hong Basin"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_bach_ho",
+   "asset_name": "Bạch Hổ",
+   "asset_type": "Oil and associated gas field",
+   "basin": "Cửu Long",
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": "Vietsovpetro",
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Bach Ho",
+    "White Tiger"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_su_tu_trang",
+   "asset_name": "Sư Tử Trắng",
+   "asset_type": "Oil and associated gas field",
+   "basin": "Cửu Long",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Su Tu Trang"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_rong_doi",
+   "asset_name": "Rồng Đôi – Rồng Đôi Tây",
+   "asset_type": "Gas field",
+   "basin": "Cửu Long",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Rong Doi",
+    "Rong Doi Tay"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_lan_tay_lan_do",
+   "asset_name": "Lan Tây – Lan Đỏ",
+   "asset_type": "Gas field",
+   "basin": "Nam Côn Sơn",
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Lan Tay",
+    "Lan Do"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_hai_thach_moc_tinh",
+   "asset_name": "Hải Thạch – Mộc Tinh",
+   "asset_type": "Gas field",
+   "basin": "Nam Côn Sơn",
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Hai Thach",
+    "Moc Tinh"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_sao_vang_dai_nguyet",
+   "asset_name": "Sao Vàng – Đại Nguyệt",
+   "asset_type": "Gas field",
+   "basin": "Nam Côn Sơn",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Sao Vang",
+    "Dai Nguyet"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "field_thien_ung",
+   "asset_name": "Thiên Ưng",
+   "asset_type": "Gas field",
+   "basin": "Nam Côn Sơn",
+   "gas_supply_region": null,
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://globalenergymonitor.org/projects/global-oil-gas-extraction-tracker/",
+   "aliases": [
+    "Thien Ung"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "pm3_caa",
+   "asset_name": "PM3–CAA",
+   "asset_type": "Gas field",
+   "basin": "Malay–Thổ Chu",
+   "gas_supply_region": "Tây Nam Bộ",
+   "operator": "Hibiscus Petroleum (đơn vị vận hành phía Malaysia/Vietnam theo CBU)",
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.hibiscuspetroleum.com/investor-relations/",
+   "aliases": [
+    "PM3 CAA",
+    "Block PM3-CAA"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "vsp",
+   "asset_name": "Vietsovpetro",
+   "asset_type": "Field cluster",
+   "basin": "Cửu Long",
+   "gas_supply_region": null,
+   "operator": "Vietsovpetro",
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.vietsov.com.vn/",
+   "aliases": [
+    "VSP"
+   ],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "pipeline_nam_con_son",
+   "asset_name": "Đường ống Nam Côn Sơn",
+   "asset_type": "Pipeline system",
+   "basin": "Nam Côn Sơn",
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "pipeline_pm3_ca_mau",
+   "asset_name": "Đường ống PM3 – Cà Mau",
+   "asset_type": "Pipeline system",
+   "basin": "Malay–Thổ Chu",
+   "gas_supply_region": "Tây Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "pipeline_bach_ho_phu_my",
+   "asset_name": "Hệ thống ống Bạch Hổ – Dinh Cố – Phú Mỹ",
+   "asset_type": "Pipeline system",
+   "basin": "Cửu Long",
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "plant_dinh_co",
+   "asset_name": "Nhà máy xử lý khí Dinh Cố",
+   "asset_type": "Gas processing facility",
+   "basin": null,
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "pipeline_block_b_o_mon",
+   "asset_name": "Đường ống Lô B – Ô Môn",
+   "asset_type": "Pipeline system",
+   "basin": "Malay–Thổ Chu",
+   "gas_supply_region": "Tây Nam Bộ",
+   "operator": "PVN/PV GAS (theo hồ sơ dự án)",
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": "Under construction",
+   "source_url": "https://theinvestor.vn/12-bln-block-b-o-mon-gas-pipeline-project-due-to-come-on-stream-in-2027-d10468.html",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "terminal_thi_vai",
+   "asset_name": "LNG Thị Vải",
+   "asset_type": "LNG terminal",
+   "basin": null,
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": "PV GAS",
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": "Operating",
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  },
+  {
+   "asset_id": "terminal_cai_mep",
+   "asset_name": "LNG Cái Mép",
+   "asset_type": "LNG terminal",
+   "basin": null,
+   "gas_supply_region": "Đông Nam Bộ",
+   "operator": null,
+   "ownership": null,
+   "first_production_date": null,
+   "operating_status": null,
+   "source_url": "https://www.pvgas.com.vn/",
+   "aliases": [],
+   "goget_id": null,
+   "master_status": "seed_chua_doi_chieu_goget"
+  }
+ ],
+ "notes": [
+  "asset_id dùng chung cho mọi dataset gas-supply.",
+  "Trường để null = chưa xác minh từ nguồn; không điền suy đoán.",
+  "GOGET dùng làm master tài sản, không làm sản lượng tháng; file GOGET cần tải thủ công qua form (download-data)."
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "source_name": "UN Comtrade (Việt Nam nhập khẩu HS 271111)",
+ "source_url": "https://comtradeplus.un.org/",
+ "dataset": "lng_imports_monthly, lng_imports_by_origin",
+ "expected_frequency": "monthly",
+ "historical_start_date": "201611",
+ "latest_observation_date": "202307",
+ "last_successful_retrieval": "2026-12-06T11:56:52+00:00",
+ "typical_publication_lag": "Không xác định: API không cung cấp ngày công bố; VN có trong Comtrade tới 202312",
+ "coverage": "8 kỳ tháng có LNG; VN không có dữ liệu Comtrade theo tháng từ 2023-08 và theo năm từ 2024 tại thời điểm kiểm tra",
+ "access_method": "Tự động (API preview công khai, không khóa, ~1 gọi/3,5 giây)",
+ "license_status": "Công khai (điều khoản UN Comtrade)",
+ "mirror": {
+  "source_name": "UN Comtrade mirror (đối tác xuất khẩu HS 271111 sang VN)",
+  "dataset": "lng_mirror_exports",
+  "expected_frequency": "monthly",
+  "historical_start_date": "2023-07",
+  "latest_observation_date": "2026-09",
+  "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+  "typical_publication_lag": "Không xác định (API không trả ngày công bố)",
+  "coverage": "9 kỳ tháng; reporter: Indonesia, Malaysia",
+  "access_method": "Tự động (API preview công khai)",
+  "license_status": "Công khai"
+ }
+}

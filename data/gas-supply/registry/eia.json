@@ -1,0 +1,13 @@
+{
+ "source_name": "EIA – U.S. LNG Exports to Vietnam",
+ "source_url": "https://www.eia.gov/dnav/ng/ng_move_poe2_dcu_nus-nvm_m.htm",
+ "dataset": "lng_mirror_exports",
+ "expected_frequency": "monthly",
+ "historical_start_date": "2026-09",
+ "latest_observation_date": "2026-09",
+ "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+ "typical_publication_lag": "Trang ghi Release Date 30/11/2026 cho kỳ 2026-09 (~2 tháng); chỉ một lần quan sát nên chưa đủ để kết luận",
+ "coverage": "1 tháng; chuỗi EIA chỉ có dữ liệu từ 2026-09",
+ "access_method": "Tự động (xls công khai)",
+ "license_status": "Công khai (US Gov)"
+}

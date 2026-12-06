@@ -1,0 +1,13 @@
+{
+ "source_name": "ABS – Merchandise Exports by SITC, Country (MERCH_EXP)",
+ "source_url": "https://www.abs.gov.au/",
+ "dataset": "lng_mirror_exports",
+ "expected_frequency": "monthly",
+ "historical_start_date": "2026-02",
+ "latest_observation_date": "2026-02",
+ "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+ "typical_publication_lag": null,
+ "coverage": "1 tháng; SITC 343 (không phải HS 271111), chỉ giá trị AUD",
+ "access_method": "Tự động (SDMX API công khai)",
+ "license_status": "Công khai (CC BY 4.0)"
+}

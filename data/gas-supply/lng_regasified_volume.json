@@ -1,0 +1,34 @@
+{
+ "dataset": "lng_regasified_volume",
+ "generated_at": "2026-12-06T11:57:07Z",
+ "observations": [
+  {
+   "series_id": "lng_regas_se_region",
+   "asset_id": "terminal_thi_vai",
+   "metric_id": "lng_regasified_volume",
+   "observation_date": "2025-05-31",
+   "period_start": "2025-01-01",
+   "period_end": "2025-05-31",
+   "original_fiscal_period": null,
+   "frequency": "ytd",
+   "value": 150,
+   "original_value": 150,
+   "unit": "million Sm3",
+   "original_unit": "triệu Sm3",
+   "measurement_basis": "regasified_lng_consumed_by_southeast_region",
+   "scope": "Đông Nam Bộ (PV GAS báo cáo Bộ Công Thương)",
+   "data_status": "Reported actual",
+   "source_id": "pvgas_press",
+   "source_url": "https://znews.vn/pv-gas-kien-nghi-uu-tien-khi-noi-dia-thuc-day-tieu-thu-lng-tai-hoa-post1564439.html",
+   "source_document": "znews.vn 28/06/2025 (PV GAS làm việc với Bộ Công Thương)",
+   "source_page": null,
+   "publication_date": "2025-06-28",
+   "retrieved_at": "2026-12-06",
+   "revision_id": "r1",
+   "event_id": "regas_se_5m_2025",
+   "total_se_region_consumption_mm3sm3": 1199,
+   "note": "5 tháng đầu 2025 khu vực Đông Nam Bộ tiêu thụ 1.199 triệu Sm3 (gồm 150 triệu Sm3 LNG tái hóa). Số lũy kế 5 tháng, không phải từng tháng."
+  }
+ ],
+ "notes": "Chỉ 1 điểm LNG tái hóa công khai xác minh được (5T/2025, lũy kế). PV GAS nêu \"LNG tái hóa tăng trên 10%\" năm 2025 không kèm số. Số \"gần 400 triệu m3 tái hóa 6T/2025\" chỉ thấy ở một bản tóm tắt tìm kiếm, không tải lại được nên KHÔNG dùng. Không có số theo tháng/quý công khai; cần báo cáo PV GAS quý/năm hoặc Petrovietnam để mở rộng (bán tự động)."
+}
