@@ -87,10 +87,22 @@ def query(portid, since):
     return rows
 
 
+def compact(o):
+    """Số nguyên dạng float (28197.0, 0.0) -> int để file JS ngắn hơn ~2 ký tự/ô; giá trị đọc trong JS không đổi."""
+    if isinstance(o, float):
+        return int(o) if o.is_integer() and abs(o) < 1e15 else o
+    if isinstance(o, list):
+        return [compact(x) for x in o]
+    if isinstance(o, dict):
+        return {k: compact(v) for k, v in o.items()}
+    return o
+
+
 def main():
+    build_only = '--build-only' in sys.argv   # không gọi mạng: dựng lại data/geo-ports.js từ data/raw/public/portwatch-ports.json (geo-ports.json)
     old = json.loads(RAW.read_text(encoding='utf-8')) if RAW.exists() else {}
     stored, errors = dict(old.get('ports') or {}), {}
-    for key, (pid, name, country, group) in PORTS.items():
+    for key, (pid, name, country, group) in ([] if build_only else PORTS.items()):
         have = (stored.get(key) or {}).get('rows') or {}
         since = SINCE if not have else (dt.date.fromisoformat(max(have)) - dt.timedelta(days=OVERLAP_DAYS)).isoformat()
         fresh = None
@@ -111,8 +123,9 @@ def main():
         print('geo ports: every query failed', errors, file=sys.stderr)
         return 1
     RAW.parent.mkdir(parents=True, exist_ok=True)
-    RAW.write_text(json.dumps({'checked': dt.date.today().isoformat(), 'ports': stored, 'errors': errors},
-                              ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+    if not build_only:
+        RAW.write_text(json.dumps({'checked': dt.date.today().isoformat(), 'ports': stored, 'errors': errors},
+                                  ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
     ports, asof = {}, ''
     for key, (pid, name, country, group) in PORTS.items():
         rows = (stored.get(key) or {}).get('rows')
@@ -133,7 +146,7 @@ def main():
             'unit': {'portcalls_tanker': 'lượt tàu dầu/ngày', 'import_tanker': 'tấn (ước tính)',
                      'export_tanker': 'tấn (ước tính)', 'portcalls': 'lượt tàu/ngày'},
             'missing_in_portwatch': ['Mina Abdullah', 'Mina Al Fahal'], 'errors': errors}
-    OUT.write_text('window.GEO_PORTS=' + json.dumps({'meta': meta, 'ports': ports}, ensure_ascii=False, separators=(',', ':')) + ';\n',
+    OUT.write_text('window.GEO_PORTS=' + json.dumps(compact({'meta': meta, 'ports': ports}), ensure_ascii=False, separators=(',', ':')) + ';\n',
                    encoding='utf-8')
     for key, p in ports.items():
         print(key, p['name'], p['n'], p['start'], 'ERR ' + errors[key] if key in errors else '', 'EMPTY' if p['no_tanker_signal'] else '')

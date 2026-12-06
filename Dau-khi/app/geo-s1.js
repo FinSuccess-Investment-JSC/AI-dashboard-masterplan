@@ -29,6 +29,41 @@ function csvBtn(card, rowsFn, name) {
   card.tools.prepend(b);
 }
 
+/* ---------- Daily Vessel Crossings (cột chồng theo loại tàu + đường tổng) · dùng chung s1/s2 ---------- */
+/* PortWatch không có chiều đi/về nên chồng theo loại tàu có thật; "Khác" = max(n_total − Σ5 loại, 0); null để trống. Dựng lười khi thẻ gần vào màn hình. */
+const XT = [['n_tanker', 'Tanker', '#D98E04'], ['n_container', 'Container', '#2F6FDE'], ['n_dry_bulk', 'Dry bulk', '#8C7B6B'], ['n_general_cargo', 'General cargo', '#59C5C8'], ['n_roro', 'Ro-Ro', '#861C52']];
+const xCache = new WeakMap();
+function xData(p) {
+  let r = xCache.get(p); if (r) return r;
+  const f = p.f, n = Array.isArray(f.n_total) ? f.n_total.length : 0, comps = XT.filter(([k]) => Array.isArray(f[k]) && f[k].filter(isNum).length >= 60);
+  const dates = Array.from({length: n}, (_, i) => new Date(Date.parse(p.start + 'T00:00:00Z') + i * 86400000).toISOString().slice(0, 10));
+  const other = f.n_total.map((t, i) => { if (!isNum(t)) return null; let s = 0; comps.forEach(([k]) => { if (isNum(f[k][i])) s += f[k][i]; }); return Math.max(t - s, 0); });
+  r = {dates, comps, other, hasOther: other.some(v => v > 0)}; xCache.set(p, r); return r;
+}
+G.crossings = function (ctx, host, live, key, o = {}) {
+  const {data, util, ui, charts, state} = ctx, p = data.choke && data.choke.points && data.choke.points[key]; if (!p || !p.f || !Array.isArray(p.f.n_total)) return null;
+  const X = xData(p); if (!X.comps.length) return null;
+  const meta = data.choke.meta || {}, num = util.num, dark = isDark();
+  const lastI = (() => { for (let i = p.f.n_total.length - 1; i >= 0; i--) if (isNum(p.f.n_total[i])) return i; return -1; })(); if (lastI < 0) return null;
+  const asOf = X.dates[lastI], unit = state.freq === 'D' ? 'lượt/ngày' : 'lượt/kỳ';
+  const card = ui.card(o.title || 'Hormuz — Daily Vessel Crossings (by vessel type)', `${unit} · cột chồng theo loại tàu (không có chiều đi/về trong PortWatch), đường đen = tổng tất cả loại · bấm chú giải để ẩn/hiện`,
+    {source: 'IMF PortWatch (AIS)', url: meta.url, asOf, status: meta.stale ? 'stale' : 'estimate'}, {span: o.span || 12});
+  host.append(card.el);
+  const build = () => {
+    const names = [...X.comps.map(c => c[1]), ...(X.hasOther ? ['Khác'] : []), 'Tổng'];
+    const v = util.view(X.dates, [...X.comps.map(([k]) => p.f[k]), ...(X.hasOther ? [X.other] : []), p.f.n_total], {range: state.range, freq: state.freq, ma: state.ma}, 'sum', {daily: true});
+    const f = x => num(x, 0) + (state.freq === 'D' ? ' lượt/ngày' : ' lượt'), vals = v.values, nS = names.length;
+    const series = [...X.comps.map((c, i) => ({key: c[0], label: c[1], data: vals[i], type: 'bar', color: c[2], format: f})),
+      ...(X.hasOther ? [{key: 'other', label: 'Khác', data: vals[X.comps.length], type: 'bar', color: '#B8BECC', format: f}] : []),
+      {key: 'total', label: 'Tổng', data: vals[nS - 1], type: 'line', color: dark ? '#F3F4F8' : '#0B0B0F', width: 1.8, format: f}];
+    return charts.stacked(card.body, {id: o.id || ('geo-cross-' + key), labels: v.labels, freq: state.freq, height: o.height || 300, group: 'geo-cross-' + key, sync: false, format: x => num(x, 0), yTitle: 'Vessel Count', series});
+  };
+  let ch = null, io = null; const go = () => { if (io) { io.disconnect(); io = null; } if (!ch) { try { ch = build(); } catch (e) { console.error('[geo-cross]', e); } } };
+  if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, {rootMargin: '400px'}); io.observe(card.el); (window.requestIdleCallback || setTimeout)(() => setTimeout(go, 600)); } else go();
+  live.push({destroy() { if (io) io.disconnect(); io = null; if (ch) ch.destroy(); ch = null; }});
+  return card;
+};
+
 G.register('s1', (root, ctx) => {
   const {data, util, ui, charts, colors, state} = ctx;
   const D = util.date, fmt = util.fmt, num = util.num, signed = util.signed, dmy = util.fmtDate;
@@ -52,7 +87,11 @@ G.register('s1', (root, ctx) => {
     const r = {key, p, dates, A, B}; calcCache.set(ck, r); if (calcCache.size > 80) calcCache.delete(calcCache.keys().next().value); return r;
   }
   const sm = (arr, n) => n > 1 ? util.ma(arr, n, 0.6) : arr;
-  function idx(key, n) { const c = calc(key), a = sm(c.A, n), b = sm(c.B, n); return {...c, An: a, Bn: b, I: util.index(a, b)}; }
+  function idx(key, n) {
+    const c = calc(key); c.ix = c.ix || {};
+    if (!c.ix[n]) { const a = sm(c.A, n), b = sm(c.B, n); c.ix[n] = {...c, An: a, Bn: b, I: util.index(a, b)}; }
+    return c.ix[n];
+  }
   const lastIdx = arr => { for (let i = arr.length - 1; i >= 0; i--) if (isNum(arr[i])) return i; return -1; };
   const pctChg = (a, b) => isNum(a) && isNum(b) && b > 0 ? (a / b - 1) * 100 : null;
   const sparkSvg = (vals, color) => {
@@ -131,17 +170,9 @@ G.register('s1', (root, ctx) => {
     sc.insertAdjacentHTML('beforeend', '<span>lượt tanker/ngày (MA7)</span>');
   }
 
-  /* ---------- 1.3 Heatmap ---------- */
-  function heatCard() {
-    const ks = majors(); if (!ks.length) return;
-    const card = ui.card('Chokepoint Transit Heatmap', 'Transit Index tanker (baseline = 100; đỏ < 100, xanh > 100, xám = thiếu dữ liệu) · tần suất và MA theo bộ lọc chung', portSrc(globalAsof()), {span: 12, csv: false});
-    root.append(card.el);
-    const n = NGAY[state.ma] || 1, st = {range: state.range, freq: state.freq, ma: 'raw'};
-    const views = ks.map(k => { const c = idx(k, n); return {c, v: util.view(c.dates, c.I, st, 'mean')}; });
-    const labels = views[0].v.labels, mt = labels.map(l => state.freq === 'D' ? dmy(l).slice(0, 6) + l.slice(2, 4) : fmt.period(l, state.freq));
-    const vals = views.map(x => x.v.values.map(v => isNum(v) ? v - 100 : null));
-    csvBtn(card, () => [['chokepoint', 'period_start', 'transit_index'], ...ks.flatMap((k, i) => labels.map((l, j) => [k, l, isNum(vals[i][j]) ? vals[i][j] + 100 : null]))], 'geo-transit-heatmap');
-    live.push(charts.heatmap(card.body, {id: 'geo-s1-heat', rows: ks.map(k => CH().points[k].vi), cols: mt, values: vals, mode: 'div', min: -100, max: 100, format: v => num(v + 100, 0), unit: '(index)', labelW: 190}));
+  /* ---------- 1.3 Daily vessel crossings (small multiples 2×2) ---------- */
+  function crossCards() {
+    [['hormuz', 'Hormuz'], ['bab_el_mandeb', 'Bab el-Mandeb'], ['suez', 'Suez'], ['malacca', 'Malacca']].forEach(([k, n]) => { if (hasData(k)) G.crossings(ctx, root, live, k, {span: 6, height: 280, title: n + ' — Daily Vessel Crossings (by vessel type)', id: 'geo-s1-cross-' + k}); });
   }
 
   /* ---------- 1.4 Multi-line index ---------- */
@@ -221,7 +252,7 @@ G.register('s1', (root, ctx) => {
   /* ---------- dựng ---------- */
   function build() {
     if (!CH() || !CH().points || !keys().length) { const w = ui.el('div', 'gf-c12'); w.append(ui.note('chưa nạp được GEO_CHOKE (IMF PortWatch).')); root.append(w); return; }
-    kpis(); mapCard(); heatCard(); linesCard(); devCard(); shortfallCards(); eiaCard();
+    kpis(); mapCard(); crossCards(); linesCard(); devCard(); shortfallCards(); eiaCard();
   }
   function render() {
     while (live.length) { const x = live.pop(); try { x.destroy && x.destroy(); } catch (e) { /* bo qua */ } }

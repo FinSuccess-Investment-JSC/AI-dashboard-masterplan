@@ -70,6 +70,39 @@ def write_js(path, var, obj):
     path.write_text(f'window.{var} = ' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
 
 
+ISO = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def pack(o):
+    """Gọn file JS mà giữ nguyên hình dạng window.GEO_MARKET sau khi nạp (hợp đồng đọc của chart không đổi):
+    - số nguyên dạng float (5157.0) -> int;
+    - mảng dates ISO tăng dần -> dates_enc = [ngày đầu, [số ngày giữa các quan sát]]; prelude trong file tự dựng lại dates khi nạp."""
+    if isinstance(o, float):
+        return int(o) if o.is_integer() and abs(o) < 1e15 else o
+    if isinstance(o, list):
+        return [pack(x) for x in o]
+    if isinstance(o, dict):
+        out = {}
+        for k, v in o.items():
+            if k == 'dates' and isinstance(v, list) and len(v) > 1 and all(isinstance(x, str) and ISO.match(x) for x in v) and all(x < y for x, y in zip(v, v[1:])):
+                ds = [dt.date.fromisoformat(x) for x in v]
+                out['dates_enc'] = [v[0], [(y - x).days for x, y in zip(ds, ds[1:])]]
+            else:
+                out[k] = pack(v)
+        return out
+    return o
+
+
+PRELUDE = ("window.GEO_MARKET=(function(m){var P=function(s){return Date.UTC(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10))};"
+           "(function w(o){if(!o||typeof o!=='object')return;if(Array.isArray(o)){o.forEach(w);return}"
+           "if(o.dates_enc){var e=o.dates_enc,t=P(e[0]),d=e[1],r=[e[0]];for(var i=0;i<d.length;i++){t+=d[i]*864e5;r.push(new Date(t).toISOString().slice(0,10))}o.dates=r;delete o.dates_enc}"
+           "Object.keys(o).forEach(function(k){w(o[k])})})(m);return m})(")
+
+
+def write_market_js(path, obj):
+    path.write_text(PRELUDE + json.dumps(pack(obj), ensure_ascii=False, separators=(',', ':')) + ');' + chr(10), encoding='utf-8', newline=chr(10))
+
+
 def series(name, unit, source, source_url, freq, pairs, status, note=None, since=FIRST):
     """pairs: [(date, value)] -> series dict; lọc ngày >= since, bỏ trùng ngày (giữ lần cuối), bỏ None, sắp tăng dần."""
     d = {}
@@ -328,7 +361,7 @@ def main():
     ap.add_argument('--offline', action='store_true', help='không tải mạng, chỉ dùng file repo + cache')
     a = ap.parse_args()
     m = build_market(a.offline)
-    write_js(OUT_MARKET, 'GEO_MARKET', m)
+    write_market_js(OUT_MARKET, m)
     s = build_security(a.offline)
     write_js(OUT_SEC, 'GEO_SECURITY', s)
     for sec in ('prices', 'freight'):

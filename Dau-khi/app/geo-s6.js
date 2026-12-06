@@ -4,7 +4,30 @@
    Mỗi đơn vị/index một trục riêng; giá không bao giờ được đổi đơn vị khi nguồn không có tỷ giá. Không bình luận, không chú thích sự kiện. */
 (() => {
 'use strict';
+/* Hiệu năng (06/12/2026): chart dưới màn hình dựng lazy (khung có chiều cao ước lượng, dựng khi tới gần viewport, chia qua rAF),
+   chỉ dựng lại khi bộ lọc liên quan đến chart đó đổi, cache merge/diff/view theo (series, freq, range, ma). */
+const lazyHost = () => {
+  const queue = []; let raf = 0;
+  const run = it => { it.dirty = false; try { it.render(); } catch (e) { console.error('[geo-lazy]', e); } };
+  const pump = () => { raf = 0; const t0 = performance.now();
+    while (queue.length && performance.now() - t0 < 18) { const it = queue.shift(); it.q = false; if (it.dirty && it.near) run(it); }
+    if (queue.length) raf = requestAnimationFrame(pump); };
+  const enq = it => { if (!it.q) { it.q = true; queue.push(it); } if (!raf) raf = requestAnimationFrame(pump); };
+  const io = typeof IntersectionObserver === 'function' ? new IntersectionObserver(es => es.forEach(e => { const it = e.target.__lz; if (!it) return; it.near = e.isIntersecting; if (it.near && it.dirty) enq(it); }), {rootMargin: '500px 0px'}) : null;
+  const nearNow = el => { const r = el.getBoundingClientRect(); return r.height > 0 && r.top < innerHeight + 500 && r.bottom > -500; };
+  return {
+    add(it) { it.dirty = true; it.near = !io; it.el.__lz = it; if (it.body && it.est) it.body.style.minHeight = it.est + 'px'; if (io) io.observe(it.el); return it; },
+    first(items) { items.forEach(it => { if (it.dirty && (it.near = it.near || nearNow(it.el))) run(it); }); },
+    stale(it) { it.dirty = true; if (it.near) enq(it); },
+    flush() { if (queue.length) { if (raf) cancelAnimationFrame(raf); pump(); } },
+    now(it) { if (it.dirty) run(it); }
+  };
+};
+const uidOf = (() => { const w = new WeakMap(); let n = 0; return o => { let v = w.get(o); if (!v) w.set(o, v = ++n); return v; }; })();
 const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) => {
+  root.dataset.gfPerf = 'gaps';
+  if (window.Chart && !Chart.registry.plugins.get('gfS6Gaps')) Chart.register({id: 'gfS6Gaps', beforeUpdate(ch) { const cv = ch.canvas; if (!cv || !cv.closest('[data-gf-perf="gaps"]')) return; ch.data.datasets.forEach(d => { d.spanGaps = true; }); ch.options.normalized = true; }});
+  const lz = lazyHost();
   const {util, ui, charts, colors} = ctx, F = util.fmt, T = util.date, isNum = util.isNum, pal = colors.series, esc = ui.esc;
   const M = ctx.data.market || {}, CH = ctx.data.choke && ctx.data.choke.points, FL = ctx.data.flows && ctx.data.flows.wto;
   const P = M.prices || {}, FR = M.freight || {}, UN = M.unavailable || {};
@@ -12,16 +35,20 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
   const gp = k => ok(P[k]) ? P[k] : null, gf = k => ok(FR[k]) ? FR[k] : null;
   // Chuỗi dòng chảy: Hormuz tanker (PortWatch), WTO crude/LNG index → cùng dạng {name,unit,source,source_url,freq,dates,values,data_status}.
   const choke = (() => { const p = CH && CH.hormuz; if (!p || !p.f || !Array.isArray(p.f.n_tanker)) return null;
-    const arr = p.f.n_tanker; return {name: 'Hormuz · lượt tàu dầu qua eo (IMF PortWatch)', unit: 'lượt/ngày', source: 'IMF PortWatch', source_url: 'https://portwatch.imf.org/', freq: 'daily', data_status: 'estimate (AIS)', dates: arr.map((_, i) => T.addDays(p.start, i)), values: arr}; })();
+    const arr = p.f.n_tanker; let dts = null; return {name: 'Hormuz · lượt tàu dầu qua eo (IMF PortWatch)', unit: 'lượt/ngày', source: 'IMF PortWatch', source_url: 'https://portwatch.imf.org/', freq: 'daily', data_status: 'estimate (AIS)', get dates() { return dts || (dts = arr.map((_, i) => T.addDays(p.start, i))); }, values: arr}; })();
   const wto = k => { const o = FL && FL[k]; return o && ok(o) ? {name: 'Hormuz · ' + (k === 'lng' ? 'LNG' : 'dầu thô') + ' xuất đi (WTO/AXSMarine)', unit: 'index (2025 = 100)', source: 'WTO / AXSMarine', source_url: o.page_url || o.source_url, freq: 'daily', data_status: FL.data_status || 'estimate', dates: o.dates, values: o.values} : null; };
   const wtoC = wto('crude'), wtoL = wto('lng');
   const COL = {brent: pal[0], wti: pal[1], dubai: pal[3], jkm: pal[2], hh: pal[1], ttf: pal[4], b1: pal[0], b2: pal[3], b3: pal[2], flow: colors.crude, lng: colors.lng};
   const dtype = s => /unofficial|sparse|estimate|proxy/i.test(String(s || '')) ? 'estimate' : 'official';
 
   /* ---------- tiện ích dữ liệu ---------- */
-  const merge = list => { const set = new Set(); list.forEach(o => o.dates.forEach(d => set.add(d))); const dates = [...set].sort();
+  const merge0 = list => { const set = new Set(); list.forEach(o => o.dates.forEach(d => set.add(d))); const dates = [...set].sort();
     const cols = list.map(o => { const m = new Map(o.dates.map((d, i) => [d, o.values[i]])); return dates.map(d => isNum(m.get(d)) ? m.get(d) : null); }); return {dates, cols}; };
-  const diff = (a, b) => a.map((v, i) => isNum(v) && isNum(b[i]) ? v - b[i] : null);   // chỉ ngày có cả hai
+  const memoMap = (cap = 80) => { const m = new Map(); return (k, fn) => { let r = m.get(k); if (r === undefined) { if (m.size >= cap) m.clear(); r = fn(); m.set(k, r); } return r; }; };
+  const mMerge = memoMap(), mDiff = memoMap(), mView = memoMap(60);
+  const merge = list => mMerge(list.map(o => uidOf(o.dates) + ':' + uidOf(o.values)).join(','), () => merge0(list));
+  const diff = (a, b) => mDiff(uidOf(a) + '-' + uidOf(b), () => a.map((v, i) => isNum(v) && isNum(b[i]) ? v - b[i] : null));   // chỉ ngày có cả hai
+  const vw = (dates, cols, st, how, o) => mView([uidOf(dates), ...cols.map(uidOf), st.freq, st.range, st.ma, JSON.stringify(how), o && o.minCover].join('|'), () => util.view(dates, cols, st, how, o));
   const hasAny = a => a.some(isNum);
   const rebase = (cols, baseIdx) => cols.map(c => { let i = Math.max(baseIdx, 0); while (i < c.length && !isNum(c[i])) i++; const b = c[i]; return c.map((v, j) => isNum(v) && isNum(b) && b !== 0 && j >= i ? v / b * 100 : null); });
   const monthly = o => /month/i.test(o.freq || '');
@@ -32,13 +59,20 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
     const obs = defs.map(d => `${esc(d.label)} ${F.date(util.lastDate(d.ds.dates, d.ds.values))}`).join(' · ');
     const stats = [...new Set(defs.map(d => String(d.ds.data_status || 'chưa rõ')))].join(', '), worst = defs.some(d => dtype(d.ds.data_status) === 'estimate') ? 'estimate' : 'official';
     return `<span>Nguồn: ${links.join(', ')}</span><span>Quan sát cuối: ${obs}</span><span class="gf-st" data-status="${worst}">data_status: ${esc(stats)}</span>`; };
-  const mk = (kind, host, spec) => { const a = charts[kind](host, spec); if (a && a.chart && kind !== 'stacked') { const patch = () => { a.chart.data.datasets.forEach(d => { d.spanGaps = true; }); a.chart.update('none'); }; patch(); const u = a.update; a.update = n => { u(n); patch(); }; } return a; };
+  const mk = (kind, host, spec) => charts[kind](host, spec);
   const csvOf = (name, rows) => { const q = v => v == null ? '' : /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v); const blob = new Blob(['﻿' + rows.map(r => r.map(q).join(',')).join('\n')], {type: 'text/csv;charset=utf-8'}); const a = ui.el('a'); a.href = URL.createObjectURL(blob); a.download = name + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
 
-  const items = []; let apis = [];
-  const add = (title, unit, span, build, o) => { const c = ui.card(title, unit, null, {span, ...(o || {})}); root.append(c.el); items.push({c, build}); return c; };
-  const redraw = () => { apis.forEach(a => { try { a && a.destroy && a.destroy(); } catch (e) { /* bo qua */ } }); apis = [];
-    items.forEach(it => { it.c.body.replaceChildren(); it.c.el.hidden = false; const r = it.build(it.c); if (r === false) it.c.el.hidden = true; else if (r) (Array.isArray(r) ? r : [r]).forEach(a => apis.push(a)); }); };
+  const items = [];
+  const gsig = () => ST().freq + '|' + ST().range + '|' + ST().ma;
+  const add = (title, unit, span, build, o) => { const {est, ...co} = o || {}; const c = ui.card(title, unit, null, {span, ...co}); root.append(c.el);
+    const it = {el: c.el, body: c.body, est: est || 310, local: 0, sig: null, apis: [], sigNow: () => gsig() + '|' + it.local,
+      render() { it.apis.forEach(a => { try { a && a.destroy && a.destroy(); } catch (e) { /* bo qua */ } }); it.apis = [];
+        c.body.replaceChildren(); c.el.hidden = false; c.body.style.minHeight = ''; it.sig = it.sigNow();
+        const r = build(c); if (r === false) c.el.hidden = true; else if (r) it.apis = Array.isArray(r) ? r : [r]; }};
+    c.el.addEventListener('click', e => { if (e.target.closest('.gf-tools')) lz.now(it); }, true);   // CSV/PNG khi chart chưa dựng
+    c.redo = () => { it.local++; lz.stale(it); lz.flush(); };
+    items.push(lz.add(it)); return c; };
+  const refresh = () => { items.forEach(it => { if (it.sig !== it.sigNow()) lz.stale(it); }); lz.flush(); };
   const empty = (c, m) => { c.body.append(ui.note(m || 'không có quan sát trong khoảng đã chọn.')); return null; };
 
   // Dựng chart thời gian từ các định nghĩa series. defs: [{key,label,ds,data?,color,yAxis,dash}] ; data (nếu có) căn theo dates đã merge.
@@ -47,7 +81,7 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
     const m = o.merged || merge(ds), cols = defs.map((d, i) => d.data || m.cols[i]);
     if (allSparse || allMonthly) st.ma = 'raw';
     if (allMonthly && (st.freq === 'D' || st.freq === 'W')) st.freq = 'M';
-    const v = util.view(m.dates, cols, st, o.how || 'last');
+    const v = vw(m.dates, cols, st, o.how || 'last');
     if (!v.labels.length || !v.values.some(hasAny)) return empty(c);
     c.chartId = id; c.setFooter(srcFoot(o.foot || defs.filter(d => d.ds).map(d => ({ds: d.ds, label: d.label}))));
     return mk(kind, c.body, {id, labels: v.labels, freq: st.freq, format: o.format || (x => F.num(x, 2)), yTitle: o.yTitle, zero: o.zero, group: o.group || id, sync: o.sync, legend: o.legend,
@@ -73,18 +107,18 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
   const jkm = gp('lng_jkm'), hh = gp('henry_hub'), ttf = gp('ttf_front_futures');
   let gasMode = 'raw';
   if (jkm || hh) add('Giá khí và LNG: JKM, TTF, Henry Hub', gasMode === 'raw' ? 'USD/MMBtu' : 'Index (ngày cơ sở = 100)', 6, c => {
-    const bar = ui.el('div', 'gf-ctl'); [['raw', 'Giá gốc USD/MMBtu'], ['idx', 'Index = 100']].forEach(([k, t]) => { const b = ui.el('button', 'gf-chip', t); b.type = 'button'; b.setAttribute('aria-pressed', String(gasMode === k)); b.addEventListener('click', () => { gasMode = k; redraw(); }); bar.append(b); });
+    const bar = ui.el('div', 'gf-ctl'); [['raw', 'Giá gốc USD/MMBtu'], ['idx', 'Index = 100']].forEach(([k, t]) => { const b = ui.el('button', 'gf-chip', t); b.type = 'button'; b.setAttribute('aria-pressed', String(gasMode === k)); b.addEventListener('click', () => { gasMode = k; c.redo(); }); bar.append(b); });
     const unit = c.el.querySelector('.gf-card-unit'); if (unit) unit.textContent = gasMode === 'raw' ? 'USD/MMBtu' : 'Index (ngày cơ sở chung = 100)';
     c.body.append(bar);
     const defs = [[jkm, 'JKM (front month)', COL.jkm, 'jkm'], [hh, 'Henry Hub (EIA)', COL.hh, 'hh'], ...(gasMode === 'idx' ? [[ttf, 'TTF (front, EUR/MWh)', COL.ttf, 'ttf']] : [])].filter(x => x[0]);
     if (gasMode === 'raw' && ttf) bar.append(ui.el('span', '', 'TTF niêm yết EUR/MWh, nguồn không có tỷ giá để đổi USD/MMBtu: xem ở chế độ Index = 100.'));
     if (gasMode === 'raw') return timeChart(c, 'geo-s6-5-gas', 'line', defs.map(x => ({key: x[3], label: x[1], ds: x[0], color: x[2]})), {yTitle: 'USD/MMBtu'});
-    const m = merge(defs.map(x => x[0])), st = ST(), v = util.view(m.dates, m.cols, st, 'last');
+    const m = merge(defs.map(x => x[0])), st = ST(), v = vw(m.dates, m.cols, st, 'last');
     if (!v.labels.length) return empty(c);
     let bi = v.labels.findIndex((_, i) => v.values.every(col => isNum(col[i]))); if (bi < 0) bi = 0;
     const rb = rebase(v.values, bi); c.chartId = 'geo-s6-5-gas-index'; c.setFooter(srcFoot(defs.map(x => ({ds: x[0], label: x[1]}))));
     return mk('line', c.body, {id: 'geo-s6-5-gas-index', labels: v.labels, freq: st.freq, format: x => F.num(x, 1), yTitle: 'Index (' + F.date(v.labels[bi]) + ' = 100)', group: 'gf-s6-gas', series: defs.map((x, i) => ({key: x[3], label: x[1], data: rb[i], color: x[2]}))});
-  });
+}, {est: 350});
   /* 6.6 spread khí */
   if (jkm && hh) add('Chênh lệch giá LNG châu Á − Mỹ (JKM − Henry Hub)', 'USD/MMBtu · cùng đơn vị, giao ngay/front month', 6, c => { const m = merge([jkm, hh]);
     return timeChart(c, 'geo-s6-6a-gas-spread', 'line', [{key: 'jh', label: 'JKM − Henry Hub', ds: jkm, data: diff(m.cols[0], m.cols[1]), color: pal[2]}], {merged: m, yTitle: 'USD/MMBtu', legend: false, foot: [{ds: jkm, label: 'JKM'}, {ds: hh, label: 'Henry Hub'}]}); });
@@ -109,17 +143,17 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
   const sel = new Set(['brent', 'jkm', 'bdti', 'hormuz'].filter(k => CAND.some(x => x[0] === k))); let baseDate = '';
   if (CAND.length > 1) add('Cross-asset monitor: các chuỗi chuẩn hóa về ngày cơ sở = 100', 'Index (ngày cơ sở = 100)', 12, c => {
     const bar = ui.el('div', 'gf-ctl'); CAND.forEach(x => { const b = ui.el('button', 'gf-chip', `<i style="--c:${x[3]}"></i>${esc(x[1])}`); b.type = 'button'; b.setAttribute('aria-pressed', String(sel.has(x[0])));
-      b.addEventListener('click', () => { sel.has(x[0]) ? sel.delete(x[0]) : sel.add(x[0]); redraw(); }); bar.append(b); });
+      b.addEventListener('click', () => { sel.has(x[0]) ? sel.delete(x[0]) : sel.add(x[0]); c.redo(); }); bar.append(b); });
     const lab = ui.el('label', '', 'Ngày cơ sở '), inp = ui.el('input'); inp.type = 'date'; inp.value = baseDate; lab.append(inp); bar.append(lab);
-    inp.addEventListener('change', () => { baseDate = inp.value; redraw(); }); c.body.append(bar);
+    inp.addEventListener('change', () => { baseDate = inp.value; c.redo(); }); c.body.append(bar);
     const defs = CAND.filter(x => sel.has(x[0])); if (!defs.length) return empty(c, 'chọn ít nhất một chuỗi.');
-    const m = merge(defs.map(x => x[2])), st = {...ST()}, v = util.view(m.dates, m.cols, st, defs.map(x => /flow|Hormuz|Transit/.test(x[1]) ? 'mean' : 'last'));
+    const m = merge(defs.map(x => x[2])), st = {...ST()}, v = vw(m.dates, m.cols, st, defs.map(x => /flow|Hormuz|Transit/.test(x[1]) ? 'mean' : 'last'));
     if (!v.labels.length || !v.values.some(hasAny)) return empty(c);
     let bi = baseDate ? v.labels.findIndex(l => l >= baseDate) : 0; if (bi < 0) bi = 0;
     const rb = rebase(v.values, bi); c.chartId = 'geo-s6-10-cross'; c.setFooter(srcFoot(defs.map(x => ({ds: x[2], label: x[1]}))));
     return mk('line', c.body, {id: 'geo-s6-10-cross', labels: v.labels, freq: st.freq, format: x => F.num(x, 1), yTitle: 'Index (' + F.date(v.labels[bi]) + ' = 100)', group: 'gf-s6-cross', sync: false, tall: true,
       series: defs.map((x, i) => ({key: x[0], label: x[1], data: rb[i], color: x[3]}))});
-  });
+}, {est: 540});
 
   /* 6.11 small multiples: dòng chảy vật lý vs giá năng lượng, đồng bộ crosshair */
   const PANELS = [['Hormuz · dòng dầu thô xuất đi', 'index (2025 = 100)', wtoC, colors.crude, 'mean'], ['Brent giao ngay', 'USD/thùng', brent, pal[0], 'last'], ['Cước tàu dầu thô BDTI', 'điểm', bdti, pal[4], 'last'],
@@ -127,7 +161,7 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
   if (PANELS.length > 1) {
     const c = add('Dòng chảy vật lý và giá năng lượng', 'mỗi panel một đơn vị · đồng bộ crosshair theo thời gian', 12, c => {
       const host = ui.el('div', 'gf-multi'); c.body.append(host);
-      const m = merge(PANELS.map(p => p[2])), st = ST(), v = util.view(m.dates, m.cols, st, PANELS.map(p => p[4]));
+      const m = merge(PANELS.map(p => p[2])), st = ST(), v = vw(m.dates, m.cols, st, PANELS.map(p => p[4]));
       if (!v.labels.length) return empty(c);
       const use = PANELS.map((p, i) => i).filter(i => hasAny(v.values[i])); if (!use.length) return empty(c);
       const out = [];
@@ -137,12 +171,12 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
       c.setFooter(srcFoot(use.map(i => ({ds: PANELS[i][2], label: PANELS[i][0]}))));
       csvBtn.onclick = () => csvOf('geo-s6-11-physical-vs-price', [['date', ...use.map(i => PANELS[i][0] + ' (' + PANELS[i][1] + ')')], ...v.labels.map((l, k) => [l, ...use.map(i => v.values[i][k])])]);
       return out;
-    }, {csv: false});
+    }, {csv: false, est: 940});
     var csvBtn = ui.el('button', '', 'CSV'); csvBtn.type = 'button'; csvBtn.title = 'Tải dữ liệu CSV'; c.tools.prepend(csvBtn);
   }
   if (hidden.length) { const w = ui.el('div', 'gf-c12 gf-miss'); w.append(ui.note(hidden.join(' — '))); root.append(w); }
   if (!items.length) { const w = ui.el('div', 'gf-c12'); w.append(ui.note(hidden.join(' — ') || 'chưa có dữ liệu giá và cước (GEO_MARKET).')); root.append(w); return; }
-  redraw(); ctx.on('change', redraw);
+  lz.first(items); ctx.on('change', refresh);
 });
 if (window.GeoFlows) reg(); else document.addEventListener('DOMContentLoaded', reg);
 })();

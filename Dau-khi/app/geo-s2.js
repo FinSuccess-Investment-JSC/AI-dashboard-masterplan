@@ -175,14 +175,17 @@ G.register('s2', (root, ctx) => {
       series: [{key: 'pt', label: 'DWT/lượt', data: v2.values, color: '#2B8E91', width: 2}]}));
   }
 
-  /* ---------- 2.9 Composition ---------- */
+  /* ---------- 2.9 Daily vessel crossings (cột chồng theo loại tàu + đường tổng; tuyệt đối / 100%) ---------- */
   function compCard(R) {
+    const pct = L.comp === 'pct', cs = ctx.state;
+    if (!pct) { const c = G.crossings && G.crossings(ctx, root, live, R.key, {span: 12, height: 320, title: `${R.name} — Daily Vessel Crossings (by vessel type)`, id: 'geo-s2-comp'});
+      if (c) { const bar = el('div', 'gfs-ctl'); bar.append(seg([['abs', 'Tuyệt đối'], ['pct', '100%']], L.comp, k => { L.comp = k; rerender(); })); c.body.prepend(bar); return; } }
     const comps = COMP.filter(([f]) => Array.isArray(R.p.f[f]) && R.p.f[f].filter(isNum).length >= 60); if (comps.length < 2) return;
-    const pct = L.comp === 'pct', v = view(R, comps.map(([f]) => R.p.f[f]), 'mean', {range: state.range, freq: state.freq, ma: state.ma});
-    let vals = v.values; if (pct) vals = vals.map((arr, k) => arr.map((x, i) => { const t = vals.reduce((s, a) => s + (isNum(a[i]) ? a[i] : 0), 0); return isNum(x) && t > 0 ? x / t * 100 : null; }));
-    const c = newCard(`Vessel Traffic Composition · ${R.name}`, pct ? '% tổng lượt tàu (5 loại tàu)' : `${unitDay()} · xếp chồng theo loại tàu`, R, 6);
+    const v = view(R, comps.map(([f]) => R.p.f[f]), 'mean', {range: cs.range, freq: cs.freq, ma: cs.ma});
+    const vals = v.values.map(arr => arr.map((x, i) => { const t = v.values.reduce((s, a) => s + (isNum(a[i]) ? a[i] : 0), 0); return isNum(x) && t > 0 ? x / t * 100 : null; }));
+    const c = newCard(`Vessel Traffic Composition · ${R.name}`, '% tổng lượt tàu (5 loại tàu)', R, 12);
     ctl(c, seg([['abs', 'Tuyệt đối'], ['pct', '100%']], L.comp, k => { L.comp = k; rerender(); }));
-    add(charts.area(c.body, {id: 'geo-s2-comp', labels: v.labels, freq: state.freq, stacked: true, group: 'geo-s2-m', format: x => num(x, pct ? 0 : 1) + (pct ? '%' : ''), yTitle: pct ? '%' : 'lượt/ngày', min: pct ? 0 : undefined, max: pct ? 100 : undefined,
+    add(charts.area(c.body, {id: 'geo-s2-comp', labels: v.labels, freq: state.freq, stacked: true, group: 'geo-s2-m', format: x => num(x, 0) + '%', yTitle: '%', min: 0, max: 100,
       series: comps.map(([f, t, col], i) => ({key: f, label: t, data: vals[i], color: col, width: 1, fill: true}))}));
   }
 

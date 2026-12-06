@@ -75,7 +75,38 @@ const index = (actual, base) => Array.isArray(actual)
   : (isNum(actual) && isNum(base) && base !== 0 ? actual / base * 100 : null);
 // Baseline căn theo dates. mode: 'avg' | 'median' (cùng ngày lịch các năm khác, ±window ngày, bỏ excludedYears) | 'prev' (năm trước)
 // | 'trailing' (days ngày liền trước) | 'fixed' (trung bình from..to, hằng số). opts: {excludedYears, fromYear, toYear, window=3, minYears=1, days=90, minCover=.6, from, to}
+const BCACHE = new WeakMap();   // dates -> WeakMap(series -> Map(khoa tham so -> ket qua))
+// Duong nhanh cho chuoi ngay lien tiep: tra theo chi so mang thay vi Map + addDays(chuoi). Cung thu tu cong nen ket qua giong het.
+function denseTimes(dates) {
+  const n = dates.length; if (!n) return null; const t0 = d2t(dates[0]); if (!isFinite(t0)) return null;
+  for (let i = 1; i < n; i++) if (d2t(dates[i]) !== t0 + i * DAY) return null;
+  return t0;
+}
+function baselineFast(series, dates, mode, o, t0) {
+  const n = dates.length, w = o.window ?? 3, ex = new Set((o.excludedYears || []).map(Number)), yrs = [...new Set(dates.map(yearOf))];
+  const leap = y => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+  const yearValAt = ib => { let s = 0, c = 0; for (let k = -w; k <= w; k++) { const j = ib + k; if (j < 0 || j >= n) continue; const v = series[j]; if (typeof v === 'number' && isFinite(v)) { s += v; c++; } } return c ? s / c : null; };
+  const ibOf = (md, y) => { const m = md[0]; let dd = md[1]; if (m === 2 && dd === 29 && !leap(y)) dd = 28; return Math.round((Date.UTC(y, m - 1, dd) - t0) / DAY); };
+  const mds = dates.map(d => [+d.slice(5, 7), +d.slice(8, 10)]);
+  if (mode === 'trailing') { const nn = o.days || 90, mc = o.minCover ?? 0.6; return dates.map((d, i) => { let s = 0, c = 0; for (let k = 1; k <= nn; k++) { const j = i - k; if (j < 0) break; const v = series[j]; if (typeof v === 'number' && isFinite(v)) { s += v; c++; } } return c / nn >= mc ? s / c : null; }); }
+  if (mode === 'prev') return dates.map((d, i) => yearValAt(ibOf(mds[i], yearOf(d) - 1)));
+  const agg = mode === 'median' ? median : mean, minY = o.minYears ?? 1;
+  return dates.map((d, i) => {
+    const y0 = yearOf(d), vals = [];
+    for (const y of yrs) { if (y === y0 || ex.has(y) || (o.fromYear && y < o.fromYear) || (o.toYear && y > o.toYear)) continue; const v = yearValAt(ibOf(mds[i], y)); if (v != null) vals.push(v); }
+    return vals.length >= minY ? agg(vals) : null;
+  });
+}
 function baseline(series, dates, mode = 'avg', o = {}) {
+  if (!Array.isArray(series) || !Array.isArray(dates)) return baselineSlow(series, dates, mode, o);
+  let byS = BCACHE.get(dates); if (!byS) BCACHE.set(dates, byS = new WeakMap());
+  let mp = byS.get(series); if (!mp) byS.set(series, mp = new Map());
+  const key = mode + '|' + JSON.stringify(o), hit = mp.get(key); if (hit && hit.len === series.length) return hit.v.slice();
+  const t0 = mode === 'fixed' ? null : denseTimes(dates);
+  const v = t0 != null ? baselineFast(series, dates, mode, o, t0) : baselineSlow(series, dates, mode, o);
+  mp.set(key, {len: series.length, v}); return v.slice();
+}
+function baselineSlow(series, dates, mode = 'avg', o = {}) {
   const m = new Map(dates.map((d, i) => [d, series[i]])), w = o.window ?? 3, ex = new Set((o.excludedYears || []).map(Number));
   const yrs = [...new Set(dates.map(yearOf))];
   const sameDay = (d, y) => { let b = y + d.slice(4); if (d.slice(5) === '02-29' && !(y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0))) b = y + '-02-28'; return b; };

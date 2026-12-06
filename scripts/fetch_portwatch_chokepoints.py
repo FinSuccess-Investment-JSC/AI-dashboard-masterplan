@@ -62,6 +62,8 @@ GEO = {
     'chokepoint28': ('kerch', 'Kerch Strait', 'Eo Kerch', 45.30, 36.60),
 }
 REQUIRED = ['hormuz', 'malacca', 'bab_el_mandeb', 'suez', 'cape_good_hope', 'bosporus', 'oresund', 'panama', 'taiwan', 'sunda', 'lombok']
+# Trường không chart nào đọc (Dầu khí › Dòng chảy thương mại chỉ dùng n_tanker/n_container/n_dry_bulk/n_general_cargo/n_roro/n_total + capacity_*): bỏ khỏi file JS cho gọn (~17%). Raw vẫn giữ đủ.
+DROP_FIELDS = {'n_cargo', 'capacity_cargo'}
 NON_NUMERIC = {'date', 'portid', 'portname', 'year', 'month', 'day', 'ObjectId'}
 
 
@@ -177,7 +179,7 @@ def check(p, fields):
 
 def build():
     raw = load_raw()
-    ports, fields = raw['ports'], raw['fields']
+    ports, fields = raw['ports'], [k for k in raw['fields'] if k not in DROP_FIELDS]
     keyed, missing, checks = {}, [], {}
     asof = max(p['dates'][-1] for p in ports.values() if p.get('dates'))
     for pid in IDS:

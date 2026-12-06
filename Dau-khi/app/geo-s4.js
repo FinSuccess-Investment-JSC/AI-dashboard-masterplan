@@ -34,8 +34,47 @@ function build(root, ctx) {
       list.forEach(s => { s.dates.forEach((d, i) => { const v = s.vals[i]; if (isNum(v)) m.set(d, (m.get(d) || 0) + v); }); });
       dates = [...m.keys()].sort(); const d = util.dense([dates[0], dates.at(-1)], [0, 0]).dates; return {dates: d, vals: d.map(x => m.has(x) ? m.get(x) : null)}; };
     // Baseline chỉ từ các năm trước năm đang xét: cắt chuỗi đến hết từng năm rồi lấy phần của năm đó.
+    const DAYMS = 86400000, denseMemo = new WeakMap();
+    const isDense = dates => { let r = denseMemo.get(dates); if (r === undefined) { r = !dates.length || D.daysBetween(dates[0], dates.at(-1)) + 1 === dates.length; denseMemo.set(dates, r); } return r; };
+    // Baseline "chỉ các năm trước": cùng kết quả util.baseline cắt theo từng năm, nhưng chỉ tính đúng phần của năm đó bằng chỉ số số học (chuỗi dày từng ngày).
+    function fastBase(s, mode, excl) {
+      const dates = s.dates, vals = s.vals, N = dates.length, t0 = D.d2t(dates[0]), W = 3, ex = new Set(excl.map(Number));
+      const at = t => { const i = Math.round((t - t0) / DAYMS); return i >= 0 && i < N && isNum(vals[i]) ? vals[i] : null; };
+      const yr = new Array(N), mo = new Array(N), da = new Array(N);
+      for (let i = 0; i < N; i++) { const d = dates[i]; yr[i] = +d.slice(0, 4); mo[i] = +d.slice(5, 7) - 1; da[i] = +d.slice(8, 10); }
+      const leap = y => y % 4 === 0 && (y % 100 !== 0 || y % 400 === 0);
+      const yearVal = (i, y) => { let dd = da[i]; if (mo[i] === 1 && dd === 29 && !leap(y)) dd = 28; const bt = Date.UTC(y, mo[i], dd); let sm = 0, c = 0;
+        for (let k = -W; k <= W; k++) { const v = at(bt + k * DAYMS); if (v !== null) { sm += v; c++; } } return c ? sm / c : null; };
+      const out = new Array(N).fill(null);
+      if (mode === 'trailing') {
+        for (let i = 0; i < N; i++) { let sm = 0, c = 0; for (let k = 1; k <= 90; k++) { const j = i - k; if (j >= 0 && isNum(vals[j])) { sm += vals[j]; c++; } } out[i] = c / 90 >= 0.6 ? sm / c : null; }
+        return out;
+      }
+      const ys = [...new Set(yr)];
+      if (mode === 'prev') { for (let i = 0; i < N; i++) out[i] = yearVal(i, yr[i] - 1); return out; }
+      for (let i = 0; i < N; i++) { const y0 = yr[i], xs = [];
+        for (const y of ys) { if (y >= y0 || ex.has(y)) continue; const v = yearVal(i, y); if (v !== null) xs.push(v); }
+        if (xs.length) { if (mode === 'median') { xs.sort((a, b) => a - b); const m = xs.length >> 1; out[i] = xs.length % 2 ? xs[m] : (xs[m - 1] + xs[m]) / 2; } else { let sm = 0; for (const v of xs) sm += v; out[i] = sm / xs.length; } } }
+      return out;
+    }
+    // MA7... theo lịch có cache theo mảng nguồn (util.view tự tính lại MA cho mọi cột mỗi lần vẽ, rất chậm với 2890 điểm).
+    const maCache = new WeakMap();
+    function maFast(dates, vals, n, mc) {
+      if (!isDense(dates)) return util.maByDate(dates, vals, n, mc);
+      let m = maCache.get(vals); if (!m) maCache.set(vals, m = new Map()); const key = n + '|' + mc; if (m.has(key)) return m.get(key);
+      const out = new Array(dates.length);
+      for (let i = 0; i < dates.length; i++) { let sm = 0, c = 0; for (let k = 0; k < n; k++) { const j = i - k; if (j >= 0 && isNum(vals[j])) { sm += vals[j]; c++; } } out[i] = c / n >= mc && c ? sm / c : null; }
+      m.set(key, out); return out;
+    }
+    function viewF(dates, values, stt, how, o) {
+      const n = {ma7: 7, ma14: 14, ma30: 30}[stt.ma], multi = values.length > 0 && Array.isArray(values[0]);
+      if (stt.freq !== 'D' || !n) return util.view(dates, values, stt, how, o);
+      const mc = (o && o.minCover) ?? 0.6, V = multi ? values : [values], cols = V.map(v => maFast(dates, v, n, mc));
+      return util.view(dates, multi ? cols : cols[0], {...stt, ma: 'raw'}, how, o);
+    }
     function prevBase(id, s) {
       return memo(`${id}|${st.baselineMode}|${st.excludedYears.join()}`, () => {
+        if (['avg', 'median', 'prev', 'trailing'].includes(st.baselineMode) && isDense(s.dates)) return fastBase(s, st.baselineMode, st.excludedYears);
         const out = new Array(s.dates.length).fill(null), ys = [...new Set(s.dates.map(D.yearOf))];
         ys.forEach(Y => { const i0 = s.dates.findIndex(d => D.yearOf(d) === Y); let i1 = i0; while (i1 < s.dates.length && D.yearOf(s.dates[i1]) === Y) i1++;
           const b = util.baseline(s.vals.slice(0, i1), s.dates.slice(0, i1), st.baselineMode, {excludedYears: st.excludedYears, window: 3, days: 90});
@@ -50,9 +89,18 @@ function build(root, ctx) {
       const link = o.url ? `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)}</a>` : esc(o.source), rs = o.status || 'source_estimated';
       c.foot.innerHTML = `<span>Nguồn: ${link}</span><span>${o.obsLabel || 'Quan sát cuối'}: ${esc(o.obs || '—')}</span><span class="gf-st" data-status="${{source_estimated: 'estimate', observed: 'live', derived: 'proxy'}[rs] || 'gap'}">data_status: ${esc(rs)}</span>` + (o.extra ? `<span>${o.extra}</span>` : '');
     }
-    const redraw = (c, make) => { let api = null; const go = () => { try { api && api.destroy && api.destroy(); } catch (e) { /* bo qua */ }
+    // Dựng lười: chart chỉ dựng khi thẻ gần vào khung nhìn (kiểm bằng getBoundingClientRect, mỗi lượt một thẻ để không chặn luồng chính);
+    // đổi bộ lọc chỉ dựng lại thẻ đang thấy, thẻ khác đánh dấu dirty và dựng khi cuộn tới.
+    const lazies = []; let tick = 0;
+    const near = el_ => { if (!el_.offsetParent) return false; const r = el_.getBoundingClientRect(), h = window.innerHeight || 800; return r.bottom > -700 && r.top < h + 700; };
+    const pump = () => { tick = 0; if (!root.isConnected) return; const z = lazies.find(f => f.dirty && near(f.el)); if (z) { z.go(); schedule(0); } };
+    const schedule = ms => { if (!tick) tick = setTimeout(pump, ms); };
+    ['scroll', 'resize'].forEach(ev => window.addEventListener(ev, () => schedule(40), {passive: true, capture: true}));
+    const redraw = (c, make, minH) => { let api = null; const lz = {el: c.el, dirty: true, go: null}; const go = () => { lz.dirty = false; c.body.style.minHeight = ''; try { api && api.destroy && api.destroy(); } catch (e) { /* bo qua */ }
         [...c.body.children].filter(n => !n.classList.contains('gx-ctl')).forEach(n => n.remove()); try { api = make(c.body); } catch (e) { console.error('[geo-s4]', e); c.body.append(ui.note('không dựng được biểu đồ này.')); } };
-      go(); live.push(go); return go; };
+      lz.go = go; c.body.style.minHeight = (minH || 240) + 'px'; lazies.push(lz);
+      live.push(() => { lz.dirty = true; schedule(0); }); schedule(0);
+      return go; };
     const seg = (items, cur, on) => { const g = el('div', 'gf-seg gx-ctl'); items.forEach(([k, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(k === cur));
       b.addEventListener('click', () => { g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); on(k); }); g.append(b); }); g.style.margin = '0 0 8px'; return g; };
 
@@ -78,11 +126,11 @@ function build(root, ctx) {
         redraw(c, host => {
           const rows = [], vals = []; let labels = null;
           const anchor = ports[0].dates.at(-1), f = effFreq(anchor);
-          ports.forEach(p => { const s = {dates: p.dates, vals: p.vals}, B = prevBase(p.key, s), v = util.view(p.dates, [p.vals, B], {...st, freq: f}, 'mean', {anchor: pAsOf});
+          ports.forEach(p => { const s = {dates: p.dates, vals: p.vals}, B = prevBase(p.key, s), v = viewF(p.dates, [p.vals, B], {...st, freq: f}, 'mean', {anchor: pAsOf});
             if (!labels) labels = v.labels; rows.push(`${p.name} · ${CC[p.country] || ''}`); vals.push(v.values[0].map((a, i) => idx(a, v.values[1][i]))); });
           const cols = labels.map(l => f === 'D' || f === 'W' ? dmy(l).slice(0, 6) + l.slice(2, 4) : fmt.period(l, f));
           return charts.heatmap(host, {id, rows, cols, values: vals.map(r => r.map(x => isNum(x) ? x - 100 : null)), format: x => num(x + 100, 0), unit: 'index', mode: 'div', min: -100, max: 100, labelW: 190, cellH: 24});
-        });
+        }, ports.length * 24 + 80);
       }
       /* 4.2 theo quốc gia (Selected Ports) */
       {
@@ -93,10 +141,10 @@ function build(root, ctx) {
         Object.keys(byC).forEach(ct => {
           const id = '4-2-selected-ports-' + (CC[ct] || ct).toLowerCase(), c = ui.card(`${ct} · Selected Ports`, byC[ct].map(p => p.name).join(', '), null, {span: 4, chartId: id});
           root.append(c.el); footer(c, {...pSrc, extra: miss});
-          const S = sum(byC[ct]), M7 = util.maByDate(S.dates, S.vals, 7);
-          redraw(c, host => { const v = util.view(S.dates, [S.vals, M7], {...st, ma: 'raw'}, ['sum', 'mean'], {anchor: pAsOf});
+          const S = sum(byC[ct]), M7 = maFast(S.dates, S.vals, 7, 0.6);
+          redraw(c, host => { const v = viewF(S.dates, [S.vals, M7], {...st, ma: 'raw'}, ['sum', 'mean'], {anchor: pAsOf});
             return charts.line(host, {id, group: 's4-country', freq: st.freq, labels: v.labels, legend: false, height: 210, format: x => num(x, st.freq === 'D' ? 1 : 0), yTitle: '',
-              series: [{key: 'raw', label: st.freq === 'D' ? 'Lượt/ngày' : 'Lượt/kỳ', data: v.values[0], color: '#9AA3BF', width: 1.2}, {key: 'ma7', label: 'MA7', data: st.freq === 'D' ? v.values[1] : v.values[1].map(() => null), color: colors.series[0], width: 2.2}]}); });
+              series: [{key: 'raw', label: st.freq === 'D' ? 'Lượt/ngày' : 'Lượt/kỳ', data: v.values[0], color: '#9AA3BF', width: 1.2}, {key: 'ma7', label: 'MA7', data: st.freq === 'D' ? v.values[1] : v.values[1].map(() => null), color: colors.series[0], width: 2.2}]}); }, 235);
         });
       }
       /* 4.3 Seasonality */
@@ -115,7 +163,7 @@ function build(root, ctx) {
         const pct = (arr, q) => { const x = arr.filter(isNum).sort((a, b) => a - b); if (x.length < 3) return null; const i = (x.length - 1) * q, lo = Math.floor(i), hi = Math.ceil(i); return x[lo] + (x[hi] - x[lo]) * (i - lo); };
         const go = redraw(c, host => {
           const s = sel === '_gulf' ? group('gulf') : sel === '_bypass' ? group('bypass') : ports.find(p => p.key === sel); if (!s) return null;
-          const M = util.maByDate(s.dates, s.vals, 7), sea = util.seasonal(s.dates, M), Y0 = D.yearOf(s.dates.at(-1));
+          const ck = memo('sea|' + sel, () => { const M = maFast(s.dates, s.vals, 7, 0.6); return {sea: util.seasonal(s.dates, M)}; }), sea = ck.sea, Y0 = D.yearOf(s.dates.at(-1));
           const hist = sea.series.filter(x => x.year < Y0 && !excl.has(x.year)), cur = sea.series.find(x => x.year === Y0);
           const p = q => sea.labels.map((_, i) => pct(hist.map(h => h.data[i]), q)), med = sea.labels.map((_, i) => util.median(hist.map(h => h.data[i])));
           const ser = [...hist.map(h => ({key: 'y' + h.year, label: String(h.year), data: h.data, color: h.year === Y0 - 1 ? '#6171C5' : '#B6BDD3', width: h.year === Y0 - 1 ? 1.6 : 1})),
@@ -124,7 +172,7 @@ function build(root, ctx) {
             {key: 'cur', label: String(Y0), data: cur ? cur.data : [], color: colors.series[0], width: 2.6}];
           const api = charts.line(host, {id, sync: false, freq: null, labels: sea.labels.map(l => l.slice(3) + '/' + l.slice(0, 2)), legend: false, height: 300, format: x => num(x, 1), yTitle: 'lượt/ngày (MA7)', series: ser});
           if (api && api.chart) { const ds = api.chart.data.datasets, i75 = ser.findIndex(x => x.key === 'p75'); ds[i75].fill = '+1'; ds[i75].backgroundColor = 'rgba(97,113,197,.16)'; ds[i75].borderWidth = 0; ds[i75 + 1].borderWidth = 0; api.chart.update('none'); }
-          return api; });
+          return api; }, 340);
       }
       /* 4.4 Gulf vs Bypass */
       {
@@ -132,12 +180,12 @@ function build(root, ctx) {
         if (G && B) {
           const id = '4-4-gulf-vs-bypass-index', c = ui.card('Gulf vs Bypass Selected Ports Index', 'Tanker port call index, baseline = 100 (theo cài đặt Baseline); tổng các cảng được chọn, không phải khối lượng dầu', null, {span: 6, chartId: id});
           root.append(c.el); footer(c, {...pSrc, extra: 'Gulf: ' + ports.filter(p => p.group === 'gulf').map(p => p.name).join(', ') + ' · Bypass: ' + ports.filter(p => p.group === 'bypass').map(p => p.name).join(', ')});
-          const Gb = prevBase('grp-gulf', G), Bb = prevBase('grp-bypass', B), Ba = alignTo(G.dates, B), Bbb = alignTo(G.dates, {dates: B.dates, vals: Bb});
-          redraw(c, host => { const v = util.view(G.dates, [G.vals, Gb, Ba, Bbb], st, 'mean', {anchor: pAsOf});
+          const Ba = alignTo(G.dates, B);
+          redraw(c, host => { const Gb = prevBase('grp-gulf', G), Bb = prevBase('grp-bypass', B), Bbb = memo(`bbb|${st.baselineMode}|${st.excludedYears.join()}`, () => alignTo(G.dates, {dates: B.dates, vals: Bb})); const v = viewF(G.dates, [G.vals, Gb, Ba, Bbb], st, 'mean', {anchor: pAsOf});
             return charts.line(host, {id, freq: st.freq, labels: v.labels, format: x => num(x, 0), yTitle: 'Index (baseline = 100)', min: 0, series: [
               {key: 'gulf', label: 'Gulf (cảng chọn)', data: v.values[0].map((a, i) => idx(a, v.values[1][i])), color: colors.series[0], width: 2},
               {key: 'bypass', label: 'Bypass (cảng chọn)', data: v.values[2].map((a, i) => idx(a, v.values[3][i])), color: colors.series[3], width: 2},
-              {key: 'base', label: 'Baseline 100', baseline: true, data: v.labels.map(() => 100)}]}); });
+              {key: 'base', label: 'Baseline 100', baseline: true, data: v.labels.map(() => 100)}]}); }, 330);
         }
       }
     }
@@ -149,7 +197,7 @@ function build(root, ctx) {
       const R = routes.map(([k, n, col]) => { const p = CH.points[k], a = p.f.n_tanker; return {key: k, name: n, color: col, dates: datesOf(p.start, a.length), vals: a}; });
       const cAsOf = CH.meta && CH.meta.asof, cSrc = {source: 'IMF PortWatch · Daily_Chokepoints_Data (AIS, ước tính)', url: (CH.meta && CH.meta.url) || 'https://portwatch.imf.org/', obs: dmy(cAsOf), status: 'source_estimated'};
       const dates = R[0].dates;
-      const cols = (extraMa) => R.flatMap(r => { const a = alignTo(dates, r); return [extraMa ? util.maByDate(dates, a, 7) : a, extraMa ? util.maByDate(dates, prevBase('ch-' + r.key, r), 7) : alignTo(dates, {dates: r.dates, vals: prevBase('ch-' + r.key, r)})]; });
+      const cols = (extraMa) => memo(`cols|${extraMa}|${st.baselineMode}|${st.excludedYears.join()}`, () => R.flatMap(r => { const a = alignTo(dates, r); return [extraMa ? util.maByDate(dates, a, 7) : a, extraMa ? util.maByDate(dates, prevBase('ch-' + r.key, r), 7) : alignTo(dates, {dates: r.dates, vals: prevBase('ch-' + r.key, r)})]; }));
 
       /* 4.5 Red Sea vs Cape */
       {
@@ -158,18 +206,18 @@ function build(root, ctx) {
         let mode = 'abs'; const U = {abs: 'lượt tàu dầu/ngày (trung bình kỳ)', idx: 'Index, baseline = 100 (theo cài đặt Baseline)', dev: 'lệch so với baseline, lượt tàu dầu/ngày'};
         c.body.append(seg([['abs', 'Absolute'], ['idx', 'Index'], ['dev', 'Deviation']], mode, k => { mode = k; go(); }));
         const go = redraw(c, host => { unitEl.textContent = U[mode] + (st.ma === 'raw' ? '' : ' · ' + st.ma.toUpperCase());
-          const v = util.view(dates, cols(false), st, 'mean', {anchor: cAsOf}), L = v.labels;
+          const v = viewF(dates, cols(false), st, 'mean', {anchor: cAsOf}), L = v.labels;
           const series = R.map((r, i) => { const a = v.values[2 * i], b = v.values[2 * i + 1];
             return {key: r.key, label: r.name, color: r.color, width: 2, data: mode === 'abs' ? a : mode === 'idx' ? a.map((x, j) => idx(x, b[j])) : a.map((x, j) => isNum(x) && isNum(b[j]) ? x - b[j] : null)}; });
           if (mode === 'idx') series.push({key: 'base', label: 'Baseline 100', baseline: true, data: L.map(() => 100)});
-          return charts.line(host, {id, freq: st.freq, labels: L, series, height: 330, format: x => num(x, mode === 'idx' ? 0 : 1), yTitle: mode === 'abs' ? 'lượt/ngày' : mode === 'idx' ? 'Index' : 'lượt/ngày (lệch)', zero: true}); });
+          return charts.line(host, {id, freq: st.freq, labels: L, series, height: 330, format: x => num(x, mode === 'idx' ? 0 : 1), yTitle: mode === 'abs' ? 'lượt/ngày' : mode === 'idx' ? 'Index' : 'lượt/ngày (lệch)', zero: true}); }, 400);
       }
       /* 4.6 Alternative Route Traffic Divergence */
       {
         const id = '4-6-alternative-route-divergence', c = ui.card('Alternative Route Traffic Divergence', '% lệch so với baseline (theo cài đặt Baseline), từng tuyến riêng — không cộng gộp', null, {span: 6, chartId: id});
         root.append(c.el); footer(c, cSrc);
-        redraw(c, host => { const v = util.view(dates, cols(false), st, 'mean', {anchor: cAsOf});
-          return charts.area(host, {id, freq: st.freq, labels: v.labels, height: 300, format: x => sgn(x), yTitle: '% lệch', series: R.map((r, i) => ({key: r.key, label: r.name, color: r.color, fill: true, width: 1.8, data: v.values[2 * i].map((x, j) => dev(x, v.values[2 * i + 1][j]))}))}); });
+        redraw(c, host => { const v = viewF(dates, cols(false), st, 'mean', {anchor: cAsOf});
+          return charts.area(host, {id, freq: st.freq, labels: v.labels, height: 300, format: x => sgn(x), yTitle: '% lệch', series: R.map((r, i) => ({key: r.key, label: r.name, color: r.color, fill: true, width: 1.8, data: v.values[2 * i].map((x, j) => dev(x, v.values[2 * i + 1][j]))}))}); }, 340);
       }
       /* 4.7 Cape/Suez ratio */
       {
@@ -177,9 +225,9 @@ function build(root, ctx) {
         if (cape && suez) {
           const id = '4-7-cape-suez-ratio', c = ui.card('Cape/Suez Tanker Transit Ratio', 'lần = MA7 lượt tàu dầu qua Cape of Good Hope / MA7 qua Suez; để trống khi mẫu số = 0', null, {span: 6, chartId: id});
           root.append(c.el); footer(c, cSrc);
-          const a = util.maByDate(dates, alignTo(dates, cape), 7), b = util.maByDate(dates, alignTo(dates, suez), 7);
-          redraw(c, host => { const v = util.view(dates, [a, b], {...st, ma: 'raw'}, 'mean', {anchor: cAsOf});
-            return charts.line(host, {id, freq: st.freq, labels: v.labels, legend: false, height: 300, format: x => num(x, 2), yTitle: 'Cape MA7 / Suez MA7', series: [{key: 'ratio', label: 'Cape/Suez (MA7)', color: colors.series[2], width: 2, data: v.values[0].map((x, j) => isNum(x) && isNum(v.values[1][j]) && v.values[1][j] > 0 ? x / v.values[1][j] : null)}]}); });
+          const a = maFast(dates, alignTo(dates, cape), 7, 0.6), b = maFast(dates, alignTo(dates, suez), 7, 0.6);
+          redraw(c, host => { const v = viewF(dates, [a, b], {...st, ma: 'raw'}, 'mean', {anchor: cAsOf});
+            return charts.line(host, {id, freq: st.freq, labels: v.labels, legend: false, height: 300, format: x => num(x, 2), yTitle: 'Cape MA7 / Suez MA7', series: [{key: 'ratio', label: 'Cape/Suez (MA7)', color: colors.series[2], width: 2, data: v.values[0].map((x, j) => isNum(x) && isNum(v.values[1][j]) && v.values[1][j] > 0 ? x / v.values[1][j] : null)}]}); }, 340);
         }
       }
     }
@@ -210,7 +258,7 @@ function build(root, ctx) {
         cv.addEventListener('mouseleave', () => ui.tooltip.hide());
         c.body.dataset.pipeCsv = '1';
         return {destroy() { chart.destroy(); ui.tooltip.hide(); }};
-      });
+      }, Math.max(240, pipes.length * (kinds.length * 22 + 36) + 70));
       // CSV riêng (chart tự dựng)
       const csvBtn = c.tools.querySelector('button'); if (csvBtn && /CSV/.test(csvBtn.textContent)) { const nb = csvBtn.cloneNode(true); csvBtn.replaceWith(nb);
         nb.addEventListener('click', () => { const q = v => v == null ? '' : /[",\n;]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
