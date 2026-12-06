@@ -441,8 +441,24 @@ const charts = {
 /* ---------- khung sub-tab ---------- */
 const ui = {card, kpi, kpiRow, filterBar, legendToggle, tooltip, exportCSV, exportPNG, fullscreen, note, el, esc};
 
+/* Nạp theo yêu cầu data/geo-chokepoints.js (~4,9 MB): chỉ tải khi mở một sub-tab cần nó (s3 không cần), không chặn trang Dầu khí. */
+let chokeLoad = null;
+function loadChoke() {
+  if (window.GEO_CHOKE) return Promise.resolve(true);
+  if (!chokeLoad) chokeLoad = new Promise(res => {
+    const rel = document.querySelector('script[data-release]')?.dataset.release || '';
+    const sc = document.createElement('script'); sc.src = '../data/geo-chokepoints.js' + (rel ? '?v=' + encodeURIComponent(rel) : '');
+    sc.onload = () => res(!!window.GEO_CHOKE); sc.onerror = () => { chokeLoad = null; res(false); }; document.head.append(sc);
+  });
+  return chokeLoad;
+}
 function renderSub(k) {
   const s = subs[k]; if (!s) return;
+  if (k !== 's3' && !window.GEO_CHOKE) {
+    if (s.loading) return; s.loading = true;
+    s.body.replaceChildren(); const w = el('div', 'gf-c12'); w.append(el('p', 'gf-note', 'Đang nạp dữ liệu IMF PortWatch…')); s.body.append(w);
+    loadChoke().then(() => { s.loading = false; s.rendered = false; if (active === k) renderSub(k); }); return;
+  }
   const fn = regs[k];
   if (s.rendered && s.fnUsed === fn) return;
   if (s.rendered) { s.handlers.length = 0; s.body.replaceChildren(); }
