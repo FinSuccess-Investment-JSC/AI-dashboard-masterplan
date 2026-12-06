@@ -19,19 +19,10 @@ const isDark = () => document.documentElement.dataset.theme === 'dark';
 
 /* ---------- tiện ích cục bộ ---------- */
 const mixc = (a, b, f) => { const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * f).toString(16).padStart(2, '0')).join(''); };
-function csvBtn(card, rowsFn, name) {
-  const b = document.createElement('button'); b.type = 'button'; b.textContent = 'CSV'; b.title = 'Tải dữ liệu CSV';
-  b.addEventListener('click', () => {
-    const q = v => v == null ? '' : /[",\n;]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + rowsFn().map(r => r.map(q).join(',')).join('\n')], {type: 'text/csv;charset=utf-8'}));
-    a.download = name + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-  });
-  card.tools.prepend(b);
-}
 
 /* ---------- Daily Vessel Crossings (cột chồng theo loại tàu + đường tổng) · dùng chung s1/s2 ---------- */
 /* PortWatch không có chiều đi/về nên chồng theo loại tàu có thật; "Khác" = max(n_total − Σ5 loại, 0); null để trống. Dựng lười khi thẻ gần vào màn hình. */
-const XT = [['n_tanker', 'Tanker', '#D98E04'], ['n_container', 'Container', '#2F6FDE'], ['n_dry_bulk', 'Dry bulk', '#8C7B6B'], ['n_general_cargo', 'General cargo', '#59C5C8'], ['n_roro', 'Ro-Ro', '#861C52']];
+const XT = [['n_tanker', 'Tàu dầu', '#D98E04'], ['n_container', 'Tàu container', '#2F6FDE'], ['n_dry_bulk', 'Tàu hàng rời khô', '#8C7B6B'], ['n_general_cargo', 'Tàu hàng tổng hợp', '#59C5C8'], ['n_roro', 'Tàu Ro-Ro', '#861C52']];
 const xCache = new WeakMap();
 function xData(p) {
   let r = xCache.get(p); if (r) return r;
@@ -46,7 +37,7 @@ G.crossings = function (ctx, host, live, key, o = {}) {
   const meta = data.choke.meta || {}, num = util.num, dark = isDark();
   const lastI = (() => { for (let i = p.f.n_total.length - 1; i >= 0; i--) if (isNum(p.f.n_total[i])) return i; return -1; })(); if (lastI < 0) return null;
   const asOf = X.dates[lastI], unit = state.freq === 'D' ? 'lượt/ngày' : 'lượt/kỳ';
-  const card = ui.card(o.title || 'Hormuz — Daily Vessel Crossings (by vessel type)', `${unit} · cột chồng theo loại tàu (không có chiều đi/về trong PortWatch), đường đen = tổng tất cả loại · bấm chú giải để ẩn/hiện`,
+  const card = ui.card(o.title || 'Hormuz — Lượt tàu qua eo biển theo ngày (theo loại tàu)', `${unit} · cột chồng theo loại tàu (không có chiều đi/về trong PortWatch), đường đen = tổng tất cả loại · bấm chú giải để ẩn/hiện`,
     {source: 'IMF PortWatch (AIS)', url: meta.url, asOf, status: meta.stale ? 'stale' : 'estimate'}, {span: o.span || 12});
   host.append(card.el);
   const build = () => {
@@ -56,7 +47,7 @@ G.crossings = function (ctx, host, live, key, o = {}) {
     const series = [...X.comps.map((c, i) => ({key: c[0], label: c[1], data: vals[i], type: 'bar', color: c[2], format: f})),
       ...(X.hasOther ? [{key: 'other', label: 'Khác', data: vals[X.comps.length], type: 'bar', color: '#B8BECC', format: f}] : []),
       {key: 'total', label: 'Tổng', data: vals[nS - 1], type: 'line', color: dark ? '#F3F4F8' : '#0B0B0F', width: 1.8, format: f}];
-    return charts.stacked(card.body, {id: o.id || ('geo-cross-' + key), labels: v.labels, freq: state.freq, height: o.height || 300, group: 'geo-cross-' + key, sync: false, format: x => num(x, 0), yTitle: 'Vessel Count', series});
+    return charts.stacked(card.body, {id: o.id || ('geo-cross-' + key), labels: v.labels, freq: state.freq, height: o.height || 300, group: 'geo-cross-' + key, sync: false, format: x => num(x, 0), yTitle: 'Số lượt tàu', series});
   };
   let ch = null, io = null; const go = () => { if (io) { io.disconnect(); io = null; } if (!ch) { try { ch = build(); } catch (e) { console.error('[geo-cross]', e); } } };
   if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) go(); }, {rootMargin: '400px'}); io.observe(card.el); (window.requestIdleCallback || setTimeout)(() => setTimeout(go, 600)); } else go();
@@ -68,7 +59,7 @@ G.register('s1', (root, ctx) => {
   const {data, util, ui, charts, colors, state} = ctx;
   const D = util.date, fmt = util.fmt, num = util.num, signed = util.signed, dmy = util.fmtDate;
   const CH = () => data.choke, meta = () => (CH() && CH().meta) || {};
-  const live = [];
+  const live = []; let HOST = root;
   const thisYear = new Date().getFullYear(), years = []; for (let y = 2019; y < thisYear; y++) years.push(y);
 
   /* ---------- dữ liệu eo biển ---------- */
@@ -111,8 +102,7 @@ G.register('s1', (root, ctx) => {
     const c = idx(key, 7), i = lastIdx(c.An); if (i < 0) return null;
     const a = c.An[i], chg = pctChg(a, c.An[i - 7]), dev = isNum(c.Bn[i]) && c.Bn[i] > 0 ? (a / c.Bn[i] - 1) * 100 : null;
     const k = ui.kpi(label, isNum(a) ? num(a, 1) : '—', {unit: 'lượt/ngày', delta: chg, deltaLabel: 'so với 7 ngày trước', deltaText: isNum(chg) ? undefined : '—',
-      note: `Lệch baseline: ${isNum(dev) ? signed(dev, 1) + '%' : '—'} · ${dmy(c.dates[i])}`, color: devColor(dev)});
-    k.insertAdjacentHTML('beforeend', sparkSvg(c.An.slice(Math.max(0, i - 89), i + 1), devColor(dev)));
+      note: `Lệch so với cơ sở: ${isNum(dev) ? signed(dev, 1) + '%' : '—'} · ${dmy(c.dates[i])}`, spark: c.An.slice(Math.max(0, i - 89), i + 1)});
     return k;
   }
   function kpiWto(kind, label) {
@@ -120,8 +110,7 @@ G.register('s1', (root, ctx) => {
     const dates = w.dates, m7 = util.ma(w.values, 7, 0.6).map(x => isNum(x) ? Math.max(0, Math.round(x * 1e6) / 1e6) : x), i = lastIdx(m7); if (i < 0) return null;
     const a = m7[i], chg = pctChg(a, m7[i - 7]), dev = isNum(a) ? (a / 100 - 1) * 100 : null;
     const k = ui.kpi(label, num(a, 1), {unit: 'chỉ số (TB 2025 = 100)', delta: chg, deltaLabel: 'so với 7 ngày trước', deltaText: isNum(chg) ? undefined : '—',
-      note: `Lệch so với 100: ${isNum(dev) ? signed(dev, 1) + '%' : '—'} · ${dmy(dates[i])} · MA7`, color: devColor(dev)});
-    k.insertAdjacentHTML('beforeend', sparkSvg(m7.slice(Math.max(0, i - 89), i + 1), devColor(dev)));
+      note: `Lệch so với 100: ${isNum(dev) ? signed(dev, 1) + '%' : '—'} · ${dmy(dates[i])} · MA7`, spark: m7.slice(Math.max(0, i - 89), i + 1)});
     return k;
   }
   function brentSeries() { const p = data.market && data.market.prices; return p && (p.brent || p.brent_spot); }
@@ -131,14 +120,24 @@ G.register('s1', (root, ctx) => {
     const i = lastIdx(d.values), a = d.values[i], prev = (() => { for (let j = i - 7; j >= Math.max(0, i - 12); j--) if (isNum(d.values[j])) return d.values[j]; return null; })();
     const chg = pctChg(a, prev), b = base[i], dev = isNum(b) && b > 0 ? (a / b - 1) * 100 : null;
     const k = ui.kpi('Brent giao ngay', num(a, 2), {unit: 'USD/thùng', delta: chg, deltaLabel: 'so với 7 ngày trước', deltaText: isNum(chg) ? undefined : '—',
-      note: `Lệch baseline: ${isNum(dev) ? signed(dev, 1) + '%' : '—'} · ${dmy(d.dates[i])}`, color: colors.baseline});
-    k.insertAdjacentHTML('beforeend', sparkSvg(d.values.slice(Math.max(0, i - 125), i + 1).filter(isNum), colors.baseline));
+      note: `Lệch so với cơ sở: ${isNum(dev) ? signed(dev, 1) + '%' : '—'} · ${dmy(d.dates[i])}`, spark: d.values.slice(Math.max(0, i - 125), i + 1).filter(isNum)});
     return k;
   }
   function kpis() {
-    const r1 = [['hormuz', 'Hormuz · tanker MA7'], ['bab_el_mandeb', 'Bab el-Mandeb · tanker MA7'], ['suez', 'Suez · tanker MA7'], ['malacca', 'Malacca · tanker MA7']].map(x => kpiChoke(...x)).filter(Boolean);
-    const r2 = [kpiWto('crude', 'Hormuz · crude flow index'), kpiWto('lng', 'Hormuz · LNG flow index'), kpiChoke('cape_good_hope', 'Mũi Hảo Vọng · tanker MA7'), kpiBrent()].filter(Boolean);
-    [r1, r2].forEach(r => { if (!r.length) return; const g = ui.kpiRow(r); g.classList.add('gfs-kpis4'); root.append(g); });
+    const r1 = [['hormuz', 'Hormuz · tàu dầu MA7'], ['bab_el_mandeb', 'Bab el-Mandeb · tàu dầu MA7'], ['suez', 'Suez · tàu dầu MA7'], ['malacca', 'Malacca · tàu dầu MA7']].map(x => kpiChoke(...x)).filter(Boolean);
+    const r2 = [kpiWto('crude', 'Hormuz · chỉ số dòng dầu thô'), kpiWto('lng', 'Hormuz · chỉ số dòng LNG'), kpiChoke('cape_good_hope', 'Mũi Hảo Vọng · tàu dầu MA7'), kpiBrent()].filter(Boolean);
+    [r1, r2].forEach(r => { if (!r.length) return; const g = ui.kpiRow(r); g.classList.add('gf-c12'); root.append(g); });
+  }
+  function recapRow() {
+    const tiles = [], ks = majors(), devOf = k => { const c = idx(k, 7), i = lastIdx(c.An), a = c.An[i], b = c.Bn[i]; return {k, a, i, dev: isNum(a) && isNum(b) && b > 0 ? (a / b - 1) * 100 : null, date: c.dates[i]}; };
+    if (hasData('hormuz')) { const r = devOf('hormuz'); if (r.i >= 0) tiles.push({k: 'Hormuz · tàu dầu MA7', v: isNum(r.a) ? num(r.a, 1) : '—', unit: 'lượt/ngày', s: `Lệch so với cơ sở ${isNum(r.dev) ? signed(r.dev, 1) + '%' : '—'} · ${dmy(r.date)}`, target: '#geo-s1-q2'}); }
+    const rows = ks.map(devOf).filter(r => isNum(r.dev)).sort((x, y) => x.dev - y.dev);
+    if (rows.length) { const w = rows[0]; tiles.push({k: 'Điểm nghẽn lệch thấp nhất', v: signed(w.dev, 1), unit: '%', s: `${CH().points[w.k].vi} · so với cơ sở · ${dmy(w.date)}`, target: '#geo-s1-q1'}); }
+    const eia = data.flows && data.flows.eia, ps = eia && Array.isArray(eia.periods) ? eia.periods.filter(p => p && p.chokepoints && p.chokepoints.hormuz) : [];
+    if (ps.length) { const p = ps[ps.length - 1], h = p.chokepoints.hormuz; if (isNum(h.total)) tiles.push({k: 'Hormuz · dầu đi qua (EIA)', v: num(h.total, 1), unit: 'mb/d', s: `${p.label || p.period} · dầu thô + sản phẩm`, target: '#geo-s1-q4'}); }
+    const bs = brentSeries(); if (bs && Array.isArray(bs.values)) { const d = util.dense(bs.dates, bs.values), i = lastIdx(d.values); if (i >= 0) tiles.push({k: 'Brent giao ngay', v: num(d.values[i], 2), unit: 'USD/thùng', s: dmy(d.dates[i])}); }
+    if (!tiles.length) return;
+    const r = ui.recap(tiles); r.classList.add('gf-c12'); root.append(r);
   }
 
   /* ---------- 1.2 Bản đồ ---------- */
@@ -150,13 +149,12 @@ G.register('s1', (root, ctx) => {
     const markers = rows.map(r => { const dev = isNum(r.idx) ? r.idx - 100 : null, f = isNum(dev) ? Math.min(Math.abs(dev) / 50, 1) : 0;
       const col = !isNum(dev) ? colors.gap : mixc('#9AA3B5', dev < 0 ? colors.neg : colors.pos, f);
       return {key: r.key, label: r.name, lon: r.lon, lat: r.lat, value: r.a, size: 4 + Math.sqrt(r.a / maxA) * 15, color: col, row: r,
-        tip: `<div>Tanker MA7: <b>${num(r.a, 1)}</b> lượt/ngày</div><div>Transit index: <b>${isNum(r.idx) ? num(r.idx, 0) : '—'}</b> (baseline = 100)</div><div>% lệch baseline: <b>${isNum(dev) ? signed(dev, 1) + '%' : '—'}</b></div><div>Ngày quan sát: ${dmy(r.date)}</div>`}; });
+        tip: `<div>Tàu dầu MA7: <b>${num(r.a, 1)}</b> lượt/ngày</div><div>Chỉ số lượt tàu: <b>${isNum(r.idx) ? num(r.idx, 0) : '—'}</b> (cơ sở = 100)</div><div>% lệch so với cơ sở: <b>${isNum(dev) ? signed(dev, 1) + '%' : '—'}</b></div><div>Ngày quan sát: ${dmy(r.date)}</div>`}; });
     const asOf = rows.reduce((m, r) => r.date > m ? r.date : m, '');
-    const card = ui.card('Chokepoint Map', 'Kích thước = tanker MA7 (lượt/ngày) · màu = % lệch so với baseline (đỏ thấp hơn, xanh cao hơn, xám = chưa có baseline)', portSrc(asOf), {span: 12, csv: false});
-    card.el.classList.add('gfs-mapcard'); root.append(card.el);
-    csvBtn(card, () => [['key', 'chokepoint', 'lon', 'lat', 'tanker_ma7', 'transit_index', 'deviation_pct', 'date'], ...rows.map(r => [r.key, r.name, r.lon, r.lat, r.a, r.idx, isNum(r.idx) ? r.idx - 100 : null, r.date])], 'geo-chokepoint-map');
+    const card = ui.card('Bản đồ điểm nghẽn hàng hải', 'Kích thước = lượt tàu dầu MA7 (lượt/ngày) · màu = % lệch so với cơ sở (đỏ thấp hơn, xanh cao hơn, xám = chưa có cơ sở)', portSrc(asOf), {span: 8});
+    card.el.classList.add('gfs-mapcard'); HOST.append(card.el);
     const m = charts.map(card.body, {id: 'geo-s1-map', bbox: [-180, -60, 180, 85], markers, labels: false, onClick: key => G.goto('s2', {route: key}),
-      legend: [{label: '≤ −50%', color: colors.neg}, {label: '0%', color: '#9AA3B5'}, {label: '≥ +50%', color: colors.pos}, {label: 'chưa có baseline', color: colors.gap}]});
+      legend: [{label: '≤ −50%', color: colors.neg}, {label: '0%', color: '#9AA3B5'}, {label: '≥ +50%', color: colors.pos}, {label: 'chưa có cơ sở', color: colors.gap}]});
     live.push(m);
     const sv = card.body.querySelector('svg.gf-svg'); if (!sv) return;
     // nhãn cho các eo biển chính (bản đồ tuyệt đối lon/lat → toạ độ SVG)
@@ -167,25 +165,25 @@ G.register('s1', (root, ctx) => {
       t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '600'); t.setAttribute('pointer-events', 'none'); t.textContent = mk.label.replace(/^(Eo|Kênh đào) /, '').replace(/ \(.*\)/, ''); sv.append(t); });
     const sc = document.createElement('div'); sc.className = 'gf-scale'; card.body.append(sc);
     [1, 5, 20, 80].filter(v => v <= maxA * 1.2).forEach(v => { const r = 4 + Math.sqrt(v / maxA) * 15; sc.insertAdjacentHTML('beforeend', `<i class="gfs-dot" style="width:${(2 * r).toFixed(0)}px;height:${(2 * r).toFixed(0)}px"></i><span>${v}</span>`); });
-    sc.insertAdjacentHTML('beforeend', '<span>lượt tanker/ngày (MA7)</span>');
+    sc.insertAdjacentHTML('beforeend', '<span>lượt tàu dầu/ngày (MA7)</span>');
   }
 
   /* ---------- 1.3 Daily vessel crossings (small multiples 2×2) ---------- */
   function crossCards() {
-    [['hormuz', 'Hormuz'], ['bab_el_mandeb', 'Bab el-Mandeb'], ['suez', 'Suez'], ['malacca', 'Malacca']].forEach(([k, n]) => { if (hasData(k)) G.crossings(ctx, root, live, k, {span: 6, height: 280, title: n + ' — Daily Vessel Crossings (by vessel type)', id: 'geo-s1-cross-' + k}); });
+    [['hormuz', 'Hormuz'], ['bab_el_mandeb', 'Bab el-Mandeb'], ['suez', 'Suez'], ['malacca', 'Malacca']].forEach(([k, n]) => { if (hasData(k)) G.crossings(ctx, HOST, live, k, {span: 6, height: 280, title: n + ' — Lượt tàu qua eo biển theo ngày (theo loại tàu)', id: 'geo-s1-cross-' + k}); });
   }
 
   /* ---------- 1.4 Multi-line index ---------- */
   function linesCard() {
     const ks = majors(); if (!ks.length) return;
     const n = NGAY[state.ma] > 1 ? NGAY[state.ma] : 7, st = {range: state.range, freq: state.freq, ma: 'raw'};
-    const card = ui.card('Global Tanker Transit Index', `Chỉ số = tanker MA${n} / baseline × 100 (baseline = 100) · bấm chú giải để ẩn/hiện`, portSrc(globalAsof()), {span: 8});
-    root.append(card.el);
+    const card = ui.card('Chỉ số lượt tàu dầu qua các eo biển toàn cầu', `Chỉ số = tàu dầu MA${n} / cơ sở × 100 (cơ sở = 100) · bấm chú giải để ẩn/hiện`, portSrc(globalAsof()), {span: 12});
+    HOST.append(card.el);
     const vs = ks.map(k => util.view(...(c => [c.dates, c.I])(idx(k, n)), st, 'mean'));
     const labels = vs[0].labels;
-    live.push(charts.line(card.body, {id: 'geo-s1-index-lines', labels, freq: state.freq, tall: true, group: 'geo-s1-lines', format: v => num(v, 0), yTitle: 'Transit Index',
+    live.push(charts.line(card.body, {id: 'geo-s1-index-lines', labels, freq: state.freq, tall: true, group: 'geo-s1-lines', format: v => num(v, 0), yTitle: 'Chỉ số lượt tàu',
       series: [...ks.map((k, i) => ({key: k, label: CH().points[k].vi, data: vs[i].values, color: LINE_COLORS[i % LINE_COLORS.length], width: k === 'hormuz' ? 2.4 : 1.6})),
-        {key: 'base100', label: 'Baseline = 100', data: labels.map(() => 100), baseline: true}]}));
+        {key: 'base100', label: 'Cơ sở = 100', data: labels.map(() => 100), baseline: true}]}));
   }
 
   /* ---------- 1.5 Deviation ranking ---------- */
@@ -193,8 +191,8 @@ G.register('s1', (root, ctx) => {
     const ks = majors(); if (!ks.length) return;
     const rows = ks.map(k => { const c = idx(k, 7), i = lastIdx(c.An), a = c.An[i], b = c.Bn[i]; return {name: CH().points[k].vi, dev: isNum(a) && isNum(b) && b > 0 ? (a / b - 1) * 100 : null, date: c.dates[i]}; })
       .sort((x, y) => (isNum(x.dev) ? x.dev : 1e9) - (isNum(y.dev) ? y.dev : 1e9));
-    const card = ui.card('Chokepoint Transit Deviation', '% lệch tanker MA7 so với baseline, quan sát mới nhất', portSrc(rows.reduce((m, r) => r.date > m ? r.date : m, '')), {span: 4});
-    root.append(card.el);
+    const card = ui.card('Độ lệch lượt tàu qua điểm nghẽn so với cơ sở', '% lệch tàu dầu MA7 so với cơ sở, quan sát mới nhất', portSrc(rows.reduce((m, r) => r.date > m ? r.date : m, '')), {span: 4});
+    HOST.append(card.el);
     const ch = charts.diverging(card.body, {id: 'geo-s1-deviation', labels: rows.map(r => r.name), values: rows.map(r => r.dev), format: v => signed(v, 0) + '%', unit: '', height: Math.max(260, 30 * rows.length + 60)});
     if (ch) { const v = rows.map(r => r.dev).filter(isNum), lo = Math.min(...v, 0), hi = Math.max(...v, 0), pad = Math.max(hi - lo, 20) * 0.28; const x = ch.chart.options.scales.x; x.min = lo < 0 ? lo - pad : 0; x.max = hi > 0 ? hi + pad : pad * 0.5; ch.chart.update('none'); live.push(ch); }
   }
@@ -205,10 +203,10 @@ G.register('s1', (root, ctx) => {
     const n = NGAY[state.ma] > 1 ? NGAY[state.ma] : 7, st = {range: state.range, freq: state.freq, ma: 'raw'};
     ks.forEach(k => {
       const c = idx(k, n), v = util.view(c.dates, [c.An, c.Bn], st, ['mean', 'mean']), name = c.p.vi;
-      const card = ui.card('Maritime Traffic Shortfall · ' + name, `Tanker/ngày (MA${n}): thực tế vs baseline; tô vùng giữa khi thực tế < baseline`, portSrc(c.dates[lastIdx(c.A)]), {span: 6});
-      root.append(card.el);
+      const card = ui.card('Thiếu hụt lưu lượng hàng hải · ' + name, `Tàu dầu/ngày (MA${n}): thực tế so với cơ sở; tô vùng giữa khi thực tế < cơ sở`, portSrc(c.dates[lastIdx(c.A)]), {span: 6});
+      HOST.append(card.el);
       const ch = charts.line(card.body, {id: 'geo-s1-shortfall-' + k, labels: v.labels, freq: state.freq, height: 230, group: 'geo-s1-short', sync: true, format: x => num(x, 0), yTitle: 'lượt/ngày',
-        series: [{key: 'base', label: 'Baseline', data: v.values[1], baseline: true}, {key: 'act', label: 'Thực tế', data: v.values[0], color: '#2938A8', width: 2}]});
+        series: [{key: 'base', label: 'Cơ sở (baseline)', data: v.values[1], baseline: true}, {key: 'act', label: 'Thực tế', data: v.values[0], color: '#2938A8', width: 2}]});
       if (ch) { ch.chart.data.datasets[1].fill = {target: 0, above: 'rgba(0,0,0,0)', below: 'rgba(214,69,75,.30)'}; ch.chart.update('none'); live.push(ch); }
     });
   }
@@ -220,8 +218,8 @@ G.register('s1', (root, ctx) => {
     const periods = eia.periods.filter(p => p && p.chokepoints); if (!periods.length) return;
     let pIdx = periods.length - 1;
     const ts = Date.parse(eia.page_last_updated), asOf = isNaN(ts) ? null : new Date(ts - new Date(ts).getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-    const card = ui.card('Global Chokepoint Oil Exposure', 'triệu thùng/ngày (mb/d) · dầu thô + condensate, sản phẩm dầu, tổng · số liệu theo kỳ EIA, không nội suy theo ngày', {source: 'EIA World Oil Transit Chokepoints', url: eia.source_url, asOf, status: 'estimate'}, {span: 12, csv: false});
-    root.append(card.el);
+    const card = ui.card('Lưu lượng dầu qua các điểm nghẽn hàng hải', 'triệu thùng/ngày (mb/d) · dầu thô + condensate, sản phẩm dầu, tổng · số liệu theo kỳ EIA, không nội suy theo ngày', {source: 'EIA World Oil Transit Chokepoints', url: eia.source_url, asOf, status: 'estimate'}, {span: 12});
+    HOST.append(card.el);
     const bar = document.createElement('div'); bar.className = 'gf-bar'; bar.style.paddingTop = '0';
     const sel = document.createElement('select'); periods.forEach((p, i) => { const o = document.createElement('option'); o.value = i; o.textContent = p.label || p.period; sel.append(o); }); sel.value = pIdx;
     const lab = document.createElement('label'); lab.className = 'gf-grp'; lab.append('Kỳ EIA ', sel); bar.append(lab); card.body.append(bar);
@@ -244,7 +242,6 @@ G.register('s1', (root, ctx) => {
     };
     sel.addEventListener('change', () => { pIdx = +sel.value; draw(); });
     draw();
-    csvBtn(card, () => [['period', 'chokepoint', 'crude_condensate_mbd', 'products_mbd', 'total_mbd'], ...periods.flatMap(p => Object.keys(NAMES).filter(k => p.chokepoints[k]).map(k => [p.period, NAMES[k], p.chokepoints[k].crude, p.chokepoints[k].products, p.chokepoints[k].total]))], 'geo-chokepoint-oil-exposure');
     live.push({destroy() { if (chart) chart.destroy(); tipHide(); }});
   }
   const tipHide = () => { try { ui.tooltip.hide(); } catch (e) { /* bo qua */ } };
@@ -252,7 +249,12 @@ G.register('s1', (root, ctx) => {
   /* ---------- dựng ---------- */
   function build() {
     if (!CH() || !CH().points || !keys().length) { const w = ui.el('div', 'gf-c12'); w.append(ui.note('chưa nạp được GEO_CHOKE (IMF PortWatch).')); root.append(w); return; }
-    kpis(); mapCard(); crossCards(); linesCard(); devCard(); shortfallCards(); eiaCard();
+    const Q = (n, title, id) => { HOST = ui.question(n, title, {id}); return HOST; };
+    HOST = root; recapRow(); kpis();
+    Q('1.1', 'Điểm nghẽn hàng hải nào đang lệch khỏi mức bình thường?', 'geo-s1-q1'); mapCard(); devCard();
+    Q('1.2', 'Lượt tàu qua từng eo biển đang diễn biến ra sao?', 'geo-s1-q2'); linesCard(); crossCards();
+    Q('1.3', 'Lưu lượng đang thiếu hụt bao nhiêu so với cơ sở?', 'geo-s1-q3'); shortfallCards();
+    Q('1.4', 'Dầu đi qua các điểm nghẽn bao nhiêu?', 'geo-s1-q4'); eiaCard();
   }
   function render() {
     while (live.length) { const x = live.pop(); try { x.destroy && x.destroy(); } catch (e) { /* bo qua */ } }

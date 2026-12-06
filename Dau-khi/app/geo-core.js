@@ -1,5 +1,6 @@
 /* Geopolitical Energy Monitor · lõi (Dầu khí › Bức tranh ngành › 07 Dòng chảy thương mại, 06/12/2026).
    window.GeoFlows = {register(subKey, fn), ctx, goto, mount, onShow, colors, util, ui, charts}.
+   Khung dùng đúng markup chuẩn của trang: header.pp-head, thẻ .card, .kpi.dk-kpi, .tr-recap, .pp-panel.pp-q, .pp-stage (ctx.ui.card/kpi/kpiRow/recap/question/stage/head).
    Module chart (app/geo-s1.js … geo-s6.js) chỉ gọi GeoFlows.register('s1', (root, ctx) => {...}); fn chạy một lần khi sub-tab hiển thị lần đầu.
    Chart dùng Chart.js (thư viện của trang); heatmap và bản đồ vẽ SVG. Không bảng dữ liệu, không bình luận.
    Cách tính: MA theo lịch (ngày thiếu KHÔNG coi là 0, cần phủ tối thiểu); Index = Actual/Baseline×100 (null nếu baseline = 0);
@@ -12,9 +13,16 @@ if (window.GeoFlows) return;
 const SUBS = [
   ['s1', 'Tổng quan toàn cầu'], ['s2', 'Eo biển & Tuyến vận tải'], ['s3', 'Dòng dầu thô & LNG'],
   ['s4', 'Cảng xuất khẩu & Tuyến thay thế'], ['s5', 'An ninh hàng hải'], ['s6', 'Giá năng lượng & Cước vận tải']];
+const SUB_DESC = {
+  s1: 'Dầu thô, LNG và sản phẩm dầu đi qua những điểm nghẽn nào; mức độ tập trung và rủi ro toàn cầu.',
+  s2: 'Lượt tàu và dòng vận chuyển qua từng eo biển, so với mức cơ sở các năm trước.',
+  s3: 'Dòng dầu thô và LNG theo tuyến, nước xuất khẩu và nước nhập khẩu.',
+  s4: 'Cảng xuất khẩu, công suất đường ống và các tuyến thay thế khi eo biển bị gián đoạn.',
+  s5: 'Sự cố, rủi ro an ninh hàng hải và khu vực chịu ảnh hưởng.',
+  s6: 'Giá dầu, khí, LNG và cước tàu dầu trong cùng khung thời gian với dòng vận chuyển.'};
 const RANGES = ['7D', '30D', '90D', '180D', 'YTD', '1Y', '3Y', '5Y', 'All'];
 const FREQS = [['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng'], ['Q', 'Quý'], ['Y', 'Năm']];
-const MAS = [['raw', 'Raw'], ['ma7', 'MA7'], ['ma14', 'MA14'], ['ma30', 'MA30']];
+const MAS = [['raw', 'Gốc'], ['ma7', 'MA7'], ['ma14', 'MA14'], ['ma30', 'MA30']];
 const BASES = [['avg', 'Trung bình các năm trước'], ['median', 'Trung vị các năm trước'], ['prev', 'Cùng kỳ năm trước'], ['trailing', '90 ngày trước đó']];
 const DEFAULTS = {range: '1Y', freq: 'D', ma: 'raw', baselineMode: 'avg', excludedYears: [], route: null};
 const COLORS = {crude: '#D98E04', lng: '#2F6FDE', product: '#7E57C2', baseline: '#8A93A6', neg: '#D6454B', pos: '#1E9E62', gap: '#B8BECC',
@@ -206,7 +214,7 @@ const ctxFor = k => {
   const s = subs[k];
   return {sub: k, data: dataObj, state, setState, util,
     on(ev, fn) { if (ev !== 'change' && ev !== '*') return () => {}; s.handlers.push(fn); return () => { const i = s.handlers.indexOf(fn); if (i >= 0) s.handlers.splice(i, 1); }; },
-    ui: {...ui, filterBar: o => filterBar({...o, sub: k})}, charts, colors: COLORS, goto: api.goto};
+    ui: {...ui, filterBar: o => filterBar({...o, sub: k}), card: (t, u, src, o) => card(t, u, src, {...o, sub: k}), question: (n, t, o) => question(n, t, {...o, sub: k}), stage: (l, t, o) => stage(l, t, {...o, sub: k}), head: o => head(o, k)}, charts, colors: COLORS, goto: api.goto};
 };
 const dataObj = {}; ['choke:GEO_CHOKE', 'flows:GEO_FLOWS', 'market:GEO_MARKET', 'security:GEO_SECURITY'].forEach(p => { const [a, b] = p.split(':'); Object.defineProperty(dataObj, a, {get: () => window[b], enumerable: true}); });
 
@@ -224,68 +232,119 @@ const tooltip = {
   hide() { if (tipEl) tipEl.hidden = true; }
 };
 
-/* ----- thanh bộ lọc ----- */
-const seg = (items, cur, on, label) => { const g = el('div', 'gf-seg'); g.setAttribute('role', 'group'); if (label) g.setAttribute('aria-label', label);
+/* ----- thanh bộ lọc: kiểu nút liền "Số kỳ" của trang (nhãn nhỏ bên trái, nút nhỏ, nút chọn nền xanh đậm) ----- */
+const seg = (items, cur, on, label) => { const g = el('div', 'gf-seg'); g.setAttribute('role', 'group'); if (label) { g.setAttribute('aria-label', label); g.append(el('span', 'gf-seg-l', label)); }
   items.forEach(([k, t]) => { const b = el('button', '', t); b.type = 'button'; b.dataset.k = k; b.setAttribute('aria-pressed', String(k === cur)); b.addEventListener('click', () => on(k)); g.append(b); }); return g; };
+const selSeg = (label, opts, cur, on) => { const g = el('label', 'gf-seg gf-sel'), sel = el('select'); g.append(el('span', 'gf-seg-l', label));
+  opts.forEach(([v, t]) => { const op = el('option', '', t); op.value = v; sel.append(op); }); sel.value = cur; sel.addEventListener('change', () => on(sel.value)); g.append(sel); return g; };
 function filterBar(o = {}) {
   const k = o.sub || active, s = subs[k]; if (s) s.barOpts = o;
   const bar = el('div', 'gf-bar'); bar.dataset.sub = k || '';
-  bar.append(el('span', 'gf-grp', 'Thời gian'), seg(RANGES.map(r => [r, r]), state.range, v => setState({range: v}), 'Khoảng thời gian'));
-  bar.append(el('span', 'gf-grp', 'Tần suất'), seg(FREQS, state.freq, v => setState({freq: v}), 'Tần suất'));
-  bar.append(el('span', 'gf-grp', 'MA'), seg(MAS, state.ma, v => setState({ma: v}), 'Trung bình trượt'));
+  bar.append(seg(RANGES.map(r => [r, r === 'All' ? 'Tất cả' : r]), state.range, v => setState({range: v}), 'Thời gian'));
+  bar.append(seg(FREQS, state.freq, v => setState({freq: v}), 'Tần suất'));
+  bar.append(seg(MAS, state.ma, v => setState({ma: v}), 'MA'));
   if (o.baseline) {
-    const g = el('label', 'gf-grp', 'Baseline '), sel = el('select'); BASES.forEach(([v, t]) => { const op = el('option', '', t); op.value = v; sel.append(op); }); sel.value = state.baselineMode;
-    sel.addEventListener('change', () => setState({baselineMode: sel.value})); g.append(sel); bar.append(g);
+    bar.append(selSeg('Cơ sở', BASES, state.baselineMode, v => setState({baselineMode: v})));
     const yrs = Array.isArray(o.excludeYears) ? o.excludeYears : (o.excludeYears ? Array.from({length: 6}, (_, i) => new Date().getFullYear() - 6 + i) : []);
-    if (yrs.length) { bar.append(el('span', 'gf-grp', 'Loại năm')); yrs.forEach(y => { const c = el('button', 'gf-chip', String(y)); c.type = 'button'; c.setAttribute('aria-pressed', String(state.excludedYears.includes(y)));
-      c.addEventListener('click', () => { const x = new Set(state.excludedYears); x.has(y) ? x.delete(y) : x.add(y); setState({excludedYears: [...x].sort()}); }); bar.append(c); }); }
+    if (yrs.length) { const g = el('div', 'gf-seg gf-years'); g.append(el('span', 'gf-seg-l', 'Loại năm')); yrs.forEach(y => { const c = el('button', '', String(y)); c.type = 'button'; c.setAttribute('aria-pressed', String(state.excludedYears.includes(y)));
+      c.addEventListener('click', () => { const x = new Set(state.excludedYears); x.has(y) ? x.delete(y) : x.add(y); setState({excludedYears: [...x].sort()}); }); g.append(c); }); bar.append(g); }
   }
-  if (o.routes && o.routes.length) {
-    const g = el('label', 'gf-grp', 'Tuyến '), sel = el('select'); [['', 'Tất cả'], ...o.routes.map(r => Array.isArray(r) ? r : [r.k, r.t])].forEach(([v, t]) => { const op = el('option', '', t); op.value = v; sel.append(op); }); sel.value = state.route || '';
-    sel.addEventListener('change', () => setState({route: sel.value || null})); g.append(sel); bar.append(g);
-  }
+  if (o.routes && o.routes.length) bar.append(selSeg('Tuyến', [['', 'Tất cả'], ...o.routes.map(r => Array.isArray(r) ? r : [r.k, r.t])], state.route || '', v => setState({route: v || null})));
   (o.extra || []).forEach(n => bar.append(n));
   if (s) { s.slot.replaceChildren(bar); }
   return bar;
 }
 function refreshBar(k) { const s = subs[k]; if (s) filterBar({...(s.barOpts || {}), sub: k}); }
 
-/* ----- thẻ, KPI, chú thích ----- */
+/* ----- thẻ chart (markup thẻ chuẩn của trang), KPI, tóm tắt, câu hỏi ----- */
 const STATUS = {live: 'live', official: 'official', estimate: 'estimate', proxy: 'proxy', stale: 'stale', gap: 'gap', missing: 'missing'};
-function footHtml(src) {
-  if (!src) return '';
-  if (typeof src === 'string') return `<span>${src}</span>`;
+// Dòng nguồn = .pw-src (chuẩn của trang: "Nguồn: …"); ngày quan sát cuối + data_status = .pw-src-note ngay dưới. src: chuỗi HTML hoặc {source,url,asOf,status}.
+function footParts(src) {
+  if (!src) return {src: '', note: '', asOf: ''};
+  if (typeof src === 'string') return {src: /^\s*(<[^>]+>\s*)*Nguồn\s*:/i.test(src) ? src : 'Nguồn: ' + src, note: '', asOf: ''};
   const name = src.url ? `<a href="${esc(src.url)}" target="_blank" rel="noopener">${esc(src.source || src.url)}</a>` : esc(src.source || '');
-  return `<span>Nguồn: ${name || '—'}</span><span>Quan sát cuối: ${src.asOf ? dmy(src.asOf) : '—'}</span><span class="gf-st" data-status="${esc(STATUS[src.status] || 'gap')}">data_status: ${esc(src.status || 'chưa rõ')}</span>`;
+  return {src: `Nguồn: ${name || '—'}`, asOf: src.asOf ? String(src.asOf).slice(0, 10) : '',
+    note: `Quan sát cuối: ${src.asOf ? dmy(src.asOf) : '—'} · <span class="gf-st" data-status="${esc(STATUS[src.status] || 'gap')}">data_status: ${esc(src.status || 'chưa rõ')}</span>`};
+}
+// chart-source.js rút gọn mọi .pw-src một lần (xóa ngày, chữ thường sau "·"); đánh dấu đã rút gọn để dòng nguồn của lõi giữ nguyên.
+const IH = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+function lockedSrc(node) {
+  Object.defineProperty(node, 'innerHTML', {configurable: true, get() { return IH.get.call(this); }, set(v) { IH.set.call(this, v); this.dataset.tidied = IH.get.call(this); }});
+  return node;
 }
 function card(title, unit, source, o = {}) {
-  const c = el('section', 'gf-card gf-c' + (o.span || 6)); if (o.chartId) c.dataset.chartId = o.chartId;
-  c.innerHTML = `<div class="gf-card-h"><div class="gf-card-t"><h3 class="gf-card-title">${title}</h3>${unit ? `<span class="gf-card-unit">${unit}</span>` : ''}</div><div class="gf-tools"></div></div><div class="gf-body"></div><div class="gf-foot"></div>`;
-  const body = c.querySelector('.gf-body'), foot = c.querySelector('.gf-foot'), tools = c.querySelector('.gf-tools');
-  foot.innerHTML = footHtml(source);
-  const btn = (t, tip, fn) => { const b = el('button', '', t); b.type = 'button'; b.title = tip; b.addEventListener('click', fn); tools.append(b); };
-  if (o.csv !== false) btn('CSV', 'Tải dữ liệu CSV', () => exportCSV(c.dataset.chartId));
-  if (o.png !== false) btn('PNG', 'Lưu ảnh', () => exportPNG(c));
-  if (o.fs !== false) btn('⛶', 'Phóng to', () => fullscreen(c));
-  return {el: c, body, foot, tools, setFooter(s) { foot.innerHTML = footHtml(s); }, set chartId(v) { c.dataset.chartId = v; }};
+  const c = el('div', 'card gf-card gf-c' + (o.span || 6)); if (+o.span === 12) c.classList.add('gf-full'); if (o.chartId) c.dataset.chartId = o.chartId;
+  c.innerHTML = `<div class="chart-title gf-card-title">${title}</div><div class="chart-sub gf-card-unit"${unit ? '' : ' hidden'}>${unit || ''}</div><div class="gf-body"></div>`;
+  const body = c.querySelector('.gf-body'), foot = lockedSrc(el('div', 'pw-src gf-foot')), note = el('p', 'chart-caveat pw-src-note gf-obs'), tools = el('div', 'gf-tools'); tools.hidden = true;
+  c.append(foot, note);
+  const setFooter = s => { const p = footParts(s); foot.hidden = !p.src; foot.innerHTML = p.src; note.hidden = !p.note; note.innerHTML = p.note; if (p.asOf) c.dataset.asof = p.asOf; else delete c.dataset.asof; };
+  setFooter(source);
+  return {el: c, body, foot, note, tools, setFooter, setAsOf(d) { if (d) c.dataset.asof = String(d).slice(0, 10); else delete c.dataset.asof; }, set chartId(v) { c.dataset.chartId = v; }};
 }
+// Ô số chuẩn .kpi.dk-kpi (label l / value v / delta / sub s). o: {unit, delta, deltaText, deltaDigits, deltaUnit, deltaLabel, invert, sub|note, spark:[số…]}
 function kpi(label, value, o = {}) {
-  const k = el('div', 'gf-kpi'); if (o.color) k.style.setProperty('--gf-kc', o.color);
-  const d = o.delta, dc = !isNum(d) ? '' : (d > 0 ? 'pos' : d < 0 ? 'neg' : '') ; const cls = o.invert && dc ? (dc === 'pos' ? 'neg' : 'pos') : dc;
-  k.innerHTML = `<div class="gf-kpi-l">${label}</div><div class="gf-kpi-v">${value}${o.unit ? `<small>${o.unit}</small>` : ''}</div>`
-    + (o.deltaText != null || isNum(d) ? `<div class="gf-kpi-d ${cls}">${o.deltaText != null ? o.deltaText : signed(d, o.deltaDigits ?? 1) + (o.deltaUnit || '%')}${o.deltaLabel ? ' ' + o.deltaLabel : ''}</div>` : '')
-    + (o.note ? `<div class="gf-kpi-n">${o.note}</div>` : '');
+  const k = el('div', 'kpi dk-kpi'), d = o.delta, dc = !isNum(d) ? '' : (d > 0 ? 'pos' : d < 0 ? 'neg' : ''), cls = o.invert && dc ? (dc === 'pos' ? 'neg' : 'pos') : dc;
+  const arrow = !isNum(d) ? '' : d > 0 ? '▲ ' : d < 0 ? '▼ ' : '■ ';
+  const dt = o.deltaText != null ? o.deltaText : isNum(d) ? arrow + signed(d, o.deltaDigits ?? 1) + (o.deltaUnit ?? '%') + (o.deltaLabel ? ' ' + o.deltaLabel : '') : '';
+  let sp = '';
+  const pts = (o.spark || []).filter(isNum);
+  if (pts.length > 2) { const lo = Math.min(...pts), hi = Math.max(...pts), r = hi - lo || 1, up = pts.at(-1) >= pts[0];
+    sp = `<div class="mkt-sparkwrap"><svg class="mkt-spark ${up ? 'up' : 'dn'}" viewBox="0 0 100 26" preserveAspectRatio="none" width="100%" height="26" aria-hidden="true"><polyline vector-effect="non-scaling-stroke" points="${pts.map((v, i) => (i / (pts.length - 1) * 100).toFixed(1) + ',' + (24 - (v - lo) / r * 22).toFixed(1)).join(' ')}"/></svg></div>`; }
+  k.innerHTML = `<div class="label l">${label}</div><div class="value v">${value}${o.unit ? `<small>${o.unit}</small>` : ''}</div>`
+    + `<div class="delta${cls ? ' ' + cls : ''}">${dt}</div><div class="sub s">${o.sub ?? o.note ?? ''}</div>${sp}`;
   return k;
 }
-const kpiRow = items => { const g = el('div', 'gf-kpis'); items.forEach(n => g.append(n)); return g; };
+const kpiRow = (...items) => { const g = el('section', 'grid kpis pp-kpis gf-kpirow'); items.flat().forEach(n => n && g.append(n)); return g; };
+// Dải tóm tắt .tr-recap > button.tr-tile. items [{k, v, unit, s (HTML), onClick | target (phần tử/selector cuộn tới)}]
+function recap(items) {
+  const box = el('div', 'tr-recap gf-recap'); box.setAttribute('aria-label', 'Tóm tắt số liệu mới nhất, lấy từ các chart bên dưới');
+  (items || []).forEach(it => {
+    const b = el('button', 'tr-tile', `<span class="tr-k">${it.k ?? ''}</span><span class="tr-v">${it.v ?? '—'}${it.unit ? `<small>${it.unit}</small>` : ''}</span><span class="tr-s">${it.s ?? ''}</span>`); b.type = 'button';
+    b.addEventListener('click', () => { if (it.onClick) return it.onClick(it);
+      const t = typeof it.target === 'string' ? document.querySelector(it.target) : it.target; const cd = t && (t.closest ? t.closest('.card') || t : t);
+      if (cd) { cd.scrollIntoView({behavior: 'smooth', block: 'center'}); cd.classList.remove('tr-flash'); void cd.offsetWidth; cd.classList.add('tr-flash'); } });
+    box.append(b);
+  });
+  return box;
+}
+// Câu hỏi đánh số: section.pp-panel.pp-q > header.pp-ph + lưới thẻ. Trả host (module gắn card.el vào host); host.panel = section.
+// Tự gắn vào thân sub-tab (o.parent đổi nơi gắn). Mặc định 2 cột; card span 12/8 trải cả hàng.
+function question(num, title, o = {}) {
+  const k = o.sub || active, p = el('section', 'pp-panel pp-q gf-q gf-c12'); if (o.id) p.id = o.id;
+  p.innerHTML = `<header class="pp-ph"><span class="pp-num">${esc(num)}</span><div><h3>${title}</h3></div></header>`;
+  const host = el('div', 'pp-main gf-qgrid cl-wide-src'); p.append(host); host.panel = p;
+  const parent = o.parent || (subs[k] && subs[k].body); if (parent) parent.append(p);
+  return host;
+}
+// Tiêu đề khâu .pp-stage (nhãn nhỏ nền xanh + tiêu đề). Tự gắn vào thân sub-tab.
+function stage(label, title, o = {}) {
+  const k = o.sub || active, h = el('div', 'pp-stage gf-c12', `<span>${esc(label)}</span><h3>${title}</h3>`); if (o.id) h.id = o.id;
+  const parent = o.parent || (subs[k] && subs[k].body); if (parent) parent.append(h); return h;
+}
+// Đầu sub-tab: ui.head({desc, title, asOf}) ghi đè mô tả/ngày (asOf mặc định = ngày quan sát cuối lớn nhất của các thẻ trong sub-tab).
+function head(o = {}, k = active) {
+  const s = subs[k]; if (!s) return; Object.assign(s.headOpts, o); refreshHead(k);
+}
+const ASOF_RE = /(?:cuối|mới nhất)[^:]{0,30}:\s*(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}|\d{4}-\d{2}(?:-\d{2})?)/i;
+const toISO = v => { if (!v) return ''; v = String(v); if (/^\d{4}-\d{2}/.test(v)) return v.slice(0, 10); const m = v.split('/').reverse(); return m.length === 3 ? `${m[0]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : m.length === 2 ? `${m[0]}-${m[1].padStart(2, '0')}` : ''; };
+function refreshHead(k) {
+  const s = subs[k]; if (!s) return; const h = s.headOpts; let best = '';
+  if (h.asOf !== undefined) best = toISO(h.asOf);
+  else s.body.querySelectorAll('.card').forEach(c => { let d = c.dataset.asof || ''; if (!d) { const t = [...c.querySelectorAll(':scope > .pw-src, :scope > .pw-src-note')].map(n => n.textContent).join(' '); const m = ASOF_RE.exec(t); d = m ? toISO(m[1]) : ''; }
+    if (d && (!best || d2t(d) > d2t(best))) best = d; });
+  const a = s.head.querySelector('.pp-asof'), t = best ? 'Dữ liệu mới nhất: ' + dmy(best) : ''; if (a.textContent !== t) a.textContent = t;
+  const p = s.head.querySelector('p'), d = h.desc ?? SUB_DESC[k]; if (p && p.textContent !== d) p.textContent = d;
+  const h2 = s.head.querySelector('h2'); if (h2 && h.title && h2.textContent !== h.title) h2.textContent = h.title;
+}
 const note = msg => el('p', 'gf-note', 'Chưa có dữ liệu: ' + esc(String(msg).replace(/^Chưa có dữ liệu:\s*/i, '')));
-function legendToggle(host, items, onChange) {  // items [{key,label,color,dash,box}] → nút bật/tắt; onChange(hiddenSet)
-  const g = el('div', 'gf-legend'), hidden = new Set();
-  items.forEach(it => { const b = el('button', '', `<i class="${it.dash ? 'dash' : it.box ? 'box' : ''}" style="--c:${it.color}"></i>${esc(it.label)}`); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
-    b.addEventListener('click', () => { const off = !hidden.has(it.key); off ? hidden.add(it.key) : hidden.delete(it.key); b.setAttribute('aria-pressed', String(!off)); onChange && onChange(hidden); }); g.append(b); });
+// Chú giải bật/tắt chuỗi: kiểu .cts-legend của trang (chấm màu + tên). items [{key,label,color,dash,box}]; onChange(hiddenSet)
+function legendToggle(host, items, onChange) {
+  const g = el('div', 'cts-legend gf-legend'), hidden = new Set(); g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Chú giải, bấm để ẩn/hiện');
+  items.forEach(it => { const b = el('button', '', `<i style="${it.dash ? `background:transparent;border:2px dashed ${it.color}` : `background:${it.color}`}${it.box ? ';border-radius:3px' : ''}"></i>${esc(it.label)}`); b.type = 'button'; b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', () => { const off = !hidden.has(it.key); off ? hidden.add(it.key) : hidden.delete(it.key); b.setAttribute('aria-pressed', String(!off)); b.classList.toggle('off', off); onChange && onChange(hidden); }); g.append(b); });
   host && host.append(g); return g;
 }
-function fullscreen(node) {
+function fullscreen(node) {   // không còn nút trên giao diện; giữ hàm cho mã cũ
   const c = node.closest('.gf-card') || node, on = !c.classList.contains('gf-fs'); c.classList.toggle('gf-fs', on);
   const esc_ = e => { if (e.key === 'Escape') { c.classList.remove('gf-fs'); document.removeEventListener('keydown', esc_); fire(); } };
   const fire = () => setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
@@ -355,7 +414,7 @@ function xTickFormatter(labels, freq) {
 function timeChart(kind, host, spec) {
   if (!window.Chart) { host.append(note('thư viện Chart.js chưa nạp.')); return null; }
   const wrap = chartHost(host, spec, spec.tall), cv = el('canvas');
-  const lg = spec.legend !== false && (spec.series || []).length > 1 ? el('div') : null; if (lg) wrap.before(lg);
+  const lg = spec.legend !== false && (spec.series || []).length > 1 ? el('div') : null; if (lg) wrap.after(lg);
   wrap.append(cv);
   const stacked = kind === 'stacked' || spec.stack || (kind === 'area' && spec.stack !== false && spec.stacked);
   const fm = spec.format || (v => num(v, 1)), hasY1 = (spec.series || []).some(s => s.yAxis === 'y1');
@@ -470,7 +529,7 @@ const charts = {
 };
 
 /* ---------- khung sub-tab ---------- */
-const ui = {card, kpi, kpiRow, filterBar, legendToggle, tooltip, exportCSV, exportPNG, fullscreen, note, el, esc};
+const ui = {card, kpi, kpiRow, recap, question, stage, head, filterBar, seg, selSeg, legendToggle, tooltip, note, el, esc, exportCSV, exportPNG, fullscreen};   // exportCSV/exportPNG/fullscreen: không còn nút trên giao diện
 
 /* Nạp theo yêu cầu data/geo-chokepoints.js (~4,9 MB): chỉ tải khi mở một sub-tab cần nó (s3 không cần), không chặn trang Dầu khí. */
 let chokeLoad = null;
@@ -492,7 +551,7 @@ function renderSub(k) {
   }
   const fn = regs[k];
   if (s.rendered && s.fnUsed === fn) return;
-  if (s.rendered) { s.handlers.length = 0; s.body.replaceChildren(); }
+  s.handlers.length = 0; s.body.replaceChildren();   // luôn xóa (kể cả dòng "Đang nạp dữ liệu…" khi chưa rendered)
   s.rendered = true; s.fnUsed = fn;
   if (!fn) { s.body.append(el('div', 'gf-c12', '')); s.body.firstChild.append(note('mục này chưa có module biểu đồ.')); return; }
   try { fn(s.body, ctxFor(k)); }
@@ -505,7 +564,7 @@ function show(k, patch) {
   if (prev !== k) loadState(k);
   if (patch) Object.assign(state, patch);
   saveState();
-  const s = subs[k]; if (!s.barOpts) s.barOpts = {}; filterBar({...s.barOpts, sub: k});
+  const s = subs[k]; if (!s.barOpts) s.barOpts = {}; filterBar({...s.barOpts, sub: k}); refreshHead(k);
   if (root && root.offsetParent !== null) {
     const first = !s.rendered || s.fnUsed !== regs[k]; renderSub(k);
     if (!first && s.seen !== version) { s.seen = version; s.handlers.forEach(h => { try { h({type: 'change', state, reason: 'activate'}); } catch (e) { console.error('[GeoFlows]', e); } }); }
@@ -525,15 +584,19 @@ const api = {
   },
   mount(r) {
     if (mounted || !r) return; root = r; mounted = true;
+    // tab-recap.js tự dựng dải tóm tắt ở đầu tab 07 (ngoài khung này) khi sub-tab không có .pp-kpis ≥ 3 ô; khung đã có ui.recap/kpiRow riêng nên bỏ dải tự động.
+    const outer = root.closest('.pp-pane'); if (outer) { const rm = () => outer.querySelectorAll(':scope > .tr-recap').forEach(n => n.remove()); rm(); new MutationObserver(rm).observe(outer, {childList: true}); }
     const nav = el('div', 'gf-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Dòng chảy thương mại'); root.append(nav);
     SUBS.forEach(([k, t], i) => {
       const b = el('button', '', `<span>${i + 1}</span>${t}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `gf-${k}-tab`; b.dataset.sub = k; b.setAttribute('aria-controls', `gf-${k}`);
       const pane = el('div', 'gf-pane'); pane.id = `gf-${k}`; pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', b.id); pane.hidden = true;
-      const slot = el('div', 'gf-slot'), body = el('div', 'gf-grid gf-body-grid'); pane.append(slot, body);
+      const hd = el('header', 'pp-head gf-head', `<div><span class="pp-k">07.${i + 1}</span><h2>${t}</h2><p>${SUB_DESC[k] || ''}</p></div><span class="pp-asof"></span>`);
+      const slot = el('div', 'gf-slot'), body = el('div', 'gf-grid gf-body-grid'); pane.append(hd, slot, body);
       b.addEventListener('click', () => show(k));
       b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + SUBS.length) % SUBS.length; subs[SUBS[j][0]].btn.click(); subs[SUBS[j][0]].btn.focus(); });
       nav.append(b); root.append(pane);
-      subs[k] = {btn: b, pane, slot, body, rendered: false, handlers: [], seen: 0, barOpts: {}};
+      subs[k] = {btn: b, pane, slot, body, head: hd, headOpts: {}, rendered: false, handlers: [], seen: 0, barOpts: {}};
+      let tm = 0; new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => refreshHead(k), 120); }).observe(body, {childList: true, subtree: true});
     });
     let k0 = 's1'; try { const q = new URL(location.href).searchParams.get('geo'); k0 = SUBS.some(x => x[0] === q) ? q : (store.read()._active || 's1'); } catch (e) { /* bo qua */ }
     show(SUBS.some(x => x[0] === k0) ? k0 : 's1');
