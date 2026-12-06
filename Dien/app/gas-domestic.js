@@ -178,26 +178,6 @@
     return base(s, { labels: lbls(w.keys, f), datasets: [{ label: cur[1], data: w.cut(s.vals), type: 'bar', color: C.gas }, { label: 'So cùng kỳ (%)', data: w.cut(D.yoy(s.vals, 12 / STEP[f])), color: C.lng, y: 'y2' }], y: { title: s.unit }, y2: { title: '%', pct: true, zero: false }, controls: [{ id: 'def', label: 'Định nghĩa', options: have.map(d => ({ id: d[0], label: d[1] })) }, ...freqCtl(fs, st)], note: 'Một định nghĩa mỗi lần, không ghép chuỗi' });
   } });
 
-  /* Ô số "công bố riêng": mỗi ô một số có kỳ, phạm vi, nguồn; không vẽ cột/đường, không cộng, không nối các ô với nhau. */
-  const periodTxt = r => { const en = r.end, st = String(r.raw.period_start || '').slice(0, 10);
-    if (r.freq === 'annual') return 'Năm ' + en.slice(0, 4);
-    if (r.freq === 'cumulative_to_date') return 'Lũy kế đến ' + D.dateVi(en);
-    if (r.freq === 'cumulative_ytd') return 'Lũy kế ' + D.dateVi(st).slice(0, 5) + '–' + D.dateVi(en);
-    if (r.freq === 'semiannual') return (+en.slice(5, 7) <= 6 ? '6 tháng đầu ' : '6 tháng cuối ') + en.slice(0, 4);
-    return st && st !== en ? D.dateVi(st) + '–' + D.dateVi(en) : D.dateVi(en); };
-  const tileOf = (r, label, chips) => ({ label, value: r.v, unit: D.unitLabel(r.unit), dec: r.v % 1 ? 2 : 0, period: periodTxt(r), source: D.sources([r])[0], chips: [D.statusLabel(r.status), ...(chips || [])], title: D.scopeLabel(r.scope) + (r.basis ? ' · ' + r.basis : '') });
-  const tiles = (host, specs) => { const g = D.h('div', 'gas-kpis'); specs.forEach(sp => { const el = D.kpi(sp); const sl = el.querySelector('.gas-kpi-s'); (sp.chips || []).filter(Boolean).forEach(c => el.insertBefore(D.h('div', 'gas-kpi-p', D.esc(c)), sl)); if (sp.title) el.title = sp.title; g.append(el); }); host.append(g); };
-  const tileCsv = (specs, rows) => [['Chỉ tiêu', 'Giá trị', 'Đơn vị', 'Kỳ', 'Trạng thái', 'Phạm vi'], ...specs.map((sp, i) => [sp.label, sp.value, sp.unit, sp.period, D.statusLabel(rows[i].status), D.scopeLabel(rows[i].scope)])];
-  const tileCard = (id, title, where, mk) => ({ id, title, span: 'full', time: false, build() {
-    const l = D.obs({ status: 'any', where: r => where(r) }); if (!l.length) return null; const rows = mk.order(l), specs = rows.map(r => mk.spec(r));
-    return { custom: host => tiles(host, specs), sources: D.sources(l), meta: D.meta(l), unit: mk.unit || '', note: mk.note, csvRows: tileCsv(specs, rows) };
-  } });
-
-  const PV_LNG = { pvgas_gas_produced_supplied_incl_lng: 'Khí sản xuất và cung cấp (gồm LNG tái hóa)', pvgas_gas_received_incl_lng: 'Khí tiếp nhận (gồm LNG nhập khẩu)', pvgas_gas_consumption: 'Khí tiêu thụ (gồm LNG tái hóa)' };
-  C_.push(tileCard('c8', 'C8 · Số công bố PV GAS toàn Tổng công ty — GỒM LNG tái hóa (không phải khí khô nội địa)', r => r.ds === 'regional_gas_deliveries' && PV_LNG[r.metric] && r.asset === 'pvgas_group',
-    { order: l => l.slice().sort((a, b) => (a.metric < b.metric ? -1 : a.metric > b.metric ? 1 : a.end < b.end ? -1 : 1)), spec: r => tileOf(r, PV_LNG[r.metric], ['Gồm LNG tái hóa · không so với NSO/Petrovietnam']), note: 'Mỗi ô là một số công bố riêng, không cộng và không ghép với khí khô nội địa' }));
-  C_.push(tileCard('c9', 'C9 · Khí PV GAS cấp cho sản xuất điện theo khu vực (báo cáo PV GAS gửi Bộ Công Thương)', r => r.ds === 'regional_gas_deliveries' && r.metric === 'pvgas_gas_supplied_to_power',
-    { order: l => l.slice().sort((a, b) => (a.asset < b.asset ? -1 : a.asset > b.asset ? 1 : a.end < b.end ? -1 : 1)), spec: r => { const m = String(r.basis || '').match(/GỒM\s+([\d.,]+)\s+triệu\s+Sm3\s+LNG/i); return tileOf(r, 'Khí cấp cho sản xuất điện · ' + D.assetName(r.asset), [m ? 'Gồm ' + m[1] + ' triệu Sm³ LNG tái hóa' : r.asset === 'region_dong_nam_bo' ? 'Nguồn không nêu có gồm LNG tái hóa hay không' : '']); }, note: 'Khác chỉ tiêu PGV (chỉ nhà máy của PGV) và khác khí về bờ/khí khai thác' }));
 
   /* ================= D. Bể & mỏ ================= */
   const D_ = [];
@@ -242,9 +222,6 @@
     return { custom: host => D.waterfall(host, { steps, unit: u }), sources: D.sources(all), meta: D.meta(all), period: D.label(pk, c.f) + ' → ' + D.label(c.k, c.f), unit: u, note: 'Chỉ tập hợp mỏ có dữ liệu; không phải toàn bộ biến động nguồn khí Việt Nam', csvRows: [['Bước', 'Giá trị (' + u + ')'], ...steps.map(s => [s.label, s.v])] };
   } });
 
-  const MK = { associated_gas_cumulative_collected: ['Khí đồng hành thu gom và xử lý lũy kế', 'Khí đồng hành', 0], associated_gas_cumulative_delivered_onshore: ['Khí đồng hành đưa về bờ lũy kế (tập con của mốc thu gom, không cộng)', 'Khí đồng hành', 0], non_associated_gas_cumulative_commercial: ['Khí thương phẩm lũy kế', 'Khí mỏ khí (không đồng hành)', 1], gas_cumulative_output_unclassified: ['Sản lượng khí lũy kế', 'Không phân loại', 2], gas_cumulative_delivered_onshore_unclassified: ['Khí về bờ lũy kế', 'Không phân loại', 2], gas_cumulative_gaslift_unclassified: ['Khí gaslift lũy kế', 'Không phân loại', 2] };
-  D_.push(tileCard('d5', 'D5 · Mốc sản lượng khí lũy kế theo công bố (không phải sản lượng theo kỳ, không cộng giữa các ô)', r => r.ds === 'gas_associated_vs_nonassociated' && MK[r.metric],
-    { order: l => l.slice().sort((a, b) => MK[a.metric][2] - MK[b.metric][2] || (a.end < b.end ? 1 : -1)), spec: r => tileOf(r, MK[r.metric][0] + ' · ' + D.assetName(r.asset), ['Loại khí: ' + MK[r.metric][1], 'Phạm vi: ' + D.scopeLabel(r.scope).replace(/;.*$/, '').slice(0, 120)]), note: 'Mốc cộng dồn từ khi bắt đầu khai thác đến ngày chốt; các mốc khác phạm vi, khác ngày chốt' }));
 
   /* ================= E. PM3–CAA ================= */
   const E_ = [], PM = 'pm3_caa';
