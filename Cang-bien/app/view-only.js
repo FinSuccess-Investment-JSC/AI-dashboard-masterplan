@@ -28,7 +28,7 @@
     '.fs-sb','nav.fs-strip','nav.site-navigation','.fs-search',                    // chuyển ngành
     '.tabs','.majortabs','.major-tabs',                                              // tab lớn (và tab trong thẻ của trang Đường)
     '.cl-nav','.pane-subtabs','.world-subtabs','.subtabs','.sticky-geography',        // sub-tab
-    '.of-nav','.fiscbar-nav','[class*="-subnav"]',
+    '.of-nav','.fiscbar-nav','[class*="-subnav"]','.gmi-nav',
     '.xm-tabs','.rc-tabs','.hkx-tabs','.hkx-nav',                                    // tab mô hình kinh doanh
     'nav[class*="-groups"]','.sp-groups','aside[class*="-toc"]','nav.pp-flow',       // tab Chính sách, thanh chuỗi giá trị
     '.pv-toc','.sa-seg'                                                              // khung Mục lục ☰, Gọn / Đầy đủ

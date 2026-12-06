@@ -170,9 +170,10 @@ const pick = (k, old) => REG(k).length ? REG(k) : old;
 if (PANG) POLICY_SUBS.forEach(x => { if (REG('policy:' + x.k).length) x.items = REG('policy:' + x.k); });
 const PWORLD = {k: 'world', t: 'Thị trường thế giới', d: 'Cầu cá thịt trắng ở Mỹ, EU, Trung Quốc: nhập khẩu theo nước, giá nhập khẩu, cá cạnh tranh, vị thế cá tra Việt Nam.', items: REG('world')};
 const PEXPORT = {k: 'export', t: 'Xuất khẩu Việt Nam', d: 'Kim ngạch xuất khẩu cá tra theo tháng, theo thị trường, giá xuất khẩu và doanh nghiệp dẫn đầu.', items: REG('export')};
+const PGMI = {k: 'gmi', t: 'Thị trường xuất khẩu', d: 'Nguồn cung Việt Nam theo thị trường: tổng quan toàn cầu, Trung Quốc, Mỹ, Brazil — sản lượng, đơn giá, thị phần, mùa vụ, cạnh tranh cá thịt trắng.', items: REG('gmi')};
 const PCHAIN = {k: 'chain', t: 'Chuỗi cá tra', d: 'Đầu vào (giống, thức ăn) → Sản xuất (diện tích, sản lượng, giá cá nguyên liệu) → Đầu ra (giá xuất khẩu, chênh lệch sau nguyên liệu và thuế).',
   flow: [['in', 'Đầu vào', 'Giống, thức ăn'], ['prod', 'Sản xuất', 'Nuôi, cá nguyên liệu'], ['out', 'Đầu ra', 'Giá bán, chênh lệch']], items: REG('chain')};
-const PANG_MT2 = [PWORLD, PEXPORT, PCHAIN.items.length ? PCHAIN : CHAIN].filter(x => x.items?.length);
+const PANG_MT2 = [PWORLD, PEXPORT, PGMI, PCHAIN.items.length ? PCHAIN : CHAIN].filter(x => x.items?.length);
 const TREE = {
   mt1: {title: 'Tổng quan ngành', subs: [
     {k: 'map', t: 'Bản đồ ngành', s: PANG ? 'Giống, thức ăn → nuôi → phi lê → xuất khẩu' : 'Thức ăn → tôm nuôi → chế biến → xuất khẩu', d: PANG ? 'Thức ăn và giống → vùng nuôi → chế biến phi lê → thị trường xuất khẩu; vị trí doanh nghiệp cá tra và ASM (thức ăn, sở hữu IDI).' : 'Thức ăn → tôm nuôi (hộ nuôi, một phần tự nuôi) → chế biến → thị trường xuất khẩu; đối thủ Ecuador, Ấn Độ và thuế Mỹ.', items: [

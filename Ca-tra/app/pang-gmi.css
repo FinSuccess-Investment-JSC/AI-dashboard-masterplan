@@ -1,0 +1,55 @@
+/* Cá tra › Bức tranh ngành › Thị trường xuất khẩu (Global Pangasius Market Intelligence): app/pang-gmi.js */
+.gmi{display:block}
+.gmi-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:0 0 6px}
+.gmi-nav{display:flex;gap:6px;overflow-x:auto;padding:6px 2px;scrollbar-width:thin;flex:1 1 420px;min-width:0}
+.gmi-nav button{flex:0 0 auto;font:inherit;font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);cursor:pointer;white-space:nowrap}
+.gmi-nav button[aria-selected="true"]{background:#E3F5F5;border-color:#2a9fa3;font-weight:700;color:#11393b}
+.gmi-nav button[disabled]{opacity:.45;cursor:not-allowed}
+.gmi-nav button:focus-visible{outline:2px solid #c98a00;outline-offset:2px}
+.gmi-win{display:inline-flex;border:1px solid var(--line,#d6dbe8);border-radius:8px;overflow:hidden}
+.gmi-win button{font:inherit;font-size:11.5px;font-weight:700;padding:5px 10px;border:0;background:var(--card,#fff);color:#51556b;cursor:pointer}
+.gmi-win button.on{background:#1D2678;color:#fff}
+.gmi-pane{display:grid;gap:14px}
+.gmi-note{font-size:12px;line-height:1.55;color:var(--muted,#64748B);margin:0}
+.gmi-lv{display:inline-block;font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:999px;background:#fff5d4;color:#8a6400;margin-right:4px}
+.gmi-lv.A{background:#e3f5f5;color:#11393b}
+.gmi-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.gmi-kpi{background:var(--card,#fff);border:1px solid var(--line,#E3E8F0);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.gmi-kpi .l{font-size:10.5px;font-weight:700;text-transform:uppercase;color:var(--muted,#64748B)}
+.gmi-kpi .v{font-size:21px;font-weight:800;color:#1D2678}
+.gmi-kpi .v small{font-size:12px;font-weight:600;color:var(--muted,#64748B)}
+.gmi-kpi .d{font-size:11.5px;font-weight:700}
+.gmi-kpi .d.up{color:#2B8E91}.gmi-kpi .d.dn{color:#c62828}
+.gmi-kpi svg{width:100%;height:26px}
+.gmi-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:980px){.gmi-grid.two{grid-template-columns:1fr 1fr}}
+.gmi-pane .card{margin:0;min-width:0}
+.gmi-sum{background:var(--card,#fff);border:1px solid var(--line,#E3E8F0);border-radius:12px;padding:10px 14px}
+.gmi-sum h4{margin:0 0 6px;font-size:13px;color:#1D2678}
+.gmi-sum ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:12.5px;line-height:1.55}
+.gmi-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.gmi-ctl input,.gmi-ctl select{font:inherit;font-size:12px;border:1px solid var(--line,#dfe6f7);border-radius:7px;padding:4px 8px;background:#fff;color:#1D2678}
+.gmi-mon{overflow:auto;max-height:520px}
+.gmi-mon table{width:100%;border-collapse:collapse;font-size:12px}
+.gmi-mon th{position:sticky;top:0;background:#f5f7fc;text-align:right;padding:6px 8px;cursor:pointer;white-space:nowrap;color:#1D2678}
+.gmi-mon th:first-child,.gmi-mon td:first-child{text-align:left}
+.gmi-mon td{padding:5px 8px;text-align:right;border-top:1px solid #eef0f6;white-space:nowrap}
+.gmi-mon tr.go{cursor:pointer}.gmi-mon tr.go:hover td{background:#f0f4ff}
+.gmi-mon td .pos{color:#2B8E91}.gmi-mon td .neg{color:#c62828}
+.gmi-heat{overflow:auto}
+.gmi-heat .row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(14px,1fr);align-items:center;gap:1px;margin-bottom:1px}
+.gmi-heat .rl{position:sticky;left:0;background:var(--card,#fff);font-size:11px;padding-right:6px;white-space:nowrap;min-width:110px}
+.gmi-heat .c{height:20px;font-size:9px;display:flex;align-items:center;justify-content:center;color:#1d2333;min-width:14px}
+.gmi-heat .hd .c{height:14px;color:#64748B;font-size:9px}
+.gmi-ev{margin:6px 0 0;padding-left:18px;font-size:11.5px;line-height:1.5;color:var(--muted,#64748B)}
+.gmi-ev a{color:#1D2678}
+:root[data-theme=dark] .gmi-nav button,:root[data-theme=dark] .gmi-win button,:root[data-theme=dark] .gmi-kpi,:root[data-theme=dark] .gmi-sum{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
+:root[data-theme=dark] .gmi-kpi .v,:root[data-theme=dark] .gmi-sum h4{color:#c8cde6}
+:root[data-theme=dark] .gmi-win button.on{background:#59C5C8;color:#0b1620}
+:root[data-theme=dark] .gmi-mon th{background:#1b1b1b;color:#c8cde6}
+:root[data-theme=dark] .gmi-heat .rl{background:#161616}
+:root[data-theme=dark] .gmi-nav button[aria-selected="true"]{background:#123b3c;border-color:#59C5C8;color:#E3F5F5}
+:root[data-theme=dark] .gmi-ctl input,:root[data-theme=dark] .gmi-ctl select{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
+:root[data-theme=dark] .gmi-mon td{border-color:#2A2A2A}
+:root[data-theme=dark] .gmi-mon tr.go:hover td{background:#262b3d}
+:root[data-theme=dark] .gmi-ev a{color:#9aa5d8}
