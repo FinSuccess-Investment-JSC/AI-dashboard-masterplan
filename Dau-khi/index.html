@@ -39,10 +39,10 @@
 <script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
 <script src="../data/oil-financials.js?v=d51ea0285636" defer></script>
 <script src="app/oil-listed-data.js?v=3fe61b86e8e0" defer></script>
-<script src="app/company-trend.js?v=6248020314f2" defer></script>
+<script src="app/company-trend.js?v=a1fa41b05f7b" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=a386455b2446" defer></script>
-<script src="app/research-sources.js?v=2e0a8424c403" defer></script>
+<script src="app/research-sources.js?v=88bdfb626b67" defer></script>
 <script src="app/research-editorial.js?v=6a6bfd7dbf6a" defer></script>
 <script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
 <script src="app/table-fold.js?v=ef1324e22786" defer></script>
@@ -59,16 +59,16 @@
 <script src="../data/valuation-history.js?v=406f532757b1" defer></script>
 <script src="../data/oil-manual.js?v=ab67b88de5f3" defer></script>
 <script src="app/industry-fin.js?v=1fcc521b8b75" defer></script>
-<script src="app/sector-companies.js?v=05bcb8c857ff" defer data-label="dầu khí"></script>
+<script src="app/sector-companies.js?v=44976929e879" defer data-label="dầu khí"></script>
 <script src="../data/consensus-oil.js?v=9575276a9dd2" defer></script>
-<script src="app/sector-consensus.js?v=24d27a32b163" defer></script>
-<script src="app/peer-valuation.js?v=8886b7a92aae" defer data-auto></script>
+<script src="app/sector-consensus.js?v=b1b5bd1e3d06" defer></script>
+<script src="app/peer-valuation.js?v=db7ab2548c15" defer data-auto></script>
 <script src="../data/valuation-daily/oil.js?v=2ca4c7cb759c" defer></script>
 <script src="app/valuation-history-chart.js?v=f323abe377b0" defer></script>
-<script src="app/oil-finance.js?v=418f1052f84d" defer></script>
-<script src="../data/oil-policy.js?v=87a80c4dfbae" defer></script>
-<link rel="stylesheet" href="app/oil-policy.css?v=e174b7281cc2">
-<script src="app/oil-policy.js?v=e618116569e7" defer></script>
+<script src="app/oil-finance.js?v=9f033bcd271f" defer></script>
+<script src="../data/oil-policy.js?v=e8496571e177" defer></script>
+<link rel="stylesheet" href="app/oil-policy.css?v=09c5aa76c9d2">
+<script src="app/oil-policy.js?v=60d5b6a87d2b" defer></script>
 <script src="../data/oil-output.js?v=e679912ed976" defer></script>
 <script src="app/oil-output.js?v=03823026976e" defer></script>
 <script src="../data/pvd-rigs.js?v=3a177d27a51f" defer></script>
@@ -166,7 +166,7 @@
   <section class="hero">
     <h1>Bức tranh ngành dầu khí <em>Việt Nam</em></h1>
     <p>Giá dầu, crack spread, tồn kho, sản lượng khai thác trong nước và chuỗi dự án khí — đọc theo khung cân bằng vật chất thay vì theo tiêu đề tin tức. Nguyên tắc xuyên suốt: không suy thẳng từ giá dầu sang lợi nhuận doanh nghiệp, mà đi qua biến trung gian riêng của từng mô hình kinh doanh.</p>
-    <div class="tagrow">
+    <div class="tagrow" hidden>
       <span class="tag">Bản nghiên cứu: 03/09/2026 · rà 09/11/2026</span>
       <span class="tag">Ngày dữ liệu &amp; kiểm tra: ghi riêng tại từng chart</span>
       <span class="tag">Số liệu doanh nghiệp: ưu tiên công bố public</span>
@@ -189,13 +189,13 @@
       <div class="sub">USD/thùng · ULSD Bờ Vịnh trừ Brent, 01/09/2026</div>
       <svg class="spark" id="spk-crack" viewBox="0 0 100 26" width="100" height="26"></svg>
     </div>
-    <div class="kpi">
+    <div class="kpi" data-ov-hide="1">
       <div class="label">Tồn kho distillate Mỹ</div><div class="value">104,2</div>
       <div class="delta d-bad">▼ thấp nhất 6 năm cùng kỳ</div>
       <div class="sub">triệu thùng · <a class="src-link" href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WDISTUS1&amp;f=W" target="_blank" rel="noopener">EIA</a>, 28/08/2026</div>
       <svg class="spark" id="spk-dist" viewBox="0 0 100 26" width="100" height="26"></svg>
     </div>
-    <div class="kpi">
+    <div class="kpi" data-ov-hide="1">
       <div class="label">Tồn kho dầu thô Mỹ</div><div class="value">424,5</div>
       <div class="delta d-good">▲ 4,3% so cuối T7/2026</div>
       <div class="sub">triệu thùng · <a class="src-link" href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&amp;s=WCESTUS1&amp;f=W" target="_blank" rel="noopener">EIA</a>, 28/08/2026</div>
@@ -244,7 +244,7 @@
           <tr><td><b>PVT</b></td><td>HOSE · VN100</td><td>Vận tải dầu, khí, hóa chất</td><td><b>Cước vận tải</b> và cơ cấu spot so với hợp đồng dài hạn</td><td>Không xác định dấu theo giá dầu</td></tr>
         </tbody>
       </table></div>
-      <div class="source-note">Phân loại theo mô hình kinh doanh của từng doanh nghiệp; bảng biến trung gian dựa trên khung phân tích ngành và công bố doanh nghiệp. Hồ sơ đầy đủ và số liệu vận hành ở tab <b>6. Key players</b>.</div>
+      <div class="source-note">Phân loại theo mô hình kinh doanh của từng doanh nghiệp; bảng biến trung gian dựa trên khung phân tích ngành và công bố doanh nghiệp. Hồ sơ và số liệu từng mã ở tab <b>Tài chính ngành</b> › Doanh nghiệp niêm yết.</div>
     </div>
     <div class="card focus-card" style="margin-top:14px" data-block-id="dau-khi-04" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
       <details class="note-icon"><summary>ⓘ Độ tin cậy nguồn dữ liệu</summary><div>
@@ -741,7 +741,7 @@
 
   <div class="majorpane" data-tab="mt7" id="pane-mt7">
     <!-- 28/11/2026: luồng tin theo bố cục trang Điện (app/oil-news.js, data/oil/news.json → data/oil-news.js qua scripts/build_oil_news.py).
-         Chủ đề cũ "Hormuz · dòng chảy & tác động" thành một mục trong "Chủ đề đang theo dõi" (link Bức tranh ngành › 06, ?sub=flows#mt2).
+         Chủ đề cũ "Hormuz · dòng chảy & tác động" thành một mục trong "Chủ đề đang theo dõi" (link Bức tranh ngành › 06, ?sub=geo#mt2).
          Thẻ dau-khi-37, dau-khi-41 (sang Bức tranh ngành › 06) và dau-khi-38 (sang Tổng quan › 01) vẫn do app/oil-frame.js dời như trước;
          thẻ nguồn và khả năng tự động cập nhật giữ ở cuối tab. -->
     <section class="section"><div id="dk-news" aria-label="Tin ngành Dầu khí"><p role="status">Đang tải tin ngành Dầu khí…</p></div></section>

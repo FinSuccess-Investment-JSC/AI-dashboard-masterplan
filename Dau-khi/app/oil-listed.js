@@ -23,7 +23,7 @@ function build(host) {
     <div class="chart-sub">Mỗi chỉ tiêu một chart, theo quý từ BCTC hợp nhất (TTM cho số phát sinh, cuối quý cho số dư) · mục khâu chỉ vẽ mã của khâu · bấm chú giải để thêm bớt mã. Định giá ở sub-tab 03.</div>`));
   let n = 0;
   CT.XMATRIX.OIL_FIN.forEach(([sec, keys, gs], si) => {
-    const ts = gs ? tickersOf(gs) : ALL, metrics = si === 0 ? [...CT.BASE_METRICS.map(m => m[0]), ...keys] : keys;
+    const ts = gs ? tickersOf(gs) : ALL, metrics = keys;  // 07/12/2026: bỏ 5 chart chung (biên gộp, biên ròng, doanh thu, lãi gộp, lãi ròng) vì 01 đã có theo khâu
     const h = el('div', 'ol2-sec', `<h3 class="subhead">${esc(sec)}</h3><span>${esc(ts.join(', '))}${gs ? ' · chỉ tiêu riêng của khâu' : ' · ' + ts.length + ' mã, mặc định bật ' + CORE_DEFAULT.join(', ')}</span>`), g = el('div', 'ol3-grid');
     metrics.forEach(k => { const card = CT.mount(g, {sector: 'oil', metric: k, only: ts, compact: true, nosave: true, selected: gs ? ts : CORE_DEFAULT.filter(t => ts.includes(t))}); if (card) { card.classList.add('fs-share-host'); g.append(card); n++; } });
     if (g.children.length) { h.id = 'ol3-s' + si; wrap.append(h, g); }
@@ -35,12 +35,14 @@ function build(host) {
     b.addEventListener('click', () => { const top = h.getBoundingClientRect().top + scrollY - (jump.getBoundingClientRect().bottom - h.getBoundingClientRect().top > 0 ? 0 : 0) - jump.offsetHeight - 80; scrollTo({top, behavior: 'smooth'}); }); jump.append(b); });
   // Thanh sub-tab 01/02/03 cuộn khuất khi xuống sâu: thêm lối sang 01 và 03 ở cuối thanh nhảy (02/12/2026, người dùng tưởng mất tab Định giá).
   jump.append(el('span', 'ol3-sep'));
-  [['fin', '01 Tài chính ngành'], ['valuation', '03 Định giá']].forEach(([k, t]) => { const b = el('button', 'ol3-tab', t + ' →'); b.type = 'button';
+  [['fin', '01 Lợi nhuận theo khâu'], ['valuation', '03 Định giá & Consensus']].forEach(([k, t]) => { const b = el('button', 'ol3-tab', t + ' →'); b.type = 'button';
     b.addEventListener('click', () => { document.getElementById(`of-mt14-${k}-tab`)?.click(); scrollTo({top: (document.querySelector('.majorpane[data-tab="mt14"]')?.getBoundingClientRect().top || 0) + scrollY - 70, behavior: 'instant'}); }); jump.append(b); });
   wrap.querySelector('.ol3-head').after(jump);
   const secs = [...wrap.querySelectorAll('.ol2-sec')], mark = () => { const y = jump.getBoundingClientRect().bottom + 40; let cur = secs[0]; secs.forEach(s => { if (s.getBoundingClientRect().top <= y) cur = s; }); jump.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', String(b.dataset.to === cur?.id))); };
   addEventListener('scroll', mark, {passive: true}); setTimeout(mark, 100);
   wrap.append(el('div', 'pw-src', `Nguồn: BCTC hợp nhất quý (WiData), cùng bộ số với sub-tab 01 (dựng ${esc((D.built_at || '').slice(0, 10))}). ROE, ROCE dùng mẫu số bình quân đầu–cuối 4 quý; chưa loại giao dịch mẹ – con (GAS – CNG, PVT – PVP, PLX – PLC). Thiếu số kỳ đó thì không vẽ.`));
+  // 07/12/2026 (người dùng: gọn theo góc nhìn nhà đầu tư): thẻ chữ thuần dau-khi-32..35 ẩn (không xóa); giữ dau-khi-31 (tồn kho PLX so với Brent).
+  ['dau-khi-32', 'dau-khi-33', 'dau-khi-34', 'dau-khi-35'].forEach(id => { const n = host.querySelector(`[data-block-id="${id}"]`); if (n) { n.hidden = true; n.classList.add('of-hidden-legacy'); } });
   host.prepend(wrap); grabManual(host, wrap);
   setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
 }
@@ -57,7 +59,15 @@ const css = `.ol3-jump{position:sticky;top:var(--ol3-top,58px);z-index:6;display
 .ol2-sec b{font:700 14px Inter,sans-serif;color:#1D2678}.ol2-sec span{font-size:12px;color:#7a8399}html[data-theme=dark] .ol2-sec{border-color:#2c3670}html[data-theme=dark] .ol2-sec b{color:#dfe6f7}`;
 const st = document.createElement('style'); st.textContent = css; document.head.append(st);
 let tries = 0;
-function mount() { const host = document.querySelector('#of-mt14-listed .of-body'); if (host && window.CompanyTrend && window.OIL_FIN && window.IndustryFin) { build(host); return true; } return false; }
+// Nhãn 3 sub-tab của Tài chính ngành (07/12/2026). Gốc nằm ở oil-frame.js (mảng subs trong financePane); đổi ở đây để không phải sửa file khung.
+function relabel() {
+  const L = {fin: ['Lợi nhuận theo khâu', 'Ai kiếm được tiền ở khâu nào của chuỗi dầu khí: doanh thu, lợi nhuận, biên, hiệu quả vốn, đầu tư, tồn kho, tiền ròng và dòng tiền, cộng gộp theo khâu từ BCTC hợp nhất quý.'],
+    listed: ['Từng doanh nghiệp', 'So từng doanh nghiệp với nhau: nhóm, biên gộp theo quý, xu hướng các chỉ tiêu chính, số vận hành và tồn kho PLX so với giá Brent. Định giá ở 03.']};
+  Object.entries(L).forEach(([k, [t, d]]) => { const b = document.getElementById(`of-mt14-${k}-tab`); if (b && b.dataset.leanLabel !== t) { b.dataset.leanLabel = t; [...b.childNodes].filter(n => n.nodeType === 3).forEach(n => n.remove()); b.append(t); }
+    const p = document.querySelector(`#of-mt14-${k} > .pp-head`); if (p) { const h = p.querySelector('h2'), q = p.querySelector('p'); if (h) h.textContent = t; if (q) q.textContent = d; } });
+  const sub = document.querySelector('.majorpane[data-tab="mt14"] .sectionhead p'); if (sub) sub.textContent = 'Số liệu tài chính của 12 doanh nghiệp dầu khí niêm yết: lợi nhuận theo khâu, từng doanh nghiệp, định giá và consensus.';
+}
+function mount() { relabel(); const host = document.querySelector('#of-mt14-listed .of-body'); if (host && window.CompanyTrend && window.OIL_FIN && window.IndustryFin) { build(host); return true; } return false; }
 const tick = () => { if (mount() || tries++ > 50) return; setTimeout(tick, 400); };
 window.addEventListener('oil:frame', () => { tries = 0; tick(); });
 if (document.querySelector('#of-mt14-listed .of-body')) tick();

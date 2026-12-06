@@ -10,16 +10,40 @@
 if (window.GeoFlows) return;
 
 /* ---------- hằng số ---------- */
+/* 3 sub-tab hiển thị (A/B/C, góc nhìn nhà đầu tư) lấy thẻ từ 6 module nguồn s1..s6 (module vẫn dựng đủ, chỉ thẻ được chọn mới chuyển lên giao diện; thẻ còn lại nằm trong khung ẩn).
+   Tương thích cũ: ?geo=s1..s6 và khóa 'geoflows.v1' ánh xạ sang khóa mới (LEGACY). Cách chọn thẻ: PICKS bên dưới (khớp theo tiêu đề thẻ). */
+const SRC = ['s1', 's2', 's3', 's4', 's5', 's6'];
 const SUBS = [
-  ['s1', 'Tổng quan toàn cầu'], ['s2', 'Eo biển & Tuyến vận tải'], ['s3', 'Dòng dầu thô & LNG'],
-  ['s4', 'Cảng xuất khẩu & Tuyến thay thế'], ['s5', 'An ninh hàng hải'], ['s6', 'Giá năng lượng & Cước vận tải']];
+  ['risk', 'Rủi ro nguồn cung'], ['price', 'Giá & cước vận tải'], ['lng', 'LNG & khí']];
 const SUB_DESC = {
-  s1: 'Dầu thô, LNG và sản phẩm dầu đi qua những điểm nghẽn nào; mức độ tập trung và rủi ro toàn cầu.',
-  s2: 'Lượt tàu và dòng vận chuyển qua từng eo biển, so với mức cơ sở các năm trước.',
-  s3: 'Dòng dầu thô và LNG theo tuyến, nước xuất khẩu và nước nhập khẩu.',
-  s4: 'Cảng xuất khẩu, công suất đường ống và các tuyến thay thế khi eo biển bị gián đoạn.',
-  s5: 'Sự cố, rủi ro an ninh hàng hải và khu vực chịu ảnh hưởng.',
-  s6: 'Giá dầu, khí, LNG và cước tàu dầu trong cùng khung thời gian với dòng vận chuyển.'};
+  risk: 'Hormuz, Bab el-Mandeb, Suez: lượng tàu dầu/LNG lệch khỏi mức cơ sở, thiếu hụt và sự cố hàng hải là điểm cần đọc trước khi nhìn BSR (lọc dầu), PVS và PVD (dịch vụ dầu khí).',
+  price: 'Giá Brent/WTI/Dubai và cước tàu dầu: giá dầu quyết định biên và tồn kho của BSR, PLX; cước tàu dầu là biến số của PVT.',
+  lng: 'JKM, TTF, Henry Hub và mức phụ thuộc điểm nghẽn của LNG: chênh giá khí và rủi ro tuyến LNG là điều kiện đầu vào cho GAS và POW.'};
+const SRCS = {risk: ['s1', 's2', 's3', 's4', 's5', 's6'], price: ['s6'], lng: ['s6', 's3']};
+const PRIMARY = {risk: 's1', price: 's6', lng: 's3'};   // module nguồn có thanh bộ lọc được đặt lên khung hiển thị
+const LEGACY = {s1: 'risk', s2: 'risk', s3: 'risk', s4: 'risk', s5: 'risk', s6: 'price', a: 'risk', b: 'price', c: 'lng'};
+const viewKey = k => SUBS.some(x => x[0] === k) ? k : (LEGACY[k] || null);
+/* Thẻ hiển thị: {src, re (khớp tiêu đề thẻ hoặc nhãn KPI), kind:'kpi'|undefined, span}. Thứ tự = thứ tự trên trang. */
+const PICKS = {
+  risk: [
+    {src: 's1', kind: 'kpi', re: /^Hormuz · tàu dầu MA7/}, {src: 's1', kind: 'kpi', re: /^Bab el-Mandeb · tàu dầu MA7/}, {src: 's1', kind: 'kpi', re: /^Brent giao ngay/},
+    {src: 's1', re: /^Bản đồ điểm nghẽn/, span: 6, key: 'map'},
+    {src: 's3', re: /^Chỉ số dòng dầu thô so với LNG/, span: 6},
+    {src: 's3', re: /^Lưu lượng dầu khí qua các điểm nghẽn toàn cầu/, span: 6},
+    {src: 's2', re: /^Thiếu hụt lượt tàu lũy kế/, span: 6, key: 'cum'},
+    {src: 's5', re: /^Sự cố (hàng hải và lượt tàu dầu|an ninh hàng hải)/, span: 12},
+    {src: 's4', re: /^Công suất đường ống tránh Hormuz/, span: 6},
+    {src: 's4', re: /^Lượt tàu dầu: Biển Đỏ so với Mũi Hảo Vọng/, span: 6}],
+  price: [
+    {src: 's6', re: /^Giá dầu thô: Brent, WTI, Dubai/, span: 6},
+    {src: 's6', re: /^Chênh lệch Brent − Dubai/, span: 6},
+    {src: 's6', re: /^Cước tàu dầu: BDTI, BCTI/, span: 12},
+    {src: 's6', re: /^Dòng dầu thô qua Hormuz, Brent và cước BDTI/, span: 12}],
+  lng: [
+    {src: 's6', re: /^Giá khí và LNG: JKM, TTF, Henry Hub/, span: 6},
+    {src: 's6', re: /^Chênh lệch giá LNG châu Á − Mỹ/, span: 6},
+    {src: 's3', re: /^Mức độ phụ thuộc điểm nghẽn của LNG/, span: 12}]
+};
 const RANGES = ['7D', '30D', '90D', '180D', 'YTD', '1Y', '3Y', '5Y', 'All'];
 const FREQS = [['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng'], ['Q', 'Quý'], ['Y', 'Năm']];
 const MAS = [['raw', 'Gốc'], ['ma7', 'MA7'], ['ma14', 'MA14'], ['ma30', 'MA30']];
@@ -27,7 +51,7 @@ const BASES = [['avg', 'Trung bình các năm trước'], ['median', 'Trung vị
 const DEFAULTS = {range: '1Y', freq: 'D', ma: 'raw', baselineMode: 'avg', excludedYears: [], route: null};
 const COLORS = {crude: '#D98E04', lng: '#2F6FDE', product: '#7E57C2', baseline: '#8A93A6', neg: '#D6454B', pos: '#1E9E62', gap: '#B8BECC',
   series: ['#2938A8', '#59C5C8', '#861C52', '#C29100', '#6171C5', '#2B8E91', '#8997D6', '#1D2678']};
-const LS_KEY = 'geoflows.v1';
+const LS_KEY = 'geoflows.v2', LS_OLD = 'geoflows.v1';
 
 /* ---------- ngày ---------- */
 const DAY = 86400000;
@@ -196,15 +220,18 @@ const util = {ma, maByDate, dense, sum, mean, median, index, baseline, yoy, cumu
 /* ---------- trạng thái ---------- */
 const state = {...DEFAULTS, excludedYears: []};
 let active = null, version = 0, root = null, mounted = false;
-const subs = {};   // k → {pane, slot, body, rendered, fn, handlers, seen, bar}
+const subs = {};   // module nguồn k (s1..s6) → {pane, slot, body, rendered, fn, handlers, seen, bar}
+const views = {};  // sub-tab hiển thị (risk|price|lng) → {btn, pane, head, slot, body, strip, picks, srcs, primary, touched, msg}
 const regs = {};   // k → fn
 const store = {
-  read() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { return {}; } },
+  read() { try { const raw = localStorage.getItem(LS_KEY);
+      if (raw == null) { const old = JSON.parse(localStorage.getItem(LS_OLD) || '{}') || {}; return old._active && viewKey(old._active) ? {_active: viewKey(old._active)} : {}; }   // bản cũ: chỉ lấy sub-tab đang chọn, bộ lọc về mặc định
+      return JSON.parse(raw) || {}; } catch (e) { return {}; } },
   write(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { /* khong luu duoc */ } }
 };
 function saveState() { if (!active) return; const o = store.read(); o[active] = {range: state.range, freq: state.freq, ma: state.ma, baselineMode: state.baselineMode, excludedYears: state.excludedYears, route: state.route}; o._active = active; store.write(o); }
 function loadState(k) { const o = store.read()[k] || {}; Object.keys(DEFAULTS).forEach(f => { state[f] = o[f] !== undefined ? o[f] : (Array.isArray(DEFAULTS[f]) ? [] : DEFAULTS[f]); }); if (!RANGES.includes(state.range)) state.range = DEFAULTS.range; }
-function emit(detail) { version++; const s = subs[active]; if (!s) return; s.seen = version; s.handlers.forEach(h => { try { h(detail); } catch (e) { console.error('[GeoFlows]', e); } }); refreshBar(active); }
+function emit(detail) { version++; const v = views[active]; if (!v) return; v.srcs.forEach(k => { const s = subs[k]; if (!s) return; s.seen = version; s.handlers.slice().forEach(h => { try { h(detail); } catch (e) { console.error('[GeoFlows]', e); } }); }); refreshBar(v.primary); }
 function setState(patch, silent) {
   Object.assign(state, patch); saveState();
   if (silent) return;
@@ -238,7 +265,7 @@ const seg = (items, cur, on, label) => { const g = el('div', 'gf-seg'); g.setAtt
 const selSeg = (label, opts, cur, on) => { const g = el('label', 'gf-seg gf-sel'), sel = el('select'); g.append(el('span', 'gf-seg-l', label));
   opts.forEach(([v, t]) => { const op = el('option', '', t); op.value = v; sel.append(op); }); sel.value = cur; sel.addEventListener('change', () => on(sel.value)); g.append(sel); return g; };
 function filterBar(o = {}) {
-  const k = o.sub || active, s = subs[k]; if (s) s.barOpts = o;
+  const k = o.sub || (views[active] && views[active].primary), s = subs[k]; if (s) s.barOpts = o;
   const bar = el('div', 'gf-bar'); bar.dataset.sub = k || '';
   bar.append(seg(RANGES.map(r => [r, r === 'All' ? 'Tất cả' : r]), state.range, v => setState({range: v}), 'Thời gian'));
   bar.append(seg(FREQS, state.freq, v => setState({freq: v}), 'Tần suất'));
@@ -323,12 +350,12 @@ function stage(label, title, o = {}) {
 }
 // Đầu sub-tab: ui.head({desc, title, asOf}) ghi đè mô tả/ngày (asOf mặc định = ngày quan sát cuối lớn nhất của các thẻ trong sub-tab).
 function head(o = {}, k = active) {
-  const s = subs[k]; if (!s) return; Object.assign(s.headOpts, o); refreshHead(k);
+  const v = views[viewKey(k)]; if (!v) return; if (o.desc || o.title || o.asOf !== undefined) Object.assign(v.headOpts, o); refreshHead(v.key);
 }
-const ASOF_RE = /(?:cuối|mới nhất)[^:]{0,30}:\s*(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}|\d{4}-\d{2}(?:-\d{2})?)/i;
+const ASOF_RE = /(?:cuối|mới nhất)[^:]{0,30}:\s*(?:[^\d:]{0,30}?)(\d{1,2}\/\d{1,2}\/\d{4}|\d{1,2}\/\d{4}|\d{4}-\d{2}(?:-\d{2})?)/i;
 const toISO = v => { if (!v) return ''; v = String(v); if (/^\d{4}-\d{2}/.test(v)) return v.slice(0, 10); const m = v.split('/').reverse(); return m.length === 3 ? `${m[0]}-${m[1].padStart(2, '0')}-${m[2].padStart(2, '0')}` : m.length === 2 ? `${m[0]}-${m[1].padStart(2, '0')}` : ''; };
 function refreshHead(k) {
-  const s = subs[k]; if (!s) return; const h = s.headOpts; let best = '';
+  const s = views[k]; if (!s) return; const h = s.headOpts; let best = '';
   if (h.asOf !== undefined) best = toISO(h.asOf);
   else s.body.querySelectorAll('.card').forEach(c => { let d = c.dataset.asof || ''; if (!d) { const t = [...c.querySelectorAll(':scope > .pw-src, :scope > .pw-src-note')].map(n => n.textContent).join(' '); const m = ASOF_RE.exec(t); d = m ? toISO(m[1]) : ''; }
     if (d && (!best || d2t(d) > d2t(best))) best = d; });
@@ -515,7 +542,7 @@ function map(host, spec) {
   const hit = e => { const g = e.target.closest('.gf-mk'); return g ? mk(+g.dataset.i) : null; };
   sv.addEventListener('mousemove', e => { const m = hit(e); if (!m) return tooltip.hide(); tooltip.show(`<b>${esc(m.label)}</b>${m.tip ? '<div>' + m.tip + '</div>' : ''}${m.status ? `<div>data_status: ${esc(m.status)}</div>` : ''}`, e.clientX, e.clientY); });
   sv.addEventListener('mouseleave', tooltip.hide);
-  const click = m => { if (!m) return; spec.onClick ? spec.onClick(m.key, m) : api.goto('s2', {route: m.key}); };
+  const click = m => { if (!m) return; spec.onClick ? spec.onClick(m.key, m) : api.goto('risk', {route: m.key}); };
   sv.addEventListener('click', e => click(hit(e)));
   sv.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.gf-mk'); if (g) { e.preventDefault(); click(mk(+g.dataset.i)); } } });
   if (!Array.isArray(land)) wrap.after(el('p', 'gf-note', 'Chưa có dữ liệu: chưa có đường bờ biển (GEO_LAND); bản đồ chỉ hiện lưới kinh vĩ độ và các điểm.'));
@@ -542,67 +569,125 @@ function loadChoke() {
   });
   return chokeLoad;
 }
+const viewsOf = k => SUBS.map(x => views[x[0]]).filter(v => v && v.srcs.includes(k));
+function setMsg(v) {   // dòng trạng thái (đang nạp / lỗi) của sub-tab: module nguồn nằm trong khung ẩn nên báo ở đây
+  const loading = v.srcs.some(k => subs[k] && subs[k].loading), errs = v.srcs.map(k => subs[k] && subs[k].error).filter(Boolean);
+  v.msg.textContent = loading ? 'Đang nạp dữ liệu IMF PortWatch…' : errs.length ? 'Chưa có dữ liệu: không dựng được một số thẻ (' + errs.join('; ') + ').' : ''; v.msg.hidden = !v.msg.textContent;
+}
 function renderSub(k) {
   const s = subs[k]; if (!s) return;
   if (k !== 's3' && !window.GEO_CHOKE) {
-    if (s.loading) return; s.loading = true;
-    s.body.replaceChildren(); const w = el('div', 'gf-c12'); w.append(el('p', 'gf-note', 'Đang nạp dữ liệu IMF PortWatch…')); s.body.append(w);
-    loadChoke().then(() => { s.loading = false; s.rendered = false; if (active === k) renderSub(k); }); return;
+    if (s.loading) return; s.loading = true; viewsOf(k).forEach(setMsg);
+    s.body.replaceChildren();
+    loadChoke().then(() => { s.loading = false; s.rendered = false; viewsOf(k).forEach(setMsg); if (active && views[active].srcs.includes(k)) show(active); }); return;
   }
   const fn = regs[k];
   if (s.rendered && s.fnUsed === fn) return;
-  s.handlers.length = 0; s.body.replaceChildren();   // luôn xóa (kể cả dòng "Đang nạp dữ liệu…" khi chưa rendered)
+  s.handlers.length = 0; s.body.replaceChildren(); s.error = '';
   s.rendered = true; s.fnUsed = fn;
-  if (!fn) { s.body.append(el('div', 'gf-c12', '')); s.body.firstChild.append(note('mục này chưa có module biểu đồ.')); return; }
+  if (!fn) { s.error = k + ': chưa có module biểu đồ'; viewsOf(k).forEach(setMsg); return; }
   try { fn(s.body, ctxFor(k)); }
-  catch (e) { console.error('[GeoFlows]', k, e); s.body.replaceChildren(); const w = el('div', 'gf-c12'); w.append(note('không dựng được mục này (' + (e && e.message || e) + ').')); s.body.append(w); }
+  catch (e) { console.error('[GeoFlows]', k, e); s.body.replaceChildren(); s.error = k + ': ' + (e && e.message || e); }
+  viewsOf(k).forEach(setMsg);
 }
+/* Chuyển thẻ được chọn từ khung ẩn của module nguồn lên sub-tab hiển thị. Gọi lại mỗi khi module nguồn dựng lại (đổi bộ lọc, đổi theme). */
+let composeTimer = 0;
+function compose(v) {
+  let moved = false;
+  v.picks.forEach(p => {
+    const s = subs[p.src]; if (!s) return;
+    let found = null;
+    if (p.kind === 'kpi') found = [...s.body.querySelectorAll('.kpi')].find(n => p.re.test(n.querySelector('.label')?.textContent || ''));
+    else found = [...s.body.querySelectorAll('.card')].find(c => p.re.test(c.querySelector(':scope > .gf-card-title')?.textContent || ''));
+    if (!found) return;
+    if (p.span && !p.kind) { found.className = found.className.replace(/\bgf-c\d+\b/g, '').replace(/\bgf-full\b/g, '').replace(/\s+/g, ' ').trim() + ' gf-c' + p.span + (p.span === 12 ? ' gf-full' : ''); }
+    if (p.node && p.node !== found) p.node.remove();
+    p.ph.after(found); p.node = found; moved = true;
+  });
+  v.strip.hidden = !v.strip.querySelector('.kpi');
+  if (moved) { clearTimeout(composeTimer); composeTimer = setTimeout(() => { window.dispatchEvent(new Event('resize')); refreshHead(v.key); }, 40); }
+}
+const queueCompose = k => setTimeout(() => viewsOf(k).forEach(v => { if (v.touched) compose(v); }), 0);
 function show(k, patch) {
-  if (!subs[k]) k = 's1';
+  k = viewKey(k) || 'risk';
   const prev = active; active = k;
-  SUBS.forEach(([x]) => { const t = subs[x]; t.pane.hidden = x !== k; t.btn.setAttribute('aria-selected', String(x === k)); t.btn.tabIndex = x === k ? 0 : -1; });
+  SUBS.forEach(([x]) => { const t = views[x]; t.pane.hidden = x !== k; t.btn.setAttribute('aria-selected', String(x === k)); t.btn.tabIndex = x === k ? 0 : -1; });
   if (prev !== k) loadState(k);
   if (patch) Object.assign(state, patch);
   saveState();
-  const s = subs[k]; if (!s.barOpts) s.barOpts = {}; filterBar({...s.barOpts, sub: k}); refreshHead(k);
+  const v = views[k], ps = subs[v.primary]; v.touched = true; if (!ps.barOpts) ps.barOpts = {}; filterBar({...ps.barOpts, sub: v.primary}); refreshHead(k);
   if (root && root.offsetParent !== null) {
-    const first = !s.rendered || s.fnUsed !== regs[k]; renderSub(k);
-    if (!first && s.seen !== version) { s.seen = version; s.handlers.forEach(h => { try { h({type: 'change', state, reason: 'activate'}); } catch (e) { console.error('[GeoFlows]', e); } }); }
-    else if (!first && patch) { s.handlers.forEach(h => { try { h({type: 'change', patch, state}); } catch (e) { console.error('[GeoFlows]', e); } }); }
+    v.srcs.forEach(sk => {
+      const s = subs[sk], first = !s.rendered || s.fnUsed !== regs[sk]; renderSub(sk);
+      if (!first && s.seen !== version) { s.seen = version; s.handlers.slice().forEach(h => { try { h({type: 'change', state, reason: 'activate'}); } catch (e) { console.error('[GeoFlows]', e); } }); }
+      else if (!first && patch) { s.handlers.slice().forEach(h => { try { h({type: 'change', patch, state}); } catch (e) { console.error('[GeoFlows]', e); } }); }
+    });
+    compose(v);
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
   }
   try { const u = new URL(location.href); u.searchParams.set('geo', k); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* bo qua */ }
 }
 const api = {
-  SUBS, RANGES, FREQS, MAS, colors: COLORS, util, ui, charts, state, setState,
-  ctx: {data: dataObj, state, setState, util, ui, charts, colors: COLORS, on(ev, fn) { const s = subs[active]; return s ? ctxFor(active).on(ev, fn) : () => {}; }},
-  register(k, fn) { if (!SUBS.some(x => x[0] === k) || typeof fn !== 'function') return; regs[k] = fn; if (mounted && active === k && root.offsetParent !== null) renderSub(k); else if (mounted && subs[k].rendered && subs[k].fnUsed !== fn && !subs[k].pane.hidden) renderSub(k); },
-  // Chuyển sang sub-tab k và gộp patch vào bộ lọc (vd goto('s2', {route: 'hormuz'})); mở luôn tab 07 nếu đang ở tab khác.
+  SUBS, SRC, RANGES, FREQS, MAS, LEGACY, colors: COLORS, util, ui, charts, state, setState,
+  ctx: {data: dataObj, state, setState, util, ui, charts, colors: COLORS, on(ev, fn) { const v = views[active]; return v ? ctxFor(v.primary).on(ev, fn) : () => {}; }},
+  register(k, fn) { if (!SRC.includes(k) || typeof fn !== 'function') return; regs[k] = fn;
+    if (!mounted) return;
+    if (active && views[active].srcs.includes(k) && root.offsetParent !== null) { renderSub(k); compose(views[active]); }
+    else if (subs[k].rendered && subs[k].fnUsed !== fn) { subs[k].rendered = false; renderSub(k); } },
+  // Chuyển tới sub-tab chứa mục k (khóa cũ s1..s6 hoặc mới risk|price|lng) và gộp patch vào bộ lọc (vd goto('s2', {route: 'hormuz'})); mở luôn tab 07 nếu đang ở tab khác.
+  // Có patch.route (bấm điểm trên bản đồ): cuộn tới thẻ chi tiết tuyến (thiếu hụt lũy kế) thay vì đầu trang.
   goto(k, patch) {
     const tab = document.querySelector('#of-mt2-geo-tab'); if (tab && document.getElementById('of-mt2-geo')?.hidden) tab.click();
-    if (!mounted) return; show(k, patch); root.scrollIntoView({block: 'start', behavior: 'smooth'});
+    if (!mounted) return; const vk = viewKey(k) || 'risk'; show(vk, patch);
+    const go = () => { const cp = views[vk].picks.find(p => p.key === 'cum'), t = patch && patch.route && cp && cp.node && cp.node.isConnected ? cp.node : root; t.scrollIntoView({block: t === root ? 'start' : 'center', behavior: 'smooth'}); };
+    patch && patch.route ? setTimeout(go, 160) : go();
   },
   mount(r) {
     if (mounted || !r) return; root = r; mounted = true;
     // tab-recap.js tự dựng dải tóm tắt ở đầu tab 07 (ngoài khung này) khi sub-tab không có .pp-kpis ≥ 3 ô; khung đã có ui.recap/kpiRow riêng nên bỏ dải tự động.
     const outer = root.closest('.pp-pane'); if (outer) { const rm = () => outer.querySelectorAll(':scope > .tr-recap').forEach(n => n.remove()); rm(); new MutationObserver(rm).observe(outer, {childList: true}); }
     const nav = el('div', 'gf-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Dòng chảy thương mại'); root.append(nav);
+    // Khung ẩn chứa 6 module nguồn: vẫn dựng đủ thẻ, chỉ thẻ được chọn (PICKS) chuyển lên sub-tab hiển thị.
+    const src = el('div', 'gf-src'); src.hidden = true; src.setAttribute('aria-hidden', 'true');
+    SRC.forEach(k => {
+      const pane = el('div', 'gf-pane'), slot = el('div', 'gf-slot'), body = el('div', 'gf-grid gf-body-grid'); pane.id = 'gf-src-' + k; pane.append(slot, body); src.append(pane);
+      subs[k] = {key: k, pane, slot, body, rendered: false, handlers: [], seen: 0, barOpts: {}};
+      new MutationObserver(() => queueCompose(k)).observe(body, {childList: true, subtree: true});
+    });
     SUBS.forEach(([k, t], i) => {
       const b = el('button', '', `<span>${i + 1}</span>${t}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `gf-${k}-tab`; b.dataset.sub = k; b.setAttribute('aria-controls', `gf-${k}`);
       const pane = el('div', 'gf-pane'); pane.id = `gf-${k}`; pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', b.id); pane.hidden = true;
-      const hd = el('header', 'pp-head gf-head', `<div><span class="pp-k">07.${i + 1}</span><h2>${t}</h2><p>${SUB_DESC[k] || ''}</p></div><span class="pp-asof"></span>`);
-      const slot = el('div', 'gf-slot'), body = el('div', 'gf-grid gf-body-grid'); pane.append(hd, slot, body);
+      const hd = el('header', 'pp-head gf-head', `<div><span class="pp-k">07.${i + 1}</span><h2>${t}</h2><p class="gf-sowhat">${SUB_DESC[k] || ''}</p></div><span class="pp-asof"></span>`);
+      const body = el('div', 'gf-grid gf-body-grid'), strip = ui.kpiRow(), msg = el('p', 'gf-note gf-msg'); msg.hidden = true; strip.classList.add('gf-c12'); strip.hidden = true;
+      const picks = PICKS[k].map(p => ({...p, ph: document.createComment(p.key || ''), node: null}));
+      body.append(strip); picks.forEach(p => (p.kind === 'kpi' ? strip : body).append(p.ph));
+      pane.append(hd, subs[PRIMARY[k]].slot, msg, body);
       b.addEventListener('click', () => show(k));
-      b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + SUBS.length) % SUBS.length; subs[SUBS[j][0]].btn.click(); subs[SUBS[j][0]].btn.focus(); });
+      b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + SUBS.length) % SUBS.length; views[SUBS[j][0]].btn.click(); views[SUBS[j][0]].btn.focus(); });
       nav.append(b); root.append(pane);
-      subs[k] = {btn: b, pane, slot, body, head: hd, headOpts: {}, rendered: false, handlers: [], seen: 0, barOpts: {}};
+      views[k] = {key: k, btn: b, pane, head: hd, body, strip, msg, picks, srcs: SRCS[k], primary: PRIMARY[k], headOpts: {}, touched: false};
       let tm = 0; new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(() => refreshHead(k), 120); }).observe(body, {childList: true, subtree: true});
     });
-    let k0 = 's1'; try { const q = new URL(location.href).searchParams.get('geo'); k0 = SUBS.some(x => x[0] === q) ? q : (store.read()._active || 's1'); } catch (e) { /* bo qua */ }
-    show(SUBS.some(x => x[0] === k0) ? k0 : 's1');
+    root.append(src);
+    // Thanh sub-tab dính dưới các thanh sticky có sẵn (titleband, nav.tabs, majortabs...): đo chiều cao thực tế khi cuộn.
+    let stickyRaf = 0;
+    const measureSticky = () => {
+      stickyRaf = 0; let off = 0;
+      document.querySelectorAll('.titleband, nav.tabs, .majortabs, .ov-nav, .pp-nav, .cl-stack').forEach(n => {
+        if (nav.contains(n) || n.contains(nav)) return;
+        const cs = getComputedStyle(n); if (cs.position !== 'sticky' && cs.position !== 'fixed') return;
+        const r = n.getBoundingClientRect(); if (r.height && r.top <= 120 && r.bottom > off) off = Math.min(r.bottom, 240);
+      });
+      nav.style.setProperty('--gf-sticky-top', Math.round(off) + 'px');
+    };
+    const queueSticky = () => { if (!stickyRaf) stickyRaf = requestAnimationFrame(measureSticky); };
+    addEventListener('scroll', queueSticky, {passive: true}); addEventListener('resize', queueSticky);
+    measureSticky();
+    let k0 = 'risk'; try { const q = new URL(location.href).searchParams.get('geo'); k0 = viewKey(q) || viewKey(store.read()._active) || 'risk'; } catch (e) { /* bo qua */ }
+    show(k0);
   },
   // oil-frame.js gọi khi tab 07 được mở: dựng sub-tab đang chọn nếu chưa dựng.
-  onShow() { if (!mounted) return; show(active || 's1'); setTimeout(() => ALLCH.forEach(c => c.chart && c.el.offsetParent && c.chart.resize()), 60); }
+  onShow() { if (!mounted) return; show(active || 'risk'); setTimeout(() => ALLCH.forEach(c => c.chart && c.el.offsetParent && c.chart.resize()), 60); }
 };
 new MutationObserver(() => ALLCH.forEach(c => c.retheme && c.retheme())).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 window.GeoFlows = api;

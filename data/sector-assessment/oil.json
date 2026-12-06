@@ -1,21 +1,117 @@
 {
   "schema": 1,
-  "rev": "",
+  "rev": "2026-12-07-1",
   "status": "illustration",
   "score": null,
   "scoreMax": 10,
   "stance": "neutral",
-  "period": "",
-  "updated": "",
+  "period": "Chưa chấm điểm · chỉ nêu luận điểm và mốc đã có nguồn trong dashboard",
+  "updated": "2026-12-07",
   "view": {
     "mode": "full",
     "ratio": "1-2",
     "showPeriod": true,
     "leftTitle": "Đánh giá ngành",
-    "rightTitle": "Luận điểm chính",
-    "catalystTitle": "Catalyst quan trọng",
+    "rightTitle": "Luận điểm cần kiểm chứng",
+    "catalystTitle": "Mốc sắp tới",
     "showCatalysts": true
   },
-  "theses": [],
-  "catalysts": []
+  "theses": [
+    {
+      "id": "t-tax",
+      "title": "PLX, OIL: giá bán lẻ đang được đỡ bởi thuế, mốc 31/12/2026 là điểm kiểm tra",
+      "text": "Thuế bảo vệ môi trường (0 đồng/lít) và GTGT xăng dầu đang được giảm đến 31/12/2026; thuế TTĐB xăng 0% đến 31/3/2027. Biến mô hình của PLX, OIL: sản lượng bán, biên theo cơ chế điều hành giá, lãi/lỗ hàng tồn kho.",
+      "sign": "neutral",
+      "data": "BVMT, GTGT: 16/4/2026–31/12/2026; TTĐB xăng: đến 31/3/2027",
+      "source": "NQ 43/2026/NQ-CP; NQ 45/2026/NQ-CP",
+      "sourceUrl": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/43_2026_nq-cp_30092026_1-signed.signed.pdf",
+      "catalyst": "Chính phủ gia hạn hay để thuế về mức thông thường sau 31/12/2026",
+      "checkpoint": "Nghị quyết gia hạn mới; giá bán lẻ kỳ điều hành đầu 2027",
+      "actionLabel": "Xem thuế xăng dầu",
+      "actionTarget": "?sub=tax#mt4",
+      "hidden": false
+    },
+    {
+      "id": "t-law",
+      "title": "PVD, PVS: Luật Dầu khí 2026 đặt nền cho chu kỳ đầu tư thượng nguồn",
+      "text": "Luật 10/2026/QH16 hiệu lực 01/03/2027, phân cấp cho Petrovietnam và có ưu đãi cho mỏ cận biên. Tác động đến doanh nghiệp đi qua giá thuê giàn (PVD) và backlog (PVS) với độ trễ 4–8 quý, chưa phải số đã chốt.",
+      "sign": "positive",
+      "data": "Hiệu lực 01/03/2027; độ trễ so với đầu tư 4–8 quý",
+      "source": "Công bố Lệnh của Chủ tịch nước về Luật Dầu khí 2026",
+      "sourceUrl": "https://baoquocte.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-luat-dau-khi-nam-2026-442209.html",
+      "catalyst": "Nghị định hướng dẫn Luật, mốc dòng khí đầu tiên các dự án",
+      "checkpoint": "Backlog PVS, tỷ lệ thuê giàn PVD các quý sau khi nghị định ban hành",
+      "actionLabel": "Xem Luật Dầu khí 2026",
+      "actionTarget": "?sub=law#mt4",
+      "hidden": false
+    },
+    {
+      "id": "t-upstream",
+      "title": "Khai thác trong nước tăng, hỗ trợ khối lượng cho thượng nguồn và PV GAS",
+      "text": "Petrovietnam báo khai thác 6 tháng 2026 tăng so cùng kỳ. Đọc cùng chuỗi dự án khí mới (dòng khí đầu tiên) để biết sản lượng bền hay chỉ là nhịp ngắn.",
+      "sign": "positive",
+      "data": "6T/2026: 8,7 triệu tấn quy dầu, +11,4% so cùng kỳ",
+      "source": "Petrovietnam qua Petrotimes",
+      "sourceUrl": "https://petrovietnam.petrotimes.vn/viet-tiep-chang-duong-khat-vong-moi-744936.html",
+      "catalyst": "Số liệu khai thác 2026 cả năm",
+      "checkpoint": "Sản lượng tháng của Cục Thống kê so cùng kỳ; mốc dòng khí đầu tiên các dự án",
+      "actionLabel": "Xem sản lượng khai thác",
+      "actionTarget": "?sub=upstream#mt2",
+      "hidden": false
+    }
+  ],
+  "catalysts": [
+    {
+      "id": "c-tax1231",
+      "title": "Hết hạn thuế BVMT 0 đồng/lít và GTGT xăng dầu",
+      "when": "31/12/2026",
+      "sign": "neutral",
+      "status": "upcoming",
+      "note": "Kéo dài lần trước bởi NQ 43/2026/NQ-CP; cần nghị quyết mới để gia hạn.",
+      "source": "NQ 43/2026/NQ-CP",
+      "sourceUrl": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/43_2026_nq-cp_30092026_1-signed.signed.pdf",
+      "actionLabel": "Xem thuế xăng dầu",
+      "actionTarget": "?sub=tax#mt4",
+      "hidden": false
+    },
+    {
+      "id": "c-law0301",
+      "title": "Luật Dầu khí 2026 có hiệu lực",
+      "when": "01/03/2027",
+      "sign": "positive",
+      "status": "upcoming",
+      "note": "Luật 10/2026/QH16; nghị định hướng dẫn quyết định tốc độ áp dụng.",
+      "source": "Lệnh công bố Luật Dầu khí 2026",
+      "sourceUrl": "https://baoquocte.vn/cong-bo-lenh-cua-chu-tich-nuoc-ve-luat-dau-khi-nam-2026-442209.html",
+      "actionLabel": "Xem Luật Dầu khí 2026",
+      "actionTarget": "?sub=law#mt4",
+      "hidden": false
+    },
+    {
+      "id": "c-ttdb0331",
+      "title": "Hết hạn thuế TTĐB 0% với xăng",
+      "when": "31/03/2027",
+      "sign": "neutral",
+      "status": "upcoming",
+      "note": "Theo NQ 45/2026/NQ-CP, áp dụng từ 01/11/2026.",
+      "source": "NQ 45/2026/NQ-CP",
+      "sourceUrl": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/11/45_2026_nq-cp_31102026-signed.signed.pdf",
+      "actionLabel": "Xem thuế xăng dầu",
+      "actionTarget": "?sub=tax#mt4",
+      "hidden": false
+    },
+    {
+      "id": "c-e10",
+      "title": "Xăng E10 bắt buộc toàn quốc",
+      "when": "01/06/2026",
+      "sign": "neutral",
+      "status": "done",
+      "note": "TT 50/2025/TT-BCT; E5 RON92 bán song song đến 31/12/2030.",
+      "source": "Bộ Công Thương",
+      "sourceUrl": "",
+      "actionLabel": "Xem xăng E10",
+      "actionTarget": "?sub=e10#mt4",
+      "hidden": false
+    }
+  ]
 }

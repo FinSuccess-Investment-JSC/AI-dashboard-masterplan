@@ -8,7 +8,7 @@
 :root[data-theme=dark] .gf-root{--gf-ink:#E3E6F4;--gf-muted:#9AA1BC;--gf-line:#2A2A2A;--gf-card:#161616;--gf-soft:#1D1F2B;--gf-accent:#8FA0FF;--gf-gap:#5A6070;--gf-base:#8E97AC}
 
 /* Thanh sub-tab: viên thuốc như .pp-nav của trang */
-.gf-subnav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:4px 0;margin:0 0 12px;max-width:100%;scrollbar-width:thin}
+.gf-subnav{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:8px 0 6px;margin:0 0 12px;max-width:100%;scrollbar-width:thin;position:sticky;top:var(--gf-sticky-top,0px);z-index:30;background:var(--bg,#f8f9fc);box-shadow:0 1px 0 var(--line,#e3e8f0)}
 .gf-subnav button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 16px;border:1px solid var(--line,#e3e8f0);border-radius:999px;background:var(--card,#fff);color:#334155;font:600 13px/1 Inter,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .gf-subnav button span{font-size:11px;opacity:.6;font-weight:600}
 .gf-subnav button:hover{border-color:#b9c2d6}

@@ -34,7 +34,7 @@ function build(host, D, V) {
   host.innerHTML = `<div class="sc-ctl"><div class="sc-btns" role="group" aria-label="Nhóm doanh nghiệp"><button type="button" data-g="all" aria-pressed="true">Tất cả (${rows.length})</button>${G.map(g => `<button type="button" data-g="${esc(g.id)}" aria-pressed="false"><i style="background:${esc(g.color)}"></i>${esc(g.label)} (${rows.filter(r => r.g === g.id).length})</button>`).join('')}</div>
       <span class="muted">Định giá phiên ${esc(asOf ? asOf.slice(8, 10) + '/' + asOf.slice(5, 7) + '/' + asOf.slice(0, 4) : '—')} · BCTC đến ${esc(qs.at(-1))}</span></div>
     <div class="sc-groups"></div>
-    <div class="sc-two"><section class="sc-box"><h4>Định giá so với hiệu quả sinh lời</h4><p class="vz-take">Góc trên bên trái: ROE cao, P/B thấp. Bong bóng càng to, vốn hóa càng lớn. Đường đứt là trung vị.</p><div class="sc-scatter"></div></section>
+    <div class="sc-two" style="grid-template-columns:minmax(0,1fr)"><section class="sc-box" hidden data-lean-hidden="Trùng chart P/B so với ROE ở sub-tab 03"><h4>Định giá so với hiệu quả sinh lời</h4><p class="vz-take">Góc trên bên trái: ROE cao, P/B thấp. Bong bóng càng to, vốn hóa càng lớn. Đường đứt là trung vị.</p><div class="sc-scatter"></div></section>
       <section class="sc-box"><h4>Lãi ròng quý gần nhất so cùng kỳ</h4><p class="vz-take">Cột phải là tăng, cột trái là giảm; số bên phải là lãi ròng quý (tỷ đồng).</p><div class="sc-yoy"></div></section></div>
     <section class="sc-box"><h4>Biên lợi nhuận gộp 8 quý gần nhất</h4><p class="vz-take">Ô càng đậm, biên gộp càng cao.</p><div class="sc-heat"></div></section>
     <p class="source-note">Nguồn: BCTC hợp nhất theo quý (WiData); P/E, P/B, vốn hóa: WiData theo phiên. ROE = P/B ÷ P/E. Doanh nghiệp đa ngành gồm cả mảng ngoài ngành ${esc(LABEL)}.</p>`;
@@ -81,7 +81,7 @@ function start() {
   const D = window[key], t0 = Date.now();
   // Ô của tab con "Doanh nghiệp niêm yết": khung of- (#of-mt14-companies), khung rf- (#rf-mt14-listed), Điện (#mt14-fn-companies); không thấy thì tìm theo chữ trên nút tab.
   const findPane = () => {
-    for (const id of ['of-mt14-companies', 'rf-mt14-listed', 'mt14-fn-companies']) { const n = document.getElementById(id); if (n) return n; }
+    for (const id of ['of-mt14-companies', 'of-mt14-listed', 'rf-mt14-listed', 'mt14-fn-companies']) { const n = document.getElementById(id); if (n) return n; }
     const btn = [...document.querySelectorAll('.pp-nav button, .of-nav button, .pane-subtabs button, [role=tab]')].find(b => /Doanh nghiệp niêm yết/.test(b.textContent) && b.closest('#pane-mt14, .majorpane[data-tab="mt14"]'));
     if (!btn) return null;
     const byId = btn.id && document.getElementById(btn.id.replace(/-tab$/, '')), sec = btn.parentElement.parentElement;

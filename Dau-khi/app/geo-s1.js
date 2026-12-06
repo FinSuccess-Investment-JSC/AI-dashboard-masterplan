@@ -55,6 +55,7 @@ G.crossings = function (ctx, host, live, key, o = {}) {
   return card;
 };
 
+const MAP4 = ['hormuz', 'bab_el_mandeb', 'suez', 'malacca'], MAPBOX = [20, -8, 118, 40];
 G.register('s1', (root, ctx) => {
   const {data, util, ui, charts, colors, state} = ctx;
   const D = util.date, fmt = util.fmt, num = util.num, signed = util.signed, dmy = util.fmtDate;
@@ -142,7 +143,7 @@ G.register('s1', (root, ctx) => {
 
   /* ---------- 1.2 Bản đồ ---------- */
   function mapCard() {
-    const ks = keys(); if (!ks.length) return;
+    const ks = keys().filter(k => MAP4.includes(k)); if (!ks.length) return;   // bản đồ gọn: 4 eo biển chính (Hormuz, Bab el-Mandeb, Suez, Malacca)
     const rows = ks.map(k => { const c = idx(k, 7), i = lastIdx(c.An); if (i < 0) return null; const a = c.An[i], b = c.Bn[i];
       return {key: k, name: c.p.vi, lon: c.p.lon, lat: c.p.lat, a, idx: isNum(b) && b > 0 ? a / b * 100 : null, date: c.dates[i]}; }).filter(Boolean);
     const maxA = Math.max(...rows.map(r => r.a), 1);
@@ -151,14 +152,14 @@ G.register('s1', (root, ctx) => {
       return {key: r.key, label: r.name, lon: r.lon, lat: r.lat, value: r.a, size: 4 + Math.sqrt(r.a / maxA) * 15, color: col, row: r,
         tip: `<div>Tàu dầu MA7: <b>${num(r.a, 1)}</b> lượt/ngày</div><div>Chỉ số lượt tàu: <b>${isNum(r.idx) ? num(r.idx, 0) : '—'}</b> (cơ sở = 100)</div><div>% lệch so với cơ sở: <b>${isNum(dev) ? signed(dev, 1) + '%' : '—'}</b></div><div>Ngày quan sát: ${dmy(r.date)}</div>`}; });
     const asOf = rows.reduce((m, r) => r.date > m ? r.date : m, '');
-    const card = ui.card('Bản đồ điểm nghẽn hàng hải', 'Kích thước = lượt tàu dầu MA7 (lượt/ngày) · màu = % lệch so với cơ sở (đỏ thấp hơn, xanh cao hơn, xám = chưa có cơ sở)', portSrc(asOf), {span: 8});
+    const card = ui.card('Bản đồ điểm nghẽn hàng hải', 'Kích thước = lượt tàu dầu MA7 (lượt/ngày) · màu = % lệch so với cơ sở (đỏ thấp hơn, xanh cao hơn, xám = chưa có cơ sở)', portSrc(asOf), {span: 6});
     card.el.classList.add('gfs-mapcard'); HOST.append(card.el);
-    const m = charts.map(card.body, {id: 'geo-s1-map', bbox: [-180, -60, 180, 85], markers, labels: false, onClick: key => G.goto('s2', {route: key}),
+    const m = charts.map(card.body, {id: 'geo-s1-map', bbox: MAPBOX, markers, labels: false, onClick: key => G.goto('s2', {route: key}),
       legend: [{label: '≤ −50%', color: colors.neg}, {label: '0%', color: '#9AA3B5'}, {label: '≥ +50%', color: colors.pos}, {label: 'chưa có cơ sở', color: colors.gap}]});
     live.push(m);
     const sv = card.body.querySelector('svg.gf-svg'); if (!sv) return;
     // nhãn cho các eo biển chính (bản đồ tuyệt đối lon/lat → toạ độ SVG)
-    const W = 1000, H = Math.round(W * 145 / 360), px = lon => (lon + 180) / 360 * W, py = lat => (85 - lat) / 145 * H;
+    const W = 1000, H = Math.round(W * (MAPBOX[3] - MAPBOX[1]) / (MAPBOX[2] - MAPBOX[0])), px = lon => (lon - MAPBOX[0]) / (MAPBOX[2] - MAPBOX[0]) * W, py = lat => (MAPBOX[3] - lat) / (MAPBOX[3] - MAPBOX[1]) * H;
     sv.querySelectorAll('.gf-land').forEach(p => { p.setAttribute('fill', '#D5DBE8'); p.setAttribute('stroke', '#AEB7CB'); p.setAttribute('stroke-width', '.6'); });
     const ns = 'http://www.w3.org/2000/svg', LBL = ['hormuz', 'bab_el_mandeb', 'suez', 'malacca', 'cape_good_hope', 'bosporus', 'panama', 'taiwan', 'gibraltar'];
     markers.filter(mk => LBL.includes(mk.key)).forEach(mk => { const t = document.createElementNS(ns, 'text'); t.setAttribute('x', (px(mk.lon) + mk.size + 3).toFixed(1)); t.setAttribute('y', (py(mk.lat) + 3.5).toFixed(1));

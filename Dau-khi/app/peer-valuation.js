@@ -28,7 +28,7 @@ const rgba = (hex, a) => { const n = parseInt(String(hex || LO).slice(1), 16); r
 const DEFAULT_CHARTS = ['pb_roe', 'gm_roe', 'yield', 'pe_evcf'];
 // Bộ chart và cột bảng theo ngành. Khóa = tên biến dữ liệu BCTC của trang (window.<KHÓA>).
 const PROFILES = {
-  OIL_FIN: {charts: ['pe_ev', 'netcash', 'pb_roe', 'yield'], cols: ['pe', 'pegap', 'evebitda', 'pb', 'pbgap', 'ncash', 'dy'],  // 01/12/2026 (người dùng): 03 chỉ định giá; ROE, biên, tồn kho sang 02
+  OIL_FIN: {charts: ['pb_roe', 'yield'], cols: ['pe', 'pegap', 'evebitda', 'pb', 'pbgap', 'ncash', 'dy'],  // 01/12/2026 (người dùng): 03 chỉ định giá; ROE, biên, tồn kho sang 02
     note: 'Ba khâu có mô hình khác nhau: so bội số trong cùng khâu. Lọc dầu (BSR) lợi nhuận theo crack spread, P/E một kỳ không đại diện chu kỳ.',
     manual: {key: 'OIL_MANUAL', title: 'Số vận hành', sub: 'Số doanh nghiệp công bố hoặc CTCK tổng hợp, bấm vào số để mở nguồn · ô trống: không tìm được nguồn mở được',
       cols: ['rig', 'rigu', 'bl', 'vol', 'lpg', 'util', 'st']}},
@@ -383,13 +383,16 @@ function auto() {
     const pre = !!pane.querySelector('.pv-wrap');
     if (!pre) {
       let body = pane.querySelector('#of-mt14-valuation .of-body');
-      if (!body && nav) body = mkTab('valuation', 'Định giá');
+      if (!body && nav) body = mkTab('valuation', key === 'OIL_FIN' ? 'Định giá & Consensus' : 'Định giá');
       if (!body) { body = el('section', 'section pv-auto-sec', '<div class="sectionhead"><div><h2 class="sec">Định giá so sánh giữa các mã</h2></div></div>'); pane.append(body); }
       mount(body, D, opt);
       body.querySelector('.pv-wrap')?.classList.add('of-wide');
     }
     // Tab phụ do trang đăng ký ("Định giá · Consensus"), tách riêng khỏi tab Định giá.
-    if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => { if (!pane.querySelector('#of-mt14-' + t.sub)) t.mount(mkTab(t.sub, t.label)); });
+    // Dầu khí (07/12/2026, người dùng: 3 sub-tab): Consensus gộp vào cuối sub-tab Định giá thay vì tab 04 riêng.
+    const vBody = key === 'OIL_FIN' ? pane.querySelector('#of-mt14-valuation .of-body') : null;
+    if (nav) (window.VALUATION_EXTRA_TABS || []).forEach(t => { if (pane.querySelector('#of-mt14-' + t.sub) || (vBody && vBody.querySelector('.pv-extra-' + t.sub))) return;
+      if (vBody) { const w = el('div', 'of-wide pv-extra-' + t.sub); vBody.append(w); t.mount(w); } else t.mount(mkTab(t.sub, t.label)); });
   };
   tick();
 }

@@ -1,36 +1,28 @@
 {
- "as_of": "2026-12-02",
- "about": "Tab Chính sách ngành Dầu khí (khuôn tab Chính sách ngành Điện): 2 nhóm theo khâu chuỗi giá trị, mỗi mục một câu hỏi, một dòng nhận định có số, một hình, chip tác động và phần gập căn cứ. Sửa file này rồi chạy scripts/build_oil_policy.py để ghi data/oil-policy.js. Mục 2.1, 2.2 tính nhận định từ chuỗi giá bán lẻ Petrolimex (data/daily-data.js, retail_fuel) và giá Singapore (singapore_cracks); câu trong JSON là bản dự phòng.",
+ "as_of": "2026-12-07",
+ "about": "Tab Chính sách ngành Dầu khí, hướng nhà đầu tư: (A) bảng Chính sách → mã → cơ chế → chiều → hiệu lực; (B) 5 chart (1.1 trần thu hồi, 1.2 mốc khí, 1.3 bao tiêu LNG, 2.1 giá bán lẻ + E10, 2.2 thuế); (C) lịch catalyst có 'so what' theo mã. Sửa file này rồi chạy scripts/build_oil_policy.py. Mục 2.1 tính nhận định từ chuỗi giá Petrolimex (data/daily-data.js, retail_fuel) và Singapore (singapore_cracks); câu trong JSON là bản dự phòng.",
  "groups": [
   {
-   "id": "upstream",
+   "id": "policy",
    "n": 1,
-   "label": "Thượng nguồn, khí & điện LNG",
+   "label": "Chính sách → mã niêm yết",
    "modules": [
     "1.1",
     "1.2",
-    "1.3"
-   ]
-  },
-  {
-   "id": "fuel",
-   "n": 2,
-   "label": "Giá & thuế xăng dầu",
-   "modules": [
+    "1.3",
     "2.1",
-    "2.2",
-    "2.3"
+    "2.2"
    ]
   }
  ],
  "aliases": {
-  "law": "upstream",
-  "docs": "upstream",
-  "plan": "upstream",
-  "lng": "upstream",
-  "price": "fuel",
-  "e10": "fuel",
-  "tax": "fuel"
+  "law": "policy",
+  "docs": "policy",
+  "plan": "policy",
+  "lng": "policy",
+  "price": "policy",
+  "e10": "policy",
+  "tax": "policy"
  },
  "modules": [
   {
@@ -375,15 +367,25 @@
   {
    "id": "2.1",
    "block": "dk-cs-04",
-   "short": "Điều hành giá xăng dầu",
-   "title": "Giá xăng trong nước bám giá Singapore sát đến đâu?",
-   "insight": "Từ đỉnh 28.250 đ/lít ngày 08/10/2026, giá RON95 giảm 32,6% về 19.050 đ/lít ngày 26/11; giá xăng 92 Singapore bình quân kỳ giảm 38,1% (147,7 → 91,4 USD/thùng).",
+   "short": "Điều hành giá & E10",
+   "title": "Giá xăng trong nước bám giá Singapore sát đến đâu, và E10 đắt hơn E5 bao nhiêu?",
+   "insight": "Từ đỉnh 28.250 đ/lít ngày 08/10/2026, giá RON95 giảm 32,6% về 19.050 đ/lít ngày 26/11; giá xăng 92 Singapore bình quân kỳ giảm 38,1% (147,7 → 91,4 USD/thùng). Từ 01/06/2026 E10 là xăng bắt buộc; E5 RON92 chỉ được bán tới 31/12/2030.",
    "auto": "retail",
    "chart": {
     "type": "retail",
-    "title": "Giá bán lẻ theo kỳ điều hành và giá Singapore bình quân kỳ",
-    "sub": "trục trái: đồng/lít, Vùng 1 · trục phải: USD/thùng, bình quân các phiên từ kỳ trước tới trước ngày điều hành",
-    "source": "Petrolimex · thông cáo giá từng kỳ; KNOC Opinet · giá Singapore"
+    "title": "Giá bán lẻ theo kỳ điều hành, giá Singapore bình quân kỳ và chênh lệch E10 − E5",
+    "sub": "trục trái: đồng/lít, Vùng 1 · trục phải: USD/thùng, bình quân các phiên từ kỳ trước tới trước ngày điều hành · khung dưới: E10 RON95 đắt hơn E5 RON92 bao nhiêu mỗi kỳ",
+    "source": "Petrolimex · thông cáo giá từng kỳ; KNOC Opinet · giá Singapore; Bộ Công Thương qua VOV (E10)",
+    "milestones": [
+     [
+      "01/06/2026",
+      "Xăng E10 bắt buộc toàn quốc (TT 50/2025/TT-BCT)"
+     ],
+     [
+      "31/12/2030",
+      "Hết hạn bán xăng E5 RON92"
+     ]
+    ]
    },
    "effects": [
     {
@@ -411,12 +413,22 @@
       "BSR"
      ],
      "n": "Giá bán buôn theo giá Singapore, ít chịu độ trễ"
+    },
+    {
+     "seg": "E10: bồn, phối trộn ethanol",
+     "dir": "down",
+     "t": [
+      "PLX",
+      "OIL"
+     ],
+     "n": "Đầu tư bồn, hệ thống phối trộn ethanol; chi phí logistics hai loại xăng"
     }
    ],
    "channels": [
     "Biên lợi nhuận",
     "Hàng tồn kho",
-    "Vốn lưu động"
+    "Vốn lưu động",
+    "Chi phí"
    ],
    "badges": [
     {
@@ -426,9 +438,13 @@
     {
      "k": "soon",
      "t": "TT 68/2026 hao hụt: hiệu lực 01/01/2027"
+    },
+    {
+     "k": "soon",
+     "t": "E10 bắt buộc từ 01/06/2026"
     }
    ],
-   "explain": "Liên Bộ Công Thương – Tài chính công bố giá trần bán lẻ vào thứ Năm hằng tuần (NĐ 80/2023/NĐ-CP), dựa trên bình quân giá thành phẩm Singapore giữa hai kỳ cộng thuế, chi phí định mức; quỹ bình ổn giá được trích hoặc chi để làm mềm biến động. Kỳ điều hành bất thường chen giữa (01/11, 03/11/2026) khi thuế thay đổi. Văn bản 10747/VPCP-CN (21/10/2026) yêu cầu Bộ Công Thương trình nghị định kinh doanh xăng dầu thay NĐ 83/2014 trước 10/11/2026, theo hướng giảm thương nhân đầu mối, cắt khâu trung gian, điều hành theo thị trường có công cụ bình ổn. Thông tư 68/2026/TT-BCT (30/10/2026) quy định tỷ lệ hao hụt tối đa, hiệu lực 01/01/2027, thay Thông tư 43/2015.",
+   "explain": "Liên Bộ Công Thương – Tài chính công bố giá trần bán lẻ vào thứ Năm hằng tuần (NĐ 80/2023/NĐ-CP), dựa trên bình quân giá thành phẩm Singapore giữa hai kỳ cộng thuế, chi phí định mức; quỹ bình ổn giá được trích hoặc chi để làm mềm biến động. Kỳ điều hành bất thường chen giữa (01/11, 03/11/2026) khi thuế thay đổi. Văn bản 10747/VPCP-CN (21/10/2026) yêu cầu Bộ Công Thương trình nghị định kinh doanh xăng dầu thay NĐ 83/2014 trước 10/11/2026, theo hướng giảm thương nhân đầu mối, cắt khâu trung gian, điều hành theo thị trường có công cụ bình ổn. Thông tư 68/2026/TT-BCT (30/10/2026) quy định tỷ lệ hao hụt tối đa, hiệu lực 01/01/2027, thay Thông tư 43/2015. Thông tư 50/2025/TT-BCT: từ 01/06/2026 xăng không chì phải được phối trộn thành E10; xăng E5 RON92 tiếp tục được phối trộn và bán đến hết 31/12/2030. Ethanol thay 10% thể tích xăng khoáng, nên giá E10 phụ thuộc cả giá ethanol lẫn giá xăng nền; chênh lệch giữa E10 RON95 và E5 RON92 trên chart là kết quả của giá trần từng kỳ, không phải chi phí pha chế.",
    "basis": [
     [
      "Điều hành",
@@ -441,6 +457,14 @@
     [
      "Hao hụt",
      "TT 68/2026/TT-BCT ngày 30/10/2026, hiệu lực 01/01/2027"
+    ],
+    [
+     "E10",
+     "E10 bắt buộc 01/06/2026; E5 RON92 đến 31/12/2030"
+    ],
+    [
+     "Văn bản E10",
+     "TT 50/2025/TT-BCT (lộ trình phối trộn nhiên liệu sinh học)"
     ]
    ],
    "sources": [
@@ -459,85 +483,15 @@
     {
      "label": "Bộ Công Thương · văn bản điều hành",
      "url": "https://moit.gov.vn/van-ban-phap-luat/van-ban-phap-quy/thong-bao-dieu-hanh-gia-ban-xang-dau.html"
+    },
+    {
+     "label": "Bộ Công Thương qua VOV (cổng Hà Tĩnh)",
+     "url": "https://hatinh.gov.vn/vi/bai-viet/bo-cong-thuong-chot-lo-trinh-cung-ung-xang-e10-tren-toan-quoc-tu-0162026"
     }
    ]
   },
   {
    "id": "2.2",
-   "block": "dk-cs-05",
-   "short": "Xăng sinh học E10",
-   "title": "Từ khi E10 bắt buộc, xăng E10 đắt hơn E5 bao nhiêu?",
-   "insight": "Trong 22 kỳ điều hành 16/07–26/11/2026, xăng E10 RON95 đắt hơn E5 RON92 bình quân 455 đ/lít, có 3 kỳ còn rẻ hơn; E5 RON92 chỉ được bán tới 31/12/2030.",
-   "auto": "e10",
-   "chart": {
-    "type": "e10",
-    "title": "Chênh lệch giá E10 RON95 so với E5 RON92 theo kỳ",
-    "sub": "đồng/lít, Vùng 1 · dương: E10 RON95 đắt hơn",
-    "milestones": [
-     [
-      "01/06/2026",
-      "Xăng E10 bắt buộc toàn quốc (TT 50/2025/TT-BCT)"
-     ],
-     [
-      "16/07/2026",
-      "Kỳ đầu tiên trong chuỗi giá trên trang"
-     ],
-     [
-      "31/12/2030",
-      "Hết hạn bán xăng E5 RON92"
-     ]
-    ],
-    "source": "Petrolimex · thông cáo giá từng kỳ; Bộ Công Thương qua VOV"
-   },
-   "effects": [
-    {
-     "dir": "down",
-     "seg": "Phân phối",
-     "t": [
-      "PLX",
-      "OIL"
-     ],
-     "n": "Đầu tư bồn, hệ thống phối trộn ethanol; chi phí logistics hai loại xăng"
-    },
-    {
-     "dir": "flat",
-     "seg": "Lọc dầu",
-     "t": [
-      "BSR"
-     ],
-     "n": "Vẫn cung xăng nền; ethanol thay một phần thể tích"
-    }
-   ],
-   "channels": [
-    "Vốn đầu tư",
-    "Chi phí",
-    "Sản lượng"
-   ],
-   "badges": [],
-   "explain": "Thông tư 50/2025/TT-BCT: từ 01/06/2026 xăng không chì phải được phối trộn thành E10; xăng E5 RON92 tiếp tục được phối trộn và bán đến hết 31/12/2030. Ethanol thay 10% thể tích xăng khoáng, nên giá E10 phụ thuộc cả giá ethanol lẫn giá xăng nền; chênh lệch giữa E10 RON95 và E5 RON92 trên chart là kết quả của giá trần từng kỳ, không phải chi phí pha chế.",
-   "basis": [
-    [
-     "Văn bản",
-     "TT 50/2025/TT-BCT (lộ trình phối trộn nhiên liệu sinh học)"
-    ],
-    [
-     "Mốc",
-     "E10 bắt buộc 01/06/2026; E5 RON92 đến 31/12/2030"
-    ]
-   ],
-   "sources": [
-    {
-     "label": "Bộ Công Thương qua VOV (cổng Hà Tĩnh)",
-     "url": "https://hatinh.gov.vn/vi/bai-viet/bo-cong-thuong-chot-lo-trinh-cung-ung-xang-e10-tren-toan-quoc-tu-0162026"
-    },
-    {
-     "label": "Petrolimex · thông cáo giá",
-     "url": "https://home.petrolimex.com.vn/ndi/thong-cao-bao-chi.html"
-    }
-   ]
-  },
-  {
-   "id": "2.3",
    "block": "dk-cs-06",
    "short": "Các mức thuế đang giảm",
    "title": "Thuế xăng dầu đang giảm những gì, đến khi nào?",
@@ -676,6 +630,307 @@
      "label": "Petrolimex · thông cáo giá",
      "url": "https://home.petrolimex.com.vn/ndi/thong-cao-bao-chi.html"
     }
+   ]
+  }
+ ],
+ "table": [
+  {
+   "policy": "Luật Dầu khí 2026 (10/2026/QH16)",
+   "mech": "Phân cấp thêm thẩm quyền cho Petrovietnam, mỏ cận biên được đề xuất nâng trần thu hồi chi phí tối đa 10%, giữ diện tích có phát hiện khí khi gia hạn → nhiều quyết định đầu tư hơn → hợp đồng dịch vụ trước, sản lượng khí sau.",
+   "who": [
+    [
+     "PVD",
+     "up"
+    ],
+    [
+     "PVS",
+     "up"
+    ],
+    [
+     "GAS",
+     "up"
+    ]
+   ],
+   "when": "Hiệu lực 01/03/2027",
+   "note": "Chờ nghị định hướng dẫn",
+   "go": "1.1"
+  },
+  {
+   "policy": "Điều hành giá, Quỹ bình ổn giá, hao hụt (TT 68/2026)",
+   "mech": "Giá trần bán lẻ công bố theo kỳ, đi trễ giá thế giới → lãi/lỗ tồn kho của nhà phân phối; quỹ bình ổn trích/chi làm mềm giá; TT 68 đặt khung hao hụt tối đa. Lọc dầu bán theo giá Singapore nên ít chịu độ trễ.",
+   "who": [
+    [
+     "PLX",
+     "flat"
+    ],
+    [
+     "OIL",
+     "flat"
+    ],
+    [
+     "BSR",
+     "flat"
+    ]
+   ],
+   "when": "NĐ 83/2014 đang áp dụng; TT 68 hiệu lực 01/01/2027",
+   "note": "Nghị định thay NĐ 83 đang trình. PLX, OIL tăng khi giá tăng, giảm khi giá giảm nhanh",
+   "go": "2.1"
+  },
+  {
+   "policy": "Thuế xăng dầu (NQ 43, 45/2026/NQ-CP; NĐ 72/2026)",
+   "mech": "BVMT 0 đ/lít, không nộp GTGT, thuế nhập khẩu ưu đãi tới 31/12/2026; TTĐB xăng 0% tới 31/03/2027 → giá bán lẻ thấp hơn nhưng xăng dầu nhập khẩu cạnh tranh hơn với lọc dầu trong nước.",
+   "who": [
+    [
+     "PLX",
+     "up"
+    ],
+    [
+     "OIL",
+     "up"
+    ],
+    [
+     "BSR",
+     "down"
+    ]
+   ],
+   "when": "Hết hạn 31/12/2026 và 31/03/2027",
+   "note": "Hết ưu đãi mà không gia hạn: giá có thể tăng ở kỳ đầu 2027",
+   "go": "2.2"
+  },
+  {
+   "policy": "Xăng E10 (TT 50/2025/TT-BCT)",
+   "mech": "E10 bắt buộc toàn quốc; E5 RON92 bán song song tới 31/12/2030. Phân phối cần bồn và hệ thống phối trộn ethanol, chi phí logistics hai loại xăng; lọc dầu vẫn cung xăng nền.",
+   "who": [
+    [
+     "PLX",
+     "down"
+    ],
+    [
+     "OIL",
+     "down"
+    ],
+    [
+     "BSR",
+     "flat"
+    ]
+   ],
+   "when": "Hiệu lực 01/06/2026",
+   "note": "",
+   "go": "2.1"
+  },
+  {
+   "policy": "Quy hoạch điện VIII điều chỉnh, bao tiêu điện LNG",
+   "mech": "LNG 22.524 MW và khí trong nước 10.861–14.930 MW đến 2030; NĐ 100/2025 cam kết mua tối thiểu 65% sản lượng, dự thảo nâng 75% trong 15 năm → LNG nhập tối thiểu qua kho Thị Vải, việc làm cho dịch vụ kỹ thuật.",
+   "who": [
+    [
+     "GAS",
+     "up"
+    ],
+    [
+     "PVS",
+     "up"
+    ],
+    [
+     "PVD",
+     "up"
+    ],
+    [
+     "POW",
+     "up"
+    ]
+   ],
+   "when": "QĐ 768 từ 15/04/2025; bao tiêu 75% mới là dự thảo",
+   "note": "Dòng khí Lô B lùi sang 14/09–13/12/2027",
+   "go": "1.3"
+  }
+ ],
+ "catalysts": [
+  {
+   "d": "2026-12-31",
+   "label": "31/12/2026",
+   "title": "Hết giảm thuế BVMT, GTGT, thuế nhập khẩu ưu đãi (NQ 43/2026, NĐ 72/2026)",
+   "so": [
+    [
+     "PLX",
+     "down",
+     "Nếu không gia hạn, giá bán lẻ có thể tăng ở kỳ điều hành đầu 2027"
+    ],
+    [
+     "OIL",
+     "down",
+     "Như PLX"
+    ],
+    [
+     "BSR",
+     "up",
+     "Xăng dầu nhập khẩu bớt cạnh tranh khi thuế nhập khẩu ưu đãi hết hạn"
+    ]
+   ]
+  },
+  {
+   "d": "2026-12-31",
+   "label": "Cuối 2026",
+   "title": "OPEC+: lớp cắt giảm khoảng 2 triệu thùng/ngày hết hạn; hạn ngạch 2027 theo đánh giá công suất",
+   "so": [
+    [
+     "BSR",
+     "flat",
+     "Giá dầu thô là đầu vào; biên lọc dầu theo crack spread, không theo giá dầu"
+    ],
+    [
+     "PLX",
+     "flat",
+     "Giá Brent đổi giá vốn nhập; độ trễ điều hành tạo lãi/lỗ tồn kho"
+    ]
+   ]
+  },
+  {
+   "d": "2027-01-01",
+   "label": "01/01/2027",
+   "title": "Thông tư 68/2026/TT-BCT hao hụt xăng dầu có hiệu lực, thay TT 43/2015",
+   "so": [
+    [
+     "PLX",
+     "flat",
+     "Khung hao hụt mới áp cho nhập khẩu, pha chế, phân phối, vận chuyển; mức tỷ lệ chưa đọc trong bài tổng hợp"
+    ],
+    [
+     "OIL",
+     "flat",
+     "Như PLX"
+    ],
+    [
+     "BSR",
+     "flat",
+     "Như PLX"
+    ]
+   ]
+  },
+  {
+   "d": "2027-01-31",
+   "label": "Cuối 01/2027",
+   "title": "Báo cáo tài chính quý 4/2026",
+   "so": [
+    [
+     "BSR",
+     "up",
+     "Quý 3 lãi gần 9.000 tỷ đồng, biên gộp 16,1%: xem quý 4 còn giữ được crack spread không"
+    ],
+    [
+     "GAS",
+     "up",
+     "Quý 3 LNST gần 4.580 tỷ đồng; theo dõi phải thu từ PV Power"
+    ],
+    [
+     "PLX",
+     "flat",
+     "Quý 3 LNST 1.363 tỷ đồng; theo dõi biên gộp sau khi giá trần giảm"
+    ],
+    [
+     "PVD",
+     "down",
+     "Quý 3 LNST giảm 70% vì lãi vay và giàn chạy dưới kế hoạch"
+    ],
+    [
+     "PVS",
+     "flat",
+     "Quý 3 LNST đi ngang (−2,7%)"
+    ]
+   ]
+  },
+  {
+   "d": "2027-03-01",
+   "label": "01/03/2027",
+   "title": "Luật Dầu khí 2026 có hiệu lực",
+   "so": [
+    [
+     "PVD",
+     "up",
+     "Hợp đồng khoan đến sớm nhất khi nhà thầu ra quyết định đầu tư"
+    ],
+    [
+     "PVS",
+     "up",
+     "Chế tạo, lắp đặt giàn, đường ống"
+    ],
+    [
+     "GAS",
+     "up",
+     "Hưởng lợi sau, khi mỏ mới có dòng khí"
+    ]
+   ]
+  },
+  {
+   "d": "2027-03-31",
+   "label": "31/03/2027",
+   "title": "Hết thuế TTĐB xăng 0% (NQ 45/2026/NQ-CP)",
+   "so": [
+    [
+     "PLX",
+     "down",
+     "Thuế trở lại làm giá bán lẻ tăng, như lần thuế về 0% làm giá RON95 giảm 1.580 đ/lít"
+    ],
+    [
+     "OIL",
+     "down",
+     "Như PLX"
+    ]
+   ]
+  },
+  {
+   "d": "2027-09-14",
+   "label": "14/09–13/12/2027",
+   "title": "Dòng khí đầu tiên Lô B – Ô Môn (đã lùi từ cuối 2026)",
+   "so": [
+    [
+     "GAS",
+     "up",
+     "Sản lượng khí mới cho Tây Nam Bộ; doanh thu dời sang 2027–2028"
+    ],
+    [
+     "PVS",
+     "up",
+     "Chế tạo, lắp đặt giàn và đường ống phát triển mỏ"
+    ]
+   ]
+  },
+  {
+   "d": null,
+   "label": "Chưa có ngày",
+   "title": "Nghị định hướng dẫn Luật Dầu khí 2026",
+   "so": [
+    [
+     "PVD",
+     "up",
+     "Tốc độ thực thi luật phụ thuộc nghị định"
+    ],
+    [
+     "PVS",
+     "up",
+     "Như PVD"
+    ],
+    [
+     "GAS",
+     "up",
+     "Như PVD"
+    ]
+   ]
+  },
+  {
+   "d": null,
+   "label": "Chưa có ngày",
+   "title": "Nghị định kinh doanh xăng dầu thay NĐ 83/2014 (hạn trình 10/11/2026, chưa ban hành)",
+   "so": [
+    [
+     "PLX",
+     "flat",
+     "Hướng dự thảo: giảm thương nhân đầu mối, cắt khâu trung gian, điều hành theo thị trường có công cụ bình ổn"
+    ],
+    [
+     "OIL",
+     "flat",
+     "Như PLX"
+    ]
    ]
   }
  ]

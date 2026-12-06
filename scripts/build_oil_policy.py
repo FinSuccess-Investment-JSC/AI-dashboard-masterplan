@@ -74,8 +74,8 @@ def validate(data, registry_blocks=None):
     placed = [k for g in data.get('groups', []) for k in g.get('modules', [])]
     if sorted(placed) != sorted(mods):
         errors.append(f'nhóm và module lệch nhau: {sorted(set(placed) ^ set(mods))}')
-    if not 2 <= len(data.get('groups', [])) <= 4:
-        errors.append('cần 2–4 nhóm')
+    if not 1 <= len(data.get('groups', [])) <= 4:
+        errors.append('cần 1–4 nhóm')
     if not 5 <= len(mods) <= 10:
         errors.append('cần 5–10 module')
     blocks = [m.get('block') for m in mods.values()]
@@ -106,6 +106,22 @@ def validate(data, registry_blocks=None):
         for s in m.get('sources', []):
             if not str(s.get('url', '')).startswith('https://') or not s.get('label'):
                 errors.append(f'module {key}: link nguồn hỏng {s.get("label")}')
+    ids = set(mods)
+    for r in data.get('table', []):
+        if not (r.get('policy') and r.get('mech') and r.get('who') and r.get('when')) or r.get('go') not in ids:
+            errors.append(f'bảng chính sách thiếu trường hoặc go lạ: {r.get("policy")}')
+        for t in r.get('who', []):
+            if t[1] not in DIRS:
+                errors.append(f'bảng chính sách: chiều lạ {t}')
+    for c in data.get('catalysts', []):
+        if not (c.get('label') and c.get('title') and c.get('so')) or (c.get('d') and not DATE.match(c['d'])):
+            errors.append(f'catalyst thiếu trường hoặc ngày lạ: {c.get("title")}')
+        for t in c.get('so', []):
+            if len(t) != 3 or t[1] not in DIRS:
+                errors.append(f'catalyst: dòng so-what lạ {t}')
+    dated = [c['d'] for c in data.get('catalysts', []) if c.get('d')]
+    if dated != sorted(dated):
+        errors.append('catalyst phải xếp theo ngày tăng dần')
     return errors
 
 

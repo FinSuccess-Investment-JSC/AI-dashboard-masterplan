@@ -86,3 +86,37 @@ html[data-theme="dark"] #oil-policy .op-chip.t-direct{color:#0A0A0A}
   #oil-policy .op-module{padding:14px 12px}
   #oil-policy .op-title{font-size:16px}
 }
+
+/* 07/12/2026: bảng chính sách → mã (A) và lịch catalyst (C) */
+#oil-policy .op-top,#oil-policy .op-cal{margin:0 0 16px;background:var(--op-card);border:1px solid var(--op-line);border-radius:16px;padding:16px 20px}
+#oil-policy .op-cal{margin:16px 0 0}
+#oil-policy .op-sh{margin:0 0 10px;font:700 16px/1.35 Inter,system-ui,sans-serif;color:var(--op-navy);background:none!important;padding:0!important;border:0!important;box-shadow:none!important}
+#oil-policy .op-tw{overflow-x:auto}
+#oil-policy .op-tbl{width:100%;border-collapse:collapse;font-size:13px;line-height:1.55}
+#oil-policy .op-tbl th{text-align:left;font:700 12px Inter,sans-serif;color:var(--op-muted);padding:6px 10px;border-bottom:2px solid var(--op-line);white-space:nowrap}
+#oil-policy .op-tbl td{vertical-align:top;padding:10px;border-bottom:1px solid var(--op-line)}
+#oil-policy .op-tbl td:first-child{min-width:170px}
+#oil-policy .op-tbl td b{color:var(--op-navy)}
+#oil-policy .op-tbl small{display:block;margin-top:3px;color:var(--op-muted);font-size:12px}
+#oil-policy .op-go{display:block;margin-top:4px;font-size:12px;color:var(--op-blue);text-decoration:none}
+#oil-policy .op-go:hover{text-decoration:underline}
+#oil-policy .op-who{display:flex;flex-wrap:wrap;gap:5px}
+#oil-policy .op-note{margin:8px 0 0;font-size:12px;color:var(--op-muted)}
+#oil-policy .op-cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+#oil-policy .op-cl>li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:10px 12px;border:1px solid var(--op-line);border-left:4px solid var(--op-blue);border-radius:10px;background:var(--op-soft)}
+#oil-policy .op-cl>li.is-past{opacity:.6;border-left-color:var(--op-muted)}
+#oil-policy .op-cl>li.is-open{border-left-style:dashed;border-left-color:var(--op-teal)}
+#oil-policy .op-cd{font:700 13px Inter,sans-serif;color:var(--op-navy)}
+#oil-policy .op-cb b{font-size:13.5px;color:var(--op-ink)}
+#oil-policy .op-cb ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+#oil-policy .op-cb li{display:flex;gap:8px;align-items:baseline;font-size:12.5px;line-height:1.5}
+#oil-policy .op-cb li>.op-dc{flex:none;min-width:62px;justify-content:center}
+@media (max-width:700px){
+  #oil-policy .op-top,#oil-policy .op-cal{padding:12px}
+  #oil-policy .op-tbl thead{display:none}
+  #oil-policy .op-tbl,#oil-policy .op-tbl tbody,#oil-policy .op-tbl tr,#oil-policy .op-tbl td{display:block;width:100%}
+  #oil-policy .op-tbl tr{border-bottom:1px solid var(--op-line);padding:6px 0}
+  #oil-policy .op-tbl td{border:0;padding:4px 0}
+  #oil-policy .op-tbl td::before{content:attr(data-l);display:block;font:700 11px Inter,sans-serif;color:var(--op-muted);text-transform:uppercase;letter-spacing:.04em}
+  #oil-policy .op-cl>li{grid-template-columns:1fr;gap:4px}
+}
