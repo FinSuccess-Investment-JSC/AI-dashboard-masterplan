@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "source": "EVNGENCO3 (PGV) bản tin nhà đầu tư",
- "generated": "2026-12-04",
+ "generated": "2026-12-06",
  "records": [
   {
    "period": "2018-05",
@@ -58,7 +58,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)"
+   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2018-07",
@@ -115,7 +120,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)"
+   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2018-08",
@@ -172,7 +182,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)"
+   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2018-10",
@@ -229,7 +244,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)"
+   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2018-11",
@@ -286,7 +306,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)"
+   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2018-12",
@@ -343,7 +368,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)"
+   "notes": "[price] nhãn gốc chỉ ghi 'Giá khí (USD/MMBTU)', không nêu Phú Mỹ (2018–2019)",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-01",
@@ -400,7 +430,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-02",
@@ -457,7 +492,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-03",
@@ -514,7 +554,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-04",
@@ -571,7 +616,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-05",
@@ -628,7 +678,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-06",
@@ -685,7 +740,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-07",
@@ -742,7 +802,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-08",
@@ -799,7 +864,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-09",
@@ -856,7 +926,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-10",
@@ -913,7 +988,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2019-11",
@@ -970,7 +1050,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-01",
@@ -1027,7 +1112,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-02",
@@ -1084,7 +1174,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-03",
@@ -1141,7 +1236,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-04",
@@ -1198,7 +1298,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-05",
@@ -1255,7 +1360,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-06",
@@ -1312,7 +1422,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-07",
@@ -1382,7 +1497,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-08",
@@ -1452,7 +1572,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[pm_mcmd] khí cấp cho các NMĐ Phú Mỹ (bản tin 2020 không dùng chữ 'tiêu thụ')"
+   "notes": "[pm_mcmd] khí cấp cho các NMĐ Phú Mỹ (bản tin 2020 không dùng chữ 'tiêu thụ')",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-09",
@@ -1522,7 +1647,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[pm_mcmd] khí cấp cho các NMĐ Phú Mỹ (bản tin 2020 không dùng chữ 'tiêu thụ')"
+   "notes": "[pm_mcmd] khí cấp cho các NMĐ Phú Mỹ (bản tin 2020 không dùng chữ 'tiêu thụ')",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-10",
@@ -1592,7 +1722,12 @@
     }
    },
    "data_status": "reported",
-   "notes": "[pm_mcmd] khí cấp cho các NMĐ Phú Mỹ (bản tin 2020 không dùng chữ 'tiêu thụ')"
+   "notes": "[pm_mcmd] khí cấp cho các NMĐ Phú Mỹ (bản tin 2020 không dùng chữ 'tiêu thụ')",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-11",
@@ -1649,7 +1784,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2020-12",
@@ -1706,7 +1846,12 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": null
   },
   {
    "period": "2021-01",
@@ -1781,7 +1926,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_range",
+   "supply_scope": "khả năng cung cấp khí Đông Nam Bộ từ phía thượng nguồn",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-02",
@@ -1869,7 +2020,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ)"
+   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ)",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí (câu không ghi vùng; ngữ cảnh NMĐ Đông Nam Bộ)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-03",
@@ -1965,7 +2122,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ)"
+   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ)",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí (câu không ghi vùng; ngữ cảnh NMĐ Đông Nam Bộ)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-04",
@@ -2048,7 +2211,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-05",
@@ -2131,7 +2300,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-06",
@@ -2214,7 +2389,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-07",
@@ -2297,7 +2478,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-08",
@@ -2380,7 +2567,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-09",
@@ -2476,7 +2669,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-10",
@@ -2572,7 +2771,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-11",
@@ -2668,7 +2873,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2021-12",
@@ -2764,7 +2975,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-01",
@@ -2860,7 +3077,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "missing",
+   "supply_scope": null,
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-02",
@@ -2974,7 +3197,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_range",
+   "supply_scope": "khả năng cấp khí Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-03",
@@ -3083,7 +3312,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-04",
@@ -3192,7 +3427,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-05",
@@ -3301,7 +3542,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-06",
@@ -3415,7 +3662,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[pm_min] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max) | [pm_max] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max)"
+   "notes": "[pm_min] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max) | [pm_max] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max)",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_range",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-07",
@@ -3529,7 +3782,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[pm_min] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max) | [pm_max] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max)"
+   "notes": "[pm_min] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max) | [pm_max] thứ tự dòng trong PDF bị đảo, gán min/max theo định nghĩa (min ≤ TB ≤ max)",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_range",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-08",
@@ -3643,7 +3902,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_range",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-09",
@@ -3752,7 +4017,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-10",
@@ -3861,7 +4132,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-11",
@@ -3970,7 +4247,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2022-12",
@@ -4079,7 +4362,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cung cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-01",
@@ -4188,7 +4477,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-02",
@@ -4297,7 +4592,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-03",
@@ -4406,7 +4707,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-04",
@@ -4515,7 +4822,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-05",
@@ -4624,7 +4937,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-06",
@@ -4733,7 +5052,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-07",
@@ -4842,7 +5167,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-08",
@@ -4951,7 +5282,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-09",
@@ -5060,7 +5397,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-10",
@@ -5169,7 +5512,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-11",
@@ -5278,7 +5627,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2023-12",
@@ -5387,7 +5742,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 5,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí khu vực Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-01",
@@ -5509,7 +5870,14 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí BQ (bình quân) KV Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06",
+   "phumy_verification_status": "pending_review"
   },
   {
    "period": "2024-02",
@@ -5592,7 +5960,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí BQ (bình quân) KV Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-03",
@@ -5675,7 +6049,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí BQ (bình quân) KV Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-04",
@@ -5758,7 +6138,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_average",
+   "supply_scope": "khả năng cấp khí bình quân KV Đông Nam Bộ",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-05",
@@ -5815,7 +6201,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": null,
+   "supply_value_type": "missing",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-06",
@@ -5898,7 +6290,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-07",
@@ -5981,7 +6379,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-08",
@@ -6064,7 +6468,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-09",
@@ -6147,7 +6557,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-10",
@@ -6230,7 +6646,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-11",
@@ -6313,7 +6735,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2024-12",
@@ -6370,7 +6798,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": null,
+   "supply_value_type": "missing",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-01",
@@ -6427,7 +6861,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": null,
+   "supply_value_type": "missing",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-02",
@@ -6510,7 +6950,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-03",
@@ -6606,7 +7052,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-04",
@@ -6702,7 +7154,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-05",
@@ -6798,7 +7256,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-06",
@@ -6894,7 +7358,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-07",
@@ -6990,7 +7460,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-08",
@@ -7086,7 +7562,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-09",
@@ -7182,7 +7664,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-10",
@@ -7278,7 +7766,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-11",
@@ -7374,7 +7868,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "calculated_from_reported",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": true,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2025-12",
@@ -7431,7 +7931,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": null,
+   "supply_value_type": "missing",
+   "supply_scope": "khả năng cấp khí nội địa khu vực ĐNB cho sản xuất điện",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-01",
@@ -7527,7 +8033,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-02",
@@ -7623,7 +8135,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-03",
@@ -7719,7 +8237,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-04",
@@ -7815,7 +8339,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi rõ 0"
+   "notes": "[lng] bản tin ghi rõ 0",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-05",
@@ -7911,7 +8441,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-06",
@@ -8007,7 +8543,13 @@
     }
    },
    "data_status": "reported",
-   "notes": ""
+   "notes": "",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-07",
@@ -8098,7 +8640,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi '-' (không ghi số; không coi là 0)"
+   "notes": "[lng] bản tin ghi '-' (không ghi số; không coi là 0)",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-08",
@@ -8189,7 +8737,13 @@
     }
    },
    "data_status": "reported",
-   "notes": "[lng] bản tin ghi '-' (không ghi số; không coi là 0)"
+   "notes": "[lng] bản tin ghi '-' (không ghi số; không coi là 0)",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-09",
@@ -8285,11 +8839,17 @@
     }
    },
    "data_status": "reported",
-   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ) | [pm_mcmd] ~ (bản tin ghi xấp xỉ)"
+   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ) | [pm_mcmd] ~ (bản tin ghi xấp xỉ)",
+   "source_page_printed": 3,
+   "supply_value_type": "reported_point",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06"
   },
   {
    "period": "2026-10",
-   "publication_date": "2026-11-20",
+   "publication_date": "2026-11-16",
    "bulletin": "T10/2026",
    "source_url": "https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf",
    "source_page": 3,
@@ -8332,61 +8892,68 @@
     "domestic_gas_supply_min_mcmd": {
      "bulletin": "T10/2026",
      "page": 3,
-     "publication_date": "2026-11-20"
+     "publication_date": "2026-11-16"
     },
     "domestic_gas_supply_max_mcmd": {
      "bulletin": "T10/2026",
      "page": 3,
-     "publication_date": "2026-11-20"
+     "publication_date": "2026-11-16"
     },
     "phumy_domestic_gas_consumption_mcmd": {
      "bulletin": "T10/2026",
      "page": 3,
-     "publication_date": "2026-11-20"
+     "publication_date": "2026-11-16"
     },
     "phumy_lng_consumption_mcm": {
      "bulletin": "T10/2026",
      "page": 3,
-     "publication_date": "2026-11-20"
+     "publication_date": "2026-11-16"
     },
     "domestic_gas_price_usd_mmbtu": {
      "bulletin": "T10/2026",
      "page": 3,
-     "publication_date": "2026-11-20"
+     "publication_date": "2026-11-16"
     }
    },
    "group_source": {
     "group:supply_mcmd": {
      "bulletin": "T10/2026",
      "bulletin_period": "2026-10",
-     "publication_date": "2026-11-20",
+     "publication_date": "2026-11-16",
      "source_url": "https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf",
      "source_page": 3
     },
     "group:pm_mcmd": {
      "bulletin": "T10/2026",
      "bulletin_period": "2026-10",
-     "publication_date": "2026-11-20",
+     "publication_date": "2026-11-16",
      "source_url": "https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf",
      "source_page": 3
     },
     "group:lng": {
      "bulletin": "T10/2026",
      "bulletin_period": "2026-10",
-     "publication_date": "2026-11-20",
+     "publication_date": "2026-11-16",
      "source_url": "https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf",
      "source_page": 3
     },
     "group:price": {
      "bulletin": "T10/2026",
      "bulletin_period": "2026-10",
-     "publication_date": "2026-11-20",
+     "publication_date": "2026-11-16",
      "source_url": "https://www.genco3.com/data/files/20261120/639307806800313479_0.pdf",
      "source_page": 3
     }
    },
    "data_status": "reported",
-   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ) | [pm_mcmd] ~ (bản tin ghi xấp xỉ)"
+   "notes": "[supply_mcmd] ~ (bản tin ghi xấp xỉ) | [pm_mcmd] ~ (bản tin ghi xấp xỉ)",
+   "source_page_printed": 4,
+   "supply_value_type": "reported_range",
+   "supply_scope": "khả năng cấp khí nội địa khu vực Đông Nam Bộ (ĐNB)",
+   "supply_is_estimated": false,
+   "supply_verification_status": "verified_against_source",
+   "supply_verified_at": "2026-12-06",
+   "file_date_in_url": "2026-11-20"
   }
  ],
  "events": [

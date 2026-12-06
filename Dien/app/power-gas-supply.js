@@ -84,28 +84,46 @@
 
     function chart1() {
       const ms = months();
-      const c = card('01 · Khả năng cấp khí nội địa Đông Nam Bộ', st.c1 === 'abs' ? 'triệu m³/ngày · số công bố; vùng/thanh là khoảng công bố (min–max), không lấy trung điểm' : st.c1 === 'yoy' ? '% so cùng tháng năm trước (chỉ tháng có số một giá trị cả hai năm)' : 'triệu m³/ngày · các năm so sánh theo tháng', true, [
+      const c = card('01 · Khả năng cấp khí nội địa Đông Nam Bộ', st.c1 === 'abs' ? 'triệu m³/ngày · số công bố; thanh dọc là khoảng công bố (min–max), không lấy trung điểm' : st.c1 === 'yoy' ? '% so cùng tháng năm trước (chỉ tháng có số một giá trị cả hai năm)' : 'triệu m³/ngày · các năm so sánh theo tháng; thanh dọc là khoảng công bố', true, [
         pill([['abs', 'Giá trị tuyệt đối'], ['yoy', 'Tăng trưởng YoY'], ['season', 'Mùa vụ theo tháng']], k => k === st.c1, k => { st.c1 = k; }, 'Cách xem'),
         ...(st.c1 === 'abs' ? [pill([['ma3', 'TB trượt 3 tháng'], ['ma12', 'TB trượt 12 tháng']], k => st[k], k => { st[k] = !st[k]; }, 'Đường trung bình')] : [])]);
+      const U = 'triệu m³/ngày', LEG_NOTE = 'Phạm vi gốc: cả khu vực Đông Nam Bộ — khác phạm vi nội địa từ 2024; không so sánh/tính YoY, MoM, trung bình trượt qua mốc 2023→2024';
+      // nguồn công bố riêng của chỉ tiêu cấp khí (bản tin, trang, ngày công bố); thiếu thì lấy của bản ghi
+      const supSrc = m => { const r = R[m], g = r?.group_source?.['group:supply_mcmd'] || r; if (!g) return null; const pg = g.source_page ?? g.page ?? r.source_page; return `Nguồn: bản tin PGV ${g.bulletin || r.bulletin || '—'}${pg ? ' · trang ' + pg : ''}${(g.publication_date || r.publication_date) ? ' · công bố ' + dmy(g.publication_date || r.publication_date) : ''}`; };
+      const tipInfo = m => [`Kỳ dữ liệu: ${lab(m)}`, ...(legacy(R[m]) ? [LEG_NOTE] : []), ...(sDerived(R[m]) != null ? ['Quy ra bình quân ngày từ tổng tháng bản tin công bố'] : []), supSrc(m)].filter(Boolean);
+      // chuỗi theo phạm vi: 2024+ nội địa (một giá trị / khoảng); trước 2024 cả khu vực ĐNB (điểm / khoảng gốc)
+      const ptOf = m => legacy(R[m]) ? sLegacyPt(R[m]) : sVal(R[m]);
+      const rgOf = m => legacy(R[m]) ? sLegacyRange(R[m]) : (isRange(R[m]) ? [sMin(R[m]), sMax(R[m])] : null);
       let cfg;
       if (st.c1 === 'abs') {
-        const ds = [{label: 'Khả năng cấp khí (số công bố)', data: ms.map(m => sVal(R[m])), borderColor: '#2938A8', backgroundColor: '#2938A8', borderWidth: 2.5, pointRadius: 3.5, tension: .15, spanGaps: false, order: 1}];
-        if (ms.some(m => isRange(R[m]))) ds.push({type: 'bar', label: 'Khoảng công bố (min–max)', data: ms.map(m => isRange(R[m]) ? [sMin(R[m]), sMax(R[m])] : null), backgroundColor: tint('#6171C5', .35), borderColor: '#6171C5', borderWidth: 1, barThickness: 14, order: 3});
+        const BLUE = '#2938A8', GREY = '#94A3B8';
+        const hasMain = m => !legacy(R[m]);
+        const ds = [{label: 'Khả năng cấp khí nội địa (số công bố)', data: ms.map(m => hasMain(m) ? sVal(R[m]) : null), borderColor: BLUE, backgroundColor: BLUE, borderWidth: 2.5, pointRadius: 3.5, tension: 0, spanGaps: false, order: 1}];
+        if (ms.some(m => hasMain(m) && isRange(R[m]))) ds.push({type: 'bar', label: 'Khoảng công bố nội địa (min–max)', data: ms.map(m => hasMain(m) && isRange(R[m]) ? [sMin(R[m]), sMax(R[m])] : null), backgroundColor: tint(BLUE, .35), borderColor: BLUE, borderWidth: 1, barThickness: 14, order: 3});
         if (ms.some(m => legacy(R[m]) && (sLegacyPt(R[m]) != null || sLegacyRange(R[m])))) {
-          ds.push({label: 'Khu vực ĐNB (định nghĩa cũ 2021–2023)', data: ms.map(m => sLegacyPt(R[m])), borderColor: '#94A3B8', backgroundColor: '#94A3B8', borderDash: [4, 4], borderWidth: 2, pointRadius: 3, spanGaps: false, order: 4});
-          ds.push({type: 'bar', label: 'Khoảng (định nghĩa cũ)', data: ms.map(m => sLegacyRange(R[m])), backgroundColor: 'rgba(148,163,184,.35)', borderColor: '#94A3B8', borderWidth: 1, barThickness: 12, order: 5});
+          ds.push({label: 'Cả khu vực ĐNB (trước 2024, khác phạm vi)', data: ms.map(m => sLegacyPt(R[m])), borderColor: GREY, backgroundColor: GREY, borderDash: [4, 4], borderWidth: 2, pointRadius: 3, tension: 0, spanGaps: false, order: 4});
+          ds.push({type: 'bar', label: 'Khoảng cả khu vực ĐNB (trước 2024)', data: ms.map(m => sLegacyRange(R[m])), backgroundColor: tint(GREY, .35), borderColor: GREY, borderWidth: 1, barThickness: 12, order: 5});
         }
-        if (st.ma3) ds.push({label: 'TB trượt 3 tháng', data: ms.map(m => ma(m, 3)), borderColor: '#C98A00', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, spanGaps: false, order: 2});
-        if (st.ma12) ds.push({label: 'TB trượt 12 tháng', data: ms.map(m => ma(m, 12)), borderColor: '#861C52', borderDash: [2, 3], borderWidth: 2, pointRadius: 0, spanGaps: false, order: 2});
-        cfg = {type: 'line', data: {labels: ms.map(lab), datasets: ds}, options: {...opt, scales: {x: axX(), y: axY('triệu m³/ngày', {beginAtZero: false})}, plugins: {legend: leg, tooltip: {callbacks: {label: i => i.dataset.type === 'bar' ? `${i.dataset.label}: ${nf(i.raw?.[0])}–${nf(i.raw?.[1])}` : `${i.dataset.label}: ${nf(i.parsed.y, 2)}`, afterBody: it => { const m = ms[it[0].dataIndex]; return [...(legacy(R[m]) ? ['Định nghĩa cũ: cả khu vực Đông Nam Bộ, không so với số từ 2024'] : [`So tháng trước: ${sg(mom(m))}`, `So cùng kỳ: ${sg(yoy(m))}`]), ...(sDerived(R[m]) != null ? ['Quy ra bình quân ngày từ tổng tháng bản tin công bố'] : []), ...meta(R[m])]; }}}}}};
+        if (st.ma3) ds.push({label: 'TB trượt 3 tháng', data: ms.map(m => ma(m, 3)), borderColor: '#C98A00', borderDash: [6, 4], borderWidth: 2, pointRadius: 0, tension: 0, spanGaps: false, order: 2});
+        if (st.ma12) ds.push({label: 'TB trượt 12 tháng', data: ms.map(m => ma(m, 12)), borderColor: '#861C52', borderDash: [2, 3], borderWidth: 2, pointRadius: 0, tension: 0, spanGaps: false, order: 2});
+        cfg = {type: 'line', data: {labels: ms.map(lab), datasets: ds}, options: {...opt, scales: {x: axX(), y: axY(U, {beginAtZero: false})}, plugins: {legend: leg, tooltip: {callbacks: {label: i => i.dataset.type === 'bar' ? `${i.dataset.label}: ${nf(i.raw?.[0])}–${nf(i.raw?.[1])} ${U}` : `${i.dataset.label}: ${nf(i.parsed.y, 2)} ${U}`, afterBody: it => { const m = ms[it[0].dataIndex]; return [...tipInfo(m), ...(legacy(R[m]) ? [] : [`So tháng trước: ${sg(mom(m))}`, `So cùng kỳ: ${sg(yoy(m))}`])]; }}}}}};
       } else if (st.c1 === 'yoy') {
-        cfg = {type: 'bar', data: {labels: ms.map(lab), datasets: [{label: 'Tăng trưởng YoY (%)', data: ms.map(yoy), backgroundColor: ms.map(m => (yoy(m) ?? 0) < 0 ? '#C0392B' : '#1E8E5A'), borderRadius: 2}]}, options: {...opt, scales: {x: axX(), y: axY('%')}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: i => sg(i.parsed.y), afterLabel: i => meta(R[ms[i.dataIndex]])}}}}};
+        cfg = {type: 'bar', data: {labels: ms.map(lab), datasets: [{label: 'Tăng trưởng YoY (%)', data: ms.map(yoy), backgroundColor: ms.map(m => (yoy(m) ?? 0) < 0 ? '#C0392B' : '#1E8E5A'), borderRadius: 2}]}, options: {...opt, scales: {x: axX(), y: axY('%')}, plugins: {legend: {display: false}, tooltip: {callbacks: {label: i => `YoY: ${sg(i.parsed.y)}`, afterBody: it => { const m = ms[it[0].dataIndex], p = prevYear(m); return [`${lab(m)}: ${nf(sVal(R[m]), 2)} ${U}`, `${lab(p)}: ${nf(sVal(R[p]), 2)} ${U}`, ...(sDerived(R[m]) != null || sDerived(R[p]) != null ? ['Có kỳ quy ra bình quân ngày từ tổng tháng'] : []), supSrc(m), supSrc(p)].filter(Boolean); }}}}}};
       } else {
-        const years = [...new Set(D.records.map(r => +r.period.slice(0, 4)))];
-        cfg = {type: 'line', data: {labels: Array.from({length: 12}, (_, i) => 'T' + (i + 1)), datasets: years.map(y => ({label: String(y), data: Array.from({length: 12}, (_, i) => sVal(R[`${y}-${String(i + 1).padStart(2, '0')}`])), borderColor: y === +last.slice(0, 4) ? YC[2026] : tint(YC[y] || '#9AA5D0', .7), backgroundColor: y === +last.slice(0, 4) ? YC[2026] : tint(YC[y] || '#9AA5D0', .7), borderWidth: y === +last.slice(0, 4) ? 3.5 : 1.6, pointRadius: y === +last.slice(0, 4) ? 4 : 2, tension: .15, spanGaps: false}))}, options: {...opt, scales: {x: axX(), y: axY('triệu m³/ngày')}, plugins: {legend: leg, tooltip: {callbacks: {label: i => `${i.dataset.label}: ${nf(i.parsed.y, 2)}`}}}}};
+        const win = new Set(ms), cur = +last.slice(0, 4);
+        const mm = (y, i) => `${y}-${String(i + 1).padStart(2, '0')}`;
+        const years = [...new Set(ms.map(m => +m.slice(0, 4)))].filter(y => Array.from({length: 12}, (_, i) => mm(y, i)).some(m => win.has(m) && (ptOf(m) != null || rgOf(m)))).sort();
+        const ds = [];
+        years.forEach(y => {
+          const old = y < 2024, isCur = y === cur, base = YC[y] || '#9AA5D0', col = isCur ? YC[2026] : tint(base, .85);
+          const ms12 = Array.from({length: 12}, (_, i) => mm(y, i)), vis = m => win.has(m);
+          ds.push({label: old ? `${y} (cả khu vực ĐNB)` : String(y), year: y, data: ms12.map(m => vis(m) ? ptOf(m) : null), borderColor: col, backgroundColor: col, borderWidth: isCur ? 3.5 : 1.6, borderDash: old ? [4, 4] : [], pointRadius: isCur ? 4 : 2.5, tension: 0, spanGaps: false});
+          if (ms12.some(m => vis(m) && rgOf(m))) ds.push({type: 'bar', label: `${y} (khoảng)`, year: y, data: ms12.map(m => vis(m) ? rgOf(m) : null), backgroundColor: tint(isCur ? YC[2026] : base, .35), borderColor: col, borderWidth: 1, barThickness: isCur ? 10 : 7, grouped: false});
+        });
+        cfg = {type: 'line', data: {labels: Array.from({length: 12}, (_, i) => 'T' + (i + 1)), datasets: ds}, options: {...opt, scales: {x: axX(), y: axY(U, {beginAtZero: false})}, plugins: {legend: {...leg, labels: {...leg.labels, filter: it => !/\(khoảng\)$/.test(it.text)}}, tooltip: {callbacks: {label: i => { const m = mm(i.dataset.year, i.dataIndex), rg = i.dataset.type === 'bar'; return [`${i.dataset.year}: ${rg ? nf(i.raw?.[0]) + '–' + nf(i.raw?.[1]) + ' (khoảng công bố)' : nf(i.parsed.y, 2)} ${U}`, ...tipInfo(m).map(t => '   ' + t)]; }}}}}};
       }
       mk(c, cfg, 340);
-      c.note.innerHTML = srcTxt('Từ 2024 là khả năng cấp khí nội địa Đông Nam Bộ; 2021–2023 bản tin ghi cả khu vực Đông Nam Bộ (số lớn hơn, vẽ riêng màu xám). Tháng chỉ có tổng tháng được quy ra bình quân ngày. Không đặt ngưỡng thiếu khí vì chưa có số liệu nhu cầu khí cùng phạm vi.');
+      c.note.innerHTML = srcTxt('Từ 2024 là khả năng cấp khí nội địa Đông Nam Bộ; trước 2024 bản tin ghi cả khu vực Đông Nam Bộ (số lớn hơn), vẽ riêng nét đứt, không nối với chuỗi nội địa và không tính YoY/MoM/trung bình xuyên mốc này. Tháng chỉ có tổng tháng được quy ra bình quân ngày. Không đặt ngưỡng thiếu khí vì chưa có số liệu nhu cầu khí cùng phạm vi.');
       if (st.c1 === 'abs' && D.events?.length) {
         const ev = el('div', 'gsm-events');
         ev.innerHTML = '<b>Sự kiện nguồn cung khí</b>' + D.events.slice().sort((a, b) => (a.date_occurred || a.date_planned || '').localeCompare(b.date_occurred || b.date_planned || '')).map(e => `<span class="gsm-ev ${e.status === 'planned' ? 'gsm-ev-plan' : ''}" title="${esc(e.text || '')}${e.published ? ' · công bố ' + dmy(e.published) : ''}"><i></i>${esc(dmy(e.date_occurred || e.date_planned) || '')} ${esc(ETYPE[e.type] || e.type || '')}${e.status === 'planned' ? ' (dự kiến)' : ''}</span>`).join('');
