@@ -1,0 +1,7 @@
+/* Dầu khí › Bức tranh ngành › Dầu thô toàn cầu: thanh nhóm kiểu tab Dòng chảy thương mại (app/crude-layout.js).
+   Thanh viên thuốc dùng lại lớp .gf-subnav của app/geo-flows.css (viên đang xem dùng aria-selected ở đó, nên ở đây ánh xạ aria-current). */
+#of-mt2-crude>.cl-groupnav{margin:2px 0 12px}
+#of-mt2-crude>.pp-stage{scroll-margin-top:132px}
+.cl-groupnav button[aria-current=true]{background:#1D2678;border-color:#1D2678;color:#fff}
+.cl-groupnav button[aria-current=true] span{opacity:.75}
+:root[data-theme=dark] .cl-groupnav button[aria-current=true]{background:#3B4BC8;border-color:#3B4BC8;color:#fff}
