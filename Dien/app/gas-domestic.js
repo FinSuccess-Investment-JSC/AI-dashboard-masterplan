@@ -42,60 +42,60 @@
     const prod = ser('gas_production', 'vn_total', 'monthly');
     const spark = (s, n = 24) => s.vals.slice(-n);
     const latest = s => { const l = last(s.list); return l; };
-    const stdDelta = (s, k, v) => [{ l: 'YoY', v: yoyAt(s.map, k) }];
+    const stdDelta = (s, k, v) => [{ l: 'so cùng kỳ', v: yoyAt(s.map, k) }];
     // Hàng 1
     if (prod) { const l = latest(prod); out.push({ label: 'Sản lượng khí thiên nhiên tháng gần nhất', value: l.v, unit: prod.unit, period: D.label(l.k, 'monthly') + (l.status === 'official preliminary' ? ' · sơ bộ' : ''), deltas: stdDelta(prod, l.k), spark: spark(prod), source: prod.src[0] }); } else out.push({ label: 'Sản lượng khí thiên nhiên tháng gần nhất' });
-    if (prod) { const yy = D.yoy(prod.vals), l = last(prod.list), v = yoyAt(prod.map, l.k); out.push({ label: 'Tăng trưởng sản lượng khí YoY', value: v, unit: '%', dec: 1, period: v == null ? '' : D.label(l.k, 'monthly') + ' so với ' + D.label(D.addM(l.k, -12), 'monthly'), spark: yy.slice(-24), source: prod.src[0], color: v != null && v < 0 ? C.neg : C.pos }); } else out.push({ label: 'Tăng trưởng sản lượng khí YoY' });
-    if (prod) { const l = last(prod.list), da = prod.vals.map((v, i) => (num(v) ? v / D.dim(prod.keys[i]) : null)), py = prod.map.get(D.addM(l.k, -12)); out.push({ label: 'Sản lượng khí bình quân ngày trong tháng', value: l.v / D.dim(l.k), dec: 2, unit: prod.unit + '/ngày', period: D.label(l.k, 'monthly') + ' · tháng ÷ số ngày', deltas: [{ l: 'YoY', v: num(py) ? (l.v / D.dim(l.k)) / (py / D.dim(D.addM(l.k, -12))) * 100 - 100 : null }], spark: da.slice(-24), source: prod.src[0] }); } else out.push({ label: 'Sản lượng khí bình quân ngày trong tháng' });
+    if (prod) { const yy = D.yoy(prod.vals), l = last(prod.list), v = yoyAt(prod.map, l.k); out.push({ label: 'Tăng trưởng sản lượng khí so với cùng kỳ', value: v, unit: '%', dec: 1, period: v == null ? '' : D.label(l.k, 'monthly') + ' so với ' + D.label(D.addM(l.k, -12), 'monthly'), spark: yy.slice(-24), source: prod.src[0], color: v != null && v < 0 ? C.neg : C.pos }); } else out.push({ label: 'Tăng trưởng sản lượng khí so với cùng kỳ' });
+    if (prod) { const l = last(prod.list), da = prod.vals.map((v, i) => (num(v) ? v / D.dim(prod.keys[i]) : null)), py = prod.map.get(D.addM(l.k, -12)); out.push({ label: 'Sản lượng khí bình quân ngày trong tháng', value: l.v / D.dim(l.k), dec: 2, unit: prod.unit + '/ngày', period: D.label(l.k, 'monthly') + ' · tháng ÷ số ngày', deltas: [{ l: 'so cùng kỳ', v: num(py) ? (l.v / D.dim(l.k)) / (py / D.dim(D.addM(l.k, -12))) * 100 - 100 : null }], spark: da.slice(-24), source: prod.src[0] }); } else out.push({ label: 'Sản lượng khí bình quân ngày trong tháng' });
     if (prod) {
       const t = D.sumWin(prod.vals, 12), n = t.length - 1, v = t[n], u = D.tonUnit(prod.unitRaw), d = u ? u.div : 1, lastK = prod.keys[n];
-      if (num(v) && last(prod.list).k === lastK) out.push({ label: 'Sản lượng khí lũy kế 12 tháng gần nhất — TTM', value: v / d, unit: u ? u.unit : prod.unit, dec: 2, period: D.label(prod.keys[n - 11], 'monthly') + '–' + D.label(lastK, 'monthly'), deltas: [{ l: 'YoY', v: num(t[n - 12]) ? (v / t[n - 12] - 1) * 100 : null }], spark: t.slice(-24).map(x => (num(x) ? x / d : null)), source: prod.src[0] }); else out.push({ label: 'Sản lượng khí lũy kế 12 tháng gần nhất — TTM' });
+      if (num(v) && last(prod.list).k === lastK) out.push({ label: 'Sản lượng khí lũy kế 12 tháng gần nhất — TTM', value: v / d, unit: u ? u.unit : prod.unit, dec: 2, period: D.label(prod.keys[n - 11], 'monthly') + '–' + D.label(lastK, 'monthly'), deltas: [{ l: 'so cùng kỳ', v: num(t[n - 12]) ? (v / t[n - 12] - 1) * 100 : null }], spark: t.slice(-24).map(x => (num(x) ? x / d : null)), source: prod.src[0] }); else out.push({ label: 'Sản lượng khí lũy kế 12 tháng gần nhất — TTM' });
     } else out.push({ label: 'Sản lượng khí lũy kế 12 tháng gần nhất — TTM' });
     // Hàng 2
     const gen = (label, metric, asset, color) => {
       const fs = freqsOf(metric, asset); if (!fs.length) return out.push({ label });
       const s = ser(metric, asset, finest(fs)), l = last(s.list), f = s.freq, py = s.map.get(D.addM(l.k, -12)), pq = f === 'quarterly' ? s.map.get(D.addM(l.k, -3)) : null;
-      out.push({ label, value: l.v, unit: s.unit, period: D.label(l.k, f) + ' · ' + FN[f].toLowerCase() + (l.status === 'official preliminary' ? ' · sơ bộ' : ''), deltas: [{ l: 'YoY', v: num(py) && py ? (l.v / py - 1) * 100 : null }, { l: 'QoQ', v: num(pq) && pq ? (l.v / pq - 1) * 100 : null }], spark: s.vals.slice(-24), source: s.src[0], color });
+      out.push({ label, value: l.v, unit: s.unit, period: D.label(l.k, f) + ' · ' + FN[f].toLowerCase() + (l.status === 'official preliminary' ? ' · sơ bộ' : ''), deltas: [{ l: 'so cùng kỳ', v: num(py) && py ? (l.v / py - 1) * 100 : null }, { l: 'so quý trước', v: num(pq) && pq ? (l.v / pq - 1) * 100 : null }], spark: s.vals.slice(-24), source: s.src[0], color });
     };
     gen('Sản lượng khí về bờ gần nhất', 'gas_landed', 'vn_total');
     gen('Khả năng cấp khí Đông Nam Bộ', 'gas_availability', 'region_dong_nam_bo');
     gen('Khối lượng khí về bờ Tây Nam Bộ', 'gas_inflow_onshore', 'region_tay_nam_bo');
-    gen('PM3–CAA gross gas export rate', 'gross_gas_export_rate', 'pm3_caa', C.mtc);
+    gen('PM3–CAA: lưu lượng xuất khẩu khí gộp', 'gross_gas_export_rate', 'pm3_caa', C.mtc);
     out.forEach(k => g.append(D.kpi(k)));
     return g;
   }
 
   /* ================= B. Sản lượng toàn quốc ================= */
   const B = [];
-  B.push({ id: 'b1', title: 'Vietnam Natural Gas Production', init: { freq: 'monthly' }, build(st) {
+  B.push({ id: 'b1', title: 'B1 · Sản lượng khí thiên nhiên Việt Nam', init: { freq: 'monthly' }, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null;
     const f = FQ.includes(st.freq) && st.freq !== 'semiannual' ? st.freq : 'monthly'; st.freq = f;
     const map = f === 'monthly' ? s.map : D.aggregate(s.map, f), keys = D.axis([...map.keys()], f); if (!keys.length) return null;
     const vals = D.align(map, keys), w = win(keys), ks = w.keys, cut = w.cut;
     const ds = [{ label: 'Sản lượng (' + FN[f].toLowerCase() + ')', data: cut(vals), color: C.gas, type: 'bar' }];
-    if (f === 'monthly') { ds.push({ label: 'MA3', data: cut(D.ma(vals, 3)), color: C.lng, width: 2 }); ds.push({ label: 'MA12', data: cut(D.ma(vals, 12)), color: C.base, dash: [6, 4], hidden: true }); }
+    if (f === 'monthly') { ds.push({ label: 'TB trượt 3 tháng (MA3)', data: cut(D.ma(vals, 3)), color: C.lng, width: 2 }); ds.push({ label: 'TB trượt 12 tháng (MA12)', data: cut(D.ma(vals, 12)), color: C.base, dash: [6, 4], hidden: true }); }
     return base(s, { labels: lbls(ks, f), datasets: ds, y: { title: s.unit }, controls: [{ id: 'freq', label: 'Tần suất', options: [['monthly', 'Tháng'], ['quarterly', 'Quý (cộng đủ 3 tháng)'], ['annual', 'Năm (đủ 12 tháng)']].map(([id, label]) => ({ id, label })) }], note: f === 'monthly' ? '' : 'Quý/năm chỉ hiển thị khi đủ các tháng' });
   } });
-  B.push({ id: 'b2', title: 'Natural Gas Production YoY', build() {
+  B.push({ id: 'b2', title: 'B2 · Sản lượng khí thiên nhiên so với cùng kỳ', build() {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const y = D.yoy(s.vals); if (!y.some(num)) return null; const w = win(s.keys);
-    return base(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'YoY %', data: w.cut(y), type: 'bar', posneg: true, color: C.pos }], y: { title: '% so với cùng kỳ', pct: true }, ref: [{ y: 0, color: C.base, dash: false }], unit: '%' });
+    return base(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'So cùng kỳ (%)', data: w.cut(y), type: 'bar', posneg: true, color: C.pos }], y: { title: '% so với cùng kỳ', pct: true }, ref: [{ y: 0, color: C.base, dash: false }], unit: '%' });
   } });
-  B.push({ id: 'b3', title: 'Daily Average Gas Production (bình quân ngày theo tháng)', build() {
+  B.push({ id: 'b3', title: 'B3 · Sản lượng khí bình quân ngày (tính theo tháng)', build() {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const da = s.vals.map((v, i) => (num(v) ? v / D.dim(s.keys[i]) : null)), w = win(s.keys);
-    return base(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Bình quân ngày (tháng ÷ số ngày)', data: w.cut(da), color: C.gas, width: 2 }, { label: 'MA3', data: w.cut(D.ma(da, 3)), color: C.lng }, { label: 'MA12', data: w.cut(D.ma(da, 12)), color: C.base, dash: [6, 4] }], y: { title: s.unit + '/ngày', zero: false }, unit: s.unit + '/ngày', note: 'Tính từ sản lượng tháng, không phải số đo hằng ngày' });
+    return base(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Bình quân ngày (tháng ÷ số ngày)', data: w.cut(da), color: C.gas, width: 2 }, { label: 'TB trượt 3 tháng (MA3)', data: w.cut(D.ma(da, 3)), color: C.lng }, { label: 'TB trượt 12 tháng (MA12)', data: w.cut(D.ma(da, 12)), color: C.base, dash: [6, 4] }], y: { title: s.unit + '/ngày', zero: false }, unit: s.unit + '/ngày', note: 'Tính từ sản lượng tháng, không phải số đo hằng ngày' });
   } });
-  B.push({ id: 'b4', title: 'Rolling 12-Month Gas Production (TTM)', init: { mode: 'ttm' }, build(st) {
+  B.push({ id: 'b4', title: 'B4 · Sản lượng khí lũy kế 12 tháng (TTM)', init: { mode: 'ttm' }, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const t = D.sumWin(s.vals, 12); if (!t.some(num)) return null;
     const u = D.tonUnit(s.unitRaw), d = u ? u.div : 1, uu = u ? u.unit : s.unit, T = t.map(x => (num(x) ? x / d : null)), w = win(s.keys), lab = lbls(w.keys, 'monthly'), m = st.mode;
-    const controls = [{ id: 'mode', options: [{ id: 'ttm', label: 'TTM' }, { id: 'yoy', label: 'TTM YoY %' }, { id: 'abs', label: 'Δ so với TTM cùng kỳ' }] }];
-    if (m === 'yoy') return base(s, { labels: lab, datasets: [{ label: 'TTM YoY %', data: w.cut(D.yoy(T)), type: 'bar', posneg: true }], y: { title: '%', pct: true }, ref: [{ y: 0 }], controls, unit: '%' });
+    const controls = [{ id: 'mode', options: [{ id: 'ttm', label: 'TTM' }, { id: 'yoy', label: 'TTM so cùng kỳ (%)' }, { id: 'abs', label: 'Δ so với TTM cùng kỳ' }] }];
+    if (m === 'yoy') return base(s, { labels: lab, datasets: [{ label: 'TTM so cùng kỳ (%)', data: w.cut(D.yoy(T)), type: 'bar', posneg: true }], y: { title: '%', pct: true }, ref: [{ y: 0 }], controls, unit: '%' });
     if (m === 'abs') return base(s, { labels: lab, datasets: [{ label: 'Δ TTM so với cùng kỳ', data: w.cut(D.chg(T)), type: 'bar', posneg: true }], y: { title: uu }, ref: [{ y: 0 }], controls, unit: uu });
-    return base(s, { labels: lab, datasets: [{ label: 'TTM (' + uu + ')', data: w.cut(T), color: C.gas, fill: true, width: 2.5 }, { label: 'TTM YoY %', data: w.cut(D.yoy(T)), color: C.lng, y: 'y2', width: 1.8 }], y: { title: uu, zero: false }, y2: { title: '%', pct: true, zero: false }, controls, unit: uu, note: 'Chỉ hiển thị khi đủ 12 tháng liên tiếp' });
+    return base(s, { labels: lab, datasets: [{ label: 'TTM (' + uu + ')', data: w.cut(T), color: C.gas, fill: true, width: 2.5 }, { label: 'TTM so cùng kỳ (%)', data: w.cut(D.yoy(T)), color: C.lng, y: 'y2', width: 1.8 }], y: { title: uu, zero: false }, y2: { title: '%', pct: true, zero: false }, controls, unit: uu, note: 'Chỉ hiển thị khi đủ 12 tháng liên tiếp' });
   } });
   const yearsOf = s => [...new Set(s.keys.map(k => +k.slice(0, 4)))];
   const MONTHS = Array.from({ length: 12 }, (_, i) => 'T' + (i + 1));
   const yearArr = (s, y) => Array.from({ length: 12 }, (_, m) => { const v = s.map.get(y + '-' + String(m + 1).padStart(2, '0')); return num(v) ? v : null; });
-  B.push({ id: 'b5', title: 'Natural Gas Production Seasonality', time: false, build(st) {
+  B.push({ id: 'b5', title: 'B5 · Tính mùa vụ của sản lượng khí thiên nhiên', time: false, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const ys = yearsOf(s).sort((a, b) => b - a); if (ys.length < 2) return null; const cur = ys[0];
     if (!st.years) st.years = ys.slice(0, 6);
     const sel = st.years.filter(y => ys.includes(y)).sort((a, b) => a - b), hist = ys.filter(y => y < cur), H = hist.map(y => yearArr(s, y));
@@ -104,19 +104,19 @@
     sel.forEach((y, i) => ds.push({ label: String(y), data: yearArr(s, y), color: y === cur ? C.navy : C.palette[(i + 2) % C.palette.length], width: y === cur ? 3.5 : 1.6, order: y === cur ? 0 : 1 }));
     return base(s, { labels: MONTHS, datasets: ds.filter(d => d.label !== 'P25' || true), y: { title: s.unit, zero: false }, controls: [{ id: 'years', label: 'Năm', multi: true, options: ys.map(y => ({ id: y, label: String(y) })) }], meta: { ...s.meta }, note: 'Trung vị/P25–P75 tính trên các năm trước năm ' + cur, h: 320 });
   } });
-  B.push({ id: 'b6', title: 'Cumulative Gas Production YTD', time: false, build(st) {
+  B.push({ id: 'b6', title: 'B6 · Sản lượng khí lũy kế từ đầu năm (YTD)', time: false, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const ys = yearsOf(s).sort((a, b) => b - a); if (!ys.length) return null; if (!st.years) st.years = ys.slice(0, 6);
     const cum = y => { let r = 0, ok = true; return yearArr(s, y).map(v => { if (!ok || !num(v)) { ok = false; return null; } r += v; return r; }); };
     const sel = st.years.filter(y => ys.includes(y)).sort((a, b) => a - b), cur = ys[0];
     return base(s, { labels: MONTHS, datasets: sel.map((y, i) => ({ label: String(y), data: cum(y), color: y === cur ? C.navy : C.palette[(i + 2) % C.palette.length], width: y === cur ? 3.2 : 1.6 })), y: { title: s.unit }, controls: [{ id: 'years', label: 'Năm', multi: true, options: ys.map(y => ({ id: y, label: String(y) })) }], note: 'Đường dừng tại tháng thiếu số liệu' });
   } });
-  B.push({ id: 'b7', title: 'Natural Gas Production Calendar Heatmap', span: 'full', time: false, init: { mode: 'abs' }, build(st) {
+  B.push({ id: 'b7', title: 'B7 · Bản đồ nhiệt sản lượng khí theo tháng và năm', span: 'full', time: false, init: { mode: 'abs' }, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const ys = yearsOf(s).sort((a, b) => b - a);
     const rows = ys.map(y => ({ label: String(y), cells: MONTHS.map((_, m) => { const k = y + '-' + String(m + 1).padStart(2, '0'), v = s.map.get(k); if (st.mode === 'yoy') { const q = yoyAt(s.map, k); return num(q) ? { v: q, text: q.toFixed(1) } : null; } return num(v) ? { v, text: fmt(v, 0) } : null; }) }));
     if (!rows.some(r => r.cells.some(Boolean))) return null;
-    return base(s, { custom: host => D.heatmap(host, { rows, cols: MONTHS.map((_, i) => 'Tháng ' + (i + 1)), diverging: st.mode === 'yoy', unit: st.mode === 'yoy' ? '% YoY' : s.unit }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Absolute' }, { id: 'yoy', label: 'YoY %' }] }], unit: st.mode === 'yoy' ? '% so với cùng kỳ' : s.unit, csvRows: [['Năm', ...MONTHS], ...rows.map(r => [r.label, ...r.cells.map(c => (c ? c.v : ''))])] });
+    return base(s, { custom: host => D.heatmap(host, { rows, cols: MONTHS.map((_, i) => 'Tháng ' + (i + 1)), diverging: st.mode === 'yoy', unit: st.mode === 'yoy' ? '% so cùng kỳ' : s.unit }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Giá trị tuyệt đối' }, { id: 'yoy', label: 'So cùng kỳ (%)' }] }], unit: st.mode === 'yoy' ? '% so với cùng kỳ' : s.unit, csvRows: [['Năm', ...MONTHS], ...rows.map(r => [r.label, ...r.cells.map(c => (c ? c.v : ''))])] });
   } });
-  B.push({ id: 'b8', title: 'Annual Domestic Gas Production', time: false, init: { mode: 'yoy' }, build(st) {
+  B.push({ id: 'b8', title: 'B8 · Sản lượng khí trong nước theo năm', time: false, init: { mode: 'yoy' }, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'), a = ser('gas_production', 'vn_total', 'annual', r => r.raw.series_id === 'vn_gas_production_nso_annual'); if (!s && !a) return null;
     const tot = new Map(); if (s) yearsOf(s).forEach(y => { const r = yearArr(s, y); if (r.every(num)) tot.set(y, r.reduce((x, z) => x + z, 0)); });
     const pub = new Map(); if (a) a.list.forEach(r => { const y = +r.k.slice(0, 4); if (!tot.has(y)) pub.set(y, r.v); });
@@ -125,7 +125,7 @@
     const val = y => (tot.has(y) ? tot.get(y) : pub.has(y) ? pub.get(y) : null), V = yrs.map(val);
     const line = st.mode === 'cagr' ? yrs.map((y, i) => (i ? D.cagr(V[0], V[i], y - yrs[0]) : null)) : yrs.map((y, i) => (i && yrs[i - 1] === y - 1 && num(V[i - 1]) && V[i - 1] ? (V[i] / V[i - 1] - 1) * 100 : null));
     const src = [...(s ? s.src : []), ...(a ? a.src : [])], unit = (s || a).unit;
-    return { labels: yrs.map(String), datasets: [{ label: 'Cộng 12 tháng (số tháng)', data: yrs.map(y => (tot.has(y) ? tot.get(y) : null)), type: 'bar', color: C.gas }, { label: 'Số năm công bố', data: yrs.map(y => (pub.has(y) ? pub.get(y) : null)), type: 'bar', color: C.cl }, { label: st.mode === 'cagr' ? 'CAGR từ ' + yrs[0] + ' %' : 'YoY %', data: line, color: C.lng, y: 'y2' }], y: { title: unit }, y2: { title: '%', pct: true, zero: false }, sources: src, meta: D.meta([...(s ? s.list : []), ...(a ? a.list : [])]), unit, controls: [{ id: 'mode', options: [{ id: 'yoy', label: 'YoY %' }, { id: 'cagr', label: 'CAGR luỹ kế' }] }], note: 'Năm đủ 12 tháng số liệu hoặc số năm công bố' };
+    return { labels: yrs.map(String), datasets: [{ label: 'Cộng 12 tháng (số tháng)', data: yrs.map(y => (tot.has(y) ? tot.get(y) : null)), type: 'bar', color: C.gas }, { label: 'Số năm công bố', data: yrs.map(y => (pub.has(y) ? pub.get(y) : null)), type: 'bar', color: C.cl }, { label: st.mode === 'cagr' ? 'CAGR từ ' + yrs[0] + ' %' : 'YoY %', data: line, color: C.lng, y: 'y2' }], y: { title: unit }, y2: { title: '%', pct: true, zero: false }, sources: src, meta: D.meta([...(s ? s.list : []), ...(a ? a.list : [])]), unit, controls: [{ id: 'mode', options: [{ id: 'yoy', label: 'So cùng kỳ (%)' }, { id: 'cagr', label: 'CAGR lũy kế' }] }], note: 'Năm đủ 12 tháng số liệu hoặc số năm công bố' };
   } });
 
   /* ================= C. Khí về bờ & khả năng cấp khí ================= */
@@ -134,23 +134,23 @@
     const r = fser(metric, asset, st); if (!r) return null; const { s, f, fs } = r, w = win(s.keys);
     return base(s, { labels: lbls(w.keys, f), datasets: [{ label: extra && extra.label || title, data: w.cut(s.vals), type: 'bar', color, tip: w.cut(s.keys.map(k => s.fiscal.get(k) || '')) }], y: { title: s.unit }, controls: freqCtl(fs, st), ...(extra && extra.model) });
   } });
-  C_.push(colCard('c1', 'Vietnam Gas Landed', 'gas_landed', 'vn_total', C.sh, { label: 'Khí đưa về bờ' }));
-  C_.push({ id: 'c2', title: 'Gas Production vs Gas Landed', init: {}, build(st) {
+  C_.push(colCard('c1', 'C1 · Sản lượng khí đưa về bờ Việt Nam', 'gas_landed', 'vn_total', C.sh, { label: 'Khí đưa về bờ' }));
+  C_.push({ id: 'c2', title: 'C2 · Khí khai thác so với khí đưa về bờ', init: {}, build(st) {
     const L = fser('gas_landed', 'vn_total', st), P = ser('gas_production', 'vn_total', 'monthly'); if (!L || !P) return null; const { s, f, fs } = L;
     if (s.unitRaw !== P.unitRaw) return null;
     const pm = f === 'monthly' ? P.map : D.aggregate(P.map, f), keys = s.keys.filter(k => pm.has(k) && s.map.has(k)); if (!keys.length) return null; const w = win(keys); if (!w.keys.length) return null;
     return base(s, { labels: lbls(w.keys, f), datasets: [{ label: 'Khí khai thác (toàn quốc)', data: w.keys.map(k => pm.get(k)), type: 'bar', color: C.gas }, { label: 'Khí đưa về bờ', data: w.keys.map(k => s.map.get(k)), type: 'bar', color: C.sh }], y: { title: s.unit }, sources: [...P.src, ...s.src], controls: freqCtl(fs, st), note: 'Chỉ các kỳ có cả hai số; không suy ra thất thoát' });
   } });
-  C_.push({ id: 'c3', title: 'Southeast Vietnam Gas Availability', build() {
+  C_.push({ id: 'c3', title: 'C3 · Khả năng cấp khí Đông Nam Bộ', build() {
     const A = 'region_dong_nam_bo', ms = [['gas_availability', 'Khả năng cấp khí', C.gas, null, 2.4], ['gas_availability_plan', 'Kế hoạch', C.base, [6, 4], 1.6], ['gas_availability_actual', 'Thực tế', C.lng, null, 2]];
     const ls = ms.map(m => ({ m, s: null })); const fs = [...new Set(ms.flatMap(m => freqsOf(m[0], A)))]; if (!fs.length) return null; const f = finest(fs);
     ls.forEach(x => { x.s = ser(x.m[0], A, f); }); const main = ls.find(x => x.s); if (!main) return null; const s0 = main.s;
     const sers = ls.filter(x => x.s && x.s.unitRaw === s0.unitRaw), keys = D.axis(sers.flatMap(x => x.s.keys), f), w = win(keys);
     const ds = sers.map(x => ({ label: x.m[1], data: w.cut(D.align(x.s.map, keys)), color: x.m[2], dash: x.m[3], width: x.m[4] }));
-    if (f === 'monthly' && sers[0]) ds.push({ label: 'MA3', data: w.cut(D.ma(D.align(sers[0].s.map, keys), 3)), color: C.base, dash: [2, 3], width: 1.6 });
+    if (f === 'monthly' && sers[0]) ds.push({ label: 'TB trượt 3 tháng (MA3)', data: w.cut(D.ma(D.align(sers[0].s.map, keys), 3)), color: C.base, dash: [2, 3], width: 1.6 });
     return { labels: lbls(w.keys, f), datasets: ds, y: { title: s0.unit, zero: false }, sources: D.sources(sers.flatMap(x => x.s.list)), meta: D.meta(sers.flatMap(x => x.s.list)), unit: s0.unit };
   } });
-  C_.push({ id: 'c4', title: 'Southwest Vietnam Gas Throughput', init: {}, build(st) {
+  C_.push({ id: 'c4', title: 'C4 · Lượng khí Tây Nam Bộ: vào bờ và cung cấp', init: {}, build(st) {
     const A = 'region_tay_nam_bo', a = fser('gas_inflow_onshore', A, st), b = fser('gas_delivered_customers', A, st); if (!a && !b) return null;
     const fs = [...new Set([...(a ? a.fs : []), ...(b ? b.fs : [])])].sort((x, z) => FQ.indexOf(x) - FQ.indexOf(z)), f = fs.includes(st.freq) ? st.freq : finest(fs); st.freq = f;
     const sa = ser('gas_inflow_onshore', A, f), sb0 = ser('gas_delivered_customers', A, f), sb = sb0 && sa && sb0.unitRaw !== sa.unitRaw ? null : sb0, ss = [sa, sb].filter(Boolean); if (!ss.length) return null;
@@ -158,23 +158,23 @@
     return { labels: lbls(w.keys, f), datasets: [sa && { label: 'Khí vào bờ', data: w.cut(D.align(sa.map, keys)), type: 'bar', color: C.sh }, sb && { label: 'Khí cung cấp cho hộ tiêu thụ', data: w.cut(D.align(sb.map, keys)), type: 'bar', color: C.gas }].filter(Boolean), y: { title: ss[0].unit }, sources: D.sources(ss.flatMap(x => x.list)), meta: D.meta(ss.flatMap(x => x.list)), unit: ss[0].unit, controls: freqCtl(fs, st) };
   } });
   const regionAssets = () => [...new Set(D.obs({ metric: D.resolve('gas_availability'), exact: true }).map(r => r.asset))].filter(a => /^(region_|system_)/.test(a));
-  C_.push({ id: 'c5', title: 'Regional Gas Availability', span: 'full', build() {
+  C_.push({ id: 'c5', title: 'C5 · Khả năng cấp khí theo vùng', span: 'full', build() {
     const as = regionAssets(); if (as.length < 2) return null; const panels = [], all = [];
     as.forEach((a, i) => { const fs = freqsOf('gas_availability', a), f = finest(fs), s = ser('gas_availability', a, f); if (!s) return; const w = win(s.keys); all.push(...s.list); panels.push({ title: D.assetName(a) + ' · ' + s.unit + ' · ' + FN[f].toLowerCase(), labels: lbls(w.keys, f), datasets: [{ label: D.assetName(a), data: w.cut(s.vals), color: [C.gas, C.sh, C.mtc, C.cl][i % 4], width: 2.2 }], y: { title: s.unit, zero: false }, legend: false }); });
     return panels.length >= 2 ? { panels, layout: 'grid', sources: D.sources(all), meta: D.meta(all), note: 'Mỗi vùng một thang riêng; không cộng chồng lấn' } : null;
   } });
-  C_.push({ id: 'c6', title: 'Gas Supply Availability YoY', init: { mode: 'abs' }, build(st) {
+  C_.push({ id: 'c6', title: 'C6 · Biến động khả năng cấp khí so với cùng kỳ', init: { mode: 'abs' }, build(st) {
     const as = regionAssets(); if (!as.length) return null; const fsAll = as.map(a => finest(freqsOf('gas_availability', a))).filter(Boolean), f = finest(fsAll); if (!f) return null;
     const ss = as.map(a => ({ a, s: ser('gas_availability', a, f) })).filter(x => x.s), keys = D.axis(ss.flatMap(x => x.s.keys), f), w = win(keys), abs = st.mode === 'abs', lag = 12 / STEP[f];
     const ds = ss.map((x, i) => { const v = D.align(x.s.map, keys), c = abs ? D.chg(v, lag) : D.yoy(v, lag); return { label: D.assetName(x.a), data: w.cut(c), type: 'bar', color: [C.gas, C.sh, C.mtc, C.cl][i % 4] }; }).filter(d => d.data.some(num)); if (!ds.length) return null;
     const unit = ss[0].s.unit;
-    return { labels: lbls(w.keys, f), datasets: ds, y: abs ? { title: 'Δ ' + unit } : { title: '%', pct: true }, ref: [{ y: 0 }], sources: D.sources(ss.flatMap(x => x.s.list)), meta: D.meta(ss.flatMap(x => x.s.list)), unit: abs ? unit : '%', controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Thay đổi tuyệt đối' }, { id: 'pct', label: 'YoY %' }] }] };
+    return { labels: lbls(w.keys, f), datasets: ds, y: abs ? { title: 'Δ ' + unit } : { title: '%', pct: true }, ref: [{ y: 0 }], sources: D.sources(ss.flatMap(x => x.s.list)), meta: D.meta(ss.flatMap(x => x.s.list)), unit: abs ? unit : '%', controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Thay đổi tuyệt đối' }, { id: 'pct', label: 'So cùng kỳ (%)' }] }] };
   } });
   const DEF = [['gas_deliveries_dry_domestic', 'Khí khô nội địa'], ['gas_deliveries_total_incl_lng', 'Tổng khí cung cấp (gồm LNG)'], ['gas_deliveries_commercial', 'Khí thương phẩm'], ['pgv_phu_my_domestic_gas_consumption_perday', 'Khí nội địa tiêu thụ — NMĐ Phú Mỹ (PGV)'], ['pgv_se_power_plants_gas_consumption_perday', 'Khí tiêu thụ — NMĐ Đông Nam Bộ (PGV)']];
-  C_.push({ id: 'c7', title: 'Domestic Gas Deliveries', init: {}, build(st) {
+  C_.push({ id: 'c7', title: 'C7 · Khí nội địa cung cấp cho khách hàng', init: {}, build(st) {
     const have = DEF.filter(d => D.obs({ metric: d[0], exact: true }).length); if (!have.length) return null; const cur = have.find(d => d[0] === st.def) || have[0]; st.def = cur[0];
     const as = D.groupBy(D.obs({ metric: cur[0], exact: true }), r => r.asset), asset = [...as.entries()].sort((a, b) => b[1].length - a[1].length)[0][0], r = fser(cur[0], asset, st); if (!r) return null; const { s, f, fs } = r, w = win(s.keys);
-    return base(s, { labels: lbls(w.keys, f), datasets: [{ label: cur[1], data: w.cut(s.vals), type: 'bar', color: C.gas }, { label: 'YoY %', data: w.cut(D.yoy(s.vals, 12 / STEP[f])), color: C.lng, y: 'y2' }], y: { title: s.unit }, y2: { title: '%', pct: true, zero: false }, controls: [{ id: 'def', label: 'Định nghĩa', options: have.map(d => ({ id: d[0], label: d[1] })) }, ...freqCtl(fs, st)], note: 'Một định nghĩa mỗi lần, không ghép chuỗi' });
+    return base(s, { labels: lbls(w.keys, f), datasets: [{ label: cur[1], data: w.cut(s.vals), type: 'bar', color: C.gas }, { label: 'So cùng kỳ (%)', data: w.cut(D.yoy(s.vals, 12 / STEP[f])), color: C.lng, y: 'y2' }], y: { title: s.unit }, y2: { title: '%', pct: true, zero: false }, controls: [{ id: 'def', label: 'Định nghĩa', options: have.map(d => ({ id: d[0], label: d[1] })) }, ...freqCtl(fs, st)], note: 'Một định nghĩa mỗi lần, không ghép chuỗi' });
   } });
 
   /* ================= D. Bể & mỏ ================= */
@@ -183,7 +183,7 @@
   const isBasin = a => /^basin_/.test(a), isField = a => !ASSET_PREFIX_NOT_FIELD.test(a);
   const colorOf = (a, i) => D.basinColor(a) || C.palette[i % C.palette.length];
   const panelFor = (a, i, color) => { const fs = D.freqs(D.obs({ metric: 'gas_production', asset: a })).filter(f => FQ.includes(f)), f = finest(fs), s = ser('gas_production', a, f); if (!s || s.list.length < 3) return null; const w = win(s.keys); return { s, panel: { title: D.assetName(a) + ' · ' + s.unit + ' · ' + FN[f].toLowerCase(), labels: lbls(w.keys, f), datasets: [{ label: D.assetName(a), data: w.cut(s.vals), color: color || colorOf(a, i), width: 2.2 }], y: { title: s.unit, zero: false }, legend: false } }; };
-  D_.push({ id: 'd1', title: 'Domestic Gas Production by Basin', span: 'full', build() {
+  D_.push({ id: 'd1', title: 'D1 · Sản lượng khí trong nước theo bể', span: 'full', build() {
     const as = gasAssets(isBasin); if (!as.length) return null; const ss = as.map(a => ({ a, s: ser('gas_production', a, 'monthly') })).filter(x => x.s);
     const stackable = ss.length >= 2 && ss.length === as.length && new Set(ss.map(x => x.s.unitRaw)).size === 1; let common = [];
     if (stackable) { common = ss[0].s.keys.filter(k => ss.every(x => x.s.map.has(k))); }
@@ -191,7 +191,7 @@
     const ps = as.map((a, i) => panelFor(a, i)).filter(Boolean); if (!ps.length) return null;
     return { panels: ps.map(p => p.panel), layout: 'grid', sources: D.sources(ps.flatMap(p => p.s.list)), meta: D.meta(ps.flatMap(p => p.s.list)), note: 'Chưa đủ dữ liệu đồng bộ để xếp chồng — hiển thị riêng từng bể' };
   } });
-  D_.push({ id: 'd2', title: 'Gas Field Production Monitor', span: 'full', init: { basin: 'all' }, build(st) {
+  D_.push({ id: 'd2', title: 'D2 · Theo dõi sản lượng khí theo mỏ', span: 'full', init: { basin: 'all' }, build(st) {
     let as = gasAssets(isField); const am = D.assets(); if (!as.length) return null;
     const basins = [...new Set(as.map(a => (am[a] || {}).basin).filter(Boolean))], ctl = basins.length > 1 ? [{ id: 'basin', label: 'Bể', options: [{ id: 'all', label: 'Tất cả' }, ...basins.map(b => ({ id: b, label: b }))] }] : [];
     if (st.basin !== 'all') as = as.filter(a => (am[a] || {}).basin === st.basin);
@@ -204,13 +204,13 @@
     const cnt = new Map(); rows.forEach(r => { const k = r.f + '|' + last(r.s.list).k + '|' + r.s.unitRaw; cnt.set(k, (cnt.get(k) || 0) + 1); }); if (!cnt.size) return null;
     const best = [...cnt.entries()].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? 1 : -1))[0][0], [f, k, unit] = best.split('|'); return { f, k, unit, rows: rows.filter(r => r.f === f && last(r.s.list).k === k && r.s.unitRaw === unit) };
   }
-  D_.push({ id: 'd3', title: 'Gas Field Production Change', init: { mode: 'yoy_abs' }, build(st) {
+  D_.push({ id: 'd3', title: 'D3 · Biến động sản lượng khí theo mỏ', init: { mode: 'yoy_abs' }, build(st) {
     const c = fieldCompare(); if (!c) return null; const lag = st.mode === 'qoq' ? 3 : 12, pk = D.addM(c.k, -lag);
     const it = c.rows.map(r => { const v = r.s.map.get(c.k), p = r.s.map.get(pk); if (!num(v) || !num(p)) return null; return { name: D.assetName(r.a), d: st.mode === 'yoy_pct' ? (p ? (v / p - 1) * 100 : null) : v - p, s: r.s }; }).filter(x => x && num(x.d)).sort((a, b) => b.d - a.d); if (!it.length) return null;
     const pctm = st.mode === 'yoy_pct';
-    return { labels: it.map(x => x.name), datasets: [{ label: pctm ? '% thay đổi' : 'Thay đổi tuyệt đối', data: it.map(x => x.d), type: 'bar', posneg: true }], horizontal: true, y: pctm ? { title: '%', pct: true } : { title: 'Δ ' + D.unitLabel(c.unit) }, ref: [{ y: 0, color: C.base, dash: false }], legend: false, h: Math.max(240, 40 + it.length * 26), sources: D.sources(it.flatMap(x => x.s.list)), meta: D.meta(it.flatMap(x => x.s.list)), period: D.label(c.k, c.f) + ' vs ' + D.label(pk, c.f), unit: pctm ? '%' : D.unitLabel(c.unit), controls: [{ id: 'mode', options: [{ id: 'yoy_abs', label: 'YoY tuyệt đối' }, { id: 'yoy_pct', label: 'YoY %' }, { id: 'qoq', label: 'QoQ (3 tháng)' }] }], note: 'Chỉ mỏ có số cả hai kỳ' };
+    return { labels: it.map(x => x.name), datasets: [{ label: pctm ? '% thay đổi' : 'Thay đổi tuyệt đối', data: it.map(x => x.d), type: 'bar', posneg: true }], horizontal: true, y: pctm ? { title: '%', pct: true } : { title: 'Δ ' + D.unitLabel(c.unit) }, ref: [{ y: 0, color: C.base, dash: false }], legend: false, h: Math.max(240, 40 + it.length * 26), sources: D.sources(it.flatMap(x => x.s.list)), meta: D.meta(it.flatMap(x => x.s.list)), period: D.label(c.k, c.f) + ' vs ' + D.label(pk, c.f), unit: pctm ? '%' : D.unitLabel(c.unit), controls: [{ id: 'mode', options: [{ id: 'yoy_abs', label: 'Thay đổi tuyệt đối so cùng kỳ' }, { id: 'yoy_pct', label: '% so cùng kỳ' }, { id: 'qoq', label: 'So kỳ trước (3 tháng)' }] }], note: 'Chỉ mỏ có số cả hai kỳ' };
   } });
-  D_.push({ id: 'd4', title: 'Selected Fields Production Bridge', init: {}, build() {
+  D_.push({ id: 'd4', title: 'D4 · Cầu nối sản lượng các mỏ được chọn', init: {}, build() {
     const c = fieldCompare(); if (!c) return null; const pk = D.addM(c.k, -12); const rows = c.rows.map(r => ({ r, v: r.s.map.get(c.k), p: r.s.map.get(pk) })).filter(x => num(x.v));
     const both = rows.filter(x => num(x.p)), fresh = rows.filter(x => !num(x.p)); if (!both.length) return null;
     const base0 = both.reduce((a, x) => a + x.p, 0), cur = both.reduce((a, x) => a + x.v, 0) + fresh.reduce((a, x) => a + x.v, 0), u = D.unitLabel(c.unit);
@@ -224,48 +224,48 @@
   const E_ = [], PM = 'pm3_caa';
   const qs = metric => ser(metric, PM, 'quarterly');
   const qTip = s => s.keys.map(k => (s.fiscal.get(k) ? 'Kỳ gốc: ' + s.fiscal.get(k) : ''));
-  E_.push({ id: 'e1', title: 'PM3–CAA Gross Gas Export Rate', init: { mode: 'abs' }, build(st) {
+  E_.push({ id: 'e1', title: 'E1 · PM3–CAA: lưu lượng xuất khẩu khí gộp (100% mỏ)', init: { mode: 'abs' }, build(st) {
     const s = qs('gross_gas_export_rate'); if (!s) return null; const w = win(s.keys), m = st.mode, v = m === 'qoq' ? D.yoy(s.vals, 1) : m === 'yoy' ? D.yoy(s.vals, 4) : s.vals;
-    return base(s, { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: m === 'abs' ? 'Gross export rate' : m.toUpperCase() + ' %', data: w.cut(v), type: 'bar', color: C.mtc, posneg: m !== 'abs', tip: w.cut(qTip(s)) }], y: m === 'abs' ? { title: s.unit } : { title: '%', pct: true }, ref: m === 'abs' ? [] : [{ y: 0 }], unit: m === 'abs' ? s.unit : '%', controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Absolute' }, { id: 'qoq', label: 'QoQ' }, { id: 'yoy', label: 'YoY' }] }], note: 'Gross 100% tài sản; kỳ theo quý lịch, kỳ gốc trong tooltip' });
+    return base(s, { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: m === 'abs' ? 'Lưu lượng xuất khẩu khí gộp' : m === 'qoq' ? 'So quý trước (%)' : 'So cùng kỳ (%)', data: w.cut(v), type: 'bar', color: C.mtc, posneg: m !== 'abs', tip: w.cut(qTip(s)) }], y: m === 'abs' ? { title: s.unit } : { title: '%', pct: true }, ref: m === 'abs' ? [] : [{ y: 0 }], unit: m === 'abs' ? s.unit : '%', controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Giá trị tuyệt đối' }, { id: 'qoq', label: 'So quý trước' }, { id: 'yoy', label: 'So cùng kỳ' }] }], note: 'Gross 100% tài sản; kỳ theo quý lịch, kỳ gốc trong tooltip' });
   } });
-  E_.push({ id: 'e2', title: 'PM3–CAA Net Gas Export Rate', build() {
+  E_.push({ id: 'e2', title: 'E2 · PM3–CAA: lưu lượng xuất khẩu khí ròng (phần của Hibiscus)', build() {
     const s = qs('net_gas_export_rate'); if (!s) return null; const w = win(s.keys);
-    return base(s, { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: 'Net export rate (phần lợi ích của Hibiscus)', data: w.cut(s.vals), type: 'bar', color: C.cl, tip: w.cut(qTip(s)) }], y: { title: s.unit }, note: 'Phần lợi ích kinh tế của Hibiscus, không phải tổng sản lượng mỏ' });
+    return base(s, { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: 'Lưu lượng xuất khẩu ròng (phần lợi ích của Hibiscus)', data: w.cut(s.vals), type: 'bar', color: C.cl, tip: w.cut(qTip(s)) }], y: { title: s.unit }, note: 'Phần lợi ích kinh tế của Hibiscus, không phải tổng sản lượng mỏ' });
   } });
-  E_.push({ id: 'e3', title: 'PM3–CAA Gas Sales', build() {
-    const ms = [['gas_sold_gross', 'Gross gas sales', C.mtc], ['gas_sold_net', 'Net gas sales (phần Hibiscus)', C.cl], ['gas_sold', 'Total gas sold', C.gas]], ss = ms.map(m => ({ m, s: qs(m[0]) })).filter(x => x.s); if (!ss.length) return null;
+  E_.push({ id: 'e3', title: 'E3 · PM3–CAA: khối lượng khí bán', build() {
+    const ms = [['gas_sold_gross', 'Khí bán gộp (100% mỏ)', C.mtc], ['gas_sold_net', 'Khí bán ròng (phần Hibiscus)', C.cl], ['gas_sold', 'Tổng khí đã bán', C.gas]], ss = ms.map(m => ({ m, s: qs(m[0]) })).filter(x => x.s); if (!ss.length) return null;
     const u = ss[0].s.unitRaw, use = ss.filter(x => x.s.unitRaw === u), keys = D.axis(use.flatMap(x => x.s.keys), 'quarterly'), w = win(keys);
     return { labels: lbls(w.keys, 'quarterly'), datasets: use.map(x => ({ label: x.m[1], data: w.cut(D.align(x.s.map, keys)), type: 'bar', color: x.m[2] })), y: { title: use[0].s.unit }, unit: use[0].s.unit, sources: D.sources(use.flatMap(x => x.s.list)), meta: D.meta(use.flatMap(x => x.s.list)) };
   } });
-  E_.push({ id: 'e4', title: 'PM3–CAA Operational Uptime', build() {
+  E_.push({ id: 'e4', title: 'E4 · PM3–CAA: thời gian vận hành', build() {
     const s = qs('uptime_pct'); if (!s) return null; const w = win(s.keys), avg = D.mean(s.vals);
-    return base(s, { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: 'Uptime %', data: w.cut(s.vals), color: C.mtc, width: 2.4 }, { label: 'Bình quân lịch sử', data: w.keys.map(() => avg), color: C.base, dash: [6, 4], width: 1.5, point: 0 }], y: { title: '%', pct: true, zero: false, max: 100 }, unit: '%', tip: [] });
+    return base(s, { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: 'Thời gian vận hành (%)', data: w.cut(s.vals), color: C.mtc, width: 2.4 }, { label: 'Bình quân lịch sử', data: w.keys.map(() => avg), color: C.base, dash: [6, 4], width: 1.5, point: 0 }], y: { title: '%', pct: true, zero: false, max: 100 }, unit: '%', tip: [] });
   } });
-  E_.push({ id: 'e5', title: 'Gas Export Rate vs Uptime', span: 'full', build() {
+  E_.push({ id: 'e5', title: 'E5 · Lưu lượng xuất khẩu khí và thời gian vận hành', span: 'full', build() {
     const a = qs('gross_gas_export_rate'), b = qs('uptime_pct'); if (!a || !b) return null; const keys = D.axis([...a.keys, ...b.keys], 'quarterly'), w = win(keys), lab = lbls(w.keys, 'quarterly');
-    return { panels: [{ title: 'Gross gas export rate · ' + a.unit, labels: lab, datasets: [{ label: 'Gross export rate', data: w.cut(D.align(a.map, keys)), type: 'bar', color: C.mtc }], y: { title: a.unit }, legend: false }, { title: 'Operational uptime · %', labels: lab, datasets: [{ label: 'Uptime %', data: w.cut(D.align(b.map, keys)), color: C.cl, width: 2.4 }], y: { title: '%', pct: true, zero: false, max: 100 }, legend: false }], layout: 'col', group: 'pm3', sources: D.sources([...a.list, ...b.list]), meta: D.meta([...a.list, ...b.list]), panelH: 170 };
+    return { panels: [{ title: 'Lưu lượng xuất khẩu khí gộp · ' + a.unit, labels: lab, datasets: [{ label: 'Lưu lượng xuất khẩu khí gộp', data: w.cut(D.align(a.map, keys)), type: 'bar', color: C.mtc }], y: { title: a.unit }, legend: false }, { title: 'Thời gian vận hành · %', labels: lab, datasets: [{ label: 'Thời gian vận hành (%)', data: w.cut(D.align(b.map, keys)), color: C.cl, width: 2.4 }], y: { title: '%', pct: true, zero: false, max: 100 }, legend: false }], layout: 'col', group: 'pm3', sources: D.sources([...a.list, ...b.list]), meta: D.meta([...a.list, ...b.list]), panelH: 170 };
   } });
-  E_.push({ id: 'e6', title: 'PM3–CAA Gas Allocation', build() {
+  E_.push({ id: 'e6', title: 'E6 · PM3–CAA: phân bổ khí theo thị trường', build() {
     const v = qs('gas_allocation_vn'), m = qs('gas_allocation_my'); if (!v || !m || v.unitRaw !== m.unitRaw) return null; const keys = D.axis([...v.keys, ...m.keys], 'quarterly'), w = win(keys);
     return { labels: lbls(w.keys, 'quarterly'), datasets: [{ label: 'Việt Nam', data: w.cut(D.align(v.map, keys)), type: 'bar', stack: 'a', color: C.gas }, { label: 'Malaysia', data: w.cut(D.align(m.map, keys)), type: 'bar', stack: 'a', color: C.mtc }], stacked: true, y: { title: v.unit }, unit: v.unit, sources: D.sources([...v.list, ...m.list]), meta: D.meta([...v.list, ...m.list]) };
   } });
 
   /* ================= F. Vietsovpetro ================= */
   const F_ = [];
-  F_.push(colCard('f1', 'Vietsovpetro — Gas Collected (khí thu gom)', 'gas_collected', 'vsp', C.gas));
-  F_.push(colCard('f2', 'Vietsovpetro — Gas Delivered Onshore (khí đưa về bờ)', 'gas_delivered_onshore', 'vsp', C.sh));
-  F_.push(colCard('f3', 'Vietsovpetro — Natural Gas Extraction (khí thiên nhiên khai thác)', 'natural_gas_extraction', 'vsp', C.cl));
-  F_.push(colCard('f4', 'Vietsovpetro — Associated Gas Collection (khí đồng hành thu gom)', 'associated_gas_collected', 'vsp', C.mtc));
-  F_.push({ id: 'f5', title: 'Vietsovpetro — Gas Delivery YoY', init: {}, build(st) {
+  F_.push(colCard('f1', 'F1 · Vietsovpetro: khí thu gom', 'gas_collected', 'vsp', C.gas, { label: 'Khí thu gom' }));
+  F_.push(colCard('f2', 'F2 · Vietsovpetro: khí đưa về bờ', 'gas_delivered_onshore', 'vsp', C.sh, { label: 'Khí đưa về bờ' }));
+  F_.push(colCard('f3', 'F3 · Vietsovpetro: khí thiên nhiên khai thác', 'natural_gas_extraction', 'vsp', C.cl, { label: 'Khí thiên nhiên khai thác' }));
+  F_.push(colCard('f4', 'F4 · Vietsovpetro: khí đồng hành thu gom', 'associated_gas_collected', 'vsp', C.mtc, { label: 'Khí đồng hành thu gom' }));
+  F_.push({ id: 'f5', title: 'F5 · Vietsovpetro: khí đưa về bờ so với cùng kỳ', init: {}, build(st) {
     const r = fser('gas_delivered_onshore', 'vsp', st); if (!r) return null; const { s, f, fs } = r, y = D.yoy(s.vals, 12 / STEP[f]); if (!y.some(num)) return null; const w = win(s.keys);
-    return base(s, { labels: lbls(w.keys, f), datasets: [{ label: 'YoY %', data: w.cut(y), type: 'bar', posneg: true }], y: { title: '%', pct: true }, ref: [{ y: 0 }], unit: '%', controls: freqCtl(fs, st) });
+    return base(s, { labels: lbls(w.keys, f), datasets: [{ label: 'So cùng kỳ (%)', data: w.cut(y), type: 'bar', posneg: true }], y: { title: '%', pct: true }, ref: [{ y: 0 }], unit: '%', controls: freqCtl(fs, st) });
   } });
 
   /* ================= G. Nguồn khí bổ sung ================= */
-  const G_ = [], MS = { fid: 'FID', approval: 'Phê duyệt', epc: 'EPC', construction: 'Thi công', first_gas: 'First gas', cod: 'COD', ramp_up: 'Ramp-up' }, MS_VI = { fid: 'FID', approval: 'Phê duyệt phát triển mỏ', epc: 'EPC', construction: 'Thi công', first_gas: 'First gas', cod: 'Commercial operation', ramp_up: 'Ramp-up' };
+  const G_ = [], MS = { fid: 'FID', approval: 'Phê duyệt', epc: 'EPC', construction: 'Thi công', first_gas: 'Khí đầu tiên', cod: 'COD', ramp_up: 'Tăng sản lượng' }, MS_VI = { fid: 'FID', approval: 'Phê duyệt phát triển mỏ', epc: 'EPC', construction: 'Thi công', first_gas: 'Khí đầu tiên (First gas)', cod: 'Vận hành thương mại (COD)', ramp_up: 'Tăng sản lượng (Ramp-up)' };
   const msText = r => String(r.raw.milestone || r.raw.label || String(r.metric).replace(/^milestone:?/, '').replace(/_/g, ' ') || 'Mốc');
   const msShort = t => { const s = t.split(/[:(]/)[0].trim(); return s.length > 16 ? s.slice(0, 15) + '…' : s; };
-  G_.push({ id: 'g1', title: 'Domestic Gas Project Development', span: 'full', time: false, build() {
+  G_.push({ id: 'g1', title: 'G1 · Tiến độ các dự án khí nội địa', span: 'full', time: false, build() {
     const l = D.obs({ status: 'any', where: r => r.ds === 'gas_project_milestones' }); if (!l.length) return null;
     const rows = [...D.groupBy(l, r => r.asset).entries()].map(([a, items]) => ({ label: D.assetName(a), sub: (D.assets()[a] || {}).operator || '', first: items[0].end, items: items.map(r => ({ date: r.end, label: msText(r), short: msShort(msText(r)), done: r.raw.completed != null ? !!r.raw.completed : r.status !== 'planned milestone', src: r.url ? 'Nguồn: ' + r.url.replace(/^https?:\/\//, '').slice(0, 48) : '' })) })).sort((a, b) => (a.first < b.first ? -1 : 1));
     return { custom: host => D.gantt(host, { rows }), sources: D.sources(l), meta: D.meta(l), unit: '◆ đặc = đã hoàn thành · ◇ rỗng = kế hoạch công bố', csvRows: [['Dự án', 'Mốc', 'Ngày', 'Trạng thái'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.date, i.done ? 'Đã hoàn thành' : 'Kế hoạch']))] };
@@ -274,18 +274,18 @@
   const CAPN = { pipeline_design_capacity: 'công suất đường ống', gsa_plateau_volume: 'sản lượng GSA (plateau)', planned_gas_supply: 'nguồn khí kế hoạch' };
   const capName = r => D.assetName(r.asset) + ' · ' + (CAPN[r.metric] || String(r.metric).replace(/_/g, ' '));
   const capUnit = (l, st) => { const us = [...new Set(l.map(r => r.unit))]; const u = us.includes(st.unit) ? st.unit : [...D.groupBy(l, r => r.unit).entries()].sort((a, b) => b[1].length - a[1].length)[0][0]; st.unit = u; return { u, ctl: us.length > 1 ? [{ id: 'unit', label: 'Đơn vị', options: us.map(x => ({ id: x, label: D.unitLabel(x) })) }] : [] }; };
-  G_.push({ id: 'g2', title: 'New Domestic Gas Capacity (công suất thiết kế)', time: false, init: {}, build(st) {
+  G_.push({ id: 'g2', title: 'G2 · Công suất nguồn khí nội địa mới (công suất thiết kế)', time: false, init: {}, build(st) {
     const l = capObs(); if (!l.length) return null; const { u, ctl } = capUnit(l, st), use = l.filter(r => r.unit === u), by = new Map(); use.forEach(r => by.set(r.asset + '|' + r.metric, r));
     const it = [...by.values()].sort((a, b) => b.v - a.v);
     return { labels: it.map(capName), datasets: [{ label: 'Công suất thiết kế (kế hoạch)', data: it.map(r => r.v), type: 'bar', color: C.gas, hatch: true }], horizontal: true, legend: false, y: { title: D.unitLabel(u) }, sources: D.sources(use), meta: D.meta(use), unit: D.unitLabel(u), controls: ctl, h: Math.max(220, 60 + it.length * 34), note: 'Công suất thiết kế/kế hoạch, không phải sản lượng thực tế' };
   } });
-  G_.push({ id: 'g3', title: 'Gas Supply Capacity Additions (theo năm dự kiến vận hành)', time: false, init: {}, build(st) {
+  G_.push({ id: 'g3', title: 'G3 · Công suất nguồn khí bổ sung (theo năm dự kiến vận hành)', time: false, init: {}, build(st) {
     const l = capObs(); if (!l.length) return null; const { u, ctl } = capUnit(l, st), use = l.filter(r => r.unit === u), yr = r => +(r.raw.target_year || r.raw.expected_year || r.raw.first_gas_year || 0);
     const dated = use.filter(r => yr(r) > 0); if (!dated.length) return null;
     const ys = [...new Set(dated.map(yr))].sort(), as = [...new Set(dated.map(r => r.asset + '|' + r.metric))];
-    return { labels: ys.map(String), datasets: as.map((a, i) => ({ label: capName(dated.find(r => r.asset + '|' + r.metric === a)), data: ys.map(y => { const x = dated.filter(r => r.asset + '|' + r.metric === a && yr(r) === y); return x.length ? x.reduce((s, r) => s + r.v, 0) : null; }), type: 'bar', stack: 'c', color: C.palette[(i + 1) % C.palette.length], hatch: true })), stacked: true, y: { title: D.unitLabel(u) }, sources: D.sources(dated), meta: D.meta(dated), unit: D.unitLabel(u), controls: ctl, note: 'Planned capacity — tách biệt số thực hiện' };
+    return { labels: ys.map(String), datasets: as.map((a, i) => ({ label: capName(dated.find(r => r.asset + '|' + r.metric === a)), data: ys.map(y => { const x = dated.filter(r => r.asset + '|' + r.metric === a && yr(r) === y); return x.length ? x.reduce((s, r) => s + r.v, 0) : null; }), type: 'bar', stack: 'c', color: C.palette[(i + 1) % C.palette.length], hatch: true })), stacked: true, y: { title: D.unitLabel(u) }, sources: D.sources(dated), meta: D.meta(dated), unit: D.unitLabel(u), controls: ctl, note: 'Công suất kế hoạch — tách biệt số thực hiện' };
   } });
-  G_.push({ id: 'g4', title: 'New Field Actual Production', span: 'full', build() {
+  G_.push({ id: 'g4', title: 'G4 · Sản lượng thực tế các mỏ mới', span: 'full', build() {
     const am = D.assets(), as = gasAssets(a => isField(a) && am[a] && am[a].first_production_date && String(am[a].first_production_date) >= '2020'); if (!as.length) return null;
     const ps = as.map((a, i) => panelFor(a, i)).filter(Boolean); if (!ps.length) return null;
     return { panels: ps.map(p => p.panel), layout: 'grid', sources: D.sources(ps.flatMap(p => p.s.list)), meta: D.meta(ps.flatMap(p => p.s.list)), panelH: 170, note: 'Chỉ mỏ có sản lượng thực hiện đã công bố sau first gas' };
@@ -296,7 +296,7 @@
     mount(root) {
       root.innerHTML = ''; root.append(D.h('div', 'gas-sec-h', 'Tổng quan · KPI'));
       const kp = D.h('div', 'gas-kpi-wrap'); root.append(kp);
-      const sections = [['B · Sản lượng khí toàn quốc', B], ['C · Khí về bờ & khả năng cấp khí', C_], ['D · Tracking theo bể dầu khí và cụm mỏ', D_], ['E · PM3–CAA Gas Tracker', E_], ['F · Vietsovpetro Gas Tracker', F_], ['G · Nguồn khí nội địa bổ sung', G_]].map(([t, defs]) => { const sec = D.section(t, defs); root.append(sec); return sec; });
+      const sections = [['B · Sản lượng khí toàn quốc', B], ['C · Khí về bờ & khả năng cấp khí', C_], ['D · Tracking theo bể dầu khí và cụm mỏ', D_], ['E · Theo dõi khí PM3–CAA', E_], ['F · Theo dõi khí Vietsovpetro', F_], ['G · Nguồn khí nội địa bổ sung', G_]].map(([t, defs]) => { const sec = D.section(t, defs); root.append(sec); return sec; });
       const render = () => { kp.innerHTML = ''; kp.append(kpis()); };
       render(); sections.forEach(s => s.cards.forEach(c => c.refresh()));
       D.onRange(render);

@@ -1,14 +1,14 @@
-/* Tab "Nguồn cung khí" (Dien/): khung 2 sub-tab — Khí trong nước, LNG nhập khẩu. Dựng khi tab được mở lần đầu.
+/* Nguồn cung khí (Điện › Bức tranh ngành › Nhiệt điện khí › sub-tab 2): khung 2 phần lồng — Khí trong nước (khí đồng hành & khí mỏ), LNG nhập khẩu.
+   window.GasSupply.mount(host) do power-picture.js gọi khi mở sub-tab lần đầu (không còn tab lớn #pane-mtgas).
    Sub-tab LNG do gas-lng.js gắn qua window.GasLng.mount(root). */
 (() => {
   'use strict';
-  const pane = document.getElementById('pane-mtgas'); const D = window.GasCore; if (!pane || !D) return;
   let built = false;
-  function build() {
-    if (built) return; built = true;
-    pane.innerHTML = '';
+  function build(pane) {
+    const D = window.GasCore; if (!D || built) return; built = true;
+    pane.classList.add('gas-root'); pane.innerHTML = '';
     const wrap = D.h('div', 'gas-wrap'), bar = D.h('div', 'supply-tabs pane-subtabs gas-subtabs'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Nguồn cung khí');
-    const subs = [['Khí trong nước', 'Domestic Natural Gas', 'GasDomestic'], ['LNG nhập khẩu', 'Imported LNG', 'GasLng']], panes = [], btns = [];
+    const subs = [['Khí trong nước (khí đồng hành & khí mỏ)', 'Sản lượng, khả năng cấp khí, PM3–CAA, Vietsovpetro, dự án khí mới', 'GasDomestic'], ['LNG nhập khẩu', 'Nhập khẩu, tiếp nhận, tái hóa và bù đắp khí nội địa', 'GasLng']], panes = [], btns = [];
     subs.forEach(([vi, en, mod], i) => {
       const b = D.h('button', 'tabbtn', D.esc(vi)); b.type = 'button'; b.title = en; b.setAttribute('role', 'tab'); b.id = 'gas-sub-' + i + '-tab';
       const p = D.h('div', 'pane-subpane gas-subpane'); p.id = 'gas-sub-' + i; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.hidden = true; p.dataset.mod = mod;
@@ -24,7 +24,5 @@
     btns.forEach((b, i) => { b.addEventListener('click', () => select(i)); b.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + btns.length) % btns.length; select(n); btns[n].focus(); }); });
     select(0);
   }
-  const active = () => pane.classList.contains('active');
-  if (active()) build();
-  new MutationObserver(() => { if (active()) build(); }).observe(pane, { attributes: true, attributeFilter: ['class'] });
+  window.GasSupply = { mount: build };
 })();

@@ -1,9 +1,9 @@
 /* Tab Nguồn cung khí — theo FinSuccess theme; màu: khí nội địa xanh dương, LNG amber. */
-#pane-mtgas{--g-ink:#334155;--g-mut:#64748B;--g-line:#E3E8F0;--g-card:#fff;--g-pos:#2E9E6B;--g-neg:#C62828;--g-blue:#2938A8;--g-navy:#1D2678}
-:root[data-theme=dark] #pane-mtgas{--g-ink:#C9CEE6;--g-mut:#98A0C4;--g-line:rgba(255,255,255,.12);--g-card:#161616;--g-blue:#8997D6;--g-navy:#B3BDE8}
-#pane-mtgas [hidden]{display:none!important}
-#pane-mtgas .gas-wrap{display:flex;flex-direction:column;gap:14px;padding-top:4px}
-#pane-mtgas .gas-subtabs{margin:0}
+.gas-root{--g-ink:#334155;--g-mut:#64748B;--g-line:#E3E8F0;--g-card:#fff;--g-pos:#2E9E6B;--g-neg:#C62828;--g-blue:#2938A8;--g-navy:#1D2678}
+:root[data-theme=dark] .gas-root{--g-ink:#C9CEE6;--g-mut:#98A0C4;--g-line:rgba(255,255,255,.12);--g-card:#161616;--g-blue:#8997D6;--g-navy:#B3BDE8}
+.gas-root [hidden]{display:none!important}
+.gas-root .gas-wrap{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.gas-root .gas-subtabs{margin:0}
 .gas-timebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:var(--g-mut,#64748B)}
 .gas-timebar button,.gas-opt{font:500 12px Inter,sans-serif;border:1px solid var(--g-line,#E3E8F0);background:var(--g-card,#fff);color:var(--g-ink,#334155);border-radius:8px;padding:4px 10px;cursor:pointer}
 .gas-timebar button.on,.gas-opt.on{background:#DDF3F4;color:#111;font-weight:700;border-color:#59C5C8}
@@ -69,3 +69,22 @@
 body.gas-fs-on{overflow:hidden}
 @media(max-width:1000px){.gas-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gas-multi.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.gas-grid2{grid-template-columns:minmax(0,1fr)}.gas-multi.grid{grid-template-columns:minmax(0,1fr)}.gas-kpi-v{font-size:22px}.gas-plot{height:min(var(--h,300px),280px)}}
+
+/* ==== Xuất ảnh/CSV theo chuẩn Điện (agent LÕI, 06/12/2026): thẻ chart = .viz-block; thanh Phóng to · Ghép · Chia sẻ ảnh do share-image.js gắn,
+   nút "Tải CSV" nằm chung thanh đó; chân thẻ theo power-chart-source.js (Nguồn canh phải) + chart-source-line (Kỳ · Công bố · Tần suất). ==== */
+.gas-card.viz-block{padding-top:12px}
+.gas-card:has(> .fs-tools:not(.compact)) .gas-card-h{padding-right:var(--fs-tools-w,0)}
+.gas-card > .fs-tools.compact{position:static;justify-content:flex-end;margin:0 0 -2px}
+.gas-tools button{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 11px;border:1px solid #DCE1E9;border-radius:10px;background:#fff;color:#1D2678;font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.gas-tools button[hidden]{display:none}
+.gas-tools button:hover,.gas-tools button:focus-visible{background:#F0F2FA;border-color:#c5cbe0}
+.gas-tools button svg{width:15px;height:15px;flex:none}
+.gas-card .gas-card-f{border-top:1px solid var(--g-line);padding-top:7px}
+.gas-card .gas-card-f[hidden],.gas-card .pw-src-note[hidden]{display:none}
+.gas-card .chart-source-line{color:var(--g-mut);font:500 11px Inter,sans-serif}
+.gas-card .pw-src{margin:2px 0 0;text-align:right;font:500 11px/1.4 Inter,sans-serif;color:var(--g-mut)}
+.gas-card .pw-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.gas-card .pw-src-note{margin:2px 0 0;text-align:right;font:500 10.5px/1.35 Inter,sans-serif;color:#8A6400}
+html[data-theme="dark"] .gas-tools button{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
+@media(max-width:720px){.gas-tools button span{display:none}.gas-tools button{width:32px;padding:0;justify-content:center}.gas-tools button[data-a=rz]{width:auto;padding:0 10px}}
+.gas-card .chart-source-line .chart-primary-source{display:none}

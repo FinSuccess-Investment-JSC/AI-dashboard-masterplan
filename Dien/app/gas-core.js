@@ -25,7 +25,26 @@
   NS.pct = (v, d = 1) => (v == null || !isFinite(v) ? 'N/A' : (v > 0 ? '+' : '') + v.toLocaleString('vi-VN', { maximumFractionDigits: d, minimumFractionDigits: d }) + '%');
   NS.esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const esc = NS.esc;
-  NS.unitLabel = u => String(u || '').replace(/m3/g, 'm³').replace(/Sm3/g, 'Sm³').replace(/^million /i, 'triệu ').replace(/^billion /i, 'tỷ ').replace(/^thousand /i, 'nghìn ');
+  /* Việt hoá đơn vị hiển thị (giá trị gốc trong dữ liệu vẫn giữ nguyên tiếng Anh/viết tắt). */
+  const UNIT_EXACT = { kt: 'nghìn tấn', mt: 'triệu tấn', musd: 'triệu USD', maud: 'triệu AUD', tonnes: 'tấn', tonne: 'tấn', 'usd/tonne': 'USD/tấn', 'usd/t': 'USD/tấn', mmcf: 'triệu ft³ (MMcf)', 'mmscf/day': 'MMscf/ngày', 'boe/day': 'BOE/ngày', 'usd/mcf': 'USD/nghìn ft³', pct: '%', percent: '%', mtpa: 'triệu tấn/năm' };
+  NS.unitLabel = u => {
+    let s = String(u || '').trim(); if (!s) return '';
+    const ex = UNIT_EXACT[s.toLowerCase()]; if (ex) return ex;
+    s = s.replace(/_/g, ' ').replace(/\bSm3\b/g, 'Sm³').replace(/m3/g, 'm³').replace(/Sm³/gi, 'Sm³').replace(/^million /i, 'triệu ').replace(/^billion /i, 'tỷ ').replace(/^thousand /i, 'nghìn ')
+      .replace(/\b(per day|\/day)\b/gi, '/ngày').replace(/\bper year\b|\/year\b/gi, '/năm').replace(/\bper month\b|\/month\b/gi, '/tháng').replace(/\btonnes?\b/gi, 'tấn').replace(/\bmm3 per day\b/gi, 'triệu m³/ngày');
+    return s.replace(/\s+\//g, '/').replace(/\s{2,}/g, ' ');
+  };
+  /* Tên tài sản/đối tác bằng tiếng Việt, ưu tiên bảng này rồi mới tới asset_name trong dữ liệu. */
+  const ISO = { idn: 'Indonesia', mys: 'Malaysia', usa: 'Hoa Kỳ', aus: 'Úc', qat: 'Qatar', rus: 'Nga', are: 'UAE', brn: 'Brunei', sgp: 'Singapore', kor: 'Hàn Quốc', jpn: 'Nhật Bản', chn: 'Trung Quốc', tha: 'Thái Lan', ind: 'Ấn Độ', png: 'Papua New Guinea', omn: 'Oman', nga: 'Nigeria', ago: 'Angola', dza: 'Algeria', ven: 'Venezuela', mex: 'Mexico', can: 'Canada', nor: 'Na Uy', gbr: 'Anh', fra: 'Pháp', deu: 'Đức', twn: 'Đài Loan', phl: 'Philippines', world: 'Toàn thế giới' };
+  const VI_ASSET = { vn_total: 'Toàn quốc', region_dong_nam_bo: 'Đông Nam Bộ', region_tay_nam_bo: 'Tây Nam Bộ', basin_cuu_long: 'Bể Cửu Long', basin_nam_con_son: 'Bể Nam Côn Sơn', basin_malay_tho_chu: 'Bể Malay–Thổ Chu', basin_song_hong: 'Bể Sông Hồng', pm3_caa: 'PM3–CAA', vsp: 'Vietsovpetro', terminal_thi_vai: 'LNG Thị Vải', terminal_cai_mep: 'LNG Cái Mép', world: 'Toàn thế giới' };
+  NS.countryName = iso => ISO[String(iso || '').toLowerCase()] || String(iso || '').toUpperCase();
+  NS.viAsset = VI_ASSET;
+  /* Nhãn trạng thái số liệu (data_status) bằng tiếng Việt. */
+  NS.STATUS_LABEL = { 'reported actual': 'Số thực hiện công bố', 'official preliminary': 'Số sơ bộ chính thức', 'official estimated actual': 'Ước thực hiện do nguồn công bố', 'derived from reported data': 'Tính từ số liệu công bố', 'planned capacity': 'Công suất kế hoạch', 'planned milestone': 'Mốc kế hoạch', 'vendor estimated': 'Ước tính của nhà cung cấp', missing: 'Thiếu số liệu' };
+  NS.statusLabel = s => NS.STATUS_LABEL[String(s || '').toLowerCase()] || String(s || '');
+  /* Phạm vi (scope) trong dữ liệu có thể là tiếng Anh: dịch các cụm đã biết, giữ nguyên phần còn lại. */
+  const SCOPE_VI = [[/Vietnam national/gi, 'Toàn quốc'], [/\bPM3[ -–]CAA PSC\b/g, 'Hợp đồng chia sản phẩm PM3–CAA'], [/\(Hibiscus-reported\)/gi, '(số do Hibiscus công bố)'], [/\bsouth[- ]?east(?:ern)?\b/gi, 'Đông Nam Bộ'], [/\bsouth[- ]?west(?:ern)?\b/gi, 'Tây Nam Bộ'], [/\bnational\b/gi, 'toàn quốc'], [/\bgross\b/gi, 'gộp (gross)'], [/\bnet entitlement\b/gi, 'phần hưởng (net entitlement)'], [/\bnet\b/gi, 'ròng (net)']];
+  NS.scopeLabel = t => SCOPE_VI.reduce((a, [re, to]) => a.replace(re, to), String(t || ''));
   NS.h = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
   const h = NS.h;
 
@@ -43,9 +62,20 @@
     const y = k.slice(0, 4), m = +k.slice(5, 7);
     if (freq === 'annual') return y;
     if (freq === 'quarterly') return 'Q' + Math.ceil(m / 3) + '/' + y.slice(2);
-    if (freq === 'semiannual') return 'H' + (m <= 6 ? 1 : 2) + '/' + y.slice(2);
+    if (freq === 'semiannual') return (m <= 6 ? '6T đầu/' : '6T cuối/') + y.slice(2);
     return String(m).padStart(2, '0') + '/' + y.slice(2);
   };
+  /* Nhãn kỳ đầy đủ năm cho chân card, caption và CSV: T11/2026 · Q3/2026 · 6T đầu/2026 · 2026. */
+  NS.periodLabel = (end, freq) => {
+    const s = String(end || ''); if (!/^\d{4}/.test(s)) return s;
+    const y = s.slice(0, 4), m = +s.slice(5, 7) || 1;
+    if (freq === 'annual') return y;
+    if (freq === 'quarterly') return 'Q' + Math.ceil(m / 3) + '/' + y;
+    if (freq === 'semiannual') return (m <= 6 ? '6T đầu/' : '6T cuối/') + y;
+    if (freq === 'monthly') return 'T' + m + '/' + y;
+    return s.length >= 10 ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + y : (s.length >= 7 ? 'T' + m + '/' + y : y);
+  };
+  NS.dateVi = d => { const s = String(d || '').slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : String(d || ''); };
   NS.axis = (keys, freq) => {
     const ks = keys.filter(Boolean).sort(); if (!ks.length) return [];
     const st = STEP[freq] || 1, out = []; let k = ks[0];
@@ -60,7 +90,11 @@
   NS.reload = () => { _all = null; NS._mp = null; };
   const G = () => window.GAS_TRACKER || {};
   NS.assets = () => { const m = {}, g = G(), list = g.asset_master || (g.assets && g.assets.assets) || (Array.isArray(g.assets) ? g.assets : []); list.forEach(a => { if (a && a.asset_id) m[a.asset_id] = a; }); return m; };
-  NS.assetName = id => { const a = NS.assets()[id]; return (a && a.asset_name) || String(id || '').replace(/^(basin|field|region|project|terminal)_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase()); };
+  NS.assetName = id => {
+    if (VI_ASSET[id]) return VI_ASSET[id];
+    const m = String(id || '').match(/^partner_(.+)$/); if (m) return NS.countryName(m[1]);
+    const a = NS.assets()[id]; return (a && a.asset_name) || String(id || '').replace(/^(basin|field|region|project|terminal)_/, '').replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  };
   function all() {
     if (_all) return _all;
     const g = G(), rows = [];
@@ -122,13 +156,14 @@
     const l = list.filter(Boolean); if (!l.length) return {};
     const last = l.reduce((a, b) => (b.end > a.end ? b : a));
     const pubs = l.map(r => r.pub).filter(Boolean).sort();
-    return { first: l[0].end, last: last.end, pub: pubs[pubs.length - 1] || '', status: last.status, prelim: l.some(r => r.end === last.end && r.status === 'official preliminary'), est: l.some(r => r.end === last.end && r.status === 'official estimated actual') };
+    return { first: l[0].end, last: last.end, freq: last.freq, pub: pubs[pubs.length - 1] || '', status: last.status, prelim: l.some(r => r.end === last.end && r.status === 'official preliminary'), est: l.some(r => r.end === last.end && r.status === 'official estimated actual') };
   };
-  NS.srcNames = { pgv_investor_bulletin: 'PGV · Bản tin nhà đầu tư', hibiscus_cbu: 'Hibiscus Petroleum · CBU', nso: 'Cục Thống kê', petrovietnam: 'Petrovietnam', pvgas: 'PV GAS', vietsovpetro: 'Vietsovpetro', un_comtrade: 'UN Comtrade', comtrade: 'UN Comtrade', customs: 'Hải quan Việt Nam', eia: 'EIA (Mỹ)', goget: 'Global Energy Monitor' };
+  NS.srcNames = { pgv_investor_bulletin: 'PGV · Bản tin nhà đầu tư', hibiscus_cbu: 'Hibiscus Petroleum · CBU', nso: 'Cục Thống kê', petrovietnam: 'Petrovietnam', pvgas: 'PV GAS', vietsovpetro: 'Vietsovpetro', un_comtrade: 'UN Comtrade', comtrade: 'UN Comtrade', un_comtrade_mirror: 'UN Comtrade (số liệu phía đối tác)', customs: 'Hải quan Việt Nam', eia: 'EIA (Mỹ)', eia_ng_move_poe2: 'EIA (Mỹ)', abs: 'Cơ quan Thống kê Úc (ABS)', abs_merch_exp: 'Cơ quan Thống kê Úc (ABS)', dosm: 'DOSM (Malaysia)', giignl: 'GIIGNL', giignl_annual_report: 'GIIGNL · Báo cáo thường niên', nso_monthly_report: 'Cục Thống kê · Báo cáo KT-XH hàng tháng', wi_industry_1265367: 'WiData (EIA khí khô)', pvgas_press: 'PV GAS (thông tin công bố)', pvgas_ktn_via_press: 'PV GAS · Chi nhánh Khí Tây Nam Bộ', vietsovpetro_press: 'Vietsovpetro (thông tin công bố)', associated_gas_press: 'Petrovietnam/Vietsovpetro (thông tin công bố)', petrovietnam_via_moit: 'Petrovietnam · Bộ Công Thương', derived_sum_of_monthly: 'Cục Thống kê (tổng 12 tháng, tính toán)', derived: 'Tính toán từ số liệu công bố', goget: 'Global Energy Monitor', wi: 'WiData', wimcp: 'WiData' };
   NS.srcName = id => (id ? NS.srcNames[id] || String(id).replace(/_/g, ' ') : '');
+  /* Chỉ ghi tên nguồn (chuẩn power-chart-source.js: không tên file, không diễn giải); trùng tên thì gộp, giữ liên kết đầu tiên. */
   NS.sources = list => {
     const seen = new Map();
-    list.forEach(r => { const key = r.url || r.src; if (!key || seen.has(key)) return; seen.set(key, { label: NS.srcName(r.src) || (r.url.match(/\/\/([^/]+)/) || [])[1] || 'Nguồn', url: r.url, doc: r.doc && r.doc.length <= 36 ? r.doc : '' }); });
+    list.forEach(r => { const label = NS.srcName(r.src) || ((r.url || '').match(/\/\/([^/]+)/) || [])[1] || ''; if (!label) return; seen.delete(label); seen.set(label, { label, url: r.url || '', doc: '' }); });
     return [...seen.values()].slice(-3);
   };
 
@@ -173,7 +208,8 @@
   };
   NS.timeBar = () => {
     const bar = h('div', 'gas-timebar');
-    bar.innerHTML = '<span class="gas-tb-l">Khoảng thời gian</span>' + ['1Y', '3Y', '5Y', '10Y', 'All'].map(m => `<button type="button" data-m="${m}" class="${state.mode === m ? 'on' : ''}">${m}</button>`).join('') +
+    const TB = { '1Y': '1 năm', '3Y': '3 năm', '5Y': '5 năm', '10Y': '10 năm', All: 'Tất cả' };
+    bar.innerHTML = '<span class="gas-tb-l">Khoảng thời gian</span>' + ['1Y', '3Y', '5Y', '10Y', 'All'].map(m => `<button type="button" data-m="${m}" class="${state.mode === m ? 'on' : ''}">${TB[m]}</button>`).join('') +
       '<button type="button" data-m="custom" class="' + (state.mode === 'custom' ? 'on' : '') + '">Tuỳ chọn</button><span class="gas-tb-c" hidden><input type="month" data-f="from" aria-label="Từ tháng"> – <input type="month" data-f="to" aria-label="Đến tháng"></span>';
     const cust = bar.querySelector('.gas-tb-c');
     const sync = () => { bar.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === state.mode)); cust.hidden = state.mode !== 'custom'; };
@@ -401,30 +437,71 @@
   };
 
   /* ---------- thẻ chart ---------- */
+  /* Chuẩn Điện (rút từ share-image.js, chart-cards.js, power-chart-source.js):
+     - thẻ là .viz-block có canvas/svg → FinShareImage.scan tự gắn thanh "Phóng to · Ghép · Chia sẻ ảnh" (PNG có logo FinSuccess, tiêu đề, kỳ, nguồn);
+     - dòng .chart-source-line "Kỳ … · Công bố: …" để caption/ảnh đọc được kỳ dữ liệu; dòng .pw-src "Nguồn: …" nằm cuối thẻ, canh phải;
+     - CSV: BOM UTF-8, dấu phẩy, ngoặc kép khi có , ; " hoặc xuống dòng, tên file dien-<mô-tả>-<yyyymmdd>.csv; nút "Tải CSV" nằm chung thanh công cụ. */
   const cards = [];
   const download = (name, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
-  const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const csvOf = m => {
-    const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    const rows = [];
-    const addC = (title, p) => { rows.push([q(title)]); rows.push(['Kỳ', ...p.datasets.map(d => q(d.label))].join(',')); p.labels.forEach((l, i) => rows.push([q(l), ...p.datasets.map(d => (d.data[i] == null ? '' : d.data[i]))].join(','))); };
-    if (m.csvRows) m.csvRows.forEach(r => rows.push(r.map(q).join(',')));
-    else if (m.panels) m.panels.forEach(p => addC(p.title || '', p));
-    else if (m.labels) addC(m.title || '', m);
-    return rows.join('\n');
+  const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
+  const stamp = () => { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
+  const q = v => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  /* Nhãn kỳ trong CSV: tránh Excel đọc "12/21" thành ngày → T12/2021, Q3/2026, 6T đầu/2026. */
+  const csvLabel = l => { const t = String(l).replace(/\n/g, ' ').trim(); let m;
+    if ((m = t.match(/^(\d{2})\/(\d{2})$/))) return 'T' + (+m[1]) + '/20' + m[2];
+    if ((m = t.match(/^Q(\d)\/(\d{2})$/))) return 'Q' + m[1] + '/20' + m[2];
+    if ((m = t.match(/^(6T (?:đầu|cuối))\/(\d{2})$/))) return m[1] + '/20' + m[2];
+    return t; };
+  /* Trả về mảng dòng CSV (mảng ô) hoặc [] nếu chart không có bảng số để xuất. model.csvRows (header ở dòng đầu) được ưu tiên. */
+  const csvTable = (m) => {
+    const rows = [], unitOf = (d, p) => (d.y === 'y2' ? p.y2 && p.y2.title : p.y && p.y.title) || m.unit || '';
+    const head = (d, p) => { const u = unitOf(d, p); return d.label + (u ? ' (' + u + ')' : ''); };
+    const addC = (name, p) => {
+      if (name) rows.push([name]);
+      rows.push(['Kỳ', ...p.datasets.map(d => head(d, p))]);
+      p.labels.forEach((l, i) => rows.push([csvLabel(l), ...p.datasets.map(d => { const v = d.data[i]; return v == null ? '' : typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v; })]));
+    };
+    if (m.csvRows) return m.csvRows.slice();
+    if (m.panels) m.panels.forEach((p, i) => { if (i) rows.push([]); addC(p.title || '', p); });
+    else if (m.labels && m.datasets) addC('', m);
+    return rows;
   };
+  /* Phần chú thích sau bảng số: tiêu đề, đơn vị, nguồn, kỳ, phạm vi — cách một dòng trống để bảng số vẫn đọc được bằng pandas/Excel. */
+  const csvOf = (m, title) => {
+    const t = csvTable(m); if (!t.length) return '';
+    const meta = m.meta || {}, srcs = (m.sources || []).map(s => s.label + (s.url ? ' – ' + s.url : '')).join('; ');
+    const note = [['Biểu đồ', title], ['Đơn vị', m.unit || ''], ['Nguồn', srcs], ['Kỳ cuối quan sát', m.period || NS.periodLabel(meta.last, meta.freq)], ['Ngày công bố', NS.dateVi(meta.pub)],
+      ['Trạng thái kỳ cuối', meta.prelim ? 'Số sơ bộ' : meta.est ? 'Ước thực hiện do nguồn công bố' : (meta.status ? NS.statusLabel(meta.status) : '')], ['Phạm vi', NS.scopeLabel(m.scope)], ['Ghi chú', m.note || ''], ['Xuất từ', 'FinSuccess Research · fisc.vn · ' + NS.dateVi(new Date().toISOString())]].filter(r => r[1]);
+    return [...t.map(r => r.map(q).join(',')), '', ...note.map(r => r.map(q).join(','))].join('\n');
+  };
+  NS.csvOf = csvOf;
+  const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>';
 
   /* def: {id, title, unit, span:'full', build(st)->model|null, init:{...}}
      model: {labels,datasets,...}(cartesian) | {custom(host)} | {panels:[{title,labels,datasets,...}], layout:'grid'|'col'} ;
-            thêm: controls:[{id,label,options:[{id,label,off?}],multi?}], sources:[], meta:{first,last,pub,prelim,est}, period, unit, csvRows, minH */
+            thêm: controls:[{id,label,options:[{id,label,off?}],multi?}], sources:[], meta:{first,last,pub,prelim,est,freq}, period, unit, csvRows, minH, scope, note */
   NS.card = def => {
-    const el = h('article', 'gas-card' + (def.span === 'full' ? ' full' : '')); el.id = 'gas-' + def.id;
+    const el = h('article', 'gas-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'gas-' + def.id;
     const head = h('header', 'gas-card-h'), title = h('h3', '', esc(def.title)), unit = h('span', 'gas-unit'), ctl = h('div', 'gas-ctl'), tools = h('div', 'gas-tools');
-    tools.innerHTML = '<button type="button" data-a="fs" title="Toàn màn hình" aria-label="Toàn màn hình">⛶</button><button type="button" data-a="csv" title="Xuất CSV">CSV</button><button type="button" data-a="png" title="Xuất PNG">PNG</button><button type="button" data-a="rz" title="Đặt lại zoom" hidden>↺</button>';
-    const top = h('div', 'gas-card-t'); top.append(title, unit); head.append(top, tools); const body = h('div', 'gas-card-b'), foot = h('footer', 'gas-card-f');
-    el.append(head, ctl, body, foot); el.hidden = true;
+    tools.innerHTML = '<button type="button" data-a="rz" title="Đặt lại thu phóng" aria-label="Đặt lại thu phóng" hidden>↺ Đặt lại</button><button type="button" data-a="csv" class="gas-csv-fb" title="Tải dữ liệu chart (CSV)" aria-label="Tải dữ liệu chart (CSV)" hidden>' + ICON_DL + '<span>Tải CSV</span></button>';
+    const top = h('div', 'gas-card-t'); top.append(title, unit); head.append(top, tools);
+    /* id bắt đầu bằng "ch" để FinShareImage nhận cả chart SVG (heatmap, waterfall, gantt, sankey) */
+    const body = h('div', 'gas-card-b'); body.id = 'chgas-' + def.id;
+    const foot = h('footer', 'gas-card-f'), srcLine = h('div', 'pw-src'), noteLine = h('div', 'pw-src-note chart-caveat');
+    el.append(head, ctl, body, foot, srcLine, noteLine); el.hidden = true;
     const st = Object.assign({ zoom: null }, def.init || {}); let charts = [], model = null;
     const api = { el, def, st, visible: false };
+    const doCsv = () => { if (!model) return; const txt = csvOf(model, def.title); if (txt) download('dien-nguon-cung-khi-' + slug(def.title) + '-' + stamp() + '.csv', new Blob(['﻿' + txt], { type: 'text/csv;charset=utf-8' })); };
+    /* nút CSV nằm chung thanh .fs-tools của FinShareImage (Phóng to · Ghép · Chia sẻ ảnh · Tải CSV); chưa có thanh đó thì dùng nút dự phòng ở tiêu đề */
+    const fb = tools.querySelector('.gas-csv-fb'); fb.onclick = doCsv;
+    const mountCsv = () => {
+      const can = !!model && csvTable(model).length > 0, bar = el.querySelector(':scope > .fs-tools');
+      let b = bar && bar.querySelector('[data-act=csv]');
+      if (bar && !b) { b = document.createElement('button'); b.type = 'button'; b.dataset.act = 'csv'; b.title = 'Tải dữ liệu chart (CSV)'; b.setAttribute('aria-label', 'Tải dữ liệu chart (CSV)'); b.innerHTML = ICON_DL + '<span>Tải CSV</span>'; b.onclick = e => { e.stopPropagation(); doCsv(); }; bar.append(b); }
+      if (b) b.style.display = can ? '' : 'none';
+      fb.hidden = !(can && !bar && !window.FinShareImage);
+    };
+    new MutationObserver(mountCsv).observe(el, { childList: true });
     function draw() {
       charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã huỷ */ } }); charts = []; body.innerHTML = '';
       let m = null; try { m = def.build(st); } catch (err) { console.warn('[gas] ' + def.id, err); }
@@ -436,7 +513,7 @@
         ctl.append(g);
       });
       ctl.hidden = !ctl.children.length;
-      const rz = tools.querySelector('[data-a=rz]'); rz.hidden = !st.zoom;
+      const rz = tools.querySelector('[data-a=rz]'); rz.hidden = !st.zoom; rz.onclick = () => { st.zoom = null; draw(); };
       const mkZoom = labels => def.zoom === false ? undefined : (i0, i1) => { st.zoom = i0 == null ? null : { a: labels[i0], b: labels[i1] }; draw(); };
       const clip = p => { if (!st.zoom) return p; const i0 = Math.max(0, p.labels.indexOf(st.zoom.a)), i1 = p.labels.indexOf(st.zoom.b); if (i1 < 0) return p; return { ...p, labels: p.labels.slice(i0, i1 + 1), datasets: p.datasets.map(d => ({ ...d, data: d.data.slice(i0, i1 + 1), tip: d.tip && d.tip.slice(i0, i1 + 1) })) }; };
       if (m.custom) { const host = h('div', 'gas-custom'); body.append(host); m.custom(host); }
@@ -445,35 +522,24 @@
         m.panels.forEach(p => { const cell = h('div', 'gas-mini'); cell.style.setProperty('--h', (p.h || m.panelH || (m.layout === 'col' ? 190 : 200)) + 'px'); if (p.title) cell.append(h('div', 'gas-mini-t', esc(p.title))); g.append(cell); charts.push(NS.cartesian(cell, { ...clip(p), group: m.group, legend: p.legend != null ? p.legend : m.legend })); });
       } else { const host = h('div', 'gas-plot'); host.style.setProperty('--h', (m.h || 300) + 'px'); body.append(host); const cp = clip(m); charts.push(NS.cartesian(host, { ...cp, onZoom: mkZoom(m.labels) })); }
       const meta = m.meta || {}, srcs = (m.sources || []).map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}${s.doc ? ' · ' + esc(s.doc) : ''}</a>` : esc(s.label)).join('; ');
-      const flags = [m.scope ? 'Phạm vi: ' + m.scope : '', meta.prelim ? 'kỳ cuối là số sơ bộ' : '', meta.est ? 'kỳ cuối là ước thực hiện do nguồn công bố' : '', m.note || ''].filter(Boolean).join(' · ');
-      foot.innerHTML = `<span>Nguồn: ${srcs || 'N/A'}</span>` + (m.period || meta.last ? `<span>Kỳ cuối quan sát: ${esc(m.period || meta.last)}</span>` : '') + (meta.pub ? `<span>Cập nhật: ${esc(String(meta.pub).slice(0, 10))}</span>` : '') + (flags ? `<span class="gas-flag">${esc(flags)}</span>` : '');
-      api.onVis && api.onVis();
+      const per = m.period || (meta.last ? NS.periodLabel(meta.last, meta.freq || m.freq) : ''), pub = meta.pub ? NS.dateVi(meta.pub) : '';
+      foot.innerHTML = '';
+      const line = h('div', 'chart-source-line');
+      /* như chart-cards.js: liên kết nguồn chính nằm trong .chart-source-line để caption "Nguồn: …" của FinShareImage đọc được (ẩn vì dòng .pw-src bên dưới đã hiện nguồn) */
+      if ((m.sources || []).length) { const a = h('a', 'chart-primary-source'); a.textContent = m.sources.map(x => x.label).join('; '); if (m.sources[0].url) a.href = m.sources[0].url; line.append(a); }
+      if (per) line.append(h('span', '', 'Kỳ ' + esc(per)));
+      if (pub) line.append(h('span', '', 'Công bố: ' + esc(pub)));
+      if (meta.freq && NS.FREQ_LABEL[meta.freq]) line.append(h('span', '', 'Tần suất: ' + esc(NS.FREQ_LABEL[meta.freq].toLowerCase())));
+      foot.append(line); foot.hidden = !(per || pub || (meta.freq && NS.FREQ_LABEL[meta.freq]));
+      srcLine.innerHTML = 'Nguồn: ' + (srcs || 'N/A');
+      noteLine.textContent = [m.scope ? 'Phạm vi: ' + NS.scopeLabel(m.scope) + '.' : '', meta.prelim ? 'Kỳ cuối là số sơ bộ.' : '', meta.est ? 'Kỳ cuối là ước thực hiện do nguồn công bố.' : '', m.note || ''].filter(Boolean).join(' ');
+      noteLine.hidden = !noteLine.textContent;
+      mountCsv(); api.onVis && api.onVis();
     }
-    tools.addEventListener('click', e => {
-      const b = e.target.closest('button[data-a]'); if (!b || !model) return;
-      if (b.dataset.a === 'fs') { const on = el.classList.toggle('gas-fs'); document.body.classList.toggle('gas-fs-on', on); charts.forEach(c => c.resize()); }
-      if (b.dataset.a === 'rz') { st.zoom = null; draw(); }
-      if (b.dataset.a === 'csv') download('gas-' + slug(def.title) + '.csv', new Blob(['﻿' + csvOf({ ...model, title: def.title })], { type: 'text/csv;charset=utf-8' }));
-      if (b.dataset.a === 'png') exportPng(body, def.title);
-    });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && el.classList.contains('gas-fs')) { el.classList.remove('gas-fs'); document.body.classList.remove('gas-fs-on'); charts.forEach(c => c.resize()); } });
     api.refresh = draw; api.destroy = () => charts.forEach(c => c.destroy());
     if (def.time !== false) listeners.add(() => { st.zoom = null; draw(); });
     cards.push(api); return api;
   };
-  function exportPng(body, title) {
-    const cvs = [...body.querySelectorAll('canvas')], svgs = [...body.querySelectorAll('svg.gas-svg')];
-    const out = document.createElement('canvas'), bg = dark() ? '#161616' : '#fff'; let W = 0, Hh = 40; const parts = [];
-    const finish = () => { out.width = W; out.height = Hh; const x = out.getContext('2d'); x.fillStyle = bg; x.fillRect(0, 0, W, Hh); x.fillStyle = ink(); x.font = '700 14px Inter,sans-serif'; x.fillText(title, 12, 24); let y = 40; parts.forEach(p => { x.drawImage(p.i, 0, y, p.w, p.h); y += p.h; }); x.font = '10px Inter,sans-serif'; x.fillText('Nguồn: ' + ((body.parentElement.querySelector('.gas-card-f') || {}).textContent || '').slice(0, 140), 12, Hh - 8); out.toBlob(b => download('gas-' + slug(title) + '.png', b)); };
-    cvs.forEach(c => { parts.push({ i: c, w: c.width, h: c.height }); W = Math.max(W, c.width); Hh += c.height; });
-    if (!cvs.length && svgs.length) {
-      let left = svgs.length; svgs.forEach((s, k) => { const r = s.getBoundingClientRect(), xml = new XMLSerializer().serializeToString(s), im = new Image(), css = '.gas-ax{font:600 11px Inter,sans-serif;fill:#334155}.gas-hv{font:700 11px Inter,sans-serif}.gas-rl{font:700 12px Inter,sans-serif;fill:#334155}.gas-gl{font:600 10px Inter,sans-serif;fill:#334155}.gas-grid{stroke:#e3e8f0}.gas-conn{stroke:#8a93a6;stroke-dasharray:3 3}.gas-gbar{stroke:#2938a8;stroke-width:5}.gas-gbar.plan{stroke:#9fb0e6}.gas-dia.done{fill:#2938a8}.gas-dia.plan{fill:#fff;stroke:#2938a8;stroke-width:2}.gas-today{stroke:#c62828;stroke-dasharray:4 3}.gas-band{fill:#f5f6fa}';
-        im.onload = () => { parts[k] = { i: im, w: r.width * 2, h: r.height * 2 }; if (!--left) { W = Math.max(...parts.map(p => p.w)); Hh = 40 + parts.reduce((a, p) => a + p.h, 0); finish(); } };
-        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml.replace('<svg', `<svg width="${r.width * 2}" height="${r.height * 2}" xmlns="http://www.w3.org/2000/svg"`).replace('>', '><style>' + css + '</style>')); });
-      return;
-    }
-    if (cvs.length) finish();
-  }
   NS.cards = cards;
   NS.refreshAll = () => cards.forEach(c => c.refresh());
   /* mục: tiêu đề + lưới thẻ; tự ẩn khi mọi thẻ con ẩn */

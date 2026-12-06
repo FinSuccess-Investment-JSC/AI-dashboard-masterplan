@@ -716,6 +716,29 @@ function build() {
   Object.values(tabs).forEach(t => t.querySelectorAll('.pp-more').forEach(g => { const n = g.querySelectorAll(':scope>.card').length; if (!n) g.remove(); else if (n === 1) g.className = 'pp-sup1 pp-more'; }));
   hold.remove();
 
+  // Nhiệt điện khí tách 2 sub-tab (06/12/2026 theo yêu cầu người dùng): 1 "Nhiệt điện khí" giữ nguyên cách hiển thị cũ, 2 "Nguồn cung khí" (khí trong nước + LNG, dựng khi mở lần đầu).
+  const gasSub = (() => {
+    const gp = tabs.gas, head = gp.querySelector(':scope>.pp-head'); if (!gp || !head) return null;
+    const rest = [...gp.children].filter(n => n !== head);
+    const defs = [['heat', 'Nhiệt điện khí'], ['supply', 'Nguồn cung khí']];
+    const bar = el('div', 'supply-tabs pane-subtabs pp-gas-subtabs'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Nhiệt điện khí');
+    const bt = [], pn = defs.map(([k, label]) => {
+      const b = el('button', 'tabbtn', esc(label)); b.type = 'button'; b.id = 'mt2-pp-gas-sub-' + k + '-tab'; b.setAttribute('role', 'tab'); bar.append(b); bt.push(b);
+      const p = el('div', 'pane-subpane pp-gas-subpane'); p.id = 'mt2-pp-gas-sub-' + k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id); p.hidden = true; return p;
+    });
+    rest.forEach(n => pn[0].append(n)); head.after(bar); bar.after(pn[0]); pn[0].after(pn[1]);
+    let on = -1;
+    const pick = (i, push) => {
+      if (i === on) return; on = i;
+      pn.forEach((p, k) => { p.hidden = k !== i; bt[k].setAttribute('aria-selected', String(k === i)); bt[k].tabIndex = k === i ? 0 : -1; bt[k].classList.toggle('active', k === i); });
+      if (i === 1 && !pn[1].dataset.mounted) { pn[1].dataset.mounted = '1'; try { window.GasSupply ? window.GasSupply.mount(pn[1]) : pn[1].append(el('p', 'research-caption', 'Chưa tải được khối nguồn cung khí.')); } catch (e) { document.documentElement.dataset.ppError = (document.documentElement.dataset.ppError || '') + 'gas-supply:' + e.message + ';'; } }
+      if (push) { const u = new URL(location.href); if (i === 1) u.searchParams.set('gas', 'supply'); else u.searchParams.delete('gas'); history.replaceState(history.state, '', u.pathname + u.search + (location.hash || '#mt2')); }
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 30); refit(pn[i]);
+    };
+    bt.forEach((b, i) => { b.addEventListener('click', () => pick(i, true)); b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + bt.length) % bt.length; bt[n].click(); bt[n].focus(); }); });
+    return pick;
+  })();
+
   // Điều hướng: chọn sub-tab, URL ?section=…#mt2, Back/Forward.
   const keys = SECTIONS.map(s => s[0]), done = new Set();
   const btns = [...nav.children];
@@ -725,6 +748,7 @@ function build() {
     if (!keys.includes(key)) key = 'system';
     keys.forEach((k, i) => { const on = k === key; tabs[k].hidden = !on; btns[i].setAttribute('aria-selected', String(on)); btns[i].tabIndex = on ? 0 : -1; btns[i].classList.toggle('active', on); });
     if (!done.has(key)) { done.add(key); [key, ...Object.keys(RMAP).filter(k => RMAP[k] === key)].forEach(rk => renders[rk].forEach(f => { try { f(); } catch (e) { document.documentElement.dataset.ppError = (document.documentElement.dataset.ppError || '') + rk + ':' + e.message + ';'; } })); }
+    if (key === 'gas' && gasSub) gasSub(new URL(location.href).searchParams.get('gas') === 'supply' ? 1 : 0, false);
     const u = new URL(location.href);
     if (push && u.searchParams.get('section') !== key) { u.searchParams.set('section', key); history.pushState({ppSection: key}, '', u.pathname + u.search + (location.hash || '#mt2')); }
     const b = btns[keys.indexOf(key)]; if (b) nav.scrollLeft = Math.max(0, b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2);
@@ -745,6 +769,8 @@ function build() {
   let s0 = fromUrl();
   // Link cũ của tab lớn Chính sách (#mt4, ?policy=) mở Bức tranh ngành › Chính sách.
   if (location.hash === '#mt4' || (!s0 && new URL(location.href).searchParams.get('policy'))) { s0 = 'policy'; const u = new URL(location.href); u.searchParams.set('section', 'policy'); history.replaceState(null, '', u.pathname + u.search + '#mt2'); window.showMajorTab?.('mt2'); }
+  // Link cũ của tab lớn #mtgas (Nguồn cung khí) mở Nhiệt điện khí › Nguồn cung khí.
+  if (location.hash === '#mtgas') { s0 = 'gas'; const u = new URL(location.href); u.searchParams.set('section', 'gas'); u.searchParams.set('gas', 'supply'); history.replaceState(null, '', u.pathname + u.search + '#mt2'); window.showMajorTab?.('mt2'); }
   if (s0 === 'finance') { s0 = null; window.PowerFinTab?.open('fin', false); }
   if (s0 && (!location.hash || location.hash === '#')) { history.replaceState(null, '', location.pathname + location.search + '#mt2'); window.showMajorTab?.('mt2'); }
   // Link cũ ?section=pulse#mt2: Industry Pulse nay ở Tổng quan ngành.
