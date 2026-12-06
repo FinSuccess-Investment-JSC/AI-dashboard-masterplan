@@ -53,46 +53,46 @@
     const NA = label => out.push({ label });
     if (vol) {
       const l = last(vol.list), sp = vol.vals.slice(-24);
-      out.push({ label: 'LNG nhập khẩu tháng gần nhất (hải quan)', value: l.v, unit: vol.unit, dec: 1, period: D.label(l.k, 'monthly') + (l.status === 'official preliminary' ? ' · sơ bộ' : ''), deltas: [{ l: 'YoY', v: yoyAt(vol.map, l.k) }, { l: 'MoM', v: momAt(vol.map, l.k) }], spark: sp, source: vol.src[0], color: C.lng });
+      out.push({ label: 'LNG nhập khẩu tháng gần nhất (hải quan)', value: l.v, unit: vol.unit, dec: 1, period: D.label(l.k, 'monthly') + (l.status === 'official preliminary' ? ' · sơ bộ' : ''), deltas: [{ l: 'so cùng kỳ', v: yoyAt(vol.map, l.k) }, { l: 'so tháng trước', v: momAt(vol.map, l.k) }], spark: sp, source: vol.src[0], color: C.lng });
       // YTD: cần đủ mọi tháng từ T1 đến tháng cuối
       const y = l.k.slice(0, 4), m = +l.k.slice(5), mons = Array.from({ length: m }, (_, i) => y + '-' + String(i + 1).padStart(2, '0')), cur = mons.map(k => vol.map.get(k));
       if (cur.every(num)) {
         const s = cur.reduce((a, b) => a + b, 0), pr = mons.map(k => vol.map.get(D.addM(k, -12))), ps = pr.every(num) ? pr.reduce((a, b) => a + b, 0) : null;
-        out.push({ label: 'LNG nhập khẩu YTD', value: s, unit: vol.unit, dec: 1, period: 'T1–T' + m + '/' + y, deltas: [{ l: 'YoY', v: num(ps) && ps ? (s / ps - 1) * 100 : null }], source: vol.src[0], color: C.lng });
+        out.push({ label: 'LNG nhập khẩu YTD', value: s, unit: vol.unit, dec: 1, period: 'T1–T' + m + '/' + y, deltas: [{ l: 'so cùng kỳ', v: num(ps) && ps ? (s / ps - 1) * 100 : null }], source: vol.src[0], color: C.lng });
       } else NA('LNG nhập khẩu YTD');
       const t = D.sumWin(vol.vals, 12), n = t.length - 1;
-      if (num(t[n]) && last(vol.list).k === vol.keys[n]) out.push({ label: 'LNG nhập khẩu TTM', value: t[n], unit: vol.unit, dec: 1, period: D.label(vol.keys[n - 11], 'monthly') + '–' + D.label(vol.keys[n], 'monthly'), deltas: [{ l: 'YoY', v: num(t[n - 12]) && t[n - 12] ? (t[n] / t[n - 12] - 1) * 100 : null }], spark: t.slice(-24), source: vol.src[0], color: C.lng });
+      if (num(t[n]) && last(vol.list).k === vol.keys[n]) out.push({ label: 'LNG nhập khẩu TTM', value: t[n], unit: vol.unit, dec: 1, period: D.label(vol.keys[n - 11], 'monthly') + '–' + D.label(vol.keys[n], 'monthly'), deltas: [{ l: 'so cùng kỳ', v: num(t[n - 12]) && t[n - 12] ? (t[n] / t[n - 12] - 1) * 100 : null }], spark: t.slice(-24), source: vol.src[0], color: C.lng });
       else NA('LNG nhập khẩu TTM');
     } else { NA('LNG nhập khẩu tháng gần nhất (hải quan)'); NA('LNG nhập khẩu YTD'); NA('LNG nhập khẩu TTM'); }
-    if (uv) { const l = last(uv.list); out.push({ label: 'Giá nhập khẩu bình quân tháng (đơn giá hải quan)', value: l.v, unit: uv.unit, dec: 0, period: D.label(l.k, 'monthly'), deltas: [{ l: 'YoY', v: yoyAt(uv.map, l.k) }, { l: 'MoM', v: momAt(uv.map, l.k) }], spark: uv.vals.slice(-24), source: uv.src[0], color: C.lng }); } else NA('Giá nhập khẩu bình quân tháng (đơn giá hải quan)');
+    if (uv) { const l = last(uv.list); out.push({ label: 'Giá nhập khẩu bình quân tháng (đơn giá hải quan)', value: l.v, unit: uv.unit, dec: 0, period: D.label(l.k, 'monthly'), deltas: [{ l: 'so cùng kỳ', v: yoyAt(uv.map, l.k) }, { l: 'so tháng trước', v: momAt(uv.map, l.k) }], spark: uv.vals.slice(-24), source: uv.src[0], color: C.lng }); } else NA('Giá nhập khẩu bình quân tháng (đơn giá hải quan)');
     // Hàng 2
     const ev = receipts();
     if (ev.length) {
       const e = last(ev), age = (Date.now() - Date.parse(e.d)) / 864e5;
-      if (age <= 30) { const t = ev.filter(x => Date.parse(x.d) > Date.now() - 30 * 864e5).reduce((s, x) => s + x.kt, 0); out.push({ label: 'LNG tiếp nhận đã xác nhận 30 ngày (Confirmed Receipts)', value: t, unit: 'nghìn tấn', dec: 1, period: '30 ngày gần nhất · chỉ lô đã xác nhận', source: ev[0].src, color: C.lng }); } else NA('LNG tiếp nhận đã xác nhận 30 ngày (Confirmed Receipts)');
-    } else NA('LNG tiếp nhận đã xác nhận 30 ngày (Confirmed Receipts)');
+      if (age <= 30) { const t = ev.filter(x => Date.parse(x.d) > Date.now() - 30 * 864e5).reduce((s, x) => s + x.kt, 0); out.push({ label: 'LNG tiếp nhận đã xác nhận trong 30 ngày (chưa đầy đủ)', value: t, unit: 'nghìn tấn', dec: 1, period: '30 ngày gần nhất · chỉ lô đã xác nhận', source: ev[0].src, color: C.lng }); } else NA('LNG tiếp nhận đã xác nhận trong 30 ngày (chưa đầy đủ)');
+    } else NA('LNG tiếp nhận đã xác nhận trong 30 ngày (chưa đầy đủ)');
     const rg = D.obs({ ds: 'lng_regasified_volume', exact: false }).filter(r => num(r.v));
     if (rg.length) { const l = last(rg.slice().sort((a, b) => (a.end < b.end ? -1 : 1))); out.push({ label: 'LNG tái hóa gần nhất', value: l.v, unit: ul(l.unit), dec: 0, period: (l.freq === 'ytd' ? 'lũy kế đến ' : '') + D.label(l.k, 'monthly'), source: D.sources([l])[0], color: C.lng }); } else NA('LNG tái hóa gần nhất');
     const sh = D.obs({ ds: 'gas_supply_derived_metrics', metric: 'lng_share_of_gas_supplied_pct', exact: true }).filter(r => num(r.v));
     if (sh.length) { const l = last(sh); out.push({ label: 'Tỷ trọng LNG tái hóa trong tổng khí cung cấp', value: l.v, unit: '%', dec: 1, period: (l.freq === 'ytd' ? 'lũy kế đến ' : '') + D.label(l.k, 'monthly') + ' · ' + (l.asset === 'se_region' ? 'Đông Nam Bộ' : D.assetName(l.asset)), source: D.sources([l])[0], color: C.lng }); } else NA('Tỷ trọng LNG tái hóa trong tổng khí cung cấp');
     const rr = D.obs({ ds: 'lng_replacement_metrics', where: r => /ratio/i.test(r.metric) }).filter(r => num(r.v));
-    if (rr.length) { const l = last(rr); out.push({ label: 'LNG Replacement Ratio', value: l.v, unit: '%', dec: 0, period: D.label(l.k, 'monthly'), spark: rr.map(r => r.v).slice(-24), source: D.sources([l])[0], color: C.lng }); } else NA('LNG Replacement Ratio');
+    if (rr.length) { const l = last(rr); out.push({ label: 'Tỷ lệ LNG bù đắp khí nội địa', value: l.v, unit: '%', dec: 0, period: D.label(l.k, 'monthly'), spark: rr.map(r => r.v).slice(-24), source: D.sources([l])[0], color: C.lng }); } else NA('LNG Replacement Ratio');
     out.forEach(k => g.append(D.kpi(k)));
     return g;
   }
 
   /* ================= B. Import tracker ================= */
   const B = [];
-  B.push({ id: 'l-b1', title: 'Vietnam Monthly LNG Imports (HS 271111)', build() {
+  B.push({ id: 'l-b1', title: 'LNG nhập khẩu Việt Nam theo tháng (HS 271111)', build() {
     const s = world('lng_vol'); if (!s || cnt(s.vals) < 2) return null; const w = win(s.keys);
     return mk(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'LNG nhập khẩu', data: w.cut(s.vals), type: 'bar', color: C.lng }, { label: 'MA3', data: w.cut(D.ma(s.vals, 3)), color: C.gas, width: 2 }], y: { title: s.unit }, note: 'Cơ sở hải quan (Comtrade), khối lượng tịnh' });
   } });
-  B.push({ id: 'l-b2', title: 'LNG Import Growth', init: { mode: 'yoy' }, build(st) {
+  B.push({ id: 'l-b2', title: 'Tăng trưởng LNG nhập khẩu', init: { mode: 'yoy' }, build(st) {
     const s = world('lng_vol'); if (!s || cnt(s.vals) < 2) return null; const w = win(s.keys), m = st.mode;
     const arr = m === 'mom' ? D.yoy(s.vals, 1) : m === 'abs' ? D.chg(s.vals, 12) : D.yoy(s.vals, 12); if (!arr.some(num)) return null;
-    return mk(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: m === 'mom' ? 'MoM %' : m === 'abs' ? 'Thay đổi tuyệt đối YoY' : 'YoY %', data: w.cut(arr), type: 'bar', posneg: true, color: C.pos }], y: { title: m === 'abs' ? s.unit : '%', pct: m !== 'abs' }, ref: [{ y: 0, color: C.base }], unit: m === 'abs' ? s.unit : '%', controls: [{ id: 'mode', options: [{ id: 'yoy', label: 'YoY %' }, { id: 'mom', label: 'MoM %' }, { id: 'abs', label: 'Δ tuyệt đối YoY' }] }], note: 'Kỳ trước bằng 0 hoặc thiếu: không tính %' });
+    return mk(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: m === 'mom' ? 'MoM %' : m === 'abs' ? 'Thay đổi tuyệt đối YoY' : 'YoY %', data: w.cut(arr), type: 'bar', posneg: true, color: C.pos }], y: { title: m === 'abs' ? s.unit : '%', pct: m !== 'abs' }, ref: [{ y: 0, color: C.base }], unit: m === 'abs' ? s.unit : '%', controls: [{ id: 'mode', options: [{ id: 'yoy', label: 'So cùng kỳ (%)' }, { id: 'mom', label: 'So tháng trước (%)' }, { id: 'abs', label: 'Δ tuyệt đối YoY' }] }], note: 'Kỳ trước bằng 0 hoặc thiếu: không tính %' });
   } });
-  B.push({ id: 'l-b3', title: 'LNG Imports TTM', build() {
+  B.push({ id: 'l-b3', title: 'LNG nhập khẩu 12 tháng liên tiếp (TTM)', build() {
     const s = world('lng_vol'); if (!s) return null; const t = D.sumWin(s.vals, 12); if (!t.some(num)) return null; const w = win(s.keys);
     return mk(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'TTM', data: w.cut(t), color: C.lng, fill: true, width: 2 }], y: { title: s.unit, zero: false }, note: 'Chỉ tính khi đủ 12 tháng liên tiếp' });
   } });
@@ -113,17 +113,17 @@
     if (!ds.length) return null;
     return mk(s, { labels: MS, datasets: ds, y: { title: s.unit }, controls: [{ id: 'years', label: 'Năm', multi: true, options: ys.map(y => ({ id: y, label: y })) }], time: false, note: cumulative ? 'Lũy kế dừng khi thiếu tháng' : '' });
   }, time: false });
-  B.push(seasonal('l-b4', 'LNG Imports YTD (lũy kế theo năm)', true));
-  B.push(seasonal('l-b5', 'LNG Import Seasonality', false));
-  B.push({ id: 'l-b6', title: 'LNG Import Value', build() {
+  B.push(seasonal('l-b4', 'LNG nhập khẩu lũy kế từ đầu năm (YTD)', true));
+  B.push(seasonal('l-b5', 'LNG nhập khẩu theo mùa vụ (so sánh các năm)', false));
+  B.push({ id: 'l-b6', title: 'Kim ngạch LNG nhập khẩu', build() {
     const s = world('lng_val'); if (!s || cnt(s.vals) < 2) return null; const w = win(s.keys);
     return mk(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Kim ngạch nhập khẩu', data: w.cut(s.vals), type: 'bar', color: C.lng }], y: { title: s.unit }, legend: false });
   } });
-  B.push({ id: 'l-b7', title: 'LNG Average Import Unit Value (không phải giá spot/JKM)', build() {
+  B.push({ id: 'l-b7', title: 'Đơn giá nhập khẩu LNG bình quân (không phải giá spot/JKM)', build() {
     const s = world('lng_uv'); if (!s || cnt(s.vals) < 2) return null; const w = win(s.keys);
     return mk(s, { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Đơn giá nhập khẩu = giá trị USD / khối lượng tịnh', data: w.cut(s.vals), color: C.lng, width: 2.2 }], y: { title: s.unit, zero: false }, note: 'Giá trị ÷ khối lượng hải quan' });
   } });
-  B.push({ id: 'l-b8', title: 'LNG Import Value Bridge', init: { mode: 'year' }, build(st) {
+  B.push({ id: 'l-b8', title: 'Cầu nối kim ngạch LNG nhập khẩu (khối lượng, đơn giá)', init: { mode: 'year' }, build(st) {
     const v = world('lng_vol'), x = world('lng_val'); if (!v || !x) return null;
     const both = k => num(v.map.get(k)) && num(x.map.get(k)), mons = [...v.map.keys()].filter(both).sort();
     let a, b, p0, p1, lab0, lab1;
@@ -140,7 +140,7 @@
     return { custom: host => D.waterfall(host, { steps, unit: 'triệu USD' }), controls: ctl, sources: x.src, meta: x.meta, unit: 'triệu USD', period: lab0 + ' → ' + lab1, note: 'Phân rã: hiệu ứng KL = ΔQ×P₀; đơn giá = ΔP×Q₀; tương tác = ΔQ×ΔP', csvRows: [['Bước', 'Triệu USD'], ...steps.map(s => [s.label, s.v])] };
   } });
 
-  B.push({ id: 'l-b9', title: 'Vietnam LNG Imports — nguồn thứ ba theo năm (GIIGNL, không phải số hải quan)', time: false, build() {
+  B.push({ id: 'l-b9', title: 'LNG nhập khẩu Việt Nam theo năm — nguồn thứ ba (GIIGNL, không phải số hải quan)', time: false, build() {
     const s = ser('lng_imports_thirdparty', 'lng_import_volume_giignl', 'vn_total', 'annual'); if (!s || !cnt(s.vals)) return null;
     return mk(s, { labels: lbls(s.keys, 'annual'), datasets: [{ label: 'LNG nhập khẩu (GIIGNL)', data: s.vals, type: 'bar', color: C.lng }], y: { title: s.unit }, legend: false, note: 'GIIGNL làm tròn 0,1 triệu tấn; series riêng, không cộng với số hải quan/mirror (Comtrade chưa có số Việt Nam từ 2024)' });
   } });
@@ -152,34 +152,34 @@
     if (rest.length) { const m = new Map(); p.keys.forEach(k => { let s = 0, any = false; rest.forEach(a => { const v = p.maps.get(a).get(k); if (num(v)) { s += v; any = true; } }); if (any) m.set(k, s); }); ds.push({ label: 'Nước khác', m: aggMap(m, f), color: C.base }); }
     return ds;
   };
-  C_.push({ id: 'l-c1', title: 'LNG Imports by Country (nước đối tác hải quan)', init: { freq: 'monthly' }, build(st) {
+  C_.push({ id: 'l-c1', title: 'LNG nhập khẩu theo quốc gia (đối tác hải quan)', init: { freq: 'monthly' }, build(st) {
     const p = partVol(); if (!p) return null; const f = ['monthly', 'quarterly', 'annual'].includes(st.freq) ? st.freq : 'monthly', ds = stackDs(p, a => aggMap(p.maps.get(a), f), f, 6);
     const all = new Set(); ds.forEach(d => d.m.forEach((v, k) => all.add(k))); const keys = D.axis([...all], f); if (!keys.length) return null; const w = win(keys);
     return { labels: lbls(w.keys, f), datasets: ds.map(d => ({ label: d.label, data: w.cut(D.align(d.m, keys)), type: 'bar', stack: 's', color: d.color })), stacked: true, y: { title: p.unit }, sources: p.src, meta: p.meta, unit: p.unit, controls: aggCtl, note: 'Quốc gia lấy động từ dữ liệu gốc; quý/năm chỉ khi đủ tháng' };
   } });
-  C_.push({ id: 'l-c2', title: 'LNG Import Origin Share', init: { freq: 'monthly' }, build(st) {
+  C_.push({ id: 'l-c2', title: 'Cơ cấu nước xuất xứ LNG nhập khẩu', init: { freq: 'monthly' }, build(st) {
     const p = partVol(); if (!p) return null; const f = ['monthly', 'quarterly', 'annual'].includes(st.freq) ? st.freq : 'monthly', ds = stackDs(p, a => aggMap(p.maps.get(a), f), f, 6);
     const all = new Set(); ds.forEach(d => d.m.forEach((v, k) => all.add(k))); const keys = D.axis([...all], f); if (!keys.length) return null; const w = win(keys);
     const tot = keys.map(k => ds.reduce((s, d) => s + (num(d.m.get(k)) ? d.m.get(k) : 0), 0));
     return { labels: lbls(w.keys, f), datasets: ds.map(d => ({ label: d.label, data: w.cut(keys.map((k, i) => (num(d.m.get(k)) && tot[i] > 0 ? d.m.get(k) / tot[i] * 100 : null))), type: 'bar', stack: 's', color: d.color })), stacked: true, y: { title: '% tổng nhập khẩu theo đối tác', pct: true, max: 100 }, sources: p.src, meta: p.meta, unit: '%', controls: aggCtl };
   } });
-  C_.push({ id: 'l-c3', title: 'LNG Supplier Heatmap', span: 'full', init: { mode: 'abs' }, build(st) {
+  C_.push({ id: 'l-c3', title: 'Bản đồ nhiệt nhà cung cấp LNG theo tháng', span: 'full', init: { mode: 'abs' }, build(st) {
     const p = partVol(); if (!p) return null; const w = win(p.keys), ks = w.keys.slice(-36); if (!ks.length) return null;
     const as = p.assets.slice(0, 10), tot = ks.map(k => p.assets.reduce((s, a) => s + (num(p.maps.get(a).get(k)) ? p.maps.get(a).get(k) : 0), 0)), sh = st.mode === 'share';
     const rows = as.map(a => ({ label: p.names.get(a), cells: ks.map((k, i) => { const v = p.maps.get(a).get(k); if (!num(v)) return null; return sh ? (tot[i] > 0 ? { v: v / tot[i] * 100, text: (v / tot[i] * 100).toFixed(0) + '%' } : null) : { v, text: fmt(v, v < 10 ? 1 : 0) }; }) }));
     return { custom: host => D.heatmap(host, { rows, cols: ks.map(k => D.label(k, 'monthly')), unit: sh ? '% tổng' : p.unit, scheme: 'amber' }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Nghìn tấn' }, { id: 'share', label: 'Tỷ trọng' }] }], sources: p.src, meta: p.meta, unit: sh ? '% tổng nhập khẩu' : p.unit, csvRows: [['Quốc gia', ...ks], ...rows.map(r => [r.label, ...r.cells.map(c => (c ? c.v : ''))])] };
   } });
-  C_.push({ id: 'l-c4', title: 'LNG Import Unit Value by Origin', build() {
+  C_.push({ id: 'l-c4', title: 'Đơn giá nhập khẩu LNG theo nước xuất xứ', build() {
     const p = partners('lng_uv'); if (!p) return null; const keep = p.assets.filter(a => p.maps.get(a).size >= 6); if (!keep.length) return null; const w = win(p.keys);
     return { labels: lbls(w.keys, 'monthly'), datasets: keep.map((a, i) => ({ label: p.names.get(a), data: w.cut(D.align(p.maps.get(a), p.keys)), color: colorOf(i), width: 2 })), y: { title: p.unit, zero: false }, sources: p.src, meta: p.meta, unit: p.unit, note: 'Ẩn đối tác có dưới 6 tháng số liệu' };
   } });
-  C_.push({ id: 'l-c5', title: 'LNG Supplier Concentration', build() {
+  C_.push({ id: 'l-c5', title: 'Mức tập trung nhà cung cấp LNG', build() {
     const p = partVol(); if (!p) return null; const th = [], t1 = [], t3 = [], hh = [];
     p.keys.forEach(k => { const vs = p.assets.map(a => p.maps.get(a).get(k)).filter(v => num(v) && v > 0).sort((a, b) => b - a), t = vs.reduce((a, b) => a + b, 0); if (!t) { t1.push(null); t3.push(null); hh.push(null); return; } t1.push(vs[0] / t * 100); t3.push(vs.slice(0, 3).reduce((a, b) => a + b, 0) / t * 100); hh.push(vs.reduce((s, v) => s + Math.pow(v / t * 100, 2), 0)); });
     if (cnt(t1) < 2) return null; const w = win(p.keys);
-    return { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Top 1 (%)', data: w.cut(t1), color: C.lng, width: 2 }, { label: 'Top 3 (%)', data: w.cut(t3), color: C.gas, width: 2 }, { label: 'HHI (0–10.000)', data: w.cut(hh), color: C.mtc, y: 'y2', dash: [5, 3], width: 2 }], y: { title: '% tổng', pct: true, max: 100 }, y2: { title: 'HHI' }, sources: p.src, meta: p.meta, unit: '% / HHI', note: 'Tính từ cơ cấu đối tác thực tế' };
+    return { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Nhà cung cấp lớn nhất (%)', data: w.cut(t1), color: C.lng, width: 2 }, { label: '3 nhà cung cấp lớn nhất (%)', data: w.cut(t3), color: C.gas, width: 2 }, { label: 'Chỉ số HHI (0–10.000)', data: w.cut(hh), color: C.mtc, y: 'y2', dash: [5, 3], width: 2 }], y: { title: '% tổng', pct: true, max: 100 }, y2: { title: 'HHI' }, sources: p.src, meta: p.meta, unit: '% / HHI', note: 'Tính từ cơ cấu đối tác thực tế' };
   } });
-  C_.push({ id: 'l-c6', title: 'LNG Trade Flow (quốc gia → Việt Nam)', span: 'full', time: false, init: {}, build(st) {
+  C_.push({ id: 'l-c6', title: 'Dòng thương mại LNG (quốc gia → Việt Nam)', span: 'full', time: false, init: {}, build(st) {
     const p = partVol(); if (!p) return null; const ys = yearsOf(p.keys).filter(y => p.assets.some(a => p.maps.get(a).has(y + '-01') || [...p.maps.get(a).keys()].some(k => k.startsWith(y))));
     const y = ys.includes(st.y) ? st.y : last(ys); st.y = y;
     const tots = p.assets.map(a => ({ a, v: [...p.maps.get(a).entries()].filter(([k]) => k.startsWith(y)).reduce((s, [, v]) => s + (num(v) ? v : 0), 0) })).filter(x => x.v > 0); if (!tots.length) return null;
@@ -199,16 +199,16 @@
     assets.sort((a, b) => maps.get(b).size - maps.get(a).size);
     return { assets, maps, names, keys: D.axis(rows.map(r => r.k), 'monthly'), list: rows, src: D.sources(rows), meta: D.meta(rows), best };
   }
-  D_.push({ id: 'l-d1', title: 'LNG Exports to Vietnam (mirror — số liệu phía đối tác, series riêng)', build() {
+  D_.push({ id: 'l-d1', title: 'Xuất khẩu LNG sang Việt Nam (mirror — số liệu phía đối tác, series riêng)', build() {
     const m = mirror(); if (!m) return null; const w = win(m.keys), as = m.assets.slice(0, 8);
     return { labels: lbls(w.keys, 'monthly'), datasets: as.map((a, i) => ({ label: m.names.get(a), data: w.cut(D.align(m.maps.get(a), m.keys)), type: 'bar', stack: 's', color: colorOf(i) })), stacked: true, y: { title: 'nghìn tấn' }, sources: m.src, meta: m.meta, unit: 'nghìn tấn', note: 'Không cộng vào nhập khẩu của Việt Nam' };
   } });
-  D_.push({ id: 'l-d2', title: 'US LNG Exports to Vietnam (EIA)', build() {
+  D_.push({ id: 'l-d2', title: 'Xuất khẩu LNG của Mỹ sang Việt Nam (EIA)', build() {
     const rows = D.obs({ ds: 'lng_mirror_exports', freq: 'monthly', where: r => r.src === 'eia' && num(r.v) }); if (rows.length < 2) return null;
     const l = D.oneUnit(rows), keys = D.axis(l.map(r => r.k), 'monthly'), map = D.toMap(l), w = win(keys), u = last(l).unit;
     return { labels: lbls(w.keys, 'monthly'), datasets: [{ label: 'Xuất khẩu LNG Mỹ → Việt Nam', data: w.cut(D.align(map, keys)), type: 'bar', color: C.gas }], y: { title: u }, legend: false, sources: D.sources(l), meta: D.meta(l), unit: u, note: 'Giữ nguyên đơn vị gốc EIA' };
   } });
-  D_.push({ id: 'l-d3', title: 'Import vs Mirror Export', init: {}, build(st) {
+  D_.push({ id: 'l-d3', title: 'Nhập khẩu (Việt Nam báo) so với xuất khẩu phía đối tác (mirror)', init: {}, build(st) {
     const m = mirror(), p = partVol(); if (!m || !p) return null;
     const pm = new Map(p.assets.map(a => [isoOf(a), a])), common = m.assets.filter(a => pm.has(isoOf(a))); if (!common.length) return null;
     const a = common.includes(st.p) ? st.p : common[0]; st.p = a; const imp = p.maps.get(pm.get(isoOf(a))), mir = m.maps.get(a);
@@ -224,22 +224,22 @@
   const evSrc = ev => D.sources(ev.map(e => e.r)), evMeta = ev => D.meta(ev.map(e => e.r));
   const monthsBetween = (a, b) => D.axis([a.slice(0, 7), b.slice(0, 7)], 'monthly');
   const monthEnd = k => { const [y, m] = k.split('-').map(Number); return Date.UTC(y, m, 0); };
-  const NOTE_E = 'Confirmed Receipts: chỉ các lô đã xác nhận công khai, chưa đầy đủ — không phải tổng nhập khẩu quốc gia';
+  const NOTE_E = 'Tiếp nhận đã xác nhận: chỉ các lô đã xác nhận công khai, chưa đầy đủ — không phải tổng nhập khẩu quốc gia';
   const E_ = [];
-  E_.push({ id: 'l-e1', title: 'Confirmed LNG Cargo Receipts (theo ngày giao nhận)', time: false, build() {
+  E_.push({ id: 'l-e1', title: 'Lô LNG tiếp nhận đã xác nhận (theo ngày giao nhận, chưa đầy đủ)', time: false, build() {
     const ev = receipts(); if (!ev.length) return null;
     return { labels: ev.map(e => e.d), datasets: [{ label: 'Khối lượng lô đã xác nhận', data: ev.map(e => e.kt), type: 'bar', color: C.lng, tip: ev.map(e => D.assetName(e.asset)) }], y: { title: 'nghìn tấn' }, legend: false, sources: evSrc(ev), meta: evMeta(ev), unit: 'nghìn tấn', note: NOTE_E };
   } });
-  const rolling = (id, days) => ({ id, title: 'Confirmed LNG Receipts Rolling ' + days + 'D', time: false, build() {
+  const rolling = (id, days) => ({ id, title: 'Tiếp nhận LNG đã xác nhận, tổng ' + days + ' ngày gần nhất (chưa đầy đủ)', time: false, build() {
     const ev = receipts(); if (ev.length < 3) return null; const ks = monthsBetween(ev[0].d, last(ev).d), t = ks.map(k => { const e = monthEnd(k); return ev.filter(x => Date.parse(x.d) <= e && Date.parse(x.d) > e - days * 864e5).reduce((s, x) => s + x.kt, 0); });
     return { labels: lbls(ks, 'monthly'), datasets: [{ label: 'Tổng ' + days + ' ngày tới cuối tháng', data: t, color: C.lng, width: 2.2, fill: true }], y: { title: 'nghìn tấn' }, legend: false, sources: evSrc(ev), meta: evMeta(ev), unit: 'nghìn tấn', note: NOTE_E };
   } });
   E_.push(rolling('l-e2', 30)); E_.push(rolling('l-e3', 90));
-  E_.push({ id: 'l-e4', title: 'Confirmed LNG Cargo Count (theo tháng)', time: false, build() {
+  E_.push({ id: 'l-e4', title: 'Số chuyến LNG tiếp nhận đã xác nhận (theo tháng, chưa đầy đủ)', time: false, build() {
     const ev = receipts(); if (!ev.length) return null; const ks = monthsBetween(ev[0].d, last(ev).d), c = ks.map(k => { const n = ev.filter(e => e.d.startsWith(k)).length; return n || null; });
     return { labels: lbls(ks, 'monthly'), datasets: [{ label: 'Số chuyến đã xác nhận', data: c, type: 'bar', color: C.lng }], y: { title: 'chuyến' }, legend: false, sources: evSrc(ev), meta: evMeta(ev), unit: 'chuyến', note: NOTE_E + '; tháng trống = chưa có lô xác nhận' };
   } });
-  E_.push({ id: 'l-e5', title: 'Confirmed LNG Receipts by Terminal', time: false, build() {
+  E_.push({ id: 'l-e5', title: 'Tiếp nhận LNG đã xác nhận theo kho cảng (chưa đầy đủ)', time: false, build() {
     const ev = receipts(), by = D.groupBy(ev, e => e.asset); if (by.size < 2) return null; const ks = monthsBetween(ev[0].d, last(ev).d);
     return { panels: [...by.entries()].map(([a, l], i) => ({ title: D.assetName(a) + ' · nghìn tấn', labels: lbls(ks, 'monthly'), datasets: [{ label: D.assetName(a), data: ks.map(k => { const s = l.filter(e => e.d.startsWith(k)); return s.length ? s.reduce((x, e) => x + e.kt, 0) : null; }), type: 'bar', color: colorOf(i) }], legend: false })), layout: 'grid', sources: evSrc(ev), meta: evMeta(ev), panelH: 170, note: NOTE_E };
   } });
@@ -247,12 +247,12 @@
   /* ================= F. Regas & supply ================= */
   const regas = () => D.obs({ ds: 'lng_regasified_volume' }).filter(r => num(r.v) && FQ.includes(r.freq));
   const F_ = [];
-  F_.push({ id: 'l-f1', title: 'LNG Regasified Volume', init: {}, build(st) {
+  F_.push({ id: 'l-f1', title: 'Sản lượng LNG tái hóa', init: {}, build(st) {
     const l = regas(), by = D.groupBy(l, r => r.asset + '|' + r.freq), ok = [...by.entries()].filter(([, v]) => v.length >= 2); if (!ok.length) return null;
     const [key, rows0] = ok.find(([k]) => k === st.k) || ok[0]; st.k = key; const [a, f] = key.split('|'), rows = D.oneUnit(rows0), keys = D.axis(rows.map(r => r.k), f), map = D.toMap(rows), w = win(keys);
     return { labels: lbls(w.keys, f), datasets: [{ label: 'LNG tái hóa (sendout)', data: w.cut(D.align(map, keys)), type: 'bar', color: C.lng }], y: { title: ul(last(rows).unit) }, legend: false, controls: ok.length > 1 ? [{ id: 'k', options: ok.map(([k]) => ({ id: k, label: D.assetName(k.split('|')[0]) + ' · ' + FN[k.split('|')[1]] })) }] : [], sources: D.sources(rows), meta: D.meta(rows), unit: ul(last(rows).unit), note: 'Sản lượng tái hóa thực tế, không suy từ lượng nhập khẩu' };
   } });
-  F_.push({ id: 'l-f2', title: 'LNG Import vs Receipts vs Regasification', build() {
+  F_.push({ id: 'l-f2', title: 'LNG nhập khẩu, tiếp nhận và tái hóa (ba chỉ tiêu riêng)', build() {
     const imp = world('lng_vol'), rg = D.groupBy(regas().filter(r => r.freq === 'monthly'), r => r.asset), ev = receipts(), panels = [], srcs = [];
     const ks0 = [];
     if (imp && cnt(imp.vals) >= 2) { ks0.push(...imp.keys); }
@@ -260,18 +260,18 @@
     if (ev.length >= 2) ks0.push(...ev.map(e => e.d.slice(0, 7)));
     if (!ks0.length) return null; const keys = D.axis(ks0, 'monthly'), w = win(keys), lab = lbls(w.keys, 'monthly');
     if (imp && cnt(imp.vals) >= 2) { panels.push({ title: 'Nhập khẩu hải quan · ' + imp.unit, labels: lab, datasets: [{ label: 'Nhập khẩu', data: w.cut(D.align(imp.map, keys)), type: 'bar', color: C.lng }], legend: false }); srcs.push(...imp.list); }
-    if (ev.length >= 2) { const mm = new Map(); ev.forEach(e => { const k = e.d.slice(0, 7); mm.set(k, (mm.get(k) || 0) + e.kt); }); panels.push({ title: 'Tiếp nhận đã xác nhận (một phần) · nghìn tấn', labels: lab, datasets: [{ label: 'Confirmed Receipts', data: w.cut(D.align(mm, keys)), type: 'bar', color: C.gas }], legend: false }); srcs.push(...ev.map(e => e.r)); }
+    if (ev.length >= 2) { const mm = new Map(); ev.forEach(e => { const k = e.d.slice(0, 7); mm.set(k, (mm.get(k) || 0) + e.kt); }); panels.push({ title: 'Tiếp nhận đã xác nhận (một phần) · nghìn tấn', labels: lab, datasets: [{ label: 'Tiếp nhận đã xác nhận', data: w.cut(D.align(mm, keys)), type: 'bar', color: C.gas }], legend: false }); srcs.push(...ev.map(e => e.r)); }
     if (rgl) { const rows = D.oneUnit(rgl); panels.push({ title: 'Tái hóa · ' + ul(last(rows).unit), labels: lab, datasets: [{ label: 'Tái hóa', data: w.cut(D.align(D.toMap(rows), keys)), type: 'bar', color: C.cl }], legend: false }); srcs.push(...rows); }
     if (panels.length < 2) return null;
     return { panels, layout: 'col', group: 'lngf2', panelH: 160, sources: D.sources(srcs), meta: D.meta(srcs), note: 'Mỗi chỉ tiêu một trục riêng; không quy đổi, không suy ra lẫn nhau' };
   } });
   const thr = () => D.obs({ ds: 'lng_terminal_throughput' }).filter(r => num(r.v) && FQ.includes(r.freq));
-  F_.push({ id: 'l-f3', title: 'LNG Terminal Throughput', build() {
+  F_.push({ id: 'l-f3', title: 'Công suất thực tế qua kho cảng LNG (throughput)', build() {
     const l = thr(); if (!l.length) return null; const by = D.groupBy(l, r => r.asset + '|' + r.metric), ps = [];
     by.forEach((rows0, key) => { const rows = D.oneUnit(rows0), f = FQ.find(q => rows.some(r => r.freq === q)), rr = rows.filter(r => r.freq === f); if (rr.length < 2) return; const keys = D.axis(rr.map(r => r.k), f), w = win(keys); ps.push({ title: D.assetName(key.split('|')[0]) + ' · ' + key.split('|')[1].replace(/_/g, ' ') + ' · ' + ul(last(rr).unit), labels: lbls(w.keys, f), datasets: [{ label: key, data: w.cut(D.align(D.toMap(rr), keys)), type: 'bar', color: C.lng }], legend: false }); });
     return ps.length ? { panels: ps, layout: 'grid', panelH: 170, sources: D.sources(l), meta: D.meta(l), note: 'Throughput nhập kho và sendout là hai chỉ tiêu riêng' } : null;
   } });
-  F_.push({ id: 'l-f4', title: 'LNG Terminal Utilization', build() {
+  F_.push({ id: 'l-f4', title: 'Hệ số sử dụng kho cảng LNG', build() {
     const t = thr().filter(r => r.freq === 'annual' && toKt(r.unit) && !/sendout|regas/i.test(r.metric)), cap = D.obs({ ds: 'lng_terminal_capacity', metric: 'design_throughput_mtpa', exact: true }).filter(r => num(r.v)); if (t.length < 1 || !cap.length) return null;
     const by = D.groupBy(t, r => r.asset), ps = [];
     by.forEach((rows, a) => { const c = cap.filter(x => x.asset === a); if (!c.length) return; rows.forEach(r => { const cc = last(c.filter(x => x.end <= r.end)); if (cc) ps.push({ k: r.k, a, u: r.v * toKt(r.unit) / 1000 / cc.v * 100, r }); }); });
@@ -280,7 +280,7 @@
   } });
   const MSN = { construction_start: 'Khởi công', first_lng_cargo: 'Lô LNG đầu tiên', inauguration: 'Khánh thành', regas_upgrade_7_7: 'Nâng tái hóa 7,7 triệu Sm³/ngày', regas_upgrade_288tph: 'Nâng tái hóa 288 t/giờ', phase2_3mtpa: 'Giai đoạn 2 · 3 Mt/năm', detail_plan_approved: 'Duyệt quy hoạch chi tiết' };
   const msKey = r => String((r.raw && (r.raw.milestone_type || r.raw.metric_id)) || r.metric).replace(/^milestone:/, '');
-  F_.push({ id: 'l-f5', title: 'LNG Terminal Capacity Expansion', span: 'full', time: false, build() {
+  F_.push({ id: 'l-f5', title: 'Mở rộng công suất kho cảng LNG', span: 'full', time: false, build() {
     const ms = D.obs({ ds: 'lng_terminal_project_milestones', status: 'any' }), cap = D.obs({ ds: 'lng_terminal_capacity', metric: 'design_throughput_mtpa', exact: true, status: 'any' }).filter(r => num(r.v));
     if (!ms.length && !cap.length) return null;
     const items = r => ({ date: r.end, label: (MSN[msKey(r)] || msKey(r).replace(/_/g, ' ')), short: (MSN[msKey(r)] || msKey(r)).slice(0, 18), done: r.raw && r.raw.completed != null ? !!r.raw.completed : r.status !== 'planned milestone' });
@@ -289,7 +289,7 @@
     cap.forEach(r => { if (!byA.has(r.asset)) byA.set(r.asset, []); const pl = r.status === 'planned capacity'; byA.get(r.asset).push({ date: r.end, label: (pl ? 'Công suất kế hoạch ' : 'Công suất thiết kế ') + r.v + ' Mt/năm', short: r.v + ' Mt/năm', done: !pl }); });
     const rows = [...byA.entries()].map(([a, it]) => ({ label: D.assetName(a), sub: (D.assets()[a] || {}).operator || '', first: it.map(i => i.date).sort()[0], items: it.sort((x, y) => (x.date < y.date ? -1 : 1)) })).sort((a, b) => (a.first < b.first ? -1 : 1));
     const all = [...ms, ...cap];
-    return { custom: host => D.gantt(host, { rows }), sources: D.sources(all), meta: D.meta(all), unit: '◆ đặc = đã hoàn thành / hiện hữu · ◇ rỗng = kế hoạch công bố', csvRows: [['Terminal', 'Mốc', 'Ngày', 'Trạng thái'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.date, i.done ? 'Đã hoàn thành' : 'Kế hoạch']))] };
+    return { custom: host => D.gantt(host, { rows }), sources: D.sources(all), meta: D.meta(all), unit: '◆ đặc = đã hoàn thành / hiện hữu · ◇ rỗng = kế hoạch công bố', csvRows: [['Kho cảng', 'Mốc', 'Ngày', 'Trạng thái'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.date, i.done ? 'Đã hoàn thành' : 'Kế hoạch']))] };
   } });
 
   /* ================= G. LNG bù đắp khí nội địa ================= */
@@ -306,29 +306,29 @@
   }
   const G_ = [];
   const gm = (s, extra) => ({ sources: D.sources(s.all), meta: D.meta(s.all), unit: s.unit, ...extra });
-  G_.push({ id: 'l-g1', title: 'Domestic Gas vs Regasified LNG', build(st) {
+  G_.push({ id: 'l-g1', title: 'Khí nội địa và LNG tái hóa cung cấp', build(st) {
     const s = gset(st); if (!s) return null; const w = win(s.keys);
     return gm(s, { labels: lbls(w.keys, s.f), datasets: [{ label: 'Khí nội địa cung cấp', data: w.cut(s.dv), type: 'bar', stack: 's', color: C.gas }, { label: 'LNG tái hóa cung cấp', data: w.cut(s.gv), type: 'bar', stack: 's', color: C.lng }], stacked: true, y: { title: s.unit } });
   } });
-  G_.push({ id: 'l-g2', title: 'Total Gas Supplied', build(st) {
+  G_.push({ id: 'l-g2', title: 'Tổng khí cung cấp', build(st) {
     const s = gset(st); if (!s || !s.tv) return null; const w = win(s.keys), yy = D.yoy(s.tv, s.lag);
-    return gm(s, { labels: lbls(w.keys, s.f), datasets: [{ label: 'Tổng khí cung cấp (công bố)', data: w.cut(s.tv), type: 'bar', color: C.gas }, { label: 'YoY %', data: w.cut(yy), color: C.lng, y: 'y2', width: 2 }], y: { title: s.unit }, y2: { title: '% YoY', pct: true } });
+    return gm(s, { labels: lbls(w.keys, s.f), datasets: [{ label: 'Tổng khí cung cấp (công bố)', data: w.cut(s.tv), type: 'bar', color: C.gas }, { label: 'So cùng kỳ (%)', data: w.cut(yy), color: C.lng, y: 'y2', width: 2 }], y: { title: s.unit }, y2: { title: '% so cùng kỳ', pct: true } });
   } });
-  G_.push({ id: 'l-g3', title: 'LNG Share of Gas Supply', build(st) {
+  G_.push({ id: 'l-g3', title: 'Tỷ trọng LNG trong tổng khí cung cấp', build(st) {
     const l = D.obs({ ds: 'gas_supply_derived_metrics', metric: 'lng_share_of_gas_supplied_pct', exact: true }).filter(r => num(r.v) && FQ.includes(r.freq)), rows = D.oneUnit(l); if (rows.length < 2) return null;
     const f = FQ.find(q => rows.some(r => r.freq === q)), rr = rows.filter(r => r.freq === f), keys = D.axis(rr.map(r => r.k), f), w = win(keys);
     return { labels: lbls(w.keys, f), datasets: [{ label: 'LNG tái hóa / tổng khí cung cấp', data: w.cut(D.align(D.toMap(rr), keys)), color: C.lng, fill: true, width: 2 }], y: { title: '%', pct: true, min: 0 }, legend: false, sources: D.sources(rr), meta: D.meta(rr), unit: '%', note: 'Tử số là LNG tái hóa, không phải LNG nhập khẩu' };
   } });
-  G_.push({ id: 'l-g4', title: 'Domestic Gas Decline vs LNG Addition (YoY)', build(st) {
+  G_.push({ id: 'l-g4', title: 'Khí nội địa suy giảm so với LNG tăng thêm (so cùng kỳ)', build(st) {
     const s = gset(st); if (!s) return null; const w = win(s.keys), a = D.chg(s.dv, s.lag), b = D.chg(s.gv, s.lag); if (!a.some(num)) return null;
     return gm(s, { labels: lbls(w.keys, s.f), datasets: [{ label: 'Δ khí nội địa YoY', data: w.cut(a), type: 'bar', color: C.gas }, { label: 'Δ LNG tái hóa YoY', data: w.cut(b), type: 'bar', color: C.lng }], y: { title: s.unit }, ref: [{ y: 0, color: C.base }] });
   } });
-  G_.push({ id: 'l-g5', title: 'LNG Replacement Ratio', build() {
+  G_.push({ id: 'l-g5', title: 'Tỷ lệ LNG bù đắp khí nội địa suy giảm', build() {
     const l = D.obs({ ds: 'lng_replacement_metrics', where: r => /ratio/i.test(r.metric) && num(r.v) && FQ.includes(r.freq) }), rows = D.oneUnit(l); if (rows.length < 2) return null;
     const f = FQ.find(q => rows.some(r => r.freq === q)), rr = rows.filter(r => r.freq === f), keys = D.axis(rr.map(r => r.k), f), w = win(keys);
     return { labels: lbls(w.keys, f), datasets: [{ label: 'LNG tái hóa tăng thêm / |khí nội địa suy giảm|', data: w.cut(D.align(D.toMap(rr), keys)), color: C.lng, width: 2.2, point: true }], y: { title: '%', pct: true }, ref: [{ y: 100, label: '100%', color: C.base }], legend: false, sources: D.sources(rr), meta: D.meta(rr), unit: '%', note: 'Chỉ tính khi khí nội địa suy giảm, cùng phạm vi và kỳ' };
   } });
-  G_.push({ id: 'l-g6', title: 'Gas Supply YoY Waterfall', time: false, build(st) {
+  G_.push({ id: 'l-g6', title: 'Cầu nối tổng khí cung cấp so cùng kỳ', time: false, build(st) {
     const s = gset(st); if (!s || !s.tv) return null; const n = s.keys.length - 1, i = n - s.lag; if (i < 0) return null;
     const v = j => [s.tv[j], s.dv[j], s.gv[j]]; const [t1, d1, g1] = v(n), [t0, d0, g0] = v(i); if (![t1, d1, g1, t0, d0, g0].every(num)) return null;
     const steps = [{ label: 'Tổng kỳ trước', v: t0, total: true, color: C.base }, { label: 'Δ khí nội địa', v: d1 - d0 }, { label: 'Δ LNG tái hóa', v: g1 - g0 }, { label: 'Thành phần khác', v: t1 - t0 - (d1 - d0) - (g1 - g0) }, { label: 'Tổng kỳ này', v: t1, total: true, color: C.gas }];
@@ -340,7 +340,7 @@
     mount(root) {
       root.innerHTML = ''; root.append(D.h('div', 'gas-sec-h', 'Tổng quan · KPI'));
       const kp = D.h('div', 'gas-kpi-wrap'); root.append(kp);
-      const sections = [['B · LNG Import Tracker (hải quan · HS 271111)', B], ['C · LNG Import Origin', C_], ['D · LNG Mirror Trade (phía đối tác)', D_], ['E · LNG Physical Receipt — Confirmed Receipts', E_], ['F · LNG Regasification & Supply', F_], ['G · LNG bù đắp nguồn khí nội địa', G_]].map(([t, defs]) => { const sec = D.section(t, defs); root.append(sec); return sec; });
+      const sections = [['B · Theo dõi LNG nhập khẩu (hải quan · HS 271111)', B], ['C · Nước xuất xứ LNG nhập khẩu', C_], ['D · Thương mại đối chiếu LNG (mirror, phía đối tác)', D_], ['E · Tiếp nhận LNG thực tế — đã xác nhận (chưa đầy đủ)', E_], ['F · LNG tái hóa và cung cấp', F_], ['G · LNG bù đắp nguồn khí nội địa', G_]].map(([t, defs]) => { const sec = D.section(t, defs); root.append(sec); return sec; });
       const render = () => { kp.innerHTML = ''; kp.append(kpis()); };
       render(); sections.forEach(s => s.cards.forEach(c => c.refresh()));
       D.onRange(render);
