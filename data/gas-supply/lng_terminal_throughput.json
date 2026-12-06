@@ -1,0 +1,6 @@
+{
+ "dataset": "lng_terminal_throughput",
+ "generated_at": "2026-12-06T11:57:07Z",
+ "observations": [],
+ "notes": "Không có throughput/sendout từng terminal công bố theo kỳ (chỉ có công suất và lô tiếp nhận). Dataset để trống có chủ đích; chart F3/F4 phải ẩn. Khi có dữ liệu phải phân biệt throughput nhập kho (receipt) với sendout (tái hóa)."
+}

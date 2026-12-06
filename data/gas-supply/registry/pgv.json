@@ -1,0 +1,242 @@
+{
+ "source_id": "pgv_investor_bulletin",
+ "source_name": "EVNGENCO3 (PGV) – Bản tin nhà đầu tư",
+ "source_url": "https://www.genco3.com/quan-he-nha-dau-tu/ban-tin-nha-dau-tu.html",
+ "datasets": [
+  "regional_gas_availability",
+  "regional_gas_deliveries"
+ ],
+ "expected_frequency": "monthly",
+ "historical_start_date": "2020-07-01",
+ "latest_observation_date": "2026-10-31",
+ "last_successful_retrieval": "2026-12-06T12:02:21Z",
+ "typical_publication_lag_days": {
+  "median": 22,
+  "min": 14,
+  "max": 144,
+  "note": "tính từ ngày trong đường dẫn file tới cuối kỳ"
+ },
+ "coverage": {
+  "observations": 280,
+  "availability_months": 53,
+  "months": [
+   "2021-01",
+   "2021-02",
+   "2021-03",
+   "2022-02",
+   "2022-03",
+   "2022-04",
+   "2022-05",
+   "2022-06",
+   "2022-07",
+   "2022-08",
+   "2022-09",
+   "2022-10",
+   "2022-11",
+   "2022-12",
+   "2023-01",
+   "2023-02",
+   "2023-03",
+   "2023-04",
+   "2023-05",
+   "2023-06",
+   "2023-07",
+   "2023-08",
+   "2023-09",
+   "2023-10",
+   "2023-11",
+   "2023-12",
+   "2024-04",
+   "2024-06",
+   "2024-07",
+   "2024-08",
+   "2024-09",
+   "2024-10",
+   "2024-11",
+   "2025-02",
+   "2025-03",
+   "2025-04",
+   "2025-05",
+   "2025-06",
+   "2025-07",
+   "2025-08",
+   "2025-09",
+   "2025-10",
+   "2025-11",
+   "2026-01",
+   "2026-02",
+   "2026-03",
+   "2026-04",
+   "2026-05",
+   "2026-06",
+   "2026-07",
+   "2026-08",
+   "2026-09",
+   "2026-10"
+  ]
+ },
+ "access_method": "HTTP công khai (PDF); bán tự động: parse bằng PyMuPDF find_tables + regex theo 3 định dạng bản tin",
+ "license_status": "công bố công khai trên trang IR của PGV; chỉ dùng số liệu, không sao chép nội dung",
+ "skipped_files": [
+  {
+   "file": "data_files_20240417_638489610342749588_0.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "data_files_20260504_639134907794556043_0.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "data_files_20260618_639173887851279048_0.pdf",
+   "reason": "PDF ảnh/không có text"
+  },
+  {
+   "file": "data_files_20260618_639173889889285818_0.pdf",
+   "reason": "PDF ảnh/không có text"
+  },
+  {
+   "file": "data_files_20260624_639179085290317446_0.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "data_files_20260727_639207632495161617_0.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "data_files_20260730_639210251041812398_0.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "data_files_20260925_639259517871530254_0.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "data_files_20261031_639290439396298226_0.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "data_files_20261031_639290440255717920_0.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_05_14_bản-tin-nhà-đầu-tư-t4-2019.pdf",
+   "reason": "kỳ (2019, 4): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_06_12_bản-tin-nhà-đầu-tư-t5-2019.pdf",
+   "reason": "kỳ (2019, 5): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_07_16_bản-tin-nhà-đầu-tư-t6-2019.pdf",
+   "reason": "kỳ (2019, 6): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_08_12_bản-tin-nhà-đầu-tư-t7-2019.pdf",
+   "reason": "kỳ (2019, 7): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_09_06_bản-tin-nhà-đầu-tư-t8-2019.pdf",
+   "reason": "kỳ (2019, 8): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_11_12_bản-tin-nhà-đầu-tư-t10-2019.pdf",
+   "reason": "kỳ (2019, 10): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2019_12_12_bản-tin-nhà-đầu-tư-t11-2019.pdf",
+   "reason": "kỳ (2019, 11): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_2020_01_13_bản-tin-nhà-đầu-tư-t12-2019.pdf",
+   "reason": "kỳ (2019, 12): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_BCTN_EVNGENCO 3 2018.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_bản-tin-nhà-đầu-tư-9-tháng-năm-2019.pdf",
+   "reason": "tài liệu dài (BCTN/BCTC), xử lý riêng"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_bản-tin-nhà-đầu-tư-tháng-3-2019-(r3-cap-nhat-bctc-q1).pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2019_investor-bulletins-nov-2019.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_02_11_bản-tin-nhà-đầu-tư-t01-2020.pdf",
+   "reason": "kỳ (2020, 1): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_03_11_bản-tin-nhà-đầu-tư-t2-2020.pdf",
+   "reason": "kỳ (2020, 2): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_04_14_bản-tin-nhà-đầu-tư-t3-2020.pdf",
+   "reason": "kỳ (2020, 3): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_05_12_bản-tin-nhà-đầu-tư-t4-2020-(1).pdf",
+   "reason": "kỳ (2020, 4): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_06_04_bản-tin-nhà-đầu-tư-t5-2020.pdf",
+   "reason": "kỳ (2020, 5): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_07_03_bản-tin-nhà-đầu-tư-t6-2020.pdf",
+   "reason": "kỳ (2020, 6): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_08_06_bản-tin-nhà-đầu-tư-6t-2020.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_11_11_bản-tin-nhà-đầu-tư-9t-2020.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2020_12_09_bản-tin-nhà-đầu-tư-t11-2020.pdf",
+   "reason": "kỳ (2020, 11): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_2021_01_12_bản-tin-nhà-đầu-tư-12t-2020.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2020_investor-bulletin-of-2020-(edit).pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_2021_2021-2-8-thu-chuc-tet-tan-suu-2021---quy-co-dong.pdf",
+   "reason": "PDF ảnh/không có text"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t02-2019.pdf",
+   "reason": "kỳ (2019, 2): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t10-2018.pdf",
+   "reason": "kỳ (2018, 10): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t11-2018.pdf",
+   "reason": "kỳ (2018, 11): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_bản-tin-nhà-đầu-tư-t8-2018.pdf",
+   "reason": "kỳ (2018, 8): không có số khí"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_pgv---ban-tin-ndt-quy-3---2018.pdf",
+   "reason": "không xác định kỳ bản tin"
+  },
+  {
+   "file": "Data_Sites_1_media_ban-tin-nha-dau-tu_pgv---ban-tin-ndt-thang-12---2018.pdf",
+   "reason": "không xác định kỳ bản tin"
+  }
+ ]
+}

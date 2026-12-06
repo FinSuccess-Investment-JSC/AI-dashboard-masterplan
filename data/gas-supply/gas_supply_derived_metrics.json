@@ -1,0 +1,36 @@
+{
+ "dataset": "gas_supply_derived_metrics",
+ "generated_at": "2026-12-06T11:57:08Z",
+ "observations": [
+  {
+   "series_id": "lng_share_se_region",
+   "asset_id": "se_region",
+   "metric_id": "lng_share_of_gas_supplied_pct",
+   "observation_date": "2025-05-31",
+   "period_start": "2025-01-01",
+   "period_end": "2025-05-31",
+   "original_fiscal_period": null,
+   "frequency": "ytd",
+   "value": 12.5104,
+   "original_value": 12.5104,
+   "unit": "%",
+   "original_unit": "%",
+   "measurement_basis": "regasified_lng / total_region_gas_consumption_incl_lng",
+   "scope": "Đông Nam Bộ (PV GAS báo cáo Bộ Công Thương)",
+   "data_status": "Derived from reported data",
+   "source_id": "derived",
+   "source_url": "https://znews.vn/pv-gas-kien-nghi-uu-tien-khi-noi-dia-thuc-day-tieu-thu-lng-tai-hoa-post1564439.html",
+   "source_document": "znews.vn 28/06/2025 (PV GAS làm việc với Bộ Công Thương)",
+   "source_page": null,
+   "publication_date": "2025-06-28",
+   "retrieved_at": "2026-12-06",
+   "revision_id": "r1",
+   "formula": "LNG share = LNG tái hóa / tổng khí tiêu thụ khu vực (gồm LNG) x 100",
+   "inputs": {
+    "regasified_mm3sm3": 150,
+    "total_mm3sm3": 1199
+   }
+  }
+ ],
+ "notes": "LNG share chỉ tính khi tử và mẫu cùng báo cáo, khu vực và kỳ. Tổng khí cung cấp công bố/waterfall (G6) chưa dựng được: chưa có cặp YoY cùng phạm vi cho LNG tái hóa và khí nội địa."
+}

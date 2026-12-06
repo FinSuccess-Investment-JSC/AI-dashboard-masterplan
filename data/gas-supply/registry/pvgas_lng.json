@@ -1,0 +1,15 @@
+{
+ "source_id": "pvgas_press",
+ "source_name": "PV GAS / Petrovietnam thông cáo (qua báo chí, bản gốc lưu tại data/raw/gas-supply/pvgas-lng/)",
+ "source_url": "https://www.pvgas.com.vn/",
+ "datasets": ["lng_confirmed_receipts", "lng_regasified_volume", "lng_terminal_throughput", "lng_terminal_capacity", "lng_terminal_project_milestones", "gas_supply_derived_metrics", "lng_replacement_metrics", "lng_trade_derived_metrics"],
+ "expected_frequency": "event (lô LNG), quarterly/annual (tái hóa, nếu công bố)",
+ "historical_start_date": "2023-07-10",
+ "latest_observation_date": "2026-06-07",
+ "last_successful_retrieval": "2026-12-06",
+ "typical_publication_lag": "0-4 ngày với lô LNG (thông cáo ngay sau cập cảng); 1-2 tháng với số lũy kế",
+ "coverage": "Lô: 5 lô xác nhận (2023-07, 2026-03, 2026-04 x2, 2026-06) + 3 số tổng hợp PV GAS. Tái hóa: 1 điểm (5T/2025). Throughput terminal: không có. Công suất/mốc: Thị Vải đầy đủ, Vũng Áng 1 mốc.",
+ "access_method": "WebSearch + tải HTML bài báo/thông cáo; WiData news_feed để phát hiện bài mới. pvgas.com.vn chặn tải trực tiếp (HTTP lỗi) nên dùng bản đăng lại.",
+ "update_mode": "semi-automatic (danh sách EVENTS curated trong scripts/gas_supply/lng_receipts.py; daily check PV GAS LNG receipt)",
+ "license_status": "Thông tin công bố công khai; trích số liệu, dẫn nguồn"
+}

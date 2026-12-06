@@ -1,0 +1,26 @@
+{
+ "registry_file": "pvgas",
+ "source_id": "pvgas_ktn_via_press",
+ "source_name": "PV GAS – Chi nhánh Khí Tây Nam Bộ (qua báo chí)",
+ "source_url": "https://www.pvgas.com.vn/",
+ "datasets": [
+  "domestic_gas_landed",
+  "regional_gas_deliveries"
+ ],
+ "expected_frequency": "không định kỳ (báo cáo/hội nghị)",
+ "historical_start_date": "2026-01-01",
+ "latest_observation_date": "2026-06-30",
+ "typical_publication_lag_days": {
+  "H1-2026": "báo 10/06/2026, trước hết kỳ (số ước)"
+ },
+ "coverage": {
+  "observations": 2,
+  "note": "một điểm bán niên; chưa có chuỗi tháng/quý"
+ },
+ "access_method": "pvgas.com.vn trả 403 (Cloudflare) cho client tự động – không vượt chặn; nhập tay từ báo chí trích báo cáo gốc",
+ "license_status": "số liệu công bố công khai, nguồn thứ cấp",
+ "leads_unverified": [
+  "PV GAS 2025: cung cấp >6,2 tỷ m3 khí khô + LNG tái hóa (gộp hai loại, không dùng cho series khí khô)"
+ ],
+ "last_successful_retrieval": "2026-12-06T12:02:20Z"
+}

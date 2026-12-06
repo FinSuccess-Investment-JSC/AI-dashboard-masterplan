@@ -1,0 +1,75 @@
+{
+ "dataset": "gas_project_capacity",
+ "generated_at": "2026-12-06T11:53:24+00:00",
+ "projects": [
+  {
+   "project_id": "block_b_o_mon",
+   "name": "Lô B – Ô Môn",
+   "asset_id": "pipeline_block_b_o_mon"
+  },
+  {
+   "project_id": "ca_voi_xanh",
+   "name": "Cá Voi Xanh",
+   "asset_id": null,
+   "source_url": "https://gem.wiki/Ca_Voi_Xanh_Gas_Field_(Vietnam)",
+   "milestones_status": "Chưa xác minh được mốc/ngày chính thức (không xác nhận FID); không tạo mốc"
+  },
+  {
+   "project_id": "su_tu_trang_2b",
+   "name": "Sư Tử Trắng giai đoạn 2B",
+   "asset_id": "field_su_tu_trang"
+  },
+  {
+   "project_id": "kinh_ngu_trang_nam",
+   "name": "Kình Ngư Trắng – Kình Ngư Trắng Nam",
+   "asset_id": null,
+   "source_url": "https://daibieunhandan.vn/pvep-ptag.html",
+   "milestones_status": "Chỉ thấy tin dòng DẦU đầu tiên (Vietsovpetro); chưa có mốc khí; không tạo mốc"
+  }
+ ],
+ "observations": [
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "metric_id": "pipeline_design_capacity",
+   "value": 18.3,
+   "unit": "triệu m³/ngày",
+   "original_unit": "million cubic meters per day",
+   "data_status": "Planned capacity",
+   "target_year": null,
+   "source_url": "https://theinvestor.vn/vietnam-targets-fair-prices-for-gas-fired-power-prepares-first-gas-from-block-b-in-2026-d12981.html",
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "note": "Công suất thiết kế đường ống, không phải sản lượng thực tế; không quy đổi sang Sm³"
+  },
+  {
+   "project_id": "block_b_o_mon",
+   "asset_id": "pipeline_block_b_o_mon",
+   "metric_id": "gsa_plateau_volume",
+   "value": 5.06,
+   "unit": "tỷ m³/năm",
+   "original_unit": "billion m3 per year",
+   "data_status": "Planned capacity",
+   "target_year": null,
+   "source_url": "https://nguoiquansat.vn/sieu-du-an-12-ty-usd-ngoai-khoi-viet-nam-bat-dau-hang-muc-quan-trong-huong-toi-5-06-ty-m3-khi-moi-nam-298080.html",
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "note": "Khối lượng cam kết GSA giai đoạn ổn định; không phải sản lượng"
+  },
+  {
+   "project_id": "su_tu_trang_2b",
+   "asset_id": "field_su_tu_trang",
+   "metric_id": "planned_gas_supply",
+   "value": 1.2,
+   "unit": "tỷ m³/năm",
+   "original_unit": "tỷ m³/năm",
+   "data_status": "Planned capacity",
+   "target_year": 2027,
+   "source_url": "https://nguoiquansat.vn/viet-nam-sap-mo-van-khi-ngoai-khoi-cach-dat-lien-120km-bo-sung-1-2-ty-m3-nam-cho-nen-kinh-te-298963.html",
+   "retrieved_at": "2026-12-06T11:53:24+00:00",
+   "note": "Dự kiến từ 2027 theo báo chí; chưa có số thực hiện công bố"
+  }
+ ],
+ "notes": [
+  "Planned capacity tách khỏi sản lượng thực hiện.",
+  "Sản lượng thực hiện mỏ mới (G4) chỉ nạp khi có số công bố; hiện chưa có."
+ ]
+}

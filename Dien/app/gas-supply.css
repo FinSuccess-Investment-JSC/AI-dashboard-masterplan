@@ -1,0 +1,71 @@
+/* Tab Nguồn cung khí — theo FinSuccess theme; màu: khí nội địa xanh dương, LNG amber. */
+#pane-mtgas{--g-ink:#334155;--g-mut:#64748B;--g-line:#E3E8F0;--g-card:#fff;--g-pos:#2E9E6B;--g-neg:#C62828;--g-blue:#2938A8;--g-navy:#1D2678}
+:root[data-theme=dark] #pane-mtgas{--g-ink:#C9CEE6;--g-mut:#98A0C4;--g-line:rgba(255,255,255,.12);--g-card:#161616;--g-blue:#8997D6;--g-navy:#B3BDE8}
+#pane-mtgas [hidden]{display:none!important}
+#pane-mtgas .gas-wrap{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+#pane-mtgas .gas-subtabs{margin:0}
+.gas-timebar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:600 12px Inter,sans-serif;color:var(--g-mut,#64748B)}
+.gas-timebar button,.gas-opt{font:500 12px Inter,sans-serif;border:1px solid var(--g-line,#E3E8F0);background:var(--g-card,#fff);color:var(--g-ink,#334155);border-radius:8px;padding:4px 10px;cursor:pointer}
+.gas-timebar button.on,.gas-opt.on{background:#DDF3F4;color:#111;font-weight:700;border-color:#59C5C8}
+:root[data-theme=dark] .gas-timebar button.on,:root[data-theme=dark] .gas-opt.on{background:#1D3B3E;color:#fff}
+.gas-opt:disabled{opacity:.4;cursor:not-allowed}
+.gas-tb-c input{font:500 12px Inter,sans-serif;border:1px solid var(--g-line,#E3E8F0);border-radius:6px;padding:3px 6px;background:var(--g-card,#fff);color:var(--g-ink,#334155)}
+.gas-sec{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.gas-sec-h{margin:6px 0 0;font:700 15px Inter,sans-serif;color:var(--g-navy);letter-spacing:.01em;border-left:3px solid #59C5C8;padding-left:9px}
+.gas-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.gas-kpi{background:var(--g-card);border:1px solid var(--g-line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0;box-shadow:0 1px 2px rgba(16,24,64,.04)}
+.gas-kpi.na{opacity:.6}
+.gas-kpi-l{font:600 12px Inter,sans-serif;color:var(--g-mut);line-height:1.3;min-height:31px}
+.gas-kpi-v{font:800 26px Inter,sans-serif;color:var(--g-navy);font-variant-numeric:tabular-nums;line-height:1.15}
+.gas-kpi-v small{font:600 12px Inter,sans-serif;color:var(--g-mut);margin-left:5px}
+.gas-kpi-p{font:500 11px Inter,sans-serif;color:var(--g-mut)}
+.gas-kpi-d{display:flex;gap:10px;font:700 12px Inter,sans-serif;min-height:16px}
+.gas-kpi-d .up{color:var(--g-pos)}.gas-kpi-d .dn{color:var(--g-neg)}.gas-kpi-d .muted{color:var(--g-mut);font-weight:500}
+.gas-kpi-s{height:26px}.gas-spark{width:100%;height:26px;display:block}
+.gas-kpi-src{font:500 10.5px Inter,sans-serif;color:var(--g-mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gas-kpi-src a{color:inherit}
+.gas-grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gas-card{background:var(--g-card);border:1px solid var(--g-line);border-radius:16px;padding:12px 14px 10px;box-shadow:0 1px 2px rgba(16,24,64,.04),0 4px 16px rgba(16,24,64,.05);display:flex;flex-direction:column;gap:8px;min-width:0}
+.gas-card.full{grid-column:1/-1}
+.gas-card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.gas-card-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.gas-card-h h3{margin:0;font:700 14px Inter,sans-serif;color:var(--g-navy);line-height:1.3}
+.gas-unit{font:600 11.5px Inter,sans-serif;color:var(--g-mut)}
+.gas-tools{display:flex;gap:4px;flex:none}
+.gas-tools button{font:600 11px Inter,sans-serif;border:1px solid var(--g-line);background:transparent;color:var(--g-mut);border-radius:6px;padding:2px 7px;cursor:pointer}
+.gas-tools button:hover{color:var(--g-navy);border-color:#59C5C8}
+.gas-ctl{display:flex;flex-wrap:wrap;gap:6px 12px}
+.gas-seg{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.gas-seg-l{font:600 11px Inter,sans-serif;color:var(--g-mut);margin-right:2px}
+.gas-seg .gas-opt{padding:3px 8px;font-size:11.5px}
+.gas-plot{position:relative;height:var(--h,300px);width:100%}
+.gas-cv{position:relative;width:100%;height:100%}
+.gas-mini .gas-cv{height:var(--h,200px)}
+.gas-multi.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gas-multi.col{display:flex;flex-direction:column;gap:6px}
+.gas-mini{min-width:0}.gas-mini-t{font:700 12px Inter,sans-serif;color:var(--g-ink);margin-bottom:2px}
+.gas-custom{overflow-x:auto}
+.gas-svg{width:100%;height:auto;display:block;min-width:520px}
+.gas-svg .gas-ax{font:600 11px Inter,sans-serif;fill:var(--g-ink)}
+.gas-svg .gas-hv{font:700 10.5px Inter,sans-serif}
+.gas-svg .gas-rl{font:700 12px Inter,sans-serif;fill:var(--g-ink)}
+.gas-svg .gas-gl{font:600 10px Inter,sans-serif;fill:var(--g-ink);text-anchor:middle}
+.gas-svg .gas-grid{stroke:var(--g-line);stroke-width:1}
+.gas-svg .gas-conn{stroke:#8A93A6;stroke-dasharray:3 3}
+.gas-svg .gas-band{fill:rgba(100,116,139,.06)}
+.gas-gantt{min-width:900px}
+.gas-svg .gas-gbar{stroke:#2938A8;stroke-width:6;stroke-linecap:round}
+.gas-svg .gas-gbar.plan{stroke:#9FB0E6;stroke-dasharray:2 5}
+.gas-svg .gas-dia.done{fill:#2938A8}.gas-svg .gas-dia.plan{fill:var(--g-card);stroke:#2938A8;stroke-width:2}
+.gas-svg .gas-today{stroke:#C62828;stroke-dasharray:4 3}
+.gas-svg .gas-link:hover{stroke-opacity:.55}
+.gas-card-f{display:flex;flex-wrap:wrap;gap:3px 14px;font:500 11px Inter,sans-serif;color:var(--g-mut);border-top:1px solid var(--g-line);padding-top:7px}
+.gas-card-f a{color:var(--g-blue)}
+.gas-flag{color:#8A6400}
+.gas-tip{position:fixed;z-index:9999;display:none;background:#1D2678;color:#fff;font:500 11.5px Inter,sans-serif;padding:7px 9px;border-radius:8px;pointer-events:none;max-width:280px}
+.gas-empty{padding:28px;text-align:center;font:600 13px Inter,sans-serif;color:var(--g-mut);border:1px dashed var(--g-line);border-radius:14px}
+.gas-card.gas-fs{position:fixed;inset:12px;z-index:9000;overflow:auto}
+.gas-card.gas-fs .gas-plot{height:calc(100vh - 190px)!important}
+body.gas-fs-on{overflow:hidden}
+@media(max-width:1000px){.gas-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.gas-multi.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.gas-grid2{grid-template-columns:minmax(0,1fr)}.gas-multi.grid{grid-template-columns:minmax(0,1fr)}.gas-kpi-v{font-size:22px}.gas-plot{height:min(var(--h,300px),280px)}}

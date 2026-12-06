@@ -1,0 +1,13 @@
+{
+ "source_name": "DOSM Malaysia open data",
+ "source_url": "https://open.dosm.gov.my/",
+ "dataset": "lng_mirror_exports (không kích hoạt)",
+ "expected_frequency": "monthly",
+ "historical_start_date": null,
+ "latest_observation_date": null,
+ "last_successful_retrieval": null,
+ "typical_publication_lag": null,
+ "coverage": "Không có: catalogue thương mại chỉ có SITC 1 chữ số, không có quốc gia đối tác/mã LNG (trade_sitc_1d)",
+ "access_method": "Không dùng được",
+ "license_status": "CC BY 4.0"
+}

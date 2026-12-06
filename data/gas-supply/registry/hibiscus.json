@@ -1,0 +1,31 @@
+{
+ "source_id": "hibiscus_cbu",
+ "source_name": "Hibiscus Petroleum - Corporate and Business Update (quarterly)",
+ "source_url": "https://www.hibiscuspetroleum.com/investor-relations/",
+ "document_list_url": "https://ir2.chartnexus.com/hibiscuspetroleum/corporate-business-updates.php",
+ "datasets": [
+  "pm3_caa_quarterly",
+  "gas_field_operational_uptime"
+ ],
+ "expected_frequency": "quarterly",
+ "historical_start_date": "2022-02-01",
+ "latest_observation_date": "2026-09-30",
+ "last_successful_retrieval": "2026-12-06T11:56:47+00:00",
+ "typical_publication_lag_days": {
+  "min": 47,
+  "max": 60,
+  "mean": 54.7,
+  "n": 17,
+  "basis": "first publication vs calendar quarter end; excludes Q1 FY2024 (Jul-Sep 2023) whose own CBU is not listed on the IR page - value only available from the Q2 FY2024 CBU (20/02/2024)"
+ },
+ "coverage": {
+  "quarters_full": 18,
+  "partial_periods": [
+   "2022-02-01..2022-03-31"
+  ],
+  "gaps": "CBU Q1 FY2024 (Nov 2023) not on IR list; its quarter recovered from the Q2 FY2024 comparative column",
+  "note": "PM3 CAA acquired by Hibiscus 24/01/2022 (Repsol assets); earlier history not available in Hibiscus reports"
+ },
+ "access_method": "HTTP list scrape (iframe page) + PDF download + pdftotext -raw parse; scripts/gas_supply/hibiscus_pm3.py; automatic",
+ "license_status": "Public investor-relations disclosure; attribute to Hibiscus Petroleum Berhad"
+}

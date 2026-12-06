@@ -1,0 +1,65 @@
+{
+ "dataset": "lng_trade_derived_metrics",
+ "generated_at": "2026-12-06T11:57:08Z",
+ "observations": [
+  {
+   "series_id": "lng_source_stated_sm3_per_tonne",
+   "asset_id": "terminal_thi_vai",
+   "metric_id": "sm3_per_tonne_source_stated",
+   "observation_date": "2026-03-10",
+   "period_start": "2026-03-10",
+   "period_end": "2026-03-10",
+   "original_fiscal_period": null,
+   "frequency": "event",
+   "value": 1380.9524,
+   "original_value": 1380.9524,
+   "unit": "Sm3/t",
+   "original_unit": "Sm3/t",
+   "measurement_basis": "ratio_of_source_stated_figures",
+   "scope": "PV GAS Thi Vai LNG terminal, per cargo",
+   "data_status": "Derived from reported data",
+   "source_id": "derived",
+   "source_url": "https://congthuong.vn/petrovietnam-don-tau-lng-63-000-tan-bo-sung-nguon-khi-cho-san-xuat-dien-446445.html",
+   "source_document": "congthuong.vn; diendandoanhnghiep 12/03/2026; vcci 12/03/2026",
+   "source_page": null,
+   "publication_date": "2026-03-12",
+   "retrieved_at": "2026-12-06",
+   "revision_id": "r1",
+   "formula": "Sm3 nguồn nêu / tấn LNG nguồn nêu",
+   "inputs": {
+    "sm3": 87000000.0,
+    "tonnes": 63000
+   }
+  },
+  {
+   "series_id": "lng_source_stated_sm3_per_tonne",
+   "asset_id": "vn_total",
+   "metric_id": "sm3_per_tonne_source_stated",
+   "observation_date": "2026-04-08",
+   "period_start": "2026-01-01",
+   "period_end": "2026-04-08",
+   "original_fiscal_period": null,
+   "frequency": "ytd",
+   "value": 1357.7236,
+   "original_value": 1357.7236,
+   "unit": "Sm3/t",
+   "original_unit": "Sm3/t",
+   "measurement_basis": "ratio_of_source_stated_figures",
+   "scope": "PV GAS total LNG imports (all terminals)",
+   "data_status": "Derived from reported data",
+   "source_id": "derived",
+   "source_url": "https://vietstock.vn/2026/04/pv-gas-nhap-khau-bo-sung-gan-60000-tan-lng-chu-dong-dam-bao-nguon-khi-cho-mua-kho-34-1426486.htm",
+   "source_document": "vietstock.vn 10/04/2026",
+   "source_page": null,
+   "publication_date": "2026-04-10",
+   "retrieved_at": "2026-12-06",
+   "revision_id": "r1",
+   "formula": "Sm3 nguồn nêu / tấn LNG nguồn nêu",
+   "inputs": {
+    "sm3": 167000000.0,
+    "tonnes": 123000
+   }
+  }
+ ],
+ "notes": "Hệ số Sm3/tấn lấy từ chính các bài báo PV GAS (làm tròn nên chỉ tham chiếu). KHÔNG dùng để suy ra LNG tái hóa từ lượng nhập."
+}

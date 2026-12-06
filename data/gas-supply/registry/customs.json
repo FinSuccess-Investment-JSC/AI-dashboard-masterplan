@@ -1,0 +1,13 @@
+{
+ "source_name": "Hải quan Việt Nam (customs.gov.vn)",
+ "source_url": "https://www.customs.gov.vn/",
+ "dataset": "lng_imports_monthly (không dùng)",
+ "expected_frequency": "monthly",
+ "historical_start_date": null,
+ "latest_observation_date": null,
+ "last_successful_retrieval": null,
+ "typical_publication_lag": null,
+ "coverage": "Bản tin tháng chỉ có nhóm hàng (khí đốt hóa lỏng = LPG); không tách HS 271111 / LNG; không nhập vào dataset LNG",
+ "access_method": "Bán tự động (pipeline fetch_customs.py chỉ lấy nhóm hàng gộp)",
+ "license_status": "Công khai"
+}
