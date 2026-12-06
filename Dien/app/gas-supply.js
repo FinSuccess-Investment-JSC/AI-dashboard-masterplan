@@ -8,7 +8,7 @@
     const D = window.GasCore; if (!D || built) return; built = true;
     pane.classList.add('gas-root'); pane.innerHTML = '';
     const wrap = D.h('div', 'gas-wrap'), bar = D.h('div', 'supply-tabs pane-subtabs gas-subtabs'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Nguồn cung khí');
-    const subs = [['Khí trong nước (khí đồng hành & khí mỏ)', 'Sản lượng, khả năng cấp khí, PM3–CAA, Vietsovpetro, dự án khí mới', 'GasDomestic'], ['LNG nhập khẩu', 'Nhập khẩu, tiếp nhận, tái hóa và bù đắp khí nội địa', 'GasLng']], panes = [], btns = [];
+    const subs = [['Khí trong nước (khí đồng hành & khí mỏ)', 'Sản lượng, khả năng cấp khí, PM3–CAA, dự án khí mới', 'GasDomestic'], ['LNG nhập khẩu', 'Nhập khẩu, tiếp nhận, tái hóa và bù đắp khí nội địa', 'GasLng']], panes = [], btns = [];
     subs.forEach(([vi, en, mod], i) => {
       const b = D.h('button', 'tabbtn', D.esc(vi)); b.type = 'button'; b.title = en; b.setAttribute('role', 'tab'); b.id = 'gas-sub-' + i + '-tab';
       const p = D.h('div', 'pane-subpane gas-subpane'); p.id = 'gas-sub-' + i; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); p.hidden = true; p.dataset.mod = mod;
