@@ -140,6 +140,11 @@
     return { custom: host => D.waterfall(host, { steps, unit: 'triệu USD' }), controls: ctl, sources: x.src, meta: x.meta, unit: 'triệu USD', period: lab0 + ' → ' + lab1, note: 'Phân rã: hiệu ứng KL = ΔQ×P₀; đơn giá = ΔP×Q₀; tương tác = ΔQ×ΔP', csvRows: [['Bước', 'Triệu USD'], ...steps.map(s => [s.label, s.v])] };
   } });
 
+  B.push({ id: 'l-b9', title: 'Vietnam LNG Imports — nguồn thứ ba theo năm (GIIGNL, không phải số hải quan)', time: false, build() {
+    const s = ser('lng_imports_thirdparty', 'lng_import_volume_giignl', 'vn_total', 'annual'); if (!s || !cnt(s.vals)) return null;
+    return mk(s, { labels: lbls(s.keys, 'annual'), datasets: [{ label: 'LNG nhập khẩu (GIIGNL)', data: s.vals, type: 'bar', color: C.lng }], y: { title: s.unit }, legend: false, note: 'GIIGNL làm tròn 0,1 triệu tấn; series riêng, không cộng với số hải quan/mirror (Comtrade chưa có số Việt Nam từ 2024)' });
+  } });
+
   /* ================= C. Origin ================= */
   const C_ = [];
   const stackDs = (p, map, f, n) => {

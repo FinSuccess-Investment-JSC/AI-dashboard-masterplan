@@ -1,6 +1,6 @@
 {
  "dataset": "source_registry",
- "generated_at": "2026-12-06T12:51:50+00:00",
+ "generated_at": "2026-12-06T13:15:58+00:00",
  "sources": [
   {
    "source_name": "Global Energy Monitor – GOGET",
@@ -107,6 +107,19 @@
    "license_status": "Chưa có quyền truy cập — adapter tắt"
   },
   {
+   "source_name": "ABS – Merchandise Exports by SITC, Country (MERCH_EXP)",
+   "source_url": "https://www.abs.gov.au/",
+   "dataset": "lng_mirror_exports",
+   "expected_frequency": "monthly",
+   "historical_start_date": "2026-02",
+   "latest_observation_date": "2026-02",
+   "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+   "typical_publication_lag": null,
+   "coverage": "1 tháng; SITC 343 (không phải HS 271111), chỉ giá trị AUD",
+   "access_method": "Tự động (SDMX API công khai)",
+   "license_status": "Công khai (CC BY 4.0)"
+  },
+  {
    "source_name": "UN Comtrade (Việt Nam nhập khẩu HS 271111)",
    "source_url": "https://comtradeplus.un.org/",
    "dataset": "lng_imports_monthly, lng_imports_by_origin",
@@ -117,7 +130,19 @@
    "typical_publication_lag": "Không xác định: API không cung cấp ngày công bố; VN có trong Comtrade tới 202312",
    "coverage": "8 kỳ tháng có LNG; VN không có dữ liệu Comtrade theo tháng từ 2023-08 và theo năm từ 2024 tại thời điểm kiểm tra",
    "access_method": "Tự động (API preview công khai, không khóa, ~1 gọi/3,5 giây)",
-   "license_status": "Công khai (điều khoản UN Comtrade)"
+   "license_status": "Công khai (điều khoản UN Comtrade)",
+   "mirror": {
+    "source_name": "UN Comtrade mirror (đối tác xuất khẩu HS 271111 sang VN)",
+    "dataset": "lng_mirror_exports",
+    "expected_frequency": "monthly",
+    "historical_start_date": "2023-07",
+    "latest_observation_date": "2026-09",
+    "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+    "typical_publication_lag": "Không xác định (API không trả ngày công bố)",
+    "coverage": "9 kỳ tháng; reporter: Indonesia, Malaysia",
+    "access_method": "Tự động (API preview công khai)",
+    "license_status": "Công khai"
+   }
   },
   {
    "source_name": "Hải quan Việt Nam (customs.gov.vn)",
@@ -131,6 +156,45 @@
    "coverage": "Bản tin tháng chỉ có nhóm hàng (khí đốt hóa lỏng = LPG); không tách HS 271111 / LNG; không nhập vào dataset LNG",
    "access_method": "Bán tự động (pipeline fetch_customs.py chỉ lấy nhóm hàng gộp)",
    "license_status": "Công khai"
+  },
+  {
+   "source_name": "DOSM Malaysia open data",
+   "source_url": "https://open.dosm.gov.my/",
+   "dataset": "lng_mirror_exports (không kích hoạt)",
+   "expected_frequency": "monthly",
+   "historical_start_date": null,
+   "latest_observation_date": null,
+   "last_successful_retrieval": null,
+   "typical_publication_lag": null,
+   "coverage": "Không có: catalogue thương mại chỉ có SITC 1 chữ số, không có quốc gia đối tác/mã LNG (trade_sitc_1d)",
+   "access_method": "Không dùng được",
+   "license_status": "CC BY 4.0"
+  },
+  {
+   "source_name": "EIA – U.S. LNG Exports to Vietnam",
+   "source_url": "https://www.eia.gov/dnav/ng/ng_move_poe2_dcu_nus-nvm_m.htm",
+   "dataset": "lng_mirror_exports",
+   "expected_frequency": "monthly",
+   "historical_start_date": "2026-09",
+   "latest_observation_date": "2026-09",
+   "last_successful_retrieval": "2026-12-06T13:04:48+00:00",
+   "typical_publication_lag": "Trang ghi Release Date 30/11/2026 cho kỳ 2026-09 (~2 tháng); chỉ một lần quan sát nên chưa đủ để kết luận",
+   "coverage": "1 tháng; chuỗi EIA chỉ có dữ liệu từ 2026-09",
+   "access_method": "Tự động (xls công khai)",
+   "license_status": "Công khai (US Gov)"
+  },
+  {
+   "source_name": "GIIGNL Annual Report (LNG nhập khẩu theo nước, nguồn thứ ba)",
+   "source_url": "https://giignl.org/",
+   "dataset": "lng_imports_thirdparty",
+   "expected_frequency": "annual",
+   "historical_start_date": "2024",
+   "latest_observation_date": "2024-12-31",
+   "last_successful_retrieval": "2026-12-06T13:15:52+00:00",
+   "typical_publication_lag": "~5-6 tháng sau cuối năm (báo cáo 2025 phát hành 06/2025)",
+   "coverage": "1 năm (2024); bản 2024 (dữ liệu 2023) không tải được từ giignl.org",
+   "access_method": "Bán tự động: tải PDF công khai, nhập số theo FACTS",
+   "license_status": "PDF công khai, chỉ dùng trích số liệu có dẫn nguồn"
   },
   {
    "source_name": "Hibiscus Petroleum - Corporate and Business Update (quarterly)",
