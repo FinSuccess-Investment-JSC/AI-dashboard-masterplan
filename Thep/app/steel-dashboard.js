@@ -167,6 +167,77 @@ if(document.getElementById('chHpgVol')){
  });
  insight('chHpgVol','HRC Hòa Phát từ 1,4 lên hơn 2 triệu tấn/quý khi Dung Quất 2 chạy, còn nhập khẩu sắt thép cả nước '+signed(ytdYo(imp),0)+'% lũy kế: hàng nội thay hàng nhập là cơ chế của thuế chống bán phá giá HRC. HRC xuất khẩu chiếm 24,6% sản lượng quý 3, nên quota EU và thuế Mỹ vẫn chạm tới HPG.');
 }
+// 07/12/2026: th-19 tiêu thụ và th-33 xuất khẩu thép toàn ngành theo sản phẩm, theo quý. Dữ liệu: data/steel/vsa-products.js.
+(()=>{
+ const D=window.STEEL_VSA_PRODUCTS;if(!D)return;
+ const Qs=D.quarters,qlab=p=>p.replace(/^(\d{4})-Q(\d)$/,'Q$2/$1'),cats=Qs.map(qlab);
+ const bad=Qs.map(p=>!!(D.unverified&&D.unverified[p]));
+ const pct=v=>(v>0?'+':'')+v.toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+ const mio=v=>v==null?null:v/1e6;
+ const build=(set,withTotal)=>{
+  const rows=D.products.map(p=>({p,v:set[p.key].map((x,i)=>bad[i]?null:x)}));
+  const tot=Qs.map((_,i)=>bad[i]?null:(withTotal?D.consumptionTotal[i]:D.products.reduce((a,p)=>a+(set[p.key][i]||0),0)));
+  const full=i=>D.products.every(p=>set[p.key][i]!=null);
+  const yoy=(i)=>i>=4&&tot[i]!=null&&tot[i-4]&&full(i)&&full(i-4)?(tot[i]/tot[i-4]-1)*100:null; // chỉ so khi cả hai kỳ đủ sản phẩm
+  const qoq=(i)=>i>=1&&tot[i]!=null&&tot[i-1]?(tot[i]/tot[i-1]-1)*100:null;
+  const at=c=>cats.indexOf(c);
+  const tip=c=>{const i=at(c);if(i<0)return[];if(bad[i])return['Chưa xác nhận: '+D.unverified[Qs[i]]];const o=[];
+   if(tot[i]!=null)o.push('Tổng: '+(tot[i]/1e6).toLocaleString('vi-VN',{minimumFractionDigits:2,maximumFractionDigits:2})+' triệu tấn');
+   const y=yoy(i),q=qoq(i);if(y!=null)o.push('Tổng so cùng kỳ: '+pct(y));if(q!=null)o.push('Tổng so quý trước: '+pct(q));return o};
+  const fmt=v=>v==null?null:v.toLocaleString('vi-VN');
+  return {categories:cats,series:rows.map(r=>({name:r.p.name,color:r.p.color,values:r.v.map(mio)})),unit:'triệu tấn',digits:2,height:340,rotateLabels:false,allTicks:true,tipExtra:tip,
+   tableCols:[...rows.map(r=>({name:r.p.name+' (tấn)',get:c=>{const i=at(c);return i<0||bad[i]?null:fmt(r.v[i])}})),
+    {name:'Tổng (tấn)',get:c=>{const i=at(c);return i<0||bad[i]?null:fmt(tot[i])}},
+    {name:'So cùng kỳ',get:c=>{const y=yoy(at(c));return y==null?null:pct(y)}},
+    {name:'Ghi chú',get:c=>{const i=at(c);return i>=0&&bad[i]?'Chưa xác nhận (trùng Q2/2023)':null}}]};
+ };
+ const mount=(id,key,set,withTotal,aria)=>{
+  const host=document.getElementById(id);if(!host)return null;
+  const m={...build(set,withTotal),key,aria};
+  if(window.ChartTypes)ChartTypes.mount(host,{...m,native:'stack',stackable:true},()=>{host.innerHTML=ChartTypes.render(m,'stack')});else barLineChart(id,m);
+  legend(id,D.products.map(p=>[p.name,p.color]));
+  sourceLine(id,[['VSA (đối chiếu dòng HRC)','https://vsa.com.vn/']],qlab(Qs.at(-1)),'Số từ bảng "Toàn ngành" người dùng cung cấp 07/12/2026, chưa có link nguồn gốc; chỉ dòng HRC đối chiếu được với số VSA.');
+  return m;
+ };
+ const lastI=Qs.length-1;
+ const c=mount('chSteelConsume','thep-vsa-consume',D.consumption,true,'Tiêu thụ thép toàn ngành Việt Nam theo sản phẩm, theo quý');
+ if(c){const t=D.consumptionTotal,xc=i=>t[i]-(D.consumption.crc[i]||0),y=(xc(lastI)/xc(lastI-4)-1)*100,h=D.consumption.hrc,hy=(h[lastI]/h[lastI-4]-1)*100,r=D.consumption.rebar,ry=(r[lastI]/r[lastI-4]-1)*100;
+  insight('chSteelConsume','Tổng tiêu thụ Q3/2026 '+nf(t[lastI]/1e6,2)+' triệu tấn (chưa gồm CRC vì ô trống; không gồm CRC cả hai kỳ thì '+signed(y,1)+'% so cùng kỳ). Thép xây dựng '+signed(ry,1)+'% còn HRC '+signed(hy,1)+'%: cầu xây dựng đã hồi nhưng HRC tăng nhanh hơn do Dung Quất 2 thay hàng nhập. Chuỗi từ Q1/2023 đến Q3/2026; Q4/2023 chưa xác nhận nên để trống, và sản lượng bán không phải sản lượng sản xuất.')}
+ const e=mount('chSteelExport','thep-vsa-export',D.exports,false,'Xuất khẩu thép toàn ngành Việt Nam theo sản phẩm, theo quý');
+ if(e){const x=D.exports,tot=i=>D.products.reduce((a,p)=>a+(x[p.key][i]||0),0),tx=i=>tot(i)-(x.crc[i]||0),y=(tx(lastI)/tx(lastI-4)-1)*100;
+  insight('chSteelExport','Xuất khẩu Q3/2026 '+nf(tot(lastI)/1e6,2)+' triệu tấn (không gồm CRC, ô trống); không gồm CRC cả hai kỳ thì '+signed(y,1)+'% so cùng kỳ. HRC xuất khẩu '+nf(x.hrc[lastI]/1e3,0)+' nghìn tấn và tôn mạ '+nf(x.coat[lastI]/1e3,0)+' nghìn tấn bật lên sau khi xuống đáy 2025; số xuất khẩu theo lượng của VSA khác số Hải quan theo giá trị USD ở th-30, không so trực tiếp.')}
+})();
+// 07/12/2026: mỗi sản phẩm một card tiêu thụ + xuất khẩu, đặt đúng sub-tab của nó (th-34…th-38). Cùng dữ liệu data/steel/vsa-products.js.
+(()=>{
+ const D=window.STEEL_VSA_PRODUCTS;if(!D)return;
+ const Qs=D.quarters,cats=Qs.map(p=>p.replace(/^(\d{4})-Q(\d)$/,'Q$2/$1'));
+ const bad=Qs.map(p=>!!(D.unverified&&D.unverified[p]));
+ const pct=v=>(v>0?'+':'')+v.toLocaleString('vi-VN',{maximumFractionDigits:1})+'%';
+ const fmt=v=>v==null?null:v.toLocaleString('vi-VN');
+ const COL={cons:C.navy,exp:C.teal};
+ const PRODUCTS=[['rebar','chVsaRebar'],['hrc','chVsaHrc'],['crc','chVsaCrc'],['coat','chVsaCoat'],['pipe','chVsaPipe']];
+ PRODUCTS.forEach(([key,id])=>{
+  const host=document.getElementById(id),p=D.products.find(x=>x.key===key);if(!host||!p)return;
+  const cons=D.consumption[key].map((v,i)=>bad[i]?null:v),exp=D.exports[key].map((v,i)=>bad[i]?null:v);
+  const at=c=>cats.indexOf(c);
+  const yoy=(a,i)=>i>=4&&a[i]!=null&&a[i-4]?(a[i]/a[i-4]-1)*100:null;
+  const tip=c=>{const i=at(c);if(i<0)return[];if(bad[i])return['Chưa xác nhận: '+D.unverified[Qs[i]]];const o=[];
+   const a=yoy(cons,i),b=yoy(exp,i);if(a!=null)o.push('Tiêu thụ so cùng kỳ: '+pct(a));if(b!=null)o.push('Xuất khẩu so cùng kỳ: '+pct(b));return o};
+  const m={key:'thep-vsa-'+key,categories:cats,series:[{name:'Tiêu thụ',color:COL.cons,values:cons.map(v=>v==null?null:v/1e6)},{name:'Xuất khẩu',color:COL.exp,values:exp.map(v=>v==null?null:v/1e6)}],
+   unit:'triệu tấn',digits:2,height:300,rotateLabels:false,allTicks:true,tipExtra:tip,aria:p.name+': tiêu thụ và xuất khẩu theo quý',
+   tableCols:[{name:'Tiêu thụ (tấn)',get:c=>fmt(cons[at(c)])},{name:'So cùng kỳ',get:c=>{const y=yoy(cons,at(c));return y==null?null:pct(y)}},
+    {name:'Xuất khẩu (tấn)',get:c=>fmt(exp[at(c)])},{name:'So cùng kỳ ',get:c=>{const y=yoy(exp,at(c));return y==null?null:pct(y)}},
+    {name:'Ghi chú',get:c=>{const i=at(c);return i>=0&&bad[i]?'Chưa xác nhận (trùng Q2/2023)':null}}]};
+  if(window.ChartTypes)ChartTypes.mount(host,{...m,native:'bar',stackable:false},()=>{host.innerHTML=ChartTypes.render(m,'bar')});else barLineChart(id,m);
+  legend(id,[['Tiêu thụ',COL.cons],['Xuất khẩu',COL.exp]]);
+  // kỳ cuối có số của từng chuỗi (CRC Q3/2026 trống)
+  const last=a=>{for(let i=a.length-1;i>=0;i--)if(a[i]!=null)return i;return -1};
+  const ic=last(cons),ie=last(exp),Ql=i=>cats[i];
+  sourceLine(id,[['VSA (đối chiếu dòng HRC)','https://vsa.com.vn/']],Ql(Math.max(ic,ie)),'Số từ bảng "Toàn ngành" người dùng cung cấp 07/12/2026, chưa có link nguồn gốc; chỉ dòng HRC đối chiếu được với số VSA.'+(ic!==Qs.length-1||ie!==Qs.length-1?' Ô trống ở Q3/2026 để trống, không phải 0.':''));
+  const part=(name,a,i)=>{const y=yoy(a,i);return name+' '+nf(a[i]/1e3,0)+' nghìn tấn ('+Ql(i)+(y==null?'':', '+signed(y,1)+'% so cùng kỳ')+')'};
+  insight(id,p.name+': '+part('tiêu thụ',cons,ic)+'; '+part('xuất khẩu',exp,ie)+'. Q4/2023 chưa xác nhận nên để trống. Số theo lượng (tấn) của bảng tổng hợp, khác số xuất khẩu theo giá trị USD của Hải quan ở th-30.');
+ });
+})();
 // Mỹ nhập khẩu tôn mạ HS 7210 từ Việt Nam (Wi bảng 312, USD)
 if(us7210.length&&document.getElementById('chUs7210')){
  const months=[];{const d=new Date(us7210[0].date.slice(0,7)+'-01T00:00:00Z'),end=us7210.at(-1).date.slice(0,7);for(let k=d.toISOString().slice(0,7);k<=end;d.setUTCMonth(d.getUTCMonth()+1),k=d.toISOString().slice(0,7))months.push(k)}

@@ -41,6 +41,8 @@ const PICT = [
     {q: 'Giá quặng sắt, than cốc, thép phế đang đi hướng nào?', id: 'th-q-input', take: ['th-10']},
     // 04/12/2026 (người dùng yêu cầu): bỏ 1.3 Trung Quốc sản xuất (th-11) và 1.4 Hòa Phát bán theo sản phẩm (th-15) khỏi Toàn ngành; thẻ nằm lại trong fold ẩn .of-rest.
     {stage: 'out'},
+    {q: 'Cả nước tiêu thụ bao nhiêu thép, theo từng sản phẩm?', id: 'th-q-consume', take: ['th-19']},
+    {q: 'Xuất khẩu thép theo lượng, từng sản phẩm thay đổi thế nào?', id: 'th-q-export-vol', take: ['th-33']},
     {q: 'Xuất khẩu và nhập khẩu sắt thép đang tăng hay giảm?', id: 'th-q-trade', take: ['th-30']},
     // 04/12/2026: xuất khẩu sắt thép theo thị trường — app/steel-export.js dựng vào #th-xk-root khi tab con hiện.
     {q: 'Xuất khẩu sắt thép đi những thị trường nào?', id: 'th-q-xkmkt', exp: true},
@@ -50,16 +52,24 @@ const PICT = [
   // 05/12/2026 (người dùng yêu cầu): 02 Thép xây dựng thành Industry Monitor thuần chart (app/steel-rebar.js dựng vào #th-rb-root khi tab con hiện).
   // th-13, th-20 cũ nằm lại trong fold ẩn .of-rest (không xóa); chart thay thế: th-rb-21 (sản lượng NSO), th-rb-27 (giá theo thương hiệu).
   {k: 'rebar', t: 'Thép xây dựng', goal: 'Sản xuất, giá bán theo thương hiệu, nguyên liệu và nhu cầu xây dựng của thép xây dựng Việt Nam.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
-   flow: [], items: [], rbmon: true},
+   flow: [], items: [
+    // 07/12/2026: tiêu thụ + xuất khẩu theo lượng (bảng Toàn ngành người dùng gửi), dưới Industry Monitor.
+    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu thép xây dựng?', id: 'th-q-rebar-vsa', take: ['th-34']},
+  ], rbmon: true},
   // 03/12/2026: HRC Market Monitor — người dùng bỏ spread lò cao; nội dung do app/steel-hrc.js dựng vào #th-hrc-root khi tab con hiện.
-  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [], hrcmon: true},
+  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [
+    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu HRC?', id: 'th-q-hrc-vsa', take: ['th-35']},
+  ], hrcmon: true},
   {k: 'coat', t: 'Tôn mạ & ống', goal: 'Giá HRC đầu vào → sản lượng tôn mạ, ống → chênh tôn − HRC và xuất khẩu sang Mỹ.', asof: [['giá', ['hrc', 'galv_cn', 'ton_lanh']], ['XK Mỹ', ['us_imp_7210']]],
-   kpis: ['spk-ton', 'spk-coat', 'spk-us7210'], flow: [['in', 'Đầu vào', 'Giá HRC (nguyên liệu cán nguội, mạ)'], ['prod', 'Sản xuất', 'Sản lượng tôn mạ, ống thép'], ['out', 'Đầu ra', 'Chênh tôn lạnh − HRC, xuất khẩu sang Mỹ']], items: [
+   kpis: ['spk-ton', 'spk-coat', 'spk-us7210'], flow: [['in', 'Đầu vào', 'Giá HRC (nguyên liệu cán nguội, mạ)'], ['prod', 'Sản xuất', 'Sản lượng tôn mạ, ống thép'], ['out', 'Đầu ra', 'Tiêu thụ, xuất khẩu CRC · tôn mạ · ống; chênh tôn lạnh − HRC, xuất khẩu sang Mỹ']], items: [
     {stage: 'in'},
     {q: 'Giá HRC, thép mạ và tôn lạnh đang đi hướng nào?', id: 'th-q-flat', take: ['th-21']},
     {stage: 'prod'},
     {q: 'Hòa Phát bán bao nhiêu tôn mạ, ống thép mỗi quý?', id: 'th-q-coat-vol', take: ['th-18']},
     {stage: 'out'},
+    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu CRC?', id: 'th-q-crc-vsa', take: ['th-36']},
+    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu tôn mạ?', id: 'th-q-coat-vsa', take: ['th-37']},
+    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu ống thép?', id: 'th-q-pipe-vsa', take: ['th-38']},
     {q: 'Chênh lệch tôn lạnh − HRC đang nới hay hẹp lại?', id: 'th-q-coat-sp', take: ['th-42']},
     {q: 'Mỹ còn nhập bao nhiêu tôn mạ Việt Nam?', id: 'th-q-us', take: ['th-32']},
   ]},
