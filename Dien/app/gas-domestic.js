@@ -39,7 +39,7 @@
 
   /* ================= KPI ================= */
   function kpis() {
-    const g = D.h('div', 'gas-kpis'), out = [];
+    const g = D.h('div', 'grid kpis pp-kpis gas-kpis'), out = [];
     const prod = ser('gas_production', 'vn_total', 'monthly');
     const spark = (s, n = 24) => s.vals.slice(-n);
     const latest = s => { const l = last(s.list); return l; };

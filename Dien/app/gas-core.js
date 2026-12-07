@@ -269,12 +269,12 @@
       return o;
     };
     const idx = horizontal ? 'y' : 'x', val = horizontal ? 'x' : 'y';
-    const ax = (t, o, pos) => ({ position: pos, title: { display: !!(o && o.title), text: o && o.title, color: T, font: { size: 11, weight: 600 } }, grid: { color: grid(), drawOnChartArea: pos !== 'right' }, border: { display: false }, ticks: { color: T, font: { size: 11, weight: 600 }, callback: v => (o && o.tick ? o.tick(v) : NS.fmt(v, o && o.pct ? 0 : undefined) + (o && o.pct ? '%' : '')) }, min: o && o.min, max: o && o.max, suggestedMin: o && o.suggestedMin, suggestedMax: o && o.suggestedMax, beginAtZero: o && o.zero !== false && !(o && (o.min != null || o.suggestedMin != null)), stacked: !!s.stacked });
+    const ax = (t, o, pos) => ({ position: pos, title: { display: !!(o && o.title), text: o && o.title, color: T, font: { size: 12 } }, grid: { color: grid(), drawOnChartArea: pos !== 'right' }, border: { display: false }, ticks: { color: T, font: { size: 12 }, callback: v => (o && o.tick ? o.tick(v) : NS.fmt(v, o && o.pct ? 0 : undefined) + (o && o.pct ? '%' : '')) }, min: o && o.min, max: o && o.max, suggestedMin: o && o.suggestedMin, suggestedMax: o && o.suggestedMax, beginAtZero: o && o.zero !== false && !(o && (o.min != null || o.suggestedMin != null)), stacked: !!s.stacked });
     const scales = {};
-    scales[idx] = { stacked: !!s.stacked, grid: { display: false }, border: { color: grid() }, ticks: { color: T, font: { size: 11, weight: 600 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 }, reverse: horizontal };
+    scales[idx] = { stacked: !!s.stacked, grid: { display: false }, border: { color: grid() }, ticks: { color: T, font: { size: 12 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 8 }, reverse: horizontal };
     scales[val] = ax(val, s.y, horizontal ? 'bottom' : 'left');
     if (s.y2) { scales.y2 = ax('y2', s.y2, 'right'); scales.y2.beginAtZero = s.y2.zero === true; scales.y2.stacked = false; }
-    const refPlugin = { id: 'gasRef', afterDatasetsDraw(ch) { (s.ref || []).forEach(r => { const sc = ch.scales[r.axis || (horizontal ? 'x' : 'y')]; if (!sc) return; const p = sc.getPixelForValue(r.y), a = ch.chartArea, ctx = ch.ctx; ctx.save(); ctx.strokeStyle = r.color || C.base; ctx.lineWidth = 1.2; ctx.setLineDash(r.dash === false ? [] : [5, 4]); ctx.beginPath(); if (horizontal) { ctx.moveTo(p, a.top); ctx.lineTo(p, a.bottom); } else { ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); } ctx.stroke(); if (r.label) { ctx.fillStyle = r.color || C.base; ctx.font = '600 10px Inter,sans-serif'; ctx.textAlign = 'right'; ctx.fillText(r.label, a.right - 4, p - 4); } ctx.restore(); }); } };
+    const refPlugin = { id: 'gasRef', afterDatasetsDraw(ch) { (s.ref || []).forEach(r => { const sc = ch.scales[r.axis || (horizontal ? 'x' : 'y')]; if (!sc) return; const p = sc.getPixelForValue(r.y), a = ch.chartArea, ctx = ch.ctx; ctx.save(); ctx.strokeStyle = r.color || C.base; ctx.lineWidth = 1.2; ctx.setLineDash(r.dash === false ? [] : [5, 4]); ctx.beginPath(); if (horizontal) { ctx.moveTo(p, a.top); ctx.lineTo(p, a.bottom); } else { ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); } ctx.stroke(); if (r.label) { ctx.fillStyle = r.color || C.base; ctx.font = '400 11px ' + ((window.Chart && Chart.defaults.font.family) || 'Inter,sans-serif'); ctx.textAlign = 'right'; ctx.fillText(r.label, a.right - 4, p - 4); } ctx.restore(); }); } };
     const cfg = {
       data: { labels: horizontal ? s.labels.map(l => String(l).split(' · ')) : s.labels, datasets: s.datasets.map(mk) },
       plugins: [refPlugin],
@@ -282,10 +282,10 @@
         responsive: true, maintainAspectRatio: false, animation: false, indexAxis: horizontal ? 'y' : 'x', interaction: { mode: 'index', intersect: false },
         layout: { padding: { top: 4, right: 4 } },
         plugins: {
-          legend: { display: s.legend !== false, position: 'bottom', labels: { filter: it => s.datasets[it.datasetIndex].legend !== false, color: T, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8, padding: 12, font: { size: 11, weight: 600 } } },
+          legend: { display: s.legend !== false, position: 'bottom', labels: { filter: it => s.datasets[it.datasetIndex].legend !== false, color: T, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8, padding: 12, font: { size: 12 } } },
           gasCross: s.group ? { group: s.group } : {},
           tooltip: {
-            backgroundColor: dark() ? '#0F1226' : '#1D2678', titleFont: { size: 11 }, bodyFont: { size: 11 }, padding: 8, filter: it => it.raw != null && !s.datasets[it.datasetIndex].notip,
+            backgroundColor: dark() ? '#0F1226' : '#1D2678', titleFont: { size: 12 }, bodyFont: { size: 12 }, padding: 8, filter: it => it.raw != null && !s.datasets[it.datasetIndex].notip,
             callbacks: {
               label: it => { const d = s.datasets[it.datasetIndex], ax = d.y === 'y2' ? s.y2 : s.y, v = it.raw; if (d.tiponly) return ' ' + d.label + ': ' + ((d.tip && d.tip[it.dataIndex]) || ''); const f = ax && ax.tipfmt ? ax.tipfmt(v) : NS.fmt(v) + (ax && ax.pct ? '%' : ''); return ' ' + d.label + ': ' + f + (ax && !ax.pct && ax.unit ? ' ' + ax.unit : '') + (d.tip && d.tip[it.dataIndex] ? ' · ' + d.tip[it.dataIndex] : ''); }
             }
@@ -429,10 +429,10 @@
 
   /* KPI: {label, value, unit, dec, period, deltas:[{l,v,abs?,pct?}], spark:[], source:{label,url}, color} — thiếu dữ liệu → N/A */
   NS.kpi = k => {
-    const el = h('div', 'gas-kpi' + (k.value == null ? ' na' : ''));
+    const el = h('div', 'kpi pp-kpi gas-kpi' + (k.value == null ? ' na' : ''));
     const dl = (k.deltas || []).filter(d => d && num(d.v)).map(d => `<span class="${d.v >= 0 ? 'up' : 'dn'}">${esc(d.l)} ${d.abs ? NS.fmt(d.v) : NS.pct(d.v)}</span>`).join('');
-    el.innerHTML = `<div class="gas-kpi-l">${esc(k.label)}</div><div class="gas-kpi-v">${k.value == null ? 'N/A' : NS.fmt(k.value, k.dec)}<small>${k.value == null ? '' : esc(k.unit || '')}</small></div>` +
-      `<div class="gas-kpi-p">${k.period ? 'Kỳ: ' + esc(k.period) : 'Chưa có số liệu'}</div><div class="gas-kpi-d">${dl || '<span class="muted">—</span>'}</div>`;
+    el.innerHTML = `<div class="label l gas-kpi-l">${esc(k.label)}</div><div class="value v gas-kpi-v">${k.value == null ? 'N/A' : NS.fmt(k.value, k.dec)}<small>${k.value == null ? '' : esc(k.unit || '')}</small></div>` +
+      `<div class="sub s gas-kpi-p">${k.period ? 'Kỳ: ' + esc(k.period) : 'Chưa có số liệu'}</div><div class="delta gas-kpi-d">${dl || '<span class="muted">—</span>'}</div>`;
     const sp = h('div', 'gas-kpi-s'); if (k.value != null && k.spark) sp.append(NS.sparkline(k.spark, k.color)); el.append(sp);
     const src = k.source && (k.source.url ? `<a href="${esc(k.source.url)}" target="_blank" rel="noopener">${esc(k.source.label || 'Nguồn')}</a>` : esc(k.source.label || ''));
     el.append(h('div', 'gas-kpi-src', src ? 'Nguồn: ' + src : ''));
@@ -450,21 +450,20 @@
      model: {labels,datasets,...}(cartesian) | {custom(host)} | {panels:[{title,labels,datasets,...}], layout:'grid'|'col'} ;
             thêm: controls:[{id,label,options:[{id,label,off?}],multi?}], sources:[], meta:{first,last,pub,prelim,est,freq}, period, unit, minH, scope, note */
   NS.card = def => {
-    const el = h('article', 'gas-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'gas-' + def.id;
-    const head = h('header', 'gas-card-h'), title = h('h3', '', esc(def.title)), unit = h('span', 'gas-unit'), ctl = h('div', 'gas-ctl'), tools = h('div', 'gas-tools');
+    const el = h('article', 'card gas-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'gas-' + def.id;
+    const title = h('h3', 'chart-title', esc(NS.plainTitle(def.title))), unit = h('div', 'chart-sub gas-unit'), ctl = h('div', 'gas-ctl'), tools = h('div', 'gas-tools');
     tools.innerHTML = '<button type="button" data-a="rz" title="Đặt lại thu phóng" aria-label="Đặt lại thu phóng" hidden>↺ Đặt lại</button>';
-    const top = h('div', 'gas-card-t'); top.append(title, unit); head.append(top, tools);
     /* id bắt đầu bằng "ch" để FinShareImage nhận cả chart SVG (heatmap, waterfall, gantt, sankey) */
     const body = h('div', 'gas-card-b'); body.id = 'chgas-' + def.id;
     const foot = h('footer', 'gas-card-f'), srcLine = h('div', 'pw-src'), noteLine = h('div', 'pw-src-note chart-caveat');
-    el.append(head, ctl, body, foot, srcLine, noteLine); el.hidden = true;
+    el.append(title, unit, tools, ctl, body, foot, srcLine, noteLine); el.hidden = true;
     const st = Object.assign({ zoom: null }, def.init || {}); let charts = [], model = null;
     const api = { el, def, st, visible: false };
     function draw() {
       charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã huỷ */ } }); charts = []; body.innerHTML = '';
       let m = null; try { m = def.build(st); } catch (err) { console.warn('[gas] ' + def.id, err); }
       model = m; api.visible = !!m; el.hidden = !m; if (!m) { api.onVis && api.onVis(); return; }
-      unit.textContent = m.unit || def.unit || '';
+      unit.textContent = m.unit || def.unit || ''; unit.hidden = !unit.textContent;
       ctl.innerHTML = ''; (m.controls || []).forEach(c => {
         const g = h('div', 'gas-seg' + (c.multi ? ' multi' : '')); if (c.label) g.append(h('span', 'gas-seg-l', esc(c.label)));
         c.options.forEach(o => { const b = h('button', 'gas-opt' + ((c.multi ? (st[c.id] || []).includes(o.id) : st[c.id] === o.id) ? ' on' : ''), esc(o.label)); b.type = 'button'; if (o.off) b.disabled = true; b.title = o.title || ''; b.onclick = () => { if (c.multi) { const a = (st[c.id] || []).slice(), i = a.indexOf(o.id); if (i >= 0) a.splice(i, 1); else a.push(o.id); st[c.id] = a; } else st[c.id] = o.id; st.zoom = null; draw(); }; g.append(b); });
@@ -500,10 +499,15 @@
   };
   NS.cards = cards;
   NS.refreshAll = () => cards.forEach(c => c.refresh());
+  /* Bỏ mã chart (B1 · …, C · …) khỏi tiêu đề hiển thị: các tab Điện khác không dùng mã. */
+  NS.plainTitle = t => String(t == null ? '' : t).replace(/^[A-G]\d* · /, '');
+  /* Đánh số panel như power-picture.js (4.1, 4.2 …: sub-tab Nhiệt điện khí = mục 04), chỉ đếm panel đang hiện. */
+  NS.renumber = root => { if (!root) return; let i = 0; root.querySelectorAll(':scope > .pp-panel.gas-sec').forEach(p => { if (p.hidden) return; const n = p.querySelector('.pp-num'); if (n) n.textContent = '4.' + (++i); }); };
   /* mục: tiêu đề + lưới thẻ; tự ẩn khi mọi thẻ con ẩn */
   NS.section = (title, defs, opt = {}) => {
-    const sec = h('section', 'gas-sec'), hd = h('h2', 'gas-sec-h', esc(title)), g = h('div', 'gas-grid2');
-    sec.append(hd, g); const list = defs.map(d => NS.card(d)); list.forEach(c => { g.append(c.el); c.onVis = () => { sec.hidden = !list.some(x => x.visible); }; });
+    const sec = h('section', 'pp-panel gas-sec'), hd = h('header', 'pp-ph gas-sec-h'), g = h('div', 'gas-grid2 grid two g2');
+    const hq = h('div'); hq.append(h('h3', '', esc(NS.plainTitle(title)))); hd.append(h('span', 'pp-num', ''), hq);
+    sec.append(hd, g); const list = defs.map(d => NS.card(d)); list.forEach(c => { g.append(c.el); c.onVis = () => { sec.hidden = !list.some(x => x.visible); NS.renumber(sec.parentElement); }; });
     sec.hidden = true; sec.cards = list; return sec;
   };
   NS.emptyNote = text => h('div', 'gas-empty', esc(text || 'N/A — chưa đủ dữ liệu xác minh để hiển thị.'));
