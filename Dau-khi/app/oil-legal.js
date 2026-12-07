@@ -67,10 +67,7 @@ const LAWS = [
   ['Quy hoạch điện VIII điều chỉnh', 'QĐ 768/QĐ-TTg', '15/4/2025', 'Nhiệt điện LNG 22.524 MW, khí trong nước 10.861–14.930 MW đến 2030', 'Khí & LNG', 'on', 'plan', 'GAS'],
 ];
 // 28/11/2026: Chính sách là sub-tab 07 của Bức tranh ngành (khung chuẩn Điện, oil-frame.js); mỗi văn bản là một mục của thanh con.
-// 07/12/2026: tab Chính sách mới (#oil-policy, oil-policy.js) → bấm nhãn luật cuộn tới mục tương ứng; khối #of-mt4-* cũ đã ẩn nên không còn gắn tóm tắt/chart vào đó.
-const MOD = {law: '1.1', plan: '1.3', price: '2.1', e10: '2.1', tax: '2.2'};
-function go(k) { window.OilFrame?.go('mt2', 'policy', k);
-  setTimeout(() => { const m = $('#oil-policy .op-module[data-mod="' + MOD[k] + '"]'); if (m) m.scrollIntoView({behavior: 'smooth', block: 'start'}); else { $(`#of-mt4-${k}-tab`)?.click(); $('#of-mt2-policy')?.scrollIntoView({behavior: 'smooth', block: 'start'}); } }, 60); }
+function go(k) { window.OilFrame?.go('mt2', 'policy', k); setTimeout(() => { $(`#of-mt4-${k}-tab`)?.click(); $('#of-mt2-policy')?.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60); }
 const link = (t, k) => `<a href="#mt4" class="re-lg-go" data-go="${k}">${t}</a>`;
 
 function summaries() {
@@ -200,7 +197,7 @@ function charts() {
 }
 function run() {
   if (!$('#of-mt4-law') || run.done) return; run.done = true;
-  style(); if (!$('#oil-policy')) { summaries(); recent(); charts(); } overview();
+  style(); summaries(); recent(); overview(); charts();
   document.addEventListener('click', e => { const a = e.target.closest('.re-lg-go'); if (!a) return; e.preventDefault(); go(a.dataset.go); });
 }
 window.addEventListener('oil:frame', run);

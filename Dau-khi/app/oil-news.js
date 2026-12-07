@@ -1,7 +1,7 @@
 /* Dầu khí · Chủ đề nóng (28/11/2026, chép Cao-su/app/rubber-news.js). Gốc: Vien-thong/app/telecom-news.js (gốc Dien/app/power-news.js): Tiêu điểm ngành → Tin tức mới nhất
    → Tin đáng chú ý / Chủ đề đang theo dõi; lọc theo nhóm tin, chủ đề, phân khúc, doanh nghiệp, thời gian.
    Đọc window.OIL_NEWS (data/oil-news.js, scripts/build_oil_news.py từ data/oil/news.json: bài gốc → sự kiện → chủ đề).
-   07/12/2026: bỏ chủ đề Hormuz khỏi luồng tin (đã có ở Bức tranh ngành › 06); chủ đề giữ lại gắn với lợi nhuận/catalyst: OPEC+, giá bán lẻ & thuế, lọc dầu, LNG, Luật DK, E10, kết quả quý. */
+   Thẻ chủ đề cũ "Hormuz · dòng chảy & tác động" thành chủ đề `hormuz` (link Bức tranh ngành › 06, ?sub=flows#mt2). */
 (() => {
   'use strict';
   const init = () => {

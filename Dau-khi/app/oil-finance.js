@@ -446,24 +446,7 @@ function build(pane) {
   style();
   // 02/12/2026 (người dùng): bỏ hàng ô số đầu sub-tab (kpis) — ô bị trải mỗi ô một hàng, số đã có trong chart từng mục.
   pane.append(filterBar(), s71(), s72(), s73(), s74(), s75(), s76(), methods());
-  lean(pane);
   redraw();
-}
-// 07/12/2026 (người dùng: gọn theo góc nhìn nhà đầu tư): sub-tab 01 "Lợi nhuận theo khâu" chỉ giữ 8 chart theo 4 câu hỏi; các thẻ còn lại ẩn
-// (hidden, vẫn nằm trong DOM với data-block-id) trong một khối cuối trang. Thẻ ẩn vẫn được vẽ lại khi đổi bộ lọc nên bật lại chỉ cần bỏ khỏi khối ẩn.
-const LEAN = [
-  ['1.1', 'Lợi nhuận theo khâu', 'Khâu nào đang kiếm được tiền: doanh thu, lợi nhuận và biên của thượng nguồn, khí, vận tải, lọc dầu, phân phối.', ['dk-fin-pnl', 'dk-fin-margin']],
-  ['1.2', 'Hiệu quả vốn', 'Vốn bỏ vào từng khâu sinh lời bao nhiêu, và chu kỳ vốn đang ở đâu?', ['dk-fin-returns', 'dk-fin-roic-cycle']],
-  ['1.3', 'Đầu tư & vốn lưu động', 'Dòng vốn đầu tư chảy vào khâu nào, và tồn kho, công nợ có đang ghim vốn?', ['dk-fin-capex', 'dk-fin-inv']],
-  ['1.4', 'Tiền ròng & dòng tiền', 'Sau nợ vay còn bao nhiêu tiền, và dòng tiền tự do có đủ trả cổ tức?', ['dk-fin-netcash', 'dk-fin-fcf']]];
-function lean(pane) {
-  const cards = new Map([...pane.querySelectorAll('.pf-card[data-block-id]')].map(c => [c.dataset.blockId, c]));
-  const old = [...pane.querySelectorAll(':scope > .pf-sec')], keep = new Set(LEAN.flatMap(l => l[3]));
-  const secs = LEAN.map(([num, title, q, ids]) => { const s = section(num, title, q), g = el('div', 'grid two g2 pf-g2'); ids.forEach(id => cards.get(id) && g.append(cards.get(id))); s.append(g); return s; });
-  const hold = el('div', 'pf-lean-hidden'); hold.hidden = true; hold.dataset.leanHidden = 'Thẻ ẩn theo góc nhìn nhà đầu tư 07/12/2026';
-  cards.forEach((c, id) => { if (!keep.has(id)) { c.hidden = true; hold.append(c); } });
-  old.forEach(o => o.remove());
-  const m = pane.querySelector(':scope > .pf-method'); secs.forEach(x => m ? m.before(x) : pane.append(x)); m ? m.before(hold) : pane.append(hold);
 }
 function style() {
   if (document.getElementById('pf-style')) return;

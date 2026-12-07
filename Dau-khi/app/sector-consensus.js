@@ -56,18 +56,17 @@ function mount(body) {
     </div>
     <div class="scn-groups" aria-label="Màu theo nhóm doanh nghiệp">${D.groups.map(g => `<span><i style="background:${esc(g.color)}"></i>${esc(g.label)}</span>`).join('')}<span><i style="background:${GREY}"></i>Mã chỉ có 1 CTCK</span></div>
     ${card('sector-cs-pb', `P/B ngành ${LABEL} theo tuần`, `P/B gộp ${C.length} doanh nghiệp ${esc(LABEL)} niêm yết, quyền số = vốn chủ sở hữu · đường nét đứt vàng = trung bình ±1 độ lệch chuẩn cả chuỗi`,
-      `<div class="scn-ranges" role="group" aria-label="Khoảng thời gian">${['1M', '3M', '6M', 'YTD', '1Y', '3Y', 'Tất cả'].map(r => `<button type="button" data-r="${r}" aria-pressed="${r === 'Tất cả'}">${r}</button>`).join('')}</div>`).replace('class="card scn-card"', 'class="card scn-card" hidden')}
+      `<div class="scn-ranges" role="group" aria-label="Khoảng thời gian">${['1M', '3M', '6M', 'YTD', '1Y', '3Y', 'Tất cả'].map(r => `<button type="button" data-r="${r}" aria-pressed="${r === 'Tất cả'}">${r}</button>`).join('')}</div>`)}
     <div class="scn-grid">
       ${card('sector-cs-upside', 'Upside theo giá mục tiêu trung vị', 'Giá mục tiêu trung vị của CTCK so với giá đóng cửa · số trong ngoặc = số CTCK · xám = chỉ 1 CTCK')}
       ${card('sector-cs-pefwd', 'P/E forward theo LNST dự phóng trung vị', 'Vốn hóa ÷ LNST dự phóng trung vị của CTCK · xám = chỉ 1 CTCK có dự phóng')}
     </div>
     <div class="scn-grid">
-      ${card('sector-cs-pbtarget', 'Định giá P/B: hiện tại so với tại giá mục tiêu', 'Theo mã: cột = P/B hiện tại, vòng tròn = P/B tại giá mục tiêu trung vị · Theo nhóm: trung vị các mã có ≥ 2 CTCK trong nhóm',
-        `<div class="scn-ranges scn-view" role="group" aria-label="Cách xem"><button type="button" data-v="ma" aria-pressed="true">Theo mã</button><button type="button" data-v="nhom" aria-pressed="false">Theo nhóm</button></div>`)
-        .replace('<div class="scn-lg"></div>', '<div class="scn-sub" data-block-id="sector-cs-pbgroup" hidden><div class="scn-box"><canvas role="img" aria-label="P/B theo nhóm: hiện tại và tại giá mục tiêu"></canvas></div><div class="scn-lg"></div></div><div class="scn-lg"></div>')}
-      ${card('sector-cs-lnst', 'LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ', 'Tỷ đồng · cột = LNST dự phóng trung vị của CTCK · vòng tròn = kế hoạch LNST 2026 doanh nghiệp công bố')}
+      ${card('sector-cs-pbtarget', 'Định giá P/B: hiện tại so với tại giá mục tiêu', 'Cột = P/B hiện tại · vòng tròn = P/B tại giá mục tiêu trung vị')}
+      ${card('sector-cs-pbgroup', 'P/B theo nhóm: hiện tại và tại giá mục tiêu', 'Trung vị các mã có ≥ 2 CTCK trong nhóm')}
     </div>
-    <div class="scn-grid" style="grid-template-columns:minmax(0,1fr)">
+    <div class="scn-grid">
+      ${card('sector-cs-lnst', 'LNST năm nay: dự phóng trung vị và kế hoạch ĐHĐCĐ', 'Tỷ đồng · cột = LNST dự phóng trung vị của CTCK · vòng tròn = kế hoạch LNST 2026 doanh nghiệp công bố')}
       ${card('sector-cs-rec', 'Khuyến nghị theo mã', 'Số CTCK theo khuyến nghị trong báo cáo mới nhất của từng CTCK')}
     </div>
     <div class="card scn-card scn-table-card" data-block-id="sector-cs-table" data-update-kind="public" data-cadence="daily" data-refresh-status="snapshot">
@@ -126,7 +125,7 @@ function hbar(root, id, rows, o) {
 
 function build(root) {
   if (built || !window.Chart) return; built = true;
-  // 07/12/2026: chart P/B ngành theo tuần ẩn (trùng lịch sử P/E, P/B theo ngày cùng sub-tab Định giá); không dựng.
+  buildPB(root);
   const up = C.filter(c => fin(c.upside)).sort((a, b) => b.upside - a.upside);
   hbar(root, 'sector-cs-upside', up, {n: true, value: r => r.upside, label: i => sg(up[i].upside, 0, '%'), tick: v => v + '%', unit: '%', min: Math.floor((Math.min(0, ...up.map(r => r.upside)) - 5) / 10) * 10, max: Math.max(0, ...up.map(r => r.upside)) + 14,
     tip: r => [`Upside ${sg(r.upside, 1, '%')} (${r.n_ctck} CTCK)`, `GMT trung vị ${nf(r.gmt * 1000, 0)} đ · khoảng ${nf(r.gmt_low * 1000, 0)} – ${nf(r.gmt_high * 1000, 0)}`, `Giá ${nf(r.close * 1000, 0)} đ`]});
@@ -139,12 +138,6 @@ function build(root) {
     tip: r => [`P/B hiện tại ${xm(r.pb)}`, `P/B tại giá mục tiêu ${xm(r.pb_target)}${r.n_ctck ? ` (${r.n_ctck} CTCK)` : ''}`]});
   buildGroup(root); buildLnst(root); buildRec(root);
   root.querySelectorAll('.scn-lg').forEach(l => { if (!l.children.length) l.remove(); });
-  // Gộp "P/B theo mã" và "P/B theo nhóm" thành một thẻ có nút đổi cách xem (07/12/2026).
-  const pbc = root.querySelector('[data-block-id="sector-cs-pbtarget"]'), grpBox = pbc?.querySelector('[data-block-id="sector-cs-pbgroup"]'), codeBox = pbc?.querySelector(':scope > .scn-box');
-  if (pbc) pbc.querySelectorAll('.scn-view button').forEach(b => b.addEventListener('click', () => { const g = b.dataset.v === 'nhom'; pbc.querySelectorAll('.scn-view button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    if (grpBox) { grpBox.hidden = !g; codeBox.hidden = g; } charts.forEach(c => c.resize()); }));
-  if (pbc && !grpBox) pbc.querySelector('.scn-view')?.remove();
-  root.querySelectorAll('.scn-grid').forEach(g => { if (g.children.length === 1) g.style.gridTemplateColumns = 'minmax(0,1fr)'; });  // thẻ bị bỏ vì thiếu số: thẻ còn lại trải hết hàng
 }
 
 function buildPB(root) {

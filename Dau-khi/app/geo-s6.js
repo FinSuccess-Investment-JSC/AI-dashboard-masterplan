@@ -99,7 +99,7 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
     return timeChart(c, 'geo-s6-2a-spread', 'line', [{key: 'bw', label: 'Brent − WTI', ds: brent, data: diff(m.cols[0], m.cols[1]), color: pal[3]}], {merged: m, yTitle: 'USD/thùng', foot: [{ds: brent, label: 'Brent'}, {ds: wti, label: 'WTI'}], legend: false}); });
   const bW = gp('brent_wb_monthly'), dW = gp('dubai_wb_monthly'), wW = gp('wti_wb_monthly');
   if (bW && dW && wW) add('q1', 'Chênh lệch Brent − Dubai và Dubai − WTI', 'USD/thùng · bình quân tháng, cùng cơ sở World Bank', 6, c => { const m = merge([bW, dW, wW]);
-    return timeChart(c, 'geo-s6-2b-spread-wb', 'line', [{key: 'bd', label: 'Brent − Dubai', ds: bW, data: diff(m.cols[0], m.cols[1]), color: pal[0]}, {key: 'dw', label: 'Dubai − WTI', ds: dW, data: diff(m.cols[1], m.cols[2]), color: pal[3]}], {merged: m, yTitle: 'USD/thùng', foot: [{ds: bW, label: 'Brent'}, {ds: dW, label: 'Dubai'}, {ds: wW, label: 'WTI'}]}); });   // đã bỏ đường Brent − WTI (trùng thẻ Brent − WTI giao ngay, thẻ này không còn hiển thị)
+    return timeChart(c, 'geo-s6-2b-spread-wb', 'line', [{key: 'bd', label: 'Brent − Dubai', ds: bW, data: diff(m.cols[0], m.cols[1]), color: pal[0]}, {key: 'dw', label: 'Dubai − WTI', ds: dW, data: diff(m.cols[1], m.cols[2]), color: pal[3]}, {key: 'bw', label: 'Brent − WTI', ds: wW, data: diff(m.cols[0], m.cols[2]), color: pal[1], dash: [5, 4]}], {merged: m, yTitle: 'USD/thùng', foot: [{ds: bW, label: 'Brent'}, {ds: dW, label: 'Dubai'}, {ds: wW, label: 'WTI'}]}); });
   /* 6.3, 6.4 đường cong kỳ hạn Brent: chỉ khi có chuỗi theo kỳ hạn thật */
   const brentCurve = M.curves && (M.curves.brent_ice || M.curves.brent);
   if (!brentCurve) { hidden.push(['q1', 'Cấu trúc kỳ hạn Brent và chênh lệch kỳ hạn M1−M2/M3/M6/M12: ' + (UN.brent_curve || 'chưa có chuỗi theo kỳ hạn thật của Brent.')]); }
@@ -136,15 +136,6 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
   if (tce.length) add('q3', 'TCE theo tuyến: VLCC, Suezmax, Aframax', 'USD/ngày · tuần, chuỗi mới có từ tháng 10/2026', 6, c => timeChart(c, 'geo-s6-7c-tce', 'line', tce.map(x => ({key: x[3], label: x[1], ds: x[0], color: x[2]})), {yTitle: 'USD/ngày', format: x => F.num(x, 0)}));
   /* 6.8 tàu dầu thành phẩm, 6.9 LNG */
   if (bcti) add('q3', 'Cước tàu dầu thành phẩm: chỉ số Baltic Clean Tanker (BCTI)', 'điểm chỉ số', 6, c => timeChart(c, 'geo-s6-8-bcti', 'line', [{key: 'bcti', label: 'BCTI', ds: bcti, color: pal[4]}], {yTitle: 'điểm', format: x => F.num(x, 0), legend: false}));
-  /* Thẻ gộp cước tàu dầu (hiển thị): chỉ số Baltic BDTI/BCTI (điểm) hoặc TCE theo tuyến (USD/ngày); mỗi chế độ một đơn vị/trục. Các thẻ BDTI, BCTI, TC 1 năm, TCE riêng ở trên vẫn dựng nhưng không hiển thị. */
-  let frMode = 'idx';
-  if (bdti || bcti || tce.length) add('q3', 'Cước tàu dầu: BDTI, BCTI và TCE theo tuyến', 'điểm chỉ số (Baltic) hoặc USD/ngày (TCE)', 12, c => {
-    const modes = [...(bdti || bcti ? [['idx', 'Chỉ số Baltic: BDTI, BCTI']] : []), ...(tce.length ? [['tce', 'TCE theo tuyến (USD/ngày)']] : [])]; if (!modes.some(m => m[0] === frMode)) frMode = modes[0][0];
-    const bar = ui.el('div', 'gf-ctl'); modes.forEach(([k, t]) => { const b = ui.el('button', 'gf-chip', t); b.type = 'button'; b.setAttribute('aria-pressed', String(frMode === k)); b.addEventListener('click', () => { frMode = k; c.redo(); }); bar.append(b); }); c.body.append(bar);
-    const unit = c.el.querySelector('.gf-card-unit'); if (unit) unit.textContent = frMode === 'idx' ? 'điểm chỉ số · Baltic Exchange' : 'USD/ngày · theo tuần, chuỗi mới có từ tháng 10/2026';
-    if (frMode === 'idx') return timeChart(c, 'geo-s6-7d-freight-idx', 'line', [[bdti, 'BDTI (tàu dầu thô)', pal[0], 'bdti'], [bcti, 'BCTI (tàu dầu thành phẩm)', pal[4], 'bcti']].filter(x => x[0]).map(x => ({key: x[3], label: x[1], ds: x[0], color: x[2]})), {yTitle: 'điểm', format: x => F.num(x, 0)});
-    return timeChart(c, 'geo-s6-7d-freight-tce', 'line', tce.map(x => ({key: x[3], label: x[1], ds: x[0], color: x[2]})), {yTitle: 'USD/ngày', format: x => F.num(x, 0)});
-  });
   if (UN.lng_charter) hidden.push(['q3', 'Cước vận tải LNG: ' + UN.lng_charter]);
 
   /* 6.10 cross-asset normalized */
@@ -166,26 +157,22 @@ const reg = () => window.GeoFlows && window.GeoFlows.register('s6', (root, ctx) 
 }, {est: 540});
 
   /* 6.11 small multiples: dòng chảy vật lý vs giá năng lượng, đồng bộ crosshair */
-  const PANELS0 = [['Hormuz · dòng dầu thô xuất đi', 'chỉ số (2025 = 100)', wtoC, colors.crude, 'mean'], ['Brent giao ngay', 'USD/thùng', brent, pal[0], 'last'], ['Cước tàu dầu thô BDTI', 'điểm', bdti, pal[4], 'last'],
-    ['Hormuz · dòng LNG xuất đi', 'chỉ số (2025 = 100)', wtoL, colors.lng, 'mean'], ['LNG JKM (tháng gần)', 'USD/MMBtu', jkm, pal[2], 'last']];
-  /* Hai thẻ: (1) dầu thô qua Hormuz vs Brent vs BDTI (hiển thị); (2) LNG qua Hormuz vs JKM (dựng lazy, không hiển thị). Mỗi panel một đơn vị, đồng bộ crosshair. */
-  const smCard = (title, idxs, gid, est) => {
-    const P = idxs.map(i => PANELS0[i]).filter(p => p[2]); if (P.length < 2) return;
-    add('q4', title, 'mỗi panel một đơn vị · đồng bộ crosshair theo thời gian', 12, c => {
+  const PANELS = [['Hormuz · dòng dầu thô xuất đi', 'chỉ số (2025 = 100)', wtoC, colors.crude, 'mean'], ['Brent giao ngay', 'USD/thùng', brent, pal[0], 'last'], ['Cước tàu dầu thô BDTI', 'điểm', bdti, pal[4], 'last'],
+    ['Hormuz · dòng LNG xuất đi', 'chỉ số (2025 = 100)', wtoL, colors.lng, 'mean'], ['LNG JKM (tháng gần)', 'USD/MMBtu', jkm, pal[2], 'last']].filter(p => p[2]);
+  if (PANELS.length > 1) {
+    add('q4', 'Dòng chảy vật lý và giá năng lượng', 'mỗi panel một đơn vị · đồng bộ crosshair theo thời gian', 12, c => {
       const host = ui.el('div', 'gf-multi'); c.body.append(host);
-      const m = merge(P.map(p => p[2])), st = ST(), v = vw(m.dates, m.cols, st, P.map(p => p[4]));
+      const m = merge(PANELS.map(p => p[2])), st = ST(), v = vw(m.dates, m.cols, st, PANELS.map(p => p[4]));
       if (!v.labels.length) return empty(c);
-      const use = P.map((p, i) => i).filter(i => hasAny(v.values[i])); if (!use.length) return empty(c);
+      const use = PANELS.map((p, i) => i).filter(i => hasAny(v.values[i])); if (!use.length) return empty(c);
       const out = [];
-      use.forEach(i => { const p = P[i]; host.append(ui.el('p', 'gf-pt', `${esc(p[0])} <small>${esc(p[1])}</small>`));
-        out.push(mk('line', host, {id: 'geo-s6-11-' + gid + i, labels: v.labels, freq: st.freq, group: 'gf-s6-sm-' + gid, sync: true, legend: false, height: 150, format: x => F.num(x, p[1].startsWith('USD') ? 2 : 1),
-          series: [{key: 'v' + i, label: p[0], data: v.values[i], color: p[3]}]})); });
-      c.setFooter(srcFoot(use.map(i => ({ds: P[i][2], label: P[i][0]}))));
+      use.forEach(i => { const p = PANELS[i], ser = p[2]; host.append(ui.el('p', 'gf-pt', `${esc(p[0])} <small>${esc(p[1])}</small>`));
+        out.push(mk('line', host, {id: 'geo-s6-11-' + i, labels: v.labels, freq: st.freq, group: 'gf-s6-sm', sync: true, legend: false, height: 150, format: x => F.num(x, p[1].startsWith('USD') ? 2 : 1),
+          series: [{key: 'v' + i, label: p[0], data: v.values[i], color: p[3]}]})); void ser; });
+      c.setFooter(srcFoot(use.map(i => ({ds: PANELS[i][2], label: PANELS[i][0]}))));
       return out;
-    }, {est});
-  };
-  smCard('Dòng dầu thô qua Hormuz, Brent và cước BDTI', [0, 1, 2], 'crude', 560);
-  smCard('Dòng LNG qua Hormuz và giá LNG JKM', [3, 4], 'lng', 400);
+    }, {est: 940});
+  }
   /* Tóm tắt: số mới nhất có thật của từng chuỗi và % đổi so với quan sát cách đó ≥ 7 ngày (cùng chuỗi, cùng đơn vị) */
   const lastPt = ds => { for (let i = ds.values.length - 1; i >= 0; i--) if (isNum(ds.values[i])) return i; return -1; };
   const tile = (k, ds, unit, dg, target) => { if (!ds) return null; const i = lastPt(ds); if (i < 0) return null; const d0 = ds.dates[i], cut = T.addDays(d0, -7); let j = -1;

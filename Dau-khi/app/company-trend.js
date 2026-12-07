@@ -75,14 +75,13 @@ const XM={
 // Ma trận theo khâu (chỉ ngành khai báo): mỗi mục = [tên mục, danh sách chỉ tiêu, khâu áp dụng (id trong D.groups) hoặc null = mọi mã].
 // Bấm chỉ tiêu của một khâu thì chart tự chọn đúng mã của khâu đó.
 const XMATRIX={OIL_FIN:[
-  // 07/12/2026 (người dùng: gọn theo góc nhìn nhà đầu tư): 11 chart thay cho 32 (bỏ cfonp, 5 chỉ tiêu biên/quy mô chung đã có ở 01, chỉ tiêu phụ từng khâu).
-  ['Lõi chung',['roe','ebitdam','nde','divnp'],null],
-  ['Dịch vụ thượng nguồn',['advpct'],['upstream']],
-  ['Khí',['finpbt'],['gas']],
-  ['Vận tải dầu khí',['ndebitda','otherpbt'],['shipping']],
-  ['Lọc dầu',['dio','roce'],['refining']],
-  ['Phân phối xăng dầu',['dio'],['distribution']],
-  ['Hóa dầu & thương mại khác',[],['other']]],
+  ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],
+  ['Dịch vụ thượng nguồn',['advpct','darev','assocpbt','finpbt','dso'],['upstream']],
+  ['Khí',['finpbt','dso','capexda'],['gas']],
+  ['Vận tải dầu khí',['darev','capexda','ndebitda','dep','otherpbt'],['shipping']],
+  ['Lọc dầu',['dio','payinv','roce'],['refining']],
+  ['Phân phối xăng dầu',['dio','paycash','roce'],['distribution']],
+  ['Hóa dầu & thương mại khác',['dso','stcash','roce'],['other']]],
   // 02/12/2026: Dệt may — sợi theo giá bông/xơ và chu kỳ đầu tư; may theo đơn hàng, công nợ, tồn kho; tập đoàn theo lãi liên kết và tài chính.
   TEXTILE_FIN:[
   ['Lõi chung',['roe','ebitdam','nde','cfonp','divnp'],null],

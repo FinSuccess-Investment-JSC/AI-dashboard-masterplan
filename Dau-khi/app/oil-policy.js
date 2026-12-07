@@ -119,15 +119,10 @@ function e10Insight() {
   return `Trong ${R.length} kỳ điều hành ${dmy(R[0].date).slice(0, 5)}–${dmy(R.at(-1).date)}, xăng E10 RON95 đắt hơn E5 RON92 bình quân ${nf(avg)} đ/lít, có ${d.filter(x => x < 0).length} kỳ còn rẻ hơn; E5 RON92 chỉ được bán tới 31/12/2030.`;
 }
 
-function e10Short() {
-  const R = retailRows(); if (R.length < 3) return ''; const d = R.map(r => r.ron95 - r.e5), avg = d.reduce((a, b) => a + b, 0) / d.length;
-  return ` E10 RON95 đắt hơn E5 RON92 bình quân ${nf(avg)} đ/lít trong ${R.length} kỳ, có ${d.filter(x => x < 0).length} kỳ rẻ hơn; E5 RON92 chỉ được bán tới 31/12/2030.`;
-}
-
-/* ---------- chart 4: giá bán lẻ vs giá Singapore, kèm khung nhỏ chênh lệch E10 − E5 (gộp mục E10 cũ) ---------- */
+/* ---------- chart 4: giá bán lẻ vs giá Singapore ---------- */
 function retailChart(c, W) {
   const R = retailRows(); if (R.length < 2) return '';
-  const narrow = W < 560, L = 50, Rt = narrow ? 40 : 46, top = 18, H0 = narrow ? 290 : 320, B = H0 - 26, IH = 62, IT = B + 44, H = IT + IH + 22, t0 = T(R[0].date), t1 = T(R.at(-1).date), X = t => L + (W - L - Rt) * (t - t0) / (t1 - t0);
+  const narrow = W < 560, L = 50, Rt = narrow ? 40 : 46, top = 18, H = narrow ? 290 : 320, B = H - 26, t0 = T(R[0].date), t1 = T(R.at(-1).date), X = t => L + (W - L - Rt) * (t - t0) / (t1 - t0);
   const lo = Math.floor(Math.min(...R.map(r => Math.min(r.ron95, r.e5))) / 2000) * 2000, hi = Math.ceil(Math.max(...R.map(r => r.ron95)) / 2000) * 2000;
   const sv = R.filter(r => r.sg != null).map(r => r.sg), lo2 = Math.floor(Math.min(...sv) / 20) * 20, hi2 = Math.ceil(Math.max(...sv) / 20) * 20;
   const Y = v => B - (B - top) * (v - lo) / (hi - lo), Y2 = v => B - (B - top) * (v - lo2) / (hi2 - lo2);
@@ -141,14 +136,6 @@ function retailChart(c, W) {
   const pk = R.reduce((a, r) => r.ron95 > a.ron95 ? r : a), last = R.at(-1);
   g += txt(Math.min(X(T(pk.date)), W - Rt - 30), Y(pk.ron95) - 9, nf(pk.ron95), 'vl', 'middle', ` fill="${NAVY}"`) + txt(X(T(last.date)) - 4, Y(last.ron95) - 9, nf(last.ron95), 'vl', 'end', ` fill="${NAVY}"`);
   g += txt(L - 6, 10, 'đồng/lít', 'ax', 'end') + txt(W - Rt + 6, 10, 'USD/thùng', 'ax');
-  // khung nhỏ: E10 RON95 − E5 RON92 mỗi kỳ
-  const D = R.map(r => ({t: T(r.date), date: r.date, v: r.ron95 - r.e5})), avg = D.reduce((a, d) => a + d.v, 0) / D.length;
-  const dlo = Math.min(0, Math.floor(Math.min(...D.map(d => d.v)) / 500) * 500), dhi = Math.ceil(Math.max(...D.map(d => d.v)) / 500) * 500, Yd = v => IT + IH - IH * (v - dlo) / (dhi - dlo), bw = Math.max(4, Math.min(12, (W - L - Rt) / D.length * .6));
-  g += txt(L, IT - 10, 'E10 RON95 − E5 RON92 (đ/lít)', 'tkl');
-  [dlo, 0, dhi].filter((v, i, a) => a.indexOf(v) === i).forEach(v => { g += `<line x1="${L}" x2="${W - Rt}" y1="${Yd(v)}" y2="${Yd(v)}" class="${v === 0 ? 'axl' : 'gl'}"/>` + txt(L - 6, Yd(v) + 4, nf(v), 'ax', 'end'); });
-  D.forEach(d => { const x = X(d.t), y0 = Yd(0), y1 = Yd(d.v); g += `<rect x="${(x - bw / 2).toFixed(1)}" y="${Math.min(y0, y1).toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(1, Math.abs(y1 - y0)).toFixed(1)}" rx="2" fill="${d.v >= 0 ? BLUE : BRICK}" fill-opacity=".85"><title>${esc(dmy(d.date))}: E10 RON95 ${d.v > 0 ? 'đắt hơn' : 'rẻ hơn'} E5 RON92 ${nf(Math.abs(d.v))} đ/lít</title></rect>`; });
-  g += `<line x1="${L}" x2="${W - Rt}" y1="${Yd(avg)}" y2="${Yd(avg)}" stroke="${TEAL}" stroke-width="1.8" stroke-dasharray="6 4"/>` + txt(W - Rt + 6, Yd(avg) + 4, 'TB ' + nf(avg), 'ax');
-  mths.forEach((t, i) => { if (narrow && i % 2) return; const dd = new Date(t); g += txt(X(t), IT + IH + 16, `${String(dd.getUTCMonth() + 1).padStart(2, '0')}/${String(dd.getUTCFullYear()).slice(2)}`, 'ax', 'middle'); });
   return svg(W, H, c.title, g);
 }
 
@@ -194,7 +181,7 @@ const legendOf = c => {
   if (c.type === 'recovery') it.push([NAVY, 'Trần hiện hành (Luật 12/2022/QH15)', 'box'], [TEAL, 'Luật Dầu khí 2026: thêm tối đa', 'band']);
   if (c.type === 'timeline') it.push([NAVY, 'Mốc đã diễn ra', 'dot'], ['#fff', 'Mốc dự kiến', 'ring'], [BLUE, 'Khoảng thời gian (mốc cũ bị lùi)', 'box'], [TEAL, 'Khoảng thời gian dự kiến', 'box']);
   if (c.type === 'qcbox') it.push([NAVY, 'Hiện hành', 'box'], [TEAL, 'Dự thảo, chưa áp dụng', 'band']);
-  if (c.type === 'retail') it.push([NAVY, 'RON95 (trục trái)', 'line'], [TEAL, 'E5 RON92 (trục trái)', 'line'], [BRICK, 'Xăng 92 Singapore bình quân kỳ (trục phải)', 'dash'], [BLUE, 'Khung dưới: E10 đắt hơn E5', 'box'], [BRICK, 'E10 rẻ hơn E5', 'box']);
+  if (c.type === 'retail') it.push([NAVY, 'RON95 (trục trái)', 'line'], [TEAL, 'E5 RON92 (trục trái)', 'line'], [BRICK, 'Xăng 92 Singapore bình quân kỳ (trục phải)', 'dash']);
   if (c.type === 'e10') it.push([NAVY, 'E10 đắt hơn E5', 'box'], [BRICK, 'E10 rẻ hơn E5', 'box'], [TEAL, 'Bình quân ' + nf(retailRows().reduce((t, r) => t + r.ron95 - r.e5, 0) / Math.max(1, retailRows().length)) + ' đ/lít', 'dash']);
   if (!it.length) return '';
   return `<div class="op-legend">${it.map(([col, name, kind]) => `<span><i class="k-${kind}"${kind === 'band' ? '' : ` style="--c:${col}"`}></i>${esc(name)}</span>`).join('')}</div>`;
@@ -218,7 +205,7 @@ function mountChart(box, c) {
 const ARROW = {up: '▲', down: '▼', flat: '←'};
 function renderModule(m) {
   const host = root.querySelector(`.op-module[data-mod="${m.id}"]`); if (!host) return;
-  const c = m.chart, auto = m.auto === 'retail' ? (retailInsight() ? retailInsight() + e10Short() : null) : m.auto === 'e10' ? e10Insight() : null, insight = auto || m.insight;
+  const c = m.chart, auto = m.auto === 'retail' ? retailInsight() : m.auto === 'e10' ? e10Insight() : null, insight = auto || m.insight;
   const tick = [...new Set(m.effects.flatMap(e => e.t))];
   host.innerHTML = `<header class="op-mh"><span class="op-code">${esc(m.id)}</span><h3 class="op-title">${esc(m.title)}</h3>${(m.badges || []).map(b => `<span class="op-badge b-${esc(b.k)}">${esc(b.t)}</span>`).join('')}</header>
     <p class="op-concl">${esc(insight)}</p>
@@ -273,34 +260,8 @@ function build() {
   }
 }
 
-/* ---------- A: bảng Chính sách → mã → cơ chế → chiều → hiệu lực; C: lịch catalyst có "so what" theo mã ---------- */
-const DIRTXT = {up: 'tăng', down: 'giảm', flat: 'trung tính'};
-const tk = ([t, dir]) => `<span class="op-dc d-${esc(dir)}" title="${esc(DIRTXT[dir])}"><b aria-hidden="true">${ARROW[dir]}</b>${esc(t)}</span>`;
-function policyTable() {
-  const sec = el('section', 'op-top'); sec.setAttribute('aria-label', 'Chính sách và mã niêm yết');
-  sec.innerHTML = `<h3 class="op-sh">Chính sách nào tác động tới mã nào</h3>
-    <div class="op-tw"><table class="op-tbl"><thead><tr><th>Chính sách</th><th>Cơ chế tác động</th><th>Mã · chiều</th><th>Hiệu lực</th></tr></thead><tbody>${(P.table || []).map(r => `<tr>
-      <td data-l="Chính sách"><b>${esc(r.policy)}</b><a href="#op-m-${esc(r.go.replace('.', '-'))}" class="op-go" data-mod="${esc(r.go)}">Xem chart ${esc(r.go)} →</a></td>
-      <td data-l="Cơ chế">${esc(r.mech)}</td>
-      <td data-l="Mã · chiều"><div class="op-who">${r.who.map(tk).join('')}</div></td>
-      <td data-l="Hiệu lực"><b>${esc(r.when)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ''}</td></tr>`).join('')}</tbody></table></div>
-    <p class="op-note">▲ lợi hơn · ▼ bất lợi hơn · ← không chịu tác động trực tiếp, đọc theo từng kỳ. Chiều lấy từ chip tác động của từng mục bên dưới; chưa phải dự báo lợi nhuận.</p>`;
-  sec.addEventListener('click', e => { const a = e.target.closest('a[data-mod]'); if (!a) return; e.preventDefault(); root.querySelector(`.op-module[data-mod="${a.dataset.mod}"]`)?.scrollIntoView({block: 'start', behavior: 'smooth'}); });
-  return sec;
-}
-function catalystList() {
-  const sec = el('section', 'op-cal'); sec.setAttribute('aria-label', 'Lịch catalyst');
-  sec.innerHTML = `<h3 class="op-sh">Lịch catalyst: sự kiện có ngày và ý nghĩa với từng mã</h3>
-    <ol class="op-cl">${(P.catalysts || []).map(c => { const past = c.d && c.d < NOW; return `<li class="${past ? 'is-past' : c.d ? '' : 'is-open'}"><div class="op-cd">${esc(c.label)}</div><div class="op-cb"><b>${esc(c.title)}</b><ul>${c.so.map(([t, dir, txt]) => `<li><span class="op-dc d-${esc(dir)}"><b aria-hidden="true">${ARROW[dir]}</b>${esc(t)}</span><span>${esc(txt)}</span></li>`).join('')}</ul></div></li>`; }).join('')}</ol>
-    <p class="op-note">Chỉ liệt kê mốc đã có trong văn bản hoặc thông cáo dẫn ở các mục trên; mục "Chưa có ngày" chờ ban hành. Chiều tác động là cơ chế, không phải dự báo con số.</p>`;
-  return sec;
-}
-
 P.modules.forEach(m => { try { renderModule(m); } catch (e) { console.error('oil-policy', m.id, e); } });
 build();
-if (GROUPS.length < 2) nav.hidden = true;
-root.querySelector('.op-groups')?.after(policyTable());
-root.append(catalystList());
 const q = new URLSearchParams(location.search), qg = q.get('policy'), qm = q.get('m');
 const start = GROUPS.some(g => g.id === qg) ? qg : qm && MODS[qm] ? GROUPS.find(g => g.modules.includes(qm))?.id : store.get('op-group');
 showGroup(start, {silent: true});
