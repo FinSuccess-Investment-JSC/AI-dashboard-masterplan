@@ -159,6 +159,7 @@
             setLegend();
           });
           ['.cm-co', '.cm-st'].forEach(s => { const e = host.querySelector(s); if (e) e.addEventListener('click', paint); });
+          host.addEventListener('cm-redrawn', paint);  // lọc từ thanh doanh nghiệp bên ngoài cũng giữ màu theo lưu vữc
         }, 0);
         return [{key: 'basin', name: 'Lưu vực thượng lưu đập', layer: gB, on: true}, {key: 'casc', name: 'Bậc thang (có nguồn)', layer: gC, on: true},
                 {key: 'dam', name: 'Đập / hồ chứa EVN', layer: gD, on: true}, {key: 'lbl', name: 'Nhãn lưu vực', layer: gL, on: true}];

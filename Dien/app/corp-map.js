@@ -62,7 +62,9 @@
     L.geoJSON(window.GAS_BASE, {interactive: false, style: f => f.properties.role === 'nb' ? {color: '#c6ccda', weight: 0.6, fillColor: '#eef0f5', fillOpacity: 1} : {color: '#9aa6c4', weight: 0.8, fillColor: '#ffffff', fillOpacity: 1}}).addTo(map);
     [[16.45, 112.05, 'QĐ. Hoàng Sa (Việt Nam)'], [9.6, 114.3, 'QĐ. Trường Sa (Việt Nam)']].forEach(([la, lo, t]) => L.marker([la, lo], {interactive: false, icon: L.divIcon({className: 'cm-isl', html: esc(t), iconSize: null})}).addTo(map));
     const layer = L.layerGroup().addTo(map);
-    const api = {map, L, host, redraw: () => draw(), select: id => { const p = plants.find(x => x.id === id); if (p?.__m) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 8)); p.__m.openPopup(); } }};
+    const group = host.closest('.pco-thermal') ? 'thermal' : host.closest('.pco-hydro') ? 'hydro' : 'solar';
+    const api = {map, L, host, setCompanies: codes => { S.co = new Set(codes && codes.length ? codes : companies.map(c => c.code)); host.querySelectorAll('.cm-co button').forEach(b => b.setAttribute('aria-pressed', String(S.co.has(b.dataset.c)))); draw(); },
+      redraw: () => draw(), select: id => { const p = plants.find(x => x.id === id); if (p?.__m) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 8)); p.__m.openPopup(); } }};
 
     // lớp phụ do nhóm cung cấp (sông, đường ống, vùng...)
     const extra = (cfg.layers ? cfg.layers(map, L, api) : []) || [];
@@ -74,7 +76,7 @@
 
     const coBox = host.querySelector('.cm-co'), stBox = host.querySelector('.cm-st');
     coBox.innerHTML = '<span>Doanh nghiệp</span>' + companies.map(c => `<button type="button" data-c="${esc(c.code)}" aria-pressed="true" style="--c:${esc(c.color)}"><i></i>${esc(c.code)}</button>`).join('');
-    coBox.hidden = companies.length < 2;
+    coBox.hidden = companies.length < 2 || group === 'thermal';  // nhóm nhiệt điện: thanh chọn doanh nghiệp phía trên điều khiển cả bản đồ và chart
     stBox.innerHTML = '<span>Trạng thái</span>' + ['op', 'con', 'plan'].filter(s => plants.some(p => p.status === s)).map(s => `<button type="button" data-s="${s}" aria-pressed="${S.st.has(s)}">${ST[s]}</button>`).join('');
     stBox.hidden = stBox.querySelectorAll('button').length < 2;
     coBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; S.co.has(c) ? S.co.delete(c) : S.co.add(c); b.setAttribute('aria-pressed', S.co.has(c)); draw(); });
@@ -98,6 +100,7 @@
       const by = {}; plants.filter(p => S.co.has(p.company) && S.st.has(p.status)).forEach(p => { const o = by[p.company] ||= {n: 0, mw: 0, nomw: 0}; o.n++; fin(p.mw) ? o.mw += p.mw : o.nomw++; });
       const tot = Object.values(by).reduce((a, o) => ({n: a.n + o.n, mw: a.mw + o.mw}), {n: 0, mw: 0});
       host.querySelector('.cm-sum').innerHTML = `<b>${nf(tot.n)}</b> nhà máy · <b>${nf(tot.mw)}</b> ${cfg.sizeUnit || 'MW'}` + (companies.length > 1 ? ' — ' + companies.filter(c => by[c.code]).map(c => `<span style="color:${esc(c.color)}"><b>${esc(c.code)}</b></span> ${nf(by[c.code].n)} NM / ${nf(by[c.code].mw)} ${cfg.sizeUnit || 'MW'}${by[c.code].nomw ? ` (+${by[c.code].nomw} chưa có công suất)` : ''}`).join(' · ') : '') + (noGeo.length ? ` · <span class="cm-na">${noGeo.length} nhà máy chưa có tọa độ nên không vẽ</span>` : '');
+      host.dispatchEvent(new Event('cm-redrawn'));  // để module nhóm tô lại marker (vd. tô theo lưu vực)
     }
     host.querySelector('.cm-legend').innerHTML = `<div class="cm-lg-t">Chú giải</div>${companies.map(c => `<div><i style="background:${esc(c.color)}"></i>${esc(c.name || c.code)}</div>`).join('')}
       ${(cfg.legend || []).map(([c, t]) => `<div><i style="background:${esc(c)}"></i>${esc(t)}</div>`).join('')}
@@ -105,6 +108,8 @@
       <div class="cm-lg-t">Kiểu viền</div><div><i class="cm-s-op"></i>Vận hành</div><div><i class="cm-s-con"></i>Đang xây</div><div><i class="cm-s-plan"></i>Quy hoạch / tọa độ ước lượng</div>`;
     new ResizeObserver(() => map.invalidateSize()).observe(el);
     draw();
+    window.addEventListener('corp-co', e => { if (e.detail && e.detail.group === group && host.isConnected) api.setCompanies(e.detail.codes); });
+    if (window.CorpCo && group in window.CorpCo) api.setCompanies(window.CorpCo[group]);   // đồng bộ lựa chọn đã có trước khi bản đồ tải xong
     return api;
   }
 

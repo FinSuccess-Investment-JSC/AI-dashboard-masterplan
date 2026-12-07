@@ -284,7 +284,14 @@
   }
 
   function destroy() { charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã hủy */ } }); charts = []; }
+  // Bấm chip dựng lại cả khối nên trang co lại rồi nhảy lên đầu: giữ chiều cao tối thiểu và neo vị trí khối host trong khung nhìn.
   function paint() {
+    const se = document.scrollingElement, t0 = host.getBoundingClientRect().top; host.style.minHeight = host.offsetHeight + 'px';
+    try { paintInner(); } finally { se.scrollTop += host.getBoundingClientRect().top - t0; requestAnimationFrame(() => { host.style.minHeight = ''; }); }
+    const cos = grpCos(st.grp), main = cos.filter(c => !c.overlap), all = main.every(c => st.co.has(c.code)) && !cos.some(c => c.overlap && st.co.has(c.code)), codes = all ? null : [...st.co];
+    (window.CorpCo = window.CorpCo || {}).hydro = codes; window.dispatchEvent(new CustomEvent('corp-co', {detail: {group: 'hydro', codes}}));  // bản đồ theo doanh nghiệp đang chọn (null = tất cả)
+  }
+  function paintInner() {
     destroy(); host.innerHTML = '';
     const cos = grpCos(st.grp), bar = el('div', 'phm-filter');
     const rowG = el('div', 'phm-row'); rowG.append(el('span', 'phm-l', 'Nhóm dữ liệu'));
