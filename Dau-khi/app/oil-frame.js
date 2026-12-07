@@ -298,15 +298,12 @@ const PICT = [
       {stage: 'out'},
       // 04/12/2026 (người dùng): ĐẦU RA làm lại theo nhu cầu khí → cơ cấu lợi nhuận → GAS Earnings Monitor (app/gas-output.js).
       // Thẻ cũ dau-khi-17 (vị thế PV GAS, mẫu số khác nhau) và #of-ops-gas (KPI một quý) không xóa, vào details.of-rest ẩn.
+      // 07/12/2026 (người dùng): bỏ 2.5 nguồn khí nội địa ĐNB, 2.6 mảng tạo lợi nhuận GAS, 2.9 giá năng lượng tham chiếu, 2.10 LNST khác cùng kỳ (thẻ không xóa, vào details.of-rest ẩn).
       {raw: '#go-kpi-demand'},
       {q: 'Nhu cầu khí từ các nhà máy điện khí đang tăng hay giảm?', id: 'gopower', main: ['#chGoPower']},
-      {q: 'Nguồn khí nội địa cấp được bao nhiêu cho Đông Nam Bộ?', id: 'gobal', main: ['#chGoBalance']},
-      {q: 'Mảng nào tạo ra lợi nhuận cho GAS?', id: 'gomix', main: ['#chGoMix']},
       {raw: '#go-kpi-earn'},
       {q: 'Doanh thu và lợi nhuận GAS qua các quý ra sao?', id: 'gores', main: ['#chGoRes']},
       {q: 'Biên lợi nhuận GAS thay đổi thế nào?', id: 'gomargin', main: ['#chGoMargin']},
-      {q: 'Giá năng lượng tham chiếu đang đi đâu?', id: 'goprice', main: ['#chGoPrice']},
-      {q: 'LNST khác cùng kỳ ở những khoản mục nào?', id: 'gowf', main: ['#chGoWf']},
       {raw: '#go-gaps'},
       L('#of-mt4-plan', 'Nhu cầu khí cho phát điện đến 2030', 'Quy hoạch điện VIII điều chỉnh: nhiệt điện LNG và khí trong nước'),
     ]},
