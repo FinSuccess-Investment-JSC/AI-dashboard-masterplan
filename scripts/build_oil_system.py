@@ -240,7 +240,7 @@ D['crude_oil_terminals'] = [
 # ---- Lọc hóa dầu ----
 R = []
 R.append(asset('dung_quat', 'Nhà máy Lọc dầu Dung Quất — BSR', 'refinery', 15.3525, 108.8297, 'approximate', operator='BSR (Công ty cổ phần Lọc hóa dầu Bình Sơn)', owner='BSR (Petrovietnam)', status='operating',
-    cod='2009', capacity=148000, unit='thùng/ngày', ctype='công suất thiết kế (6,5 triệu tấn dầu thô/năm)', period='9T/2026', short='Dung Quất (BSR)', zoom=1, rank=0, filters=['refining', 'import'], verification='partial',
+    cod='2009', capacity=148000, unit='thùng/ngày', ctype='công suất thiết kế (6,5 triệu tấn dầu thô/năm)', period='9T/2026', short='Dung Quất (BSR)', label_side='left', zoom=1, rank=0, filters=['refining', 'import'], verification='partial',
     detail={'province': 'Quảng Ngãi (KKT Dung Quất, huyện Bình Sơn cũ)', 'design_capacity': '6,5 triệu tấn dầu thô/năm = 148.000 thùng/ngày (BCTN BSR 2025)',
         'target_capacity': '171.000 thùng/ngày sau nâng cấp (báo chí, 2026); trang BSR tiếng Anh ghi 8,5 triệu tấn/năm và 192.000 thùng/ngày: mâu thuẫn, chưa đối chiếu',
         'operating_rate': 'Trên 119% công suất thiết kế năm 2025 (BCTN); khoảng 123% trong 9T/2026 (Báo Đại biểu Nhân dân 04/11/2026)',
@@ -256,7 +256,7 @@ R.append(asset('dung_quat', 'Nhà máy Lọc dầu Dung Quất — BSR', 'refine
     note='Tọa độ lấy từ bản đồ hệ thống khí (tâm KKT Dung Quất); BSR không công bố tọa độ. Công suất thiết kế khác sản lượng thực tế.',
     src=S('bsr_bctn25', 'bsr_dq', 'dbnd_bsr', 'tuoitre_dq', 'tcta_bsr', scope=None)))
 R.append(asset('nghi_son', 'Nhà máy Lọc hóa dầu Nghi Sơn — NSRP', 'refinery', 19.342, 105.798, CITY, operator='NSRP (Công ty TNHH Lọc hóa dầu Nghi Sơn)', owner='Idemitsu 35,1%, KPC 35,1%, Petrovietnam 25,1%, Mitsui Chemicals 4,7%', status='operating',
-    cod='2018', capacity=200000, unit='thùng/ngày', ctype='công suất thiết kế (10 triệu tấn dầu thô/năm)', period='07/2026', short='Nghi Sơn (NSRP)', zoom=1, rank=0, filters=['refining', 'import'], verification='partial',
+    cod='2018', capacity=200000, unit='thùng/ngày', ctype='công suất thiết kế (10 triệu tấn dầu thô/năm)', period='07/2026', short='Nghi Sơn (NSRP)', label_side='left', zoom=1, rank=0, filters=['refining', 'import'], verification='partial',
     detail={'province': 'Thanh Hóa (KKT Nghi Sơn, Tĩnh Gia)', 'design_capacity': '200.000 thùng/ngày; 10 triệu tấn dầu thô/năm', 'target_capacity': 'Khả năng mở rộng mục tiêu 2031, đang tìm đối tác (Hydrocarbon Processing 10/2026)',
         'operating_rate': '125% công suất thiết kế từ 07/2026, đã đảm bảo dầu thô đến hết 11/2026 (theo Tổng giám đốc NSRP)', 'crude_throughput': None,
         'product_output': 'Cung ứng nội địa năm 2026 trên 9,2 triệu tấn, quý IV: 2,69 triệu tấn (theo Hydrocarbon Processing; chưa rõ là số thực hiện hay kế hoạch)',
@@ -391,6 +391,25 @@ TF.append(flow('imp_products', 'import', 'product', 'Nhập khẩu xăng dầu t
     breakdown=[{'name': 'Diesel', 'volume': 5.3, 'unit': 'triệu tấn', 'period': '01–15/11/2026 (lũy kế, sơ bộ)'}, {'name': 'Jet A1', 'volume': 2.0, 'unit': 'triệu tấn (trên)', 'period': '01–15/11/2026'},
                {'name': 'Dầu FO', 'volume': 0.415, 'unit': 'triệu tấn (trên)', 'period': '01–15/11/2026'}, {'name': 'Xăng', 'volume': None, 'unit': 'giảm 11,7% so cùng kỳ, không có số tuyệt đối', 'period': '01–15/11/2026'},
                {'name': 'Dầu hỏa', 'volume': None, 'unit': None, 'period': None}], filters=['import', 'depots']))
+# Trade Gateway (07/12/2026, người dùng): luồng nhập – xuất vẽ thành thẻ nhỏ ngoài khơi gần đầu mối tiếp nhận + một mũi tên ngắn, không vẽ tuyến riêng từng quốc gia.
+# Vị trí thẻ chỉ là chỗ đặt ngoài khơi gần đầu mối (sơ đồ), không phải vị trí tàu. `card` = tên thị trường hiện trên thẻ (chỉ thị trường đã có nguồn); False = chỉ nằm trong popup.
+GATEWAY = {
+    'kuwait_ns': ('crude_ns', 'Nhập dầu thô → Nghi Sơn', 19.30, 106.70, None),
+    'other_crude_ns': ('crude_ns', 'Nhập dầu thô → Nghi Sơn', 19.30, 106.70, None),
+    'imp_dq': ('crude_dq', 'Nhập dầu thô → Dung Quất', 15.62, 109.85, None),
+    'imp_products': ('product_import', 'Nhập xăng dầu thành phẩm qua kho cảng đầu mối', 11.30, 110.40, [[11.30, 109.95], [11.30, 109.40]]),
+    'exp_crude': ('crude_export', 'Xuất khẩu dầu thô', 9.70, 110.05, [[9.70, 110.55], [9.70, 111.25]]),
+}
+CARD_LABEL = {'Tây Phi, Địa Trung Hải, Mỹ, Trung Đông (nhóm khu vực)': 'Tây Phi · Địa Trung Hải · Mỹ · Trung Đông', 'Cộng hòa Congo': 'Congo'}
+for f in TF:
+    g, title, la, lo, arrow = GATEWAY[f['id']]
+    f['gateway'] = {'group': g, 'title': title, 'lat': la, 'lon': lo, 'arrow': ({'from': arrow[0], 'to': arrow[1]} if arrow else None)}
+    f.pop('anchor', None)
+    for c in f['countries']:
+        if c['name'].startswith('Azerbaijan'):
+            c['card'] = False
+        else:
+            c['card'] = CARD_LABEL.get(c['name'], c['name'])
 D['oil_trade_flows'] = TF
 
 # ---- Dự án ----
@@ -438,9 +457,9 @@ D['oil_asset_metrics'] = [
     met('dung_quat', 'Sản lượng sản xuất toàn BSR', 7.94, 'triệu tấn', '2025', 'bsr_bctn25'),
     met('dung_quat', 'Hệ số vận hành so công suất thiết kế', 119, '%', '2025', 'bsr_bctn25', 'Trên 119%'),
     met('nghi_son', 'Hệ số vận hành so công suất thiết kế', 125, '%', 'Từ 07/2026', 'hp_ns'),
-    met('edge_kuwait_ns', 'Nhập dầu thô từ Kuwait (toàn quốc)', 4.12, 'triệu tấn', '10T/2026', 'hq_t10'),
-    met('edge_imp_products', 'Nhập xăng dầu thành phẩm (toàn quốc)', 9.13, 'triệu tấn', '10T/2026', 'hq_t10'),
-    met('edge_exp_crude', 'Xuất khẩu dầu thô', 431, 'nghìn tấn', 'Q1/2026', 'tctc_q1'),
+    met('gw_crude_ns', 'Nhập dầu thô từ Kuwait (toàn quốc)', 4.12, 'triệu tấn', '10T/2026', 'hq_t10'),
+    met('gw_product_import', 'Nhập xăng dầu thành phẩm (toàn quốc)', 9.13, 'triệu tấn', '10T/2026', 'hq_t10'),
+    met('gw_crude_export', 'Xuất khẩu dầu thô', 431, 'nghìn tấn', 'Q1/2026', 'tctc_q1'),
 ]
 D['oil_data_sources'] = [{'id': k, 'title': v[0], 'url': v[1], 'date': v[2]} for k, v in SRC.items()]
 

@@ -1518,6 +1518,7 @@
     }
    ],
    "short": "Dung Quất (BSR)",
+   "label_side": "left",
    "zoom": 1,
    "rank": 0,
    "filters": [
@@ -1593,6 +1594,7 @@
     }
    ],
    "short": "Nghi Sơn (NSRP)",
+   "label_side": "left",
    "zoom": 1,
    "rank": 0,
    "filters": [
@@ -2595,18 +2597,14 @@
    "commodity": "crude",
    "label": "Nhập dầu thô từ Kuwait → Nghi Sơn",
    "label_short": "Kuwait → Nghi Sơn",
-   "anchor": {
-    "lat": 7.7,
-    "lon": 110.3,
-    "bearing": 160
-   },
    "countries": [
     {
      "name": "Kuwait",
      "volume": 4.12,
      "unit": "triệu tấn (toàn quốc)",
      "period": "10T/2026",
-     "source_url": "https://doanhnghiepkinhtexanh.vn/viet-nam-nhap-dau-tho-tu-oman-uae-iraq-10-thang-dat-1069-trieu-tan-a56383.html"
+     "source_url": "https://doanhnghiepkinhtexanh.vn/viet-nam-nhap-dau-tho-tu-oman-uae-iraq-10-thang-dat-1069-trieu-tan-a56383.html",
+     "card": "Kuwait"
     }
    ],
    "breakdown": [],
@@ -2636,7 +2634,14 @@
    "note": "Kuwait là nguồn dầu thiết kế chủ lực của Nghi Sơn. Số 4,12 triệu tấn là toàn quốc (Hải quan), không phải riêng Nghi Sơn; không có chuyến Kuwait từ 04 đến 07/2026. Đường cong chỉ hướng cung ứng.",
    "filters": [
     "import"
-   ]
+   ],
+   "gateway": {
+    "group": "crude_ns",
+    "title": "Nhập dầu thô → Nghi Sơn",
+    "lat": 19.3,
+    "lon": 106.7,
+    "arrow": null
+   }
   },
   {
    "id": "other_crude_ns",
@@ -2644,47 +2649,48 @@
    "commodity": "crude",
    "label": "Nhập dầu thô nguồn khác → Nghi Sơn",
    "label_short": "Oman, UAE, Iraq… → Nghi Sơn",
-   "anchor": {
-    "lat": 8.9,
-    "lon": 111.2,
-    "bearing": 165
-   },
    "countries": [
     {
      "name": "Oman",
      "volume": 1.91,
      "unit": "triệu tấn (toàn quốc)",
-     "period": "10T/2026"
+     "period": "10T/2026",
+     "card": "Oman"
     },
     {
      "name": "UAE",
      "volume": 1.45,
      "unit": "triệu tấn (toàn quốc)",
-     "period": "10T/2026"
+     "period": "10T/2026",
+     "card": "UAE"
     },
     {
      "name": "Iraq",
      "volume": 0.803,
      "unit": "triệu tấn (toàn quốc)",
-     "period": "10T/2026"
+     "period": "10T/2026",
+     "card": "Iraq"
     },
     {
      "name": "Mỹ",
      "volume": null,
      "unit": null,
-     "period": null
+     "period": null,
+     "card": "Mỹ"
     },
     {
      "name": "Angola",
      "volume": null,
      "unit": null,
-     "period": null
+     "period": null,
+     "card": "Angola"
     },
     {
      "name": "Cộng hòa Congo",
      "volume": null,
      "unit": null,
-     "period": null
+     "period": null,
+     "card": "Congo"
     }
    ],
    "breakdown": [],
@@ -2714,7 +2720,14 @@
    "note": "NSRP nêu các nguồn này trong các chuyến hàng mới. Khối lượng Oman, UAE, Iraq là số toàn quốc, không gán cho Nghi Sơn hay Dung Quất; Mỹ, Angola, Congo chưa có khối lượng.",
    "filters": [
     "import"
-   ]
+   ],
+   "gateway": {
+    "group": "crude_ns",
+    "title": "Nhập dầu thô → Nghi Sơn",
+    "lat": 19.3,
+    "lon": 106.7,
+    "arrow": null
+   }
   },
   {
    "id": "imp_dq",
@@ -2722,23 +2735,20 @@
    "commodity": "crude",
    "label": "Nhập dầu thô → Dung Quất",
    "label_short": "Tây Phi, Địa Trung Hải, Mỹ, Trung Đông → Dung Quất",
-   "anchor": {
-    "lat": 10.2,
-    "lon": 112.0,
-    "bearing": 170
-   },
    "countries": [
     {
      "name": "Tây Phi, Địa Trung Hải, Mỹ, Trung Đông (nhóm khu vực)",
      "volume": null,
      "unit": null,
-     "period": "03/2026"
+     "period": "03/2026",
+     "card": "Tây Phi · Địa Trung Hải · Mỹ · Trung Đông"
     },
     {
      "name": "Azerbaijan (thỏa thuận khung SOCAR, 2 triệu thùng/tháng từ 07/2025: chỉ là MOU, không phải khối lượng thực nhập)",
      "volume": null,
      "unit": null,
-     "period": null
+     "period": null,
+     "card": false
     }
    ],
    "breakdown": [],
@@ -2768,7 +2778,14 @@
    "note": "Dầu nhập khoảng 30–35% nguồn cấp theo Tuổi Trẻ 03/2026 (ước tính báo chí, chưa phải số BSR); không có khối lượng theo từng quốc gia.",
    "filters": [
     "import"
-   ]
+   ],
+   "gateway": {
+    "group": "crude_dq",
+    "title": "Nhập dầu thô → Dung Quất",
+    "lat": 15.62,
+    "lon": 109.85,
+    "arrow": null
+   }
   },
   {
    "id": "exp_crude",
@@ -2776,23 +2793,20 @@
    "commodity": "crude",
    "label": "Xuất khẩu dầu thô nội địa",
    "label_short": "Xuất khẩu dầu thô",
-   "anchor": {
-    "lat": 13.0,
-    "lon": 112.4,
-    "bearing": 20
-   },
    "countries": [
     {
      "name": "Úc",
      "volume": 259,
      "unit": "nghìn tấn",
-     "period": "Q1/2026"
+     "period": "Q1/2026",
+     "card": "Úc"
     },
     {
      "name": "ASEAN",
      "volume": 112,
      "unit": "nghìn tấn",
-     "period": "Q1/2026"
+     "period": "Q1/2026",
+     "card": "ASEAN"
     }
    ],
    "breakdown": [],
@@ -2813,7 +2827,23 @@
    "note": "Tổng xuất khẩu dầu thô Q1/2026: 431 nghìn tấn. Chỉ có hai nhóm thị trường; không chỉ định mỏ hay FPSO/FSO xuất hàng nên không vẽ tuyến từ công trình cụ thể.",
    "filters": [
     "import"
-   ]
+   ],
+   "gateway": {
+    "group": "crude_export",
+    "title": "Xuất khẩu dầu thô",
+    "lat": 9.7,
+    "lon": 110.05,
+    "arrow": {
+     "from": [
+      9.7,
+      110.55
+     ],
+     "to": [
+      9.7,
+      111.25
+     ]
+    }
+   }
   },
   {
    "id": "imp_products",
@@ -2821,29 +2851,27 @@
    "commodity": "product",
    "label": "Nhập khẩu xăng dầu thành phẩm",
    "label_short": "Nhập xăng dầu thành phẩm",
-   "anchor": {
-    "lat": 11.4,
-    "lon": 111.4,
-    "bearing": 200
-   },
    "countries": [
     {
      "name": "Singapore",
      "volume": 2.38,
      "unit": "triệu tấn",
-     "period": "10T/2026"
+     "period": "10T/2026",
+     "card": "Singapore"
     },
     {
      "name": "Hàn Quốc",
      "volume": 2.19,
      "unit": "triệu tấn",
-     "period": "10T/2026"
+     "period": "10T/2026",
+     "card": "Hàn Quốc"
     },
     {
      "name": "Malaysia",
      "volume": 1.72,
      "unit": "triệu tấn",
-     "period": "10T/2026"
+     "period": "10T/2026",
+     "card": "Malaysia"
     }
    ],
    "breakdown": [
@@ -2903,7 +2931,23 @@
    "filters": [
     "import",
     "depots"
-   ]
+   ],
+   "gateway": {
+    "group": "product_import",
+    "title": "Nhập xăng dầu thành phẩm qua kho cảng đầu mối",
+    "lat": 11.3,
+    "lon": 110.4,
+    "arrow": {
+     "from": [
+      11.3,
+      109.95
+     ],
+     "to": [
+      11.3,
+      109.4
+     ]
+    }
+   }
   }
  ],
  "oil_projects": [
@@ -3397,7 +3441,7 @@
    "note": null
   },
   {
-   "asset_id": "edge_kuwait_ns",
+   "asset_id": "gw_crude_ns",
    "metric": "Nhập dầu thô từ Kuwait (toàn quốc)",
    "value": 4.12,
    "unit": "triệu tấn",
@@ -3407,7 +3451,7 @@
    "note": null
   },
   {
-   "asset_id": "edge_imp_products",
+   "asset_id": "gw_product_import",
    "metric": "Nhập xăng dầu thành phẩm (toàn quốc)",
    "value": 9.13,
    "unit": "triệu tấn",
@@ -3417,7 +3461,7 @@
    "note": null
   },
   {
-   "asset_id": "edge_exp_crude",
+   "asset_id": "gw_crude_export",
    "metric": "Xuất khẩu dầu thô",
    "value": 431,
    "unit": "nghìn tấn",

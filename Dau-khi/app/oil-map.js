@@ -17,22 +17,24 @@ const load = (src, css) => new Promise((ok, no) => {
 });
 
 // Màu theo quy chuẩn thiết kế (spec 11/2026).
-const COL = {field: '#B7791F', fpso: '#C2410C', refinery: '#2563EB', storage: '#7C3AED', port: '#EA580C', dist: '#15803D', future: '#94A3B8', basin: '#2938A8'};
+const COL = {field: '#B7791F', fpso: '#C2410C', refinery: '#2563EB', storage: '#7C3AED', port: '#EA580C', dist: '#15803D', export: '#15803D', future: '#94A3B8', basin: '#2938A8'};
 const STATUS = {producing: 'Đang khai thác', operating: 'Đang vận hành', construction: 'Đang triển khai', developing: 'Đang phát triển', approved: 'Đã phê duyệt', preparing: 'Chuẩn bị đầu tư',
   planned: 'Quy hoạch', suspended: 'Tạm dừng', stopped: 'Đã dừng / ngừng khai thác', declining: 'Đang khai thác, sản lượng suy giảm', to_verify: 'Chưa xác minh trạng thái'};
 const KIND = {field: 'Mỏ dầu / condensate', fpso: 'FPSO (xử lý, lưu trữ, xuất dầu)', fso: 'FSO (lưu trữ, xuất dầu)', platform: 'Giàn khai thác', buoy: 'Phao / điểm xuất dầu ngoài khơi', crude_term: 'Cảng / phao nhập dầu thô',
-  refinery: 'Nhà máy lọc hóa dầu', port: 'Cảng xăng dầu', tank: 'Kho / tổng kho xăng dầu', dist: 'Trung tâm phân phối', project: 'Dự án mới / mở rộng', edge: 'Hướng nhập – xuất (rìa bản đồ)'};
+  refinery: 'Nhà máy lọc hóa dầu', port: 'Cảng xăng dầu', tank: 'Kho / tổng kho xăng dầu', dist: 'Trung tâm phân phối', project: 'Dự án mới / mở rộng', edge: 'Hướng nhập – xuất', gateway: 'Trade Gateway (nhập – xuất khẩu)'};
 const CONN = {physical_pipeline: 'Đường ống thực tế', confirmed_supply_relationship: 'Quan hệ cung ứng đã xác nhận', documented_shipping_route: 'Tuyến tàu có tài liệu',
   schematic_supply_flow: 'Luồng cung ứng sơ đồ (không phải hành trình tàu thực tế)', planned_connection: 'Kết nối dự kiến'};
 const VERIFIED_CONN = new Set(['physical_pipeline', 'confirmed_supply_relationship', 'documented_shipping_route']);
-const MODE = {pipeline: 'Đường ống', tanker: 'Tàu chở dầu', road: 'Đường bộ', barge: 'Sà lan', mixed: 'Hỗn hợp', offshore: 'Kết nối ngoài khơi (cấu hình ống/phao chưa công bố)'};
+const MODE = {pipeline: 'Đường ống', tanker: 'Tàu chở dầu', road: 'Đường bộ', barge: 'Sà lan', mixed: 'Hỗn hợp', offshore: 'Kết nối ngoài khơi (cấu hình ống/phao chưa công bố)', gateway: 'Luồng cung ứng sơ đồ (chỉ hướng hàng hóa)'};
 const COMMODITY = {crude: 'Dầu thô', condensate: 'Condensate', product: 'Xăng dầu thành phẩm', gasoline: 'Xăng', diesel: 'Diesel', jet: 'Jet A1', kerosene: 'Dầu hỏa', fo: 'Dầu FO', mixed: 'Nhiều loại'};
 const VERIF = {verified: 'Đã đối chiếu nguồn', partial: 'Đối chiếu một phần', to_verify: 'Chưa đối chiếu đủ'};
 const ACC = {exact: 'chính xác', approximate: 'gần đúng', approximate_basin: 'gần đúng cấp bể/lô', approximate_city: 'gần đúng cấp thành phố', schematic: 'sơ đồ', schematic_between_nodes: 'sơ đồ nối các nút'};
 const FILTERS = [['all', 'Tất cả hệ thống'], ['cuulong', 'Bể Cửu Long'], ['ncs', 'Bể Nam Côn Sơn'], ['malay', 'Bể Malay – Thổ Chu'], ['import', 'Nhập khẩu dầu thô'], ['refining', 'Lọc hóa dầu'], ['depots', 'Kho cảng xăng dầu'], ['distribution', 'Phân phối'], ['projects', 'Dự án mới']];
-const LAYERS = [['fields', '01 Mỏ dầu'], ['offshore', '02 FPSO / FSO'], ['flows', '03 Dầu thô'], ['refinery', '04 Lọc hóa dầu'], ['imports', '05 Nhập thành phẩm'], ['storage', '06 Kho cảng'], ['distribution', '07 Phân phối'], ['projects', '08 Dự án mới']];
+const LAYERS = [['fields', '01 Mỏ dầu'], ['offshore', '02 FPSO / FSO'], ['flows', '03 Dầu thô nội địa'], ['refinery', '04 Lọc hóa dầu'], ['trade', '05 Xuất nhập khẩu'], ['storage', '06 Kho cảng'], ['distribution', '07 Phân phối'], ['projects', '08 Dự án mới']];
+// Preset chế độ hiển thị (07/12/2026): mỗi preset bật một nhóm lớp; 'Bộ lọc nâng cao' giữ bộ lọc bể/lớp chi tiết.
+const PRESETS = [['all', 'Tất cả', null], ['domestic', 'Hệ thống nội địa', ['fields', 'offshore', 'flows', 'refinery', 'storage']], ['trade', 'Xuất nhập khẩu', ['trade', 'refinery', 'offshore', 'storage']], ['dist', 'Phân phối xăng dầu', ['storage', 'distribution']]];
 const BASIN_FILTER = {cuu_long: 'cuulong', nam_con_son: 'ncs', malay_tho_chu: 'malay'};
-const ROUTE_LAYER = {field_to_facility: 'offshore', crude_domestic_to_refinery: 'flows', crude_export: 'flows', crude_import: 'flows', product_import: 'imports', product_pipeline: 'storage', product_logistics: 'storage', distribution: 'distribution', planned: 'projects'};
+const ROUTE_LAYER = {field_to_facility: 'offshore', crude_domestic_to_refinery: 'flows', crude_export: 'trade', crude_import: 'trade', product_import: 'trade', product_pipeline: 'storage', product_logistics: 'storage', distribution: 'distribution', planned: 'projects'};
 
 const ICON = {
   field: c => `<path d="M12 2 7 20h10L12 2z" fill="none" stroke="${c}" stroke-width="2"/><path d="M8.5 14h7M9.7 9.5h4.6" stroke="${c}" stroke-width="1.6"/><path d="M4 21h16" stroke="${c}" stroke-width="2"/>`,
@@ -59,13 +61,16 @@ function build(host, D, GB) {
   const card = document.createElement('div'); card.className = 'card fb-gm fb-om'; card.dataset.blockId = 'dau-khi-oil-map'; card.dataset.updateKind = 'static'; card.dataset.cadence = 'event';
   card.innerHTML = `<div class="chart-title">Bản đồ hệ thống cung cấp dầu Việt Nam</div>
     <div class="chart-sub">Mỏ dầu → lưu trữ ngoài khơi → vận chuyển dầu thô → lọc hóa dầu → kho cảng → phân phối xăng dầu. Kéo để di chuyển, cuộn hoặc nút +/− để phóng to; bấm một đối tượng để xem chi tiết và các kết nối đã xác minh.</div>
+    <div class="fb-om-presets" role="group" aria-label="Chế độ hiển thị">${PRESETS.map(([k, t], i) => `<button type="button" data-p="${k}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div>
+    <details class="fb-om-adv"><summary>Bộ lọc nâng cao</summary>
     <div class="fb-gm-ctl"><div class="fb-gm-seg fb-gm-sys" role="group" aria-label="Lọc hệ thống dầu">${FILTERS.map(([k, t], i) => `<button type="button" data-v="${k}" aria-pressed="${i === 0}">${esc(t)}</button>`).join('')}</div></div>
     <div class="fb-om-layers" role="group" aria-label="Bật tắt từng lớp">${LAYERS.map(([k, t]) => `<label><input type="checkbox" data-layer="${k}" checked><span>${esc(t)}</span></label>`).join('')}</div>
+    </details>
     <div class="fb-gm-wrap"><div class="fb-gm-map" role="application" aria-label="Bản đồ hệ thống dầu Việt Nam"><div class="fb-gm-loading">Đang tải bản đồ…</div></div>
       <div class="fb-om-btns"><button type="button" data-act="reset" title="Về khung nhìn ban đầu, bỏ lọc và bỏ chọn">Đặt lại</button><button type="button" data-act="full" title="Toàn màn hình" aria-pressed="false">Toàn màn hình</button></div>
       <div class="fb-om-legend open"><button type="button" class="fb-om-lgt" aria-expanded="true">Chú giải <i></i></button><div class="fb-om-lgb"></div></div>
       <aside class="fb-gm-side" aria-live="polite"></aside></div>
-    <div class="fb-om-note">Các tuyến tàu và luồng logistics là <b>luồng cung ứng sơ đồ</b>, không phải hành trình tàu thực tế; đường cong nét đứt = vận chuyển bằng tàu, nét liền = đường ống có thật. Vị trí ngoài khơi và cấp thành phố là gần đúng.</div>
+    <div class="fb-om-note">Mũi tên ở thẻ xuất nhập khẩu chỉ <b>hướng cung ứng</b>, không phải hành trình tàu thực tế; nét đứt = vận chuyển biển theo sơ đồ, nét liền = đường ống có thật. Vị trí ngoài khơi, vị trí thẻ và vị trí cấp thành phố là gần đúng.</div>
     <div class="pw-src">Nguồn: ${esc(D.meta && D.meta.source_note || 'Petrovietnam, Vietsovpetro, PVEP, PTSC, BSR, NSRP, Petrolimex, PVOIL, Bộ Công Thương, Hải quan Việt Nam')} (nguồn, ngày công bố và phạm vi ghi theo từng đối tượng, bấm để xem); nền bản đồ: Natural Earth 1:10m. ${esc(D.meta && D.meta.precision_note || '')}</div>`;
   host.append(card);
   Promise.all([load(LEAF_CSS, true), load(LEAF_JS), window.GAS_BASE ? null : load('../Phan-bon/app/gas-base.js?v=' + encodeURIComponent((D.meta && D.meta.updated) || ''))])
@@ -94,7 +99,7 @@ function draw(card, D, GB) {
   const layers = [];            // {type:'basin'|'node'|'route', id, layer, obj, ...}
   const N = {};                 // id → bản ghi nút đã chuẩn hóa
   const ROUTES = [];
-  const S = {sys: 'all', sel: null, hl: new Set(), on: Object.fromEntries(LAYERS.map(([k]) => [k, true]))};
+  const S = {sys: 'all', preset: 'all', sel: null, hl: new Set(), on: Object.fromEntries(LAYERS.map(([k]) => [k, true]))};
 
   // Bể trầm tích: polygon lấy từ hệ thống khí (đã xác minh), gắn id bể dầu.
   const gb = Object.fromEntries(((GB && GB.basins) || []).map(b => [b.id, b]));
@@ -138,28 +143,37 @@ function draw(card, D, GB) {
   function capText(a) { return a.capacity == null ? 'N/A' : `${Number(a.capacity).toLocaleString('vi-VN')} ${a.capacity_unit || ''}${a.capacity_type ? ` (${a.capacity_type})` : ''}`; }
 
   // Luồng nhập – xuất ở rìa bản đồ → tuyến giả lập nối tới nút đích (chỉ khi nguồn nêu đích).
-  const edgeNodes = [];
-  (D.oil_trade_flows || []).forEach(f => {
-    if (!f.anchor || !num(f.anchor.lat)) return;
-    const id = 'edge_' + f.id, imp = f.direction !== 'export', col = f.commodity === 'product' ? COL.storage : COL.field;
-    const o = {...f, id, name: f.label, kind: 'edge', group: 'oil_trade_flows', layer: f.commodity === 'product' ? 'imports' : 'flows', latitude: f.anchor.lat, longitude: f.anchor.lon};
+  // Trade Gateway Card (07/12/2026, người dùng): luồng nhập – xuất gộp theo đầu mối thành một thẻ nhỏ ngoài khơi + một mũi tên ngắn; không vẽ tuyến riêng từng quốc gia.
+  // Vị trí thẻ chỉ là chỗ đặt gần đầu mối (sơ đồ), không phải vị trí tàu; thẻ chỉ ghi thị trường đã có nguồn trong database.
+  const GWS = {};
+  (D.oil_trade_flows || []).forEach(f => { const g = f.gateway; if (g && num(g.lat) && num(g.lon)) (GWS[g.group] = GWS[g.group] || {g, flows: []}).flows.push(f); });
+  Object.entries(GWS).forEach(([grp, G]) => {
+    const fl = G.flows, f0 = fl[0], imp = f0.direction !== 'export', id = 'gw_' + grp, prod = f0.commodity === 'product';
+    const col = prod ? COL.storage : imp ? COL.field : COL.export;
+    const seen = new Set(), srcAll = fl.flatMap(f => f.sources || []).filter(x => x.url && !seen.has(x.url) && seen.add(x.url));
+    const o = {id, name: G.g.title, kind: 'gateway', group: 'oil_trade_flows', layer: 'trade', direction: f0.direction, commodity: f0.commodity, countries: fl.flatMap(f => f.countries || []), breakdown: fl.flatMap(f => f.breakdown || []),
+      sources: srcAll, source_url: srcAll[0] && srcAll[0].url, source_date: srcAll[0] && srcAll[0].date, period: fl.map(f => f.period).find(Boolean), location_accuracy: 'schematic', latitude: G.g.lat, longitude: G.g.lon,
+      note: [...new Set(fl.map(f => f.note).filter(Boolean))].join(' '), last_verified_at: D.meta && D.meta.updated};
     N[id] = o;
-    const ang = f.anchor.bearing != null ? f.anchor.bearing : (imp ? 0 : 0);
-    const m = L.marker([f.anchor.lat, f.anchor.lon], {icon: L.divIcon({className: 'fb-gm-ic fb-om-ic k-edge', html: `<svg viewBox="0 0 24 24" width="22" height="22" style="transform:rotate(${ang}deg)">${ICON.edge(col)}</svg><span class="fb-om-lab edge" data-r="1" style="color:${col}">${esc(f.label_short || f.label)}</span>`, iconSize: [22, 22], iconAnchor: [11, 11]}), zIndexOffset: 200, title: f.label}).addTo(map);
-    m.bindTooltip(`<b>${esc(f.label)}</b><br>${esc(imp ? 'Nhập khẩu' : 'Xuất khẩu')} · ${esc(COMMODITY[f.commodity] || '')}${f.period ? ' · ' + esc(f.period) : ''}`, {direction: 'top', offset: [0, -11], className: 'fb-gm-tip'});
+    const names = o.countries.filter(c => c.card).map(c => c.card);
+    const m = L.marker([G.g.lat, G.g.lon], {icon: L.divIcon({className: 'fb-om-gwi', iconSize: [0, 0], html: `<div class="fb-om-gw" style="--c:${col}"><b>${esc(G.g.title)}</b>${names.length ? `<span>${names.map(esc).join(' · ')}</span>` : ''}</div>`}),
+      zIndexOffset: 400, keyboard: true, title: G.g.title}).addTo(map);
+    m.bindTooltip(`<b>${esc(G.g.title)}</b><br>${imp ? 'Nhập khẩu' : 'Xuất khẩu'} · ${esc(COMMODITY[f0.commodity] || '')}${o.period ? ' · ' + esc(o.period) : ''}<br><i>Bấm để xem thị trường, số liệu và nguồn</i>`, {direction: 'top', offset: [0, -14], className: 'fb-gm-tip'});
     m.on('click', ev => { L.DomEvent.stopPropagation(ev); select(id); });
-    const rec = {type: 'node', id, layer: o.layer, obj: m, a: o, kind: 'edge', rank: 1, tier: 1, sz: 22, filters: new Set(f.filters || (f.commodity === 'crude' ? ['import'] : []))};
-    layers.push(rec); o.rec = rec; edgeNodes.push(o);
-    (f.target_ids || f.origin_ids || []).forEach(t => ROUTES.push({route_id: 'rt_' + f.id + '_' + t, origin_id: imp ? id : t, destination_id: imp ? t : id, transport_mode: 'tanker', commodity_type: f.commodity,
-      connection_type: f.connection_type || 'schematic_supply_flow', geometry_accuracy: 'schematic', operational_status: 'operating', source_url: f.source_url, source_date: f.source_date,
-      flow_class: f.commodity === 'product' ? 'product_import' : imp ? 'crude_import' : 'crude_export', filters: f.filters || ['import'], sources: f.sources, label: f.label_short, curved: true, fromFlow: true}));
+    const rec = {type: 'node', id, layer: 'trade', obj: m, a: o, kind: 'gateway', rank: -1, tier: 1, sz: 30, filters: new Set(fl.flatMap(f => f.filters || ['import']))};
+    layers.push(rec); o.rec = rec;
+    const targets = [...new Set(fl.flatMap(f => f.target_ids || []))], conn = fl.some(f => f.connection_type === 'confirmed_supply_relationship') ? 'confirmed_supply_relationship' : 'schematic_supply_flow';
+    const base = {origin_id: id, transport_mode: 'gateway', commodity_type: f0.commodity, connection_type: conn, geometry_accuracy: 'schematic', operational_status: 'operating', flow_class: prod ? 'product_import' : imp ? 'crude_import' : 'crude_export',
+      filters: [...rec.filters], sources: srcAll, source_url: o.source_url, source_date: o.source_date, gateway: true, col, label: G.g.title, note: 'Mũi tên chỉ hướng cung ứng, không phải hành trình tàu.'};
+    if (targets.length) targets.forEach(t => ROUTES.push({...base, route_id: 'rt_' + id + '_' + t, destination_id: t}));
+    else if (G.g.arrow) { const a = G.g.arrow; ROUTES.push({...base, route_id: 'rt_' + id + '_arrow', destination_id: null, geometry: [[a.from[1], a.from[0]], [a.to[1], a.to[0]]], connection_type: 'schematic_supply_flow'}); }
   });
   (D.oil_supply_routes || []).forEach(r => ROUTES.push(r));
 
   // Tuyến.
   const arrowLayer = L.layerGroup().addTo(map);
-  const colorOf = r => r.connection_type === 'planned_connection' || r.operational_status === 'planned' ? COL.future : r.commodity_type === 'product' || /product|gasoline|diesel|jet|kerosene|fo/.test(r.commodity_type || '') ? COL.storage : COL.field;
-  const dashOf = r => r.connection_type === 'physical_pipeline' && r.operational_status !== 'planned' ? null : r.connection_type === 'planned_connection' || r.operational_status === 'planned' ? '3 7' : '9 7';
+  const colorOf = r => r.col || r.connection_type === 'planned_connection' || r.operational_status === 'planned' ? COL.future : r.commodity_type === 'product' || /product|gasoline|diesel|jet|kerosene|fo/.test(r.commodity_type || '') ? COL.storage : COL.field;
+  const dashOf = r => r.gateway ? '5 4' : r.connection_type === 'physical_pipeline' && r.operational_status !== 'planned' ? null : r.connection_type === 'planned_connection' || r.operational_status === 'planned' ? '3 7' : '9 7';
   const pos = id => { const n = N[id]; return n && num(n.latitude) ? [n.latitude, n.longitude] : null; };
   function curve(a, b, bend) {
     const dx = b[1] - a[1], dy = b[0] - a[0], c = [(a[0] + b[0]) / 2 + (-dx) * bend, (a[1] + b[1]) / 2 + dy * bend], pts = [];
@@ -193,6 +207,9 @@ function draw(card, D, GB) {
     arrowLayer.clearLayers();
     const z = map.getZoom(), every = z >= 8 ? 80 : z >= 7 ? 120 : 170;
     layers.filter(l => l.type === 'route' && l.shown && l.r.connection_type !== 'planned_connection').forEach(l => {
+      if (l.r.gateway) { const q = l.obj.getLatLngs(), a = map.latLngToLayerPoint(q[0]), b = map.latLngToLayerPoint(q[q.length - 1]), x = a.x + (b.x - a.x) * .78, y = a.y + (b.y - a.y) * .78, ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        arrowLayer.addLayer(L.marker(map.layerPointToLatLng([x, y]), {interactive: false, keyboard: false, opacity: l.dimmed ? .15 : 1, icon: L.divIcon({className: 'fb-gm-arrow', iconSize: [14, 14], iconAnchor: [7, 7],
+          html: `<svg viewBox="0 0 10 10" width="14" height="14" style="transform:rotate(${ang}deg)"><path d="M1 1 9 5 1 9z" fill="${l.col}"/></svg>`})})); return; }
       const pts = l.obj.getLatLngs().map(x => map.latLngToLayerPoint(x)); let acc = every / 2;
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1], b = pts[i], len = a.distanceTo(b);
@@ -229,16 +246,17 @@ function draw(card, D, GB) {
       const e = l.obj.getElement(); if (!e) return;
       const focus = S.sel && S.hl.has(l.id);
       const vis = focus || l.tier <= t; e.style.display = vis ? '' : 'none'; if (!vis) return;
-      const p = map.latLngToContainerPoint(l.obj.getLatLng()), h = l.sz / 2, ib = [p.x - h, p.y - h, p.x + h, p.y + h];
+      const p = map.latLngToContainerPoint(l.obj.getLatLng());
+      if (l.kind === 'gateway') { const g = e.firstElementChild, gw = (g && g.offsetWidth) || 190, gh = (g && g.offsetHeight) || 44; placed.push([p.x - gw / 2, p.y - gh / 2, p.x + gw / 2, p.y + gh / 2]); return; }   // thẻ gateway xếp trước: nhãn khác tránh thẻ
+      const h = l.sz / 2, ib = [p.x - h, p.y - h, p.x + h, p.y + h];
       placed.push(ib);
       const lab = e.querySelector('.fb-om-lab'); if (!lab) return;
       lab.classList.remove('lh', 'lf');
-      if (l.dimmed && !focus) { lab.classList.add('lh'); return; }
+      if ((l.dimmed && !focus) || (l.rank > t && !focus)) { lab.classList.add('lh'); return; }   // mức zoom thấp chỉ ghi tên công trình quan trọng
       const w = (lab.textContent.length * (l.kind === 'refinery' ? 7.4 : 6.3)) + 6, hh = 14;
-      const R = [p.x + h + 3, p.y - hh / 2, p.x + h + 3 + w, p.y + hh / 2], Lf = [p.x - h - 3 - w, p.y - hh / 2, p.x - h - 3, p.y + hh / 2];
-      if (!hit(R, placed)) placed.push(R);
-      else if (!hit(Lf, placed)) { lab.classList.add('lf'); placed.push(Lf); }
-      else lab.classList.add('lh');
+      const R = [p.x + h + 3, p.y - hh / 2, p.x + h + 3 + w, p.y + hh / 2], Lf = [p.x - h - 3 - w, p.y - hh / 2, p.x - h - 3, p.y + hh / 2], pref = l.a && l.a.label_side === 'left' ? [[Lf, true], [R, false]] : [[R, false], [Lf, true]];
+      const ok = pref.find(([b]) => !hit(b, placed));
+      if (ok) { placed.push(ok[0]); if (ok[1]) lab.classList.add('lf'); } else lab.classList.add('lh');
     });
   }
 
@@ -250,16 +268,28 @@ function draw(card, D, GB) {
   function clearSel() { if (!S.sel) return; S.sel = null; S.hl = new Set(); apply(); side.classList.remove('open'); projectList(); }
   map.on('click', clearSel);
 
-  // Điều khiển.
-  const ctl = card.querySelector('.fb-gm-ctl');
+  // Điều khiển: preset (Tất cả | Hệ thống nội địa | Xuất nhập khẩu | Phân phối xăng dầu) + bộ lọc nâng cao thu gọn được (bể, lớp).
+  const ctl = card.querySelector('.fb-gm-ctl'), pbar = card.querySelector('.fb-om-presets');
+  const markPreset = k => { S.preset = k; pbar.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.p === k))); };
+  const syncLayerBoxes = () => card.querySelectorAll('.fb-om-layers input').forEach(c => { c.checked = S.on[c.dataset.layer] !== false; });
+  const resetSys = () => ctl.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0)));
+  pbar.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const pr = PRESETS.find(x => x[0] === b.dataset.p); if (!pr) return;
+    markPreset(pr[0]); S.sys = 'all'; resetSys(); LAYERS.forEach(([k]) => { S.on[k] = !pr[2] || pr[2].includes(k); }); syncLayerBoxes();
+    S.sel = null; S.hl = new Set(); side.classList.remove('open'); apply(); fit();
+  });
   ctl.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     ctl.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    S.sys = b.dataset.v; S.sel = null; S.hl = new Set(); side.classList.remove('open'); apply(); fit();
+    markPreset(null); S.sys = b.dataset.v; S.sel = null; S.hl = new Set(); side.classList.remove('open'); apply(); fit();
   });
-  card.querySelector('.fb-om-layers').addEventListener('change', e => { const c = e.target.closest('input[data-layer]'); if (!c) return; S.on[c.dataset.layer] = c.checked; if (S.sel && !c.checked) { S.sel = null; S.hl = new Set(); side.classList.remove('open'); } apply(); });
+  card.querySelector('.fb-om-layers').addEventListener('change', e => { const c = e.target.closest('input[data-layer]'); if (!c) return; markPreset(null); S.on[c.dataset.layer] = c.checked; if (S.sel && !c.checked) { S.sel = null; S.hl = new Set(); side.classList.remove('open'); } apply(); });
   const fit = () => {
-    if (S.sys === 'all') { map.flyToBounds(HOME, {duration: .5}); return; }
+    if (S.sys === 'all') {
+      const vis = []; if (S.preset && S.preset !== 'all') layers.forEach(l => { if (l.shown && l.type === 'node') vis.push(l.obj.getLatLng()); });
+      if (vis.length > 1) map.flyToBounds(L.latLngBounds(vis).pad(.12), {duration: .5, maxZoom: 8.5}); else map.flyToBounds(HOME, {duration: .5});
+      return;
+    }
     const pts = [];
     layers.forEach(l => { if (!l.shown || !l.filters.has(S.sys)) return; if (l.type === 'node') pts.push(l.obj.getLatLng()); else if (l.type === 'route') pts.push(...l.obj.getLatLngs()); else if (l.type === 'basin') pts.push(...l.obj.getLatLngs()[0]); });
     if (pts.length > 1) map.flyToBounds(L.latLngBounds(pts).pad(.12), {duration: .5, maxZoom: 9.5}); else if (pts.length === 1) map.flyTo(pts[0], 8, {duration: .5});
@@ -267,8 +297,8 @@ function draw(card, D, GB) {
   const full = card.querySelector('[data-act="full"]');
   card.querySelector('.fb-om-btns').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.act === 'reset') { S.sys = 'all'; S.sel = null; S.hl = new Set(); LAYERS.forEach(([k]) => S.on[k] = true); card.querySelectorAll('.fb-om-layers input').forEach(c => c.checked = true);
-      ctl.querySelectorAll('button').forEach((x, i) => x.setAttribute('aria-pressed', String(i === 0))); side.classList.remove('open'); apply(); map.flyToBounds(HOME, {duration: .5}); }
+    if (b.dataset.act === 'reset') { S.sys = 'all'; S.sel = null; S.hl = new Set(); LAYERS.forEach(([k]) => S.on[k] = true); syncLayerBoxes(); markPreset('all');
+      resetSys(); side.classList.remove('open'); apply(); map.flyToBounds(HOME, {duration: .5}); }
     else { const on = !wrap.classList.contains('fs'); wrap.classList.toggle('fs', on); card.classList.toggle('fb-om-fs', on); full.setAttribute('aria-pressed', String(on)); full.textContent = on ? 'Thoát toàn màn hình' : 'Toàn màn hình';
       if (on && wrap.requestFullscreen) wrap.requestFullscreen().catch(() => {}); else if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
       setTimeout(() => { map.invalidateSize(); declutter(); }, 120); }
@@ -296,7 +326,7 @@ function draw(card, D, GB) {
     dist: o => [['Tên', o.name], ['Địa điểm', dt(o, 'location')], ['Nhóm doanh nghiệp', o.owner], ['Vai trò', dt(o, 'role')], ['Đầu ra phục vụ', dt(o, 'end_use')], ['Trạng thái', STATUS[o.status] || o.status]],
     project: o => [['Tên dự án', o.name], ['Chủ đầu tư', o.owner || o.operator], ['Tổng mức đầu tư', dt(o, 'investment')], ['Công suất bổ sung', dt(o, 'added_capacity') || (o.capacity != null ? capText(o) : null)], ['Trạng thái triển khai', STATUS[o.status] || o.status],
       ['Mốc tiến độ gần nhất', dt(o, 'latest_milestone')], ['First Oil / COD (dự kiến hoặc thực tế)', o.commissioning_date], ['Ngày công bố', dt(o, 'announced')]],
-    edge: o => [['Hướng', o.direction === 'export' ? 'Xuất khẩu' : 'Nhập khẩu'], ['Hàng hóa', COMMODITY[o.commodity]], ['Kỳ dữ liệu', o.period], ['Ghi chú', o.note]]
+    gateway: o => [['Hướng', o.direction === 'export' ? 'Xuất khẩu' : 'Nhập khẩu'], ['Hàng hóa', COMMODITY[o.commodity]], ['Kỳ dữ liệu', o.period], ['Ghi chú', o.note]]
   };
   const rowsFor = o => o.kind === 'project' ? ROWS.project(o) : (ROWS[o.kind === 'fpso' || o.kind === 'fso' || o.kind === 'platform' || o.kind === 'buoy' ? 'offshore' : o.kind === 'port' || o.kind === 'tank' ? 'storage' : o.kind] || ROWS.storage)(o);
   const srcs = o => (o.sources && o.sources.length ? o.sources : (o.source_url ? [{title: o.source_title || o.source_url, url: o.source_url, date: o.source_date, scope: o.data_period}] : []))
@@ -312,8 +342,8 @@ function draw(card, D, GB) {
         ${srcs(o) ? `<div class="fb-gm-src"><b>Nguồn dữ liệu</b><ul>${srcs(o)}</ul></div>` : '<p class="fb-gm-na">Chưa có nguồn</p>'}`;
     } else {
       const rows = rowsFor(o), conns = layers.filter(l => l.type === 'route' && (l.r.origin_id === o.id || l.r.destination_id === o.id) && VERIFIED_CONN.has(l.r.connection_type));
-      const countries = o.kind === 'edge' && (o.countries || []).length ? `<div class="fb-om-cty"><b>Quốc gia / thị trường theo số liệu công bố</b><table>${o.countries.map(c => `<tr><td>${esc(c.name)}</td><td>${c.volume != null ? esc(Number(c.volume).toLocaleString('vi-VN')) + ' ' + esc(c.unit || '') : 'N/A'}</td><td>${esc(c.period || '')}</td></tr>`).join('')}</table></div>` : '';
-      const brk = o.kind === 'edge' && (o.breakdown || []).length ? `<div class="fb-om-cty"><b>Cơ cấu sản phẩm theo số liệu công bố</b><table>${o.breakdown.map(c => `<tr><td>${esc(c.name)}</td><td>${c.volume != null ? esc(Number(c.volume).toLocaleString('vi-VN')) + ' ' + esc(c.unit || '') : esc(c.unit || 'N/A')}</td><td>${esc(c.period || '')}</td></tr>`).join('')}</table></div>` : '';
+      const countries = o.kind === 'gateway' && (o.countries || []).length ? `<div class="fb-om-cty"><b>Quốc gia / thị trường theo số liệu công bố</b><table>${o.countries.map(c => `<tr><td>${esc(c.name)}</td><td>${c.volume != null ? esc(Number(c.volume).toLocaleString('vi-VN')) + ' ' + esc(c.unit || '') : 'N/A'}</td><td>${esc(c.period || '')}</td></tr>`).join('')}</table></div>` : '';
+      const brk = o.kind === 'gateway' && (o.breakdown || []).length ? `<div class="fb-om-cty"><b>Cơ cấu sản phẩm theo số liệu công bố</b><table>${o.breakdown.map(c => `<tr><td>${esc(c.name)}</td><td>${c.volume != null ? esc(Number(c.volume).toLocaleString('vi-VN')) + ' ' + esc(c.unit || '') : esc(c.unit || 'N/A')}</td><td>${esc(c.period || '')}</td></tr>`).join('')}</table></div>` : '';
       const mets = (D.oil_asset_metrics || []).filter(m => m.asset_id === o.id); const metH = mets.length ? `<div class="fb-om-cty"><b>Số liệu gần nhất</b><table>${mets.map(m => `<tr><td>${esc(m.metric)}${m.note ? `<br><small>${esc(m.note)}</small>` : ''}</td><td>${esc(Number(m.value).toLocaleString('vi-VN'))} ${esc(m.unit || '')}</td><td>${esc(m.period || '')}</td></tr>`).join('')}</table></div>` : '';
       html = `<button type="button" class="fb-gm-x" aria-label="Đóng">×</button><div class="fb-gm-k">${esc(KIND[o.kind] || '')}</div><h4>${esc(o.name)}</h4>
         ${o.verification && o.verification !== 'verified' ? `<p class="fb-gm-warn">${esc(VERIF[o.verification] || '')}: ô N/A là chưa tìm thấy nguồn công bố.</p>` : ''}
@@ -339,10 +369,16 @@ function draw(card, D, GB) {
   // Chú giải (thu gọn được).
   const sw = (svg, t) => `<span><svg viewBox="0 0 24 24" width="16" height="16">${svg}</svg>${t}</span>`;
   const ln = (c, d, t, w) => `<span><svg viewBox="0 0 34 8" width="34" height="8"><path d="M1 4h32" stroke="${c}" stroke-width="${w || 3}" ${d ? `stroke-dasharray="${d}"` : ''}/></svg>${t}</span>`;
-  card.querySelector('.fb-om-lgb').innerHTML = [ln(COL.field, '9 7', 'Dầu thô · tàu (luồng sơ đồ)'), ln(COL.storage, '9 7', 'Xăng dầu thành phẩm · tàu'), ln(COL.storage, '', 'Đường ống thật', 3.4), ln(COL.future, '3 7', 'Kết nối dự kiến'),
-    sw(ICON.field(COL.field), 'Mỏ dầu'), sw(ICON.fieldCond(COL.field), 'Mỏ condensate'), sw(ICON.fpso(COL.fpso), 'FPSO'), sw(ICON.fso(COL.fpso), 'FSO'), sw(ICON.platform(COL.fpso), 'Giàn khai thác'), sw(ICON.buoy(COL.fpso), 'Phao xuất dầu'),
-    sw(ICON.crude_term(COL.port), 'Phao / cảng nhập dầu thô'), sw(ICON.refinery(COL.refinery), 'Nhà máy lọc hóa dầu'), sw(ICON.port(COL.port), 'Cảng xăng dầu'), sw(ICON.tank(COL.storage), 'Kho / tổng kho'),
-    sw(ICON.dist(COL.dist), 'Phân phối'), sw(ICON.project(COL.future), 'Dự án chưa vận hành'), sw(ICON.edge(COL.field), 'Hướng nhập – xuất'), '<span><i class="fb-gm-basinsw"></i>Bể trầm tích</span>'].join('');
+  const grp = (t, items) => `<div class="fb-om-lg"><b>${t}</b>${items.join('')}</div>`;
+  const gsw = (c, t) => `<span><i class="fb-om-gwsw" style="--c:${c}"></i>${t}</span>`;
+  const offs = [ICON.fpso, ICON.fso, ICON.platform, ICON.buoy].map(f => `<svg viewBox="0 0 24 24" width="15" height="15">${f(COL.fpso)}</svg>`).join('');
+  card.querySelector('.fb-om-lgb').innerHTML = [
+    grp('Thượng nguồn', [sw(ICON.field(COL.field), 'Mỏ dầu'), sw(ICON.fieldCond(COL.field), 'Mỏ condensate'), `<span>${offs}FPSO · FSO · giàn · phao</span>`]),
+    grp('Lọc hóa dầu', [sw(ICON.refinery(COL.refinery), 'Nhà máy lọc hóa dầu'), sw(ICON.crude_term(COL.port), 'Phao nhập dầu thô')]),
+    grp('Kho cảng và phân phối', [sw(ICON.port(COL.port), 'Cảng xăng dầu'), sw(ICON.tank(COL.storage), 'Kho / tổng kho'), sw(ICON.dist(COL.dist), 'Phân phối')]),
+    grp('Xuất nhập khẩu (thẻ ngoài khơi)', [gsw(COL.field, 'Nhập dầu thô'), gsw(COL.storage, 'Nhập thành phẩm'), gsw(COL.export, 'Xuất khẩu dầu thô')]),
+    grp('Kết nối', [ln(COL.storage, '', 'Đường ống thật', 3.4), ln(COL.field, '9 7', 'Vận chuyển biển, sơ đồ'), ln(COL.future, '3 7', 'Dự kiến')]),
+    grp('Khác', [sw(ICON.project(COL.future), 'Dự án chưa vận hành'), '<span><i class="fb-gm-basinsw"></i>Bể trầm tích</span>'])].join('');
   const lg = card.querySelector('.fb-om-legend');
   lg.querySelector('.fb-om-lgt').addEventListener('click', e => { const o = lg.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', String(o)); });
   if (innerWidth < 760) lg.querySelector('.fb-om-lgt').click();
@@ -356,8 +392,8 @@ function draw(card, D, GB) {
 }
 
 function mount() {
-  const host = document.querySelector('#of-mt1-oilmap .of-body'); if (!host || host.querySelector('.fb-om')) return;
-  const wrap = document.createElement('div'); wrap.className = 'of-wide og-gm'; host.append(wrap);
+  const host = document.querySelector('#of-mt1-oilmap .of-body'); if (!host || host.querySelector('.fb-om, .og-om')) return;
+  const wrap = document.createElement('div'); wrap.className = 'of-wide og-gm og-om'; host.append(wrap);
   const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
   Promise.all([get('../data/oil/oil-system.json'), get('../data/fertilizer/gas-system.json')]).then(([D, GB]) => build(wrap, D, GB));
 }

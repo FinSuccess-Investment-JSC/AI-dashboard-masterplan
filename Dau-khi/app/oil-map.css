@@ -36,3 +36,23 @@
 .fb-gm-wrap:fullscreen .fb-gm-map{height:100vh}
 @media (max-width:760px){.fb-om-btns{left:10px;top:auto;bottom:10px;flex-direction:column}.fb-om-legend{left:auto;right:10px;max-width:60%}.fb-gm-map{height:560px}}
 :root[data-theme=dark] .fb-om-legend,:root[data-theme=dark] .fb-om-comp,:root[data-theme=dark] .fb-om-btns button{background:#161a24;border-color:#2a2f3d;color:#e6e9f5}
+/* Preset chế độ hiển thị + bộ lọc nâng cao (07/12/2026) */
+.fb-om-presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.fb-om-presets button{border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);border-radius:999px;padding:7px 14px;font:600 12.5px Inter,sans-serif;color:#3b4256;cursor:pointer}
+.fb-om-presets button:hover{background:#eef0f6}
+.fb-om-presets button[aria-pressed="true"]{background:var(--navy,#1D2678);border-color:var(--navy,#1D2678);color:#fff}
+.fb-om-adv{margin:0 0 8px}
+.fb-om-adv>summary{cursor:pointer;font:600 12px Inter,sans-serif;color:#5a6682;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:2px 0}
+.fb-om-adv>summary::-webkit-details-marker{display:none}
+.fb-om-adv>summary:before{content:"";width:6px;height:6px;border-right:2px solid #5a6682;border-bottom:2px solid #5a6682;transform:rotate(-45deg);transition:transform .15s}
+.fb-om-adv[open]>summary:before{transform:rotate(45deg)}
+.fb-om-adv .fb-gm-ctl{margin:6px 0 4px}.fb-om-adv .fb-om-layers{margin:6px 0 2px}
+/* Trade Gateway Card: nền trắng, viền mỏng, nhỏ gọn */
+.fb-om-gwi{overflow:visible}
+.fb-om-gw{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;flex-direction:column;gap:2px;width:max-content;max-width:210px;padding:5px 8px 5px 10px;background:#fff;border:1px solid #cfd5e3;border-left:3px solid var(--c);border-radius:6px;box-shadow:0 1px 3px rgba(20,30,70,.12);cursor:pointer;font-family:Inter,sans-serif}
+.fb-om-gw b{font:700 11px/1.25 Inter,sans-serif;color:var(--c);white-space:normal}
+.fb-om-gw span{font:500 10.5px/1.3 Inter,sans-serif;color:#3b4256;white-space:normal}
+.fb-om-gw:hover{box-shadow:0 2px 8px rgba(20,30,70,.22)}
+.fb-om-lg{display:flex;flex-direction:column;gap:4px}.fb-om-lg>b{font:700 10px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7a8296;margin-top:2px}
+.fb-om-gwsw{display:inline-block;width:14px;height:10px;border:1px solid #cfd5e3;border-left:3px solid var(--c);border-radius:2px;background:#fff}
+:root[data-theme=dark] .fb-om-gw{background:#161a24;border-color:#2a2f3d}:root[data-theme=dark] .fb-om-gw span{color:#e6e9f5}
