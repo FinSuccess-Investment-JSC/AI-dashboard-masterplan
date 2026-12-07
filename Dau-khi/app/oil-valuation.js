@@ -71,7 +71,7 @@ function build(body) {
   const wrap = body.querySelector('.pv-wrap'); wrap ? wrap.after(card) : body.append(card);
   // Ghi chú tiền ròng (chart "P/E trừ tiền ròng" của peer-valuation.js): tiền của dịch vụ, phân phối phần lớn là tiền khách ứng và chiếm dụng.
   const head = body.querySelector('.pv-head');
-  if (head && !head.querySelector('.ov3-note')) head.insertAdjacentHTML('beforeend', '<span class="pv-note ov3-note">Tiền ròng của PVS, PLX, OIL gồm tiền khách ứng trước và phải trả người bán nên "P/E trừ tiền ròng" của các mã này thấp hơn thực; đọc cùng Khách trả trước / DT và Phải trả người bán / tiền ở sub-tab 02.</span>');
+  if (head && !head.querySelector('.ov3-note')) head.insertAdjacentHTML('beforeend', '<span class="pv-note ov3-note">Tiền ròng của PVS, PLX, OIL gồm tiền khách ứng trước nên "P/E trừ tiền ròng" thấp hơn thực.</span>');
 }
 const css = `.ov3-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:10px 0 8px}.ov3-ctl .ol2-span{margin:0}
 .ov3-ctl [data-g]{display:inline-flex;align-items:center;gap:5px}.ov3-ctl [data-g] i{width:9px;height:9px;border-radius:2px;display:inline-block}.ov3-ctl [data-g][aria-pressed=false]{opacity:.45}

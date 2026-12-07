@@ -43,7 +43,7 @@ const PLANTS = [  // công suất (MW) theo data/power-plants.json; Phú Mỹ = 
 function chartPower() {
   const comp = PCO?.companies; if (!comp) return;
   const card = mkCard('chGoPower', {wide: true, title: 'Điện khí theo tháng: nhà máy nào đang tăng hoặc giảm nhu cầu khí', h: 360, badge: 'PGV + POW',
-    note: 'Chỉ gồm 6 nhà máy điện khí của PGV và POW đã nạp ở dashboard ngành Điện, chưa phải toàn hệ thống (chưa có EVN/NSMO nên chưa có tỷ trọng điện khí trong sản lượng quốc gia). Nhơn Trạch 3 và 4 công bố gộp. Hệ số huy động = sản lượng ÷ (công suất lắp đặt × số giờ trong tháng); công suất Phú Mỹ cộng bốn tổ máy EVNGENCO3 (2.503 MW), chưa đối chiếu với phạm vi số liệu PGV. Tháng đánh dấu * của PGV là số ước tính từ lũy kế bản tin. Sản lượng điện chưa đủ để kết luận thiếu khí hay nhu cầu thấp.',
+    note: 'Chỉ gồm 6 nhà máy PGV và POW. Hệ số huy động = sản lượng ÷ (công suất lắp đặt × giờ trong tháng); * là số ước tính.',
     src: 'PGV, POW · số liệu sản lượng điện từng nhà máy theo tháng (dashboard ngành Điện, cập nhật ' + vnd(PCO.as_of) + ') · YoY, hệ số huy động tự tính'});
   const ctl = controls(card, [{g: 'p', label: 'Nhà máy', def: 'all', opts: [['all', 'Tất cả'], ...PLANTS.map(p => [p.id, p.n.replace(' (LNG)', '')]), ['nt', 'Cụm Nhơn Trạch']]},
     {g: 'v', label: 'Chỉ tiêu', def: 'out', opts: [['out', 'Sản lượng điện'], ['yoy', 'Tăng trưởng YoY'], ['cf', 'Hệ số huy động']]}], () => paint());
@@ -71,7 +71,7 @@ function chartBalance() {
   const by = new Map(); recs.slice().sort((a, b) => (a.publication_date || '') < (b.publication_date || '') ? -1 : 1).forEach(r => by.set(r.period, r));
   const ms = [...by.keys()].sort().filter(m => m >= '2020-01');
   const card = mkCard('chGoBalance', {title: 'Khí nội địa cấp cho khu vực Đông Nam Bộ và mức dùng của Phú Mỹ', h: 330, badge: 'Bản tin PGV',
-    note: 'Chỉ vẽ các kỳ bản tin có số công bố (điểm), không nối qua kỳ thiếu. Khả năng cấp khí không phải nhu cầu đăng ký; chưa có số nhu cầu đăng ký hay đề nghị cấp nên chưa tính chênh lệch. Sản lượng điện thấp không tự chứng minh thiếu khí; chỉ các sự kiện hạn chế cấp khí do doanh nghiệp công bố (bên dưới) mới cho biết nguyên nhân.',
+    note: 'Chỉ vẽ các kỳ bản tin có số công bố, không nối qua kỳ thiếu.',
     src: link('https://www.genco3.com/', 'EVNGENCO3 (PGV) · bản tin nhà đầu tư') + ' · dữ liệu dashboard ngành Điện (cập nhật ' + vnd(GS.source_generated) + ')'});
   const sup = ms.map(m => by.get(m).domestic_gas_supply_point_mcmd ?? null), pm = ms.map(m => by.get(m).phumy_domestic_gas_consumption_mcmd ?? null);
   render(card, ms.map(m => LB.m(m)), [{label: 'Khả năng cấp khí nội địa (triệu m³/ngày)', data: sup, color: G.dry, pr: 4, w: 0, unit: 'triệu m³/ngày', dig: 1}, {label: 'Phú Mỹ dùng khí nội địa (triệu m³/ngày)', data: pm, color: G.fo, pr: 4, w: 0, unit: 'triệu m³/ngày', dig: 1}], {yTitle: 'triệu m³/ngày', zero: true, digits: 1, xTicks: 10});
@@ -86,7 +86,7 @@ function chartBalance() {
 function chartMix() {
   const rev = [31, 54, 12, 3], gp = [70, 22, 6, 1], names = ['Khí khô và vận chuyển khí', 'LPG', 'LNG', 'CNG'], cols = [G.dry, G.lpg, G.lng, G.cng];
   const card = mkCard('chGoMix', {title: 'Mảng nào tạo ra lợi nhuận cho GAS? Cơ cấu doanh thu và lợi nhuận gộp', h: 230, badge: 'Năm 2025',
-    note: 'Số làm tròn nguyên % theo báo cáo FPTS ngày 18/11/2026 (nguồn GAS, FPTS tổng hợp): doanh thu cộng 100%, lợi nhuận gộp cộng 99% (sai số làm tròn, không điều chỉnh). Đây là số của công ty chứng khoán, chưa đối chiếu thuyết minh BCTC. 9T/2026 (FPTS): LNG 29% và khí khô 30% doanh thu, khí khô 68% lợi nhuận gộp. Chưa có lịch sử nhiều năm nên chưa dựng lợi nhuận gộp tuyệt đối theo mảng.',
+    note: 'Số làm tròn nguyên % theo FPTS (18/11/2026), chưa đối chiếu BCTC.',
     src: link('https://file.fpts.com.vn/FileStore2/File/2026/11/18/GASBC_DGLDGIANGNT2_0743fdd2.pdf', 'FPTS · báo cáo GAS 18/11/2026, biểu đồ 2')});
   card.querySelector('.rf-ctl').remove();
   draw(card, {type: 'bar', data: {labels: ['Cơ cấu doanh thu', 'Cơ cấu lợi nhuận gộp'], datasets: names.map((n, i) => ({label: n, data: [rev[i], gp[i]], backgroundColor: cols[i], borderWidth: 1, borderColor: '#fff', barThickness: 56}))},
@@ -111,7 +111,7 @@ const QS = () => PER.filter(p => p >= '2019Q1');
 function chartResults() {
   if (!gas) return;
   const card = mkCard('chGoRes', {title: 'Kết quả kinh doanh GAS theo quý', h: 330, badge: 'BCTC hợp nhất',
-    note: 'Số hợp nhất theo quý từ Q1/2019 (VNDirect finfo). Chưa có sản lượng khí khô, LNG, LPG theo quý nên chưa dựng chart sản lượng kinh doanh; số liệu năm nằm ở mục Khí vào bờ và LNG. TTM = tổng 4 quý liên tiếp.',
+    note: 'TTM = tổng 4 quý liên tiếp.',
     src: 'BCTC hợp nhất GAS theo quý (VNDirect finfo, chụp ' + FIN.captured + ') · ' + link('https://www.pvgas.com.vn/', 'PV GAS')});
   const ctl = controls(card, [{g: 'm', label: 'Chỉ tiêu', def: 'revenue', opts: [['revenue', 'Doanh thu thuần'], ['gross', 'Lợi nhuận gộp'], ['npat_parent', 'LNST cổ đông công ty mẹ']]}, {g: 'v', label: 'Dạng xem', def: 'abs', opts: [['abs', 'Giá trị'], ['yoy', 'Tăng trưởng YoY'], ['ttm', 'TTM 4 quý']]}], () => paint());
   const col = {revenue: G.dry, gross: G.lng, npat_parent: G.brent}, nm = {revenue: 'Doanh thu thuần', gross: 'Lợi nhuận gộp', npat_parent: 'LNST cổ đông công ty mẹ'};
@@ -127,7 +127,7 @@ function chartResults() {
 function chartMargins() {
   if (!gas) return;
   const card = mkCard('chGoMargin', {title: 'Biên lợi nhuận GAS theo quý', h: 330, badge: 'BCTC hợp nhất',
-    note: 'Biên gộp = lãi gộp ÷ doanh thu thuần; biên ròng = LNST hợp nhất ÷ doanh thu thuần. Chưa có biên gộp theo mảng theo quý (FPTS chỉ có tỷ trọng năm 2025, xem mục Cơ cấu lợi nhuận).',
+    note: 'Biên gộp = lãi gộp ÷ doanh thu thuần; biên ròng = LNST hợp nhất ÷ doanh thu thuần.',
     src: 'BCTC hợp nhất GAS theo quý (VNDirect finfo, chụp ' + FIN.captured + ')'});
   const qs = QS(), mg = k => qs.map(p => { const i = PER.indexOf(p); return gas.revenue[i] ? +(gas[k][i] / gas.revenue[i] * 100).toFixed(2) : null; });
   card.querySelector('.rf-ctl').remove();
@@ -139,7 +139,7 @@ function chartPrice() {
   const H = R.refinery_crack_spreads, fo = H ? agg(H.dates.map((d, i) => ({date: d, v: H.fuel_oil[i]})), r => r.v, 'm') : new Map();
   if (!brent.size) return;
   const card = mkCard('chGoPrice', {title: 'Giá năng lượng tham chiếu cho giá khí, LNG, LPG', h: 330, badge: 'Giá thị trường',
-    note: 'Giá tham chiếu thị trường bình quân tháng, không phải giá bán thực tế của GAS (giá khí khô neo theo hợp đồng, một phần theo FO). FO là giá dầu FO Singapore của KNOC Opinet (USD/thùng), không phải rổ giá trong công thức của GAS. Chưa có LPG CP (Saudi Aramco CP) từ nguồn công khai tự động nên chưa có đường LPG.',
+    note: 'Giá tham chiếu thị trường bình quân tháng, không phải giá bán thực tế của GAS.',
     src: link('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D', 'EIA · Brent') + ' · ' + link('https://www.opinet.co.kr/glopopdSelect.do', 'KNOC Opinet · FO Singapore') + ' · ICE · JKM (chuỗi dashboard Khí & LNG)'});
   const ctl = controls(card, [{g: 's', label: 'Giá', def: 'all', opts: [['all', 'Tất cả'], ['brent', 'Brent'], ['fo', 'FO Singapore'], ['jkm', 'LNG JKM']]}, {g: 'v', label: 'Hiển thị', def: 'idx', opts: [['idx', 'Chuẩn hóa Index = 100'], ['abs', 'Giá tuyệt đối']]}], () => paint());
   const all = [['brent', 'Brent (USD/thùng)', G.brent, brent, 'y'], ['fo', 'FO Singapore (USD/thùng)', G.fo, fo, 'y'], ['jkm', 'LNG JKM (USD/MMBtu)', G.jkm, jkm, 'y2']];
@@ -154,7 +154,7 @@ function chartPrice() {
 function chartWaterfall() {
   if (!gas) return;
   const card = mkCard('chGoWf', {title: 'Phân rã biến động LNST cổ đông công ty mẹ so với cùng kỳ', h: 360, badge: 'BCTC hợp nhất',
-    note: 'Mỗi cột là thay đổi của một khoản mục BCTC so với cùng quý năm trước, quy về tác động lên LNST cổ đông công ty mẹ (chi phí tăng là tác động âm). Tổng các cột khớp biến động LNST mẹ; chênh lệch làm tròn dưới 1 tỷ đồng được ghi ở chú thích. Không phân bổ tác động giá bán, sản lượng hay cơ cấu sản phẩm vì chưa có dữ liệu định lượng.',
+    note: 'Mỗi cột là thay đổi khoản mục BCTC so với cùng quý năm trước, quy về LNST cổ đông công ty mẹ.',
     src: 'BCTC hợp nhất GAS theo quý (VNDirect finfo, chụp ' + FIN.captured + ')'});
   const last4 = PER.slice(-4).reverse();
   const ctl = controls(card, [{g: 'q', label: 'Quý', def: PER.at(-1), opts: last4.map(p => [p, LB.q(qkey(p))])}], () => paint());

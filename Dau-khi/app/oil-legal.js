@@ -184,7 +184,7 @@ function qh8Chart() {
       {label: 'Mục tiêu 2030 (biên trên thêm)', data: [0, 14930 - 10861], backgroundColor: 'rgba(41,56,168,.14)', borderRadius: 4, stack: 't'}]},
     options: {indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false, plugins: {legend: LEG, tooltip: {callbacks: {label: x => x.datasetIndex === 2 ? ` Biên trên: ${nf(14930)} MW` : ` ${x.dataset.label}: ${nf(x.parsed.x)} MW`}}},
       scales: {x: AX(v => nf(v), {beginAtZero: true}), y: {grid: {display: false}, ticks: {color: '#3B4256', font: {size: 12.5}}}}}});
-  c.querySelector('.pw-src').insertAdjacentHTML('beforebegin', `<p class="note" style="margin:8px 0 0">Công suất nhiệt điện khí trong nước đang vận hành chưa có số chính thức tách riêng. EVN công bố cuối 2025 tổng công suất ~87.600 MW, trong đó than 28.100, thủy điện 24.640, tái tạo 24.453 MW → phần còn lại <b>~10.400 MW</b> gồm điện khí, dầu và nguồn khác (tự tính, ${A('https://cafef.vn/evn-cong-bo-doanh-thu-nam-2025-dat-645195-ty-dong-tang-10-so-voi-nam-ngoai-188251229150234112.chn', 'CafeF 29/12/2025')}).</p>`);
+  c.querySelector('.pw-src').insertAdjacentHTML('beforebegin', `<p class="note" style="margin:8px 0 0;font-size:12px">Điện khí + dầu + khác ≈ 10.400 MW: tự tính từ tổng 87.600 MW trừ than, thủy điện, tái tạo (${A('https://cafef.vn/evn-cong-bo-doanh-thu-nam-2025-dat-645195-ty-dong-tang-10-so-voi-nam-ngoai-188251229150234112.chn', 'CafeF 29/12/2025')}).</p>`);
   return c;
 }
 function charts() {

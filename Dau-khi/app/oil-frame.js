@@ -37,13 +37,13 @@ const TREE = {
     {k: 'upstream', n: '01', t: 'Thượng nguồn VN', d: 'Sản lượng khai thác dầu và khí, chuỗi dự án và dòng khí đầu tiên.', ids: ['dau-khi-15', 'dau-khi-19'],
       gap: 'Chưa có chuỗi giá thuê và tỷ lệ sử dụng giàn khoan Đông Nam Á theo thời gian; thẻ PVD chỉ có số quý gần nhất doanh nghiệp công bố.'},
     {k: 'gas', n: '02', t: 'Khí & LNG', d: 'Khí vào bờ, LNG nhập khẩu và vị trí của PV GAS.', ids: ['dau-khi-16', 'dau-khi-17']},
-    {k: 'refining', n: '03', t: 'Lọc dầu', d: 'Crack spread Singapore và Mỹ, giá sản phẩm, cân đối hai nhà máy lọc dầu.', ids: ['dau-khi-singapore-crack', 'dau-khi-20', 'dau-khi-21', 'dau-khi-18'],
+    // 07/12/2026 (người dùng): Dầu thô toàn cầu theo bố cục Đầu vào – Sản xuất – Đầu ra, đứng ngay trước Lọc dầu.
+    {k: 'crude', n: '03', t: 'Dầu thô toàn cầu', d: 'Cung OPEC+ và ngoài OPEC, cầu, tồn kho, Brent/WTI, đường cong kỳ hạn, vị thế quỹ.', ids: ['dau-khi-05', 'dau-khi-12', 'dau-khi-23', 'dau-khi-24', 'dau-khi-25', 'dau-khi-11', 'dau-khi-06', 'dau-khi-07', 'dau-khi-08', 'dau-khi-09', 'dau-khi-10', 'dau-khi-13'], canv: ['chFastPrice'], sel: ['.opec-drivers', '.inventory-group'], kpis: true, rest: true},
+    {k: 'refining', n: '04', t: 'Lọc dầu', d: 'Crack spread Singapore và Mỹ, giá sản phẩm, cân đối hai nhà máy lọc dầu.', ids: ['dau-khi-singapore-crack', 'dau-khi-20', 'dau-khi-21', 'dau-khi-18'],
       gap: 'Biên lọc dầu thực tế của BSR không công bố theo tháng; crack Singapore so Dubai là proxy.'},
-    {k: 'retail', n: '04', t: 'Phân phối xăng dầu', d: 'Giá bán lẻ trong nước theo kỳ điều hành.', ids: ['dau-khi-22'],
+    {k: 'retail', n: '05', t: 'Phân phối xăng dầu', d: 'Giá bán lẻ trong nước theo kỳ điều hành.', ids: ['dau-khi-22'],
       gap: 'Chưa có chuỗi sản lượng tiêu thụ xăng dầu, số dư Quỹ bình ổn và mức chiết khấu đại lý.'},
-    {k: 'flows', n: '05', t: 'Vận tải', d: 'Tàu dầu qua Hormuz và Bab el-Mandeb, xuất khẩu dầu thô Trung Đông, cước tàu dầu.', ids: ['dau-khi-37', 'dau-khi-41', 'dau-khi-40']},
-    // 06/12/2026 (người dùng): Dầu thô toàn cầu dời ra đứng ngay trước Dòng chảy thương mại (đồng bộ bố cục với tab 07).
-    {k: 'crude', n: '06', t: 'Dầu thô toàn cầu', d: 'Cung OPEC+ và ngoài OPEC, cầu, tồn kho, Brent/WTI, đường cong kỳ hạn, vị thế quỹ.', ids: ['dau-khi-05', 'dau-khi-12', 'dau-khi-23', 'dau-khi-24', 'dau-khi-25', 'dau-khi-11', 'dau-khi-06', 'dau-khi-07', 'dau-khi-08', 'dau-khi-09', 'dau-khi-10', 'dau-khi-13'], canv: ['chFastPrice'], sel: ['.opec-drivers', '.inventory-group'], kpis: true, rest: true},
+    {k: 'flows', n: '06', t: 'Vận tải', d: 'Tàu dầu qua Hormuz và Bab el-Mandeb, xuất khẩu dầu thô Trung Đông, cước tàu dầu.', ids: ['dau-khi-37', 'dau-khi-41', 'dau-khi-40']},
     // 06/12/2026 (người dùng): thêm 07 Dòng chảy thương mại; nội dung do app/geo-core.js + geo-s1..s6.js dựng (GeoFlows), không có thẻ dời vào.
     {k: 'geo', n: '07', t: 'Dòng chảy thương mại', d: 'Geopolitical Energy Monitor: eo biển, dòng dầu thô và LNG, cảng xuất khẩu, an ninh hàng hải, giá và cước.', ids: [], noGap: true},
   ]},
@@ -306,12 +306,32 @@ const PICT = [
       {q: 'Biên lợi nhuận GAS thay đổi thế nào?', id: 'gomargin', main: ['#chGoMargin']},
       L('#of-mt4-plan', 'Nhu cầu khí cho phát điện đến 2030', 'Quy hoạch điện VIII điều chỉnh: nhiệt điện LNG và khí trong nước'),
     ]},
+  {k: 'crude', t: 'Dầu thô toàn cầu', goal: 'Cung – cầu, tồn kho và giá dầu thế giới: biến đầu vào chung của mọi khâu trong ngành.',
+    kpis: [['old', 'Brent spot'], ['wb'], ['old', 'Tồn kho dầu thô Mỹ']],
+    asof: {sd: ['brent', 'crude_stock', 'gasoline_stock', 'distillate_stock', 'cushing', 'wti_curve', 'wti_cot', 'opec_capacity', 'top_producers', 'world_demand']},
+    // 07/12/2026 (người dùng): theo bố cục Đầu vào – Sản xuất – Đầu ra, đứng ngay trước Lọc dầu.
+    flow: [['in', 'Đầu vào', 'Nguồn cung dầu theo nước, công suất dự phòng OPEC'], ['prod', 'Sản xuất', 'Cân bằng cung – cầu, cầu theo khu vực, tồn kho'], ['out', 'Đầu ra', 'Giá Brent, đường cong kỳ hạn, vị thế quỹ']],
+    items: [
+      {stage: 'in'},
+      {q: 'Nước nào đang kéo nguồn cung dầu tăng hoặc giảm?', id: 'supply', main: ['#of-contrib-supply']},
+      {q: 'OPEC còn bao nhiêu công suất dự phòng để bù gián đoạn?', id: 'spare', main: ['dau-khi-12']},
+      {stage: 'prod'},
+      {q: 'Thị trường dầu đang dư cung hay thiếu cung?', id: 'sd', main: ['#chSDCombo']},
+      {q: 'Cầu dầu tăng hay giảm, ở khu vực nào?', id: 'demand', main: ['#of-contrib-demand']},
+      // Khối tab Tồn kho Mỹ (chart-cards.js groupInventories) tách ra theo chuẩn Điện: một chart chính, một chart phụ, còn lại xem thêm.
+      {q: 'Tồn kho dầu Mỹ đang tích lũy hay rút xuống?', id: 'stock', main: ['.inventory-overview', 'dau-khi-06'], sup: ['dau-khi-07'], more: ['dau-khi-08', 'dau-khi-10']},
+      {stage: 'out'},
+      {q: 'Giá Brent đang cao hay thấp so với các năm trước?', id: 'brent', main: ['dau-khi-24']},
+      {q: 'Thị trường kỳ hạn đang định giá dầu tương lai thấp hơn hay cao hơn hiện tại?', id: 'curve', main: ['dau-khi-11']},
+      {q: 'Quỹ đầu cơ đang đặt cược giá dầu tăng hay giảm?', id: 'cot', main: ['dau-khi-13']},
+    ]},
   // 04/12/2026 (người dùng): làm lại cả sub-tab thành Vietnam Refinery Intelligence — thẻ do app/oil-refinery.js dựng (vùng chờ #rf-stage),
   // các thẻ cũ (dau-khi-18 "70% nhu cầu", dau-khi-20/singapore-crack, #chImpCrude, #of-ops-bsr) không xóa, vào details.of-rest ẩn như quy ước.
   {k: 'refining', t: 'Lọc dầu', goal: 'Vietnam Refinery Intelligence: nguyên liệu → công suất và vận hành → crack spread → hiệu quả BSR → mở rộng công suất.',
     kpis: [], rf: true,
     asof: {sd: ['singapore_cracks', 'diesel', 'gasoline', 'distillate_stock'], cus: ['imp_crude']},
-    flow: [['in', 'Nguyên liệu', 'Dầu thô nhập khẩu, Brent – Dubai'], ['prod', 'Công suất & vận hành', 'Hai nhà máy, lịch bảo dưỡng'], ['out', 'Crack spread', 'Singapore, Mỹ, tồn kho sản phẩm'], ['perf', 'Hiệu quả BSR', 'Biên gộp, tồn kho']],
+    // 07/12/2026 (người dùng): Lọc dầu và Phân phối theo bố cục Đầu vào – Sản xuất – Đầu ra như Khí & LNG (bỏ khâu thứ tư 'Hiệu quả BSR': gộp vào Đầu ra).
+    flow: [['in', 'Đầu vào', 'Dầu thô nhập khẩu, Brent – Dubai'], ['prod', 'Sản xuất', 'Công suất, vận hành và lịch bảo dưỡng hai nhà máy'], ['out', 'Đầu ra', 'Crack spread, tồn kho sản phẩm, biên gộp BSR']],
     items: [
       {stage: 'in'},
       {q: 'Nhập khẩu dầu thô cho lọc dầu đang tăng hay giảm?', id: 'crudeimp', main: ['#chRfImport']},
@@ -322,24 +342,23 @@ const PICT = [
       {stage: 'out'},
       {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['#chRfCrack']},
       {q: 'Tồn kho sản phẩm đang thắt chặt hay dư?', id: 'stock', main: ['#chRfStock']},
-      {stage: 'perf'},
       {q: 'Sản phẩm nào đóng góp doanh thu và biên gộp lớn nhất?', id: 'product', main: ['#chRfProduct']},
       {q: 'Crack thị trường chuyển thành biên lợi nhuận BSR ra sao?', id: 'margin', main: ['#chRfMargin']},
       {q: 'BSR đang giữ bao nhiêu ngày tồn kho?', id: 'invbsr', main: ['#chRfInvBsr']},
-      {raw: '#rf-gaps'},
     ]},
   {k: 'retail', t: 'Phân phối xăng dầu', goal: 'Vietnam Fuel Distribution Tracker: nguồn cung và giá nhập khẩu, cầu và mạng lưới phân phối, giá thế giới và giá bán lẻ.',
     kpis: [['fuel', 'cons'], ['fuel', 'imp'], ['fuel', 'ipx'], ['fuel', 'ret']],
     asof: {sd: ['retail_fuel'], cus: ['imp_fuel']},
-    flow: [['in', 'Nguồn cung và chi phí đầu vào', 'Nhập khẩu thành phẩm, giá nhập khẩu'], ['prod', 'Cầu và phân phối', 'Tiêu thụ, sản lượng PLX và OIL, cửa hàng'], ['out', 'Giá', 'Giá thế giới, giá bán lẻ, quỹ bình ổn giá']],
+    flow: [['in', 'Đầu vào', 'Nhập khẩu thành phẩm, giá nhập khẩu, giá thế giới'], ['prod', 'Sản xuất', 'Phân phối: sản lượng PLX và OIL, mạng lưới cửa hàng'], ['out', 'Đầu ra', 'Giá bán lẻ trong nước, quỹ bình ổn giá']],
     items: [
       {stage: 'in'},
       {q: 'Nhập khẩu xăng dầu thành phẩm và giá nhập khẩu đang thế nào?', id: 'fuelimp', main: [], more: ['#fuel-imp-card', '#fuel-ipx-card']},
+      {q: 'Giá xăng dầu thế giới đang diễn biến ra sao?', id: 'fuelworld', main: ['#fuel-world-card']},
       {stage: 'prod'},
       {q: 'Petrolimex và PVOIL bán bao nhiêu, cơ cấu ra sao?', id: 'fuelvol', main: [], more: ['#fuel-vol-card', '#fuel-mix-card']},
       {q: 'Mạng lưới cửa hàng PVOIL đang mở rộng thế nào?', id: 'fuelstore', main: [], more: ['#fuel-store-card', '#fuel-net-card']},
       {stage: 'out'},
-      {q: 'Giá thế giới và giá bán lẻ trong nước diễn biến ra sao?', id: 'retail', main: ['#fuel-world-card', '#fuel-retail-card']},
+      {q: 'Giá bán lẻ trong nước đang được điều hành thế nào?', id: 'retail', main: ['#fuel-retail-card']},
     ]},
   {k: 'flows', t: 'Vận tải', goal: 'Tàu dầu qua Hormuz và Bab el-Mandeb, xuất khẩu dầu thô Trung Đông và cước tàu dầu.',
     kpis: [['hz', 'hormuz', 'Tàu dầu qua Hormuz'], ['hz', 'bab_el_mandeb', 'Tàu dầu qua Bab el-Mandeb'], ['bdti']],
@@ -349,28 +368,10 @@ const PICT = [
       {stage: 'in'},
       {q: 'Xuất khẩu dầu thô của Ả Rập Xê Út và Kuwait đang tăng hay giảm?', id: 'mex', main: ['dau-khi-40']},
       {stage: 'prod'},
-      {q: 'Còn bao nhiêu tàu dầu đi qua eo Hormuz?', id: 'hormuz', main: ['dau-khi-37']},
-      {q: 'Lưu lượng tàu qua Bab el-Mandeb (Biển Đỏ) ra sao?', id: 'bab', main: ['dau-khi-41']},
+      // 07/12/2026 (người dùng): bỏ hai thẻ lượt tàu Hormuz, Bab el-Mandeb ở đây (thẻ dau-khi-37, dau-khi-41 vào details.of-rest ẩn), trỏ sang tab Dòng chảy thương mại.
+      {link: ['?sub=geo#mt2', 'Lượt tàu qua Hormuz, Bab el-Mandeb và các eo khác', 'Số lượt tàu từng eo theo ngày, loại tàu, mức cơ sở các năm trước', 'tab Bức tranh ngành › Dòng chảy thương mại', 'geo']},
       {stage: 'out'},
       {q: 'Cước tàu dầu đang tăng hay giảm?', id: 'tanker', main: ['#chTankerIdx']},
-    ]},
-  {k: 'crude', t: 'Dầu thô toàn cầu', goal: 'Cung – cầu, tồn kho và giá dầu thế giới: biến đầu vào chung của mọi khâu trong ngành.',
-    kpis: [['old', 'Brent spot'], ['wb'], ['old', 'Tồn kho dầu thô Mỹ']],
-    asof: {sd: ['brent', 'crude_stock', 'gasoline_stock', 'distillate_stock', 'cushing', 'wti_curve', 'wti_cot', 'opec_capacity', 'top_producers', 'world_demand']},
-    flow: [['sup', 'Cung – cầu', 'Cân bằng, nguồn cung theo nước, cầu theo khu vực'], ['inv', 'Tồn kho', 'Dầu thô, xăng, distillate và Cushing ở Mỹ'], ['px', 'Giá & dòng tiền', 'Brent, đường cong kỳ hạn, vị thế quỹ']],
-    items: [
-      {stage: 'sup'},
-      {q: 'Thị trường dầu đang dư cung hay thiếu cung?', id: 'sd', main: ['#chSDCombo']},
-      {q: 'Nước nào đang kéo nguồn cung dầu tăng hoặc giảm?', id: 'supply', main: ['#of-contrib-supply']},
-      {q: 'Cầu dầu tăng hay giảm, ở khu vực nào?', id: 'demand', main: ['#of-contrib-demand']},
-      {q: 'OPEC còn bao nhiêu công suất dự phòng để bù gián đoạn?', id: 'spare', main: ['dau-khi-12']},
-      {stage: 'inv'},
-      // Khối tab Tồn kho Mỹ (chart-cards.js groupInventories) tách ra theo chuẩn Điện: một chart chính, một chart phụ, còn lại xem thêm.
-      {q: 'Tồn kho dầu Mỹ đang tích lũy hay rút xuống?', id: 'stock', main: ['.inventory-overview', 'dau-khi-06'], sup: ['dau-khi-07'], more: ['dau-khi-08', 'dau-khi-10']},
-      {stage: 'px'},
-      {q: 'Giá Brent đang cao hay thấp so với các năm trước?', id: 'brent', main: ['dau-khi-24']},
-      {q: 'Thị trường kỳ hạn đang định giá dầu tương lai thấp hơn hay cao hơn hiện tại?', id: 'curve', main: ['dau-khi-11']},
-      {q: 'Quỹ đầu cơ đang đặt cược giá dầu tăng hay giảm?', id: 'cot', main: ['dau-khi-13']},
     ]},
   {k: 'geo', t: 'Dòng chảy thương mại', goal: 'Dầu thô và LNG đi qua eo biển, tuyến và cảng nào; an ninh hàng hải, giá năng lượng và cước vận tải (Geopolitical Energy Monitor).', geo: true, items: []},
   {k: 'policy', t: 'Chính sách', goal: 'Mỗi mục là một văn bản pháp lý lớn: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', policy: true,
@@ -484,9 +485,11 @@ function buildPicture() {
     let qn = 0;
     s.items.forEach(it => {
       if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${f[2]}</h3>`); h.id = `dk-st-${s.k}-${f[0]}`; p.append(h); return; }
-      if (it.link) { const [href, t, sub] = it.link, tgt = href.slice(1);
-        const where = qnum[tgt] ? `${qnum[tgt][0]} › ${qnum[tgt][1]}` : 'tab Chính sách › ' + (TREE.mt4.subs.find(x => 'of-mt4-' + x.k === tgt)?.t || '');
-        const a = el('a', 'th-link', `<small>Xem ở ${where}</small><b>${t} →</b><span>${sub}</span>`); a.href = href; p.append(a); return; }
+      if (it.link) { const [href, t, sub, whereTxt, goSub] = it.link, tgt = href.slice(1);
+        const where = whereTxt || (qnum[tgt] ? `${qnum[tgt][0]} › ${qnum[tgt][1]}` : 'tab Chính sách › ' + (TREE.mt4.subs.find(x => 'of-mt4-' + x.k === tgt)?.t || ''));
+        const a = el('a', 'th-link', `<small>Xem ở ${where}</small><b>${t} →</b><span>${sub}</span>`); a.href = href;
+        if (goSub) a.addEventListener('click', e => { e.preventDefault(); open('mt2', goSub, true); window.scrollTo({top: 0, behavior: 'instant'}); });  // sang sub-tab khác của Bức tranh ngành không tải lại trang
+        p.append(a); return; }
       if (it.raw) { const n = pick(it.raw); if (n) { n.classList.add('of-wide'); p.append(n); } return; }  // khối không đánh số câu hỏi (KPI, ghi chú dữ liệu)
       let main = (it.main || []).map(pick).filter(Boolean); const sup = (it.sup || []).map(pick).filter(Boolean), more = (it.more || []).map(pick).filter(Boolean);
       if (!main.length && sup.length) main = [sup.shift()];
@@ -588,7 +591,7 @@ function financePane() {
     // bảng cũ "So sánh tài chính & định giá" trộn hai thứ và lặp → ẩn, không xóa.
     if (fc) { fc.hidden = true; fc.classList.add('of-hidden-legacy'); }
     const note = fc?.querySelector('.comparison-source-body > p'), src = window.COMPANY_COMPARISON?.oil_source;
-    if (note && src) note.innerHTML = `Nguồn: <a href="${src.url}" target="_blank" rel="noopener">${src.name}</a>, cùng bộ số với sub-tab 01 (12 mã, dựng ${esc((window.OIL_FIN?.built_at || '').slice(0, 10))}). P/E, P/B, vốn hóa theo ngày từ VNDirect; trung vị 5 năm: trung vị P/E, P/B theo ngày trong 5 năm gần nhất, bỏ ngày P/E hoặc P/B ≤ 0.`; }
+    if (note && src) note.innerHTML = `Nguồn: <a href="${src.url}" target="_blank" rel="noopener">${src.name}</a>, cùng bộ số với sub-tab 01 (12 mã, dựng ${esc((window.OIL_FIN?.built_at || '').slice(0, 10))}). Trung vị 5 năm bỏ ngày P/E hoặc P/B ≤ 0.`; }
   { let run = []; const flush = () => { if (run.length % 2) run.at(-1).classList.add('of-span'); run = []; };
     [...cb.children].forEach(n => { if (n.matches('.of-wide,.of-gap,details,table,.tablewrap')) flush(); else run.push(n); }); flush(); }
   p.replaceChildren(sec);
@@ -783,7 +786,7 @@ function tankerRates() {
   const rows = s.bdti.records.filter(r => r[0] >= from);
   lineCard($('#of-mt2-flows .of-body'), {id: 'chTankerIdx', title: 'Cước tàu dầu: Baltic Dirty Tanker (dầu thô) và Clean Tanker (sản phẩm) — 2 năm', sub: `điểm chỉ số, số ngày · mới nhất ${vnDate(rows.at(-1)[0])}: BDTI ${rows.at(-1)[1].toLocaleString('vi-VN')}, BCTI ${(bcti.get(rows.at(-1)[0]) ?? '—').toLocaleString('vi-VN')}`,
     labels: rows.map(r => vnDate(r[0])), series: [{name: 'BDTI · tàu dầu thô', color: '#2938A8', values: rows.map(r => r[1])}, {name: 'BCTI · tàu sản phẩm', color: '#59C5C8', values: rows.map(r => bcti.get(r[0]) ?? null)}], digits: 0,
-    src: '<a href="https://data.eastmoney.com/cjsj/hyzs_list_EMI00107668.html" target="_blank" rel="noopener">East Money datacenter (số Baltic Exchange)</a> · cùng chuỗi dashboard Vận tải biển; PVT hưởng lợi khi cước tàu dầu tăng'});
+    src: '<a href="https://data.eastmoney.com/cjsj/hyzs_list_EMI00107668.html" target="_blank" rel="noopener">East Money datacenter (số Baltic Exchange)</a> · cùng chuỗi dashboard Vận tải biển'});
 }
 
 // Khí & LNG: giá LNG châu Á (JKM) so với khí Mỹ (Henry Hub), bình quân tuần 2 năm — biên nhập LNG và giá khí đầu vào điện.
@@ -797,7 +800,7 @@ function lngPrices() {
   const avg = recs => { const m = new Map(); recs.filter(r => r.date >= from).forEach(r => { const k = wk(r.date); (m.get(k) || m.set(k, []).get(k)).push(r.value); }); return new Map([...m].map(([k, v]) => [k, v.reduce((a, b) => a + b, 0) / v.length])); };
   const J = avg(j), H = avg(h), keys = [...J.keys()].sort();
   const lj = j.at(-1), lh = h.at(-1);
-  lineCard($('#of-mt2-gas .of-body'), {id: 'chLngSpread', title: 'Giá LNG châu Á (JKM) so với khí Mỹ (Henry Hub) — bình quân tuần, 2 năm', sub: `USD/MMBtu · JKM ${lj.value.toLocaleString('vi-VN', {maximumFractionDigits: 2})} (${vnDate(lj.date)}), Henry Hub ${lh.value.toLocaleString('vi-VN', {maximumFractionDigits: 2})} (${vnDate(lh.date)}) · chênh lệch là dư địa giá LNG nhập về Việt Nam so với khí nội địa`,
+  lineCard($('#of-mt2-gas .of-body'), {id: 'chLngSpread', title: 'Giá LNG châu Á (JKM) so với khí Mỹ (Henry Hub) — bình quân tuần, 2 năm', sub: `USD/MMBtu · JKM ${lj.value.toLocaleString('vi-VN', {maximumFractionDigits: 2})} (${vnDate(lj.date)}), Henry Hub ${lh.value.toLocaleString('vi-VN', {maximumFractionDigits: 2})} (${vnDate(lh.date)})`,
     labels: keys.map(vnDate), series: [{name: 'JKM (LNG giao Nhật–Hàn)', color: '#2938A8', values: keys.map(k => J.get(k))}, {name: 'Henry Hub (Mỹ)', color: '#D4A72C', values: keys.map(k => H.get(k) ?? null)}], digits: 2, unit: 'USD/MMBtu', zero: true,
     src: `<a href="${src.lng_jkm.source_url}" target="_blank" rel="noopener">ICE · JKM (Platts) hợp đồng tương lai, dữ liệu biểu đồ công khai</a> · <a href="https://www.eia.gov/dnav/ng/hist/rngwhhdd.htm" target="_blank" rel="noopener">EIA · Henry Hub giao ngay</a>`});
 }
@@ -950,7 +953,7 @@ function driversChart() {
   const box = el('div', 'dv');
   box.innerHTML = `<div class="dv-axis"><span>← giảm</span><span>0</span><span>tăng →</span></div>` + groups.map(([g, rows]) => `<div class="dv-g">${g}</div>` + rows.map(([l, v, n]) =>
     `<div class="dv-row"><div class="dv-l"><b>${l}</b><small>${n}</small></div><div class="dv-track"><i class="dv-zero"></i><span class="dv-bar ${v < 0 ? 'neg' : 'pos'}" style="${v < 0 ? 'right:50%' : 'left:50%'};width:${pct(v)}"></span><em class="dv-v ${v < 0 ? 'neg' : 'pos'}" style="${v < 0 ? `right:calc(50% + ${pct(v)} + 6px)` : `left:calc(50% + ${pct(v)} + 6px)`}">${nf(v)}</em></div></div>`).join('')).join('') +
-    `<p class="dv-note">Triệu thùng/ngày. Các dòng dùng mốc so sánh khác nhau nên không cộng với nhau. Nguồn cung bù từ ngoài OPEC (Mỹ, Brazil, Canada, Guyana, Argentina, Na Uy) xem chart sản lượng 10 nước xuất khẩu lớn phía trên.</p>`;
+    `<p class="dv-note">Triệu thùng/ngày. Các dòng dùng mốc so sánh khác nhau nên không cộng với nhau.</p>`;
   grid.replaceWith(box);
   const sub = card.querySelector('.chart-sub'); if (sub) sub.textContent = 'Thay đổi so với mốc tham chiếu · bản nguồn tháng 8/2026';
 }
@@ -969,13 +972,10 @@ function contribCharts() {
     rows.sort((a, b) => a[1] - b[1]);
     const max = Math.max(...rows.map(r => Math.abs(r[1])), Math.abs(total)) * 1.15, pct = v => (Math.abs(v) / max * 50).toFixed(2) + '%';
     const mm = `${+ym.slice(5)}/${ym.slice(0, 4)}`, mp = `${+ym.slice(5)}/${+ym.slice(0, 4) - 1}`;
-    const down = rows.filter(r => r[1] < -0.05).slice(0, 3), up = rows.filter(r => r[1] > 0.05).reverse().slice(0, 3);
-    const lead = `${kind === 'cung' ? 'Cung' : 'Cầu'} dầu toàn cầu tháng ${mm} ${total < 0 ? 'giảm' : 'tăng'} <b>${nf(Math.abs(total)).replace(/^[+−]/, '')}</b> triệu thùng/ngày so với ${mp} (${last.WD.toLocaleString('vi-VN', {maximumFractionDigits: 2})} so với ${prev.WD.toLocaleString('vi-VN', {maximumFractionDigits: 2})}).` +
-      (down.length ? ` Kéo giảm: ${down.map(r => `${r[0]} <b class="neg">${nf(r[1])}</b>`).join(', ')}.` : '') + (up.length ? ` ${total < 0 ? 'Bù lại' : 'Kéo tăng'}: ${up.map(r => `${r[0]} <b class="pos">${nf(r[1])}</b>`).join(', ')}.` : '');
     const bar = (l, v, cls = '') => `<div class="dv-row ${cls}"><div class="dv-l"><b>${l}</b></div><div class="dv-track"><i class="dv-zero"></i><span class="dv-bar ${v < 0 ? 'neg' : 'pos'}" style="${v < 0 ? 'right:50%' : 'left:50%'};width:${pct(v)}"></span><em class="dv-v ${v < 0 ? 'neg' : 'pos'}" style="${v < 0 ? `right:calc(50% + ${pct(v)} + 6px)` : `left:calc(50% + ${pct(v)} + 6px)`}">${nf(v)}</em></div></div>`;
     const card = el('div', 'card of-wide'); card.id = id; card.dataset.ofAdded = id;
     card.innerHTML = `<div class="chart-title">${kind === 'cung' ? 'Thay đổi nguồn cung dầu toàn cầu theo quốc gia' : 'Thay đổi nhu cầu dầu toàn cầu theo khu vực'}</div>
-      <p class="of-lead">${lead}</p><div class="dv">${bar(`Tổng ${kind} toàn cầu`, total, 'dv-total')}${rows.map(r => bar(r[0], r[1])).join('')}</div>
+      <div class="dv">${bar(`Tổng ${kind} toàn cầu`, total, 'dv-total')}${rows.map(r => bar(r[0], r[1])).join('')}</div>
       <div class="pw-src">Nguồn: <a href="https://www.eia.gov/outlooks/steo/" target="_blank" rel="noopener">EIA STEO ${src.issue || ''}</a> · ${kind === 'cung' ? 'sản lượng tổng chất lỏng, bảng 3b, 3c; "các nước khác" = thế giới trừ 10 nước' : 'tiêu thụ, bảng 3e; "khu vực khác" = thế giới trừ các nhóm trên (Canada, Mexico, châu Á khác…)'} · triệu thùng/ngày, số ước tính của EIA có thể được sửa ở bản sau</div>`;
     return card;
   };

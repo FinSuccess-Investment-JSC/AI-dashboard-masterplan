@@ -10,7 +10,7 @@
 .rf-seg button[aria-pressed=true],.rf-range button[aria-pressed=true]{background:#1F2A5C;border-color:#1F2A5C;color:#fff}
 .rf-seg button:disabled{opacity:.4;cursor:not-allowed}
 .rf-seg button:focus-visible,.rf-range button:focus-visible{outline:2px solid #2938A8;outline-offset:2px}
-.rf-note{margin:10px 0 2px;font-size:12.5px;line-height:1.55;color:#6B7392}
+.rf-note{margin:10px 0 2px;font-size:12px;line-height:1.55;color:#6B7392}
 .rf-card details.dtable{margin-top:8px}.rf-card details.dtable table{font-size:12.5px}.rf-card details.dtable caption{caption-side:bottom;text-align:left;color:#6B7392;padding-top:6px}
 .rf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 6px}
 .rf-range{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}

@@ -29,7 +29,7 @@ const DEFAULT_CHARTS = ['pb_roe', 'gm_roe', 'yield', 'pe_evcf'];
 // Bộ chart và cột bảng theo ngành. Khóa = tên biến dữ liệu BCTC của trang (window.<KHÓA>).
 const PROFILES = {
   OIL_FIN: {charts: ['pe_ev', 'netcash', 'pb_roe', 'yield'], cols: ['pe', 'pegap', 'evebitda', 'pb', 'pbgap', 'ncash', 'dy'],  // 01/12/2026 (người dùng): 03 chỉ định giá; ROE, biên, tồn kho sang 02
-    note: 'Ba khâu có mô hình khác nhau: so bội số trong cùng khâu. Lọc dầu (BSR) lợi nhuận theo crack spread, P/E một kỳ không đại diện chu kỳ.',
+    note: 'So bội số trong cùng khâu; P/E một kỳ của BSR không đại diện chu kỳ lọc dầu.',
     manual: {key: 'OIL_MANUAL', title: 'Số vận hành', sub: 'Số doanh nghiệp công bố hoặc CTCK tổng hợp, bấm vào số để mở nguồn · ô trống: không tìm được nguồn mở được',
       cols: ['rig', 'rigu', 'bl', 'vol', 'lpg', 'util', 'st']}},
   RE_FIN: {charts: ['pb_roe', 'pb_lev', 'adv_mcap', 'st_cash'], cols: ['pb', 'pbgap', 'pe', 'roe', 'advmc', 'advrev', 'invta', 'nde', 'stcash', 'finpbt'],
@@ -276,7 +276,7 @@ function mount(host, D, opt = {}) {
       const s = M.filter(m => fin(m.pe) || fin(m.evebitda)), lowPeHighEv = fin(H.pe) && fin(H.evebitda) && fin(H.nd) && H.nd > 0 && H.evebitda > H.pe;
       return [`P/E và EV/EBITDA: ${hi} P/E ${fin(H.pe) ? nf(H.pe, 1) + 'x' : '—'}, EV/EBITDA ${fin(H.evebitda) ? nf(H.evebitda, 1) + 'x' : H.evneg ? 'không tính (tiền ròng lớn hơn vốn hóa)' : H.ebneg ? 'không tính (EBITDA âm)' : '—'}${lowPeHighEv ? ' — tính cả nợ vay thì đắt hơn P/E cho thấy' : ''}`,
         bars(c, s, [['P/E TTM', 'pe', cSoft], ['EV/EBITDA TTM', 'evebitda', cMain]], 'Bội số (lần)', v => nf(v, 1) + 'x', {tick: v => nf(v, 0) + 'x', tag: m => m.evneg ? ' (tiền ròng > vốn hóa)' : ''})]; }},
-    netcash: {sub: 'lần · P/E TTM và P/E sau khi trừ tiền ròng khỏi vốn hóa; doanh nghiệp nợ ròng chỉ có cột P/E', note: 'tiền ròng = tiền + đầu tư ngắn hạn − nợ vay, gồm cả tiền khách ứng trước và phần của cổ đông không kiểm soát', draw(c, H) {
+    netcash: {sub: 'lần · P/E TTM và P/E sau khi trừ tiền ròng khỏi vốn hóa; doanh nghiệp nợ ròng chỉ có cột P/E', note: 'tiền ròng = tiền + đầu tư ngắn hạn − nợ vay', draw(c, H) {
       const s = M.filter(m => fin(m.pe)), top = best(M, 'ncash');
       return [fin(H.ncash) ? H.ncash > 0 ? `Tiền ròng: ${hi} có tiền ròng bằng ${nf(H.ncash, 0)}% vốn hóa${fin(H.pex) ? `, P/E trừ tiền còn ${nf(H.pex, 1)}x (từ ${nf(H.pe, 1)}x)` : ''}` : `Tiền ròng: ${hi} đang nợ ròng bằng ${nf(-H.ncash, 0)}% vốn hóa${top && top.ncash > 0 ? `; ${top.t} nhiều tiền ròng nhất (${nf(top.ncash, 0)}% vốn hóa)` : ''}` : 'P/E và P/E trừ tiền ròng',
         bars(c, s, [['P/E TTM', 'pe', cSoft], ['P/E trừ tiền ròng', 'pex', cMain]], 'Bội số (lần)', v => nf(v, 1) + 'x', {tick: v => nf(v, 0) + 'x'})]; }},

@@ -73,7 +73,7 @@ function build(body) {
   draw();
   // Dầu khí: tiền ròng của dịch vụ, phân phối phần lớn là tiền khách ứng và chiếm dụng.
   const head = body.querySelector('.pv-head');
-  if (key === 'OIL_FIN' && head && !head.querySelector('.ov3-note')) head.insertAdjacentHTML('beforeend', '<span class="pv-note ov3-note">Tiền ròng của PVS, PLX, OIL gồm tiền khách ứng trước và phải trả người bán nên "P/E trừ tiền ròng" của các mã này thấp hơn thực.</span>');
+  if (key === 'OIL_FIN' && head && !head.querySelector('.ov3-note')) head.insertAdjacentHTML('beforeend', '<span class="pv-note ov3-note">Tiền ròng của PVS, PLX, OIL gồm tiền khách ứng trước nên "P/E trừ tiền ròng" thấp hơn thực.</span>');
 }
 const css = `.ov3-ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 8px}
 .ov3-seg{display:inline-flex;flex-wrap:wrap;gap:4px}.ov3-seg button{display:inline-flex;align-items:center;gap:5px;border:1px solid #d6dbe8;background:#fff;color:#3b4256;border-radius:999px;padding:4px 11px;font:600 12px Inter,Arial,sans-serif;cursor:pointer}

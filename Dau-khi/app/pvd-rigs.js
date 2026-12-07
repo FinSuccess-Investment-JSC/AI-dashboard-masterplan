@@ -119,7 +119,7 @@ function gantt(card) {
   tools.append(zoomSeg, sortSeg, fC, fK, fT, fS, sp);
   legend.innerHTML = [['c-firm', 'Hợp đồng đã ký hoặc xác nhận'], ['c-ext', 'Gia hạn đã xác nhận'], ['c-mnt', 'Bảo dưỡng, nâng cấp, tái khởi động, di chuyển'], ['c-opt', 'Quyền chọn gia hạn, kỳ vọng'], ['c-nil', 'Chưa có thông tin hợp đồng'], ['c-idl', 'Không có việc đã xác nhận']]
     .map(([c, t]) => `<span><i class="${c}"></i>${t}</span>`).join('');
-  card.append(tools, legend, body, tbl, el('div', 'pg-note', 'Lịch do công ty chứng khoán tổng hợp (PSI 11/2026, VNDirect 15/06/2026 06/2026, BSC 11/2026) và các công bố của PVD; chưa phải dataset hợp đồng chính thức. Xám là chưa có thông tin, không đồng nghĩa giàn không có việc. Thanh quyền chọn, kỳ vọng không phải hợp đồng chắc chắn.'));
+  card.append(tools, legend, body, tbl, el('div', 'pg-note', 'Lịch do CTCK tổng hợp từ công bố của PVD, chưa phải dữ liệu hợp đồng chính thức; xám là chưa có thông tin.'));
   const lastEnd = P.last_firm_end;
   const rigsInGroup = (gid) => { const ids = GROUPS.find(g => g[0] === gid)[2].slice(); if (S.sort === 'expiry') ids.sort((a, b) => (lastEnd[a] || '9999') < (lastEnd[b] || '9999') ? -1 : 1); return ids; };
   let ppd = 1, trackW = 0;
@@ -221,7 +221,7 @@ function coverageCard(card) {
       : 'ngày giàn theo trạng thái trong quý, đội giàn khả dụng · phần "chưa xác định" là chưa có thông tin hoặc chưa ký, không phải giàn nhàn rỗi đã xác nhận';
     lg.innerHTML = S.m === 'pct' ? `<span><i style="background:${COL.firm}"></i>Hợp đồng chắc chắn</span>` : ['firm', 'opt', 'maint', 'none'].map(k => `<span><i class="${k === 'opt' ? 'c-opt' : ''}" style="${k === 'opt' ? '' : 'background:' + COL[k]}"></i>${NAMES[k]}</span>`).join('');
     const cur = rs.find(r => r.q === '2026Q4'), nxt = rs.find(r => r.q === '2027Q4'), far = rs.find(r => r.q === '2028Q4');
-    note.textContent = cur && nxt && far && cur.coverage != null && nxt.coverage != null ? `Đã ký: ${nf(cur.coverage, 0)}% (Q4/26) → ${nf(nxt.coverage, 0)}% (Q4/27)${far.coverage != null ? ' → ' + nf(far.coverage, 0) + '% (Q4/28)' : ''}; phần còn lại là quyền chọn, kỳ vọng hoặc chưa có thông tin. PVD X tính từ 04/2027; giàn thuê ngoài chỉ trong cửa sổ lịch PSI (đến 12/2027).` : '';
+    note.textContent = 'Phần còn lại là quyền chọn, kỳ vọng hoặc chưa có thông tin; giàn thuê ngoài chỉ trong cửa sổ lịch PSI (đến 12/2027).';
   }
   draw();
 }
@@ -311,7 +311,7 @@ function utilCard(card) {
     lg.innerHTML = '';
     if (!rigs) SER.forEach(s => { const b = el('button', S.off.has(s.id) ? 'off' : '', `<i style="background:${s.color}"></i>${esc(s.label)}`); b.type = 'button'; b.addEventListener('click', () => { S.off.has(s.id) ? S.off.delete(s.id) : S.off.add(s.id); draw(); }); lg.append(b); });
     else lg.innerHTML = '<span class="pg-leg"><span><i style="background:#2E2A7A"></i>Giàn tự nâng sở hữu</span><span><i style="background:#1B9A98"></i>Giàn thuê</span></span>';
-    note.textContent = 'PVD công bố "hiệu suất sử dụng giàn" 91% (Q3/2026) và 87% (Q3/2025) cho giàn tự nâng sở hữu, không công bố công thức. Con số 67,5% của PSI, BSC không rõ phạm vi nên không vẽ. Hiệu suất kỹ thuật chưa có nguồn.';
+    note.textContent = 'PVD công bố hiệu suất sử dụng giàn tự nâng sở hữu, không công bố công thức; số của CTCK không rõ phạm vi nên không vẽ.';
   }
   draw();
 }

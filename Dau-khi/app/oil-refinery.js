@@ -108,7 +108,7 @@ function rangeBar() {
 function chartImport() {
   const cu = P?.customs?.series; if (!cu?.imp_crude || !cu?.imp_crude_q) return;
   const card = mkCard('chRfImport', {title: 'Nhập khẩu dầu thô Việt Nam', sub: '', h: 330,
-    note: 'Đơn giá = trị giá nhập khẩu (triệu USD) ÷ khối lượng (nghìn tấn) × 1.000 — giá trị bình quân theo Hải quan, gồm cước và bảo hiểm, không phải giá BSR hoặc Nghi Sơn thực mua. Đây là toàn bộ dầu thô nhập khẩu của Việt Nam, không mặc định là nguyên liệu của BSR. Chưa có số theo quốc gia nên chưa có chế độ cơ cấu nguồn.',
+    note: 'Đơn giá = trị giá ÷ khối lượng nhập khẩu, bình quân Hải quan gồm cước và bảo hiểm; toàn bộ dầu thô nhập khẩu của Việt Nam.',
     src: link(P.customs.url, 'Cục Hải quan · số liệu xuất nhập khẩu hằng tháng') + ' · khối lượng và trị giá cùng bản báo cáo; đơn giá, YoY, TTM tự tính'});
   const ms = Object.keys(cu.imp_crude).filter(m => cu.imp_crude_q[m] > 0).sort();
   const vol = m => cu.imp_crude_q[m] / 1000, val = m => cu.imp_crude[m], price = m => val(m) / vol(m) * 1000;
@@ -136,7 +136,7 @@ function chartBrentDubai() {
   const rec = R.refinery_crude_benchmarks?.records; if (!rec?.length) return;
   const m = R.refinery_crude_benchmarks;
   const card = mkCard('chRfBrentDubai', {title: 'Chênh lệch giá dầu thô Brent – Dubai', h: 330, badge: 'Giá tham chiếu',
-    note: 'Brent – Dubai chỉ cho biết tương quan chi phí giữa hai dầu chuẩn, không phải premium BSR hoặc Nghi Sơn thực trả. Cả hai chuỗi lấy từ một file, cùng kỳ bình quân tháng.',
+    note: 'Hai chuỗi cùng một file, bình quân tháng; không phải premium thực mua.',
     src: link(m.source_url, m.source + ' · Monthly Prices (cập nhật ' + m.last_updated + ')') + ' · chênh lệch tự tính'});
   const ctl = controls(card, [{g: 'v', label: '', def: 'price', opts: [['price', 'Giá tuyệt đối'], ['spread', 'Chênh lệch Brent − Dubai']]}], () => paint());
   function paint() {
@@ -238,7 +238,7 @@ function outageGantt() {
       tip: tipHtml(e.title, [`<span>Thời gian: ${when}</span>`, e.announced && `Công bố: ${esc(e.announced)}`, e.expected && `Kế hoạch: ${esc(e.expected)}`, `Thực tế: ${esc(e.actual || 'chưa diễn ra')}`, e.scope && `Phạm vi: ${esc(e.scope)}`, `Trạng thái dữ liệu: ${esc(e.data_status)}`], link(e.source_url, esc(e.source)))};
   })}));
   gantt('rf-outage', {title: 'Lịch bảo dưỡng tổng thể và gián đoạn công suất', sub: 'Mỗi thanh là một đợt dừng nhà máy có ngày bắt đầu và kết thúc đã công bố · vùng viền nét đứt: mới biết năm, chưa biết ngày', from: 2018, to: 2030, rows, pal: {doneLabel: 'Đã thực hiện'},
-    note: 'Chỉ ghi sự kiện có nguồn; chưa thu thập được sự cố ngoài kế hoạch có nguồn đủ chắc nên chưa có thanh sự cố. TA5 Dung Quất: ngày kết thúc theo kế hoạch (1/5/2024), CDU đã khởi động lại 14/4/2024. Không ước tính sản lượng mất đi hay tác động lợi nhuận.',
+    note: 'Chỉ ghi sự kiện có nguồn; chưa có thanh sự cố ngoài kế hoạch.',
     src: 'BSR, NSRP qua báo chí trích doanh nghiệp · mở từng mốc để xem liên kết gốc'});
 }
 function expansion() {
@@ -256,7 +256,7 @@ function expansion() {
     <div><span>Tổng mức đầu tư</span><b>${nf(X.investment_vnd_bn, 0)} tỷ đồng</b><small>≈ ${nf(X.investment_usd_bn, 2)} tỷ USD</small></div>
     <div><span>Hợp đồng EPC</span><b>${X.epc_term_months} tháng</b><small>kể từ ngày hiệu lực · mục tiêu vận hành ${X.target_operation}</small></div>`;
   gantt('rf-expansion', {title: 'Dự án nâng cấp, mở rộng Nhà máy Lọc dầu Dung Quất', sub: 'Chỉ mốc đã thực hiện và kế hoạch BSR công bố; thanh tiến độ chỉ có khi nguồn cho cả ngày bắt đầu và kết thúc', from: 2024, to: 2030, rows, corner: 'Mốc dự án', lw: 270, pal: {doneLabel: 'Đã thực hiện'},
-    note: 'Chưa công bố nên chưa hiển thị: ' + X.not_published.map(s => s.charAt(0).toLowerCase() + s.slice(1)).join('; ') + '. ' + esc(X.capacity.note),
+    note: 'Chưa công bố nên chưa hiển thị: ' + X.not_published.map(s => s.charAt(0).toLowerCase() + s.slice(1)).join('; ') + '.',
     src: [...new Map(X.milestones.map(m => [m.source_url, m])).values()].map(m => link(m.source_url, esc(m.source))).join(' · ')});
   const c = $('#rf-expansion'); c.querySelector('.chart-sub').after(sum);
 }
@@ -266,7 +266,7 @@ function chartCrack() {
   if (!sgRecs().length) return;
   const last = sgRecs().at(-1);
   const card = mkCard('chRfCrack', {wide: true, title: 'Crack spread: Singapore là chuẩn chính, Mỹ là thị trường tham chiếu', h: 400, badge: 'USD/thùng',
-    note: 'Singapore: giá sản phẩm KNOC Opinet trừ Dubai cùng ngày (gasoil 0,001%S, xăng RON 92). Mỹ: giá EIA Bờ Vịnh nhân 42 trừ Brent (ULSD, xăng thường; 3-2-1 = (2 xăng + 1 diesel)/3 − Brent). Hai thị trường dùng dầu chuẩn khác nhau nên không ghép thành một chuỗi; chế độ so sánh vẽ riêng từng chuỗi. Chuỗi Singapore từ 01/2015 (KNOC Opinet); Jet = giá kerosene Singapore của Opinet, dùng làm proxy Jet A1. Số crack của CTCK (SHS, Platts) chưa ghép vì benchmark và kỳ bình quân khác. Crack là chỉ báo giá thị trường, không phải GRM hay lãi gộp BSR.',
+    note: 'Singapore: giá sản phẩm KNOC Opinet trừ Dubai; Mỹ: giá EIA Bờ Vịnh trừ Brent; hai chuỗi vẽ riêng.',
     src: link('https://www.opinet.co.kr/glopopdSelect.do', 'KNOC Opinet · giá sản phẩm Singapore, Dubai') + ' · ' + link('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D', 'EIA · Brent, xăng, diesel USGC') + ' · trung bình kỳ, YoY, trượt tự tính từ giá ngày'});
   const ctl = controls(card, [
     {g: 'mk', label: 'Thị trường', def: 'sg', opts: [['sg', 'Singapore'], ['us', 'Mỹ'], ['cmp', 'So sánh khu vực']]},
@@ -306,7 +306,7 @@ function chartCrack() {
 function chartStock() {
   const dist = SD.distillate_stock?.records, gas = SD.gasoline_stock?.records; if (!dist?.length) return;
   const card = mkCard('chRfStock', {wide: true, title: 'Tồn kho sản phẩm lọc dầu: so với cùng kỳ và trung bình 5 năm', h: 340, badge: 'Phạm vi Mỹ (EIA)',
-    note: 'Đây là tồn kho thương mại của Mỹ, dùng làm tham chiếu thị trường, không phải tồn kho Singapore hoặc châu Á. Tồn kho Singapore (Enterprise Singapore) và JODI chưa có trong dữ liệu của trang. Vùng min–max và trung bình tính từ chính chuỗi tuần của EIA, 5 năm trước năm hiện tại.',
+    note: 'Tồn kho thương mại của Mỹ (EIA); vùng min–max và trung bình tính từ chuỗi tuần 5 năm trước.',
     src: link('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WDISTUS1&f=W', 'EIA · tồn kho distillate Mỹ (tuần)') + ' · ' + link('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WGTSTUS1&f=W', 'EIA · tồn kho xăng Mỹ (tuần)')});
   const ctl = controls(card, [{g: 'p', label: 'Sản phẩm', def: 'dist', opts: [['dist', 'Distillate (diesel, Jet)'], ['gas', 'Xăng']]}, {g: 'v', label: 'Dạng xem', def: 'season', opts: [['season', 'Theo mùa'], ['hist', 'Chuỗi lịch sử']]}], () => paint());
   function paint() {
@@ -335,7 +335,7 @@ function chartMargin() {
   const b = FIN?.data?.BSR; if (!b || !FIN.periods) return;
   const P_ = FIN.periods, idx = new Map(P_.map((p, i) => [p, i]));
   const card = mkCard('chRfMargin', {title: 'Biên lợi nhuận gộp BSR và crack spread', h: 340, badge: 'BCTC hợp nhất',
-    note: 'Biên gộp = lãi gộp ÷ doanh thu theo BCTC hợp nhất từng quý; là chỉ tiêu kế toán, không phải GRM. Chưa có lãi gộp trên mỗi tấn vì chưa có sản lượng tiêu thụ theo quý đã kiểm chứng (chỉ có số năm 2025 và lũy kế 9T2026). Crack bình quân quý chỉ tính cho quý có số liệu gần đủ; Singapore (KNOC) và Mỹ (EIA) đều có từ trước 2018. Số tính lại từ chuỗi BCTC hợp nhất trên trang cho Q4/2025 là 9,9% (tài liệu tham chiếu ghi 9,7%) — chưa đối chiếu được PDF BCTC quý.',
+    note: 'Biên gộp = lãi gộp ÷ doanh thu theo BCTC hợp nhất từng quý; không phải GRM.',
     src: 'BCTC hợp nhất BSR theo quý (VNDirect finfo, chụp ' + FIN.captured + ') · ' + link('https://bsr.com.vn/bao-cao-tai-chinh', 'BSR · báo cáo tài chính') + ' · crack: KNOC Opinet, EIA'});
   const ctl = controls(card, [{g: 'v', label: '', def: 'cmp', opts: [['cmp', 'So với crack thị trường'], ['margin', 'Biên lợi nhuận gộp'], ['gross', 'Lãi gộp tuyệt đối']]}], () => paint());
   const qFull = (recs, f) => { const m = agg(recs, f, 'q'); [...m].forEach(([k, a]) => { const y = +k.slice(0, 4), q = +k[5], qs = `${y}-${String((q - 1) * 3 + 1).padStart(2, '0')}-10`, qe = `${y}-${String(q * 3).padStart(2, '0')}-20`; if (a.n < 45 || a.first > qs || a.last < qe) m.delete(k); }); return m; };
@@ -360,7 +360,7 @@ function chartInventory() {
   const b = FIN?.data?.BSR; if (!b || !FIN.periods) return;
   const P_ = FIN.periods, idx = new Map(P_.map((p, i) => [p, i])), key = p => p.slice(0, 4) + 'Q' + p[5];
   const card = mkCard('chRfInvBsr', {title: 'Hàng tồn kho BSR và số ngày tồn kho', h: 320, badge: 'BCTC hợp nhất',
-    note: 'Giá trị là tồn kho thuần trên bảng cân đối (đã trừ dự phòng). Số ngày tồn kho = tồn kho bình quân hai cuối kỳ ÷ giá vốn hàng bán × số ngày thực của quý. Chưa có cơ cấu tồn kho (nguyên liệu, thành phẩm…), số dư và chi phí dự phòng theo quý trong nguồn đang dùng nên chưa dựng; không suy lãi/lỗ tồn kho từ biến động giá Brent.',
+    note: 'Tồn kho thuần trên bảng cân đối; số ngày tồn kho = tồn kho bình quân ÷ giá vốn × số ngày của quý.',
     src: 'BCTC hợp nhất BSR theo quý (VNDirect finfo, chụp ' + FIN.captured + ') · Brent: ' + link('https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RBRTE&f=D', 'EIA') + ' bình quân quý'});
   const ctl = controls(card, [{g: 'v', label: '', def: 'val', opts: [['val', 'Giá trị tồn kho'], ['days', 'Số ngày tồn kho'], ['oil', 'So với giá Brent']]}], () => paint());
   const brent = agg(SD.brent?.records || [], r => r.value, 'q');
@@ -383,7 +383,7 @@ function chartInventory() {
 function chartProduct() {
   const D_ = R.refinery_product_profitability; if (!D_) return;
   const card = mkCard('chRfProduct', {title: 'Doanh thu và biên lợi nhuận gộp theo sản phẩm BSR', h: 330, badge: '9T2026 lũy kế',
-    note: 'Cùng một kỳ (lũy kế 9 tháng 2026) cho cả doanh thu và biên, không trộn với lãi gộp riêng quý 3. Số lấy từ thuyết minh BCTC hợp nhất Q3/2026 do báo chí trích lại, chưa đối chiếu PDF gốc. “Còn lại” = doanh thu hợp nhất − các sản phẩm liệt kê (LPG, polypropylene, khác; tự tính, chưa có biên). Lãi gộp diesel và Jet là ước = doanh thu × biên công bố. Số xăng 58.801 tỷ trong tài liệu tham chiếu không khớp nguồn (RON 95 + E5 RON 92 = 49.726) nên không dùng.',
+    note: 'Lũy kế 9T2026 theo thuyết minh BCTC Q3/2026 do báo chí trích; chưa đối chiếu PDF gốc.',
     src: link(D_.source_url, D_.source) + ' · tỷ trọng, lãi gộp ước tự tính'});
   const col = {diesel: C.diesel, ron95: C.gas, ron92: '#D3BD6B', jet: C.jet, jetk: '#8DB1EE', rest: C.other};
   const P_ = D_.products.map(p => ({...p, color: col[p.id], gp: p.gross_profit ?? (p.gross_margin_pct != null ? p.revenue * p.gross_margin_pct / 100 : null)}));
