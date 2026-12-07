@@ -12051,6 +12051,39 @@
    "Gia quyền MWp DC / MW AC, không trung bình đơn giản",
    "Ngày quan sát cuối không lùi so với bản cũ"
   ]
+ },
+ {
+  "id": "power.electricity-consumption",
+  "tier": "A",
+  "title": "Nhu cầu sử dụng điện: điện thương phẩm theo đơn vị (EVN, tổng công ty điện lực) và nhóm khách hàng, YoY/MoM, tỷ trọng, đóng góp tăng trưởng; IIP đối chiếu (Điện › Bức tranh ngành › Chi tiết cấu phần ngành điện)",
+  "job": "refresh-data (CI): scripts/electricity_consumption/build.py (discover → ingest → extract → normalize → validate → upsert → derive → bundle)",
+  "schedule": {
+   "type": "daily",
+   "at": "07:00",
+   "days": "all",
+   "note": "Adapter evn.com.vn quét 3 chuyên mục (Thông cáo báo chí, Kinh doanh – Dịch vụ, Sản xuất – Truyền tải), chỉ tải bài mới; số công bố thương phẩm ra theo tháng/quý nên hầu hết lượt không có gì mới. Kỳ lấy theo nội dung bài, không rõ kỳ/phạm vi → data/electricity-consumption/pending_review.json (không nạp)."
+  },
+  "publication": "EVN và các tổng công ty điện lực công bố điện thương phẩm không đều (thông cáo báo chí đầu tháng sau, báo cáo quý/năm); NSO công bố IIP ngày 3 hằng tháng",
+  "source": {
+   "name": "evn.com.vn (adapter) + raw/*.json do các agent nghiên cứu nguồn ghi (EVNNPC, EVNSPC, EVNCPC, EVNHCMC, EVNHANOI, EVN, công ty điện lực tỉnh, NSO IIP)",
+   "url": "https://www.evn.com.vn/vi-VN/news-l/Thong-cao-bao-chi-60-142"
+  },
+  "where": {
+   "page": "Dien/index.html",
+   "file": "data/electricity-consumption.js",
+   "blocks": [
+    "dien-demand-detail"
+   ]
+  },
+  "how": "python scripts/electricity_consumption/build.py (thêm --offline để chỉ dựng lại từ data/electricity-consumption/raw/). Ghi timeseries.json, coverage.json, revisions.json, QC.md, qc.json và data/electricity-consumption.js; tài liệu gốc (hash + metadata + bản trích text) ở data/electricity-consumption/documents/. Mô tả: data/electricity-consumption/PIPELINE.md.",
+  "gates": [
+   "Bản ghi thiếu source_url/source_quote hoặc đơn vị lạ bị loại, ghi vào QC.md",
+   "Thiếu thì null, không 0, không nội suy, không suy sản lượng từ tỷ trọng/YoY",
+   "Không nối chuỗi hay tính tăng trưởng xuyên scope_version (geography.json)",
+   "Số mới khác số cũ giữ cả hai trong revisions.json",
+   "Số bản ghi nạp không giảm so với lần trước (mã thoát 3)",
+   "Đóng góp tăng trưởng chỉ công bố khi đủ 5 nhóm và tổng khớp TOTAL"
+  ]
  }
  ]
 }

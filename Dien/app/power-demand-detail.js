@@ -1,0 +1,491 @@
+/* Điện › Bức tranh ngành › 01 Toàn hệ thống › sub-tab "Chi tiết cấu phần ngành điện" (nội dung "Nhu cầu sử dụng điện").
+   Dữ liệu: window.ELEC_CONSUMPTION (data/electricity-consumption.js, hợp đồng data/electricity-consumption/SCHEMA.md mục 8; pipeline dựng, giao diện chỉ đọc).
+   Nguyên tắc: thiếu ≠ 0; không nội suy; không nối đường qua kỳ thiếu hay mốc đổi scope; khu vực thiếu hiện trạng thái thiếu, không thay bằng khu vực khác;
+   YoY/MoM/QoQ/rolling/đóng góp lấy sẵn từ bundle. Giao diện chỉ tính Indexed 100 (theo kỳ gốc chung do bộ lọc quyết định) và GWh/ngày khi bundle chưa có gpd.
+   Chế độ thử: ?demandFixture=1 nạp tests/fixtures/electricity-consumption-FIXTURE.js (dữ liệu GIẢ, có biểu ngữ cảnh báo); không có tham số thì không bao giờ nạp.
+   API: window.PowerDemandDetail.mount(host) do power-picture.js gọi khi mở sub-tab lần đầu. */
+(() => {
+  'use strict';
+  const FIX = /[?&]demandFixture=1(?:&|$|#)/.test(location.search);
+  const NSEG = ['INDUSTRY_CONSTRUCTION', 'RESIDENTIAL_ADMIN', 'COMMERCIAL_SERVICES', 'AGRICULTURE', 'OTHER'];
+  const SEG_FALLBACK = { INDUSTRY_CONSTRUCTION: 'Công nghiệp và xây dựng', RESIDENTIAL_ADMIN: 'Quản lý và tiêu dùng dân cư', COMMERCIAL_SERVICES: 'Thương nghiệp, nhà hàng, khách sạn', AGRICULTURE: 'Nông, lâm nghiệp và thủy sản', OTHER: 'Các hoạt động khác', TOTAL: 'Tổng điện thương phẩm' };
+  const SEG_SHORT = { INDUSTRY_CONSTRUCTION: 'Công nghiệp & xây dựng', RESIDENTIAL_ADMIN: 'Dân cư', COMMERCIAL_SERVICES: 'Thương mại & dịch vụ', AGRICULTURE: 'Nông lâm thủy sản', OTHER: 'Khác', TOTAL: 'Tổng' };
+  const SEG_COLOR_FALLBACK = { INDUSTRY_CONSTRUCTION: '#1D2678', RESIDENTIAL_ADMIN: '#59C5C8', COMMERCIAL_SERVICES: '#861C52', AGRICULTURE: '#D98E04', OTHER: '#8A93A6', TOTAL: '#303540' };
+  const GEO_STD = [['VN', 'Toàn quốc'], ['EVNNPC', 'EVNNPC'], ['EVNSPC', 'EVNSPC'], ['EVNCPC', 'EVNCPC'], ['EVNHCMC', 'EVNHCMC'], ['EVNHANOI', 'EVNHANOI']];
+  const REG_PALETTE = ['#1D2678', '#59C5C8', '#861C52', '#D98E04', '#0891B2', '#7A3E9D', '#2B8E91', '#6171C5', '#B3BDE8', '#C62828'];
+  const IIP_COLOR = { IIP_TOTAL: '#D98E04', IIP_MANUFACTURING: '#7A3E9D' };
+
+  /* ---------- tiện ích ---------- */
+  const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const h = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  const num = v => v != null && typeof v === 'number' && isFinite(v);
+  const nf = (v, d) => (!num(v) ? '—' : v.toLocaleString('vi-VN', { minimumFractionDigits: d != null ? d : 0, maximumFractionDigits: d != null ? d : (Math.abs(v) < 100 ? 1 : 0) }));
+  const pct = (v, d = 1) => (!num(v) ? '—' : (v > 0 ? '+' : '') + nf(v, d) + '%');
+  const dark = () => document.documentElement.dataset.theme === 'dark';
+  const ink = () => (dark() ? '#C9CEE6' : '#334155');
+  const gridc = () => (dark() ? 'rgba(255,255,255,.09)' : 'rgba(51,65,85,.10)');
+  const dateVi = d => { const s = String(d || '').slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(s) ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : String(d || ''); };
+  // kỳ
+  const pi = (p, f) => (f === 'Q' ? +p.slice(0, 4) * 4 + (+p.slice(6) - 1) : +p.slice(0, 4) * 12 + (+p.slice(5, 7) - 1));
+  const pk = (i, f) => (f === 'Q' ? Math.floor(i / 4) + '-Q' + ((i % 4) + 1) : Math.floor(i / 12) + '-' + String((i % 12) + 1).padStart(2, '0'));
+  const plabel = (p, f) => (f === 'Q' ? 'Q' + p.slice(6) + '/' + p.slice(2, 4) : p.slice(5, 7) + '/' + p.slice(2, 4));
+  const pfull = (p, f) => (f === 'Q' ? 'Quý ' + p.slice(6) + '/' + p.slice(0, 4) : 'Tháng ' + (+p.slice(5, 7)) + '/' + p.slice(0, 4));
+  const dim = p => new Date(+p.slice(0, 4), +p.slice(5, 7), 0).getDate();
+
+  /* ---------- dữ liệu ---------- */
+  let B = null, IDX = new Map(), IIPX = new Map(), GEO = new Map(), SEG = new Map();
+  function setBundle(b) {
+    B = b || { schema: 1, segments: [], geographies: [], sources: {}, series: [], iip: [] };
+    IDX = new Map(); IIPX = new Map(); GEO = new Map(); SEG = new Map();
+    (B.segments || []).forEach(s => SEG.set(s.id, s));
+    (B.geographies || []).forEach(g => GEO.set(g.id, g));
+    GEO_STD.forEach(([id, name]) => { if (!GEO.has(id)) GEO.set(id, { id, name_vi: name, available: false, type: id === 'VN' ? 'NATIONAL' : 'UTILITY', note: '' }); });
+    (B.series || []).forEach(s => {
+      const k = s.geo + '|' + s.seg + '|' + s.freq; let e = IDX.get(k); if (!e) IDX.set(k, e = { pts: new Map(), scopes: new Set(), geo: s.geo, seg: s.seg, freq: s.freq });
+      e.scopes.add(s.scope || '');
+      (s.points || []).forEach(pt => { if (pt && pt.p) e.pts.set(pt.p, Object.assign({}, pt, { scope: s.scope || '' })); });
+    });
+    (B.iip || []).forEach(s => {
+      const k = s.seg + '|' + s.freq; let e = IIPX.get(k); if (!e) IIPX.set(k, e = { pts: new Map(), scopes: new Set(['']), seg: s.seg, freq: s.freq });
+      (s.points || []).forEach(pt => { if (pt && pt.p) e.pts.set(pt.p, Object.assign({}, pt, { scope: '' })); });
+    });
+  }
+  const get = (geo, seg, f) => IDX.get(geo + '|' + seg + '|' + f) || null;
+  const getIip = (seg, f) => IIPX.get(seg + '|' + f) || null;
+  const val = (pt, f) => (pt && num(pt[f]) ? pt[f] : null);
+  const segName = id => (SEG.get(id) && SEG.get(id).name_vi) || SEG_FALLBACK[id] || id;
+  const segColor = id => (SEG.get(id) && SEG.get(id).color) || SEG_COLOR_FALLBACK[id] || '#6171C5';
+  const geoName = id => (GEO.get(id) && GEO.get(id).name_vi) || id;
+  const hasAnyData = geo => [...IDX.values()].some(e => e.geo === geo && e.pts.size);
+  const geoHasData = geo => !!(GEO.get(geo) && GEO.get(geo).available !== false && hasAnyData(geo));
+  const regionIds = () => {
+    const out = []; GEO.forEach((g, id) => { if (id === 'VN' || id === 'EVN' || id === 'TRACKED_SUM') return; if (g.type === 'NATIONAL') return; out.push(id); });
+    const rank = id => { const i = GEO_STD.findIndex(x => x[0] === id); return i < 0 ? 99 : i; };
+    return out.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
+  };
+  const geoOrder = () => ['VN', 'EVN'].filter(id => GEO.has(id)).concat(regionIds());
+  const defaultGeo = () => geoOrder().find(geoHasData) || 'VN';
+
+  /* ---------- bộ lọc chung ---------- */
+  const G = { geo: 'VN', freq: 'M', range: '3Y', from: '', to: '', mode: 'def' };
+  const cards = [];
+  const modeFld = () => ({ gwh: 'gwh', yoy: 'yoy', mom: G.freq === 'Q' ? 'qoq' : 'mom', r12: 'r12', r3: 'r3', share: 'sh' });
+  function axisOf(entries, f) {
+    let lo = Infinity, hi = -Infinity;
+    entries.forEach(e => { if (!e) return; e.pts.forEach((pt, p) => { const i = pi(p, f); if (i < lo) lo = i; if (i > hi) hi = i; }); });
+    if (!isFinite(lo)) return [];
+    const per = f === 'Q' ? 4 : 12;
+    if (G.range === 'CUSTOM') {
+      const cv = s => { if (!/^\d{4}-\d{2}$/.test(s)) return null; return f === 'Q' ? +s.slice(0, 4) * 4 + Math.floor((+s.slice(5, 7) - 1) / 3) : +s.slice(0, 4) * 12 + (+s.slice(5, 7) - 1); };
+      const a = cv(G.from), b = cv(G.to); if (a != null) lo = Math.max(lo, a); if (b != null) hi = Math.min(hi, b);
+    } else if (G.range !== 'ALL') { const n = { '1Y': 1, '3Y': 3, '5Y': 5 }[G.range] * per; lo = Math.max(lo, hi - n + 1); }
+    const out = []; for (let i = lo; i <= hi; i++) out.push(pk(i, f)); return out;
+  }
+  const vals = (e, per, fld) => per.map(p => (e ? val(e.pts.get(p), fld) : null));
+  const metaOf = (e, per) => ({ src: per.map(p => (e && e.pts.get(p) && e.pts.get(p).src) || []), st: per.map(p => (e && e.pts.get(p) && e.pts.get(p).st) || ''), scope: per.map(p => (e && e.pts.get(p) && e.pts.get(p).scope) || '') });
+  const anyVal = a => a.some(num);
+  const ds = (label, e, per, fld, extra) => Object.assign({ label, data: vals(e, per, fld) }, metaOf(e, per), extra || {});
+  const geoGate = () => {
+    if (!B || !(B.series || []).length) return 'gói dữ liệu nhu cầu điện chưa có số liệu (series rỗng)';
+    const g = GEO.get(G.geo);
+    if (!g || g.available === false || !hasAnyData(G.geo)) return geoName(G.geo) + ' chưa có số liệu điện thương phẩm theo nhóm khách hàng' + (g && g.note ? ' (' + g.note + ')' : '');
+    return null;
+  };
+  const missNames = ids => ids.map(id => SEG_SHORT[id] || segName(id)).join(', ');
+
+  /* ---------- chart (Chart.js) ---------- */
+  const zeroPlugin = {
+    id: 'pddZero',
+    afterDatasetsDraw(ch) {
+      const o = ch.options.plugins.pddZero; if (!o || !o.on) return; const y = ch.scales.y; if (!y || y.min > 0 || y.max < 0) return;
+      const { ctx, chartArea: a } = ch, p = y.getPixelForValue(0); ctx.save(); ctx.strokeStyle = dark() ? 'rgba(255,255,255,.45)' : 'rgba(29,38,120,.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); ctx.stroke(); ctx.restore();
+    }
+  };
+  const srcText = ids => { const o = []; ids.forEach(id => { const s = B.sources && B.sources[id]; const t = s ? [s.org, s.doc].filter(Boolean).join(' · ') : id; if (t && !o.includes(t)) o.push(t); }); return o; };
+  const STATUS = { P: 'sơ bộ', E: 'ước tính do nguồn', D: 'tính từ lũy kế' };
+  const fv = (v, unit, signed) => (unit === 'idx' ? nf(v, 1) : unit === '%' ? (signed === false ? nf(v, 1) + '%' : pct(v, 1)) : nf(v) + (unit ? ' ' + unit : ''));
+  function plot(host, m, onToggle) {
+    if (!window.Chart) { host.append(h('div', 'pdd-empty', 'Chưa tải được thư viện chart.')); return null; }
+    const cv = h('canvas'), w = h('div', 'pdd-cv'); w.append(cv); host.append(w);
+    const T = ink();
+    const mk = d => {
+      const isBar = d.type === 'bar';
+      const o = { type: isBar ? 'bar' : 'line', label: d.label, data: d.data, yAxisID: d.y || 'y', order: d.order != null ? d.order : (isBar ? 2 : 1), spanGaps: false, hidden: !!d.hidden };
+      if (d.stack) o.stack = d.stack;
+      if (isBar) { o.backgroundColor = d.color; o.borderWidth = 0; o.maxBarThickness = 26; o.categoryPercentage = .88; o.barPercentage = .94; }
+      else {
+        o.borderColor = d.color; o.backgroundColor = d.color; o.borderWidth = d.width != null ? d.width : 2; o.borderDash = d.dash || []; o.tension = 0;
+        o.pointRadius = d.point != null ? d.point : (d.data.length > 40 ? 0 : 2.5); o.pointHoverRadius = 4;
+        if (d.scope) o.segment = { borderColor: c => (d.scope[c.p0DataIndex] !== d.scope[c.p1DataIndex] ? 'transparent' : undefined) };
+      }
+      return o;
+    };
+    const axis = (o, pos) => ({
+      position: pos, stacked: !!m.stacked && pos === 'left', title: { display: !!(o && o.title), text: o && o.title, color: T, font: { size: 11 } },
+      grid: { color: gridc(), drawOnChartArea: pos !== 'right' }, border: { display: false },
+      ticks: { color: T, font: { size: 11.5 }, callback: v => (o && o.pct ? nf(v, 0) + '%' : nf(v)) },
+      beginAtZero: !!(o && o.zero), min: o && o.min, max: o && o.max, grace: o && o.grace
+    });
+    const scales = { x: { stacked: !!m.stacked, grid: { display: false }, border: { color: gridc() }, ticks: { color: T, font: { size: 11.5 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 10 } }, y: axis(m.y, 'left') };
+    if (m.y2) { scales.y2 = axis(m.y2, 'right'); scales.y2.stacked = false; }
+    const titleOf = i => (m.titleFn ? m.titleFn(i) : pfull(m.periods[i], m.freq));
+    const ch = new Chart(cv, {
+      data: { labels: m.labels, datasets: m.datasets.map(mk) }, plugins: [zeroPlugin],
+      options: {
+        responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false }, layout: { padding: { top: 4, right: 4 } },
+        plugins: {
+          pddZero: { on: !!m.zeroLine },
+          legend: {
+            display: m.legend !== false, position: 'bottom',
+            labels: { filter: it => m.datasets[it.datasetIndex].legend !== false, color: T, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8, padding: 12, font: { size: 11.5 } },
+            onClick: (e, it, lg) => { const d = m.datasets[it.datasetIndex]; if (onToggle && d.key) { onToggle(d.key); return; } const c = lg.chart; c.setDatasetVisibility(it.datasetIndex, !c.isDatasetVisible(it.datasetIndex)); c.update(); }
+          },
+          tooltip: {
+            backgroundColor: dark() ? '#0F1226' : '#1D2678', titleFont: { size: 12 }, bodyFont: { size: 12 }, footerFont: { size: 10.5, weight: '400' }, padding: 8, filter: it => num(it.raw),
+            callbacks: {
+              title: its => (its.length ? titleOf(its[0].dataIndex) : ''),
+              label: it => { const d = m.datasets[it.datasetIndex], unit = d.unit || ((d.y === 'y2' ? m.y2 : m.y) || {}).unit; const s = d.st && d.st[it.dataIndex]; return ' ' + d.label + ': ' + fv(it.raw, unit, d.signed) + (STATUS[s] ? ' (' + STATUS[s] + ')' : ''); },
+              afterBody: its => {
+                if (!its.length || !m.sumTip) return [];
+                let t = 0, n = 0; m.datasets.forEach((d, k) => { if (d.type === 'bar' && ch.isDatasetVisible(k) && num(d.data[its[0].dataIndex])) { t += d.data[its[0].dataIndex]; n++; } });
+                return n ? ['Tổng các nhóm hiển thị: ' + fv(t, m.sumTip) + ' (' + n + ' nhóm có số)'] : [];
+              },
+              footer: its => {
+                if (!its.length) return []; const ids = []; its.forEach(it => { const d = m.datasets[it.datasetIndex]; ((d.src && d.src[it.dataIndex]) || []).forEach(x => { if (!ids.includes(x)) ids.push(x); }); });
+                const t = srcText(ids); return t.length ? ['Nguồn: ' + t.slice(0, 3).join('; ') + (t.length > 3 ? '…' : '')] : [];
+              }
+            }
+          }
+        },
+        scales
+      }
+    });
+    return ch;
+  }
+
+  /* ---------- thẻ chart ---------- */
+  const modeOptions = () => [['def', 'Theo từng chart'], ['gwh', 'GWh'], ['yoy', 'YoY %'], ['mom', G.freq === 'Q' ? 'QoQ %' : 'MoM %'], ['r12', 'Rolling 12M GWh'], ['r3', 'Rolling 3M YoY %'], ['share', 'Cơ cấu %']];
+  const tip = (() => { let t; return { show(e, html) { if (!t) { t = h('div', 'pdd-tip'); document.body.append(t); } t.innerHTML = html; t.style.display = 'block'; const w = t.offsetWidth; t.style.left = Math.max(4, Math.min(innerWidth - w - 8, e.clientX + 12)) + 'px'; t.style.top = (e.clientY + 14) + 'px'; }, hide() { if (t) t.style.display = 'none'; } }; })();
+
+  function makeCard(def) {
+    const el = h('article', 'card pdd-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'pdd-' + def.id;
+    const title = h('h3', 'chart-title', esc(def.title)), sub = h('div', 'chart-sub pdd-unit'), ctl = h('div', 'pdd-ctl'), body = h('div', 'pdd-body'); body.id = 'chpdd-' + def.id;
+    const foot = h('footer', 'pdd-foot'), srcLine = h('div', 'pw-src'), noteLine = h('div', 'pw-src-note chart-caveat');
+    el.append(title, sub, ctl, body, foot, srcLine, noteLine);
+    const st = Object.assign({ v: def.v, off: [] }, def.init || {}); let chart = null;
+    const api = { el, def, st, draw: null };
+    const redraw = () => draw();
+    function toggle(key) { const i = st.off.indexOf(key); if (i >= 0) st.off.splice(i, 1); else st.off.push(key); redraw(); }
+    function draw() {
+      if (chart) { try { chart.destroy(); } catch (e) { /* đã huỷ */ } chart = null; }
+      body.innerHTML = ''; tip.hide();
+      const opts = def.options ? def.options(st) : [];
+      if (opts.length && (!opts.find(o => o.id === st.v) || opts.find(o => o.id === st.v).off)) st.v = def.v;
+      let m; try { m = def.build(st); } catch (err) { console.warn('[demand] ' + def.id, err); m = { empty: 'lỗi dựng chart (' + err.message + ')' }; }
+      sub.textContent = (m && m.sub) || def.sub || ''; sub.hidden = !sub.textContent;
+      ctl.innerHTML = '';
+      const specs = [];
+      if (opts.length) specs.push({ kind: 'seg', label: def.optLabel || '', options: opts, get: id => st.v === id, click: id => { st.v = id; redraw(); } });
+      (def.extraControls ? def.extraControls(st, toggle, redraw) : []).forEach(c => specs.push(c));
+      specs.forEach(c => {
+        const g = h('div', 'pdd-seg' + (c.kind === 'chips' ? ' chips' : '')); if (c.label) g.append(h('span', 'pdd-seg-l', esc(c.label)));
+        c.options.forEach(o => {
+          const b = h('button', 'pdd-opt' + (c.get(o.id) ? ' on' : '') + (o.color ? ' chip' : ''), (o.color ? `<i style="background:${o.color}"></i>` : '') + esc(o.label)); b.type = 'button';
+          b.setAttribute('aria-pressed', String(!!c.get(o.id))); if (o.off) { b.disabled = true; } if (o.title) b.title = o.title; b.onclick = () => c.click(o.id); g.append(b);
+        });
+        ctl.append(g);
+      });
+      ctl.hidden = !ctl.children.length;
+      if (m && !m.empty && !m.toggle) m.toggle = toggle;
+      const plotH = (m && m.h) || def.h || 300;
+      if (!m || m.empty) { const e = h('div', 'pdd-empty'); e.style.minHeight = Math.min(plotH, 140) + 'px'; e.innerHTML = '<b>Chưa đủ dữ liệu:</b> ' + esc((m && m.empty) || 'chưa có số liệu'); body.append(e); foot.hidden = true; srcLine.textContent = ''; noteLine.hidden = true; return; }
+      const host = h('div', 'pdd-plot'); host.style.setProperty('--h', plotH + 'px'); body.append(host);
+      if (m.custom) m.custom(host); else chart = plot(host, m, m.toggle);
+      // chân thẻ: kỳ cuối, ngày công bố, nguồn từ các điểm đang hiển thị
+      const ids = [], stSet = new Set(); let lastP = null;
+      (m.datasets || m.srcSets || []).forEach(d => { if (d.hidden) return; (d.data || []).forEach((v, i) => { if (!num(v) && v !== 1) return; ((d.src && d.src[i]) || []).forEach(x => { if (!ids.includes(x)) ids.push(x); }); if (d.st && d.st[i]) stSet.add(d.st[i]); if (m.periods && (lastP == null || pi(m.periods[i], m.freq) > pi(lastP, m.freq))) lastP = m.periods[i]; }); });
+      if (m.lastPeriod) lastP = m.lastPeriod;
+      (m.extraSrc || []).forEach(x => { if (!ids.includes(x)) ids.push(x); });
+      const srcs = ids.map(id => B.sources && B.sources[id]).filter(Boolean);
+      const links = []; const seen = new Set(); ids.forEach(id => { const s = B.sources && B.sources[id]; const t = s ? [s.org, s.doc].filter(Boolean).join(' · ') : id; if (seen.has(t)) return; seen.add(t); links.push(s && s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)); });
+      const pub = srcs.map(s => s.published_at).filter(Boolean).sort().pop();
+      foot.innerHTML = ''; const line = h('div', 'chart-source-line');
+      if (lastP) line.append(h('span', '', 'Kỳ cuối ' + esc(pfull(lastP, m.freq))));
+      if (pub) line.append(h('span', '', 'Công bố: ' + esc(dateVi(pub))));
+      line.append(h('span', '', 'Tần suất: ' + (m.freq === 'Q' ? 'quý' : 'tháng')));
+      foot.append(line); foot.hidden = false;
+      srcLine.innerHTML = 'Nguồn: ' + (links.length ? links.slice(0, 4).join('; ') + (links.length > 4 ? ' …(+' + (links.length - 4) + ')' : '') : 'chưa có nguồn');
+      const notes = [];
+      if (m.scopeNote) notes.push(m.scopeNote); if (stSet.has('P')) notes.push('Có kỳ là số sơ bộ.'); if (stSet.has('E')) notes.push('Có kỳ là ước tính do nguồn công bố.'); if (stSet.has('D')) notes.push('Có kỳ tính từ lũy kế (DERIVED).');
+      if (m.note) notes.push(m.note); noteLine.textContent = notes.join(' '); noteLine.hidden = !noteLine.textContent;
+    }
+    api.draw = draw; api.toggle = toggle; cards.push(api); return api;
+  }
+  const scopeNote = (es, per) => { const s = new Set(); es.forEach(e => { if (e) per.forEach(p => { const pt = e.pts.get(p); if (pt && pt.scope) s.add(pt.scope); }); }); return s.size > 1 ? 'Có đổi phạm vi (scope) trong kỳ hiển thị: đường ngắt tại mốc đổi, không so xuyên mốc.' : ''; };
+  const lastNonNull = a => { for (let i = a.length - 1; i >= 0; i--) if (num(a[i])) return i; return -1; };
+
+  /* ---------- định nghĩa 13 chart ---------- */
+  const freqOpts = (base, noQ) => base.map(o => (noQ.includes(o.id) && G.freq === 'Q' ? Object.assign({}, o, { off: true, title: 'Chỉ có theo tháng' }) : o));
+  const segChips = (st, toggle, avail) => [{ kind: 'chips', label: 'Nhóm', options: NSEG.map(id => ({ id, label: SEG_SHORT[id], color: segColor(id), off: !avail(id), title: avail(id) ? '' : 'Chưa có số liệu nhóm này' })), get: id => !st.off.includes(id), click: toggle }];
+
+  // (1) stacked column sản lượng 5 thành phần
+  const c1 = {
+    id: 'stack', title: 'Sản lượng điện thương phẩm theo nhóm khách hàng', span: 'full', h: 340, v: 'gwh', map: { gwh: 'gwh', share: 'share', r12: 'r12' },
+    options: () => freqOpts([{ id: 'gwh', label: 'Tuyệt đối GWh' }, { id: 'share', label: '100% cơ cấu' }, { id: 'r12', label: 'Rolling 12M' }], ['r12']),
+    extraControls: (st, toggle) => segChips(st, toggle, id => { const e = get(G.geo, id, G.freq); return !!(e && e.pts.size); }),
+    build(st) {
+      const gate = geoGate(); if (gate) return { empty: gate };
+      const f = G.freq, fld = { gwh: 'gwh', share: 'sh', r12: 'r12' }[st.v], es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
+      if (!per.length) return { empty: 'chưa có số liệu theo nhóm khách hàng cho ' + geoName(G.geo) + ' ở tần suất ' + (f === 'Q' ? 'quý' : 'tháng') };
+      const datasets = [], miss = [];
+      NSEG.forEach((id, i) => { const d = ds(SEG_SHORT[id], es[i], per, fld, { type: 'bar', color: segColor(id), stack: 'g', key: id, hidden: st.off.includes(id), signed: st.v !== 'share' }); if (!anyVal(d.data)) { miss.push(id); return; } datasets.push(d); });
+      if (!datasets.length) return { empty: 'không nhóm nào có số liệu ' + (st.v === 'r12' ? 'Rolling 12M' : st.v === 'share' ? 'cơ cấu' : 'GWh') + ' trong khoảng thời gian đã chọn' };
+      const full = !miss.length;
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, stacked: true, sumTip: st.v === 'share' ? null : 'GWh',
+        y: st.v === 'share' ? { pct: true, unit: '%', signed: false, zero: true, max: full ? 100 : undefined, title: '% tổng điện thương phẩm' } : { unit: 'GWh', zero: true, title: st.v === 'r12' ? 'GWh (12 tháng gần nhất)' : 'GWh' },
+        sub: st.v === 'share' ? 'Cơ cấu % (nhóm ÷ tổng điện thương phẩm cùng phạm vi, đã tính sẵn trong bundle)' : st.v === 'r12' ? 'GWh · tổng 12 tháng gần nhất' : 'GWh',
+        note: [miss.length ? 'Nhóm chưa có số liệu: ' + missNames(miss) + ' — cột chỉ gồm các nhóm có số, không nội suy.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
+    }
+  };
+  // (2) multi-line YoY 5 nhóm
+  const c2 = {
+    id: 'yoy', title: 'Tăng trưởng điện thương phẩm theo nhóm khách hàng', h: 300, v: 'yoy', map: { yoy: 'yoy', r3: 'r3', mom: 'mom' },
+    options: () => freqOpts([{ id: 'yoy', label: 'YoY' }, { id: 'r3', label: 'Rolling 3M YoY' }, { id: 'mom', label: G.freq === 'Q' ? 'QoQ' : 'MoM' }], ['r3']),
+    extraControls: (st, toggle) => segChips(st, toggle, id => { const e = get(G.geo, id, G.freq); return !!(e && e.pts.size); }),
+    build(st) {
+      const gate = geoGate(); if (gate) return { empty: gate };
+      const f = G.freq, fld = modeFld()[st.v], es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
+      if (!per.length) return { empty: 'chưa có số liệu cho ' + geoName(G.geo) };
+      const datasets = [], miss = [];
+      NSEG.forEach((id, i) => { const d = ds(SEG_SHORT[id], es[i], per, fld, { color: segColor(id), key: id, hidden: st.off.includes(id), unit: '%' }); if (!anyVal(d.data)) { miss.push(id); return; } datasets.push(d); });
+      if (!datasets.length) return { empty: 'chưa có số ' + ({ yoy: 'YoY', r3: 'Rolling 3M YoY', mom: 'MoM/QoQ' }[st.v]) + ' cho nhóm nào (thiếu kỳ cùng kỳ năm trước hoặc đủ kỳ thành phần)' };
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: true, y: { pct: true, unit: '%', title: st.v === 'yoy' ? '% so cùng kỳ' : st.v === 'r3' ? '% (3 tháng gần nhất so cùng kỳ)' : '% so kỳ trước' },
+        sub: { yoy: '% so cùng kỳ năm trước', r3: '% · tổng 3 tháng gần nhất so cùng kỳ', mom: G.freq === 'Q' ? '% so quý trước' : '% so tháng trước' }[st.v],
+        note: [miss.length ? 'Chưa có số: ' + missNames(miss) + '.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
+    }
+  };
+  // (3) đóng góp tăng trưởng
+  const c3 = {
+    id: 'contrib', title: 'Đóng góp của từng nhóm vào tăng trưởng điện thương phẩm', h: 300, v: 'gwh', map: { gwh: 'gwh', yoy: 'pp' },
+    options: () => [{ id: 'gwh', label: 'GWh' }, { id: 'pp', label: 'Điểm % (pp)' }],
+    build(st) {
+      const gate = geoGate(); if (gate) return { empty: gate };
+      const f = G.freq;
+      const fld = st.v === 'pp' ? 'cpp' : 'ac', es = NSEG.map(id => get(G.geo, id, f)), T = get(G.geo, 'TOTAL', f), per = axisOf(es.concat([T]), f);
+      const need = NSEG.filter((id, i) => !es[i] || !es[i].pts.size);
+      if (need.length) return { empty: 'cần đủ 5 nhóm cùng phạm vi; thiếu ' + missNames(need) };
+      if (!T || !T.pts.size) return { empty: 'thiếu tổng điện thương phẩm ' + geoName(G.geo) + ' (mẫu số) nên chưa công bố được đóng góp' };
+      const ok = per.map(p => NSEG.every((id, i) => num(val(es[i].pts.get(p), fld))) && num(val(T.pts.get(p), st.v === 'pp' ? 'yoy' : 'ac')));
+      if (!ok.some(Boolean)) return { empty: 'không kỳ nào đủ cả 5 nhóm và tổng cùng kỳ năm trước trong khoảng đã chọn' };
+      const datasets = NSEG.map((id, i) => { const d = ds(SEG_SHORT[id], es[i], per, fld, { type: 'bar', color: segColor(id), stack: 'c', unit: st.v === 'pp' ? 'pp' : 'GWh' }); d.data = d.data.map((v, k) => (ok[k] ? v : null)); return d; });
+      const line = ds('Tăng trưởng tổng', T, per, st.v === 'pp' ? 'yoy' : 'ac', { type: 'line', color: dark() ? '#FFFFFF' : '#303540', width: 2, point: 2.5, order: 0, unit: st.v === 'pp' ? '%' : 'GWh' }); line.data = line.data.map((v, k) => (ok[k] ? v : null));
+      datasets.push(line);
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, stacked: true, zeroLine: true, y: { unit: st.v === 'pp' ? 'pp' : 'GWh', zero: true, title: st.v === 'pp' ? 'điểm % đóng góp vào tăng trưởng' : 'GWh tăng/giảm so cùng kỳ' },
+        sub: st.v === 'pp' ? 'điểm % · đường: tăng trưởng điện thương phẩm tổng (%)' : 'GWh so cùng kỳ năm trước · đường: chênh lệch tổng (GWh)', note: 'Chỉ vẽ kỳ đủ 5 nhóm và có tổng cùng kỳ năm trước.' + (scopeNote(es, per) ? ' ' + scopeNote(es, per) : '') };
+    }
+  };
+  // (4)-(7) cột GWh + đường YoY
+  const segCard = (n, seg, nm) => ({
+    id: 'seg-' + seg.toLowerCase(), title: nm, h: 270, v: 'gwh', map: { gwh: 'gwh', r12: 'r12' },
+    options: () => freqOpts([{ id: 'gwh', label: G.freq === 'Q' ? 'GWh quý' : 'GWh tháng' }, { id: 'r12', label: 'Rolling 12M' }], ['r12']),
+    build(st) {
+      const gate = geoGate(); if (gate) return { empty: gate };
+      const f = G.freq, e = get(G.geo, seg, f); if (!e || !e.pts.size) return { empty: geoName(G.geo) + ' chưa có số liệu nhóm "' + segName(seg) + '"' };
+      const per = axisOf([e], f), bar = st.v === 'r12' ? 'r12' : 'gwh', b = ds(st.v === 'r12' ? 'Rolling 12M' : (f === 'Q' ? 'GWh quý' : 'GWh tháng'), e, per, bar, { type: 'bar', color: segColor(seg), unit: 'GWh' });
+      const l = ds(f === 'Q' ? 'YoY quý' : 'YoY tháng', e, per, 'yoy', { type: 'line', color: dark() ? '#E5E7F2' : '#303540', y: 'y2', unit: '%', point: 2.2 });
+      if (!anyVal(b.data) && !anyVal(l.data)) return { empty: 'không có số liệu trong khoảng thời gian đã chọn' };
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets: [b, l], y: { unit: 'GWh', zero: true, title: 'GWh' }, y2: { pct: true, unit: '%', title: 'YoY %' }, sub: 'cột: GWh · đường: % so cùng kỳ (trục phải)', note: scopeNote([e], per) };
+    }
+  });
+  // (8) heatmap YoY
+  const c8 = {
+    id: 'heat', title: 'Bản đồ nhiệt tăng trưởng theo nhóm khách hàng', span: 'full', h: 215, v: 'yoy', map: { yoy: 'yoy', r3: 'r3' },
+    options: () => freqOpts([{ id: 'yoy', label: 'YoY' }, { id: 'r3', label: 'Rolling 3M YoY' }], ['r3']),
+    build(st) {
+      const gate = geoGate(); if (gate) return { empty: gate };
+      const f = G.freq, fld = st.v === 'r3' ? 'r3' : 'yoy', es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
+      if (!per.length) return { empty: 'chưa có số liệu cho ' + geoName(G.geo) };
+      const grid = es.map(e => per.map(p => { const pt = e && e.pts.get(p); return { v: val(pt, fld), gwh: val(pt, 'gwh'), src: (pt && pt.src) || [], st: (pt && pt.st) || '' }; }));
+      const all = grid.flat().map(c => c.v).filter(num);
+      if (!all.length) return { empty: 'không nhóm nào có ' + (fld === 'r3' ? 'Rolling 3M YoY' : 'YoY') + ' trong khoảng đã chọn' };
+      const abs = all.map(Math.abs).sort((a, b) => a - b), cap = Math.max(5, Math.min(40, Math.ceil(abs[Math.floor(abs.length * 0.95)] || 5)));
+      const ids = []; grid.flat().forEach(c => { if (c.v != null) c.src.forEach(x => { if (!ids.includes(x)) ids.push(x); }); });
+      const srcSets = [{ data: [1], src: [ids] }];
+      const lc = per.map((p, c) => (grid.some(r => num(r[c].v)) ? p : null)).filter(Boolean).pop();
+      return { freq: f, periods: per, srcSets, lastPeriod: lc, sub: (fld === 'r3' ? 'Rolling 3M YoY %' : 'YoY %') + ' · thang phân kỳ tâm 0%: xanh dương tăng, đỏ giảm, xám = thiếu số liệu', custom: host => drawHeat(host, { per, f, es, grid, cap, fld }) };
+    }
+  };
+  function drawHeat(host, o) {
+    const W = Math.max(320, host.clientWidth || 900), n = o.per.length, lw = Math.min(190, Math.round(W * 0.3)), rh = 30, top = 4, ax = 24, lg = 34, cw = (W - lw - 6) / n, Hh = top + NSEG.length * rh + ax + lg;
+    const dk = dark(), neutral = dk ? [38, 43, 66] : [244, 246, 251], pos = dk ? [110, 140, 235] : [41, 56, 168], neg = dk ? [235, 110, 110] : [198, 40, 40], miss = dk ? '#2B2F40' : '#E1E4EC';
+    const mix = (a, b, t) => 'rgb(' + [0, 1, 2].map(i => Math.round(a[i] + (b[i] - a[i]) * t)).join(',') + ')';
+    const col = v => { const t = Math.max(-1, Math.min(1, v / o.cap)); return t >= 0 ? mix(neutral, pos, t) : mix(neutral, neg, -t); };
+    const S = (t, a, txt) => { const x = document.createElementNS('http://www.w3.org/2000/svg', t); Object.keys(a || {}).forEach(k => x.setAttribute(k, a[k])); if (txt != null) x.textContent = txt; return x; };
+    const svg = S('svg', { viewBox: `0 0 ${W} ${Hh}`, width: '100%', height: Hh, class: 'chart pdd-heat', role: 'img', 'aria-label': 'Bản đồ nhiệt tăng trưởng điện theo nhóm khách hàng' }); svg.style.display = 'block';
+    const txt = dk ? '#C9CEE6' : '#334155';
+    NSEG.forEach((id, r) => {
+      const y = top + r * rh, nm = SEG_SHORT[id]; svg.append(S('text', { x: lw - 8, y: y + rh / 2 + 4, 'text-anchor': 'end', 'font-size': 11.5, fill: txt }, nm.length > Math.floor(lw / 6.2) ? nm.slice(0, Math.floor(lw / 6.2) - 1) + '…' : nm));
+      o.per.forEach((p, c) => {
+        const cell = o.grid[r][c], x = lw + c * cw, has = num(cell.v);
+        const rect = S('rect', { x: x + .5, y: y + 1, width: Math.max(1, cw - 1), height: rh - 2, rx: 1.5, fill: has ? col(cell.v) : miss, 'data-r': r, 'data-c': c }); svg.append(rect);
+        if (has && cw >= 34) svg.append(S('text', { x: x + cw / 2, y: y + rh / 2 + 3.5, 'text-anchor': 'middle', 'font-size': 10, fill: Math.abs(cell.v) / o.cap > .55 ? '#fff' : txt, 'pointer-events': 'none' }, nf(cell.v, 1)));
+      });
+    });
+    const step = Math.max(1, Math.ceil(46 / cw)); o.per.forEach((p, c) => { if (c % step === 0) svg.append(S('text', { x: lw + c * cw + cw / 2, y: top + NSEG.length * rh + 15, 'text-anchor': 'middle', 'font-size': 10.5, fill: txt }, plabel(p, o.f))); });
+    const ly = top + NSEG.length * rh + ax + 6, lx = lw, lwid = Math.min(220, W - lw - 130), gid = 'pdd-hg-' + Math.random().toString(36).slice(2, 7);
+    const defs = S('defs'), lgd = S('linearGradient', { id: gid }); [[0, neg], [.5, neutral], [1, pos]].forEach(([t, c]) => lgd.append(S('stop', { offset: t * 100 + '%', 'stop-color': 'rgb(' + c.join(',') + ')' }))); defs.append(lgd); svg.append(defs);
+    svg.append(S('rect', { x: lx, y: ly, width: lwid, height: 9, rx: 2, fill: `url(#${gid})` }), S('text', { x: lx, y: ly + 21, 'font-size': 10.5, fill: txt }, '-' + o.cap + '%'), S('text', { x: lx + lwid / 2, y: ly + 21, 'font-size': 10.5, 'text-anchor': 'middle', fill: txt }, '0%'), S('text', { x: lx + lwid, y: ly + 21, 'font-size': 10.5, 'text-anchor': 'end', fill: txt }, '+' + o.cap + '%'),
+      S('rect', { x: lx + lwid + 18, y: ly, width: 14, height: 9, rx: 2, fill: miss }), S('text', { x: lx + lwid + 37, y: ly + 8, 'font-size': 10.5, fill: txt }, 'Thiếu số liệu'));
+    host.append(svg);
+    const onMove = ev => {
+      const t = ev.target; if (!t.dataset || t.dataset.r == null) { tip.hide(); return; }
+      const r = +t.dataset.r, c = +t.dataset.c, cell = o.grid[r][c], p = o.per[c], id = NSEG[r], st = srcText(cell.src);
+      tip.show(ev, `<b>${esc(pfull(p, o.f))}</b><br>${esc(segName(id))}<br>Sản lượng: ${num(cell.gwh) ? nf(cell.gwh) + ' GWh' : 'thiếu số liệu'}<br>${o.fld === 'r3' ? 'Rolling 3M YoY' : 'YoY'}: ${num(cell.v) ? pct(cell.v, 1) : 'thiếu số liệu'}${STATUS[cell.st] ? ' (' + STATUS[cell.st] + ')' : ''}<br><span class="pdd-tip-s">Nguồn: ${st.length ? esc(st.slice(0, 2).join('; ')) : 'không có'}</span>`);
+    };
+    svg.addEventListener('mousemove', onMove); svg.addEventListener('mouseleave', () => tip.hide());
+  }
+  // (9) YoY điện công nghiệp - xây dựng vs IIP
+  const c9 = {
+    id: 'iip', title: 'Điện công nghiệp - xây dựng so với chỉ số sản xuất công nghiệp (IIP)', span: 'full', h: 280, v: 'yoy', map: { yoy: 'yoy', r3: 'r3' },
+    options: () => freqOpts([{ id: 'yoy', label: 'YoY thực' }, { id: 'r3', label: 'Rolling 3M' }], ['r3']),
+    build(st) {
+      if (G.geo !== 'VN') return { empty: 'IIP là chỉ số toàn quốc, chỉ so với điện thương phẩm toàn quốc; phạm vi đang chọn là ' + geoName(G.geo) };
+      const gate = geoGate(); if (gate) return { empty: gate };
+      const f = G.freq, e = get('VN', 'INDUSTRY_CONSTRUCTION', f), a = getIip('IIP_TOTAL', f), b = getIip('IIP_MANUFACTURING', f), per = axisOf([e, a, b], f);
+      if (!per.length) return { empty: 'chưa có số liệu điện công nghiệp - xây dựng hoặc IIP' };
+      const eFld = st.v === 'r3' ? 'r3' : 'yoy', datasets = [];
+      const d1 = ds('Điện công nghiệp - xây dựng', e, per, eFld, { color: segColor('INDUSTRY_CONSTRUCTION'), width: 2.4, unit: '%' });
+      const d2 = ds('IIP toàn ngành', a, per, 'yoy', { color: IIP_COLOR.IIP_TOTAL, dash: [6, 3], unit: '%' }), d3 = ds('IIP chế biến, chế tạo', b, per, 'yoy', { color: IIP_COLOR.IIP_MANUFACTURING, dash: [2, 3], unit: '%' });
+      const miss = []; if (!anyVal(d1.data)) miss.push('điện công nghiệp - xây dựng'); if (!anyVal(d2.data)) miss.push('IIP toàn ngành'); if (!anyVal(d3.data)) miss.push('IIP chế biến, chế tạo');
+      [d1, d2, d3].forEach(d => { if (anyVal(d.data)) datasets.push(d); });
+      if (st.v === 'r3') { /* IIP chỉ công bố YoY: không tự tính Rolling 3M từ YoY */ }
+      if (datasets.length < 2) return { empty: 'cần ít nhất điện công nghiệp - xây dựng và một chỉ số IIP; thiếu ' + miss.join(', ') };
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: true, y: { pct: true, unit: '%', title: '% so cùng kỳ' }, sub: '% so cùng kỳ năm trước · IIP: Cục Thống kê (NSO)',
+        note: [st.v === 'r3' ? 'Rolling 3M chỉ áp cho điện; IIP nguồn chỉ công bố YoY nên giữ YoY thực.' : '', miss.length ? 'Chưa có số: ' + miss.join(', ') + '.' : '', 'Không dùng IIP để suy ra sản lượng điện.'].filter(Boolean).join(' '), scopeNote: scopeNote([e], per) };
+    }
+  };
+  // (10)-(12) phân hóa theo khu vực
+  const regCard = (seg, title) => ({
+    id: 'reg-' + seg.toLowerCase(), title, h: 290, v: 'yoy', map: { gwh: 'gwh', yoy: 'yoy' },
+    options: () => [{ id: 'yoy', label: 'YoY %' }, { id: 'gwh', label: 'GWh' }, { id: 'idx', label: 'Indexed 100' }],
+    extraControls: (st, toggle) => [{ kind: 'chips', label: 'Khu vực', options: regionIds().map((id, i) => { const e = get(id, seg, G.freq), has = !!(e && e.pts.size); return { id, label: geoName(id), color: REG_PALETTE[i % REG_PALETTE.length], off: !has, title: has ? '' : 'Chưa có số liệu nhóm này' }; }), get: id => !st.off.includes(id), click: toggle }],
+    build(st) {
+      if (!B || !(B.series || []).length) return { empty: 'gói dữ liệu nhu cầu điện chưa có số liệu (series rỗng)' };
+      const f = G.freq, ids = regionIds(), es = ids.map(id => get(id, seg, f)), have = ids.filter((id, i) => es[i] && es[i].pts.size), lack = ids.filter(id => !have.includes(id));
+      if (!have.length) return { empty: 'chưa khu vực nào có số liệu nhóm "' + (SEG_SHORT[seg]) + '"; thiếu ' + lack.map(geoName).join(', ') };
+      const act = have.filter(id => !st.off.includes(id));
+      if (!act.length) return { empty: 'chưa chọn khu vực nào để so sánh' };
+      const per = axisOf(act.map(id => get(id, seg, f)), f); if (!per.length) return { empty: 'không có số liệu trong khoảng thời gian đã chọn' };
+      const fld = st.v === 'yoy' ? 'yoy' : 'gwh';
+      const datasets = ids.map((id, i) => { if (!have.includes(id)) return null; const d = ds(geoName(id), es[i], per, fld, { color: REG_PALETTE[i % REG_PALETTE.length], key: id, hidden: st.off.includes(id), unit: st.v === 'yoy' ? '%' : 'GWh' }); return anyVal(d.data) ? d : null; }).filter(Boolean);
+      let baseNote = '';
+      if (st.v === 'idx') {
+        const live = datasets.filter(d => !d.hidden);
+        const bi = per.findIndex((p, k) => live.length && live.every(d => num(d.data[k]) && d.data[k] > 0));
+        if (bi < 0) return { empty: 'không có kỳ gốc mà tất cả khu vực đang so sánh đều có số liệu; bỏ bớt khu vực thiếu hoặc mở rộng khoảng thời gian' };
+        datasets.forEach(d => { const b = d.data[bi]; d.data = d.data.map((v, k) => (k >= bi && num(v) && num(b) ? v / b * 100 : null)); d.unit = 'idx'; d.signed = false; });
+        baseNote = 'Kỳ gốc ' + plabel(per[bi], f) + ' = 100 (kỳ đầu tiên mà mọi khu vực đang bật đều có số thật).';
+      }
+      if (!datasets.some(d => !d.hidden && anyVal(d.data))) return { empty: 'khu vực đã chọn chưa có ' + (st.v === 'yoy' ? 'YoY' : 'số liệu') + ' trong khoảng thời gian' };
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: st.v === 'yoy',
+        y: st.v === 'yoy' ? { pct: true, unit: '%', title: '% so cùng kỳ' } : st.v === 'idx' ? { unit: 'idx', title: 'chỉ số, kỳ gốc = 100' } : { unit: 'GWh', zero: true, title: 'GWh' },
+        sub: st.v === 'yoy' ? '% so cùng kỳ năm trước' : st.v === 'idx' ? 'Indexed 100' : 'GWh',
+        note: [baseNote, lack.length ? 'Chưa có số: ' + lack.map(geoName).join(', ') + '.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
+    }
+  });
+  // (13) mùa vụ
+  const c13 = {
+    id: 'season', title: 'Tính mùa vụ của nhu cầu điện', span: 'full', h: 300, v: 'gwh', map: { gwh: 'gwh' }, init: { seg: 'INDUSTRY_CONSTRUCTION' },
+    options: () => [{ id: 'gwh', label: 'GWh/tháng' }, { id: 'gpd', label: 'GWh/ngày bình quân tháng' }],
+    extraControls: (st) => [{ kind: 'seg', label: 'Nhóm', options: NSEG.concat(['TOTAL']).map(id => ({ id, label: SEG_SHORT[id], off: !(get(G.geo, id, 'M') && get(G.geo, id, 'M').pts.size) })), get: id => st.seg === id, click: id => { st.seg = id; cards.find(c => c.def.id === 'season').draw(); } }],
+    build(st) {
+      const gate = geoGate(); if (gate) return { empty: gate };
+      let seg = st.seg; const e = get(G.geo, seg, 'M'); if (!e || !e.pts.size) return { empty: geoName(G.geo) + ' chưa có số liệu theo tháng nhóm "' + segName(seg) + '"' };
+      const byY = new Map(); e.pts.forEach((pt, p) => { const v = st.v === 'gpd' ? (num(pt.gpd) ? pt.gpd : (num(pt.gwh) ? pt.gwh / dim(p) : null)) : val(pt, 'gwh'); if (v == null) return; const y = p.slice(0, 4); if (!byY.has(y)) byY.set(y, new Array(12).fill(null)); byY.get(y)[+p.slice(5, 7) - 1] = { v, pt, p }; });
+      const years = [...byY.keys()].sort().slice(-5); if (!years.length) return { empty: 'chưa có số liệu tháng' };
+      const col = segColor(seg), datasets = years.map((y, i) => {
+        const arr = byY.get(y), last = i === years.length - 1, a = last ? 1 : 0.22 + 0.5 * (i / Math.max(1, years.length - 1));
+        const hex = col.replace('#', ''), rgb = [0, 2, 4].map(k => parseInt(hex.substr(k, 2), 16));
+        return { label: y, data: arr.map(c => (c ? c.v : null)), color: last ? col : `rgba(${rgb.join(',')},${a.toFixed(2)})`, width: last ? 3.2 : 1.6, point: last ? 3 : 0, order: last ? 0 : 1, unit: st.v === 'gpd' ? 'GWh/ngày' : 'GWh', src: arr.map(c => (c && c.pt.src) || []), st: arr.map(c => (c && c.pt.st) || ''), scope: arr.map(c => (c && c.pt.scope) || '') };
+      });
+      const lastPeriod = (() => { const y = years[years.length - 1], a = byY.get(y); let mi = -1; a.forEach((c, i) => { if (c) mi = i; }); return y + '-' + String(mi + 1).padStart(2, '0'); })();
+      return { freq: 'M', periods: null, lastPeriod, labels: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'], titleFn: i => 'Tháng ' + (i + 1), datasets, y: { unit: st.v === 'gpd' ? 'GWh/ngày' : 'GWh', title: st.v === 'gpd' ? 'GWh/ngày (bình quân tháng)' : 'GWh', zero: false },
+        sub: (st.v === 'gpd' ? 'GWh/ngày bình quân tháng' : 'GWh/tháng') + ' · tối đa 5 năm gần nhất có số liệu · luôn theo tháng, không phụ thuộc Tần suất và Khoảng thời gian', note: 'Năm gần nhất đậm, năm cũ mờ dần; tháng chưa có số để trống.' };
+    }
+  };
+
+  /* ---------- khung giao diện ---------- */
+  const DEFS = () => [
+    { grp: 'Cơ cấu và tăng trưởng', defs: [c1, c2, c3] },
+    { grp: 'Theo nhóm khách hàng', defs: [segCard(4, 'INDUSTRY_CONSTRUCTION', 'Công nghiệp và xây dựng'), segCard(5, 'RESIDENTIAL_ADMIN', 'Quản lý và tiêu dùng dân cư'), segCard(6, 'COMMERCIAL_SERVICES', 'Thương nghiệp, nhà hàng, khách sạn'), segCard(7, 'AGRICULTURE', 'Nông, lâm nghiệp và thủy sản')], grid: 2 },
+    { grp: 'Nhịp tăng trưởng và đối chiếu', defs: [c8, c9] },
+    { grp: 'Phân hóa nhu cầu điện theo khu vực', defs: [regCard('INDUSTRY_CONSTRUCTION', 'So sánh các tổng công ty: điện công nghiệp và xây dựng'), regCard('RESIDENTIAL_ADMIN', 'So sánh các tổng công ty: điện dân cư'), regCard('COMMERCIAL_SERVICES', 'So sánh các tổng công ty: điện thương mại và dịch vụ')], grid: 2, firstFull: true },
+    { grp: 'Mùa vụ', defs: [c13] }
+  ];
+  let root = null, built = false;
+  const refreshAll = () => cards.forEach(c => c.draw());
+  function filterBar() {
+    const bar = h('div', 'pdd-filters'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Bộ lọc chung của các chart');
+    const seg = (label, key, opts, onPick, isOn) => { const g = h('div', 'pdd-seg'); g.append(h('span', 'pdd-seg-l', esc(label))); opts.forEach(([id, lab, off, title]) => { const b = h('button', 'pdd-opt' + (isOn(id) ? ' on' : ''), esc(lab)); b.type = 'button'; b.dataset.k = key; b.dataset.id = id; b.setAttribute('aria-pressed', String(isOn(id))); if (off) b.disabled = true; if (title) b.title = title; b.onclick = () => onPick(id); g.append(b); }); return g; };
+    const geoSel = h('div', 'pdd-seg'); geoSel.append(h('span', 'pdd-seg-l', 'Khu vực'));
+    const sel = h('select', 'pdd-select'); sel.setAttribute('aria-label', 'Khu vực');
+    geoOrder().forEach(id => {
+      const g = GEO.get(id), has = geoHasData(id), o = h('option', '', esc(geoName(id) + (has ? '' : id === 'VN' ? ' (chưa có số liệu chính thức toàn quốc)' : ' (chưa có dữ liệu)'))); o.value = id;
+      if (id === 'VN' && !has) o.disabled = true; sel.append(o);
+    });
+    sel.value = G.geo; sel.onchange = () => { G.geo = sel.value; refreshAll(); };
+    geoSel.append(sel);
+    const fr = () => seg('Tần suất', 'freq', [['M', 'Tháng'], ['Q', 'Quý']], id => { G.freq = id; sync(); refreshAll(); }, id => G.freq === id);
+    const rg = () => seg('Khoảng thời gian', 'range', [['1Y', '1Y'], ['3Y', '3Y'], ['5Y', '5Y'], ['ALL', 'All'], ['CUSTOM', 'Tùy chọn']], id => { G.range = id; sync(); refreshAll(); }, id => G.range === id);
+    const md = () => seg('Chế độ', 'mode', modeOptions().map(([id, lab]) => [id, lab, G.freq === 'Q' && (id === 'r12' || id === 'r3'), G.freq === 'Q' && (id === 'r12' || id === 'r3') ? 'Chỉ có theo tháng' : '']), id => { G.mode = id; broadcast(); sync(); refreshAll(); }, id => G.mode === id);
+    const slots = { fr: h('div', 'pdd-slot'), rg: h('div', 'pdd-slot'), md: h('div', 'pdd-slot') };
+    const cust = h('div', 'pdd-seg pdd-custom'); cust.innerHTML = '<span class="pdd-seg-l">Từ</span><input type="month" aria-label="Từ tháng"><span class="pdd-seg-l">đến</span><input type="month" aria-label="Đến tháng">';
+    const [i1, i2] = cust.querySelectorAll('input'); i1.onchange = () => { G.from = i1.value; refreshAll(); }; i2.onchange = () => { G.to = i2.value; refreshAll(); };
+    function sync() {
+      slots.fr.replaceChildren(fr()); slots.rg.replaceChildren(rg()); slots.md.replaceChildren(md()); cust.hidden = G.range !== 'CUSTOM';
+    }
+    bar.append(geoSel, slots.fr, slots.rg, cust, slots.md); sync(); bar._sync = sync; return bar;
+  }
+  function broadcast() {
+    cards.forEach(c => {
+      if (G.mode === 'def') { c.st.v = c.def.v; return; }
+      const to = c.def.map && c.def.map[G.mode]; if (to) c.st.v = to;
+    });
+  }
+
+  function build(host) {
+    if (built) return; built = true;
+    G.geo = defaultGeo();
+    root = h('div', 'pdd-root'); host.classList.add('pdd-host'); host.append(root);
+    const head = h('header', 'pdd-head'); head.innerHTML = '<h3 class="pdd-title">Nhu cầu sử dụng điện</h3><p class="pdd-lede">Điện thương phẩm theo nhóm khách hàng và khu vực, theo tháng/quý. Số liệu theo nguồn công bố; kỳ thiếu để trống, không nội suy.</p>';
+    root.append(head);
+    if (FIX || (B && B.fixture)) root.append(h('div', 'pdd-banner', '<b>FIXTURE — DỮ LIỆU GIẢ.</b> Chỉ để thử giao diện (?demandFixture=1). Mọi số trên trang này KHÔNG phải số liệu thật.'));
+    else if (!B || !(B.series || []).length) root.append(h('div', 'pdd-banner pdd-banner-gap', '<b>Chưa có dữ liệu thật.</b> Gói dữ liệu nhu cầu sử dụng điện chưa có chuỗi nào (series rỗng); các chart bên dưới hiển thị trạng thái thiếu dữ liệu.'));
+    const fb = filterBar(); root.append(fb);
+    const sticky = () => { const nav = document.querySelector('.pp-nav'); if (!nav || innerWidth <= 700) { fb.style.top = '0px'; return; } const nt = parseFloat(getComputedStyle(nav).top) || 0; fb.style.top = Math.round(nt + nav.offsetHeight + 6) + 'px'; };
+    sticky(); addEventListener('resize', sticky);
+    DEFS().forEach(g => {
+      const sec = h('section', 'pdd-sec'), hd = h('h3', 'pp-grp pdd-grp', esc(g.grp)), grid = h('div', 'pdd-grid' + (g.grid === 2 ? ' two' : ' one'));
+      sec.append(hd, grid);
+      g.defs.forEach((d, i) => { const c = makeCard(d); if (g.firstFull && i === 0) c.el.classList.add('full'); grid.append(c.el); });
+      root.append(sec);
+    });
+    cards.forEach(c => c.draw());
+    try { window.FinShareImage && window.FinShareImage.scan(root); } catch (e) { /* chưa tải */ }
+    if (window.MutationObserver) new MutationObserver(() => refreshAll()).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    let rw = 0, tm = 0; addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(() => { const w = root.clientWidth; if (w && w !== rw) { rw = w; cards.forEach(c => { if (c.def.id === 'heat' && c.el.offsetParent) c.draw(); }); } }, 160); });
+  }
+  function loadData() {
+    return new Promise(res => {
+      if (!FIX) { res(window.ELEC_CONSUMPTION || null); return; }
+      if (window.ELEC_CONSUMPTION_FIXTURE) { res(window.ELEC_CONSUMPTION_FIXTURE); return; }
+      const s = document.createElement('script'); s.src = '../tests/fixtures/electricity-consumption-FIXTURE.js?v=' + Date.now(); s.onload = () => res(window.ELEC_CONSUMPTION_FIXTURE || null); s.onerror = () => res(null); document.head.append(s);
+    });
+  }
+  function mount(host) {
+    if (!host || host.dataset.pddMounted) return; host.dataset.pddMounted = '1';
+    host.append(h('div', 'pdd-loading', 'Đang tải dữ liệu nhu cầu điện…'));
+    loadData().then(b => { setBundle(b); host.querySelector('.pdd-loading')?.remove(); try { build(host); } catch (e) { console.error(e); host.append(h('div', 'pdd-empty', '<b>Chưa đủ dữ liệu:</b> lỗi dựng sub-tab (' + esc(e.message) + ')')); } });
+  }
+  window.PowerDemandDetail = { mount, _state: G, _cards: cards, fixtureMode: FIX };
+})();
