@@ -1,0 +1,114 @@
+[
+ {
+  "id": "HAI_PHONG",
+  "name": "Cảng vụ Hải Phòng",
+  "source_label": "Cảng vụ Hải Phòng57",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "THAI_BINH",
+  "name": "Cảng vụ Hàng hải Thái Bình",
+  "source_label": "Cảng vụ Hàng hải Thái Bình2",
+  "declared_coverage": "14/37",
+  "declared_first": "2025-10",
+  "declared_last": "2026-11"
+ },
+ {
+  "id": "THANH_HOA",
+  "name": "Cảng vụ Hàng hải Thanh Hóa",
+  "source_label": "Cảng vụ Hàng hải Thanh Hóa2",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "NGHE_AN",
+  "name": "Cảng vụ Hàng hải Nghệ An",
+  "source_label": "Cảng vụ Hàng hải Nghệ An3",
+  "declared_coverage": "6/37",
+  "declared_first": "2026-07",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "HA_TINH",
+  "name": "Cảng vụ Hàng hải Hà Tĩnh",
+  "source_label": "Cảng vụ Hàng hải Hà Tĩnh1",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "THUA_THIEN_HUE",
+  "name": "Cảng vụ Hàng hải Thừa Thiên Huế",
+  "source_label": "Cảng vụ Hàng hải Thừa Thiên Huế2",
+  "declared_coverage": "6/37",
+  "declared_first": "2026-07",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "DA_NANG",
+  "name": "Cảng vụ Hàng hải Đà Nẵng",
+  "source_label": "Cảng vụ Hàng hải Đà Nẵng2",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "QUY_NHON",
+  "name": "Cảng vụ Hàng hải Quy Nhơn",
+  "source_label": "Cảng vụ Hàng hải Quy Nhơn1",
+  "declared_coverage": "6/37",
+  "declared_first": "2026-07",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "NHA_TRANG",
+  "name": "Cảng vụ Hàng hải Nha Trang",
+  "source_label": "Cảng vụ Hàng hải Nha Trang75",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "BINH_THUAN",
+  "name": "Cảng vụ Hàng hải Bình Thuận",
+  "source_label": "Cảng vụ Hàng hải Bình Thuận5",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "DONG_NAI",
+  "name": "Cảng vụ Đồng Nai",
+  "source_label": "Cảng vụ Đồng Nai2",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "HO_CHI_MINH",
+  "name": "Cảng vụ TP. Hồ Chí Minh",
+  "source_label": "Cảng vụ TP. Hồ Chí Minh337",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "CAN_THO",
+  "name": "Cảng vụ Hàng hải Cần Thơ",
+  "source_label": "Cảng vụ Hàng hải Cần Thơ4",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ },
+ {
+  "id": "KIEN_GIANG",
+  "name": "Cảng vụ Hàng hải Kiên Giang",
+  "source_label": "Cảng vụ Hàng hải Kiên Giang8",
+  "declared_coverage": "37/37",
+  "declared_first": "2023-12",
+  "declared_last": "2026-12"
+ }
+]

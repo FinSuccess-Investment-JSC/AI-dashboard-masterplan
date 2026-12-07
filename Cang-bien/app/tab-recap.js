@@ -176,7 +176,7 @@
       if (tiles.some(o => Math.abs(o.value - t.value) < 1e-9)) return; // cùng một số đã có ở chart khác
       seen.add(t.key); t.card = card; tiles.push(t);
     };
-    const cards = canvases.map(c => ({card: c.closest('.card'), chart: Chart.getChart(c)})).filter(x => x.card && !x.card.closest('.tr-recap'));
+    const cards = canvases.map(c => ({card: c.closest('.card'), chart: Chart.getChart(c)})).filter(x => x.card && !x.card.closest('.tr-recap') && x.card.dataset.noRecap == null);  // data-no-recap: chart chọn được chuỗi (07/12/2026, cảng vụ) không thành ô tóm tắt
     const liveOf = ch => (ch.data.datasets || []).filter(d => !d.hidden && Array.isArray(d.data) && d.data.length);
     // Lượt 1: mỗi chart một ô; chart đường 3–6 chuỗi (giá theo nước, theo mặt hàng…) cho 2 chuỗi đầu. Chart cột chồng/cơ cấu vẫn bỏ.
     for (const {card, chart} of cards) {

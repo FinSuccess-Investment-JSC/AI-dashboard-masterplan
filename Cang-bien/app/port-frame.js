@@ -57,6 +57,8 @@ const CFG = {
       {stage: 'out'},
       {q: 'Hàng container qua cảng Việt Nam tăng bao nhiêu?', id: 'cg-q-box', main: ['cg-23'], sup: ['cg-11']},
       // 04/12/2026 bỏ 'Cụm cảng, doanh nghiệp nào tăng sản lượng nhanh nhất?' (bảng cg-12, nằm trong of-rest ẩn).
+      // 07/12/2026: số liệu tháng theo cảng vụ hàng hải (data/port-authority.js); chỉ tiêu và đơn vị chưa xác minh.
+      {q: 'Từng cảng vụ hàng hải có số liệu tháng ra sao, chuỗi nào đủ để so sánh?', id: 'cg-q-authority', main: ['cg-79'], sup: ['cg-81'], more: ['cg-80']},
     ]},
     {k: 'tariff', t: 'Giá bốc xếp & cạnh tranh', d: 'Khung giá sàn tàu mẹ, giá thực tế, chỉ số giá dịch vụ và thị phần trong cụm Cái Mép.', kpis: ['spk-cg-ppih', 'spk-cg-caimep'],
       asof: [['chỉ số giá', () => [MAC().ppi_handling], 'q'], ['lượt tàu Cái Mép', () => [PWP().port903], 'd']],
