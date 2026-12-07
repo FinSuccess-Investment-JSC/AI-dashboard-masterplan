@@ -124,9 +124,9 @@ G.register('s1', (root, ctx) => {
     return k;
   }
   function kpis() {
-    const r1 = [['hormuz', 'Hormuz · tàu dầu MA7'], ['bab_el_mandeb', 'Bab el-Mandeb · tàu dầu MA7'], ['suez', 'Suez · tàu dầu MA7'], ['malacca', 'Malacca · tàu dầu MA7']].map(x => kpiChoke(...x)).filter(Boolean);
-    const r2 = [kpiWto('crude', 'Hormuz · chỉ số dòng dầu thô'), kpiWto('lng', 'Hormuz · chỉ số dòng LNG'), kpiChoke('cape_good_hope', 'Mũi Hảo Vọng · tàu dầu MA7'), kpiBrent()].filter(Boolean);
-    [r1, r2].forEach(r => { if (!r.length) return; const g = ui.kpiRow(r); g.classList.add('gf-c12'); root.append(g); });
+    // 07/12/2026 (người dùng): làm gọn — một hàng KPI (bỏ hàng recap trùng Hormuz/Brent và hai chỉ số WTO chưa có số).
+    const r1 = [['hormuz', 'Hormuz · tàu dầu MA7'], ['bab_el_mandeb', 'Bab el-Mandeb · tàu dầu MA7'], ['suez', 'Suez · tàu dầu MA7'], ['malacca', 'Malacca · tàu dầu MA7'], ['cape_good_hope', 'Mũi Hảo Vọng · tàu dầu MA7']].map(x => kpiChoke(...x)).concat([kpiBrent()]).filter(Boolean);
+    if (r1.length) { const g = ui.kpiRow(r1); g.classList.add('gf-c12'); root.append(g); }
   }
   function recapRow() {
     const tiles = [], ks = majors(), devOf = k => { const c = idx(k, 7), i = lastIdx(c.An), a = c.An[i], b = c.Bn[i]; return {k, a, i, dev: isNum(a) && isNum(b) && b > 0 ? (a / b - 1) * 100 : null, date: c.dates[i]}; };
@@ -250,11 +250,11 @@ G.register('s1', (root, ctx) => {
   function build() {
     if (!CH() || !CH().points || !keys().length) { const w = ui.el('div', 'gf-c12'); w.append(ui.note('chưa nạp được GEO_CHOKE (IMF PortWatch).')); root.append(w); return; }
     const Q = (n, title, id) => { HOST = ui.question(n, title, {id}); return HOST; };
-    HOST = root; recapRow(); kpis();
+    HOST = root; kpis();
     Q('1.1', 'Điểm nghẽn hàng hải nào đang lệch khỏi mức bình thường?', 'geo-s1-q1'); mapCard(); devCard();
     Q('1.2', 'Lượt tàu qua từng eo biển đang diễn biến ra sao?', 'geo-s1-q2'); linesCard(); crossCards();
     Q('1.3', 'Lưu lượng đang thiếu hụt bao nhiêu so với cơ sở?', 'geo-s1-q3'); shortfallCards();
-    Q('1.4', 'Dầu đi qua các điểm nghẽn bao nhiêu?', 'geo-s1-q4'); eiaCard();
+    // 07/12/2026 (người dùng): bỏ 1.4 'Dầu đi qua các điểm nghẽn bao nhiêu?' (eiaCard() giữ lại, không gọi).
   }
   function render() {
     while (live.length) { const x = live.pop(); try { x.destroy && x.destroy(); } catch (e) { /* bo qua */ } }

@@ -78,7 +78,7 @@
 .gf-note{margin:0;padding:14px;border:1px dashed var(--gf-gap);border-radius:10px;background:var(--gf-soft);color:var(--gf-muted);font:500 13px/1.5 Inter,sans-serif}
 
 /* index.html ẩn mọi .pp-kpis trong #pane-mt2 (Bức tranh ngành dùng dải .tr-recap); hàng ô số của khung 07 do module chủ động gọi nên cho hiện lại */
-#pane-mt2 .gf-root .gf-kpirow.pp-kpis{display:grid!important}
+#pane-mt2 .gf-root .gf-kpirow.pp-kpis{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 /* Ô số: .kpi.dk-kpi dùng kiểu chuẩn của trang (tab-recap.css); chỉ thêm màu biến động và đường nhỏ */
 .gf-root .dk-kpi .delta.pos{color:#15803d}.gf-root .dk-kpi .delta.neg{color:#b42318}
 :root[data-theme=dark] .gf-root .dk-kpi .delta.pos{color:#4ade80}:root[data-theme=dark] .gf-root .dk-kpi .delta.neg{color:#f87171}
