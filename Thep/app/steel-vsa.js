@@ -61,8 +61,8 @@ function csvProduct(d, key) {
 /* Cột chồng 5 nhóm, chọn Tiêu thụ / Xuất khẩu (mặc định Tiêu thụ). */
 function consume(host) {
   K = window.SteelChina?.kit; const d = D(); if (!K || !d || !window.Chart || host.dataset.built) return; host.dataset.built = '1';
-  const grid = K.el('div', 'cn-grid'); host.append(grid);
-  const {bar, body} = K.card(grid, {title: 'Tiêu thụ và xuất khẩu theo nhóm sản phẩm', id: 'th-19', wide: true, src: SRC, last: QL(d.quarters.at(-1)), note: NOTE_COMMON});
+  // host đã là .cn-grid: thẻ gắn thẳng vào host để .cn-wide trải hết chiều ngang (không lồng thêm một .cn-grid).
+  const {bar, body} = K.card(host, {title: 'Tiêu thụ và xuất khẩu theo nhóm sản phẩm', id: 'th-19', wide: true, src: SRC, last: QL(d.quarters.at(-1)), note: NOTE_COMMON});
   let set = 'consumption';
   const draw = () => {
     const opt = K.baseOpts('triệu tấn'); opt.scales.x.stacked = true; opt.scales.y.stacked = true;
@@ -109,10 +109,9 @@ function production(host) {
   const S = {}; Object.entries(defs).forEach(([k, [name, src, who]]) => { const pts = mkPts(src); if (pts.length) S[k] = {name, unit: B[src].unit || 'nghìn tấn', source: who + (B[src].source && who === 'Cục Thống kê (NSO)' ? ' · biểu số liệu kinh tế – xã hội hằng tháng' : ''), freq: 'M', pts, status: 'actual', method: src}; });
   const rb = window.STEEL_REBAR?.meta?.vsa?.prod?.quarter;
   host.dataset.built = '1';
-  const grid = K.el('div', 'cn-grid'); host.append(grid);
-  const keys = Object.keys(S); if (!keys.length && !rb) { grid.append(K.el('div', 'pw-src cn-src', 'Chưa có chuỗi sản xuất đủ kỳ.')); return; }
+  const keys = Object.keys(S); if (!keys.length && !rb) { host.append(K.el('div', 'pw-src cn-src', 'Chưa có chuỗi sản xuất đủ kỳ.')); return; }
   const first = S.rolled ? 'rolled' : keys[0];
-  const {bar, body} = K.card(grid, {title: 'Sản lượng sản xuất thép', id: 'th-all-prod', wide: true, src: S[first]?.source || 'VSA', last: S[first] ? K.longLab(S[first].pts.at(-1)[0], 'M') : '',
+  const {bar, body} = K.card(host, {title: 'Sản lượng sản xuất thép', id: 'th-all-prod', wide: true, src: S[first]?.source || 'VSA', last: S[first] ? K.longLab(S[first].pts.at(-1)[0], 'M') : '',
     note: '"Sản lượng thép cán" (Cục Thống kê) và "Thép thanh, thép góc" là hai chỉ tiêu riêng, không cộng với nhau: thanh/góc chỉ là một phần của thép cán. "Sắt, thép thô" là sản lượng thép thô của WiData (chỉ số 82122), khác thép cán. VSA chưa có chuỗi sản xuất theo nhóm sản phẩm đủ kỳ: số sản xuất thép xây dựng của VSA có ở chế độ riêng và ở tab Thép xây dựng.'});
   const modes = [...keys.map(k => [k, S[k].name]), ...(rb ? [['vsa', 'Thép xây dựng (VSA, quý)']] : [])];
   let mode = first, years = 5; const pill = K.el('div', 'pw-src cn-src'); bar.after(pill);

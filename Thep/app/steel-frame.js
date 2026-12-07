@@ -38,7 +38,8 @@ const PICT = [
   {k: 'all', t: 'Toàn ngành', goal: 'Nguyên liệu → sản lượng → bán hàng, xuất khẩu và kim ngạch xuất nhập khẩu của cả ngành thép.', asof: [['giá', ['iron_ore_cny', 'coke', 'scrap']], ['số tháng', ['steel_rolled', 'steel_export', 'steel_import']]],
    kpis: ['spk-ore', 'spk-exp', 'spk-pe'], flow: [['in', 'Đầu vào', 'Quặng sắt, than luyện cốc, thép phế, phôi thép'], ['prod', 'Sản xuất', 'Thép cán, thép thanh và góc, sắt thép thô'], ['out', 'Đầu ra', 'Tiêu thụ, xuất khẩu theo nhóm sản phẩm; kim ngạch xuất nhập khẩu']], items: [
     {stage: 'in'},
-    {id: 'th-q-input', take: ['th-10'], mount: ['SteelRebar', 'inputs']},
+    // 07/12/2026 (yêu cầu): bỏ chart chỉ số "Quặng, than cốc, thép phế" (th-10); thẻ nằm lại trong fold ẩn .of-rest. Giữ giá tuyệt đối th-rb-29.
+    {id: 'th-q-input', mount: ['SteelRebar', 'inputs']},
     {stage: 'prod'},
     {id: 'th-q-prod', mount: ['SteelVSA', 'production']},
     {stage: 'out'},
@@ -309,7 +310,8 @@ function buildPicture() {
       if (it.link) { const [href, k, t, sub] = it.link; const a = el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sub)}</span>`); a.href = href; p.append(a); return; }
       if (it.open) { const [sub, k, t, sb] = it.open; const a = tag(el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sb)}</span>`)); a.href = '?sub=' + sub + '#mt2'; a.dataset.sub = sub; p.append(a); return; }
       if (it.note) { const n = tag(el('div', 'pw-src cn-src th-gapnote', esc(it.note))); n.dataset.tidied = n.innerHTML; p.append(n); return; }
-      const grid = el('div', 'pp-main th-grid'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
+      // cl-wide-src: compact-layout.js không ghép hai câu hỏi một-chart cạnh nhau (chooser ẩn/hiện làm lẻ hàng, chart bị nửa chiều ngang).
+      const grid = el('div', 'pp-main th-grid cl-wide-src'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
       if (it.mount) { const [mod, fn, arg] = it.mount; const host = el('div', 'cn-root cn-grid th-mount'); host.id = 'th-m-' + it.id; grid.append(host); MOUNTS.push({host, mod, fn, arg, sub: s.k}); }
       if (!grid.children.length) return;
       const panel = tag(el('section', 'pp-panel pp-q')); panel.id = it.id;
