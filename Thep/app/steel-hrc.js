@@ -253,13 +253,13 @@ function build(host) {
   const root = K.el('div', 'cn-wrap hrc-wrap'); host.append(root);
   kpis(root);
   // 07/12/2026: Đầu vào → Sản xuất → Đầu ra. Sơ đồ ứng dụng HRC (usesMap) xuống cuối Đầu ra dưới dạng mục gọn.
-  let g = K.section(root, 'hrc-in', '01', 'Đầu vào');
+  let g = K.section(root, 'th-st-hrc-in', '01', 'Đầu vào');
   { const c = K.el('div', 'card cn-card cn-wide'); c.dataset.blockId = 'th-hrc-in'; c.append(K.el('div', 'chart-title', 'Nguyên liệu: xem biểu đồ giá ở Toàn ngành'));
     const a = K.el('a', 'th-link', '<small>Xem chart ở Toàn ngành</small><b>Giá quặng sắt, than luyện cốc (lò cao) →</b><span>Đầu vào của HRC; cùng biểu đồ với Thép xây dựng.</span>'); a.href = '?sub=all#mt2'; a.dataset.sub = 'all'; c.append(a); g.append(c); }
-  g = K.section(root, 'hrc-sx', '02', 'Sản xuất');
+  g = K.section(root, 'th-st-hrc-prod', '02', 'Sản xuất');
   { const c = K.el('div', 'card cn-card cn-wide'); c.dataset.blockId = 'th-hrc-prod'; c.append(K.el('div', 'chart-title', 'Sản lượng HRC sản xuất'));
     const n = K.el('div', 'pw-src cn-src', 'Chưa có chuỗi sản xuất HRC đủ kỳ theo toàn ngành. Công suất thiết kế, sản lượng bán và sản lượng sản xuất là các chỉ tiêu riêng; số bán hàng ở mục Đầu ra không phải sản lượng sản xuất.'); n.dataset.tidied = n.innerHTML; c.append(n); g.append(c); }
-  g = K.section(root, 'hrc-out', '03', 'Đầu ra');
+  g = K.section(root, 'th-st-hrc-out', '03', 'Đầu ra');
   vsaSales(g); hpgSales(g); priceChart(g); window.SteelExport?.hrcUs(g); importCluster(g); mirrorChart(g);
   { const top = K.el('div', 'cn-grid'); usesMap(top); root.append(top); }
   K.drop(g);

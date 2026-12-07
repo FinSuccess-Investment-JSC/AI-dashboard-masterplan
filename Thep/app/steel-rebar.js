@@ -314,9 +314,9 @@ function build(host) {
   const root = K.el('div', 'cn-wrap rb-wrap'); host.append(root);
   kpis(root);
   // 07/12/2026: Đầu vào → Sản xuất → Đầu ra. Giá nguyên liệu (th-rb-29) dời sang Toàn ngành › Đầu vào.
-  let g = K.section(root, 'rb-in', '01', 'Đầu vào'); inputsLink(g); K.drop(g);
-  g = K.section(root, 'rb-sx', '02', 'Sản xuất'); vsaChart(g); outputChart(g); K.drop(g);
-  g = K.section(root, 'rb-out', '03', 'Đầu ra'); window.SteelVSA?.product(g, 'rebar'); mixChart(g); brandChart(g); vsChina(g); shareChart(g); K.drop(g);
+  let g = K.section(root, 'th-st-rebar-in', '01', 'Đầu vào'); inputsLink(g); K.drop(g);
+  g = K.section(root, 'th-st-rebar-prod', '02', 'Sản xuất'); vsaChart(g); outputChart(g); K.drop(g);
+  g = K.section(root, 'th-st-rebar-out', '03', 'Đầu ra'); window.SteelVSA?.product(g, 'rebar'); mixChart(g); brandChart(g); vsChina(g); shareChart(g); K.drop(g);
   g = K.section(root, 'rb-cau', '04', 'Đầu ra · Chỉ báo nhu cầu'); publicInv(g); K.drop(g);
   root.querySelectorAll('.cn-grid').forEach(gr => { const n = [...gr.children].filter(c => !c.matches('.cn-wide')).length; if (n % 2) [...gr.children].reverse().find(c => !c.matches('.cn-wide'))?.classList.add('cn-wide'); });
   if (R.meta?.hidden?.length) { const n = K.el('div', 'pw-src cn-src rb-hidden', 'Chưa hiển thị (chưa có số công bố đủ chuẩn): ' + R.meta.hidden.map(K.esc).join('; ') + '.'); n.dataset.tidied = n.innerHTML; root.append(n); }

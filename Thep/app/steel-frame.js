@@ -51,9 +51,9 @@ const PICT = [
   // 05/12/2026 (người dùng yêu cầu): 02 Thép xây dựng thành Industry Monitor thuần chart (app/steel-rebar.js dựng vào #th-rb-root khi tab con hiện).
   // th-13, th-20 cũ nằm lại trong fold ẩn .of-rest (không xóa); chart thay thế: th-rb-21 (sản lượng NSO), th-rb-27 (giá theo thương hiệu).
   {k: 'rebar', t: 'Thép xây dựng', goal: 'Đầu vào → sản xuất → đầu ra: sản lượng và bán hàng VSA, giá theo thương hiệu, nhu cầu xây dựng, thị phần.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
-   flow: [], items: [], rbmon: true},
+   flow: [['in', 'Đầu vào', 'Nguyên liệu: lò cao, lò điện, phôi'], ['prod', 'Sản xuất', 'Sản xuất VSA, sản lượng thép cán, thanh, góc'], ['out', 'Đầu ra', 'Bán hàng, xuất khẩu, giá, thị phần, nhu cầu xây dựng']], items: [], rbmon: true},
   // 03/12/2026: HRC Market Monitor — người dùng bỏ spread lò cao; nội dung do app/steel-hrc.js dựng vào #th-hrc-root khi tab con hiện.
-  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [], hrcmon: true},
+  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [['in', 'Đầu vào', 'Quặng sắt, than luyện cốc'], ['prod', 'Sản xuất', 'Sản lượng HRC sản xuất'], ['out', 'Đầu ra', 'Bán hàng, giá, nhập khẩu, xuất khẩu']], items: [], hrcmon: true},
   {k: 'coat', t: 'CRC, tôn mạ & ống', goal: 'Chọn CRC, tôn mạ hoặc ống thép: đầu vào (giá HRC) → sản xuất → đầu ra (tiêu thụ, xuất khẩu, giá bán).', asof: [['giá', ['hrc', 'galv_cn', 'ton_lanh']], ['XK Mỹ', ['us_imp_7210']]],
    kpis: ['spk-ton', 'spk-coat', 'spk-us7210'], chooser: [['crc', 'CRC'], ['coat', 'Tôn mạ'], ['pipe', 'Ống thép']], chooserDefault: 'coat',
    flow: [['in', 'Đầu vào', 'Giá HRC (nguyên liệu cán nguội, mạ, ống hàn)'], ['prod', 'Sản xuất', 'Sản lượng theo dòng sản phẩm'], ['out', 'Đầu ra', 'Tiêu thụ, xuất khẩu, giá bán và xuất khẩu sang Mỹ']], items: [
