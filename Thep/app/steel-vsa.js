@@ -82,15 +82,24 @@ function consume(host) {
 }
 
 /* Một nhóm sản phẩm: tiêu thụ và xuất khẩu theo quý (cột nhóm). Dùng lại trong card VSA của tab HRC. */
-function renderProduct(body, key, h = 300) {
+function renderProduct(body, key, h = 280) {
+  // Hàng chart đôi (07/12/2026): Tiêu thụ và Xuất khẩu mỗi bên một chart (trục riêng), thay cho một chart dài cả hàng.
   K = K || window.SteelChina?.kit;
-  const d = D(), opt = K.baseOpts('triệu tấn');
-  opt.plugins.tooltip.callbacks = {title: x => QL(d.quarters[x[0].dataIndex]), label: x => x.dataset.label + ': ' + K.nf(x.raw, 3) + ' triệu tấn',
-    afterBody: x => { const i = x[0].dataIndex; if (isBad(d, i)) return ['Chưa xác nhận: trùng Q2/2023'];
-      const out = []; [['consumption', 'Tiêu thụ'], ['exports', 'Xuất khẩu']].forEach(([set, nm]) => { const v = val(d, set, key, i), p = i >= 4 ? val(d, set, key, i - 4) : null;
-        out.push(nm + ': ' + (v == null ? 'trống' : fmt(v) + ' tấn' + (p ? ' (' + pctTxt((v / p - 1) * 100) + ' so cùng kỳ)' : '')) + ' — ' + status(d, set, key, i)); }); return out; }};
-  K.mk(K.canvas(body, h), {type: 'bar', data: {labels: d.quarters.map(QL), datasets: [['consumption', 'Tiêu thụ', K.C.NAVY], ['exports', 'Xuất khẩu', K.C.TEAL]].map(([set, nm, col]) => ({label: nm,
-    data: d.quarters.map((_, i) => { const v = val(d, set, key, i); return v == null ? null : v / 1e6; }), backgroundColor: col, borderRadius: 2}))}, options: opt});
+  const d = D();
+  body.querySelectorAll('canvas').forEach(c => window.Chart?.getChart(c)?.destroy());
+  body.innerHTML = '';
+  const pair = K.el('div', 'cn-pair'); body.append(pair);
+  [['consumption', 'Tiêu thụ', K.C.NAVY], ['exports', 'Xuất khẩu', K.C.TEAL]].forEach(([set, nm, col]) => {
+    const cell = K.el('div', 'cn-pair-c'); cell.append(K.el('div', 'cn-pair-t', nm + ' · triệu tấn'));
+    const w = K.el('div', 'cn-cv'); w.style.height = h + 'px'; const cv = document.createElement('canvas'); w.append(cv); cell.append(w); pair.append(cell);
+    const opt = K.baseOpts(''); opt.plugins.legend.display = false;
+    opt.plugins.tooltip.callbacks = {title: x => QL(d.quarters[x[0].dataIndex]), label: x => nm + ': ' + K.nf(x.raw, 3) + ' triệu tấn',
+      afterBody: x => { const i = x[0].dataIndex; if (isBad(d, i)) return ['Chưa xác nhận (trùng Q2/2023)'];
+        const v = val(d, set, key, i), p = i >= 4 ? val(d, set, key, i - 4) : null, out = [];
+        if (v != null) out.push(fmt(v) + ' tấn' + (p ? ' · ' + pctTxt((v / p - 1) * 100) + ' so cùng kỳ' : ''));
+        out.push(status(d, set, key, i)); return out; }};
+    K.mk(cv, {type: 'bar', data: {labels: d.quarters.map(QL), datasets: [{label: nm, data: d.quarters.map((_, i) => { const v = val(d, set, key, i); return v == null ? null : v / 1e6; }), backgroundColor: col, borderRadius: 2}]}, options: opt});
+  });
 }
 function product(host, key, o = {}) {
   K = window.SteelChina?.kit; const d = D(); if (!K || !d || !window.Chart || host.dataset.built) return; host.dataset.built = '1';
