@@ -1295,37 +1295,37 @@
   },
   {
    "ticker": "REE",
-   "plant_vi": "Thủy điện của CTCP Mỹ Hưng Tây Nguyên (tên nhà máy chưa xác minh)",
+   "plant_vi": "Thủy điện Đại Nga",
    "type": "hydro",
-   "mw": null,
+   "mw": 10.0,
    "province": "Lâm Đồng",
    "status": "operating",
    "cod": null,
-   "stake_pct": 42.6,
+   "stake_pct": 42.595896,
    "relation": "indirect",
    "via": "TMP → CTCP Mỹ Hưng Tây Nguyên",
    "fuel_or_basin": null,
    "ppa": null,
    "source_url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf",
-   "evidence": "TMP lợi ích 99,92% tại Mỹ Hưng Tây Nguyên (BCTC Q3/2026 TMP); REE 42,63% TMP (BCTC REE 2025).",
-   "notes": "BCTC hợp nhất Q3/2026 TMP: công ty con kinh doanh thủy điện, Lâm Đồng. BCTN REE 2025: TMP có 2 thủy điện nhỏ tổng 20 MW; chưa tìm thấy tên/công suất từng nhà máy. Tỉnh theo trụ sở (Bảo Lộc). Tính chuỗi: 42,63% × 99,92% = 42,60%."
+   "evidence": "TMP lợi ích 99,92% tại Mỹ Hưng Tây Nguyên (BCTC Q3/2026 TMP); REE 42,63% TMP (BCTC REE 2025). Tên nhà máy, công suất, tỉnh theo dataset do người dùng cung cấp 07/12/2026.",
+   "notes": "BCTC hợp nhất Q3/2026 TMP: công ty con kinh doanh thủy điện, Lâm Đồng. BCTN REE 2025: TMP có 2 thủy điện nhỏ tổng 20 MW; chưa tìm thấy tên/công suất từng nhà máy. Tỉnh theo trụ sở (Bảo Lộc). Tính chuỗi: 42,63% × 99,92% = 42,60%. | Cập nhật 07/12/2026: nhà máy là Đại Nga 10 MW (Bảo Lộc – Bảo Lâm), dataset người dùng; tỷ lệ REE hiệu dụng 42,595896%."
   },
   {
    "ticker": "REE",
-   "plant_vi": "Thủy điện của CTCP Thủy điện Đăkrơsa (tên nhà máy chưa xác minh)",
+   "plant_vi": "Thủy điện Đắk Rơ Sa",
    "type": "hydro",
-   "mw": null,
-   "province": null,
+   "mw": 7.5,
+   "province": "Kon Tum",
    "status": "operating",
    "cod": null,
-   "stake_pct": 26.08,
+   "stake_pct": 26.076771,
    "relation": "indirect",
    "via": "TMP → CTCP Thủy điện Đăkrơsa",
    "fuel_or_basin": null,
    "ppa": null,
    "source_url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf",
-   "evidence": "TMP lợi ích 61,17% tại Đăkrơsa (BCTC Q3/2026 TMP); REE 42,63% TMP (BCTC REE 2025).",
-   "notes": "Trụ sở công ty tại Pleiku (Gia Lai); vị trí nhà máy chưa xác minh (nguồn tổng hợp WRI ghi Đăk Rơ Sa 2 ~2,4 MW ở Kon Tum, chưa kiểm chứng). Phần còn lại của 20 MW thủy điện nhỏ TMP. Tính chuỗi: 42,63% × 61,17% = 26,08%."
+   "evidence": "TMP lợi ích 61,17% tại Đăkrơsa (BCTC Q3/2026 TMP); REE 42,63% TMP (BCTC REE 2025). Tên nhà máy, công suất, tỉnh theo dataset do người dùng cung cấp 07/12/2026.",
+   "notes": "Trụ sở công ty tại Pleiku (Gia Lai); vị trí nhà máy chưa xác minh (nguồn tổng hợp WRI ghi Đăk Rơ Sa 2 ~2,4 MW ở Kon Tum, chưa kiểm chứng). Phần còn lại của 20 MW thủy điện nhỏ TMP. Tính chuỗi: 42,63% × 61,17% = 26,08%. | Cập nhật 07/12/2026: Đắk Rơ Sa 7,5 MW (Ngọk Tụ), dataset người dùng; địa giới trước sáp nhập Kon Tum, nay Quảng Ngãi; Đắk Rơ Sa 2 (2,4 MW) tách dòng riêng."
   },
   {
    "ticker": "REE",
@@ -1941,9 +1941,9 @@
   },
   {
    "ticker": "TMP",
-   "plant_vi": "Thủy điện của CTCP Mỹ Hưng Tây Nguyên (tên nhà máy chưa xác minh)",
+   "plant_vi": "Thủy điện Đại Nga",
    "type": "hydro",
-   "mw": null,
+   "mw": 10.0,
    "province": "Lâm Đồng",
    "status": "operating",
    "cod": null,
@@ -1953,15 +1953,15 @@
    "fuel_or_basin": null,
    "ppa": null,
    "source_url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf",
-   "evidence": "BCTC hợp nhất Q3/2026 TMP: CTCP Mỹ Hưng Tây Nguyên, Lâm Đồng, kinh doanh thủy điện, tỷ lệ lợi ích 99,92%, biểu quyết 100%.",
-   "notes": "BCTC hợp nhất Q3/2026 TMP: công ty con kinh doanh thủy điện, Lâm Đồng. BCTN REE 2025: TMP có 2 thủy điện nhỏ tổng 20 MW; chưa tìm thấy tên/công suất từng nhà máy. Tỉnh theo trụ sở (Bảo Lộc). BCTN TMP 2025 ghi tỷ lệ sở hữu 99,78%."
+   "evidence": "BCTC hợp nhất Q3/2026 TMP: CTCP Mỹ Hưng Tây Nguyên, Lâm Đồng, kinh doanh thủy điện, tỷ lệ lợi ích 99,92%, biểu quyết 100%. Tên nhà máy, công suất, tỉnh theo dataset do người dùng cung cấp 07/12/2026.",
+   "notes": "BCTC hợp nhất Q3/2026 TMP: công ty con kinh doanh thủy điện, Lâm Đồng. BCTN REE 2025: TMP có 2 thủy điện nhỏ tổng 20 MW; chưa tìm thấy tên/công suất từng nhà máy. Tỉnh theo trụ sở (Bảo Lộc). BCTN TMP 2025 ghi tỷ lệ sở hữu 99,78%. | Cập nhật 07/12/2026: nhà máy là Đại Nga 10 MW (Bảo Lộc – Bảo Lâm), dataset người dùng; tỷ lệ REE hiệu dụng 42,595896%."
   },
   {
    "ticker": "TMP",
-   "plant_vi": "Thủy điện của CTCP Thủy điện Đăkrơsa (tên nhà máy chưa xác minh)",
+   "plant_vi": "Thủy điện Đắk Rơ Sa",
    "type": "hydro",
-   "mw": null,
-   "province": null,
+   "mw": 7.5,
+   "province": "Kon Tum",
    "status": "operating",
    "cod": null,
    "stake_pct": 61.17,
@@ -1970,8 +1970,8 @@
    "fuel_or_basin": null,
    "ppa": null,
    "source_url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf",
-   "evidence": "BCTC hợp nhất Q3/2026 TMP: CTCP Thủy điện Đăkrơsa, Gia Lai, kinh doanh thủy điện, lợi ích 61,17%.",
-   "notes": "Trụ sở công ty tại Pleiku (Gia Lai); vị trí nhà máy chưa xác minh (nguồn tổng hợp WRI ghi Đăk Rơ Sa 2 ~2,4 MW ở Kon Tum, chưa kiểm chứng). Phần còn lại của 20 MW thủy điện nhỏ TMP."
+   "evidence": "BCTC hợp nhất Q3/2026 TMP: CTCP Thủy điện Đăkrơsa, Gia Lai, kinh doanh thủy điện, lợi ích 61,17%. Tên nhà máy, công suất, tỉnh theo dataset do người dùng cung cấp 07/12/2026.",
+   "notes": "Trụ sở công ty tại Pleiku (Gia Lai); vị trí nhà máy chưa xác minh (nguồn tổng hợp WRI ghi Đăk Rơ Sa 2 ~2,4 MW ở Kon Tum, chưa kiểm chứng). Phần còn lại của 20 MW thủy điện nhỏ TMP. | Cập nhật 07/12/2026: Đắk Rơ Sa 7,5 MW (Ngọk Tụ), dataset người dùng; địa giới trước sáp nhập Kon Tum, nay Quảng Ngãi; Đắk Rơ Sa 2 (2,4 MW) tách dòng riêng."
   },
   {
    "ticker": "TMP",
@@ -3859,6 +3859,40 @@
    "source_url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/S4A_Baocaothuongnien_2025.pdf",
    "evidence": "Vận hành thương mại tổ máy 1 tháng 7/2011, tổ 2 tháng 9/2011, tổ 3 tháng 11/2011; công ty con, liên kết: không có",
    "notes": "63 MW, 3 tổ máy. Bán toàn bộ cho EVN; BCTN không nêu cơ chế giá cụ thể. Sản lượng 2025: 370,8 tr kWh."
+  },
+  {
+   "ticker": "REE",
+   "plant_vi": "Thủy điện Đắk Rơ Sa 2",
+   "type": "hydro",
+   "mw": 2.4,
+   "province": "Kon Tum",
+   "status": "operating",
+   "cod": null,
+   "stake_pct": 26.076771,
+   "relation": "indirect",
+   "via": "TMP → CTCP Thủy điện Đăkrơsa",
+   "fuel_or_basin": null,
+   "ppa": null,
+   "source_url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf",
+   "evidence": "TMP lợi ích 61,17% tại Đăkrơsa (BCTC Q3/2026 TMP); REE 42,63% TMP (BCTC REE 2025). Tên nhà máy, công suất, tỉnh theo dataset do người dùng cung cấp 07/12/2026.",
+   "notes": "Trụ sở công ty tại Pleiku (Gia Lai); vị trí nhà máy chưa xác minh (nguồn tổng hợp WRI ghi Đăk Rơ Sa 2 ~2,4 MW ở Kon Tum, chưa kiểm chứng). Phần còn lại của 20 MW thủy điện nhỏ TMP. Tính chuỗi: 42,63% × 61,17% = 26,08%. | Cập nhật 07/12/2026: Đắk Rơ Sa 7,5 MW (Ngọk Tụ), dataset người dùng; địa giới trước sáp nhập Kon Tum, nay Quảng Ngãi; Đắk Rơ Sa 2 (2,4 MW) tách dòng riêng."
+  },
+  {
+   "ticker": "TMP",
+   "plant_vi": "Thủy điện Đắk Rơ Sa 2",
+   "type": "hydro",
+   "mw": 2.4,
+   "province": "Kon Tum",
+   "status": "operating",
+   "cod": null,
+   "stake_pct": 61.17,
+   "relation": "subsidiary",
+   "via": "CTCP Thủy điện Đăkrơsa",
+   "fuel_or_basin": null,
+   "ppa": null,
+   "source_url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf",
+   "evidence": "BCTC hợp nhất Q3/2026 TMP: CTCP Thủy điện Đăkrơsa, Gia Lai, kinh doanh thủy điện, lợi ích 61,17%. Tên nhà máy, công suất, tỉnh theo dataset do người dùng cung cấp 07/12/2026.",
+   "notes": "Trụ sở công ty tại Pleiku (Gia Lai); vị trí nhà máy chưa xác minh (nguồn tổng hợp WRI ghi Đăk Rơ Sa 2 ~2,4 MW ở Kon Tum, chưa kiểm chứng). Phần còn lại của 20 MW thủy điện nhỏ TMP. | Cập nhật 07/12/2026: Đắk Rơ Sa 7,5 MW (Ngọk Tụ), dataset người dùng; địa giới trước sáp nhập Kon Tum, nay Quảng Ngãi; Đắk Rơ Sa 2 (2,4 MW) tách dòng riêng."
   }
  ],
  "excluded": [

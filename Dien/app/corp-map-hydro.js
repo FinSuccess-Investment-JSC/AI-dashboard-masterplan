@@ -14,6 +14,18 @@
   const mon = m => `T${m}`;
   const LVL = {sourced: 'có nguồn', partial: 'một phần có nguồn', inferred: 'suy ra, cần xác nhận'};
   const shortBasin = b => String(b || '').replace(/ \(gồm.*$/, '');
+  // Hệ sinh thái REE (07/12/2026): lọc theo lợi ích kinh tế p.ree (data/power/ree-hydro-plants.json), không theo chủ tài sản p.company.
+  const OWN = {subsidiary: ['Công ty con', '#2938A8'], associate: ['Công ty liên kết', '#E0A526'], indirect_associate: ['Liên kết gián tiếp', '#E8744F'], minority_investment: ['Đầu tư thiểu số', '#7C8AA5']};
+  const ownOf = p => OWN[p.ree && p.ree.ownership_type] || null;
+  const reeOnly = S => S.co.size === 1 && S.co.has('REE');
+  const reeRows = p => {
+    const r = p.ree; if (!r) return [];
+    const o = ownOf(p), out = [['Lợi ích kinh tế REE', `<b>${nf(r.effective_pct, r.effective_pct % 1 ? 2 : 0)}%</b>${o ? ' · ' + esc(o[0]) : ''} → <b>${nf(r.attributable_mw, 2)} MW</b> quy đổi / ${nf(r.capacity_mw, r.capacity_mw % 1 ? 1 : 0)} MW<br><span class="cm-na">Tỷ lệ lợi ích kinh tế cuối cùng của REE, không phải tỷ lệ quyền biểu quyết.</span>`],
+      ['Chủ tài sản', esc(r.asset_owner) + (r.company_code && r.company_code !== r.asset_owner ? ` (${esc(r.company_code)})` : '')],
+      ['Địa phương', esc(r.locality_reference) + (r.province_legacy && r.province_legacy !== r.province_current ? `<br><span class="cm-na">${esc(r.province_current)} (trước sáp nhập: ${esc(r.province_legacy)})</span>` : '')]];
+    if (!r.in_user_dataset) out.push(['Phạm vi dữ liệu', '<span class="cm-na">Ngoài dataset REE 07/12/2026; giữ từ dữ liệu sẵn có của hệ thống.</span>']);
+    return out;
+  };
 
   function owners(p) {
     const hs = p.holders || [];
@@ -71,6 +83,7 @@
     const tx = p.units ? `${p.units}${p.units_note ? ` (${esc(p.units_note)})` : ''}` : (p.units_note ? esc(p.units_note) : NA);
     const reg = p.resv && p.resv.length ? 'Hồ chứa' + (p.regime ? ` · ${esc(p.regime)}` : '') : (p.regime ? esc(p.regime) : NA);
     const rows = [
+      ...reeRows(p),
       ['Sở hữu', owners(p)],
       ['Số tổ máy', tx],
       ['Sông', p.river && p.river !== 'N/A' ? esc(p.river) : NA],
@@ -93,7 +106,7 @@
       const names = c.order.map(x => (byId[x] ? byId[x].name : x).replace(/^Thủy điện /, '')).join(' → ');
       p.cascade = `${esc(c.name)} (thượng → hạ lưu, ${LVL[c.level]}): bậc ${i + 1}/${c.order.length}<br><span class="cm-na">${esc(names)}. ${esc(c.note)}</span> ${c.src.map(([t, u]) => link(t, u)).join(' · ')}`;
     }));
-    const plants = d.plants.map(p => ({id: p.id, name: p.name, company: p.company, lat: p.lat, lon: p.lon, mw: p.mw, status: p.status, approx: p.approx, basin: p.basin,
+    const plants = d.plants.map(p => ({id: p.id, name: p.name, company: p.company, lat: p.lat, lon: p.lon, mw: p.mw, status: p.status, approx: p.approx, basin: p.basin, ree: p.ree,
       type: p.basin && p.basin !== 'Chưa xác minh' ? shortBasin(p.basin) : 'lưu vực chưa xác minh', rows: plantRows(p, R), src: p.src}));
     const nBasin = n => d.plants.filter(p => p.basin === n).length;
     const LEG = [['#1D2678', 'Nét đứt: bậc thang thượng → hạ lưu'], ['#222B45', 'Ô vuông: đập hồ chứa (OSM)'], ['#C6CCDA', 'Vùng mờ: lưu vực thượng lưu đập']];
@@ -101,11 +114,25 @@
 
     return {
       title: 'Vị trí nhà máy thủy điện của các doanh nghiệp theo dõi',
-      sub: `${d.plants.length} nhà máy của ${d.companies.length} doanh nghiệp, gồm công ty con và liên kết; mỗi nhà máy xuất hiện một lần, gán cho doanh nghiệp nắm vốn trực tiếp lớn nhất trong nhóm. Bấm bubble để xem sở hữu, sông và lưu vực, hồ chứa, sản lượng, nguồn tọa độ.`,
+      sub: `${d.plants.length} nhà máy của ${d.companies.length} doanh nghiệp, gồm công ty con và liên kết; mỗi nhà máy chỉ vẽ một lần, gán cho doanh nghiệp nắm vốn trực tiếp lớn nhất trong nhóm; riêng chip REE lọc theo lợi ích kinh tế của REE nên gồm cả nhà máy do công ty khác đứng tên (VSH, TBC, TMP, SBH, CHP, SHP...). Bấm bubble để xem sở hữu, sông và lưu vực, hồ chứa, sản lượng, nguồn tọa độ.`,
       note: `Nguồn: tọa độ OpenStreetMap, Wikidata, GEM wiki, vi.wikipedia (đối chiếu từng nhà máy trong popup); sở hữu theo BCTN/BCTC doanh nghiệp (power-plants.json, power-hydro-assets.json); sản lượng theo báo cáo doanh nghiệp (data/hydro) và bản tin PGV; hồ chứa theo ${link('EVN', d.sources.evn[1])} đến ${esc(d.evn_asof || 'N/A')}; lưu vực thượng lưu đập theo ${link('HydroBASINS', d.sources.geo[1][1])} (Lehner & Grill 2013), chưa đối chiếu với diện tích công bố của từng hồ. `
         + `<b>Hạn chế:</b> chưa vẽ đường sông vì chưa có dữ liệu sông tải sẵn; nét đứt chỉ nối nhà máy theo thứ tự bậc thang đã có nguồn (xem popup), không phải dòng sông; ô vuông là đập theo OSM, nhiều nhà máy nằm cách đập vài km; bubble viền đứt là tọa độ ước lượng (tâm xã hoặc chỉ một nguồn); nhà máy chưa có công suất hiện chấm nhỏ; Đrây H'Linh 2 chưa có tọa độ nên không vẽ.`,
       companies: d.companies,
       plants,
+      match: (p, c) => c === 'REE' ? !!p.ree : p.company === c,
+      markStyle: (p, S) => reeOnly(S) && p.ree ? {color: (ownOf(p) || ['', '#7C8AA5'])[1], dash: !p.ree.in_user_dataset} : null,
+      summary: (S, list, noGeo) => {
+        if (!reeOnly(S)) return null;
+        const ds = list.filter(p => p.ree && p.ree.in_user_dataset), ext = list.filter(p => p.ree && !p.ree.in_user_dataset);
+        const mw = ds.reduce((a, p) => a + (fin(p.mw) ? p.mw : 0), 0), q = ds.reduce((a, p) => a + (p.ree && fin(p.ree.attributable_mw) ? p.ree.attributable_mw : 0), 0);
+        const by = {}; ds.forEach(p => { const t = p.ree.ownership_type; by[t] = (by[t] || 0) + 1; });
+        const noXY = ds.filter(p => !fin(p.lat) || !fin(p.lon));
+        return `Dataset REE 07/12/2026: <b>${nf(ds.length)}</b> nhà máy · <b>${nf(mw, mw % 1 ? 1 : 0)}</b> MW (100% công suất) · <b>${nf(q, 2)}</b> MW quy đổi theo lợi ích kinh tế REE`
+          + `<br>` + Object.entries(OWN).filter(([k]) => by[k]).map(([k, [t, c]]) => `<span style="color:${c}"><b>●</b></span> ${esc(t)} ${by[k]}`).join(' · ')
+          + (ext.length ? ` · <span class="cm-na">ngoài dataset (viền đứt): ${ext.map(p => esc(p.name.replace(/^Thủy điện /, ''))).join(', ')}</span>` : '')
+          + (noXY.length ? `<br><span class="cm-na">${noXY.length} nhà máy chưa có tọa độ nên không vẽ: ${noXY.map(p => esc(p.name.replace(/^Thủy điện /, ''))).join(', ')}</span>` : '')
+          + `<br><span class="cm-na">Công suất theo công ty (VSH, TMP, CHP) là tổng của các nhà máy; bản đồ chỉ cộng theo từng nhà máy, không cộng trùng.</span>`;
+      },
       legend: LEG,
       view: [[10.4, 102.4], [23.4, 109.9]], height: 580,
       layers: (map, L, api) => {

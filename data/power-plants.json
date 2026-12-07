@@ -8147,7 +8147,7 @@
    "owners": [
     {
      "t": "REE",
-     "pct": 42.6,
+     "pct": 42.595896,
      "rel": "indirect",
      "via": "TMP → CTCP Mỹ Hưng Tây Nguyên"
     },
@@ -10811,9 +10811,9 @@
    "id": "thuy-dien-ban-xeo-hydro"
   },
   {
-   "name": "Thủy điện của CTCP Thủy điện Đăkrơsa (tên nhà máy chưa xác minh)",
+   "name": "Thủy điện Đắk Rơ Sa",
    "type": "hydro",
-   "mw": null,
+   "mw": 7.5,
    "lat": 14.7471,
    "lon": 107.8358,
    "prov": "Kon Tum",
@@ -10829,6 +10829,10 @@
      "url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf"
     },
     {
+     "label": "Tọa độ: OpenStreetMap",
+     "url": "https://www.openstreetmap.org/way/1466065800"
+    },
+    {
      "label": "Tọa độ: \u0002",
      "url": "https://www.openstreetmap.org/way/1466065800"
     }
@@ -10836,7 +10840,7 @@
    "owners": [
     {
      "t": "REE",
-     "pct": 26.08,
+     "pct": 26.076771,
      "rel": "indirect",
      "via": "TMP → CTCP Thủy điện Đăkrơsa"
     },
@@ -10847,8 +10851,9 @@
      "via": "CTCP Thủy điện Đăkrơsa"
     }
    ],
+   "note": "Tọa độ cụm Đăkrơsa (OSM way 1466065800); chưa xác định đây là Đắk Rơ Sa (7,5 MW) hay Đắk Rơ Sa 2 (2,4 MW).",
    "region": "C",
-   "id": "thuy-dien-cua-ctcp-thuy-dien-dakrosa-ten-nha-may-hydro"
+   "id": "thuy-dien-dak-ro-sa-hydro"
   },
   {
    "name": "Điện mặt trời nổi hồ Sông Ba Hạ",
@@ -12940,6 +12945,51 @@
     }
    ],
    "id": "thuy-dien-nam-an-hydro"
+  },
+  {
+   "name": "Thủy điện Đắk Rơ Sa 2",
+   "type": "hydro",
+   "mw": 2.4,
+   "lat": 14.7471,
+   "lon": 107.8358,
+   "prov": "Kon Tum",
+   "status": "op",
+   "owner": "TMP → CTCP Thủy điện Đăkrơsa",
+   "src": [
+    {
+     "label": "REE: tmhpp.com.vn",
+     "url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf"
+    },
+    {
+     "label": "TMP: tmhpp.com.vn",
+     "url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf"
+    },
+    {
+     "label": "Tọa độ: vị trí cụm Thủy điện Đắk Rơ Sa (REE: tmhpp.com.vn)",
+     "url": "https://tmhpp.com.vn/upload/shareholderrelations/f84792-17933770555997.pdf"
+    },
+    {
+     "label": "Tọa độ: \u0002",
+     "url": "https://www.openstreetmap.org/way/1466065800"
+    }
+   ],
+   "owners": [
+    {
+     "t": "REE",
+     "pct": 26.076771,
+     "rel": "indirect",
+     "via": "TMP → CTCP Thủy điện Đăkrơsa"
+    },
+    {
+     "t": "TMP",
+     "pct": 61.17,
+     "rel": "subsidiary",
+     "via": "CTCP Thủy điện Đăkrơsa"
+    }
+   ],
+   "note": "Tọa độ cụm Đăkrơsa (OSM way 1466065800); chưa xác định đây là Đắk Rơ Sa (7,5 MW) hay Đắk Rơ Sa 2 (2,4 MW).",
+   "region": "C",
+   "id": "thuy-dien-dak-ro-sa-2-hydro"
   }
  ]
 }

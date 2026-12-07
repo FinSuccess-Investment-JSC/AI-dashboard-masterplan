@@ -22,7 +22,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fin = v => typeof v === 'number' && Number.isFinite(v);
   const nf = (v, d = 0) => fin(v) ? v.toLocaleString('vi-VN', {minimumFractionDigits: d, maximumFractionDigits: d}) : 'N/A';
-  const ST = {op: 'Đang vận hành', con: 'Đang xây dựng', plan: 'Quy hoạch'};
+  const ST = {op: 'Đang vận hành', con: 'Đang xây dựng', plan: 'Quy hoạch', div: 'Đã thoái vốn'};
   const radius = mw => fin(mw) ? Math.max(4.5, Math.min(26, 0.62 * Math.sqrt(mw))) : 4;   // diện tích bubble ∝ MW
 
   function load(url, css) {
@@ -48,7 +48,9 @@
   function build(host, cfg) {
     const L = window.L, plants = cfg.plants || [], companies = cfg.companies || [];
     const color = Object.fromEntries(companies.map(c => [c.code, c.color])), cname = Object.fromEntries(companies.map(c => [c.code, c.name || c.code]));
-    const S = {co: new Set(companies.map(c => c.code)), st: new Set(['op', 'con', 'plan'].filter(s => plants.some(p => p.status === s))), layers: {}};
+    const S = {co: new Set(companies.map(c => c.code)), st: new Set(['op', 'con', 'plan', 'div'].filter(s => plants.some(p => p.status === s))), layers: {}};
+    // Thành viên doanh nghiệp: mặc định theo p.company; cfg.match(p, code) cho phép một nhà máy thuộc nhiều doanh nghiệp (vd. REE theo lợi ích kinh tế, không theo chủ tài sản)
+    const codesOf = p => companies.map(c => c.code).filter(c => S.co.has(c) && (cfg.match ? cfg.match(p, c) : p.company === c));
     const noGeo = plants.filter(p => !fin(p.lat) || !fin(p.lon));
     host.innerHTML = `<div class="card pp-card cm-card" data-no-recap="1" data-no-fold="1">
       <div class="chart-title">${esc(cfg.title || 'Vị trí nhà máy')}</div>${cfg.sub ? `<div class="chart-sub">${esc(cfg.sub)}</div>` : ''}
@@ -77,7 +79,7 @@
     const coBox = host.querySelector('.cm-co'), stBox = host.querySelector('.cm-st');
     coBox.innerHTML = '<span>Doanh nghiệp</span><button type="button" class="cm-act" data-act="all">Chọn tất cả</button><button type="button" class="cm-act" data-act="none">Bỏ chọn tất cả</button>' + companies.map(c => `<button type="button" data-c="${esc(c.code)}" aria-pressed="true" style="--c:${esc(c.color)}"><i></i>${esc(c.code)}</button>`).join('');
     coBox.hidden = companies.length < 2;  // cả 3 nhóm đều có chip doanh nghiệp kèm Chọn/Bỏ chọn tất cả; thanh chọn phía trên (nhiệt điện, gió & mặt trời) và Monitor (thủy điện) đặt lại lựa chọn này
-    stBox.innerHTML = '<span>Trạng thái</span>' + ['op', 'con', 'plan'].filter(s => plants.some(p => p.status === s)).map(s => `<button type="button" data-s="${s}" aria-pressed="${S.st.has(s)}">${ST[s]}</button>`).join('');
+    stBox.innerHTML = '<span>Trạng thái</span>' + ['op', 'con', 'plan', 'div'].filter(s => plants.some(p => p.status === s)).map(s => `<button type="button" data-s="${s}" aria-pressed="${S.st.has(s)}">${ST[s]}</button>`).join('');
     stBox.hidden = stBox.querySelectorAll('button').length < 2;
     const notify = () => window.dispatchEvent(new CustomEvent('corp-co-ui', {detail: {group, codes: [...S.co]}}));  // chỉ khi người dùng bấm chip trên bản đồ; chart bên dưới nghe để đồng bộ hai chiều
     coBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
@@ -92,17 +94,20 @@
 
     function draw() {
       layer.clearLayers();
-      const vis = plants.filter(p => S.co.has(p.company) && S.st.has(p.status) && fin(p.lat) && fin(p.lon));
+      const vis = plants.filter(p => codesOf(p).length && S.st.has(p.status) && fin(p.lat) && fin(p.lon));
+      const seenXY = {}; vis.forEach(p => { const k = p.lat.toFixed(4) + ',' + p.lon.toFixed(4); p.__dup = seenXY[k] = (seenXY[k] || 0) + 1; });  // cùng một điểm: nhích hiển thị, không đổi dữ liệu
       vis.slice().sort((a, b) => (b.mw || 0) - (a.mw || 0)).forEach(p => {  // vẽ nhà máy lớn trước, nhỏ sau để không bị che
-        const col = color[p.company] || '#2938A8', r = radius(p.mw), solid = p.status === 'op', dash = p.status === 'plan' || p.approx;
-        const m = L.circleMarker([p.lat, p.lon], {radius: r, color: col, weight: p.status === 'op' ? 1.2 : 2, dashArray: dash ? '3 3' : null, fillColor: col, fillOpacity: solid ? 0.62 : (p.status === 'con' ? 0.12 : 0.05)}).addTo(layer);
+        const ms = (cfg.markStyle && cfg.markStyle(p, S)) || {}, col = ms.color || color[p.company] || '#2938A8', r = radius(p.mw), solid = p.status === 'op', dash = p.status === 'plan' || p.approx || p.status === 'div' || ms.dash;
+        const off = p.__dup > 1 ? 0.04 * (p.__dup - 1) : 0;
+        const m = L.circleMarker([p.lat + off, p.lon + off], {radius: r, color: col, weight: p.status === 'op' ? 1.2 : 2, dashArray: dash ? '3 3' : null, fillColor: col, fillOpacity: solid ? 0.62 : (p.status === 'con' ? 0.12 : 0.05)}).addTo(layer);
         m.bindTooltip(`${esc(p.name)} · ${fin(p.mw) ? nf(p.mw, p.mw % 1 ? 1 : 0) + ' ' + (cfg.sizeUnit || 'MW') : 'N/A'}`, {direction: 'top', className: 'cm-tip'});
         m.bindPopup(popup(p), {maxWidth: 340}); m.on('click', () => cfg.onSelect && cfg.onSelect(p)); p.__m = m;
       });
       // tổng hợp theo doanh nghiệp
-      const by = {}; plants.filter(p => S.co.has(p.company) && S.st.has(p.status)).forEach(p => { const o = by[p.company] ||= {n: 0, mw: 0, nomw: 0}; o.n++; fin(p.mw) ? o.mw += p.mw : o.nomw++; });
-      const tot = Object.values(by).reduce((a, o) => ({n: a.n + o.n, mw: a.mw + o.mw}), {n: 0, mw: 0});
-      host.querySelector('.cm-sum').innerHTML = `<b>${nf(tot.n)}</b> nhà máy · <b>${nf(tot.mw)}</b> ${cfg.sizeUnit || 'MW'}` + (companies.length > 1 ? ' — ' + companies.filter(c => by[c.code]).map(c => `<span style="color:${esc(c.color)}"><b>${esc(c.code)}</b></span> ${nf(by[c.code].n)} NM / ${nf(by[c.code].mw)} ${cfg.sizeUnit || 'MW'}${by[c.code].nomw ? ` (+${by[c.code].nomw} chưa có công suất)` : ''}`).join(' · ') : '') + (noGeo.length ? ` · <span class="cm-na">${noGeo.length} nhà máy chưa có tọa độ nên không vẽ</span>` : '');
+      const by = {}, uniq = new Set(); plants.filter(p => S.st.has(p.status)).forEach(p => { const cs = codesOf(p); if (!cs.length) return; uniq.add(p); cs.forEach(c => { const o = by[c] ||= {n: 0, mw: 0, nomw: 0}; o.n++; fin(p.mw) ? o.mw += p.mw : o.nomw++; }); });
+      const tot = [...uniq].reduce((a, p) => ({n: a.n + 1, mw: a.mw + (fin(p.mw) ? p.mw : 0)}), {n: 0, mw: 0});
+      const mwf = v => nf(v, v % 1 ? 1 : 0), custom = cfg.summary ? cfg.summary(S, [...uniq], noGeo) : null;
+      host.querySelector('.cm-sum').innerHTML = custom || (`<b>${nf(tot.n)}</b> nhà máy · <b>${mwf(tot.mw)}</b> ${cfg.sizeUnit || 'MW'}` + (companies.length > 1 ? ' — ' + companies.filter(c => by[c.code]).map(c => `<span style="color:${esc(c.color)}"><b>${esc(c.code)}</b></span> ${nf(by[c.code].n)} NM / ${mwf(by[c.code].mw)} ${cfg.sizeUnit || 'MW'}${by[c.code].nomw ? ` (+${by[c.code].nomw} chưa có công suất)` : ''}`).join(' · ') : '') + (cfg.match && companies.length > 1 ? ' <span class="cm-na">(một nhà máy có thể thuộc nhiều doanh nghiệp theo chuỗi sở hữu; tổng tính theo nhà máy duy nhất)</span>' : '') + (noGeo.length ? ` · <span class="cm-na">${noGeo.length} nhà máy chưa có tọa độ nên không vẽ</span>` : ''));
       host.dispatchEvent(new Event('cm-redrawn'));  // để module nhóm tô lại marker (vd. tô theo lưu vực)
     }
     host.querySelector('.cm-legend').innerHTML = `<div class="cm-lg-t">Chú giải</div>${companies.map(c => `<div><i style="background:${esc(c.color)}"></i>${esc(c.name || c.code)}</div>`).join('')}
