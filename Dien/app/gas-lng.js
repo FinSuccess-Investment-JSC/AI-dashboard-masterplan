@@ -53,7 +53,7 @@
 
   /* ================= KPI ================= */
   function kpis() {
-    const g = D.h('div', 'gas-kpis'), out = [], vol = world('lng_vol'), uv = world('lng_uv');
+    const g = D.h('div', 'grid kpis pp-kpis gas-kpis'), out = [], vol = world('lng_vol'), uv = world('lng_uv');
     const NA = label => out.push({ label });
     if (vol) {
       const l = last(vol.list), sp = vol.vals.slice(-24);
