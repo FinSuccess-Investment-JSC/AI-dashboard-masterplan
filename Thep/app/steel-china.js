@@ -318,7 +318,7 @@ function kpis(host, list) {
 }
 
 /* ---------- bố cục ---------- */
-const FLOW = [['in', 'Nguyên liệu'], ['prod', 'Sản xuất'], ['inv', 'Tồn kho'], ['dem', 'Tiêu thụ'], ['trade', 'Xuất nhập khẩu']];
+const FLOW = [['in', 'Đầu vào'], ['prod', 'Sản xuất'], ['inv', 'Tồn kho'], ['dem', 'Đầu ra · nội địa'], ['trade', 'Đầu ra · thương mại']];
 function section(root, id, num, title) {
   const sec = el('section', 'cn-sec'); sec.id = 'cn-' + id;
   sec.append(el('div', 'cn-sec-h', `<span>${num}</span><h2>${esc(title)}</h2>`));
@@ -339,10 +339,10 @@ function build(host) {
   injectPrices();
   const SP = SPECS;
   // 01 Tổng quan
-  let g = section(root, 'ov', '01', 'Tổng quan thị trường');
+  let g = section(root, 'ov', '01', 'Trung Quốc so với thế giới');
   kpis(g, SP.kpis || []);
   (SP.ov || []).forEach(o => draw(g, o)); drop(g);
-  [['in', '02', 'Nguyên liệu đầu vào'], ['prod', '03', 'Sản xuất và nguồn cung'], ['inv', '04', 'Tồn kho thép'], ['dem', '05', 'Nhu cầu tiêu thụ nội địa'], ['trade', '06', 'Xuất nhập khẩu']].forEach(([k, n, t]) => {
+  [['in', '02', 'Đầu vào · nguyên liệu'], ['prod', '03', 'Sản xuất'], ['inv', '04', 'Tồn kho'], ['dem', '05', 'Đầu ra · nhu cầu nội địa (bất động sản, hạ tầng)'], ['trade', '06', 'Đầu ra · thương mại (xuất nhập khẩu)']].forEach(([k, n, t]) => {
     const gg = section(root, k, n, t); (SP[k] || []).forEach(o => draw(gg, o)); drop(gg);
   });
   // Ẩn mắt xích không còn section.
@@ -365,9 +365,7 @@ const SPECS = {
     {key: 'gacc_exp', t: 'Xuất khẩu thép thành phẩm', d: 2}, {key: 'gacc_ore', t: 'Nhập khẩu quặng sắt', d: 1}, {key: 'pmi', t: 'PMI sản xuất', d: 1}],
   ov: [
     {kind: 'world', cn: 'ws_cn_crude', world: 'ws_world_crude', title: 'Sản lượng thép thô Trung Quốc và thế giới', wide: true, id: 'th-cn-01',
-     note: 'worldsteel, khoảng 70 nước báo cáo. Trung Quốc không có số riêng tháng 1 trên worldsteel; chế độ Năm cộng các tháng cả hai chuỗi cùng có số (T2–T12), năm thiếu tháng khác thì bỏ.'},
-    {kind: 'multiples', title: 'Sản xuất, tồn kho và xuất khẩu', wide: true, id: 'th-cn-02', note: 'Mỗi chart một trục riêng, chung trục thời gian; rê chuột trên một chart thì hai chart còn lại hiện cùng kỳ gần nhất.',
-     items: [{key: 'cn_crude', title: 'Sản lượng thép thô (NBS)', bar: true}, {key: 'cisa_inv', title: 'Tồn kho thép tại nhà máy (CISA)'}, {key: 'gacc_exp', title: 'Xuất khẩu thép thành phẩm (hải quan)', bar: true}]}],
+     note: 'worldsteel, khoảng 70 nước báo cáo. Trung Quốc không có số riêng tháng 1 trên worldsteel; chế độ Năm cộng các tháng cả hai chuỗi cùng có số (T2–T12), năm thiếu tháng khác thì bỏ.'}],
   in: [
     {kind: 'barYoy', key: 'gacc_ore', title: 'Nhập khẩu quặng sắt và tinh quặng (khối lượng)', id: 'th-cn-17'},
     {kind: 'barYoy', key: 'gacc_coal', title: 'Nhập khẩu than đá và than non (khối lượng)', id: 'th-cn-18', note: 'Hải quan Trung Quốc gộp than nhiệt và than luyện cốc trong nhóm này; không tách được than luyện cốc.'},

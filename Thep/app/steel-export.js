@@ -54,8 +54,9 @@ function marketYtd(g, keys) {
     const all = [...m.keys()].sort(), from = +all.at(-1).slice(0, 4) - years + 1;
     const months = [];
     for (let y = +all[0].slice(0, 4); y <= +all.at(-1).slice(0, 4); y++) for (let j = 1; j <= 12; j++) { const d = y + '-' + String(j).padStart(2, '0'); if (d >= all[0] && d <= all.at(-1)) months.push(d); }
-    const ytd = new Map(); let acc = 0, cy = null;
-    months.forEach(d => { const y = d.slice(0, 4); if (y !== cy) { acc = 0; cy = y; } acc += m.get(d) || 0; ytd.set(d, acc); });
+    // Lũy kế chỉ có giá trị khi đủ mọi tháng từ T1 tới tháng đang xem (tháng nguồn thiếu → để trống, không coi là 0).
+    const ytd = new Map(); let acc = 0, cy = null, okY = true, exp = 1;
+    months.forEach(d => { const y = d.slice(0, 4); if (y !== cy) { acc = 0; cy = y; okY = true; exp = 1; } if (+d.slice(5, 7) !== exp || !m.has(d)) okY = false; if (okY) acc += m.get(d); exp++; ytd.set(d, okY ? acc : null); });
     const val = mode === 'ytd' ? ytd : new Map(months.map(d => [d, m.get(d) ?? null]));
     const yoy = d => { const p = (+d.slice(0, 4) - 1) + d.slice(4), a = val.get(d), b = val.get(p); return K.fin(a) && K.fin(b) && b > 0 ? (a / b - 1) * 100 : null; };
     const shown = months.filter(d => +d.slice(0, 4) >= from);
@@ -78,9 +79,10 @@ function marketYtd(g, keys) {
 /* Xếp hạng thị trường: lũy kế năm nay so cùng kỳ năm trước (cùng số tháng). */
 function rankYtd(g, keys) {
   const ss = keys.map(K.S).filter(Boolean);
-  const last = ss.map(s => s.pts.at(-1)[0]).sort().at(-1), y = +last.slice(0, 4), mth = +last.slice(5, 7);
-  const sumY = (s, yr) => s.pts.filter(p => +p[0].slice(0, 4) === yr && +p[0].slice(5, 7) <= mth).reduce((a, p) => a + p[1], 0);
-  const rows = ss.map(s => [s.name, sumY(s, y), sumY(s, y - 1)]).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  // Cùng một cửa sổ tháng cho mọi nước: tháng mới nhất mà tất cả đều có số; nước thiếu tháng nào trong cửa sổ thì không xếp hạng (không coi là 0).
+  const last = ss.map(s => s.pts.at(-1)[0]).sort()[0], y = +last.slice(0, 4), mth = +last.slice(5, 7);
+  const sumY = (s, yr) => { const mm = new Map(s.pts); let t = 0; for (let j = 1; j <= mth; j++) { const v = mm.get(yr + '-' + String(j).padStart(2, '0')); if (!K.fin(v)) return null; t += v; } return t; };
+  const rows = ss.map(s => [s.name, sumY(s, y), sumY(s, y - 1)]).filter(r => r[1] != null).sort((a, b) => b[1] - a[1]).slice(0, 12);
   const {bar, body} = K.card(g, {title: `Thị trường xuất khẩu sắt thép lớn nhất, ${mth} tháng đầu năm`, id: 'th-xk-rank', src: ss[0].source, last: K.longLab(last, 'M')});
   const opt = K.baseOpts(''); opt.indexAxis = 'y';
   opt.scales = {x: {grid: {color: '#EEF0F6'}, border: {display: false}, ticks: {color: '#64748B', font: {size: 11}}, title: {display: true, text: 'triệu USD', color: '#64748B', font: {size: 11}}}, y: {grid: {display: false}, ticks: {color: '#303540', font: {size: 11.5}}}};
@@ -89,6 +91,59 @@ function rankYtd(g, keys) {
     {label: `${mth} tháng ${y}`, data: rows.map(r => r[1]), backgroundColor: '#1D2678', borderRadius: 3},
     {label: `${mth} tháng ${y - 1}`, data: rows.map(r => r[2]), backgroundColor: '#c3c9d6', borderRadius: 3}]}, options: opt});
   K.csvBtn(bar, 'xk-sat-thep-xep-hang', () => [['Thị trường', `${mth} tháng ${y}`, `${mth} tháng ${y - 1}`], ...rows, [], ['Nguồn', ss[0].source]]);
+}
+
+/* Kim ngạch xuất nhập khẩu sắt thép theo tháng (gộp th-30 và th-xk-total, 07/12/2026).
+   Hai chuỗi xuất khẩu cùng chỉ tiêu nhưng khác nguồn: "Hải quan" (bảng xuất nhập khẩu hằng tháng) và "Hải quan qua WiData"; vài tháng chênh nhẹ → chọn chuỗi bằng nút, không nối thay thế nhau. */
+function tradeCard(g, all) {
+  const M = window.STEEL_PUBLIC?.blocks?.macro?.series || {};
+  const mk = (k, name, who) => { const r = (M[k]?.records || []).filter(x => K.fin(x.value)); return r.length ? {name, unit: 'triệu USD', freq: 'M', source: who, status: 'actual', pts: r.map(x => [ym(x.date), x.value])} : null; };
+  const WHO = 'Cục Hải quan · số liệu thống kê xuất nhập khẩu hằng tháng';
+  const S = {hq: mk('steel_export', 'Xuất khẩu sắt thép (Hải quan)', WHO), wi: all.xk_total, nk: mk('steel_import', 'Nhập khẩu sắt thép (Hải quan)', WHO)};
+  if (!S.hq && !S.wi) return;
+  let flow = 'xk', src = S.hq ? 'hq' : 'wi', years = 5;
+  const diff = (S.hq && S.wi) ? (() => { const w = new Map(S.wi.pts); return S.hq.pts.filter(([d, v]) => w.has(d) && Math.abs(w.get(d) - v) > 0.5).length; })() : 0;
+  const cur = () => flow === 'nk' ? S.nk : S[src];
+  const first = cur() || S.wi;
+  const {bar, body} = K.card(g, {title: 'Kim ngạch xuất nhập khẩu sắt thép theo tháng', id: 'th-30', wide: true, src: first.source, last: K.longLab(first.pts.at(-1)[0], 'M'),
+    note: 'Triệu USD, "sắt thép các loại"; không tách HRC, tôn mạ. Hai chuỗi xuất khẩu (Hải quan và Hải quan qua WiData) chênh nhẹ ở ' + diff + ' tháng chồng nhau: hiển thị riêng từng chuỗi, không nối thay thế nhau; chuỗi WiData bắt đầu từ T1/2018. Nhập khẩu chỉ có từ T1/2023.'});
+  const pill = K.el('div', 'pw-src cn-src'); bar.after(pill);
+  const setPill = t => { pill.textContent = t; pill.dataset.tidied = t; };
+  const season = () => {
+    const s = S[src] || S.wi, ys = [...new Set(s.pts.map(p => +p[0].slice(0, 4)))].sort().slice(-Math.min(years || 5, 5) - 1), lastY = ys.at(-1), m = new Map(s.pts);
+    const COL = ['#c3c9d6', '#9aa3b2', '#2a9fa3', '#c98a00', '#1D2678'], opt = K.baseOpts('triệu USD');
+    opt.plugins.tooltip.callbacks = {title: x => 'Tháng ' + (x[0].dataIndex + 1), label: x => x.dataset.label + ': ' + K.nf(x.raw, 1) + ' triệu USD', footer: () => 'Nguồn: ' + s.source};
+    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: Array.from({length: 12}, (_, i) => 'T' + (i + 1)), datasets: ys.map((y, i) => ({label: String(y), data: Array.from({length: 12}, (_, j) => m.get(y + '-' + String(j + 1).padStart(2, '0')) ?? null),
+      backgroundColor: y === lastY ? COL[4] : COL[Math.max(0, COL.length - 1 - (ys.length - 1 - i))], borderRadius: 2}))}, options: opt});
+    setPill('Xuất khẩu theo tháng, so các năm · Nguồn: ' + s.source + ' · Kỳ cuối: ' + K.longLab(s.pts.at(-1)[0], 'M'));
+  };
+  const draw = () => {
+    if (flow === 'season') return season();
+    const s = cur(); if (!s) { body.innerHTML = '<div class="pw-src cn-src">Chưa có chuỗi này.</div>'; return; }
+    const pts = K.cutRange(s.pts, years), yo = K.yoyMap(s), opt = K.baseOpts('triệu USD');
+    opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, ticks: {color: '#c98a00', font: {size: 11}, callback: v => v + '%'}};
+    opt.plugins.tooltip.callbacks = {title: x => K.longLab(pts[x[0].dataIndex][0], 'M'), label: x => x.datasetIndex ? 'So cùng kỳ: ' + K.pct(x.raw) : K.nf(x.raw, 1) + ' triệu USD', footer: () => 'Nguồn: ' + s.source};
+    K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: pts.map(p => K.lab(p[0], 'M')), datasets: [{label: s.name, data: pts.map(p => p[1]), backgroundColor: flow === 'nk' ? '#1D2678' : '#2a9fa3', borderRadius: 2, yAxisID: 'y'},
+      {type: 'line', label: 'So cùng kỳ (%, trục phải)', data: pts.map(p => yo.get(p[0]) ?? null), borderColor: '#c98a00', backgroundColor: '#c98a00', pointRadius: 0, borderWidth: 1.6, yAxisID: 'y2', spanGaps: false}]}, options: opt});
+    setPill('Nguồn: ' + s.source + ' · Kỳ cuối: ' + K.longLab(s.pts.at(-1)[0], 'M'));
+  };
+  K.seg(bar, [['xk', 'Xuất khẩu'], ['nk', 'Nhập khẩu'], ['season', 'So các năm']].filter(([k]) => k !== 'nk' || S.nk), flow, v => { flow = v; draw(); });
+  if (S.hq && S.wi) K.seg(bar, [['hq', 'Hải quan'], ['wi', 'Hải quan qua WiData']], src, v => { src = v; draw(); });
+  K.seg(bar, [[3, '3N'], [5, '5N'], [0, 'Tất cả']], years, y => { years = +y; draw(); });
+  K.csvBtn(bar, 'kim-ngach-xnk-sat-thep', () => {
+    const ks = ['hq', 'wi', 'nk'].filter(k => S[k]), dates = [...new Set(ks.flatMap(k => S[k].pts.map(p => p[0])))].sort(), mm = ks.map(k => new Map(S[k].pts));
+    return [['Kỳ', ...ks.map(k => S[k].name + ' (triệu USD)')], ...dates.map(d => [d, ...mm.map(m => m.get(d) ?? '')]), [], ['Nguồn', ...ks.map(k => S[k].source)]];
+  });
+  draw();
+}
+
+/* Giá HRC Mỹ: tham chiếu quốc tế, dựng trong tab HRC. */
+function hrcUs(g) {
+  K = window.SteelChina?.kit; if (!K || !window.STEEL_PUBLIC || !window.Chart || g.dataset.usBuilt) return; g.dataset.usBuilt = '1';
+  const s = series().hrc_us_px; if (!s) return;
+  K.add({hrc_us_px: s});
+  K.draw(g, {kind: 'lines', keys: ['hrc_us_px'], title: 'Giá HRC Mỹ, tham chiếu quốc tế (USD/tấn ngắn)', id: 'th-xk-hrcus', years: 5, digits: 0,
+    note: 'Hợp đồng tương lai HRC Midwest (CME), phiên cuối mỗi tháng; đơn vị USD/tấn ngắn (907 kg), khác USD/tấn của giá HRC Việt Nam. Chỉ để tham chiếu mặt bằng giá quốc tế.'});
 }
 
 function build(host) {
@@ -100,24 +155,22 @@ function build(host) {
   // Cơ cấu: TOP nước lớn nhất 12 tháng gần nhất + "Khác" = tổng − các nước đã liệt kê (chỉ tháng tổng có số).
   const top = mkKeys.slice(0, TOP), totM = new Map(all.xk_total.pts);
   const tm = top.map(k => new Map(all[k].pts)), lastMk = top.map(k => all[k].pts.at(-1)[0]).sort().at(-1);
-  const restPts = [...totM.keys()].filter(d => d >= '2018-01' && d <= lastMk).map(d => {
-    const v = totM.get(d) - tm.reduce((a, m) => a + (m.get(d) || 0), 0); return v >= 0 ? [d, v] : null; }).filter(Boolean);
+  // "Khác" chỉ tính tháng có đủ tổng và mọi thành phần đã liệt kê; tháng thiếu một thị trường để trống ở cả "Khác" và cột chồng.
+  const restPts = [...totM.keys()].filter(d => d >= '2018-01' && d <= lastMk && tm.every(m => K.fin(m.get(d)))).map(d => {
+    const v = totM.get(d) - tm.reduce((a, m) => a + m.get(d), 0); return v >= 0 ? [d, v] : null; }).filter(Boolean);
   all.xk_other = {name: 'Khác', unit: 'triệu USD', freq: 'M', source: 'Hải quan qua WiData', status: 'derived', method: 'Tổng kim ngạch trừ các thị trường đã liệt kê', pts: restPts};
-  // Bản cho cột chồng: tháng nguồn không ghi số của một nước = 0 (để cơ cấu % không bị khuyết cả tháng).
-  top.forEach((k, i) => { all['xk_s_' + k] = {...all[k], pts: restPts.map(([d]) => [d, tm[i].get(d) || 0])}; });
+  // Bản cho cột chồng: cùng các tháng với "Khác" (đủ tổng và mọi thị trường).
+  top.forEach((k, i) => { all['xk_s_' + k] = {...all[k], pts: restPts.map(([d]) => [d, tm[i].get(d)])}; });
   K.add(all);
   const root = K.el('div', 'cn-grid xk-grid'); host.append(root);
-  K.draw(root, {kind: 'barYoy', key: 'xk_total', title: 'Kim ngạch xuất khẩu sắt thép theo tháng', id: 'th-xk-total', years: 5, digits: 1});
-  yearBars(root, all.xk_total);
+  tradeCard(root, all);
   K.draw(root, {kind: 'stacked', keys: [...top.map(k => 'xk_s_' + k), 'xk_other'], csv: 'xk-sat-thep-co-cau', title: 'Xuất khẩu sắt thép theo thị trường', id: 'th-xk-stack', wide: true, years: 5,
-    note: `${TOP} thị trường lớn nhất 12 tháng gần nhất (số Hải quan theo nước qua WiData); "Khác" = tổng kim ngạch Hải quan trừ các thị trường đã liệt kê (tháng nguồn không ghi số cho một nước tính là không xuất). Cơ cấu % theo tổng.`});
+    note: `${TOP} thị trường lớn nhất 12 tháng gần nhất (số Hải quan theo nước qua WiData); "Khác" = tổng kim ngạch Hải quan trừ các thị trường đã liệt kê (chỉ tháng đủ số của tất cả; tháng thiếu để trống). Cơ cấu % theo tổng. Kỳ mới nhất: tổng ${K.longLab(all.xk_total.pts.at(-1)[0], 'M')}, chi tiết theo nước ${K.longLab(lastMk, 'M')}.`});
   marketYtd(root, mkKeys);
   rankYtd(root, mkKeys);
-  if (all.hrc_us_px) K.draw(root, {kind: 'lines', keys: ['hrc_us_px'], title: 'Giá thép cán nóng HRC tại Mỹ', id: 'th-xk-hrcus', years: 5, digits: 0,
-    note: 'Hợp đồng tương lai HRC Midwest (CME), phiên cuối mỗi tháng; đơn vị USD/tấn ngắn (907 kg).'});
   // Hàng lẻ: card cuối chiếm cả hàng.
   const cards = [...root.children]; let run = 0; cards.forEach(c => { if (c.matches('.cn-wide')) { if (run % 2) c.previousElementSibling?.classList.add('cn-wide'); run = 0; } else run++; });
   if (run % 2) cards.at(-1).classList.add('cn-wide');
 }
-window.SteelExport = {build};
+window.SteelExport = {build, hrcUs};
 })();

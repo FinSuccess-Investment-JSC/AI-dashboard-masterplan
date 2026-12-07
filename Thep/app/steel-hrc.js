@@ -60,11 +60,22 @@ function kpis(host) {
 /* ---------- 3.1.3 Sản lượng bán hàng HRC toàn ngành (VSA): Quý | Năm, cột + YoY ---------- */
 function vsaSales(g) {
   const V = window.STEEL_HRC_SALES; if (!V?.quarterly?.length) return;
-  const {bar, body, c} = K.card(g, {title: 'Sản lượng bán hàng HRC toàn ngành', id: 'th-17', src: 'Hiệp hội Thép Việt Nam (VSA), VietnamBiz, Vietcap, VNDIRECT', last: QL(V.quarterly.at(-1).period),
+  const {bar, body, c} = K.card(g, {title: 'Bán hàng HRC của nhà sản xuất trong nước', id: 'th-17', src: 'Hiệp hội Thép Việt Nam (VSA), VietnamBiz, Vietcap, VNDIRECT', last: QL(V.quarterly.at(-1).period),
     note: 'Bán nội địa + xuất khẩu của nhà sản xuất HRC trong nước, không gồm HRC nhập khẩu; không phải sản lượng sản xuất. Quý và năm là hai bộ số độc lập. Số xấp xỉ, số tính từ lũy kế ghi trong tooltip và Bảng.'});
-  const ST = {derived: 'Tính từ lũy kế', approximate: 'Số xấp xỉ'};
-  let mode = 'q';
+  const ST = {reported: 'Công bố', derived: 'Tính từ lũy kế', approximate: 'Số xấp xỉ'};
+  let mode = 'q', view = 'sales';
+  // 07/12/2026: gộp th-35 (bảng 5 nhóm: tiêu thụ + xuất khẩu HRC) vào cùng card; đối chiếu từng quý với số VSA ở chế độ Bảng.
+  const tableView = () => {
+    if (!window.SteelVSA) { body.innerHTML = '<div class="pw-src cn-src">Chưa tải được bảng sản phẩm.</div>'; return; }
+    window.SteelVSA.renderProduct(body, 'hrc', 300);
+    const rows = window.SteelVSA.hrcCompare(), n = x => x == null ? '' : x.toLocaleString('vi-VN');
+    const t = K.el('div', 'tablewrap'); t.innerHTML = '<table class="cn-table"><thead><tr><th>Quý</th><th>Bảng 5 nhóm (tấn)</th><th>VSA ở th-17 (tấn)</th><th>Chênh</th><th>Trạng thái th-17</th><th>Cách tính th-17</th></tr></thead><tbody>' +
+      rows.map(r => `<tr${r.diff ? ' style="background:#fff7e6"' : ''}><td>${K.esc(QL(r.q))}</td><td>${r.bad ? 'chưa xác nhận' : n(r.table)}</td><td>${n(r.th17)}</td><td>${r.diff ? n(r.table - r.th17) : ''}</td><td>${K.esc(ST[r.status] || '')}</td><td>${K.esc(r.method)}</td></tr>`).join('') + '</tbody></table>';
+    const cap = K.el('div', 'pw-src cn-src', 'Hàng tô nền: số của bảng 5 nhóm lệch số VSA ở th-17 (Q3/2023, Q4/2025, Q1/2026, Q2/2026, Q3/2026); giữ cả hai số, chưa xác định số nào đúng. Q4/2023 trong bảng 5 nhóm chưa xác nhận.'); cap.dataset.tidied = cap.innerHTML;
+    body.append(t, cap);
+  };
   const draw = () => {
+    if (view === 'table') return tableView();
     const rows = mode === 'q' ? V.quarterly : V.annual, lag = mode === 'q' ? 4 : 1, lbl = r => mode === 'q' ? QL(r.period) : r.period;
     const yoy = rows.map((r, i) => { const p = rows[i - lag]; const ok = p && (mode === 'q' ? p.period === (+r.period.slice(0, 4) - 1) + r.period.slice(4) : +p.period === +r.period - 1); return ok && p.value ? (r.value / p.value - 1) * 100 : null; });
     const opt = K.baseOpts('triệu tấn'); opt.scales.y2 = {position: 'right', grid: {display: false}, border: {display: false}, ticks: {color: '#c98a00', font: {size: 11}, callback: v => v + '%'}};
@@ -73,6 +84,7 @@ function vsaSales(g) {
     K.mk(K.canvas(body, 320), {type: 'bar', data: {labels: rows.map(lbl), datasets: [{label: 'Sản lượng bán hàng HRC', data: rows.map(r => r.value / 1e6), backgroundColor: HPG, borderRadius: 2, yAxisID: 'y'},
       {type: 'line', label: 'Tăng trưởng (% , trục phải)', data: yoy, borderColor: '#c98a00', backgroundColor: '#c98a00', pointRadius: 2, borderWidth: 1.6, yAxisID: 'y2', spanGaps: false}]}, options: opt});
   };
+  K.seg(bar, [['sales', 'Bán hàng toàn ngành (VSA)'], ['table', 'Bảng sản phẩm / đối chiếu nguồn']], view, v => { view = v; draw(); });
   K.seg(bar, [['q', 'Quý'], ['y', 'Năm']], mode, m => { mode = m; draw(); });
   K.csvBtn(bar, 'vsa-hrc-sales', () => [['Kỳ', 'Tấn', 'Trạng thái', 'Cách tính'], ...V.quarterly.map(r => [r.period, r.value, r.status, r.method || '']), [], ...V.annual.map(r => [r.period, r.value, r.status, r.method || ''])]);
   draw();
@@ -151,6 +163,26 @@ function importCharts(g) {
   K.draw(g, {kind: 'lines', keys: main.map((_, i) => 'hrc_uv_' + i), unit: 'USD/tấn', title: 'Giá HRC nhập khẩu bình quân theo xuất xứ', id: 'th-hrc-uv', years: 3, note: 'Tổng trị giá ÷ tổng khối lượng theo thống kê hải quan; chịu ảnh hưởng của cơ cấu mác thép, quy cách — không phải giá giao ngay của một sản phẩm HRC chuẩn.'});
 }
 
+/* Cụm lịch sử nhập khẩu HRC (Việt Nam báo cáo qua UN Comtrade): ba chế độ dùng chung một khung, mốc cuối ghi rõ. */
+function importCluster(g) {
+  const I = H.imports; if (!I) return;
+  const wrap = K.el('div', 'card cn-card cn-wide'); wrap.dataset.blockId = 'th-hrc-imp-cluster';
+  wrap.append(K.el('div', 'chart-title', 'Cạnh tranh nhập khẩu và xuất khẩu HRC'));
+  const bar = K.el('div', 'cn-bar'); wrap.append(bar);
+  const last = dmy(I.periods.at(-1));
+  const lead = K.el('div', 'pw-src cn-src', 'Lịch sử T1/2018 – ' + K.esc(last) + ' (số Việt Nam báo cáo qua UN Comtrade; chưa có kỳ sau mốc này). Giai đoạn gần đây xem số các nước xuất khẩu báo cáo ở chart bên dưới.'); lead.dataset.tidied = lead.innerHTML; wrap.append(lead);
+  const sub = K.el('div', 'cn-grid'); wrap.append(sub); g.append(wrap);
+  const before = new Set([...sub.children]);
+  importCharts(sub); netImports(sub);
+  const by = id => [...sub.children].find(c => c.dataset.blockId === id);
+  const views = {net: by('th-hrc-net'), origin: by('th-hrc-imp'), price: by('th-hrc-uv')};
+  Object.values(views).forEach(c => { if (c) { c.style.cssText = 'border:0;box-shadow:none;padding:0;margin:0;grid-column:1/-1'; } });
+  const items = [['net', 'Khối lượng và nhập khẩu ròng'], ['origin', 'Theo xuất xứ'], ['price', 'Đơn giá']].filter(([k]) => views[k]);
+  const show = k => items.forEach(([x]) => { views[x].hidden = x !== k; });
+  K.seg(bar, items, items[0][0], k => { show(k); setTimeout(() => window.dispatchEvent(new Event('resize')), 30); });
+  show(items[0][0]);
+}
+
 /* ---------- 3.4.2 Nhập khẩu, xuất khẩu và nhập khẩu ròng (Việt Nam báo cáo) ---------- */
 function netImports(g) {
   const I = H.imports; if (!I?.world_tonnes) return;
@@ -219,12 +251,18 @@ function build(host) {
   K = window.SteelChina?.kit; H = window.STEEL_HRC; if (!K || !H || !window.Chart) return;
   host.dataset.built = '1';
   const root = K.el('div', 'cn-wrap hrc-wrap'); host.append(root);
-  // 04/12/2026 (người dùng yêu cầu): sơ đồ 'HRC được tiêu thụ ở đâu?' lên đầu tab, trước KPI; bỏ mục 3.5.
-  { const top = K.el('div', 'cn-grid'); usesMap(top); root.append(top); }
   kpis(root);
-  let g = K.section(root, 'hrc-31', '3.1', 'Cân đối cung cầu HRC'); vsaSales(g); hpgSales(g); K.drop(g);
-  g = K.section(root, 'hrc-33', '3.3', 'Giá HRC và cạnh tranh với hàng nhập khẩu'); priceChart(g); K.drop(g);
-  g = K.section(root, 'hrc-34', '3.4', 'Nhập khẩu HRC và dịch chuyển nguồn cung'); importCharts(g); netImports(g); mirrorChart(g); K.drop(g);
+  // 07/12/2026: Đầu vào → Sản xuất → Đầu ra. Sơ đồ ứng dụng HRC (usesMap) xuống cuối Đầu ra dưới dạng mục gọn.
+  let g = K.section(root, 'hrc-in', '01', 'Đầu vào');
+  { const c = K.el('div', 'card cn-card cn-wide'); c.dataset.blockId = 'th-hrc-in'; c.append(K.el('div', 'chart-title', 'Nguyên liệu: xem biểu đồ giá ở Toàn ngành'));
+    const a = K.el('a', 'th-link', '<small>Xem chart ở Toàn ngành</small><b>Giá quặng sắt, than luyện cốc (lò cao) →</b><span>Đầu vào của HRC; cùng biểu đồ với Thép xây dựng.</span>'); a.href = '?sub=all#mt2'; a.dataset.sub = 'all'; c.append(a); g.append(c); }
+  g = K.section(root, 'hrc-sx', '02', 'Sản xuất');
+  { const c = K.el('div', 'card cn-card cn-wide'); c.dataset.blockId = 'th-hrc-prod'; c.append(K.el('div', 'chart-title', 'Sản lượng HRC sản xuất'));
+    const n = K.el('div', 'pw-src cn-src', 'Chưa có chuỗi sản xuất HRC đủ kỳ theo toàn ngành. Công suất thiết kế, sản lượng bán và sản lượng sản xuất là các chỉ tiêu riêng; số bán hàng ở mục Đầu ra không phải sản lượng sản xuất.'); n.dataset.tidied = n.innerHTML; c.append(n); g.append(c); }
+  g = K.section(root, 'hrc-out', '03', 'Đầu ra');
+  vsaSales(g); hpgSales(g); priceChart(g); window.SteelExport?.hrcUs(g); importCluster(g); mirrorChart(g);
+  { const top = K.el('div', 'cn-grid'); usesMap(top); root.append(top); }
+  K.drop(g);
   // Hàng lẻ: card cuối chiếm cả hàng.
   root.querySelectorAll('.cn-grid').forEach(gr => { let run = 0; [...gr.children].forEach(c => { if (c.matches('.cn-wide')) { if (run % 2) c.previousElementSibling?.classList.add('cn-wide'); run = 0; } else run++; });
     if (run % 2) [...gr.children].reverse().find(c => c.matches('.cn-card'))?.classList.add('cn-wide'); });

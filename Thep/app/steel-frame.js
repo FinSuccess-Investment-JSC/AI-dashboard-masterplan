@@ -33,45 +33,44 @@ const LINK = (href, k, t, s) => ({link: [href, k, t, s]});
 /* 28/11/2026 chiều: goal = mục tiêu một câu dưới tiêu đề sub-tab; asof = [nhãn, khóa chuỗi STEEL_PUBLIC] → "Dữ liệu mới nhất" lấy quan sát
    mới nhất của các chuỗi vẽ trong sub-tab (giá theo ngày dd/mm/yyyy, số tháng Tm/yyyy), không lấy ngày build. Ô số spk-* do steel-dashboard.js điền. */
 const PICT = [
-  {k: 'all', t: 'Toàn ngành', goal: 'Nguyên liệu → sản xuất khu vực → xuất nhập khẩu: nhịp chung của cả ngành thép.', asof: [['giá', ['iron_ore_cny', 'coke', 'scrap']], ['số tháng', ['crude_cn', 'steel_export', 'steel_import']]],
-   kpis: ['spk-ore', 'spk-exp', 'spk-pe'], flow: [['in', 'Đầu vào', 'Quặng sắt, than cốc, thép phế'], ['out', 'Đầu ra', 'Xuất nhập khẩu sắt thép']], items: [
-    // 30/11/2026 (người dùng yêu cầu): bảng tăng trưởng so với cùng kỳ lên đầu sub-tab Toàn ngành.
-    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'th-q-heat', take: ['.fsv-heat']},
+  // 07/12/2026 (yêu cầu): bỏ heatmap "Tăng trưởng so với cùng kỳ" (.fsv-heat, th-q-heat) khỏi đầu Toàn ngành. Mỗi tab sản phẩm đi Đầu vào → Sản xuất → Đầu ra;
+  // mount = [module, hàm] dựng chart bằng bộ kit chung khi tab hiện (steel-vsa.js, steel-rebar.js, steel-export.js).
+  {k: 'all', t: 'Toàn ngành', goal: 'Nguyên liệu → sản lượng → bán hàng, xuất khẩu và kim ngạch xuất nhập khẩu của cả ngành thép.', asof: [['giá', ['iron_ore_cny', 'coke', 'scrap']], ['số tháng', ['steel_rolled', 'steel_export', 'steel_import']]],
+   kpis: ['spk-ore', 'spk-exp', 'spk-pe'], flow: [['in', 'Đầu vào', 'Quặng sắt, than luyện cốc, thép phế, phôi thép'], ['prod', 'Sản xuất', 'Thép cán, thép thanh và góc, sắt thép thô'], ['out', 'Đầu ra', 'Tiêu thụ, xuất khẩu theo nhóm sản phẩm; kim ngạch xuất nhập khẩu']], items: [
     {stage: 'in'},
-    {q: 'Giá quặng sắt, than cốc, thép phế đang đi hướng nào?', id: 'th-q-input', take: ['th-10']},
-    // 04/12/2026 (người dùng yêu cầu): bỏ 1.3 Trung Quốc sản xuất (th-11) và 1.4 Hòa Phát bán theo sản phẩm (th-15) khỏi Toàn ngành; thẻ nằm lại trong fold ẩn .of-rest.
+    {id: 'th-q-input', take: ['th-10'], mount: ['SteelRebar', 'inputs']},
+    {stage: 'prod'},
+    {id: 'th-q-prod', mount: ['SteelVSA', 'production']},
     {stage: 'out'},
-    {q: 'Cả nước tiêu thụ bao nhiêu thép, theo từng sản phẩm?', id: 'th-q-consume', take: ['th-19']},
-    {q: 'Xuất khẩu thép theo lượng, từng sản phẩm thay đổi thế nào?', id: 'th-q-export-vol', take: ['th-33']},
-    {q: 'Xuất khẩu và nhập khẩu sắt thép đang tăng hay giảm?', id: 'th-q-trade', take: ['th-30']},
-    // 04/12/2026: xuất khẩu sắt thép theo thị trường — app/steel-export.js dựng vào #th-xk-root khi tab con hiện.
-    {q: 'Xuất khẩu sắt thép đi những thị trường nào?', id: 'th-q-xkmkt', exp: true},
+    {id: 'th-q-vsa', mount: ['SteelVSA', 'consume']},
+    // 04/12/2026: xuất khẩu sắt thép theo thị trường, kim ngạch tháng gộp th-30 — app/steel-export.js dựng vào #th-xk-root khi tab con hiện.
+    {id: 'th-q-xkmkt', exp: true},
   ]},
   // 01/12/2026: bỏ câu 2.1 "Giá quặng sắt, than cốc, thép phế…" (th-16, trùng chart th-10 ở 1.2 Toàn ngành) cùng khâu Đầu vào;
   // th-16 nằm lại trong fold ẩn .of-rest (không xóa khỏi DOM). Sub-tab còn 2.1 Sản lượng · 2.2 Giá CB300.
   // 05/12/2026 (người dùng yêu cầu): 02 Thép xây dựng thành Industry Monitor thuần chart (app/steel-rebar.js dựng vào #th-rb-root khi tab con hiện).
   // th-13, th-20 cũ nằm lại trong fold ẩn .of-rest (không xóa); chart thay thế: th-rb-21 (sản lượng NSO), th-rb-27 (giá theo thương hiệu).
-  {k: 'rebar', t: 'Thép xây dựng', goal: 'Sản xuất, giá bán theo thương hiệu, nguyên liệu và nhu cầu xây dựng của thép xây dựng Việt Nam.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
-   flow: [], items: [
-    // 07/12/2026: tiêu thụ + xuất khẩu theo lượng (bảng Toàn ngành người dùng gửi), dưới Industry Monitor.
-    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu thép xây dựng?', id: 'th-q-rebar-vsa', take: ['th-34']},
-  ], rbmon: true},
+  {k: 'rebar', t: 'Thép xây dựng', goal: 'Đầu vào → sản xuất → đầu ra: sản lượng và bán hàng VSA, giá theo thương hiệu, nhu cầu xây dựng, thị phần.', asof: [['giá', ['rebar_hpg']], ['sản lượng', ['steel_rolled', 'steel_bar']]],
+   flow: [], items: [], rbmon: true},
   // 03/12/2026: HRC Market Monitor — người dùng bỏ spread lò cao; nội dung do app/steel-hrc.js dựng vào #th-hrc-root khi tab con hiện.
-  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [
-    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu HRC?', id: 'th-q-hrc-vsa', take: ['th-35']},
-  ], hrcmon: true},
-  {k: 'coat', t: 'Tôn mạ & ống', goal: 'Giá HRC đầu vào → sản lượng tôn mạ, ống → chênh tôn − HRC và xuất khẩu sang Mỹ.', asof: [['giá', ['hrc', 'galv_cn', 'ton_lanh']], ['XK Mỹ', ['us_imp_7210']]],
-   kpis: ['spk-ton', 'spk-coat', 'spk-us7210'], flow: [['in', 'Đầu vào', 'Giá HRC (nguyên liệu cán nguội, mạ)'], ['prod', 'Sản xuất', 'Sản lượng tôn mạ, ống thép'], ['out', 'Đầu ra', 'Tiêu thụ, xuất khẩu CRC · tôn mạ · ống; chênh tôn lạnh − HRC, xuất khẩu sang Mỹ']], items: [
+  {k: 'hrc', t: 'HRC (thép cán nóng)', goal: 'Cung cầu, giá, cạnh tranh nhập khẩu và nhu cầu hạ nguồn của thép cán nóng Việt Nam.', flow: [], items: [], hrcmon: true},
+  {k: 'coat', t: 'CRC, tôn mạ & ống', goal: 'Chọn CRC, tôn mạ hoặc ống thép: đầu vào (giá HRC) → sản xuất → đầu ra (tiêu thụ, xuất khẩu, giá bán).', asof: [['giá', ['hrc', 'galv_cn', 'ton_lanh']], ['XK Mỹ', ['us_imp_7210']]],
+   kpis: ['spk-ton', 'spk-coat', 'spk-us7210'], chooser: [['crc', 'CRC'], ['coat', 'Tôn mạ'], ['pipe', 'Ống thép']], chooserDefault: 'coat',
+   flow: [['in', 'Đầu vào', 'Giá HRC (nguyên liệu cán nguội, mạ, ống hàn)'], ['prod', 'Sản xuất', 'Sản lượng theo dòng sản phẩm'], ['out', 'Đầu ra', 'Tiêu thụ, xuất khẩu, giá bán và xuất khẩu sang Mỹ']], items: [
     {stage: 'in'},
-    {q: 'Giá HRC, thép mạ và tôn lạnh đang đi hướng nào?', id: 'th-q-flat', take: ['th-21']},
+    {open: ['hrc', 'HRC', 'Giá HRC, giá chào Hòa Phát và Formosa', 'HRC là đầu vào trực tiếp của cán nguội (CRC) và ống hàn; tôn mạ đi qua khâu cán nguội.'], prod: ['crc', 'coat', 'pipe']},
     {stage: 'prod'},
-    {q: 'Hòa Phát bán bao nhiêu tôn mạ, ống thép mỗi quý?', id: 'th-q-coat-vol', take: ['th-18']},
+    {note: 'Chưa có chuỗi sản xuất CRC đủ kỳ: bảng 5 nhóm chỉ có tiêu thụ và xuất khẩu; Hòa Phát không công bố CRC riêng.', prod: ['crc']},
+    {note: 'Chưa có chuỗi sản xuất tôn mạ toàn ngành đủ kỳ. Số bán của Hòa Phát (th-18) là số bán hàng của một doanh nghiệp, nằm ở Đầu ra.', prod: ['coat']},
+    {note: 'Chưa có chuỗi sản xuất ống thép đủ kỳ. Số bán của Hòa Phát (th-18) là số bán hàng của một doanh nghiệp, nằm ở Đầu ra; phạm vi ống hàn chưa tách riêng.', prod: ['pipe']},
     {stage: 'out'},
-    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu CRC?', id: 'th-q-crc-vsa', take: ['th-36']},
-    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu tôn mạ?', id: 'th-q-coat-vsa', take: ['th-37']},
-    {q: 'Cả nước tiêu thụ và xuất khẩu bao nhiêu ống thép?', id: 'th-q-pipe-vsa', take: ['th-38']},
-    {q: 'Chênh lệch tôn lạnh − HRC đang nới hay hẹp lại?', id: 'th-q-coat-sp', take: ['th-42']},
-    {q: 'Mỹ còn nhập bao nhiêu tôn mạ Việt Nam?', id: 'th-q-us', take: ['th-32']},
+    {id: 'th-q-crc-vsa', mount: ['SteelVSA', 'product', 'crc'], prod: ['crc']},
+    {id: 'th-q-coat-vsa', mount: ['SteelVSA', 'product', 'coat'], prod: ['coat']},
+    {id: 'th-q-pipe-vsa', mount: ['SteelVSA', 'product', 'pipe'], prod: ['pipe']},
+    {id: 'th-q-coat-hpg', take: ['th-18'], prod: ['coat', 'pipe']},
+    {id: 'th-q-flat', take: ['th-21'], prod: ['coat']},
+    {id: 'th-q-coat-sp', take: ['th-42'], prod: ['coat']},
+    {id: 'th-q-us', take: ['th-32'], prod: ['coat']},
   ]},
   // 03/12/2026: Thép Trung Quốc là tab con của Bức tranh ngành (người dùng chuyển từ tab lớn #mt15); app/steel-china.js dựng vào #th-cn-root khi tab con hiện.
   {k: 'china', t: 'Thép Trung Quốc', goal: 'Nguyên liệu → sản xuất → tồn kho → tiêu thụ → xuất nhập khẩu của thép Trung Quốc, và phần đi vào Việt Nam.', flow: [], items: [], china: true},
@@ -254,12 +253,16 @@ function buildTab(key) {
   [100, 600, 1500].forEach(t => setTimeout(() => { window.dispatchEvent(new Event('resize')); $$('.of-body canvas').forEach(c => { const ch = window.Chart?.getChart?.(c); if (ch && c.offsetParent) ch.resize(); }); }, t));
 }
 const TABS = {};
+const MOUNTS = [];  // {host, mod, fn, arg, sub}: chart dựng bằng module khi tab con hiện (07/12/2026)
+const mountsBuild = () => MOUNTS.forEach(m => { if (m.host.dataset.built || m.host.offsetParent === null) return; try { window[m.mod]?.[m.fn]?.(m.host, m.arg); } catch (err) { console.warn('steel-frame mount', m.mod, m.fn, err); } });
+const applyProd = p => p.querySelectorAll('[data-prod]').forEach(n => { if (n !== p) n.hidden = !n.dataset.prod.split(' ').includes(p.dataset.prod); });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 /* 28/11/2026 chiều: giao diện .pp-nav/.pp-head/.pp-kpis/.pp-panel/.pp-flow/.pp-stage/.th-link ở app/sector-frame.css (một bản cho mọi ngành).
    Ở đây chỉ còn lưới chart trong câu hỏi (.th-grid) và khoảng cuộn khi nhảy tới câu hỏi/khâu. */
 const PP_CSS = `.pp-panel,.pp-stage{scroll-margin-top:140px}
 .th-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.th-grid>*{min-width:0;margin:0!important}
-.th-grid>:only-child,.th-grid>.of-wide,.th-grid>.fsv-heat{grid-column:1/-1}
+.th-grid>:only-child,.th-grid>.of-wide,.th-grid>.th-mount{grid-column:1/-1}
+.pp-pane [data-prod][hidden]{display:none!important}.pp-chooser{margin:6px 0 4px;display:flex}.th-gapnote{margin:8px 0}
 html body .pp-pane>section.pp-kpis[style*="--pp-n"]{grid-template-columns:repeat(var(--pp-n),minmax(0,1fr))}
 @media (max-width:900px){.th-grid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){html body .pp-pane>section.pp-kpis[style*="--pp-n"]{grid-template-columns:repeat(2,minmax(0,1fr))}}`;
@@ -289,20 +292,30 @@ function buildPicture() {
     if (s.china) { const host = el('div', 'cn-root'); host.id = 'th-cn-root'; p.append(host); cnHostEl = host; }
     if (s.rbmon) { const host = el('div', 'cn-root rb-root'); host.id = 'th-rb-root'; p.append(host); rbHostEl = host; }
     if (s.hrcmon) { const host = el('div', 'cn-root hrc-root'); host.id = 'th-hrc-root'; p.append(host); hrcHostEl = host; }
-    let qn = 0;
+    if (s.chooser) {
+      const cur = new URL(location.href).searchParams.get('prod'), def = s.chooser.some(c => c[0] === cur) ? cur : s.chooserDefault;
+      const bar2 = el('div', 'cn-bar pp-chooser'), g2 = el('span', 'cn-seg'); g2.setAttribute('role', 'group'); g2.setAttribute('aria-label', 'Chọn sản phẩm'); bar2.append(g2); p.dataset.prod = def; p.append(bar2);
+      s.chooser.forEach(([k, t]) => { const bt = el('button', '', esc(t)); bt.type = 'button'; bt.dataset.k = k; bt.setAttribute('aria-pressed', String(k === def)); g2.append(bt); });
+      g2.addEventListener('click', e => { const bt = e.target.closest('button[data-k]'); if (!bt) return; p.dataset.prod = bt.dataset.k; [...g2.children].forEach(x => x.setAttribute('aria-pressed', String(x === bt)));
+        const u = new URL(location.href); u.searchParams.set('prod', bt.dataset.k); history.replaceState(null, '', u.pathname + u.search + u.hash);
+        applyProd(p); setTimeout(mountsBuild, 30); setTimeout(() => window.dispatchEvent(new Event('resize')), 80); });
+    }
     s.items.forEach(it => {
+      const tag = n => { if (it.prod) n.dataset.prod = it.prod.join(' '); return n; };
       if (it.raw) { const n = take(it.raw); if (n) p.append(n); return; }
-      if (it.exp) { const panel = el('section', 'pp-panel pp-q'); panel.id = it.id; qn++;
-        panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${i + 1}.${qn}</span><div><h3>${esc(it.q)}</h3></div></header>`;
+      if (it.exp) { const panel = el('section', 'pp-panel pp-q'); panel.id = it.id;
         const host = el('div', 'pp-main cn-root xk-root cl-wide-src'); host.id = 'th-xk-root'; panel.append(host); p.append(panel); xkHostEl = host; return; }
       if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `th-st-${s.k}-${f[0]}`; p.append(h); return; }
       if (it.link) { const [href, k, t, sub] = it.link; const a = el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sub)}</span>`); a.href = href; p.append(a); return; }
+      if (it.open) { const [sub, k, t, sb] = it.open; const a = tag(el('a', 'th-link', `<small>Xem chart ở ${esc(k)}</small><b>${esc(t)} →</b><span>${esc(sb)}</span>`)); a.href = '?sub=' + sub + '#mt2'; a.dataset.sub = sub; p.append(a); return; }
+      if (it.note) { const n = tag(el('div', 'pw-src cn-src th-gapnote', esc(it.note))); n.dataset.tidied = n.innerHTML; p.append(n); return; }
       const grid = el('div', 'pp-main th-grid'); (it.take || []).forEach(sel => { const n = take(sel); if (n) grid.append(n); });
+      if (it.mount) { const [mod, fn, arg] = it.mount; const host = el('div', 'cn-root cn-grid th-mount'); host.id = 'th-m-' + it.id; grid.append(host); MOUNTS.push({host, mod, fn, arg, sub: s.k}); }
       if (!grid.children.length) return;
-      const panel = el('section', 'pp-panel pp-q'); panel.id = it.id; qn++;
-      panel.innerHTML = `<header class="pp-ph"><span class="pp-num">${i + 1}.${qn}</span><div><h3>${esc(it.q)}</h3></div></header>`;
+      const panel = tag(el('section', 'pp-panel pp-q')); panel.id = it.id;
       panel.append(grid); p.append(panel);
     });
+    if (s.chooser) applyProd(p);
     nav.append(b); sec.append(p);
     b.addEventListener('click', () => open('mt2', s.k, true));
     b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + PICT.length) % PICT.length; nav.children[j].click(); nav.children[j].focus(); });
@@ -333,6 +346,7 @@ function open(key, sub, push) {
   if (key === 'mt2' && hit.s.k === 'hrc') setTimeout(hrcBuild, 30);
   if (key === 'mt2' && hit.s.k === 'rebar') setTimeout(rbBuild, 30);
   if (key === 'mt2' && hit.s.k === 'all') setTimeout(xkBuild, 30);
+  if (key === 'mt2') setTimeout(mountsBuild, 30);
 }
 // Dựng Tài chính ngành › 01 khi chỗ chứa đã hiện (đo đúng chiều rộng chart); mở thẳng ?sub=companies hoặc ?sub=valuation thì đợi tới khi bấm 01.
 let finHostEl = null;
@@ -401,6 +415,7 @@ function nav(finHost) {
     if (key === 'mt2') setTimeout(hrcBuild, 30);
     if (key === 'mt2') setTimeout(rbBuild, 30);
     if (key === 'mt2') setTimeout(xkBuild, 30);
+    if (key === 'mt2') setTimeout(mountsBuild, 30);
     if (hash) { const u = new URL(location.href); u.searchParams.delete('sub'); /* đổi tab lớn: bỏ sub của tab trước */ u.hash = key; history.replaceState(null, '', u.pathname + u.search + u.hash); }
     setTimeout(() => window.dispatchEvent(new Event('resize')), 30);
     return key;
@@ -421,6 +436,7 @@ function nav(finHost) {
   if (TABS[key]) { if (OLD[h0]) open(key, OLD[h0], true); else open(key, new URL(location.href).searchParams.get('sub')); }
   // Link trỏ vào thẻ đã dời: mở đúng tab lớn + sub-tab rồi cuộn tới.
   document.addEventListener('click', e => {
+    const lk = e.target.closest('a.th-link[data-sub]'); if (lk) { e.preventDefault(); select('mt2', true); open('mt2', lk.dataset.sub, true); window.scrollTo({top: 0, behavior: 'instant'}); return; }
     const a = e.target.closest('a[href^="#"]'); if (!a) return;
     const t = document.getElementById(a.getAttribute('href').slice(1)); if (!t || t.matches('.majorpane')) return;
     const pane = t.closest('.majorpane'), sub = t.closest('.of-pane');

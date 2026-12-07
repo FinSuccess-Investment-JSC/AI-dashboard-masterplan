@@ -45,6 +45,7 @@
 <script src="app/steel-rebar-inputs.js?v=9cda7e34d4d9" defer></script>
 <script src="app/steel-rebar.js?v=b2e0fbfd95cd" defer></script>
 <script src="app/steel-hrc.js?v=4e7f82b20f5b" defer></script>
+<script src="app/steel-vsa.js?v=20261207-vsa" defer></script>
 <script src="app/steel-export.js?v=90a7451a8e0b" defer></script>
 <script src="app/steel-frame.js?v=079249a170f7" defer></script>
 <script src="../data/steel-policy.js?v=528e5e7af74d" defer></script>
@@ -176,29 +177,8 @@
         <div class="chart-title">Sản lượng bán hàng Hòa Phát theo sản phẩm và nhập khẩu sắt thép cả nước</div><div class="chart-sub">triệu tấn theo quý · cột chồng · nhập khẩu tỷ USD cộng 3 tháng (trục chung)</div><div id="chHpgVol"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-hpg-vol"></table></div></details>
         <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số từ tin sản lượng của Hòa Phát (đã mở trang, <code>data/steel/evidence.json</code> th-15), làm tròn như tin gốc. Phôi thép Q1, Q2/2026 không công bố riêng: suy từ tổng bán hàng (3,0 và 3,5 triệu tấn) trừ HRC và thép xây dựng. Nhập khẩu là giá trị USD "sắt thép các loại" cả nước (Hải quan), không tách HRC.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-19" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Tiêu thụ thép toàn ngành theo sản phẩm</div><div class="chart-sub">triệu tấn theo quý · cột chồng · Q1/2023–Q3/2026</div><div id="chSteelConsume"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số từ bảng "Toàn ngành" do người dùng cung cấp ngày 07/12/2026 (ảnh bảng tính, chưa ghi nguồn gốc); tổng các sản phẩm khớp dòng Tổng của bảng ở cả 15 quý. Q4/2023 để trống: mọi sản phẩm lặp đúng số Q2/2023 nên chưa xác nhận được. CRC Q3/2026 là ô trống trong bảng gốc (không phải 0) nên tổng Q3/2026 chưa gồm CRC. Dòng HRC lệch số HRC ở th-17 ở Q3/2023, Q4/2025, Q1/2026, Q2/2026 và Q3/2026 (th-17 có bốn quý tính từ lũy kế, một quý xấp xỉ); hai biểu đồ chưa đối chiếu được với nhau.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-33" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Xuất khẩu thép toàn ngành theo sản phẩm</div><div class="chart-sub">triệu tấn theo quý · cột chồng · Q1/2023–Q3/2026</div><div id="chSteelExport"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Số từ bảng "Toàn ngành" do người dùng cung cấp ngày 07/12/2026 (ảnh bảng tính, chưa ghi nguồn gốc); bảng gốc không có dòng tổng xuất khẩu, tổng trên chart là tổng các sản phẩm có số. Q4/2023 để trống vì lặp đúng số Q2/2023. CRC Q3/2026 là ô trống (không phải 0). Đơn vị là tấn, khác số xuất khẩu theo giá trị USD của Hải quan ở th-30.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-34" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Thép xây dựng: tiêu thụ và xuất khẩu</div><div class="chart-sub">triệu tấn theo quý · Q1/2023–Q3/2026</div><div id="chVsaRebar"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bảng "Toàn ngành" do người dùng cung cấp 07/12/2026 (ảnh bảng tính, chưa ghi nguồn gốc). Q4/2023 để trống vì mọi sản phẩm lặp đúng số Q2/2023. Quan hệ giữa tiêu thụ và xuất khẩu (có gồm nhau hay không) bảng gốc không ghi; không cộng hoặc trừ hai chuỗi.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-35" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">HRC: tiêu thụ và xuất khẩu</div><div class="chart-sub">triệu tấn theo quý · Q1/2023–Q3/2026</div><div id="chVsaHrc"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bảng "Toàn ngành" do người dùng cung cấp 07/12/2026 (chưa ghi nguồn gốc). Dòng tiêu thụ HRC lệch th-17 ở Q3/2023, Q4/2025, Q1/2026, Q2/2026 và Q3/2026 (th-17 có bốn quý tính từ lũy kế, một quý xấp xỉ); chưa đối chiếu được. Q4/2023 để trống vì lặp đúng số Q2/2023.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-36" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">CRC (cán nguội): tiêu thụ và xuất khẩu</div><div class="chart-sub">triệu tấn theo quý · Q1/2023–Q3/2026</div><div id="chVsaCrc"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bảng "Toàn ngành" do người dùng cung cấp 07/12/2026 (chưa ghi nguồn gốc). CRC Q3/2026 là ô trống trong bảng gốc (không phải 0): kỳ cuối có số là Q2/2026. Q4/2023 để trống vì lặp đúng số Q2/2023.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-37" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Tôn mạ: tiêu thụ và xuất khẩu</div><div class="chart-sub">triệu tấn theo quý · Q1/2023–Q3/2026</div><div id="chVsaCoat"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bảng "Toàn ngành" do người dùng cung cấp 07/12/2026 (chưa ghi nguồn gốc). Q4/2023 để trống vì lặp đúng số Q2/2023.</div></details></div>
-    <div class="card" style="margin-top:14px" data-block-id="th-38" data-update-kind="document" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Ống thép: tiêu thụ và xuất khẩu</div><div class="chart-sub">triệu tấn theo quý · Q1/2023–Q3/2026</div><div id="chVsaPipe"></div>
-        <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Bảng "Toàn ngành" do người dùng cung cấp 07/12/2026 (chưa ghi nguồn gốc). Q4/2023 để trống vì lặp đúng số Q2/2023.</div></details></div>
     <h3 class="subhead">Xuất nhập khẩu</h3>
-    <div class="grid two"><div class="card" data-block-id="th-30" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+    <div class="grid two"><div class="card" data-block-id="th-30-old" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Xuất nhập khẩu sắt thép</div><div class="chart-sub">triệu USD · theo tháng</div><div id="chTrade"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-trade"></table></div></details></div></div>
     <div class="card" style="margin-top:14px" data-block-id="th-32" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
