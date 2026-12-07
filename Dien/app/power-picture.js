@@ -753,7 +753,9 @@ function build() {
       .then(() => { pane.innerHTML = ''; if (!window.PowerDemandDetail) throw new Error('script đã tải nhưng không khởi tạo được'); window.PowerDemandDetail.mount(pane); })
       .catch(fail);
   };
-  const sysSub = (() => {
+  // TẠM ẨN (07/12/2026 theo yêu cầu người dùng): sub-tab "Chi tiết cấu phần ngành điện" thiếu dữ liệu công bố (GWh theo nhóm khách hàng). Bật lại: đặt true và thêm lại 3 thẻ (data/electricity-consumption.js, app/power-demand-detail.js, app/power-demand-detail.css) vào Dien/index.html.
+  const SHOW_DEMAND_DETAIL = false;
+  const sysSub = !SHOW_DEMAND_DETAIL ? null : (() => {
     const sp = tabs.system, head = sp?.querySelector(':scope>.pp-head'); if (!sp || !head) return null;
     const rest = [...sp.children].filter(n => n !== head);
     const defs = [['all', 'Toàn hệ thống'], ['detail', 'Chi tiết cấu phần ngành điện']];
