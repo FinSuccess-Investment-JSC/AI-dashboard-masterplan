@@ -27,12 +27,18 @@
     // Nhóm điện gió & mặt trời: thanh chọn doanh nghiệp (Tất cả / CHP / REE / PGV) vừa chọn khối sản lượng vừa lọc bản đồ; giữ vị trí cuộn.
     const soBar = (w, w2, w3) => {
       const opts = [['all', 'Tất cả', null], ['CHP', 'CHP', [w]], ['REE', 'REE', [w2]], ['PGV', 'PGV', [w3]]], sb = el('div', 'pp-ctl pco-co pco-so-co'); sb.setAttribute('role', 'group'); sb.setAttribute('aria-label', 'Doanh nghiệp');
-      const pick = k => { const se = document.scrollingElement, t0 = sb.getBoundingClientRect().top; [w, w2, w3].forEach(x => { x.hidden = k !== 'all' && !opts.find(o => o[0] === k)[2].includes(x); });
+      const pick = (k, silent) => { const se = document.scrollingElement, t0 = sb.getBoundingClientRect().top; [w, w2, w3].forEach(x => { x.hidden = k !== 'all' && !opts.find(o => o[0] === k)[2].includes(x); });
         sb.innerHTML = '<span>Doanh nghiệp</span>'; opts.forEach(([c, t]) => { const b = el('button', '', esc(t)); b.type = 'button'; b.setAttribute('aria-pressed', String(c === k)); b.addEventListener('click', () => pick(c)); sb.append(b); });
-        const codes = k === 'all' ? null : [k]; (window.CorpCo = window.CorpCo || {}).solar = codes; window.dispatchEvent(new CustomEvent('corp-co', {detail: {group: 'solar', codes}}));
+        const codes = k === 'all' ? null : [k]; if (!silent) { (window.CorpCo = window.CorpCo || {}).solar = codes; window.dispatchEvent(new CustomEvent('corp-co', {detail: {group: 'solar', codes}})); }
         se.scrollTop += sb.getBoundingClientRect().top - t0; };
-      pick('all'); const head = solar.querySelector('.pco-head'); head ? head.after(sb) : solar.prepend(sb);
+      solar.__pick = pick; pick('all'); const head = solar.querySelector('.pco-head'); head ? head.after(sb) : solar.prepend(sb);
     };
+    // Chip doanh nghiệp trên bản đồ điều khiển ngược lại thanh chọn: nhiệt điện chỉ đổi khi bản đồ đang chọn đúng một doanh nghiệp có chart; gió & mặt trời chọn khối tương ứng, nhiều hơn một thì về "Tất cả".
+    if (!only) window.addEventListener('corp-co-ui', e => {
+      const g = e.detail?.group, codes0 = e.detail?.codes || [];
+      if (g === 'thermal' && codes0.length === 1 && codes.includes(codes0[0]) && codes0[0] !== code) { code = codes0[0]; metric = 'output'; picked = null; mkBar(); quiet = true; try { paint(); } finally { quiet = false; } }
+      if (g === 'solar' && solar.dataset.done && solar.__pick) { const k = codes0.length === 1 && ['CHP', 'REE', 'PGV'].includes(codes0[0]) ? codes0[0] : 'all'; solar.__pick(k, true); }
+    });
     const setGroup = g => { thermal.hidden = g !== 'thermal'; hydro.hidden = g !== 'hydro'; solar.hidden = g !== 'solar'; if (g === 'solar' && !solar.dataset.done) { solar.dataset.done = '1'; solar.append(el('div', 'pco-head', '<b>Điện gió và điện mặt trời</b><span>CHP (Cư Jút) và REE · số liệu vận hành lịch sử</span>')); const w = el('div'); solar.append(w); window.PowerChp?.mount(w, 'chp-cu-jut'); const w2 = el('div', 'pco-ree'); w2.style.marginTop = '22px'; solar.append(w2); window.PowerRee?.mountRenew(w2); const w3 = el('div', 'pco-sol-thermal'); w3.style.marginTop = '22px'; solar.append(w3); mount(w3, 'solar'); soBar(w, w2, w3); } group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === g))); if (g === 'hydro') window.PowerHydroMonitor?.mount(hydro); { const pane = {thermal, hydro, solar}[g], mk = window.CorpMapGroups?.[g]; if (mk && pane && !pane.dataset.cm) { pane.dataset.cm = '1'; const h = el('div', 'cm-host'); pane.prepend(h); if (g === 'thermal') pane.prepend(bar); if (g === 'solar') { const sb = solar.querySelector('.pco-so-co'); if (sb) pane.prepend(sb); } try { mk(h); } catch (e) { console.error('[corp-map]', g, e); } } } window.dispatchEvent(new Event('resize')); };  /* bản đồ nhà máy (corp-map.js): mỗi nhóm đăng ký window.CorpMapGroups[nhóm] */
     [['thermal', 'Nhiệt điện'], ['hydro', 'Thủy điện'], ['solar', 'Điện gió & mặt trời']].forEach(([g, tx]) => { const b = el('button', '', tx); b.type = 'button'; b.dataset.g = g; b.setAttribute('aria-pressed', String(g === 'thermal')); b.addEventListener('click', () => setGroup(g)); group.append(b); });
     if (only) { pane.append(bar, body); } else { pane.append(group, thermal, hydro, solar); thermal.append(bar, body); }
@@ -40,10 +46,11 @@
     const mkBar = () => { bar.hidden = codes.length < 2; bar.innerHTML = '<span>Doanh nghiệp</span>'; codes.forEach(c => { const b = el('button', '', esc(c)); b.type = 'button'; b.setAttribute('aria-pressed', String(c === code)); b.addEventListener('click', () => { code = c; metric = 'output'; picked = null; mkBar(); paint(); }); bar.append(b); }); };
 
     // Chọn doanh nghiệp dựng lại cả khối chart nên trang bị co lại rồi nhảy lên đầu: giữ chiều cao tối thiểu và neo vị trí khối `body` trong khung nhìn.
+    let quiet = false;  // đang đồng bộ từ chip của bản đồ: không đẩy ngược lại bản đồ
     function paint() {
       const se = document.scrollingElement, t0 = body.getBoundingClientRect().top; body.style.minHeight = body.offsetHeight + 'px';
       try { paintInner(); } finally { se.scrollTop += body.getBoundingClientRect().top - t0; requestAnimationFrame(() => { body.style.minHeight = ''; }); }
-      if (!only) { (window.CorpCo = window.CorpCo || {}).thermal = [code]; window.dispatchEvent(new CustomEvent('corp-co', {detail: {group: 'thermal', codes: [code]}})); }  // bản đồ theo doanh nghiệp đang chọn
+      if (!only && !quiet) { (window.CorpCo = window.CorpCo || {}).thermal = [code]; window.dispatchEvent(new CustomEvent('corp-co', {detail: {group: 'thermal', codes: [code]}})); }  // bản đồ theo doanh nghiệp đang chọn
     }
     function paintInner() {
       const co0 = D.companies[code], co = {...co0, plants: co0.plants.filter(kindOk)};  // nhóm nhiệt điện: phần thủy điện (Buôn Kuốp, VSH…) chuyển sang nhóm Thủy điện

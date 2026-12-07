@@ -63,7 +63,7 @@
     [[16.45, 112.05, 'QĐ. Hoàng Sa (Việt Nam)'], [9.6, 114.3, 'QĐ. Trường Sa (Việt Nam)']].forEach(([la, lo, t]) => L.marker([la, lo], {interactive: false, icon: L.divIcon({className: 'cm-isl', html: esc(t), iconSize: null})}).addTo(map));
     const layer = L.layerGroup().addTo(map);
     const group = host.closest('.pco-thermal') ? 'thermal' : host.closest('.pco-hydro') ? 'hydro' : 'solar';
-    const api = {map, L, host, setCompanies: codes => { S.co = new Set(codes && codes.length ? codes : companies.map(c => c.code)); host.querySelectorAll('.cm-co button').forEach(b => b.setAttribute('aria-pressed', String(S.co.has(b.dataset.c)))); draw(); },
+    const api = {map, L, host, setCompanies: codes => { S.co = new Set(codes && codes.length ? codes : companies.map(c => c.code)); host.querySelectorAll('.cm-co button[data-c]').forEach(b => b.setAttribute('aria-pressed', String(S.co.has(b.dataset.c)))); draw(); },
       redraw: () => draw(), select: id => { const p = plants.find(x => x.id === id); if (p?.__m) { map.setView([p.lat, p.lon], Math.max(map.getZoom(), 8)); p.__m.openPopup(); } }};
 
     // lớp phụ do nhóm cung cấp (sông, đường ống, vùng...)
@@ -75,11 +75,14 @@
     lyBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const x = extra.find(y => y.key === b.dataset.k); S.layers[x.key] = !S.layers[x.key]; b.setAttribute('aria-pressed', S.layers[x.key]); S.layers[x.key] ? x.layer.addTo(map) : map.removeLayer(x.layer); });
 
     const coBox = host.querySelector('.cm-co'), stBox = host.querySelector('.cm-st');
-    coBox.innerHTML = '<span>Doanh nghiệp</span>' + companies.map(c => `<button type="button" data-c="${esc(c.code)}" aria-pressed="true" style="--c:${esc(c.color)}"><i></i>${esc(c.code)}</button>`).join('');
-    coBox.hidden = companies.length < 2 || group === 'thermal';  // nhóm nhiệt điện: thanh chọn doanh nghiệp phía trên điều khiển cả bản đồ và chart
+    coBox.innerHTML = '<span>Doanh nghiệp</span><button type="button" class="cm-act" data-act="all">Chọn tất cả</button><button type="button" class="cm-act" data-act="none">Bỏ chọn tất cả</button>' + companies.map(c => `<button type="button" data-c="${esc(c.code)}" aria-pressed="true" style="--c:${esc(c.color)}"><i></i>${esc(c.code)}</button>`).join('');
+    coBox.hidden = companies.length < 2;  // cả 3 nhóm đều có chip doanh nghiệp kèm Chọn/Bỏ chọn tất cả; thanh chọn phía trên (nhiệt điện, gió & mặt trời) và Monitor (thủy điện) đặt lại lựa chọn này
     stBox.innerHTML = '<span>Trạng thái</span>' + ['op', 'con', 'plan'].filter(s => plants.some(p => p.status === s)).map(s => `<button type="button" data-s="${s}" aria-pressed="${S.st.has(s)}">${ST[s]}</button>`).join('');
     stBox.hidden = stBox.querySelectorAll('button').length < 2;
-    coBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = b.dataset.c; S.co.has(c) ? S.co.delete(c) : S.co.add(c); b.setAttribute('aria-pressed', S.co.has(c)); draw(); });
+    const notify = () => window.dispatchEvent(new CustomEvent('corp-co-ui', {detail: {group, codes: [...S.co]}}));  // chỉ khi người dùng bấm chip trên bản đồ; chart bên dưới nghe để đồng bộ hai chiều
+    coBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.act) { S.co = new Set(b.dataset.act === 'all' ? companies.map(x => x.code) : []); coBox.querySelectorAll('button[data-c]').forEach(x => x.setAttribute('aria-pressed', String(S.co.has(x.dataset.c)))); draw(); notify(); return; }  // chọn/bỏ chọn tất cả để xem từng doanh nghiệp
+      const c = b.dataset.c; S.co.has(c) ? S.co.delete(c) : S.co.add(c); b.setAttribute('aria-pressed', S.co.has(c)); draw(); notify(); });
     stBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset.s; S.st.has(s) ? S.st.delete(s) : S.st.add(s); b.setAttribute('aria-pressed', S.st.has(s)); draw(); });
 
     const popup = p => `<div class="cm-pop"><b>${esc(p.name)}</b><div class="cm-pop-sub">${esc(cname[p.company] || p.company || '')} · ${ST[p.status] || 'N/A'}${p.type ? ' · ' + esc(p.type) : ''}</div>
@@ -117,7 +120,7 @@
   const css = `.cm-card{margin:0 0 14px}.cm-loading{padding:40px 0;text-align:center;color:var(--muted,#7a8399);font-size:13px}
 .cm-ctl{display:flex;flex-direction:column;gap:6px;margin:6px 0 10px}.cm-seg{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}.cm-seg>span{font:700 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#7a8399);margin-right:4px}
 .cm-seg button{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);border-radius:999px;padding:3px 10px;font:600 12px Inter,sans-serif;cursor:pointer}
-.cm-seg button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}.cm-co button i{width:9px;height:9px;border-radius:50%;background:var(--c);border:1.5px solid #fff}
+.cm-seg button[aria-pressed=true]{background:#2938A8;border-color:#2938A8;color:#fff}.cm-seg button.cm-act{background:transparent;color:#2938A8;border-style:dashed}.cm-seg button.cm-act:hover{background:rgba(41,56,168,.08)}.cm-co button i{width:9px;height:9px;border-radius:50%;background:var(--c);border:1.5px solid #fff}
 .cm-wrap{position:relative;border:1px solid var(--line,#e3e7f0);border-radius:12px;overflow:hidden;background:#f7f8fb}.cm-map{width:100%;background:#f7f8fb}
 .cm-legend{position:absolute;right:10px;top:10px;z-index:500;background:rgba(255,255,255,.94);border:1px solid var(--line,#e3e7f0);border-radius:10px;padding:8px 10px;font:500 11px Inter,sans-serif;color:var(--ink2,#3b4256);max-width:210px;max-height:calc(100% - 20px);overflow:auto}
 .cm-legend>div{display:flex;align-items:center;gap:6px;margin:2px 0}.cm-legend i{display:inline-block;width:10px;height:10px;border-radius:50%}.cm-lg-t{font:700 10px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#7a8399);margin:6px 0 2px!important}
