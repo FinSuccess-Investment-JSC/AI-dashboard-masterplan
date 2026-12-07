@@ -285,12 +285,22 @@
 
   function destroy() { charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã hủy */ } }); charts = []; }
   // Bấm chip dựng lại cả khối nên trang co lại rồi nhảy lên đầu: giữ chiều cao tối thiểu và neo vị trí khối host trong khung nhìn.
+  let quiet = false;  // đang đồng bộ từ chip của bản đồ: không đẩy ngược lại bản đồ
   function paint() {
     const se = document.scrollingElement, t0 = host.getBoundingClientRect().top; host.style.minHeight = host.offsetHeight + 'px';
     try { paintInner(); } finally { se.scrollTop += host.getBoundingClientRect().top - t0; requestAnimationFrame(() => { host.style.minHeight = ''; }); }
     const cos = grpCos(st.grp), main = cos.filter(c => !c.overlap), all = main.every(c => st.co.has(c.code)) && !cos.some(c => c.overlap && st.co.has(c.code)), codes = all ? null : [...st.co];
+    if (quiet) return;
     (window.CorpCo = window.CorpCo || {}).hydro = codes; window.dispatchEvent(new CustomEvent('corp-co', {detail: {group: 'hydro', codes}}));  // bản đồ theo doanh nghiệp đang chọn (null = tất cả)
   }
+  // Chip doanh nghiệp trên bản đồ (corp-map.js) điều khiển ngược lại Monitor: chỉ lấy các mã có trong nhóm dữ liệu đang xem; không có mã nào thì giữ nguyên.
+  window.addEventListener('corp-co-ui', e => {
+    if (!host || e.detail?.group !== 'hydro') return;
+    const have = new Set(grpCos(st.grp).map(c => c.code)), codes = e.detail.codes.filter(c => have.has(c));
+    if (!codes.length || (codes.length === st.co.size && codes.every(c => st.co.has(c)))) return;
+    st.co = new Set(codes); st.off.clear(); st.off.add('pow-nam-non'); if (!(st.co.size === 1 && st.co.has('PGV'))) st.off.add('pgv-lienket');
+    quiet = true; try { paint(); } finally { quiet = false; }
+  });
   function paintInner() {
     destroy(); host.innerHTML = '';
     const cos = grpCos(st.grp), bar = el('div', 'phm-filter');

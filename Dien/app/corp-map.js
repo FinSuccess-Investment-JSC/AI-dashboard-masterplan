@@ -79,9 +79,10 @@
     coBox.hidden = companies.length < 2;  // cả 3 nhóm đều có chip doanh nghiệp kèm Chọn/Bỏ chọn tất cả; thanh chọn phía trên (nhiệt điện, gió & mặt trời) và Monitor (thủy điện) đặt lại lựa chọn này
     stBox.innerHTML = '<span>Trạng thái</span>' + ['op', 'con', 'plan'].filter(s => plants.some(p => p.status === s)).map(s => `<button type="button" data-s="${s}" aria-pressed="${S.st.has(s)}">${ST[s]}</button>`).join('');
     stBox.hidden = stBox.querySelectorAll('button').length < 2;
+    const notify = () => window.dispatchEvent(new CustomEvent('corp-co-ui', {detail: {group, codes: [...S.co]}}));  // chỉ khi người dùng bấm chip trên bản đồ; chart bên dưới nghe để đồng bộ hai chiều
     coBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.act) { S.co = new Set(b.dataset.act === 'all' ? companies.map(x => x.code) : []); coBox.querySelectorAll('button[data-c]').forEach(x => x.setAttribute('aria-pressed', String(S.co.has(x.dataset.c)))); draw(); return; }  // chọn/bỏ chọn tất cả để xem từng doanh nghiệp
-      const c = b.dataset.c; S.co.has(c) ? S.co.delete(c) : S.co.add(c); b.setAttribute('aria-pressed', S.co.has(c)); draw(); });
+      if (b.dataset.act) { S.co = new Set(b.dataset.act === 'all' ? companies.map(x => x.code) : []); coBox.querySelectorAll('button[data-c]').forEach(x => x.setAttribute('aria-pressed', String(S.co.has(x.dataset.c)))); draw(); notify(); return; }  // chọn/bỏ chọn tất cả để xem từng doanh nghiệp
+      const c = b.dataset.c; S.co.has(c) ? S.co.delete(c) : S.co.add(c); b.setAttribute('aria-pressed', S.co.has(c)); draw(); notify(); });
     stBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset.s; S.st.has(s) ? S.st.delete(s) : S.st.add(s); b.setAttribute('aria-pressed', S.st.has(s)); draw(); });
 
     const popup = p => `<div class="cm-pop"><b>${esc(p.name)}</b><div class="cm-pop-sub">${esc(cname[p.company] || p.company || '')} · ${ST[p.status] || 'N/A'}${p.type ? ' · ' + esc(p.type) : ''}</div>
