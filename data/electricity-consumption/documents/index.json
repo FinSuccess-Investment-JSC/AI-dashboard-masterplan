@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "documents": {
+    "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-10-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-11-nam-2026-60-142-510184",
+      "title": "Tình hình hoạt động tháng 10 năm 2026; mục tiêu, nhiệm vụ công tác tháng 11 năm 2026",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-07T10:29:17+07:00",
+      "sha256": "15c0d5965b5842f054e480751714580c70505c0eb91a6718c1bf96e2b75abe43",
+      "bytes": 89959,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-11-03",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-9-nam-2026-nhiem-vu-trong-tam-3-thang-cuoi-nam-2026-60-142-509877",
+      "title": "Tình hình hoạt động tháng 9 năm 2026; nhiệm vụ trọng tâm 3 tháng cuối năm 2026",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-07T10:29:18+07:00",
+      "sha256": "9a377afe9b95b9998f7f45b2e68d7ac377e429f4a0315540307e47549f286713",
+      "bytes": 89892,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-10-06",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-8-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-9-nam-2026-60-142-509601": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Tinh-hinh-hoat-dong-thang-8-nam-2026-muc-tieu-nhiem-vu-cong-tac-thang-9-nam-2026-60-142-509601",
+      "title": "Tình hình hoạt động tháng 8 năm 2026; mục tiêu, nhiệm vụ công tác tháng 9 năm 2026",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-07T10:29:20+07:00",
+      "sha256": "abde45dcfcf33d267652807b2301b0e01fcb2b3463d62df5219c3a7b1820ad04",
+      "bytes": 91077,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-09-15",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Cong-bo-chi-phi-san-xuat-kinh-doanh-dien-cua-Tap-doan-Dien-luc-Viet-Nam-nam-2025-60-142-510040": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Cong-bo-chi-phi-san-xuat-kinh-doanh-dien-cua-Tap-doan-Dien-luc-Viet-Nam-nam-2025-60-142-510040",
+      "title": "Công bố chi phí sản xuất kinh doanh điện của Tập đoàn Điện lực Việt Nam năm 2025",
+      "status": "extracted",
+      "fetched_at": "2026-12-07T10:29:21+07:00",
+      "sha256": "e546dc2148874c9fa0b692fe75e8aad439d8ae431fa79e2b0acfd5f1cf8d5637",
+      "bytes": 79402,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-09-08",
+      "source_key": "evn_news",
+      "text_file": "text/e546dc2148874c9f.txt",
+      "n_records": 1,
+      "notes": [
+        "EVN năm 2025 (kỳ lấy từ câu): 287.51 tỷ kWh"
+      ]
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-giai-phap-dap-ung-nhu-cau-dien-tang-cao-nam-2027-60-3557-510309": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/EVNNPC-chu-dong-giai-phap-dap-ung-nhu-cau-dien-tang-cao-nam-2027-60-3557-510309",
+      "title": "EVNNPC chủ động giải pháp đáp ứng nhu cầu điện tăng cao năm 2027",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-07T10:29:22+07:00",
+      "sha256": "23269779d0313e382b9b304c41d84d73510d7dc2574f1d2a1bf6ae4294106324",
+      "bytes": 85455,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-11-17",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Nha-may-Thuy-dien-Thac-Mo-hoan-thanh-ke-hoach-san-luong-dien-nam-2026-truoc-40-ngay-60-14-510408": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Nha-may-Thuy-dien-Thac-Mo-hoan-thanh-ke-hoach-san-luong-dien-nam-2026-truoc-40-ngay-60-14-510408",
+      "title": "Nhà máy Thủy điện Thác Mơ hoàn thành kế hoạch sản lượng điện năm 2026 trước 40 ngày",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-07T10:29:23+07:00",
+      "sha256": "76047108502c649270383e2445def82d1f652f8166188cc30a6364a2b636931e",
+      "bytes": 79065,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-11-23",
+      "source_key": "evn_news"
+    },
+    "https://www.evn.com.vn/d/vi-VN/news/Cong-ty-Thuy-dien-Dong-Nai-hoan-thanh-san-luong-dien-nam-2026-60-14-510315": {
+      "url": "https://www.evn.com.vn/d/vi-VN/news/Cong-ty-Thuy-dien-Dong-Nai-hoan-thanh-san-luong-dien-nam-2026-60-14-510315",
+      "title": "Công ty Thủy điện Đồng Nai hoàn thành sản lượng điện năm 2026",
+      "status": "irrelevant",
+      "fetched_at": "2026-12-07T10:29:24+07:00",
+      "sha256": "5a59fd4210e640a557928255d26ef998b92254e38dc89ac523a8ff241904e4aa",
+      "bytes": 78737,
+      "content_type": "text/html; charset=utf-8",
+      "publication_date": "2026-11-14",
+      "source_key": "evn_news"
+    }
+  },
+  "updated_at": "2026-12-07T10:29:25+07:00"
+}

@@ -739,6 +739,31 @@ function build() {
     return pick;
   })();
 
+  // 01 Toàn hệ thống tách 2 sub-tab (07/12/2026 theo yêu cầu người dùng): 1 "Toàn hệ thống" giữ nguyên toàn bộ nội dung cũ, 2 "Chi tiết cấu phần ngành điện" (Nhu cầu sử dụng điện, power-demand-detail.js, dựng khi mở lần đầu).
+  const sysSub = (() => {
+    const sp = tabs.system, head = sp?.querySelector(':scope>.pp-head'); if (!sp || !head) return null;
+    const rest = [...sp.children].filter(n => n !== head);
+    const defs = [['all', 'Toàn hệ thống'], ['detail', 'Chi tiết cấu phần ngành điện']];
+    const bar = el('div', 'supply-tabs pane-subtabs pp-gas-subtabs pp-sys-subtabs'); bar.setAttribute('role', 'tablist'); bar.setAttribute('aria-label', 'Toàn hệ thống');
+    const bt = [], pn = defs.map(([k, label]) => {
+      const b = el('button', 'tabbtn', esc(label)); b.type = 'button'; b.id = 'mt2-pp-system-sub-' + k + '-tab'; b.setAttribute('role', 'tab'); bar.append(b); bt.push(b);
+      const p = el('div', 'pane-subpane pp-gas-subpane pp-sys-subpane'); p.id = 'mt2-pp-system-sub-' + k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id); b.setAttribute('aria-controls', p.id); p.hidden = true; return p;
+    });
+    rest.forEach(n => pn[0].append(n)); head.after(bar); bar.after(pn[0]); pn[0].after(pn[1]);
+    let on = -1;
+    const pick = (i, push) => {
+      if (i === on) return; on = i;
+      const y0 = bar.getBoundingClientRect().top;  // giữ nguyên vị trí cuộn: thanh sub-tab đứng yên trên màn hình khi đổi nội dung
+      pn.forEach((p, k) => { p.hidden = k !== i; bt[k].setAttribute('aria-selected', String(k === i)); bt[k].tabIndex = k === i ? 0 : -1; bt[k].classList.toggle('active', k === i); });
+      if (i === 1 && !pn[1].dataset.mounted) { pn[1].dataset.mounted = '1'; try { window.PowerDemandDetail ? window.PowerDemandDetail.mount(pn[1]) : pn[1].append(el('p', 'research-caption', 'Chưa tải được khối nhu cầu sử dụng điện.')); } catch (e) { document.documentElement.dataset.ppError = (document.documentElement.dataset.ppError || '') + 'demand-detail:' + e.message + ';'; } }
+      if (push) { const u = new URL(location.href); if (i === 1) u.searchParams.set('sys', 'detail'); else u.searchParams.delete('sys'); history.replaceState(history.state, '', u.pathname + u.search + (location.hash || '#mt2')); }
+      const dy = bar.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollTo({top: window.scrollY + dy, behavior: 'instant'});
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 30); refit(pn[i]);
+    };
+    bt.forEach((b, i) => { b.addEventListener('click', () => pick(i, true)); b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + bt.length) % bt.length; bt[n].click(); bt[n].focus(); }); });
+    return pick;
+  })();
+
   // Điều hướng: chọn sub-tab, URL ?section=…#mt2, Back/Forward.
   const keys = SECTIONS.map(s => s[0]), done = new Set();
   const btns = [...nav.children];
@@ -748,6 +773,7 @@ function build() {
     if (!keys.includes(key)) key = 'system';
     keys.forEach((k, i) => { const on = k === key; tabs[k].hidden = !on; btns[i].setAttribute('aria-selected', String(on)); btns[i].tabIndex = on ? 0 : -1; btns[i].classList.toggle('active', on); });
     if (!done.has(key)) { done.add(key); [key, ...Object.keys(RMAP).filter(k => RMAP[k] === key)].forEach(rk => renders[rk].forEach(f => { try { f(); } catch (e) { document.documentElement.dataset.ppError = (document.documentElement.dataset.ppError || '') + rk + ':' + e.message + ';'; } })); }
+    if (key === 'system' && sysSub) sysSub(new URL(location.href).searchParams.get('sys') === 'detail' ? 1 : 0, false);
     if (key === 'gas' && gasSub) gasSub(new URL(location.href).searchParams.get('gas') === 'supply' ? 1 : 0, false);
     const u = new URL(location.href);
     if (push && u.searchParams.get('section') !== key) { u.searchParams.set('section', key); history.pushState({ppSection: key}, '', u.pathname + u.search + (location.hash || '#mt2')); }

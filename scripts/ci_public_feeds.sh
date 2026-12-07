@@ -115,3 +115,5 @@ python scripts/fetch_portwatch_chokepoints.py || echo "::warning::fetch_portwatc
 python scripts/fetch_geo_ports.py || true   # Geo Energy Monitor (06/12/2026): cảng xuất khẩu vùng Vịnh + cảng bypass → data/geo-ports.js
 python scripts/fetch_geo_flows.py || echo "::warning::fetch_geo_flows lỗi, giữ dữ liệu cũ"   # 06/12/2026: Dầu khí › Dòng chảy thương mại: WTO/AXSMarine Hormuz index theo ngày + EIA chokepoints (năm/1H25); ghi data/geo-flows.js, lỗi nguồn nào giữ raw cũ nguồn đó
 python scripts/build_geo_market.py || echo "::warning::build_geo_market lỗi, giữ data/geo-market.js + geo-security.js cũ"   # 06/12/2026: Dầu khí › Dòng chảy thương mại: giá năng lượng + cước (dùng lại daily-data/shipping + Pink Sheet, Yahoo BZ/TTF) và an ninh hàng hải (UKMTO/JMIC bị chặn; thử NGA ASAM mỗi lần); đặt SAU fetch_pinksheet/build_sector_public/fetch_shipping_daily
+# Nhu cầu sử dụng điện (07/12/2026): adapter evn.com.vn (bài mới) + dựng lại electricity_consumption từ data/electricity-consumption/raw/ → timeseries/coverage/revisions/QC + data/electricity-consumption.js; lỗi nguồn giữ nguyên dữ liệu cũ
+python scripts/electricity_consumption/build.py || true
