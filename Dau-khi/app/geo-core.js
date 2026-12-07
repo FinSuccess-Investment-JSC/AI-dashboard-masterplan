@@ -11,14 +11,12 @@ if (window.GeoFlows) return;
 
 /* ---------- hằng số ---------- */
 const SUBS = [
-  ['s1', 'Tổng quan toàn cầu'], ['s2', 'Eo biển & Tuyến vận tải'], ['s3', 'Dòng dầu thô & LNG'],
-  ['s4', 'Cảng xuất khẩu & Tuyến thay thế'], ['s5', 'An ninh hàng hải'], ['s6', 'Giá năng lượng & Cước vận tải']];
+  ['s1', 'Tổng quan toàn cầu'], ['s2', 'Eo biển & Tuyến vận tải'],
+  ['s4', 'Cảng xuất khẩu & Tuyến thay thế'], ['s6', 'Giá năng lượng & Cước vận tải']];   // 07/12/2026 (người dùng): bỏ sub-tab s3 Dòng dầu thô & LNG (câu LNG Hormuz chuyển sang s2) và s5 An ninh hàng hải
 const SUB_DESC = {
   s1: 'Dầu thô, LNG và sản phẩm dầu đi qua những điểm nghẽn nào; mức độ tập trung và rủi ro toàn cầu.',
   s2: 'Lượt tàu và dòng vận chuyển qua từng eo biển, so với mức cơ sở các năm trước.',
-  s3: 'Dòng dầu thô và LNG theo tuyến, nước xuất khẩu và nước nhập khẩu.',
   s4: 'Cảng xuất khẩu, công suất đường ống và các tuyến thay thế khi eo biển bị gián đoạn.',
-  s5: 'Sự cố, rủi ro an ninh hàng hải và khu vực chịu ảnh hưởng.',
   s6: 'Giá dầu, khí, LNG và cước tàu dầu trong cùng khung thời gian với dòng vận chuyển.'};
 const RANGES = ['7D', '30D', '90D', '180D', 'YTD', '1Y', '3Y', '5Y', 'All'];
 const FREQS = [['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng'], ['Q', 'Quý'], ['Y', 'Năm']];

@@ -29,9 +29,10 @@ const uidOf = (() => { const w = new WeakMap(); let n = 0; return o => { let v =
 const boot = () => {
   if (!window.GeoFlows) return setTimeout(boot, 50);
   window.GeoFlows.register('s3', build);
+  window.GeoFlows.embed = Object.assign(window.GeoFlows.embed || {}, {s3: (root, ctx, n) => build(root, ctx, n)});
 };
 
-function build(root, ctx) {
+function build(root, ctx, embed) {   // embed = số câu hỏi (vd '2.5'): chỉ dựng câu 'Dòng LNG qua Hormuz so với dầu thô' vào thân sub-tab chủ (07/12/2026, người dùng chuyển từ sub-tab 3 sang Eo biển & Tuyến vận tải)
   const {util, ui, charts, colors} = ctx, F = () => ctx.data.flows, st = ctx.state;
   const {el, esc} = ui, {isNum, fmt} = util, num = fmt.num, dmy = util.fmtDate;
   const live = [], lazyItems = [], lz = lazyHost();      // live: chart cần cập nhật khi đổi bộ lọc; chart dựng lazy khi tới gần viewport
@@ -46,7 +47,7 @@ function build(root, ctx) {
   const missing = msg => wrap(ui.note(msg), 12);
   const flows = F();
   if (!flows) { ctx.ui.filterBar({}); missing('chưa nạp data/geo-flows.js (WTO, EIA).'); return; }
-  ui.filterBar({});
+  if (!embed) ui.filterBar({});
 
   const ESTATE = {source_estimated: 'estimate', observed: 'live', official: 'official', derived: 'proxy', provisional: 'proxy'};
   function foot(c, o) {
@@ -93,13 +94,15 @@ function build(root, ctx) {
     tiles.push({k, v: num(l[1], 1), unit: 'chỉ số', s: `${dmy(s.dates[l[0]])} · MA7 ${isNum(m7) ? num(m7, 1) : '—'}${dd != null ? ` (${util.signed(dd, 1)}% so với TB 2025)` : ''}${s.last_nonzero_date && s.last_nonzero_date < s.dates[l[0]] ? ` · nguồn ghi 0 sau ${dmy(s.last_nonzero_date)}` : ''}`, target: `[data-chart-id="${id}"]`}); });
   if (ep0.length) { const p = ep0.at(-1), h = p.chokepoints.hormuz; if (h && isNum(h.total)) tiles.push({k: 'Hormuz · dầu thô + sản phẩm (EIA)', v: num(h.total, 1), unit: 'mb/d', s: `Kỳ ${esc(p.label)}` + (isNum(h.crude) && isNum(h.products) ? ` · thô ${num(h.crude, 1)} + sản phẩm ${num(h.products, 1)}` : ''), target: '[data-chart-id="3-6-petroleum-chokepoint-flows"]'}); }
   if (lp0.length) { const p = lp0.at(-1), v = p.chokepoints.hormuz; if (isNum(v)) tiles.push({k: 'Hormuz · LNG (EIA)', v: num(v, 1), unit: 'Bcf/d', s: `Kỳ ${esc(p.label)}`, target: '[data-chart-id="3-8-lng-chokepoint-exposure"]'}); }
-  if (tiles.length) root.append(ui.recap(tiles));
+  if (tiles.length && !embed) root.append(ui.recap(tiles));
 
   const Q = [];
   const ask = (n, t) => (Q.push(cur = ui.question(n, t)), cur);
-  ask('3.1', 'Dòng dầu thô qua Hormuz đang ở đâu so với mức 2025?');
-  indexChart('crude', 'Chỉ số dòng dầu thô qua Hormuz', colors.crude, '3-1-hormuz-crude-flow-index', 12);
-  ask('3.2', 'Dòng LNG qua Hormuz thì sao, so với dầu thô?');
+  if (!embed) {
+    ask('3.1', 'Dòng dầu thô qua Hormuz đang ở đâu so với mức 2025?');
+    indexChart('crude', 'Chỉ số dòng dầu thô qua Hormuz', colors.crude, '3-1-hormuz-crude-flow-index', 12);
+  }
+  ask(embed || '3.2', 'Dòng LNG qua Hormuz thì sao, so với dầu thô?');
   indexChart('lng', 'Chỉ số dòng LNG qua Hormuz', colors.lng, '3-2-hormuz-lng-flow-index', 6);
 
   /* 3.3 Crude vs LNG, cùng kỳ cơ sở */
@@ -132,6 +135,7 @@ function build(root, ctx) {
       return {id, freq: st.freq, labels: lab, yTitle: 'chỉ số-ngày', format: x => num(x, 0), legend: false, series: [{key: 'cum', label: 'Thiếu hụt tích lũy (chỉ số-ngày)', data: cum, color, fill: true, width: 2}]}; };
     lazy(c, 300, fsig, () => charts.area(c.body, spec()), spec);
   }
+  if (embed) { Q.forEach(h => { if (!h.children.length) h.panel.remove(); }); lz.first(lazyItems); return; }   // sub-tab 3 đã bỏ: chỉ giữ câu 3.2
   ask('3.3', 'Đã thiếu hụt bao nhiêu so với cơ sở?');
   deficitChart('crude', 'Thiếu hụt chỉ số dầu thô lũy kế', colors.crude, '3-4-cumulative-crude-index-deficit');
   deficitChart('lng', 'Thiếu hụt chỉ số LNG lũy kế', colors.lng, '3-5-cumulative-lng-index-deficit');
