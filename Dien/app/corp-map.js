@@ -50,7 +50,7 @@
     const color = Object.fromEntries(companies.map(c => [c.code, c.color])), cname = Object.fromEntries(companies.map(c => [c.code, c.name || c.code]));
     const S = {co: new Set(companies.map(c => c.code)), st: new Set(['op', 'con', 'plan'].filter(s => plants.some(p => p.status === s))), layers: {}};
     const noGeo = plants.filter(p => !fin(p.lat) || !fin(p.lon));
-    host.innerHTML = `<div class="card pp-card cm-card" data-no-recap="1">
+    host.innerHTML = `<div class="card pp-card cm-card" data-no-recap="1" data-no-fold="1">
       <div class="chart-title">${esc(cfg.title || 'Vị trí nhà máy')}</div>${cfg.sub ? `<div class="chart-sub">${esc(cfg.sub)}</div>` : ''}
       <div class="cm-ctl"><div class="cm-seg cm-co" role="group" aria-label="Doanh nghiệp"></div><div class="cm-seg cm-st" role="group" aria-label="Trạng thái"></div><div class="cm-seg cm-ly" role="group" aria-label="Lớp bản đồ"></div></div>
       <div class="cm-wrap"><div class="cm-map" style="height:${cfg.height || 520}px"></div><div class="cm-legend"></div></div>
@@ -81,7 +81,7 @@
     stBox.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const s = b.dataset.s; S.st.has(s) ? S.st.delete(s) : S.st.add(s); b.setAttribute('aria-pressed', S.st.has(s)); draw(); });
 
     const popup = p => `<div class="cm-pop"><b>${esc(p.name)}</b><div class="cm-pop-sub">${esc(cname[p.company] || p.company || '')} · ${ST[p.status] || 'N/A'}${p.type ? ' · ' + esc(p.type) : ''}</div>
-      <table>${[['Công suất', fin(p.mw) ? nf(p.mw, p.mw % 1 ? 1 : 0) + ' ' + (cfg.sizeUnit || 'MW') : 'N/A'], ...(p.rows || [])].map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v == null || v === '' ? '<span class="cm-na">N/A</span>' : v}</td></tr>`).join('')}</table>
+      <table data-no-fold="1">${[['Công suất', fin(p.mw) ? nf(p.mw, p.mw % 1 ? 1 : 0) + ' ' + (cfg.sizeUnit || 'MW') : 'N/A'], ...(p.rows || [])].map(([k, v]) => `<tr><th>${esc(k)}</th><td>${v == null || v === '' ? '<span class="cm-na">N/A</span>' : v}</td></tr>`).join('')}</table>
       ${p.approx ? '<div class="cm-pop-warn">Tọa độ là ước lượng theo địa danh, chưa xác minh bằng nguồn công bố.</div>' : ''}
       ${(p.src || []).length ? `<div class="cm-pop-src">${p.src.map(([t, u]) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t)).join(' · ')}</div>` : ''}</div>`;
 
@@ -121,7 +121,7 @@
 .cm-sum{font-size:12.5px;color:var(--ink2,#3b4256);margin:8px 0 2px;line-height:1.6}.cm-na{color:var(--muted,#7a8399)}
 .cm-isl{font:600 10.5px Inter,sans-serif;color:#7a8399;white-space:nowrap;transform:translate(-50%,-50%)}.cm-tip{font:600 11.5px Inter,sans-serif}
 .cm-pop{font:500 12px Inter,sans-serif;min-width:230px}.cm-pop b{font-size:13px;color:#1D2678}.cm-pop-sub{color:#7a8399;margin:1px 0 6px}.cm-pop table{border-collapse:collapse;width:100%}
-.cm-pop th{text-align:left;font-weight:600;color:#7a8399;padding:2px 8px 2px 0;vertical-align:top;white-space:nowrap}.cm-pop td{padding:2px 0}.cm-pop-warn{margin-top:6px;color:#9a6a00;font-size:11px}.cm-pop-src{margin-top:6px;font-size:11px}
+.cm-pop table th,.cm-pop table td{font:500 12px Inter,sans-serif;line-height:1.4;padding:2px 8px 2px 0;border:0;background:none;vertical-align:top}.cm-pop table th{font-weight:600;color:#7a8399;white-space:nowrap}.cm-pop-warn{margin-top:6px;color:#9a6a00;font-size:11px}.cm-pop-src{margin-top:6px;font-size:11px}
 @media (max-width:900px){.cm-legend{position:static;max-width:none;border-radius:0;border:0;border-top:1px solid var(--line,#e3e7f0)}}`;
   const sty = document.createElement('style'); sty.textContent = css; document.head.append(sty);
   window.CorpMap = {mount};
