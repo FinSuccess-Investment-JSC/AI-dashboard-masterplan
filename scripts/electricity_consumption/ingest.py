@@ -7,6 +7,7 @@ import glob
 import json
 import os
 
+from .aliases import apply_aliases
 from .common import Paths
 from .geography import Geography
 from .qc import QC
@@ -26,6 +27,7 @@ def load_raw(paths: Paths, geo: Geography, qc: QC):
     accepted = []
     per_file = collections.OrderedDict()
     read_total = 0
+    alias_n = {}
     agg = collections.OrderedDict()     # (file, cảnh báo) -> [id] — gộp để QC không dài hàng trăm dòng giống nhau
     for path in sorted(glob.glob(os.path.join(paths.raw_dir, "*.json"))):
         name = os.path.basename(path)
@@ -44,6 +46,9 @@ def load_raw(paths: Paths, geo: Geography, qc: QC):
         for i, rec in enumerate(recs):
             d["read"] += 1
             read_total += 1
+            rec, ali = apply_aliases(rec)
+            for c in ali:
+                alias_n[c] = alias_n.get(c, 0) + 1
             r, errs, warns = validate_record(rec, geo)
             rid = rec.get("id") if isinstance(rec, dict) else None
             if r is None:
@@ -56,6 +61,8 @@ def load_raw(paths: Paths, geo: Geography, qc: QC):
             r["source_key"] = skey or os.path.splitext(name)[0]
             accepted.append(r)
             d["accepted"] += 1
+    for c, n in sorted(alias_n.items()):
+        qc.add("info", "alias", f"quy đổi nhãn nguồn ngoài về nhãn chuẩn: {c} ({n} bản ghi)")
     for (name, w), ids in agg.items():
         qc.add("warning", "record_warning", f"{name}: {len(ids)} bản ghi — {w} (vd {ids[0]}" +
                (f"; {ids[1]}" if len(ids) > 1 else "") + ")", file=name, n=len(ids), ids=ids[:20])
