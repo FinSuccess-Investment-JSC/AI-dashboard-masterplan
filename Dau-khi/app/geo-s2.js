@@ -219,9 +219,9 @@ G.register('s2', (root, ctx) => {
     const Q = (n, title, id) => { HOST = ui.question(n, title, {id}); return HOST; };
     Q('2.1', `${R.name} có bao nhiêu lượt tàu qua mỗi ngày?`); kpis(R); dailyCard(R);
     Q('2.2', 'So với mùa vụ và mức cơ sở, lưu lượng đang cao hay thấp?'); seasonCard(R); devCard(R);
-    Q('2.3', 'Lượng thiếu hụt lũy kế đến nay là bao nhiêu?'); cumCard(R);
-    Q('2.4', 'Cơ cấu loại tàu và nhịp lưu thông theo ngày ra sao?'); compCard(R); calCard(R);
-    Q('2.5', 'Tải trọng tàu qua eo biển lớn đến mức nào?'); capCards(R);
+    // 07/12/2026 (người dùng): bỏ 2.3 chart thiếu hụt lũy kế (cumCard() giữ lại, không gọi); ô KPI thiếu hụt lũy kế giữ ở hàng KPI.
+    Q('2.3', 'Cơ cấu loại tàu và nhịp lưu thông theo ngày ra sao?'); compCard(R); calCard(R);
+    Q('2.4', 'Tải trọng tàu qua eo biển lớn đến mức nào?'); capCards(R);
   }
   function rerender() {
     while (live.length) { const x = live.pop(); try { x.destroy && x.destroy(); } catch (e) { /* bo qua */ } }
