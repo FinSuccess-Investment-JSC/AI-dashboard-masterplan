@@ -587,6 +587,13 @@ const api = {
     // tab-recap.js tự dựng dải tóm tắt ở đầu tab 07 (ngoài khung này) khi sub-tab không có .pp-kpis ≥ 3 ô; khung đã có ui.recap/kpiRow riêng nên bỏ dải tự động.
     const outer = root.closest('.pp-pane'); if (outer) { const rm = () => outer.querySelectorAll(':scope > .tr-recap').forEach(n => n.remove()); rm(); new MutationObserver(rm).observe(outer, {childList: true}); }
     const nav = el('div', 'gf-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Dòng chảy thương mại'); root.append(nav);
+    // 07/12/2026 (người dùng): thanh sub-tab đứng yên khi cuộn, dính ngay dưới các thanh đầu trang đang dính (titleband, majortabs). --gf-top do JS tính lại khi cuộn/đổi cỡ.
+    { let raf = 0; const upd = () => { raf = 0; let top = 0;
+        document.querySelectorAll('.titleband, .fs-titleband, .majortabs, nav.tabs').forEach(h => { const cs = getComputedStyle(h); if (cs.position !== 'sticky' && cs.position !== 'fixed') return; const r = h.getBoundingClientRect();
+          if (r.height > 0 && r.top <= (parseFloat(cs.top) || 0) + 1 && r.bottom > top) top = r.bottom; });
+        nav.style.setProperty('--gf-top', Math.round(top) + 'px'); };
+      const sched = () => { if (!raf) raf = requestAnimationFrame(upd); };
+      addEventListener('scroll', sched, {passive: true}); addEventListener('resize', sched); upd(); }
     SUBS.forEach(([k, t], i) => {
       const b = el('button', '', `<span>${i + 1}</span>${t}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `gf-${k}-tab`; b.dataset.sub = k; b.setAttribute('aria-controls', `gf-${k}`);
       const pane = el('div', 'gf-pane'); pane.id = `gf-${k}`; pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', b.id); pane.hidden = true;
