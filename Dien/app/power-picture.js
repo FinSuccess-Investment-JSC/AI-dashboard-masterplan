@@ -740,6 +740,19 @@ function build() {
   })();
 
   // 01 Toàn hệ thống tách 2 sub-tab (07/12/2026 theo yêu cầu người dùng): 1 "Toàn hệ thống" giữ nguyên toàn bộ nội dung cũ, 2 "Chi tiết cấu phần ngành điện" (Nhu cầu sử dụng điện, power-demand-detail.js, dựng khi mở lần đầu).
+  // Khối "Chi tiết cấu phần ngành điện": nếu script chưa nạp (cache cũ, mạng lỗi, nạp trễ) thì tự tải lại rồi dựng; lỗi thì hiện nguyên nhân và nút Thử lại, không im lặng.
+  const mountDemand = pane => {
+    if (window.PowerDemandDetail) return window.PowerDemandDetail.mount(pane);
+    const base = (document.querySelector('script[src*="power-picture.js"]')?.src || '').replace(/power-picture\.js.*$/, '');
+    const load = u => new Promise((ok, no) => { const sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = () => no(new Error('không tải được ' + u.split('?')[0].split('/').pop())); document.head.append(sc); });
+    const fail = e => { pane.innerHTML = ''; const p = el('p', 'research-caption', 'Chưa tải được khối nhu cầu sử dụng điện (' + esc(e && e.message || 'lỗi không rõ') + '). '); const b = el('button', 'pp-retry', 'Thử lại'); b.type = 'button'; b.addEventListener('click', () => { pane.innerHTML = ''; mountDemand(pane); }); p.append(b); pane.append(p); };
+    pane.innerHTML = ''; pane.append(el('p', 'research-caption', 'Đang tải khối nhu cầu sử dụng điện…'));
+    const t = '?v=' + Date.now();
+    (window.ELEC_CONSUMPTION ? Promise.resolve() : load(base + '../../data/electricity-consumption.js' + t).catch(() => null))
+      .then(() => load(base + 'power-demand-detail.js' + t))
+      .then(() => { pane.innerHTML = ''; if (!window.PowerDemandDetail) throw new Error('script đã tải nhưng không khởi tạo được'); window.PowerDemandDetail.mount(pane); })
+      .catch(fail);
+  };
   const sysSub = (() => {
     const sp = tabs.system, head = sp?.querySelector(':scope>.pp-head'); if (!sp || !head) return null;
     const rest = [...sp.children].filter(n => n !== head);
@@ -755,7 +768,7 @@ function build() {
       if (i === on) return; on = i;
       const y0 = bar.getBoundingClientRect().top;  // giữ nguyên vị trí cuộn: thanh sub-tab đứng yên trên màn hình khi đổi nội dung
       pn.forEach((p, k) => { p.hidden = k !== i; bt[k].setAttribute('aria-selected', String(k === i)); bt[k].tabIndex = k === i ? 0 : -1; bt[k].classList.toggle('active', k === i); });
-      if (i === 1 && !pn[1].dataset.mounted) { pn[1].dataset.mounted = '1'; try { window.PowerDemandDetail ? window.PowerDemandDetail.mount(pn[1]) : pn[1].append(el('p', 'research-caption', 'Chưa tải được khối nhu cầu sử dụng điện.')); } catch (e) { document.documentElement.dataset.ppError = (document.documentElement.dataset.ppError || '') + 'demand-detail:' + e.message + ';'; } }
+      if (i === 1 && !pn[1].dataset.mounted) { pn[1].dataset.mounted = '1'; try { mountDemand(pn[1]); } catch (e) { document.documentElement.dataset.ppError = (document.documentElement.dataset.ppError || '') + 'demand-detail:' + e.message + ';'; } }
       if (push) { const u = new URL(location.href); if (i === 1) u.searchParams.set('sys', 'detail'); else u.searchParams.delete('sys'); history.replaceState(history.state, '', u.pathname + u.search + (location.hash || '#mt2')); }
       const dy = bar.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) window.scrollTo({top: window.scrollY + dy, behavior: 'instant'});
       setTimeout(() => window.dispatchEvent(new Event('resize')), 30); refit(pn[i]);
