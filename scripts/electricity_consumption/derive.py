@@ -62,6 +62,8 @@ class Derivation:
         self.vol = collections.defaultdict(dict)
         self.yoy_pub = collections.defaultdict(dict)    # (geo,seg,scope,freq) -> {idx: rec}
         self.share_pub = collections.defaultdict(dict)
+        self.yoy_ytd = collections.defaultdict(dict)    # YoY lũy kế công bố, đặt ở kỳ kết thúc lũy kế
+        self.share_ytd = collections.defaultdict(dict)  # tỷ trọng lũy kế công bố
         self.iip = collections.defaultdict(dict)        # (seg,freq) -> {idx: rec}
         ytd_growth = 0
         for x in current:
@@ -80,7 +82,7 @@ class Derivation:
                 tgt = self.yoy_pub if m == "YOY_GROWTH" else self.share_pub
                 tgt[(g, seg, sc, f)][idx] = x
             else:
-                ytd_growth += 1
+                (self.yoy_ytd if m == "YOY_GROWTH" else self.share_ytd)[(g, seg, sc, f)][idx] = x
         qc.stats["ytd_growth_records_unused"] = ytd_growth
         self.base = {}      # (geo,seg,scope) -> {freq: {idx: B}}
         self.points = {}    # (geo,seg,scope,freq) -> {idx: point}
@@ -165,7 +167,7 @@ class Derivation:
 
     def build_bases(self):
         keys = {(k[0], k[1], k[2]) for k in self.vol} | {(k[0], k[1], k[2]) for k in self.yoy_pub} \
-            | {(k[0], k[1], k[2]) for k in self.share_pub}
+            | {(k[0], k[1], k[2]) for k in self.share_pub} | {(k[0], k[1], k[2]) for k in self.yoy_ytd}             | {(k[0], k[1], k[2]) for k in self.share_ytd}
         for g, seg, sc in sorted(keys):
             self.base[(g, seg, sc)] = self._build_base(g, seg, sc)
         self._tracked_sum()
@@ -224,7 +226,10 @@ class Derivation:
                 base = B[f]
                 ypub = self.yoy_pub.get((g, seg, sc, f), {})
                 spub = self.share_pub.get((g, seg, sc, f), {})
-                idxs = sorted(set(base) | set(ypub) | set(spub))
+                yy_pub = self.yoy_ytd.get((g, seg, sc, f), {})
+                sy_pub = self.share_ytd.get((g, seg, sc, f), {})
+                ytdv = self.vol.get((g, seg, sc, f, "YTD"), {})
+                idxs = sorted(set(base) | set(ypub) | set(spub) | set(yy_pub) | set(sy_pub))
                 if not idxs:
                     continue
                 py = PER_YEAR[f]
@@ -278,7 +283,21 @@ class Derivation:
                         sh = spub[idx]["normalized_value"]
                         flags.append("SHARE=PUBLISHED")
                         ids.append(spub[idx]["uid"])
-                    if v is None and yoy is None and sh is None:
+                    yy = shy = None
+                    if idx in yy_pub:
+                        yy = yy_pub[idx]["normalized_value"]
+                        ids.append(yy_pub[idx]["uid"])
+                        cur_y, old_y = ytdv.get(idx), ytdv.get(idx - py)
+                        if cur_y is not None and old_y is not None and old_y["normalized_value"] > 0:
+                            comp = (cur_y["normalized_value"] / old_y["normalized_value"] - 1) * 100
+                            if abs(comp - yy) > YOY_TOL_PP:
+                                self.qc.add("warning", "yoy_ytd_published_vs_computed",
+                                            f"{g}/{seg}/{sc}/{fmt_period(f, idx)}: YoY lũy kế công bố {yy:.2f}% khác tự tính "
+                                            f"từ lũy kế {comp:.2f}% (nền năm trước có thể đã điều chỉnh); giữ số công bố")
+                    if idx in sy_pub:
+                        shy = sy_pub[idx]["normalized_value"]
+                        ids.append(sy_pub[idx]["uid"])
+                    if v is None and yoy is None and sh is None and yy is None and shy is None:
                         continue
                     if v is not None:
                         status = b["status"]
@@ -288,16 +307,21 @@ class Derivation:
                         status = yrec["data_status"] if yrec is not None else "ACTUAL"
                         method = "PUBLISHED_GROWTH_ONLY"
                         cs = "PUBLISHED_GROWTH_ONLY"
-                    else:
+                    elif sh is not None:
                         status = spub[idx]["data_status"]
                         method = "PUBLISHED_SHARE_ONLY"
                         cs = "PARTIAL"
+                    else:
+                        status = (yy_pub.get(idx) or sy_pub[idx])["data_status"]
+                        method = "PUBLISHED_YTD_ONLY"
+                        cs = "PUBLISHED_GROWTH_ONLY"
                     pts[idx] = {
                         "period": fmt_period(f, idx), "frequency": f, "geography_id": g, "geography_scope_version": sc,
                         "customer_segment_id": seg,
                         "consumption_gwh": r(v), "consumption_gwh_per_day": r(v / days_in_period(f, idx)) if v is not None else None,
                         "yoy_pct": r(yoy), "mom_pct": r(mom), "qoq_pct": r(qoq),
                         "rolling_3m_yoy_pct": r(r3), "rolling_12m_gwh": r(r12), "share_pct": r(sh),
+                        "yoy_ytd_pct": r(yy), "share_ytd_pct": r(shy),
                         "absolute_contribution_gwh": None, "contribution_pp": None,
                         "calculation_method": ";".join([method] + flags),
                         "data_status": status, "completeness_status": cs,

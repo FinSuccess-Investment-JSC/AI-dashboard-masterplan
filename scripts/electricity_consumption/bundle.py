@@ -50,7 +50,7 @@ def build_bundle(points, iip_blocks, coverage_rows, rec_by_id, geo, current, bui
             pts.append({
                 "p": p["period"], "gwh": p["consumption_gwh"], "gpd": p["consumption_gwh_per_day"],
                 "yoy": p["yoy_pct"], "mom": p["mom_pct"], "qoq": p["qoq_pct"],
-                "r3": p["rolling_3m_yoy_pct"], "r12": p["rolling_12m_gwh"], "sh": p["share_pct"],
+                "r3": p["rolling_3m_yoy_pct"], "r12": p["rolling_12m_gwh"], "sh": p["share_pct"], "yy": p["yoy_ytd_pct"], "shy": p["share_ytd_pct"],
                 "ac": p["absolute_contribution_gwh"], "cpp": p["contribution_pp"],
                 "st": STATUS_SHORT[p["data_status"]], "cs": COMPLETE_SHORT[p["completeness_status"]],
                 "src": list(dict.fromkeys(ids)),

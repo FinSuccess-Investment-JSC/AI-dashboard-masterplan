@@ -28,6 +28,7 @@
 :root[data-theme=dark] .pdd-opt,:root[data-theme=dark] .pdd-select,:root[data-theme=dark] .pdd-custom input{border-color:var(--d-line);color:var(--d-ink)}
 :root[data-theme=dark] .pdd-opt.on{background:#2938A8;color:#fff}
 :root[data-theme=dark] .pdd-opt.chip.on{background:var(--d-soft);color:var(--d-ink)}
+.pdd-scopeline{font:500 12px/1.4 var(--fs-font);color:var(--d-mut);margin-top:-4px}.pdd-scopeline b{color:var(--d-ink)}
 /* nhóm và lưới thẻ */
 .pdd-sec{display:flex;flex-direction:column;gap:10px}
 .pdd-grp{margin:12px 0 0!important}

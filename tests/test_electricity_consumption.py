@@ -591,3 +591,32 @@ def test_iip_goes_to_bundle_iip_not_series(tmp_path):
     assert blk["seg"] == "IIP_TOTAL" and blk["freq"] == "M" and blk["points"][0]["yoy"] == 9.8
     assert not any("scope" in i["msg"] for i in qc.issues if i["cat"] == "record_warning")
     assert any(c["customer_segment_id"] == "IIP_TOTAL" for c in res["coverage"])
+
+
+def test_ytd_published_growth_and_share_kept_separate(tmp_path):
+    seg = "INDUSTRY_CONSTRUCTION"
+    recs = [rec(seg=seg, y=2026, m=9, ptype="YTD", metric="YOY_GROWTH", val=9.5, pub="2026-10-05"),
+            rec(seg=seg, y=2026, m=9, ptype="YTD", metric="YOY_GROWTH", val=9.7, pub="2026-11-05"),
+            rec(seg=seg, y=2026, m=9, ptype="YTD", metric="SHARE", val=55.5),
+            rec(seg=seg, y=2026, m=9, metric="YOY_GROWTH", val=3.0)]          # YoY kỳ đơn tách riêng
+    res, qc, _ = run(tmp_path, recs)
+    p = pt(res, seg=seg, period="2026-09")
+    assert p["yoy_ytd_pct"] == 9.7 and p["share_ytd_pct"] == 55.5          # bản mới nhất theo publication_date
+    assert p["yoy_pct"] == 3.0 and p["share_pct"] is None and p["consumption_gwh"] is None
+    assert p["completeness_status"] == "PUBLISHED_GROWTH_ONLY" and len(p["source_record_ids"]) == 3
+    assert any(v["normalized_value"] == 9.5 for k, e in res["rev_doc"]["keys"].items() if "|YTD|YOY" in k for v in e["versions"])
+    assert pt(res, seg=seg, period="2026-08") is None and pt(res, seg=seg, period="2026-10") is None
+    pb = next(x for x in res["bundle"]["series"] if x["seg"] == seg)["points"][0]
+    assert pb["yy"] == 9.7 and pb["shy"] == 55.5 and pb["gwh"] is None
+
+
+def test_ytd_growth_not_chained_across_scope_and_flags_mismatch(tmp_path):
+    recs = [rec(y=2026, m=6, ptype="YTD", val=1100.0, scope="NEW"), rec(y=2025, m=6, ptype="YTD", val=1000.0, scope="OLD"),
+            rec(y=2026, m=6, ptype="YTD", metric="YOY_GROWTH", val=12.0, scope="NEW")]
+    res, qc, _ = run(tmp_path, recs)
+    assert pt(res, period="2026-06", scope="NEW")["yoy_ytd_pct"] == 12.0
+    assert qc.count("warning", "yoy_ytd_published_vs_computed") == 0       # nền OLD khác scope: không tự tính
+    recs2 = [rec(y=2026, m=6, ptype="YTD", val=1100.0), rec(y=2025, m=6, ptype="YTD", val=1000.0),
+             rec(y=2026, m=6, ptype="YTD", metric="YOY_GROWTH", val=12.0)]
+    res2, qc2, _ = run(tmp_path / "b", recs2)
+    assert pt(res2, period="2026-06")["yoy_ytd_pct"] == 12.0 and qc2.count("warning", "yoy_ytd_published_vs_computed") == 1

@@ -2,7 +2,7 @@
    Chỉ được nạp khi URL có ?demandFixture=1 (power-demand-detail.js nạp bằng script động). Tuyệt đối không đưa vào index.html.
    Cấu trúc đúng bundle ở data/electricity-consumption/SCHEMA.md mục 8; các trường rolling/yoy/đóng góp được tính ở đây theo công thức mục 5
    (giao diện thật chỉ đọc, không tính). Cố ý để thiếu: nông nghiệp VN thiếu 3 tháng 2025, EVNHCMC thiếu nhóm Thương mại,
-   EVNHANOI available=false, PC_HAIPHONG chỉ có từ 2025. */
+   EVNSPC chỉ có yoy/yy/shy công bố (không GWh), EVNCPC chỉ có yoy/yy/sh công bố, EVNHANOI available=false, PC_HAIPHONG chỉ có từ 2025. */
 (() => {
   'use strict';
   const SEG = [
@@ -93,13 +93,32 @@
       const tp = series.find(s => s.geo === geo && s.seg === 'TOTAL' && s.freq === 'M');
       tp.points.forEach(pt => { const prev = maps.TOTAL.get(fromIdx(idx(pt.p) - 12)); if (prev != null) pt.ac = r1(pt.gwh - prev); });
     }
+    // yy (YoY lũy kế từ đầu năm) và shy (tỷ trọng lũy kế từ đầu năm): chỉ khi đủ mọi tháng từ T1 của cả hai năm
+    const ytd = (m, y, mo) => { let t = 0; for (let k = 1; k <= mo; k++) { const v = m && m.get(mk(y, k)); if (v == null) return null; t += v; } return t; };
+    Object.keys(maps).forEach(seg => {
+      const s = series.find(x => x.geo === geo && x.seg === seg && x.freq === 'M');
+      s.points.forEach(pt => {
+        const y = +pt.p.slice(0, 4), mo = +pt.p.slice(5, 7), a = ytd(maps[seg], y, mo), b = ytd(maps[seg], y - 1, mo);
+        if (a != null && b != null) pt.yy = r2((a / b - 1) * 100);
+        const ta = maps.TOTAL ? ytd(maps.TOTAL, y, mo) : null; if (a != null && ta != null && seg !== 'TOTAL') pt.shy = r2(a / ta * 100);
+      });
+    });
+    if (opts.pubOnly) {
+      // chỉ có số công bố: không có GWh, rolling, đóng góp; kiểu share do opts.pubOnly quyết định ('sh' | 'shy')
+      series.filter(x => x.geo === geo).forEach(x => x.points.forEach(pt => {
+        ['gwh', 'gpd', 'mom', 'r3', 'r12', 'ac', 'cpp', 'qoq'].forEach(k => delete pt[k]);
+        if (opts.pubOnly === 'shy') delete pt.sh; else delete pt.shy;
+        if (x.freq === 'M') { pt.st = 'P'; pt.cs = 'G'; }
+      }));
+      for (let i = series.length - 1; i >= 0; i--) if (series[i].geo === geo && series[i].freq === 'Q') series.splice(i, 1);
+    }
   }
   const agrGap = ['2025-04', '2025-05', '2025-06'];
   build('VN', 14500, '2019-01', '2026-10', { gaps: { AGRICULTURE: agrGap } });
   build('EVN', 13000, '2019-01', '2026-10');
   build('EVNNPC', 4500, '2022-01', '2026-10');
-  build('EVNSPC', 5200, '2022-01', '2026-10');
-  build('EVNCPC', 1700, '2022-01', '2026-10', { scope: '2025-07' });
+  build('EVNSPC', 5200, '2022-01', '2026-10', { pubOnly: 'shy', noTotal: false });
+  build('EVNCPC', 1700, '2022-01', '2026-10', { scope: '2025-07', pubOnly: 'sh' });
   build('EVNHCMC', 1900, '2023-01', '2026-10', { skip: ['COMMERCIAL_SERVICES'], noTotal: true });
   build('PC_HAIPHONG', 450, '2025-01', '2026-10');
 

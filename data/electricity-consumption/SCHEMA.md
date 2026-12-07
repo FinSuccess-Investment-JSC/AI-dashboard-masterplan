@@ -79,7 +79,7 @@ Mảng `{geography_id, parent_geography_id, geography_name, geography_type, effe
 
 ## 6. timeseries.json (electricity_consumption_timeseries)
 
-Mảng điểm: `{period, frequency, geography_id, geography_scope_version, customer_segment_id, consumption_gwh, consumption_gwh_per_day, yoy_pct, mom_pct, qoq_pct, rolling_3m_yoy_pct, rolling_12m_gwh, share_pct, absolute_contribution_gwh, contribution_pp, calculation_method, data_status, completeness_status, source_record_ids, updated_at}`. `period` = `YYYY-MM` (tháng) hoặc `YYYY-Qn` (quý) hoặc `YYYY` (năm). `completeness_status`: `COMPLETE` · `PARTIAL` · `PUBLISHED_GROWTH_ONLY` (chỉ có YoY công bố).
+Mảng điểm: `{period, frequency, geography_id, geography_scope_version, customer_segment_id, consumption_gwh, consumption_gwh_per_day, yoy_pct, mom_pct, qoq_pct, rolling_3m_yoy_pct, rolling_12m_gwh, share_pct, yoy_ytd_pct, share_ytd_pct, absolute_contribution_gwh, contribution_pp, calculation_method, data_status, completeness_status, source_record_ids, updated_at}`. `period` = `YYYY-MM` (tháng) hoặc `YYYY-Qn` (quý) hoặc `YYYY` (năm). `yoy_ytd_pct`/`share_ytd_pct` = YoY và tỷ trọng LŨY KẾ từ đầu năm do nguồn CÔNG BỐ (không tự tính, không trộn vào `yoy_pct`/`share_pct` của kỳ đơn), đặt ở kỳ kết thúc lũy kế (lũy kế 9 tháng → `2026-09`, tần suất M); nhiều phiên bản lấy bản `publication_date` mới nhất. Điểm chỉ có hai trường này (không GWh, không YoY kỳ đơn) có `completeness_status = PUBLISHED_GROWTH_ONLY`. `completeness_status`: `COMPLETE` · `PARTIAL` · `PUBLISHED_GROWTH_ONLY` (chỉ có YoY công bố).
 
 ## 7. coverage.json (electricity_consumption_coverage)
 
@@ -93,8 +93,8 @@ Mảng `{geography_id, customer_segment_id, frequency, first_available_period, l
   geographies: [{id, name_vi, type, scope_version, effective_from, effective_to, available: true|false, note}],
   sources: { "<source_id>": {org, doc, url, page, published_at} },     // tra nguồn cho tooltip
   series: [ { geo: "EVNNPC", seg: "INDUSTRY_CONSTRUCTION", freq: "M"|"Q"|"A", scope: "<scope_version>",
-              points: [ {p: "2026-10", gwh, gpd, yoy, mom, qoq, r3, r12, sh, ac, cpp, st: "A|P|E|D", cs: "C|P|G", src: ["<source_id>", ...]} ] } ],
+              points: [ {p: "2026-10", gwh, gpd, yoy, mom, qoq, r3, r12, sh, yy, shy, ac, cpp, st: "A|P|E|D", cs: "C|P|G", src: ["<source_id>", ...]} ] } ],
   iip: [ {seg: "IIP_TOTAL"|"IIP_MANUFACTURING", freq: "M"|"Q", points: [{p, yoy, st, src}]} ],
   coverage: [ {geo, seg, freq, first, last, expected, available, missing, pct, latest_pub, primary_source} ] }
 ```
-Điểm thiếu thì không có trong `points` (hoặc giá trị null); giao diện không bao giờ vẽ 0 cho thiếu. `geographies[].available=false` → giao diện hiện trạng thái "thiếu dữ liệu", không thay bằng khu vực khác. Dữ liệu thật chưa có thì `series: []`.
+`yy` = yoy_ytd_pct, `shy` = share_ytd_pct (số lũy kế công bố; giao diện chỉ vẽ khi thiếu GWh theo nhóm, không suy sản lượng). Điểm thiếu thì không có trong `points` (hoặc giá trị null); giao diện không bao giờ vẽ 0 cho thiếu. `geographies[].available=false` → giao diện hiện trạng thái "thiếu dữ liệu", không thay bằng khu vực khác. Dữ liệu thật chưa có thì `series: []`.

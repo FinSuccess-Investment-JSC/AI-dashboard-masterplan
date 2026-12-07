@@ -38,7 +38,7 @@
     B = b || { schema: 1, segments: [], geographies: [], sources: {}, series: [], iip: [] };
     IDX = new Map(); IIPX = new Map(); GEO = new Map(); SEG = new Map();
     (B.segments || []).forEach(s => SEG.set(s.id, s));
-    (B.geographies || []).forEach(g => GEO.set(g.id, g));
+    (B.geographies || []).forEach(g => { const o = GEO.get(g.id); GEO.set(g.id, o ? Object.assign({}, o, { available: o.available !== false || g.available !== false }) : g); });
     GEO_STD.forEach(([id, name]) => { if (!GEO.has(id)) GEO.set(id, { id, name_vi: name, available: false, type: id === 'VN' ? 'NATIONAL' : 'UTILITY', note: '' }); });
     (B.series || []).forEach(s => {
       const k = s.geo + '|' + s.seg + '|' + s.freq; let e = IDX.get(k); if (!e) IDX.set(k, e = { pts: new Map(), scopes: new Set(), geo: s.geo, seg: s.seg, freq: s.freq });
@@ -56,7 +56,9 @@
   const segName = id => (SEG.get(id) && SEG.get(id).name_vi) || SEG_FALLBACK[id] || id;
   const segColor = id => (SEG.get(id) && SEG.get(id).color) || SEG_COLOR_FALLBACK[id] || '#6171C5';
   const geoName = id => (GEO.get(id) && GEO.get(id).name_vi) || id;
-  const hasAnyData = geo => [...IDX.values()].some(e => e.geo === geo && e.pts.size);
+  const geoShort = id => (/^EVN/.test(id) ? id : geoName(id));
+  const hasAnyData = geo => [...IDX.values()].some(e => e.geo === geo && (e.freq === 'M' || e.freq === 'Q') && e.pts.size);
+  const geoScore = geo => { let n = 0; IDX.forEach(e => { if (e.geo === geo && e.freq === 'M' && NSEG.includes(e.seg)) e.pts.forEach(pt => { if (num(pt.gwh) || num(pt.yoy) || num(pt.sh) || num(pt.shy) || num(pt.yy)) n++; }); }); return n; };
   const geoHasData = geo => !!(GEO.get(geo) && GEO.get(geo).available !== false && hasAnyData(geo));
   const regionIds = () => {
     const out = []; GEO.forEach((g, id) => { if (id === 'VN' || id === 'EVN' || id === 'TRACKED_SUM') return; if (g.type === 'NATIONAL') return; out.push(id); });
@@ -64,12 +66,14 @@
     return out.sort((a, b) => rank(a) - rank(b) || a.localeCompare(b));
   };
   const geoOrder = () => ['VN', 'EVN'].filter(id => GEO.has(id)).concat(regionIds());
-  const defaultGeo = () => geoOrder().find(geoHasData) || 'VN';
+  const geoHasGroups = id => geoHasData(id) && geoScore(id) > 0;
+  const defaultGeo = () => { const c = geoOrder().filter(geoHasGroups).map(id => [id, geoScore(id)]).sort((a, b) => b[1] - a[1]); return c.length ? c[0][0] : (geoOrder().find(geoHasData) || 'VN'); };
+  const geoScope = geo => { const s = new Set(); IDX.forEach(e => { if (e.geo === geo && e.freq === 'M') e.scopes.forEach(x => x && s.add(x)); }); return [...s].sort(); };
 
   /* ---------- bộ lọc chung ---------- */
   const G = { geo: 'VN', freq: 'M', range: '3Y', from: '', to: '', mode: 'def' };
   const cards = [];
-  const modeFld = () => ({ gwh: 'gwh', yoy: 'yoy', mom: G.freq === 'Q' ? 'qoq' : 'mom', r12: 'r12', r3: 'r3', share: 'sh' });
+  const modeFld = () => ({ gwh: 'gwh', yoy: 'yoy', yy: 'yy', mom: G.freq === 'Q' ? 'qoq' : 'mom', r12: 'r12', r3: 'r3', share: 'sh' });
   function axisOf(entries, f) {
     let lo = Infinity, hi = -Infinity;
     entries.forEach(e => { if (!e) return; e.pts.forEach((pt, p) => { const i = pi(p, f); if (i < lo) lo = i; if (i > hi) hi = i; }); });
@@ -115,7 +119,7 @@
       if (isBar) { o.backgroundColor = d.color; o.borderWidth = 0; o.maxBarThickness = 26; o.categoryPercentage = .88; o.barPercentage = .94; }
       else {
         o.borderColor = d.color; o.backgroundColor = d.color; o.borderWidth = d.width != null ? d.width : 2; o.borderDash = d.dash || []; o.tension = 0;
-        o.pointRadius = d.point != null ? d.point : (d.data.length > 40 ? 0 : 2.5); o.pointHoverRadius = 4;
+        o.pointRadius = d.point != null ? d.point : (d.data.filter(num).length > 40 ? 0 : 2.5); o.pointHoverRadius = 4;
         if (d.scope) o.segment = { borderColor: c => (d.scope[c.p0DataIndex] !== d.scope[c.p1DataIndex] ? 'transparent' : undefined) };
       }
       return o;
@@ -124,7 +128,7 @@
       position: pos, stacked: !!m.stacked && pos === 'left', title: { display: !!(o && o.title), text: o && o.title, color: T, font: { size: 11 } },
       grid: { color: gridc(), drawOnChartArea: pos !== 'right' }, border: { display: false },
       ticks: { color: T, font: { size: 11.5 }, callback: v => (o && o.pct ? nf(v, 0) + '%' : nf(v)) },
-      beginAtZero: !!(o && o.zero), min: o && o.min, max: o && o.max, grace: o && o.grace
+      beginAtZero: !!(o && o.zero), min: o && o.min, max: o && o.max, grace: o && o.grace, suggestedMax: o && o.smax
     });
     const scales = { x: { stacked: !!m.stacked, grid: { display: false }, border: { color: gridc() }, ticks: { color: T, font: { size: 11.5 }, maxRotation: 0, autoSkip: true, autoSkipPadding: 10 } }, y: axis(m.y, 'left') };
     if (m.y2) { scales.y2 = axis(m.y2, 'right'); scales.y2.stacked = false; }
@@ -136,7 +140,7 @@
         plugins: {
           pddZero: { on: !!m.zeroLine },
           legend: {
-            display: m.legend !== false, position: 'bottom',
+            display: m.legend !== false, position: 'bottom', title: { display: !!m.legendTitle, text: m.legendTitle, color: T, font: { size: 11, weight: '600' } },
             labels: { filter: it => m.datasets[it.datasetIndex].legend !== false, color: T, usePointStyle: true, pointStyle: 'rectRounded', boxWidth: 8, boxHeight: 8, padding: 12, font: { size: 11.5 } },
             onClick: (e, it, lg) => { const d = m.datasets[it.datasetIndex]; if (onToggle && d.key) { onToggle(d.key); return; } const c = lg.chart; c.setDatasetVisibility(it.datasetIndex, !c.isDatasetVisible(it.datasetIndex)); c.update(); }
           },
@@ -144,15 +148,17 @@
             backgroundColor: dark() ? '#0F1226' : '#1D2678', titleFont: { size: 12 }, bodyFont: { size: 12 }, footerFont: { size: 10.5, weight: '400' }, padding: 8, filter: it => num(it.raw),
             callbacks: {
               title: its => (its.length ? titleOf(its[0].dataIndex) : ''),
-              label: it => { const d = m.datasets[it.datasetIndex], unit = d.unit || ((d.y === 'y2' ? m.y2 : m.y) || {}).unit; const s = d.st && d.st[it.dataIndex]; return ' ' + d.label + ': ' + fv(it.raw, unit, d.signed) + (STATUS[s] ? ' (' + STATUS[s] + ')' : ''); },
+              label: it => { const d = m.datasets[it.datasetIndex], unit = d.unit || ((d.y === 'y2' ? m.y2 : m.y) || {}).unit; const s = d.st && d.st[it.dataIndex]; return ' ' + d.label + ': ' + fv(it.raw, unit, d.signed) + (STATUS[s] ? ' (' + STATUS[s] + ')' : '') + (d.tag ? ' · ' + d.tag : ''); },
               afterBody: its => {
-                if (!its.length || !m.sumTip) return [];
+                if (!its.length) return [];
+                const out = []; const mi = m.missAt && m.missAt[its[0].dataIndex]; if (mi && mi.length) out.push('Thiếu nhóm: ' + mi.join(', '));
+                if (!m.sumTip) return out;
                 let t = 0, n = 0; m.datasets.forEach((d, k) => { if (d.type === 'bar' && ch.isDatasetVisible(k) && num(d.data[its[0].dataIndex])) { t += d.data[its[0].dataIndex]; n++; } });
-                return n ? ['Tổng các nhóm hiển thị: ' + fv(t, m.sumTip) + ' (' + n + ' nhóm có số)'] : [];
+                if (n) out.push('Tổng các nhóm hiển thị: ' + fv(t, m.sumTip) + ' (' + n + ' nhóm có số)'); return out;
               },
               footer: its => {
                 if (!its.length) return []; const ids = []; its.forEach(it => { const d = m.datasets[it.datasetIndex]; ((d.src && d.src[it.dataIndex]) || []).forEach(x => { if (!ids.includes(x)) ids.push(x); }); });
-                const t = srcText(ids); return t.length ? ['Nguồn: ' + t.slice(0, 3).join('; ') + (t.length > 3 ? '…' : '')] : [];
+                const t = srcText(ids), sc = []; its.forEach(it => { const d = m.datasets[it.datasetIndex], x = d.scope && d.scope[it.dataIndex]; if (x && !sc.includes(x)) sc.push(x); }); const o = t.length ? ['Nguồn: ' + t.slice(0, 3).join('; ') + (t.length > 3 ? '…' : '')] : []; if (sc.length) o.push('Phạm vi (scope): ' + sc.join(', ')); return o;
               }
             }
           }
@@ -164,11 +170,11 @@
   }
 
   /* ---------- thẻ chart ---------- */
-  const modeOptions = () => [['def', 'Theo từng chart'], ['gwh', 'GWh'], ['yoy', 'YoY %'], ['mom', G.freq === 'Q' ? 'QoQ %' : 'MoM %'], ['r12', 'Rolling 12M GWh'], ['r3', 'Rolling 3M YoY %'], ['share', 'Cơ cấu %']];
+  const modeOptions = () => [['def', 'Theo từng chart'], ['gwh', 'GWh'], ['yoy', 'YoY %'], ['yy', 'YoY lũy kế từ đầu năm (công bố)'], ['mom', G.freq === 'Q' ? 'QoQ %' : 'MoM %'], ['r12', 'Rolling 12M GWh'], ['r3', 'Rolling 3M YoY %'], ['share', 'Cơ cấu %']];
   const tip = (() => { let t; return { show(e, html) { if (!t) { t = h('div', 'pdd-tip'); document.body.append(t); } t.innerHTML = html; t.style.display = 'block'; const w = t.offsetWidth; t.style.left = Math.max(4, Math.min(innerWidth - w - 8, e.clientX + 12)) + 'px'; t.style.top = (e.clientY + 14) + 'px'; }, hide() { if (t) t.style.display = 'none'; } }; })();
 
   function makeCard(def) {
-    const el = h('article', 'card pdd-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'pdd-' + def.id;
+    const el = h('article', 'card pdd-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'pdd-' + def.id; el.dataset.noRecap = '1';  // không để tab-recap dựng thẻ KPI trùng chart (spec: không KPI card trùng lặp)
     const title = h('h3', 'chart-title', esc(def.title)), sub = h('div', 'chart-sub pdd-unit'), ctl = h('div', 'pdd-ctl'), body = h('div', 'pdd-body'); body.id = 'chpdd-' + def.id;
     const foot = h('footer', 'pdd-foot'), srcLine = h('div', 'pw-src'), noteLine = h('div', 'pw-src-note chart-caveat');
     el.append(title, sub, ctl, body, foot, srcLine, noteLine);
@@ -180,7 +186,7 @@
       if (chart) { try { chart.destroy(); } catch (e) { /* đã huỷ */ } chart = null; }
       body.innerHTML = ''; tip.hide();
       const opts = def.options ? def.options(st) : [];
-      if (opts.length && (!opts.find(o => o.id === st.v) || opts.find(o => o.id === st.v).off)) st.v = def.v;
+      if (opts.length) { const cur = opts.find(o => o.id === st.v); if (!cur || cur.off) { const d0 = opts.find(o => o.id === def.v && !o.off); st.v = (d0 || opts.find(o => !o.off) || opts[0]).id; } }
       let m; try { m = def.build(st); } catch (err) { console.warn('[demand] ' + def.id, err); m = { empty: 'lỗi dựng chart (' + err.message + ')' }; }
       sub.textContent = (m && m.sub) || def.sub || ''; sub.hidden = !sub.textContent;
       ctl.innerHTML = '';
@@ -228,29 +234,40 @@
   const freqOpts = (base, noQ) => base.map(o => (noQ.includes(o.id) && G.freq === 'Q' ? Object.assign({}, o, { off: true, title: 'Chỉ có theo tháng' }) : o));
   const segChips = (st, toggle, avail) => [{ kind: 'chips', label: 'Nhóm', options: NSEG.map(id => ({ id, label: SEG_SHORT[id], color: segColor(id), off: !avail(id), title: avail(id) ? '' : 'Chưa có số liệu nhóm này' })), get: id => !st.off.includes(id), click: toggle }];
 
-  // (1) stacked column sản lượng 5 thành phần
+  // (1) stacked column sản lượng 5 thành phần; thiếu GWh thì vẽ cột chồng bằng tỷ trọng công bố (sh đơn kỳ, nếu không có thì shy lũy kế), không suy GWh
+  const hasGwh = () => NSEG.some(id => { const e = get(G.geo, id, G.freq); return !!(e && [...e.pts.values()].some(pt => num(pt.gwh))); });
   const c1 = {
     id: 'stack', title: 'Sản lượng điện thương phẩm theo nhóm khách hàng', span: 'full', h: 340, v: 'gwh', map: { gwh: 'gwh', share: 'share', r12: 'r12' },
-    options: () => freqOpts([{ id: 'gwh', label: 'Tuyệt đối GWh' }, { id: 'share', label: '100% cơ cấu' }, { id: 'r12', label: 'Rolling 12M' }], ['r12']),
+    options: () => { const g = hasGwh(); return freqOpts([{ id: 'gwh', label: 'Tuyệt đối GWh', off: !g, title: g ? '' : 'Chưa có GWh theo nhóm cho khu vực này' }, { id: 'share', label: '100% cơ cấu' }, { id: 'r12', label: 'Rolling 12M', off: !g, title: g ? '' : 'Chưa có GWh theo nhóm cho khu vực này' }], ['r12']); },
     extraControls: (st, toggle) => segChips(st, toggle, id => { const e = get(G.geo, id, G.freq); return !!(e && e.pts.size); }),
     build(st) {
       const gate = geoGate(); if (gate) return { empty: gate };
-      const f = G.freq, fld = { gwh: 'gwh', share: 'sh', r12: 'r12' }[st.v], es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
+      const f = G.freq, es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
       if (!per.length) return { empty: 'chưa có số liệu theo nhóm khách hàng cho ' + geoName(G.geo) + ' ở tần suất ' + (f === 'Q' ? 'quý' : 'tháng') };
+      const anyIn = fld => es.some(e => e && per.some(p => num(val(e.pts.get(p), fld))));
+      let mode = st.v, fld = { gwh: 'gwh', share: 'sh', r12: 'r12' }[mode], tag = '', ltitle = '', subTxt = '';
+      const noG = !anyIn('gwh');
+      if (mode !== 'share' && noG) mode = 'share';
+      if (mode === 'share') {
+        if (anyIn('sh')) fld = 'sh'; else if (anyIn('shy')) fld = 'shy'; else fld = null;
+        if (!fld) return { empty: 'chưa có GWh theo nhóm và cũng chưa có tỷ trọng công bố cho ' + geoName(G.geo) + ' trong khoảng đã chọn' };
+        if (noG) { tag = fld === 'shy' ? 'tỷ trọng công bố, lũy kế từ đầu năm' : 'tỷ trọng công bố'; ltitle = tag; }
+        subTxt = noG ? (fld === 'shy' ? 'Tỷ trọng công bố · lũy kế từ đầu năm (không có GWh theo nhóm; không suy ra GWh)' : 'Tỷ trọng công bố (không có GWh theo nhóm; không suy ra GWh)') : 'Cơ cấu % (nhóm ÷ tổng điện thương phẩm cùng phạm vi, đã tính sẵn trong bundle)';
+      }
       const datasets = [], miss = [];
-      NSEG.forEach((id, i) => { const d = ds(SEG_SHORT[id], es[i], per, fld, { type: 'bar', color: segColor(id), stack: 'g', key: id, hidden: st.off.includes(id), signed: st.v !== 'share' }); if (!anyVal(d.data)) { miss.push(id); return; } datasets.push(d); });
-      if (!datasets.length) return { empty: 'không nhóm nào có số liệu ' + (st.v === 'r12' ? 'Rolling 12M' : st.v === 'share' ? 'cơ cấu' : 'GWh') + ' trong khoảng thời gian đã chọn' };
-      const full = !miss.length;
-      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, stacked: true, sumTip: st.v === 'share' ? null : 'GWh',
-        y: st.v === 'share' ? { pct: true, unit: '%', signed: false, zero: true, max: full ? 100 : undefined, title: '% tổng điện thương phẩm' } : { unit: 'GWh', zero: true, title: st.v === 'r12' ? 'GWh (12 tháng gần nhất)' : 'GWh' },
-        sub: st.v === 'share' ? 'Cơ cấu % (nhóm ÷ tổng điện thương phẩm cùng phạm vi, đã tính sẵn trong bundle)' : st.v === 'r12' ? 'GWh · tổng 12 tháng gần nhất' : 'GWh',
-        note: [miss.length ? 'Nhóm chưa có số liệu: ' + missNames(miss) + ' — cột chỉ gồm các nhóm có số, không nội suy.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
+      NSEG.forEach((id, i) => { const d = ds(SEG_SHORT[id], es[i], per, fld, { type: 'bar', color: segColor(id), stack: 'g', key: id, hidden: st.off.includes(id), signed: mode !== 'share', tag, unit: mode === 'share' ? '%' : 'GWh' }); if (!anyVal(d.data)) { miss.push(id); return; } datasets.push(d); });
+      if (!datasets.length) return { empty: 'không nhóm nào có số liệu trong khoảng thời gian đã chọn' };
+      const missAt = mode === 'share' ? per.map((p, k) => { const have = datasets.filter(d => num(d.data[k])).length; return have ? NSEG.filter(id => { const d = datasets.find(x => x.key === id); return !d || !num(d.data[k]); }).map(id => SEG_SHORT[id]) : []; }) : null;
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, stacked: true, sumTip: mode === 'share' ? null : 'GWh', missAt, legendTitle: ltitle,
+        y: mode === 'share' ? { pct: true, unit: '%', signed: false, zero: true, max: Math.max(100, Math.ceil(Math.max(0, ...per.map((p, k) => datasets.reduce((t, d) => t + (d.hidden || !num(d.data[k]) ? 0 : d.data[k]), 0))))), title: fld === 'shy' ? '% tổng (lũy kế từ đầu năm)' : '% tổng điện thương phẩm' } : { unit: 'GWh', zero: true, title: mode === 'r12' ? 'GWh (12 tháng gần nhất)' : 'GWh' },
+        sub: mode === 'share' ? subTxt : mode === 'r12' ? 'GWh · tổng 12 tháng gần nhất' : 'GWh',
+        note: [mode === 'share' && noG ? 'Tổng các nhóm có thể khác 100% do làm tròn hoặc thiếu nhóm; không chuẩn hóa lại.' : '', miss.length ? 'Nhóm chưa có số liệu: ' + missNames(miss) + ' — cột chỉ gồm các nhóm có số, không nội suy.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
     }
   };
   // (2) multi-line YoY 5 nhóm
   const c2 = {
-    id: 'yoy', title: 'Tăng trưởng điện thương phẩm theo nhóm khách hàng', h: 300, v: 'yoy', map: { yoy: 'yoy', r3: 'r3', mom: 'mom' },
-    options: () => freqOpts([{ id: 'yoy', label: 'YoY' }, { id: 'r3', label: 'Rolling 3M YoY' }, { id: 'mom', label: G.freq === 'Q' ? 'QoQ' : 'MoM' }], ['r3']),
+    id: 'yoy', title: 'Tăng trưởng điện thương phẩm theo nhóm khách hàng', h: 300, v: 'yoy', map: { yoy: 'yoy', yy: 'yy', r3: 'r3', mom: 'mom' },
+    options: () => freqOpts([{ id: 'yoy', label: 'YoY kỳ đơn' }, { id: 'yy', label: 'Lũy kế từ đầu năm (công bố)' }, { id: 'r3', label: 'Rolling 3M YoY' }, { id: 'mom', label: G.freq === 'Q' ? 'QoQ' : 'MoM' }], ['r3', 'yy']),
     extraControls: (st, toggle) => segChips(st, toggle, id => { const e = get(G.geo, id, G.freq); return !!(e && e.pts.size); }),
     build(st) {
       const gate = geoGate(); if (gate) return { empty: gate };
@@ -258,9 +275,9 @@
       if (!per.length) return { empty: 'chưa có số liệu cho ' + geoName(G.geo) };
       const datasets = [], miss = [];
       NSEG.forEach((id, i) => { const d = ds(SEG_SHORT[id], es[i], per, fld, { color: segColor(id), key: id, hidden: st.off.includes(id), unit: '%' }); if (!anyVal(d.data)) { miss.push(id); return; } datasets.push(d); });
-      if (!datasets.length) return { empty: 'chưa có số ' + ({ yoy: 'YoY', r3: 'Rolling 3M YoY', mom: 'MoM/QoQ' }[st.v]) + ' cho nhóm nào (thiếu kỳ cùng kỳ năm trước hoặc đủ kỳ thành phần)' };
-      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: true, y: { pct: true, unit: '%', title: st.v === 'yoy' ? '% so cùng kỳ' : st.v === 'r3' ? '% (3 tháng gần nhất so cùng kỳ)' : '% so kỳ trước' },
-        sub: { yoy: '% so cùng kỳ năm trước', r3: '% · tổng 3 tháng gần nhất so cùng kỳ', mom: G.freq === 'Q' ? '% so quý trước' : '% so tháng trước' }[st.v],
+      if (!datasets.length) return { empty: 'chưa có số ' + ({ yoy: 'YoY', yy: 'YoY lũy kế công bố', r3: 'Rolling 3M YoY', mom: 'MoM/QoQ' }[st.v]) + ' cho nhóm nào (thiếu kỳ cùng kỳ năm trước hoặc đủ kỳ thành phần)' };
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: true, y: { pct: true, unit: '%', title: st.v === 'yoy' ? '% so cùng kỳ' : st.v === 'yy' ? '% so cùng kỳ lũy kế từ đầu năm' : st.v === 'r3' ? '% (3 tháng gần nhất so cùng kỳ)' : '% so kỳ trước' },
+        sub: { yoy: '% so cùng kỳ năm trước', yy: '% so cùng kỳ lũy kế từ đầu năm (số công bố)', r3: '% · tổng 3 tháng gần nhất so cùng kỳ', mom: G.freq === 'Q' ? '% so quý trước' : '% so tháng trước' }[st.v],
         note: [miss.length ? 'Chưa có số: ' + missNames(miss) + '.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
     }
   };
@@ -284,35 +301,40 @@
         sub: st.v === 'pp' ? 'điểm % · đường: tăng trưởng điện thương phẩm tổng (%)' : 'GWh so cùng kỳ năm trước · đường: chênh lệch tổng (GWh)', note: 'Chỉ vẽ kỳ đủ 5 nhóm và có tổng cùng kỳ năm trước.' + (scopeNote(es, per) ? ' ' + scopeNote(es, per) : '') };
     }
   };
-  // (4)-(7) cột GWh + đường YoY
+  // (4)-(7) cột GWh + đường YoY (đơn kỳ hoặc lũy kế công bố); thiếu GWh thì chỉ vẽ đường YoY công bố
   const segCard = (n, seg, nm) => ({
-    id: 'seg-' + seg.toLowerCase(), title: nm, h: 270, v: 'gwh', map: { gwh: 'gwh', r12: 'r12' },
+    id: 'seg-' + seg.toLowerCase(), title: nm, h: 270, v: 'gwh', map: { gwh: 'gwh', r12: 'r12' }, mapLine: { yoy: 'yoy', yy: 'yy' }, init: { line: 'yoy' },
     options: () => freqOpts([{ id: 'gwh', label: G.freq === 'Q' ? 'GWh quý' : 'GWh tháng' }, { id: 'r12', label: 'Rolling 12M' }], ['r12']),
+    extraControls: st => [{ kind: 'seg', label: 'Đường', options: [{ id: 'yoy', label: 'YoY kỳ đơn' }, { id: 'yy', label: 'Lũy kế từ đầu năm (công bố)', off: G.freq === 'Q', title: G.freq === 'Q' ? 'Chỉ có theo tháng' : '' }], get: id => (st.line === 'yy' && G.freq === 'Q' ? 'yoy' : st.line) === id, click: id => { st.line = id; cards.find(c => c.def.id === 'seg-' + seg.toLowerCase()).draw(); } }],
     build(st) {
       const gate = geoGate(); if (gate) return { empty: gate };
       const f = G.freq, e = get(G.geo, seg, f); if (!e || !e.pts.size) return { empty: geoName(G.geo) + ' chưa có số liệu nhóm "' + segName(seg) + '"' };
-      const per = axisOf([e], f), bar = st.v === 'r12' ? 'r12' : 'gwh', b = ds(st.v === 'r12' ? 'Rolling 12M' : (f === 'Q' ? 'GWh quý' : 'GWh tháng'), e, per, bar, { type: 'bar', color: segColor(seg), unit: 'GWh' });
-      const l = ds(f === 'Q' ? 'YoY quý' : 'YoY tháng', e, per, 'yoy', { type: 'line', color: dark() ? '#E5E7F2' : '#303540', y: 'y2', unit: '%', point: 2.2 });
-      if (!anyVal(b.data) && !anyVal(l.data)) return { empty: 'không có số liệu trong khoảng thời gian đã chọn' };
-      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets: [b, l], y: { unit: 'GWh', zero: true, title: 'GWh' }, y2: { pct: true, unit: '%', title: 'YoY %' }, sub: 'cột: GWh · đường: % so cùng kỳ (trục phải)', note: scopeNote([e], per) };
+      const per = axisOf([e], f), bar = st.v === 'r12' ? 'r12' : 'gwh', lineFld = st.line === 'yy' && f === 'M' ? 'yy' : 'yoy';
+      const b = ds(st.v === 'r12' ? 'Rolling 12M' : (f === 'Q' ? 'GWh quý' : 'GWh tháng'), e, per, bar, { type: 'bar', color: segColor(seg), unit: 'GWh' });
+      const l = ds(lineFld === 'yy' ? 'YoY lũy kế từ đầu năm (công bố)' : (f === 'Q' ? 'YoY quý' : 'YoY tháng'), e, per, lineFld, { type: 'line', color: dark() ? '#E5E7F2' : '#303540', y: 'y2', unit: '%', point: 2.2 });
+      const hasB = anyVal(b.data); if (!hasB && !anyVal(l.data)) return { empty: 'không có số liệu trong khoảng thời gian đã chọn' };
+      const datasets = hasB ? [b, l] : [l];
+      if (!hasB) l.y = 'y';
+      return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: !hasB, y: hasB ? { unit: 'GWh', zero: true, title: 'GWh' } : { pct: true, unit: '%', title: lineFld === 'yy' ? '% so cùng kỳ lũy kế' : '% so cùng kỳ' }, y2: hasB ? { pct: true, unit: '%', title: lineFld === 'yy' ? 'YoY lũy kế %' : 'YoY %' } : undefined,
+        sub: hasB ? 'cột: GWh · đường: ' + (lineFld === 'yy' ? '% so cùng kỳ lũy kế từ đầu năm, số công bố' : '% so cùng kỳ') + ' (trục phải)' : 'Chưa có GWh nhóm này; chỉ vẽ ' + (lineFld === 'yy' ? 'YoY lũy kế từ đầu năm (số công bố)' : 'YoY công bố'), note: scopeNote([e], per) };
     }
   });
   // (8) heatmap YoY
   const c8 = {
-    id: 'heat', title: 'Bản đồ nhiệt tăng trưởng theo nhóm khách hàng', span: 'full', h: 215, v: 'yoy', map: { yoy: 'yoy', r3: 'r3' },
-    options: () => freqOpts([{ id: 'yoy', label: 'YoY' }, { id: 'r3', label: 'Rolling 3M YoY' }], ['r3']),
+    id: 'heat', title: 'Bản đồ nhiệt tăng trưởng theo nhóm khách hàng', span: 'full', h: 215, v: 'yoy', map: { yoy: 'yoy', yy: 'yy', r3: 'r3' },
+    options: () => freqOpts([{ id: 'yoy', label: 'YoY kỳ đơn' }, { id: 'yy', label: 'Lũy kế từ đầu năm (công bố)' }, { id: 'r3', label: 'Rolling 3M YoY' }], ['r3', 'yy']),
     build(st) {
       const gate = geoGate(); if (gate) return { empty: gate };
-      const f = G.freq, fld = st.v === 'r3' ? 'r3' : 'yoy', es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
+      const f = G.freq, fld = st.v === 'r3' ? 'r3' : st.v === 'yy' ? 'yy' : 'yoy', es = NSEG.map(id => get(G.geo, id, f)), per = axisOf(es, f);
       if (!per.length) return { empty: 'chưa có số liệu cho ' + geoName(G.geo) };
       const grid = es.map(e => per.map(p => { const pt = e && e.pts.get(p); return { v: val(pt, fld), gwh: val(pt, 'gwh'), src: (pt && pt.src) || [], st: (pt && pt.st) || '' }; }));
       const all = grid.flat().map(c => c.v).filter(num);
-      if (!all.length) return { empty: 'không nhóm nào có ' + (fld === 'r3' ? 'Rolling 3M YoY' : 'YoY') + ' trong khoảng đã chọn' };
+      if (!all.length) return { empty: 'không nhóm nào có ' + (fld === 'r3' ? 'Rolling 3M YoY' : fld === 'yy' ? 'YoY lũy kế từ đầu năm (công bố)' : 'YoY') + ' trong khoảng đã chọn' };
       const abs = all.map(Math.abs).sort((a, b) => a - b), cap = Math.max(5, Math.min(40, Math.ceil(abs[Math.floor(abs.length * 0.95)] || 5)));
       const ids = []; grid.flat().forEach(c => { if (c.v != null) c.src.forEach(x => { if (!ids.includes(x)) ids.push(x); }); });
       const srcSets = [{ data: [1], src: [ids] }];
       const lc = per.map((p, c) => (grid.some(r => num(r[c].v)) ? p : null)).filter(Boolean).pop();
-      return { freq: f, periods: per, srcSets, lastPeriod: lc, sub: (fld === 'r3' ? 'Rolling 3M YoY %' : 'YoY %') + ' · thang phân kỳ tâm 0%: xanh dương tăng, đỏ giảm, xám = thiếu số liệu', custom: host => drawHeat(host, { per, f, es, grid, cap, fld }) };
+      return { freq: f, periods: per, srcSets, lastPeriod: lc, sub: (fld === 'r3' ? 'Rolling 3M YoY %' : fld === 'yy' ? 'YoY lũy kế từ đầu năm (số công bố) %' : 'YoY %') + ' · thang phân kỳ tâm 0%: xanh dương tăng, đỏ giảm, xám = thiếu số liệu', custom: host => drawHeat(host, { per, f, es, grid, cap, fld }) };
     }
   };
   function drawHeat(host, o) {
@@ -340,7 +362,7 @@
     const onMove = ev => {
       const t = ev.target; if (!t.dataset || t.dataset.r == null) { tip.hide(); return; }
       const r = +t.dataset.r, c = +t.dataset.c, cell = o.grid[r][c], p = o.per[c], id = NSEG[r], st = srcText(cell.src);
-      tip.show(ev, `<b>${esc(pfull(p, o.f))}</b><br>${esc(segName(id))}<br>Sản lượng: ${num(cell.gwh) ? nf(cell.gwh) + ' GWh' : 'thiếu số liệu'}<br>${o.fld === 'r3' ? 'Rolling 3M YoY' : 'YoY'}: ${num(cell.v) ? pct(cell.v, 1) : 'thiếu số liệu'}${STATUS[cell.st] ? ' (' + STATUS[cell.st] + ')' : ''}<br><span class="pdd-tip-s">Nguồn: ${st.length ? esc(st.slice(0, 2).join('; ')) : 'không có'}</span>`);
+      tip.show(ev, `<b>${esc(pfull(p, o.f))}</b><br>${esc(segName(id))}<br>Sản lượng: ${num(cell.gwh) ? nf(cell.gwh) + ' GWh' : 'thiếu số liệu'}<br>${o.fld === 'r3' ? 'Rolling 3M YoY' : o.fld === 'yy' ? 'YoY lũy kế từ đầu năm (công bố)' : 'YoY'}: ${num(cell.v) ? pct(cell.v, 1) : 'thiếu số liệu'}${STATUS[cell.st] ? ' (' + STATUS[cell.st] + ')' : ''}<br><span class="pdd-tip-s">Nguồn: ${st.length ? esc(st.slice(0, 2).join('; ')) : 'không có'}</span>`);
     };
     svg.addEventListener('mousemove', onMove); svg.addEventListener('mouseleave', () => tip.hide());
   }
@@ -368,16 +390,16 @@
   const regCard = (seg, title) => ({
     id: 'reg-' + seg.toLowerCase(), title, h: 290, v: 'yoy', map: { gwh: 'gwh', yoy: 'yoy' },
     options: () => [{ id: 'yoy', label: 'YoY %' }, { id: 'gwh', label: 'GWh' }, { id: 'idx', label: 'Indexed 100' }],
-    extraControls: (st, toggle) => [{ kind: 'chips', label: 'Khu vực', options: regionIds().map((id, i) => { const e = get(id, seg, G.freq), has = !!(e && e.pts.size); return { id, label: geoName(id), color: REG_PALETTE[i % REG_PALETTE.length], off: !has, title: has ? '' : 'Chưa có số liệu nhóm này' }; }), get: id => !st.off.includes(id), click: toggle }],
+    extraControls: (st, toggle) => [{ kind: 'chips', label: 'Khu vực', options: regionIds().map((id, i) => { const e = get(id, seg, G.freq), has = !!(e && e.pts.size); return { id, label: geoShort(id), color: REG_PALETTE[i % REG_PALETTE.length], off: !has, title: has ? '' : 'Chưa có số liệu nhóm này' }; }), get: id => !st.off.includes(id), click: toggle }],
     build(st) {
       if (!B || !(B.series || []).length) return { empty: 'gói dữ liệu nhu cầu điện chưa có số liệu (series rỗng)' };
       const f = G.freq, ids = regionIds(), es = ids.map(id => get(id, seg, f)), have = ids.filter((id, i) => es[i] && es[i].pts.size), lack = ids.filter(id => !have.includes(id));
-      if (!have.length) return { empty: 'chưa khu vực nào có số liệu nhóm "' + (SEG_SHORT[seg]) + '"; thiếu ' + lack.map(geoName).join(', ') };
+      if (!have.length) return { empty: 'chưa khu vực nào có số liệu nhóm "' + (SEG_SHORT[seg]) + '"; thiếu ' + lack.map(geoShort).join(', ') };
       const act = have.filter(id => !st.off.includes(id));
       if (!act.length) return { empty: 'chưa chọn khu vực nào để so sánh' };
       const per = axisOf(act.map(id => get(id, seg, f)), f); if (!per.length) return { empty: 'không có số liệu trong khoảng thời gian đã chọn' };
       const fld = st.v === 'yoy' ? 'yoy' : 'gwh';
-      const datasets = ids.map((id, i) => { if (!have.includes(id)) return null; const d = ds(geoName(id), es[i], per, fld, { color: REG_PALETTE[i % REG_PALETTE.length], key: id, hidden: st.off.includes(id), unit: st.v === 'yoy' ? '%' : 'GWh' }); return anyVal(d.data) ? d : null; }).filter(Boolean);
+      const datasets = ids.map((id, i) => { if (!have.includes(id)) return null; const d = ds(geoShort(id), es[i], per, fld, { color: REG_PALETTE[i % REG_PALETTE.length], key: id, hidden: st.off.includes(id), unit: st.v === 'yoy' ? '%' : 'GWh' }); return anyVal(d.data) ? d : null; }).filter(Boolean);
       let baseNote = '';
       if (st.v === 'idx') {
         const live = datasets.filter(d => !d.hidden);
@@ -390,17 +412,20 @@
       return { freq: f, periods: per, labels: per.map(p => plabel(p, f)), datasets, zeroLine: st.v === 'yoy',
         y: st.v === 'yoy' ? { pct: true, unit: '%', title: '% so cùng kỳ' } : st.v === 'idx' ? { unit: 'idx', title: 'chỉ số, kỳ gốc = 100' } : { unit: 'GWh', zero: true, title: 'GWh' },
         sub: st.v === 'yoy' ? '% so cùng kỳ năm trước' : st.v === 'idx' ? 'Indexed 100' : 'GWh',
-        note: [baseNote, lack.length ? 'Chưa có số: ' + lack.map(geoName).join(', ') + '.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
+        note: [baseNote, lack.length ? 'Chưa có số: ' + lack.map(geoShort).join(', ') + '.' : '', scopeNote(es, per)].filter(Boolean).join(' ') };
     }
   });
   // (13) mùa vụ
   const c13 = {
-    id: 'season', title: 'Tính mùa vụ của nhu cầu điện', span: 'full', h: 300, v: 'gwh', map: { gwh: 'gwh' }, init: { seg: 'INDUSTRY_CONSTRUCTION' },
+    id: 'season', title: 'Tính mùa vụ của nhu cầu điện', span: 'full', h: 300, v: 'gwh', map: { gwh: 'gwh' }, init: { seg: 'INDUSTRY_CONSTRUCTION', segUser: false },
     options: () => [{ id: 'gwh', label: 'GWh/tháng' }, { id: 'gpd', label: 'GWh/ngày bình quân tháng' }],
-    extraControls: (st) => [{ kind: 'seg', label: 'Nhóm', options: NSEG.concat(['TOTAL']).map(id => ({ id, label: SEG_SHORT[id], off: !(get(G.geo, id, 'M') && get(G.geo, id, 'M').pts.size) })), get: id => st.seg === id, click: id => { st.seg = id; cards.find(c => c.def.id === 'season').draw(); } }],
+    extraControls: (st) => [{ kind: 'seg', label: 'Nhóm', options: NSEG.concat(['TOTAL']).map(id => ({ id, label: SEG_SHORT[id], off: !(get(G.geo, id, 'M') && [...get(G.geo, id, 'M').pts.values()].some(pt => num(pt.gwh))) })), get: id => st.seg === id, click: id => { st.seg = id; st.segUser = true; cards.find(c => c.def.id === 'season').draw(); } }],
     build(st) {
       const gate = geoGate(); if (gate) return { empty: gate };
+      const okSeg = id => { const x = get(G.geo, id, 'M'); return !!(x && [...x.pts.values()].some(pt => num(pt.gwh))); };
+      if (!st.segUser && !okSeg(st.seg)) { const alt = NSEG.concat(['TOTAL']).find(okSeg); if (alt) st.seg = alt; }
       let seg = st.seg; const e = get(G.geo, seg, 'M'); if (!e || !e.pts.size) return { empty: geoName(G.geo) + ' chưa có số liệu theo tháng nhóm "' + segName(seg) + '"' };
+      if (!okSeg(seg)) return { empty: geoName(G.geo) + ' chưa có GWh theo tháng nhóm "' + segName(seg) + '" (chỉ có tăng trưởng/tỷ trọng công bố)' };
       const byY = new Map(); e.pts.forEach((pt, p) => { const v = st.v === 'gpd' ? (num(pt.gpd) ? pt.gpd : (num(pt.gwh) ? pt.gwh / dim(p) : null)) : val(pt, 'gwh'); if (v == null) return; const y = p.slice(0, 4); if (!byY.has(y)) byY.set(y, new Array(12).fill(null)); byY.get(y)[+p.slice(5, 7) - 1] = { v, pt, p }; });
       const years = [...byY.keys()].sort().slice(-5); if (!years.length) return { empty: 'chưa có số liệu tháng' };
       const col = segColor(seg), datasets = years.map((y, i) => {
@@ -423,21 +448,23 @@
     { grp: 'Mùa vụ', defs: [c13] }
   ];
   let root = null, built = false;
-  const refreshAll = () => cards.forEach(c => c.draw());
+  let scopeLine = null;
+  const updScope = () => { if (!scopeLine) return; const sc = geoScope(G.geo); scopeLine.innerHTML = 'Đang xem: <b>' + esc(geoName(G.geo)) + '</b> · phạm vi (scope) ' + (sc.length ? esc(sc.join(', ')) : 'chưa rõ') + (G.auto ? ' · Toàn quốc chưa có số liệu theo nhóm nên mở khu vực có nhiều số liệu nhóm nhất; không thay thế cho Toàn quốc.' : ''); };
+  const refreshAll = () => { updScope(); cards.forEach(c => c.draw()); };
   function filterBar() {
     const bar = h('div', 'pdd-filters'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Bộ lọc chung của các chart');
     const seg = (label, key, opts, onPick, isOn) => { const g = h('div', 'pdd-seg'); g.append(h('span', 'pdd-seg-l', esc(label))); opts.forEach(([id, lab, off, title]) => { const b = h('button', 'pdd-opt' + (isOn(id) ? ' on' : ''), esc(lab)); b.type = 'button'; b.dataset.k = key; b.dataset.id = id; b.setAttribute('aria-pressed', String(isOn(id))); if (off) b.disabled = true; if (title) b.title = title; b.onclick = () => onPick(id); g.append(b); }); return g; };
     const geoSel = h('div', 'pdd-seg'); geoSel.append(h('span', 'pdd-seg-l', 'Khu vực'));
     const sel = h('select', 'pdd-select'); sel.setAttribute('aria-label', 'Khu vực');
     geoOrder().forEach(id => {
-      const g = GEO.get(id), has = geoHasData(id), o = h('option', '', esc(geoName(id) + (has ? '' : id === 'VN' ? ' (chưa có số liệu chính thức toàn quốc)' : ' (chưa có dữ liệu)'))); o.value = id;
-      if (id === 'VN' && !has) o.disabled = true; sel.append(o);
+      const g = GEO.get(id), has = geoHasGroups(id), o = h('option', '', esc(geoName(id) + (has ? '' : id === 'VN' ? ' (chưa có số liệu nhóm toàn quốc)' : ' (chưa có dữ liệu nhóm)'))); o.value = id;
+      if (id === 'VN' && !has) { o.disabled = true; o.title = 'Chưa có số liệu điện thương phẩm chính thức toàn quốc theo tháng/quý; không tự tổng hợp từ các tổng công ty'; } sel.append(o);
     });
-    sel.value = G.geo; sel.onchange = () => { G.geo = sel.value; refreshAll(); };
+    sel.value = G.geo; sel.onchange = () => { G.geo = sel.value; G.auto = false; refreshAll(); };
     geoSel.append(sel);
     const fr = () => seg('Tần suất', 'freq', [['M', 'Tháng'], ['Q', 'Quý']], id => { G.freq = id; sync(); refreshAll(); }, id => G.freq === id);
     const rg = () => seg('Khoảng thời gian', 'range', [['1Y', '1Y'], ['3Y', '3Y'], ['5Y', '5Y'], ['ALL', 'All'], ['CUSTOM', 'Tùy chọn']], id => { G.range = id; sync(); refreshAll(); }, id => G.range === id);
-    const md = () => seg('Chế độ', 'mode', modeOptions().map(([id, lab]) => [id, lab, G.freq === 'Q' && (id === 'r12' || id === 'r3'), G.freq === 'Q' && (id === 'r12' || id === 'r3') ? 'Chỉ có theo tháng' : '']), id => { G.mode = id; broadcast(); sync(); refreshAll(); }, id => G.mode === id);
+    const md = () => seg('Chế độ', 'mode', modeOptions().map(([id, lab]) => [id, lab, G.freq === 'Q' && (id === 'r12' || id === 'r3' || id === 'yy'), G.freq === 'Q' && (id === 'r12' || id === 'r3' || id === 'yy') ? 'Chỉ có theo tháng' : '']), id => { G.mode = id; broadcast(); sync(); refreshAll(); }, id => G.mode === id);
     const slots = { fr: h('div', 'pdd-slot'), rg: h('div', 'pdd-slot'), md: h('div', 'pdd-slot') };
     const cust = h('div', 'pdd-seg pdd-custom'); cust.innerHTML = '<span class="pdd-seg-l">Từ</span><input type="month" aria-label="Từ tháng"><span class="pdd-seg-l">đến</span><input type="month" aria-label="Đến tháng">';
     const [i1, i2] = cust.querySelectorAll('input'); i1.onchange = () => { G.from = i1.value; refreshAll(); }; i2.onchange = () => { G.to = i2.value; refreshAll(); };
@@ -448,21 +475,22 @@
   }
   function broadcast() {
     cards.forEach(c => {
-      if (G.mode === 'def') { c.st.v = c.def.v; return; }
+      if (G.mode === 'def') { c.st.v = c.def.v; if (c.def.mapLine) c.st.line = 'yoy'; return; }
       const to = c.def.map && c.def.map[G.mode]; if (to) c.st.v = to;
+      const tl = c.def.mapLine && c.def.mapLine[G.mode]; if (tl) c.st.line = tl;
     });
   }
 
   function build(host) {
     if (built) return; built = true;
-    G.geo = defaultGeo();
+    G.geo = defaultGeo(); G.auto = G.geo !== 'VN' && !geoHasGroups('VN');
     root = h('div', 'pdd-root'); host.classList.add('pdd-host'); host.append(root);
     const head = h('header', 'pdd-head'); head.innerHTML = '<h3 class="pdd-title">Nhu cầu sử dụng điện</h3><p class="pdd-lede">Điện thương phẩm theo nhóm khách hàng và khu vực, theo tháng/quý. Số liệu theo nguồn công bố; kỳ thiếu để trống, không nội suy.</p>';
     root.append(head);
     if (FIX || (B && B.fixture)) root.append(h('div', 'pdd-banner', '<b>FIXTURE — DỮ LIỆU GIẢ.</b> Chỉ để thử giao diện (?demandFixture=1). Mọi số trên trang này KHÔNG phải số liệu thật.'));
     else if (!B || !(B.series || []).length) root.append(h('div', 'pdd-banner pdd-banner-gap', '<b>Chưa có dữ liệu thật.</b> Gói dữ liệu nhu cầu sử dụng điện chưa có chuỗi nào (series rỗng); các chart bên dưới hiển thị trạng thái thiếu dữ liệu.'));
-    const fb = filterBar(); root.append(fb);
-    const sticky = () => { const nav = document.querySelector('.pp-nav'); if (!nav || innerWidth <= 700) { fb.style.top = '0px'; return; } const nt = parseFloat(getComputedStyle(nav).top) || 0; fb.style.top = Math.round(nt + nav.offsetHeight + 6) + 'px'; };
+    const fb = filterBar(); root.append(fb); scopeLine = h('div', 'pdd-scopeline'); root.append(scopeLine); updScope();
+    const sticky = () => { fb.style.position = ''; const nav = document.querySelector('.pp-nav'); if (!nav || innerWidth <= 700) { fb.style.top = '0px'; return; } const nt = parseFloat(getComputedStyle(nav).top) || 0; fb.style.top = Math.round(nt + nav.offsetHeight + 6) + 'px'; if (fb.offsetHeight > 100) fb.style.position = 'static'; };
     sticky(); addEventListener('resize', sticky);
     DEFS().forEach(g => {
       const sec = h('section', 'pdd-sec'), hd = h('h3', 'pp-grp pdd-grp', esc(g.grp)), grid = h('div', 'pdd-grid' + (g.grid === 2 ? ' two' : ' one'));

@@ -38,7 +38,7 @@ from electricity_consumption.upsert import upsert                               
 
 TS_KEYS = ["period", "frequency", "geography_id", "geography_scope_version", "customer_segment_id",
            "consumption_gwh", "consumption_gwh_per_day", "yoy_pct", "mom_pct", "qoq_pct", "rolling_3m_yoy_pct",
-           "rolling_12m_gwh", "share_pct", "absolute_contribution_gwh", "contribution_pp", "calculation_method",
+           "rolling_12m_gwh", "share_pct", "yoy_ytd_pct", "share_ytd_pct", "absolute_contribution_gwh", "contribution_pp", "calculation_method",
            "data_status", "completeness_status", "source_record_ids", "updated_at"]
 COV_KEYS = ["geography_id", "customer_segment_id", "frequency", "first_available_period", "latest_available_period",
             "expected_period_count", "available_period_count", "missing_period_count", "coverage_pct",

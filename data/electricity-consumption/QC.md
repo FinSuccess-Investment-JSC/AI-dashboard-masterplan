@@ -1,6 +1,6 @@
 # QC — electricity_consumption (sinh tự động, không sửa tay)
 
-Dựng lúc: 2026-12-07T10:46:50+07:00. Chi tiết đầy đủ: `data/electricity-consumption/qc.json`.
+Dựng lúc: 2026-12-07T10:53:50+07:00. Chi tiết đầy đủ: `data/electricity-consumption/qc.json`.
 
 ## 1. Tổng quan
 
@@ -13,12 +13,12 @@ Dựng lúc: 2026-12-07T10:46:50+07:00. Chi tiết đầy đủ: `data/electrici
 | records_duplicate_dropped | 0 |
 | records_unmapped_segment | 31 |
 | keys_with_revision | 42 |
-| series_points | 464 |
-| series | 54 |
+| series_points | 782 |
+| series | 65 |
 | iip_points | 190 |
-| ytd_growth_records_unused | 637 |
+| ytd_growth_records_unused | 0 |
 | lỗi (error) | 0 |
-| cảnh báo (warning) | 73 |
+| cảnh báo (warning) | 82 |
 | thông tin (info) | 154 |
 
 ## 2. Theo file thô
@@ -221,12 +221,24 @@ Dựng lúc: 2026-12-07T10:46:50+07:00. Chi tiết đầy đủ: `data/electrici
 - EVNSPC/TOTAL/2025-07/2026-07: YoY công bố 9.30% khác tự tính 7.76% (lệch 1.54pp)
 - VN/RESIDENTIAL_ADMIN/NSO-2026-01-EVN-DATA-LABELLED-NATIONAL/2025: YoY công bố 1.10% khác tự tính -0.07% (lệch 1.17pp)
 
-### Đổi phạm vi / scope_version — warning (4)
+### yoy_ytd_published_vs_computed — warning (8)
 
+- EVN/TOTAL/EVN-GROUP-COMMERCIAL/2020-05: YoY lũy kế công bố 1.80% khác tự tính từ lũy kế 2.14% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2019-01/2020-05: YoY lũy kế công bố 2.58% khác tự tính từ lũy kế 2.92% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2019-01/2023-08: YoY lũy kế công bố -0.83% khác tự tính từ lũy kế -0.44% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2019-01/2025-02: YoY lũy kế công bố 0.04% khác tự tính từ lũy kế 1.18% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2025-07/2026-07: YoY lũy kế công bố 7.23% khác tự tính từ lũy kế -18.13% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2025-07/2026-08: YoY lũy kế công bố 7.03% khác tự tính từ lũy kế -15.71% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2025-07/2026-09: YoY lũy kế công bố 7.10% khác tự tính từ lũy kế -13.66% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+- EVNSPC/TOTAL/2025-07/2026-10: YoY lũy kế công bố 7.16% khác tự tính từ lũy kế -11.83% (nền năm trước có thể đã điều chỉnh); giữ số công bố
+
+### Đổi phạm vi / scope_version — warning (5)
+
+- EVNCPC: dữ liệu có 2 scope_version (2025-07, BASELINE); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
 - EVNHCMC: dữ liệu có 2 scope_version (2025-07, BASELINE); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
 - EVNNPC: dữ liệu có 2 scope_version (2019-01, 2025-07); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
 - EVNSPC: dữ liệu có 2 scope_version (2019-01, 2025-07); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
-- VN: dữ liệu có 2 scope_version (MOIT-PDP8-REVIEW-LABELLED-NATIONAL, NSO-2026-01-EVN-DATA-LABELLED-NATIONAL); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
+- VN: dữ liệu có 3 scope_version (EVN-RELEASE-LABELLED-NATIONAL, MOIT-PDP8-REVIEW-LABELLED-NATIONAL, NSO-2026-01-EVN-DATA-LABELLED-NATIONAL); mỗi scope là một chuỗi riêng, không nối/tính tăng trưởng xuyên mốc
 
 ## Bảng: Số tháng có sản lượng theo đơn vị × năm (TOTAL; đủ 5 nhóm)
 
