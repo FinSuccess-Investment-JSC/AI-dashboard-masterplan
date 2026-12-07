@@ -115,7 +115,7 @@
     const s = ser('gas_production', 'vn_total', 'monthly'); if (!s) return null; const ys = yearsOf(s).sort((a, b) => b - a);
     const rows = ys.map(y => ({ label: String(y), cells: MONTHS.map((_, m) => { const k = y + '-' + String(m + 1).padStart(2, '0'), v = s.map.get(k); if (st.mode === 'yoy') { const q = yoyAt(s.map, k); return num(q) ? { v: q, text: q.toFixed(1) } : null; } return num(v) ? { v, text: fmt(v, 0) } : null; }) }));
     if (!rows.some(r => r.cells.some(Boolean))) return null;
-    return base(s, { custom: host => D.heatmap(host, { rows, cols: MONTHS.map((_, i) => 'Tháng ' + (i + 1)), diverging: st.mode === 'yoy', unit: st.mode === 'yoy' ? '% so cùng kỳ' : s.unit }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Giá trị tuyệt đối' }, { id: 'yoy', label: 'So cùng kỳ (%)' }] }], unit: st.mode === 'yoy' ? '% so với cùng kỳ' : s.unit, csvRows: [['Năm', ...MONTHS], ...rows.map(r => [r.label, ...r.cells.map(c => (c ? c.v : ''))])] });
+    return base(s, { custom: host => D.heatmap(host, { rows, cols: MONTHS.map((_, i) => 'Tháng ' + (i + 1)), diverging: st.mode === 'yoy', unit: st.mode === 'yoy' ? '% so cùng kỳ' : s.unit }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Giá trị tuyệt đối' }, { id: 'yoy', label: 'So cùng kỳ (%)' }] }], unit: st.mode === 'yoy' ? '% so với cùng kỳ' : s.unit});
   } });
   B.push({ id: 'b8', title: 'B8 · Sản lượng khí trong nước theo năm', time: false, init: { mode: 'yoy' }, build(st) {
     const s = ser('gas_production', 'vn_total', 'monthly'), a = ser('gas_production', 'vn_total', 'annual', r => r.raw.series_id === 'vn_gas_production_nso_annual'); if (!s && !a) return null;
@@ -219,7 +219,7 @@
     const dl = both.map(x => ({ label: D.assetName(x.r.a), v: x.v - x.p })).sort((a, b) => Math.abs(b.v) - Math.abs(a.v));
     const top = dl.slice(0, 10), rest = dl.slice(10).reduce((a, x) => a + x.v, 0), steps = [{ label: 'Kỳ cơ sở ' + D.label(pk, c.f), v: base0, total: true }, ...top, ...(dl.length > 10 ? [{ label: 'Mỏ còn lại', v: rest }] : []), ...(fresh.length ? [{ label: 'Mỏ mới', v: fresh.reduce((a, x) => a + x.v, 0) }] : []), { label: 'Kỳ hiện tại ' + D.label(c.k, c.f), v: cur, total: true }];
     const all = rows.flatMap(x => x.r.s.list);
-    return { custom: host => D.waterfall(host, { steps, unit: u }), sources: D.sources(all), meta: D.meta(all), period: D.label(pk, c.f) + ' → ' + D.label(c.k, c.f), unit: u, note: 'Chỉ tập hợp mỏ có dữ liệu; không phải toàn bộ biến động nguồn khí Việt Nam', csvRows: [['Bước', 'Giá trị (' + u + ')'], ...steps.map(s => [s.label, s.v])] };
+    return { custom: host => D.waterfall(host, { steps, unit: u }), sources: D.sources(all), meta: D.meta(all), period: D.label(pk, c.f) + ' → ' + D.label(c.k, c.f), unit: u, note: 'Chỉ tập hợp mỏ có dữ liệu; không phải toàn bộ biến động nguồn khí Việt Nam'};
   } });
 
 
@@ -276,7 +276,7 @@
       const a = g.split('|')[0], down = g.endsWith('|omon4'), mk = items.map(r => { const sp = msSpan(r), t = msText(r), old = r.raw.superseded === true, ty = msType(t); return { date: sp.date, end: sp.end, txt: sp.txt, label: t, short: old ? '' : ty + ' ' + msShortDate(sp, sp.date), done: r.raw.completed != null ? !!r.raw.completed : r.status !== 'planned milestone', old, src: r.url ? 'Nguồn: ' + r.url.replace(/^https?:\/\//, '').slice(0, 48) : '' }; });
       return { label: down ? 'Ô Môn IV · nhà máy điện (hạ nguồn)' : D.assetName(a), sub: down ? 'không phải EPC/first gas của mỏ' : (D.assets()[a] || {}).operator || '', first: items.map(r => r.end).sort()[0], items: mk };
     }).sort((a, b) => (a.first < b.first ? -1 : 1));
-    return { custom: host => D.gantt(host, { rows }), sources: D.sources(l), meta: D.meta(l), unit: '◆ đặc = đã hoàn thành · ◇ rỗng = kế hoạch công bố · thanh mờ = khoảng (quý/năm)' + (hasOld ? ' · ◇ mờ nét đứt = kế hoạch đã được thay' : ''), csvRows: [['Dự án', 'Mốc', 'Thời điểm', 'Trạng thái'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.txt, i.old ? 'Kế hoạch đã thay' : i.done ? 'Đã hoàn thành' : 'Kế hoạch']))] };
+    return { custom: host => D.gantt(host, { rows }), sources: D.sources(l), meta: D.meta(l), unit: '◆ đặc = đã hoàn thành · ◇ rỗng = kế hoạch công bố · thanh mờ = khoảng (quý/năm)' + (hasOld ? ' · ◇ mờ nét đứt = kế hoạch đã được thay' : '')};
   } });
   const capObs = () => D.obs({ status: 'any', where: r => r.ds === 'gas_project_capacity' && /planned capacity/.test(r.status) });
   const CAPN = { pipeline_design_capacity: 'công suất đường ống', pipeline_design_capacity_qd338: 'công suất đường ống (QĐ 338/QĐ-TTg)', gas_plant_design_capacity_qd338: 'công suất nhà máy xử lý khí (QĐ 338/QĐ-TTg)', gsa_plateau_volume: 'sản lượng GSA (plateau)', planned_gas_supply: 'nguồn khí kế hoạch' };
@@ -290,7 +290,7 @@
       { label: 'cận dưới', data: it.map(r => (isR(r) ? +r.raw.value_min : null)), type: 'bar', stack: 'c', color: 'rgba(0,0,0,0)', legend: false, notip: true },
       { label: 'Khoảng công suất công bố (cận dưới → cận trên)', data: it.map(r => (isR(r) ? +r.raw.value_max - +r.raw.value_min : null)), type: 'bar', stack: 'c', color: C.cl, hatch: true, tiponly: true, tip: tr },
       { label: 'Công suất thiết kế (kế hoạch)', data: it.map(r => (isR(r) ? null : r.v)), type: 'bar', stack: 'c', color: C.gas, hatch: true }
-    ], stacked: true, horizontal: true, y: { title: unit }, sources: D.sources(use), meta: D.meta(use), unit, controls: ctl, h: Math.max(220, 60 + it.length * 34), note: 'Công suất thiết kế/kế hoạch, không phải sản lượng thực tế', csvRows: [['Dự án', 'Chỉ tiêu', 'Giá trị hoặc cận dưới', 'Cận trên', 'Đơn vị'], ...it.map(r => [D.assetName(r.asset), CAPN[r.metric] || r.metric, isR(r) ? r.raw.value_min : r.v, isR(r) ? r.raw.value_max : '', unit])] };
+    ], stacked: true, horizontal: true, y: { title: unit }, sources: D.sources(use), meta: D.meta(use), unit, controls: ctl, h: Math.max(220, 60 + it.length * 34), note: 'Công suất thiết kế/kế hoạch, không phải sản lượng thực tế'};
   } });
   G_.push({ id: 'g3', title: 'G3 · Công suất nguồn khí bổ sung (theo năm dự kiến vận hành)', time: false, init: {}, build(st) {
     const l = capObs(); if (!l.length) return null; const { u, ctl } = capUnit(l, st), use = l.filter(r => r.unit === u), yr = r => +(r.raw.target_year || r.raw.expected_year || r.raw.first_gas_year || 0);

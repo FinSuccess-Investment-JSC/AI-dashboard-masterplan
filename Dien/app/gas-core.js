@@ -65,7 +65,7 @@
     if (freq === 'semiannual') return (m <= 6 ? '6T đầu/' : '6T cuối/') + y.slice(2);
     return String(m).padStart(2, '0') + '/' + y.slice(2);
   };
-  /* Nhãn kỳ đầy đủ năm cho chân card, caption và CSV: T11/2026 · Q3/2026 · 6T đầu/2026 · 2026. */
+  /* Nhãn kỳ đầy đủ năm cho chân card, caption: T11/2026 · Q3/2026 · 6T đầu/2026 · 2026. */
   NS.periodLabel = (end, freq) => {
     const s = String(end || ''); if (!/^\d{4}/.test(s)) return s;
     const y = s.slice(0, 4), m = +s.slice(5, 7) || 1;
@@ -443,50 +443,16 @@
   /* Chuẩn Điện (rút từ share-image.js, chart-cards.js, power-chart-source.js):
      - thẻ là .viz-block có canvas/svg → FinShareImage.scan tự gắn thanh "Phóng to · Ghép · Chia sẻ ảnh" (PNG có logo FinSuccess, tiêu đề, kỳ, nguồn);
      - dòng .chart-source-line "Kỳ … · Công bố: …" để caption/ảnh đọc được kỳ dữ liệu; dòng .pw-src "Nguồn: …" nằm cuối thẻ, canh phải;
-     - CSV: BOM UTF-8, dấu phẩy, ngoặc kép khi có , ; " hoặc xuống dòng, tên file dien-<mô-tả>-<yyyymmdd>.csv; nút "Tải CSV" nằm chung thanh công cụ. */
+     */
   const cards = [];
-  const download = (name, blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
-  const slug = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
-  const stamp = () => { const d = new Date(); return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0'); };
-  const q = v => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  /* Nhãn kỳ trong CSV: tránh Excel đọc "12/21" thành ngày → T12/2021, Q3/2026, 6T đầu/2026. */
-  const csvLabel = l => { const t = String(l).replace(/\n/g, ' ').trim(); let m;
-    if ((m = t.match(/^(\d{2})\/(\d{2})$/))) return 'T' + (+m[1]) + '/20' + m[2];
-    if ((m = t.match(/^Q(\d)\/(\d{2})$/))) return 'Q' + m[1] + '/20' + m[2];
-    if ((m = t.match(/^(6T (?:đầu|cuối))\/(\d{2})$/))) return m[1] + '/20' + m[2];
-    return t; };
-  /* Trả về mảng dòng CSV (mảng ô) hoặc [] nếu chart không có bảng số để xuất. model.csvRows (header ở dòng đầu) được ưu tiên. */
-  const csvTable = (m) => {
-    const rows = [], unitOf = (d, p) => (d.y === 'y2' ? p.y2 && p.y2.title : p.y && p.y.title) || m.unit || '';
-    const head = (d, p) => { const u = unitOf(d, p); return d.label + (u ? ' (' + u + ')' : ''); };
-    const addC = (name, p) => {
-      if (name) rows.push([name]);
-      rows.push(['Kỳ', ...p.datasets.map(d => head(d, p))]);
-      p.labels.forEach((l, i) => rows.push([csvLabel(l), ...p.datasets.map(d => { const v = d.data[i]; return v == null ? '' : typeof v === 'number' ? Math.round(v * 1e6) / 1e6 : v; })]));
-    };
-    if (m.csvRows) return m.csvRows.slice();
-    if (m.panels) m.panels.forEach((p, i) => { if (i) rows.push([]); addC(p.title || '', p); });
-    else if (m.labels && m.datasets) addC('', m);
-    return rows;
-  };
-  /* Phần chú thích sau bảng số: tiêu đề, đơn vị, nguồn, kỳ, phạm vi — cách một dòng trống để bảng số vẫn đọc được bằng pandas/Excel. */
-  const csvOf = (m, title) => {
-    const t = csvTable(m); if (!t.length) return '';
-    const meta = m.meta || {}, srcs = (m.sources || []).map(s => s.label + (s.url ? ' – ' + s.url : '')).join('; ');
-    const note = [['Biểu đồ', title], ['Đơn vị', m.unit || ''], ['Nguồn', srcs], ['Kỳ cuối quan sát', m.period || NS.periodLabel(meta.last, meta.freq)], ['Ngày công bố', NS.dateVi(meta.pub)],
-      ['Trạng thái kỳ cuối', meta.prelim ? 'Số sơ bộ' : meta.est ? 'Ước thực hiện do nguồn công bố' : (meta.status ? NS.statusLabel(meta.status) : '')], ['Phạm vi', NS.scopeLabel(m.scope)], ['Ghi chú', m.note || ''], ['Xuất từ', 'FinSuccess Research · fisc.vn · ' + NS.dateVi(new Date().toISOString())]].filter(r => r[1]);
-    return [...t.map(r => r.map(q).join(',')), '', ...note.map(r => r.map(q).join(','))].join('\n');
-  };
-  NS.csvOf = csvOf;
-  const ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>';
 
   /* def: {id, title, unit, span:'full', build(st)->model|null, init:{...}}
      model: {labels,datasets,...}(cartesian) | {custom(host)} | {panels:[{title,labels,datasets,...}], layout:'grid'|'col'} ;
-            thêm: controls:[{id,label,options:[{id,label,off?}],multi?}], sources:[], meta:{first,last,pub,prelim,est,freq}, period, unit, csvRows, minH, scope, note */
+            thêm: controls:[{id,label,options:[{id,label,off?}],multi?}], sources:[], meta:{first,last,pub,prelim,est,freq}, period, unit, minH, scope, note */
   NS.card = def => {
     const el = h('article', 'gas-card viz-block' + (def.span === 'full' ? ' full' : '')); el.id = 'gas-' + def.id;
     const head = h('header', 'gas-card-h'), title = h('h3', '', esc(def.title)), unit = h('span', 'gas-unit'), ctl = h('div', 'gas-ctl'), tools = h('div', 'gas-tools');
-    tools.innerHTML = '<button type="button" data-a="rz" title="Đặt lại thu phóng" aria-label="Đặt lại thu phóng" hidden>↺ Đặt lại</button><button type="button" data-a="csv" class="gas-csv-fb" title="Tải dữ liệu chart (CSV)" aria-label="Tải dữ liệu chart (CSV)" hidden>' + ICON_DL + '<span>Tải CSV</span></button>';
+    tools.innerHTML = '<button type="button" data-a="rz" title="Đặt lại thu phóng" aria-label="Đặt lại thu phóng" hidden>↺ Đặt lại</button>';
     const top = h('div', 'gas-card-t'); top.append(title, unit); head.append(top, tools);
     /* id bắt đầu bằng "ch" để FinShareImage nhận cả chart SVG (heatmap, waterfall, gantt, sankey) */
     const body = h('div', 'gas-card-b'); body.id = 'chgas-' + def.id;
@@ -494,17 +460,6 @@
     el.append(head, ctl, body, foot, srcLine, noteLine); el.hidden = true;
     const st = Object.assign({ zoom: null }, def.init || {}); let charts = [], model = null;
     const api = { el, def, st, visible: false };
-    const doCsv = () => { if (!model) return; const txt = csvOf(model, def.title); if (txt) download('dien-nguon-cung-khi-' + slug(def.title) + '-' + stamp() + '.csv', new Blob(['﻿' + txt], { type: 'text/csv;charset=utf-8' })); };
-    /* nút CSV nằm chung thanh .fs-tools của FinShareImage (Phóng to · Ghép · Chia sẻ ảnh · Tải CSV); chưa có thanh đó thì dùng nút dự phòng ở tiêu đề */
-    const fb = tools.querySelector('.gas-csv-fb'); fb.onclick = doCsv;
-    const mountCsv = () => {
-      const can = !!model && csvTable(model).length > 0, bar = el.querySelector(':scope > .fs-tools');
-      let b = bar && bar.querySelector('[data-act=csv]');
-      if (bar && !b) { b = document.createElement('button'); b.type = 'button'; b.dataset.act = 'csv'; b.title = 'Tải dữ liệu chart (CSV)'; b.setAttribute('aria-label', 'Tải dữ liệu chart (CSV)'); b.innerHTML = ICON_DL + '<span>Tải CSV</span>'; b.onclick = e => { e.stopPropagation(); doCsv(); }; bar.append(b); }
-      if (b) b.style.display = can ? '' : 'none';
-      fb.hidden = !(can && !bar && !window.FinShareImage);
-    };
-    new MutationObserver(mountCsv).observe(el, { childList: true });
     function draw() {
       charts.forEach(c => { try { c.destroy(); } catch (e) { /* đã huỷ */ } }); charts = []; body.innerHTML = '';
       let m = null; try { m = def.build(st); } catch (err) { console.warn('[gas] ' + def.id, err); }
@@ -537,7 +492,7 @@
       srcLine.innerHTML = 'Nguồn: ' + (srcs || 'N/A');
       noteLine.textContent = [m.scope ? 'Phạm vi: ' + NS.scopeLabel(m.scope) + '.' : '', meta.prelim ? 'Kỳ cuối là số sơ bộ.' : '', meta.est ? 'Kỳ cuối là ước thực hiện do nguồn công bố.' : '', m.note || ''].filter(Boolean).join(' ');
       noteLine.hidden = !noteLine.textContent;
-      mountCsv(); api.onVis && api.onVis();
+      api.onVis && api.onVis();
     }
     api.refresh = draw; api.destroy = () => charts.forEach(c => c.destroy());
     if (def.time !== false) listeners.add(() => { st.zoom = null; draw(); });

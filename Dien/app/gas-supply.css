@@ -90,3 +90,14 @@ body.gas-fs-on{overflow:hidden}
 html[data-theme="dark"] .gas-tools button{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
 @media(max-width:720px){.gas-tools button span{display:none}.gas-tools button{width:32px;padding:0;justify-content:center}.gas-tools button[data-a=rz]{width:auto;padding:0 10px}}
 .gas-card .chart-source-line .chart-primary-source{display:none}
+
+/* 07/12/2026 (người dùng): tiêu đề trong tab Nguồn cung khí không nổi bật: không băng nền, không đậm. Chỉ trong tracker (.gas-sec, .gas-kpis, .gas-card, .gas-subtabs);
+   theme ép h2 bằng nền gradient + font-weight 650 !important với :not(#fs-x), nên chọn thêm hai :not(#id) để thắng độ ưu tiên. Giá trị KPI vẫn đọc được (600). */
+.majorpane .gas-sec>h2.gas-sec-h:not(#fs-x):not(#fs-y),
+.majorpane .gas-sec-h:not(#fs-x):not(#fs-y){background:none!important;background-image:none!important;border-left:0!important;padding:0 0 0 2px!important;font-size:15px!important;font-weight:400!important;letter-spacing:0}
+.gas-card-h h3,.gas-mini-t,.gas-kpi-l,.gas-unit,.gas-seg-l,.gas-timebar,.gas-tools button,.gas-empty{font-weight:400}
+.gas-timebar button.on,.gas-opt.on{font-weight:400}
+.gas-subtabs .tabbtn,.gas-subtabs .tabbtn.active,.gas-subtabs .tabbtn[aria-selected=true]{font-weight:400!important}
+.gas-kpi-v,.gas-kpi-v small,.gas-kpi-d{font-weight:600}
+.gas-svg .gas-ax,.gas-svg .gas-hv,.gas-svg .gas-rl,.gas-svg .gas-gl{font-weight:400}
+.gas-opt,.gas-timebar button,.gas-kpi-p,.gas-kpi-src,.gas-kpi-d .muted,.gas-card .chart-source-line,.gas-card .pw-src,.gas-card .pw-src-note,.gas-card-f{font-weight:400}

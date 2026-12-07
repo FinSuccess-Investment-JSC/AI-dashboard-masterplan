@@ -141,7 +141,7 @@
     const P0 = a.V / a.Q, P1 = b.V / b.Q, dQ = b.Q - a.Q, dP = P1 - P0, steps = [{ label: 'Kim ngạch ' + lab0, v: a.V, total: true, color: C.base }, { label: 'Hiệu ứng khối lượng', v: dQ * P0 }, { label: 'Hiệu ứng đơn giá', v: dP * a.Q }, { label: 'Tương tác', v: dP * dQ }, { label: 'Kim ngạch ' + lab1, v: b.V, total: true, color: C.lng }];
     const ctl = [{ id: 'mode', options: [{ id: 'year', label: 'Năm', off: !years.length }, { id: 'month', label: 'Tháng so cùng kỳ' }] }];
     if (mode === 'year' && years.length > 1) ctl.push({ id: 'y', options: years.map(y => ({ id: y, label: y })) });
-    return { custom: host => D.waterfall(host, { steps, unit: 'triệu USD' }), controls: ctl, sources: x.src, meta: x.meta, unit: 'triệu USD', period: lab0 + ' → ' + lab1, note: 'Phân rã: hiệu ứng KL = ΔQ×P₀; đơn giá = ΔP×Q₀; tương tác = ΔQ×ΔP', csvRows: [['Bước', 'Triệu USD'], ...steps.map(s => [s.label, s.v])] };
+    return { custom: host => D.waterfall(host, { steps, unit: 'triệu USD' }), controls: ctl, sources: x.src, meta: x.meta, unit: 'triệu USD', period: lab0 + ' → ' + lab1, note: 'Phân rã: hiệu ứng KL = ΔQ×P₀; đơn giá = ΔP×Q₀; tương tác = ΔQ×ΔP'};
   } });
 
   B.push({ id: 'l-b9', title: 'LNG nhập khẩu Việt Nam theo năm — nguồn thứ ba (GIIGNL, không phải số hải quan)', time: false, build() {
@@ -177,7 +177,7 @@
     const p = partVol(); if (!p) return null; const w = win(p.keys), ks = w.keys.slice(-36); if (!ks.length) return null;
     const as = p.assets.slice(0, 10), tot = ks.map(k => p.assets.reduce((s, a) => s + (num(p.maps.get(a).get(k)) ? p.maps.get(a).get(k) : 0), 0)), sh = st.mode === 'share';
     const rows = as.map(a => ({ label: p.names.get(a), cells: ks.map((k, i) => { const v = p.maps.get(a).get(k); if (!num(v)) return null; return sh ? (tot[i] > 0 ? { v: v / tot[i] * 100, text: (v / tot[i] * 100).toFixed(0) + '%' } : null) : { v, text: fmt(v, v < 10 ? 1 : 0) }; }) }));
-    return { custom: host => D.heatmap(host, { rows, cols: ks.map(k => D.label(k, 'monthly')), unit: sh ? '% tổng' : p.unit, scheme: 'amber' }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Nghìn tấn' }, { id: 'share', label: 'Tỷ trọng' }] }], sources: p.src, meta: p.meta, unit: sh ? '% tổng nhập khẩu' : p.unit, csvRows: [['Quốc gia', ...ks], ...rows.map(r => [r.label, ...r.cells.map(c => (c ? c.v : ''))])] };
+    return { custom: host => D.heatmap(host, { rows, cols: ks.map(k => D.label(k, 'monthly')), unit: sh ? '% tổng' : p.unit, scheme: 'amber' }), controls: [{ id: 'mode', options: [{ id: 'abs', label: 'Nghìn tấn' }, { id: 'share', label: 'Tỷ trọng' }] }], sources: p.src, meta: p.meta, unit: sh ? '% tổng nhập khẩu' : p.unit};
   } });
   C_.push({ id: 'l-c4', title: 'Đơn giá nhập khẩu LNG theo nước xuất xứ', build() {
     const p = partners('lng_uv'); if (!p) return null; const keep = p.assets.filter(a => p.maps.get(a).size >= 6); if (!keep.length) return null; const w = win(p.keys);
@@ -193,7 +193,7 @@
     const p = partVol(); if (!p) return null; const ys = yearsOf(p.keys).filter(y => p.assets.some(a => p.maps.get(a).has(y + '-01') || [...p.maps.get(a).keys()].some(k => k.startsWith(y))));
     const y = ys.includes(st.y) ? st.y : last(ys); st.y = y;
     const tots = p.assets.map(a => ({ a, v: [...p.maps.get(a).entries()].filter(([k]) => k.startsWith(y)).reduce((s, [, v]) => s + (num(v) ? v : 0), 0) })).filter(x => x.v > 0); if (!tots.length) return null;
-    return { custom: host => D.sankey(host, { cols: [tots.map((x, i) => ({ id: x.a, label: p.names.get(x.a), color: colorOf(i) })), [{ id: 'vn', label: 'Việt Nam', color: C.lng }]], links: tots.map((x, i) => ({ s: x.a, t: 'vn', v: x.v, color: colorOf(i) })), unit: p.unit, fmt: v => fmt(v, 0) }), controls: ys.length > 1 ? [{ id: 'y', label: 'Năm', options: ys.map(v => ({ id: v, label: v })) }] : [], sources: p.src, meta: p.meta, unit: p.unit + ' · năm ' + y, note: 'Chỉ nhánh nước → Việt Nam; chưa có dữ liệu xác nhận cả xuất xứ và kho cảng', csvRows: [['Quốc gia', p.unit], ...tots.map(x => [p.names.get(x.a), x.v])] };
+    return { custom: host => D.sankey(host, { cols: [tots.map((x, i) => ({ id: x.a, label: p.names.get(x.a), color: colorOf(i) })), [{ id: 'vn', label: 'Việt Nam', color: C.lng }]], links: tots.map((x, i) => ({ s: x.a, t: 'vn', v: x.v, color: colorOf(i) })), unit: p.unit, fmt: v => fmt(v, 0) }), controls: ys.length > 1 ? [{ id: 'y', label: 'Năm', options: ys.map(v => ({ id: v, label: v })) }] : [], sources: p.src, meta: p.meta, unit: p.unit + ' · năm ' + y, note: 'Chỉ nhánh nước → Việt Nam; chưa có dữ liệu xác nhận cả xuất xứ và kho cảng'};
   } });
 
   /* ================= D. Mirror ================= */
@@ -315,7 +315,7 @@
     const noteTxt = [...byA.keys()].filter(a => cap.some(r => r.asset === a)).map(capTxt).join(' · ') + (undated.length ? ' — chưa có ngày công bố: ' + undated.join('; ') : '');
     const rows = [...byA.entries()].map(([a, it]) => ({ label: D.assetName(a), sub: it.length ? ((D.assets()[a] || {}).operator || '') : 'chưa có mốc có ngày', first: it.map(i => i.date).sort()[0] || '9999', items: it.sort((x, y) => (x.date < y.date ? -1 : 1)) })).sort((a, b) => (a.first < b.first ? -1 : 1));
     const all = [...ms, ...cap];
-    return { custom: host => D.gantt(host, { rows }), sources: D.sources(all), meta: D.meta(all), unit: '◆ đặc = đã hoàn thành / hiện hữu · ◇ rỗng = kế hoạch công bố', note: 'Công suất thiết kế (Mt/năm) theo từng nguồn, không tự chọn khi các nguồn khác nhau — ' + noteTxt, csvRows: [['Kho cảng', 'Mốc', 'Ngày', 'Trạng thái', 'Nguồn'], ...rows.flatMap(r => r.items.map(i => [r.label, i.label, i.date, i.done ? 'Đã hoàn thành' : 'Kế hoạch', i.src])), ...[...byA.keys()].filter(a => cap.some(r => r.asset === a)).map(a => [D.assetName(a), 'Công suất thiết kế', '', '', capTxt(a)])] };
+    return { custom: host => D.gantt(host, { rows }), sources: D.sources(all), meta: D.meta(all), unit: '◆ đặc = đã hoàn thành / hiện hữu · ◇ rỗng = kế hoạch công bố', note: 'Công suất thiết kế (Mt/năm) theo từng nguồn, không tự chọn khi các nguồn khác nhau — ' + noteTxt};
   } });
 
   /* ================= G. LNG bù đắp khí nội địa ================= */
@@ -358,7 +358,7 @@
     const s = gset(st); if (!s || !s.tv) return null; const n = s.keys.length - 1, i = n - s.lag; if (i < 0) return null;
     const v = j => [s.tv[j], s.dv[j], s.gv[j]]; const [t1, d1, g1] = v(n), [t0, d0, g0] = v(i); if (![t1, d1, g1, t0, d0, g0].every(num)) return null;
     const steps = [{ label: 'Tổng kỳ trước', v: t0, total: true, color: C.base }, { label: 'Δ khí nội địa', v: d1 - d0 }, { label: 'Δ LNG tái hóa', v: g1 - g0 }, { label: 'Thành phần khác', v: t1 - t0 - (d1 - d0) - (g1 - g0) }, { label: 'Tổng kỳ này', v: t1, total: true, color: C.gas }];
-    return gm(s, { custom: host => D.waterfall(host, { steps, unit: s.unit }), period: D.label(s.keys[i], s.f) + ' → ' + D.label(s.keys[n], s.f), note: 'Reconcile với tổng khí cung cấp công bố', csvRows: [['Bước', s.unit], ...steps.map(x => [x.label, x.v])] });
+    return gm(s, { custom: host => D.waterfall(host, { steps, unit: s.unit }), period: D.label(s.keys[i], s.f) + ' → ' + D.label(s.keys[n], s.f), note: 'Reconcile với tổng khí cung cấp công bố'});
   } });
 
   /* ================= mount ================= */
