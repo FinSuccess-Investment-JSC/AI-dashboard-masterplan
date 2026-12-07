@@ -222,8 +222,8 @@ G.register('s2', (root, ctx) => {
     // 07/12/2026 (người dùng): bỏ 2.3 chart thiếu hụt lũy kế (cumCard() giữ lại, không gọi); ô KPI thiếu hụt lũy kế giữ ở hàng KPI.
     Q('2.3', 'Cơ cấu loại tàu và nhịp lưu thông theo ngày ra sao?'); compCard(R); calCard(R);
     Q('2.4', 'Tải trọng tàu qua eo biển lớn đến mức nào?'); capCards(R);
-    // 07/12/2026 (người dùng): chuyển câu 'Dòng LNG qua Hormuz so với dầu thô' từ sub-tab Dòng dầu thô & LNG (đã bỏ) sang đây.
-    try { window.GeoFlows.embed && window.GeoFlows.embed.s3 && window.GeoFlows.embed.s3(root, ctx, '2.5'); } catch (e) { console.error('[geo-s2 embed s3]', e); }
+    // 07/12/2026 (người dùng): chuyển câu 'Dòng LNG qua Hormuz so với dầu thô' từ sub-tab Dòng dầu thô & LNG (đã bỏ) sang đây; chỉ hiện khi đang chọn eo Hormuz (dữ liệu WTO chỉ có Hormuz).
+    if (R.key === 'hormuz') try { window.GeoFlows.embed && window.GeoFlows.embed.s3 && window.GeoFlows.embed.s3(root, ctx, '2.5'); } catch (e) { console.error('[geo-s2 embed s3]', e); }
   }
   function rerender() {
     while (live.length) { const x = live.pop(); try { x.destroy && x.destroy(); } catch (e) { /* bo qua */ } }
