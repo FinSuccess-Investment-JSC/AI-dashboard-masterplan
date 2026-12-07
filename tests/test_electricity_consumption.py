@@ -620,3 +620,21 @@ def test_ytd_growth_not_chained_across_scope_and_flags_mismatch(tmp_path):
              rec(y=2026, m=6, ptype="YTD", metric="YOY_GROWTH", val=12.0)]
     res2, qc2, _ = run(tmp_path / "b", recs2)
     assert pt(res2, period="2026-06")["yoy_ytd_pct"] == 12.0 and qc2.count("warning", "yoy_ytd_published_vs_computed") == 1
+
+
+# ---- Quy đổi nhãn phạm vi/loại địa bàn của nguồn ngoài (aliases.py) ----
+def test_alias_scope_va_loai_dia_ban():
+    from scripts.electricity_consumption.aliases import apply_aliases
+    r, ch = apply_aliases({"geography_id": "EVNNPC", "geography_scope_version": "PRE_2025_07", "geography_type": "DISTRIBUTION_UTILITY"})
+    assert r["geography_scope_version"] == "2019-01" and r["geography_scope_original"] == "PRE_2025_07" and r["geography_type"] == "UTILITY" and ch
+    r, _ = apply_aliases({"geography_id": "EVNCPC", "geography_scope_version": "PRE_2025_07"})
+    assert r["geography_scope_version"] == "BASELINE"
+    r, _ = apply_aliases({"geography_id": "EVNSPC", "geography_scope_version": "POST_2025_07"})
+    assert r["geography_scope_version"] == "2025-07"
+    r, _ = apply_aliases({"geography_id": "VN", "geography_scope_version": "VN_NATIONAL", "geography_type": "COUNTRY"})
+    assert r["geography_scope_version"] is None and r["geography_type"] == "NATIONAL"
+    src = {"geography_id": "EVN", "geography_scope_version": "EVN_GROUP"}
+    r, _ = apply_aliases(src)
+    assert r["geography_scope_version"] == "EVN-GROUP-COMMERCIAL" and src["geography_scope_version"] == "EVN_GROUP"  # không sửa bản ghi gốc
+    r, ch = apply_aliases({"geography_id": "EVNNPC", "geography_scope_version": "2019-01"})
+    assert r["geography_scope_version"] == "2019-01" and not ch   # nhãn chuẩn giữ nguyên
