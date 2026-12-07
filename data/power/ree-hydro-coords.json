@@ -1,0 +1,388 @@
+{
+ "built_at": "2026-12-07",
+ "about": "Tọa độ nhà máy thủy điện thuộc hệ sinh thái REE (18 nhà máy trong ree_hydro_dataset_user_2026-12-07.csv). precision: exact = hình học/điểm nhà máy xác định; approx = tâm xã/trang Wikipedia/đồng thuận nhiều nguồn; none = không có. needs_verification = nguồn mâu thuẫn hoặc chỉ có tọa độ cấp xã.",
+ "rows": [
+  {
+   "plant_id": "REE_HYD_001",
+   "plant_name": "Vĩnh Sơn",
+   "lat": 14.3709,
+   "lon": 108.7152,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/320351744",
+   "note": "Khớp PowerAtlas trong 2,3 km.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 14.3656,
+     "lon": 108.6943,
+     "source": "PowerAtlas vinh-son",
+     "distance_km": 2.3
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_002",
+   "plant_name": "Sông Hinh",
+   "lat": 12.9228,
+   "lon": 109.0175,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/1395472729",
+   "note": "Ba nguồn lệch tới ~8 km (Wikipedia/PowerAtlas có thể là đập hoặc hồ; OSM là nhà máy). Giữ điểm OSM.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 12.936063,
+     "lon": 108.944385,
+     "source": "vi.wikipedia Thủy điện Sông Hinh",
+     "distance_km": 8.1
+    },
+    {
+     "lat": 12.9281,
+     "lon": 108.9936,
+     "source": "PowerAtlas song-hinh",
+     "distance_km": 2.7
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_003",
+   "plant_name": "Thượng Kon Tum",
+   "lat": 14.6941,
+   "lon": 108.2299,
+   "precision": "approx",
+   "source": "PowerAtlas, khớp vi.wikipedia Thủy điện Thượng Kon Tum",
+   "source_url": "https://inzonex.co.uk/poweratlas/plant/thuong-kon-tum.html",
+   "note": "Hai nguồn độc lập đồng thuận quanh 14,69°N 108,23°E (gần Kon Plông). Điểm OSM node đang có trong repo lệch ~21 km nên không dùng.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 14.69666667,
+     "lon": 108.22888889,
+     "source": "vi.wikipedia Thủy điện Thượng Kon Tum",
+     "distance_km": 0.3
+    },
+    {
+     "lat": 14.8123,
+     "lon": 108.3802,
+     "source": "OSM node/12199322222 (repo hiện tại)",
+     "distance_km": 20.8
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_004",
+   "plant_name": "Thác Bà",
+   "lat": 21.747,
+   "lon": 105.0233,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/1263839734",
+   "note": "Trùng PowerAtlas; vi.wikipedia Hồ Thác Bà 21,749°N 105,0231°E.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 21.7471,
+     "lon": 105.0233,
+     "source": "PowerAtlas thac-ba",
+     "distance_km": 0.0
+    },
+    {
+     "lat": 21.749029,
+     "lon": 105.023108,
+     "source": "vi.wikipedia Hồ Thác Bà",
+     "distance_km": 0.2
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_005",
+   "plant_name": "Mường Hum",
+   "lat": 22.5583,
+   "lon": 103.7442,
+   "precision": "approx",
+   "source": "vi.wikipedia Thủy điện Mường Hum",
+   "source_url": "https://vi.wikipedia.org/wiki/Th%E1%BB%A7y_%C4%91i%E1%BB%87n_M%C6%B0%E1%BB%9Dng_H%C3%B9m",
+   "note": "Tọa độ ở mức trang Wikipedia, không phải hình học nhà máy; PowerAtlas lệch ~3,7 km.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 22.5404,
+     "lon": 103.7142,
+     "source": "PowerAtlas muong-hum",
+     "distance_km": 3.7
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_006",
+   "plant_name": "Bản Xèo",
+   "lat": 22.5281,
+   "lon": 103.7517,
+   "precision": "approx",
+   "source": "Wikidata Q10743199 (xã Bản Xèo, tọa độ cấp xã)",
+   "source_url": "https://www.wikidata.org/wiki/Q10743199",
+   "note": "Tâm xã, không phải vị trí nhà máy; chưa tìm được tọa độ nhà máy.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 22.524444,
+     "lon": 103.749444,
+     "source": "Wikidata Q10743199 giá trị thứ hai",
+     "distance_km": 0.5
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_007",
+   "plant_name": "Thác Bà 2",
+   "lat": 21.7261,
+   "lon": 105.0536,
+   "precision": "approx",
+   "source": "Wikidata Q10770836 (xã Hán Đà, tọa độ cấp xã)",
+   "source_url": "https://www.wikidata.org/wiki/Q10770836",
+   "note": "Tâm xã Hán Đà (Yên Bình), không phải vị trí nhà máy; chưa tìm được tọa độ nhà máy.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 21.72138889,
+     "lon": 105.05055556,
+     "source": "Wikidata Q10770836 giá trị thứ nhất",
+     "distance_km": 0.6
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_008",
+   "plant_name": "Nậm Ban 2",
+   "lat": 22.4001,
+   "lon": 103.1057,
+   "precision": "approx",
+   "source": "vi.wikipedia Thủy điện Nậm Ban",
+   "source_url": "https://vi.wikipedia.org/wiki/Th%E1%BB%A7y_%C4%91i%E1%BB%87n_N%E1%BA%ADm_Ban",
+   "note": "Trang Wikipedia tên \"Thủy điện Nậm Ban\"; chưa xác nhận trùng chính xác Nậm Ban 2 (22 MW). Không có nguồn độc lập thứ hai.",
+   "needs_verification": true,
+   "alternatives": []
+  },
+  {
+   "plant_id": "REE_HYD_009",
+   "plant_name": "Đắk Nghé",
+   "lat": 14.5371,
+   "lon": 108.1753,
+   "precision": "approx",
+   "source": "Tâm xã Đăk Kôi (vi.wikipedia, giá trị đang dùng trong data/power-plants.json)",
+   "source_url": "https://vi.wikipedia.org/wiki/%C4%90%C4%83k_K%C3%B4i",
+   "note": "MÂU THUẪN: dataset REE ghi địa phương Măng Cành (Kon Plông) nhưng tọa độ trong repo là tâm xã Đăk Kôi (Kon Rẫy), cách ~13 km điểm Măng Đen. Không tìm được nguồn tọa độ nhà máy (PowerAtlas, OSM, GEM đều không có). Cần xác minh trước khi coi là đúng.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 14.59972389,
+     "lon": 108.29201976,
+     "source": "tâm xã Măng Đen (vi.wikipedia), chỉ để tham chiếu, chưa phải Măng Cành",
+     "distance_km": 14.4
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_010",
+   "plant_name": "Thác Mơ",
+   "lat": 11.8589,
+   "lon": 107.014,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/690496944",
+   "note": "Khớp Wikipedia và PowerAtlas trong 0,6 km.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 11.85777778,
+     "lon": 107.01916667,
+     "source": "vi.wikipedia Thủy điện Thác Mơ",
+     "distance_km": 0.6
+    },
+    {
+     "lat": 11.8578,
+     "lon": 107.0193,
+     "source": "PowerAtlas thac-mo",
+     "distance_km": 0.6
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_011",
+   "plant_name": "Đại Nga",
+   "lat": 11.5156,
+   "lon": 107.8668,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/1205471469",
+   "note": "Wikipedia lệch 2,8 km; PowerAtlas lệch ~10 km (ngoại lệ).",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 11.540448,
+     "lon": 107.872343,
+     "source": "vi.wikipedia Thủy điện Đại Nga",
+     "distance_km": 2.8
+    },
+    {
+     "lat": 11.4219,
+     "lon": 107.8754,
+     "source": "PowerAtlas dai-nga",
+     "distance_km": 10.5
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_012",
+   "plant_name": "Đắk Rơ Sa",
+   "lat": 14.74713,
+   "lon": 107.83583,
+   "precision": "exact",
+   "source": "OpenStreetMap way \"Dak Ro Sa\" qua data/power/plants/osm-vn.json; PowerAtlas dak-ro-sa (7,5 MW) trùng",
+   "source_url": "https://www.openstreetmap.org/way/1466065800",
+   "note": "Hai nguồn trùng điểm; công suất 7,5 MW khớp dataset REE. Tâm xã Ngọk Tụ (14,7167°N 107,795°E) cách ~5 km.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 14.7473,
+     "lon": 107.8358,
+     "source": "PowerAtlas dak-ro-sa",
+     "distance_km": 0.0
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_013",
+   "plant_name": "Đắk Rơ Sa 2",
+   "lat": 14.7135,
+   "lon": 107.8211,
+   "precision": "approx",
+   "source": "PowerAtlas dak-ro-sa-2 (nguồn tổng hợp, chỉ một nguồn)",
+   "source_url": "https://inzonex.co.uk/poweratlas/plant/dak-ro-sa-2.html",
+   "note": "Chỉ có PowerAtlas (2,4 MW, Dak Ro Sa Hydropower JSC); không có OSM/Wikipedia để đối chiếu. Cách Đắk Rơ Sa khoảng 4 km.",
+   "needs_verification": true,
+   "alternatives": []
+  },
+  {
+   "plant_id": "REE_HYD_014",
+   "plant_name": "Srok Phu Miêng",
+   "lat": 11.7686,
+   "lon": 106.7566,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/481433552",
+   "note": "Khớp Wikipedia và PowerAtlas trong 0,2 km.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 11.76861111,
+     "lon": 106.755,
+     "source": "vi.wikipedia Thủy điện Srok Phu Miêng",
+     "distance_km": 0.2
+    },
+    {
+     "lat": 11.7689,
+     "lon": 106.7564,
+     "source": "PowerAtlas srok-phu-mieng",
+     "distance_km": 0.0
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_015",
+   "plant_name": "Sông Ba Hạ",
+   "lat": 13.0226,
+   "lon": 108.9039,
+   "precision": "approx",
+   "source": "PowerAtlas song-ba-ha, khớp vi.wikipedia Thủy điện Sông Ba Hạ",
+   "source_url": "https://inzonex.co.uk/poweratlas/plant/song-ba-ha.html",
+   "note": "Hai nguồn độc lập đồng thuận quanh 13,02°N 108,90°E; điểm OSM trong repo (13,0653°N 108,9129°E) lệch ~4,8 km nên không dùng.",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 13.02166667,
+     "lon": 108.90611111,
+     "source": "vi.wikipedia Thủy điện Sông Ba Hạ",
+     "distance_km": 0.3
+    },
+    {
+     "lat": 13.0653,
+     "lon": 108.9129,
+     "source": "OSM way/827889670 (repo hiện tại)",
+     "distance_km": 4.8
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_016",
+   "plant_name": "Bình Điền",
+   "lat": 16.3185,
+   "lon": 107.5003,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/290840226",
+   "note": "Khớp Wikipedia và PowerAtlas trong 0,4 km.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 16.319696,
+     "lon": 107.49913,
+     "source": "vi.wikipedia Thủy điện Bình Điền",
+     "distance_km": 0.2
+    },
+    {
+     "lat": 16.3172,
+     "lon": 107.5028,
+     "source": "PowerAtlas binh-dien",
+     "distance_km": 0.3
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_017",
+   "plant_name": "A Lưới",
+   "lat": 16.2759,
+   "lon": 107.3617,
+   "precision": "approx",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/479326581",
+   "note": "Ba nguồn lệch nhau tới ~22 km (Wikipedia 16,20°N 107,16°E; PowerAtlas 16,23°N 107,27°E). Giữ điểm OSM nhưng cần xác minh (đập và nhà máy cách xa nhau).",
+   "needs_verification": true,
+   "alternatives": [
+    {
+     "lat": 16.19946,
+     "lon": 107.163063,
+     "source": "vi.wikipedia Thủy điện A Lưới",
+     "distance_km": 22.8
+    },
+    {
+     "lat": 16.2266,
+     "lon": 107.2728,
+     "source": "PowerAtlas a-luoi",
+     "distance_km": 11.0
+    }
+   ]
+  },
+  {
+   "plant_id": "REE_HYD_018",
+   "plant_name": "Đa Siat",
+   "lat": 11.8441,
+   "lon": 107.6217,
+   "precision": "exact",
+   "source": "OpenStreetMap (power=plant) qua data/power/plants/osm-vn.json",
+   "source_url": "https://www.openstreetmap.org/way/1229806942",
+   "note": "Wikipedia lệch 2,6 km; tâm xã Bảo Lâm 5 (11,7426°N 107,657°E) lệch ~11 km.",
+   "needs_verification": false,
+   "alternatives": [
+    {
+     "lat": 11.833043,
+     "lon": 107.644112,
+     "source": "vi.wikipedia Thủy điện Đa Siat",
+     "distance_km": 2.7
+    }
+   ]
+  }
+ ]
+}

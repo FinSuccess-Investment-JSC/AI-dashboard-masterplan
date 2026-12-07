@@ -348,19 +348,24 @@
    "why": "tọa độ: commune"
   },
   {
-   "name": "Thủy điện của CTCP Mỹ Hưng Tây Nguyên (tên nhà máy chưa xác minh)",
-   "dup_of": "Thuỷ điện Đại Nga",
-   "why": "CTCP Mỹ Hưng Tây Nguyên (TMP subsidiary) operates Thủy điện Đại Nga 10 MW; mapped 311 is Đại Nga 10 MW at 11.5156,107.8668 = OSM powerhouse w1205471469."
-  },
-  {
-   "name": "Thủy điện của CTCP Thủy điện Đăkrơsa (tên nhà máy chưa xác minh)",
+   "name": "Thủy điện Đắk Rơ Sa",
    "set": {
     "lat": 14.74713,
     "lon": 107.83583
    },
-   "note": null,
+   "note": "Tọa độ cụm Đăkrơsa (OSM way 1466065800); chưa xác định đây là Đắk Rơ Sa (7,5 MW) hay Đắk Rơ Sa 2 (2,4 MW).",
    "src": "https://www.openstreetmap.org/way/1466065800",
-   "why": "tọa độ: exact"
+   "why": "tọa độ: approx (cụm)"
+  },
+  {
+   "name": "Thủy điện Đắk Rơ Sa 2",
+   "set": {
+    "lat": 14.74713,
+    "lon": 107.83583
+   },
+   "note": "Tọa độ cụm Đăkrơsa (OSM way 1466065800); chưa xác định đây là Đắk Rơ Sa (7,5 MW) hay Đắk Rơ Sa 2 (2,4 MW).",
+   "src": "https://www.openstreetmap.org/way/1466065800",
+   "why": "tọa độ: approx (cụm)"
   },
   {
    "name": "Thủy điện Nậm Ban 2",
