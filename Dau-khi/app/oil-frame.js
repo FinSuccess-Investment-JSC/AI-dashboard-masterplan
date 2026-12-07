@@ -304,7 +304,6 @@ const PICT = [
       {raw: '#go-kpi-earn'},
       {q: 'Doanh thu và lợi nhuận GAS qua các quý ra sao?', id: 'gores', main: ['#chGoRes']},
       {q: 'Biên lợi nhuận GAS thay đổi thế nào?', id: 'gomargin', main: ['#chGoMargin']},
-      {raw: '#go-gaps'},
       L('#of-mt4-plan', 'Nhu cầu khí cho phát điện đến 2030', 'Quy hoạch điện VIII điều chỉnh: nhiệt điện LNG và khí trong nước'),
     ]},
   // 04/12/2026 (người dùng): làm lại cả sub-tab thành Vietnam Refinery Intelligence — thẻ do app/oil-refinery.js dựng (vùng chờ #rf-stage),
