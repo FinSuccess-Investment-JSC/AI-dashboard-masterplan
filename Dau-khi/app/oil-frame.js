@@ -318,22 +318,32 @@ const PICT = [
     ]},
   {k: 'crude', t: 'Dầu thô toàn cầu', goal: 'Cung – cầu, tồn kho và giá dầu thế giới: biến đầu vào chung của mọi khâu trong ngành.',
     kpis: [['old', 'Brent spot'], ['wb'], ['old', 'Tồn kho dầu thô Mỹ']],
-    asof: {sd: ['brent', 'crude_stock', 'gasoline_stock', 'distillate_stock', 'cushing', 'wti_curve', 'wti_cot', 'opec_capacity', 'top_producers', 'world_demand']},
-    // 07/12/2026 (người dùng): theo bố cục Đầu vào – Sản xuất – Đầu ra, đứng ngay trước Lọc dầu.
-    flow: [['in', 'Đầu vào', 'Nguồn cung dầu theo nước, công suất dự phòng OPEC'], ['prod', 'Sản xuất', 'Cân bằng cung – cầu, cầu theo khu vực, tồn kho'], ['out', 'Đầu ra', 'Giá Brent, đường cong kỳ hạn, vị thế quỹ']],
+    asof: {sd: ['brent', 'wti', 'crude_stock', 'cushing', 'us_production', 'wti_curve', 'wti_cot', 'opec_capacity', 'top_producers', 'world_demand']},
+    // 08/12/2026 (người dùng, prompt nâng cấp Dầu khí mục SUB-TAB 03): NGUỒN CUNG → NHU CẦU → CÂN BẰNG → TỒN KHO → GIÁ & KỲ VỌNG.
+    // Thẻ #oc-* do app/oil-crude.js dựng (data/oil-crude.js + SECTOR_DAILY). Thẻ cũ thay thế (không xóa, vào "Nội dung khác của tab cũ"):
+    // #of-contrib-supply/#of-contrib-demand → chế độ "Đóng góp YoY" của #oc-supply/#oc-demand; #chSDCombo → #oc-balance (tháng/quý/năm);
+    // .inventory-overview, dau-khi-06 (tuần cuối tháng), dau-khi-10 Cushing → #oc-stocks, #oc-spr; dau-khi-24 Brent năm → #oc-price; dau-khi-13 → #oc-cot.
+    // Tồn kho xăng, distillate (dau-khi-07, dau-khi-08) chuyển sang Lọc dầu (prompt IV.4): bỏ khỏi đây, thẻ dẫn bên dưới.
+    flow: [['sup', 'Nguồn cung', 'Sản lượng theo nước, công suất dự phòng OPEC, dầu Mỹ'], ['dem', 'Nhu cầu', 'Tiêu thụ dầu theo khu vực'],
+      ['bal', 'Cân bằng', 'Cung − cầu, EIA sửa dự báo'], ['inv', 'Tồn kho', 'Tồn kho thương mại Mỹ, SPR, Cushing'], ['px', 'Giá & kỳ vọng', 'Brent/WTI, đường cong kỳ hạn, vị thế quỹ']],
     items: [
-      {stage: 'in'},
-      {q: 'Nước nào đang kéo nguồn cung dầu tăng hoặc giảm?', id: 'supply', main: ['#of-contrib-supply']},
+      {stage: 'sup'},
+      {q: 'Nước nào đang kéo nguồn cung dầu tăng hoặc giảm?', id: 'supply', main: ['#oc-supply']},
       {q: 'OPEC còn bao nhiêu công suất dự phòng để bù gián đoạn?', id: 'spare', main: ['dau-khi-12']},
-      {stage: 'prod'},
-      {q: 'Thị trường dầu đang dư cung hay thiếu cung?', id: 'sd', main: ['#chSDCombo']},
-      {q: 'Cầu dầu tăng hay giảm, ở khu vực nào?', id: 'demand', main: ['#of-contrib-demand']},
-      // Khối tab Tồn kho Mỹ (chart-cards.js groupInventories) tách ra theo chuẩn Điện: một chart chính, một chart phụ, còn lại xem thêm.
-      {q: 'Tồn kho dầu Mỹ đang tích lũy hay rút xuống?', id: 'stock', main: ['.inventory-overview', 'dau-khi-06'], sup: ['dau-khi-07'], more: ['dau-khi-08', 'dau-khi-10']},
-      {stage: 'out'},
-      {q: 'Giá Brent đang cao hay thấp so với các năm trước?', id: 'brent', main: ['dau-khi-24']},
-      {q: 'Thị trường kỳ hạn đang định giá dầu tương lai thấp hơn hay cao hơn hiện tại?', id: 'curve', main: ['dau-khi-11']},
-      {q: 'Quỹ đầu cơ đang đặt cược giá dầu tăng hay giảm?', id: 'cot', main: ['dau-khi-13']},
+      {q: 'Sản lượng dầu Mỹ và số giàn khoan đang đi lên hay đi xuống?', id: 'usprod', main: ['#oc-us']},
+      {stage: 'dem'},
+      {q: 'Cầu dầu tăng hay giảm, ở khu vực nào?', id: 'demand', main: ['#oc-demand']},
+      {stage: 'bal'},
+      {q: 'Thị trường dầu đang dư cung hay thiếu cung?', id: 'sd', main: ['#oc-balance']},
+      {q: 'EIA đang sửa dự báo cung cầu và giá dầu theo hướng nào?', id: 'revision', main: ['#oc-revision']},
+      {stage: 'inv'},
+      {q: 'Tồn kho dầu thô thương mại Mỹ đang tích lũy hay rút xuống?', id: 'stock', main: ['#oc-stocks']},
+      {q: 'Kho dự trữ chiến lược và Cushing thay đổi ra sao?', id: 'spr', main: ['#oc-spr']},
+      {link: ['#of-mt2-refining', 'Tồn kho xăng và distillate Mỹ', 'Tồn kho sản phẩm lọc dầu theo dõi cùng crack spread', 'Lọc dầu', 'refining']},
+      {stage: 'px'},
+      {q: 'Giá Brent, WTI và chênh lệch giữa hai loại dầu đang ở đâu?', id: 'brent', main: ['#oc-price']},
+      {q: 'Thị trường kỳ hạn đang định giá dầu tương lai thấp hơn hay cao hơn hiện tại?', id: 'curve', main: ['dau-khi-11'], more: ['#oc-spreads']},
+      {q: 'Quỹ đầu cơ đang đặt cược giá dầu tăng hay giảm?', id: 'cot', main: ['#oc-cot']},
     ]},
   // 04/12/2026 (người dùng): làm lại cả sub-tab thành Vietnam Refinery Intelligence — thẻ do app/oil-refinery.js dựng (vùng chờ #rf-stage),
   // các thẻ cũ (dau-khi-18 "70% nhu cầu", dau-khi-20/singapore-crack, #chImpCrude, #of-ops-bsr) không xóa, vào details.of-rest ẩn như quy ước.
@@ -413,6 +423,7 @@ function makeKpi(spec, oldTiles) {
   const [kind, key, label] = spec, S = window.SECTOR_DAILY?.sources || {}, A = (u, t) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : t;
   if (kind === 'old') return oldTiles.find(t => (t.querySelector('.label')?.textContent || '').trim().startsWith(key)) || null;
   if (kind === 'wb') {  // cân bằng cung – cầu năm hiện tại (EIA STEO), cùng chuỗi chart 1.1
+    { const t = window.OilCrude?.kpi?.('balance'); if (t) return t; }  // 08/12/2026: cùng cách tính chart 3.7 (app/oil-crude.js, bình quân theo số ngày)
     const src = S.world_balance, y = +today().slice(0, 4), r = src?.records?.find(x => x.year === y); if (!r) return null;
     return kpiTile(`Cung − cầu ${y}${r.estimate ? 'E' : ''}`, sgn(r.balance, 2), r.balance >= 0 ? 'dư cung' : 'thiếu cung', `triệu thùng/ngày · ${A('https://www.eia.gov/outlooks/steo/', 'EIA STEO ' + (src.issue || ''))}`);
   }
