@@ -2,7 +2,8 @@
    Dữ liệu: data/pvd-rigs.js (scripts/build_pvd_rigs.py ← data/pvd-rigs/*.json). Bốn thẻ dựng bằng mount(host), oil-frame.js gọi:
      01 Gantt lịch hợp đồng (HTML, zoom Năm/Quý/Tháng, đường Hôm nay, bộ lọc, sắp xếp theo tên hoặc hạn hợp đồng)
      02 Tỷ lệ công suất đã có hợp đồng (Chart.js cột chồng theo quý; số ngày giàn / số giàn bình quân / tỷ lệ)
-     03 Giá thuê giàn khoan (thị trường PSI số hóa, PVD theo CTCK)   04 Hiệu suất sử dụng giàn khoan (điểm theo kỳ, không nối)
+     03 Giá thuê giàn khoan (thị trường PSI số hóa, giá từng hợp đồng jack-up Westwood, PVD theo CTCK)
+     04 Hiệu suất sử dụng giàn khoan (đường thị trường: Westwood RigLogix jack-up toàn cầu, data/offshore-rigs.js; PVD điểm theo kỳ, không nối)
    Không có dữ liệu thì để trống; mỗi thanh có nguồn, trang, ngày công bố; quyền chọn và kỳ vọng không tính vào hợp đồng chắc chắn. */
 (() => {
 'use strict';
@@ -18,6 +19,11 @@ const DAY = 86400000, utc = s => Date.parse(s + 'T00:00:00Z');
 const AX0 = utc(P.meta.axis[0]), AX1 = utc(P.meta.axis[1]) + DAY, NDAYS = (AX1 - AX0) / DAY;
 const RIG = new Map(P.rigs.map(r => [r.rig_id, r]));
 const SRC = P.sources;
+// Thị trường giàn khoan quốc tế (data/offshore-rigs.js ← scripts/offshore_rigs/). Điểm: [ngày cuối tháng dữ liệu, giá trị, cờ ('N' cần rà soát, 'D' định nghĩa chưa rõ), DERIVED].
+const W = window.OFFSHORE_RIGS;
+const wMon = (metric, rt) => { const o = {}; (W?.series.find(s => s.metric === metric && s.rig_type === rt)?.points || []).forEach(([d, v, f]) => { o[d.slice(0, 7)] = {v, f}; }); return o; };
+const WW_URL = W?.sources?.westwood_monthly || 'https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard';
+const WW_SRC = `<a href="${WW_URL}" target="_blank" rel="noopener">Westwood RigLogix · Offshore Energy Data Dashboard</a>`;
 // màu theo quy ước: tím đậm = đã ký; teal = gia hạn đã xác nhận; vàng muted = bảo dưỡng, nâng cấp, tái khởi động, di chuyển; tím nhạt viền đứt = quyền chọn, kỳ vọng; xám = chưa có thông tin; đỏ muted = không có việc đã xác nhận
 const ST = {
   firm: {t: 'Hợp đồng đã ký hoặc xác nhận', c: 'firm'}, firm_extension: {t: 'Gia hạn đã xác nhận', c: 'ext'}, maintenance: {t: 'Bảo dưỡng, nâng cấp, tái khởi động, di chuyển', c: 'mnt'},
@@ -227,31 +233,34 @@ function coverageCard(card) {
 }
 
 /* ---------- 03 Giá thuê ---------- */
-const MON = (() => { const out = []; for (let y = 2022, m = 11; y < 2028 || m <= 12; ) { out.push(`${y}-${String(m).padStart(2, '0')}`); if (++m > 12) { m = 1; y++; } if (y === 2028) break; } return out; })();
+const MON = (() => { const out = []; for (let y = 2022, m = 10; y < 2028 || m <= 12; ) { out.push(`${y}-${String(m).padStart(2, '0')}`); if (++m > 12) { m = 1; y++; } if (y === 2028) break; } return out; })();
 const lab = m => `${m.slice(5)}/${m.slice(2, 4)}`;
 function priceCard(card) {
   const S = {mode: 'abs', off: new Set()}, ctl = el('div', 'pg-cc'), sub = el('div', 'chart-sub'), box = el('div', 'ct-canvas'); box.style.cssText = 'position:relative;height:300px'; box.innerHTML = '<canvas id="pvdPrice" role="img" aria-label="Giá thuê giàn khoan, USD mỗi ngày"></canvas>';
   const lg = el('div', 'pg-lg'), note = el('div', 'pg-note');
   const modeSeg = seg([['abs', 'Giá tuyệt đối'], ['yoy', 'So cùng kỳ (%)']], S.mode, v => { S.mode = v; draw(); }); ctl.append(modeSeg);
-  card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: 'Nguồn: PSI cập nhật PVD; Update (VNDirect); BSC Analyst Meeting'}));
+  card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: 'Nguồn: PSI cập nhật PVD; Update (VNDirect); BSC Analyst Meeting; ' + WW_SRC}));
   const mk = (id, name, color, o = {}) => ({id, label: name, color, ...o});
   const marketAll = P.market.filter(m => m.frequency === 'monthly'), mval = Object.fromEntries(marketAll.map(m => [m.period, m.day_rate_usd]));
   const ops = k => P.ops.find(o => o.period === k && o.average_day_rate_usd);
   const yr = (y, v) => MON.map(m => m.startsWith(y) ? v : null);
   const sp25 = P.market.find(m => m.period === '2025' && m.day_rate_usd);
   const guide = P.ops.find(o => o.frequency === 'guidance_range');
+  const fixM = {}; (W?.fixtures || []).filter(f => f.rig_type === 'JACKUP').forEach(f => { fixM[f.date.slice(0, 7)] = f; });
   const SER = [
     mk('mkt', 'Thị trường · PSI, Bloomberg (số ước đọc từ biểu đồ)', '#6B7692', {abs: MON.map(m => mval[m] ?? null), w: 2.4}),
     mk('sp', 'S&P Global · tự nâng cao cấp, bình quân 2025', '#9AA3B8', {abs: yr('2025', sp25?.day_rate_usd), w: 2, dash: [2, 4]}),
+    mk('fix', 'Westwood · giá từng hợp đồng jack-up mới ký (không phải bình quân)', '#1B9A98', {abs: MON.map(m => fixM[m]?.usd_day ?? null), pts: true}),
     mk('pvd25', 'PVD · bình quân JU 2025 (VNDirect 15/06/2026, số thực tế ước tính)', '#2E2A7A', {abs: yr('2025', ops('2025')?.average_day_rate_usd), w: 3.2}),
   ];
   const yoyOf = s => { if (s.id === 'mkt') return MON.map((m, i) => { const a = s.abs[i], b = s.abs[MON.indexOf(`${+m.slice(0, 4) - 1}-${m.slice(5)}`)]; return a != null && b ? (a / b - 1) * 100 : null; });
     return null; };
-  const chart = new Chart($('canvas', card), {type: 'line', data: {labels: MON.map(lab), datasets: SER.map(s => ({label: s.label, data: s.abs, borderColor: s.color, backgroundColor: s.color, borderWidth: s.w, borderDash: s.dash || [], pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: false, hidden: false}))},
+  const chart = new Chart($('canvas', card), {type: 'line', data: {labels: MON.map(lab), datasets: SER.map(s => ({label: s.label, data: s.abs, borderColor: s.color, backgroundColor: s.color, borderWidth: s.pts ? 1.5 : s.w, borderDash: s.dash || [], showLine: !s.pts, pointStyle: s.pts ? 'triangle' : 'circle', pointRadius: s.pts ? 6 : 0, pointHoverRadius: s.pts ? 8 : 4, tension: 0, spanGaps: false, hidden: false}))},
     options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, animation: {duration: 250}, plugins: {legend: {display: false}, tooltip: {filter: i => i.parsed.y != null && SER[i.datasetIndex].label, callbacks: {
       title: items => { const m = MON[items[0].dataIndex]; return `${m.slice(5)}/${m.slice(0, 4)}`; },
       label: c => { const s = SER[c.datasetIndex]; return S.mode === 'yoy' ? ` ${s.label}: ${(c.parsed.y >= 0 ? '+' : '') + nf(c.parsed.y, 1)}% so cùng kỳ` : ` ${s.label}: ${nf(c.parsed.y)} USD/ngày`; },
-      footer: items => { const s = SER[items[0].datasetIndex]; return s.id === 'mkt' ? 'Phạm vi địa lý không ghi trong báo cáo PSI; sai số đọc khoảng ±300 USD' : ''; }}}},
+      footer: items => { const s = SER[items[0].datasetIndex]; if (s.id === 'fix') { const f = fixM[MON[items[0].dataIndex]]; return f ? [f.contract.replace(/^dayrate — /, ''), 'Tháng ký theo bản Westwood, không phải tháng bắt đầu'] : ''; }
+        return s.id === 'mkt' ? 'Phạm vi địa lý không ghi trong báo cáo PSI; sai số đọc khoảng ±300 USD' : ''; }}}},
       scales: {x: {grid: {display: false}, ticks: {color: '#6B7392', font: {size: 11.5}, maxRotation: 0, autoSkip: true, maxTicksLimit: 12}}, y: {beginAtZero: false, grid: {color: '#EEF0F6'}, ticks: {color: '#6B7392', font: {size: 12}}, title: {display: true, text: 'USD/ngày', color: '#6B7392', font: {size: 12, weight: 600}}}}},
     plugins: [{id: 'pgEvents', afterDatasetsDraw(ch) { if (S.mode !== 'abs') return; const ev = P.events.find(e => e.event_type === 'extension_approved' && e.rig_id === 'PVD-V'); if (!ev) return; const i = MON.indexOf(ev.start_date.slice(0, 7)); if (i < 0) return; const {ctx, scales: {x, y}} = ch, px = x.getPixelForValue(i); ctx.save(); ctx.strokeStyle = '#1B9A98'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(px, y.top); ctx.lineTo(px, y.bottom); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#0E7F7B'; ctx.font = '600 10.5px Inter,sans-serif'; ctx.textAlign = 'right'; ctx.fillText('PVD V gia hạn, giá +10%', px - 4, y.top + 12); ctx.restore(); }}]});
@@ -260,7 +269,7 @@ function priceCard(card) {
     SER.forEach((s, i) => { const d = chart.data.datasets[i]; const data = yoy ? yoyOf(s) : s.abs; d.data = data || MON.map(() => null); d.hidden = S.off.has(s.id) || (yoy && !data); });
     const sc = chart.options.scales.y; sc.title.text = yoy ? 'So cùng kỳ (%)' : 'USD/ngày'; sc.ticks.callback = v => yoy ? nf(v, 0) + '%' : nf(v); sc.beginAtZero = false;
     chart.update();
-    sub.textContent = yoy ? 'tăng trưởng so cùng kỳ năm trước · thị trường theo tháng' : 'USD/ngày · tháng 11/2022 đến 10/2026 là chuỗi thị trường theo tháng; giá thuê của PVD chỉ có bình quân năm do CTCK tính, không có số theo quý';
+    sub.textContent = yoy ? 'tăng trưởng so cùng kỳ năm trước · thị trường theo tháng' : 'USD/ngày · đường thị trường PSI theo tháng 11/2022–10/2026; tam giác là giá từng hợp đồng jack-up Westwood nêu (chưa có nguồn công khai cho giá bình quân thị trường); giá của PVD chỉ có bình quân năm do CTCK tính';
     lg.innerHTML = '';
     SER.filter(s => s.label).forEach(s => { if (yoy && !yoyOf(s)) return; const b = el('button', S.off.has(s.id) ? 'off' : '', `<i style="background:${s.color}"></i>${esc(s.label)}`); b.type = 'button'; b.addEventListener('click', () => { S.off.has(s.id) ? S.off.delete(s.id) : S.off.add(s.id); draw(); }); lg.append(b); });
     note.textContent = 'PVD không công bố giá thuê từng giàn hay từng quý; số của PVD là bình quân năm do CTCK tính.';
@@ -274,8 +283,8 @@ function utilCard(card) {
   const S = {mode: 'util', off: new Set()}, ctl = el('div', 'pg-cc'), sub = el('div', 'chart-sub'), box = el('div', 'ct-canvas'); box.style.cssText = 'position:relative;height:300px'; box.innerHTML = '<canvas id="pvdUtil" role="img" aria-label="Hiệu suất sử dụng giàn khoan"></canvas>';
   const lg = el('div', 'pg-lg'), note = el('div', 'pg-note');
   ctl.append(seg([['util', 'Hiệu suất (%)'], ['rigs', 'Số giàn hoạt động']], S.mode, v => { S.mode = v; draw(); }));
-  card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: 'Nguồn: PVD giải trình BCTC; Update (VNDirect); PSI cập nhật PVD; VIS Rating'}));
-  const mkt = Object.fromEntries(P.market.filter(m => m.frequency === 'monthly').map(m => [m.period, m.utilization_pct]));
+  card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: 'Nguồn: ' + WW_SRC + '; PVD giải trình BCTC; Update (VNDirect); PSI cập nhật PVD; VIS Rating'}));
+  const wU = wMon('marketed_committed_utilisation', 'JACKUP'), wT = wMon('total_fleet_utilisation', 'JACKUP'), WF = {mkt: wU, tot: wT};
   const qMid = q => { const [y, n] = q.split('-Q'); return `${y}-${String([2, 5, 8, 11][+n - 1]).padStart(2, '0')}`; };
   const pt = (m, v) => MON.map(x => x === m ? v : null);
   const opQ = P.ops.filter(o => o.frequency === 'quarterly' && o.commercial_utilization_pct != null);
@@ -284,18 +293,20 @@ function utilCard(card) {
   const seaS = P.market.find(m => m.geographic_coverage === 'Đông Nam Á' && m.utilization_pct);
   const vis = P.ops.find(o => o.period === '2023-1H2026');
   const SER = [
-    {id: 'mkt', label: 'Thị trường · PSI, Bloomberg (số ước đọc từ biểu đồ)', color: '#6B7692', data: MON.map(m => mkt[m] ?? null), line: true, w: 2.2},
+    {id: 'mkt', label: 'Jack-up toàn cầu · marketed committed (Westwood)', color: '#6B7692', data: MON.map(m => wU[m]?.v ?? null), line: true, w: 2.2},
+    {id: 'tot', label: 'Jack-up toàn cầu · total, gồm cold-stacked (Westwood)', color: '#9AA3B8', data: MON.map(m => wT[m]?.v ?? null), line: true, w: 1.8, dash: [5, 4]},
     {id: 'co', label: 'PVD · giàn tự nâng sở hữu, theo quý (PVD, VNDirect 15/06/2026)', color: '#2E2A7A', data: company, point: 'circle'},
     {id: 'fy', label: 'PVD · bình quân năm 2025 (VNDirect 15/06/2026)', color: '#2E2A7A', data: pt('2025-07', fy?.commercial_utilization_pct), point: 'rectRot'},
     {id: 'sea', label: 'Đông Nam Á · S&P Global (≈89%)', color: '#1B9A98', data: pt('2026-11', seaS?.utilization_pct), point: 'rect'},
   ];
-  const chart = new Chart($('canvas', card), {type: 'line', data: {labels: MON.map(lab), datasets: SER.map(s => ({label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.hollow ? '#fff' : s.color, borderWidth: s.w || 0, showLine: !!s.line, pointStyle: s.point || 'circle', pointRadius: s.line ? 0 : 6, pointHoverRadius: s.line ? 4 : 8, pointBorderWidth: 2, tension: 0, spanGaps: false, yAxisID: 'y'}))
+  const chart = new Chart($('canvas', card), {type: 'line', data: {labels: MON.map(lab), datasets: SER.map(s => ({label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.hollow ? '#fff' : s.color, borderWidth: s.w || 0, borderDash: s.dash || [], showLine: !!s.line, pointStyle: s.point || 'circle', pointRadius: s.line ? 0 : 6, pointHoverRadius: s.line ? 4 : 8, pointBorderWidth: 2, tension: 0, spanGaps: false, yAxisID: 'y'}))
       .concat([{type: 'bar', label: 'Số giàn', data: [], yAxisID: 'y', hidden: true}])},
     options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'nearest', intersect: false, axis: 'x'}, animation: {duration: 250}, plugins: {legend: {display: false}, tooltip: {callbacks: {
       title: items => items[0].label ? (S.mode === 'rigs' ? items[0].label : (() => { const m = MON[items[0].dataIndex]; return `${m.slice(5)}/${m.slice(0, 4)}`; })()) : '',
       label: c => { if (S.mode === 'rigs') return ` ${c.dataset.label}: ${nf(c.parsed.y, 1)} giàn`; const s = SER[c.datasetIndex]; const o = s.id === 'co' ? opQ.find(x => qMid(x.period) === MON[c.dataIndex]) : null;
-        return ` ${s.label}: ${nf(c.parsed.y, s.id === 'mkt' ? 0 : 0)}%${o ? ' · ' + o.period.replace('-', ' ') : ''}`; },
-      footer: items => { if (S.mode === 'rigs') return ''; const s = SER[items[0].datasetIndex]; const o = s?.id === 'co' ? opQ.find(x => qMid(x.period) === MON[items[0].dataIndex]) : null; return o ? 'Phạm vi: ' + o.scope + '. ' + (SRC[o.source_id]?.name || '') : ''; }}}},
+        return ` ${s.label}: ${nf(c.parsed.y, 0)}%${o ? ' · ' + o.period.replace('-', ' ') : ''}`; },
+      footer: items => { if (S.mode === 'rigs') return ''; const s = SER[items[0].datasetIndex];
+        if (WF[s?.id]) { const m = MON[items[0].dataIndex], f = WF[s.id][m]?.f; return ['Westwood, số tháng này ở bản công bố tháng sau', f === 'N' ? 'Cần rà soát: % và số giàn trong bài lệch nhau' : f === 'D' ? 'Chưa đối chiếu được với số giàn' : ''].filter(Boolean); } const o = s?.id === 'co' ? opQ.find(x => qMid(x.period) === MON[items[0].dataIndex]) : null; return o ? 'Phạm vi: ' + o.scope + '. ' + (SRC[o.source_id]?.name || '') : ''; }}}},
       scales: {x: {grid: {display: false}, ticks: {color: '#6B7392', font: {size: 11.5}, maxRotation: 0, autoSkip: true, maxTicksLimit: 12}}, y: {beginAtZero: true, min: 0, max: 100, grid: {color: '#EEF0F6'}, ticks: {color: '#6B7392', font: {size: 12}, callback: v => v + '%'}, title: {display: true, text: 'Hiệu suất (%)', color: '#6B7392', font: {size: 12, weight: 600}}}}},
     plugins: [{id: 'pgVis', beforeDatasetsDraw(ch) { if (S.mode !== 'util' || S.off.has('vis') || !vis) return; const {ctx, scales: {x, y}} = ch, a = x.getPixelForValue(MON.indexOf('2023-01')), b = x.getPixelForValue(MON.indexOf('2026-06')); ctx.save(); ctx.fillStyle = 'rgba(46,42,122,.09)'; ctx.fillRect(a, y.getPixelForValue(100), b - a, y.getPixelForValue(90) - y.getPixelForValue(100)); ctx.fillStyle = '#4b4690'; ctx.font = '600 10.5px Inter,sans-serif'; ctx.fillText('PVD 90–100% (2023–1H2026, VIS Rating)', a + 6, y.getPixelForValue(100) + 13); ctx.restore(); }}]});
   const RQ = ['2025-Q1', '2025-Q3', '2026-Q1', '2026-Q3'], qLab = q => `Q${q.slice(-1)}/${q.slice(0, 4)}`;
@@ -304,14 +315,14 @@ function utilCard(card) {
     const rigs = S.mode === 'rigs', ds = chart.data.datasets, y = chart.options.scales.y;
     if (rigs) { chart.config.type = 'bar'; chart.data.labels = RQ.map(qLab); ds.length = 0; ds.push({label: 'Giàn tự nâng sở hữu hoạt động bình quân (VNDirect 15/06/2026)', data: own, backgroundColor: '#2E2A7A', yAxisID: 'y', type: 'bar', borderRadius: 3}, {label: 'Giàn thuê hoạt động bình quân (PVD, VNDirect 15/06/2026)', data: hir, backgroundColor: '#1B9A98', yAxisID: 'y', type: 'bar', borderRadius: 3});
       delete y.max; y.min = 0; y.ticks.callback = v => nf(v, 0); y.title.text = 'Số giàn hoạt động bình quân'; }
-    else { chart.config.type = 'line'; chart.data.labels = MON.map(lab); ds.length = 0; SER.forEach(s => ds.push({label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.hollow ? '#fff' : s.color, borderWidth: s.w || 0, showLine: !!s.line, pointStyle: s.point || 'circle', pointRadius: s.line ? 0 : 6, pointHoverRadius: s.line ? 4 : 8, pointBorderWidth: 2, tension: 0, spanGaps: false, yAxisID: 'y', hidden: S.off.has(s.id)}));
+    else { chart.config.type = 'line'; chart.data.labels = MON.map(lab); ds.length = 0; SER.forEach(s => ds.push({label: s.label, data: s.data, borderColor: s.color, backgroundColor: s.hollow ? '#fff' : s.color, borderWidth: s.w || 0, borderDash: s.dash || [], showLine: !!s.line, pointStyle: s.point || 'circle', pointRadius: s.line ? 0 : 6, pointHoverRadius: s.line ? 4 : 8, pointBorderWidth: 2, tension: 0, spanGaps: false, yAxisID: 'y', hidden: S.off.has(s.id)}));
       y.max = 100; y.ticks.callback = v => v + '%'; y.title.text = 'Hiệu suất (%)'; }
     chart.update();
-    sub.textContent = rigs ? 'giàn hoạt động bình quân trong quý · chỉ các quý có số công bố; ô trống là chưa có số' : 'điểm theo kỳ công bố, không nối giữa các điểm · đường là thị trường theo tháng (PSI, Bloomberg) · hiệu suất sử dụng ≠ tỷ lệ công suất có hợp đồng (mục 02)';
+    sub.textContent = rigs ? 'giàn hoạt động bình quân trong quý · chỉ các quý có số công bố; ô trống là chưa có số' : 'điểm PVD theo kỳ công bố, không nối · đường là jack-up toàn cầu theo tháng (Westwood, 10/2022 trở đi), không phải riêng Đông Nam Á · hiệu suất sử dụng ≠ tỷ lệ công suất có hợp đồng (mục 02)';
     lg.innerHTML = '';
     if (!rigs) SER.forEach(s => { const b = el('button', S.off.has(s.id) ? 'off' : '', `<i style="background:${s.color}"></i>${esc(s.label)}`); b.type = 'button'; b.addEventListener('click', () => { S.off.has(s.id) ? S.off.delete(s.id) : S.off.add(s.id); draw(); }); lg.append(b); });
     else lg.innerHTML = '<span class="pg-leg"><span><i style="background:#2E2A7A"></i>Giàn tự nâng sở hữu</span><span><i style="background:#1B9A98"></i>Giàn thuê</span></span>';
-    note.textContent = 'PVD công bố hiệu suất sử dụng giàn tự nâng sở hữu, không công bố công thức; số của CTCK không rõ phạm vi nên không vẽ.';
+    note.textContent = 'PVD công bố hiệu suất sử dụng giàn tự nâng sở hữu, không công bố công thức; số của CTCK không rõ phạm vi nên không vẽ. Westwood: marketed = giàn committed ÷ (committed + marketed available); total cộng thêm giàn cold-stacked vào mẫu số.';
   }
   draw();
 }
