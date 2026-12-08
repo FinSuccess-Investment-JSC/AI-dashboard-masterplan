@@ -9,3 +9,5 @@ git add data/offshore-rigs.js data/offshore-rigs
 git add data/fmc-monthly.js data/fmc
 # VLXD › Nhựa đường (08/12/2026): thương mại, PLC theo mảng, giá công bố Sở XD, gói dữ liệu của tab
 git add data/vlxd-trade.js data/vlxd-trade.json data/raw/vlxd-trade data/asphalt-fin.js data/asphalt-fin.json data/raw/asphalt-fin data/vlxd-domestic-prices.js data/vlxd-domestic-prices.json data/raw/vlxd-prices data/xd-asphalt-dash.js data/xd-asphalt-dash.json
+# VLXD › Kính & gạch (08/12/2026): số theo nhóm VGC, nhóm so sánh, bản gọn của tab
+git add data/glass-tile-fin.js data/glass-tile-fin.json data/raw/glass-tile-fin data/xd-glass-dash.js data/xd-glass-dash.json

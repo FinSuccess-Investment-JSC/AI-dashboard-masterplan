@@ -1,0 +1,210 @@
+{
+ "note": "PDF không commit; tải lại theo url và kiểm sha256. Bản trên Vietstock của Q4/2024 và Q3/2026 trùng byte với bản trên viglacera.com.vn.",
+ "captured": "2026-12-08",
+ "files": [
+  {
+   "period": "2022Q1",
+   "doc": "VGC BCTC hợp nhất Quý 1/2022",
+   "file": "VGC_Q1_2022.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTC/VN/QUY%201/VGC_Baocaotaichinh_Q1_2022_Hopnhat.pdf",
+   "sha256": "5af12a6ceebb4472b2da54343f5cdc65581d3d4f77a5197526849957cbbb478f",
+   "pages": 35,
+   "bytes": 5405325,
+   "text_layer": false
+  },
+  {
+   "period": "2023Q1",
+   "doc": "VGC BCTC hợp nhất Quý 1/2023",
+   "file": "VGC_Q1_2023.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTC/VN/QUY%201/VGC_Baocaotaichinh_Q1_2023_Hopnhat.pdf",
+   "sha256": "34208e17504591abc495c37e37d429b10580f6534a2505838db10e6ab05c590c",
+   "pages": 40,
+   "bytes": 11747055,
+   "text_layer": false
+  },
+  {
+   "period": "2024Q1",
+   "doc": "VGC BCTC hợp nhất Quý 1/2024",
+   "file": "VGC_Q1_2024.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2024/BCTC/VN/QUY%201/VGC_Baocaotaichinh_Q1_2024_Hopnhat.pdf",
+   "sha256": "e44772ab8a34dcf4c5e1b49625c16fd45a068c35456280ea178874a4d3ab0b99",
+   "pages": 39,
+   "bytes": 6206695,
+   "text_layer": false
+  },
+  {
+   "period": "2025Q1",
+   "doc": "VGC BCTC hợp nhất Quý 1/2025",
+   "file": "VGC_Q1_2025.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%201/VGC_Baocaotaichinh_Q1_2025_Hopnhat.pdf",
+   "sha256": "ca8b91479b66b9451a73ba461bf0b6a404674beedcca1a4a2cda5007dca10e04",
+   "pages": 38,
+   "bytes": 5247842,
+   "text_layer": false
+  },
+  {
+   "period": "2026Q1",
+   "doc": "VGC BCTC hợp nhất Quý 1/2026",
+   "file": "VGC_Q1_2026.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%201/VGC_Baocaotaichinh_Q1_2026_Hopnhat.pdf",
+   "sha256": "94da2d1724623303bf5e5327466d1c1752bc6a449099911ca45d0691d4904c0c",
+   "pages": 39,
+   "bytes": 10372094,
+   "text_layer": false
+  },
+  {
+   "period": "2022Q2",
+   "doc": "VGC BCTC hợp nhất Quý 2/2022",
+   "file": "VGC_Q2_2022.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTC/VN/QUY%202/VGC_Baocaotaichinh_Q2_2022_Hopnhat.pdf",
+   "sha256": "67baa0b04bbefe84d6e14868e3ceac657b049ce3e2155a0cb5f34647c2d07742",
+   "pages": 37,
+   "bytes": 5622275,
+   "text_layer": false
+  },
+  {
+   "period": "2023Q2",
+   "doc": "VGC BCTC hợp nhất Quý 2/2023",
+   "file": "VGC_Q2_2023.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTC/VN/QUY%202/VGC_Baocaotaichinh_Q2_2023_Hopnhat.pdf",
+   "sha256": "aa7783661e8048f0670336f1bb8eee9dd989164474fad0ab40fc95a4a85aeca9",
+   "pages": 38,
+   "bytes": 7278213,
+   "text_layer": false
+  },
+  {
+   "period": "2024Q2",
+   "doc": "VGC BCTC hợp nhất Quý 2/2024",
+   "file": "VGC_Q2_2024.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2024/BCTC/VN/QUY%202/VGC_Baocaotaichinh_Q2_2024_Hopnhat.pdf",
+   "sha256": "f3901867dc65d332e8a74093382c1a0b124dbbdf3ec29f4f095544ef43358724",
+   "pages": 39,
+   "bytes": 9368818,
+   "text_layer": false
+  },
+  {
+   "period": "2025Q2",
+   "doc": "VGC BCTC hợp nhất Quý 2/2025",
+   "file": "VGC_Q2_2025.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%202/VGC_Baocaotaichinh_Q2_2025_Hopnhat.pdf",
+   "sha256": "9138d63de7b03060baa9be8afe5eec8d95f1cb8affff5d128cf9e7386105caa1",
+   "pages": 39,
+   "bytes": 6730873,
+   "text_layer": false
+  },
+  {
+   "period": "2026Q2",
+   "doc": "VGC BCTC hợp nhất Quý 2/2026",
+   "file": "VGC_Q2_2026.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%202/VGC_Baocaotaichinh_Q2_2026_Hopnhat.pdf",
+   "sha256": "4d9e8326bd7a00c44be943c0895ee0123d73067a73a159c90854400b97e65bf9",
+   "pages": 41,
+   "bytes": 9711728,
+   "text_layer": false
+  },
+  {
+   "period": "2022Q3",
+   "doc": "VGC BCTC hợp nhất Quý 3/2022",
+   "file": "VGC_Q3_2022.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTC/VN/QUY%203/VGC_Baocaotaichinh_Q3_2022_Hopnhat.pdf",
+   "sha256": "ce3a601d55e279654607ab8a780510feb24c55c522b81af733e14360ac0a6057",
+   "pages": 36,
+   "bytes": 5308588,
+   "text_layer": false
+  },
+  {
+   "period": "2023Q3",
+   "doc": "VGC BCTC hợp nhất Quý 3/2023",
+   "file": "VGC_Q3_2023.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTC/VN/QUY%203/VGC_Baocaotaichinh_Q3_2023_Hopnhat.pdf",
+   "sha256": "d4bdfaf3b4ccf4810c05880eba459c5cde0c3b951afb0a5e46fe6a10e5fc96c8",
+   "pages": 39,
+   "bytes": 6101049,
+   "text_layer": false
+  },
+  {
+   "period": "2024Q3",
+   "doc": "VGC BCTC hợp nhất Quý 3/2024",
+   "file": "VGC_Q3_2024.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2024/BCTC/VN/QUY%203/VGC_Baocaotaichinh_Q3_2024_Hopnhat.pdf",
+   "sha256": "86f237d6ad11ca1f6d068fbaaef1007b6d6ef7d1b2f7e2e37661e63a361bc5e8",
+   "pages": 39,
+   "bytes": 5492601,
+   "text_layer": false
+  },
+  {
+   "period": "2025Q3",
+   "doc": "VGC BCTC hợp nhất Quý 3/2025",
+   "file": "VGC_Q3_2025.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%203/VGC_Baocaotaichinh_Q3_2025_Hopnhat.pdf",
+   "sha256": "f604488ed80ccc6095613e458132edc5c0140ace8e90b6cc94a89c9fb4735147",
+   "pages": 40,
+   "bytes": 5884993,
+   "text_layer": false
+  },
+  {
+   "period": "2026Q3",
+   "doc": "VGC BCTC hợp nhất Quý 3/2026",
+   "file": "VGC_Q3_2026.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2026/BCTC/VN/QUY%203/VGC_Baocaotaichinh_Q3_2026_Hopnhat.pdf",
+   "sha256": "30cc221d6e895d5094d1cbbde0fd5cc8dce54b8a682a1f88afc598c7cfa187ab",
+   "pages": 42,
+   "bytes": 9922633,
+   "text_layer": false,
+   "alt_url_company_site": "https://cdn.viglacera.com.vn/storage/documents/quan-he-co-dong/thong-bao-co-dong/2026/tong-cong-ty-viglacera-ctcp-cong-bo-bao-cao-tai-chinh-hop-nhat-q3-2026-tieng-viet.pdf",
+   "alt_identical": true
+  },
+  {
+   "period": "2022Q4",
+   "doc": "VGC BCTC hợp nhất Quý 4/2022",
+   "file": "VGC_Q4_2022.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2022/BCTC/VN/QUY%204/VGC_Baocaotaichinh_Q4_2022_Hopnhat.pdf",
+   "sha256": "b1459721b2b46a64789503b5d88d3fd8ab47759d19a9b02b574a9e90d02388ac",
+   "pages": 36,
+   "bytes": 5756127,
+   "text_layer": true
+  },
+  {
+   "period": "2023Q4",
+   "doc": "VGC BCTC hợp nhất Quý 4/2023",
+   "file": "VGC_Q4_2023.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2023/BCTC/VN/QUY%204/VGC_Baocaotaichinh_Q4_2023_Hopnhat.pdf",
+   "sha256": "acdbec25360d6b36e17e6ee18f9374c73f267f54a2f367b3716dc64cd61da387",
+   "pages": 39,
+   "bytes": 6067189,
+   "text_layer": false
+  },
+  {
+   "period": "2024Q4",
+   "doc": "VGC BCTC hợp nhất Quý 4/2024",
+   "file": "VGC_Q4_2024.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2024/BCTC/VN/QUY%204/VGC_Baocaotaichinh_Q4_2024_Hopnhat.pdf",
+   "sha256": "36a39af3a774ef9fb53620ff4d83e81182072a58cda5c2acf86a03adbf8f26eb",
+   "pages": 39,
+   "bytes": 5905049,
+   "text_layer": false,
+   "alt_url_company_site": "https://cdn.viglacera.com.vn/Uploads/Documents/Quan%20he%20co%20dong/2025/20250121%20-%20VGC%20-%20CBTT%20BCTC%20HN%20Q4.2024%20va%20giai%20trinh.pdf",
+   "alt_identical": true
+  },
+  {
+   "period": "2025Q4",
+   "doc": "VGC BCTC hợp nhất Quý 4/2025",
+   "file": "VGC_Q4_2025.pdf",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTC/VN/QUY%204/VGC_Baocaotaichinh_Q4_2025_Hopnhat.pdf",
+   "sha256": "16cef30bf8a67920a7cf8aeb89185d9b7d5f4b124e842d3eafdac528ea8d3ca0",
+   "pages": 41,
+   "bytes": 9871102,
+   "text_layer": false
+  },
+  {
+   "period": "2024H1",
+   "doc": "VGC BCTC hợp nhất soát xét 6T/2024 (chỉ dùng cho thuyết minh hàng tồn kho)",
+   "file": "wi_40235.pdf",
+   "url": "https://mcp.widata.vn/nguon/AZbIrQGrugIR5vJfMYdzNjr9/tep",
+   "sha256": "8394081eb731baafd85846dec51c0ecbd367d8ef25b37f6f4905e92e90811628",
+   "pages": 66,
+   "bytes": 9661559,
+   "text_layer": false
+  }
+ ]
+}

@@ -151,3 +151,6 @@ python scripts/build_vlxd_trade.py || echo "::warning::build_vlxd_trade lỗi, g
 python scripts/build_asphalt_fin.py || echo "::warning::build_asphalt_fin lỗi (tổng/checkpoint lệch?), giữ data/asphalt-fin.js cũ"
 python scripts/build_vlxd_prices.py || echo "::warning::build_vlxd_prices lỗi, giữ data/vlxd-domestic-prices.js cũ"
 python scripts/build_xd_asphalt_dash.py || echo "::warning::build_xd_asphalt_dash lỗi, giữ data/xd-asphalt-dash.js cũ"
+# VLXD › Kính & gạch (08/12/2026): doanh thu, giá vốn theo nhóm VGC + nhóm so sánh (VNDirect) → data/glass-tile-fin.js; rồi cắt gọn các lát cho tab (data/xd-glass-dash.js) từ vlxd-trade.json, glass-tile-fin.json, oil-gas.json…
+python scripts/build_glass_tile_fin.py --fetch || echo "::warning::build_glass_tile_fin lỗi, giữ data/glass-tile-fin.js cũ"
+python scripts/build_xd_glass_dash.py || echo "::warning::build_xd_glass_dash lỗi, giữ data/xd-glass-dash.js cũ"
