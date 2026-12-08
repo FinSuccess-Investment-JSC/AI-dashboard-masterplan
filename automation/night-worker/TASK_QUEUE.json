@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:57:13+00:00",
+ "updated_at": "2026-12-08T17:58:21+00:00",
  "tasks": [
   {
    "task_id": "P0-inventory",
@@ -1573,7 +1573,7 @@
    "tab_id": null,
    "description": "cf_annual depreciation (da) = 0.0 for most years in HRC, DRC, BRR, SBA financials: check whether missing values were coded as 0",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [],
    "acceptance_criteria": [
     "verdict per ticker against BCTC",
@@ -1583,13 +1583,13 @@
    "affected_files": [
     "data/*-financials.json"
    ],
-   "checkpoint": null,
+   "checkpoint": "Evidence: cf_annual.da = 0.0 from the source API (VNDirect annual CF code 22230), builder passes it through. Cases: DVP 2021-24 (80.6/74.4/61.5 then 0 x4 then 50.4), SBA 2019-23, NTC 2020-25, KTS all years; rubber HRC/DRC/BRR per triage agent. Hypothesis: direct-method cash-flow years have no depreciation line → 0 means 'not disclosed', not zero. Next: confirm on 1-2 annual reports, then in builders map da==0 with zero indirect-method lines to null + reason, regression test; charts using da (EBITDA, capex/da) must show gap, not 0.",
    "completed_batches": [],
    "remaining_batches": [],
-   "last_commit": null,
+   "last_commit": "992dab3a0",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T17:58:21+00:00"
   }
  ]
 }
