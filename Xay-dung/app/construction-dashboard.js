@@ -109,14 +109,16 @@ const cp=S('cement_price'),stone=S('stone_1x2'),asph=S('asphalt'),coal=S('coal_n
 const qlab=r=>'Q'+r.period.slice(-1)+'/'+r.period.slice(0,4),sand=S('sand_yellow');
 if(cp.length&&document.getElementById('tbl-sxd')){
  const mats=[['Xi măng bao PCB40','đ/tấn',cp],['Đá 1x2','đ/m³',stone],['Cát vàng','đ/m³',sand]].filter(m=>m[2].length);
- const qs=[...new Set(mats.flatMap(m=>m[2].map(r=>r.period)))].sort().slice(-4);
- if(qs.length>=3){const base=cp.filter(r=>qs.includes(r.period)),by=m=>Object.fromEntries(m.map(r=>[r.period,r]));
+ // Cột quý liền nhau (quý thiếu số hiện '—', không lấp): Q2/2026 không có công bố trên website mới.
+ const ps=[...new Set(mats.flatMap(m=>m[2].map(r=>r.period)))].sort(),qn=p=>+p.slice(0,4)*4+ +p.slice(-1)-1,qs=[];
+ for(let i=qn(ps[0]);i<=qn(ps.at(-1));i++)qs.push(Math.floor(i/4)+'-Q'+(i%4+1));qs.splice(0,qs.length-4);
+ if(ps.filter(p=>qs.includes(p)).length>=3){const base=cp.filter(r=>qs.includes(r.period)),by=m=>Object.fromEntries(m.map(r=>[r.period,r]));
   const bm=mats.map(m=>[m[0],by(m[2])]),b0=qs[0];
   barLineChart('chSxd',{categories:qs.map(q=>qlab({period:q})),series:bm.map(([n,o],i)=>({name:n,color:[C.navy,C.gold,C.plum][i],kind:'line',values:qs.map(q=>o[q]&&o[b0]?o[q].value/o[b0].value*100:null)})),unit:'chỉ số '+qlab({period:b0})+' = 100',digits:0,height:240,zeroBase:false});
   legend('chSxd',bm.map(([n],i)=>[n,[C.navy,C.gold,C.plum][i]]))}
  else document.getElementById('chSxd')?.remove();  // under 3 quarters: table only
  fillTable('tbl-sxd',['Vật liệu',...qs.map(q=>qlab({period:q})),'Khoảng giá kỳ cuối','Số điểm'],mats.map(([n,u,rs])=>{const o=Object.fromEntries(rs.map(r=>[r.period,r])),L=rs.at(-1);return [n+' ('+u+')',...qs.map(q=>o[q]?nf(o[q].value,0):'—'),nf(L.min,0)+' – '+nf(L.max,0),String(L.n)]}));
- sourceLine('tbl-sxd',[['Sở Xây dựng Hà Nội · công bố giá VLXD',com.cement_price?.url||'https://soxaydung.hanoi.gov.vn/kinh-te-vat-lieu-xay-dung']],qlab(cp.at(-1)),'Phụ lục 1, giá chưa VAT. Trung vị các nhà sản xuất (xi măng, bỏ hàng rời và loại đa dụng) hoặc các mỏ, bãi (đá, cát). Website đổi hệ thống năm 2026, lịch sử bắt đầu từ Q3/2026.');
+ sourceLine('tbl-sxd',[['Sở Xây dựng Hà Nội · công bố giá VLXD',com.cement_price?.url||'https://soxaydung.hanoi.gov.vn/kinh-te-vat-lieu-xay-dung']],qlab(cp.at(-1)),'Phụ lục 1, giá chưa VAT. Trung vị các nhà sản xuất (xi măng, bỏ hàng rời và loại đa dụng) hoặc các mỏ, bãi (đá, cát). Q1/2026 đọc từ bản công bố đầy đủ quý I (văn bản 01.01/2026/CBGVL-SXD, bỏ các dòng ghi đã gồm VAT); Q2/2026 không có số do website đổi hệ thống; từ Q3/2026 lấy tự động.');
 }
 if(asph.length&&document.getElementById('chVlxdPrice')){
  const ai=byMonth(idx(asph,BASE)),ki=byMonth(idx(coal,BASE)),base=asph.filter(r=>r.date.slice(0,7)>=BASE);

@@ -1,0 +1,169 @@
+{
+ "period": "2026-Q1",
+ "doc_number": "01.01/2026/CBGVL-SXD",
+ "doc_date": "2026-03-26",
+ "file": "cong-bo-gia-vlxd-quy-i20261-1781229274120966046174.pdf",
+ "sha256": "77e40df41e17051044adb8514ccf675238cc41c82657310aced1cebe040fb72e",
+ "method": "pdftotext -table (xpdf 4.06) trang 4–11, đối chiếu chế độ -raw và 12 dòng Vicem Bút Sơn đọc từ ảnh (2026-Q1-vicem-but-son-partial.json); cát, đá: cột \"Giá công bố Tháng 3/2026 (chưa VAT)\"; xi măng: cột \"Công bố giá quý I năm 2026 (chưa VAT)\"",
+ "definition": "Như quý III: cát vàng = mọi bãi; đá 1x2 = mọi mỏ, bãi; xi măng = mọi dòng xi măng bao PCB40 (gồm vỏ PP công trình), bỏ rời, đa dụng, PC40. Dòng ghi đã gồm VAT bị loại.",
+ "rows": [
+  {
+   "series": "cat_vang",
+   "where": "Cảng Sơn Tây, phường Sơn Tây",
+   "price": 650000,
+   "page": 4,
+   "used": true
+  },
+  {
+   "series": "cat_vang",
+   "where": "Bãi Cầu Trung Hà, xã Vật Lại (đã bao gồm VAT)",
+   "price": 660000,
+   "page": 4,
+   "used": false,
+   "note": "giá đã gồm VAT, loại khỏi trung vị (quý III không có dòng gồm VAT)"
+  },
+  {
+   "series": "cat_vang",
+   "where": "Xã Phú Xuyên",
+   "price": 580000,
+   "page": 4,
+   "used": true
+  },
+  {
+   "series": "cat_vang",
+   "where": "Bãi Khải Hương - xã Phú Xuyên",
+   "price": 650000,
+   "page": 4,
+   "used": true
+  },
+  {
+   "series": "cat_vang",
+   "where": "Giá tại xã Trung Giã",
+   "price": 650000,
+   "page": 4,
+   "used": true
+  },
+  {
+   "series": "cat_vang",
+   "where": "Giá tại xã Thường Tín",
+   "price": 700000,
+   "page": 4,
+   "used": true
+  },
+  {
+   "series": "cat_vang",
+   "where": "Xã Yên Lãng",
+   "price": 550000,
+   "page": 4,
+   "used": true
+  },
+  {
+   "series": "da_1x2",
+   "where": "Bãi Cầu Trung Hà, xã Vật Lại (đã bao gồm VAT)",
+   "price": 530000,
+   "page": 5,
+   "used": false,
+   "note": "giá đã gồm VAT, loại khỏi trung vị (quý III không có dòng gồm VAT)"
+  },
+  {
+   "series": "da_1x2",
+   "where": "Bãi Khải Hương – Phú Xuyên",
+   "price": 650000,
+   "page": 5,
+   "used": true
+  },
+  {
+   "series": "da_1x2",
+   "where": "Xã Thường Tín",
+   "price": 600000,
+   "page": 5,
+   "used": true
+  },
+  {
+   "series": "da_1x2",
+   "where": "Xã Trung Giã",
+   "price": 650000,
+   "page": 5,
+   "used": true
+  },
+  {
+   "series": "da_1x2",
+   "where": "Xã Hồng Sơn",
+   "price": 580000,
+   "page": 5,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Công ty CP xi măng La Hiên · Xi măng bao PCB40",
+   "price": 1064815,
+   "page": 6,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Công ty CP Xi măng Thành Thắng · Xi măng bao PCB40",
+   "price": 1400000,
+   "page": 6,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Nhà máy xi măng Duyên Hà · Xi măng Duyên Hà PCB 40 bao",
+   "price": 1370000,
+   "page": 7,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Nhà máy xi măng Duyên Hà · Xi măng Cement FCR PCB 40 bao",
+   "price": 1370000,
+   "page": 7,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Vicem Bút Sơn · Xi măng bao PCB40",
+   "price": 1760000,
+   "page": 7,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Vicem Bút Sơn · Xi măng bao PCB40 vỏ PP công trình",
+   "price": 1426000,
+   "page": 8,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Công ty CP Xi măng Hoàng Long · Xi măng bao PCB40",
+   "price": 1450000,
+   "page": 10,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Công ty CP xi măng Tiên Sơn Hà Tây · Xi măng bao PCB40",
+   "price": 1400000,
+   "page": 10,
+   "used": true
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Vicem Bút Sơn · Xi măng bao Bút Sơn Xanh đa dụng PCB40",
+   "price": 1070000,
+   "page": 9,
+   "used": false,
+   "note": "đa dụng, loại như quý III"
+  },
+  {
+   "series": "cement_pcb40",
+   "where": "Nhà máy xi măng Duyên Hà · Xi măng PCB 40 xuất rời",
+   "price": 1000000,
+   "page": 7,
+   "used": false,
+   "note": "xi măng rời, loại như quý III"
+  }
+ ]
+}
