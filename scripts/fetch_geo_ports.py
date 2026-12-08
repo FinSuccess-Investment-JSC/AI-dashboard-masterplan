@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""IMF PortWatch daily port calls for Gulf export terminals and bypass ports (Dầu khí · tab 07 Dòng chảy thương mại).
+"""IMF PortWatch daily port calls for Gulf export terminals, bypass ports, major international oil/gas ports and the
+Vietnamese port areas Dung Quất, Nghi Sơn, Cái Mép – Thị Vải, Vũng Tàu (Dầu khí · tab 07 Dòng chảy thương mại).
 
 Reads the ArcGIS table ``Daily_Ports_Data`` (same host/curl/pagination as scripts/fetch_portwatch_ports.py) one port at
 a time. Port ids were checked against ``PortWatch_ports_database`` by name (06/12/2026); only ports that exist there are
@@ -42,6 +43,23 @@ PORTS = {
     'yanbu': ('port570', 'Yanbu (King Fahd Port)', 'Saudi Arabia', 'bypass'),
     'fujairah': ('port362', 'Fujairah', 'United Arab Emirates', 'bypass'),
     'duqm': ('port984', 'Duqm', 'Oman', 'bypass'),
+    # 08/12/2026 (Dầu khí › 07 Dòng chảy thương mại, mục 7.7): cảng dầu khí quốc tế ngoài vùng Vịnh. Port id tra trong
+    # PortWatch_ports_database theo tên (cảng có số lượt tàu tanker lớn nhất khu vực). Mỗi id là một vùng cảng (polygon) của
+    # PortWatch, gồm nhiều bến/terminal; không phân bổ cho một terminal cụ thể.
+    'singapore': ('port1201', 'Singapore', 'Singapore', 'singapore'),
+    'ningbo': ('port824', 'Ningbo', 'China', 'east_asia'),
+    'ulsan': ('port1338', 'Ulsan', 'South Korea', 'east_asia'),
+    'chiba': ('port239', 'Chiba', 'Japan', 'east_asia'),
+    'houston': ('port481', 'Houston (US-TX)', 'United States', 'us'),
+    'corpus_christi': ('port264', 'Corpus Christi', 'United States', 'us'),
+    'rotterdam': ('port1114', 'Rotterdam', 'Netherlands', 'europe'),
+    # 08/12/2026 (mục 7.8): vùng cảng Việt Nam có trong PortWatch. "Cai Mep" (LOCODE VN TOT) là cả khu cảng hỗn hợp
+    # Cái Mép – Thị Vải (container, tổng hợp, tanker); không đồng nhất với kho LNG Thị Vải. "Dung Quat", "Nghi Son" là
+    # vùng cảng gồm cả bến ngoài nhà máy lọc dầu; không suy ra lượng dầu tiếp nhận của BSR/NSRP.
+    'vn_dung_quat': ('port213', 'Dung Quất', 'Vietnam', 'vn'),
+    'vn_nghi_son': ('port2405', 'Nghi Sơn', 'Vietnam', 'vn'),
+    'vn_cai_mep': ('port903', 'Cái Mép – Thị Vải', 'Vietnam', 'vn'),
+    'vn_vung_tau': ('port1375', 'Vũng Tàu', 'Vietnam', 'vn'),
 }
 
 
@@ -99,6 +117,8 @@ def compact(o):
 
 
 def main():
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(errors='replace')
     build_only = '--build-only' in sys.argv   # không gọi mạng: dựng lại data/geo-ports.js từ data/raw/public/portwatch-ports.json (geo-ports.json)
     old = json.loads(RAW.read_text(encoding='utf-8')) if RAW.exists() else {}
     stored, errors = dict(old.get('ports') or {}), {}
@@ -145,7 +165,13 @@ def main():
             'checked': dt.date.today().isoformat(), 'since': SINCE,
             'unit': {'portcalls_tanker': 'lượt tàu dầu/ngày', 'import_tanker': 'tấn (ước tính)',
                      'export_tanker': 'tấn (ước tính)', 'portcalls': 'lượt tàu/ngày'},
-            'missing_in_portwatch': ['Mina Abdullah', 'Mina Al Fahal'], 'errors': errors}
+            'missing_in_portwatch': ['Mina Abdullah', 'Mina Al Fahal'], 'errors': errors,
+            'groups': {'gulf': 'Vùng Vịnh', 'bypass': 'Cảng tránh Hormuz', 'singapore': 'Singapore', 'east_asia': 'Đông Á',
+                       'us': 'Mỹ', 'europe': 'Châu Âu', 'vn': 'Việt Nam'},
+            'method': ('Daily_Ports_Data: port call = tàu vào ranh giới vùng cảng (bỏ lượt < 5 giờ không đổi mớn nước); '
+                       'import/export = thay đổi tỷ lệ tải ước tính từ mớn nước × trọng tải DWT (tấn), ước tính từ AIS. '
+                       'Loại "tanker" của PortWatch không tách dầu thô, sản phẩm, hóa chất, LPG/LNG.'),
+            'terms': 'https://www.imf.org/external/terms.htm'}
     OUT.write_text('window.GEO_PORTS=' + json.dumps(compact({'meta': meta, 'ports': ports}), ensure_ascii=False, separators=(',', ':')) + ';\n',
                    encoding='utf-8')
     for key, p in ports.items():

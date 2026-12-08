@@ -45,7 +45,7 @@ const TREE = {
       gap: 'Chưa có chuỗi sản lượng tiêu thụ xăng dầu, số dư Quỹ bình ổn và mức chiết khấu đại lý.'},
     {k: 'flows', n: '06', t: 'Vận tải', d: 'Tàu dầu qua Hormuz và Bab el-Mandeb, xuất khẩu dầu thô Trung Đông, cước tàu dầu.', ids: ['dau-khi-37', 'dau-khi-41', 'dau-khi-40']},
     // 06/12/2026 (người dùng): thêm 07 Dòng chảy thương mại; nội dung do app/geo-core.js + geo-s1..s6.js dựng (GeoFlows), không có thẻ dời vào.
-    {k: 'geo', n: '07', t: 'Dòng chảy thương mại', d: 'Geopolitical Energy Monitor: eo biển, dòng dầu thô và LNG, cảng xuất khẩu, an ninh hàng hải, giá và cước.', ids: [], noGap: true},
+    {k: 'geo', n: '07', t: 'Dòng chảy thương mại', d: 'Geopolitical Energy Monitor: điểm nghẽn hàng hải, lưu lượng tàu, chuyển hướng tuyến, hoạt động cảng dầu khí.', ids: [], noGap: true},
   ]},
   // 27/11/2026 (người dùng chốt flow "ngành nhiều luật", BĐS làm mẫu): mỗi sub-tab là một văn bản, xếp theo khâu chuỗi giá trị
   // (thượng nguồn → phân phối → thuế → nhiên liệu → khí & LNG); tóm tắt 3–5 dòng và sub-tab "Mới duyệt gần đây" do app/oil-legal.js thêm.
@@ -373,7 +373,9 @@ const PICT = [
       {stage: 'out'},
       {q: 'Cước tàu dầu đang tăng hay giảm?', id: 'tanker', main: ['#chTankerIdx']},
     ]},
-  {k: 'geo', t: 'Dòng chảy thương mại', goal: 'Dầu thô và LNG đi qua eo biển, tuyến và cảng nào; an ninh hàng hải, giá năng lượng và cước vận tải (Geopolitical Energy Monitor).', geo: true, items: []},
+  // 08/12/2026 (tinh gọn tab 07): một khung theo luồng Điểm nghẽn → Lưu lượng → Chuyển hướng → Hoạt động cảng → Thương mại thực tế (app/geo-s1.js);
+  // trade: [selector thẻ…] dời thẻ của module khác (vd JODI dầu/LNG theo quốc gia, mục 7.9–7.11) vào khâu E qua GeoFlows.adoptTrade.
+  {k: 'geo', t: 'Dòng chảy thương mại', goal: 'Tàu qua các điểm nghẽn hàng hải, thay đổi giữa các tuyến và hoạt động tại cảng dầu khí, theo dữ liệu AIS của IMF PortWatch (Geopolitical Energy Monitor).', geo: true, items: [], trade: []},
   {k: 'policy', t: 'Chính sách', goal: 'Mỗi mục là một văn bản pháp lý lớn: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', policy: true,
     asof: {sd: ['retail_fuel', 'vn_power_daily']}},
 ];
@@ -477,7 +479,9 @@ function buildPicture() {
     b.addEventListener('keydown', e => { const dd = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!dd) return; e.preventDefault(); const j = (i + dd + PIC.length) % PIC.length; nav.children[j].click(); nav.children[j].focus(); });
     const g = el('section', 'grid kpis pp-kpis'); (s.kpis || []).forEach(sp => { const t = makeKpi(sp, oldTiles); if (t && !used.has(t)) { used.add(t); g.append(t); } }); if (g.children.length) p.append(g);
     if (s.rf) { const k = pick('#rf-kpis'); if (k) p.append(k); }  // 04/12/2026: hàng KPI + bộ lọc thời gian chung của Lọc dầu (app/oil-refinery.js)
-    if (s.geo) { const gr = el('div', 'gf-root'); gr.id = 'of-mt2-geo-root'; p.append(gr); return {s, b, p}; }  // 06/12/2026: app/geo-core.js gắn Geopolitical Energy Monitor vào đây
+    if (s.geo) { const gr = el('div', 'gf-root'); gr.id = 'of-mt2-geo-root'; p.append(gr);  // 06/12/2026: app/geo-core.js gắn Geopolitical Energy Monitor vào đây
+      const tr = (s.trade || []).map(pick).filter(Boolean); if (tr.length) window.GeoFlows?.adoptTrade?.(tr);  // 08/12/2026: thẻ khâu E «Thương mại thực tế»
+      return {s, b, p}; }
     const bar = el('nav', 'pp-flow'); bar.setAttribute('aria-label', 'Luồng ' + s.t.toLowerCase());
     bar.innerHTML = s.flow.map(([id, k, t], j) => `${j ? '<span class="pp-flow-ar" aria-hidden="true">→</span>' : ''}<a href="#dk-st-${s.k}-${id}" class="pp-flow-s"><small>${k}</small><b>${t}</b></a>`).join('');
     p.append(bar);
