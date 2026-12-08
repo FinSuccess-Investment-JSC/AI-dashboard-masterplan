@@ -2355,7 +2355,11 @@
      "dm-13",
      "dm-23",
      "dm-27",
-     "dm-17"
+     "dm-17",
+     "dm-53",
+     "dm-55",
+     "dm-56",
+     "dm-57"
     ]
    },
    "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml) Lịch sử nhập khẩu trước 2019 (từ 01/2015): data/raw/public/customs-history.json do scripts/fetch_customs_import_history.py tạo (đọc theo toạ độ chữ, có phép kiểm cộng dồn và % cùng kỳ); tháng PDF lỗi lớp chữ: data/raw/public/customs-manual.json; build_sector_public.py chỉ điền ô còn trống.",
@@ -2458,6 +2462,34 @@
    ]
   },
   {
+   "id": "textile.eurostat.monthly",
+   "tier": "A",
+   "title": "Dệt may: EU nhập khẩu may mặc HS 61, 62 theo nước xuất xứ (Eurostat Comext)",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     16,
+     25
+    ]
+   },
+   "publication": "Eurostat Comext DS-059341 cập nhật số tháng khoảng giữa tháng, trễ khoảng 2 tháng",
+   "source": {
+    "name": "Eurostat Comext DS-059341",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-059341/default/table"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "file": "data/textile-public-data.js",
+    "blocks": [
+     "dm-58",
+     "dm-59"
+    ]
+   },
+   "how": "refresh-data.yml và scripts/ci_public_feeds.sh chạy python scripts/fetch_eurostat_apparel.py rồi scripts/build_sector_public.py.",
+   "job": "python scripts/fetch_eurostat_apparel.py; python scripts/build_sector_public.py"
+  },
+  {
    "id": "textile.fdi-export",
    "tier": "C",
    "status": "manual",
@@ -2474,7 +2506,8 @@
     "page": "Det-may/index.html",
     "file": "data/textile-fdi-export.js",
     "blocks": [
-     "dm-41"
+     "dm-41",
+     "dm-54"
     ]
    },
    "how": "Sửa data/textile/fdi_export.json (triệu USD): lũy kế năm dở ở ytd; đủ 12 tháng thì chuyển vào annual và bỏ ytd. Rồi python scripts/build_textile_fdi_export.py (kiểm FDI + trong nước = tổng, không âm, không thiếu năm).",
