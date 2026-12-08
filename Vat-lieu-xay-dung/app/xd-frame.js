@@ -515,10 +515,12 @@ function botPane(p) {
     panel('bot-m', '3.2', 'Biên gộp doanh nghiệp BOT đi thế nào?', gmChart(BOT, 'Biên gộp theo quý (%)', 'Số hợp nhất gồm thu phí, xây lắp và mảng khác (CII, HUT có bất động sản).')),
     panel('bot-p', '3.3', 'Dự án BOT đang ở bước nào?', projectList(x => x.segment === 'BOT & thu phí')));
 }
-// VLXD › 01 Toàn ngành (28/11/2026): bảng nhiệt so cùng kỳ + doanh thu, biên gộp theo bốn nhóm vật liệu (BCTC quý).
+// VLXD › 01 Toàn ngành (28/11/2026): doanh thu, biên gộp theo bốn nhóm vật liệu (BCTC quý).
 function industryPane(p) {
+  // 08/12/2026 (người dùng): bỏ bảng nhiệt "Chuỗi số nào đang tăng, chuỗi nào giảm so cùng kỳ?". Giữ thẻ .fsv-heat ẩn trong pane
+  // để sector-visuals.js thấy đã có bảng và không dựng lại thẻ trôi khi bấm tab.
+  const heat = document.querySelector('#pane-mt2 .fsv-heat'); if (heat) { heat.hidden = true; p.append(heat); }
   p.append(kpiTiles([kCemYtd(), kCexpYtd(), kIip(), kGm(MAT, 'Biên gộp 7 doanh nghiệp vật liệu', '?section=industry&g=ind-gm#mt2')]) || '',
-    heatPanel('1.1') || '',
     panel('ind-gm', '1.2', 'Nhóm vật liệu nào đang giữ được biên gộp?', segChart('gm')),
     panel('ind-rev', '1.3', 'Doanh thu nhóm vật liệu nào đang tăng, nhóm nào giảm?', segChart('rev')));
 }
