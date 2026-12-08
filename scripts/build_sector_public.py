@@ -189,6 +189,15 @@ def customs_series(sector):
             v, q = S.get(f'exp_{c}', {}), S.get(f'exp_{c}_q', {})
             recs = [{'date': m + '-01', 'value': round(v[m] * 1e6 / (q[m] * 1000), 4)} for m in sorted(v) if q.get(m)]
             out[f'px_{c}'] = meta(f'Giá xuất khẩu {dict(rice="gạo", coffee="cà phê", rubber="cao su")[c]} bình quân (trị giá / lượng)', 'USD/kg', recs)
+    if sector == 'textile':  # 08/12/2026: lượng (tấn) và đơn giá bình quân = trị giá ÷ lượng cùng tháng, cùng biểu Hải quan (không suy lượng từ giá)
+        for k, name in (('imp_cotton', 'bông nhập khẩu'), ('imp_yarn', 'xơ, sợi nhập khẩu'), ('exp_yarn', 'xơ, sợi xuất khẩu')):
+            v, q = S.get(k, {}), S.get(f'{k}_q', {})
+            recs = [{'date': m + '-01', 'value': q[m]} for m in sorted(q) if q[m]]
+            if recs:
+                out[f'{k}_q'] = meta(f'Lượng {name}', 'tấn', recs)
+            recs = [{'date': m + '-01', 'value': round(v[m] * 1e6 / (q[m] * 1000), 4)} for m in sorted(q) if q[m] and v.get(m) is not None]
+            if recs:
+                out[f'px_{k}'] = meta(f'Đơn giá {name} bình quân (trị giá / lượng)', 'USD/kg', recs)
     if sector == 'textile':  # full calendar years only
         for yk, mk in TEXTILE_YEARLY.items():
             by = {}
@@ -334,6 +343,27 @@ def us_apparel():
     u = 'https://fred.stlouisfed.org/series/RSCCAS'
     return {'us_apparel_retail': {'name': 'Bán lẻ quần áo, phụ kiện của Mỹ', 'unit': 'tỷ USD', 'time_type': 'monthly', 'source': src, 'url': u, 'records': recs},
             'us_apparel_retail_yoy': {'name': 'Bán lẻ quần áo, phụ kiện của Mỹ, so cùng kỳ', 'unit': '%', 'time_type': 'monthly', 'source': src, 'url': u, 'records': yoy}}
+
+
+def eu_apparel():
+    """08/12/2026: EU27 nhập khẩu may mặc (HS 61 + 62) theo nước xuất xứ, Eurostat Comext (scripts/fetch_eurostat_apparel.py).
+    eu_app_<nước>: triệu EUR; eu_app_<nước>_t: tấn. Chỉ cộng tháng có đủ cả HS 61 và 62, không quy đổi tỷ giá."""
+    f = ROOT / 'data/raw/public/eurostat-apparel.json'
+    if not f.exists():
+        return {}
+    d = json.loads(f.read_text(encoding='utf-8'))
+    out = {}
+    for p, name in d['partners'].items():
+        h = d['series'].get(p, {})
+        key = 'eu_app_' + ('ext' if p.startswith('EXT') else p.lower())
+        for ind, unit, div, suf in (('eur', 'triệu EUR', 1e6, ''), ('kg', 'tấn', 1e3, '_t')):
+            a, b = h.get('61', {}).get(ind, {}), h.get('62', {}).get(ind, {})
+            recs = [{'date': m + '-01', 'value': round((a[m] + b[m]) / div, 4)} for m in sorted(a) if m in b]
+            if recs:
+                what = 'Nhập khẩu may mặc của EU từ ngoài EU' if p.startswith('EXT') else f'EU nhập khẩu may mặc từ {name}'
+                out[key + suf] = {'name': f'{what} (HS 61 + 62){", khối lượng" if suf else ""}', 'unit': unit, 'time_type': 'monthly',
+                                  'source': d['source'], 'url': d['url'], 'records': recs}
+    return out
 
 
 def us_apparel_is():
@@ -601,6 +631,7 @@ def main():
         if sector == 'textile':
             ms.update(us_apparel())
             ms.update(us_apparel_is())
+            ms.update(eu_apparel())
         sh = {**shfe_series(sector), **market_series(sector), **sxd_series(sector), **farm_series(sector)}
         if sector == 'steel':
             sh.update(cny_usd())

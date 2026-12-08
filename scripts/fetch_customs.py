@@ -36,6 +36,9 @@ SPEC = {
     'imp_feed': ('2N', None, r'^thức ăn gia súc', 'v'), 'imp_milk': ('2N', None, r'^sữa và sản phẩm sữa', 'v'),
     'imp_fabric': ('2N', None, r'^vải các loại', 'v'), 'imp_cotton': ('2N', None, r'^bông các loại', 'v'),
     'imp_yarn': ('2N', None, r'^xơ,? sợi dệt', 'v'), 'imp_materials': ('2N', None, r'^nguyên phụ liệu dệt,? may,? da,? giày', 'v'),
+    # Dệt may (08/12/2026): lượng (tấn) bông nhập, xơ sợi nhập và xuất để tính đơn giá = trị giá ÷ lượng (Bức tranh ngành › Sợi & xơ).
+    'imp_cotton_q': ('2N', None, r'^bông các loại', 'q'), 'imp_yarn_q': ('2N', None, r'^xơ,? sợi dệt', 'q'),
+    'exp_yarn_q': ('2X', None, r'^xơ,? sợi dệt', 'q'),
     'car_import': ('2N', None, r'^ô tô nguyên chiếc', 'v'), 'import_drugs': ('2N', None, r'^dược phẩm', 'v'),
     'import_api': ('2N', None, r'^nguyên phụ liệu dược phẩm', 'v'),
     # Dầu khí (26/11/2026): nhập xăng dầu, dầu thô, LPG; xuất dầu thô — trị giá triệu USD và lượng tấn.
@@ -52,6 +55,8 @@ SPEC = {
     'exp_textile_uk': ('5X', r'anh|vương quốc anh', r'^hàng dệt,? may', 'v'), 'exp_textile_ca': ('5X', 'canada|ca-na-đa|canađa', r'^hàng dệt,? may', 'v'),
     'exp_yarn_us': ('5X', 'hoa kỳ', r'^xơ,? sợi dệt', 'v'),
 }
+# Khoá lượng đọc bằng pdftotext -raw (các khoá lượng cũ của ngành khác giữ cách đọc -layout).
+RAW_Q = {'imp_cotton_q', 'imp_yarn_q', 'exp_yarn_q'}
 NUM = re.compile(r'-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+,\d+|-?\d+')
 
 
@@ -115,6 +120,24 @@ def lines(pdf):
     return subprocess.run(['pdftotext', '-layout', '-enc', 'UTF-8', str(pdf), '-'], check=True, capture_output=True).stdout.decode('utf-8', 'replace').split('\n')
 
 
+# Dòng mặt hàng ở chế độ -raw: "<STT> <tên> <đơn vị> <lượng tháng> <trị giá tháng> [<lượng lũy kế> <trị giá lũy kế>]".
+# Không phụ thuộc toạ độ cột (pdftotext của poppler và xpdf xếp -layout khác nhau); chỉ dùng cho trường lượng 'q'.
+RAW_ROW = re.compile(r'^\s*\d+\s+(.+?)\s+(Tấn|Chiếc|Kg|Lít|M3)\s+(\d[\d.]*(?:,\d+)?)\s+(\d[\d.]*(?:,\d+)?)(?:\s+\d[\d.]*(?:,\d+)?\s+\d[\d.]*(?:,\d+)?)?\s*$')
+
+
+def parse_raw(pdf):
+    """{(None, label): (qty, value_usd)} từ các dòng có đơn vị lượng (báo cáo 2X / 2N)."""
+    txt = subprocess.run(['pdftotext', '-raw', '-enc', 'UTF-8', str(pdf), '-'], check=True, capture_output=True).stdout.decode('utf-8', 'replace')
+    out = {}
+    for ln in txt.split('\n'):
+        m = RAW_ROW.match(ln)
+        if m:
+            key = (None, norm(m.group(1)))
+            if key not in out:
+                out[key] = (tonum(m.group(3)), tonum(m.group(4)))
+    return out
+
+
 def parse(pdf, report):
     """{(country or None, label): (qty, value_usd)} for the month columns."""
     out, col, country = {}, None, None
@@ -163,12 +186,21 @@ def main():
     ap.add_argument('--cache', default='/tmp/customs-cache')
     ap.add_argument('--since', type=int, default=2019)
     ap.add_argument('--recent', type=int, default=0, help='only releases published in the last N days; merge into the existing file')
+    ap.add_argument('--keys', default='', help='CSV of SPEC keys to (re)build from the files already recorded in the output (same file as the stored values), '
+                                                'e.g. imp_cotton_q,exp_yarn_q (nạp lùi lịch sử); other series and file records stay unchanged')
     a = ap.parse_args()
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
-    rel = releases(a.since, a.recent)
-    old = json.loads(OUT.read_text(encoding='utf-8')) if a.recent and OUT.exists() else {'series': {}, 'files': {}}
+    only = [k for k in a.keys.split(',') if k in SPEC]
+    spec = {k: SPEC[k] for k in only} if only else SPEC
+    old = json.loads(OUT.read_text(encoding='utf-8')) if (a.recent or only) and OUT.exists() else {'series': {}, 'files': {}}
     series, files = {k: dict(v) for k, v in old['series'].items()}, dict(old.get('files', {}))
+    if only:  # đọc đúng file đã ghi cho tháng đó để lượng và trị giá cùng một biểu
+        reports = {v[0] for v in spec.values()}
+        rel = {(r, int(mo[:4]), int(mo[5:])): (x['url'], x['status']) for mo, fs in files.items() for r, x in fs.items()
+               if r in reports and int(mo[:4]) >= a.since}
+    else:
+        rel = releases(a.since, a.recent)
     for (report, y, m), (u, kind) in sorted(rel.items()):
         f = cache / re.sub(r'[^\w.()-]', '_', u.split('TONG_CUC/')[-1])
         if not f.exists():
@@ -182,12 +214,19 @@ def main():
         except Exception as e:
             print('bad', f, e, file=sys.stderr)
             continue
+        raw = {}
+        if any(k in RAW_Q and v[0] == report for k, v in spec.items()):
+            try:
+                raw = parse_raw(f)
+            except Exception as e:
+                print('bad raw', f, e, file=sys.stderr)
         month = f'{y}-{m:02d}'
-        files.setdefault(month, {})[report] = {'url': u, 'status': kind}
-        for key, (rep, country, rx, field) in SPEC.items():
+        if not only:
+            files.setdefault(month, {})[report] = {'url': u, 'status': kind}
+        for key, (rep, country, rx, field) in spec.items():
             if rep != report:
                 continue
-            v = lookup(table, country, rx)
+            v = lookup(raw, None, rx) if key in RAW_Q else lookup(table, country, rx)
             if v is None:
                 continue
             x = v[1] / 1e6 if field == 'v' else v[0]

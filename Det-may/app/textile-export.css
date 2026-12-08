@@ -57,3 +57,8 @@
 
 /* Ô số đầu sub-tab Toàn ngành: 5 ô, tự xuống hàng khi hẹp (ghi đè lưới 4 cột chung của sector-frame.css) */
 html body .pp-pane>.pp-kpis.txk{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+
+/* Bức tranh ngành (textile-picture.js, 08/12/2026): ô chọn thị trường cùng kiểu ô chọn kỳ của dm-43; hai hàng điều khiển */
+.txp-sel{font:500 12px/1 Inter,system-ui,sans-serif;padding:6px 8px;border:1px solid var(--line,#D6DBE8);border-radius:8px;background:var(--card,#fff);color:var(--ink2,#3b4256)}
+.txf-bar+.txf-bar{margin-top:2px}
+.txp-src{margin-top:6px}
