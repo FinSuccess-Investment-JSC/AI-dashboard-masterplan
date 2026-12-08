@@ -585,3 +585,8 @@ html[data-theme="dark"] #power-policy :is(.p8-nav button,.p8-chip,.p8-hitrow,.p8
 html[data-theme="dark"] #power-policy .p8-nav button[aria-selected="true"]{background:#c7cdf5;color:#0A0A0A}
 html[data-theme="dark"] #power-policy .p8-svg :is(.p8-pt,.p8-bar){fill:#8997D6}
 html[data-theme="dark"] #power-policy .p8-svg .p8-row:is(:hover,:focus) .p8-hit{fill:#232323}
+#power-policy .p8-gloss{margin:4px 0 10px}
+#power-policy .p8-gl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 12px;margin:6px 0 0;font-size:12.5px;line-height:1.45}
+#power-policy .p8-gl dt{font-weight:700;color:var(--pp-navy);white-space:nowrap}#power-policy .p8-gl dd{margin:0;color:var(--pp-ink)}
+#power-policy .p8-sdesc{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:11.5px;color:var(--pp-muted);line-height:1.45}#power-policy .p8-sdesc b{color:var(--pp-ink)}
+@media (max-width:560px){#power-policy .p8-gl{grid-template-columns:minmax(0,1fr)}#power-policy .p8-gl dd{margin-bottom:4px}}

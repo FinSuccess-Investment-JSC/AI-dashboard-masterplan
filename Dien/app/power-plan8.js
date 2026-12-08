@@ -299,13 +299,36 @@ function seriesTable(list) {
   return `<div class="tablewrap p8-tw"><table class="pp-table p8-table"><thead><tr><th>Chỉ tiêu</th><th>Đơn vị</th><th>Kịch bản / phạm vi</th>${ys.map(y => `<th>${esc(y)}</th>`).join('')}<th>Nguồn</th></tr></thead><tbody>${list.map(s => `<tr><td>${esc(s.label)}${s.kind === 'actual' ? ' <small class="p8-act">thực hiện</small>' : s.kind === 'estimate' ? ' <small class="p8-act">ước</small>' : ''}</td><td>${esc(s.unit || '')}</td><td>${esc([s.scenario, s.region !== 'Toàn quốc' ? s.region : ''].filter(Boolean).join(' · '))}</td>${ys.map(y => `<td class="num">${cell(s.values?.[y])}</td>`).join('')}<td>${esc(s.src || '')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+/* ---------- tên kịch bản → nghĩa dễ hiểu ----------
+   Chữ số: mức trần CO₂ cho ngành điện (0 = theo QHĐ VIII cũ, 1 = 47%, 2 = 60% trần ngành năng lượng); A = không tính chi phí carbon, B = có tính;
+   .1–.5: biến thể của KB2A (Bảng 5.21, tr. 209–210). KBĐN: kịch bản độ nhạy suất đầu tư điện gió (mục 5.3.7). */
+const SCEN = {
+  'KB2A': ['Kịch bản chính', 'Trần CO₂ 60%, không tính chi phí carbon, phụ tải cao. Hồ sơ chọn làm kịch bản chính vì chi phí hệ thống thấp nhất.'],
+  'KB0A': ['Trần CO₂ theo QHĐ VIII', 'Trần phát thải theo QHĐ VIII và QHĐ VIII điều chỉnh, không tính chi phí carbon.'],
+  'KB1A': ['Trần CO₂ chặt hơn (47%)', 'Trần CO₂ bằng 47% trần ngành năng lượng, không tính chi phí carbon.'],
+  'KB2B': ['KB2A + chi phí carbon', 'Như KB2A nhưng đưa chi phí carbon vào mô hình.'],
+  'KB2A.1': ['KB2A + 9,4 GW than miền Bắc', 'Cam kết thêm 9,4 GW nhiệt điện than mới ở miền Bắc, vận hành 2030–2031.'],
+  'KB2A.2': ['KB2A + giữ 36 GW LNG', 'Cố định quy mô điện khí LNG đến 2035 như QHĐ VIII điều chỉnh.'],
+  'KB2A.3': ['KB2A + giữ NLTT như QHĐ cũ', 'Cố định quy mô năng lượng tái tạo đến 2035 theo phân bổ của QHĐ VIII điều chỉnh.'],
+  'KB2A.4': ['KB2A + danh mục Bộ Công Thương', 'Cố định 9,4 GW than (Bắc và Nam), LNG, gió, thủy điện nhỏ, nhập khẩu Lào, tích năng miền Bắc theo đề xuất của Bộ Công Thương.'],
+  'KB2A.5': ['KB2A.4 + mọi nhà máy than tỉnh đề xuất', 'Như KB2A.4, cố định thêm toàn bộ nhà máy than các tỉnh đề xuất.'],
+  'KBĐN-2A': ['KB2A, suất đầu tư gió thấp hơn', 'Độ nhạy: KB2A với suất đầu tư điện gió thấp hơn (Bảng 5.68).'],
+  'KBĐN-2A.4': ['KB2A.4, suất đầu tư gió thấp hơn', 'Độ nhạy: KB2A.4 với suất đầu tư điện gió thấp hơn.'],
+  'KB1A-cơ sở (phụ tải cơ sở)': ['Phụ tải cơ sở', 'Phụ tải kịch bản cơ sở, trần CO₂ 47% (mục 5.3.8).'],
+  'KB1B-thấp (phụ tải thấp)': ['Phụ tải thấp', 'Phụ tải kịch bản thấp, trần CO₂ 47% (mục 5.3.8).']
+};
+const SC_GROUPS = [['main', 'Kịch bản chính', ['KB2A']], ['core', 'So 4 kịch bản chính', ['KB0A', 'KB1A', 'KB2A', 'KB2B']],
+  ['extra', 'Kịch bản bổ sung', ['KB2A', 'KB2A.1', 'KB2A.2', 'KB2A.3', 'KB2A.4', 'KB2A.5']], ['sens', 'Độ nhạy', ['KB2A', 'KBĐN-2A', 'KBĐN-2A.4', 'KB1A-cơ sở (phụ tải cơ sở)', 'KB1B-thấp (phụ tải thấp)']]];
+const scName = sc => SCEN[sc] ? `${sc.replace(/\s*\(.*\)$/, '')} · ${SCEN[sc][0]}` : sc;
+const glossaryHtml = () => `<details class="research-fold p8-fold p8-gloss"><summary>Tên kịch bản nghĩa là gì?</summary><div class="research-detail"><p class="p8-meta">Chữ số là mức trần phát thải CO₂ cho ngành điện (0: theo QHĐ VIII cũ · 1: chặt, 47% trần ngành năng lượng · 2: nới hơn, 60%). A: không tính chi phí carbon · B: có tính. Số sau dấu chấm là biến thể của KB2A.</p><dl class="p8-gl">${Object.entries(SCEN).map(([k, [n, d]]) => `<dt>${esc(k.replace(/\s*\(.*\)$/, ''))}</dt><dd><b>${esc(n)}.</b> ${esc(d)}</dd>`).join('')}</dl></div></details>`;
+
 /* C. Nguồn điện */
 const DRILL_KEYS = ['solar', 'wind', 'hydro', 'storage', 'import', 'gas', 'coal'];
 VIEW.supply = (pane, st) => {
-  const scs = [...new Set(scenariosOf('capacity').concat(scenariosOf('generation')))];
+  const ORDER = Object.keys(SCEN), scs = [...new Set(scenariosOf('capacity').concat(scenariosOf('generation')))].filter(x => SCEN[x]).sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
   st.scen = scs.includes(st.scen) ? st.scen : (scs.includes(MAIN) ? MAIN : scs[0]);
   const TOPICS = (P8.supply_topics || []).filter(t => bySer({topic: t.topic}).length);
-  pane.innerHTML = `<div class="p8-row-ctl">${sel('scen', scs.map(s => [s, s + (s === MAIN ? ' (kịch bản chính)' : '')]), st.scen, 'Kịch bản')}<span data-drillctl></span></div>
+  pane.innerHTML = `<div class="p8-row-ctl">${sel('scen', scs.map(s => [s, scName(s)]), st.scen, 'Kịch bản')}<span data-drillctl></span></div>${glossaryHtml()}
     <p class="p8-ins" data-ins></p>
     <div class="p8-two">${block('sp-cap', 'Công suất đặt', '', '<div class="p8-chart" data-ch="cap"></div><div data-src="cap"></div>')}${block('sp-gen', 'Điện năng sản xuất', '', '<div class="p8-chart" data-ch="gen"></div><div data-src="gen"></div>')}</div>
     
@@ -332,11 +355,31 @@ VIEW.supply = (pane, st) => {
 };
 // Một chủ đề phụ (Tmax, phát thải, chi phí…): chart theo kịch bản/khóa + bảng chuỗi.
 function topicBlock(host, topic) {
-  const L = bySer({topic}), units = [...new Set(L.map(s => s.unit || ''))];
-  host.innerHTML = units.map((u, i) => `<div class="p8-sub"><div class="chart-sub">${esc(u || 'không đơn vị')}</div><div class="p8-chart" data-tc="${i}"></div></div>`).join('') + `<details class="p8-raw"><summary>Bảng số (${L.length} chuỗi)</summary>${seriesTable(L)}</details><div class="p8-src">${SRC_TEXT}</div>`;
-  units.forEach((u, i) => { const S = L.filter(s => (s.unit || '') === u).slice(0, 14), multiScen = new Set(S.map(s => s.scenario)).size > 1, multiKey = new Set(S.map(s => s.label)).size > 1;
+  const L = bySer({topic}), scens = new Set(L.map(s => s.scenario).filter(Boolean));
+  const groups = SC_GROUPS.filter(([, , list]) => list.filter(x => scens.has(x)).length >= (list.length > 1 ? 2 : 1));
+  // Chỉ tiêu có nhiều kịch bản nhất lên đầu (vd. tổng chi phí hệ thống), chuỗi chung (giá CO₂ giả định) xuống sau.
+  const known0 = new Set(Object.keys(SCEN)), cnt = l => L.filter(s => `${s.label}|${s.unit || ''}` === l && known0.has(s.scenario)).length;
+  const labels = [...new Set(L.map(s => `${s.label}|${s.unit || ''}`))].sort((a, b) => cnt(b) - cnt(a));
+  const st = {g: groups.some(g => g[0] === 'main') ? 'main' : groups[0]?.[0], m: labels[0]};
+  const known = new Set(SC_GROUPS.flatMap(g => g[2]));
+  const draw = () => {
+    const [lab, unit] = st.m.split('|'), G = groups.find(g => g[0] === st.g);
+    // Chuỗi không gắn kịch bản (vd. lộ trình tham chiếu) vẽ nguyên; còn lại lọc theo nhóm kịch bản đang chọn.
+    let S = L.filter(s => s.label === lab && (s.unit || '') === unit);
+    const tagged = S.filter(s => known.has(s.scenario));
+    if (G && tagged.length) S = G[2].map(sc => tagged.find(s => s.scenario === sc)).filter(Boolean);
     const ys = yearsOf(S), kind = ys.length > 2 && ys.every(y => /^\d{4}$/.test(y)) ? 'line' : 'bar';
-    chart(host.querySelector(`[data-tc="${i}"]`), modelOf(S, {key: `p8-t-${topic}-${i}`, name: s => [multiKey ? s.label : '', multiScen ? s.scenario : ''].filter(Boolean).join(' · ') || s.label, aria: topic}), kind); });
+    host.querySelectorAll('[data-tg]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tg === st.g)));
+    chart(host.querySelector('[data-tc]'), modelOf(S.slice(0, 12), {key: `p8-t-${topic}-${st.g}-${labels.indexOf(st.m)}`, name: s => known.has(s.scenario) ? scName(s.scenario) : (s.scenario || s.label), color: (s, i) => s.scenario === MAIN ? '#1D2678' : PAL[(i + 1) % PAL.length], aria: lab}), kind);
+    const shown = S.filter(s => SCEN[s.scenario]);
+    host.querySelector('[data-tdesc]').innerHTML = shown.length > 1 ? shown.map(s => `<span><b>${esc(s.scenario.replace(/\s*\(.*\)$/, ''))}</b> ${esc(SCEN[s.scenario][1])}</span>`).join('') : '';
+  };
+  host.innerHTML = `<div class="p8-row-ctl">${groups.length > 1 ? `<div class="pp-seg p8-seg" role="group" aria-label="Nhóm kịch bản">${groups.map(([k, t]) => `<button type="button" data-tg="${k}">${esc(t)}</button>`).join('')}</div>` : ''}${labels.length > 1 ? sel('tm', labels.map(l => [l, l.split('|')[0] + (l.split('|')[1] ? ` (${l.split('|')[1]})` : '')]), st.m, 'Chỉ tiêu') : `<span class="chart-sub">${esc(labels[0]?.split('|')[1] || '')}</span>`}</div>
+    <div class="p8-chart" data-tc></div><div class="p8-sdesc" data-tdesc></div>
+    <details class="p8-raw"><summary>Bảng số (${L.length} chuỗi)</summary>${seriesTable(L)}</details><div class="p8-src">${SRC_TEXT}</div>`;
+  host.addEventListener('click', e => { const b = e.target.closest('[data-tg]'); if (b) { st.g = b.dataset.tg; draw(); } });
+  host.addEventListener('change', e => { if (e.target.matches('[data-tm]')) { st.m = e.target.value; draw(); } });
+  draw();
 }
 
 /* D. Dự án */
