@@ -10,18 +10,24 @@
 if (window.GeoFlows) return;
 
 /* ---------- hằng số ---------- */
-const SUBS = [
+// 07/12/2026 (người dùng): bỏ sub-tab s3 Dòng dầu thô & LNG (câu LNG Hormuz chuyển sang s2) và s5 An ninh hàng hải.
+// 08/12/2026 (tinh gọn tab 07 theo prompt nâng cấp Dầu khí, mục SUB-TAB 07): chỉ còn một khung s1 theo luồng Điểm nghẽn → Lưu lượng →
+// Chuyển hướng → Hoạt động cảng → Thương mại thực tế. Ẩn s2 (Eo biển & Tuyến vận tải: chart lượt tàu/thiếu hụt/tải trọng đã gộp vào s1),
+// s4 (Cảng xuất khẩu & Tuyến thay thế: phần cảng thay bằng 7.7, Mũi Hảo Vọng/Suez thay bằng 7.5) và s6 (Giá năng lượng & Cước: Brent ở
+// sub-tab Dầu thô toàn cầu, cước ở sub-tab Vận tải). Mã geo-s2/s4/s6.js giữ nguyên; thêm lại khóa vào SUBS_ALL → SUBS để hiện lại.
+const SUBS_ALL = [
   ['s1', 'Tổng quan toàn cầu'], ['s2', 'Eo biển & Tuyến vận tải'],
-  ['s4', 'Cảng xuất khẩu & Tuyến thay thế'], ['s6', 'Giá năng lượng & Cước vận tải']];   // 07/12/2026 (người dùng): bỏ sub-tab s3 Dòng dầu thô & LNG (câu LNG Hormuz chuyển sang s2) và s5 An ninh hàng hải
+  ['s4', 'Cảng xuất khẩu & Tuyến thay thế'], ['s6', 'Giá năng lượng & Cước vận tải']];
+const SUBS = SUBS_ALL.filter(([k]) => k === 's1');
 const SUB_DESC = {
-  s1: 'Dầu thô, LNG và sản phẩm dầu đi qua những điểm nghẽn nào; mức độ tập trung và rủi ro toàn cầu.',
+  s1: 'Điểm nghẽn → lưu lượng → chuyển hướng tuyến → hoạt động cảng: lượt tàu và khối lượng ước tính từ AIS (IMF PortWatch).',
   s2: 'Lượt tàu và dòng vận chuyển qua từng eo biển, so với mức cơ sở các năm trước.',
   s4: 'Cảng xuất khẩu, công suất đường ống và các tuyến thay thế khi eo biển bị gián đoạn.',
   s6: 'Giá dầu, khí, LNG và cước tàu dầu trong cùng khung thời gian với dòng vận chuyển.'};
-const RANGES = ['7D', '30D', '90D', '180D', 'YTD', '1Y', '3Y', '5Y', 'All'];
+const RANGES = ['90D', '180D', 'YTD', '1Y', '3Y', '5Y', 'All'];   // 08/12/2026: bỏ 7D/30D (chart dùng MA7/MA30, khung quá ngắn không đọc được)
 const FREQS = [['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng'], ['Q', 'Quý'], ['Y', 'Năm']];
 const MAS = [['raw', 'Gốc'], ['ma7', 'MA7'], ['ma14', 'MA14'], ['ma30', 'MA30']];
-const BASES = [['avg', 'Trung bình các năm trước'], ['median', 'Trung vị các năm trước'], ['prev', 'Cùng kỳ năm trước'], ['trailing', '90 ngày trước đó']];
+const BASES = [['avg', 'TB cùng kỳ các năm trước'], ['median', 'Trung vị cùng kỳ các năm trước'], ['prev', 'Cùng kỳ năm trước'], ['trailing', '90 ngày trước đó']];
 const DEFAULTS = {range: '1Y', freq: 'D', ma: 'raw', baselineMode: 'avg', excludedYears: [], route: null};
 const COLORS = {crude: '#D98E04', lng: '#2F6FDE', product: '#7E57C2', baseline: '#8A93A6', neg: '#D6454B', pos: '#1E9E62', gap: '#B8BECC',
   series: ['#2938A8', '#59C5C8', '#861C52', '#C29100', '#6171C5', '#2B8E91', '#8997D6', '#1D2678']};
@@ -79,7 +85,8 @@ function dense(dates, values) {
 const index = (actual, base) => Array.isArray(actual)
   ? actual.map((a, i) => index(a, base[i]))
   : (isNum(actual) && isNum(base) && base !== 0 ? actual / base * 100 : null);
-// Baseline căn theo dates. mode: 'avg' | 'median' (cùng ngày lịch các năm khác, ±window ngày, bỏ excludedYears) | 'prev' (năm trước)
+// Baseline căn theo dates. mode: 'avg' | 'median' (cùng ngày lịch các năm TRƯỚC năm của ngày đó, ±window ngày, bỏ excludedYears) | 'prev' (năm trước)
+// 08/12/2026: avg/median chỉ lấy các năm trước (không dùng thông tin tương lai cho dữ liệu lịch sử); o.allYears = true để lấy cả năm sau như cũ.
 // | 'trailing' (days ngày liền trước) | 'fixed' (trung bình from..to, hằng số). opts: {excludedYears, fromYear, toYear, window=3, minYears=1, days=90, minCover=.6, from, to}
 const BCACHE = new WeakMap();   // dates -> WeakMap(series -> Map(khoa tham so -> ket qua))
 // Duong nhanh cho chuoi ngay lien tiep: tra theo chi so mang thay vi Map + addDays(chuoi). Cung thu tu cong nen ket qua giong het.
@@ -99,7 +106,7 @@ function baselineFast(series, dates, mode, o, t0) {
   const agg = mode === 'median' ? median : mean, minY = o.minYears ?? 1;
   return dates.map((d, i) => {
     const y0 = yearOf(d), vals = [];
-    for (const y of yrs) { if (y === y0 || ex.has(y) || (o.fromYear && y < o.fromYear) || (o.toYear && y > o.toYear)) continue; const v = yearValAt(ibOf(mds[i], y)); if (v != null) vals.push(v); }
+    for (const y of yrs) { if (y === y0 || (!o.allYears && y > y0) || ex.has(y) || (o.fromYear && y < o.fromYear) || (o.toYear && y > o.toYear)) continue; const v = yearValAt(ibOf(mds[i], y)); if (v != null) vals.push(v); }
     return vals.length >= minY ? agg(vals) : null;
   });
 }
@@ -123,7 +130,7 @@ function baselineSlow(series, dates, mode = 'avg', o = {}) {
   const agg = mode === 'median' ? median : mean;
   return dates.map(d => {
     const y0 = yearOf(d), vals = [];
-    yrs.forEach(y => { if (y === y0 || ex.has(y) || (o.fromYear && y < o.fromYear) || (o.toYear && y > o.toYear)) return; const v = yearVal(d, y); if (v != null) vals.push(v); });
+    yrs.forEach(y => { if (y === y0 || (!o.allYears && y > y0) || ex.has(y) || (o.fromYear && y < o.fromYear) || (o.toYear && y > o.toYear)) return; const v = yearVal(d, y); if (v != null) vals.push(v); });
     return vals.length >= (o.minYears ?? 1) ? agg(vals) : null;
   });
 }
@@ -239,8 +246,8 @@ function filterBar(o = {}) {
   const k = o.sub || active, s = subs[k]; if (s) s.barOpts = o;
   const bar = el('div', 'gf-bar'); bar.dataset.sub = k || '';
   bar.append(seg(RANGES.map(r => [r, r === 'All' ? 'Tất cả' : r]), state.range, v => setState({range: v}), 'Thời gian'));
-  bar.append(seg(FREQS, state.freq, v => setState({freq: v}), 'Tần suất'));
-  bar.append(seg(MAS, state.ma, v => setState({ma: v}), 'MA'));
+  if (!o.noFreq) bar.append(seg(FREQS, state.freq, v => setState({freq: v}), 'Tần suất'));   // 08/12/2026: o.noFreq / o.noMa khi từng thẻ có nút kỳ riêng
+  if (!o.noMa) bar.append(seg(MAS, state.ma, v => setState({ma: v}), 'MA'));
   if (o.baseline) {
     bar.append(selSeg('Cơ sở', BASES, state.baselineMode, v => setState({baselineMode: v})));
     const yrs = Array.isArray(o.excludeYears) ? o.excludeYears : (o.excludeYears ? Array.from({length: 6}, (_, i) => new Date().getFullYear() - 6 + i) : []);
@@ -331,6 +338,7 @@ function refreshHead(k) {
   else s.body.querySelectorAll('.card').forEach(c => { let d = c.dataset.asof || ''; if (!d) { const t = [...c.querySelectorAll(':scope > .pw-src, :scope > .pw-src-note')].map(n => n.textContent).join(' '); const m = ASOF_RE.exec(t); d = m ? toISO(m[1]) : ''; }
     if (d && (!best || d2t(d) > d2t(best))) best = d; });
   const a = s.head.querySelector('.pp-asof'), t = best ? 'Dữ liệu mới nhất: ' + dmy(best) : ''; if (a.textContent !== t) a.textContent = t;
+  if (SUBS.length < 2 && root) { const oa = root.closest('.pp-pane')?.querySelector(':scope > .pp-head .pp-asof'); if (oa && oa.textContent !== t) oa.textContent = t; }   // một khung: ngày ghi lên đầu sub-tab 07
   const p = s.head.querySelector('p'), d = h.desc ?? SUB_DESC[k]; if (p && p.textContent !== d) p.textContent = d;
   const h2 = s.head.querySelector('h2'); if (h2 && h.title && h2.textContent !== h.title) h2.textContent = h.title;
 }
@@ -529,23 +537,26 @@ const charts = {
 /* ---------- khung sub-tab ---------- */
 const ui = {card, kpi, kpiRow, recap, question, stage, head, filterBar, seg, selSeg, legendToggle, tooltip, note, el, esc, exportCSV, exportPNG, fullscreen};   // exportCSV/exportPNG/fullscreen: không còn nút trên giao diện
 
-/* Nạp theo yêu cầu data/geo-chokepoints.js (~4,9 MB): chỉ tải khi mở một sub-tab cần nó (s3 không cần), không chặn trang Dầu khí. */
-let chokeLoad = null;
-function loadChoke() {
-  if (window.GEO_CHOKE) return Promise.resolve(true);
-  if (!chokeLoad) chokeLoad = new Promise(res => {
+/* Nạp theo yêu cầu data/geo-chokepoints.js (~4,9 MB) và data/geo-ports.js (~0,9 MB, từ 08/12/2026 không nạp sẵn trong index.html):
+   chỉ tải khi mở sub-tab 07, không chặn trang Dầu khí. Mỗi file thử một lần mỗi lần mở trang; lỗi thì khung vẫn dựng phần có dữ liệu. */
+const loads = {};
+function loadData(file, glob) {
+  if (window[glob]) return Promise.resolve(true);
+  if (!loads[file]) loads[file] = new Promise(res => {
     const rel = document.querySelector('script[data-release]')?.dataset.release || '';
-    const sc = document.createElement('script'); sc.src = '../data/geo-chokepoints.js' + (rel ? '?v=' + encodeURIComponent(rel) : '');
-    sc.onload = () => res(!!window.GEO_CHOKE); sc.onerror = () => { chokeLoad = null; res(false); }; document.head.append(sc);
+    const sc = document.createElement('script'); sc.src = '../data/' + file + (rel ? '?v=' + encodeURIComponent(rel) : '');
+    sc.onload = () => res(!!window[glob]); sc.onerror = () => res(false); document.head.append(sc);
   });
-  return chokeLoad;
+  return loads[file];
 }
+const loadChoke = () => loadData('geo-chokepoints.js', 'GEO_CHOKE');
+const loadPorts = () => loadData('geo-ports.js', 'GEO_PORTS');
 function renderSub(k) {
   const s = subs[k]; if (!s) return;
-  if (k !== 's3' && !window.GEO_CHOKE) {
+  if (k !== 's3' && !s.tried && (!window.GEO_CHOKE || (k === 's1' && !window.GEO_PORTS))) {
     if (s.loading) return; s.loading = true;
     s.body.replaceChildren(); const w = el('div', 'gf-c12'); w.append(el('p', 'gf-note', 'Đang nạp dữ liệu IMF PortWatch…')); s.body.append(w);
-    loadChoke().then(() => { s.loading = false; s.rendered = false; if (active === k) renderSub(k); }); return;
+    Promise.all([loadChoke(), k === 's1' ? loadPorts() : true]).then(() => { s.loading = false; s.tried = true; s.rendered = false; if (active === k) renderSub(k); }); return;
   }
   const fn = regs[k];
   if (s.rendered && s.fnUsed === fn) return;
@@ -571,8 +582,21 @@ function show(k, patch) {
   }
   try { const u = new URL(location.href); u.searchParams.set('geo', k); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (e) { /* bo qua */ }
 }
+/* 08/12/2026: vùng chờ khâu E «Thương mại thực tế» (7.9–7.11 do module khác dựng, vd JODI). Phần tử bền: s1 dựng lại khi đổi bộ lọc
+   nhưng chỉ gắn lại vùng này, không xóa thẻ bên trong. Chèn thẻ ngoài: GeoFlows.adoptTrade(node | [node…] | '#id'); hoặc entry PICT
+   geo trong oil-frame.js có trade: ['#id-the', …]. Vùng ẩn (kèm tiêu đề khâu E và ô E trên thanh luồng) khi chưa có thẻ nào. */
+let tradeEl = null;
+function tradeSlot() {
+  if (!tradeEl) { tradeEl = el('div', 'gf-c12 gf-trade'); tradeEl.id = 'geo-trade-slot'; tradeEl.hidden = true;
+    new MutationObserver(() => { tradeEl.hidden = !tradeEl.children.length; document.dispatchEvent(new CustomEvent('geoflows:trade', {detail: {count: tradeEl.children.length}})); }).observe(tradeEl, {childList: true}); }
+  return tradeEl;
+}
+function adoptTrade(x) {
+  const list = (Array.isArray(x) ? x : [x]).map(n => typeof n === 'string' ? document.querySelector(n) : n).filter(n => n && n.nodeType === 1);
+  const box = tradeSlot(); list.forEach(n => box.append(n)); return list.length;
+}
 const api = {
-  SUBS, RANGES, FREQS, MAS, colors: COLORS, util, ui, charts, state, setState,
+  SUBS, SUBS_ALL, RANGES, FREQS, MAS, colors: COLORS, util, ui, charts, state, setState, tradeSlot, adoptTrade, loadPorts,
   ctx: {data: dataObj, state, setState, util, ui, charts, colors: COLORS, on(ev, fn) { const s = subs[active]; return s ? ctxFor(active).on(ev, fn) : () => {}; }},
   register(k, fn) { if (!SUBS.some(x => x[0] === k) || typeof fn !== 'function') return; regs[k] = fn; if (mounted && active === k && root.offsetParent !== null) renderSub(k); else if (mounted && subs[k].rendered && subs[k].fnUsed !== fn && !subs[k].pane.hidden) renderSub(k); },
   // Chuyển sang sub-tab k và gộp patch vào bộ lọc (vd goto('s2', {route: 'hormuz'})); mở luôn tab 07 nếu đang ở tab khác.
@@ -585,6 +609,7 @@ const api = {
     // tab-recap.js tự dựng dải tóm tắt ở đầu tab 07 (ngoài khung này) khi sub-tab không có .pp-kpis ≥ 3 ô; khung đã có ui.recap/kpiRow riêng nên bỏ dải tự động.
     const outer = root.closest('.pp-pane'); if (outer) { const rm = () => outer.querySelectorAll(':scope > .tr-recap').forEach(n => n.remove()); rm(); new MutationObserver(rm).observe(outer, {childList: true}); }
     const nav = el('div', 'gf-subnav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Dòng chảy thương mại'); root.append(nav);
+    if (SUBS.length < 2) { nav.hidden = true; nav.style.display = 'none'; root.classList.add('gf-single'); }   // 08/12/2026: một khung → không hiện thanh sub-tab và đầu khung con (đầu sub-tab 07 của trang đã có)
     // 07/12/2026 (người dùng): thanh sub-tab đứng yên khi cuộn, dính ngay dưới các thanh đầu trang đang dính (titleband, majortabs). --gf-top do JS tính lại khi cuộn/đổi cỡ.
     { let raf = 0; const upd = () => { raf = 0; let top = 0;
         document.querySelectorAll('.titleband, .fs-titleband, .majortabs, nav.tabs').forEach(h => { const cs = getComputedStyle(h); if (cs.position !== 'sticky' && cs.position !== 'fixed') return; const r = h.getBoundingClientRect();
@@ -596,7 +621,7 @@ const api = {
       const b = el('button', '', `<span>${i + 1}</span>${t}`); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = `gf-${k}-tab`; b.dataset.sub = k; b.setAttribute('aria-controls', `gf-${k}`);
       const pane = el('div', 'gf-pane'); pane.id = `gf-${k}`; pane.setAttribute('role', 'tabpanel'); pane.setAttribute('aria-labelledby', b.id); pane.hidden = true;
       const hd = el('header', 'pp-head gf-head', `<div><span class="pp-k">07.${i + 1}</span><h2>${t}</h2><p>${SUB_DESC[k] || ''}</p></div><span class="pp-asof"></span>`);
-      const slot = el('div', 'gf-slot'), body = el('div', 'gf-grid gf-body-grid'); pane.append(hd, slot, body);
+      const slot = el('div', 'gf-slot'), body = el('div', 'gf-grid gf-body-grid'); pane.append(hd, slot, body); if (SUBS.length < 2) hd.style.display = 'none';
       b.addEventListener('click', () => show(k));
       b.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const j = (i + d + SUBS.length) % SUBS.length; subs[SUBS[j][0]].btn.click(); subs[SUBS[j][0]].btn.focus(); });
       nav.append(b); root.append(pane);

@@ -1,0 +1,82 @@
+{
+ "note": "Tiến độ dự án dầu khí thượng nguồn (Dầu khí › Thượng nguồn VN › 1.1). Nhập tay có trích dẫn; chỉ dùng nội dung đã có trên dashboard (bảng dau-khi-19, data/oil/oil-system.json, data/fertilizer/gas-system.json) và nguồn đã mở trong các file đó. Ngày: YYYY-MM-DD (precision day), YYYY-MM (month), YYYY-Qn (quarter), YYYY (year), YYYY/YYYY (range năm). Không tự gán ngày cụ thể khi nguồn chỉ có tháng, quý hoặc năm. state: done = đã xảy ra, ongoing = đang làm, plan = kế hoạch, unconfirmed = kế hoạch đã qua hạn nhưng chưa thấy xác nhận, indicative = mốc định hướng chưa có FID. Sản lượng thiết kế là công suất, không phải sản lượng khai thác dự kiến.",
+ "plan_checked": "2026-12-08",
+ "sources": {
+  "dk19": {"name": "Bảng dự án khí của dashboard (dau-khi-19): Petrovietnam, công bố của chủ đầu tư, báo cáo thường niên/ĐHĐCĐ", "url": "https://petrovietnam.petrotimes.vn/", "date": "2026-11-26"},
+  "nqs_lob": {"name": "Người Quan Sát · Dự án khí Lô B – Ô Môn tăng tốc hoàn thành các mốc thi công trọng điểm", "url": "https://nguoiquansat.vn/du-an-khi-lo-b-o-mon-tang-toc-hoan-thanh-cac-moc-thi-cong-trong-diem-308560.html", "date": "2026-08-05"},
+  "sggp_lob": {"name": "SGGP · Chuỗi dự án khí Lô B dự kiến có dòng khí đầu tiên vào tháng 8-2027", "url": "https://www.sggp.org.vn/chuoi-du-an-khi-lo-b-du-kien-co-dong-khi-dau-tien-vao-thang-8-2027-post831467.html", "date": "2025-12-31"},
+  "tcct_lob": {"name": "Tạp chí Công Thương · Đón dòng khí Lô B đầu tiên vào Ô Môn I trong quý III/2027", "url": "https://tapchicongthuong.vn/don-dong-khi-lo-b-dau-tien-vao-du-an-nhiet-dien-o-mon-i-trong-quy-iii-2027-391428.htm", "date": "2026-01-09"},
+  "vcci_st2b": {"name": "VCCI · Đón nhận dòng khí đầu tiên từ Sư Tử Trắng giai đoạn 2B", "url": "https://vcci.com.vn/tin-tuc/chinh-thuc-don-nhan-dong-khi-dau-tien-vuot-xa-du-kien-tu-mo-su-tu-trang-giai-doan-2b", "date": "2026-06-30"},
+  "nqs_tnha": {"name": "Người Quan Sát · PV GAS mở thêm cửa tiếp nhận nguồn khí 7,4 tỷ m³ từ Lô 12/11", "url": "https://nguoiquansat.vn/pv-gas-mo-them-cua-tiep-nhan-nguon-khi-7-4-ty-m-tu-lo-12-11-ngoai-bien-dong-318927.html", "date": "2026-09-28"},
+  "worldoil_ldv": {"name": "World Oil · Murphy báo phát hiện dầu và khai thác đầu tiên tại Lạc Đà Vàng", "url": "https://worldoil.com/news/2026/10/12/murphy-oil-reports-vietnam-oil-discovery-first-production-at-lac-da-vang/", "date": "2026-10-12"},
+  "theleader_hsv": {"name": "TheLEADER · Mỏ dầu Hải Sư Vàng: kỳ vọng và điểm nghẽn", "url": "https://theleader.vn/mo-dau-hai-su-vang-ky-vong-va-diem-nghen-khai-thac-dau-khi-d44141.html", "date": "2026-01-29"},
+  "cafef_kmdd": {"name": "CafeF · Khởi công dự án phát triển mỏ Khánh Mỹ và Đầm Dơi (Lô 46/13)", "url": "https://cafef.vn/khoi-cong-du-an-phat-trien-mo-khanh-my-va-dam-doi-lo-46-13-188260729155342288.chn", "date": "2026-07-30"},
+  "worldoil_ndum": {"name": "World Oil · Vietnam advances offshore gas project with development approval", "url": "https://worldoil.com/news/2026/3/19/vietnam-advances-offshore-gas-project-with-development-approval/", "date": "2026-03-19"},
+  "xom_cvx": {"name": "ExxonMobil · Ca Voi Xanh project overview", "url": "https://corporate.exxonmobil.com/Locations/Vietnam/Ca-Voi-Xanh-project-overview", "date": "2026-11-26"},
+  "ndt_kb": {"name": "Nhà Đầu Tư · Quảng Trị kỳ vọng phát triển điện khí từ mỏ khí Kèn Bầu", "url": "https://nhadautu.vn/quang-tri-ky-vong-phat-trien-dien-khi-tu-mo-khi-ken-bau-d94048.html", "date": "2025-03-01"},
+  "bdt_dh3": {"name": "Báo Đầu tư · Dự án Đại Hùng giai đoạn 3 đón dòng dầu thương mại đầu tiên", "url": "https://baodautu.vn/du-an-dai-hung-giai-doan-3-don-dong-dau-thuong-mai-dau-tien-d280549.html", "date": "2025-05-09"}
+ },
+ "projects": [
+  {"id": "lo_b", "name": "Lô B – Ô Môn", "product": "gas", "block": "48/95 & 52/97", "basin": "Malay – Thổ Chu", "operator": "Công ty Điều hành Dầu khí Phú Quốc (PQPOC)",
+   "reserves": "107 tỷ m³", "capacity": "5,06 tỷ m³ khí/năm (cả Lô B, khí vào bờ)", "capex": "12.000 triệu USD", "status": "ongoing", "plan_updated": "2026-08-05",
+   "milestones": [
+    {"kind": "construction", "label": "Hoàn thiện thượng tầng giàn CPP (chiến dịch 120 ngày)", "from": "2026-08-03", "to": "2026-11-30", "state": "ongoing", "src": "nqs_lob", "note": "Kế hoạch chiến dịch; chưa thấy công bố hoàn thành"},
+    {"kind": "first", "label": "Dòng khí đầu tiên", "date": "2027-Q3", "state": "plan", "src": "tcct_lob", "note": "Ô Môn I nhận khí quý III/2027; SGGP 31/12/2025 nêu tháng 8/2027"}],
+   "revisions": [
+    {"published": "2025-12-31", "plan": "Dòng khí đầu tiên tháng 8/2027", "src": "sggp_lob"},
+    {"published": "2026-01-09", "plan": "Ô Môn I nhận khí Lô B trong quý III/2027", "src": "tcct_lob"},
+    {"published": "2026-11-26", "plan": "Mục tiêu quý 3/2027", "src": "dk19"}]},
+  {"id": "su_tu_trang_2b", "name": "Sư Tử Trắng giai đoạn 2B", "product": "gas", "block": "15-1", "basin": "Cửu Long", "operator": "PVEP Cửu Long (Cửu Long JOC)",
+   "reserves": "17,05 tỷ m³", "capacity": "1,29 tỷ m³ khí/năm; giếng ST-9P thử ~30,7 triệu ft³ khí và 6.096 thùng condensate/ngày", "capex": "1.300 triệu USD", "status": "done", "plan_updated": "2026-06-30",
+   "milestones": [
+    {"kind": "first", "label": "Dòng khí đầu tiên (sớm)", "date": "2026-06-29", "state": "done", "src": "vcci_st2b"},
+    {"kind": "drilling", "label": "Giếng ST-10P", "date": "2026-09", "state": "unconfirmed", "src": "vcci_st2b", "note": "Kế hoạch 09/2026, chưa thấy xác nhận đã đưa vào khai thác"},
+    {"kind": "drilling", "label": "Giếng ST-4PST", "date": "2026-11", "state": "unconfirmed", "src": "vcci_st2b", "note": "Kế hoạch 11/2026, chưa thấy xác nhận đã đưa vào khai thác"}],
+   "revisions": []},
+  {"id": "lac_da_vang", "name": "Lạc Đà Vàng giai đoạn 1A", "product": "oil", "block": "15/1-05", "basin": "Cửu Long", "operator": "Murphy (40%), PVEP 35%, SK Earthon 25%",
+   "reserves": null, "capacity": null, "capex": "khoảng 693–700 triệu USD", "status": "done", "plan_updated": "2026-10-12",
+   "milestones": [
+    {"kind": "first", "label": "Dòng dầu đầu tiên", "date": "2026-09-27", "state": "done", "src": "worldoil_ldv"}],
+   "revisions": [
+    {"published": "2026-11-26", "plan": "Quý 4/2026 (bảng dự án cũ của dashboard)", "src": "dk19"},
+    {"published": "2026-10-12", "plan": "Thực hiện: dòng dầu đầu tiên 27/09/2026", "src": "worldoil_ldv"}]},
+  {"id": "dai_hung_3", "name": "Đại Hùng giai đoạn 3", "product": "oil", "block": "05-1a", "basin": "Nam Côn Sơn", "operator": "PVEP POC",
+   "reserves": null, "capacity": "khoảng 6.000 thùng dầu/ngày ban đầu", "capex": null, "status": "done", "plan_updated": "2025-05-09",
+   "milestones": [
+    {"kind": "first", "label": "Dòng dầu thương mại đầu tiên", "date": "2025-05-07", "state": "done", "src": "bdt_dh3", "note": "Sớm 20 ngày so với tiến độ điều chỉnh"}],
+   "revisions": []},
+  {"id": "thien_nga_hai_au", "name": "Thiên Nga – Hải Âu", "product": "gas", "block": "12/11", "basin": "Nam Côn Sơn", "operator": "Zarubezhneft (bên bán khí cho PV GAS theo bài)",
+   "reserves": "7,43 tỷ m³ (tổng khí bán 2026–2037)", "capacity": "0,62 tỷ m³ khí/năm", "capex": "348 triệu USD", "status": "ongoing", "plan_updated": "2026-11-26",
+   "milestones": [
+    {"kind": "contract", "label": "Công bố thỏa thuận bán khí với PV GAS", "date": "2026-09", "state": "done", "src": "nqs_tnha", "note": "Mốc là tháng công bố (bài 28/09/2026), không phải ngày ký; khí qua giàn Rồng Đôi vào đường ống Nam Côn Sơn 1"},
+    {"kind": "first", "label": "Dòng khí đầu tiên", "date": "2026-Q4", "state": "plan", "src": "dk19", "note": "Chưa thấy xác nhận dòng khí đầu tiên đến 26/11/2026"}],
+   "revisions": []},
+  {"id": "khanh_my_dam_doi", "name": "Khánh Mỹ – Đầm Dơi", "product": "gas", "block": "46/13", "basin": "Malay – Thổ Chu", "operator": null,
+   "reserves": "4,03 tỷ m³", "capacity": "0,20 tỷ m³ khí/năm", "capex": null, "status": "ongoing", "plan_updated": "2026-11-26",
+   "milestones": [
+    {"kind": "construction", "label": "Khởi công", "date": "2026-07-28", "state": "done", "src": "cafef_kmdd"},
+    {"kind": "first", "label": "Dòng khí đầu tiên", "date": "2027-Q4", "state": "plan", "src": "dk19"}],
+   "revisions": []},
+  {"id": "nam_du_u_minh", "name": "Nam Du – U Minh", "product": "gas", "block": "46/07 & 51", "basin": "Malay – Thổ Chu", "operator": "Jadestone Energy",
+   "reserves": "4,44 tỷ m³", "capacity": "0,70 tỷ m³ khí/năm", "capex": "750 triệu USD", "status": "ongoing", "plan_updated": "2026-11-26",
+   "milestones": [
+    {"kind": "approval", "label": "Chính phủ phê duyệt kế hoạch phát triển mỏ (FDP)", "date": "2026-03", "state": "done", "src": "worldoil_ndum"},
+    {"kind": "first", "label": "Dòng khí đầu tiên", "date": "2028", "state": "plan", "src": "dk19", "note": "Nguồn ghi \"cuối 2028\"; chưa mở được văn bản gốc xác nhận"}],
+   "revisions": []},
+  {"id": "ca_voi_xanh", "name": "Cá Voi Xanh", "product": "gas", "block": "117–119", "basin": "Sông Hồng", "operator": "ExxonMobil",
+   "reserves": "150 tỷ m³", "capacity": "8,00 tỷ m³ khí/năm", "capex": "4.600 triệu USD", "status": "undetermined", "plan_updated": "2026-11-26",
+   "milestones": [
+    {"kind": "first", "label": "Dòng khí đầu tiên (định hướng)", "date": "2030/2031", "state": "indicative", "src": "dk19", "note": "Chưa có FID; ExxonMobil chỉ nói dự án đang tiến triển"}],
+   "revisions": []},
+  {"id": "ken_bau", "name": "Kèn Bầu", "product": "gas", "block": "114", "basin": "Sông Hồng", "operator": "Eni Vietnam",
+   "reserves": "225 tỷ m³ (giá trị giữa dải ước tính)", "capacity": null, "capex": null, "status": "undetermined", "plan_updated": "2025-03-01",
+   "milestones": [
+    {"kind": "plan_dev", "label": "Quy hoạch điện VIII dự kiến phát triển", "date": "2031/2035", "state": "indicative", "src": "ndt_kb", "note": "Chưa có kế hoạch phát triển mỏ, chưa có phương án đường ống"}],
+   "revisions": []},
+  {"id": "hai_su_vang", "name": "Hải Sư Vàng", "product": "oil", "block": "15-2/17", "basin": "Cửu Long", "operator": "Murphy (40%), PVEP 35%, SK Earthon 25%",
+   "reserves": null, "capacity": null, "capex": null, "status": "undetermined", "plan_updated": "2026-01-29",
+   "milestones": [
+    {"kind": "drilling", "label": "Công bố giếng thẩm lượng HSV-2X thành công", "date": "2026-01", "state": "done", "src": "theleader_hsv", "note": "Mốc là tháng công bố (bài 29/01/2026), không phải ngày khoan; chưa phê duyệt phát triển, chưa có mốc dòng dầu đầu tiên"}],
+   "revisions": []}
+ ]
+}

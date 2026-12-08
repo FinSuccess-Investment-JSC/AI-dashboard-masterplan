@@ -1,0 +1,13 @@
+/* Dầu khí › Dầu thô toàn cầu (08/12/2026) — thẻ do app/oil-crude.js dựng. Cùng kiểu nút, cỡ chữ với thẻ Lọc dầu (oil-refinery.css). */
+#oc-stage{position:absolute;left:-10000px;top:0;width:1180px;visibility:hidden;pointer-events:none}
+.oc-ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 8px}
+.oc-seg{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+.oc-seg-l{font:600 12px Inter,sans-serif;color:#6B7392;margin-right:4px}
+.oc-seg button{font:600 12.5px Inter,sans-serif;color:#3B4256;background:#fff;border:1px solid #D9DEF0;border-radius:8px;padding:5px 11px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.oc-seg button:hover:not(:disabled){border-color:#2938A8;color:#2938A8}
+.oc-seg button[aria-pressed=true]{background:#1F2A5C;border-color:#1F2A5C;color:#fff}
+.oc-seg button:disabled{opacity:.4;cursor:not-allowed}
+.oc-seg button:focus-visible{outline:2px solid #2938A8;outline-offset:2px}
+.oc-note{margin:10px 0 2px;font-size:12px;line-height:1.55;color:#6B7392}
+.oc-card details.dtable{margin-top:8px}.oc-card details.dtable table{font-size:12.5px}.oc-card details.dtable caption{caption-side:bottom;text-align:left;color:#6B7392;padding-top:6px}
+@media (max-width:640px){.oc-ctl{gap:6px 10px}.oc-seg button{padding:5px 8px;font-size:12px}.oc-seg-l{width:100%;margin:2px 0 0}}

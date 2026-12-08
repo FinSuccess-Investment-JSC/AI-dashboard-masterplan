@@ -5,6 +5,7 @@
 # SLOT=am (07:30) | pm (15:30). Lỗi từng nguồn không chặn lượt chạy.
 python scripts/fetch_nso.py --recent 70 || true
 python scripts/fetch_customs.py --recent 45 || true
+python scripts/fetch_customs_country.py --recent 70 || true   # Dầu khí (08/12/2026): biểu 2N/2X/5N/5X theo nước cho dầu thô, xăng dầu, khí hóa lỏng → data/raw/public/customs-country-oil.json
 python scripts/fetch_shfe.py || true
 python scripts/fetch_hnx_yield.py || true
 python scripts/fetch_cbonds.py || true
@@ -45,6 +46,17 @@ python scripts/fetch_motorcycle.py || true
 python scripts/build_motorcycle.py || true
 python scripts/fetch_bizmap.py || true
 python scripts/build_oil_public.py || true
+# Dầu khí › Bức tranh ngành (08/12/2026, nâng cấp 7 sub-tab): mỗi script lỗi nguồn thì giữ file cũ
+if [ "$(date -u +%u)" = 1 ]; then python scripts/fetch_oil_comtrade.py || true; fi   # Comtrade (LNG mirror, HS 2711 6 số): thứ Hai, preview API giới hạn tần suất
+python scripts/build_oil_trade.py || true          # Thương mại dầu khí Việt Nam theo nước/sản phẩm → data/oil-trade.js
+python scripts/build_oil_crude_export.py || true   # 01 Thượng nguồn: xuất khẩu dầu thô (Hải quan + bản WiData lưu trong repo) → data/oil-crude-export.js
+python scripts/build_oil_crude.py || true          # 03 Dầu thô: EIA STEO (+ bản lưu trữ), WPSR, CFTC, ảnh chụp đường cong WTI → data/oil-crude.js (sau update_daily của refresh_release)
+python scripts/fetch_fuel_nso.py --recent 70 || true   # 05 Phân phối: sản lượng xăng dầu, chỉ báo nhu cầu từ biểu NSO tháng → data/fuel/nso-fuel.json
+python scripts/build_fuel_tracker.py || true       # 05 Phân phối → data/fuel-tracker.js
+python -X utf8 scripts/build_oil_refinery.py || true   # 04 Lọc dầu: NSO sản lượng xăng dầu, EIA tồn kho sản phẩm, Pink Sheet → data/oil-refinery.js
+# 06 Vận tải: JODI Oil/Gas (~75 MB mỗi lần, JODI cập nhật quanh ngày 20) chạy lượt sáng thứ Hai; UNCTAD đội tàu (năm) chạy ngày 1–3 hằng tháng
+if [ "${SLOT:-am}" = am ] && [ "$(date -u +%u)" = 1 ]; then python scripts/build_oil_jodi.py || echo "::warning::build_oil_jodi lỗi, giữ data/oil-jodi.js cũ"; fi
+if [ "$(date -u +%d)" -le 3 ]; then python scripts/fetch_unctad_fleet.py || true; fi
 # Thị trường giàn khoan ngoài khơi quốc tế (08/12/2026): Westwood RigLogix tháng/tuần tự động; S&P Petrodata, Baker Hughes chỉ probe (403) + nhập tay.
 # update.py tự xếp lịch từng nguồn (Westwood tháng: hằng ngày; tuần: T2–T3; S&P: T6–T7; Baker Hughes: ngày 1–12), nguồn lỗi giữ dữ liệu cũ, kiểm tra lỗi thì không ghi processed
 python scripts/offshore_rigs/update.py || echo "::warning::offshore_rigs/update.py lỗi hoặc kiểm tra không đạt, giữ dữ liệu cũ (xem data/offshore-rigs/metadata/update_status.json)"
@@ -111,6 +123,7 @@ python scripts/hydro/check_tbc_new_quarter.py || true  # TBC: báo kỳ BCTC m�
 # Gas Supply Monitor (04/12/2026): bản tin PGV mới → data/gas/pgv_gas.json (incremental, lỗi giữ nguyên dữ liệu cũ), rồi dựng data/gas-supply.js
 CI=1 python scripts/gas/build_pgv_gas.py || true
 python scripts/build_gas_supply.py || true
+python scripts/build_oil_gas.py || true   # 02 Khí & LNG (08/12/2026): JKM/HH/TTF/LNG Nhật (Pink Sheet), khí vào bờ, PM3 CAA → data/oil-gas.js
 # Tài nguyên bức xạ & tiềm năng điện mặt trời (05/12/2026): lịch sử NASA POWER (+ GFS phân tích lấp khoảng trống) hằng ngày, dự báo GFS 14 ngày;
 # GFS ra run mới mỗi 6 giờ (00/06/12/18Z, đủ file sau ~4,5 giờ) nên scheduler chỉ cần gọi `fetch_solar_weather.py gfs` thêm mỗi 6 giờ; ở đây chạy một lượt khi job chạy.
 python scripts/fetch_solar_weather.py hist || true
