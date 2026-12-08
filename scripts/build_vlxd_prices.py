@@ -82,10 +82,32 @@ def num(x):
 
 
 def chain_key(r):
-    k = [r['supplier'], r['product'], r['packing'], r['depot'], r['vat'], r['delivery']]
-    if r['brand'] == 'ADCo':  # ADCo không nêu kho: cơ sở giá phụ thuộc đơn vị công bố -> mỗi Sở một chuỗi
-        k.append(r['publisher'])
-    return tuple(k)
+    # đơn vị công bố luôn nằm trong khóa: cùng kho nhưng hai Sở chép công văn khác ngày -> hai chuỗi, không trộn
+    # (ADCo không nêu kho: cơ sở giá phụ thuộc đơn vị công bố)
+    return (r['supplier'], r['product'], r['packing'], r['depot'], r['vat'], r['delivery'], r['publisher'])
+
+
+# id chuỗi mới = <hãng>_<đóng gói>_<kho>_<Sở công bố>; chuỗi cũ giữ id (plc_*_thuong_ly của Sở XD Ninh Bình, adco_hy, adco_hp)
+DEPOT_TAG = {'Thượng Lý': 'thuong_ly', 'Cam Ranh': 'cam_ranh', 'Cửa Lò': 'cua_lo', 'Thọ Quang': 'tho_quang', 'Nhà Bè': 'nha_be',
+             'Trà Nóc': 'tra_noc', 'Gò Dầu': 'go_dau', 'Dung Quất': 'dung_quat', 'Quy Nhơn': 'quy_nhon'}
+PUB_TAG = {'Sở Xây dựng Ninh Bình': 'nb', 'Sở Xây dựng Hưng Yên': 'hy', 'Sở Xây dựng Hải Phòng': 'hp', 'Sở Xây dựng Khánh Hòa': 'kh',
+           'Sở Xây dựng Quảng Trị': 'qt', 'Sở Xây dựng Đắk Lắk': 'dl', 'Sở Xây dựng An Giang': 'ag', 'Sở Xây dựng Gia Lai': 'gl',
+           'Sở Xây dựng Cần Thơ': 'ct', 'Sở Xây dựng Đà Nẵng': 'dn', 'Sở Xây dựng TP. Hồ Chí Minh': 'hcm'}
+BRAND_TAG = {'Petrolimex': 'plc', 'ADCo': 'adco'}
+
+
+def series_id(r):
+    pub = PUB_TAG[r['publisher']]
+    if r['brand'] == 'Petrolimex' and r['depot'].startswith('Thượng Lý') and pub == 'nb':
+        return 'plc_xa_thuong_ly' if r['packing'] == 'xá' else 'plc_phuy_thuong_ly'
+    if r['brand'] == 'ADCo' and pub in ('hy', 'hp'):
+        return f'adco_{pub}'
+    depot = next((v for k, v in DEPOT_TAG.items() if r['depot'].startswith(k)), None)
+    if depot is None:
+        raise SystemExit(f"kho chưa có mã trong DEPOT_TAG: {r['depot']} ({r['record_id']})")
+    brand = BRAND_TAG.get(r['brand']) or re.sub(r'[^a-z0-9]+', '_', r['brand'].lower()).strip('_')
+    pack = {'xá': 'xa', 'phuy': 'phuy'}.get(r['packing'], 'kn')
+    return f'{brand}_{pack}_{depot}_{pub}'
 
 
 def month_value(rows, unit_field):
@@ -195,21 +217,19 @@ def main():
     for r in asphalt:
         if r['use_in_chain'] == 'yes':
             chains[chain_key(r)].append(r)
-    meta = {
-        ('Petrolimex', 'xá'): ('plc_xa_thuong_ly', 'Nhựa đường 60/70 xá - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT',
-                               'Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)'),
-        ('Petrolimex', 'phuy'): ('plc_phuy_thuong_ly', 'Nhựa đường 60/70 phuy - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT',
-                                 'Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang'),
-    }
-    for key, rs in chains.items():
-        brand = rs[0]['brand']
-        if brand == 'Petrolimex':
-            sid, label, note = meta[(brand, rs[0]['packing'])]
+    for key, rs in sorted(chains.items(), key=lambda kv: series_id(kv[1][0])):
+        brand, r0 = rs[0]['brand'], rs[0]
+        sid = series_id(r0)
+        if sid in series_a:
+            raise SystemExit(f'hai tổ hợp khác nhau cùng id chuỗi {sid}')
+        note = 'Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)'
+        if sid in ('plc_xa_thuong_ly', 'plc_phuy_thuong_ly'):
+            label = f"Nhựa đường 60/70 {r0['packing']} - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT"
+        elif brand == 'ADCo' and sid in ('adco_hy', 'adco_hp'):
+            label = f"Nhựa đường 60/70 ADCo - công bố của {r0['publisher']}, chưa VAT"
         else:
-            tag = {'Sở Xây dựng Hưng Yên': 'hy', 'Sở Xây dựng Hải Phòng': 'hp'}[rs[0]['publisher']]
-            sid = f'adco_{tag}'
-            label = f"Nhựa đường 60/70 ADCo - công bố của {rs[0]['publisher']}, chưa VAT"
-            note = 'Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang'
+            vat = 'chưa VAT' if r0['vat'] == 'chưa' else 'gồm VAT' if r0['vat'] == 'gồm' else f"VAT {r0['vat']}"
+            label = f"Nhựa đường 60/70 {r0['packing']} - {r0['brand']}, kho {r0['depot']}, {vat}, {r0['delivery']} - công bố của {r0['publisher']}"
         extra = {}
         if brand == 'ADCo' and rs[0]['publisher'].endswith('Hưng Yên'):
             extra['note'] = 'Sở XD Hưng Yên công bố VND/tấn có lẻ (bình quân theo ngày trong tháng, cách tính không nêu); đã đổi sang VND/kg. Không nối với chuỗi Hải Phòng.'

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-08T16:51:03Z",
+ "built_at": "2026-12-08T17:01:56Z",
  "as_of": {
   "latest_month_with_data": "2026-09",
   "coverage_window": {
@@ -18,18 +18,229 @@
  "asphalt": {
   "unit": "VND/kg",
   "series": {
-   "plc_xa_thuong_ly": {
-    "label": "Nhựa đường 60/70 xá - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT",
+   "adco_hp": {
+    "label": "Nhựa đường 60/70 ADCo - công bố của Sở Xây dựng Hải Phòng, chưa VAT",
+    "freq": "M",
+    "unit": "VND/kg",
+    "supplier": "Công ty TNHH cung ứng nhựa đường (ADCo)",
+    "brand": "ADCo",
+    "product": "Nhựa đường 60/70",
+    "grade": "60/70",
+    "packing": "không nêu",
+    "depot": "không nêu",
+    "province": "Hải Phòng",
+    "publisher": "Sở Xây dựng Hải Phòng",
+    "vat": "chưa",
+    "delivery": "giá trên địa bàn Hải Phòng (không nêu giao tại kho hay công trình)",
+    "price_type": "công bố",
+    "periods": [
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08"
+    ],
+    "months": [
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08"
+    ],
+    "values": [
+     21000.0,
+     null,
+     18800.0,
+     18500.0,
+     18500.0
+    ],
+    "null_reasons": {
+     "2026-05": "bản công bố tháng 5 lặp nguyên hai kỳ giá của tháng 4, không có giá tháng 5"
+    },
+    "month_detail": {
+     "2026-04": [
+      {
+       "effective_date": "2026-04-01",
+       "period_label": "01/4-10/4",
+       "value": 21500.0,
+       "record_id": "haiphong-t4-014--adco"
+      },
+      {
+       "effective_date": "2026-04-11",
+       "period_label": "11/4-30/4",
+       "value": 21000.0,
+       "record_id": "haiphong-t4-114--adco"
+      }
+     ]
+    },
+    "source_urls": [
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t8_2026.pdf"
+    ],
+    "records": [
+     "haiphong-t4-014--adco",
+     "haiphong-t4-114--adco",
+     "haiphong-t6-tháng-adco",
+     "haiphong-t7-tháng-adco",
+     "haiphong-t8-tháng-adco"
+    ],
+    "verification": [
+     "image"
+    ],
+    "note": "Tháng 4: hai kỳ (01-10/4: 21.500; 11-30/4: 21.000) -> lấy kỳ cuối. Tháng 5: bản công bố lặp kỳ giá tháng 4 nên để trống."
+   },
+   "adco_hy": {
+    "label": "Nhựa đường 60/70 ADCo - công bố của Sở Xây dựng Hưng Yên, chưa VAT",
+    "freq": "M",
+    "unit": "VND/kg",
+    "supplier": "Công ty TNHH cung ứng nhựa đường (ADCo)",
+    "brand": "ADCo",
+    "product": "Nhựa đường 60/70",
+    "grade": "60/70",
+    "packing": "xá (không nêu)",
+    "depot": "Hải Phòng (không nêu kho cụ thể)",
+    "province": "Hải Phòng (nơi giao); công bố bởi Sở XD Hưng Yên",
+    "publisher": "Sở Xây dựng Hưng Yên",
+    "vat": "chưa",
+    "delivery": "tại kho",
+    "price_type": "công bố",
+    "periods": [
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "months": [
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "values": [
+     18645.161,
+     21066.667,
+     18600.0,
+     18600.0,
+     18500.0,
+     19300.0,
+     21553.333
+    ],
+    "null_reasons": {},
+    "month_detail": {},
+    "source_urls": [
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t8_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t9_2026.pdf"
+    ],
+    "records": [
+     "hungyen-03-adco",
+     "hungyen-04-adco",
+     "hungyen-05-adco",
+     "hungyen-06-adco",
+     "hungyen-07-adco",
+     "hungyen-08-adco",
+     "hungyen-09-adco"
+    ],
+    "verification": [
+     "image"
+    ],
+    "note": "Sở XD Hưng Yên công bố VND/tấn có lẻ (bình quân theo ngày trong tháng, cách tính không nêu); đã đổi sang VND/kg. Không nối với chuỗi Hải Phòng."
+   },
+   "plc_phuy_cam_ranh_kh": {
+    "label": "Nhựa đường 60/70 phuy - Petrolimex, kho Cam Ranh (nhà máy PLC, Khánh Hòa), chưa VAT, tại kho - công bố của Sở Xây dựng Khánh Hòa",
     "freq": "M",
     "unit": "VND/kg",
     "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
     "brand": "Petrolimex",
     "product": "Nhựa đường 60/70",
     "grade": "60/70",
-    "packing": "xá",
-    "depot": "Thượng Lý (nhà máy PLC, Hải Phòng)",
-    "province": "Hải Phòng (kho); công bố bởi Sở XD Ninh Bình",
-    "publisher": "Sở Xây dựng Ninh Bình",
+    "packing": "phuy",
+    "depot": "Cam Ranh (nhà máy PLC, Khánh Hòa)",
+    "province": "Khánh Hòa (kho Cam Ranh); công bố bởi Sở XD Khánh Hòa",
+    "publisher": "Sở Xây dựng Khánh Hòa",
+    "vat": "chưa",
+    "delivery": "tại kho",
+    "price_type": "công bố",
+    "periods": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08"
+    ],
+    "months": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08"
+    ],
+    "values": [
+     16400.0,
+     16200.0,
+     21100.0,
+     22600.0,
+     20600.0,
+     20300.0,
+     20600.0,
+     20800.0
+    ],
+    "null_reasons": {},
+    "month_detail": {},
+    "source_urls": [
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t8_2026.pdf"
+    ],
+    "records": [
+     "khanhhoa-01-plc-phuy",
+     "khanhhoa-02-plc-phuy",
+     "khanhhoa-03-plc-phuy",
+     "khanhhoa-04-plc-phuy",
+     "khanhhoa-05-plc-phuy",
+     "khanhhoa-06-plc-phuy",
+     "khanhhoa-07-plc-phuy",
+     "khanhhoa-08-plc-phuy"
+    ],
+    "verification": [
+     "image"
+    ]
+   },
+   "plc_phuy_cua_lo_qt": {
+    "label": "Nhựa đường 60/70 phuy - Petrolimex, kho Cửa Lò (kho PLC, Nghệ An), chưa VAT, tại kho - công bố của Sở Xây dựng Quảng Trị",
+    "freq": "M",
+    "unit": "VND/kg",
+    "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
+    "brand": "Petrolimex",
+    "product": "Nhựa đường 60/70",
+    "grade": "60/70",
+    "packing": "phuy",
+    "depot": "Cửa Lò (kho PLC, Nghệ An)",
+    "province": "Nghệ An (kho Cửa Lò); công bố bởi Sở XD Quảng Trị",
+    "publisher": "Sở Xây dựng Quảng Trị",
     "vat": "chưa",
     "delivery": "tại kho",
     "price_type": "công bố",
@@ -56,39 +267,161 @@
      "2026-09"
     ],
     "values": [
-     14500.0,
-     14500.0,
-     14500.0,
-     20300.0,
-     18300.0,
-     18300.0,
-     18500.0,
-     19500.0,
-     20000.0
+     16500.0,
+     16300.0,
+     19300.0,
+     22600.0,
+     20600.0,
+     20400.0,
+     20800.0,
+     20800.0,
+     26500.0
     ],
     "null_reasons": {},
-    "month_detail": {},
+    "month_detail": {
+     "2026-09": [
+      {
+       "effective_date": "2026-08-15",
+       "period_label": "từ ngày 15/8/2026 (công bố tháng 9/2026)",
+       "value": 21200.0,
+       "record_id": "quangtri-09-plc-cualo-phuy-0815"
+      },
+      {
+       "effective_date": "2026-09-01",
+       "period_label": "từ ngày 1/9/2026 (công bố tháng 9/2026)",
+       "value": 22300.0,
+       "record_id": "quangtri-09-plc-cualo-phuy-0901"
+      },
+      {
+       "effective_date": "2026-09-21",
+       "period_label": "từ ngày 21/9/2026 (công bố tháng 9/2026)",
+       "value": 26500.0,
+       "record_id": "quangtri-09-plc-cualo-phuy-0921"
+      }
+     ]
+    },
     "source_urls": [
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t1_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t2_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t3_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t4_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t5_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t6_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t7_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t8_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t9_2026.pdf"
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t8_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t9_2026.pdf"
     ],
     "records": [
-     "ninhbinh-01-plc-xá",
-     "ninhbinh-02-plc-xá",
-     "ninhbinh-03-plc-xá",
-     "ninhbinh-04-plc-xá",
-     "ninhbinh-05-plc-xá",
-     "ninhbinh-06-plc-xá",
-     "ninhbinh-07-plc-xá",
-     "ninhbinh-08-plc-xá",
-     "ninhbinh-09-plc-xá"
+     "quangtri-01-plc-cualo-phuy",
+     "quangtri-02-plc-cualo-phuy",
+     "quangtri-03-plc-cualo-phuy",
+     "quangtri-04-plc-cualo-phuy",
+     "quangtri-05-plc-cualo-phuy",
+     "quangtri-06-plc-cualo-phuy",
+     "quangtri-07-plc-cualo-phuy",
+     "quangtri-08-plc-cualo-phuy",
+     "quangtri-09-plc-cualo-phuy-0815",
+     "quangtri-09-plc-cualo-phuy-0901",
+     "quangtri-09-plc-cualo-phuy-0921"
+    ],
+    "verification": [
+     "image"
+    ]
+   },
+   "plc_phuy_tho_quang_qt": {
+    "label": "Nhựa đường 60/70 phuy - Petrolimex, kho Thọ Quang (kho PLC, Đà Nẵng), chưa VAT, tại kho - công bố của Sở Xây dựng Quảng Trị",
+    "freq": "M",
+    "unit": "VND/kg",
+    "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
+    "brand": "Petrolimex",
+    "product": "Nhựa đường 60/70",
+    "grade": "60/70",
+    "packing": "phuy",
+    "depot": "Thọ Quang (kho PLC, Đà Nẵng)",
+    "province": "Đà Nẵng (kho Thọ Quang); công bố bởi Sở XD Quảng Trị",
+    "publisher": "Sở Xây dựng Quảng Trị",
+    "vat": "chưa",
+    "delivery": "tại kho",
+    "price_type": "công bố",
+    "periods": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "months": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "values": [
+     16100.0,
+     15900.0,
+     18900.0,
+     22400.0,
+     20400.0,
+     20100.0,
+     20600.0,
+     20800.0,
+     26300.0
+    ],
+    "null_reasons": {},
+    "month_detail": {
+     "2026-09": [
+      {
+       "effective_date": "2026-08-15",
+       "period_label": "từ ngày 15/8/2026 (công bố tháng 9/2026)",
+       "value": 21000.0,
+       "record_id": "quangtri-09-plc-thoquang-phuy-0815"
+      },
+      {
+       "effective_date": "2026-09-01",
+       "period_label": "từ ngày 1/9/2026 (công bố tháng 9/2026)",
+       "value": 22100.0,
+       "record_id": "quangtri-09-plc-thoquang-phuy-0901"
+      },
+      {
+       "effective_date": "2026-09-21",
+       "period_label": "từ ngày 21/9/2026 (công bố tháng 9/2026)",
+       "value": 26300.0,
+       "record_id": "quangtri-09-plc-thoquang-phuy-0921"
+      }
+     ]
+    },
+    "source_urls": [
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t8_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t9_2026.pdf"
+    ],
+    "records": [
+     "quangtri-01-plc-thoquang-phuy",
+     "quangtri-02-plc-thoquang-phuy",
+     "quangtri-03-plc-thoquang-phuy",
+     "quangtri-04-plc-thoquang-phuy",
+     "quangtri-05-plc-thoquang-phuy",
+     "quangtri-06-plc-thoquang-phuy",
+     "quangtri-07-plc-thoquang-phuy",
+     "quangtri-08-plc-thoquang-phuy",
+     "quangtri-09-plc-thoquang-phuy-0815",
+     "quangtri-09-plc-thoquang-phuy-0901",
+     "quangtri-09-plc-thoquang-phuy-0921"
     ],
     "verification": [
      "image"
@@ -170,145 +503,364 @@
      "image"
     ]
    },
-   "adco_hy": {
-    "label": "Nhựa đường 60/70 ADCo - công bố của Sở Xây dựng Hưng Yên, chưa VAT",
+   "plc_xa_cam_ranh_kh": {
+    "label": "Nhựa đường 60/70 xá - Petrolimex, kho Cam Ranh (nhà máy PLC, Khánh Hòa), chưa VAT, tại kho - công bố của Sở Xây dựng Khánh Hòa",
     "freq": "M",
     "unit": "VND/kg",
-    "supplier": "Công ty TNHH cung ứng nhựa đường (ADCo)",
-    "brand": "ADCo",
+    "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
+    "brand": "Petrolimex",
     "product": "Nhựa đường 60/70",
     "grade": "60/70",
-    "packing": "xá (không nêu)",
-    "depot": "Hải Phòng (không nêu kho cụ thể)",
-    "province": "Hải Phòng (nơi giao); công bố bởi Sở XD Hưng Yên",
-    "publisher": "Sở Xây dựng Hưng Yên",
+    "packing": "xá",
+    "depot": "Cam Ranh (nhà máy PLC, Khánh Hòa)",
+    "province": "Khánh Hòa (kho Cam Ranh); công bố bởi Sở XD Khánh Hòa",
+    "publisher": "Sở Xây dựng Khánh Hòa",
     "vat": "chưa",
     "delivery": "tại kho",
     "price_type": "công bố",
     "periods": [
+     "2026-01",
+     "2026-02",
      "2026-03",
      "2026-04",
      "2026-05",
      "2026-06",
      "2026-07",
-     "2026-08",
-     "2026-09"
+     "2026-08"
     ],
     "months": [
+     "2026-01",
+     "2026-02",
      "2026-03",
      "2026-04",
      "2026-05",
      "2026-06",
      "2026-07",
-     "2026-08",
-     "2026-09"
+     "2026-08"
     ],
     "values": [
-     18645.161,
-     21066.667,
-     18600.0,
-     18600.0,
-     18500.0,
-     19300.0,
-     21553.333
+     14100.0,
+     13900.0,
+     18800.0,
+     20300.0,
+     18300.0,
+     18000.0,
+     18300.0,
+     18800.0
     ],
     "null_reasons": {},
     "month_detail": {},
     "source_urls": [
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t3_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t4_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t5_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t6_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t7_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t8_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t9_2026.pdf"
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t8_2026.pdf"
     ],
     "records": [
-     "hungyen-03-adco",
-     "hungyen-04-adco",
-     "hungyen-05-adco",
-     "hungyen-06-adco",
-     "hungyen-07-adco",
-     "hungyen-08-adco",
-     "hungyen-09-adco"
+     "khanhhoa-01-plc-xá",
+     "khanhhoa-02-plc-xá",
+     "khanhhoa-03-plc-xá",
+     "khanhhoa-04-plc-xá",
+     "khanhhoa-05-plc-xá",
+     "khanhhoa-06-plc-xá",
+     "khanhhoa-07-plc-xá",
+     "khanhhoa-08-plc-xá"
     ],
     "verification": [
      "image"
-    ],
-    "note": "Sở XD Hưng Yên công bố VND/tấn có lẻ (bình quân theo ngày trong tháng, cách tính không nêu); đã đổi sang VND/kg. Không nối với chuỗi Hải Phòng."
+    ]
    },
-   "adco_hp": {
-    "label": "Nhựa đường 60/70 ADCo - công bố của Sở Xây dựng Hải Phòng, chưa VAT",
+   "plc_xa_cua_lo_qt": {
+    "label": "Nhựa đường 60/70 xá - Petrolimex, kho Cửa Lò (kho PLC, Nghệ An), chưa VAT, tại kho - công bố của Sở Xây dựng Quảng Trị",
     "freq": "M",
     "unit": "VND/kg",
-    "supplier": "Công ty TNHH cung ứng nhựa đường (ADCo)",
-    "brand": "ADCo",
+    "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
+    "brand": "Petrolimex",
     "product": "Nhựa đường 60/70",
     "grade": "60/70",
-    "packing": "không nêu",
-    "depot": "không nêu",
-    "province": "Hải Phòng",
-    "publisher": "Sở Xây dựng Hải Phòng",
+    "packing": "xá",
+    "depot": "Cửa Lò (kho PLC, Nghệ An)",
+    "province": "Nghệ An (kho Cửa Lò); công bố bởi Sở XD Quảng Trị",
+    "publisher": "Sở Xây dựng Quảng Trị",
     "vat": "chưa",
-    "delivery": "giá trên địa bàn Hải Phòng (không nêu giao tại kho hay công trình)",
+    "delivery": "tại kho",
     "price_type": "công bố",
     "periods": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
      "2026-04",
      "2026-05",
      "2026-06",
      "2026-07",
-     "2026-08"
+     "2026-08",
+     "2026-09"
     ],
     "months": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
      "2026-04",
      "2026-05",
      "2026-06",
      "2026-07",
-     "2026-08"
+     "2026-08",
+     "2026-09"
     ],
     "values": [
-     21000.0,
-     null,
-     18800.0,
+     14200.0,
+     14000.0,
+     17000.0,
+     20300.0,
+     18300.0,
+     18100.0,
      18500.0,
-     18500.0
+     19000.0,
+     24200.0
     ],
-    "null_reasons": {
-     "2026-05": "bản công bố tháng 5 lặp nguyên hai kỳ giá của tháng 4, không có giá tháng 5"
-    },
+    "null_reasons": {},
     "month_detail": {
-     "2026-04": [
+     "2026-09": [
       {
-       "effective_date": "2026-04-01",
-       "period_label": "01/4-10/4",
-       "value": 21500.0,
-       "record_id": "haiphong-t4-014--adco"
+       "effective_date": "2026-08-15",
+       "period_label": "từ ngày 15/8/2026 (công bố tháng 9/2026)",
+       "value": 19500.0,
+       "record_id": "quangtri-09-plc-cualo-xá-0815"
       },
       {
-       "effective_date": "2026-04-11",
-       "period_label": "11/4-30/4",
-       "value": 21000.0,
-       "record_id": "haiphong-t4-114--adco"
+       "effective_date": "2026-09-01",
+       "period_label": "từ ngày 1/9/2026 (công bố tháng 9/2026)",
+       "value": 20000.0,
+       "record_id": "quangtri-09-plc-cualo-xá-0901"
+      },
+      {
+       "effective_date": "2026-09-15",
+       "period_label": "từ ngày 15/9/2026 (công bố tháng 9/2026)",
+       "value": 20700.0,
+       "record_id": "quangtri-09-plc-cualo-xá-0915"
+      },
+      {
+       "effective_date": "2026-09-21",
+       "period_label": "từ ngày 21/9/2026 (công bố tháng 9/2026)",
+       "value": 24200.0,
+       "record_id": "quangtri-09-plc-cualo-xá-0921"
       }
      ]
     },
     "source_urls": [
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t4_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t6_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t7_2026.pdf",
-     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t8_2026.pdf"
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t8_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t9_2026.pdf"
     ],
     "records": [
-     "haiphong-t4-014--adco",
-     "haiphong-t4-114--adco",
-     "haiphong-t6-tháng-adco",
-     "haiphong-t7-tháng-adco",
-     "haiphong-t8-tháng-adco"
+     "quangtri-01-plc-cualo-xá",
+     "quangtri-02-plc-cualo-xá",
+     "quangtri-03-plc-cualo-xá",
+     "quangtri-04-plc-cualo-xá",
+     "quangtri-05-plc-cualo-xá",
+     "quangtri-06-plc-cualo-xá",
+     "quangtri-07-plc-cualo-xá",
+     "quangtri-08-plc-cualo-xá",
+     "quangtri-09-plc-cualo-xá-0815",
+     "quangtri-09-plc-cualo-xá-0901",
+     "quangtri-09-plc-cualo-xá-0915",
+     "quangtri-09-plc-cualo-xá-0921"
     ],
     "verification": [
      "image"
+    ]
+   },
+   "plc_xa_tho_quang_qt": {
+    "label": "Nhựa đường 60/70 xá - Petrolimex, kho Thọ Quang (kho PLC, Đà Nẵng), chưa VAT, tại kho - công bố của Sở Xây dựng Quảng Trị",
+    "freq": "M",
+    "unit": "VND/kg",
+    "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
+    "brand": "Petrolimex",
+    "product": "Nhựa đường 60/70",
+    "grade": "60/70",
+    "packing": "xá",
+    "depot": "Thọ Quang (kho PLC, Đà Nẵng)",
+    "province": "Đà Nẵng (kho Thọ Quang); công bố bởi Sở XD Quảng Trị",
+    "publisher": "Sở Xây dựng Quảng Trị",
+    "vat": "chưa",
+    "delivery": "tại kho",
+    "price_type": "công bố",
+    "periods": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
     ],
-    "note": "Tháng 4: hai kỳ (01-10/4: 21.500; 11-30/4: 21.000) -> lấy kỳ cuối. Tháng 5: bản công bố lặp kỳ giá tháng 4 nên để trống."
+    "months": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "values": [
+     14000.0,
+     13800.0,
+     16800.0,
+     20300.0,
+     18300.0,
+     18000.0,
+     18500.0,
+     19000.0,
+     24200.0
+    ],
+    "null_reasons": {},
+    "month_detail": {
+     "2026-09": [
+      {
+       "effective_date": "2026-08-15",
+       "period_label": "từ ngày 15/8/2026 (công bố tháng 9/2026)",
+       "value": 19400.0,
+       "record_id": "quangtri-09-plc-thoquang-xá-0815"
+      },
+      {
+       "effective_date": "2026-09-01",
+       "period_label": "từ ngày 1/9/2026 (công bố tháng 9/2026)",
+       "value": 20000.0,
+       "record_id": "quangtri-09-plc-thoquang-xá-0901"
+      },
+      {
+       "effective_date": "2026-09-15",
+       "period_label": "từ ngày 15/9/2026 (công bố tháng 9/2026)",
+       "value": 20700.0,
+       "record_id": "quangtri-09-plc-thoquang-xá-0915"
+      },
+      {
+       "effective_date": "2026-09-21",
+       "period_label": "từ ngày 21/9/2026 (công bố tháng 9/2026)",
+       "value": 24200.0,
+       "record_id": "quangtri-09-plc-thoquang-xá-0921"
+      }
+     ]
+    },
+    "source_urls": [
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t8_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t9_2026.pdf"
+    ],
+    "records": [
+     "quangtri-01-plc-thoquang-xá",
+     "quangtri-02-plc-thoquang-xá",
+     "quangtri-03-plc-thoquang-xá",
+     "quangtri-04-plc-thoquang-xá",
+     "quangtri-05-plc-thoquang-xá",
+     "quangtri-06-plc-thoquang-xá",
+     "quangtri-07-plc-thoquang-xá",
+     "quangtri-08-plc-thoquang-xá",
+     "quangtri-09-plc-thoquang-xá-0815",
+     "quangtri-09-plc-thoquang-xá-0901",
+     "quangtri-09-plc-thoquang-xá-0915",
+     "quangtri-09-plc-thoquang-xá-0921"
+    ],
+    "verification": [
+     "image"
+    ]
+   },
+   "plc_xa_thuong_ly": {
+    "label": "Nhựa đường 60/70 xá - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT",
+    "freq": "M",
+    "unit": "VND/kg",
+    "supplier": "Công ty TNHH Nhựa đường Petrolimex (PLC)",
+    "brand": "Petrolimex",
+    "product": "Nhựa đường 60/70",
+    "grade": "60/70",
+    "packing": "xá",
+    "depot": "Thượng Lý (nhà máy PLC, Hải Phòng)",
+    "province": "Hải Phòng (kho); công bố bởi Sở XD Ninh Bình",
+    "publisher": "Sở Xây dựng Ninh Bình",
+    "vat": "chưa",
+    "delivery": "tại kho",
+    "price_type": "công bố",
+    "periods": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "months": [
+     "2026-01",
+     "2026-02",
+     "2026-03",
+     "2026-04",
+     "2026-05",
+     "2026-06",
+     "2026-07",
+     "2026-08",
+     "2026-09"
+    ],
+    "values": [
+     14500.0,
+     14500.0,
+     14500.0,
+     20300.0,
+     18300.0,
+     18300.0,
+     18500.0,
+     19500.0,
+     20000.0
+    ],
+    "null_reasons": {},
+    "month_detail": {},
+    "source_urls": [
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t1_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t2_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t3_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t4_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t5_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t6_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t7_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t8_2026.pdf",
+     "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t9_2026.pdf"
+    ],
+    "records": [
+     "ninhbinh-01-plc-xá",
+     "ninhbinh-02-plc-xá",
+     "ninhbinh-03-plc-xá",
+     "ninhbinh-04-plc-xá",
+     "ninhbinh-05-plc-xá",
+     "ninhbinh-06-plc-xá",
+     "ninhbinh-07-plc-xá",
+     "ninhbinh-08-plc-xá",
+     "ninhbinh-09-plc-xá"
+    ],
+    "verification": [
+     "image"
+    ]
    },
    "ivc_hcm": {
     "label": "Nhựa đường - bình quân thị trường TP. Hồ Chí Minh (Viện KTXD, theo quý)",
@@ -1215,7 +1767,83 @@
   ]
  },
  "coverage": {
-  "plc_xa_thuong_ly": {
+  "adco_hp": {
+   "window_start": "2019-01",
+   "window_end": "2026-09",
+   "expected": 93,
+   "available": 4,
+   "missing": 89,
+   "coverage_pct": 4.3,
+   "tier": "D",
+   "own_span": {
+    "start": "2026-04",
+    "end": "2026-08",
+    "periods": 5,
+    "available": 4,
+    "coverage_pct": 80.0,
+    "tier": "C"
+   },
+   "auto_update": true,
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
+  },
+  "adco_hy": {
+   "window_start": "2019-01",
+   "window_end": "2026-09",
+   "expected": 93,
+   "available": 7,
+   "missing": 86,
+   "coverage_pct": 7.5,
+   "tier": "D",
+   "own_span": {
+    "start": "2026-03",
+    "end": "2026-09",
+    "periods": 7,
+    "available": 7,
+    "coverage_pct": 100.0,
+    "tier": "A"
+   },
+   "auto_update": true,
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
+  },
+  "plc_phuy_cam_ranh_kh": {
+   "window_start": "2019-01",
+   "window_end": "2026-09",
+   "expected": 93,
+   "available": 8,
+   "missing": 85,
+   "coverage_pct": 8.6,
+   "tier": "D",
+   "own_span": {
+    "start": "2026-01",
+    "end": "2026-08",
+    "periods": 8,
+    "available": 8,
+    "coverage_pct": 100.0,
+    "tier": "A"
+   },
+   "auto_update": true,
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
+  },
+  "plc_phuy_cua_lo_qt": {
+   "window_start": "2019-01",
+   "window_end": "2026-09",
+   "expected": 93,
+   "available": 9,
+   "missing": 84,
+   "coverage_pct": 9.7,
+   "tier": "D",
+   "own_span": {
+    "start": "2026-01",
+    "end": "2026-09",
+    "periods": 9,
+    "available": 9,
+    "coverage_pct": 100.0,
+    "tier": "A"
+   },
+   "auto_update": true,
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
+  },
+  "plc_phuy_tho_quang_qt": {
    "window_start": "2019-01",
    "window_end": "2026-09",
    "expected": 93,
@@ -1251,45 +1879,83 @@
     "tier": "A"
    },
    "auto_update": true,
-   "auto_update_note": "Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang"
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
   },
-  "adco_hy": {
+  "plc_xa_cam_ranh_kh": {
    "window_start": "2019-01",
    "window_end": "2026-09",
    "expected": 93,
-   "available": 7,
-   "missing": 86,
-   "coverage_pct": 7.5,
+   "available": 8,
+   "missing": 85,
+   "coverage_pct": 8.6,
    "tier": "D",
    "own_span": {
-    "start": "2026-03",
-    "end": "2026-09",
-    "periods": 7,
-    "available": 7,
+    "start": "2026-01",
+    "end": "2026-08",
+    "periods": 8,
+    "available": 8,
     "coverage_pct": 100.0,
     "tier": "A"
    },
    "auto_update": true,
-   "auto_update_note": "Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang"
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
   },
-  "adco_hp": {
+  "plc_xa_cua_lo_qt": {
    "window_start": "2019-01",
    "window_end": "2026-09",
    "expected": 93,
-   "available": 4,
-   "missing": 89,
-   "coverage_pct": 4.3,
+   "available": 9,
+   "missing": 84,
+   "coverage_pct": 9.7,
    "tier": "D",
    "own_span": {
-    "start": "2026-04",
-    "end": "2026-08",
-    "periods": 5,
-    "available": 4,
-    "coverage_pct": 80.0,
-    "tier": "C"
+    "start": "2026-01",
+    "end": "2026-09",
+    "periods": 9,
+    "available": 9,
+    "coverage_pct": 100.0,
+    "tier": "A"
    },
    "auto_update": true,
-   "auto_update_note": "Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang"
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
+  },
+  "plc_xa_tho_quang_qt": {
+   "window_start": "2019-01",
+   "window_end": "2026-09",
+   "expected": 93,
+   "available": 9,
+   "missing": 84,
+   "coverage_pct": 9.7,
+   "tier": "D",
+   "own_span": {
+    "start": "2026-01",
+    "end": "2026-09",
+    "periods": 9,
+    "available": 9,
+    "coverage_pct": 100.0,
+    "tier": "A"
+   },
+   "auto_update": true,
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
+  },
+  "plc_xa_thuong_ly": {
+   "window_start": "2019-01",
+   "window_end": "2026-09",
+   "expected": 93,
+   "available": 9,
+   "missing": 84,
+   "coverage_pct": 9.7,
+   "tier": "D",
+   "own_span": {
+    "start": "2026-01",
+    "end": "2026-09",
+    "periods": 9,
+    "available": 9,
+    "coverage_pct": 100.0,
+    "tier": "A"
+   },
+   "auto_update": true,
+   "auto_update_note": "Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)"
   },
   "ivc_hcm": {
    "window_start": "2019Q1",
