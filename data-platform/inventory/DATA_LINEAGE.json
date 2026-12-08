@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:00:52+00:00",
- "commit": "2f70fabfd24885a28d4c03cd4fec48fc9a6f0390",
+ "generated_at": "2026-12-08T17:26:41+00:00",
+ "commit": "edabd7c6fcd70019ec13263df5a7b4ef29a06577",
  "edges": [
   {
    "from": "source:oil.eia-spot",

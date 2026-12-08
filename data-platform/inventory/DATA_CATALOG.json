@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:00:52+00:00",
- "commit": "2f70fabfd24885a28d4c03cd4fec48fc9a6f0390",
+ "generated_at": "2026-12-08T17:26:41+00:00",
+ "commit": "edabd7c6fcd70019ec13263df5a7b4ef29a06577",
  "files": [
   {
    "path": "data/agri/evidence.json",
@@ -24702,8 +24702,8 @@
   {
    "path": "data/site-release.json",
    "ext": "json",
-   "bytes": 238858,
-   "sha256": "a6c81d4c39fa7128fa9f7905eb7f8470376f0896358c1e935664edd6422a4925",
+   "bytes": 240419,
+   "sha256": "0fe3fbb0bb657791f782f0ab54cab49d288e3fbdcc21402faf748af547470e00",
    "last_commit": "2026-12-08T20:57:04+07:00",
    "twin": null,
    "layer": "silver",

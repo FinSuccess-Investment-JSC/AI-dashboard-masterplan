@@ -19,7 +19,7 @@ function rowsOf(D, V) {
   return D.companies.map(c => {
     const t = c.ticker, d = D.data[t] || {}, ni = d.npat_parent || d.npat || [], rev = d.revenue || [], gp = d.gross || [], v = V.companies[t] || {};
     let i = ni.length - 1; while (i >= 0 && !fin(ni[i])) i--;
-    const yoy = i >= 4 && fin(ni[i - 4]) && ni[i - 4] !== 0 ? (ni[i] / Math.abs(ni[i - 4]) - (ni[i - 4] < 0 ? -1 : 1)) * 100 * (ni[i - 4] < 0 ? -1 : 1) : null;
+    const yoy = i >= 4 && fin(ni[i - 4]) && ni[i - 4] !== 0 ? (ni[i] - ni[i - 4]) / Math.abs(ni[i - 4]) * 100 : null; // base <0: thay đổi so với |kỳ gốc|, lỗ → lãi là tăng
     const ttm = sum4(ni, i), ttmPrev = sum4(ni, i - 4);
     const roe = fin(v.pb) && fin(v.pe) && v.pe > 0 ? v.pb / v.pe * 100 : null;
     const gm = P.slice(-8).map((_, k) => { const j = P.length - 8 + k; return fin(gp[j]) && fin(rev[j]) && rev[j] ? gp[j] / rev[j] * 100 : null; });
@@ -44,7 +44,7 @@ function build(host, D, V) {
       const t = R.filter(r => fin(r.ttm) && fin(r.ttmPrev)), tt = t.reduce((a, r) => a + r.ttm, 0), tp = t.reduce((a, r) => a + r.ttmPrev, 0);
       return `<button type="button" class="sc-g ${grp === g.id ? 'on' : ''} ${grp !== 'all' && grp !== g.id ? 'dim' : ''}" data-g="${esc(g.id)}" style="--c:${esc(g.color)}"><b>${esc(g.label)}</b><span class="sc-big">${nf(cap / 1000, 1)}<small> nghìn tỷ vốn hóa</small></span>
         <span class="sc-kv"><em>P/E trung vị</em>${nf(median(R.map(r => r.pe).filter(v => fin(v) && v > 0)), 1)}</span><span class="sc-kv"><em>P/B trung vị</em>${nf(median(R.map(r => r.pb).filter(fin)), 2)}</span>
-        <span class="sc-kv"><em>Lãi ròng 4 quý</em>${t.length ? nf(tt, 0) + ' tỷ' : '—'} <i class="${tp && tt > tp ? 'up' : 'dn'}">${t.length && tp ? pc((tt / Math.abs(tp) - 1) * 100 * (tp < 0 ? -1 : 1), 0) : ''}</i></span></button>`; }).join('');
+        <span class="sc-kv"><em>Lãi ròng 4 quý</em>${t.length ? nf(tt, 0) + ' tỷ' : '—'} <i class="${tp && tt > tp ? 'up' : 'dn'}">${t.length && tp ? pc((tt - tp) / Math.abs(tp) * 100, 0) : ''}</i></span></button>`; }).join('');
   };
   const drawScatter = () => {
     const R = sel().filter(r => fin(r.pb) && fin(r.roe)), W = 520, H = 330, pad = {l: 44, r: 14, t: 26, b: 36};

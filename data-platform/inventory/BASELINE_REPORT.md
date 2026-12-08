@@ -1,7 +1,7 @@
 # Baseline report (Phase 0)
 
-- Generated: 2026-12-08T17:00:52+00:00  
-- Base commit: `2f70fabfd24885a28d4c03cd4fec48fc9a6f0390`  
+- Generated: 2026-12-08T17:26:41+00:00  
+- Base commit: `edabd7c6fcd70019ec13263df5a7b4ef29a06577`  
 - Regenerate: `python scripts/platform/inventory.py`
 
 ## Counts (script-counted)
@@ -20,9 +20,9 @@
 | raw_snapshot_folders | 7 |
 | raw_snapshot_files | 718 |
 | registry_items | 378 |
-| scripts | 455 |
+| scripts | 458 |
 | crawler_like_scripts | 106 |
-| tests | 103 |
+| tests | 106 |
 | app_js_modules | 1465 |
 
 ## Sources by pipeline tier

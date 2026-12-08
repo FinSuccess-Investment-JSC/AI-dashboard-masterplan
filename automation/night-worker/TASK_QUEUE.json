@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:02:49+00:00",
+ "updated_at": "2026-12-08T17:26:32+00:00",
  "tasks": [
   {
    "task_id": "P0-inventory",
@@ -61,7 +61,7 @@
    "tab_id": null,
    "description": "Re-runnable Data Quality Engine: series detection, coverage, missing periods, duplicates, staleness",
    "priority": "P0",
-   "status": "RUNNING",
+   "status": "COMPLETED",
    "dependencies": [],
    "acceptance_criteria": [
     "scripts/platform/dq_engine.py",
@@ -74,13 +74,13 @@
     "tests/platform/",
     "data-platform/quality/"
    ],
-   "checkpoint": null,
+   "checkpoint": "dq_engine.py: 38,033 series, median coverage 1.0, P0 0 after triage (rubber ARBC crawl log = false positive), P1 9,847 (7,157 stale, 2,690 >20% missing). Verdicts in DQ_VERDICTS.json",
    "completed_batches": [],
    "remaining_batches": [],
-   "last_commit": "2f70fabfd",
+   "last_commit": "edabd7c6f",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:02:43+00:00"
+   "updated_at": "2026-12-08T17:26:32+00:00"
   },
   {
    "task_id": "P0-ci-refresh-stalled",
@@ -1029,13 +1029,19 @@
     "no silent nearest-period fallback"
    ],
    "affected_files": [],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "47 formulas: 19 OK/11 BUG/11 RISK/5 DIVERGED; F-SC-01/02 (P0) fixed in 25 copies + regression tests; remaining: F-IF-03/F-CT-03 (P1), F-PV-01, F-CT-02, F-CHT-01..03 (P2), F-SV-01 (P3)",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:26:34+00:00",
+     "batch": "47 formulas: 19 OK/11 BUG/11 RISK/5 DIVERGED; F-SC-01/02 (P0) fixed in 25 copies + regression tests; remaining: F-IF-03/F-CT-03 (P1), F-PV-01, F-CT-02, F-CHT-01..03 (P2), F-SV-01 (P3)",
+     "commit": "edabd7c6f"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:26:34+00:00"
   },
   {
    "task_id": "P1-cross-consistency",
