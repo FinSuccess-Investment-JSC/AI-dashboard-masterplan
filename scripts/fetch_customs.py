@@ -8,6 +8,7 @@ preliminary (links on the internal 10.x host are skipped). PDFs are read with `p
 is the number right-aligned under the first "Trị giá (USD)" header of each page.
 
     python3 scripts/fetch_customs.py [--cache DIR] [--since 2019]   # writes data/raw/public/customs-monthly.json
+    python3 scripts/fetch_customs.py --from 2022-02 --to 2025-03 --fill-only   # backfill a month range, keep stored values
 """
 import argparse, json, re, subprocess, sys, unicodedata
 from pathlib import Path
@@ -61,6 +62,13 @@ RAW_Q = {'imp_cotton_q', 'imp_yarn_q', 'exp_yarn_q'}
 SPEC.update({'imp_corn_q': ('2N', None, r'^ngô', 'q'), 'imp_soy_q': ('2N', None, r'^đậu tương', 'q'),
              'imp_wheat': ('2N', None, r'^lúa mì', 'v'), 'imp_wheat_q': ('2N', None, r'^lúa mì', 'q')})
 RAW_Q |= {'imp_corn_q', 'imp_soy_q', 'imp_wheat_q', 'imp_wheat'}  # imp_wheat: cách đọc -layout lấy nhầm dòng, đọc trị giá từ dòng -raw
+# Dầu khí (09/12/2026): xuất khẩu dầu thô / xăng dầu đọc từ dòng -raw. Với pdftotext của xpdf, biểu 2X 02/2022–03/2025 bị
+# xếp lệch dòng ở chế độ -layout (trị giá dầu thô rơi vào dòng clanhke…) nên trước đây 38 tháng bị bỏ trống; cách đọc -raw
+# khớp đúng 57/57 tháng đã lưu (2019-01..2022-01, 2025-04..2026-11).
+RAW_Q |= {'exp_crude', 'exp_crude_q', 'exp_fuel'}
+# Nhập xăng dầu / dầu thô / LPG: -raw khớp 558/564 số đã lưu (6 số lệch là 03/2026: số lưu đọc từ bản trước, file ghi nhận là
+# bản điều chỉnh 23/09/2026); -layout xpdf đọc biểu 2N 01/2025 lệch dòng (lượng dầu thô = 15 tấn) nên phải đọc -raw.
+RAW_Q |= {'imp_fuel', 'imp_fuel_q', 'imp_crude', 'imp_crude_q', 'imp_lpg', 'imp_lpg_q'}
 NUM = re.compile(r'-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+,\d+|-?\d+')
 
 
@@ -132,6 +140,10 @@ RAW_ROW = re.compile(r'^\s*\d+\s+(.+?)\s+(Tấn|Chiếc|Kg|Lít|M3)\s+(\d[\d.]*(
 def parse_raw(pdf):
     """{(None, label): (qty, value_usd)} từ các dòng có đơn vị lượng (báo cáo 2X / 2N)."""
     txt = subprocess.run(['pdftotext', '-raw', '-enc', 'UTF-8', str(pdf), '-'], check=True, capture_output=True).stdout.decode('utf-8', 'replace')
+    return parse_raw_text(txt)
+
+
+def parse_raw_text(txt):
     out = {}
     for ln in txt.split('\n'):
         m = RAW_ROW.match(ln)
@@ -192,19 +204,38 @@ def main():
     ap.add_argument('--recent', type=int, default=0, help='only releases published in the last N days; merge into the existing file')
     ap.add_argument('--keys', default='', help='CSV of SPEC keys to (re)build from the files already recorded in the output (same file as the stored values), '
                                                 'e.g. imp_cotton_q,exp_yarn_q (nạp lùi lịch sử); other series and file records stay unchanged')
+    ap.add_argument('--from', dest='frm', default='', help='YYYY-MM: only months from this one (backfill range); merges into the existing file')
+    ap.add_argument('--to', default='', help='YYYY-MM: only months up to this one (inclusive)')
+    ap.add_argument('--fill-only', action='store_true', help='only add months a series lacks: never change a stored value or a recorded file; '
+                                                             'a month already recorded is read from that same recorded file')
     a = ap.parse_args()
+    for v in (a.frm, a.to):
+        if v and not re.fullmatch(r'\d{4}-\d{2}', v):
+            ap.error('--from/--to must be YYYY-MM')
+    in_range = lambda y, m: (not a.frm or f'{y}-{m:02d}' >= a.frm) and (not a.to or f'{y}-{m:02d}' <= a.to)
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
     only = [k for k in a.keys.split(',') if k in SPEC]
     spec = {k: SPEC[k] for k in only} if only else SPEC
-    old = json.loads(OUT.read_text(encoding='utf-8')) if (a.recent or only) and OUT.exists() else {'series': {}, 'files': {}}
+    merge = a.recent or only or a.frm or a.to or a.fill_only
+    old = json.loads(OUT.read_text(encoding='utf-8')) if merge and OUT.exists() else {'series': {}, 'files': {}}
     series, files = {k: dict(v) for k, v in old['series'].items()}, dict(old.get('files', {}))
     if only:  # đọc đúng file đã ghi cho tháng đó để lượng và trị giá cùng một biểu
         reports = {v[0] for v in spec.values()}
         rel = {(r, int(mo[:4]), int(mo[5:])): (x['url'], x['status']) for mo, fs in files.items() for r, x in fs.items()
                if r in reports and int(mo[:4]) >= a.since}
+        if a.fill_only and (a.frm or a.to):  # tháng/biểu chưa ghi file (vd 2N 01/2025) → tìm trong danh mục Hải quan
+            for k, v in releases(max(a.since, int(a.frm[:4])) if a.frm else a.since, a.recent).items():
+                if k[0] in reports and in_range(k[1], k[2]):
+                    rel.setdefault(k, v)
     else:
-        rel = releases(a.since, a.recent)
+        rel = releases(max(a.since, int(a.frm[:4])) if a.frm else a.since, a.recent)
+    rel = {k: v for k, v in rel.items() if in_range(k[1], k[2])}
+    if a.fill_only:  # đọc lại đúng file đã ghi cho tháng đó (lượng và trị giá cùng một biểu với số đã lưu)
+        for (r, y, m) in list(rel):
+            rec = files.get(f'{y}-{m:02d}', {}).get(r)
+            if rec and rec.get('url'):
+                rel[(r, y, m)] = (rec['url'], rec['status'])
     for (report, y, m), (u, kind) in sorted(rel.items()):
         f = cache / re.sub(r'[^\w.()-]', '_', u.split('TONG_CUC/')[-1])
         if not f.exists():
@@ -225,7 +256,9 @@ def main():
             except Exception as e:
                 print('bad raw', f, e, file=sys.stderr)
         month = f'{y}-{m:02d}'
-        if not only:
+        if a.fill_only:
+            files.setdefault(month, {}).setdefault(report, {'url': u, 'status': kind})
+        elif not only:
             files.setdefault(month, {})[report] = {'url': u, 'status': kind}
         for key, (rep, country, rx, field) in spec.items():
             if rep != report:
@@ -234,12 +267,12 @@ def main():
             if v is None:
                 continue
             x = v[1] / 1e6 if field == 'v' else v[0]
-            if x is not None:
+            if x is not None and not (a.fill_only and month in series.get(key, {})):
                 series.setdefault(key, {})[month] = round(x, 4)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({'source': 'Cục Hải quan · số liệu thống kê xuất nhập khẩu hằng tháng', 'url': PAGE,
                                'files': files, 'series': {k: dict(sorted(v.items())) for k, v in sorted(series.items())}},
-                              ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+                              ensure_ascii=False, indent=0) + '\n', encoding='utf-8', newline='\n')
     print(len(files), 'months', {k: len(v) for k, v in series.items()})
 
 

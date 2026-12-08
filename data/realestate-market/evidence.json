@@ -658,5 +658,45 @@
   "quote": "mức lãi suất 6,5%/năm trong 5 năm đầu và 7,5%/năm trong 10 năm tiếp theo",
   "status": "match",
   "note": ""
+ },
+ {
+  "block": "re-hcm-q3-2026",
+  "claim": "Giá sơ cấp căn hộ HCMC (sau sáp nhập) Q3/2026, CBRE",
+  "value": "75 triệu đồng/m2 thông thủy",
+  "url": "https://nguoiquansat.vn/gia-chung-cu-tp-hcm-giam-ve-muc-binh-quan-75-trieu-dong-m2-chu-dau-tu-day-manh-uu-dai-329317.html",
+  "opened_at": "2026-12-09",
+  "quote": "đạt trung bình khoảng 75 triệu đồng/m2 thông thủy, chưa bao gồm thuế giá trị gia tăng (VAT)",
+  "status": "match",
+  "note": "Người Quan Sát 21/11/2026; scope 'giá bán sơ cấp căn hộ tại TP. HCM (sau sáp nhập)'. Tiền Phong 30/11/2026 cùng số."
+ },
+ {
+  "block": "re-hcm-q3-2026",
+  "claim": "Giá sơ cấp căn hộ HCMC Q3/2026 (đối chiếu), CBRE",
+  "value": "75 triệu đồng/m2 thông thủy",
+  "url": "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo",
+  "opened_at": "2026-12-09",
+  "quote": "Tại TP.HCM sau sáp nhập, giá bán sơ cấp căn hộ trong quý III đạt trung bình 75 triệu đồng/m2 thông thủy",
+  "status": "match",
+  "note": "Tiền Phong 30/11/2026"
+ },
+ {
+  "block": "re-hcm-q3-2026",
+  "claim": "Tỷ lệ hấp thụ nguồn cung mới HCMC Q3/2026, CBRE",
+  "value": "45%",
+  "url": "https://vietbao.vn/thi-truong-nha-o-tp-hcm-ky-vong-luc-day-tu-ha-tang-va-chinh-sach-612911.html",
+  "opened_at": "2026-12-09",
+  "quote": "Tỷ lệ hấp thụ nguồn cung căn hộ mới trong quý chỉ đạt 45%, giảm 24 điểm phần trăm so với quý trước.",
+  "status": "match",
+  "note": "Việt Báo 25/10/2026; khớp Q2/2026 73% (new-launch absorption); Người Quan Sát 21/11/2026 cùng 45%."
+ },
+ {
+  "block": "re-hcm-q3-2026",
+  "claim": "Nguồn cung căn hộ mới HCMC Q3/2026, CBRE",
+  "value": "3.267 căn",
+  "url": "https://vietbao.vn/thi-truong-nha-o-tp-hcm-ky-vong-luc-day-tu-ha-tang-va-chinh-sach-612911.html",
+  "opened_at": "2026-12-09",
+  "quote": "trong quý 3/2026, toàn thị trường TP HCM chỉ ghi nhận 3.267 căn hộ và 30 căn bất động sản gắn liền với đất",
+  "status": "match",
+  "note": "Việt Báo 25/10/2026; chỉ 1 nguồn báo chí xác nhận trực tiếp số 3.267 (Realtique cũng nêu, không có URL báo cáo CBRE). Báo cáo gốc CBRE chưa mở được."
  }
 ]

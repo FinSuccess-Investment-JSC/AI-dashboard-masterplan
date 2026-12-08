@@ -24,7 +24,7 @@ SINCE = '2019-01'
 def pick(path, keys):
     if not path.exists():
         return {}, {}
-    d = json.loads(path.read_text())
+    d = json.loads(path.read_text(encoding='utf-8'))
     s = d.get('series', {})
     files = d.get('files', {})
     return {k: {m: v for m, v in sorted(s[k].items()) if m >= SINCE} for k in keys if s.get(k)}, files
@@ -38,7 +38,7 @@ def main():
                        'latest_file': (sorted(cus_files.items())[-1] if cus_files else None)},
            'nso': {'source': 'Cục Thống kê · biểu số liệu kinh tế – xã hội hằng tháng', 'url': 'https://www.nso.gov.vn/',
                    'series': nso, 'latest_file': (sorted(nso_files.items())[-1] if nso_files else None)}}
-    OUT.write_text('window.OIL_PUBLIC = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    OUT.write_text('window.OIL_PUBLIC = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8', newline='\n')
     print('oil-public', {k: len(v) for k, v in {**cus, **nso}.items()})
 
 

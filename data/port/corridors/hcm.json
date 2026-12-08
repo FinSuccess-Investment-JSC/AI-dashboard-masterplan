@@ -1573,6 +1573,18 @@
   },
   {
    "id": "cat_lai",
+   "period": "2024",
+   "ptype": "Y",
+   "teu": 5811691,
+   "ton": null,
+   "yoy_pct": null,
+   "status": "actual",
+   "scope": "Container (TEU) qua Tân Cảng Cát Lái, bảng tổng hợp sản lượng thông qua cảng biển năm 2024 của VPA (cột TEUs, dòng 'Tân Cảng Cát Lái'); 2025 chưa có file gốc VPA",
+   "src": "https://www.vpa.org.vn/wp-content/uploads/2025/08/vpa-2024-tong-hop-san-luong.xlsx",
+   "date": "2025-08"
+  },
+  {
+   "id": "cat_lai",
    "period": "4T/2024",
    "ptype": "YTD",
    "teu": 2355019,

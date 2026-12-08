@@ -64,6 +64,12 @@ class ValuationTests(unittest.TestCase):
             self.assertTrue(out_js.read_text().startswith(uv.PREFIX))
             self.assertEqual(bundle['companies']['PLX']['median5']['pe'], 12.0)
 
+    def test_backfill_fills_only_empty_sessions_and_never_overwrites(self):
+        prices = [{'date': d, 'close': c, 'time': '15:00:00'} for d, c in [('2026-10-05', 9.0), ('2026-10-06', 9.5), ('2026-10-07', 9.9)]]
+        ratios = [{'reportDate': d, 'itemCode': k, 'value': v} for d in ('2026-10-05', '2026-10-06') for k, v in (('51003', 5.0e11), ('51006', 8.0), ('51012', 1.0))]
+        rows = uv.backfill_rows('SMC', '2026-10-05', '2026-10-07', {'2026-10-05'}, at('2026-12-09T10:00'), fetch=fake(ratios, prices))
+        self.assertEqual(rows, [['2026-10-06', 9.5, 8.0, 1.0, 500.0]])  # 10-05 da co, 10-07 thieu ty so: khong dien
+
     def test_median5_skips_non_positive_and_uses_daily_series(self):
         rows = [{'itemCode': '51006', 'value': v, 'reportDate': d} for v, d in [(8.0, '2022-01-03'), (-5.0, '2022-01-04'), (12.0, '2022-01-05'), (10.0, '2026-10-05')]]
         rows += [{'itemCode': '51012', 'value': v, 'reportDate': d} for v, d in [(1.0, '2022-01-03'), (2.0, '2022-01-04'), (0.0, '2022-01-05'), (3.0, '2026-10-05')]]
