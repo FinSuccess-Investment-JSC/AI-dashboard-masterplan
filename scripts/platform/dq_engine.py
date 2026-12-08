@@ -1071,11 +1071,19 @@ def _has_numeric_arrays(payload):
 
 
 def load_verdicts(root):
-    path = os.path.join(root, "data-platform", "quality", "DQ_VERDICTS.json")
-    if not os.path.exists(path):
-        return []
-    with open(path, encoding="utf-8") as f:
-        return json.load(f).get("verdicts", [])
+    """DQ_VERDICTS.json plus one file per sector in DQ_VERDICTS.d/ (parallel triage without conflicts)."""
+    base = os.path.join(root, "data-platform", "quality")
+    paths = [os.path.join(base, "DQ_VERDICTS.json")]
+    vdir = os.path.join(base, "DQ_VERDICTS.d")
+    if os.path.isdir(vdir):
+        paths += [os.path.join(vdir, n) for n in sorted(os.listdir(vdir)) if n.endswith(".json")]
+    out = []
+    for path in paths:
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                out += json.load(f).get("verdicts", [])
+    # Most specific match first: series_prefix > file > check-only.
+    return sorted(out, key=lambda v: (not v.get("match", {}).get("series_prefix"), not v.get("match", {}).get("file")))
 
 
 def run(root, today=TODAY_DEFAULT):
