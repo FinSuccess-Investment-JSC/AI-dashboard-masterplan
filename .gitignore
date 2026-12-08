@@ -27,6 +27,8 @@ data/raw/*
 !data/raw/ivc-material/
 data/raw/ivc-material/files/
 !data/raw/material-prices/
+!data/raw/glass-tile-fin/
+data/raw/glass-tile-fin/**/*.pdf
 data/.update.lock
 data/daily.json
 data/.bank-update.lock
