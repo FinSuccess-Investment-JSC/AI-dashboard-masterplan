@@ -1,0 +1,80 @@
+concept,frequency,verdict,overlap,identical,median_rel_diff,scale_hint,file_a,series_a,file_b,series_b,worst_period,a_at_worst,b_at_worst
+brent_price,daily,DIFFERENT,494,1,0.019951,,data/daily-data.js,$SECTOR_DAILY.sources.brent.records.value,data/rubber-data.json,$.series.brent_fut_d.records.value,2026-10-02,135.51,102.25
+brent_price,monthly,DIFFERENT,142,0,0.01117,,data/fertilizer-data.json,$.series.brent.records.value,data/plastic-prices.json,$.series.brent.records.c1,2026-04,120.4,102.814
+brent_price,monthly,DIFFERENT,142,0,0.01117,,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,data/plastic-prices.json,$.series.brent.records.c1,2026-04,120.4,102.814
+brent_price,monthly,DIFFERENT,142,0,0.01117,,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,data/plastic-prices.json,$.series.brent.records.c1,2026-04,120.4,102.814
+brent_price,monthly,DIFFERENT,142,0,0.01117,,data/plastic-prices.json,$.series.brent.records.c1,data/rubber-data.json,$.series.brent.records.value,2026-04,102.814,120.4
+brent_price,monthly,DIFFERENT,131,0,0.031919,,data/agri-data.json,$.series.wb_brent.records.value,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2020-03,33.0,14.85
+brent_price,monthly,DIFFERENT,131,0,0.031919,,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2020-03,33.0,14.85
+brent_price,monthly,DIFFERENT,131,0,0.031919,,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2020-03,33.0,14.85
+brent_price,monthly,DIFFERENT,131,0,0.031919,,data/rubber-data.json,$.series.brent.records.value,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2020-03,33.0,14.85
+brent_price,monthly,DIFFERENT,130,0,0.031919,,data/fertilizer-data.json,$.series.brent.records.value,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2020-03,33.0,14.85
+brent_price,monthly,DIFFERENT,130,0,0.031636,,data/plastic-prices.json,$.series.brent.records.c1,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2020-03,33.947,14.85
+brent_price,monthly,DIFFERENT,60,0,0.023877,,data/oil-crude.json,$.steo.prices.brent,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,2026-03,103.13,126.69
+brent_price,monthly,DIFFERENT,58,0,0.012459,,data/oil-crude.json,$.steo.prices.brent,data/plastic-prices.json,$.series.brent.records.c1,2026-10,123.93,108.413
+brent_price,monthly,DIFFERENT,39,0,0.029857,,data/oil-crude.json,$.steo.prices.brent,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,114.16,97.52
+brent_price,monthly,DIFFERENT,39,0,0.023696,,data/shipping-public-data.json,$.blocks.commodity.series.brent.records.value,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,115.91,97.52
+brent_price,monthly,DIFFERENT,38,0,0.030168,,data/agri-data.json,$.series.wb_brent.records.value,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,116.8,97.52
+brent_price,monthly,DIFFERENT,38,0,0.030168,,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,116.8,97.52
+brent_price,monthly,DIFFERENT,38,0,0.030168,,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,116.8,97.52
+brent_price,monthly,DIFFERENT,38,0,0.030168,,data/rubber-data.json,$.series.brent.records.value,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,116.8,97.52
+brent_price,monthly,DIFFERENT,37,0,0.029255,,data/fertilizer-data.json,$.series.brent.records.value,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-09,116.8,97.52
+brent_price,monthly,DIFFERENT,37,0,0.027522,,data/plastic-prices.json,$.series.brent.records.c1,data/shipping-wi-data.json,$.blocks.commodity.series.brent.records.value,2026-06,84.488,73.68
+brent_price,monthly,CLOSE,202,0,0.006583,,data/agri-data.json,$.series.wb_brent.records.value,data/plastic-prices.json,$.series.brent.records.c1,2026-04,120.4,102.814
+brent_price,monthly,CLOSE,59,1,0.003135,,data/agri-data.json,$.series.wb_brent.records.value,data/oil-crude.json,$.steo.prices.brent,2026-11,95.3,104.0
+brent_price,monthly,CLOSE,59,1,0.003135,,data/oil-crude.json,$.steo.prices.brent,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,2026-11,104.0,95.3
+brent_price,monthly,CLOSE,59,1,0.003135,,data/oil-crude.json,$.steo.prices.brent,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,2026-11,104.0,95.3
+brent_price,monthly,CLOSE,59,1,0.003135,,data/oil-crude.json,$.steo.prices.brent,data/rubber-data.json,$.series.brent.records.value,2026-11,104.0,95.3
+brent_price,monthly,CLOSE,58,1,0.003135,,data/fertilizer-data.json,$.series.brent.records.value,data/oil-crude.json,$.steo.prices.brent,2022-07,108.9,111.93
+brent_price,daily,IDENTICAL,991,991,0.0,,data/daily-data.js,$SECTOR_DAILY.sources.brent.records.value,data/rubber-data.json,$.series.brent_spot_d.records.value,2023-01-03,80.36,80.36
+brent_price,monthly,IDENTICAL,143,143,0.0,,data/agri-data.json,$.series.wb_brent.records.value,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,143,143,0.0,,data/agri-data.json,$.series.wb_brent.records.value,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,143,143,0.0,,data/agri-data.json,$.series.wb_brent.records.value,data/rubber-data.json,$.series.brent.records.value,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,143,143,0.0,,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,143,143,0.0,,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,data/rubber-data.json,$.series.brent.records.value,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,143,143,0.0,,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,data/rubber-data.json,$.series.brent.records.value,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,142,142,0.0,,data/agri-data.json,$.series.wb_brent.records.value,data/fertilizer-data.json,$.series.brent.records.value,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,142,142,0.0,,data/fertilizer-data.json,$.series.brent.records.value,data/oil-refinery.js,$OIL_REFINERY.refinery_crude_benchmarks.records.brent,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,142,142,0.0,,data/fertilizer-data.json,$.series.brent.records.value,data/oil/refinery/refinery_crude_benchmarks.json,$.records.brent,2015-01,48.1,48.1
+brent_price,monthly,IDENTICAL,142,142,0.0,,data/fertilizer-data.json,$.series.brent.records.value,data/rubber-data.json,$.series.brent.records.value,2015-01,48.1,48.1
+coal_newcastle,monthly,DIFFERENT,24,1,0.063221,,data/construction-public-data.json,$.blocks.commodity.series.coal_newcastle.records.value,data/construction-wi-data.json,$.blocks.commodity.series.coal_newcastle.records.value,2025-04,123.8,97.25
+urea_price,monthly,DIFFERENT,105,0,0.389669,,data/agri-data.json,$.series.wb_urea.records.value,data/fertilizer-data.json,$.series.urea_output.records.value,2022-04,925.0,140.0881
+urea_price,monthly,DIFFERENT,88,0,0.818747,,data/agri-data.json,$.series.wb_urea.records.value,data/fertilizer-data.json,$.series.urea_zce.records.value,2020-02,214.4,1749.0
+urea_price,monthly,IDENTICAL,203,203,0.0,,data/agri-data.json,$.series.wb_urea.records.value,data/fertilizer-data.json,$.extra.wb_cmo.series.urea,2010-01,266.5,266.5
+urea_price,monthly,IDENTICAL,142,142,0.0,,data/agri-data.json,$.series.wb_urea.records.value,data/fertilizer-data.json,$.series.urea.records.value,2015-01,305.0,305.0
+usd_vnd,monthly,CLOSE,47,16,2e-06,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,2025-10,25115.9,25118.09
+usd_vnd,monthly,CLOSE,47,16,2e-06,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,2025-10,25115.9,25118.09
+usd_vnd,monthly,CLOSE,47,15,2e-06,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25115.9,25118.08695
+usd_vnd,monthly,CLOSE,47,16,2e-06,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,2025-10,25115.9,25118.09
+usd_vnd,monthly,CLOSE,47,16,2e-06,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,2025-10,25115.9,25118.09
+usd_vnd,monthly,CLOSE,47,15,2e-06,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25115.9,25118.08695
+usd_vnd,monthly,CLOSE,47,16,2e-06,,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.09,25115.9
+usd_vnd,monthly,CLOSE,47,16,2e-06,,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.09,25115.9
+usd_vnd,monthly,CLOSE,47,15,2e-06,,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.08695,25115.9
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/fertilizer-data.json,$.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/fertilizer-data.json,$.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/fertilizer-data.json,$.series.usdvnd.records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.15,25074.2
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.15,25074.2
+usd_vnd,monthly,CLOSE,24,14,1e-06,,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2026-03,25074.2,25074.15
+usd_vnd,monthly,CLOSE,23,7,1.6e-05,,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,data/fertilizer-data.json,$.series.usdvnd.records.value,2025-10,25118.09,25115.88
+usd_vnd,monthly,CLOSE,23,7,1.6e-05,,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.09,25115.88
+usd_vnd,monthly,CLOSE,23,7,1.6e-05,,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.09,25115.88
+usd_vnd,monthly,CLOSE,23,7,1.6e-05,,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,data/fertilizer-data.json,$.series.usdvnd.records.value,2025-10,25118.09,25115.88
+usd_vnd,monthly,CLOSE,23,7,1.6e-05,,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.09,25115.88
+usd_vnd,monthly,CLOSE,23,7,1.6e-05,,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.09,25115.88
+usd_vnd,monthly,CLOSE,23,7,1.5e-05,,data/fertilizer-data.json,$.series.usdvnd.records.value,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25115.88,25118.08695
+usd_vnd,monthly,CLOSE,23,7,1.5e-05,,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25115.88,25118.08695
+usd_vnd,monthly,CLOSE,23,7,1.5e-05,,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-10,25118.08695,25115.88
+usd_vnd,monthly,IDENTICAL,107,107,0.0,,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,2018-01,22411.0,22411.0
+usd_vnd,monthly,IDENTICAL,48,48,0.0,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,2023-01,23604.9,23604.9
+usd_vnd,monthly,IDENTICAL,48,48,0.0,,data/agri-data.json,$.series.pub_usdvnd.records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2023-01,23604.9,23604.9
+usd_vnd,monthly,IDENTICAL,48,48,0.0,,data/agri-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/seafood-public-data.json,$.blocks.macro.series.usdvnd.records.value,2023-01,23604.9,23604.9
+usd_vnd,monthly,IDENTICAL,47,47,0.0,,data/beer-input.js,$BEER_INPUT.prices[Tỷ giá trung tâm USD/VND].records.value,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,2023-03,23621.57,23621.56521
+usd_vnd,monthly,IDENTICAL,47,47,0.0,,data/beer/input/prices.json,$.series[Tỷ giá trung tâm USD/VND].records.value,data/pharma-wi-data.json,$.blocks.macro.series.usdvnd.records.value,2023-03,23621.57,23621.56521
+usd_vnd,monthly,IDENTICAL,24,24,0.0,,data/fertilizer-data.json,$.series.usdvnd.records.value,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-01,24335.67,24335.67
+usd_vnd,monthly,IDENTICAL,24,24,0.0,,data/fertilizer-data.json,$.series.usdvnd.records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-01,24335.67,24335.67
+usd_vnd,monthly,IDENTICAL,24,24,0.0,,data/pharma-public-data.json,$.blocks.macro.series.usdvnd.records.value,data/steel-public-data.json,$.blocks.macro.series.usdvnd.records.value,2025-01,24335.67,24335.67
