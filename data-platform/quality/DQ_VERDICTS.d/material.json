@@ -15,11 +15,10 @@
     "file": "data/material-prices.json",
     "series_prefix": "data/material-prices.json#$.brand_monthly.products"
    },
-   "verdict": "CONFIRMED",
-   "reason": "VJS rebar brand prices (cb240, d10) stop at 2026-07 while the other 8 brands reach 2026-11 (captured 2026-12-08): the Wi steel_brand raw copy has no VJS quote for Aug-Nov 2026 (brand not quoted or dropped by the Wi routine)",
+   "verdict": "EXPECTED",
+   "reason": "WiData commodity 205654/205656 (VJS CB240-D6, CB300-D10), queried 2026-12-09 for 2026-07-01..12-09: last quote 2026-07-29; same-table brand Pomina (205658) runs to 2026-12-08. The source stopped quoting VJS — source-side gap; page may label 'VJS: nguồn ngừng báo giá từ 08/2026'.",
    "by": "triage-agent energy",
-   "at": "2026-12-09",
-   "next_action": "Check data/raw/material-prices/wi for VJS Aug-Nov 2026; if the brand is no longer quoted mark it discontinued in the page, otherwise re-run the Wi routine for steel_brand and python scripts/build_material_prices.py"
+   "at": "2026-12-09"
   }
  ]
 }

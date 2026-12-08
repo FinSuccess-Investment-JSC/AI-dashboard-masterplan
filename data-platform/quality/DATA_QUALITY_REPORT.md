@@ -1,12 +1,12 @@
 # Data Quality Report
 
-Run 2026-12-08T23:32:52+00:00 | commit `25651d7002` | as-of date 2026-12-08
+Run 2026-12-08T23:34:21+00:00 | commit `77097cb205` | as-of date 2026-12-08
 
 ## Totals
 - Files in data/: 1774 (raw bronze, inventory only: 718). Scanned JSON/JS/CSV: 888 (+107 .js twins of .json skipped), parsed: 870, file-level unrecognised/unparsed: 565, path-level unrecognised: 776
 - Series profiled: 38033 (skipped as too short/unparseable: 3022); frequency mix: quarterly 15108, monthly 8007, annual 7158, daily 3725, irregular 2372, weekly 1663
 - Median coverage (series with an expectation): 1.0; stale series: 7157
-- Issues: P0 0, P1 204, P2 1648, P3 3093, INFO (triaged) 19744
+- Issues: P0 0, P1 202, P2 1636, P3 3089, INFO (triaged) 19762
 
 ## Issues by check
 - INFO `all_null`: 2330
@@ -20,14 +20,14 @@ Run 2026-12-08T23:32:52+00:00 | commit `25651d7002` | as-of date 2026-12-08
 - INFO `non_numeric_value`: 2
 - INFO `numeric_as_string`: 2
 - INFO `out_of_order_periods`: 42
-- INFO `outlier_signal`: 4638
-- INFO `small_gaps`: 2123
-- INFO `stale`: 6842
+- INFO `outlier_signal`: 4642
+- INFO `small_gaps`: 2135
+- INFO `stale`: 6844
 - P1 `missing_periods_gt20pct`: 66
-- P1 `stale`: 138
+- P1 `stale`: 136
 - P2 `missing_metadata`: 39
 - P2 `out_of_order_periods`: 40
-- P2 `small_gaps`: 1569
+- P2 `small_gaps`: 1557
 - P3 `all_null`: 280
 - P3 `declared_frequency_mismatch`: 18
 - P3 `descending_order`: 115
@@ -35,7 +35,7 @@ Run 2026-12-08T23:32:52+00:00 | commit `25651d7002` | as-of date 2026-12-08
 - P3 `missing_unit`: 80
 - P3 `mixed_granularity_dropped`: 7
 - P3 `numeric_as_string`: 5
-- P3 `outlier_signal`: 2401
+- P3 `outlier_signal`: 2397
 - P3 `stale`: 177
 
 ## Coverage by sector (top 40 by series count)
