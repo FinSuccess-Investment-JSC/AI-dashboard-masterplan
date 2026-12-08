@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "about": "Lời gọi WiData cho hệ thống tracking giá VLXD (VLXD › Bức tranh ngành › 01 Toàn ngành › Diễn biến giá vật liệu xây dựng): giá thép cuộn CB240 D6 và thép thanh vằn D10 CB300 của 9 thương hiệu. Routine Wi gọi lại đúng các lời gọi này (hook wi_capture.py lưu kết quả), rồi chạy python scripts/build_material_prices.py. Không chép tay số.",
+ "calls": [
+  {
+   "block": "steel_brand_hist",
+   "tool": "wi_data_commodity",
+   "input": {"action": "get_values", "indicator_id": "74360,205642,205646,205650,205654,205658,205662,205666,205670,74362,205644,205648,205652,205656,205660,205664,205668,205672", "from_time": "2022-01-01", "to_time": "2024-06-30", "limit": 1000},
+   "cadence": "once",
+   "note": "Lịch sử cố định, đã lưu ở data/raw/material-prices/wi/steel_brand_hist.json; chỉ gọi lại khi cần kiểm."
+  },
+  {
+   "block": "steel_brand_recent",
+   "tool": "wi_data_commodity",
+   "input": {"action": "get_values", "indicator_id": "74360,205642,205646,205650,205654,205658,205662,205666,205670,74362,205644,205648,205652,205656,205660,205664,205668,205672", "from_time": "2024-07-01", "to_time": "2026-12-08", "limit": 1000},
+   "cadence": "weekly",
+   "match_keys": ["action", "indicator_id", "from_time"],
+   "pick": "max_to_time",
+   "note": "to_time = hôm nay khi gọi lại. Wi nén chuỗi ngày về ngày quan sát cuối tháng (giữ ngày thật). limit 1000 phiên/chỉ tiêu đủ tới khoảng 03/2027; khi đó thêm một lời gọi lịch sử cố định 2024-07-01…2026-12-31 và dời from_time của lời gọi này."
+  }
+ ]
+}

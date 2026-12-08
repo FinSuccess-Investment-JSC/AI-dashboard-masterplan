@@ -122,3 +122,8 @@ python scripts/fetch_geo_flows.py || echo "::warning::fetch_geo_flows lỗi, gi�
 python scripts/build_geo_market.py || echo "::warning::build_geo_market lỗi, giữ data/geo-market.js + geo-security.js cũ"   # 06/12/2026: Dầu khí › Dòng chảy thương mại: giá năng lượng + cước (dùng lại daily-data/shipping + Pink Sheet, Yahoo BZ/TTF) và an ninh hàng hải (UKMTO/JMIC bị chặn; thử NGA ASAM mỗi lần); đặt SAU fetch_pinksheet/build_sector_public/fetch_shipping_daily
 # Nhu cầu sử dụng điện (07/12/2026): adapter evn.com.vn (bài mới) + dựng lại electricity_consumption từ data/electricity-consumption/raw/ → timeseries/coverage/revisions/QC + data/electricity-consumption.js; lỗi nguồn giữ nguyên dữ liệu cũ
 python scripts/electricity_consumption/build.py || true
+# Giá VLXD (08/12/2026): báo cáo quý Viện Kinh tế xây dựng (bảng giá 6 vùng + HN/HCM, lưu sha256, bản đổi nội dung giữ thành vN) → trích bảng → dựng
+# observations/coverage audit/data/material-prices.js; thép theo hãng lấy từ bản gốc Wi trong data/raw/material-prices/wi (routine Wi cập nhật).
+# Lỗi nguồn giữ dữ liệu cũ; chuỗi không đủ kỳ thì audit loại, không vẽ.
+python scripts/ivc_material_prices.py || echo "::warning::ivc_material_prices lỗi, giữ bảng cũ (xem data/raw/ivc-material/manifest.json last_run)"
+python scripts/build_material_prices.py || echo "::warning::build_material_prices lỗi, giữ data/material-prices.js cũ"

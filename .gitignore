@@ -23,6 +23,10 @@ data/raw/*
 # public-source history: CI fetchers run with --recent and merge into these files
 !data/raw/public/
 !data/raw/comtrade-whitefish/
+# Giá VLXD: manifest (sha256) + bảng trích từ báo cáo IVC, bản gốc Wi giá thép theo hãng; file PDF/DOCX tải lại được theo manifest
+!data/raw/ivc-material/
+data/raw/ivc-material/files/
+!data/raw/material-prices/
 data/.update.lock
 data/daily.json
 data/.bank-update.lock

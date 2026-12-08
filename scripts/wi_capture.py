@@ -33,7 +33,7 @@ def response_payload(raw):
 
 def main() -> int:
     try:
-        event = json.load(sys.stdin)
+        event = json.loads(sys.stdin.buffer.read().decode("utf-8"))  # UTF-8 trên mọi máy (Windows mặc định cp1252)
         tool = event.get('tool_name', '')
         if 'WiMCP' not in tool and 'Widata' not in tool:
             return 0
