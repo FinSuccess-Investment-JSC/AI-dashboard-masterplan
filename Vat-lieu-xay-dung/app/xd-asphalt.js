@@ -83,6 +83,7 @@ function build() {
   const SRC_CT = ext('UN Comtrade, Việt Nam báo cáo', T.src.comtrade_vn?.url), SRC_MIR = ext('UN Comtrade, số xuất khẩu của nước bán sang Việt Nam', T.src.comtrade_mirror?.url);
   const SRC_NSO = ext('Cục Thống kê, cổng số liệu xuất nhập khẩu', T.src.nso_annual?.url);
   const SRC_DOM = ext('công bố giá VLXD của Sở Xây dựng Ninh Bình, Hưng Yên, Hải Phòng', DOM.src.url);
+  const SRC_DEP = ext('công bố giá VLXD của Sở Xây dựng Ninh Bình, Quảng Trị, Khánh Hòa', DOM.src.url);
   const SRC_SEG = ext('PLC, thuyết minh BCTC hợp nhất quý', F.src.segments.url);
   const SRC_CONS = `BCTC hợp nhất quý PLC (${ext('WiData', 'https://widata.vn/')})`;
   const SRC_VOL = 'Báo cáo thường niên PLC (sản lượng thực hiện)';
@@ -168,9 +169,14 @@ function build() {
   const DS = DOM.series, DN = {plc_xa_thuong_ly: ['PLC 60/70 xá, Thượng Lý', '#1D2678'], plc_phuy_thuong_ly: ['PLC 60/70 phuy, Thượng Lý', '#6171C5'], adco_hy: ['ADCo 60/70 (Sở XD Hưng Yên)', '#861C52'], adco_hp: ['ADCo 60/70 (Sở XD Hải Phòng)', '#c98a00']};
   const nullTxt = Object.entries(DS).flatMap(([k, s]) => Object.entries(s.null_reasons || {}).map(([m, r]) => `${DN[k][0]} ${mL(m)}: ${r}`)).join(' ');
   const cDom = chartCard('Giá công bố nhựa đường 60/70 (đồng/kg)', `chưa VAT · theo tháng · ${mL(DOM.months[0])}–${mL(DOM.months.at(-1))}`, SRC_DOM,
-    {note: `Giá công bố của Sở Xây dựng, không phải giá giao dịch. PLC: giá bán tại nhà máy Thượng Lý (Hải Phòng) do Sở XD Ninh Bình công bố; ADCo theo công bố của Hưng Yên và Hải Phòng (Hải Phòng không nêu nơi giao). Mỗi đường một nguồn, không nối với nhau. Chưa có chuỗi tháng trước 2026 (bản công bố cũ là ảnh scan). ${esc(nullTxt)} Chưa tính chênh lệch giá trong nước – giá nhập: giá FOB Singapore mới có tới T3/2026, chỉ trùng 3 tháng.`});
+    {note: `Giá công bố của Sở Xây dựng, không phải giá giao dịch. PLC: giá bán tại nhà máy Thượng Lý (Hải Phòng) do Sở XD Ninh Bình công bố; ADCo theo công bố của Hưng Yên và Hải Phòng (Hải Phòng không nêu nơi giao). Mỗi đường một nguồn, không nối với nhau. Giá Thượng Lý 2020–2025 đọc từ ảnh trang công bố của Sở XD Ninh Bình; tháng không có công bố để trống. ${esc(nullTxt)} Chưa tính chênh lệch giá trong nước – giá nhập: giá FOB Singapore mới có tới T3/2026, chỉ trùng 3 tháng.`});
   draw(cDom, {key: 'xd-as-dom', categories: DOM.months.map(mL), series: Object.keys(DN).filter(k => DS[k]).map(k => ({name: DN[k][0], values: DS[k].values, color: DN[k][1], kind: 'line'})), unit: 'đồng/kg', digits: 0, native: 'line', zeroBase: false},
     (n, i) => { const k = Object.keys(DN).find(x => DN[x][0] === n), v = k && DS[k].values; return v && i > 0 ? `so tháng trước ${sg(chg(v[i], v[i - 1]), 1)}%` : ''; });
+  const DP = DOM.depots, DPS = DP?.series || {}, DPN = {plc_xa_thuong_ly: ['Thượng Lý (Hải Phòng) · Sở XD Ninh Bình', '#1D2678'], plc_xa_cua_lo_qt: ['Cửa Lò (Nghệ An) · Sở XD Quảng Trị', '#59C5C8'], plc_xa_tho_quang_qt: ['Thọ Quang (Đà Nẵng) · Sở XD Quảng Trị', '#861C52'], plc_xa_cam_ranh_kh: ['Cam Ranh (Khánh Hòa) · Sở XD Khánh Hòa', '#c98a00']};
+  const cDep = DP && Object.keys(DPS).length > 1 ? chartCard('Giá PLC 60/70 xá theo kho (đồng/kg)', `chưa VAT · tại kho · ${mL(DP.months[0])}–${mL(DP.months.at(-1))}`, SRC_DEP,
+    {note: 'Giá công bố của từng Sở XD cho kho Petrolimex gần tỉnh mình. Mỗi Sở chép thông báo giá PLC với độ trễ khác nhau, nên chênh lệch giữa các kho trong một tháng có thể do ngày áp dụng khác nhau. Tháng 9 của Quảng Trị lấy kỳ giá 21/9 (thông báo tháng có 4 kỳ giá). Miền Nam chưa có chuỗi tháng: chỉ có điểm rời, không đưa lên chart.'}) : null;
+  if (cDep) draw(cDep, {key: 'xd-as-dep', categories: DP.months.map(mL), series: Object.keys(DPN).filter(k => DPS[k]).map(k => ({name: DPN[k][0], values: DPS[k].values, color: DPN[k][1], kind: 'line'})), unit: 'đồng/kg', digits: 0, native: 'line', zeroBase: false},
+    (n, i) => { const k = Object.keys(DPN).find(x => DPN[x][0] === n), v = k && DPS[k].values; return v && i > 0 ? `so tháng trước ${sg(chg(v[i], v[i - 1]), 1)}%` : ''; });
   const lnk = el('a', 'th-link', `<small>01 Toàn ngành</small><b>Giá nhựa đường theo vùng (Viện Kinh tế xây dựng, theo quý) →</b>`);
   lnk.href = '?section=industry&g=mp-region#mt2'; lnk.dataset.xdHref = lnk.href;
 
@@ -316,7 +322,7 @@ function build() {
     panel('asph-src', 'Nhựa đường nhập từ nước nào?', [cMix]),
     panel('asph-mir', 'Giá và lượng các nước bán sang Việt Nam đang đổi thế nào?', [cMp, cMq, cDec]),
     stage('asph-out', 'Đầu ra', 'Giá trong nước và cầu'),
-    panel('asph-dom', 'Giá bán nhựa đường trong nước đang ở mức nào?', [cDom, lnk]),
+    panel('asph-dom', 'Giá bán nhựa đường trong nước đang ở mức nào?', [cDom, cDep, lnk]),
     cPi && panel('asph-dem', 'Vốn ngân sách cho hạ tầng đang tăng hay chậm lại?', [cPi]),
     stage('asph-eff', 'Kết quả', 'PLC theo mảng'),
     panel('asph-fin', 'Doanh thu PLC đến từ mảng nào, mảng nhựa đường tăng hay giảm?', [cRev, cAr]),

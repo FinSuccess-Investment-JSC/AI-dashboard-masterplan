@@ -188,8 +188,20 @@ def build_domestic():
                   'values': [s['values'][idx[m]] if m in idx else None for m in ms],
                   'null_reasons': s.get('null_reasons') or {}, 'source_urls': s.get('source_urls') or []}
     src = next((x for x in D['sources'] if x['id'] == 'mirror_sxd'), {})
+    # PLC 60/70 xá theo kho (2026): mỗi kho một Sở công bố, không nối chuỗi.
+    dk = ['plc_xa_thuong_ly', 'plc_xa_cua_lo_qt', 'plc_xa_tho_quang_qt', 'plc_xa_cam_ranh_kh']
+    dk = [k for k in dk if k in S]
+    dms = months_between('2026-01', max(S[k]['months'][-1] for k in dk))
+    dep = {}
+    for k in dk:
+        s = S[k]
+        idx = {m: i for i, m in enumerate(s['months'])}
+        dep[k] = {'label': s['label'], 'publisher': s['publisher'],
+                  'values': [s['values'][idx[m]] if m in idx else None for m in dms],
+                  'null_reasons': {m: v for m, v in (s.get('null_reasons') or {}).items() if m in dms}}
     return {'months': ms, 'unit': D['asphalt']['unit'], 'series': out, 'src': {'name': src.get('name'), 'url': src.get('url')},
-            'coverage': {k: D['coverage'][k] for k in keys if k in D['coverage']}, 'limitations': D.get('limitations', [])}
+            'depots': {'months': dms, 'series': dep},
+            'coverage': {k: D['coverage'][k] for k in keys + dk if k in D['coverage']}, 'limitations': D.get('limitations', [])}
 
 
 def ttm(vals, i):
