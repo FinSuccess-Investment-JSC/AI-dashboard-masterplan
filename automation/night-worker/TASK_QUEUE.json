@@ -1126,13 +1126,19 @@
     "validator tests"
    ],
    "affected_files": [],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "SCHEMA_SPEC.md, UNIT/METRIC/METHODOLOGY registries, strict validator, read-only adapters for 70 legacy observation datasets (19,752 records, value parity 100% vs independent Number() reference); 43 conflicting duplicates + 955 ERROR rows listed for triage",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:52:46+00:00",
+     "batch": "SCHEMA_SPEC.md, UNIT/METRIC/METHODOLOGY registries, strict validator, read-only adapters for 70 legacy observation datasets (19,752 records, value parity 100% vs independent Number() reference); 43 conflicting duplicates + 955 ERROR rows listed for triage",
+     "commit": "9420d7633"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:52:47+00:00"
   },
   {
    "task_id": "P2-legacy-adapters",

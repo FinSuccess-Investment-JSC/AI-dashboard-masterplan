@@ -1,0 +1,751 @@
+{
+ "generated_at": "2026-12-08T17:52:40+00:00",
+ "version": "1.0.0",
+ "units": {
+  "pct": {
+   "code": "pct",
+   "dimension": "ratio",
+   "scale_to_base": 0.01,
+   "currency": null,
+   "base_unit": "ratio",
+   "aliases": [
+    "%",
+    "pct",
+    "percent",
+    "% lượng"
+   ],
+   "observed_count": 3122
+  },
+  "pp": {
+   "code": "pp",
+   "dimension": "ratio_change",
+   "scale_to_base": 0.01,
+   "currency": null,
+   "base_unit": "ratio",
+   "aliases": [
+    "pp",
+    "điểm %",
+    "percentage point"
+   ],
+   "observed_count": 680
+  },
+  "ratio": {
+   "code": "ratio",
+   "dimension": "ratio",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "ratio",
+   "aliases": [
+    "ratio",
+    "lần",
+    "x"
+   ],
+   "observed_count": 53
+  },
+  "VND_bn": {
+   "code": "VND_bn",
+   "dimension": "money",
+   "scale_to_base": 1000000000.0,
+   "currency": "VND",
+   "base_unit": "VND",
+   "aliases": [
+    "tỷ đồng",
+    "tỷ VND",
+    "tỷ",
+    "VND bn"
+   ],
+   "observed_count": 72
+  },
+  "VND_tn": {
+   "code": "VND_tn",
+   "dimension": "money",
+   "scale_to_base": 1000000000000.0,
+   "currency": "VND",
+   "base_unit": "VND",
+   "aliases": [
+    "nghìn tỷ đồng",
+    "nghìn tỷ VND"
+   ],
+   "observed_count": 6
+  },
+  "VND_mn": {
+   "code": "VND_mn",
+   "dimension": "money",
+   "scale_to_base": 1000000.0,
+   "currency": "VND",
+   "base_unit": "VND",
+   "aliases": [
+    "triệu đồng",
+    "triệu VND"
+   ],
+   "observed_count": 0
+  },
+  "USD_mn": {
+   "code": "USD_mn",
+   "dimension": "money",
+   "scale_to_base": 1000000.0,
+   "currency": "USD",
+   "base_unit": "USD",
+   "aliases": [
+    "triệu USD",
+    "musd",
+    "USD mn",
+    "million USD"
+   ],
+   "observed_count": 44
+  },
+  "USD_bn": {
+   "code": "USD_bn",
+   "dimension": "money",
+   "scale_to_base": 1000000000.0,
+   "currency": "USD",
+   "base_unit": "USD",
+   "aliases": [
+    "tỷ USD",
+    "USD bn",
+    "billion USD"
+   ],
+   "observed_count": 54
+  },
+  "USD": {
+   "code": "USD",
+   "dimension": "money",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD",
+   "aliases": [
+    "USD"
+   ],
+   "observed_count": 463
+  },
+  "t": {
+   "code": "t",
+   "dimension": "mass",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "t",
+   "aliases": [
+    "tấn",
+    "t",
+    "tonne"
+   ],
+   "observed_count": 736
+  },
+  "kt": {
+   "code": "kt",
+   "dimension": "mass",
+   "scale_to_base": 1000.0,
+   "currency": null,
+   "base_unit": "t",
+   "aliases": [
+    "nghìn tấn",
+    "kt",
+    "kilotonne"
+   ],
+   "observed_count": 508
+  },
+  "Mt": {
+   "code": "Mt",
+   "dimension": "mass",
+   "scale_to_base": 1000000.0,
+   "currency": null,
+   "base_unit": "t",
+   "aliases": [
+    "triệu tấn",
+    "Mt"
+   ],
+   "observed_count": 46
+  },
+  "USD/t": {
+   "code": "USD/t",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD/t",
+   "aliases": [
+    "USD/t",
+    "USD/tấn",
+    "usd/t",
+    "$/t"
+   ],
+   "observed_count": 150
+  },
+  "CNY/t": {
+   "code": "CNY/t",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "CNY",
+   "base_unit": "CNY/t",
+   "aliases": [
+    "CNY/tấn",
+    "CNY/t"
+   ],
+   "observed_count": 0
+  },
+  "VND/kg": {
+   "code": "VND/kg",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "VND",
+   "base_unit": "VND/kg",
+   "aliases": [
+    "VND/kg",
+    "đ/kg",
+    "đồng/kg"
+   ],
+   "observed_count": 2207
+  },
+  "kVND/kg": {
+   "code": "kVND/kg",
+   "dimension": "price",
+   "scale_to_base": 1000.0,
+   "currency": "VND",
+   "base_unit": "VND/kg",
+   "aliases": [
+    "nghìn VND/kg",
+    "nghìn đồng/kg"
+   ],
+   "observed_count": 12
+  },
+  "USD/kg": {
+   "code": "USD/kg",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD/kg",
+   "aliases": [
+    "USD/kg"
+   ],
+   "observed_count": 0
+  },
+  "USD/bbl": {
+   "code": "USD/bbl",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD/bbl",
+   "aliases": [
+    "USD/thùng",
+    "USD/bbl",
+    "$/bbl"
+   ],
+   "observed_count": 100
+  },
+  "USD/MMBtu": {
+   "code": "USD/MMBtu",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD/MMBtu",
+   "aliases": [
+    "USD/MMBtu",
+    "$/MMBtu"
+   ],
+   "observed_count": 0
+  },
+  "USD/MWh": {
+   "code": "USD/MWh",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD/MWh",
+   "aliases": [
+    "USD/MWh"
+   ],
+   "observed_count": 0
+  },
+  "USc/kWh": {
+   "code": "USc/kWh",
+   "dimension": "price",
+   "scale_to_base": 0.01,
+   "currency": "USD",
+   "base_unit": "USD/kWh",
+   "aliases": [
+    "UScent/kWh",
+    "US cent/kWh"
+   ],
+   "observed_count": 0
+  },
+  "MW": {
+   "code": "MW",
+   "dimension": "power",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "MW",
+   "aliases": [
+    "MW"
+   ],
+   "observed_count": 0
+  },
+  "GW": {
+   "code": "GW",
+   "dimension": "power",
+   "scale_to_base": 1000.0,
+   "currency": null,
+   "base_unit": "MW",
+   "aliases": [
+    "GW"
+   ],
+   "observed_count": 0
+  },
+  "GWh": {
+   "code": "GWh",
+   "dimension": "energy",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "GWh",
+   "aliases": [
+    "GWh",
+    "triệu kWh"
+   ],
+   "observed_count": 0
+  },
+  "TWh": {
+   "code": "TWh",
+   "dimension": "energy",
+   "scale_to_base": 1000.0,
+   "currency": null,
+   "base_unit": "GWh",
+   "aliases": [
+    "tỷ kWh",
+    "TWh"
+   ],
+   "observed_count": 0
+  },
+  "MVA": {
+   "code": "MVA",
+   "dimension": "apparent_power",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "MVA",
+   "aliases": [
+    "MVA"
+   ],
+   "observed_count": 0
+  },
+  "km": {
+   "code": "km",
+   "dimension": "length",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "km",
+   "aliases": [
+    "km"
+   ],
+   "observed_count": 0
+  },
+  "ha": {
+   "code": "ha",
+   "dimension": "area",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "ha",
+   "aliases": [
+    "ha"
+   ],
+   "observed_count": 141
+  },
+  "sqm": {
+   "code": "sqm",
+   "dimension": "area",
+   "scale_to_base": 0.0001,
+   "currency": null,
+   "base_unit": "ha",
+   "aliases": [
+    "sqm",
+    "m2",
+    "m²"
+   ],
+   "observed_count": 34
+  },
+  "mcm": {
+   "code": "mcm",
+   "dimension": "volume_gas",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "mcm",
+   "aliases": [
+    "million_m3",
+    "triệu m3",
+    "triệu m³"
+   ],
+   "observed_count": 510
+  },
+  "bcm": {
+   "code": "bcm",
+   "dimension": "volume_gas",
+   "scale_to_base": 1000.0,
+   "currency": null,
+   "base_unit": "mcm",
+   "aliases": [
+    "billion_m3",
+    "tỷ m3",
+    "tỷ m³"
+   ],
+   "observed_count": 36
+  },
+  "mcm/d": {
+   "code": "mcm/d",
+   "dimension": "flow_gas",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "mcm/d",
+   "aliases": [
+    "triệu m3/ngày",
+    "triệu m³/ngày"
+   ],
+   "observed_count": 230
+  },
+  "boe/d": {
+   "code": "boe/d",
+   "dimension": "flow_oil",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "boe/d",
+   "aliases": [
+    "boe/day",
+    "boe/d"
+   ],
+   "observed_count": 132
+  },
+  "ML": {
+   "code": "ML",
+   "dimension": "volume",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "ML",
+   "aliases": [
+    "triệu lít"
+   ],
+   "observed_count": 27
+  },
+  "pax_mn": {
+   "code": "pax_mn",
+   "dimension": "count",
+   "scale_to_base": 1000000.0,
+   "currency": null,
+   "base_unit": "pax",
+   "aliases": [
+    "triệu lượt khách",
+    "triệu lượt"
+   ],
+   "observed_count": 207
+  },
+  "count": {
+   "code": "count",
+   "dimension": "count",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "count",
+   "aliases": [
+    "rigs",
+    "tàu",
+    "tàu bay",
+    "chuyến",
+    "con",
+    "trạm",
+    "cửa hàng",
+    "nhà thuốc",
+    "người",
+    "lượt",
+    "projects",
+    "dây chuyền",
+    "văn bản",
+    "lượt xe"
+   ],
+   "observed_count": 3101
+  },
+  "subscribers_mn": {
+   "code": "subscribers_mn",
+   "dimension": "count",
+   "scale_to_base": 1000000.0,
+   "currency": null,
+   "base_unit": "subscribers",
+   "aliases": [
+    "triệu thuê bao"
+   ],
+   "observed_count": 0
+  },
+  "index": {
+   "code": "index",
+   "dimension": "index",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "index",
+   "aliases": [
+    "points",
+    "điểm",
+    "index"
+   ],
+   "observed_count": 0
+  },
+  "VND/share": {
+   "code": "VND/share",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "VND",
+   "base_unit": "VND/share",
+   "aliases": [
+    "đồng/cp",
+    "VND/cp"
+   ],
+   "observed_count": 0
+  },
+  "year": {
+   "code": "year",
+   "dimension": "time",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "year",
+   "aliases": [
+    "năm"
+   ],
+   "observed_count": 0
+  },
+  "rig-days": {
+   "code": "rig-days",
+   "dimension": "time_count",
+   "scale_to_base": 1,
+   "currency": null,
+   "base_unit": "rig-days",
+   "aliases": [
+    "rig-days"
+   ],
+   "observed_count": 122
+  },
+  "rig-years": {
+   "code": "rig-years",
+   "dimension": "time_count",
+   "scale_to_base": 365,
+   "currency": null,
+   "base_unit": "rig-days",
+   "aliases": [
+    "rig-years"
+   ],
+   "observed_count": 680
+  },
+  "USD/day": {
+   "code": "USD/day",
+   "dimension": "price",
+   "scale_to_base": 1,
+   "currency": "USD",
+   "base_unit": "USD/day",
+   "aliases": [
+    "USD/day",
+    "USD/ngày"
+   ],
+   "observed_count": 22
+  },
+  "kUSD/day": {
+   "code": "kUSD/day",
+   "dimension": "price",
+   "scale_to_base": 1000.0,
+   "currency": "USD",
+   "base_unit": "USD/day",
+   "aliases": [
+    "nghìn USD/ngày"
+   ],
+   "observed_count": 0
+  },
+  "Mt/yr": {
+   "code": "Mt/yr",
+   "dimension": "capacity",
+   "scale_to_base": 1000000.0,
+   "currency": null,
+   "base_unit": "t/yr",
+   "aliases": [
+    "triệu tấn/năm"
+   ],
+   "observed_count": 20
+  },
+  "MtCO2": {
+   "code": "MtCO2",
+   "dimension": "emissions",
+   "scale_to_base": 1000000.0,
+   "currency": null,
+   "base_unit": "tCO2",
+   "aliases": [
+    "triệu tấn CO2"
+   ],
+   "observed_count": 0
+  }
+ },
+ "alias_index": {
+  "%": "pct",
+  "pct": "pct",
+  "percent": "pct",
+  "% lượng": "pct",
+  "pp": "pp",
+  "điểm %": "pp",
+  "percentage point": "pp",
+  "ratio": "ratio",
+  "lần": "ratio",
+  "x": "ratio",
+  "tỷ đồng": "VND_bn",
+  "tỷ VND": "VND_bn",
+  "tỷ": "VND_bn",
+  "VND bn": "VND_bn",
+  "nghìn tỷ đồng": "VND_tn",
+  "nghìn tỷ VND": "VND_tn",
+  "triệu đồng": "VND_mn",
+  "triệu VND": "VND_mn",
+  "triệu USD": "USD_mn",
+  "musd": "USD_mn",
+  "USD mn": "USD_mn",
+  "million USD": "USD_mn",
+  "tỷ USD": "USD_bn",
+  "USD bn": "USD_bn",
+  "billion USD": "USD_bn",
+  "USD": "USD",
+  "tấn": "t",
+  "t": "t",
+  "tonne": "t",
+  "nghìn tấn": "kt",
+  "kt": "kt",
+  "kilotonne": "kt",
+  "triệu tấn": "Mt",
+  "Mt": "Mt",
+  "USD/t": "USD/t",
+  "USD/tấn": "USD/t",
+  "usd/t": "USD/t",
+  "$/t": "USD/t",
+  "CNY/tấn": "CNY/t",
+  "CNY/t": "CNY/t",
+  "VND/kg": "VND/kg",
+  "đ/kg": "VND/kg",
+  "đồng/kg": "VND/kg",
+  "nghìn VND/kg": "kVND/kg",
+  "nghìn đồng/kg": "kVND/kg",
+  "USD/kg": "USD/kg",
+  "USD/thùng": "USD/bbl",
+  "USD/bbl": "USD/bbl",
+  "$/bbl": "USD/bbl",
+  "USD/MMBtu": "USD/MMBtu",
+  "$/MMBtu": "USD/MMBtu",
+  "USD/MWh": "USD/MWh",
+  "UScent/kWh": "USc/kWh",
+  "US cent/kWh": "USc/kWh",
+  "MW": "MW",
+  "GW": "GW",
+  "GWh": "GWh",
+  "triệu kWh": "GWh",
+  "tỷ kWh": "TWh",
+  "TWh": "TWh",
+  "MVA": "MVA",
+  "km": "km",
+  "ha": "ha",
+  "sqm": "sqm",
+  "m2": "sqm",
+  "m²": "sqm",
+  "million_m3": "mcm",
+  "triệu m3": "mcm",
+  "triệu m³": "mcm",
+  "billion_m3": "bcm",
+  "tỷ m3": "bcm",
+  "tỷ m³": "bcm",
+  "triệu m3/ngày": "mcm/d",
+  "triệu m³/ngày": "mcm/d",
+  "boe/day": "boe/d",
+  "boe/d": "boe/d",
+  "triệu lít": "ML",
+  "triệu lượt khách": "pax_mn",
+  "triệu lượt": "pax_mn",
+  "rigs": "count",
+  "tàu": "count",
+  "tàu bay": "count",
+  "chuyến": "count",
+  "con": "count",
+  "trạm": "count",
+  "cửa hàng": "count",
+  "nhà thuốc": "count",
+  "người": "count",
+  "lượt": "count",
+  "projects": "count",
+  "dây chuyền": "count",
+  "văn bản": "count",
+  "lượt xe": "count",
+  "triệu thuê bao": "subscribers_mn",
+  "points": "index",
+  "điểm": "index",
+  "index": "index",
+  "đồng/cp": "VND/share",
+  "VND/cp": "VND/share",
+  "năm": "year",
+  "rig-days": "rig-days",
+  "rig-years": "rig-years",
+  "USD/day": "USD/day",
+  "USD/ngày": "USD/day",
+  "nghìn USD/ngày": "kUSD/day",
+  "triệu tấn/năm": "Mt/yr",
+  "triệu tấn CO2": "MtCO2"
+ },
+ "unmapped_observed_units": {
+  "Chiếc": 1536,
+  "xe": 1341,
+  "VND/m3": 784,
+  "USD_per_t": 402,
+  "contracts": 230,
+  "m³/tấn": 205,
+  "USD_per_kg": 198,
+  "USD/dmt": 166,
+  "triệu m³/tấn": 132,
+  "chiếc": 122,
+  "USD/Mscf": 66,
+  "MMscf": 66,
+  "VND/viên": 40,
+  "căn": 31,
+  "USD/sqm/lease_term": 27,
+  "USD_per_bbl": 22,
+  "USD_per_mmbtu": 22,
+  "USD_per_m3": 22,
+  "VND/lít": 21,
+  "USD/sqm/month": 19,
+  "t_per_ha": 18,
+  "date": 13,
+  "dự án": 13,
+  "chuyến khứ hồi/tuần": 12,
+  "chuyến/tuần": 12,
+  "lượt/ngày": 12,
+  "Xe": 10,
+  "deals": 10,
+  "Mt/year": 9,
+  "count": 9,
+  "trung tâm": 9,
+  "m3": 8,
+  "billion m3": 8,
+  "million m3": 7,
+  "airlines": 6,
+  "round trips/week": 6,
+  "nghìn m³": 6,
+  "nghìn m³/tấn": 6,
+  "triệu Sm3": 6,
+  "ca": 6,
+  "VND/sqm/lease_term": 5,
+  "household": 4,
+  "index_points": 4,
+  "routes": 4,
+  "m³": 3,
+  "VND/sqm/month": 3,
+  "farm": 2,
+  "enterprise": 2,
+  "cooperative": 2,
+  "triệu m3 khí/ngày đêm": 2,
+  "million Sm3/day": 2,
+  "Sm3/t": 2,
+  "VND": 2,
+  "giường/10.000 dân": 2,
+  "% dân số": 2,
+  "MMcf": 1,
+  "usd/mcf": 1,
+  "maud": 1,
+  "million Sm3": 1,
+  "t/hour": 1,
+  "tỷ Sm3": 1,
+  "% kế hoạch năm 75 tỷ đồng": 1,
+  "% kế hoạch năm 72 tỷ đồng": 1,
+  "USD/người/năm": 1,
+  "nghìn tấn/tháng": 1,
+  "triệu VND/tấn": 1
+ },
+ "note": "Aliases are matched exactly. Unmapped units are reported, never guessed; map them here after review."
+}
