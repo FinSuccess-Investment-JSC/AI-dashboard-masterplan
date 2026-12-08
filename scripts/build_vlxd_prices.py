@@ -164,6 +164,8 @@ def discrete(r, why):
 
 
 def why_discrete(r):
+    if 'KHÔNG VÀO CHUỖI: ' in r['note']:  # lý do ghi sẵn khi nhập (công văn cũ bị chép lại, một điểm...)
+        return r['note'].split('KHÔNG VÀO CHUỖI: ', 1)[1]
     if r['doc_id'].startswith('SXD-HaiPhong-T5'):
         return 'bản tháng 5 lặp nguyên kỳ giá tháng 4, không có giá tháng 5'
     if r['vat'] == 'không nêu':
