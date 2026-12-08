@@ -230,7 +230,7 @@ if(cement.length&&document.getElementById('chCement')){
  const rs=cement.slice(-12),ql=r=>r.period?'Q'+r.period.slice(-1)+'/'+r.period.slice(0,4):mon(r.date);
  if(rs.length>=3)barLineChart('chCement',{categories:rs.map(ql),series:[{name:'Xi măng bao PCB40',color:C.grey,kind:'line',values:rs.map(r=>r.value)}],unit:'VND/tấn',digits:0,height:260,zeroBase:false});
  fillTable('tbl-cement',['Quý','VND/tấn (trung vị)','Khoảng giá','Số nhà sản xuất'],rs.slice().reverse().map(r=>[ql(r),nf(r.value,0),nf(r.min,0)+' – '+nf(r.max,0),String(r.n)]));
- sourceLine('chCement',[['Sở Xây dựng Hà Nội · công bố giá VLXD',com.cement_price?.url||null]],ql(cement.at(-1)),'Phụ lục 1, giá chưa VAT; trung vị xi măng bao PCB40 các nhà sản xuất (bỏ hàng rời, loại đa dụng). Lịch sử từ Q3/2026; vẽ chart khi đủ 3 quý.');
+ sourceLine('chCement',[['Sở Xây dựng Hà Nội · công bố giá VLXD',com.cement_price?.url||null]],ql(cement.at(-1)),'Phụ lục 1, giá chưa VAT; trung vị xi măng bao PCB40 các nhà sản xuất (bỏ hàng rời, loại đa dụng). Q1/2026 đọc từ bản công bố đầy đủ quý I; Q2/2026 không có số do website đổi hệ thống; vẽ chart khi đủ 3 quý.');
  if(rs.length<3){const t=document.getElementById('tbl-cement'),d=t.closest('details');document.getElementById('chCement').replaceWith(t.closest('.tablewrap'));d?.remove()}  // under 3 quarters: show the table in place of the chart
 }
 if(Object.keys(sec).length&&document.getElementById('chSectorPb')){

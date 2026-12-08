@@ -12,6 +12,13 @@
 "cement_pcb40": "VND/tấn"
 },
 "files": {
+"2026-Q1": {
+"page": null,
+"pdf": null,
+"doc": "01.01/2026/CBGVL-SXD ngày 26/03/2026 (bản đầy đủ, trang web cũ)",
+"file": "cong-bo-gia-vlxd-quy-i20261-1781229274120966046174.pdf",
+"rows": "data/raw/public/sxd-hanoi/2026-Q1-rows.json"
+},
 "2026-Q3": {
 "page": "https://soxaydung.hanoi.gov.vn/kinh-te-vat-lieu-xay-dung/cong-bo-gia-mot-so-vat-lieu-xay-dung-quy-iii-nam-2026-2661261019081035026.htm",
 "pdf": "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/10/19/1510-phu-luc-1-cong-bo-gia-mot-so-vat-lieu-quy-3-nam-2026-1792372175453787807904.pdf"
@@ -19,6 +26,12 @@
 },
 "series": {
 "cat_vang": {
+"2026-Q1": {
+"value": 650000.0,
+"n": 6,
+"min": 550000.0,
+"max": 700000.0
+},
 "2026-Q3": {
 "value": 663333.5,
 "n": 4,
@@ -27,6 +40,12 @@
 }
 },
 "da_1x2": {
+"2026-Q1": {
+"value": 625000.0,
+"n": 4,
+"min": 580000.0,
+"max": 650000.0
+},
 "2026-Q3": {
 "value": 675000.0,
 "n": 3,
@@ -35,6 +54,12 @@
 }
 },
 "cement_pcb40": {
+"2026-Q1": {
+"value": 1400000.0,
+"n": 8,
+"min": 1064815.0,
+"max": 1760000.0
+},
 "2026-Q3": {
 "value": 1450000.0,
 "n": 6,
