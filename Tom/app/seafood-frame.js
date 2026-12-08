@@ -47,6 +47,7 @@ function latest(src) {
   if (src === '@pe') { const r = SPB().sector_ratio?.by_sector?.['238']?.records; const d = r?.length ? r[r.length - 1][0] : null; return d ? {d, t: dmy(d)} : null; }
   if (src === '@fr') { const docs = SPB().federal_register?.cases?.[PANG ? 'pangasius' : 'shrimp']?.documents || []; const d = docs.map(x => x.date).filter(Boolean).sort().pop(); return d ? {d, t: dmy(d)} : null; }
   if (src === '@legal') { const d = (window.SECTOR_LEGAL?.RECENT || []).map(r => String(r[0]).split('/').reverse().join('-')).filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).sort().pop(); return d ? {d, t: dmy(d)} : null; }
+  if (src === '@fmc') { const r = (window.FMC_MONTHLY?.rows || []).filter(x => Object.keys(x.evidence || {}).length).at(-1); return r ? {d: r.period + '-28', t: 'T' + Number(r.period.slice(5)) + '/' + r.period.slice(0, 4)} : null; }
   if (src === '@fin') { const p = window.SEAFOOD_FIN?.periods?.at(-1); return p ? {d: qEnd(p), t: qShow(p)} : null; }
   if (src === '@cq') { const q = window.COMPANY_QUARTERLY?.quarters?.at(-1); const m = /^Q(\d)\/(\d{4})$/.exec(q || ''); return m ? {d: qEnd(`${m[2]}Q${m[1]}`), t: q} : null; }
   if (src === '@val') { const V = window.COMPANY_VALUATION?.companies || {}, ts = (window.SEAFOOD_FIN?.companies || []).map(c => c.ticker); const d = ts.map(t => V[t]?.date).filter(x => /^\d{4}-\d\d-\d\d$/.test(x || '')).sort().pop(); return d ? {d, t: dmy(d)} : null; }
@@ -158,6 +159,9 @@ const VNMKT = {k: 'vn', t: 'Thị trường Việt Nam', d: 'Kim ngạch xuất 
   Q_FEED,
   {q: 'Giá tôm nguyên liệu theo vùng và cỡ đang tăng hay giảm?', id: 'sf-q-shrimp-in', meta: 'nghìn đ/kg cuối tháng · Cà Mau 50 con/kg (WiData) và Đồng Tháp (VASEP) là hai vùng, hai cỡ khác nhau', take: ['ts-20']},
   ]};
+// Tôm (08/12/2026, người dùng): sub-tab «Sản lượng doanh nghiệp» = bản tin hoạt động tháng của FMC (app/fmc-monthly.js, data/fmc-monthly.js).
+const FIRM = {k: 'fmc', t: 'Sản lượng doanh nghiệp', d: 'FMC (Sao Ta): doanh số tiêu thụ, tôm thành phẩm sản xuất và tiêu thụ, nông sản theo bản tin hoạt động tháng (phạm vi hợp nhất).',
+  asof: [['bản tin FMC', '@fmc']], mount: () => window.FMCMonthlyDashboard?.mount(), items: []};
 // Chính sách (27/11/2026 tab lớn mt4; 28/11/2026 thành sub-tab cuối của Bức tranh ngành): mỗi văn bản/biện pháp một mục thanh con;
 // tóm tắt 3–5 dòng, Mới duyệt, nhãn luật trên chuỗi giá trị do app/sector-legal.js + app/legal-config.js (tab: 'mt2') thêm.
 const POL_AD = PANG
@@ -204,7 +208,7 @@ const TREE = {
       {q: 'Ba biến nào sẽ quyết định kết quả các quý tới?', id: 'sf-q-outlook', take: ['ts-05'], old: 'ts-02'},
     ]},
   ]},
-  mt2: {title: 'Bức tranh ngành', subs: PANG ? [MARKET, CHAIN, POLICY] : [WORLD, VNMKT, POLICY]},
+  mt2: {title: 'Bức tranh ngành', subs: PANG ? [MARKET, CHAIN, POLICY] : [WORLD, VNMKT, ...(window.FMC_MONTHLY ? [FIRM] : []), POLICY]},
   mt14: {title: 'Tài chính ngành', subs: [
     {k: 'sector', t: 'Tài chính ngành', d: `Cộng gộp BCTC hợp nhất quý của rổ ${PANG ? 'cá tra (VHC, ANV, IDI) và ASM' : 'tôm (FMC, CMX, MPC)'}: kết quả, biên, đầu tư, dòng tiền, nợ, hiệu quả vốn.`, asof: [['BCTC', '@fin']], fin: true, items: [
       {q: PANG ? 'Biên gộp cá tra theo rổ mã đang mở rộng hay thu hẹp?' : 'Biên gộp tôm theo rổ mã đang mở rộng hay thu hẹp?', num: '1.7', id: 'sf-q-gm', meta: PANG ? '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp) · loại trùng ASM–IDI' : '% · Σ lãi gộp ÷ Σ doanh thu thuần cùng rổ · BCTC hợp nhất quý (bộ số so sánh doanh nghiệp)', take: ['ts-06']},
@@ -375,7 +379,8 @@ function buildTab(key) {
       p.append(bar);
     }
     if (s.fin) p.append(el('div', 'ts-fin-host'));   // app/seafood-finance.js dựng 1.1–1.6 khi chỗ này hiện (1.7 = biên gộp theo rổ mã)
-    if (s.valuation) p.append(el('div', 'of-body'));  // app/peer-valuation.js (data-auto) gắn 4 chart định giá vào đây
+    if (s.valuation) p.append(el('div', 'of-body'));
+    if (s.mount) { const n = s.mount(); if (n) p.append(n); }   // 08/12/2026: sub-tab do module tự dựng (Sản lượng doanh nghiệp · FMC)  // app/peer-valuation.js (data-auto) gắn 4 chart định giá vào đây
     if (s.inner) buildInner(p, s, OV ? i : i + 1);
     let qn = 0;
     (s.items || []).forEach(it => {
