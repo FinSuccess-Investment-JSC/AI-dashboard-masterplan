@@ -1,0 +1,627 @@
+{
+ "docs": {
+  "an_giang-2026-01": {
+   "bytes": 1749571,
+   "fetched_at": "2026-12-08T17:13:08Z",
+   "pages": 218,
+   "previous_sha256": null,
+   "sha256": "b19605561aa8f9a49f2a7f2d35f4c4b27119e6c9f232beecdd13f9f302863795",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t1_2026.pdf"
+  },
+  "an_giang-2026-02": {
+   "bytes": 1912575,
+   "fetched_at": "2026-12-08T17:13:21Z",
+   "pages": 230,
+   "previous_sha256": null,
+   "sha256": "60b7a768253411c7ad6149e58efa3e3d09ff1665adada950dcdc34dcfa67ced7",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t2_2026.pdf"
+  },
+  "an_giang-2026-03": {
+   "bytes": 1934060,
+   "fetched_at": "2026-12-08T17:13:34Z",
+   "pages": 229,
+   "previous_sha256": null,
+   "sha256": "7fbf49aa750a5e5f70ab6babcd881c01ae63f3cdee8b18e2cb2cd84b5890ad71",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t3_2026.pdf"
+  },
+  "an_giang-2026-04": {
+   "bytes": 1913312,
+   "fetched_at": "2026-12-08T17:13:46Z",
+   "pages": 233,
+   "previous_sha256": null,
+   "sha256": "30276b5ca30aad9ec7de2329e32dd643b25b4b33badaa72846d4e2070bb4d499",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t4_2026.pdf"
+  },
+  "an_giang-2026-05": {
+   "bytes": 1978497,
+   "fetched_at": "2026-12-08T17:13:57Z",
+   "pages": 242,
+   "previous_sha256": null,
+   "sha256": "dd517896d83635d23cccd4960ad8b981d26a925de170569d1bc440946c91ce65",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t5_2026.pdf"
+  },
+  "an_giang-2026-06": {
+   "bytes": 1572672,
+   "fetched_at": "2026-12-08T17:14:09Z",
+   "pages": 127,
+   "previous_sha256": null,
+   "sha256": "4d293aa298ae99a3c0794d90c13d3e29ff2fdffb1d939c5d217e48e2a1b157f1",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t6_2026.pdf"
+  },
+  "an_giang-2026-07": {
+   "bytes": 1766085,
+   "fetched_at": "2026-12-08T17:14:23Z",
+   "pages": 156,
+   "previous_sha256": null,
+   "sha256": "6242387d4c4d7da05397c26a9476215a5e154858f959e7a1c80b7d9a33ac364b",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t7_2026.pdf"
+  },
+  "an_giang-2026-08": {
+   "bytes": 1914152,
+   "fetched_at": "2026-12-08T17:14:42Z",
+   "pages": 181,
+   "previous_sha256": null,
+   "sha256": "88fd2d7149f89db32d408802959fdb225cabcba0bb57924a935a32e1594758c2",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t8_2026.pdf"
+  },
+  "an_giang-2026-09": {
+   "bytes": 2342697,
+   "fetched_at": "2026-12-08T17:14:57Z",
+   "pages": 235,
+   "previous_sha256": null,
+   "sha256": "b653a63a8694bfb2a3a5d7899fb456b2479215d498184bceb7ab19bc04b117c7",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t9_2026.pdf"
+  },
+  "an_giang-2026-10": {
+   "bytes": 2217996,
+   "fetched_at": "2026-12-08T17:15:01Z",
+   "pages": 219,
+   "previous_sha256": null,
+   "sha256": "9f524a8c826fab2375c9fbcf00013db6dc91404dd579d1ce8fde53ab951c74fb",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_an_giang_gia_vlxd_t10_2026.pdf"
+  },
+  "dak_lak-2026-01": {
+   "bytes": 2163495,
+   "fetched_at": "2026-12-08T17:13:03Z",
+   "pages": 459,
+   "previous_sha256": null,
+   "sha256": "29a8c6c0a683366f7b84fe8c3834eede4002088a1fe9ebf4eebd0fddffa477c9",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t1_2026.pdf"
+  },
+  "dak_lak-2026-02": {
+   "bytes": 2028590,
+   "fetched_at": "2026-12-08T17:13:17Z",
+   "pages": 452,
+   "previous_sha256": null,
+   "sha256": "bd4e81a6bb51ec403bcbee55b574f8b3b2c1e60fc78071a74dceda4325d3a6ed",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t2_2026.pdf"
+  },
+  "dak_lak-2026-03": {
+   "bytes": 2222068,
+   "fetched_at": "2026-12-08T17:13:29Z",
+   "pages": 488,
+   "previous_sha256": null,
+   "sha256": "edd4efcd15a954db14a9887de789d93d12bb187666b55e75cf840b4d49e88522",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t3_2026.pdf"
+  },
+  "dak_lak-2026-04": {
+   "bytes": 2412553,
+   "fetched_at": "2026-12-08T17:13:42Z",
+   "pages": 521,
+   "previous_sha256": null,
+   "sha256": "3f3b612a1e2055fffd35f05cbd4bf643e6029f8e6d67c7a94af196886c188f9a",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t4_2026.pdf"
+  },
+  "dak_lak-2026-05": {
+   "bytes": 2905011,
+   "fetched_at": "2026-12-08T17:13:53Z",
+   "pages": 525,
+   "previous_sha256": null,
+   "sha256": "9837bdff4f8306eb680f6e8076d713399a2ca0bdae7967d24a5610f05e5bf22b",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t5_2026.pdf"
+  },
+  "dak_lak-2026-06": {
+   "bytes": 3369261,
+   "fetched_at": "2026-12-08T17:14:06Z",
+   "pages": 607,
+   "previous_sha256": null,
+   "sha256": "a23cfdd3445982a15b77f80cdbcb860402dddc7ff51aaef0afff7e5d2441bc65",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t6_2026.pdf"
+  },
+  "dak_lak-2026-07": {
+   "bytes": 3070437,
+   "fetched_at": "2026-12-08T17:14:20Z",
+   "pages": 744,
+   "previous_sha256": null,
+   "sha256": "93b98e2683fac8cf545a6918332dec107acf480a1c15da062f8526a8a828312d",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t7_2026.pdf"
+  },
+  "dak_lak-2026-08": {
+   "bytes": 4508471,
+   "fetched_at": "2026-12-08T17:14:39Z",
+   "pages": 855,
+   "previous_sha256": null,
+   "sha256": "fb3d921be25f5996f9a92f978db07269fa5307691ce9708bae1564a50e66291f",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t8_2026.pdf"
+  },
+  "dak_lak-2026-09": {
+   "bytes": 4899615,
+   "fetched_at": "2026-12-08T17:14:52Z",
+   "pages": 975,
+   "previous_sha256": null,
+   "sha256": "a755b8c9d45daddae1e2b2a52227df4bef83de94fe5873a4e70c901661934d5d",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_dak_lak_gia_vlxd_t9_2026.pdf"
+  },
+  "hai_phong-2026-01": {
+   "bytes": 2739360,
+   "fetched_at": "2026-12-08T15:01:53Z",
+   "pages": 22,
+   "previous_sha256": null,
+   "sha256": "c7ec6461ed4c8b84092d42b3eae6582d07943ae6f716f0ff1f8744fa2e8acb4f",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t1_2026.pdf"
+  },
+  "hai_phong-2026-02": {
+   "bytes": 6708269,
+   "fetched_at": "2026-12-08T15:01:55Z",
+   "pages": 25,
+   "previous_sha256": null,
+   "sha256": "d280c6c53dc39292933196154f01a5f200cc7534929aad7a0586c28729480759",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t2_2026.pdf"
+  },
+  "hai_phong-2026-03": {
+   "bytes": 153213,
+   "fetched_at": "2026-12-08T15:01:55Z",
+   "pages": 12,
+   "previous_sha256": null,
+   "sha256": "c2c4b045aa9b8c16d96640bfbdd0d474d1a53ce1cc52f2ed88ffa69bd7f87c81",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t3_2026.pdf"
+  },
+  "hai_phong-2026-04": {
+   "bytes": 1253487,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 112,
+   "previous_sha256": null,
+   "sha256": "643970d3794de6eafdbcb38d0522f392f873c126416b143351ccb978b36d3555",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t4_2026.pdf"
+  },
+  "hai_phong-2026-05": {
+   "bytes": 771261,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 135,
+   "previous_sha256": null,
+   "sha256": "0dee0bd710dfeeb598dc6d6c73b86225f929e85b8a69a8c71b69fff83d77d42b",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t5_2026.pdf"
+  },
+  "hai_phong-2026-06": {
+   "bytes": 930366,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 168,
+   "previous_sha256": null,
+   "sha256": "5e3fa0105b76ec582b9aad33049741effb2cbab0f10177408451bc62d18aab03",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t6_2026.pdf"
+  },
+  "hai_phong-2026-07": {
+   "bytes": 1011789,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 212,
+   "previous_sha256": null,
+   "sha256": "8b001fe9c26a53860e307a7232d58a74aa07a7f24bb296e25be987ea37912034",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t7_2026.pdf"
+  },
+  "hai_phong-2026-08": {
+   "bytes": 1030809,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 212,
+   "previous_sha256": null,
+   "sha256": "141b5007cda92f9f067fbbc9dc081e57ca1a73ee1ddcd3090660c92cf2aebefb",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t8_2026.pdf"
+  },
+  "hanoi-2026-Q3": {
+   "bytes": 2414457,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "page_url": "https://soxaydung.hanoi.gov.vn/kinh-te-vat-lieu-xay-dung/cong-bo-gia-mot-so-vat-lieu-xay-dung-quy-iii-nam-2026-2661261019081035026.htm",
+   "pages": 341,
+   "previous_sha256": null,
+   "sha256": "aed48b109538f9dfdd68b64341fa5b46feb874d418e921826afb553f81b3e4f0",
+   "status": "ok",
+   "url": "https://sqhx-hanoi.mediacdn.vn/91579363132710912/2026/10/19/1510-phu-luc-1-cong-bo-gia-mot-so-vat-lieu-quy-3-nam-2026-1792372175453787807904.pdf"
+  },
+  "hung_yen-2026-03": {
+   "bytes": 991617,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 137,
+   "previous_sha256": null,
+   "sha256": "074eb1fbc2b725beef863a67481e0a22499bc2c901fcc6792625d725789f33ff",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t3_2026.pdf"
+  },
+  "hung_yen-2026-04": {
+   "bytes": 1080399,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 153,
+   "previous_sha256": null,
+   "sha256": "711c67d5ca9cc4609268f418b10143463bd0d69bd60eed57de4057a2f0ad405f",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t4_2026.pdf"
+  },
+  "hung_yen-2026-05": {
+   "bytes": 1169116,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 164,
+   "previous_sha256": null,
+   "sha256": "ae9c0999ba33452fd05025e17392a794d6581d346f4402fd66ab646e8813bdba",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t5_2026.pdf"
+  },
+  "hung_yen-2026-06": {
+   "bytes": 1174289,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 168,
+   "previous_sha256": null,
+   "sha256": "5de6a44c9d6538aae588665776867f605a26c7e0950f08ce5fadb657d02e8ba1",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t6_2026.pdf"
+  },
+  "hung_yen-2026-07": {
+   "bytes": 1280358,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 188,
+   "previous_sha256": null,
+   "sha256": "d83a7500a0c2f07940c57a35ab16a3568a263d92bc926281a9392b05e5772339",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t7_2026.pdf"
+  },
+  "hung_yen-2026-08": {
+   "bytes": 1458923,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 220,
+   "previous_sha256": null,
+   "sha256": "62d5c116bdcb54e500242f6b6d653485f28bd611974997b68eca82e6846a3a44",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t8_2026.pdf"
+  },
+  "hung_yen-2026-09": {
+   "bytes": 1499005,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 229,
+   "previous_sha256": null,
+   "sha256": "0caffa4aba0fcfb50d42fe44d2d46cb32aa2ad284a394595a4076cbc66aaef27",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hung_yen_gia_vlxd_t9_2026.pdf"
+  },
+  "khanh_hoa-2026-01": {
+   "bytes": 1321008,
+   "fetched_at": "2026-12-08T17:12:58Z",
+   "pages": 244,
+   "previous_sha256": null,
+   "sha256": "c534963817b1a7b597fc384731092a2c3723f13ec13fda29e458b4d294e18c9c",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t1_2026.pdf"
+  },
+  "khanh_hoa-2026-02": {
+   "bytes": 1346998,
+   "fetched_at": "2026-12-08T17:13:13Z",
+   "pages": 251,
+   "previous_sha256": null,
+   "sha256": "5250b3d3ae9d39ae6da30927e5c8adc15ac8e2b0bb38cea2e3eca3ac0f1f2f13",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t2_2026.pdf"
+  },
+  "khanh_hoa-2026-03": {
+   "bytes": 1409181,
+   "fetched_at": "2026-12-08T17:13:25Z",
+   "pages": 267,
+   "previous_sha256": null,
+   "sha256": "01d07d2232959349807c575a5b14dce0ba565de4a4a74ddc92f600140a2f54c0",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t3_2026.pdf"
+  },
+  "khanh_hoa-2026-04": {
+   "bytes": 1206271,
+   "fetched_at": "2026-12-08T17:13:38Z",
+   "pages": 465,
+   "previous_sha256": null,
+   "sha256": "5694e95ab5f1008fb41712f2f153477383ef1bb1977449f55a5f86697f6488c9",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t4_2026.pdf"
+  },
+  "khanh_hoa-2026-05": {
+   "bytes": 891909,
+   "fetched_at": "2026-12-08T17:13:50Z",
+   "pages": 192,
+   "previous_sha256": null,
+   "sha256": "5ce5b4d1bbbc831d59093848afb73657fa1326d91b0e5c5643e8b29bd388f05f",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t5_2026.pdf"
+  },
+  "khanh_hoa-2026-06": {
+   "bytes": 1120229,
+   "fetched_at": "2026-12-08T17:14:01Z",
+   "pages": 223,
+   "previous_sha256": null,
+   "sha256": "ff6ca223148fa6a697cff13766bf4e29e06427a9cc80f3783b44b81ffe665062",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t6_2026.pdf"
+  },
+  "khanh_hoa-2026-07": {
+   "bytes": 974611,
+   "fetched_at": "2026-12-08T17:14:15Z",
+   "pages": 211,
+   "previous_sha256": null,
+   "sha256": "1f19f29cf47af569dccdfeaac0fc610b7d0b1bfbc4a6b2fe08afcfcb3d136b3e",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t7_2026.pdf"
+  },
+  "khanh_hoa-2026-08": {
+   "bytes": 1074297,
+   "fetched_at": "2026-12-08T17:14:30Z",
+   "pages": 245,
+   "previous_sha256": null,
+   "sha256": "b3d032bd2c81e9791ee0baeff6ee06cafdf34a67b21b70bccfc07d06c424321e",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_khanh_hoa_gia_vlxd_t8_2026.pdf"
+  },
+  "nghean-2025-Q2": {
+   "bytes": 187668,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 14,
+   "previous_sha256": null,
+   "sha256": "d2750d1c319aa48a382e4b19227645243fca81280a79aed92026413e959018e2",
+   "status": "manual",
+   "url": "https://datafiles.nghean.gov.vn/nan-ubnd/2911/quantritintuc20257/5.pdf"
+  },
+  "ninh_binh-2026-01": {
+   "bytes": 2727278,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 323,
+   "previous_sha256": null,
+   "sha256": "fa9d2eb4a3a8312ca71f82c44dd9d41a53bf62132d82f1cac2eb6f05f92db2ea",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t1_2026.pdf"
+  },
+  "ninh_binh-2026-02": {
+   "bytes": 2721845,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 322,
+   "previous_sha256": null,
+   "sha256": "2509214e333cb569a1ad41e3235a981ac019b28b561e75cb081464c669009b94",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t2_2026.pdf"
+  },
+  "ninh_binh-2026-03": {
+   "bytes": 2767524,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 372,
+   "previous_sha256": null,
+   "sha256": "89df1e1bba4644e7af8fecbe857cf43f4664923fc71cb0b363aec36ab1b33e37",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t3_2026.pdf"
+  },
+  "ninh_binh-2026-04": {
+   "bytes": 2942693,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 435,
+   "previous_sha256": null,
+   "sha256": "627e089ec804307972ae3f99c695209325e139ecc20a52b136ab18ad43b01c4e",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t4_2026.pdf"
+  },
+  "ninh_binh-2026-05": {
+   "bytes": 1892792,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 449,
+   "previous_sha256": null,
+   "sha256": "7214ba413ae0c485fa6f900956c9881ea5a88e54a675f65dfe806e48f9f546ff",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t5_2026.pdf"
+  },
+  "ninh_binh-2026-06": {
+   "bytes": 1934090,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 458,
+   "previous_sha256": null,
+   "sha256": "9b97351e7a8f1fcde21c0b3d508aa9a6a3209e4aa6590d1a2ddd97eecc0f385f",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t6_2026.pdf"
+  },
+  "ninh_binh-2026-07": {
+   "bytes": 2595658,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 620,
+   "previous_sha256": null,
+   "sha256": "52f037d8a57962faa71fdfe941f94e0b99d5b020fbb9a4387fc642ead62ffbde",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t7_2026.pdf"
+  },
+  "ninh_binh-2026-08": {
+   "bytes": 2684279,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 640,
+   "previous_sha256": null,
+   "sha256": "13f3ceb029dd1cc67210f84834b934d8768c5b6f5a93ebb05c4b56bd623c5033",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t8_2026.pdf"
+  },
+  "ninh_binh-2026-09": {
+   "bytes": 2787049,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 671,
+   "previous_sha256": null,
+   "sha256": "ca0d585262aa59410d9334988fa32ce57957e71df0b452787a28f1c83b5283f3",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t9_2026.pdf"
+  },
+  "quang_tri-2026-01": {
+   "bytes": 811528,
+   "fetched_at": "2026-12-08T17:12:54Z",
+   "pages": 140,
+   "previous_sha256": null,
+   "sha256": "0dccc14e6a22bf899d64d6adfd2371a6472685f807c1dc4f8b3d43e04ee88d19",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t1_2026.pdf"
+  },
+  "quang_tri-2026-02": {
+   "bytes": 849560,
+   "fetched_at": "2026-12-08T17:13:11Z",
+   "pages": 144,
+   "previous_sha256": null,
+   "sha256": "4b8ccc00bd2ff9c97cc7f9cef87d2d23cfb08c0211f2f3b5d95c9141e0b7727e",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t2_2026.pdf"
+  },
+  "quang_tri-2026-03": {
+   "bytes": 880199,
+   "fetched_at": "2026-12-08T17:13:23Z",
+   "pages": 155,
+   "previous_sha256": null,
+   "sha256": "7cec1620deea6c6e32b13ee2389c607cb02fc2abe74a0b8c7aef5add98937ca9",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t3_2026.pdf"
+  },
+  "quang_tri-2026-04": {
+   "bytes": 874975,
+   "fetched_at": "2026-12-08T17:13:36Z",
+   "pages": 155,
+   "previous_sha256": null,
+   "sha256": "0ecfb2b7ec5af5937d127b916e98c79f7f544bb39c62accf2ecef36fc6e94f47",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t4_2026.pdf"
+  },
+  "quang_tri-2026-05": {
+   "bytes": 912159,
+   "fetched_at": "2026-12-08T17:13:48Z",
+   "pages": 158,
+   "previous_sha256": null,
+   "sha256": "04af2f6ad63f396e4025a0284734eef5bbc62361edbc4648d40f2f2a9f6a94ee",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t5_2026.pdf"
+  },
+  "quang_tri-2026-06": {
+   "bytes": 951861,
+   "fetched_at": "2026-12-08T17:13:59Z",
+   "pages": 163,
+   "previous_sha256": null,
+   "sha256": "55c8609a65d6c96f51385f5c7564884a945d7eeb3d3e65c9739f47d3616fff2f",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t6_2026.pdf"
+  },
+  "quang_tri-2026-07": {
+   "bytes": 967877,
+   "fetched_at": "2026-12-08T17:14:11Z",
+   "pages": 167,
+   "previous_sha256": null,
+   "sha256": "e6e846410cfcf6c7a22605a6b69c4e755ecaa79506c31cc157cad2f339cefc4e",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t7_2026.pdf"
+  },
+  "quang_tri-2026-08": {
+   "bytes": 993134,
+   "fetched_at": "2026-12-08T17:14:25Z",
+   "pages": 169,
+   "previous_sha256": null,
+   "sha256": "e3eba450c5756a3df9c6dcaaba4ed7f513a2cd015a8890839d53bd5780b6587d",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t8_2026.pdf"
+  },
+  "quang_tri-2026-09": {
+   "bytes": 1055197,
+   "fetched_at": "2026-12-08T17:14:44Z",
+   "pages": 183,
+   "previous_sha256": null,
+   "sha256": "5accc9bde1bf87704d87c76f370a25095d56aa7a6a9b34097974697593bffe07",
+   "status": "ok",
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_quang_tri_gia_vlxd_t9_2026.pdf"
+  },
+  "tayninh-2025-07": {
+   "bytes": 1087916,
+   "fetched_at": "2026-12-08T15:00:37Z",
+   "pages": 40,
+   "previous_sha256": null,
+   "sha256": "81070e3f8d35dd93a4150ee58d572063cd6deb25b46164d503cad84194b13d8b",
+   "status": "manual",
+   "url": "https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/PHQD/thang8/26/gia-vlxd-tay-ninh.pdf"
+  }
+ },
+ "last_run": {
+  "at": "2026-12-08T17:15:03Z",
+  "log": [
+   "quang_tri-2026-01: mới (140 trang)",
+   "khanh_hoa-2026-01: mới (244 trang)",
+   "dak_lak-2026-01: mới (459 trang)",
+   "an_giang-2026-01: mới (218 trang)",
+   "quang_tri-2026-02: mới (144 trang)",
+   "khanh_hoa-2026-02: mới (251 trang)",
+   "dak_lak-2026-02: mới (452 trang)",
+   "an_giang-2026-02: mới (230 trang)",
+   "quang_tri-2026-03: mới (155 trang)",
+   "khanh_hoa-2026-03: mới (267 trang)",
+   "dak_lak-2026-03: mới (488 trang)",
+   "an_giang-2026-03: mới (229 trang)",
+   "quang_tri-2026-04: mới (155 trang)",
+   "khanh_hoa-2026-04: mới (465 trang)",
+   "dak_lak-2026-04: mới (521 trang)",
+   "an_giang-2026-04: mới (233 trang)",
+   "quang_tri-2026-05: mới (158 trang)",
+   "khanh_hoa-2026-05: mới (192 trang)",
+   "dak_lak-2026-05: mới (525 trang)",
+   "an_giang-2026-05: mới (242 trang)",
+   "quang_tri-2026-06: mới (163 trang)",
+   "khanh_hoa-2026-06: mới (223 trang)",
+   "dak_lak-2026-06: mới (607 trang)",
+   "an_giang-2026-06: mới (127 trang)",
+   "quang_tri-2026-07: mới (167 trang)",
+   "khanh_hoa-2026-07: mới (211 trang)",
+   "dak_lak-2026-07: mới (744 trang)",
+   "an_giang-2026-07: mới (156 trang)",
+   "quang_tri-2026-08: mới (169 trang)",
+   "khanh_hoa-2026-08: mới (245 trang)",
+   "dak_lak-2026-08: mới (855 trang)",
+   "an_giang-2026-08: mới (181 trang)",
+   "quang_tri-2026-09: mới (183 trang)",
+   "khanh_hoa-2026-09: chưa có (404/lỗi mạng)",
+   "dak_lak-2026-09: mới (975 trang)",
+   "an_giang-2026-09: mới (235 trang)",
+   "quang_tri-2026-10: chưa có (404/lỗi mạng)",
+   "khanh_hoa-2026-10: chưa có (404/lỗi mạng)",
+   "dak_lak-2026-10: chưa có (404/lỗi mạng)",
+   "an_giang-2026-10: mới (219 trang)",
+   "quang_tri-2026-11: chưa có (404/lỗi mạng)",
+   "khanh_hoa-2026-11: chưa có (404/lỗi mạng)",
+   "dak_lak-2026-11: chưa có (404/lỗi mạng)",
+   "an_giang-2026-11: chưa có (404/lỗi mạng)",
+   "quang_tri-2026-12: chưa có (404/lỗi mạng)",
+   "khanh_hoa-2026-12: chưa có (404/lỗi mạng)",
+   "dak_lak-2026-12: chưa có (404/lỗi mạng)",
+   "an_giang-2026-12: chưa có (404/lỗi mạng)"
+  ],
+  "new_pending_rows": 50
+ },
+ "schema": 1
+}

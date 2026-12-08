@@ -18,6 +18,8 @@ data/raw/
 data/raw/*
 !data/raw/evn-reservoirs/
 !data/raw/wi/
+!data/raw/vlxd-prices/
+data/raw/vlxd-prices/files/
 # KCN research workbook: the only rebuild source for data/kcn-market.(json|js)
 !data/raw/kcn/
 # public-source history: CI fetchers run with --recent and merge into these files
@@ -27,6 +29,12 @@ data/raw/*
 !data/raw/ivc-material/
 data/raw/ivc-material/files/
 !data/raw/material-prices/
+# Nhựa đường PLC: số gốc trích từ BCTC/BCTN (nguồn dựng lại data/asphalt-fin.*); PDF không commit, tải lại theo manifest
+!data/raw/asphalt-fin/
+!data/raw/vlxd-trade/
+data/raw/vlxd-trade/.nso-*
+!data/raw/glass-tile-fin/
+data/raw/glass-tile-fin/**/*.pdf
 data/.update.lock
 data/daily.json
 data/.bank-update.lock
@@ -38,3 +46,6 @@ data/raw/wi/.inbox/
 # Hydro Monitor: bản gốc tải về (PDF/HTML, vài GB) chỉ là cache cục bộ
 data/raw/hydro/
 fdp-export/
+# VLXD thương mại (nhựa đường, kính, gạch, soda): nguồn dựng data/vlxd-trade.json
+!data/raw/vlxd-trade/
+data/raw/vlxd-trade/.nso-*
