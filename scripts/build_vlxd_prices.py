@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dựng data/vlxd-domestic-prices.(json|js) - giá nội địa nhựa đường 60/70, kính, gạch ốp lát cho dashboard VLXD.
 
-Đọc:  data/raw/vlxd-prices/observations.csv   (bản ghi gốc đã kiểm ảnh trang; scripts/fetch_vlxd_prices.py chỉ thêm tài liệu
+Đọc:  data/raw/vlxd-prices/observations*.csv  (gộp mọi file, chống trùng record_id; bản ghi gốc đã kiểm ảnh trang; scripts/fetch_vlxd_prices.py chỉ thêm tài liệu
                                                 và dòng chờ duyệt, không tự nhập số)
       data/material-prices.json                (giá nhựa đường bình quân vùng theo quý của Viện KTXD - tái dùng, không tải lại)
 Quy tắc cứng: không nội suy / ffill; ô thiếu = null kèm lý do; mỗi chuỗi là MỘT tổ hợp
@@ -19,7 +19,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OBS = ROOT / 'data/raw/vlxd-prices/observations.csv'
+RAW = ROOT / 'data/raw/vlxd-prices'
+OBS_GLOB = 'observations*.csv'  # observations.csv + các file bổ sung (observations_depots.csv, observations_ninhbinh_hist.csv...)
 MANIFEST = ROOT / 'data/raw/vlxd-prices/manifest.json'
 MATERIAL = ROOT / 'data/material-prices.json'
 OUT_JSON = ROOT / 'data/vlxd-domestic-prices.json'
@@ -55,8 +56,25 @@ def cov(values, start, end, expected_periods, auto, auto_note):
 
 
 def read_obs():
-    with open(OBS, encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+    """Gộp mọi data/raw/vlxd-prices/observations*.csv; cùng record_id + cùng nội dung -> bỏ bản lặp, khác nội dung -> lỗi."""
+    rows, seen = [], {}
+    header = None
+    for path in sorted(RAW.glob(OBS_GLOB)):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            rd = csv.DictReader(f)
+            if header is None:
+                header = rd.fieldnames
+            elif rd.fieldnames != header:
+                raise SystemExit(f'{path.name}: header khác observations.csv')
+            for r in rd:
+                rid = r['record_id']
+                if rid in seen:
+                    if seen[rid][1] != r:
+                        raise SystemExit(f'record_id trùng nhưng khác nội dung: {rid} ({seen[rid][0]} vs {path.name})')
+                    continue
+                seen[rid] = (path.name, r)
+                rows.append(r)
+    return rows
 
 
 def num(x):
@@ -64,10 +82,32 @@ def num(x):
 
 
 def chain_key(r):
-    k = [r['supplier'], r['product'], r['packing'], r['depot'], r['vat'], r['delivery']]
-    if r['brand'] == 'ADCo':  # ADCo không nêu kho: cơ sở giá phụ thuộc đơn vị công bố -> mỗi Sở một chuỗi
-        k.append(r['publisher'])
-    return tuple(k)
+    # đơn vị công bố luôn nằm trong khóa: cùng kho nhưng hai Sở chép công văn khác ngày -> hai chuỗi, không trộn
+    # (ADCo không nêu kho: cơ sở giá phụ thuộc đơn vị công bố)
+    return (r['supplier'], r['product'], r['packing'], r['depot'], r['vat'], r['delivery'], r['publisher'])
+
+
+# id chuỗi mới = <hãng>_<đóng gói>_<kho>_<Sở công bố>; chuỗi cũ giữ id (plc_*_thuong_ly của Sở XD Ninh Bình, adco_hy, adco_hp)
+DEPOT_TAG = {'Thượng Lý': 'thuong_ly', 'Cam Ranh': 'cam_ranh', 'Cửa Lò': 'cua_lo', 'Thọ Quang': 'tho_quang', 'Nhà Bè': 'nha_be',
+             'Trà Nóc': 'tra_noc', 'Gò Dầu': 'go_dau', 'Dung Quất': 'dung_quat', 'Quy Nhơn': 'quy_nhon'}
+PUB_TAG = {'Sở Xây dựng Ninh Bình': 'nb', 'Sở Xây dựng Hưng Yên': 'hy', 'Sở Xây dựng Hải Phòng': 'hp', 'Sở Xây dựng Khánh Hòa': 'kh',
+           'Sở Xây dựng Quảng Trị': 'qt', 'Sở Xây dựng Đắk Lắk': 'dl', 'Sở Xây dựng An Giang': 'ag', 'Sở Xây dựng Gia Lai': 'gl',
+           'Sở Xây dựng Cần Thơ': 'ct', 'Sở Xây dựng Đà Nẵng': 'dn', 'Sở Xây dựng TP. Hồ Chí Minh': 'hcm'}
+BRAND_TAG = {'Petrolimex': 'plc', 'ADCo': 'adco'}
+
+
+def series_id(r):
+    pub = PUB_TAG[r['publisher']]
+    if r['brand'] == 'Petrolimex' and r['depot'].startswith('Thượng Lý') and pub == 'nb':
+        return 'plc_xa_thuong_ly' if r['packing'] == 'xá' else 'plc_phuy_thuong_ly'
+    if r['brand'] == 'ADCo' and pub in ('hy', 'hp'):
+        return f'adco_{pub}'
+    depot = next((v for k, v in DEPOT_TAG.items() if r['depot'].startswith(k)), None)
+    if depot is None:
+        raise SystemExit(f"kho chưa có mã trong DEPOT_TAG: {r['depot']} ({r['record_id']})")
+    brand = BRAND_TAG.get(r['brand']) or re.sub(r'[^a-z0-9]+', '_', r['brand'].lower()).strip('_')
+    pack = {'xá': 'xa', 'phuy': 'phuy'}.get(r['packing'], 'kn')
+    return f'{brand}_{pack}_{depot}_{pub}'
 
 
 def month_value(rows, unit_field):
@@ -124,12 +164,15 @@ def discrete(r, why):
 
 
 def why_discrete(r):
+    if 'KHÔNG VÀO CHUỖI: ' in r['note']:  # lý do ghi sẵn khi nhập (công văn cũ bị chép lại, một điểm...)
+        return r['note'].split('KHÔNG VÀO CHUỖI: ', 1)[1]
     if r['doc_id'].startswith('SXD-HaiPhong-T5'):
         return 'bản tháng 5 lặp nguyên kỳ giá tháng 4, không có giá tháng 5'
     if r['vat'] == 'không nêu':
         return 'thông báo không ghi VAT: không ghép với chuỗi chưa VAT'
     if not r['month']:
-        return 'công bố theo quý, không xác định được tháng/kỳ tham chiếu; mức giá lệch xa các Sở khác cùng kỳ'
+        why = 'công bố theo quý, không xác định được tháng/kỳ tham chiếu'
+        return why + ('; mức giá lệch xa các Sở khác cùng kỳ' if 'Hà Nội' in r['publisher'] else '')
     if r['verification'] == 'text_only':
         return 'một điểm, mới đọc lớp chữ PDF (lớp chữ có thể lệch dòng), chưa kiểm ảnh trang'
     return 'điểm rời rạc, không có chuỗi liên tục cùng tổ hợp'
@@ -177,21 +220,19 @@ def main():
     for r in asphalt:
         if r['use_in_chain'] == 'yes':
             chains[chain_key(r)].append(r)
-    meta = {
-        ('Petrolimex', 'xá'): ('plc_xa_thuong_ly', 'Nhựa đường 60/70 xá - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT',
-                               'Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)'),
-        ('Petrolimex', 'phuy'): ('plc_phuy_thuong_ly', 'Nhựa đường 60/70 phuy - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT',
-                                 'Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang'),
-    }
-    for key, rs in chains.items():
-        brand = rs[0]['brand']
-        if brand == 'Petrolimex':
-            sid, label, note = meta[(brand, rs[0]['packing'])]
+    for key, rs in sorted(chains.items(), key=lambda kv: series_id(kv[1][0])):
+        brand, r0 = rs[0]['brand'], rs[0]
+        sid = series_id(r0)
+        if sid in series_a:
+            raise SystemExit(f'hai tổ hợp khác nhau cùng id chuỗi {sid}')
+        note = 'Tự cập nhật phần tải PDF (fetch_vlxd_prices.py); nhập số cần đọc ảnh trang (lớp chữ lệch dòng)'
+        if sid in ('plc_xa_thuong_ly', 'plc_phuy_thuong_ly'):
+            label = f"Nhựa đường 60/70 {r0['packing']} - Petrolimex (PLC), giá bán tại nhà máy Thượng Lý, chưa VAT"
+        elif brand == 'ADCo' and sid in ('adco_hy', 'adco_hp'):
+            label = f"Nhựa đường 60/70 ADCo - công bố của {r0['publisher']}, chưa VAT"
         else:
-            tag = {'Sở Xây dựng Hưng Yên': 'hy', 'Sở Xây dựng Hải Phòng': 'hp'}[rs[0]['publisher']]
-            sid = f'adco_{tag}'
-            label = f"Nhựa đường 60/70 ADCo - công bố của {rs[0]['publisher']}, chưa VAT"
-            note = 'Tự cập nhật phần tải PDF; nhập số cần đọc ảnh trang'
+            vat = 'chưa VAT' if r0['vat'] == 'chưa' else 'gồm VAT' if r0['vat'] == 'gồm' else f"VAT {r0['vat']}"
+            label = f"Nhựa đường 60/70 {r0['packing']} - {r0['brand']}, kho {r0['depot']}, {vat}, {r0['delivery']} - công bố của {r0['publisher']}"
         extra = {}
         if brand == 'ADCo' and rs[0]['publisher'].endswith('Hưng Yên'):
             extra['note'] = 'Sở XD Hưng Yên công bố VND/tấn có lẻ (bình quân theo ngày trong tháng, cách tính không nêu); đã đổi sang VND/kg. Không nối với chuỗi Hải Phòng.'
@@ -251,7 +292,10 @@ def main():
              'auto_update': 'không dùng: chỉ có nhựa đường Trung Quốc (CNY/tấn) và bê tông nhựa Carboncor; không có 60/70 Việt Nam, kính nổi, gạch ốp lát', 'url': ''}],
         'manifest_docs': {k: {'url': v['url'], 'sha256': v['sha256'], 'pages': v['pages'], 'status': v['status']} for k, v in sorted(manifest['docs'].items())},
         'limitations': [
-            'Chuỗi nhựa đường theo tháng chỉ có từ 2026 (Ninh Bình T1-T9, Hưng Yên T3-T9, Hải Phòng T4-T8): các nguồn tháng 2019-2025 là PDF ảnh scan (Ninh Bình) hoặc web đã mất (Hà Nội); cần OCR để lấp.',
+            'Chuỗi nhựa đường theo tháng chỉ có từ 2026 (bản sao media.vatlieuxaydung.org.vn chỉ có từ 2026): miền Bắc - PLC Thượng Lý (Sở XD Ninh Bình T1-T9), ADCo (Hưng Yên T3-T9, Hải Phòng T4-T8); miền Trung - PLC Cửa Lò và Thọ Quang (Sở XD Quảng Trị T1-T9), PLC Cam Ranh (Sở XD Khánh Hòa T1-T8). Các nguồn tháng 2019-2025 là PDF ảnh scan (Ninh Bình) hoặc web đã mất (Hà Nội); cần OCR để lấp.',
+            'Miền Nam chưa có chuỗi tháng: Sở XD TP.HCM đăng bảng nhựa đường dạng ảnh scan (chỉ T7/2026 đọc được: ADCo-SRC kho Gò Dầu 18.900, M.T.T 18.000); Cần Thơ để trống nhóm nhựa đường (T1/2026); Đồng Nai, Tây Ninh, Vĩnh Long, Đồng Tháp, Cà Mau, Lâm Đồng chỉ có Excel tháng 10/2026 trên bản sao; An Giang (Trường Thắng) chép giá 15.500 của bảng giá 09/6/2025 suốt T1-T8/2026. Không có giá PLC Nhà Bè/Trà Nóc theo tháng (Tây Ninh 07/2025 chỉ là một điểm).',
+            'Đắk Lắk: khối PLC "giao trạm BTN Đắk Lắk" giữ 13.800/15.500 suốt T1-T7/2026 không ghi số/ngày công văn (nghi chép lại giá cũ) - không nhập; khối PLC kho Quy Nhơn chép CV 447 ngày 25/3/2026 trong T4-T8 rồi CV 1409 ngày 01/10/2026 - chỉ để điểm rời. Đà Nẵng và Huế: công bố không có dòng nhựa đường 60/70 (bản sao "sxd_hue t6/2026" thực chất là công bố Quảng Trị T7).',
+            'Quảng Trị tháng 9/2026 có 4 kỳ giá (15/8, 01/9, 15/9, 21/9): giá tháng = kỳ 21/9 (24.200 xá); kỳ 15/9 không có dòng 60/70 phuy. Các Sở chép giá PLC theo công văn có độ trễ khác nhau: không so sánh chênh lệch kho giữa các Sở theo từng tháng mà không xem ngày công văn.',
             'Hải Phòng tháng 1-3/2026 không có bảng nhựa đường trong bản công bố; tháng 5 lặp kỳ tháng 4.',
             'Hà Nội Q3/2026 (PLC/ADCo 24.200 đ/kg) cao hơn 20-30% so với tháng 7-9 của Sở khác: để ở danh sách rời rạc.',
             'IVC chỉ là bình quân vùng theo quý, không cùng định nghĩa với chuỗi PLC/ADCo.',

@@ -35,9 +35,12 @@ OBS = RAW / 'observations.csv'
 PENDING = RAW / 'pending-review.csv'
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129.0 Safari/537.36'
 MIRROR = 'https://media.vatlieuxaydung.org.vn/media/gia-vlxd/{y}/sxd_{p}_gia_vlxd_t{m}_{y}.pdf'
-# Tỉnh đã đọc kỹ cấu trúc bảng nhựa đường (đủ để kiểm ảnh trang). Tỉnh khác cũng có 60/70 (quang_tri, khanh_hoa, dak_lak,
-# thai_nguyen, lang_son, gia_lai, an_giang, dien_bien, bac_ninh, quang_ninh) - chưa đưa vào vì chưa kiểm bố cục từng bảng.
-PROVINCES = ['ninh_binh', 'hung_yen', 'hai_phong']
+# Tỉnh đã đọc kỹ cấu trúc bảng nhựa đường (đủ để kiểm ảnh trang): ninh_binh, hung_yen, hai_phong (Bắc); quang_tri (PLC Cửa Lò +
+# Thọ Quang), khanh_hoa (PLC Cam Ranh), dak_lak (PLC Quy Nhơn), an_giang (Trường Thắng) - Trung/Nam. hcm có trên bản sao nhưng bảng
+# nhựa đường là ảnh scan (chỉ T7/2026 đọc được) nên chỉ tải, không có dòng chờ duyệt. Tỉnh khác có 60/70 nhưng chưa kiểm bố cục:
+# thai_nguyen, lang_son, gia_lai, dien_bien, bac_ninh, quang_ninh. Không có dòng nhựa đường: da_nang, can_tho (nhóm trống), hue
+# (bản "t6" là công bố Quảng Trị T7). Đồng Nai, Tây Ninh... chỉ có Excel tháng 10/2026 ở bài viết theo quý, không theo mẫu URL này.
+PROVINCES = ['ninh_binh', 'hung_yen', 'hai_phong', 'quang_tri', 'khanh_hoa', 'dak_lak', 'an_giang', 'hcm']
 FIRST_YEAR = 2026  # mirror chỉ có từ 2026
 HANOI_BASE = 'https://soxaydung.hanoi.gov.vn'
 HANOI_LIST = HANOI_BASE + '/kinh-te-vat-lieu-xay-dung'
@@ -87,10 +90,11 @@ def load_manifest():
 
 
 def known_doc_ids():
-    if not OBS.exists():
-        return set()
-    with open(OBS, encoding='utf-8-sig', newline='') as f:
-        return {r['doc_id'] for r in csv.DictReader(f)}
+    out = set()
+    for path in sorted(RAW.glob('observations*.csv')):  # observations.csv + file bổ sung (observations_depots.csv...)
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            out |= {r['doc_id'] for r in csv.DictReader(f)}
+    return out
 
 
 def pending_rows(key, url, text, done):
@@ -193,9 +197,10 @@ def main():
     # tài liệu đã nhập vào observations.csv: doc_id kiểu SXD-NinhBinh-T4-2026 -> khóa manifest ninh_binh-2026-04
     done = set()
     for d in known_doc_ids():
-        m = re.match(r'SXD-(NinhBinh|HungYen|HaiPhong)-T(\d+)-(\d{4})$', d)
+        m = re.match(r'SXD-(NinhBinh|HungYen|HaiPhong|QuangTri|KhanhHoa|DakLak|AnGiang|HCM)-T(\d+)-(\d{4})$', d)
         if m:
-            slug = {'NinhBinh': 'ninh_binh', 'HungYen': 'hung_yen', 'HaiPhong': 'hai_phong'}[m.group(1)]
+            slug = {'NinhBinh': 'ninh_binh', 'HungYen': 'hung_yen', 'HaiPhong': 'hai_phong', 'QuangTri': 'quang_tri', 'KhanhHoa': 'khanh_hoa',
+                    'DakLak': 'dak_lak', 'AnGiang': 'an_giang', 'HCM': 'hcm'}[m.group(1)]
             done.add(f'{slug}-{m.group(3)}-{int(m.group(2)):02d}')
         m = re.match(r'SXD-HaNoi-Q(\d)-(\d{4})', d)
         if m:
