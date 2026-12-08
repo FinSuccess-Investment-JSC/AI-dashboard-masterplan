@@ -89,6 +89,11 @@ jobs:
           python scripts/fetch_realestate_backlog.py --sector construction || true
           python scripts/ivc_material_prices.py || true   # 08/12/2026: giá VLXD theo vùng (Viện Kinh tế xây dựng), bản chép của ci_public_feeds.sh
           python scripts/build_material_prices.py || true
+          python scripts/fetch_vlxd_trade.py --only comtrade || true   # 08/12/2026: VLXD › Nhựa đường, bản chép của ci_public_feeds.sh
+          python scripts/fetch_vlxd_trade.py --only mirror || true
+          python scripts/build_vlxd_trade.py || true
+          python scripts/build_asphalt_fin.py || true
+          python scripts/build_vlxd_prices.py || true
           if [ "$(date -u +%u)" = "1" ] && [ "${{ github.event.schedule }}" = '30 0 * * *' ]; then python scripts/fetch_dav_tenders.py --page-size 5000 || true; fi
           python scripts/build_pharma_extra.py || true
           python scripts/build_sector_public.py
@@ -96,6 +101,7 @@ jobs:
           python scripts/build_oil_public.py || true
           python scripts/build_oil_output.py || true
           python scripts/build_plastic_prices.py || true
+          python scripts/build_xd_asphalt_dash.py || true   # 08/12/2026: gói dữ liệu tab VLXD › Nhựa đường (sau SHFE, Brent của build_plastic_prices, CNY)
           python scripts/fetch_hog_prices.py || true
           python scripts/fetch_pinksheet.py || true
           python scripts/build_livestock_public.py || true
