@@ -40,8 +40,14 @@ def parse_archive(raw: bytes, year: int):
             short = int(row['M_Money_Positions_Short_All'].strip())
             if min(long, short) < 0 or max(long, short) > 10_000_000:
                 raise ValueError('CFTC managed-money position invalid')
-            rows.append({'date': date.isoformat(), 'long': long, 'short': short,
-                         'net_thousands': round((long - short) / 1000, 3)})
+            row_out = {'date': date.isoformat(), 'long': long, 'short': short,
+                       'net_thousands': round((long - short) / 1000, 3)}
+            # 08/12/2026: thêm open interest và managed-money spreading (cùng báo cáo futures-only); trường cũ giữ nguyên.
+            for key, field in (('oi', 'Open_Interest_All'), ('spread', 'M_Money_Positions_Spread_All')):
+                value = (row.get(field) or '').strip()
+                if value.isdigit():
+                    row_out[key] = int(value)
+            rows.append(row_out)
         minimum = 1 if year == dt.date.today().year else 20
         if len(rows) < minimum or len({row['date'] for row in rows}) != len(rows):
             raise ValueError('CFTC WTI history incomplete or duplicated')
