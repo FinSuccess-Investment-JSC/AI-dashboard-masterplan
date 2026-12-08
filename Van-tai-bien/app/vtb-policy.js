@@ -101,16 +101,16 @@ const CH = {
   },
   // Thời hạn ưu đãi: thanh từ ngày bắt đầu tới ngày hết; không có ngày hết thì kéo tới mép phải, có mũi tên. Vạch đỏ = ngày dữ liệu.
   gantt(v, W) {
-    const small = W < 560, fs = small ? 11 : 12, l = 8, r = 14, rh = small ? 46 : 44, t = 22, H = t + v.rows.length * rh + 8;
+    const small = W < 560, fs = small ? 11 : 12, l = 8, r = 14, pr = r, /* pr: lề phải; r bị che bởi tham số dòng bên dưới */ rh = small ? 46 : 44, t = 22, H = t + v.rows.length * rh + 8;
     const T = s => Date.parse(s + 'T00:00:00Z'), t0 = T(v.from), t1 = T(v.to), x = s => l + (W - l - r) * (T(s) - t0) / (t1 - t0);
     let g = '';
     for (let yr = +v.from.slice(0, 4); yr <= +v.to.slice(0, 4); yr++) { const xx = x(`${yr}-01-01`); g += `<line x1="${xx}" x2="${xx}" y1="${t - 4}" y2="${H - 4}" class="gl"/><text x="${xx + 3}" y="${t - 8}" class="ax">${yr}</text>`; }
     const now = x(P.as_of);
     const body = v.rows.map((r, i) => {
-      const yy = t + i * rh, xs = x(r.start), xe = r.end ? x(r.end) : W - r, live = !r.end || r.end >= P.as_of, c = r.color;
+      const yy = t + i * rh, xs = x(r.start), xe = r.end ? x(r.end) : W - pr, live = !r.end || r.end >= P.as_of, c = r.color;
       const head = r.end ? '' : `<path d="M${xe - 1} ${yy + 22}l-8 -6v12z" fill="${c}"/>`;
       const endTxt = r.end ? `đến ${dmy(r.end)}` : 'không thời hạn';
-      const lab = `${r.label} · ${endTxt}`, lx = Math.min(xs, W - r - tw(lab, fs));
+      const lab = `${r.label} · ${endTxt}`, lx = Math.min(xs, W - pr - tw(lab, fs));
       return `<g><title>${esc(r.label)}: ${dmy(r.start)} → ${r.end ? dmy(r.end) : 'chưa có ngày hết hạn'} · ${esc(r.note || '')}</title><text x="${Math.max(l, lx).toFixed(1)}" y="${yy + 10}" class="lb">${esc(lab)}</text><rect x="${xs.toFixed(1)}" y="${yy + 16}" width="${Math.max(4, xe - xs - (r.end ? 0 : 8)).toFixed(1)}" height="12" rx="4" fill="${c}" opacity="${live ? 1 : .45}"/>${head}</g>`;
     }).join('');
     return `<svg class="vp-svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(v.title)}" style="--fs:${fs}px">${g}${body}<line x1="${now}" x2="${now}" y1="${t - 4}" y2="${H - 4}" stroke="#d1583f" stroke-width="2" stroke-dasharray="4 3"><title>${dmy(P.as_of)}</title></line></svg>`;

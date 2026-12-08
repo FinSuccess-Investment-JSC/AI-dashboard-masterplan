@@ -142,8 +142,9 @@ window.__smoke = (() => {
     await new Promise(r => setTimeout(r, 400)); window.scrollTo(0, 0); await new Promise(r => setTimeout(r, 150));
   };
   const tabs = () => {
-    const top = [...document.querySelectorAll('.majortabbtn')].filter(vis);
-    return top.map((b, i) => { b.setAttribute('data-smoke-top', String(i)); return {i, label: (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), key: b.getAttribute('data-tab') || ''}; });
+    let top = [...document.querySelectorAll('.majortabbtn')].filter(vis); let hid = false;
+    if (!top.length) { top = [...document.querySelectorAll('.majortabbtn')]; hid = top.length > 0; }
+    return top.map((b, i) => { b.setAttribute('data-smoke-top', String(i)); return {hidden_btn: hid, i, label: (b.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60), key: b.getAttribute('data-tab') || ''}; });
   };
   const subtabs = () => {
     const pane = activePane(); const out = [];
@@ -192,9 +193,11 @@ def classify(c):
 RAF = "()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))"
 
 
-def click_by_attr(page, attr, val):
+def click_by_attr(page, attr, val, js_only=False):
     sel = f'[{attr}="{val}"]'
     try:
+        if js_only:
+            raise RuntimeError("js click")
         page.locator(sel).click(timeout=3000)
     except Exception:
         page.evaluate("s=>document.querySelector(s).click()", sel)
@@ -241,7 +244,7 @@ def test_route(factory, base, route, folder, version, args, budget):
             try:
                 if t["i"] is not None:
                     t0 = time.perf_counter()
-                    click_by_attr(page, "data-smoke-top", t["i"])
+                    click_by_attr(page, "data-smoke-top", t["i"], t.get("hidden_btn", False))
                     page.evaluate(RAF)
                     trec["switch_ms"] = round((time.perf_counter() - t0) * 1000)
                     page.wait_for_timeout(250)

@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:26:32+00:00",
+ "updated_at": "2026-12-08T17:43:37+00:00",
  "tasks": [
   {
    "task_id": "P0-inventory",
@@ -34,7 +34,7 @@
    "tab_id": null,
    "description": "Real-browser smoke + chart integrity baseline over every route and tab",
    "priority": "P0",
-   "status": "RUNNING",
+   "status": "COMPLETED",
    "dependencies": [],
    "acceptance_criteria": [
     "every route opened in Chromium",
@@ -46,13 +46,13 @@
     "scripts/platform/browser_smoke.py",
     "data-platform/browser/"
    ],
-   "checkpoint": null,
+   "checkpoint": "31/31 routes, 113 tabs, 639 sub-tab states, 4245 cards: 0 JS exceptions; shipping SVG NaN fixed (COR-0005); open: realestate bds-03 blank canvas, sugar-vc and plastic nh-30 empty SVG, Bank/Chung-khoan/Bao-hiem are iframe embeds (not inspected)",
    "completed_batches": [],
    "remaining_batches": [],
-   "last_commit": "2f70fabfd",
+   "last_commit": "e85aaf490",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:02:48+00:00"
+   "updated_at": "2026-12-08T17:43:36+00:00"
   },
   {
    "task_id": "P0-dq-engine",
