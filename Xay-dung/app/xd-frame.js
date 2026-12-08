@@ -467,8 +467,10 @@ function heatPanel(num) {
 function marketPane(p) {
   // 26/11/2026 (người dùng): bỏ mục "Nguồn cầu nào đang có dữ liệu?" (danh sách dẫn link).
   // 28/11/2026: ô số GDP (giá hiện hành), tín dụng — GDP giá so sánh đổi năm gốc từ 2026 nên không so cùng kỳ; vốn đầu tư công ở Thi công hạ tầng (nguồn việc của nhà thầu hạ tầng), ô số ở đó.
+  // 08/12/2026 (người dùng): bỏ bảng nhiệt "Chuỗi số nào đang tăng, chuỗi nào giảm so cùng kỳ?". Giữ thẻ .fsv-heat ẩn trong pane
+  // để sector-visuals.js thấy đã có bảng và không dựng lại thẻ trôi khi bấm tab.
+  const heat = document.querySelector('#pane-mt2 .fsv-heat'); if (heat) { heat.hidden = true; p.append(heat); }
   p.append(kpiTiles([kGdp(), kCred()]) || '',
-    heatPanel('1.1') || '',
     panel('activity', '1.2', 'Hoạt động xây dựng đang tăng nhanh hay chậm lại?', take('xd-31')),
     panel('credit', '1.3', 'Tín dụng cho ngành xây dựng tăng bao nhiêu?', take('xd-30')));
 }
