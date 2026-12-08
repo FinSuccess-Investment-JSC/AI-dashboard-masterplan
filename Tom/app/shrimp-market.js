@@ -114,12 +114,29 @@ function table(c, head, rows) {
 /* (e) ts-72 Kim ngạch xuất khẩu tôm Việt Nam theo tháng, so cùng tháng các năm. */
 {const c = card('ts-72'), V = B.vn_monthly;
  if (c && V?.total?.length) {
-  const tot = Object.fromEntries(V.total.map(r => [r[0], r[1]])), years = [...new Set(V.total.map(r => r[0].slice(0, 4)))].sort().slice(-3);
+  // 08/12/2026: cột 4 = data_status. Số đọc từ biểu đồ (chart_digitized) và sơ bộ (preliminary) vẽ nhạt hơn, ghi trong tooltip và ghi chú.
+  const tot = Object.fromEntries(V.total.map(r => [r[0], r[1]])), st = Object.fromEntries(V.total.map(r => [r[0], r[3] || 'reported']));
+  const years = [...new Set(V.total.map(r => r[0].slice(0, 4)))].sort().slice(-3);
   const col = {[years[0]]: '#c8cde6', [years[1]]: LIGHT, [years[2]]: NAVY};
-  draw('vnx', c.querySelector('.shm-cv'), {type: 'bar', data: {labels: Array.from({length: 12}, (_, i) => 'T' + String(i + 1).padStart(2, '0')),
-   datasets: years.map(y => ({label: y, data: Array.from({length: 12}, (_, i) => { const v = tot[`${y}-${String(i + 1).padStart(2, '0')}`]; return v != null ? v / 1e6 : null; }), backgroundColor: col[y], borderRadius: 2}))},
-   options: {scales: {x: xAxis(), y: axis('triệu USD')}}});
-  table(c, ['Tháng', ...years.map(y => y + ' (triệu USD)')], Array.from({length: 12}, (_, i) => ['T' + (i + 1), ...years.map(y => nf(tot[`${y}-${String(i + 1).padStart(2, '0')}`] / 1e6, 1))]));
+  const ST = {chart_digitized: 'đọc từ biểu đồ của nguồn', preliminary: 'số sơ bộ', calculated: 'tính từ hai số lũy kế VASEP', reported_rounded: 'số công bố đã làm tròn'};
+  const soft = st => st === 'chart_digitized' || st === 'preliminary';
+  const key = (y, i) => `${y}-${String(i + 1).padStart(2, '0')}`;
+  const ds = years.map(y => ({label: y, data: Array.from({length: 12}, (_, i) => { const v = tot[key(y, i)]; return v != null ? v / 1e6 : null; }),
+   backgroundColor: Array.from({length: 12}, (_, i) => soft(st[key(y, i)]) ? col[y] + '80' : col[y]),
+   borderColor: Array.from({length: 12}, (_, i) => soft(st[key(y, i)]) ? col[y] : 'transparent'),
+   borderWidth: Array.from({length: 12}, (_, i) => soft(st[key(y, i)]) ? 1.5 : 0), borderDash: [3, 2], borderRadius: 2}));
+  draw('vnx', c.querySelector('.shm-cv'), {type: 'bar', data: {labels: Array.from({length: 12}, (_, i) => 'T' + String(i + 1).padStart(2, '0')), datasets: ds},
+   options: {scales: {x: xAxis(), y: axis('triệu USD')}, plugins: {tooltip: {callbacks: {
+    label: x => `${x.dataset.label}: ${nf(x.raw, 1)} triệu USD` + (ST[st[key(x.dataset.label, x.dataIndex)]] ? ` (${ST[st[key(x.dataset.label, x.dataIndex)]]})` : '')}}}}});
+  const fmt = m => 'T' + Number(m.slice(5)) + '/' + m.slice(2, 4);
+  const lst = k => V.total.filter(r => r[3] === k && years.includes(r[0].slice(0, 4))).map(r => fmt(r[0]));
+  const dg = lst('chart_digitized'), pr = lst('preliminary');
+  if ((dg.length || pr.length) && !c.querySelector('.shm-st-note')) {
+   const parts = [dg.length && `${dg.join(', ')} đọc từ biểu đồ của nguồn (sai số vài triệu USD)`, pr.length && `${pr.join(', ')} là số sơ bộ`].filter(Boolean);
+   const n = make('div', 'pg-note shm-st-note', 'Cột nhạt viền đứt: ' + parts.join('; ') + '.'); n.style.cssText = 'font-size:11.5px;color:#5b6478;margin:6px 0 0';
+   c.querySelector('.shm-cv')?.after(n);
+  }
+  table(c, ['Tháng', ...years.map(y => y + ' (triệu USD)')], Array.from({length: 12}, (_, i) => ['T' + (i + 1), ...years.map(y => { const v = tot[key(y, i)]; return v == null ? '—' : nf(v / 1e6, 1) + (soft(st[key(y, i)]) ? (st[key(y, i)] === 'preliminary' ? ' (sơ bộ)' : ' (đọc biểu đồ)') : ''); })]));
   src(c, V.source || 'VASEP');
  } else drop('ts-72');}
 

@@ -153,10 +153,11 @@ def main(fetch=False):
             if 'nconsistent' in (r.get('note') or ''):
                 continue
             pick[r['period']] = r
-        rows = [[m, pick[m]['value_usd'], pick[m].get('yoy_pct')] for m in sorted(pick)]
+        # 08/12/2026: cột 4 = data_status (reported, calculated, reported_rounded, chart_digitized, preliminary) để biểu đồ tách số đọc từ biểu đồ/sơ bộ.
+        rows = [[m, pick[m]['value_usd'], pick[m].get('yoy_pct'), pick[m].get('data_status')] for m in sorted(pick)]
         out['blocks']['vn_monthly'] = {'source': 'VASEP', 'total': rows,
-                                       'refs': {m: pick[m]['source_url'] for m in sorted(pick)}}
-        xc['VN'] = {'labels': {'total': 'Tôm (mọi sản phẩm)'}, 'parts': {'total': [[m, v, None] for m, v, _ in rows]},
+                                       'refs': {m: pick[m]['source_url'] for m in sorted(pick) if pick[m].get('source_url')}}
+        xc['VN'] = {'labels': {'total': 'Tôm (mọi sản phẩm)'}, 'parts': {'total': [[m, v, None] for m, v, *_ in rows]},
                     'source': 'VASEP', 'note': 'Việt Nam: kim ngạch tôm theo tháng (VASEP); VASEP không công bố sản lượng tháng.'}
     out['blocks']['export_by_country'] = xc
 
