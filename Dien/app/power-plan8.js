@@ -83,10 +83,12 @@ function modelOf(list, o = {}) {
   return {key: o.key, categories: cats, unit: o.unit || list[0]?.unit || '', digits: o.digits ?? (list.some(s => cats.some(y => fin(s.values[y]) && Math.abs(s.values[y]) < 100)) ? 1 : 0), stackable: !!o.stack, zeroBase: true, aria: o.aria || '',
     series: list.map((s, i) => ({name: o.name ? o.name(s) : s.label, color: o.color ? o.color(s, i) : colorOf(s.key, i), values: cats.map(y => fin(s.values?.[y]) ? s.values[y] : null)}))};
 }
-const srcChips = (srcs, extra = '') => srcs.length || extra ? `<div class="p8-src">Nguồn: ${srcs.map(s => { const id = (String(s).match(/(Bảng|Hình) \d+\.\d+/) || [])[0]; return id ? `<button type="button" class="p8-ref" data-ref="${esc(id)}" title="Mở bảng gốc">${esc(s)}</button>` : esc(s); }).join(' · ')}${extra}</div>` : '';
+// 08/12/2026 (người dùng): nguồn chỉ ghi gọn "QHĐ VIII điều chỉnh"; khối chart có sẵn dòng .pw-src nên power-chart-source.js không chép thêm.
+const SRC_TEXT = 'Nguồn: QHĐ VIII điều chỉnh';
+const srcChips = () => '';
 const seg = (name, opts, cur, label) => `<div class="pp-seg p8-seg" role="group" aria-label="${esc(label || name)}">${opts.map(([v, t]) => `<button type="button" data-${name}="${esc(v)}" aria-pressed="${String(String(v) === String(cur))}">${esc(t)}</button>`).join('')}</div>`;
 const sel = (name, opts, cur, label) => `<label class="p8-sel"><span>${esc(label)}</span><select data-${name}>${opts.map(([v, t]) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
-const block = (id, title, sub, body) => `<section class="viz-block p8-block" data-blk="${id}"><div class="chart-title">${esc(title)}</div>${sub ? `<div class="chart-sub">${sub}</div>` : ''}${body}</section>`;
+const block = (id, title, sub, body) => `<section class="viz-block p8-block" data-blk="${id}"><div class="chart-title">${esc(title)}</div>${sub ? `<div class="chart-sub">${sub}</div>` : ''}${body}<div class="pw-src">${SRC_TEXT}</div></section>`;
 
 /* ---------- mốc dự án (một lane theo phương án đang xem) ---------- */
 function ms(s) {
@@ -211,7 +213,7 @@ VIEW.overview = (pane, st, ctx) => {
   st.year = years.includes(st.year) ? st.year : (years.includes('2030') ? '2030' : years[0]);
   const K = P8.kpis || [];
   pane.innerHTML = `<div class="p8-row-ctl">${seg('year', years.map(y => [y, y]), st.year, 'Mốc năm')}</div><div class="p8-kpis"></div>
-    ${block('ov-mix', 'Cơ cấu công suất nguồn theo mốc', `MW · kịch bản ${esc(MAIN)} · bấm nhóm nguồn bên dưới để xem chi tiết`, `<p class="p8-ins" data-ins></p><div class="p8-chart" data-ch></div><div class="p8-groups"></div><p class="p8-note" data-note></p><div data-src></div>`)}`;
+    ${block('ov-mix', 'Cơ cấu công suất nguồn theo mốc', `MW · kịch bản ${esc(MAIN)} · bấm nhóm nguồn bên dưới để xem chi tiết`, `<p class="p8-ins" data-ins></p><div class="p8-chart" data-ch></div><div class="p8-groups"></div><div data-src></div>`)}`;
   const draw = () => {
     pane.querySelectorAll('[data-year]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.year === st.year)));
     pane.querySelector('.p8-kpis').innerHTML = K.map(k => { const s = SER.find(x => x.id === k.series), v = s?.values?.[st.year];
@@ -225,8 +227,7 @@ VIEW.overview = (pane, st, ctx) => {
     if (big && nx) { const g = top.map(s => [s, (s.values[nx] ?? NaN) - (s.values[st.year] ?? NaN)]).filter(([, d]) => fin(d)).sort((a, c) => c[1] - a[1])[0]; if (g) ins += `; đến ${nx}, ${g[0].label.toLowerCase()} tăng thêm nhiều nhất, ${nf(g[1] / 1000, 1)} GW`; }
     b.querySelector('[data-ins]').textContent = ins ? ins + '.' : '';
     b.querySelector('.p8-groups').innerHTML = top.map(s => `<button type="button" class="p8-chip" data-drill="${esc(s.key)}"><i style="background:${colorOf(s.key)}"></i>${esc(s.label)}</button>`).join('');
-    b.querySelector('[data-note]').textContent = P8.notes?.capacity_total || '';
-    b.querySelector('[data-src]').innerHTML = srcChips(srcOf(cap), ' · <button type="button" class="p8-link" data-go="supply">So công suất với sản lượng →</button>');
+    b.querySelector('[data-src]').innerHTML = '<button type="button" class="p8-link" data-go="supply">So công suất với sản lượng →</button>';
   };
   pane.addEventListener('click', e => {
     const y = e.target.closest('[data-year]'); if (y) { st.year = y.dataset.year; draw(); return; }
@@ -248,7 +249,7 @@ VIEW.demand = (pane, st) => {
   const nl = bySer({topic: 'demand_new'}), reg = bySer({topic: 'region'}), asm = bySer({topic: 'assumption'}), act = bySer({kind: 'actual', topic: t => /demand|context|actual/.test(t || '')}).concat(dm0.filter(s => !dm.includes(s)));
   pane.innerHTML = `${block('dm-scen', 'Nhu cầu theo ba kịch bản', 'theo năm công bố · không nội suy giữa các mốc', `<div class="p8-row-ctl">${seg('dmetric', metrics.map(([k, t]) => [k, t]), st.dmetric, 'Chỉ tiêu')}</div><p class="p8-ins" data-ins="1"></p><div class="p8-chart" data-ch="1"></div><div data-src="1"></div>`)}
     ${sect.length ? block('dm-sect', 'Nhóm nào kéo nhu cầu tăng?', 'điện thương phẩm theo thành phần', `<div class="p8-row-ctl">${seg('dscen', sScen.map(s => [s, s]), st.dscen, 'Kịch bản')}<span class="p8-gap" data-pair></span></div><p class="p8-ins" data-ins="2"></p><div class="p8-two"><div class="p8-chart" data-ch="2"></div><div class="p8-chart" data-ch="3"></div></div><div data-src="2"></div>`) : ''}
-    ${nl.length ? block('dm-new', 'Phụ tải mới', 'trung tâm dữ liệu, giao thông điện, hydro xanh/PtX theo cách phân cấp của hồ sơ', `<div class="p8-chart" data-ch="4"></div><p class="p8-note">${esc([...new Set(nl.map(s => s.note).filter(Boolean))].join(' '))}</p><div data-src="4"></div>`) : ''}
+    ${nl.length ? block('dm-new', 'Phụ tải mới', 'trung tâm dữ liệu, giao thông điện, hydro xanh/PtX theo cách phân cấp của hồ sơ', `<div class="p8-chart" data-ch="4"></div><div data-src="4"></div>`) : ''}
     ${reg.length ? block('dm-reg', 'Nhu cầu tập trung ở đâu?', 'theo vùng / tỉnh', `<div class="p8-row-ctl" data-regctl></div><p class="p8-ins" data-ins="5"></p><div class="p8-chart" data-ch="5"></div><div data-src="5"></div>`) : ''}
     <details class="research-fold p8-fold"><summary>Giả thiết và số thực hiện (${asm.length + act.length} chuỗi)</summary><div class="research-detail">${seriesTable(asm.concat(act))}</div></details>`;
   const draw = () => {
@@ -295,7 +296,7 @@ VIEW.demand = (pane, st) => {
 function seriesTable(list) {
   if (!list.length) return '<p class="p8-meta">Hồ sơ không công bố số cho nhóm này.</p>';
   const ys = yearsOf(list).slice(0, 14);
-  return `<div class="tablewrap p8-tw"><table class="pp-table p8-table"><thead><tr><th>Chỉ tiêu</th><th>Đơn vị</th><th>Kịch bản / phạm vi</th>${ys.map(y => `<th>${esc(y)}</th>`).join('')}<th>Nguồn</th></tr></thead><tbody>${list.map(s => `<tr><td>${esc(s.label)}${s.kind === 'actual' ? ' <small class="p8-act">thực hiện</small>' : s.kind === 'estimate' ? ' <small class="p8-act">ước</small>' : ''}</td><td>${esc(s.unit || '')}</td><td>${esc([s.scenario, s.region !== 'Toàn quốc' ? s.region : ''].filter(Boolean).join(' · '))}</td>${ys.map(y => `<td class="num">${cell(s.values?.[y])}</td>`).join('')}<td>${srcChips([s.src].filter(Boolean)).replace('<div class="p8-src">Nguồn: ', '<div class="p8-src">')}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tablewrap p8-tw"><table class="pp-table p8-table"><thead><tr><th>Chỉ tiêu</th><th>Đơn vị</th><th>Kịch bản / phạm vi</th>${ys.map(y => `<th>${esc(y)}</th>`).join('')}<th>Nguồn</th></tr></thead><tbody>${list.map(s => `<tr><td>${esc(s.label)}${s.kind === 'actual' ? ' <small class="p8-act">thực hiện</small>' : s.kind === 'estimate' ? ' <small class="p8-act">ước</small>' : ''}</td><td>${esc(s.unit || '')}</td><td>${esc([s.scenario, s.region !== 'Toàn quốc' ? s.region : ''].filter(Boolean).join(' · '))}</td>${ys.map(y => `<td class="num">${cell(s.values?.[y])}</td>`).join('')}<td>${esc(s.src || '')}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* C. Nguồn điện */
@@ -307,7 +308,7 @@ VIEW.supply = (pane, st) => {
   pane.innerHTML = `<div class="p8-row-ctl">${sel('scen', scs.map(s => [s, s + (s === MAIN ? ' (kịch bản chính)' : '')]), st.scen, 'Kịch bản')}<span data-drillctl></span></div>
     <p class="p8-ins" data-ins></p>
     <div class="p8-two">${block('sp-cap', 'Công suất đặt', '', '<div class="p8-chart" data-ch="cap"></div><div data-src="cap"></div>')}${block('sp-gen', 'Điện năng sản xuất', '', '<div class="p8-chart" data-ch="gen"></div><div data-src="gen"></div>')}</div>
-    <p class="p8-note" data-note></p>
+    
     <div class="p8-acc">${TOPICS.map(t => `<details class="research-fold p8-fold" data-topic="${esc(t.topic)}"><summary>${esc(t.label)}</summary><div class="research-detail"></div></details>`).join('')}</div>`;
   const draw = () => {
     const C = capSer(st.scen), G = genSer(st.scen), gs0 = grouped(C.length ? C : G).filter(g => members(C.length ? C : G, g.key).length > 1 || members(G, g.key).length > 1);
@@ -324,7 +325,6 @@ VIEW.supply = (pane, st) => {
     const y = yearsOf(c).includes('2030') ? '2030' : yearsOf(c)[0], cs = c.map(s => [s, s.values[y]]).filter(([, v]) => fin(v)).sort((a, b) => b[1] - a[1]), gs = g.map(s => [s, s.values[y]]).filter(([, v]) => fin(v) && v > 0).sort((a, b) => b[1] - a[1]);
     const ct = cs.reduce((t, [, v]) => t + v, 0), gt = gs.reduce((t, [, v]) => t + v, 0);
     pane.querySelector('[data-ins]').textContent = cs[0] && gs[0] ? `Năm ${y} (${st.scen}): ${cs[0][0].label.toLowerCase()} chiếm nhiều công suất nhất (${nf(cs[0][1] / ct * 100, 0)}%), còn ${gs[0][0].label.toLowerCase()} tạo nhiều điện năng nhất (${nf(gs[0][1] / gt * 100, 0)}%).` : '';
-    pane.querySelector('[data-note]').textContent = P8.notes?.supply || '';
   };
   pane.addEventListener('change', e => { if (e.target.matches('[data-scen]')) { st.scen = e.target.value; draw(); } else if (e.target.matches('[data-drill]')) { st.drill = e.target.value; draw(); } });
   pane.addEventListener('toggle', e => { const d = e.target; if (!d.matches?.('details[data-topic]') || !d.open || d.dataset.done) return; d.dataset.done = 1; topicBlock(d.querySelector('.research-detail'), d.dataset.topic); }, true);
@@ -333,7 +333,7 @@ VIEW.supply = (pane, st) => {
 // Một chủ đề phụ (Tmax, phát thải, chi phí…): chart theo kịch bản/khóa + bảng chuỗi.
 function topicBlock(host, topic) {
   const L = bySer({topic}), units = [...new Set(L.map(s => s.unit || ''))];
-  host.innerHTML = units.map((u, i) => `<div class="p8-sub"><div class="chart-sub">${esc(u || 'không đơn vị')}</div><div class="p8-chart" data-tc="${i}"></div></div>`).join('') + `<details class="p8-raw"><summary>Bảng số (${L.length} chuỗi)</summary>${seriesTable(L)}</details>${srcChips(srcOf(L))}`;
+  host.innerHTML = units.map((u, i) => `<div class="p8-sub"><div class="chart-sub">${esc(u || 'không đơn vị')}</div><div class="p8-chart" data-tc="${i}"></div></div>`).join('') + `<details class="p8-raw"><summary>Bảng số (${L.length} chuỗi)</summary>${seriesTable(L)}</details><div class="p8-src">${SRC_TEXT}</div>`;
   units.forEach((u, i) => { const S = L.filter(s => (s.unit || '') === u).slice(0, 14), multiScen = new Set(S.map(s => s.scenario)).size > 1, multiKey = new Set(S.map(s => s.label)).size > 1;
     const ys = yearsOf(S), kind = ys.length > 2 && ys.every(y => /^\d{4}$/.test(y)) ? 'line' : 'bar';
     chart(host.querySelector(`[data-tc="${i}"]`), modelOf(S, {key: `p8-t-${topic}-${i}`, name: s => [multiKey ? s.label : '', multiScen ? s.scenario : ''].filter(Boolean).join(' · ') || s.label, aria: topic}), kind); });
@@ -459,7 +459,7 @@ VIEW.capex = (pane) => {
   if (em.length) { const S = em.filter(s => s.scenario).slice(0, 8); chart(pane.querySelector('[data-ch=em]'), modelOf(S.length ? S : em.slice(0, 8), {key: 'p8-em', name: s => [s.label, s.scenario].filter(Boolean).join(' · '), aria: 'Phát thải'}), 'line'); pane.querySelector('[data-src=em]').innerHTML = srcChips(srcOf(em)); }
   if (land.length) { chart(pane.querySelector('[data-ch=land]'), modelOf(land.slice(0, 10), {key: 'p8-land', aria: 'Sử dụng đất'}), yearsOf(land).length > 1 ? 'stack' : 'bar'); pane.querySelector('[data-src=land]').innerHTML = srcChips(srcOf(land)); }
 };
-const sectionHtml = s => `<details class="research-fold p8-fold p8-secd"><summary><span class="p8-sid">${esc(s.id)}</span> ${esc(s.title)}${s.tag ? ` <span class="p8-tag">${esc(s.tag)}</span>` : ''}</summary><div class="research-detail"><ul>${(s.summary || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="p8-src">Nguồn: ${esc(P8.doc.version)}, mục ${esc(s.id)}, tr. ${esc(s.page || '—')}</div></div></details>`;
+const sectionHtml = s => `<details class="research-fold p8-fold p8-secd"><summary><span class="p8-sid">${esc(s.id)}</span> ${esc(s.title)}${s.tag ? ` <span class="p8-tag">${esc(s.tag)}</span>` : ''}</summary><div class="research-detail"><ul>${(s.summary || []).map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="p8-src">${SRC_TEXT}, mục ${esc(s.id)}</div></div></details>`;
 
 /* G. Dữ liệu hồ sơ */
 VIEW.data = (pane, st) => {
@@ -501,7 +501,7 @@ function openDoc() {
   dlg.innerHTML = `<div class="pp-dlg-head"><div><div class="pp-badges"><span class="pp-badge st-Draft">${esc(D.status)}</span></div><h3 id="p8-dlg-t">Giải thích &amp; căn cứ</h3><div style="font-size:12px;color:#64748B">${esc(D.version)} · ${esc(D.date_label)}</div></div><button type="button" class="pp-close" aria-label="Đóng">×</button></div>
     <div class="pp-dlg-body">
       <section><h4>Hồ sơ</h4><dl class="pp-kv"><dt>Tài liệu</dt><dd>${esc(D.name)}</dd><dt>Đơn vị lập</dt><dd>${esc(D.author)}</dd><dt>Phiên bản</dt><dd>${esc(D.version)} · ${esc(D.date_label)} <small style="color:#64748B">(${esc(D.date_note)})</small></dd><dt>Trạng thái</dt><dd>${esc(D.status)}. Văn bản pháp lý đang hiệu lực: ${esc(D.baseline.label)}.</dd><dt>Kịch bản chính</dt><dd>${esc(D.scenario_text)}</dd><dt>Quy mô</dt><dd>${esc(D.pages)} trang · ${I.filter(i => i.kind === 'table').length} bảng · ${I.filter(i => i.kind === 'figure').length} hình</dd></dl></section>
-      <section><h4>Cách đọc số</h4><ul style="margin:0;padding-left:18px"><li>Mọi số lấy từ bảng/hình của hồ sơ, ghi bảng và trang dưới từng chart; bấm tên bảng để mở bảng gốc.</li><li>Không nội suy giữa các mốc, không gộp kịch bản có giả thiết khác nhau, ô trống giữ trống (không thay bằng 0).</li><li>Mốc “từ năm X, do mô hình chọn”: dự án là ứng viên, mô hình tối ưu chi phí có thể đưa vào từ năm X hoặc muộn hơn — không phải năm vận hành đã cam kết.</li><li>Công suất đặt trong kết quả mô hình là phương án tính toán của dự thảo, khác chỉ tiêu pháp lý đã phê duyệt.</li><li>Tình trạng dự án là ghi nhận tại ngày hồ sơ; mốc vận hành là giả thiết tính toán.</li></ul></section>
+      <section><h4>Cách đọc số</h4><ul style="margin:0;padding-left:18px"><li>Mọi số lấy từ bảng/hình của hồ sơ; bảng, trang và bảng gốc tra ở tab Dữ liệu hồ sơ.</li><li>Không nội suy giữa các mốc, không gộp kịch bản có giả thiết khác nhau, ô trống giữ trống (không thay bằng 0).</li><li>Mốc “từ năm X, do mô hình chọn”: dự án là ứng viên, mô hình tối ưu chi phí có thể đưa vào từ năm X hoặc muộn hơn — không phải năm vận hành đã cam kết.</li><li>Công suất đặt trong kết quả mô hình là phương án tính toán của dự thảo, khác chỉ tiêu pháp lý đã phê duyệt.</li><li>Tình trạng dự án là ghi nhận tại ngày hồ sơ; mốc vận hành là giả thiết tính toán.</li></ul></section>
       <section><h4>Độ phủ</h4><p style="margin:0">Bảng: ${n('table', i => ['extracted', 'partial'].includes(i.status))}/${n('table', () => true)} đã nạp số · Hình: ${n('figure', i => i.status === 'data')} có số, ${n('figure', i => i.status === 'referenced')} tham chiếu trang · ${(P8.projects || []).length} dự án nguồn · ${((P8.grid || {}).works || []).length} công trình lưới.</p></section>
       ${(P8.gaps || []).length ? `<section><h4>Chưa đọc được / thiếu căn cứ</h4><details><summary>${P8.gaps.length} mục</summary><ul style="padding-left:18px">${P8.gaps.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details></section>` : ''}
       ${(P8.checks || []).length ? `<section><h4>Đối chiếu đã làm</h4><details><summary>${P8.checks.length} phép kiểm</summary><ul style="padding-left:18px">${P8.checks.map(g => `<li>${esc(g)}</li>`).join('')}</ul></details></section>` : ''}
