@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dựng data/vlxd-domestic-prices.(json|js) - giá nội địa nhựa đường 60/70, kính, gạch ốp lát cho dashboard VLXD.
 
-Đọc:  data/raw/vlxd-prices/observations.csv   (bản ghi gốc đã kiểm ảnh trang; scripts/fetch_vlxd_prices.py chỉ thêm tài liệu
+Đọc:  data/raw/vlxd-prices/observations*.csv  (gộp mọi file, chống trùng record_id; bản ghi gốc đã kiểm ảnh trang; scripts/fetch_vlxd_prices.py chỉ thêm tài liệu
                                                 và dòng chờ duyệt, không tự nhập số)
       data/material-prices.json                (giá nhựa đường bình quân vùng theo quý của Viện KTXD - tái dùng, không tải lại)
 Quy tắc cứng: không nội suy / ffill; ô thiếu = null kèm lý do; mỗi chuỗi là MỘT tổ hợp
@@ -19,7 +19,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OBS = ROOT / 'data/raw/vlxd-prices/observations.csv'
+RAW = ROOT / 'data/raw/vlxd-prices'
+OBS_GLOB = 'observations*.csv'  # observations.csv + các file bổ sung (observations_depots.csv, observations_ninhbinh_hist.csv...)
 MANIFEST = ROOT / 'data/raw/vlxd-prices/manifest.json'
 MATERIAL = ROOT / 'data/material-prices.json'
 OUT_JSON = ROOT / 'data/vlxd-domestic-prices.json'
@@ -55,8 +56,25 @@ def cov(values, start, end, expected_periods, auto, auto_note):
 
 
 def read_obs():
-    with open(OBS, encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+    """Gộp mọi data/raw/vlxd-prices/observations*.csv; cùng record_id + cùng nội dung -> bỏ bản lặp, khác nội dung -> lỗi."""
+    rows, seen = [], {}
+    header = None
+    for path in sorted(RAW.glob(OBS_GLOB)):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            rd = csv.DictReader(f)
+            if header is None:
+                header = rd.fieldnames
+            elif rd.fieldnames != header:
+                raise SystemExit(f'{path.name}: header khác observations.csv')
+            for r in rd:
+                rid = r['record_id']
+                if rid in seen:
+                    if seen[rid][1] != r:
+                        raise SystemExit(f'record_id trùng nhưng khác nội dung: {rid} ({seen[rid][0]} vs {path.name})')
+                    continue
+                seen[rid] = (path.name, r)
+                rows.append(r)
+    return rows
 
 
 def num(x):

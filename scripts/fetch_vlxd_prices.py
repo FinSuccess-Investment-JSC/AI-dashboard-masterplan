@@ -87,10 +87,11 @@ def load_manifest():
 
 
 def known_doc_ids():
-    if not OBS.exists():
-        return set()
-    with open(OBS, encoding='utf-8-sig', newline='') as f:
-        return {r['doc_id'] for r in csv.DictReader(f)}
+    out = set()
+    for path in sorted(RAW.glob('observations*.csv')):  # observations.csv + file bổ sung (observations_depots.csv...)
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            out |= {r['doc_id'] for r in csv.DictReader(f)}
+    return out
 
 
 def pending_rows(key, url, text, done):

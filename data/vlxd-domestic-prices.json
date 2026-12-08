@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "built_at": "2026-12-08T15:01:46Z",
+ "built_at": "2026-12-08T16:51:03Z",
  "as_of": {
   "latest_month_with_data": "2026-09",
   "coverage_window": {
@@ -691,7 +691,7 @@
   },
   "discrete": [
    {
-    "record_id": "haiphong-t5-(cột -adco",
+    "record_id": "haiphong-t5-cot0104-1004-adco",
     "period_label": "(cột ghi 01/4-10/4)",
     "month": "2026-05",
     "effective_date": null,
@@ -717,7 +717,7 @@
     "note": "Bản \"CBG VLXD T5-2026\" lặp nguyên hai cột kỳ 01/4-10/4 và 11/4-30/4 của tháng 4, không có giá tháng 5 -> không dùng làm giá tháng 5 (loại khỏi chuỗi)."
    },
    {
-    "record_id": "haiphong-t5-(cột -adco",
+    "record_id": "haiphong-t5-cot1104-3004-adco",
     "period_label": "(cột ghi 11/4-30/4)",
     "month": "2026-05",
     "effective_date": null,
@@ -1488,6 +1488,24 @@
   }
  ],
  "manifest_docs": {
+  "hai_phong-2026-01": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t1_2026.pdf",
+   "sha256": "c7ec6461ed4c8b84092d42b3eae6582d07943ae6f716f0ff1f8744fa2e8acb4f",
+   "pages": 22,
+   "status": "ok"
+  },
+  "hai_phong-2026-02": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t2_2026.pdf",
+   "sha256": "d280c6c53dc39292933196154f01a5f200cc7534929aad7a0586c28729480759",
+   "pages": 25,
+   "status": "ok"
+  },
+  "hai_phong-2026-03": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t3_2026.pdf",
+   "sha256": "c2c4b045aa9b8c16d96640bfbdd0d474d1a53ce1cc52f2ed88ffa69bd7f87c81",
+   "pages": 12,
+   "status": "ok"
+  },
   "hai_phong-2026-04": {
    "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_hai_phong_gia_vlxd_t4_2026.pdf",
    "sha256": "643970d3794de6eafdbcb38d0522f392f873c126416b143351ccb978b36d3555",
