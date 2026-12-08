@@ -196,39 +196,47 @@ function gantt(card) {
 }
 
 /* ---------- 02 Tỷ lệ công suất ---------- */
-const COL = {firm: '#2E2A7A', opt: '#D9D3F2', maint: '#C9A64A', none: '#C8CCD6'};
+const COL = {firm: '#2E2A7A', opt: '#D9D3F2', idle: '#C98A8A', maint: '#C9A64A', none: '#C8CCD6'};
+const KS = ['firm', 'opt', 'idle', 'maint', 'none'];
+// 08/12/2026 (prompt 1.7): coverage = ngày giàn có hợp đồng đã xác nhận ÷ TỔNG ngày giàn trong phạm vi (không trừ bảo dưỡng); theo quý hoặc tháng;
+// kỳ đã qua tô nền: đó là lịch theo hợp đồng, không phải utilization thực tế.
 function coverageCard(card) {
-  const S = {g: 'all', m: 'days'}, ctl = el('div', 'pg-cc');
+  const S = {g: 'all', m: 'days', per: 'q'}, ctl = el('div', 'pg-cc');
   const gSeg = seg([['all', 'Tất cả'], ['owned_ju', 'Giàn tự nâng'], ['owned_tad', 'Giàn TAD'], ['hired', 'Thuê ngoài']], S.g, v => { S.g = v; draw(); });
+  const pSeg = seg([['q', 'Quý'], ['m', 'Tháng']], S.per, v => { S.per = v; draw(); });
   const mSeg = seg([['days', 'Số ngày giàn'], ['rigs', 'Số giàn quy đổi'], ['pct', 'Tỷ lệ đã ký']], S.m, v => { S.m = v; draw(); });
-  ctl.append(gSeg, mSeg); const sub = el('div', 'chart-sub'), box = el('div', 'ct-canvas'); box.style.cssText = 'position:relative;height:320px'; box.innerHTML = '<canvas id="pvdCoverage" role="img" aria-label="Tỷ lệ công suất đã có hợp đồng theo quý"></canvas>';
+  ctl.append(pSeg, gSeg, mSeg); const sub = el('div', 'chart-sub'), box = el('div', 'ct-canvas'); box.style.cssText = 'position:relative;height:320px'; box.innerHTML = '<canvas id="pvdCoverage" role="img" aria-label="Tỷ lệ công suất đã có hợp đồng theo quý hoặc tháng"></canvas>';
   const note = el('div', 'pg-note'), lg = el('div', 'pg-leg');
   card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: 'Nguồn: PSI cập nhật PVD; Update (VNDirect); BSC Analyst Meeting; PVD giải trình BCTC; Offshore Engineer'}));
-  const Q = P.coverage;
-  const label = q => `Q${q.slice(5)}/${q.slice(2, 4)}`;
-  const NAMES = {firm: 'Hợp đồng chắc chắn', opt: 'Quyền chọn, kỳ vọng', maint: 'Bảo dưỡng, tái khởi động', none: 'Chưa xác định công việc'};
-  const chart = new Chart($('canvas', card), {type: 'bar', data: {labels: Q.all.map(r => label(r.q)), datasets: ['firm', 'opt', 'maint', 'none'].map(k => ({label: NAMES[k], data: [], backgroundColor: COL[k], borderColor: k === 'opt' ? '#8576D0' : COL[k], borderWidth: k === 'opt' ? 1.2 : 0, borderDash: k === 'opt' ? [4, 3] : [], stack: 's', borderRadius: 0, categoryPercentage: .82}))},
-    options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, animation: {duration: 250}, plugins: {legend: {display: false}, tooltip: {callbacks: {
-      title: items => { const r = rows()[items[0].dataIndex]; return `${label(r.q)} · ${r.days} ngày`; },
-      label: c => { const r = rows()[c.dataIndex]; const k = ['firm', 'opt', 'maint', 'none'][c.datasetIndex]; if (S.m === 'pct') return c.datasetIndex === 0 ? ` Đã ký: ${nf(r.coverage, 1)}% (khoảng ${nf(r.coverage_low, 1)}–${nf(r.coverage_high, 1)}%)` : null;
+  const label = q => q.includes('Q') ? `Q${q.slice(5)}/${q.slice(2, 4)}` : `${q.slice(5)}/${q.slice(2, 4)}`;
+  const NAMES = {firm: 'Hợp đồng đã ký', opt: 'Quyền chọn, kỳ vọng', idle: 'Không có việc (đã xác nhận)', maint: 'Bảo dưỡng, tái khởi động', none: 'Chưa xác định'};
+  const rows = () => (S.per === 'm' && P.coverage_m ? P.coverage_m : P.coverage)[S.g];
+  const chart = new Chart($('canvas', card), {type: 'bar', data: {labels: [], datasets: KS.map(k => ({label: NAMES[k], data: [], backgroundColor: COL[k], borderColor: k === 'opt' ? '#8576D0' : COL[k], borderWidth: k === 'opt' ? 1.2 : 0, borderDash: k === 'opt' ? [4, 3] : [], stack: 's', borderRadius: 0, categoryPercentage: .82}))},
+    options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, animation: false, plugins: {legend: {display: false}, tooltip: {filter: i => i.parsed.y != null && (S.m === 'pct' || i.parsed.y > 0), callbacks: {
+      title: items => { const r = rows()[items[0].dataIndex]; return `${label(r.q)} · ${r.days} ngày${r.state === 'past' ? ' · kỳ đã qua (lịch hợp đồng, không phải utilization thực tế)' : r.state === 'current' ? ' · kỳ hiện tại' : ''}`; },
+      label: c => { const r = rows()[c.dataIndex]; const k = KS[c.datasetIndex]; if (S.m === 'pct') return c.datasetIndex === 0 ? ` Đã ký: ${nf(r.coverage, 1)}% (khoảng ${nf(r.coverage_low, 1)}–${nf(r.coverage_high, 1)}%)` : null;
         return ` ${NAMES[k]}: ${S.m === 'days' ? nf(r[k]) + ' ngày giàn' : nf(r[k] / r.days, 1) + ' giàn bình quân'}`; },
-      footer: items => { const r = rows()[items[0].dataIndex]; return [`Khả dụng: ${S.m === 'days' ? nf(r.avail) + ' ngày giàn' : nf(r.avail / r.days, 1) + ' giàn'} (đã trừ bảo dưỡng)`, `Tỷ lệ đã ký ${nf(r.coverage, 1)}% (khoảng ${nf(r.coverage_low, 1)}–${nf(r.coverage_high, 1)}%)`]; }}}},
+      footer: items => { const r = rows()[items[0].dataIndex]; return [`Tổng: ${S.m === 'days' ? nf(r.fleet) + ' ngày giàn' : nf(r.fleet / r.days, 1) + ' giàn'} trong phạm vi`, `Tỷ lệ đã ký ${nf(r.coverage, 1)}% tổng ngày giàn (khoảng ${nf(r.coverage_low, 1)}–${nf(r.coverage_high, 1)}%)`, r.coverage_ex_maint != null && r.maint ? `Nếu trừ ngày bảo dưỡng khỏi mẫu số: ${nf(r.coverage_ex_maint, 1)}%` : ''].filter(Boolean); }}}},
       scales: {x: {stacked: true, grid: {display: false}, ticks: {color: '#6B7392', font: {size: 11.5}, maxRotation: 0, autoSkip: true, maxTicksLimit: 20}},
         y: {stacked: true, beginAtZero: true, grid: {color: '#EEF0F6'}, ticks: {color: '#6B7392', font: {size: 12}}, title: {display: true, text: '', color: '#6B7392', font: {size: 12, weight: 600}}}}},
-    plugins: [{id: 'pgWhisker', afterDatasetsDraw(ch) { if (S.m !== 'pct') return; const {ctx, scales: {y}} = ch, meta = ch.getDatasetMeta(0), rs = rows(); ctx.save(); ctx.strokeStyle = '#1c2340'; ctx.lineWidth = 1.4;
+    plugins: [{id: 'pgPast', beforeDatasetsDraw(ch) { const rs = rows(), n = rs.filter(r => r.state === 'past').length; if (!n) return; const {ctx, chartArea: ca, scales: {x}} = ch;
+        const step = rs.length > 1 ? x.getPixelForValue(1) - x.getPixelForValue(0) : ca.width, xe = x.getPixelForValue(n - 1) + step / 2;
+        ctx.save(); ctx.fillStyle = 'rgba(107,115,146,.08)'; ctx.fillRect(ca.left, ca.top, xe - ca.left, ca.height); ctx.fillStyle = '#6B7392'; ctx.font = '600 10.5px Inter,sans-serif'; ctx.textAlign = 'left';
+        if (xe - ca.left > 70) ctx.fillText('đã qua', ca.left + 4, ca.top + 11); ctx.restore(); }},
+      {id: 'pgWhisker', afterDatasetsDraw(ch) { if (S.m !== 'pct' || S.per === 'm') return; const {ctx, scales: {y}} = ch, meta = ch.getDatasetMeta(0), rs = rows(); ctx.save(); ctx.strokeStyle = '#1c2340'; ctx.lineWidth = 1.4;
       meta.data.forEach((b, i) => { const r = rs[i]; if (r.coverage == null || r.coverage_high == null || r.coverage_high - r.coverage_low < .2) return; const yl = y.getPixelForValue(r.coverage_low), yh = y.getPixelForValue(r.coverage_high);
         ctx.beginPath(); ctx.moveTo(b.x, yl); ctx.lineTo(b.x, yh); ctx.moveTo(b.x - 5, yl); ctx.lineTo(b.x + 5, yl); ctx.moveTo(b.x - 5, yh); ctx.lineTo(b.x + 5, yh); ctx.stroke(); }); ctx.restore(); }}]});
-  const rows = () => Q[S.g];
   function draw() {
     const rs = rows(), ds = chart.data.datasets, y = chart.options.scales.y;
-    if (S.m === 'pct') { ds[0].data = rs.map(r => r.coverage); ds[1].data = ds[2].data = ds[3].data = rs.map(() => null); y.stacked = false; chart.options.scales.x.stacked = false; ds.forEach(d => d.stack = 's'); y.max = 100; y.title.text = 'Tỷ lệ công suất đã ký (%)'; y.ticks.callback = v => v + '%'; }
-    else { const div = S.m === 'days' ? () => 1 : r => r.days; ['firm', 'opt', 'maint', 'none'].forEach((k, i) => ds[i].data = rs.map(r => r[k] / div(r))); y.stacked = true; chart.options.scales.x.stacked = true; delete y.max; y.title.text = S.m === 'days' ? 'Ngày giàn trong quý' : 'Số giàn quy đổi bình quân'; y.ticks.callback = v => nf(v, S.m === 'days' ? 0 : 0); }
+    chart.data.labels = rs.map(r => label(r.q));
+    if (S.m === 'pct') { ds[0].data = rs.map(r => r.coverage); ds.slice(1).forEach(d => d.data = rs.map(() => null)); y.stacked = false; chart.options.scales.x.stacked = false; y.max = 100; y.title.text = 'Đã ký / tổng ngày giàn (%)'; y.ticks.callback = v => v + '%'; }
+    else { const div = S.m === 'days' ? () => 1 : r => r.days; KS.forEach((k, i) => ds[i].data = rs.map(r => (r[k] || 0) / div(r))); y.stacked = true; chart.options.scales.x.stacked = true; delete y.max; y.title.text = S.m === 'days' ? `Ngày giàn trong ${S.per === 'm' ? 'tháng' : 'quý'}` : 'Số giàn quy đổi bình quân'; y.ticks.callback = v => nf(v, 0); }
     chart.update();
-    sub.textContent = S.m === 'pct' ? 'tỷ lệ = ngày thuộc hợp đồng chắc chắn ÷ ngày giàn khả dụng (đã trừ bảo dưỡng) · vạch là khoảng ước tính theo độ chính xác tháng, quý, năm của nguồn · không tính quyền chọn, kỳ vọng'
-      : 'ngày giàn theo trạng thái trong quý, đội giàn khả dụng · phần "chưa xác định" là chưa có thông tin hoặc chưa ký, không phải giàn nhàn rỗi đã xác nhận';
-    lg.innerHTML = S.m === 'pct' ? `<span><i style="background:${COL.firm}"></i>Hợp đồng chắc chắn</span>` : ['firm', 'opt', 'maint', 'none'].map(k => `<span><i class="${k === 'opt' ? 'c-opt' : ''}" style="${k === 'opt' ? '' : 'background:' + COL[k]}"></i>${NAMES[k]}</span>`).join('');
-    const cur = rs.find(r => r.q === '2026Q4'), nxt = rs.find(r => r.q === '2027Q4'), far = rs.find(r => r.q === '2028Q4');
-    note.textContent = 'Phần còn lại là quyền chọn, kỳ vọng hoặc chưa có thông tin; giàn thuê ngoài chỉ trong cửa sổ lịch PSI (đến 12/2027).';
+    sub.textContent = S.m === 'pct' ? `coverage = ngày giàn có hợp đồng đã xác nhận ÷ tổng ngày giàn trong phạm vi${S.per === 'q' ? ' · vạch: khoảng theo độ chính xác tháng, quý, năm của nguồn' : ''} · không tính quyền chọn, kỳ vọng`
+      : `ngày giàn theo trạng thái trong ${S.per === 'm' ? 'tháng' : 'quý'} · "chưa xác định" là chưa có thông tin, không phải giàn chắc chắn không có việc`;
+    const shown = KS.filter(k => k !== 'idle' || rs.some(r => r.idle));
+    lg.innerHTML = S.m === 'pct' ? `<span><i style="background:${COL.firm}"></i>Hợp đồng đã ký</span>` : shown.map(k => `<span><i class="${k === 'opt' ? 'c-opt' : ''}" style="${k === 'opt' ? '' : 'background:' + COL[k]}"></i>${NAMES[k]}</span>`).join('');
+    note.textContent = 'Nền xám là kỳ đã qua: số ngày theo lịch hợp đồng, không phải utilization thực tế đã phát sinh (xem Hiệu suất ở thẻ bên). Giàn thuê ngoài chỉ trong cửa sổ lịch PSI (đến 12/2027).';
   }
   draw();
 }
@@ -412,15 +420,40 @@ function supplyCard(card) {
   draw();
 }
 
+// 08/12/2026 (prompt 1.8): bốn thẻ thị trường gộp thành hai cụm, mỗi cụm một nút chọn góc nhìn (thẻ con giữ nguyên canvas id):
+//   #rig-supply  A · Nguồn cung giàn: theo trạng thái committed / marketed available / cold-stacked từng loại giàn (tháng) | giàn hoạt động hằng tuần
+//   #rig-perf    B · Hiệu suất & giá thuê: utilization marketed / total (jack-up toàn cầu) + điểm PVD | giá thuê (thị trường, hợp đồng lẻ, PVD bình quân năm)
+// Thẻ cũ #pvd-price, #pvd-util, #ww-weekly, #ww-supply không còn đứng riêng (nội dung nằm trong cụm). Ghi trạng thái stale nếu số tháng mới nhất cũ hơn 75 ngày.
+function cluster(id, title, panes) {
+  const c = mkCard(id, title, false), ctl = el('div', 'pg-cc rig-view');
+  const boxes = panes.map(([k]) => { const d = el('div', 'rig-pane'); d.dataset.k = k; return d; });
+  ctl.append(seg(panes.map(([k, t]) => [k, t]), panes[0][0], v => { boxes.forEach(b => { b.hidden = b.dataset.k !== v; });
+    const on = boxes.find(b => !b.hidden); on?.querySelectorAll('canvas').forEach(cv => window.Chart?.getChart?.(cv)?.resize()); }));
+  boxes.forEach((b, i) => { b.hidden = i > 0; }); c.append(ctl, ...boxes);
+  return {c, boxes};
+}
+function freshness() {
+  if (!W) return '';
+  const last = (m, rt) => W.series.find(s => s.metric === m && s.rig_type === rt)?.points.at(-1)?.[0];
+  const mo = last('committed_rigs', 'JACKUP'), wk = last('rig_count', 'JACKUP');
+  const age = d => d ? (Date.now() - utc(d)) / DAY : 1e9;
+  const stale = age(mo) > 75 || age(wk) > 21;
+  return `Westwood: số tháng đến ${mo ? fmtDate(mo, 'month') : '—'} (nằm trong bản công bố tháng sau), số tuần đến ${wk ? fmtDate(wk, 'day') : '—'}${stale ? ' · <b style="color:#B4535B">dữ liệu cũ (stale): nguồn chưa cập nhật kỳ mới</b>' : ''}.`;
+}
 function mount(host) {
   if (!host || $('#pvd-gantt')) return;
   style();
-  const g = mkCard('pvd-gantt', 'Lịch hợp đồng giàn khoan PVD', true), c = mkCard('pvd-cover', 'Tỷ lệ công suất đã có hợp đồng', true), p = mkCard('pvd-price', 'Giá thuê giàn khoan', false), u = mkCard('pvd-util', 'Hiệu suất sử dụng giàn khoan', false);
-  host.append(g, c, p, u);
-  const ww = W ? [mkCard('ww-weekly', 'Giàn ngoài khơi hoạt động hằng tuần', false), mkCard('ww-supply', 'Giàn ngoài khơi theo trạng thái', false)] : [];
-  host.append(...ww);
+  const g = mkCard('pvd-gantt', 'Lịch hợp đồng giàn khoan PVD', true), c = mkCard('pvd-cover', 'Tỷ lệ công suất đã có hợp đồng', true);
+  host.append(g, c);
   gantt(g);
-  if (window.Chart) { coverageCard(c); priceCard(p); utilCard(u); if (ww.length) { weeklyCard(ww[0]); supplyCard(ww[1]); } }
+  if (!window.Chart) return;
+  coverageCard(c);
+  const fr = freshness();
+  if (W) { const A = cluster('rig-supply', 'Nguồn cung giàn khoan ngoài khơi', [['state', 'Theo trạng thái (tháng)'], ['weekly', 'Giàn hoạt động (tuần)']]); host.append(A.c);
+    supplyCard(A.boxes[0]); weeklyCard(A.boxes[1]); if (fr) A.c.append(Object.assign(el('div', 'pg-note'), {innerHTML: fr})); }
+  const B = cluster('rig-perf', 'Hiệu suất và giá thuê giàn khoan', [['util', 'Hiệu suất'], ['price', 'Giá thuê']]); host.append(B.c);
+  utilCard(B.boxes[0]); priceCard(B.boxes[1]);
+  B.c.append(Object.assign(el('div', 'pg-note'), {innerHTML: 'Giá thuê: đường thị trường và điểm PVD là bình quân; tam giác là giá từng hợp đồng jack-up Westwood nêu làm ví dụ, không phải bình quân, không nối thành chuỗi. Chưa có chuỗi giá thuê theo khu vực (S&P Global chặn truy cập tự động).' + (fr ? '<br>' + fr : '')}));
 }
 window.PvdRigs = {mount};
 })();

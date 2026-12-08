@@ -2,7 +2,8 @@
 """Sản lượng khai thác dầu thô, khí tự nhiên trong nước (Dầu khí › Thượng nguồn VN › 2.2): ghép chuỗi tháng + bảng năm.
 
 Đầu vào (data/oil-output/):
-  annual.csv                 bảng năm 2019–2025 (người dùng giao 04/12/2026; nguồn từng năm ghi trong SRC_ANNUAL)
+  annual.csv                 bảng năm 2014–2025 (2019–2025 người dùng giao 04/12/2026; 2014–2018 Niên giám tóm tắt 2018, thêm 08/12/2026;
+                             nguồn từng năm ghi trong SRC_ANNUAL)
   monthly-dulieukinhte.csv   chuỗi tháng 2023-11 → 2026-11 người dùng giao (NSO qua Dữ Liệu Kinh Tế, cập nhật 03/12/2026)
   monthly-wi.csv             chuỗi tháng 2015-07 → 2026-11 từ WiData (chỉ tiêu 82079, 82080, bảng Khối lượng SPCN, nguồn NSO)
                              — dùng cho 2015-07 → 2023-10; phần trùng với CSV trên chỉ để đối chiếu (conflicts.csv)
@@ -47,7 +48,10 @@ SRC = {
             'scope': 'Dầu mỏ thô khai thác; khí đốt thiên nhiên dạng khí (Một số sản phẩm chủ yếu của ngành công nghiệp)', 'data_status': 'official'},
 }
 URL_NIENGIAM_TOMTAT = 'https://www.nso.gov.vn/wp-content/uploads/2026/01/Nien-giam-tom-tat-2024.pdf#page=179'
+URL_NIENGIAM_TOMTAT_2018 = 'https://www.nso.gov.vn/wp-content/uploads/2019/10/Nien-giam-Tom-Tat.pdf#page=142'
 SRC_ANNUAL = {
+    # 08/12/2026: nối dài 2014–2018 từ Niên giám thống kê tóm tắt 2018 (bảng Một số sản phẩm công nghiệp chủ yếu, trang 142; 2018 là số sơ bộ)
+    **{y: ('Niên giám thống kê tóm tắt 2018 · Một số sản phẩm công nghiệp chủ yếu (trang 142)', URL_NIENGIAM_TOMTAT_2018) for y in range(2014, 2019)},
     2019: ('Cục Thống kê · bảng 127 Một số sản phẩm công nghiệp chủ yếu', 'https://www.nso.gov.vn/wp-content/uploads/2025/01/4.-Phan-II.-So-lieu-KT-XH-tong-hop-ca-nuoc-1.pdf#page=132'),
     **{y: ('Niên giám thống kê tóm tắt 2024 · bảng 62 (trang in 178)', URL_NIENGIAM_TOMTAT) for y in range(2020, 2025)},
     2025: ('Cục Thống kê · báo cáo KT-XH tháng 12 và cả năm 2025 · bảng 12 (trang 64); tổng dầu thô: Bộ Công Thương',

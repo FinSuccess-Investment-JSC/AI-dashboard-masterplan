@@ -3,7 +3,7 @@
   "first": "2015-07",
   "last": "2026-11",
   "months": 137,
-  "built_on": "2026-12-04",
+  "built_on": "2026-12-08",
   "units": {
    "oil_monthly": "nghìn tấn",
    "gas_monthly": "triệu m3",
@@ -56,6 +56,56 @@
   "note": "Nguồn thứ cấp cần đối chiếu báo cáo gốc của NSO; không mặc định là số liệu chính thức cuối cùng. Chuỗi tháng và bảng năm có thể lệch nhau, không điều chỉnh tháng để ép tổng khớp."
  },
  "annual": [
+  {
+   "year": 2014,
+   "oil_domestic": 15.55,
+   "oil_total": 17.392,
+   "gas": 10.21,
+   "status": "reported",
+   "status_vi": "số công bố",
+   "source_name": "Niên giám thống kê tóm tắt 2018 · Một số sản phẩm công nghiệp chủ yếu (trang 142)",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2019/10/Nien-giam-Tom-Tat.pdf#page=142"
+  },
+  {
+   "year": 2015,
+   "oil_domestic": 16.88,
+   "oil_total": 18.746,
+   "gas": 10.66,
+   "status": "reported",
+   "status_vi": "số công bố",
+   "source_name": "Niên giám thống kê tóm tắt 2018 · Một số sản phẩm công nghiệp chủ yếu (trang 142)",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2019/10/Nien-giam-Tom-Tat.pdf#page=142"
+  },
+  {
+   "year": 2016,
+   "oil_domestic": 15.2,
+   "oil_total": 17.23,
+   "gas": 10.61,
+   "status": "reported",
+   "status_vi": "số công bố",
+   "source_name": "Niên giám thống kê tóm tắt 2018 · Một số sản phẩm công nghiệp chủ yếu (trang 142)",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2019/10/Nien-giam-Tom-Tat.pdf#page=142"
+  },
+  {
+   "year": 2017,
+   "oil_domestic": 13.557,
+   "oil_total": 15.518,
+   "gas": 9.866,
+   "status": "reported",
+   "status_vi": "số công bố",
+   "source_name": "Niên giám thống kê tóm tắt 2018 · Một số sản phẩm công nghiệp chủ yếu (trang 142)",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2019/10/Nien-giam-Tom-Tat.pdf#page=142"
+  },
+  {
+   "year": 2018,
+   "oil_domestic": 11.989,
+   "oil_total": 13.969,
+   "gas": 10.01,
+   "status": "preliminary",
+   "status_vi": "sơ bộ",
+   "source_name": "Niên giám thống kê tóm tắt 2018 · Một số sản phẩm công nghiệp chủ yếu (trang 142)",
+   "source_url": "https://www.nso.gov.vn/wp-content/uploads/2019/10/Nien-giam-Tom-Tat.pdf#page=142"
+  },
   {
    "year": 2019,
    "oil_domestic": 11.043,

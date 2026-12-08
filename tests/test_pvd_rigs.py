@@ -47,14 +47,25 @@ class PvdRigsTests(unittest.TestCase):
     def test_stack_adds_up_and_ratio_bounds(self):
         for g, rows in self.cov.items():
             for r in rows:
-                self.assertEqual(r['firm'] + r['opt'] + r['maint'] + r['none'], r['fleet'], (g, r['q']))
+                self.assertEqual(r['firm'] + r['opt'] + r['idle'] + r['maint'] + r['none'], r['fleet'], (g, r['q']))
                 self.assertEqual(r['avail'], r['fleet'] - r['maint'])
                 if r['coverage'] is not None:
+                    self.assertEqual(r['coverage'], round(r['firm'] / r['fleet'] * 100, 1))  # 08/12/2026: mẫu số = tổng ngày giàn (prompt 1.7)
                     self.assertLessEqual(r['coverage_low'], r['coverage'])
                     self.assertGreaterEqual(r['coverage_high'], r['coverage'])
                     self.assertTrue(0 <= r['coverage_low'] and r['coverage_high'] <= 100, (g, r['q']))
         for q in range(20):
             self.assertEqual(sum(self.cov[g][q]['fleet'] for g in ('owned_ju', 'owned_tad', 'hired')), self.cov['all'][q]['fleet'])
+
+    def test_monthly_sums_match_quarters(self):
+        mon = bp.coverage(self.rigs, self.contracts, monthly=True)
+        for g in self.cov:
+            for r in self.cov[g]:
+                y, q = r['q'][:4], int(r['q'][-1])
+                ms = [m for m in mon[g] if m['q'][:4] == y and (int(m['q'][5:]) - 1) // 3 + 1 == q]
+                self.assertEqual(len(ms), 3)
+                for k in ('fleet', 'firm', 'opt', 'idle', 'maint', 'none'):
+                    self.assertEqual(sum(m[k] for m in ms), r[k], (g, r['q'], k))
 
     def test_fleet_windows(self):
         owned = {r['q']: r for r in self.cov['owned_ju']}

@@ -271,19 +271,25 @@ function open(key, sub, push) {
    SHIPPING_DAILY) — không nhập tay số mới. Mục trong items: {stage} · {q, id, main, sup, more, gap} · L(href, tiêu đề, mô tả). */
 const L = (href, t, s) => ({link: [href, t, s]});
 const PICT = [
-  {k: 'upstream', t: 'Thượng nguồn VN', goal: 'Dự án khí mới, sản lượng khai thác dầu khí trong nước, giàn khoan và xuất khẩu dầu thô.',
+  // 08/12/2026 (người dùng, prompt sub-tab 01): flow 4 khâu Dự án & đầu tư → Khai thác → Dịch vụ khoan → Đầu ra dầu thô.
+  // Bảng dự án dau-khi-19 → timeline #up-projects; chart năm dau-khi-15 + tháng #chVnOutputM → hai thẻ #up-oil, #up-gas (Tháng/Quý/Năm/YTD/TTM/Mùa vụ, YoY; app/oil-output.js);
+  // bốn thẻ thị trường giàn → hai cụm #rig-supply, #rig-perf (app/pvd-rigs.js); #chExpCrude → #up-export (app/oil-upstream.js). Thẻ cũ không xóa, vào details.of-rest ẩn.
+  {k: 'upstream', t: 'Thượng nguồn VN', goal: 'Dự án dầu khí mới, sản lượng khai thác dầu và khí trong nước, dịch vụ khoan và xuất khẩu dầu thô.',
     kpis: [['old', 'Khai thác PVN'], ['cus', 'exp_crude', 'Xuất khẩu dầu thô']],
     asof: {cus: ['exp_crude'], nso: ['crude_output', 'gas_output']},
-    flow: [['in', 'Đầu vào', 'Mỏ, dự án khí mới và khung pháp lý'], ['prod', 'Sản xuất', 'Sản lượng khai thác dầu, khí; giàn khoan PVD'], ['out', 'Đầu ra', 'Xuất khẩu dầu thô']],
+    flow: [['inv', 'Dự án & đầu tư', 'Dự án dầu khí mới, mốc dòng dầu, dòng khí đầu tiên'], ['prod', 'Khai thác', 'Sản lượng dầu thô và khí tự nhiên trong nước'], ['rig', 'Dịch vụ khoan', 'Lịch hợp đồng giàn PVD, thị trường giàn quốc tế'], ['out', 'Đầu ra dầu thô', 'Xuất khẩu dầu thô']],
     items: [
-      {stage: 'in'},
-      {q: 'Dòng khí từ các dự án mới bắt đầu khi nào?', id: 'projects', main: ['dau-khi-19']},
+      {stage: 'inv'},
+      {q: 'Các dự án dầu khí mới đưa dòng dầu, dòng khí đầu tiên vào khi nào?', id: 'projects', main: ['#up-projects']},
       L('#of-mt4-law', 'Luật Dầu khí 2026', 'Phân cấp cho Petrovietnam, ưu đãi mỏ cận biên: tác động ở đầu nguồn chu kỳ đầu tư'),
       {stage: 'prod'},
-      {q: 'Sản lượng khai thác dầu khí trong nước đang tăng hay giảm?', id: 'output', main: ['dau-khi-15'], more: ['#chVnOutputM']},
-      {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#pvd-gantt', '#pvd-cover'], more: ['#pvd-price', '#pvd-util', '#ww-weekly', '#ww-supply']},
+      {q: 'Sản lượng khai thác dầu thô trong nước đang tăng hay giảm?', id: 'output', main: ['#up-oil']},
+      {q: 'Sản lượng khai thác khí tự nhiên đang tăng hay giảm?', id: 'gasout', main: ['#up-gas']},
+      {stage: 'rig'},
+      {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#pvd-gantt', '#pvd-cover']},
+      {q: 'Thị trường giàn khoan ngoài khơi thế giới đang thắt chặt hay nới lỏng?', id: 'rigmkt', main: ['#rig-supply', '#rig-perf']},
       {stage: 'out'},
-      {q: 'Xuất khẩu dầu thô đang tăng hay giảm?', id: 'export', main: ['#chExpCrude']},
+      {q: 'Xuất khẩu dầu thô đang tăng hay giảm, đơn giá bình quân ra sao?', id: 'export', main: ['#up-export']},
     ]},
   {k: 'gas', t: 'Khí & LNG', goal: 'Nguồn khí trong nước, giá và lượng LNG, LPG nhập khẩu, hạ tầng và khách hàng của PV GAS.',
     kpis: [['sd', 'lng_jkm', 'LNG châu Á (JKM)'], ['sd', 'henry_hub', 'Khí Mỹ (Henry Hub)'], ['cus', 'imp_lpg', 'Nhập khẩu LPG']],
@@ -848,6 +854,9 @@ function vnMonthly() {
   const nsoSrc = `<a href="${P.nso.url}" target="_blank" rel="noopener">Cục Thống kê · biểu số liệu kinh tế – xã hội hằng tháng</a>`;
   // 04/12/2026: chart tháng 2.2 (chuỗi 2015-07 → nay, lọc kỳ, YoY, TTM) do app/oil-output.js dựng từ data/oil-output.js
   window.OilOutput?.monthlyCard($('#of-mt2-upstream .of-body'));
+  // 08/12/2026: thẻ mới sub-tab 01 (cụm sản lượng dầu/khí, timeline dự án, xuất khẩu dầu thô); thẻ cũ phía trên giữ để rơi vào of-rest
+  window.OilOutput?.clusterCards?.($('#of-mt2-upstream .of-body'));
+  window.OilUpstream?.mount($('#of-mt2-upstream .of-body'));
 }
 // Sub-tab đã có chart bổ sung thì ẩn ô "Chưa có dữ liệu cho mục này".
 function hideEmptyGaps() { $$('.of-body').forEach(b => { if (b.querySelector('[data-of-added], #of-tax')) b.querySelectorAll(':scope > .of-gap').forEach(g => { if (/Chưa có dữ liệu cho mục này/.test(g.textContent)) g.hidden = true; }); }); }
