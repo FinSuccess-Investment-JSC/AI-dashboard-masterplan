@@ -163,18 +163,23 @@
    "affected_files": [
     "Dau-khi"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 6. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:24+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:25+00:00"
   },
   {
    "task_id": "P1-dq-sugar",
@@ -333,18 +338,23 @@
    "affected_files": [
     "Bat-dong-san"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:31+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:32+00:00"
   },
   {
    "task_id": "P1-dq-industrial",
@@ -367,18 +377,23 @@
    "affected_files": [
     "Bat-dong-san-KCN"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 12. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:33+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:33+00:00"
   },
   {
    "task_id": "P1-dq-textile",
@@ -401,18 +416,23 @@
    "affected_files": [
     "Det-may"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 2. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:34+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:35+00:00"
   },
   {
    "task_id": "P1-dq-port",
@@ -435,18 +455,23 @@
    "affected_files": [
     "Cang-bien"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 13. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:30+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:31+00:00"
   },
   {
    "task_id": "P1-dq-agri",
@@ -537,18 +562,23 @@
    "affected_files": [
     "Van-tai-bien"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 15. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:28+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:29+00:00"
   },
   {
    "task_id": "P1-dq-aviation",
@@ -979,18 +1009,23 @@
    "affected_files": [
     "Phan-bon"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 1. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:25+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:26+00:00"
   },
   {
    "task_id": "P1-dq-chloralkali",
@@ -1081,18 +1116,23 @@
    "affected_files": [
     "Cao-su"
    ],
-   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 26. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "checkpoint": "data fixes in MR !166 (p1-data-fixes)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:57:13+00:00",
      "batch": "triage verdicts"
+    },
+    {
+     "at": "2026-12-08T23:55:27+00:00",
+     "batch": "data fixes in MR !166 (p1-data-fixes)",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:57:13+00:00"
+   "updated_at": "2026-12-08T23:55:28+00:00"
   },
   {
    "task_id": "P1-dq-pangasius",
@@ -1179,7 +1219,7 @@
     "no silent nearest-period fallback"
    ],
    "affected_files": [],
-   "checkpoint": "Fixed P0 F-SC-01/02, P1 F-IF-03 (+F-CT-02/03, F-PV-01), P2 F-CHT-01..03, all browser-verified. Left: F-SV-01 (P3 heatmap negative base), 11 RISK + 1 UNCLEAR rows in FORMULA_AUDIT.csv, F-CT-05 browser check (Dien group+ROE)",
+   "checkpoint": "unchanged",
    "completed_batches": [
     {
      "at": "2026-12-08T17:26:34+00:00",
@@ -1195,13 +1235,18 @@
      "at": "2026-12-08T17:39:01+00:00",
      "batch": "F-CHT-01..03 fixed (label-matched YoY in chart-types, 29 copies), browser-verified; remaining F-SV-01 (P3) + 11 RISK items in FORMULA_AUDIT.csv for review",
      "commit": "26bcfa4a6"
+    },
+    {
+     "at": "2026-12-08T23:55:23+00:00",
+     "batch": "unchanged",
+     "commit": "7f4a78429"
     }
    ],
    "remaining_batches": [],
    "last_commit": "6c82077d3",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:55:31+00:00"
+   "updated_at": "2026-12-08T23:55:23+00:00"
   },
   {
    "task_id": "P1-cross-consistency",

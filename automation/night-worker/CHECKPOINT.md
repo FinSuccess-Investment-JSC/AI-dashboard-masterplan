@@ -21,3 +21,15 @@ Resume: read `NIGHT_WORKER_RULES.md`, then `python scripts/platform/task_queue.p
 - Review needed: `P1-cross-consistency` (canonical Brent/USDVND), formula RISK rows.
 - Resume with `python scripts/platform/task_queue.py next`. Regenerate: inventory.py, dq_engine.py (≈60 s),
   schema_registry.py (≈5 s), cross_consistency.py (≈20 s), browser_smoke.py (≈45 min, background).
+
+## 2026-12-09 ~07:00 — P1 fix batch 1
+- Data fixes on branch `p1-data-fixes`, GitLab MR !166 (not merged): fertilizer ZCE + CI, valuation 900 sessions,
+  oil customs 38 months + NSO 7 months (parser fixes + tests), DOSM rubber, Affinity TCE, Drewry WCI, Cát Lái 2024,
+  HCMC Q3/2026, KCN 6M/Q2 segments, TNG 2025. 527 tests pass; 8 pages browser-checked.
+- Reclassified with evidence (platform branch): bank/insurance legacy blocks hidden by embed (LEGACY_HIDDEN → P3),
+  MFS annual-only, LTG delisted, VJS no longer quoted → P1 433 → 202 (before MR !166 is merged).
+- Open, need user/source: NTL Q3 (only VNDirect has it; comparison uses stockanalysis — mixing sources needs a decision),
+  CAP Q3 (not filed on VNDirect), SIP 6M/2026 PDF, Cát Lái 2025 (no primary source), 2026-03 oil import revision
+  (1,476.29 vs stored 1,455.39), DRL Sep/Oct not published by company, steel rebar/HRC monitors (tier C manual),
+  fuel annual 2025, FBX gaps (label only).
+- After MR !166 merges: rebase this branch on main, rerun dq_engine.py, close verdicts that are now fixed.
