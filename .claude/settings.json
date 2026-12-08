@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/wi_capture.py"
+            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/scripts/wi_capture.py 2>/dev/null || python \"$CLAUDE_PROJECT_DIR\"/scripts/wi_capture.py"
           }
         ]
       }

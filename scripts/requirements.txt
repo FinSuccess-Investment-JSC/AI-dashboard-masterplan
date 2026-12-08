@@ -6,6 +6,8 @@ openpyxl>=3.1,<4
 requests>=2.31,<3
 beautifulsoup4>=4.12,<5
 pypdf>=4.0
+# Giá VLXD: bảng giá trong báo cáo quý của Viện Kinh tế xây dựng (scripts/ivc_material_prices.py)
+pdfplumber>=0.11,<0.12
 
 # Mưa lưu vực hồ thủy điện (IMERG, GFS)
 numpy>=1.26,<3

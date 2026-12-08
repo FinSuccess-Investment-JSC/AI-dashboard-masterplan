@@ -33,7 +33,7 @@ def load_captures():
     caps = []
     for f in sorted(INBOX.glob('*.json')):
         try:
-            j = json.loads(f.read_text())
+            j = json.loads(f.read_text(encoding='utf-8'))
         except ValueError:
             continue
         if not isinstance(j.get('response'), (dict, list)):
