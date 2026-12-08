@@ -1029,7 +1029,7 @@
     "no silent nearest-period fallback"
    ],
    "affected_files": [],
-   "checkpoint": "F-IF-03/F-CT-02/F-CT-03/F-PV-01 fixed via engine default posDen for equity/EBITDA; remaining F-CHT-01..03 (chart-types %Δ menu, P2), F-SV-01 (P3)",
+   "checkpoint": "F-CHT-01..03 fixed (label-matched YoY in chart-types, 29 copies), browser-verified; remaining F-SV-01 (P3) + 11 RISK items in FORMULA_AUDIT.csv for review",
    "completed_batches": [
     {
      "at": "2026-12-08T17:26:34+00:00",
@@ -1040,13 +1040,18 @@
      "at": "2026-12-08T17:32:40+00:00",
      "batch": "F-IF-03/F-CT-02/F-CT-03/F-PV-01 fixed via engine default posDen for equity/EBITDA; remaining F-CHT-01..03 (chart-types %Δ menu, P2), F-SV-01 (P3)",
      "commit": "88c2f7413"
+    },
+    {
+     "at": "2026-12-08T17:39:01+00:00",
+     "batch": "F-CHT-01..03 fixed (label-matched YoY in chart-types, 29 copies), browser-verified; remaining F-SV-01 (P3) + 11 RISK items in FORMULA_AUDIT.csv for review",
+     "commit": "26bcfa4a6"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:32:41+00:00"
+   "updated_at": "2026-12-08T17:39:01+00:00"
   },
   {
    "task_id": "P1-cross-consistency",

@@ -190,22 +190,28 @@ known('F-SV-01', 'assets/sector-visuals.js:23-27 (18 copies + Duoc)', 'yoyAt wit
 /* ------------------------------------------------------------------ chart-types.js viewModel calc (6 variants, calc block identical in 29) */
 const ctSrc = read('assets/chart-types.js');
 const viewModel = (() => { const num = v => typeof v === 'number' && Number.isFinite(v), fitAllowed = () => false;
-  const yoyLag = eval('(' + /const yoyLag = (cats => [^;]+);/.exec(ctSrc)[1] + ')');
-  return eval('(' + extract(ctSrc, /function viewModel\(entry, width\)/).replace(/^function viewModel/, 'function') + ')'); })();
+  const a = ctSrc.indexOf('  const periodKey'), b = ctSrc.indexOf('  function viewModel');
+  return eval('(() => {' + ctSrc.slice(a, b) + ' return ' + extract(ctSrc, /function viewModel\(entry, width\)/).replace(/^function viewModel/, 'function') + '; })()'); })();
 const calc = (cats, values, c) => viewModel({model: {categories: cats, series: [{name: 's', values}], time: true}, hidden: new Set(), calc: c, type: 'line'}, 600).series[0].values;
-test('chart-types: "%Δ cùng kỳ" on Q-labels uses lag 4, "%Δ kỳ trước" lag 1, zero base -> null, rebase 100', () => {
+test('chart-types: "%Δ cùng kỳ" on Q-labels same quarter, "%Δ kỳ trước" lag 1, zero base -> null, rebase 100', () => {
   const q = ['Q1/24', 'Q2/24', 'Q3/24', 'Q4/24', 'Q1/25'];
   assert.deepEqual(calc(q, [10, 0, 1, 1, 12], 'yoy').map(v => v == null ? null : Math.round(v)), [null, null, null, null, 20]);
   assert.deepEqual(calc(q, [10, 0, 1, 1, 12], 'pct').slice(1, 3), [-100, null]);
   assert.deepEqual(calc(['2024', '2025'], [50, 100], 'rebase'), [100, 200]);
 });
+// F-CHT-01/02/03 fixed 2026-12-09: comparison period found by label; negative base -> (v - p) / |p|.
 const ann = Array.from({length: 14}, (_, i) => String(2012 + i)), annV = ann.map((_, i) => 100 + i);
-known('F-CHT-01', 'assets/chart-types.js:344,352 (29 copies)', '"%Δ cùng kỳ" on ANNUAL time chart uses lag 12 rows: 2025 vs 2013 labelled as YoY',
-  () => ({observed: Math.round(calc(ann, annV, 'yoy')[13] * 10) / 10, expected: Math.round((113 / 112 - 1) * 1000) / 10}));
-known('F-CHT-02', 'assets/chart-types.js:344 (29 copies)', '"%Δ cùng kỳ" on quarter labels like "2024Q1" (no leading Q) uses lag 12 (3 years)',
-  () => { const q = ['2023Q1', '2023Q2', '2023Q3', '2023Q4', '2024Q1']; return {observed: calc(q, [10, 10, 10, 10, 12], 'yoy')[4], expected: 20}; });
-known('F-CHT-03', 'assets/chart-types.js:352 (29 copies)', '%Δ with NEGATIVE base: -10 -> 5 gives -150% (sign inverted)',
-  () => ({observed: calc(['Q1/24', 'Q2/24'], [-10, 5], 'pct')[1], expected: null}));
+test('chart-types F-CHT-01 regression: annual YoY compares with previous year', () => { close(calc(ann, annV, 'yoy')[13], (113 / 112 - 1) * 100); });
+test('chart-types F-CHT-02 regression: "2024Q1" labels use same quarter last year', () => {
+  assert.equal(calc(['2023Q1', '2023Q2', '2023Q3', '2023Q4', '2024Q1'], [10, 10, 10, 10, 12], 'yoy')[4], 20); });
+test('chart-types: monthly YoY with a gap matches the same month, missing comparison -> null', () => {
+  const v = calc(['2025-01', '2025-03', '2026-01', '2026-02', '2026-03'], [100, 50, 110, 1, 60], 'yoy');
+  close(v[2], 10); assert.equal(v[3], null); close(v[4], 20); });
+test('chart-types F-CHT-03 regression: negative base keeps economic sign', () => { close(calc(['Q1/24', 'Q2/24'], [-10, 5], 'pct')[1], 150); });
+const ctCopies = fs.readdirSync(ROOT).filter(d => fs.existsSync(path.join(ROOT, d, 'app/chart-types.js')));
+test('chart-types: YoY block identical in every copy', () => {
+  const blk = s => s.slice(s.indexOf('  const periodKey'), s.indexOf('  function viewModel'));
+  for (const d of ctCopies) assert.equal(blk(read(d + '/app/chart-types.js')), blk(ctSrc), d); });
 
 /* ------------------------------------------------------------------ tab-recap.js tileFrom (lag block identical in 26 copies) */
 const trSrc = read('Ban-le/app/tab-recap.js');
