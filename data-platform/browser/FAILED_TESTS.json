@@ -1,0 +1,88 @@
+{
+ "generated": "2026-12-09 00:40:15",
+ "version": "20261208T135649Z-nhua-title",
+ "count": 12,
+ "failures": [
+  {
+   "route": "oil",
+   "tab": "Tổng quan ngành",
+   "kind": "pane_text_token",
+   "detail": "02Hệ thống dầuMỏ → FPSO/FSO → lọc dầu → kho cảng → phân phối: lấy lại từ bản đồ hệ thống khí hoặc ghi null; công trình trên bờ"
+  },
+  {
+   "route": "oil",
+   "tab": "Tổng quan ngành > 02Hệ thống dầuMỏ → FPSO/FSO → lọc dầu → kho cảng → phân phối",
+   "block_id": "dau-khi-oil-map",
+   "title": "Bản đồ hệ thống cung cấp dầu Việt Nam",
+   "kind": "text_token_null",
+   "detail": "lấy lại từ bản đồ hệ thống khí hoặc ghi null; công trình trên bờ"
+  },
+  {
+   "route": "sugar",
+   "tab": "Tổng quan ngành",
+   "block_id": "sugar-vc",
+   "title": "Chuỗi giá trị ngành đường Việt Nam",
+   "kind": "svg_empty",
+   "detail": "canvases(instance,points,blank)=[]"
+  },
+  {
+   "route": "sugar",
+   "tab": "Tổng quan ngành > 00Bản đồ ngànhĐầu vào → sản xuất → đầu ra",
+   "block_id": "sugar-vc",
+   "title": "Chuỗi giá trị ngành đường Việt Nam",
+   "kind": "svg_empty",
+   "detail": "canvases(instance,points,blank)=[]"
+  },
+  {
+   "route": "realestate",
+   "tab": "Tài chính ngành > 02Doanh nghiệp niêm yết",
+   "block_id": "bds-03",
+   "title": "Doanh nghiệp theo dõi và biến quyết định của từng nhóm (lần)iⓘ",
+   "kind": "chart_blank",
+   "detail": "canvases(instance,points,blank)=[(True, 72, True)]"
+  },
+  {
+   "route": "shipping",
+   "kind": "console_error",
+   "detail": "Error: <text> attribute x: Expected length, \"NaN\".",
+   "url": "http://127.0.0.1:59459/AI-dashboard-masterplan/Van-tai-bien/app/vtb-policy.js?v=4d4d92e969a0"
+  },
+  {
+   "route": "shipping",
+   "kind": "console_error",
+   "detail": "Error: <text> attribute x: Expected length, \"NaN\".",
+   "url": "http://127.0.0.1:59459/AI-dashboard-masterplan/Van-tai-bien/app/vtb-policy.js?v=4d4d92e969a0"
+  },
+  {
+   "route": "shipping",
+   "kind": "console_error",
+   "detail": "Error: <rect> attribute width: Expected length, \"NaN\".",
+   "url": "http://127.0.0.1:59459/AI-dashboard-masterplan/Van-tai-bien/app/vtb-policy.js?v=4d4d92e969a0"
+  },
+  {
+   "route": "shipping",
+   "kind": "console_error",
+   "detail": "Error: <path> attribute d: Expected number, \"MNaN 88l-8 -6v12z\".",
+   "url": "http://127.0.0.1:59459/AI-dashboard-masterplan/Van-tai-bien/app/vtb-policy.js?v=4d4d92e969a0"
+  },
+  {
+   "route": "shipping",
+   "kind": "console_error",
+   "detail": "Error: <text> attribute x: Expected length, \"NaN\".",
+   "url": "http://127.0.0.1:59459/AI-dashboard-masterplan/Van-tai-bien/app/vtb-policy.js?v=4d4d92e969a0"
+  },
+  {
+   "route": "plastic",
+   "tab": "Bức tranh ngành > 02Nhựa Việt Nam",
+   "block_id": "nh-30",
+   "title": "Cơ cấu tiêu thụ hạt nhựa Việt Nam",
+   "kind": "svg_empty",
+   "detail": "canvases(instance,points,blank)=[]"
+  },
+  {
+   "route": "pharma",
+   "kind": "same_origin_request_failed",
+   "detail": "net::ERR_ABORTED http://127.0.0.1:59459/AI-dashboard-masterplan/data/pharma/tender/price-index.json"
+  }
+ ]
+}
