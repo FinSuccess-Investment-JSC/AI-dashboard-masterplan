@@ -18,9 +18,10 @@
   "2024-01..2024-03": "chỉ có công bố quý I/2024 (1051/CB-SXD), không có bản tháng",
   "2024-06..2024-12": "bản công bố có nhưng không còn dòng nhựa đường (công văn: đề nghị tự khảo sát giá nhựa đường tại nhà máy Petrolimex)",
   "2025-01..2025-05": "bản công bố có nhưng không có dòng nhựa đường 60/70 (đã kiểm toàn bộ lớp chữ phụ lục + ảnh công văn)",
-  "2022-04": "PDF trên web thiếu trang in số 47 (chứa nhóm nhựa đường) -> không có số"
+  "2022-04": "PDF trên web thiếu trang in số 47 (chứa nhóm nhựa đường) -> không có số",
+  "2021-01": "trang năm 2021 có dòng Tháng 01 nhưng không gắn file"
  },
- "generated_at": "2026-12-08T16:59:32Z",
+ "generated_at": "2026-12-08T17:01:50Z",
  "docs": {
   "ninh_binh-hist-2025-01": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2025/giavlxd/012025.pdf",
@@ -340,7 +341,7 @@
    "pages": 43,
    "bytes": 16616479,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-03": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD_2021-03.pdf",
@@ -348,7 +349,7 @@
    "pages": 45,
    "bytes": 20304457,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-04": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202104.pdf",
@@ -356,7 +357,7 @@
    "pages": 55,
    "bytes": 21620253,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-05": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202105.pdf",
@@ -364,7 +365,7 @@
    "pages": 56,
    "bytes": 24082652,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-06": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202106.pdf",
@@ -372,7 +373,7 @@
    "pages": 56,
    "bytes": 23705644,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-07": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202107.pdf",
@@ -380,7 +381,7 @@
    "pages": 57,
    "bytes": 22218444,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-08": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202108.pdf",
@@ -388,7 +389,7 @@
    "pages": 56,
    "bytes": 21638586,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-09": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202109.pdf",
@@ -396,7 +397,7 @@
    "pages": 58,
    "bytes": 18880269,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-10": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202110.pdf",
@@ -404,7 +405,7 @@
    "pages": 48,
    "bytes": 21811006,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-11": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/vlxd202111.pdf",
@@ -412,7 +413,7 @@
    "pages": 48,
    "bytes": 21330560,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2021-12": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202112.pdf",
@@ -420,7 +421,7 @@
    "pages": 50,
    "bytes": 22641208,
    "text_layer": false,
-   "status": "chưa đọc"
+   "status": "đã nhập (ảnh trang)"
   },
   "ninh_binh-hist-2020-01": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202001_vlxd.pdf",
