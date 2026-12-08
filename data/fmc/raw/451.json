@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/451-fmc-tin-vắn-hoạt-động-tháng-07-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 07/2026 (HỢP NHẤT)",
+ "period": "2026-07",
+ "consolidated": true,
+ "publication_date": "2026-08-03",
+ "fetched_at": "2026-12-08T14:40:37Z",
+ "sha256": "d05ee624ba6484561d0726b3a19c77483cda48863173bac92c76e8093408c2fc",
+ "text": "Lượt xem: 1489\nHoạt động tháng 07/2026:\n+ Sản xuất tôm thành phẩm đạt 3.335 tấn, giảm 6% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm đạt 45 tấn, giảm 47% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.769 tấn, giảm 4% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm đạt 33 tấn, giảm 66% so cùng kỳ năm trước.\n+ Doanh số chung đạt 35,77 triệu USD, giảm 2% so cùng kỳ năm trước.\n+ Hoạt động nuôi tôm tại các khu trại đang diễn ra đúng kế hoạch. Khu trại Vĩnh Thuận đã hoàn tất công tác thả giống. Trại Xuân Phú đang thu hoạch tôm, tôm sinh trưởng tốt và đạt kích cỡ thu hoạch.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 3335,
+   "quote": "+ Sản xuất tôm thành phẩm đạt 3.335 tấn, giảm 6% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -6.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 45,
+   "quote": "+ Sản xuất nông sản thành phẩm đạt 45 tấn, giảm 47% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -47.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2769,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.769 tấn, giảm 4% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -4.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 33,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 33 tấn, giảm 66% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -66.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 35770000.0,
+   "quote": "+ Doanh số chung đạt 35,77 triệu USD, giảm 2% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -2.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

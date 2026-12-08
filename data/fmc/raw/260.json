@@ -1,0 +1,28 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/260-tin-vắn-tóm-tắt-hoạt-động-tháng-10-2021-đã-hợp-nhất.html",
+ "title": "TIN VẮN  TÓM TẮT HOẠT ĐỘNG THÁNG 10/2021 (ĐÃ HỢP NHẤT)",
+ "period": "2021-10",
+ "consolidated": true,
+ "publication_date": "2021-11-01",
+ "fetched_at": "2026-12-08T14:41:41Z",
+ "sha256": "0847fbece863a8c173db71e9e8fdf22cbdc13400d03d1c0f6052a75775e9f909",
+ "text": "Lượt xem: 3161\nTIN VẮN\nTÓM TẮT HOẠT ĐỘNG THÁNG 10/2021 (ĐÃ HỢP NHẤT)\n- Sản xuất tôm thành phẩm: 2.507 tấn, bằng 118% so cùng kỳ năm 2020.\n- Doanh số tiêu thụ chung: 23,9 triệu USD, bằng 105% so cùng kỳ năm 2020.\n- Điểm khá khả quan là việc tiêu thụ nông sản tăng hơn gấp đôi cùng kỳ năm trước (cụ thể là 157 tấn so với năm rồi 64 tấn).\n- Tôm nuôi: Phát triển khá tốt, đang đi vào giai đoạn thu tỉa và thu hoạch. Khả năng kéo dài từ một tháng đến một tháng rưỡi, cung ứng kịp thời cho chế biến. FMC sẽ giảm tình trạng thiếu hụt nguyên liệu so các doanh nghiệp khác.\n- Công tác phòng chống dịch: Đang trong trạng thái khá căng thẳng do có dấu hiệu bùng phát ca bệnh và ổ dịch ở một số tỉnh miền Tây, nhất là các địa phương có người lao động hồi hương nhiều. Sóc Trăng trong số địa phương đó. Tuy việc tăng cường phòng chống dịch như tăng tần suất tầm soát y tế người lao động sẽ làm tăng chi phí nhưng đổi lại sẽ làm giảm mức rủi ro, tăng sự an toàn cho toàn FMC.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2507,
+   "quote": "- Sản xuất tôm thành phẩm: 2.507 tấn, bằng 118% so cùng kỳ năm 2020.",
+   "disclosed_yoy_pct": 18.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 23900000.0,
+   "quote": "- Doanh số tiêu thụ chung: 23,9 triệu USD, bằng 105% so cùng kỳ năm 2020.",
+   "disclosed_yoy_pct": 5.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 157,
+   "quote": "- Điểm khá khả quan là việc tiêu thụ nông sản tăng hơn gấp đôi cùng kỳ năm trước (cụ thể là 157 tấn so với năm rồi 64 tấn)."
+  }
+ }
+}

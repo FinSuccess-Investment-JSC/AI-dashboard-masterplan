@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 11/2024 (CÓ HỢP NHẤT)",
+ "period": "2024-11",
+ "consolidated": true,
+ "publication_date": "2024-12-02",
+ "fetched_at": "2026-12-08T14:41:09Z",
+ "sha256": "e4bbcadb3d96b82d60c6a9bd34d2798de4844cb304ad9564850ec5f6ffa760ab",
+ "text": "Lượt xem: 2434\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 11/2024 (CÓ HỢP NHẤT)\nHoạt động tháng 11/2024:\n+ Sản xuất tôm thành phẩm 1.497 tấn, bằng 103 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 42 tấn, bằng 41 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.648 tấn, bằng 101,5 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 95 tấn, bằng 84 % so cùng kỳ năm trước.\n+ Doanh số chung: 18,38 triệu USD, bằng 105 % so cùng kỳ năm trước.\n- Nuôi tôm: Đã thả giống xong khu mới (203 hecta). Đang thả giống khu cũ (322 hecta), dự kiến 20/12 hoàn tất.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1497,
+   "quote": "+ Sản xuất tôm thành phẩm 1.497 tấn, bằng 103 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 3.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 42,
+   "quote": "+ Sản xuất nông sản thành phẩm 42 tấn, bằng 41 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -59.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1648,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.648 tấn, bằng 101,5 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 1.5,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 95,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 95 tấn, bằng 84 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -16.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 18380000.0,
+   "quote": "+ Doanh số chung: 18,38 triệu USD, bằng 105 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 5.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

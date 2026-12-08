@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/391-fmc-tin-vắn-hoạt-động-tháng-08-2024-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 08/2024 (CÓ HỢP NHẤT)",
+ "period": "2024-08",
+ "consolidated": true,
+ "publication_date": "2024-09-03",
+ "fetched_at": "2026-12-08T14:41:15Z",
+ "sha256": "9514da16a8ed26f9972599a98fb57742009375a73ad64efdc296ff6153113368",
+ "text": "Lượt xem: 2347\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 08/2024 (CÓ HỢP NHẤT)\nHoạt động tháng 08/2024:\n+ Sản xuất tôm thành phẩm 3.450 tấn, bằng 174 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 44 tấn, bằng 58 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 2.726 tấn, bằng 136 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 116 tấn, bằng 137 % so cùng kỳ năm trước.\n+ Doanh số chung: 30,38 triệu USD, bằng 135,7 % so cùng kỳ năm trước.\n- Do có ký kết nhiều hợp đồng với khách hàng nên FMC gia tăng chế biến để thực hiện giao hàng đúng tiến độ hợp đồng, sản xuất tôm thành phẩm của tháng 8 tăng nhiều so cùng kỳ năm trước.\n- Các trại nuôi của FMC đã hoàn tất thu hoạch tôm, và đang cải tạo ao chuẩn bị cho vụ nuôi mới khi thời tiết thuận lợi trở lại.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 3450,
+   "quote": "+ Sản xuất tôm thành phẩm 3.450 tấn, bằng 174 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 74.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 44,
+   "quote": "+ Sản xuất nông sản thành phẩm 44 tấn, bằng 58 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -42.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2726,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.726 tấn, bằng 136 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 36.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 116,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 116 tấn, bằng 137 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 37.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 30380000.0,
+   "quote": "+ Doanh số chung: 30,38 triệu USD, bằng 135,7 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 35.7,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

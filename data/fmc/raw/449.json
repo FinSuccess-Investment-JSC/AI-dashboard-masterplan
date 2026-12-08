@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 06/2026 (HỢP NHẤT)",
+ "period": "2026-06",
+ "consolidated": true,
+ "publication_date": "2026-07-02",
+ "fetched_at": "2026-12-08T14:40:39Z",
+ "sha256": "66ba27ecbe328eb9865d2e9be133c3db4c7c28158b0f7bb3a5a35516c5763275",
+ "text": "Lượt xem: 1615\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 06/2026 (HỢP NHẤT)\nHoạt động tháng 06/2026:\n+ Sản xuất tôm thành phẩm đạt 3.582 tấn, tăng nhẹ 2.7% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm đạt 70 tấn, giảm 5% so với cùng kỳ.\n+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.509 tấn, giảm 6% so với cùng kỳ.\n+ Sản lượng tiêu thụ nông sản thành phẩm đạt 106 tấn, giảm 8% so với cùng kỳ.\n+ Doanh số chung đạt 16,94 triệu USD, giảm 14% so cùng kỳ năm trước.\n+ Nuôi tôm: Khu Xuân Phú thả giống vừa xong, khu Vĩnh Thuận đang thả giống dự kiến hoàn tất cuối tháng 7. Tôm phát triển tốt.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 3582,
+   "quote": "+ Sản xuất tôm thành phẩm đạt 3.582 tấn, tăng nhẹ 2.7% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 2.7,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 70,
+   "quote": "+ Sản xuất nông sản thành phẩm đạt 70 tấn, giảm 5% so với cùng kỳ.",
+   "disclosed_yoy_pct": -5.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1509,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.509 tấn, giảm 6% so với cùng kỳ.",
+   "disclosed_yoy_pct": -6.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 106,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 106 tấn, giảm 8% so với cùng kỳ.",
+   "disclosed_yoy_pct": -8.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 16940000.0,
+   "quote": "+ Doanh số chung đạt 16,94 triệu USD, giảm 14% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -14.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 10/2025 (HỢP NHẤT)",
+ "period": "2025-10",
+ "consolidated": true,
+ "publication_date": "2025-11-01",
+ "fetched_at": "2026-12-08T14:40:52Z",
+ "sha256": "0c37f98c6243139b6c8cd2e9c1aa10a82dd33c690b3aae5bdf7961df301ffe00",
+ "text": "Lượt xem: 1988\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 10/2025 (HỢP NHẤT)\n• Hoạt động sản xuất:\no Tôm thành phẩm: 2.570 tấn, tăng gần 38% so cùng kỳ năm trước.\no Nông sản thành phẩm: 132 tấn, tăng 76% so cùng kỳ năm trước.\n• Tình hình tiêu thụ:\no Tôm thành phẩm tiêu thụ: 2.153 tấn, tăng 5% so cùng kỳ năm trước.\no Nông sản thành phẩm tiêu thụ: 142 tấn, tăng gần 17% so cùng kỳ năm trước.\n• Doanh thu hợp nhất: 26,47 triệu USD, tăng 13,8% so cùng kỳ năm trước.\n• Hoạt động nuôi tôm: FMC đang tiến hành thả nuôi từng phần. Thời tiết mưa bất thường ảnh hưởng khá nhiều đến tiến độ thả giống.",
+ "parsed": {
+  "shrimp_sales_tonnes": {
+   "value": 2153,
+   "quote": "o Tôm thành phẩm tiêu thụ: 2.153 tấn, tăng 5% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 5.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 142,
+   "quote": "o Nông sản thành phẩm tiêu thụ: 142 tấn, tăng gần 17% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 17.0,
+   "disclosed_yoy_qualifier": "gần"
+  },
+  "bulletin_consolidated_revenue_usd": {
+   "value": 26470000.0,
+   "quote": "• Doanh thu hợp nhất: 26,47 triệu USD, tăng 13,8% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 13.8,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

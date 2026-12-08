@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/443-fmc-tin-vắn-hoạt-động-tháng-03-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 03/2026 (HỢP NHẤT)",
+ "period": "2026-03",
+ "consolidated": true,
+ "publication_date": "2026-04-02",
+ "fetched_at": "2026-12-08T14:40:44Z",
+ "sha256": "43a27caf5d25607cae11ec0e955e676b064ecafc0209f47c50b011550b5c90e7",
+ "text": "Lượt xem: 1764\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 03/2026 (HỢP NHẤT)\nHoạt động tháng 03/2026:\n+ Sản xuất tôm thành phẩm 2.013 tấn, giảm 21% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 127 tấn, giảm 17% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.678 tấn, giảm 17% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 75 tấn, giảm 16 % so cùng kỳ năm trước.\n+ Doanh số chung 19,05 triệu USD, giảm 19 % so cùng kỳ năm trước.\n+ Nuôi tôm : Khu nuôi cũ của FMC đang có tôm thu hoạch. Khu nuôi mới hoàn tất công tác thả giống đầu tháng 4. Việc thả giống cuốn chiếu ở 2 khu nuôi giúp FMC tối ưu hóa nhân lực và đảm bảo nguồn cung nguyên liệu ổn định cho các nhà máy chế biến.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2013,
+   "quote": "+ Sản xuất tôm thành phẩm 2.013 tấn, giảm 21% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -21.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 127,
+   "quote": "+ Sản xuất nông sản thành phẩm 127 tấn, giảm 17% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -17.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1678,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.678 tấn, giảm 17% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -17.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 75,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 75 tấn, giảm 16 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -16.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 19050000.0,
+   "quote": "+ Doanh số chung 19,05 triệu USD, giảm 19 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -19.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

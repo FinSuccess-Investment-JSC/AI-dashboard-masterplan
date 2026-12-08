@@ -1,0 +1,40 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
+ "title": "FMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 08/2023 (ĐÃ HỢP NHẤT)",
+ "period": "2023-08",
+ "consolidated": true,
+ "publication_date": "2023-09-02",
+ "fetched_at": "2026-12-08T14:41:33Z",
+ "sha256": "238dfc24d3e0ab2cc23bdd263a0e92116cece9ab1e00fe83ffebb20983cf0d53",
+ "text": "Lượt xem: 2678\nHoạt động tháng 08/2023:\n+ Sản xuất tôm thành phẩm 1.981 tấn, bằng 105% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 75 tấn, bằng 54% so cùng kỳ năm trước, nhưng tăng 14% so với tháng trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 2.008 tấn, bằng 115% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 85 tấn, bằng 33% so cùng kỳ năm trước.\n+ Doanh số chung tháng 8 đạt 22,4 triệu USD, nhỉnh hơn một chút so cùng kỳ năm trước là 22,1 triệu USD.\nSo cùng kỳ năm trước, sản lượng tiêu thụ tôm tăng 15% nhưng doanh số chỉ tăng khoảng 1% do giá tiêu thụ tôm thế giới đang ở mức thấp.\nĐây là tháng tăng trưởng dương đầu tiên trong năm nay, mức tăng trưởng tuy nhẹ nhưng cho thấy sự chuyển động phục hồi tiêu thụ.\n+ Tình hình nuôi tôm: Bắt đầu có tôm thu hoạch từ khu nuôi mới. Khu nuôi cũ mới thả nuôi xong gần 1 tháng.\nChúc nhà đầu tư, cổ đông có những ngày nghỉ lễ vui vẻ, hạnh phúc bên gia đình, người thân, bạn bè.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1981,
+   "quote": "+ Sản xuất tôm thành phẩm 1.981 tấn, bằng 105% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 5.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 75,
+   "quote": "+ Sản xuất nông sản thành phẩm 75 tấn, bằng 54% so cùng kỳ năm trước, nhưng tăng 14% so với tháng trước.",
+   "disclosed_yoy_pct": 14.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2008,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.008 tấn, bằng 115% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 15.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 85,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 85 tấn, bằng 33% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -67.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 22400000.0,
+   "quote": "+ Doanh số chung tháng 8 đạt 22,4 triệu USD, nhỉnh hơn một chút so cùng kỳ năm trước là 22,1 triệu USD."
+  }
+ }
+}

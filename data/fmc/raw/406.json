@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/406-fmc-tin-vắn-hoạt-động-tháng-03-2025-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 03/2025 (CÓ HỢP NHẤT)",
+ "period": "2025-03",
+ "consolidated": true,
+ "publication_date": "2025-04-01",
+ "fetched_at": "2026-12-08T14:41:04Z",
+ "sha256": "29e9224bc6ba1c2739ded883d956359d3e90754dcb718ca80ddc3760ce16aece",
+ "text": "Lượt xem: 2355\nHoạt động tháng 03/2025:\n+ Sản xuất tôm thành phẩm 2.549 tấn, tăng 27 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 153 tấn, tăng 36 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 2.016 tấn, tăng 19 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 89 tấn, tăng 51 % so cùng kỳ năm trước.\n+ Doanh số chung 23,62 triệu USD, tăng 23 % so cùng kỳ năm trước.\n+ Nuôi tôm: Khu nuôi mới đã bắt đầu thả giống vụ chính vào những ngày cuối tháng 3. Theo kế hoạch, khu cũ cũng sẽ tiến hành thả giống giữa tháng 4.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2549,
+   "quote": "+ Sản xuất tôm thành phẩm 2.549 tấn, tăng 27 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 27.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 153,
+   "quote": "+ Sản xuất nông sản thành phẩm 153 tấn, tăng 36 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 36.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2016,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.016 tấn, tăng 19 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 19.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 89,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 89 tấn, tăng 51 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 51.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 23620000.0,
+   "quote": "+ Doanh số chung 23,62 triệu USD, tăng 23 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 23.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

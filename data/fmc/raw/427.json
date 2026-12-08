@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 9/2025 (HỢP NHẤT)",
+ "period": "2025-09",
+ "consolidated": true,
+ "publication_date": "2025-10-01",
+ "fetched_at": "2026-12-08T14:40:54Z",
+ "sha256": "8e5040070d94c190d9a29ec0211f9e5a1a613fde731745263f961b3417905803",
+ "text": "Lượt xem: 2322\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 9/2025 (HỢP NHẤT)\n• Sản xuất:\n+ Tôm thành phẩm: 2.709 tấn, bằng 117% so với cùng kỳ năm trước.\n+ Nông sản thành phẩm: 83 tấn, bằng 108% so với cùng kỳ năm trước.\n• Tiêu thụ:\n+ Tôm thành phẩm tiêu thụ: 2.248 tấn, bằng 85% so với cùng kỳ năm trước.\n+ Nông sản tiêu thụ: 93 tấn, bằng 74% so với cùng kỳ năm trước.\n• Doanh thu hợp nhất: 29,54 triệu USD, bằng 98% so với cùng kỳ năm trước\n• Hoạt động nuôi tôm: các vùng nuôi đã cải tạo xong, chờ điều kiện thời tiết thích hợp sẽ thả giống cho vụ nghịch.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2709,
+   "quote": "+ Tôm thành phẩm: 2.709 tấn, bằng 117% so với cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 17.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 83,
+   "quote": "+ Nông sản thành phẩm: 83 tấn, bằng 108% so với cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 8.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2248,
+   "quote": "+ Tôm thành phẩm tiêu thụ: 2.248 tấn, bằng 85% so với cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -15.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 93,
+   "quote": "+ Nông sản tiêu thụ: 93 tấn, bằng 74% so với cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -26.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "bulletin_consolidated_revenue_usd": {
+   "value": 29540000.0,
+   "quote": "• Doanh thu hợp nhất: 29,54 triệu USD, bằng 98% so với cùng kỳ năm trước",
+   "disclosed_yoy_pct": -2.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

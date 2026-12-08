@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/395-fmc-tin-vắn-hoạt-động-tháng-9-2024-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 9/2024 (CÓ HỢP NHẤT)",
+ "period": "2024-09",
+ "consolidated": true,
+ "publication_date": "2024-10-03",
+ "fetched_at": "2026-12-08T14:41:13Z",
+ "sha256": "5be85df6d42b6469ee789885b884aa41350623441c06d7a31ee73cdb6a789fca",
+ "text": "Lượt xem: 2662\nHoạt động tháng 09/2024:\n+ Sản xuất tôm thành phẩm 2.309 tấn, bằng 99 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 77 tấn, bằng 90 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 2.638 tấn, bằng 147 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 126 tấn, bằng 98 % so cùng kỳ năm trước.\n+ Doanh số chung: 30,16 triệu USD, bằng 148,5 % so cùng kỳ năm trước.\n- Các trại nuôi của FMC đang cải tạo ao, chuẩn bị mọi điều kiện tốt nhất có thể để phục vụ cho đợt thả giống mới.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2309,
+   "quote": "+ Sản xuất tôm thành phẩm 2.309 tấn, bằng 99 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -1.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 77,
+   "quote": "+ Sản xuất nông sản thành phẩm 77 tấn, bằng 90 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -10.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2638,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.638 tấn, bằng 147 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 47.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 126,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 126 tấn, bằng 98 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -2.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 30160000.0,
+   "quote": "+ Doanh số chung: 30,16 triệu USD, bằng 148,5 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 48.5,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/409-fmc-tin-vắn-hoạt-động-tháng-04-2025-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 04/2025 (CÓ HỢP NHẤT)",
+ "period": "2025-04",
+ "consolidated": true,
+ "publication_date": "2025-05-02",
+ "fetched_at": "2026-12-08T14:41:02Z",
+ "sha256": "b4f8bac2d72372dd689dded992724eab71cb0cbee80bbbc3502fdfe23a6fa0e6",
+ "text": "Lượt xem: 2108\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 04/2025 (CÓ HỢP NHẤT)\nHoạt động tháng 04/2025:\n+ Sản xuất tôm thành phẩm 2.364 tấn, tăng 11 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 132 tấn, bằng 61 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.961 tấn, tăng 37 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 55 tấn, tăng 32 % so cùng kỳ năm trước.\n+ Doanh số chung 23,83 triệu USD, tăng 46 % so cùng kỳ năm trước.\nDoanh số tăng mạnh nguyên nhân từ việc tăng tốc xuất khẩu các đơn hàng xuất Mỹ trong đợt hoãn thuế đối ứng 90 ngày.\n+ Nuôi tôm: việc thả giống vụ chính dự kiến hoàn tất trong tháng 5.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2364,
+   "quote": "+ Sản xuất tôm thành phẩm 2.364 tấn, tăng 11 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 11.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 132,
+   "quote": "+ Sản xuất nông sản thành phẩm 132 tấn, bằng 61 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -39.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1961,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.961 tấn, tăng 37 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 37.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 55,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 55 tấn, tăng 32 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 32.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 23830000.0,
+   "quote": "+ Doanh số chung 23,83 triệu USD, tăng 46 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 46.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

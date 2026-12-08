@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/420-fmc-tin-vắn-hoạt-động-tháng-05-2025-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 05/2025 (CÓ HỢP NHẤT)",
+ "period": "2025-05",
+ "consolidated": true,
+ "publication_date": "2025-06-02",
+ "fetched_at": "2026-12-08T14:41:00Z",
+ "sha256": "f17953e656ae937fc97dc78b5defa11443063b298c495ffd642f907f1ac34779",
+ "text": "Lượt xem: 2305\nHoạt động tháng 05/2025:\n+ Sản xuất tôm thành phẩm 2.469 tấn, tăng 3 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 82 tấn, bằng 41 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.781 tấn, tăng 28 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 73 tấn, bằng 59 % so cùng kỳ năm trước.\n+ Doanh số chung 21 triệu USD, tăng 39 % so cùng kỳ năm trước.\n(Thực tế doanh số của tháng 5 cao hơn 21 triệu USD nhưng nhiều lô hàng xuất Mỹ theo điều kiện DDP chưa được ghi nhận doanh thu trong tháng theo chuẩn mực kế toán Việt Nam. Những lô này sẽ được ghi nhận doanh thu vào tháng sau).\n+ Nuôi tôm: vùng nuôi FMC đang bắt đầu có tôm thu họach.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2469,
+   "quote": "+ Sản xuất tôm thành phẩm 2.469 tấn, tăng 3 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 3.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 82,
+   "quote": "+ Sản xuất nông sản thành phẩm 82 tấn, bằng 41 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -59.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1781,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.781 tấn, tăng 28 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 28.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 73,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 73 tấn, bằng 59 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -41.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 21000000.0,
+   "quote": "+ Doanh số chung 21 triệu USD, tăng 39 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 39.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
+ "title": "FMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 01/2024 (CÓ HỢP NHẤT)",
+ "period": "2024-01",
+ "consolidated": true,
+ "publication_date": "2024-02-02",
+ "fetched_at": "2026-12-08T14:41:27Z",
+ "sha256": "ce5d8e3e0f618c8aa7d148e711829683d8320ea7de79be1ea3790ac0c565edc1",
+ "text": "Lượt xem: 2648\nFMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 01/2024 (CÓ HỢP NHẤT)\nHoạt động tháng 01/2024:\n+ Sản xuất tôm thành phẩm 1.250 tấn, tăng hơn gấp đôi so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 65 tấn, bằng 80 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.614 tấn, bằng 145 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 189 tấn, bằng 116 % so cùng kỳ năm trước.\n+ Doanh số chung: 19,2 triệu USD, bằng 126 % so cùng kỳ năm trước.\nHoạt động chăm lo tất cả người lao động trong công ty đã thực hiện tươm tất hết mức trong khả năng. Từng phần quà và thưởng Tết đã chuyển xong tới tay người lao động.\nCác nhà máy chế biến của công ty đang tất bật chế biến trước đơn hàng, chuẩn bị cho những chuyến hàng xuất đầu năm âm lịch ngay khi vào việc lại sau kỳ nghỉ Tết Nguyên đán dài 8 ngày. Năm nay công nhân trại tôm và lãnh đạo công ty sẽ có trải nghiệm đón cái Tết đầu tiên ở trại tôm, bởi đây là năm đầu tiên công ty triển khai tôm mùa nghịch đã thả giống từ cuối tháng 11/2023.\nNhân dịp xuân về, FMC xin bày tỏ sự cảm mến và tri ân đến tất cả người lao động, quý khách hàng, đối tác, nhà cung cấp nguyên vật liệu, quý cổ đông đã tin tưởng, đồng hành, gắn bó với FMC, cũng như sự hỗ trợ từ các cơ quan ban ngành giúp FMC vượt qua năm 2023 đầy gian khó.\nKính chúc mọi người năm mới An khang Thịnh vượng, Vạn sự như ý.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1250,
+   "quote": "+ Sản xuất tôm thành phẩm 1.250 tấn, tăng hơn gấp đôi so cùng kỳ năm trước."
+  },
+  "agricultural_production_tonnes": {
+   "value": 65,
+   "quote": "+ Sản xuất nông sản thành phẩm 65 tấn, bằng 80 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -20.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1614,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.614 tấn, bằng 145 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 45.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 189,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 189 tấn, bằng 116 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 16.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 19200000.0,
+   "quote": "+ Doanh số chung: 19,2 triệu USD, bằng 126 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 26.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

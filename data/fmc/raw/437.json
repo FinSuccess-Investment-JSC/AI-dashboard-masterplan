@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/437-fmc-tin-vắn-hoạt-động-tháng-01-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 01/2026 (HỢP NHẤT)",
+ "period": "2026-01",
+ "consolidated": true,
+ "publication_date": "2026-02-02",
+ "fetched_at": "2026-12-08T14:40:48Z",
+ "sha256": "f0cd874171ad683a8000bbc36bc67711123dca9173a4f350a84cad7dc41d497c",
+ "text": "Lượt xem: 1957\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 01/2026 (HỢP NHẤT):\n• Sản xuất:\n+ Tôm thành phẩm: 1.415 tấn, giảm 4% so cùng kỳ năm trước.\n+ Nông sản thành phẩm: 43 tấn, giảm 5% so cùng kỳ năm trước.\n• Tiêu thụ:\n+ Tôm thành phẩm tiêu thụ: 1.863 tấn, giảm 19 % so cùng kỳ năm trước.\n+ Nông sản thành phẩm tiêu thụ: 129 tấn, tăng 146 % so cùng kỳ năm trước.\n• Doanh thu hợp nhất: 20,4 triệu USD, giảm 21% so cùng kỳ năm trước.\n• Nuôi tôm: dự kiến khu nuôi cũ sẽ hoàn tất thả giống trước Tết Nguyên đán, và sau Tết Nguyên đán sẽ tiếp tục thả giống ở khu nuôi mới.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1415,
+   "quote": "+ Tôm thành phẩm: 1.415 tấn, giảm 4% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -4.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 43,
+   "quote": "+ Nông sản thành phẩm: 43 tấn, giảm 5% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -5.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1863,
+   "quote": "+ Tôm thành phẩm tiêu thụ: 1.863 tấn, giảm 19 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -19.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 129,
+   "quote": "+ Nông sản thành phẩm tiêu thụ: 129 tấn, tăng 146 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 146.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "bulletin_consolidated_revenue_usd": {
+   "value": 20400000.0,
+   "quote": "• Doanh thu hợp nhất: 20,4 triệu USD, giảm 21% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -21.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

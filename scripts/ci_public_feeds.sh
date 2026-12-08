@@ -93,6 +93,9 @@ python scripts/fetch_livestock_financials.py && python scripts/build_livestock_f
 python scripts/fetch_re_financials.py && python scripts/build_re_financials.py || true
 python scripts/fetch_retail_financials.py && python scripts/build_retail_financials.py || true
 python scripts/fetch_seafood_financials.py && python scripts/build_seafood_financials.py || true
+# FMC (08/12/2026): bản tin tháng Tin Sao Ta (fimexvn.com) → data/fmc/verified.json + raw/ + data/fmc-monthly.js (Tôm › Sản lượng doanh nghiệp).
+# Chỉ tải ngày 1–15 giờ VN (FMC đăng đầu tháng), các ngày khác chỉ dựng lại; số mâu thuẫn vào data/fmc/review.json, không ghi đè; lỗi nguồn giữ dữ liệu cũ.
+python scripts/update_fmc_monthly.py --scheduled || echo "::warning::update_fmc_monthly lỗi, giữ data/fmc-monthly.js cũ"
 python scripts/fetch_beer_financials.py && python scripts/build_beer_financials.py || true
 python scripts/fetch_dairy_financials.py && python scripts/build_dairy_financials.py || true
 python scripts/fetch_plastic_financials.py && python scripts/build_plastic_financials.py || true

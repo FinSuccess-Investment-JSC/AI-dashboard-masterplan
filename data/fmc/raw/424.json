@@ -1,0 +1,38 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 7/2025 (CÓ HỢP NHẤT)",
+ "period": "2025-07",
+ "consolidated": true,
+ "publication_date": "2025-08-01",
+ "fetched_at": "2026-12-08T14:40:58Z",
+ "sha256": "08556261a55e660c13372b67508790337ce7ca29efeea2002401e47fae410ca5",
+ "text": "Lượt xem: 2510\nTháng 7 năm 2025, Công ty Cổ phần Thực phẩm Sao Ta (FMC) ghi nhận kết quả kinh doanh hợp nhất với những điểm nổi bật sau:\n-\nDoanh số chung\n: Tổng doanh số trong tháng đạt 38,3 triệu USD, tương đương 123% so với cùng kỳ năm trước.\n-\nSản phẩm Tôm:\n+ Sản lượng sản xuất tôm thành phẩm là 3.545 tấn, đạt 87% so với cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.898 tấn, bằng 107% so với cùng kỳ năm trước.\n-\nSản phẩm Nông sản:\n+ Sản lượng sản xuất nông sản thành phẩm đạt 84 tấn, ghi nhận mức tăng trưởng ấn tượng bằng 424% so với cùng kỳ.\n+ Sản lượng tiêu thụ nông sản thành phẩm đạt 96 tấn, bằng 65% so với cùng kỳ.\n-\nHoạt động Nuôi tôm\n: Công ty đã hoàn tất công tác thu hoạch tôm tại các vùng nuôi trực thuộc FMC.",
+ "parsed": {
+  "sales_usd": {
+   "value": 38300000.0,
+   "quote": ": Tổng doanh số trong tháng đạt 38,3 triệu USD, tương đương 123% so với cùng kỳ năm trước."
+  },
+  "shrimp_production_tonnes": {
+   "value": 3545,
+   "quote": "+ Sản lượng sản xuất tôm thành phẩm là 3.545 tấn, đạt 87% so với cùng kỳ năm trước."
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2898,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.898 tấn, bằng 107% so với cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 7.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 84,
+   "quote": "+ Sản lượng sản xuất nông sản thành phẩm đạt 84 tấn, ghi nhận mức tăng trưởng ấn tượng bằng 424% so với cùng kỳ.",
+   "disclosed_yoy_pct": 324.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 96,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 96 tấn, bằng 65% so với cùng kỳ.",
+   "disclosed_yoy_pct": -35.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

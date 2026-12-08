@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 08/2026 (HỢP NHẤT)",
+ "period": "2026-08",
+ "consolidated": true,
+ "publication_date": "2026-09-03",
+ "fetched_at": "2026-12-08T14:40:35Z",
+ "sha256": "c9353f9c08265235aa4a47fc88ee98abde930f2feaac1cf559c3c8017ece221f",
+ "text": "Lượt xem: 1714\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 08/2026 (HỢP NHẤT)\nHoạt động tháng 08/2026:\n+ Sản xuất tôm thành phẩm đạt 3.791 tấn, tăng 31% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm đạt 64 tấn, giảm 27% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.578 tấn, giảm 13% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm đạt 99 tấn, giảm 16% so cùng kỳ năm trước.\n+ Doanh số chung đạt 32,1 triệu USD, giảm 13% so cùng kỳ năm trước.\n+ Hoạt động nuôi tôm tại các vùng trại duy trì tăng trưởng ổn định, năng suất thu hoạch khả quan. Lịch thả nuôi được bố trí hợp lý, kết hợp thu hoạch luân phiên, giúp chủ động nguyên liệu, duy trì công suất chế biến và tối ưu hóa hiệu quả phối hợp giữa vùng nuôi và nhà máy FMC.\nNhìn chung, tháng 8/2026 FMC ghi nhận sự tăng trưởng nổi bật ở mảng chế biến tôm và mảng nuôi tôm. Kết quả sản xuất tích cực tiếp tục khẳng định nền tảng năng lực chế biến và quy mô hoạt động của FMC, tạo dấu ấn đáng chú ý trong bức tranh hoạt động tháng 8/2026\n.\nVà trên là nền tảng vững chắc cho việc tăng tốc giao hàng những tháng tới đến các thị trường lớn tiêu thụ cuối năm.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 3791,
+   "quote": "+ Sản xuất tôm thành phẩm đạt 3.791 tấn, tăng 31% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 31.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 64,
+   "quote": "+ Sản xuất nông sản thành phẩm đạt 64 tấn, giảm 27% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -27.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2578,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.578 tấn, giảm 13% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -13.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 99,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 99 tấn, giảm 16% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -16.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 32100000.0,
+   "quote": "+ Doanh số chung đạt 32,1 triệu USD, giảm 13% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -13.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

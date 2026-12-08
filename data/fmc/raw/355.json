@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
+ "title": "FMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 09/2023 (ĐÃ HỢP NHẤT)",
+ "period": "2023-09",
+ "consolidated": true,
+ "publication_date": "2023-10-02",
+ "fetched_at": "2026-12-08T14:41:31Z",
+ "sha256": "dfdd5331a902b5e8c326b11d6dbe1ad0adbf408de0f322655e371afb5ce3ee5a",
+ "text": "Lượt xem: 2636\nFMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 09/2023 (ĐÃ HỢP NHẤT)\nHoạt động tháng 09/2023:\n+ Sản xuất tôm thành phẩm 2.339 tấn, bằng 157% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 85 tấn, bằng 74% so cùng kỳ năm trước, nhưng tăng 13% so với tháng trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.799 tấn, bằng 139% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 128 tấn, bằng 193% so cùng kỳ năm trước.\n+ Doanh số chung tháng 9 đạt 20.3 triệu USD, bằng 125% so cùng kỳ năm trước.\nFMC đang tiến trình phục hồi, rút ngắn giảm sút ở 6 tháng đầu năm. Hiện nay tập trung chế biến các đơn hàng cao cấp cho các hợp đồng giao quý 4.\n+ Trại tôm đang quá trình thu hoạch, đã thu gần 2.000 tấn, góp phần chủ động nguyên liệu và giảm giá thành sản phẩm cuối cùng và thời gian thu hoạch còn kéo dài đến tháng 11. Ngay sau đó sẽ tiếp tục thả nuôi.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2339,
+   "quote": "+ Sản xuất tôm thành phẩm 2.339 tấn, bằng 157% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 57.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 85,
+   "quote": "+ Sản xuất nông sản thành phẩm 85 tấn, bằng 74% so cùng kỳ năm trước, nhưng tăng 13% so với tháng trước.",
+   "disclosed_yoy_pct": 13.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1799,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.799 tấn, bằng 139% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 39.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 128,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 128 tấn, bằng 193% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 93.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 20300000.0,
+   "quote": "+ Doanh số chung tháng 9 đạt 20.3 triệu USD, bằng 125% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 25.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

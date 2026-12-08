@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/383-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2024-có-hợp-nhất.html",
+ "title": "FMC: Tin vắn hoạt động tháng 5/2024 (có hợp nhất)",
+ "period": "2024-05",
+ "consolidated": true,
+ "publication_date": "2024-06-01",
+ "fetched_at": "2026-12-08T14:41:19Z",
+ "sha256": "edabc9ade1a240a25fbd439f83582c0e6e38ed3efe1e041914e1ddb7ef16db4f",
+ "text": "Lượt xem: 2655\nFMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 05/2024 (CÓ HỢP NHẤT)\nHoạt động tháng 05/2024:\n+ Sản xuất tôm thành phẩm 2.389 tấn, bằng 87 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 202 tấn, bằng 165% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.419 tấn, bằng 153 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 123 tấn, bằng 107 % so cùng kỳ năm trước.\n+ Doanh số chung: 15,55 triệu USD, bằng 143 % so cùng kỳ năm trước.\n+ Nuôi tôm: Đã thả giống xong khu mới và phần còn lại hoàn tất trong nửa tháng tới. Tôm phát triển tốt.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2389,
+   "quote": "+ Sản xuất tôm thành phẩm 2.389 tấn, bằng 87 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -13.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 202,
+   "quote": "+ Sản xuất nông sản thành phẩm 202 tấn, bằng 165% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 65.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1419,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.419 tấn, bằng 153 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 53.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 123,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 123 tấn, bằng 107 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 7.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 15550000.0,
+   "quote": "+ Doanh số chung: 15,55 triệu USD, bằng 143 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 43.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

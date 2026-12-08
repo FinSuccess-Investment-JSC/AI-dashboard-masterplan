@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 09/2026 (HỢP NHẤT)",
+ "period": "2026-09",
+ "consolidated": true,
+ "publication_date": "2026-10-01",
+ "fetched_at": "2026-12-08T14:40:33Z",
+ "sha256": "78f3bc32647343feb3f5f3f13d9fadecc6a6bf057ba8f6bde229d4582284898c",
+ "text": "Lượt xem: 1323\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 09/2026 (HỢP NHẤT)\nHoạt động tháng 09/2026:\n+ Sản xuất tôm thành phẩm đạt 2.623 tấn, giảm nhẹ gần 4% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm đạt 45 tấn, giảm 46% so cùng kỳ.\n+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.933 tấn, giảm 14% so cùng kỳ.\n+ Sản lượng tiêu thụ nông sản thành phẩm đạt 56 tấn, giảm 40% so cùng kỳ.\n+ Doanh số chung đạt 23,28 triệu USD, giảm 15% so cùng kỳ.\n+ Nuôi tôm: dự kiến hoàn tất thu hoạch tuần đầu tháng 10. Tổng quan, ở quý III tập trung thu hoạch vụ tôm nuôi chính trong năm và sản lượng thu hoạch rất tốt, góp phần to lớn vào kết quả hoạt động kinh doanh quý III sẽ vượt trội.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2623,
+   "quote": "+ Sản xuất tôm thành phẩm đạt 2.623 tấn, giảm nhẹ gần 4% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -4.0,
+   "disclosed_yoy_qualifier": "gần"
+  },
+  "agricultural_production_tonnes": {
+   "value": 45,
+   "quote": "+ Sản xuất nông sản thành phẩm đạt 45 tấn, giảm 46% so cùng kỳ.",
+   "disclosed_yoy_pct": -46.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1933,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.933 tấn, giảm 14% so cùng kỳ.",
+   "disclosed_yoy_pct": -14.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 56,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 56 tấn, giảm 40% so cùng kỳ.",
+   "disclosed_yoy_pct": -40.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 23280000.0,
+   "quote": "+ Doanh số chung đạt 23,28 triệu USD, giảm 15% so cùng kỳ.",
+   "disclosed_yoy_pct": -15.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/389-fmc-tin-vắn-hoạt-động-tháng-07-2024-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 07/2024 (CÓ HỢP NHẤT)",
+ "period": "2024-07",
+ "consolidated": true,
+ "publication_date": "2024-08-01",
+ "fetched_at": "2026-12-08T14:41:17Z",
+ "sha256": "fb62a81dfe7b0e8e82cf8cf30fd8dade9d9505f5e2af80f70026304e97fc7d3a",
+ "text": "Lượt xem: 2418\nHoạt động tháng 07/2024:\n+ Sản xuất tôm thành phẩm 4.098 tấn, bằng 175 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 20 tấn, bằng 30 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 2.713 tấn, bằng 107 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 147 tấn, bằng 78 % so cùng kỳ năm trước.\n+ Doanh số chung: 31,25 triệu USD, bằng 108,5 % so cùng kỳ năm trước.\nNhận xét:\n- Sản lượng và doanh số tiêu thụ đều tăng cùng chiều sản lượng chế biến. FMC đủ đơn hàng tăng trưởng hai con số năm nay.\n- Tôm nuôi đã thu hoạch xong farm mới và đang thu hoạch farm cũ, dự kiến giữa tháng 9 hoàn tất. Tình hình thời tiết bất thường, bất lợi nên việc thả nuôi vụ tiếp theo ở quý 4, khi ngớt mưa, nhằm giảm rủi ro. Kết quả nuôi tôm khá ổn, dù dịch bệnh đã làm tôm phát triển không như mong muốn.\n- Vụ kiện CVD và AD ở Hoa Kỳ đang chờ đợi một số thông báo từ DOC. Nhìn chung thị trường Hoa Kỳ tiềm ẩn nhiều rủi ro, nhưng từ năm 2020 đến nay FMC đã có sách lược thị trường phù hợp cho mình, giảm thiểu rủi ro.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 4098,
+   "quote": "+ Sản xuất tôm thành phẩm 4.098 tấn, bằng 175 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 75.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 20,
+   "quote": "+ Sản xuất nông sản thành phẩm 20 tấn, bằng 30 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -70.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2713,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.713 tấn, bằng 107 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 7.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 147,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 147 tấn, bằng 78 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -22.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 31250000.0,
+   "quote": "+ Doanh số chung: 31,25 triệu USD, bằng 108,5 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 8.5,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

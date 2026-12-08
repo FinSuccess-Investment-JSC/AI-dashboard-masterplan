@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/351-fmc-tin-vắn-hoạt-động-tháng-7-2023-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 7/2023 (HỢP NHẤT)",
+ "period": "2023-07",
+ "consolidated": true,
+ "publication_date": "2023-08-01",
+ "fetched_at": "2026-12-08T14:41:35Z",
+ "sha256": "58b34864041968171a9b464a4a0567f36a923fff2c958ec1af59dc81cbf20790",
+ "text": "Lượt xem: 3086\nFMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 07/2023 (ĐÃ HỢP NHẤT)\nHoạt động tháng 07/2023:\n+ Sản xuất tôm thành phẩm 2.338 tấn, bằng 109% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 66 tấn, bằng 54% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.953 tấn, bằng 119 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 187 tấn, bằng 89% so cùng kỳ năm trước.\n+ Doanh số chung tháng 7 đạt 21,3 triệu USD, tương đương cùng kỳ năm trước, nhưng tăng 18% so tháng 6/2023, cho thấy xu thế đang phục hồi.\n+ Tình hình nuôi tôm: giữa tháng 7 đã thả giống xong khu mới. Khu cũ đang thả giống vụ hai, dự kiến 5/8 hoàn tất việc thả giống.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2338,
+   "quote": "+ Sản xuất tôm thành phẩm 2.338 tấn, bằng 109% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 9.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 66,
+   "quote": "+ Sản xuất nông sản thành phẩm 66 tấn, bằng 54% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -46.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1953,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.953 tấn, bằng 119 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 19.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 187,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 187 tấn, bằng 89% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -11.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 21300000.0,
+   "quote": "+ Doanh số chung tháng 7 đạt 21,3 triệu USD, tương đương cùng kỳ năm trước, nhưng tăng 18% so tháng 6/2023, cho thấy xu thế đang phục hồi.",
+   "disclosed_yoy_pct": 18.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

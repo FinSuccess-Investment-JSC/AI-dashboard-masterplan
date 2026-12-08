@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/359-fmc-thông-tin-cơ-bản-hoạt-động-tháng-10-2023-đã-hợp-nhất.html",
+ "title": "FMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 10/2023 (ĐÃ HỢP NHẤT)",
+ "period": "2023-10",
+ "consolidated": true,
+ "publication_date": "2023-11-01",
+ "fetched_at": "2026-12-08T14:41:29Z",
+ "sha256": "f2eb7f7555b092877e05a6641072731dc72de0d97bdf58e8ec62cb53890c3e74",
+ "text": "Lượt xem: 2635\nFMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 10/2023 (ĐÃ HỢP NHẤT)\nHoạt động tháng 10/2023:\n+ Sản xuất tôm thành phẩm 2.569 tấn, bằng 144% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 133 tấn, bằng 135% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.659 tấn, bằng 111% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 137 tấn, bằng 67% so cùng kỳ năm trước.\n+ Doanh số chung tháng 10 đạt 18,45 triệu USD, bằng 95% so cùng kỳ năm trước.\n+ Nuôi tôm: Khu nuôi cũ đang thu hoạch khoảng 80%. Khu nuôi mới đã thu hoạch xong trước đó, dự kiến sẽ thả nuôi lại trong tháng 11.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2569,
+   "quote": "+ Sản xuất tôm thành phẩm 2.569 tấn, bằng 144% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 44.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 133,
+   "quote": "+ Sản xuất nông sản thành phẩm 133 tấn, bằng 135% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 35.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1659,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.659 tấn, bằng 111% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 11.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 137,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 137 tấn, bằng 67% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -33.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 18450000.0,
+   "quote": "+ Doanh số chung tháng 10 đạt 18,45 triệu USD, bằng 95% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -5.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

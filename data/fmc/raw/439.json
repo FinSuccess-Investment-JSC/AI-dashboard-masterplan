@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/439-fmc-tin-vắn-hoạt-động-tháng-02-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 02/2026 (HỢP NHẤT)",
+ "period": "2026-02",
+ "consolidated": true,
+ "publication_date": "2026-03-02",
+ "fetched_at": "2026-12-08T14:40:46Z",
+ "sha256": "52e04d0c7363d56e6b0c2786036293a92f3acff23125f8a761de095ab882fbbb",
+ "text": "Lượt xem: 1893\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 02/2026 (HỢP NHẤT)\nHoạt động tháng 02/2026:\n+ Sản xuất tôm thành phẩm 898 tấn, giảm 53% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 53 tấn, giảm 21% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 951 tấn, giảm 47% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 77 tấn, giảm 19 % so cùng kỳ năm trước.\n+ Doanh số chung 10,85 triệu USD, giảm 48 % so cùng kỳ năm trước.\nLịch nghỉ Tết Nguyên đán năm nay dài, rơi vào tháng 2/2026 nên ảnh hưởng nhiều đến kết quả hoạt động của tháng.\n+ Nuôi tôm : đã hoàn tất thả giống ở khu nuôi cũ, đang chuẩn bị thả giống tiếp ở khu nuôi mới.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 898,
+   "quote": "+ Sản xuất tôm thành phẩm 898 tấn, giảm 53% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -53.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 53,
+   "quote": "+ Sản xuất nông sản thành phẩm 53 tấn, giảm 21% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -21.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 951,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 951 tấn, giảm 47% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -47.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 77,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 77 tấn, giảm 19 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -19.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 10850000.0,
+   "quote": "+ Doanh số chung 10,85 triệu USD, giảm 48 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -48.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

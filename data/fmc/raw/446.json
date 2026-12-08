@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/446-fmc-tin-vắn-hoạt-động-tháng-04-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 04/2026 (HỢP NHẤT)",
+ "period": "2026-04",
+ "consolidated": true,
+ "publication_date": "2026-05-02",
+ "fetched_at": "2026-12-08T14:40:43Z",
+ "sha256": "a7014a353eb8fd394035e8e7f37321d4ce3606bb26f52611127ea7f8f51722d8",
+ "text": "Lượt xem: 1699\nHoạt động tháng 04/2026:\n+ Sản xuất tôm thành phẩm 2.769 tấn, tăng 17% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 69 tấn, giảm 47% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.545 tấn, giảm 21% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 99 tấn, tăng 80 % so cùng kỳ năm trước.\n+ Doanh số chung 18,35 triệu USD, giảm 22 % so cùng kỳ năm trước.\n+ Nuôi tôm: Thu hoạch gần xong trại Xuân Phú và sẽ thả giống nuôi từ giữa tháng 5. Trại nuôi Vĩnh Thuận đã thả giống được gần hai tháng, sẽ thu hoạch tỉa từ giữa tháng 5.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2769,
+   "quote": "+ Sản xuất tôm thành phẩm 2.769 tấn, tăng 17% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 17.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 69,
+   "quote": "+ Sản xuất nông sản thành phẩm 69 tấn, giảm 47% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -47.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1545,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.545 tấn, giảm 21% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -21.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 99,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 99 tấn, tăng 80 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 80.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 18350000.0,
+   "quote": "+ Doanh số chung 18,35 triệu USD, giảm 22 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -22.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

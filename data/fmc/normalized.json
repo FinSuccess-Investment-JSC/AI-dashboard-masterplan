@@ -1307,7 +1307,9 @@
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/269-tin-vắn-sơ-kết-hoạt-động-tháng-11-2021-đã-hợp-nhất.html",
      "publication_date": "2021-12-01",
      "status": "reported",
-     "quote": "Trong tháng FMC đã chế biến được 2.360 tấn tôm đông lạnh thành phẩm, bằng 122% so cùng kỳ năm trước. Sản lượng tôm tiêu thụ 1.697 tấn, bằng 107% so cùng kỳ năm trước. Chỉ có nông sản chỉ đạt mức tiêu thụ 106 tấn, bằng 68% so cùng kỳ năm rồi. Doanh số chung đạt 20,3 triệu USD, tăng 14% so cùng kỳ năm rồi."
+     "quote": "Trong tháng FMC đã chế biến được 2.360 tấn tôm đông lạnh thành phẩm, bằng 122% so cùng kỳ năm trước. Sản lượng tôm tiêu thụ 1.697 tấn, bằng 107% so cùng kỳ năm trước. Chỉ có nông sản chỉ đạt mức tiêu thụ 106 tấn, bằng 68% so cùng kỳ năm rồi. Doanh số chung đạt 20,3 triệu USD, tăng 14% so cùng kỳ năm rồi.",
+     "disclosed_yoy_pct": 22.0,
+     "disclosed_yoy_qualifier": null
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/269-tin-vắn-sơ-kết-hoạt-động-tháng-11-2021-đã-hợp-nhất.html",
@@ -2546,7 +2548,7 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 101.36294800605755,
+   "sell_through_pct": 101.36294800605754,
    "production_minus_sales_tonnes": -27,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": null,
@@ -2557,7 +2559,9 @@
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
      "publication_date": "2023-09-02",
      "status": "reported",
-     "quote": "+ Sản xuất nông sản thành phẩm 75 tấn, bằng 54% so cùng kỳ năm trước, nhưng tăng 14% so với tháng trước."
+     "quote": "+ Sản xuất nông sản thành phẩm 75 tấn, bằng 54% so cùng kỳ năm trước, nhưng tăng 14% so với tháng trước.",
+     "disclosed_yoy_pct": -46.0,
+     "disclosed_yoy_qualifier": null
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
@@ -2649,7 +2653,9 @@
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
      "publication_date": "2023-10-02",
      "status": "reported",
-     "quote": "+ Sản xuất nông sản thành phẩm 85 tấn, bằng 74% so cùng kỳ năm trước, nhưng tăng 13% so với tháng trước."
+     "quote": "+ Sản xuất nông sản thành phẩm 85 tấn, bằng 74% so cùng kỳ năm trước, nhưng tăng 13% so với tháng trước.",
+     "disclosed_yoy_pct": -26.0,
+     "disclosed_yoy_qualifier": null
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
@@ -2940,7 +2946,7 @@
    },
    "sell_through_pct": 129.12,
    "production_minus_sales_tonnes": -364,
-   "production_minus_sales_ytd_tonnes": -364,
+   "production_minus_sales_ytd_tonnes": -364.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-mo-man-nam-2024-tang-71-30005.html",
@@ -3320,7 +3326,7 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 59.397237337798245,
+   "sell_through_pct": 59.39723733779824,
    "production_minus_sales_tonnes": 970,
    "production_minus_sales_ytd_tonnes": 1557.0,
    "vn_shrimp_export_yoy_pct": null,
@@ -3666,7 +3672,7 @@
     "3": 43.4219,
     "12": null
    },
-   "sell_through_pct": 114.24859246427025,
+   "sell_through_pct": 114.24859246427023,
    "production_minus_sales_tonnes": -329,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": null,
@@ -3762,7 +3768,7 @@
     "3": 37.0237,
     "12": null
    },
-   "sell_through_pct": 109.48553054662379,
+   "sell_through_pct": 109.4855305466238,
    "production_minus_sales_tonnes": -177,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": null,
@@ -3858,7 +3864,7 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 110.08684034736139,
+   "sell_through_pct": 110.08684034736137,
    "production_minus_sales_tonnes": -151,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": null,
@@ -4011,7 +4017,7 @@
    },
    "sell_through_pct": 159.07202216066483,
    "production_minus_sales_tonnes": -853,
-   "production_minus_sales_ytd_tonnes": -853,
+   "production_minus_sales_ytd_tonnes": -853.0,
    "vn_shrimp_export_yoy_pct": 28.5124,
    "relative_growth_pp": 6.383400000000002,
    "industry_source_url": "https://www.vcci.com.vn/tin-tuc/xuat-khau-tom-sang-trung-quoc-eu-tang-manh-sang-my-giam",
@@ -4107,7 +4113,7 @@
    },
    "sell_through_pct": 94.40669106116049,
    "production_minus_sales_tonnes": 107,
-   "production_minus_sales_ytd_tonnes": -746,
+   "production_minus_sales_ytd_tonnes": -746.0,
    "vn_shrimp_export_yoy_pct": 33.7607,
    "relative_growth_pp": 52.08,
    "industry_source_url": "https://diendandoanhnghiep.vn/xuat-khau-thuy-san-vuot-song-10151180.html",
@@ -4203,7 +4209,7 @@
    },
    "sell_through_pct": 79.08983915260886,
    "production_minus_sales_tonnes": 533,
-   "production_minus_sales_ytd_tonnes": -213,
+   "production_minus_sales_ytd_tonnes": -213.0,
    "vn_shrimp_export_yoy_pct": 45.8136,
    "relative_growth_pp": -22.6002,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xk-tom-viet-nam-qi-2025-vuot-moc-900-trieu-usd-nhung-doi-dien-thu-thach-thue-trump-va-lan-song-canh-tranh-moi-33343.html",
@@ -4299,7 +4305,7 @@
    },
    "sell_through_pct": 82.95262267343486,
    "production_minus_sales_tonnes": 403,
-   "production_minus_sales_ytd_tonnes": 190,
+   "production_minus_sales_ytd_tonnes": 190.0,
    "vn_shrimp_export_yoy_pct": 21.9512,
    "relative_growth_pp": 24.066000000000003,
    "industry_source_url": "https://nguoiquansat.vn/tom-viet-boi-nguoc-dong-thue-quan-can-moc-hon-1-ty-usd-sau-4-thang-214799.html",
@@ -4397,7 +4403,7 @@
    },
    "sell_through_pct": 72.13446739570676,
    "production_minus_sales_tonnes": 688,
-   "production_minus_sales_ytd_tonnes": 878,
+   "production_minus_sales_ytd_tonnes": 878.0,
    "vn_shrimp_export_yoy_pct": 14.9584,
    "relative_growth_pp": null,
    "industry_source_url": "https://diendandoanhnghiep.vn/xuat-khau-thuy-san-tang-truong-an-tuong-vasep-kien-nghi-chinh-phu-bao-ve-10156524.html",
@@ -4494,7 +4500,7 @@
    "sell_through_pct": null,
    "production_minus_sales_tonnes": null,
    "production_minus_sales_ytd_tonnes": null,
-   "vn_shrimp_export_yoy_pct": null,
+   "vn_shrimp_export_yoy_pct": 7.3968,
    "relative_growth_pp": null,
    "industry_source_url": null,
    "evidence": {}
@@ -4515,7 +4521,7 @@
     "sales_usd": 22.56,
     "shrimp_production_tonnes": -13.4944,
     "shrimp_sales_tonnes": 6.819,
-    "agricultural_production_tonnes": 320.0,
+    "agricultural_production_tonnes": null,
     "agricultural_sales_tonnes": -34.6939,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
@@ -4523,7 +4529,9 @@
     "farm_area_ha": null,
     "bulletin_consolidated_revenue_usd": null
    },
-   "unreconciled_yoy_pct": {},
+   "unreconciled_yoy_pct": {
+    "agricultural_production_tonnes": 320.0
+   },
    "mom_pct": {
     "sales_usd": null,
     "shrimp_production_tonnes": null,
@@ -4557,7 +4565,9 @@
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
      "publication_date": "2025-08-01",
      "status": "reported",
-     "quote": "+ Sản lượng sản xuất nông sản thành phẩm đạt 84 tấn, ghi nhận mức tăng trưởng ấn tượng bằng 424% so với cùng kỳ."
+     "quote": "+ Sản lượng sản xuất nông sản thành phẩm đạt 84 tấn, ghi nhận mức tăng trưởng ấn tượng bằng 424% so với cùng kỳ.",
+     "disclosed_yoy_pct": 324.0,
+     "disclosed_yoy_qualifier": null
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
@@ -4640,7 +4650,7 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 102.35457063711911,
+   "sell_through_pct": 102.35457063711912,
    "production_minus_sales_tonnes": -68,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": 18.5644,
@@ -4734,10 +4744,10 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 82.9826504245109,
+   "sell_through_pct": 82.98265042451088,
    "production_minus_sales_tonnes": 461,
    "production_minus_sales_ytd_tonnes": null,
-   "vn_shrimp_export_yoy_pct": null,
+   "vn_shrimp_export_yoy_pct": 10.2151,
    "relative_growth_pp": null,
    "industry_source_url": "https://daidoanket.vn/xuat-khau-thuy-san-cuoi-nam-nhan-dien-thach-thuc.html",
    "evidence": {
@@ -4830,7 +4840,7 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 83.77431906614785,
+   "sell_through_pct": 83.77431906614787,
    "production_minus_sales_tonnes": 417,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": 26.3959,
@@ -4929,7 +4939,7 @@
    "sell_through_pct": 75.1008064516129,
    "production_minus_sales_tonnes": 494,
    "production_minus_sales_ytd_tonnes": null,
-   "vn_shrimp_export_yoy_pct": null,
+   "vn_shrimp_export_yoy_pct": 13.7367,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-11-thang-cung-co-thi-truong-vung-da-tang-du-doi-dien-nhieu-ap-luc-thuong-mai-35570.html",
    "evidence": {
@@ -5025,7 +5035,7 @@
    "sell_through_pct": null,
    "production_minus_sales_tonnes": null,
    "production_minus_sales_ytd_tonnes": null,
-   "vn_shrimp_export_yoy_pct": null,
+   "vn_shrimp_export_yoy_pct": 3.3797,
    "relative_growth_pp": null,
    "industry_source_url": null,
    "evidence": {}
@@ -5079,7 +5089,7 @@
    },
    "sell_through_pct": 131.660777385159,
    "production_minus_sales_tonnes": -448,
-   "production_minus_sales_ytd_tonnes": -448,
+   "production_minus_sales_ytd_tonnes": -448.0,
    "vn_shrimp_export_yoy_pct": 22.0579,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/shrimp-exports-in-january-2026-strong-start-to-the-year-market-sentiment-stabilizes-after-por19-36083.html",
@@ -5368,8 +5378,8 @@
    "sell_through_pct": 55.79631635969664,
    "production_minus_sales_tonnes": 1224,
    "production_minus_sales_ytd_tonnes": 1058.0,
-   "vn_shrimp_export_yoy_pct": null,
-   "relative_growth_pp": null,
+   "vn_shrimp_export_yoy_pct": 17.1429,
+   "relative_growth_pp": -40.1391,
    "industry_source_url": null,
    "evidence": {
     "agricultural_production_tonnes": {
@@ -5464,8 +5474,8 @@
    "sell_through_pct": 63.973874183568235,
    "production_minus_sales_tonnes": 1048,
    "production_minus_sales_ytd_tonnes": 2106.0,
-   "vn_shrimp_export_yoy_pct": null,
-   "relative_growth_pp": null,
+   "vn_shrimp_export_yoy_pct": 1.2048,
+   "relative_growth_pp": 1.9857,
    "industry_source_url": null,
    "evidence": {
     "agricultural_production_tonnes": {
@@ -5557,10 +5567,10 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 42.12730318257957,
+   "sell_through_pct": 42.12730318257956,
    "production_minus_sales_tonnes": 2073,
    "production_minus_sales_ytd_tonnes": 4179.0,
-   "vn_shrimp_export_yoy_pct": null,
+   "vn_shrimp_export_yoy_pct": 23.9697,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-nua-dau-nam-tang-nhung-ap-luc-thi-truong-va-logistics-con-lon-37509.html",
    "evidence": {
@@ -5751,7 +5761,7 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": 68.00316539171723,
+   "sell_through_pct": 68.00316539171722,
    "production_minus_sales_tonnes": 1213,
    "production_minus_sales_ytd_tonnes": 5958.0,
    "vn_shrimp_export_yoy_pct": -0.1044,
@@ -6044,7 +6054,7 @@
    "sell_through_pct": 88.62034239677745,
    "production_minus_sales_tonnes": 226,
    "production_minus_sales_ytd_tonnes": 7000.0,
-   "vn_shrimp_export_yoy_pct": null,
+   "vn_shrimp_export_yoy_pct": 0.6107,
    "relative_growth_pp": null,
    "industry_source_url": null,
    "evidence": {
@@ -6810,6 +6820,8 @@
     ]
    }
   },
+  "reported_observations": 187,
+  "derived_observations": 0,
   "metrics_any_scope": {
    "sales_usd": {
     "present": 49,
@@ -7480,13 +7492,11 @@
     ]
    }
   },
-  "any_scope_p0": 57,
-  "reported_observations": 232,
-  "derived_observations": 0
+  "metrics_any_scope_note": "Từ bàn giao 08/12/2026 (gồm bản tin chưa hợp nhất); crawler không cập nhật mục này."
  },
  "meta": {
-  "source": "FMC (Thực phẩm Sao Ta) · bản tin hoạt động tháng (fimexvn.com, mục Tin Sao Ta) và bài đăng lại có trích dẫn",
-  "loaded": "2026-12-08",
-  "note": "Nạp từ gói bàn giao FMC-do-phu.md / FMC-preview.html do người dùng cung cấp 08/12/2026. Chỉ số trong rows là phạm vi hợp nhất đã xác minh; mỗi số kèm URL, ngày công bố và câu trích. Chưa có crawler tự động trong repo."
+  "source": "FMC (Thực phẩm Sao Ta) · bản tin hoạt động tháng (fimexvn.com, mục Tin Sao Ta), phạm vi hợp nhất",
+  "as_of": "2026-12-02",
+  "note": "Chỉ số trong rows là phạm vi hợp nhất; mỗi số kèm URL, ngày công bố và câu trích. Cập nhật bằng scripts/update_fmc_monthly.py."
  }
 }

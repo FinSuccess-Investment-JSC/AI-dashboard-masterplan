@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/403-fmc-tin-vắn-hoạt-động-tháng-01-2025-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 01/2025 (CÓ HỢP NHẤT)",
+ "period": "2025-01",
+ "consolidated": true,
+ "publication_date": "2025-02-03",
+ "fetched_at": "2026-12-08T14:41:08Z",
+ "sha256": "df2293e073fb441fb3fa8e4494a538a5e449f41aac0aac6e8756253b81b536f1",
+ "text": "Lượt xem: 2703\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 01/2025 (CÓ HỢP NHẤT)\nHoạt động tháng 01/2025:\n+ Sản xuất tôm thành phẩm 1.444 tấn, bằng 115% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 45 tấn, bằng 69 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 2.297 tấn, bằng 142 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 52 tấn, bằng 28 % so cùng kỳ năm trước.\n+ Doanh số chung: 25,9 triệu USD, bằng 135 % so cùng kỳ năm trước.\n+ Nuôi tôm : qua giữa tháng 01/2025 trại tôm đã bắt đầu có tôm thu hoạch, bổ sung nguồn nguyên liệu phục vụ cho các nhà máy FMC tăng tốc chế biến.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1444,
+   "quote": "+ Sản xuất tôm thành phẩm 1.444 tấn, bằng 115% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 15.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 45,
+   "quote": "+ Sản xuất nông sản thành phẩm 45 tấn, bằng 69 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -31.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 2297,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.297 tấn, bằng 142 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 42.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 52,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 52 tấn, bằng 28 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -72.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 25900000.0,
+   "quote": "+ Doanh số chung: 25,9 triệu USD, bằng 135 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 35.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

@@ -5,3 +5,5 @@ git add */index.html data/daily-data.js data/rubber-data.js data/rubber-data.jso
 git add data/electricity-consumption.js data/electricity-consumption
 # Thị trường giàn khoan ngoài khơi quốc tế (08/12/2026): raw Westwood, processed, metadata, lịch sử sửa số
 git add data/offshore-rigs.js data/offshore-rigs
+# FMC bản tin tháng (08/12/2026): số đã xác minh, bản tin gốc đã đọc, hàng chờ review, bảng dựng
+git add data/fmc-monthly.js data/fmc

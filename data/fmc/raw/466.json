@@ -1,0 +1,40 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 11/2026 (HỢP NHẤT)",
+ "period": "2026-11",
+ "consolidated": true,
+ "publication_date": "2026-12-02",
+ "fetched_at": "2026-12-08T14:40:29Z",
+ "sha256": "2c8a513b3ff078cdad0e270c86286a0249a60f988d86678cecf060cae97aaf9b",
+ "text": "Lượt xem: 252\nHoạt động tháng 11/2026:\n+ Sản xuất tôm thành phẩm đạt 1.986 tấn, tương đương cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm đạt 50 tấn, giảm 3%.\n+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.760 tấn, tăng 18%.\n+ Sản lượng tiêu thụ nông sản thành phẩm đạt 104 tấn, tăng 252%.\n+ Doanh số chung đạt 20,33 triệu USD, tăng gần 26%.\n+ Nuôi tôm: Công ty đã hoàn tất thả giống ở cả 2 khu nuôi trong tháng 11.\nTháng 11 FMC tập trung cao độ để hoàn tất đơn hàng phục vụ mùa Giáng sinh và năm mới ở các thị trường lớn, có thời gian vận chuyển dài. Bước vào tháng cuối năm, FMC tiếp tục hoàn thành các đơn hàng tại những thị trường gần, chú trọng kiểm soát chi phí, nâng cao hiệu quả sản xuất, đồng thời đẩy mạnh công tác bán hàng nhằm tạo nguồn đơn hàng cho năm 2027.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1986,
+   "quote": "+ Sản xuất tôm thành phẩm đạt 1.986 tấn, tương đương cùng kỳ năm trước."
+  },
+  "agricultural_production_tonnes": {
+   "value": 50,
+   "quote": "+ Sản xuất nông sản thành phẩm đạt 50 tấn, giảm 3%.",
+   "disclosed_yoy_pct": -3.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1760,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.760 tấn, tăng 18%.",
+   "disclosed_yoy_pct": 18.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 104,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 104 tấn, tăng 252%.",
+   "disclosed_yoy_pct": 252.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 20330000.0,
+   "quote": "+ Doanh số chung đạt 20,33 triệu USD, tăng gần 26%.",
+   "disclosed_yoy_pct": 26.0,
+   "disclosed_yoy_qualifier": "gần"
+  }
+ }
+}

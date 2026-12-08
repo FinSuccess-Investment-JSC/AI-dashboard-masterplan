@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/448-fmc-tin-vắn-hoạt-động-tháng-05-2026-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 05/2026 (HỢP NHẤT)",
+ "period": "2026-05",
+ "consolidated": true,
+ "publication_date": "2026-06-01",
+ "fetched_at": "2026-12-08T14:40:41Z",
+ "sha256": "0c4db4f2e9693ce5e2904afe1fd474632523229965dd51f3252f1c2f616c9bd4",
+ "text": "Lượt xem: 1754\nFMC: TIN VẮN HOẠT ĐỘNG THÁNG 05/2026 (HỢP NHẤT)\nHoạt động tháng 05/2026:\n+ Sản xuất tôm thành phẩm đạt 2.909 tấn, tăng 18% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 64 tấn, giảm 23% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.861 tấn, tăng 4,5% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 72 tấn, giảm 2% so cùng kỳ năm trước.\n+ Doanh số chung 21,67 triệu USD, tăng 4% so cùng kỳ năm trước.\n+ Nuôi tôm: Đã hoàn tất thu hoạch ở trại tôm Vĩnh Thuận, công việc sắp tới là chuẩn bị cải tạo ao cho đợt thả nuôi mới dự kiến vào tháng 7. Trại tôm Xuân Phú đã thả nuôi vào giữa tháng 5.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2909,
+   "quote": "+ Sản xuất tôm thành phẩm đạt 2.909 tấn, tăng 18% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 18.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 64,
+   "quote": "+ Sản xuất nông sản thành phẩm 64 tấn, giảm 23% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -23.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1861,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.861 tấn, tăng 4,5% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 4.5,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 72,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 72 tấn, giảm 2% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -2.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 21670000.0,
+   "quote": "+ Doanh số chung 21,67 triệu USD, tăng 4% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 4.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

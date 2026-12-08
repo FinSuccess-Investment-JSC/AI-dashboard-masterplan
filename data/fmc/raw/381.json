@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
+ "title": "FMC: Tin vắn hoạt động tháng 3/2024 (có hợp nhất)",
+ "period": "2024-03",
+ "consolidated": true,
+ "publication_date": "2024-04-01",
+ "fetched_at": "2026-12-08T14:41:23Z",
+ "sha256": "1d217f6538f9d073947a211fbaf2c43f726ec3b5fc057871da6b14c7aae2d523",
+ "text": "Lượt xem: 2404\nFMC: THÔNG TIN CƠ BẢN HOẠT ĐỘNG THÁNG 03/2024 (CÓ HỢP NHẤT)\nHoạt động tháng 03/2024:\n+ Sản xuất tôm thành phẩm 2.000 tấn, bằng 174% so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 112 tấn, bằng 47% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.693 tấn, bằng 142% so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 59 tấn, bằng 43 % so cùng kỳ năm trước.\n+ Doanh số chung: 19,17 triệu USD, bằng 132 % so cùng kỳ năm trước.\n+ Thu hoạch tôm: Trong tháng 3, FMC đã có thu hoạch tôm từ các trại tôm của FMC thả nuôi vụ nghịch từ cuối tháng 11/2023. Kết quả nuôi khá khả quan.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 2000,
+   "quote": "+ Sản xuất tôm thành phẩm 2.000 tấn, bằng 174% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 74.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 112,
+   "quote": "+ Sản xuất nông sản thành phẩm 112 tấn, bằng 47% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -53.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1693,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.693 tấn, bằng 142% so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 42.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 59,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 59 tấn, bằng 43 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": -57.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 19170000.0,
+   "quote": "+ Doanh số chung: 19,17 triệu USD, bằng 132 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 32.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}

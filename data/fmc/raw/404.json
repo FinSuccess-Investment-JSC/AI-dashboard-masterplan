@@ -1,0 +1,42 @@
+{
+ "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/404-fmc-tin-vắn-hoạt-động-tháng-02-2025-có-hợp-nhất.html",
+ "title": "FMC: TIN VẮN HOẠT ĐỘNG THÁNG 02/2025 (CÓ HỢP NHẤT)",
+ "period": "2025-02",
+ "consolidated": true,
+ "publication_date": "2025-03-03",
+ "fetched_at": "2026-12-08T14:41:06Z",
+ "sha256": "9ec6e5abecd196ce25d0809cd7299ff7cd12cb3780e91e7ecb8e4eead7f66d56",
+ "text": "Lượt xem: 2359\nHoạt động tháng 02/2025:\n+ Sản xuất tôm thành phẩm 1.913 tấn, bằng 206 % so cùng kỳ năm trước.\n+ Sản xuất nông sản thành phẩm 67 tấn, bằng 106 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ tôm thành phẩm 1.806 tấn, bằng 184 % so cùng kỳ năm trước.\n+ Sản lượng tiêu thụ nông sản thành phẩm 96 tấn, bằng 109 % so cùng kỳ năm trước.\n+ Doanh số chung xấp xỉ 21 triệu USD, bằng 185 % so cùng kỳ năm trước.\n+ Nuôi tôm : đã hoàn tất thu họach tôm ở khu nuôi mới, đang thu hoạch tôm ở khu nuôi cũ. Tôm thu hoạch kịp bổ sung cho các nhà máy chế biến FMC, tạo sự yên tâm trong việc lên kế hoạch tăng tốc chế biến và tăng tính hiệu quả hơn.",
+ "parsed": {
+  "shrimp_production_tonnes": {
+   "value": 1913,
+   "quote": "+ Sản xuất tôm thành phẩm 1.913 tấn, bằng 206 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 106.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_production_tonnes": {
+   "value": 67,
+   "quote": "+ Sản xuất nông sản thành phẩm 67 tấn, bằng 106 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 6.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "shrimp_sales_tonnes": {
+   "value": 1806,
+   "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.806 tấn, bằng 184 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 84.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "agricultural_sales_tonnes": {
+   "value": 96,
+   "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 96 tấn, bằng 109 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 9.0,
+   "disclosed_yoy_qualifier": null
+  },
+  "sales_usd": {
+   "value": 21000000.0,
+   "quote": "+ Doanh số chung xấp xỉ 21 triệu USD, bằng 185 % so cùng kỳ năm trước.",
+   "disclosed_yoy_pct": 85.0,
+   "disclosed_yoy_qualifier": null
+  }
+ }
+}
