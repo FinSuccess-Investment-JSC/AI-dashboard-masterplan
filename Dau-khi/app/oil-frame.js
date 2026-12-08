@@ -333,13 +333,15 @@ const PICT = [
       {q: 'Sản lượng dầu Mỹ và số giàn khoan đang đi lên hay đi xuống?', id: 'usprod', main: ['#oc-us']},
       {stage: 'dem'},
       {q: 'Cầu dầu tăng hay giảm, ở khu vực nào?', id: 'demand', main: ['#oc-demand']},
+      {q: 'Nhu cầu từng loại sản phẩm dầu ở các nước lớn thay đổi ra sao?', id: 'jddemand', main: ['#chJdDemand']},
       {stage: 'bal'},
       {q: 'Thị trường dầu đang dư cung hay thiếu cung?', id: 'sd', main: ['#oc-balance']},
       {q: 'EIA đang sửa dự báo cung cầu và giá dầu theo hướng nào?', id: 'revision', main: ['#oc-revision']},
       {stage: 'inv'},
       {q: 'Tồn kho dầu thô thương mại Mỹ đang tích lũy hay rút xuống?', id: 'stock', main: ['#oc-stocks']},
       {q: 'Kho dự trữ chiến lược và Cushing thay đổi ra sao?', id: 'spr', main: ['#oc-spr']},
-      {link: ['#of-mt2-refining', 'Tồn kho xăng và distillate Mỹ', 'Tồn kho sản phẩm lọc dầu theo dõi cùng crack spread', 'Lọc dầu', 'refining']},
+      {q: 'Tồn kho dầu ở Nhật, Hàn, Ấn và châu Âu đang tăng hay giảm?', id: 'jdstock', main: ['#chJdStocks']},
+      {link: ['#dk-q-prodstock', 'Tồn kho xăng và distillate Mỹ', 'Tồn kho sản phẩm lọc dầu theo dõi cùng crack spread', 'Lọc dầu', 'refining']},
       {stage: 'px'},
       {q: 'Giá Brent, WTI và chênh lệch giữa hai loại dầu đang ở đâu?', id: 'brent', main: ['#oc-price']},
       {q: 'Thị trường kỳ hạn đang định giá dầu tương lai thấp hơn hay cao hơn hiện tại?', id: 'curve', main: ['dau-khi-11'], more: ['#oc-spreads']},
@@ -364,7 +366,7 @@ const PICT = [
       {q: 'Khi nào các nhà máy dừng để bảo dưỡng?', id: 'outage', main: ['#rf-outage']},
       {stage: 'prod'},
       {q: 'Sản lượng xăng dầu sản xuất trong nước đang tăng hay giảm?', id: 'vnoutput', main: ['#chRfVnOutput']},
-      {q: 'Tồn kho sản phẩm đang thắt chặt hay dư?', id: 'stock', main: ['#chRfStock']},
+      {q: 'Tồn kho sản phẩm đang thắt chặt hay dư?', id: 'prodstock', main: ['#chRfStock']},
       {stage: 'crack'},
       {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['#chRfCrack']},
       {stage: 'bsr'},
@@ -421,7 +423,7 @@ const PICT = [
     ]},
   // 08/12/2026 (tinh gọn tab 07): một khung theo luồng Điểm nghẽn → Lưu lượng → Chuyển hướng → Hoạt động cảng → Thương mại thực tế (app/geo-s1.js);
   // trade: [selector thẻ…] dời thẻ của module khác (vd JODI dầu/LNG theo quốc gia, mục 7.9–7.11) vào khâu E qua GeoFlows.adoptTrade.
-  {k: 'geo', t: 'Dòng chảy thương mại', goal: 'Tàu qua các điểm nghẽn hàng hải, thay đổi giữa các tuyến và hoạt động tại cảng dầu khí, theo dữ liệu AIS của IMF PortWatch (Geopolitical Energy Monitor).', geo: true, items: [], trade: []},
+  {k: 'geo', t: 'Dòng chảy thương mại', goal: 'Tàu qua các điểm nghẽn hàng hải, thay đổi giữa các tuyến và hoạt động tại cảng dầu khí, theo dữ liệu AIS của IMF PortWatch (Geopolitical Energy Monitor).', geo: true, items: [], trade: ['#chJdCrudeImp', '#chJdLngImp', '#chJdShift']},
   {k: 'policy', t: 'Chính sách', goal: 'Mỗi mục là một văn bản pháp lý lớn: tóm tắt, quy định trước và sau, tác động lên doanh nghiệp.', policy: true,
     asof: {sd: ['retail_fuel', 'vn_power_daily']}},
 ];
@@ -539,7 +541,8 @@ function buildPicture() {
       if (it.link) { const [href, t, sub, whereTxt, goSub] = it.link, tgt = href.slice(1);
         const where = whereTxt || (qnum[tgt] ? `${qnum[tgt][0]} › ${qnum[tgt][1]}` : 'tab Chính sách › ' + (TREE.mt4.subs.find(x => 'of-mt4-' + x.k === tgt)?.t || ''));
         const a = el('a', 'th-link', `<small>Xem ở ${where}</small><b>${t} →</b><span>${sub}</span>`); a.href = href;
-        if (goSub) a.addEventListener('click', e => { e.preventDefault(); open('mt2', goSub, true); window.scrollTo({top: 0, behavior: 'instant'}); });  // sang sub-tab khác của Bức tranh ngành không tải lại trang
+        if (goSub) a.addEventListener('click', e => { e.preventDefault(); open('mt2', goSub, true); window.scrollTo({top: 0, behavior: 'instant'});
+          if (tgt.startsWith('dk-q-')) setTimeout(() => document.getElementById(tgt)?.scrollIntoView({block: 'start'}), 120); });  // 08/12/2026: thẻ dẫn tới câu hỏi ở sub-tab khác thì cuộn tới đúng câu hỏi  // sang sub-tab khác của Bức tranh ngành không tải lại trang
         p.append(a); return; }
       if (it.raw) { const n = pick(it.raw); if (n) { n.classList.add('of-wide'); p.append(n); } return; }  // khối không đánh số câu hỏi (KPI, ghi chú dữ liệu)
       let main = (it.main || []).map(pick).filter(Boolean); const sup = (it.sup || []).map(pick).filter(Boolean), more = (it.more || []).map(pick).filter(Boolean);
