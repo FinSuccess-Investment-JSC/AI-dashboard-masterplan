@@ -134,6 +134,34 @@ function chartMargins() {
   render(card, qs.map(p => LB.q(qkey(p))), [{label: 'Biên lợi nhuận gộp (%)', data: mg('gross'), color: G.lng, unit: '%', dig: 1, pr: 3}, {label: 'Biên lợi nhuận ròng (%)', data: mg('npat'), color: G.brent, unit: '%', dig: 1, pr: 3}], {yTitle: '% doanh thu thuần', digits: 1, zero: true, xTicks: 12});
   const li = PER.length - 1; setSub(card, `${LB.q(qkey(PER[li]))}: biên gộp ${nf(gas.gross[li] / gas.revenue[li] * 100)}%, biên ròng ${nf(gas.npat[li] / gas.revenue[li] * 100)}%`);
 }
+// 08/12/2026 (prompt IV.3, 2.13): gộp kết quả kinh doanh và biên lợi nhuận GAS thành MỘT thẻ có bộ lọc; #chGoRes, #chGoMargin giữ nguyên, rời PICT vào mục ẩn.
+function chartFin() {
+  if (!gas) return;
+  const card = mkCard('chGoFin', {title: 'Kết quả kinh doanh và biên lợi nhuận GAS theo quý', h: 340, badge: 'BCTC hợp nhất',
+    note: 'TTM = tổng 4 quý liên tiếp; biên TTM = lãi gộp (LNST) 4 quý ÷ doanh thu thuần 4 quý. Biên gộp = lãi gộp ÷ doanh thu thuần; biên ròng = LNST hợp nhất ÷ doanh thu thuần. Ở chế độ tăng trưởng, biên lợi nhuận hiển thị chênh lệch điểm % so cùng quý. BCTC quý không tách doanh thu, lợi nhuận theo mảng (khí khô, LPG, LNG, vận chuyển) một cách nhất quán nên không vẽ phân khúc.',
+    src: 'BCTC hợp nhất GAS theo quý (VNDirect finfo, chụp ' + FIN.captured + ') · ' + link('https://www.pvgas.com.vn/', 'PV GAS')});
+  const M = {revenue: ['Doanh thu thuần', G.dry], gross: ['Lợi nhuận gộp', G.lng], npat_parent: ['LNST cổ đông công ty mẹ', G.brent], gm: ['Biên lợi nhuận gộp', G.up], nm: ['Biên lợi nhuận ròng', G.fo]};
+  const ctl = controls(card, [{g: 'm', label: 'Chỉ tiêu', def: 'revenue', opts: Object.entries(M).map(([k, [n]]) => [k, n.replace('LNST cổ đông công ty mẹ', 'LNST cổ đông mẹ').replace('Biên lợi nhuận ', 'Biên ')])},
+    {g: 'v', label: 'Dạng xem', def: 'abs', opts: [['abs', 'Theo quý'], ['ttm', 'TTM 4 quý'], ['yoy', 'Tăng trưởng YoY']]}], () => paint());
+  const sum4 = (k, i) => i >= 3 && gas[k].slice(i - 3, i + 1).every(x => x != null) ? gas[k].slice(i - 3, i + 1).reduce((s, x) => s + x, 0) : null;
+  const level = (m, i, ttm) => { const pct = m === 'gm' || m === 'nm', num = m === 'gm' ? 'gross' : m === 'nm' ? 'npat' : m;
+    const a = ttm ? sum4(num, i) : gas[num][i]; if (!pct) return a ?? null; const r = ttm ? sum4('revenue', i) : gas.revenue[i]; return a == null || !r ? null : a / r * 100; };
+  function paint() {
+    const m = ctl.get('m'), v = ctl.get('v'), pct = m === 'gm' || m === 'nm', qs = QS(), [nm, col] = M[m];
+    const data = qs.map(p => { const i = PER.indexOf(p);
+      if (v !== 'yoy') { const x = level(m, i, v === 'ttm'); return x == null ? null : +x.toFixed(pct ? 2 : 0); }
+      const a = level(m, i, false), b = i >= 4 ? level(m, i - 4, false) : null; if (a == null || b == null) return null;
+      return pct ? +(a - b).toFixed(2) : b > 0 ? +((a / b - 1) * 100).toFixed(1) : null; });
+    const unit = v === 'yoy' ? (pct ? 'điểm %' : '%') : pct ? '%' : 'tỷ đồng', line = pct && v !== 'yoy';
+    const ds = [{label: nm + (v === 'yoy' ? (pct ? ' · thay đổi so cùng kỳ' : ' · YoY') : v === 'ttm' ? ' · TTM' : ''), data, type: line ? 'line' : 'bar', color: col, w: 2.5, pr: line ? 3 : undefined,
+      colors: line ? undefined : data.map(x => x == null || x >= 0 ? col + 'D9' : G.dn + 'D9'), unit, dig: pct || v === 'yoy' ? 1 : 0}];
+    render(card, qs.map(p => LB.q(qkey(p))), ds, {yTitle: {'tỷ đồng': 'tỷ đồng', '%': v === 'yoy' ? '% so cùng quý' : '% doanh thu thuần', 'điểm %': 'điểm % so cùng quý'}[unit], digits: pct ? 1 : 0, zero: true, xTicks: 12});
+    const ch = window.Chart?.getChart(card.querySelector('canvas')); if (ch) { ch.data.datasets.forEach(d => { d.spanGaps = false; }); ch.update('none'); }
+    const li = PER.length - 1, cur = level(m, li, false), pv = level(m, li - 4, false);
+    setSub(card, `${LB.q(qkey(PER[li]))}: ${nm.toLowerCase()} ${pct ? nf(cur, 1) + '%' : nf(cur, 0) + ' tỷ đồng'}${pv != null ? ` (cùng kỳ ${pct ? nf(pv, 1) + '%' : nf(pv, 0)})` : ''} · TTM doanh thu ${nf(sum4('revenue', li) / 1000, 1)} nghìn tỷ, LNST mẹ ${nf(sum4('npat_parent', li) / 1000, 1)} nghìn tỷ đồng`);
+  }
+  paint();
+}
 function chartPrice() {
   const brent = agg(SD.brent?.records || [], r => r.value, 'm'), jkm = (() => { const live = SD.lng_jkm?.records || [], cut = live[0]?.date || '9999'; return agg([...(SD.lng_jkm_history?.records || []).filter(r => r.date < cut), ...live], r => r.value, 'm'); })();
   const H = R.refinery_crack_spreads, fo = H ? agg(H.dates.map((d, i) => ({date: d, v: H.fuel_oil[i]})), r => r.v, 'm') : new Map();
@@ -186,7 +214,7 @@ function gaps() {
 }
 function build() {
   const safe = f => { try { f(); } catch (e) { console.error('[gas-output]', f.name, e); } };
-  [demandKpis, chartPower, chartBalance, chartMix, earnKpis, chartResults, chartMargins, chartPrice, chartWaterfall, gaps].forEach(safe);
+  [demandKpis, chartPower, chartBalance, chartMix, earnKpis, chartFin, chartResults, chartMargins, chartPrice, chartWaterfall, gaps].forEach(safe);
   window.dispatchEvent(new Event('oil:gas-output'));
 }
 if (window.SectorBoot) SectorBoot.add(1591, build);

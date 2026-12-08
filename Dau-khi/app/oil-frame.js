@@ -291,25 +291,29 @@ const PICT = [
       {stage: 'out'},
       {q: 'Xuất khẩu dầu thô đang tăng hay giảm, đơn giá bình quân ra sao?', id: 'export', main: ['#up-export']},
     ]},
-  {k: 'gas', t: 'Khí & LNG', goal: 'Nguồn khí trong nước, giá và lượng LNG, LPG nhập khẩu, hạ tầng và khách hàng của PV GAS.',
+  {k: 'gas', t: 'Khí & LNG', goal: 'Khí nội địa vào bờ, giá và hạ tầng LNG, nhu cầu khí, nhập khẩu LPG và hiệu quả kinh doanh của PV GAS.',
     kpis: [['sd', 'lng_jkm', 'LNG châu Á (JKM)'], ['sd', 'henry_hub', 'Khí Mỹ (Henry Hub)'], ['cus', 'imp_lpg', 'Nhập khẩu LPG']],
     asof: {sd: ['lng_jkm', 'henry_hub'], cus: ['imp_lpg']},
-    flow: [['in', 'Đầu vào', 'Giá LNG nhập khẩu, LPG'], ['prod', 'Sản xuất', 'Khí vào bờ, LNG qua kho Thị Vải'], ['out', 'Đầu ra', 'Nhu cầu khí và hiệu quả kinh doanh']],
+    // 08/12/2026 (prompt nâng cấp, mục SUB-TAB 02): 3 nhóm A Khí nội địa · B LNG · C Nhu cầu & hiệu quả; chart mới ở app/gas-lng.js (data/oil-gas.js).
+    // Thẻ cũ rời bố cục (không xóa, vào details.of-rest ẩn): dau-khi-16 (cột chồng khí ẩm + LNG → thay bằng #chGasLanded, hai chuỗi không cộng),
+    // #chLngSpread (→ #chGasBench: thêm TTF, LNG Nhật, chênh lệch, YoY, tháng/quý), #chImpLpg (→ #chLpgImp), #chGoRes + #chGoMargin (→ #chGoFin một thẻ có bộ lọc).
+    flow: [['dom', 'A · Khí nội địa', 'Khí vào bờ, nguồn khí theo khu vực'], ['lng', 'B · LNG', 'Giá LNG và benchmark, kho Thị Vải'], ['out', 'C · Nhu cầu & hiệu quả', 'Điện khí, LPG, kết quả kinh doanh GAS']],
     items: [
-      {stage: 'in'},
-      {q: 'LNG nhập khẩu đắt hay rẻ so với khí Mỹ?', id: 'lng', main: ['#chLngSpread']},
-      {q: 'Nhập khẩu LPG đang tăng hay giảm?', id: 'lpg', main: ['#chImpLpg']},
-      {stage: 'prod'},
-      {q: 'Khí trong nước và LNG nhập khẩu thay đổi thế nào qua các năm?', id: 'gasvol', main: ['dau-khi-16'], sup: ['#of-ops-thivai']},
+      {stage: 'dom'},
+      {q: 'Khí trong nước vào bờ và LNG nhập khẩu thay đổi thế nào qua các năm?', id: 'gasvol', main: ['#chGasLanded']},
+      {q: 'Nguồn khí PM3 CAA (cấp cho Cà Mau và Malaysia) đang giữ hay suy giảm?', id: 'pm3', main: ['#chGasPm3']},
+      {stage: 'lng'},
+      {q: 'LNG nhập khẩu đắt hay rẻ so với các benchmark khí?', id: 'lng', main: ['#chGasBench']},
+      {q: 'Kho LNG Thị Vải đang mở rộng công suất đến đâu?', id: 'thivai', main: ['#of-ops-thivai']},
       {stage: 'out'},
       // 04/12/2026 (người dùng): ĐẦU RA làm lại theo nhu cầu khí → cơ cấu lợi nhuận → GAS Earnings Monitor (app/gas-output.js).
       // Thẻ cũ dau-khi-17 (vị thế PV GAS, mẫu số khác nhau) và #of-ops-gas (KPI một quý) không xóa, vào details.of-rest ẩn.
       // 07/12/2026 (người dùng): bỏ 2.5 nguồn khí nội địa ĐNB, 2.6 mảng tạo lợi nhuận GAS, 2.9 giá năng lượng tham chiếu, 2.10 LNST khác cùng kỳ (thẻ không xóa, vào details.of-rest ẩn).
       {raw: '#go-kpi-demand'},
       {q: 'Nhu cầu khí từ các nhà máy điện khí đang tăng hay giảm?', id: 'gopower', main: ['#chGoPower']},
+      {q: 'Nhập khẩu LPG đang tăng hay giảm, giá nhập ra sao?', id: 'lpg', main: ['#chLpgImp']},
       {raw: '#go-kpi-earn'},
-      {q: 'Doanh thu và lợi nhuận GAS qua các quý ra sao?', id: 'gores', main: ['#chGoRes']},
-      {q: 'Biên lợi nhuận GAS thay đổi thế nào?', id: 'gomargin', main: ['#chGoMargin']},
+      {q: 'Doanh thu, lợi nhuận và biên lợi nhuận GAS qua các quý ra sao?', id: 'gores', main: ['#chGoFin']},
       L('#of-mt4-plan', 'Nhu cầu khí cho phát điện đến 2030', 'Quy hoạch điện VIII điều chỉnh: nhiệt điện LNG và khí trong nước'),
     ]},
   {k: 'crude', t: 'Dầu thô toàn cầu', goal: 'Cung – cầu, tồn kho và giá dầu thế giới: biến đầu vào chung của mọi khâu trong ngành.',
