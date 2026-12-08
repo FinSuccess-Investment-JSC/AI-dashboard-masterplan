@@ -129,7 +129,7 @@ function gasImport() {
 function lng() {
   const CT = T.comtrade; if (!CT) return;
   const A = CT.mir_a?.['271111'] || {}, M = CT.mir_m?.['271111'] || {}, V = CT.vn_m?.['271111'] || {};
-  const years = [...new Set(Object.values(A).flatMap(r => Object.keys(r)))].sort().filter(y => y >= '2023');
+  const years = [...new Set(Object.values(A).flatMap(r => Object.keys(r)))].sort().filter(y => y >= '2020');  // trước 2023 chỉ có lô nhỏ Trung Quốc báo cáo (2020–2021)
   if (!years.length) return;
   const exps = Object.keys(A).filter(c => years.some(y => A[c][y]?.[0])).sort((a, b) => years.reduce((s, y) => s + (A[b][y]?.[0] || 0), 0) - years.reduce((s, y) => s + (A[a][y]?.[0] || 0), 0));
   const vnY = y => { let q = 0, v = 0, n = 0; Object.entries(V).forEach(([c, r]) => { if (c === 'Thế giới') return; Object.entries(r).forEach(([m, x]) => { if (m.startsWith(y) && x[0]) { q += x[0]; v += x[1]; n++; } }); }); return n ? [q, v] : null; };
@@ -163,7 +163,8 @@ function lng() {
     draw(card, lb, ds, o);
     const ly = years.at(-1), q = exps.reduce((s, c) => s + (A[c][ly]?.[0] || 0), 0), n = exps.filter(c => A[c][ly]?.[0]).length;
     const nm = monthsM.filter(m => Object.values(M).some(r => r[m]?.[0])).length;
-    setSub(card, `Năm ${ly} (mirror): ${nf(q / 1000, 0)} nghìn tấn từ ${n} nước báo cáo · ${nm} tháng có lô LNG ghi nhận ở các nước báo cáo số tháng (${monthsM.length ? LB.m(monthsM[0]).slice(1) + '–' + LB.m(monthsM.at(-1)).slice(1) : '—'})`);
+    const miss = exps.filter(c => A[c][years.at(-2)]?.[0] && !A[c][ly]?.[0]);
+    setSub(card, `Năm ${ly} (mirror): ${nf(q / 1000, 0)} nghìn tấn từ ${n} nước báo cáo${miss.length ? ` (chưa có số năm ${ly} của ${miss.join(', ')})` : ''} · ${nm} tháng có lô LNG ghi nhận ở các nước báo cáo số tháng (${monthsM.length ? LB.m(monthsM[0]).slice(1) + '–' + LB.m(monthsM.at(-1)).slice(1) : '—'})`);
   }
   paint();
 }
