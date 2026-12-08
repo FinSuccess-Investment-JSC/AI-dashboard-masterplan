@@ -2355,7 +2355,11 @@
      "dm-13",
      "dm-23",
      "dm-27",
-     "dm-17"
+     "dm-17",
+     "dm-53",
+     "dm-55",
+     "dm-56",
+     "dm-57"
     ]
    },
    "how": "python3 scripts/fetch_customs.py && python3 scripts/fetch_nso.py → build_sector_public.py (chạy trong refresh-data.yml) Lịch sử nhập khẩu trước 2019 (từ 01/2015): data/raw/public/customs-history.json do scripts/fetch_customs_import_history.py tạo (đọc theo toạ độ chữ, có phép kiểm cộng dồn và % cùng kỳ); tháng PDF lỗi lớp chữ: data/raw/public/customs-manual.json; build_sector_public.py chỉ điền ô còn trống.",
@@ -2458,6 +2462,34 @@
    ]
   },
   {
+   "id": "textile.eurostat.monthly",
+   "tier": "A",
+   "title": "Dệt may: EU nhập khẩu may mặc HS 61, 62 theo nước xuất xứ (Eurostat Comext)",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     16,
+     25
+    ]
+   },
+   "publication": "Eurostat Comext DS-059341 cập nhật số tháng khoảng giữa tháng, trễ khoảng 2 tháng",
+   "source": {
+    "name": "Eurostat Comext DS-059341",
+    "url": "https://ec.europa.eu/eurostat/databrowser/view/ds-059341/default/table"
+   },
+   "where": {
+    "page": "Det-may/index.html",
+    "file": "data/textile-public-data.js",
+    "blocks": [
+     "dm-58",
+     "dm-59"
+    ]
+   },
+   "how": "refresh-data.yml và scripts/ci_public_feeds.sh chạy python scripts/fetch_eurostat_apparel.py rồi scripts/build_sector_public.py.",
+   "job": "python scripts/fetch_eurostat_apparel.py; python scripts/build_sector_public.py"
+  },
+  {
    "id": "textile.fdi-export",
    "tier": "C",
    "status": "manual",
@@ -2474,7 +2506,8 @@
     "page": "Det-may/index.html",
     "file": "data/textile-fdi-export.js",
     "blocks": [
-     "dm-41"
+     "dm-41",
+     "dm-54"
     ]
    },
    "how": "Sửa data/textile/fdi_export.json (triệu USD): lũy kế năm dở ở ytd; đủ 12 tháng thì chuyển vào annual và bỏ ytd. Rồi python scripts/build_textile_fdi_export.py (kiểm FDI + trong nước = tổng, không âm, không thiếu năm).",
@@ -7284,7 +7317,10 @@
     "file": "data/agri-public-data.js",
     "blocks": [
      "cn-11",
-     "cn-12"
+     "cn-12",
+     "cn-f3",
+     "cn-f4",
+     "cn-h10"
     ]
    },
    "how": "python3 scripts/build_sector_public.py (chạy trong refresh-data.yml). Trang Chăn nuôi (Chan-nuoi/) dựng từ cùng nguồn qua Chan-nuoi/app/livestock-config.js + pkg-dashboard.js.",
@@ -7407,8 +7443,7 @@
     "page": "Chan-nuoi/index.html",
     "blocks": [
      "cn-52",
-     "cn-41",
-     "cn-42"
+     "cn-41"
     ]
    },
    "how": "Kiểm văn bản, sự kiện mới; thêm mốc vào liveTimeline trong Chan-nuoi/app/livestock-config.js.",
@@ -7462,7 +7497,8 @@
      "cn-h1",
      "cn-h6",
      "cn-h7",
-     "cn-h8"
+     "cn-h8",
+     "cn-h9"
     ]
    },
    "how": "refresh-data.yml chạy python scripts/fetch_hog_prices.py; python scripts/fetch_pinksheet.py; python scripts/build_livestock_public.py; kho lưu nối tiếp data/raw/public/hog-prices.json (revisions, checks).",
@@ -7475,7 +7511,7 @@
   {
    "id": "livestock.pinksheet.monthly",
    "tier": "A",
-   "title": "Chăn nuôi: ngô, khô đậu tương World Bank Pink Sheet",
+   "title": "Chăn nuôi: ngô, khô đậu tương, đậu tương, lúa mì (World Bank Pink Sheet) và cân đối cung cầu USDA PSD",
    "schedule": {
     "type": "monthly",
     "at": "07:00",
@@ -7484,7 +7520,7 @@
      6
     ]
    },
-   "publication": "World Bank cập nhật Pink Sheet đầu mỗi tháng (ngày làm việc thứ 2–3)",
+   "publication": "World Bank cập nhật Pink Sheet đầu mỗi tháng (ngày làm việc thứ 2–3); USDA PSD (WASDE) khoảng ngày 9–12 hằng tháng, lượt ngày 3, 6 tháng sau lấy bản mới nhất",
    "source": {
     "name": "World Bank Pink Sheet",
     "url": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/world-bank-commodities-price-data-the-pink-sheet"
@@ -7494,11 +7530,12 @@
     "file": "data/livestock-public-data.js",
     "blocks": [
      "cn-h2",
-     "cn-f1"
+     "cn-f1",
+     "cn-f5"
     ]
    },
-   "how": "refresh-data.yml chạy python scripts/fetch_hog_prices.py; python scripts/fetch_pinksheet.py; python scripts/build_livestock_public.py.",
-   "job": "python scripts/fetch_hog_prices.py; python scripts/fetch_pinksheet.py; python scripts/build_livestock_public.py"
+   "how": "refresh-data.yml chạy python scripts/fetch_hog_prices.py; python scripts/fetch_pinksheet.py; python scripts/fetch_usda_psd_feed.py; python scripts/build_livestock_public.py.",
+   "job": "python scripts/fetch_hog_prices.py; python scripts/fetch_pinksheet.py; python scripts/fetch_usda_psd_feed.py; python scripts/build_livestock_public.py"
   },
   {
    "id": "livestock.nso.supply",
@@ -7521,8 +7558,6 @@
     "page": "Chan-nuoi/index.html",
     "file": "data/livestock/observations.json",
     "blocks": [
-     "cn-h3",
-     "cn-h4",
      "cn-21h",
      "cn-22h",
      "cn-24"
@@ -11712,7 +11747,6 @@
     "blocks": [
      "cn-cs-01",
      "cn-cs-02",
-     "cn-cs-03",
      "cn-cs-04",
      "cn-cs-05",
      "cn-cs-06",
@@ -11723,30 +11757,6 @@
    "gates": [
     "Mở văn bản gốc",
     "Ghi ngày hiệu lực"
-   ]
-  },
-  {
-   "id": "livestock.costmix",
-   "tier": "C",
-   "status": "manual",
-   "title": "Chăn nuôi: cơ cấu chi phí nuôi một con heo (VCBS 11/05/2023, số lịch sử)",
-   "schedule": {
-    "type": "none"
-   },
-   "publication": "Số lịch sử; chỉ thêm kỳ mới khi có nguồn công bố giá cám, giá giống cùng kỳ",
-   "source": {
-    "name": "VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023, tr. 5",
-    "url": "#rf-q-feed-cost"
-   },
-   "where": {
-    "page": "Chan-nuoi/index.html",
-    "blocks": [
-     "cn-f2"
-    ]
-   },
-   "how": "Thêm cột kỳ mới trong costMix() của Chan-nuoi/app/hog-dashboard.js khi có nguồn.",
-   "gates": [
-    "Ghi nguồn và kỳ"
    ]
   },
   {

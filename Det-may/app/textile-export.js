@@ -60,64 +60,7 @@ const FIRST = AN[0], LAST = AN.at(-1), Y = D.ytd || null;
 const cagr = (a, b) => b.year > a.year && a.total > 0 ? (Math.pow(b.total / a.total, 1 / (b.year - a.year)) - 1) * 100 : null;
 const ROUNDED = new Set(Object.keys(D.notes || {}).flatMap(k => { const m = k.match(/^(\d{4})-(\d{4})$/); return m ? Array.from({length: m[2] - m[1] + 1}, (_, i) => +m[1] + i) : []; }));
 
-/* ---------- Module 1 · Kim ngạch năm ---------- */
-(function annual() {
-  const host = document.getElementById('txAnnual'); if (!host) return;
-  const card = host.closest('.card');
-  const sub = card?.querySelector('.chart-sub'); if (sub) sub.textContent = `Việt Nam | ${FIRST.year}–${LAST.year}`;
-  const st = {range: 'all'};
-  const legend = make('div', 'txf-legend', `<span class="li"><span class="dot" style="background:${NAVY}"></span>Kim ngạch (tỷ USD)</span><span class="li"><span class="ln" style="background:${ORANGE}"></span>Tăng trưởng so với năm trước (trục phải)</span>`);
-  const plot = make('div', 'txf-plot');
-  const bar = make('div', 'txf-bar');
-  bar.append(legend, make('span', 'txf-gap'), seg('Khoảng thời gian', [['5', '5 năm'], ['10', '10 năm'], ['all', 'Tất cả']], () => st.range, k => { st.range = k; draw(); }));
-  host.replaceChildren(bar, plot);
-  if (Y && Number.isFinite(Y.total)) host.append(make('div', 'txf-ytd', `<strong>${Y.period}</strong><span><i>Kim ngạch</i> <b>${nf(bn(Y.total), 2)} tỷ USD</b>${Number.isFinite(Y.yoy) ? ` <em class="${cls(Y.yoy)}">${sg(Y.yoy, 1)}% so với cùng kỳ</em>` : ''}</span>`));
-  source(card, Y ? Y.period : String(LAST.year));
-
-  function tip(e, r) {
-    const rows = [{label: 'Kim ngạch', value: `${nf(bn(r.total), 2)} tỷ USD`, color: NAVY}];
-    if (Number.isFinite(r.yoy)) rows.push({label: 'Tăng trưởng so với năm trước', value: `${sg(r.yoy, 1)}%`, color: ORANGE});
-    if (Number.isFinite(r.diff)) rows.push({label: 'Tăng/giảm so với năm trước', value: `${sg(bn(r.diff), 2)} tỷ USD`});
-    if (ROUNDED.has(r.year)) rows.push({label: 'Ghi chú', value: 'số làm tròn'});
-    tipOn(e, `Năm ${r.year}`, rows);
-  }
-  function draw() {
-    const rs = st.range === 'all' ? AN : AN.slice(-Number(st.range));
-    const W = Math.max(320, Math.round(plot.clientWidth) || 960), narrow = W < 560, H = narrow ? 300 : 350;
-    const padL = 40, padR = 46, padT = 24, padB = 28, pw = W - padL - padR, ph = H - padT - padB;
-    const n = rs.length, band = pw / n, bw = Math.min(52, band * 0.64);
-    const maxV = Math.max(...rs.map(r => bn(r.total))), stepL = niceStep(maxV * 1.12, 4), topL = Math.ceil(maxV * 1.12 / stepL) * stepL;
-    const ys = rs.map(r => r.yoy).filter(Number.isFinite);
-    const lo0 = Math.min(0, ...ys), hi0 = Math.max(0, ...ys), stepR = niceStep(hi0 - lo0 || 10, 4);
-    const loR = Math.floor(lo0 / stepR) * stepR, hiR0 = Math.ceil(hi0 / stepR) * stepR;
-    const hiR = hiR0 + (hiR0 - loR) * 0.45;  // chừa phần trên cho nhãn kim ngạch
-    const yL = v => padT + ph - v / topL * ph, yR = v => padT + ph - (v - loR) / (hiR - loR) * ph;
-    const svg = svgEl('svg', {viewBox: `0 0 ${W} ${H}`, width: '100%', height: H, class: 'chartsvg txf-svg', role: 'img', 'aria-label': 'Kim ngạch xuất khẩu hàng dệt may theo năm, tỷ USD, và tăng trưởng so với năm trước'});
-    for (let v = 0; v <= topL + 1e-9; v += stepL) {
-      svg.append(svgEl('line', {x1: padL, x2: W - padR, y1: yL(v), y2: yL(v), class: v ? 'txf-grid' : 'txf-axis'}));
-      svg.append(svgEl('text', {x: padL - 6, y: yL(v) + 3.5, 'text-anchor': 'end', class: 'txf-tick'}, nf(v, stepL < 1 ? 1 : 0)));
-    }
-    for (let v = loR; v <= hiR0 + 1e-9; v += stepR) svg.append(svgEl('text', {x: W - padR + 6, y: yR(v) + 3.5, class: 'txf-tick'}, `${v > 0 ? '+' : ''}${nf(v, 0)}%`));
-    svg.append(svgEl('text', {x: 2, y: 11, class: 'txf-unit'}, 'tỷ USD'));
-    svg.append(svgEl('text', {x: W - 2, y: 11, 'text-anchor': 'end', class: 'txf-unit'}, '%'));
-    const showAll = band >= 30;
-    rs.forEach((r, i) => {
-      const cx = padL + band * i + band / 2, y1 = yL(bn(r.total));
-      svg.append(svgEl('rect', {x: cx - bw / 2, y: y1, width: bw, height: yL(0) - y1, rx: 2, fill: NAVY}));
-      if (showAll || i === n - 1) svg.append(svgEl('text', {x: cx, y: y1 - 6, 'text-anchor': 'middle', class: 'txf-bar-v'}, nf(bn(r.total), 1)));
-      svg.append(svgEl('text', {x: cx, y: H - 9, 'text-anchor': 'middle', class: 'txf-cat'}, narrow && n > 6 ? `'${String(r.year).slice(2)}` : r.year));
-    });
-    svg.append(svgEl('line', {x1: padL, x2: W - padR, y1: yR(0), y2: yR(0), class: 'txf-zero'}));
-    const pts = rs.map((r, i) => Number.isFinite(r.yoy) ? [padL + band * i + band / 2, yR(r.yoy)] : null);
-    let d = '', pen = false;
-    pts.forEach(p => { if (!p) { pen = false; return; } d += `${pen ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`; pen = true; });
-    if (d) svg.append(svgEl('path', {d, fill: 'none', stroke: ORANGE, 'stroke-width': 2.2, 'stroke-linejoin': 'round'}));
-    pts.forEach(p => p && svg.append(svgEl('circle', {cx: p[0], cy: p[1], r: 3.4, fill: ORANGE, class: 'txf-mk'})));
-    rs.forEach((r, i) => { const hb = svgEl('rect', {x: padL + band * i, y: padT, width: band, height: ph, fill: 'transparent', class: 'hitband', tabindex: '0', 'aria-label': `Năm ${r.year}`}); hover(hb, e => tip(e, r)); svg.append(hb); });
-    plot.replaceChildren(svg);
-  }
-  sizer(plot, draw);
-})();
+/* Module 1 · Kim ngạch năm (dm-42, #txAnnual): từ 08/12/2026 vẽ ở textile-picture.js (gộp với chuỗi tháng dm-04: Tháng / Quý / Năm / Lũy kế). */
 
 /* ---------- Ô số đầu sub-tab Toàn ngành (textile-frame.js gọi TX_KPIS) ----------
    Gộp ô số của 1.1 (kim ngạch, tăng trưởng, CAGR) và 1.2 (FDI, trong nước, tỷ trọng FDI); tính từ dữ liệu, không nhập tay. */

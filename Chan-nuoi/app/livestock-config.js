@@ -19,12 +19,14 @@ const TIMELINE = [
   {d: '2026-02-28', label: '2T/2026', name: 'Dịch tả heo châu Phi (ASF)', st: 'Sự kiện', what: '225 ổ dịch tại 23 tỉnh, khoảng 12.700 con phải tiêu hủy trong 2 tháng đầu năm', who: 'DBC · BAF · HAG', v: 'Đàn heo, nguồn cung, chi phí phòng dịch', url: 'https://www.sggp.org.vn/2-thang-dau-nam-2026-ca-nuoc-co-gan-12700-con-heo-chet-buoc-tieu-huy-vi-dich-post840883.html'}];
 const ASOF = {
   // Thức ăn: giá ngô, khô đậu (World Bank tháng), nhập khẩu nguyên liệu (Hải quan tháng), sản lượng thức ăn (NSO tháng).
-  feed: () => latest([lastP(LD().pinksheet?.series?.maize?.points), lastP(LD().pinksheet?.series?.soymeal?.points), ...['feed', 'imp_corn', 'imp_soy', 'imp_feed'].map(k => lastM(AP(k)))]),
+  feed: () => latest([...['maize', 'soymeal', 'soybeans', 'wheat'].map(k => lastP(LD().pinksheet?.series?.[k]?.points)), ...Object.values(LD().feed_trade?.series || {}).map(lastP), lastM(AP('feed'))]),
   // Chăn nuôi heo: giá heo theo ngày (Báo Hà Tĩnh), heo hơi WiData, tổng đàn, xuất chuồng, thịt nhập khẩu (tháng/quý).
   heo: () => latest([...Object.values(LD().hog?.series || {}).map(x => lastP(x.points)), AP('hog').at(-1)?.date, ...['herd_pig_yoy', 'imp_hs0203_t'].map(i => latest(LO(i).map(o => o.period).filter(p => /^\d{4}-\d\d$/.test(p))))]),
   // Chính sách: mốc mới nhất trên dòng thời gian (nhãn kỳ nếu mốc là kỳ số liệu).
-  policy: () => { const t = TIMELINE.slice().sort((a, b) => a.d < b.d ? -1 : 1).at(-1); return t ? (t.label || t.d) : null; },
+  policy: () => window.LIVESTOCK_POLICY?.as_of || (() => { const t = TIMELINE.slice().sort((a, b) => a.d < b.d ? -1 : 1).at(-1); return t ? (t.label || t.d) : null; })(),
 };
+// 08/12/2026 (rà soát): giữ link cũ tới câu hỏi đã bỏ (#rf-q-feed-cost, #rf-q-asf, #rf-q-pe) bằng mốc neo trong câu hỏi thay thế.
+const anchor = id => () => { const s = document.createElement('span'); s.id = id; s.className = 'rf-anchor'; s.setAttribute('aria-hidden', 'true'); return s; };
 window.PKG = {
   key: 'livestock', prefix: 'cn', label: 'Chăn nuôi', dataVar: 'AGRI_PUBLIC',
   ticker: {commodity: ['hog', 'corn', 'soymeal'], ratio: ['240', '235']},
@@ -32,7 +34,7 @@ window.PKG = {
   // Bức tranh ngành chia sub-tab theo khâu sản phẩm (01 Thức ăn chăn nuôi · 02 Chăn nuôi heo), mỗi sub-tab có luồng Đầu vào → Sản xuất → Đầu ra;
   // nội dung không thuộc luồng (bản đồ, mô hình kinh doanh, mốc chính sách) về Tổng quan. Bỏ tab Chi phí & biên (#mt11) và Doanh nghiệp (#mt14 đổi tên).
   routes: [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']],
-  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-d1', 'cn-42', 'cn-41', 'cn-f1', 'cn-10'],
+  wide: ['cn-01', 'cn-05', 'cn-h1', 'cn-h6', 'cn-h7', 'cn-30', 'cn-21h', 'cn-22h', 'cn-52', 'cn-60', 'cn-d1', 'cn-41', 'cn-f1', 'cn-10', 'cn-h2', 'cn-12', 'cn-11', 'cn-f5', 'cn-h9', 'cn-h10'],
   kpis: [
     {spark: 'spk-hog', series: 'hog', unit: 'nghìn đ/kg', digits: 1, ytd: false, color: C.red},
     {spark: 'spk-feed', series: 'feed', unit: 'nghìn tấn', digits: 0},
@@ -51,19 +53,14 @@ window.PKG = {
     {id: 'chLiveChain', type: 'html', src: [['FinSuccess tổng hợp từ báo cáo thường niên, BCTC, báo cáo phân tích của doanh nghiệp (từng ô ở Footprint)', '#rf-q-co']],
       render: () => '<div class="cn-vc" id="cnVcHost"></div>'},
     {id: 'chLiveModels', type: 'models', items: [
-      ['Chuỗi khép kín thức ăn – giống – heo', 'DBC', 'Thức ăn chăn nuôi, con giống, heo thịt, thịt chế biến; có thêm mảng bất động sản', 'Giá heo hơi; giá ngô, khô đậu nhập (biên thức ăn và giá thành heo); dịch bệnh', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-feed-cost', 'Cơ cấu chi phí nuôi']]],
+      ['Chuỗi khép kín thức ăn – giống – heo', 'DBC', 'Thức ăn chăn nuôi, con giống, heo thịt, thịt chế biến; có thêm mảng bất động sản', 'Giá heo hơi; giá ngô, khô đậu nhập (biên thức ăn và giá thành heo); dịch bệnh', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-input', 'Giá ngô, khô đậu']]],
       // 28/11/2026 (người dùng sửa): BAF cùng mô hình khép kín với DBC; thêm HPA, MML cho khớp rổ Tài chính ngành.
       ['Chuỗi khép kín thức ăn – giống – heo', 'BAF', 'Thức ăn tự sản xuất, con giống, heo thịt từ trang trại công nghệ cao', 'Giá heo hơi; số đầu heo xuất bán; giá ngô, khô đậu', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-co-gm', 'Biên gộp']]],
       ['Chuỗi khép kín thức ăn – giống – heo', 'HPA', 'Thức ăn chăn nuôi, heo giống và heo thịt, bò, trứng gà (công ty con của HPG)', 'Giá heo hơi; giá ngô, khô đậu nhập; giá trứng, giá bò', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-input', 'Giá ngô, khô đậu']]],
       ['Chăn nuôi – chế biến thịt', 'MML', 'Trại heo, gà; thịt mát MEATDeli và thịt chế biến (công ty con của MSN; đã bán mảng thức ăn năm 2021)', 'Giá heo hơi (đầu vào khâu chế biến, đầu ra khâu trại); giá bán lẻ thịt mát; sức mua', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-import', 'Thịt nhập khẩu']]],
       ['Chăn nuôi heo và cây ăn trái', 'HAG', 'Heo thịt, chuối, sầu riêng và cây ăn trái khác', 'Giá heo hơi; giá và sản lượng trái cây xuất khẩu; chi phí lãi vay', [['#rf-q-hog', 'Giá heo hơi'], ['#rf-q-rev', 'Doanh thu, lợi nhuận']]]],
       src: [['BCTC và báo cáo thường niên doanh nghiệp', '#rf-q-compare']]},
-    {id: 'chHog', type: 'hog', table: 'tbl-hog', src: ['wi'], months: 120, regions: [],
-      method: 'Heo hơi toàn quốc (WiData 74124), bình quân tháng; điểm cuối là ngày gọi gần nhất. Khác nguồn với giá ba miền theo ngày (Báo Hà Tĩnh) — dùng để xem nhiều năm.'},
-    {id: 'chFeed', type: 'series', base: 'feed', series: [['Thức ăn gia súc', 'feed', C.teal, 'bar']], unit: 'nghìn tấn', tableUnit: 'nghìn tấn', digits: 0, table: 'tbl-feed', src: ['nso'],
-      method: 'Sản lượng sản xuất công nghiệp thức ăn cho gia súc toàn ngành (NSO), không phải sản lượng của doanh nghiệp.'},
-    {id: 'chFeedImp', type: 'series', base: 'imp_corn', months: 24, series: [['Ngô', 'imp_corn', C.gold, 'bar'], ['Đậu tương', 'imp_soy', C.green, 'bar'], ['Thức ăn gia súc & nguyên liệu', 'imp_feed', C.navy, 'bar']], unit: 'triệu USD', tableUnit: 'triệu USD', digits: 0, table: 'tbl-feedimp', src: ['customs'],
-      method: 'Kim ngạch nhập khẩu theo tháng, Cục Hải quan.'},
+    // 08/12/2026: chHog (cn-10), chFeed (cn-11), chFeedImp (cn-12) vẽ ở app/livestock-picture-feed.js, app/livestock-picture-hog.js (mùa vụ, lũy kế, lượng nhập).
     {id: 'chLiveGM', type: 'margin', syms: [['DBC', C.navy], ['BAF', C.red], ['HAG', C.teal]], table: 'tbl-live-gm', src: ['cq'],
       method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý từng mã.'},
     {id: 'liveTimeline', type: 'timeline', items: TIMELINE,
@@ -81,49 +78,52 @@ window.PKG = {
       src: [CAFEF_DBC, KH_BAF, TCCT_BAF, MA_HAG], method: 'Số doanh nghiệp công bố, kỳ ghi ở từng ô. Kết quả 9T/2026 xem bảng so sánh tài chính bên trên.'},
   ],
   sourceManual: [[/^Chuỗi giá trị ngành chăn nuôi/, 'FinSuccess tổng hợp']],
-  topics: {'cn-t1': ['Giá bán thực nhận và biên gộp mảng heo của BAF, DBC', 'Giá heo BQ 7 ngày ba miền, độ rộng theo tỉnh, xuất chuồng quý IV', [['#rf-q-hog', 'Giá heo ba miền'], ['#rf-q-breadth', 'Độ rộng theo tỉnh'], ['#rf-q-feed-cost', 'Cơ cấu chi phí nuôi']]]},
+  topics: {'cn-t1': ['Giá bán thực nhận và biên gộp mảng heo của BAF, DBC', 'Giá heo BQ 7 ngày ba miền, độ rộng theo tỉnh, xuất chuồng quý IV', [['#rf-q-hog', 'Giá heo ba miền'], ['#rf-q-breadth', 'Độ rộng theo tỉnh'], ['#rf-q-out', 'Heo xuất chuồng']]]},
   // Link cũ: tab lớn (#mtN) và ?section= của bố cục 5 tab; khóa sub-tab cũ ở subAlias ('tab/sub' → [tab, sub]).
   // 28/11/2026 (khung chuẩn Điện): Mốc chính sách & dịch bệnh rời Tổng quan → sub-tab cuối "Chính sách" của Bức tranh ngành (#mt4, ?sub=policy#mt1 cũ về đây).
   alias: {mt3: ['mt2', 'heo'], mt4: ['mt2', 'policy'], mt6: ['mt14', 'sector'], mt9: ['mt14', 'sector'], mt11: ['mt2', 'feed']},
-  section: {price: ['mt2', 'heo', 'rf-q-hog'], breadth: ['mt2', 'heo', 'rf-q-breadth'], supply: ['mt2', 'heo', 'rf-st-heo-prod'], import: ['mt2', 'heo', 'rf-q-import'], asf: ['mt2', 'heo', 'rf-q-asf'], policy: ['mt2', 'policy'], input: ['mt2', 'feed'], feed: ['mt2', 'feed'], sim: ['mt2', 'heo'], companies: ['mt14', 'dn'], listed: ['mt14', 'sector']},
+  section: {price: ['mt2', 'heo', 'rf-q-hog'], breadth: ['mt2', 'heo', 'rf-q-breadth'], supply: ['mt2', 'heo', 'rf-st-heo-prod'], import: ['mt2', 'heo', 'rf-q-import'], asf: ['mt2', 'heo', 'rf-q-asf-2025'], policy: ['mt2', 'policy'], input: ['mt2', 'feed'], feed: ['mt2', 'feed'], sim: ['mt2', 'heo'], companies: ['mt14', 'dn'], listed: ['mt14', 'sector']},
   subAlias: {'mt1/gia': ['mt2', 'heo'], 'mt1/rong': ['mt2', 'heo'], 'mt2/dan': ['mt2', 'heo'], 'mt2/nk': ['mt2', 'heo'], 'mt2/asf': ['mt2', 'heo'], 'mt11/nl': ['mt2', 'feed'], 'mt11/sim': ['mt2', 'heo'], 'mt1/policy': ['mt2', 'policy']},
   // cn-h3 (chHerdS) và cn-h4 (chPigOutS) là bản rút gọn của cn-21h, cn-22h (cùng hàm herd()/output(), cùng số NSO) → không dời, nằm ẩn trong .rf-rest.
   tree: {
     // 28/11/2026 (khung chuẩn Điện): thanh .ov-nav 00 Bản đồ ngành · 01 Mô hình kinh doanh (dòng phụ = sub); chính sách chuyển sang Bức tranh ngành.
     mt1: {title: 'Tổng quan ngành', subs: [
       {k: 'map', t: 'Bản đồ ngành', sub: 'Chuỗi ngô, đậu → cám → heo → thịt', d: 'Nguyên liệu nhập → thức ăn → nuôi heo → giết mổ, chế biến; số mới nhất ở từng khâu.', items: [
-        {q: 'Heo đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['cn-01'], build: () => window.CN_DRAW_CHAIN?.()}]},
+        {q: 'Heo đi qua những khâu nào trước khi thành lợi nhuận?', id: 'rf-q-map', take: ['cn-01'], after: anchor('rf-q-feed-cost'), build: () => window.CN_DRAW_CHAIN?.()}]},
       {k: 'model', t: 'Mô hình kinh doanh', sub: 'DBC, BAF, HPA, MML, HAG kiếm tiền ở khâu nào', d: 'Năm doanh nghiệp niêm yết: mảng hoạt động, biến quyết định biên và chart cần theo dõi.', items: [
         {q: 'Mỗi doanh nghiệp kiếm tiền từ đâu, biến nào quyết định biên?', id: 'rf-q-model', take: ['cn-05']}]},
     ]},
     mt2: {title: 'Bức tranh ngành', subs: [
-      {k: 'feed', t: 'Thức ăn chăn nuôi', d: 'Ngô, khô đậu nhập khẩu → nhà máy thức ăn → cám cho đàn heo, gia cầm.', asof: ASOF.feed, kpis: ['spk-soy', 'spk-feed', 'spk-pe'],
+      {k: 'feed', t: 'Thức ăn chăn nuôi', d: 'Ngô, khô đậu nhập khẩu → nhà máy thức ăn → cám cho đàn heo, gia cầm.', asof: ASOF.feed, kpis: ['spk-soy', 'spk-feed'],
         flow: [['in', 'Đầu vào', 'Ngô, khô đậu tương nhập khẩu'], ['prod', 'Sản xuất', 'Sản lượng thức ăn gia súc'], ['out', 'Đầu ra', 'Cám cho đàn heo, gia cầm']], items: [
+        // 08/12/2026 (rà soát Chăn nuôi): bỏ cn-f2 (cơ cấu chi phí VCBS 2023, đã có ở bản đồ chuỗi giá trị); cn-f1 thành 1.9 (thức ăn và tổng đàn cùng % so cùng kỳ).
         {stage: 'in'},
-        {q: 'Ngô và khô đậu tương đang đi cùng chiều?', id: 'rf-q-input', meta: 'USD/tấn · World Bank Pink Sheet · chọn số tháng ở ô Số kỳ', take: ['cn-h2']},
-        {q: 'Nhập khẩu nguyên liệu thức ăn bao nhiêu?', id: 'rf-q-feedimp', meta: 'triệu USD · theo tháng (Hải quan)', take: ['cn-12']},
+        {q: 'Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới đang đi thế nào?', id: 'rf-q-input', meta: 'USD/tấn, VND/kg hoặc chỉ số · World Bank Pink Sheet, tháng từ 2010', take: ['cn-h2']},
+        {q: 'Nhập khẩu nguyên liệu thức ăn tăng về lượng hay về tiền?', id: 'rf-q-feedimp', meta: 'nghìn tấn · triệu USD · theo tháng (Hải quan)', take: ['cn-12']},
+        {q: 'Nguyên liệu nhập về Việt Nam giá bao nhiêu, so với giá thế giới?', id: 'rf-q-feedpx', meta: 'đơn giá = trị giá ÷ lượng (Hải quan) · so với Pink Sheet', take: ['cn-f3', 'cn-f4']},
+        {q: 'Cung cầu ngô, lúa mì, đậu tương thế giới đang dư hay thiếu?', id: 'rf-q-psd', meta: 'nghìn tấn · niên vụ · USDA PSD; mặc định không gồm dự báo', take: ['cn-f5']},
         {stage: 'prod'},
-        {q: 'Sản lượng thức ăn chăn nuôi đang tăng hay giảm?', id: 'rf-q-feed', meta: '<b>sản lượng sản xuất</b> toàn ngành (NSO)', take: ['cn-11']},
+        {q: 'Sản lượng thức ăn chăn nuôi đang tăng hay giảm?', id: 'rf-q-feed', meta: '<b>sản lượng sản xuất</b> toàn ngành (NSO) · tháng, mùa vụ, lũy kế, 12 tháng trượt', take: ['cn-11']},
         {stage: 'out'},
-        {q: 'Cầu thức ăn đi theo tổng đàn heo thế nào?', id: 'rf-q-feed-herd', meta: '% so cùng kỳ · NSO, cùng số với Chăn nuôi heo › tổng đàn', take: ['cn-f1']},
-        {q: 'Cám chiếm bao nhiêu trong chi phí nuôi một con heo?', id: 'rf-q-feed-cost', meta: 'triệu đ/con · VCBS 11/05/2023 (lịch sử)', take: ['cn-f2']}]},
+        {q: 'Cầu thức ăn đi theo tổng đàn heo thế nào?', id: 'rf-q-feed-herd', meta: '% so cùng kỳ · sản lượng thức ăn và tổng đàn heo (NSO)', take: ['cn-f1']}]},
       {k: 'heo', t: 'Chăn nuôi heo', d: 'Thức ăn, con giống, dịch bệnh → tổng đàn, xuất chuồng → giá heo hơi, cạnh tranh của thịt nhập khẩu.', asof: ASOF.heo, kpis: ['spk-hog', 'spk-herd', 'spk-pigout'],
         flow: [['prod', 'Sản xuất', 'Tổng đàn và heo xuất chuồng'], ['out', 'Đầu ra', 'Giá heo hơi, thịt nhập khẩu cạnh tranh']], items: [
         // 01/12/2026: bỏ câu giá ngô, khô đậu tương (cn-h0) — trùng 1.1 Thức ăn chăn nuôi (cn-h2), cùng chuỗi World Bank.
-        {q: 'Giá hiện tại đứng đâu trong nhiều năm?', id: 'rf-q-long', meta: 'nghìn đ/kg · bình quân tháng, nguồn khác chuỗi ngày', take: ['cn-10']},
+        // 08/12/2026 (rà soát Chăn nuôi): ASF về khâu Sản xuất; cn-42 (cơ chế từng loại dịch) bỏ; đối chiếu nguồn giá (cn-h8) thành mục thu gọn "Kiểm tra dữ liệu" dưới 2.4.
         {stage: 'prod'},
         {q: 'Tổng đàn heo cuối kỳ tăng bao nhiêu so với cùng kỳ?', id: 'rf-q-herd', meta: 'số tồn cuối tháng · % so cùng kỳ, NSO ước tính', take: ['cn-21h']},
         {q: 'Sản lượng heo hơi xuất chuồng tăng hay giảm?', id: 'rf-q-out', meta: 'dòng chảy trong kỳ · NSO', take: ['cn-22h']},
+        {q: 'Đợt dịch tả heo châu Phi 2025 đã đi vào tổng đàn và giá heo ra sao?', id: 'rf-q-asf-2025', meta: '% so cùng kỳ · tổng đàn NSO, giá heo WiData · số ổ dịch, heo tiêu hủy ở bảng', take: ['cn-41'], after: anchor('rf-q-asf')},
         {stage: 'out'},
-        {q: 'Giá heo hơi ba miền đang ở đâu?', id: 'rf-q-hog', meta: 'đ/kg tại chuồng · bình quân 7 ngày, bật giá ngày ở nút trên chart', take: ['cn-h1']},
-        {q: 'Giá hồi ở diện rộng hay chỉ một số tỉnh?', id: 'rf-q-breadth', meta: 'tỉnh × tuần · % tỉnh tăng/giảm so với 7 ngày trước, mẫu số ở bảng', take: ['cn-h6', 'cn-h7']},
-        {q: 'Các nguồn báo giá cùng ngày có khớp nhau?', id: 'rf-q-ref', meta: 'khác phạm vi tỉnh và cách lấy giá — đối chiếu, không ghép', take: ['cn-h8']},
+        {q: 'Giá heo hơi ba miền đang ở đâu?', id: 'rf-q-hog', meta: 'đ/kg tại chuồng · bình quân 7 ngày, bật giá ngày ở nút trên chart', take: ['cn-h1'], after: anchor('rf-q-ref'),
+          // 08/12/2026: đối chiếu các nguồn báo giá cùng ngày là kiểm tra chất lượng dữ liệu → mục thu gọn dưới chart chính (khối #rf-sources của khung không hiển thị trên trang này).
+          fold: [['cn-h8', 'Kiểm tra dữ liệu: các nguồn báo giá cùng ngày (đối chiếu, không ghép vào chuỗi chính)']]},
+        {q: 'Miền nào đang đắt hơn, chênh lệch nới hay thu hẹp?', id: 'rf-q-spread', meta: 'nghìn đ/kg · chênh lệch bình quân miền theo ngày', take: ['cn-h9']},
+        {q: 'Giá hồi ở diện rộng hay chỉ một số tỉnh?', id: 'rf-q-breadth', meta: '% tỉnh tăng / đi ngang / giảm so với 7 ngày trước · bản đồ nhiệt tỉnh × tuần bên dưới', take: ['cn-h7', 'cn-h6']},
+        {q: 'Giá hiện tại đứng đâu trong nhiều năm và so với mùa vụ?', id: 'rf-q-long', meta: 'nghìn đ/kg · bình quân tháng, nguồn khác chuỗi ngày · dải P25–P75 các năm trước', take: ['cn-10']},
+        {q: 'Giá heo đi cùng hay ngược giá nguyên liệu thức ăn?', id: 'rf-q-hog-feed', meta: 'chỉ số T1/2023 = 100 · giá heo WiData, đơn giá ngô, đậu tương nhập (Hải quan)', take: ['cn-h10']},
         {q: 'Thịt heo nhập khẩu cạnh tranh bao nhiêu, giá bao nhiêu, từ đâu?', id: 'rf-q-import', meta: 'HS 0203 · tấn và USD/tấn; phụ phẩm, tổng thịt là chuỗi riêng', take: ['cn-30', 'cn-31', 'cn-32']},
-        {q: 'Cung protein thay thế (gia cầm) đi thế nào?', id: 'rf-q-poultry', meta: 'NSO · chỉ báo cung, không đo sức mua', take: ['cn-24']},
-        // 28/11/2026 (người dùng yêu cầu): dịch tả heo châu Phi đưa xuống cuối sub-tab.
-        {grp: 'Rủi ro dịch bệnh'},
-        {q: 'Mỗi loại dịch bệnh tác động đến ngành thế nào?', id: 'rf-q-asf', meta: 'theo loại dịch: nguồn cung, giá heo, chi phí, ai chịu · đặc điểm bệnh theo WOAH', take: ['cn-42']},
-        {q: 'Đợt dịch tả heo châu Phi 2025 đã đi vào tổng đàn và giá heo ra sao?', id: 'rf-q-asf-2025', meta: '% so cùng kỳ · tổng đàn NSO, giá heo WiData · số ổ dịch, heo tiêu hủy ở bảng', take: ['cn-41']}]},
+        {q: 'Cung protein thay thế (gia cầm) đi thế nào?', id: 'rf-q-poultry', meta: 'NSO · chỉ báo cung, không đo sức mua', take: ['cn-24']}]},
       // 28/11/2026 (khung chuẩn Điện): Chính sách là sub-tab cuối của Bức tranh ngành, như Điện › 06 Chính sách.
       {k: 'policy', t: 'Chính sách', d: 'Văn bản và sự kiện có thể đổi giá thành hoặc nguồn cung của cả chuỗi.', asof: ASOF.policy, items: [
         // 02/12/2026: Chính sách theo flow Điện (3 nhóm, 7 module) từ app/livestock-policy.js; thẻ mốc cn-52 cũ nằm ẩn trong .rf-rest.
@@ -140,10 +140,9 @@ window.PKG = {
         {q: 'Doanh thu, biên theo quý từng mã?', id: 'rf-q-rev', meta: 'nghìn tỷ đồng · %, hợp nhất quý từng mã, không cộng', take: ['cn-06', 'cn-22']},
         {q: 'Doanh thu, lợi nhuận và chỉ tiêu vận hành từng doanh nghiệp?', id: 'rf-q-co', meta: 'chọn mã ở nút trên chart · BCTC hợp nhất quý + chỉ tiêu doanh nghiệp công bố', take: ['cn-d1']},
         {q: 'Biên gộp có đi theo giá heo?', id: 'rf-q-co-gm', meta: '% biên gộp · giá heo tham chiếu bình quân quý, không phải ASP', take: ['cn-d2']},
-        {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'rf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ', take: ['.financial-comparison']},
-        {q: 'Doanh nghiệp đã đi được bao nhiêu so với kế hoạch 2026?', id: 'rf-q-plan', take: ['cn-60']},
-        // 28/11/2026 (người dùng yêu cầu đồng bộ): P/E rổ ngành ở So sánh doanh nghiệp như P/B nhóm thép th-03; ô số spk-pe ở sub-tab đầu Bức tranh ngành như Thép, Dược.
-        {q: 'Thị trường định giá cổ phiếu chăn nuôi ở mức nào?', id: 'rf-q-pe', meta: 'lần · rổ VNDirect', take: ['cn-03']}]},
+        {q: 'Doanh nghiệp nào sinh lời tốt hơn, định giá ra sao?', id: 'rf-q-compare', meta: 'số quý, lũy kế hoặc cả năm theo bộ chọn kỳ', take: ['.financial-comparison'], after: anchor('rf-q-pe')},
+        {q: 'Doanh nghiệp đã đi được bao nhiêu so với kế hoạch 2026?', id: 'rf-q-plan', take: ['cn-60']}]},
+        // 08/12/2026 (rà soát): P/E chỉ giữ ở 03 Định giá (từng mã theo ngày, WiData); cn-03 (rổ VNDirect, mỗi 5 phiên) trùng nên bỏ khỏi bố cục.
     ]},
   },
 };

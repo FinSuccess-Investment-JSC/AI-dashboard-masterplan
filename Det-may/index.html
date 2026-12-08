@@ -21,13 +21,15 @@
 <script src="app/sector-runtime.js?v=6eb19cde98b2" defer></script>
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
-<script src="../data/textile-public-data.js?v=24b3a3180a02" defer></script>
+<script src="../data/textile-public-data.js?v=c5e1183bdb05" defer></script>
 <script src="app/sector-visuals.js?v=6e232e4a9320" defer></script>
-<script src="app/textile-dashboard.js?v=aaa3e7ed6f2b" defer></script>
+<script src="app/textile-dashboard.js?v=5e566ecd2cda" defer></script>
 <script src="../data/textile-fdi-export.js?v=6aaad8547d20" defer></script>
 <script src="app/textile-fdi.js?v=aa3c1cc729ca" defer></script>
 <script src="../data/textile-export.js?v=4da04b1831e9" defer></script>
-<script src="app/textile-export.js?v=03d05da96b64" defer></script>
+<script src="app/textile-export.js?v=2501a0d24229" defer></script>
+<script src="app/textile-picture-calc.js?v=4fa92f5815eb" defer></script>
+<script src="app/textile-picture.js?v=e45887cfa241" defer></script>
 <script src="../data/textile-inputs.js?v=d238a57444ab" defer></script>
 <script src="app/textile-inputs-calc.js?v=06941c1c762e" defer></script>
 <script src="app/textile-inputs.js?v=7ce916db6c39" defer></script>
@@ -73,7 +75,7 @@
 <script src="../data/textile-policy.js?v=bda8ccde93a2" defer></script>
 <script src="app/textile-policy.js?v=b050261c33ea" defer></script>
 <link rel="stylesheet" href="app/textile-policy.css?v=2cd55f7f42aa">
-<script src="app/textile-frame.js?v=53a48d34947d" defer></script>
+<script src="app/textile-frame.js?v=a17ed8d3ee9c" defer></script>
 <script src="../data/textile-news.js?v=b9cb139ef754" defer></script>
 <script src="app/textile-news.js?v=e315f77eecee" defer></script>
 <script src="app/legal-config.js?v=b06a7e37b411" defer></script>
@@ -97,7 +99,7 @@
 </style>
 <link rel="stylesheet" href="app/textile-news.css?v=04fb4b3a26d3">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
-<link rel="stylesheet" href="app/textile-export.css?v=b4d17f055462">
+<link rel="stylesheet" href="app/textile-export.css?v=9251018f59de">
 <link rel="stylesheet" href="app/textile-inputs.css?v=36af106ff9ad">
 <link rel="stylesheet" href="app/textile-overview.css?v=d1c990886ad4">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
@@ -199,14 +201,40 @@
         <div id="txFdi" class="cl-wide-src"></div>
       </div>
       <div class="card" data-block-id="dm-42" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Kim ngạch xuất khẩu hàng dệt may Việt Nam</div>
-        <div class="chart-sub">Việt Nam | 2010–2025</div>
+        <div class="chart-title">Kim ngạch xuất khẩu hàng dệt, may</div>
+        <div class="chart-sub">Việt Nam · tháng, quý, năm, lũy kế · tỷ USD</div>
         <div id="txAnnual" class="cl-wide-src"></div>
       </div>
       <div class="card" data-block-id="dm-43" data-update-kind="document" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Cơ cấu thị trường xuất khẩu hàng dệt may</div>
         <div class="chart-sub">Việt Nam | 2015–2025</div>
         <div id="txMarkets" class="cl-wide-src"></div>
+      </div>
+      <!-- 08/12/2026: chart gộp, dẫn xuất (app/textile-picture.js). Nguồn thêm: lượng bông, xơ sợi trong biểu 2N/2X Hải quan (fetch_customs.py); EU nhập may mặc Eurostat Comext (fetch_eurostat_apparel.py). -->
+      <div class="card" data-block-id="dm-53" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Mùa vụ xuất khẩu hàng dệt, may</div>
+        <div class="chart-sub">Việt Nam · tháng trong năm · tỷ USD</div>
+        <div id="txSeason" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-54" data-update-kind="derived" data-cadence="annual" data-refresh-status="snapshot">
+        <div class="chart-title">Đóng góp của khối FDI và khối trong nước vào tăng trưởng xuất khẩu</div>
+        <div class="chart-sub">Việt Nam · năm · điểm % so với năm trước</div>
+        <div id="txFdiContrib" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-55" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu hàng dệt, may theo thị trường</div>
+        <div class="chart-sub">Việt Nam · kim ngạch, tỷ trọng, tăng trưởng, đóng góp</div>
+        <div id="txMkt" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-58" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">EU nhập khẩu may mặc từ ngoài EU</div>
+        <div class="chart-sub">EU27 · HS 61 + 62 · triệu EUR · nghìn tấn · EUR/kg</div>
+        <div id="txEuDemand" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-59" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Việt Nam trong nhập khẩu may mặc của EU</div>
+        <div class="chart-sub">EU27 · thị phần, đơn giá, phân rã nhu cầu – thị phần</div>
+        <div id="txEuShare" class="cl-wide-src"></div>
       </div>
       <div class="card" data-block-id="dm-05" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Xuất khẩu dệt may theo thị trường — theo tháng</div>
@@ -261,6 +289,16 @@
         <div id="chYarnExp"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-yarn-exp"></table></div></details>
       </div>
+      <div class="card" data-block-id="dm-56" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Nhập khẩu bông, xơ sợi: lượng và đơn giá</div>
+        <div class="chart-sub">Việt Nam · nghìn tấn · USD/kg</div>
+        <div id="txFlowIn" class="cl-wide-src"></div>
+      </div>
+      <div class="card" data-block-id="dm-57" data-update-kind="derived" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Xuất khẩu xơ, sợi dệt: kim ngạch, lượng và đơn giá</div>
+        <div class="chart-sub">Việt Nam · triệu USD · nghìn tấn · USD/kg</div>
+        <div id="txFlowOut" class="cl-wide-src"></div>
+      </div>
       <div class="card" data-block-id="dm-09" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Sản lượng vải dệt và IIP ngành dệt</div>
         <div class="chart-sub">triệu m² · IIP so cùng kỳ (%)</div>
@@ -275,14 +313,14 @@
     <div class="sectionhead"><div><h2>3. Giá – Chi phí – Margin</h2><p>Nguyên liệu (bông, xơ polyester và PTA/MEG), chênh giá sợi – bông, chi phí lao động và định giá hai phân ngành.</p></div></div>
     <div class="grid two">
       <div class="card" data-block-id="dm-10" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
-        <div class="chart-title">Giá bông ICE Cotton No.2</div>
-        <div class="chart-sub">US cent/pound · cuối tháng</div>
+        <div class="chart-title">Giá bông thế giới: Cotlook A</div>
+        <div class="chart-sub">US cent/pound · bình quân tháng · IMF</div>
         <div id="chCotton"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-cotton"></table></div></details>
       </div>
       <div class="card" data-block-id="dm-11" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
-        <div class="chart-title">Sợi cotton và bông xơ Trung Quốc</div>
-        <div class="chart-sub">CNY/tấn · chênh lệch = biên gia công kéo sợi</div>
+        <div class="chart-title">Giá sợi cotton và bông xơ Trung Quốc (ZCE)</div>
+        <div class="chart-sub">CNY/tấn · cuối tháng · chênh lệch giá sợi − bông, chưa trừ chi phí sản xuất</div>
         <div id="chYarnSpread"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-yarn-spread"></table></div></details>
       </div>
@@ -295,8 +333,8 @@
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-poly"></table></div></details>
       </div>
       <div class="card" data-block-id="dm-17" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
-        <div class="chart-title">Chênh xơ PSF − (0,86 × PTA + 0,34 × MEG)</div>
-        <div class="chart-sub">CNY/tấn · cuối tháng · biên lý thuyết của khâu polyester, đọc cùng chênh sợi − bông</div>
+        <div class="chart-title">Chênh lệch giá xơ PSF và nguyên liệu PTA, MEG</div>
+        <div class="chart-sub">CNY/tấn · cuối tháng · PSF − (0,86 × PTA + 0,34 × MEG) · chênh lệch giá nguyên liệu, không phải biên lợi nhuận</div>
         <div id="chPsfSpread"></div>
         <details class="dtable"><summary>Xem bảng dữ liệu</summary><div class="tablewrap"><table id="tbl-psf-spread"></table></div></details>
         <details class="note-icon"><summary>ⓘ Lưu ý dữ liệu</summary><div>Định mức 0,86 tấn PTA + 0,34 tấn MEG cho 1 tấn polyester là định mức ngành phổ biến, không phải số của STK. PSF là xơ ngắn; STK kéo sợi filament (POY/DTY) từ chip PET nên spread này là proxy cho giá đầu vào – đầu ra của cả chuỗi polyester Trung Quốc, chưa trừ điện, nhân công, khấu hao. Hợp đồng liên tục Trịnh Châu/Đại Liên có bước nhảy khi chuyển hợp đồng.</div></details>

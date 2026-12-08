@@ -3,7 +3,7 @@
   "note": "Nguồn duy nhất của Chăn nuôi › Bức tranh ngành › 03 Chính sách (Chan-nuoi/app/livestock-policy.js). Sửa file này rồi chạy: PYTHONUTF8=1 python scripts/build_livestock_policy.py",
   "groups": [
     {"id": "input", "n": 1, "label": "Thức ăn & đầu vào", "modules": ["1.1", "1.2"]},
-    {"id": "farm", "n": 2, "label": "Trang trại & dịch bệnh", "modules": ["2.1", "2.2"]},
+    {"id": "farm", "n": 2, "label": "Trang trại & dịch bệnh", "modules": ["2.2"]},
     {"id": "meat", "n": 3, "label": "Thịt & thương mại", "modules": ["3.1", "3.2", "3.3"]}
   ],
   "modules": [
@@ -91,46 +91,6 @@
       "sources": [
         {"label": "EY Việt Nam: Tin nhanh về thuế tháng 12/2025, Luật sửa đổi Luật Thuế GTGT", "url": "https://www.ey.com/vi_vn/technical/tax/tax-and-law-updates/luat-sua-doi-luat-thue-gia-tri-gia-tang", "date": ""},
         {"label": "Báo Nông nghiệp và Môi trường: VPA kiến nghị tháo gỡ vướng mắc về thuế và hải quan", "url": "https://nongnghiepmoitruong.vn/vpa-kien-nghi-thao-go-vuong-mac-ve-thue-va-hai-quan-d840425.html", "date": "2026-11-08"}
-      ]
-    },
-    {
-      "id": "2.1",
-      "block": "cn-cs-03",
-      "short": "Dịch tả heo châu Phi",
-      "title": "Đợt dịch tả heo châu Phi 2025 lớn đến đâu so với 2019?",
-      "insight": "Năm 2025 khoảng 1,27 triệu con heo chết, tiêu hủy vì dịch tả heo châu Phi, bằng ~21% đợt 2019 (gần 6 triệu con); riêng quý III/2025 hơn 946 nghìn con. Dịch chưa dứt: đến 26/10/2026 còn 26 địa phương có dịch chưa qua 21 ngày.",
-      "badge": "",
-      "viz": [
-        {"kind": "bars", "title": "Heo chết, tiêu hủy do dịch tả heo châu Phi", "sub": "nghìn con · theo kỳ số liệu công bố", "unit": "nghìn con", "digits": 0, "stacked": true,
-          "categories": ["2019", "2020", "2025", "2T/2026"],
-          "series": [
-            {"name": "Cả kỳ", "color": "plum", "values": [6000, 90, null, 12.7], "labels": ["gần 6.000", "≈90", "", "12,7"]},
-            {"name": "Quý III/2025", "color": "navy", "values": [null, null, 946, null], "labels": ["", "", "946", ""]},
-            {"name": "Các quý còn lại 2025", "color": "lblue", "values": [null, null, 324, null], "labels": ["", "", "324", ""]}
-          ],
-          "totals": ["gần 6.000", "≈90", "1.270", "12,7"],
-          "source": "Tổng cục Thống kê; Cục Chăn nuôi và Thú y"}
-      ],
-      "impacts": [
-        {"dir": "down", "who": "Hộ, gia trại nhỏ", "text": "Ổ dịch chủ yếu bùng phát ở hộ chăn nuôi nhỏ lẻ: mất đàn, tái đàn chậm."},
-        {"dir": "up", "who": "Trại lớn an toàn sinh học", "text": "Cung heo giảm đẩy giá heo hơi khi dịch lan rộng."},
-        {"dir": "down", "who": "Khâu giết mổ, chế biến", "text": "Giá heo nguyên liệu tăng khi cung hụt."}
-      ],
-      "channels": ["Sản lượng", "Giá bán", "Chi phí"],
-      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}, {"t": "HAG", "k": "direct"}, {"t": "MML", "k": "indirect"}],
-      "explain": "Công cụ chính sách khi có dịch: tiêu hủy bắt buộc, hỗ trợ người nuôi theo kg heo hơi (mục 2.2) và vaccine. Năm 2019 tổng đàn heo tháng 12 giảm khoảng 25,5% so với cùng kỳ; năm 2020 số heo tiêu hủy chỉ bằng 1,5% năm 2019. Tháng 7/2025 phát sinh 571 ổ dịch, gần 73,5 nghìn con chết, tiêu hủy trong tháng; đến tháng 8/2025 cả nước có 1.094 ổ dịch tại 33/34 địa phương. Hai tháng đầu 2026: 225 ổ dịch tại 23 tỉnh, 12.676 con. Vaccine AVAC ASF LIVE sản xuất trong nước đã xuất khoảng 1,3 triệu liều sang Philippines.",
-      "pitfall": "Số 2020 là ước tính từ tỷ lệ 1,5% của năm 2019 do Tổng cục Thống kê công bố; quý còn lại 2025 = cả năm 1,27 triệu trừ quý III.",
-      "legal": [
-        ["Số liệu", "Tổng cục Thống kê (báo cáo kinh tế – xã hội), Cục Chăn nuôi và Thú y"],
-        ["Hỗ trợ", "Nghị định 116/2025/NĐ-CP (mục 2.2)"]
-      ],
-      "sources": [
-        {"label": "Tổng cục Thống kê: Tình hình kinh tế – xã hội quý IV và năm 2025", "url": "https://www.nso.gov.vn/bai-top/2026/01/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/", "date": ""},
-        {"label": "Tổng cục Thống kê: Báo cáo kinh tế – xã hội quý III và 9 tháng 2025", "url": "https://www.nso.gov.vn/bai-top/2025/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2025/", "date": ""},
-        {"label": "Tổng cục Thống kê: Chăn nuôi lợn đang đà hồi phục", "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/04/chan-nuoi-lon-dang-da-hoi-phuc/", "date": ""},
-        {"label": "SGGP: 2 tháng đầu năm 2026 gần 12.700 con heo chết, buộc tiêu hủy", "url": "https://www.sggp.org.vn/2-thang-dau-nam-2026-ca-nuoc-co-gan-12700-con-heo-chet-buoc-tieu-huy-vi-dich-post840883.html", "date": ""},
-        {"label": "Nhân Dân: Sản xuất nông, lâm nghiệp và thủy sản tháng 10/2026", "url": "https://nhandan.vn/san-xuat-nong-lam-nghiep-va-thuy-san-thang-102026-dat-ket-qua-tich-cuc-post999972.html", "date": ""},
-        {"label": "Báo Nông nghiệp và Môi trường: Hoàn tất đơn hàng 300.000 liều vaccine ASF xuất sang Philippines", "url": "https://nongnghiepmoitruong.vn/hoan-tat-don-hang-300000-lieu-vaccine-asf-xuat-khau-sang-philippines-d835785.html", "date": "2026-10-12"}
       ]
     },
     {
@@ -286,5 +246,48 @@
         {"label": "Báo Nông nghiệp và Môi trường: Khánh Hòa quy định mật độ chăn nuôi không quá 1,5 đơn vị vật nuôi/ha", "url": "https://nongnghiepmoitruong.vn/khanh-hoa-quy-dinh-mat-do-chan-nuoi-khong-qua-15-don-vi-vat-nuoi-ha-d842266.html", "date": "2026-11-19"}
       ]
     }
+  ],
+  "moved": [
+    {"moved": "2026-12-08", "to": "Chăn nuôi heo › Sản xuất (cn-41, dòng số theo kỳ công bố)", "why": "số liệu dịch bệnh, không phải chính sách (rà soát Chăn nuôi 08/12/2026)", "module":
+    {
+      "id": "2.1",
+      "block": "cn-cs-03",
+      "short": "Dịch tả heo châu Phi",
+      "title": "Đợt dịch tả heo châu Phi 2025 lớn đến đâu so với 2019?",
+      "insight": "Năm 2025 khoảng 1,27 triệu con heo chết, tiêu hủy vì dịch tả heo châu Phi, bằng ~21% đợt 2019 (gần 6 triệu con); riêng quý III/2025 hơn 946 nghìn con. Dịch chưa dứt: đến 26/10/2026 còn 26 địa phương có dịch chưa qua 21 ngày.",
+      "badge": "",
+      "viz": [
+        {"kind": "bars", "title": "Heo chết, tiêu hủy do dịch tả heo châu Phi", "sub": "nghìn con · theo kỳ số liệu công bố", "unit": "nghìn con", "digits": 0, "stacked": true,
+          "categories": ["2019", "2020", "2025", "2T/2026"],
+          "series": [
+            {"name": "Cả kỳ", "color": "plum", "values": [6000, 90, null, 12.7], "labels": ["gần 6.000", "≈90", "", "12,7"]},
+            {"name": "Quý III/2025", "color": "navy", "values": [null, null, 946, null], "labels": ["", "", "946", ""]},
+            {"name": "Các quý còn lại 2025", "color": "lblue", "values": [null, null, 324, null], "labels": ["", "", "324", ""]}
+          ],
+          "totals": ["gần 6.000", "≈90", "1.270", "12,7"],
+          "source": "Tổng cục Thống kê; Cục Chăn nuôi và Thú y"}
+      ],
+      "impacts": [
+        {"dir": "down", "who": "Hộ, gia trại nhỏ", "text": "Ổ dịch chủ yếu bùng phát ở hộ chăn nuôi nhỏ lẻ: mất đàn, tái đàn chậm."},
+        {"dir": "up", "who": "Trại lớn an toàn sinh học", "text": "Cung heo giảm đẩy giá heo hơi khi dịch lan rộng."},
+        {"dir": "down", "who": "Khâu giết mổ, chế biến", "text": "Giá heo nguyên liệu tăng khi cung hụt."}
+      ],
+      "channels": ["Sản lượng", "Giá bán", "Chi phí"],
+      "tickers": [{"t": "DBC", "k": "direct"}, {"t": "BAF", "k": "direct"}, {"t": "HPA", "k": "direct"}, {"t": "HAG", "k": "direct"}, {"t": "MML", "k": "indirect"}],
+      "explain": "Công cụ chính sách khi có dịch: tiêu hủy bắt buộc, hỗ trợ người nuôi theo kg heo hơi (mục 2.2) và vaccine. Năm 2019 tổng đàn heo tháng 12 giảm khoảng 25,5% so với cùng kỳ; năm 2020 số heo tiêu hủy chỉ bằng 1,5% năm 2019. Tháng 7/2025 phát sinh 571 ổ dịch, gần 73,5 nghìn con chết, tiêu hủy trong tháng; đến tháng 8/2025 cả nước có 1.094 ổ dịch tại 33/34 địa phương. Hai tháng đầu 2026: 225 ổ dịch tại 23 tỉnh, 12.676 con. Vaccine AVAC ASF LIVE sản xuất trong nước đã xuất khoảng 1,3 triệu liều sang Philippines.",
+      "pitfall": "Số 2020 là ước tính từ tỷ lệ 1,5% của năm 2019 do Tổng cục Thống kê công bố; quý còn lại 2025 = cả năm 1,27 triệu trừ quý III.",
+      "legal": [
+        ["Số liệu", "Tổng cục Thống kê (báo cáo kinh tế – xã hội), Cục Chăn nuôi và Thú y"],
+        ["Hỗ trợ", "Nghị định 116/2025/NĐ-CP (mục 2.2)"]
+      ],
+      "sources": [
+        {"label": "Tổng cục Thống kê: Tình hình kinh tế – xã hội quý IV và năm 2025", "url": "https://www.nso.gov.vn/bai-top/2026/01/mot-so-net-chinh-tinh-hinh-kinh-te-xa-hoi-quy-iv-va-nam-2025/", "date": ""},
+        {"label": "Tổng cục Thống kê: Báo cáo kinh tế – xã hội quý III và 9 tháng 2025", "url": "https://www.nso.gov.vn/bai-top/2025/10/bao-cao-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2025/", "date": ""},
+        {"label": "Tổng cục Thống kê: Chăn nuôi lợn đang đà hồi phục", "url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2021/04/chan-nuoi-lon-dang-da-hoi-phuc/", "date": ""},
+        {"label": "SGGP: 2 tháng đầu năm 2026 gần 12.700 con heo chết, buộc tiêu hủy", "url": "https://www.sggp.org.vn/2-thang-dau-nam-2026-ca-nuoc-co-gan-12700-con-heo-chet-buoc-tieu-huy-vi-dich-post840883.html", "date": ""},
+        {"label": "Nhân Dân: Sản xuất nông, lâm nghiệp và thủy sản tháng 10/2026", "url": "https://nhandan.vn/san-xuat-nong-lam-nghiep-va-thuy-san-thang-102026-dat-ket-qua-tich-cuc-post999972.html", "date": ""},
+        {"label": "Báo Nông nghiệp và Môi trường: Hoàn tất đơn hàng 300.000 liều vaccine ASF xuất sang Philippines", "url": "https://nongnghiepmoitruong.vn/hoan-tat-don-hang-300000-lieu-vaccine-asf-xuat-khau-sang-philippines-d835785.html", "date": "2026-10-12"}
+      ]
+    }}
   ]
 }

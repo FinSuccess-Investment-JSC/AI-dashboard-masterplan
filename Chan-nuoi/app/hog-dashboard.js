@@ -25,7 +25,7 @@ const SRC = {
   wi: ['WiData', 'https://widata.vn/'], nso: ['Cục Thống kê (NSO)', 'https://www.nso.gov.vn/category/nong-lam-nghiep-va-thuy-san/'],
   moit: ['Bộ Công Thương – Bản tin thị trường nông, lâm, thủy sản', 'https://moit.gov.vn/tin-tuc/ban-tin-thi-truong-nong-lam-thuy-san'],
   cq: ['BCTC hợp nhất quý (data/company-quarterly.js)', 'https://stockanalysis.com/'],
-  vcbs: ['VCBS – Báo cáo ngành chăn nuôi heo 11/05/2023 (tr. 5)', '#rf-q-feed-cost']};
+};
 
 /* ---------- tiện ích thẻ ---------- */
 function srcLine(id, parts, period, note) {
@@ -38,9 +38,10 @@ function srcLine(id, parts, period, note) {
   if (note) n.after(make('div', 'source-note method-note hd-note', note));
   card.dataset.refreshStatus = 'loaded';
 }
+// 08/12/2026 (rà soát Chăn nuôi): bỏ ô nhận định trên chart; hàm chỉ còn dọn ô cũ.
 function insight(id, html) {
   const card = $(id)?.closest('.card'); if (!card) return; card.querySelector(':scope>.chart-insight')?.remove();
-  if (!html) return; const n = make('div', 'chart-insight'); n.dataset.inputOwner = 'data'; n.innerHTML = html; (card.querySelector(':scope>.hd-src') || card.lastChild).before(n);
+  if (!html || true) return; const n = make('div', 'chart-insight'); n.dataset.inputOwner = 'data'; n.innerHTML = html; (card.querySelector(':scope>.hd-src') || card.lastChild).before(n);
 }
 function legend(id, items) { const host = $(id); if (!host) return; host.parentElement.querySelector(`:scope>.legend[data-for="${id}"]`)?.remove(); const l = make('div', 'legend'); l.dataset.for = id; items.forEach(([n, c, dash]) => { const s = make('span', 'li'), d = make('span', 'dot'); d.style.background = c; if (dash) d.style.opacity = .5; s.append(d, n); l.append(s); }); host.after(l); }
 function seg(id, opts, fn, cls = '') {
@@ -146,14 +147,7 @@ function hogMain() {
 function breadthSeries() {
   return days.map(d => { const b = addDays(d, -7); let up = 0, dn = 0, n = 0; provs.forEach(p => { const x = p.map[d], y = p.map[b]; if (!Number.isFinite(x) || !Number.isFinite(y)) return; n++; if (x > y) up++; else if (x < y) dn++; }); return {d, up, dn, n}; }).filter(r => r.n);
 }
-function breadth() {
-  if (!$('chBreadth')) return; const rs = breadthSeries(); if (!rs.length) return;
-  barLineChart('chBreadth', {categories: rs.map(r => dmy(r.d)), tickLabels: rs.map(r => dm(r.d)), series: [{name: 'Tỉnh tăng giá', color: '#27af95', values: rs.map(r => Math.round(r.up / r.n * 1000) / 10)}, {name: 'Tỉnh giảm giá', color: '#d1583f', values: rs.map(r => Math.round(r.dn / r.n * 1000) / 10)}], unit: '%', digits: 0, height: 240, rotateLabels: true, stackable: true});
-  legend('chBreadth', [['Tỉnh tăng giá', '#27af95'], ['Tỉnh giảm giá', '#d1583f'], ['Còn lại: đi ngang', '#c9cdd6']]);
-  fillTable('tbl-breadth', ['Ngày', 'So với ngày', 'Tăng', 'Giảm', 'Đi ngang', 'Số tỉnh có giá cả hai ngày'], rs.slice().reverse().map(r => [dmy(r.d), dmy(addDays(r.d, -7)), r.up, r.dn, r.n - r.up - r.dn, r.n]));
-  srcLine('chBreadth', ['bht'], dmy(rs.at(-1).d), `Tính từ giá ${provs.length} tỉnh của nguồn: % tỉnh có giá cao hơn (thấp hơn) 7 ngày trước, mẫu số = số tỉnh có giá ở cả hai ngày (bảng chi tiết). Tỉnh không trọng số theo sản lượng.`);
-  csv('tbl-breadth', {file: 'do-rong-gia-heo', 'Đơn vị': 'số tỉnh', 'Phương pháp': 'so với 7 ngày trước, tập tỉnh có giá cả hai ngày', 'Nguồn': SRC.bht.join(' ')});
-}
+// 08/12/2026: chart độ rộng (cn-h7) vẽ ở livestock-picture-hog.js (cột chồng 100% tăng / đi ngang / giảm, có số tỉnh).
 function heat() {
   const host = $('chHeat'); if (!host || !provs.length) return;
   let mode = 'week';
@@ -185,26 +179,7 @@ function crossCheck() {
   srcLine('chHogRef', [SRC.bht, ...[...new Map(rows.map(o => [o.source_name, [o.source_name, o.url]])).values()]], dmy(d), 'Các nguồn khác phạm vi tỉnh và cách lấy giá; chỉ dùng để đối chiếu, không ghép vào chuỗi chính.');
 }
 
-/* ---------- 3. Ngô, khô đậu (Pink Sheet) ---------- */
-const PS = D.pinksheet?.series || {}, FX = Object.fromEntries((D.fx?.points || []));
-function grains(id, tbl, months = 36, withInsight = true) {
-  if (!$(id) || !PS.maize) return; let unit = 'usd';
-  const mz = Object.fromEntries(PS.maize.points), sm = Object.fromEntries(PS.soymeal.points), ms = PS.maize.points.map(p => p[0]).slice(-months);
-  const yoy = (m, o) => { const p = o[(+m.slice(0, 4) - 1) + m.slice(4)]; return p ? (o[m] / p - 1) * 100 : null; };
-  const mom = (m, o) => { const i = Object.keys(o).indexOf(m), p = i > 0 ? o[Object.keys(o)[i - 1]] : null; return p ? (o[m] / p - 1) * 100 : null; };
-  const conv = (v, m) => unit === 'usd' ? v : (FX[m] ? v * FX[m] / 1e6 : null);
-  const draw = () => {
-    barLineChart(id, {categories: ms.map(my), series: [{name: 'Ngô', color: '#c29100', kind: 'line', values: ms.map(m => conv(mz[m], m))}, {name: 'Khô đậu tương', color: '#27af95', kind: 'line', values: ms.map(m => conv(sm[m], m))}], unit: unit === 'usd' ? 'USD/tấn' : 'triệu đ/tấn', digits: unit === 'usd' ? 0 : 2, height: 240, zeroBase: false, rotateLabels: true});
-    fillTable(tbl, ['Tháng', 'Ngô (USD/tấn)', 'MoM', 'YoY', 'Khô đậu (USD/tấn)', 'MoM', 'YoY', 'USD/VND', 'Ngô (triệu đ/tấn)', 'Khô đậu (triệu đ/tấn)'],
-      ms.slice().reverse().map(m => [my(m), nf(mz[m], 1), sg(mom(m, mz)) + '%', sg(yoy(m, mz)) + '%', nf(sm[m], 1), sg(mom(m, sm)) + '%', sg(yoy(m, sm)) + '%', nf(FX[m]), nf(FX[m] ? mz[m] * FX[m] / 1e6 : null, 2), nf(FX[m] ? sm[m] * FX[m] / 1e6 : null, 2)]));
-  };
-  seg(id, [['usd', 'USD/tấn'], ['vnd', 'Quy đổi VND/tấn']], v => { unit = v; draw(); });
-  draw(); legend(id, [['Ngô', '#c29100'], ['Khô đậu tương', '#27af95']]);
-  const L = ms.at(-1);
-  srcLine(id, ['wb', 'sbv'], my(L), `Giá nguyên liệu tham chiếu thế giới (World Bank, ${esc(D.pinksheet.updated || '')}): ngô Mỹ, khô đậu tương; không phải giá nhập về Việt Nam. Quy đổi VND = USD/tấn × tỷ giá trung tâm bình quân tháng.`);
-  if (withInsight) insight(id, `<b>Quan sát:</b> ${my(L)} ngô ${nf(mz[L])} USD/tấn (${sg(mom(L, mz))}% MoM, ${sg(yoy(L, mz))}% YoY), khô đậu ${nf(sm[L])} USD/tấn (${sg(mom(L, sm))}% MoM, ${sg(yoy(L, sm))}% YoY) — ${Math.sign(mom(L, mz)) === Math.sign(mom(L, sm)) ? 'cùng chiều' : 'ngược chiều'} trong tháng. <b>Hệ quả:</b> nguyên liệu đi vào giá cám sau độ trễ tồn kho, hợp đồng; giá vốn mảng heo và thức ăn của DBC, BAF đổi theo. <b>Kiểm chứng tiếp:</b> Pink Sheet tháng sau (đầu tháng) và giá cám bán lẻ trong nước.`);
-  csv(tbl, () => ({file: 'ngo-kho-dau-pink-sheet', 'Đơn vị': unit === 'usd' ? 'USD/tấn' : 'triệu đ/tấn', 'Trạng thái': 'tham chiếu thị trường', 'Nguồn': SRC.wb.join(' ') + ' · ' + SRC.sbv.join(' ')}));
-}
+/* ---------- 3. Ngô, khô đậu: 08/12/2026 chuyển sang livestock-picture-feed.js (1.1 bốn mặt hàng từ 2010) ---------- */
 
 /* ---------- 4. Quan sát có kiểm (NSO, nhập khẩu, ASF, doanh nghiệp) ---------- */
 const OBS = D.evidence?.observations || [];
@@ -239,16 +214,6 @@ function poultry() {
   srcLine('chPoultry', obsSrc(rs), pLab(rs.at(-1).period), 'Chỉ báo cung protein thay thế (NSO), không đo sức mua.');
 }
 /* ---------- 4b. Chart vẽ tại chỗ thay thẻ dẫn (30/11/2026, người dùng: "đưa dữ liệu ra chứ đừng nối link") ---------- */
-// Cơ cấu chi phí nuôi một con heo 10→100 kg, VCBS 11/05/2023 tr. 5: cám là khoản lớn nhất.
-function costMix() {
-  const id = 'chCostMix'; if (!$(id)) return;
-  const cols = [['Trại chuyên nghiệp · Q4/2022', 2860000, 1400000, 338000], ['Trại chuyên nghiệp · T5/2023', 2685000, 1235000, 306000], ['Hộ đơn lẻ (VCBS)', 2860000, 1400000, 430000]];
-  barLineChart(id, {categories: cols.map(c => c[0]), series: [['Thức ăn (cám)', 1, '#c98a00'], ['Con giống', 2, '#2a9fa3'], ['Thú y, nhân công', 3, '#9aa3c7']].map(([n, i, c]) => ({name: n, color: c, values: cols.map(r => r[i] / 1e6)})), unit: 'triệu đ/con', digits: 2, height: 240, rotateLabels: false, stackable: true});
-  legend(id, [['Thức ăn (cám)', '#c98a00'], ['Con giống', '#2a9fa3'], ['Thú y, nhân công', '#9aa3c7']]);
-  fillTable('tbl-costmix', ['Cột VCBS', 'Thức ăn (đ/con)', 'Con giống', 'Thú y, nhân công', 'Tổng các dòng', 'Tỷ trọng cám'], cols.map(([n, a, b, c]) => [n, nf(a), nf(b), nf(c), nf(a + b + c), nf(a / (a + b + c) * 100, 0) + '%']));
-  srcLine(id, ['vcbs'], 'T5/2023', 'Nuôi một con heo từ 10 lên 100 kg; chi phí chưa gồm khấu hao nái, chuồng trại và một số chi phí khác (VCBS). Tổng báo cáo T5/2023 là 4.200.000 đ/con, tổng các dòng 4.226.000 (lệch do làm tròn của nguồn). Số lịch sử — dùng để thấy tỷ trọng cám, không phải chi phí hiện tại.');
-  csv('tbl-costmix', {file: 'co-cau-chi-phi-mot-con-heo-vcbs', 'Đơn vị': 'đ/con', 'Trạng thái': 'lịch sử (VCBS 11/05/2023)', 'Nguồn': SRC.vcbs[0]});
-}
 // Đợt ASF 2025 đi vào ngành: tổng đàn % so cùng kỳ (NSO) và giá heo hơi % so cùng kỳ (WiData, bình quân tháng) trên cùng trục %.
 function asfImpact() {
   const id = 'chAsf'; if (!$(id)) return;
@@ -265,30 +230,6 @@ function asfImpact() {
   if (lo) insight(id, `<b>Quan sát:</b> ${ob ? 'T8/25 ' + nf(ob.value) + ' ổ dịch ' + ob.unit.replace(/^ổ dịch hiện có /, '') + ', ' : ''}${q3 ? 'quý III/2025 ' + nf(q3.value) + ' nghìn con chết, tiêu hủy' : ''}${fy ? ', cả năm ' + nf(fy.value, 2) + ' triệu con' : ''}. Tổng đàn từ +${nf(herdM['2025-06'], 1)}% (T6/25) xuống +${nf(lo[1], 1)}% (${my(lo[0])}); giá heo hơi bình quân ${nf(hp['2025-06'], 1)} → ${nf(hp['2025-10'], 1)} nghìn đ/kg (T6→T10/25) rồi ${nf(hp['2026-01'], 1)} ở T1/26. `
     + `<b>Hệ quả:</b> ASF đi vào ngành theo hai pha — lúc dịch lan, hộ bán chạy dịch làm giá giảm; vài tháng sau, đàn hụt làm giá bật lên, trại khép kín giữ được đàn (BAF, DBC) hưởng giá cao. <b>Kiểm chứng tiếp:</b> số ổ dịch mới theo tỉnh, tổng đàn và xuất chuồng quý kế tiếp.`);
   csv('tbl-asf', {file: 'asf-2025-tong-dan-gia-heo', 'Đơn vị': '% so cùng kỳ; nghìn đ/kg', 'Nguồn': 'NSO; WiData'});
-}
-// Mỗi loại dịch đi vào ngành qua kênh nào: đặc điểm bệnh theo WOAH; kênh tác động là cơ chế (▲ tăng · ▼ giảm · ● ít/không).
-const DISEASES = [
-  {n: 'Dịch tả heo châu Phi (ASF)', who: 'Heo', fact: 'Lây rất mạnh, tử vong có thể tới 100%; không lây sang người', url: 'https://www.woah.org/en/disease/african-swine-fever/',
-    supply: ['▼▼', 'Tiêu hủy cả ổ → tổng đàn, nái giảm'], price: ['▼ rồi ▲', 'Bán chạy dịch kéo giá xuống; 3–6 tháng sau thiếu heo, giá bật lên'], cost: ['▲', 'Tiêu hủy, sát trùng, an toàn sinh học'], firm: 'Hộ nhỏ chịu nặng; trại khép kín (BAF, DBC) giữ đàn thì hưởng giá cao', vn: 'asf'},
-  {n: 'Tai xanh (PRRS)', who: 'Heo', fact: 'Nái sảy thai, chết lưu; heo con yếu, chết sớm; heo con bị nặng hơn heo lớn', url: 'https://www.woah.org/en/disease/porcine-reproductive-and-respiratory-syndrome/',
-    supply: ['▼', 'Ít heo con cai sữa → xuất chuồng giảm sau một chu kỳ nuôi'], price: ['▲ chậm', 'Giá đổi khi lứa heo thiếu tới kỳ xuất chuồng'], cost: ['▲', 'Năng suất nái giảm, giá thành mỗi con tăng'], firm: 'Trại giống, trại nái chịu trước'},
-  {n: 'Lở mồm long móng (LMLM)', who: 'Heo, trâu, bò', fact: 'Mắc bệnh có thể tới 100%; tử vong thấp ở con trưởng thành (1–5%), cao ở heo con (≥20%)', url: 'https://www.woah.org/en/disease/foot-and-mouth-disease/',
-    supply: ['▼ nhẹ', 'Chết chủ yếu heo con; heo lớn chậm tăng trọng'], price: ['▼ cục bộ', 'Hạn chế vận chuyển, giết mổ vùng dịch'], cost: ['▲', 'Vaccine, điều trị'], firm: 'Ảnh hưởng theo vùng, ngắn hạn'},
-  {n: 'Dịch tả heo cổ điển (CSF)', who: 'Heo', fact: 'Từ thể cấp tính tử vong cao (giống ASF) tới thể nhẹ chỉ làm giảm sinh sản', url: 'https://www.woah.org/en/disease/classical-swine-fever/',
-    supply: ['▼ tùy độc lực', 'Thể nặng giảm đàn; thể nhẹ giảm năng suất nái'], price: ['●', 'Ít tác động giá cả nước'], cost: ['▲ nhẹ', 'Tiêm phòng'], firm: 'Chủ yếu hộ tiêm phòng không đủ'},
-  {n: 'Cúm gia cầm', who: 'Gia cầm', fact: 'Bệnh của gia cầm (không phải bệnh heo)', url: 'https://www.woah.org/en/disease/avian-influenza/',
-    supply: ['●', 'Không trực tiếp trên heo; cung gia cầm giảm'], price: ['▲', 'Cầu chuyển từ gia cầm sang thịt heo'], cost: ['●', '—'], firm: 'Trại heo hưởng lợi gián tiếp; mảng gà (DBC) chịu'},
-];
-function diseaseMatrix() {
-  const h = $('cnDisease'); if (!h) return;
-  const fy = OBS.find(o => o.indicator === 'asf_culled' && o.period === '2025-FY'), herdM = Object.fromEntries(obs('herd_pig_yoy').map(o => [o.period, o.value]));
-  const vn = d => d.vn === 'asf' && fy ? `2025: ${nf(fy.value, 2)} triệu con chết, tiêu hủy · tổng đàn +${nf(herdM['2025-06'], 1)}% → +${nf(herdM['2025-10'], 1)}% (T6→T10/25)` : '';
-  const chip = ([s, t]) => `<span class="dz-chip ${/▲/.test(s) && !/▼/.test(s) ? 'up' : /▼/.test(s) && !/▲/.test(s) ? 'dn' : /▼.*▲/.test(s) ? 'mix' : 'na'}">${esc(s)}</span><small>${esc(t)}</small>`;
-  h.innerHTML = `<div class="dz-grid" role="table" aria-label="Tác động của từng loại dịch bệnh đến ngành chăn nuôi heo">`
-    + `<div class="dz-row dz-head" role="row"><span role="columnheader">Loại dịch</span><span role="columnheader">Nguồn cung heo</span><span role="columnheader">Giá heo hơi</span><span role="columnheader">Chi phí nuôi</span><span role="columnheader">Ai chịu, ai hưởng</span></div>`
-    + DISEASES.map(d => `<div class="dz-row" role="row"><div class="dz-name" role="cell"><b>${esc(d.n)}</b><small>${esc(d.who)} · ${esc(d.fact)} <a href="${d.url}" target="_blank" rel="noopener">WOAH ↗</a></small>${vn(d) ? `<em>${esc(vn(d))}</em>` : ''}</div><div role="cell">${chip(d.supply)}</div><div role="cell">${chip(d.price)}</div><div role="cell">${chip(d.cost)}</div><div role="cell" class="dz-firm">${esc(d.firm)}</div></div>`).join('')
-    + `</div>`;
-  srcLine('cnDisease', [['WOAH – thông tin bệnh động vật', 'https://www.woah.org/en/disease/african-swine-fever/'], ...obsSrc(OBS.filter(o => o.group === 'asf'))], 'số ASF 2025 (NSO)', 'Đặc điểm bệnh theo WOAH. Kênh tác động là cơ chế (▲ tăng · ▼ giảm · ● ít hoặc không); số đo được ở Việt Nam ghi dưới tên dịch khi có nguồn.');
 }
 // Nhập khẩu HS 0203: MOIT chỉ công bố lũy kế từ đầu năm (và quý), riêng tháng 1 là số tháng → so 2026 với 2025 cùng số tháng lũy kế.
 // Không tự trừ hai mốc lũy kế (các bản tin 2026 có chỗ không cộng khớp: Q1+Q2+Q3 < 8T). Đơn giá hàm ý = trị giá USD ÷ lượng tấn.
@@ -367,7 +308,9 @@ function companies() {
 }
 
 function run() {
-  [brief, hogMain, breadth, heat, crossCheck, () => grains('chGrain', 'tbl-grain', 120), () => herd('chHerdF', 'tbl-herdf'), costMix, asfImpact, diseaseMatrix, herd, output, () => herd('chHerdS', 'tbl-herds'), () => output('chPigOutS', 'tbl-pigouts'), poultry, imports, asf, companies]
+  // 08/12/2026: bỏ cn-h3, cn-h4 (bản trùng cn-21h, cn-22h), cn-f2 (cơ cấu chi phí VCBS 2023), ma trận dịch bệnh cn-42 (nội dung cơ chế);
+  // 1.1 (chGrain), 1.9 (chHerdF), độ rộng (chBreadth) vẽ ở livestock-picture-feed.js / livestock-picture-hog.js.
+  [brief, hogMain, heat, crossCheck, asfImpact, herd, output, poultry, imports, asf, companies]
     .forEach(f => { try { f(); } catch (e) { console.warn('hog-dashboard', f.name, e); } });
 }
 if (window.SectorBoot) SectorBoot.add(1100, run); else run();

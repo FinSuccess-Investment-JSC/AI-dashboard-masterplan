@@ -6,6 +6,9 @@
   data/raw/public/pinksheet-feed.json ngô, khô đậu tương World Bank theo tháng (scripts/fetch_pinksheet.py)
   data/agri-public-data.json          tỷ giá trung tâm USD/VND bình quân tháng; heo hơi toàn quốc WiData (bình quân tháng, chuỗi dài);
                                       nhập khẩu ngô, đậu tương, thức ăn (Hải quan); sản lượng thức ăn gia súc (NSO)
+  data/raw/public/customs-monthly.json  08/12/2026: trị giá (triệu USD) và lượng (tấn) nhập ngô, đậu tương, lúa mì; trị giá thức ăn gia súc
+                                      (scripts/fetch_customs.py, cùng dòng biểu 2N) → đơn giá nhập = trị giá ÷ lượng tính ở trang
+  data/raw/public/usda-psd-feed.json  08/12/2026: cân đối cung cầu theo niên vụ ngô, lúa mì, đậu tương, khô đậu, thịt heo (scripts/fetch_usda_psd_feed.py)
   data/livestock/observations.json        quan sát nhập tay có kiểm: NSO tổng đàn/xuất chuồng, nhập khẩu HS 0203, ASF, doanh nghiệp,
                                       giá đối chiếu, preset VCBS — mỗi dòng có khóa ổn định, kỳ, ngày công bố, ngày kiểm, URL, trạng thái.
 Khóa quan sát = chỉ tiêu|kỳ|địa bàn|phạm vi|nguồn; trùng khóa → báo lỗi (không âm thầm ghi đè). Chạy lặp lại cho cùng kết quả.
@@ -32,6 +35,8 @@ def main():
     pink = load(RAW / 'pinksheet-feed.json', {'series': {}})
     agri = load('data/agri-public-data.json', {'blocks': {}})
     ev = load('data/livestock/observations.json', {'observations': []})
+    cus = load(RAW / 'customs-monthly.json', {'series': {}})
+    psd = load(RAW / 'usda-psd-feed.json', None)
     macro = agri['blocks'].get('macro', {}).get('series', {})
     com = agri['blocks'].get('commodity', {}).get('series', {})
 
@@ -49,7 +54,7 @@ def main():
 
     out = {
         'schema': 1,
-        'built_from': ['data/raw/public/hog-prices.json', 'data/raw/public/pinksheet-feed.json', 'data/agri-public-data.json', 'data/livestock/observations.json', 'data/livestock/footprint.json'],
+        'built_from': ['data/raw/public/hog-prices.json', 'data/raw/public/pinksheet-feed.json', 'data/raw/public/customs-monthly.json', 'data/raw/public/usda-psd-feed.json', 'data/agri-public-data.json', 'data/livestock/observations.json', 'data/livestock/footprint.json'],
         'hog': {'sources': hog.get('sources', {}), 'checks': hog.get('checks', [])[-14:], 'revisions': hog.get('revisions', []),
                 'series': {k: {**{m: v for m, v in s.items() if m != 'points'}, 'points': [[d, v] for d, v in s['points'].items()]} for k, s in hog['series'].items()}},
         'pinksheet': pink,
@@ -57,6 +62,11 @@ def main():
         'hog_monthly_wi': mseries(com.get('hog')),
         'feed_imports': {k: mseries(macro.get(k)) for k in ('imp_corn', 'imp_soy', 'imp_feed')},
         'feed_output': mseries(macro.get('feed')),
+        # 08/12/2026: Hải quan biểu 2N, tháng: trị giá triệu USD (k) và lượng tấn (k_q) cùng dòng; không nội suy tháng thiếu.
+        'feed_trade': {'source': cus.get('source'), 'url': cus.get('url'),
+                       'series': {k: [[m, v] for m, v in sorted(cus.get('series', {}).get(k, {}).items())]
+                                  for k in ('imp_corn', 'imp_corn_q', 'imp_soy', 'imp_soy_q', 'imp_wheat', 'imp_wheat_q', 'imp_feed')}},
+        'psd': psd,
         'footprint': load('data/livestock/footprint.json', {}),
         'evidence': {'note': ev.get('note'), 'observations': sorted(ev['observations'], key=lambda o: (o.get('group', ''), o['key']))},
     }

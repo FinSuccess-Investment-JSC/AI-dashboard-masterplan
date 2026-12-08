@@ -21,8 +21,10 @@ python scripts/fetch_portwatch_ports.py || true
 python scripts/fetch_fbx.py || true
 python scripts/fetch_fao_fpma.py || true
 python scripts/fetch_usda_psd_coffee.py || true
+python scripts/fetch_usda_psd_feed.py || true   # 08/12/2026: Chăn nuôi, cân đối cung cầu ngô, lúa mì, đậu tương, khô đậu (USDA PSD)
 python scripts/fetch_federal_register.py || true
 python scripts/fetch_fred_pop65.py || true
+python scripts/fetch_eurostat_apparel.py || true   # 08/12/2026: Dệt may, EU nhập khẩu may mặc HS 61/62 theo nước (Eurostat Comext), trước build_sector_public
 python scripts/fetch_realestate_backlog.py --sector realestate || true
 python scripts/fetch_realestate_backlog.py --sector construction || true
 # Pharmaceutical Tender Monitor (03/12/2026): kho dòng trúng thầu Cục QLD, tăng dần theo id mỗi slot sáng; lỗi nguồn thì giữ kho cũ + ghi state.json (không nuốt im lặng)

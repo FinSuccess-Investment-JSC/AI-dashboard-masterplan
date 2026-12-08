@@ -22,7 +22,7 @@ class LivestockPolicyTest(unittest.TestCase):
     def test_built_js_matches_json(self):
         text = bp.OUT.read_text(encoding='utf-8')
         self.assertTrue(text.startswith('window.LIVESTOCK_POLICY='))
-        self.assertEqual(json.loads(text[len('window.LIVESTOCK_POLICY='):].rstrip().rstrip(';')), {k: v for k, v in self.data.items() if k != 'note'})
+        self.assertEqual(json.loads(text[len('window.LIVESTOCK_POLICY='):].rstrip().rstrip(';')), {k: v for k, v in self.data.items() if k not in ('note', 'moved')})
 
     def test_insight_needs_number(self):
         data = json.loads(json.dumps(self.data))
