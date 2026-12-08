@@ -40,3 +40,6 @@ data/raw/wi/.inbox/
 # Hydro Monitor: bản gốc tải về (PDF/HTML, vài GB) chỉ là cache cục bộ
 data/raw/hydro/
 fdp-export/
+# VLXD thương mại (nhựa đường, kính, gạch, soda): nguồn dựng data/vlxd-trade.json
+!data/raw/vlxd-trade/
+data/raw/vlxd-trade/.nso-*
