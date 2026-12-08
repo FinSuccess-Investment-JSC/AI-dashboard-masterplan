@@ -70,3 +70,11 @@ Generated 2026-12-09 00:40:15 - release `20261208T135649Z-nhua-title` - viewport
 - port: 1454 ms (total route run 73.5 s)
 - securities: 1441 ms (total route run 5.4 s)
 - oil: 1364 ms (total route run 63.3 s)
+
+## Triage of flagged cards (2026-12-09, verified in browser)
+
+- realestate `bds-03`: the reader sees a table; the blank canvas is hidden (0 px wide) leftover inside the card → false positive. P3 note: the title still ends with "(lần)" from the removed chart.
+- sugar `sugar-vc`, plastic `nh-30`: HTML/CSS value-chain and a donut SVG with 2–4 marks render correctly → false positive.
+- shipping SVG NaN console errors: real bug, fixed (DATA_CORRECTIONS COR-0005).
+- oil `dau-khi-oil-map` "null" token: prose in the location-method note ("… hoặc ghi null") → false positive.
+- Classifier updated: hidden canvases ignored, SVGs with ≥ 1 mark count as rendered.

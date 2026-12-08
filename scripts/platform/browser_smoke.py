@@ -169,7 +169,8 @@ def slug(s):
 
 
 def classify(c):
-    cv = c["canvases"]
+    # Hidden canvases (display:none / 0 px, e.g. a chart swapped for a table) are not what the reader sees.
+    cv = [x for x in c["canvases"] if x.get("shown", True)]
     if cv:
         inst = [x for x in cv if x["instance"]]
         if inst:
@@ -182,7 +183,8 @@ def classify(c):
             return "chart_blank"
         return "canvas_custom_ok"  # drawn canvas without Chart.js instance (custom renderer)
     if c["svgs"]:
-        return "svg_ok" if any(s["marks"] >= 5 for s in c["svgs"]) else "svg_empty"
+        # Donuts/arcs legitimately have 1-4 marks; only an SVG with no marks at all is empty.
+        return "svg_ok" if any(s["marks"] >= 1 for s in c["svgs"]) else "svg_empty"
     if c["tables"]:
         return "table"
     if c["maps"]:
