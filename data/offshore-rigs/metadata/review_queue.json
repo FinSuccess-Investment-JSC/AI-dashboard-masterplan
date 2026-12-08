@@ -1,0 +1,82 @@
+{
+ "generated_at": "2026-12-08T05:03:35Z",
+ "items": [
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2024",
+   "edition": "September 2024",
+   "rig_type": "SEMISUBMERSIBLE",
+   "issue": "thiếu chỉ tiêu: available, cold_stacked",
+   "paragraph": "The global committed semisubmersible count dropped to 64, with 13 available and cold-stacked rigs remaining in the fleet. During the month, marketed committed and total utilisation dropped to 84% and 72%, respectively. TotalEnergies has exercised its option for the Deepsea Mira, keeping the rig engaged through January 2025. The semisub is currently drilling offshore Congo and will move to Namibia to perform the one-well option in 4Q 2024.",
+   "source": "westwood"
+  },
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2024",
+   "edition": "April 2024",
+   "rig_type": "SEMISUBMERSIBLE",
+   "issue": "thiếu chỉ tiêu: available, cold_stacked",
+   "paragraph": "The global committed semisubmersible count stayed around 65, with 14 available and cold-stacked rigs remaining in the fleet. Marketed committed utilisation stayed at 82% with total utilisation rising to 70% during the month. Diamond Offshore's Ocean Monarch was sold to undisclosed buyers in March to be recycled after being cold stacked since April 2022.",
+   "source": "westwood"
+  },
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2024",
+   "edition": "March 2024",
+   "rig_type": "SEMISUBMERSIBLE",
+   "issue": "thiếu chỉ tiêu: available, cold_stacked",
+   "paragraph": "The global committed semisubmersible count stayed around 64, with 15 available and cold-stacked rigs remaining in the fleet. Marketed committed and total utilisation stayed at 81% and 68% during the month, respectively. Three contracts were awarded, including a letter of award for the Blackford Dolphin from Oil India on a 14-month drilling programme with expected commencement in 3Q 2024.",
+   "source": "westwood"
+  },
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2023",
+   "issue": "nhãn tuần thiếu tháng, suy ra 2023-05-15 từ các tuần cùng bảng",
+   "row": [
+    "Monday 15th 2023",
+    "403",
+    "151"
+   ],
+   "source": "westwood"
+  },
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2023",
+   "issue": "nhãn tuần thiếu tháng, suy ra 2023-05-22 từ các tuần cùng bảng",
+   "row": [
+    "Monday 22nd 2023",
+    "402",
+    "151"
+   ],
+   "source": "westwood"
+  },
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2023",
+   "issue": "nhãn tuần thiếu tháng, suy ra 2023-05-29 từ các tuần cùng bảng",
+   "row": [
+    "Monday 29th 2023",
+    "401",
+    "148"
+   ],
+   "source": "westwood"
+  },
+  {
+   "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2024",
+   "issue": "nhãn \"Monday 7th May\" không phải thứ Hai (2024-05-07); bỏ qua, cần đối chiếu nguồn",
+   "row": [
+    "Monday 7th May",
+    "394",
+    "148"
+   ],
+   "source": "westwood"
+  }
+ ],
+ "conflicts": [],
+ "validation_warnings": [
+  {
+   "level": "warning",
+   "code": "jump",
+   "message": "JACKUP rig count đổi +27 giàn trong một tuần (2022-04-18 → 2022-04-25); không sửa, cần xem nguồn."
+  },
+  {
+   "level": "warning",
+   "code": "jump",
+   "message": "FLOATER rig count đổi +23 giàn trong một tuần (2022-04-18 → 2022-04-25); không sửa, cần xem nguồn."
+  }
+ ]
+}

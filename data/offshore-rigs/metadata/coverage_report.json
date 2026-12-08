@@ -1,0 +1,1518 @@
+{
+ "generated_at": "2026-12-08T05:03:35Z",
+ "datasets": {
+  "global_jackup_monthly": {
+   "title": "Global Jack-up Utilisation & fleet (monthly)",
+   "frequency": "MONTHLY",
+   "providers": [
+    "Westwood Energy (RigLogix)"
+   ],
+   "n_obs": 595,
+   "series": [
+    {
+     "metric": "available_rig_ratio",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "cold_stacked_ratio",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "cold_stacked_rigs",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "committed_rigs",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 36,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "committed_rigs_monthly_average",
+     "rig_type": "JACKUP",
+     "n_obs": 13,
+     "first": "2023-04-30",
+     "last": "2024-04-30",
+     "expected": 13,
+     "have": 13,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 13,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 13
+     }
+    },
+    {
+     "metric": "committed_rigs_yoy_pct",
+     "rig_type": "JACKUP",
+     "n_obs": 18,
+     "first": "2025-05-31",
+     "last": "2026-10-31",
+     "expected": 18,
+     "have": 18,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 18,
+     "flags": {
+      "NEEDS_REVIEW": 3,
+      "VERIFIED": 15
+     }
+    },
+    {
+     "metric": "marketed_available_rigs",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "marketed_committed_utilisation",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "marketed_committed_utilisation_mom_pp",
+     "rig_type": "JACKUP",
+     "n_obs": 48,
+     "first": "2022-11-30",
+     "last": "2026-10-31",
+     "expected": 48,
+     "have": 48,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 48,
+     "flags": {
+      "NEEDS_REVIEW": 4,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "marketed_committed_utilisation_yoy_pp",
+     "rig_type": "JACKUP",
+     "n_obs": 37,
+     "first": "2023-10-31",
+     "last": "2026-10-31",
+     "expected": 37,
+     "have": 37,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 37,
+     "flags": {
+      "NEEDS_REVIEW": 3,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "marketed_fleet",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "marketed_fleet_yoy_pct",
+     "rig_type": "JACKUP",
+     "n_obs": 18,
+     "first": "2025-05-31",
+     "last": "2026-10-31",
+     "expected": 18,
+     "have": 18,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 18,
+     "flags": {
+      "NEEDS_REVIEW": 3,
+      "VERIFIED": 15
+     }
+    },
+    {
+     "metric": "total_fleet",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "total_fleet_utilisation",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "total_fleet_utilisation_mom_pp",
+     "rig_type": "JACKUP",
+     "n_obs": 48,
+     "first": "2022-11-30",
+     "last": "2026-10-31",
+     "expected": 48,
+     "have": 48,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 48,
+     "flags": {
+      "NEEDS_REVIEW": 4,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "total_fleet_utilisation_yoy_pp",
+     "rig_type": "JACKUP",
+     "n_obs": 37,
+     "first": "2023-10-31",
+     "last": "2026-10-31",
+     "expected": 37,
+     "have": 37,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 37,
+     "flags": {
+      "NEEDS_REVIEW": 3,
+      "VERIFIED": 34
+     }
+    }
+   ]
+  },
+  "global_offshore_weekly": {
+   "title": "Weekly Global Offshore Rig Count",
+   "frequency": "WEEKLY",
+   "providers": [
+    "Westwood Energy (RigLogix)"
+   ],
+   "n_obs": 1110,
+   "series": [
+    {
+     "metric": "rig_count",
+     "rig_type": "FLOATER",
+     "n_obs": 305,
+     "first": "2021-01-04",
+     "last": "2026-11-30",
+     "expected": 309,
+     "have": 305,
+     "coverage_pct": 98.7,
+     "missing_periods": [
+      "2022-12-26",
+      "2023-12-25",
+      "2024-01-01",
+      "2024-05-27"
+     ],
+     "n_missing": 4,
+     "reported": 305,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 3,
+      "VERIFIED": 302
+     }
+    },
+    {
+     "metric": "rig_count",
+     "rig_type": "JACKUP",
+     "n_obs": 305,
+     "first": "2021-01-04",
+     "last": "2026-11-30",
+     "expected": 309,
+     "have": 305,
+     "coverage_pct": 98.7,
+     "missing_periods": [
+      "2022-12-26",
+      "2023-12-25",
+      "2024-01-01",
+      "2024-05-27"
+     ],
+     "n_missing": 4,
+     "reported": 305,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 3,
+      "VERIFIED": 302
+     }
+    },
+    {
+     "metric": "rig_count_yoy_pct",
+     "rig_type": "FLOATER",
+     "n_obs": 250,
+     "first": "2022-01-03",
+     "last": "2026-11-30",
+     "expected": 257,
+     "have": 250,
+     "coverage_pct": 97.3,
+     "missing_periods": [
+      "2022-12-26",
+      "2023-12-25",
+      "2024-01-01",
+      "2024-05-27",
+      "2024-12-23",
+      "2024-12-30",
+      "2025-05-26"
+     ],
+     "n_missing": 7,
+     "reported": 0,
+     "derived": 250,
+     "flags": {
+      "NEEDS_REVIEW": 56,
+      "VERIFIED": 194
+     }
+    },
+    {
+     "metric": "rig_count_yoy_pct",
+     "rig_type": "JACKUP",
+     "n_obs": 250,
+     "first": "2022-01-03",
+     "last": "2026-11-30",
+     "expected": 257,
+     "have": 250,
+     "coverage_pct": 97.3,
+     "missing_periods": [
+      "2022-12-26",
+      "2023-12-25",
+      "2024-01-01",
+      "2024-05-27",
+      "2024-12-23",
+      "2024-12-30",
+      "2025-05-26"
+     ],
+     "n_missing": 7,
+     "reported": 0,
+     "derived": 250,
+     "flags": {
+      "NEEDS_REVIEW": 56,
+      "VERIFIED": 194
+     }
+    }
+   ]
+  },
+  "regional_offshore_weekly": {
+   "title": "Regional Offshore Rig Utilisation (weekly)",
+   "frequency": "WEEKLY",
+   "providers": [],
+   "n_obs": 0,
+   "series": []
+  },
+  "rig_supply_monthly": {
+   "title": "Global Rig Supply & Availability (monthly, all rig types)",
+   "frequency": "MONTHLY",
+   "providers": [
+    "Westwood Energy (RigLogix)"
+   ],
+   "n_obs": 1253,
+   "series": [
+    {
+     "metric": "available_rig_ratio",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 49,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "available_rig_ratio",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "available_rig_ratio",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 46,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 46,
+     "coverage_pct": 93.9,
+     "missing_periods": [
+      "2024-02",
+      "2024-03",
+      "2024-08"
+     ],
+     "n_missing": 3,
+     "reported": 0,
+     "derived": 46,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "cold_stacked_ratio",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 49,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "cold_stacked_ratio",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "cold_stacked_ratio",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 46,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 46,
+     "coverage_pct": 93.9,
+     "missing_periods": [
+      "2024-02",
+      "2024-03",
+      "2024-08"
+     ],
+     "n_missing": 3,
+     "reported": 0,
+     "derived": 46,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "cold_stacked_rigs",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "cold_stacked_rigs",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "cold_stacked_rigs",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 46,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 46,
+     "coverage_pct": 93.9,
+     "missing_periods": [
+      "2024-02",
+      "2024-03",
+      "2024-08"
+     ],
+     "n_missing": 3,
+     "reported": 46,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "committed_rigs",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "committed_rigs",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 36,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "committed_rigs",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "DEFINITION_UNCLEAR": 3,
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "committed_rigs_monthly_average",
+     "rig_type": "JACKUP",
+     "n_obs": 13,
+     "first": "2023-04-30",
+     "last": "2024-04-30",
+     "expected": 13,
+     "have": 13,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 13,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 13
+     }
+    },
+    {
+     "metric": "marketed_available_rigs",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "marketed_available_rigs",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "marketed_available_rigs",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 46,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 46,
+     "coverage_pct": 93.9,
+     "missing_periods": [
+      "2024-02",
+      "2024-03",
+      "2024-08"
+     ],
+     "n_missing": 3,
+     "reported": 46,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "marketed_committed_utilisation",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "marketed_committed_utilisation",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "marketed_committed_utilisation",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "DEFINITION_UNCLEAR": 3,
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "marketed_fleet",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 49,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "marketed_fleet",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "marketed_fleet",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 46,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 46,
+     "coverage_pct": 93.9,
+     "missing_periods": [
+      "2024-02",
+      "2024-03",
+      "2024-08"
+     ],
+     "n_missing": 3,
+     "reported": 0,
+     "derived": 46,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "total_fleet",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 0,
+     "derived": 49,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "total_fleet",
+     "rig_type": "JACKUP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04"
+     ],
+     "n_missing": 13,
+     "reported": 0,
+     "derived": 36,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 34
+     }
+    },
+    {
+     "metric": "total_fleet",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 46,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 46,
+     "coverage_pct": 93.9,
+     "missing_periods": [
+      "2024-02",
+      "2024-03",
+      "2024-08"
+     ],
+     "n_missing": 3,
+     "reported": 0,
+     "derived": 46,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "total_fleet_utilisation",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 1,
+      "VERIFIED": 48
+     }
+    },
+    {
+     "metric": "total_fleet_utilisation",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 47
+     }
+    },
+    {
+     "metric": "total_fleet_utilisation",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "DEFINITION_UNCLEAR": 3,
+      "NEEDS_REVIEW": 2,
+      "VERIFIED": 44
+     }
+    }
+   ]
+  },
+  "rig_contracting_activity": {
+   "title": "Rig Contracting Activity & Backlog",
+   "frequency": "MONTHLY",
+   "providers": [
+    "Westwood Energy (RigLogix)"
+   ],
+   "n_obs": 516,
+   "series": [
+    {
+     "metric": "contract_backlog_rig_years",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 98,
+     "first": "2022-10-31",
+     "last": "2026-11-30",
+     "expected": 50,
+     "have": 50,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 98,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 49,
+      "VERIFIED": 49
+     }
+    },
+    {
+     "metric": "contract_backlog_rig_years",
+     "rig_type": "JACKUP",
+     "n_obs": 98,
+     "first": "2022-10-31",
+     "last": "2026-11-30",
+     "expected": 50,
+     "have": 50,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 98,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 49,
+      "VERIFIED": 49
+     }
+    },
+    {
+     "metric": "contract_backlog_rig_years",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 98,
+     "first": "2022-10-31",
+     "last": "2026-11-30",
+     "expected": 50,
+     "have": 50,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 98,
+     "derived": 0,
+     "flags": {
+      "NEEDS_REVIEW": 49,
+      "VERIFIED": 49
+     }
+    },
+    {
+     "metric": "new_contract_days",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 7,
+     "first": "2022-10-31",
+     "last": "2023-09-30",
+     "expected": 12,
+     "have": 7,
+     "coverage_pct": 58.3,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08"
+     ],
+     "n_missing": 5,
+     "reported": 7,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 7
+     }
+    },
+    {
+     "metric": "new_contract_days",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 49
+     }
+    },
+    {
+     "metric": "new_contract_days",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 5,
+     "first": "2022-10-31",
+     "last": "2024-01-31",
+     "expected": 16,
+     "have": 5,
+     "coverage_pct": 31.2,
+     "missing_periods": [
+      "2023-02",
+      "2023-03",
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-07",
+      "2023-08",
+      "2023-09",
+      "2023-10",
+      "2023-11",
+      "2023-12"
+     ],
+     "n_missing": 11,
+     "reported": 5,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 5
+     }
+    },
+    {
+     "metric": "new_contract_rig_years",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 2,
+     "first": "2023-02-28",
+     "last": "2023-03-31",
+     "expected": 2,
+     "have": 2,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 2,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 2
+     }
+    },
+    {
+     "metric": "new_contract_rig_years",
+     "rig_type": "JACKUP",
+     "n_obs": 44,
+     "first": "2023-02-28",
+     "last": "2026-10-31",
+     "expected": 45,
+     "have": 44,
+     "coverage_pct": 97.8,
+     "missing_periods": [
+      "2026-01"
+     ],
+     "n_missing": 1,
+     "reported": 44,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 44
+     }
+    },
+    {
+     "metric": "new_contracts",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 36,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 36,
+     "coverage_pct": 73.5,
+     "missing_periods": [
+      "2023-04",
+      "2023-05",
+      "2023-06",
+      "2023-12",
+      "2024-01",
+      "2024-02",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2026-05"
+     ],
+     "n_missing": 13,
+     "reported": 36,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 36
+     }
+    },
+    {
+     "metric": "new_contracts",
+     "rig_type": "JACKUP",
+     "n_obs": 49,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 49,
+     "coverage_pct": 100.0,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 49,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 49
+     }
+    },
+    {
+     "metric": "new_contracts",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 30,
+     "first": "2022-10-31",
+     "last": "2026-10-31",
+     "expected": 49,
+     "have": 30,
+     "coverage_pct": 61.2,
+     "missing_periods": [
+      "2023-02",
+      "2023-03",
+      "2024-03",
+      "2024-04",
+      "2024-05",
+      "2024-06",
+      "2024-07",
+      "2024-08",
+      "2024-09",
+      "2024-10",
+      "2024-11",
+      "2024-12",
+      "2025-01",
+      "2025-02",
+      "2025-03",
+      "2025-04",
+      "2025-05",
+      "2025-06",
+      "2025-07"
+     ],
+     "n_missing": 19,
+     "reported": 30,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 30
+     }
+    }
+   ]
+  },
+  "offshore_drilling_monthly": {
+   "title": "Offshore Drilling Activity — Baker Hughes (monthly)",
+   "frequency": "MONTHLY",
+   "providers": [],
+   "n_obs": 0,
+   "series": []
+  },
+  "jackup_dayrates": {
+   "title": "Dayrates — contract-level fixtures (no market average series)",
+   "frequency": "EVENT",
+   "providers": [
+    "Westwood Energy (RigLogix)"
+   ],
+   "n_obs": 11,
+   "series": [
+    {
+     "metric": "fixture_dayrate",
+     "rig_type": "DRILLSHIP",
+     "n_obs": 5,
+     "first": "2026-06-30",
+     "last": "2026-10-31",
+     "expected": null,
+     "have": 5,
+     "coverage_pct": null,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 5,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 5
+     }
+    },
+    {
+     "metric": "fixture_dayrate",
+     "rig_type": "JACKUP",
+     "n_obs": 3,
+     "first": "2026-07-31",
+     "last": "2026-10-31",
+     "expected": null,
+     "have": 3,
+     "coverage_pct": null,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 3,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 3
+     }
+    },
+    {
+     "metric": "fixture_dayrate",
+     "rig_type": "SEMISUBMERSIBLE",
+     "n_obs": 3,
+     "first": "2026-06-30",
+     "last": "2026-10-31",
+     "expected": null,
+     "have": 3,
+     "coverage_pct": null,
+     "missing_periods": [],
+     "n_missing": 0,
+     "reported": 3,
+     "derived": 0,
+     "flags": {
+      "VERIFIED": 3
+     }
+    }
+   ]
+  }
+ },
+ "groups": {
+  "A_collected_verified": [
+   "Westwood — global utilisation (marketed committed, total) jack-up / semi / drillship, tháng",
+   "Westwood — committed, marketed available, cold-stacked theo loại giàn, tháng",
+   "Westwood — weekly rig count jack-up + floating (gộp), tuần từ 01/2021",
+   "Westwood — hợp đồng mới, ngày, rig-years, backlog (rig-years) theo loại giàn, tháng",
+   "Westwood — giá thuê từng hợp đồng nêu trong bản tin (không phải giá thị trường)"
+  ],
+  "B_source_exists_not_collected": [
+   "S&P Global Petrodata — utilisation theo khu vực (Đông Nam Á, Trung Đông...), tuần: trang 403 với request tự động",
+   "Baker Hughes — offshore rig count theo quốc gia, tháng: trang 403; chờ file tải tay",
+   "Westwood monthly trước 10/2022: trang 2022 chỉ có bản 11–12/2022 dạng văn bản",
+   "Westwood weekly theo khu vực: chỉ có ở dạng ảnh biểu đồ (không OCR, không ước đọc)",
+   "Offshore Magazine data briefs: Cloudflare challenge"
+  ],
+  "C_no_reliable_public_source_found": [
+   "Giá thuê jack-up bình quân thị trường theo khu vực (Đông Nam Á, Trung Đông), standard/premium — chỉ có trong sản phẩm trả phí (S&P, Esgian, Westwood RigLogix)",
+   "Utilisation riêng jack-up theo khu vực (Đông Nam Á, Trung Đông) dạng chuỗi thời gian",
+   "Warm-stacked, newbuild, đang đóng, tái hoạt động, thanh lý dạng chuỗi số (Westwood chỉ nêu tên giàn rời rạc trong lời bình)",
+   "Thời hạn hợp đồng bình quân, contracted rig years toàn thị trường"
+  ]
+ },
+ "reconciliation": {
+  "checked": 147,
+  "both_ok": 139,
+  "failed": [
+   {
+    "period": "2024-05-31",
+    "rig_type": "DRILLSHIP",
+    "provider": "Westwood Energy (RigLogix)",
+    "basis": "committed_rigs",
+    "marketed_calc": 93.33,
+    "marketed_reported": 92.0,
+    "total_calc": 81.55,
+    "total_reported": 80.0,
+    "ok_marketed": false,
+    "ok_total": false
+   },
+   {
+    "period": "2025-06-30",
+    "rig_type": "JACKUP",
+    "provider": "Westwood Energy (RigLogix)",
+    "basis": "committed_rigs",
+    "marketed_calc": 87.67,
+    "marketed_reported": 90.0,
+    "total_calc": 78.66,
+    "total_reported": 80.0,
+    "ok_marketed": false,
+    "ok_total": false
+   },
+   {
+    "period": "2026-02-28",
+    "rig_type": "SEMISUBMERSIBLE",
+    "provider": "Westwood Energy (RigLogix)",
+    "basis": "committed_rigs",
+    "marketed_calc": 79.45,
+    "marketed_reported": 78.0,
+    "total_calc": 71.6,
+    "total_reported": 72.0,
+    "ok_marketed": false,
+    "ok_total": true
+   },
+   {
+    "period": "2026-07-31",
+    "rig_type": "JACKUP",
+    "provider": "Westwood Energy (RigLogix)",
+    "basis": "committed_rigs",
+    "marketed_calc": 89.02,
+    "marketed_reported": 87.0,
+    "total_calc": 79.38,
+    "total_reported": 78.0,
+    "ok_marketed": false,
+    "ok_total": false
+   },
+   {
+    "period": "2026-09-30",
+    "rig_type": "SEMISUBMERSIBLE",
+    "provider": "Westwood Energy (RigLogix)",
+    "basis": "committed_rigs",
+    "marketed_calc": 83.1,
+    "marketed_reported": 82.0,
+    "total_calc": 75.64,
+    "total_reported": 75.0,
+    "ok_marketed": false,
+    "ok_total": true
+   }
+  ],
+  "not_checkable": 3
+ },
+ "validation": {
+  "errors": 0,
+  "warnings": 2,
+  "info": [
+   "Westwood ghi committed jack-up \"averaged\" (bình quân tháng) ở các kỳ 2023-04 → 2024-04 (13 kỳ); tách metric committed_rigs_monthly_average, không nối với committed_rigs.",
+   "Cách gọi \"marketed committed utilisation\": 49 kỳ, 2022-10 → 2026-10. Số vẫn đối chiếu theo committed / marketed.",
+   "Cách gọi \"marketed utilisation (không có chữ committed)\": 10 kỳ, 2023-05 → 2025-02. Số vẫn đối chiếu theo committed / marketed."
+  ]
+ },
+ "review_queue": 7
+}

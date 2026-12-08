@@ -1,0 +1,159 @@
+{
+ "schema_fields": [
+  "period_date",
+  "period_start",
+  "period_end",
+  "publication_date",
+  "frequency",
+  "region",
+  "country",
+  "rig_type",
+  "metric",
+  "original_metric_name",
+  "value",
+  "unit",
+  "numerator",
+  "denominator",
+  "source_provider",
+  "source_url",
+  "source_title",
+  "source_excerpt",
+  "source_definition",
+  "data_status",
+  "retrieved_at",
+  "quality_flag"
+ ],
+ "enums": {
+  "frequency": [
+   "ANNUAL",
+   "DAILY",
+   "EVENT",
+   "MONTHLY",
+   "QUARTERLY",
+   "WEEKLY"
+  ],
+  "rig_type": [
+   "ALL_OFFSHORE",
+   "DRILLSHIP",
+   "FLOATER",
+   "JACKUP",
+   "SEMISUBMERSIBLE",
+   "UNSPECIFIED"
+  ],
+  "data_status": [
+   "DERIVED",
+   "MISSING",
+   "REPORTED",
+   "UNVERIFIED"
+  ],
+  "quality_flag": [
+   "DEFINITION_UNCLEAR",
+   "NEEDS_REVIEW",
+   "SCOPE_MISMATCH",
+   "SOURCE_CONFLICT",
+   "SOURCE_UNAVAILABLE",
+   "VERIFIED"
+  ]
+ },
+ "rig_type_labels": {
+  "JACKUP": "Jack-up",
+  "SEMISUBMERSIBLE": "Semi-submersible",
+  "DRILLSHIP": "Drillship",
+  "FLOATER": "Floating (semi + drillship)",
+  "ALL_OFFSHORE": "Tất cả giàn ngoài khơi"
+ },
+ "metrics": {
+  "committed_rigs": {
+   "unit": "rigs",
+   "definition": "Số giàn \"committed\" theo Westwood, số tại thời điểm như câu gốc. Không đổi tên thành contracted/working."
+  },
+  "committed_rigs_monthly_average": {
+   "unit": "rigs",
+   "definition": "Số giàn committed Westwood ghi \"averaged\" (bình quân tháng) — chỉ ở 2023 đến đầu 2024; không nối với committed_rigs."
+  },
+  "marketed_available_rigs": {
+   "unit": "rigs",
+   "definition": "Giàn \"marketed available\" theo Westwood (đang chào thuê, chưa có việc)."
+  },
+  "cold_stacked_rigs": {
+   "unit": "rigs",
+   "definition": "Giàn \"cold-stacked\" theo Westwood."
+  },
+  "marketed_committed_utilisation": {
+   "unit": "%",
+   "definition": "Westwood; đối chiếu = committed / (committed + marketed available)."
+  },
+  "total_fleet_utilisation": {
+   "unit": "%",
+   "definition": "Westwood; đối chiếu = committed / (committed + marketed available + cold-stacked)."
+  },
+  "marketed_fleet": {
+   "unit": "rigs",
+   "definition": "DERIVED = committed + marketed available."
+  },
+  "total_fleet": {
+   "unit": "rigs",
+   "definition": "DERIVED = committed + marketed available + cold-stacked (không gồm giàn đóng mới)."
+  },
+  "available_rig_ratio": {
+   "unit": "%",
+   "definition": "DERIVED = marketed available / marketed fleet."
+  },
+  "cold_stacked_ratio": {
+   "unit": "%",
+   "definition": "DERIVED = cold-stacked / total fleet."
+  },
+  "marketed_committed_utilisation_mom_pp": {
+   "unit": "pp",
+   "definition": "DERIVED, điểm %."
+  },
+  "marketed_committed_utilisation_yoy_pp": {
+   "unit": "pp",
+   "definition": "DERIVED, điểm %."
+  },
+  "total_fleet_utilisation_mom_pp": {
+   "unit": "pp",
+   "definition": "DERIVED, điểm %."
+  },
+  "total_fleet_utilisation_yoy_pp": {
+   "unit": "pp",
+   "definition": "DERIVED, điểm %."
+  },
+  "committed_rigs_yoy_pct": {
+   "unit": "%",
+   "definition": "DERIVED."
+  },
+  "marketed_fleet_yoy_pct": {
+   "unit": "%",
+   "definition": "DERIVED."
+  },
+  "rig_count": {
+   "unit": "rigs",
+   "definition": "Westwood weekly rig count (jack-up; floating = semi + drillship gộp), \"as of\" thứ Hai."
+  },
+  "rig_count_yoy_pct": {
+   "unit": "%",
+   "definition": "DERIVED, so tuần cách 364 ngày."
+  },
+  "new_contracts": {
+   "unit": "contracts",
+   "definition": "Số hợp đồng/fixture mới trong tháng (Westwood; một số kỳ gộp cả option được thực hiện — xem đoạn trích)."
+  },
+  "new_contract_days": {
+   "unit": "rig-days",
+   "definition": "Tổng ngày của hợp đồng mới trong tháng."
+  },
+  "new_contract_rig_years": {
+   "unit": "rig-years",
+   "definition": "Rig-years Westwood công bố (không tự quy đổi)."
+  },
+  "contract_backlog_rig_years": {
+   "unit": "rig-years",
+   "definition": "Backlog hợp đồng (Westwood), ảnh chụp theo cột tháng; bản sau có thể sửa số kỳ trước — chuỗi dùng ảnh chụp lần đầu."
+  },
+  "fixture_dayrate": {
+   "unit": "USD/day",
+   "definition": "Giá thuê của MỘT hợp đồng Westwood nêu làm ví dụ. Không phải giá bình quân thị trường; không nối thành chuỗi."
+  }
+ }
+}

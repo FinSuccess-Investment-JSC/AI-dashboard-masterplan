@@ -1,0 +1,539 @@
+{
+ "slug": "weekly-global-offshore-rig-counts",
+ "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts",
+ "kind": "weekly",
+ "page_sha256": "797df9cac9ae28cb114b77f2024614605730584b7e34a0f2a18e0cf475a5331b",
+ "retrieved_at": "2026-12-08T05:00:14Z",
+ "weekly": {
+  "tables": [
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 2nd November",
+     "374",
+     "137"
+    ],
+    [
+     "Monday 9th November",
+     "376",
+     "137"
+    ],
+    [
+     "Monday 16th November",
+     "377",
+     "137"
+    ],
+    [
+     "Monday 23rd November",
+     "380",
+     "136"
+    ],
+    [
+     "Monday 30th November",
+     "378",
+     "135"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 5th October",
+     "374",
+     "134"
+    ],
+    [
+     "Monday 12th October",
+     "373",
+     "134"
+    ],
+    [
+     "Monday 19th October",
+     "376",
+     "135"
+    ],
+    [
+     "Monday 26th October",
+     "376",
+     "136"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 7th September",
+     "374",
+     "137"
+    ],
+    [
+     "Monday 14th September",
+     "374",
+     "136"
+    ],
+    [
+     "Monday 21st September",
+     "377",
+     "135"
+    ],
+    [
+     "Monday 28th September",
+     "376",
+     "134"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 3rd August",
+     "371",
+     "135"
+    ],
+    [
+     "Monday 10th August",
+     "370",
+     "136"
+    ],
+    [
+     "Monday 17th August",
+     "371",
+     "136"
+    ],
+    [
+     "Monday 24th August",
+     "371",
+     "135"
+    ],
+    [
+     "Monday 31st August",
+     "372",
+     "138"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 6th July",
+     "366",
+     "135"
+    ],
+    [
+     "Monday 13th July",
+     "368",
+     "136"
+    ],
+    [
+     "Monday 20th July",
+     "367",
+     "136"
+    ],
+    [
+     "Monday 27th July",
+     "369",
+     "135"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 1st June",
+     "360",
+     "137"
+    ],
+    [
+     "Monday 8th June",
+     "362",
+     "138"
+    ],
+    [
+     "Monday 15th June",
+     "359",
+     "139"
+    ],
+    [
+     "Monday 22nd June",
+     "359",
+     "139"
+    ],
+    [
+     "Monday 29th June",
+     "363",
+     "138"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 4th May",
+     "363",
+     "136"
+    ],
+    [
+     "Monday 11th May",
+     "364",
+     "134"
+    ],
+    [
+     "Monday 18th May",
+     "362",
+     "135"
+    ],
+    [
+     "Monday 25th May",
+     "363",
+     "135"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 6th April",
+     "362",
+     "137"
+    ],
+    [
+     "Monday 13th April",
+     "366",
+     "135"
+    ],
+    [
+     "Monday 20th April",
+     "368",
+     "133"
+    ],
+    [
+     "Monday 27th April",
+     "364",
+     "132"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 2nd March",
+     "376",
+     "134"
+    ],
+    [
+     "Monday 9th March",
+     "372",
+     "134"
+    ],
+    [
+     "Monday 16th March",
+     "369",
+     "135"
+    ],
+    [
+     "Monday 23rd March",
+     "368",
+     "136"
+    ],
+    [
+     "Monday 30th March",
+     "367",
+     "138"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 2nd February",
+     "370",
+     "132"
+    ],
+    [
+     "Monday 9th February",
+     "368",
+     "131"
+    ],
+    [
+     "Monday 16th February",
+     "373",
+     "132"
+    ],
+    [
+     "Monday 23rd February",
+     "375",
+     "132"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 29th December",
+     "376",
+     "129"
+    ],
+    [
+     "Monday 5th January",
+     "376",
+     "129"
+    ],
+    [
+     "Monday 12th January",
+     "377",
+     "130"
+    ],
+    [
+     "Monday 19th January",
+     "376",
+     "133"
+    ],
+    [
+     "Monday 26th January",
+     "376",
+     "134"
+    ]
+   ]
+  ],
+  "asof": [
+   {
+    "week": "week 49",
+    "date": "Monday 30th November, 2026"
+   },
+   {
+    "week": "week 48",
+    "date": "Monday 23rd November, 2026"
+   },
+   {
+    "week": "week 47",
+    "date": "Monday 16th November, 2026"
+   },
+   {
+    "week": "week 46",
+    "date": "Monday 9th November, 2026"
+   },
+   {
+    "week": "week 44",
+    "date": "Monday 26th October, 2026"
+   },
+   {
+    "week": "week 43",
+    "date": "Monday 19th October, 2026"
+   },
+   {
+    "week": "week 42",
+    "date": "Monday 12th October, 2026"
+   },
+   {
+    "week": "week 41",
+    "date": "Monday 5th October, 2026"
+   },
+   {
+    "week": "week 40",
+    "date": "Monday 28th September, 2026"
+   },
+   {
+    "week": "week 39",
+    "date": "Monday 21st September, 2026"
+   },
+   {
+    "week": "week 38",
+    "date": "Monday 14th September, 2026"
+   },
+   {
+    "week": "week 37",
+    "date": "Monday 7th September, 2026"
+   },
+   {
+    "week": "week 36",
+    "date": "Monday 31st August, 2026"
+   },
+   {
+    "week": "week 35",
+    "date": "Monday 24th August, 2026"
+   },
+   {
+    "week": "week 34",
+    "date": "Monday 17th August, 2026"
+   },
+   {
+    "week": "week 33",
+    "date": "Monday 10th August, 2026"
+   },
+   {
+    "week": "week 32",
+    "date": "Monday 3rd August, 2026"
+   },
+   {
+    "week": "week 31",
+    "date": "Monday 27th July, 2026"
+   },
+   {
+    "week": "week 30",
+    "date": "Monday 20th July, 2026"
+   },
+   {
+    "week": "week 29",
+    "date": "Monday 13th July, 2026"
+   },
+   {
+    "week": "week 28",
+    "date": "Monday 6th July, 2026"
+   },
+   {
+    "week": "week 27",
+    "date": "Monday 29th June, 2026"
+   },
+   {
+    "week": "week 26",
+    "date": "Monday 22nd June, 2026"
+   },
+   {
+    "week": "week 25",
+    "date": "Monday 15th June, 2026"
+   },
+   {
+    "week": "week 24",
+    "date": "Monday 8th June, 2026"
+   },
+   {
+    "week": "week 23",
+    "date": "Monday 1st June, 2026"
+   },
+   {
+    "week": "week 22",
+    "date": "Monday 25th May, 2026"
+   },
+   {
+    "week": "week 21",
+    "date": "Monday 18th May, 2026"
+   },
+   {
+    "week": "week 20",
+    "date": "Monday 11th May, 2026"
+   },
+   {
+    "week": "week 19",
+    "date": "Monday 4th May, 2026"
+   },
+   {
+    "week": "week 18",
+    "date": "Monday 27th April, 2026"
+   },
+   {
+    "week": "week 17",
+    "date": "Monday 20th April, 2026"
+   },
+   {
+    "week": "week 16",
+    "date": "Monday 13th April, 2026"
+   },
+   {
+    "week": "week 15",
+    "date": "Monday 6th April, 2026"
+   },
+   {
+    "week": "week 14",
+    "date": "Monday 30th March, 2026"
+   },
+   {
+    "week": "week 13",
+    "date": "Monday 23rd March, 2026"
+   },
+   {
+    "week": "week 12",
+    "date": "Monday 16th March, 2026"
+   },
+   {
+    "week": "week 11",
+    "date": "Monday 9th March, 2026"
+   },
+   {
+    "week": "week 10",
+    "date": "Monday 2nd March, 2026"
+   },
+   {
+    "week": "week 9",
+    "date": "Monday 23rd February, 2026"
+   },
+   {
+    "week": "week 8",
+    "date": "Monday 16th February, 2026"
+   },
+   {
+    "week": "week 7",
+    "date": "Monday 9th February, 2026"
+   },
+   {
+    "week": "week 6",
+    "date": "Monday 2nd February, 2026"
+   },
+   {
+    "week": "week 5",
+    "date": "Monday 26th January, 2026"
+   },
+   {
+    "week": "week 4",
+    "date": "Monday 19th January, 2026"
+   },
+   {
+    "week": "week 3",
+    "date": "Monday 12th January, 2026"
+   },
+   {
+    "week": "week 2",
+    "date": "Monday 5th January, 2026"
+   },
+   {
+    "week": "week 1",
+    "date": "Monday 29th December, 2025"
+   }
+  ],
+  "commentary": [
+   "October 2026 closed the month at 376 jackups classed as working, which was a two-rig increase when compared with the end of September 2026.",
+   "September 2026 closed the month at 376 jackups classed as working, which was a five-rig increase when compared with the end of August 2026.",
+   "August 2026 closed the month at 372 jackups classed as working, which was a three-rig increase when compared with the end of July 2026.",
+   "July 2026 closed the month at 371 jackups classed as working, which was an eight-rig increase when compared with the end of June 2026.",
+   "June 2026 closed the month at 363 jackups classed as active, which was unchanged when compared with the end of May 2026.",
+   "May 2026 closed the month at 363 jackups classed as active, which was a one-rig decline when compared with the end of April 2026, driven by lower activity in the Middle East and the North Sea, however this was partially offset by higher demand in Southeast Asia and Mexico.",
+   "April 2026 closed the month at 364 jackups classed as active, which was a three-rig decline when compared with the end of March 2026, driven by lower activity in the Middle East, Asia Pacific and South America, however this was partially offset by higher demand in Africa and the North Sea.",
+   "March 2026 closed the month at 372 jackups classed as active, which was a s13-rig decrease when compared with the end of February 2026, driven by lower activity in the Middle East, Asia Pacific and North America.",
+   "February 2026 closed the month at 376 jackups classed as active, which was a six-rig increase when compared with the end of January 2026, driven by higher demand in Africa, the North Sea, Mexico, South America and Middle East.",
+   "January 2026 closed the month at 370 jackups classed as active, which was a six-rig decline when compared with the end of December 2025, driven by lower demand in Mexico and Southeast Asia."
+  ]
+ }
+}

@@ -1,0 +1,566 @@
+{
+ "slug": "weekly-global-offshore-rig-counts-2021",
+ "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2021",
+ "kind": "weekly",
+ "page_sha256": "a64eaa763e0d4da54a2c13d9afca2537d34121751b08132161fc2a8a1b3c36f0",
+ "retrieved_at": "2026-12-08T05:00:04Z",
+ "weekly": {
+  "tables": [
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 6th December",
+     "349",
+     "110"
+    ],
+    [
+     "Monday 13th December",
+     "348",
+     "111"
+    ],
+    [
+     "Monday 20th December",
+     "349",
+     "108"
+    ],
+    [
+     "Monday 27th December",
+     "350",
+     "113"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 1st November",
+     "347",
+     "111"
+    ],
+    [
+     "Monday 8th November",
+     "348",
+     "114"
+    ],
+    [
+     "Monday 15th November",
+     "351",
+     "111"
+    ],
+    [
+     "Monday 22nd November",
+     "352",
+     "113"
+    ],
+    [
+     "Monday 29th November",
+     "354",
+     "114"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 4th October",
+     "345",
+     "114"
+    ],
+    [
+     "Monday 11th October",
+     "346",
+     "115"
+    ],
+    [
+     "Monday 18th October",
+     "346",
+     "112"
+    ],
+    [
+     "Monday 25th October",
+     "341",
+     "112"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 6th September",
+     "350",
+     "114"
+    ],
+    [
+     "Monday 13th September",
+     "347",
+     "114"
+    ],
+    [
+     "Monday 20th September",
+     "346",
+     "116"
+    ],
+    [
+     "Monday 27th September",
+     "344",
+     "116"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 2nd August",
+     "345",
+     "115"
+    ],
+    [
+     "Monday 9th August",
+     "345",
+     "116"
+    ],
+    [
+     "Monday 16th August",
+     "345",
+     "113"
+    ],
+    [
+     "Monday 23rd August",
+     "345",
+     "111"
+    ],
+    [
+     "Monday 30th August",
+     "345",
+     "109"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 5th July",
+     "344",
+     "116"
+    ],
+    [
+     "Monday 12th July",
+     "346",
+     "114"
+    ],
+    [
+     "Monday 19th July",
+     "341",
+     "116"
+    ],
+    [
+     "Monday 26th July",
+     "344",
+     "115"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 7th June",
+     "333",
+     "112"
+    ],
+    [
+     "Monday 14th June",
+     "333",
+     "116"
+    ],
+    [
+     "Monday 21st June",
+     "339",
+     "113"
+    ],
+    [
+     "Monday 28th June",
+     "339",
+     "114"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 3rd May",
+     "336",
+     "117"
+    ],
+    [
+     "Monday 10th May",
+     "333",
+     "117"
+    ],
+    [
+     "Monday 17th May",
+     "338",
+     "113"
+    ],
+    [
+     "Monday 24th May",
+     "338",
+     "114"
+    ],
+    [
+     "Monday 31st May",
+     "330",
+     "113"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 5th April",
+     "330",
+     "111"
+    ],
+    [
+     "Monday 12th April",
+     "330",
+     "112"
+    ],
+    [
+     "Monday 19th April",
+     "335",
+     "115"
+    ],
+    [
+     "Monday 26th April",
+     "334",
+     "113"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 1st March",
+     "325",
+     "108"
+    ],
+    [
+     "Monday 8th March",
+     "324",
+     "110"
+    ],
+    [
+     "Monday 15th March",
+     "322",
+     "112"
+    ],
+    [
+     "Monday 22nd March",
+     "327",
+     "112"
+    ],
+    [
+     "Monday 29th March",
+     "329",
+     "111"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 1st February",
+     "326",
+     "105"
+    ],
+    [
+     "Monday 8th February",
+     "325",
+     "104"
+    ],
+    [
+     "Monday 15th February",
+     "326",
+     "106"
+    ],
+    [
+     "Monday 22nd February",
+     "324",
+     "108"
+    ]
+   ],
+   [
+    [
+     "Global Rig Count As of Date",
+     "Global Jackup Rig Count Total",
+     "Global Floating Rig Count Total"
+    ],
+    [
+     "Monday 4th January",
+     "326",
+     "107"
+    ],
+    [
+     "Monday 11th January",
+     "325",
+     "105"
+    ],
+    [
+     "Monday 18th January",
+     "325",
+     "106"
+    ],
+    [
+     "Monday 25th January",
+     "325",
+     "103"
+    ]
+   ]
+  ],
+  "asof": [
+   {
+    "week": "week 52",
+    "date": "Monday 27th December, 2021"
+   },
+   {
+    "week": "week 51",
+    "date": "Monday 20th December, 2021"
+   },
+   {
+    "week": "week 50",
+    "date": "Monday 13th December, 2021"
+   },
+   {
+    "week": "week 49",
+    "date": "Monday 6th December, 2021"
+   },
+   {
+    "week": "week 48",
+    "date": "Monday 29th November, 2021"
+   },
+   {
+    "week": "week 47",
+    "date": "Monday 22nd November, 2021"
+   },
+   {
+    "week": "week 46",
+    "date": "Monday 15th November, 2021"
+   },
+   {
+    "week": "week 45",
+    "date": "Monday 8th November, 2021"
+   },
+   {
+    "week": "week 44",
+    "date": "Monday 1st November, 2021"
+   },
+   {
+    "week": "week 43",
+    "date": "Monday 25th October, 2021"
+   },
+   {
+    "week": "week 42",
+    "date": "Monday 18th October, 2021"
+   },
+   {
+    "week": "week 41",
+    "date": "Monday 11th October, 2021"
+   },
+   {
+    "week": "week 40",
+    "date": "Monday 4th October, 2021"
+   },
+   {
+    "week": "week 39",
+    "date": "Monday 27th September, 2021"
+   },
+   {
+    "week": "week 38",
+    "date": "Monday 20th September, 2021"
+   },
+   {
+    "week": "week 37",
+    "date": "Monday 13th September, 2021"
+   },
+   {
+    "week": "week 36",
+    "date": "Monday 6th September, 2021"
+   },
+   {
+    "week": "week 35",
+    "date": "Monday 30th August, 2021"
+   },
+   {
+    "week": "week 34",
+    "date": "Monday 23rd August, 2021"
+   },
+   {
+    "week": "week 33",
+    "date": "Monday 16th August, 2021"
+   },
+   {
+    "week": "week 32",
+    "date": "Monday 9th August, 2021"
+   },
+   {
+    "week": "week 31",
+    "date": "Monday 2nd August, 2021"
+   },
+   {
+    "week": "week 29",
+    "date": "Monday 26th July, 2021"
+   },
+   {
+    "week": "week 29",
+    "date": "Monday 19th July, 2021"
+   },
+   {
+    "week": "week 28",
+    "date": "Monday 12th July, 2021"
+   },
+   {
+    "week": "week 27",
+    "date": "Monday 5th July, 2021"
+   },
+   {
+    "week": "week 26",
+    "date": "Monday 28th June, 2021"
+   },
+   {
+    "week": "week 25",
+    "date": "Monday 21st June, 2021"
+   },
+   {
+    "week": "week 24",
+    "date": "Monday 14th June, 2021"
+   },
+   {
+    "week": "week 23",
+    "date": "Monday 7th June, 2021"
+   },
+   {
+    "week": "week 22",
+    "date": "Monday 31st May, 2021"
+   },
+   {
+    "week": "week 21",
+    "date": "Monday 24th May, 2021"
+   },
+   {
+    "week": "week 20",
+    "date": "Monday 17th May, 2021"
+   },
+   {
+    "week": "week 19",
+    "date": "Monday 10th May, 2021"
+   },
+   {
+    "week": "week 18",
+    "date": "Monday 4th May, 2021"
+   },
+   {
+    "week": "week 17",
+    "date": "Monday 26th April, 2021"
+   },
+   {
+    "week": "week 16",
+    "date": "Monday 19th April, 2021"
+   },
+   {
+    "week": "week 15",
+    "date": "Monday 12th April, 2021"
+   },
+   {
+    "week": "week 14",
+    "date": "Monday 5th April, 2021"
+   },
+   {
+    "week": "week 13",
+    "date": "Monday 29th March, 2021"
+   },
+   {
+    "week": "week 12",
+    "date": "Monday 22nd March, 2021"
+   },
+   {
+    "week": "week 11",
+    "date": "Monday 15th March, 2021"
+   },
+   {
+    "week": "week 10",
+    "date": "Monday 8th March, 2021"
+   },
+   {
+    "week": "week 9",
+    "date": "Monday 1st March, 2021"
+   },
+   {
+    "week": "week 8",
+    "date": "Monday 22th February, 2021"
+   },
+   {
+    "week": "week 7",
+    "date": "Monday 15th February, 2021"
+   },
+   {
+    "week": "week 6",
+    "date": "Monday 8th February, 2021"
+   },
+   {
+    "week": "week 5",
+    "date": "Monday 1st February, 2021"
+   },
+   {
+    "week": "week 4",
+    "date": "Monday 25th January, 2021"
+   },
+   {
+    "week": "week 3",
+    "date": "Monday 18th January, 2021"
+   },
+   {
+    "week": "week 2",
+    "date": "Monday 11th January, 2021"
+   },
+   {
+    "week": "week 1",
+    "date": "Monday 4th January, 2021"
+   }
+  ],
+  "commentary": []
+ }
+}

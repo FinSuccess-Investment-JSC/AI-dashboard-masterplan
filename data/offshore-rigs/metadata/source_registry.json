@@ -1,0 +1,85 @@
+{
+ "sources": {
+  "westwood_monthly": {
+   "provider": "Westwood Energy (RigLogix)",
+   "name": "Offshore Energy Data Dashboard (monthly)",
+   "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard",
+   "archive": [
+    "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2022",
+    "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2023",
+    "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2024",
+    "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2025"
+   ],
+   "format": "HTML văn bản + bảng backlog",
+   "access": "công khai, không đăng nhập",
+   "automation": "tự động (collect_westwood.py)",
+   "datasets": [
+    "global_jackup_monthly",
+    "rig_supply_monthly",
+    "rig_contracting_activity",
+    "jackup_dayrates"
+   ],
+   "publication": "hằng tháng, cuối tháng; số liệu là của THÁNG TRƯỚC (bản \"November 2026\" mô tả tháng 10/2026)",
+   "rights": "Điều khoản westwoodenergy.com/terms-and-conditions: chỉ cho xem/in một bản; cấm sao chép, phân phối, khai thác thương mại nội dung khi không được phép. Chưa có cho phép tái phân phối số liệu — cần xác nhận trước khi đưa lên dashboard công khai.",
+   "definitions": "Không có định nghĩa công khai cho committed, marketed available, cold-stacked, utilisation, backlog."
+  },
+  "westwood_weekly": {
+   "provider": "Westwood Energy (RigLogix)",
+   "name": "Weekly Global Offshore Rig Count",
+   "url": "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-count",
+   "archive": [
+    "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2021",
+    "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2022",
+    "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2023",
+    "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2024",
+    "https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-counts-2025"
+   ],
+   "format": "bảng HTML (jack-up, floating) theo thứ Hai",
+   "access": "công khai",
+   "automation": "tự động (collect_westwood.py)",
+   "datasets": [
+    "global_offshore_weekly"
+   ],
+   "publication": "hằng tuần, cập nhật theo tháng",
+   "rights": "như trên",
+   "definitions": "Floating = drillships + semisubmersibles (gộp). \"Working\"/\"active\" không định nghĩa."
+  },
+  "sp_global_petrodata": {
+   "provider": "S&P Global Commodity Insights (Petrodata)",
+   "name": "Petrodata Weekly Offshore Rig Count",
+   "url": "https://www.spglobal.com/energy/en/products-solutions/upstream-midstream-oil-gas/petrodata-weekly-offshore-rig-count",
+   "format": "bảng HTML theo khu vực (theo mô tả công khai)",
+   "access": "HTTP 403 (Akamai) với request tự động từ VN, 08/12/2026; không lách chặn",
+   "automation": "probe + nhập tay có trích dẫn (raw/sp_global/manual/)",
+   "datasets": [
+    "regional_offshore_weekly"
+   ],
+   "publication": "thứ Sáu hằng tuần",
+   "rights": "Chưa kiểm được điều khoản (trang bị chặn).",
+   "definitions": "Bảng gộp jack-up + semi + drillship → ALL_OFFSHORE."
+  },
+  "baker_hughes_intl": {
+   "provider": "Baker Hughes (International Rig Count)",
+   "name": "International Rig Count",
+   "url": "https://rigcount.bakerhughes.com/intl-rig-count",
+   "format": "xlsx/xlsb tháng theo quốc gia, land/offshore",
+   "access": "HTTP 403 (Akamai) cả hai host, 08/12/2026; không lách chặn",
+   "automation": "probe + nhận file tải tay vào raw/baker_hughes/inbox/ (parser viết khi có file mẫu)",
+   "datasets": [
+    "offshore_drilling_monthly"
+   ],
+   "publication": "ngày làm việc cuối của tuần đầu mỗi tháng",
+   "rights": "Chưa kiểm được (trang bị chặn).",
+   "definitions": "Giàn đang khoan (activity), không phải utilisation. Không gồm Nga, Caspian, Iran, Sudan, Cuba, Triều Tiên, Trung Quốc trên bờ."
+  },
+  "offshore_magazine": {
+   "provider": "Offshore Magazine",
+   "name": "Data briefs",
+   "url": "https://www.offshore-mag.com/rigs/news/55422158/data-briefs",
+   "access": "Cloudflare challenge (403), 08/12/2026",
+   "automation": "không",
+   "datasets": [],
+   "rights": "chưa kiểm"
+  }
+ }
+}

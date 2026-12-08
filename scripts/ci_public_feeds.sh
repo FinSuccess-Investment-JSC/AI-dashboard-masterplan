@@ -43,6 +43,9 @@ python scripts/fetch_motorcycle.py || true
 python scripts/build_motorcycle.py || true
 python scripts/fetch_bizmap.py || true
 python scripts/build_oil_public.py || true
+# Thị trường giàn khoan ngoài khơi quốc tế (08/12/2026): Westwood RigLogix tháng/tuần tự động; S&P Petrodata, Baker Hughes chỉ probe (403) + nhập tay.
+# update.py tự xếp lịch từng nguồn (Westwood tháng: hằng ngày; tuần: T2–T3; S&P: T6–T7; Baker Hughes: ngày 1–12), nguồn lỗi giữ dữ liệu cũ, kiểm tra lỗi thì không ghi processed
+python scripts/offshore_rigs/update.py || echo "::warning::offshore_rigs/update.py lỗi hoặc kiểm tra không đạt, giữ dữ liệu cũ (xem data/offshore-rigs/metadata/update_status.json)"
 python scripts/build_plastic_prices.py || true
 python scripts/fetch_hog_prices.py || true
 python scripts/fetch_pinksheet.py || true
