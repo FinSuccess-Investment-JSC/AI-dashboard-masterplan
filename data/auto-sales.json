@@ -1,6 +1,6 @@
 {
 "schema": "auto-sales/1",
-"built_at": "2026-12-02",
+"built_at": "2026-12-08",
 "vama": {
 "reported": {
 "2015-01": 19979,
@@ -1273,7 +1273,10 @@
 "2022-01": 7428,
 "2022-02": 4173,
 "2022-03": 7069,
+"2022-04": 6959,
+"2022-05": 6490,
 "2022-06": 4278,
+"2022-07": 5792,
 "2022-08": 5449,
 "2022-09": 8680,
 "2022-10": 8174,
@@ -1302,6 +1305,7 @@
 "2024-09": 6518,
 "2024-10": 7639,
 "2024-11": 10303,
+"2024-12": 8316,
 "2025-01": 3074,
 "2025-02": 3022,
 "2025-03": 5368,
@@ -1311,6 +1315,7 @@
 "2025-07": 3601,
 "2025-08": 3701,
 "2025-09": 4296,
+"2025-10": 5260,
 "2025-11": 5463,
 "2025-12": 6704,
 "2026-01": 5872,
@@ -1346,7 +1351,10 @@
 "2022-01": "https://www.vietnamplus.vn/thang-dau-nam-doanh-so-ban-oto-o-viet-nam-giam-34/773159.vnp",
 "2022-02": "https://www.vietnamplus.vn/doanh-so-oto-thi-truong-viet-nam-van-khong-the-but-pha-trong-thang-hai/777404.vnp",
 "2022-03": "https://tuoitre.vn/saigontimes/gan-37-000-o-to-ban-ra-trong-thang-3-doanh-so-xe-nhap-khau-tang-hon-80-106461879.htm",
+"2022-04": "https://vnreview.vn/threads/gan-7-000-xe-hyundai-ban-ra-trong-thang-4-2022.9593/",
+"2022-05": "https://mytour.vn/vi/blog/bai-viet/hyundai-thang-5-accent-van-dan-dau-tucson-tang-manh.html",
 "2022-06": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-xe-hyundai-thang-6-2022.html",
+"2022-07": "https://vnbusiness.vn/tc-group-cong-bo-doanh-so-ban-xe-hyundai-trong-thang-72022.html",
 "2022-08": "https://congthuong.vn/tren-31000-xe-o-to-ban-ra-trong-thang-82022-219840.html",
 "2022-09": "https://congthuong.vn/9-thang-dau-2022-doanh-so-ban-xe-o-to-tang-truong-57-223256.html",
 "2022-11": "https://thanhcong.vn/tin-tuc/thong-bao-ket-qua-ban-hang-hyundai-thang-11-2022.html",
@@ -1359,7 +1367,7 @@
 "2024-02": "https://thanhcong.vn/tin-tuc/thong-bao-ket-qua-ban-hang-hyundai-thang-2-2024.html",
 "2024-05": "https://thanhcong.vn/tin-tuc/thong-bao-ket-qua-ban-hang-hyundai-thang-5-2024.html",
 "2024-07": "https://thanhcong.vn/tin-tuc/thong-bao-ket-qua-ban-hang-hyundai-thang-7-2024.html",
-"2024-12": "https://vneconomy.vn/automotive/vuot-moc-500-000-xe-nam-thi-truong-xe-viet-dung-truoc-thoi-co-moi.htm",
+"2024-12": "https://doanhnhanplus.vn/doanh-so-ban-hang-hyundai-thang-12-2024-641679.html",
 "2025-02": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-2-2025.html",
 "2026-01": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-1-2026.html",
 "2026-02": "https://thanhcong.vn/tin-tuc/tap-doan-thanh-cong-thong-bao-ket-qua-ban-hang-hyundai-thang-2-2026.html",
@@ -1388,6 +1396,7 @@
 "2025-07": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-7-2025.html",
 "2025-08": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-8-2025.html",
 "2025-09": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-9-2025.html",
+"2025-10": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-11-2025.html",
 "2025-11": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-11-2025.html",
 "2025-12": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-12-2025.html",
 "2026-03": "https://thanhcong.vn/tin-tuc/tc-group-thong-bao-ket-qua-ban-hang-hyundai-thang-3-2026.html",
@@ -2216,7 +2225,7 @@
 "2025-08": 37.7825,
 "2025-09": 34.0201,
 "2025-10": 40.594,
-"2025-11": 49.1563,
+"2025-11": 48.783,
 "2025-12": 54.7246,
 "2026-01": 51.7039,
 "2026-02": 31.2146,
@@ -2227,7 +2236,8 @@
 "2026-07": 44.352,
 "2026-08": 45.594,
 "2026-09": 44.022,
-"2026-10": 54.061
+"2026-10": 50.502,
+"2026-11": 50.234
 },
 "imports": {
 "units": {
