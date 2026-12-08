@@ -448,3 +448,70 @@ html[data-theme="dark"] #power-policy :is(.pp-sstep,.pp-dc,.pp-tax,.pp-pr-c,.pp-
 @media (max-width:900px){#power-policy .dp-two{grid-template-columns:minmax(0,1fr)}#power-policy .dp-sim-out{grid-template-columns:minmax(0,1fr)}#power-policy .dp-sim-svg{grid-row:auto;max-width:360px}}
 @media (max-width:560px){#power-policy .dp-cards,#power-policy .dp-sim-in,#power-policy .dp-sim-k{grid-template-columns:minmax(0,1fr)}#power-policy .dp-bar{grid-template-columns:minmax(0,1fr) 50px}#power-policy .dp-bar .dp-bt{grid-column:1/-1;grid-row:2}}
 @media (max-width:560px){#power-policy .dp-el{font-size:13px}#power-policy .dp-nl{font-size:14px}}
+/* 1.1 · Quy hoạch điện VIII thay đổi thế nào? (dự thảo điều chỉnh, 08/12/2026) */
+#power-policy #pp-m-1-1 .pp-mh{flex-wrap:wrap;row-gap:4px}
+#power-policy .pp-rv-ver{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:#EEF1FB;color:var(--pp-blue);font-size:11px;font-weight:700;white-space:nowrap}
+#power-policy .pp-rv-demand{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:0 0 12px;padding:6px 12px;border:1px solid var(--pp-line);border-radius:10px;font-size:12px;color:var(--pp-muted);cursor:help}
+#power-policy .pp-rv-demand b{font-size:16px;color:var(--pp-navy);font-variant-numeric:tabular-nums}
+#power-policy .pp-rv-demand small{font-size:11.5px;font-weight:600;color:var(--pp-ink)}
+#power-policy .pp-rv-block{position:relative;margin:0 0 18px}
+#power-policy .pp-rv-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 16px}
+#power-policy .pp-rv-ctl{display:flex;flex-wrap:wrap;gap:6px}
+#power-policy .pp-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--pp-line);border-radius:999px;padding:2px;background:#fff}
+#power-policy .pp-seg button{font:inherit;font-size:12px;border:0;background:none;border-radius:999px;padding:4px 11px;color:var(--pp-ink);cursor:pointer;white-space:nowrap}
+#power-policy .pp-seg button[aria-pressed="true"]{background:var(--pp-navy);color:#fff;font-weight:700}
+#power-policy .pp-seg button:disabled{opacity:.4;cursor:not-allowed}
+#power-policy .pp-rv-ins{margin:6px 0 4px;font-size:13px;font-weight:600;line-height:1.45;color:var(--pp-ink)}
+#power-policy .pp-rv-chart,#power-policy .pp-rv-gantt{width:100%;min-width:0}
+#power-policy .pp-rv-scroll{overflow-x:auto}#power-policy .pp-rv-scroll .pp-svg{min-width:660px}
+#power-policy .pp-rv-svg{width:100%;max-width:100%}
+#power-policy .pp-rv-svg .rv-hit{fill:transparent}
+#power-policy .pp-rv-svg .rv-row:hover .rv-hit,#power-policy .pp-rv-svg .rv-row:focus .rv-hit,#power-policy .pp-rv-svg .rv-prow:hover .rv-hit,#power-policy .pp-rv-svg .rv-prow:focus .rv-hit{fill:#F3F5FB}
+#power-policy .pp-rv-svg .rv-row.on .rv-hit{fill:#E8ECFA}
+#power-policy .pp-rv-svg .rv-click{cursor:pointer}
+#power-policy .pp-rv-svg g:focus{outline:none}
+#power-policy .pp-rv-svg .rv-link{stroke:#B7BFD3;stroke-width:3}
+#power-policy .pp-rv-svg .rv-old{fill:#fff;stroke:#7C879F;stroke-width:2}
+#power-policy .pp-rv-svg .rv-new{fill:var(--pp-blue)}
+#power-policy .pp-rv-svg .rv-d{fill:var(--pp-ink);font-size:12px}
+#power-policy .pp-rv-svg .rv-mw{fill:var(--pp-muted);font-weight:500}
+#power-policy .pp-rv-svg .rv-st{font-size:10.5px;fill:var(--pp-muted)}
+#power-policy .pp-rv-svg .rv-st.st-op{fill:#1f7a4d;font-weight:700}#power-policy .pp-rv-svg .rv-st.st-build{fill:#2938A8;font-weight:700}#power-policy .pp-rv-svg .rv-st.st-model{fill:#861C52;font-weight:700}
+#power-policy .pp-rv-svg .rv-bar.o,#power-policy .pp-rv-svg .rv-pt.o{fill:#B7BFD3}
+#power-policy .pp-rv-svg .rv-bar.n,#power-policy .pp-rv-svg .rv-pt.n{fill:var(--pp-blue)}
+#power-policy .pp-rv-svg .rv-open{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#power-policy .pp-rv-svg .rv-open.o{stroke:#9AA3B8}#power-policy .pp-rv-svg .rv-open.n{stroke:#861C52}
+#power-policy .pp-rv-svg .rv-open-s.o{fill:#9AA3B8}#power-policy .pp-rv-svg .rv-open-s.n{fill:#861C52}
+#power-policy .pp-rv-svg .rv-mtxt{font-size:10px;fill:#861C52}#power-policy .pp-rv-svg .rv-mtxt.o{fill:#7C879F}
+#power-policy .pp-rv-svg .rv-now{stroke:#861C52;stroke-dasharray:3 3;opacity:.7}
+#power-policy .pp-legend .rv-k{border-radius:50%}
+#power-policy .pp-legend .rv-k.o{background:#fff;border:2px solid #7C879F;width:8px;height:8px}
+#power-policy .pp-legend .rv-k.n{background:var(--pp-blue)}
+#power-policy .pp-legend .rv-k.a{background:#861C52;border-radius:2px;height:3px;width:14px;vertical-align:3px}
+#power-policy .pp-legend .rv-k.now{background:none;border-left:2px dashed #861C52;border-radius:0;width:2px;height:11px}
+#power-policy .pp-rv-hint{font-style:italic}
+#power-policy .pp-rv-more,#power-policy .pp-rv-gmore{margin-top:6px}
+.pp-rv-btn{font:inherit;font-size:12px;padding:4px 11px;border-radius:999px;border:1px solid var(--pp-line,#E3E7F0);background:#fff;color:var(--pp-blue,#2938A8);font-weight:600;cursor:pointer}
+.pp-rv-btn.ghost{color:var(--pp-muted,#64748B);font-weight:500}
+#power-policy .pp-rv-tip{position:absolute;z-index:20;max-width:340px;padding:8px 10px;border-radius:8px;background:#1D2678;color:#fff;font-size:12px;line-height:1.5;box-shadow:0 8px 24px rgba(16,24,64,.25);pointer-events:none}
+#power-policy .pp-rv-tip small{color:#D5DAF5}
+#power-policy .pp-rv-capex{max-width:760px}
+#power-policy .pp-rv-cxr{display:grid;grid-template-columns:110px minmax(0,1fr) 54px;align-items:center;gap:8px;margin:6px 0;font-size:12px}
+#power-policy .pp-rv-cxr .lb{font-weight:600;color:var(--pp-ink)}
+#power-policy .pp-rv-cxr .bar{display:flex;height:20px;border-radius:5px;overflow:hidden}
+#power-policy .pp-rv-cxr .bar i{display:flex;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+#power-policy .pp-rv-cxr .bar .s{background:var(--pp-navy)}#power-policy .pp-rv-cxr .bar .g{background:var(--pp-teal);min-width:62px}
+#power-policy .pp-rv-cxr .bar em{font-style:normal;font-size:11px;font-weight:700;color:#0f3f41;padding:0 6px;white-space:nowrap}
+#power-policy .pp-rv-cxr>b{color:var(--pp-navy);font-variant-numeric:tabular-nums}
+.pp-dialog.pp-drawer{margin:0 0 0 auto;height:100vh;max-height:100vh;width:min(560px,100vw);border-radius:16px 0 0 16px}
+.pp-dialog.pp-drawer details{margin:6px 0}.pp-dialog.pp-drawer summary{cursor:pointer;font-weight:600;color:#2938A8;font-size:12.5px}
+.pp-dialog.pp-drawer .pp-kv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 10px;margin:0}
+@media (max-width:560px){.pp-dialog.pp-drawer{width:100vw;border-radius:0}.pp-dialog.pp-drawer .pp-kv{grid-template-columns:minmax(0,1fr)}#power-policy .pp-rv-cxr{grid-template-columns:78px minmax(0,1fr) 44px}#power-policy .pp-seg button{padding:4px 9px}}
+html[data-theme="dark"] #power-policy :is(.pp-seg,.pp-rv-btn){background:#1F1F1F;border-color:#2A2A2A}
+html[data-theme="dark"] #power-policy .pp-seg button{color:#F5F5F5}
+html[data-theme="dark"] #power-policy .pp-seg button[aria-pressed="true"]{background:#c7cdf5;color:#0A0A0A}
+html[data-theme="dark"] #power-policy .pp-rv-ver{background:#1F2440;color:#c7cdf5}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-old{fill:#161616}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-new,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-bar.n,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-pt.n{fill:#8997D6}
+html[data-theme="dark"] #power-policy .pp-rv-svg :is(.rv-row,.rv-prow):is(:hover,:focus) .rv-hit,html[data-theme="dark"] #power-policy .pp-rv-svg .rv-row.on .rv-hit{fill:#232323}
+html[data-theme="dark"] #power-policy .pp-rv-svg .rv-d{fill:#F5F5F5}
