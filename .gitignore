@@ -29,6 +29,7 @@ data/raw/ivc-material/files/
 !data/raw/material-prices/
 # Nhựa đường PLC: số gốc trích từ BCTC/BCTN (nguồn dựng lại data/asphalt-fin.*); PDF không commit, tải lại theo manifest
 !data/raw/asphalt-fin/
+!data/raw/vlxd-trade/
 data/.update.lock
 data/daily.json
 data/.bank-update.lock
