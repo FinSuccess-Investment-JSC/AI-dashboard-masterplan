@@ -2068,5 +2068,215 @@
   "quote": "Sản lượng điện thương phẩm: 3.651,30 triệu kWh, đạt 81,17% so với kế hoạch",
   "status": "match",
   "note": "Sản xuất 4.035,24 triệu kWh"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Điện thương phẩm 2030 KB cao, KB trung bình (dự thảo)",
+  "value": "543,5 / 493,8 tỷ kWh",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Điện thương phẩm (tỷ kWh) 2030 455,9 493,8 543,5",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 2.5, tr. 56; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Chênh lệch dự báo điện thương phẩm 2030 so với ĐC QHĐ VIII",
+  "value": "−14,2 / −6,6 tỷ kWh",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "nhu cầu điện thương phẩm giảm 6,6 tỷ kWh đến 14,2 tỷ kWh vào năm 2030 ở Kịch bản trung bình và Kịch bản cao",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), tr. 56; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "LNG mới 2030: ĐC QHĐ VIII → KB2A",
+  "value": "8.824 → 4.324 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "TBKHH sử dụng LNG mới 8824 4324 4324 4324 4324",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.31, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Mặt trời tập trung 2030",
+  "value": "37.543 → 53.563 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Điện mặt trời tập trung 37543 53533 53563 53563 54613",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.31, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Mặt trời mái nhà 2030",
+  "value": "35.873 → 28.008 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "ĐMT mái nhà 35873 27989 28008 28008 29594",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.31, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Nguồn nhiệt điện linh hoạt 2030",
+  "value": "3.000 → 300 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Nguồn NĐ linh hoạt 3000 300 300 300 300",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.31, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Pin lưu trữ, thủy điện tích năng 2030",
+  "value": "16.294 → 18.946; 5.977 → 6.218 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Thủy điện tích năng 5977 6220 6218 6218 6239 Pin lưu trữ 16294 18984 18946 18946 18699",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.31, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Nhiệt điện than 2030",
+  "value": "31.235 → 32.335 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "NĐ than 31235 32335 32335 32335 32335",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.31, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Mặt trời tập trung 2035",
+  "value": "71.451 → 109.628 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Điện mặt trời tập trung 71451 114454 111673 109628 111249",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.32, tr. 222; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "LNG mới 2035",
+  "value": "33.447 → 20.322 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "TBKHH sử dụng LNG mới 33447 16055 17878 20322 18047",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.32, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Thủy điện tích năng 2035",
+  "value": "10.745 → 32.447 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Thủy điện tích năng 10745 33202 33203 32447 33215",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.32, tr. 222; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Gió ngoài khơi 2035",
+  "value": "17.032 → 9.000 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Điện gió ngoài khơi 17032 9000 9000 9000 9000",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.32, tr. 222; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Điện hạt nhân 2035",
+  "value": "6.000 → 0 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Điện hạt nhân 6000 0 0 0 0",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.32, tr. 221; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Nhập khẩu điện 2035",
+  "value": "12.182 → 19.117 MW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Nhập khẩu 12182 28123 25088 19117 24578",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.32, tr. 222; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Kịch bản chính",
+  "value": "KB2A",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "đề án đề xuất lựa chọn kịch bản KB2A là kịch bản chính để so sánh với các kịch bản bổ sung và các kịch bản quan tâm",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), tr. 233; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Ninh Thuận 1, 2: tiến độ tính toán",
+  "value": "2037-2038; 2039-2040",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Nhà máy điện hạt nhân Ninh Thuận 1 2x1200 2030-2035 EVN Đang thẩm định Pre FS 2037-2038 ... Ninh Thuận 2 2x1455 2030-2035 PVN Đang lập Pre FS 2039-2040",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.2, tr. 182; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Ô Môn II tiến độ",
+  "value": "2027-2028 → 2029",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "NMNĐ Ô Môn II 1050 Dự kiến khởi công quý IV năm 2026, dự kiến hoàn thành năm 2029 BOT 2027-2028 2029",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.6, tr. 185; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Cụm Cá Voi Xanh tiến độ",
+  "value": "2032-2033",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "TBKHH Dung Quất I 750 ... EVN 2030 2032-2033",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.6, tr. 185; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "LNG Quảng Trạch II tiến độ",
+  "value": "2028 → 2030",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "LNG Quảng Trạch II 1500 - Đã có chủ trương đầu tư . Đang lập FS EVN 2028 2030",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 5.7, tr. 187; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "LNG vào trước 2030",
+  "value": "4,3 GW",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "chỉ có 3 dự án có thể vào vận hành trước năm 2030 là Nhơn Trạch 3&4, Hiệp Phước I, LNG Quảng Trạch 2 với tổng công suất 4,3 GW",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), tr. 186; file PDF người dùng gửi, chưa có bản công khai"
+ },
+ {
+  "block": "dien-18",
+  "claim": "Vốn 2026–2030 KB2A: nguồn, lưới, tổng",
+  "value": "114,5 / 20,4 / 134,9 tỷ USD",
+  "url": "https://moit.gov.vn/",
+  "opened_at": "2026-12-08",
+  "quote": "Vốn đầu tư nguồn điện (tỷ USD) 114,5 ... Vốn đầu tư lưới điện truyền tải (tỷ USD) 20,4 ... Tổng vốn đầu tư (tỷ USD) 134,9",
+  "status": "user_pdf",
+  "note": "Thuyết minh chung ĐC QHĐ VIII, dự thảo lần 4 (11/2026), Bảng 9.1, tr. 404; file PDF người dùng gửi, chưa có bản công khai"
  }
 ]
