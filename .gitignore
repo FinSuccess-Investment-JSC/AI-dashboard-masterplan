@@ -27,6 +27,9 @@ data/raw/*
 !data/raw/ivc-material/
 data/raw/ivc-material/files/
 !data/raw/material-prices/
+# VLXD thương mại (nhựa đường, kính, gạch, soda): nguồn dựng data/vlxd-trade.json và cache incremental của fetch_vlxd_trade.py
+!data/raw/vlxd-trade/
+data/raw/vlxd-trade/.nso-*
 data/.update.lock
 data/daily.json
 data/.bank-update.lock
