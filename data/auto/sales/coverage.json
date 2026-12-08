@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02",
+ "built_at": "2026-12-08",
  "datasets": {
   "vama_reported": {
    "start": "2014-02",
@@ -158,7 +158,7 @@
   "hyundai": {
    "start": "2018-10",
    "end": "2026-09",
-   "months": 71,
+   "months": 76,
    "missing": [
     "2018-11",
     "2018-12",
@@ -179,14 +179,9 @@
     "2020-10",
     "2020-11",
     "2021-04",
-    "2021-05",
-    "2022-04",
-    "2022-05",
-    "2022-07",
-    "2024-12",
-    "2025-10"
+    "2021-05"
    ],
-   "coverage_pct": 74.0
+   "coverage_pct": 79.2
   },
   "vinfast": {
    "start": "2021-02",
@@ -276,8 +271,8 @@
   },
   "production": {
    "start": "2018-01",
-   "end": "2026-10",
-   "months": 105,
+   "end": "2026-11",
+   "months": 106,
    "missing": [
     "2018-03"
    ],
@@ -1739,11 +1734,6 @@
    "period": "2026-10",
    "reason": "báo chí ghi hai số 3422 và 4322",
    "source_url": "https://www.vietnamplus.vn/thi-truong-oto-giam-toc-trong-thang-10-cac-hang-tang-uu-dai-cuoi-nam-post1147700.vnp"
-  },
-  {
-   "dataset": "hyundai",
-   "period": "2024-12",
-   "reason": "67168 vượt 3 lần trung vị tháng lân cận (6518): khả năng là số lũy kế"
   },
   {
    "dataset": "brands",
