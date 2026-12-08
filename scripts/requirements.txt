@@ -11,3 +11,8 @@ pypdf>=4.0
 numpy>=1.26,<3
 netCDF4>=1.6
 eccodes>=2.38
+
+# Điện mặt trời (solar_common, build_solar_potential) và các test dùng pytest
+pandas>=2.0,<3
+pytest>=8,<9
+pvlib>=0.11

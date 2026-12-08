@@ -25,7 +25,8 @@ class RubberTests(unittest.TestCase):
         # Mốc đối soát của đề bài (26/11/2026).
         self.assertAlmostEqual(self.v('wb_tsr20', '2026-10'), 2.55, places=2)
         self.assertAlmostEqual(self.v('wb_rss3', '2026-10'), 2.83, places=2)
-        self.assertAlmostEqual(self.v('vn_svr10', '2026-11-26'), 261.0, places=1)
+        # ARBC sửa SVR 10 ngày 26/11 từ 261,0 xuống 251,0 (kiểm tra lại bảng ARBC 08/12/2026).
+        self.assertAlmostEqual(self.v('vn_svr10', '2026-11-26'), 251.0, places=1)
         self.assertAlmostEqual(self.v('my_smr20', '2026-11-25'), 236.80, places=2)
         self.assertAlmostEqual(self.v('exp_q', '2026-10'), 147.0, delta=0.1)
         self.assertAlmostEqual(self.v('exp_px', '2026-10'), 2370, delta=2)

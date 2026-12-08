@@ -2908,6 +2908,34 @@
   ]
  },
   {
+   "id": "port.authority",
+   "tier": "C",
+   "title": "Cảng vụ hàng hải: số liệu tháng theo 14 cảng vụ, tháng đóng mới nhất, độ phủ dữ liệu",
+   "schedule": {
+    "type": "none"
+   },
+   "publication": "Bảng số liệu tháng theo cảng vụ do người dùng cung cấp; chỉ tiêu và đơn vị chưa xác minh",
+   "source": {
+    "name": "Cảng vụ hàng hải (bảng người dùng cung cấp)",
+    "url": ""
+   },
+   "where": {
+    "page": "Cang-bien/index.html",
+    "file": "data/port-authority.js",
+    "blocks": [
+     "cg-79",
+     "cg-80",
+     "cg-81"
+    ]
+   },
+   "how": "Thêm tháng mới vào data/port/authority-monthly-raw.csv (không sửa tháng cũ khi nguồn không đổi), rồi chạy python scripts/build_port_authority.py; staging lỗi thì không ghi đè bản trước.",
+   "gates": [
+    "Không gắn đơn vị khi chưa xác minh chỉ tiêu",
+    "Không nội suy; ô trống giữ null, không thành 0",
+    "Tháng đang mở không vào chart tháng đủ và không tính MoM/YoY"
+   ]
+ },
+  {
    "id": "port.companies",
    "tier": "C",
    "status": "manual",
@@ -3745,7 +3773,8 @@
     "file": "data/steel-public-data.js",
     "blocks": [
      "th-13",
-     "th-30"
+     "th-30",
+     "th-30-old"
     ]
    },
    "how": "python3 scripts/fetch_nso.py && python3 scripts/fetch_customs.py && python3 scripts/fetch_sbv.py → build_sector_public.py (chạy trong refresh-data.yml)",
@@ -8147,7 +8176,8 @@
    "where": {
     "page": "Bia/index.html",
     "blocks": [
-     "bia-60"
+     "bia-60",
+     "bia-91"
     ]
    },
    "how": "Khi người dùng nhắn: cập nhật bảng bl-60, bl-61 và evidence. Trang Bia (Bia/) dựng từ cùng nguồn qua Bia/app/beer-config.js + pkg-dashboard.js.",
