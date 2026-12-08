@@ -1107,6 +1107,10 @@ def run(root, today=TODAY_DEFAULT):
                 if v.get("verdict") in ("FALSE_POSITIVE", "EXPECTED"):
                     detail = "[%s: %s] %s" % (v["verdict"], v.get("reason", ""), detail)
                     sev = "INFO"
+                elif v.get("verdict") == "LEGACY_HIDDEN" and sev in ("P0", "P1", "P2"):
+                    # Real gap, but the block is not shown by default (page replaced by an embed): keep as P3.
+                    detail = "[LEGACY_HIDDEN: %s] %s" % (v.get("reason", ""), detail)
+                    sev = "P3"
                 break
         issues.append({"issue_id": "", "severity": sev, "file": file, "series_id": sid,
                        "check": check, "detail": detail, "evidence": evidence})

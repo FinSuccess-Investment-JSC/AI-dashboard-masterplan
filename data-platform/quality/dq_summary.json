@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-08T17:56:52+00:00",
-  "git_commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
+  "run_at": "2026-12-08T23:30:26+00:00",
+  "git_commit": "48ead774d0a1d579d730d11be7c428f4f08de951",
   "as_of_date": "2026-12-08",
   "files": {
     "total_in_data": 1774,
@@ -40,9 +40,9 @@
     "total": 24689,
     "by_severity": {
       "P0": 0,
-      "P1": 433,
+      "P1": 246,
       "P2": 1648,
-      "P3": 2912,
+      "P3": 3099,
       "INFO": 19696
     },
     "by_check": {
@@ -60,18 +60,20 @@
       "INFO/outlier_signal": 4632,
       "INFO/small_gaps": 2123,
       "INFO/stale": 6804,
-      "P1/missing_periods_gt20pct": 80,
-      "P1/stale": 353,
+      "P1/missing_periods_gt20pct": 70,
+      "P1/stale": 176,
       "P2/missing_metadata": 39,
       "P2/out_of_order_periods": 40,
       "P2/small_gaps": 1569,
       "P3/all_null": 280,
       "P3/declared_frequency_mismatch": 18,
       "P3/descending_order": 115,
+      "P3/missing_periods_gt20pct": 10,
       "P3/missing_unit": 80,
       "P3/mixed_granularity_dropped": 7,
       "P3/numeric_as_string": 5,
-      "P3/outlier_signal": 2407
+      "P3/outlier_signal": 2407,
+      "P3/stale": 177
     }
   },
   "unrecognised_reasons": {
@@ -462,9 +464,9 @@
       "median_coverage": 1.0,
       "stale": 246,
       "P0": 0,
-      "P1": 167,
+      "P1": 0,
       "P2": 9,
-      "P3": 25
+      "P3": 192
     },
     "chloralkali": {
       "page": "Xut-clo",
@@ -517,9 +519,9 @@
       "median_coverage": 1.0,
       "stale": 12,
       "P0": 0,
-      "P1": 20,
+      "P1": 0,
       "P2": 10,
-      "P3": 28
+      "P3": 48
     },
     "shipping": {
       "page": "Van-tai-bien",

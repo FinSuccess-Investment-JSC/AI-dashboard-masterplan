@@ -1,12 +1,12 @@
 # Data Quality Report
 
-Run 2026-12-08T17:56:52+00:00 | commit `6c82077d37` | as-of date 2026-12-08
+Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 
 ## Totals
 - Files in data/: 1774 (raw bronze, inventory only: 718). Scanned JSON/JS/CSV: 888 (+107 .js twins of .json skipped), parsed: 870, file-level unrecognised/unparsed: 565, path-level unrecognised: 776
 - Series profiled: 38033 (skipped as too short/unparseable: 3022); frequency mix: quarterly 15108, monthly 8007, annual 7158, daily 3725, irregular 2372, weekly 1663
 - Median coverage (series with an expectation): 1.0; stale series: 7157
-- Issues: P0 0, P1 433, P2 1648, P3 2912, INFO (triaged) 19696
+- Issues: P0 0, P1 246, P2 1648, P3 3099, INFO (triaged) 19696
 
 ## Issues by check
 - INFO `all_null`: 2330
@@ -23,18 +23,20 @@ Run 2026-12-08T17:56:52+00:00 | commit `6c82077d37` | as-of date 2026-12-08
 - INFO `outlier_signal`: 4632
 - INFO `small_gaps`: 2123
 - INFO `stale`: 6804
-- P1 `missing_periods_gt20pct`: 80
-- P1 `stale`: 353
+- P1 `missing_periods_gt20pct`: 70
+- P1 `stale`: 176
 - P2 `missing_metadata`: 39
 - P2 `out_of_order_periods`: 40
 - P2 `small_gaps`: 1569
 - P3 `all_null`: 280
 - P3 `declared_frequency_mismatch`: 18
 - P3 `descending_order`: 115
+- P3 `missing_periods_gt20pct`: 10
 - P3 `missing_unit`: 80
 - P3 `mixed_granularity_dropped`: 7
 - P3 `numeric_as_string`: 5
 - P3 `outlier_signal`: 2407
+- P3 `stale`: 177
 
 ## Coverage by sector (top 40 by series count)
 | sector | page | files | series | median cov | stale | P0 | P1 | P2 |
@@ -73,12 +75,12 @@ Run 2026-12-08T17:56:52+00:00 | commit `6c82077d37` | as-of date 2026-12-08
 | electricity | Dien | 1 | 353 | 0.7826 | 147 | 0 | 0 | 0 |
 | sugar | Sugar | 3 | 347 | 1.0 | 9 | 0 | 0 | 14 |
 | realestate | Bat-dong-san | 7 | 336 | 1.0 | 20 | 0 | 0 | 10 |
-| bank | Bank | 2 | 325 | 1.0 | 246 | 0 | 167 | 9 |
+| bank | Bank | 2 | 325 | 1.0 | 246 | 0 | 0 | 9 |
 | chloralkali | Xut-clo | 7 | 226 | 1.0 | 11 | 0 | 0 | 3 |
 | shrimp | Tom | 6 | 183 | 1.0 | 18 | 0 | 0 | 3 |
 | fuel |  | 8 | 182 | 1.0 | 33 | 0 | 12 | 13 |
 | daily |  | 1 | 148 | 1.0 | 1 | 0 | 1 | 22 |
-| insurance | Bao-hiem | 2 | 143 | 1.0 | 12 | 0 | 20 | 10 |
+| insurance | Bao-hiem | 2 | 143 | 1.0 | 12 | 0 | 0 | 10 |
 
 ## Files with lowest median coverage (>=3 series)
 - `data/steel/hrc/hrc-monitor.js` median coverage 0.45 over 84 series

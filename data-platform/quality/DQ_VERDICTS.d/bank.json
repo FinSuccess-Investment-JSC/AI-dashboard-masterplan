@@ -5,8 +5,8 @@
     "file": "data/bank-wi-data.js",
     "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios."
    },
-   "verdict": "CONFIRMED",
-   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "verdict": "LEGACY_HIDDEN",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull. | Page Bank/Bao-hiem replaced by embedded bank-dashboard (assets/site-navigation.js embedBank, 05/11 and 26/11/2026); native blocks only visible with ?cu=1. Real gap kept as P3; refresh only if the legacy page is revived.",
    "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
    "by": "triage-agent finance",
    "at": "2026-12-09"
@@ -16,8 +16,8 @@
     "file": "data/bank-wi-data.js",
     "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding."
    },
-   "verdict": "CONFIRMED",
-   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "verdict": "LEGACY_HIDDEN",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull. | Page Bank/Bao-hiem replaced by embedded bank-dashboard (assets/site-navigation.js embedBank, 05/11 and 26/11/2026); native blocks only visible with ?cu=1. Real gap kept as P3; refresh only if the legacy page is revived.",
    "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
    "by": "triage-agent finance",
    "at": "2026-12-09"
@@ -27,8 +27,8 @@
     "file": "data/bank-wi-data.js",
     "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality."
    },
-   "verdict": "CONFIRMED",
-   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "verdict": "LEGACY_HIDDEN",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull. | Page Bank/Bao-hiem replaced by embedded bank-dashboard (assets/site-navigation.js embedBank, 05/11 and 26/11/2026); native blocks only visible with ?cu=1. Real gap kept as P3; refresh only if the legacy page is revived.",
    "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
    "by": "triage-agent finance",
    "at": "2026-12-09"
@@ -38,8 +38,8 @@
     "file": "data/bank-wi-data.js",
     "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.other-funding."
    },
-   "verdict": "CONFIRMED",
-   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "verdict": "LEGACY_HIDDEN",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull. | Page Bank/Bao-hiem replaced by embedded bank-dashboard (assets/site-navigation.js embedBank, 05/11 and 26/11/2026); native blocks only visible with ?cu=1. Real gap kept as P3; refresh only if the legacy page is revived.",
    "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
    "by": "triage-agent finance",
    "at": "2026-12-09"
@@ -69,8 +69,8 @@
     "file": "data/bank-wi-data.js",
     "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.valuation.data.sector_daily"
    },
-   "verdict": "CONFIRMED",
-   "reason": "Sector P/B-P/E daily chart ends 2026-10-08 while the per-bank snapshot price_date is 2026-12-01 (Bank/app/bank-wi.js prints the last sector date in the insight text). Raw data/raw/wi/sector_ratio_daily_107.json was not re-pulled after 10-08.",
+   "verdict": "LEGACY_HIDDEN",
+   "reason": "Sector P/B-P/E daily chart ends 2026-10-08 while the per-bank snapshot price_date is 2026-12-01 (Bank/app/bank-wi.js prints the last sector date in the insight text). Raw data/raw/wi/sector_ratio_daily_107.json was not re-pulled after 10-08. | Page Bank/Bao-hiem replaced by embedded bank-dashboard (assets/site-navigation.js embedBank, 05/11 and 26/11/2026); native blocks only visible with ?cu=1. Real gap kept as P3; refresh only if the legacy page is revived.",
    "next_action": "Re-pull Wi sector_ratio_daily sector_id=107 to data/raw/wi/sector_ratio_daily_107.json and rebuild with scripts/build_bank_wi.py. Page Bank/index.html (P/B-P/E ngành chart).",
    "by": "triage-agent finance",
    "at": "2026-12-09"
@@ -80,8 +80,8 @@
     "file": "data/bank-wi-data.js",
     "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.sessions"
    },
-   "verdict": "CONFIRMED",
-   "reason": "HNX primary-auction sessions end 2026-10-21 (weekly Wednesdays 28/10-02/12 absent) while yield curves run to 2026-12-02; raw gbond_primary_auctions.json not refreshed (or auctions not pulled).",
+   "verdict": "LEGACY_HIDDEN",
+   "reason": "HNX primary-auction sessions end 2026-10-21 (weekly Wednesdays 28/10-02/12 absent) while yield curves run to 2026-12-02; raw gbond_primary_auctions.json not refreshed (or auctions not pulled). | Page Bank/Bao-hiem replaced by embedded bank-dashboard (assets/site-navigation.js embedBank, 05/11 and 26/11/2026); native blocks only visible with ?cu=1. Real gap kept as P3; refresh only if the legacy page is revived.",
    "next_action": "Re-pull Wi gbond primary auctions into data/raw/wi/gbond_primary_auctions.json then build_bank_wi.py; if HNX held none, add a note. Page Bank/index.html (bonds-macro).",
    "by": "triage-agent finance",
    "at": "2026-12-09"

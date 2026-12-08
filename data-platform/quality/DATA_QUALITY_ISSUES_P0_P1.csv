@@ -45,390 +45,203 @@ DQ-00043,P1,data/agri-data.json,data/agri-data.json#$.fin.data.CAP.st_debt,stale
 DQ-00044,P1,data/agri-data.json,data/agri-data.json#$.fin.data.CAP.st_invest,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
 DQ-00045,P1,data/agri-data.json,data/agri-data.json#$.fin.data.CAP.tax,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
 DQ-00046,P1,data/agri-data.json,data/agri-data.json#$.fin.data.CAP.total_assets,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00047,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.g1_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00048,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.g2_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00049,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.g2_share_of_classified,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00050,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.g3_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00051,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.g4_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00052,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.g5_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00053,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.npl_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00054,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.npl_share_of_classified,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00055,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.provision_expense_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00056,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality.data.sector_quarters.vamc_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00057,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00058,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00059,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00060,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00061,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00062,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00063,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00064,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.ACB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00065,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00066,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00067,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00068,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00069,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00070,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00071,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00072,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.BID.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00073,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00074,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00075,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00076,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00077,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00078,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00079,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00080,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.CTG.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00081,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00082,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00083,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00084,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00085,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00086,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00087,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00088,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.HDB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00089,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00090,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00091,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00092,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00093,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00094,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00095,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00096,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.MBB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00097,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00098,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00099,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00100,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00101,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00102,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00103,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00104,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.SHB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00105,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00106,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00107,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00108,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00109,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00110,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00111,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00112,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TCB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00113,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00114,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00115,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00116,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00117,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00118,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00119,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00120,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.TPB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00121,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00122,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00123,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00124,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00125,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00126,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00127,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00128,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VCB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00129,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00130,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00131,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00132,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00133,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00134,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00135,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00136,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VIB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00137,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00138,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00139,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00140,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00141,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00142,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00143,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00144,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.core11_ttm_series.VPB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00145,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00146,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00147,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00148,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].credit_growth_yoy,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00149,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].customer_funding_growth_yoy,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00150,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00151,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].ldr,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00152,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00153,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00154,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00155,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].roa,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00156,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].roe,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00157,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_quarterly[sector_id=107].yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00158,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].casa_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00159,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].cir,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00160,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00161,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].group2_loan_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00162,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].ldr,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00163,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00164,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].npl_coverage_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00165,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].npl_ratio,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00166,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].roa,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00167,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].roe,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00168,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios.data.sector_ttm[sector_id=107].yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00169,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.sessions.award_ratio,stale,last period week of 2026-10-19 is 44 days old (> 21 for weekly data),
-DQ-00170,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.sessions.bid,stale,last period week of 2026-10-19 is 44 days old (> 21 for weekly data),
-DQ-00171,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.sessions.offered,stale,last period week of 2026-10-19 is 44 days old (> 21 for weekly data),
-DQ-00172,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.sessions.won,stale,last period week of 2026-10-19 is 44 days old (> 21 for weekly data),
-DQ-00173,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.other-funding.data.sector_quarters.kbnn_deposits_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00174,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.other-funding.data.sector_quarters.valuable_papers_bn,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00175,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.valuation.data.sector_daily.c1,stale,last period 2026-10-08 is 61 days old (> 10 for daily data),
-DQ-00176,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.valuation.data.sector_daily.c2,stale,last period 2026-10-08 is 61 days old (> 10 for daily data),
-DQ-00177,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.valuation.data.sector_daily.c3,stale,last period 2026-10-08 is 61 days old (> 10 for daily data),
-DQ-00178,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.ACB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00179,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.ACB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00180,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.ACB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00181,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.BID.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00182,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.BID.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00183,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.BID.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00184,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.CTG.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00185,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.CTG.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00186,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.CTG.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00187,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.HDB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00188,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.HDB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00189,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.HDB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00190,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.MBB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00191,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.MBB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00192,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.MBB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00193,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.SHB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00194,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.SHB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00195,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.SHB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00196,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.TCB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00197,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.TCB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00198,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.TCB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00199,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.TPB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00200,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.TPB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00201,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.TPB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00202,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VCB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00203,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VCB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00204,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VCB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00205,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VIB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00206,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VIB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00207,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VIB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00208,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VPB.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00209,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VPB.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00210,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.core11.VPB.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00211,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.sector_ttm.cof,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00212,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.sector_ttm.nim,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00213,P1,data/bank-wi-data.js,data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding.data.sector_ttm.yea,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00214,P1,data/company-comparison.json,data/company-comparison.json#$.companies[NTL].history.gross_profit,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00215,P1,data/company-comparison.json,data/company-comparison.json#$.companies[NTL].history.net_income,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00216,P1,data/company-comparison.json,data/company-comparison.json#$.companies[NTL].history.revenue,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00217,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].gross_margin,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00218,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].gross_profit,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00219,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].net_income,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00220,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].net_margin,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00221,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].revenue,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00222,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00223,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00224,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00225,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00226,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00227,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00228,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00229,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00230,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00231,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00232,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00233,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00234,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00235,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00236,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00237,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
-DQ-00238,P1,data/daily-data.js,data/daily-data.js#$SECTOR_DAILY.sources.vn_power_daily.records.solar,stale,last period 2024-06-03 is 918 days old (> 10 for daily data),
-DQ-00239,P1,data/fertilizer-data.json,data/fertilizer-data.json#$.series.urea_zce_daily.records.value,stale,last period 2026-11-24 is 14 days old (> 10 for daily data),
-DQ-00240,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=consumption|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00241,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=refinery_domestic_sales|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00242,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=refinery_output|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00243,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=supply_traders|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00244,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=stores|entity=OIL|metric=stores_direct|product=all|unit=cửa hàng|scope=Trực thuộc].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
-DQ-00245,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=OIL|metric=market_share|product=all|unit=%|scope=Chưa xác định].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00246,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=OIL|metric=sales_total|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
-DQ-00247,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_domestic|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
-DQ-00248,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_international|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2023 is 1073 days old (> 550 for annual data),
-DQ-00249,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_reexport_transit|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2022 is 1438 days old (> 550 for annual data),
-DQ-00250,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_retail|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2022 is 1438 days old (> 550 for annual data),
-DQ-00251,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_total|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
-DQ-00252,P1,data/hydro-monitor.js,data/hydro-monitor.js#$HYDRO_MONITOR.avg_price.drl-dray-hlinh-2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00253,P1,data/hydro-monitor.js,data/hydro-monitor.js#$HYDRO_MONITOR.revenue.drl-dray-hlinh-2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00254,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c4,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00255,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c4,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00256,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c5,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00257,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c5,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00258,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c6,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00259,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c6,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00260,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c7,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00261,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c7,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00262,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c8,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00263,P1,data/insurance-public-data.json,data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c8,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00264,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c4,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00265,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c4,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00266,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c5,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00267,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c5,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00268,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c6,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00269,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c6,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00270,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c7,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00271,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c7,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00272,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c8,missing_periods_gt20pct,4/16 expected periods missing (25%); longest gap 4,"2024Q1, 2024Q2, 2024Q3, 2024Q4"
-DQ-00273,P1,data/insurance-wi-data.json,data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH.records.c8,stale,last period 2025Q4 is 342 days old (> 150 for quarterly data),
-DQ-00274,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=KBC|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 5].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00275,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=KBC|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 5].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00276,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=LHG|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 4|n=Người mua trả tiền trước ngắn hạn].g,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00277,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=LHG|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 4|n=Người mua trả tiền trước ngắn hạn].v,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00278,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 5].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00279,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 5].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00280,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện ngắn hạn].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00281,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện ngắn hạn].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00282,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Người mua trả tiền trước ngắn hạn].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00283,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Người mua trả tiền trước ngắn hạn].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00284,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=SIP|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện dài hạn].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00285,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=SIP|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện dài hạn].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00286,P1,data/material-prices.json,data/material-prices.json#$.brand_monthly.products.cb240.series.vjs.values,stale,last period 2026-07 is 130 days old (> 75 for monthly data),
-DQ-00287,P1,data/material-prices.json,data/material-prices.json#$.brand_monthly.products.d10.series.vjs.values,stale,last period 2026-07 is 130 days old (> 75 for monthly data),
-DQ-00288,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_crude,missing_periods_gt20pct,38/95 expected periods missing (40%); longest gap 38,"2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07"
-DQ-00289,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_crude_q,missing_periods_gt20pct,38/95 expected periods missing (40%); longest gap 38,"2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07"
-DQ-00290,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_fuel,missing_periods_gt20pct,38/95 expected periods missing (40%); longest gap 38,"2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07"
-DQ-00291,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.nso.series.crude_output,missing_periods_gt20pct,7/16 expected periods missing (44%); longest gap 7,"2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05"
-DQ-00292,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.nso.series.gas_output,missing_periods_gt20pct,7/16 expected periods missing (44%); longest gap 7,"2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05"
-DQ-00293,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.nso.series.lpg_output,missing_periods_gt20pct,7/16 expected periods missing (44%); longest gap 7,"2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05"
-DQ-00294,P1,data/port-corridors.js,data/port-corridors.js#$PORT_CORRIDORS.clusters.hcm.throughput[id=cat_lai|ptype=Y|scope=Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)].teu,stale,last period 2023 is 1073 days old (> 550 for annual data),
-DQ-00295,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00296,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00297,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00298,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00299,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00300,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00301,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00302,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00303,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00304,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00305,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.wci.weeks.composite,missing_periods_gt20pct,6/16 expected periods missing (38%); longest gap 6,"week of 2026-08-24, week of 2026-08-31, week of 2026-09-07, week of 2026-09-14, week of 2026-09-21, week of 2026-09-28"
-DQ-00306,P1,data/port/corridors/hcm.json,data/port/corridors/hcm.json#$.throughput[id=cat_lai|ptype=Y|scope=Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)].teu,stale,last period 2023 is 1073 days old (> 550 for annual data),
-DQ-00307,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].absorption_pct",missing_periods_gt20pct,3/9 expected periods missing (33%); longest gap 2,"2019Q4, 2020Q1, 2021Q1"
-DQ-00308,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].absorption_pct",stale,last period 2021Q2 is 1987 days old (> 150 for quarterly data),
-DQ-00309,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].new_supply",missing_periods_gt20pct,5/15 expected periods missing (33%); longest gap 2,"2019Q4, 2020Q1, 2020Q4, 2021Q1, 2021Q4"
-DQ-00310,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].new_supply",stale,last period 2022Q3 is 1530 days old (> 150 for quarterly data),
-DQ-00311,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].price",stale,last period 2022Q3 is 1530 days old (> 150 for quarterly data),
-DQ-00312,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].sold",missing_periods_gt20pct,7/15 expected periods missing (47%); longest gap 2,"2019Q2, 2019Q4, 2020Q1, 2020Q4, 2021Q1, 2021Q4"
-DQ-00313,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].sold",stale,last period 2022Q3 is 1530 days old (> 150 for quarterly data),
-DQ-00314,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].absorption_pct",missing_periods_gt20pct,3/12 expected periods missing (25%); longest gap 2,"2023Q4, 2024Q2, 2024Q3"
-DQ-00315,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].absorption_pct",stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00316,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].new_supply",missing_periods_gt20pct,6/14 expected periods missing (43%); longest gap 3,"2023Q2, 2023Q4, 2024Q2, 2024Q3, 2024Q4, 2025Q3"
-DQ-00317,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].new_supply",stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00318,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].price",stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00319,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].sold",missing_periods_gt20pct,5/11 expected periods missing (45%); longest gap 3,"2023Q4, 2024Q2, 2024Q4, 2025Q1, 2025Q2"
-DQ-00320,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].sold",stale,last period 2025Q3 is 434 days old (> 150 for quarterly data),
-DQ-00321,P1,data/rubber-data.json,data/rubber-data.json#$.demand.series.my_production.records.value,missing_periods_gt20pct,4/19 expected periods missing (21%); longest gap 4,"2025-10, 2025-11, 2025-12, 2026-01"
-DQ-00322,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_kcb_ha,missing_periods_gt20pct,2/6 expected periods missing (33%); longest gap 2,"2022, 2023"
-DQ-00323,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_kcb_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00324,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_tapping_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00325,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_total_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00326,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.asp_mvnd_per_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00327,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.latex_cogs_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00328,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.latex_revenue_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00329,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.sold_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00330,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.tapped_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00331,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.yield_t_per_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00332,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.GVR.annual.purchased_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00333,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.GVR.annual.yield_t_per_ha,stale,last period 2021 is 1803 days old (> 550 for annual data),
-DQ-00334,P1,data/rubber/demand.json,data/rubber/demand.json#$.series.my_production.records.value,missing_periods_gt20pct,4/19 expected periods missing (21%); longest gap 4,"2025-10, 2025-11, 2025-12, 2026-01"
-DQ-00335,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_kcb_ha,missing_periods_gt20pct,2/6 expected periods missing (33%); longest gap 2,"2022, 2023"
-DQ-00336,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_kcb_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00337,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_tapping_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00338,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_total_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00339,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.asp_mvnd_per_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00340,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.latex_cogs_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00341,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.latex_revenue_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00342,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.sold_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00343,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.tapped_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00344,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.yield_t_per_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00345,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.GVR.annual.purchased_t,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00346,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.GVR.annual.yield_t_per_ha,stale,last period 2021 is 1803 days old (> 550 for annual data),
-DQ-00347,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TC17].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
-DQ-00348,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TC2].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
-DQ-00349,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TC5].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
-DQ-00350,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TD3C].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
-DQ-00351,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TD7].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
-DQ-00352,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00353,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00354,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00355,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00356,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00357,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00358,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00359,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00360,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00361,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
-DQ-00362,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c1,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00363,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00364,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c3,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00365,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c4,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00366,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c1,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00367,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00368,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c3,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00369,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c4,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
-DQ-00370,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_p.v,missing_periods_gt20pct,3/7 expected periods missing (43%); longest gap 3,"2025Q3, 2025Q4, 2026Q1"
-DQ-00371,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_p.v,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00372,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_u.v,missing_periods_gt20pct,3/7 expected periods missing (43%); longest gap 3,"2025Q3, 2025Q4, 2026Q1"
-DQ-00373,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_u.v,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
-DQ-00374,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.dom.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
-DQ-00375,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.dom.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00376,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.exp.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
-DQ-00377,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.exp.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00378,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.prod.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
-DQ-00379,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.prod.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00380,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v,missing_periods_gt20pct,35/74 expected periods missing (47%); longest gap 11,"2020-03, 2020-04, 2020-05, 2020-06, 2020-07, 2020-08"
-DQ-00381,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v,stale,last period 2026-03 is 252 days old (> 75 for monthly data),
-DQ-00382,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
-DQ-00383,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
-DQ-00384,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.billet_usd.pts.c1,stale,last period 2026-04 is 222 days old (> 75 for monthly data),
-DQ-00385,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.cb300_vjs.pts.c1,stale,last period 2026-07 is 130 days old (> 75 for monthly data),
-DQ-00386,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.coking_usd.pts.c1,stale,last period 2026-04 is 222 days old (> 75 for monthly data),
-DQ-00387,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_usd.pts.c1,stale,last period 2025-11 is 373 days old (> 75 for monthly data),
-DQ-00388,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts.c1,missing_periods_gt20pct,8/16 expected periods missing (50%); longest gap 8,"2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2025-10"
-DQ-00389,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts.c1,stale,last period 2026-04 is 222 days old (> 75 for monthly data),
-DQ-00390,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.admin,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00391,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.assoc,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00392,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.cash,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00393,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.cip,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00394,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.cogs,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00395,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.doubtful,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00396,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.equity,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00397,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.fin_exp,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00398,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.fin_income,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00399,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.gross,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00400,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.interest,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00401,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.inventory,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00402,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.liabilities,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00403,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.lt_debt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00404,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.nci,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00405,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.npat,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00406,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.npat_parent,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00407,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.op_profit,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00408,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.other,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00409,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.payables,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00410,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.pbt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00411,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.ppe_accdep,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00412,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.ppe_gross,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00413,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.ppe_net,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00414,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.receivables,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00415,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.receivables_lt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00416,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.revenue,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00417,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.selling,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00418,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.st_debt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00419,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.st_invest,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00420,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.tax,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00421,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.total_assets,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
-DQ-00422,P1,data/textile-inputs.js,data/textile-inputs.js#$TEXTILE_INPUTS.textile_average_worker_income.series[TNG · CTCP Đầu tư và Thương mại TNG].records.value,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00423,P1,data/textile/inputs.json,data/textile/inputs.json#$.textile_average_worker_income.series[TNG · CTCP Đầu tư và Thương mại TNG].records.value,stale,last period 2024 is 707 days old (> 550 for annual data),
-DQ-00424,P1,data/valuation-daily/agri.json,data/valuation-daily/agri.json#$.tickers.LTG.pb,stale,last period 2024-09-27 is 802 days old (> 10 for daily data),
-DQ-00425,P1,data/valuation-daily/agri.json,data/valuation-daily/agri.json#$.tickers.LTG.pe,stale,last period 2024-09-27 is 802 days old (> 10 for daily data),
-DQ-00426,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pb,missing_periods_gt20pct,766/1880 expected periods missing (41%); longest gap 182,"2019-04-29, 2019-04-30, 2019-05-01, 2019-09-02, 2020-01-01, 2020-01-23"
-DQ-00427,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pb,stale,last period 2026-06-29 is 162 days old (> 10 for daily data),
-DQ-00428,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pe,missing_periods_gt20pct,1137/1880 expected periods missing (60%); longest gap 183,"2019-04-29, 2019-04-30, 2019-05-01, 2019-07-01, 2019-07-02, 2019-07-03"
-DQ-00429,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pe,stale,last period 2026-06-29 is 162 days old (> 10 for daily data),
-DQ-00430,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c1,missing_periods_gt20pct,212/377 expected periods missing (56%); longest gap 36,"week of 2019-06-24, week of 2019-07-01, week of 2019-07-08, week of 2019-07-15, week of 2019-07-22, week of 2019-07-29"
-DQ-00431,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c1,stale,last period week of 2026-06-29 is 156 days old (> 21 for weekly data),
-DQ-00432,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c2,missing_periods_gt20pct,138/377 expected periods missing (37%); longest gap 36,"week of 2020-07-06, week of 2021-07-05, week of 2021-07-12, week of 2022-01-31, week of 2022-07-04, week of 2022-07-11"
-DQ-00433,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c2,stale,last period week of 2026-06-29 is 156 days old (> 21 for weekly data),
+DQ-00047,P1,data/company-comparison.json,data/company-comparison.json#$.companies[NTL].history.gross_profit,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00048,P1,data/company-comparison.json,data/company-comparison.json#$.companies[NTL].history.net_income,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00049,P1,data/company-comparison.json,data/company-comparison.json#$.companies[NTL].history.revenue,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00050,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].gross_margin,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00051,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].gross_profit,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00052,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].net_income,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00053,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].net_margin,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00054,P1,data/company-quarterly.json,data/company-quarterly.json#$.companies[NTL].revenue,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00055,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00056,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00057,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00058,P1,data/company-valuation.json,data/company-valuation.json#$.history.SMC.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00059,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00060,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00061,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00062,P1,data/company-valuation.json,data/company-valuation.json#$.history.TLH.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00063,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00064,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00065,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00066,P1,data/company-valuation.json,data/company-valuation.json#$.history.TVN.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00067,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c1,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00068,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c2,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00069,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c3,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00070,P1,data/company-valuation.json,data/company-valuation.json#$.history.VGS.c4,missing_periods_gt20pct,5/24 expected periods missing (21%); longest gap 4,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-12-02"
+DQ-00071,P1,data/daily-data.js,data/daily-data.js#$SECTOR_DAILY.sources.vn_power_daily.records.solar,stale,last period 2024-06-03 is 918 days old (> 10 for daily data),
+DQ-00072,P1,data/fertilizer-data.json,data/fertilizer-data.json#$.series.urea_zce_daily.records.value,stale,last period 2026-11-24 is 14 days old (> 10 for daily data),
+DQ-00073,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=consumption|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00074,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=refinery_domestic_sales|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00075,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=refinery_output|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00076,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=market|entity=Việt Nam|metric=supply_traders|product=all|unit=triệu m³/tấn|scope=Cả nước].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00077,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=stores|entity=OIL|metric=stores_direct|product=all|unit=cửa hàng|scope=Trực thuộc].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
+DQ-00078,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=OIL|metric=market_share|product=all|unit=%|scope=Chưa xác định].chart,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00079,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=OIL|metric=sales_total|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
+DQ-00080,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_domestic|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
+DQ-00081,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_international|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2023 is 1073 days old (> 550 for annual data),
+DQ-00082,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_reexport_transit|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2022 is 1438 days old (> 550 for annual data),
+DQ-00083,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_retail|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2022 is 1438 days old (> 550 for annual data),
+DQ-00084,P1,data/fuel/normalized.csv,data/fuel/normalized.csv#$[group=volumes|entity=PLX|metric=sales_total|product=all|unit=m³/tấn|scope=Chưa xác định].chart,stale,last period 2020 is 2168 days old (> 550 for annual data),
+DQ-00085,P1,data/hydro-monitor.js,data/hydro-monitor.js#$HYDRO_MONITOR.avg_price.drl-dray-hlinh-2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00086,P1,data/hydro-monitor.js,data/hydro-monitor.js#$HYDRO_MONITOR.revenue.drl-dray-hlinh-2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00087,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=KBC|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 5].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00088,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=KBC|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 5].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00089,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=LHG|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 4|n=Người mua trả tiền trước ngắn hạn].g,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00090,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=LHG|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 4|n=Người mua trả tiền trước ngắn hạn].v,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00091,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 5].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00092,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 5].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00093,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện ngắn hạn].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00094,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện ngắn hạn].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00095,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Người mua trả tiền trước ngắn hạn].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00096,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=NTC|ptype=quý|scope=riêng|unit=tỷ đồng|page=Trang PDF 7|n=Người mua trả tiền trước ngắn hạn].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00097,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=SIP|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện dài hạn].g,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00098,P1,data/kcn/segments.json,data/kcn/segments.json#$.balances[t=SIP|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chưa thực hiện dài hạn].v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00099,P1,data/material-prices.json,data/material-prices.json#$.brand_monthly.products.cb240.series.vjs.values,stale,last period 2026-07 is 130 days old (> 75 for monthly data),
+DQ-00100,P1,data/material-prices.json,data/material-prices.json#$.brand_monthly.products.d10.series.vjs.values,stale,last period 2026-07 is 130 days old (> 75 for monthly data),
+DQ-00101,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_crude,missing_periods_gt20pct,38/95 expected periods missing (40%); longest gap 38,"2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07"
+DQ-00102,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_crude_q,missing_periods_gt20pct,38/95 expected periods missing (40%); longest gap 38,"2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07"
+DQ-00103,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_fuel,missing_periods_gt20pct,38/95 expected periods missing (40%); longest gap 38,"2022-02, 2022-03, 2022-04, 2022-05, 2022-06, 2022-07"
+DQ-00104,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.nso.series.crude_output,missing_periods_gt20pct,7/16 expected periods missing (44%); longest gap 7,"2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05"
+DQ-00105,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.nso.series.gas_output,missing_periods_gt20pct,7/16 expected periods missing (44%); longest gap 7,"2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05"
+DQ-00106,P1,data/oil-public-data.js,data/oil-public-data.js#$OIL_PUBLIC.nso.series.lpg_output,missing_periods_gt20pct,7/16 expected periods missing (44%); longest gap 7,"2025-12, 2026-01, 2026-02, 2026-03, 2026-04, 2026-05"
+DQ-00107,P1,data/port-corridors.js,data/port-corridors.js#$PORT_CORRIDORS.clusters.hcm.throughput[id=cat_lai|ptype=Y|scope=Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)].teu,stale,last period 2023 is 1073 days old (> 550 for annual data),
+DQ-00108,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00109,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00110,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00111,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00112,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.changes.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00113,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00114,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00115,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00116,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00117,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.fbx.days.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00118,P1,data/port-public-data.json,data/port-public-data.json#$.blocks.wci.weeks.composite,missing_periods_gt20pct,6/16 expected periods missing (38%); longest gap 6,"week of 2026-08-24, week of 2026-08-31, week of 2026-09-07, week of 2026-09-14, week of 2026-09-21, week of 2026-09-28"
+DQ-00119,P1,data/port/corridors/hcm.json,data/port/corridors/hcm.json#$.throughput[id=cat_lai|ptype=Y|scope=Hàng XNK qua Tân Cảng - Cát Lái (số SNP cung cấp cho báo)].teu,stale,last period 2023 is 1073 days old (> 550 for annual data),
+DQ-00120,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].absorption_pct",missing_periods_gt20pct,3/9 expected periods missing (33%); longest gap 2,"2019Q4, 2020Q1, 2021Q1"
+DQ-00121,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].absorption_pct",stale,last period 2021Q2 is 1987 days old (> 150 for quarterly data),
+DQ-00122,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].new_supply",missing_periods_gt20pct,5/15 expected periods missing (33%); longest gap 2,"2019Q4, 2020Q1, 2020Q4, 2021Q1, 2021Q4"
+DQ-00123,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].new_supply",stale,last period 2022Q3 is 1530 days old (> 150 for quarterly data),
+DQ-00124,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].price",stale,last period 2022Q3 is 1530 days old (> 150 for quarterly data),
+DQ-00125,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].sold",missing_periods_gt20pct,7/15 expected periods missing (47%); longest gap 2,"2019Q2, 2019Q4, 2020Q1, 2020Q4, 2021Q1, 2021Q4"
+DQ-00126,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2 (NFA, excl. VAT)].sold",stale,last period 2022Q3 is 1530 days old (> 150 for quarterly data),
+DQ-00127,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].absorption_pct",missing_periods_gt20pct,3/12 expected periods missing (25%); longest gap 2,"2023Q4, 2024Q2, 2024Q3"
+DQ-00128,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].absorption_pct",stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00129,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].new_supply",missing_periods_gt20pct,6/14 expected periods missing (43%); longest gap 3,"2023Q2, 2023Q4, 2024Q2, 2024Q3, 2024Q4, 2025Q3"
+DQ-00130,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].new_supply",stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00131,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].price",stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00132,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].sold",missing_periods_gt20pct,5/11 expected periods missing (45%); longest gap 3,"2023Q4, 2024Q2, 2024Q4, 2025Q1, 2025Q2"
+DQ-00133,P1,data/realestate-market/hcm_series.json,"data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)].sold",stale,last period 2025Q3 is 434 days old (> 150 for quarterly data),
+DQ-00134,P1,data/rubber-data.json,data/rubber-data.json#$.demand.series.my_production.records.value,missing_periods_gt20pct,4/19 expected periods missing (21%); longest gap 4,"2025-10, 2025-11, 2025-12, 2026-01"
+DQ-00135,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_kcb_ha,missing_periods_gt20pct,2/6 expected periods missing (33%); longest gap 2,"2022, 2023"
+DQ-00136,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_kcb_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00137,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_tapping_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00138,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.area_total_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00139,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.asp_mvnd_per_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00140,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.latex_cogs_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00141,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.latex_revenue_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00142,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.sold_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00143,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.tapped_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00144,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.DRI.annual.yield_t_per_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00145,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.GVR.annual.purchased_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00146,P1,data/rubber-data.json,data/rubber-data.json#$.ops.companies.GVR.annual.yield_t_per_ha,stale,last period 2021 is 1803 days old (> 550 for annual data),
+DQ-00147,P1,data/rubber/demand.json,data/rubber/demand.json#$.series.my_production.records.value,missing_periods_gt20pct,4/19 expected periods missing (21%); longest gap 4,"2025-10, 2025-11, 2025-12, 2026-01"
+DQ-00148,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_kcb_ha,missing_periods_gt20pct,2/6 expected periods missing (33%); longest gap 2,"2022, 2023"
+DQ-00149,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_kcb_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00150,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_tapping_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00151,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.area_total_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00152,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.asp_mvnd_per_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00153,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.latex_cogs_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00154,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.latex_revenue_bvnd,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00155,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.sold_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00156,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.tapped_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00157,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.DRI.annual.yield_t_per_ha,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00158,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.GVR.annual.purchased_t,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00159,P1,data/rubber/ops.json,data/rubber/ops.json#$.companies.GVR.annual.yield_t_per_ha,stale,last period 2021 is 1803 days old (> 550 for annual data),
+DQ-00160,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TC17].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
+DQ-00161,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TC2].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
+DQ-00162,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TC5].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
+DQ-00163,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TD3C].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
+DQ-00164,P1,data/shipping-daily-public-data.json,data/shipping-daily-public-data.json#$.tce.routes[TD7].records.c1,missing_periods_gt20pct,2/9 expected periods missing (22%); longest gap 2,"week of 2026-10-05, week of 2026-10-12"
+DQ-00165,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00166,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00167,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00168,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00169,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.changes.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00170,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00171,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX01,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00172,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX03,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00173,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX11,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00174,P1,data/shipping-public-data.json,data/shipping-public-data.json#$.blocks.fbx.days.FBX13,missing_periods_gt20pct,10/30 expected periods missing (33%); longest gap 8,"2026-11-23, 2026-11-24, 2026-11-25, 2026-11-26, 2026-11-27, 2026-11-28"
+DQ-00175,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c1,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00176,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00177,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c3,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00178,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.fhs.c4,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00179,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c1,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00180,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c2,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00181,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c3,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00182,P1,data/steel/hrc/hrc-monitor.js,data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium.hpg.c4,stale,last period 2026-08 is 99 days old (> 75 for monthly data),
+DQ-00183,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_p.v,missing_periods_gt20pct,3/7 expected periods missing (43%); longest gap 3,"2025Q3, 2025Q4, 2026Q1"
+DQ-00184,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_p.v,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00185,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_u.v,missing_periods_gt20pct,3/7 expected periods missing (43%); longest gap 3,"2025Q3, 2025Q4, 2026Q1"
+DQ-00186,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.house.ong_u.v,stale,last period 2026Q2 is 161 days old (> 150 for quarterly data),
+DQ-00187,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.dom.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
+DQ-00188,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.dom.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00189,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.exp.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
+DQ-00190,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.exp.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00191,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.prod.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
+DQ-00192,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.prod.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00193,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v,missing_periods_gt20pct,35/74 expected periods missing (47%); longest gap 11,"2020-03, 2020-04, 2020-05, 2020-06, 2020-07, 2020-08"
+DQ-00194,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v,stale,last period 2026-03 is 252 days old (> 75 for monthly data),
+DQ-00195,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.quarter.v,missing_periods_gt20pct,3/10 expected periods missing (30%); longest gap 2,"2024Q1, 2024Q2, 2025Q4"
+DQ-00196,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.quarter.v,stale,last period 2026Q1 is 252 days old (> 150 for quarterly data),
+DQ-00197,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.billet_usd.pts.c1,stale,last period 2026-04 is 222 days old (> 75 for monthly data),
+DQ-00198,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.cb300_vjs.pts.c1,stale,last period 2026-07 is 130 days old (> 75 for monthly data),
+DQ-00199,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.coking_usd.pts.c1,stale,last period 2026-04 is 222 days old (> 75 for monthly data),
+DQ-00200,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_usd.pts.c1,stale,last period 2025-11 is 373 days old (> 75 for monthly data),
+DQ-00201,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts.c1,missing_periods_gt20pct,8/16 expected periods missing (50%); longest gap 8,"2025-05, 2025-06, 2025-07, 2025-08, 2025-09, 2025-10"
+DQ-00202,P1,data/steel/rebar/rebar-monitor.js,data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts.c1,stale,last period 2026-04 is 222 days old (> 75 for monthly data),
+DQ-00203,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.admin,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00204,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.assoc,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00205,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.cash,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00206,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.cip,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00207,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.cogs,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00208,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.doubtful,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00209,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.equity,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00210,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.fin_exp,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00211,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.fin_income,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00212,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.gross,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00213,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.interest,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00214,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.inventory,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00215,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.liabilities,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00216,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.lt_debt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00217,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.nci,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00218,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.npat,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00219,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.npat_parent,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00220,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.op_profit,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00221,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.other,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00222,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.payables,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00223,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.pbt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00224,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.ppe_accdep,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00225,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.ppe_gross,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00226,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.ppe_net,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00227,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.receivables,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00228,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.receivables_lt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00229,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.revenue,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00230,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.selling,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00231,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.st_debt,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00232,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.st_invest,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00233,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.tax,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00234,P1,data/telecom-financials.json,data/telecom-financials.json#$.data.MFS.total_assets,stale,last period 2019Q1 is 2809 days old (> 150 for quarterly data),
+DQ-00235,P1,data/textile-inputs.js,data/textile-inputs.js#$TEXTILE_INPUTS.textile_average_worker_income.series[TNG · CTCP Đầu tư và Thương mại TNG].records.value,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00236,P1,data/textile/inputs.json,data/textile/inputs.json#$.textile_average_worker_income.series[TNG · CTCP Đầu tư và Thương mại TNG].records.value,stale,last period 2024 is 707 days old (> 550 for annual data),
+DQ-00237,P1,data/valuation-daily/agri.json,data/valuation-daily/agri.json#$.tickers.LTG.pb,stale,last period 2024-09-27 is 802 days old (> 10 for daily data),
+DQ-00238,P1,data/valuation-daily/agri.json,data/valuation-daily/agri.json#$.tickers.LTG.pe,stale,last period 2024-09-27 is 802 days old (> 10 for daily data),
+DQ-00239,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pb,missing_periods_gt20pct,766/1880 expected periods missing (41%); longest gap 182,"2019-04-29, 2019-04-30, 2019-05-01, 2019-09-02, 2020-01-01, 2020-01-23"
+DQ-00240,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pb,stale,last period 2026-06-29 is 162 days old (> 10 for daily data),
+DQ-00241,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pe,missing_periods_gt20pct,1137/1880 expected periods missing (60%); longest gap 183,"2019-04-29, 2019-04-30, 2019-05-01, 2019-07-01, 2019-07-02, 2019-07-03"
+DQ-00242,P1,data/valuation-daily/telecom.json,data/valuation-daily/telecom.json#$.tickers.MFS.pe,stale,last period 2026-06-29 is 162 days old (> 10 for daily data),
+DQ-00243,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c1,missing_periods_gt20pct,212/377 expected periods missing (56%); longest gap 36,"week of 2019-06-24, week of 2019-07-01, week of 2019-07-08, week of 2019-07-15, week of 2019-07-22, week of 2019-07-29"
+DQ-00244,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c1,stale,last period week of 2026-06-29 is 156 days old (> 21 for weekly data),
+DQ-00245,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c2,missing_periods_gt20pct,138/377 expected periods missing (37%); longest gap 36,"week of 2020-07-06, week of 2021-07-05, week of 2021-07-12, week of 2022-01-31, week of 2022-07-04, week of 2022-07-11"
+DQ-00246,P1,data/valuation-history.json,data/valuation-history.json#$.tickers.MFS.c2,stale,last period week of 2026-06-29 is 156 days old (> 21 for weekly data),
