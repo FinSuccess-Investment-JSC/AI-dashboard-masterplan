@@ -22,12 +22,15 @@
 <script src="app/sector-content.js?v=649051e35a0c" defer></script>
 <script src="app/sector-layout.js?v=851d26cc3f7c" defer></script>
 <script src="../data/agri-public-data.js?v=5bf1894bc95b" defer></script>
-<script src="../data/livestock-public-data.js?v=c60d4c91eabb" defer></script>
+<script src="../data/livestock-public-data.js?v=6cdac6815501" defer></script>
 <script src="app/sector-visuals.js?v=600d63e56c74" defer></script>
 <script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
-<script src="app/livestock-config.js?v=98dd49bc419e" defer></script>
+<script src="app/livestock-config.js?v=1b2cb9739ee1" defer></script>
 <script src="app/pkg-dashboard.js?v=825665c9ec7d" defer></script>
-<script src="app/hog-dashboard.js?v=ced955ae49c7" defer></script>
+<script src="app/hog-dashboard.js?v=ec6796d44a05" defer></script>
+<script src="app/livestock-picture-calc.js?v=3dd1d66740ac" defer></script>
+<script src="app/livestock-picture-feed.js?v=da6d3c0ad813" defer></script>
+<script src="app/livestock-picture-hog.js?v=a80519273c22" defer></script>
 <script src="app/livestock-chain.js?v=c3ade4bd76a6" defer></script>
 <link rel="stylesheet" href="app/livestock-chain.css?v=24ca15c1d872">
 <link rel="stylesheet" href="app/hog-dashboard.css?v=e2f851861d7e">
@@ -54,7 +57,7 @@
 <script src="app/research-layout.js?v=1fc6a24f5b9e" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=53be49980eb9" defer></script>
-<script src="../data/livestock-policy.js?v=d67459b80eeb" defer></script>
+<script src="../data/livestock-policy.js?v=967f1e948c97" defer></script>
 <script src="app/livestock-policy.js?v=21f65c60da23" defer></script>
 <link rel="stylesheet" href="app/livestock-policy.css?v=4768dc746c95">
 <script src="../data/livestock-news.js?v=cdda7eef0eb7" defer></script>
@@ -152,22 +155,10 @@
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-hog3"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-h2" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Ngô và khô đậu tương đang đi cùng chiều?</div>
-        <div class="chart-sub">USD/tấn · theo tháng, 10 năm · giá nguyên liệu tham chiếu</div>
+        <div class="chart-title">Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới</div>
+        <div class="chart-sub">USD/tấn, VND/kg hoặc chỉ số · theo tháng từ 2010 · World Bank Pink Sheet</div>
         <div id="chGrain"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-grain"></table></div></details>
-      </div>
-      <div class="card" data-block-id="cn-h3" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Tổng đàn heo đang tăng hay giảm?</div>
-        <div class="chart-sub">% so cùng kỳ · cuối tháng</div>
-        <div id="chHerdS"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-herds"></table></div></details>
-      </div>
-      <div class="card" data-block-id="cn-h4" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
-        <div class="chart-title">Sản lượng heo hơi xuất chuồng</div>
-        <div class="chart-sub">theo kỳ NSO công bố</div>
-        <div id="chPigOutS"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-pigouts"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-h6" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
         <div class="chart-title">Giá heo theo tỉnh: tăng ở diện rộng hay cục bộ?</div>
@@ -187,10 +178,22 @@
         <div id="chHogRef"></div>
       </div>
       <div class="card" data-block-id="cn-10" data-update-kind="periodic" data-cadence="weekly" data-refresh-status="snapshot">
-        <div class="chart-title">Giá heo hơi toàn quốc nhiều năm</div>
-        <div class="chart-sub">nghìn đ/kg · bình quân tháng</div>
+        <div class="chart-title">Giá heo hơi toàn quốc nhiều năm và mùa vụ</div>
+        <div class="chart-sub">nghìn đ/kg · bình quân tháng · WiData</div>
         <div id="chHog"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-hog"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h9" data-update-kind="periodic" data-cadence="daily" data-refresh-status="snapshot">
+        <div class="chart-title">Chênh lệch giá heo hơi giữa các miền</div>
+        <div class="chart-sub">nghìn đ/kg · theo ngày</div>
+        <div id="chSpread"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-h9"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-h10" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá heo hơi so với giá nguyên liệu thức ăn nhập khẩu</div>
+        <div class="chart-sub">chỉ số T1/2023 = 100 hoặc % so cùng kỳ · theo tháng</div>
+        <div id="chHogFeed"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-h10"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-21h" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Tổng đàn heo cuối kỳ so cùng kỳ</div>
@@ -226,11 +229,6 @@
         <div class="chart-sub">% lượng nhập khẩu HS 0203</div>
         <div id="chImpOrigin"></div>
       </div>
-      <div class="card" data-block-id="cn-42" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Mỗi loại dịch bệnh tác động đến ngành qua kênh nào?</div>
-        <div class="chart-sub">nguồn cung heo · giá heo hơi · chi phí nuôi · ai chịu, ai hưởng</div>
-        <div id="cnDisease"></div>
-      </div>
       <div class="card" data-block-id="cn-41" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Đợt dịch tả heo châu Phi 2025 đi vào tổng đàn và giá heo</div>
         <div class="chart-sub">% so cùng kỳ · theo tháng</div>
@@ -238,16 +236,10 @@
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-asf"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-f1" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Tổng đàn heo cuối kỳ so cùng kỳ</div>
-        <div class="chart-sub">% so cùng thời điểm năm trước · cầu thức ăn đi theo đàn</div>
+        <div class="chart-title">Sản lượng thức ăn và tổng đàn heo so cùng kỳ</div>
+        <div class="chart-sub">% so cùng kỳ · theo tháng · NSO</div>
         <div id="chHerdF"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-herdf"></table></div></details>
-      </div>
-      <div class="card" data-block-id="cn-f2" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Cám chiếm bao nhiêu trong chi phí nuôi một con heo?</div>
-        <div class="chart-sub">triệu đ/con · heo 10 → 100 kg</div>
-        <div id="chCostMix"></div>
-        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-costmix"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-d1" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Doanh thu và lợi nhuận theo quý</div>
@@ -262,16 +254,34 @@
         <div id="chCoMargin"></div>
       </div>
       <div class="card" data-block-id="cn-12" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
-        <div class="chart-title">Nhập khẩu ngô, đậu tương, thức ăn chăn nuôi</div>
-        <div class="chart-sub">triệu USD · theo tháng</div>
+        <div class="chart-title">Nhập khẩu ngô, đậu tương, lúa mì</div>
+        <div class="chart-sub">nghìn tấn hoặc triệu USD · theo tháng · Hải quan</div>
         <div id="chFeedImp"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-feedimp"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-11" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
         <div class="chart-title">Sản lượng thức ăn gia súc</div>
-        <div class="chart-sub">nghìn tấn · theo tháng · toàn ngành</div>
+        <div class="chart-sub">nghìn tấn · theo tháng · toàn ngành (NSO)</div>
         <div id="chFeed"></div>
         <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-feed"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f3" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Đơn giá nhập khẩu ngô, đậu tương, lúa mì</div>
+        <div class="chart-sub">USD/tấn hoặc VND/kg · trị giá ÷ lượng · Hải quan</div>
+        <div id="chFeedPx"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-f3"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f4" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Giá thế giới và đơn giá nhập về Việt Nam</div>
+        <div class="chart-sub">USD/tấn hoặc chỉ số · Pink Sheet so với Hải quan</div>
+        <div id="chFeedGap"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-f4"></table></div></details>
+      </div>
+      <div class="card" data-block-id="cn-f5" data-update-kind="periodic" data-cadence="monthly" data-refresh-status="snapshot">
+        <div class="chart-title">Cân đối cung cầu thế giới và các nước chính</div>
+        <div class="chart-sub">nghìn tấn · niên vụ · USDA PSD</div>
+        <div id="chPsd"></div>
+        <details class="dtable"><summary>Chi tiết dữ liệu</summary><div class="tablewrap"><table id="tbl-cn-f5"></table></div></details>
       </div>
       <div class="card" data-block-id="cn-22" data-update-kind="periodic" data-cadence="quarterly" data-refresh-status="snapshot">
         <div class="chart-title">Biên gộp và biên ròng theo quý</div>
