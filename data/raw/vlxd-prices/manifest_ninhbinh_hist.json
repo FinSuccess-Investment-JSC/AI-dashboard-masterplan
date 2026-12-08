@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "note": "Công bố giá VLXD hằng tháng của Sở XD Ninh Bình (tỉnh cũ) 2019-2025, tải từ soxaydung.ninhbinh.gov.vn (trang năm cong-bo-don-gia-vat-lieu-xay-dung-nam-YYYY). PDF lưu ngoài repo (scratchpad), chỉ ghi sha256/số trang. Phần lớn là PDF ảnh scan; số đọc bằng mắt từ ảnh trang render (pypdfium2), không OCR.",
+ "note": "Công bố giá VLXD hằng tháng của Sở XD Ninh Bình (tỉnh cũ) 2019-2025, tải từ soxaydung.ninhbinh.gov.vn (trang năm cong-bo-don-gia-vat-lieu-xay-dung-nam-YYYY). PDF lưu ngoài repo (scratchpad), chỉ ghi sha256/số trang. Phần lớn là PDF ảnh scan; số đọc bằng mắt từ ảnh trang render (pypdfium2), không OCR. File 2019 đã 404 trên web Sở: tải từ Wayback Machine https://web.archive.org/web/2022id_/<url gốc> (snapshot ~01/08/2022, id_ = byte gốc); sha256 là của bản Wayback.",
  "listing_pages": [
   "https://soxaydung.ninhbinh.gov.vn/cong-bo-don-gia-vlxd",
   "https://soxaydung.ninhbinh.gov.vn/cong-bo-don-gia-vat-lieu-xay-dung-nam-2025-843.html",
@@ -21,9 +21,11 @@
   "2022-04": "PDF trên web thiếu trang in số 47 (chứa nhóm nhựa đường) -> không có số",
   "2021-01": "trang năm 2021 có dòng Tháng 01 nhưng không gắn file",
   "2020-08": "trang năm 2020 có dòng Tháng 8 nhưng không gắn file",
-  "2020-01..2020-03 (xá)": "công bố chỉ có dòng nhựa đường phuy 60/70, không có dòng đặc nóng/xá"
+  "2020-01..2020-03 (xá)": "công bố chỉ có dòng nhựa đường phuy 60/70, không có dòng đặc nóng/xá",
+  "2019-04, 2019-06": "trang năm 2019 không gắn file",
+  "2019-03..2019-12 (xá)": "công bố chỉ có dòng nhựa đường phuy 60/70, không có dòng đặc nóng/xá"
  },
- "generated_at": "2026-12-08T17:04:36Z",
+ "generated_at": "2026-12-08T17:22:31Z",
  "docs": {
   "ninh_binh-hist-2025-01": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2025/giavlxd/012025.pdf",
@@ -515,83 +517,83 @@
   },
   "ninh_binh-hist-2019-01": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/vlxd_01_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "eb6eeec3751da79430f949ad5fb6f758b912fb76d25018f025f592d6dec5f310",
+   "pages": 38,
+   "bytes": 17931390,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-02": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/vlxd_02_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "9942c870eeaf6700d24f012d07e8af445b92cf7e2415bee3fdb7fa0049eb1788",
+   "pages": 40,
+   "bytes": 18008788,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-03": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/VLXD_03_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "e7ec32763b2b25019af51fb4f9e2b76cbff216f3c588917e1c20b42cd5ec6ba8",
+   "pages": 40,
+   "bytes": 18569633,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-05": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/VLXD_05_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "e79782073b6b832633bbc12c9b470e039cbbb45293926046d72d7dfc6c2ad086",
+   "pages": 42,
+   "bytes": 17765871,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-07": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/VLXD_07_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "2374e4d983d64d152e7843c0ab668e16c31ddba4ef0f55dbd1b7440de1e68ab3",
+   "pages": 42,
+   "bytes": 17817625,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-08": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/VLXD_08_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "24d8cc5aad96e3bfef890ed99fe1c8357978a2cd22f2f012c5549348fec4d600",
+   "pages": 40,
+   "bytes": 16471065,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-09": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/VLXD_09_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "4662d3aab2b5c384038e562e82023bcecf72fdd98cfc7d8990bacb6f7a43d454",
+   "pages": 40,
+   "bytes": 14291791,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-10": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/vlxd_10_2019.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "9f939b5e98d298a769036a9be991f9b698a58324f61574fec3fb58ef23e7bea5",
+   "pages": 39,
+   "bytes": 14748778,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-11": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/Gia_VLXD_T11.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "8753579c033f2e76baa6afe655581f987cb7fa8e57a419ef9be9e3a2db103e18",
+   "pages": 39,
+   "bytes": 15553122,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   },
   "ninh_binh-hist-2019-12": {
    "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2019/vlxd/VLXD_12.pdf",
-   "sha256": null,
-   "pages": null,
-   "bytes": null,
-   "text_layer": null,
-   "status": "chưa đọc"
+   "sha256": "2172910eca1cbce8d0a6e6e007beb324bd2e74a384d523e97aeecd236c23d886",
+   "pages": 40,
+   "bytes": 14523994,
+   "text_layer": false,
+   "status": "đã nhập (ảnh trang); bản Wayback 2022"
   }
  }
 }
