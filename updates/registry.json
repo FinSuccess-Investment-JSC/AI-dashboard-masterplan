@@ -6985,6 +6985,38 @@
    ]
   },
   {
+   "id": "materials.glass_tile",
+   "tier": "A",
+   "title": "VLXD › Kính & gạch: doanh thu, giá vốn theo nhóm sản phẩm VGC (thuyết minh BCTC quý), BCTC quý VIT, VHL, TTC, TCR, CVT; bản gọn của tab (thương mại Comtrade/NSO/mirror/WiData, giá đầu vào, căn hộ hoàn thành)",
+   "schedule": {
+    "type": "daily",
+    "at": "07:30"
+   },
+   "publication": "BCTC quý: 20–45 ngày sau quý; thuyết minh nhóm VGC chép tay vào data/raw/glass-tile-fin/vgc_notes khi có BCTC mới",
+   "source": {
+    "name": "BCTC hợp nhất VGC (thuyết minh doanh thu, giá vốn) · VNDirect finfo",
+    "url": "https://api-finfo.vndirect.com.vn/v4/financial_statements"
+   },
+   "where": {
+    "page": "Vat-lieu-xay-dung/index.html",
+    "file": "data/xd-glass-dash.js",
+    "blocks": [
+     "xd-glass-rev",
+     "xd-glass-gp",
+     "xd-glass-e",
+     "xd-glass-peer",
+     "xd-glass-inv"
+    ]
+   },
+   "how": "python3 scripts/build_glass_tile_fin.py --fetch (BCTC nhóm so sánh; nhóm VGC dựng từ data/raw/glass-tile-fin/vgc_notes) → python3 scripts/build_xd_glass_dash.py (cắt lát từ vlxd-trade.json, glass-tile-fin.json, glass-tile-data.json, oil-gas.json, plastic-prices.json); chạy trong scripts/ci_public_feeds.sh",
+   "gates": [
+    "Không nội suy, không ffill; kỳ thiếu để trống",
+    "Comtrade Việt Nam chỉ dùng trị giá (khối lượng là số UN ước tính); mirror từng nước riêng, không cộng thành tổng",
+    "Lỗi kiểm tổng thuyết minh VGC → giữ bản xuất trước"
+   ],
+   "job": "GitLab CI (ci_public_feeds.sh)"
+  },
+  {
    "id": "construction.wi.valuation",
    "tier": "B",
    "title": "Wi: định giá phân ngành thép, xi măng, đá, xây dựng (P/E, P/B, vốn hóa) theo phiên",

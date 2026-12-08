@@ -7,3 +7,5 @@ git add data/electricity-consumption.js data/electricity-consumption
 git add data/offshore-rigs.js data/offshore-rigs
 # FMC bản tin tháng (08/12/2026): số đã xác minh, bản tin gốc đã đọc, hàng chờ review, bảng dựng
 git add data/fmc-monthly.js data/fmc
+# VLXD › Kính & gạch (08/12/2026): số theo nhóm VGC, nhóm so sánh, bản gọn của tab
+git add data/glass-tile-fin.js data/glass-tile-fin.json data/raw/glass-tile-fin data/xd-glass-dash.js data/xd-glass-dash.json

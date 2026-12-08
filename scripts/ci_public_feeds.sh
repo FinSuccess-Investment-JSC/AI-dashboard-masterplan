@@ -143,3 +143,6 @@ python scripts/electricity_consumption/build.py || true
 # Lỗi nguồn giữ dữ liệu cũ; chuỗi không đủ kỳ thì audit loại, không vẽ.
 python scripts/ivc_material_prices.py || echo "::warning::ivc_material_prices lỗi, giữ bảng cũ (xem data/raw/ivc-material/manifest.json last_run)"
 python scripts/build_material_prices.py || echo "::warning::build_material_prices lỗi, giữ data/material-prices.js cũ"
+# VLXD › Kính & gạch (08/12/2026): doanh thu, giá vốn theo nhóm VGC + nhóm so sánh (VNDirect) → data/glass-tile-fin.js; rồi cắt gọn các lát cho tab (data/xd-glass-dash.js) từ vlxd-trade.json, glass-tile-fin.json, oil-gas.json…
+python scripts/build_glass_tile_fin.py --fetch || echo "::warning::build_glass_tile_fin lỗi, giữ data/glass-tile-fin.js cũ"
+python scripts/build_xd_glass_dash.py || echo "::warning::build_xd_glass_dash lỗi, giữ data/xd-glass-dash.js cũ"
