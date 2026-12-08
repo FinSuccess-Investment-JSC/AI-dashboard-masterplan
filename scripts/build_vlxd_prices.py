@@ -171,7 +171,8 @@ def why_discrete(r):
     if r['vat'] == 'không nêu':
         return 'thông báo không ghi VAT: không ghép với chuỗi chưa VAT'
     if not r['month']:
-        return 'công bố theo quý, không xác định được tháng/kỳ tham chiếu; mức giá lệch xa các Sở khác cùng kỳ'
+        why = 'công bố theo quý, không xác định được tháng/kỳ tham chiếu'
+        return why + ('; mức giá lệch xa các Sở khác cùng kỳ' if 'Hà Nội' in r['publisher'] else '')
     if r['verification'] == 'text_only':
         return 'một điểm, mới đọc lớp chữ PDF (lớp chữ có thể lệch dòng), chưa kiểm ảnh trang'
     return 'điểm rời rạc, không có chuỗi liên tục cùng tổ hợp'
@@ -291,7 +292,10 @@ def main():
              'auto_update': 'không dùng: chỉ có nhựa đường Trung Quốc (CNY/tấn) và bê tông nhựa Carboncor; không có 60/70 Việt Nam, kính nổi, gạch ốp lát', 'url': ''}],
         'manifest_docs': {k: {'url': v['url'], 'sha256': v['sha256'], 'pages': v['pages'], 'status': v['status']} for k, v in sorted(manifest['docs'].items())},
         'limitations': [
-            'Chuỗi nhựa đường theo tháng chỉ có từ 2026 (Ninh Bình T1-T9, Hưng Yên T3-T9, Hải Phòng T4-T8): các nguồn tháng 2019-2025 là PDF ảnh scan (Ninh Bình) hoặc web đã mất (Hà Nội); cần OCR để lấp.',
+            'Chuỗi nhựa đường theo tháng chỉ có từ 2026 (bản sao media.vatlieuxaydung.org.vn chỉ có từ 2026): miền Bắc - PLC Thượng Lý (Sở XD Ninh Bình T1-T9), ADCo (Hưng Yên T3-T9, Hải Phòng T4-T8); miền Trung - PLC Cửa Lò và Thọ Quang (Sở XD Quảng Trị T1-T9), PLC Cam Ranh (Sở XD Khánh Hòa T1-T8). Các nguồn tháng 2019-2025 là PDF ảnh scan (Ninh Bình) hoặc web đã mất (Hà Nội); cần OCR để lấp.',
+            'Miền Nam chưa có chuỗi tháng: Sở XD TP.HCM đăng bảng nhựa đường dạng ảnh scan (chỉ T7/2026 đọc được: ADCo-SRC kho Gò Dầu 18.900, M.T.T 18.000); Cần Thơ để trống nhóm nhựa đường (T1/2026); Đồng Nai, Tây Ninh, Vĩnh Long, Đồng Tháp, Cà Mau, Lâm Đồng chỉ có Excel tháng 10/2026 trên bản sao; An Giang (Trường Thắng) chép giá 15.500 của bảng giá 09/6/2025 suốt T1-T8/2026. Không có giá PLC Nhà Bè/Trà Nóc theo tháng (Tây Ninh 07/2025 chỉ là một điểm).',
+            'Đắk Lắk: khối PLC "giao trạm BTN Đắk Lắk" giữ 13.800/15.500 suốt T1-T7/2026 không ghi số/ngày công văn (nghi chép lại giá cũ) - không nhập; khối PLC kho Quy Nhơn chép CV 447 ngày 25/3/2026 trong T4-T8 rồi CV 1409 ngày 01/10/2026 - chỉ để điểm rời. Đà Nẵng và Huế: công bố không có dòng nhựa đường 60/70 (bản sao "sxd_hue t6/2026" thực chất là công bố Quảng Trị T7).',
+            'Quảng Trị tháng 9/2026 có 4 kỳ giá (15/8, 01/9, 15/9, 21/9): giá tháng = kỳ 21/9 (24.200 xá); kỳ 15/9 không có dòng 60/70 phuy. Các Sở chép giá PLC theo công văn có độ trễ khác nhau: không so sánh chênh lệch kho giữa các Sở theo từng tháng mà không xem ngày công văn.',
             'Hải Phòng tháng 1-3/2026 không có bảng nhựa đường trong bản công bố; tháng 5 lặp kỳ tháng 4.',
             'Hà Nội Q3/2026 (PLC/ADCo 24.200 đ/kg) cao hơn 20-30% so với tháng 7-9 của Sở khác: để ở danh sách rời rạc.',
             'IVC chỉ là bình quân vùng theo quý, không cùng định nghĩa với chuỗi PLC/ADCo.',
