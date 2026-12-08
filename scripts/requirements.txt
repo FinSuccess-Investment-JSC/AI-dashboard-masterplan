@@ -19,3 +19,6 @@ pvlib>=0.11
 
 # UNCTADstat bulk (.7z) cho đội tàu dầu (Dầu khí › Vận tải)
 py7zr>=0.21
+
+# Biểu Hải quan theo nước (đọc theo tọa độ chữ)
+pdfplumber>=0.11

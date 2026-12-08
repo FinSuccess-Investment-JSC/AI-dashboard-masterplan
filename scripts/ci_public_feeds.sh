@@ -5,6 +5,7 @@
 # SLOT=am (07:30) | pm (15:30). Lỗi từng nguồn không chặn lượt chạy.
 python scripts/fetch_nso.py --recent 70 || true
 python scripts/fetch_customs.py --recent 45 || true
+python scripts/fetch_customs_country.py --recent 70 || true   # Dầu khí (08/12/2026): biểu 2N/2X/5N/5X theo nước cho dầu thô, xăng dầu, khí hóa lỏng → data/raw/public/customs-country-oil.json
 python scripts/fetch_shfe.py || true
 python scripts/fetch_hnx_yield.py || true
 python scripts/fetch_cbonds.py || true
@@ -44,6 +45,8 @@ python scripts/build_motorcycle.py || true
 python scripts/fetch_bizmap.py || true
 python scripts/build_oil_public.py || true
 # Dầu khí › Bức tranh ngành (08/12/2026, nâng cấp 7 sub-tab): mỗi script lỗi nguồn thì giữ file cũ
+if [ "$(date -u +%u)" = 1 ]; then python scripts/fetch_oil_comtrade.py || true; fi   # Comtrade (LNG mirror, HS 2711 6 số): thứ Hai, preview API giới hạn tần suất
+python scripts/build_oil_trade.py || true          # Thương mại dầu khí Việt Nam theo nước/sản phẩm → data/oil-trade.js
 python scripts/build_oil_crude_export.py || true   # 01 Thượng nguồn: xuất khẩu dầu thô (Hải quan + bản WiData lưu trong repo) → data/oil-crude-export.js
 python scripts/build_oil_crude.py || true          # 03 Dầu thô: EIA STEO (+ bản lưu trữ), WPSR, CFTC, ảnh chụp đường cong WTI → data/oil-crude.js (sau update_daily của refresh_release)
 python scripts/fetch_fuel_nso.py --recent 70 || true   # 05 Phân phối: sản lượng xăng dầu, chỉ báo nhu cầu từ biểu NSO tháng → data/fuel/nso-fuel.json

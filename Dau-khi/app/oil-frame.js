@@ -289,10 +289,10 @@ const PICT = [
       {q: 'Giàn khoan của PVD có được thuê kín không?', id: 'rigs', main: ['#pvd-gantt', '#pvd-cover']},
       {q: 'Thị trường giàn khoan ngoài khơi thế giới đang thắt chặt hay nới lỏng?', id: 'rigmkt', main: ['#rig-supply', '#rig-perf']},
       {stage: 'out'},
-      {q: 'Xuất khẩu dầu thô đang tăng hay giảm, đơn giá bình quân ra sao?', id: 'export', main: ['#up-export']},
+      {q: 'Xuất khẩu dầu thô đang tăng hay giảm, đơn giá bình quân ra sao?', id: 'export', main: ['#up-export'], sup: ['#chTrCrudeExp']},
     ]},
   {k: 'gas', t: 'Khí & LNG', goal: 'Khí nội địa vào bờ, giá và hạ tầng LNG, nhu cầu khí, nhập khẩu LPG và hiệu quả kinh doanh của PV GAS.',
-    kpis: [['sd', 'lng_jkm', 'LNG châu Á (JKM)'], ['sd', 'henry_hub', 'Khí Mỹ (Henry Hub)'], ['cus', 'imp_lpg', 'Nhập khẩu LPG']],
+    kpis: [['sd', 'lng_jkm', 'LNG châu Á (JKM)'], ['sd', 'henry_hub', 'Khí Mỹ (Henry Hub)'], ['cus', 'imp_lpg', 'Nhập khẩu khí hóa lỏng (LPG, LNG)']],
     asof: {sd: ['lng_jkm', 'henry_hub'], cus: ['imp_lpg']},
     // 08/12/2026 (prompt nâng cấp, mục SUB-TAB 02): 3 nhóm A Khí nội địa · B LNG · C Nhu cầu & hiệu quả; chart mới ở app/gas-lng.js (data/oil-gas.js).
     // Thẻ cũ rời bố cục (không xóa, vào details.of-rest ẩn): dau-khi-16 (cột chồng khí ẩm + LNG → thay bằng #chGasLanded, hai chuỗi không cộng),
@@ -304,6 +304,7 @@ const PICT = [
       {q: 'Nguồn khí PM3 CAA (cấp cho Cà Mau và Malaysia) đang giữ hay suy giảm?', id: 'pm3', main: ['#chGasPm3']},
       {stage: 'lng'},
       {q: 'LNG nhập khẩu đắt hay rẻ so với các benchmark khí?', id: 'lng', main: ['#chGasBench']},
+      {q: 'Việt Nam nhập bao nhiêu LNG, từ nước nào?', id: 'lngimp', main: ['#chTrLng']},
       {q: 'Kho LNG Thị Vải đang mở rộng công suất đến đâu?', id: 'thivai', main: ['#of-ops-thivai']},
       {stage: 'out'},
       // 04/12/2026 (người dùng): ĐẦU RA làm lại theo nhu cầu khí → cơ cấu lợi nhuận → GAS Earnings Monitor (app/gas-output.js).
@@ -311,7 +312,7 @@ const PICT = [
       // 07/12/2026 (người dùng): bỏ 2.5 nguồn khí nội địa ĐNB, 2.6 mảng tạo lợi nhuận GAS, 2.9 giá năng lượng tham chiếu, 2.10 LNST khác cùng kỳ (thẻ không xóa, vào details.of-rest ẩn).
       {raw: '#go-kpi-demand'},
       {q: 'Nhu cầu khí từ các nhà máy điện khí đang tăng hay giảm?', id: 'gopower', main: ['#chGoPower']},
-      {q: 'Nhập khẩu LPG đang tăng hay giảm, giá nhập ra sao?', id: 'lpg', main: ['#chLpgImp']},
+      {q: 'Nhập khẩu khí đốt hóa lỏng (LPG, LNG) đang tăng hay giảm, từ đâu?', id: 'lpg', main: ['#chLpgImp'], sup: ['#chTrGasImp'], more: ['#chTrGasHs']},
       {raw: '#go-kpi-earn'},
       {q: 'Doanh thu, lợi nhuận và biên lợi nhuận GAS qua các quý ra sao?', id: 'gores', main: ['#chGoFin']},
       L('#of-mt4-plan', 'Nhu cầu khí cho phát điện đến 2030', 'Quy hoạch điện VIII điều chỉnh: nhiệt điện LNG và khí trong nước'),
@@ -360,6 +361,7 @@ const PICT = [
     items: [
       {stage: 'in'},
       {q: 'Nhập khẩu dầu thô cho lọc dầu đang tăng hay giảm?', id: 'crudeimp', main: ['#chRfImport']},
+      {q: 'Dầu thô nhập khẩu đến từ nước nào?', id: 'crudesrc', main: ['#chTrCrudeImp']},
       {q: 'Giá dầu chuẩn Brent và Dubai chênh nhau bao nhiêu?', id: 'brentdubai', main: ['#chRfBrentDubai']},
       {stage: 'ops'},
       {q: 'Hai nhà máy đang vận hành ở mức nào so với công suất thiết kế?', id: 'assets', main: ['#rf-assets']},
@@ -385,6 +387,7 @@ const PICT = [
       {stage: 'in'},
       {q: 'Nguồn cung xăng dầu đến từ sản xuất trong nước hay nhập khẩu?', id: 'fuelsupply', main: ['#fuel-supply-card']},
       {q: 'Nhập khẩu xăng dầu thành phẩm và giá nhập khẩu đang thế nào?', id: 'fuelimp', main: ['#fuel-impx-card']},
+      {q: 'Xăng dầu nhập khẩu đến từ nước nào?', id: 'fuelsrc', main: ['#chTrFuelImp']},
       {stage: 'dem'},
       {q: 'Tiêu thụ xăng dầu trong nước là bao nhiêu?', id: 'fuelcons', main: ['#fuel-bal-card']},
       {q: 'Hoạt động vận tải và sản xuất có đang kéo nhu cầu nhiên liệu tăng?', id: 'fueldemand', main: ['#fuel-demand-card']},
@@ -411,6 +414,7 @@ const PICT = [
       {q: 'Xuất khẩu dầu thô của các nước lớn đang tăng hay giảm?', id: 'mex', main: ['#chJdCrudeExp']},
       {q: 'Nhu cầu tàu sản phẩm: xuất khẩu xăng, diesel, jet đang thay đổi ra sao?', id: 'prodexp', main: ['#chJdProdExp']},
       {q: 'Thương mại LNG và LPG bằng đường biển đang tăng hay giảm?', id: 'gastrade', main: ['#chJdGasTrade']},
+      {q: 'Khối lượng dầu khí Việt Nam xuất nhập khẩu đang tăng hay giảm?', id: 'vntrade', main: ['#chTrVolume']},
       // 07/12/2026 (người dùng): bỏ hai thẻ lượt tàu Hormuz, Bab el-Mandeb ở đây (thẻ dau-khi-37, dau-khi-41 vào details.of-rest ẩn), trỏ sang tab Dòng chảy thương mại.
       {link: ['?sub=geo#mt2', 'Lượt tàu qua Hormuz, Bab el-Mandeb và các eo khác', 'Số lượt tàu từng eo theo ngày, loại tàu, mức cơ sở các năm trước', 'tab Bức tranh ngành › Dòng chảy thương mại', 'geo']},
       {stage: 'ship'},
@@ -897,7 +901,7 @@ function vnMonthly() {
       y2: q ? 'triệu USD' : null, yTitle: q ? 'nghìn tấn' : 'triệu USD', zero: true, digits: 0, src: cusSrc}); };
   window.FuelTracker?.mount($('#of-mt2-retail .of-body'));  // thay chart nhập khẩu cũ
   pair($('#of-mt2-refining .of-body'), 'chImpCrude', 'Nhập khẩu dầu thô theo tháng (nguyên liệu lọc dầu)', 'imp_crude', 'imp_crude_q', '#7C3AED');
-  pair($('#of-mt2-gas .of-body'), 'chImpLpg', 'Nhập khẩu khí đốt hóa lỏng (LPG) theo tháng', 'imp_lpg', 'imp_lpg_q', '#59C5C8');
+  pair($('#of-mt2-gas .of-body'), 'chImpLpg', 'Nhập khẩu khí đốt hóa lỏng (LPG, gồm cả LNG từ 7/2023) theo tháng', 'imp_lpg', 'imp_lpg_q', '#59C5C8');
   pair($('#of-mt2-upstream .of-body'), 'chExpCrude', 'Xuất khẩu dầu thô theo tháng', 'exp_crude', 'exp_crude_q', '#D4A72C');
   const nsoSrc = `<a href="${P.nso.url}" target="_blank" rel="noopener">Cục Thống kê · biểu số liệu kinh tế – xã hội hằng tháng</a>`;
   // 04/12/2026: chart tháng 2.2 (chuỗi 2015-07 → nay, lọc kỳ, YoY, TTM) do app/oil-output.js dựng từ data/oil-output.js

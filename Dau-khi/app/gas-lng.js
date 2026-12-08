@@ -115,7 +115,7 @@ function chartLpg() {
   const C = P?.customs?.series, V = C?.imp_lpg, Q = C?.imp_lpg_q; if (!V || !Q) return;
   const have = Object.keys(V).filter(m => Q[m] != null).sort(); if (!have.length) return;
   const months = []; for (let d = new Date(have[0] + '-01T00:00:00Z'); d.toISOString().slice(0, 7) <= have.at(-1); d.setUTCMonth(d.getUTCMonth() + 1)) months.push(d.toISOString().slice(0, 7));  // tháng thiếu vẫn có nhãn, để trống
-  const card = mkCard('chLpgImp', {title: 'Nhập khẩu khí đốt hóa lỏng (LPG) theo Hải quan', h: 330, badge: 'Hải quan',
+  const card = mkCard('chLpgImp', {title: 'Nhập khẩu khí đốt hóa lỏng (LPG, LNG) theo Hải quan', h: 330, badge: 'Hải quan',
     note: 'Nhóm hàng "khí đốt hóa lỏng" trong báo cáo hằng tháng của Hải quan, chủ yếu là LPG. Báo cáo nhóm hàng không tách mã HS 2711 nên từ 2023 nhóm này có thể gồm cả LNG (HS 271111); không tách được propane/butane. Đơn giá = kim ngạch ÷ lượng (tự tính, giá CIF bình quân). Quý, năm, TTM, lũy kế chỉ tính khi đủ tháng; tháng 1/2025 Hải quan không có số tách riêng nên các kỳ chứa tháng này để trống.',
     src: link(P.customs.url, 'Cục Hải quan · Báo cáo 2N hằng tháng')});
   const ctl = controls(card, [{g: 'm', label: 'Chỉ tiêu', def: 'q', opts: [['q', 'Lượng'], ['v', 'Kim ngạch'], ['p', 'Đơn giá']]}, {g: 'f', label: 'Kỳ', def: 'm', opts: [['m', 'Tháng'], ['q', 'Quý'], ['y', 'Năm'], ['ytd', 'Lũy kế cùng kỳ'], ['ttm', 'TTM 12 tháng']]}, {g: 'v', label: 'Dạng xem', def: 'abs', opts: [['abs', 'Giá trị'], ['yoy', 'Tăng trưởng YoY']]}], () => paint());
