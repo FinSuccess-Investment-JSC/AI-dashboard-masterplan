@@ -1,0 +1,10 @@
+{
+ "last_update": "2026-12-08T17:02:49+00:00",
+ "last_commit": "2f70fabfd",
+ "lock": {
+  "task_id": "P0-browser-baseline",
+  "since": "2026-12-08T17:02:49+00:00",
+  "host": "local"
+ },
+ "current_task": "P0-browser-baseline"
+}

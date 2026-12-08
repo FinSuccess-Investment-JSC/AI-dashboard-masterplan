@@ -1,0 +1,15 @@
+# Checkpoint
+
+Branch `data-platform-overhaul` on GitLab `origin`. Worktree used locally: `../wt-platform`.
+Resume: read `NIGHT_WORKER_RULES.md`, then `python scripts/platform/task_queue.py status` and `… next`.
+
+## 2026-12-09 — run 1 (local session, user PC on, Remote Control)
+- Done: `P0-inventory` — `scripts/platform/inventory.py` → `data-platform/inventory/` (30 routed sector pages + 3 unrouted,
+  248 static tab markers, 684 static blocks, 1056 data files: 262 gold / 96 gold wrappers / 653 silver / 24 evidence / 21 orphan
+  candidates, 718 raw snapshots, 378 registry sources, 454 scripts, 106 crawler-like).
+- Running: `P0-browser-baseline` (`scripts/platform/browser_smoke.py`), `P0-dq-engine` (`scripts/platform/dq_engine.py`).
+- Blocked (user action):
+  - `P0-ci-refresh-stalled`: no `fisc-data-bot` commit on `main` since 2026-12-04 16:23 +07 → check GitLab CI/CD › Schedules.
+  - `P0-cloud-execution`: unattended runs need either GitLab runner + `claude -p` with a subscription token in a masked CI
+    variable, or a GitHub `claude/` branch exception. Remote Control only works while the PC is on.
+- Task queue: 50 tasks (per-sector DQ triage generated from discovered routes).

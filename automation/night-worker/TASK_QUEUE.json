@@ -1,0 +1,1386 @@
+{
+ "updated_at": "2026-12-08T17:02:49+00:00",
+ "tasks": [
+  {
+   "task_id": "P0-inventory",
+   "phase": "P0",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Script-generated system inventory, data catalog, source registry, lineage, baseline report",
+   "priority": "P0",
+   "status": "COMPLETED",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "scripts/platform/inventory.py re-runnable",
+    "data-platform/inventory/* generated",
+    "counts come from script, not estimates"
+   ],
+   "affected_files": [
+    "scripts/platform/inventory.py",
+    "data-platform/inventory/"
+   ],
+   "checkpoint": "inventory.py: 30 routed pages, 684 static blocks, 1056 data files, 378 registry sources",
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": "2f70fabfd",
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": "2026-12-08T17:02:26+00:00"
+  },
+  {
+   "task_id": "P0-browser-baseline",
+   "phase": "P0",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Real-browser smoke + chart integrity baseline over every route and tab",
+   "priority": "P0",
+   "status": "RUNNING",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "every route opened in Chromium",
+    "every tab activated",
+    "per-chart instance/blank/NaN check",
+    "report + screenshots"
+   ],
+   "affected_files": [
+    "scripts/platform/browser_smoke.py",
+    "data-platform/browser/"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": "2f70fabfd",
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": "2026-12-08T17:02:48+00:00"
+  },
+  {
+   "task_id": "P0-dq-engine",
+   "phase": "P0",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Re-runnable Data Quality Engine: series detection, coverage, missing periods, duplicates, staleness",
+   "priority": "P0",
+   "status": "RUNNING",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "scripts/platform/dq_engine.py",
+    "unit tests pass",
+    "data-platform/quality/* generated",
+    "3 spot-checks against raw files"
+   ],
+   "affected_files": [
+    "scripts/platform/dq_engine.py",
+    "tests/platform/",
+    "data-platform/quality/"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": "2f70fabfd",
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": "2026-12-08T17:02:43+00:00"
+  },
+  {
+   "task_id": "P0-ci-refresh-stalled",
+   "phase": "P0",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "GitLab scheduled refresh: no fisc-data-bot commit since 2026-12-04 16:23 — check schedules/runner/REFRESH_ENABLED",
+   "priority": "P0",
+   "status": "BLOCKED",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "root cause known",
+    "refresh pipeline green again"
+   ],
+   "affected_files": [
+    ".gitlab-ci.yml"
+   ],
+   "checkpoint": "No fisc-data-bot commit on main since 2026-12-04 16:23 +07. glab not installed and personal token not used by agent; user must check GitLab > CI/CD > Schedules (REFRESH_ENABLED, owner, runner).",
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": "2f70fabfd",
+   "retry_count": 0,
+   "blockers": [
+    {
+     "at": "2026-12-08T17:02:35+00:00",
+     "note": "No fisc-data-bot commit on main since 2026-12-04 16:23 +07. glab not installed and personal token not used by agent; user must check GitLab > CI/CD > Schedules (REFRESH_ENABLED, owner, runner)."
+    }
+   ],
+   "updated_at": "2026-12-08T17:02:33+00:00"
+  },
+  {
+   "task_id": "P0-cloud-execution",
+   "phase": "P0",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Unattended execution when the user PC is off (GitLab runner + claude -p with subscription token, or cloud routine)",
+   "priority": "P0",
+   "status": "BLOCKED",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "user picked option",
+    "scheduled run verified with id + next run time",
+    "resume from checkpoint proven by an independent session"
+   ],
+   "affected_files": [
+    ".gitlab-ci.yml",
+    "automation/night-worker/"
+   ],
+   "checkpoint": "Claude cloud routines need GitHub; repo lives on self-hosted GitLab and GitHub push is forbidden. Options: GitLab runner + claude -p (needs user's setup-token in CI variable) or claude/ branch on GitHub (needs user exception). Remote Control only works while this PC is on.",
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": "2f70fabfd",
+   "retry_count": 0,
+   "blockers": [
+    {
+     "at": "2026-12-08T17:02:41+00:00",
+     "note": "Claude cloud routines need GitHub; repo lives on self-hosted GitLab and GitHub push is forbidden. Options: GitLab runner + claude -p (needs user's setup-token in CI variable) or claude/ branch on GitHub (needs user exception). Remote Control only works while this PC is on."
+    }
+   ],
+   "updated_at": "2026-12-08T17:02:39+00:00"
+  },
+  {
+   "task_id": "P1-dq-oil",
+   "phase": "P1",
+   "sector_id": "oil",
+   "tab_id": null,
+   "description": "Triage DQ issues for Dau-khi: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Dau-khi"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-sugar",
+   "phase": "P1",
+   "sector_id": "sugar",
+   "tab_id": null,
+   "description": "Triage DQ issues for Sugar: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Sugar"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-bank",
+   "phase": "P1",
+   "sector_id": "bank",
+   "tab_id": null,
+   "description": "Triage DQ issues for Bank: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Bank"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-securities",
+   "phase": "P1",
+   "sector_id": "securities",
+   "tab_id": null,
+   "description": "Triage DQ issues for Chung-khoan: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Chung-khoan"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-power",
+   "phase": "P1",
+   "sector_id": "power",
+   "tab_id": null,
+   "description": "Triage DQ issues for Dien: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Dien"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-realestate",
+   "phase": "P1",
+   "sector_id": "realestate",
+   "tab_id": null,
+   "description": "Triage DQ issues for Bat-dong-san: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Bat-dong-san"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-industrial",
+   "phase": "P1",
+   "sector_id": "industrial",
+   "tab_id": null,
+   "description": "Triage DQ issues for Bat-dong-san-KCN: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Bat-dong-san-KCN"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-textile",
+   "phase": "P1",
+   "sector_id": "textile",
+   "tab_id": null,
+   "description": "Triage DQ issues for Det-may: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Det-may"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-port",
+   "phase": "P1",
+   "sector_id": "port",
+   "tab_id": null,
+   "description": "Triage DQ issues for Cang-bien: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Cang-bien"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-agri",
+   "phase": "P1",
+   "sector_id": "agri",
+   "tab_id": null,
+   "description": "Triage DQ issues for Nong-nghiep: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Nong-nghiep"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-seafood",
+   "phase": "P1",
+   "sector_id": "seafood",
+   "tab_id": null,
+   "description": "Triage DQ issues for Thuy-san: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Thuy-san"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-shipping",
+   "phase": "P1",
+   "sector_id": "shipping",
+   "tab_id": null,
+   "description": "Triage DQ issues for Van-tai-bien: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Van-tai-bien"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-aviation",
+   "phase": "P1",
+   "sector_id": "aviation",
+   "tab_id": null,
+   "description": "Triage DQ issues for Hang-khong: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Hang-khong"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-steel",
+   "phase": "P1",
+   "sector_id": "steel",
+   "tab_id": null,
+   "description": "Triage DQ issues for Thep: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Thep"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-construction",
+   "phase": "P1",
+   "sector_id": "construction",
+   "tab_id": null,
+   "description": "Triage DQ issues for Xay-dung: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Xay-dung"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-materials",
+   "phase": "P1",
+   "sector_id": "materials",
+   "tab_id": null,
+   "description": "Triage DQ issues for Vat-lieu-xay-dung: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Vat-lieu-xay-dung"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-plastic",
+   "phase": "P1",
+   "sector_id": "plastic",
+   "tab_id": null,
+   "description": "Triage DQ issues for Nhua: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Nhua"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-insurance",
+   "phase": "P1",
+   "sector_id": "insurance",
+   "tab_id": null,
+   "description": "Triage DQ issues for Bao-hiem: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Bao-hiem"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-retail",
+   "phase": "P1",
+   "sector_id": "retail",
+   "tab_id": null,
+   "description": "Triage DQ issues for Ban-le: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Ban-le"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-livestock",
+   "phase": "P1",
+   "sector_id": "livestock",
+   "tab_id": null,
+   "description": "Triage DQ issues for Chan-nuoi: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Chan-nuoi"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-dairy",
+   "phase": "P1",
+   "sector_id": "dairy",
+   "tab_id": null,
+   "description": "Triage DQ issues for Sua: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Sua"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-beer",
+   "phase": "P1",
+   "sector_id": "beer",
+   "tab_id": null,
+   "description": "Triage DQ issues for Bia: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Bia"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-auto",
+   "phase": "P1",
+   "sector_id": "auto",
+   "tab_id": null,
+   "description": "Triage DQ issues for O-to-xe-may: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "O-to-xe-may"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-pharma",
+   "phase": "P1",
+   "sector_id": "pharma",
+   "tab_id": null,
+   "description": "Triage DQ issues for Duoc: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Duoc"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-fertilizer",
+   "phase": "P1",
+   "sector_id": "fertilizer",
+   "tab_id": null,
+   "description": "Triage DQ issues for Phan-bon: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Phan-bon"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-chloralkali",
+   "phase": "P1",
+   "sector_id": "chloralkali",
+   "tab_id": null,
+   "description": "Triage DQ issues for Xut-clo: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Xut-clo"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-telecom",
+   "phase": "P1",
+   "sector_id": "telecom",
+   "tab_id": null,
+   "description": "Triage DQ issues for Vien-thong: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Vien-thong"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-rubber",
+   "phase": "P1",
+   "sector_id": "rubber",
+   "tab_id": null,
+   "description": "Triage DQ issues for Cao-su: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Cao-su"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-pangasius",
+   "phase": "P1",
+   "sector_id": "pangasius",
+   "tab_id": null,
+   "description": "Triage DQ issues for Ca-tra: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Ca-tra"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-dq-shrimp",
+   "phase": "P1",
+   "sector_id": "shrimp",
+   "tab_id": null,
+   "description": "Triage DQ issues for Tom: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "every P0/P1 issue of the sector has a verdict",
+    "fixes logged in DATA_CORRECTIONS.csv with before/after + source",
+    "no fabricated or interpolated values",
+    "related tests pass"
+   ],
+   "affected_files": [
+    "Tom"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-formula-audit",
+   "phase": "P1",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Audit shared calc modules (data-math.js, industry-fin, peer-valuation, YoY/MoM/QoQ/TTM/CAGR/margins) + unit tests incl. missing/zero-denominator edge cases",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-inventory"
+   ],
+   "acceptance_criteria": [
+    "FORMULA_AUDIT.csv",
+    "tests for normal/missing/edge cases",
+    "no silent nearest-period fallback"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-cross-consistency",
+   "phase": "P1",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Same-definition series across sectors (Brent, coal, USD/VND, steel price, power output) use one canonical dataset",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine"
+   ],
+   "acceptance_criteria": [
+    "list of duplicated series with diff stats",
+    "canonical source chosen or kept separate with reason"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P1-source-validation",
+   "phase": "P1",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Reachability + content check of every registry source URL; reliability tier review",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-inventory"
+   ],
+   "acceptance_criteria": [
+    "SOURCE_VALIDATION.csv for all registry items",
+    "no CAPTCHA/paywall bypass"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P2-schema-spec",
+   "phase": "P2",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Canonical schema spec + metric/unit/methodology registries + JSON-schema validators",
+   "priority": "P2",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine"
+   ],
+   "acceptance_criteria": [
+    "SCHEMA_SPEC.md",
+    "METRIC_REGISTRY.json",
+    "UNIT_REGISTRY.json",
+    "METHODOLOGY_REGISTRY.json",
+    "validator tests"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P2-legacy-adapters",
+   "phase": "P2",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Read-only adapters legacy file → canonical observations (no change to frontend files)",
+   "priority": "P2",
+   "status": "QUEUED",
+   "dependencies": [
+    "P2-schema-spec"
+   ],
+   "acceptance_criteria": [
+    "adapters for every detected shape",
+    "round-trip parity test"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P2-pilot-power",
+   "phase": "P2",
+   "sector_id": "power",
+   "tab_id": null,
+   "description": "Pilot migration Điện (reference sector): canonical observations + parity report",
+   "priority": "P2",
+   "status": "QUEUED",
+   "dependencies": [
+    "P2-legacy-adapters"
+   ],
+   "acceptance_criteria": [
+    "MIGRATION_PARITY_REPORT.md 100% points match",
+    "charts unchanged in browser test",
+    "rollback documented"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P2-pilot-oil",
+   "phase": "P2",
+   "sector_id": "oil",
+   "tab_id": null,
+   "description": "Pilot migration Dầu khí (daily/weekly market series)",
+   "priority": "P2",
+   "status": "QUEUED",
+   "dependencies": [
+    "P2-pilot-power"
+   ],
+   "acceptance_criteria": [
+    "parity 100%",
+    "charts unchanged"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P2-pilot-materials",
+   "phase": "P2",
+   "sector_id": "materials",
+   "tab_id": null,
+   "description": "Pilot migration VLXD (quarterly regional prices, PDF sources)",
+   "priority": "P2",
+   "status": "QUEUED",
+   "dependencies": [
+    "P2-pilot-power"
+   ],
+   "acceptance_criteria": [
+    "parity 100%",
+    "charts unchanged"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P3-framework",
+   "phase": "P3",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Unify existing feeds behind one adapter interface (discover/fetch/parse/normalize/validate/persist/report), reuse refresh_release.py + polling_policy.py",
+   "priority": "P3",
+   "status": "QUEUED",
+   "dependencies": [
+    "P2-schema-spec"
+   ],
+   "acceptance_criteria": [
+    "no regression in existing tier-A feeds",
+    "fetch log with status/hash/size"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P3-quarantine-revisions",
+   "phase": "P3",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Quarantine failed validations, keep last-known-good, record revisions (old/new/diff)",
+   "priority": "P3",
+   "status": "QUEUED",
+   "dependencies": [
+    "P3-framework"
+   ],
+   "acceptance_criteria": [
+    "quarantine test",
+    "revision log test"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P3-backfill-gaps",
+   "phase": "P3",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Backfill missing periods found by DQ engine for automatable sources, sector by sector",
+   "priority": "P3",
+   "status": "QUEUED",
+   "dependencies": [
+    "P3-framework",
+    "P0-dq-engine"
+   ],
+   "acceptance_criteria": [
+    "each backfilled point has source + retrieved_at",
+    "coverage before/after"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P4-interaction-visual",
+   "phase": "P4",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Interaction tests (filters, legends, tickers, period selectors) + visual regression at 1920/1440/1366/tablet/mobile",
+   "priority": "P4",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "baseline screenshots",
+    "diff tool distinguishes data vs layout change"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P4-ci",
+   "phase": "P4",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Wire platform tests into GitLab CI (fast tests every push, browser suite nightly)",
+   "priority": "P4",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-browser-baseline",
+    "P0-dq-engine"
+   ],
+   "acceptance_criteria": [
+    "CI job green",
+    "runner time budget respected"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P5-ops-center",
+   "phase": "P5",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Data Operations Center page (separate, not in sector nav) built from inventory/DQ/browser outputs",
+   "priority": "P5",
+   "status": "QUEUED",
+   "dependencies": [
+    "P0-dq-engine",
+    "P0-browser-baseline"
+   ],
+   "acceptance_criteria": [
+    "all KPIs computed from logs",
+    "drill-down system→sector→chart→dataset→source"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  },
+  {
+   "task_id": "P6-final",
+   "phase": "P6",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Full regression, before/after report, Merge Request on GitLab for review",
+   "priority": "P6",
+   "status": "QUEUED",
+   "dependencies": [
+    "P4-ci",
+    "P5-ops-center"
+   ],
+   "acceptance_criteria": [
+    "full suite run",
+    "final report with implemented/verified/blocked split",
+    "MR opened, not merged"
+   ],
+   "affected_files": [],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": null
+  }
+ ]
+}
