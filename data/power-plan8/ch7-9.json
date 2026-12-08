@@ -1,0 +1,3127 @@
+{
+ "chapter": "7-9",
+ "title": "Vốn đầu tư; sử dụng đất, bảo vệ môi trường và phát triển bền vững; kết luận và kiến nghị",
+ "pages": "362-409",
+ "tables": [
+  {
+   "id": "Bảng 7.1",
+   "title": "Vốn đầu tư nguồn điện Kịch bản 2A giai đoạn 2026-2050",
+   "page": "362",
+   "section": "7.1",
+   "topic": "capex",
+   "unit": "triệu USD",
+   "scenario": "KB2A",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Loại nguồn",
+    "2026–2030",
+    "2031–2035",
+    "2036–2040",
+    "2041–2045",
+    "2046–2050"
+   ],
+   "rows": [
+    [
+     "1",
+     "Điện hạt nhân",
+     5207,
+     10414,
+     19092,
+     52525,
+     100057
+    ],
+    [
+     "2",
+     "NĐ than đốt kèm sinh khối/amoniac/CCS/hoàn toàn",
+     7427,
+     177,
+     null,
+     null,
+     null
+    ],
+    [
+     "3",
+     "TBKHH sử dụng LNG mới",
+     2824,
+     16585,
+     null,
+     null,
+     null
+    ],
+    [
+     "4",
+     "TBKHH LNG kèm CCS/hydro/hoàn toàn",
+     null,
+     null,
+     null,
+     null,
+     36159
+    ],
+    [
+     "6",
+     "TBKHH+NĐ khí trong nước, chuyển LNG/ kèm hydro/hoàn toàn",
+     159,
+     8043,
+     null,
+     null,
+     null
+    ],
+    [
+     "7",
+     "Nguồn NĐ linh hoạt",
+     242,
+     2393,
+     13840,
+     null,
+     null
+    ],
+    [
+     "8",
+     "Điện sinh khối, rác và NLTT khác",
+     12105,
+     5188,
+     4910,
+     2455,
+     1342
+    ],
+    [
+     "9",
+     "Thủy điện",
+     11792,
+     9062,
+     3313,
+     null,
+     15
+    ],
+    [
+     "10",
+     "Điện gió trên bờ, gần bờ",
+     37357,
+     8258,
+     25600,
+     13462,
+     null
+    ],
+    [
+     "11",
+     "Điện gió ngoài khơi",
+     6083,
+     24333,
+     30246,
+     63685,
+     70823
+    ],
+    [
+     "12",
+     "Điện mặt trời",
+     20524,
+     36378,
+     29937,
+     33195,
+     21993
+    ],
+    [
+     "13",
+     "Thủy điện tích năng và pin lưu trữ",
+     10749,
+     16595,
+     12445,
+     30307,
+     36486
+    ],
+    [
+     "",
+     "Tổng",
+     114469,
+     137425,
+     139383,
+     195629,
+     266875
+    ]
+   ],
+   "status": "extracted",
+   "note": "Đánh số TT trong hồ sơ bỏ qua số 5 (giữ nguyên). Ô '-' → null. Dòng 'Tổng' là tổng vốn nguồn (is_total)."
+  },
+  {
+   "id": "Bảng 7.2",
+   "title": "Tổng hợp vốn đầu tư các công trình lưới điện giai đoạn 2026-2050",
+   "page": "363",
+   "section": "7.2",
+   "topic": "capex",
+   "unit": "triệu USD",
+   "scenario": "KB2A",
+   "scope": "Lưới truyền tải 220 kV trở lên, HVAC 765 kV, HVDC",
+   "columns": [
+    "TT",
+    "Hạng mục",
+    "Nhóm",
+    "2026–2030",
+    "2031–2035",
+    "2036–2040",
+    "2041–2045",
+    "2046–2050"
+   ],
+   "rows": [
+    [
+     "1",
+     "HVDC",
+     "Nhóm",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Trạm chuyển đổi",
+     "HVDC",
+     null,
+     3148,
+     5302,
+     5302,
+     null
+    ],
+    [
+     "",
+     "Đường dây",
+     "HVDC",
+     null,
+     2071,
+     4439,
+     5129,
+     null
+    ],
+    [
+     "2",
+     "HVAC 765 kV",
+     "Nhóm",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Trạm biến áp",
+     "HVAC 765 kV",
+     null,
+     1116,
+     1952,
+     null,
+     2510
+    ],
+    [
+     "",
+     "Đường dây",
+     "HVAC 765 kV",
+     null,
+     1140,
+     2280,
+     null,
+     2700
+    ],
+    [
+     "3",
+     "Trạm biến áp 500 kV",
+     "Nhóm",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Xây dựng mới",
+     "Trạm biến áp 500 kV",
+     1883,
+     1221,
+     817,
+     590,
+     411
+    ],
+    [
+     "",
+     "Cải tạo, nâng công suất",
+     "Trạm biến áp 500 kV",
+     326,
+     404,
+     419,
+     458,
+     398
+    ],
+    [
+     "4",
+     "Đường dây 500 kV",
+     "Nhóm",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Xây dựng mới",
+     "Đường dây 500 kV",
+     8588,
+     7249,
+     3950,
+     1695,
+     2284
+    ],
+    [
+     "",
+     "Cải tạo, nâng khả năng tải",
+     "Đường dây 500 kV",
+     110,
+     385,
+     207,
+     207,
+     207
+    ],
+    [
+     "5",
+     "Trạm biến áp 220 kV",
+     "Nhóm",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Xây dựng mới",
+     "Trạm biến áp 220 kV",
+     1958,
+     1130,
+     1003,
+     479,
+     215
+    ],
+    [
+     "",
+     "Cải tạo, nâng công suất",
+     "Trạm biến áp 220 kV",
+     182,
+     312,
+     302,
+     342,
+     362
+    ],
+    [
+     "6",
+     "Đường dây 220 kV",
+     "Nhóm",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Xây dựng mới",
+     "Đường dây 220 kV",
+     6531,
+     2374,
+     1798,
+     1183,
+     827
+    ],
+    [
+     "",
+     "Cải tạo, nâng khả năng tải",
+     "Đường dây 220 kV",
+     827,
+     185,
+     117,
+     102,
+     102
+    ],
+    [
+     "",
+     "Tổng lưới điện truyền tải",
+     "Tổng",
+     20406,
+     20735,
+     22585,
+     15488,
+     10016
+    ]
+   ],
+   "status": "extracted",
+   "note": "Dòng nhóm (HVDC, HVAC 765 kV, TBA/ĐZ 500, 220 kV) để trống hoặc '-' trong hồ sơ → null; giá trị nằm ở các dòng con. Suất vốn TBA 220 kV tham khảo QĐ 425/QĐ-BXD (30/3/2026) và QĐ 05/QĐ-HĐTV EVN (17/1/2023), mặt bằng giá USD 2025."
+  },
+  {
+   "id": "Bảng 7.3",
+   "title": "Tổng hợp vốn đầu tư phát triển điện lực quốc gia giai đoạn 2026 – 2050",
+   "page": "364",
+   "section": "7.3",
+   "topic": "capex",
+   "unit": "triệu USD; triệu USD/năm (cột TB)",
+   "scenario": "KB2A",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Hạng mục",
+    "2026–2030",
+    "2031–2050",
+    "2026–2050",
+    "TB/năm 2026–2030",
+    "TB/năm 2031–2050",
+    "TB/năm 2026–2050"
+   ],
+   "rows": [
+    [
+     "I",
+     "Vốn đầu tư nguồn điện",
+     114469,
+     739312,
+     853781,
+     22894,
+     36966,
+     34151
+    ],
+    [
+     "1",
+     "Điện hạt nhân",
+     5207,
+     182088,
+     187295,
+     1041,
+     9104,
+     7492
+    ],
+    [
+     "2",
+     "NĐ than đốt kèm sinh khối/amoniac/CCS/hoàn toàn",
+     7427,
+     177,
+     7604,
+     1485,
+     9,
+     304
+    ],
+    [
+     "3",
+     "TBKHH sử dụng LNG mới",
+     2824,
+     16585,
+     19409,
+     565,
+     829,
+     776
+    ],
+    [
+     "4",
+     "TBKHH LNG kèm CCS/hydro/hoàn toàn",
+     null,
+     36159,
+     36159,
+     null,
+     1808,
+     1446
+    ],
+    [
+     "6",
+     "TBKHH+NĐ khí trong nước, chuyển LNG/ kèm hydro/hoàn toàn",
+     159,
+     8043,
+     8203,
+     32,
+     402,
+     328
+    ],
+    [
+     "7",
+     "Nguồn NĐ linh hoạt",
+     242,
+     16233,
+     16475,
+     48,
+     812,
+     659
+    ],
+    [
+     "8",
+     "Điện sinh khối, rác và NLTT khác",
+     12105,
+     13895,
+     26000,
+     2421,
+     695,
+     1040
+    ],
+    [
+     "9",
+     "Thủy điện",
+     11792,
+     12390,
+     24182,
+     2358,
+     619,
+     967
+    ],
+    [
+     "10",
+     "Điện gió trên bờ, gần bờ",
+     37357,
+     47319,
+     84676,
+     7471,
+     2366,
+     3387
+    ],
+    [
+     "11",
+     "Điện gió ngoài khơi",
+     6083,
+     189086,
+     195170,
+     1217,
+     9454,
+     7807
+    ],
+    [
+     "12",
+     "Điện mặt trời",
+     20524,
+     121503,
+     142027,
+     4105,
+     6075,
+     5681
+    ],
+    [
+     "13",
+     "Thủy điện tích năng và pin lưu trữ",
+     10749,
+     95833,
+     106583,
+     2150,
+     4792,
+     4263
+    ],
+    [
+     "II",
+     "Lưới truyền tải điện",
+     20406,
+     68824,
+     89230,
+     4081,
+     3441,
+     3569
+    ],
+    [
+     "",
+     "Tổng",
+     134875,
+     808136,
+     943011,
+     26975,
+     40407,
+     37720
+    ]
+   ],
+   "status": "extracted",
+   "note": "Dòng I là tổng nguồn (cha của 1–13); Tổng = I + II. Hồ sơ ghi 'kemg hydro' (lỗi chính tả) ở dòng 6."
+  },
+  {
+   "id": "Bảng 7.4",
+   "title": "Tổng hợp vốn đầu tư phát triển điện lực quốc gia giai đoạn 2026 – 2050 (quy đổi đồng)",
+   "page": "365",
+   "section": "7.3",
+   "topic": "capex",
+   "unit": "tỷ đồng; tỷ đồng/năm (cột TB)",
+   "scenario": "KB2A",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Hạng mục",
+    "2026–2030",
+    "2031–2050",
+    "2026–2050",
+    "TB/năm 2026–2030",
+    "TB/năm 2031–2050",
+    "TB/năm 2026–2050"
+   ],
+   "rows": [
+    [
+     "I",
+     "Vốn đầu tư nguồn điện",
+     3008012,
+     19427640,
+     22435652,
+     601602,
+     971382,
+     897426
+    ],
+    [
+     "1",
+     "Điện hạt nhân",
+     136828,
+     4784900,
+     4921729,
+     27366,
+     239245,
+     196869
+    ],
+    [
+     "2",
+     "NĐ than đốt kèm sinh khối/amoniac/CCS/hoàn toàn",
+     195171,
+     4641,
+     199812,
+     39034,
+     232,
+     7992
+    ],
+    [
+     "3",
+     "TBKHH sử dụng LNG mới",
+     74200,
+     435833,
+     510033,
+     14840,
+     21792,
+     20401
+    ],
+    [
+     "4",
+     "TBKHH LNG kèm CCS/hydro/hoàn toàn",
+     null,
+     950194,
+     950194,
+     null,
+     47510,
+     38008
+    ],
+    [
+     "6",
+     "TBKHH+NĐ khí trong nước, chuyển LNG/ kèm hydro/hoàn toàn",
+     4188,
+     211366,
+     215554,
+     838,
+     10568,
+     8622
+    ],
+    [
+     "7",
+     "Nguồn NĐ linh hoạt",
+     6349,
+     426570,
+     432919,
+     1270,
+     21328,
+     17317
+    ],
+    [
+     "8",
+     "Điện sinh khối, rác và NLTT khác",
+     318089,
+     365139,
+     683228,
+     63618,
+     18257,
+     27329
+    ],
+    [
+     "9",
+     "Thủy điện",
+     309870,
+     325579,
+     635449,
+     61974,
+     16279,
+     25418
+    ],
+    [
+     "10",
+     "Điện gió trên bờ, gần bờ",
+     981656,
+     1243457,
+     2225112,
+     196331,
+     62173,
+     89004
+    ],
+    [
+     "11",
+     "Điện gió ngoài khơi",
+     159856,
+     4968808,
+     5128665,
+     31971,
+     248440,
+     205147
+    ],
+    [
+     "12",
+     "Điện mặt trời",
+     539330,
+     3192848,
+     3732178,
+     107866,
+     159642,
+     149287
+    ],
+    [
+     "13",
+     "Thủy điện tích năng và pin lưu trữ",
+     282475,
+     2518303,
+     2800779,
+     56495,
+     125915,
+     112031
+    ],
+    [
+     "II",
+     "Lưới truyền tải điện",
+     536234,
+     1808564,
+     2344798,
+     107247,
+     90428,
+     93792
+    ],
+    [
+     "",
+     "Tổng",
+     3544247,
+     21236204,
+     24780450,
+     708849,
+     1061810,
+     991218
+    ]
+   ],
+   "status": "extracted",
+   "note": "Tiêu đề trùng Bảng 7.3 trong hồ sơ, khác đơn vị (tỷ đồng). Hồ sơ không ghi tỷ giá; tỷ lệ suy ra ≈ 26.278 đồng/USD."
+  },
+  {
+   "id": "Bảng 8.1",
+   "title": "Ước tính phát thải CO₂ thực hiện của các kịch bản chính (triệu tấn CO₂)",
+   "page": "367",
+   "section": "8.2.1",
+   "topic": "emission",
+   "unit": "triệu tấn CO₂",
+   "scenario": "KB1A/KB2A/KB2B",
+   "scope": "Ngành sản xuất điện",
+   "columns": [
+    "Kịch bản",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "rows": [
+    [
+     "KB1A",
+     216,
+     254,
+     232,
+     162,
+     48
+    ],
+    [
+     "KB2A",
+     216,
+     274,
+     290,
+     207,
+     61
+    ],
+    [
+     "KB2B",
+     208,
+     256,
+     270,
+     207,
+     61
+    ]
+   ],
+   "status": "extracted",
+   "note": "KB1A: giới hạn phát thải ~47% giới hạn ngành năng lượng, không tính chi phí carbon; KB2A (kịch bản chọn) ~60%, không tính chi phí carbon; KB2B cùng giới hạn KB2A, có chi phí carbon."
+  },
+  {
+   "id": "Bảng 8.2",
+   "title": "Các chất ô nhiễm không khí chính từ sản xuất điện và tác động",
+   "page": "371",
+   "section": "8.2.2.1",
+   "topic": "environment",
+   "unit": "",
+   "scenario": "",
+   "scope": "",
+   "columns": [
+    "Chất ô nhiễm",
+    "Nguồn chủ yếu trong ngành điện",
+    "Tác động chính"
+   ],
+   "rows": [
+    [
+     "SO₂",
+     "Đốt than, dầu; điện rác và sinh khối",
+     "Kích ứng đường hô hấp, làm nặng thêm bệnh hen và phổi; góp phần hình thành mưa axit và bụi thứ cấp, ảnh hưởng đến thực vật, đất, nước và vật liệu"
+    ],
+    [
+     "NOx",
+     "Đốt than, khí, LNG, sinh khối ở nhiệt độ cao",
+     "Gây viêm đường hô hấp; tiền chất của ozon mặt đất và bụi thứ cấp; góp phần gây mưa axit và phú dưỡng"
+    ],
+    [
+     "Bụi (PM2.5)",
+     "Đốt than, sinh khối, điện rác",
+     "Xâm nhập sâu vào phổi và máu, tăng bệnh hô hấp, tim mạch và ung thư phổi; làm giảm tầm nhìn"
+    ],
+    [
+     "Kim loại nặng và các chất độc khác (chì, asen, crôm, niken, cadimi, thủy ngân)",
+     "Đi kèm bụi và khí thải từ đốt than, rác",
+     "Độc tính tích lũy với hệ thần kinh, thận và hệ sinh sản; ảnh hưởng lâu dài đến sức khỏe và chuỗi thức ăn"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Bảng định tính."
+  },
+  {
+   "id": "Bảng 8.3",
+   "title": "Phân vùng mức độ ảnh hưởng theo khoảng cách từ nguồn thải",
+   "page": "373",
+   "section": "8.2.2.1",
+   "topic": "environment",
+   "unit": "km",
+   "scenario": "",
+   "scope": "Khí thải nhà máy nhiệt điện",
+   "columns": [
+    "Vùng",
+    "Bán kính",
+    "Đặc điểm"
+   ],
+   "rows": [
+    [
+     "Vùng 1",
+     "1-5 km",
+     "Vùng ảnh hưởng lớn nhất, nồng độ khí ô nhiễm cao nhất"
+    ],
+    [
+     "Vùng 2",
+     "Trên 5-10 km",
+     "Nồng độ giảm, mức ảnh hưởng ít hơn"
+    ],
+    [
+     "Vùng 3",
+     "Trên 10-30 km",
+     "Nồng độ tiếp tục giảm, mức ảnh hưởng thấp hơn"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Hồ sơ nêu vùng chịu ảnh hưởng lớn thường ở khoảng cách 3-10 km từ nguồn thải."
+  },
+  {
+   "id": "Bảng 8.4",
+   "title": "Các cụm nhiệt điện tập trung cần lưu ý về chất lượng không khí",
+   "page": "374",
+   "section": "8.2.2.1",
+   "topic": "environment",
+   "unit": "",
+   "scenario": "KB2A",
+   "scope": "",
+   "columns": [
+    "Khu vực",
+    "Các nhà máy, trung tâm điện"
+   ],
+   "rows": [
+    [
+     "Miền Bắc",
+     "Quảng Ninh, Uông Bí, Cẩm Phả, Mông Dương 1 và 2, Thăng Long, Mạo Khê (Quảng Ninh)"
+    ],
+    [
+     "Miền Trung",
+     "Quỳnh Lập, Nghi Sơn (Nghệ An, Thanh Hóa); Vũng Áng 1 và 2, Nhiệt điện Formosa, Quảng Trạch (Hà Tĩnh, Quảng Bình)"
+    ],
+    [
+     "Miền Trung",
+     "Cà Ná (Ninh Thuận, bổ sung quy hoạch); Vĩnh Tân, Sơn Mỹ (Bình Thuận)"
+    ],
+    [
+     "Miền Nam",
+     "Long Sơn, Phú Mỹ, Bà Rịa, Vedan (Bà Rịa - Vũng Tàu); Long An, Tân Phước, Thủ Đức, Hiệp Phước, Nhơn Trạch, Formosa (Đồng Nai)"
+    ],
+    [
+     "Miền Nam",
+     "Ô Môn, Cần Thơ, Long Phú, Duyên Hải (Trà Vinh); cụm các nhà máy tại Cà Mau, Bạc Liêu"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Ô gộp 'Khu vực' lặp lại ở dòng con. Tên tỉnh giữ theo hồ sơ (địa danh cũ)."
+  },
+  {
+   "id": "Bảng 9.1",
+   "title": "Tổng hợp ước tính vốn đầu tư phát triển điện lực giai đoạn 2026-2050",
+   "page": "404",
+   "section": "9.1.5",
+   "topic": "capex",
+   "unit": "tỷ USD; tỷ USD/năm; %; nghìn tỷ đồng",
+   "scenario": "KB2A",
+   "scope": "Toàn quốc",
+   "columns": [
+    "Hạng mục",
+    "2026–2030",
+    "2031–2050",
+    "2026–2050"
+   ],
+   "rows": [
+    [
+     "Vốn đầu tư nguồn điện (tỷ USD)",
+     114.5,
+     739.3,
+     853.8
+    ],
+    [
+     "Vốn đầu tư lưới điện truyền tải (tỷ USD)",
+     20.4,
+     68.8,
+     89.2
+    ],
+    [
+     "Tổng vốn đầu tư (tỷ USD)",
+     134.9,
+     808.1,
+     943.0
+    ],
+    [
+     "Bình quân hằng năm (tỷ USD/năm)",
+     27.0,
+     40.4,
+     37.7
+    ],
+    [
+     "Cơ cấu nguồn điện/lưới truyền tải (%)",
+     "85/15",
+     "91/9",
+     "90,5/9,5"
+    ],
+    [
+     "Tổng vốn đầu tư quy đổi (nghìn tỷ đồng)",
+     3544,
+     21236,
+     24780
+    ]
+   ],
+   "status": "extracted",
+   "note": "Cơ cấu giữ dạng chuỗi như hồ sơ."
+  }
+ ],
+ "figures": [
+  {
+   "id": "Hình 8.1",
+   "title": "Ước tính phát thải CO₂ theo các kịch bản chính",
+   "page": "368",
+   "topic": "emission",
+   "status": "data",
+   "data": {
+    "columns": [
+     "Kịch bản",
+     "2030",
+     "2035",
+     "2040",
+     "2045",
+     "2050"
+    ],
+    "rows": [
+     [
+      "KB1A",
+      216,
+      254,
+      232,
+      162,
+      48
+     ],
+     [
+      "KB2A",
+      216,
+      274,
+      290,
+      207,
+      61
+     ],
+     [
+      "KB2B",
+      208,
+      256,
+      270,
+      207,
+      61
+     ]
+    ]
+   },
+   "note": "Biểu đồ đường, đơn vị triệu tấn CO₂; nhãn số trên hình chỉ cho KB2A (216/274/290/207/61). Số KB1A, KB2B lấy từ Bảng 8.1 (cùng dữ liệu)."
+  },
+  {
+   "id": "Hình 8.2",
+   "title": "Dự báo xu thế phát thải các khí ô nhiễm (SO₂, NOx, bụi PM2.5) và cơ cấu theo nhóm nguồn điện của kịch bản KB2A",
+   "page": "372",
+   "topic": "emission",
+   "status": "data",
+   "data": {
+    "columns": [
+     "Chất",
+     "2026",
+     "2030",
+     "2035",
+     "2040",
+     "2045",
+     "2050"
+    ],
+    "rows": [
+     [
+      "SO₂ (nghìn tấn)",
+      147.6,
+      178.8,
+      null,
+      null,
+      121.9,
+      27.2
+     ],
+     [
+      "NOx (nghìn tấn)",
+      302.9,
+      344.9,
+      376.2,
+      422.4,
+      288.7,
+      60.1
+     ],
+     [
+      "Bụi PM2.5 (nghìn tấn)",
+      19.1,
+      23.5,
+      25.1,
+      25.4,
+      15.9,
+      1.8
+     ]
+    ]
+   },
+   "note": "4 ô: (a) tổng phát thải, (b)(c)(d) cột chồng theo nhóm nguồn (NĐ than; NĐ khí/LNG/dầu; điện rác, sinh khối). Số lấy từ đoạn văn tr. 372 (hình chỉ ghi nhãn 422,4; 178,8; 25,4). SO₂ 2035–2040 hồ sơ chỉ nêu khoảng 177,0–177,4 nghìn tấn → null. Cơ cấu theo nhóm nguồn không có số ghi rõ, chưa trích."
+  },
+  {
+   "id": "Hình 8.3",
+   "title": "Mức độ tác động cộng hưởng do các dự án nhiệt điện theo kịch bản của Đề án",
+   "page": "373",
+   "topic": "environment",
+   "status": "referenced",
+   "note": "Bản đồ, không có số liệu ghi rõ."
+  },
+  {
+   "id": "Hình 8.4",
+   "title": "Bản đồ phân vùng thiên tai",
+   "page": "393",
+   "topic": "environment",
+   "status": "referenced",
+   "note": "Bản đồ, không có số."
+  },
+  {
+   "id": "Hình 8.5",
+   "title": "Bản đồ phân vùng hiểm họa ở Việt Nam",
+   "page": "394",
+   "topic": "environment",
+   "status": "referenced",
+   "note": "Bản đồ, không có số."
+  },
+  {
+   "id": "Hình 8.6",
+   "title": "Phơi nhiễm trong trường hợp sự cố hạt nhân",
+   "page": "397",
+   "topic": "environment",
+   "status": "referenced",
+   "note": "Sơ đồ các con đường phơi nhiễm (mây phóng xạ, hô hấp, hấp thụ qua rau và sữa, tia γ trực tiếp và từ bầu trời); không có số."
+  }
+ ],
+ "sections": [
+  {
+   "id": "7.1",
+   "title": "Cập nhật vốn đầu tư cho phát triển nguồn điện",
+   "page": "362",
+   "topic": "capex",
+   "summary": [
+    "Vốn nguồn xác định từ khối lượng xây dựng các loại nguồn và suất vốn đầu tư Chương 3, có xét tính khả thi.",
+    "Tổng vốn nguồn 2026–2050: 853,8 tỷ USD (KB2A).",
+    "2026–2030: 114,5 tỷ USD (văn bản ghi TB 22,3 tỷ USD/năm; bảng cho 22,9); 2031–2050: 739,3 tỷ USD, TB 36,9 tỷ USD/năm.",
+    "Phân theo 12 loại nguồn, 5 giai đoạn 5 năm (Bảng 7.1); vốn tăng mạnh 2041–2050 do điện gió ngoài khơi, hạt nhân, lưu trữ."
+   ]
+  },
+  {
+   "id": "7.2",
+   "title": "Cập nhật vốn đầu tư cho phát triển lưới điện",
+   "page": "362-363",
+   "topic": "capex",
+   "summary": [
+    "Ước tính theo khối lượng đường dây/trạm từng cấp điện áp, suất vốn HVDC/HVAC Chương 3; TBA 220 kV theo QĐ 425/QĐ-BXD (30/3/2026) và QĐ 05/QĐ-HĐTV EVN (17/1/2023), giá USD 2025.",
+    "Tổng vốn lưới 2026–2050: 89,2 tỷ USD; 2026–2030: 20,4 tỷ USD (TB 4,1 tỷ/năm); 2031–2050: 68,8 tỷ USD (TB 3,4 tỷ/năm); bình quân cả kỳ 3,6 tỷ USD/năm.",
+    "HVDC (trạm chuyển đổi + đường dây) và HVAC 765 kV chỉ phát sinh từ 2031; 2026–2030 tập trung đường dây 500 kV (8,6 tỷ USD) và 220 kV (6,5 tỷ USD) xây mới."
+   ]
+  },
+  {
+   "id": "7.3",
+   "title": "Cập nhật vốn đầu tư phát triển điện lực đến năm 2050",
+   "page": "363-365",
+   "topic": "capex",
+   "summary": [
+    "Theo kịch bản điều hành 2A: 2026–2030 tổng 134,9 tỷ USD (nguồn 114,5; lưới 220–500 kV 20,4), cơ cấu 85/15, TB 27,0 tỷ USD/năm (22,9 nguồn + 4,1 lưới).",
+    "2031–2050: 808,1 tỷ USD (nguồn 739,3; lưới 68,8 gồm 220–500 kV, HVDC, HVAC), cơ cấu 91/9, TB 40,4 tỷ USD/năm (37,0 + 3,4).",
+    "Cả kỳ 2026–2050: 943,0 tỷ USD ≈ 24.780 nghìn tỷ đồng (Bảng 7.3, 7.4)."
+   ]
+  },
+  {
+   "id": "8.1",
+   "title": "Nhu cầu sử dụng đất cho phát triển nguồn, lưới điện",
+   "page": "366-367",
+   "topic": "land",
+   "summary": [
+    "Đất cần huy động cho nguồn và lưới: gần 150 nghìn ha đến 2030, thêm hơn 311 nghìn ha giai đoạn 2031–2050.",
+    "QH sử dụng đất QG (NQ 39/2021/QH15) chỉ dành ~90,42 nghìn ha cho công trình năng lượng đến 2030 → cần điều chỉnh cho phù hợp.",
+    "Thống kê đất 2025 (QĐ 2499/QĐ-BTNMT): tổng 33,21 triệu ha; chỉ còn ~942 nghìn ha đất chưa sử dụng, phần phù hợp cho công trình điện rất hạn chế.",
+    "Rủi ro phải chuyển đổi đất rừng, đất nông nghiệp; ảnh hưởng sinh kế, tái định cư, văn hóa cộng đồng."
+   ]
+  },
+  {
+   "id": "8.2.1",
+   "title": "Biến đổi khí hậu: phát thải KNK và tác động",
+   "page": "367-371",
+   "topic": "emission",
+   "summary": [
+    "CO₂ ngành điện KB2A: 216 (2030) → 274 (2035) → đỉnh 290 (2040) → 207 (2045) → 61 triệu tấn (2050); cường độ 0,36 → 0,04 tCO₂/MWh.",
+    "Phát thải tăng đến 2040 do than giữ ~32,4 GW (213→211 TWh) trong khi nhiệt điện linh hoạt LNG tăng 3,7→23,3 GW (6,4→>50 TWh).",
+    "Đỉnh 2035 trong QĐ 896/QĐ-TTg là mục tiêu tổng phát thải quốc gia, không riêng ngành điện; năng lượng 2050 ≤101 triệu tấn CO₂tđ (giảm 91,6% so với BAU).",
+    "KB2B (có giá carbon) không làm thay đổi lớn cơ cấu dài hạn; chi phí sản xuất điện KB2A tăng 10,4 → 13,7 UScent/kWh (2030–2050), giá thành bình quân +32%.",
+    "Rủi ro: nhà máy than giảm giờ chạy, tài sản kém hiệu quả; CBAM EU vận hành từ 1/1/2026 (xi măng, phân bón, điện, hydro...)."
+   ]
+  },
+  {
+   "id": "8.2.2.1",
+   "title": "Quản lý khí thải",
+   "page": "371-375",
+   "topic": "environment",
+   "summary": [
+    "KB2A: SO₂ 147,6 (2026) → 178,8 (2030) → 27,2 nghìn tấn (2050); NOx đỉnh 422,4 (2040) → 60,1; PM2.5 đỉnh 25,4 (2040) → 1,8 nghìn tấn.",
+    "2026–2050: NOx giảm ~80%, SO₂ ~82%, PM2.5 ~90%.",
+    "Vùng ảnh hưởng khí thải: 1–5 km (lớn nhất), 5–10 km, 10–30 km; cụm cần lưu ý: Hải Phòng, Quảng Ninh, Thái Bình, Thanh Hóa, Bình Thuận, Đồng Nai (Bảng 8.4).",
+    "Hạt nhân KB2A: 5,31 GW (2040), 14,07 GW (2045), ~30,77 GW (2050); liều bức xạ trong bán kính 80 km ~0,01 mSv/năm so với nền tự nhiên 2,4 mSv/năm; giới hạn dân chúng 1 mSv/năm."
+   ]
+  },
+  {
+   "id": "8.2.2.2",
+   "title": "Quản lý nước thải",
+   "page": "375-383",
+   "topic": "environment",
+   "summary": [
+    "Thủy điện cuối 2025 ~24.640 MW (28,1% công suất), ~550 hồ chứa, dung tích ~55 tỷ m³ (79% tổng dung tích hồ chứa cả nước).",
+    "Thủy điện nhỏ 11.188 MW trong định hướng có thể tác động lớn tới sông suối, rừng; khuyến nghị thủy điện nhỏ không đập, cột nước thấp.",
+    "Nước làm mát nhiệt điện: khí ~10,6 lít/kWh, than ~72,6 lít/kWh (EIA); nhu cầu đạt đỉnh 2035, có thể hàng tỷ m³; nước thải nóng hơn 7–8,5°C.",
+    "Nhà máy 1.200 MW thải ~200–250 m³/h nước thải sản xuất; QCVN 40:2025/BTNMT áp dụng.",
+    "Hạt nhân: 1.514–2.725 lít/MWh; nhu cầu ~114 triệu m³ (2040) và ~68 tỷ m³ (2050) theo hồ sơ (nghi lỗi đơn vị)."
+   ]
+  },
+  {
+   "id": "8.2.2.3",
+   "title": "Quản lý chất thải rắn",
+   "page": "383-385",
+   "topic": "environment",
+   "summary": [
+    "Tro xỉ nhiệt điện than xử lý theo Chỉ thị 08/CT-TTg (2021), làm vật liệu xây dựng.",
+    "Chất thải tích lũy ĐMT đến 2050: 11,2 triệu tấn (tổn thất sớm) – 12,6 triệu tấn (tổn thất thường xuyên); điện gió 606 nghìn tấn / 108 nghìn tấn.",
+    "BESS: gần 19 GW (2030) → ~124 GW (2050), tuổi thọ giả định ~10 năm; pin thu hồi, tái chế theo quy định chất thải nguy hại.",
+    "Chất thải hạt nhân 3 nhóm (nhiên liệu đã qua sử dụng; hoạt độ cao; trung bình/thấp); liều hiệu dụng < 50 μSv/năm."
+   ]
+  },
+  {
+   "id": "8.2.3",
+   "title": "Tài nguyên thiên nhiên, di sản, đa dạng sinh học: sàng lọc không gian phát triển điện",
+   "page": "386-392",
+   "topic": "environment",
+   "summary": [
+    "Sàng lọc theo phân vùng môi trường Điều 22–23 NĐ 08/2022/NĐ-CP (VBHN 49/VBHN-BNNMT 17/4/2026): vùng bảo vệ nghiêm ngặt, hạn chế phát thải, vùng khác.",
+    "Địa bàn ưu tiên kiểm tra ranh giới: Hạ Long – Cẩm Phả – Bái Tử Long, Thái Thụy – Tiền Hải, Hòn Cau – Vĩnh Tân; rà soát Hòn Mê – Nghi Sơn, Vũng Áng – Quảng Trạch, Cà Ná – Sơn Mỹ, Vân Phong, Cần Giờ.",
+    "Thủy điện/tích năng: xét cả hồ trên và hồ dưới; trồng rừng thay thế không chứng minh phục hồi tương đương.",
+    "Sinh khối: 600 MW (2026) → gần 9.000 MW (2050), cần kiểm soát khai thác nhiên liệu từ rừng.",
+    "Điện gió: chim, dơi, tiếng ồn, hiệu ứng wake; hạt nhân Ninh Thuận gần san hô, rùa biển, vịnh Vĩnh Hy; lưới truyền tải chia cắt sinh cảnh."
+   ]
+  },
+  {
+   "id": "8.2.3.1",
+   "title": "Quản lý rủi ro, thiên tai và an toàn",
+   "page": "392-398",
+   "topic": "environment",
+   "summary": [
+    "Rủi ro: bão lũ, ngập lụt, hạn hán, sạt lở, xâm nhập mặn, giông sét, cháy nổ TBA, kho cảng LNG, bồn dầu; thủy điện chịu rủi ro nhiều nhất.",
+    "Tác động hai chiều: thiên tai ảnh hưởng công trình và vận hành hồ chứa làm tăng ngập/cạn hạ du (đặc biệt thủy điện nhỏ tư nhân).",
+    "An toàn: cháy nổ (nhiệt điện, TBA, đường dây), an toàn đập (thủy điện), địa chất và phóng xạ (hạt nhân).",
+    "Hạt nhân: thiết kế cho mưa lũ tần suất 1%, cao độ nền nhà máy 10 m; đánh giá 'sự cố chính' và 'sự cố giả định' (mất chất tải nhiệt, vỡ ống hơi chính)."
+   ]
+  },
+  {
+   "id": "9.1.1",
+   "title": "Sơ bộ tình hình thực hiện QHĐ VIII điều chỉnh",
+   "page": "399-400",
+   "topic": "context",
+   "summary": [
+    "2025: ĐTP ~288 tỷ kWh, Pmax 54 GW = 93% và 99% dự báo QHĐ VIII ĐC (310 tỷ kWh, 55 GW); 6T/2026 ~152 tỷ kWh (+10%).",
+    "Nguồn 2025–2030 cần ~116 GW mới: 4,6 GW đã vận hành (4%), >11 GW đang thi công (10%), ~51 GW đã có NĐT/chủ trương (44%), ~49 GW (42%) chưa có chủ trương.",
+    "LNG: 15 dự án/25,6 GW, mới Nhơn Trạch 3, 4 (1.624 MW) vận hành, Hiệp Phước GĐ1 (1.200 MW) đang xây; 14 dự án tích năng (>6.200 MW) mới 1 đang xây; điện gió ngoài khơi 6.000 MW chưa dự án nào được duyệt chủ trương.",
+    "Lưới 2025–2030 cần 121.350 MVA TBA 500 kV, 14.700 km ĐZ 500 kV, 120.550 MVA TBA 220 kV, 24.400 km ĐZ 220 kV; đến 9/2026 mới đạt 11% / 4% / 8% / 7%; EVNNPT huy động ~13 nghìn tỷ đồng/năm.",
+    "Rủi ro lớn về cung ứng điện 2027–2030."
+   ]
+  },
+  {
+   "id": "9.1.2",
+   "title": "Điều chỉnh dự báo phụ tải",
+   "page": "400-401",
+   "topic": "demand",
+   "summary": [
+    "ĐTP/Pmax 2030: thấp 455,9 tỷ kWh/81,7 GW; TB 493,8/88,5; cao 543,5/97,4. 2050: 1.070,9/178,0; 1.219,3/202,7; 1.437,7/239,0.",
+    "Tăng trưởng ĐTP 2026–2030: 9,5% / 11,2% / 13,4%/năm.",
+    "So với QHĐ VIII ĐC: 2030 KB TB và cao giảm 6,6–14,2 tỷ kWh, Pmax giảm 1,2–2,6 GW; nhìn chung thấp hơn ~3%.",
+    "Phụ tải mới: TTDL 2–3%, xe điện 0,7–2,6%, hydro xanh 0,2–1% tổng nhu cầu (2030–2035); nguồn và lưới tính theo kịch bản phụ tải cao."
+   ]
+  },
+  {
+   "id": "9.1.3",
+   "title": "Phương án điều chỉnh nguồn điện",
+   "page": "401-402",
+   "topic": "capacity",
+   "summary": [
+    "Chọn KB2A (giới hạn CO₂ ngành điện = 60% ngành năng lượng, không chi phí carbon); so sánh KB2A.1–2A.5; phụ thuộc nhập khẩu năng lượng <50%.",
+    "Thâm nhập NET NLTT/Pmax khuyến cáo ≤40–45% (NSMO).",
+    "2030 (phụ tải thấp – cao): nhiệt điện 47,2–47,8 GW; thủy điện 29,4–33,1; gió trên bờ/gần bờ 15,0–38,6; mặt trời 62–82; lưu trữ 13,3–25,1; nhập khẩu 9,9–12 GW.",
+    "2035: nhiệt điện 50,7–87,4 GW; gió ngoài khơi 0–17; mặt trời 138–172; lưu trữ 36–53; nhập khẩu 17,5–19 GW.",
+    "2050: hạt nhân 8,7–30,8 GW; nhiệt điện 68,5–124,5; gió ngoài khơi 46–125; mặt trời 311–395; lưu trữ 137–175; nhập khẩu 29,6 GW."
+   ]
+  },
+  {
+   "id": "9.1.4",
+   "title": "Phương án điều chỉnh lưới điện truyền tải",
+   "page": "402-403",
+   "topic": "grid",
+   "summary": [
+    "Điện năng qua 5 giao diện chính 215 tỷ kWh (2030) → 622 tỷ kWh (2050), ~5,5%/năm.",
+    "Trung – Bắc: ĐZ 500 kV Vũng Áng – Hòa Bình 2 – Tây Hà Nội (2028), Quỳnh Lưu – ... – Hưng Yên 1 (2030); HVDC ±800 kV DHNTB1 – ĐBSH ~1.050 km, LCC ~3.466 triệu USD; HVDC Trung – Bắc 36.000 MW (2045), 40.000 MW (2050).",
+    "Trung – Nam: giao diện DHNTB2 – ĐNB 87 → 265 tỷ kWh, rủi ro N-1 từ 2028; đẩy sớm Krông Búk – Tây Ninh 1 (2028), Ninh Sơn – Chơn Thành (2029); 04 ĐZ mạch kép 765 kV từ 2040.",
+    "Khối lượng 2026–2050: TBA 500 kV ~472.300 MVA, ĐZ 500 kV ~37.978 km, TBA 220 kV ~478.647 MVA, ĐZ 220 kV ~46.601 km; HVAC 765 kV 90.000 MVA/4.080 km; HVDC 79.000–83.000 MW, 11.800 km."
+   ]
+  },
+  {
+   "id": "9.1.5",
+   "title": "Ước tính vốn đầu tư",
+   "page": "403-404",
+   "topic": "capex",
+   "summary": [
+    "Tổng 2026–2050 theo KB2A ~943,0 tỷ USD (~24,78 triệu tỷ đồng): nguồn 853,8, lưới 89,2 tỷ USD.",
+    "2026–2030: 134,9 tỷ USD, TB 27,0 tỷ/năm; vốn lưới ~536,2 nghìn tỷ đồng (~107 nghìn tỷ/năm), vượt xa khả năng huy động của EVNNPT.",
+    "2031–2050: 808,1 tỷ USD, TB 40,4 tỷ/năm.",
+    "Gió ngoài khơi (~195,2), hạt nhân (~187,3), mặt trời (~142,0 tỷ USD) chiếm ~61% vốn nguồn.",
+    "Cần huy động đa dạng (DNNN, tư nhân, ODA, tín dụng xanh), cơ chế giá, bảo lãnh, chia sẻ rủi ro."
+   ]
+  },
+  {
+   "id": "9.2",
+   "title": "Kiến nghị chung",
+   "page": "404",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Kiến nghị Chính phủ sớm phê duyệt hoặc ủy quyền phê duyệt (quy trình rút gọn) QHĐ VIII điều chỉnh."
+   ]
+  },
+  {
+   "id": "9.2.1",
+   "title": "Nhóm kiến nghị về phát triển năng lượng tái tạo và nguồn lưu trữ",
+   "page": "404-405",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Ban hành khung giá, cơ chế ưu đãi điện mặt trời (mặt đất, nổi, mái nhà), đặc biệt miền Bắc; hỗ trợ ĐMT mái nhà tại KCN, thương mại, công sở, hộ dân.",
+    "Nghiên cứu cơ chế khuyến khích và khung giá điện gió theo vùng, chú trọng miền Bắc.",
+    "Sớm hoàn thiện khung pháp lý, cơ chế giá, lộ trình điện gió ngoài khơi (cơ quan chịu trách nhiệm, giao khu vực biển, bảo lãnh, chia sẻ rủi ro).",
+    "Ban hành giá công suất, giá dịch vụ phụ trợ, khung giá cho lưu trữ (BESS kèm NLTT và độc lập, thủy điện tích năng); cơ chế đặc thù đẩy nhanh tích năng chưa có chủ trương.",
+    "Thường xuyên rà soát ĐMT mái nhà tại địa phương, KCN, KCX cho phù hợp hạ tầng lưới, an ninh hệ thống.",
+    "Nghiên cứu tiềm năng, lộ trình điện sinh khối, rác, địa nhiệt; cắt giảm thủ tục, phân cấp cho địa phương."
+   ]
+  },
+  {
+   "id": "9.2.2",
+   "title": "Nhóm kiến nghị về phát triển điện hạt nhân",
+   "page": "405",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Sớm triển khai ĐHN Ninh Thuận theo chủ trương Quốc hội; rà soát địa điểm ĐHN tại miền Bắc.",
+    "Lập quy hoạch phát triển ĐHN theo Luật Quy hoạch và Luật Năng lượng nguyên tử; cập nhật vào các quy hoạch liên quan.",
+    "Nghiên cứu cơ chế đặc thù về đầu tư, huy động vốn; hạ tầng; nhân lực, KHCN hạt nhân; đánh giá nội địa hóa."
+   ]
+  },
+  {
+   "id": "9.2.3",
+   "title": "Nhóm kiến nghị về phát triển nguồn điện truyền thống",
+   "page": "405-406",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Ban hành giá điện hai thành phần cho LNG và nguồn linh hoạt do DN trong nước làm; tháo gỡ đàm phán PPA, hợp đồng khí, đặt hàng thiết bị.",
+    "Xây chuỗi hạ tầng LNG (đặc biệt miền Bắc); đẩy nhanh trung tâm điện khí Ô Môn; đánh giá lại khí Cá Voi Xanh, Báo Vàng và phương án thay thế.",
+    "Lộ trình chuyển đổi nhiên liệu than/khí (đốt kèm sinh khối, amoniac, hydro; CCS) hướng Net Zero 2050; chính sách phát triển hydro, amoniac.",
+    "Đẩy nhanh nhiệt điện than đang xây và nguồn nền miền Bắc đến 2035; rà soát thủy điện mở rộng, an toàn đập, hồ chứa."
+   ]
+  },
+  {
+   "id": "9.2.4",
+   "title": "Nhóm kiến nghị về xuất nhập khẩu điện",
+   "page": "406",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Chiến lược dài hạn nhập khẩu điện từ Lào, Trung Quốc; giữ phụ thuộc nhập khẩu trong giới hạn an toàn.",
+    "Sớm lập đề án đấu nối tổng thể nguồn nhập khẩu từ Lào; bảo đảm công suất, sản lượng, thời hạn và giá nhập khẩu dài hạn ổn định.",
+    "Nghiên cứu phương án xuất khẩu điện, kết nối lưới ASEAN."
+   ]
+  },
+  {
+   "id": "9.2.5",
+   "title": "Nhóm kiến nghị về phát triển lưới điện truyền tải",
+   "page": "406",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Chuẩn bị đầu tư ngay HVDC ±800 kV DHNTB1 – ĐBSH và ĐZ 500 kV cấp bách (Vũng Áng – Hòa Bình 2 – Tây Hà Nội, Krông Búk – Tây Ninh 1, Ninh Sơn – Chơn Thành).",
+    "Đồng bộ nguồn – lưới: gắn trách nhiệm tiến độ giữa chủ đầu tư nguồn và lưới giải tỏa.",
+    "Đa dạng vốn lưới: chính sách BOT truyền tải, tư nhân tham gia; cơ chế bảo đảm vốn và cập nhật phí truyền tải cho EVNNPT.",
+    "Thử nghiệm công nghệ mới (HVDC, 765 kV, FACTS, dây tăng khả năng tải, lưới thông minh); sớm bảo vệ quỹ đất, hành lang tuyến liên miền."
+   ],
+   "note": "Hồ sơ đánh số các kiến nghị nhóm này từ 4 đến 7 (không có 1–3)."
+  },
+  {
+   "id": "9.2.6",
+   "title": "Các cơ chế chính sách cần rà soát, cập nhật bổ sung để thúc đẩy phát triển nguồn điện",
+   "page": "406-407",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Điện mặt trời (cả mái nhà), đặc biệt miền Bắc: khung giá đủ hấp dẫn, hỗ trợ lắp mái nhà.",
+    "Điện gió: khung giá đủ hấp dẫn.",
+    "Lưu trữ: giá công suất, giá dịch vụ phụ trợ.",
+    "LNG, nguồn linh hoạt do DN trong nước làm: giá điện hai thành phần.",
+    "BOT truyền tải điện.",
+    "Khung giá cho tổ hợp NLTT + lưu trữ (BESS, tích năng).",
+    "Giảm thủ tục chuẩn bị đầu tư; xem xét cơ chế chỉ định nhà đầu tư nguồn đủ năng lực trong bối cảnh nguy cơ thiếu điện 2027–2030."
+   ]
+  },
+  {
+   "id": "9.2.7",
+   "title": "Cơ chế quản lý rủi ro trong triển khai thực hiện quy hoạch",
+   "page": "407",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Cam kết đồng bộ giữa nhà đầu tư nguồn và lưới: bên chậm bị phạt tiền theo mỗi ngày chậm.",
+    "Địa phương triển khai chậm bị chuyển công suất nguồn sang địa phương làm tốt hơn.",
+    "Hằng năm Bộ Công Thương (Cục Điện lực chủ trì) rà soát tổng thể thực hiện quy hoạch nguồn – lưới để điều chỉnh, chuyển công suất giữa các tỉnh."
+   ]
+  },
+  {
+   "id": "9.2.8",
+   "title": "Phối hợp thực hiện giữa các bên liên quan (phân công trách nhiệm)",
+   "page": "407-408",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Chính phủ/Thủ tướng: thông qua chủ trương lớn, ủy quyền Bộ Công Thương phê duyệt, điều chỉnh quy hoạch điện.",
+    "Bộ Công Thương: phê duyệt/điều chỉnh quy hoạch; ban hành cơ chế; giám sát địa phương; chuyển công suất; khung giá nguồn, giá hai thành phần, thị trường điện, hồ sơ xuất nhập khẩu điện.",
+    "EVN: không làm chức năng quản lý nhà nước (hồ sơ nhập khẩu, đề xuất khung giá); tập trung chiến lược đầu tư nguồn.",
+    "EVNNPT: hằng năm cập nhật phí truyền tải; đề xuất dự án lưới dùng vốn ngân sách trong 5 năm tới.",
+    "Địa phương: triển khai dự án theo quy hoạch, bảo đảm lộ trình từng năm."
+   ]
+  },
+  {
+   "id": "9.2.9",
+   "title": "Bộ công cụ quản lý và bộ chỉ số theo dõi thực hiện QHĐ",
+   "page": "408",
+   "topic": "kpi",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Công cụ: chuyển công suất giữa địa phương khi không đạt kế hoạch; mục tiêu an ninh cung cấp điện mọi tình huống.",
+    "KPI PCOD – công suất đóng điện của địa phương (tháng, quý, năm).",
+    "KPI PKC – công suất khởi công; KPI PCTĐT – công suất được cấp chủ trương đầu tư (tháng, quý, năm).",
+    "KPI TKC trễ – tổng số ngày khởi công trễ so với QĐ chủ trương đầu tư (tháng, quý, năm).",
+    "KPI TCOD trễ – tổng số ngày đóng điện trễ so với QĐ chủ trương đầu tư (tháng, quý, năm)."
+   ]
+  },
+  {
+   "id": "9.2.10",
+   "title": "Nhóm kiến nghị về sử dụng đất, bảo vệ môi trường và phát triển bền vững",
+   "page": "409",
+   "topic": "recommendation",
+   "tag": "Kiến nghị trong hồ sơ",
+   "summary": [
+    "Tích hợp sàng lọc không gian (khu bảo tồn, rừng, di sản, vùng bảo vệ nghiêm ngặt) vào chọn địa điểm, hành lang tuyến; bố trí quỹ đất, chuyển mục đích kịp thời.",
+    "Hướng dẫn và hạ tầng xử lý chất thải đặc thù (tro xỉ, pin mặt trời, BESS, chất thải phóng xạ); kiểm soát khí thải, nước làm mát, nước thải nhiệt điện.",
+    "Nghiên cứu thị trường carbon, hạn ngạch phát thải, hạ tầng CCS đến 2050; tăng cường phòng chống thiên tai, an toàn thủy điện, điện hạt nhân."
+   ]
+  }
+ ],
+ "series": [
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.nuclear",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "nuclear",
+   "label": "Điện hạt nhân",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 5207,
+    "2031–2035": 10414,
+    "2036–2040": 19092,
+    "2041–2045": 52525,
+    "2046–2050": 100057,
+    "2031–2050": 182088,
+    "2026–2050": 187295
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.nuclear.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "nuclear",
+   "label": "Điện hạt nhân",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 136828,
+    "2031–2050": 4784900,
+    "2026–2050": 4921729
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.nuclear.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "nuclear",
+   "label": "Điện hạt nhân",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 1041,
+    "2031–2050": 9104,
+    "2026–2050": 7492
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "NĐ than đốt kèm sinh khối/amoniac/CCS/chuyển hoàn toàn. ",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.coal_cofire",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "coal_cofire",
+   "label": "NĐ than đốt kèm sinh khối/amoniac/CCS/hoàn toàn",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 7427,
+    "2031–2035": 177,
+    "2036–2040": null,
+    "2041–2045": null,
+    "2046–2050": null,
+    "2031–2050": 177,
+    "2026–2050": 7604
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.coal_cofire.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "coal_cofire",
+   "label": "NĐ than đốt kèm sinh khối/amoniac/CCS/hoàn toàn",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 195171,
+    "2031–2050": 4641,
+    "2026–2050": 199812
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.coal_cofire.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "coal_cofire",
+   "label": "NĐ than đốt kèm sinh khối/amoniac/CCS/hoàn toàn",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 1485,
+    "2031–2050": 9,
+    "2026–2050": 304
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.lng",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "lng",
+   "label": "TBKHH sử dụng LNG mới",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 2824,
+    "2031–2035": 16585,
+    "2036–2040": null,
+    "2041–2045": null,
+    "2046–2050": null,
+    "2031–2050": 16585,
+    "2026–2050": 19409
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.lng.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "lng",
+   "label": "TBKHH sử dụng LNG mới",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 74200,
+    "2031–2050": 435833,
+    "2026–2050": 510033
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.lng.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "lng",
+   "label": "TBKHH sử dụng LNG mới",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 565,
+    "2031–2050": 829,
+    "2026–2050": 776
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Khóa mới lng_ccs_h2 = TBKHH LNG kèm CCS/hydro/chuyển hoàn toàn. ",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.lng_ccs_h2",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "lng_ccs_h2",
+   "label": "TBKHH LNG kèm CCS/hydro/hoàn toàn",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": null,
+    "2031–2035": null,
+    "2036–2040": null,
+    "2041–2045": null,
+    "2046–2050": 36159,
+    "2031–2050": 36159,
+    "2026–2050": 36159
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.lng_ccs_h2.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "lng_ccs_h2",
+   "label": "TBKHH LNG kèm CCS/hydro/hoàn toàn",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": null,
+    "2031–2050": 950194,
+    "2026–2050": 950194
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.lng_ccs_h2.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "lng_ccs_h2",
+   "label": "TBKHH LNG kèm CCS/hydro/hoàn toàn",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": null,
+    "2031–2050": 1808,
+    "2026–2050": 1446
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Gồm TBKHH + NĐ khí trong nước, chuyển LNG/kèm hydro. ",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.gas_domestic",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "gas_domestic",
+   "label": "TBKHH+NĐ khí trong nước, chuyển LNG/ kèm hydro/hoàn toàn",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 159,
+    "2031–2035": 8043,
+    "2036–2040": null,
+    "2041–2045": null,
+    "2046–2050": null,
+    "2031–2050": 8043,
+    "2026–2050": 8203
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.gas_domestic.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "gas_domestic",
+   "label": "TBKHH+NĐ khí trong nước, chuyển LNG/ kèm hydro/hoàn toàn",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 4188,
+    "2031–2050": 211366,
+    "2026–2050": 215554
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.gas_domestic.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "gas_domestic",
+   "label": "TBKHH+NĐ khí trong nước, chuyển LNG/ kèm hydro/hoàn toàn",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 32,
+    "2031–2050": 402,
+    "2026–2050": 328
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.flex",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "flex",
+   "label": "Nguồn NĐ linh hoạt",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 242,
+    "2031–2035": 2393,
+    "2036–2040": 13840,
+    "2041–2045": null,
+    "2046–2050": null,
+    "2031–2050": 16233,
+    "2026–2050": 16475
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.flex.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "flex",
+   "label": "Nguồn NĐ linh hoạt",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 6349,
+    "2031–2050": 426570,
+    "2026–2050": 432919
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.flex.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "flex",
+   "label": "Nguồn NĐ linh hoạt",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 48,
+    "2031–2050": 812,
+    "2026–2050": 659
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.biomass_other",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "biomass_other",
+   "label": "Điện sinh khối, rác và NLTT khác",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 12105,
+    "2031–2035": 5188,
+    "2036–2040": 4910,
+    "2041–2045": 2455,
+    "2046–2050": 1342,
+    "2031–2050": 13895,
+    "2026–2050": 26000
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.biomass_other.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "biomass_other",
+   "label": "Điện sinh khối, rác và NLTT khác",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 318089,
+    "2031–2050": 365139,
+    "2026–2050": 683228
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.biomass_other.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "biomass_other",
+   "label": "Điện sinh khối, rác và NLTT khác",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 2421,
+    "2031–2050": 695,
+    "2026–2050": 1040
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.hydro",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "hydro",
+   "label": "Thủy điện",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 11792,
+    "2031–2035": 9062,
+    "2036–2040": 3313,
+    "2041–2045": null,
+    "2046–2050": 15,
+    "2031–2050": 12390,
+    "2026–2050": 24182
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.hydro.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "hydro",
+   "label": "Thủy điện",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 309870,
+    "2031–2050": 325579,
+    "2026–2050": 635449
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.hydro.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "hydro",
+   "label": "Thủy điện",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 2358,
+    "2031–2050": 619,
+    "2026–2050": 967
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.wind_onshore",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "wind_onshore",
+   "label": "Điện gió trên bờ, gần bờ",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 37357,
+    "2031–2035": 8258,
+    "2036–2040": 25600,
+    "2041–2045": 13462,
+    "2046–2050": null,
+    "2031–2050": 47319,
+    "2026–2050": 84676
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.wind_onshore.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "wind_onshore",
+   "label": "Điện gió trên bờ, gần bờ",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 981656,
+    "2031–2050": 1243457,
+    "2026–2050": 2225112
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.wind_onshore.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "wind_onshore",
+   "label": "Điện gió trên bờ, gần bờ",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 7471,
+    "2031–2050": 2366,
+    "2026–2050": 3387
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.wind_offshore",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "wind_offshore",
+   "label": "Điện gió ngoài khơi",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 6083,
+    "2031–2035": 24333,
+    "2036–2040": 30246,
+    "2041–2045": 63685,
+    "2046–2050": 70823,
+    "2031–2050": 189086,
+    "2026–2050": 195170
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.wind_offshore.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "wind_offshore",
+   "label": "Điện gió ngoài khơi",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 159856,
+    "2031–2050": 4968808,
+    "2026–2050": 5128665
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.wind_offshore.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "wind_offshore",
+   "label": "Điện gió ngoài khơi",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 1217,
+    "2031–2050": 9454,
+    "2026–2050": 7807
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.solar",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "solar",
+   "label": "Điện mặt trời",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 20524,
+    "2031–2035": 36378,
+    "2036–2040": 29937,
+    "2041–2045": 33195,
+    "2046–2050": 21993,
+    "2031–2050": 121503,
+    "2026–2050": 142027
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.solar.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "solar",
+   "label": "Điện mặt trời",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 539330,
+    "2031–2050": 3192848,
+    "2026–2050": 3732178
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.solar.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "solar",
+   "label": "Điện mặt trời",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 4105,
+    "2031–2050": 6075,
+    "2026–2050": 5681
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Gồm cả thủy điện tích năng và pin lưu trữ. ",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.storage",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "storage",
+   "label": "Thủy điện tích năng và pin lưu trữ",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 10749,
+    "2031–2035": 16595,
+    "2036–2040": 12445,
+    "2041–2045": 30307,
+    "2046–2050": 36486,
+    "2031–2050": 95833,
+    "2026–2050": 106583
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.storage.vnd",
+   "metric": "Vốn đầu tư nguồn điện (quy đổi đồng)",
+   "key": "storage",
+   "label": "Thủy điện tích năng và pin lưu trữ",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 282475,
+    "2031–2050": 2518303,
+    "2026–2050": 2800779
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": "capex_source",
+   "id": "capex.KB2A.src.storage.avg",
+   "metric": "Vốn đầu tư nguồn điện bình quân năm",
+   "key": "storage",
+   "label": "Thủy điện tích năng và pin lưu trữ",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 2150,
+    "2031–2050": 4792,
+    "2026–2050": 4263
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.source",
+   "metric": "Vốn đầu tư nguồn điện",
+   "key": "capex_source",
+   "label": "Tổng vốn đầu tư nguồn điện",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 114469,
+    "2031–2035": 137425,
+    "2036–2040": 139383,
+    "2041–2045": 195629,
+    "2046–2050": 266875,
+    "2031–2050": 739312,
+    "2026–2050": 853781
+   },
+   "src": "Bảng 7.1, tr. 362; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.grid",
+   "metric": "Vốn đầu tư lưới điện truyền tải",
+   "key": "capex_grid",
+   "label": "Lưới truyền tải (220–500 kV, HVAC 765 kV, HVDC)",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 20406,
+    "2031–2035": 20735,
+    "2036–2040": 22585,
+    "2041–2045": 15488,
+    "2046–2050": 10016,
+    "2031–2050": 68824,
+    "2026–2050": 89230
+   },
+   "src": "Bảng 7.2, tr. 363; Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Các giai đoạn 5 năm là cộng nguồn (Bảng 7.1) + lưới (Bảng 7.2); hồ sơ không có dòng tổng 5 năm riêng. 2026–2030 = 134.875 khớp Bảng 7.3.",
+   "parent": null,
+   "id": "capex.KB2A.total",
+   "metric": "Tổng vốn đầu tư phát triển điện lực",
+   "key": "capex_total",
+   "label": "Tổng (nguồn + lưới truyền tải)",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 134875,
+    "2031–2035": 158160,
+    "2036–2040": 161968,
+    "2041–2045": 211117,
+    "2046–2050": 276891,
+    "2031–2050": 808136,
+    "2026–2050": 943011
+   },
+   "src": "Bảng 7.3, tr. 364 (giai đoạn 5 năm = Bảng 7.1 + Bảng 7.2)"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_source.busd",
+   "metric": "Vốn đầu tư (tỷ USD)",
+   "key": "capex_source",
+   "label": "Vốn nguồn điện",
+   "unit": "tỷ USD",
+   "values": {
+    "2026–2030": 114.5,
+    "2031–2050": 739.3,
+    "2026–2050": 853.8
+   },
+   "src": "Bảng 9.1, tr. 404"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_grid.busd",
+   "metric": "Vốn đầu tư (tỷ USD)",
+   "key": "capex_grid",
+   "label": "Vốn lưới truyền tải",
+   "unit": "tỷ USD",
+   "values": {
+    "2026–2030": 20.4,
+    "2031–2050": 68.8,
+    "2026–2050": 89.2
+   },
+   "src": "Bảng 9.1, tr. 404"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_total.busd",
+   "metric": "Vốn đầu tư (tỷ USD)",
+   "key": "capex_total",
+   "label": "Tổng vốn đầu tư",
+   "unit": "tỷ USD",
+   "values": {
+    "2026–2030": 134.9,
+    "2031–2050": 808.1,
+    "2026–2050": 943.0
+   },
+   "src": "Bảng 9.1, tr. 404"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Hồ sơ không ghi tỷ giá; tỷ lệ suy ra ≈ 26.278 đồng/USD (Bảng 7.4 ÷ Bảng 7.3).",
+   "parent": null,
+   "id": "capex.KB2A.capex_source.vnd",
+   "metric": "Vốn đầu tư (quy đổi đồng)",
+   "key": "capex_source",
+   "label": "Vốn nguồn điện",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 3008012,
+    "2031–2050": 19427640,
+    "2026–2050": 22435652
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_source.vnd_avg",
+   "metric": "Vốn đầu tư bình quân năm (quy đổi đồng)",
+   "key": "capex_source",
+   "label": "Vốn nguồn điện",
+   "unit": "tỷ đồng/năm",
+   "values": {
+    "2026–2030": 601602,
+    "2031–2050": 971382,
+    "2026–2050": 897426
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Hồ sơ không ghi tỷ giá; tỷ lệ suy ra ≈ 26.278 đồng/USD (Bảng 7.4 ÷ Bảng 7.3).",
+   "parent": null,
+   "id": "capex.KB2A.capex_grid.vnd",
+   "metric": "Vốn đầu tư (quy đổi đồng)",
+   "key": "capex_grid",
+   "label": "Vốn lưới truyền tải",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 536234,
+    "2031–2050": 1808564,
+    "2026–2050": 2344798
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_grid.vnd_avg",
+   "metric": "Vốn đầu tư bình quân năm (quy đổi đồng)",
+   "key": "capex_grid",
+   "label": "Vốn lưới truyền tải",
+   "unit": "tỷ đồng/năm",
+   "values": {
+    "2026–2030": 107247,
+    "2031–2050": 90428,
+    "2026–2050": 93792
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Hồ sơ không ghi tỷ giá; tỷ lệ suy ra ≈ 26.278 đồng/USD (Bảng 7.4 ÷ Bảng 7.3).",
+   "parent": null,
+   "id": "capex.KB2A.capex_total.vnd",
+   "metric": "Vốn đầu tư (quy đổi đồng)",
+   "key": "capex_total",
+   "label": "Tổng vốn đầu tư",
+   "unit": "tỷ đồng",
+   "values": {
+    "2026–2030": 3544247,
+    "2031–2050": 21236204,
+    "2026–2050": 24780450
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_total.vnd_avg",
+   "metric": "Vốn đầu tư bình quân năm (quy đổi đồng)",
+   "key": "capex_total",
+   "label": "Tổng vốn đầu tư",
+   "unit": "tỷ đồng/năm",
+   "values": {
+    "2026–2030": 708849,
+    "2031–2050": 1061810,
+    "2026–2050": 991218
+   },
+   "src": "Bảng 7.4, tr. 365"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Mục 7.1 ghi 22,3 tỷ USD/năm cho 2026–2030 — lệch với 22,894 (xem checks).",
+   "parent": null,
+   "id": "capex.KB2A.capex_source.avg",
+   "metric": "Vốn đầu tư bình quân năm",
+   "key": "capex_source",
+   "label": "Vốn nguồn điện",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 22894,
+    "2031–2050": 36966,
+    "2026–2050": 34151
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "capex.KB2A.capex_grid.avg",
+   "metric": "Vốn đầu tư bình quân năm",
+   "key": "capex_grid",
+   "label": "Vốn lưới truyền tải",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 4081,
+    "2031–2050": 3441,
+    "2026–2050": 3569
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Bảng 9.1 làm tròn: 27,0 / 40,4 / 37,7 tỷ USD/năm (tổng).",
+   "parent": null,
+   "id": "capex.KB2A.capex_total.avg",
+   "metric": "Vốn đầu tư bình quân năm",
+   "key": "capex_total",
+   "label": "Tổng vốn đầu tư",
+   "unit": "triệu USD/năm",
+   "values": {
+    "2026–2030": 26975,
+    "2031–2050": 40407,
+    "2026–2050": 37720
+   },
+   "src": "Bảng 7.3, tr. 364"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm HVDC (grid_hvdc). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.hvdc_station",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "hvdc_station",
+   "label": "HVDC – Trạm chuyển đổi",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": null,
+    "2031–2035": 3148,
+    "2036–2040": 5302,
+    "2041–2045": 5302,
+    "2046–2050": null,
+    "2031–2050": 13752,
+    "2026–2050": 13752
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm HVDC (grid_hvdc). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.hvdc_line",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "hvdc_line",
+   "label": "HVDC – Đường dây",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": null,
+    "2031–2035": 2071,
+    "2036–2040": 4439,
+    "2041–2045": 5129,
+    "2046–2050": null,
+    "2031–2050": 11639,
+    "2026–2050": 11639
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm HVAC 765 kV (grid_765). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.ac765_sub",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "ac765_sub",
+   "label": "HVAC 765 kV – Trạm biến áp",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": null,
+    "2031–2035": 1116,
+    "2036–2040": 1952,
+    "2041–2045": null,
+    "2046–2050": 2510,
+    "2031–2050": 5578,
+    "2026–2050": 5578
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm HVAC 765 kV (grid_765). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.ac765_line",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "ac765_line",
+   "label": "HVAC 765 kV – Đường dây",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": null,
+    "2031–2035": 1140,
+    "2036–2040": 2280,
+    "2041–2045": null,
+    "2046–2050": 2700,
+    "2031–2050": 6120,
+    "2026–2050": 6120
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Trạm biến áp 500 kV (grid_sub500). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.sub500_new",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "sub500_new",
+   "label": "Trạm biến áp 500 kV – Xây dựng mới",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 1883,
+    "2031–2035": 1221,
+    "2036–2040": 817,
+    "2041–2045": 590,
+    "2046–2050": 411,
+    "2031–2050": 3039,
+    "2026–2050": 4922
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Trạm biến áp 500 kV (grid_sub500). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.sub500_upg",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "sub500_upg",
+   "label": "Trạm biến áp 500 kV – Cải tạo, nâng công suất",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 326,
+    "2031–2035": 404,
+    "2036–2040": 419,
+    "2041–2045": 458,
+    "2046–2050": 398,
+    "2031–2050": 1679,
+    "2026–2050": 2005
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Đường dây 500 kV (grid_line500). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.line500_new",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "line500_new",
+   "label": "Đường dây 500 kV – Xây dựng mới",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 8588,
+    "2031–2035": 7249,
+    "2036–2040": 3950,
+    "2041–2045": 1695,
+    "2046–2050": 2284,
+    "2031–2050": 15178,
+    "2026–2050": 23766
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Đường dây 500 kV (grid_line500). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.line500_upg",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "line500_upg",
+   "label": "Đường dây 500 kV – Cải tạo, nâng khả năng tải",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 110,
+    "2031–2035": 385,
+    "2036–2040": 207,
+    "2041–2045": 207,
+    "2046–2050": 207,
+    "2031–2050": 1006,
+    "2026–2050": 1116
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Trạm biến áp 220 kV (grid_sub220). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.sub220_new",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "sub220_new",
+   "label": "Trạm biến áp 220 kV – Xây dựng mới",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 1958,
+    "2031–2035": 1130,
+    "2036–2040": 1003,
+    "2041–2045": 479,
+    "2046–2050": 215,
+    "2031–2050": 2827,
+    "2026–2050": 4785
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Trạm biến áp 220 kV (grid_sub220). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.sub220_upg",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "sub220_upg",
+   "label": "Trạm biến áp 220 kV – Cải tạo, nâng công suất",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 182,
+    "2031–2035": 312,
+    "2036–2040": 302,
+    "2041–2045": 342,
+    "2046–2050": 362,
+    "2031–2050": 1318,
+    "2026–2050": 1500
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Đường dây 220 kV (grid_line220). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.line220_new",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "line220_new",
+   "label": "Đường dây 220 kV – Xây dựng mới",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 6531,
+    "2031–2035": 2374,
+    "2036–2040": 1798,
+    "2041–2045": 1183,
+    "2046–2050": 827,
+    "2031–2050": 6182,
+    "2026–2050": 12713
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "capex",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Nhóm Đường dây 220 kV (grid_line220). Cột 2031–2050, 2026–2050 là tổng cộng các giai đoạn 5 năm (tính, không có trong hồ sơ).",
+   "parent": "capex_grid",
+   "id": "capex.KB2A.grid.line220_upg",
+   "metric": "Vốn đầu tư lưới truyền tải",
+   "key": "line220_upg",
+   "label": "Đường dây 220 kV – Cải tạo, nâng khả năng tải",
+   "unit": "triệu USD",
+   "values": {
+    "2026–2030": 827,
+    "2031–2035": 185,
+    "2036–2040": 117,
+    "2041–2045": 102,
+    "2046–2050": 102,
+    "2031–2050": 506,
+    "2026–2050": 1333
+   },
+   "src": "Bảng 7.2, tr. 363"
+  },
+  {
+   "topic": "emission",
+   "is_total": true,
+   "scenario": "KB1A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Giới hạn phát thải ~47% giới hạn ngành năng lượng, không chi phí carbon",
+   "parent": null,
+   "id": "em.KB1A.co2",
+   "metric": "Phát thải CO₂ ngành sản xuất điện",
+   "key": "co2",
+   "label": "CO₂",
+   "unit": "triệu tấn CO₂",
+   "values": {
+    "2030": 216,
+    "2035": 254,
+    "2040": 232,
+    "2045": 162,
+    "2050": 48
+   },
+   "src": "Bảng 8.1, tr. 367; Hình 8.1, tr. 368"
+  },
+  {
+   "topic": "emission",
+   "is_total": true,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Kịch bản chọn: giới hạn ~60%, không chi phí carbon",
+   "parent": null,
+   "id": "em.KB2A.co2",
+   "metric": "Phát thải CO₂ ngành sản xuất điện",
+   "key": "co2",
+   "label": "CO₂",
+   "unit": "triệu tấn CO₂",
+   "values": {
+    "2030": 216,
+    "2035": 274,
+    "2040": 290,
+    "2045": 207,
+    "2050": 61
+   },
+   "src": "Bảng 8.1, tr. 367; Hình 8.1, tr. 368"
+  },
+  {
+   "topic": "emission",
+   "is_total": true,
+   "scenario": "KB2B",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Giới hạn như KB2A, có chi phí carbon",
+   "parent": null,
+   "id": "em.KB2B.co2",
+   "metric": "Phát thải CO₂ ngành sản xuất điện",
+   "key": "co2",
+   "label": "CO₂",
+   "unit": "triệu tấn CO₂",
+   "values": {
+    "2030": 208,
+    "2035": 256,
+    "2040": 270,
+    "2045": 207,
+    "2050": 61
+   },
+   "src": "Bảng 8.1, tr. 367; Hình 8.1, tr. 368"
+  },
+  {
+   "topic": "emission",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Giảm khoảng 9 lần 2030→2050; các mốc khác không nêu.",
+   "parent": null,
+   "id": "em.KB2A.co2_intensity",
+   "metric": "Cường độ phát thải CO₂",
+   "key": "co2_intensity",
+   "label": "Cường độ phát thải",
+   "unit": "tCO₂/MWh",
+   "values": {
+    "2030": 0.36,
+    "2050": 0.04
+   },
+   "src": "Mục 8.2.1, tr. 368"
+  },
+  {
+   "topic": "emission",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "2035–2040 hồ sơ chỉ nêu khoảng 177,0–177,4 nghìn tấn → null. Giảm ~85% 2050 so với 2040.",
+   "parent": null,
+   "id": "em.KB2A.so2",
+   "metric": "Phát thải SO₂ từ sản xuất điện",
+   "key": "so2",
+   "label": "SO₂",
+   "unit": "nghìn tấn",
+   "values": {
+    "2026": 147.6,
+    "2030": 178.8,
+    "2035": null,
+    "2040": null,
+    "2045": 121.9,
+    "2050": 27.2
+   },
+   "src": "Mục 8.2.2.1, tr. 372; Hình 8.2"
+  },
+  {
+   "topic": "emission",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "em.KB2A.nox",
+   "metric": "Phát thải NOx từ sản xuất điện",
+   "key": "nox",
+   "label": "NOx",
+   "unit": "nghìn tấn",
+   "values": {
+    "2026": 302.9,
+    "2030": 344.9,
+    "2035": 376.2,
+    "2040": 422.4,
+    "2045": 288.7,
+    "2050": 60.1
+   },
+   "src": "Mục 8.2.2.1, tr. 372; Hình 8.2"
+  },
+  {
+   "topic": "emission",
+   "is_total": false,
+   "scenario": "KB2A",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "em.KB2A.pm25",
+   "metric": "Phát thải bụi PM2.5 từ sản xuất điện",
+   "key": "pm25",
+   "label": "Bụi PM2.5",
+   "unit": "nghìn tấn",
+   "values": {
+    "2026": 19.1,
+    "2030": 23.5,
+    "2035": 25.1,
+    "2040": 25.4,
+    "2045": 15.9,
+    "2050": 1.8
+   },
+   "src": "Mục 8.2.2.1, tr. 372; Hình 8.2"
+  },
+  {
+   "topic": "emission",
+   "is_total": false,
+   "scenario": "Mục tiêu chính sách",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Giảm 91,6% so với kịch bản phát triển thông thường; chỉ tiêu cho cả lĩnh vực năng lượng, không riêng ngành điện.",
+   "parent": null,
+   "id": "em.target.energy_2050",
+   "metric": "Trần phát thải lĩnh vực năng lượng (Chiến lược QG về BĐKH, QĐ 896/QĐ-TTg)",
+   "key": "energy_cap",
+   "label": "Trần phát thải ngành năng lượng",
+   "unit": "triệu tấn CO₂tđ",
+   "values": {
+    "2050": 101
+   },
+   "src": "Mục 8.2.1, tr. 368"
+  },
+  {
+   "topic": "environment",
+   "is_total": false,
+   "scenario": "KB của Đề án",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "",
+   "parent": null,
+   "id": "env.KB2A.solar_waste",
+   "metric": "Chất thải tích lũy từ điện mặt trời đến 2050",
+   "key": "solar_waste",
+   "label": "Chất thải pin mặt trời (tích lũy)",
+   "unit": "triệu tấn",
+   "values": {
+    "2050 (tổn thất sớm)": 11.2,
+    "2050 (tổn thất thường xuyên)": 12.6
+   },
+   "src": "Mục 8.2.2.3, tr. 384"
+  },
+  {
+   "topic": "environment",
+   "is_total": false,
+   "scenario": "KB của Đề án",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Giữ đúng hồ sơ: kịch bản tổn thất sớm (606) lớn hơn thường xuyên (108), ngược chiều với điện mặt trời.",
+   "parent": null,
+   "id": "env.KB2A.wind_waste",
+   "metric": "Chất thải tích lũy từ điện gió đến 2050",
+   "key": "wind_waste",
+   "label": "Chất thải điện gió (tích lũy)",
+   "unit": "nghìn tấn",
+   "values": {
+    "2050 (tổn thất sớm)": 606,
+    "2050 (tổn thất thường xuyên)": 108
+   },
+   "src": "Mục 8.2.2.3, tr. 384"
+  },
+  {
+   "topic": "environment",
+   "is_total": false,
+   "scenario": "KB của Đề án",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Hồ sơ ghi '114 triệu m3' (2040) và '68 tỷ m3' (2050), định mức 1.514–2.725 lít/MWh. Mức tăng ~600 lần không tương ứng với công suất hạt nhân 5,31→30,77 GW → nghi lỗi đơn vị trong hồ sơ, giữ nguyên.",
+   "parent": null,
+   "id": "env.KB2A.nuclear_water",
+   "metric": "Nhu cầu nước vận hành sản xuất điện hạt nhân",
+   "key": "nuclear_water",
+   "label": "Nước cho điện hạt nhân",
+   "unit": "m³",
+   "values": {
+    "2040": 114000000.0,
+    "2050": 68000000000.0
+   },
+   "src": "Mục 8.2.2.2, tr. 383"
+  },
+  {
+   "topic": "land",
+   "is_total": false,
+   "scenario": "Kịch bản chọn",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Hồ sơ ghi 'khoảng gần 150 nghìn ha' (đến 2030) và 'cần huy động thêm khoảng hơn 311 nghìn ha' (2031–2050) — số xấp xỉ.",
+   "parent": null,
+   "id": "land.need.to2030",
+   "metric": "Diện tích đất cần huy động cho nguồn và lưới điện",
+   "key": "land_need",
+   "label": "Đất cần huy động",
+   "unit": "nghìn ha",
+   "values": {
+    "đến 2030": 150,
+    "2031–2050 (thêm)": 311
+   },
+   "src": "Mục 8.1, tr. 366"
+  },
+  {
+   "topic": "land",
+   "is_total": false,
+   "scenario": "Quy hoạch SDĐ quốc gia",
+   "region": "Toàn quốc",
+   "kind": "plan",
+   "note": "Thấp hơn nhu cầu ~150 nghìn ha → hồ sơ nêu cần điều chỉnh.",
+   "parent": null,
+   "id": "land.plan.energy_2030",
+   "metric": "Đất công trình năng lượng trong QH sử dụng đất QG (NQ 39/2021/QH15)",
+   "key": "land_energy_plan",
+   "label": "Đất công trình năng lượng (QH sử dụng đất)",
+   "unit": "nghìn ha",
+   "values": {
+    "2030": 90.42
+   },
+   "src": "Mục 8.1, tr. 366"
+  },
+  {
+   "topic": "land",
+   "is_total": true,
+   "scenario": "Thực tế",
+   "region": "Toàn quốc",
+   "kind": "actual",
+   "note": "Hồ sơ ghi 'tính đến ngày 31/12/2023' cho số liệu thống kê năm 2025 (giữ nguyên).",
+   "parent": null,
+   "id": "land.stat2025.land_total",
+   "metric": "Thống kê diện tích đất đai năm 2025 (QĐ 2499/QĐ-BTNMT)",
+   "key": "land_total",
+   "label": "Tổng diện tích tự nhiên",
+   "unit": "ha",
+   "values": {
+    "2025": 33214093
+   },
+   "src": "Mục 8.1, tr. 366–367"
+  },
+  {
+   "topic": "land",
+   "is_total": false,
+   "scenario": "Thực tế",
+   "region": "Toàn quốc",
+   "kind": "actual",
+   "note": "Hồ sơ ghi 'tính đến ngày 31/12/2023' cho số liệu thống kê năm 2025 (giữ nguyên).",
+   "parent": "land_total",
+   "id": "land.stat2025.land_agri",
+   "metric": "Thống kê diện tích đất đai năm 2025 (QĐ 2499/QĐ-BTNMT)",
+   "key": "land_agri",
+   "label": "Nhóm đất nông nghiệp",
+   "unit": "ha",
+   "values": {
+    "2025": 28138138
+   },
+   "src": "Mục 8.1, tr. 366–367"
+  },
+  {
+   "topic": "land",
+   "is_total": false,
+   "scenario": "Thực tế",
+   "region": "Toàn quốc",
+   "kind": "actual",
+   "note": "Hồ sơ ghi 'tính đến ngày 31/12/2023' cho số liệu thống kê năm 2025 (giữ nguyên).",
+   "parent": "land_total",
+   "id": "land.stat2025.land_nonagri",
+   "metric": "Thống kê diện tích đất đai năm 2025 (QĐ 2499/QĐ-BTNMT)",
+   "key": "land_nonagri",
+   "label": "Nhóm đất phi nông nghiệp",
+   "unit": "ha",
+   "values": {
+    "2025": 4133946
+   },
+   "src": "Mục 8.1, tr. 366–367"
+  },
+  {
+   "topic": "land",
+   "is_total": false,
+   "scenario": "Thực tế",
+   "region": "Toàn quốc",
+   "kind": "actual",
+   "note": "Hồ sơ ghi 'tính đến ngày 31/12/2023' cho số liệu thống kê năm 2025 (giữ nguyên).",
+   "parent": "land_total",
+   "id": "land.stat2025.land_unused",
+   "metric": "Thống kê diện tích đất đai năm 2025 (QĐ 2499/QĐ-BTNMT)",
+   "key": "land_unused",
+   "label": "Nhóm đất chưa sử dụng",
+   "unit": "ha",
+   "values": {
+    "2025": 942009
+   },
+   "src": "Mục 8.1, tr. 366–367"
+  }
+ ],
+ "projects": [],
+ "checks": [
+  "Bảng 7.1 cột 2026–2030: tổng 12 loại nguồn = 114,469 triệu USD vs dòng Tổng 114,469 → khớp",
+  "Bảng 7.1 cột 2031–2035: tổng 12 loại nguồn = 137,426 triệu USD vs dòng Tổng 137,425 → lệch 1 (làm tròn)",
+  "Bảng 7.1 cột 2036–2040: tổng 12 loại nguồn = 139,383 triệu USD vs dòng Tổng 139,383 → khớp",
+  "Bảng 7.1 cột 2041–2045: tổng 12 loại nguồn = 195,629 triệu USD vs dòng Tổng 195,629 → khớp",
+  "Bảng 7.1 cột 2046–2050: tổng 12 loại nguồn = 266,875 triệu USD vs dòng Tổng 266,875 → khớp",
+  "Bảng 7.1 → 7.3: cột 2026–2030 và tổng 4 giai đoạn 2031–2050 của từng loại nguồn khớp Bảng 7.3; lệch 1 triệu USD do làm tròn: wind_onshore 2031–2050 (47320 vs 47319), wind_offshore 2031–2050 (189087 vs 189086)",
+  "Bảng 7.1 tổng 2031–2050 = 739,312 vs Bảng 7.3 = 739,312 → khớp",
+  "Bảng 7.3: 2026–2030 + 2031–2050 = 2026–2050 cho mọi dòng (sai số làm tròn ≤1 triệu USD)",
+  "Bảng 7.3 2026–2030: tổng 12 loại = 114,469 vs dòng I 114,469 (lệch 0); I + II = 134,875 vs Tổng 134,875 (lệch 0)",
+  "Bảng 7.3 2031–2050: tổng 12 loại = 739,311 vs dòng I 739,312 (lệch -1); I + II = 808,136 vs Tổng 808,136 (lệch 0)",
+  "Bảng 7.3 2026–2050: tổng 12 loại = 853,783 vs dòng I 853,781 (lệch 2); I + II = 943,011 vs Tổng 943,011 (lệch 0)",
+  "Bảng 7.2 cột 2026–2030: tổng hạng mục = 20,405 vs Tổng lưới 20,406 → lệch -1 (làm tròn)",
+  "Bảng 7.2 cột 2031–2035: tổng hạng mục = 20,735 vs Tổng lưới 20,735 → khớp",
+  "Bảng 7.2 cột 2036–2040: tổng hạng mục = 22,586 vs Tổng lưới 22,585 → lệch 1 (làm tròn)",
+  "Bảng 7.2 cột 2041–2045: tổng hạng mục = 15,487 vs Tổng lưới 15,488 → lệch -1 (làm tròn)",
+  "Bảng 7.2 cột 2046–2050: tổng hạng mục = 10,016 vs Tổng lưới 10,016 → khớp",
+  "Bảng 7.2 → 7.3: lưới 2026–2030 20,406; 2031–2050 = 68,824 vs Bảng 7.3 68,824 → khớp",
+  "Bảng 7.4 / Bảng 7.3: tỷ lệ quy đổi ngầm ≈ 26,278, 26,278, 26,278 đồng/USD (hồ sơ không ghi tỷ giá; số suy ra, các dòng đều cùng tỷ lệ ~26.278)",
+  "Bảng 7.4: mọi dòng có cùng tỷ lệ quy đổi với Bảng 7.3 (±30 đồng/USD); lệch tỷ lệ nhỏ ở các ô giá trị nhỏ (làm tròn triệu USD): coal_cofire[1], gas_domestic[0], flex[0]",
+  "Bảng 9.1 ↔ Chương 7: nguồn 114,5 + lưới 20,4 = 134,9 tỷ USD (2026–2030) khớp Bảng 7.3 (114.469 + 20.406 = 134.875 triệu USD); 2031–2050: 739,3 + 68,8 = 808,1 khớp (739.312 + 68.824 = 808.136); 2026–2050: 853,8 + 89,2 = 943,0 khớp (943.011)",
+  "Bảng 9.1 bình quân năm 27,0 / 40,4 / 37,7 tỷ USD khớp Bảng 7.3 (26.975 / 40.407 / 37.720 triệu USD); quy đổi 3.544 / 21.236 / 24.780 nghìn tỷ đồng khớp Bảng 7.4 (3.544.247 / 21.236.204 / 24.780.450 tỷ đồng)",
+  "Bảng 9.1 cơ cấu nguồn/lưới: 85/15 (2026–2030: 84.9%), 91/9 (2031–2050: 91.5%), 90,5/9,5 (2026–2050: 90.5%) → khớp",
+  "Mục 7.1 ghi bình quân vốn nguồn 2026–2030 là 22,3 tỷ USD/năm, nhưng 114,5/5 = 22,9 (Bảng 7.3: 22.894; mục 7.3 và 9.1 cũng ghi 22,9) → số 22,3 trong mục 7.1 nhiều khả năng là lỗi đánh máy; series dùng 22.894 từ Bảng 7.3",
+  "Mục 7.1 ghi bình quân nguồn 2031–2050 là 36,9 tỷ USD/năm; Bảng 7.3 = 36.966 triệu USD (≈37,0 như mục 7.3/9.1) → khác do làm tròn xuống",
+  "Mục 7.2: bình quân lưới cả kỳ 3,6 tỷ USD/năm khớp Bảng 7.3 (3.569); 2026–2030 4,1 (4.081) và 2031–2050 3,4 (3.441) khớp",
+  "Mục 9.1.5: điện gió ngoài khơi 195,2 + hạt nhân 187,3 + điện mặt trời 142,0 = 524,5 tỷ USD = 61.4% vốn nguồn (hồ sơ ghi ~61%) → khớp Bảng 7.3",
+  "Bảng 8.1 khớp nhãn Hình 8.1 (KB2A: 216/274/290/207/61) và đoạn văn tr. 368, mục 9.1.3 (đỉnh ~290 triệu tấn năm 2040, 61 triệu tấn năm 2050)",
+  "Đất 2025 (QĐ 2499/QĐ-BTNMT): 28.138.138 + 4.133.946 + 942.009 = 33.214.093 ha → khớp tổng diện tích tự nhiên",
+  "Mục 9.1.5: vốn lưới 2026–2030 536,2 nghìn tỷ đồng (~107 nghìn tỷ/năm) khớp Bảng 7.4 (536.234; TB 107.247)"
+ ],
+ "gaps": [
+  "Hình 8.2: cơ cấu phát thải SO₂/NOx/PM2.5 theo nhóm nguồn (ô b–d) không có nhãn số → chưa trích; SO₂ 2035 và 2040 chỉ có khoảng 177,0–177,4 nghìn tấn → null.",
+  "Hình 8.3–8.6 là bản đồ/sơ đồ, không có số liệu.",
+  "Hồ sơ không ghi tỷ giá quy đổi USD→đồng cho Bảng 7.4 (suy ra ≈26.278 đồng/USD, chỉ ghi trong note/checks).",
+  "Chương 7 không có bảng vốn đầu tư lưới phân phối (chỉ lưới truyền tải 220 kV trở lên, HVAC 765 kV, HVDC).",
+  "Mục 8.1 không có bảng diện tích đất theo loại nguồn/vùng; chỉ có số tổng xấp xỉ (gần 150 nghìn ha; hơn 311 nghìn ha).",
+  "Nhu cầu nước cho điện hạt nhân 114 triệu m³ (2040) → 68 tỷ m³ (2050) nghi lỗi đơn vị trong hồ sơ; giữ nguyên.",
+  "Nhu cầu nước làm mát nhiệt điện chỉ nêu 'hàng tỷ m³' (đỉnh 2035), không có số cụ thể."
+ ]
+}

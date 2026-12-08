@@ -1,0 +1,7024 @@
+{
+ "chapter": "5-inputs",
+ "title": "Phương pháp luận, điều kiện tính toán và giả thiết dự án nguồn điện (5.1–5.2) và tổng hợp kịch bản (Bảng 5.21)",
+ "pages": "173-210 (+ Bảng 3.11 tr. 82-83, mục 1.2.2 tr. 47-48)",
+ "tables": [
+  {
+   "id": "Bảng 5.1",
+   "title": "Tiêu chí LOLE tại các nước trên thế giới",
+   "page": "177-178",
+   "section": "5.1.1",
+   "topic": "inputs",
+   "unit": "GW; giờ/năm",
+   "scenario": "",
+   "scope": "Quốc tế",
+   "columns": [
+    "Tên HTĐ",
+    "Công suất cực đại 2020",
+    "Tổng công suất nguồn điện năm 2020",
+    "Tiêu chí LOLE"
+   ],
+   "rows": [
+    [
+     "PJM- Mỹ",
+     "165 GW",
+     "198,4 GW",
+     "2,4 giờ/năm"
+    ],
+    [
+     "Pháp",
+     "85 GW",
+     "129,3 GW",
+     "3 giờ/năm"
+    ],
+    [
+     "Anh",
+     "75 GW",
+     "106 GW",
+     "3 giờ/năm"
+    ],
+    [
+     "Bồ Đào Nha",
+     "8,5 GW",
+     "19,6 GW",
+     "8 giờ/năm"
+    ],
+    [
+     "Hàn Quốc",
+     "91 GW",
+     "126 GW",
+     "2,4 giờ/năm"
+    ],
+    [
+     "Australia",
+     "38,3 GW",
+     "67 GW",
+     "Unserved Energy thấp hơn 0.002% tổng nhu cầu (~ LOLE 0,2 giờ/năm)"
+    ],
+    [
+     "Thái Lan",
+     "30 GW",
+     "41 GW",
+     "24 giờ/năm"
+    ],
+    [
+     "Philippines",
+     "15 GW",
+     "24 GW",
+     "1,2 ngày/năm"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Nguồn: Tổng hợp từ các website hệ thống điện các nước. Giữ chuỗi nguyên văn vì ô có đơn vị khác nhau (giờ/năm, ngày/năm, % EUE)."
+  },
+  {
+   "id": "Bảng 5.2",
+   "title": "Giả thiết tiến độ vào vận hành các dự án Điện hạt nhân được kế thừa",
+   "page": "182",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Dự án",
+    "Công suất dự kiến (MW)",
+    "Tiến độ KH ĐC QHĐ8",
+    "Chủ đầu tư",
+    "Tình hình triển khai",
+    "Tiến độ tính toán"
+   ],
+   "rows": [
+    [
+     "1",
+     "Nhà máy điện hạt nhân Ninh Thuận 1",
+     "2x1200",
+     "2030-2035",
+     "EVN",
+     "Đang thẩm định Pre FS",
+     "2037-2038"
+    ],
+    [
+     "2",
+     "Nhà máy điện hạt nhân Ninh Thuận 2",
+     "2x1455",
+     "2030-2035",
+     "PVN",
+     "Đang lập Pre FS",
+     "2039-2040"
+    ]
+   ],
+   "status": "extracted",
+   "note": ""
+  },
+  {
+   "id": "Bảng 5.3",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện than đang xây dựng trong Điều chỉnh QHĐ8",
+   "page": "182",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên dự án",
+    "Công suất (MW)",
+    "Tình hình triển khai",
+    "Tiến độ KH ĐC QHĐ8",
+    "Tiến độ tính toán"
+   ],
+   "rows": [
+    [
+     "1",
+     "NĐ An Khánh - Bắc Giang",
+     650,
+     "Đang xây dựng. Đã vay vốn từ Ngân hàng Trung Quốc nhưng do cam kết không đầu tư các dự án nhiệt điện than mới ra nước ngoài nên các ngân hàng đã dừng việc cho vay",
+     "2027",
+     "T10/2029"
+    ],
+    [
+     "2",
+     "NĐ Quảng Trạch I",
+     1403,
+     "Đang chạy thử nghiệm",
+     "2025",
+     "2027"
+    ],
+    [
+     "3",
+     "NĐ Vũng Áng II",
+     1330,
+     "Đã vào vận hành",
+     "2025",
+     "2026"
+    ],
+    [
+     "4",
+     "NĐ Na Dương II",
+     110,
+     "Đang thi công xây dựng",
+     "2026",
+     "2027"
+    ],
+    [
+     "5",
+     "NĐ Long Phú I",
+     1200,
+     "Đã xây dựng 70%. Đang tái khởi động các công việc xây dựng nhà máy, đã phê duyệt FS hiệu chỉnh.",
+     "2026",
+     "2028"
+    ],
+    [
+     "",
+     "Tổng",
+     4693,
+     null,
+     null,
+     null
+    ]
+   ],
+   "status": "extracted",
+   "note": "Dòng 'Tổng' là dòng tổng (is_total)."
+  },
+  {
+   "id": "Bảng 5.4",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện than gặp khó khăn trong triển khai",
+   "page": "182-183",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "PA1/PA2",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên dự án",
+    "Công suất (MW)",
+    "Tình hình triển khai",
+    "Tiến độ KH ĐC QHĐ8",
+    "Tiến độ tính toán PA1",
+    "Tiến độ tính toán PA2"
+   ],
+   "rows": [
+    [
+     "2",
+     "NĐ Nam Định I",
+     1200,
+     "Chủ đầu tư Taekwang, đã ký hợp đồng BOT ngày 12/11/2026.",
+     "2025-2030",
+     "2030-2031",
+     "2030-2031"
+    ],
+    [
+     "3",
+     "NĐ Quảng Trị I",
+     1320,
+     "- EVN kiến nghị giao EVNGENCO1 làm chủ đầu tư NMNĐ Quảng Trị theo Văn bản số 862/EVN-KH ngày 11/2/2025. Khó triển khai do thu xếp vốn khó khăn.",
+     "2025-2030",
+     "Từ 2030, do mô hình chọn",
+     "2030-2031"
+    ],
+    [
+     "4",
+     "NĐ Vĩnh Tân III",
+     1980,
+     "Nhà đầu tư: Công ty Cổ phần năng lượng Vĩnh Tân 3 (EVN tham gia). Đang trong quá trình thương thảo, hoàn thiện các Hợp đồng dự án, đang tìm cổ đông thay thế. Khó triển khai do thu xếp vốn khó khăn",
+     "2025-2030",
+     "Từ 2030, do mô hình chọn",
+     "2030-2031"
+    ],
+    [
+     "5",
+     "NĐ Sông Hậu II",
+     2120,
+     "Bộ Công thương đã chấm dứt Hợp đồng BOT của Dự án Nhiệt điện Sông Hậu II tại Văn bản 4579/BCT-ĐL ngày 1/7/2024.. Khó triển khai do thu xếp vốn khó khăn.",
+     "2025-2030",
+     "Từ 2030, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "",
+     "Tổng",
+     6620,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "status": "extracted",
+   "note": "Bảng gốc đánh số TT bắt đầu từ 2 (không có dòng TT 1). Văn bản nêu PA3: các dự án than rủi ro vào vận hành 2030-2035."
+  },
+  {
+   "id": "Bảng 5.5",
+   "title": "Các nhà máy nhiệt điện than đang được các tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "page": "183-184",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "PA1/PA2",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên nhà máy",
+    "Tỉnh",
+    "Công suất đặt (MW)",
+    "Năm vào do tỉnh đề xuất",
+    "Tiến độ tính toán PA1",
+    "Tiến độ tính toán PA2"
+   ],
+   "rows": [
+    [
+     "1",
+     "ĐBSH",
+     null,
+     18400,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "NĐ Nam Định 2",
+     "Ninh Bình",
+     1320,
+     "2030",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Nam Định 3",
+     "Ninh Bình",
+     1320,
+     "2030",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Cẩm Phả 3",
+     "Quảng Ninh",
+     660,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Đầm Hà",
+     "Quảng Ninh",
+     1320,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Geleximco Quảng Ninh",
+     "Quảng Ninh",
+     2640,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Quảng Ninh 3",
+     "Quảng Ninh",
+     1320,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Phả Lại 3",
+     "Hải Phòng",
+     1320,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Cẩm Lý",
+     "Bắc Ninh",
+     1320,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NĐ Đông Bắc",
+     "Bắc Ninh",
+     1200,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031"
+    ],
+    [
+     "",
+     "NMNĐ đồng phát Ninh Cơ 1",
+     "Ninh Bình",
+     1000,
+     "2030",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "NMNĐ đồng phát Ninh Cơ 2",
+     "Ninh Bình",
+     1000,
+     "2030",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "NMNĐ đồng phát Ninh Cơ 3",
+     "Ninh Bình",
+     1000,
+     "2031-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "NMNĐ đồng phát Ninh Cơ 4",
+     "Ninh Bình",
+     1000,
+     "2031-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "NĐ Hải Phòng 3",
+     "Hải Phòng",
+     1320,
+     "2030-2031",
+     null,
+     null
+    ],
+    [
+     "",
+     "NĐ Phả Lại 4",
+     "Hải Phòng",
+     660,
+     "2031",
+     null,
+     null
+    ],
+    [
+     "2",
+     "Bắc Trung Bộ 1",
+     null,
+     1500,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "NĐ Quảng Trạch IV",
+     "Quảng Trị",
+     1500,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "3",
+     "Bắc Trung Bộ 2",
+     null,
+     1320,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "NĐ Quảng Trị 2",
+     "Quảng Trị",
+     1320,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "4",
+     "DH Nam Trung Bộ 2",
+     null,
+     3300,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "NĐ Vĩnh Hải",
+     "Lâm Đồng",
+     1980,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "NĐ Vĩnh Tân V",
+     "Lâm Đồng",
+     1320,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "5",
+     "Tây Nam Bộ",
+     null,
+     2500,
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "NĐ Long Phú 2",
+     "Cần Thơ",
+     1250,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "NĐ Long Phú 3",
+     "Cần Thơ",
+     1250,
+     "2030-2035",
+     "Từ 2030, do mô hình chọn",
+     "Từ 2030, do mô hình chọn"
+    ],
+    [
+     "",
+     "Tổng NĐ than đề xuất ngoài ĐC QHĐ VIII",
+     null,
+     27680,
+     null,
+     null,
+     null
+    ]
+   ],
+   "status": "extracted",
+   "note": "Dòng có TT 1-5 là dòng tổng vùng; dòng cuối là tổng chung. Ô PA1 'Từ 2030, do mô hình chọn' và ô PA2 '7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031' là ô gộp cho 9 dòng Nam Định 2 → Đông Bắc (đã lặp lại). NĐ Hải Phòng 3 và Phả Lại 4: ô PA1/PA2 để trống. Dòng Tổng ghi 27680 nhưng cộng 5 dòng vùng = 27020 (lệch 660 MW), giữ nguyên số gốc."
+  },
+  {
+   "id": "Bảng 5.6",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện khí nội được phê duyệt trong Điều chỉnh QHĐ VIII",
+   "page": "185",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên dự án",
+    "Công suất (MW)",
+    "Tình hình triển khai",
+    "Chủ đầu tư",
+    "Tiến độ KH ĐC QHĐ8",
+    "Tiến độ tính toán"
+   ],
+   "rows": [
+    [
+     "1",
+     "Nhiệt điện Ô Môn I",
+     660,
+     "Đã vận hành dùng FO. Chuyển khí Lô B khi có khí.",
+     "EVN",
+     "Hiện có",
+     "Hiện có"
+    ],
+    [
+     "1",
+     "NMNĐ Ô Môn II",
+     1050,
+     "Dự kiến khởi công quý IV năm 2026, dự kiến hoàn thành năm 2029",
+     "BOT",
+     "2027-2028",
+     "2029"
+    ],
+    [
+     "2",
+     "NMNĐ Ô Môn IV",
+     1050,
+     "Đang xây dựng (khởi công tháng 8/2025)",
+     "PVN",
+     "2028",
+     "T10/2028"
+    ],
+    [
+     "3",
+     "NMNĐ Ô Môn III",
+     1050,
+     "Đã thẩm định NCKT. Đang lựa chọn nhà thầu EPC",
+     "PVN",
+     "2028-2030",
+     "2030"
+    ],
+    [
+     "4",
+     "TBKHH Dung Quất I",
+     750,
+     "TBKHH Dung Quất II đã được phê duyệt NCKT, các dự án còn lại đang lập NCKT. Tiến độ thực tế phụ thuộc vào tiến độ phía thượng nguồn thuộc chuỗi dự án khí – điện Cá Voi Xanh, Hiện chưa có quyết định đầu tư cuối cùng (FID) cho mỏ khí CVX",
+     "EVN",
+     "2030",
+     "2032-2033"
+    ],
+    [
+     "5",
+     "TBKHH Dung Quất III",
+     750,
+     "TBKHH Dung Quất II đã được phê duyệt NCKT, các dự án còn lại đang lập NCKT. Tiến độ thực tế phụ thuộc vào tiến độ phía thượng nguồn thuộc chuỗi dự án khí – điện Cá Voi Xanh, Hiện chưa có quyết định đầu tư cuối cùng (FID) cho mỏ khí CVX",
+     "EVN",
+     "2030",
+     "2032-2033"
+    ],
+    [
+     "6",
+     "TBKHH Dung Quất II",
+     750,
+     "TBKHH Dung Quất II đã được phê duyệt NCKT, các dự án còn lại đang lập NCKT. Tiến độ thực tế phụ thuộc vào tiến độ phía thượng nguồn thuộc chuỗi dự án khí – điện Cá Voi Xanh, Hiện chưa có quyết định đầu tư cuối cùng (FID) cho mỏ khí CVX",
+     "EVN",
+     "2030",
+     "2032-2033"
+    ],
+    [
+     "7",
+     "TBKHH miền Trung I",
+     750,
+     "TBKHH Dung Quất II đã được phê duyệt NCKT, các dự án còn lại đang lập NCKT. Tiến độ thực tế phụ thuộc vào tiến độ phía thượng nguồn thuộc chuỗi dự án khí – điện Cá Voi Xanh, Hiện chưa có quyết định đầu tư cuối cùng (FID) cho mỏ khí CVX",
+     "PVN",
+     "2025-2030",
+     "2032-2033"
+    ],
+    [
+     "8",
+     "TBKHH miền Trung II",
+     750,
+     "TBKHH Dung Quất II đã được phê duyệt NCKT, các dự án còn lại đang lập NCKT. Tiến độ thực tế phụ thuộc vào tiến độ phía thượng nguồn thuộc chuỗi dự án khí – điện Cá Voi Xanh, Hiện chưa có quyết định đầu tư cuối cùng (FID) cho mỏ khí CVX",
+     "PVN",
+     "2025-2030",
+     "2032-2033"
+    ],
+    [
+     "9",
+     "TBKHH Quảng Trị",
+     340,
+     "Đã có CĐT, chưa triển khai NCKT, chưa rõ tiến độ cấp khí",
+     "Gazprom",
+     "2025-2030",
+     "2035"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Bảng gốc đánh số TT '1' hai lần (Ô Môn I và Ô Môn II). Ô 'Tình hình triển khai' gộp cho 5 dự án Dung Quất I/II/III, miền Trung I/II (đã lặp lại). Không có dòng tổng."
+  },
+  {
+   "id": "Bảng 5.7",
+   "title": "Giả thiết tiến độ các nguồn nhiệt điện CCGT- LNG trong Kế hoạch thực hiện Điều chỉnh QHĐ VIII",
+   "page": "186-188",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "PA1/PA2",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên dự án",
+    "Công suất (MW)",
+    "Tình trạng pháp lý và hiện trạng triển khai dự án",
+    "Nhà đầu tư",
+    "Tiến độ KH ĐC QHĐ8",
+    "Tiến độ tính toán PA1",
+    "Tiến độ tính toán PA2"
+   ],
+   "rows": [
+    [
+     "I",
+     "ĐBSH",
+     10800,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "LNG Quảng Ninh",
+     1500,
+     "- Đang chờ thẩm định và phê duyệt FS. Khởi công dự án vào tháng 12/2025.",
+     "Colavi – PV Power – Marubeni – Tokyo Gas",
+     "2028-2029",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "2",
+     "LNG Thái Bình",
+     1500,
+     "- Đang chờ thẩm định và phê duyệt FS. Đã khởi công.",
+     "T&TVN – Tokyo Gas - Kyuden",
+     "2028",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "3",
+     "LNG Hải Phòng GĐ 1",
+     1600,
+     "- Đang lập FS. Đã khởi công dự án vào tháng 9/2025. VINENERGYGO đã xin dừng dự án",
+     "Chưa xác định",
+     "2030",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "4",
+     "LNG Hải Phòng GĐ 2",
+     3200,
+     "- Đang lập FS. Đã khởi công dự án vào tháng 9/2025. VINENERGYGO đã xin dừng dự án",
+     "Chưa xác định",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "5",
+     "LNG Quảng Ninh 2",
+     1500,
+     "Dự phòng trong Quy hoạch",
+     "Chưa xác định",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "Từ 2031, do mô hình chọn"
+    ],
+    [
+     "6",
+     "LNG Thái Bình 2",
+     1500,
+     "Dự phòng trong Quy hoạch",
+     "Chưa xác định",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "Từ 2031, do mô hình chọn"
+    ],
+    [
+     "II",
+     "Bắc Trung Bộ 1",
+     9000,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "7",
+     "LNG Quảng Trạch II",
+     1500,
+     "- Đã có chủ trương đầu tư . Đang lập FS",
+     "EVN",
+     "2028",
+     "2030",
+     null
+    ],
+    [
+     "8",
+     "LNG Nghi Sơn",
+     1500,
+     "- Đã có chủ trương đầu tư Dự án. - Chưa lựa chọn chủ đầu tư.",
+     "Chưa xác định",
+     "2028",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "9",
+     "LNG Quỳnh Lập",
+     1500,
+     "- Đã có chủ trương đầu tư Dự án. - Đang lập FS",
+     "PV Power",
+     "2028",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "10",
+     "LNG Công Thanh",
+     1500,
+     "- Đã có chủ trương đầu tư Dự án. - Đang lập FS",
+     "Cty NĐ Công Thanh",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "11",
+     "LNG Vũng Áng III",
+     1500,
+     "- Đã có chủ trương đầu tư Dự án. - Đang lập FS",
+     "PV Power",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "12",
+     "LNG Quảng Trạch III",
+     1500,
+     "- Đã có chủ trương đầu tư. Đang lập FS.",
+     "EVN",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "",
+     "LNG Thanh Hóa",
+     1500,
+     "Dự phòng trong Quy hoạch. Tỉnh đề xuất loại bỏ",
+     "Chưa xác định",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "Từ 2031, do mô hình chọn"
+    ],
+    [
+     "III",
+     "Bắc Trung Bộ 2",
+     1500,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "13",
+     "LNG Hải Lăng",
+     1500,
+     "Đang thẩm định NCKT",
+     "T&T, Hanwha, KOSPO, KOGAS",
+     "2028-2029",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "IV",
+     "DH Nam Trung Bộ 1",
+     1500,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "14",
+     "LNG Hòa Ninh",
+     1500,
+     "Dự phòng trong Quy hoạch",
+     "Chưa xác định",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "V",
+     "DH Nam Trung Bộ 2",
+     6000,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "15",
+     "LNG Cà Ná",
+     1500,
+     "- Đã có chủ trương đầu tư Dự án. - Đang lập FS",
+     "Trung Nam – Sideros River",
+     "2028",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "16",
+     "NMNĐ BOT Sơn Mỹ II",
+     2250,
+     "Đang thẩm định NCKT.",
+     "AES",
+     "2028",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "17",
+     "NMNĐ BOT Sơn Mỹ I",
+     2250,
+     "Đang thẩm định NCKT",
+     "EDF-SOJITZ-KYUSHU-PACIFIC",
+     "2028",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "VI",
+     "Đông Nam Bộ",
+     8824,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "18",
+     "NMĐ Nhơn Trạch 3 & 4",
+     1624,
+     "Đã vào vận hành tháng 12/2025",
+     "PVN",
+     "2025",
+     "2026",
+     "2026"
+    ],
+    [
+     "19",
+     "LNG Hiệp Phước GĐ I",
+     1200,
+     "Đang xây dựng. Đã có kho riêng",
+     "Hải Linh",
+     "2028",
+     "2028",
+     "2028"
+    ],
+    [
+     "20",
+     "LNG Hiệp Phước GĐ II",
+     1500,
+     "Đang lập Pre FS. Đã có kho riêng",
+     "Hải Linh",
+     "2025-2030",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "21",
+     "LNG Long Sơn",
+     1500,
+     "Đã lập Pre FS",
+     "Chưa có chủ đầu tư",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "22",
+     "LNG Long An I",
+     1500,
+     "Đã thẩm định NCKT, Đang thu xếp vốn. Khó xây dựng kho",
+     "GS-Vinacapital",
+     "2028-2029",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "23",
+     "LNG Long An II",
+     1500,
+     "Đã lập Pre FS. Khó xây dựng kho",
+     "GS-Vinacapital",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "VII",
+     "Tây Nam Bộ",
+     4700,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "24",
+     "LNG Bạc Liêu",
+     3200,
+     "Đã thẩm định NCKT, Đang thu xếp vốn. Khó xây dựng kho",
+     "Delta Offshore Energy",
+     "2025-2030",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "25",
+     "Mở rộng Nhà máy nhiệt điện Cà Mau 1&2",
+     1500,
+     "Dự phòng trong Quy hoạch",
+     "Chưa xác định",
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "Từ 2031, do mô hình chọn"
+    ],
+    [
+     "",
+     "Tổng",
+     42324,
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   ],
+   "status": "extracted",
+   "note": "Dòng TT La Mã (I–VII) là dòng tổng vùng; dòng cuối là Tổng. LNG Thanh Hóa không đánh số TT và không được cộng vào tổng vùng/tổng chung. Ô PA2 của LNG Quảng Trạch II để trống."
+  },
+  {
+   "id": "Bảng 5.8",
+   "title": "Giả thiết tiến độ kế thừa các dự án điện gió ngoài khơi tại Điều chỉnh QHĐ VIII",
+   "page": "190",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "PA1/PA2",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên dự án ĐGNK",
+    "Công suất (MW)",
+    "Các hành động liên quan tại khu vực dự án",
+    "Tiến độ KH ĐC QHĐ8",
+    "Tiến độ tính toán PA1",
+    "Tiến độ tính toán PA2"
+   ],
+   "rows": [
+    [
+     "I",
+     "Miền Bắc",
+     11200,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "Bắc Bộ 1.1",
+     500,
+     "- Đã giao khảo sát biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "2",
+     "Bắc Bộ 1.2",
+     500,
+     "- Đã giao khảo sát biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "3",
+     "Bắc Bộ 1.3",
+     500,
+     "- đã được giao khảo sát biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "4",
+     "Bắc Bộ 1.4",
+     700,
+     "- đã được giao khảo sát biển",
+     "2031-2035",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "6",
+     "Bắc Bộ 2.2",
+     500,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "12",
+     "Bắc Bộ 7",
+     1000,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "5",
+     "Bắc Bộ 2.1",
+     500,
+     "- Đã giao khảo sát biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "7",
+     "Bắc Bộ 3.1",
+     500,
+     null,
+     "2025-2030",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "8",
+     "Bắc Bộ 3.2",
+     500,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "9",
+     "Bắc Bộ 4",
+     1000,
+     "- Đã giao khảo sát biển",
+     "2031-2035",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "10",
+     "Bắc Bộ 5",
+     1000,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "11",
+     "Bắc Bộ 6",
+     1000,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "13",
+     "Bắc Bộ 8",
+     1000,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "14",
+     "Bắc Bộ 9",
+     1000,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "15",
+     "Bắc Bộ 10",
+     1000,
+     null,
+     "2031-2035",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "II",
+     "Miền Trung",
+     4300,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "Nam Trung Bộ 1.1",
+     500,
+     "- Đã có quyết định giao khu vực biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "2",
+     "Nam Trung Bộ 1.2",
+     500,
+     "- Đã có quyết định giao khu vực biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "3",
+     "Nam Trung Bộ 1.3",
+     500,
+     "- Đã có quyết định giao khu vực biển",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "4",
+     "Nam Trung Bộ 1.4",
+     500,
+     "- Đã có quyết định giao khu vực biển",
+     "2031-2035",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "5",
+     "Nam Trung Bộ 2.1",
+     500,
+     "- Đã giao khảo sát biển.",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "6",
+     "Nam Trung Bộ 2.2",
+     500,
+     null,
+     "2031-2035",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "7",
+     "Nam Trung Bộ 3",
+     1300,
+     "- Đã có quyết định giao khảo sát",
+     "2031-2035",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "III",
+     "Miền Nam",
+     1500,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "Nam Bộ 1",
+     500,
+     "- Đã giao khảo sát",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ],
+    [
+     "2",
+     "Nam Bộ 2",
+     500,
+     null,
+     "2025-2030",
+     "Từ 2031, do mô hình chọn",
+     "2031-2035"
+    ],
+    [
+     "3",
+     "Nam Bộ 3",
+     500,
+     "- Đã có quyết định giao khu vực biển khảo sát.",
+     "2025-2030",
+     "2031-2035",
+     "2031-2035"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Dòng I/II/III là dòng tổng vùng. Thứ tự dòng giữ như bảng gốc (TT miền Bắc không liên tục: 6, 12 chen giữa 4 và 5). Ô 'hành động' gộp: Bắc Bộ 1.1+1.2, Bắc Bộ 1.3+1.4, Nam Trung Bộ 1.1+1.2, Nam Trung Bộ 1.3+1.4 (đã lặp lại)."
+  },
+  {
+   "id": "Bảng 5.9",
+   "title": "Giả thiết các phương án kế thừa nguồn NLTT trong ĐC QHĐ VIII",
+   "page": "191",
+   "section": "5.2.1",
+   "topic": "inputs",
+   "unit": "",
+   "scenario": "PA1/PA2",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Loại nguồn",
+    "Phương án 1",
+    "Phương án 2"
+   ],
+   "rows": [
+    [
+     "1",
+     "Điện gió trên bờ",
+     "Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh GĐ đến 2030. Năm 2027-2028 theo cập nhật tiến độ của các tỉnh, năm 2029 do mô hình lựa chọn phù hợp với phụ tải. Sau 2030, mô hình tự chọn quy mô phát triển",
+     "Trước 2030, tương tự Phương án 1. Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh trong giai đoạn 2031-2035"
+    ],
+    [
+     "2",
+     "Điện mặt trời quy mô lớn",
+     "Kế thừa công suất theo phân bổ trong ĐC QHĐ VIII cho các tỉnh GĐ đến 2030. Mở ra tiềm năng các dự án ĐMT+BESS lớn đang được đề xuất để mô hình lựa chọn khả năng phát triển. Sau 2030, mô hình tự chọn quy mô phát triển đối với phần tiềm năng còn lại",
+     "Trước 2030, tương tự Phương án 1. Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh trong giai đoạn 2031-2035"
+    ],
+    [
+     "3",
+     "Điện mặt trời mái nhà",
+     "Mô hình tự lựa chọn phát triển trên cơ sở tối ưu về chi phí và trong giới hạn tiềm năng. Quy mô tiềm năng còn lại được dải dần trong giai đoạn đến năm 2050.",
+     "Trước 2030, tương tự Phương án 1. Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh trong giai đoạn 2031-2035"
+    ],
+    [
+     "4",
+     "Thủy điện nhỏ",
+     "Kế thừa công suất theo phân bổ trong ĐC QHĐ VIII cho các tỉnh GĐ đến 2030. Dải quy mô tăng dần trong giai đoạn 2027-2029. Sau 2030, mô hình tự chọn quy mô phát triển",
+     "Trước 2030, tương tự Phương án 1. Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh trong giai đoạn 2031-2035"
+    ],
+    [
+     "5",
+     "Thủy điện lớn",
+     "Kế thừa công suất theo phân bổ trong ĐC QHĐ VIII cho các tỉnh GĐ đến 2030.. Đối với các dự án thủy điện mở rộng (chưa xây dựng), theo đề xuất của Bộ Công Thương sẽ do mô hình lựa chọn khả năng phát triển từ năm 2030",
+     "Trước 2030, tương tự Phương án 1. Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh trong giai đoạn 2031-2035"
+    ],
+    [
+     "6",
+     "Điện sinh khối + rác",
+     "Kế thừa công suất theo phân bổ trong ĐC QHĐ VIII cho các tỉnh GĐ đến 2030. Quy mô các năm 2027-2029 theo tiến độ cập nhật các dự án của các tỉnh",
+     "Trước 2030, tương tự Phương án 1. Kế thừa công suất phát triển theo phân bổ trong ĐC QHĐ VIII cho các tỉnh trong giai đoạn 2031-2035"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Cột Phương án 2 là ô gộp dọc cho cả 6 loại nguồn (đã lặp lại). Bảng không có số MW."
+  },
+  {
+   "id": "Bảng 5.10",
+   "title": "Tổng hợp quy mô nguồn điện nhập khẩu Lào theo tình trạng pháp lý",
+   "page": "192-193",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "",
+   "scope": "Nhập khẩu Lào theo vùng nhập khẩu",
+   "columns": [
+    "Vùng nhập khẩu/loại nguồn",
+    "Đã vận hành",
+    "Đã kí PPA",
+    "Đã chấp thuận chủ trương nhập khẩu",
+    "Đang trình chủ trương nhập khẩu",
+    "Tiềm năng"
+   ],
+   "rows": [
+    [
+     "1. Tây Bắc Bộ",
+     null,
+     null,
+     3000,
+     null,
+     326
+    ],
+    [
+     "Điện gió",
+     null,
+     null,
+     3000,
+     null,
+     50
+    ],
+    [
+     "Thủy điện",
+     null,
+     null,
+     null,
+     null,
+     276
+    ],
+    [
+     "2. Đồng bằng sông Hồng",
+     null,
+     null,
+     null,
+     null,
+     4261
+    ],
+    [
+     "Điện gió",
+     null,
+     null,
+     null,
+     null,
+     4121
+    ],
+    [
+     "Thủy điện",
+     null,
+     null,
+     null,
+     null,
+     140
+    ],
+    [
+     "3. Bắc Trung Bộ 1",
+     941,
+     1668,
+     2072,
+     165,
+     3950
+    ],
+    [
+     "Điện gió",
+     600,
+     1250,
+     1750,
+     null,
+     2950
+    ],
+    [
+     "Thủy điện",
+     341,
+     418,
+     322,
+     165,
+     null
+    ],
+    [
+     "Thủy điện tích năng 30h",
+     null,
+     null,
+     null,
+     null,
+     1000
+    ],
+    [
+     "4. Bắc Trung Bộ 2",
+     495,
+     null,
+     null,
+     null,
+     8259
+    ],
+    [
+     "Điện gió",
+     495,
+     null,
+     null,
+     null,
+     7431
+    ],
+    [
+     "Điện mặt trời",
+     null,
+     null,
+     null,
+     null,
+     315
+    ],
+    [
+     "Thủy điện",
+     null,
+     null,
+     null,
+     null,
+     513
+    ],
+    [
+     "5. DH Nam Trung Bộ 1",
+     1421,
+     140,
+     23,
+     null,
+     3168
+    ],
+    [
+     "Điện gió",
+     600,
+     null,
+     null,
+     null,
+     2500
+    ],
+    [
+     "Thủy điện",
+     821,
+     140,
+     22.5,
+     null,
+     668
+    ],
+    [
+     "Tổng",
+     2857,
+     1808,
+     5095,
+     165,
+     19964
+    ]
+   ],
+   "status": "extracted",
+   "note": "Nguồn: Tổng hợp thông tin từ EVN đến thời điểm tháng 9/2026. Dòng đánh số 1-5 là tổng vùng, dòng con là loại nguồn; dòng cuối là Tổng."
+  },
+  {
+   "id": "Bảng 5.11",
+   "title": "Các dự án nhập khẩu điện từ Lào đã xin được chủ trương nhập khẩu",
+   "page": "193-194",
+   "section": "5.2.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "",
+   "scope": "Nhập khẩu Lào",
+   "columns": [
+    "TT",
+    "Nguồn điện",
+    "Công suất (MW)",
+    "Phương án đấu nối được phê duyệt",
+    "Tình hình triển khai",
+    "Tiến độ vận hành dự kiến"
+   ],
+   "rows": [
+    [
+     "1",
+     "TĐ Nam sum 3A",
+     45,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2026"
+    ],
+    [
+     "2",
+     "TĐ Nam Yeuang 1A",
+     15,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "3",
+     "TĐ Nam Yeuang 1B",
+     10,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "4",
+     "TĐ Nam Yeuang 2A",
+     15,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "5",
+     "TĐ Nam Yeuang 2B",
+     15,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "6",
+     "TĐ Nam Yeuang 3A",
+     15,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "7",
+     "TĐ Nam Yeuang 3B",
+     14,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "8",
+     "TĐ Nam Nuen 1",
+     124,
+     "220 kV Nậm Sum - Nông Cống",
+     "Đã ký PPA",
+     "2028"
+    ],
+    [
+     "9",
+     "TĐ Nam sum 1B",
+     14,
+     "220 kV Nậm Sum - Nông Cống",
+     null,
+     "2028"
+    ],
+    [
+     "10",
+     "TĐ Nậm Mô 2",
+     120,
+     "220 kV Nậm Mô - Tương Dương",
+     "Đã ký PPA",
+     "2027"
+    ],
+    [
+     "11",
+     "TĐ Nam Sao 2",
+     5,
+     "220 kV Nậm Mô - Tương Dương",
+     "Đã ký PPA",
+     "2027"
+    ],
+    [
+     "12",
+     "TĐ Nam Sao 3",
+     12,
+     "220 kV Nậm Mô - Tương Dương",
+     "Đã ký PPA",
+     "2026"
+    ],
+    [
+     "13",
+     "TĐ Nam Sak",
+     18,
+     "220 kV Nậm Mô - Tương Dương",
+     "Đã ký PPA",
+     "2026"
+    ],
+    [
+     "14",
+     "TĐ Nam Chao",
+     10,
+     "220 kV Nậm Mô - Tương Dương",
+     "Đã ký PPA",
+     "2026"
+    ],
+    [
+     "15",
+     "TĐ Nam Sannoi - Nam Xao 1",
+     45,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "16",
+     "TĐ Nam Mo 1",
+     60,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "17",
+     "TĐ Nam Chiane",
+     104,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2025"
+    ],
+    [
+     "18",
+     "TĐ Nam Mo 2A",
+     15,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "19",
+     "TĐ Nam Pung - Nam Kiao",
+     20,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "20",
+     "TĐ Nam Say - Nam Boak - Nam Yeim",
+     29,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "21",
+     "TĐ Nam Pheuk",
+     20,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "22",
+     "TĐ Nam Pheuk 2",
+     15,
+     "220 kV Nậm Mô - Tương Dương",
+     null,
+     "2026"
+    ],
+    [
+     "23",
+     "ĐG Trường Sơn",
+     250,
+     "220 kV ĐG Trường Sơn - Đô Lương",
+     "Đã ký PPA",
+     "2026"
+    ],
+    [
+     "24",
+     "ĐG Trường Sơn 2",
+     350,
+     "220 kV ĐG Trường Sơn - Đô Lương",
+     "Đã ký PPA",
+     "2026"
+    ],
+    [
+     "25",
+     "ĐG Savan 1",
+     495,
+     "220 kV ĐG Savan 1 - Lao Bảo",
+     "Đã ký PPA",
+     "2025-2027"
+    ],
+    [
+     "26",
+     "TĐ Xekaman 4",
+     80,
+     "220 kV TĐ Xekaman 4 – TĐ Xekaman 3",
+     null,
+     "2029"
+    ],
+    [
+     "27",
+     "TĐ Houay La Nge",
+     60,
+     "220 kV TĐ Houay La Nge – TĐ Nam Emoun",
+     "Đã ký PPA",
+     "2025"
+    ],
+    [
+     "28",
+     "TĐ Hoauy Kaouan",
+     22.5,
+     "220 kV Nam Kong - Trạm cắt Bờ Y",
+     null,
+     "2026"
+    ],
+    [
+     "29",
+     "ĐG Phila",
+     500,
+     "500 kV ĐG Phila - Nam Cấm",
+     null,
+     "2027"
+    ],
+    [
+     "30",
+     "ĐG Phakao",
+     750,
+     "500 kV ĐG Phila - Nam Cấm",
+     null,
+     "2028"
+    ],
+    [
+     "31",
+     "ĐG Kalong",
+     750,
+     "500 kV ĐG Phila - Nam Cấm",
+     null,
+     "2027"
+    ],
+    [
+     "32",
+     "ĐG The Light",
+     500,
+     "500 kV ĐG Cha Lo - Hà Tĩnh",
+     null,
+     "2028"
+    ],
+    [
+     "33",
+     "ĐG Chalo",
+     500,
+     "500 kV ĐG Cha Lo - Hà Tĩnh",
+     null,
+     "2028"
+    ],
+    [
+     "34",
+     "ĐG Namtong",
+     750,
+     "500 kV ĐG Namtong – Trạm cắt Hòa Bình 2",
+     null,
+     "2028-2029"
+    ],
+    [
+     "35",
+     "ĐG Phuxai",
+     750,
+     "500 kV ĐG Namtong – Trạm cắt Hòa Bình 2",
+     null,
+     "2028-2029"
+    ],
+    [
+     "36",
+     "Điện gió Lào",
+     1500,
+     "Nhập khẩu về phía Tây Bắc Bộ",
+     null,
+     "2031-2033"
+    ],
+    [
+     "",
+     "Tổng",
+     7998,
+     null,
+     null,
+     null
+    ]
+   ],
+   "status": "extracted",
+   "note": "Ô 'Phương án đấu nối' gộp dọc: ĐG Phila/Phakao/Kalong (500 kV ĐG Phila - Nam Cấm), ĐG The Light/Chalo (500 kV ĐG Cha Lo - Hà Tĩnh), ĐG Namtong/Phuxai (500 kV ĐG Namtong – Trạm cắt Hòa Bình 2) (đã lặp lại). Ghi chú gốc: cập nhật theo đánh giá tiến độ trong báo cáo phương thức vận hành năm 2027 có xét đến 2028, công văn 3442/NSMO-PT ngày 31/8/3026 (năm '3026' in sai trong hồ sơ, giữ nguyên)."
+  },
+  {
+   "id": "Bảng 3.11",
+   "title": "Danh mục các dự án có tính khả thi cao cho việc chuyển đổi nhiên liệu sinh khối",
+   "page": "82-83",
+   "section": "3.3.1",
+   "topic": "project",
+   "unit": "MW",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Tên nhà máy",
+    "Công nghệ",
+    "Công suất (MW)",
+    "Năm vận hành",
+    "Tuổi",
+    "Công ty phát điện"
+   ],
+   "rows": [
+    [
+     "I.1",
+     "Các nhà máy nhiệt điện đốt than CFB",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "An Khánh",
+     "CFB",
+     120,
+     "2015",
+     9,
+     "Công ty CP Nhiệt điện An Khánh"
+    ],
+    [
+     "2",
+     "Cẩm Phả",
+     "CFB",
+     670,
+     "2010",
+     14,
+     "Công ty CP Nhiệt điện Cẩm Phả -TKV Power"
+    ],
+    [
+     "3",
+     "Cao Ngạn",
+     "CFB",
+     115,
+     "2007",
+     17,
+     "Công ty Nhiệt điện Cao Ngạn -TKV Power"
+    ],
+    [
+     "4",
+     "Mạo Khê",
+     "CFB",
+     440,
+     "2012",
+     12,
+     "Công ty Nhiệt điện Đông Triều -TKV Power"
+    ],
+    [
+     "5",
+     "Mông Dương 1",
+     "CFB",
+     1080,
+     "2015",
+     9,
+     "Công ty Nhiệt điện Mông Dương - EVNGENCO3"
+    ],
+    [
+     "6",
+     "Na Dương 1",
+     "CFB",
+     110,
+     "2005",
+     19,
+     "Công ty Nhiệt điện Na Dương -TKV Power"
+    ],
+    [
+     "7",
+     "Sơn Động",
+     "CFB",
+     220,
+     "2009",
+     15,
+     "Công ty Nhiệt điện Sơn Động -TKV Power"
+    ],
+    [
+     "8",
+     "Thăng Long",
+     "CFB",
+     620,
+     "2018",
+     6,
+     "Công ty CP nhiệt điện Thăng Long -TKV Power"
+    ],
+    [
+     "9",
+     "Nông Sơn",
+     "CFB",
+     30,
+     "2015",
+     9,
+     "Công ty CP Than điện Nông Sơn - TKV Power"
+    ],
+    [
+     "10",
+     "Hải Dương I",
+     "PC",
+     1200,
+     "2020",
+     4,
+     "Công ty TNHH Điện lực Jaks Hải Dương"
+    ],
+    [
+     "I.2",
+     "Các nhà máy nhiệt điện đốt than phun (PC)",
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    [
+     "1",
+     "Phả Lại 1",
+     "PC",
+     380,
+     "1983",
+     41,
+     "Công ty CP Nhiệt điện Phả Lại - EVNGENCO 2"
+    ],
+    [
+     "2",
+     "Phả Lại 2",
+     "PC",
+     570,
+     "2001",
+     23,
+     "Công ty CP Nhiệt điện Phả Lại - EVNGENCO 2"
+    ],
+    [
+     "3",
+     "Ninh Bình",
+     "PC",
+     100,
+     "1974",
+     50,
+     "Công ty Cổ phần Nhiệt điện Ninh Bình - EVN GENCO3"
+    ],
+    [
+     "5",
+     "Formosa Đồng Nai",
+     "PC",
+     450,
+     "2004",
+     20,
+     "Công ty TNHH gang thép Hưng Nghiệp Formosa"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Bảng thuộc Chương 3, nạp vào đây vì là danh mục dự án nguồn (theo yêu cầu rà toàn PDF). Dòng I.1/I.2 là dòng nhóm. Nhóm I.1 'CFB' có Hải Dương I công nghệ PC; nhóm I.2 đánh số 1,2,3,5 (thiếu 4) — giữ nguyên bản gốc. Tổng nhóm CFB thuần (9 nhà máy) = 3405 MW (văn bản Ch.5 nói ~4 GW CFB)."
+  },
+  {
+   "id": "Bảng 5.12",
+   "title": "Yêu cầu dự phòng vận hành trong mô hình quy hoạch nguồn dài hạn do NREL nghiên cứu cho hệ thống điện tỷ trọng cao NLTT",
+   "page": "195",
+   "section": "5.2.2",
+   "topic": "inputs",
+   "unit": "% ; phút",
+   "scenario": "",
+   "scope": "Tham khảo NREL",
+   "columns": [
+    "Loại dự phòng",
+    "Yêu cầu cho phụ tải",
+    "Yêu cầu cho điện gió",
+    "Yêu cầu cho điện mặt trời",
+    "Công suất tuyệt đối",
+    "Thời gian đáp ứng"
+   ],
+   "rows": [
+    [
+     "Dự phòng quay",
+     "3% tải",
+     null,
+     null,
+     null,
+     "10 phút"
+    ],
+    [
+     "Dự phòng điều chỉnh",
+     "1% tải",
+     "0.5% công suất điện gió",
+     "0.3% công suất điện mặt trời ban ngày",
+     null,
+     "5 phút"
+    ],
+    [
+     "Dự phòng linh hoạt",
+     null,
+     "10% công suất điện gió",
+     "4% công suất diện mặt trời ban ngày",
+     null,
+     "60 phút"
+    ],
+    [
+     "Dự phòng sự cố N-1, N-2",
+     null,
+     null,
+     null,
+     "Công suất chính xác",
+     "60 phút"
+    ]
+   ],
+   "status": "extracted",
+   "note": "Nguồn: NREL, Operating Reserves in Long-term Planning Models, 2018. Giả thiết cài đặt trong mô hình (văn bản): điều chỉnh 0,5% công suất gió và mặt trời (khác 0.3% cho mặt trời trong bảng NREL)."
+  },
+  {
+   "id": "Bảng 5.13",
+   "title": "So sánh LCOE kinh tế sơ bộ của NĐ than và TBKHH sử dụng LNG",
+   "page": "197",
+   "section": "5.2.3",
+   "topic": "cost",
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "Phương án huy động",
+    "Nhiệt điện than USC (Uscent/kWh)",
+    "TBKHH sử dụng LNG (Uscent/kWh)"
+   ],
+   "rows": [
+    [
+     "Tmax = 6000 giờ/năm",
+     10.6,
+     11.6
+    ],
+    [
+     "Tmax = 5000 giờ/năm",
+     11.8,
+     12.3
+    ],
+    [
+     "Tmax = 4500 giờ/năm",
+     12.6,
+     12.8
+    ],
+    [
+     "Tmax = 4000 giờ/năm",
+     13.6,
+     13.3
+    ],
+    [
+     "Tmax = 3000 giờ/năm",
+     16.6,
+     15.1
+    ]
+   ],
+   "status": "extracted",
+   "note": "Giả thiết: USC suất đầu tư EPC 2010 USD/kW, TMĐT 2678 USD/kW, O&M cố định 75300 USD/MW, biến đổi 1,3 USD/MWh, hiệu suất 42%, đời sống 30 năm, than nhập 129 USD/tấn (6000 kcal/kg); CCGT-LNG EPC 1150 USD/kW, TMĐT 1494 USD/kW, O&M cố định 42320 USD/MW, biến đổi 2,48 USD/MWh, hiệu suất 56%, 25 năm, LNG 13 USD/MMBTU; chiết khấu 10%/năm; không tính chi phí SOx, NOx, PM2.5; USD 2025 (EAV-DEA 2026). Điểm cân bằng ~4500 giờ/năm."
+  },
+  {
+   "id": "Bảng 5.14",
+   "title": "So sánh LCOE kinh tế của nguồn nhiệt điện phát thải CO2 thấp- Năm 2050",
+   "page": "197-198",
+   "section": "5.2.3",
+   "topic": "cost",
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "scope": "Toàn quốc, năm 2050",
+   "columns": [
+    "Phương án huy động",
+    "Điện hạt nhân PWR",
+    "Điện hạt nhân SMR",
+    "NĐ than USC đốt 100% NH3",
+    "NĐ than USC đốt 100% sinh khối",
+    "NĐ than USC kèm CCS",
+    "TBKHH đốt 100% H2",
+    "TBKHH-LNG kèm CCS",
+    "NĐ sinh khối (quy mô nhỏ)"
+   ],
+   "rows": [
+    [
+     "Tmax = 7000 giờ/năm",
+     14.6,
+     15.1,
+     38.5,
+     13.5,
+     18.2,
+     24.4,
+     15.5,
+     15.7
+    ],
+    [
+     "Tmax = 6000 giờ/năm",
+     16.8,
+     17.4,
+     39.4,
+     14.3,
+     19.7,
+     24.9,
+     16.4,
+     16.6
+    ],
+    [
+     "Tmax = 5000 giờ/năm",
+     20.0,
+     20.6,
+     40.6,
+     15.5,
+     21.8,
+     25.7,
+     17.6,
+     17.7
+    ],
+    [
+     "Tmax = 4000 giờ/năm",
+     24.7,
+     25.5,
+     42.3,
+     17.4,
+     25.0,
+     26.8,
+     19.5,
+     19.5
+    ],
+    [
+     "Tmax = 3000 giờ/năm",
+     32.5,
+     33.5,
+     45.3,
+     20.5,
+     30.2,
+     28.8,
+     22.7,
+     22.4
+    ],
+    [
+     "Tmax = 2000 giờ/năm",
+     48.1,
+     49.5,
+     51.2,
+     26.7,
+     40.8,
+     32.6,
+     29.1,
+     28.1
+    ],
+    [
+     "Tmax = 1000 giờ/năm",
+     null,
+     null,
+     69.0,
+     45.2,
+     72.5,
+     44.1,
+     48.1,
+     44.8
+    ]
+   ],
+   "status": "extracted",
+   "note": "Tmax 1000 giờ/năm: ô PWR và SMR để trống."
+  },
+  {
+   "id": "Bảng 5.15",
+   "title": "LCOE kinh tế của nguồn điện mặt trời – không tính chi phí đất đai và xử lý cuối đời",
+   "page": "199",
+   "section": "5.2.3",
+   "topic": "cost",
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "scope": "Ba miền",
+   "columns": [
+    "TT",
+    "Phương án",
+    "Miền Bắc",
+    "Miền Trung",
+    "Miền Nam"
+   ],
+   "rows": [
+    [
+     "1",
+     "Tmax trung bình vòng đời (giờ/năm)",
+     1200,
+     1500,
+     1650
+    ],
+    [
+     "2",
+     "LCOE năm 2030",
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Điện mặt trời mặt đất",
+     6.7,
+     5.3,
+     4.8
+    ],
+    [
+     "",
+     "Điện mặt trời nổi",
+     9.6,
+     7.7,
+     7.0
+    ],
+    [
+     "",
+     "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+     8.7,
+     7.0,
+     6.4
+    ],
+    [
+     "3",
+     "LCOE năm 2050",
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Điện mặt trời mặt đất",
+     4.7,
+     3.8,
+     3.4
+    ],
+    [
+     "",
+     "Điện mặt trời nổi",
+     6.8,
+     5.4,
+     4.9
+    ],
+    [
+     "",
+     "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+     6.2,
+     5.0,
+     4.5
+    ]
+   ],
+   "status": "extracted",
+   "note": ""
+  },
+  {
+   "id": "Bảng 5.16",
+   "title": "LCOE kinh tế của nguồn điện mặt trời – bao gồm chi phí đất đai và xử lý cuối đời",
+   "page": "199-200",
+   "section": "5.2.3",
+   "topic": "cost",
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "scope": "Ba miền",
+   "columns": [
+    "TT",
+    "Phương án",
+    "Miền Bắc",
+    "Miền Trung",
+    "Miền Nam"
+   ],
+   "rows": [
+    [
+     "1",
+     "Tmax trung bình vòng đời (giờ/năm)",
+     1200,
+     1500,
+     1650
+    ],
+    [
+     "2",
+     "LCOE năm 2030",
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Điện mặt trời mặt đất",
+     7.8,
+     6.2,
+     5.7
+    ],
+    [
+     "",
+     "Điện mặt trời nổi",
+     9.7,
+     7.8,
+     7.1
+    ],
+    [
+     "",
+     "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+     8.9,
+     7.1,
+     6.5
+    ],
+    [
+     "3",
+     "LCOE năm 2050",
+     null,
+     null,
+     null
+    ],
+    [
+     "",
+     "Điện mặt trời mặt đất",
+     5.9,
+     4.7,
+     4.3
+    ],
+    [
+     "",
+     "Điện mặt trời nổi",
+     6.9,
+     5.5,
+     5.0
+    ],
+    [
+     "",
+     "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+     6.3,
+     5.0,
+     4.6
+    ]
+   ],
+   "status": "extracted",
+   "note": "Ghi chú: Chi phí đất đai ~ 8-10 USD/m2"
+  },
+  {
+   "id": "Bảng 5.17",
+   "title": "LCOE kinh tế của nguồn điện gió– không tính xử lý cuối đời",
+   "page": "200",
+   "section": "5.2.3",
+   "topic": "cost",
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "TT",
+    "Phương án",
+    "Tmax (giờ/năm)",
+    "2026-2030",
+    "2031-2044",
+    "2045-2050"
+   ],
+   "rows": [
+    [
+     "1",
+     "Điện gió trên bờ (vùng gió cao)",
+     3000,
+     6.9,
+     6.7,
+     6.6
+    ],
+    [
+     "2",
+     "Điện gió trên bờ (vùng gió trung bình)",
+     2500,
+     9.1,
+     8.8,
+     8.6
+    ],
+    [
+     "3",
+     "Điện gió trên bờ (vùng gió thấp)",
+     2100,
+     11.7,
+     11.3,
+     11.1
+    ],
+    [
+     "4",
+     "Điện gió gần bờ",
+     3000,
+     11.3,
+     9.9,
+     8.6
+    ],
+    [
+     "4",
+     "Điện gió gần bờ",
+     2500,
+     13.5,
+     11.9,
+     10.3
+    ],
+    [
+     "4",
+     "Điện gió gần bờ",
+     2200,
+     15.4,
+     13.5,
+     11.7
+    ],
+    [
+     "5",
+     "Điện gió ngoài khơi móng cố định",
+     "(tiêu đề giai đoạn)",
+     "2030-2039",
+     "2040-2049",
+     "2050"
+    ],
+    [
+     "5",
+     "Điện gió ngoài khơi móng cố định",
+     4000,
+     16.5,
+     13.4,
+     11.0
+    ],
+    [
+     "5",
+     "Điện gió ngoài khơi móng cố định",
+     3500,
+     18.9,
+     15.4,
+     12.6
+    ],
+    [
+     "5",
+     "Điện gió ngoài khơi móng cố định",
+     3000,
+     22.0,
+     17.9,
+     14.7
+    ],
+    [
+     "6",
+     "Điện gió ngoài khơi móng nổi",
+     4000,
+     21.5,
+     17.2,
+     12.9
+    ],
+    [
+     "6",
+     "Điện gió ngoài khơi móng nổi",
+     3500,
+     24.6,
+     19.7,
+     14.7
+    ],
+    [
+     "6",
+     "Điện gió ngoài khơi móng nổi",
+     3000,
+     28.7,
+     23.0,
+     17.2
+    ],
+    [
+     "6",
+     "Điện gió ngoài khơi móng nổi",
+     2400,
+     35.9,
+     28.7,
+     21.5
+    ]
+   ],
+   "status": "extracted",
+   "note": "Từ dòng 5 (ĐGNK móng cố định) trở xuống, bảng gốc đổi tiêu đề giai đoạn thành 2030-2039 / 2040-2049 / 2050 (dòng tiêu đề phụ được giữ). Dòng 6 (móng nổi) dùng cùng giai đoạn với dòng 5."
+  },
+  {
+   "id": "Bảng 5.18",
+   "title": "Lộ trình phát thải CO₂ tham chiếu cho ngành điện",
+   "page": "202",
+   "section": "5.2.4",
+   "topic": "emission",
+   "unit": "triệu tấn CO₂ tương đương",
+   "scenario": "Kịch bản 0/1/2",
+   "scope": "Toàn quốc",
+   "columns": [
+    "Nội dung",
+    "2025",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "rows": [
+    [
+     "BAU – Quốc gia (năng lượng)",
+     501.5,
+     678.4,
+     833.3,
+     972.7,
+     1102.4,
+     1210.3
+    ],
+    [
+     "Giới hạn phát thải đối với lĩnh vực năng lượng (Chiến lược quốc gia về BĐKH)",
+     360.8,
+     456.6,
+     539.5,
+     494.4,
+     345.0,
+     101.0
+    ],
+    [
+     "Kịch bản 0: Giới hạn phát thải CO2 theo QHĐ VIII và ĐC QHĐ VIII (2024)",
+     null,
+     222,
+     227,
+     185,
+     120,
+     27
+    ],
+    [
+     "Kịch bản 1: Giới hạn phát thải đối với ngành điện chiếm khoảng 47% tổng phát thải ngành năng lượng",
+     null,
+     254,
+     254,
+     232,
+     162,
+     48
+    ],
+    [
+     "Kịch bản 2: Giới hạn phát thải đối với ngành điện chiếm khoảng 60% tổng phát thải ngành năng lượng",
+     null,
+     324,
+     324,
+     297,
+     207,
+     61
+    ]
+   ],
+   "status": "extracted",
+   "note": "Ghi chú gốc: Riêng năm 2030, giới hạn phát thải cho ngành điện được giả thiết bằng mức giới hạn của năm 2035 (đỉnh 2030–2035). Ô 2025 của các kịch bản ngành điện là '-'."
+  },
+  {
+   "id": "Bảng không số tr. 204 (giá CO2)",
+   "title": "Giá carbon đưa vào mô hình tính toán",
+   "page": "204",
+   "section": "5.2.4",
+   "topic": "cost",
+   "unit": "USD/tấn CO2",
+   "scenario": "Trường hợp có tính chi phí carbon (KB2B)",
+   "scope": "Toàn quốc",
+   "columns": [
+    "Năm",
+    "2028",
+    "2030",
+    "2035",
+    "2040",
+    "2045",
+    "2050"
+   ],
+   "rows": [
+    [
+     "Giá CO2 (USD/tấn)",
+     14.3,
+     18.4,
+     34.6,
+     65.0,
+     122.2,
+     229.6
+    ]
+   ],
+   "status": "extracted",
+   "note": "Bảng không đánh số. Giả thiết 2028 = 14,3 USD/tCO2 (giá Trung Quốc), tăng 13,45%/năm."
+  },
+  {
+   "id": "Bảng 5.19",
+   "title": "So sánh sơ bộ chi phí đầu tư cải tạo các nhà máy nhiệt điện than, khí cũ so với xây dựng mới nguồn nhiệt điện linh hoạt",
+   "page": "205-206",
+   "section": "5.2.4",
+   "topic": "cost",
+   "unit": "USD/kW; %; UScent/kWh",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "Hạng mục",
+    "Cải tạo NĐ than cũ chuyển đốt amoniac (lò PC)",
+    "Cải tạo TBKHH Phú Mỹ chuyển đốt hydro",
+    "Xây mới nguồn nhiệt điện linh hoạt sử dụng khí hydro"
+   ],
+   "rows": [
+    [
+     "Tổng chi phí đầu tư cải tạo chuyển đổi nhiên liệu (USD/kW)",
+     350,
+     240,
+     null
+    ],
+    [
+     "Chi phí kéo dài tuổi thọ (USD/kW)",
+     260,
+     420,
+     null
+    ],
+    [
+     "Tổng chi phí đầu tư EPC (USD/kW)",
+     610,
+     660,
+     "820-840"
+    ],
+    [
+     "Hiệu suất ban đầu",
+     "39%",
+     "47%",
+     "41% -48%"
+    ],
+    [
+     "Hiệu suất sau cải tạo",
+     "37%",
+     "47%",
+     null
+    ],
+    [
+     "LCOE với Tmax=500 giờ/năm (Uscent/kWh)",
+     59.1,
+     53.6,
+     56.6
+    ]
+   ],
+   "status": "extracted",
+   "note": "Ô dạng khoảng/phần trăm giữ chuỗi."
+  },
+  {
+   "id": "Bảng 5.20",
+   "title": "Các điều kiện đối với các giải pháp giảm phát thải",
+   "page": "207",
+   "section": "5.2.4",
+   "topic": "environment",
+   "unit": "",
+   "scenario": "",
+   "scope": "Toàn quốc",
+   "columns": [
+    "Giải pháp",
+    "Vai trò/ưu điểm chính",
+    "Điều kiện, ràng buộc"
+   ],
+   "rows": [
+    [
+     "Chuyển đốt sinh khối",
+     "Tận dụng được một phần hạ tầng hiện hữu, phù hợp với một số nhà máy CFB",
+     "Nguồn nhiên liệu, logistics và tính ổn định chuỗi cung ứng"
+    ],
+    [
+     "Chuyển đốt H₂",
+     "Có khả năng giảm mạnh phát thải khi đốt kèm hoặc thay thế nhiên liệu hóa thạch",
+     "Giá nhiên liệu, nguồn cung, công nghệ và hạ tầng vận chuyển/lưu trữ"
+    ],
+    [
+     "Chuyển đốt NH₃",
+     "Có thể sử dụng cho đồng đốt hoặc chuyển đổi một số nhà máy than",
+     "Chi phí nhiên liệu cao, yêu cầu cải tạo và chuỗi cung ứng"
+    ],
+    [
+     "Lắp kèm CCS/CCUS",
+     "Cho phép tiếp tục sử dụng một phần nguồn nhiệt điện đồng thời giảm phát thải",
+     "Hạn chế về dung lượng lưu trữ có thể khai thác, khả năng tiêm CO₂, hạ tầng vận chuyển và chi phí lớn"
+    ]
+   ],
+   "status": "extracted",
+   "note": ""
+  },
+  {
+   "id": "Bảng 5.21",
+   "title": "Tổng hợp các kịch bản tính toán",
+   "page": "209-210",
+   "section": "5.3.1",
+   "topic": "scenario",
+   "unit": "",
+   "scenario": "9 kịch bản",
+   "scope": "Toàn quốc, phụ tải cao",
+   "columns": [
+    "Nhóm",
+    "Kịch bản",
+    "Giới hạn CO₂ ngành điện",
+    "Chi phí carbon",
+    "Điều kiện đặc thù"
+   ],
+   "rows": [
+    [
+     "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "KB0A",
+     "Theo QHĐ VIII, ĐC QHĐ VIII",
+     "Không tính",
+     "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030"
+    ],
+    [
+     "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "KB1A",
+     "47% giới hạn ngành năng lượng",
+     "Không tính",
+     "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030"
+    ],
+    [
+     "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "KB2A",
+     "60% giới hạn ngành năng lượng",
+     "Không tính",
+     "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030"
+    ],
+    [
+     "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "KB2B",
+     "60% giới hạn ngành năng lượng",
+     "Có tính, bổ sung chi phí carbon vào hàm mục tiêu",
+     "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030"
+    ],
+    [
+     "Kịch bản bổ sung (Một số nguồn điện được chọn lọc đầu tư và kế thừa theo tiến độ phương án 2)",
+     "KB2A.1",
+     "60% giới hạn ngành năng lượng",
+     "Không tính",
+     "Như KB2A; bổ sung phát triển thêm khoảng 9,4 GW nhiệt điện than mới tại miền Bắc vào năm 2030–2031 (ngoài các dự án đang xây dựng và NĐ Nam Định 1)"
+    ],
+    [
+     "Kịch bản bổ sung (Một số nguồn điện được chọn lọc đầu tư và kế thừa theo tiến độ phương án 2)",
+     "KB2A.2",
+     "60% giới hạn ngành năng lượng",
+     "Không tính",
+     "Như KB2A; cố định quy mô TBKHH-LNG đến năm 2035 theo Điều chỉnh QHĐ VIII (~36 GW vào 2035)"
+    ],
+    [
+     "Kịch bản bổ sung (Một số nguồn điện được chọn lọc đầu tư và kế thừa theo tiến độ phương án 2)",
+     "KB2A.3",
+     "60% giới hạn ngành năng lượng",
+     "Không tính",
+     "Như KB2A; cố định quy mô NLTT đến năm 2035 theo phân bổ cho các tỉnh tại Điều chỉnh QHĐ VIII"
+    ],
+    [
+     "Kịch bản quan tâm (theo đề xuất của Bộ Công Thương)",
+     "KB2A.4",
+     "60% giới hạn ngành năng lượng",
+     "Không tính",
+     "Cố định phát triển 9,4GW dự án nhiệt điện than tại cả miền Bắc và miền Nam, TBKHH-LNG theo ĐC QHĐ VIII, điện gió, thủy điện nhỏ, nhập khẩu Lào, thủy điện tích năng tại miền Bắc theo đề xuất của Bộ Công Thương"
+    ],
+    [
+     "Kịch bản quan tâm (theo đề xuất của Bộ Công Thương)",
+     "KB2A.5",
+     "60% giới hạn ngành năng lượng",
+     "Không tính",
+     "Như kịch bản KB2A.4, riêng nhiệt điện than sẽ được cố định phát triển tất cả các dự án đã được các tỉnh đề xuất trong và ngoài quy hoạch trong giai đoạn 2030-2035 (tổng khoảng 24,5GW)."
+    ]
+   ],
+   "status": "extracted",
+   "note": "Ô 'Nhóm' và ô 'Điều kiện đặc thù' của 4 kịch bản chính là ô gộp dọc (đã lặp lại). Cả 9 kịch bản tính cho phụ tải cao."
+  }
+ ],
+ "figures": [
+  {
+   "id": "Hình 5.1",
+   "title": "Phương pháp luận tính toán chương trình phát triển nguồn điện toàn quốc",
+   "page": "173-174",
+   "topic": "other",
+   "status": "referenced",
+   "note": "Sơ đồ khối: rà soát cơ sở pháp lý/thực tiễn → CEP → kiểm tra LOLE ≤ 12 giờ/năm → PCM 8760 giờ → so sánh 7 tiêu chí."
+  },
+  {
+   "id": "Hình 5.2",
+   "title": "Phương pháp luận tính toán tối ưu cơ cấu phát triển nguồn điện và lưới điện truyền tải liên vùng của mô hình BALMOREL (BB2)",
+   "page": "180",
+   "topic": "other",
+   "status": "referenced",
+   "note": "Sơ đồ, không có số."
+  },
+  {
+   "id": "Hình 5.3",
+   "title": "Phương pháp luận tính toán huy động nguồn điện theo nguyên tắc điều độ kinh tế trong mô hình BALMOREL (BB3)",
+   "page": "180",
+   "topic": "other",
+   "status": "referenced",
+   "note": "Sơ đồ, không có số."
+  },
+  {
+   "id": "Hình 5.4",
+   "title": "So sánh giới hạn phát thải CO2 đưa vào mô hình của các kịch bản đề xuất",
+   "page": "203",
+   "topic": "emission",
+   "status": "referenced",
+   "note": "Biểu đồ đường Kịch bản 1, Kịch bản 2, ĐC QHĐ VIII (2024), không có nhãn số; số liệu 2030-2050 trùng Bảng 5.18. Hình có điểm năm 2025 (~195-217 triệu tấn) không có trong bảng — không đọc số từ hình."
+  }
+ ],
+ "sections": [
+  {
+   "id": "1.2.2",
+   "title": "Đánh giá tình hình triển khai các dự án nguồn điện",
+   "page": "47-48",
+   "topic": "context",
+   "tag": "Hiện trạng tại ngày hồ sơ",
+   "summary": [
+    "GĐ 2025-2030 cần đưa vào ~116 GW nguồn mới (chưa tính quy hoạch tỉnh, BESS, nhập khẩu Lào): đã vận hành ~4,6 GW (4%), đã khởi công ~11 GW (10%), đã chọn NĐT/cấp chủ trương ~51 GW (44%), chưa cấp chủ trương ~49 GW (42%).",
+    "Khí nội: trung tâm Ô Môn có GSA/GTA từ 3/2024, Ô Môn IV ký EPC và khởi công 8/2025, Ô Môn III trình vốn ODA Nhật, Ô Môn II đàm phán PPA/GSA; mỏ Báo Vàng và Cá Voi Xanh chưa xác định trữ lượng/tiến độ.",
+    "LNG: 15 dự án >25,6 GW; Nhơn Trạch 3&4 (1.624 MW) đã vận hành, Hiệp Phước GĐ1 (1.200 MW) đang xây; 13 dự án/22,8 GW có chủ trương/NĐT nhưng chưa xây, vướng PPA và đặt hàng tuabin.",
+    "Thủy điện: ~2.900 MW bổ sung 2025-2030; Hòa Bình MR, Ialy MR (840 MW) vận hành 2025; TĐTN 14 dự án >6.200 MW, chỉ Bác Ái (1.200 MW) đang xây, Phước Hòa (1.200 MW) có chủ trương.",
+    "Gió/mặt trời cần ~30 GW và ~22 GW đến 2030, ~60% (gió) và ~75% (mặt trời) chưa có chủ trương; ĐGNK mục tiêu 6.000 MW đến 2030 nhưng chưa dự án nào được chấp thuận chủ trương."
+   ]
+  },
+  {
+   "id": "5.1.1",
+   "title": "Phương pháp luận tính toán chương trình phát triển nguồn điện toàn quốc",
+   "page": "173-179",
+   "topic": "inputs",
+   "tag": "Phương pháp",
+   "summary": [
+    "Ba khối: rà soát dữ liệu & xây dựng kịch bản; tối ưu (CEP mở rộng công suất, RA kiểm tra độ tin cậy, PCM vận hành 8760 giờ); so sánh, đánh giá kịch bản.",
+    "CEP tối thiểu hóa tổng chi phí hệ thống (đầu tư nguồn, lưới liên vùng, nhiên liệu, O&M, khởi động, phát thải, phạt thiếu điện/cắt giảm NLTT) với ràng buộc cân bằng, dự phòng, nhiên liệu, tiềm năng, truyền tải, chính sách CO₂.",
+    "Tiêu chí LOLE ≤ 12 giờ/năm như QHĐ VIII; nếu chưa đạt thì tăng ràng buộc dự phòng và tính lại CEP. Chú thích 94: giai đoạn tới 2030 đề xuất LOLE ≤ 24 giờ/năm do LNG, khí nội, ĐGNK chậm.",
+    "Bộ 7 tiêu chí so sánh: độ tin cậy, mục tiêu khí hậu, chi phí sản xuất điện bình quân, mục tiêu chính sách, cân bằng vùng miền, tính khả thi, đa dạng hóa nguồn."
+   ]
+  },
+  {
+   "id": "5.1.2",
+   "title": "Phần mềm tính toán chương trình phát triển nguồn điện",
+   "page": "179-181",
+   "topic": "inputs",
+   "tag": "Phương pháp",
+   "summary": [
+    "Lịch sử: WASP/PROMOD (QHĐ V trở về trước), STRATEGIST(E7)/PDPAT II (QHĐ VI, VII), BALMOREL/PDPAT III (QHĐ VIII).",
+    "Đề án dùng BALMOREL: BB2 tối ưu mở rộng công suất và lưới liên vùng, BB3 điều độ kinh tế từng giờ 8760 h.",
+    "Kết hợp PDPAT III, PLEXOS để kiểm tra độ tin cậy; tính cho năm khí tượng thủy văn trung bình."
+   ]
+  },
+  {
+   "id": "5.2.1",
+   "title": "Đánh giá tình hình thực hiện và giả thiết kế thừa các dự án nguồn điện",
+   "page": "181-194",
+   "topic": "project",
+   "tag": "Giả thiết đầu vào",
+   "summary": [
+    "Căn cứ báo cáo các tỉnh gửi Cục Điện lực đến 9/2026 và thông tin chủ đầu tư; giả thiết nguồn cố định theo đề xuất Cục Điện lực tại họp số liệu đầu vào 14/10/2026.",
+    "ĐHN Ninh Thuận 1 (2x1200, EVN) 2037-2038 và Ninh Thuận 2 (2x1455, PVN) 2039-2040; mô hình được phát triển thêm ĐHN sau 2030.",
+    "Than: kế thừa 5 dự án đang xây (4.693 MW); PA1 chỉ cố định NĐ Nam Định I (2030-2031), than rủi ro miền Trung/Nam và than tỉnh đề xuất do mô hình chọn từ 2030; PA2 thêm ~9,4 GW than miền Bắc 2030-2031; PA3 tất cả than tỉnh đề xuất + than rủi ro vào 2030-2035.",
+    "Khí nội Ô Môn II/III/IV 2028-2030, chuỗi Cá Voi Xanh 2032-2033, Quảng Trị (Báo Vàng) 2035; LNG PA1 chỉ 4,3 GW trước 2030, PA2 thêm 32 GW 2031-2035; ĐGNK PA1 ~9 GW đã giao khảo sát 2032-2035, PA2 toàn bộ quy mô duyệt.",
+    "NLTT kế thừa phân bổ tỉnh đến 2030 (PA1) / 2035 (PA2); cam kết NĐ linh hoạt Ninh Bình 1 (300 MW) và TĐTN Bác Ái (1.200 MW) năm 2030, BESS 805 MW miền Bắc cuối 2026; nhập khẩu Lào cố định các dự án hiện có/PPA/có chủ trương (8.260 MW đến 2030, ~10 GW đến 2035), tiềm năng ~20 GW là ứng viên từ 2030; Trung Quốc 600 MW Móng Cái từ 2028, không cân đối 3.000 MW B2B."
+   ]
+  },
+  {
+   "id": "5.2.2",
+   "title": "Yêu cầu dự phòng trong mô hình quy hoạch nguồn điện dài hạn",
+   "page": "194-196",
+   "topic": "inputs",
+   "tag": "Giả thiết đầu vào",
+   "summary": [
+    "Dự phòng vận hành tham khảo NREL (2018): quay 3% tải; điều chỉnh 1% tải + 0,5% công suất gió, mặt trời; linh hoạt 4% công suất mặt trời và 10% công suất gió.",
+    "Dự phòng sự cố N-1: lớn nhất giữa tổ máy lớn nhất mỗi vùng và 1 đường dây liên vùng đến vùng đó.",
+    "Dự phòng dài hạn thủy văn: thủy điện mô phỏng tần suất 65%, bổ sung dự phòng 20% công suất đặt thủy điện (P90 giảm sản lượng 25-30%, công suất cực đại 30% so P50).",
+    "Gió, mặt trời P90 giảm ~15% và 3-5% so P50; dự phòng dài hạn đã nằm trong yêu cầu dự phòng vận hành."
+   ]
+  },
+  {
+   "id": "5.2.3",
+   "title": "So sánh sơ bộ LCOE của các loại hình nguồn điện",
+   "page": "196-201",
+   "topic": "cost",
+   "tag": "Giả thiết đầu vào",
+   "summary": [
+    "Than USC rẻ hơn CCGT-LNG khi Tmax > ~4.500 giờ/năm; dưới ngưỡng này LNG rẻ hơn (USD 2025, chiết khấu 10%, không tính chi phí ô nhiễm).",
+    "Năm 2050: chuyển USC sang 100% sinh khối rẻ nhất (13,5-15,5 UScent/kWh ở 5.000-7.000 giờ) nhưng giới hạn bởi nguồn sinh khối (~40 triệu tấn/năm) → chỉ xét ~4 GW than CFB hiện có.",
+    "100% NH₃ đắt nhất (38,5-51,2 UScent/kWh), phù hợp vai trò dự phòng; CCS rẻ hơn NH₃/H₂ nhưng phụ thuộc chuỗi thu giữ, lưu trữ CO₂ chưa được xác nhận.",
+    "ĐMT mặt đất 2030: 4,8-6,7 UScent/kWh (không đất đai) tùy miền; gió trên bờ vùng gió cao 6,6-6,9; ĐGNK móng cố định 16,5 (2030-2039) giảm còn 11,0 (2050) ở Tmax 4.000.",
+    "LCOE không phản ánh chi phí tích hợp (lưới, linh hoạt, lưu trữ, cắt giảm) → lựa chọn theo tổng chi phí hệ thống."
+   ]
+  },
+  {
+   "id": "5.2.4",
+   "title": "Đánh giá lộ trình thực hiện Net Zero và ảnh hưởng đến các kịch bản phát triển nguồn điện toàn quốc đến năm 2050",
+   "page": "201-208",
+   "topic": "emission",
+   "tag": "Giả thiết đầu vào",
+   "summary": [
+    "Chiến lược BĐKH (QĐ 896/QĐ-TTg): năng lượng giảm 91,6% đến 2050, phát thải ≤101 triệu tấn CO2tđ; ngành điện ~47% phát thải năng lượng (kiểm kê 2018-2021), có thể lên 60% khi điện khí hóa.",
+    "Ba mức trần CO₂ ngành điện: KB0 theo QHĐ VIII/ĐC (222 → 27 triệu tấn 2030 → 2050), KB1 47% (254 → 48), KB2 60% (324 → 61); trần 2030 đặt bằng 2035.",
+    "Giá carbon (chỉ trường hợp có tính): 14,3 USD/tCO₂ năm 2028, tăng 13,45%/năm, đạt 229,6 USD năm 2050.",
+    "Định hướng than: nhà máy mới CCS-ready (CCS 2045-2050), ~4 GW CFB chuyển sinh khối, PC trung tuổi giữ làm dự phòng/chuyển NH₃, nhà máy cũ ~40 năm dừng khi hết tuổi thọ; TBKHH chuyển dần sang vai trò linh hoạt, thí điểm H₂/CCS 2036-2050.",
+    "CCS/CCUS là lựa chọn của mô hình theo kinh tế và trần phát thải; tiềm năng lưu trữ lý thuyết không dùng trực tiếp; miền Nam (mỏ dầu khí) ưu tiên hình thành cụm CCS đầu tiên."
+   ]
+  },
+  {
+   "id": "5.3.1 (Bảng 5.21)",
+   "title": "Xây dựng các kịch bản tính toán phát triển nguồn điện",
+   "page": "208-210",
+   "topic": "scenario",
+   "tag": "Kịch bản",
+   "summary": [
+    "4 kịch bản chính KB0A, KB1A, KB2A, KB2B: kế thừa dự án ĐC QHĐ VIII theo tiến độ PA1; khác nhau ở trần CO₂ (QHĐ VIII / 47% / 60%) và chi phí carbon (chỉ KB2B có tính).",
+    "3 kịch bản bổ sung (theo PA2, trần 60%): KB2A.1 thêm ~9,4 GW than mới miền Bắc 2030-2031; KB2A.2 cố định ~36 GW CCGT-LNG đến 2035; KB2A.3 cố định NLTT đến 2035 theo phân bổ tỉnh.",
+    "2 kịch bản quan tâm của Bộ Công Thương (họp 4/11 và 10/11/2026): KB2A.4 cố định 9,4 GW than cả Bắc và Nam, LNG theo ĐC QHĐ VIII, gió, thủy điện nhỏ, nhập khẩu Lào, TĐTN miền Bắc; KB2A.5 như KB2A.4 nhưng cố định tất cả than tỉnh đề xuất trong và ngoài quy hoạch (~24,5 GW) 2030-2035.",
+    "Cả 9 kịch bản tính với phụ tải cao; sau 2035 nhà máy than/khí được mô hình chọn giảm giờ vận hành, chuyển đổi/đồng đốt sinh khối, NH₃, H₂ hoặc lắp CCS."
+   ],
+   "scenarios": [
+    {
+     "id": "KB0A",
+     "group": "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "co2_cap": "Theo QHĐ VIII, ĐC QHĐ VIII",
+     "carbon_cost": "Không tính",
+     "conditions": "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030",
+     "project_variant": "PA1"
+    },
+    {
+     "id": "KB1A",
+     "group": "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "co2_cap": "47% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030",
+     "project_variant": "PA1"
+    },
+    {
+     "id": "KB2A",
+     "group": "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030",
+     "project_variant": "PA1"
+    },
+    {
+     "id": "KB2B",
+     "group": "Kịch bản chính (Kế thừa các dự án nguồn điện trong ĐC QHĐ VIII theo tiến độ phương án 1)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Có tính, bổ sung chi phí carbon vào hàm mục tiêu",
+     "conditions": "- Kế thừa các nguồn nhiệt điện lớn có tiến độ cập nhật đến năm 2030, các dự án điện hạt nhân và khí trong nước. Đối với danh mục NĐ than rủi ro, kế thừa NĐ than Nam Định 1 vào 2030-2031. - Kế thừa các nguồn NLTT đã được phân bổ cho các tỉnh tại ĐC QHĐ VIII đến năm 2030, kế thừa 9 GW điện gió ngoài khơi đã được giao khảo sát trong giai đoạn 2031-2035. - Các nguồn ứng viên còn lại được mô hình tự lựa chọn quy mô và thời điểm phát triển từ sau năm 2030",
+     "project_variant": "PA1"
+    },
+    {
+     "id": "KB2A.1",
+     "group": "Kịch bản bổ sung (Một số nguồn điện được chọn lọc đầu tư và kế thừa theo tiến độ phương án 2)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "Như KB2A; bổ sung phát triển thêm khoảng 9,4 GW nhiệt điện than mới tại miền Bắc vào năm 2030–2031 (ngoài các dự án đang xây dựng và NĐ Nam Định 1)",
+     "project_variant": "PA2"
+    },
+    {
+     "id": "KB2A.2",
+     "group": "Kịch bản bổ sung (Một số nguồn điện được chọn lọc đầu tư và kế thừa theo tiến độ phương án 2)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "Như KB2A; cố định quy mô TBKHH-LNG đến năm 2035 theo Điều chỉnh QHĐ VIII (~36 GW vào 2035)",
+     "project_variant": "PA2"
+    },
+    {
+     "id": "KB2A.3",
+     "group": "Kịch bản bổ sung (Một số nguồn điện được chọn lọc đầu tư và kế thừa theo tiến độ phương án 2)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "Như KB2A; cố định quy mô NLTT đến năm 2035 theo phân bổ cho các tỉnh tại Điều chỉnh QHĐ VIII",
+     "project_variant": "PA2"
+    },
+    {
+     "id": "KB2A.4",
+     "group": "Kịch bản quan tâm (theo đề xuất của Bộ Công Thương)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "Cố định phát triển 9,4GW dự án nhiệt điện than tại cả miền Bắc và miền Nam, TBKHH-LNG theo ĐC QHĐ VIII, điện gió, thủy điện nhỏ, nhập khẩu Lào, thủy điện tích năng tại miền Bắc theo đề xuất của Bộ Công Thương",
+     "project_variant": "Theo đề xuất Bộ Công Thương"
+    },
+    {
+     "id": "KB2A.5",
+     "group": "Kịch bản quan tâm (theo đề xuất của Bộ Công Thương)",
+     "co2_cap": "60% giới hạn ngành năng lượng",
+     "carbon_cost": "Không tính",
+     "conditions": "Như kịch bản KB2A.4, riêng nhiệt điện than sẽ được cố định phát triển tất cả các dự án đã được các tỉnh đề xuất trong và ngoài quy hoạch trong giai đoạn 2030-2035 (tổng khoảng 24,5GW).",
+     "project_variant": "Theo đề xuất Bộ Công Thương"
+    }
+   ]
+  }
+ ],
+ "series": [
+  {
+   "id": "import_la.status.tay_bac_bo",
+   "topic": "inputs",
+   "metric": "Quy mô nhập khẩu Lào theo tình trạng pháp lý",
+   "key": "import_la",
+   "label": "Nhập khẩu Lào",
+   "parent": "import",
+   "is_total": false,
+   "unit": "MW",
+   "scenario": "",
+   "region": "Tây Bắc Bộ",
+   "values": {
+    "Đã vận hành": null,
+    "Đã kí PPA": null,
+    "Đã chấp thuận chủ trương nhập khẩu": 3000,
+    "Đang trình chủ trương nhập khẩu": null,
+    "Tiềm năng": 326
+   },
+   "kind": "actual",
+   "src": "Bảng 5.10, tr. 192",
+   "note": "Khóa values là tình trạng pháp lý, không phải năm. Vùng = vùng nhập khẩu."
+  },
+  {
+   "id": "import_la.status.dong_bang_song_hong",
+   "topic": "inputs",
+   "metric": "Quy mô nhập khẩu Lào theo tình trạng pháp lý",
+   "key": "import_la",
+   "label": "Nhập khẩu Lào",
+   "parent": "import",
+   "is_total": false,
+   "unit": "MW",
+   "scenario": "",
+   "region": "Đồng bằng sông Hồng",
+   "values": {
+    "Đã vận hành": null,
+    "Đã kí PPA": null,
+    "Đã chấp thuận chủ trương nhập khẩu": null,
+    "Đang trình chủ trương nhập khẩu": null,
+    "Tiềm năng": 4261
+   },
+   "kind": "actual",
+   "src": "Bảng 5.10, tr. 192",
+   "note": "Khóa values là tình trạng pháp lý, không phải năm. Vùng = vùng nhập khẩu."
+  },
+  {
+   "id": "import_la.status.bac_trung_bo_1",
+   "topic": "inputs",
+   "metric": "Quy mô nhập khẩu Lào theo tình trạng pháp lý",
+   "key": "import_la",
+   "label": "Nhập khẩu Lào",
+   "parent": "import",
+   "is_total": false,
+   "unit": "MW",
+   "scenario": "",
+   "region": "Bắc Trung Bộ 1",
+   "values": {
+    "Đã vận hành": 941,
+    "Đã kí PPA": 1668,
+    "Đã chấp thuận chủ trương nhập khẩu": 2072,
+    "Đang trình chủ trương nhập khẩu": 165,
+    "Tiềm năng": 3950
+   },
+   "kind": "actual",
+   "src": "Bảng 5.10, tr. 192",
+   "note": "Khóa values là tình trạng pháp lý, không phải năm. Vùng = vùng nhập khẩu."
+  },
+  {
+   "id": "import_la.status.bac_trung_bo_2",
+   "topic": "inputs",
+   "metric": "Quy mô nhập khẩu Lào theo tình trạng pháp lý",
+   "key": "import_la",
+   "label": "Nhập khẩu Lào",
+   "parent": "import",
+   "is_total": false,
+   "unit": "MW",
+   "scenario": "",
+   "region": "Bắc Trung Bộ 2",
+   "values": {
+    "Đã vận hành": 495,
+    "Đã kí PPA": null,
+    "Đã chấp thuận chủ trương nhập khẩu": null,
+    "Đang trình chủ trương nhập khẩu": null,
+    "Tiềm năng": 8259
+   },
+   "kind": "actual",
+   "src": "Bảng 5.10, tr. 192",
+   "note": "Khóa values là tình trạng pháp lý, không phải năm. Vùng = vùng nhập khẩu."
+  },
+  {
+   "id": "import_la.status.dh_nam_trung_bo_1",
+   "topic": "inputs",
+   "metric": "Quy mô nhập khẩu Lào theo tình trạng pháp lý",
+   "key": "import_la",
+   "label": "Nhập khẩu Lào",
+   "parent": "import",
+   "is_total": false,
+   "unit": "MW",
+   "scenario": "",
+   "region": "DH Nam Trung Bộ 1",
+   "values": {
+    "Đã vận hành": 1421,
+    "Đã kí PPA": 140,
+    "Đã chấp thuận chủ trương nhập khẩu": 23,
+    "Đang trình chủ trương nhập khẩu": null,
+    "Tiềm năng": 3168
+   },
+   "kind": "actual",
+   "src": "Bảng 5.10, tr. 192",
+   "note": "Khóa values là tình trạng pháp lý, không phải năm. Vùng = vùng nhập khẩu."
+  },
+  {
+   "id": "import_la.status.tong",
+   "topic": "inputs",
+   "metric": "Quy mô nhập khẩu Lào theo tình trạng pháp lý",
+   "key": "import_la",
+   "label": "Nhập khẩu Lào",
+   "parent": "import",
+   "is_total": true,
+   "unit": "MW",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "Đã vận hành": 2857,
+    "Đã kí PPA": 1808,
+    "Đã chấp thuận chủ trương nhập khẩu": 5095,
+    "Đang trình chủ trương nhập khẩu": 165,
+    "Tiềm năng": 19964
+   },
+   "kind": "actual",
+   "src": "Bảng 5.10, tr. 192",
+   "note": "Khóa values là tình trạng pháp lý, không phải năm. Vùng = vùng nhập khẩu."
+  },
+  {
+   "id": "lcoe.tmax.coal",
+   "topic": "cost",
+   "metric": "LCOE kinh tế theo Tmax",
+   "key": "coal",
+   "label": "Nhiệt điện than USC",
+   "parent": null,
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "6000": 10.6,
+    "5000": 11.8,
+    "4500": 12.6,
+    "4000": 13.6,
+    "3000": 16.6
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.13, tr. 197",
+   "note": "Khóa values là Tmax (giờ/năm), không phải năm; USD 2025."
+  },
+  {
+   "id": "lcoe.tmax.lng",
+   "topic": "cost",
+   "metric": "LCOE kinh tế theo Tmax",
+   "key": "lng",
+   "label": "TBKHH sử dụng LNG",
+   "parent": null,
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "6000": 11.6,
+    "5000": 12.3,
+    "4500": 12.8,
+    "4000": 13.3,
+    "3000": 15.1
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.13, tr. 197",
+   "note": "Khóa values là Tmax (giờ/năm), không phải năm; USD 2025."
+  },
+  {
+   "id": "lcoe.lowc2050.nuclear_pwr",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "nuclear_pwr",
+   "label": "Điện hạt nhân PWR",
+   "parent": "nuclear",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 14.6,
+    "6000": 16.8,
+    "5000": 20.0,
+    "4000": 24.7,
+    "3000": 32.5,
+    "2000": 48.1,
+    "1000": null
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.nuclear_smr",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "nuclear_smr",
+   "label": "Điện hạt nhân SMR",
+   "parent": "nuclear",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 15.1,
+    "6000": 17.4,
+    "5000": 20.6,
+    "4000": 25.5,
+    "3000": 33.5,
+    "2000": 49.5,
+    "1000": null
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.coal_nh3",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "coal_nh3",
+   "label": "NĐ than USC đốt 100% NH3",
+   "parent": "coal",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 38.5,
+    "6000": 39.4,
+    "5000": 40.6,
+    "4000": 42.3,
+    "3000": 45.3,
+    "2000": 51.2,
+    "1000": 69.0
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.coal_biomass",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "coal_biomass",
+   "label": "NĐ than USC đốt 100% sinh khối",
+   "parent": "coal",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 13.5,
+    "6000": 14.3,
+    "5000": 15.5,
+    "4000": 17.4,
+    "3000": 20.5,
+    "2000": 26.7,
+    "1000": 45.2
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.ccs_coal",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "ccs_coal",
+   "label": "NĐ than USC kèm CCS",
+   "parent": "coal",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 18.2,
+    "6000": 19.7,
+    "5000": 21.8,
+    "4000": 25.0,
+    "3000": 30.2,
+    "2000": 40.8,
+    "1000": 72.5
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.h2_ccgt",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "h2_ccgt",
+   "label": "TBKHH đốt 100% H2",
+   "parent": "lng",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 24.4,
+    "6000": 24.9,
+    "5000": 25.7,
+    "4000": 26.8,
+    "3000": 28.8,
+    "2000": 32.6,
+    "1000": 44.1
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.ccs_lng",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "ccs_lng",
+   "label": "TBKHH-LNG kèm CCS",
+   "parent": "lng",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 15.5,
+    "6000": 16.4,
+    "5000": 17.6,
+    "4000": 19.5,
+    "3000": 22.7,
+    "2000": 29.1,
+    "1000": 48.1
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.lowc2050.biomass_small",
+   "topic": "cost",
+   "metric": "LCOE kinh tế năm 2050 theo Tmax",
+   "key": "biomass_small",
+   "label": "NĐ sinh khối (quy mô nhỏ)",
+   "parent": "biomass_other",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "7000": 15.7,
+    "6000": 16.6,
+    "5000": 17.7,
+    "4000": 19.5,
+    "3000": 22.4,
+    "2000": 28.1,
+    "1000": 44.8
+   },
+   "dim": "Tmax (giờ/năm)",
+   "kind": "estimate",
+   "src": "Bảng 5.14, tr. 198",
+   "note": "Năm 2050; khóa values là Tmax (giờ/năm)."
+  },
+  {
+   "id": "lcoe.solar.noland.solar_utility.mien_bac",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_utility",
+   "label": "Điện mặt trời mặt đất",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Bắc",
+   "values": {
+    "2030": 6.7,
+    "2050": 4.7
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1200 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_utility.mien_trung",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_utility",
+   "label": "Điện mặt trời mặt đất",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Trung",
+   "values": {
+    "2030": 5.3,
+    "2050": 3.8
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1500 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_utility.mien_nam",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_utility",
+   "label": "Điện mặt trời mặt đất",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Nam",
+   "values": {
+    "2030": 4.8,
+    "2050": 3.4
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1650 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_floating.mien_bac",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_floating",
+   "label": "Điện mặt trời nổi",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Bắc",
+   "values": {
+    "2030": 9.6,
+    "2050": 6.8
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1200 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_floating.mien_trung",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_floating",
+   "label": "Điện mặt trời nổi",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Trung",
+   "values": {
+    "2030": 7.7,
+    "2050": 5.4
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1500 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_floating.mien_nam",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_floating",
+   "label": "Điện mặt trời nổi",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Nam",
+   "values": {
+    "2030": 7.0,
+    "2050": 4.9
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1650 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_rooftop.mien_bac",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_rooftop",
+   "label": "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Bắc",
+   "values": {
+    "2030": 8.7,
+    "2050": 6.2
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1200 giờ/năm (mái nhà giảm 10%)"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_rooftop.mien_trung",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_rooftop",
+   "label": "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Trung",
+   "values": {
+    "2030": 7.0,
+    "2050": 5.0
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1500 giờ/năm (mái nhà giảm 10%)"
+  },
+  {
+   "id": "lcoe.solar.noland.solar_rooftop.mien_nam",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời không tính đất đai, xử lý cuối đời",
+   "key": "solar_rooftop",
+   "label": "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Nam",
+   "values": {
+    "2030": 6.4,
+    "2050": 4.5
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.15, tr. 199",
+   "note": "Tmax trung bình vòng đời 1650 giờ/năm (mái nhà giảm 10%)"
+  },
+  {
+   "id": "lcoe.solar.land.solar_utility.mien_bac",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_utility",
+   "label": "Điện mặt trời mặt đất",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Bắc",
+   "values": {
+    "2030": 7.8,
+    "2050": 5.9
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1200 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.land.solar_utility.mien_trung",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_utility",
+   "label": "Điện mặt trời mặt đất",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Trung",
+   "values": {
+    "2030": 6.2,
+    "2050": 4.7
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1500 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.land.solar_utility.mien_nam",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_utility",
+   "label": "Điện mặt trời mặt đất",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Nam",
+   "values": {
+    "2030": 5.7,
+    "2050": 4.3
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1650 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.land.solar_floating.mien_bac",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_floating",
+   "label": "Điện mặt trời nổi",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Bắc",
+   "values": {
+    "2030": 9.7,
+    "2050": 6.9
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1200 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.land.solar_floating.mien_trung",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_floating",
+   "label": "Điện mặt trời nổi",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Trung",
+   "values": {
+    "2030": 7.8,
+    "2050": 5.5
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1500 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.land.solar_floating.mien_nam",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_floating",
+   "label": "Điện mặt trời nổi",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Nam",
+   "values": {
+    "2030": 7.1,
+    "2050": 5.0
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1650 giờ/năm"
+  },
+  {
+   "id": "lcoe.solar.land.solar_rooftop.mien_bac",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_rooftop",
+   "label": "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Bắc",
+   "values": {
+    "2030": 8.9,
+    "2050": 6.3
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1200 giờ/năm (mái nhà giảm 10%)"
+  },
+  {
+   "id": "lcoe.solar.land.solar_rooftop.mien_trung",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_rooftop",
+   "label": "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Trung",
+   "values": {
+    "2030": 7.1,
+    "2050": 5.0
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1500 giờ/năm (mái nhà giảm 10%)"
+  },
+  {
+   "id": "lcoe.solar.land.solar_rooftop.mien_nam",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện mặt trời bao gồm đất đai, xử lý cuối đời",
+   "key": "solar_rooftop",
+   "label": "Điện mặt trời mái nhà KCN (giảm 10% Tmax)",
+   "parent": "solar",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Miền Nam",
+   "values": {
+    "2030": 6.5,
+    "2050": 4.6
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.16, tr. 199-200",
+   "note": "Tmax trung bình vòng đời 1650 giờ/năm (mái nhà giảm 10%)"
+  },
+  {
+   "id": "lcoe.wind.wind_onshore.tmax3000",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_onshore",
+   "label": "Điện gió trên bờ (vùng gió cao) – Tmax 3000 giờ/năm",
+   "parent": "wind_onshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2026–2030": 6.9,
+    "2031–2044": 6.7,
+    "2045–2050": 6.6
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_onshore.tmax2500",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_onshore",
+   "label": "Điện gió trên bờ (vùng gió trung bình) – Tmax 2500 giờ/năm",
+   "parent": "wind_onshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2026–2030": 9.1,
+    "2031–2044": 8.8,
+    "2045–2050": 8.6
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_onshore.tmax2100",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_onshore",
+   "label": "Điện gió trên bờ (vùng gió thấp) – Tmax 2100 giờ/năm",
+   "parent": "wind_onshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2026–2030": 11.7,
+    "2031–2044": 11.3,
+    "2045–2050": 11.1
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_nearshore.tmax3000",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_nearshore",
+   "label": "Điện gió gần bờ – Tmax 3000 giờ/năm",
+   "parent": "wind",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2026–2030": 11.3,
+    "2031–2044": 9.9,
+    "2045–2050": 8.6
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_nearshore.tmax2500",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_nearshore",
+   "label": "Điện gió gần bờ – Tmax 2500 giờ/năm",
+   "parent": "wind",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2026–2030": 13.5,
+    "2031–2044": 11.9,
+    "2045–2050": 10.3
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_nearshore.tmax2200",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_nearshore",
+   "label": "Điện gió gần bờ – Tmax 2200 giờ/năm",
+   "parent": "wind",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2026–2030": 15.4,
+    "2031–2044": 13.5,
+    "2045–2050": 11.7
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_fixed.tmax4000",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_fixed",
+   "label": "Điện gió ngoài khơi móng cố định – Tmax 4000 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 16.5,
+    "2040–2049": 13.4,
+    "2050": 11.0
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_fixed.tmax3500",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_fixed",
+   "label": "Điện gió ngoài khơi móng cố định – Tmax 3500 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 18.9,
+    "2040–2049": 15.4,
+    "2050": 12.6
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_fixed.tmax3000",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_fixed",
+   "label": "Điện gió ngoài khơi móng cố định – Tmax 3000 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 22.0,
+    "2040–2049": 17.9,
+    "2050": 14.7
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_floating.tmax4000",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_floating",
+   "label": "Điện gió ngoài khơi móng nổi – Tmax 4000 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 21.5,
+    "2040–2049": 17.2,
+    "2050": 12.9
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_floating.tmax3500",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_floating",
+   "label": "Điện gió ngoài khơi móng nổi – Tmax 3500 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 24.6,
+    "2040–2049": 19.7,
+    "2050": 14.7
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_floating.tmax3000",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_floating",
+   "label": "Điện gió ngoài khơi móng nổi – Tmax 3000 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 28.7,
+    "2040–2049": 23.0,
+    "2050": 17.2
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "lcoe.wind.wind_offshore_floating.tmax2400",
+   "topic": "cost",
+   "metric": "LCOE kinh tế điện gió (không tính xử lý cuối đời)",
+   "key": "wind_offshore_floating",
+   "label": "Điện gió ngoài khơi móng nổi – Tmax 2400 giờ/năm",
+   "parent": "wind_offshore",
+   "is_total": false,
+   "unit": "UScent/kWh",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2030–2039": 35.9,
+    "2040–2049": 28.7,
+    "2050": 21.5
+   },
+   "kind": "estimate",
+   "src": "Bảng 5.17, tr. 200",
+   "note": "Khóa values là giai đoạn theo bảng gốc."
+  },
+  {
+   "id": "emission.ref.bau_energy",
+   "topic": "emission",
+   "metric": "Lộ trình phát thải CO₂ tham chiếu",
+   "key": "bau_energy",
+   "label": "BAU – Quốc gia (năng lượng)",
+   "parent": null,
+   "is_total": false,
+   "unit": "triệu tấn CO₂tđ",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2025": 501.5,
+    "2030": 678.4,
+    "2035": 833.3,
+    "2040": 972.7,
+    "2045": 1102.4,
+    "2050": 1210.3
+   },
+   "kind": "forecast",
+   "src": "Bảng 5.18, tr. 202",
+   "note": ""
+  },
+  {
+   "id": "emission.ref.cap_energy_strategy",
+   "topic": "emission",
+   "metric": "Lộ trình phát thải CO₂ tham chiếu",
+   "key": "cap_energy_strategy",
+   "label": "Giới hạn phát thải đối với lĩnh vực năng lượng (Chiến lược quốc gia về BĐKH)",
+   "parent": null,
+   "is_total": false,
+   "unit": "triệu tấn CO₂tđ",
+   "scenario": "",
+   "region": "Toàn quốc",
+   "values": {
+    "2025": 360.8,
+    "2030": 456.6,
+    "2035": 539.5,
+    "2040": 494.4,
+    "2045": 345.0,
+    "2050": 101.0
+   },
+   "kind": "plan",
+   "src": "Bảng 5.18, tr. 202",
+   "note": ""
+  },
+  {
+   "id": "emission.ref.cap_power_kb0",
+   "topic": "emission",
+   "metric": "Lộ trình phát thải CO₂ tham chiếu",
+   "key": "cap_power_kb0",
+   "label": "Kịch bản 0: Giới hạn phát thải CO2 theo QHĐ VIII và ĐC QHĐ VIII (2024)",
+   "parent": null,
+   "is_total": false,
+   "unit": "triệu tấn CO₂tđ",
+   "scenario": "KB0 (áp cho KB0A)",
+   "region": "Toàn quốc",
+   "values": {
+    "2025": null,
+    "2030": 222,
+    "2035": 227,
+    "2040": 185,
+    "2045": 120,
+    "2050": 27
+   },
+   "kind": "plan",
+   "src": "Bảng 5.18, tr. 202",
+   "note": "Giới hạn (trần) đưa vào mô hình."
+  },
+  {
+   "id": "emission.ref.cap_power_kb1",
+   "topic": "emission",
+   "metric": "Lộ trình phát thải CO₂ tham chiếu",
+   "key": "cap_power_kb1",
+   "label": "Kịch bản 1: Giới hạn phát thải đối với ngành điện chiếm khoảng 47% tổng phát thải ngành năng lượng",
+   "parent": null,
+   "is_total": false,
+   "unit": "triệu tấn CO₂tđ",
+   "scenario": "KB1 (áp cho KB1A)",
+   "region": "Toàn quốc",
+   "values": {
+    "2025": null,
+    "2030": 254,
+    "2035": 254,
+    "2040": 232,
+    "2045": 162,
+    "2050": 48
+   },
+   "kind": "plan",
+   "src": "Bảng 5.18, tr. 202",
+   "note": "Giới hạn (trần) đưa vào mô hình."
+  },
+  {
+   "id": "emission.ref.cap_power_kb2",
+   "topic": "emission",
+   "metric": "Lộ trình phát thải CO₂ tham chiếu",
+   "key": "cap_power_kb2",
+   "label": "Kịch bản 2: Giới hạn phát thải đối với ngành điện chiếm khoảng 60% tổng phát thải ngành năng lượng",
+   "parent": null,
+   "is_total": false,
+   "unit": "triệu tấn CO₂tđ",
+   "scenario": "KB2 (áp cho KB2A/2B và KB bổ sung)",
+   "region": "Toàn quốc",
+   "values": {
+    "2025": null,
+    "2030": 324,
+    "2035": 324,
+    "2040": 297,
+    "2045": 207,
+    "2050": 61
+   },
+   "kind": "plan",
+   "src": "Bảng 5.18, tr. 202",
+   "note": "Giới hạn (trần) đưa vào mô hình."
+  },
+  {
+   "id": "cost.carbon_price",
+   "topic": "cost",
+   "metric": "Giá carbon giả thiết",
+   "key": "carbon_price",
+   "label": "Giá CO2",
+   "parent": null,
+   "is_total": false,
+   "unit": "USD/tấn CO2",
+   "scenario": "KB2B",
+   "region": "Toàn quốc",
+   "values": {
+    "2028": 14.3,
+    "2030": 18.4,
+    "2035": 34.6,
+    "2040": 65.0,
+    "2045": 122.2,
+    "2050": 229.6
+   },
+   "kind": "plan",
+   "src": "Bảng không số, tr. 204",
+   "note": "Chỉ dùng trong kịch bản có tính chi phí carbon."
+  }
+ ],
+ "projects": [
+  {
+   "id": "nuclear_ninh_thuan_1",
+   "name": "Nhà máy điện hạt nhân Ninh Thuận 1",
+   "cat": "nuclear",
+   "mw": 2400,
+   "units": "2x1200",
+   "province": null,
+   "region": null,
+   "owner": "EVN",
+   "status": "Đang thẩm định Pre FS",
+   "cod": "2037–2038",
+   "cod_variant": null,
+   "condition": "Thời gian tối thiểu từ khâu lập FS ~12 năm (Rosatom/Viện NL) nên nhanh nhất 2037-2038; EVN vẫn trình phương án 2034-2035 kèm nhiều điều kiện cơ chế, chính sách thuận lợi. Tổ máy 1200 MW, đối tác Rosatom (Nga).",
+   "parent": null,
+   "src": "Bảng 5.2, tr. 182"
+  },
+  {
+   "id": "nuclear_ninh_thuan_2",
+   "name": "Nhà máy điện hạt nhân Ninh Thuận 2",
+   "cat": "nuclear",
+   "mw": 2910,
+   "units": "2x1455",
+   "province": null,
+   "region": null,
+   "owner": "PVN",
+   "status": "Đang lập Pre FS",
+   "cod": "2039–2040",
+   "cod_variant": null,
+   "condition": "PVN đánh giá 2039-2040; PVN vẫn trình phương án 2035-2036 kèm nhiều điều kiện cơ chế, chính sách thuận lợi. Đối tác công nghệ Hàn Quốc, tổ máy 1455 MW.",
+   "parent": null,
+   "src": "Bảng 5.2, tr. 182"
+  },
+  {
+   "id": "coal_an_khanh_bac_giang",
+   "name": "NĐ An Khánh - Bắc Giang",
+   "cat": "coal",
+   "mw": 650,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đang xây dựng",
+   "cod": "2029-10",
+   "cod_variant": null,
+   "condition": "Ngân hàng Trung Quốc dừng cho vay do cam kết không đầu tư nhiệt điện than mới ra nước ngoài",
+   "parent": null,
+   "src": "Bảng 5.3, tr. 182",
+   "group": "Than đang xây dựng"
+  },
+  {
+   "id": "coal_quang_trach_i",
+   "name": "NĐ Quảng Trạch I",
+   "cat": "coal",
+   "mw": 1403,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đang chạy thử nghiệm",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.3, tr. 182",
+   "group": "Than đang xây dựng"
+  },
+  {
+   "id": "coal_vung_ang_ii",
+   "name": "NĐ Vũng Áng II",
+   "cat": "coal",
+   "mw": 1330,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã vào vận hành",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.3, tr. 182",
+   "group": "Than đang xây dựng"
+  },
+  {
+   "id": "coal_na_duong_ii",
+   "name": "NĐ Na Dương II",
+   "cat": "coal",
+   "mw": 110,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đang thi công xây dựng",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.3, tr. 182",
+   "group": "Than đang xây dựng"
+  },
+  {
+   "id": "coal_long_phu_i",
+   "name": "NĐ Long Phú I",
+   "cat": "coal",
+   "mw": 1200,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã xây dựng 70%. Đang tái khởi động các công việc xây dựng nhà máy, đã phê duyệt FS hiệu chỉnh.",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.3, tr. 182",
+   "group": "Than đang xây dựng"
+  },
+  {
+   "id": "coal_nam_dinh_i",
+   "name": "NĐ Nam Định I",
+   "cat": "coal",
+   "mw": 1200,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Taekwang",
+   "status": "Đã ký hợp đồng BOT ngày 12/11/2026",
+   "cod": "2030–2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.4, tr. 182-183",
+   "cod_alt": {
+    "PA2": "2030–2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than gặp khó khăn (rủi ro)",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: các dự án NĐ than rủi ro vào vận hành 2030-2035)"
+  },
+  {
+   "id": "coal_quang_tri_i",
+   "name": "NĐ Quảng Trị I",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "EVN kiến nghị giao EVNGENCO1",
+   "status": "EVN kiến nghị giao EVNGENCO1 làm CĐT (VB 862/EVN-KH 11/2/2025)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "Khó triển khai do thu xếp vốn khó khăn",
+   "parent": null,
+   "src": "Bảng 5.4, tr. 182-183",
+   "cod_alt": {
+    "PA2": "2030–2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than gặp khó khăn (rủi ro)",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: các dự án NĐ than rủi ro vào vận hành 2030-2035)"
+  },
+  {
+   "id": "coal_vinh_tan_iii",
+   "name": "NĐ Vĩnh Tân III",
+   "cat": "coal",
+   "mw": 1980,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "CTCP năng lượng Vĩnh Tân 3 (EVN tham gia)",
+   "status": "Đang thương thảo, hoàn thiện hợp đồng dự án, tìm cổ đông thay thế",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "Khó triển khai do thu xếp vốn khó khăn",
+   "parent": null,
+   "src": "Bảng 5.4, tr. 182-183",
+   "cod_alt": {
+    "PA2": "2030–2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than gặp khó khăn (rủi ro)",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: các dự án NĐ than rủi ro vào vận hành 2030-2035)"
+  },
+  {
+   "id": "coal_song_hau_ii",
+   "name": "NĐ Sông Hậu II",
+   "cat": "coal",
+   "mw": 2120,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "BCT đã chấm dứt Hợp đồng BOT (VB 4579/BCT-ĐL 1/7/2024)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "Khó triển khai do thu xếp vốn khó khăn",
+   "parent": null,
+   "src": "Bảng 5.4, tr. 182-183",
+   "cod_alt": {
+    "PA2": "2031–2035",
+    "PA3": "2030–2035"
+   },
+   "group": "Than gặp khó khăn (rủi ro)",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: các dự án NĐ than rủi ro vào vận hành 2030-2035)"
+  },
+  {
+   "id": "coal_prov_nam_dinh_2",
+   "name": "NĐ Nam Định 2",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_nam_dinh_3",
+   "name": "NĐ Nam Định 3",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_cam_pha_3",
+   "name": "NĐ Cẩm Phả 3",
+   "cat": "coal",
+   "mw": 660,
+   "units": null,
+   "province": "Quảng Ninh",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_dam_ha",
+   "name": "NĐ Đầm Hà",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Quảng Ninh",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_geleximco_quang_ninh",
+   "name": "NĐ Geleximco Quảng Ninh",
+   "cat": "coal",
+   "mw": 2640,
+   "units": null,
+   "province": "Quảng Ninh",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_quang_ninh_3",
+   "name": "NĐ Quảng Ninh 3",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Quảng Ninh",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_pha_lai_3",
+   "name": "NĐ Phả Lại 3",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Hải Phòng",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_cam_ly",
+   "name": "NĐ Cẩm Lý",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Bắc Ninh",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_dong_bac",
+   "name": "NĐ Đông Bắc",
+   "cat": "coal",
+   "mw": 1200,
+   "units": null,
+   "province": "Bắc Ninh",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "7 nhà máy 2x660MW cố định vào vận hành năm 2030-2031",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "Ô PA1 và PA2 là ô gộp cho 9 nhà máy (Nam Định 2 → Đông Bắc). cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_dong_phat_ninh_co_1",
+   "name": "NMNĐ đồng phát Ninh Cơ 1",
+   "cat": "coal",
+   "mw": 1000,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_dong_phat_ninh_co_2",
+   "name": "NMNĐ đồng phát Ninh Cơ 2",
+   "cat": "coal",
+   "mw": 1000,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_dong_phat_ninh_co_3",
+   "name": "NMNĐ đồng phát Ninh Cơ 3",
+   "cat": "coal",
+   "mw": 1000,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2031-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_dong_phat_ninh_co_4",
+   "name": "NMNĐ đồng phát Ninh Cơ 4",
+   "cat": "coal",
+   "mw": 1000,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2031-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_hai_phong_3",
+   "name": "NĐ Hải Phòng 3",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Hải Phòng",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2031)",
+   "cod": null,
+   "cod_variant": "PA1",
+   "condition": "Ô tiến độ PA1/PA2 để trống trong bảng gốc",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": null,
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_pha_lai_4",
+   "name": "NĐ Phả Lại 4",
+   "cat": "coal",
+   "mw": 660,
+   "units": null,
+   "province": "Hải Phòng",
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2031)",
+   "cod": null,
+   "cod_variant": "PA1",
+   "condition": "Ô tiến độ PA1/PA2 để trống trong bảng gốc",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": null,
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_quang_trach_iv",
+   "name": "NĐ Quảng Trạch IV",
+   "cat": "coal",
+   "mw": 1500,
+   "units": null,
+   "province": "Quảng Trị",
+   "region": "Bắc Trung Bộ 1",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_quang_tri_2",
+   "name": "NĐ Quảng Trị 2",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Quảng Trị",
+   "region": "Bắc Trung Bộ 2",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_vinh_hai",
+   "name": "NĐ Vĩnh Hải",
+   "cat": "coal",
+   "mw": 1980,
+   "units": null,
+   "province": "Lâm Đồng",
+   "region": "DH Nam Trung Bộ 2",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_vinh_tan_v",
+   "name": "NĐ Vĩnh Tân V",
+   "cat": "coal",
+   "mw": 1320,
+   "units": null,
+   "province": "Lâm Đồng",
+   "region": "DH Nam Trung Bộ 2",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_long_phu_2",
+   "name": "NĐ Long Phú 2",
+   "cat": "coal",
+   "mw": 1250,
+   "units": null,
+   "province": "Cần Thơ",
+   "region": "Tây Nam Bộ",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "coal_prov_long_phu_3",
+   "name": "NĐ Long Phú 3",
+   "cat": "coal",
+   "mw": 1250,
+   "units": null,
+   "province": "Cần Thơ",
+   "region": "Tây Nam Bộ",
+   "owner": null,
+   "status": "Tỉnh đề xuất ngoài ĐC QHĐ VIII (năm vào do tỉnh đề xuất: 2030-2035)",
+   "cod": "từ 2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.5, tr. 184",
+   "cod_alt": {
+    "PA2": "từ 2030",
+    "PA3": "2030–2035"
+   },
+   "group": "Than do tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "note": "cod_alt.PA3 theo đoạn văn tr. 184 (PA3: tất cả NĐ than tỉnh đề xuất vào vận hành 2030-2035)."
+  },
+  {
+   "id": "gas_o_mon_i",
+   "name": "Nhiệt điện Ô Môn I",
+   "cat": "gas_domestic",
+   "mw": 660,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "EVN",
+   "status": "Đã vận hành dùng FO. Chuyển khí Lô B khi có khí.",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Chuyển sang khí Lô B khi có khí (dòng khí đầu tiên dự kiến quý III/2027)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Lô B"
+  },
+  {
+   "id": "gas_o_mon_ii",
+   "name": "NMNĐ Ô Môn II",
+   "cat": "gas_domestic",
+   "mw": 1050,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "BOT",
+   "status": "Dự kiến khởi công quý IV năm 2026, dự kiến hoàn thành năm 2029",
+   "cod": "2029",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Lô B"
+  },
+  {
+   "id": "gas_o_mon_iv",
+   "name": "NMNĐ Ô Môn IV",
+   "cat": "gas_domestic",
+   "mw": 1050,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "PVN",
+   "status": "Đang xây dựng (khởi công tháng 8/2025)",
+   "cod": "2028-10",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Lô B"
+  },
+  {
+   "id": "gas_o_mon_iii",
+   "name": "NMNĐ Ô Môn III",
+   "cat": "gas_domestic",
+   "mw": 1050,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "PVN",
+   "status": "Đã thẩm định NCKT. Đang lựa chọn nhà thầu EPC",
+   "cod": "2030",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Lô B"
+  },
+  {
+   "id": "gas_dung_quat_i",
+   "name": "TBKHH Dung Quất I",
+   "cat": "gas_domestic",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "EVN",
+   "status": "Đang lập NCKT",
+   "cod": "2032–2033",
+   "cod_variant": null,
+   "condition": "Phụ thuộc tiến độ thượng nguồn chuỗi khí – điện Cá Voi Xanh; chưa có FID mỏ CVX (mục tiêu FID cuối 2027, dòng khí đầu tiên sau 2030; khó vay vốn do tỷ lệ CO2 cao)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Cá Voi Xanh"
+  },
+  {
+   "id": "gas_dung_quat_iii",
+   "name": "TBKHH Dung Quất III",
+   "cat": "gas_domestic",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "EVN",
+   "status": "Đang lập NCKT",
+   "cod": "2032–2033",
+   "cod_variant": null,
+   "condition": "Phụ thuộc tiến độ thượng nguồn chuỗi khí – điện Cá Voi Xanh; chưa có FID mỏ CVX (mục tiêu FID cuối 2027, dòng khí đầu tiên sau 2030; khó vay vốn do tỷ lệ CO2 cao)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Cá Voi Xanh"
+  },
+  {
+   "id": "gas_dung_quat_ii",
+   "name": "TBKHH Dung Quất II",
+   "cat": "gas_domestic",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "EVN",
+   "status": "TBKHH Dung Quất II đã được phê duyệt NCKT",
+   "cod": "2032–2033",
+   "cod_variant": null,
+   "condition": "Phụ thuộc tiến độ thượng nguồn chuỗi khí – điện Cá Voi Xanh; chưa có FID mỏ CVX (mục tiêu FID cuối 2027, dòng khí đầu tiên sau 2030; khó vay vốn do tỷ lệ CO2 cao)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Cá Voi Xanh"
+  },
+  {
+   "id": "gas_mien_trung_i",
+   "name": "TBKHH miền Trung I",
+   "cat": "gas_domestic",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "PVN",
+   "status": "Đang lập NCKT",
+   "cod": "2032–2033",
+   "cod_variant": null,
+   "condition": "Phụ thuộc tiến độ thượng nguồn chuỗi khí – điện Cá Voi Xanh; chưa có FID mỏ CVX (mục tiêu FID cuối 2027, dòng khí đầu tiên sau 2030; khó vay vốn do tỷ lệ CO2 cao)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Cá Voi Xanh"
+  },
+  {
+   "id": "gas_mien_trung_ii",
+   "name": "TBKHH miền Trung II",
+   "cat": "gas_domestic",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "PVN",
+   "status": "Đang lập NCKT",
+   "cod": "2032–2033",
+   "cod_variant": null,
+   "condition": "Phụ thuộc tiến độ thượng nguồn chuỗi khí – điện Cá Voi Xanh; chưa có FID mỏ CVX (mục tiêu FID cuối 2027, dòng khí đầu tiên sau 2030; khó vay vốn do tỷ lệ CO2 cao)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Cá Voi Xanh"
+  },
+  {
+   "id": "gas_quang_tri",
+   "name": "TBKHH Quảng Trị",
+   "cat": "gas_domestic",
+   "mw": 340,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Gazprom",
+   "status": "Đã có CĐT, chưa triển khai NCKT",
+   "cod": "2035",
+   "cod_variant": null,
+   "condition": "Chưa rõ tiến độ cấp khí mỏ Báo Vàng; trữ lượng còn rủi ro, cần thăm dò bổ sung (văn bản ghi dự kiến không chắc chắn 2032-2035)",
+   "parent": null,
+   "src": "Bảng 5.6, tr. 185",
+   "gas_chain": "Báo Vàng"
+  },
+  {
+   "id": "lng_quang_ninh",
+   "name": "LNG Quảng Ninh",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "ĐBSH",
+   "owner": "Colavi – PV Power – Marubeni – Tokyo Gas",
+   "status": "Đang chờ thẩm định và phê duyệt FS. Khởi công dự án vào tháng 12/2025.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_thai_binh",
+   "name": "LNG Thái Bình",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "ĐBSH",
+   "owner": "T&TVN – Tokyo Gas - Kyuden",
+   "status": "Đang chờ thẩm định và phê duyệt FS. Đã khởi công.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_hai_phong_gd_1",
+   "name": "LNG Hải Phòng GĐ 1",
+   "cat": "lng",
+   "mw": 1600,
+   "units": null,
+   "province": null,
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Đang lập FS. Đã khởi công dự án vào tháng 9/2025.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "VINENERGYGO đã xin dừng dự án",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_hai_phong_gd_2",
+   "name": "LNG Hải Phòng GĐ 2",
+   "cat": "lng",
+   "mw": 3200,
+   "units": null,
+   "province": null,
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Đang lập FS. Đã khởi công dự án vào tháng 9/2025.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "VINENERGYGO đã xin dừng dự án",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_quang_ninh_2",
+   "name": "LNG Quảng Ninh 2",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Dự phòng trong Quy hoạch",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "từ 2031"
+   }
+  },
+  {
+   "id": "lng_thai_binh_2",
+   "name": "LNG Thái Bình 2",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "ĐBSH",
+   "owner": null,
+   "status": "Dự phòng trong Quy hoạch",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "từ 2031"
+   }
+  },
+  {
+   "id": "lng_quang_trach_ii",
+   "name": "LNG Quảng Trạch II",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": "EVN",
+   "status": "Đã có chủ trương đầu tư . Đang lập FS",
+   "cod": "2030",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": null
+   },
+   "note": "Ô PA2 để trống trong bảng gốc; văn bản tr. 189 nói PA2 kế thừa 4,3 GW trước 2030 (gồm dự án này)."
+  },
+  {
+   "id": "lng_nghi_son",
+   "name": "LNG Nghi Sơn",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": null,
+   "status": "Đã có chủ trương đầu tư Dự án.; Chưa lựa chọn chủ đầu tư.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_quynh_lap",
+   "name": "LNG Quỳnh Lập",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": "PV Power",
+   "status": "Đã có chủ trương đầu tư Dự án.; Đang lập FS",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_cong_thanh",
+   "name": "LNG Công Thanh",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": "Cty NĐ Công Thanh",
+   "status": "Đã có chủ trương đầu tư Dự án.; Đang lập FS",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_vung_ang_iii",
+   "name": "LNG Vũng Áng III",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": "PV Power",
+   "status": "Đã có chủ trương đầu tư Dự án.; Đang lập FS",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_quang_trach_iii",
+   "name": "LNG Quảng Trạch III",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": "EVN",
+   "status": "Đã có chủ trương đầu tư. Đang lập FS.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_thanh_hoa",
+   "name": "LNG Thanh Hóa",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 1",
+   "owner": null,
+   "status": "Dự phòng trong Quy hoạch",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "Tỉnh đề xuất loại bỏ",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "từ 2031"
+   },
+   "note": "Dòng không đánh số TT; không nằm trong dòng tổng vùng Bắc Trung Bộ 1 (9000) và Tổng 42324.",
+   "in_table_total": false
+  },
+  {
+   "id": "lng_hai_lang",
+   "name": "LNG Hải Lăng",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Bắc Trung Bộ 2",
+   "owner": "T&T, Hanwha, KOSPO, KOGAS",
+   "status": "Đang thẩm định NCKT",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_hoa_ninh",
+   "name": "LNG Hòa Ninh",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "DH Nam Trung Bộ 1",
+   "owner": null,
+   "status": "Dự phòng trong Quy hoạch",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_ca_na",
+   "name": "LNG Cà Ná",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "DH Nam Trung Bộ 2",
+   "owner": "Trung Nam – Sideros River",
+   "status": "Đã có chủ trương đầu tư Dự án.; Đang lập FS",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_son_my_ii",
+   "name": "NMNĐ BOT Sơn Mỹ II",
+   "cat": "lng",
+   "mw": 2250,
+   "units": null,
+   "province": null,
+   "region": "DH Nam Trung Bộ 2",
+   "owner": "AES",
+   "status": "Đang thẩm định NCKT.",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_son_my_i",
+   "name": "NMNĐ BOT Sơn Mỹ I",
+   "cat": "lng",
+   "mw": 2250,
+   "units": null,
+   "province": null,
+   "region": "DH Nam Trung Bộ 2",
+   "owner": "EDF-SOJITZ-KYUSHU-PACIFIC",
+   "status": "Đang thẩm định NCKT",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_nhon_trach_3_4",
+   "name": "NMĐ Nhơn Trạch 3 & 4",
+   "cat": "lng",
+   "mw": 1624,
+   "units": null,
+   "province": null,
+   "region": "Đông Nam Bộ",
+   "owner": "PVN",
+   "status": "Đã vào vận hành tháng 12/2025",
+   "cod": "2026",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2026"
+   }
+  },
+  {
+   "id": "lng_hiep_phuoc_gd_i",
+   "name": "LNG Hiệp Phước GĐ I",
+   "cat": "lng",
+   "mw": 1200,
+   "units": null,
+   "province": null,
+   "region": "Đông Nam Bộ",
+   "owner": "Hải Linh",
+   "status": "Đang xây dựng. Đã có kho riêng",
+   "cod": "2028",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2028"
+   }
+  },
+  {
+   "id": "lng_hiep_phuoc_gd_ii",
+   "name": "LNG Hiệp Phước GĐ II",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Đông Nam Bộ",
+   "owner": "Hải Linh",
+   "status": "Đang lập Pre FS. Đã có kho riêng",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_long_son",
+   "name": "LNG Long Sơn",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Đông Nam Bộ",
+   "owner": null,
+   "status": "Đã lập Pre FS",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_long_an_i",
+   "name": "LNG Long An I",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Đông Nam Bộ",
+   "owner": "GS-Vinacapital",
+   "status": "Đã thẩm định NCKT, Đang thu xếp vốn",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "Khó xây dựng kho LNG",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_long_an_ii",
+   "name": "LNG Long An II",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Đông Nam Bộ",
+   "owner": "GS-Vinacapital",
+   "status": "Đã lập Pre FS",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "Khó xây dựng kho LNG",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_bac_lieu",
+   "name": "LNG Bạc Liêu",
+   "cat": "lng",
+   "mw": 3200,
+   "units": null,
+   "province": null,
+   "region": "Tây Nam Bộ",
+   "owner": "Delta Offshore Energy",
+   "status": "Đã thẩm định NCKT, Đang thu xếp vốn",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "Khó xây dựng kho LNG",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   }
+  },
+  {
+   "id": "lng_mo_rong_nha_may_nhiet_dien_ca_mau_1_2",
+   "name": "Mở rộng Nhà máy nhiệt điện Cà Mau 1&2",
+   "cat": "lng",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": "Tây Nam Bộ",
+   "owner": null,
+   "status": "Dự phòng trong Quy hoạch",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.7, tr. 187-188",
+   "cod_alt": {
+    "PA2": "từ 2031"
+   }
+  },
+  {
+   "id": "osw_bac_bo_1_1",
+   "name": "ĐGNK Bắc Bộ 1.1",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Đã giao khảo sát biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_bac_bo_1_2",
+   "name": "ĐGNK Bắc Bộ 1.2",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Đã giao khảo sát biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_bac_bo_1_3",
+   "name": "ĐGNK Bắc Bộ 1.3",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "đã được giao khảo sát biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_bac_bo_1_4",
+   "name": "ĐGNK Bắc Bộ 1.4",
+   "cat": "wind_offshore",
+   "mw": 700,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "đã được giao khảo sát biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_bac_bo_2_2",
+   "name": "ĐGNK Bắc Bộ 2.2",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_7",
+   "name": "ĐGNK Bắc Bộ 7",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_2_1",
+   "name": "ĐGNK Bắc Bộ 2.1",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Đã giao khảo sát biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_bac_bo_3_1",
+   "name": "ĐGNK Bắc Bộ 3.1",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_3_2",
+   "name": "ĐGNK Bắc Bộ 3.2",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_4",
+   "name": "ĐGNK Bắc Bộ 4",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Đã giao khảo sát biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_bac_bo_5",
+   "name": "ĐGNK Bắc Bộ 5",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_6",
+   "name": "ĐGNK Bắc Bộ 6",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_8",
+   "name": "ĐGNK Bắc Bộ 8",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_9",
+   "name": "ĐGNK Bắc Bộ 9",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_bac_bo_10",
+   "name": "ĐGNK Bắc Bộ 10",
+   "cat": "wind_offshore",
+   "mw": 1000,
+   "units": null,
+   "province": null,
+   "region": "Miền Bắc",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_nam_trung_bo_1_1",
+   "name": "ĐGNK Nam Trung Bộ 1.1",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Đã có quyết định giao khu vực biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_trung_bo_1_2",
+   "name": "ĐGNK Nam Trung Bộ 1.2",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Đã có quyết định giao khu vực biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_trung_bo_1_3",
+   "name": "ĐGNK Nam Trung Bộ 1.3",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Đã có quyết định giao khu vực biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_trung_bo_1_4",
+   "name": "ĐGNK Nam Trung Bộ 1.4",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Đã có quyết định giao khu vực biển",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_trung_bo_2_1",
+   "name": "ĐGNK Nam Trung Bộ 2.1",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Đã giao khảo sát biển.",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_trung_bo_2_2",
+   "name": "ĐGNK Nam Trung Bộ 2.2",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_trung_bo_3",
+   "name": "ĐGNK Nam Trung Bộ 3",
+   "cat": "wind_offshore",
+   "mw": 1300,
+   "units": null,
+   "province": null,
+   "region": "Miền Trung",
+   "owner": null,
+   "status": "Đã có quyết định giao khảo sát",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_bo_1",
+   "name": "ĐGNK Nam Bộ 1",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Nam",
+   "owner": null,
+   "status": "Đã giao khảo sát",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "osw_nam_bo_2",
+   "name": "ĐGNK Nam Bộ 2",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Nam",
+   "owner": null,
+   "status": "Chưa được giao khu vực biển khảo sát (ô trống)",
+   "cod": "từ 2031",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": ""
+  },
+  {
+   "id": "osw_nam_bo_3",
+   "name": "ĐGNK Nam Bộ 3",
+   "cat": "wind_offshore",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": "Miền Nam",
+   "owner": null,
+   "status": "Đã có quyết định giao khu vực biển khảo sát.",
+   "cod": "2031–2035",
+   "cod_variant": "PA1",
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.8, tr. 190",
+   "cod_alt": {
+    "PA2": "2031–2035"
+   },
+   "note": "Văn bản: PA1 kế thừa ~9 GW đã giao khu vực khảo sát, dự kiến vận hành 2032-2035."
+  },
+  {
+   "id": "import_la_td_nam_sum_3a",
+   "name": "TĐ Nam sum 3A",
+   "cat": "import_la",
+   "mw": 45,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_yeuang_1a",
+   "name": "TĐ Nam Yeuang 1A",
+   "cat": "import_la",
+   "mw": 15,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_yeuang_1b",
+   "name": "TĐ Nam Yeuang 1B",
+   "cat": "import_la",
+   "mw": 10,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_yeuang_2a",
+   "name": "TĐ Nam Yeuang 2A",
+   "cat": "import_la",
+   "mw": 15,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_yeuang_2b",
+   "name": "TĐ Nam Yeuang 2B",
+   "cat": "import_la",
+   "mw": 15,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_yeuang_3a",
+   "name": "TĐ Nam Yeuang 3A",
+   "cat": "import_la",
+   "mw": 15,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_yeuang_3b",
+   "name": "TĐ Nam Yeuang 3B",
+   "cat": "import_la",
+   "mw": 14,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_nuen_1",
+   "name": "TĐ Nam Nuen 1",
+   "cat": "import_la",
+   "mw": 124,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_sum_1b",
+   "name": "TĐ Nam sum 1B",
+   "cat": "import_la",
+   "mw": 14,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Sum - Nông Cống",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_mo_2",
+   "name": "TĐ Nậm Mô 2",
+   "cat": "import_la",
+   "mw": 120,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_sao_2",
+   "name": "TĐ Nam Sao 2",
+   "cat": "import_la",
+   "mw": 5,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_sao_3",
+   "name": "TĐ Nam Sao 3",
+   "cat": "import_la",
+   "mw": 12,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_sak",
+   "name": "TĐ Nam Sak",
+   "cat": "import_la",
+   "mw": 18,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_chao",
+   "name": "TĐ Nam Chao",
+   "cat": "import_la",
+   "mw": 10,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_sannoi_nam_xao_1",
+   "name": "TĐ Nam Sannoi - Nam Xao 1",
+   "cat": "import_la",
+   "mw": 45,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_mo_1",
+   "name": "TĐ Nam Mo 1",
+   "cat": "import_la",
+   "mw": 60,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_chiane",
+   "name": "TĐ Nam Chiane",
+   "cat": "import_la",
+   "mw": 104,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2025",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_mo_2a",
+   "name": "TĐ Nam Mo 2A",
+   "cat": "import_la",
+   "mw": 15,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_pung_nam_kiao",
+   "name": "TĐ Nam Pung - Nam Kiao",
+   "cat": "import_la",
+   "mw": 20,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_say_nam_boak_nam_yeim",
+   "name": "TĐ Nam Say - Nam Boak - Nam Yeim",
+   "cat": "import_la",
+   "mw": 29,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_pheuk",
+   "name": "TĐ Nam Pheuk",
+   "cat": "import_la",
+   "mw": 20,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_nam_pheuk_2",
+   "name": "TĐ Nam Pheuk 2",
+   "cat": "import_la",
+   "mw": 15,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nậm Mô - Tương Dương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_truong_son",
+   "name": "ĐG Trường Sơn",
+   "cat": "import_la",
+   "mw": 250,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "220 kV ĐG Trường Sơn - Đô Lương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_truong_son_2",
+   "name": "ĐG Trường Sơn 2",
+   "cat": "import_la",
+   "mw": 350,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "220 kV ĐG Trường Sơn - Đô Lương",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_savan_1",
+   "name": "ĐG Savan 1",
+   "cat": "import_la",
+   "mw": 495,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2025–2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "220 kV ĐG Savan 1 - Lao Bảo",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_xekaman_4",
+   "name": "TĐ Xekaman 4",
+   "cat": "import_la",
+   "mw": 80,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2029",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV TĐ Xekaman 4 – TĐ Xekaman 3",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_houay_la_nge",
+   "name": "TĐ Houay La Nge",
+   "cat": "import_la",
+   "mw": 60,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã ký PPA",
+   "cod": "2025",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV TĐ Houay La Nge – TĐ Nam Emoun",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_td_hoauy_kaouan",
+   "name": "TĐ Hoauy Kaouan",
+   "cat": "import_la",
+   "mw": 22.5,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2026",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "hydro",
+   "connection": "220 kV Nam Kong - Trạm cắt Bờ Y",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_phila",
+   "name": "ĐG Phila",
+   "cat": "import_la",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Phila - Nam Cấm",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_phakao",
+   "name": "ĐG Phakao",
+   "cat": "import_la",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Phila - Nam Cấm",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_kalong",
+   "name": "ĐG Kalong",
+   "cat": "import_la",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Phila - Nam Cấm",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_the_light",
+   "name": "ĐG The Light",
+   "cat": "import_la",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Cha Lo - Hà Tĩnh",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_chalo",
+   "name": "ĐG Chalo",
+   "cat": "import_la",
+   "mw": 500,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Cha Lo - Hà Tĩnh",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_namtong",
+   "name": "ĐG Namtong",
+   "cat": "import_la",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2028–2029",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Namtong – Trạm cắt Hòa Bình 2",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dg_phuxai",
+   "name": "ĐG Phuxai",
+   "cat": "import_la",
+   "mw": 750,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2028–2029",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "500 kV ĐG Namtong – Trạm cắt Hòa Bình 2",
+   "note": "Vùng nhập khẩu không ghi trong bảng; xem cột đấu nối."
+  },
+  {
+   "id": "import_la_dien_gio_lao",
+   "name": "Điện gió Lào",
+   "cat": "import_la",
+   "mw": 1500,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đã có chủ trương nhập khẩu (ô tình hình triển khai trống)",
+   "cod": "2031–2033",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Bảng 5.11, tr. 193-194",
+   "tech": "wind",
+   "connection": "Nhập khẩu về phía Tây Bắc Bộ",
+   "note": "Nhập khẩu về phía Tây Bắc Bộ."
+  },
+  {
+   "id": "flex_ninh_binh_1",
+   "name": "NĐ linh hoạt Ninh Bình 1",
+   "cat": "flex",
+   "mw": 300,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": null,
+   "owner": null,
+   "status": "Nghiên cứu Pre FS",
+   "cod": "2030",
+   "cod_variant": null,
+   "condition": "Cơ chế giá chưa rõ cho nhiệt điện linh hoạt; cần hạ tầng cấp LNG (kho LNG dùng chung Bắc Bộ mới ở giai đoạn quy hoạch)",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.7, tr. 191-192",
+   "note": "Đề án chỉ cam kết dự án này vào 2030; phát triển thêm linh hoạt năm 2030 giới hạn 2700 MW."
+  },
+  {
+   "id": "flex_ninh_binh_2",
+   "name": "NĐ linh hoạt Ninh Bình 2",
+   "cat": "flex",
+   "mw": 1500,
+   "units": null,
+   "province": "Ninh Bình",
+   "region": null,
+   "owner": null,
+   "status": "Nghiên cứu Pre FS",
+   "cod": null,
+   "cod_variant": null,
+   "condition": "Cơ chế giá chưa rõ; cần hạ tầng cấp LNG",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.7, tr. 191",
+   "note": "Không được cam kết; hồ sơ không nêu mốc tính toán riêng (nguồn linh hoạt thêm do mô hình chọn, ≤2700 MW năm 2030)."
+  },
+  {
+   "id": "flex_hai_duong",
+   "name": "NĐ linh hoạt Hải Dương",
+   "cat": "flex",
+   "mw": 1200,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Nghiên cứu Pre FS",
+   "cod": null,
+   "cod_variant": null,
+   "condition": "Cơ chế giá chưa rõ; cần hạ tầng cấp LNG",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.7, tr. 191",
+   "note": "Văn bản ghi 'Hiện có 2 dự án' nhưng liệt kê 3 dự án."
+  },
+  {
+   "id": "phs_bac_ai",
+   "name": "TĐTN Bác Ái",
+   "cat": "phs",
+   "mw": 1200,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "Đang triển khai xây dựng (mục 1.2.2.3)",
+   "cod": "2030",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.7, tr. 192; mục 1.2.2.3, tr. 48",
+   "note": "Tr. 192 viết 'Bắc Ái'. Các TĐTN còn lại do mô hình chọn từ 2030."
+  },
+  {
+   "id": "import_cn_mong_cai",
+   "name": "Nhập khẩu Trung Quốc qua TBA 220 kV Móng Cái",
+   "cat": "import_cn",
+   "mw": 600,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "EVN đang đàm phán",
+   "cod": "2028",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.8, tr. 194"
+  },
+  {
+   "id": "import_cn_b2b_lao_cai",
+   "name": "Nhập khẩu Trung Quốc qua trạm Back-to-Back (hướng 500 kV Lào Cai – Vĩnh Yên)",
+   "cat": "import_cn",
+   "mw": 3000,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "EVN đang đàm phán",
+   "cod": null,
+   "cod_variant": null,
+   "condition": "Vướng mắc phân định ranh giới đầu tư, khả năng cao lùi sau 2030; báo cáo tạm giả thiết không cân đối trong cả giai đoạn quy hoạch",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.8, tr. 194"
+  },
+  {
+   "id": "import_cn_2027_tach_luoi",
+   "name": "Nhập khẩu Trung Quốc 2027 (220 kV Lào Cai, Hà Giang; 110 kV Móng Cái, tách lưới)",
+   "cat": "import_cn",
+   "mw": 840,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": null,
+   "status": "EVN dự kiến năm 2027; Lào Cai ~600 MW, Hà Giang ~240 MW; sản lượng ~3,87 tỷ kWh",
+   "cod": "2027",
+   "cod_variant": null,
+   "condition": "",
+   "parent": null,
+   "src": "Đoạn văn mục 5.2.1.8, tr. 194",
+   "note": "Nhập khẩu theo phương án tách lưới, không phải dự án nguồn mới."
+  },
+  {
+   "id": "coal_biomass_conv_an_khanh",
+   "name": "NĐ An Khánh",
+   "cat": "coal_cofire",
+   "mw": 120,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty CP Nhiệt điện An Khánh",
+   "status": "Hiện có (vận hành 2015, tuổi 9); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_cam_pha",
+   "name": "NĐ Cẩm Phả",
+   "cat": "coal_cofire",
+   "mw": 670,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty CP Nhiệt điện Cẩm Phả -TKV Power",
+   "status": "Hiện có (vận hành 2010, tuổi 14); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_cao_ngan",
+   "name": "NĐ Cao Ngạn",
+   "cat": "coal_cofire",
+   "mw": 115,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty Nhiệt điện Cao Ngạn -TKV Power",
+   "status": "Hiện có (vận hành 2007, tuổi 17); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_mao_khe",
+   "name": "NĐ Mạo Khê",
+   "cat": "coal_cofire",
+   "mw": 440,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty Nhiệt điện Đông Triều -TKV Power",
+   "status": "Hiện có (vận hành 2012, tuổi 12); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_mong_duong_1",
+   "name": "NĐ Mông Dương 1",
+   "cat": "coal_cofire",
+   "mw": 1080,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty Nhiệt điện Mông Dương - EVNGENCO3",
+   "status": "Hiện có (vận hành 2015, tuổi 9); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_na_duong_1",
+   "name": "NĐ Na Dương 1",
+   "cat": "coal_cofire",
+   "mw": 110,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty Nhiệt điện Na Dương -TKV Power",
+   "status": "Hiện có (vận hành 2005, tuổi 19); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_son_dong",
+   "name": "NĐ Sơn Động",
+   "cat": "coal_cofire",
+   "mw": 220,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty Nhiệt điện Sơn Động -TKV Power",
+   "status": "Hiện có (vận hành 2009, tuổi 15); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_thang_long",
+   "name": "NĐ Thăng Long",
+   "cat": "coal_cofire",
+   "mw": 620,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty CP nhiệt điện Thăng Long -TKV Power",
+   "status": "Hiện có (vận hành 2018, tuổi 6); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_nong_son",
+   "name": "NĐ Nông Sơn",
+   "cat": "coal_cofire",
+   "mw": 30,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty CP Than điện Nông Sơn - TKV Power",
+   "status": "Hiện có (vận hành 2015, tuổi 9); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "CFB",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_hai_duong_i",
+   "name": "NĐ Hải Dương I",
+   "cat": "coal_cofire",
+   "mw": 1200,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty TNHH Điện lực Jaks Hải Dương",
+   "status": "Hiện có (vận hành 2020, tuổi 4); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "PC",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_pha_lai_1",
+   "name": "NĐ Phả Lại 1",
+   "cat": "coal_cofire",
+   "mw": 380,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty CP Nhiệt điện Phả Lại - EVNGENCO 2",
+   "status": "Hiện có (vận hành 1983, tuổi 41); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "PC",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_pha_lai_2",
+   "name": "NĐ Phả Lại 2",
+   "cat": "coal_cofire",
+   "mw": 570,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty CP Nhiệt điện Phả Lại - EVNGENCO 2",
+   "status": "Hiện có (vận hành 2001, tuổi 23); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "PC",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_ninh_binh",
+   "name": "NĐ Ninh Bình",
+   "cat": "coal_cofire",
+   "mw": 100,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty Cổ phần Nhiệt điện Ninh Bình - EVN GENCO3",
+   "status": "Hiện có (vận hành 1974, tuổi 50); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "PC",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  },
+  {
+   "id": "coal_biomass_conv_formosa_dong_nai",
+   "name": "NĐ Formosa Đồng Nai",
+   "cat": "coal_cofire",
+   "mw": 450,
+   "units": null,
+   "province": null,
+   "region": null,
+   "owner": "Công ty TNHH gang thép Hưng Nghiệp Formosa",
+   "status": "Hiện có (vận hành 2004, tuổi 20); danh mục khả thi cao chuyển đổi nhiên liệu sinh khối",
+   "cod": "hiện có",
+   "cod_variant": null,
+   "condition": "Nguồn cung sinh khối, chuỗi cung ứng chưa hình thành, chưa có cơ chế giá mua điện đồng đốt (mục 3.3.1)",
+   "parent": null,
+   "src": "Bảng 3.11, tr. 82-83",
+   "tech": "PC",
+   "note": "Nhà máy hiện hữu, ứng viên chuyển đổi/đồng đốt sinh khối — không phải công suất mới. Hải Dương I (PC) nằm trong nhóm I.1 CFB theo bảng gốc."
+  }
+ ],
+ "checks": [
+  "Bảng 5.3: 650+1403+1330+110+1200 = 4693 MW, khớp dòng Tổng 4693.",
+  "Bảng 5.4: 1200+1320+1980+2120 = 6620 MW, khớp dòng Tổng 6620.",
+  "Bảng 5.5 vùng ĐBSH: tổng dự án 18400 MW so với dòng vùng 18400 MW → khớp.",
+  "Bảng 5.5 vùng Bắc Trung Bộ 1: tổng dự án 1500 MW so với dòng vùng 1500 MW → khớp.",
+  "Bảng 5.5 vùng Bắc Trung Bộ 2: tổng dự án 1320 MW so với dòng vùng 1320 MW → khớp.",
+  "Bảng 5.5 vùng DH Nam Trung Bộ 2: tổng dự án 3300 MW so với dòng vùng 3300 MW → khớp.",
+  "Bảng 5.5 vùng Tây Nam Bộ: tổng dự án 2500 MW so với dòng vùng 2500 MW → khớp.",
+  "Bảng 5.5: tổng 5 dòng vùng 18400+1500+1320+3300+2500 = 27020 MW, dòng 'Tổng NĐ than đề xuất ngoài ĐC QHĐ VIII' ghi 27680 → LỆCH 660 MW (giữ số gốc). Văn bản PA2 nói ~9,4 GW (7×2×660 = 9240 MW) tại miền Bắc.",
+  "Bảng 5.6: văn bản tr. 184 ghi 'TBK Ô Môn IV đang lựa chọn nhà thầu, TBK Ô Môn III đang xây dựng (khởi công 8/2025)' ngược với bảng (Ô Môn IV đang xây dựng khởi công 8/2025; Ô Môn III đang chọn nhà thầu EPC); mục 1.2.2.1 tr. 47 khớp với bảng → dùng bảng.",
+  "Bảng 5.7 vùng ĐBSH: tổng dự án có số TT 10800 MW so với dòng vùng 10800 MW → khớp.",
+  "Bảng 5.7 vùng Bắc Trung Bộ 1: tổng dự án có số TT 9000 MW so với dòng vùng 9000 MW → khớp.",
+  "Bảng 5.7 vùng Bắc Trung Bộ 2: tổng dự án có số TT 1500 MW so với dòng vùng 1500 MW → khớp.",
+  "Bảng 5.7 vùng DH Nam Trung Bộ 1: tổng dự án có số TT 1500 MW so với dòng vùng 1500 MW → khớp.",
+  "Bảng 5.7 vùng DH Nam Trung Bộ 2: tổng dự án có số TT 6000 MW so với dòng vùng 6000 MW → khớp.",
+  "Bảng 5.7 vùng Đông Nam Bộ: tổng dự án có số TT 8824 MW so với dòng vùng 8824 MW → khớp.",
+  "Bảng 5.7 vùng Tây Nam Bộ: tổng dự án có số TT 4700 MW so với dòng vùng 4700 MW → khớp.",
+  "Bảng 5.7: tổng các dự án có số TT = 42324 MW, khớp Tổng 42324 MW; tính cả LNG Thanh Hóa (không số TT) = 43824 MW.",
+  "Bảng 5.7: LNG có cod PA1 ≤ 2030 = Nhơn Trạch 3&4 (2026) 1624 + Hiệp Phước GĐ I (2028) 1200 + Quảng Trạch II (2030) 1500 = 4324 MW, khớp văn bản '4,3 GW'.",
+  "Bảng 5.8 Miền Bắc: tổng dự án 11200 MW so với dòng vùng 11200 MW → khớp.",
+  "Bảng 5.8 Miền Trung: tổng dự án 4300 MW so với dòng vùng 4300 MW → khớp.",
+  "Bảng 5.8 Miền Nam: tổng dự án 1500 MW so với dòng vùng 1500 MW → khớp.",
+  "Bảng 5.8: quy mô PA1 cố định 2031-2035 theo vùng = {'Miền Bắc': 3700, 'Miền Trung': 4300, 'Miền Nam': 1000} (tổng 9000 MW), khớp văn bản '~9 GW: 3,7 GW miền Bắc, 4,3 GW Nam Trung Bộ, 0,5 GW ĐNB, 0,5 GW TNB'. Bảng gộp Nam Bộ thành 'Miền Nam', không nêu dự án nào ở ĐNB/TNB.",
+  "Bảng 5.10: cột Đã vận hành 941+495+1421 = 2857 ✓; Đã kí PPA 1668+140 = 1808 ✓; Đã chấp thuận 3000+2072+23 = 5095 ✓; Tiềm năng 326+4261+3950+8259+3168 = 19964 ✓. Dòng con DH NTB1 chấp thuận ghi 22.5 so với tổng vùng 23 (làm tròn).",
+  "Bảng 5.11: cộng 36 dự án = 7997.5 MW, dòng Tổng 7998 MW (chênh -0.5 MW do TĐ Hoauy Kaouan 22.5 MW được làm tròn trong tổng).",
+  "Bảng 3.11: 9 nhà máy công nghệ CFB = 120+670+115+440+1080+110+220+620+30 = 3405 MW; văn bản tr. 199/205 nói '~4 GW nhiệt điện than CFB hiện có' (không có bảng đối chiếu).",
+  "Bảng 5.21 vs Bảng 5.5: KB2A.5 ghi 'tổng khoảng 24,5GW' than tỉnh đề xuất trong và ngoài quy hoạch — không đối chiếu được trực tiếp với 27680/27020 MW Bảng 5.5 (khác phạm vi), chỉ ghi nhận.",
+  "Bảng 5.21 vs Bảng 5.7: KB2A.2 '~36 GW TBKHH-LNG vào 2035' ≈ 4,3 GW (trước 2030) + 32 GW (2031-2035) theo văn bản tr. 189; tổng dự án PA2 có mốc 2031-2035 trong Bảng 5.7 = 33500 MW (không tính LNG Thanh Hóa), lệch ~1,5 GW so với '32 GW' trong văn bản; giữ nguyên, không điều chỉnh."
+ ],
+ "gaps": [
+  "Hình 5.4: có điểm năm 2025 (~195–217 triệu tấn) nhưng không có nhãn số và Bảng 5.18 ghi '-' → không trích.",
+  "Bảng 5.11 không ghi vùng nhập khẩu từng dự án Lào → region = null (giữ cột đấu nối).",
+  "Bảng 5.3, 5.4, 5.6 không ghi tỉnh/vùng → province/region = null (không suy diễn).",
+  "Bảng 5.5: NĐ Hải Phòng 3 và Phả Lại 4 có ô tiến độ PA1/PA2 trống → cod = null.",
+  "Bảng 5.7: LNG Quảng Trạch II ô PA2 trống → cod_alt.PA2 = null.",
+  "NĐ linh hoạt Ninh Bình 2, Hải Dương; nhập khẩu Trung Quốc B2B 3000 MW: hồ sơ không nêu mốc tính toán → cod = null.",
+  "Mục 1.2.2 (Ch.1) chỉ có đoạn văn, không có bảng danh mục dự án nguồn; đã tóm tắt trong sections. Bảng 5.57 (than KB2A.5) do agent khác xử lý. Không tìm thấy phụ lục danh mục dự án nguồn trong PDF."
+ ]
+}
