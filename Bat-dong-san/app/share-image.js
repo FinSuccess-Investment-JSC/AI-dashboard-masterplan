@@ -69,7 +69,7 @@
 .fs-tools:not(.compact) button span{display:inline!important}
 .fs-tools.compact button{width:32px;padding:0;justify-content:center}
 .fs-tools.compact button span{display:none!important}
-.fs-share-host>h3:first-of-type,.fs-share-host>.chart-title:first-of-type{padding-right:var(--fs-tools-w,44px)!important}
+.fs-share-host>h3:first-of-type,.fs-share-host>.chart-title:first-of-type,.fs-share-host>.fs-tools+:is(h3,.chart-title){padding-right:var(--fs-tools-w,44px)!important}
 .db .fs-tools{display:none!important}
 html[data-theme="dark"] .fs-tools button{background:#1F1F1F;color:#F5F5F5;border-color:#2A2A2A}
 .fs-share-host.fs-picked{outline:2px solid ${TEAL};outline-offset:-2px}
