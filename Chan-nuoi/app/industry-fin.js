@@ -1,4 +1,5 @@
 /* Industry financial aggregation engine (dùng lại cho mọi ngành; 25/11/2026, sub-tab 07 Tài chính ngành của Điện).
+   ratio(..., opts.posDen) để trống khi mẫu số không dương (VCSH âm, EBITDA âm) — từ bản Hàng không 27/11/2026, áp dụng mọi ngành 09/12/2026 (audit F-IF-03).
    Đầu vào: dữ liệu dạng window.POWER_FIN (scripts/build_power_financials.py):
      {periods:['2019Q1'…], years:['2019'…], groups:[{id,label,color,default}], companies:[{ticker,group}],
       consolidation:[{parent,child,since}], items:[{id,kind:'flow'|'stock'}], data:{ticker:{metric:[…theo periods]}},
@@ -88,11 +89,12 @@ function create(D) {
       return {...g, tickers: ts, values: L.map((_, i) => { const v = ts.map(t => pv[t][i]).filter(fin); return v.length ? sum(v) : null; }), cov: L.map((_, i) => ts.filter(t => fin(pv[t][i])).length)}; }), per: pv};
   }
   // Hệ số: num, den = {m, avg?, scale?}; cùng tập doanh nghiệp có đủ cả hai.
-  function ratio(num, den, sel, mode, scale = 1) {
+  function ratio(num, den, sel, mode, scale = 1, opts = {}) {
     const a = per(num.m, sel, mode, num.avg), b = per(den.m, sel, mode, den.avg), L = labels(mode);
     const ok = (t, i) => fin(a[t][i]) && fin(b[t][i]);
-    const values = L.map((_, i) => { const ts = sel.filter(t => ok(t, i)); if (!ts.length) return null; const d = sum(ts.map(t => b[t][i])); return d ? sum(ts.map(t => a[t][i])) / d * scale : null; });
-    const each = Object.fromEntries(sel.map(t => [t, L.map((_, i) => ok(t, i) && b[t][i] ? a[t][i] / b[t][i] * scale : null)]));
+    const pd = opts.posDen ?? ['equity', 'ebitda'].includes(den.m); // VCSH/EBITDA ≤ 0 → trống (audit F-IF-03, 09/12/2026)
+    const values = L.map((_, i) => { const ts = sel.filter(t => ok(t, i)); if (!ts.length) return null; const d = sum(ts.map(t => b[t][i])); return d && (!pd || d > 0) ? sum(ts.map(t => a[t][i])) / d * scale : null; });
+    const each = Object.fromEntries(sel.map(t => [t, L.map((_, i) => ok(t, i) && b[t][i] && (!pd || b[t][i] > 0) ? a[t][i] / b[t][i] * scale : null)]));
     const dist = L.map((_, i) => { const v = sel.map(t => each[t][i]); return {p25: quantile(v, .25), med: quantile(v, .5), p75: quantile(v, .75)}; });
     return {labels: L, values, cov: L.map((_, i) => sel.filter(t => ok(t, i)).length), n: sel.length, each, dist};
   }

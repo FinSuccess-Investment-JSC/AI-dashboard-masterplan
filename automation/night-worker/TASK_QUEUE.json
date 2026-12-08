@@ -1029,19 +1029,24 @@
     "no silent nearest-period fallback"
    ],
    "affected_files": [],
-   "checkpoint": "47 formulas: 19 OK/11 BUG/11 RISK/5 DIVERGED; F-SC-01/02 (P0) fixed in 25 copies + regression tests; remaining: F-IF-03/F-CT-03 (P1), F-PV-01, F-CT-02, F-CHT-01..03 (P2), F-SV-01 (P3)",
+   "checkpoint": "F-IF-03/F-CT-02/F-CT-03/F-PV-01 fixed via engine default posDen for equity/EBITDA; remaining F-CHT-01..03 (chart-types %Δ menu, P2), F-SV-01 (P3)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:26:34+00:00",
      "batch": "47 formulas: 19 OK/11 BUG/11 RISK/5 DIVERGED; F-SC-01/02 (P0) fixed in 25 copies + regression tests; remaining: F-IF-03/F-CT-03 (P1), F-PV-01, F-CT-02, F-CHT-01..03 (P2), F-SV-01 (P3)",
      "commit": "edabd7c6f"
+    },
+    {
+     "at": "2026-12-08T17:32:40+00:00",
+     "batch": "F-IF-03/F-CT-02/F-CT-03/F-PV-01 fixed via engine default posDen for equity/EBITDA; remaining F-CHT-01..03 (chart-types %Δ menu, P2), F-SV-01 (P3)",
+     "commit": "88c2f7413"
     }
    ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:26:34+00:00"
+   "updated_at": "2026-12-08T17:32:41+00:00"
   },
   {
    "task_id": "P1-cross-consistency",
