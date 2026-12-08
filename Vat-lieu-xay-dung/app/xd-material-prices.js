@@ -43,9 +43,6 @@ function build() {
 
   const IVC = D.sources?.ivc || {}, lastRep = [...REP.values()].filter(r => r.period === D.as_of.quarterly).sort((a, b) => (a.report_date < b.report_date ? 1 : -1))[0];
   const SRC_IVC = ext('Viện Kinh tế xây dựng, báo cáo thị trường VLXD quý', IVC.listing);
-  const LAST_IVC = lastRep ? `Kỳ mới nhất: ${ext(qL(lastRep.period) + ', báo cáo ngày ' + dmy(lastRep.report_date), lastRep.page_url)}` : '';
-  const cap = String(D.brand_monthly?.captured_at || '');
-  const LAST_WI = `Tháng mới nhất: ${mL(D.as_of.monthly)}${cap.length === 8 ? ` (lấy dữ liệu ${cap.slice(6, 8)}/${cap.slice(4, 6)}/${cap.slice(0, 4)})` : ''}`;
   const SRC_WI = `${ext('WiData', 'https://widata.vn/')} · giá báo của các hãng thép`;
   const repTxt = id => { const r = REP.get(id); return r ? `báo cáo IVC ${qL(r.period)} (${dmy(r.report_date)})` : ''; };
 
@@ -63,21 +60,17 @@ function build() {
     w.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; w.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); on(b.dataset.v); });
     return w;
   };
-  const csvOf = m => [['Kỳ', ...m.series.map(s => s.name)], ...m.categories.map((c, i) => [c, ...m.series.map(s => fin(s.values[i]) ? s.values[i] : '')])]
-    .map(r => r.map(x => /[",;\n]/.test(String(x)) ? `"${String(x).replace(/"/g, '""')}"` : x).join(',')).join('\n');
-  // Thẻ chart: tiêu đề, phụ đề, (điều khiển), vùng vẽ, nguồn, CSV.
+  // Thẻ chart: tiêu đề, phụ đề, (điều khiển), vùng vẽ, nguồn.
   function chartCard(title, sub, src, controls) {
-    const latest = src === SRC_WI ? LAST_WI : LAST_IVC;
     const c = el('div', 'card xd-chart xd-mp', `<div class="chart-title">${esc(title)}</div><div class="chart-sub">${esc(sub || '')}</div>`);
     if (controls?.length) { const bar = el('div', 'xd-mp-ctl'); controls.forEach(x => bar.append(x)); c.append(bar); }
     const h = el('div', 'pp-host'); h.id = 'xd-mp-' + (++CH); c.append(h);
-    c.append(el('div', 'pw-src', 'Nguồn: ' + src)); const f = el('div', 'xd-mp-csv', latest ? latest + ' · ' : ''); const a = el('a', '', 'Tải CSV'); a.href = '#'; f.append(a); c.append(f);
-    a.addEventListener('click', e => { e.preventDefault(); const m = c._model; if (!m) return; const u = URL.createObjectURL(new Blob(['﻿' + csvOf(m)], {type: 'text/csv;charset=utf-8'})); const l = document.createElement('a'); l.href = u; l.download = (c._csv || 'gia-vat-lieu') + '.csv'; document.body.append(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); });
+    c.append(el('div', 'pw-src', 'Nguồn: ' + src));
     c._host = h; return c;
   }
   // Vẽ qua ChartTypes (chú giải bật/tắt, chọn số kỳ, xem bảng) giống các chart khác của trang; tip(name, i) thêm dòng tooltip.
   function draw(c, model, tip, csv) {
-    const old = c._host, h = el('div', 'pp-host'); h.id = old.id; old.replaceWith(h); c._host = h; c._model = model; c._csv = csv;
+    const old = c._host, h = el('div', 'pp-host'); h.id = old.id; old.replaceWith(h); c._host = h; 
     if (!window.ChartTypes || !model.categories.length) { h.textContent = 'Không có chuỗi số.'; return; }
     ChartTypes.mount(h, model, () => { h.innerHTML = ChartTypes.render(model, model.native); });
     h.addEventListener('ct:render', () => {
@@ -90,8 +83,7 @@ function build() {
   }
   // Chart cột ngang có màu âm/dương (Chart.js trực tiếp; ChartTypes không tô theo dấu).
   function hbar(c, rows, unit, csv) {
-    const old = c._host, h = el('div', 'pp-host'); h.id = old.id; old.replaceWith(h); c._host = h; c._csv = csv;
-    c._model = {categories: rows.map(r => r[0]), series: [{name: unit, values: rows.map(r => r[1])}]};
+    const old = c._host, h = el('div', 'pp-host'); h.id = old.id; old.replaceWith(h); c._host = h;
     if (!window.Chart || !rows.length) { h.textContent = 'Không có chuỗi số.'; return; }
     h.innerHTML = `<div style="position:relative;height:${Math.max(220, rows.length * 17 + 50)}px"><canvas role="img" aria-label="${esc(c.querySelector('.chart-title')?.textContent || '')}"></canvas></div>`;
     new Chart(h.querySelector('canvas'), {type: 'bar', data: {labels: rows.map(r => r[0]), datasets: [{data: rows.map(r => r[1]), backgroundColor: rows.map(r => r[1] < 0 ? NEG : POS), borderRadius: 3, maxBarThickness: 16}]},
