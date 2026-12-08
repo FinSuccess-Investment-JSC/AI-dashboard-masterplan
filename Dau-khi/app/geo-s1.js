@@ -125,7 +125,8 @@ G.register('s1', (root, ctx) => {
   }
   function kpis() {
     // 07/12/2026 (người dùng): làm gọn — một hàng KPI (bỏ hàng recap trùng Hormuz/Brent và hai chỉ số WTO chưa có số).
-    const r1 = [['hormuz', 'Hormuz · tàu dầu MA7'], ['bab_el_mandeb', 'Bab el-Mandeb · tàu dầu MA7'], ['suez', 'Suez · tàu dầu MA7'], ['malacca', 'Malacca · tàu dầu MA7'], ['cape_good_hope', 'Mũi Hảo Vọng · tàu dầu MA7']].map(x => kpiChoke(...x)).concat([kpiBrent()]).filter(Boolean);
+    // 08/12/2026: bỏ ô Brent (chart và số Brent gốc ở sub-tab Dầu thô toàn cầu); nhãn "tàu tanker" đúng phân loại PortWatch.
+    const r1 = [['hormuz', 'Hormuz · tàu tanker MA7'], ['bab_el_mandeb', 'Bab el-Mandeb · tàu tanker MA7'], ['suez', 'Suez · tàu tanker MA7'], ['malacca', 'Malacca · tàu tanker MA7'], ['cape_good_hope', 'Mũi Hảo Vọng · tàu tanker MA7']].map(x => kpiChoke(...x)).filter(Boolean);
     if (r1.length) { const g = ui.kpiRow(r1); g.classList.add('gf-c12'); root.append(g); }
   }
   function recapRow() {
@@ -149,23 +150,23 @@ G.register('s1', (root, ctx) => {
     const markers = rows.map(r => { const dev = isNum(r.idx) ? r.idx - 100 : null, f = isNum(dev) ? Math.min(Math.abs(dev) / 50, 1) : 0;
       const col = !isNum(dev) ? colors.gap : mixc('#9AA3B5', dev < 0 ? colors.neg : colors.pos, f);
       return {key: r.key, label: r.name, lon: r.lon, lat: r.lat, value: r.a, size: 4 + Math.sqrt(r.a / maxA) * 15, color: col, row: r,
-        tip: `<div>Tàu dầu MA7: <b>${num(r.a, 1)}</b> lượt/ngày</div><div>Chỉ số lượt tàu: <b>${isNum(r.idx) ? num(r.idx, 0) : '—'}</b> (cơ sở = 100)</div><div>% lệch so với cơ sở: <b>${isNum(dev) ? signed(dev, 1) + '%' : '—'}</b></div><div>Ngày quan sát: ${dmy(r.date)}</div>`}; });
+        tip: `<div>Tàu tanker MA7: <b>${num(r.a, 1)}</b> lượt/ngày</div><div>Chỉ số lượt tàu: <b>${isNum(r.idx) ? num(r.idx, 0) : '—'}</b> (cơ sở = 100)</div><div>% lệch so với cơ sở: <b>${isNum(dev) ? signed(dev, 1) + '%' : '—'}</b></div><div>Ngày quan sát: ${dmy(r.date)}</div>`}; });
     const asOf = rows.reduce((m, r) => r.date > m ? r.date : m, '');
-    const card = ui.card('Bản đồ điểm nghẽn hàng hải', 'Kích thước = lượt tàu dầu MA7 (lượt/ngày) · màu = % lệch so với cơ sở (đỏ thấp hơn, xanh cao hơn, xám = chưa có cơ sở)', portSrc(asOf), {span: 8});
+    const card = ui.card('Bản đồ điểm nghẽn hàng hải', 'Kích thước = lượt tàu tanker MA7 hiện tại (lượt/ngày) · màu = % lệch so với cơ sở (đỏ thấp hơn, xanh cao hơn, xám = chưa có cơ sở) · bấm điểm để xem lượt tàu', portSrc(asOf), {span: 8});
     card.el.classList.add('gfs-mapcard'); HOST.append(card.el);
-    const m = charts.map(card.body, {id: 'geo-s1-map', bbox: [-180, -60, 180, 85], markers, labels: false, onClick: key => G.goto('s2', {route: key}),
+    const m = charts.map(card.body, {id: 'geo-s1-map', bbox: [-180, -60, 180, 85], markers, labels: false, onClick: key => { L.tKey = key; render(); setTimeout(() => scrollTo('geo-transit'), 60); },   // 08/12/2026: s2 đã ẩn → mở thẻ 7.3 cho eo đó
       legend: [{label: '≤ −50%', color: colors.neg}, {label: '0%', color: '#9AA3B5'}, {label: '≥ +50%', color: colors.pos}, {label: 'chưa có cơ sở', color: colors.gap}]});
     live.push(m);
     const sv = card.body.querySelector('svg.gf-svg'); if (!sv) return;
     // nhãn cho các eo biển chính (bản đồ tuyệt đối lon/lat → toạ độ SVG)
     const W = 1000, H = Math.round(W * 145 / 360), px = lon => (lon + 180) / 360 * W, py = lat => (85 - lat) / 145 * H;
     sv.querySelectorAll('.gf-land').forEach(p => { p.setAttribute('fill', '#D5DBE8'); p.setAttribute('stroke', '#AEB7CB'); p.setAttribute('stroke-width', '.6'); });
-    const ns = 'http://www.w3.org/2000/svg', LBL = ['hormuz', 'bab_el_mandeb', 'suez', 'malacca', 'cape_good_hope', 'bosporus', 'panama', 'taiwan', 'gibraltar'];
+    const ns = 'http://www.w3.org/2000/svg', LBL = PRIO;   // 08/12/2026: chỉ ghi nhãn 7 điểm ưu tiên, điểm khác xem qua tooltip
     markers.filter(mk => LBL.includes(mk.key)).forEach(mk => { const t = document.createElementNS(ns, 'text'); t.setAttribute('x', (px(mk.lon) + mk.size + 3).toFixed(1)); t.setAttribute('y', (py(mk.lat) + 3.5).toFixed(1));
       t.setAttribute('font-size', '10.5'); t.setAttribute('font-weight', '600'); t.setAttribute('pointer-events', 'none'); t.textContent = mk.label.replace(/^(Eo|Kênh đào) /, '').replace(/ \(.*\)/, ''); sv.append(t); });
     const sc = document.createElement('div'); sc.className = 'gf-scale'; card.body.append(sc);
     [1, 5, 20, 80].filter(v => v <= maxA * 1.2).forEach(v => { const r = 4 + Math.sqrt(v / maxA) * 15; sc.insertAdjacentHTML('beforeend', `<i class="gfs-dot" style="width:${(2 * r).toFixed(0)}px;height:${(2 * r).toFixed(0)}px"></i><span>${v}</span>`); });
-    sc.insertAdjacentHTML('beforeend', '<span>lượt tàu dầu/ngày (MA7)</span>');
+    sc.insertAdjacentHTML('beforeend', '<span>lượt tàu tanker/ngày (MA7)</span>');
   }
 
   /* ---------- 1.3 Daily vessel crossings (small multiples 2×2) ---------- */
@@ -191,7 +192,7 @@ G.register('s1', (root, ctx) => {
     const ks = majors(); if (!ks.length) return;
     const rows = ks.map(k => { const c = idx(k, 7), i = lastIdx(c.An), a = c.An[i], b = c.Bn[i]; return {name: CH().points[k].vi, dev: isNum(a) && isNum(b) && b > 0 ? (a / b - 1) * 100 : null, date: c.dates[i]}; })
       .sort((x, y) => (isNum(x.dev) ? x.dev : 1e9) - (isNum(y.dev) ? y.dev : 1e9));
-    const card = ui.card('Độ lệch lượt tàu qua điểm nghẽn so với cơ sở', '% lệch tàu dầu MA7 so với cơ sở, quan sát mới nhất', portSrc(rows.reduce((m, r) => r.date > m ? r.date : m, '')), {span: 4});
+    const card = ui.card('Độ lệch lượt tàu qua điểm nghẽn so với cơ sở', '% lệch tàu tanker MA7 so với cơ sở, quan sát mới nhất', portSrc(rows.reduce((m, r) => r.date > m ? r.date : m, '')), {span: 4});
     HOST.append(card.el);
     const ch = charts.diverging(card.body, {id: 'geo-s1-deviation', labels: rows.map(r => r.name), values: rows.map(r => r.dev), format: v => signed(v, 0) + '%', unit: '', height: Math.max(260, 30 * rows.length + 60)});
     if (ch) { const v = rows.map(r => r.dev).filter(isNum), lo = Math.min(...v, 0), hi = Math.max(...v, 0), pad = Math.max(hi - lo, 20) * 0.28; const x = ch.chart.options.scales.x; x.min = lo < 0 ? lo - pad : 0; x.max = hi > 0 ? hi + pad : pad * 0.5; ch.chart.update('none'); live.push(ch); }
@@ -246,21 +247,249 @@ G.register('s1', (root, ctx) => {
   }
   const tipHide = () => { try { ui.tooltip.hide(); } catch (e) { /* bo qua */ } };
 
+  /* =====================================================================================================================
+     08/12/2026 · Tinh gọn tab 07 (prompt nâng cấp Dầu khí, mục SUB-TAB 07): một khung theo luồng
+     A Điểm nghẽn (7.1 bản đồ + xếp hạng lệch, 7.2 chỉ số gián đoạn) → B Lưu lượng (7.3 lượt tàu một thẻ có bộ lọc, 7.4 khối lượng
+     ước tính) → C Chuyển hướng (7.5 Suez/Bab el-Mandeb/Mũi Hảo Vọng, 7.6 lệch so với cơ sở) → D Hoạt động cảng (7.7 quốc tế,
+     7.8 Việt Nam) → E Thương mại thực tế (vùng chờ GeoFlows.tradeSlot(), thẻ JODI do module khác chèn).
+     Baseline mặc định = TB cùng ngày lịch (±3 ngày) các năm TRƯỚC năm quan sát (lõi chỉ lấy năm trước, không dùng thông tin tương lai).
+     Chỉ số = MA(thực tế)/MA(cơ sở)×100. Lượt tàu, khối lượng là ước tính từ AIS (IMF PortWatch), không quy đổi thành lượng dầu/LNG.
+     ===================================================================================================================== */
+  const PRIO = ['hormuz', 'bab_el_mandeb', 'suez', 'malacca', 'cape_good_hope', 'bosporus', 'panama'];
+  const VTYPES = [['n_tanker', 'Tàu tanker'], ['n_total', 'Tất cả loại tàu'], ['n_container', 'Container'], ['n_dry_bulk', 'Hàng rời khô'], ['n_general_cargo', 'Hàng tổng hợp'], ['n_roro', 'Ro-Ro']];
+  const PERS = [['d', 'Ngày'], ['ma7', 'MA7'], ['ma30', 'MA30'], ['w', 'Tuần'], ['m', 'Tháng']];
+  const TANKER_NOTE = 'Tàu tanker = mọi tàu chở hàng lỏng theo phân loại PortWatch (không tách dầu thô, sản phẩm dầu, hóa chất, LPG/LNG).';
+  const L = {mIdx: 'idx', mIdxN: 7, tKey: 'hormuz', tType: 'n_tanker', tPer: 'ma7', vKey: 'hormuz', vMet: 'vol', vPer: 'ma7', rMode: 'abs', rType: 'n_tanker', rPer: 'ma7',
+    dKey: 'hormuz', dMet: 'dev', dPer: 'ma7', dFrom: '', pKey: 'singapore', pMet: 'portcalls_tanker', pPer: 'ma7', vnKey: 'vn_dung_quat', vnMet: 'portcalls_tanker', vnPer: 'ma30'};
+  const nameOf = k => (CH().points[k] || {}).vi || k;
+  const shortName = k => nameOf(k).replace(/^(Eo biển|Eo|Kênh đào|Kênh) /, '').replace(/ \(.*\)/, '');
+  const sortedKeys = () => { const ks = keys(); return [...PRIO.filter(k => ks.includes(k)), ...ks.filter(k => !PRIO.includes(k)).sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'vi'))]; };
+  const segC = (items, cur, on, label) => ui.seg(items, cur, on, label);
+  const selC = (label, items, cur, on) => ui.selSeg(label, items, cur, on);
+  const ctlRow = (card, ...nodes) => { const c = ui.el('div', 'gfs-ctl'); nodes.filter(Boolean).forEach(n => c.append(n)); card.body.append(c); return c; };
+  const PERN = {ma7: 7, ma30: 30};
+  // Dữ liệu hiển thị cho một chuỗi ngày liên tiếp: làm trơn MA (theo lịch, ngày thiếu không tính là 0) hoặc gộp tuần/tháng (bình quân/ngày).
+  function disp(dates, cols, per) {
+    const n = PERN[per], freq = per === 'w' ? 'W' : per === 'm' ? 'M' : 'D';
+    const sm_ = cols.map(c => c ? (n ? util.ma(c, n, 0.6) : c) : dates.map(() => null));
+    const v = util.view(dates, sm_, {range: state.range, freq, ma: 'raw'}, 'mean');
+    return {labels: v.labels, vals: v.values, freq, partial: v.partial};
+  }
+  const perLabel = per => per === 'w' ? 'bình quân/ngày theo tuần' : per === 'm' ? 'bình quân/ngày theo tháng' : per === 'd' ? 'theo ngày' : per.toUpperCase();
+  const baseNote = () => { const m = state.baselineMode || 'avg', ex = (state.excludedYears || []).length ? ' (bỏ năm ' + state.excludedYears.join(', ') + ')' : '';
+    return 'Cơ sở: ' + ({avg: 'trung bình cùng ngày lịch ±3 ngày của các năm trước năm quan sát, từ 2019' + ex, median: 'trung vị cùng ngày lịch ±3 ngày của các năm trước năm quan sát, từ 2019' + ex,
+      prev: 'cùng ngày lịch ±3 ngày năm trước', trailing: 'trung bình 90 ngày liền trước'}[m] || m) + '; chỉ dùng dữ liệu trước ngày quan sát.'; };
+  const noteEl = (card, html) => { const p = ui.el('p', 'chart-caveat gf-mnote', html); card.el.insertBefore(p, card.foot); return p; };
+  function fieldCalc(key, field) {   // {dates, A, B} cho một trường bất kỳ của eo (n_*, capacity_*), baseline theo bộ lọc chung
+    const ck = ['f', key, field, state.baselineMode, (state.excludedYears || []).join(','), meta().asof].join('|'); if (calcCache.has(ck)) return calcCache.get(ck);
+    const p = CH().points[key], dates = datesOf(p), A = (p.f[field] || []).slice(), B = util.baseline(A, dates, state.baselineMode || 'avg', {excludedYears: state.excludedYears || [], window: 3});
+    const r = {key, p, dates, A, B}; calcCache.set(ck, r); if (calcCache.size > 80) calcCache.delete(calcCache.keys().next().value); return r;
+  }
+  const hasField = (key, f) => { const p = CH().points[key]; return !!(p && Array.isArray(p.f[f]) && p.f[f].filter(isNum).length >= 120); };
+  const scrollTo = id => { const n = document.getElementById(id); if (n) { n.scrollIntoView({behavior: 'smooth', block: 'center'}); n.classList.remove('tr-flash'); void n.offsetWidth; n.classList.add('tr-flash'); } };
+  const fmtT = v => !isNum(v) ? '—' : Math.abs(v) >= 1e6 ? num(v / 1e6, 2) + ' triệu tấn' : num(v / 1e3, Math.abs(v) >= 1e4 ? 0 : 1) + ' nghìn tấn';
+
+  /* ---------- 7.2 Mức độ gián đoạn (chỉ số base=100 · % lệch · YoY) ---------- */
+  function disruptCard() {
+    const ks = PRIO.filter(hasData); if (!ks.length) return;
+    const n = L.mIdxN, met = L.mIdx;
+    const sub = {idx: `Chỉ số = tàu tanker MA${n} / cơ sở MA${n} × 100 (100 = bằng cơ sở)`, dev: `% lệch tàu tanker MA${n} so với cơ sở MA${n}`, yoy: `% thay đổi tàu tanker MA${n} so với cùng ngày năm trước`}[met];
+    const card = ui.card('Mức độ gián đoạn tại các điểm nghẽn', sub + ' · bấm chú giải để ẩn/hiện', portSrc(globalAsof()), {span: 12});
+    card.el.id = 'geo-disrupt'; HOST.append(card.el);
+    ctlRow(card, segC([['idx', 'Chỉ số (cơ sở = 100)'], ['dev', '% lệch cơ sở'], ['yoy', '% so cùng kỳ năm trước']], met, v => { L.mIdx = v; render(); }, 'Chỉ tiêu'),
+      segC([['7', 'MA7'], ['30', 'MA30']], String(n), v => { L.mIdxN = +v; render(); }, 'Bình quân'));
+    const series = ks.map((k, i) => {
+      const c = idx(k, n); let y;
+      if (met === 'idx') y = c.I; else if (met === 'dev') y = c.I.map(v => isNum(v) ? v - 100 : null); else y = util.yoy(c.dates, c.An);
+      const v = util.view(c.dates, y, {range: state.range, freq: 'D', ma: 'raw'}, 'mean');
+      return {key: k, label: shortName(k), data: v.values, labels: v.labels, color: LINE_COLORS[i % LINE_COLORS.length], width: k === 'hormuz' ? 2.4 : 1.6};
+    });
+    const labels = series[0].labels, ref = met === 'idx' ? 100 : 0;
+    const f = met === 'idx' ? (v => num(v, 0)) : (v => signed(v, 0) + '%');
+    live.push(charts.line(card.body, {id: 'geo-s1-disrupt', labels, freq: 'D', tall: true, group: 'geo-s1-disrupt', format: f, yTitle: met === 'idx' ? 'Chỉ số' : '%',
+      series: [...series.map(s => ({key: s.key, label: s.label, data: s.data, color: s.color, width: s.width})), {key: 'ref', label: met === 'idx' ? 'Cơ sở = 100' : '0%', data: labels.map(() => ref), baseline: true}]}));
+    noteEl(card, baseNote() + ' Chỉ tiêu so cùng kỳ: so với cùng ngày năm trước, không qua cơ sở. ' + TANKER_NOTE);
+  }
+
+  /* ---------- 7.3 Lượt tàu qua eo biển (một thẻ có bộ lọc) ---------- */
+  function transitCard() {
+    const ks = sortedKeys(); if (!ks.includes(L.tKey)) L.tKey = ks[0];
+    const types = VTYPES.filter(([f]) => hasField(L.tKey, f)); if (!types.some(t => t[0] === L.tType)) L.tType = types[0][0];
+    const tName = (VTYPES.find(t => t[0] === L.tType) || [])[1], c = fieldCalc(L.tKey, L.tType);
+    const card = ui.card('Lượt tàu qua eo biển', `${nameOf(L.tKey)} · ${tName.toLowerCase()} · lượt/ngày (${perLabel(L.tPer)}) · nét đứt = cơ sở`, portSrc(c.dates[lastIdx(c.A)]), {span: 12});
+    card.el.id = 'geo-transit'; HOST.append(card.el);
+    ctlRow(card, selC('Eo biển', ks.map(k => [k, nameOf(k)]), L.tKey, v => { L.tKey = v; render(); }),
+      selC('Loại tàu', types, L.tType, v => { L.tType = v; render(); }),
+      segC(PERS, L.tPer, v => { L.tPer = v; render(); }, 'Kỳ'));
+    const d = disp(c.dates, [c.A, c.B], L.tPer), fm = v => num(v, L.tPer === 'd' ? 0 : 1);
+    live.push(charts.line(card.body, {id: 'geo-s1-transit', labels: d.labels, freq: d.freq, height: 320, group: 'geo-s1-transit', format: fm, yTitle: 'lượt/ngày',
+      series: [{key: 'act', label: 'Thực tế', data: d.vals[0], color: L.tType === 'n_tanker' ? colors.crude : '#2938A8', width: 2, format: v => fm(v) + ' lượt/ngày'},
+        {key: 'base', label: 'Cơ sở', data: d.vals[1], baseline: true, format: v => fm(v) + ' lượt/ngày'}]}));
+    noteEl(card, 'Transit call = một lần tàu đi qua ranh giới điểm nghẽn (tàu ở lại nhiều ngày tính một lần, cùng tàu qua lại trong 48 giờ không tính lại); PortWatch không có chiều đi/về. '
+      + (L.tType === 'n_tanker' ? TANKER_NOTE + ' ' : '') + baseNote() + (d.freq !== 'D' ? ' Kỳ cuối có thể chưa đủ ngày.' : ''));
+  }
+
+  /* ---------- 7.4 Khối lượng hàng ước tính trên tàu tanker (PortWatch capacity_tanker) ---------- */
+  function volumeCard() {
+    const ks = sortedKeys().filter(k => hasField(k, 'capacity_tanker')); if (!ks.length) return; if (!ks.includes(L.vKey)) L.vKey = ks[0];
+    const cV = fieldCalc(L.vKey, 'capacity_tanker'), cN = fieldCalc(L.vKey, 'n_tanker'), per = L.vPer;
+    const card = ui.card('Khối lượng hàng ước tính trên tàu tanker qua eo', L.vMet === 'vol' ? `${nameOf(L.vKey)} · nghìn tấn/ngày (${perLabel(per)}) · ước tính từ AIS · nét đứt = cơ sở` : `${nameOf(L.vKey)} · nghìn tấn/lượt tàu tanker (${perLabel(per)}) · ước tính từ AIS`, portSrc(cV.dates[lastIdx(cV.A)]), {span: 12});
+    card.el.id = 'geo-volume'; HOST.append(card.el);
+    ctlRow(card, selC('Eo biển', ks.map(k => [k, nameOf(k)]), L.vKey, v => { L.vKey = v; render(); }),
+      segC([['vol', 'Khối lượng ước tính'], ['per', 'Bình quân mỗi lượt']], L.vMet, v => { L.vMet = v; render(); }, 'Chỉ tiêu'),
+      segC(PERS, per, v => { L.vPer = v; render(); }, 'Kỳ'));
+    let series;
+    if (L.vMet === 'vol') {
+      const d = disp(cV.dates, [cV.A, cV.B], per), k = v => isNum(v) ? v / 1e3 : null;
+      series = {labels: d.labels, freq: d.freq, s: [{key: 'vol', label: 'Khối lượng ước tính', data: d.vals[0].map(k), color: colors.crude, width: 2}, {key: 'base', label: 'Cơ sở', data: d.vals[1].map(k), baseline: true}]};
+    } else {   // tổng khối lượng / tổng lượt trong cùng cửa sổ (không lấy trung bình của tỷ số)
+      const d = disp(cV.dates, [cV.A, cN.A], per);
+      series = {labels: d.labels, freq: d.freq, s: [{key: 'per', label: 'Bình quân mỗi lượt', data: d.vals[0].map((v, i) => isNum(v) && isNum(d.vals[1][i]) && d.vals[1][i] > 0 ? v / d.vals[1][i] / 1e3 : null), color: colors.crude, width: 2}]};
+    }
+    live.push(charts.line(card.body, {id: 'geo-s1-volume', labels: series.labels, freq: series.freq, height: 300, group: 'geo-s1-volume', format: v => num(v, 0), yTitle: L.vMet === 'vol' ? 'nghìn tấn/ngày' : 'nghìn tấn/lượt', series: series.s}));
+    noteEl(card, 'Trường <code>capacity_tanker</code> của PortWatch: tên là "capacity" nhưng theo tài liệu nguồn là <b>khối lượng thương mại ước tính</b> (estimated trade volume) = tỷ lệ tải ước tính từ mớn nước AIS × trọng tải DWT, đơn vị tấn; không phải năng lực chuyên chở và không phải khối lượng dầu thô/LNG thực tế. '
+      + TANKER_NOTE + ' Proxy, không trộn với số thương mại thực hiện.');
+  }
+
+  /* ---------- 7.5 Suez / Bab el-Mandeb / Mũi Hảo Vọng ---------- */
+  function routeCard() {
+    const ks = ['suez', 'bab_el_mandeb', 'cape_good_hope'].filter(k => hasField(k, L.rType)); if (ks.length < 2) return;
+    const per = L.rPer, idxMode = L.rMode === 'idx', tName = (VTYPES.find(t => t[0] === L.rType) || [])[1].toLowerCase();
+    const card = ui.card('Suez, Bab el-Mandeb và Mũi Hảo Vọng', idxMode ? `Chỉ số ${tName} (cơ sở = 100) · ${perLabel(per)}` : `${tName} · lượt/ngày (${perLabel(per)})`, portSrc(globalAsof()), {span: 12});
+    card.el.id = 'geo-route'; HOST.append(card.el);
+    ctlRow(card, segC([['abs', 'Lượt tàu'], ['idx', 'Cơ sở = 100']], L.rMode, v => { L.rMode = v; render(); }, 'Hiển thị'),
+      segC([['n_tanker', 'Tanker'], ['n_total', 'Tất cả loại tàu']], L.rType, v => { L.rType = v; render(); }, 'Loại tàu'),
+      segC(PERS.filter(p => p[0] !== 'd'), per, v => { L.rPer = v; render(); }, 'Kỳ'));
+    const COL = {suez: '#861C52', bab_el_mandeb: '#59C5C8', cape_good_hope: '#2938A8'};
+    const out = ks.map(k => { const c = fieldCalc(k, L.rType), d = disp(c.dates, [c.A, c.B], per);
+      return {k, d, data: idxMode ? d.vals[0].map((a, i) => isNum(a) && isNum(d.vals[1][i]) && d.vals[1][i] > 0 ? a / d.vals[1][i] * 100 : null) : d.vals[0]}; });
+    const labels = out[0].d.labels;
+    live.push(charts.line(card.body, {id: 'geo-s1-route', labels, freq: out[0].d.freq, height: 320, group: 'geo-s1-route', format: v => num(v, idxMode ? 0 : 1), yTitle: idxMode ? 'Chỉ số' : 'lượt/ngày',
+      series: [...out.map(o => ({key: o.k, label: shortName(o.k), data: o.data, color: COL[o.k], width: 2})), ...(idxMode ? [{key: 'ref', label: 'Cơ sở = 100', data: labels.map(() => 100), baseline: true}] : [])]}));
+    noteEl(card, 'Ba điểm đếm riêng, không cộng Suez với Bab el-Mandeb (cùng một tàu có thể đi qua cả hai). Chênh lệch lượt tàu giữa các tuyến không phải số tàu chuyển tuyến đã xác nhận: không có dữ liệu hành trình theo từng tàu (IMO). '
+      + (L.rType === 'n_tanker' ? TANKER_NOTE + ' ' : '') + (idxMode ? baseNote() : ''));
+  }
+
+  /* ---------- 7.6 Lệch so với cơ sở (diverging / % / lũy kế) ---------- */
+  function deviationCard() {
+    const ks = sortedKeys(); if (!ks.includes(L.dKey)) L.dKey = ks[0];
+    const c = fieldCalc(L.dKey, 'n_tanker'), ia = lastIdx(c.A); if (ia < 0) return;
+    if (!L.dFrom || L.dFrom > c.dates[ia]) L.dFrom = c.dates[ia].slice(0, 4) + '-01-01';
+    const met = L.dMet, per = met === 'cum' ? 'd' : L.dPer;
+    const sub = {dev: `Lượt tàu tanker thực tế − cơ sở (lượt/ngày, ${perLabel(per)})`, pct: `% lệch lượt tàu tanker so với cơ sở (${perLabel(per)})`, cum: `Lệch lũy kế (thực tế − cơ sở, cộng dồn lượt tàu tanker từ ${dmy(L.dFrom)})`}[met];
+    const card = ui.card('Lưu lượng tàu tanker lệch so với cơ sở', `${nameOf(L.dKey)} · ${sub}`, portSrc(c.dates[ia]), {span: 12});
+    card.el.id = 'geo-deviation'; HOST.append(card.el);
+    const dateIn = ui.el('input', 'gfs-date'); dateIn.type = 'date'; dateIn.value = L.dFrom; dateIn.min = c.dates[0]; dateIn.max = c.dates[ia];
+    dateIn.addEventListener('change', () => { if (dateIn.value) { L.dFrom = dateIn.value; render(); } });
+    const dl = ui.el('label', 'gf-grp', 'Từ ngày '); dl.append(dateIn);
+    ctlRow(card, selC('Eo biển', ks.map(k => [k, nameOf(k)]), L.dKey, v => { L.dKey = v; render(); }),
+      segC([['dev', 'Lệch (lượt/ngày)'], ['pct', '% lệch'], ['cum', 'Lũy kế từ ngày']], met, v => { L.dMet = v; render(); }, 'Chỉ tiêu'),
+      met === 'cum' ? dl : segC([['d', 'Ngày'], ['ma7', 'MA7'], ['ma30', 'MA30']], L.dPer, v => { L.dPer = v; render(); }, 'Kỳ'));
+    if (met === 'cum') {
+      const i0 = c.dates.indexOf(L.dFrom), dates = c.dates.slice(i0, ia + 1), cum = []; let s = 0, any = false;
+      for (let i = i0; i <= ia; i++) { const a = c.A[i], b = c.B[i]; if (isNum(a) && isNum(b)) { s += a - b; any = true; cum.push(s); } else cum.push(null); }
+      live.push(charts.area(card.body, {id: 'geo-s1-tdev', labels: dates, freq: 'D', height: 300, group: 'geo-s1-dev', sync: false, format: v => signed(v, 0), yTitle: 'lượt tàu (cộng dồn)',
+        series: [{key: 'cum', label: 'Lệch lũy kế', data: cum, color: colors.neg, width: 1.8, format: v => signed(v, 0) + ' lượt'}]}));
+    } else {
+      const n = PERN[per], a = n ? util.ma(c.A, n, 0.6) : c.A, b = n ? util.ma(c.B, n, 0.6) : c.B;
+      const y = a.map((x, i) => isNum(x) && isNum(b[i]) ? (met === 'pct' ? (b[i] > 0 ? (x / b[i] - 1) * 100 : null) : x - b[i]) : null);
+      const v = util.view(c.dates, y, {range: state.range, freq: 'D', ma: 'raw'}, 'mean');
+      const f = met === 'pct' ? (x => signed(x, 0) + '%') : (x => signed(x, 1));
+      const ch = charts.column(card.body, {id: 'geo-s1-tdev', labels: v.labels, freq: 'D', height: 300, group: 'geo-s1-dev', sync: false, format: f, yTitle: met === 'pct' ? '%' : 'lượt/ngày', legend: false,
+        series: [{key: 'dev', label: met === 'pct' ? '% lệch' : 'Lệch so với cơ sở', data: v.values, color: colors.neg, format: x => f(x) + (met === 'pct' ? '' : ' lượt/ngày')}]});
+      if (ch) { const ds = ch.chart.data.datasets[0]; ds.backgroundColor = v.values.map(x => isNum(x) && x >= 0 ? colors.pos : colors.neg); ds.barPercentage = 1; ds.categoryPercentage = 1; ch.chart.update('none'); live.push(ch); }
+    }
+    noteEl(card, 'Lệch = lượt tàu thực tế − lượt tàu cơ sở; chỉ tính ngày có cả hai số. Mỗi eo xem riêng, không cộng lệch nhiều eo thành tổng số tàu bị gián đoạn toàn cầu. Đây là lượt tàu, không phải lượng dầu thiếu hụt. '
+      + TANKER_NOTE + ' ' + baseNote());
+  }
+
+  /* ---------- 7.7 / 7.8 Hoạt động cảng (IMF PortWatch Daily_Ports_Data) ---------- */
+  const PORTS = () => window.GEO_PORTS && window.GEO_PORTS.ports;
+  const PMETA = () => (window.GEO_PORTS && window.GEO_PORTS.meta) || {};
+  const PGROUP = {gulf: 'Trung Đông', bypass: 'Trung Đông', singapore: 'Singapore', east_asia: 'Đông Á', us: 'Mỹ', europe: 'Châu Âu', vn: 'Việt Nam'};
+  const INTL = ['ras_tanura', 'ras_laffan', 'fujairah', 'basrah_oil_terminal', 'yanbu', 'singapore', 'ningbo', 'ulsan', 'chiba', 'houston', 'corpus_christi', 'rotterdam'];
+  const VN = ['vn_dung_quat', 'vn_nghi_son', 'vn_cai_mep', 'vn_vung_tau'];
+  const VN_NOTE = {
+    vn_dung_quat: 'Vùng cảng "Dung Quat" (PortWatch port213) gồm nhiều bến của khu kinh tế Dung Quất; không phải số tàu cập Nhà máy lọc dầu Dung Quất. Dầu thô cho BSR nhập qua phao rót dầu không bến (SPM) ngoài khơi, có thể nằm ngoài ranh giới vùng cảng.',
+    vn_nghi_son: 'Vùng cảng "Nghi Son" (PortWatch port2405) gồm cả cảng tổng hợp Nghi Sơn; không phải số tàu cập Nhà máy lọc hóa dầu Nghi Sơn. Dầu thô cho NSRP nhập qua phao SPM ngoài khơi, có thể nằm ngoài ranh giới vùng cảng.',
+    vn_cai_mep: 'Vùng cảng "Cai Mep" (PortWatch port903, LOCODE VN TOT) là khu cảng hỗn hợp Cái Mép – Thị Vải (container, tổng hợp, tanker). Lượt tàu tanker gồm mọi tàu chở hàng lỏng, không phải số chuyến LNG cập kho Thị Vải.',
+    vn_vung_tau: 'Vùng cảng "Vung Tau" (PortWatch port1375); số lượt nhỏ, nhiều ngày bằng 0.'};
+  const PORT_DEF = 'Port call = tàu đi vào ranh giới vùng cảng (polygon) của PortWatch; lượt dưới 5 giờ không đổi mớn nước bị loại. Mỗi port id là cả vùng cảng gồm nhiều bến, không phân bổ cho terminal cụ thể. ';
+  const portDates = p => { const k = 'p|' + p.start + '|' + p.n; if (!dateCache.has(k)) dateCache.set(k, Array.from({length: p.n}, (_, i) => D.addDays(p.start, i))); return dateCache.get(k); };
+  function portCard(o) {
+    const P = PORTS(); if (!P) return;
+    const list = o.list.filter(k => P[k] && P[k].f && Array.isArray(P[k].f.portcalls_tanker) && P[k].f.portcalls_tanker.some(isNum)); if (!list.length) return;
+    let key = L[o.kKey]; if (!list.includes(key)) key = L[o.kKey] = list[0];
+    const mets = o.mets.filter(([f]) => Array.isArray(P[key].f[f])); if (!mets.some(m => m[0] === L[o.mKey])) L[o.mKey] = mets[0][0];
+    const p = P[key], met = L[o.mKey], per = L[o.pKey], dates = portDates(p), A = p.f[met], isT = met.startsWith('import') || met.startsWith('export');
+    const ia = lastIdx(A), n = PERN[per];
+    // Cùng kỳ năm trước: cùng chuỗi đã làm trơn, lùi đúng một năm lịch (không nội suy)
+    const sA = n ? util.ma(A, n, 0.6) : A, at = new Map(dates.map((d, i) => [d, sA[i]])), prev = dates.map(d => { const v = at.get(D.addYears(d, -1)); return isNum(v) ? v : null; });
+    const freq = per === 'w' ? 'W' : per === 'm' ? 'M' : 'D';
+    const ix = new Map(dates.map((d, i) => [d, i])), yoyCols = freq === 'D' ? [sA, prev] : [A, dates.map(d => { const i = ix.get(D.addYears(d, -1)); return i != null && isNum(A[i]) ? A[i] : null; })];
+    const v = util.view(dates, yoyCols, {range: state.range, freq, ma: 'raw'}, 'mean', {daily: true});
+    const k = isT ? (x => isNum(x) ? x / 1e3 : null) : (x => x);
+    const cur = v.values[0].map(k), pv = v.values[1].map(k);
+    const li = lastIdx(cur), yo = li >= 0 && isNum(cur[li]) && isNum(pv[li]) && pv[li] > 0 ? (cur[li] / pv[li] - 1) * 100 : null;
+    const mName = (mets.find(m => m[0] === met) || [])[1], unit = isT ? 'nghìn tấn/ngày' : 'lượt/ngày';
+    const card = ui.card(o.title, `${o.label(p, key)} · ${mName.toLowerCase()} · ${unit} (${perLabel(per)}) · nét đứt = cùng kỳ năm trước${isNum(yo) ? ' · kỳ cuối so cùng kỳ năm trước ' + signed(yo, 1) + '%' : ''}`,
+      {source: 'IMF PortWatch · Daily_Ports_Data (AIS, ước tính)', url: PMETA().url, asOf: dates[Math.max(ia, 0)], status: 'estimate'}, {span: 12});
+    card.el.id = o.id; HOST.append(card.el);
+    const opts = list.map(x => [x, (o.group ? PGROUP[P[x].group] + ' · ' : '') + o.label(P[x], x)]);
+    ctlRow(card, selC(o.selLabel, opts, key, val => { L[o.kKey] = val; render(); }),
+      segC(mets, met, val => { L[o.mKey] = val; render(); }, 'Chỉ tiêu'),
+      segC(PERS.filter(x => x[0] !== 'd'), per, val => { L[o.pKey] = val; render(); }, 'Kỳ'));
+    const fm = x => num(x, isT ? 0 : 1);
+    live.push(charts.line(card.body, {id: 'geo-s1-' + o.id, labels: v.labels, freq, height: 300, group: 'geo-s1-' + o.id, format: fm, yTitle: unit,
+      series: [{key: 'cur', label: 'Thực tế', data: cur, color: o.color, width: 2, format: x => fm(x) + ' ' + unit}, {key: 'prev', label: 'Cùng kỳ năm trước', data: pv, baseline: true, format: x => fm(x) + ' ' + unit}]}));
+    noteEl(card, PORT_DEF + (o.note ? o.note(key) + ' ' : '') + (isT ? 'Nhập/xuất khẩu = thay đổi tỷ lệ tải (mớn nước AIS) × DWT khi tàu vào/rời vùng cảng, tấn ước tính; không phải số hải quan và không tách dầu thô/sản phẩm/LNG. ' : '') + TANKER_NOTE);
+  }
+  function portsIntl() {
+    portCard({id: 'geo-ports-intl', title: 'Hoạt động tại các cảng dầu khí quốc tế', list: INTL, kKey: 'pKey', mKey: 'pMet', pKey: 'pPer', group: true, selLabel: 'Cảng', color: '#2938A8',
+      mets: [['portcalls_tanker', 'Lượt tàu tanker cập cảng'], ['export_tanker', 'Xuất khẩu ước tính (tanker)'], ['import_tanker', 'Nhập khẩu ước tính (tanker)']],
+      label: (p, k) => `${p.name} (${p.portid})`, note: k => k === 'ras_laffan' ? 'Ras Laffan là cảng xuất khẩu LNG/condensate chính của Qatar nhưng vùng cảng gồm cả bến khác.' : ''});
+  }
+  function portsVn() {
+    portCard({id: 'geo-ports-vn', title: 'Hoạt động tại các vùng cảng dầu khí Việt Nam', list: VN, kKey: 'vnKey', mKey: 'vnMet', pKey: 'vnPer', group: false, selLabel: 'Vùng cảng', color: colors.crude,
+      mets: [['portcalls_tanker', 'Lượt tàu tanker'], ['portcalls', 'Tất cả loại tàu']],
+      label: (p, k) => `Vùng cảng ${p.name} (${p.portid})`, note: k => VN_NOTE[k] + ' Không dùng ước tính nhập/xuất khẩu của PortWatch cho các vùng cảng này (mẫu nhỏ, phao SPM ngoài khơi có thể nằm ngoài ranh giới).'});
+  }
+
+  /* ---------- luồng + vùng chờ thương mại thực tế ---------- */
+  const STAGES = [['choke', 'A', 'Điểm nghẽn', 'Điểm nghẽn hàng hải'], ['flow', 'B', 'Lưu lượng', 'Lượt tàu và khối lượng ước tính qua eo'],
+    ['route', 'C', 'Chuyển hướng', 'Thay đổi hoạt động giữa các tuyến'], ['port', 'D', 'Hoạt động cảng', 'Cảng dầu khí quốc tế và Việt Nam'], ['trade', 'E', 'Thương mại thực tế', 'Dòng thương mại dầu và LNG theo quốc gia']];
+  const trade = G.tradeSlot ? G.tradeSlot() : null;
+  const stageH = id => { const s = STAGES.find(x => x[0] === id); HOST = root; return ui.stage(s[2], s[3], {id: 'geo-st-' + id}); };
+  document.addEventListener('geoflows:trade', () => { if (root.isConnected) render(); });
+
   /* ---------- dựng ---------- */
   function build() {
     if (!CH() || !CH().points || !keys().length) { const w = ui.el('div', 'gf-c12'); w.append(ui.note('chưa nạp được GEO_CHOKE (IMF PortWatch).')); root.append(w); return; }
     const Q = (n, title, id) => { HOST = ui.question(n, title, {id}); return HOST; };
-    HOST = root; kpis();
-    Q('1.1', 'Điểm nghẽn hàng hải nào đang lệch khỏi mức bình thường?', 'geo-s1-q1'); mapCard(); devCard();
-    Q('1.2', 'Lượt tàu qua từng eo biển đang diễn biến ra sao?', 'geo-s1-q2'); linesCard(); crossCards();
-    Q('1.3', 'Lưu lượng đang thiếu hụt bao nhiêu so với cơ sở?', 'geo-s1-q3'); shortfallCards();
-    // 07/12/2026 (người dùng): bỏ 1.4 'Dầu đi qua các điểm nghẽn bao nhiêu?' (eiaCard() giữ lại, không gọi).
+    HOST = root; kpis();   // thanh luồng .pp-flow bị index.html ẩn trên Bức tranh ngành → luồng thể hiện bằng tiêu đề khâu A–E
+    // 08/12/2026: luồng A→E. Thẻ cũ không gọi nữa (hàm giữ lại): linesCard (11 đường chỉ số → 7.2), crossCards (4 chart lượt tàu theo loại tàu → 7.3),
+    // shortfallCards (4 chart thiếu hụt → 7.6). 07/12/2026: bỏ 1.4 EIA (eiaCard() giữ lại, không gọi).
+    stageH('choke');
+    Q('7.1', 'Điểm nghẽn hàng hải nào đang lệch khỏi mức bình thường?', 'geo-s1-q1'); mapCard(); devCard();
+    Q('7.2', 'Mức độ gián đoạn tại các điểm nghẽn đang ở đâu so với cơ sở?', 'geo-s1-q2'); disruptCard();
+    stageH('flow');
+    Q('7.3', 'Lượt tàu qua từng eo biển đang diễn biến ra sao?', 'geo-s1-q3'); transitCard();
+    Q('7.4', 'Khối lượng hàng ước tính trên tàu tanker qua eo thay đổi thế nào?', 'geo-s1-q4'); volumeCard();
+    stageH('route');
+    Q('7.5', 'Hoạt động qua Suez, Bab el-Mandeb và Mũi Hảo Vọng thay đổi ra sao?', 'geo-s1-q5'); routeCard();
+    Q('7.6', 'Lưu lượng tàu tanker đang lệch bao nhiêu so với cơ sở?', 'geo-s1-q6'); deviationCard();
+    if (PORTS()) {
+      stageH('port');
+      Q('7.7', 'Hoạt động tại các cảng dầu khí quốc tế đang tăng hay giảm?', 'geo-s1-q7'); portsIntl();
+      Q('7.8', 'Hoạt động tại các vùng cảng dầu khí Việt Nam ra sao?', 'geo-s1-q8'); portsVn();
+    }
+    if (trade) { const h = stageH('trade'); if (!trade.children.length) h.style.display = 'none'; root.append(trade); }
   }
   function render() {
     while (live.length) { const x = live.pop(); try { x.destroy && x.destroy(); } catch (e) { /* bo qua */ } }
     root.replaceChildren(); try { build(); } catch (e) { console.error('[geo-s1]', e); root.replaceChildren(); const w = ui.el('div', 'gf-c12'); w.append(ui.note('không dựng được mục này (' + (e && e.message || e) + ').')); root.append(w); }
   }
-  ui.filterBar({baseline: true, excludeYears: years});
+  ui.filterBar({baseline: true, excludeYears: years, noFreq: true, noMa: true});   // 08/12/2026: kỳ/MA chọn trong từng thẻ
   ctx.on('change', render);
   new MutationObserver(() => { if (root.isConnected) render(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   render();
