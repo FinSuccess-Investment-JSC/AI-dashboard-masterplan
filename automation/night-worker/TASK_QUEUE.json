@@ -1077,13 +1077,19 @@
     "no CAPTCHA/paywall bypass"
    ],
    "affected_files": [],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "reachability: 134 distinct URLs, 114 reachable; 404: rubber.public.markets (aseanrubber ARBC), rubber.manual.plantation-map (vra.com.vn); 403/captcha = bot walls, not bypassed; 32 items have no URL",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:06:26+00:00",
+     "batch": "reachability: 134 distinct URLs, 114 reachable; 404: rubber.public.markets (aseanrubber ARBC), rubber.manual.plantation-map (vra.com.vn); 403/captcha = bot walls, not bypassed; 32 items have no URL",
+     "commit": "a48139fe5"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:06:26+00:00"
   },
   {
    "task_id": "P2-schema-spec",
