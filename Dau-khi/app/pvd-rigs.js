@@ -4,6 +4,7 @@
      02 Tỷ lệ công suất đã có hợp đồng (Chart.js cột chồng theo quý; số ngày giàn / số giàn bình quân / tỷ lệ)
      03 Giá thuê giàn khoan (thị trường PSI số hóa, giá từng hợp đồng jack-up Westwood, PVD theo CTCK)
      04 Hiệu suất sử dụng giàn khoan (đường thị trường: Westwood RigLogix jack-up toàn cầu, data/offshore-rigs.js; PVD điểm theo kỳ, không nối)
+     05 Số giàn hoạt động hằng tuần, jack-up và floating (Westwood)   06 Giàn theo trạng thái committed / available / cold-stacked (Westwood)
    Không có dữ liệu thì để trống; mỗi thanh có nguồn, trang, ngày công bố; quyền chọn và kỳ vọng không tính vào hợp đồng chắc chắn. */
 (() => {
 'use strict';
@@ -327,13 +328,95 @@ function utilCard(card) {
   draw();
 }
 
+/* ---------- 05 Số giàn hoạt động hằng tuần (Westwood) ---------- */
+const WW_WEEK_URL = W?.sources?.westwood_weekly || 'https://www.westwoodenergy.com/news/infographics/weekly-global-offshore-rig-count';
+const wPts = (metric, rt) => W?.series.find(s => s.metric === metric && s.rig_type === rt)?.points || [];
+function weeklyCard(card) {
+  const S = {mode: 'n', range: 'all', off: new Set()}, ctl = el('div', 'pg-cc'), sub = el('div', 'chart-sub'), box = el('div', 'ct-canvas'); box.style.cssText = 'position:relative;height:300px'; box.innerHTML = '<canvas id="wwWeekly" role="img" aria-label="Số giàn khoan ngoài khơi hoạt động hằng tuần, jack-up và floating"></canvas>';
+  const lg = el('div', 'pg-lg'), note = el('div', 'pg-note');
+  ctl.append(seg([['n', 'Số giàn'], ['yoy', 'So cùng kỳ (%)']], S.mode, v => { S.mode = v; draw(); }), seg([['2y', '2 năm'], ['all', 'Từ 2021']], S.range, v => { S.range = v; draw(); }));
+  card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: `Nguồn: <a href="${WW_WEEK_URL}" target="_blank" rel="noopener">Westwood RigLogix · Weekly Global Offshore Rig Count</a>`}));
+  // trục tuần liên tục (thứ Hai); tuần nguồn không công bố để trống, không nối
+  const raw = {JACKUP: wPts('rig_count', 'JACKUP'), FLOATER: wPts('rig_count', 'FLOATER')}, yoyRaw = {JACKUP: wPts('rig_count_yoy_pct', 'JACKUP'), FLOATER: wPts('rig_count_yoy_pct', 'FLOATER')};
+  const all = [...raw.JACKUP, ...raw.FLOATER].map(p => p[0]).sort(); if (!all.length) { card.append(el('div', 'pg-note', 'Chưa có dữ liệu Westwood.')); return; }
+  const WK = []; for (let t = utc(all[0]); t <= utc(all[all.length - 1]); t += 7 * DAY) WK.push(new Date(t).toISOString().slice(0, 10));
+  const idx = (pts) => { const m = Object.fromEntries(pts.map(p => [p[0], p])); return WK.map(d => m[d] || null); };
+  const D = {JACKUP: idx(raw.JACKUP), FLOATER: idx(raw.FLOATER)}, Y = {JACKUP: idx(yoyRaw.JACKUP), FLOATER: idx(yoyRaw.FLOATER)};
+  const SER = [{id: 'JACKUP', label: 'Jack-up', color: '#2E2A7A'}, {id: 'FLOATER', label: 'Floating (semi + drillship gộp)', color: '#1B9A98'}];
+  const BREAK = '2022-04-25', wlab = d => `${d.slice(8)}/${d.slice(5, 7)}/${d.slice(2, 4)}`;
+  let view = [];
+  const chart = new Chart($('canvas', card), {type: 'line', data: {labels: [], datasets: SER.map(s => ({label: s.label, data: [], borderColor: s.color, backgroundColor: s.color, borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: false}))},
+    options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, animation: false, plugins: {legend: {display: false}, tooltip: {filter: i => i.parsed.y != null, callbacks: {
+      title: items => `Tuần ${wlab(view[items[0].dataIndex])}`,
+      label: c => S.mode === 'yoy' ? ` ${c.dataset.label}: ${(c.parsed.y >= 0 ? '+' : '') + nf(c.parsed.y, 1)}%` : ` ${c.dataset.label}: ${nf(c.parsed.y)} giàn`,
+      footer: items => { const i = items[0].dataIndex, d = view[i]; const out = [];
+        if (S.mode === 'yoy' && SER.some(s => (Y[s.id][WK.indexOf(d)] || [])[2] === 'N')) out.push('So với tuần trước mốc 25/04/2022: chuỗi nhảy cùng lúc ở mốc này, có thể do nguồn đổi phạm vi đếm');
+        if (S.mode === 'n' && d === BREAK) out.push('Cả hai chuỗi nhảy cùng lúc (jack-up +27, floating +23); có thể do nguồn đổi phạm vi đếm');
+        return out; }}}},
+      scales: {x: {grid: {display: false}, ticks: {color: '#6B7392', font: {size: 11.5}, maxRotation: 0, autoSkip: true, maxTicksLimit: 10}}, y: {grid: {color: '#EEF0F6'}, ticks: {color: '#6B7392', font: {size: 12}}, title: {display: true, text: '', color: '#6B7392', font: {size: 12, weight: 600}}}}},
+    plugins: [{id: 'wwBreak', afterDatasetsDraw(ch) { const i = view.indexOf(BREAK); if (i < 0) return; const {ctx, scales: {x, y}} = ch, px = x.getPixelForValue(i); ctx.save(); ctx.strokeStyle = '#B8A06A'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(px, y.top); ctx.lineTo(px, y.bottom); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#7a6528'; ctx.font = '600 10.5px Inter,sans-serif'; ctx.fillText('đổi phạm vi đếm?', px + 4, y.top + 12); ctx.restore(); }}]});
+  function draw() {
+    const yoy = S.mode === 'yoy', start = S.range === '2y' ? new Date(utc(WK[WK.length - 1]) - 730 * DAY).toISOString().slice(0, 10) : WK[0];
+    const i0 = WK.findIndex(d => d >= start); view = WK.slice(i0);
+    chart.data.labels = view.map(d => `${d.slice(5, 7)}/${d.slice(2, 4)}`);
+    SER.forEach((s, k) => { const src = yoy ? Y[s.id] : D[s.id]; const ds = chart.data.datasets[k]; ds.data = src.slice(i0).map(p => p ? p[1] : null); ds.hidden = S.off.has(s.id); });
+    const y = chart.options.scales.y; y.title.text = yoy ? 'So cùng kỳ năm trước (%)' : 'Số giàn hoạt động'; y.beginAtZero = false; y.ticks.callback = v => yoy ? nf(v, 0) + '%' : nf(v);
+    chart.update();
+    const last = WK[WK.length - 1], lj = D.JACKUP[WK.length - 1], lf = D.FLOATER[WK.length - 1];
+    sub.textContent = yoy ? 'toàn cầu, Westwood · so với cùng tuần năm trước · tuần nguồn không công bố để trống' : `toàn cầu, Westwood · đếm theo tuần (thứ Hai) · tuần gần nhất ${wlab(last)}: jack-up ${nf(lj?.[1])}, floating ${nf(lf?.[1])}`;
+    lg.innerHTML = ''; SER.forEach(s => { const b = el('button', S.off.has(s.id) ? 'off' : '', `<i style="background:${s.color}"></i>${esc(s.label)}`); b.type = 'button'; b.addEventListener('click', () => { S.off.has(s.id) ? S.off.delete(s.id) : S.off.add(s.id); draw(); }); lg.append(b); });
+    note.textContent = 'Toàn cầu, không tách khu vực (số theo khu vực Westwood chỉ đăng dạng ảnh). Floating gộp semi và drillship, nguồn không tách. Các tuần nguồn không công bố (gồm cả tuần lễ cuối năm) để trống.';
+  }
+  draw();
+}
+
+/* ---------- 06 Cung giàn theo trạng thái (Westwood) ---------- */
+function supplyCard(card) {
+  const S = {rt: 'JACKUP'}, ctl = el('div', 'pg-cc'), sub = el('div', 'chart-sub'), box = el('div', 'ct-canvas'); box.style.cssText = 'position:relative;height:300px'; box.innerHTML = '<canvas id="wwSupply" role="img" aria-label="Số giàn khoan ngoài khơi theo trạng thái: committed, marketed available, cold-stacked"></canvas>';
+  const lg = el('div', 'pg-leg'), note = el('div', 'pg-note');
+  ctl.append(seg([['JACKUP', 'Jack-up'], ['SEMISUBMERSIBLE', 'Semi-sub'], ['DRILLSHIP', 'Drillship']], S.rt, v => { S.rt = v; draw(); }));
+  card.append(sub, ctl, box, lg, note, Object.assign(el('div', 'pw-src'), {innerHTML: 'Nguồn: ' + WW_SRC}));
+  const months = [...new Set(W.series.filter(s => s.metric === 'committed_rigs' || s.metric === 'marketed_available_rigs').flatMap(s => s.points.map(p => p[0].slice(0, 7))))].sort();
+  const K = [
+    {id: 'committed_rigs', label: 'Committed (có hợp đồng)', color: '#2E2A7A'},
+    {id: 'committed_rigs_monthly_average', label: 'Committed, bình quân tháng (04/2023–04/2024, nguồn đổi cách ghi)', color: '#8576D0'},
+    {id: 'marketed_available_rigs', label: 'Marketed available (đang chào thuê)', color: '#C9A64A'},
+    {id: 'cold_stacked_rigs', label: 'Cold-stacked (cất kho)', color: '#C8CCD6'},
+  ];
+  let cur = {};
+  const chart = new Chart($('canvas', card), {type: 'bar', data: {labels: months.map(m => `${m.slice(5)}/${m.slice(2, 4)}`), datasets: K.map(k => ({label: k.label, data: [], backgroundColor: k.color, stack: 's', borderWidth: 0, categoryPercentage: .86, barPercentage: .95}))},
+    options: {responsive: true, maintainAspectRatio: false, interaction: {mode: 'index', intersect: false}, animation: false, plugins: {legend: {display: false}, tooltip: {filter: i => i.parsed.y != null, callbacks: {
+      title: items => { const m = months[items[0].dataIndex]; return `Tháng ${m.slice(5)}/${m.slice(0, 4)}`; },
+      label: c => ` ${K[c.datasetIndex].label}: ${nf(c.parsed.y)} giàn`,
+      footer: items => { const m = months[items[0].dataIndex], out = [], mu = cur.mu[m], tu = cur.tu[m];
+        if (mu) out.push(`Marketed committed utilisation ${nf(mu.v)}%` + (tu ? ` · total ${nf(tu.v)}%` : ''));
+        K.forEach(k => { if (k.id !== 'committed_rigs_monthly_average' && cur[k.id][m] == null && !(k.id === 'committed_rigs' && cur.committed_rigs_monthly_average[m])) out.push(`${k.label.split(' (')[0]}: nguồn không nêu số`); });
+        if (K.some(k => cur[k.id][m]?.f === 'N')) out.push('Cần rà soát: số trong bài Westwood lệch nhau');
+        return out; }}}},
+      scales: {x: {stacked: true, grid: {display: false}, ticks: {color: '#6B7392', font: {size: 11.5}, maxRotation: 0, autoSkip: true, maxTicksLimit: 10}}, y: {stacked: true, beginAtZero: true, grid: {color: '#EEF0F6'}, ticks: {color: '#6B7392', font: {size: 12}}, title: {display: true, text: 'Số giàn', color: '#6B7392', font: {size: 12, weight: 600}}}}}});
+  function draw() {
+    cur = Object.fromEntries(K.map(k => [k.id, wMon(k.id, S.rt)])); cur.mu = wMon('marketed_committed_utilisation', S.rt); cur.tu = wMon('total_fleet_utilisation', S.rt);
+    K.forEach((k, i) => { chart.data.datasets[i].data = months.map(m => cur[k.id][m]?.v ?? null); });
+    chart.update();
+    const shown = K.filter(k => months.some(m => cur[k.id][m]));
+    lg.innerHTML = shown.map(k => `<span><i style="background:${k.color}"></i>${esc(k.label)}</span>`).join('');
+    const last = [...months].reverse().find(m => cur.committed_rigs[m]); const L = k => cur[k][last]?.v;
+    sub.textContent = last ? `toàn cầu, Westwood · cuối tháng · ${last.slice(5)}/${last.slice(0, 4)}: ${nf(L('committed_rigs'))} committed, ${nf(L('marketed_available_rigs'))} đang chào thuê, ${nf(L('cold_stacked_rigs'))} cất kho` : 'toàn cầu, Westwood · cuối tháng';
+    note.textContent = 'Giữ tên gọi "committed" của Westwood. Tháng thiếu một phần là do bài Westwood không nêu số hoặc câu văn mơ hồ, không phải bằng 0. Số của tháng nằm trong bản công bố tháng sau.';
+  }
+  draw();
+}
+
 function mount(host) {
   if (!host || $('#pvd-gantt')) return;
   style();
   const g = mkCard('pvd-gantt', 'Lịch hợp đồng giàn khoan PVD', true), c = mkCard('pvd-cover', 'Tỷ lệ công suất đã có hợp đồng', true), p = mkCard('pvd-price', 'Giá thuê giàn khoan', false), u = mkCard('pvd-util', 'Hiệu suất sử dụng giàn khoan', false);
   host.append(g, c, p, u);
+  const ww = W ? [mkCard('ww-weekly', 'Giàn ngoài khơi hoạt động hằng tuần', false), mkCard('ww-supply', 'Giàn ngoài khơi theo trạng thái', false)] : [];
+  host.append(...ww);
   gantt(g);
-  if (window.Chart) { coverageCard(c); priceCard(p); utilCard(u); }
+  if (window.Chart) { coverageCard(c); priceCard(p); utilCard(u); if (ww.length) { weeklyCard(ww[0]); supplyCard(ww[1]); } }
 }
 window.PvdRigs = {mount};
 })();
