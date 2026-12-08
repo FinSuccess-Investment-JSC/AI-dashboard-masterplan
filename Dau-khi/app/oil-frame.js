@@ -347,21 +347,27 @@ const PICT = [
     ]},
   // 04/12/2026 (người dùng): làm lại cả sub-tab thành Vietnam Refinery Intelligence — thẻ do app/oil-refinery.js dựng (vùng chờ #rf-stage),
   // các thẻ cũ (dau-khi-18 "70% nhu cầu", dau-khi-20/singapore-crack, #chImpCrude, #of-ops-bsr) không xóa, vào details.of-rest ẩn như quy ước.
-  {k: 'refining', t: 'Lọc dầu', goal: 'Vietnam Refinery Intelligence: nguyên liệu → công suất và vận hành → crack spread → hiệu quả BSR → mở rộng công suất.',
+  {k: 'refining', t: 'Lọc dầu', goal: 'Vietnam Refinery Intelligence: nguyên liệu → công suất và vận hành → sản phẩm → crack spread → hiệu quả BSR.',
     kpis: [], rf: true,
     asof: {sd: ['singapore_cracks', 'diesel', 'gasoline', 'distillate_stock'], cus: ['imp_crude']},
-    // 07/12/2026 (người dùng): Lọc dầu và Phân phối theo bố cục Đầu vào – Sản xuất – Đầu ra như Khí & LNG (bỏ khâu thứ tư 'Hiệu quả BSR': gộp vào Đầu ra).
-    flow: [['in', 'Đầu vào', 'Dầu thô nhập khẩu, Brent – Dubai'], ['prod', 'Sản xuất', 'Công suất, vận hành và lịch bảo dưỡng hai nhà máy'], ['out', 'Đầu ra', 'Crack spread, tồn kho sản phẩm, biên gộp BSR']],
+    // 07/12/2026 (người dùng): bố cục Đầu vào – Sản xuất – Đầu ra. 08/12/2026 (prompt nâng cấp mục SUB-TAB 04): tách 5 khâu
+    // Nguyên liệu → Công suất & vận hành → Sản phẩm → Crack spread → Hiệu quả BSR; thêm sản lượng xăng dầu sản xuất trong nước (Cục Thống kê).
+    flow: [['in', 'Nguyên liệu', 'Dầu thô nhập khẩu, Brent – Dubai'], ['ops', 'Công suất & vận hành', 'Công suất, sản lượng, lịch bảo dưỡng hai nhà máy'],
+      ['prod', 'Sản phẩm', 'Sản lượng xăng dầu trong nước, tồn kho sản phẩm'], ['crack', 'Crack spread', 'Chênh lệch giá sản phẩm và dầu thô'],
+      ['bsr', 'Hiệu quả BSR', 'Doanh thu theo sản phẩm, biên gộp, tồn kho']],
     items: [
       {stage: 'in'},
       {q: 'Nhập khẩu dầu thô cho lọc dầu đang tăng hay giảm?', id: 'crudeimp', main: ['#chRfImport']},
       {q: 'Giá dầu chuẩn Brent và Dubai chênh nhau bao nhiêu?', id: 'brentdubai', main: ['#chRfBrentDubai']},
-      {stage: 'prod'},
+      {stage: 'ops'},
       {q: 'Hai nhà máy đang vận hành ở mức nào so với công suất thiết kế?', id: 'assets', main: ['#rf-assets']},
       {q: 'Khi nào các nhà máy dừng để bảo dưỡng?', id: 'outage', main: ['#rf-outage']},
-      {stage: 'out'},
-      {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['#chRfCrack']},
+      {stage: 'prod'},
+      {q: 'Sản lượng xăng dầu sản xuất trong nước đang tăng hay giảm?', id: 'vnoutput', main: ['#chRfVnOutput']},
       {q: 'Tồn kho sản phẩm đang thắt chặt hay dư?', id: 'stock', main: ['#chRfStock']},
+      {stage: 'crack'},
+      {q: 'Crack spread đang nới rộng hay thu hẹp?', id: 'crack', main: ['#chRfCrack']},
+      {stage: 'bsr'},
       {q: 'Sản phẩm nào đóng góp doanh thu và biên gộp lớn nhất?', id: 'product', main: ['#chRfProduct']},
       {q: 'Crack thị trường chuyển thành biên lợi nhuận BSR ra sao?', id: 'margin', main: ['#chRfMargin']},
       {q: 'BSR đang giữ bao nhiêu ngày tồn kho?', id: 'invbsr', main: ['#chRfInvBsr']},

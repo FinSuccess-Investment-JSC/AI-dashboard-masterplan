@@ -1,0 +1,186 @@
+{
+ "dataset": "bsr_product_segments",
+ "last_updated": "2026-12-08",
+ "unit": "tỷ đồng",
+ "metric_definition": "Doanh thu và giá vốn theo sản phẩm trong thuyết minh BCTC hợp nhất BSR (năm, 6 tháng); lãi gộp = doanh thu − giá vốn cùng dòng sản phẩm (tự tính)",
+ "calculation_method": "Tỷ trọng tính trên tổng doanh thu bán hàng trước giảm trừ của cùng kỳ. Jet A1 gồm Kerosene/Jet A1; Mogas 92 không gồm E5. Các kỳ có độ dài khác nhau (năm, 6 tháng), không cộng trừ để suy ra quý.",
+ "geographic_coverage": "BSR hợp nhất",
+ "source": "BCTC hợp nhất BSR (thuyết minh doanh thu, giá vốn), tra qua Cơ sở dữ liệu thông tin của Wi",
+ "source_url": "https://bsr.com.vn/bao-cao-tai-chinh",
+ "data_status": "thực hiện (báo cáo tài chính)",
+ "note": "Từ BCTC 2023 trở đi chưa tìm thấy bảng doanh thu, giá vốn theo sản phẩm trong cơ sở dữ liệu đã tra; 9T2026 lấy theo báo chí trích BCTC (refinery_product_profitability).",
+ "periods": [
+  {
+   "period": "2021",
+   "label": "Năm 2021",
+   "frequency": "annual",
+   "total_gross_revenue": 101114.08,
+   "doc": "BCTC hợp nhất kiểm toán năm 2022 (cột năm trước)",
+   "source_url_revenue": "https://mcp.widata.vn/nguon/Ab2zet3oASZos7UGktZsc7c",
+   "source_url_cogs": "https://mcp.widata.vn/nguon/Ab6zet3oASfaxtEnHhiWxmQ",
+   "products": {
+    "diesel": {
+     "revenue": 34105.57,
+     "cogs": 34504.08
+    },
+    "ron95": {
+     "revenue": 33412.81,
+     "cogs": 30479.66
+    },
+    "ron92": {
+     "revenue": 14847.35,
+     "cogs": 13341.88
+    },
+    "jet": {
+     "revenue": 3000.55,
+     "cogs": 2969.56
+    },
+    "lpg": {
+     "revenue": 7942.51,
+     "cogs": 5919.12
+    },
+    "pp": {
+     "revenue": 5251.83,
+     "cogs": 4239.99
+    },
+    "fo": {
+     "revenue": 1768.42,
+     "cogs": 1206.46
+    },
+    "e5": {
+     "revenue": 542.72,
+     "cogs": 488.36
+    }
+   }
+  },
+  {
+   "period": "6T2022",
+   "label": "6 tháng 2022",
+   "frequency": "cumulative-6m",
+   "total_gross_revenue": 87174.22,
+   "doc": "BCTC hợp nhất soát xét 6 tháng 2023 (cột kỳ trước)",
+   "source_url_revenue": "https://mcp.widata.vn/nguon/AfnLtQH2xwIl7jHF7wf_M5WR",
+   "source_url_cogs": "https://mcp.widata.vn/nguon/AfrLtQH2xwIlIf9Xnnn4Wmxr",
+   "products": {
+    "diesel": {
+     "revenue": 32049.17,
+     "cogs": 26944.55
+    },
+    "ron95": {
+     "revenue": 26574.32,
+     "cogs": 22243.26
+    },
+    "ron92": {
+     "revenue": 13979.27,
+     "cogs": 11569.72
+    },
+    "jet": {
+     "revenue": 4717.2,
+     "cogs": 3987.78
+    },
+    "lpg": {
+     "revenue": 5456.5,
+     "cogs": 4608.35
+    },
+    "pp": {
+     "revenue": 2575.34,
+     "cogs": 2811.3
+    },
+    "fo": {
+     "revenue": 1368.36,
+     "cogs": 904.23
+    },
+    "e5": {
+     "revenue": 360.61,
+     "cogs": 297.4
+    }
+   }
+  },
+  {
+   "period": "2022",
+   "label": "Năm 2022",
+   "frequency": "annual",
+   "total_gross_revenue": 167126.46,
+   "doc": "BCTC hợp nhất kiểm toán năm 2022",
+   "source_url_revenue": "https://mcp.widata.vn/nguon/Ab2zet3oASZos7UGktZsc7c",
+   "source_url_cogs": "https://mcp.widata.vn/nguon/Ab6zet3oASfaxtEnHhiWxmQ",
+   "products": {
+    "diesel": {
+     "revenue": 66717.25,
+     "cogs": 57327.9
+    },
+    "ron95": {
+     "revenue": 47523.2,
+     "cogs": 44279.42
+    },
+    "ron92": {
+     "revenue": 24088.28,
+     "cogs": 22482.59
+    },
+    "jet": {
+     "revenue": 10854.8,
+     "cogs": 9281.05
+    },
+    "lpg": {
+     "revenue": 9292.54,
+     "cogs": 8641.68
+    },
+    "pp": {
+     "revenue": 4360.46,
+     "cogs": 5398.22
+    },
+    "fo": {
+     "revenue": 2419.15,
+     "cogs": 1754.52
+    },
+    "e5": {
+     "revenue": 670.36,
+     "cogs": 628.44
+    }
+   }
+  },
+  {
+   "period": "6T2023",
+   "label": "6 tháng 2023",
+   "frequency": "cumulative-6m",
+   "total_gross_revenue": 67734.92,
+   "doc": "BCTC hợp nhất soát xét 6 tháng 2023",
+   "source_url_revenue": "https://mcp.widata.vn/nguon/AfnLtQH2xwIl7jHF7wf_M5WR",
+   "source_url_cogs": "https://mcp.widata.vn/nguon/AfrLtQH2xwIlIf9Xnnn4Wmxr",
+   "products": {
+    "diesel": {
+     "revenue": 26148.45,
+     "cogs": 23965.41
+    },
+    "ron95": {
+     "revenue": 18437.08,
+     "cogs": 17936.28
+    },
+    "ron92": {
+     "revenue": 10491.2,
+     "cogs": 10321.87
+    },
+    "jet": {
+     "revenue": 5135.21,
+     "cogs": 4361.41
+    },
+    "lpg": {
+     "revenue": 3874.33,
+     "cogs": 3871.86
+    },
+    "pp": {
+     "revenue": 1979.34,
+     "cogs": 2549.74
+    },
+    "fo": {
+     "revenue": 802.43,
+     "cogs": 748.74
+    },
+    "e5": {
+     "revenue": 270.89,
+     "cogs": 268.65
+    }
+   }
+  }
+ ]
+}
