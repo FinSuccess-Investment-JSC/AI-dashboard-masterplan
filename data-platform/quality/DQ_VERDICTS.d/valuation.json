@@ -5,9 +5,8 @@
     "file": "data/valuation-history.json",
     "series_prefix": "data/valuation-history.json#$.tickers.MFS."
    },
-   "verdict": "CONFIRMED",
-   "reason": "MFS weekly P/E, P/B end 2026-07 (and null before the 2019-04 listing); the VNDirect ratio stopped after MFS had no fresh statements (see telecom-financials MFS).",
-   "next_action": "See telecom-financials MFS action; if no BCTC source, hide MFS valuation after 2026-07. Page Vien-thong/index.html (03 Dinh gia).",
+   "verdict": "EXPECTED",
+   "reason": "WiData fs_nonfin MFS 2024-2026 (queried 2026-12-09): only annual rows (quarter=0, audited, consolidation_id=1); VNDirect has no quarterly after 2019Q1. MFS is an annual-only discloser, so quarterly series and quarterly-TTM ratios cannot be newer. Display note suggested: 'MFS chỉ công bố BCTC năm'.",
    "by": "triage-agent finance",
    "at": "2026-12-09"
   },

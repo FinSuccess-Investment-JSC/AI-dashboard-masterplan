@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-08T23:30:26+00:00",
-  "git_commit": "48ead774d0a1d579d730d11be7c428f4f08de951",
+  "run_at": "2026-12-08T23:32:52+00:00",
+  "git_commit": "25651d70020bc54f9e9cdb692928c0aab1211a8c",
   "as_of_date": "2026-12-08",
   "files": {
     "total_in_data": 1774,
@@ -40,10 +40,10 @@
     "total": 24689,
     "by_severity": {
       "P0": 0,
-      "P1": 246,
+      "P1": 204,
       "P2": 1648,
-      "P3": 3099,
-      "INFO": 19696
+      "P3": 3093,
+      "INFO": 19744
     },
     "by_check": {
       "INFO/all_null": 2330,
@@ -51,17 +51,17 @@
       "INFO/duplicate_period_conflict": 1,
       "INFO/duplicate_period_same_value": 1,
       "INFO/missing_metadata": 23,
-      "INFO/missing_periods_gt20pct": 2610,
+      "INFO/missing_periods_gt20pct": 2614,
       "INFO/missing_unit": 51,
       "INFO/mixed_granularity_dropped": 888,
       "INFO/non_numeric_value": 2,
       "INFO/numeric_as_string": 2,
       "INFO/out_of_order_periods": 42,
-      "INFO/outlier_signal": 4632,
+      "INFO/outlier_signal": 4638,
       "INFO/small_gaps": 2123,
-      "INFO/stale": 6804,
-      "P1/missing_periods_gt20pct": 70,
-      "P1/stale": 176,
+      "INFO/stale": 6842,
+      "P1/missing_periods_gt20pct": 66,
+      "P1/stale": 138,
       "P2/missing_metadata": 39,
       "P2/out_of_order_periods": 40,
       "P2/small_gaps": 1569,
@@ -72,7 +72,7 @@
       "P3/missing_unit": 80,
       "P3/mixed_granularity_dropped": 7,
       "P3/numeric_as_string": 5,
-      "P3/outlier_signal": 2407,
+      "P3/outlier_signal": 2401,
       "P3/stale": 177
     }
   },
@@ -266,7 +266,7 @@
       "median_coverage": 1.0,
       "stale": 78,
       "P0": 0,
-      "P1": 32,
+      "P1": 0,
       "P2": 0,
       "P3": 0
     },
@@ -398,9 +398,9 @@
       "median_coverage": 0.9527,
       "stale": 12,
       "P0": 0,
-      "P1": 6,
+      "P1": 0,
       "P2": 45,
-      "P3": 121
+      "P3": 117
     },
     "dairy": {
       "page": "Sua",
@@ -420,9 +420,9 @@
       "median_coverage": 0.9893,
       "stale": 8,
       "P0": 0,
-      "P1": 4,
+      "P1": 0,
       "P2": 0,
-      "P3": 2
+      "P3": 0
     },
     "electricity": {
       "page": "Dien",

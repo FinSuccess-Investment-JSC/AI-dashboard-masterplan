@@ -1,12 +1,12 @@
 # Data Quality Report
 
-Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
+Run 2026-12-08T23:32:52+00:00 | commit `25651d7002` | as-of date 2026-12-08
 
 ## Totals
 - Files in data/: 1774 (raw bronze, inventory only: 718). Scanned JSON/JS/CSV: 888 (+107 .js twins of .json skipped), parsed: 870, file-level unrecognised/unparsed: 565, path-level unrecognised: 776
 - Series profiled: 38033 (skipped as too short/unparseable: 3022); frequency mix: quarterly 15108, monthly 8007, annual 7158, daily 3725, irregular 2372, weekly 1663
 - Median coverage (series with an expectation): 1.0; stale series: 7157
-- Issues: P0 0, P1 246, P2 1648, P3 3099, INFO (triaged) 19696
+- Issues: P0 0, P1 204, P2 1648, P3 3093, INFO (triaged) 19744
 
 ## Issues by check
 - INFO `all_null`: 2330
@@ -14,17 +14,17 @@ Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 - INFO `duplicate_period_conflict`: 1
 - INFO `duplicate_period_same_value`: 1
 - INFO `missing_metadata`: 23
-- INFO `missing_periods_gt20pct`: 2610
+- INFO `missing_periods_gt20pct`: 2614
 - INFO `missing_unit`: 51
 - INFO `mixed_granularity_dropped`: 888
 - INFO `non_numeric_value`: 2
 - INFO `numeric_as_string`: 2
 - INFO `out_of_order_periods`: 42
-- INFO `outlier_signal`: 4632
+- INFO `outlier_signal`: 4638
 - INFO `small_gaps`: 2123
-- INFO `stale`: 6804
-- P1 `missing_periods_gt20pct`: 70
-- P1 `stale`: 176
+- INFO `stale`: 6842
+- P1 `missing_periods_gt20pct`: 66
+- P1 `stale`: 138
 - P2 `missing_metadata`: 39
 - P2 `out_of_order_periods`: 40
 - P2 `small_gaps`: 1569
@@ -35,7 +35,7 @@ Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 - P3 `missing_unit`: 80
 - P3 `mixed_granularity_dropped`: 7
 - P3 `numeric_as_string`: 5
-- P3 `outlier_signal`: 2407
+- P3 `outlier_signal`: 2401
 - P3 `stale`: 177
 
 ## Coverage by sector (top 40 by series count)
@@ -57,7 +57,7 @@ Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 | kcn | Bat-dong-san-KCN | 12 | 864 | 1.0 | 72 | 0 | 12 | 18 |
 | re | Bat-dong-san | 1 | 863 | 1.0 | 18 | 0 | 0 | 0 |
 | textile | Det-may | 11 | 791 | 1.0 | 27 | 0 | 2 | 13 |
-| telecom | Vien-thong | 6 | 790 | 1.0 | 78 | 0 | 32 | 0 |
+| telecom | Vien-thong | 6 | 790 | 1.0 | 78 | 0 | 0 | 0 |
 | plastic | Nhua | 4 | 760 | 1.0 | 26 | 0 | 0 | 0 |
 | pharma | Duoc | 12 | 749 | 1.0 | 6 | 0 | 0 | 35 |
 | electricity-consumption |  | 2 | 734 | 0.8333 | 87 | 0 | 0 | 0 |
@@ -69,9 +69,9 @@ Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 | seafood | Ca-tra | 3 | 530 | 1.0 | 18 | 0 | 0 | 14 |
 | ship |  | 1 | 491 | 1.0 | 8 | 0 | 0 | 0 |
 | offshore-rigs |  | 5 | 448 | 0.898 | 35 | 0 | 0 | 0 |
-| valuation-daily |  | 21 | 436 | 0.9527 | 12 | 0 | 6 | 45 |
+| valuation-daily |  | 21 | 436 | 0.9527 | 12 | 0 | 0 | 45 |
 | dairy | Sua | 9 | 395 | 1.0 | 32 | 0 | 0 | 61 |
-| valuation |  | 1 | 366 | 0.9893 | 8 | 0 | 4 | 0 |
+| valuation |  | 1 | 366 | 0.9893 | 8 | 0 | 0 | 0 |
 | electricity | Dien | 1 | 353 | 0.7826 | 147 | 0 | 0 | 0 |
 | sugar | Sugar | 3 | 347 | 1.0 | 9 | 0 | 0 | 14 |
 | realestate | Bat-dong-san | 7 | 336 | 1.0 | 20 | 0 | 0 | 10 |
@@ -100,10 +100,6 @@ Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 - `data/electricity-consumption.js` median coverage 0.78 over 199 series
 
 ## Top issues
-- P1 `data/valuation-daily/telecom.json#$.tickers.MFS.pe` missing_periods_gt20pct: 1137/1880 expected periods missing (60%); longest gap 183
-- P1 `data/valuation-daily/telecom.json#$.tickers.MFS.pb` missing_periods_gt20pct: 766/1880 expected periods missing (41%); longest gap 182
-- P1 `data/valuation-history.json#$.tickers.MFS.c1` missing_periods_gt20pct: 212/377 expected periods missing (56%); longest gap 36
-- P1 `data/valuation-history.json#$.tickers.MFS.c2` missing_periods_gt20pct: 138/377 expected periods missing (37%); longest gap 36
 - P1 `data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_crude` missing_periods_gt20pct: 38/95 expected periods missing (40%); longest gap 38
 - P1 `data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_crude_q` missing_periods_gt20pct: 38/95 expected periods missing (40%); longest gap 38
 - P1 `data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_fuel` missing_periods_gt20pct: 38/95 expected periods missing (40%); longest gap 38
@@ -115,6 +111,10 @@ Run 2026-12-08T23:30:26+00:00 | commit `48ead774d0` | as-of date 2026-12-08
 - P1 `data/port-public-data.json#$.blocks.fbx.changes.FBX13` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
 - P1 `data/port-public-data.json#$.blocks.fbx.days.FBX` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
 - P1 `data/port-public-data.json#$.blocks.fbx.days.FBX01` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX03` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX11` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX13` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/shipping-public-data.json#$.blocks.fbx.changes.FBX` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
 
 ## Unrecognised / unparsed
 - skipped_mixed_granularity: 768 (see UNRECOGNISED.csv)

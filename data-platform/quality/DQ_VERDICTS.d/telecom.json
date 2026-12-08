@@ -5,9 +5,8 @@
     "file": "data/telecom-financials.json",
     "series_prefix": "data/telecom-financials.json#$.data.MFS."
    },
-   "verdict": "CONFIRMED",
-   "reason": "MFS has no quarterly statements in VNDirect after 2019Q1 (verified: financial_statements returns only 2019-03-31 and 2016-09-30; stock listed UPCoM since 2019-04-16). All MFS P&L/BS quarters 2019Q2-2026Q3 are null; annual CF exists in cf_annual (2018-2025).",
-   "next_action": "Source MFS quarterly BCTC from WiData stock financials or company IR and add to telecom-financials, or mark MFS annual-only/hide in quarterly charts. Page Vien-thong/index.html (industry financials).",
+   "verdict": "EXPECTED",
+   "reason": "WiData fs_nonfin MFS 2024-2026 (queried 2026-12-09): only annual rows (quarter=0, audited, consolidation_id=1); VNDirect has no quarterly after 2019Q1. MFS is an annual-only discloser, so quarterly series and quarterly-TTM ratios cannot be newer. Display note suggested: 'MFS chỉ công bố BCTC năm'.",
    "by": "triage-agent finance",
    "at": "2026-12-09"
   },
