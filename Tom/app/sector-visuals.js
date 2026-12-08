@@ -164,7 +164,7 @@
     requestAnimationFrame(loop);
   }
 
-  function run() { ticker(); kpiSparks(); heatmap(); flow(); }
+  function run() { ticker(); kpiSparks(); flow(); } // 08/12/2026: ngành Tôm bỏ heatmap tăng trưởng YoY khỏi Bức tranh ngành (heatmap() giữ lại, không gọi)
   SectorBoot.add(400, run); // sector-boot.js
-  document.addEventListener('click', e => { if (e.target.closest('.majortabbtn, .tabbtn')) setTimeout(() => { kpiSparks(); heatmap(); flow(); }, 350); });
+  document.addEventListener('click', e => { if (e.target.closest('.majortabbtn, .tabbtn')) setTimeout(() => { kpiSparks(); flow(); }, 350); });
 })();
