@@ -1,0 +1,411 @@
+{
+ "note": "PDF không commit. Tải từ cafef (bản sao công bố của PLC). Số đọc từ trang ảnh (render) hoặc lớp chữ; mọi bảng thuyết minh đã kiểm tổng dòng = dòng Tổng cộng tới từng đồng.",
+ "downloaded": "2026-12-08",
+ "files": [
+  {
+   "report": "2018CN_KT",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2018/PLC_18CN_BCTC_HNKT.pdf",
+   "sha256": "fe539b4b7335866c47dc85963b21debf0185a0c0c463379d48518d3569a419a5",
+   "bytes": 4220841,
+   "pages": 47,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2019CN_KT",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2019/PLC_19CN_BCTC_HNKT.pdf",
+   "sha256": "5f12006d1896ee570ef602f896dd9d7c04275109ee59276d8c3bb3f24de6a3a4",
+   "bytes": 7207231,
+   "pages": 51,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2019Q1",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2019/PLC_19Q1_BCTC_HN.pdf",
+   "sha256": "755d497d10d8dfb92186c017daf5058ff51663afa0df7f2d7d01eeffb0d847c9",
+   "bytes": 2169894,
+   "pages": 31,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2019Q2",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2019/PLC_19Q2_BCTC_HN.pdf",
+   "sha256": "45600c89a43ef1ead52249e4e1a7e2721e090300d3834d37183c5e267809696d",
+   "bytes": 6422505,
+   "pages": 29,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2019Q2_SX",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2019/PLC_19Q2_BCTC_HNSX.pdf",
+   "sha256": "9e61656a81859e8e4ea947671fcf736e0d476d707754f20ac83d12ccd845cfa7",
+   "bytes": 1206980,
+   "pages": 49,
+   "text_layer": "ocr_layer",
+   "used_for_observations": false
+  },
+  {
+   "report": "2019Q3",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2019/PLC_19Q3_BCTC_HN.pdf",
+   "sha256": "0ce9b45b31c0ee93fd6e80d9abdd8097931bc6df3364804d53e176ca71891895",
+   "bytes": 6455868,
+   "pages": 29,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2019Q4",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2019/PLC_19Q4_BCTC_HN.pdf",
+   "sha256": "cd08099f61af6cb13a17dcc9741a1d7d4e078ae537aa28222870050e7d4816dc",
+   "bytes": 3977783,
+   "pages": 28,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2020CN_KT",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PLC_20CN_BCTC_HNKT.pdf",
+   "sha256": "c0116558d9651c4b13f6f0705599afcb3147373c26b6ca4d4a353dd8286d2372",
+   "bytes": 7944472,
+   "pages": 50,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2020Q1",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PLC_20Q1_BCTC_HN.pdf",
+   "sha256": "0c882135da96fe765f2c5bb444a88a47a410d325378d792c2eb43bdd0fd41801",
+   "bytes": 6696497,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2020Q2",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PLC_20Q2_BCTC_HN.pdf",
+   "sha256": "292c764e75bcca4a840b2cb8290d4db42f1dcb2384ee42202bf9f8d6dc7a2d95",
+   "bytes": 447827,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2020Q2_SX",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PLC_20Q2_BCTC_HNSX.pdf",
+   "sha256": "87fb854576ba170b736c92a6d150085265fbb00591af7e96c75d3fcd3b1983c3",
+   "bytes": 7797199,
+   "pages": 49,
+   "text_layer": "ocr_layer",
+   "used_for_observations": false
+  },
+  {
+   "report": "2020Q3",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PLC_20Q3_BCTC_HN.pdf",
+   "sha256": "85e29d2be1f8ea6522289da46445261558dd7cf59f19b6bdf594301d9bfa525a",
+   "bytes": 4051412,
+   "pages": 28,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2020Q4",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PLC_20Q4_BCTC_HN.pdf",
+   "sha256": "026573350da05c4e947c05c54cfd40fd7ce56e84e266f7d5843eea7b5b7a9def",
+   "bytes": 6178277,
+   "pages": 28,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2021CN_KT",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2021/PLC_21CN_BCTC_HNKT.pdf",
+   "sha256": "1e685f7935753a83fbfaca56f7ef80440e04843a47244f4e2bcd96600a03a2a1",
+   "bytes": 6076569,
+   "pages": 49,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2021Q1",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2021/PLC_21Q1_BCTC_HN.pdf",
+   "sha256": "9c48f10d701814f386125349420977025a62768d901982dd5128d4641cf8275d",
+   "bytes": 2262768,
+   "pages": 28,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2021Q2",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2021/PLC_21Q2_BCTC_HN.pdf",
+   "sha256": "8a8de9f2dff8c3170880940d630508e1a47f5a949bf857898ec0e35e1403f5b8",
+   "bytes": 3961980,
+   "pages": 29,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2021Q2_SX",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2021/PLC_21Q2_BCTC_HNSX.pdf",
+   "sha256": "453e19b3a9eb2d6ca7e60d4af674e9231e47e4003f20982e6fe7c52db0ef0422",
+   "bytes": 7274204,
+   "pages": 49,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2021Q3",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2021/PLC_21Q3_BCTC_HN.pdf",
+   "sha256": "405f9723649112643aecb7cf1aa14595e43137ca7c04c2dc571b94f9adeb3ef5",
+   "bytes": 447194,
+   "pages": 29,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2021Q4",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2021/PLC_21Q4_BCTC_HN.pdf",
+   "sha256": "d66e3445fa47391a50710c703194d84ed1a74e4fbf6d5651cbefecdfba87ad99",
+   "bytes": 6407807,
+   "pages": 29,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2022CN_KT",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0004943153732081068tng-cng-ty-ha-du-petrolimex-ctcp30032023-143355.pdf",
+   "sha256": "0aac46b4e42daf0c81b50c14364cd2263e2ebdf36f0d6503e2b9e28cc8305537",
+   "bytes": 6674246,
+   "pages": 49,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2022Q1",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/2022/PLC_22Q1_BCTC_HN.pdf",
+   "sha256": "54ac781e0b4ef2c3e6e7c889881e9725b056ef0dcc570898e9c88feb7845080d",
+   "bytes": 463907,
+   "pages": 29,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2022Q2",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/2022/PLC_22Q2_BCTC_HN.pdf",
+   "sha256": "d418a84cae4af7e10dee4be5a7b19dd8ec32da52a39e963e3dd3b8322f866f7a",
+   "bytes": 432396,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2022Q2_SX",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_22Q2_BCTC_HNSX_2022-101256.pdf",
+   "sha256": "129791d939567f84ba9b560599a57a1b721a00501b7e1a1413b83689dfafbc1e",
+   "bytes": 6895201,
+   "pages": 49,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2022Q3",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_22Q3_BCTC_HN.pdf",
+   "sha256": "1fc5500284559e78004910a5f611f8834bb75e3626dff15241f86a968043b9b0",
+   "bytes": 435615,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2022Q4",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/tng-cng-ty-ha-du-petrolimex-ctcp30012023-175622.pdf",
+   "sha256": "8a9ba4ae16813d3d61c9e7b4203d6887af9e1bb1c36ebe0fdda2f10f7d068ee3",
+   "bytes": 6851796,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2023CN_KT",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0004117259552042161tng-cng-ty-ha-du-petrolimex-ctcp27032024-000000.pdf",
+   "sha256": "176f24b4a82a02251cf5fbbd14f2c9711c21af66c15bcedbfc4fa6c1ca28a8fc",
+   "bytes": 6940572,
+   "pages": 49,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2023Q1",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00033366287691547207tng-cng-ty-ha-du-petrolimex-ctcp27042023-100227.pdf",
+   "sha256": "2538d20a74df2c18204c5f427536bc21be4f6f04e3728016c7e64d335b4584d9",
+   "bytes": 434911,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2023Q2",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/0001977261492832427tng-cng-ty-ha-du-petrolimex-ctcp28072023-142251.pdf",
+   "sha256": "2335a6f2dc19f6f9d352d317de31695476e54e726dafca477b8fb46312f7ae70",
+   "bytes": 1229813,
+   "pages": 28,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2023Q2_SX",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00017918932278793871tng-cng-ty-ha-du-petrolimex-ctcp28082023-094028.pdf",
+   "sha256": "6a3f925f458106d39acb69ba0b186976f6d68b95598e4b4efed262f11ce78844",
+   "bytes": 6813697,
+   "pages": 48,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2023Q3",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00013346515076618883tng-cng-ty-ha-du-petrolimex-ctcp27102023-133856.pdf",
+   "sha256": "6b8eb00c4be24b22d86c4efa5a67602d1e2425ab20ca4d08affe757db5645c13",
+   "bytes": 436706,
+   "pages": 28,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2023Q4",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/001432806324110672tng-cng-ty-ha-du-petrolimex-ctcp29012024-145204.pdf",
+   "sha256": "e2832e6e9af2b9600efc15ae962d0c330c1110ecee5aeee16a1dd7da78481c36",
+   "bytes": 467992,
+   "pages": 30,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2024CN_KT",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_24CN_BCTC_HNKT_08042025154426.pdf",
+   "sha256": "f25b89d91a1eff162a7c0cc68891d6daa43fa8161f39b39006724d3214a4c5b7",
+   "bytes": 5555449,
+   "pages": 50,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2024Q1",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_24Q1_BCTC_HN_18062024144700.pdf",
+   "sha256": "7fcd4d9734d17113d81a1a7a9fde8e44639eee7213b15bc51a451327b45b226e",
+   "bytes": 6395835,
+   "pages": 30,
+   "text_layer": "ocr_layer",
+   "used_for_observations": true
+  },
+  {
+   "report": "2024Q2",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_24Q2_BCTC_HN_02082024141834.pdf",
+   "sha256": "ea73366ffb9417366e1394feda7dc588bf769026a7b3896c60f303f3b87a87aa",
+   "bytes": 8100914,
+   "pages": 30,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2024Q2_SX",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00012351778656126482tng-cng-ty-ha-du-petrolimex-ctcp30082024-000000bo-co-ti-chnh-bn-nin-2024.pdf",
+   "sha256": "21a653b1c7854f9d40d0124bff08d2a77878a823674609f0a373753ebe03a6ab",
+   "bytes": 6081672,
+   "pages": 50,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2024Q3",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00012351778656126482tng-cng-ty-ha-du-petrolimex-ctcp28102024-000000bo-co-ti-chnh-qu-3-2024.pdf",
+   "sha256": "74402b2fed3ac15d21405b08edff8ace411c869d57d4f9974f09361cee3fceb5",
+   "bytes": 5286057,
+   "pages": 30,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2024Q4",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_24Q4_BCTC_HN_06022025174634.pdf",
+   "sha256": "0a7d8ef51735a7eaa0b7c12dcedab000ab086c763ca2bb1a2bb61d1759edfa2e",
+   "bytes": 13881892,
+   "pages": 30,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2025Q1",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_25Q1_BCTC_HN_07052025140152.pdf",
+   "sha256": "843ed381cff4b8a364af96c1de68f3feede9d6d2c346b33ad251cd85ec42fcb7",
+   "bytes": 12747941,
+   "pages": 30,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2025Q2_SX",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/00012345679012345679tng-cng-ty-ha-du-petrolimex-ctcp29082025-000000bo-co-ti-chnh-bn-nin-2025_2_1713.pdf",
+   "sha256": "423b2a4a6a4816c0e66dd07b591f3c6ec890ec0d572b178ec3d9eab5dfa40c1f",
+   "bytes": 14625879,
+   "pages": 52,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2025Q3",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_25Q3_BCTC_HN_31102025101043.pdf",
+   "sha256": "5206eaa789e29e1271c5128a22b8e32dd6f95bbcb33f6bd9319a80060b935093",
+   "bytes": 775678,
+   "pages": 24,
+   "text_layer": "digital",
+   "used_for_observations": true
+  },
+  {
+   "report": "2025Q4",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/_596481_Bao_cao_tai_chinh_quy_42025_1770033848.pdf",
+   "sha256": "45014fa2a0afadfe0327dbaca86b71a7741aff871146591710d1b05430a6c088",
+   "bytes": 776623,
+   "pages": 24,
+   "text_layer": "digital",
+   "used_for_observations": true
+  },
+  {
+   "report": "2026Q1",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/_614534_Bao_cao_tai_chinh_quy_12026_1778472509.pdf",
+   "sha256": "c4de196fa43524e64ebc234a38aa79b6a623646dc20b54b5caab542f7665c2c5",
+   "bytes": 4094543,
+   "pages": 29,
+   "text_layer": "scan_no_text",
+   "used_for_observations": true
+  },
+  {
+   "report": "2026Q2",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_000000016654133_VI_BaoCaoTaiChinh_Q2_2026_Hop_nhat_signed_31072026165303.pdf?v=1785491584639",
+   "sha256": "f6b43c521ebb5c131fc62ebe82b3ea850c3e95ed4fa845f9a0575ff0f1924d6b",
+   "bytes": 821803,
+   "pages": 29,
+   "text_layer": "digital",
+   "used_for_observations": true
+  },
+  {
+   "report": "2026Q2_SX",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_000000016820999_VI_BaoCaoTaiChinh_KiemToan_6T2026_Hop_nhat_07092026105110.pdf?v=1788753072649",
+   "sha256": "07a7a60c1e394ccabb3fd0a6092cff5eae2af6e081dcb7ea4d63cfe8b475e860",
+   "bytes": 16242634,
+   "pages": 57,
+   "text_layer": "scan_no_text",
+   "used_for_observations": false
+  },
+  {
+   "report": "2026Q3",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PLC_000000016978507_VI_BaoCaoTaiChinh_Q3_2026_Hop_nhat_signed_02112026142108.pdf?v=1793604069290",
+   "sha256": "d98c8b330900a3fe100330e42defb6b8e373c32167d9e6e348aaf317e45c8727",
+   "bytes": 807957,
+   "pages": 29,
+   "text_layer": "digital",
+   "used_for_observations": true
+  }
+ ]
+}
