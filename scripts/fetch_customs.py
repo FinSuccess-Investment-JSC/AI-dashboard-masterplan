@@ -57,6 +57,10 @@ SPEC = {
 }
 # Khoá lượng đọc bằng pdftotext -raw (các khoá lượng cũ của ngành khác giữ cách đọc -layout).
 RAW_Q = {'imp_cotton_q', 'imp_yarn_q', 'exp_yarn_q'}
+# Chăn nuôi (08/12/2026): lượng (tấn) ngô, đậu tương, lúa mì nhập khẩu + trị giá lúa mì → đơn giá nhập = trị giá ÷ lượng (Bức tranh › Thức ăn chăn nuôi).
+SPEC.update({'imp_corn_q': ('2N', None, r'^ngô', 'q'), 'imp_soy_q': ('2N', None, r'^đậu tương', 'q'),
+             'imp_wheat': ('2N', None, r'^lúa mì', 'v'), 'imp_wheat_q': ('2N', None, r'^lúa mì', 'q')})
+RAW_Q |= {'imp_corn_q', 'imp_soy_q', 'imp_wheat_q', 'imp_wheat'}  # imp_wheat: cách đọc -layout lấy nhầm dòng, đọc trị giá từ dòng -raw
 NUM = re.compile(r'-?\d{1,3}(?:\.\d{3})+(?:,\d+)?|-?\d+,\d+|-?\d+')
 
 

@@ -78,7 +78,7 @@ def main():
     if errors:
         print('\n'.join(errors))
         sys.exit(f'{len(errors)} lỗi trong {SRC.relative_to(ROOT)}; không ghi {OUT.name}')
-    out = {k: v for k, v in data.items() if k != 'note'}
+    out = {k: v for k, v in data.items() if k not in ('note', 'moved')}  # moved: module đã dời khỏi tab Chính sách, giữ số trong file nguồn
     OUT.write_bytes(('window.LIVESTOCK_POLICY=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n').encode('utf-8'))  # LF cả trên Windows
     print(f'{len(data["modules"])} module → {OUT.relative_to(ROOT)}')
 
