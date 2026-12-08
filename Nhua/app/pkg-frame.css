@@ -160,8 +160,6 @@
 .card .nh-pie[id]{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
 /* tiêu đề dài xuống dòng thay vì bị nút Phóng to · Ghép · Chia sẻ che (03/12/2026) */
 .fs-share-host .chart-title,.fs-share-host>h3:first-of-type{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-height:32px;flex-wrap:wrap}
-.card:has(>.fs-tools.compact) .chart-title{margin-right:124px!important}
-.card:has(>.fs-tools:not(.compact)) .chart-title{margin-right:318px!important}
 .nh-pie-b{display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap;padding:6px 0}
 .nh-pie svg{width:190px;height:190px;flex:0 0 auto}
 .nh-pie path{stroke:var(--card,#fff);stroke-width:2}
