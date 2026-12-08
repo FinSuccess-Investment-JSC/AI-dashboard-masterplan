@@ -1,0 +1,152 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/valuation-daily/agri.json",
+    "series_prefix": "data/valuation-daily/agri.json#$.tickers.LTG."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "LTG P/E and P/B are null from 2024-09-30; LTG financials in data/agri-data.json are all null since 2024Q2 (no BCTC in VNDirect), so VNDirect ratios stopped.",
+   "next_action": "Check LTG listing/BCTC status; fill from WiData/company filings or label LTG as no data after 2024Q1 in the Nong-nghiep valuation table.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/agri.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/auto.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/aviation.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/construction.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/livestock.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/oil.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/pharma.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/power.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/re.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/retail.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/seafood.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/steel.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/telecom.json",
+    "series_prefix": "data/valuation-daily/telecom.json#$.tickers.MFS."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "MFS P/E, P/B end 2026-06-29 (null before the 2019-04-16 listing); VNDirect has no MFS quarterly statements after 2019Q1.",
+   "next_action": "See telecom-financials MFS action. Page Vien-thong/index.html (03 Dinh gia).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/telecom.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-daily/textile.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "P/E, P/B <=0 are stored as null by design (build_valuation_daily.py header). Verified from npat_parent/equity in *-financials: HNG, TAR, TNH, STK, NTL, VTC, POM (earnings) and POM/HVN (equity) negative in the null windows; other long null runs are pre-listing (DXS 2021-12, MML, VGI, AST...) or loss periods (HVN, TMT, HBC, BCC, PVB, NVL, FRT...).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

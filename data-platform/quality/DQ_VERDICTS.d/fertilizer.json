@@ -1,0 +1,75 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.fin.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC list (checks.cf_year_mismatch records sum_quarters vs annual with a year field), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.fin.cf_annual"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual CF lines in cf_annual: working-capital changes exist only for 2019 in the VNDirect annual statement (other years null at source); arrays align to years, not periods",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.fin.data"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cash-flow (LCTT) items: the scripts/build_*_financials.py docstring nulls the quarterly cash-flow lines of any year whose 4 quarters do not reconcile (>5%) to the VNDirect annual figure (pre-2024 quarterly CF on VNDirect is neither standalone nor cumulative); annual CF is shown from cf_annual, so missing quarters or a CF tail one quarter shorter than the P&L are by design (tier C, VNDirect finfo)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.series.urea_zce_daily"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "daily ZCE urea ends 2026-11-24: scripts/fetch_fertilizer_markets.py is run by hand only (registry fertilizer.public.markets \"chay tay; chua gan vao refresh-data.yml\"; absent from scripts/ci_public_feeds.sh), last fetch 2026-11-25. The other fetch_fertilizer_* feeds are unscheduled too",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Run python scripts/fetch_fertilizer_markets.py && python scripts/build_fertilizer.py now; add the fetch_fertilizer_* scripts to scripts/ci_public_feeds.sh (and the GitHub workflow copy)"
+  },
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.extra"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual FAO/World Bank agriculture series: latest release year is 2024 (FAOSTAT/WDI publish 18-24 months late)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.comtrade"
+   },
+   "verdict": "EXPECTED",
+   "reason": "UN Comtrade: reporter China has no monthly HS31 after 2024-12 (checked 2026-12-09: preview API returns count 0 for 202506; fetch stops after 12 consecutive empty months); India reports ~3 months late (to 2026-08)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fertilizer-data.json",
+    "series_prefix": "data/fertilizer-data.json#$.crop_progress"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "crop_progress records are irregular NSO cut-off milestones (y, m, d) pooled by month-of-year; sliced by m they look like short annual series. Milestones follow which monthly NSO workbooks carry the table",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

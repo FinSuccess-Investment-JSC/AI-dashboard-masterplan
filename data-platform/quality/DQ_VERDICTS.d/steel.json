@@ -1,0 +1,152 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/steel-financials.json",
+    "series_prefix": "data/steel-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC list (checks.cf_year_mismatch records sum_quarters vs annual with a year field), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel-financials.json",
+    "series_prefix": "data/steel-financials.json#$.cf_annual"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual CF lines in cf_annual: working-capital changes exist only for 2019 in the VNDirect annual statement (other years null at source); arrays align to years, not periods",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel-financials.json",
+    "series_prefix": "data/steel-financials.json#$.data"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cash-flow (LCTT) items: the scripts/build_*_financials.py docstring nulls the quarterly cash-flow lines of any year whose 4 quarters do not reconcile (>5%) to the VNDirect annual figure (pre-2024 quarterly CF on VNDirect is neither standalone nor cumulative); annual CF is shown from cf_annual, so missing quarters or a CF tail one quarter shorter than the P&L are by design (tier C, VNDirect finfo)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel-public-data.json",
+    "series_prefix": "data/steel-public-data.json#$.blocks.sector_ratio.by_sector.283.records"
+   },
+   "verdict": "EXPECTED",
+   "reason": "column pe of the sector aggregate is null on days the aggregate trailing earnings is negative/unavailable (Thuong mai thep = TLH+SMC); pb and market_cap are complete 2024-01-02..2026-12-03 (722 rows)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/china/china-steel.js",
+    "series_prefix": "data/steel/china/china-steel.js#$STEEL_CN.series"
+   },
+   "verdict": "EXPECTED",
+   "reason": "sparse trade-flow series: only months listed by the GACC tables (13)(14) carry a value (China 7207 semi-finished to Viet Nam; coal from South Africa); an absent month means no listed flow and is never interpolated (script policy)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/hrc/hrc-monitor.js",
+    "series_prefix": "data/steel/hrc/hrc-monitor.js#$STEEL_HRC.premium"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "HPG/Formosa HRC premium monthly quotes (tier C, manual) stop at 2026-08 while registry steel.docs.hrc-monitor expects quotes early each month (Sep, Oct, Nov 2026 absent); built_at 2026-12-03 has no newer quote",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Re-read HPG/Formosa offer notes for 2026-09..2026-11, append to the HRC monitor source, then python scripts/build_steel_hrc.py"
+  },
+  {
+   "match": {
+    "file": "data/steel/hrc/hrc-monitor.js",
+    "series_prefix": "data/steel/hrc/hrc-monitor.js#$STEEL_HRC.imports"
+   },
+   "verdict": "EXPECTED",
+   "reason": "import-by-origin series come from UN Comtrade as reported by Viet Nam, which registry steel.docs.hrc-monitor documents as lagging years (periods end 2023-12); per-origin months are sparse because many partners ship irregularly",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/hrc/sources/comtrade_vn_exports_hrc.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "bronze UN Comtrade pull (Viet Nam as reporter, HS6 x partner); registry notes Comtrade Viet Nam lags years and partner rows are sparse; the processed hrc-monitor.js (imports to 2023-12) is the dashboard source",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/hrc/sources/comtrade_vn_imports_hrc.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "bronze UN Comtrade pull (Viet Nam as reporter, HS6 x partner); registry notes Comtrade Viet Nam lags years and partner rows are sparse; the processed hrc-monitor.js (imports to 2023-12) is the dashboard source",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/rebar/shfe-rb-daily.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "structure is days.<date> -> {contract code RBYYMM: price}; the engine reads contract codes as years, so every trading day looks like a stale annual series. Real recency is the date key (daily feed fetch_shfe_daily in ci_public_feeds.sh)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/rebar/rebar-monitor.js",
+    "series_prefix": "data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.billet_usd.pts_meta"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "pts_meta.prev holds the previous-vintage value of each point (revision meta), not a separate series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/rebar/rebar-monitor.js",
+    "series_prefix": "data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.coking_usd.pts_meta"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "pts_meta.prev holds the previous-vintage value of each point (revision meta), not a separate series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/rebar/rebar-monitor.js",
+    "series_prefix": "data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts_meta"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "pts_meta.prev holds the previous-vintage value of each point (revision meta), not a separate series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/steel/rebar/rebar-monitor.js",
+    "series_prefix": "data/steel/rebar/rebar-monitor.js#$STEEL_REBAR"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "manual research-report inputs not refreshed: VSA monthly/quarterly sales end 2026-03 (registry steel.docs.vsa-hrc expects month+15-20 days), HPG pipe-house quarterlies end 2026Q2, billet/coking/HMS monthly end 2026-04/2025-11, CB300 VJS ends 2026-07. build_steel_rebar.py auto-refreshes only iron ore (Pink Sheet); the rest is typed from reports in data/steel/rebar/sources",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Ingest newer VSA monthly (Apr-Nov 2026), HPG Q3/2026 pipe volumes and billet/coking/HMS report prints into data/steel/rebar/sources, then python scripts/build_steel_rebar.py"
+  },
+  {
+   "match": {
+    "file": "data/steel/rebar/sources/steel_inputs_reports.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "single-report snapshot (obs[report=t4_2026], the April 2026 report) kept as a raw source; the processed rebar-monitor.js series is handled as CONFIRMED separately",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

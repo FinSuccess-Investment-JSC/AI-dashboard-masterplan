@@ -1,0 +1,54 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/shrimp-market.json",
+    "series_prefix": "data/shrimp-market.json#$.blocks.export_by_country.EC",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Ecuador exports come from CNA monthly files; CNA had not posted Jun-Oct 2026 at retrieval (latest upload 2026-07-01 = May 2026), so 2026-05 is the newest available.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shrimp-market.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "vn_monthly.total is split by the status column (c3=reported / reported_rounded / calculated / chart_digitized): months stored under another status are not missing from the dashboard series.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shrimp/ecuador_exports.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "CNA monthly Ecuador shrimp exports: newest file at retrieval 2026-12-01 was May 2026 (upload 2026-07-01); the 2023-12 stale item is the BCE value series from the IEM Dec-2025 edition, a separate point-in-time series.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shrimp/vn_exports.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Long table of VASEP/press quoted points keyed by (series, market, period_type M/YTD/Q/FY); each key only has the months a publication cited, so gaps are not missing observations.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shrimp/vn_exports.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Black tiger / market sub-series are quoted only occasionally by VASEP (last cited 2025-05/06); the total shrimp series reaches 2026-11.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-08T17:24:50+00:00",
-  "git_commit": "edabd7c6fcd70019ec13263df5a7b4ef29a06577",
+  "run_at": "2026-12-08T17:56:52+00:00",
+  "git_commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
   "as_of_date": "2026-12-08",
   "files": {
     "total_in_data": 1774,
@@ -40,29 +40,38 @@
     "total": 24689,
     "by_severity": {
       "P0": 0,
-      "P1": 9847,
-      "P2": 3837,
-      "P3": 11001,
-      "INFO": 4
+      "P1": 433,
+      "P2": 1648,
+      "P3": 2912,
+      "INFO": 19696
     },
     "by_check": {
+      "INFO/all_null": 2330,
+      "INFO/descending_order": 187,
       "INFO/duplicate_period_conflict": 1,
       "INFO/duplicate_period_same_value": 1,
-      "INFO/out_of_order_periods": 1,
-      "INFO/outlier_signal": 1,
-      "P1/missing_periods_gt20pct": 2690,
-      "P1/stale": 7157,
-      "P2/missing_metadata": 62,
-      "P2/non_numeric_value": 2,
-      "P2/out_of_order_periods": 81,
-      "P2/small_gaps": 3692,
-      "P3/all_null": 2610,
+      "INFO/missing_metadata": 23,
+      "INFO/missing_periods_gt20pct": 2610,
+      "INFO/missing_unit": 51,
+      "INFO/mixed_granularity_dropped": 888,
+      "INFO/non_numeric_value": 2,
+      "INFO/numeric_as_string": 2,
+      "INFO/out_of_order_periods": 42,
+      "INFO/outlier_signal": 4632,
+      "INFO/small_gaps": 2123,
+      "INFO/stale": 6804,
+      "P1/missing_periods_gt20pct": 80,
+      "P1/stale": 353,
+      "P2/missing_metadata": 39,
+      "P2/out_of_order_periods": 40,
+      "P2/small_gaps": 1569,
+      "P3/all_null": 280,
       "P3/declared_frequency_mismatch": 18,
-      "P3/descending_order": 302,
-      "P3/missing_unit": 131,
-      "P3/mixed_granularity_dropped": 895,
-      "P3/numeric_as_string": 7,
-      "P3/outlier_signal": 7038
+      "P3/descending_order": 115,
+      "P3/missing_unit": 80,
+      "P3/mixed_granularity_dropped": 7,
+      "P3/numeric_as_string": 5,
+      "P3/outlier_signal": 2407
     }
   },
   "unrecognised_reasons": {
@@ -79,9 +88,9 @@
       "median_coverage": 1.0,
       "stale": 2697,
       "P0": 0,
-      "P1": 3258,
-      "P2": 366,
-      "P3": 239
+      "P1": 28,
+      "P2": 47,
+      "P3": 30
     },
     "hydro": {
       "page": "Dien",
@@ -90,9 +99,9 @@
       "median_coverage": 1.0,
       "stale": 1524,
       "P0": 0,
-      "P1": 1542,
-      "P2": 205,
-      "P3": 1570
+      "P1": 2,
+      "P2": 104,
+      "P3": 397
     },
     "bot": {
       "page": "",
@@ -101,9 +110,9 @@
       "median_coverage": 1.0,
       "stale": 48,
       "P0": 0,
-      "P1": 60,
-      "P2": 48,
-      "P3": 2443
+      "P1": 0,
+      "P2": 2,
+      "P3": 3
     },
     "company": {
       "page": "Ca-tra",
@@ -112,7 +121,7 @@
       "median_coverage": 1.0,
       "stale": 8,
       "P0": 0,
-      "P1": 39,
+      "P1": 24,
       "P2": 657,
       "P3": 319
     },
@@ -123,9 +132,9 @@
       "median_coverage": 1.0,
       "stale": 109,
       "P0": 0,
-      "P1": 238,
+      "P1": 46,
       "P2": 154,
-      "P3": 344
+      "P3": 339
     },
     "oil": {
       "page": "Dau-khi",
@@ -134,9 +143,9 @@
       "median_coverage": 1.0,
       "stale": 148,
       "P0": 0,
-      "P1": 272,
-      "P2": 117,
-      "P3": 311
+      "P1": 6,
+      "P2": 15,
+      "P3": 34
     },
     "construction": {
       "page": "Xay-dung",
@@ -145,9 +154,9 @@
       "median_coverage": 1.0,
       "stale": 22,
       "P0": 0,
-      "P1": 154,
-      "P2": 27,
-      "P3": 327
+      "P1": 0,
+      "P2": 7,
+      "P3": 68
     },
     "power": {
       "page": "Dien",
@@ -156,9 +165,9 @@
       "median_coverage": 1.0,
       "stale": 28,
       "P0": 0,
-      "P1": 115,
-      "P2": 80,
-      "P3": 261
+      "P1": 0,
+      "P2": 3,
+      "P3": 5
     },
     "rubber": {
       "page": "Cao-su",
@@ -167,9 +176,9 @@
       "median_coverage": 1.0,
       "stale": 124,
       "P0": 0,
-      "P1": 213,
-      "P2": 180,
-      "P3": 256
+      "P1": 26,
+      "P2": 108,
+      "P3": 127
     },
     "auto": {
       "page": "O-to-xe-may",
@@ -178,9 +187,9 @@
       "median_coverage": 1.0,
       "stale": 310,
       "P0": 0,
-      "P1": 426,
-      "P2": 117,
-      "P3": 252
+      "P1": 0,
+      "P2": 35,
+      "P3": 102
     },
     "beer": {
       "page": "Bia",
@@ -189,9 +198,9 @@
       "median_coverage": 1.0,
       "stale": 121,
       "P0": 0,
-      "P1": 156,
-      "P2": 93,
-      "P3": 114
+      "P1": 0,
+      "P2": 83,
+      "P3": 112
     },
     "livestock": {
       "page": "Chan-nuoi",
@@ -200,9 +209,9 @@
       "median_coverage": 1.0,
       "stale": 471,
       "P0": 0,
-      "P1": 491,
-      "P2": 43,
-      "P3": 91
+      "P1": 0,
+      "P2": 0,
+      "P3": 84
     },
     "port": {
       "page": "Cang-bien",
@@ -211,9 +220,9 @@
       "median_coverage": 1.0,
       "stale": 38,
       "P0": 0,
-      "P1": 103,
-      "P2": 114,
-      "P3": 201
+      "P1": 13,
+      "P2": 13,
+      "P3": 34
     },
     "kcn": {
       "page": "Bat-dong-san-KCN",
@@ -222,9 +231,9 @@
       "median_coverage": 1.0,
       "stale": 72,
       "P0": 0,
-      "P1": 150,
-      "P2": 34,
-      "P3": 193
+      "P1": 12,
+      "P2": 18,
+      "P3": 21
     },
     "re": {
       "page": "Bat-dong-san",
@@ -233,9 +242,9 @@
       "median_coverage": 1.0,
       "stale": 18,
       "P0": 0,
-      "P1": 80,
-      "P2": 58,
-      "P3": 246
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "textile": {
       "page": "Det-may",
@@ -244,9 +253,9 @@
       "median_coverage": 1.0,
       "stale": 27,
       "P0": 0,
-      "P1": 110,
-      "P2": 19,
-      "P3": 137
+      "P1": 2,
+      "P2": 13,
+      "P3": 118
     },
     "telecom": {
       "page": "Vien-thong",
@@ -255,9 +264,9 @@
       "median_coverage": 1.0,
       "stale": 78,
       "P0": 0,
-      "P1": 155,
-      "P2": 88,
-      "P3": 146
+      "P1": 32,
+      "P2": 0,
+      "P3": 0
     },
     "plastic": {
       "page": "Nhua",
@@ -266,9 +275,9 @@
       "median_coverage": 1.0,
       "stale": 26,
       "P0": 0,
-      "P1": 82,
-      "P2": 48,
-      "P3": 161
+      "P1": 0,
+      "P2": 0,
+      "P3": 4
     },
     "pharma": {
       "page": "Duoc",
@@ -277,8 +286,8 @@
       "median_coverage": 1.0,
       "stale": 6,
       "P0": 0,
-      "P1": 76,
-      "P2": 36,
+      "P1": 0,
+      "P2": 35,
       "P3": 146
     },
     "electricity-consumption": {
@@ -288,9 +297,9 @@
       "median_coverage": 0.8333,
       "stale": 87,
       "P0": 0,
-      "P1": 142,
-      "P2": 29,
-      "P3": 526
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "fertilizer": {
       "page": "Phan-bon",
@@ -299,9 +308,9 @@
       "median_coverage": 1.0,
       "stale": 50,
       "P0": 0,
-      "P1": 109,
-      "P2": 9,
-      "P3": 115
+      "P1": 1,
+      "P2": 7,
+      "P3": 6
     },
     "aviation": {
       "page": "Hang-khong",
@@ -310,9 +319,9 @@
       "median_coverage": 1.0,
       "stale": 20,
       "P0": 0,
-      "P1": 37,
-      "P2": 113,
-      "P3": 332
+      "P1": 0,
+      "P2": 22,
+      "P3": 43
     },
     "solar": {
       "page": "Dien",
@@ -321,9 +330,9 @@
       "median_coverage": 1.0,
       "stale": 136,
       "P0": 0,
-      "P1": 136,
+      "P1": 0,
       "P2": 0,
-      "P3": 32
+      "P3": 0
     },
     "pangasius": {
       "page": "",
@@ -332,9 +341,9 @@
       "median_coverage": 0.9855,
       "stale": 238,
       "P0": 0,
-      "P1": 357,
-      "P2": 128,
-      "P3": 76
+      "P1": 0,
+      "P2": 13,
+      "P3": 17
     },
     "retail": {
       "page": "Ban-le",
@@ -343,9 +352,9 @@
       "median_coverage": 1.0,
       "stale": 9,
       "P0": 0,
-      "P1": 39,
-      "P2": 42,
-      "P3": 144
+      "P1": 0,
+      "P2": 29,
+      "P3": 117
     },
     "seafood": {
       "page": "Ca-tra",
@@ -354,9 +363,9 @@
       "median_coverage": 1.0,
       "stale": 18,
       "P0": 0,
-      "P1": 91,
-      "P2": 18,
-      "P3": 96
+      "P1": 0,
+      "P2": 14,
+      "P3": 84
     },
     "ship": {
       "page": "",
@@ -365,9 +374,9 @@
       "median_coverage": 1.0,
       "stale": 8,
       "P0": 0,
-      "P1": 78,
-      "P2": 46,
-      "P3": 112
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "offshore-rigs": {
       "page": "",
@@ -376,9 +385,9 @@
       "median_coverage": 0.898,
       "stale": 35,
       "P0": 0,
-      "P1": 124,
-      "P2": 146,
-      "P3": 169
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "valuation-daily": {
       "page": "",
@@ -387,9 +396,9 @@
       "median_coverage": 0.9527,
       "stale": 12,
       "P0": 0,
-      "P1": 45,
-      "P2": 112,
-      "P3": 425
+      "P1": 6,
+      "P2": 45,
+      "P3": 121
     },
     "dairy": {
       "page": "Sua",
@@ -398,9 +407,9 @@
       "median_coverage": 1.0,
       "stale": 32,
       "P0": 0,
-      "P1": 46,
-      "P2": 68,
-      "P3": 84
+      "P1": 0,
+      "P2": 61,
+      "P3": 78
     },
     "valuation": {
       "page": "",
@@ -409,9 +418,9 @@
       "median_coverage": 0.9893,
       "stale": 8,
       "P0": 0,
-      "P1": 28,
-      "P2": 346,
-      "P3": 344
+      "P1": 4,
+      "P2": 0,
+      "P3": 2
     },
     "electricity": {
       "page": "Dien",
@@ -420,9 +429,9 @@
       "median_coverage": 0.7826,
       "stale": 147,
       "P0": 0,
-      "P1": 237,
-      "P2": 27,
-      "P3": 84
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "sugar": {
       "page": "Sugar",
@@ -431,7 +440,7 @@
       "median_coverage": 1.0,
       "stale": 9,
       "P0": 0,
-      "P1": 40,
+      "P1": 0,
       "P2": 14,
       "P3": 54
     },
@@ -442,9 +451,9 @@
       "median_coverage": 1.0,
       "stale": 20,
       "P0": 0,
-      "P1": 35,
-      "P2": 20,
-      "P3": 93
+      "P1": 0,
+      "P2": 10,
+      "P3": 75
     },
     "bank": {
       "page": "Bank",
@@ -453,9 +462,9 @@
       "median_coverage": 1.0,
       "stale": 246,
       "P0": 0,
-      "P1": 249,
-      "P2": 10,
-      "P3": 94
+      "P1": 167,
+      "P2": 9,
+      "P3": 25
     },
     "chloralkali": {
       "page": "Xut-clo",
@@ -464,9 +473,9 @@
       "median_coverage": 1.0,
       "stale": 11,
       "P0": 0,
-      "P1": 14,
-      "P2": 17,
-      "P3": 39
+      "P1": 0,
+      "P2": 3,
+      "P3": 7
     },
     "shrimp": {
       "page": "Tom",
@@ -475,7 +484,7 @@
       "median_coverage": 1.0,
       "stale": 18,
       "P0": 0,
-      "P1": 35,
+      "P1": 0,
       "P2": 3,
       "P3": 66
     },
@@ -486,9 +495,9 @@
       "median_coverage": 1.0,
       "stale": 33,
       "P0": 0,
-      "P1": 37,
-      "P2": 28,
-      "P3": 76
+      "P1": 12,
+      "P2": 13,
+      "P3": 52
     },
     "daily": {
       "page": "",
@@ -508,9 +517,9 @@
       "median_coverage": 1.0,
       "stale": 12,
       "P0": 0,
-      "P1": 22,
-      "P2": 12,
-      "P3": 35
+      "P1": 20,
+      "P2": 10,
+      "P3": 28
     },
     "shipping": {
       "page": "Van-tai-bien",
@@ -519,9 +528,9 @@
       "median_coverage": 0.9424,
       "stale": 8,
       "P0": 0,
-      "P1": 31,
-      "P2": 20,
-      "P3": 35
+      "P1": 15,
+      "P2": 15,
+      "P3": 33
     },
     "pvd": {
       "page": "",
@@ -552,9 +561,9 @@
       "median_coverage": 1.0,
       "stale": 50,
       "P0": 0,
-      "P1": 50,
+      "P1": 2,
       "P2": 12,
-      "P3": 10
+      "P3": 4
     },
     "offshore": {
       "page": "",
@@ -563,9 +572,9 @@
       "median_coverage": 0.9178,
       "stale": 7,
       "P0": 0,
-      "P1": 20,
-      "P2": 31,
-      "P3": 10
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "gas": {
       "page": "",
@@ -574,9 +583,9 @@
       "median_coverage": 1.0,
       "stale": 20,
       "P0": 0,
-      "P1": 20,
+      "P1": 0,
       "P2": 0,
-      "P3": 13
+      "P3": 0
     },
     "fmc": {
       "page": "",
@@ -585,9 +594,9 @@
       "median_coverage": 0.6066,
       "stale": 12,
       "P0": 0,
-      "P1": 48,
-      "P2": 10,
-      "P3": 5
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "power-plan8": {
       "page": "",
@@ -607,9 +616,9 @@
       "median_coverage": 1.0,
       "stale": 5,
       "P0": 0,
-      "P1": 11,
-      "P2": 8,
-      "P3": 9
+      "P1": 0,
+      "P2": 0,
+      "P3": 1
     },
     "realestate-market": {
       "page": "",
@@ -618,9 +627,9 @@
       "median_coverage": 0.8,
       "stale": 16,
       "P0": 0,
-      "P1": 25,
-      "P2": 9,
-      "P3": 9
+      "P1": 14,
+      "P2": 4,
+      "P3": 6
     },
     "gas-supply": {
       "page": "",
@@ -629,9 +638,9 @@
       "median_coverage": 0.9667,
       "stale": 8,
       "P0": 0,
-      "P1": 8,
-      "P2": 4,
-      "P3": 6
+      "P1": 0,
+      "P2": 0,
+      "P3": 0
     },
     "oil-output": {
       "page": "",
@@ -640,9 +649,9 @@
       "median_coverage": 1.0,
       "stale": 6,
       "P0": 0,
-      "P1": 12,
-      "P2": 4,
-      "P3": 4
+      "P1": 0,
+      "P2": 3,
+      "P3": 3
     },
     "pvd-rigs": {
       "page": "",

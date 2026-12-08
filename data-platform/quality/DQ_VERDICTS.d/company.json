@@ -1,0 +1,69 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/company-comparison.json",
+    "series_prefix": "data/company-comparison.json#$.companies[NTL]",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "NTL (realestate) quarterly history and latest quarter end at Q2/2026 while the other tickers reach Q3/2026: stockanalysis.com (tier A feed update_company_comparison.py) has no Q3 for NTL yet, or the company filed late; the pipeline has not committed since 2026-12-04.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09",
+   "next_action": "Re-run scripts/update_company_comparison.py once the schedule is back; if NTL Q3/2026 is still absent check the HOSE filing and fill from VNDirect/WiData, or leave the Q2 label visible."
+  },
+  {
+   "match": {
+    "file": "data/company-quarterly.json",
+    "series_prefix": "data/company-quarterly.json#$.companies[NTL]",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Same NTL Q3/2026 gap in company-quarterly (sources seafood.group-margin, plastic.companies.q); other tickers reach 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09",
+   "next_action": "Re-run the quarterly build after fetching NTL Q3 2026 (update_company_comparison.py); verify the filing date."
+  },
+  {
+   "match": {
+    "file": "data/company-comparison.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "history arrays keep only the 20 quarters the vendor (stockanalysis.com) returns; for CMX, TCL, VIP, DHA, SMB the vendor listing is non-consecutive (e.g. CMX Q4/2018 ... Q3/2026) so the engine sees holes; no value is null inside the stored arrays.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/company-comparison.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Residual stale items are vendor history arrays ending one quarter earlier for single tickers (see NTL item); not a feed outage.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/company-quarterly.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Residual stale items are single ticker quarters (see NTL item).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/company-valuation.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Steel tickers SMC, TLH, TVN, VGS entered history on 2026-11-03 and miss the trading days 2026-11-23..26 and 2026-12-02 that VNM and others have: update_valuation.py only appends the daily snapshot, so skipped days were never backfilled (history is a 24-session rolling window).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09",
+   "next_action": "Backfill the 5 missing sessions for SMC/TLH/TVN/VGS from VNDirect finfo ratio history in update_valuation.py, then re-run; do not overwrite stored rows."
+  }
+ ]
+}

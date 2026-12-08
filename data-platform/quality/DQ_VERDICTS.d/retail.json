@@ -1,0 +1,70 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/retail-financials.json",
+    "series_prefix": "data/retail-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QA log block (checks.*: tickers/years that failed reconciliation), not a time series; the years listed are just the mismatching years.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/retail-financials.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/retail-financials.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT. Remaining stale items are single cash-flow/working-capital lines (e.g. chg_inventory) that a company reports only in some quarters or years; core P&L and balance-sheet series are current to 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/retail-ict.js"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Series is split per metric_id and source; imp_phone_total has separate 2021-2023 (nso_vgt) and 2024-2025 (vne_imp2025) records, so the 2023-ending series is not stale; the metric reaches 2025.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/retail/ict/metrics.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Series is split per metric_id and source; imp_phone_total has separate 2021-2023 (nso_vgt) and 2024-2025 (vne_imp2025) records, so the 2023-ending series is not stale; the metric reaches 2025.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/retail-public-data.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV household deposits publish about a month after total credit (credit_total reaches 2026-09, deposits 2026-08); registry retail.public.monthly documents an SBV lag of 1-2 months.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/retail-wi-data.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "WiData (tier B) SBV series refreshed on demand; retail-public-data.json (tier A) already carries credit_total to 2026-09 and deposits to 2026-08 (SBV lag).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

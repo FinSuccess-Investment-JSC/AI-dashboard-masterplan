@@ -1,0 +1,13 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/offshore-rigs.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "module audit data/offshore-rigs/metadata/coverage_report.json (generated 2026-12-08) lists the missing months per metric: Westwood/RigLogix infographic editions do not carry every metric every month, jack-up committed was reported as a monthly average 04/2023-04/2024 (README definition change, kept as committed_rigs_monthly_average), new_contract_days stops where Westwood stopped printing it, and NEEDS_REVIEW flags split series. Feed healthy: update_status.json ok 2026-12-08, monthly to 2026-10, weekly to 2026-11-30",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/dairy-financials.json",
+    "series_prefix": "data/dairy-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QA log block (checks.*: tickers/years that failed reconciliation), not a time series; the years listed are just the mismatching years.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy-financials.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy-financials.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT. Remaining stale items are single cash-flow/working-capital lines (e.g. chg_inventory) that a company reports only in some quarters or years; core P&L and balance-sheet series are current to 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy-market.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual macro/market source (WDI, UN WPP, OECD-FAO Outlook 2026-2035 history; registry dairy.market 'hang nam'); 2024 is the latest historical year (file note: only years to 2024, projections not used); 2025 not yet released.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy/market/consumption.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual macro/market source (WDI, UN WPP, OECD-FAO Outlook 2026-2035 history; registry dairy.market 'hang nam'); 2024 is the latest historical year (file note: only years to 2024, projections not used); 2025 not yet released.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy/market/demography.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual macro/market source (WDI, UN WPP, OECD-FAO Outlook 2026-2035 history; registry dairy.market 'hang nam'); 2024 is the latest historical year (file note: only years to 2024, projections not used); 2025 not yet released.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy-supply.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual FAOSTAT/annual-report herd and milk series; 2024 is the latest year published (registry dairy.supply 'hang nam').",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy/supply/herd_milk.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual FAOSTAT/annual-report herd and milk series; 2024 is the latest year published (registry dairy.supply 'hang nam').",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/dairy/market/vnm_geo.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Vinamilk overseas revenue exists only for 2023 (AR 2023 segment table); file note: 2024-2025 segment table not in a readable source, overseas = total minus domestic computed on the page. The series is split by source, so the 2023-only series is not a stale feed.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

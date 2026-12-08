@@ -1,0 +1,83 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/oil-crude-export.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "meta.conflicts is a log of source disagreements (period, values), not a series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/oil-crude.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "steo_vintages[0] is an archived EIA STEO vintage kept for revision comparison (annual targets 2019-2024); the current vintage is a different key",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/oil-financials.json",
+    "series_prefix": "data/oil-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC list (checks.cf_year_mismatch records sum_quarters vs annual with a year field), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/oil-financials.json",
+    "series_prefix": "data/oil-financials.json#$.cf_annual"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual CF lines in cf_annual: working-capital changes exist only for 2019 in the VNDirect annual statement (other years null at source); arrays align to years, not periods",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/oil-financials.json",
+    "series_prefix": "data/oil-financials.json#$.data"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cash-flow (LCTT) items: the scripts/build_*_financials.py docstring nulls the quarterly cash-flow lines of any year whose 4 quarters do not reconcile (>5%) to the VNDirect annual figure (pre-2024 quarterly CF on VNDirect is neither standalone nor cumulative); annual CF is shown from cf_annual, so missing quarters or a CF tail one quarter shorter than the P&L are by design (tier C, VNDirect finfo)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/oil-jodi.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "JODI country participation is voluntary: dataset max month is 2026-09 (199 series; 1 at 2026-10; build 2026-12-08); series ending earlier are countries that stopped or report late (IQ 2024-03, AE 2018-12, IR 2018-07 ...). Registry oil.jodi: release ~day 17-20",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/oil-public-data.js",
+    "series_prefix": "data/oil-public-data.js#$OIL_PUBLIC.customs.series.exp_"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "customs exp_crude/exp_crude_q/exp_fuel have no values 2022-02..2025-03 (38 months) between the 2019..2022-01 history and the --recent 45 window (2025-04+); never backfilled in data/raw/public/customs-monthly.json",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Backfill 2022-02..2025-03 with scripts/fetch_customs.py over an explicit range (--recent 70 does not reach) then python scripts/build_oil_public.py"
+  },
+  {
+   "match": {
+    "file": "data/oil-public-data.js",
+    "series_prefix": "data/oil-public-data.js#$OIL_PUBLIC.nso.series"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "NSO crude/gas/LPG output has no values 2025-12..2026-06 although data/raw/public/nso-monthly.json lists the workbooks for those months (parser returns nothing); crude/gas are bridged by data/oil-output/*.csv (137 continuous months) but lpg_output has no other source",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Debug scripts/fetch_nso.py row matching for the Dec-2025..Jun-2026 workbooks (table/row label change), rerun fetch_nso.py --recent 70 then build_oil_public.py"
+  }
+ ]
+}

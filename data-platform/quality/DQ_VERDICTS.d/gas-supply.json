@@ -1,0 +1,31 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/gas-supply/regional_gas_deliveries.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "series key includes original_value=0 and original_unit casing, splitting one monthly series into slices; the whole series is continuous 2025-03..2026-10",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/gas-supply/registry/nso.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "coverage.diffs_vs_nso_gt_0_5 is a reconciliation count in the source registry, not a series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/gas-supply/source_registry.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "coverage.diffs_vs_nso_gt_0_5 is a reconciliation count in the source registry, not a series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

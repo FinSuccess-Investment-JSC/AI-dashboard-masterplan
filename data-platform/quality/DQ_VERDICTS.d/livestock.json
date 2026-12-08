@@ -1,0 +1,43 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/livestock-financials.json",
+    "series_prefix": "data/livestock-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QA log block (checks.*: tickers/years that failed reconciliation), not a time series; the years listed are just the mismatching years.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/livestock-financials.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/livestock-financials.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT. Remaining stale items are single cash-flow/working-capital lines (e.g. chg_inventory) that a company reports only in some quarters or years; core P&L and balance-sheet series are current to 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/livestock-public-data.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "USDA PSD block keeps one series per [release=YYYY-MM] vintage; old vintages (2009..2025 releases) legitimately end at their own release year and the 2026-10 pork vintage only holds forecast years. Not a stale feed; the daily hog feed (livestock.hog.daily) is current.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

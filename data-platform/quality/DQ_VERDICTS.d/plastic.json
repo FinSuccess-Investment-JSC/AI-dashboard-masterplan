@@ -1,0 +1,34 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/plastic-financials.json",
+    "series_prefix": "data/plastic-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC list (checks.cf_year_mismatch records sum_quarters vs annual with a year field), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/plastic-financials.json",
+    "series_prefix": "data/plastic-financials.json#$.cf_annual"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual CF lines in cf_annual: working-capital changes exist only for 2019 in the VNDirect annual statement (other years null at source); arrays align to years, not periods",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/plastic-financials.json",
+    "series_prefix": "data/plastic-financials.json#$.data"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cash-flow (LCTT) items: the scripts/build_*_financials.py docstring nulls the quarterly cash-flow lines of any year whose 4 quarters do not reconcile (>5%) to the VNDirect annual figure (pre-2024 quarterly CF on VNDirect is neither standalone nor cumulative); annual CF is shown from cf_annual, so missing quarters or a CF tail one quarter shorter than the P&L are by design (tier C, VNDirect finfo)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

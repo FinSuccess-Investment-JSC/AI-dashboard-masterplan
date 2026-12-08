@@ -1,0 +1,13 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/oil-output/conflicts.csv"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "log of source conflicts per field/month (field=oil|gas), not a series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

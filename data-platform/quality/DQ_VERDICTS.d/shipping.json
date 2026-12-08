@@ -1,0 +1,46 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/shipping-daily-public-data.json",
+    "series_prefix": "data/shipping-daily-public-data.json#$.bdi_sub"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "bdi_sub.bdi_mismatch is a cross-source QA diff block (Nov-Dec 2025), not a published series.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shipping-daily-public-data.json",
+    "series_prefix": "data/shipping-daily-public-data.json#$.eastmoney.check_"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "eastmoney.check_* are QA diffs, not series.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shipping-daily-public-data.json",
+    "series_prefix": "data/shipping-daily-public-data.json#$.tce.routes"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "TCE tanker weekly records skip 2026-10-09 and 2026-10-16 (Affinity Tanker Weekly issues not read).",
+   "next_action": "Backfill from the Affinity Tanker Weekly PDFs of 09/10 and 16/10/2026 on Hellenic Shipping News; keep the weekly read. Page Van-tai-bien/index.html (TCE chart).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shipping-public-data.json",
+    "series_prefix": "data/shipping-public-data.json#$.blocks.fbx."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "FBX snapshot days missing 2026-11-23..11-30, 12-02, 12-03 (site shows only the latest value; unrecoverable).",
+   "next_action": "Accept and label the gap; ensure daily capture runs. Page Van-tai-bien/index.html (FBX block).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

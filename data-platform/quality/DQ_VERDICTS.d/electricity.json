@@ -1,0 +1,13 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/electricity-consumption.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "derived dashboard bundle of data/electricity-consumption/timeseries.json (QC 2026-12-07: 0 errors). Registry power.electricity-consumption: EVN and utilities publish segment/area consumption irregularly; legacy scope versions (2019-01/BASELINE) end 2025-06 when EVN re-scoped to 2025-07; segment series are published-growth-only points by design",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/valuation-history.json",
+    "series_prefix": "data/valuation-history.json#$.tickers.MFS."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "MFS weekly P/E, P/B end 2026-07 (and null before the 2019-04 listing); the VNDirect ratio stopped after MFS had no fresh statements (see telecom-financials MFS).",
+   "next_action": "See telecom-financials MFS action; if no BCTC source, hide MFS valuation after 2026-07. Page Vien-thong/index.html (03 Dinh gia).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-history.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Weekly P/E, P/B <=0 are set null by build_valuation_history.py (loss-making or negative equity), plus pre-listing periods. Verified: HNG, TAR, TNH, STK, NTL, VTC, POM TTM earnings negative; POM and HVN equity negative in the null windows; DXS/VGI/MFS listed later.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

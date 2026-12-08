@@ -1,0 +1,118 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.fin.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC list (checks.cf_year_mismatch records sum_quarters vs annual with a year field), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.fin.cf_annual"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual CF lines in cf_annual: working-capital changes exist only for 2019 in the VNDirect annual statement (other years null at source); arrays align to years, not periods",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.fin.data"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cash-flow (LCTT) items: the scripts/build_*_financials.py docstring nulls the quarterly cash-flow lines of any year whose 4 quarters do not reconcile (>5%) to the VNDirect annual figure (pre-2024 quarterly CF on VNDirect is neither standalone nor cumulative); annual CF is shown from cf_annual, so missing quarters or a CF tail one quarter shorter than the P&L are by design (tier C, VNDirect finfo)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.cn_imports"
+   },
+   "verdict": "EXPECTED",
+   "reason": "China imports by HS/country (Comtrade/GACC extract) end 2024-11/12: registry rubber.public.customs says Comtrade lags 1-2 years; Comtrade has no China monthly after 2024-12 (checked 2026-12-09)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.demand.series.fao"
+   },
+   "verdict": "EXPECTED",
+   "reason": "FAOSTAT annual (latest year 2024) with country slices split by flag columns (flag_area/flag_prod), so some slices end earlier (China 2019, India 2013) where the flag changed",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber/demand.json",
+    "series_prefix": "data/rubber/demand.json#$.series.fao"
+   },
+   "verdict": "EXPECTED",
+   "reason": "FAOSTAT annual (latest year 2024) with country slices split by flag columns (flag_area/flag_prod), so some slices end earlier (China 2019, India 2013) where the flag changed",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.demand.series.my_production"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "DOSM Malaysia natural rubber production has no values 2025-10..2026-01 (4 months) between two hand-entered DOSM releases (series 2025-03..2025-09 and 2026-02..2026-09)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Backfill Oct-2025..Jan-2026 from the DOSM monthly rubber statistics release pages into data/rubber/demand.json, then python scripts/build_rubber.py"
+  },
+  {
+   "match": {
+    "file": "data/rubber/demand.json",
+    "series_prefix": "data/rubber/demand.json#$.series.my_production"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "DOSM Malaysia natural rubber production has no values 2025-10..2026-01 (4 months) between two hand-entered DOSM releases (series 2025-03..2025-09 and 2026-02..2026-09)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Backfill Oct-2025..Jan-2026 from the DOSM monthly rubber statistics release pages into data/rubber/demand.json, then python scripts/build_rubber.py"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.series.svr_spread"
+   },
+   "verdict": "EXPECTED",
+   "reason": "svr_spread needs a same-day SVR quote and reference: ARBC history has gaps (e.g. 2023-02-28..04-03) and holidays; 22% of the calendar-day expectation missing, no interpolation (script policy)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.ops.companies"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "company operating annuals (DRI area, tapped/sold t, ASP, latex revenue; GVR purchased_t) stop at 2024 although BCTN 2025 was published in H1 2026 (registry rubber.manual.company); GVR yield_t_per_ha has a single 2021 value",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Read DRI and GVR BCTN 2025 and add the 2025 annual row to data/rubber/ops.json (manual tier C), then python scripts/build_rubber.py"
+  },
+  {
+   "match": {
+    "file": "data/rubber/ops.json",
+    "series_prefix": "data/rubber/ops.json#$.companies"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "company operating annuals (DRI area, tapped/sold t, ASP, latex revenue; GVR purchased_t) stop at 2024 although BCTN 2025 was published in H1 2026 (registry rubber.manual.company); GVR yield_t_per_ha has a single 2021 value",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Read DRI and GVR BCTN 2025 and add the 2025 annual row to data/rubber/ops.json (manual tier C), then python scripts/build_rubber.py"
+  }
+ ]
+}

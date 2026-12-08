@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:26:41+00:00",
- "commit": "edabd7c6fcd70019ec13263df5a7b4ef29a06577",
+ "generated_at": "2026-12-08T17:57:41+00:00",
+ "commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
  "counts": {
   "routed_sector_pages": 30,
   "unrouted_pages": 3,
@@ -20,9 +20,9 @@
   "raw_snapshot_folders": 7,
   "raw_snapshot_files": 718,
   "registry_items": 378,
-  "scripts": 458,
+  "scripts": 460,
   "crawler_like_scripts": 106,
-  "tests": 106,
+  "tests": 107,
   "app_js_modules": 1465
  },
  "technologies": {
@@ -37,7 +37,7 @@
    "folder": ".",
    "file": "index.html",
    "routed": true,
-   "bytes": 6288,
+   "bytes": 6287,
    "tabs_static": [],
    "data_scripts": [
     "data/site-nav.js"
@@ -62,7 +62,7 @@
    "folder": "Dau-khi",
    "file": "Dau-khi/index.html",
    "routed": true,
-   "bytes": 161082,
+   "bytes": 161081,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -223,7 +223,7 @@
    "folder": "Sugar",
    "file": "Sugar/index.html",
    "routed": true,
-   "bytes": 103902,
+   "bytes": 103901,
    "tabs_static": [
     "'+key+'",
     "mt1",
@@ -332,7 +332,7 @@
    "folder": "Bank",
    "file": "Bank/index.html",
    "routed": true,
-   "bytes": 25057,
+   "bytes": 25056,
    "tabs_static": [
     "mt1",
     "mt2",
@@ -402,7 +402,7 @@
    "folder": "Chung-khoan",
    "file": "Chung-khoan/index.html",
    "routed": true,
-   "bytes": 1608,
+   "bytes": 1607,
    "tabs_static": [],
    "data_scripts": [
     "data/site-nav.js"
@@ -431,7 +431,7 @@
    "folder": "Dien",
    "file": "Dien/index.html",
    "routed": true,
-   "bytes": 126140,
+   "bytes": 126139,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -584,7 +584,7 @@
    "folder": "Bat-dong-san",
    "file": "Bat-dong-san/index.html",
    "routed": true,
-   "bytes": 248382,
+   "bytes": 248381,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -708,7 +708,7 @@
    "folder": "Bat-dong-san-KCN",
    "file": "Bat-dong-san-KCN/index.html",
    "routed": true,
-   "bytes": 40809,
+   "bytes": 40808,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -837,7 +837,7 @@
    "folder": "Det-may",
    "file": "Det-may/index.html",
    "routed": true,
-   "bytes": 96070,
+   "bytes": 96069,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -966,7 +966,7 @@
    "folder": "Cang-bien",
    "file": "Cang-bien/index.html",
    "routed": true,
-   "bytes": 83431,
+   "bytes": 83430,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1090,7 +1090,7 @@
    "folder": "Nong-nghiep",
    "file": "Nong-nghiep/index.html",
    "routed": true,
-   "bytes": 15066,
+   "bytes": 15065,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -1173,7 +1173,7 @@
    "folder": "Thuy-san",
    "file": "Thuy-san/index.html",
    "routed": true,
-   "bytes": 2781,
+   "bytes": 2780,
    "tabs_static": [],
    "data_scripts": [],
    "app_scripts": [],
@@ -1186,7 +1186,7 @@
    "folder": "Van-tai-bien",
    "file": "Van-tai-bien/index.html",
    "routed": true,
-   "bytes": 86458,
+   "bytes": 86457,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1308,7 +1308,7 @@
    "folder": "Hang-khong",
    "file": "Hang-khong/index.html",
    "routed": true,
-   "bytes": 50759,
+   "bytes": 50758,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1430,7 +1430,7 @@
    "folder": "Thep",
    "file": "Thep/index.html",
    "routed": true,
-   "bytes": 63621,
+   "bytes": 63620,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1559,7 +1559,7 @@
    "folder": "Xay-dung",
    "file": "Xay-dung/index.html",
    "routed": true,
-   "bytes": 69995,
+   "bytes": 69994,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1687,7 +1687,7 @@
    "folder": "Vat-lieu-xay-dung",
    "file": "Vat-lieu-xay-dung/index.html",
    "routed": true,
-   "bytes": 70816,
+   "bytes": 70815,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1810,7 +1810,7 @@
    "folder": "Nhua",
    "file": "Nhua/index.html",
    "routed": true,
-   "bytes": 44011,
+   "bytes": 44010,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1923,7 +1923,7 @@
    "folder": "Bao-hiem",
    "file": "Bao-hiem/index.html",
    "routed": true,
-   "bytes": 1644,
+   "bytes": 1643,
    "tabs_static": [],
    "data_scripts": [
     "data/site-nav.js"
@@ -1952,7 +1952,7 @@
    "folder": "Ban-le",
    "file": "Ban-le/index.html",
    "routed": true,
-   "bytes": 67167,
+   "bytes": 67166,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2073,7 +2073,7 @@
    "folder": "Chan-nuoi",
    "file": "Chan-nuoi/index.html",
    "routed": true,
-   "bytes": 46371,
+   "bytes": 46370,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2193,7 +2193,7 @@
    "folder": "Sua",
    "file": "Sua/index.html",
    "routed": true,
-   "bytes": 36872,
+   "bytes": 36871,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2317,7 +2317,7 @@
    "folder": "Bia",
    "file": "Bia/index.html",
    "routed": true,
-   "bytes": 43520,
+   "bytes": 43519,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2441,7 +2441,7 @@
    "folder": "O-to-xe-may",
    "file": "O-to-xe-may/index.html",
    "routed": true,
-   "bytes": 42315,
+   "bytes": 42314,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2563,7 +2563,7 @@
    "folder": "Duoc",
    "file": "Duoc/index.html",
    "routed": true,
-   "bytes": 59728,
+   "bytes": 59727,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2684,7 +2684,7 @@
    "folder": "Phan-bon",
    "file": "Phan-bon/index.html",
    "routed": true,
-   "bytes": 13278,
+   "bytes": 13277,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -2772,7 +2772,7 @@
    "folder": "Xut-clo",
    "file": "Xut-clo/index.html",
    "routed": true,
-   "bytes": 13047,
+   "bytes": 13046,
    "tabs_static": [
     "input",
     "mt1",
@@ -2856,7 +2856,7 @@
    "folder": "Vien-thong",
    "file": "Vien-thong/index.html",
    "routed": true,
-   "bytes": 5959,
+   "bytes": 5958,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -2937,7 +2937,7 @@
    "folder": "Cao-su",
    "file": "Cao-su/index.html",
    "routed": true,
-   "bytes": 11985,
+   "bytes": 11984,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -3020,7 +3020,7 @@
    "folder": "Ca-tra",
    "file": "Ca-tra/index.html",
    "routed": true,
-   "bytes": 66584,
+   "bytes": 66583,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -3152,7 +3152,7 @@
    "folder": "Tom",
    "file": "Tom/index.html",
    "routed": true,
-   "bytes": 66069,
+   "bytes": 66068,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -3286,7 +3286,7 @@
    "folder": "duong",
    "file": "duong/index.html",
    "routed": false,
-   "bytes": 636,
+   "bytes": 635,
    "tabs_static": [],
    "data_scripts": [],
    "app_scripts": [

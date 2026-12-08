@@ -1,0 +1,40 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/fmc-monthly.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "FMC (Sao Ta) monthly bulletins are published irregularly on fimexvn.com and only HOP NHAT bulletins are read (6-month/annual summaries are cumulative and not read as months), so months without a bulletin stay null (normalized.json coverage lists them). bulletin_consolidated_revenue_usd exists only 2025-08..2026-01 (bulletin format change). update_fmc_monthly.py runs daily (day 1-15) and keeps existing data on fetch errors.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fmc/normalized.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "FMC (Sao Ta) monthly bulletins are published irregularly on fimexvn.com and only HOP NHAT bulletins are read (6-month/annual summaries are cumulative and not read as months), so months without a bulletin stay null (normalized.json coverage lists them). bulletin_consolidated_revenue_usd exists only 2025-08..2026-01 (bulletin format change). update_fmc_monthly.py runs daily (day 1-15) and keeps existing data on fetch errors.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fmc/observations.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "FMC (Sao Ta) monthly bulletins are published irregularly on fimexvn.com and only HOP NHAT bulletins are read (6-month/annual summaries are cumulative and not read as months), so months without a bulletin stay null (normalized.json coverage lists them). bulletin_consolidated_revenue_usd exists only 2025-08..2026-01 (bulletin format change). update_fmc_monthly.py runs daily (day 1-15) and keeps existing data on fetch errors.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fmc/verified.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "FMC (Sao Ta) monthly bulletins are published irregularly on fimexvn.com and only HOP NHAT bulletins are read (6-month/annual summaries are cumulative and not read as months), so months without a bulletin stay null (normalized.json coverage lists them). bulletin_consolidated_revenue_usd exists only 2025-08..2026-01 (bulletin format change). update_fmc_monthly.py runs daily (day 1-15) and keeps existing data on fetch errors.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

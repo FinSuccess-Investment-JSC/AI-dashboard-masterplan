@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:43:37+00:00",
+ "updated_at": "2026-12-08T17:57:13+00:00",
  "tasks": [
   {
    "task_id": "P0-inventory",
@@ -149,7 +149,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Dau-khi: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -163,13 +163,18 @@
    "affected_files": [
     "Dau-khi"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 6. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-sugar",
@@ -178,7 +183,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Sugar: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -192,13 +197,18 @@
    "affected_files": [
     "Sugar"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-bank",
@@ -207,7 +217,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Bank: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -221,13 +231,18 @@
    "affected_files": [
     "Bank"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 167. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-securities",
@@ -236,7 +251,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Chung-khoan: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -250,13 +265,18 @@
    "affected_files": [
     "Chung-khoan"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-power",
@@ -265,7 +285,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Dien: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -279,13 +299,18 @@
    "affected_files": [
     "Dien"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 2. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-realestate",
@@ -294,7 +319,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Bat-dong-san: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -308,13 +333,18 @@
    "affected_files": [
     "Bat-dong-san"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-industrial",
@@ -323,7 +353,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Bat-dong-san-KCN: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -337,13 +367,18 @@
    "affected_files": [
     "Bat-dong-san-KCN"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 12. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-textile",
@@ -352,7 +387,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Det-may: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -366,13 +401,18 @@
    "affected_files": [
     "Det-may"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 2. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-port",
@@ -381,7 +421,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Cang-bien: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -395,13 +435,18 @@
    "affected_files": [
     "Cang-bien"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 13. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-agri",
@@ -410,7 +455,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Nong-nghiep: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -424,13 +469,18 @@
    "affected_files": [
     "Nong-nghiep"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 46. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-seafood",
@@ -439,7 +489,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Thuy-san: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -453,13 +503,18 @@
    "affected_files": [
     "Thuy-san"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-shipping",
@@ -468,7 +523,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Van-tai-bien: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -482,13 +537,18 @@
    "affected_files": [
     "Van-tai-bien"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 15. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-aviation",
@@ -497,7 +557,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Hang-khong: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -511,13 +571,18 @@
    "affected_files": [
     "Hang-khong"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-steel",
@@ -526,7 +591,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Thep: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -540,13 +605,18 @@
    "affected_files": [
     "Thep"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 28. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-construction",
@@ -555,7 +625,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Xay-dung: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -569,13 +639,18 @@
    "affected_files": [
     "Xay-dung"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-materials",
@@ -584,7 +659,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Vat-lieu-xay-dung: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -598,13 +673,18 @@
    "affected_files": [
     "Vat-lieu-xay-dung"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 2. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-plastic",
@@ -613,7 +693,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Nhua: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -627,13 +707,18 @@
    "affected_files": [
     "Nhua"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-insurance",
@@ -642,7 +727,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Bao-hiem: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -656,13 +741,18 @@
    "affected_files": [
     "Bao-hiem"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 20. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-retail",
@@ -671,7 +761,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Ban-le: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -685,13 +775,18 @@
    "affected_files": [
     "Ban-le"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-livestock",
@@ -700,7 +795,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Chan-nuoi: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -714,13 +809,18 @@
    "affected_files": [
     "Chan-nuoi"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-dairy",
@@ -729,7 +829,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Sua: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -743,13 +843,18 @@
    "affected_files": [
     "Sua"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-beer",
@@ -758,7 +863,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Bia: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -772,13 +877,18 @@
    "affected_files": [
     "Bia"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-auto",
@@ -787,7 +897,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for O-to-xe-may: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -801,13 +911,18 @@
    "affected_files": [
     "O-to-xe-may"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-pharma",
@@ -816,7 +931,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Duoc: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -830,13 +945,18 @@
    "affected_files": [
     "Duoc"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-fertilizer",
@@ -845,7 +965,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Phan-bon: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -859,13 +979,18 @@
    "affected_files": [
     "Phan-bon"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 1. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-chloralkali",
@@ -874,7 +999,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Xut-clo: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -888,13 +1013,18 @@
    "affected_files": [
     "Xut-clo"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-telecom",
@@ -903,7 +1033,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Vien-thong: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -917,13 +1047,18 @@
    "affected_files": [
     "Vien-thong"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 32. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-rubber",
@@ -932,7 +1067,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Cao-su: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -946,13 +1081,18 @@
    "affected_files": [
     "Cao-su"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 26. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-pangasius",
@@ -961,7 +1101,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Ca-tra: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -975,13 +1115,18 @@
    "affected_files": [
     "Ca-tra"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 24. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-dq-shrimp",
@@ -990,7 +1135,7 @@
    "tab_id": null,
    "description": "Triage DQ issues for Tom: verify each P0/P1 against the source, fix with audit trail + regression test, else record reason",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-dq-engine",
     "P0-browser-baseline"
@@ -1004,13 +1149,18 @@
    "affected_files": [
     "Tom"
    ],
-   "checkpoint": null,
-   "completed_batches": [],
+   "checkpoint": "Triage done 2026-12-09 (verdicts in DQ_VERDICTS.d, reports in quality/triage/). Remaining CONFIRMED P1 rows on this page: 0. Next: act on next_action of each CONFIRMED verdict with source evidence.",
+   "completed_batches": [
+    {
+     "at": "2026-12-08T17:57:13+00:00",
+     "batch": "triage verdicts"
+    }
+   ],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-08T17:57:13+00:00"
   },
   {
    "task_id": "P1-formula-audit",
@@ -1019,7 +1169,7 @@
    "tab_id": null,
    "description": "Audit shared calc modules (data-math.js, industry-fin, peer-valuation, YoY/MoM/QoQ/TTM/CAGR/margins) + unit tests incl. missing/zero-denominator edge cases",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-inventory"
    ],
@@ -1029,7 +1179,7 @@
     "no silent nearest-period fallback"
    ],
    "affected_files": [],
-   "checkpoint": "F-CHT-01..03 fixed (label-matched YoY in chart-types, 29 copies), browser-verified; remaining F-SV-01 (P3) + 11 RISK items in FORMULA_AUDIT.csv for review",
+   "checkpoint": "Fixed P0 F-SC-01/02, P1 F-IF-03 (+F-CT-02/03, F-PV-01), P2 F-CHT-01..03, all browser-verified. Left: F-SV-01 (P3 heatmap negative base), 11 RISK + 1 UNCLEAR rows in FORMULA_AUDIT.csv, F-CT-05 browser check (Dien group+ROE)",
    "completed_batches": [
     {
      "at": "2026-12-08T17:26:34+00:00",
@@ -1048,10 +1198,10 @@
     }
    ],
    "remaining_batches": [],
-   "last_commit": null,
+   "last_commit": "6c82077d3",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:39:01+00:00"
+   "updated_at": "2026-12-08T17:55:31+00:00"
   },
   {
    "task_id": "P1-cross-consistency",
@@ -1060,7 +1210,7 @@
    "tab_id": null,
    "description": "Same-definition series across sectors (Brent, coal, USD/VND, steel price, power output) use one canonical dataset",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "REVIEW_REQUIRED",
    "dependencies": [
     "P0-dq-engine"
    ],
@@ -1069,7 +1219,7 @@
     "canonical source chosen or kept separate with reason"
    ],
    "affected_files": [],
-   "checkpoint": "cross_consistency.py: 9 benchmark concepts; Brent in 10 files / 4 definitions (no data error found, consolidation proposed), USD/VND 9 copies consistent, urea 2 and coal 1 DIFFERENT pairs to review",
+   "checkpoint": "Decide canonical Brent monthly (6 copies of WB Pink avg) and USD/VND (9 copies); review urea (2) and coal (1) DIFFERENT pairs",
    "completed_batches": [
     {
      "at": "2026-12-08T17:55:11+00:00",
@@ -1078,10 +1228,10 @@
     }
    ],
    "remaining_batches": [],
-   "last_commit": null,
+   "last_commit": "6c82077d3",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:55:12+00:00"
+   "updated_at": "2026-12-08T17:55:36+00:00"
   },
   {
    "task_id": "P1-source-validation",
@@ -1090,7 +1240,7 @@
    "tab_id": null,
    "description": "Reachability + content check of every registry source URL; reliability tier review",
    "priority": "P1",
-   "status": "QUEUED",
+   "status": "PAUSED",
    "dependencies": [
     "P0-inventory"
    ],
@@ -1099,7 +1249,7 @@
     "no CAPTCHA/paywall bypass"
    ],
    "affected_files": [],
-   "checkpoint": "reachability: 134 distinct URLs, 114 reachable; 404: rubber.public.markets (aseanrubber ARBC), rubber.manual.plantation-map (vra.com.vn); 403/captcha = bot walls, not bypassed; 32 items have no URL",
+   "checkpoint": "Reachability done (114/134). Left: content check (does page still hold the series), fix 2 x 404 (aseanrubber ARBC, vra.com.vn), reliability tier review of 271 'Unverified' domains",
    "completed_batches": [
     {
      "at": "2026-12-08T17:06:26+00:00",
@@ -1108,10 +1258,10 @@
     }
    ],
    "remaining_batches": [],
-   "last_commit": null,
+   "last_commit": "6c82077d3",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:06:26+00:00"
+   "updated_at": "2026-12-08T17:55:33+00:00"
   },
   {
    "task_id": "P2-schema-spec",
@@ -1120,7 +1270,7 @@
    "tab_id": null,
    "description": "Canonical schema spec + metric/unit/methodology registries + JSON-schema validators",
    "priority": "P2",
-   "status": "QUEUED",
+   "status": "COMPLETED",
    "dependencies": [
     "P0-dq-engine"
    ],
@@ -1132,7 +1282,7 @@
     "validator tests"
    ],
    "affected_files": [],
-   "checkpoint": "SCHEMA_SPEC.md, UNIT/METRIC/METHODOLOGY registries, strict validator, read-only adapters for 70 legacy observation datasets (19,752 records, value parity 100% vs independent Number() reference); 43 conflicting duplicates + 955 ERROR rows listed for triage",
+   "checkpoint": "SCHEMA_SPEC v1.0.0, registries, strict validator + tests, read-only adapters over 70 datasets / 19,752 records, value parity 100%",
    "completed_batches": [
     {
      "at": "2026-12-08T17:52:46+00:00",
@@ -1141,10 +1291,10 @@
     }
    ],
    "remaining_batches": [],
-   "last_commit": null,
+   "last_commit": "6c82077d3",
    "retry_count": 0,
    "blockers": [],
-   "updated_at": "2026-12-08T17:52:47+00:00"
+   "updated_at": "2026-12-08T17:55:39+00:00"
   },
   {
    "task_id": "P2-legacy-adapters",
@@ -1415,6 +1565,31 @@
    "retry_count": 0,
    "blockers": [],
    "updated_at": null
+  },
+  {
+   "task_id": "P1-cf-da-zero",
+   "phase": "P1",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "cf_annual depreciation (da) = 0.0 for most years in HRC, DRC, BRR, SBA financials: check whether missing values were coded as 0",
+   "priority": "P1",
+   "status": "QUEUED",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "verdict per ticker against BCTC",
+    "fix builder so missing stays null",
+    "regression test"
+   ],
+   "affected_files": [
+    "data/*-financials.json"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": "2026-12-08T17:57:13+00:00"
   }
  ]
 }

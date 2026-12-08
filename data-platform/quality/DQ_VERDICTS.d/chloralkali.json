@@ -1,0 +1,94 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/chloralkali-data.json",
+    "series_prefix": "data/chloralkali-data.json#$.fin.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC list (checks.cf_year_mismatch records sum_quarters vs annual with a year field), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali-data.json",
+    "series_prefix": "data/chloralkali-data.json#$.fin.cf_annual"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual CF lines in cf_annual: working-capital changes exist only for 2019 in the VNDirect annual statement (other years null at source); arrays align to years, not periods",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali-data.json",
+    "series_prefix": "data/chloralkali-data.json#$.fin.data"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cash-flow (LCTT) items: the scripts/build_*_financials.py docstring nulls the quarterly cash-flow lines of any year whose 4 quarters do not reconcile (>5%) to the VNDirect annual figure (pre-2024 quarterly CF on VNDirect is neither standalone nor cumulative); annual CF is shown from cf_annual, so missing quarters or a CF tail one quarter shorter than the P&L are by design (tier C, VNDirect finfo)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali-data.json",
+    "series_prefix": "data/chloralkali-data.json#$.p4.quarterly"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "multi-resolution storage: the WiData series is held as quarterly 2018..Q1/2024, monthly from 2024-03 and weekly from 2026-02 (method field); the quarterly slice ends 2024-03 by design and the monthly/weekly slices carry recent data (captured 2026-12-02)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali-data.json",
+    "series_prefix": "data/chloralkali-data.json#$.naoh.quarterly"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "multi-resolution storage: the WiData series is held as quarterly 2018..Q1/2024, monthly from 2024-03 and weekly from 2026-02 (method field); the quarterly slice ends 2024-03 by design and the monthly/weekly slices carry recent data (captured 2026-12-02)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali/naoh-price.json",
+    "series_prefix": "data/chloralkali/naoh-price.json#$.quarterly"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "multi-resolution storage: the WiData series is held as quarterly 2018..Q1/2024, monthly from 2024-03 and weekly from 2026-02 (method field); the quarterly slice ends 2024-03 by design and the monthly/weekly slices carry recent data (captured 2026-12-02)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali/p4-price.json",
+    "series_prefix": "data/chloralkali/p4-price.json#$.quarterly"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "multi-resolution storage: the WiData series is held as quarterly 2018..Q1/2024, monthly from 2024-03 and weekly from 2026-02 (method field); the quarterly slice ends 2024-03 by design and the monthly/weekly slices carry recent data (captured 2026-12-02)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali-data.json",
+    "series_prefix": "data/chloralkali-data.json#$.plants.production"
+   },
+   "verdict": "EXPECTED",
+   "reason": "HVT annual report discloses commercial (thuong pham) sales only for 2019-2021 (plants.json gaps: BCTN has production only, no sales except thuong pham 2019-2021); no later figure exists to enter",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/chloralkali/plants.json",
+    "series_prefix": "data/chloralkali/plants.json#$.production"
+   },
+   "verdict": "EXPECTED",
+   "reason": "HVT annual report discloses commercial (thuong pham) sales only for 2019-2021 (plants.json gaps: BCTN has production only, no sales except thuong pham 2019-2021); no later figure exists to enter",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

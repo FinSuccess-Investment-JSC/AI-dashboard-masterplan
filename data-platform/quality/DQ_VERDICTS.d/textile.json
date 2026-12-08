@@ -1,0 +1,94 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/textile-financials.json",
+    "series_prefix": "data/textile-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QA log block (checks.*: tickers/years that failed reconciliation), not a time series; the years listed are just the mismatching years.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/textile-financials.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/textile-financials.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT. Remaining stale items are single cash-flow/working-capital lines (e.g. chg_inventory) that a company reports only in some quarters or years; core P&L and balance-sheet series are current to 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/textile-wi-data.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "WiData commodity series (MEG, PTA, yarn_cn) mix frequencies: quarter-end points 2022-12..2024-06, then monthly from 2024-09 to 2026-12; the engine reads them as monthly with gaps.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/textile-inputs.js",
+    "series_prefix": "data/textile-inputs.js#$TEXTILE_INPUTS.textile_average_worker_income.series[TNG",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "TNG average worker income ends 2024 while peers (TCM, MSH, VGG, VGT) have 2025 from BCTN 2025; TNG's 2025 annual report is out, so this is a not-yet-backfilled point on Det-may dm-49..52.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09",
+   "next_action": "Add TNG 2025 average monthly income from TNG BCTN 2025 (tier C, WiData document source) to textile.inputs, keeping the series' own definition."
+  },
+  {
+   "match": {
+    "file": "data/textile-inputs.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual worker-income series, one per source with its own definition (registry textile.inputs 'thu nhap hang nam'): HTG discloses only 2023-2024; the NSO manufacturing figure for 2025 is not yet released (the 2024 labour report was uploaded 2026-05).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/textile/inputs.json",
+    "series_prefix": "data/textile/inputs.json#$.textile_average_worker_income.series[TNG",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "TNG average worker income ends 2024 while peers (TCM, MSH, VGG, VGT) have 2025 from BCTN 2025; TNG's 2025 annual report is out, so this is a not-yet-backfilled point on Det-may dm-49..52.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09",
+   "next_action": "Add TNG 2025 average monthly income from TNG BCTN 2025 (tier C, WiData document source) to textile.inputs, keeping the series' own definition."
+  },
+  {
+   "match": {
+    "file": "data/textile/inputs.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Annual worker-income series, one per source with its own definition (registry textile.inputs 'thu nhap hang nam'): HTG discloses only 2023-2024; the NSO manufacturing figure for 2025 is not yet released (the 2024 labour report was uploaded 2026-05).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/textile/tariff_shares.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Manually compiled snapshot (_meta.compiled 2026-10-08): annual US import-share series 2020-2025 plus 2026_8M YTD; us_clothing_is_ratio monthly is point-in-time from OTEXA (lag about 2 months).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

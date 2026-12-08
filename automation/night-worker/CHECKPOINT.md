@@ -13,3 +13,11 @@ Resume: read `NIGHT_WORKER_RULES.md`, then `python scripts/platform/task_queue.p
   - `P0-cloud-execution`: unattended runs need either GitLab runner + `claude -p` with a subscription token in a masked CI
     variable, or a GitHub `claude/` branch exception. Remote Control only works while the PC is on.
 - Task queue: 50 tasks (per-sector DQ triage generated from discovered routes).
+
+## 2026-12-09 ~01:30 — end of run 1
+- Done: P0-inventory, P0-browser-baseline, P0-dq-engine, P2-schema-spec. P1 triage of all sectors (49 verdict files).
+- Fixes: COR-0001..0005 in `data-platform/quality/DATA_CORRECTIONS.csv` (each with test + browser check).
+- Open P1 = 433 rows = 40 CONFIRMED verdicts → per-sector tasks `P1-dq-*` are PAUSED with the count and next action.
+- Review needed: `P1-cross-consistency` (canonical Brent/USDVND), formula RISK rows.
+- Resume with `python scripts/platform/task_queue.py next`. Regenerate: inventory.py, dq_engine.py (≈60 s),
+  schema_registry.py (≈5 s), cross_consistency.py (≈20 s), browser_smoke.py (≈45 min, background).

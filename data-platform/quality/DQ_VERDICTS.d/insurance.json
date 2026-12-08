@@ -1,0 +1,46 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/insurance-public-data.json",
+    "series_prefix": "data/insurance-public-data.json#$.blocks.macro."
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec. (household_deposits).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/insurance-public-data.json",
+    "series_prefix": "data/insurance-public-data.json#$.blocks.ratio_ins.by_symbol.BVH"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "ratio_ins BVH revenue-mix columns (c4-c8) are null for 2024Q1-Q4 and 2026Q1-Q3 in Wi ratio_ins (BIC filled through 2026Q3), so the BVH 2026 mix is blank; other columns exist.",
+   "next_action": "Check Wi ratio_ins for BVH vs BVH BCTC notes; fill from BCTC (tier C) or hide BVH in the mix chart for those quarters. Page Bao-hiem/index.html.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/insurance-wi-data.json",
+    "series_prefix": "data/insurance-wi-data.json#$.blocks.macro."
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec. (household_deposits).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/insurance-wi-data.json",
+    "series_prefix": "data/insurance-wi-data.json#$.blocks.ratio_ins.by_symbol.BVH"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "ratio_ins BVH revenue-mix columns (c4-c8) are null for 2024Q1-Q4 and 2026Q1-Q3 in Wi ratio_ins (BIC filled through 2026Q3), so the BVH 2026 mix is blank; other columns exist.",
+   "next_action": "Check Wi ratio_ins for BVH vs BVH BCTC notes; fill from BCTC (tier C) or hide BVH in the mix chart for those quarters. Page Bao-hiem/index.html.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

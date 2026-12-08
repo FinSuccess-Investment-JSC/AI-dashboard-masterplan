@@ -1,0 +1,15 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/daily-data.js",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "SECTOR_DAILY.sources.vn_power_daily solar record is a frozen snapshot ending 2024-06-03 (EVN daily output). assets/sector-layout.js and catalyst-board.js still read it (catalyst-board hides after 7 days; the power flow chart footer prints the old date).",
+   "next_action": "Decide: refresh vn_power_daily from its source (EVN/NLDC daily output) or retire the feed and its readers. Page Dien/index.html (power flow chart).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

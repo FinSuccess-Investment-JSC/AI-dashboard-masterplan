@@ -1,0 +1,130 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.bank-ratios."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.yield-funding."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.asset-quality."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.other-funding."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Quarterly bank block still ends 2026Q2 (lag 161 d) although Q3/2026 BCTC were published in late Oct; bank-wi-status.json (2026-12-02) reports latest_observation 2026Q2 for bank-ratios, yield-funding, income, asset-quality, repricing, other-funding. Wi ratio_bank_ttm/sector_ratio_bank not yet carrying Q3 at last pull, or routine did not re-pull.",
+   "next_action": "Re-run Wi bank.wi.quarterly pull (ratio_bank_ttm, sector_ratio_bank, 2026Q3); if Wi still lacks Q3, fall back to VNDirect BCTC for the 27 banks, then python scripts/build_bank_wi.py. Page Bank/index.html (bank-ratios, yield-funding, asset-quality, other-funding blocks).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.deposit-rates."
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly-binned refinancing-rate variant (policy rate steps; Q3 value equals Q2 unless NHNN changed rates); daily/OMO policy-rate blocks are current to 2026-12-02. Low risk.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.money-market."
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly-binned refinancing-rate variant, same as deposit-rates; daily series current to 2026-12-01.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.valuation.data.sector_daily"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Sector P/B-P/E daily chart ends 2026-10-08 while the per-bank snapshot price_date is 2026-12-01 (Bank/app/bank-wi.js prints the last sector date in the insight text). Raw data/raw/wi/sector_ratio_daily_107.json was not re-pulled after 10-08.",
+   "next_action": "Re-pull Wi sector_ratio_daily sector_id=107 to data/raw/wi/sector_ratio_daily_107.json and rebuild with scripts/build_bank_wi.py. Page Bank/index.html (P/B-P/E ngành chart).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.sessions"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "HNX primary-auction sessions end 2026-10-21 (weekly Wednesdays 28/10-02/12 absent) while yield curves run to 2026-12-02; raw gbond_primary_auctions.json not refreshed (or auctions not pulled).",
+   "next_action": "Re-pull Wi gbond primary auctions into data/raw/wi/gbond_primary_auctions.json then build_bank_wi.py; if HNX held none, add a note. Page Bank/index.html (bonds-macro).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.bonds-macro.data.auctions"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Each auctions[bond_ticker=...] is a one-off bond with its own few auction dates; the engine reads it as a weekly series. Gaps are weeks without an auction of that bond.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.funding."
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.credit."
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bank-wi-data.js",
+    "series_prefix": "data/bank-wi-data.js#$BANK_WI_DATA.blocks.credit-sectors."
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:26:41+00:00",
- "commit": "edabd7c6fcd70019ec13263df5a7b4ef29a06577",
+ "generated_at": "2026-12-08T17:57:41+00:00",
+ "commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
  "note": "Static markup only. JS-rendered charts are merged from data-platform/browser/CHART_INTEGRITY_REPORT.csv.",
  "blocks": [
   {

@@ -1,0 +1,162 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/electricity-consumption/qc.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QC table of months with output per unit x year (counts, EVN geography key), not a time series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=ANNUAL|geography_id=EVNCPC|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNCPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=ANNUAL|geography_id=EVNHANOI|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNHANOI ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=ANNUAL|geography_id=EVNHCMC|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNHCMC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=ANNUAL|geography_id=EVNNPC|geography_scope_version=2019-01|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope 2019-01 for EVNNPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=ANNUAL|geography_id=EVNSPC|geography_scope_version=2019-01|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope 2019-01 for EVNSPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=MONTHLY|geography_id=EVNCPC|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNCPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=MONTHLY|geography_id=EVNHANOI|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNHANOI ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=MONTHLY|geography_id=EVNHCMC|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNHCMC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=MONTHLY|geography_id=EVNNPC|geography_scope_version=2019-01|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope 2019-01 for EVNNPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=MONTHLY|geography_id=EVNSPC|geography_scope_version=2019-01|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope 2019-01 for EVNSPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=QUARTERLY|geography_id=EVNCPC|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNCPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=QUARTERLY|geography_id=EVNHCMC|geography_scope_version=BASELINE|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope BASELINE for EVNHCMC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=QUARTERLY|geography_id=EVNNPC|geography_scope_version=2019-01|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope 2019-01 for EVNNPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json",
+    "series_prefix": "data/electricity-consumption/timeseries.json#$[frequency=QUARTERLY|geography_id=EVNSPC|geography_scope_version=2019-01|"
+   },
+   "verdict": "EXPECTED",
+   "reason": "legacy geography scope 2019-01 for EVNSPC ends 2025-06 when EVN re-scoped to the 2025-07 version (geography.json); successor series continue under scope 2025-07",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/electricity-consumption/timeseries.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "registry power.electricity-consumption: EVN/utilities publish segment-level consumption irregularly (press release, quarterly/annual report); EVN-group series reach 2026-10; remaining sparse segment series are published-growth-only points; pipeline QC 2026-12-07 shows 0 errors",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}
