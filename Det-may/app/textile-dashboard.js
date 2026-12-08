@@ -30,7 +30,7 @@ if(chain){
  [...chain.children].filter(e=>e!==heading).forEach(e=>{e.classList.add('conf-note');e.dataset.snapshotAt='08/10/2026'});
  const w=220,h=65;
  const nodes=[
-  ['cotton',25,40,['Bông · xơ PSF','ICE · PTA/MEG Trung Quốc']],['yarn',315,40,['Kéo sợi','STK · ADS']],['fabric',605,40,['Dệt · nhuộm hoàn tất','Nhập ~17 tỷ USD vải/năm']],
+  ['cotton',25,40,['Bông · xơ PSF','Cotlook A · PTA/MEG Trung Quốc']],['yarn',315,40,['Kéo sợi','STK · ADS']],['fabric',605,40,['Dệt · nhuộm hoàn tất','Nhập ~17 tỷ USD vải/năm']],
   ['garment',605,165,['May (CMT · FOB)','TCM · TNG · MSH · GIL']],['brand',895,165,['Nhãn hàng Mỹ, EU, Nhật','Nike · Adidas · Uniqlo · H&M…']],
   ['vinatex',315,165,['Tập đoàn','VGT (Vinatex)']],['import',315,290,['Vải, nguyên phụ liệu nhập','Trung Quốc · Hàn Quốc · Đài Loan']],['policy',895,290,['Thuế quan · FTA · xuất xứ','Mục 301 12,5% · EVFTA · CPTPP']]
  ];
@@ -153,7 +153,7 @@ if(yc.length&&cc.length&&document.getElementById('chYarnSpread')){
  legend('chYarnSpread',[['Sợi cotton',C.navy],['Bông xơ',C.teal],['Chênh lệch',C.gold]]);
  fillTable('tbl-yarn-spread',['Kỳ','Sợi (CNY/t)','Bông (CNY/t)','Chênh lệch'],rs.slice().reverse().map(r=>[mon(r.date),nf(r.value,0),nf(cm[ym(r.date)].value,0),nf(r.value-cm[ym(r.date)].value,0)]));
  sourceLine('chYarnSpread',[['Sina Finance · ZCE','https://finance.sina.com.cn/futures/quotes/CY0.shtml']],short(yc.at(-1).date),'Hợp đồng liên tục sợi cotton (CY) trừ bông (CF) trên sàn Trịnh Châu, giá đóng cửa phiên cuối tháng, cùng CNY/tấn; chuỗi liên tục có bước nhảy khi chuyển hợp đồng. Chênh lệch là biên gia công kéo sợi trước chi phí điện, lao động; không phải biên của doanh nghiệp Việt Nam.');
- insight('chYarnSpread','Chênh lệch sợi – bông là thước đo biên kéo sợi của cả vùng: thu hẹp nghĩa là nhà sợi không chuyển được giá bông sang khách. Nhà sợi Việt Nam bán theo giá sợi Trung Quốc nên đi cùng chiều.');
+ insight('chYarnSpread','Chênh lệch giá sợi cotton − bông xơ trên sàn Trịnh Châu: phần chênh giữa giá đầu ra và giá nguyên liệu của khâu kéo sợi bông. Chưa trừ định mức tiêu hao bông, lao động, điện, khấu hao nên không phải biên lợi nhuận.');
 }
 const psf=P('psf'),pta=P('pta'),meg=P('meg');
 if(psf.length&&document.getElementById('chPoly')){
@@ -261,9 +261,9 @@ if(psf.length&&pta.length&&meg.length&&document.getElementById('chPsfSpread')){
  barLineChart('chPsfSpread',{categories:rs.map(r=>mon(r.date)),series:[{name:'PSF − (0,86 PTA + 0,34 MEG)',color:C.navy,values:rs.map(r=>Math.round(sp(r)))},{name:'Sợi cotton − bông',color:C.gold,kind:'line',values:rs.map(ysp)}],unit:'CNY/tấn',digits:0,height:260,rotateLabels:true});
  legend('chPsfSpread',[['PSF − (0,86 PTA + 0,34 MEG)',C.navy],['Sợi cotton − bông',C.gold]]);
  fillTable('tbl-psf-spread',['Kỳ','PSF','PTA','MEG','Chênh polyester','Chênh sợi − bông'],rs.slice().reverse().map(r=>[mon(r.date),nf(r.value,0),nf(tm[ym(r.date)].value,0),nf(mm[ym(r.date)].value,0),nf(sp(r),0),nf(ysp(r),0)]));
- sourceLine('chPsfSpread',[['Sina Finance · ZCE, DCE','https://finance.sina.com.cn/futures/quotes/PF0.shtml']],short(rs.at(-1).date),'Ước tính theo định mức 0,86 PTA + 0,34 MEG.');
+ sourceLine('chPsfSpread',[['Sina Finance · ZCE, DCE','https://finance.sina.com.cn/futures/quotes/PF0.shtml']],short(rs.at(-1).date),'Định mức ngành 0,86 tấn PTA + 0,34 tấn MEG cho 1 tấn polyester (tỷ lệ hóa học lý thuyết 0,865 + 0,323, MEG thực tế cao hơn do hao hụt); ba giá cùng CNY/tấn.');
  const L=rs.at(-1),P3=rs.at(-4);
- insight('chPsfSpread','Chênh polyester '+nf(sp(L),0)+' CNY/t'+(P3?' (3 tháng trước '+nf(sp(P3),0)+')':'')+'. Chênh nới là nhóm sợi tổng hợp (STK) có dư địa biên; chênh sợi − bông cho ADS.');
+ insight('chPsfSpread','Chênh lệch giá PSF so với chi phí nguyên liệu theo định mức: '+nf(sp(L),0)+' CNY/t'+(P3?' (3 tháng trước '+nf(sp(P3),0)+')':'')+'. Chưa trừ điện, nhân công, khấu hao; không phải biên lợi nhuận.');
 }
 const isS=S('us_apparel_is'),usx=S('exp_textile_us');
 if(isS.length&&usx.length&&document.getElementById('chLeadLag')){

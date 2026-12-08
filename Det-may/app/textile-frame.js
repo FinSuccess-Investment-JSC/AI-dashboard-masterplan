@@ -50,30 +50,36 @@ const OV = [
    Câu hỏi: main = chart trả lời chính, sup = chart/bảng phụ. Thẻ ở sub-tab khác: thẻ dẫn (link), không nhân bản. */
 // Chart cần ở sub-tab khác: vẽ lại một bản ngay tại chỗ (TWIN), không dùng thẻ dẫn "Xem chart ở…".
 const TWIN = (q, id, blk) => ({q, id, twin: blk});
+// 08/12/2026 (rà soát tinh gọn): mỗi chart trả lời một câu hỏi, không lặp giữa các sub-tab.
+// Gộp: dm-04 (XK tháng) vào dm-42 (1.1, Tháng/Quý/Năm/Lũy kế); dm-05, dm-22, dm-23, dm-43 vào dm-55 (thị trường).
+// Bỏ khỏi giao diện (vào details.of-rest, không xóa): bảng nhiệt .fsv-heat, Twin dm-09 ở Sợi & xơ,
+// dm-35 (kiểm định tương quan tồn kho/doanh số Mỹ với XK sang Mỹ ở độ trễ 0–12 tháng không ổn định giữa các giai đoạn: xem Det-may/BO-CUC-BUC-TRANH-NGANH.md).
+// Khâu không có câu hỏi nào dựng được thì không hiện tiêu đề khâu.
 const PICT = [
-  {k: 'all', t: 'Toàn ngành', title: 'Toàn ngành dệt may', goal: 'Xuất khẩu tổng, tín hiệu đơn hàng và chỉ báo so cùng kỳ của cả ngành.',
-    asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]), items: [
-    {grp: 'Xuất khẩu'},
-    {q: 'Kim ngạch xuất khẩu dệt may tăng bao nhiêu mỗi năm?', id: 'tx-q-export', main: ['dm-42']},
+  {k: 'all', t: 'Toàn ngành', title: 'Toàn ngành dệt may', goal: 'Quy mô, tốc độ tăng trưởng, mùa vụ và cơ cấu xuất khẩu của ngành dệt may Việt Nam.',
+    asof: () => asofText([['XK', mon(last('exp_textile')?.date)], ['P/E', dmy(peLast())]]),
+    flow: [['size', 'Quy mô', 'Kim ngạch và mùa vụ xuất khẩu'], ['mix', 'Cơ cấu', 'Khối FDI và khối trong nước']], items: [
+    {stage: 'size'},
+    {q: 'Kim ngạch xuất khẩu dệt may tăng bao nhiêu?', id: 'tx-q-export', main: ['dm-42']},
+    {q: 'Xuất khẩu dệt may phân bổ thế nào trong năm?', id: 'tx-q-season', main: ['dm-53']},
+    {stage: 'mix'},
     {q: 'Xuất khẩu dệt may đến từ doanh nghiệp FDI hay doanh nghiệp trong nước?', id: 'tx-q-fdi', main: ['dm-41']},
-    {q: 'Xuất khẩu dệt may đi những thị trường nào?', id: 'tx-q-markets', main: ['dm-43']},
-    // 01/12/2026: bỏ nhóm Đơn hàng (1.4 "Kho bán lẻ Mỹ có báo trước đơn hàng…", bản vẽ lại của dm-35): trùng 4.4 ở Thị trường & nhãn hàng.
-    {grp: 'Chỉ báo so cùng kỳ'},
-    {q: 'Chỉ báo nào đang tăng, chỉ báo nào giảm so với cùng kỳ?', id: 'tx-q-heat', main: ['.fsv-heat']},
+    {q: 'Khối nào đóng góp vào tăng trưởng xuất khẩu?', id: 'tx-q-fdicontrib', main: ['dm-54']},
   ]},
-  {k: 'yarn', t: 'Sợi & xơ', title: 'Sợi & xơ', goal: 'Giá bông, xơ polyester → chênh lệch kéo sợi → xuất khẩu xơ sợi (STK, ADS).',
+  {k: 'yarn', t: 'Sợi & xơ', title: 'Sợi & xơ', goal: 'Giá bông, xơ polyester → chênh lệch giá đầu ra – nguyên liệu của khâu sợi → xuất khẩu xơ sợi (STK, ADS).',
     asof: () => asofText([['giá xơ sợi', dmy(last('psf')?.date)], ['XK', mon(last('exp_yarn')?.date)]]),
-    flow: [['in', 'Đầu vào', 'Giá bông, xơ polyester, PTA/MEG'], ['prod', 'Sản xuất', 'Chênh lệch kéo sợi'], ['out', 'Đầu ra', 'Xuất khẩu xơ, sợi']], items: [
+    flow: [['in', 'Đầu vào', 'Giá bông, xơ polyester, PTA/MEG; nhập bông, xơ sợi'], ['prod', 'Sản xuất', 'Chênh lệch giá đầu ra – nguyên liệu'], ['out', 'Đầu ra', 'Xuất khẩu xơ, sợi: lượng và giá']], items: [
     {stage: 'in'},
-    {q: 'Giá bông đang lên hay xuống?', id: 'tx-q-cotton', main: ['dm-10']},
+    {q: 'Giá bông thế giới đang lên hay xuống?', id: 'tx-q-cotton', main: ['dm-10']},
+    {q: 'Việt Nam nhập bao nhiêu bông, xơ sợi và với giá nào?', id: 'tx-q-cottonimp', main: ['dm-56']},
     {q: 'Xơ polyester và nguyên liệu PTA, MEG đang đi hướng nào?', id: 'tx-q-poly', main: ['dm-12']},
     {stage: 'prod'},
-    {q: 'Biên kéo sợi đang nới hay hẹp lại?', id: 'tx-q-spread', main: ['dm-17'], sup: ['dm-11']},
+    {q: 'Chênh lệch giá xơ PSF với nguyên liệu PTA, MEG nới hay hẹp lại?', id: 'tx-q-spread', main: ['dm-17']},
+    {q: 'Chênh lệch giá sợi cotton với bông xơ nới hay hẹp lại?', id: 'tx-q-yarnspread', main: ['dm-11']},
     {stage: 'out'},
-    {q: 'Xuất khẩu xơ, sợi đang tăng hay giảm?', id: 'tx-q-yarnexp', main: ['dm-08']},
-    TWIN('Sợi trong nước đi vào vải: nhà dệt có sản xuất thêm vải?', 'tx-q-yarnfabric', 'dm-09'),
+    {q: 'Xuất khẩu xơ, sợi tăng nhờ lượng hay nhờ giá?', id: 'tx-q-yarnexp', main: ['dm-57']},
   ]},
-  {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí lao động → sản lượng vải, quần áo → mặt hàng xuất khẩu.',
+  {k: 'garment', t: 'Dệt nhuộm – May', title: 'Dệt nhuộm – May', goal: 'Vải, phụ liệu nhập và chi phí sản xuất → sản lượng vải, quần áo → mặt hàng may xuất khẩu.',
     asof: () => asofText([['sản lượng', mon(last('garments')?.date)], ['nhập khẩu', mon(last('imp_fabric')?.date)], ['Mỹ nhập', mon(last('us_6204_vn')?.date)]]),
     flow: [['in', 'Đầu vào', 'Nguyên liệu và chi phí sản xuất'], ['prod', 'Sản xuất', 'Sản lượng vải và quần áo'], ['out', 'Đầu ra', 'Mặt hàng may xuất khẩu']], items: [
     {stage: 'in'},
@@ -83,24 +89,24 @@ const PICT = [
     {q: 'Nhà dệt trong nước có sản xuất thêm vải?', id: 'tx-q-fabric', main: ['dm-09']},
     {q: 'Sản lượng quần áo đang tăng hay giảm?', id: 'tx-q-garment', main: ['dm-06']},
     {stage: 'out'},
-    {q: 'Xuất khẩu hàng dệt, may theo tháng đang đi hướng nào?', id: 'tx-q-garmentexp', main: ['dm-04']},
-    {q: 'Mỹ đang mua nhiều hơn mặt hàng may nào của Việt Nam?', id: 'tx-q-hs', main: ['dm-37']},
+    {q: 'Mỹ đang nhập nhiều hơn mặt hàng may nào từ Việt Nam?', id: 'tx-q-hs', main: ['dm-37']},
   ]},
-  {k: 'market', t: 'Thị trường & nhãn hàng', title: 'Thị trường & nhãn hàng', goal: 'Cầu cuối ở Mỹ và tồn kho nhãn hàng → đơn hàng về nhà may Việt Nam → xuất khẩu theo thị trường, thị phần.',
-    asof: () => asofText([['bán lẻ Mỹ', mon(last('us_apparel_retail')?.date)], ['XK', mon(last('exp_textile_us')?.date)]]),
-    flow: [['in', 'Đầu vào', 'Bán lẻ, tồn kho Mỹ và nhãn hàng'], ['prod', 'Sản xuất', 'Đơn hàng về nhà may Việt Nam'], ['out', 'Đầu ra', 'Xuất khẩu theo thị trường, thị phần']], items: [
-    {stage: 'in'},
+  {k: 'market', t: 'Thị trường & nhãn hàng', title: 'Thị trường & nhãn hàng', goal: 'Nhu cầu tiêu dùng → tồn kho bán lẻ và nhãn hàng → nhu cầu nhập khẩu → vị thế xuất khẩu của Việt Nam.',
+    asof: () => asofText([['bán lẻ Mỹ', mon(last('us_apparel_retail')?.date)], ['EU nhập', mon(last('eu_app_ext')?.date)], ['XK', mon(last('exp_textile_us')?.date)]]),
+    flow: [['demand', 'Nhu cầu tiêu dùng', 'Bán lẻ quần áo'], ['stock', 'Tồn kho', 'Cửa hàng bán lẻ và nhãn hàng lớn'], ['import', 'Nhu cầu nhập khẩu', 'Nhập khẩu may mặc của thị trường lớn'], ['vn', 'Vị thế Việt Nam', 'Xuất khẩu theo thị trường, thị phần']], items: [
+    {stage: 'demand'},
     {q: 'Người Mỹ đang mua thêm hay bớt quần áo?', id: 'tx-q-usretail', main: ['dm-27']},
+    {stage: 'stock'},
     {q: 'Kho bán lẻ quần áo Mỹ đang thừa hay thiếu hàng?', id: 'tx-q-usis', main: ['dm-32']},
     {q: 'Nhãn hàng lớn đang xả kho hay tích kho?', id: 'tx-q-brands', main: ['dm-28']},
-    {stage: 'prod'},
-    {q: 'Kho Mỹ có báo trước đơn hàng của Việt Nam?', id: 'tx-q-leadlag', main: ['dm-35']},
-    {q: 'Doanh nghiệp dệt may có khách hàng là ai?', id: 'tx-q-link', main: ['dm-33']},
-    {stage: 'out'},
-    {q: 'Xuất khẩu đang dựa vào thị trường nào?', id: 'tx-q-mkt', main: ['dm-05'], sup: ['dm-22']},
-    {q: 'Xuất khẩu sang Mỹ năm nay nhanh hay chậm hơn năm trước?', id: 'tx-q-usytd', main: ['dm-23']},
+    {stage: 'import'},
+    {q: 'EU đang nhập thêm hay bớt quần áo?', id: 'tx-q-eudemand', main: ['dm-58']},
+    {stage: 'vn'},
+    {q: 'Xuất khẩu dệt may đang dựa vào thị trường nào?', id: 'tx-q-mkt', main: ['dm-55']},
     {q: 'Việt Nam có đang lấy thêm thị phần ở Mỹ?', id: 'tx-q-usshare', main: ['dm-20'], sup: ['dm-36']},
-    {q: 'Ở EU, Nhật, Hàn Việt Nam còn dư địa bao nhiêu?', id: 'tx-q-other', main: ['dm-34']},
+    {q: 'Việt Nam có đang lấy thêm thị phần ở EU?', id: 'tx-q-eushare', main: ['dm-59']},
+    {q: 'Ở EU, Nhật, Hàn thị phần của Việt Nam thay đổi thế nào?', id: 'tx-q-other', main: ['dm-34']},
+    {q: 'Doanh nghiệp dệt may có khách hàng là ai?', id: 'tx-q-link', main: ['dm-33']},
   ]},
 ];
 const POLICY = {k: 'policy', t: 'Chính sách', title: 'Chính sách', goal: 'Thuế Mỹ, FTA và xuất xứ, chi phí trong nước, phòng vệ thương mại sợi, văn bản mới duyệt.'};
@@ -313,11 +319,12 @@ function buildPicture() {
     if (s.k === 'all') { const k = window.TX_KPIS?.(); if (k) p.append(k); }  // ô số xuất khẩu ở đầu sub-tab (textile-export.js), không để trong chart
     if (s === POLICY) buildPolicy(p);
     else {
-      let qn = 0;
+      let qn = 0, stage = null;
       s.items.forEach(it => {
         if (it.grp) { p.append(el('h3', 'pp-grp', esc(it.grp))); return; }
-        if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); const h = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); h.id = `tx-st-${s.k}-${f[0]}`; p.append(h); return; }
-        const q = it.twin ? twinQ(it, `${i + 1}.${qn + 1}`) : question(it, `${i + 1}.${qn + 1}`); if (q) { qn++; p.append(q); }
+        // Tiêu đề khâu chỉ gắn khi khâu có ít nhất một câu hỏi dựng được (khâu chờ nguồn dữ liệu thì ẩn).
+        if (it.stage) { const f = s.flow.find(x => x[0] === it.stage); stage = el('div', 'pp-stage', `<span>${f[1]}</span><h3>${esc(f[2])}</h3>`); stage.id = `tx-st-${s.k}-${f[0]}`; return; }
+        const q = it.twin ? twinQ(it, `${i + 1}.${qn + 1}`) : question(it, `${i + 1}.${qn + 1}`); if (q) { qn++; if (stage) { p.append(stage); stage = null; } p.append(q); }
       });
     }
     nav.append(b); sec.append(p);

@@ -44,11 +44,13 @@ class TextileExportTests(unittest.TestCase):
 
     def test_page_order(self):
         frame = (ROOT / 'Det-may' / 'app' / 'textile-frame.js').read_text(encoding='utf-8')
-        i42, i41, i43 = (frame.index(f"main: ['{b}']") for b in ('dm-42', 'dm-41', 'dm-43'))
+        # 08/12/2026: dm-43 (thị trường năm) gộp vào dm-55 (thị trường tháng/quý/năm/lũy kế); thẻ dm-43 vẫn giữ trong HTML
+        i42, i41, i55 = (frame.index(f"main: ['{b}']") for b in ('dm-42', 'dm-41', 'dm-55'))
         self.assertLess(i42, i41)
-        self.assertLess(i41, i43)
+        self.assertLess(i41, i55)
+        self.assertNotIn("main: ['dm-43']", frame)
         html = (ROOT / 'Det-may' / 'index.html').read_text(encoding='utf-8')
-        for b in ('dm-42', 'dm-43'):
+        for b in ('dm-42', 'dm-43', 'dm-55'):
             self.assertIn(f'data-block-id="{b}"', html)
 
 
