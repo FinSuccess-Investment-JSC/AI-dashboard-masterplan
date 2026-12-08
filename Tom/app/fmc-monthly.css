@@ -1,0 +1,51 @@
+.fmc-monthly .fmc-kpis {
+  grid-template-columns: repeat(auto-fit, minmax(min(145px, 100%), 1fr));
+  gap: 8px;
+}
+.fmc-monthly .fmc-kpis .card {
+  min-width: 0;
+  padding: 12px;
+}
+.fmc-monthly .fmc-kpis .value {
+  font-size: clamp(16px, 2vw, 23px);
+}
+.fmc-monthly .fmc-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-block: 12px;
+}
+.fmc-monthly .fmc-picker {
+  display: inline-flex;
+  margin-block: 6px;
+}
+.fmc-monthly .axis-btn {
+  padding: 5px 10px;
+}
+.fmc-monthly .fmc-card {
+  min-width: 0;
+}
+.fmc-monthly .fmc-canvas {
+  position: relative;
+  min-width: 0;
+  height: clamp(230px, 35vw, 300px);
+}
+.fmc-monthly .fmc-coverage {
+  margin-block: 18px;
+}
+.fmc-monthly .fmc-coverage td {
+  white-space: normal;
+}
+@media (max-width: 700px) {
+  .fmc-monthly .grid.two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.fmc-monthly .fmc-card[hidden] {
+  display: none;
+}
+.fmc-monthly .subhead { font-size: 17px; color: var(--fs-navy, #1d2678); margin: 22px 0 10px; border-left: 3px solid #14998d; padding-left: 10px; }
+.fmc-monthly .note-icon { font-size: 12px; color: #596272; margin-top: 8px; }
+.fmc-monthly .source-note { font-size: 12px; color: #596272; margin-top: 8px; }
+.fmc-monthly .fmc-kpis .card.kpi .value { font-size: clamp(18px, 1.8vw, 24px) !important; line-height: 1.2 !important; }
