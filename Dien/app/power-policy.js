@@ -348,225 +348,13 @@ function dppaInit(host) {
   if (!fl) DienBoot.add(1500, useFmp); // dien-boot.js
 }
 
-/* ---------- 1.1 Quy hoạch điện VIII thay đổi thế nào? (dự thảo điều chỉnh so với phương án trước) ----------
-   Dữ liệu: P.plan.revision (data/power-policy.json). Chart vẽ SVG theo bề rộng thật của khung để chữ không co nhỏ trên điện thoại. */
-const gw = v => nf(v / 1000, 1);
-const RV_GROUP = {re: 'Tái tạo', storage: 'Lưu trữ', thermal: 'Nhiệt điện', other: 'Hạt nhân, nhập khẩu'};
-const RV_CAT = {lng: 'LNG', gas: 'Khí nội địa', coal: 'Than', nuclear: 'Hạt nhân'};
-const RV_STAGE = {op: 'Đã vận hành', build: 'Đang xây dựng', prep: 'Chuẩn bị đầu tư', reserve: 'Dự phòng trong QH'};
-// Mốc: "2028" · "2027–2028" · "2029-10" (tháng) · "từ 2031" (mô hình chọn, mở về phía sau)
-function rvMs(s) {
-  let m;
-  if ((m = String(s).match(/^từ (\d{4})$/))) return {open: true, a: +m[1], text: `từ ${m[1]}, do mô hình chọn`};
-  if ((m = String(s).match(/^(\d{4})[–-](\d{4})$/))) return {a: +m[1], b: +m[2] + 1, text: `${m[1]}–${m[2]}`};
-  if ((m = String(s).match(/^(\d{4})-(\d{2})$/))) return {pt: +m[1] + (+m[2] - .5) / 12, a: +m[1], text: `T${m[2]}/${m[1]}`};
-  if ((m = String(s).match(/^(\d{4})$/))) return {pt: +m[1] + .5, a: +m[1], text: m[1]};
-  return null;
-}
-const rvStart = s => { const m = rvMs(s); return m ? m.a : 9999; };
-function rvTip(host) {
-  // Một tooltip nổi dùng chung cho các chart của mục; mở bằng chuột hoặc focus bàn phím.
-  let t = host.querySelector('.pp-rv-tip');
-  if (!t) { t = el('div', 'pp-rv-tip'); t.setAttribute('role', 'tooltip'); t.hidden = true; host.append(t); }
-  const show = (html, target, ev) => {
-    t.innerHTML = html; t.hidden = false;
-    const hb = host.getBoundingClientRect(), r = ev && ev.clientX != null ? {x: ev.clientX, y: ev.clientY} : (() => { const b = target.getBoundingClientRect(); return {x: b.left + b.width / 2, y: b.top}; })();
-    const w = t.offsetWidth, h = t.offsetHeight;
-    let x = r.x - hb.left + 14, y = r.y - hb.top + 14;
-    if (x + w > hb.width - 4) x = Math.max(4, r.x - hb.left - w - 14);
-    if (y + h > hb.height + 40) y = Math.max(4, r.y - hb.top - h - 10);
-    t.style.left = x + 'px'; t.style.top = y + 'px';
-  };
-  const hide = () => { t.hidden = true; };
-  return {show, hide};
-}
-function rvDumbbell(rows, year, width, sel) {
-  const narrow = width < 620, W = Math.max(300, width), lw = narrow ? 12 : 190, rw = narrow ? 8 : (width < 820 ? 84 : 176), rh = narrow ? 46 : 32, top = 8;
-  const vals = rows.flatMap(r => [r.v[year].old, r.v[year].new]).filter(v => v != null);
-  const top0 = Math.max(...vals) / 1000, step = [5, 10, 20, 25, 50].find(s => top0 / s <= (narrow ? 4 : 6)) || 50, max = Math.ceil(top0 / step) * step;
-  const x0 = lw, x1 = W - rw - (narrow ? 16 : 8), x = v => x0 + (x1 - x0) * (v / 1000) / max, H = top + rows.length * rh + 22;
-  let grid = '';
-  for (let t = 0; t <= max; t += step) grid += `<line x1="${x(t * 1000)}" x2="${x(t * 1000)}" y1="${top}" y2="${H - 20}" class="gl"/><text x="${x(t * 1000)}" y="${H - 6}" text-anchor="middle" class="ax" style="font-size:11px">${nf(t)}</text>`;
-  const body = rows.map((r, i) => {
-    const o = r.v[year].old, n = r.v[year].new, y = top + i * rh, cy = narrow ? y + 31 : y + 16, miss = o == null || n == null, d = miss ? null : n - o;
-    const dtxt = miss ? 'không có số' : d === 0 ? '0 GW' : `${sg(d / 1000, 1)} GW`;
-    const lab = narrow
-      ? `<text x="${x0}" y="${y + 14}" class="lb" style="font-weight:600">${esc(r.label)}</text><text x="${W - 8}" y="${y + 14}" text-anchor="end" class="vl rv-d">${esc(dtxt)}</text>`
-      : `<text x="${lw - 10}" y="${cy + 4}" text-anchor="end" class="lb">${esc(r.label)}</text><text x="${x1 + 14}" y="${cy + 4}" class="vl rv-d">${esc(dtxt)}</text>${miss || width < 820 ? '' : `<text x="${x1 + 84}" y="${cy + 4}" class="ax" style="font-size:10.5px;font-weight:500">${gw(o)} → ${gw(n)}</text>`}`;
-    const dots = miss ? `<text x="${x0}" y="${cy + 4}" class="ax" style="font-size:11px;font-weight:500">Bảng nguồn không có dòng này</text>`
-      : `<line x1="${x(o)}" x2="${x(n)}" y1="${cy}" y2="${cy}" class="rv-link"/><circle cx="${x(o)}" cy="${cy}" r="5.5" class="rv-old"/><circle cx="${x(n)}" cy="${cy}" r="6" class="rv-new g-${r.group}"/>`;
-    return `<g class="rv-row${r.gantt ? ' rv-click' : ''}${sel === r.id ? ' on' : ''}" data-id="${esc(r.id)}" tabindex="0" role="button" aria-label="${esc(r.label)} ${year}: ${miss ? 'không có số' : `${gw(o)} → ${gw(n)} GW, ${dtxt}`}"><rect x="0" y="${y}" width="${W}" height="${rh}" class="rv-hit"/>${lab}${dots}</g>`;
-  }).join('');
-  return `<svg class="pp-svg pp-rv-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Công suất ${year} theo loại nguồn: phương án trước và dự thảo">${grid}${body}${narrow ? '' : `<text x="${x1 + 14}" y="${H - 6}" class="ax" style="font-size:10.5px;font-weight:500">GW</text>`}</svg>`;
-}
-function rvGantt(list, width, asOf) {
-  const narrow = width < 620, W = Math.max(300, width), lw = narrow ? 8 : 250, y0 = 2025, y1 = 2041, rh = narrow ? 58 : 44, top = 22;
-  const x = v => lw + (W - 12 - lw) * (Math.min(Math.max(v, y0), y1) - y0) / (y1 - y0), H = top + list.length * rh + 6;
-  let grid = '';
-  for (let y = y0; y <= y1; y++) { const lab = !narrow || (y - y0) % 3 === 0; grid += `<line x1="${x(y)}" x2="${x(y)}" y1="${top - 4}" y2="${H - 4}" class="gl"/>${lab && y < y1 ? `<text x="${x(y) + 2}" y="${top - 8}" class="ax" style="font-size:10.5px">${y}</text>` : ''}`; }
-  const nx = x(+asOf.slice(0, 4) + (+asOf.slice(5, 7) - .5) / 12);
-  grid += `<line x1="${nx}" x2="${nx}" y1="${top - 4}" y2="${H - 4}" class="rv-now"/>`;
-  const mark = (ms, cy, cls) => {
-    if (!ms) return '';
-    if (ms.open) { const a = x(ms.a), b = Math.min(x(y1), a + (narrow ? 46 : 70)); return `<line x1="${a}" x2="${b}" y1="${cy}" y2="${cy}" class="rv-open ${cls}"/><path d="M${b - 7} ${cy - 5}L${b} ${cy}L${b - 7} ${cy + 5}" class="rv-open ${cls}" fill="none"/><circle cx="${a}" cy="${cy}" r="3.5" class="rv-open-s ${cls}"/><text x="${b + 4}" y="${cy + 4}" class="rv-mtxt ${cls}">mô hình chọn</text>`; }
-    if (ms.pt != null) return `<circle cx="${x(ms.pt)}" cy="${cy}" r="5.5" class="rv-pt ${cls}"/>`;
-    return `<rect x="${x(ms.a)}" y="${cy - 5}" width="${Math.max(6, x(ms.b) - x(ms.a))}" height="10" rx="5" class="rv-bar ${cls}"/>`;
-  };
-  const body = list.map((p, i) => {
-    const y = top + i * rh, oy = narrow ? y + 32 : y + 14, ny = narrow ? y + 46 : y + 30, mo = rvMs(p.old), mn = rvMs(p.new);
-    const st = RV_STAGE[p.stage] + (mn && mn.open ? ' · mốc do mô hình chọn' : '');
-    const lab = narrow
-      ? `<text x="${lw}" y="${y + 13}" class="lb" style="font-weight:600">${esc(p.name)} <tspan class="rv-mw">· ${nf(p.mw)} MW</tspan></text><text x="${lw}" y="${y + 25}" class="rv-st st-${mn && mn.open ? 'model' : p.stage}">${esc(st)}</text>`
-      : `<text x="${lw - 10}" y="${y + 18}" text-anchor="end" class="lb" style="font-weight:600">${esc(p.name)} <tspan class="rv-mw">· ${nf(p.mw)} MW</tspan></text><text x="${lw - 10}" y="${y + 32}" text-anchor="end" class="rv-st st-${mn && mn.open ? 'model' : p.stage}">${esc(st)}</text>`;
-    return `<g class="rv-prow" data-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.name)}, ${nf(p.mw)} MW: ${esc(mo ? mo.text : p.old)} → ${esc(mn ? mn.text : p.new)}"><rect x="0" y="${y}" width="${W}" height="${rh}" class="rv-hit"/>${lab}${mark(mo, oy, 'o')}${mark(mn, ny, 'n')}</g>`;
-  }).join('');
-  return `<svg class="pp-svg pp-rv-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="group" aria-label="Mốc vận hành dự án: mốc trước và mốc trong dự thảo">${grid}${body}</svg>`;
-}
-function rvCsv(name, head, rows) {
-  const q = v => { const s = v == null ? '' : String(v); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  const blob = new Blob(['﻿' + [head, ...rows].map(r => r.map(q).join(',')).join('\n')], {type: 'text/csv;charset=utf-8'});
-  const a = el('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
-}
-let rvDlg;
-function openRevision(year) {
-  const R = P.plan.revision, D = R.doc, MX = R.mix, G = R.gantt;
-  if (!rvDlg) {
-    rvDlg = el('dialog', 'pp-dialog pp-drawer'); rvDlg.setAttribute('aria-labelledby', 'pp-rv-dlg-t'); document.body.append(rvDlg);
-    rvDlg.addEventListener('click', e => { if (e.target === rvDlg) rvDlg.close(); });
-  }
-  const rowsY = MX.rows.map(r => ({cells: [r.label, {html: nf(r.v[year].old), num: 1}, {html: nf(r.v[year].new), num: 1}, {html: r.v[year].old == null ? '—' : sg(r.v[year].new - r.v[year].old, 0), num: 1}]}));
-  rvDlg.innerHTML = `<div class="pp-dlg-head"><div><div class="pp-badges">${badge('st-Draft', 'Dự thảo')}${badge('', D.scenario)}</div><h3 id="pp-rv-dlg-t">Giải thích &amp; căn cứ</h3><div style="font-size:12px;color:#64748B">${esc(D.round)} · ${esc(D.version)} · ${dmy(D.date)}</div></div><button type="button" class="pp-close" aria-label="Đóng">×</button></div>
-    <div class="pp-dlg-body">
-      <section><h4>Hồ sơ</h4><dl class="pp-kv"><dt>Tài liệu</dt><dd>${esc(D.name)}</dd><dt>Đơn vị lập</dt><dd>${esc(D.author)}</dd><dt>Phiên bản</dt><dd>${esc(D.version)} · ${dmy(D.date)} <small style="color:#64748B">(${esc(D.date_note)})</small></dd><dt>Trạng thái</dt><dd>${esc(D.status)}</dd><dt>Kịch bản áp dụng</dt><dd>${esc(D.scenario_text)}</dd><dt>Mốc đã phê duyệt</dt><dd>${link(R.baseline.url, R.baseline.label)} ngày ${dmy(R.baseline.date)}</dd></dl></section>
-      <section><h4>Ba loại mốc trên trang</h4><ul style="margin:0;padding-left:18px"><li><b>Chỉ tiêu QĐ 768</b>: mức pháp lý đang hiệu lực, dạng dải thấp–cao (chế độ “Mục tiêu QĐ 768”).</li><li><b>${esc(MX.old_label)}</b>: ${esc(MX.old_def)}.</li><li><b>${esc(MX.new_label)}</b>: kết quả kịch bản chính của dự thảo.</li></ul></section>
-      <section><h4>Đọc đúng chart</h4><ul style="margin:0;padding-left:18px">${R.reading.map(s => `<li>${esc(s)}</li>`).join('')}</ul><p style="margin:6px 0 0">${esc(R.lng_reason)}</p></section>
-      <section><h4>Bảng và trang trong PDF</h4><ul style="margin:0;padding-left:18px"><li>Phụ tải: ${esc(R.demand.source)}</li><li>Cơ cấu nguồn: ${esc(MX.sources['2030'].table)} (2030, tr. ${esc(MX.sources['2030'].page)}), ${esc(MX.sources['2035'].table)} (2035, tr. ${esc(MX.sources['2035'].page)})</li><li>Mốc dự án: Bảng 5.2–5.4 (tr. 182–183), 5.6 (tr. 185), 5.7 (tr. 187–188)</li><li>Vốn đầu tư: Bảng 9.1 (tr. 404)</li><li>Chọn kịch bản chính: mục 5.3.3 (tr. 233)</li></ul></section>
-      <section><h4>Dữ liệu gốc</h4><details><summary>Cơ cấu công suất ${year} (MW)</summary>${table(['Loại nguồn', MX.old_label, MX.new_label, 'Chênh lệch'], rowsY, {min: 420})}</details>
-        <details><summary>Mốc ${G.projects.length} dự án</summary>${table(['Dự án', 'MW', 'Mốc trước', 'Dự thảo', 'Nguồn'], G.projects.map(p => ({cells: [p.name, {html: nf(p.mw), num: 1}, p.old, p.new, `${p.table}, tr. ${p.page}`]})), {min: 520})}</details>
-        <p style="margin:8px 0 0;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="pp-rv-btn" data-csv="mix">Tải CSV cơ cấu nguồn</button><button type="button" class="pp-rv-btn" data-csv="prj">Tải CSV mốc dự án</button></p></section>
-    </div>`;
-  rvDlg.querySelector('.pp-close').addEventListener('click', () => rvDlg.close());
-  rvDlg.querySelectorAll('[data-csv]').forEach(b => b.addEventListener('click', () => {
-    if (b.dataset.csv === 'mix') rvCsv('qhd8-co-cau-nguon.csv', ['loai_nguon', 'nam', 'phuong_an_truoc_mw', 'du_thao_kb2a_mw', 'bang', 'trang'], MX.rows.flatMap(r => ['2030', '2035'].map(y => [r.label, y, r.v[y].old, r.v[y].new, MX.sources[y].table, MX.sources[y].page])));
-    else rvCsv('qhd8-moc-du-an.csv', ['du_an', 'nhom', 'mw', 'chu_dau_tu', 'moc_truoc', 'moc_du_thao', 'tinh_trang', 'vuong_mac', 'bang', 'trang'], G.projects.map(p => [p.name, RV_CAT[p.cat], p.mw, p.owner, p.old, p.new, p.status, p.issue || '', p.table, p.page]));
-  }));
-  if (typeof rvDlg.showModal === 'function') rvDlg.showModal(); else rvDlg.setAttribute('open', '');
-}
-function planRevision(host, mod) {
-  const R = P.plan.revision, Q = P.plan, MX = R.mix, G = R.gantt, DM = R.demand, CX = R.capex, D = R.doc;
-  const st = {mode: 'cmp', year: '2030', all: false, sel: null, cat: '', gall: false};
-  // Nhãn phiên bản cạnh tiêu đề mục; câu dẫn đã là kết luận của mục.
-  const head = mod.querySelector('.pp-mh');
-  if (head && !head.querySelector('.pp-rv-ver')) head.insertAdjacentHTML('beforeend', `<span class="pp-rv-ver" title="${esc(D.name)} · ${esc(D.status)}">${esc(D.version)} · ${dmy(D.date)} · ${esc(D.scenario)}</span><span class="pp-badge st-Draft">Chưa phê duyệt</span>`);
-  const pct = (a, b) => sg((b - a) / a * 100, 1) + '%';
-  host.innerHTML = `<div class="pp-rv-demand" tabindex="0"><span>${esc(DM.label)}</span><b>${nf(DM.high.old, 1)} → ${nf(DM.high.new, 1)}</b><small>${esc(DM.unit)} · ${pct(DM.high.old, DM.high.new)}</small></div>
-    <div class="viz-block pp-rv-block" data-b="mix"><div class="pp-rv-h"><div><div class="chart-title">Nguồn điện nào tăng, nguồn nào giảm?</div><div class="chart-sub pp-rv-sub"></div></div>
-      <div class="pp-rv-ctl"><div class="pp-seg" role="group" aria-label="Chế độ xem"><button type="button" data-mode="cmp">So sánh hai phương án</button><button type="button" data-mode="qd">Mục tiêu QĐ 768</button></div><div class="pp-seg" role="group" aria-label="Năm"><button type="button" data-year="2030">2030</button><button type="button" data-year="2035">2035</button></div></div></div>
-      <p class="pp-rv-ins"></p><div class="pp-rv-chart"></div><div class="pp-legend pp-rv-leg"></div><div class="pp-rv-more"></div><div class="pp-src pp-rv-src"></div></div>
-    <div class="viz-block pp-rv-block" data-b="gantt"><div class="pp-rv-h"><div><div class="chart-title">Dự án nào đổi mốc vận hành?</div><div class="chart-sub">năm vận hành · trên: ${esc(G.old_label)} · dưới: ${esc(G.new_label)}</div></div>
-      <div class="pp-rv-ctl"><div class="pp-seg pp-rv-cats" role="group" aria-label="Lọc loại dự án"><button type="button" data-cat="">Tất cả</button>${Object.entries(RV_CAT).map(([k, v]) => `<button type="button" data-cat="${k}">${esc(v)}</button>`).join('')}</div></div></div>
-      <p class="pp-rv-ins">${esc(G.insight)}</p><div class="pp-rv-gantt"></div>
-      <div class="pp-legend"><span><i class="rv-k o"></i>mốc trước</span><span><i class="rv-k n"></i>mốc dự thảo (điểm: một năm · thanh: khoảng năm)</span><span><i class="rv-k a"></i>→ từ năm X, do mô hình chọn</span><span><i class="rv-k now"></i>${dmy(P.as_of)}</span></div>
-      <div class="pp-rv-gmore"></div><div class="pp-src">Nguồn: ${esc(D.version)} · Bảng 5.2–5.4, 5.6, 5.7 (tr. 182–188), phương án 1 dùng cho kịch bản chính</div></div>
-    <div class="viz-block pp-rv-block pp-rv-capex" data-b="capex"><div class="chart-title">Vốn nguồn và vốn lưới thay đổi thế nào?</div><div class="chart-sub">${esc(CX.unit)} · ${esc(CX.period)}</div><p class="pp-rv-ins">${esc(CX.insight)}</p>
-      <div class="pp-rv-cx">${(() => { const mx = Math.max(...CX.rows.map(r => r.total)); return CX.rows.map(r => `<div class="pp-rv-cxr" tabindex="0" title="${esc(r.label)}: nguồn ${nf(r.source, 1)} + lưới ${nf(r.grid, 1)} = ${nf(r.total, 1)} tỷ USD (${esc(r.ref)})"><span class="lb">${esc(r.label)}</span><div class="bar" style="width:${(r.total / mx * 100).toFixed(1)}%"><i class="s" style="flex:${r.source}"></i><i class="g" style="flex:${r.grid}"><em>lưới ${nf(r.grid, 1)}</em></i></div><b>${nf(r.total, 1)}</b></div>`).join(''); })()}</div>
-      <div class="pp-legend"><span><i style="background:var(--pp-navy)"></i>Nguồn điện</span><span><i style="background:var(--pp-teal)"></i>Lưới truyền tải</span></div>
-      <div class="pp-src">Nguồn: ${link(R.baseline.url, 'QĐ 768/QĐ-TTg')} · ${esc(D.version)}, Bảng 9.1 (tr. 404)</div></div>`;
-  const tip = rvTip(host), byRow = Object.fromEntries(MX.rows.map(r => [r.id, r])), byPrj = Object.fromEntries(G.projects.map(p => [p.id, p]));
-  const dm = host.querySelector('.pp-rv-demand'), dmTip = `<b>${esc(DM.label)}</b><br>${nf(DM.high.old, 1)} → ${nf(DM.high.new, 1)} ${esc(DM.unit)} (${sg(DM.high.diff, 1)})<br>Kịch bản cơ sở: ${nf(DM.base.old, 1)} → ${nf(DM.base.new, 1)} (${sg(DM.base.diff, 1)}; ${pct(DM.base.old, DM.base.new)})<br>Pmax 2030: ${nf(DM.pmax.old, 1)} → ${nf(DM.pmax.new, 1)} GW<br><small>${esc(DM.note)} ${esc(DM.source)}.</small>`;
-  dm.addEventListener('mouseenter', e => tip.show(dmTip, dm, e)); dm.addEventListener('focus', () => tip.show(dmTip, dm)); dm.addEventListener('mouseleave', tip.hide); dm.addEventListener('blur', tip.hide);
-  const mixBlock = host.querySelector('[data-b=mix]'), chart = mixBlock.querySelector('.pp-rv-chart');
-  const width = node => Math.floor(node.getBoundingClientRect().width || node.parentElement.getBoundingClientRect().width || 900);
-  function drawMix() {
-    mixBlock.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === st.mode)));
-    mixBlock.querySelectorAll('[data-year]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.year === st.year)); b.disabled = st.mode === 'qd'; b.title = st.mode === 'qd' ? 'Chỉ áp dụng cho chế độ so sánh hai phương án' : ''; });
-    const sub = mixBlock.querySelector('.pp-rv-sub'), ins = mixBlock.querySelector('.pp-rv-ins'), leg = mixBlock.querySelector('.pp-rv-leg'), more = mixBlock.querySelector('.pp-rv-more'), src = mixBlock.querySelector('.pp-rv-src');
-    if (st.mode === 'qd') {
-      sub.textContent = 'MW · dải thấp–cao theo QĐ 768 · vạch đen: thực tế cuối 2025 · gió ngoài khơi, hạt nhân: mốc 2030–2035';
-      ins.textContent = R.qd768_insight || '';
-      chart.innerHTML = `<div class="pp-rv-scroll">${ranges((Q.targets || []).map(t => ({label: t.source, low: t.low, high: t.high, year: t.year, color: t.color, actual: t.actual})), {aria: 'Công suất mục tiêu QĐ 768 theo nguồn'})}</div>`;
-      leg.innerHTML = (Q.legend || []).map(l => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`).join('');
-      more.innerHTML = ''; src.innerHTML = `Nguồn: ${link(R.baseline.url, 'QĐ 768/QĐ-TTg (15/04/2025)')} · công suất cuối 2025: ${link('https://nhandan.vn/post-933828.html', 'Nhân Dân 29/12/2025')}`;
-      return;
-    }
-    const y = st.year, T = MX.totals[y], s = MX.sources[y];
-    const sorted = [...MX.rows].sort((a, b) => { const da = a.v[y].old == null ? -1 : Math.abs(a.v[y].new - a.v[y].old), db = b.v[y].old == null ? -1 : Math.abs(b.v[y].new - b.v[y].old); return db - da; });
-    const shown = st.all ? sorted : sorted.slice(0, 8);
-    sub.textContent = `GW · công suất đặt năm ${y} · tổng ${gw(T.old)} → ${gw(T.new)} GW`;
-    ins.textContent = MX.insight[y];
-    chart.innerHTML = rvDumbbell(shown, y, width(chart), st.sel);
-    leg.innerHTML = `<span><i class="rv-k o"></i>${esc(MX.old_label)}</span><span><i class="rv-k n"></i>${esc(MX.new_label)}</span><span class="pp-rv-hint">Bấm LNG, khí, than, hạt nhân để lọc dự án bên dưới</span>`;
-    more.innerHTML = sorted.length > 8 ? `<button type="button" class="pp-rv-btn" data-more="mix">${st.all ? 'Thu gọn' : `Xem tất cả nguồn (${sorted.length})`}</button>` : '';
-    src.innerHTML = `Nguồn: ${esc(D.version)} (${esc(D.author)}, ${dmy(D.date)}), ${esc(s.table)}, tr. ${esc(s.page)} · cột “ĐC QHĐ VIII” và KB2A · ${link(R.baseline.url, 'QĐ 768')}`;
-  }
-  const gHost = host.querySelector('.pp-rv-gantt'), gBlock = host.querySelector('[data-b=gantt]');
-  function ganttList() {
-    let ps = G.projects.filter(p => !st.cat || p.cat === st.cat);
-    if (!st.gall) {
-      // Thu gọn: cụm Cá Voi Xanh gộp một hàng; "Tất cả" chỉ hiện dự án trọng tâm.
-      const grp = {};
-      ps = ps.filter(p => { if (p.group) { (grp[p.group] = grp[p.group] || []).push(p); return false; } return true; });
-      Object.entries(grp).forEach(([g, kids]) => { const info = G.groups[g] || {}, olds = kids.map(k => rvMs(k.old)), news = kids.map(k => rvMs(k.new));
-        ps.push({id: 'grp:' + g, name: info.name, cat: kids[0].cat, mw: kids.reduce((a, k) => a + k.mw, 0), stage: kids[0].stage, key: info.key, kids, sub: info.sub,
-          old: `${Math.min(...olds.map(m => m.a))}–${Math.max(...olds.map(m => (m.b || m.a + 1) - 1))}`, new: `${Math.min(...news.map(m => m.a))}–${Math.max(...news.map(m => (m.b || m.a + 1) - 1))}`}); });
-      if (!st.cat) ps = ps.filter(p => p.key);
-    }
-    return ps.sort((a, b) => rvStart(a.new) - rvStart(b.new) || b.mw - a.mw);
-  }
-  function drawGantt() {
-    gBlock.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.cat === st.cat)));
-    const all = G.projects.filter(p => !st.cat || p.cat === st.cat), list = ganttList(), shown = st.gall ? list : list.slice(0, 8);
-    gHost.innerHTML = shown.length ? rvGantt(shown, width(gHost), P.as_of) : '<div class="pp-empty">Không có dự án.</div>';
-    gHost._list = shown;
-    const more = gBlock.querySelector('.pp-rv-gmore');
-    more.innerHTML = `${all.length > shown.length || st.gall ? `<button type="button" class="pp-rv-btn" data-more="gantt">${st.gall ? 'Thu gọn' : `Xem toàn bộ ${all.length} dự án${st.cat ? '' : ' có mốc đối chiếu'}`}</button>` : ''}${st.cat ? ` <button type="button" class="pp-rv-btn ghost" data-clear>Bỏ lọc ${esc(RV_CAT[st.cat])}</button>` : ''}`;
-  }
-  const rowTip = r => {
-    const y = st.year, v = r.v[y], s = MX.sources[y], parts = (r.parts || {})[y], note = (r.note || {})[y];
-    if (v.old == null) return `<b>${esc(r.label)} · ${y}</b><br>${esc(note || 'Không có số')}`;
-    return `<b>${esc(r.label)} · ${y}</b> <small>${esc(RV_GROUP[r.group])}</small><br>${esc(MX.old_label)}: <b>${nf(v.old)} MW</b><br>${esc(MX.new_label)}: <b>${nf(v.new)} MW</b><br>Chênh lệch: <b>${sg(v.new - v.old, 0)} MW</b>${parts ? `<br><small>${parts.map(p => `${esc(p[0])}: ${nf(p[1])} → ${nf(p[2])}`).join(' · ')}</small>` : ''}${note ? `<br><small>${esc(note)}</small>` : ''}<br><small>${esc(s.table)}, tr. ${esc(s.page)}${r.gantt ? ' · bấm để lọc dự án' : ''}</small>`;
-  };
-  const prjTip = p => {
-    const mo = rvMs(p.old), mn = rvMs(p.new);
-    if (p.kids) return `<b>${esc(p.name)}</b> · ${nf(p.mw)} MW<br><small>${esc(p.sub || '')}</small><br>${p.kids.map(k => `${esc(k.name)} (${nf(k.mw)} MW, ${esc(k.owner)}): ${esc(rvMs(k.old).text)} → ${esc(rvMs(k.new).text)}`).join('<br>')}<br><small>Vướng mắc: ${esc(p.kids[0].issue || '—')} · ${esc(p.kids[0].table)}, tr. ${esc(p.kids[0].page)} · bấm “Xem toàn bộ” để tách từng dự án</small>`;
-    return `<b>${esc(p.name)}</b> · ${nf(p.mw)} MW <small>${esc(RV_CAT[p.cat])}</small><br>Mốc trước: <b>${esc(mo ? mo.text : p.old)}</b><br>Dự thảo: <b>${esc(mn ? mn.text : p.new)}</b>${p.owner ? `<br>Chủ đầu tư: ${esc(p.owner)}` : ''}<br>Tình trạng (theo hồ sơ): ${esc(p.status)}${p.issue ? `<br>Vướng mắc: ${esc(p.issue)}` : ''}<br><small>${esc(p.table)}, tr. ${esc(p.page)}</small>`;
-  };
-  const prjOf = id => id.startsWith('grp:') ? (gHost._list || []).find(p => p.id === id) : byPrj[id];
-  host.addEventListener('click', e => {
-    const b = e.target.closest('button');
-    if (b && host.contains(b)) {
-      if (b.dataset.mode) { st.mode = b.dataset.mode; drawMix(); }
-      else if (b.dataset.year && !b.disabled) { st.year = b.dataset.year; drawMix(); }
-      else if (b.dataset.more === 'mix') { st.all = !st.all; drawMix(); }
-      else if (b.dataset.more === 'gantt') { st.gall = !st.gall; drawGantt(); }
-      else if (b.dataset.cat != null) { st.cat = b.dataset.cat; st.gall = false; st.sel = Object.values(byRow).find(r => r.gantt === st.cat)?.id || null; drawGantt(); drawMix(); }
-      else if ('clear' in b.dataset) { st.cat = ''; st.gall = false; st.sel = null; drawGantt(); drawMix(); }
-      return;
-    }
-    const g = e.target.closest('.rv-row');
-    if (g && byRow[g.dataset.id]?.gantt) { const r = byRow[g.dataset.id], off = st.sel === r.id; st.sel = off ? null : r.id; st.cat = off ? '' : r.gantt; st.gall = false; drawMix(); drawGantt(); tip.hide(); }
-  });
-  host.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.rv-row')) { e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click', {bubbles: true})); } if (e.key === 'Escape') tip.hide(); });
-  const over = (e, focus) => {
-    const g = e.target.closest?.('.rv-row,.rv-prow'); if (!g) { if (!focus) tip.hide(); return; }
-    if (g.classList.contains('rv-row')) tip.show(rowTip(byRow[g.dataset.id]), g, focus ? null : e);
-    else { const p = prjOf(g.dataset.id); if (p) tip.show(prjTip(p), g, focus ? null : e); }
-  };
-  host.addEventListener('mousemove', e => over(e)); host.addEventListener('mouseleave', tip.hide);
-  host.addEventListener('focusin', e => over(e, true)); host.addEventListener('focusout', tip.hide);
-  drawMix(); drawGantt();
-  // Vẽ lại theo bề rộng mới (xoay màn hình, mở sidebar, đổi tab).
-  let lastW = 0;
-  const ro = new ResizeObserver(() => { const w = width(chart); if (w && Math.abs(w - lastW) > 8) { lastW = w; drawMix(); drawGantt(); } });
-  ro.observe(host);
-}
-
 /* ---------- số liệu minh họa ---------- */
 const DATA = {
   kpis: (host, m) => { host.innerHTML = kpis(m.data.items); },
   plan: (host, m) => {
     const Q = P.plan || {};
-    if (Q.revision) { planRevision(host, host.closest('.pp-module') || host.parentElement.parentElement); return; }
+    // 1.1 từ 08/12/2026: khám phá toàn bộ hồ sơ QHĐ VIII cập nhật (Dien/app/power-plan8.js).
+    if (window.PowerPlan8) { PowerPlan8.mount(host, host.closest('.pp-module')); return; }
     host.innerHTML = `<div class="viz-block"><div class="chart-title">Công suất mục tiêu 2030 so với cuối 2025</div><div class="chart-sub">MW · dải thấp–cao theo QĐ 768 · vạch đen: thực tế cuối 2025</div>${ranges((Q.targets || []).map(t => ({label: t.source, low: t.low, high: t.high, year: t.year, color: t.color, actual: t.actual})), {aria: 'Công suất mục tiêu QĐ 768 theo nguồn'})}<div class="pp-legend">${(Q.legend || []).map(l => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`).join('')}</div></div>`;
   },
   pipeline: host => {
@@ -649,7 +437,8 @@ const REF = {
   carbon: () => table(['Nội dung', 'Quy định', 'Kênh tới doanh nghiệp'], ((P.carbon || {}).facts || []).map(f => ({cells: [{html: `<b>${rich(f.item)}</b>`}, {html: rich(f.value)}, f.channel || '—']})), {min: 620}),
   grid: () => table(['Chỉ tiêu / văn bản', 'Nội dung', 'Kênh tới doanh nghiệp'], ((P.grid || {}).facts || []).map(f => ({cells: [{html: `<b>${rich(f.item)}</b>`}, {html: rich(f.value)}, {html: rich(f.channel || '—')}]})), {min: 620})
 };
-const REF_BY_MODULE = {'1.1': 'plan', '2.1': 'price_types', '2.2': 'ceilings', '2.4': 'dppa'};
+// 1.1 bỏ bảng so QĐ 768 với đề xuất (08/12/2026): mục chỉ khai thác hồ sơ đang xem; bảng gốc ở tab Dữ liệu hồ sơ.
+const REF_BY_MODULE = {'2.1': 'price_types', '2.2': 'ceilings', '2.4': 'dppa'};
 // Thứ tự trong khung hình: số liệu (chart) trước sơ đồ ở các mục mà chart là câu trả lời chính.
 const DATA_FIRST = new Set(['1.1', '2.2']);
 
@@ -659,13 +448,13 @@ function renderModule(m) {
   const af = m.affected || {}, cos = ['direct', 'indirect', 'potential'].flatMap(k => (af[k] || []).map(c => ({...c, k})));
   const drafts = (m.drafts || []).map(id => byId[id]).filter(Boolean), pols = (m.policies || []).map(id => byId[id]).filter(Boolean), type = m.how?.type;
   // 1.1 có so sánh dự thảo: bỏ dải badge định hướng cũ (lặp ý với chart cơ cấu nguồn); nút dự thảo mở ngăn Giải thích & căn cứ.
-  const rev = m.data?.type === 'plan' && P.plan?.revision;
+  const rev = m.data?.type === 'plan' && window.POWER_PLAN8;
   const how = !rev && VIS[type] ? VIS[type](m.how) : '', full = FULL[type] ? FULL[type](m.how) : '';
   const vis = `${how ? `<div class="pp-howv">${how}</div>` : ''}`, data = m.data ? '<div class="pp-data"></div>' : '';
   host.innerHTML = `<header class="pp-mh"><span class="pp-code">${esc(m.id)}</span><h3 class="pp-title">${rich(m.title)}</h3></header>
     <p class="pp-concl">${rich(m.conclusion)}</p>
     <div class="pp-vis">${DATA_FIRST.has(m.id) ? data + vis : vis + data}${m.milestones ? timeline(m.milestones) : ''}</div>
-    <div class="pp-foot">${(m.implication?.channels || []).map(c => `<span class="pp-chan">${esc(c)}</span>`).join('')}${cos.length ? `<span class="pp-sep"></span>${cos.map(c => `<span class="pp-chip t-${c.k}" title="${esc(ETYPE[c.k])}${c.n ? ': ' + esc(plain(c.n)) : ''}">${esc(c.t)}</span>`).join('')}` : ''}${rev ? `<button type="button" class="pp-draftb pp-rv-open" title="Hồ sơ, kịch bản, định nghĩa mốc, bảng/trang PDF và dữ liệu gốc">Dự thảo: ${esc(rev.doc.round)} · Giải thích &amp; căn cứ</button>` : drafts.map(p => `<button type="button" class="pp-draftb pp-open" data-id="${esc(p.policy_id)}"${tip(p.radar_change || p.regulatory_change)}>Dự thảo: ${esc(p.short_name || p.policy_name)}</button>`).join('')}</div>
+    <div class="pp-foot">${(m.implication?.channels || []).map(c => `<span class="pp-chan">${esc(c)}</span>`).join('')}${cos.length ? `<span class="pp-sep"></span>${cos.map(c => `<span class="pp-chip t-${c.k}" title="${esc(ETYPE[c.k])}${c.n ? ': ' + esc(plain(c.n)) : ''}">${esc(c.t)}</span>`).join('')}` : ''}${rev ? `<button type="button" class="pp-draftb pp-rv-open" title="Hồ sơ, kịch bản, phương pháp, cách đọc số và nguồn">${esc(rev.doc.version)} · Giải thích &amp; căn cứ</button>` : drafts.map(p => `<button type="button" class="pp-draftb pp-open" data-id="${esc(p.policy_id)}"${tip(p.radar_change || p.regulatory_change)}>Dự thảo: ${esc(p.short_name || p.policy_name)}</button>`).join('')}</div>
     <details class="research-fold pp-detail"><summary>Giải thích & căn cứ</summary><div class="research-detail">
       <p class="pp-x">${rich(m.quick)}</p>${m.pitfall ? `<p class="pp-pit"><b>Điều dễ nhầm:</b> ${rich(m.pitfall)}</p>` : ''}
       ${m.implication?.text ? `<p class="pp-x"><b>Hàm ý kinh tế:</b> ${rich(m.implication.text)}</p>` : ''}
@@ -721,7 +510,7 @@ function buildNav() {
 root.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { showTab(g.dataset.go, {scroll: true}); return; }
   if (e.target.closest('a')) return;
-  if (e.target.closest('.pp-rv-open')) { const y = root.querySelector('#pp-m-1-1 [data-year][aria-pressed="true"]')?.dataset.year || '2030'; openRevision(y); return; }
+  if (e.target.closest('.pp-rv-open')) { window.PowerPlan8?.openDoc(); return; }
   const t = e.target.closest('.pp-row,.pp-open'); if (t) openPolicy(t.dataset.id);
 });
 root.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.pp-row')) { e.preventDefault(); openPolicy(e.target.dataset.id); } });

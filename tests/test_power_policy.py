@@ -25,32 +25,39 @@ class PowerPolicyTest(unittest.TestCase):
         self.assertTrue(text.startswith('window.POWER_POLICY='))
         self.assertEqual(json.loads(text[len('window.POWER_POLICY='):].rstrip().rstrip(';')), self.data)
 
-    def test_plan_revision_consistent(self):
-        # 1.1: số dự thảo lần 4 (KB2A) khớp nhau giữa chart cơ cấu, Gantt và thanh vốn.
-        rv = self.data['plan']['revision']
-        rows = {r['id']: r for r in rv['mix']['rows']}
-        self.assertEqual((rows['lng']['v']['2030']['old'], rows['lng']['v']['2030']['new']), (8824, 4324))
-        self.assertEqual(rows['nuclear']['v']['2035']['new'], 0)
-        for y in ('2030', '2035'):
-            for r in rv['mix']['rows']:
-                v = r['v'][y]
-                self.assertEqual(v['old'] is None, v['new'] is None, f'{r["id"]} {y}: thiếu một phía')
-                parts = (r.get('parts') or {}).get(y)
-                if parts:
-                    # Bảng gốc làm tròn từng dòng (vd. thủy điện 2030: 20.320 + 12.819 = 33.139 so với 33.140).
-                    self.assertLessEqual(abs(sum(p[1] for p in parts) - v['old']), 2, f'{r["id"]} {y} phần cũ')
-                    self.assertLessEqual(abs(sum(p[2] for p in parts) - v['new']), 2, f'{r["id"]} {y} phần mới')
-            # Tổng các dòng ≈ tổng công suất đặt của bảng (lệch làm tròn ≤ 2 MW).
-            tot = rv['mix']['totals'][y]
-            self.assertLessEqual(abs(sum(r['v'][y]['new'] or 0 for r in rv['mix']['rows']) - tot['new']), 2)
-        lng2030 = sum(p['mw'] for p in rv['gantt']['projects'] if p['cat'] == 'lng' and re.fullmatch(r'\d{4}(-\d{2})?', p['new']) and int(p['new'][:4]) <= 2030)
-        self.assertEqual(lng2030, rows['lng']['v']['2030']['new'])
-        for p in rv['gantt']['projects']:
-            self.assertTrue(p['table'] and p['page'], p['id'])
-            for k in ('old', 'new'):
-                self.assertRegex(p[k], r'^(từ \d{4}|\d{4}(–\d{4}|-\d{2})?)$', f'{p["id"]} {k}')
-        for r in rv['capex']['rows']:
-            self.assertAlmostEqual(r['source'] + r['grid'], r['total'], places=6)
+    def test_plan8_inventory_and_numbers(self):
+        # 1.1 Quy hoạch điện VIII cập nhật: mọi bảng/hình trong mục lục hồ sơ có đích, số then chốt khớp PDF.
+        text = (bp.ROOT / 'data' / 'power-plan8.js').read_text(encoding='utf-8')
+        d = json.loads(text[len('window.POWER_PLAN8='):].rstrip().rstrip(';'))
+        inv = d['inventory']
+        self.assertGreaterEqual(sum(i['kind'] == 'table' for i in inv), 156)
+        self.assertGreaterEqual(sum(i['kind'] == 'figure' for i in inv), 114)
+        self.assertEqual([i['id'] for i in inv if i['status'] == 'missing'], [])
+        tables = json.loads((bp.ROOT / 'data' / 'power-plan8-tables.json').read_text(encoding='utf-8'))['tables']
+        for i in inv:
+            if i['kind'] == 'table' and i['status'] in ('extracted', 'partial'):
+                self.assertIn(i['id'], tables)
+        ser = {s['id']: s for s in d['series']}
+        for s in d['series']:
+            for y, v in s['values'].items():
+                self.assertTrue(v is None or isinstance(v, (int, float)), f'{s["id"]} {y}')
+        cap = [s for s in d['series'] if s['topic'] == 'capacity' and s['scenario'] == 'KB2A' and s.get('region') in (None, '', 'Toàn quốc')]
+        total = next(s for s in cap if s['key'] == 'total')
+        self.assertEqual(total['values']['2030'], 241755)  # Bảng 5.26
+        top = [s for s in cap if not s.get('parent') and not s.get('is_total') and s['key'] not in ('total', 'pmax')]
+        self.assertLessEqual(abs(sum(s['values'].get('2030') or 0 for s in top) - 241755), 5)  # không cộng trùng dòng con
+        lng = next(s for s in cap if s['key'] == 'lng')
+        self.assertEqual(lng['values']['2030'], 4324)
+        fixed = sum(p['mw'] for p in d['projects'] if p['cat'] == 'lng' and re.fullmatch(r'\d{4}(-\d{2})?', str(p.get('cod') or '')) and int(str(p['cod'])[:4]) <= 2030)
+        self.assertEqual(fixed, 4324)  # Nhơn Trạch 3&4, Hiệp Phước I, Quảng Trạch II (Bảng 5.7)
+        nuclear = next(s for s in cap if s['key'] == 'nuclear')
+        self.assertEqual(nuclear['values']['2035'], 0)
+        capex = {s['key']: s for s in d['series'] if s['topic'] == 'capex' and s['unit'] == 'tỷ USD' and not s.get('parent')}
+        self.assertEqual((capex['capex_source']['values']['2026–2030'], capex['capex_grid']['values']['2026–2030'], capex['capex_total']['values']['2026–2030']), (114.5, 20.4, 134.9))  # Bảng 9.1
+        self.assertEqual(d['kpis'][0]['series'] and ser[d['kpis'][0]['series']]['values']['2030'], 543524)  # Bảng 2.4, GWh
+        # Cột phương án cũ chỉ ở bảng gốc: không có chuỗi KB2A nào bị gắn nhãn phương án cũ.
+        self.assertFalse(any(s.get('legacy') and s.get('scenario') == 'KB2A' for s in d['series']))
+        self.assertEqual(len({p['id'] for p in d['projects']}), len(d['projects']))
 
     def test_expired_policy_is_not_effective(self):
         data = json.loads(json.dumps(self.data))

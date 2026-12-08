@@ -1,0 +1,3247 @@
+{
+ "items": [
+  {
+   "id": "Bảng 1.1",
+   "kind": "table",
+   "chapter": "1",
+   "title": "Cường độ điện trên GDP giai đoạn 2019-2025",
+   "page": "29"
+  },
+  {
+   "id": "Bảng 1.2",
+   "kind": "table",
+   "chapter": "1",
+   "title": "Ước tính tiêu thụ nhiên liệu giao thông vận tải năm 2025",
+   "page": "32"
+  },
+  {
+   "id": "Bảng 1.3",
+   "kind": "table",
+   "chapter": "1",
+   "title": "Khối lượng lưới điện truyền tải giai đoạn 2021 – 2025",
+   "page": "40"
+  },
+  {
+   "id": "Bảng 1.4",
+   "kind": "table",
+   "chapter": "1",
+   "title": "Thống kê sự cố của các đơn vị trong EVNNPT năm 2025",
+   "page": "42"
+  },
+  {
+   "id": "Bảng 1.5",
+   "kind": "table",
+   "chapter": "1",
+   "title": "Suất sự cố đường dây và trạm biến áp truyền tải năm 2025",
+   "page": "42"
+  },
+  {
+   "id": "Bảng 1.6",
+   "kind": "table",
+   "chapter": "1",
+   "title": "So sánh điện thương phẩm thực hiện năm 2025 và dự báo tại ĐC QHĐ VIII theo các địa phương",
+   "page": "45"
+  },
+  {
+   "id": "Hình 1.1",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng nhu cầu điện toàn quốc giai đoạn 2016-2025",
+   "page": "26"
+  },
+  {
+   "id": "Hình 1.2",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Cơ cấu tiêu thụ điện theo các ngành kinh tế giai đoạn 2016 - 2025",
+   "page": "27"
+  },
+  {
+   "id": "Hình 1.3",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng nhu cầu điện theo miền giai đoạn 2016-2025",
+   "page": "28"
+  },
+  {
+   "id": "Hình 1.4",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "So sánh quy mô GRDP, nhu cầu điện thương phẩm và cường độ điện các địa phương năm 2025",
+   "page": "30"
+  },
+  {
+   "id": "Hình 1.5",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Biểu đồ phụ tải ngày điển hình các năm gần đây",
+   "page": "31"
+  },
+  {
+   "id": "Hình 1.6",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Phân bố nhu cầu điện tại các trụ, trạm sạc xe điện năm 2025 (triệu kWh) ... 32 Hình 1.7. Phân bố số lượng TTDL theo dải công suất",
+   "page": "33"
+  },
+  {
+   "id": "Hình 1.7",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Phân bố số lượng TTDL theo dải công suất",
+   "page": "33"
+  },
+  {
+   "id": "Hình 1.8",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Công suất điện các trung tâm dữ liệu hiện hữu và dự kiến đến 2030 theo vùng (MW)",
+   "page": "34"
+  },
+  {
+   "id": "Hình 1.9",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng công suất đặt nguồn điện giai đoạn 2016-2025",
+   "page": "35"
+  },
+  {
+   "id": "Hình 1.10",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Cơ cấu công suất đặt nguồn điện toàn quốc giai đoạn 2016 – 2025",
+   "page": "35"
+  },
+  {
+   "id": "Hình 1.11",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Công suất đặt nguồn điện theo miền giai đoạn 2016-2025",
+   "page": "36"
+  },
+  {
+   "id": "Hình 1.12",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng điện sản xuất giai đoạn 2016-2025",
+   "page": "37"
+  },
+  {
+   "id": "Hình 1.13",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Cơ cấu điện sản xuất giai đoạn 2016-2025",
+   "page": "38"
+  },
+  {
+   "id": "Hình 1.14",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Sản lượng điện sản xuất tại các miền giai đoạn 2016– 2025",
+   "page": "39"
+  },
+  {
+   "id": "Hình 1.15",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Tmax trung bình của các loại nguồn điện toàn quốc giai đoạn 2016 – 2025",
+   "page": "40"
+  },
+  {
+   "id": "Hình 1.16",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "Sản lượng điện truyền tải liên miền giai đoạn 2016-2025",
+   "page": "44"
+  },
+  {
+   "id": "Hình 1.17",
+   "kind": "figure",
+   "chapter": "1",
+   "title": "So sánh điện thương phẩm thực hiện 2025 và dự báo tại Điều chỉnh Quy hoạch điện VIII theo các vùng",
+   "page": "45"
+  },
+  {
+   "id": "Bảng 2.1",
+   "kind": "table",
+   "chapter": "2",
+   "title": "Các kịch bản dự báo phụ tải",
+   "page": "51"
+  },
+  {
+   "id": "Bảng 2.2",
+   "kind": "table",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu phụ tải toàn quốc – Kịch bản thấp",
+   "page": "52"
+  },
+  {
+   "id": "Bảng 2.3",
+   "kind": "table",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu phụ tải toàn quốc – Kịch bản cơ sở",
+   "page": "53"
+  },
+  {
+   "id": "Bảng 2.4",
+   "kind": "table",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu phụ tải toàn quốc – Kịch bản cao",
+   "page": "54"
+  },
+  {
+   "id": "Bảng 2.5",
+   "kind": "table",
+   "chapter": "2",
+   "title": "Tổng kết kết quả dự báo nhu cầu điện",
+   "page": "56"
+  },
+  {
+   "id": "Bảng 2.6",
+   "kind": "table",
+   "chapter": "2",
+   "title": "Tổng hợp kết quả cập nhật dự báo nhu cầu điện loại hình phụ tải mới",
+   "page": "58"
+  },
+  {
+   "id": "Bảng 2.7",
+   "kind": "table",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo điện thương phẩm Kịch bản cơ sở theo các vùng với ĐC QHĐVIII",
+   "page": "61"
+  },
+  {
+   "id": "Bảng 2.8",
+   "kind": "table",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo Pmax Kịch bản cao theo các vùng với ĐC QHĐVIII",
+   "page": "62"
+  },
+  {
+   "id": "Bảng 2.9",
+   "kind": "table",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo điện thương phẩm Kịch bản cơ sở theo địa phương với ĐC QHĐVIII",
+   "page": "62"
+  },
+  {
+   "id": "Bảng 2.10",
+   "kind": "table",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo điện thương phẩm Kịch bản cao theo các vùng với ĐC QHĐVIII",
+   "page": "64"
+  },
+  {
+   "id": "Bảng 2.11",
+   "kind": "table",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo Pmax Kịch bản cao theo các vùng với ĐC QHĐVIII",
+   "page": "64"
+  },
+  {
+   "id": "Bảng 2.12",
+   "kind": "table",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo điện thương phẩm Kịch bản cao theo địa phương với ĐC QHĐVIII",
+   "page": "65"
+  },
+  {
+   "id": "Hình 2.1",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "Phương pháp dự báo nhu cầu điện",
+   "page": "50"
+  },
+  {
+   "id": "Hình 2.2",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "So sánh hệ số đàn hồi điện trên GDP các nước giai đoạn 2016-2025",
+   "page": "55"
+  },
+  {
+   "id": "Hình 2.3",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "So sánh cập nhật dự báo điện thương phẩm với QHĐ VIII điều chỉnh",
+   "page": "56"
+  },
+  {
+   "id": "Hình 2.4",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "So sánh cập nhật dự báo công suất cực đại với QHĐ VIII điều chỉnh",
+   "page": "57"
+  },
+  {
+   "id": "Hình 2.5",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "So sánh nhu cầu điện đầu người và GDP đầu người Việt Nam Kịch bản thấp giai đoạn 2030 – 2050 với xu thế quốc tế giai đoạn 1970 – 2017",
+   "page": "59"
+  },
+  {
+   "id": "Hình 2.6",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "So sánh nhu cầu điện đầu người và GDP đầu người Việt Nam Kịch bản trung bình giai đoạn 2030 – 2050 với xu thế quốc tế giai đoạn 1970 – 2017",
+   "page": "60"
+  },
+  {
+   "id": "Hình 2.7",
+   "kind": "figure",
+   "chapter": "2",
+   "title": "So sánh nhu cầu điện đầu người và GDP đầu người Việt Nam Kịch bản cao giai đoạn 2030 – 2050 với xu thế quốc tế giai đoạn 1970 – 2017",
+   "page": "61"
+  },
+  {
+   "id": "Bảng 3.1",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Phân vùng hệ thống điện Việt Nam trong mô hình tính toán của đề án",
+   "page": "68"
+  },
+  {
+   "id": "Bảng 3.2",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tổng hợp tiến độ thực hiện các tuyến truyền tải điện trên các liên kết liên vùng giai đoạn đến 2035",
+   "page": "71"
+  },
+  {
+   "id": "Bảng 3.3",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Giới hạn khả năng phát triển của truyền tải điện liên vùng theo đánh giá khả năng thực hiện. Đơn vị: MW",
+   "page": "72"
+  },
+  {
+   "id": "Bảng 3.4",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tổng hợp các thông số đầu vào của truyền tải liên vùng trong mô hình Balmorel",
+   "page": "73"
+  },
+  {
+   "id": "Bảng 3.5",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Cập nhật thông số kinh tế - kỹ thuật các loại hình nhiệt điện và điện hạt nhân",
+   "page": "74"
+  },
+  {
+   "id": "Bảng 3.6",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Cập nhật giả thiết về thông số nhà máy nhiệt điện khi kéo dài tuổi thọ",
+   "page": "76"
+  },
+  {
+   "id": "Bảng 3.7",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Cập nhật giả thiết về thông số nhà máy nhiệt điện khi chuyển đổi nhiên liệu",
+   "page": "76"
+  },
+  {
+   "id": "Bảng 3.8",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Thời gian nghỉ bảo dưỡng định kỳ và nghỉ do sự cố của các tổ máy điện ... 77 Bảng 3.9. Cập nhật thông số kinh tế - kỹ thuật của các loại hình NLTT",
+   "page": "78"
+  },
+  {
+   "id": "Bảng 3.9",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Cập nhật thông số kinh tế - kỹ thuật của các loại hình NLTT",
+   "page": "78"
+  },
+  {
+   "id": "Bảng 3.10",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Các thông số kinh tế - kỹ thuật của các công nghệ lưu trữ năng lượng",
+   "page": "79"
+  },
+  {
+   "id": "Bảng 3.11",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Danh mục các dự án có tính khả thi cao cho việc chuyển đổi nhiên liệu sinh khối",
+   "page": "82"
+  },
+  {
+   "id": "Bảng 3.12",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Ước tính chi phí lắp đặt hệ thống CCS của một số nhà máy hiện hữu trong hệ thống điện",
+   "page": "90"
+  },
+  {
+   "id": "Bảng 3.13",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng lưu trữ CO2 và định hướng phát triển tại Việt Nam theo nghiên cứu của ADB",
+   "page": "95"
+  },
+  {
+   "id": "Bảng 3.14",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Thông số kinh tế kỹ thuật của nhà máy nhiệt điện than khi lắp thêm CCS 98 Bảng 3.15. Một số thông số kinh tế kỹ thuật của nhà máy TBKHH khi lắp thêm CCS",
+   "page": "98"
+  },
+  {
+   "id": "Bảng 3.15",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Một số thông số kinh tế kỹ thuật của nhà máy TBKHH khi lắp thêm CCS",
+   "page": "98"
+  },
+  {
+   "id": "Bảng 3.16",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng thủy điện nhỏ",
+   "page": "109"
+  },
+  {
+   "id": "Bảng 3.17",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Cập nhật tiềm năng thủy điện tích năng tiềm năng có thể phát triển tại Việt Nam",
+   "page": "110"
+  },
+  {
+   "id": "Bảng 3.18",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng lý thuyết gió trên đất liền tại độ cao 80 m",
+   "page": "111"
+  },
+  {
+   "id": "Bảng 3.19",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Bảng quy định khoảng cách vùng đệm và các vùng loại trừ",
+   "page": "113"
+  },
+  {
+   "id": "Bảng 3.20",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng kỹ thuật điện gió trên đất liền",
+   "page": "114"
+  },
+  {
+   "id": "Bảng 3.21",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng điện gió gần bờ",
+   "page": "114"
+  },
+  {
+   "id": "Bảng 3.22",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng kỹ thuật điện gió ngoài khơi",
+   "page": "115"
+  },
+  {
+   "id": "Bảng 3.23",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng điện gió ngoài khơi đưa vào mô hình tính toán",
+   "page": "115"
+  },
+  {
+   "id": "Bảng 3.24",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng kỹ thuật ĐMT toàn quốc",
+   "page": "120"
+  },
+  {
+   "id": "Bảng 3.25",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng kỹ thuật nguồn năng lượng sinh khối",
+   "page": "122"
+  },
+  {
+   "id": "Bảng 3.26",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tổng hợp tiềm năng kỹ thuật điện rác",
+   "page": "124"
+  },
+  {
+   "id": "Bảng 3.27",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Thống kê các nguồn nước nóng theo nhiệt độ và vùng",
+   "page": "126"
+  },
+  {
+   "id": "Bảng 3.28",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tổng hợp tiềm năng địa nhiệt theo các vùng",
+   "page": "127"
+  },
+  {
+   "id": "Bảng 3.29",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tiềm năng kỹ thuật năng lượng địa nhiệt",
+   "page": "127"
+  },
+  {
+   "id": "Bảng 3.30",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Lượng chất thải chăn nuôi",
+   "page": "128"
+  },
+  {
+   "id": "Bảng 3.31",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Dự kiến sản lượng khai thác khí về bờ theo khu vực giai đoạn 2026-2050 (Đơn vị: tỷ m3)",
+   "page": "132"
+  },
+  {
+   "id": "Bảng 3.32",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Giá nhiên liệu LNG đến cổng nhà máy (Đơn vị: USD/MMBTU)",
+   "page": "151"
+  },
+  {
+   "id": "Bảng 3.33",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Chi phí sản xuất hydro xanh hiện trạng",
+   "page": "152"
+  },
+  {
+   "id": "Bảng 3.34",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tổng hợp chi phí sử dụng khí hydro xanh đến cổng nhà máy (USD/kg) (*)",
+   "page": "157"
+  },
+  {
+   "id": "Bảng 3.35",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Tổng hợp chi phí sử dụng khí amoniac xanh đến cổng nhà máy (USD/tấn)",
+   "page": "161"
+  },
+  {
+   "id": "Bảng 3.36",
+   "kind": "table",
+   "chapter": "3",
+   "title": "Dự báo giá nhiên liệu sơ cấp đến các nhà máy điện Việt Nam",
+   "page": "164"
+  },
+  {
+   "id": "Hình 3.1",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Bản đồ phân Vùng hệ thống điện hệ thống điện Việt Nam trong mô hình tính toán",
+   "page": "69"
+  },
+  {
+   "id": "Hình 3.2",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Sơ đồ mô phỏng các vùng nguồn- tải và lưới điện liên kết vùng trong hệ thống điện Việt Nam",
+   "page": "70"
+  },
+  {
+   "id": "Hình 3.3",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Dự kiến lộ trình chuyển đổi nhiên liệu sinh khối cho các NMNĐ tại Việt Nam",
+   "page": "83"
+  },
+  {
+   "id": "Hình 3.4",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Chi phí phát điện khi đồng đốt amoniac",
+   "page": "85"
+  },
+  {
+   "id": "Hình 3.5",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Dự kiến lộ trình chuyển đổi nhiên liệu amoniac cho các NMNĐ than tại Việt Nam",
+   "page": "86"
+  },
+  {
+   "id": "Hình 3.6",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Dự kiến lộ trình chuyển đổi nhiên liệu hydro cho các NMNĐ LNG tại Việt Nam",
+   "page": "88"
+  },
+  {
+   "id": "Hình 3.7",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Xử lý CO2 sau khi thu giữ",
+   "page": "92"
+  },
+  {
+   "id": "Hình 3.8",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Tiềm năng lưu trữ CO2 tại các tầng nước mặn của Việt Nam (ADB)",
+   "page": "94"
+  },
+  {
+   "id": "Hình 3.9",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Bảng xếp hạng mỏ dầu khí dựa vào khả năng lưu trữ phù hợp",
+   "page": "94"
+  },
+  {
+   "id": "Hình 3.10",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Các thế hệ lò phản ứng hạt nhân",
+   "page": "101"
+  },
+  {
+   "id": "Hình 3.11",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Bản đồ phát triển SMR trên thế giới",
+   "page": "104"
+  },
+  {
+   "id": "Hình 3.12",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Tỷ trọng nguồn sinh khối trong tổng tiềm năng lý thuyết, năm 2030",
+   "page": "122"
+  },
+  {
+   "id": "Hình 3.13",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Mô hình thực hiện đánh giá tiềm năng năng lượng CTR",
+   "page": "123"
+  },
+  {
+   "id": "Hình 3.14",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Luồng thương mại than toàn cầu năm 2025",
+   "page": "134"
+  },
+  {
+   "id": "Hình 3.15",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Vị trí các cảng xuất khẩu than của Indonesia",
+   "page": "135"
+  },
+  {
+   "id": "Hình 3.16",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Trữ lượng và vị trí phân bổ của các mỏ than chính tại Nga năm 2015",
+   "page": "138"
+  },
+  {
+   "id": "Hình 3.17",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Công suất cảng tái hóa khí hiện hữu và xây dựng thêm năm 2025",
+   "page": "140"
+  },
+  {
+   "id": "Hình 3.18",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Sản lượng sản xuất khí hydro phát thải thấp giai đoạn 2020-2025 và dự báo 2026",
+   "page": "143"
+  },
+  {
+   "id": "Hình 3.19",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Công suất tăng thêm của các dự án sản xuất hydro phát thải thấp đến năm 2030",
+   "page": "144"
+  },
+  {
+   "id": "Hình 3.20",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "So sánh biến động giá than từ cảng Newcastle và giá LNG khu vực Đông Bắc Á giai đoạn 2014-2026",
+   "page": "147"
+  },
+  {
+   "id": "Hình 3.21",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Giá giá khí thiên nhiên tại Mỹ, Châu Âu và giá LNG nhập khẩu tại Nhật Bản năm 2021-2025 và dự báo sự thay đổi trong năm 2026-2027",
+   "page": "149"
+  },
+  {
+   "id": "Hình 3.22",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Chi phí sản xuất hydro theo các công nghệ khác nhau giai đoạn 2022–2030",
+   "page": "152"
+  },
+  {
+   "id": "Hình 3.23",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Chi tiết chi phí vận chuyển hydro theo các phương án khác nhau",
+   "page": "155"
+  },
+  {
+   "id": "Hình 3.24",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Nhiên liệu tiêu hao và chi phí cho việc nén khí hydro",
+   "page": "156"
+  },
+  {
+   "id": "Hình 3.25",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Dự báo chi phí sản xuất amoniac xanh năm 2030",
+   "page": "159"
+  },
+  {
+   "id": "Hình 3.26",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Giá trung bình viên nén gỗ xuất khẩu từ Việt Nam đến Hàn Quốc và Nhật Bản",
+   "page": "162"
+  },
+  {
+   "id": "Hình 3.27",
+   "kind": "figure",
+   "chapter": "3",
+   "title": "Giá Uranium trên thị trường giao ngay và hợp đồng dài hạn (USD/lb)",
+   "page": "163"
+  },
+  {
+   "id": "Bảng 5.1",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tiêu chí LOLE tại các nước trên thế giới",
+   "page": "177"
+  },
+  {
+   "id": "Bảng 5.2",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ vào vận hành các dự án Điện hạt nhân được kế thừa",
+   "page": "182"
+  },
+  {
+   "id": "Bảng 5.3",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện than đang xây dựng trong Điều chỉnh QHĐ8",
+   "page": "182"
+  },
+  {
+   "id": "Bảng 5.4",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện than gặp khó khăn trong triển khai .182 Bảng 5.5: Các nhà máy nhiệt điện than đang được các tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "page": "183"
+  },
+  {
+   "id": "Bảng 5.5",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Các nhà máy nhiệt điện than đang được các tỉnh đề xuất ngoài ĐC QHĐ VIII",
+   "page": "183"
+  },
+  {
+   "id": "Bảng 5.6",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện khí nội được phê duyệt trong Điều chỉnh QHĐ VIII",
+   "page": "185"
+  },
+  {
+   "id": "Bảng 5.7",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ các nguồn nhiệt điện CCGT- LNG trong Kế hoạch thực hiện Điều chỉnh QHĐ VIII",
+   "page": "186"
+  },
+  {
+   "id": "Bảng 5.9",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Giả thiết các phương án kế thừa nguồn NLTT trong ĐC QHĐ VIII",
+   "page": "191"
+  },
+  {
+   "id": "Bảng 5.10",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tổng hợp quy mô nguồn điện nhập khẩu Lào theo tình trạng pháp lý. Đơn vị : MW",
+   "page": "192"
+  },
+  {
+   "id": "Bảng 5.11",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Các dự án nhập khẩu điện từ Lào đã xin được chủ trương nhập khẩu",
+   "page": "193"
+  },
+  {
+   "id": "Bảng 5.12",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Yêu cầu dự phòng vận hành trong mô hình quy hoạch nguồn dài hạn do NREL nghiên cứu cho hệ thống điện tỷ trọng cao NLTT",
+   "page": "195"
+  },
+  {
+   "id": "Bảng 5.13",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh LCOE kinh tế sơ bộ của NĐ than và TBKHH sử dụng LNG",
+   "page": "197"
+  },
+  {
+   "id": "Bảng 5.14",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh LCOE kinh tế của nguồn nhiệt điện phát thải CO2 thấp- Năm 2050. Đơn vị: Uscent/kWh",
+   "page": "197"
+  },
+  {
+   "id": "Bảng 5.15",
+   "kind": "table",
+   "chapter": "5",
+   "title": "LCOE kinh tế của nguồn điện mặt trời – không tính chi phí đất đai và xử lý cuối đời. Đơn vị: Uscent/kWh",
+   "page": "199"
+  },
+  {
+   "id": "Bảng 5.16",
+   "kind": "table",
+   "chapter": "5",
+   "title": "LCOE kinh tế của nguồn điện mặt trời – bao gồm chi phí đất đai và xử lý cuối đời. Đơn vị: Uscent/kWh",
+   "page": "199"
+  },
+  {
+   "id": "Bảng 5.17",
+   "kind": "table",
+   "chapter": "5",
+   "title": "LCOE kinh tế của nguồn điện gió– không tính xử lý cuối đời. Đơn vị: Uscent/kWh",
+   "page": "200"
+  },
+  {
+   "id": "Bảng 5.18",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Lộ trình phát thải CO₂ tham chiếu cho ngành điện",
+   "page": "202"
+  },
+  {
+   "id": "Bảng 5.19",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh sơ bộ chi phí đầu tư cải tạo các nhà máy nhiệt điện than, khí cũ so với xây dựng mới nguồn nhiệt điện linh hoạt",
+   "page": "205"
+  },
+  {
+   "id": "Bảng 5.20",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Các điều kiện đối với các giải pháp giảm phát thải",
+   "page": "207"
+  },
+  {
+   "id": "Bảng 5.21",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tổng hợp các kịch bản tính toán",
+   "page": "209"
+  },
+  {
+   "id": "Bảng 5.22",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Quy mô công suất đặt nguồn điện toàn quốc – kịch bản KB0A – phụ tải cao. Đơn vị: MW",
+   "page": "211"
+  },
+  {
+   "id": "Bảng 5.23",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Cân đối điện năng toàn quốc – kịch bản KB0A - phụ tải cao. Đơn vị: GWh",
+   "page": "212"
+  },
+  {
+   "id": "Bảng 5.24",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Quy mô công suất đặt nguồn điện toàn quốc – kịch bản KB1A – phụ tải cao. Đơn vị: MW",
+   "page": "213"
+  },
+  {
+   "id": "Bảng 5.25",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Cân đối điện năng toàn quốc – kịch bản KB1A - phụ tải cao. Đơn vị: GWh",
+   "page": "214"
+  },
+  {
+   "id": "Bảng 5.26",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Quy mô công suất đặt nguồn điện toàn quốc – kịch bản KB2A – phụ tải cao. Đơn vị: MW",
+   "page": "216"
+  },
+  {
+   "id": "Bảng 5.27",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Cân đối điện năng sản xuất toàn quốc – kịch bản KB2A – phụ tải cao. Đơn vị: GWh",
+   "page": "216"
+  },
+  {
+   "id": "Bảng 5.28",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tmax phát điện trung bình của các loại hình nguồn điện đến 2050 – Kịch bản KB2A",
+   "page": "217"
+  },
+  {
+   "id": "Bảng 5.29",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Quy mô công suất đặt nguồn điện toàn quốc – kịch bản KB2B – phụ tải cao. Đơn vị: MW",
+   "page": "218"
+  },
+  {
+   "id": "Bảng 5.30",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Cân đối điện năng toàn quốc – kịch bản KB2B – phụ tải cao. Đơn vị: GWh",
+   "page": "219"
+  },
+  {
+   "id": "Bảng 5.31",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô công suất đặt nguồn điện các kịch bản chính năm 2030. Đơn vị: MW",
+   "page": "221"
+  },
+  {
+   "id": "Bảng 5.32",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô công suất đặt nguồn điện các kịch bản chính năm 2035. Đơn vị: MW",
+   "page": "221"
+  },
+  {
+   "id": "Bảng 5.33",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô công suất đặt nguồn điện các kịch bản chính năm 2050. Đơn vị: MW",
+   "page": "222"
+  },
+  {
+   "id": "Bảng 5.34",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh các chỉ tiêu phát thải CO2 của các kịch bản chính",
+   "page": "223"
+  },
+  {
+   "id": "Bảng 5.35",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tỷ lệ cắt giảm NLTT toàn quốc",
+   "page": "224"
+  },
+  {
+   "id": "Bảng 5.36",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh tổng chi phí hệ thống của các kịch bản chính",
+   "page": "224"
+  },
+  {
+   "id": "Bảng 5.37",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh chi phí sản xuất điện trung bình của các kịch bản chính. Đơn vị: UScent/kWh",
+   "page": "224"
+  },
+  {
+   "id": "Bảng 5.38",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh lưới điện truyền tải của các kịch bản chính",
+   "page": "225"
+  },
+  {
+   "id": "Bảng 5.39",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Chỉ số HHI của các kịch bản chính",
+   "page": "226"
+  },
+  {
+   "id": "Bảng 5.40",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tỷ lệ phụ thuộc vào năng lượng nhập khẩu trong sản xuất điện của các kịch bản chính",
+   "page": "226"
+  },
+  {
+   "id": "Bảng 5.41",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Quy mô công suất đặt nguồn điện toàn quốc của kịch bản KB2A.1. Đơn vị: MW",
+   "page": "234"
+  },
+  {
+   "id": "Bảng 5.42",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Cân đối điện sản xuất toàn quốc của kịch bản KB2A.1. Đơn vị: GWh ...234 Bảng 5.43: So sánh quy mô công suất đặt nguồn điện năm 2030 của kịch bản KB2A.1 với kịch bản nền KB2A và kịch bản tính toán ĐC QHĐ VIII. Đơn vị: MW",
+   "page": "235"
+  },
+  {
+   "id": "Bảng 5.43",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô công suất đặt nguồn điện năm 2030 của kịch bản KB2A.1 với kịch bản nền KB2A và kịch bản tính toán ĐC QHĐ VIII. Đơn vị: MW",
+   "page": "235"
+  },
+  {
+   "id": "Bảng 5.44",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô công suất đặt nguồn điện năm 2035 của kịch bản KB2A.1 với kịch bản nền KB2A và kịch bản tính toán ĐC QHĐ VIII. Đơn vị: MW",
+   "page": "237"
+  },
+  {
+   "id": "Bảng 5.45",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh phát thải thực hiện của kịch bản 2A.1 so với kịch bản nền 2A và kịch bản tính toán ĐC QHĐ VIII",
+   "page": "240"
+  },
+  {
+   "id": "Bảng 5.46",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tỷ lệ cắt giảm NLTT toàn quốc của KB2A.1 so với KB2A",
+   "page": "241"
+  },
+  {
+   "id": "Bảng 5.47",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh chi phí hệ thống hàng năm của kịch bản 2A.1 so với kịch bản nền 2A",
+   "page": "241"
+  },
+  {
+   "id": "Bảng 5.48",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh lưới điện truyền tải của kịch bản 2A.1 với kịch bản nền 2A",
+   "page": "241"
+  },
+  {
+   "id": "Bảng 5.49",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Chỉ số HHI của các kịch bản KB2A và KB2A.1",
+   "page": "242"
+  },
+  {
+   "id": "Bảng 5.50",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tỷ lệ phụ thuộc vào năng lượng nhập khẩu trong sản xuất điện (Kịch bản KB2A và KB2A.1)",
+   "page": "243"
+  },
+  {
+   "id": "Bảng 5.51",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh cơ cấu công suất nguồn điện năm 2035 và năm 2050 của các kịch bản KB2A.2 và KB2A.3 với kịch bản KB2A. Đơn vị: MW",
+   "page": "244"
+  },
+  {
+   "id": "Bảng 5.52",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh chi phí hệ thống của các kịch bản KB2A.2 và KB2A.3 với kịch bản KB2A",
+   "page": "245"
+  },
+  {
+   "id": "Bảng 5.53",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh phát thải CO2 của các kịch bản KB2A.2 và KB2A.3 với kịch bản KB2A",
+   "page": "245"
+  },
+  {
+   "id": "Bảng 5.54",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh lưới điện truyền tải của các kịch bản KB2A.2, KB2A.3 với kịch bản nền KB2A",
+   "page": "245"
+  },
+  {
+   "id": "Bảng 5.55",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Chỉ số HHI của các kịch bản KB2A, KB2A.2 và KB2A.3",
+   "page": "246"
+  },
+  {
+   "id": "Bảng 5.56",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tỷ lệ phụ thuộc vào năng lượng nhập khẩu trong sản xuất điện (Kịch bản KB2A, KB2A.2, KB2A.3)",
+   "page": "246"
+  },
+  {
+   "id": "Bảng 5.57",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tiến độ vào vận hành các dự án nhiệt điện than – Kịch bản KB2A.5",
+   "page": "248"
+  },
+  {
+   "id": "Bảng 5.58",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh công suất đặt toàn quốc của kịch bản quan tâm KB2A.4 và KB2A.5 với kịch bản KB2A và ĐC QHĐ VIII- năm 2030. Đơn vị: MW",
+   "page": "248"
+  },
+  {
+   "id": "Bảng 5.59",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh Tmax trung bình nguồn điện của kịch bản quan tâm KB2A.4 và KB2A.5 với kịch bản KB2A và ĐC QHĐ VIII- năm 2030. Đơn vị: giờ//năm",
+   "page": "249"
+  },
+  {
+   "id": "Bảng 5.60",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh công suất đặt toàn quốc của kịch bản quan tâm KB2A.4 và KB2A.5 với kịch bản KB2A và ĐC QHĐ VIII- năm 2035. Đơn vị: MW",
+   "page": "250"
+  },
+  {
+   "id": "Bảng 5.61",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh Tmax trung bình nguồn điện của kịch bản quan tâm KB2A.4 và KB2A.5 với kịch bản KB2A và ĐC QHĐ VIII- năm 2035. Đơn vị: giờ//năm",
+   "page": "250"
+  },
+  {
+   "id": "Bảng 5.62",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh công suất đặt toàn quốc của kịch bản quan tâm KB2A.4 và KB2A.5 với kịch bản KB2A và ĐC QHĐ VIII- năm 2050. Đơn vị: MW",
+   "page": "251"
+  },
+  {
+   "id": "Bảng 5.63",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh Tmax trung bình nguồn điện của kịch bản quan tâm KB2A.4 và KB2A.5 với kịch bản KB2A và ĐC QHĐ VIII- năm 2050. Đơn vị: giờ//năm",
+   "page": "252"
+  },
+  {
+   "id": "Bảng 5.64",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh lưới điện truyền tải của kịch bản KB2A.4 và KB2A.5 với kịch bản KB2A",
+   "page": "253"
+  },
+  {
+   "id": "Bảng 5.65",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh phát thải thực hiện của kịch bản KB2A.4 và KB2A.5 so với KB2A",
+   "page": "254"
+  },
+  {
+   "id": "Bảng 5.66",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Tỷ lệ cắt giảm NLTT toàn quốc của KB2A.4 và KB2A.5 so với KB2A . 254 Bảng 5.67: So sánh chi phí hệ thống hàng năm của của KB2A.4 và KB2A.5 so với KB2A (trường hợp không tính phí CO2)",
+   "page": "254"
+  },
+  {
+   "id": "Bảng 5.67",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh chi phí hệ thống hàng năm của của KB2A.4 và KB2A.5 so với KB2A (trường hợp không tính phí CO2)",
+   "page": "254"
+  },
+  {
+   "id": "Bảng 5.68",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Suất chi phí đầu tư của các nguồn điện trong các kịch bản độ nhạy. Đơn vị: kUSD/MW",
+   "page": "255"
+  },
+  {
+   "id": "Bảng 5.69",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Kết quả tính toán mở rộng công suất đặt nguồn điện của các kịch bản độ nhạy năm 2030 và so sánh với PA đầu tư cơ sở – Đơn vị: MW",
+   "page": "256"
+  },
+  {
+   "id": "Bảng 5.70",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Kết quả tính toán mở rộng công suất đặt nguồn điện của các kịch bản độ nhạy năm 2035 và so sánh với PA đầu tư cơ sở– Đơn vị: MW",
+   "page": "257"
+  },
+  {
+   "id": "Bảng 5.71",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Kết quả tính toán mở rộng công suất đặt nguồn điện của các kịch bản độ nhạy năm 2050 và so sánh với PA đầu tư cơ sở– Đơn vị: MW",
+   "page": "258"
+  },
+  {
+   "id": "Bảng 5.72",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh chi phí hệ thống hàng năm của của KBĐN-2A.4 và KBĐN-2A (trường hợp không tính phí CO2)",
+   "page": "259"
+  },
+  {
+   "id": "Bảng 5.73",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô phát triển nguồn điện theo các kịch bản phụ tải điện - năm 2030, 2035. Đơn vị: MW",
+   "page": "260"
+  },
+  {
+   "id": "Bảng 5.74",
+   "kind": "table",
+   "chapter": "5",
+   "title": "So sánh quy mô phát triển nguồn điện theo các kịch bản phụ tải điện - năm 2050. Đơn vị: MW",
+   "page": "260"
+  },
+  {
+   "id": "Bảng 5.75",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Phát thải CO2 thực hiện của các kịch bản phụ tải. Đơn vị: Triệu tấn CO2",
+   "page": "262"
+  },
+  {
+   "id": "Bảng 5.76",
+   "kind": "table",
+   "chapter": "5",
+   "title": "Chi phí sản xuất điện trung bình của các kịch bản phụ tải (Đơn vị: UScent/kWh)",
+   "page": "262"
+  },
+  {
+   "id": "Hình 5.1",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phương pháp luận tính toán chương trình phát triển nguồn điện toàn quốc",
+   "page": "174"
+  },
+  {
+   "id": "Hình 5.2",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phương pháp luận tính toán tối ưu cơ cấu phát triển nguồn điện và lưới điện truyền tải liên vùng của mô hình BALMOREL (BB2)",
+   "page": "180"
+  },
+  {
+   "id": "Hình 5.3",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phương pháp luận tính toán huy động nguồn điện theo nguyên tắc điều độ kinh tế trong mô hình BALMOREL (BB3)",
+   "page": "180"
+  },
+  {
+   "id": "Hình 5.4",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "So sánh giới hạn phát thải CO2 đưa vào mô hình của các kịch bản đề xuất",
+   "page": "203"
+  },
+  {
+   "id": "Hình 5.5",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2030 hệ thống điện miền Bắc (tuần có công suất khả dụng thấp nhất) – Kịch bản 2A",
+   "page": "227"
+  },
+  {
+   "id": "Hình 5.6",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2030 hệ thống điện miền Trung (tuần có công suất khả dụng thấp nhất) -– Kịch bản 2A",
+   "page": "228"
+  },
+  {
+   "id": "Hình 5.7",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2030 hệ thống điện miền Nam (tuần có công suất khả dụng thấp nhất) -– Kịch bản 2A",
+   "page": "229"
+  },
+  {
+   "id": "Hình 5.8",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2035 hệ thống điện miền Bắc (tuần có công suất khả dụng thấp nhất) -– Kịch bản 2A",
+   "page": "230"
+  },
+  {
+   "id": "Hình 5.9",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2035 hệ thống điện miền Trung (tuần có công suất khả dụng thấp nhất) -– Kịch bản 2A",
+   "page": "230"
+  },
+  {
+   "id": "Hình 5.10",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2035 hệ thống điện miền Nam (tuần có công suất khả dụng thấp nhất) -– Kịch bản 2A",
+   "page": "231"
+  },
+  {
+   "id": "Hình 5.11",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Biểu đồ CS khả dụng nguồn điện và Pmax cao điểm chiều các tháng giai đoạn 2026-2030 – Kịch bản 2A",
+   "page": "232"
+  },
+  {
+   "id": "Hình 5.12",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Biểu đồ CS khả dụng nguồn điện và Pmax cao điểm tối các tháng giai đoạn 2026-2030 – Kịch bản 2A",
+   "page": "232"
+  },
+  {
+   "id": "Hình 5.13",
+   "kind": "figure",
+   "chapter": "5",
+   "title": "Phủ biểu đồ tuần thứ 20, tháng 5 năm 2030 hệ thống điện miền Nam (tuần có công suất khả dụng thấp nhất) --– Kịch bản 2A.1",
+   "page": "240"
+  },
+  {
+   "id": "Bảng 6.1",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Phân vùng hệ thống điện Việt Nam trong mô hình tính toán của đề án",
+   "page": "267"
+  },
+  {
+   "id": "Bảng 6.2",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các giao diện chính, kịch bản KB2A (tỷ kWh) ..270 Bảng 6.3. Suất đầu tư dùng trong so sánh phương án truyền tải liên miền",
+   "page": "275"
+  },
+  {
+   "id": "Bảng 6.3",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Suất đầu tư dùng trong so sánh phương án truyền tải liên miền",
+   "page": "275"
+  },
+  {
+   "id": "Bảng 6.4",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khuyến nghị cấp điện áp HVDC theo công suất và khoảng cách truyền tải",
+   "page": "279"
+  },
+  {
+   "id": "Bảng 6.5",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Định hướng phát triển các hệ thống HVDC miền Trung – Đồng bằng sông Hồng (MW)",
+   "page": "284"
+  },
+  {
+   "id": "Bảng 6.6",
+   "kind": "table",
+   "chapter": "6",
+   "title": "So sánh các phương án đấu nối ĐHN Ninh Thuận 1&2 và giao diện DHNTB2 – ĐNB",
+   "page": "289"
+  },
+  {
+   "id": "Bảng 6.7",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Tổng hợp các công trình đường dây truyền tải liên vùng miền đề xuất cho giai đoạn 2026–2035",
+   "page": "295"
+  },
+  {
+   "id": "Bảng 6.8",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Trung du và miền núi phía Bắc 1 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "300"
+  },
+  {
+   "id": "Bảng 6.9",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Trung du và miền núi phía Bắc 2 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "304"
+  },
+  {
+   "id": "Bảng 6.10",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Đồng bằng sông Hồng giai đoạn 2026– 2050, kịch bản KB2A",
+   "page": "308"
+  },
+  {
+   "id": "Bảng 6.11",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Bắc Trung Bộ 1 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "312"
+  },
+  {
+   "id": "Bảng 6.12",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Bắc Trung Bộ 2 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "317"
+  },
+  {
+   "id": "Bảng 6.13",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Duyên hải Nam Trung Bộ và Tây Nguyên 1 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "323"
+  },
+  {
+   "id": "Bảng 6.14",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Duyên hải Nam Trung Bộ và Tây Nguyên 2 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "342"
+  },
+  {
+   "id": "Bảng 6.15",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Đông Nam Bộ giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "349"
+  },
+  {
+   "id": "Bảng 6.16",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Tây Nam Bộ giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "355"
+  },
+  {
+   "id": "Bảng 6.17",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các giao diện chính, kịch bản KB2A (tỷ kWh) 358 Bảng 6.18. Tổng hợp khối lượng lưới điện truyền tải toàn quốc giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "360"
+  },
+  {
+   "id": "Bảng 6.18",
+   "kind": "table",
+   "chapter": "6",
+   "title": "Tổng hợp khối lượng lưới điện truyền tải toàn quốc giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "360"
+  },
+  {
+   "id": "Hình 6.1",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Bản đồ phân vùng hệ thống điện Việt Nam trong mô hình tính toán",
+   "page": "269"
+  },
+  {
+   "id": "Hình 6.2",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các giao diện liên vùng năm 2030, kịch bản KB2A (tỷ kWh)",
+   "page": "271"
+  },
+  {
+   "id": "Hình 6.3",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các giao diện liên vùng năm 2035, kịch bản KB2A so với ĐC QHĐ VIII (QĐ 768)",
+   "page": "273"
+  },
+  {
+   "id": "Hình 6.4",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải từ miền Trung ra miền Bắc, kịch bản KB2A so với ĐC QHĐ VIII (QĐ 768) (tỷ kWh)",
+   "page": "274"
+  },
+  {
+   "id": "Hình 6.5",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Sản lượng truyền tải Trung – Bắc từng năm đến 2030",
+   "page": "276"
+  },
+  {
+   "id": "Hình 6.6",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Sản lượng truyền tải Trung – Bắc từng năm giai đoạn 2031–2035, kịch bản KB2A (tỷ kWh)",
+   "page": "278"
+  },
+  {
+   "id": "Hình 6.7",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "So sánh chi phí đầu tư các phương án truyền tải Duyên hải Nam Trung Bộ 1 – Bắc Bộ (triệu USD)",
+   "page": "280"
+  },
+  {
+   "id": "Hình 6.8",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Chi phí đầu tư và chi phí hiện tại hóa các phương án truyền tải Duyên hải Nam Trung Bộ 1 – Bắc Bộ (triệu USD)",
+   "page": "281"
+  },
+  {
+   "id": "Hình 6.9",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Đánh giá kỹ thuật các phương án truyền tải",
+   "page": "282"
+  },
+  {
+   "id": "Hình 6.10",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các hành lang HVDC về Đồng bằng sông Hồng, kịch bản KB2A (tỷ kWh)",
+   "page": "283"
+  },
+  {
+   "id": "Hình 6.11",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Chi phí đầu tư và chi phí hiện tại hóa các phương án truyền tải Bắc Trung Bộ 2 – Đồng bằng sông Hồng (triệu USD)",
+   "page": "285"
+  },
+  {
+   "id": "Hình 6.12",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải về Đông Nam Bộ trong giai đoạn đến năm 2035 (tỷ kWh)",
+   "page": "287"
+  },
+  {
+   "id": "Hình 6.13",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Lưới truyền tải khu vực DHNTB2 – ĐNB",
+   "page": "288"
+  },
+  {
+   "id": "Hình 6.14",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải Tây Bắc Bộ – Đồng bằng sông Hồng từng năm đến 2035, kịch bản KB2A (tỷ kWh)",
+   "page": "291"
+  },
+  {
+   "id": "Hình 6.15",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Điện năng truyền tải Tây Nam Bộ – Đông Nam Bộ từng năm đến 2035, kịch bản KB2A so với ĐC QHĐ VIII (QĐ 768) (tỷ kWh)",
+   "page": "294"
+  },
+  {
+   "id": "Hình 6.16",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải vùng Trung du và miền núi phía Bắc 1 giai đoạn 2026–2030",
+   "page": "298"
+  },
+  {
+   "id": "Hình 6.17",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải vùng Trung du và miền núi phía Bắc 1 giai đoạn 2031–2035",
+   "page": "299"
+  },
+  {
+   "id": "Hình 6.18",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải vùng Trung du và miền núi phía Bắc 2 giai đoạn 2026–2030",
+   "page": "302"
+  },
+  {
+   "id": "Hình 6.19",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải vùng Trung du và miền núi phía Bắc 2 giai đoạn 2031–2035",
+   "page": "303"
+  },
+  {
+   "id": "Hình 6.20",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải vùng Đồng bằng sông Hồng giai đoạn 2026– 2030",
+   "page": "305"
+  },
+  {
+   "id": "Hình 6.21",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải vùng Đồng bằng sông Hồng giai đoạn 2031– 2035",
+   "page": "307"
+  },
+  {
+   "id": "Hình 6.22",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất sơ bộ khu vực Bắc Trung Bộ 1 giai đoạn 2026–2030",
+   "page": "309"
+  },
+  {
+   "id": "Hình 6.23",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất sơ bộ khu vực Bắc Trung Bộ 1 giai đoạn 2031–2035",
+   "page": "311"
+  },
+  {
+   "id": "Hình 6.24",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất sơ bộ khu vực Bắc Trung Bộ 2 giai đoạn 2026–2030",
+   "page": "313"
+  },
+  {
+   "id": "Hình 6.25",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất sơ bộ khu vực Bắc Trung Bộ 2 giai đoạn 2031–2035",
+   "page": "316"
+  },
+  {
+   "id": "Hình 6.26",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất sơ bộ khu vực Duyên hải Nam Trung Bộ và Tây Nguyên 1 giai đoạn 2026–2030",
+   "page": "319"
+  },
+  {
+   "id": "Hình 6.27",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất sơ bộ khu vực Duyên hải Nam Trung Bộ và Tây Nguyên 1 giai đoạn 2031–2035",
+   "page": "322"
+  },
+  {
+   "id": "Hình 6.28",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Đắk Lắk giai đoạn 2026– 2030",
+   "page": "326"
+  },
+  {
+   "id": "Hình 6.29",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Khánh Hòa giai đoạn 2026– 2030",
+   "page": "327"
+  },
+  {
+   "id": "Hình 6.30",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Lâm Đồng giai đoạn 2026– 2030",
+   "page": "327"
+  },
+  {
+   "id": "Hình 6.31",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện vùng Nam Trung Bộ và Tây Nguyên 2 giai đoạn 2026–2030",
+   "page": "328"
+  },
+  {
+   "id": "Hình 6.32",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Đắk Lắk giai đoạn 2031– 2035",
+   "page": "336"
+  },
+  {
+   "id": "Hình 6.33",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Khánh Hòa giai đoạn 2031– 2035",
+   "page": "336"
+  },
+  {
+   "id": "Hình 6.34",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Lâm Đồng giai đoạn 2031– 2035",
+   "page": "337"
+  },
+  {
+   "id": "Hình 6.35",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện vùng Nam Trung Bộ và Tây Nguyên 2 giai đoạn 2031–2035",
+   "page": "337"
+  },
+  {
+   "id": "Hình 6.36",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Đắk Lắk giai đoạn 2035– 2050",
+   "page": "341"
+  },
+  {
+   "id": "Hình 6.37",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Khánh Hòa giai đoạn 2035– 2050",
+   "page": "341"
+  },
+  {
+   "id": "Hình 6.38",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện tỉnh Lâm Đồng giai đoạn 2035– 2050",
+   "page": "342"
+  },
+  {
+   "id": "Hình 6.39",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn tải hệ thống điện vùng Nam Trung Bộ và Tây Nguyên 2 giai đoạn 2035–2050",
+   "page": "342"
+  },
+  {
+   "id": "Hình 6.40",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải khu vực Đông Nam Bộ giai đoạn 2026–2030",
+   "page": "344"
+  },
+  {
+   "id": "Hình 6.41",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải khu vực Đông Nam Bộ giai đoạn 2031–2035",
+   "page": "347"
+  },
+  {
+   "id": "Hình 6.42",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải khu vực Tây Nam Bộ giai đoạn 2026–2030",
+   "page": "351"
+  },
+  {
+   "id": "Hình 6.43",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Cân bằng công suất nguồn – tải khu vực Tây Nam Bộ giai đoạn 2031–2035",
+   "page": "354"
+  },
+  {
+   "id": "Hình 6.44",
+   "kind": "figure",
+   "chapter": "6",
+   "title": "Các dự án kết nối truyền tải khu vực Đông Nam Á trong Kế hoạch hành động hợp tác năng lượng ASEAN giai đoạn 2016–2025",
+   "page": "357"
+  },
+  {
+   "id": "Bảng 7.1",
+   "kind": "table",
+   "chapter": "7",
+   "title": "Vốn đầu tư nguồn điện Kịch bản 2A giai đoạn 2026-2050",
+   "page": "362"
+  },
+  {
+   "id": "Bảng 7.2",
+   "kind": "table",
+   "chapter": "7",
+   "title": "Tổng hợp vốn đầu tư các công trình lưới điện giai đoạn 2026-2050",
+   "page": "363"
+  },
+  {
+   "id": "Bảng 7.3",
+   "kind": "table",
+   "chapter": "7",
+   "title": "Tổng hợp vốn đầu tư phát triển điện lực quốc gia giai đoạn 2026 – 2050 . 364 Bảng 7.4. Tổng hợp vốn đầu tư phát triển điện lực quốc gia giai đoạn 2026 – 2050 . 365 Bảng 8.1. Ước tính phát thải CO₂ thực hiện của các kịch bản chính (triệu tấn CO₂) . 367 Bảng 8.2. Các chất ô nhiễm không khí chính từ sản xuất điện và tác động",
+   "page": "371"
+  },
+  {
+   "id": "Bảng 7.4",
+   "kind": "table",
+   "chapter": "7",
+   "title": "Tổng hợp vốn đầu tư phát triển điện lực quốc gia giai đoạn 2026 – 2050",
+   "page": "365"
+  },
+  {
+   "id": "Bảng 8.1",
+   "kind": "table",
+   "chapter": "8",
+   "title": "Ước tính phát thải CO₂ thực hiện của các kịch bản chính (triệu tấn CO₂)",
+   "page": "367"
+  },
+  {
+   "id": "Bảng 8.2",
+   "kind": "table",
+   "chapter": "8",
+   "title": "Các chất ô nhiễm không khí chính từ sản xuất điện và tác động",
+   "page": "371"
+  },
+  {
+   "id": "Bảng 8.3",
+   "kind": "table",
+   "chapter": "8",
+   "title": "Phân vùng mức độ ảnh hưởng theo khoảng cách từ nguồn thải",
+   "page": "373"
+  },
+  {
+   "id": "Bảng 8.4",
+   "kind": "table",
+   "chapter": "8",
+   "title": "Các cụm nhiệt điện tập trung cần lưu ý về chất lượng không khí",
+   "page": "374"
+  },
+  {
+   "id": "Hình 8.1",
+   "kind": "figure",
+   "chapter": "8",
+   "title": "Ước tính phát thải CO₂ theo các kịch bản chính",
+   "page": "368"
+  },
+  {
+   "id": "Hình 8.2",
+   "kind": "figure",
+   "chapter": "8",
+   "title": "Dự báo xu thế phát thải các khí ô nhiễm (SO₂, NOx, bụi PM2.5) và cơ cấu theo nhóm nguồn điện của kịch bản KB2A",
+   "page": "372"
+  },
+  {
+   "id": "Hình 8.3",
+   "kind": "figure",
+   "chapter": "8",
+   "title": "Mức độ tác động cộng hưởng do các dự án nhiệt điện theo kịch bản của QHĐ VIII điều chỉnh (nguồn: Viện Năng lượng)",
+   "page": "373"
+  },
+  {
+   "id": "Hình 8.4",
+   "kind": "figure",
+   "chapter": "8",
+   "title": "Bản đồ phân vùng thiên tai",
+   "page": "393"
+  },
+  {
+   "id": "Hình 8.5",
+   "kind": "figure",
+   "chapter": "8",
+   "title": "Bản đồ phân vùng hiểm họa ở Việt Nam",
+   "page": "394"
+  },
+  {
+   "id": "Hình 8.6",
+   "kind": "figure",
+   "chapter": "8",
+   "title": "Phơi nhiễm trong trường hợp sự cố hạt nhân",
+   "page": "397"
+  },
+  {
+   "id": "Bảng 9.1",
+   "kind": "table",
+   "chapter": "9",
+   "title": "Tổng hợp ước tính vốn đầu tư phát triển điện lực giai đoạn 2026-2050",
+   "page": "404"
+  }
+ ],
+ "sections": [
+  {
+   "id": "1.1",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Hiện trạng hệ thống điện",
+   "page": "26"
+  },
+  {
+   "id": "1.1.1",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Hiện trạng nhu cầu điện",
+   "page": "26"
+  },
+  {
+   "id": "1.1.2",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Hiện trạng nguồn điện",
+   "page": "34"
+  },
+  {
+   "id": "1.1.3",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Hiện trạng lưới điện truyền tải",
+   "page": "40"
+  },
+  {
+   "id": "1.2",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Đánh giá tình hình thực hiện QHĐ VIII điều chỉnh",
+   "page": "44"
+  },
+  {
+   "id": "1.2.1",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Đánh giá tình hình tăng trưởng nhu cầu điện",
+   "page": "44"
+  },
+  {
+   "id": "1.2.2",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Đánh giá tình hình triển khai các dự án nguồn điện",
+   "page": "47"
+  },
+  {
+   "id": "1.2.3",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Đánh giá tình hình triển khai các dự án lưới điện truyền tải",
+   "page": "48"
+  },
+  {
+   "id": "2.1",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Phương pháp cập nhật dự báo nhu cầu điện",
+   "page": "50"
+  },
+  {
+   "id": "2.2",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu tiêu thụ điện theo các kịch bản",
+   "page": "51"
+  },
+  {
+   "id": "2.2.1",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kịch bản thấp",
+   "page": "51"
+  },
+  {
+   "id": "2.2.2",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kịch bản trung bình (kịch bản cơ sở)",
+   "page": "52"
+  },
+  {
+   "id": "2.2.3",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kịch bản phấn đấu (kịch bản cao)",
+   "page": "53"
+  },
+  {
+   "id": "2.3",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Một số phân tích đánh giá về dự báo nhu cầu tiêu thụ điện",
+   "page": "54"
+  },
+  {
+   "id": "2.3.1",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Xu thế nhu cầu điện quốc tế",
+   "page": "54"
+  },
+  {
+   "id": "2.3.2",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Đánh giá về dự báo nhu cầu",
+   "page": "55"
+  },
+  {
+   "id": "3.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật phân vùng phụ tải hệ thống điện toàn quốc và thông số lưới điện truyền tải liên vùng",
+   "page": "67"
+  },
+  {
+   "id": "3.1.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật phân vùng phụ tải hệ thống điện toàn quốc trong mô hình tối ưu phát triển nguồn điện và lưới điện truyền tải liên vùng",
+   "page": "67"
+  },
+  {
+   "id": "3.1.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật các thông số đầu vào của lưới điện truyền tải liên vùng",
+   "page": "71"
+  },
+  {
+   "id": "3.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật các thông số kinh tế - kỹ thuật nguồn điện",
+   "page": "74"
+  },
+  {
+   "id": "3.2.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật chi phí ngoại sinh của các loại hình nguồn điện",
+   "page": "80"
+  },
+  {
+   "id": "3.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Đánh giá tiềm năng các công nghệ chuyển dịch năng lượng cho hệ thống nguồn điện",
+   "page": "81"
+  },
+  {
+   "id": "3.3.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Công nghệ đồng đốt than và sinh khối",
+   "page": "81"
+  },
+  {
+   "id": "3.3.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Công nghệ đồng đốt than và amoniac",
+   "page": "83"
+  },
+  {
+   "id": "3.3.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Công nghệ đồng đốt khí tự nhiên và hydro",
+   "page": "86"
+  },
+  {
+   "id": "3.3.4",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Công nghệ thu hồi, lưu trữ các-bon (CCS) và CCUS",
+   "page": "88"
+  },
+  {
+   "id": "3.4",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Đánh giá khả năng phát triển điện hạt nhân",
+   "page": "99"
+  },
+  {
+   "id": "3.4.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Bối cảnh điện hạt nhân trên thế giới:",
+   "page": "99"
+  },
+  {
+   "id": "3.4.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Các công nghệ điện hạt nhân",
+   "page": "101"
+  },
+  {
+   "id": "3.4.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Đánh giá về địa điểm tiềm năng, dự kiến tiến độ khả thi phát triển điện hạt nhân tại Việt Nam",
+   "page": "105"
+  },
+  {
+   "id": "3.5",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật về tiềm năng năng lượng tái tạo",
+   "page": "107"
+  },
+  {
+   "id": "3.5.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Tiềm năng xây dựng nguồn thủy điện",
+   "page": "107"
+  },
+  {
+   "id": "3.5.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật tiềm năng nguồn điện gió",
+   "page": "110"
+  },
+  {
+   "id": "3.5.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật tiềm năng nguồn điện mặt trời",
+   "page": "117"
+  },
+  {
+   "id": "3.5.4",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật tiềm năng nguồn điện sinh khối, rác thải và NLTT khác",
+   "page": "121"
+  },
+  {
+   "id": "3.6",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật về các nguồn nhiên liệu sơ cấp cho sản xuất điện",
+   "page": "129"
+  },
+  {
+   "id": "3.6.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Đánh giá về khả năng cung cấp than trong nước",
+   "page": "129"
+  },
+  {
+   "id": "3.6.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật khả năng cung cấp khí trong nước cho sản xuất điện",
+   "page": "130"
+  },
+  {
+   "id": "3.6.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật khả năng nhập khẩu than cho sản xuất điện",
+   "page": "133"
+  },
+  {
+   "id": "3.6.4",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật khả năng nhập khẩu LNG cho sản xuất điện",
+   "page": "139"
+  },
+  {
+   "id": "3.6.5",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật khả năng nhập khẩu khí hydro/amoniac phát thải thấp",
+   "page": "143"
+  },
+  {
+   "id": "3.7",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật dự báo giá nhiên liệu sơ cấp đến nhà máy điện",
+   "page": "145"
+  },
+  {
+   "id": "3.7.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Giá than và giá khí trong nước",
+   "page": "145"
+  },
+  {
+   "id": "3.7.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Giá than nhập khẩu",
+   "page": "146"
+  },
+  {
+   "id": "3.7.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Giá LNG nhập khẩu",
+   "page": "147"
+  },
+  {
+   "id": "3.7.4",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Hydro xanh",
+   "page": "151"
+  },
+  {
+   "id": "3.7.5",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Amoniac xanh",
+   "page": "157"
+  },
+  {
+   "id": "3.7.6",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Sinh khối",
+   "page": "161"
+  },
+  {
+   "id": "3.7.7",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Giá Uranium",
+   "page": "162"
+  },
+  {
+   "id": "4.1",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Quan điểm phát triển",
+   "page": "166"
+  },
+  {
+   "id": "4.2",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Mục tiêu tổng quát trong thời kỳ quy hoạch",
+   "page": "168"
+  },
+  {
+   "id": "4.2.1",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Mục tiêu tổng quát trong thời kỳ quy hoạch 10 năm",
+   "page": "168"
+  },
+  {
+   "id": "4.2.2",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Mục tiêu cho tầm nhìn 30 năm đến năm 2050",
+   "page": "169"
+  },
+  {
+   "id": "4.3",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Mục tiêu cụ thể trong thời kỳ quy hoạch theo giai đoạn 5 năm",
+   "page": "169"
+  },
+  {
+   "id": "4.3.1",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Giai đoạn đến năm 2030",
+   "page": "169"
+  },
+  {
+   "id": "4.3.2",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Giai đoạn 2031–2035",
+   "page": "170"
+  },
+  {
+   "id": "4.3.3",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Giai đoạn 2036–2040",
+   "page": "170"
+  },
+  {
+   "id": "4.3.4",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Giai đoạn 2041–2045",
+   "page": "171"
+  },
+  {
+   "id": "4.3.5",
+   "kind": "section",
+   "chapter": "4",
+   "title": "Giai đoạn 2046–2050",
+   "page": "171"
+  },
+  {
+   "id": "5.1",
+   "kind": "section",
+   "chapter": "5",
+   "title": "PHƯƠNG PHÁP LUẬN TRONG ĐIỀU CHỈNH QUY HOẠCH PHÁT TRIỂN NGUỒN ĐIỆN",
+   "page": "173"
+  },
+  {
+   "id": "5.1.2",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phần mềm tính toán chương trình phát triển nguồn điện",
+   "page": "179"
+  },
+  {
+   "id": "5.2",
+   "kind": "section",
+   "chapter": "5",
+   "title": "CÁC ĐIỀU KIỆN TÍNH TOÁN QUY HOẠCH PHÁT TRIỂN NGUỒN ĐIỆN",
+   "page": "181"
+  },
+  {
+   "id": "5.2.1",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Đánh giá tình hình thực hiện và giả thiết kế thừa các dự án nguồn điện trong Kế hoạch thực hiện Điều chỉnh QHĐ VIII",
+   "page": "181"
+  },
+  {
+   "id": "5.2.2",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Yêu cầu dự phòng trong mô hình quy hoạch nguồn điện dài hạn",
+   "page": "194"
+  },
+  {
+   "id": "5.2.3",
+   "kind": "section",
+   "chapter": "5",
+   "title": "So sánh sơ bộ LCOE của các loại hình nguồn điện",
+   "page": "196"
+  },
+  {
+   "id": "5.2.4",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Đánh giá lộ trình thực hiện Net Zero và ảnh hưởng đến các kịch bản phát triển nguồn điện toàn quốc đến năm 2050",
+   "page": "201"
+  },
+  {
+   "id": "5.3",
+   "kind": "section",
+   "chapter": "5",
+   "title": "CẬP NHẬT ĐỊNH HƯỚNG PHÁT TRIỂN NGUỒN ĐIỆN, TÍNH TOÁN LỰA CHỌN PHƯƠNG ÁN PHÁT TRIỂN",
+   "page": "208"
+  },
+  {
+   "id": "5.3.1",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Xây dựng các kịch bản tính toán phát triển nguồn điện",
+   "page": "208"
+  },
+  {
+   "id": "5.3.2",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Kết quả tính toán và so sánh lựa chọn kịch bản chính",
+   "page": "211"
+  },
+  {
+   "id": "5.3.3",
+   "kind": "section",
+   "chapter": "5",
+   "title": "So sánh, lựa chọn kịch bản chính",
+   "page": "221"
+  },
+  {
+   "id": "5.3.4",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phân tích, đánh giá kịch bản bổ sung nhiệt điện than tại miền Bắc",
+   "page": "233"
+  },
+  {
+   "id": "5.3.5",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phân tích các kịch bản kế thừa nguồn TBKHH- LNG và kịch bản kế thừa nguồn NLTT trong giai đoạn đến 2035 như ĐC QHĐ VIII (2024)",
+   "page": "243"
+  },
+  {
+   "id": "5.3.7",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phân tích các kịch bản độ nhạy về chi phí đầu tư nguồn điện gió",
+   "page": "255"
+  },
+  {
+   "id": "5.3.8",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phân tích đánh giá quy mô phát triển nguồn điện theo các kịch bản phụ tải cơ sở và kịch bản phụ tải thấp",
+   "page": "259"
+  },
+  {
+   "id": "5.4",
+   "kind": "section",
+   "chapter": "5",
+   "title": "TÓM TẮT CÁC KẾT QUẢ CHÍNH VỀ ĐỊNH HƯỚNG PHÁT TRIỂN NGUỒN ĐIỆN",
+   "page": "262"
+  },
+  {
+   "id": "6.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Các tiêu chí, tiêu chuẩn sử dụng, phương pháp và các giả thiết đầu vào trong rà soát, điều chỉnh định hướng phát triển lưới điện truyền tải",
+   "page": "266"
+  },
+  {
+   "id": "6.1.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Các tiêu chí, tiêu chuẩn",
+   "page": "266"
+  },
+  {
+   "id": "6.1.3",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Phân vùng hệ thống điện",
+   "page": "267"
+  },
+  {
+   "id": "6.2",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Định hướng phát triển lưới điện truyền tải liên vùng miền",
+   "page": "269"
+  },
+  {
+   "id": "6.2.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Nhu cầu truyền tải liên vùng miền",
+   "page": "270"
+  },
+  {
+   "id": "6.2.2",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Phương án truyền tải liên miền Trung – Bắc",
+   "page": "273"
+  },
+  {
+   "id": "6.2.4",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Phương án truyền tải liên vùng",
+   "page": "291"
+  },
+  {
+   "id": "6.3",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Phương án phát triển lưới điện truyền tải nội vùng",
+   "page": "297"
+  },
+  {
+   "id": "6.3.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Trung du và miền núi phía Bắc 1",
+   "page": "297"
+  },
+  {
+   "id": "6.3.2",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Trung du và miền núi phía Bắc 2",
+   "page": "301"
+  },
+  {
+   "id": "6.3.3",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Đồng bằng sông Hồng",
+   "page": "304"
+  },
+  {
+   "id": "6.3.4",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Bắc Trung Bộ 1",
+   "page": "308"
+  },
+  {
+   "id": "6.3.5",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Bắc Trung Bộ 2",
+   "page": "313"
+  },
+  {
+   "id": "6.3.6",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Duyên hải Nam Trung Bộ và Tây Nguyên 1",
+   "page": "318"
+  },
+  {
+   "id": "6.3.7",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Duyên hải Nam Trung Bộ và Tây Nguyên 2",
+   "page": "323"
+  },
+  {
+   "id": "6.3.8",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khu vực Đông Nam Bộ",
+   "page": "343"
+  },
+  {
+   "id": "6.3.9",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khu vực Tây Nam Bộ",
+   "page": "349"
+  },
+  {
+   "id": "6.4",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Định hướng liên kết lưới điện và xuất, nhập khẩu điện với các nước trong khu vực",
+   "page": "356"
+  },
+  {
+   "id": "6.4.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khả năng nhập khẩu điện",
+   "page": "356"
+  },
+  {
+   "id": "6.4.2",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khả năng xuất khẩu điện",
+   "page": "356"
+  },
+  {
+   "id": "6.4.3",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Định hướng liên kết khu vực và yêu cầu đối với lưới điện Việt Nam",
+   "page": "357"
+  },
+  {
+   "id": "7.1",
+   "kind": "section",
+   "chapter": "7",
+   "title": "Cập nhật vốn đầu tư cho phát triển nguồn điện",
+   "page": "362"
+  },
+  {
+   "id": "7.2",
+   "kind": "section",
+   "chapter": "7",
+   "title": "Cập nhật vốn đầu tư cho phát triển lưới điện",
+   "page": "362"
+  },
+  {
+   "id": "7.3",
+   "kind": "section",
+   "chapter": "7",
+   "title": "Cập nhật vốn đầu tư phát triển điện lực đến năm 2050",
+   "page": "363"
+  },
+  {
+   "id": "8.1",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Nhu cầu sử dụng đất cho phát triển nguồn, lưới điện",
+   "page": "366"
+  },
+  {
+   "id": "8.2",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Bảo vệ môi trường và phát triển bền vững",
+   "page": "367"
+  },
+  {
+   "id": "8.2.1",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Biến đổi khí hậu",
+   "page": "367"
+  },
+  {
+   "id": "8.2.2",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Quản lý chất thải",
+   "page": "371"
+  },
+  {
+   "id": "9.1",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Kết luận",
+   "page": "399"
+  },
+  {
+   "id": "9.1.1",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Sơ bộ tình hình thực hiện Quy hoạch điện VIII điều chỉnh",
+   "page": "399"
+  },
+  {
+   "id": "9.1.2",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Điều chỉnh dự báo phụ tải",
+   "page": "400"
+  },
+  {
+   "id": "9.1.3",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Phương án điều chỉnh nguồn điện",
+   "page": "401"
+  },
+  {
+   "id": "9.1.4",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Phương án điều chỉnh lưới điện truyền tải",
+   "page": "402"
+  },
+  {
+   "id": "9.1.5",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Ước tính vốn đầu tư",
+   "page": "403"
+  },
+  {
+   "id": "9.2",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Kiến nghị",
+   "page": "404"
+  },
+  {
+   "id": "9.2.1",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Nhóm kiến nghị về phát triển năng lượng tái tạo và nguồn lưu trữ",
+   "page": "404"
+  },
+  {
+   "id": "9.2.2",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Nhóm kiến nghị về phát triển điện hạt nhân",
+   "page": "405"
+  },
+  {
+   "id": "9.2.3",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Nhóm kiến nghị về phát triển nguồn điện truyền thống",
+   "page": "405"
+  },
+  {
+   "id": "9.2.4",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Nhóm kiến nghị về xuất nhập khẩu điện",
+   "page": "406"
+  },
+  {
+   "id": "9.2.5",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Nhóm kiến nghị về phát triển lưới điện truyền tải",
+   "page": "406"
+  },
+  {
+   "id": "9.2.7",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Cơ chế quản lý rủi ro trong triển khai thực hiện quy hoạch",
+   "page": "407"
+  },
+  {
+   "id": "9.2.8",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Phối hợp thực hiện giữa các bên liên quan",
+   "page": "407"
+  },
+  {
+   "id": "1.1",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Cường độ điện trên GDP giai đoạn 2019-2025",
+   "page": "29"
+  },
+  {
+   "id": "1.2",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Ước tính tiêu thụ nhiên liệu giao thông vận tải năm 2025",
+   "page": "32"
+  },
+  {
+   "id": "1.3",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Khối lượng lưới điện truyền tải giai đoạn 2021 – 2025",
+   "page": "40"
+  },
+  {
+   "id": "1.4",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Thống kê sự cố của các đơn vị trong EVNNPT năm 2025",
+   "page": "42"
+  },
+  {
+   "id": "1.5",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Suất sự cố đường dây và trạm biến áp truyền tải năm 2025",
+   "page": "42"
+  },
+  {
+   "id": "1.6",
+   "kind": "section",
+   "chapter": "1",
+   "title": "So sánh điện thương phẩm thực hiện năm 2025 và dự báo tại ĐC QHĐ VIII theo các địa phương",
+   "page": "45"
+  },
+  {
+   "id": "2.1",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Các kịch bản dự báo phụ tải",
+   "page": "51"
+  },
+  {
+   "id": "2.2",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu phụ tải toàn quốc – Kịch bản thấp",
+   "page": "52"
+  },
+  {
+   "id": "2.3",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu phụ tải toàn quốc – Kịch bản cơ sở",
+   "page": "53"
+  },
+  {
+   "id": "2.4",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Kết quả dự báo nhu cầu phụ tải toàn quốc – Kịch bản cao",
+   "page": "54"
+  },
+  {
+   "id": "2.5",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Tổng kết kết quả dự báo nhu cầu điện",
+   "page": "56"
+  },
+  {
+   "id": "2.6",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Tổng hợp kết quả cập nhật dự báo nhu cầu điện loại hình phụ tải mới",
+   "page": "58"
+  },
+  {
+   "id": "2.7",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo điện thương phẩm Kịch bản cơ sở theo các vùng với ĐC QHĐVIII",
+   "page": "61"
+  },
+  {
+   "id": "2.8",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo Pmax Kịch bản cao theo các vùng với ĐC QHĐVIII",
+   "page": "62"
+  },
+  {
+   "id": "2.9",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh kết quả cập nhật dự báo điện thương phẩm Kịch bản cơ sở theo địa phương với ĐC QHĐVIII",
+   "page": "62"
+  },
+  {
+   "id": "3.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Phân vùng hệ thống điện Việt Nam trong mô hình tính toán của đề án",
+   "page": "68"
+  },
+  {
+   "id": "3.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Tổng hợp tiến độ thực hiện các tuyến truyền tải điện trên các liên kết liên vùng giai đoạn đến 2035",
+   "page": "71"
+  },
+  {
+   "id": "3.5",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật thông số kinh tế - kỹ thuật các loại hình nhiệt điện và điện hạt nhân",
+   "page": "74"
+  },
+  {
+   "id": "3.6",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật giả thiết về thông số nhà máy nhiệt điện khi kéo dài tuổi thọ",
+   "page": "76"
+  },
+  {
+   "id": "3.7",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật giả thiết về thông số nhà máy nhiệt điện khi chuyển đổi nhiên liệu",
+   "page": "76"
+  },
+  {
+   "id": "3.9",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Cập nhật thông số kinh tế - kỹ thuật của các loại hình NLTT",
+   "page": "78"
+  },
+  {
+   "id": "5.3",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện than đang xây dựng trong Điều chỉnh QHĐ8",
+   "page": "182"
+  },
+  {
+   "id": "5.6",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Giả thiết tiến độ các dự án nhiệt điện khí nội được phê duyệt trong Điều chỉnh QHĐ VIII",
+   "page": "185"
+  },
+  {
+   "id": "6.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Phân vùng hệ thống điện Việt Nam trong mô hình tính toán của đề án",
+   "page": "267"
+  },
+  {
+   "id": "6.3",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Suất đầu tư dùng trong so sánh phương án truyền tải liên miền",
+   "page": "275"
+  },
+  {
+   "id": "6.4",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khuyến nghị cấp điện áp HVDC theo công suất và khoảng cách truyền tải",
+   "page": "279"
+  },
+  {
+   "id": "6.5",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Định hướng phát triển các hệ thống HVDC miền Trung – Đồng bằng sông Hồng (MW)",
+   "page": "284"
+  },
+  {
+   "id": "6.6",
+   "kind": "section",
+   "chapter": "6",
+   "title": "So sánh các phương án đấu nối ĐHN Ninh Thuận 1&2 và giao diện DHNTB2 – ĐNB",
+   "page": "289"
+  },
+  {
+   "id": "6.7",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Tổng hợp các công trình đường dây truyền tải liên vùng miền đề xuất cho giai đoạn 2026–2035",
+   "page": "295"
+  },
+  {
+   "id": "6.8",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Trung du và miền núi phía Bắc 1 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "300"
+  },
+  {
+   "id": "6.9",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Khối lượng lưới điện truyền tải vùng Trung du và miền núi phía Bắc 2 giai đoạn 2026–2050, kịch bản KB2A",
+   "page": "304"
+  },
+  {
+   "id": "7.1",
+   "kind": "section",
+   "chapter": "7",
+   "title": "Vốn đầu tư nguồn điện Kịch bản 2A giai đoạn 2026-2050",
+   "page": "362"
+  },
+  {
+   "id": "7.2",
+   "kind": "section",
+   "chapter": "7",
+   "title": "Tổng hợp vốn đầu tư các công trình lưới điện giai đoạn 2026-2050",
+   "page": "363"
+  },
+  {
+   "id": "8.2",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Các chất ô nhiễm không khí chính từ sản xuất điện và tác động",
+   "page": "371"
+  },
+  {
+   "id": "8.3",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Phân vùng mức độ ảnh hưởng theo khoảng cách từ nguồn thải",
+   "page": "373"
+  },
+  {
+   "id": "8.4",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Các cụm nhiệt điện tập trung cần lưu ý về chất lượng không khí",
+   "page": "374"
+  },
+  {
+   "id": "9.1",
+   "kind": "section",
+   "chapter": "9",
+   "title": "Tổng hợp ước tính vốn đầu tư phát triển điện lực giai đoạn 2026-2050",
+   "page": "404"
+  },
+  {
+   "id": "1.1",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng nhu cầu điện toàn quốc giai đoạn 2016-2025",
+   "page": "26"
+  },
+  {
+   "id": "1.2",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Cơ cấu tiêu thụ điện theo các ngành kinh tế giai đoạn 2016 - 2025",
+   "page": "27"
+  },
+  {
+   "id": "1.3",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng nhu cầu điện theo miền giai đoạn 2016-2025",
+   "page": "28"
+  },
+  {
+   "id": "1.4",
+   "kind": "section",
+   "chapter": "1",
+   "title": "So sánh quy mô GRDP, nhu cầu điện thương phẩm và cường độ điện các địa phương năm 2025",
+   "page": "30"
+  },
+  {
+   "id": "1.5",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Biểu đồ phụ tải ngày điển hình các năm gần đây",
+   "page": "31"
+  },
+  {
+   "id": "1.7",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Phân bố số lượng TTDL theo dải công suất",
+   "page": "33"
+  },
+  {
+   "id": "1.8",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Công suất điện các trung tâm dữ liệu hiện hữu và dự kiến đến 2030 theo vùng (MW)",
+   "page": "34"
+  },
+  {
+   "id": "1.9",
+   "kind": "section",
+   "chapter": "1",
+   "title": "Tình hình tăng trưởng công suất đặt nguồn điện giai đoạn 2016-2025",
+   "page": "35"
+  },
+  {
+   "id": "2.1",
+   "kind": "section",
+   "chapter": "2",
+   "title": "Phương pháp dự báo nhu cầu điện",
+   "page": "50"
+  },
+  {
+   "id": "2.2",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh hệ số đàn hồi điện trên GDP các nước giai đoạn 2016-2025",
+   "page": "55"
+  },
+  {
+   "id": "2.3",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh cập nhật dự báo điện thương phẩm với QHĐ VIII điều chỉnh",
+   "page": "56"
+  },
+  {
+   "id": "2.4",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh cập nhật dự báo công suất cực đại với QHĐ VIII điều chỉnh",
+   "page": "57"
+  },
+  {
+   "id": "2.5",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh nhu cầu điện đầu người và GDP đầu người Việt Nam Kịch bản thấp giai đoạn 2030 – 2050 với xu thế quốc tế giai đoạn 1970 – 2017",
+   "page": "59"
+  },
+  {
+   "id": "2.6",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh nhu cầu điện đầu người và GDP đầu người Việt Nam Kịch bản trung bình giai đoạn 2030 – 2050 với xu thế quốc tế giai đoạn 1970 – 2017",
+   "page": "60"
+  },
+  {
+   "id": "2.7",
+   "kind": "section",
+   "chapter": "2",
+   "title": "So sánh nhu cầu điện đầu người và GDP đầu người Việt Nam Kịch bản cao giai đoạn 2030 – 2050 với xu thế quốc tế giai đoạn 1970 – 2017",
+   "page": "61"
+  },
+  {
+   "id": "3.1",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Bản đồ phân Vùng hệ thống điện hệ thống điện Việt Nam trong mô hình tính toán",
+   "page": "69"
+  },
+  {
+   "id": "3.2",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Sơ đồ mô phỏng các vùng nguồn- tải và lưới điện liên kết vùng trong hệ thống điện Việt Nam",
+   "page": "70"
+  },
+  {
+   "id": "3.3",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Dự kiến lộ trình chuyển đổi nhiên liệu sinh khối cho các NMNĐ tại Việt Nam",
+   "page": "83"
+  },
+  {
+   "id": "3.4",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Chi phí phát điện khi đồng đốt amoniac",
+   "page": "85"
+  },
+  {
+   "id": "3.5",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Dự kiến lộ trình chuyển đổi nhiên liệu amoniac cho các NMNĐ than tại Việt Nam",
+   "page": "86"
+  },
+  {
+   "id": "3.6",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Dự kiến lộ trình chuyển đổi nhiên liệu hydro cho các NMNĐ LNG tại Việt Nam",
+   "page": "88"
+  },
+  {
+   "id": "3.8",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Tiềm năng lưu trữ CO2 tại các tầng nước mặn của Việt Nam (ADB)",
+   "page": "94"
+  },
+  {
+   "id": "3.9",
+   "kind": "section",
+   "chapter": "3",
+   "title": "Bảng xếp hạng mỏ dầu khí dựa vào khả năng lưu trữ phù hợp",
+   "page": "94"
+  },
+  {
+   "id": "5.1",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phương pháp luận tính toán chương trình phát triển nguồn điện toàn quốc",
+   "page": "174"
+  },
+  {
+   "id": "5.2",
+   "kind": "section",
+   "chapter": "5",
+   "title": "Phương pháp luận tính toán tối ưu cơ cấu phát triển nguồn điện và lưới điện truyền tải liên vùng của mô hình BALMOREL (BB2)",
+   "page": "180"
+  },
+  {
+   "id": "6.1",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Bản đồ phân vùng hệ thống điện Việt Nam trong mô hình tính toán",
+   "page": "269"
+  },
+  {
+   "id": "6.2",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các giao diện liên vùng năm 2030, kịch bản KB2A (tỷ kWh)",
+   "page": "271"
+  },
+  {
+   "id": "6.3",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Điện năng truyền tải qua các giao diện liên vùng năm 2035, kịch bản KB2A so với ĐC QHĐ VIII (QĐ 768)",
+   "page": "273"
+  },
+  {
+   "id": "6.4",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Điện năng truyền tải từ miền Trung ra miền Bắc, kịch bản KB2A so với ĐC QHĐ VIII (QĐ 768) (tỷ kWh)",
+   "page": "274"
+  },
+  {
+   "id": "6.5",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Sản lượng truyền tải Trung – Bắc từng năm đến 2030",
+   "page": "276"
+  },
+  {
+   "id": "6.6",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Sản lượng truyền tải Trung – Bắc từng năm giai đoạn 2031–2035, kịch bản KB2A (tỷ kWh)",
+   "page": "278"
+  },
+  {
+   "id": "6.7",
+   "kind": "section",
+   "chapter": "6",
+   "title": "So sánh chi phí đầu tư các phương án truyền tải Duyên hải Nam Trung Bộ 1 – Bắc Bộ (triệu USD)",
+   "page": "280"
+  },
+  {
+   "id": "6.8",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Chi phí đầu tư và chi phí hiện tại hóa các phương án truyền tải Duyên hải Nam Trung Bộ 1 – Bắc Bộ (triệu USD)",
+   "page": "281"
+  },
+  {
+   "id": "6.9",
+   "kind": "section",
+   "chapter": "6",
+   "title": "Đánh giá kỹ thuật các phương án truyền tải",
+   "page": "282"
+  },
+  {
+   "id": "8.1",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Ước tính phát thải CO₂ theo các kịch bản chính",
+   "page": "368"
+  },
+  {
+   "id": "8.3",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Mức độ tác động cộng hưởng do các dự án nhiệt điện theo kịch bản của QHĐ VIII điều chỉnh (nguồn: Viện Năng lượng)",
+   "page": "373"
+  },
+  {
+   "id": "8.4",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Bản đồ phân vùng thiên tai",
+   "page": "393"
+  },
+  {
+   "id": "8.5",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Bản đồ phân vùng hiểm họa ở Việt Nam",
+   "page": "394"
+  },
+  {
+   "id": "8.6",
+   "kind": "section",
+   "chapter": "8",
+   "title": "Phơi nhiễm trong trường hợp sự cố hạt nhân",
+   "page": "397"
+  }
+ ]
+}
