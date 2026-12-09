@@ -17,7 +17,7 @@
 | Cảng biển | không có TEU/WCI/FBX lịch sử dài; khối lượng hàng NSO không tương quan → pha chỉ từ 2020 |
 | Dệt may | chỉ báo đồng pha; chưa có chỉ báo dẫn trước chứng minh được; B trước A ở 2025-02 |
 | Dầu khí | không có day rate giàn PVD, rig count ASEAN; Brent đồng pha; cú sốc 2026 giữ nguyên |
-| Hàng không | thiếu load factor, yield, đội tàu bay, hedge nhiên liệu; **builder/research chưa đọc `regime_flags` → Covid chưa loại khỏi backtest**; LNST HVN/VJC có khoản bất thường |
+| Hàng không | thiếu load factor, yield, đội tàu bay, hedge nhiên liệu; Covid (2/2020-3/2023) đã được loại khỏi backtest qua `regime_flags` (dòng `excl_bt`); LNST HVN/VJC có khoản bất thường |
 | Phân bón | thiếu giá khí thực DPM/DCM, chính sách XK Trung Quốc, tồn kho; DHB 2023Q4 gross null (đã xử lý tạm ở config) |
 | Xây dựng | thiếu giải ngân %KH, giấy phép XD, lưu lượng BOT; mức tăng phụ thuộc CTD (bỏ CTD: DT YoY 29,3%→11,5%) |
 | VLXD | thiếu tiêu thụ xi măng theo lượng, giá xi măng/than nội địa; xi măng NSO gãy 2025-05 (cách ly) |
