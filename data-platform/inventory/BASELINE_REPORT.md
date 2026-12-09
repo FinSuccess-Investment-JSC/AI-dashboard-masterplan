@@ -1,7 +1,7 @@
 # Baseline report (Phase 0)
 
-- Generated: 2026-12-09T00:09:50+00:00  
-- Base commit: `618e6457c9fb61f009f2ba5b7455b48f3536c911`  
+- Generated: 2026-12-09T00:40:58+00:00  
+- Base commit: `77847a1a95c5fdff636a2f2873afb607323e3e9d`  
 - Regenerate: `python scripts/platform/inventory.py`
 
 ## Counts (script-counted)

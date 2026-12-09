@@ -21,6 +21,11 @@
    "title": "Báo cáo thị trường thép năm 2024 – văn bản trang 20 (giá bình quân tháng 12/2024)",
    "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2025/02/10/bao-cao-thi-truong-thep-nam-2024-20250210093643171.pdf#page=20",
    "publication_date": "2025-02-10"
+  },
+  "t5_2026": {
+   "title": "Báo cáo thị trường thép tháng 5/2026 – Bảng 7 (VNSteel tổng hợp tháng 5/2026; bảng lặp lại ở Bảng 6, trang 20, báo cáo quý II/2026)",
+   "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=17",
+   "publication_date": "2026-07-10"
   }
  },
  "series": {
@@ -55,6 +60,12 @@
      "value": 237.5,
      "prev": 182.5,
      "report": "t4_2026"
+    },
+    {
+     "period": "2026-05",
+     "value": 243.4,
+     "report": "t5_2026",
+     "prev": 237.5
     }
    ]
   },
@@ -84,6 +95,12 @@
      "value": 492.9,
      "prev": 449.0,
      "report": "t4_2026"
+    },
+    {
+     "period": "2026-05",
+     "value": 502.0,
+     "report": "t5_2026",
+     "prev": 492.9
     }
    ]
   },
@@ -133,6 +150,12 @@
      "value": 400.0,
      "prev": 351.5,
      "report": "t4_2026"
+    },
+    {
+     "period": "2026-05",
+     "value": 402.5,
+     "report": "t5_2026",
+     "prev": 400.0
     }
    ]
   },

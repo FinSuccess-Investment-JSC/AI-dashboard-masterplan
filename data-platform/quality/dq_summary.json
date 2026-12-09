@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-09T00:27:48+00:00",
-  "git_commit": "8110f178a475b0048c3703cd8e611d12087145c1",
+  "run_at": "2026-12-09T00:40:47+00:00",
+  "git_commit": "77847a1a95c5fdff636a2f2873afb607323e3e9d",
   "as_of_date": "2026-12-08",
   "files": {
     "total_in_data": 1824,
@@ -25,23 +25,23 @@
     "profiled": 41686,
     "skipped": 3002,
     "frequency_mix": {
-      "monthly": 9790,
-      "irregular": 2083,
-      "quarterly": 15359,
+      "monthly": 9791,
+      "irregular": 2084,
+      "quarterly": 15357,
       "annual": 8742,
       "daily": 4049,
       "weekly": 1663
     },
-    "with_coverage": 37431,
+    "with_coverage": 37430,
     "median_coverage": 1.0,
-    "stale": 10437
+    "stale": 10426
   },
   "issues": {
-    "total": 29086,
+    "total": 29074,
     "by_severity": {
       "P0": 0,
-      "P1": 119,
-      "P2": 1372,
+      "P1": 109,
+      "P2": 1370,
       "P3": 3085,
       "INFO": 24510
     },
@@ -60,11 +60,11 @@
       "INFO/outlier_signal": 5040,
       "INFO/small_gaps": 2692,
       "INFO/stale": 10160,
-      "P1/missing_periods_gt20pct": 19,
-      "P1/stale": 100,
+      "P1/missing_periods_gt20pct": 20,
+      "P1/stale": 89,
       "P2/missing_metadata": 39,
       "P2/out_of_order_periods": 36,
-      "P2/small_gaps": 1297,
+      "P2/small_gaps": 1295,
       "P3/all_null": 270,
       "P3/declared_frequency_mismatch": 18,
       "P3/descending_order": 65,
@@ -89,9 +89,9 @@
       "files": 12,
       "series": 4159,
       "median_coverage": 1.0,
-      "stale": 2697,
+      "stale": 2690,
       "P0": 0,
-      "P1": 28,
+      "P1": 22,
       "P2": 47,
       "P3": 30
     },
@@ -243,10 +243,10 @@
       "files": 12,
       "series": 864,
       "median_coverage": 1.0,
-      "stale": 72,
+      "stale": 68,
       "P0": 0,
-      "P1": 20,
-      "P2": 18,
+      "P1": 16,
+      "P2": 16,
       "P3": 21
     },
     "re": {

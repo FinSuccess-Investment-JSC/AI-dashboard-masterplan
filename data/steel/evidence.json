@@ -1449,5 +1449,185 @@
   "quote": "chiếm 17,4% thị phần tôn mạ.",
   "status": "match",
   "note": "Nguồn không ghi rõ VSA"
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 4/2026: sản xuất",
+  "value": "1.264.208 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/06/20/bao-cao-thi-truong-thep-thang-4-2026-20260620180903561.pdf#page=11",
+  "opened_at": "2026-12-09",
+  "quote": "Thép xây dựng 1.264.208",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 4, trang 11."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 4/2026: bán hàng",
+  "value": "1.282.611 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/06/20/bao-cao-thi-truong-thep-thang-4-2026-20260620180903561.pdf#page=13",
+  "opened_at": "2026-12-09",
+  "quote": "Thép Xây dựng 1.282.611",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 7 (nguồn ghi: Lan Hương tổng hợp), trang 13."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 4/2026: xuất khẩu",
+  "value": "115.702 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/06/20/bao-cao-thi-truong-thep-thang-4-2026-20260620180903561.pdf#page=13",
+  "opened_at": "2026-12-09",
+  "quote": "Thép xây dựng 115.702",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 8, trang 13."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 5/2026: sản xuất",
+  "value": "1.298.662 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=14",
+  "opened_at": "2026-12-09",
+  "quote": "Thép xây dựng 1.298.662",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 3, trang 14."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 5/2026: bán hàng",
+  "value": "1.212.972 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=15",
+  "opened_at": "2026-12-09",
+  "quote": "Thép Xây dựng 1.212.972",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 5 (nguồn: Lan Hương tổng hợp), trang 15."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 5/2026: xuất khẩu",
+  "value": "144.791 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=16",
+  "opened_at": "2026-12-09",
+  "quote": "Thép xây dựng 144.791",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 6, trang 16."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 6/2026: sản xuất",
+  "value": "1.258.075 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/08/19/bao-cao-thi-truong-thep-quy-ii-2026-final-20260819110930743.pdf#page=15",
+  "opened_at": "2026-12-09",
+  "quote": "Thép Xây dựng 1.258.075",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 2 (báo cáo quý II/2026, phát hành 19/08/2026), trang 15."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 6/2026: bán hàng",
+  "value": "1.155.351 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/08/19/bao-cao-thi-truong-thep-quy-ii-2026-final-20260819110930743.pdf#page=17",
+  "opened_at": "2026-12-09",
+  "quote": "Thép xây dựng 1.155.351",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 4, trang 17."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "VSA thép xây dựng 6/2026: xuất khẩu",
+  "value": "103.605 tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/08/19/bao-cao-thi-truong-thep-quy-ii-2026-final-20260819110930743.pdf#page=18",
+  "opened_at": "2026-12-09",
+  "quote": "Thép xây dựng 103.605",
+  "status": "match",
+  "note": "Số trong bảng dạng ảnh của PDF (không có lớp chữ), đọc từ hình bảng. Bảng 5, trang 18."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "Than mỡ luyện cốc bình quân 5/2026",
+  "value": "243,4 USD/tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=16",
+  "opened_at": "2026-12-09",
+  "quote": "Than mỡ luyện cốc ghi nhận mức tăng trưởng giá mạnh nhất khi đạt mức bình quân 243,4 USD/tấn trong tháng 5",
+  "status": "match",
+  "note": "Benchmark bảng 7: Than mỡ PLV HCC - FOB Úc."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "Phôi thép CFR ĐNÁ bình quân 5/2026",
+  "value": "502 USD/tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=16",
+  "opened_at": "2026-12-09",
+  "quote": "giá phôi thép Đông Nam Á cũng tăng 11,7% lên mức 502 USD/ tấn",
+  "status": "match",
+  "note": "Văn bản ghi 502 USD/tấn; bảng 7 (ảnh) ghi 502,0."
+ },
+ {
+  "block": "steel-rebar",
+  "claim": "Thép phế HMS 1/2 80:20 CFR Việt Nam bình quân 5/2026",
+  "value": "402,5 USD/tấn",
+  "url": "https://mediacdn.vietnambiz.vn/1881912202208555/files/2026/07/10/bao-cao-thi-truong-thep-thang-5-2026-20260710085659528.pdf#page=16",
+  "opened_at": "2026-12-09",
+  "quote": "giá nhập khẩu bình quân tháng 5 ở mức 402,5 USD/tấn",
+  "status": "match",
+  "note": "Nhãn bảng 7: HMS 1/2 80:20 - CFR Việt Nam."
+ },
+ {
+  "block": "steel-hrc",
+  "claim": "Hòa Phát giá chào HRC nội địa (giao tháng 10), đăng 03/09/2026",
+  "value": "541-542 USD/t CIF, chưa VAT",
+  "url": "https://www.steelorbis.com/steel-prices/steel-prices-market-analyses/flats-and-slab/vietnams-hoa-phat-announces-limited-local-hrc-price-hike-to-grab-share-from-imports-1474875.htm",
+  "opened_at": "2026-12-09",
+  "quote": "have settled at VND 14,210-14,240/kg ($541-542/mt) CIF (excluding VAT)",
+  "status": "match",
+  "note": "Đọc đoạn mở đầu hiển thị công khai."
+ },
+ {
+  "block": "steel-hrc",
+  "claim": "SteelOrbis tham chiếu HRC SAE1006 nhập khẩu VN, 03/09/2026",
+  "value": "525-538 USD/t CFR",
+  "url": "https://www.steelorbis.com/steel-prices/steel-prices-market-analyses/flats-and-slab/vietnams-hoa-phat-announces-limited-local-hrc-price-hike-to-grab-share-from-imports-1474875.htm",
+  "opened_at": "2026-12-09",
+  "quote": "has settled at $525-538/mt CFR this week",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "steel-hrc",
+  "claim": "Formosa Hà Tĩnh giá chào HRC (giao tháng 11-12), đăng 08/09/2026",
+  "value": "535-547 USD/t CIF",
+  "url": "https://www.steelorbis.com/steel-prices/steel-prices-market-analyses/flats-and-slab/vietnams-formosa-issues-new-higher-hrc-prices-but-only-for-nov-and-dec-shipment-1475763.htm",
+  "opened_at": "2026-12-09",
+  "quote": "have been issued at VND 14,020-14,330/kg ($535-547/mt) CIF",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "steel-hrc",
+  "claim": "SteelOrbis tham chiếu HRC nhập khẩu VN, 08/09/2026",
+  "value": "535-545 USD/t CFR",
+  "url": "https://www.steelorbis.com/steel-prices/steel-prices-market-analyses/flats-and-slab/vietnams-formosa-issues-new-higher-hrc-prices-but-only-for-nov-and-dec-shipment-1475763.htm",
+  "opened_at": "2026-12-09",
+  "quote": "has settled at $535-545/mt CFR this week",
+  "status": "match",
+  "note": ""
+ },
+ {
+  "block": "steel-hrc",
+  "claim": "SteelOrbis tham chiếu HRC nhập khẩu VN, 30/10/2026",
+  "value": "528-532 USD/t CFR",
+  "url": "https://www.steelorbis.com/steel-prices/steel-prices-market-analyses/flats-and-slab/vietnams-import-hrc-prices-decline-amid-continued-downward-pressure-from-buyers-1487263.htm",
+  "opened_at": "2026-12-09",
+  "quote": "has declined to $528-532/mt CFR",
+  "status": "match",
+  "note": "Đăng thứ Sáu 30/10/2026."
+ },
+ {
+  "block": "steel-hrc",
+  "claim": "SMM chuẩn HRC nhập khẩu Việt Nam, 27/11/2026",
+  "value": "531 USD/t CFR",
+  "url": "https://news.metal.com/en/newscontent/36OGH5ANQRYKYQW3TIIIXZZUAJX3BOD55DJ5SJY-smm-steel-vietnam-hrc-import-prices-hold-steady-as-buyers-await-new-domestic-offers",
+  "opened_at": "2026-12-09",
+  "quote": "the benchmark price unchanged at 531 USD/tonne CFR Vietnam",
+  "status": "match",
+  "note": "Bài đề cập chờ chào giá mới của nhà máy nội địa; không có giá Hòa Phát/Formosa tháng 11 nên không tính chênh lệch."
  }
 ]

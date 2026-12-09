@@ -1,12 +1,12 @@
 # Data Quality Report
 
-Run 2026-12-09T00:27:48+00:00 | commit `8110f178a4` | as-of date 2026-12-08
+Run 2026-12-09T00:40:47+00:00 | commit `77847a1a95` | as-of date 2026-12-08
 
 ## Totals
 - Files in data/: 1824 (raw bronze, inventory only: 755). Scanned JSON/JS/CSV: 895 (+113 .js twins of .json skipped), parsed: 877, file-level unrecognised/unparsed: 565, path-level unrecognised: 987
-- Series profiled: 41686 (skipped as too short/unparseable: 3002); frequency mix: quarterly 15359, monthly 9790, annual 8742, daily 4049, irregular 2083, weekly 1663
-- Median coverage (series with an expectation): 1.0; stale series: 10437
-- Issues: P0 0, P1 119, P2 1372, P3 3085, INFO (triaged) 24510
+- Series profiled: 41686 (skipped as too short/unparseable: 3002); frequency mix: quarterly 15357, monthly 9791, annual 8742, daily 4049, irregular 2084, weekly 1663
+- Median coverage (series with an expectation): 1.0; stale series: 10426
+- Issues: P0 0, P1 109, P2 1370, P3 3085, INFO (triaged) 24510
 
 ## Issues by check
 - INFO `all_null`: 2297
@@ -23,11 +23,11 @@ Run 2026-12-09T00:27:48+00:00 | commit `8110f178a4` | as-of date 2026-12-08
 - INFO `outlier_signal`: 5040
 - INFO `small_gaps`: 2692
 - INFO `stale`: 10160
-- P1 `missing_periods_gt20pct`: 19
-- P1 `stale`: 100
+- P1 `missing_periods_gt20pct`: 20
+- P1 `stale`: 89
 - P2 `missing_metadata`: 39
 - P2 `out_of_order_periods`: 36
-- P2 `small_gaps`: 1297
+- P2 `small_gaps`: 1295
 - P3 `all_null`: 270
 - P3 `declared_frequency_mismatch`: 18
 - P3 `descending_order`: 65
@@ -41,7 +41,7 @@ Run 2026-12-09T00:27:48+00:00 | commit `8110f178a4` | as-of date 2026-12-08
 ## Coverage by sector (top 40 by series count)
 | sector | page | files | series | median cov | stale | P0 | P1 | P2 |
 |---|---|---|---|---|---|---|---|---|
-| steel | Thep | 12 | 4159 | 1.0 | 2697 | 0 | 28 | 47 |
+| steel | Thep | 12 | 4159 | 1.0 | 2690 | 0 | 22 | 47 |
 | hydro | Dien | 21 | 4115 | 1.0 | 1524 | 0 | 0 | 96 |
 | vlxd |  | 2 | 3210 | 1.0 | 3071 | 0 | 0 | 0 |
 | bot |  | 4 | 2698 | 1.0 | 44 | 0 | 0 | 2 |
@@ -55,7 +55,7 @@ Run 2026-12-09T00:27:48+00:00 | commit `8110f178a4` | as-of date 2026-12-08
 | beer | Bia | 11 | 938 | 1.0 | 121 | 0 | 0 | 83 |
 | livestock | Chan-nuoi | 4 | 906 | 1.0 | 471 | 0 | 0 | 0 |
 | port | Cang-bien | 10 | 867 | 1.0 | 38 | 0 | 0 | 13 |
-| kcn | Bat-dong-san-KCN | 12 | 864 | 1.0 | 72 | 0 | 20 | 18 |
+| kcn | Bat-dong-san-KCN | 12 | 864 | 1.0 | 68 | 0 | 16 | 16 |
 | re | Bat-dong-san | 1 | 863 | 1.0 | 18 | 0 | 0 | 0 |
 | textile | Det-may | 11 | 791 | 1.0 | 25 | 0 | 0 | 13 |
 | telecom | Vien-thong | 6 | 790 | 1.0 | 78 | 0 | 0 | 0 |
@@ -100,8 +100,9 @@ Run 2026-12-09T00:27:48+00:00 | commit `8110f178a4` | as-of date 2026-12-08
 - `data/electricity-consumption.js` median coverage 0.78 over 199 series
 
 ## Top issues
-- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v` missing_periods_gt20pct: 35/74 expected periods missing (47%); longest gap 11
-- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts.c1` missing_periods_gt20pct: 8/16 expected periods missing (50%); longest gap 8
+- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.prod.month.v` missing_periods_gt20pct: 51/77 expected periods missing (66%); longest gap 11
+- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v` missing_periods_gt20pct: 35/77 expected periods missing (45%); longest gap 11
+- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.series.hms_vn_usd.pts.c1` missing_periods_gt20pct: 8/17 expected periods missing (47%); longest gap 8
 - P1 `data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)]` missing_periods_gt20pct: 6/15 expected periods missing (40%); longest gap 3
 - P1 `data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=VND mn/m2 (thong thuy, excl. VAT & maintenance)]` missing_periods_gt20pct: 5/11 expected periods missing (45%); longest gap 3
 - P1 `data/kcn/segments.json#$.balances[t=SIP|ptype=quý|scope=hợp nhất|unit=tỷ đồng|page=Trang PDF 7|n=Doanh thu chư` missing_periods_gt20pct: 3/10 expected periods missing (30%); longest gap 2
@@ -114,7 +115,6 @@ Run 2026-12-09T00:27:48+00:00 | commit `8110f178a4` | as-of date 2026-12-08
 - P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.dom.quarter.v` missing_periods_gt20pct: 3/10 expected periods missing (30%); longest gap 2
 - P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.exp.quarter.v` missing_periods_gt20pct: 3/10 expected periods missing (30%); longest gap 2
 - P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.prod.quarter.v` missing_periods_gt20pct: 3/10 expected periods missing (30%); longest gap 2
-- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.quarter.v` missing_periods_gt20pct: 3/10 expected periods missing (30%); longest gap 2
 
 ## Unrecognised / unparsed
 - skipped_mixed_granularity: 768 (see UNRECOGNISED.csv)

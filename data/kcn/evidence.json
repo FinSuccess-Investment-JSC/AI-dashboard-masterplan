@@ -378,5 +378,55 @@
   "quote": "Tổng doanh thu bán hàng và cung cấp dịch vụ kỳ này: 163.556.985.988 VND; giá vốn hàng bán: 81.999.105.704 VND.",
   "status": "match",
   "note": "BCTC giữa niên độ 6T/2026 (soát xét), PDF 38-39 (trang in 36-37), Thuyết minh 25-26; bản quét ảnh."
+ },
+ {
+  "block": "kcn-segments",
+  "claim": "bal-KBC-2026Q2",
+  "value": "746.655.553.587",
+  "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/KBC_202608282020KBC2020Bao20cao20tai20chinh20soat20xet20ban20nien2020262020Hop20nhat_29082026093419.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "Các khoản phải thu ngắn hạn (130): 12.934.754.145.712; 1. Phải thu ngắn hạn của khách hàng (131): 746.655.553.587 VND (30/6/2026).",
+  "status": "match",
+  "note": "BCTC hợp nhất soát xét 6T/2026, PDF 9 (trang in 5); bản quét ảnh, đọc thủ công. Cộng 131+132+135+136 = 130 khớp từng đồng."
+ },
+ {
+  "block": "kcn-segments",
+  "claim": "bal-KBC-2026Q3",
+  "value": "823.356.691.054",
+  "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/KBC_202610122020KBC2020Bao20cao20tai20chinh20Q320262020Hop20nhat_14102026085953.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "1. Phải thu ngắn hạn của khách hàng (131): 823.356.691.054 VND tại 30/9/2026; Các khoản phải thu ngắn hạn (130): 13.193.919.005.739.",
+  "status": "match",
+  "note": "BCTC hợp nhất Q3/2026 chưa kiểm toán, PDF 5; bản quét ảnh, đọc thủ công. Cộng 131+132+135+136 = 130 khớp từng đồng."
+ },
+ {
+  "block": "kcn-segments",
+  "claim": "bal-NTC-2026Q2",
+  "value": "63.630.336.590; 98.810.596.092",
+  "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NTC_202608122020NTC2020Bao20cao20tai20chinh20giua20nien20do20nam202026_12082026155814.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "2. Người mua trả tiền trước ngắn hạn (312): 63.630.336.590 VND; 1. Phải thu ngắn hạn của khách hàng (131): 98.810.596.092 VND (30/6/2026).",
+  "status": "match",
+  "note": "BCTC riêng soát xét 6T/2026: 312 ở PDF 9 (trang in 7), 131 ở PDF 7 (trang in 5); bản quét ảnh. Nợ ngắn hạn 310 = 279.104.632.923 và khoản phải thu ngắn hạn 130 = 127.788.608.212 cộng khớp từng đồng."
+ },
+ {
+  "block": "kcn-segments",
+  "claim": "bal-LHG-2026Q3",
+  "value": "5.859.197.793",
+  "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/LHG_202610202020LHG2020BCTC20Quy20III202620kem20giai20trinh2020ky20so_21102026101729.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "Người mua trả tiền trước ngắn hạn (312): 5.859.197.793 VND tại cuối kỳ 30/9/2026 (đầu kỳ 8.348.273.346).",
+  "status": "match",
+  "note": "BCTC Q3/2026 chưa kiểm toán, PDF 4 (trang in 2); bản quét ảnh. Nợ ngắn hạn 310 = 712.352.373.623 cộng khớp từng đồng."
+ },
+ {
+  "block": "kcn-segments",
+  "claim": "bal-SIP-2026Q2",
+  "value": "11.181.086.379; 509.636.394.104; 13.513.336.567.645; 607.232.267.585",
+  "url": "https://saigonvrg.com.vn/upload/sanpham/20260730-sip-bctc-hn-va-cong-van-giai-trinh-bien-dong-lnst-q2-2026.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "312 Người mua trả tiền trước ngắn hạn 11.181.086.379; 319 Doanh thu chờ phân bổ ngắn hạn 509.636.394.104; 337 Doanh thu chờ phân bổ dài hạn 13.513.336.567.645; 131 Phải thu ngắn hạn của khách hàng 607.232.267.585 (30/6/2026).",
+  "status": "match",
+  "note": "BCTC hợp nhất quý 2/2026 (trang IR của SIP, công bố 30/07/2026), 131 ở PDF 6, 312/319/337 ở PDF 8; bản quét ảnh, không kèm báo cáo soát xét nên ghi chưa kiểm toán. Nợ ngắn hạn 310 = 6.832.125.206.674 và 130 = 3.961.416.746.199 cộng khớp từng đồng."
  }
 ]
