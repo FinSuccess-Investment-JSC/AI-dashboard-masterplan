@@ -258,11 +258,21 @@ function mount(host) {
   selector(root); kpiStrip(root);
   const ctx = {S, D, P, el, esc, fin, nf, pct, yr, NOW_Y, STATUS, STATUS_ORDER, DTYPE, REGION, PALETTE, colorOf, owners, tickersOf, scope, ownPct, capOf, opsByPeriod, periodsOf, sourceOf,
     sec, card, caption, srcLine, segBar, emptyNote, tipRows, onChange, emit, openPanel, closePanel};
-  Object.values(charts).sort((a, b) => a.order - b.order).forEach(c => { const n = c.build(ctx, root); if (n) root.append(n); });
+  // Mục có fold=true (danh mục, bản đồ, thời hạn) gom vào một khối gập, đóng mặc định, đặt tại vị trí mục fold đầu tiên.
+  let fold = null;
+  Object.values(charts).sort((a, b) => a.order - b.order).forEach(c => {
+    const n = c.build(ctx, root); if (!n) return;
+    if (!c.fold) { root.append(n); return; }
+    if (!fold) {
+      fold = el('details', 'research-fold xb-fold'); fold.id = 'xb-fold'; fold.append(el('summary', '', 'Danh mục dự án và bản đồ')); root.append(fold);
+      fold.addEventListener('toggle', () => { if (fold.open) { fold.querySelectorAll('.xb-sec').forEach(x => x.dispatchEvent(new Event('xb-fold-open'))); window.dispatchEvent(new Event('xb-show')); window.dispatchEvent(new Event('resize')); } });
+    }
+    fold.append(n);
+  });
   root.append(panelEl);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.sel) closePanel(); });
   emit();
   return root;
 }
-window.XdBot = {mount, charts, register(name, order, build) { charts[name] = {order, build}; }, state: S};
+window.XdBot = {mount, charts, register(name, order, build, fold) { charts[name] = {order, build, fold: !!fold}; }, state: S};
 })();

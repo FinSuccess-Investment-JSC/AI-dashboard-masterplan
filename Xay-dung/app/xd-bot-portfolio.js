@@ -43,10 +43,10 @@ function hbarRows(X, host, rows, o) {
 const legendStatus = (X) => `<div class="xb-leg">${['tolling', 'under_construction', 'preparing', 'toll_suspended'].map(k => `<span><i style="background:${X.STATUS[k][1]}"></i>${k === 'toll_suspended' ? 'Tạm dừng, chuyển nhượng, hết hạn' : X.STATUS[k][0]}</span>`).join('')}</div>`;
 
 /* ===== 4.1 ===== */
-XdBot.register('portfolio', 10, X => {
+XdBot.register('portfolio', 60, X => {
   const {S, D, P, el, esc, fin, nf, scope, STATUS, DTYPE, REGION, owners, colorOf, sec, card, caption, srcLine, segBar, emptyNote, tipRows, onChange, sourceOf} = X;
   const H = helpers(X);
-  const s = sec('4.1', 'Danh mục dự án BOT theo doanh nghiệp');
+  const s = sec('4.5', 'Danh mục dự án BOT theo doanh nghiệp');
   const METRICS = [['inv', 'Tổng mức đầu tư'], ['cap', 'Vốn doanh nghiệp tham gia'], ['rev', 'Doanh thu thu phí'], ['traffic', 'Lưu lượng xe'], ['debt', 'Dư nợ dự án']];
   const c1 = card('Danh mục dự án BOT theo chỉ tiêu'); c1.classList.add('xb-wide');
   const bar = el('div', 'xb-bar2'); c1.append(bar);
@@ -115,13 +115,13 @@ XdBot.register('portfolio', 10, X => {
   }
   onChange(() => { draw1(); draw2(); }); draw1(); draw2();
   return s;
-});
+}, true);
 
 /* ===== 4.3 ===== */
-XdBot.register('concession', 30, X => {
+XdBot.register('concession', 80, X => {
   const {S, D, P, el, esc, fin, nf, scope, STATUS, DTYPE, owners, colorOf, sec, card, caption, segBar, emptyNote, tipRows, onChange, sourceOf, NOW_Y} = X;
   const H = helpers(X);
-  const s = sec('4.3', 'Thời hạn khai thác BOT');
+  const s = sec('4.7', 'Thời hạn khai thác BOT');
   const c1 = card('Thời hạn khai thác theo dự án'); c1.classList.add('xb-wide');
   const bar = el('div', 'xb-bar2'); const body = el('div'); c1.append(bar, body);
   s.append(c1);
@@ -174,5 +174,5 @@ XdBot.register('concession', 30, X => {
   }
   onChange(draw1); draw1();
   return s;
-});
+}, true);
 })();

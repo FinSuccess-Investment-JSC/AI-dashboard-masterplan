@@ -9,11 +9,11 @@ const load = (u, css) => new Promise((ok, no) => { if (css ? document.querySelec
 const VN = [[8.2, 102.1], [23.4, 109.6]];
 const LAYERS = [['highway', 'Cao tốc'], ['national_road', 'Quốc lộ'], ['bridge', 'Cầu BOT'], ['tunnel', 'Hầm đường bộ'], ['toll_station', 'Trạm thu phí'], ['construction', 'Đang xây dựng']];
 
-XdBot.register('map', 20, X => {
+XdBot.register('map', 70, X => {
   const {S, D, P, el, esc, fin, nf, scope, STATUS, DTYPE, owners, colorOf, sec, card, caption, emptyNote, tipRows, onChange, sourceOf, openPanel} = X;
   const feats = (D.geo || []).filter(f => P.has(f.p));
   if (!feats.length && !D.projects.some(p => fin(p.lat) && fin(p.lng))) return null;
-  const s = sec('4.2', 'Bản đồ tài sản BOT');
+  const s = sec('4.6', 'Bản đồ tài sản BOT');
   const c = card('Bản đồ tài sản BOT theo doanh nghiệp'); c.classList.add('xb-wide', 'xb-mapcard');
   const bar = el('div', 'xb-maplayers'); c.append(bar);
   const main = el('div', 'xb-mapmain'); const box = el('div', 'xb-mapbox'); const info = el('div', 'xb-mapinfo'); main.append(box, info); c.append(main);
@@ -86,11 +86,13 @@ XdBot.register('map', 20, X => {
   }
   // dựng bản đồ khi khối đã nằm trong trang (tab có thể đang ẩn)
   const io = new MutationObserver(() => { if (s.offsetParent) { io.disconnect(); init(); } });
-  setTimeout(() => { if (s.offsetParent) init(); else io.observe(document.body, {attributes: true, subtree: true, attributeFilter: ['hidden', 'class', 'style']}); }, 0);
+  setTimeout(() => { if (s.offsetParent) init(); else io.observe(document.body, {attributes: true, subtree: true, attributeFilter: ['hidden', 'class', 'style', 'open']}); }, 0);
   window.addEventListener('xb-show', () => { if (s.offsetParent) { init(); if (ready) { map.invalidateSize(); draw(true); } } });
+  // bản đồ nằm trong khối gập (details đóng mặc định): dựng/vẽ lại khi mở
+  s.addEventListener('xb-fold-open', () => { if (s.offsetParent) { init(); if (ready) { map.invalidateSize(); draw(true); } } });
   let lastKey = '';
   onChange(() => { const key = [...S.cos].join() + '|' + [...S.regions].join() + '|' + [...S.status].join() + '|' + S.project; const changed = key !== lastKey; lastKey = key; if (ready) draw(changed); else drawInfo(scope()); });
   drawInfo(scope());
   return s;
-});
+}, true);
 })();

@@ -40,16 +40,16 @@ function columns(X, host, cats, series, o) {
   host.innerHTML = `<svg class="xb-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria || '')}">${yt.map(v => `<line x1="${ml}" x2="${W - mr}" y1="${sy(v)}" y2="${sy(v)}" class="xb-g-grid"/><text x="${ml - 6}" y="${sy(v) + 3}" text-anchor="end" class="xb-g-ax">${nf(v, 0)}${o.pct ? '%' : ''}</text>`).join('')}${bars}${line}${labels}</svg>`;
 }
 
-XdBot.register('ops', 40, X => {
+XdBot.register('ops', 20, X => {
   const {S, D, P, el, esc, fin, nf, scope, STATUS, owners, colorOf, PALETTE, sec, card, caption, srcLine, segBar, emptyNote, tipRows, onChange, opsByPeriod, periodsOf, sourceOf} = X;
   const H = mk(X);
   const anyOps = D.ops.some(o => fin(o.rev) || fin(o.traffic));
   if (!anyOps) return null;
-  const s = sec('4.4', 'Hoạt động khai thác BOT');
-  const rowA = el('div', 'xb-two'); const rowB = el('div', 'xb-two');
+  const s = sec('4.2', 'Hoạt động khai thác BOT');
+  const rowA = el('div', 'xb-two xb-one'); const rowB = el('div', 'xb-two'); const rowC = el('div', 'xb-two');
   const mkCard = (t, sub) => { const c = card(t, {sub}); c.classList.add('xb-half'); return c; };
   const cRev = mkCard('Doanh thu thu phí theo thời gian'), cTrf = mkCard('Lưu lượng phương tiện qua từng trạm'), cHeat = mkCard('Tăng trưởng lưu lượng so với cùng kỳ'), cAvg = mkCard('Doanh thu thu phí bình quân trên mỗi lượt xe');
-  rowA.append(cRev, cTrf); rowB.append(cHeat, cAvg); s.append(rowA, rowB);
+  cRev.classList.replace('xb-half', 'xb-wide'); rowA.append(cRev); rowB.append(cTrf, cHeat); rowC.append(cAvg); s.append(rowA, rowB, rowC);
   const st = {rp: 'month', grp: 'project', disp: 'abs', tp: 'quarter', tper: '', hp: 'quarter', hrows: 'project', ap: 'quarter', apick: new Set()};
   const setSub = (c, t) => { c.querySelector('.chart-sub')?.remove(); c.querySelector('.chart-title').after(el('div', 'chart-sub', t)); };
   const body = c => { let b = c.querySelector(':scope > .xb-body'); if (!b) { b = el('div', 'xb-body'); c.append(b); } b.replaceChildren(); return b; };
@@ -172,6 +172,63 @@ XdBot.register('ops', 40, X => {
   const holder = el('div', 'xb-group'); holder.append(s);
   const upd = () => { s.hidden = cRev.hidden && cTrf.hidden && cHeat.hidden && cAvg.hidden; };
   onChange(upd); upd();
+  return holder;
+});
+
+/* ===== 4.1 Lưu lượng xe theo dự án (mỗi dự án một đường, không cộng gộp) ===== */
+XdBot.register('trafficline', 5, X => {
+  const {D, el, esc, fin, scope, PALETTE, sec, card, segBar, emptyNote, onChange} = X;
+  const H = mk(X);
+  if (!D.ops.some(o => fin(o.traffic) && (o.type === 'month' || o.type === 'quarter'))) return null;
+  const s = sec('4.1', 'Lưu lượng xe theo dự án');
+  const c = card('Lưu lượng xe theo dự án'); c.classList.add('xb-wide');
+  s.append(c);
+  const st = {tp: 'month'}; const TOP = 8, N = {month: 24, quarter: 10};
+  const pkey = (y, i, type) => type === 'month' ? y + '-' + String(i).padStart(2, '0') : y + '-Q' + i;
+  const nrm = k => String(k).replace(/^(\d{4})Q(\d)$/, '$1-Q$2');
+  // Một đường cho một dự án: ưu tiên số cấp dự án; chỉ khi dự án không có số cấp dự án nào thì cộng các trạm, và chỉ ở kỳ mọi trạm từng báo cáo đều có số.
+  function series1(p, type) {
+    const rows = D.ops.filter(o => o.p === p.id && o.type === type && fin(o.traffic));
+    const prj = rows.filter(o => o.scope === 'project'), m = new Map(), used = [];
+    if (prj.length) { prj.forEach(o => { const k = nrm(o.per); if (!m.has(k)) { m.set(k, o.traffic); used.push(o); } }); return {m, level: 'project', used}; }
+    const stn = rows.filter(o => o.scope === 'station'); if (!stn.length) return null;
+    const ids = [...new Set(stn.map(o => o.s || ''))], by = new Map();
+    stn.forEach(o => { const k = nrm(o.per); if (!by.has(k)) by.set(k, new Map()); if (!by.get(k).has(o.s || '')) by.get(k).set(o.s || '', o); });
+    by.forEach((e, k) => { if (ids.every(i => e.has(i))) { m.set(k, [...e.values()].reduce((t, o) => t + o.traffic, 0)); e.forEach(o => used.push(o)); } });
+    return m.size ? {m, level: 'station', n: ids.length, used} : null;
+  }
+  function build(type) {
+    const all = scope().map(p => ({p, r: series1(p, type)})).filter(x => x.r);
+    const latest = all.flatMap(x => [...x.r.m.keys()]).sort().pop(); if (!latest) return null;
+    const cats = []; let y = +latest.slice(0, 4), i = type === 'month' ? +latest.slice(5, 7) : +latest.slice(-1);
+    for (let n = 0; n < N[type]; n++) { cats.unshift(pkey(y, i, type)); i--; if (i < 1) { i = type === 'month' ? 12 : 4; y--; } }
+    const rows = all.map(x => ({...x, vals: cats.map(k => x.r.m.has(k) ? x.r.m.get(k) : null)})).filter(x => x.vals.some(fin));
+    if (!rows.length) return null;
+    const last = x => { for (let j = x.vals.length - 1; j >= 0; j--) if (fin(x.vals[j])) return x.vals[j]; return 0; };
+    return {cats, top: rows.slice().sort((a, b) => last(b) - last(a)).slice(0, TOP), total: rows.length};
+  }
+  const link = id => { const m = D.sources[id]; if (!m) return ''; const t = [m.publisher, m.title].filter(Boolean).join(': ') || id; return m.url ? `<a href="${esc(m.url)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t); };
+  function draw() {
+    c.replaceChildren(el('div', 'chart-title', 'Lưu lượng xe theo dự án'));
+    const B = {month: build('month'), quarter: build('quarter')};
+    const types = ['month', 'quarter'].filter(t => B[t]);
+    if (!types.length) { c.append(emptyNote('Chưa có lưu lượng theo tháng hoặc quý cho các dự án đang chọn.')); return; }
+    if (!types.includes(st.tp)) st.tp = types[0];
+    const type = st.tp, b = B[type], cats = b.cats.map(k => H.lab(k, type));
+    c.append(el('div', 'chart-sub', `Nghìn lượt xe qua trạm · ${type === 'month' ? 'theo tháng' : 'theo quý'}, ${cats[0]} – ${cats[cats.length - 1]} · ${b.top.length < b.total ? `${b.top.length} dự án lớn nhất trong ${b.total} dự án có số` : `${b.top.length} dự án`}`));
+    if (types.length > 1) { const bar = el('div', 'xb-bar2'); bar.append(segBar(types.map(t => [t, {month: 'Tháng', quarter: 'Quý'}[t]]), type, k => { st.tp = k; draw(); }, 'Kỳ')); c.append(bar); }
+    const host = el('div', 'pp-host xb-trline'); host.id = 'xb-trline-' + type; c.append(host);
+    const model = {key: 'xdbot-trline-' + type, categories: cats, time: false, series: b.top.map((x, j) => ({name: x.p.name, color: PALETTE[j % PALETTE.length], values: x.vals.map(v => fin(v) ? v / 1000 : null)})), unit: 'nghìn lượt', digits: 0, native: 'line', zeroBase: true};
+    if (window.ChartTypes) ChartTypes.mount(host, model, () => { host.innerHTML = ChartTypes.render(model, 'line'); }); else host.append(emptyNote('Không tải được bộ vẽ biểu đồ.'));
+    const srcs = [...new Set(b.top.flatMap(x => x.r.used.map(o => o.m && o.m.src)).filter(Boolean))].map(link).filter(Boolean);
+    if (srcs.length) c.append(el('div', 'pw-src', 'Nguồn: ' + srcs.slice(0, 6).join('; ') + (srcs.length > 6 ? ` và ${srcs.length - 6} nguồn khác` : '')));
+    const stn = b.top.filter(x => x.r.level === 'station');
+    const d = el('details', 'xb-note');
+    d.innerHTML = `<summary>Chi tiết</summary><div>Mỗi đường là một dự án, giữ nguyên một phạm vi đo trong cả chuỗi: dùng số cấp dự án nếu dự án có công bố cấp dự án; chỉ khi không có thì cộng các trạm, và chỉ ở kỳ mọi trạm từng báo cáo đều có số. Không cộng số cấp dự án với số cấp trạm. Kỳ thiếu số để trống, không nội suy và không điền 0. Khi có nhiều dự án chỉ hiện ${TOP} dự án có lưu lượng lớn nhất ở kỳ gần nhất, không gộp phần còn lại vì sẽ trộn phạm vi đo. Đây là lượt xe qua trạm thu phí, không phải số phương tiện duy nhất; các dự án khác nhau về số trạm và cách công bố nên so sánh mức tuyệt đối giữa các dự án cần thận trọng.${stn.length ? ' Dự án đang cộng các trạm: ' + stn.map(x => esc(x.p.name) + ' (' + x.r.n + ' trạm)').join('; ') + '.' : ''} Bấm tên dự án ở chú giải để ẩn hoặc hiện đường.</div>`;
+    c.append(d);
+  }
+  onChange(draw); draw();
+  const holder = el('div', 'xb-group'); holder.append(s);
   return holder;
 });
 })();

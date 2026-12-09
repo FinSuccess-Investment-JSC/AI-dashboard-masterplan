@@ -4,7 +4,7 @@
 'use strict';
 if (!window.XdBot || !window.XdBot.register || !window.BOT_DATA) return;
 
-XdBot.register('fin', 50, X => {
+XdBot.register('fin', 30, X => {
   const {S, D, P, el, esc, fin, nf, scope, STATUS, owners, colorOf, PALETTE, sec, card, caption, segBar, emptyNote, tipRows, onChange, sourceOf, NOW_Y} = X;
   const latestFin = pid => D.fin.filter(x => x.p === pid).sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
   const setSub = (c, t) => { c.querySelector('.chart-sub')?.remove(); c.querySelector('.chart-title').after(el('div', 'chart-sub', t)); };
@@ -12,7 +12,7 @@ XdBot.register('fin', 50, X => {
   const holder = el('div', 'xb-group');
 
   /* ===== 4.6 ===== */
-  const s6 = sec('4.5', 'Cơ cấu vốn đầu tư và dư nợ BOT');
+  const s6 = sec('4.3', 'Cơ cấu vốn đầu tư và dư nợ BOT');
   const cCap = card('Cơ cấu nguồn vốn từng dự án'); cCap.classList.add('xb-wide');
   const cDebt = card('Dư nợ vay theo từng dự án'); cDebt.classList.add('xb-half');
   const cSched = card('Lịch trả nợ dự án'); cSched.classList.add('xb-half');
@@ -61,7 +61,7 @@ XdBot.register('fin', 50, X => {
   }
 
   /* ===== 4.6: một Gantt các dự án BOT mới ===== */
-  const s7 = sec('4.6', 'Dự án BOT mới: khi nào vào khai thác, vòng đời kinh tế đến khi nào');
+  const s7 = sec('4.4', 'Dự án BOT mới: khi nào vào khai thác, vòng đời kinh tế đến khi nào');
   const cGantt = card('Thi công và vòng đời khai thác dự kiến của các dự án BOT mới'); cGantt.classList.add('xb-wide');
   s7.append(cGantt);
   const PT = s => { const m = /^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(String(s || '')); return m ? {y: +m[1], dec: +m[1] + (m[2] ? (+m[2] - 1) / 12 : 0), prec: m[3] ? 'day' : m[2] ? 'month' : 'year', raw: s} : null; };
