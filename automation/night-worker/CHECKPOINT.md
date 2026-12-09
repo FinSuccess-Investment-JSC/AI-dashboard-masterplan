@@ -33,3 +33,5 @@ Resume: read `NIGHT_WORKER_RULES.md`, then `python scripts/platform/task_queue.p
   (1,476.29 vs stored 1,455.39), DRL Sep/Oct not published by company, steel rebar/HRC monitors (tier C manual),
   fuel annual 2025, FBX gaps (label only).
 - After MR !166 merges: rebase this branch on main, rerun dq_engine.py, close verdicts that are now fixed.
+- 2026-12-09 07:10: MR !166 merged into main (0f88553a, user request), synced to GitHub and live (release 20261208T234612Z-p1-data).
+  Platform branch merged main (6e8e091). DQ after merge: P0 4 / P1 3,936 — almost all from new VLXD files on main, queued as P1-dq-new-vlxd-files.
