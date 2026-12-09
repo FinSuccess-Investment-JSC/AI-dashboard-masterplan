@@ -112,7 +112,8 @@ const col = k => M[k] || [];
     (F[e] >= prevMax ? `, cao nhất từ ${mon(MS[F.findIndex(fin)])}.` : `; đỉnh trước đó ${nf(prevMax, 0)} USD/tấn.`));
   items.in.push({q: 'Bột cá, nguồn đạm đắt nhất trong thức ăn, biến động thế nào?', id: 'pg-q-303', meta: `USD/tấn · tháng, đến ${mon(MS[e])} · giá thế giới`, take: ['pg-303']});
  }}
-items.in.push({q: 'Chi phí nuôi và thức ăn gồm những gì?', id: 'pg-q-304', meta: '% tổng chi phí nuôi · % chi phí nguyên liệu thức ăn', take: ['ts-18', 'ts-19'], pair: true});
+// Theo yêu cầu người dùng (09/12/2026): mục cơ cấu chi phí đặt cuối tab.
+const costQ = ({q: 'Chi phí nuôi và thức ăn gồm những gì?', id: 'pg-q-304', meta: '% tổng chi phí nuôi · % chi phí nguyên liệu thức ăn', take: ['ts-18', 'ts-19'], pair: true});
 
 /* ===== Sản xuất ===== */
 
@@ -209,5 +210,6 @@ items.in.push({q: 'Chi phí nuôi và thức ăn gồm những gì?', id: 'pg-q-
 
 const out = [];
 for (const k of ['in', 'prod', 'out']) if (items[k].length) out.push({stage: k}, ...items[k]);
-if (out.length) K.section('chain', out);
+if (out.length) out.push(costQ); else out.push({stage: 'in'}, costQ);
+K.section('chain', out);
 })();
