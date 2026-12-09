@@ -46,10 +46,11 @@ XdBot.register('ops', 20, X => {
   const anyOps = D.ops.some(o => fin(o.rev) || fin(o.traffic));
   if (!anyOps) return null;
   const s = sec('4.2', 'Hoạt động khai thác BOT');
-  const rowA = el('div', 'xb-two xb-one'); const rowB = el('div', 'xb-two'); const rowC = el('div', 'xb-two');
+  const rowA = el('div', 'xb-two'); const rowB = el('div', 'xb-two');
   const mkCard = (t, sub) => { const c = card(t, {sub}); c.classList.add('xb-half'); return c; };
   const cRev = mkCard('Doanh thu thu phí theo thời gian'), cTrf = mkCard('Lưu lượng phương tiện qua từng trạm'), cHeat = mkCard('Tăng trưởng lưu lượng so với cùng kỳ'), cAvg = mkCard('Doanh thu thu phí bình quân trên mỗi lượt xe');
-  cRev.classList.replace('xb-half', 'xb-wide'); rowA.append(cRev); rowB.append(cTrf, cHeat); rowC.append(cAvg); s.append(rowA, rowB, rowC);
+  // 09/12/2026 (người dùng): chart doanh thu khổ nửa hàng như các chart khác (bản cả hàng quá to).
+  rowA.append(cRev, cTrf); rowB.append(cHeat, cAvg); s.append(rowA, rowB);
   const st = {rp: 'month', grp: 'project', disp: 'abs', tp: 'quarter', tper: '', hp: 'quarter', hrows: 'project', ap: 'quarter', apick: new Set()};
   const setSub = (c, t) => { c.querySelector('.chart-sub')?.remove(); c.querySelector('.chart-title').after(el('div', 'chart-sub', t)); };
   const body = c => { let b = c.querySelector(':scope > .xb-body'); if (!b) { b = el('div', 'xb-body'); c.append(b); } b.replaceChildren(); return b; };

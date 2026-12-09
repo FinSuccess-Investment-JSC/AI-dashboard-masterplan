@@ -85,13 +85,15 @@ XdBot.register('map', 70, X => {
     }).catch(() => { box.replaceChildren(emptyNote('Không tải được thư viện bản đồ.')); });
   }
   // dựng bản đồ khi khối đã nằm trong trang (tab có thể đang ẩn)
-  const io = new MutationObserver(() => { if (s.offsetParent) { io.disconnect(); init(); } });
-  setTimeout(() => { if (s.offsetParent) init(); else io.observe(document.body, {attributes: true, subtree: true, attributeFilter: ['hidden', 'class', 'style', 'open']}); }, 0);
-  window.addEventListener('xb-show', () => { if (s.offsetParent) { init(); if (ready) { map.invalidateSize(); draw(true); } } });
+  // Khối gập đóng (Chrome mới: content-visibility) vẫn có offsetParent nhưng khung rộng 0 → Leaflet ra NaN; chỉ dựng khi thật sự thấy.
+  const vis = () => !!s.offsetParent && !s.closest('details:not([open])') && box.clientWidth > 0;
+  const io = new MutationObserver(() => { if (vis()) { io.disconnect(); init(); } });
+  setTimeout(() => { if (vis()) init(); else io.observe(document.body, {attributes: true, subtree: true, attributeFilter: ['hidden', 'class', 'style', 'open']}); }, 0);
+  window.addEventListener('xb-show', () => { if (vis()) { init(); if (ready) { map.invalidateSize(); draw(true); } } });
   // bản đồ nằm trong khối gập (details đóng mặc định): dựng/vẽ lại khi mở
-  s.addEventListener('xb-fold-open', () => { if (s.offsetParent) { init(); if (ready) { map.invalidateSize(); draw(true); } } });
+  s.addEventListener('xb-fold-open', () => { if (vis()) { init(); if (ready) { map.invalidateSize(); draw(true); } } });
   let lastKey = '';
-  onChange(() => { const key = [...S.cos].join() + '|' + [...S.regions].join() + '|' + [...S.status].join() + '|' + S.project; const changed = key !== lastKey; lastKey = key; if (ready) draw(changed); else drawInfo(scope()); });
+  onChange(() => { const key = [...S.cos].join() + '|' + [...S.regions].join() + '|' + [...S.status].join() + '|' + S.project; const changed = key !== lastKey; lastKey = key; if (ready && vis()) draw(changed); else drawInfo(scope()); });
   drawInfo(scope());
   return s;
 }, true);
