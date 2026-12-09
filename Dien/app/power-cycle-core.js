@@ -54,9 +54,34 @@
     const B = P.views[vk]?.basket || [], V = P.vn_index || [];
     const i1 = onOrBefore(B, D || latest(P)); if (i1 < 0) return null;
     const end = B[i1][0], i0 = onOrBefore(B, addMonthsDate(end, -months)); if (i0 < 0 || i0 === i1) return null;
-    const j0 = onOrBefore(V, B[i0][0]), j1 = onOrBefore(V, end);
+    return span(B, V, i0, i1);
+  }
+  function span(B, V, i0, i1) {
+    const end = B[i1][0], j0 = onOrBefore(V, B[i0][0]), j1 = onOrBefore(V, end);
     const r = B[i1][1] / B[i0][1] - 1, rb = j0 >= 0 && j1 >= 0 ? V[j1][1] / V[j0][1] - 1 : null;
     return {start: B[i0][0], end, ret: r, bench: rb, excess_pp: fin(rb) ? (r - rb) * 100 : null};
+  }
+  // Nhìn lại sau ngày D (UX 12/2026): lợi suất rổ / VN-Index từ phiên cuối ≤ D tới phiên cuối ≤ D + n tháng.
+  // Chưa có giá tới D + n tháng thì trả {pending, need} (chưa đủ thời gian), không tính dở dang.
+  function fwd(P, vk, D, months) {
+    const B = P.views[vk]?.basket || [], V = P.vn_index || [];
+    const i0 = onOrBefore(B, D); if (i0 < 0 || !B.length) return null;
+    const need = addMonthsDate(D, months);
+    if (B[B.length - 1][0] < need) return {pending: true, need, start: B[i0][0], months};
+    const i1 = onOrBefore(B, need); if (i1 <= i0) return null;
+    return {...span(B, V, i0, i1), months};
+  }
+  // Một nguồn chữ cho lợi suất rổ / VN-Index (thẻ, câu kết luận, thẻ tóm tắt, tooltip): chênh tính trên số chưa làm tròn.
+  // Nếu (rổ làm tròn 1 chữ số − VN-Index làm tròn 1 chữ số) ≠ chênh làm tròn 1 chữ số thì cả ba số hiện 2 chữ số để cộng trừ khớp.
+  function relView(r) {
+    if (!r || !fin(r.ret)) return null;
+    const a = r.ret * 100, b = fin(r.bench) ? r.bench * 100 : null, x = r.excess_pp;
+    const r1 = v => Math.sign(v) * Math.round(Math.abs(v) * 10);
+    const d = fin(b) && fin(x) && r1(a) - r1(b) !== r1(x) ? 2 : 1;
+    return {d, start: r.start, end: r.end, up: fin(x) ? x >= 0 : null,
+      ret: sg(a, d) + '%', bench: fin(b) ? sg(b, d) + '%' : '—',
+      excess: fin(x) ? sg(x, d) + ' đ.p.' : '—', excessFull: fin(x) ? sg(x, d) + ' điểm phần trăm' : '—',
+      excessAbs: fin(x) ? nf(Math.abs(x), d) : '—'};
   }
 
   // Lợi nhuận một quý thành chữ: nền ≤ 0 hoặc đổi dấu thì ghi chênh lệch tỷ đồng, không ghi %.
@@ -89,7 +114,7 @@
     const lastQ = fr.length ? fr[fr.length - 1].q : null, nextQ = lastQ ? qAdd(lastQ, 1) : null;
     const pendingB = lastEv && lastEv.B && lastEv.B.pending && !(lastEv.B.date && lastEv.B.date <= Dx) ? lastEv.B : null;
     return {
-      view: vk, label: V.label, D: Dx, latest: isLatest(P, D), scope: SCOPE[vk], tickers: V.tickers, finTickers: V.fin_tickers,
+      view: vk, label: V.label, D: Dx, opSrc: String(V.op?.source || '').split(' – ')[0], latest: isLatest(P, D), scope: SCOPE[vk], tickers: V.tickers, finTickers: V.fin_tickers,
       op: op && {row: op, last: ops[ops.length - 1], label: V.op.label, unit: V.op.unit, phase: op.phase, phaseLabel: PHASE[op.phase] || op.phase,
         regime: op.regime, regimeLabel: REGIME[op.regime] || 'chưa xác nhận', rg: rgOf(op.phase), run, pending: !!(rgOf(op.phase) && rgOf(op.phase) !== op.regime)},
       lastEvent: lastEv, lastEventIndex: lastEv ? events(P, vk).indexOf(lastEv) : -1, pendingB,
@@ -121,13 +146,17 @@
     }
     const {r3, r6} = S.px;
     if (r3 || r6) {
-      const part = (r, n) => r ? `${n} tháng (${dmy(r.start)}–${dmy(r.end)}) rổ ${pct(r.ret)} so VN-Index ${pct(r.bench)}, chênh ${ppt(r.excess_pp)}` : `${n} tháng: chưa đủ dữ liệu`;
+      const part = (r, n) => { const v = relView(r); return v ? `${n} tháng (${dmy(r.start)}–${dmy(r.end)}) rổ ${v.ret} so VN-Index ${v.bench}, chênh ${v.excess}` : `${n} tháng: chưa đủ dữ liệu`; };
       out.push(`Giá (rổ ${S.tickers.length} mã tỷ trọng đều): ${part(r3, 3)}; ${part(r6, 6)}.`);
     }
     out.push(nextText(S));
     return out.filter(Boolean).map(dots);
   }
   function nextText(S) {
+    const bits = nextBits(S);
+    return bits.length ? 'Số tiếp theo để xác nhận hoặc phủ định: ' + bits.join('; ') + '.' : '';
+  }
+  function nextBits(S) {
     const bits = [], o = S.op;
     if (S.next.op && o) {
       const g = pct(o.row.g3), want = o.rg === 'up' || (!o.rg && o.regime === 'down') ? 'cao hơn' : 'thấp hơn';
@@ -140,7 +169,45 @@
       const w = S.next.fin.from ? ` (đủ ≥70% số mã thường trong ${dmy(S.next.fin.from)}–${dmy(S.next.fin.to)}, theo ${S.next.fin.n} quý trước)` : '';
       bits.push(`BCTC ${qLabel(S.next.fin.q)}${w}${S.pendingB ? ` – tín hiệu ngày ${dmy(S.lastEvent.signal_known)} đang chờ quý này để xác nhận lợi nhuận (B)` : ' cho biết lợi nhuận có đi cùng chiều vận hành'}`);
     }
-    return bits.length ? 'Số tiếp theo để xác nhận hoặc phủ định: ' + bits.join('; ') + '.' : '';
+    return bits.map(dots);
+  }
+
+  // Đoạn mở đầu (UX 12/2026): 2–3 câu bằng lời thường, lần đầu viết đầy đủ "so với cùng kỳ năm trước",
+  // "lợi nhuận thuộc cổ đông công ty mẹ", "điểm phần trăm". Tách: sản lượng (toàn hệ thống/nguồn) ≠ lợi nhuận nhóm DN ≠ giá rổ.
+  const PHASE_PLAIN = {
+    expansion: (x) => `cao hơn cùng kỳ năm trước ${x} và tốc độ tăng đang nhanh lên`,
+    slowdown: (x) => `vẫn cao hơn cùng kỳ năm trước ${x} nhưng tốc độ tăng đang chậm lại`,
+    recovery: (x) => `vẫn thấp hơn cùng kỳ năm trước ${x} nhưng mức giảm đang thu hẹp`,
+    contraction: (x) => `thấp hơn cùng kỳ năm trước ${x} và đang xấu đi`,
+    unclear: (x, g) => `${g >= 0 ? 'cao' : 'thấp'} hơn cùng kỳ năm trước ${x}, dao động dưới ±1% nên chưa rõ pha`};
+  function finPlain(row) {
+    if (!row) return 'chưa có quý nào đã công bố';
+    const chg = v => `${v >= 0 ? 'tăng' : 'giảm'} ${nf(Math.abs(v), 1)} tỷ đồng`;
+    if (row.metric_kind === 'npat' && (row.sign_flip || !(row.npat_base > 0))) return `${chg(row.npat_chg)} so với cùng kỳ năm trước (${row.sign_flip ? (row.npat > 0 ? 'chuyển từ lỗ sang lãi' : 'chuyển từ lãi sang lỗ') : 'nền cùng kỳ ≤ 0'}, không so %)`;
+    if (row.metric_kind === 'npat' && Math.abs(row.npat_yoy) > 5) return `${chg(row.npat_chg)} so với cùng kỳ năm trước (nền cùng kỳ quá nhỏ để so %)`;
+    if (row.metric_kind === 'npat') return `${row.npat_yoy >= 0 ? 'tăng' : 'giảm'} ${nf(Math.abs(row.npat_yoy) * 100, 1)}% so với cùng kỳ năm trước`;
+    if (row.metric_kind === 'gross') return `chưa so được vì nền cùng kỳ ≤ 0; lợi nhuận gộp ${pct(row.gross_yoy)} so với cùng kỳ năm trước`;
+    return 'chưa đủ số cùng kỳ để so';
+  }
+  function lead(S) {
+    if (!S) return [];
+    const out = [], o = S.op;
+    if (o && fin(o.row.g3)) {
+      const r = o.row, x = nf(Math.abs(r.g3) * 100, 1) + '%';
+      out.push(`${o.label}${S.view === 'all' ? '' : ' toàn hệ thống'}${S.opSrc ? ` (${S.opSrc})` : ''} trong 3 tháng tới ${mLabel(r.p)} ${(PHASE_PLAIN[r.phase] || PHASE_PLAIN.unclear)(x, r.g3)}${r.phase !== 'unclear' ? ` → pha ${o.phaseLabel}` : ''}.`);
+    } else if (o) out.push(`${o.label}: chưa đủ số để tính tăng trưởng 3 tháng.`);
+    if (S.fin) {
+      const f = S.fin.row;
+      out.push(`Lợi nhuận thuộc cổ đông công ty mẹ (LNST cổ đông mẹ) của nhóm ${S.finTickers.length} doanh nghiệp niêm yết trong mẫu ở ${qLabel(f.q)} ${finPlain(f)}.`);
+    }
+    const v3 = relView(S.px.r3), v6 = relView(S.px.r6);
+    if (v3 || v6) {
+      const a = v3 || v6, n = v3 ? 3 : 6;
+      let t = `Trong ${n} tháng, rổ ${S.tickers.length} cổ phiếu ${a.ret}, VN-Index ${a.bench}: rổ ${a.up ? 'vượt' : 'kém'} VN-Index ${a.excessAbs} điểm phần trăm (đ.p.)`;
+      if (v3 && v6) t += `; tính 6 tháng ${v6.up === a.up ? 'cũng' : 'thì'} ${v6.up ? 'vượt' : 'kém'} ${v6.excessAbs} đ.p.`;
+      out.push(t + '.');
+    }
+    return out.map(dots);
   }
 
   // Một câu giải thích kết quả của sự kiện (mô tả số, không suy ra nguyên nhân ngoài dữ liệu).
@@ -198,5 +265,5 @@
   }
 
   return {fin, nf, sg, pct, ppt, dmy, mLabel, qLabel, mAdd, qAdd, qEndMonth, qEnd, monthEnd, addDays, days, addMonthsDate, onOrBefore, median,
-    PHASE, PHASE_WHY, REGIME, SCOPE, rgOf, latest, isLatest, opRows, finRows, events, rel, npatText, summary, sentences, explain, stats, csv};
+    PHASE, PHASE_WHY, REGIME, SCOPE, rgOf, latest, isLatest, opRows, finRows, events, rel, fwd, relView, npatText, summary, sentences, nextText, nextBits, lead, finPlain, explain, stats, csv};
 });

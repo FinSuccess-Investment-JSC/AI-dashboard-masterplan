@@ -35,4 +35,21 @@ for (const vk of Object.keys(P.views)) {
   const csv = C.csv(P, 'gas');
   ['# Vận hành', '# Tài chính', '# Giá theo phiên', '# Sự kiện'].forEach(h => assert.ok(csv.includes(h), h));
 }
+// 6. Lợi suất rổ / VN-Index: một nguồn chữ (relView) cho thẻ, câu, thẻ tóm tắt; chênh tính trên số chưa làm tròn.
+//    Làm tròn 1 chữ số không cộng trừ khớp thì cả ba số hiện 2 chữ số (hydro 08/12/2026: 3T −3,57/−10,24/+6,67; 6T −2,97/−8,24/+5,27).
+{
+  const S = C.summary(P, 'hydro', '2026-12-08');
+  const v3 = C.relView(S.px.r3), v6 = C.relView(S.px.r6);
+  assert.strictEqual(S.px.r3.end, '2026-12-08');
+  assert.deepStrictEqual([v3.ret, v3.bench, v3.excess], ['−3,57%', '−10,24%', '+6,67 đ.p.']);
+  assert.deepStrictEqual([v6.ret, v6.bench, v6.excess], ['−2,97%', '−8,24%', '+5,27 đ.p.']);
+  assert.ok(Math.abs(S.px.r3.excess_pp - (S.px.r3.ret - S.px.r3.bench) * 100) < 1e-9);
+  const txt = C.sentences(S).join(' ') + ' ' + C.lead(S).join(' ');
+  ['−3,57%', '−10,24%', '+6,67 đ.p.', '6,67 điểm phần trăm', '5,27 đ.p.'].forEach(t => assert.ok(txt.includes(t), t));
+  // Khớp khi làm tròn 1 chữ số thì giữ 1 chữ số.
+  assert.deepStrictEqual(C.relView({ret: 0.1, bench: 0.05, excess_pp: 5}).excess, '+5,0 đ.p.');
+  // Nhìn lại sau ngày đã chọn: chưa đủ giá thì báo chưa đủ thời gian.
+  assert.ok(C.fwd(P, 'hydro', '2026-11-01', 6).pending);
+  const f = C.fwd(P, 'hydro', '2025-06-15', 3); assert.ok(!f.pending && f.end <= '2025-09-15' && f.start <= '2025-06-15');
+}
 console.log('power-cycle: ok');

@@ -119,7 +119,7 @@ const kill = bag => { bag.splice(0).forEach(c => { try { c.destroy(); } catch (e
 
 /* ---------- khung tab ---------- */
 function skeleton() {
-  root = el('section', 'section cy-root'); root.id = 'power-cycle';
+  root = el('section', 'section cy-root'); root.id = 'power-cycle'; root.dataset.noRecap = '1';  // tab có câu kết luận + 3 thẻ riêng: không để tab-recap.js tự sinh dải ô số (ô đó không theo "Tại thời điểm")
   root.innerHTML = `<header class="pp-head cy-head"><div><span class="pp-k">CHU KỲ</span><h2>Chu kỳ ngành điện</h2><p>Vận hành → lợi nhuận → giá cổ phiếu: ngành đang ở pha nào và các lần chuyển pha trước đã diễn ra thế nào. Mô tả số liệu, không khuyến nghị.</p></div><span class="pp-asof" data-cy="asof"></span></header>
   <div class="cy-filter" role="group" aria-label="Bộ lọc chu kỳ ngành">
     <div class="cy-f"><span class="cy-lb">Góc nhìn</span><div class="cy-pills" data-cy="views">${VIEWS.map(([k, t]) => `<button type="button" data-view="${k}"${hasContent(k) ? '' : ' disabled title="Chưa có dữ liệu"'}>${t}</button>`).join('')}</div></div>
@@ -146,14 +146,17 @@ function setAsof(d, keepEv) { st.asof = d; if (!keepEv) st.ev = -1; st.q = null;
 function selectEvent(k, which) {
   const e = evs()[k]; if (!e) return;
   st.ev = k; st.q = null;
-  const d = which === 'B' && e.B?.date ? e.B.date : e.signal_known;
+  // B công bố trước A thì sự kiện chỉ thành hình tại A: đặt thời điểm về ngày muộn hơn để câu chuyện không trống.
+  const d = which === 'B' && e.B?.date && e.B.date > e.signal_known ? e.B.date : e.signal_known;
   st.asof = d && d < LATEST ? d : null;
   writeUrl(true); render();
   root.querySelector('#cy-s5')?.scrollIntoView({behavior: 'instant', block: 'start'});
 }
 
-/* ---------- 1. Kết luận hiện tại ---------- */
-const kpi = (label, value, delta, sub) => `<div class="kpi"><div class="label l">${esc(label)}</div><div class="value v">${value}</div>${delta ? `<div class="delta pp-neutral">${delta}</div>` : ''}<div class="sub s">${sub || ''}</div></div>`;
+/* ---------- 1. Kết luận (UX 12/2026: một đoạn kết luận, ba câu hỏi, "Kỳ tới xem gì?", "Cách tính") ---------- */
+// Tên nguồn trong câu hỏi thẻ 1: tách sản lượng toàn hệ thống / theo nguồn (EVN, Cục Thống kê) khỏi lợi nhuận nhóm DN và giá rổ.
+const OP_Q = {all: 'toàn hệ thống', hydro: 'thủy điện', gas: 'điện khí', coal: 'nhiệt điện than'};
+const regText = rg => rg === 'up' ? 'cải thiện' : rg === 'down' ? 'suy yếu' : 'chưa có';
 function finShort(r) {
   if (!r) return '—';
   if (r.metric_kind === 'npat' && (r.sign_flip || !(r.npat_base > 0) || Math.abs(r.npat_yoy) > 5)) return `${sg(r.npat_chg, 1)} tỷ đồng so cùng kỳ${r.sign_flip ? ' (chuyển ' + (r.npat > 0 ? 'lỗ sang lãi' : 'lãi sang lỗ') + ')' : ''}`;
@@ -161,17 +164,59 @@ function finShort(r) {
   if (r.metric_kind === 'gross') return `LN gộp ${pct(r.gross_yoy)} (nền LNST ≤ 0)`;
   return 'chưa có số cùng kỳ';
 }
+const qCard = (cls, q, scope, value, lines, foot) => `<article class="cy-q ${cls}"><h4 class="cy-q-h">${q}</h4><span class="cy-q-scope">${scope}</span><div class="cy-q-v">${value}</div><ul class="cy-q-l">${lines.filter(Boolean).map(t => `<li>${t}</li>`).join('')}</ul>${foot ? `<p class="cy-q-f">${foot}</p>` : ''}</article>`;
+const relTr = (lab, v, r) => `<tr><th scope="row">${lab}<small>${dmy(r.start)}–${dmy(r.end)}</small></th><td>${esc(v.ret)}</td><td>${esc(v.bench)}</td><td class="${v.up ? 'cy-pos' : 'cy-neg'}"><b>${esc(v.excess)}</b></td></tr>`;
+const relRow = (n, v, r) => v ? relTr(`${n} tháng`, v, r) : `<tr><th scope="row">${n} tháng</th><td colspan="3" class="cy-na">chưa đủ dữ liệu</td></tr>`;
+function s1Cards(S) {
+  const v = V(), o = S.op, f = S.fin, r3 = S.px.r3, r6 = S.px.r6, v3 = C.relView(r3), v6 = C.relView(r6);
+  const c1 = qCard('cy-q-op', `Sản lượng ${esc(OP_Q[st.view])} đang ra sao?`, `Số liệu ngành · ${esc(S.opSrc || v.op.source)} · ${st.view === 'all' ? 'toàn hệ thống' : 'toàn hệ thống, theo nguồn phát'}`,
+    o ? `<span class="cy-ph cy-ph-${esc(o.phase)}">${esc(o.phaseLabel)}</span>` : '—',
+    o ? [`3 tháng tới ${mLabel(o.row.p)}: <b>${pct(o.row.g3)}</b> so cùng kỳ`, fin(o.row.d) ? `Tốc độ ${o.row.d >= 0 ? 'nhanh hơn' : 'chậm hơn'} tháng trước ${nf(Math.abs(o.row.d) * 100, 1)} đ.p.` : '',
+      `Chế độ đã xác nhận (2 tháng liền): <b>${regText(o.regime)}</b>${S.lastEvent ? ` từ ${dmy(S.lastEvent.signal_known)}` : ''}`, o.pending ? `Tháng này ngược chế độ (${o.run} tháng), chưa đủ 2 tháng để đổi` : ''] : ['Chưa có số vận hành đã công bố'],
+    o?.last?.known ? `Số ${mLabel(o.last.p)} biết từ ${dmy(o.last.known)}` : '');
+  const c2 = qCard('cy-q-fin', 'Lợi nhuận nhóm doanh nghiệp trong mẫu ra sao?', `BCTC quý · ${v.fin_tickers.length} DN niêm yết: ${esc(v.fin_tickers.join(', '))}`,
+    f ? `<span class="cy-ph cy-ph-${esc(f.row.phase)}">${esc(f.row.phase === 'unclear' ? 'Chưa rõ' : f.phaseLabel)}</span>` : '—',
+    f ? [`${qLabel(f.row.q)}: <b>${esc(finShort(f.row))}</b>`, `Cùng mẫu ${esc(f.coverage)} mã${f.row.known ? ` · đủ ≥70% số mã ${dmy(f.row.known)}` : ''}`,
+      f.regime && o?.regime ? `${f.regime === o.regime ? 'Cùng chiều' : 'Ngược chiều'} chế độ sản lượng` : ''] : ['Chưa có quý nào đã công bố'], '');
+  const c3 = qCard('cy-q-px', 'Cổ phiếu tăng hay giảm so với VN-Index?', `Giá · rổ ${v.tickers.length} mã tỷ trọng đều: ${esc(v.tickers.join(', '))}`,
+    v3 || v6 ? `<span class="cy-ph ${(v3 || v6).up ? 'cy-ph-expansion' : 'cy-ph-contraction'}">${(v3 || v6).up ? 'Vượt' : 'Kém'} VN-Index</span>` : '—',
+    [`<table class="cy-q-t"><thead><tr><th></th><th>Rổ</th><th>VN-Index</th><th>Chênh</th></tr></thead><tbody>${relRow(3, v3, r3)}${relRow(6, v6, r6)}</tbody></table>`],
+    'Giá rổ điều chỉnh cổ tức, VN-Index chỉ số giá');
+  return `<div class="cy-q3">${c1}${c2}${c3}</div>`;
+}
+function nextLine(S) {
+  const b = C.nextBits(S); if (!b.length) return '';
+  return `<div class="cy-next"><b class="cy-next-h">${st.asof ? 'Lúc đó chờ gì tiếp?' : 'Kỳ tới xem gì?'}</b><ul>${b.map(t => `<li>${esc(t.charAt(0).toUpperCase() + t.slice(1))}</li>`).join('')}</ul></div>`;
+}
+function afterBlock(S) {
+  const rows = [3, 6].map(n => { const r = C.fwd(P, st.view, st.asof, n), v = r && !r.pending ? C.relView(r) : null;
+    if (!r) return `<tr><th scope="row">${n} tháng sau</th><td colspan="3" class="cy-na">không có giá tại ngày này</td></tr>`;
+    if (r.pending) return `<tr><th scope="row">${n} tháng sau</th><td colspan="3" class="cy-na">chưa đủ thời gian (cần giá tới ${dmy(r.need)})</td></tr>`;
+    return relTr(`${n} tháng sau`, v, r); }).join('');
+  const now = C.summary(P, st.view, null), o = now.op;
+  return `<div class="cy-later"><div class="cy-blk-h cy-blk-later">Kết quả nhìn lại sau này <small>không có ở ngày ${dmy(st.asof)}</small></div>
+    <div class="cy-later-g"><div><p class="cy-later-t">Rổ ${V().tickers.length} cổ phiếu và VN-Index sau ngày ${dmy(st.asof)} (từ phiên cuối ≤ ngày chọn)</p><table class="cy-q-t"><thead><tr><th></th><th>Rổ</th><th>VN-Index</th><th>Chênh</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${o ? `<p class="cy-later-t">Số mới nhất hiện nay: sản lượng ${mLabel(o.row.p)} ở pha <b>${esc(o.phaseLabel)}</b> (${pct(o.row.g3)} so cùng kỳ, 3 tháng)${now.fin ? `; lợi nhuận ${qLabel(now.fin.row.q)}: ${esc(finShort(now.fin.row))}` : ''}.</p>` : ''}</div></div>`;
+}
+function methodBox() {
+  const v = V(), conv = P.meta?.conventions || [], pick = re => conv.filter(t => re.test(t));
+  const li = a => a.map(t => `<li>${esc(t)}</li>`).join('');
+  return `<details class="cy-how-m"><summary>Cách tính</summary><div class="cy-how-b">
+    <h5>Pha sản lượng và xác nhận hai tháng</h5><ul>${li(pick(/^(Tăng trưởng 3 tháng|Pha:|Tín hiệu chuyển|Một tháng Chưa rõ)/))}</ul>
+    <h5>Nguồn sản lượng và ngày biết dữ liệu</h5><ul><li>${esc(v.op.label)}: ${esc(v.op.source)}.</li><li>${esc(v.op.note)}</li>${st.view === 'all' ? '' : '<li>Toàn ngành dùng điện sản xuất của Cục Thống kê (GSO); ngày biết theo quy ước ngày 6 tháng sau.</li>'}</ul>
+    <h5>Lợi nhuận nhóm doanh nghiệp (ngưỡng 70% số mã)</h5><ul><li>Một quý BCTC được coi là đã biết khi ≥70% số mã trong mẫu đã có số; ngày biết = ngày WiData nạp số lần đầu (cận trên).</li>${li(pick(/^(B \(xác nhận|Cộng gộp)/))}</ul>
+    <h5>Giá rổ so với VN-Index</h5><ul>${li(pick(/^(Rổ tỷ trọng|Giá cổ phiếu là|Sức mạnh tương đối|Giao dịch tại)/))}<li>Chênh lệch (điểm phần trăm) tính trên lợi suất chưa làm tròn; khi làm tròn 1 chữ số không cộng trừ khớp thì cả ba số hiện 2 chữ số.</li></ul>
+  </div></details>`;
+}
 function s1(host) {
-  const S = C.summary(P, st.view, st.asof);
-  const o = S.op, f = S.fin, r3 = S.px.r3, r6 = S.px.r6;
-  host.innerHTML = `<section class="grid kpis cy-kpis">${[
-    kpi(`Pha vận hành · ${o ? mLabel(o.row.p) : '—'}`, esc(o?.phaseLabel || '—'), o ? `3 tháng so cùng kỳ ${pct(o.row.g3)}` : '', o ? `Chế độ đã xác nhận: ${esc(o.regime === 'up' ? 'cải thiện' : o.regime === 'down' ? 'suy yếu' : 'chưa có')}` : ''),
-    kpi(`Lợi nhuận · ${f ? qLabel(f.row.q) : '—'}`, esc(f ? (f.row.phase === 'unclear' ? 'Chưa rõ' : f.phaseLabel) : '—'), f ? esc(finShort(f.row)) : '', f ? `Cùng mẫu ${f.coverage} mã${f.row.known ? ' · đủ số ' + dmy(f.row.known) : ''}` : ''),
-    kpi('Rổ so VN-Index · 3 tháng', r3 ? esc(ppt(r3.excess_pp)) : '—', r3 ? `Rổ ${pct(r3.ret)} · VN-Index ${pct(r3.bench)}` : '', r3 ? `${dmy(r3.start)}–${dmy(r3.end)}` : ''),
-    kpi('Rổ so VN-Index · 6 tháng', r6 ? esc(ppt(r6.excess_pp)) : '—', r6 ? `Rổ ${pct(r6.ret)} · VN-Index ${pct(r6.bench)}` : '', r6 ? `${dmy(r6.start)}–${dmy(r6.end)}` : '')
-  ].join('')}</section>
-  <div class="cy-concl">${C.sentences(S).map(t => `<p>${esc(t)}</p>`).join('')}</div>
-  <p class="cy-dates"><b>Mốc dữ liệu</b> · vận hành ${esc(mLabel(S.dates.op))}${o?.last?.known ? ' (biết từ ' + dmy(o.last.known) + ')' : ''} · BCTC ${esc(qLabel(S.dates.fin))}${S.dates.finKnown ? ' (đủ ≥70% số mã ' + dmy(S.dates.finKnown) + ')' : ''} · giá ${esc(dmy(S.dates.price))}</p>`;
+  const S = C.summary(P, st.view, st.asof), o = S.op;
+  const h = root?.querySelector('#cy-s1 h3'); if (h) h.textContent = st.asof ? `Kết luận tại ngày ${dmy(st.asof)}` : 'Kết luận hiện tại';
+  const lead = `<p class="cy-lead">${C.lead(S).map(esc).join(' ')}</p>`;
+  const dates = `<p class="cy-dates"><b>Mốc dữ liệu</b> · vận hành ${esc(mLabel(S.dates.op))}${o?.last?.known ? ' (biết từ ' + dmy(o.last.known) + ')' : ''} · BCTC ${esc(qLabel(S.dates.fin))}${S.dates.finKnown ? ' (đủ ≥70% số mã ' + dmy(S.dates.finKnown) + ')' : ''} · giá ${esc(dmy(S.dates.price))}</p>`;
+  const known = `${lead}${s1Cards(S)}${nextLine(S)}${dates}`;
+  host.innerHTML = st.asof
+    ? `<div class="cy-then"><div class="cy-blk-h">Thông tin đã biết lúc ${dmy(st.asof)} <small>chỉ số đã công bố tới ngày này</small></div>${known}</div>${afterBlock(S)}${methodBox()}`
+    : `${known}${methodBox()}`;
   return S;
 }
 
@@ -207,6 +252,7 @@ function s2(host) {
   const unitOp = v.op.unit.replace(' (bình quân tháng)', '');
   host.innerHTML = `<div class="card cy-card cy-wide" data-block-id="cy-business" data-update-kind="public" data-cadence="monthly">
     <div class="chart-title">Vận hành, doanh thu và LNST cổ đông mẹ trên cùng trục thời gian</div>
+    <div class="chart-sub cy-howto"><b>Cách đọc:</b> ${yoy ? 'đường trên là tăng trưởng sản lượng 3 tháng (liền) và 1 tháng (đứt) so cùng kỳ; hai chart dưới là tăng trưởng doanh thu/LNST quý so cùng kỳ' : 'đường là sản lượng tháng; cột là doanh thu/lợi nhuận quý'}; nền màu là pha sản lượng; mốc A là ngày tín hiệu sản lượng được biết, B là ngày BCTC xác nhận lợi nhuận.</div>
     <div class="chart-sub">Vận hành: ${esc(v.op.scope)} · ${esc(v.op.label)}, ${esc(v.op.freq.toLowerCase())} · Doanh thu, LNST: Nhóm DN điện niêm yết trong mẫu (${v.fin_tickers.length} mã: ${esc(v.fin_tickers.join(', '))}), theo quý, điểm quý đặt ở tháng cuối quý</div>
     <div class="cy-ctl">
       <div class="cy-pills cy-seg" data-ctl="mode" role="group" aria-label="Cách xem"><button type="button" data-k="level" aria-pressed="${!yoy}">Mức tuyệt đối</button><button type="button" data-k="yoy" aria-pressed="${yoy}">Tăng trưởng so cùng kỳ</button></div>
@@ -221,7 +267,9 @@ function s2(host) {
     <div class="cy-readout" aria-live="polite"></div>
     <div class="pw-src">Nguồn: ${esc(v.op.source)}; ${esc(SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, ''))}; tự tính</div>
     <div class="pw-src-note">${esc(v.op.note)}</div>
-  </div>`;
+  </div><div class="cy-contrib" data-h="contrib"></div>`;
+  wireLegend(host);
+  try { contribCard(host.querySelector('[data-h="contrib"]')); } catch (e) { console.error('[power-cycle] contrib', e); }
   host.querySelector('[data-ctl="mode"]').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.k !== st.mode) { st.mode = b.dataset.k; s2(host); } });
   host.querySelector('[data-ctl="rev"]').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.k !== st.rev) { st.rev = b.dataset.k; s2(host); } });
   if (!months.length) { host.querySelector('.cy-stack').innerHTML = '<p class="cy-empty">Chưa có số đã công bố tại thời điểm này.</p>'; return; }
@@ -257,10 +305,32 @@ function s2(host) {
     footer: it => { const r = fq.get(months[it[0]?.dataIndex]); const f = finFoot(it) || []; if (r && yoy && npatPct(r) == null && fin(r.npat_chg)) f.unshift(`Không tính %: ${sg(r.npat_chg, 1)} tỷ đồng so cùng kỳ (nền ${nf(r.npat_base, 1)} tỷ đồng)`); return f; }}}, {notes});
   readout(host.querySelector('.cy-readout'), null, opBy, fq, months);
 }
+// Nghĩa từng pha khớp classify() trong scripts/cycle_engine.py: g = tăng trưởng 3 tháng so cùng kỳ, d = g tháng này − g tháng trước;
+// g ≥ 0 & d > 0 Mở rộng, g ≥ 0 & d ≤ 0 Giảm tốc, g < 0 & d > 0 Phục hồi, g < 0 & d ≤ 0 Suy giảm; |g| < 1% và |d| < 1 đ.p. Chưa rõ pha.
+const PHASE_MEAN = {
+  recovery: 'sản lượng 3 tháng vẫn thấp hơn cùng kỳ năm trước nhưng mức giảm đang thu hẹp so với tháng trước.',
+  expansion: 'sản lượng 3 tháng cao hơn (hoặc bằng) cùng kỳ năm trước và tốc độ tăng đang nhanh lên.',
+  slowdown: 'sản lượng 3 tháng vẫn cao hơn (hoặc bằng) cùng kỳ năm trước nhưng tốc độ tăng đang chậm lại hoặc đứng yên.',
+  contraction: 'sản lượng 3 tháng thấp hơn cùng kỳ năm trước và mức giảm đang sâu hơn (hoặc không đổi).',
+  A: 'ngày số vận hành của tháng thứ hai liên tiếp cùng chiều được công bố: chế độ sản lượng (cải thiện = Phục hồi/Mở rộng; suy yếu = Giảm tốc/Suy giảm) được xác nhận.',
+  B: 'ngày ≥70% số mã trong mẫu đã có BCTC quý cho thấy LNST cổ đông mẹ đi cùng chiều tín hiệu A.'};
 function legendBands(v) {
-  return `<span class="cy-lg-t">Nền màu = pha của <b>${esc(v.op.label.toLowerCase())}</b> (${esc(v.op.scope)}), theo tăng trưởng 3 tháng so cùng kỳ:</span>` +
-    ['recovery', 'expansion', 'slowdown', 'contraction'].map(k => `<span class="cy-key"><i style="background:${BAND_KEY[k]}"></i>${C.PHASE[k]}</span>`).join('') +
-    `<span class="cy-key"><b class="cy-ab">A</b>tín hiệu vận hành</span><span class="cy-key"><b class="cy-ab cy-ab-b">B</b>xác nhận lợi nhuận</span>`;
+  const btn = (k, inner) => `<button type="button" class="cy-key cy-lgb" data-ph="${k}" aria-expanded="false">${inner}</button>`;
+  return `<span class="cy-lg-t">Nền màu = pha của <b>${esc(v.op.label.toLowerCase())}</b> (${esc(v.op.scope)}), theo tăng trưởng 3 tháng so cùng kỳ. Chạm vào từng mục để xem nghĩa:</span>` +
+    ['recovery', 'expansion', 'slowdown', 'contraction'].map(k => btn(k, `<i style="background:${BAND_KEY[k]}"></i>${C.PHASE[k]}`)).join('') +
+    btn('A', '<b class="cy-ab">A</b>tín hiệu vận hành') + btn('B', '<b class="cy-ab cy-ab-b">B</b>xác nhận lợi nhuận') +
+    `<p class="cy-lg-def" aria-live="polite" hidden></p>`;
+}
+function wireLegend(host) {
+  const box = host.querySelector('.cy-legend'); if (!box) return;
+  const def = box.querySelector('.cy-lg-def');
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.cy-lgb'); if (!b) return;
+    const on = b.getAttribute('aria-expanded') !== 'true';
+    box.querySelectorAll('.cy-lgb').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    b.setAttribute('aria-expanded', String(on)); def.hidden = !on;
+    if (on) { const k = b.dataset.ph; def.innerHTML = `<b>${esc(k === 'A' ? 'A · tín hiệu vận hành' : k === 'B' ? 'B · xác nhận lợi nhuận' : C.PHASE[k])}:</b> ${esc(PHASE_MEAN[k])}`; }
+  });
 }
 function readout(box, p, opBy, fq, months) {
   if (!box) return;
@@ -307,6 +377,7 @@ function s3(host) {
   const stockOpts = v.tickers.filter(t => P.weekly_prices[t]);
   host.innerHTML = `<div class="card cy-card cy-wide" data-block-id="cy-price" data-update-kind="public" data-cadence="daily">
     <div class="chart-title">Rổ cổ phiếu ${esc(v.label.toLowerCase())} so với VN-Index (gốc 100 tại ${dmy(labels[0])})</div>
+    <div class="chart-sub cy-howto"><b>Cách đọc:</b> chart trên là rổ (xanh dương) và VN-Index (cam) cùng gốc 100; chart dưới trên 100 nghĩa là rổ đang mạnh hơn VN-Index kể từ ngày gốc, dưới 100 là yếu hơn; chạm/bấm mốc A, B để mở sự kiện.</div>
     <div class="chart-sub">Nhóm DN điện niêm yết trong mẫu (${v.tickers.length} mã: ${esc(v.tickers.join(', '))}), rổ tỷ trọng đều, tái cân bằng đầu quý · VN-Index là chỉ số giá</div>
     <div class="cy-ctl"><label class="cy-sel">So thêm một mã <select data-ctl="ticker"><option value="">(không)</option>${stockOpts.map(t => `<option value="${t}"${t === st.ticker ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
       <span class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:${COL.basket}"></i>Rổ ${esc(v.label.toLowerCase())}</span><span class="cy-key"><i style="background:${COL.vn}"></i>VN-Index</span>${stock ? `<span class="cy-key"><i style="background:${COL.stock}"></i>${esc(st.ticker)} (giá tuần)</span>` : ''}<span class="cy-key"><b class="cy-ab">A</b><b class="cy-ab cy-ab-b">B</b>bấm mốc để xem sự kiện</span></span></div>
@@ -327,16 +398,16 @@ function s3(host) {
   const ret = x => fin(x) ? sg(x - 100, 1) + '%' : '—';
   const o1 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `${x.dataset.label}: ${nf(x.raw, 1)} (lợi suất ${ret(x.raw)} từ ${dmy(labels[0])})`, footer: it => ['Lợi suất rổ / VN-Index kể từ ngày gốc', ...markFoot(it)]}, onClick: click, top: 20, offset: false});
   const c1 = mk(host.querySelector('[data-h="px"]'), {type: 'line', data: {labels, datasets: dsPx}, options: o1, aria: 'Rổ cổ phiếu so với VN-Index'}, charts.px, {marks, markLabels: true, after, afterLabel: st.asof ? 'Tại thời điểm ' + dmy(st.asof) : '', group});
-  const o2 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `Sức mạnh tương đối: ${nf(x.raw, 1)} (rổ ${x.raw >= 100 ? 'hơn' : 'kém'} VN-Index ${nf(Math.abs(x.raw - 100), 1)}% so ngày gốc)`, footer: it => markFoot(it)}, onClick: click, offset: false});
+  const o2 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `Rổ/VN-Index = ${nf(x.raw, 1)} (100 = bằng thị trường từ ngày gốc; tỷ số, không phải chênh điểm phần trăm)`, footer: it => markFoot(it)}, onClick: click, offset: false});
   const c2 = mk(host.querySelector('[data-h="rs"]'), {type: 'line', data: {labels, datasets: [{...ln('Sức mạnh tương đối', rs, COL.basket), fill: {target: {value: 100}, above: 'rgba(21,154,156,.12)', below: 'rgba(134,28,82,.10)'}}]}, options: o2, aria: 'Sức mạnh tương đối rổ so với VN-Index'}, charts.px, {marks, after, group});
   group.charts.push(c1, c2);
   [c1, c2].forEach(c => { c.canvas.style.cursor = 'default'; c.canvas.addEventListener('mousemove', e => { const r = c.canvas.getBoundingClientRect(), x = e.clientX - r.left; c.canvas.style.cursor = marks.some(m => Math.abs(c.scales.x.getPixelForValue(m.i) - x) <= 12) ? 'pointer' : 'default'; }); });
 }
 
 /* ---------- 4. Vì sao pha thay đổi? ---------- */
-function dcard(id, q, sub, src, note) {
+function dcard(id, q, sub, src, note, how) {
   const c = el('div', 'card cy-card cy-dcard'); c.dataset.blockId = id; c.dataset.updateKind = 'public';
-  c.innerHTML = `<div class="chart-title">${esc(q)}</div><div class="chart-sub">${sub}</div><div class="cy-host" id="${id}-host" data-no-recap></div>${note ? `<p class="cy-note">${note}</p>` : ''}<div class="pw-src">Nguồn: ${esc(src)}</div>`;
+  c.innerHTML = `<div class="chart-title">${esc(q)}</div>${how ? `<div class="chart-sub cy-howto"><b>Cách đọc:</b> ${how}</div>` : ''}<div class="chart-sub">${sub}</div><div class="cy-host" id="${id}-host" data-no-recap></div>${note ? `<p class="cy-note">${note}</p>` : ''}<div class="pw-src">Nguồn: ${esc(src)}</div>`;
   return c;
 }
 function mountLine(c, categories, series, o = {}) {
@@ -347,6 +418,26 @@ function mountLine(c, categories, series, o = {}) {
   }
   const model = {key: 'cy-' + c.dataset.blockId + '-' + st.view, categories, series, unit: o.unit || '', digits: o.digits ?? 1, native: o.native || 'line', zeroBase: !!o.zero, stackable: !!o.stackable, time: o.time !== false, aria: o.aria || c.dataset.blockId};
   if (window.ChartTypes) ChartTypes.mount(host, model, () => { host.innerHTML = ChartTypes.render(model, model.native); });
+}
+// Lợi nhuận nhờ cả nhóm hay một mã (UX 12/2026: chuyển từ mục 4 lên ngay sau chart chu kỳ kinh doanh ở mục 2):
+// đóng góp từng mã vào thay đổi LNST cổ đông mẹ so cùng kỳ của quý chọn (quý đã biết tại thời điểm đang xem).
+function contribCard(box) {
+  if (!box) return;
+  box.querySelectorAll('canvas').forEach(c => window.Chart?.getChart(c)?.destroy());
+  box.innerHTML = '';
+  const fr = C.finRows(P, st.view, st.asof), withC = fr.filter(r => r.contrib && Object.keys(r.contrib).length);
+  if (!withC.length) return;
+  const r = withC.find(x => x.q === st.q) || withC[withC.length - 1];
+  const ks = Object.keys(r.contrib), exTop = fin(r.npat_yoy_ex_top) && Math.abs(r.npat_yoy_ex_top) <= 5 ? pct(r.npat_yoy_ex_top) : null;
+  const note = `${qLabel(r.q)}: tổng thay đổi ${sg(r.npat_chg, 1)} tỷ đồng; ${esc(r.top)} đóng góp ${sg(r.contrib[r.top], 1)} tỷ đồng${fin(r.top_share) && Math.abs(r.top_share) <= 1.5 ? ` (${nf(r.top_share * 100, 0)}% tổng thay đổi)` : ''}. ${npatPct(r) != null ? `LNST mẹ nhóm ${pct(r.npat_yoy)} so cùng kỳ` : 'LNST mẹ nhóm không so % (nền nhỏ hoặc đổi dấu)'}${exTop ? `; bỏ ${esc(r.top)} còn ${exTop}` : ''}.`;
+  const c = dcard('cy-d-contrib', 'Lợi nhuận thay đổi nhờ cả nhóm hay một mã?', `Nhóm DN niêm yết trong mẫu · đóng góp từng mã vào thay đổi LNST cổ đông mẹ so cùng kỳ (tỷ đồng), cùng mẫu ${ks.length} mã`, `${SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '')}; tự tính`, note,
+    'mỗi cột là phần một mã làm LNST cổ đông mẹ của cả nhóm tăng (xanh ngọc) hoặc giảm (tím) so cùng kỳ; một cột áp đảo nghĩa là thay đổi đến từ một mã, nhiều cột cùng chiều là cả nhóm cùng đi.');
+  box.append(c);
+  const sel = el('label', 'cy-sel cy-qsel', `Quý <select>${withC.map(x => `<option value="${x.q}"${x.q === r.q ? ' selected' : ''}>${qLabel(x.q)}</option>`).join('')}</select>`);
+  c.querySelector('.chart-sub:not(.cy-howto)').after(sel);
+  sel.querySelector('select').addEventListener('change', e => { st.q = e.target.value; contribCard(box); });
+  mountLine(c, ks, [{name: 'Đóng góp tăng', color: COL.up, values: ks.map(t => r.contrib[t] >= 0 ? r.contrib[t] : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ks.map(t => r.contrib[t] < 0 ? r.contrib[t] : null)}],
+    {unit: 'tỷ đồng', digits: 1, native: 'stack', stackable: true, zero: true, time: false, aria: 'Đóng góp vào thay đổi LNST'});
 }
 function s4(host) {
   host.querySelectorAll('canvas').forEach(c => window.Chart?.getChart(c)?.destroy());
@@ -365,121 +456,185 @@ function s4(host) {
   // Doanh thu nhờ sản lượng hay biên: tăng trưởng sản lượng (3 tháng tới tháng cuối quý) vs doanh thu, LN gộp (cùng mẫu).
   const revQ = () => {
     const c = add(dcard('cy-d-rev', 'Doanh thu tăng nhờ sản lượng hay nhờ biên?', `Sản lượng: ${esc(v.op.scope)} · Doanh thu, LN gộp: nhóm DN niêm yết trong mẫu (${v.fin_tickers.length} mã), % so cùng kỳ, cùng mẫu hai kỳ`, `${v.op.source}; ${SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '')}; tự tính`,
-      'LN gộp tăng nhanh hơn doanh thu nghĩa là biên gộp mở rộng; doanh thu tăng chậm hơn sản lượng thường đi kèm giá bán bình quân thấp hơn. Chỉ mô tả, không tách được tác động giá – sản lượng từ số cộng gộp.'));
+      'LN gộp tăng nhanh hơn doanh thu nghĩa là biên gộp mở rộng; doanh thu tăng chậm hơn sản lượng thường đi kèm giá bán bình quân thấp hơn. Chỉ mô tả, không tách được tác động giá – sản lượng từ số cộng gộp.',
+      'ba đường cùng là % so cùng kỳ theo quý: đường sản lượng cao hơn đường doanh thu là giá bán bình quân giảm; đường LN gộp trên doanh thu là biên gộp mở rộng.'));
     mountLine(c, qLab, [{name: 'Sản lượng (3 tháng tới cuối quý)', color: COL.op, kind: 'line', values: quarters.map(r => { const o = opBy.get(C.qEndMonth(r.q)); return fin(o?.g3) ? +(o.g3 * 100).toFixed(2) : null; })},
       {name: 'Doanh thu', color: COL.basket, kind: 'line', values: quarters.map(r => fin(r.rev_yoy) ? +(r.rev_yoy * 100).toFixed(2) : null)},
       {name: 'Lợi nhuận gộp', color: COL.vn, kind: 'line', values: quarters.map(r => fin(r.gross_yoy) && Math.abs(r.gross_yoy) <= 5 ? +(r.gross_yoy * 100).toFixed(2) : null)}], {unit: '%', aria: 'Tăng trưởng sản lượng, doanh thu, lợi nhuận gộp'});
   };
-  // Lợi nhuận nhờ cả nhóm hay một mã: đóng góp từng mã vào thay đổi LNST mẹ của quý chọn.
-  const contribQ = () => {
-    const withC = fr.filter(r => r.contrib && Object.keys(r.contrib).length);
-    if (!withC.length) return;
-    const r = withC.find(x => x.q === st.q) || withC[withC.length - 1];
-    const ks = Object.keys(r.contrib), exTop = fin(r.npat_yoy_ex_top) && Math.abs(r.npat_yoy_ex_top) <= 5 ? pct(r.npat_yoy_ex_top) : null;
-    const note = `${qLabel(r.q)}: tổng thay đổi ${sg(r.npat_chg, 1)} tỷ đồng; ${esc(r.top)} đóng góp ${sg(r.contrib[r.top], 1)} tỷ đồng${fin(r.top_share) && Math.abs(r.top_share) <= 1.5 ? ` (${nf(r.top_share * 100, 0)}% tổng thay đổi)` : ''}. ${npatPct(r) != null ? `LNST mẹ nhóm ${pct(r.npat_yoy)} so cùng kỳ` : 'LNST mẹ nhóm không so % (nền nhỏ hoặc đổi dấu)'}${exTop ? `; bỏ ${esc(r.top)} còn ${exTop}` : ''}.`;
-    const c = add(dcard('cy-d-contrib', 'Lợi nhuận thay đổi nhờ cả nhóm hay một mã?', `Nhóm DN niêm yết trong mẫu · đóng góp từng mã vào thay đổi LNST cổ đông mẹ so cùng kỳ (tỷ đồng), cùng mẫu ${ks.length} mã`, `${SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '')}; tự tính`, note));
-    const sel = el('label', 'cy-sel cy-qsel', `Quý <select>${withC.map(x => `<option value="${x.q}"${x.q === r.q ? ' selected' : ''}>${qLabel(x.q)}</option>`).join('')}</select>`);
-    c.querySelector('.chart-sub').after(sel);
-    sel.querySelector('select').addEventListener('change', e => { st.q = e.target.value; s4(host); });
-    mountLine(c, ks, [{name: 'Đóng góp tăng', color: COL.up, values: ks.map(t => r.contrib[t] >= 0 ? r.contrib[t] : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ks.map(t => r.contrib[t] < 0 ? r.contrib[t] : null)}],
-      {unit: 'tỷ đồng', digits: 1, native: 'stack', stackable: true, zero: true, time: false, aria: 'Đóng góp vào thay đổi LNST'});
-  };
   const mixRows = byP(Dr.mix.rows), mixQ = (keys, q, sub) => {
-    const c = add(dcard('cy-d-mix', q, `Toàn hệ thống điện Việt Nam · ${sub} (% sản lượng huy động, bình quân tháng)`, Dr.mix.source));
+    const c = add(dcard('cy-d-mix', q, `Toàn hệ thống điện Việt Nam · ${sub} (% sản lượng huy động, bình quân tháng)`, Dr.mix.source, '', 'mỗi đường là % sản lượng toàn hệ thống do nguồn đó phát trong tháng; đường đi lên là nguồn đó được huy động nhiều hơn so với các nguồn khác.'));
     const NM = {hydro: ['Thủy điện', COL.stock], coal: ['Nhiệt điện than', COL.basket], gas: ['Tua-bin khí', COL.vn]};
     mountLine(c, lab, keys.map(k => ({name: NM[k][0], color: NM[k][1], kind: 'line', values: M.map(p => fin(mixRows.get(p)?.[k]) ? +(mixRows.get(p)[k] * 100).toFixed(2) : null)})), {unit: '%', aria: q});
   };
   const fuelQ = (key, q, unit) => {
     const fu = new Map(Dr.fuel.rows.filter(r => inWin(r.p) && C.monthEnd(r.p) < Dx).map(r => [r.p, r]));
-    const c = add(dcard('cy-d-fuel', q, `Giá thế giới, bình quân tháng (${unit}) · biên gộp nhóm xem ở chart bên cạnh`, Dr.fuel.source));
+    const c = add(dcard('cy-d-fuel', q, `Giá thế giới, bình quân tháng (${unit}) · biên gộp nhóm xem ở chart bên cạnh`, Dr.fuel.source, '', 'đường là giá nhiên liệu thế giới bình quân tháng; giá lên thường làm chi phí đầu vào tăng, so với biên gộp nhóm ở chart bên cạnh để xem có chuyển được vào giá bán không.'));
     mountLine(c, lab, [{name: key === 'coal_au' ? 'Than Úc (Newcastle)' : 'LNG Nhật Bản', color: COL.vn, kind: 'line', values: M.map(p => fin(fu.get(p)?.[key]) ? fu.get(p)[key] : null)}], {unit, digits: 1, aria: q});
   };
   const gmQ = q => {
-    const c = add(dcard('cy-d-gm', q, `Nhóm DN niêm yết trong mẫu (${v.fin_tickers.length} mã) · biên lợi nhuận gộp theo quý (%)`, `${SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '')}; tự tính`));
+    const c = add(dcard('cy-d-gm', q, `Nhóm DN niêm yết trong mẫu (${v.fin_tickers.length} mã) · biên lợi nhuận gộp theo quý (%)`, `${SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '')}; tự tính`, '', 'đường đậm là biên gộp quý này, đường nhạt là biên gộp cùng quý năm trước; đường đậm nằm trên là biên đang tốt hơn cùng kỳ.'));
     mountLine(c, qLab, [{name: 'Biên gộp', color: COL.basket, kind: 'line', values: quarters.map(r => fin(r.gm) ? +(r.gm * 100).toFixed(2) : null)}, {name: 'Cùng kỳ năm trước', color: '#8997D6', kind: 'line', values: quarters.map(r => fin(r.gm_prev) ? +(r.gm_prev * 100).toFixed(2) : null)}], {unit: '%', aria: q});
   };
   if (vk === 'hydro') {
     const inf = byP(Dr.inflow.rows), a = M.map(p => fin(inf.get(p)?.g3) ? +(inf.get(p).g3 * 100).toFixed(2) : null);
     const c = add(dcard('cy-d-inflow', 'Nước về các hồ EVN có cải thiện cùng chiều sản lượng thủy điện?', `Nước về: ${esc(Dr.inflow.label)} · Sản lượng thủy điện: toàn hệ thống · tăng trưởng 3 tháng so cùng kỳ (%)`, `${Dr.inflow.source}; ${v.op.source}; tự tính`,
-      esc(same(a, opG3)) + ' Nước về chỉ là chuỗi đối chứng, không dùng để xác định pha.'));
+      esc(same(a, opG3)) + ' Nước về chỉ là chuỗi đối chứng, không dùng để xác định pha.', 'hai đường là tăng trưởng 3 tháng so cùng kỳ; cùng trên 0 hoặc cùng dưới 0 nghĩa là nước về và sản lượng thủy điện đi cùng chiều.'));
     mountLine(c, lab, [{name: 'Nước về hồ', color: COL.stock, kind: 'line', values: a}, {name: 'Sản lượng thủy điện', color: COL.op, kind: 'line', values: opG3}], {unit: '%', aria: 'Nước về và sản lượng thủy điện'});
-    contribQ(); revQ(); mixQ(['hydro'], 'Thủy điện chiếm bao nhiêu trong huy động toàn hệ thống?', 'tỷ trọng thủy điện');
+    revQ(); mixQ(['hydro'], 'Thủy điện chiếm bao nhiêu trong huy động toàn hệ thống?', 'tỷ trọng thủy điện');
   } else if (vk === 'gas') {
     mixQ(['gas'], 'Tỷ trọng điện khí trong huy động có tăng?', 'tỷ trọng tua-bin khí (gồm dầu DO)');
     fuelQ('lng_japan', 'Giá LNG đi cùng hay ngược biên gộp nhóm điện khí?', 'USD/MMBtu');
-    gmQ('Biên gộp nhóm điện khí đang mở rộng hay thu hẹp?'); contribQ();
+    gmQ('Biên gộp nhóm điện khí đang mở rộng hay thu hẹp?');
   } else if (vk === 'coal') {
     const hy = new Map(C.opRows(P, 'hydro', st.asof).map(r => [r.p, r])), h = M.map(p => fin(hy.get(p)?.g3) ? +(hy.get(p).g3 * 100).toFixed(2) : null);
     const c = add(dcard('cy-d-compete', 'Than được huy động nhiều hơn khi thủy điện yếu?', 'Toàn hệ thống – theo nguồn phát · tăng trưởng 3 tháng so cùng kỳ (%) của nhiệt điện than và thủy điện (nguồn cạnh tranh)', `${v.op.source}; tự tính`,
-      esc(same(opG3, h.map(x => fin(x) ? -x : null)).replace('Cùng dấu', 'Ngược dấu')) ));
+      esc(same(opG3, h.map(x => fin(x) ? -x : null)).replace('Cùng dấu', 'Ngược dấu')), 'hai đường là tăng trưởng 3 tháng so cùng kỳ; than trên 0 khi thủy điện dưới 0 nghĩa là than được huy động bù cho thủy điện.'));
     mountLine(c, lab, [{name: 'Nhiệt điện than', color: COL.op, kind: 'line', values: opG3}, {name: 'Thủy điện', color: COL.stock, kind: 'line', values: h}], {unit: '%', aria: 'Than và thủy điện'});
     fuelQ('coal_au', 'Giá than nhập đang lên hay xuống?', 'USD/tấn');
-    gmQ('Biên gộp nhóm nhiệt điện than có cải thiện?'); contribQ();
+    gmQ('Biên gộp nhóm nhiệt điện than có cải thiện?');
   } else {
     const iip = new Map(Dr.iip_mfg.rows.filter(r => inWin(r.p) && C.monthEnd(r.p) < Dx).map(r => [r.p, r]));
     const a = M.map(p => fin(iip.get(p)?.v) ? iip.get(p).v : null);
     const g1 = M.map(p => fin(opBy.get(p)?.g1) ? +(opBy.get(p).g1 * 100).toFixed(2) : null);
     const c = add(dcard('cy-d-iip', 'Sản lượng điện có đi cùng sản xuất công nghiệp?', 'Toàn hệ thống điện Việt Nam · điện sản xuất và IIP công nghiệp chế biến, chế tạo, % so cùng tháng năm trước', `${v.op.source}; ${Dr.iip_mfg.source}`,
-      esc(same(a, g1).replace('Cùng dấu', 'Cùng dấu tăng trưởng')) ));
+      esc(same(a, g1).replace('Cùng dấu', 'Cùng dấu tăng trưởng')), 'hai đường là % so cùng tháng năm trước; cùng đi lên/xuống nghĩa là nhu cầu điện đi cùng sản xuất công nghiệp.'));
     mountLine(c, lab, [{name: 'Điện sản xuất', color: COL.op, kind: 'line', values: g1}, {name: 'IIP chế biến, chế tạo', color: COL.vn, kind: 'line', values: a}], {unit: '%', aria: 'Điện sản xuất và IIP'});
     mixQ(['hydro', 'coal', 'gas'], 'Cơ cấu huy động đang nghiêng về nguồn nào?', 'tỷ trọng theo nguồn');
-    contribQ(); revQ();
+    revQ();
   }
   host.append(el('p', 'cy-foot', 'Chuỗi không có ngày công bố riêng (giá nhiên liệu, IIP) chỉ lấy các tháng đã kết thúc trước thời điểm đang chọn.'));
 }
 
 /* ---------- 5. Học từ các chu kỳ trước ---------- */
-const curEvent = () => { if (st.ev >= 0) return st.ev; const Dx = D(), e = evs(); for (let i = e.length - 1; i >= 0; i--) if (e[i].signal_known <= Dx) return i; return e.length - 1; };
-const qText = t => String(t).replace(/(\d{4})Q([1-4])/g, 'Q$2/$1');
+/* UX 12/2026: mỗi sự kiện kể thành ba mốc (A · Tín hiệu sản lượng → B · Xác nhận lợi nhuận → kết quả rổ 6 tháng); khi chọn
+   "Tại thời điểm" trong quá khứ, phần đến sau ngày đó tách sang nhãn "Kết quả nhìn lại sau này". Mọi số đọc từ events. */
+const curEvent = () => { if (st.ev >= 0) return st.ev; const Dx = D(), e = evs(); for (let i = e.length - 1; i >= 0; i--) if (e[i].signal_known <= Dx) return i; return st.asof ? -1 : e.length - 1; };
+const qText = t => String(t).replace(/(\d{4})Q([1-4])/g, (m, y, q) => `Q${q}/${y}`);
 const typeName = t => t === 'upturn' ? 'Đi lên' : 'Đi xuống';
+const A_NAME = 'A · Tín hiệu sản lượng', B_NAME = 'B · Xác nhận lợi nhuận';
+const pAbs = r => nf(Math.abs(r) * 100, 1) + '%';
+const ppAbs = x => nf(Math.abs(x), 1) + ' điểm phần trăm';
+const ui5 = {hist: false, alt: false};
 function retCell(p) { return p ? `${pct(p.ret)}<small>${fin(p.excess_pp) ? ppt(p.excess_pp) + ' so VN-Index' : ''}</small>` : '<span class="cy-na">chưa đủ thời gian</span>'; }
+// Kết quả "ngược kỳ vọng": tín hiệu đi lên mà rổ kém VN-Index 6 tháng, hoặc đi xuống mà rổ vẫn vượt.
+const contrary = x => { const p = x.A?.post6; return !!p && fin(p.excess_pp) && (x.type === 'upturn' ? p.excess_pp < 0 : p.excess_pp > 0); };
+// Tên chỉ tiêu B và ngày "chưa đủ 6 tháng".
+const bMetric = B => B.metric_kind === 'gross' ? 'lợi nhuận gộp' : 'lợi nhuận thuộc cổ đông công ty mẹ';
+const due6 = e => addMonths(e.A?.post1?.entry || e.signal_known, 6);
+const addMonths = (d, n) => C.addMonthsDate ? C.addMonthsDate(d, n) : d;
+// Ba mốc của một sự kiện, mỗi mốc {date, label, html, later}: later = thông tin đến sau ngày đang chọn.
+function storySteps(e) {
+  const Dx = D(), A = e.A || {}, B = e.B || {}, v = V(), up = e.type === 'upturn', steps = [];
+  const opName = String(v.op.label || 'sản lượng').replace(/^./, c => c.toLowerCase());
+  const lag = fin(B.lag_days) ? B.lag_days : null;
+  steps.push({date: e.signal_known, label: A_NAME, later: false, html:
+    `Ngày <b>${dmy(e.signal_known)}</b> số liệu ${esc(opName)} ${mLabel(e.signal_period)} cho thấy chiều <b>${up ? 'đi lên' : 'đi xuống'}</b> đã đủ 2 tháng liên tiếp (tháng đầu ${mLabel(e.first_period)}; pha ${esc(C.PHASE[e.phase_at_signal] || '—')}, tăng trưởng 3 tháng ${pct(e.g_at_signal)} so cùng kỳ).`});
+  if (B.date) {
+    const m = fin(B.metric) ? B.metric : null, same = m == null ? null : up ? m > 0 : m < 0;
+    // Chế độ "suy yếu" gồm cả pha Giảm tốc (vẫn tăng nhưng chậm lại); "cải thiện" gồm cả Phục hồi (vẫn giảm nhưng thu hẹp).
+    const fph = (v.fin || []).find(r => r.q === B.q)?.phase, fpl = C.PHASE[fph] ? `, pha ${C.PHASE[fph]}` : '';
+    const move = m == null ? `cùng chiều ${up ? 'cải thiện' : 'suy yếu'}${fpl}`
+      : same ? `cũng ${up ? 'tăng' : 'giảm'} (${pct(m)} so cùng kỳ${fpl})`
+      : `cùng chiều ${up ? 'cải thiện' : 'suy yếu'}: ${m > 0 ? 'vẫn tăng' : 'vẫn giảm'} ${pAbs(m)} so cùng kỳ${fph === 'slowdown' ? ' nhưng chậm lại' : fph === 'recovery' ? ' nhưng thu hẹp' : ''}${fpl}`;
+    const cov = B.coverage ? ` (đủ ${esc(B.coverage)} mã)` : '';
+    const html = lag != null && lag < 0
+      ? `<b>Lợi nhuận đã báo trước ${-lag} ngày:</b> ngày <b>${dmy(B.date)}</b> BCTC ${qLabel(B.q)}${cov} đã cho thấy ${bMetric(B)} ${move}, trước khi số liệu sản lượng chuyển chiều.`
+      : `Đến <b>${dmy(B.date)}</b> BCTC ${qLabel(B.q)}${cov} xác nhận ${bMetric(B)} ${move}${lag != null ? `, ${lag} ngày sau tín hiệu sản lượng` : ''}.`;
+    steps.push({date: B.date, label: B_NAME, later: B.date > Dx, html});
+  } else {
+    const s = String(B.status || ''), qs = esc(qText(s));
+    let html, later = !!st.asof;
+    if (B.pending) html = `<b>Chưa có xác nhận lợi nhuận:</b> đang chờ BCTC ${qLabel(B.q)} để xét xác nhận.`;
+    else if (/Ngoài phạm vi/.test(s)) { html = `<b>Không đánh giá được:</b> tín hiệu nằm ngoài phạm vi BCTC của mẫu (${esc(qText(s.replace(/^Ngoài phạm vi BCTC\s*\(?|\)$/g, '')))}).`; later = false; }
+    else if (/Không xác nhận/.test(s)) html = `<b>Không xác nhận trong 4 quý:</b> BCTC 4 quý sau tín hiệu không cho thấy lợi nhuận cùng chiều${/\(/.test(s) ? ' (' + esc(qText(s.replace(/^[^(]*\(|\)$/g, ''))) + ')' : ''}.`;
+    else html = qs || 'Chưa có thông tin xác nhận lợi nhuận.';
+    steps.push({date: null, label: B_NAME, later, html});
+  }
+  const p6 = A.post6, n = v.tickers.length;
+  if (p6) {
+    const x = p6.excess_pp;
+    steps.push({date: p6.end, label: 'Kết quả cổ phiếu sau 6 tháng', later: p6.end > Dx, html:
+      `Sáu tháng sau tín hiệu (${dmy(p6.entry)}–${dmy(p6.end)}), rổ ${n} mã <b>${p6.ret >= 0 ? 'tăng' : 'giảm'} ${pAbs(p6.ret)}</b>${fin(x) ? `, <b>${x >= 0 ? 'vượt' : 'kém'} VN-Index ${ppAbs(x)}</b> (VN-Index ${pct(p6.bench)})` : ''}; sụt giảm lớn nhất trong kỳ ${pct(p6.mdd)}.`});
+  } else {
+    steps.push({date: due6(e), label: 'Kết quả cổ phiếu sau 6 tháng', later: false, html: `<b>Chưa đủ 6 tháng</b> kể từ tín hiệu; đến ngày ${dmy(due6(e))} mới đánh giá được.`});
+  }
+  // Khi xem tại một ngày trong quá khứ, kết quả 6 tháng chưa có lúc đó: thêm câu "lúc đó chưa đủ 6 tháng".
+  if (st.asof && p6 && p6.end > Dx) steps.splice(steps.length - 1, 0, {date: null, label: 'Kết quả cổ phiếu sau 6 tháng', later: false, html: `Tại ${dmy(Dx)} <b>chưa đủ 6 tháng</b>; đến ngày ${dmy(p6.end)} mới đánh giá được.`});
+  if (st.asof && steps[1].later) steps.splice(1, 0, {date: null, label: B_NAME, later: false, html: `Tại ${dmy(Dx)} <b>chưa có BCTC xác nhận lợi nhuận</b> cho tín hiệu này.`});
+  // B công bố trước A: kể B trước.
+  if (B.date && lag != null && lag < 0) { const i = steps.findIndex(s => s.label === B_NAME && s.date); const [b] = steps.splice(i, 1); steps.unshift(b); }
+  return steps;
+}
+function storyHtml(e) {
+  const steps = storySteps(e), now = steps.filter(s => !s.later), later = steps.filter(s => s.later);
+  const li = s => `<li class="cy-st"><div class="cy-st-l">${esc(s.label)}${s.date ? ` · ${dmy(s.date)}` : ''}</div><p>${s.html}</p></li>`;
+  if (!st.asof) return `<ol class="cy-story">${steps.map(li).join('')}</ol>`;
+  return `<div class="cy-st-g"><div class="cy-st-gh">Đã biết tại ${dmy(D())}</div><ol class="cy-story">${now.map(li).join('')}</ol></div>`
+    + (later.length ? `<div class="cy-st-g cy-st-later"><div class="cy-st-gh">Kết quả nhìn lại sau này</div><ol class="cy-story" style="counter-reset:cyst ${now.length}">${later.map(li).join('')}</ol></div>` : '');
+}
 function s5(host) {
-  const E = evs(), v = V();
+  const E = evs(), v = V(), Dx = D();
   if (!E.length) { host.innerHTML = '<p class="cy-empty">Chưa có sự kiện chuyển chế độ trong dữ liệu của góc nhìn này.</p>'; return; }
   const k = curEvent(), e = E[k];
   const t0 = Date.parse(E[0].signal_known.slice(0, 4) + '-01-01'), t1 = Date.parse(LATEST), span = t1 - t0 || 1;
   const lanes = {upturn: [], downturn: []};
   const chips = E.map((x, i) => {
     const left = (Date.parse(x.signal_known) - t0) / span * 100, lane = lanes[x.type]; let row = 0; while (lane.some(o => o.row === row && Math.abs(o.left - left) < 7)) row++; lane.push({left, row});
-    return `<button type="button" class="cy-ev cy-${x.type}${i === k ? ' on' : ''}" data-ev="${i}" style="left:${left.toFixed(2)}%;--row:${row}" aria-pressed="${i === k}" title="${typeName(x.type)} · A ${dmy(x.signal_known)}">${x.type === 'upturn' ? '↑' : '↓'} ${x.signal_known.slice(5, 7)}/${x.signal_known.slice(2, 4)}</button>`;
+    const after = st.asof && x.signal_known > Dx;
+    return `<button type="button" class="cy-ev cy-${x.type}${i === k ? ' on' : ''}${after ? ' cy-after' : ''}" data-ev="${i}" style="left:${left.toFixed(2)}%;--row:${row}" aria-pressed="${i === k}" aria-label="${typeName(x.type)}, ${A_NAME} ngày ${dmy(x.signal_known)}${after ? ', sau ngày đang chọn' : ''}" title="${typeName(x.type)} · ${A_NAME} ${dmy(x.signal_known)}${x.B?.date ? ' · ' + B_NAME + ' ' + dmy(x.B.date) : ''}">${x.type === 'upturn' ? '↑' : '↓'} ${x.signal_known.slice(5, 7)}/${x.signal_known.slice(2, 4)}</button>`;
   }).join('');
   const years = []; for (let y = +E[0].signal_known.slice(0, 4); y <= +LATEST.slice(0, 4); y++) years.push(`<span style="left:${((Date.parse(y + '-01-01') - t0) / span * 100).toFixed(2)}%">${y}</span>`);
-  const A = e.A || {}, B = e.B || {}, w = e.early_vs_wait, h = e.hold_vs_reduce;
-  const lag = fin(B.lag_days) ? (B.lag_days >= 0 ? `${B.lag_days} ngày sau A` : `${-B.lag_days} ngày trước A`) : '—';
-  const fk = e.fin_known_at_A;
-  const strat = e.type === 'upturn'
-    ? (w ? `<b>Mua sớm tại A hay chờ B</b> (cùng ngày kết thúc ${dmy(w.end)}): mua sớm ${pct(w.early)}, chờ ${pct(w.wait)}, chênh ${ppt(w.diff_pp).replace(/\.$/, '')}. ${w.wait_entry ? `Chiến lược chờ mua ngày ${dmy(w.wait_entry)}.` : 'B không đến trong 6 tháng – giữ tiền cả kỳ (lợi suất tiền 0%).'}` : '<b>Mua sớm hay chờ B:</b> chưa đủ 6 tháng sau A.')
-    : (h ? `<b>Giữ rổ hay giảm tỷ trọng</b> (${dmy(h.entry)}–${dmy(h.end)}): giữ ${pct(h.hold)}, giảm về tiền 0%, chênh ${ppt(h.diff_pp)}; VN-Index cùng kỳ ${pct(h.bench)}.` : '<b>Giữ hay giảm tỷ trọng:</b> chưa đủ 6 tháng sau A.');
+  const known = E.filter(x => x.signal_known <= Dx).length;
+  // Một trường hợp ngược kỳ vọng: gần nhất trong các sự kiện đã biết tại ngày chọn, không trùng sự kiện đang xem.
+  const alts = E.map((x, i) => [x, i]).filter(([x, i]) => i !== k && contrary(x));
+  const altPick = (alts.filter(([x]) => x.signal_known <= Dx).pop() || alts[alts.length - 1]) || null;
   const S = C.stats(E), rng = s => s.n ? `trung vị ${ppt(s.median)} (từ ${ppt(s.min)} đến ${ppt(s.max)}; ${s.n} sự kiện)` : 'chưa có';
+  let detail;
+  if (!e) detail = `<div class="cy-evd"><p class="cy-empty">Tại ${dmy(Dx)} chưa có sự kiện nào được biết trong góc nhìn này; các mốc mờ trên dải là sự kiện đến sau ngày đang chọn.</p></div>`;
+  else {
+    const A = e.A || {}, w = e.early_vs_wait, h = e.hold_vs_reduce, fk = e.fin_known_at_A;
+    const strat = e.type === 'upturn'
+      ? (w ? `<b>Mua sớm tại A hay chờ B</b> (cùng ngày kết thúc ${dmy(w.end)}): mua sớm ${pct(w.early)}, chờ ${pct(w.wait)}, chênh ${ppt(w.diff_pp).replace(/\.$/, '')}. ${w.wait_entry ? `Chiến lược chờ mua ngày ${dmy(w.wait_entry)}.` : 'B không đến trong 6 tháng – giữ tiền cả kỳ (lợi suất tiền 0%).'}` : '<b>Mua sớm hay chờ B:</b> chưa đủ 6 tháng sau A.')
+      : (h ? `<b>Giữ rổ hay giảm tỷ trọng</b> (${dmy(h.entry)}–${dmy(h.end)}): giữ ${pct(h.hold)}, giảm về tiền 0%, chênh ${ppt(h.diff_pp)}; VN-Index cùng kỳ ${pct(h.bench)}.` : '<b>Giữ hay giảm tỷ trọng:</b> chưa đủ 6 tháng sau A.');
+    const isLatest = st.ev < 0;
+    detail = `<div class="cy-evd">
+      <div class="cy-evd-h"><span class="cy-tag cy-${e.type}">${typeName(e.type)}</span> <b>Sự kiện ${k + 1}/${E.length}</b>${isLatest ? ` · sự kiện gần nhất ${st.asof ? 'đã biết tại ' + dmy(Dx) : 'trong dữ liệu'}` : ''}</div>
+      ${storyHtml(e)}
+      <details class="cy-more"><summary>Số chi tiết của sự kiện (1, 3, 6 tháng; ${e.type === 'upturn' ? 'mua sớm hay chờ B' : 'giữ hay giảm tỷ trọng'})</summary>
+        <dl class="cy-facts">
+          <div><dt>BCTC đã biết tại A</dt><dd>${fk ? `${qLabel(fk.q)}: ${fin(fk.npat_yoy) ? 'LNST mẹ ' + pct(fk.npat_yoy) : 'chưa so được'}` : 'chưa có'}</dd></div>
+          <div><dt>Rổ 3 tháng trước A</dt><dd>${A.pre3 ? `${pct(A.pre3.ret)} <small>${ppt(A.pre3.excess_pp)} so VN-Index</small>` : '—'}</dd></div>
+        </dl>
+        <div class="tbl-wrap cy-scroll"><table class="cy-tbl"><thead><tr><th>Sau ${A_NAME}</th><th>Vào</th><th>Kết thúc</th><th>Rổ (vượt VN-Index)</th><th>VN-Index</th><th>Sụt giảm lớn nhất</th></tr></thead><tbody>${[1, 3, 6].map(n => { const p = A['post' + n]; return `<tr><td>${n} tháng</td><td>${p ? dmy(p.entry) : '—'}</td><td>${p ? dmy(p.end) : '—'}</td><td>${retCell(p)}</td><td>${p ? pct(p.bench) : '—'}</td><td>${p ? pct(p.mdd) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
+        <p class="cy-strat">${strat}</p>
+        <p class="cy-why">${esc(C.explain(e))}</p>
+      </details>
+    </div>`;
+  }
+  const alt = altPick ? (() => { const [x, i] = altPick, p = x.A.post6;
+    return `<details class="cy-alt" data-cy5="alt"${ui5.alt ? ' open' : ''}><summary>Xem một lần ngược kỳ vọng</summary><div class="cy-evd cy-alt-b">
+      <div class="cy-evd-h"><span class="cy-tag cy-${x.type}">${typeName(x.type)}</span> <b>Sự kiện ${i + 1}/${E.length}</b> · tín hiệu ${x.type === 'upturn' ? 'đi lên mà rổ kém' : 'đi xuống mà rổ vẫn vượt'} VN-Index ${esc(ppAbs(p.excess_pp))} sau 6 tháng${x.signal_known > Dx ? ' · sự kiện đến sau ngày đang chọn' : ''}</div>
+      ${storyHtml(x)}<button type="button" class="cy-btn cy-alt-go" data-ev="${i}">Mở sự kiện này</button></div></details>`; })() : '';
   host.innerHTML = `<div class="card cy-card cy-wide" data-block-id="cy-events">
-    <div class="chart-title">Các lần chuyển chế độ của ${esc(v.op.label.toLowerCase())} và diễn biến giá sau đó</div>
-    <div class="chart-sub">${esc(v.op.scope)} (pha) · Nhóm DN niêm yết trong mẫu (rổ ${v.tickers.length} mã, BCTC ${v.fin_tickers.length} mã) · bấm một mốc để xem chi tiết và đặt "Tại thời điểm" về ngày A</div>
-    <div class="cy-tl" role="group" aria-label="Dòng thời gian sự kiện"><div class="cy-tl-in"><div class="cy-tl-axis">${years.join('')}</div>${chips}</div></div>
-    <div class="cy-evd">
-      <div class="cy-evd-h"><span class="cy-tag cy-${e.type}">${typeName(e.type)}</span> <b>Sự kiện ${k + 1}/${E.length}</b> · tháng vận hành đầu tiên ${mLabel(e.first_period)}, đủ 2 tháng ở ${mLabel(e.signal_period)} (pha ${esc(C.PHASE[e.phase_at_signal] || '—')}, tăng trưởng 3 tháng ${pct(e.g_at_signal)})</div>
-      <dl class="cy-facts">
-        <div><dt>A · tín hiệu vận hành</dt><dd>${dmy(A.date)}</dd></div>
-        <div><dt>B · xác nhận lợi nhuận</dt><dd>${B.date ? dmy(B.date) + ' (' + qLabel(B.q) + ', ' + esc(B.coverage || '') + ' mã)' : esc(qText(B.status || '—'))}</dd></div>
-        <div><dt>Độ trễ B so A</dt><dd>${B.date ? lag : '—'}</dd></div>
-        <div><dt>BCTC đã biết tại A</dt><dd>${fk ? `${qLabel(fk.q)}: ${fin(fk.npat_yoy) ? 'LNST mẹ ' + pct(fk.npat_yoy) : 'chưa so được'}` : 'chưa có'}</dd></div>
-        <div><dt>Rổ 3 tháng trước A</dt><dd>${A.pre3 ? `${pct(A.pre3.ret)} <small>${ppt(A.pre3.excess_pp)} so VN-Index</small>` : '—'}</dd></div>
-      </dl>
-      <div class="tbl-wrap"><table class="cy-tbl"><thead><tr><th>Sau A</th><th>Vào</th><th>Kết thúc</th><th>Rổ (vượt VN-Index)</th><th>VN-Index</th><th>Sụt giảm lớn nhất</th></tr></thead><tbody>${[1, 3, 6].map(n => { const p = A['post' + n]; return `<tr><td>${n} tháng</td><td>${p ? dmy(p.entry) : '—'}</td><td>${p ? dmy(p.end) : '—'}</td><td>${retCell(p)}</td><td>${p ? pct(p.bench) : '—'}</td><td>${p ? pct(p.mdd) : '—'}</td></tr>`; }).join('')}</tbody></table></div>
-      <p class="cy-strat">${strat}</p>
-      <p class="cy-why">${esc(C.explain(e))}</p>
-    </div>
-  </div>
-  <div class="card cy-card cy-wide" data-block-id="cy-events-table">
-    <div class="chart-title">Tất cả sự kiện của góc nhìn ${esc(v.label.toLowerCase())} (mẫu nhỏ)</div>
-    <div class="chart-sub">${S.n} sự kiện: ${S.up} đi lên, ${S.down} đi xuống · lợi suất rổ tính từ phiên đầu tiên sau A; vượt = rổ – VN-Index (đ.p.)</div>
-    <div class="tbl-wrap"><table class="cy-tbl cy-all"><thead><tr><th>#</th><th>Loại</th><th>Tháng đầu</th><th>A</th><th>B</th><th>3T trước A</th><th>Sau 1T</th><th>Sau 3T</th><th>Sau 6T</th><th>Sụt giảm 6T</th><th>Sớm – chờ / giữ</th></tr></thead><tbody>${E.map((x, i) => {
+    <div class="chart-title">Các lần chuyển chế độ của ${esc(String(v.op.label).replace(/^./, c => c.toLowerCase()))}: tín hiệu, xác nhận lợi nhuận, kết quả cổ phiếu</div>
+    <div class="chart-sub">${esc(v.op.scope)} (pha) · rổ ${v.tickers.length} mã, BCTC ${v.fin_tickers.length} mã · mỗi mốc là ngày <b>${A_NAME}</b> (↑ đi lên, ↓ đi xuống); chạm một mốc để xem câu chuyện và đặt "Tại thời điểm" về ngày đó${st.asof ? ` · ${known}/${E.length} sự kiện đã biết tại ${dmy(Dx)}, mốc mờ là sự kiện đến sau` : ''}</div>
+    <div class="cy-tl" role="group" aria-label="Dòng thời gian sự kiện: ${A_NAME}"><div class="cy-tl-in"><div class="cy-tl-axis">${years.join('')}</div>${chips}</div></div>
+    ${detail}
+    ${alt}
+    <p class="cy-stat"><b>Mẫu nhỏ, xem từng trường hợp; không đọc thành xác suất.</b> Sau tín hiệu đi lên, rổ vượt VN-Index 6 tháng: ${rng(S.upExcess6)}; mua sớm trừ chờ B: ${rng(S.earlyMinusWait)}. Sau tín hiệu đi xuống, rổ vượt VN-Index 6 tháng: ${rng(S.downExcess6)}.${st.asof ? ` <span class="cy-st-note">Tính trên cả ${S.n} sự kiện đến nay, tức là kết quả nhìn lại sau ${dmy(Dx)}.</span>` : ''}</p>
+    <details class="cy-hist" data-cy5="hist"${ui5.hist ? ' open' : ''}><summary>Xem toàn bộ bảng lịch sử (${S.n} sự kiện)</summary>
+    <div class="chart-sub">${S.n} sự kiện của góc nhìn ${esc(v.label.toLowerCase())}: ${S.up} đi lên, ${S.down} đi xuống · lợi suất rổ tính từ phiên đầu tiên sau A; số nhỏ dưới mỗi ô = rổ – VN-Index (đ.p.)${st.asof ? ` · dòng mờ: sự kiện đến sau ${dmy(Dx)}` : ''} · chạm một dòng để mở câu chuyện</div>
+    <div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-all"><thead><tr><th>#</th><th>Loại</th><th>Tháng đầu</th><th>${A_NAME}</th><th>${B_NAME}</th><th>3T trước A</th><th>Sau 1T</th><th>Sau 3T</th><th>Sau 6T</th><th>Sụt giảm 6T</th><th>Sớm – chờ / giữ</th></tr></thead><tbody>${E.map((x, i) => {
       const p6 = x.A?.post6, sw = x.type === 'upturn' ? (x.early_vs_wait ? ppt(x.early_vs_wait.diff_pp) : '—') : (x.hold_vs_reduce ? 'giữ ' + pct(x.hold_vs_reduce.hold) : '—');
       const ex = p => p && fin(p.excess_pp) ? `${pct(p.ret)}<small>${ppt(p.excess_pp)}</small>` : '<span class="cy-na">—</span>';
-      return `<tr class="${i === k ? 'on' : ''}" data-ev="${i}" tabindex="0"><td>${i + 1}</td><td><span class="cy-tag cy-${x.type}">${typeName(x.type)}</span></td><td>${mLabel(x.first_period)}</td><td>${dmy(x.signal_known)}</td><td>${x.B?.date ? dmy(x.B.date) : `<span class="cy-na">${esc(x.B?.pending ? 'chờ ' + qLabel(x.B.q) : /Ngoài phạm vi/.test(x.B?.status || '') ? 'ngoài phạm vi BCTC' : 'không có')}</span>`}</td><td>${ex(x.A?.pre3)}</td><td>${ex(x.A?.post1)}</td><td>${ex(x.A?.post3)}</td><td>${ex(p6)}</td><td>${p6 ? pct(p6.mdd) : '—'}</td><td>${sw}</td></tr>`;
-    }).join('')}</tbody></table></div>
-    <p class="cy-stat"><b>Mẫu nhỏ, xem từng trường hợp; không đọc thành xác suất.</b> Sau tín hiệu đi lên, rổ vượt VN-Index 6 tháng: ${rng(S.upExcess6)}; mua sớm trừ chờ B: ${rng(S.earlyMinusWait)}. Sau tín hiệu đi xuống, rổ vượt VN-Index 6 tháng: ${rng(S.downExcess6)}.</p>
+      const lag = x.B?.date && fin(x.B.lag_days) && x.B.lag_days < 0 ? `<small>báo trước ${-x.B.lag_days} ngày</small>` : '';
+      const bCell = x.B?.date ? dmy(x.B.date) + lag : `<span class="cy-na">${esc(x.B?.pending ? 'chờ BCTC ' + qLabel(x.B.q) : /Ngoài phạm vi/.test(x.B?.status || '') ? 'ngoài phạm vi BCTC' : /Không xác nhận/.test(x.B?.status || '') ? 'không xác nhận trong 4 quý' : 'không có')}</span>`;
+      return `<tr class="${i === k ? 'on' : ''}${st.asof && x.signal_known > Dx ? ' cy-after' : ''}" data-ev="${i}" tabindex="0"><td>${i + 1}</td><td><span class="cy-tag cy-${x.type}">${typeName(x.type)}</span></td><td>${mLabel(x.first_period)}</td><td>${dmy(x.signal_known)}</td><td>${bCell}</td><td>${ex(x.A?.pre3)}</td><td>${ex(x.A?.post1)}</td><td>${ex(x.A?.post3)}</td><td>${ex(p6)}</td><td>${p6 ? pct(p6.mdd) : '—'}</td><td>${sw}</td></tr>`;
+    }).join('')}</tbody></table></div></details>
     <div class="pw-src">Nguồn: ${esc(v.op.source)}; ${esc(SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, ''))}; ${esc(SRC.px)}; tự tính</div>
   </div>`;
+  host.querySelectorAll('details[data-cy5]').forEach(d => d.addEventListener('toggle', () => { ui5[d.dataset.cy5] = d.open; }));
   host.querySelectorAll('[data-ev]').forEach(n => { const go = () => selectEvent(+n.dataset.ev, 'A'); n.addEventListener('click', go); if (n.tagName === 'TR') n.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); } }); });
 }
 
@@ -513,9 +668,9 @@ function render() {
   q('range').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.range === st.range)));
   q('date').value = D(); q('now').disabled = !st.asof;
   const note = q('asofnote'); note.hidden = !st.asof;
-  if (st.asof) note.innerHTML = `<b>Đang xem tại thời điểm ${dmy(st.asof)}.</b> Mục 1, 2 và 4 chỉ dùng số đã công bố tới ngày này; mục 3 và 5 hiện cả diễn biến sau đó để đối chiếu (vùng xám trên chart giá).`;
+  if (st.asof) note.innerHTML = `<b>Đang xem tại thời điểm ${dmy(st.asof)}.</b> Mục 1 tách số đã biết lúc đó và kết quả nhìn lại sau này; mục 2 và 4 chỉ dùng số đã công bố tới ngày này; mục 3 và 5 hiện cả diễn biến sau đó để đối chiếu (vùng xám trên chart giá).`;
   const S = s1(q('s1'));
-  q('asof').textContent = `Dữ liệu mới nhất: vận hành ${mLabel(S.dates.op)} · BCTC ${qLabel(S.dates.fin)} · giá ${dmy(S.dates.price)}`;
+  q('asof').textContent = `${st.asof ? 'Dữ liệu đã biết tại ' + dmy(st.asof) : 'Dữ liệu mới nhất'}: vận hành ${mLabel(S.dates.op)} · BCTC ${qLabel(S.dates.fin)} · giá ${dmy(S.dates.price)}`;
   try { s2(q('s2')); } catch (e) { console.error('[power-cycle] s2', e); }
   try { s3(q('s3')); } catch (e) { console.error('[power-cycle] s3', e); }
   try { s4(q('s4')); } catch (e) { console.error('[power-cycle] s4', e); }
@@ -537,12 +692,12 @@ function onShow() {
 /* ---------- thẻ tóm tắt ở Bức tranh ngành › 01 Toàn hệ thống ---------- */
 function summaryCard() {
   const S = C.summary(P, 'all'); if (!S) return null;
-  const o = S.op, f = S.fin, r = S.px.r6 || S.px.r3, n = S.px.r6 ? 6 : 3;
+  const o = S.op, f = S.fin, r = S.px.r6 || S.px.r3, n = S.px.r6 ? 6 : 3, rv = C.relView(r);
   const sec = el('section', 'pp-cycle-sum'); sec.setAttribute('aria-label', 'Chu kỳ ngành – tóm tắt');
   sec.innerHTML = `<div class="cys-k">Chu kỳ ngành · Toàn ngành</div><div class="cys-items">
     <div><small>Pha vận hành · ${o ? mLabel(o.row.p) : '—'}</small><b>${esc(o?.phaseLabel || '—')}</b><span>${o ? `Điện sản xuất toàn quốc, 3 tháng so cùng kỳ ${pct(o.row.g3)}; chế độ đã xác nhận: ${o.regime === 'up' ? 'cải thiện' : o.regime === 'down' ? 'suy yếu' : 'chưa có'}` : ''}</span></div>
     <div><small>Xác nhận lợi nhuận · ${f ? qLabel(f.row.q) : '—'}</small><b>${esc(f ? (f.row.phase === 'unclear' ? 'Chưa rõ' : f.phaseLabel) : '—')}</b><span>${f ? `${esc(finShort(f.row))}, cùng mẫu ${f.coverage} mã; ${f.regime && o?.regime ? (f.regime === o.regime ? 'cùng chiều vận hành' : 'ngược chiều vận hành') : ''}` : ''}</span></div>
-    <div><small>Rổ ${S.tickers.length} mã so VN-Index · ${n} tháng</small><b>${r ? esc(ppt(r.excess_pp)) : '—'}</b><span>${r ? `Rổ ${pct(r.ret)}, VN-Index ${pct(r.bench)} (${dmy(r.start)}–${dmy(r.end)})` : ''}</span></div>
+    <div><small>Rổ ${S.tickers.length} mã so VN-Index · ${n} tháng</small><b>${rv ? esc(rv.excess) : '—'}</b><span>${rv ? `Rổ ${esc(rv.ret)}, VN-Index ${esc(rv.bench)} (${dmy(r.start)}–${dmy(r.end)})` : ''}</span></div>
   </div><button type="button" class="cys-go">Xem chu kỳ ngành →</button>`;
   sec.querySelector('.cys-go').addEventListener('click', () => open('all'));
   return sec;
