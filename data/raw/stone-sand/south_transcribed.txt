@@ -1,0 +1,463 @@
+# Bản chép số từ văn bản gốc (đọc ảnh trang hoặc lớp chữ đã soát) của agent south.
+# Cú pháp:
+#   @doc <doc_id> freq=<M|Q> period=<YYYY-MM|YYYYQn> [verification=image|text] [notes=...]   (doc_id khớp manifest_south.json)
+#   @grp page=<n> mine=<...> supplier=<...> ticker=<...> delivery=<...> vat=<...> unit=<đ/m3|đ/tấn> [notes=...]
+#   <material_type> | <quy cách đúng như nguồn> | <giá như nguồn in, bỏ dấu chấm nghìn>
+# Khóa trong @grp giữ tới @grp/@doc kế tiếp. Văn bản gộp nhiều tháng (không đúng 1 quý) ghi ở tháng đầu, notes có period_covered.
+
+@doc bd53 freq=M period=2019-11 verification=image notes=period_covered=2019-11..2019-12 (một mức chung cho 2 tháng)
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 250000
+cat_be_tong | Cát đổ bê tông | 320000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3 notes=nguồn ghi 'Cát tại cảng Bà Lụa, phường Phú Thọ'
+cat_xay_to | Cát xây tô | 281818
+cat_be_tong | Cát đổ bê tông | 363636
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 281818
+cat_be_tong | Cát đổ bê tông | 354545
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 263636
+cat_be_tong | Cát đổ bê tông | 354545
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd54 freq=Q period=2020Q1 verification=image notes=Công bố 1282/CBG-SXD 10/4/2020 giá tháng 01, 02 và 3 của Quý 1/2020 (một mức chung)
+@grp page=2 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 230000
+cat_be_tong | Cát đổ bê tông | 280000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 336364
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 327273
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 327273
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd55 freq=Q period=2020Q2 verification=image notes=Công bố 2866/CBG-SXD giá quý II năm 2020 (một mức chung)
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 230000
+cat_be_tong | Cát đổ bê tông | 300000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 344545
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 334545
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 334545
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd56 freq=Q period=2020Q3 verification=image notes=Công bố 3968/CBG-SXD 14/10/2020 giá tháng 7, 8 và 9 của Quý 3/2020 (một mức chung)
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 230000
+cat_be_tong | Cát đổ bê tông | 300000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 344545
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 334545
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 334545
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd57 freq=Q period=2020Q4 verification=image notes=Công bố 5188/CBG-SXD 31/12/2020 giá tháng 10, 11 và 12 của Quý 4/2020 (một mức chung)
+@grp page=2 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 210000
+cat_be_tong | Cát đổ bê tông | 260000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 309091
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 300000
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 227273
+cat_be_tong | Cát đổ bê tông | 318182
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd58 freq=M period=2021-01 verification=image notes=Công bố 1560/CBG-SXD 13/5/2021 giá tháng 1, 2, 3 và 4/2021 (một mức chung); period_covered=2021-01..2021-04
+@grp page=2 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 210000
+cat_be_tong | Cát đổ bê tông | 250000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 290909
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 290909
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 227273
+cat_be_tong | Cát đổ bê tông | 300000
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd59 freq=M period=2021-05 verification=image notes=Công bố 3075/CBG-SXD 21/9/2021 giá tháng 5, 6, 7 và 8/2021 (một mức chung); period_covered=2021-05..2021-08
+@grp page=2 mine=Tân Đông Hiệp supplier=CTCP Đầu tư Xây dựng 3-2 ticker=C32 delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 lưới 25-27 | 247080
+da_0x4 | Đá 0 x 4 loại 1 | 195190
+da_mi_sang | Đá mi sàn màu xanh | 141550
+@grp page=3 mine=Tân Đông Hiệp supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 299300
+da_mi_bui | Đá mi bụi | 212500
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_hoc | Đá hộc | 165900
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 210000
+cat_be_tong | Cát đổ bê tông | 250000
+cat_san_lap | Cát san lấp | 115000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 290909
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 290909
+cat_san_lap | Cát san lấp | 127273
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 227273
+cat_be_tong | Cát đổ bê tông | 300000
+cat_san_lap | Cát san lấp | 127273
+
+@doc bd60 freq=M period=2021-09 verification=image notes=Công bố 3502/CBG-SXD 29/10/2021 giá tháng 9/2021
+@grp page=2 mine=Kho Công ty CP Đá Núi Nhỏ (Dĩ An) supplier=CTCP Đá Núi Nhỏ ticker=NNC delivery=tại bãi/cảng vat=chưa VAT unit=đ/tấn notes=nguồn ghi 'Giá giao trên xe tại kho công ty cổ phần Đá Núi Nhỏ, thành phố Dĩ An'
+da_1x2 | Đá 1 x 2 | 195000
+da_0x4 | Đá 0 x 4 | 146000
+da_4x6 | Đá 4 x 6 | 164000
+da_hoc | Đá hộc | 188000
+da_mi_bui | Đá mi bụi | 137000
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_mi_sang | Đá mi sàn | 195000
+da_hoc | Đá hộc | 173800
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 210000
+cat_be_tong | Cát đổ bê tông | 260000
+cat_san_lap | Cát san lấp | 135000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 327273
+cat_san_lap | Cát san lấp | 145455
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 209091
+cat_be_tong | Cát đổ bê tông | 327273
+cat_san_lap | Cát san lấp | 145455
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 227273
+cat_be_tong | Cát đổ bê tông | 336364
+cat_san_lap | Cát san lấp | 145455
+
+@doc bd61 freq=Q period=2021Q4 verification=image notes=Công bố 4525/CBG-SXD 31/12/2021 giá tháng 10, 11 và 12/2021 (một mức chung)
+@grp page=2 mine=Kho Công ty CP Đá Núi Nhỏ (Dĩ An) supplier=CTCP Đá Núi Nhỏ ticker=NNC delivery=tại bãi/cảng vat=chưa VAT unit=đ/tấn notes=nguồn ghi 'Giá giao trên xe tại kho công ty cổ phần Đá Núi Nhỏ, thành phố Dĩ An'
+da_1x2 | Đá 1 x 2 | 195000
+da_0x4 | Đá 0 x 4 | 146000
+da_4x6 | Đá 4 x 6 | 164000
+da_hoc | Đá hộc | 188000
+da_mi_bui | Đá mi bụi | 137000
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210800
+da_0x4 | Đá 0 x 4 | 155000
+da_4x6 | Đá 4 x 6 | 158240
+da_mi_bui | Đá mi bụi | 127500
+da_mi_sang | Đá mi sàn | 195000
+da_hoc | Đá hộc | 173800
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 220000
+cat_be_tong | Cát đổ bê tông | 270000
+cat_san_lap | Cát san lấp | 135000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 218182
+cat_be_tong | Cát đổ bê tông | 336364
+cat_san_lap | Cát san lấp | 145455
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 218182
+cat_be_tong | Cát đổ bê tông | 336364
+cat_san_lap | Cát san lấp | 145455
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 236364
+cat_be_tong | Cát đổ bê tông | 345455
+cat_san_lap | Cát san lấp | 145455
+
+@doc bd62 freq=Q period=2022Q1 verification=image notes=Công bố 1219/CBG-SXD 12/4/2022 giá tháng 01, 02, 03/2022 (một mức chung)
+@grp page=3 mine=Kho Công ty CP Đá Núi Nhỏ (Dĩ An) supplier=CTCP Đá Núi Nhỏ ticker=NNC delivery=tại bãi/cảng vat=chưa VAT unit=đ/tấn notes=nguồn ghi 'Giá giao trên xe tại kho công ty cổ phần Đá Núi Nhỏ, thành phố Dĩ An'
+da_1x2 | Đá 1 x 2 | 235000
+da_0x4 | Đá 0 x 4 | 161000
+da_5x7 | Đá 5 x 7 | 178000
+da_hoc | Đá hộc | 207000
+da_mi_bui | Đá mi bụi | 151000
+@grp page=3 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 213000
+da_0x4 | Đá 0 x 4 | 158100
+da_4x6 | Đá 4 x 6 | 160992
+da_mi_bui | Đá mi bụi | 130500
+da_mi_sang | Đá mi sàn | 198000
+da_hoc | Đá hộc | 176960
+@grp page=3 mine=Thường Tân III supplier=CTCP Xây dựng Bình Dương ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 196000
+da_0x4 | Đá 0 x 4 | 130000
+da_4x6 | Đá 4 x 6 | 160000
+da_mi_bui | Đá mi bụi | 80000
+da_hoc | Đá hộc | 156000
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 220000
+cat_be_tong | Cát đổ bê tông | 250000
+cat_san_lap | Cát san lấp | 135000
+@grp page=2 mine=Bãi cát phường Phú Thọ (Thủ Dầu Một) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 236364
+cat_be_tong | Cát đổ bê tông | 327273
+cat_san_lap | Cát san lấp | 145455
+@grp page=2 mine=Bãi cát phường An Sơn (Thuận An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 236364
+cat_be_tong | Cát đổ bê tông | 327273
+cat_san_lap | Cát san lấp | 145455
+@grp page=2 mine=Bãi cát phường Bình Thắng (Dĩ An) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 245455
+cat_be_tong | Cát đổ bê tông | 336364
+cat_san_lap | Cát san lấp | 145455
+
+@doc bd71 freq=M period=2023-05 verification=image notes=Công bố 2114/CBG-SXD giá tháng 5/2023; trang cuối ghi 'Đơn giá chưa bao gồm thuế giá trị gia tăng'
+@grp page=2 mine=Kho Công ty CP Đá Núi Nhỏ (Dĩ An) supplier=CTCP Đá Núi Nhỏ ticker=NNC delivery=tại bãi/cảng vat=chưa VAT unit=đ/tấn notes=nguồn ghi 'Giá giao trên xe tại kho công ty cổ phần Đá Núi Nhỏ, thành phố Dĩ An'
+da_1x2 | Đá 1 x 2 | 164000
+da_0x4 | Đá 0 x 4 | 140000
+@grp page=2 mine=Phước Vĩnh supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 227120
+da_0x4 | Đá 0 x 4 | 173600
+da_4x6 | Đá 4 x 6 | 172000
+da_mi_bui | Đá mi bụi | 142500
+da_mi_sang | Đá mi sàn | 217500
+da_hoc | Đá hộc | 197500
+@grp page=2 mine=Thăng Long (Thiện Tân, Vĩnh Cửu, Đồng Nai) supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3 notes=mỏ nằm ở Đồng Nai nhưng do Sở XD Bình Dương công bố
+da_1x2 | Đá 1 x 2 | 210000
+da_0x4 | Đá 0 x 4 | 140000
+da_mi_bui | Đá mi | 110000
+@grp page=3 mine=Thường Tân III supplier=Công ty TNHH Thường Lan Tân Uyên ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 208100
+da_0x4 | Đá 0 x 4 | 153600
+da_4x6 | Đá 4 x 6 | 171700
+da_mi_bui | Đá mi bụi | 114100
+da_hoc | Đá hộc | 166600
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 200000
+cat_be_tong | Cát đổ bê tông | 230000
+
+@doc bd72 freq=M period=2023-07 verification=image notes=Công bố giá tháng 7/2023 (bản scan); VAT theo ghi chú chung 'chưa bao gồm thuế GTGT' của các kỳ khác, trang cuối kỳ này chưa soát
+@grp page=2 mine=Kho Công ty CP Đá Núi Nhỏ (Dĩ An) supplier=CTCP Đá Núi Nhỏ ticker=NNC delivery=tại bãi/cảng vat=chưa VAT unit=đ/tấn
+da_1x2 | Đá 1 x 2 | 164000
+da_0x4 | Đá 0 x 4 | 140000
+@grp page=2 mine=An Bình (Phú Giáo) supplier=CTCP Khoáng sản Miền Đông AHP ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/tấn
+da_1x2 | Đá 1 x 2 | 166364
+da_0x4 | Đá 0 x 4 | 111818
+da_hoc | Đá hộc | 127273
+da_mi_bui | Đá mi bụi | 92727
+da_mi_sang | Đá mi sàn | 140909
+@grp page=3 mine=Tân Mỹ (Bắc Tân Uyên) supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 180000
+da_0x4 | Đá 0 x 4 | 110000
+da_mi_sang | Đá mi sàng | 115000
+da_mi_bui | Đá mi bụi | 100000
+@grp page=3 mine=Thăng Long (Thiện Tân, Vĩnh Cửu, Đồng Nai) supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210000
+da_0x4 | Đá 0 x 4 | 140000
+da_mi_bui | Đá mi | 110000
+@grp page=3 mine=Thường Tân III supplier=Công ty TNHH Thường Lan Tân Uyên ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 208100
+da_0x4 | Đá 0 x 4 | 153600
+da_4x6 | Đá 4 x 6 | 171700
+da_mi_bui | Đá mi bụi | 114100
+da_hoc | Đá hộc | 166600
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 200000
+cat_be_tong | Cát đổ bê tông | 230000
+
+@doc bd76 freq=M period=2023-10 verification=image notes=Công bố 4004/CBG-SXD giá tháng 10/2023 (bản scan, trang lật ngược); VAT theo ghi chú chung các kỳ khác, trang cuối kỳ này chưa soát
+@grp page=2 mine=Kho Công ty CP Đá Núi Nhỏ (Dĩ An) supplier=CTCP Đá Núi Nhỏ ticker=NNC delivery=tại bãi/cảng vat=chưa VAT unit=đ/tấn
+da_1x2 | Đá 1 x 2 | 164000
+da_0x4 | Đá 0 x 4 | 140000
+@grp page=2 mine=An Bình (Phú Giáo) supplier=CTCP Khoáng sản Miền Đông AHP ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/tấn
+da_1x2 | Đá 1 x 2 | 166364
+da_0x4 | Đá 0 x 4 | 111818
+da_hoc | Đá hộc | 127273
+da_mi_bui | Đá mi bụi | 92727
+da_mi_sang | Đá mi sàn | 140909
+@grp page=3 mine=Tân Mỹ (Bắc Tân Uyên) supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 180000
+da_0x4 | Đá 0 x 4 | 110000
+da_mi_sang | Đá mi sàng | 115000
+da_mi_bui | Đá mi bụi | 100000
+@grp page=3 mine=Thăng Long (Thiện Tân, Vĩnh Cửu, Đồng Nai) supplier=CTCP Khoáng sản và Xây dựng Bình Dương ticker=KSB delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 210000
+da_0x4 | Đá 0 x 4 | 140000
+da_mi_bui | Đá mi | 110000
+@grp page=3 mine=Thường Tân III supplier=Công ty TNHH Thường Lan Tân Uyên ticker= delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 208100
+da_0x4 | Đá 0 x 4 | 153600
+da_4x6 | Đá 4 x 6 | 171700
+da_mi_bui | Đá mi bụi | 114100
+da_hoc | Đá hộc | 166600
+@grp page=3 mine=Thường Tân supplier=CTCP Hóa An ticker=DHA delivery=trên phương tiện bên mua tại mỏ vat=chưa VAT unit=đ/m3
+da_1x2 | Đá 1 x 2 | 217273
+da_0x4 | Đá 0 x 4 | 148182
+da_4x6 | Đá 4 x 6 | 180000
+da_mi_bui | Đá mi bụi | 139091
+@grp page=2 mine=Bãi cát xã Định An (Dầu Tiếng) supplier= ticker= delivery=tại bãi/cảng vat=chưa VAT unit=đ/m3
+cat_xay_to | Cát xây tô | 200000
+cat_be_tong | Cát đổ bê tông | 230000

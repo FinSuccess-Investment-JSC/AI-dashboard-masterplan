@@ -7147,6 +7147,42 @@
    "job": "GitLab CI (ci_public_feeds.sh)"
   },
   {
+   "id": "materials.stone_sand",
+   "tier": "A",
+   "title": "VLXD › Đá & cát: sản lượng, giá đá và cát theo tỉnh/mỏ/nhà cung cấp, hoạt động doanh nghiệp khai thác đá (gom mọi data/raw/stone-sand/obs_*.csv)",
+   "schedule": {
+    "type": "daily",
+    "at": "07:30"
+   },
+   "publication": "Sở XD công bố giá tháng/quý (trễ ~1 tháng); BCTN, BCTC doanh nghiệp theo năm/quý. Số mới do agent/analyst thêm dòng vào obs_<nguồn>.csv (đọc ảnh trang), build tự gom",
+   "source": {
+    "name": "Công bố giá VLXD của Sở Xây dựng các tỉnh · BCTN, BCTC VLB, KSB, DHA, NNC, MDG · WiData (chưa xác minh, không vào chuỗi)",
+    "url": "https://widata.vn/"
+   },
+   "where": {
+    "page": "Vat-lieu-xay-dung/index.html",
+    "file": "data/stone-sand.js",
+    "blocks": [
+     "xd-stn-svol",
+     "xd-stone-p",
+     "xd-stn-cvol",
+     "xd-stn-cprice",
+     "xd-stn-covol",
+     "xd-stn-coprice",
+     "xd-stn-cofin",
+     "xd-stone-m"
+    ]
+   },
+   "how": "Thêm dòng/file data/raw/stone-sand/obs_<nguồn>.csv theo schema §71 (git add -f vì data/raw/* bị .gitignore) → python3 scripts/build_stone_sand.py (không tải mạng; ra data/stone-sand.js, data/stone-sand-coverage.json); chạy trong scripts/ci_public_feeds.sh",
+   "gates": [
+    "Không nội suy, không ffill; kỳ thiếu để trống",
+    "Chỉ use_in_chain=yes vào chuỗi; mỗi series_key + tần suất một đường",
+    "record_id trùng khác nội dung → build dừng, giữ bản cũ",
+    "Cùng chuỗi cùng kỳ khác số, hoặc hai file khác chỉ tiêu cùng mỏ/kỳ → để trống, ghi conflict/cross_file_review"
+   ],
+   "job": "GitLab CI (ci_public_feeds.sh)"
+  },
+  {
    "id": "construction.wi.valuation",
    "tier": "B",
    "title": "Wi: định giá phân ngành thép, xi măng, đá, xây dựng (P/E, P/B, vốn hóa) theo phiên",

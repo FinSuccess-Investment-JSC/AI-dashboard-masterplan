@@ -347,7 +347,6 @@ const kCem = () => { const l = lastRec(S.cem); return l ? ['Sản lượng xi m�
 const kCoal = () => { const l = lastRec(S.coal); return l ? ['Than Newcastle', nf(l.value, 0), 'USD/tấn', `${sg(yoyDay(S.coal), 1)}% so cùng kỳ`, `${dmy(l.date)} · ICE`, '?section=cement&g=cement-input#mt2'] : null; };
 const kCp = () => { const l = lastRec(S.cp); return l ? ['Xi măng PCB40 Hà Nội', nf(l.value / 1e6, 2), 'triệu đ/tấn', '', `${dmy(l.date)} · Sở Xây dựng Hà Nội`, '?section=stone#mt2'] : null; };
 const kAsph = () => { const l = lastRec(S.asph); return l ? ['Nhựa đường SHFE (giá tham chiếu quốc tế)', nf(l.value, 0), 'CNY/tấn', `${sg(yoyDay(S.asph), 1)}% so cùng kỳ`, `${dmy(l.date)} · SHFE`, '?section=asphalt#mt2'] : null; };
-const kStone = () => { const l = lastRec(S.stone); return l ? ['Đá 1x2 Hà Nội (giá công bố)', nf(l.value / 1000, 0), 'nghìn đ/m³', 'trung vị các mỏ, bãi; chưa VAT', `${l.period ? dmy(l.period) : dmy(l.date)} · Sở Xây dựng Hà Nội`, '?section=stone#mt2'] : null; };
 function yoyDay(rs) { const l = lastRec(rs); if (!l) return null; const t = new Date(l.date); t.setFullYear(t.getFullYear() - 1); const k = t.toISOString().slice(0, 10); const p = [...rs].reverse().find(r => r.date <= k); return p && p.value ? (l.value / p.value - 1) * 100 : null; }
 function coalChart() {
   const m = monthly(S.coal || []).slice(-36); if (!m.length) return gap('chưa có chuỗi giá than.');
@@ -381,8 +380,7 @@ const kCred = () => { const rs = MACS().credit_construction?.records || [], l = 
 const kCemYtd = () => { const a = ytd(S.cem || []); return a ? ['Sản lượng xi măng lũy kế', nf(a.cur, 1), 'triệu tấn', fin(a.yoy) ? `${sg(a.yoy, 1)}% so cùng kỳ` : '', `${a.m}T/${a.y} · Cục Thống kê`, '?section=cement&g=cement-output#mt2'] : null; };
 const kCexpYtd = () => { const a = ytd(S.cexp || []); return a ? ['Xuất khẩu clinker, xi măng lũy kế', nf(a.cur, 0), 'triệu USD', fin(a.yoy) ? `${sg(a.yoy, 1)}% so cùng kỳ` : '', `${a.m}T/${a.y} · Hải quan`, '?section=cement&g=cement-sales#mt2'] : null; };
 const kIip = () => { const rs = MACS().iip_nonmetal?.records || [], l = rs.at(-1); return l ? ['IIP khoáng phi kim (xi măng, gạch, kính)', sg(l.value, 1), '%', 'so cùng kỳ', `${mL(l.date)} · Cục Thống kê`, '?section=glass&g=glass-sales#mt2'] : null; };
-const kSand = () => { const l = (PUB.commodity?.series?.sand_yellow?.records || []).at(-1); return l ? ['Cát vàng Hà Nội (giá công bố)', nf(l.value / 1000, 0), 'nghìn đ/m³', 'trung vị các bãi; chưa VAT', `${l.period ? dmy(l.period) : dmy(l.date)} · Sở Xây dựng Hà Nội`, '?section=stone#mt2'] : null; };
-const kStoneWi = () => { const rs = WIC.stone_1x2?.records || [], l = rs.at(-1); if (!l) return null; const y = sameMonthYoY(rs); return ['Đá 1x2 (Sở Xây dựng, WiData)', nf(l.value, 1), 'nghìn đ/tấn', fin(y) ? `${sg(y, 1)}% so cùng kỳ` : '', `${mL(l.date)} · Sở Xây dựng qua WiData`, '?section=stone&g=stone-price#mt2']; };
+const kStoneWi = () => { const rs = WIC.stone_1x2?.records || [], l = rs.at(-1); if (!l) return null; const y = sameMonthYoY(rs); return ['Đá 1x2 (WiData, chưa xác minh)', nf(l.value, 1), 'nghìn đ/tấn', fin(y) ? `${sg(y, 1)}% so cùng kỳ` : '', `${mL(l.date)} · WiData, tỉnh/mỏ không nêu`, '?section=stone&g=stone-p#mt2']; };
 // Chart theo quý từ BCTC (từ 2022): biên gộp nhóm, doanh thu, phải thu ÷ doanh thu TTM.
 const COLS = ['#1D2678', '#2a9fa3', '#c98a00', '#861C52', '#3d4653', '#8997D6'];
 const qStart = () => Math.max(0, F.periods.findIndex(p => p >= '2022Q1'));
@@ -418,7 +416,8 @@ function civilCostChart() {
 }
 function stonePriceChart() {
   const rs = WIC.stone_1x2?.records || []; if (!rs.length) return gap('chưa có chuỗi giá đá theo tháng.');
-  return lineChart('Giá đá 1x2 công bố theo tháng (nghìn đồng/tấn)', 'Sở Xây dựng qua WiData · giá bán của doanh nghiệp có mỏ', rs.map(r => mL(r.date)), [{name: 'Đá 1x2', color: '#c98a00', values: rs.map(r => r.value)}], {unit: 'nghìn đ/tấn', digits: 1, src: `Sở Xây dựng qua ${ext('WiData', 'https://widata.vn/')} (chỉ tiêu 80968)`, note: 'Phạm vi địa phương theo WiData, khác giá công bố Hà Nội (đồng/m³) ở ô số. Giá đá tại công trình cao hơn giá công bố do phí vận chuyển.'});
+  // 09/12/2026 (§70): WiData không nêu tỉnh, mỏ, điều kiện giao, VAT → ghi rõ chưa xác minh; bỏ chú thích suy đoán "giá bán của doanh nghiệp có mỏ".
+  return lineChart('Đá 1×2 theo WiData, tỉnh/mỏ không nêu, chưa xác minh (nghìn đồng/tấn)', 'WiData chỉ tiêu 80968, nguồn ghi "Sở xây dựng" · theo tháng · tỉnh, mỏ, điều kiện giao, VAT không nêu', rs.map(r => mL(r.date)), [{name: 'Đá 1×2 (WiData, chưa xác minh)', color: '#c98a00', values: rs.map(r => r.value)}], {unit: 'nghìn đ/tấn', digits: 1, src: `${ext('WiData', 'https://widata.vn/')} (chỉ tiêu 80968, bảng 296 "Vật liệu xây dựng")`, note: 'WiData không nêu tỉnh, mỏ, điều kiện giao, VAT; chưa đối chiếu được văn bản Sở gốc nên không dùng để kết luận xu hướng giá đá.'});
 }
 // Ngày dữ liệu mới nhất của từng sub-tab: lấy từ chính các chuỗi trong sub-tab (không lấy ngày dựng trang).
 const qOf = codes => { const i = lastQ(codes); return i >= 0 ? 'BCTC ' + qL(F.periods[i]) : null; };
@@ -432,7 +431,7 @@ function asofOf(key) {
     policy: [['rà soát văn bản', VAR === 'materials' ? (window.VLXD_POLICY?.as_of ? dmy(window.VLXD_POLICY.as_of) : null) : H.updated_at ? dmy(H.updated_at) : null]],
     industry: [['sản lượng xi măng', mL(lastOf(S.cem))], ['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(MAT)]],
     cement: [['than', lastOf(S.coal) ? dmy(lastOf(S.coal)) : null], ['sản lượng', mL(lastOf(S.cem))], ['', qOf(CEM)]],
-    stone: [['giá đá', mL(lastOf(WIC.stone_1x2?.records))], ['', qOf(STN)]],
+    stone: [['giá đá WiData', mL(lastOf(WIC.stone_1x2?.records))], ['', qOf(STN)]],
     asphalt: [['SHFE', lastOf(S.asph) ? dmy(lastOf(S.asph)) : null], ['giá PLC', mL(window.XD_ASPHALT_DASH?.domestic?.months?.at(-1))], ['', qOf(ASP)]],
     glass: [['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(GLS)]]
   }[key] || [];
@@ -446,7 +445,7 @@ const GOALS = {
   policy: VAR === 'materials' ? 'Thuế xuất khẩu, CBAM, giá điện và than, cấp phép mỏ, trần công suất: tác động tới giá, chi phí và sản lượng của HT1, BCC, VLB, KSB, DHA.' : 'Văn bản về giao vốn, đấu thầu và PPP đang áp dụng, khâu và nhóm doanh nghiệp chịu tác động.',
   industry: 'Bốn nhóm vật liệu cùng lúc: chuỗi số so cùng kỳ, doanh thu và biên gộp theo nhóm.',
   cement: 'HT1, BCC: giá than → sản lượng → tiêu thụ nội địa, xuất khẩu → biên gộp.',
-  stone: 'VLB, KSB, DHA: công suất mỏ → giá đá → biên gộp.',
+  stone: 'Sản lượng, giá đá và cát theo tỉnh, mỏ (mỗi nguồn một chuỗi) → hoạt động VLB, KSB, DHA và các doanh nghiệp khai thác đá.',
   asphalt: 'PLC: giá nhựa đường quốc tế → nhập khẩu → giá bán trong nước → doanh thu, biên gộp, vốn lưu động.',
   glass: 'Kính, gạch ốp lát, gạch ngói, sứ: giá đầu vào → sản xuất → xuất nhập khẩu → cung cầu → doanh thu, lợi nhuận gộp VGC theo nhóm.'
 };
@@ -541,12 +540,14 @@ function cementPane(p) {
 function stonePane(p) {
   block('xd-63')?.remove();
   // 26/11/2026 (người dùng): bỏ khâu "Giá, chi phí giao tới công trình" (giá công bố Hà Nội xd-24, giá tại công trình phía Nam xd-62,
-  // biến động giá T6/2025). Giá đá 1x2, cát vàng Hà Nội vẫn ở ô số đầu tab.
+  // biến động giá T6/2025).
   ['xd-24', 'xd-62'].forEach(id => block(id)?.remove());
-  p.append(kpiTiles([kStone(), kSand(), kStoneWi(), kGm(STN, 'Biên gộp VLB + KSB + DHA', '?section=stone&g=stone-m#mt2')]) || '',
+  // 09/12/2026 (§70): bỏ ô "Đá 1x2 / Cát vàng Hà Nội" (trung vị các mỏ, bãi do pipeline tự tính, không phải chỉ tiêu nguồn công bố).
+  // Có window.STONE_SAND thì app/xd-stone.js (SectorBoot 960) dựng lại tab theo 5 mục, dời chart WiData (#xd-stone-p) và chart BCTC (#xd-stone-m).
+  p.append(kpiTiles([window.STONE_SAND ? null : kStoneWi(), kGm(STN, 'Biên gộp VLB + KSB + DHA', '?section=stone&g=stone-m#mt2')]) || '',
     flow([['xd-st-stone-price', 'Đầu ra', 'Giá đá công bố'], ['xd-st-stone-eff', 'Kết quả', 'Biên gộp']]),
     stage('stone-price', 'Đầu ra', 'Giá đá công bố'),
-    panel('stone-p', '3.1', 'Giá đá 1x2 đang tăng hay đi ngang?', stonePriceChart()),
+    panel('stone-p', '3.1', 'Chuỗi giá đá 1×2 của WiData (chưa xác minh) nói gì?', stonePriceChart()),
     stage('stone-eff', 'Kết quả', 'Biên gộp'),
     panel('stone-m', '3.2', 'Biên gộp VLB, KSB, DHA đang cải thiện hay thu hẹp?', [gmChart(STN, 'Biên gộp VLB, KSB, DHA theo quý (%)', 'Số hợp nhất toàn doanh nghiệp.'), revChart(STN, 'Doanh thu thuần VLB, KSB, DHA theo quý (tỷ đồng)')]));
 }
