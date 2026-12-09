@@ -1,6 +1,6 @@
 {
- "built_at": "2026-12-09T06:25:25Z",
- "content_hash": "f2434b52ac848725",
+ "built_at": "2026-12-09T06:30:25Z",
+ "content_hash": "417ddb9dd271635b",
  "rules": "- Header phải đúng thứ tự cột của schema, sai → dừng (exit 1).\n  - Dòng sai schema (nhóm, chỉ tiêu, tần suất, định dạng kỳ, số, đơn vị, cờ) → loại, ghi vào báo cáo `rejected`.\n  - record_id trùng: cùng nội dung → giữ một; khác nội dung → dừng (exit 1).\n  - Chuỗi = (series_key, frequency), chỉ lấy use_in_chain=yes. use_in_chain=no là điểm rời: giữ riêng, không vẽ.\n  - Cùng chuỗi, cùng kỳ: cùng giá trị → giữ một (ghi các nguồn); khác giá trị → `conflict`, kỳ đó để trống cho tới khi đối chiếu.\n  - Không nội suy, không ffill, không tính chỉ tiêu dẫn xuất. Kỳ thiếu để null.\n  - Coverage tính trong span riêng của chuỗi (kỳ đầu → kỳ cuối có số). Nhóm: A = tháng ≥36 kỳ có số và coverage ≥90%;\n    B = tháng 12–35 kỳ (hoặc ≥36 nhưng coverage <90%) hoặc quý ≥8 kỳ; C = còn lại.",
  "files": [
   "obs_audit.csv",
@@ -8,10 +8,10 @@
   "obs_company2.csv"
  ],
  "counts": {
-  "rows": 432,
+  "rows": 435,
   "rejected": 0,
   "conflicts": 0,
-  "review": 2,
+  "review": 0,
   "tiers": {
    "B": 5,
    "C": 51
@@ -517,8 +517,8 @@
    "first": "2015",
    "last": "2022",
    "span_periods": 8,
-   "periods_with_value": 2,
-   "coverage_pct": 25.0,
+   "periods_with_value": 4,
+   "coverage_pct": 50.0,
    "tier": "C",
    "missing": [
     "2016",
@@ -526,10 +526,7 @@
     "2019",
     "2020"
    ],
-   "conflicts": [
-    "2021",
-    "2022"
-   ],
+   "conflicts": [],
    "files": [
     "obs_company2.csv"
    ],
@@ -699,14 +696,11 @@
    "first": "2019",
    "last": "2025",
    "span_periods": 7,
-   "periods_with_value": 5,
-   "coverage_pct": 71.4,
+   "periods_with_value": 7,
+   "coverage_pct": 100.0,
    "tier": "C",
    "missing": [],
-   "conflicts": [
-    "2021",
-    "2022"
-   ],
+   "conflicts": [],
    "files": [
     "obs_company.csv"
    ],
@@ -1415,58 +1409,7 @@
  ],
  "conflicts": [],
  "rejected": [],
- "cross_file_review": [
-  {
-   "company_ticker": "DHA",
-   "mine": "toàn công ty",
-   "frequency": "Y",
-   "period": "2021",
-   "unit": "m3",
-   "records": [
-    {
-     "metric": "sales_volume",
-     "value": 2138908,
-     "record_id": "DHA-00092",
-     "file": "obs_company.csv",
-     "source": "DHA BCTN 2022 (cột TH 2021)",
-     "page": "11"
-    },
-    {
-     "metric": "production_volume",
-     "value": 2138908,
-     "record_id": "DHA2-00054",
-     "file": "obs_company2.csv",
-     "source": "DHA BCTN 2021",
-     "page": "22"
-    }
-   ]
-  },
-  {
-   "company_ticker": "DHA",
-   "mine": "toàn công ty",
-   "frequency": "Y",
-   "period": "2022",
-   "unit": "m3",
-   "records": [
-    {
-     "metric": "sales_volume",
-     "value": 2328913,
-     "record_id": "DHA-00094",
-     "file": "obs_company.csv",
-     "source": "DHA BCTN 2022",
-     "page": "11"
-    },
-    {
-     "metric": "production_volume",
-     "value": 2382913,
-     "record_id": "DHA2-00055",
-     "file": "obs_company2.csv",
-     "source": "DHA BCTN 2022",
-     "page": "22"
-    }
-   ]
-  }
- ],
+ "cross_file_review": [],
  "loose": [
   {
    "k": "bo-phan-loai-tru__segment-revenue-ytd__binh-duong__toan-cong-ty__ksb__khong-neu__khong-neu__billion-vnd__ksb",
@@ -1541,6 +1484,32 @@
      "file": "obs_company.csv",
      "url": "https://mcp.widata.vn/nguon/Ac6oNu0QNxXI0q9bPebIlg",
      "page": "55"
+    }
+   ]
+  },
+  {
+   "k": "da-xay-dung-tong__extraction-volume__binh-duong__phuoc-vinh__ksb__khong-neu__khong-neu__m3__ksb",
+   "g": "STONE",
+   "mt": "da_xay_dung_tong",
+   "spec": "",
+   "m": "extraction_volume",
+   "f": "Y",
+   "u": "m3",
+   "prov": "Bình Dương",
+   "tk": "KSB",
+   "n": 1,
+   "p0": "2019",
+   "p1": "2019",
+   "src": "KSB BCTN 2019",
+   "why": "Khai thác theo bảng \"Kết quả thực hiện HĐSXKD năm 2019 - Khai thác (m3)\" (tr.75 in, PDF 38), mỏ đá Phước Vĩnh 1.735.871. Mâu thuẫn với bảng Chỉ tiêu sản lượng cùng trang (1.732.833); nguồn tự mâu thuẫn, không xác định được bản đúng nên chỉ dùng một bản trong chuỗi (bản Chỉ tiêu sản lượng, cùng bảng ",
+   "records": [
+    {
+     "period": "2019",
+     "value": 1735871,
+     "record_id": "KSB-00176",
+     "file": "obs_company.csv",
+     "url": "https://mcp.widata.vn/nguon/AfLrfZ_rASae4mR-3ymBzLE",
+     "page": "38 (tr.75 in)"
     }
    ]
   },
@@ -1647,6 +1616,32 @@
    ]
   },
   {
+   "k": "da-xay-dung-tong__extraction-volume__khong-nen__toan-cong-ty__ksb__khong-neu__khong-neu__m3__ksb",
+   "g": "STONE",
+   "mt": "da_xay_dung_tong",
+   "spec": "",
+   "m": "extraction_volume",
+   "f": "Y",
+   "u": "m3",
+   "prov": "",
+   "tk": "KSB",
+   "n": 1,
+   "p0": "2019",
+   "p1": "2019",
+   "src": "KSB BCTN 2019",
+   "why": "Khai thác theo bảng \"Kết quả thực hiện HĐSXKD năm 2019 - Khai thác (m3)\" (tr.75 in, PDF 38), dòng \"Các mỏ đá\" tổng 5.519.902. Mâu thuẫn với bảng Chỉ tiêu sản lượng cùng trang (5.516.864); nguồn tự mâu thuẫn, không xác định được bản đúng nên chỉ dùng một bản trong chuỗi (bản Chỉ tiêu sản lượng, cùng ",
+   "records": [
+    {
+     "period": "2019",
+     "value": 5519902,
+     "record_id": "KSB-00177",
+     "file": "obs_company.csv",
+     "url": "https://mcp.widata.vn/nguon/AfLrfZ_rASae4mR-3ymBzLE",
+     "page": "38 (tr.75 in)"
+    }
+   ]
+  },
+  {
    "k": "da-xay-dung-tong__extraction-volume__khong-nen__toan-cong-ty__ksb__khong-neu__khong-neu__tonne__ksb",
    "g": "STONE",
    "mt": "da_xay_dung_tong",
@@ -1677,6 +1672,32 @@
      "file": "obs_company.csv",
      "url": "https://mcp.widata.vn/nguon/AYThY9bUASghqoEA0s1r0cQ",
      "page": "40"
+    }
+   ]
+  },
+  {
+   "k": "da-xay-dung-tong__production-volume__khong-nen__toan-cong-ty__dha__khong-neu__khong-neu__m3__dha",
+   "g": "STONE",
+   "mt": "da_xay_dung_tong",
+   "spec": "",
+   "m": "production_volume",
+   "f": "Y",
+   "u": "m3",
+   "prov": "",
+   "tk": "DHA",
+   "n": 1,
+   "p0": "2022",
+   "p1": "2022",
+   "src": "DHA BCTN 2022",
+   "why": "Gõ nhầm của nguồn: BCTN 2022 PDF tr.22 (tr.19 in, bảng chỉ tiêu 2023) in \"Tổng Sản phẩm đá các loại\" TH 2022 = 2.382.913 (chữ số bị đảo). Cùng báo cáo: tr.11 (tr.8 in) tiêu thụ 2.328.913 với tỷ lệ 108,9%/109,9% khớp số này, và PDF tr.15 (tr.12 in) ghi \"sản xuất ra 2.328.913 m3\". Tỷ lệ 89% ở tr.22 tí",
+   "records": [
+    {
+     "period": "2022",
+     "value": 2382913,
+     "record_id": "DHA2-00055",
+     "file": "obs_company2.csv",
+     "url": "https://mcp.widata.vn/nguon/AfHDjQGp-AEW0LWgIT31puLr",
+     "page": "22"
     }
    ]
   },

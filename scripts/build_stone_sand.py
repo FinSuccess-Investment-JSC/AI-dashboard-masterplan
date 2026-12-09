@@ -130,14 +130,14 @@ def load():
 
 def build(rows):
     # Cần đối chiếu (ẩn điểm tới khi đối chiếu xong): cùng doanh nghiệp, cùng mỏ, cùng kỳ, cùng đơn vị sản lượng, từ HAI file khác nhau nhưng khác chỉ tiêu
-    # hoặc khác số (ví dụ "sản xuất" ở file này, "tiêu thụ" ở file kia).
+    # mà khác số. Cùng số khác chỉ tiêu (DHA 2021/2022: báo cáo gọi cùng một số là "sản xuất" và "tiêu thụ") đã đối chiếu ảnh trang 09/12/2026 → giữ cả hai.
     vol = collections.defaultdict(list)
     for r in rows:
         if r['use_in_chain'] == 'yes' and r['company_ticker'] and r['metric'].endswith('_volume'):
             vol[(r['company_ticker'], r['mine_name'] or 'toàn công ty', r['frequency'], r['period'], r['unit'])].append(r)
     review = []
     for (tk, mine, f, p, u), lst in sorted(vol.items()):
-        if len({r['_file'] for r in lst}) > 1 and len({(r['metric'], num(r['value'])) for r in lst}) > 1:
+        if len({r['_file'] for r in lst}) > 1 and len({num(r['value']) for r in lst}) > 1:
             review.append({'company_ticker': tk, 'mine': mine, 'frequency': f, 'period': p, 'unit': u,
                            'records': [{'metric': r['metric'], 'value': num(r['value']), 'record_id': r['record_id'], 'file': r['_file'], 'source': r['source_name'], 'page': r['source_page']} for r in lst]})
     held = {x['record_id'] for c in review for x in c['records']}
