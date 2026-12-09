@@ -26,7 +26,7 @@ const B = id => `[data-block-id="${id}"]`;
 
 /* ---------- Cây Tổng quan ngành ---------- */
 const OV = [
-  {k: 'map', n: '00', t: 'Bản đồ ngành', s: 'Đầu vào → sản xuất → đầu ra', d: 'Mía và đường thô nhập → nhà máy ép, tinh luyện → đường RS, RE và phụ phẩm → khách hàng công nghiệp, tiêu dùng; doanh nghiệp niêm yết theo từng khâu.', take: [B('sugar-vc'), B('sugar-vc-co'), B('sugar-01')]},  // 30/11/2026: chuỗi giá trị theo slide FinSuccess, doanh nghiệp theo 5 khâu; bỏ 3 bước cũ (.research-roadmap)
+  {k: 'map', n: '00', t: 'Bản đồ ngành', s: 'Chuỗi giá trị · doanh nghiệp', d: 'Bốn tuyến cung từ nguyên liệu tới thị trường (mía trong nước, tinh luyện đường thô, đường nhập khẩu, HFCS), phụ phẩm tuần hoàn; vị trí từng doanh nghiệp niêm yết trong 7 mắt xích.', take: [B('sugar-vc'), B('sugar-vc-co')]},  // 09/12/2026: thay chuỗi 5 khâu + doanh nghiệp theo khâu + đoạn luồng hàng bằng hai sơ đồ (app/sugar-chain.js)
 ];
 /* ---------- Cây Bức tranh ngành (28/11/2026) ----------
    01 Toàn ngành: giá (thế giới, trong nước) và cân đối (thế giới, Việt Nam), nhóm bằng .pp-grp.

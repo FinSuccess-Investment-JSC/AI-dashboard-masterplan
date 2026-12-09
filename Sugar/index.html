@@ -28,13 +28,14 @@
 <script src="app/sector-smart.js?v=a3ea2a3e8148" defer></script>
 <script src="app/sector-ticker.js?v=24097f7668e0" defer></script>
 <script src="../data/company-valuation.js?v=56ccc0167c52" defer></script>
-<script src="../data/company-comparison.js?v=c75f65b32c4f" defer></script>
-<script src="../data/company-quarterly.js?v=f3298da19e27" defer></script>
+<script src="../data/company-comparison.js?v=acf0532ac83f" defer></script>
+<script src="../data/company-quarterly.js?v=9394e760d5df" defer></script>
 <script src="app/company-trend.js?v=cbd06a3f5d6f" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
 <script src="app/research-layout.js?v=83fa1523575f" defer></script>
-<script src="app/sugar-chain.js?v=1bb55842a1dd" defer></script>
-<script src="app/sugar-frame.js?v=caf290488921" defer></script>
+<script src="../data/sugar-value-chain.js?v=ff7f09ca3ff6" defer></script>
+<script src="app/sugar-chain.js?v=e2e1d55f1ce3" defer></script>
+<script src="app/sugar-frame.js?v=caac4bd9cca5" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=97450dc19c58" defer></script>
 <script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
@@ -66,7 +67,7 @@
 <script src="app/sugar-finance.js?v=16b7c8c7b3d2" defer></script>
 <script src="../data/sugar-news.js?v=798a9c2372a1" defer></script>
 <script src="app/sugar-news.js?v=871360b6799f" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T095032Z-data"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T130000Z-sugar-map"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -78,7 +79,7 @@
 <link rel="stylesheet" href="app/sector-standard.css?v=220e74d5f83f">
 <link rel="stylesheet" href="app/sugar-news.css?v=eece87f9a264">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
-<link rel="stylesheet" href="app/sugar-chain.css?v=ec50dd6d3831">
+<link rel="stylesheet" href="app/sugar-chain.css?v=5741cc9c79f1">
 <script src="app/outlook-config.js?v=e1aa95ac3690" defer></script>
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/sugar.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
@@ -176,19 +177,15 @@
   <section class="section">
     <div class="sectionhead"><div><h2>1. Tổng quan ngành đường Việt Nam</h2><p>Vị trí ngành trong chu kỳ giá, cấu trúc chuỗi giá trị và danh sách doanh nghiệp niêm yết chính — điểm khởi đầu trước khi đi vào từng lớp dữ liệu ở các tab tiếp theo.</p></div></div>
     <div class="grid two">
-      <div class="card" data-block-id="sugar-vc" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Chuỗi giá trị ngành đường Việt Nam</div>
-        <div class="chart-sub">Đầu vào → quá trình sản xuất → đầu ra · 5 khâu</div>
+      <div class="card sgm-card" data-block-id="sugar-vc" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">01. Chuỗi giá trị và cấu trúc cạnh tranh ngành đường Việt Nam</div>
+        <div class="chart-sub">4 tầng hàng hóa × 4 tuyến cung · rê chuột vào một tuyến hoặc nhóm khách hàng để lọc, vào số để xem kỳ và nguồn</div>
         <div id="sgVc"></div>
       </div>
-      <div class="card" data-block-id="sugar-vc-co" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Doanh nghiệp niêm yết theo từng khâu</div>
-        <div class="chart-sub">theo 5 khâu của chuỗi giá trị bên trên</div>
+      <div class="card sgm-card" data-block-id="sugar-vc-co" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
+        <div class="chart-title">02. Bản đồ doanh nghiệp niêm yết theo từng mắt xích trong chuỗi giá trị</div>
+        <div class="chart-sub">7 mắt xích × 5 doanh nghiệp · rê chuột vào mã hoặc mắt xích để lọc; bấm mã để mở phần Doanh nghiệp niêm yết</div>
         <div id="sgVcCo"></div>
-      </div>
-      <div class="card" data-block-id="sugar-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <h3 style="margin-top:0;font-size:13.5px">Luồng hàng và cạnh tranh theo khâu</h3>
-        <p style="font-size:12.5px;line-height:1.6;color:var(--ink2);margin:0">Nông dân trồng mía → nhà máy ép/tinh luyện (đường trắng RS, đường tinh luyện RE) → kênh phân phối bán lẻ và kênh công nghiệp (F&amp;B, nước giải khát, bánh kẹo, sữa) → người tiêu dùng cuối. Song song với nguồn cung nội địa, thị trường còn chịu tác động từ đường nhập khẩu chính ngạch (ATIGA, hạn ngạch thuế quan), đường nhập lậu (ước ~30% thị phần) và chất tạo ngọt thay thế (HFCS) — chi tiết ở tab <b>4. Policy/Trade/Tax</b>.</p>
       </div>
       <div class="card" data-block-id="sugar-02" data-update-kind="ai" data-cadence="on-data-change" data-refresh-status="snapshot">
         <h3 style="margin-top:0;font-size:13.5px">Vị trí trong chu kỳ</h3>
