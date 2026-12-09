@@ -190,7 +190,7 @@ function build(host) {
   // ---------- Row 3: bucket ----------
   function bucket(parent) {
     const val = V() === 'combo' ? 'pe' : V(), rs = rowsOf(val), cur = curRow(val);
-    const m = card(parent, {id: 'bucket', cls: 'vbt-wide', title: `Mua ở vùng ${VALN[val]} nào thì xác suất thắng cao hơn bình thường?`, how: 'Cột là median lợi suất; chấm là win rate (trục phải); vạch đen là CI 95% của median; nét đứt là win rate nền. Cột mờ: ít quan sát, đọc thận trọng.', src: 'WiData/VNDirect; bootstrap giữ chuỗi (5.000 lần); percentile chỉ dùng dữ liệu đến t', rel: cap(relOf(cur))});
+    const m = card(parent, {id: 'bucket', cls: 'vbt-wide', title: `Mua ở vùng ${VALN[val]} nào thì xác suất thắng cao hơn bình thường?`, how: 'Cột là median lợi suất; chấm là win rate (trục phải); vạch đen là CI 95% của median; nét đứt là win rate nền. Cột mờ: ít quan sát, đọc thận trọng.', src: 'WiData/VNDirect; bootstrap giữ chuỗi (5.000 lần); percentile chỉ dùng dữ liệu đến từng thời điểm', rel: cap(relOf(cur))});
     const ok = rs.filter(r => fin(med(r)) || fin(w(r)));
     if (!ok.length) return na(m, naMsg('bucket', 'chưa có bảng bucket cho cấu hình này'));
     const c = C(), labels = rs.map(r => r.b), ciA = rs.map(r => { const x = medci(r); return Array.isArray(x) ? [R(x[0]), R(x[1])] : null; });
@@ -263,7 +263,7 @@ function build(host) {
   // ---------- Row 7: ma trận 5x5 ----------
   function joint(parent) {
     const J = D.joint?.[S.h], cells = J?.cells, minN = CFG.min_obs || 30;
-    const m = card(parent, {id: 'joint', cls: S.combo ? '' : '', title: 'Khi P/E và P/B cùng ở một vùng, xác suất thắng là bao nhiêu?', how: `Hàng là nhóm P/E (rẻ tới đắt), cột là nhóm P/B. Màu theo win rate (${S.rel ? 'so VN-Index' : 'tuyệt đối'}); xám: dưới ${minN} quan sát; viền đậm: vị trí hiện tại.`, src: 'WiData/VNDirect, chia ngũ phân vị đến thời điểm t', rel: 'indicative'});
+    const m = card(parent, {id: 'joint', cls: S.combo ? '' : '', title: 'Khi P/E và P/B cùng ở một vùng, xác suất thắng là bao nhiêu?', how: `Hàng là nhóm P/E (rẻ tới đắt), cột là nhóm P/B. Màu theo win rate (${S.rel ? 'so VN-Index' : 'tuyệt đối'}); xám: dưới ${minN} quan sát; viền đậm: vị trí hiện tại.`, src: 'WiData/VNDirect, chia ngũ phân vị bằng dữ liệu đến từng thời điểm', rel: 'indicative'});
     if (!cells || !cells.length) return na(m, naMsg('joint', 'chưa có ma trận P/E × P/B'));
     const cur = J.cur || [], c = C();
     const colr = v => { if (!fin(v)) return null; const t = Math.max(-1, Math.min(1, (P(v) - 50) / 30)); return t >= 0 ? alpha(dark() ? '#4FD69C' : '#2f9e6b', .12 + .6 * t) : alpha(dark() ? '#FF7A8A' : '#d1495b', .12 + .6 * -t); };
