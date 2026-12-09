@@ -169,7 +169,8 @@ def main():
         tot = k_cap['values'].get(y)
         has = [s['label'] for s in top if s.get('key') in ('storage', 'import')]
         if tot:
-            notes['capacity_total'] = (f'Tổng công suất đặt {y} trong {re.split(r"\s*;\s*", str(k_cap.get("src", "")))[0].rstrip(".")}: {tot:,.0f} MW'.replace(',', '.') +
+            cap_src = re.split(r'\s*;\s*', str(k_cap.get('src', '')))[0].rstrip('.')  # tách riêng: CI chạy Python 3.11, không cho \ trong biểu thức f-string
+            notes['capacity_total'] = (f'Tổng công suất đặt {y} trong {cap_src}: {tot:,.0f} MW'.replace(',', '.') +
                                        (f', bằng tổng các nhóm kể cả {" và ".join(h.lower() for h in has)}' if abs(sm - tot) <= 5 and has else
                                         f'; tổng các nhóm trên chart {sm:,.0f} MW'.replace(',', '.') + ('' if abs(sm - tot) <= 5 else ' (lệch so với dòng tổng, xem bảng gốc)')) + '.')
     notes['supply'] = 'Công suất và điện năng đặt cạnh nhau, không dùng chung trục. Chỉ hiển thị tổ hợp kịch bản–năm hồ sơ công bố.'

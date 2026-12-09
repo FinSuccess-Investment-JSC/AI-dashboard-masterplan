@@ -247,7 +247,8 @@ def main():
     print(f'oil-jodi: {len(out["months"])} tháng {out["months"][0]}…{out["months"][-1]}, {n} chuỗi nước × sản phẩm, {OUT_JS.stat().st_size // 1024} KB')
     for sid, d in out['datasets'].items():
         last = max((s['last'] for c in d['series'].values() for s in c.values()), default='—')
-        print(f'  {sid}: {", ".join(f"{p}:{len(c)}" for p, c in d['series'].items())} · mới nhất {last}')
+        counts = ', '.join(f'{p}:{len(c)}' for p, c in d['series'].items())  # tách riêng: CI chạy Python 3.11, không lồng nháy cùng loại trong f-string
+        print(f'  {sid}: {counts} · mới nhất {last}')
 
 
 if __name__ == '__main__':
