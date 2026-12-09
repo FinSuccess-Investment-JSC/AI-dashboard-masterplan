@@ -480,7 +480,9 @@ const SECTIONS = [
   ['gas', '04', 'Nhiệt điện khí', 'Nhiệt điện khí & LNG', 'Giá khí, LNG → sản lượng điện khí → giá bán so với chi phí nhiên liệu, nguồn LNG mới.'],
   ['re', '05', 'Gió & mặt trời', 'Điện gió & mặt trời', 'Sản lượng gió, mặt trời → tỷ trọng trong hệ thống.'],
   ['corp', '06', 'Sản lượng doanh nghiệp', 'Sản lượng điện doanh nghiệp', 'Sản lượng phát và sản lượng hợp đồng Qc từng nhà máy của doanh nghiệp, theo tháng.'],
-  ['policy', '07', 'Chính sách', 'Chính sách', 'Quy hoạch & đầu tư, giá điện & hợp đồng.']
+  ['policy', '07', 'Chính sách', 'Chính sách', 'Quy hoạch & đầu tư, giá điện & hợp đồng.'],
+  // 08 Trúng thầu (09/12/2026, người dùng chốt): thêm sau Chính sách, không đổi số/thứ tự các sub-tab có sẵn.
+  ['bids', '08', 'Trúng thầu', 'Trúng thầu', 'Nhà thầu điện (EPC, xây lắp lưới) trúng những gói nào, giá trị bao nhiêu, của chủ đầu tư nào — mẫu thu thập từ công bố thông tin, BCTN, báo chí.']
 ];
 // Ba khâu của từng loại nguồn; khâu không có chart thì không hiện.
 const FLOW = {
@@ -709,6 +711,17 @@ function build() {
   // Theo dõi nguồn cung khí cho nhiệt điện (Gas Supply Monitor, 04/12/2026): đặt ngay dưới tiêu đề tab Nhiệt điện khí, trước các biểu đồ sản lượng và huy động.
   { const gh = el('div', 'gsm-host'); tabs.gas.append(gh); renders.gas.push(() => window.PowerGasSupply?.mount(gh)); }
   renders.corp.push(() => window.PowerCorpOutput?.mount(tabs.corp));
+  // 08 Trúng thầu: kết quả trúng thầu của mã ngành Điện từ Finsuccess Data Center (data/procurement/, chỉ ngành "Dien"), dựng bằng
+  // FSProcurementView dùng chung (Dau-thau/app/procurement.js) khi mở sub-tab lần đầu: dữ liệu chỉ tải lúc đó, một dataset_version.
+  // Link nguồn trong khối này bấm được (ngoại lệ §59, xem source-label.js, [data-fs-keep-links]).
+  { const bh = el('div', 'pp-bids'); tabs.bids.append(bh);
+    renders.bids.push(() => {
+      if (!window.FSProcurementView) { bh.append(el('div', 'data-gap', 'Chưa có dữ liệu: không tải được trình hiển thị dữ liệu đấu thầu.')); return; }
+      FSProcurementView.mount(bh, {sector: 'Dien', base: '../data/procurement/'}).then(P => {
+        const as = P && P.asOf && P.asOf(), t = tabs.bids.querySelector(':scope>.pp-head .pp-asof');
+        if (as && t) t.textContent = 'Dữ liệu mới nhất: ' + dm(as);
+      });
+    }); }
 
   // Đánh lại số câu hỏi theo sub-tab; dọn lưới chart phụ còn 0–1 card.
   SECTIONS.forEach(([key, num]) => tabs[key].querySelectorAll(':scope>.pp-panel .pp-num').forEach((n, i) => { n.textContent = `${+num}.${i + 1}`; }));

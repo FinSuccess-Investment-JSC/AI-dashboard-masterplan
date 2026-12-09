@@ -1,6 +1,8 @@
-/* Đấu thầu — preview. Chỉ bố cục riêng của trang; màu/chữ/card lấy từ theme dùng chung (sector-base, fin-success-theme, brand). */
-html,body{overflow-x:hidden}
-body{margin:0;background:var(--bg,#F9FAFD);color:var(--ink,#334155)}
+/* Đấu thầu — bố cục khối FSProcurementView (.pq-root), dùng chung cho trang preview Dau-thau/ và sub-tab "Trúng thầu" của
+   Xây dựng, Điện; màu/chữ/card lấy từ theme dùng chung (sector-base, fin-success-theme, brand). Luật cho riêng trang preview
+   (khung trang, header, nền body) gắn body.pq-page để không đụng trang ngành. */
+body.pq-page{margin:0;overflow-x:hidden;background:var(--bg,#F9FAFD);color:var(--ink,#334155)}
+.pq-root{min-width:0;max-width:100%}
 .pq-top{background:#fff;border-bottom:1px solid #E3E8F0}
 .pq-top-in{max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
 .pq-logo img{display:block;height:28px;width:auto}
@@ -86,7 +88,7 @@ html:not([data-theme="dark"]) .pq-kpis .kpi .value{color:#1D2678!important}
   .pq-sel{display:block;margin:6px 0 0}
 }
 /* Giao diện tối (cùng khóa fs_theme_v1 với trang ngành) */
-html[data-theme="dark"] body{background:#0A0A0A;color:#F5F5F5}
+html[data-theme="dark"] body.pq-page{background:#0A0A0A;color:#F5F5F5}
 html[data-theme="dark"] .pq-top{background:#0A0A0A;border-color:#2A2A2A}
 html[data-theme="dark"] .pq-logo img{filter:brightness(0) invert(1)}
 html[data-theme="dark"] .pq-theme,html[data-theme="dark"] .pq-sel select,html[data-theme="dark"] .pq-ctl select{background:#161616;border-color:#2A2A2A;color:#F5F5F5}
@@ -104,5 +106,5 @@ html[data-theme="dark"] .pq-links a,html[data-theme="dark"] .pq-links span{borde
 html[data-theme="dark"] .pq-src a{color:#59C5C8}
 html[data-theme="dark"] .pq-bar{background:#262626}
 html[data-theme="dark"] .pq-bar i{background:#59C5C8}
-html[data-theme="dark"] #pq-root code,html[data-theme="dark"] #pq-update code{background:#1F1F1F!important;color:#F5F5F5!important}
+html[data-theme="dark"] .pq-root code{background:#1F1F1F!important;color:#F5F5F5!important}
 html[data-theme="dark"] .pq-chip{background:#3A2F0B;color:#FFD45D}

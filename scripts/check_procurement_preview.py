@@ -6,6 +6,10 @@
 2. Dau-thau/ + data/procurement/loader.js: không có số cứng theo mã (mã cổ phiếu hay số lớn viết tay),
    không chèn thẳng thuộc tính dữ liệu vào template HTML mà không qua esc()/hàm định dạng,
    loader giữ cache:'no-store' cho manifest và ?v= cho tệp.
+3. Sub-tab "Trúng thầu" trên trang ngành (SECTOR_PAGES): trang nạp loader + Dau-thau/app/procurement.js/.css với ?v= đúng
+   sha256[:12] của tệp hiện tại (cùng cách prepare_release.py), tệp khung trang gắn FSProcurementView.mount với khóa ngành có
+   trong manifest; source-label.js mà trang nạp có ngoại lệ [data-fs-keep-links], trùng bản gốc scripts/sector_package/,
+   và procurement.js gắn data-fs-keep-links cho khối của mình (link nguồn bấm được, ngoại lệ §59).
 
 Chạy: python scripts/check_procurement_preview.py   → mã thoát 0 nếu đạt.
 """
@@ -19,6 +23,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROC = ROOT / "data" / "procurement"
+# Trang ngành có sub-tab "Trúng thầu": thư mục → (tệp khung dựng sub-tab, khóa ngành trong data/procurement).
+SECTOR_PAGES = {"Xay-dung": ("app/xd-frame.js", "Xay-dung"), "Dien": ("app/power-picture.js", "Dien")}
 PAGE_FILES = [ROOT / "Dau-thau" / "index.html", *sorted((ROOT / "Dau-thau" / "app").glob("*.js")), PROC / "loader.js"]
 
 errors: list[str] = []
@@ -110,9 +116,44 @@ def check_page(tickers: set[str]) -> None:
         fail("loader.js: thiếu kiểm schema major 1")
 
 
+def check_sector_pages() -> None:
+    m = json.loads((PROC / "manifest.json").read_text(encoding="utf-8")) if (PROC / "manifest.json").is_file() else {}
+    keys = set(m.get("files") or {})
+    master = ROOT / "scripts" / "sector_package" / "source-label.js"
+    view = ROOT / "Dau-thau" / "app" / "procurement.js"
+    if "data-fs-keep-links" not in view.read_text(encoding="utf-8"):
+        fail("Dau-thau/app/procurement.js: khối không gắn data-fs-keep-links (link nguồn sẽ bị source-label.js gỡ)")
+    if "[data-fs-keep-links]" not in master.read_text(encoding="utf-8"):
+        fail("scripts/sector_package/source-label.js: thiếu ngoại lệ [data-fs-keep-links]")
+    for folder, (frame, sector) in SECTOR_PAGES.items():
+        page = ROOT / folder / "index.html"
+        html = page.read_text(encoding="utf-8")
+        for ref in ("../data/procurement/loader.js", "../Dau-thau/app/procurement.js", "../Dau-thau/app/procurement.css", frame, "app/source-label.js"):
+            mt = re.search(r'\b(?:src|href)="' + re.escape(ref) + r'(?:\?v=([0-9a-f]+))?"', html)
+            if not mt:
+                fail(f"{folder}/index.html: không nạp {ref}")
+                continue
+            want = hashlib.sha256((page.parent / ref).resolve().read_bytes()).hexdigest()[:12]
+            if mt.group(1) != want:
+                fail(f"{folder}/index.html: {ref}?v={mt.group(1)} lệch nội dung (cần ?v={want})")
+        code = (page.parent / frame).read_text(encoding="utf-8")
+        mt = re.search(r"FSProcurementView\.mount\([^,]+,\s*\{sector:\s*'([A-Za-z0-9_-]+)'", code)
+        if not mt:
+            fail(f"{folder}/{frame}: không gắn FSProcurementView.mount")
+        elif f"sectors/{mt.group(1)}" not in keys or mt.group(1) != sector:
+            fail(f"{folder}/{frame}: khóa ngành {mt.group(1)!r} không có trong manifest hoặc khác {sector!r}")
+        if "'Trúng thầu'" not in code:
+            fail(f"{folder}/{frame}: thiếu sub-tab 'Trúng thầu'")
+        copy = page.parent / "app" / "source-label.js"
+        if copy.read_bytes() != master.read_bytes():
+            fail(f"{folder}/app/source-label.js khác bản gốc scripts/sector_package/source-label.js")
+    print(f"trang ngành: {', '.join(SECTOR_PAGES)} · sub-tab Trúng thầu, ?v=, ngoại lệ link nguồn")
+
+
 def main() -> int:
     tickers = check_manifest()
     check_page(tickers)
+    check_sector_pages()
     if errors:
         print(f"FAIL ({len(errors)}):")
         for e in errors:

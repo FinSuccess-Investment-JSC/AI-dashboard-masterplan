@@ -18,7 +18,7 @@
 <script src="../data/procurement/loader.js"></script>
 <script src="app/procurement.js" defer></script>
 </head>
-<body>
+<body class="pq-page">
 <header class="pq-top">
   <div class="pq-top-in">
     <a class="pq-logo" href="../" aria-label="Về trang tổng FinSuccess"><img src="../assets/fin-success-logo.png" alt="FinSuccess" height="28"></a>
@@ -27,14 +27,8 @@
 </header>
 <main class="pq-wrap">
   <div class="pq-title"><span class="pq-chip">PREVIEW</span><h1>Đấu thầu — preview</h1></div>
-  <div id="pq-update"></div>
-  <div id="pq-root">
-    <section id="pq-head" class="card pq-headcard" aria-label="Phiên bản và độ phủ dữ liệu"><div class="pq-loading">Đang tải dữ liệu…</div></section>
-    <nav id="pq-tabs" class="pane-subtabs pq-tabs" role="tablist" aria-label="Ngành"></nav>
-    <div id="pq-panes"></div>
-    <h2 class="pq-h">Doanh nghiệp</h2>
-    <div id="pq-drill"></div>
-  </div>
+  <!-- FSProcurementView (app/procurement.js) dựng toàn bộ khối vào đây; cùng trình hiển thị với sub-tab "Trúng thầu" của Xây dựng, Điện. -->
+  <div id="pq-root" data-pq-auto data-pq-base="../data/procurement/"><div class="pq-loading">Đang tải dữ liệu…</div></div>
   <noscript><p class="data-gap">Trang cần JavaScript để đọc dữ liệu đấu thầu.</p></noscript>
 </main>
 <script>
