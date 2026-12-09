@@ -11,3 +11,5 @@ git add data/fmc-monthly.js data/fmc
 git add data/vlxd-trade.js data/vlxd-trade.json data/raw/vlxd-trade data/asphalt-fin.js data/asphalt-fin.json data/raw/asphalt-fin data/vlxd-domestic-prices.js data/vlxd-domestic-prices.json data/raw/vlxd-prices data/xd-asphalt-dash.js data/xd-asphalt-dash.json
 # VLXD › Kính & gạch (08/12/2026): số theo nhóm VGC, nhóm so sánh, bản gọn của tab
 git add data/glass-tile-fin.js data/glass-tile-fin.json data/raw/glass-tile-fin data/xd-glass-dash.js data/xd-glass-dash.json
+# Phân bón (09/12/2026): bảng dựng của dashboard Phan-bon (raw nằm trong data/raw/public đã stage ở trên)
+git add data/fertilizer-data.js data/fertilizer-data.json

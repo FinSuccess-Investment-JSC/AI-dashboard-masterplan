@@ -8,6 +8,7 @@ stitched from one workbook per month; a later workbook's "sơ bộ" value replac
 Sheets are found by their title row, rows by label; column order is fixed per table type and checked by year.
 
     python3 scripts/fetch_nso.py [--cache DIR]      # writes data/raw/public/nso-monthly.json
+    python3 scripts/fetch_nso.py --keys crude_output,gas_output --from 2025-12 --to 2026-06   # backfill new keys, fill-only
 """
 import argparse, json, re, ssl, subprocess, sys, unicodedata, warnings
 from pathlib import Path
@@ -59,6 +60,8 @@ SPEC = {
     'crude_output': ('prod', r'^dầu mỏ thô khai thác|^dầu thô khai thác', 'cur'),
     'gas_output': ('prod', r'^khí đốt thiên nhiên dạng khí|^khí tự nhiên dạng khí', 'cur'),
     'lpg_output': ('prod', r'^khí hóa lỏng|^khí hoá lỏng', 'cur'),
+    # 09/12/2026: biểu từ 2025 ghi dòng này là "Xăng, dầu" nên khoá này hầu như không khớp; cố ý giữ nguyên — số xăng dầu
+    # của NSO có tháng chép lặp / lệch cơ sở, được xử lý riêng ở build_oil_refinery.py và build_fuel_tracker.py.
     'fuel_output': ('prod', r'^xăng,? dầu các loại', 'cur'),
     'pub_inv': ('inv', r'^tổng số', 'cur'),
     'pub_inv_central': ('inv', r'^trung ương', 'cur'),
@@ -371,12 +374,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', default='/tmp/nso-cache')
     ap.add_argument('--recent', type=int, default=0, help='only workbooks uploaded in the last N days; merge into the existing file')
+    ap.add_argument('--keys', default='', help='CSV of SPEC keys to backfill from the workbooks already recorded in the output (with --from/--to); '
+                                                'only months a series lacks are added, stored values, other series and file records stay unchanged')
+    ap.add_argument('--from', dest='frm', default='', help='YYYY-MM: first month to backfill (with --keys)')
+    ap.add_argument('--to', default='', help='YYYY-MM: last month to backfill (with --keys); the workbook of the following month is read too, '
+                                             'so its preliminary (sơ bộ) value replaces the estimate as in a full run')
     a = ap.parse_args()
+    only = [k for k in a.keys.split(',') if k in SPEC]
+    if a.keys and (not only or not a.frm or not a.to):
+        ap.error('--keys needs known SPEC keys and both --from and --to (YYYY-MM)')
     cache = Path(a.cache)
     cache.mkdir(parents=True, exist_ok=True)
     files = []
     import datetime as dt
-    urls = list_workbooks(first_year=dt.date.today().year - 1) if a.recent else list_workbooks()
+    if only:  # 09/12/2026: nạp lùi khoá mới (vd sản lượng dầu khí) — đọc lại đúng workbook đã ghi cho mỗi tháng báo cáo
+        rec = json.loads(OUT.read_text(encoding='utf-8')).get('files', {})
+        ty, tm = map(int, a.to.split('-'))
+        last = '%d-%02d' % ((ty + 1, 1) if tm == 12 else (ty, tm + 1))
+        urls = sorted({u for mo, u in rec.items() if a.frm <= mo <= last})
+    else:
+        urls = list_workbooks(first_year=dt.date.today().year - 1) if a.recent else list_workbooks()
     if a.recent:
         cutoff = (dt.date.today() - dt.timedelta(days=a.recent)).strftime('%Y/%m')
         urls = [u for u in urls if u.split('uploads/')[1][:7] >= cutoff]
@@ -403,19 +420,25 @@ def main():
     if not by_month:  # 26/11/2026: không tải/đọc được workbook nào thì giữ nguyên file cũ, không ghi đè rỗng
         print('NSO: no workbook parsed; keeping', OUT, file=sys.stderr)
         sys.exit(1)
-    old = json.loads(OUT.read_text()) if a.recent and OUT.exists() else {'series': {}, 'files': {}}
+    old = json.loads(OUT.read_text(encoding='utf-8')) if (a.recent or only) and OUT.exists() else {'series': {}, 'files': {}}
     series, src, rank = {k: dict(v) for k, v in old['series'].items()}, dict(old.get('files', {})), {}
+    stored = {(k, mo) for k, v in series.items() for mo in v}
     for (y, m) in sorted(by_month):
         u, vals = by_month[(y, m)]
         cur, prev, ly = f'{y}-{m:02d}', '%d-%02d' % ym_prev(y, m), f'{y - 1}-{m:02d}'
         for key, v in vals.items():
+            if only and key not in only:
+                continue
             s = series.setdefault(key, {})
             for slot, month, pr in (('cur', cur, 0), ('prev', prev, 1), ('ly', ly, 2)):
+                if only and (not a.frm <= month <= a.to or (key, month) in stored):  # nạp lùi: chỉ thêm tháng còn trống
+                    continue
                 if v.get(slot) is not None:
                     s[month] = round(v[slot], 4)
                     rank[(key, month)] = (y, m, pr)
-        src[cur] = u
-    for idx, yoy in (('cpi_health', 'cpi_health_yoy'), ('cpi_housing_index', 'cpi_housing_yoy')):
+        if not only:
+            src[cur] = u
+    for idx, yoy in (() if only else (('cpi_health', 'cpi_health_yoy'), ('cpi_housing_index', 'cpi_housing_yoy'))):
         s, g = series.get(idx, {}), series.get(yoy, {})
         for mth in sorted(set(g) | set(s), reverse=True):  # idx[m-12] = idx[m] / (1 + yoy[m] / 100)
             y, m = map(int, mth.split('-'))
@@ -426,7 +449,7 @@ def main():
     OUT.write_text(json.dumps({'source': 'Cục Thống kê (NSO) · biểu số liệu kinh tế – xã hội hằng tháng',
                                'url': 'https://www.nso.gov.vn/', 'files': src,
                                'series': {k: dict(sorted(v.items())) for k, v in sorted(series.items())}},
-                              ensure_ascii=False, indent=0) + '\n')
+                              ensure_ascii=False, indent=0) + '\n', encoding='utf-8', newline='\n')
     print(len(by_month), 'months', min(by_month), max(by_month), {k: len(v) for k, v in series.items()})
 
 

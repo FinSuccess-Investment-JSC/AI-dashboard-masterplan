@@ -1315,5 +1315,82 @@
   "quote": "Tổng sản lượng          Tấn      267.369     278.843       104,3       98,5",
   "status": "match",
   "note": ""
+ },
+ {
+  "block": "port-wci",
+  "claim": "Drewry WCI tuần 27/08/2026 (composite + 4 tuyến Shanghai)",
+  "value": "4.473 USD/FEU",
+  "url": "https://www.hellenicshippingnews.com/?p=1145915",
+  "opened_at": "2026-12-09",
+  "quote": "decreased 1% to $4,473 per 40ft container; from Shanghai to Rotterdam decreasing 3% to $4,287 per 40ft container; rates from Shanghai to Genoa falling 2% to $4,866 per 40ft container; from Shanghai to Los Angeles remained stable at $6,818 per 40ft container; Spot rates from Shanghai to New York decreased 2% to $9,333 per 40ft container",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản đăng lại thông cáo Drewry trên Hellenic Shipping News ngày 2026-08-29, 'Our detailed assessment for Thursday, 2026-08-27'; trang Drewry gốc chỉ hiện kỳ mới nhất. Chép các mệnh đề có số liệu."
+ },
+ {
+  "block": "port-wci",
+  "claim": "Drewry WCI tuần 03/09/2026 (composite + 4 tuyến Shanghai)",
+  "value": "4.465 USD/FEU",
+  "url": "https://www.hellenicshippingnews.com/?p=1146838",
+  "opened_at": "2026-12-09",
+  "quote": "remained stable at $4,465 per 40ft container; from Shanghai to Rotterdam decreasing 5% to $4,092 per 40ft container; rates from Shanghai to Genoa falling 10% to $4,368 per 40ft container; Spot rates from Shanghai to Los Angeles pushed up 5% to $7,185 per 40ft container; those from Shanghai to New York increased 3% to $9,587 per 40ft container",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản đăng lại thông cáo Drewry trên Hellenic Shipping News ngày 2026-09-05, 'Our detailed assessment for Thursday, 2026-09-03'; trang Drewry gốc chỉ hiện kỳ mới nhất. Chép các mệnh đề có số liệu."
+ },
+ {
+  "block": "port-wci",
+  "claim": "Drewry WCI tuần 10/09/2026 (composite + 4 tuyến Shanghai)",
+  "value": "4.476 USD/FEU",
+  "url": "https://www.hellenicshippingnews.com/?p=1147742",
+  "opened_at": "2026-12-09",
+  "quote": "remained stable at $4,476 per 40ft container for the second consecutive week.; they decreased 2% to $3,997 per 40ft container from Shanghai to Rotterdam.; rates from Shanghai to Genoa fell 3% to $4,216 per 40ft container; rates from Shanghai to Los Angeles rose 2% to $7,352 per 40ft container; those from Shanghai to New York edged up 1% to $9,726 per 40ft container",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản đăng lại thông cáo Drewry trên Hellenic Shipping News ngày 2026-09-12, 'Our detailed assessment for Thursday, 2026-09-10'; trang Drewry gốc chỉ hiện kỳ mới nhất. Chép các mệnh đề có số liệu."
+ },
+ {
+  "block": "port-wci",
+  "claim": "Drewry WCI tuần 17/09/2026 (composite + 4 tuyến Shanghai)",
+  "value": "4.500 USD/FEU",
+  "url": "https://www.hellenicshippingnews.com/?p=1148703",
+  "opened_at": "2026-12-09",
+  "quote": "increased 1% to $4,500 per 40ft container; slid 9% to $3,626 per 40ft container from Shanghai to Rotterdam; rates from Shanghai to Genoa fell 5% to $4,016 per 40ft container; rates from Shanghai to Los Angeles increased 5% to $7,712 per 40ft container; those from Shanghai to New York rose 7% to $10,394 per 40ft container",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản đăng lại thông cáo Drewry trên Hellenic Shipping News ngày 2026-09-19, 'Our detailed assessment for Thursday, 2026-09-17'; trang Drewry gốc chỉ hiện kỳ mới nhất. Chép các mệnh đề có số liệu."
+ },
+ {
+  "block": "port-wci",
+  "claim": "Drewry WCI tuần 24/09/2026 (composite + 4 tuyến Shanghai)",
+  "value": "4.468 USD/FEU",
+  "url": "https://www.hellenicshippingnews.com/?p=1149579",
+  "opened_at": "2026-12-09",
+  "quote": "decreased 1% to $4,468 per 40ft container; 4% to $3,485 per 40ft container from Shanghai to Rotterdam; rates fell 5% to $3,835 per 40ft container from Shanghai to Genoa; rates from Shanghai to Los Angeles increased 2% to $7,838 per 40ft container; those from Shanghai to New York remained stable at $10,373 per 40ft container",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản đăng lại thông cáo Drewry trên Hellenic Shipping News ngày 2026-09-26, 'Our detailed assessment for Thursday, 2026-09-24'; trang Drewry gốc chỉ hiện kỳ mới nhất. Chép các mệnh đề có số liệu."
+ },
+ {
+  "block": "port-wci",
+  "claim": "Drewry WCI tuần 01/10/2026 (composite + 4 tuyến Shanghai)",
+  "value": "4.434 USD/FEU",
+  "url": "https://www.hellenicshippingnews.com/?p=1150421",
+  "opened_at": "2026-12-09",
+  "quote": "fell 1% to $4,434 per 40ft container; from Shanghai to Rotterdam decreased 2% to $3,399 per 40ft container; rates from Shanghai to Genoa fell 3% to $3,702 per 40ft container; those from Shanghai to Los Angeles remained stable at $7,835 per 40ft container; rates from Shanghai to New York rose 1% to $10,428 per 40ft container",
+  "status": "match",
+  "correct_value": "",
+  "note": "Bản đăng lại thông cáo Drewry trên Hellenic Shipping News ngày 2026-10-03, 'Our detailed assessment for Thursday, 2026-10-01'; trang Drewry gốc chỉ hiện kỳ mới nhất. Chép các mệnh đề có số liệu."
+ },
+ {
+  "block": "port-corridors-hcm",
+  "claim": "Tân Cảng Cát Lái 2024: sản lượng container (TEU), VPA",
+  "value": "5.811.691",
+  "url": "https://www.vpa.org.vn/wp-content/uploads/2025/08/vpa-2024-tong-hop-san-luong.xlsx",
+  "opened_at": "2026-12-09",
+  "quote": "VPA - TỔNG HỢP SẢN LƯỢNG THÔNG QUA CẢNG BIỂN NĂM 2024 | dòng 6 'Tân Cảng Cát Lái' | Tàu 4025 | TTQ 87175365 | Nhập 49067040 | Xuất 38108325 | cột Container TEUs: 5811691",
+  "status": "match",
+  "correct_value": "",
+  "note": "Ô I49 file xlsx trên vpa.org.vn/statistics-2024/. Số 2025 (6.005.844 theo hoatieulogistics.vn trích VPA T12) CHƯA có file gốc VPA nên không nhập."
  }
 ]

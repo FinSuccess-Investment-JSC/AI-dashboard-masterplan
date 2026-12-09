@@ -11,6 +11,7 @@ updated on request). A failed ticker keeps its last good values, flagged `last_g
     python3 scripts/update_valuation.py            # all tickers in the comparison universe
     python3 scripts/update_valuation.py PLX QNS
     python3 scripts/update_valuation.py --median-only      # chỉ tính lại trung vị 5 năm, giữ nguyên giá/P/E hiện tại
+    python3 scripts/update_valuation.py --backfill 2026-11-23 2026-12-02 [PLX QNS]   # chỉ điền phiên còn trống trong khoảng, không ghi đè hàng đã lưu
 
 Trung vị 5 năm (`median5`): trung vị P/E và P/B theo ngày của VNDirect (`v4/ratios`, itemCode 51006/51012) trong
 5 năm gần nhất; bỏ ngày P/E hoặc P/B ≤ 0 (lỗ, vốn âm). Mã niêm yết chưa đủ 5 năm dùng phần có, ghi `from`.
@@ -43,6 +44,8 @@ MAX_MOVE = 0.15      # widest daily price limit (UPCoM); a larger jump means a c
 HISTORY = 400
 RATIO_HISTORY = 'https://api-finfo.vndirect.com.vn/v4/ratios?q=code:{t}~itemCode:51006,51012~reportDate:gte:{since}&sort=reportDate:asc&size=3000&fields=itemCode,value,reportDate'
 MEDIAN_YEARS = 5
+PRICE_RANGE = 'https://api-finfo.vndirect.com.vn/v4/stock_prices?sort=date&q=code:{t}~date:gte:{a}~date:lte:{b}&size=200'
+RATIO_RANGE = 'https://api-finfo.vndirect.com.vn/v4/ratios?q=code:{t}~itemCode:51003,51006,51012~reportDate:gte:{a}~reportDate:lte:{b}&sort=reportDate:asc&size=1000&fields=itemCode,value,reportDate'
 
 
 def _context() -> ssl.SSLContext:
@@ -112,6 +115,23 @@ def median5(symbol: str, now: dt.datetime, fetch=fetch_json) -> dict:
             'from': dates[0], 'to': dates[-1], 'n_pe': len(pe), 'n_pb': len(pb)}
 
 
+def backfill_rows(symbol: str, start: str, end: str, have: set, now: dt.datetime, fetch=fetch_json) -> list:
+    """Hàng [ngày, đóng cửa, P/E, P/B, vốn hóa] cho phiên trong [start, end] chưa có trong `have`.
+    Chỉ nhận phiên có đủ giá đóng cửa đã chốt và cả 3 chỉ tiêu VNDirect cùng ngày; thiếu thì bỏ qua (không nội suy)."""
+    prices = {r['date']: r for r in fetch(PRICE_RANGE.format(t=symbol, a=start, b=end)).get('data', []) if r.get('close') and closed(r, now)}
+    ratios: dict = {}
+    for r in fetch(RATIO_RANGE.format(t=symbol, a=start, b=end)).get('data', []):
+        ratios.setdefault(r['reportDate'], {})[r['itemCode']] = r.get('value')
+    out = []
+    for d in sorted(prices):
+        rt = ratios.get(d)
+        if d in have or not rt or not {'51003', '51006', '51012'} <= set(rt) or rt['51003'] is None:
+            continue
+        pe, pb = rt['51006'], rt['51012']
+        out.append([d, prices[d]['close'], round(pe, 2) if pe is not None else None, round(pb, 2) if pb is not None else None, round(rt['51003'] / 1e9, 1)])
+    return out
+
+
 def atomic(path: Path, text: str) -> None:
     fd, tmp = tempfile.mkstemp(prefix=f'.{path.name}.', dir=path.parent)
     try:
@@ -123,10 +143,38 @@ def atomic(path: Path, text: str) -> None:
             os.unlink(tmp)
 
 
+def backfill_main(start: str, end: str, symbols: list) -> int:
+    """Điền phiên còn trống trong khoảng; không đổi `companies`, hàng đã có, trạng thái hay checked_at."""
+    dt.date.fromisoformat(start), dt.date.fromisoformat(end)
+    old = json.loads(OUT_JSON.read_text(encoding='utf-8'))
+    history, now, added, errors = {k: list(v) for k, v in old.get('history', {}).items()}, dt.datetime.now(VN), {}, {}
+    for symbol in symbols or list(history):
+        have = {r[0] for r in history.get(symbol, [])}
+        try:
+            rows = backfill_rows(symbol, start, end, have, now)
+        except Exception as exc:
+            errors[symbol] = str(exc)[:200]
+            continue
+        if rows:
+            merged = {r[0]: r for r in history.get(symbol, [])}
+            merged.update({r[0]: r for r in rows})
+            history[symbol] = [merged[d] for d in sorted(merged)][-HISTORY:]
+            added[symbol] = [r[0] for r in rows]
+    if added:
+        old['history'] = history
+        atomic(OUT_JSON, json.dumps(old, ensure_ascii=False, indent=1))
+        atomic(OUT_JS, PREFIX + json.dumps(old, ensure_ascii=False, separators=(',', ':')) + ';\n')
+    print(json.dumps({'added': added, 'errors': errors}, ensure_ascii=False))
+    return 0
+
+
 def main(argv=None) -> int:
     args = list(argv if argv is not None else sys.argv[1:])
     median_only = '--median-only' in args
     args = [a for a in args if a != '--median-only']
+    if '--backfill' in args:
+        i = args.index('--backfill')
+        return backfill_main(args[i + 1], args[i + 2], args[:i] + args[i + 3:])
     symbols = args or [s for group in UNIVERSE.values() for s, _, _ in group]
     if not args:  # 27/11/2026: thêm mọi mã trong dữ liệu BCTC các ngành (data/*-financials.json) cho sub-tab Định giá
         for f in sorted((ROOT / 'data').glob('*-financials.json')):

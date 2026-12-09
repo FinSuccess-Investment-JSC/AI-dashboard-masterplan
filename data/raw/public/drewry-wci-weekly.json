@@ -7,6 +7,48 @@
 "2026-08-20": {
 "composite": 4526
 },
+"2026-08-27": {
+"composite": 4473,
+"rotterdam": 4287,
+"genoa": 4866,
+"los_angeles": 6818,
+"new_york": 9333
+},
+"2026-09-03": {
+"composite": 4465,
+"rotterdam": 4092,
+"genoa": 4368,
+"los_angeles": 7185,
+"new_york": 9587
+},
+"2026-09-10": {
+"composite": 4476,
+"rotterdam": 3997,
+"genoa": 4216,
+"los_angeles": 7352,
+"new_york": 9726
+},
+"2026-09-17": {
+"composite": 4500,
+"rotterdam": 3626,
+"genoa": 4016,
+"los_angeles": 7712,
+"new_york": 10394
+},
+"2026-09-24": {
+"composite": 4468,
+"rotterdam": 3485,
+"genoa": 3835,
+"los_angeles": 7838,
+"new_york": 10373
+},
+"2026-10-01": {
+"composite": 4434,
+"rotterdam": 3399,
+"genoa": 3702,
+"los_angeles": 7835,
+"new_york": 10428
+},
 "2026-10-08": {
 "composite": 4351,
 "new_york": 10220,
@@ -72,6 +114,60 @@
 }
 },
 "quotes": {
+"2026-08-27": {
+"composite": "decreased 1% to $4,473 per 40ft container",
+"rotterdam": "from Shanghai to Rotterdam decreasing 3% to $4,287 per 40ft container",
+"genoa": "rates from Shanghai to Genoa falling 2% to $4,866 per 40ft container",
+"los_angeles": "from Shanghai to Los Angeles remained stable at $6,818 per 40ft container",
+"new_york": "Spot rates from Shanghai to New York decreased 2% to $9,333 per 40ft container",
+"source_url": "https://www.hellenicshippingnews.com/?p=1145915",
+"published": "2026-08-29"
+},
+"2026-09-03": {
+"composite": "remained stable at $4,465 per 40ft container",
+"rotterdam": "from Shanghai to Rotterdam decreasing 5% to $4,092 per 40ft container",
+"genoa": "rates from Shanghai to Genoa falling 10% to $4,368 per 40ft container",
+"los_angeles": "Spot rates from Shanghai to Los Angeles pushed up 5% to $7,185 per 40ft container",
+"new_york": "those from Shanghai to New York increased 3% to $9,587 per 40ft container",
+"source_url": "https://www.hellenicshippingnews.com/?p=1146838",
+"published": "2026-09-05"
+},
+"2026-09-10": {
+"composite": "remained stable at $4,476 per 40ft container for the second consecutive week.",
+"rotterdam": "they decreased 2% to $3,997 per 40ft container from Shanghai to Rotterdam.",
+"genoa": "rates from Shanghai to Genoa fell 3% to $4,216 per 40ft container",
+"los_angeles": "rates from Shanghai to Los Angeles rose 2% to $7,352 per 40ft container",
+"new_york": "those from Shanghai to New York edged up 1% to $9,726 per 40ft container",
+"source_url": "https://www.hellenicshippingnews.com/?p=1147742",
+"published": "2026-09-12"
+},
+"2026-09-17": {
+"composite": "increased 1% to $4,500 per 40ft container",
+"rotterdam": "slid 9% to $3,626 per 40ft container from Shanghai to Rotterdam",
+"genoa": "rates from Shanghai to Genoa fell 5% to $4,016 per 40ft container",
+"los_angeles": "rates from Shanghai to Los Angeles increased 5% to $7,712 per 40ft container",
+"new_york": "those from Shanghai to New York rose 7% to $10,394 per 40ft container",
+"source_url": "https://www.hellenicshippingnews.com/?p=1148703",
+"published": "2026-09-19"
+},
+"2026-09-24": {
+"composite": "decreased 1% to $4,468 per 40ft container",
+"rotterdam": "4% to $3,485 per 40ft container from Shanghai to Rotterdam",
+"genoa": "rates fell 5% to $3,835 per 40ft container from Shanghai to Genoa",
+"los_angeles": "rates from Shanghai to Los Angeles increased 2% to $7,838 per 40ft container",
+"new_york": "those from Shanghai to New York remained stable at $10,373 per 40ft container",
+"source_url": "https://www.hellenicshippingnews.com/?p=1149579",
+"published": "2026-09-26"
+},
+"2026-10-01": {
+"composite": "fell 1% to $4,434 per 40ft container",
+"rotterdam": "from Shanghai to Rotterdam decreased 2% to $3,399 per 40ft container",
+"genoa": "rates from Shanghai to Genoa fell 3% to $3,702 per 40ft container",
+"los_angeles": "those from Shanghai to Los Angeles remained stable at $7,835 per 40ft container",
+"new_york": "rates from Shanghai to New York rose 1% to $10,428 per 40ft container",
+"source_url": "https://www.hellenicshippingnews.com/?p=1150421",
+"published": "2026-10-03"
+},
 "2026-10-15": {
 "composite": "World Container Index (WCI), the benchmark widely referenced by procurement teams, rose 3% to $4,485",
 "rotterdam": "Shanghai to Rotterdam increased 6% to $3,522 per 40ft",

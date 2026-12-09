@@ -2308,5 +2308,49 @@
   "status": "match",
   "correct_value": "",
   "note": "BCTC 2025 TM 1.5, PDF tr.14 (bản scan; chép từ ảnh)"
+ },
+ {
+  "block": "demand-my_production",
+  "claim": "Sản lượng cao su tự nhiên Malaysia 2025-10 (DOSM)",
+  "value": "29.673",
+  "url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-october-2025",
+  "opened_at": "2026-12-09",
+  "quote": "Natural Rubber (NR) production increased by 11.4 per cent in October 2025 (29,673 tonnes)",
+  "status": "match",
+  "correct_value": "",
+  "note": "đơn vị tấn; bản đầu; thông cáo 11/12/2025"
+ },
+ {
+  "block": "demand-my_production",
+  "claim": "Sản lượng cao su tự nhiên Malaysia 2025-11 (DOSM)",
+  "value": "20.891",
+  "url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-november-2025",
+  "opened_at": "2026-12-09",
+  "quote": "Natural Rubber (NR) production decreased by 29.6 per cent in November 2025 (20,891 tonnes)",
+  "status": "match",
+  "correct_value": "",
+  "note": "đơn vị tấn; bản đầu; thông cáo 13/01/2026"
+ },
+ {
+  "block": "demand-my_production",
+  "claim": "Sản lượng cao su tự nhiên Malaysia 2025-12 (DOSM)",
+  "value": "28.684",
+  "url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-december-2025",
+  "opened_at": "2026-12-09",
+  "quote": "Natural Rubber (NR) production increased by 37.3 per cent in December 2025 (28,684 tonnes)",
+  "status": "match",
+  "correct_value": "",
+  "note": "đơn vị tấn; bản đầu; thông cáo 12/02/2026"
+ },
+ {
+  "block": "demand-my_production",
+  "claim": "Sản lượng cao su tự nhiên Malaysia 2026-01 (DOSM)",
+  "value": "28.579",
+  "url": "https://www.dosm.gov.my/portal-main/release-content/monthly-rubber-statistics-jan-2026",
+  "opened_at": "2026-12-09",
+  "quote": "Natural Rubber (NR) production decreased by 0.4 per cent in January 2026 (28,579 tonnes)",
+  "status": "match",
+  "correct_value": "",
+  "note": "đơn vị tấn; bản đầu; thông cáo 12/03/2026"
  }
 ]

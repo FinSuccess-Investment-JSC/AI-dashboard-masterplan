@@ -3339,5 +3339,25 @@
   "quote": "Ngày 16/10/2026, Hợp đồng đóng mới 02 tàu container sức chở 1.900 TEU giữa Công ty Cổ phần Vận tải và Xếp dỡ Hải An và Tập đoàn Đóng tàu Nhà nước Trung Quốc (China State Shipbuilding Corporation – CSSC) đã được Hội đồng quản trị hai bên thông qua. [...] với tổng mức đầu tư tối đa 70 triệu USD.",
   "status": "match",
   "note": "Ký 2026 nhưng giao trước 31/10/2029 và 30/11/2029. Trong 2026 còn ký 2 tàu 7.100 TEU (3/2026, 184 triệu USD theo VNDIRECT)."
+ },
+ {
+  "block": "vt-61",
+  "claim": "Baltic TCE 09/10/2026 (Affinity Tanker Weekly)",
+  "value": "TD3C 1,412,243; TD15 762,720; TD22 634,974; TD20 570,375; TD7 525,034; TD19 368,066; TD25 308,695; TC20 283,128; TC1 270,681; TC8 184,976; TC5 193,738; TC14 31,560; TC17 113,399; TC7 68,233; TC2 12,700 $/day",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/10/Affinity-Tanker-Weekly-09.10.2026-HSN.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "TD3C ME Gulf / China 270,000 1,412,243 ... TD15 WAF / China 260,000 762,720 ... TD22 USG / China 270,000 634,974 ... TD20 WAF / Cont 130,000 570,375 ... TD7 UKC / UKC 80,000 525,034 ... TD19 Med / Med 80,000 368,066 ... TD25 USG / Cont 70,000 308,695 ... TC20 ME Gulf / UKC 90,000 283,128 ... TC1 ME Gulf / Japan 75,000 270,681 ... TC8 ME Gulf / UKC 65,000 184,976 ... TC5 ME Gulf / Japan 55,000 193,738 ... TC14 USG / UKC 38,000 31,560 ... TC17 ME Gulf / EAFR 35,000 113,399 ... TC7 Sing. / ECA 30,000 68,233 ... TC2 Cont / USAC 37,000 12,700",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 09 OCT 2026 (trang bìa ghi '09 OCTOBER 2026'), pdftotext -layout; bổ sung tuần bị thiếu. TD34/TC15 không có trong Affinity."
+ },
+ {
+  "block": "vt-61",
+  "claim": "Baltic TCE 16/10/2026 (Affinity Tanker Weekly)",
+  "value": "TD3C 1,387,683; TD15 711,081; TD22 551,352; TD20 511,221; TD7 474,585; TD19 329,935; TD25 198,525; TC20 333,985; TC1 284,616; TC8 243,945; TC5 202,500; TC14 52,836; TC17 113,357; TC7 70,656; TC2 11,053 $/day",
+  "url": "https://www.hellenicshippingnews.com/wp-content/uploads/2026/10/Affinity-Tanker-Weekly-16.10.2026-HSN.pdf",
+  "opened_at": "2026-12-09",
+  "quote": "TD3C ME Gulf / China 270,000 1,387,683 ... TD15 WAF / China 260,000 711,081 ... TD22 USG / China 270,000 551,352 ... TD20 WAF / Cont 130,000 511,221 ... TD7 UKC / UKC 80,000 474,585 ... TD19 Med / Med 80,000 329,935 ... TD25 USG / Cont 70,000 198,525 ... TC20 ME Gulf / UKC 90,000 333,985 ... TC1 ME Gulf / Japan 75,000 284,616 ... TC8 ME Gulf / UKC 65,000 243,945 ... TC5 ME Gulf / Japan 55,000 202,500 ... TC14 USG / UKC 38,000 52,836 ... TC17 ME Gulf / EAFR 35,000 113,357 ... TC7 Sing. / ECA 30,000 70,656 ... TC2 Cont / USAC 37,000 11,053",
+  "status": "match",
+  "note": "Affinity Tanker Weekly 16 OCT 2026 (trang bìa ghi '16 OCTOBER 2026'), pdftotext -layout; bổ sung tuần bị thiếu. TD34/TC15 không có trong Affinity."
  }
 ]
