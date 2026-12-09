@@ -1,10 +1,10 @@
 {
- "checked_at": "2026-12-05",
- "digest": "640f0f805957e0e8",
+ "checked_at": "2026-12-09",
+ "digest": "991f9ebecf8b29af",
  "series": {
   "ore_dce": {
    "last_obs": "2026-12-04",
-   "age_days": 1,
+   "age_days": 5,
    "stale": false,
    "n_obs": 1667,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -56,7 +56,7 @@
   },
   "ore_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 1,
+   "age_days": 5,
    "stale": false,
    "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -75,7 +75,7 @@
   },
   "coal_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 1,
+   "age_days": 5,
    "stale": false,
    "n_obs": 1784,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -90,7 +90,7 @@
   },
   "scrap_lme": {
    "last_obs": "2026-12-04",
-   "age_days": 1,
+   "age_days": 5,
    "stale": false,
    "n_obs": 1741,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -130,7 +130,7 @@
   },
   "rebar_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 1,
+   "age_days": 5,
    "stale": false,
    "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
@@ -139,10 +139,10 @@
    "gaps_gt10d": []
   },
   "rb_shfe": {
-   "last_obs": "2026-12-04",
+   "last_obs": "2026-12-08",
    "age_days": 1,
    "stale": false,
-   "n_obs": 1678,
+   "n_obs": 1680,
    "source": "Shanghai Futures Exchange (SHFE), file dữ liệu ngày công khai",
    "benchmark": "SHFE Steel Rebar Futures (RB), hợp đồng chính = open interest lớn nhất trong ngày",
    "jumps_gt12pct": [],

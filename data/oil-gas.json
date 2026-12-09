@@ -1,13 +1,13 @@
 {
  "schema": 1,
- "built": "2026-12-08T08:15:11Z",
+ "built": "2026-12-09T06:51:18Z",
  "wb": {
   "source": "World Bank Commodity Price Data (The Pink Sheet), monthly",
   "source_url": "https://www.worldbank.org/en/research/commodity-markets",
   "file": "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx",
   "updated": "Updated on December 02, 2026",
   "how": "tải trực tiếp",
-  "retrieved_at": "2026-12-08T08:15:13Z",
+  "retrieved_at": "2026-12-09T06:51:19Z",
   "update": "Tháng: World Bank cập nhật đầu mỗi tháng; chạy lại script.",
   "note": "LNG Japan là giá LNG nhập khẩu bình quân của Nhật (World Bank), không phải JKM. Natural gas, Europe là giá TTF.",
   "series": {

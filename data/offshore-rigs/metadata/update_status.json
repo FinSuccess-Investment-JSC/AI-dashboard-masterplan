@@ -1,8 +1,8 @@
 {
  "sources": {
   "westwood_monthly": {
-   "last_checked": "2026-12-08T05:03:15Z",
-   "last_checked_date": "2026-12-08",
+   "last_checked": "2026-12-09T06:31:58Z",
+   "last_checked_date": "2026-12-09",
    "ok": true,
    "detail": {
     "pages": {
@@ -10,51 +10,15 @@
       "kind": "monthly",
       "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard",
       "http_status": 200,
-      "checked_at": "2026-12-08T05:02:53Z",
+      "checked_at": "2026-12-09T06:31:58Z",
       "ok": true,
       "items": 11,
-      "changed": true
-     },
-     "offshore-energy-data-dashboard-2022": {
-      "kind": "monthly",
-      "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2022",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:02:56Z",
-      "ok": true,
-      "items": 2,
-      "changed": true
-     },
-     "offshore-energy-data-dashboard-2023": {
-      "kind": "monthly",
-      "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2023",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:02:57Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
-     },
-     "offshore-energy-data-dashboard-2024": {
-      "kind": "monthly",
-      "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2024",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:02:59Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
-     },
-     "offshore-energy-data-dashboard-2025": {
-      "kind": "monthly",
-      "url": "https://www.westwoodenergy.com/news/infographics/offshore-energy-data-dashboard-2025",
-      "http_status": 200,
-      "checked_at": "2026-12-08T05:03:01Z",
-      "ok": true,
-      "items": 12,
-      "changed": true
+      "changed": false
      }
     },
-    "full": true
+    "full": false
    },
-   "last_success": "2026-12-08T05:03:15Z"
+   "last_success": "2026-12-09T06:31:58Z"
   },
   "westwood_weekly": {
    "last_checked": "2026-12-08T05:03:15Z",
@@ -146,8 +110,8 @@
    }
   },
   "baker_hughes_intl": {
-   "last_checked": "2026-12-08T05:03:16Z",
-   "last_checked_date": "2026-12-08",
+   "last_checked": "2026-12-09T06:31:59Z",
+   "last_checked_date": "2026-12-09",
    "ok": false,
    "detail": {
     "provider": "Baker Hughes (International Rig Count)",
@@ -157,7 +121,7 @@
       "ok": false,
       "blocked": true,
       "error": "HTTP 403",
-      "checked_at": "2026-12-08T05:03:16Z",
+      "checked_at": "2026-12-09T06:31:59Z",
       "bytes": 0
      },
      "https://bakerhughesrigcount.gcs-web.com/intl-rig-count": {
@@ -165,7 +129,7 @@
       "ok": false,
       "blocked": true,
       "error": "HTTP 403",
-      "checked_at": "2026-12-08T05:03:16Z",
+      "checked_at": "2026-12-09T06:31:59Z",
       "bytes": 0
      }
     },
@@ -174,7 +138,7 @@
    }
   }
  },
- "last_run": "2026-12-08T05:03:35Z",
+ "last_run": "2026-12-09T06:31:59Z",
  "observations": 3578,
  "new_reported": 0,
  "revised": 0,
@@ -185,6 +149,8 @@
   "warnings": 2
  },
  "review_queue": 7,
- "last_successful_update": "2026-12-08T05:03:35Z",
- "changed_files": []
+ "last_successful_update": "2026-12-09T06:31:59Z",
+ "changed_files": [
+  "data/offshore-rigs.js"
+ ]
 }
