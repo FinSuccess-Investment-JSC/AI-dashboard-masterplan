@@ -107,6 +107,10 @@ def evn_report_monthly(path: Path):
         return {}
     recs = [x for x in json.loads(path.read_text(encoding='utf-8'))
             if not x.get('missing') and x.get('value_mkwh') is not None and x.get('basis') in ('month', 'ytd')]
+    # Chặn sai đơn vị (09/12/2026: lô 2022 từng ghi tỷ kWh vào cột triệu kWh): nguồn chính một tháng luôn > 50 triệu kWh.
+    bad = [x for x in recs if x['source_key'] in ('total', 'hydro', 'coal', 'gas') and x['value_mkwh'] < 50]
+    if bad:
+        raise SystemExit(f"evn-monthly: {len(bad)} số nghi sai đơn vị (<50 triệu kWh), ví dụ {bad[0]['period']} {bad[0]['source_key']} {bad[0]['value_mkwh']}")
     for x in recs:
         # PDF "Thông tin thị trường điện" ghi ngày lùi: lấy cuối tháng của thư mục tải lên làm ngày biết (bảo thủ)
         kn = x.get('published')
