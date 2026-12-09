@@ -40,7 +40,7 @@ const HOME = {market: 'contractor', civil: 'contractor', infra: 'contractor', po
 const GROUP_HOME = {civil: 'contractor', infra: 'contractor', materials: 'materials', bot: 'publicbot'};
 const CFG = {
   contractor: {name: 'Xây dựng', full: 'xây dựng', groups: ['civil', 'infra'], brief: ['gdp', 'cred', 'disb', 'basket'], models: [0, 1],
-    mt2: [['market', 'Toàn thị trường'], ['civil', 'Dân dụng & nhà xưởng'], ['infra', 'Thi công hạ tầng'], ['bot', 'Đầu tư & khai thác BOT'], ['policy', 'Chính sách']], policyGroups: ['capital', 'bidding'],
+    mt2: [['market', 'Toàn thị trường'], ['civil', 'Dân dụng & nhà xưởng'], ['infra', 'Thi công hạ tầng'], ['bot', 'Đầu tư & khai thác BOT'], ['policy', 'Chính sách'], ['bids', 'Trúng thầu']], policyGroups: ['capital', 'bidding'],
     topics: ['contractor-cash', 'rail-airport'], seg: ['Dân dụng & nhà xưởng', 'Thi công hạ tầng'],
     ov: 'Nhà thầu dân dụng, nhà xưởng (CTD, HBC) và nhà thầu hạ tầng (VCG, FCN, DPG, C4G, LCG). Vật liệu ở dashboard <a href="../Vat-lieu-xay-dung/">VLXD</a>, thép ở <a href="../Thep/">Thép</a>.'},
   materials: {name: 'Vật liệu xây dựng', full: 'vật liệu xây dựng', groups: ['materials'], brief: ['cem', 'coal', 'asph', 'stone'], models: [3],
@@ -451,6 +451,7 @@ const GOALS = {
   civil: 'CTD, HBC: giá vật liệu → doanh thu và biên gộp → tiền thu từ chủ đầu tư.',
   infra: 'VCG, FCN, DPG, C4G, LCG: vốn đầu tư công và giá vật liệu → biên gộp → tiền thu từ chủ đầu tư.',
   policy: 'Vốn đầu tư công, đấu thầu và giá hợp đồng tác động thế nào tới doanh thu, biên gộp của nhà thầu và vật liệu.',
+  bids: 'Nhà thầu hạ tầng trúng những gói nào, giá trị bao nhiêu, của chủ đầu tư nào — mẫu thu thập từ công bố thông tin, BCTN, báo chí.',
   industry: 'Bốn nhóm vật liệu cùng lúc: chuỗi số so cùng kỳ, doanh thu và biên gộp theo nhóm.',
   cement: 'HT1, BCC: giá than → sản lượng → tiêu thụ nội địa, xuất khẩu → biên gộp.',
   stone: 'VLB, KSB, DHA: công suất mỏ → giá đá → biên gộp.',
@@ -588,6 +589,20 @@ function glassPane(p) {
     panel('glass-s', '5.2', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', [take('xd-25'), gap('chưa có giá bán kính, gạch theo kỳ.')], 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
     panel('glass-e', '5.3', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.'), gap('báo cáo bộ phận theo quý của VGC chưa có trong dữ liệu.')]));
+}
+// Trúng thầu (sub-tab thêm sau Chính sách, 09/12/2026 người dùng chốt; không đổi số/thứ tự các sub-tab có sẵn): kết quả trúng thầu
+// của mã ngành Xây dựng từ Finsuccess Data Center (data/procurement/, chỉ ngành "Xay-dung"). Dựng bằng FSProcurementView dùng chung
+// (Dau-thau/app/procurement.js) ở lần đầu mở sub-tab: dữ liệu chỉ tải lúc đó, mọi chart đọc cùng một dataset_version.
+// Link nguồn trong khối này bấm được (ngoại lệ §59, xem source-label.js, [data-fs-keep-links]).
+let bidsHost = null;
+function bidsPane(p) { bidsHost = el('div', 'xd-bids'); p.append(bidsHost); }
+function bidsShow() {
+  if (!bidsHost) return;
+  if (!window.FSProcurementView) { if (!bidsHost.firstChild) bidsHost.append(gap('không tải được trình hiển thị dữ liệu đấu thầu.')); return; }
+  FSProcurementView.mount(bidsHost, {sector: 'Xay-dung', base: '../data/procurement/'}).then(P => {
+    const as = P && P.asOf && P.asOf(), t = bidsHost.closest('.pp-pane')?.querySelector('.pp-asof');
+    if (as && t) t.textContent = 'Dữ liệu mới nhất: ' + dmy(as);
+  });
 }
 // Chính sách (sub-tab cuối): 03/12/2026 theo khuôn Điện. Khối #xd-policy (app/xd-policy.js vẽ từ data/xd-policy.js, nguồn data/construction/policy.json)
 // được dời vào đây; 3 nhóm × 6 module, mỗi module một chart. Bảng văn bản cũ (xd-50) đã gỡ; văn bản vẫn ở data/construction/hub.json.
@@ -791,8 +806,9 @@ function build() {
   T14.onShow = k => { if (k === 'fin' && !finBuilt && !p14.hidden) { finBuilt = true; try { if (window.XdFinance) XdFinance.build(T14.P.fin); else T14.P.fin.append(gap('không tải được dữ liệu tài chính ngành.')); } catch (e) { LOG('fin:' + e.message); console.error(e); } setTimeout(() => dispatchEvent(new Event('pv:toc')), 120); } };
   new MutationObserver(() => { if (!p14.hidden) { T14.onShow(T14.cur); refit(T14.P[T14.cur]); } }).observe(p14, {attributes: true, attributeFilter: ['hidden', 'class']});
   // Bức tranh ngành (#mt2)
-  const head2 = p2.querySelector('.sectionhead'); if (head2) head2.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>${CFG.mt2.map(x => x[1]).join(' → ')}. Mỗi tab con chia theo khâu kinh doanh.</p></div>`;
+  const head2 = p2.querySelector('.sectionhead'); if (head2) head2.innerHTML = `<div><h2 class="sec">Bức tranh ngành</h2><p>${CFG.mt2.filter(x => x[0] !== 'bids').map(x => x[1]).join(' → ')}. Mỗi tab con chia theo khâu kinh doanh.</p></div>`;
   const T2 = tabset(p2, 'mt2', 'section', CFG.mt2.map(([k, l], i) => [k, String(i + 1).padStart(2, '0'), l]), 'pp');
+  T2.onShow = k => { if (k === 'bids') bidsShow(); };  // Trúng thầu: tải dữ liệu khi mở lần đầu
   const ws = el('div', 'xd-ws'); ws.id = 'xd-workspace'; ws.append(T2.nav);
   const TITLES = Object.fromEntries(CFG.mt2);
   // 28/11/2026 (khung chuẩn Điện): đầu sub-tab = số · tiêu đề · mục tiêu, bên phải "Dữ liệu mới nhất" tính từ chuỗi của chính sub-tab.
@@ -803,7 +819,7 @@ function build() {
   // Nội dung từng tab con (mỗi phần riêng try để một lỗi không làm mất cả trang)
   const run = (name, fn) => { try { fn(); } catch (e) { LOG(name + ':' + e.message); console.error(e); } };
   run('map', () => mapPane(T1.P.map)); run('model', () => modelPane(T1.P.model, p1)); run('forward', () => forwardPane(T1.P.forward));
-  const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botTabPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane};
+  const PANES = {market: marketPane, industry: industryPane, civil: civilPane, infra: infraPane, public: publicPane, projects: projectsPane, bot: botTabPane, cement: cementPane, stone: stonePane, asphalt: asphaltPane, glass: glassPane, policy: policyPane, bids: bidsPane};
   T2.keys.forEach(k => run(k, () => PANES[k](T2.P[k])));
   run('companies', () => companiesPane(T14.P.companies));
   // Số mục theo vị trí tab con của trang này (2.1, 2.2 …).

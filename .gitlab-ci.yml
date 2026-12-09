@@ -84,14 +84,8 @@ refresh:
         if git pull -q --rebase --autostash "$R" "$CI_DEFAULT_BRANCH"; then
           push_both && { pushed=true; break; }; continue
         fi
-        conflicted=$(git diff --name-only --diff-filter=U)
-        if [ -z "$conflicted" ] || echo "$conflicted" | grep -vqE '\.html$|^data/site-release\.json$'; then
-          echo 'Xung đột ngoài dòng phiên bản trang, dừng để không ghi đè dữ liệu.'; git rebase --abort || true; exit 1
-        fi
-        git checkout --ours -- $conflicted
-        python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
-        git add -A -- '*.html' data/site-release.json
-        GIT_EDITOR=true git rebase --continue || { git rebase --abort || true; exit 1; }
+        # Xung đột: giữ bản trên main cho file xung đột, dựng lại file dẫn xuất, chạy lại test (scripts/ci_resolve_conflicts.sh)
+        bash scripts/ci_resolve_conflicts.sh || exit 1
         push_both && { pushed=true; break; }
       done
       [ "$pushed" = true ] || { echo 'Không đẩy được sau 3 lần'; exit 1; }

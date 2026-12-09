@@ -4,7 +4,10 @@
    "… Update (VNDirect)", "VNDirect dự báo", "VNDirect sector report", "via VNDirect", "VNDirect BCDHCD…", "VNDirect dd/mm/yyyy".
    Đổi chữ hiển thị (nút văn bản + title/aria-label), không đổi dữ liệu. Chạy lại khi trang dựng thêm nội dung (MutationObserver).
    Bỏ mọi liên kết ra ngoài (02/12/2026, người dùng: "tất cả các link nguồn, chỉ để text, tuyệt đối kh để link gốc, để tránh
-   ngta bấm vào"): <a> trỏ tới host khác trang này mất href/target, thành chữ thường (.fs-nolink). Liên kết nội bộ giữ nguyên. */
+   ngta bấm vào"): <a> trỏ tới host khác trang này mất href/target, thành chữ thường (.fs-nolink). Liên kết nội bộ giữ nguyên.
+   Ngoại lệ (09/12/2026, người dùng chốt cho dữ liệu đấu thầu, AI_WORKSPACE/DECISIONS.md): link nằm trong khối có thuộc tính
+   [data-fs-keep-links] giữ nguyên để người đọc mở được tài liệu gốc (bài báo, BCTN, CBTT) của từng gói thầu. Hiện chỉ khối
+   FSProcurementView (sub-tab "Trúng thầu", Dau-thau/app/procurement.js) gắn thuộc tính này; trang không có nó thì không đổi gì. */
 (() => {
   'use strict';
   if (window.FsSourceLabel) return;
@@ -27,7 +30,7 @@
       ['title', 'aria-label', 'data-tip'].forEach(k => { const v = el.getAttribute(k); if (v && /vndirect/i.test(v)) el.setAttribute(k, swap(v)); });
     });
   }
-  const isExt = a => { try { const u = new URL(a.getAttribute('href'), location.href); return /^https?:$/.test(u.protocol) && u.host !== location.host; } catch (_) { return false; } };
+  const isExt = a => { if (a.closest?.('[data-fs-keep-links]')) return false; try { const u = new URL(a.getAttribute('href'), location.href); return /^https?:$/.test(u.protocol) && u.host !== location.host; } catch (_) { return false; } };
   function unlink(root) {
     const list = root.matches?.('a[href]') ? [root] : [...(root.querySelectorAll ? root.querySelectorAll('a[href]') : [])];
     list.forEach(a => {

@@ -1,0 +1,169 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "2026-12-09T0050Z-e3521f",
+  "data_as_of": "2026-12-09",
+  "published_at": "2026-12-09T00:50:24Z",
+  "previous_version": null,
+  "files": {
+    "companies/C4G": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/C4G.json",
+      "sha256": "f5646e8465f8ee1132ca02e0aedd3116c65a72393c0645ab1996dc4f0712a34d",
+      "bytes": 3084
+    },
+    "companies/FCN": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/FCN.json",
+      "sha256": "d29773f732e9f8e6f461966bb465eb45da2438d4b60e5d37db4f42e1b4599ef1",
+      "bytes": 5253
+    },
+    "companies/HHV": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/HHV.json",
+      "sha256": "0143b08fce8f38cef4841a975c008dfb0de6a3c625c2179123fc48f2c28dadeb",
+      "bytes": 3109
+    },
+    "companies/LCG": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/LCG.json",
+      "sha256": "aaef25b646119ca99d7e16102ad6c4f912045eb81ab0978b5b04d0fb14daf6f5",
+      "bytes": 3069
+    },
+    "companies/PC1": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/PC1.json",
+      "sha256": "86b9199eb56eaafde162a14041b20e4535b351d61f5619acf9c867e6c59ef590",
+      "bytes": 40171
+    },
+    "companies/PVS": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/PVS.json",
+      "sha256": "1711e3bc3b2f2a56309435bb610267cb210e947209a245f3ec5ab9da93b110ba",
+      "bytes": 3115
+    },
+    "companies/TV2": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/TV2.json",
+      "sha256": "b6ceaeeac0de3d071b083f41e16af50f98ccd4a3053cadd250d984991686892e",
+      "bytes": 25456
+    },
+    "companies/VCG": {
+      "path": "versions/2026-12-09T0050Z-e3521f/companies/VCG.json",
+      "sha256": "5584c6ad4afd955381f2de54d75661f8b81db0815961fc396db8068c17270cd5",
+      "bytes": 35275
+    },
+    "company_index": {
+      "path": "versions/2026-12-09T0050Z-e3521f/company_index.json",
+      "sha256": "2995396ddd7449c1a97407ff70785d211c8c8a4a629c8348b7a56c45c09bbdfb",
+      "bytes": 13656
+    },
+    "coverage": {
+      "path": "versions/2026-12-09T0050Z-e3521f/coverage.json",
+      "sha256": "1bdfe01cee9b14c7639bdad7114d45a8d2dac6b81b45f2ed9177c55fc74060da",
+      "bytes": 7237
+    },
+    "packages/FCN/2025": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/FCN/2025.json",
+      "sha256": "09489eb7dcb84e4b4a0e8e135d4cb31a895b78f6ea9067ebfd97d9eb7ffb32cc",
+      "bytes": 1821
+    },
+    "packages/PC1/2023": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2023.json",
+      "sha256": "3bf53f7f2ff105e47dee55a511041ccd785a4ccbf944632f3b4ed74c5b620e7e",
+      "bytes": 4863
+    },
+    "packages/PC1/2024": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2024.json",
+      "sha256": "edfc19267e13102529c28baf8082187cfae173928a247e0428229fdddb766275",
+      "bytes": 27081
+    },
+    "packages/PC1/2025": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2025.json",
+      "sha256": "199a6470d557568cdbacc96b5b4dcf69fd701b46bc90f88b6b04f70837a05927",
+      "bytes": 13267
+    },
+    "packages/PC1/2026": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2026.json",
+      "sha256": "7bd0718763df2da5007ba50995f61aad92889b30aab4ead4b0b237ff814dee6b",
+      "bytes": 1682
+    },
+    "packages/PC1/undated": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/undated.json",
+      "sha256": "d31bcf602016eab8e18b37514158398cbf64d9f7af58ccc4ae00b0e1d9280c6c",
+      "bytes": 14649
+    },
+    "packages/TV2/2024": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/TV2/2024.json",
+      "sha256": "5918263483fd639bd2196848f85a953a506b5de7a16d9d9e99f1362c183d5a13",
+      "bytes": 1858
+    },
+    "packages/TV2/2025": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/TV2/2025.json",
+      "sha256": "6db2cf662ce4374425fed37e9e9b7b8661364342e1a53e0d3136c06c020fd46e",
+      "bytes": 7857
+    },
+    "packages/TV2/2026": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/TV2/2026.json",
+      "sha256": "2c77da9a7012998f659958d55fa1d96043558b5cf27833e94a158b9c8df41ec3",
+      "bytes": 4900
+    },
+    "packages/VCG/2023": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2023.json",
+      "sha256": "c673e00ee13ed05f77063cf61c7b3f25f4cf16027cfc3cd45bcf23333450128c",
+      "bytes": 6041
+    },
+    "packages/VCG/2024": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2024.json",
+      "sha256": "27b4633f0d0aa475225dc7a6124aadeb5fccb60c918a8930c5a71f9cacc7e176",
+      "bytes": 15921
+    },
+    "packages/VCG/2025": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2025.json",
+      "sha256": "a8a46d086ea3f3ddc82cc939602d8051d173ccba6d3baab3d1adb3944737ed05",
+      "bytes": 24129
+    },
+    "packages/VCG/2026": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2026.json",
+      "sha256": "4c05b5782e6aa21cc8764d166bc6c6adb549a05d2e58be2e77674f82e97ed148",
+      "bytes": 1744
+    },
+    "packages/VCG/undated": {
+      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/undated.json",
+      "sha256": "b9550470055220a665ef13aec2b8406ec80f8178564fcb0150e925bd0adacbda",
+      "bytes": 42783
+    },
+    "peers/Dau-khi": {
+      "path": "versions/2026-12-09T0050Z-e3521f/peers/Dau-khi.json",
+      "sha256": "a2a34847856b436454fc539d48cbc4d03fea95bdddf5dd440ebadd785eeb9b98",
+      "bytes": 454
+    },
+    "peers/Dien": {
+      "path": "versions/2026-12-09T0050Z-e3521f/peers/Dien.json",
+      "sha256": "96b055cc81f74aa0692de25dc3f8abd1ce43631a082bcd869da044451f0571ab",
+      "bytes": 3806
+    },
+    "peers/Xay-dung": {
+      "path": "versions/2026-12-09T0050Z-e3521f/peers/Xay-dung.json",
+      "sha256": "8a72165c6e759619df2e2a7d46b4b50ab748164a13eecc01f7fb7afc29c72172",
+      "bytes": 4052
+    },
+    "pipeline": {
+      "path": "versions/2026-12-09T0050Z-e3521f/pipeline.json",
+      "sha256": "3a2d514de908918bbf801fb02f39d2ed4fcb8569eab53b283d091214d66ecb9c",
+      "bytes": 4592
+    },
+    "sectors/Dau-khi": {
+      "path": "versions/2026-12-09T0050Z-e3521f/sectors/Dau-khi.json",
+      "sha256": "b74c73a9e01b36a1e9f9c6d3788a15b740af3f1653acd29dd19b5197fec8d804",
+      "bytes": 380
+    },
+    "sectors/Dien": {
+      "path": "versions/2026-12-09T0050Z-e3521f/sectors/Dien.json",
+      "sha256": "d166068a778cea93f19d2ae13ee80b5ed9eb4b1661e50f8cbb4f21e695ae95d1",
+      "bytes": 1683
+    },
+    "sectors/Xay-dung": {
+      "path": "versions/2026-12-09T0050Z-e3521f/sectors/Xay-dung.json",
+      "sha256": "6b31c6bdf2c5b184eedb2ac9b01d58647db55f7941056ffd8b904e7df511c3bc",
+      "bytes": 1835
+    }
+  },
+  "sources": [
+    "B",
+    "C"
+  ],
+  "coverage_note": "Nguồn tự động e-GP chưa bật; dữ liệu từ tra cứu thủ công và công bố thông tin."
+}

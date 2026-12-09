@@ -94,7 +94,11 @@
 <script src="../data/gas-supply.js?v=9a8c47de9560" defer></script>
 <script src="app/power-gas-supply.js?v=993b825feda2" defer></script>
 <!-- Tạm ẩn sub-tab Chi tiết cấu phần ngành điện: bỏ nạp electricity-consumption.js, power-demand-detail.js/.css (xem SHOW_DEMAND_DETAIL trong power-picture.js) -->
-<script src="app/power-picture.js?v=0dac80069cd8" defer></script>
+<!-- Trúng thầu (Bức tranh ngành › 08, 09/12/2026): loader + trình hiển thị dùng chung với trang Dau-thau/; dữ liệu chỉ tải khi mở sub-tab. -->
+<script src="../data/procurement/loader.js?v=cc5a45c136df" defer></script>
+<script src="../Dau-thau/app/procurement.js?v=46ec736cb469" defer></script>
+<link rel="stylesheet" href="../Dau-thau/app/procurement.css?v=fa90c7f65635">
+<script src="app/power-picture.js?v=785e02e735e8" defer></script>
 <script src="../data/power-overview.js?v=b84ece377c7e" defer></script>
 <script src="../data/power-plant-summary.js?v=809fbc295c6c" defer></script>
 <script src="app/power-overview-visual.js?v=e3cbc2eb2805" defer></script>
@@ -102,7 +106,7 @@
 <script src="app/power-plant-map.js?v=bb658c9d1576" defer></script>
 <script src="app/power-chart-source.js?v=d5ff98ab4457" defer></script>
 <script src="app/power-labels.js?v=6e633cf95d7c" defer></script>
-<script src="app/site-navigation.js?v=5e80dd70efe3" data-release="20261209T044853Z-ui-layout"></script>
+<script src="app/site-navigation.js?v=5e80dd70efe3" data-release="20261209T050155Z-ui-layout"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -128,7 +132,7 @@
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
 <link rel="stylesheet" href="app/smooth.css?v=b655a45a3417">
 <script src="app/smooth.js?v=d8af19f7db5d" defer></script>
-<script src="app/source-label.js?v=449e17c569b3" defer></script>
+<script src="app/source-label.js?v=93a87b6f8027" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=7477cad7e1e0" defer></script>
 <link rel="stylesheet" href="app/gas-supply.css?v=e30dc0e33a21">

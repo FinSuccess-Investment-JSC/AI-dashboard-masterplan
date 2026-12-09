@@ -1,0 +1,110 @@
+/* Đấu thầu — bố cục khối FSProcurementView (.pq-root), dùng chung cho trang preview Dau-thau/ và sub-tab "Trúng thầu" của
+   Xây dựng, Điện; màu/chữ/card lấy từ theme dùng chung (sector-base, fin-success-theme, brand). Luật cho riêng trang preview
+   (khung trang, header, nền body) gắn body.pq-page để không đụng trang ngành. */
+body.pq-page{margin:0;overflow-x:hidden;background:var(--bg,#F9FAFD);color:var(--ink,#334155)}
+.pq-root{min-width:0;max-width:100%}
+.pq-top{background:#fff;border-bottom:1px solid #E3E8F0}
+.pq-top-in{max-width:1440px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between}
+.pq-logo img{display:block;height:28px;width:auto}
+.pq-theme{border:1px solid #E3E8F0;background:#fff;border-radius:8px;width:34px;height:34px;cursor:pointer;font-size:16px;color:#1D2678}
+.pq-wrap{max-width:1440px;margin:0 auto;padding:18px 24px 48px;box-sizing:border-box}
+.pq-title{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.pq-title h1{margin:0;font-size:24px;color:#1D2678;font-weight:700}
+.pq-chip{font-size:11px;font-weight:700;letter-spacing:.08em;background:#FFF5D4;color:#795900;border-radius:999px;padding:3px 9px}
+.pq-h{font-size:20px;font-weight:650;color:#243878;margin:26px 0 12px}
+.pq-headcard{margin-bottom:14px}
+.pq-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px 18px;margin-bottom:12px}
+.pq-meta span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#64748B)}
+.pq-meta b,.pq-meta code{font-size:14px;color:#1D2678;word-break:break-all}
+.pq-srcs{margin:2px 0 0;padding-left:16px;font-size:13px}
+.pq-warn{border-left:4px solid #FFD45D;background:#FFF9E6;border-radius:8px;padding:10px 14px;margin:6px 0 12px;font-size:13.5px;line-height:1.55;display:flex;flex-direction:column;gap:4px}
+.pq-warn b{color:#5C4300}
+.pq-warn ul{margin:2px 0 0;padding-left:18px}
+.pq-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:10px 0 6px}
+.pq-kpis .kpi{padding:12px 14px}
+.pq-kpis .kpi .value{font-size:24px;font-weight:700;color:#1D2678;font-variant-numeric:tabular-nums}
+/* sector-base.css tô sáng số .kpi khi máy đặt chế độ tối dù trang đang sáng (lỗi chung ghi ở §42.1): giữ navy */
+html:not([data-theme="dark"]) .pq-kpis .kpi .value{color:#1D2678!important}
+.pq-kpis .kpi .label{font-size:10.5px;letter-spacing:.06em}
+.pq-kpis .kpi .sub{font-size:12px;color:var(--muted,#64748B)}
+.pq-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 4px}
+.pq-tabs .tabbtn{min-height:34px;font-size:13px;padding:6px 14px;cursor:pointer}
+.pq-tabs .tabbtn small{font-weight:400;color:var(--muted,#64748B);margin-left:4px}
+.pq-tabs .tabbtn[aria-selected="true"]{font-weight:700}
+.pq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pq-grid>.pq-wide{grid-column:1/-1}
+.pq-card{min-width:0;display:flex;flex-direction:column}
+.pq-card .chart-title{margin:0 0 4px;font-size:16px;color:#243878}
+.pq-card .chart-sub{margin:0 0 10px;font-size:12.5px;color:var(--muted,#64748B)}
+.pq-chart{min-height:260px}
+.pq-src{margin-top:auto;padding-top:10px;font-size:11.5px;line-height:1.5;color:var(--muted,#64748B);word-break:break-word}
+.pq-src a{color:#2938A8}
+.pq-src code,.pq-warn code{font-size:11px}
+.pq-na{color:var(--muted,#64748B);cursor:help}
+.pq-n{font-variant-numeric:tabular-nums}
+.pq-why{display:block;font-size:11px;line-height:1.35;color:var(--muted,#64748B);font-weight:400;white-space:normal}
+.pq-muted{color:var(--muted,#64748B);font-size:12.5px;margin:6px 0}
+.pq-empty,.pq-loading{padding:18px;color:var(--muted,#64748B);font-size:13px}
+.pq-gap{margin:10px 0;padding:12px 14px;border-left:4px solid #B3303F;background:#FDF0F1;border-radius:8px;font-size:13.5px}
+.pq-tbl{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+.pq-tbl table{width:100%;border-collapse:collapse;font-size:13px}
+.pq-tbl th{font-size:11px;font-weight:600;color:var(--muted,#64748B);text-align:left;padding:7px 8px;border-bottom:1px solid #E3E8F0;white-space:nowrap}
+.pq-tbl td{padding:7px 8px;border-bottom:1px solid #EEF1F6;vertical-align:top}
+.pq-tbl .num{text-align:right;white-space:nowrap}
+.pq-tbl td.num .pq-why{text-align:right}
+.pq-tbl td.pq-win{white-space:normal;min-width:230px;max-width:300px}
+.pq-name{min-width:220px;max-width:420px}
+.pq-pk td:nth-child(2){min-width:160px}
+.pq-sel{margin-left:8px;white-space:nowrap}
+.pq-sel select,.pq-ctl select{font:inherit;font-size:13px;padding:4px 8px;border:1px solid #D6DDE8;border-radius:8px;background:#fff;color:inherit;max-width:100%}
+.pq-ctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:6px 0 12px;font-size:13px}
+.pq-ctl label{display:flex;align-items:center;gap:6px;min-width:0}
+.pq-badge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:#EEF1F6;color:#465064;white-space:nowrap;cursor:help}
+.pq-badge-egp{background:#E7F5F5;color:#256F72}
+.pq-badge-warn{background:#FFF5D4;color:#795900}
+.pq-links{display:flex;flex-wrap:wrap;gap:4px}
+.pq-links a,.pq-links span{font-size:11.5px;padding:1px 7px;border:1px solid #E3E8F0;border-radius:999px;color:#2938A8;text-decoration:none;white-space:nowrap}
+.pq-links a:hover{border-color:#2938A8}
+.pq-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.pq-mini-wide{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.pq-mini div{background:#F7F8FC;border-radius:8px;padding:8px 10px;min-width:0}
+.pq-mini span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted,#64748B)}
+.pq-mini b{font-size:18px;color:#1D2678}
+.pq-mini b .pq-why{font-size:11px;color:var(--muted,#64748B)}
+.pq-buyers{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.pq-bn{display:flex;justify-content:space-between;gap:10px;font-size:13px}
+.pq-bn span{min-width:0;overflow-wrap:anywhere}
+.pq-bar{height:6px;background:#EEF1F6;border-radius:3px;margin:3px 0 2px;overflow:hidden}
+.pq-bar i{display:block;height:100%;background:#2938A8;border-radius:3px}
+.pq-buyers small{font-size:11px;color:var(--muted,#64748B)}
+.pq-card .ct-switch{max-width:100%;flex-wrap:wrap}
+@media (max-width:900px){.pq-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  .pq-wrap{padding:14px 16px 40px}
+  .pq-top-in{padding:8px 16px}
+  .pq-title h1{font-size:20px}
+  .pq-mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pq-name{min-width:180px}
+  .pq-sel{display:block;margin:6px 0 0}
+}
+/* Giao diện tối (cùng khóa fs_theme_v1 với trang ngành) */
+html[data-theme="dark"] body.pq-page{background:#0A0A0A;color:#F5F5F5}
+html[data-theme="dark"] .pq-top{background:#0A0A0A;border-color:#2A2A2A}
+html[data-theme="dark"] .pq-logo img{filter:brightness(0) invert(1)}
+html[data-theme="dark"] .pq-theme,html[data-theme="dark"] .pq-sel select,html[data-theme="dark"] .pq-ctl select{background:#161616;border-color:#2A2A2A;color:#F5F5F5}
+html[data-theme="dark"] :is(.pq-title h1,.pq-h,.pq-card .chart-title,.pq-meta b,.pq-meta code,.pq-mini b,.pq-kpis .kpi .value){color:#FFD45D!important}
+html[data-theme="dark"] .pq-warn{background:#2A2410;border-color:#FFD45D;color:#F5F5F5}
+html[data-theme="dark"] .pq-warn b{color:#FFE9A8!important}
+html[data-theme="dark"] .pq-gap{background:#2A1418;color:#F5F5F5}
+html[data-theme="dark"] .pq-mini div{background:#1F1F1F}
+html[data-theme="dark"] .pq-tbl th{border-color:#2A2A2A}
+html[data-theme="dark"] .pq-tbl td{border-color:#222}
+html[data-theme="dark"] :is(.pq-badge){background:#262626;color:#D4D4D4}
+html[data-theme="dark"] .pq-badge-egp{background:#12343A;color:#8FE3E5}
+html[data-theme="dark"] .pq-badge-warn{background:#3A2F0B;color:#FFD45D}
+html[data-theme="dark"] .pq-links a,html[data-theme="dark"] .pq-links span{border-color:#2A2A2A;color:#59C5C8}
+html[data-theme="dark"] .pq-src a{color:#59C5C8}
+html[data-theme="dark"] .pq-bar{background:#262626}
+html[data-theme="dark"] .pq-bar i{background:#59C5C8}
+html[data-theme="dark"] .pq-root code{background:#1F1F1F!important;color:#F5F5F5!important}
+html[data-theme="dark"] .pq-chip{background:#3A2F0B;color:#FFD45D}
