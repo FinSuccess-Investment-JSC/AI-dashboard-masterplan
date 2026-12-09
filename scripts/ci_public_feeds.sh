@@ -41,6 +41,8 @@ python scripts/build_pharma_market.py || true
 python scripts/fetch_pharma_care.py || true
 python scripts/fetch_vaccine_prices.py || true
 python scripts/build_pharma_care.py || true
+# An sinh xã hội (09/12/2026): dựng data/pharma-social.js từ số chép tay có trích nguyên văn trong data/pharma/social/
+python scripts/build_pharma_social.py || true
 # Xe máy (03/12/2026): VAMM quý (vamm.vn), Honda Việt Nam tháng; lỗi nguồn nào giữ dữ liệu cũ nguồn đó
 python scripts/fetch_motorcycle.py || true
 python scripts/build_motorcycle.py || true

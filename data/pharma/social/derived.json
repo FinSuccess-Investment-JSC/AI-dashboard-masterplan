@@ -1,0 +1,828 @@
+{
+ "note": "Số tính từ số công bố trong các file cùng thư mục; mỗi mục có phương pháp.",
+ "yoy": [
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2019-12",
+   "base": "2018-12",
+   "value": 2.56,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2020-12",
+   "base": "2019-12",
+   "value": 2.71,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2021-12",
+   "base": "2020-12",
+   "value": 1.0,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2022-12",
+   "base": "2021-12",
+   "value": 2.55,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2023-12",
+   "base": "2022-12",
+   "value": 2.41,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2024-12",
+   "base": "2023-12",
+   "value": 2.36,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2025-12",
+   "base": "2024-12",
+   "value": 1.99,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_participants",
+   "part": "total",
+   "cost_type": "",
+   "basis": "month",
+   "period": "2026-06",
+   "base": "2025-06",
+   "value": 2.3,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2016",
+   "base": "2015",
+   "value": 7.03,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2017",
+   "base": "2016",
+   "value": 5.01,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2018",
+   "base": "2017",
+   "value": 2.91,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2019",
+   "base": "2018",
+   "value": 1.47,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2020",
+   "base": "2019",
+   "value": 1.17,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2021",
+   "base": "2020",
+   "value": 0.18,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2022",
+   "base": "2021",
+   "value": 1.12,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2023",
+   "base": "2022",
+   "value": 1.43,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2024",
+   "base": "2023",
+   "value": 1.01,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "bhyt_coverage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 0.93,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_budget_usage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2025-06",
+   "base": "2024-06",
+   "value": 6.17,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_budget_usage",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2026-06",
+   "base": "2025-06",
+   "value": 2.53,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_budget",
+   "part": "initial",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 11.36,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_budget",
+   "part": "initial",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2026",
+   "base": "2025",
+   "value": 6.32,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2024-06",
+   "base": "2023-06",
+   "value": 6.02,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2025-06",
+   "base": "2024-06",
+   "value": 7.65,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2026-06",
+   "base": "2025-06",
+   "value": -0.35,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2026-08",
+   "base": "2025-08",
+   "value": 2.16,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "ytd",
+   "period": "2026-11",
+   "base": "2025-11",
+   "value": 5.17,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2024-06",
+   "base": "2023-06",
+   "value": 16.25,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2025-06",
+   "base": "2024-06",
+   "value": 14.63,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-06",
+   "base": "2025-06",
+   "value": 11.53,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2016",
+   "base": "2015",
+   "value": 13.08,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2017",
+   "base": "2016",
+   "value": 14.97,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2020",
+   "base": "2019",
+   "value": -8.94,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2021",
+   "base": "2020",
+   "value": -24.52,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2022",
+   "base": "2021",
+   "value": 18.77,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2023",
+   "base": "2022",
+   "value": 16.07,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2024",
+   "base": "2023",
+   "value": 6.52,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 4.78,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 16.38,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_inpatient_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2020",
+   "base": "2019",
+   "value": -1.08,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "kcb_inpatient_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2021",
+   "base": "2020",
+   "value": 6.52,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_cost",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2021",
+   "base": "2020",
+   "value": -14.7,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_cost",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2022",
+   "base": "2021",
+   "value": 16.04,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_cost",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2023",
+   "base": "2022",
+   "value": 14.57,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_cost",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2024",
+   "base": "2023",
+   "value": 10.78,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_cost",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 10.27,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2021",
+   "base": "2020",
+   "value": 0.32,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2022",
+   "base": "2021",
+   "value": -4.16,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2023",
+   "base": "2022",
+   "value": -1.77,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2024",
+   "base": "2023",
+   "value": -4.88,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "drug_share",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": -6.53,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "beds_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2021",
+   "base": "2020",
+   "value": 1.75,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "beds_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2022",
+   "base": "2021",
+   "value": 6.9,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "beds_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2023",
+   "base": "2022",
+   "value": 3.23,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "beds_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2024",
+   "base": "2023",
+   "value": 6.25,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "beds_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 1.47,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "beds_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2026",
+   "base": "2025",
+   "value": 3.48,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "doctors_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2023",
+   "base": "2022",
+   "value": 12.61,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "doctors_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2024",
+   "base": "2023",
+   "value": 12.0,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "doctors_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 7.14,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "doctors_per_10k",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2026",
+   "base": "2025",
+   "value": 2.0,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  },
+  {
+   "series_id": "elderly_share_pop",
+   "part": "total",
+   "cost_type": "",
+   "basis": "year",
+   "period": "2025",
+   "base": "2024",
+   "value": 3.57,
+   "method": "so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu"
+  }
+ ],
+ "kcb_visits_quarter": [
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "quarter",
+   "period": "2026Q1",
+   "value": 44.839,
+   "from": [
+    "2026-03"
+   ],
+   "method": "lũy kế 3 tháng"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "quarter",
+   "period": "2026Q2",
+   "value": 49.561,
+   "from": [
+    "2026-03",
+    "2026-06"
+   ],
+   "method": "lũy kế cuối quý − lũy kế cuối quý trước (cùng năm, cùng phạm vi, cùng loại chi phí)"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "cost_type": "",
+   "basis": "quarter",
+   "period": "2026Q3",
+   "value": 53.6,
+   "from": [
+    "2026-06",
+    "2026-09"
+   ],
+   "method": "lũy kế cuối quý − lũy kế cuối quý trước (cùng năm, cùng phạm vi, cùng loại chi phí)"
+  }
+ ],
+ "kcb_cost_quarter": [
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "quarter",
+   "period": "2026Q1",
+   "value": 38.642,
+   "from": [
+    "2026-03"
+   ],
+   "method": "lũy kế 3 tháng"
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "quarter",
+   "period": "2026Q2",
+   "value": 46.124,
+   "from": [
+    "2026-03",
+    "2026-06"
+   ],
+   "method": "lũy kế cuối quý − lũy kế cuối quý trước (cùng năm, cùng phạm vi, cùng loại chi phí)"
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "quarter",
+   "period": "2026Q3",
+   "value": 48.534,
+   "from": [
+    "2026-06",
+    "2026-09"
+   ],
+   "method": "lũy kế cuối quý − lũy kế cuối quý trước (cùng năm, cùng phạm vi, cùng loại chi phí)"
+  }
+ ],
+ "cost_per_visit": [
+  {
+   "part": "in",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-08",
+   "value": 5379.7,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "out",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-08",
+   "value": 382.8,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "year",
+   "period": "2024",
+   "value": 767.9,
+   "unit": "nghìn đồng/lượt",
+   "method": "chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "year",
+   "period": "2025",
+   "value": 852.9,
+   "unit": "nghìn đồng/lượt",
+   "method": "chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố",
+   "yoy_pct": 11.07
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2023-06",
+   "value": 687.1,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2024-06",
+   "value": 753.4,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố",
+   "yoy_pct": 9.65
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2025-06",
+   "value": 802.3,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố",
+   "yoy_pct": 6.49
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-03",
+   "value": 861.8,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-06",
+   "value": 897.9,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố",
+   "yoy_pct": 11.92
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-08",
+   "value": 902.8,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-09",
+   "value": 900.7,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-10",
+   "value": 895.9,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  },
+  {
+   "part": "total",
+   "cost_type": "de_nghi",
+   "basis": "ytd",
+   "period": "2026-11",
+   "value": 892.1,
+   "unit": "nghìn đồng/lượt",
+   "method": "bình quân lũy kế: chi phí KCB BHYT ÷ lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố"
+  }
+ ]
+}

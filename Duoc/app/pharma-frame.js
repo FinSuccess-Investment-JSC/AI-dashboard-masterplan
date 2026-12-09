@@ -1,12 +1,12 @@
 /* Dược & y tế · khung 4 tab theo trang Điện (28/11/2026, người dùng: "tham khảo theo cách tổ chức thông tin theo ngành điện").
    Tab lớn: Tổng quan ngành (00 Bản đồ ngành · 01 Chuỗi giá trị theo mô hình · 02 Triển vọng)
-          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & dịch vụ y tế · 05 Chính sách — buildPicture(), cây PICT;
+          · Bức tranh ngành (01 Toàn ngành · 02 Sản xuất dược · 03 Kênh bệnh viện & đấu thầu · 04 Nhà thuốc & dịch vụ y tế · 05 An sinh xã hội · 06 Chính sách — buildPicture(), cây PICT;
             như Điện chia theo loại nguồn và để Chính sách là sub-tab cuối)
           · Tài chính ngành (#mt14: 01 Tổng quan ngành = app/pharma-finance.js · 02 So sánh doanh nghiệp) · Chủ đề nóng.
    Engine chép từ Thep/app/steel-frame.js (28/11/2026) ← Cang-bien/app/port-frame.js ← Dau-khi/app/oil-frame.js.
    Thẻ được DỜI theo data-block-id, không nhân bản, không xóa. Không đặt thẻ dẫn; khâu không có chart bị bỏ khỏi luồng; mục dạng bảng ở cuối sub-tab.
    Bỏ tab Chính sách · Thuế · Thương mại (#mt4 → Bức tranh ngành › 05 Chính sách) và tab Nguồn dữ liệu khỏi thanh tab (#pane-mt8 vẫn trong DOM, nguồn ghi dưới từng chart).
-   Deep-link: Duoc/?sub=<all|mfg|etc|care|policy>#mt2 ; Duoc/?sub=<map|chain|outlook>#mt1 ; link cũ #mt3 → #mt2, #mt6 → #mt14, #mt8 → #mt1.
+   Deep-link: Duoc/?sub=<all|mfg|etc|care|social|policy>#mt2 ; Duoc/?sub=<map|chain|outlook>#mt1 ; link cũ #mt3 → #mt2, #mt6 → #mt14, #mt8 → #mt1.
    28/11/2026 chiều (khung chuẩn Điện, DASHBOARD_WORKFLOW §42): Tổng quan dùng thanh .ov-nav (thẻ 00/01/02 + dòng phụ); mỗi sub-tab Bức tranh ngành
    có mục tiêu + "Dữ liệu mới nhất" (.pp-asof, từ dữ liệu đã nạp của chính sub-tab) và 2–4 ô số; Tài chính ngành dùng .pp-nav:
    01 Tài chính ngành (?sub=fin) · 02 Doanh nghiệp niêm yết (?sub=companies) · 03 Định giá (peer-valuation.js); khóa cũ ?sub=total, ?sub=compare vẫn mở đúng.
@@ -51,6 +51,11 @@ const PICT = [
   {k: 'care', t: 'Nhà thuốc & dịch vụ y tế', goal: 'Nhu cầu chăm sóc sức khỏe, bán lẻ dược, tiêm chủng và bệnh viện: quy mô, hiệu suất vận hành, doanh thu, lợi nhuận và hiệu quả sử dụng vốn.', asof: [() => careAsOf()], items: [
     {raw: '#pharma-care'},
   ]},
+  /* 09/12/2026 (người dùng yêu cầu): "05 An sinh xã hội" — BHYT, nhu cầu KCB, chi tiêu thuốc, năng lực y tế; chèn trước Chính sách (Chính sách thành 06, khóa ?sub=policy giữ nguyên).
+     Nội dung do app/pharma-social.js dựng vào #pharma-social (số từ data/pharma-social.js ← scripts/build_pharma_social.py ← data/pharma/social/*.json). */
+  {k: 'social', t: 'An sinh xã hội', goal: 'Khả năng chi trả (BHYT) → nhu cầu khám chữa bệnh → chi tiêu thuốc → năng lực hệ thống y tế và chính sách.', asof: [() => socialAsOf()], items: [
+    {raw: '#pharma-social'},
+  ]},
   {k: 'policy', t: 'Chính sách', goal: 'Đấu thầu thuốc, BHYT và pháp lý đăng ký, kinh doanh thuốc: chính sách đánh vào doanh thu và biên của nhà sản xuất, nhà thuốc.', asof: [() => policyAsOf()], items: [
     {raw: '#pharma-policy'},
   ]},
@@ -75,6 +80,7 @@ const tenderAsOf = () => { const t = window.PHARMA_TENDER; return t?.decision_da
 const careAsOf = () => { const C = window.PHARMA_CARE; if (!C) return null; const ps = [...C.pharmacy.network, ...C.vaccination.centers].map(r => r.period).filter(p => /^\d{4}Q\d$/.test(p)).sort(), q = ps.at(-1);
   return q ? 'số nhà thuốc, trung tâm tiêm chủng Q' + q.slice(5) + '/' + q.slice(0, 4) : null; };
 const gdpAsOf = () => { const l = SER('gdp_health').at(-1); return l ? 'GDP y tế ' + Number(l.date.slice(5, 7)) + 'T/' + l.date.slice(0, 4) : null; };
+const socialAsOf = () => { const l = window.PHARMA_SOCIAL?.latest; return l ? l.label : null; };
 const policyAsOf = () => { const today = new Date().toISOString().slice(0, 10);
   const ds = (window.PHARMA_POLICY?.modules?.['1.1']?.chart?.items || []).map(x => x.date).filter(d => d <= today).sort();
   return ds.length ? 'mốc văn bản ' + dmy(ds.at(-1)) : null; };
@@ -280,7 +286,7 @@ function buildPicture() {
   const take = sel => { const n = /^duoc-/.test(sel) ? block(sel) : $(sel);
     if (!n || used.has(n) || [...used].some(u => u.contains(n))) return null; used.add(n); n.hidden = false; wideIfTable(n); return n; };
   const sec = el('section', 'section of-section');
-  sec.append(el('div', 'sectionhead', '<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn ngành → sản xuất dược → kênh bệnh viện &amp; đấu thầu → nhà thuốc &amp; bệnh viện → chính sách. Mỗi phân khúc đi theo luồng đầu vào → sản xuất → đầu ra.</p></div>'));
+  sec.append(el('div', 'sectionhead', '<div><h2 class="sec">Bức tranh ngành</h2><p>Toàn ngành → sản xuất dược → kênh bệnh viện &amp; đấu thầu → nhà thuốc &amp; bệnh viện → an sinh xã hội → chính sách. Mỗi phân khúc đi theo luồng đầu vào → sản xuất → đầu ra.</p></div>'));
   const nav = el('div', 'pp-nav'); nav.setAttribute('role', 'tablist'); nav.setAttribute('aria-label', 'Bức tranh ngành'); sec.append(nav);
   const subs = PICT.map((s, i) => {
     const num = String(i + 1).padStart(2, '0');

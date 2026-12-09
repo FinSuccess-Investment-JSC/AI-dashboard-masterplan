@@ -6180,6 +6180,57 @@
    "job": "refresh-data (mỗi lượt refresh)"
   },
   {
+   "id": "pharma.social.monitor",
+   "tier": "A",
+   "title": "An sinh xã hội: người tham gia BHYT, bao phủ, dự toán chi KCB, lượt và chi phí KCB BHYT, chi phí thuốc, năng lực y tế, người cao tuổi, khám sức khỏe toàn dân",
+   "schedule": {
+    "type": "monthly",
+    "at": "07:00",
+    "days": [
+     7,
+     20
+    ]
+   },
+   "publication": "BHXH Việt Nam giao ban tháng (đầu tháng sau); sơ kết 6 tháng, tổng kết năm; Bộ Y tế theo hội nghị/tổng kết; Cục Thống kê theo năm",
+   "source": {
+    "name": "BHXH Việt Nam, Bộ Y tế, Cục Thống kê, Cổng TTĐT Chính phủ",
+    "url": "https://baohiemxahoi.gov.vn/"
+   },
+   "where": {
+    "page": "Duoc/index.html",
+    "file": "data/pharma-social.js",
+    "blocks": [
+     "duoc-s-501",
+     "duoc-s-502",
+     "duoc-s-503",
+     "duoc-s-504",
+     "duoc-s-505",
+     "duoc-s-506",
+     "duoc-s-507",
+     "duoc-s-508",
+     "duoc-s-509",
+     "duoc-s-510a",
+     "duoc-s-510b",
+     "duoc-s-511",
+     "duoc-s-512",
+     "duoc-s-520",
+     "duoc-s-521",
+     "duoc-s-522",
+     "duoc-s-523",
+     "duoc-s-524",
+     "duoc-s-525"
+    ]
+   },
+   "how": "Mở tin giao ban/tổng kết mới, thêm quan sát có trích nguyên văn vào data/pharma/social/*.json rồi chạy python scripts/build_pharma_social.py (cũng chạy trong scripts/ci_public_feeds.sh)",
+   "gates": [
+    "Chỉ số thực hiện hoặc ước thực hiện chính thức; mục tiêu ghi data_status=target, không nối vào chuỗi thực hiện",
+    "Không nội suy; số trong quý chỉ tính từ hai mốc lũy kế cùng năm, cùng phạm vi, cùng loại chi phí",
+    "Không trộn chi phí đề nghị thanh toán, được duyệt, quyết toán và tổng chi phí gồm đồng chi trả (cost_type)",
+    "Bỏ chỉ tiêu có điểm cuối trước 2025"
+   ],
+   "job": "refresh-data (mỗi lượt refresh)"
+  },
+  {
    "id": "pharma.public.valuation",
    "tier": "A",
    "title": "P/E, P/B ngành dược theo phiên",
