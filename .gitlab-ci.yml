@@ -41,7 +41,7 @@ default:
 
 # Tương đương refresh-data.yml
 refresh:
-  timeout: 75m
+  timeout: 120m  # các lượt gần đây chạy 41–75 phút, thêm nguồn là vượt 75m
   resource_group: dashboard-data-refresh
   rules:
     - if: $JOB == "hydro"
