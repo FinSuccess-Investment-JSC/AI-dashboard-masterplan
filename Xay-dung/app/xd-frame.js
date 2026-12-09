@@ -507,21 +507,6 @@ function revCfoChart(codes, title, scopeNote) {
       detail: `Cộng ${who(codes)} theo quý; một mã thiếu số ở quý nào thì cả rổ để trống chỉ tiêu đó ở quý ấy, không cộng thiếu. CFO là số quý riêng: năm có tổng 4 quý lệch số cả năm trên 5% bị để trống khi dựng dữ liệu, không lấy chênh lệch lũy kế khác năm tài chính.${miss.length ? ' Quý thiếu CFO: ' + miss.map(([t, q]) => `${t} ${q.join(', ')}`).join('; ') + '.' : ''}`,
       table: [['Quý', 'Doanh thu thuần (tỷ)', 'CFO (tỷ)', 'CFO ÷ doanh thu'], idx.map((i, j) => [qL(P[i]), nf(rev[j], 0), nf(cfo[j], 0), fin(rev[j]) && fin(cfo[j]) && rev[j] ? nf(cfo[j] / rev[j] * 100, 1) + '%' : '—']).reverse()]});
 }
-// Tiến độ gói thầu theo ngày công bố (data/xd-pkg-progress.js): trục tháng, tháng không có công bố để trống.
-function pkgProgressChart(id) {
-  const G = (window.XD_PKG_PROGRESS?.packages || []).find(x => x.id === id); if (!G?.points?.length) return gap('chưa có mốc tiến độ gói thầu có nguồn.');
-  const pts = G.points.slice().sort((a, b) => a.date.localeCompare(b.date)), byM = new Map(pts.map(x => [x.date.slice(0, 7), x]));
-  const ms = []; for (let k = pts[0].date.slice(0, 7); k <= pts.at(-1).date.slice(0, 7); k = (+k.slice(5) === 12 ? (+k.slice(0, 4) + 1) + '-01' : k.slice(0, 5) + String(+k.slice(5) + 1).padStart(2, '0'))) ms.push(k);
-  const c = lineChart(`Tiến độ ${G.name}`, '% giá trị hợp đồng · lũy kế toàn gói · theo ngày công bố', ms.map(mL), [{name: G.name, color: '#2a9fa3', values: ms.map(k => byM.get(k)?.value ?? null)}],
-    {native: 'bar', unit: '%', digits: 2, zeroBase: true, src: 'Báo Chính phủ',
-      note: 'Giá trị thực hiện lũy kế của toàn gói so với hợp đồng, không phải tiến độ của riêng một nhà thầu trong liên danh.',
-      detail: `${esc(G.definition)}. ${esc(G.contractor)}; chủ đầu tư ${esc(G.owner)}. Mỗi mốc lấy ngày công bố bài (bài không ghi ngày số liệu); tháng không có công bố để trống, không nối hay nội suy. Không đưa lên: ${(G.excluded || []).map(x => `${ext(dmy(x.date) + ' ' + nf(x.value, 1) + '%', x.url)} (${esc(x.why)})`).join('; ')}.`,
-      table: [['Ngày công bố', '% giá trị hợp đồng', 'Câu gốc', 'Nguồn'], pts.map(x => [dmy(x.date), (x.approx ? '~' : '') + nf(x.value, 2), esc(x.quote), ext(x.source, x.url)]).reverse()]});
-  // Mốc và link nguồn từng mốc ngay dưới chart. Thẻ này giữ link ra ngoài (data-fs-keep-links, như khối Trúng thầu)
-  // theo yêu cầu 09/12/2026 "lưu đúng ngày và link nguồn từng mốc"; các thẻ khác vẫn gỡ link theo quy định 02/12/2026.
-  c.dataset.fsKeepLinks = ''; c.querySelector('.pw-src').after(el('div', 'pw-src-note xd-pkg-src', 'Mốc: ' + pts.map(x => `${dmy(x.date)} ${x.approx ? 'khoảng ' : ''}${nf(x.value, (String(x.value).split('.')[1] || '').length)}% · ${ext('nguồn', x.url)}`).join(' — ')));
-  return c;
-}
 function marketPane(p) {
   // 26/11/2026 (người dùng): bỏ mục "Nguồn cầu nào đang có dữ liệu?" (danh sách dẫn link).
   // 28/11/2026: ô số GDP (giá hiện hành), tín dụng — GDP giá so sánh đổi năm gốc từ 2026 nên không so cùng kỳ; vốn đầu tư công ở Thi công hạ tầng (nguồn việc của nhà thầu hạ tầng), ô số ở đó.
@@ -568,17 +553,15 @@ function infraPane(p) {
   // 28/11/2026: vốn NSNN thực hiện theo tháng (Cục Thống kê, tự cập nhật) là nguồn việc của nhà thầu hạ tầng → khâu Đầu vào.
   // Thẻ kế hoạch so giải ngân, đường đua giải ngân (số Bộ Tài chính nhập tay) vẫn bỏ theo quyết định 27/11/2026.
   p.append(kpiTiles([kPi(), kBasket(), kGm(INF, 'Biên gộp 5 nhà thầu hạ tầng', '?section=infra&g=infra-make#mt2'), kRecv(INF, '?section=infra&g=infra-out#mt2')]) || '',
-    // 09/12/2026 (người dùng): Vốn đầu tư công theo tháng → Tiến độ gói thầu → Doanh thu và biên gộp → Chi phí vật liệu → Dòng tiền và phải thu.
-    flow([['xd-st-infra-in', 'Nguồn việc', 'Vốn đầu tư công'], ['xd-st-infra-prog', 'Thi công', 'Tiến độ gói thầu'], ['xd-st-infra-make', 'Kết quả', 'Doanh thu, biên gộp, vật liệu'], ['xd-st-infra-out', 'Dòng tiền', 'Dòng tiền và phải thu']]),
+    // 09/12/2026 (người dùng): bỏ chart tiến độ gói 5.10 Long Thành. Vốn đầu tư công theo tháng → Doanh thu và biên gộp → Chi phí vật liệu → Dòng tiền và phải thu.
+    flow([['xd-st-infra-in', 'Nguồn việc', 'Vốn đầu tư công'], ['xd-st-infra-make', 'Kết quả', 'Doanh thu, biên gộp, vật liệu'], ['xd-st-infra-out', 'Dòng tiền', 'Dòng tiền và phải thu']]),
     stage('infra-in', 'Nguồn việc', 'Vốn đầu tư công'),
     panel('infra-pub', '3.1', 'Vốn đầu tư công — nguồn việc của nhà thầu hạ tầng — đang tăng hay giảm?', [take('xd-40'), take('xd-41')], 'Vốn NSNN thực hiện (Cục Thống kê), khác phạm vi số giải ngân theo kế hoạch của Bộ Tài chính.'),
-    stage('infra-prog', 'Thi công', 'Tiến độ gói thầu'),
-    panel('infra-prog', '3.2', 'Gói thầu lớn đang thi công tới đâu?', pkgProgressChart('long-thanh-5-10'), 'Chỉ đưa mốc đúng gói, cùng định nghĩa, có nguồn chủ đầu tư, ban QLDA hoặc Báo Chính phủ.'),
     stage('infra-make', 'Kết quả', 'Doanh thu, biên gộp, vật liệu'),
-    panel('infra-m', '3.3', 'Biên gộp nhà thầu hạ tầng đang cải thiện hay thu hẹp?', [gmChart(INF, 'Biên gộp theo quý (%)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.'), revChart(INF, 'Doanh thu thuần 5 nhà thầu hạ tầng theo quý (tỷ đồng)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.')]),
-    panel('infra-cost', '3.4', 'Chi phí vật liệu của nhà thầu đường tăng bao nhiêu?', basket, 'Rổ giá vật liệu đặt cạnh biên gộp; chưa so với đơn giá hợp đồng.'),
+    panel('infra-m', '3.2', 'Biên gộp nhà thầu hạ tầng đang cải thiện hay thu hẹp?', [gmChart(INF, 'Biên gộp theo quý (%)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.'), revChart(INF, 'Doanh thu thuần 5 nhà thầu hạ tầng theo quý (tỷ đồng)', 'Số toàn doanh nghiệp; VCG, DPG, LCG gồm mảng ngoài xây lắp.')]),
+    panel('infra-cost', '3.3', 'Chi phí vật liệu của nhà thầu đường tăng bao nhiêu?', basket, 'Rổ giá vật liệu đặt cạnh biên gộp; chưa so với đơn giá hợp đồng.'),
     stage('infra-out', 'Dòng tiền', 'Dòng tiền và phải thu'),
-    panel('infra-cash', '3.5', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', [revCfoChart(INF, 'Doanh thu thuần và CFO từng quý, 5 nhà thầu hạ tầng', 'Số hợp nhất toàn doanh nghiệp: VCG, DPG, LCG gồm mảng ngoài xây lắp (bất động sản, năng lượng).'), recvChart(INF)]));
+    panel('infra-cash', '3.4', 'Tiền thu từ chủ đầu tư có theo kịp doanh thu không?', [revCfoChart(INF, 'Doanh thu thuần và CFO từng quý, 5 nhà thầu hạ tầng', 'Số hợp nhất toàn doanh nghiệp: VCG, DPG, LCG gồm mảng ngoài xây lắp (bất động sản, năng lượng).'), recvChart(INF)]));
 }
 // 03/12/2026 (người dùng): tab 04 Đầu tư & khai thác BOT của trang Xây dựng là BOT Infrastructure Monitor (xd-bot*.js, data/bot-data.js);
 // trang Đầu tư công & BOT cũ (variant publicbot) giữ botPane.
