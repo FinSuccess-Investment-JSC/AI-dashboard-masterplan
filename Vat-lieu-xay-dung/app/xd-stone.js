@@ -59,6 +59,7 @@ function build() {
   if (!D || !pane || pane.querySelector('#xd-stn-cov')) return;
   const ALL = D.series || [];
   const LOOSE = D.loose || [];
+  if (D.srcs && !D._srcExpanded) { D.series.forEach(x => { x.src = x.src.map(([i, pg]) => [D.srcs[i][0], D.srcs[i][1], pg]); }); D._srcExpanded = true; }
 
   /* ---------- khung thẻ (cùng lớp với xd-asphalt.js, xd-glass-tile.js) ---------- */
   const panel = (id, q, nodes, sub) => {
@@ -104,12 +105,15 @@ function build() {
     const ctl = {};
     o.dims.forEach(d => {
       const lab = el('label', 'xd-mp-sel', esc(d.label) + ' <select></select>'), s = lab.querySelector('select');
+      lab.style.maxWidth = '100%'; s.style.maxWidth = '100%'; s.style.minWidth = '0';
       s.setAttribute('aria-label', d.label); s.addEventListener('change', () => { sel[d.k] = s.value; render(); });
       ctl[d.k] = {lab, s}; c._bar.append(lab);
     });
     // Mặc định: lấy theo chuỗi tốt nhất (nhóm, số kỳ) để chart mở ra ít đường, cùng đơn vị, cùng tần suất.
     const best = list[0];
     o.dims.forEach(d => { sel[d.k] = d.any && !(o.pin || []).includes(d.k) ? '*' : d.get(best); });
+    // Mặc định chủng loại (vd đá 1×2): chỉ áp khi có chuỗi; đơn vị/kỳ lấy theo chuỗi tốt nhất của chủng loại đó.
+    Object.entries(o.init || {}).forEach(([k, v]) => { const b = list.find(s => o.dims.find(d => d.k === k)?.get(s) === v); if (!b) return; sel[k] = v; o.dims.forEach(d => { if (!d.any) sel[d.k] = d.get(b); }); });
     const match = (s, skip) => o.dims.every(d => d.k === skip || sel[d.k] === '*' || d.get(s) === sel[d.k]);
     function sync() {
       // Lựa chọn của mỗi bộ lọc = giá trị có chuỗi khi giữ nguyên các bộ lọc còn lại; lựa chọn cũ không còn thì về "Tất cả"/giá trị phổ biến nhất.
@@ -195,9 +199,9 @@ function build() {
   const coVol = company.filter(s => VOL(s.m)), coPrice = company.filter(s => PRICE.has(s.m)), coFin = company.filter(s => !VOL(s.m) && !PRICE.has(s.m));
 
   const cStoneVol = explorer({key: 'xd-stn-svol', list: stoneVol, dims: dimsVol, title: volTitle('đá xây dựng'), lead: 'Sản lượng theo số cơ quan quản lý hoặc thống kê công bố; mỗi tỉnh, mỏ, chỉ tiêu (khai thác, sản xuất, tiêu thụ, công suất cấp phép) là một chuỗi riêng, không cộng, không quy đổi m³ ↔ tấn.'});
-  const cStonePrice = explorer({key: 'xd-stn-sprice', list: stonePrice, dims: dimsPrice, title: priceTitle('đá xây dựng'), lead: PRICE_LEAD});
+  const cStonePrice = explorer({key: 'xd-stn-sprice', list: stonePrice, dims: dimsPrice, init: {mt: 'da_1x2'}, title: priceTitle('đá xây dựng'), lead: PRICE_LEAD});
   const cSandVol = explorer({key: 'xd-stn-cvol', list: sandVol, dims: dimsVol, title: volTitle('cát'), lead: 'Mỗi tỉnh, mỏ, chỉ tiêu là một chuỗi riêng, không cộng, không quy đổi m³ ↔ tấn.'});
-  const cSandPrice = explorer({key: 'xd-stn-cprice', list: sandPrice, dims: dimsPrice, title: priceTitle('cát'), lead: PRICE_LEAD});
+  const cSandPrice = explorer({key: 'xd-stn-cprice', list: sandPrice, dims: dimsPrice, init: {mt: 'cat_be_tong'}, title: priceTitle('cát'), lead: PRICE_LEAD});
   const cCoVol = explorer({key: 'xd-stn-covol', list: coVol, pin: ['tk'], dims: dimsCo([]), title: ({shown, sel, u}) => [`${metName(shown[0].m)} đá của ${sel.tk !== '*' ? sel.tk : [...new Set(shown.map(s => s.tk))].join(', ')} (${unName(u)})`, 'số doanh nghiệp công bố trong BCTN, BCTC'],
     lead: 'Số doanh nghiệp tự công bố (báo cáo thường niên, thuyết minh BCTC). Mỗi doanh nghiệp, mỏ, chỉ tiêu là một chuỗi riêng; "Toàn công ty" là dòng tổng doanh nghiệp in, không phải tổng các mỏ do trang cộng. Năm doanh nghiệp in đơn vị khác (m³/tấn) là chuỗi khác.'});
   const cCoPrice = explorer({key: 'xd-stn-coprice', list: coPrice, pin: ['tk'], dims: dimsCo([]), title: ({shown, u}) => [`Giá bán bình quân doanh nghiệp công bố (${unName(u)})`, [...new Set(shown.map(s => s.tk))].join(', ')], lead: 'Chỉ số giá doanh nghiệp tự in trong báo cáo; trang không tự chia doanh thu cho sản lượng.'});
@@ -214,7 +218,9 @@ function build() {
   const noPrice = el('p', 'pp-gap data-gap', 'Chưa có chuỗi giá đá đã xác minh theo tỉnh, mỏ (đang thu thập công bố giá của các Sở Xây dựng). Chart dưới là chuỗi WiData chưa xác minh.');
   const sections = [
     ['svol', 'Sản lượng đá', [cStoneVol && panel('stn-svol', 'Sản lượng đá xây dựng đang tăng hay giảm, ở tỉnh nào?', [cStoneVol])]],
-    ['sprice', 'Giá đá', [(cStonePrice || wiCard) && panel('stn-sprice', 'Giá đá công bố đang tăng hay đi ngang, ở tỉnh, mỏ nào?', cStonePrice ? [cStonePrice, wiCard] : [noPrice, wiCard])]],
+    // Chart có bộ lọc chiếm cả hàng; chart WiData (chưa xác minh) ở mục riêng bên dưới.
+    ['sprice', 'Giá đá', [cStonePrice ? panel('stn-sprice', 'Giá đá công bố đang tăng hay đi ngang, ở tỉnh, mỏ nào?', [cStonePrice]) : null,
+      wiCard && panel('stn-swi', cStonePrice ? 'Chuỗi đá 1×2 của WiData (chưa xác minh tỉnh, mỏ) đi thế nào?' : 'Giá đá công bố đang tăng hay đi ngang?', cStonePrice ? [wiCard] : [noPrice, wiCard])]],
     ['cvol', 'Sản lượng cát', [cSandVol && panel('stn-cvol', 'Sản lượng cát đang tăng hay giảm, ở tỉnh nào?', [cSandVol])]],
     ['cprice', 'Giá cát', [cSandPrice && panel('stn-cprice', 'Giá cát công bố đang tăng hay đi ngang, ở tỉnh nào?', [cSandPrice])]],
     ['co', 'Hoạt động doanh nghiệp khai thác đá', [

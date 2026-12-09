@@ -218,7 +218,15 @@ def main():
     for c in conflicts: print('  xung đột', c['series_key'], c['frequency'], c['period'], [v['value'] for v in c['values']])
     for c in review: print('  cần đối chiếu', c['company_ticker'], c['mine'], c['period'], [(v['metric'], v['value'], v['file']) for v in c['records']])
     if a.check: return 0
-    payload = {'schema': 1, 'files': [f.name for f in files], 'series': series, 'loose': loose,
+    # Gom tên + link nguồn thành bảng chung (srcs); mỗi chuỗi chỉ giữ [chỉ số, trang]. Frontend nở lại thành [tên, link, trang].
+    srcs, gi = [], {}
+    for s in series:
+        out = []
+        for nm, url, pg in s['src']:
+            if (nm, url) not in gi: gi[(nm, url)] = len(srcs); srcs.append([nm, url])
+            out.append([gi[(nm, url)], pg])
+        s['src'] = out
+    payload = {'schema': 2, 'files': [f.name for f in files], 'srcs': srcs, 'series': series, 'loose': loose,
                'counts': {'rows': len(rows), 'rejected': len(rejected), 'conflicts': len(conflicts), 'review': len(review), 'tiers': dict(tiers)}}
     body = json.dumps(payload, ensure_ascii=False, separators=(',', ':'))
     digest = hashlib.sha256(body.encode('utf-8')).hexdigest()[:16]
