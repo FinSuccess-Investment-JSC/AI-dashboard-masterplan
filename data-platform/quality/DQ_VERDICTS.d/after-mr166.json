@@ -70,6 +70,17 @@
    "next_action": "Read KBC 6M/9M and NTC 9M/2026 BCTC notes (same PDFs as rev_cost rows) and append balances in data/raw/kcn/bctc-notes-2023Q4-2026Q3.csv, then build_kcn_segments.py.",
    "by": "night-worker",
    "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "series_prefix": "data/agri-data.json#$.fin.data.CAP"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "CAP fiscal year ends 30/09. Jul–Sep 2026 is reported inside the audited FY2026 annual statement, so VNDirect has no separate 'Q3' row; WiData fs_nonfin (queried 2026-12-09) has CAP 2026 Q3 (revenue 169.88 bn, NPAT 17.97 bn, audited) and FY2026 annual. Gap is a source/fiscal-calendar mismatch, not a missing filing.",
+   "next_action": "USER DECISION (same as NTL): allow a second source (WiData via the capture pipeline, never hand-copied) when VNDirect lacks a quarter; then add a Wi fallback in fetch_agri_financials.py with source flag per cell.",
+   "by": "night-worker",
+   "at": "2026-12-09"
   }
  ]
 }
