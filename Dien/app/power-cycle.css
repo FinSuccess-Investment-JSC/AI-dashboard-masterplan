@@ -323,3 +323,19 @@ button.cy-chip:hover,button.cy-chip:focus-visible{background:#1D2678;color:#fff}
 /* Theme đặt .chart-title:not(#fs-x) màu navy !important, đè cả nền tối: trả lại màu tiêu đề tối cho tab này */
 html[data-theme="dark"] #power-cycle :is(.chart-title,.card>h3):not(#fs-x){color:#FFD45D!important}
 @media (min-width:761px) and (max-width:1319px){.cy-cm-row{gap:0 10px}}
+.cy-svs-ctl{gap:8px 12px}
+.cy-svs-tk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;flex-basis:100%}
+.cy-svs-tk .cy-pills button{height:26px;padding:0 9px;font-size:12px}
+.cy-svs-act{display:inline-flex;gap:4px}
+.cy-svs-act button{height:26px;padding:0 8px;border:0;background:none;color:#4354B7;font:600 12px/1 Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+:root[data-theme=dark] .cy-svs-act button{color:#8997D6}
+.cy-tbl.cy-svs-t{display:table;width:auto}
+.cy-svs-t thead th{white-space:normal;max-width:96px;vertical-align:bottom}
+.cy-svs-t td,.cy-svs-t th{vertical-align:middle;text-align:right}
+.cy-svs-t td:first-child,.cy-svs-t th:first-child{text-align:left}
+.cy-svs-t .cy-svs-up b{color:#0c6f71}.cy-svs-t .cy-svs-dn b{color:#861C52}
+:root[data-theme=dark] .cy-svs-t .cy-svs-up b{color:#5fc9cb}:root[data-theme=dark] .cy-svs-t .cy-svs-dn b{color:#e58fb6}
+.cy-svs-t td small.cy-na{display:inline;margin-left:4px;font-size:11px;font-weight:500;color:#94A3B8}
+@media (max-width:760px){.cy-svs-t td,.cy-svs-t th{padding:5px 6px}.cy-svs-t tr>:nth-child(3){display:none}.cy-svs-t .cy-svs-up b{color:#0c6f71}.cy-svs-t .cy-svs-dn b{color:#861C52}
+:root[data-theme=dark] .cy-svs-t .cy-svs-up b{color:#5fc9cb}:root[data-theme=dark] .cy-svs-t .cy-svs-dn b{color:#e58fb6}
+.cy-svs-t td small.cy-na{display:block;margin:0}}

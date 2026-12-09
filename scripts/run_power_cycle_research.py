@@ -9,6 +9,7 @@ Không tải mạng. Chạy: python -X utf8 scripts/run_power_cycle_research.py
 from __future__ import annotations
 
 import datetime as dt
+import bisect
 import json
 import sys
 from pathlib import Path
@@ -79,6 +80,25 @@ def month_series(cal, vals):
     for d, v in zip(cal, vals):
         if v is not None:
             out[d[:7]] = v
+    return out
+
+
+TICK_DAILY_START = '2022-12-01'
+
+
+def tickers_daily(cal, tickers, pc):
+    i0 = bisect.bisect_left(cal, TICK_DAILY_START)
+    out = {}
+    for t in pc['views']['all']['tickers']:
+        tk = tickers.get(t)
+        if tk is None:
+            continue
+        row = {}
+        for k, lv in (('p', tk.lv_p), ('t', tk.lv_t)):
+            seg = lv[i0:]
+            b = next((x for x in seg if x), None)
+            row[k] = [None if x is None or not b else round(x / b * 100, 2) for x in seg]
+        out[t] = row
     return out
 
 
@@ -221,6 +241,7 @@ def main():
             'liq_price': cr.basket_preset(cal, TK, mem, 'liquidity_adjusted', basis='price', start=CAP_START),
             'liq_total': cr.basket_preset(cal, TK, mem, 'liquidity_adjusted', basis='total', start=CAP_START),
             'liqw_price': cr.build_basket(cal, TK, mem, 'liqw', 'price'),
+            'liqw_total': cr.build_basket(cal, TK, mem, 'liqw', 'total'),
         }
         old = dict((d, x) for d, x in v['basket'])
         old_l = [old.get(d) for d in cal]
@@ -325,7 +346,9 @@ def main():
 
         # --- bổ sung cho giao diện 05 (09/12/2026): chuỗi ngày, phân rã 3 tháng, đóng góp, định giá ---
         daily = {'p': [r(x, 2) for x in B['ew_price']['nav']], 't': [r(x, 2) for x in B['ew_total']['nav']],
-                 'v': [None if x is None else r(x / 1e9, 2) for x in agg_val]}
+                 'v': [None if x is None else r(x / 1e9, 2) for x in agg_val],
+                 # rổ tỷ trọng theo thanh khoản (trung vị GTGD 60 phiên, không trần) theo ngày: chỉ số nhóm/ngành điện (12/2026)
+                 'l': [r(x, 2) for x in B['liqw_price']['nav']], 'lt': [r(x, 2) for x in B['liqw_total']['nav']]}
         dk = cr.decompose_excess(cal, TK, mem, bl, *DECOMP)
         dkd = cr.decompose_excess(cal, TK, mem, bl, *DECOMP, beta_method='dimson')
         bw = cr.beta_weekly(cal, B['ew_price']['nav'], bl, DECOMP[0], 104)
@@ -408,6 +431,8 @@ def main():
                      'Rổ theo danh sách mã hiện tại (thiên lệch sống sót); xem survivorship.'],
            'data_quality': {'tickers': dq, 'liquidity_now': liq_now},
            'daily_dates': cal, 'daily_vnindex': [r(x, 2) for x in bl],
+           # giá từng mã theo ngày (price/total return, gốc 100 tại TICK_DAILY_START) cho card "cổ phiếu so ngành"
+           'tickers_daily': tickers_daily(cal, tickers, pc), 'tickers_daily_start': TICK_DAILY_START,
            'views': out_views, 'decomposition_hydro_3m': rr(dec), 'survivorship': surv}
     out = rr(out)
     txt = json.dumps(out, ensure_ascii=False, separators=(',', ':'))

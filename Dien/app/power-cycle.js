@@ -1092,39 +1092,57 @@ function s5Insight(vk, S) {
   }
   return `<p class="cy-insight">${esc(s)}.</p>`;
 }
+const s5w = {win: '3M'};
+function s5WinStart(end, w) {
+  if (w === 'YTD') return `${+end.slice(0, 4) - 1}-12-31`;
+  const n = {'1M': 1, '3M': 3, '6M': 6, '1Y': 12}[w] || 3, y = +end.slice(0, 4), m = +end.slice(5, 7) - n;
+  const yy = y + Math.floor((m - 1) / 12), mm = ((m - 1) % 12 + 12) % 12 + 1;
+  return `${yy}-${String(mm).padStart(2, '0')}${end.slice(7)}`;
+}
 function s5Stock(host) {
   kill(charts.px);
   host.querySelectorAll('canvas').forEach(c => window.Chart?.getChart(c)?.destroy());
   const v = V(), R = RV();
   if (!R || !RD.length) { host.innerHTML = '<p class="cy-empty">Chưa nạp dữ liệu nghiên cứu cổ phiếu (data/power-cycle-research.js).</p>'; return; }
   const Dx = D(), {start, end} = priceWindow(), S = stockStatus(st.view, Dx);
-  const i0 = Math.max(0, iOn(start)), i1 = iOn(end);
-  const labels = RD.slice(i0, i1 + 1), P0 = R.daily.p.slice(i0, i1 + 1), V0 = RVN.slice(i0, i1 + 1);
-  const k0 = P0.findIndex(fin), b0 = P0[k0], v0 = V0[k0];
-  const bas = P0.map((x, i) => i >= k0 && fin(x) ? x / b0 * 100 : null), vni = V0.map((y, i) => i >= k0 && fin(y) ? y / v0 * 100 : null);
-  const rs = bas.map((b, i) => fin(b) && fin(vni[i]) ? b / vni[i] * 100 : null);
-  const tick2 = d => d ? d.slice(5, 7) + '/' + d.slice(0, 4) : '';
+  // Khung ngắn riêng cho chart nhóm so ngành (12/2026): ngành = 15 mã, tỷ trọng theo thanh khoản 60 phiên, không trần
+  const SEC = RS.views?.all?.daily?.l || [], cut = st.asof ? st.asof : RD[RD.length - 1];
+  let i1 = iOn(cut); while (i1 > 0 && !fin(SEC[i1])) i1--;
+  const wS = s5WinStart(RD[i1], s5w.win), i0 = Math.max(0, iOn(wS));
+  const labels = RD.slice(i0, i1 + 1), vks = st.view === 'all' ? ORDER.filter(k => k !== 'all' && RV(k)?.daily?.l) : [st.view];
+  const S0 = SEC.slice(i0, i1 + 1), k0 = Math.max(0, S0.findIndex(fin));
+  const idx = arr => { const a = arr.slice(i0, i1 + 1), b0 = a[k0]; return a.map((x, i) => i >= k0 && fin(x) && fin(b0) ? x / b0 * 100 : null); };
+  const sec = idx(SEC), grp = vks.map(k => ({k, v: idx(RV(k).daily.l)}));
+  const rsOf = g => g.map((b, i) => fin(b) && fin(sec[i]) ? b / sec[i] * 100 : null);
+  const lastOf = a => { for (let i = a.length - 1; i >= 0; i--) if (fin(a[i])) return a[i]; return null; };
+  const secR = fin(lastOf(sec)) ? lastOf(sec) / 100 - 1 : null;
+  const grpR = grp.map(g => ({k: g.k, r: fin(lastOf(g.v)) ? lastOf(g.v) / 100 - 1 : null}));
+  const tick2 = d => d ? (s5w.win === '1M' || s5w.win === '3M' ? d.slice(8, 10) + '/' + d.slice(5, 7) : d.slice(5, 7) + '/' + d.slice(0, 4)) : '';
   const idxAfter = d => { let lo = 0, hi = labels.length - 1, k = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (labels[m] > d) { k = m; hi = m - 1; } else lo = m + 1; } return k; };
   const marks = [];
   evs().forEach((e, k) => {
     const color = e.type === 'upturn' ? COL.up : COL.down, sel = k === curEvent();
-    const a = e.signal_known && idxAfter(e.signal_known); if (a != null && a >= 0 && e.signal_known >= start) marks.push({i: a, kind: 'A', color, sel, k, date: e.signal_known});
-    const b = e.B?.date && idxAfter(e.B.date); if (b != null && b >= 0 && e.B.date >= start) marks.push({i: b, kind: 'B', color, sel, k, date: e.B.date});
+    const a = e.signal_known && idxAfter(e.signal_known); if (a != null && a >= 0 && e.signal_known >= labels[0]) marks.push({i: a, kind: 'A', color, sel, k, date: e.signal_known});
+    const b = e.B?.date && idxAfter(e.B.date); if (b != null && b >= 0 && e.B.date >= labels[0]) marks.push({i: b, kind: 'B', color, sel, k, date: e.B.date});
   });
-  const after = st.asof && idxAfter(st.asof) >= 0 ? idxAfter(st.asof) : null;
+  const after = null;  // khung kết thúc tại thời điểm đang chọn
   const N = R.tickers.length, lateNote = st.asof ? ` Số mới nhất ${dmy(RS.asof)}, không theo "Tại thời điểm".` : '';
-  host.innerHTML = `${s5Insight(st.view, S)}
+  const vsTxt = vks.length === 1 ? `${esc(v.label)} ${pct(grpR[0].r)} so với ngành điện ${pct(secR)} → ${fin(grpR[0].r) && fin(secR) ? (grpR[0].r >= secR ? 'mạnh hơn ngành ' : 'yếu hơn ngành ') + ppt((grpR[0].r - secR) * 100) : 'chưa đủ dữ liệu'}`
+    : `Ngành điện ${pct(secR)}; ${grpR.map(g => `${esc(vName(g.k, true))} ${pct(g.r)}`).join(', ')}`;
+  const winLab = {'1M': '1 tháng', '3M': '3 tháng', '6M': '6 tháng', '1Y': '1 năm', 'YTD': 'từ đầu năm'};
+  host.innerHTML = `<p class="cy-insight">${winLab[s5w.win]} tới ${dmy(labels[labels.length - 1])} (price return, rổ tỷ trọng theo thanh khoản): ${vsTxt.replace(/\.$/, '')}.</p>
   <div class="card cy-card cy-wide" data-block-id="cy-s5-status"><div class="chart-title">Trạng thái cổ phiếu ${esc(v.label.toLowerCase())}: 3 tháng tới ${S.w ? dmy(S.w.end) : '—'}</div>
     <div class="chart-sub">Rổ ${N} mã (${esc(R.tickers.join(', '))}) · ${S.w ? `${dmy(S.w.start)}–${dmy(S.w.end)}` : ''} · tô xanh chỉ khi giá tăng và vượt VN-Index</div>${S.html}
     <div class="pw-src">Nguồn: ${esc(SRC.px)}; giá thô, khớp lệnh và sự kiện quyền VNDirect; tự tính</div></div>
   <h4 class="cy-h4">Hiệu suất</h4>
   <div class="card cy-card cy-wide" data-block-id="cy-price" data-update-kind="public" data-cadence="daily">
-    <div class="chart-title">Chỉ số giá rổ ${esc(v.label.toLowerCase())} đi cùng hay ngược VN-Index? (gốc 100 tại ${dmy(labels[k0])})</div>
-    <div class="chart-sub cy-howto"><b>Cách đọc:</b> chart trên là chỉ số giá của rổ (price return, không cộng cổ tức) và VN-Index cùng gốc 100; chart dưới trên 100 là rổ mạnh hơn VN-Index kể từ ngày gốc (chưa điều chỉnh rủi ro); chạm/bấm mốc A, B để mở sự kiện.</div>
-    <div class="chart-sub">Rổ tỷ trọng đều ${N} mã, tái cân bằng đầu quý · VN-Index là chỉ số giá nên so cùng định nghĩa</div>
-    <div class="cy-ctl"><span class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:${COL.basket}"></i>Rổ ${esc(v.label.toLowerCase())} (price return)</span><span class="cy-key"><i style="background:${COL.vn}"></i>VN-Index</span>${marks.length ? '<span class="cy-key"><b class="cy-ab">A</b><b class="cy-ab cy-ab-b">B</b>bấm mốc để xem sự kiện</span>' : ''}</span></div>
-    <div class="cy-ch"><div class="cy-ch-t">Chỉ số giá rổ / VN-Index <small>(gốc 100)</small></div><div class="cy-host" data-h="px"></div></div>
-    <div class="cy-ch"><div class="cy-ch-t">Sức mạnh tương đối rổ / VN-Index <small>(100 = bằng thị trường)</small></div><div class="cy-host" data-h="rs"></div></div>
+    <div class="chart-title">${vks.length === 1 ? `${esc(v.label)} mạnh hay yếu hơn ngành điện?` : 'Nhóm nào mạnh hơn ngành điện?'} (gốc 100 tại ${dmy(labels[k0])})</div>
+    <div class="chart-sub cy-howto"><b>Cách đọc:</b> chart trên là chỉ số giá ${vks.length === 1 ? 'của nhóm' : 'từng nhóm'} và của ngành điện cùng gốc 100; chart dưới trên 100 là nhóm mạnh hơn ngành kể từ ngày gốc; chạm/bấm mốc A, B để mở sự kiện.</div>
+    <div class="chart-sub">Ngành điện = 15 mã điện niêm yết; nhóm và ngành cùng cách tính: tỷ trọng ∝ trung vị GTGD khớp lệnh 60 phiên (không trần, đặt lại đầu quý), price return</div>
+    <div class="cy-ctl"><div class="cy-pills cy-seg" role="group" aria-label="Khung thời gian" data-s5w>${Object.entries(winLab).map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === s5w.win}">${t.charAt(0).toUpperCase() + t.slice(1)}</button>`).join('')}</div>
+      <span class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:${VCOL.all}"></i>Ngành điện</span>${grp.map(g => `<span class="cy-key"><i style="background:${VCOL[g.k]}"></i>${esc(vName(g.k, true))}</span>`).join('')}${marks.length ? '<span class="cy-key"><b class="cy-ab">A</b><b class="cy-ab cy-ab-b">B</b>bấm mốc để xem sự kiện</span>' : ''}</span></div>
+    <div class="cy-ch"><div class="cy-ch-t">Chỉ số giá ${vks.length === 1 ? 'nhóm' : 'các nhóm'} và ngành điện <small>(gốc 100)</small></div><div class="cy-host" data-h="px"></div></div>
+    <div class="cy-ch"><div class="cy-ch-t">Sức mạnh tương đối so với ngành điện <small>(100 = bằng ngành)</small></div><div class="cy-host" data-h="rs"></div></div>
     <div class="pw-src">Nguồn: ${esc(SRC.px)}; tự tính</div>
     ${st.asof ? '<div class="pw-src-note">Vùng xám: sau thời điểm đang chọn.</div>' : ''}
   </div>
@@ -1141,14 +1159,16 @@ function s5Stock(host) {
     const ln = (label, data, color, w = 2) => ({type: 'line', label, data, borderColor: color, backgroundColor: color, borderWidth: w, pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: true});
     const ret = x => fin(x) ? sg(x - 100, 1) + '%' : '—';
     const o1 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `${x.dataset.label}: ${nf(x.raw, 1)} (${ret(x.raw)} từ ${dmy(labels[k0])})`, footer: it => markFoot(it)}, onClick: click, top: 20, offset: false});
-    const c1 = mk(host.querySelector('[data-h="px"]'), {type: 'line', data: {labels, datasets: [ln('Rổ ' + v.label.toLowerCase(), bas, COL.basket), ln('VN-Index', vni, COL.vn)]}, options: o1, aria: 'Chỉ số giá rổ so với VN-Index'}, charts.px, {marks, markLabels: true, after, afterLabel: st.asof ? 'Tại thời điểm ' + dmy(st.asof) : '', group});
-    const o2 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `Rổ/VN-Index = ${nf(x.raw, 1)} (tỷ số, không phải chênh điểm phần trăm)`, footer: it => markFoot(it)}, onClick: click, offset: false});
-    const c2 = mk(host.querySelector('[data-h="rs"]'), {type: 'line', data: {labels, datasets: [{...ln('Sức mạnh tương đối', rs, COL.basket), fill: {target: {value: 100}, above: 'rgba(21,154,156,.12)', below: 'rgba(134,28,82,.10)'}}]}, options: o2, aria: 'Sức mạnh tương đối rổ so với VN-Index'}, charts.px, {marks, after, group});
+    const c1 = mk(host.querySelector('[data-h="px"]'), {type: 'line', data: {labels, datasets: [ln('Ngành điện', sec, VCOL.all, 2.5), ...grp.map(g => ln(vName(g.k, true), g.v, VCOL[g.k], 1.8))]}, options: o1, aria: 'Chỉ số giá nhóm so với ngành điện'}, charts.px, {marks, markLabels: true, after, afterLabel: st.asof ? 'Tại thời điểm ' + dmy(st.asof) : '', group});
+    const o2 = baseOpts(labels, {unit: 'chỉ số', ref: 100, tick: tick2, cb: {title: it => dmy(labels[it[0]?.dataIndex]), label: x => `${x.dataset.label}/ngành = ${nf(x.raw, 1)} (tỷ số, không phải chênh điểm phần trăm)`, footer: it => markFoot(it)}, onClick: click, offset: false, digits: 1});
+    const c2 = mk(host.querySelector('[data-h="rs"]'), {type: 'line', data: {labels, datasets: grp.length === 1 ? [{...ln(vName(grp[0].k, true), rsOf(grp[0].v), VCOL[grp[0].k]), fill: {target: {value: 100}, above: 'rgba(21,154,156,.12)', below: 'rgba(134,28,82,.10)'}}] : grp.map(g => ln(vName(g.k, true), rsOf(g.v), VCOL[g.k], 1.8))}, options: o2, aria: 'Sức mạnh tương đối nhóm so với ngành điện'}, charts.px, {marks, after, group});
     group.charts.push(c1, c2);
   }
+  host.querySelector('[data-s5w]')?.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === s5w.win) return; s5w.win = b.dataset.k; const y = window.scrollY; s5Stock(host); window.scrollTo(0, y); });
   const safe = (n, f) => { try { f(); } catch (e) { console.error('[power-cycle] s5 ' + n, e); } };
   safe('baskets', () => basketsCard(host.querySelector('[data-h="perf2"]'), start, end));
   safe('contrib', () => stockContribCard(host.querySelector('[data-h="perf2"]'), lateNote));
+  safe('svs', () => stockVsSectorCard(host.querySelector('[data-h="perf2"]')));
   safe('liq', () => liqCards(host.querySelector('[data-h="liq"]'), start, end, lateNote));
   safe('val', () => valCards(host.querySelector('[data-h="val"]'), start, Dx));
   if (st.view === 'hydro') safe('dec', () => decompCard(host.querySelector('[data-h="dec"]')));
@@ -1189,6 +1209,62 @@ function stockContribCard(grid, lateNote) {
   ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === ui6.contrib) return; ui6.contrib = b.dataset.k; const g = c.parentNode, nx = c.nextSibling; c.remove(); stockContribCard(g, lateNote); g.insertBefore(g.lastChild, nx); });
   mountLine(c, ts.map(lab), [{name: 'Đóng góp tăng', color: COL.up, values: ts.map(t => X.by_ticker[t] >= 0 ? p100(X.by_ticker[t]) : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ts.map(t => X.by_ticker[t] < 0 ? p100(X.by_ticker[t]) : null)}],
     {unit: 'đ.p.', digits: 1, native: 'stack', stackable: true, zero: true, time: false, aria: 'Đóng góp lợi suất từng mã'});
+}
+/* Từng mã so chỉ số ngành điện (15 mã, tỷ trọng theo thanh khoản 60 phiên): khung, cơ sở và mã chọn riêng; trạng thái giữ khi vẽ lại.
+   Khung kết thúc ở phiên cuối ≤ "Tại thời điểm" có chỉ số ngành; mã thiếu giá ở đầu/cuối khung thì bỏ, không nội suy. */
+const svsUi = {win: '3M', basis: 'p', sel: null, view: null};
+const SVS_WIN = [['1M', '1 tháng', 1], ['3M', '3 tháng', 3], ['6M', '6 tháng', 6], ['1Y', '1 năm', 12], ['YTD', 'Từ đầu năm', 0]];
+let svsK0 = null;
+function stockVsSectorCard(grid) {
+  const TD = RS?.tickers_daily, IX = RS?.views?.all?.daily, ALL = RS?.views?.all?.tickers || [];
+  if (!grid || !TD || !IX?.l || !ALL.length) return;
+  if (svsK0 == null) svsK0 = RD.findIndex(d => d >= RS.tickers_daily_start);
+  const grp = () => st.view === 'all' ? ALL.slice() : (RV()?.tickers || ALL).filter(t => ALL.includes(t));
+  if (svsUi.view !== st.view || !svsUi.sel) { svsUi.view = st.view; svsUi.sel = new Set(grp()); }
+  const b = svsUi.basis, ix = b === 't' ? IX.lt : IX.l, w = SVS_WIN.find(x => x[0] === svsUi.win) || SVS_WIN[1];
+  let i1 = iOn(D()); while (i1 >= 0 && !fin(ix[i1])) i1--;
+  const i0 = i1 > 0 ? iOn(w[2] ? C.addMonthsDate(RD[i1], -w[2]) : (+RD[i1].slice(0, 4) - 1) + '-12-31') : -1;
+  const ok = i0 >= 0 && i0 < i1 && svsK0 >= 0;
+  const rI = ok ? wret(ix, i0, i1) : null;
+  const tv = (t, i) => { const a = TD[t]?.[b], k = i - svsK0; return a && k >= 0 ? a[k] : null; };
+  const L = RS.data_quality?.liquidity_now || {}, sel = ALL.filter(t => svsUi.sel.has(t)), miss = [];
+  const rows = [];
+  sel.forEach(t => {
+    const a0 = ok ? tv(t, i0) : null, a1 = ok ? tv(t, i1) : null, r = fin(a0) && fin(a1) && a0 > 0 ? a1 / a0 - 1 : null;
+    if (!fin(r) || !fin(rI)) { miss.push(t); return; }
+    rows.push({t, r, ex: Math.round((r - rI) * 1000) / 10 || 0, liq: L[t]?.median_value?.['60']});  // đ.p., làm tròn 1 chữ số để dấu và màu khớp số hiện
+  });
+  rows.sort((x, y) => y.ex - x.ex);
+  const bName = b === 't' ? 'cộng cổ tức (total return)' : 'giá (price return)';
+  const sub = ok && fin(rI) ? `Lợi suất mã trừ lợi suất chỉ số ngành điện (đ.p.), ${dmy(RD[i0])}–${dmy(RD[i1])} · ngành ${pct(rI)} · theo ${bName}` : 'Chưa đủ dữ liệu chỉ số ngành tại thời điểm đang chọn';
+  const strong = rows.filter(x => x.ex > 0).length;
+  const note = [rows.length ? `${strong}/${rows.length} mã đã chọn mạnh hơn ngành.` : '', miss.length ? `Không đủ dữ liệu: ${esc(miss.join(', '))}.` : '',
+    'Chỉ số ngành = 15 mã điện, tỷ trọng = trung vị GTGD khớp lệnh 60 phiên / tổng, đặt lại đầu mỗi quý, không trần. GTGD trong bảng là trung vị 60 phiên mới nhất (' + dmy(RS.asof) + ').'].filter(Boolean).join(' ');
+  const c = dcard('cy-s5-svs', 'Từng cổ phiếu mạnh hay yếu hơn ngành điện?', sub, `${SRC.px}; khớp lệnh VNDirect; tự tính`, note,
+    'cột trên 0 là mã mạnh hơn ngành trong khung đã chọn; chỉ số ngành = 15 mã điện, tỷ trọng theo thanh khoản 60 phiên.');
+  c.classList.add('cy-svs');
+  grid.append(c);
+  const ctl = el('div', 'cy-ctl cy-svs-ctl', `<div class="cy-pills cy-seg" role="group" aria-label="Khung thời gian">${SVS_WIN.map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${k === svsUi.win}">${n}</button>`).join('')}</div>
+    <div class="cy-pills cy-seg" role="group" aria-label="Cơ sở lợi suất">${[['p', 'Giá'], ['t', 'Cộng cổ tức']].map(([k, n]) => `<button type="button" data-b="${k}" aria-pressed="${k === b}">${n}</button>`).join('')}</div>
+    <div class="cy-svs-tk"><div class="cy-pills" role="group" aria-label="Chọn mã">${ALL.map(t => `<button type="button" data-t="${t}" aria-pressed="${svsUi.sel.has(t)}">${t}</button>`).join('')}</div>
+    <span class="cy-svs-act"><button type="button" data-a="grp">Cả nhóm</button><button type="button" data-a="none">Bỏ chọn</button></span></div>`);
+  c.querySelector('.chart-sub:not(.cy-howto)').after(ctl);
+  ctl.addEventListener('click', e => {
+    const x = e.target.closest('button'); if (!x) return;
+    if (x.dataset.w) { if (x.dataset.w === svsUi.win) return; svsUi.win = x.dataset.w; }
+    else if (x.dataset.b) { if (x.dataset.b === svsUi.basis) return; svsUi.basis = x.dataset.b; }
+    else if (x.dataset.t) { if (svsUi.sel.has(x.dataset.t)) svsUi.sel.delete(x.dataset.t); else svsUi.sel.add(x.dataset.t); }
+    else if (x.dataset.a) svsUi.sel = new Set(x.dataset.a === 'grp' ? grp() : []);
+    else return;
+    const g = c.parentNode, nx = c.nextSibling, foc = ['w', 'b', 't', 'a'].map(k => x.dataset[k] ? `[data-${k}="${x.dataset[k]}"]` : '').join('');
+    c.remove(); stockVsSectorCard(g); const nc = g.lastChild; g.insertBefore(nc, nx);
+    nc.querySelector?.(foc)?.focus({preventScroll: true});
+  });
+  if (!sel.length) { c.querySelector('.cy-host').innerHTML = '<p class="cy-empty">Chưa chọn mã nào: bấm tên mã hoặc "Cả nhóm".</p>'; return; }
+  if (!rows.length) { c.querySelector('.cy-host').innerHTML = '<p class="cy-empty">Chưa đủ dữ liệu trong khung đang chọn.</p>'; return; }
+  mountLine(c, rows.map(x => x.t), [{name: 'Mạnh hơn ngành', color: COL.up, values: rows.map(x => x.ex >= 0 ? x.ex : null)}, {name: 'Yếu hơn ngành', color: COL.neg, values: rows.map(x => x.ex < 0 ? x.ex : null)}],
+    {unit: 'đ.p.', digits: 1, native: 'stack', stackable: true, zero: true, time: false, aria: 'Lợi suất từng mã trừ lợi suất chỉ số ngành điện'});
+  c.querySelector('.cy-host').after(el('div', 'tbl-wrap cy-scroll', `<table class="cy-tbl cy-mini cy-svs-t" data-fs-bars="1"><thead><tr><th>Mã</th><th>Lợi suất mã</th><th>Ngành</th><th>Chênh (đ.p.)</th><th>GTGD 60 phiên (tỷ đồng)</th></tr></thead><tbody>${rows.map(x => `<tr><th scope="row">${x.t}</th><td>${pct(x.r)}</td><td>${pct(rI)}</td><td class="${x.ex > 0 ? 'cy-svs-up' : x.ex < 0 ? 'cy-svs-dn' : ''}"><b>${sg(x.ex, 1)}</b></td><td>${fin(x.liq) ? nf(x.liq / 1e9, 2) : '—'}${fin(x.liq) && x.liq < 1e9 ? ' <small class="cy-na">thanh khoản thấp</small>' : ''}</td></tr>`).join('')}</tbody></table>`));
 }
 function liqCards(grid, start, end, lateNote) {
   const R = RV(), v = R.daily.v, Dx = D(), g = new Map();
