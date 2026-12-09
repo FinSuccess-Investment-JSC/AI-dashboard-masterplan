@@ -74,7 +74,7 @@ G.register('s1', (root, ctx) => {
     const ck = [key, state.baselineMode, (state.excludedYears || []).join(','), meta().asof].join('|');
     if (calcCache.has(ck)) return calcCache.get(ck);
     const p = CH().points[key], dates = datesOf(p), A = p.f.n_tanker.slice();
-    const B = util.baseline(A, dates, state.baselineMode || 'avg', {excludedYears: state.excludedYears || [], window: 3});
+    const B = util.baseline(A, dates, state.baselineMode || 'prev', {excludedYears: state.excludedYears || [], window: 3});
     const r = {key, p, dates, A, B}; calcCache.set(ck, r); if (calcCache.size > 80) calcCache.delete(calcCache.keys().next().value); return r;
   }
   const sm = (arr, n) => n > 1 ? util.ma(arr, n, 0.6) : arr;
@@ -116,7 +116,7 @@ G.register('s1', (root, ctx) => {
   function brentSeries() { const p = data.market && data.market.prices; return p && (p.brent || p.brent_spot); }
   function kpiBrent() {
     const s = brentSeries(); if (!s || !Array.isArray(s.values) || !s.values.some(isNum)) return null;
-    const d = util.dense(s.dates, s.values), base = util.baseline(d.values, d.dates, state.baselineMode || 'avg', {excludedYears: state.excludedYears || [], window: 3});
+    const d = util.dense(s.dates, s.values), base = util.baseline(d.values, d.dates, state.baselineMode || 'prev', {excludedYears: state.excludedYears || [], window: 3});
     const i = lastIdx(d.values), a = d.values[i], prev = (() => { for (let j = i - 7; j >= Math.max(0, i - 12); j--) if (isNum(d.values[j])) return d.values[j]; return null; })();
     const chg = pctChg(a, prev), b = base[i], dev = isNum(b) && b > 0 ? (a / b - 1) * 100 : null;
     const k = ui.kpi('Brent giao ngay', num(a, 2), {unit: 'USD/thùng', delta: chg, deltaLabel: 'so với 7 ngày trước', deltaText: isNum(chg) ? undefined : '—',
@@ -276,13 +276,13 @@ G.register('s1', (root, ctx) => {
     return {labels: v.labels, vals: v.values, freq, partial: v.partial};
   }
   const perLabel = per => per === 'w' ? 'bình quân/ngày theo tuần' : per === 'm' ? 'bình quân/ngày theo tháng' : per === 'd' ? 'theo ngày' : per.toUpperCase();
-  const baseNote = () => { const m = state.baselineMode || 'avg', ex = (state.excludedYears || []).length ? ' (bỏ năm ' + state.excludedYears.join(', ') + ')' : '';
+  const baseNote = () => { const m = state.baselineMode || 'prev', ex = (state.excludedYears || []).length ? ' (bỏ năm ' + state.excludedYears.join(', ') + ')' : '';
     return 'Cơ sở = ' + ({avg: 'trung bình cùng ngày lịch (±3 ngày) các năm trước, từ 2019' + ex, median: 'trung vị cùng ngày lịch (±3 ngày) các năm trước, từ 2019' + ex,
       prev: 'cùng ngày lịch (±3 ngày) năm trước', trailing: 'trung bình 90 ngày liền trước'}[m] || m) + '.'; };
   const noteEl = (card, html) => { const p = ui.el('p', 'chart-caveat gf-mnote', html); card.el.insertBefore(p, card.foot); return p; };
   function fieldCalc(key, field) {   // {dates, A, B} cho một trường bất kỳ của eo (n_*, capacity_*), baseline theo bộ lọc chung
     const ck = ['f', key, field, state.baselineMode, (state.excludedYears || []).join(','), meta().asof].join('|'); if (calcCache.has(ck)) return calcCache.get(ck);
-    const p = CH().points[key], dates = datesOf(p), A = (p.f[field] || []).slice(), B = util.baseline(A, dates, state.baselineMode || 'avg', {excludedYears: state.excludedYears || [], window: 3});
+    const p = CH().points[key], dates = datesOf(p), A = (p.f[field] || []).slice(), B = util.baseline(A, dates, state.baselineMode || 'prev', {excludedYears: state.excludedYears || [], window: 3});
     const r = {key, p, dates, A, B}; calcCache.set(ck, r); if (calcCache.size > 80) calcCache.delete(calcCache.keys().next().value); return r;
   }
   const hasField = (key, f) => { const p = CH().points[key]; return !!(p && Array.isArray(p.f[f]) && p.f[f].filter(isNum).length >= 120); };

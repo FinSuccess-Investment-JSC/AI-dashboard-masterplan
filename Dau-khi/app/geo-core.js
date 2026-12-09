@@ -28,7 +28,8 @@ const RANGES = ['90D', '180D', 'YTD', '1Y', '3Y', '5Y', 'All'];   // 08/12/2026:
 const FREQS = [['D', 'Ngày'], ['W', 'Tuần'], ['M', 'Tháng'], ['Q', 'Quý'], ['Y', 'Năm']];
 const MAS = [['raw', 'Gốc'], ['ma7', 'MA7'], ['ma14', 'MA14'], ['ma30', 'MA30']];
 const BASES = [['avg', 'TB cùng kỳ các năm trước'], ['median', 'Trung vị cùng kỳ các năm trước'], ['prev', 'Cùng kỳ năm trước'], ['trailing', '90 ngày trước đó']];
-const DEFAULTS = {range: '1Y', freq: 'D', ma: 'raw', baselineMode: 'avg', excludedYears: [], route: null};
+const DEFAULTS = {range: '1Y', freq: 'D', ma: 'raw', baselineMode: 'prev', excludedYears: [], route: null};  // 09/12/2026 (người dùng): cơ sở mặc định = cùng kỳ năm trước
+const BASE_V = 2;  // trạng thái lưu trước bản này luôn có baselineMode 'avg' (lưu cả khi người xem chưa chọn): bỏ một lần để nhận mặc định mới
 const COLORS = {crude: '#D98E04', lng: '#2F6FDE', product: '#7E57C2', baseline: '#8A93A6', neg: '#D6454B', pos: '#1E9E62', gap: '#B8BECC',
   series: ['#2938A8', '#59C5C8', '#861C52', '#C29100', '#6171C5', '#2B8E91', '#8997D6', '#1D2678']};
 const LS_KEY = 'geoflows.v1';
@@ -207,8 +208,8 @@ const store = {
   read() { try { return JSON.parse(localStorage.getItem(LS_KEY) || '{}') || {}; } catch (e) { return {}; } },
   write(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) { /* khong luu duoc */ } }
 };
-function saveState() { if (!active) return; const o = store.read(); o[active] = {range: state.range, freq: state.freq, ma: state.ma, baselineMode: state.baselineMode, excludedYears: state.excludedYears, route: state.route}; o._active = active; store.write(o); }
-function loadState(k) { const o = store.read()[k] || {}; Object.keys(DEFAULTS).forEach(f => { state[f] = o[f] !== undefined ? o[f] : (Array.isArray(DEFAULTS[f]) ? [] : DEFAULTS[f]); }); if (!RANGES.includes(state.range)) state.range = DEFAULTS.range; }
+function saveState() { if (!active) return; const o = store.read(); o[active] = {range: state.range, freq: state.freq, ma: state.ma, baselineMode: state.baselineMode, excludedYears: state.excludedYears, route: state.route, bv: BASE_V}; o._active = active; store.write(o); }
+function loadState(k) { const o = store.read()[k] || {}; if (o.bv !== BASE_V) delete o.baselineMode; Object.keys(DEFAULTS).forEach(f => { state[f] = o[f] !== undefined ? o[f] : (Array.isArray(DEFAULTS[f]) ? [] : DEFAULTS[f]); }); if (!RANGES.includes(state.range)) state.range = DEFAULTS.range; }
 function emit(detail) { version++; const s = subs[active]; if (!s) return; s.seen = version; s.handlers.forEach(h => { try { h(detail); } catch (e) { console.error('[GeoFlows]', e); } }); refreshBar(active); }
 function setState(patch, silent) {
   Object.assign(state, patch); saveState();

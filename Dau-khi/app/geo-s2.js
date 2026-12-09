@@ -9,7 +9,7 @@ const MAJOR = ['hormuz', 'bab_el_mandeb', 'suez', 'malacca', 'cape_good_hope', '
 const TYPES = [['n_tanker', 'Tàu dầu'], ['n_container', 'Tàu container'], ['n_dry_bulk', 'Tàu hàng rời khô'], ['n_general_cargo', 'Tàu hàng tổng hợp'], ['n_roro', 'Tàu Ro-Ro'], ['n_total', 'Tất cả loại tàu']];
 const CAPF = {n_tanker: 'capacity_tanker', n_container: 'capacity_container', n_dry_bulk: 'capacity_dry_bulk', n_general_cargo: 'capacity_general_cargo', n_roro: 'capacity_roro', n_total: 'capacity'};
 const COMP = [['n_tanker', 'Tàu dầu', '#2938A8'], ['n_container', 'Tàu container', '#59C5C8'], ['n_dry_bulk', 'Tàu hàng rời khô', '#C29100'], ['n_general_cargo', 'Tàu hàng tổng hợp', '#861C52'], ['n_roro', 'Tàu Ro-Ro', '#6171C5']];
-const BMODES = [['avg', 'TB các năm trước (theo mùa vụ)'], ['median', 'Trung vị các năm trước (theo mùa vụ)'], ['trailing', '90 ngày trước đó'], ['fixed', 'Cố định (trước sự kiện)'], ['custom', 'Tự chọn (khoảng năm)']];
+const BMODES = [['prev', 'Cùng kỳ năm trước'], ['avg', 'TB các năm trước (theo mùa vụ)'], ['median', 'Trung vị các năm trước (theo mùa vụ)'], ['trailing', '90 ngày trước đó'], ['fixed', 'Cố định (trước sự kiện)'], ['custom', 'Tự chọn (khoảng năm)']];
 const YEAR_COLORS = ['#9AA3B5', '#59C5C8', '#C29100', '#861C52', '#6171C5', '#2B8E91', '#8997D6', '#B45309'];
 const NGAY = {raw: 1, ma7: 7, ma14: 14, ma30: 30};
 const isNum = v => v != null && typeof v === 'number' && isFinite(v);
@@ -36,7 +36,7 @@ G.register('s2', (root, ctx) => {
   const sm = (arr, n) => n > 1 ? util.ma(arr, n, 0.6) : arr;
   const pctChg = (a, b) => isNum(a) && isNum(b) && b > 0 ? (a / b - 1) * 100 : null;
   const portSrc = asOf => ({source: 'IMF PortWatch (AIS)', url: meta().url, asOf: asOf || meta().asof, status: meta().stale ? 'stale' : 'estimate'});
-  const mode = () => BMODES.some(m => m[0] === state.baselineMode) ? state.baselineMode : 'avg';
+  const mode = () => BMODES.some(m => m[0] === state.baselineMode) ? state.baselineMode : 'prev';
   function baselineOf(A, dates, win = 3) {
     const m = mode(), ex = state.excludedYears || [];
     if (m === 'fixed') return util.baseline(A, dates, 'fixed', {from: L.fixedFrom, to: L.fixedTo});
