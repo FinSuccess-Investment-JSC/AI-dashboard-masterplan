@@ -416,41 +416,30 @@ power,Bức tranh ngành > 05Gió & mặt trời,dien-pp-re-share,True,"Tỷ tr�
 power,Bức tranh ngành > 06Sản lượng doanh nghiệp,pco-yoy,True,Sản lượng phát theo tháng (triệu kWh),chart_ok,1,1,3,34,0,0,0,0,,,1144,567
 power,Bức tranh ngành > 06Sản lượng doanh nghiệp,gen:div.pane-subpane:nth-child(9)>div.pco-thermal:nth-child(3)>div.cm-host:nth-child(2)>div.card:nth-child(1),False,Bản đồ nhà máy nhiệt điện của POW và PGV,svg_ok,0,0,0,0,0,0,1,0,,,1144,733
 power,Bức tranh ngành > 07Chính sách,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-power,Bức tranh ngành > Nhiệt điện khí,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-power,Bức tranh ngành > Nguồn cung khí,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-power,Bức tranh ngành > 1. Quy hoạch & Đầu tư,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-power,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Tổng quan,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Tổng quan,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Tổng quan,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Tổng quan,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Nhu cầu điện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Nhu cầu điện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Nhu cầu điện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Nhu cầu điện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Nguồn điện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Nguồn điện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Nguồn điện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Nguồn điện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Dự án,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Dự án,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Dự án,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Dự án,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Lưới điện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Lưới điện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Lưới điện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Lưới điện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Vốn & thực hiện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Vốn & thực hiện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Vốn & thực hiện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Vốn & thực hiện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-power,Bức tranh ngành > Dữ liệu hồ sơ,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-power,Bức tranh ngành > Dữ liệu hồ sơ,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-power,Bức tranh ngành > Dữ liệu hồ sơ,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-power,Bức tranh ngành > Dữ liệu hồ sơ,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
+power,Bức tranh ngành > 08Trúng thầu,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > 08Trúng thầu,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nhiệt điện khí,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nhiệt điện khí,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nguồn cung khí,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nguồn cung khí,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > 1. Quy hoạch & Đầu tư,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > 1. Quy hoạch & Đầu tư,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > 2. Giá điện & Hợp đồng,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > 2. Giá điện & Hợp đồng,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Tổng quan,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Tổng quan,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nhu cầu điện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nhu cầu điện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nguồn điện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Nguồn điện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Dự án,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Dự án,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Lưới điện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Lưới điện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Vốn & thực hiện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Vốn & thực hiện,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
+power,Bức tranh ngành > Dữ liệu hồ sơ,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(1),False,PC1 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,610
+power,Bức tranh ngành > Dữ liệu hồ sơ,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(4)>article.card:nth-child(2),False,TV2 · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,3,0,0,0,0,,,564,610
 power,Tài chính ngành,dien-fin-pnl,True,Doanh thu và lợi nhuận theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,112,0,0,0,0,,,1114,611
 power,Tài chính ngành,dien-fin-season,True,Tính mùa vụ của lợi nhuận theo quý,non_chart,0,0,0,0,0,0,0,0,,,550,539
 power,Tài chính ngành,dien-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
@@ -656,8 +645,8 @@ realestate,Tài chính ngành,re-fin-advance,True,Người mua trả tiền trư
 realestate,Tài chính ngành,re-fin-recv,True,Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,5,146,0,0,0,0,,,550,612
 realestate,Tài chính ngành,re-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,24,0,0,0,0,,,550,612
 realestate,Tài chính ngành,re-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,517
-realestate,Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,659
-realestate,Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,659
+realestate,Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,639
+realestate,Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,639
 realestate,Tài chính ngành,re-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,535
 realestate,Tài chính ngành,re-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,4,124,0,0,0,0,,,550,535
 realestate,Tài chính ngành,re-fin-returns,True,"ROE, ROA, ROCE (%)",chart_ok,1,1,5,139,0,0,0,0,,,1114,617
@@ -677,8 +666,8 @@ realestate,Tài chính ngành > 01Tài chính ngành,re-fin-advance,True,Ngườ
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-recv,True,Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,5,146,0,0,0,0,,,550,612
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,24,0,0,0,0,,,550,612
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,517
-realestate,Tài chính ngành > 01Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,659
-realestate,Tài chính ngành > 01Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,659
+realestate,Tài chính ngành > 01Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,639
+realestate,Tài chính ngành > 01Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,639
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,535
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,4,124,0,0,0,0,,,550,535
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-returns,True,"ROE, ROA, ROCE (%)",chart_ok,1,1,5,139,0,0,0,0,,,1114,617
@@ -887,7 +876,7 @@ textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-27,True,"Bán l�
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-32,True,Tồn kho / doanh số cửa hàng quần áo Mỹ (lần)ⓘ,chart_ok,1,1,1,93,0,0,0,0,,,535,529
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-28,True,Tồn kho và doanh thu nhãn hàng — quý gần nhấti,chart_ok,1,1,2,12,0,0,0,1,,,535,529
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-58,True,EU nhập khẩu may mặc từ ngoài EU,svg_ok,0,0,0,0,0,0,1,0,,,1114,531
-textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-55,True,"Xuất khẩu hàng dệt, may theo thị trường",svg_ok,0,0,0,0,0,0,1,0,,,1114,541
+textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-55,True,"Xuất khẩu hàng dệt, may theo thị trường",svg_ok,0,0,0,0,0,0,1,0,,,1114,560
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-20,True,Thị phần nhập khẩu may mặc của Mỹ (%)ⓘ,chart_ok,1,1,6,32,0,0,0,0,,,550,543
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-36,True,Thị phần Việt Nam và Trung Quốc trong nhập khẩu HS 6204 của Mỹ (% giá trị)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,550,543
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-59,True,Việt Nam trong nhập khẩu may mặc của EU,svg_ok,0,0,0,0,0,0,1,0,,,1114,550
@@ -913,8 +902,8 @@ textile,Tài chính ngành,dm-fin-inv,True,Hàng tồn kho và phải thu theo k
 textile,Tài chính ngành,dm-fin-ccc,True,Số ngày vốn lưu động (ngày),chart_ok,1,1,3,81,0,0,0,0,,,550,623
 textile,Tài chính ngành,dm-fin-wc,True,Vốn lưu động hút hay nhả tiền? (tỷ đồng),chart_ok,1,1,4,28,0,0,0,0,,,550,614
 textile,Tài chính ngành,dm-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,22,0,0,0,0,,,550,614
-textile,Tài chính ngành,dm-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,647
-textile,Tài chính ngành,dm-fin-leverage,True,"Đòn bẩy tài chính theo khâu, theo doanh nghiệp",chart_ok,1,1,3,32,0,0,0,0,,,550,647
+textile,Tài chính ngành,dm-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,626
+textile,Tài chính ngành,dm-fin-leverage,True,"Đòn bẩy tài chính theo khâu, theo doanh nghiệp",chart_ok,1,1,3,32,0,0,0,0,,,550,626
 textile,Tài chính ngành,dm-fin-interest,True,"Gánh nặng lãi vay theo khâu, theo doanh nghiệp",chart_ok,1,1,3,84,0,0,0,0,,,550,648
 textile,Tài chính ngành,dm-fin-fininc,True,Doanh thu tài chính so với chi phí tài chính (tỷ đồng),chart_ok,1,1,4,112,0,0,0,0,,,550,648
 textile,Tài chính ngành,dm-fin-returns,True,"ROE, ROA, ROIC (%)",chart_ok,1,1,5,143,0,0,0,0,,,550,612
@@ -935,8 +924,8 @@ textile,Tài chính ngành > 01Tài chính ngành,dm-fin-inv,True,Hàng tồn kh
 textile,Tài chính ngành > 01Tài chính ngành,dm-fin-ccc,True,Số ngày vốn lưu động (ngày),chart_ok,1,1,3,81,0,0,0,0,,,550,623
 textile,Tài chính ngành > 01Tài chính ngành,dm-fin-wc,True,Vốn lưu động hút hay nhả tiền? (tỷ đồng),chart_ok,1,1,4,28,0,0,0,0,,,550,614
 textile,Tài chính ngành > 01Tài chính ngành,dm-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,22,0,0,0,0,,,550,614
-textile,Tài chính ngành > 01Tài chính ngành,dm-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,647
-textile,Tài chính ngành > 01Tài chính ngành,dm-fin-leverage,True,"Đòn bẩy tài chính theo khâu, theo doanh nghiệp",chart_ok,1,1,3,32,0,0,0,0,,,550,647
+textile,Tài chính ngành > 01Tài chính ngành,dm-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,626
+textile,Tài chính ngành > 01Tài chính ngành,dm-fin-leverage,True,"Đòn bẩy tài chính theo khâu, theo doanh nghiệp",chart_ok,1,1,3,32,0,0,0,0,,,550,626
 textile,Tài chính ngành > 01Tài chính ngành,dm-fin-interest,True,"Gánh nặng lãi vay theo khâu, theo doanh nghiệp",chart_ok,1,1,3,84,0,0,0,0,,,550,648
 textile,Tài chính ngành > 01Tài chính ngành,dm-fin-fininc,True,Doanh thu tài chính so với chi phí tài chính (tỷ đồng),chart_ok,1,1,4,112,0,0,0,0,,,550,648
 textile,Tài chính ngành > 01Tài chính ngành,dm-fin-returns,True,"ROE, ROA, ROIC (%)",chart_ok,1,1,5,143,0,0,0,0,,,550,612
@@ -980,15 +969,15 @@ textile,Tài chính ngành > 04Định giá · Consensus,sector-cs-rec,True,Khuy
 textile,Tài chính ngành > 04Định giá · Consensus,sector-cs-table,True,Chi tiết theo mã9 mã,table,0,0,0,0,0,0,0,5,,,1144,106
 port,Tổng quan ngành,cg-70,True,01Chuỗi giá trị logistics hàng hải,svg_ok,0,0,0,0,0,0,1,0,,,1114,1416
 port,Tổng quan ngành,cg-60,True,"8,20 triệu TEU",svg_ok,0,0,0,0,0,0,1,0,,,1114,861
-port,Tổng quan ngành,cg-62,True,Công suất thiết kế và sản lượng container · Hải Phòng · 2025,chart_ok,1,1,2,4,0,0,0,0,,,1114,488
-port,Tổng quan ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,705
-port,Tổng quan ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,705
+port,Tổng quan ngành,cg-62,True,Công suất thiết kế và sản lượng container · Hải Phòng · 2025,chart_ok,1,1,2,4,0,0,0,0,,,1114,496
+port,Tổng quan ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,671
+port,Tổng quan ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,671
 port,Tổng quan ngành,cg-66,True,So sánh các cảng · Hải Phòng,table,0,0,0,0,0,0,0,1,,,1114,1199
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-70,True,01Chuỗi giá trị logistics hàng hải,svg_ok,0,0,0,0,0,0,1,0,,,1114,1416
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-60,True,"8,20 triệu TEU",svg_ok,0,0,0,0,0,0,1,0,,,1114,861
-port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-62,True,Công suất thiết kế và sản lượng container · Hải Phòng · 2025,chart_ok,1,1,2,4,0,0,0,0,,,1114,488
-port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,705
-port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,705
+port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-62,True,Công suất thiết kế và sản lượng container · Hải Phòng · 2025,chart_ok,1,1,2,4,0,0,0,0,,,1114,496
+port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,671
+port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,671
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-66,True,So sánh các cảng · Hải Phòng,table,0,0,0,0,0,0,0,1,,,1114,1199
 port,Tổng quan ngành > 01Triển vọngVị trí chu kỳ · cung – cầu cụm cảng,cg-02,True,Vị trí trong chu kỳ,non_chart,0,0,0,0,0,0,0,0,,,535,520
 port,Tổng quan ngành > 01Triển vọngVị trí chu kỳ · cung – cầu cụm cảng,cg-09,True,Cung – cầu container hai cụm cảng chính (triệu TEU/năm)ⓘ,table,0,0,0,0,0,0,0,1,,,535,520
@@ -1057,8 +1046,8 @@ port,Tài chính ngành,cg-fin-intensity,True,Cường độ đầu tư,chart_ok
 port,Tài chính ngành,cg-fin-cip,True,XDCB dở dang theo mảng,chart_ok,1,1,4,140,0,0,0,0,,,550,595
 port,Tài chính ngành,cg-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,192,0,0,0,0,,,550,595
 port,Tài chính ngành,cg-fin-recv,True,Phải thu khách hàng theo mảng (tỷ đồng),chart_ok,1,1,4,140,0,0,0,0,,,1114,615
-port,Tài chính ngành,cg-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo mảng (ngày),chart_ok,1,1,4,124,0,0,0,0,,,550,553
-port,Tài chính ngành,cg-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,96,0,0,0,0,,,550,553
+port,Tài chính ngành,cg-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo mảng (ngày),chart_ok,1,1,4,124,0,0,0,0,,,550,574
+port,Tài chính ngành,cg-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,96,0,0,0,0,,,550,574
 port,Tài chính ngành,cg-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,140,0,0,0,0,,,1114,517
 port,Tài chính ngành,cg-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,137,0,0,0,0,,,550,612
 port,Tài chính ngành,cg-fin-interest,True,Chi phí vay và khả năng trả lãi,chart_ok,1,1,3,95,0,0,0,0,,,550,612
@@ -1195,8 +1184,8 @@ agri,Tài chính ngành,nn-fin-season,True,Tính mùa vụ của lợi nhuận t
 agri,Tài chính ngành,nn-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
 agri,Tài chính ngành,nn-fin-margin,True,Biên lợi nhuận theo thời gian (%),chart_ok,1,1,4,112,0,0,0,0,,,550,643
 agri,Tài chính ngành,nn-fin-cost,True,Cơ cấu chi phí trên 100 đồng doanh thu,chart_ok,1,1,6,36,0,0,0,0,,,550,643
-agri,Tài chính ngành,nn-fin-capex,True,CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,6,107,0,0,0,0,,,550,594
-agri,Tài chính ngành,nn-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,142,0,0,0,0,,,550,594
+agri,Tài chính ngành,nn-fin-capex,True,CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,6,107,0,0,0,0,,,550,616
+agri,Tài chính ngành,nn-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,142,0,0,0,0,,,550,616
 agri,Tài chính ngành,nn-fin-cip,True,XDCB dở dang theo nhóm doanh nghiệp,chart_ok,1,1,6,186,0,0,0,0,,,550,591
 agri,Tài chính ngành,nn-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,591
 agri,Tài chính ngành,nn-fin-recv,True,Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,6,186,0,0,0,0,,,1114,611
@@ -1292,10 +1281,10 @@ shipping,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,vt-82,True
 shipping,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,vt-83,True,+2,table,0,0,0,0,0,0,0,1,,,1114,870
 shipping,Tổng quan ngành > 01Triển vọngVị trí chu kỳ · cung tàu mới,vt-02,True,Vị trí trong chu kỳ,non_chart,0,0,0,0,0,0,0,0,,,535,570
 shipping,Tổng quan ngành > 01Triển vọngVị trí chu kỳ · cung tàu mới,vt-25,True,Cung tàu theo phân khúc: orderbook và tăng cung 2027 (%)ⓘ,chart_ok,1,1,2,6,0,0,0,0,,,535,570
-shipping,Bức tranh ngành,vt-21,True,Vận chuyển đường biển của đội tàu Việt Nam (triệu tấn)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,535,508
-shipping,Bức tranh ngành,vt-22,True,Chỉ số giá vận tải biển trong nước (% so cùng kỳ)ⓘ,chart_ok,1,1,2,32,0,0,0,0,,,535,508
-shipping,Bức tranh ngành > 01Toàn ngành,vt-21,True,Vận chuyển đường biển của đội tàu Việt Nam (triệu tấn)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,535,508
-shipping,Bức tranh ngành > 01Toàn ngành,vt-22,True,Chỉ số giá vận tải biển trong nước (% so cùng kỳ)ⓘ,chart_ok,1,1,2,32,0,0,0,0,,,535,508
+shipping,Bức tranh ngành,vt-21,True,Vận chuyển đường biển của đội tàu Việt Nam (triệu tấn)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,535,529
+shipping,Bức tranh ngành,vt-22,True,Chỉ số giá vận tải biển trong nước (% so cùng kỳ)ⓘ,chart_ok,1,1,2,32,0,0,0,0,,,535,529
+shipping,Bức tranh ngành > 01Toàn ngành,vt-21,True,Vận chuyển đường biển của đội tàu Việt Nam (triệu tấn)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,535,529
+shipping,Bức tranh ngành > 01Toàn ngành,vt-22,True,Chỉ số giá vận tải biển trong nước (% so cùng kỳ)ⓘ,chart_ok,1,1,2,32,0,0,0,0,,,535,529
 shipping,Bức tranh ngành > 02Tàu dầu thô,vt-12,True,Cung – cầu tanker dầu thô theo BIMCO (% tăng trưởng)ⓘ,chart_ok,1,1,3,6,0,0,0,0,,,535,570
 shipping,Bức tranh ngành > 02Tàu dầu thô,vt-14,True,VLCC sẵn sàng tại Vịnh Ba Tư và số tàu chốt hợp đồngⓘ,chart_ok,1,1,2,72,0,0,0,0,,,535,570
 shipping,Bức tranh ngành > 02Tàu dầu thô,vt-10,True,Cước tàu dầu: BDTI và BCTI (điểm)ⓘ,chart_ok,1,1,2,192,0,0,0,0,,,535,567
@@ -1733,12 +1722,14 @@ construction,Bức tranh ngành > 04Đầu tư & khai thác BOT,gen:div.xb-group
 construction,Bức tranh ngành > 04Đầu tư & khai thác BOT,gen:div.xb-root:nth-child(2)>div.xb-group:nth-child(8)>section.xb-sec:nth-child(2)>div.card:nth-child(2),False,Thi công và vòng đời khai thác dự kiến của các dự án BOT mới,svg_ok,0,0,0,0,0,0,1,0,,,1144,414
 construction,Bức tranh ngành > 05Chính sách,xd-cs-01,True,Vốn ngân sách thực hiện 10 tháng 2026 đã vượt các năm trước bao nhiêu?,svg_ok,0,0,0,0,0,0,2,2,,,918,857
 construction,Bức tranh ngành > 05Chính sách,xd-cs-02,True,Vốn ngân sách thực hiện có tăng tốc dần trong năm 2026 không?,svg_ok,0,0,0,0,0,0,1,1,,,918,620
-construction,Bức tranh ngành > 1. Vốn đầu tư côngCầu – vốn ngân sách đến nhà thầu,xd-cs-01,True,Vốn ngân sách thực hiện 10 tháng 2026 đã vượt các năm trước bao nhiêu?,svg_ok,0,0,0,0,0,0,2,2,,,918,857
-construction,Bức tranh ngành > 1. Vốn đầu tư côngCầu – vốn ngân sách đến nhà thầu,xd-cs-02,True,Vốn ngân sách thực hiện có tăng tốc dần trong năm 2026 không?,svg_ok,0,0,0,0,0,0,1,1,,,918,620
-construction,Bức tranh ngành > 2. Đấu thầu & cơ chế đặc thùChọn nhà thầu – tốc độ ký hợp đồ,xd-cs-03,True,Chỉ định thầu được dùng cho gói thầu lớn tới mức nào?,svg_ok,0,0,0,0,0,0,1,1,,,918,486
-construction,Bức tranh ngành > 2. Đấu thầu & cơ chế đặc thùChọn nhà thầu – tốc độ ký hợp đồ,xd-cs-04,True,Các luật và cơ chế tháo vướng cho dự án hạ tầng còn hiệu lực đến khi nào?,svg_ok,0,0,0,0,0,0,1,1,,,918,548
-construction,Bức tranh ngành > 3. Giá hợp đồng & PPPBiên lợi nhuận – vốn tư nhân,xd-cs-05,True,"Giá nhiên liệu, vật liệu tăng thì nhà thầu có được bù giá hợp đồng không?",svg_ok,0,0,0,0,0,0,2,2,,,918,905
-construction,Bức tranh ngành > 3. Giá hợp đồng & PPPBiên lợi nhuận – vốn tư nhân,xd-cs-06,True,Nhà nước được góp tối đa bao nhiêu vốn vào một dự án PPP?,svg_ok,0,0,0,0,0,0,1,1,,,918,448
+construction,Bức tranh ngành > 06Trúng thầu,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(1),False,FCN · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,1,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 06Trúng thầu,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(2),False,VCG · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 1. Vốn đầu tư côngCầu – vốn ngân sách đến nhà thầu,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(1),False,FCN · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,1,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 1. Vốn đầu tư côngCầu – vốn ngân sách đến nhà thầu,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(2),False,VCG · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 2. Đấu thầu & cơ chế đặc thùChọn nhà thầu – tốc độ ký hợp đồ,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(1),False,FCN · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,1,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 2. Đấu thầu & cơ chế đặc thùChọn nhà thầu – tốc độ ký hợp đồ,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(2),False,VCG · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 3. Giá hợp đồng & PPPBiên lợi nhuận – vốn tư nhân,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(1),False,FCN · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,1,0,0,0,0,,,564,604
+construction,Bức tranh ngành > 3. Giá hợp đồng & PPPBiên lợi nhuận – vốn tư nhân,gen:div:nth-child(3)>div.pq-pane:nth-child(1)>div.pq-grid:nth-child(5)>article.card:nth-child(2),False,VCG · Giá trị gói có tham gia và giá trị phân bổ,chart_ok,1,1,2,7,0,0,0,0,,,564,604
 construction,Tài chính ngành,xd-fin-pnl,True,Doanh thu và lợi nhuận theo doanh nghiệp (tỷ đồng),chart_ok,1,1,2,56,0,0,0,0,,,1114,611
 construction,Tài chính ngành,xd-fin-gm,True,Biên gộp theo doanh nghiệp (%),chart_ok,1,1,2,56,0,0,0,0,,,550,549
 construction,Tài chính ngành,xd-fin-margin,True,Biên lợi nhuận theo tầng (%),chart_ok,1,1,3,84,0,0,0,0,,,550,549
@@ -2415,55 +2406,55 @@ retail,Tài chính ngành > Chi phí bán hàng/doanh thu,sector-cs-pbtarget,Tru
 retail,Tài chính ngành > Chi phí bán hàng/doanh thu,sector-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,443
 retail,Tài chính ngành > Chi phí bán hàng/doanh thu,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,21,0,0,0,0,,,564,474
 retail,Tài chính ngành > Chi phí bán hàng/doanh thu,sector-cs-table,True,Chi tiết theo mã7 mã,table,0,0,0,0,0,0,0,8,,,1144,106
-livestock,Tổng quan ngành,cn-01,True,Chuỗi giá trị ngành chăn nuôi,svg_ok,0,0,0,0,0,0,1,0,,,1114,1366
-livestock,Tổng quan ngành,cn-05,True,Mô hình kiếm tiền của doanh nghiệp chăn nuôi niêm yết,non_chart,0,0,0,0,0,0,0,0,,,1114,610
-livestock,"Tổng quan ngành > 00Bản đồ ngànhChuỗi ngô, đậu → cám → heo → thịt",cn-01,True,Chuỗi giá trị ngành chăn nuôi,svg_ok,0,0,0,0,0,0,1,0,,,1114,1366
-livestock,"Tổng quan ngành > 00Bản đồ ngànhChuỗi ngô, đậu → cám → heo → thịt",cn-05,True,Mô hình kiếm tiền của doanh nghiệp chăn nuôi niêm yết,non_chart,0,0,0,0,0,0,0,0,,,1114,610
-livestock,Bức tranh ngành,cn-h2,True,"Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới",chart_ok,1,1,4,240,0,0,0,1,,,1114,700
-livestock,Bức tranh ngành,cn-12,True,"Nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,105,0,0,0,1,,,1114,630
-livestock,Bức tranh ngành,cn-f3,True,"Đơn giá nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,177,0,0,0,1,,,1114,630
-livestock,Bức tranh ngành,cn-f4,True,Giá thế giới và đơn giá nhập về Việt Nam,chart_ok,1,1,2,189,0,0,0,1,,,1114,630
-livestock,Bức tranh ngành,cn-f5,True,Cân đối cung cầu thế giới và các nước chính,chart_ok,1,1,3,48,0,0,0,1,,,1114,700
-livestock,Bức tranh ngành,cn-11,True,Sản lượng thức ăn gia súc,chart_ok,1,1,1,36,0,0,0,1,,,1114,567
+livestock,Tổng quan ngành,cn-01,True,Chuỗi giá trị ngành chăn nuôi,svg_ok,0,0,0,0,0,0,1,0,,,1114,1327
+livestock,Tổng quan ngành,cn-05,True,Mô hình kiếm tiền của doanh nghiệp chăn nuôi niêm yết,non_chart,0,0,0,0,0,0,0,0,,,1114,595
+livestock,"Tổng quan ngành > 00Bản đồ ngànhChuỗi ngô, đậu → cám → heo → thịt",cn-01,True,Chuỗi giá trị ngành chăn nuôi,svg_ok,0,0,0,0,0,0,1,0,,,1114,1327
+livestock,"Tổng quan ngành > 00Bản đồ ngànhChuỗi ngô, đậu → cám → heo → thịt",cn-05,True,Mô hình kiếm tiền của doanh nghiệp chăn nuôi niêm yết,non_chart,0,0,0,0,0,0,0,0,,,1114,595
+livestock,Bức tranh ngành,cn-h2,True,"Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới",chart_ok,1,1,4,240,0,0,0,1,,,1114,704
+livestock,Bức tranh ngành,cn-12,True,"Nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,105,0,0,0,1,,,1114,632
+livestock,Bức tranh ngành,cn-f3,True,"Đơn giá nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,177,0,0,0,1,,,1114,632
+livestock,Bức tranh ngành,cn-f4,True,Giá thế giới và đơn giá nhập về Việt Nam,chart_ok,1,1,2,189,0,0,0,1,,,1114,632
+livestock,Bức tranh ngành,cn-f5,True,Cân đối cung cầu thế giới và các nước chính,chart_ok,1,1,3,48,0,0,0,1,,,1114,704
+livestock,Bức tranh ngành,cn-11,True,Sản lượng thức ăn gia súc,chart_ok,1,1,1,36,0,0,0,1,,,1114,568
 livestock,Bức tranh ngành,cn-f1,True,Sản lượng thức ăn và tổng đàn heo so cùng kỳ,chart_ok,1,1,2,55,0,0,0,1,,,1114,560
-livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-h2,True,"Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới",chart_ok,1,1,4,240,0,0,0,1,,,1114,700
-livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-12,True,"Nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,105,0,0,0,1,,,1114,630
-livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f3,True,"Đơn giá nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,177,0,0,0,1,,,1114,630
-livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f4,True,Giá thế giới và đơn giá nhập về Việt Nam,chart_ok,1,1,2,189,0,0,0,1,,,1114,630
-livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f5,True,Cân đối cung cầu thế giới và các nước chính,chart_ok,1,1,3,48,0,0,0,1,,,1114,700
-livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-11,True,Sản lượng thức ăn gia súc,chart_ok,1,1,1,36,0,0,0,1,,,1114,567
+livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-h2,True,"Giá ngô, khô đậu tương, đậu tương, lúa mì thế giới",chart_ok,1,1,4,240,0,0,0,1,,,1114,704
+livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-12,True,"Nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,105,0,0,0,1,,,1114,632
+livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f3,True,"Đơn giá nhập khẩu ngô, đậu tương, lúa mì",chart_ok,1,1,3,177,0,0,0,1,,,1114,632
+livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f4,True,Giá thế giới và đơn giá nhập về Việt Nam,chart_ok,1,1,2,189,0,0,0,1,,,1114,632
+livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f5,True,Cân đối cung cầu thế giới và các nước chính,chart_ok,1,1,3,48,0,0,0,1,,,1114,704
+livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-11,True,Sản lượng thức ăn gia súc,chart_ok,1,1,1,36,0,0,0,1,,,1114,568
 livestock,Bức tranh ngành > 01Thức ăn chăn nuôi,cn-f1,True,Sản lượng thức ăn và tổng đàn heo so cùng kỳ,chart_ok,1,1,2,55,0,0,0,1,,,1114,560
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-21h,True,Tổng đàn heo cuối kỳ so cùng kỳ,chart_ok,1,1,1,20,0,0,0,1,,,1114,532
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-22h,True,Sản lượng thịt heo hơi xuất chuồng,chart_ok,1,1,1,7,0,0,0,1,,,1114,532
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-41,True,Đợt dịch tả heo châu Phi 2025 đi vào tổng đàn và giá heo,chart_ok,1,1,2,44,0,0,0,1,,,1114,560
-livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h1,True,Giá heo hơi ba miền đang hồi hay giảm?,chart_ok,1,1,3,84,0,0,0,1,,,1114,595
+livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h1,True,Giá heo hơi ba miền đang hồi hay giảm?,chart_ok,1,1,3,84,0,0,0,1,,,1114,596
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h8,True,Các nguồn báo giá cùng ngày,chart_ok,1,1,1,8,0,0,0,0,,,1114,464
-livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h9,True,Chênh lệch giá heo hơi giữa các miền,chart_ok,1,1,3,114,0,0,0,1,,,1114,595
+livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h9,True,Chênh lệch giá heo hơi giữa các miền,chart_ok,1,1,3,114,0,0,0,1,,,1114,596
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h7,True,Bao nhiêu tỉnh có giá cao hơn 7 ngày trước?,chart_ok,1,1,3,93,0,0,0,1,,,1114,560
-livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h6,True,Giá heo theo tỉnh: tăng ở diện rộng hay cục bộ?,table,0,0,0,0,0,0,0,2,,,1114,860
-livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-10,True,Giá heo hơi toàn quốc nhiều năm và mùa vụ,chart_ok,1,1,2,205,0,0,0,1,,,1114,595
-livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h10,True,Giá heo hơi so với giá nguyên liệu thức ăn nhập khẩu,chart_ok,1,1,3,140,0,0,0,1,,,1114,595
+livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h6,True,Giá heo theo tỉnh: tăng ở diện rộng hay cục bộ?,table,0,0,0,0,0,0,0,2,,,1114,861
+livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-10,True,Giá heo hơi toàn quốc nhiều năm và mùa vụ,chart_ok,1,1,2,205,0,0,0,1,,,1114,596
+livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-h10,True,Giá heo hơi so với giá nguyên liệu thức ăn nhập khẩu,chart_ok,1,1,3,140,0,0,0,1,,,1114,596
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-30,True,Thịt heo nhập khẩu (HS 0203) lũy kế từ đầu năm,chart_ok,1,1,2,13,0,0,0,1,,,1114,560
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-31,True,Đơn giá thịt heo nhập khẩu hàm ý,chart_ok,1,1,2,13,0,0,0,0,,,550,531
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-32,True,Thịt heo nhập khẩu theo xuất xứ,chart_ok,1,1,1,4,0,0,0,0,,,550,531
 livestock,Bức tranh ngành > 02Chăn nuôi heo,cn-24,True,Sản lượng thịt gia cầm hơi xuất chuồng,chart_ok,1,1,1,12,0,0,0,1,,,1114,532
-livestock,Bức tranh ngành > 03Chính sách,cn-cs-01,True,"Bỏ thuế nhập khẩu ngô, khô đậu tương giúp nhà máy cám tiết kiệm bao nhiêu?",svg_ok,0,0,0,0,0,0,2,0,,,896,578
-livestock,Bức tranh ngành > 03Chính sách,cn-cs-02,True,Thức ăn chăn nuôi không chịu thuế GTGT: vì sao giá cám nội lại đắt thêm 3–5%?,svg_ok,0,0,0,0,0,0,1,0,,,896,634
-livestock,Bức tranh ngành > 1. Thức ăn & đầu vào,cn-cs-01,True,"Bỏ thuế nhập khẩu ngô, khô đậu tương giúp nhà máy cám tiết kiệm bao nhiêu?",svg_ok,0,0,0,0,0,0,2,0,,,896,578
-livestock,Bức tranh ngành > 1. Thức ăn & đầu vào,cn-cs-02,True,Thức ăn chăn nuôi không chịu thuế GTGT: vì sao giá cám nội lại đắt thêm 3–5%?,svg_ok,0,0,0,0,0,0,1,0,,,896,634
-livestock,Bức tranh ngành > 2. Trang trại & dịch bệnh,cn-cs-04,True,Heo phải tiêu hủy vì dịch được nhà nước hỗ trợ bao nhiêu mỗi kg?,svg_ok,0,0,0,0,0,0,1,0,,,896,510
-livestock,Bức tranh ngành > 3. Thịt & thương mại,cn-cs-05,True,Thịt heo đông lạnh nhập khẩu chịu thuế bao nhiêu theo từng hiệp định?,svg_ok,0,0,0,0,0,0,1,0,,,896,658
-livestock,Bức tranh ngành > 3. Thịt & thương mại,cn-cs-06,True,"Thịt heo nhập khẩu đến từ đâu, và thuế có chặn được không?",svg_ok,0,0,0,0,0,0,1,0,,,896,514
-livestock,Bức tranh ngành > 3. Thịt & thương mại,cn-cs-07,True,TP.HCM gom lò giết mổ: thịt heo dồn về đâu?,svg_ok,0,0,0,0,0,0,1,0,,,896,680
+livestock,Bức tranh ngành > 03Chính sách,cn-cs-01,True,"Bỏ thuế nhập khẩu ngô, khô đậu tương giúp nhà máy cám tiết kiệm bao nhiêu?",svg_ok,0,0,0,0,0,0,2,0,,,896,582
+livestock,Bức tranh ngành > 03Chính sách,cn-cs-02,True,Thức ăn chăn nuôi không chịu thuế GTGT: vì sao giá cám nội lại đắt thêm 3–5%?,svg_ok,0,0,0,0,0,0,1,0,,,896,637
+livestock,Bức tranh ngành > 1. Thức ăn & đầu vào,cn-cs-01,True,"Bỏ thuế nhập khẩu ngô, khô đậu tương giúp nhà máy cám tiết kiệm bao nhiêu?",svg_ok,0,0,0,0,0,0,2,0,,,896,582
+livestock,Bức tranh ngành > 1. Thức ăn & đầu vào,cn-cs-02,True,Thức ăn chăn nuôi không chịu thuế GTGT: vì sao giá cám nội lại đắt thêm 3–5%?,svg_ok,0,0,0,0,0,0,1,0,,,896,637
+livestock,Bức tranh ngành > 2. Trang trại & dịch bệnh,cn-cs-04,True,Heo phải tiêu hủy vì dịch được nhà nước hỗ trợ bao nhiêu mỗi kg?,svg_ok,0,0,0,0,0,0,1,0,,,896,513
+livestock,Bức tranh ngành > 3. Thịt & thương mại,cn-cs-05,True,Thịt heo đông lạnh nhập khẩu chịu thuế bao nhiêu theo từng hiệp định?,svg_ok,0,0,0,0,0,0,1,0,,,896,661
+livestock,Bức tranh ngành > 3. Thịt & thương mại,cn-cs-06,True,"Thịt heo nhập khẩu đến từ đâu, và thuế có chặn được không?",svg_ok,0,0,0,0,0,0,1,0,,,896,517
+livestock,Bức tranh ngành > 3. Thịt & thương mại,cn-cs-07,True,TP.HCM gom lò giết mổ: thịt heo dồn về đâu?,svg_ok,0,0,0,0,0,0,1,0,,,896,683
 livestock,Tài chính ngành,cn-fin-pnl,True,Doanh thu và lợi nhuận theo nhóm (tỷ đồng),chart_ok,1,1,3,84,0,0,0,0,,,1114,611
 livestock,Tài chính ngành,cn-fin-season,True,Tính mùa vụ của lợi nhuận theo quý,non_chart,0,0,0,0,0,0,0,0,,,550,539
 livestock,Tài chính ngành,cn-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
 livestock,Tài chính ngành,cn-fin-margin,True,Biên lợi nhuận theo thời gian (%),chart_ok,1,1,4,112,0,0,0,0,,,550,643
 livestock,Tài chính ngành,cn-fin-cost,True,Cơ cấu chi phí trên 100 đồng doanh thu,chart_ok,1,1,6,18,0,0,0,0,,,550,643
-livestock,Tài chính ngành,cn-fin-capex,True,CAPEX theo nhóm (tỷ đồng),chart_ok,1,1,3,45,0,0,0,0,,,550,594
-livestock,Tài chính ngành,cn-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,141,0,0,0,0,,,550,594
-livestock,Tài chính ngành,cn-fin-cip,True,XDCB dở dang theo nhóm,chart_ok,1,1,3,92,0,0,0,0,,,550,591
-livestock,Tài chính ngành,cn-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,591
+livestock,Tài chính ngành,cn-fin-capex,True,CAPEX theo nhóm (tỷ đồng),chart_ok,1,1,3,45,0,0,0,0,,,550,588
+livestock,Tài chính ngành,cn-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,141,0,0,0,0,,,550,588
+livestock,Tài chính ngành,cn-fin-cip,True,XDCB dở dang theo nhóm,chart_ok,1,1,3,92,0,0,0,0,,,550,592
+livestock,Tài chính ngành,cn-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,592
 livestock,Tài chính ngành,cn-fin-recv,True,Phải thu khách hàng theo nhóm (tỷ đồng),chart_ok,1,1,3,92,0,0,0,0,,,1114,611
 livestock,Tài chính ngành,cn-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo nhóm (ngày),chart_ok,1,1,3,80,0,0,0,0,,,550,571
 livestock,Tài chính ngành,cn-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,81,0,0,0,0,,,550,571
@@ -2473,20 +2464,20 @@ livestock,Tài chính ngành,cn-fin-interest,True,Chi phí vay và khả năng t
 livestock,Tài chính ngành,cn-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,539
 livestock,Tài chính ngành,cn-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,5,140,0,0,0,0,,,550,539
 livestock,Tài chính ngành,cn-fin-returns,True,"ROE, ROA, ROIC (%)",chart_ok,1,1,5,143,0,0,0,0,,,1114,549
-livestock,Tài chính ngành,cn-fin-dupont,True,Phân rã ROE (DuPont),chart_ok,1,1,4,108,0,0,0,0,,,550,590
-livestock,Tài chính ngành,cn-fin-roic-cycle,True,ROIC và chu kỳ vốn,chart_ok,1,1,3,86,0,0,0,0,,,550,590
+livestock,Tài chính ngành,cn-fin-dupont,True,Phân rã ROE (DuPont),chart_ok,1,1,4,108,0,0,0,0,,,550,563
+livestock,Tài chính ngành,cn-fin-roic-cycle,True,ROIC và chu kỳ vốn,chart_ok,1,1,3,86,0,0,0,0,,,550,563
 livestock,Tài chính ngành,cn-fin-map,True,Bản đồ hiệu quả vốn,svg_ok,0,0,0,0,0,0,1,0,,,550,513
 livestock,Tài chính ngành,cn-fin-pool,True,Vốn đầu tư so với lợi nhuận tạo ra,chart_ok,1,1,2,6,0,0,0,0,,,550,513
-livestock,Tài chính ngành,cn-fin-method,True,Phương pháp & tải dữ liệu BCTC hợp nhất · 5 doanh nghiệp · Q1/2019 – Q3/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,64
+livestock,Tài chính ngành,cn-fin-method,True,Phương pháp & tải dữ liệu BCTC hợp nhất · 5 doanh nghiệp · Q1/2019 – Q3/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,63
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-pnl,True,Doanh thu và lợi nhuận theo nhóm (tỷ đồng),chart_ok,1,1,3,84,0,0,0,0,,,1114,611
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-season,True,Tính mùa vụ của lợi nhuận theo quý,non_chart,0,0,0,0,0,0,0,0,,,550,539
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-margin,True,Biên lợi nhuận theo thời gian (%),chart_ok,1,1,4,112,0,0,0,0,,,550,643
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-cost,True,Cơ cấu chi phí trên 100 đồng doanh thu,chart_ok,1,1,6,18,0,0,0,0,,,550,643
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-capex,True,CAPEX theo nhóm (tỷ đồng),chart_ok,1,1,3,45,0,0,0,0,,,550,594
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,141,0,0,0,0,,,550,594
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-cip,True,XDCB dở dang theo nhóm,chart_ok,1,1,3,92,0,0,0,0,,,550,591
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,591
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-capex,True,CAPEX theo nhóm (tỷ đồng),chart_ok,1,1,3,45,0,0,0,0,,,550,588
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,141,0,0,0,0,,,550,588
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-cip,True,XDCB dở dang theo nhóm,chart_ok,1,1,3,92,0,0,0,0,,,550,592
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,592
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-recv,True,Phải thu khách hàng theo nhóm (tỷ đồng),chart_ok,1,1,3,92,0,0,0,0,,,1114,611
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo nhóm (ngày),chart_ok,1,1,3,80,0,0,0,0,,,550,571
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,81,0,0,0,0,,,550,571
@@ -2496,67 +2487,67 @@ livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-interest,True,Chi ph�
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,539
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,5,140,0,0,0,0,,,550,539
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-returns,True,"ROE, ROA, ROIC (%)",chart_ok,1,1,5,143,0,0,0,0,,,1114,549
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-dupont,True,Phân rã ROE (DuPont),chart_ok,1,1,4,108,0,0,0,0,,,550,590
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-roic-cycle,True,ROIC và chu kỳ vốn,chart_ok,1,1,3,86,0,0,0,0,,,550,590
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-dupont,True,Phân rã ROE (DuPont),chart_ok,1,1,4,108,0,0,0,0,,,550,563
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-roic-cycle,True,ROIC và chu kỳ vốn,chart_ok,1,1,3,86,0,0,0,0,,,550,563
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-map,True,Bản đồ hiệu quả vốn,svg_ok,0,0,0,0,0,0,1,0,,,550,513
 livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-pool,True,Vốn đầu tư so với lợi nhuận tạo ra,chart_ok,1,1,2,6,0,0,0,0,,,550,513
-livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-method,True,Phương pháp & tải dữ liệu BCTC hợp nhất · 5 doanh nghiệp · Q1/2019 – Q3/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,64
-livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,sector-co-dash,True,Chuỗi khép kín thức ăn – giống – heo,svg_ok,0,0,0,0,0,0,1,1,,,1144,1039
-livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-06,True,Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,550,519
-livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-22,True,Biên gộp và biên ròng (% doanh thu thuần)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,550,519
-livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-d1,True,Doanh thu và lợi nhuận theo quý,chart_ok,1,1,2,24,0,0,0,1,,,1114,899
-livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-d2,True,Biên gộp so với giá heo bình quân quý,chart_ok,1,1,2,24,0,0,0,0,,,535,1658
+livestock,Tài chính ngành > 01Tài chính ngành,cn-fin-method,True,Phương pháp & tải dữ liệu BCTC hợp nhất · 5 doanh nghiệp · Q1/2019 – Q3/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,63
+livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,sector-co-dash,True,Chuỗi khép kín thức ăn – giống – heo,svg_ok,0,0,0,0,0,0,1,1,,,1144,1040
+livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-06,True,Doanh thu và lợi nhuận (nghìn tỷ đồng)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,550,520
+livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-22,True,Biên gộp và biên ròng (% doanh thu thuần)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,550,520
+livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-d1,True,Doanh thu và lợi nhuận theo quý,chart_ok,1,1,2,24,0,0,0,1,,,1114,903
+livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-d2,True,Biên gộp so với giá heo bình quân quý,chart_ok,1,1,2,24,0,0,0,0,,,535,1646
 livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,cn-60,True,Kế hoạch 2026 và kết quả gần nhất (tỷ đồng)ⓘ,non_chart,0,0,0,0,0,0,0,0,,,1114,354
-livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,gen:section.pp-panel:nth-child(7)>div.pp-main:nth-child(2)>section.financial-comparison:nth-child(1)>div.card:nth-child(2),False,Xu hướng tài chính theo kỳ,chart_ok,1,1,4,46,0,0,0,0,,,533,799
-livestock,Tài chính ngành > 03Định giá,valuation-history,True,"P/E, P/B từng mã theo ngày từ 2018",chart_ok,1,1,5,4080,0,0,0,0,,,1144,602
-livestock,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(1),False,P/B so với ROE: DBC rẻ hơn đường xu hướng 49%,chart_ok,1,1,2,7,0,0,0,0,,,565,514
-livestock,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(2),False,"Biên gộp so với ROE: HAG biên gộp cao nhất (39%); DBC biên gộp 15%, ROE 12%",chart_ok,1,1,1,5,0,0,0,0,,,565,514
+livestock,Tài chính ngành > 02Doanh nghiệp niêm yết,gen:section.pp-panel:nth-child(7)>div.pp-main:nth-child(2)>section.financial-comparison:nth-child(1)>div.card:nth-child(2),False,Xu hướng tài chính theo kỳ,chart_ok,1,1,4,46,0,0,0,0,,,533,781
+livestock,Tài chính ngành > 03Định giá,valuation-history,True,"P/E, P/B từng mã theo ngày từ 2018",chart_ok,1,1,5,4080,0,0,0,0,,,1144,604
+livestock,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(1),False,P/B so với ROE: DBC rẻ hơn đường xu hướng 49%,chart_ok,1,1,2,7,0,0,0,0,,,565,512
+livestock,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(2),False,"Biên gộp so với ROE: HAG biên gộp cao nhất (39%); DBC biên gộp 15%, ROE 12%",chart_ok,1,1,1,5,0,0,0,0,,,565,512
 livestock,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(3),False,"Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá DBC mua ~14,7 đồng lợi nhuận, ~1,1 đồng trả về bằng cổ tức tiền",chart_ok,1,1,2,10,0,0,0,0,,,565,518
 livestock,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(4),False,"EV/dòng tiền cho doanh nghiệp so với P/E: DBC P/E 6,8x, EV/dòng tiền 32,6x — rẻ trên lợi nhuận nhưng dòng tiền còn thấp",chart_ok,1,1,2,9,0,0,0,0,,,565,518
-livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > 04Định giá · Consensus,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Biên gộp,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Biên gộp,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Biên gộp,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Biên gộp,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Biên gộp,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Biên gộp,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Biên gộp,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Biên ròng,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Biên ròng,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Biên ròng,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Biên ròng,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Biên ròng,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Biên ròng,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Biên ròng,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Doanh thu,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Doanh thu,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Doanh thu,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Doanh thu,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Doanh thu,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Doanh thu,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Doanh thu,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Lãi gộp,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Lãi gộp,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Lãi gộp,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Lãi gộp,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Lãi gộp,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Lãi gộp,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Lãi gộp,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Lãi ròng,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Lãi ròng,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Lãi ròng,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Lãi ròng,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Lãi ròng,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Lãi ròng,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Lãi ròng,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Biên EBITDA,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Biên EBITDA,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Biên EBITDA,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Biên EBITDA,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Biên EBITDA,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Biên EBITDA,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Biên EBITDA,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > ROE (TTM),sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > ROE (TTM),sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > ROE (TTM),sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > ROE (TTM),sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > ROE (TTM),sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > ROE (TTM),sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > ROE (TTM),sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
-livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,578
+livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-pb,True,P/B ngành chăn nuôi theo tuần,chart_ok,1,1,2,363,0,0,0,0,,,1144,579
 livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,2,0,0,0,0,,,564,311
 livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,5,0,0,0,0,,,564,363
-livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,324
+livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,6,0,0,0,0,,,564,325
 livestock,Tài chính ngành > Nợ vay ròng/EBITDA,sector-cs-table,True,Chi tiết theo mã5 mã,table,0,0,0,0,0,0,0,3,,,1144,106
 dairy,Tổng quan ngành,sua-01,True,Chuỗi giá trị ngành sữaⓘ,non_chart,0,0,0,0,0,0,0,0,,,1114,777
 dairy,Tổng quan ngành,sua-o1,True,Cơ cấu chi phí trên 100 đồng doanh thu (đồng),svg_ok,0,0,0,0,0,0,1,1,,,1114,475
@@ -3073,8 +3064,8 @@ pharma,Bức tranh ngành > 01Toàn ngành,duoc-m-143,True,Cơ cấu nhập kh�
 pharma,Bức tranh ngành > 01Toàn ngành,duoc-m-144,True,Dịch chuyển cơ cấu nguồn nhập khẩu,chart_ok,1,1,7,84,0,0,0,0,,,565,573
 pharma,Bức tranh ngành > 01Toàn ngành,duoc-m-145,True,Xuất nhập khẩu thuốc thành phẩm (HS 3004),chart_ok,1,1,3,36,0,0,0,0,,,1144,513
 pharma,Bức tranh ngành > 01Toàn ngành,duoc-m-151,True,Động lượng ngành: tăng trưởng so cùng kỳ theo tháng,table,0,0,0,0,0,0,0,1,,,1144,369
-pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-api,True,Kim ngạch nhập khẩu nguyên phụ liệu dược,chart_ok,1,1,1,106,0,0,0,0,,,550,663
-pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-origin,True,Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước,chart_ok,1,1,3,318,0,0,0,0,,,550,663
+pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-api,True,Kim ngạch nhập khẩu nguyên phụ liệu dược,chart_ok,1,1,1,106,0,0,0,0,,,550,653
+pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-origin,True,Cơ cấu nhập khẩu nguyên phụ liệu dược theo nước,chart_ok,1,1,3,318,0,0,0,0,,,550,653
 pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-iip,True,"IIP sản xuất thuốc, hóa dược và dược liệu",chart_ok,1,1,2,188,0,0,0,0,,,550,630
 pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-drugs,True,Nhập khẩu dược phẩm thành phẩm,chart_ok,1,1,1,94,0,0,0,0,,,550,630
 pharma,Bức tranh ngành > 02Sản xuất dược,duoc-p-revenue,True,Doanh thu thuần,chart_ok,1,1,1,31,0,0,0,0,,,550,535

@@ -59,6 +59,7 @@ LAYOUT_JS = r"""
   if (stack > innerHeight * 0.4) out.bar_overlap.push({type: 'sticky-stack-too-tall', px: Math.round(stack), viewport_h: innerHeight});
   for (let i = 0; i < bars.length; i++) for (let j = i + 1; j < bars.length; j++) {
     const a = bars[i], b = bars[j]; if (a.e.contains(b.e) || b.e.contains(a.e)) continue;
+    if ([a, b].some(o => o.e.matches('.cl-tools.cl-sticky')) && [a, b].some(o => o.e.matches('.cl-nav'))) continue;  // period picker overlaid on the sub-tab row by design
     const ox = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left), oy = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
     if (ox > 20 && oy > 6) out.bar_overlap.push({type: 'bars-overlap', a: desc(a.e), b: desc(b.e), overlap_px: Math.round(oy)});
   }

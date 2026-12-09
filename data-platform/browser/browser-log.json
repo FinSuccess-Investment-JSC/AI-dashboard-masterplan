@@ -1,6 +1,6 @@
 {
  "oil": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Dau-khi/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Dau-khi/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -9,7 +9,7 @@
   "external_failures": []
  },
  "sugar": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Sugar/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Sugar/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -18,7 +18,7 @@
   "external_failures": []
  },
  "bank": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/Bank/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/Bank/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -27,7 +27,7 @@
   "external_failures": []
  },
  "securities": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Chung-khoan/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Chung-khoan/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -36,7 +36,7 @@
   "external_failures": []
  },
  "power": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Dien/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Dien/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -45,7 +45,7 @@
   "external_failures": []
  },
  "realestate": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Bat-dong-san/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Bat-dong-san/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -54,7 +54,7 @@
   "external_failures": []
  },
  "industrial": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/Bat-dong-san-KCN/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/Bat-dong-san-KCN/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -63,7 +63,7 @@
   "external_failures": []
  },
  "textile": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Det-may/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Det-may/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -72,7 +72,7 @@
   "external_failures": []
  },
  "port": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Cang-bien/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Cang-bien/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -81,7 +81,7 @@
   "external_failures": []
  },
  "agri": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Nong-nghiep/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Nong-nghiep/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -90,7 +90,7 @@
   "external_failures": []
  },
  "seafood": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/Thuy-san/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/Thuy-san/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -99,7 +99,7 @@
   "external_failures": []
  },
  "shipping": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Van-tai-bien/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Van-tai-bien/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -108,7 +108,7 @@
   "external_failures": []
  },
  "aviation": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Hang-khong/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Hang-khong/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -117,7 +117,7 @@
   "external_failures": []
  },
  "steel": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Thep/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Thep/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -126,7 +126,7 @@
   "external_failures": []
  },
  "construction": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/Xay-dung/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/Xay-dung/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -135,7 +135,7 @@
   "external_failures": []
  },
  "materials": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Vat-lieu-xay-dung/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Vat-lieu-xay-dung/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -144,7 +144,7 @@
   "external_failures": []
  },
  "plastic": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Nhua/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Nhua/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -153,7 +153,7 @@
   "external_failures": []
  },
  "insurance": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Bao-hiem/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Bao-hiem/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -162,7 +162,7 @@
   "external_failures": []
  },
  "retail": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/Ban-le/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/Ban-le/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -171,16 +171,42 @@
   "external_failures": []
  },
  "livestock": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Chan-nuoi/?v=20261209T044853Z-ui-layout",
-  "console_errors": [],
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Chan-nuoi/?v=20261209T052319Z-ui-subnav",
+  "console_errors": [
+   {
+    "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "loc": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2"
+   },
+   {
+    "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "loc": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2"
+   },
+   {
+    "text": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+    "loc": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
+   }
+  ],
   "page_errors": [],
   "unhandled_rejections": [],
   "http_errors": [],
   "failed_requests": [],
-  "external_failures": []
+  "external_failures": [
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+    "status": "net::ERR_CONNECTION_TIMED_OUT"
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+    "status": "net::ERR_CONNECTION_TIMED_OUT"
+   },
+   {
+    "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+    "status": "net::ERR_CONNECTION_TIMED_OUT"
+   }
+  ]
  },
  "dairy": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Sua/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Sua/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -189,7 +215,7 @@
   "external_failures": []
  },
  "beer": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Bia/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Bia/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -198,7 +224,7 @@
   "external_failures": []
  },
  "auto": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/O-to-xe-may/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/O-to-xe-may/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -207,7 +233,7 @@
   "external_failures": []
  },
  "pharma": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Duoc/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Duoc/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -216,7 +242,7 @@
   "external_failures": []
  },
  "fertilizer": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Phan-bon/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Phan-bon/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -225,7 +251,7 @@
   "external_failures": []
  },
  "chloralkali": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Xut-clo/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Xut-clo/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -234,7 +260,7 @@
   "external_failures": []
  },
  "telecom": {
-  "url": "http://127.0.0.1:56552/AI-dashboard-masterplan/Vien-thong/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60164/AI-dashboard-masterplan/Vien-thong/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -243,7 +269,7 @@
   "external_failures": []
  },
  "rubber": {
-  "url": "http://127.0.0.1:56553/AI-dashboard-masterplan/Cao-su/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60171/AI-dashboard-masterplan/Cao-su/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -252,7 +278,7 @@
   "external_failures": []
  },
  "pangasius": {
-  "url": "http://127.0.0.1:56554/AI-dashboard-masterplan/Ca-tra/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60161/AI-dashboard-masterplan/Ca-tra/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],
@@ -261,7 +287,7 @@
   "external_failures": []
  },
  "shrimp": {
-  "url": "http://127.0.0.1:56555/AI-dashboard-masterplan/Tom/?v=20261209T044853Z-ui-layout",
+  "url": "http://127.0.0.1:60165/AI-dashboard-masterplan/Tom/?v=20261209T052319Z-ui-subnav",
   "console_errors": [],
   "page_errors": [],
   "unhandled_rejections": [],

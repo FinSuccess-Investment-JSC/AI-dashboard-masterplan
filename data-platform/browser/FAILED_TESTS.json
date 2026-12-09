@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-09 12:01:21",
- "version": "20261209T044853Z-ui-layout",
- "count": 2,
+ "generated": "2026-12-09 12:36:56",
+ "version": "20261209T053144Z-ui-subnav",
+ "count": 5,
  "failures": [
   {
    "route": "oil",
@@ -16,6 +16,24 @@
    "title": "Bản đồ hệ thống cung cấp dầu Việt Nam",
    "kind": "text_token_null",
    "detail": "lấy lại từ bản đồ hệ thống khí hoặc ghi null; công trình trên bờ"
+  },
+  {
+   "route": "livestock",
+   "kind": "console_error",
+   "detail": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+   "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2"
+  },
+  {
+   "route": "livestock",
+   "kind": "console_error",
+   "detail": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+   "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2"
+  },
+  {
+   "route": "livestock",
+   "kind": "console_error",
+   "detail": "Failed to load resource: net::ERR_CONNECTION_TIMED_OUT",
+   "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2"
   }
  ]
 }

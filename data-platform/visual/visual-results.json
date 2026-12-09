@@ -1,7 +1,7 @@
 {
- "version": "20261209T044853Z-ui-layout",
+ "version": "20261209T053144Z-ui-subnav",
  "mode": "current",
- "seconds": 715,
+ "seconds": 807,
  "viewports": [
   "1920x1080",
   "1440x900",
@@ -125,11 +125,11 @@
    "route": "power",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 7092,
+   "page_h": 7130,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 13.372,
+   "size_note": "size 1920x7092 -> 1920x7130"
   },
   {
    "viewport": "1920x1080",
@@ -180,11 +180,11 @@
    "route": "realestate",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9164,
+   "page_h": 9143,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 3.257,
+   "size_note": "size 1920x9164 -> 1920x9143"
   },
   {
    "viewport": "1920x1080",
@@ -227,7 +227,7 @@
    "page_h": 10893,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.033,
+   "pct_changed": 0.036,
    "size_note": ""
   },
   {
@@ -290,11 +290,11 @@
    "route": "port",
    "tab": "00-Tổng-quan-ngành",
    "label": "Tổng quan ngành",
-   "page_h": 4880,
+   "page_h": 4872,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.032,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 2.539,
+   "size_note": "size 1920x4880 -> 1920x4872"
   },
   {
    "viewport": "1920x1080",
@@ -337,7 +337,7 @@
    "page_h": 2117,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.077,
    "size_note": ""
   },
   {
@@ -523,8 +523,8 @@
    "label": "Bức tranh ngành",
    "page_h": 1080,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
+   "status": "review",
+   "pct_changed": 7.893,
    "size_note": ""
   },
   {
@@ -821,7 +821,7 @@
    "page_h": 1369,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.058,
    "size_note": ""
   },
   {
@@ -829,11 +829,11 @@
    "route": "auto",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 5389,
+   "page_h": 5928,
    "note": "",
-   "status": "review",
-   "pct_changed": 24.933,
-   "size_note": "size 1920x5928 -> 1920x5389"
+   "status": "ok",
+   "pct_changed": 0.022,
+   "size_note": ""
   },
   {
    "viewport": "1920x1080",
@@ -843,7 +843,7 @@
    "page_h": 8819,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.319,
+   "pct_changed": 0.341,
    "size_note": "size 1920x8797 -> 1920x8819"
   },
   {
@@ -854,7 +854,7 @@
    "page_h": 2392,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.078,
    "size_note": ""
   },
   {
@@ -909,7 +909,7 @@
    "page_h": 3119,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.024,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -920,7 +920,7 @@
    "page_h": 7452,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.026,
+   "pct_changed": 0.004,
    "size_note": ""
   },
   {
@@ -931,7 +931,7 @@
    "page_h": 8777,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.026,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -942,7 +942,7 @@
    "page_h": 2731,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.03,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -1104,11 +1104,11 @@
    "route": "pangasius",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9481,
+   "page_h": 9459,
    "note": "",
    "status": "review",
-   "pct_changed": 12.498,
-   "size_note": "size 1920x9499 -> 1920x9481"
+   "pct_changed": 12.722,
+   "size_note": "size 1920x9499 -> 1920x9459"
   },
   {
    "viewport": "1920x1080",
@@ -1247,11 +1247,11 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 8965,
+   "page_h": 8988,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "pct_changed": 0.353,
+   "size_note": "size 1440x8965 -> 1440x8988"
   },
   {
    "viewport": "1440x900",
@@ -1283,7 +1283,7 @@
    "page_h": 7169,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.007,
    "size_note": ""
   },
   {
@@ -1291,11 +1291,11 @@
    "route": "power",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9801,
+   "page_h": 9792,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 4.573,
+   "size_note": "size 1440x9801 -> 1440x9792"
   },
   {
    "viewport": "1440x900",
@@ -1335,11 +1335,11 @@
    "route": "realestate",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9424,
+   "page_h": 9404,
    "note": "",
    "status": "review",
-   "pct_changed": 12.794,
-   "size_note": "size 1440x9449 -> 1440x9424"
+   "pct_changed": 13.057,
+   "size_note": "size 1440x9449 -> 1440x9404"
   },
   {
    "viewport": "1440x900",
@@ -1382,7 +1382,7 @@
    "page_h": 11185,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.004,
    "size_note": ""
   },
   {
@@ -1445,11 +1445,11 @@
    "route": "port",
    "tab": "00-Tổng-quan-ngành",
    "label": "Tổng quan ngành",
-   "page_h": 5465,
+   "page_h": 5519,
    "note": "",
    "status": "review",
-   "pct_changed": 3.85,
-   "size_note": "size 1440x5545 -> 1440x5465"
+   "pct_changed": 4.289,
+   "size_note": "size 1440x5545 -> 1440x5519"
   },
   {
    "viewport": "1440x900",
@@ -1467,11 +1467,11 @@
    "route": "port",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9112,
+   "page_h": 9133,
    "note": "",
    "status": "review",
-   "pct_changed": 7.905,
-   "size_note": "size 1440x9103 -> 1440x9112"
+   "pct_changed": 8.147,
+   "size_note": "size 1440x9103 -> 1440x9133"
   },
   {
    "viewport": "1440x900",
@@ -1489,44 +1489,44 @@
    "route": "agri",
    "tab": "00-Tổng-quan-ngành",
    "label": "Tổng quan ngành",
-   "page_h": 2333,
+   "page_h": 2317,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 11.569,
+   "size_note": "size 1440x2333 -> 1440x2317"
   },
   {
    "viewport": "1440x900",
    "route": "agri",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 2850,
+   "page_h": 2828,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.027,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 9.614,
+   "size_note": "size 1440x2850 -> 1440x2828"
   },
   {
    "viewport": "1440x900",
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9160,
+   "page_h": 9130,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 13.098,
+   "size_note": "size 1440x9160 -> 1440x9130"
   },
   {
    "viewport": "1440x900",
    "route": "agri",
    "tab": "03-Chủ-đề-nóng",
    "label": "Chủ đề nóng",
-   "page_h": 2456,
+   "page_h": 2341,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 14.673,
+   "size_note": "size 1440x2456 -> 1440x2341"
   },
   {
    "viewport": "1440x900",
@@ -1679,7 +1679,7 @@
    "page_h": 1078,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.041,
    "size_note": ""
   },
   {
@@ -1866,7 +1866,7 @@
    "page_h": 9012,
    "note": "",
    "status": "review",
-   "pct_changed": 13.444,
+   "pct_changed": 13.431,
    "size_note": "size 1440x9052 -> 1440x9012"
   },
   {
@@ -1984,11 +1984,11 @@
    "route": "auto",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 5416,
+   "page_h": 5920,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 23.785,
+   "size_note": "size 1440x5416 -> 1440x5920"
   },
   {
    "viewport": "1440x900",
@@ -2262,7 +2262,7 @@
    "page_h": 9644,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.021,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2358,11 +2358,11 @@
    "route": "oil",
    "tab": "03-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 8791,
+   "page_h": 8811,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.334,
-   "size_note": "size 1366x8769 -> 1366x8791"
+   "pct_changed": 0.57,
+   "size_note": "size 1366x8769 -> 1366x8811"
   },
   {
    "viewport": "1366x768",
@@ -2383,7 +2383,7 @@
    "page_h": 1974,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.037,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2394,7 +2394,7 @@
    "page_h": 3505,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.026,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2402,11 +2402,11 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9095,
+   "page_h": 9117,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.345,
-   "size_note": "size 1366x9073 -> 1366x9095"
+   "pct_changed": 0.582,
+   "size_note": "size 1366x9073 -> 1366x9117"
   },
   {
    "viewport": "1366x768",
@@ -2416,7 +2416,7 @@
    "page_h": 3253,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.044,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2438,7 +2438,7 @@
    "page_h": 7192,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.003,
    "size_note": ""
   },
   {
@@ -2446,11 +2446,11 @@
    "route": "power",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9931,
+   "page_h": 9902,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 7.97,
+   "size_note": "size 1366x9931 -> 1366x9902"
   },
   {
    "viewport": "1366x768",
@@ -2490,11 +2490,11 @@
    "route": "realestate",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9549,
+   "page_h": 9528,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "status": "review",
+   "pct_changed": 3.317,
+   "size_note": "size 1366x9549 -> 1366x9528"
   },
   {
    "viewport": "1366x768",
@@ -2537,7 +2537,7 @@
    "page_h": 11278,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.004,
    "size_note": ""
   },
   {
@@ -2578,11 +2578,11 @@
    "route": "textile",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 8413,
+   "page_h": 8434,
    "note": "",
    "status": "review",
-   "pct_changed": 13.009,
-   "size_note": "size 1366x8438 -> 1366x8413"
+   "pct_changed": 12.741,
+   "size_note": "size 1366x8438 -> 1366x8434"
   },
   {
    "viewport": "1366x768",
@@ -2603,7 +2603,7 @@
    "page_h": 5686,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.029,
    "size_note": ""
   },
   {
@@ -2622,11 +2622,11 @@
    "route": "port",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9183,
+   "page_h": 9204,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.307,
-   "size_note": "size 1366x9162 -> 1366x9183"
+   "pct_changed": 0.561,
+   "size_note": "size 1366x9162 -> 1366x9204"
   },
   {
    "viewport": "1366x768",
@@ -2666,11 +2666,11 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9267,
+   "page_h": 9311,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "pct_changed": 0.487,
+   "size_note": "size 1366x9267 -> 1366x9311"
   },
   {
    "viewport": "1366x768",
@@ -2735,7 +2735,7 @@
    "page_h": 2153,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.087,
+   "pct_changed": 0.036,
    "size_note": ""
   },
   {
@@ -2746,7 +2746,7 @@
    "page_h": 3270,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.061,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2754,11 +2754,11 @@
    "route": "aviation",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9760,
+   "page_h": 9782,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.029,
-   "size_note": ""
+   "pct_changed": 0.313,
+   "size_note": "size 1366x9760 -> 1366x9782"
   },
   {
    "viewport": "1366x768",
@@ -2768,7 +2768,7 @@
    "page_h": 4378,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.045,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2800,8 +2800,8 @@
    "label": "Tài chính ngành",
    "page_h": 9108,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.0,
+   "status": "review",
+   "pct_changed": 5.305,
    "size_note": ""
   },
   {
@@ -2834,7 +2834,7 @@
    "page_h": 1101,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.042,
    "size_note": ""
   },
   {
@@ -2842,11 +2842,11 @@
    "route": "construction",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 6109,
+   "page_h": 6131,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "pct_changed": 0.504,
+   "size_note": "size 1366x6109 -> 1366x6131"
   },
   {
    "viewport": "1366x768",
@@ -2867,7 +2867,7 @@
    "page_h": 2640,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.044,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2878,7 +2878,7 @@
    "page_h": 5183,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.048,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -2889,7 +2889,7 @@
    "page_h": 6062,
    "note": "",
    "status": "review",
-   "pct_changed": 11.995,
+   "pct_changed": 11.98,
    "size_note": "size 1366x6080 -> 1366x6062"
   },
   {
@@ -2900,7 +2900,7 @@
    "page_h": 1196,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.186,
+   "pct_changed": 0.106,
    "size_note": ""
   },
   {
@@ -2930,11 +2930,11 @@
    "route": "plastic",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9228,
+   "page_h": 9237,
    "note": "",
-   "status": "review",
-   "pct_changed": 4.941,
-   "size_note": "size 1366x9215 -> 1366x9228"
+   "status": "ok",
+   "pct_changed": 0.332,
+   "size_note": "size 1366x9215 -> 1366x9237"
   },
   {
    "viewport": "1366x768",
@@ -2974,11 +2974,11 @@
    "route": "retail",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9140,
+   "page_h": 9131,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.336,
-   "size_note": "size 1366x9118 -> 1366x9140"
+   "status": "review",
+   "pct_changed": 4.996,
+   "size_note": "size 1366x9118 -> 1366x9131"
   },
   {
    "viewport": "1366x768",
@@ -3018,11 +3018,11 @@
    "route": "livestock",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9103,
+   "page_h": 9094,
    "note": "",
-   "status": "ok",
-   "pct_changed": 0.337,
-   "size_note": "size 1366x9081 -> 1366x9103"
+   "status": "review",
+   "pct_changed": 4.909,
+   "size_note": "size 1366x9081 -> 1366x9094"
   },
   {
    "viewport": "1366x768",
@@ -3263,7 +3263,7 @@
    "page_h": 1751,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.017,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3274,7 +3274,7 @@
    "page_h": 5574,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.036,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3285,7 +3285,7 @@
    "page_h": 8979,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.034,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3296,7 +3296,7 @@
    "page_h": 3008,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.047,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3395,7 +3395,7 @@
    "page_h": 2307,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.036,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3406,7 +3406,7 @@
    "page_h": 3025,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.054,
+   "pct_changed": 0.323,
    "size_note": ""
   },
   {
@@ -3417,7 +3417,7 @@
    "page_h": 9774,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.342,
+   "pct_changed": 0.455,
    "size_note": "size 1366x9752 -> 1366x9774"
   },
   {
@@ -3428,7 +3428,7 @@
    "page_h": 3049,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.054,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3458,11 +3458,11 @@
    "route": "shrimp",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9647,
+   "page_h": 9669,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
-   "size_note": ""
+   "pct_changed": 0.462,
+   "size_note": "size 1366x9647 -> 1366x9669"
   },
   {
    "viewport": "1366x768",
@@ -3557,8 +3557,8 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14614,
-   "note": "truncated 14614->12000px",
+   "page_h": 14659,
+   "note": "truncated 14659->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -3670,7 +3670,7 @@
    "page_h": 2623,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.043,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3681,7 +3681,7 @@
    "page_h": 1888,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.035,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3692,7 +3692,7 @@
    "page_h": 15918,
    "note": "truncated 15918->12000px",
    "status": "ok",
-   "pct_changed": 0.039,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3703,7 +3703,7 @@
    "page_h": 3054,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.017,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3777,8 +3777,8 @@
    "route": "port",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14949,
-   "note": "truncated 14949->12000px",
+   "page_h": 14993,
+   "note": "truncated 14993->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -3821,8 +3821,8 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 15216,
-   "note": "truncated 15216->12000px",
+   "page_h": 15261,
+   "note": "truncated 15261->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -3909,8 +3909,8 @@
    "route": "aviation",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17128,
-   "note": "truncated 17128->12000px",
+   "page_h": 17150,
+   "note": "truncated 17150->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -3953,8 +3953,8 @@
    "route": "steel",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14740,
-   "note": "truncated 14740->12000px",
+   "page_h": 14762,
+   "note": "truncated 14762->12000px",
    "status": "review",
    "pct_changed": 10.83,
    "size_note": ""
@@ -3978,7 +3978,7 @@
    "page_h": 3990,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.099,
+   "pct_changed": 0.063,
    "size_note": ""
   },
   {
@@ -3989,7 +3989,7 @@
    "page_h": 1820,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.038,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -3997,11 +3997,11 @@
    "route": "construction",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9644,
+   "page_h": 9689,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.019,
-   "size_note": ""
+   "pct_changed": 0.605,
+   "size_note": "size 768x9644 -> 768x9689"
   },
   {
    "viewport": "768x1024",
@@ -4011,7 +4011,7 @@
    "page_h": 3003,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.019,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4085,8 +4085,8 @@
    "route": "plastic",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14964,
-   "note": "truncated 14964->12000px",
+   "page_h": 14996,
+   "note": "truncated 14996->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4129,8 +4129,8 @@
    "route": "retail",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14853,
-   "note": "truncated 14853->12000px",
+   "page_h": 14875,
+   "note": "truncated 14875->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4198,7 +4198,7 @@
    "page_h": 3216,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.042,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4209,7 +4209,7 @@
    "page_h": 2825,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.036,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4217,10 +4217,10 @@
    "route": "dairy",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 15054,
-   "note": "truncated 15054->12000px",
+   "page_h": 15077,
+   "note": "truncated 15077->12000px",
    "status": "ok",
-   "pct_changed": 0.025,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4231,7 +4231,7 @@
    "page_h": 6340,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.026,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4261,8 +4261,8 @@
    "route": "beer",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14854,
-   "note": "truncated 14854->12000px",
+   "page_h": 14876,
+   "note": "truncated 14876->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4305,8 +4305,8 @@
    "route": "auto",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14677,
-   "note": "truncated 14677->12000px",
+   "page_h": 14699,
+   "note": "truncated 14699->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4349,8 +4349,8 @@
    "route": "pharma",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14650,
-   "note": "truncated 14650->12000px",
+   "page_h": 14671,
+   "note": "truncated 14671->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4561,7 +4561,7 @@
    "page_h": 4438,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.0,
+   "pct_changed": 0.001,
    "size_note": ""
   },
   {
@@ -4569,8 +4569,8 @@
    "route": "pangasius",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 15904,
-   "note": "truncated 15904->12000px",
+   "page_h": 15926,
+   "note": "truncated 15926->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4668,8 +4668,8 @@
    "route": "oil",
    "tab": "03-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 16790,
-   "note": "truncated 16790->12000px",
+   "page_h": 16812,
+   "note": "truncated 16812->12000px",
    "status": "ok",
    "pct_changed": 0.0,
    "size_note": ""
@@ -4712,8 +4712,8 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 16083,
-   "note": "truncated 16083->12000px",
+   "page_h": 16128,
+   "note": "truncated 16128->12000px",
    "status": "review",
    "pct_changed": 13.107,
    "size_note": ""
@@ -4844,8 +4844,8 @@
    "route": "industrial",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17769,
-   "note": "truncated 17769->12000px",
+   "page_h": 17836,
+   "note": "truncated 17836->12000px",
    "status": "ok",
    "pct_changed": 0.029,
    "size_note": ""
@@ -4957,7 +4957,7 @@
    "page_h": 4774,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.022,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4968,7 +4968,7 @@
    "page_h": 3939,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.029,
+   "pct_changed": 0.0,
    "size_note": ""
   },
   {
@@ -4976,10 +4976,10 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17069,
-   "note": "truncated 17069->12000px",
+   "page_h": 17113,
+   "note": "truncated 17113->12000px",
    "status": "review",
-   "pct_changed": 13.4,
+   "pct_changed": 13.387,
    "size_note": ""
   },
   {
@@ -4990,7 +4990,7 @@
    "page_h": 4412,
    "note": "",
    "status": "ok",
-   "pct_changed": 0.09,
+   "pct_changed": 0.053,
    "size_note": ""
   },
   {
@@ -5108,8 +5108,8 @@
    "route": "steel",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 16106,
-   "note": "truncated 16106->12000px",
+   "page_h": 16128,
+   "note": "truncated 16128->12000px",
    "status": "review",
    "pct_changed": 13.12,
    "size_note": ""
@@ -5724,8 +5724,8 @@
    "route": "pangasius",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17591,
-   "note": "truncated 17591->12000px",
+   "page_h": 17635,
+   "note": "truncated 17635->12000px",
    "status": "review",
    "pct_changed": 12.962,
    "size_note": ""
@@ -5872,7 +5872,7 @@
    "route": "power",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 7092,
+   "page_h": 7130,
    "note": ""
   },
   {
@@ -5912,7 +5912,7 @@
    "route": "realestate",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9164,
+   "page_h": 9143,
    "note": ""
   },
   {
@@ -5992,7 +5992,7 @@
    "route": "port",
    "tab": "00-Tổng-quan-ngành",
    "label": "Tổng quan ngành",
-   "page_h": 4880,
+   "page_h": 4872,
    "note": ""
   },
   {
@@ -6384,7 +6384,7 @@
    "route": "auto",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 5389,
+   "page_h": 5928,
    "note": ""
   },
   {
@@ -6584,7 +6584,7 @@
    "route": "pangasius",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9481,
+   "page_h": 9459,
    "note": ""
   },
   {
@@ -6688,7 +6688,7 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 8965,
+   "page_h": 8988,
    "note": ""
   },
   {
@@ -6720,7 +6720,7 @@
    "route": "power",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9801,
+   "page_h": 9792,
    "note": ""
   },
   {
@@ -6752,7 +6752,7 @@
    "route": "realestate",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9424,
+   "page_h": 9404,
    "note": ""
   },
   {
@@ -6832,7 +6832,7 @@
    "route": "port",
    "tab": "00-Tổng-quan-ngành",
    "label": "Tổng quan ngành",
-   "page_h": 5465,
+   "page_h": 5519,
    "note": ""
   },
   {
@@ -6848,7 +6848,7 @@
    "route": "port",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9112,
+   "page_h": 9133,
    "note": ""
   },
   {
@@ -6864,7 +6864,7 @@
    "route": "agri",
    "tab": "00-Tổng-quan-ngành",
    "label": "Tổng quan ngành",
-   "page_h": 2333,
+   "page_h": 2317,
    "note": ""
   },
   {
@@ -6872,7 +6872,7 @@
    "route": "agri",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 2850,
+   "page_h": 2828,
    "note": ""
   },
   {
@@ -6880,7 +6880,7 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9160,
+   "page_h": 9130,
    "note": ""
   },
   {
@@ -6888,7 +6888,7 @@
    "route": "agri",
    "tab": "03-Chủ-đề-nóng",
    "label": "Chủ đề nóng",
-   "page_h": 2456,
+   "page_h": 2341,
    "note": ""
   },
   {
@@ -7224,7 +7224,7 @@
    "route": "auto",
    "tab": "01-Bức-tranh-ngành",
    "label": "Bức tranh ngành",
-   "page_h": 5416,
+   "page_h": 5920,
    "note": ""
   },
   {
@@ -7496,7 +7496,7 @@
    "route": "oil",
    "tab": "03-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 8791,
+   "page_h": 8811,
    "note": ""
   },
   {
@@ -7528,7 +7528,7 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9095,
+   "page_h": 9117,
    "note": ""
   },
   {
@@ -7560,7 +7560,7 @@
    "route": "power",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9931,
+   "page_h": 9902,
    "note": ""
   },
   {
@@ -7592,7 +7592,7 @@
    "route": "realestate",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9549,
+   "page_h": 9528,
    "note": ""
   },
   {
@@ -7656,7 +7656,7 @@
    "route": "textile",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 8413,
+   "page_h": 8434,
    "note": ""
   },
   {
@@ -7688,7 +7688,7 @@
    "route": "port",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9183,
+   "page_h": 9204,
    "note": ""
   },
   {
@@ -7720,7 +7720,7 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9267,
+   "page_h": 9311,
    "note": ""
   },
   {
@@ -7784,7 +7784,7 @@
    "route": "aviation",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9760,
+   "page_h": 9782,
    "note": ""
   },
   {
@@ -7848,7 +7848,7 @@
    "route": "construction",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 6109,
+   "page_h": 6131,
    "note": ""
   },
   {
@@ -7912,7 +7912,7 @@
    "route": "plastic",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9228,
+   "page_h": 9237,
    "note": ""
   },
   {
@@ -7944,7 +7944,7 @@
    "route": "retail",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9140,
+   "page_h": 9131,
    "note": ""
   },
   {
@@ -7976,7 +7976,7 @@
    "route": "livestock",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9103,
+   "page_h": 9094,
    "note": ""
   },
   {
@@ -8296,7 +8296,7 @@
    "route": "shrimp",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9647,
+   "page_h": 9669,
    "note": ""
   },
   {
@@ -8368,8 +8368,8 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14614,
-   "note": "truncated 14614->12000px"
+   "page_h": 14659,
+   "note": "truncated 14659->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8528,8 +8528,8 @@
    "route": "port",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14949,
-   "note": "truncated 14949->12000px"
+   "page_h": 14993,
+   "note": "truncated 14993->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8560,8 +8560,8 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 15216,
-   "note": "truncated 15216->12000px"
+   "page_h": 15261,
+   "note": "truncated 15261->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8624,8 +8624,8 @@
    "route": "aviation",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17128,
-   "note": "truncated 17128->12000px"
+   "page_h": 17150,
+   "note": "truncated 17150->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8656,8 +8656,8 @@
    "route": "steel",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14740,
-   "note": "truncated 14740->12000px"
+   "page_h": 14762,
+   "note": "truncated 14762->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8688,7 +8688,7 @@
    "route": "construction",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 9644,
+   "page_h": 9689,
    "note": ""
   },
   {
@@ -8752,8 +8752,8 @@
    "route": "plastic",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14964,
-   "note": "truncated 14964->12000px"
+   "page_h": 14996,
+   "note": "truncated 14996->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8784,8 +8784,8 @@
    "route": "retail",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14853,
-   "note": "truncated 14853->12000px"
+   "page_h": 14875,
+   "note": "truncated 14875->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8848,8 +8848,8 @@
    "route": "dairy",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 15054,
-   "note": "truncated 15054->12000px"
+   "page_h": 15077,
+   "note": "truncated 15077->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8880,8 +8880,8 @@
    "route": "beer",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14854,
-   "note": "truncated 14854->12000px"
+   "page_h": 14876,
+   "note": "truncated 14876->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8912,8 +8912,8 @@
    "route": "auto",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14677,
-   "note": "truncated 14677->12000px"
+   "page_h": 14699,
+   "note": "truncated 14699->12000px"
   },
   {
    "viewport": "768x1024",
@@ -8944,8 +8944,8 @@
    "route": "pharma",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 14650,
-   "note": "truncated 14650->12000px"
+   "page_h": 14671,
+   "note": "truncated 14671->12000px"
   },
   {
    "viewport": "768x1024",
@@ -9104,8 +9104,8 @@
    "route": "pangasius",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 15904,
-   "note": "truncated 15904->12000px"
+   "page_h": 15926,
+   "note": "truncated 15926->12000px"
   },
   {
    "viewport": "768x1024",
@@ -9176,8 +9176,8 @@
    "route": "oil",
    "tab": "03-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 16790,
-   "note": "truncated 16790->12000px"
+   "page_h": 16812,
+   "note": "truncated 16812->12000px"
   },
   {
    "viewport": "375x812",
@@ -9208,8 +9208,8 @@
    "route": "sugar",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 16083,
-   "note": "truncated 16083->12000px"
+   "page_h": 16128,
+   "note": "truncated 16128->12000px"
   },
   {
    "viewport": "375x812",
@@ -9304,8 +9304,8 @@
    "route": "industrial",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17769,
-   "note": "truncated 17769->12000px"
+   "page_h": 17836,
+   "note": "truncated 17836->12000px"
   },
   {
    "viewport": "375x812",
@@ -9400,8 +9400,8 @@
    "route": "agri",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17069,
-   "note": "truncated 17069->12000px"
+   "page_h": 17113,
+   "note": "truncated 17113->12000px"
   },
   {
    "viewport": "375x812",
@@ -9496,8 +9496,8 @@
    "route": "steel",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 16106,
-   "note": "truncated 16106->12000px"
+   "page_h": 16128,
+   "note": "truncated 16128->12000px"
   },
   {
    "viewport": "375x812",
@@ -9944,8 +9944,8 @@
    "route": "pangasius",
    "tab": "02-Tài-chính-ngành",
    "label": "Tài chính ngành",
-   "page_h": 17591,
-   "note": "truncated 17591->12000px"
+   "page_h": 17635,
+   "note": "truncated 17635->12000px"
   },
   {
    "viewport": "375x812",
@@ -10253,14 +10253,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · ai trả tiề\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "agri",
@@ -10269,14 +10262,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "agri",
@@ -10285,14 +10271,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "agri",
@@ -10427,14 +10406,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "div.pp-nav \"01Toàn thị trường02Dân dụng & nhà xưởng0\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: GDP xây dựng 9T/2026 ·\"",
-     "overlap_px": 32
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "construction",
@@ -10756,14 +10728,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "fertilizer",
@@ -10772,14 +10737,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "fertilizer",
@@ -10788,14 +10746,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "fertilizer",
@@ -10813,14 +10764,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "chloralkali",
@@ -10829,14 +10773,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "chloralkali",
@@ -10845,14 +10782,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "chloralkali",
@@ -10870,14 +10800,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "telecom",
@@ -10886,14 +10809,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "telecom",
@@ -10902,14 +10818,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "telecom",
@@ -10927,14 +10836,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "rubber",
@@ -10944,18 +10846,6 @@
    "hscroll": null,
    "card_overflow": [],
    "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: 07/12/2026 (ARBC, sàn \"",
-     "overlap_px": 30
-    },
     {
      "type": "bars-overlap",
      "a": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"",
@@ -10971,14 +10861,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1920x1080",
    "route": "rubber",
@@ -11329,14 +11212,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · ai trả tiề\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "agri",
@@ -11345,14 +11221,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "agri",
@@ -11362,18 +11231,6 @@
    "hscroll": null,
    "card_overflow": [],
    "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"",
-     "overlap_px": 30
-    },
     {
      "type": "bars-overlap",
      "a": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
@@ -11830,14 +11687,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "fertilizer",
@@ -11846,14 +11696,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "fertilizer",
@@ -11863,18 +11706,6 @@
    "hscroll": null,
    "card_overflow": [],
    "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"",
-     "overlap_px": 30
-    },
     {
      "type": "bars-overlap",
      "a": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
@@ -11899,14 +11730,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "chloralkali",
@@ -11916,18 +11740,6 @@
    "hscroll": null,
    "card_overflow": [],
    "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: giá P4 01/12/2026 (Sun\"",
-     "overlap_px": 30
-    },
     {
      "type": "bars-overlap",
      "a": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
@@ -11946,18 +11758,6 @@
    "bar_overlap": [
     {
      "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"",
-     "overlap_px": 30
-    },
-    {
-     "type": "bars-overlap",
      "a": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
      "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"",
      "overlap_px": 32
@@ -11980,14 +11780,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "telecom",
@@ -11996,14 +11789,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "telecom",
@@ -12012,14 +11798,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "telecom",
@@ -12037,14 +11816,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "rubber",
@@ -12053,14 +11825,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1440x900",
    "route": "rubber",
@@ -12070,18 +11835,6 @@
    "hscroll": null,
    "card_overflow": [],
    "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"",
-     "overlap_px": 30
-    },
     {
      "type": "bars-overlap",
      "a": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
@@ -12439,14 +12192,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · ai trả tiề\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "agri",
@@ -12455,14 +12201,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "agri",
@@ -12471,14 +12210,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "agri",
@@ -12928,14 +12660,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "fertilizer",
@@ -12944,14 +12669,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "fertilizer",
@@ -12960,14 +12678,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "fertilizer",
@@ -12985,14 +12696,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "chloralkali",
@@ -13002,18 +12706,6 @@
    "hscroll": null,
    "card_overflow": [],
    "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
-     "overlap_px": 36
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.cl-tools \"Dữ liệu mới nhất: giá P4 01/12/2026 (Sun\"",
-     "overlap_px": 30
-    },
     {
      "type": "bars-overlap",
      "a": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
@@ -13029,14 +12721,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "chloralkali",
@@ -13054,14 +12739,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "telecom",
@@ -13070,14 +12748,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "telecom",
@@ -13086,14 +12757,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "telecom",
@@ -13111,14 +12775,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "rubber",
@@ -13127,14 +12784,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "rubber",
@@ -13143,14 +12793,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "1366x768",
    "route": "rubber",
@@ -13510,14 +13153,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "agri",
@@ -13526,14 +13162,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "agri",
@@ -13983,14 +13612,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "fertilizer",
@@ -13999,14 +13621,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "fertilizer",
@@ -14015,14 +13630,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "fertilizer",
@@ -14040,14 +13648,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "chloralkali",
@@ -14056,14 +13657,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "chloralkali",
@@ -14072,14 +13666,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "chloralkali",
@@ -14097,14 +13684,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "telecom",
@@ -14113,14 +13693,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "telecom",
@@ -14129,14 +13702,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "telecom",
@@ -14154,14 +13720,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "rubber",
@@ -14170,14 +13729,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "rubber",
@@ -14186,14 +13738,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "768x1024",
    "route": "rubber",
@@ -14364,14 +13909,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhToàn cảnh ngành01Triển vọn\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "power",
@@ -14380,20 +13918,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Toàn hệ thống02Thủy điện03Nhiệt điện t\"",
-     "overlap_px": 44
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "button#mt2-pp-policy-tab \"07Chính sách\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "power",
@@ -14402,14 +13927,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "power",
@@ -14580,20 +14098,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"",
-     "overlap_px": 44
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "button.tabbtn \"07Chính sách\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "agri",
@@ -14602,14 +14107,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "agri",
@@ -15059,14 +14557,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "fertilizer",
@@ -15075,14 +14566,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "fertilizer",
@@ -15091,14 +14575,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "fertilizer",
@@ -15116,14 +14593,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "chloralkali",
@@ -15132,20 +14602,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"",
-     "overlap_px": 44
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "button.tabbtn \"04Chính sách\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "chloralkali",
@@ -15154,14 +14611,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "chloralkali",
@@ -15179,14 +14629,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "telecom",
@@ -15195,20 +14638,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"",
-     "overlap_px": 44
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "button#mt2-policy-tab \"05Chính sách\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "telecom",
@@ -15217,14 +14647,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "telecom",
@@ -15242,14 +14665,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "rubber",
@@ -15258,20 +14674,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"",
-     "overlap_px": 44
-    },
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "button.tabbtn \"05Chính sách\"",
-     "overlap_px": 36
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "rubber",
@@ -15280,14 +14683,7 @@
   {
    "hscroll": null,
    "card_overflow": [],
-   "bar_overlap": [
-    {
-     "type": "bars-overlap",
-     "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"",
-     "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"",
-     "overlap_px": 44
-    }
-   ],
+   "bar_overlap": [],
    "title_clipped": [],
    "viewport": "375x812",
    "route": "rubber",
