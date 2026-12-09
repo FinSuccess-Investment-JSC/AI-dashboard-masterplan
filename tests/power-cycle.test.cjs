@@ -72,4 +72,11 @@ if (P.views.re) {
   assert.ok(!C.nextBits(S).some(t => /số vận hành/.test(t)));
   assert.deepStrictEqual(P.view_order, ['all', 'hydro', 'coal', 'gas', 're']);
 }
+// 9. Thứ tự nạp script: dữ liệu (power-cycle.js, power-cycle-research.js) phải trước core và UI (09/12/2026: lỗi rebase làm khối 05 mất phân rã).
+{
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', 'Dien', 'index.html'), 'utf8');
+  const at = k => html.indexOf(k);
+  assert.ok(at('data/power-cycle-research.js') > 0 && at('data/power-cycle-research.js') < at('app/power-cycle-core.js'), 'research data trước core');
+  assert.ok(at('data/power-cycle.js') < at('app/power-cycle-core.js') && at('app/power-cycle-core.js') < at('app/power-cycle.js'), 'data → core → UI');
+}
 console.log('power-cycle: ok');
