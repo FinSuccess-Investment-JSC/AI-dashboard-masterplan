@@ -25,6 +25,7 @@
 <script src="../data/plastic-prices.js?v=dd4863125b49" defer></script>
 <script src="app/sector-visuals.js?v=de029904bfa6" defer></script>
 <script src="../data/company-quarterly.js?v=f3298da19e27" defer></script>
+<script src="app/plastic-vc.js?v=20261209a" defer></script>
 <script src="app/plastic-config.js?v=201c145bbced" defer></script>
 <script src="app/pkg-dashboard.js?v=9f2f7bd35ae8" defer></script>
 <script src="app/chart-cards.js?v=eab76b0711ea" defer></script>
@@ -91,6 +92,7 @@
   #pane-mt2 .pp-flow { display: none !important; }
 </style>
 <!-- Bố cục gọn (01/12/2026): dải nhận diện ngành, tab con + số kỳ chung, lưới chart 2 cột -->
+<link rel="stylesheet" href="app/plastic-vc.css?v=20261209a">
 <link rel="stylesheet" href="app/compact-layout.css?v=5a4ffe061a74">
 <script src="app/compact-layout.js?v=387221fa76ea" defer></script>
 <link rel="stylesheet" href="app/font-system.css?v=d4daab929ff4">
@@ -134,8 +136,8 @@
     <!-- research-layout.js dựng lưới giá vào #supply-world / #supply-vietnam (khung chung của gói); để rỗng -->
     <div class="supply-pane" id="supply-world"></div><div class="supply-pane" id="supply-vietnam"></div>
       <div class="card" data-block-id="nh-01" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">
-        <div class="chart-title">Chuỗi giá trị ngành nhựa</div>
-        <div class="chart-sub">đầu vào → sản xuất → đầu ra</div>
+        <div class="chart-title">Chuỗi giá trị ngành nhựa Việt Nam</div>
+        <div class="chart-sub">hóa dầu → hạt nhựa → gia công → thị trường · vòng tái chế</div>
         <div id="chNhChain"></div>
       </div>
       <div class="card" data-block-id="nh-02" data-update-kind="static" data-cadence="rare" data-refresh-status="snapshot">

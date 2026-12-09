@@ -40,34 +40,9 @@ window.PKG = {
   ],
   charts: [
     /* ---------- Tổng quan ---------- */
-    {id: 'chNhChain', type: 'html', src: [FS, VPA, ['BCTC doanh nghiệp niêm yết', '#rf-q-compare']],
-      render: esc => {
-        const box = t => `<span class="dc-box">${esc(t)}</span>`;
-        const mix = [['Bao bì', 35, C.ink], ['Xây dựng', 25, C.red], ['Gia dụng', 22, C.sky], ['Kỹ thuật', 18, C.teal]];
-        return `<div class="dc dc-plastic">
-  <div class="dc-band"><span class="dc-b dc-b1">Đầu vào</span><span class="dc-b dc-b2">Sản xuất</span><span class="dc-b dc-b3">Đầu ra</span></div>
-  <div class="dc-cols">
-    <section class="dc-col dc-in"><h4><span>1</span>Nguyên liệu</h4>
-      <div class="dc-row">${box('Hạt nhựa')}${box('Phụ gia')}${box('Bột màu')}</div>
-      <p class="dc-num">Nguyên vật liệu <b>~76%</b> chi phí; hạt nhựa <b>~80%</b> nguyên vật liệu</p>
-      <p class="dc-lbl">Hạt nhựa tiêu thụ ở Việt Nam (2024)</p>
-      <ul class="dc-ctry"><li><b>28,7%</b>PE</li><li><b>25,6%</b>PP</li><li><b>12,6%</b>PVC</li><li><b>33,1%</b>Khác</li></ul>
-      <p class="dc-note">Gốc dầu thô, khí thiên nhiên. Công suất trong nước ~2,7 triệu tấn/năm cuối 2024; Long Sơn thêm 1,4 triệu tấn PE, PP từ T8/2025.</p>
-    </section>
-    <section class="dc-col dc-mid"><h4><span>2</span>Biến đổi vật lý: nóng chảy, định hình</h4>
-      <ul class="dc-tech">${['Thổi khuôn', 'Thổi màng', 'Ép phun', 'Ép đùn', 'Định hình nhiệt'].map(t => `<li>${esc(t)}</li>`).join('')}</ul>
-      <p class="dc-note">Máy móc nhập khẩu toàn bộ; 70% giá trị máy nhập năm 2024 từ Trung Quốc.</p>
-      <h4 class="dc-sub"><span>3</span>Sản phẩm · cơ cấu sản lượng 2024</h4>
-      <div class="dc-stack" role="img" aria-label="${mix.map(([n, v]) => n + ' ' + v + '%').join(', ')}">${mix.map(([n, v, c]) => `<span style="flex:${v} 1 0;background:${c}">${v}%</span>`).join('')}</div>
-      <ul class="dc-leg">${mix.map(([n, v, c]) => `<li><i style="background:${c}"></i>${esc(n)} <b>${v}%</b></li>`).join('')}</ul>
-    </section>
-    <section class="dc-col dc-right"><h4><span>4</span>Thị trường</h4>
-      <p class="dc-num">Năm 2024: <b>11,65</b> triệu tấn · <b>31,5</b> tỷ USD doanh thu</p>
-      <ul class="dc-list"><li>Nội địa ~78% doanh thu: ống nhựa, bao bì màng phức, chai, gia dụng</li><li>Xuất khẩu ~22%: sàn nhựa, túi nhựa, tấm phiến màng</li><li>Nhập khẩu sản phẩm kỹ thuật: linh kiện ô tô, điện tử</li></ul>
-    </section>
-  </div>
-</div>`;
-      }},
+    // 0.1 Chuỗi giá trị: sơ đồ dựng trong app/plastic-vc.js (thiết kế lại 09/12/2026).
+    {id: 'chNhChain', type: 'html', src: [FS, VPA, CUS_N, CUS, ITC, USITC, ['FiinGroup', 'https://fiingroup.vn/'], ['Vietcap IQ (hồ sơ doanh nghiệp)', 'https://www.vietcap.com.vn/'], ['NĐ 05/2025/NĐ-CP', LAW('05/2025/NĐ-CP')], ['BCTC, báo cáo thường niên doanh nghiệp', '#rf-q-compare']],
+      render: () => window.PlasticVC ? window.PlasticVC.render() : ''},
     {id: 'chNhCostVN', type: 'donut', items: [['Nguyên vật liệu', 76, C.ink], ['Nhân công', 9, C.red], ['Chi phí vận hành', 8, C.sky], ['Khấu hao', 3, C.teal], ['Khác', 5, C.grey]], digits: 0, center: ['NVL', '76%'], table: 'tbl-nh-cost',
       src: [['BCTC doanh nghiệp niêm yết', '#rf-q-compare'], FS]},
     {id: 'chNhMixVN', type: 'donut', items: [['Nhựa bao bì', 35, C.ink], ['Nhựa xây dựng', 25, C.red], ['Nhựa gia dụng', 22, C.sky], ['Nhựa kỹ thuật', 18, C.teal]], digits: 0, total: 'Tổng sản lượng 2024: 11,65 triệu tấn', table: 'tbl-nh-mixvn', src: [VPA, FS]},
