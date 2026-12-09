@@ -1,0 +1,215 @@
+{
+ "agent": "company2",
+ "retrieved_at": "2026-12-09",
+ "documents": [
+  {
+   "url": "https://mcp.widata.vn/nguon/AeW50QHa_QINqk8Ubcm_BnhD",
+   "name": "VLB BCTN 2020",
+   "published_at": "2021-04-16",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AeLaWb-xASZ11fnsIoj32NI",
+   "name": "KSB BCTN 2024",
+   "published_at": "2025-04-21",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/Ad7bhQHB8QEvwJ1Qa8iBUV8R",
+   "name": "KSB BCTN 2016 (cột TH 2015)",
+   "published_at": "2017-05-11",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AZPhiwHd9QEbgkzWk-WioHAB",
+   "name": "KSB BCTN 2017",
+   "published_at": "2018-04-23",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AcvIgQHf7gEcIQ2ltwVLOQxe",
+   "name": "KSB BCTN 2018",
+   "published_at": "2019-04-18",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AYSGjwGt-QEeNSKieWkVwRZr",
+   "name": "DHA BCTN 2014",
+   "published_at": "2015-04-13",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AYrdjAG49wER1g50_PZKYFJi",
+   "name": "DHA BCTN 2015",
+   "published_at": "2016-04-07",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AfHiiwHe9QEV2OpHYN_P1ImF",
+   "name": "DHA BCTN 2017",
+   "published_at": "2018-04-12",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AfrDa8bZARa3tpVbFoMhdDA",
+   "name": "DHA BCTN 2021",
+   "published_at": "2022-03-29",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AfHDjQGp-AEW0LWgIT31puLr",
+   "name": "DHA BCTN 2022",
+   "published_at": "2023-04-05",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AdPg0QGbgQMJMBEJ5hYdD7EN",
+   "name": "NNC BCTN 2020 (cột TH 2019)",
+   "published_at": "2021-04-13",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AYmaba7bAQh5INYEA53EprQ",
+   "name": "NNC BCTN 2021",
+   "published_at": "2022-04-14",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AeOYxAGQ4gIP0CVHJovArR_e",
+   "name": "NNC BCTN 2022",
+   "published_at": "2023-04-13",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/Aa_bXefPAQ6EpM4XnYgj8l8",
+   "name": "NNC BCTN 2024",
+   "published_at": "2025-04-11",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/Af2SBNctDvXDjBMaA1VERw",
+   "name": "NNC BCTN 2025",
+   "published_at": "2026-03-26",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/Aaj2cLjeAS0uUPCNt1XVIHA",
+   "name": "MDG BCTN 2022",
+   "published_at": "2023-03-30",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AbybrgGfuQIryabev2PWrhpw",
+   "name": "MDG BCTN 2023",
+   "published_at": "2024-04-04",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/Ab3YpwGQrQJEqIyQpZFWSd6N",
+   "name": "MDG BCTN 2024",
+   "published_at": "2025-04-14",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  },
+  {
+   "url": "https://mcp.widata.vn/nguon/AeSHDP4vMNU65jHojIwkSQ",
+   "name": "MDG BCTN 2025",
+   "published_at": "2026-03-21",
+   "pages": null,
+   "sha256": null,
+   "bytes": null,
+   "text_layer": true,
+   "status": "read_via_wi_text_extract",
+   "note": "Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page."
+  }
+ ]
+}
