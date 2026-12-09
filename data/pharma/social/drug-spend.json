@@ -1,5 +1,5 @@
 {
- "note": "Cụm C — chi tiêu dược phẩm. Chi phí thuốc chỉ dùng chuỗi 2020–2025 (Bộ Y tế/Vụ BHYT/BHXH); số 2015–2019 khác nguồn và phương pháp nên không ghép.",
+ "note": "Cụm C — chi tiêu dược phẩm. Chi phí thuốc chỉ dùng chuỗi 2020–2025 (Bộ Y tế/Vụ BHYT/BHXH); số 2015–2019 khác nguồn và phương pháp nên không ghép. Chi phí thuốc 2024–2025 ghi rõ gồm phần đồng chi trả của người bệnh (cost_type gom_dong_chi_tra); 2020–2023 nguồn không nêu. Chi phí thuốc Hà Nội (hn_drug_cost) là số một địa phương, không ghép số toàn quốc.",
  "rejected": [
   {
    "what": "Cơ cấu chi KCB BHYT theo nhóm cho 2023, 2024, 2025 (đủ 6 nhóm)",
@@ -36,6 +36,10 @@
   {
    "what": "Tỷ trọng 6T2026 lấy từ dữ liệu Widata/CTCK",
    "why": "Widata không có số chi thuốc BHYT theo năm; SHS H2/2026 chỉ có tổng chi phí đề nghị 2025 = 161.628 tỷ (ghi chú trong kcb_total_year)."
+  },
+  {
+   "what": "Chi phí thuốc Hà Nội theo các nhóm điều trị khác (kháng sinh, tim mạch, …)",
+   "why": "Bài BHXH TP. Hà Nội (17/11/2026) chỉ nêu nhóm ung thư & điều hòa miễn dịch; không có số nhóm khác."
   }
  ],
  "observations": [
@@ -112,7 +116,8 @@
    "source_document": "BHXH VN - Cập nhật danh mục thuốc BHYT (số liệu Vụ BHYT)",
    "opened_at": "2026-12-09",
    "evidence_quote": "Đến năm 2024, chi phí thuốc tiếp tục tăng lên 50,784 nghìn tỷ đồng, dù tỷ trọng giảm xuống còn 31,22%.",
-   "note": ""
+   "note": "Vụ BHYT – Bộ Y tế (12/11/2026) nêu \"khoảng 50.785 tỷ đồng năm 2024\" trong cùng câu \"bao gồm cả phần đồng chi trả của người bệnh\".",
+   "cost_type": "gom_dong_chi_tra"
   },
   {
    "series_id": "drug_cost",
@@ -127,7 +132,8 @@
    "source_document": "Mekong ASEAN - Mở rộng quyền lợi BHYT trước áp lực gia tăng chi phí điều trị (ThS Vũ Nữ Anh, Phó Vụ trưởng Vụ BHYT, hội thảo 12/11/2026)",
    "opened_at": "2026-12-09",
    "evidence_quote": "bao gồm cả phần đồng chi trả của người bệnh, đạt gần 56.000 tỷ đồng trong năm 2025",
-   "note": "Gồm cả phần đồng chi trả của người bệnh (Vụ BHYT)."
+   "note": "Gồm cả phần đồng chi trả của người bệnh (Vụ BHYT).",
+   "cost_type": "gom_dong_chi_tra"
   },
   {
    "series_id": "drug_share",
@@ -412,6 +418,177 @@
    "opened_at": "2026-12-09",
    "evidence_quote": "số chi thanh toán BHYT tăng khoảng 16,2%",
    "part": "Tổng chi"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Tổng chi",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 19.1,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Dịch vụ kỹ thuật",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 21.0,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Xét nghiệm",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 18.8,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "CĐHA",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 24.5,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Phẫu thuật, thủ thuật",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 20.5,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Thuốc",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 10.1,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "VTYT",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 22.3,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Tiền giường",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 27.6,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "kcb_cost_growth_by_group",
+   "part": "Tiền khám",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 33.8,
+   "unit": "%",
+   "scope": "tăng chi KCB BHYT 9 tháng 2025 so cùng kỳ, theo nhóm chi phí (nguồn ghi \"tổng số chi\", không nêu đề nghị thanh toán hay thực hiện)",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng số chi đã tăng khoảng 19,1% so với cùng kỳ năm 2024 … số chi cho dịch vụ kỹ thuật tăng 21%; chi cho xét nghiệm tăng 18,8%; chi chẩn đoán hình ảnh tăng 24,5% … chi phẫu thuật, thủ thuật tăng 20,5%; tiền thuốc tăng 10,1%; tiền vật tư y tế tăng 22,3% … chi tiền giường tăng 27,6%; chi tiền khám tăng 33,8%"
+  },
+  {
+   "series_id": "hn_drug_cost",
+   "part": "Tổng tân dược",
+   "period": "2026-09",
+   "basis": "ytd",
+   "value": 9.876,
+   "unit": "nghìn tỷ đồng",
+   "scope": "chi phí thuốc tân dược KCB BHYT, TP. Hà Nội, 9 tháng 2026 (số BHXH TP. Hà Nội)",
+   "data_status": "actual",
+   "publication_date": "2026-11-17",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/ghep-lieu-thuoc-ung-thu-du-dia-tiet-kiem-hang-tram-ty-dong-cho-quy-bao-hiem-y-te-172778.html",
+   "source_document": "Ghép liều thuốc ung thư dư địa tiết kiệm hàng trăm tỷ đồng cho Quỹ BHYT (Tạp chí Kinh tế – Tài chính, số BHXH TP. Hà Nội)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng chi phí thuốc tân dược trên địa bàn đạt gần 9.876 tỷ đồng",
+   "geo": "Hà Nội",
+   "value_quoted": 9876,
+   "note": "Nguồn ghi \"gần 9.876 tỷ đồng\"."
+  },
+  {
+   "series_id": "hn_drug_cost",
+   "part": "Ung thư & điều hòa miễn dịch",
+   "period": "2026-09",
+   "basis": "ytd",
+   "value": 3.452,
+   "unit": "nghìn tỷ đồng",
+   "scope": "chi phí thuốc tân dược KCB BHYT, TP. Hà Nội, 9 tháng 2026 (số BHXH TP. Hà Nội)",
+   "data_status": "actual",
+   "publication_date": "2026-11-17",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/ghep-lieu-thuoc-ung-thu-du-dia-tiet-kiem-hang-tram-ty-dong-cho-quy-bao-hiem-y-te-172778.html",
+   "source_document": "Ghép liều thuốc ung thư dư địa tiết kiệm hàng trăm tỷ đồng cho Quỹ BHYT (Tạp chí Kinh tế – Tài chính, số BHXH TP. Hà Nội)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Riêng nhóm thuốc điều trị ung thư và thuốc điều hòa miễn dịch chiếm khoảng 3.452 tỷ đồng, tương đương 35%.",
+   "geo": "Hà Nội",
+   "value_quoted": 3452,
+   "share_published": 35
   }
  ]
 }

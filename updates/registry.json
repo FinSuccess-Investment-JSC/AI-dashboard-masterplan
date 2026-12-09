@@ -6191,9 +6191,17 @@
      20
     ]
    },
-   "publication": "BHXH Việt Nam giao ban tháng (đầu tháng sau); sơ kết 6 tháng, tổng kết năm; Bộ Y tế theo hội nghị/tổng kết; Cục Thống kê theo năm",
+   "publication": "BHXH Việt Nam giao ban tháng (đầu tháng sau) và Tạp chí Kinh tế – Tài chính đưa tin cùng ngày; Bộ Tài chính báo cáo KT-XH tháng (đầu tháng sau); sơ kết 6 tháng, tổng kết năm; Bộ Y tế theo hội nghị/họp báo quý; Cục Thống kê theo năm",
+   "source_pages": [
+    "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx",
+    "https://baohiemxahoi.gov.vn/tintuc/Pages/hoat-dong-bhxh-viet-nam.aspx",
+    "https://baohiemxahoi.gov.vn/chidaodieuhanh/Pages/thong-tin-bao-chi.aspx",
+    "https://ansinh.tapchikinhtetaichinh.vn/",
+    "https://moh.gov.vn/tin-tong-hop",
+    "https://baochinhphu.vn/"
+   ],
    "source": {
-    "name": "BHXH Việt Nam, Bộ Y tế, Cục Thống kê, Cổng TTĐT Chính phủ",
+    "name": "BHXH Việt Nam (tin giao ban, bảng công khai thu–chi), Tạp chí Kinh tế – Tài chính (ansinh), Bộ Y tế (Vụ BHYT, họp báo quý), Báo Chính phủ, Bộ Tài chính (báo cáo KT-XH tháng), BHXH TP. Hà Nội, Cục Thống kê",
     "url": "https://baohiemxahoi.gov.vn/"
    },
    "where": {
@@ -6213,6 +6221,8 @@
      "duoc-s-510b",
      "duoc-s-511",
      "duoc-s-512",
+     "duoc-s-513",
+     "duoc-s-514",
      "duoc-s-520",
      "duoc-s-521",
      "duoc-s-522",
@@ -6225,7 +6235,10 @@
    "gates": [
     "Chỉ số thực hiện hoặc ước thực hiện chính thức; mục tiêu ghi data_status=target, không nối vào chuỗi thực hiện",
     "Không nội suy; số trong quý chỉ tính từ hai mốc lũy kế cùng năm, cùng phạm vi, cùng loại chi phí",
-    "Không trộn chi phí đề nghị thanh toán, được duyệt, quyết toán và tổng chi phí gồm đồng chi trả (cost_type)",
+    "Không trộn chi phí đề nghị thanh toán (de_nghi), chi thực hiện (thuc_hien), số chi sử dụng dự toán (du_toan), tổng chi phí gồm đồng chi trả (gom_dong_chi_tra) và chi chưa nêu loại (chua_ro) — ghi cost_type theo đúng chữ nguồn",
+    "Số nguồn ghi trên/hơn: lower_bound=true; % so cùng kỳ nguồn công bố ghi yoy_published; số suy từ chênh lệch cùng bài ghi derived_from_quote kèm note",
+    "Tỷ lệ sử dụng dự toán lấy đúng % BHXH công bố, không tính lại bằng chi ÷ dự toán; số địa phương (geo) không cộng thành toàn quốc",
+    "Kỳ khám sức khỏe theo ngày số liệu, không theo ngày đăng; số cả năm không lấy từ lũy kế giữa năm",
     "Bỏ chỉ tiêu có điểm cuối trước 2025"
    ],
    "job": "refresh-data (mỗi lượt refresh)"

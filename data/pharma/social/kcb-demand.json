@@ -1,5 +1,5 @@
 {
- "note": "Cụm B — nhu cầu KCB BHYT. Lượt và chi phí lũy kế từ tin giao ban BHXH Việt Nam; 11T/2026 từ báo cáo KT-XH của Bộ Tài chính. Bỏ 2T, 4T/2024 (phạm vi \"đã giám định, chi trả\").",
+ "note": "Cụm B — nhu cầu KCB BHYT. Lượt và chi phí lũy kế từ tin giao ban BHXH Việt Nam, Tạp chí Kinh tế – Tài chính, Báo Chính phủ; 11T/2026 từ báo cáo KT-XH của Bộ Tài chính. Chi phí tách theo cost_type: de_nghi (đề nghị thanh toán), thuc_hien (tổng chi/thanh toán thực hiện), du_toan (số chi tính vào sử dụng dự toán), chua_ro (nguồn không nêu loại). lower_bound = nguồn ghi \"trên/hơn\". Bỏ 2T, 4T/2024 (phạm vi \"đã giám định, chi trả\").",
  "rejected": [
   {
    "what": "Mốc tham chiếu 3T2026 = 43,04 triệu lượt / 37,28 nghìn tỷ",
@@ -44,6 +44,26 @@
   {
    "what": "9T2025, 10T2025, Q1/2025 toàn quốc",
    "why": "Không tìm được bài công bố."
+  },
+  {
+   "what": "Số người KCB 5T/2025 \"gần 80 triệu\"",
+   "why": "BHXH Việt Nam ghi \"khoảng gần 80 triệu người KCB BHYT\" — số người, không phải lượt; không ghép vào chuỗi lượt."
+  },
+  {
+   "what": "Lượt 8T/2025 \"gần 128,1 triệu\" (BHXH 02/10/2025), 10T/2025 = 162 triệu và 8T/2025 = 128 triệu (suy từ bài cùng kỳ 2026)",
+   "why": "Đã có 127,94 triệu (8T/2025) và 161,6 triệu (10T/2025) công bố trực tiếp; số suy từ chênh lệch làm tròn không thay số gốc."
+  },
+  {
+   "what": "Lượt/chi nội trú, ngoại trú 8T/2025 suy từ tăng trưởng làm tròn 8T/2026",
+   "why": "Mức 2026 chia (1 + % làm tròn) không phải số công bố; chỉ dùng % so cùng kỳ nguồn công bố trong tooltip."
+  },
+  {
+   "what": "Chi thuốc 6T/2026 = 84,8 nghìn tỷ × 30% = 25,44 nghìn tỷ",
+   "why": "Số suy từ cơ cấu làm tròn, không phải số công bố; không đưa vào chuỗi chi phí thuốc cả năm."
+  },
+  {
+   "what": "Số trang BHXH 28/08/2026 \"113,54 triệu lượt\", \"chi BHYT khoảng 118.430 tỷ\"",
+   "why": "Không ghi kỳ; lệch số 7T (113,35 triệu) và 8T (130,7 triệu; 117.993 tỷ) của các bản khác."
   }
  ],
  "observations": [
@@ -77,7 +97,7 @@
    "source_document": "Bộ Y tế: Thực hiện nghiêm quy định, chống hành vi lãng phí, lạm dụng BHYT (Việt Báo, đăng lại suckhoedoisong.vn)",
    "opened_at": "2026-12-09",
    "evidence_quote": "bảo đảm quyền lợi khám chữa bệnh bảo hiểm y tế cho gần 78 triệu lượt người",
-   "note": "Số làm tròn (\"gần 78 triệu\")."
+   "note": "Số làm tròn (\"gần 78 triệu\"). Nguồn ghi \"lượt người\" (không nêu lượt KCB)."
   },
   {
    "series_id": "kcb_visits",
@@ -93,7 +113,7 @@
    "source_document": "Khoảng 94,4 triệu lượt người khám, chữa bệnh bảo hiểm y tế trong 6 tháng đầu năm (Nhân Dân)",
    "opened_at": "2026-12-09",
    "evidence_quote": "toàn quốc có khoảng 94,4 triệu lượt người khám, chữa bệnh bảo hiểm y tế",
-   "note": ""
+   "note": "BHXH Việt Nam (02/07/2026) ghi \"khoảng 93,749 triệu lượt\"; dùng số 94,4 triệu của bản sau (Nhân Dân 30/07, VietnamNet 28/08/2026)."
   },
   {
    "series_id": "kcb_visits",
@@ -116,16 +136,17 @@
    "part": "total",
    "period": "2026-09",
    "basis": "ytd",
-   "value": 148.0,
+   "value": 147.7,
    "unit": "triệu lượt",
    "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
-   "data_status": "preliminary",
-   "publication_date": "2026-10-08",
-   "source_url": "https://www.vietnamplus.vn/co-9864-trieu-nguoi-viet-nam-da-tham-gia-bao-hiem-y-te-post1140826.vnp",
-   "source_document": "Có 98,64 triệu người Việt Nam đã tham gia bảo hiểm y tế (VietnamPlus, giao ban quý IV BHXH VN)",
+   "data_status": "actual",
+   "publication_date": "2026-11-03",
+   "source_url": "https://baochinhphu.vn/muc-huong-bhyt-100-van-co-the-phat-sinh-chi-phi-khi-kham-chua-benh-102261103104557976.htm",
+   "source_document": "Mức hưởng BHYT 100% vẫn có thể phát sinh chi phí khi khám chữa bệnh (Báo Chính phủ)",
    "opened_at": "2026-12-09",
-   "evidence_quote": "các cơ sở khám, chữa bệnh bảo hiểm y tế trên toàn quốc tiếp nhận khoảng 148 triệu lượt KCB bảo hiểm y tế",
-   "note": "Lượt cơ sở KCB tiếp nhận (\"khoảng\")."
+   "evidence_quote": "Trong 9 tháng năm 2026, số lượt khám, chữa bệnh đạt hơn 147,7 triệu",
+   "note": "Nguồn ghi \"hơn 147,7 triệu\" (bản 03/11/2026); bản 08/10/2026 (https://www.vietnamplus.vn/co-9864-trieu-nguoi-viet-nam-da-tham-gia-bao-hiem-y-te-post1140826.vnp) ghi \"khoảng 148 triệu\".",
+   "lower_bound": true
   },
   {
    "series_id": "kcb_visits",
@@ -189,7 +210,8 @@
    "source_document": "Bảo hiểm xã hội Việt Nam yêu cầu không thanh toán các chi phí bất hợp lý (VnEconomy, Trung tâm Kiểm soát thanh toán BHXH, BHYT điện tử)",
    "opened_at": "2026-12-09",
    "evidence_quote": "trên 177,8 triệu lượt … tăng 10,24 triệu lượt, tương đương (6,1%) so với cùng kỳ năm trước",
-   "note": ""
+   "note": "",
+   "lower_bound": true
   },
   {
    "series_id": "kcb_visits",
@@ -228,16 +250,17 @@
    "part": "total",
    "period": "2026-11",
    "basis": "ytd",
-   "value": 187.0,
+   "value": 187.001,
    "unit": "triệu lượt",
    "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
    "data_status": "preliminary",
-   "publication_date": "2026-12-04",
-   "source_url": "https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html",
-   "source_document": "Gần 23 triệu người tham gia BHXH, hơn 99 triệu người tham gia BHYT (Thị trường Tài chính Tiền tệ, dẫn Báo cáo KT-XH tháng 11 và 11 tháng 2026 của Bộ Tài chính)",
+   "publication_date": "2026-12-02",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/so-nguoi-tham-gia-bao-hiem-y-te-dat-99-035-trieu-nguoi-174264.html",
+   "source_document": "Số người tham gia bảo hiểm y tế đạt 99,035 triệu người (Tạp chí Kinh tế – Tài chính, số Bộ Tài chính)",
    "opened_at": "2026-12-09",
-   "evidence_quote": "khoảng 187 triệu lượt khám, chữa bệnh BHYT trong 11 tháng, tăng 5,27% so với cùng kỳ năm trước",
-   "note": "Số Bộ Tài chính (báo cáo tình hình KT-XH tháng), khác cơ quan công bố với các kỳ khác."
+   "evidence_quote": "Lũy kế 11 tháng năm 2026, có khoảng 187,001 triệu lượt khám, chữa bệnh BHYT, tăng 5,27%",
+   "note": "Số Bộ Tài chính (báo cáo tình hình KT-XH tháng), khác cơ quan công bố với các kỳ khác.",
+   "yoy_published": 5.27
   },
   {
    "series_id": "kcb_cost",
@@ -254,24 +277,24 @@
    "opened_at": "2026-12-09",
    "evidence_quote": "chi phí khám, chữa bệnh BHYT được đề nghị thanh toán khoảng 84.765,8 tỷ đồng, tăng 11,1% so cùng kỳ",
    "cost_type": "de_nghi",
-   "note": ""
+   "note": "BHXH Việt Nam (02/07/2026) ghi 84.669 tỷ đề nghị thanh toán; dùng số 84.765,8 tỷ của bản sau (09/2026)."
   },
   {
    "series_id": "kcb_cost",
    "part": "total",
    "period": "2026-09",
    "basis": "ytd",
-   "value": 133.3,
+   "value": 133.418,
    "unit": "nghìn tỷ đồng",
    "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
-   "data_status": "preliminary",
-   "publication_date": "2026-10-08",
-   "source_url": "https://www.vietnamplus.vn/co-9864-trieu-nguoi-viet-nam-da-tham-gia-bao-hiem-y-te-post1140826.vnp",
-   "source_document": "Có 98,64 triệu người Việt Nam đã tham gia bảo hiểm y tế (VietnamPlus)",
+   "data_status": "actual",
+   "publication_date": "2026-11-03",
+   "source_url": "https://baochinhphu.vn/muc-huong-bhyt-100-van-co-the-phat-sinh-chi-phi-khi-kham-chua-benh-102261103104557976.htm",
+   "source_document": "Mức hưởng BHYT 100% vẫn có thể phát sinh chi phí khi khám chữa bệnh (Báo Chính phủ)",
    "opened_at": "2026-12-09",
-   "evidence_quote": "đề nghị thanh toán chi phí KCB bảo hiểm y tế là hơn 133.300 tỷ đồng",
+   "evidence_quote": "tổng chi đề nghị thanh toán là 133.418 tỷ đồng, tăng 13.703 tỷ đồng so với cùng kỳ năm trước",
    "cost_type": "de_nghi",
-   "note": "\"Hơn 133.300 tỷ\"."
+   "note": "Bản 03/11/2026; bản 08/10/2026 (https://www.vietnamplus.vn/co-9864-trieu-nguoi-viet-nam-da-tham-gia-bao-hiem-y-te-post1140826.vnp) ghi \"hơn 133.300 tỷ\"."
   },
   {
    "series_id": "kcb_cost",
@@ -314,15 +337,15 @@
    "basis": "ytd",
    "value": 38.642,
    "unit": "nghìn tỷ đồng",
-   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "scope": "chi KCB BHYT thực hiện (tổng chi/số tiền thanh toán từ quỹ), toàn quốc, lũy kế từ đầu năm",
    "data_status": "preliminary",
    "publication_date": "2026-04-17",
    "source_url": "https://nhandan.vn/tang-cuong-kiem-tra-kiem-soat-chat-chi-phi-kham-chua-benh-bao-hiem-y-te-post956466.html",
    "source_document": "Tăng cường kiểm tra, kiểm soát chặt chi phí khám, chữa bệnh bảo hiểm y tế (Nhân Dân)",
    "opened_at": "2026-12-09",
    "evidence_quote": "với tổng số tiền thanh toán khoảng 38.642 tỷ đồng, tăng 8,5% so với cùng kỳ năm 2025",
-   "cost_type": "de_nghi",
-   "note": "Nguồn gọi là \"tổng chi\"/\"số tiền thanh toán\"; tại giao ban BHXH đây là chi phí đề nghị thanh toán (cùng con số 6T/2026 được gọi cả hai cách)."
+   "cost_type": "thuc_hien",
+   "note": "Nguồn ghi \"tổng số tiền thanh toán\" → chi thực hiện. Cùng kỳ BHXH Việt Nam ghi chi đề nghị thanh toán \"trên 37,2 nghìn tỷ\" (chuỗi đề nghị thanh toán)."
   },
   {
    "series_id": "kcb_cost",
@@ -331,15 +354,15 @@
    "basis": "ytd",
    "value": 117.993,
    "unit": "nghìn tỷ đồng",
-   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "scope": "chi KCB BHYT thực hiện (tổng chi/số tiền thanh toán từ quỹ), toàn quốc, lũy kế từ đầu năm",
    "data_status": "actual",
    "publication_date": "2026-09-22",
    "source_url": "https://anninhthudo.vn/kiem-soat-chi-phi-kham-chua-benh-bao-hiem-y-te-tu-som-post669284.antd",
    "source_document": "Kiểm soát chi phí khám chữa bệnh bảo hiểm y tế từ sớm (An ninh Thủ đô)",
    "opened_at": "2026-12-09",
    "evidence_quote": "Tổng chi khám chữa bệnh bảo hiểm y tế đạt 117.993 tỷ đồng, tăng 11.726 tỷ đồng, tương ứng 11% so với cùng kỳ năm trước.",
-   "cost_type": "de_nghi",
-   "note": "Nguồn gọi là \"tổng chi\"/\"số tiền thanh toán\"; tại giao ban BHXH đây là chi phí đề nghị thanh toán (cùng con số 6T/2026 được gọi cả hai cách)."
+   "cost_type": "thuc_hien",
+   "note": "Nguồn ghi \"Tổng chi KCB BHYT\" (BHXH Việt Nam 15/09/2026) → chi thực hiện. Cùng bài: \"tổng chi KCB so với dự toán\" 119.896 tỷ (chuỗi sử dụng dự toán)."
   },
   {
    "series_id": "kcb_cost",
@@ -348,15 +371,15 @@
    "basis": "ytd",
    "value": 76.0,
    "unit": "nghìn tỷ đồng",
-   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "scope": "số chi KCB BHYT tính vào sử dụng dự toán, toàn quốc, lũy kế từ đầu năm",
    "data_status": "actual",
    "publication_date": "2025-07-18",
    "source_url": "https://baolaocai.vn/hon-76-nghin-ty-dong-chi-kham-chua-benh-bao-hiem-y-te-trong-6-thang-dau-nam-post649129.html",
    "source_document": "Hơn 76 nghìn tỷ đồng chi khám, chữa bệnh bảo hiểm y tế trong 6 tháng đầu năm (Báo Lào Cai)",
    "opened_at": "2026-12-09",
    "evidence_quote": "với số chi bảo hiểm y tế hơn 76 nghìn tỷ đồng, chiếm tỷ lệ 52,43% dự toán chi khám, chữa bệnh trong năm",
-   "cost_type": "de_nghi",
-   "note": "Nguồn gọi là \"tổng chi\"/\"số tiền thanh toán\"; tại giao ban BHXH đây là chi phí đề nghị thanh toán (cùng con số 6T/2026 được gọi cả hai cách). \"Hơn 76 nghìn tỷ\"."
+   "cost_type": "du_toan",
+   "note": "Nguồn ghi \"số chi BHYT … chiếm 52,43% dự toán\" → số chi tính vào sử dụng dự toán."
   },
   {
    "series_id": "kcb_cost",
@@ -365,15 +388,15 @@
    "basis": "ytd",
    "value": 57.0329,
    "unit": "nghìn tỷ đồng",
-   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "scope": "chi KCB BHYT thực hiện (tổng chi/số tiền thanh toán từ quỹ), toàn quốc, lũy kế từ đầu năm",
    "data_status": "actual",
    "publication_date": "2023-08-05",
    "source_url": "https://thanhtra.com.vn/an-sinh-AFA9C5670/moi-nam-quy-bhyt-chi-tra-hon-100-nghin-ty-dong-cho-kham-chua-benh-D180DBDB.html",
    "source_document": "Mỗi năm quỹ BHYT chi trả hơn 100 nghìn tỷ đồng cho khám chữa bệnh (Thanh Tra)",
    "opened_at": "2026-12-09",
    "evidence_quote": "Bảng: 6 tháng đầu năm 2023 | Số tiền BHYT thanh toán 57.032,9 (tỷ đồng) | gia tăng 10.796 | 23,3%",
-   "cost_type": "de_nghi",
-   "note": "Nguồn gọi là \"tổng chi\"/\"số tiền thanh toán\"; tại giao ban BHXH đây là chi phí đề nghị thanh toán (cùng con số 6T/2026 được gọi cả hai cách)."
+   "cost_type": "thuc_hien",
+   "note": "Nguồn ghi \"Số tiền BHYT thanh toán\" → chi thực hiện (không phải đề nghị thanh toán)."
   },
   {
    "series_id": "kcb_cost",
@@ -384,13 +407,13 @@
    "unit": "nghìn tỷ đồng",
    "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
    "data_status": "preliminary",
-   "publication_date": "2026-12-04",
-   "source_url": "https://thitruongtaichinhtiente.vn/gan-23-trieu-nguoi-tham-gia-bhxh-hon-99-trieu-nguoi-tham-gia-bhyt-87522.html",
-   "source_document": "Gần 23 triệu người tham gia BHXH, hơn 99 triệu người tham gia BHYT (Thị trường Tài chính Tiền tệ)",
+   "publication_date": "2026-12-02",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/so-nguoi-tham-gia-bao-hiem-y-te-dat-99-035-trieu-nguoi-174264.html",
+   "source_document": "Số người tham gia bảo hiểm y tế đạt 99,035 triệu người (Tạp chí Kinh tế – Tài chính, số Bộ Tài chính)",
    "opened_at": "2026-12-09",
-   "evidence_quote": "Chi phí khám, chữa bệnh BHYT đạt khoảng 166.814 tỷ đồng.",
+   "evidence_quote": "chi khám, chữa bệnh BHYT khoảng 166.814 tỷ đồng, trong đó riêng tháng 11/2026 ước khoảng 16.214 tỷ đồng",
    "cost_type": "de_nghi",
-   "note": "Số Bộ Tài chính (báo cáo tình hình KT-XH tháng), khác cơ quan công bố với các kỳ khác."
+   "note": "Số Bộ Tài chính (báo cáo KT-XH tháng). Nguồn ghi \"chi khám, chữa bệnh BHYT\"; xếp vào chuỗi đề nghị thanh toán vì 166.814 − 16.214 (riêng T11) = 150.600 tỷ, đúng số đề nghị thanh toán 10T/2026 của BHXH Việt Nam."
   },
   {
    "series_id": "kcb_visits",
@@ -550,7 +573,8 @@
    "source_document": "Quỹ Bảo hiểm y tế chi trả cho hơn 3,3 triệu bệnh nhân đái tháo đường (Nhân Dân, dẫn BHXH VN)",
    "opened_at": "2026-12-09",
    "evidence_quote": "Số lượt khám, chữa bệnh bảo hiểm y tế đạt hơn 195,1 triệu lượt, tăng 11,5 triệu lượt (6,5%) so với năm 2024.",
-   "note": ""
+   "note": "",
+   "lower_bound": true
   },
   {
    "series_id": "kcb_cost",
@@ -612,7 +636,8 @@
    "source_url": "https://anninhthudo.vn/kiem-soat-chi-phi-kham-chua-benh-bao-hiem-y-te-tu-som-post669284.antd",
    "source_document": "Kiểm soát chi phí khám chữa bệnh bảo hiểm y tế từ sớm (An ninh Thủ đô)",
    "opened_at": "2026-12-09",
-   "evidence_quote": "Trong đó, khám chữa bệnh ngoại trú đạt 117,1 triệu lượt, tăng 1,8%; điều trị nội trú đạt 13,6 triệu lượt, tăng 4,2%."
+   "evidence_quote": "Trong đó, khám chữa bệnh ngoại trú đạt 117,1 triệu lượt, tăng 1,8%; điều trị nội trú đạt 13,6 triệu lượt, tăng 4,2%.",
+   "yoy_published": 1.8
   },
   {
    "series_id": "kcb_visits",
@@ -642,7 +667,8 @@
    "source_url": "https://anninhthudo.vn/kiem-soat-chi-phi-kham-chua-benh-bao-hiem-y-te-tu-som-post669284.antd",
    "source_document": "Kiểm soát chi phí khám chữa bệnh bảo hiểm y tế từ sớm (An ninh Thủ đô)",
    "opened_at": "2026-12-09",
-   "evidence_quote": "điều trị nội trú đạt 13,6 triệu lượt, tăng 4,2%."
+   "evidence_quote": "điều trị nội trú đạt 13,6 triệu lượt, tăng 4,2%.",
+   "yoy_published": 4.2
   },
   {
    "series_id": "kcb_cost",
@@ -658,8 +684,9 @@
    "source_document": "Kiểm soát chi phí khám chữa bệnh bảo hiểm y tế từ sớm (An ninh Thủ đô)",
    "opened_at": "2026-12-09",
    "evidence_quote": "Chi ngoại trú đạt 44.829 tỷ đồng, tăng 11,5%; chi nội trú 73.164 tỷ đồng, tăng 10,7%.",
-   "cost_type": "de_nghi",
-   "note": "Thành phần của \"tổng chi\" 117.993 tỷ đồng 8T/2026."
+   "cost_type": "thuc_hien",
+   "note": "Thành phần của \"tổng chi\" 117.993 tỷ đồng 8T/2026 (chi thực hiện).",
+   "yoy_published": 11.5
   },
   {
    "series_id": "kcb_cost",
@@ -675,8 +702,9 @@
    "source_document": "Kiểm soát chi phí khám chữa bệnh bảo hiểm y tế từ sớm (An ninh Thủ đô)",
    "opened_at": "2026-12-09",
    "evidence_quote": "Chi ngoại trú đạt 44.829 tỷ đồng, tăng 11,5%; chi nội trú 73.164 tỷ đồng, tăng 10,7%.",
-   "cost_type": "de_nghi",
-   "note": "Thành phần của \"tổng chi\" 117.993 tỷ đồng 8T/2026."
+   "cost_type": "thuc_hien",
+   "note": "Thành phần của \"tổng chi\" 117.993 tỷ đồng 8T/2026 (chi thực hiện).",
+   "yoy_published": 10.7
   },
   {
    "series_id": "kcb_inpatient_share",
@@ -752,6 +780,259 @@
    "source_document": "Khoảng 94,4 triệu lượt người khám, chữa bệnh bảo hiểm y tế trong 6 tháng đầu năm (Nhân Dân)",
    "opened_at": "2026-12-09",
    "evidence_quote": "tỷ lệ điều trị nội trú chiếm 10,3%, tăng nhẹ so với năm 2025"
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "period": "2025-03",
+   "basis": "ytd",
+   "value": 47.14,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "preliminary",
+   "publication_date": "2025-04-08",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-xa-hoi.aspx?CateID=0&ItemID=24620&OtItem=date",
+   "source_document": "BHXH Việt Nam: Nhiều kết quả nổi bật trong 3 tháng đầu năm 2025",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "cả nước có khoảng 47,14 triệu lượt người khám chữa bệnh BHYT, tăng 9,62% so với cùng kỳ năm 2024",
+   "note": "Ước tính 3 tháng đầu năm 2025.",
+   "yoy_published": 9.62
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 144.28,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2025-11-04",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/bao-dam-tot-quyen-loi-cua-nguoi-dan-gan-voi-quan-ly-hieu-qua-quy-kham-chua-benh-bhyt-101493.html",
+   "source_document": "Bảo đảm tốt quyền lợi của người dân gắn với quản lý hiệu quả quỹ khám chữa bệnh BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "cả nước có trên 144,28 triệu lượt khám chữa bệnh BHYT, tăng 6,9% so với cùng kỳ năm 2024",
+   "lower_bound": true,
+   "yoy_published": 6.9
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "period": "2025-10",
+   "basis": "ytd",
+   "value": 161.6,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2025-11-17",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/Pages/chao-mung-30-nam-bhxh-viet-nam.aspx?CateID=0&ItemID=25705",
+   "source_document": "BHXH Việt Nam: Tinh gọn, hiệu quả, đảm bảo tốt quyền lợi người tham gia, thụ hưởng chính sách BHXH, BHYT",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tiếp nhận 161,6 triệu lượt khám chữa bệnh BHYT, tăng hơn 9,8 triệu lượt (6,52%) so với cùng kỳ năm 2024",
+   "yoy_published": 6.52
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "period": "2026-02",
+   "basis": "ytd",
+   "value": 27.5,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "preliminary",
+   "publication_date": "2026-03-17",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/quyet-liet-trien-khai-cac-giai-phap-nang-cao-hieu-qua-thuc-hien-bao-hiem-xa-hoi-bao-hiem-y-te-151025.html",
+   "source_document": "Quyết liệt triển khai các giải pháp nâng cao hiệu quả thực hiện BHXH, BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Lũy kế đến hết tháng 2/2026, cả nước ghi nhận khoảng 27,5 triệu lượt khám, chữa bệnh BHYT."
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "period": "2026-04",
+   "basis": "ytd",
+   "value": 61.12,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2026-05-22",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/so-nguoi-tham-gia-bao-hiem-xa-hoi-bao-hiem-y-te-tiep-tuc-gia-tang-tich-cuc-156860.html",
+   "source_document": "Số người tham gia bảo hiểm xã hội, bảo hiểm y tế tiếp tục gia tăng tích cực (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Tổng số lượt khám, chữa bệnh BHYT trên cả nước là trên 61,12 triệu lượt (giảm khoảng 2,3% so với cùng kỳ năm 2025)",
+   "lower_bound": true,
+   "yoy_published": -2.3
+  },
+  {
+   "series_id": "kcb_visits",
+   "part": "total",
+   "period": "2026-07",
+   "basis": "ytd",
+   "value": 113.35,
+   "unit": "triệu lượt",
+   "scope": "lượt KCB BHYT nội trú + ngoại trú, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "preliminary",
+   "publication_date": "2026-08-28",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/tiep-tuc-cai-tien-quy-trinh-nang-cao-hieu-qua-to-chuc-thuc-hien-bao-hiem-xa-hoi-bao-hiem-y-te-165777.html",
+   "source_document": "Tiếp tục cải tiến quy trình, nâng cao hiệu quả tổ chức thực hiện BHXH, BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Trong 7 tháng đầu năm 2026, các cơ sở khám, chữa bệnh tiếp nhận gần 113,35 triệu lượt người khám, chữa bệnh BHYT",
+   "note": "Nguồn ghi \"gần 113,35 triệu\"."
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2026-03",
+   "basis": "ytd",
+   "value": 37.2,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "de_nghi",
+   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2026-04-07",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/Pages/linh-vuc-bao-hiem-y-te.aspx?CateID=0&ItemID=26398",
+   "source_document": "Bảo đảm an toàn quỹ BHYT trong bối cảnh chi phí y tế gia tăng: Thách thức và giải pháp bền vững (BHXH Việt Nam)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "với tổng số chi đề nghị thanh toán trên 37,2 nghìn tỷ đồng, tăng hơn 3,5 nghìn tỷ đồng so với số chi khám, chữa bệnh BHYT cùng kỳ năm 2025",
+   "lower_bound": true
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2026-07",
+   "basis": "ytd",
+   "value": 101.915,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "de_nghi",
+   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "preliminary",
+   "publication_date": "2026-08-28",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/tiep-tuc-cai-tien-quy-trinh-nang-cao-hieu-qua-to-chuc-thuc-hien-bao-hiem-xa-hoi-bao-hiem-y-te-165777.html",
+   "source_document": "Tiếp tục cải tiến quy trình, nâng cao hiệu quả tổ chức thực hiện BHXH, BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "với số chi đề nghị thanh toán khoảng 101.915 tỷ đồng",
+   "value_quoted": 101915
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2025-09",
+   "basis": "ytd",
+   "value": 119.715,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "de_nghi",
+   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2026-11-03",
+   "source_url": "https://baochinhphu.vn/muc-huong-bhyt-100-van-co-the-phat-sinh-chi-phi-khi-kham-chua-benh-102261103104557976.htm",
+   "source_document": "Mức hưởng BHYT 100% vẫn có thể phát sinh chi phí khi khám chữa bệnh (Báo Chính phủ)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng chi đề nghị thanh toán là 133.418 tỷ đồng, tăng 13.703 tỷ đồng so với cùng kỳ năm trước",
+   "derived_from_quote": true,
+   "note": "Số cùng kỳ suy từ cùng bài: 133.418 − 13.703 = 119.715 tỷ đồng (9T/2025)."
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2025-10",
+   "basis": "ytd",
+   "value": 134.618,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "de_nghi",
+   "scope": "chi phí KCB BHYT đề nghị thanh toán, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2026-11-14",
+   "source_url": "https://ansinh.tapchikinhtetaichinh.vn/tang-cuong-kiem-soat-chi-phi-kham-chua-benh-bao-dam-quyen-loi-nguoi-tham-gia-bao-hiem-y-te-172505.html",
+   "source_document": "Tăng cường kiểm soát chi phí khám chữa bệnh, bảo đảm quyền lợi người tham gia BHYT (Tạp chí Kinh tế – Tài chính)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Tổng chi phí các cơ sở khám, chữa bệnh đề nghị thanh toán đạt 150.600 tỷ đồng, tăng 15.982 tỷ đồng so với cùng kỳ.",
+   "derived_from_quote": true,
+   "note": "Số cùng kỳ suy từ cùng bài: 150.600 − 15.982 = 134.618 tỷ đồng (10T/2025)."
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2025-05",
+   "basis": "ytd",
+   "value": 63.324,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "thuc_hien",
+   "scope": "chi KCB BHYT thực hiện (tổng chi/số tiền thanh toán từ quỹ), toàn quốc, lũy kế từ đầu năm",
+   "data_status": "preliminary",
+   "publication_date": "2025-05-29",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/Pages/tin-tuc-su-kien.aspx?CateID=0&ItemID=24890&OtItem=date",
+   "source_document": "5 tháng đầu năm 2025, quyền lợi người tham gia BHXH, BHYT được đảm bảo kịp thời, đầy đủ (BHXH Việt Nam)",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "số tiền chi KCB BHYT ước thực hiện là 63.324 tỷ đồng, tăng 15,59% so với cùng kỳ năm 2024",
+   "yoy_published": 15.59,
+   "note": "Nguồn ghi \"ước thực hiện\"."
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2025-08",
+   "basis": "ytd",
+   "value": 106.296,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "thuc_hien",
+   "scope": "chi KCB BHYT thực hiện (tổng chi/số tiền thanh toán từ quỹ), toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2025-10-02",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/Pages/cai-cach-chinh-sach-bhxh.aspx?CateID=0&ItemID=25495",
+   "source_document": "BHXH Việt Nam tập huấn nghiệp vụ thực hiện chính sách BHYT năm 2025",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "tổng chi KCB từ quỹ BHYT là 106.296 tỷ đồng (tăng 16,3%, chi ngoại trú tăng 15,68%, chi nội trú tăng 16,66%)",
+   "yoy_published": 16.3
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2025-10",
+   "basis": "ytd",
+   "value": 134.0,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "du_toan",
+   "scope": "số chi KCB BHYT tính vào sử dụng dự toán, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2025-11-17",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/Pages/chao-mung-30-nam-bhxh-viet-nam.aspx?CateID=0&ItemID=25705",
+   "source_document": "BHXH Việt Nam: Tinh gọn, hiệu quả, đảm bảo tốt quyền lợi người tham gia, thụ hưởng chính sách BHXH, BHYT",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Số tiền sử dụng dự toán chi khám chữa bệnh BHYT từ quỹ BHYT là 134 nghìn tỷ đồng, tăng 16,77% so với cùng kỳ năm 2024",
+   "yoy_published": 16.77
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2026-08",
+   "basis": "ytd",
+   "value": 119.896,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "du_toan",
+   "scope": "số chi KCB BHYT tính vào sử dụng dự toán, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "actual",
+   "publication_date": "2026-09-15",
+   "source_url": "https://baohiemxahoi.gov.vn/tintuc/pages/linh-vuc-bao-hiem-y-te.aspx?CateID=169&ItemID=27135",
+   "source_document": "BHXH Việt Nam tăng cường kiểm soát chi phí KCB BHYT, bảo đảm quyền lợi người tham gia",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "Đến hết 8 tháng, tổng chi KCB so với dự toán là khoảng 119.896 tỷ đồng, tương ứng 76,3% dự toán."
+  },
+  {
+   "series_id": "kcb_cost",
+   "part": "total",
+   "period": "2026-04",
+   "basis": "ytd",
+   "value": 54.0,
+   "unit": "nghìn tỷ đồng",
+   "cost_type": "chua_ro",
+   "scope": "chi BHYT, nguồn không nêu loại chi phí, toàn quốc, lũy kế từ đầu năm",
+   "data_status": "preliminary",
+   "publication_date": "2026-05-22",
+   "source_url": "https://baohiemxahoi.gov.vn/chidaodieuhanh/Pages/thong-tin-bao-chi.aspx?CateID=0&ItemID=26587&OtItem=date",
+   "source_document": "Toàn hệ thống BHXH Việt Nam chủ động xử lý, tháo gỡ những khó khăn, vướng mắc phát sinh ngay từ cơ sở",
+   "opened_at": "2026-12-09",
+   "evidence_quote": "chi BHYT đạt gần 54 nghìn tỷ đồng",
+   "note": "Nguồn ghi \"chi BHYT\" lũy kế đến hết tháng 4/2026, không nêu đề nghị thanh toán hay thực hiện; không vẽ chung chuỗi nào."
   }
  ]
 }

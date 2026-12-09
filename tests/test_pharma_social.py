@@ -49,7 +49,7 @@ def test_structures_sum_to_100():
 def test_cost_series_never_mix_cost_types():
     for o in all_obs():
         if o['series_id'] == 'kcb_cost':
-            assert o.get('cost_type') in ('de_nghi', 'duoc_duyet', 'quyet_toan', 'tong_chi_phi'), o
+            assert o.get('cost_type') in ('de_nghi', 'thuc_hien', 'du_toan', 'gom_dong_chi_tra', 'chua_ro'), o
 
 
 def test_bundle_built_from_sources():
@@ -74,3 +74,22 @@ def test_subtab_registered_before_policy():
     assert js.index("{k: 'care'") < js.index("{k: 'social'") < js.index("{k: 'policy'")
     html = (ROOT / 'Duoc' / 'index.html').read_text(encoding='utf-8')
     assert 'id="pharma-social"' in html and 'app/pharma-social.js' in html and '../data/pharma-social.js' in html
+
+
+def test_backfill_rules_lower_bound_derived_geo():
+    """09/12/2026: số "trên/hơn" không vào số trong quý; số suy ra có ghi chú; số địa phương có geo, không nằm trong chuỗi toàn quốc."""
+    obs = all_obs()
+    lb = {(o['series_id'], o['period'], o.get('cost_type', '')) for o in obs if o.get('lower_bound')}
+    js = (ROOT / 'data' / 'pharma-social.js').read_text(encoding='utf-8')
+    b = json.loads(js[len('window.PHARMA_SOCIAL = '):].rstrip().rstrip(';'))
+    for sid in ('kcb_visits', 'kcb_cost'):
+        for r in b['derived'][sid + '_quarter']:
+            for p in r.get('from', [r['period']]):
+                assert (sid, p, r['cost_type']) not in lb, r
+    for o in obs:
+        if o.get('derived_from_quote'):
+            assert o.get('note'), o
+        if o['series_id'].endswith('_province') or o['series_id'].startswith('hn_'):
+            assert o.get('geo'), o
+        if o['series_id'] in ('kcb_budget_usage', 'kcb_cost', 'kcb_visits', 'bhyt_participants'):
+            assert not o.get('geo'), o

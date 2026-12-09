@@ -103,7 +103,8 @@ const pub = u => { let h = ''; try { h = new URL(u).hostname.replace(/^www\./, '
 /* Nguồn: tên cơ quan/báo (link tới bài mới nhất của nơi đó dùng trong chart), tối đa n nơi. */
 function sources(list, n = 5) { const m = new Map(); [...list].sort((a, b) => (b.publication_date || '') < (a.publication_date || '') ? -1 : 1).forEach(r => { const k = pub(r.source_url); if (!m.has(k)) m.set(k, r); });
   const out = [...m.entries()].slice(0, n).map(([k, r]) => link(k, r.source_url)).join(' · '); return m.size > n ? out + ` · và ${m.size - n} nguồn khác` : out; }
-const metaOf = (axis, list) => { const by = new Map(list.map(r => [r.period, r])); return axis.map(p => { const r = by.get(p); return r ? {status: r.data_status, note: r.note || ''} : null; }); };
+const noteOf = r => [r.lower_bound ? 'Nguồn ghi "trên/hơn" (số tối thiểu).' : '', r.note || r.method || ''].filter(Boolean).join(' ');
+const metaOf = (axis, list) => { const by = new Map(list.map(r => [r.period, r])); return axis.map(p => { const r = by.get(p); return r ? {status: r.data_status, note: noteOf(r)} : null; }); };
 const valsOf = (axis, list, f = v => v) => { const by = new Map(list.map(r => [r.period, r.value])); return axis.map(p => by.has(p) ? f(by.get(p)) : null); };
 const row = (...cs) => { const r = el('div', 'ps-row'); cs.filter(Boolean).forEach(c => r.append(c.el)); return r.children.length ? r : null; };
 function section(id, num, title) { const s = el('section', 'pp-panel pp-q ps-sec'); s.id = id; s.style.setProperty('display', 'block', 'important');
@@ -115,10 +116,11 @@ function ytdCompare(cd, list, yoy, o) {
   const by = new Map(list.map(r => [r.period, r])), last = ys.at(-1);
   const ds = ys.map((y, i) => (o.asLine ? line : bar)(y, M.map(m => by.get(`${y}-${m}`)?.value ?? null), col[i], o.asLine ? {spanGaps: true, borderWidth: y === last ? 2.6 : 1.8} : {maxBarThickness: 18}));
   if (o.asLine) ds.reverse();  // năm mới nhất đứng đầu (xem budgetCard)
-  if (yoy.size) ds.push(line(`So cùng kỳ ${last}`, M.map(m => yoy.has(`${last}-${m}`) ? yoy.get(`${last}-${m}`) : null), YOY, {yAxisID: 'y1', spanGaps: true, pointRadius: 3}));
-  const meta = Object.fromEntries(ys.map(y => [y, M.map(m => { const r = by.get(`${y}-${m}`); return r ? {status: r.data_status, note: r.note || r.method || ''} : null; })]));
+  const yv = M.map(m => yoy.has(`${last}-${m}`) ? yoy.get(`${last}-${m}`) : null), hasY = yv.some(v => v != null);
+  if (hasY) ds.push(line(`So cùng kỳ ${last}`, yv, YOY, {yAxisID: 'y1', spanGaps: true, pointRadius: 3}));
+  const meta = Object.fromEntries(ys.map(y => [y, M.map(m => { const r = by.get(`${y}-${m}`); return r ? {status: r.data_status, note: noteOf(r)} : null; })]));
   draw(cd, {labels: M.map(m => 'T' + +m), titles: M.map(m => `Lũy kế đến hết tháng ${+m}`), datasets: ds, fmt: {_: [o.digits ?? 1, o.unit], [`So cùng kỳ ${last}`]: [1, '%', true]},
-    scales: {x: xAx(), y: yAx(o.unit, o.asLine ? {beginAtZero: false} : {}), y1: yAx('%', {position: 'right', beginAtZero: false, grid: {display: false}, display: yoy.size > 0})}}, meta);
+    scales: {x: xAx(), y: yAx(o.unit, o.asLine ? {beginAtZero: false} : {}), y1: yAx('%', {position: 'right', beginAtZero: false, grid: {display: false}, display: hasY})}}, meta);
 }
 /* Cột + đường YoY (trục phải). */
 function combo(cd, axis, basis, list, yoy, o) {
@@ -148,7 +150,23 @@ function coverageCard() {
     info: esc('Số người tham gia BHYT trên tổng dân số. Mục tiêu là chỉ tiêu chính thức trong văn bản ghi ở nguồn, vẽ riêng nét đứt, không phải số thực hiện.')});
   const ds = [line('Tỷ lệ bao phủ', valsOf(axis, L), NAVY, {spanGaps: false})];
   if (T.length) ds.push(dashed('Mục tiêu', valsOf(axis, T), TARGET, {spanGaps: true}));
-  draw(cd, {labels: axis, datasets: ds, fmt: {_: [2, '%']}, scales: {x: xAx(), y: yAx('%', {beginAtZero: false})}}, {'Tỷ lệ bao phủ': metaOf(axis, L), 'Mục tiêu': metaOf(axis, T)});
+  // Số trong năm (BHXH công bố giữa kỳ): điểm riêng đặt ở năm tương ứng, không nối vào chuỗi cuối năm.
+  const Mo = obs('bhyt_coverage', {basis: 'month'}), mo = Mo.at(-1), moName = mo ? `Trong năm (${longLab(mo.period, 'month')})` : '';
+  if (mo && axis.includes(mo.period.slice(0, 4))) ds.push(line(moName, axis.map(y => y === mo.period.slice(0, 4) ? mo.value : null), TEAL, {showLine: false, pointRadius: 5, pointHoverRadius: 6, pointStyle: 'circle'}));
+  const mm = mo ? {[moName]: axis.map(y => y === mo.period.slice(0, 4) ? {status: mo.data_status, note: noteOf(mo)} : null)} : {};
+  draw(cd, {labels: axis, datasets: ds, fmt: {_: [2, '%']}, scales: {x: xAx(), y: yAx('%', {beginAtZero: false})}}, {'Tỷ lệ bao phủ': metaOf(axis, L), 'Mục tiêu': metaOf(axis, T), ...mm});
+  return cd;
+}
+function provinceBudgetCard() {
+  const L = obs('kcb_budget_usage_province', {basis: 'ytd'}); if (L.length < 2) return null;
+  const per = L.map(r => r.period).sort().at(-1), rows = L.filter(r => r.period === per).sort((a, b) => b.value - a.value);
+  const nat = obs('kcb_budget_usage', {basis: 'ytd'}).find(r => r.period === per);
+  const items = [...rows.map(r => ({name: r.part, r})), ...(nat ? [{name: 'Toàn quốc', r: nat}] : [])];
+  const cd = card('duoc-s-513', 'Tỷ lệ sử dụng dự toán chi KCB BHYT theo địa phương', {sub: `% dự toán được giao · lũy kế ${longLab(per, 'ytd')} · ${rows.length} địa phương nguồn nêu tên và toàn quốc`, latest: longLab(per, 'ytd'), src: sources([...rows, ...(nat ? [nat] : [])], 2),
+    info: esc(`Phạm vi địa lý: chỉ ${rows.length} địa phương được BHXH Việt Nam nêu tên (cao nhất là ${rows[0].part}); nguồn cho biết 14 tỉnh, thành cao hơn bình quân chung và 20 địa phương thấp hơn nhưng không nêu tên, nên đây không phải bảng xếp hạng đủ 34 địa phương. Số địa phương không cộng thành số toàn quốc. Toàn quốc là tỷ lệ BHXH công bố, không tính lại.`)});
+  draw(cd, {labels: items.map(x => x.name), datasets: [bar('Sử dụng dự toán', items.map(x => x.r.value), items.map(x => x.name === 'Toàn quốc' ? NAVY : LIGHT), {maxBarThickness: 22})],
+    fmt: {_: [1, '%']}, options: {indexAxis: 'y', plugins: {legend: {display: false}}},
+    scales: {x: yAx('% dự toán', {beginAtZero: false, suggestedMin: 90}), y: xAx({ticks: {color: '#334155', font, autoSkip: false}})}}, {'Sử dụng dự toán': items.map(x => ({status: x.r.data_status, note: noteOf(x.r)}))});
   return cd;
 }
 function budgetCard() {
@@ -162,45 +180,54 @@ function budgetCard() {
   // Năm mới nhất đứng đầu: dải tóm tắt đầu tab (tab-recap.js) lấy 2 chuỗi đầu của chart nhiều đường.
   const ds = ys.map((y, i) => line('Năm ' + y, M.map(m => L.find(r => r.period === `${y}-${m}`)?.value ?? null), col[i], {spanGaps: true, borderWidth: y === ys.at(-1) ? 2.6 : 1.8})).reverse();
   ds.push(dashed('100% dự toán', M.map(() => 100), TARGET, {pointRadius: 0, borderWidth: 1.2}));
-  const meta = Object.fromEntries(ys.map(y => ['Năm ' + y, M.map(m => { const r = L.find(x => x.period === `${y}-${m}`); return r ? {status: r.data_status, note: r.note || ''} : null; })]));
+  const meta = Object.fromEntries(ys.map(y => ['Năm ' + y, M.map(m => { const r = L.find(x => x.period === `${y}-${m}`); return r ? {status: r.data_status, note: noteOf(r)} : null; })]));
   draw(cd, {labels: M.map(m => 'T' + +m), datasets: ds, fmt: {_: [1, '%']}, scales: {x: xAx(), y: yAx('%', {suggestedMax: 105})}}, meta);
   return cd;
 }
 
 /* ================= 5.2 Nhu cầu khám chữa bệnh ================= */
+/* Loại chi phí KCB (người dùng 09/12/2026): không ghép các loại vào một chuỗi. */
+const CTN = {de_nghi: 'Đề nghị thanh toán', thuc_hien: 'Chi thực hiện', du_toan: 'Sử dụng dự toán'};
+const CTD = {de_nghi: 'chi phí các cơ sở KCB đề nghị quỹ BHYT thanh toán', thuc_hien: 'tổng chi/số tiền thanh toán KCB thực hiện từ quỹ BHYT', du_toan: 'số chi KCB tính vào sử dụng dự toán được giao',
+  gom_dong_chi_tra: 'tổng chi phí gồm phần người bệnh cùng chi trả', chua_ro: 'nguồn không nêu loại chi phí'};
 function flowCard(sid, id, title, unit, digits) {
-  const ct = sid === 'kcb_cost' ? mainCostType(sid, 'ytd') : '';
-  const Y = obs(sid, {basis: 'ytd', part: 'total', cost_type: sid === 'kcb_cost' ? ct : undefined});
-  const Q = (DV[sid + '_quarter'] || []).filter(r => r.part === 'total' && (sid !== 'kcb_cost' || r.cost_type === ct));
-  const A = obs(sid, {basis: 'year', part: 'total', cost_type: sid === 'kcb_cost' ? mainCostType(sid, 'year') : undefined});
-  const views = [];
-  if (Y.length >= 2) views.push(['ytd', 'Lũy kế']);
-  if (Q.length >= 2) views.push(['q', 'Trong quý']);
-  if (A.length >= 3) views.push(['y', 'Cả năm']);
-  if (!views.length) return null;
-  const CT = {de_nghi: 'chi phí đề nghị thanh toán', duoc_duyet: 'chi phí được quỹ BHYT chấp nhận/chi trả', quyet_toan: 'chi phí quyết toán', tong_chi_phi: 'tổng chi phí KCB (gồm phần người bệnh cùng chi trả)'};
-  const cd = card(id, title, {sub: '', src: sources([...Y, ...A], 6),
-    info: esc(sid === 'kcb_cost' ? `Chuỗi lũy kế dùng ${CT[ct] || 'số BHXH công bố'}; chuỗi cả năm dùng ${CT[mainCostType(sid, 'year')] || 'số BHXH công bố'}. Không ghép các loại chi phí khác nhau vào một chuỗi. ` : 'Lượt KCB (không phải số người). ')
-      + esc('Trong quý = lũy kế cuối quý trừ lũy kế cuối quý trước cùng năm, chỉ tính khi hai mốc cùng nguồn, cùng phạm vi. So cùng kỳ: cùng kỳ năm trước, cùng cơ sở.')});
+  const isCost = sid === 'kcb_cost';
+  const cts = isCost ? Object.keys(CTN).filter(t => obs(sid, {basis: 'ytd', part: 'total', cost_type: t}).length >= 2) : [''];
+  const Yof = ct => obs(sid, {basis: 'ytd', part: 'total', cost_type: isCost ? ct : undefined});
+  const Qof = ct => (DV[sid + '_quarter'] || []).filter(r => r.part === 'total' && (!isCost || r.cost_type === ct));
+  const actA = isCost ? mainCostType(sid, 'year') : '';
+  const A = obs(sid, {basis: 'year', part: 'total', cost_type: isCost ? actA : undefined});
+  const viewsOf = ct => [Yof(ct).length >= 2 ? ['ytd', 'Lũy kế'] : null, Qof(ct).length >= 2 ? ['q', 'Trong quý'] : null, A.length >= 3 ? ['y', 'Cả năm'] : null].filter(Boolean);
+  if (!cts.length || !viewsOf(cts[0]).length) return null;
+  const other = isCost ? OBS.filter(r => r.series_id === sid && (r.part || 'total') === 'total' && r.cost_type && !CTN[r.cost_type]) : [];
+  const cd = card(id, title, {sub: '', src: sources(OBS.filter(r => r.series_id === sid && (r.part || 'total') === 'total' && r.data_status !== 'target'), 6),
+    info: esc(isCost ? 'Mỗi loại chi là một chuỗi riêng, không ghép: ' + cts.map(t => `${CTN[t]} = ${CTD[t]}`).join('; ') + `. Cả năm: ${CTD[actA] || 'số BHXH công bố'}.`
+      + (other.length ? ' Không vẽ: ' + other.map(r => `${longLab(r.period, r.basis)} ${nf(r.value, 1)} nghìn tỷ (${CTD[r.cost_type]})`).join('; ') + '.' : '') + ' ' : 'Lượt KCB (không phải số người). ')
+      + esc('Trong quý = lũy kế cuối quý trừ lũy kế cuối quý trước cùng năm, cùng phạm vi; không tính từ số nguồn ghi "trên/hơn". So cùng kỳ: ưu tiên % nguồn công bố, không có thì tính từ cùng kỳ năm trước cùng loại số liệu.')});
   const meta = el('div', 'ps-meta'); cd.el.querySelector('.pw-src').before(meta);
-  const name = sid === 'kcb_cost' ? 'Chi phí KCB BHYT' : 'Lượt KCB BHYT';
-  const render = v => {
-    if (v === 'ytd') { const axis = axisOf(Y.map(r => r.period)); cd.sub.textContent = `${unit} · lũy kế từ đầu năm, so cùng tháng các năm · % so cùng kỳ`; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(Y, 'ytd');
-      ytdCompare(cd, Y, yoyOf(sid, {basis: 'ytd', cost_type: sid === 'kcb_cost' ? ct : undefined}), {unit, digits}); void axis; }
-    else if (v === 'q') { const axis = axisOf(Q.map(r => r.period)); cd.sub.textContent = `${unit} · trong quý (tính từ lũy kế) · % so cùng kỳ`; meta.textContent = 'Kỳ mới nhất: ' + longLab(Q.at(-1).period);
+  const name = isCost ? 'Chi phí KCB BHYT' : 'Lượt KCB BHYT';
+  let ct = cts[0], v = viewsOf(ct)[0][0];
+  const render = () => {
+    const Y = Yof(ct), Q = Qof(ct), tag = isCost && v !== 'y' ? ' · ' + CTN[ct].toLowerCase() : isCost ? ' · ' + (CTN[actA] || '').toLowerCase() : '';
+    if (v === 'ytd') { cd.sub.textContent = `${unit}${tag} · lũy kế từ đầu năm, so cùng tháng các năm · % so cùng kỳ`; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(Y, 'ytd');
+      ytdCompare(cd, Y, yoyOf(sid, {basis: 'ytd', cost_type: isCost ? ct : undefined}), {unit, digits}); }
+    else if (v === 'q') { const axis = axisOf(Q.map(r => r.period)); cd.sub.textContent = `${unit}${tag} · trong quý (tính từ lũy kế) · % so cùng kỳ`; meta.textContent = 'Kỳ mới nhất: ' + longLab(Q.at(-1).period);
       combo(cd, axis, 'quarter', Q.map(r => ({...r, data_status: 'actual', note: 'Tính từ hai mốc lũy kế ' + (r.from || []).map(p => lab(p, 'ytd')).join(' và ')})), new Map(Q.filter(r => fin(r.yoy_pct)).map(r => [r.period, r.yoy_pct])), {name: name + ' (trong quý)', unit, digits}); }
-    else { const axis = axisOf(A.map(r => r.period)); cd.sub.textContent = `${unit} · cả năm · % so năm trước`; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(A, 'year');
-      combo(cd, axis, 'year', A, yoyOf(sid, {basis: 'year', cost_type: sid === 'kcb_cost' ? mainCostType(sid, 'year') : undefined}), {name: name + ' (cả năm)', unit, digits}); }
+    else { const axis = axisOf(A.map(r => r.period)); cd.sub.textContent = `${unit}${tag} · cả năm · % so năm trước`; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(A, 'year');
+      combo(cd, axis, 'year', A, yoyOf(sid, {basis: 'year', cost_type: isCost ? actA : undefined}), {name: name + ' (cả năm)', unit, digits}); }
   };
-  seg(cd, 'Kỳ', views, views[0][0], render); render(views[0][0]);
+  const controls = () => { cd.ctl.replaceChildren(); const vs = viewsOf(ct); if (!vs.some(x => x[0] === v)) v = vs[0][0];
+    seg(cd, 'Kỳ', vs, v, k => { v = k; controls(); render(); });
+    if (cts.length > 1 && v !== 'y') seg(cd, 'Loại chi phí', cts.map(t => [t, CTN[t]]), ct, k => { ct = k; controls(); render(); }); };
+  controls(); render();
   return cd;
 }
 function perVisitCard() {
-  const P = (DV.cost_per_visit || []).filter(r => r.part === 'total'); if (P.length < 2) return null;
+  const P = (DV.cost_per_visit || []).filter(r => r.part === 'total' && r.cost_type === 'de_nghi'); if (P.length < 2) return null;
   const bases = [...new Set(P.map(r => r.basis))], views = [['ytd', 'Bình quân lũy kế'], ['year', 'Cả năm']].filter(([k]) => P.filter(r => r.basis === k).length >= 2);
   if (!views.length) return null;
-  const cd = card('duoc-s-506', 'Chi phí bình quân mỗi lượt khám chữa bệnh BHYT', {sub: 'nghìn đồng/lượt', src: sources(OBS.filter(r => r.series_id === 'kcb_cost' && (r.part || 'total') === 'total'), 4),
-    info: esc('Tổng chi phí KCB BHYT ÷ tổng lượt KCB BHYT, tử số và mẫu số cùng kỳ, cùng bài công bố. Chuỗi lũy kế là chi phí bình quân lũy kế từ đầu năm, không phải bình quân từng tháng.')});
+  const cd = card('duoc-s-506', 'Chi phí bình quân mỗi lượt khám chữa bệnh BHYT', {sub: 'nghìn đồng/lượt · chi đề nghị thanh toán ÷ lượt', src: sources(OBS.filter(r => r.series_id === 'kcb_cost' && (r.part || 'total') === 'total' && r.cost_type === 'de_nghi'), 4),
+    info: esc('Chi phí KCB BHYT đề nghị thanh toán ÷ tổng lượt KCB BHYT, cùng kỳ, cùng cơ quan công bố; số nguồn ghi "trên/hơn" chỉ dùng khi lượt và chi cùng một bài. Chuỗi lũy kế là bình quân lũy kế từ đầu năm, không phải bình quân từng tháng. Bình quân theo nội trú/ngoại trú: xem thẻ Cơ cấu nội trú và ngoại trú.')});
   const meta = el('div', 'ps-meta'); cd.el.querySelector('.pw-src').before(meta);
   const render = v => { const L = P.filter(r => r.basis === v), axis = axisOf(L.map(r => r.period)); meta.textContent = 'Kỳ mới nhất: ' + longLab(L.at(-1).period, v);
     const yoy = new Map(L.filter(r => fin(r.yoy_pct)).map(r => [r.period, r.yoy_pct]));
@@ -225,12 +252,22 @@ function mixCard() {
   const meta = el('div', 'ps-meta'); cd.el.querySelector('.pw-src').before(meta);
   const per = (e, part) => { const v = V.find(x => x.period === e.period && x.basis === e.basis && !x.shareOnly), c = C.find(x => x.period === e.period && x.basis === e.basis);
     return v && c ? c[part] * 1e3 / v[part] : null; };
-  const render = k => { const L = (k === 'v' ? V : C).slice().sort((a, b) => order(a) < order(b) ? -1 : 1); meta.textContent = 'Kỳ mới nhất: ' + lbl(L.at(-1));
+  // Bình quân/lượt theo loại điều trị: chi ÷ lượt cùng phần (nội/ngoại trú), cùng kỳ, cùng bài (derived.cost_per_visit).
+  const PV = (DV.cost_per_visit || []).filter(r => r.part === 'in' || r.part === 'out');
+  const pvPers = [...new Set(PV.map(r => r.basis + '|' + r.period))].map(k => { const [basis, period] = k.split('|'); const g = p => PV.find(r => r.basis === basis && r.period === period && r.part === p);
+    return {basis, period, in: g('in'), out: g('out')}; }).filter(e => e.in && e.out).sort((a, b) => order(a) < order(b) ? -1 : 1);
+  const yoyPub = (sid, e, part) => OBS.find(r => r.series_id === sid && r.part === part && r.period === e.period && r.basis === e.basis && fin(r.yoy_published))?.yoy_published;
+  const renderPer = () => { const e = pvPers.at(-1); meta.textContent = 'Kỳ mới nhất: ' + lbl(e); cd.sub.textContent = 'triệu đồng/lượt · chi thực hiện ÷ lượt, cùng phần, cùng kỳ';
+    const tipOf = part => { const yv = yoyPub('kcb_visits', e, part), yc = yoyPub('kcb_cost', e, part);
+      return {status: 'actual', note: [fin(yv) && fin(yc) ? `So cùng kỳ (nguồn công bố): lượt ${sg(yv)}%, chi ${sg(yc)}%` : '', (e[part].method || '')].filter(Boolean).join(' · ')}; };
+    draw(cd, {labels: ['Ngoại trú', 'Nội trú'], titles: ['Ngoại trú · ' + lbl(e), 'Nội trú · ' + lbl(e)], datasets: [bar('Bình quân/lượt', [e.out.value / 1e3, e.in.value / 1e3], [TEAL, NAVY], {maxBarThickness: 60})],
+      fmt: {_: [2, 'triệu đồng/lượt']}, options: {plugins: {legend: {display: false}}}, scales: {x: xAx(), y: yAx('triệu đồng/lượt')}}, {'Bình quân/lượt': [tipOf('out'), tipOf('in')]}); };
+  const render = k => { if (k === 'p') return renderPer(); cd.sub.textContent = '% tổng · nội trú / ngoại trú'; const L = (k === 'v' ? V : C).slice().sort((a, b) => order(a) < order(b) ? -1 : 1); meta.textContent = 'Kỳ mới nhất: ' + lbl(L.at(-1));
     const share = (e, p) => e[p] / (e.in + e.out) * 100;
     const notes = L.map(e => { const a = per(e, 'in'), b = per(e, 'out'); return {status: e.src.data_status, note: [e.shareOnly ? 'BHXH công bố tỷ lệ nội trú trên tổng lượt' : k === 'v' ? `Lượt: nội trú ${nf(e.in, 2)}, ngoại trú ${nf(e.out, 2)} triệu` : `Chi: nội trú ${nf(e.in, 2)}, ngoại trú ${nf(e.out, 2)} nghìn tỷ`, fin(a) ? `Bình quân/lượt: nội trú ${nf(a, 0)}, ngoại trú ${nf(b, 0)} nghìn đồng` : ''].filter(Boolean).join(' · ')}; });
     draw(cd, {labels: L.map(lbl), datasets: [bar('Ngoại trú', L.map(e => share(e, 'out')), TEAL, {stack: 's'}), bar('Nội trú', L.map(e => share(e, 'in')), NAVY, {stack: 's'})], fmt: {_: [1, '%']},
       scales: {x: xAx({stacked: true}), y: yAx('%', {stacked: true, max: 100})}}, {'Nội trú': notes}); };
-  const views = [V.length ? ['v', 'Số lượt'] : null, C.length ? ['c', 'Chi phí'] : null].filter(Boolean);
+  const views = [V.length ? ['v', 'Số lượt'] : null, C.length ? ['c', 'Chi phí'] : null, pvPers.length ? ['p', 'Bình quân/lượt'] : null].filter(Boolean);
   if (views.length > 1) seg(cd, 'Góc nhìn', views, views[0][0], render); render(views[0][0]);
   return cd;
 }
@@ -239,11 +276,16 @@ function mixCard() {
 function drugCard() {
   const A = obs('drug_cost', {basis: 'year'}), Sh = obs('drug_share', {basis: 'year'}); if (A.length < 2 && Sh.length < 2) return null;
   const cd = card('duoc-s-508', 'Chi phí thuốc trong khám chữa bệnh BHYT', {cadence: 'annual', sub: '', src: sources([...A, ...Sh], 6),
-    info: esc('Chi phí thuốc thanh toán từ quỹ BHYT theo số BHXH Việt Nam, Bộ Y tế công bố. Tỷ trọng = chi phí thuốc / tổng chi phí KCB BHYT cùng năm, theo số nguồn công bố.') + ([...A, ...Sh].some(r => r.scope) ? ' Phạm vi: ' + esc([...new Set([...A, ...Sh].map(r => r.scope).filter(Boolean))].join('; ')) + '.' : '')});
+    info: esc('Chi phí thuốc trong KCB BHYT theo số BHXH Việt Nam, Bộ Y tế công bố. 2024–2025: Vụ BHYT ghi rõ gồm cả phần đồng chi trả của người bệnh (cột đậm); 2020–2023: nguồn không nêu có gồm đồng chi trả hay không (cột nhạt). % so năm trước chỉ tính giữa hai năm cùng phạm vi. Tỷ trọng = chi phí thuốc / tổng chi phí KCB BHYT cùng năm, theo số nguồn công bố.')});
   const meta = el('div', 'ps-meta'); cd.el.querySelector('.pw-src').before(meta);
   const render = v => {
-    if (v === 'abs') { const axis = axisOf(A.map(r => r.period)); cd.sub.textContent = 'nghìn tỷ đồng · % so năm trước'; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(A, 'year');
-      combo(cd, axis, 'year', A, yoyOf('drug_cost', {basis: 'year'}), {name: 'Chi phí thuốc BHYT', unit: 'nghìn tỷ đồng', digits: 1, color: PLUM}); }
+    if (v === 'abs') { const axis = axisOf(A.map(r => r.period)); cd.sub.textContent = 'nghìn tỷ đồng · % so năm trước cùng phạm vi'; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(A, 'year');
+      const G = A.filter(r => r.cost_type === 'gom_dong_chi_tra'), N = A.filter(r => r.cost_type !== 'gom_dong_chi_tra'), yoy = yoyOf('drug_cost', {basis: 'year'});
+      const nG = 'Gồm đồng chi trả', nN = 'Chưa nêu phạm vi đồng chi trả';
+      draw(cd, {labels: axis, datasets: [bar(nN, valsOf(axis, N), 'rgba(134,28,82,.45)', {stack: 's'}), bar(nG, valsOf(axis, G), PLUM, {stack: 's'}),
+        line('So năm trước', axis.map(p => yoy.has(p) ? yoy.get(p) : null), YOY, {yAxisID: 'y1', spanGaps: false})],
+        fmt: {_: [1, 'nghìn tỷ đồng'], 'So năm trước': [1, '%', true]}, scales: {x: xAx({stacked: true}), y: yAx('nghìn tỷ đồng', {stacked: true}), y1: yAx('%', {position: 'right', beginAtZero: false, grid: {display: false}})}},
+        {[nG]: metaOf(axis, G), [nN]: metaOf(axis, N)}); }
     else { const axis = axisOf(Sh.map(r => r.period)); cd.sub.textContent = '% tổng chi phí KCB BHYT'; meta.textContent = 'Kỳ mới nhất: ' + latestTxt(Sh, 'year');
       draw(cd, {labels: axis, datasets: [line('Tỷ trọng chi phí thuốc', valsOf(axis, Sh), PLUM, {spanGaps: false})], fmt: {_: [2, '%']}, scales: {x: xAx(), y: yAx('%', {beginAtZero: false})}}, {'Tỷ trọng chi phí thuốc': metaOf(axis, Sh)}); }
   };
@@ -328,12 +370,29 @@ function healthCheckCard() {
 }
 function groupGrowthCard() {
   const L = OBS.filter(r => r.series_id === 'kcb_cost_growth_by_group'); if (L.length < 3) return null;
-  const per = L.map(r => r.period).sort().at(-1), rows = L.filter(r => r.period === per).sort((a, b) => b.value - a.value);
-  const cd = card('duoc-s-520', 'Tăng trưởng chi phí KCB BHYT theo nhóm chi phí', {cadence: 'annual', sub: '% so cùng kỳ · lũy kế ' + longLab(per, 'ytd'), latest: longLab(per, 'ytd'), src: sources(L, 2),
-    info: esc('Tăng trưởng chi phí theo từng nhóm so với cùng kỳ năm trước, theo số BHXH Việt Nam (Trung tâm Kiểm soát thanh toán BHXH, BHYT điện tử) công bố. Kỳ này là kỳ mới nhất có số theo nhóm được công bố.')});
-  draw(cd, {labels: rows.map(r => r.part), datasets: [bar('So cùng kỳ', rows.map(r => r.value), rows.map(r => /^Tổng/.test(r.part) ? NAVY : r.part === 'Thuốc' ? PLUM : LIGHT), {maxBarThickness: 22})],
-    fmt: {_: [1, '%', true]}, options: {indexAxis: 'y', plugins: {legend: {display: false}}},
-    scales: {x: yAx('%'), y: xAx({ticks: {color: '#334155', font, autoSkip: false}})}});
+  const pers = [...new Set(L.map(r => r.period))].sort().reverse();
+  const cd = card('duoc-s-520', 'Tăng trưởng chi phí KCB BHYT theo nhóm chi phí', {cadence: 'annual', sub: '', latest: longLab(pers[0], 'ytd'), src: sources(L, 3),
+    info: esc('Tăng trưởng chi phí theo từng nhóm so với cùng kỳ năm trước, theo số BHXH Việt Nam (Trung tâm Kiểm soát thanh toán BHXH, BHYT điện tử) công bố. Mỗi kỳ giữ đúng cách chia nhóm của nguồn (9T/2025 tách xét nghiệm và chẩn đoán hình ảnh; 11T/2025 gộp), không ghép nhóm giữa hai kỳ. ')
+      + esc(pers.map(p => `${longLab(p, 'ytd')}: ${L.find(r => r.period === p).scope}`).join('; ') + '.')});
+  const render = per => { const rows = L.filter(r => r.period === per).sort((a, b) => b.value - a.value); cd.sub.textContent = '% so cùng kỳ · lũy kế ' + longLab(per, 'ytd');
+    draw(cd, {labels: rows.map(r => r.part), datasets: [bar('So cùng kỳ', rows.map(r => r.value), rows.map(r => /^Tổng/.test(r.part) ? NAVY : r.part === 'Thuốc' ? PLUM : LIGHT), {maxBarThickness: 22})],
+      fmt: {_: [1, '%', true]}, options: {indexAxis: 'y', plugins: {legend: {display: false}}},
+      scales: {x: yAx('%'), y: xAx({ticks: {color: '#334155', font, autoSkip: false}})}}, {'So cùng kỳ': rows.map(r => ({status: r.data_status, note: noteOf(r)}))}); };
+  seg(cd, 'Kỳ', pers.map(p => [p, lab(p, 'ytd')]), pers[0], render); render(pers[0]);
+  return cd;
+}
+function hanoiDrugCard() {
+  const L = obs('hn_drug_cost', {basis: 'ytd'}); if (!L.length) return null;
+  const per = L.map(r => r.period).sort().at(-1), R = L.filter(r => r.period === per), tot = R.find(r => /^Tổng/.test(r.part)), grp = R.filter(r => r !== tot);
+  if (!tot || !grp.length) return null;
+  const rest = +(tot.value - grp.reduce((s, r) => s + r.value, 0)).toFixed(3);
+  const labels = [...grp.map(r => r.part), 'Nhóm khác (tổng − nhóm nêu tên)'], vals = [...grp.map(r => r.value), rest];
+  const cd = card('duoc-s-514', 'Chi phí thuốc BHYT theo nhóm điều trị tại Hà Nội', {sub: `nghìn tỷ đồng · lũy kế ${longLab(per, 'ytd')} · TP. Hà Nội`, latest: longLab(per, 'ytd'), src: sources(R, 2),
+    info: esc(`Phạm vi địa lý: TP. Hà Nội, số BHXH TP. Hà Nội, không phải số toàn quốc. Tổng chi phí thuốc tân dược ${nf(tot.value, 3)} nghìn tỷ đồng (nguồn ghi "gần 9.876 tỷ"); nguồn chỉ nêu riêng nhóm thuốc điều trị ung thư và điều hòa miễn dịch (khoảng 3.452 tỷ, ≈35%). "Nhóm khác" = tổng − nhóm nêu tên, không phải số nguồn chia nhóm. Nguồn không nêu đây là chi đề nghị thanh toán hay quỹ đã chi.`)});
+  if (cd.chart) cd.chart.destroy();
+  cd.chart = new Chart(cd.canvas, {type: 'doughnut', data: {labels, datasets: [{data: vals, backgroundColor: [PLUM, SAND], borderColor: '#fff', borderWidth: 2}]},
+    options: {responsive: true, maintainAspectRatio: false, cutout: '58%', plugins: {legend: {position: 'right', labels: {usePointStyle: true, boxWidth: 8, font, color: '#334155'}},
+      tooltip: {callbacks: {label: x => `${x.label}: ${nf(x.raw, 2)} nghìn tỷ đồng (${nf(x.raw / tot.value * 100, 0)}%)`, afterLabel: x => x.dataIndex === labels.length - 1 ? 'Tính = tổng tân dược − nhóm nêu tên' : 'Nguồn ghi "khoảng"'}}}}});
   return cd;
 }
 
@@ -341,10 +400,10 @@ function groupGrowthCard() {
 function build() {
   host.replaceChildren();
   const add = (sec, ...rows) => { const rs = rows.filter(Boolean); if (rs.length) { rs.forEach(r => sec.append(r)); host.append(sec); } };
-  add(section('duoc-ps-1', '5.1', 'Bảo hiểm y tế & khả năng chi trả'), row(participantsCard(), coverageCard()), row(budgetCard()));
+  add(section('duoc-ps-1', '5.1', 'Bảo hiểm y tế & khả năng chi trả'), row(participantsCard(), coverageCard()), row(budgetCard(), provinceBudgetCard()));
   add(section('duoc-ps-2', '5.2', 'Nhu cầu khám chữa bệnh'), row(flowCard('kcb_visits', 'duoc-s-504', 'Lượt khám chữa bệnh BHYT', 'triệu lượt', 2), flowCard('kcb_cost', 'duoc-s-505', 'Chi phí khám chữa bệnh BHYT', 'nghìn tỷ đồng', 2)), row(perVisitCard(), mixCard()));
   const niche = (S.meta?.['drug-spend.json']?.niche || []).map((n, i) => structureCard(n.series_id, 'duoc-s-5' + (20 + i), n.title, n)).filter(Boolean);
-  const drugRows = [drugCard(), structureCard('kcb_cost_structure', 'duoc-s-509', 'Cơ cấu chi phí khám chữa bệnh BHYT', {sub: '% tổng chi phí KCB BHYT đề nghị thanh toán', info: esc('Tỷ trọng các nhóm chi phí trong tổng chi phí KCB BHYT đề nghị thanh toán (84.765,8 tỷ đồng 6 tháng 2026), số Vụ BHYT – Bộ Y tế nêu tại hội thảo 12/11/2026; tổng các phần bằng 100%.')}), groupGrowthCard(), ...niche];
+  const drugRows = [drugCard(), structureCard('kcb_cost_structure', 'duoc-s-509', 'Cơ cấu chi phí khám chữa bệnh BHYT', {sub: '% tổng chi phí KCB BHYT đề nghị thanh toán', info: esc('Tỷ trọng các nhóm chi phí trong tổng chi phí KCB BHYT đề nghị thanh toán (84.765,8 tỷ đồng 6 tháng 2026), số Vụ BHYT – Bộ Y tế nêu tại hội thảo 12/11/2026; tổng các phần bằng 100%.')}), groupGrowthCard(), hanoiDrugCard(), ...niche];
   const rr = []; for (let i = 0; i < drugRows.filter(Boolean).length; i += 2) rr.push(row(...drugRows.filter(Boolean).slice(i, i + 2)));
   add(section('duoc-ps-3', '5.3', 'Chi tiêu dược phẩm'), ...rr);
   const capRows = [annualLine('beds_per_10k', 'duoc-s-510a', 'Số giường bệnh trên 10.000 dân', 'giường/vạn dân', NAVY, {name: 'Giường bệnh/vạn dân', info: esc('Theo số Bộ Y tế, Cục Thống kê công bố; định nghĩa giường bệnh ghi ở nguồn (thực hiện hay kế hoạch ghi trong tooltip).')}),

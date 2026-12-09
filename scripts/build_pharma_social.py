@@ -9,6 +9,10 @@ Quy tắc (người dùng, 09/12/2026):
 - Không nội suy. Số trong kỳ chỉ tính từ hai mốc lũy kế liền nhau cùng năm, cùng loại chi phí, cùng phạm vi.
 - YoY so cùng kỳ năm trước, cùng cơ sở (tháng/lũy kế), cùng loại chi phí.
 - Chi phí bình quân/lượt = chi ÷ lượt cùng kỳ, cùng nguồn công bố.
+- Chi phí tách theo cost_type (09/12/2026): de_nghi (đề nghị thanh toán), thuc_hien (tổng chi/thanh toán thực hiện), du_toan (số chi tính vào
+  sử dụng dự toán), gom_dong_chi_tra (gồm phần người bệnh cùng chi trả), chua_ro (nguồn không nêu loại). Không ghép khác loại.
+- lower_bound = nguồn ghi "trên/hơn": không dùng để suy số trong quý (phép trừ khuếch đại sai số); tooltip ghi rõ.
+- % so cùng kỳ: ưu tiên % nguồn công bố (yoy_published), không có thì tính từ hai mốc cùng cơ sở.
 Thiếu trường bắt buộc, nguồn không phải https hoặc số không có trong trích dẫn thì dừng.
 """
 import datetime as dt, json, re, sys
@@ -19,6 +23,7 @@ SOC = ROOT / 'data/pharma/social'
 REQ = ('series_id', 'period', 'value', 'unit', 'basis', 'source_url', 'source_document', 'opened_at', 'evidence_quote', 'data_status')
 STATUS = {'actual', 'preliminary', 'target'}
 BASIS = {'month', 'ytd', 'quarter', 'year', 'date', 'point'}
+COST_TYPES = {'de_nghi', 'thuc_hien', 'du_toan', 'gom_dong_chi_tra', 'chua_ro'}
 FILES = ('bhyt-coverage.json', 'kcb-demand.json', 'drug-spend.json', 'capacity.json')
 
 
@@ -50,6 +55,8 @@ def check(obs, where):
         q = r.get('value_quoted', r['value'])
         if not r.get('derived_from_quote') and not num_in_quote(q, r['evidence_quote']):
             raise SystemExit(f'{where}: số {q} không có trong trích dẫn: {r["series_id"]} {r["period"]}')
+        if r.get('cost_type') and r['cost_type'] not in COST_TYPES:
+            raise SystemExit(f'{where}: cost_type lạ: {r}')
         if r['period'][:4] < '2010':
             raise SystemExit(f'{where}: kỳ lạ {r["period"]}')
 
@@ -87,7 +94,10 @@ def yoy_all(idx):
             continue
         for p, r in sorted(pts.items()):
             b = pts.get(prev_year(p))
-            if b and b['value']:
+            if isinstance(r.get('yoy_published'), (int, float)):
+                out.append({'series_id': sid, 'part': part, 'cost_type': ct, 'basis': basis, 'period': p, 'base': None, 'published': True,
+                            'value': r['yoy_published'], 'method': '% so cùng kỳ do nguồn công bố'})
+            elif b and b['value']:
                 out.append({'series_id': sid, 'part': part, 'cost_type': ct, 'basis': basis, 'period': p, 'base': b['period'],
                             'value': round((r['value'] / b['value'] - 1) * 100, 2), 'method': 'so cùng kỳ năm trước, cùng cơ sở và cùng loại số liệu'})
     return out
@@ -105,10 +115,12 @@ def quarters_from_ytd(idx, sid):
                 continue
             q = t[1] // 3
             if q == 1:
+                if r.get('lower_bound'):
+                    continue
                 v, frm = r['value'], None
             else:
                 b = pts.get(f'{t[0]}-{t[1] - 3:02d}')
-                if not b or b.get('scope') != r.get('scope'):
+                if not b or b.get('scope') != r.get('scope') or b.get('lower_bound') or r.get('lower_bound'):
                     continue
                 v, frm = r['value'] - b['value'], b['period']
             out.append({'series_id': sid, 'part': k[1], 'cost_type': k[2], 'basis': 'quarter', 'period': f'{t[0]}Q{q}', 'value': round(v, 3),
@@ -132,6 +144,9 @@ def cost_per_visit(idx):
         for p, c in pts.items():
             v = vis.get(p)
             # cùng kỳ, cùng cơ sở, cùng cơ quan công bố (BHXH với BHXH, Bộ Tài chính với Bộ Tài chính)
+            # số "trên/hơn" chỉ ghép khi lượt và chi cùng một bài công bố
+            if v and (v.get('lower_bound') or c.get('lower_bound')) and v['source_url'] != c['source_url']:
+                continue
             if not v or not v['value'] or ('Bộ Tài chính' in v.get('note', '')) != ('Bộ Tài chính' in c.get('note', '')):
                 continue
             out.append({'part': part, 'cost_type': ct, 'basis': basis, 'period': p, 'value': round(c['value'] * 1e3 / v['value'], 1), 'unit': 'nghìn đồng/lượt',
