@@ -37,12 +37,31 @@ CONFIG = {
     'price_start': '2016-01-01',
 }
 
+# [Sửa 09/12/2026 · Chu kỳ ngành v2 – cấu hình góc nhìn] Thứ tự và tên theo bộ lọc phân ngành của tab:
+# Toàn ngành · Thủy điện · Nhiệt điện than · Nhiệt điện khí · Điện gió & mặt trời. View 're' chỉ dựng khi có chuỗi sản lượng
+# gió + mặt trời từ bản tin ngày EVN; chuỗi đó chưa đủ để gán pha ('no_phase', lý do ở RE_NO_PHASE).
 VIEWS = {
     'all': {'label': 'Toàn ngành', 'groups': ['hydro', 'coal', 'gas', 're']},
     'hydro': {'label': 'Thủy điện', 'groups': ['hydro']},
-    'gas': {'label': 'Điện khí', 'groups': ['gas']},
-    'coal': {'label': 'Điện than', 'groups': ['coal']},
+    'coal': {'label': 'Nhiệt điện than', 'groups': ['coal']},
+    'gas': {'label': 'Nhiệt điện khí', 'groups': ['gas']},
+    're': {'label': 'Điện gió & mặt trời', 'groups': ['re'], 'no_phase': True},
 }
+RE_NO_PHASE = ('Chưa gán pha: bản tin ngày EVN có từ 30/05/2023 nên tăng trưởng 3 tháng so cùng kỳ chỉ có từ giữa 2024 '
+               '(chưa đủ một chu kỳ để kiểm quy tắc pha); EVN đổi cách ghi điện mặt trời từ 04/06/2024 (một số chung → trang trại + '
+               'mái nhà ước tính thương phẩm), số mái nhà là ước tính. Chỉ báo vận hành vẫn hiện, không gán pha và không có sự kiện chuyển chế độ.')
+
+
+def evn_add_re(records):
+    """[Thêm 09/12/2026 · view 're'] Gió + mặt trời theo ngày: mặt trời = 'solar' (đến 03/06/2024) hoặc trang trại + mái nhà
+    (thương phẩm) từ 04/06/2024, giống cách Bức tranh ngành cộng nguồn. Thiếu một vế thì None."""
+    for x in records:
+        sol = x.get('solar')
+        if sol is None and x.get('solar_farm') is not None and x.get('rooftop_solar') is not None:
+            sol = x['solar_farm'] + x['rooftop_solar']
+        x['solar_all'] = sol
+        x['re'] = sol + x['wind'] if sol is not None and x.get('wind') is not None else None
+    return records
 
 
 def loadjs(p: Path):
@@ -68,7 +87,7 @@ def evn_monthly(records):
     for m, rows in sorted(by.items()):
         days = calendar.monthrange(int(m[:4]), int(m[5:]))[1]
         rec = {'days': len(rows), 'cal': days, 'known': next_day(max(x['date'] for x in rows))}
-        for k in ('output_mkwh', 'hydro', 'coal', 'gas'):
+        for k in ('output_mkwh', 'hydro', 'coal', 'gas', 're', 'wind', 'solar_all'):  # [09/12/2026] thêm gió, mặt trời cho view 're'
             vals = [x[k] for x in rows if x.get(k) is not None]
             rec[k] = st.mean(vals) if vals else None
         out[m] = rec
@@ -296,7 +315,7 @@ def find_b(ev, fq, type_):
 # ---------------- build ----------------
 def main():
     D = loadjs(ROOT / 'data/daily-data.js')['sources']
-    evn = D['vn_power_daily']['records']
+    evn = evn_add_re(D['vn_power_daily']['records'])  # [09/12/2026] thêm khóa 're' (gió + mặt trời)
     gso = json.loads((ROOT / 'data/raw/wi/gso-power-output.json').read_text(encoding='utf-8'))
     fin = json.loads((ROOT / 'data/power-financials.json').read_text(encoding='utf-8'))
     mk = json.loads((ROOT / 'data/raw/public/power-cycle-market.json').read_text(encoding='utf-8'))
@@ -399,6 +418,31 @@ def main():
                 if b and b.get('v_report'):
                     row['g1'] = r(ce.growth(row['v_report'] * row['cal'], b['v_report'] * b['cal']))
 
+    # [Thêm 09/12/2026 · view 're'] Gió + mặt trời chỉ có bản tin ngày (không có báo cáo tháng tách nguồn trước 05/2023).
+    y3 = evn_yoy3(evn, 're', evn_months)
+    re_rows, prev_g = [], None
+    for k in evn_months:
+        g3 = y3[k]['g']
+        p0 = ce.month_add(k, -12)
+        ok_now = em[k]['days'] >= 0.7 * em[k]['cal']
+        g1 = (ce.growth(em[k]['re'], em[p0]['re']) if ok_now and p0 in em and em[p0]['days'] >= 0.7 * em[p0]['cal'] else None)
+        flags = [f"{em[k]['days']}/{em[k]['cal']} ngày có bản tin"] if em[k]['days'] < em[k]['cal'] else []
+        re_rows.append({'p': k, 'v': r(em[k]['re'], 2) if ok_now else None,
+                        'v_wind': r(em[k]['wind'], 2) if ok_now else None, 'v_solar': r(em[k]['solar_all'], 2) if ok_now else None,
+                        'sum3': y3[k]['sum3'], 'g3': r(g3), 'g3_daily': r(g3), 'cov3': y3[k]['cov'], 'src': 'daily' if g3 is not None else None,
+                        'g1': r(g1), 'd': r(g3 - prev_g) if g3 is not None and prev_g is not None else None,
+                        'phase': None, 'regime': None, 'signal': False,
+                        'days': em[k]['days'], 'cal': em[k]['cal'], 'known': em[k]['known'], 'flag': '; '.join(flags) or None})
+        prev_g = g3
+    op['re'] = {
+        'id': 'evn_re', 'label': 'Sản lượng điện gió và mặt trời', 'unit': 'triệu kWh/ngày (bình quân tháng)', 'scope': 'Toàn hệ thống – theo nguồn phát',
+        'source': 'EVN – bản tin vận hành hằng ngày (từ 30/05/2023)', 'freq': 'Tháng',
+        'months': evn_months, 'g': {x['p']: x['g3'] for x in re_rows}, 'known': {x['p']: x['known'] for x in re_rows}, 'rows': re_rows,
+        'no_phase': True, 'phase_note': RE_NO_PHASE,
+        'note': 'Gió + mặt trời (mặt trời = số chung đến 03/06/2024, sau đó trang trại + mái nhà ước tính thương phẩm). '
+                'Tăng trưởng 3 tháng chỉ cộng các ngày có bản tin ở cả hai năm (≥70% số ngày).',
+    }
+
     # --- giá ---
     vn = ce.Prices((d, c) for d, c in mk['index']['VNINDEX'])
     cal_days = [d for d in vn.dates if d >= CONFIG['price_start']]
@@ -409,10 +453,13 @@ def main():
         tick, agg, excluded = fin_members(fin, vcfg['groups'])
         fq = fin_aggregate(fin, mk, agg)
         o = op[vk]
-        rows, events = ce.phase_path(o['months'], o['g'], CONFIG['lag'], ce.month_add, o['known'],
-                                     CONFIG['confirm'], CONFIG['band_g'], CONFIG['band_d'])
-        for row, src in zip(rows, o['rows']):
-            src.update({'phase': row['phase'], 'regime': row['regime'], 'd': r(row['d']), 'signal': row['signal']})
+        if vcfg.get('no_phase'):  # [09/12/2026] view 're': không gán pha, không sự kiện (lý do ở op.phase_note)
+            events = []
+        else:
+            rows, events = ce.phase_path(o['months'], o['g'], CONFIG['lag'], ce.month_add, o['known'],
+                                         CONFIG['confirm'], CONFIG['band_g'], CONFIG['band_d'])
+            for row, src in zip(rows, o['rows']):
+                src.update({'phase': row['phase'], 'regime': row['regime'], 'd': r(row['d']), 'signal': row['signal']})
         basket, rb_log = ce.equal_weight_basket(cal_days, {t: px[t] for t in tick if t in px}, lambda d: tick)
         bidx = ce.Prices(basket)
         for ev in events:
@@ -439,8 +486,9 @@ def main():
                                      'metric': known_q[-1].get('metric'), 'regime': known_q[-1].get('regime')}
                                     if known_q else None)
         views[vk] = {
+            'no_phase': bool(vcfg.get('no_phase')),  # [09/12/2026] phase map: view không gán pha
             'label': vcfg['label'], 'tickers': tick, 'fin_tickers': agg, 'fin_excluded': excluded,
-            'op': {k: v for k, v in o.items() if k not in ('g', 'known', 'months')},
+            'op': {k: v for k, v in o.items() if k not in ('g', 'known', 'months', 'no_phase')},
             'fin': fq,
             'basket': [[d, r(v, 3)] for d, v in basket],
             'rebalance': rb_log,
@@ -494,6 +542,7 @@ def main():
         'phases': ce.PHASES,
         'vn_index': [[d, r(v, 2)] for d, v in zip(vn.dates, vn.vals) if d >= CONFIG['price_start']],
         'views': views,
+        'view_order': list(VIEWS),  # [09/12/2026] thứ tự bộ lọc phân ngành / điểm trên phase map
         'drivers': drivers,
         'weekly_prices': weekly,
         'ticker_group': groups,

@@ -38,7 +38,18 @@
   const PHASE_WHY = {expansion: 'tăng trưởng dương và nhanh lên', slowdown: 'tăng trưởng dương nhưng chậm lại', contraction: 'tăng trưởng âm và sâu hơn', recovery: 'tăng trưởng âm nhưng thu hẹp', unclear: 'tăng trưởng và thay đổi đều dưới ngưỡng ±1%'};
   const REGIME = {up: 'cải thiện (Phục hồi/Mở rộng)', down: 'suy yếu (Giảm tốc/Suy giảm)'};
   const rgOf = ph => ph === 'recovery' || ph === 'expansion' ? 'up' : ph === 'slowdown' || ph === 'contraction' ? 'down' : null;
-  const SCOPE = {all: 'Toàn hệ thống điện Việt Nam', hydro: 'Theo nguồn phát · thủy điện', gas: 'Theo nguồn phát · điện khí', coal: 'Theo nguồn phát · nhiệt điện than'};
+  const SCOPE = {all: 'Toàn hệ thống điện Việt Nam', hydro: 'Theo nguồn phát · thủy điện', gas: 'Theo nguồn phát · nhiệt điện khí', coal: 'Theo nguồn phát · nhiệt điện than', re: 'Theo nguồn phát · gió và mặt trời'};
+  // Nhãn giá rổ (v2 12/2026): tách xu hướng giá tuyệt đối và hiệu suất so VN-Index. Giá giảm mà giảm ít hơn VN-Index là trung tính,
+  // không ghi "vượt" màu xanh. Hiệu suất sau điều chỉnh beta chưa có (engine nghiên cứu sẽ ghép sau).
+  function pxVerdict(r) {
+    if (!r || !fin(r.ret)) return null;
+    const up = r.ret >= 0, x = r.excess_pp;
+    if (!fin(x)) return {text: up ? 'Giá tăng' : 'Giá giảm', tone: 'neu'};
+    if (up && x >= 0) return {text: 'Giá tăng · vượt VN-Index', tone: 'pos'};
+    if (up) return {text: 'Giá tăng · tăng ít hơn VN-Index', tone: 'neu'};
+    if (x >= 0) return {text: 'Giá giảm · giảm ít hơn VN-Index', tone: 'neu'};
+    return {text: 'Giá giảm · kém VN-Index', tone: 'neg'};
+  }
 
   // Ngày "mới nhất" mặc định của bộ chọn thời điểm: phiên giá cuối hoặc ngày dựng dữ liệu, lấy ngày sau.
   const latest = P => [P.asof?.price, (P.built_at || '').slice(0, 10)].filter(Boolean).sort().pop();
@@ -115,7 +126,8 @@
     const pendingB = lastEv && lastEv.B && lastEv.B.pending && !(lastEv.B.date && lastEv.B.date <= Dx) ? lastEv.B : null;
     return {
       view: vk, label: V.label, D: Dx, opSrc: String(V.op?.source || '').split(' – ')[0], latest: isLatest(P, D), scope: SCOPE[vk], tickers: V.tickers, finTickers: V.fin_tickers,
-      op: op && {row: op, last: ops[ops.length - 1], label: V.op.label, unit: V.op.unit, phase: op.phase, phaseLabel: PHASE[op.phase] || op.phase,
+      noPhase: !!V.no_phase, phaseNote: V.op?.phase_note || '',
+      op: op && {row: op, last: ops[ops.length - 1], label: V.op.label, unit: V.op.unit, phase: op.phase, phaseLabel: V.no_phase ? 'Chưa gán pha' : PHASE[op.phase] || 'Chưa rõ pha',
         regime: op.regime, regimeLabel: REGIME[op.regime] || 'chưa xác nhận', rg: rgOf(op.phase), run, pending: !!(rgOf(op.phase) && rgOf(op.phase) !== op.regime)},
       lastEvent: lastEv, lastEventIndex: lastEv ? events(P, vk).indexOf(lastEv) : -1, pendingB,
       fin: fq && {row: fq, phaseLabel: PHASE[fq.phase] || '—', regime: fq.regime, coverage: (fq.sample || []).length + '/' + fq.n_total, text: npatText(fq)},
@@ -134,8 +146,8 @@
       const r = o.row, isAll = S.view === 'all';
       const lvl = fin(r.v) ? (isAll ? `đạt ${nf(r.v, 1)} tỷ kWh` : `bình quân ${nf(r.v, 1)} triệu kWh/ngày`) : 'chưa có số tháng';
       const dTxt = fin(r.d) ? `, ${r.d >= 0 ? 'nhanh hơn' : 'chậm hơn'} tháng trước ${nf(Math.abs(r.d) * 100, 1)} đ.p.` : '';
-      let s = `Vận hành (${S.scope}): ${o.label.charAt(0).toLowerCase() + o.label.slice(1)} ${mLabel(r.p)} ${lvl}; tăng trưởng 3 tháng so cùng kỳ ${pct(r.g3)}${dTxt} → pha ${o.phaseLabel}.`;
-      s += o.regime ? ` Chế độ đã xác nhận: ${o.regimeLabel}${S.lastEvent ? `, từ tín hiệu ngày ${dmy(S.lastEvent.signal_known)}` : ''}.` : ' Chưa có chế độ được xác nhận.';
+      let s = `Vận hành (${S.scope}): ${o.label.charAt(0).toLowerCase() + o.label.slice(1)} ${mLabel(r.p)} ${lvl}; tăng trưởng 3 tháng so cùng kỳ ${pct(r.g3)}${dTxt} → ${S.noPhase ? 'chưa gán pha (chuỗi bản tin ngày còn ngắn)' : 'pha ' + o.phaseLabel}.`;
+      if (!S.noPhase) s += o.regime ? ` Chế độ đã xác nhận: ${o.regimeLabel}${S.lastEvent ? `, từ tín hiệu ngày ${dmy(S.lastEvent.signal_known)}` : ''}.` : ' Chưa có chế độ được xác nhận.';
       if (o.pending) s += ` Pha tháng này ngược chế độ (${o.run} tháng), cần đủ 2 tháng liên tiếp mới thành tín hiệu mới.`;
       out.push(s);
     }
@@ -158,7 +170,7 @@
   }
   function nextBits(S) {
     const bits = [], o = S.op;
-    if (S.next.op && o) {
+    if (S.next.op && o && !S.noPhase) {
       const g = pct(o.row.g3), want = o.rg === 'up' || (!o.rg && o.regime === 'down') ? 'cao hơn' : 'thấp hơn';
       const when = S.next.op.date ? ` (dự kiến khoảng ${dmy(S.next.op.date)})` : '';
       if (o.pending) bits.push(`số vận hành ${mLabel(S.next.op.p)}${when}: tăng trưởng 3 tháng ${want} ${g} sẽ đủ 2 tháng để đổi chế độ sang ${o.rg === 'up' ? 'cải thiện' : 'suy yếu'}; ngược lại chế độ ${o.regime === 'up' ? 'cải thiện' : 'suy yếu'} giữ nguyên`);
@@ -194,7 +206,7 @@
     const out = [], o = S.op;
     if (o && fin(o.row.g3)) {
       const r = o.row, x = nf(Math.abs(r.g3) * 100, 1) + '%';
-      out.push(`${o.label}${S.view === 'all' ? '' : ' toàn hệ thống'}${S.opSrc ? ` (${S.opSrc})` : ''} trong 3 tháng tới ${mLabel(r.p)} ${(PHASE_PLAIN[r.phase] || PHASE_PLAIN.unclear)(x, r.g3)}${r.phase !== 'unclear' ? ` → pha ${o.phaseLabel}` : ''}.`);
+      out.push(`${o.label}${S.view === 'all' ? '' : ' toàn hệ thống'}${S.opSrc ? ` (${S.opSrc})` : ''} trong 3 tháng tới ${mLabel(r.p)} ${S.noPhase ? `${r.g3 >= 0 ? 'cao' : 'thấp'} hơn cùng kỳ năm trước ${x} (chưa gán pha)` : (PHASE_PLAIN[r.phase] || PHASE_PLAIN.unclear)(x, r.g3)}${!S.noPhase && r.phase !== 'unclear' ? ` → pha ${o.phaseLabel}` : ''}.`);
     } else if (o) out.push(`${o.label}: chưa đủ số để tính tăng trưởng 3 tháng.`);
     if (S.fin) {
       const f = S.fin.row;
@@ -203,8 +215,8 @@
     const v3 = relView(S.px.r3), v6 = relView(S.px.r6);
     if (v3 || v6) {
       const a = v3 || v6, n = v3 ? 3 : 6;
-      let t = `Trong ${n} tháng, rổ ${S.tickers.length} cổ phiếu ${a.ret}, VN-Index ${a.bench}: rổ ${a.up ? 'vượt' : 'kém'} VN-Index ${a.excessAbs} điểm phần trăm (đ.p.)`;
-      if (v3 && v6) t += `; tính 6 tháng ${v6.up === a.up ? 'cũng' : 'thì'} ${v6.up ? 'vượt' : 'kém'} ${v6.excessAbs} đ.p.`;
+      let t = `Trong ${n} tháng, rổ ${S.tickers.length} cổ phiếu ${a.ret}, VN-Index ${a.bench}: chênh ${a.up ? '+' : '−'}${a.excessAbs} điểm phần trăm (đ.p.) so VN-Index`;
+      if (v3 && v6) t += `; tính 6 tháng chênh ${v6.up ? '+' : '−'}${v6.excessAbs} đ.p.`;
       out.push(t + '.');
     }
     return out.map(dots);
@@ -265,5 +277,5 @@
   }
 
   return {fin, nf, sg, pct, ppt, dmy, mLabel, qLabel, mAdd, qAdd, qEndMonth, qEnd, monthEnd, addDays, days, addMonthsDate, onOrBefore, median,
-    PHASE, PHASE_WHY, REGIME, SCOPE, rgOf, latest, isLatest, opRows, finRows, events, rel, fwd, relView, npatText, summary, sentences, nextText, nextBits, lead, finPlain, explain, stats, csv};
+    PHASE, PHASE_WHY, REGIME, SCOPE, rgOf, pxVerdict, latest, isLatest, opRows, finRows, events, rel, fwd, relView, npatText, summary, sentences, nextText, nextBits, lead, finPlain, explain, stats, csv};
 });

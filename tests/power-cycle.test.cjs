@@ -52,4 +52,24 @@ for (const vk of Object.keys(P.views)) {
   assert.ok(C.fwd(P, 'hydro', '2026-11-01', 6).pending);
   const f = C.fwd(P, 'hydro', '2025-06-15', 3); assert.ok(!f.pending && f.end <= '2025-09-15' && f.start <= '2025-06-15');
 }
+// 7. v2 (09/12/2026): nhãn giá rổ tách giá tuyệt đối và chênh VN-Index; giá giảm mà giảm ít hơn VN-Index là trung tính, không "vượt".
+{
+  assert.deepStrictEqual(C.pxVerdict({ret: -0.03, excess_pp: 6}), {text: 'Giá giảm · giảm ít hơn VN-Index', tone: 'neu'});
+  assert.deepStrictEqual(C.pxVerdict({ret: 0.05, excess_pp: 2}), {text: 'Giá tăng · vượt VN-Index', tone: 'pos'});
+  assert.strictEqual(C.pxVerdict({ret: 0.05, excess_pp: -2}).tone, 'neu');
+  assert.strictEqual(C.pxVerdict({ret: -0.05, excess_pp: -2}).tone, 'neg');
+  const hy = C.lead(C.summary(P, 'hydro', '2026-12-08')).join(' ');
+  assert.doesNotMatch(hy, /vượt VN-Index/);
+}
+// 8. View 're' (gió + mặt trời): có chuỗi vận hành nhưng không gán pha, không sự kiện; câu chữ không lộ null/undefined.
+if (P.views.re) {
+  const V = P.views.re;
+  assert.ok(V.no_phase && V.op.phase_note && V.events.length === 0);
+  assert.ok(V.op.rows.every(r => r.phase == null && r.regime == null));
+  assert.ok(V.op.rows.some(r => Number.isFinite(r.g3) && Number.isFinite(r.d)));
+  const S = C.summary(P, 're');
+  assert.strictEqual(S.op.phaseLabel, 'Chưa gán pha');
+  assert.ok(!C.nextBits(S).some(t => /số vận hành/.test(t)));
+  assert.deepStrictEqual(P.view_order, ['all', 'hydro', 'coal', 'gas', 're']);
+}
 console.log('power-cycle: ok');
