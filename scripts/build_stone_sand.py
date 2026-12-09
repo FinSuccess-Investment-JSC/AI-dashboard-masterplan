@@ -4,7 +4,7 @@ và báo cáo đầy đủ data/stone-sand-coverage.json.
 
   python scripts/build_stone_sand.py [--check]
 
-Đầu vào: MỌI file data/raw/stone-sand/obs_*.csv (schema chung, xem DASHBOARD_WORKFLOW.md §70). Mỗi agent/nguồn một file;
+Đầu vào: MỌI file data/raw/stone-sand/obs_*.csv (schema chung, xem DASHBOARD_WORKFLOW.md §71). Mỗi agent/nguồn một file;
 thêm file mới hoặc thêm dòng rồi chạy lại là trang tự có thêm chuỗi. Không tải mạng.
 
 Luật:

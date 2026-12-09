@@ -28,6 +28,8 @@ SECTORS = ['Dien', 'Thep', 'Duoc', 'Chan-nuoi', 'Dau-khi', 'Ca-tra', 'Tom', 'Van
 TABS = ['Tổng quan ngành', 'Bức tranh ngành', 'Tài chính ngành', 'Chủ đề nóng']
 # Ngoại lệ người dùng chốt: Dầu khí giữ tab Chính sách riêng (28/11/2026, "dầu khí để tab chính sách riêng mà").
 TABS_BY = {s: ['Tổng quan ngành', 'Bức tranh ngành', 'Chính sách', 'Tài chính ngành', 'Chủ đề nóng'] for s in ('Dau-khi', 'Bat-dong-san')}
+# Ngoại lệ người dùng chốt 09/12/2026: Điện có thêm tab lớn "Chu kỳ ngành" (#mt15) ngay sau Tài chính ngành.
+TABS_BY['Dien'] = ['Tổng quan ngành', 'Bức tranh ngành', 'Tài chính ngành', 'Chu kỳ ngành', 'Chủ đề nóng']
 FIN_SUBS = ['Tài chính ngành', 'Doanh nghiệp niêm yết', 'Định giá']
 CHROMES = [os.environ.get('CHROME', ''),
            r'C:\Program Files\Google\Chrome\Application\chrome.exe',

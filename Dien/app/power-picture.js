@@ -652,6 +652,8 @@ function build() {
 
   // 01 Toàn hệ thống: nhu cầu → huy động → khí hậu → giá điện → công suất & quy hoạch.
   // 03/12/2026 theo yêu cầu người dùng: cơ cấu nguồn ngày gần nhất thành thanh ngang đầu tab Toàn hệ thống.
+  // 09/12/2026: thẻ tóm tắt Chu kỳ ngành (pha vận hành, xác nhận lợi nhuận, rổ so VN-Index) ngay dưới tiêu đề; cùng kết quả với tab #mt15 (power-cycle-core.js).
+  { const cyc = window.PowerCycle?.summaryCard?.(); if (cyc) tabs.system.append(cyc); }
   const mixToday = CB('dien-mix-today'); if (mixToday) { mixToday.classList.add('pp-mix-top'); tabs.system.append(mixToday); }
   // Đóng góp vào thay đổi sản lượng: thu gọn, vào chỗ cũ của cơ cấu nguồn ngày (bên trái "Sản lượng tăng chủ yếu từ nguồn nào?").
   const contrib = CB('dien-pp-contrib'), src11 = CB('dien-11-sources');

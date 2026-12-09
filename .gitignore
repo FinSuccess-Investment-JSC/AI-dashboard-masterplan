@@ -34,6 +34,8 @@ data/raw/ivc-material/files/
 !data/raw/vlxd-trade/
 data/raw/vlxd-trade/.nso-*
 !data/raw/glass-tile-fin/
+# Điện chu kỳ ngành: sản lượng theo nguồn trích từ báo cáo tháng EVN (2017–2024), nguồn dựng lại data/power-cycle.*
+!data/raw/evn-monthly/
 data/raw/glass-tile-fin/**/*.pdf
 data/.update.lock
 data/daily.json

@@ -1,6 +1,6 @@
 # Coverage audit — giá vật liệu xây dựng (VLXD › Bức tranh ngành › 01 Toàn ngành)
 
-Tạo tự động bởi `scripts/build_material_prices.py` lúc 2026-12-08T09:30:53Z. Bảng đầy đủ: `coverage-audit.csv`; quan sát chuẩn hóa: `observations.csv`.
+Tạo tự động bởi `scripts/build_material_prices.py` lúc 2026-12-09T07:01:23Z. Bảng đầy đủ: `coverage-audit.csv`; quan sát chuẩn hóa: `observations.csv`.
 
 ## Tóm tắt
 

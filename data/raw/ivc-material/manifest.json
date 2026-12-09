@@ -15,7 +15,7 @@
    "bytes": 191230,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:51Z",
-   "last_checked_at": "2026-12-08T09:12:51Z"
+   "last_checked_at": "2026-12-09T07:01:18Z"
   },
   {
    "id": "2023q2-quy-2-2023-15-06-23",
@@ -30,7 +30,7 @@
    "bytes": 440335,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:52Z",
-   "last_checked_at": "2026-12-08T09:12:52Z"
+   "last_checked_at": "2026-12-09T07:01:18Z"
   },
   {
    "id": "2023q3-quy-3-2023-15-09-23",
@@ -45,7 +45,7 @@
    "bytes": 307293,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:53Z",
-   "last_checked_at": "2026-12-08T09:12:53Z"
+   "last_checked_at": "2026-12-09T07:01:19Z"
   },
   {
    "id": "2024q2-quy-2-2024-20-06-24-1",
@@ -60,7 +60,7 @@
    "bytes": 704599,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:54Z",
-   "last_checked_at": "2026-12-08T09:12:54Z"
+   "last_checked_at": "2026-12-09T07:01:19Z"
   },
   {
    "id": "2025q1-875-vkt-gxd-2025-bao-cao-thi-truong-vl-quy-i-pl-1",
@@ -75,7 +75,7 @@
    "bytes": 781148,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:55Z",
-   "last_checked_at": "2026-12-08T09:12:55Z"
+   "last_checked_at": "2026-12-09T07:01:22Z"
   },
   {
    "id": "2025q2-1462-vkt-gxd-2025-bao-cao-thi-truong-vl-quy-ii",
@@ -90,7 +90,7 @@
    "bytes": 907605,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:55Z",
-   "last_checked_at": "2026-12-08T09:12:55Z"
+   "last_checked_at": "2026-12-09T07:01:22Z"
   },
   {
    "id": "2025q3-phu-luc-kem-theo-quy-3-2025-19-9-2025",
@@ -105,7 +105,7 @@
    "bytes": 999463,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:56Z",
-   "last_checked_at": "2026-12-08T09:12:56Z"
+   "last_checked_at": "2026-12-09T07:01:23Z"
   },
   {
    "id": "2025q4-chuan-phu-luc-kem-theo-quy-4-2025-16-12-2025",
@@ -120,13 +120,13 @@
    "bytes": 1158088,
    "version": 1,
    "fetched_at": "2026-12-08T09:12:57Z",
-   "last_checked_at": "2026-12-08T09:12:57Z"
+   "last_checked_at": "2026-12-09T07:01:23Z"
   }
  ],
  "last_run": {
-  "at": "2026-12-08T09:12:57Z",
+  "at": "2026-12-09T07:01:23Z",
   "report_pages": 8,
-  "new_files": 8,
+  "new_files": 0,
   "errors": [],
   "status": "ok"
  }

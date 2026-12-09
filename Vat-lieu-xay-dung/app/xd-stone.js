@@ -1,4 +1,4 @@
-/* VLXD › Bức tranh ngành › 03 Đá & cát (09/12/2026, dựng lại theo §42 và §70).
+/* VLXD › Bức tranh ngành › 03 Đá & cát (09/12/2026, dựng lại theo §42 và §71).
    Số lấy từ window.STONE_SAND (data/stone-sand.json, scripts/build_stone_sand.py gom MỌI data/raw/stone-sand/obs_*.csv).
    Mỗi chuỗi = một series_key + tần suất (khác mỏ, nhà cung cấp, quy cách, đơn vị, điều kiện giao, VAT, phạm vi là chuỗi khác) → một đường riêng.
    Chỉ vẽ use_in_chain=yes; điểm rời, kỳ xung đột chỉ ghi trong ⓘ. Không nội suy, không ffill (spanGaps=false), không tự tính chỉ số,

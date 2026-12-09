@@ -1353,6 +1353,98 @@
    }
   },
   {
+   "id": "power.cycle-market",
+   "job": "ci_public_feeds.sh · fetch_power_cycle_market.py (mỗi lượt refresh)",
+   "tier": "A",
+   "title": "Giá, VN-Index, sự kiện cổ tức và ngày nạp BCTC của 20 mã điện (VNDirect, Entrade)",
+   "schedule": {
+    "type": "policy",
+    "note": "mọi lượt job (hằng ngày); giá theo phiên, BCTC theo mùa báo cáo"
+   },
+   "publication": "Giá cuối phiên hằng ngày; ngày nạp BCTC không phải ngày công bố chính thức",
+   "source": {
+    "name": "VNDirect finfo · stock_prices, events, financial_statements; Entrade · VNINDEX",
+    "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices"
+   },
+   "where": {
+    "page": "Dien/index.html",
+    "blocks": []
+   },
+   "how": "scripts/fetch_power_cycle_market.py ghi data/raw/public/power-cycle-market.json. Mã lỗi giữ dữ liệu trước và ghi meta.errors. adClose là giá điều chỉnh cổ tức, VN-Index là chỉ số giá nên so sánh lệch hệ thống; createdDate là cận trên ngày thị trường biết số, các kỳ bulk_load không được dùng làm ngày công bố.",
+   "status": "automatic"
+  },
+  {
+   "id": "power.cycle",
+   "job": "ci_public_feeds.sh · build_power_cycle.py (mỗi lượt refresh)",
+   "tier": "A",
+   "title": "Chu kỳ ngành Điện: pha vận hành, xác nhận lợi nhuận, rổ giá và kiểm định A/B",
+   "schedule": {
+    "type": "policy",
+    "note": "mọi lượt job, sau update_daily và fetch_power_cycle_market"
+   },
+   "publication": "Tính lại từ dữ liệu đã có; không lấy nguồn mới",
+   "source": {
+    "name": "Tính từ EVN bản tin ngày, Cục Thống kê (WiData), BCTC quý, giá điều chỉnh",
+    "url": "https://api-finfo.vndirect.com.vn/v4/stock_prices"
+   },
+   "where": {
+    "page": "Dien/index.html",
+    "blocks": []
+   },
+   "how": "scripts/build_power_cycle.py (engine dùng chung scripts/cycle_engine.py) ghi data/power-cycle.json/.js. Lỗi thì giữ file cũ.",
+   "status": "automatic"
+  },
+  {
+   "id": "power.gso-output",
+   "gates": [
+    "Tổng 3 tháng từ 2024 khớp số quý cùng nguồn (±1%)",
+    "Không sửa số gốc; tháng 1/2018–2023 do builder loại",
+    "tests/test_cycle_engine.py qua"
+   ],
+   "tier": "C",
+   "title": "Điện sản xuất toàn quốc theo tháng/quý (Cục Thống kê qua WiData, chỉ tiêu 82110/82008)",
+   "schedule": {
+    "type": "monthly",
+    "note": "Cục Thống kê công bố ngày 6 tháng sau"
+   },
+   "publication": "Ngày 6 hằng tháng",
+   "source": {
+    "name": "WiData · wi_data_macro 82110 (tháng), 82008 (quý)",
+    "url": "https://www.nso.gov.vn/"
+   },
+   "where": {
+    "page": "Dien/index.html",
+    "blocks": []
+   },
+   "how": "Gọi wi_data_macro get_values 82110, 82008 từ 2013 rồi ghi data/raw/wi/gso-power-output.json, chạy scripts/build_power_cycle.py. Không sửa số gốc; builder tự loại tháng 1/2018–2023 lệch tổng quý.",
+   "status": "manual"
+  },
+  {
+   "id": "power.evn-monthly",
+   "gates": [
+    "Mỗi số có trích dẫn nguyên văn từ trang/tệp EVN đã mở",
+    "Ghi rõ basis tháng/lũy kế; không nội suy tháng thiếu",
+    "tests/test_cycle_engine.py qua"
+   ],
+   "tier": "C",
+   "title": "Sản lượng điện theo nguồn từ báo cáo tháng EVN (2017–2024, bổ sung trước bản tin ngày)",
+   "schedule": {
+    "type": "none",
+    "note": "Chuỗi lịch sử, đã đủ từ khi có bản tin ngày 05/2023; chỉ sửa khi phát hiện sai"
+   },
+   "publication": "EVN đăng bài tình hình cung cấp điện hằng tháng",
+   "source": {
+    "name": "EVN · tin tình hình cung cấp điện tháng, Thông tin thị trường điện",
+    "url": "https://www.evn.com.vn/"
+   },
+   "where": {
+    "page": "Dien/index.html",
+    "blocks": []
+   },
+   "how": "Ghi data/raw/evn-monthly/evn-monthly-source.json (source_key, period, basis month/ytd, value_mkwh, quote, url, published), chạy scripts/build_power_cycle.py.",
+   "status": "manual"
+  },
+  {
    "id": "power.picture-derived",
    "tier": "A",
    "title": "Bức tranh ngành Điện 01–06: cơ cấu nguồn, đóng góp tăng trưởng, áp lực nhu cầu, kinh tế đơn vị, máy tính kịch bản, pipeline LNG theo COD, nhận định theo quy tắc",
@@ -7081,7 +7173,7 @@
      "xd-stone-m"
     ]
    },
-   "how": "Thêm dòng/file data/raw/stone-sand/obs_<nguồn>.csv theo schema §70 (git add -f vì data/raw/* bị .gitignore) → python3 scripts/build_stone_sand.py (không tải mạng; ra data/stone-sand.js, data/stone-sand-coverage.json); chạy trong scripts/ci_public_feeds.sh",
+   "how": "Thêm dòng/file data/raw/stone-sand/obs_<nguồn>.csv theo schema §71 (git add -f vì data/raw/* bị .gitignore) → python3 scripts/build_stone_sand.py (không tải mạng; ra data/stone-sand.js, data/stone-sand-coverage.json); chạy trong scripts/ci_public_feeds.sh",
    "gates": [
     "Không nội suy, không ffill; kỳ thiếu để trống",
     "Chỉ use_in_chain=yes vào chuỗi; mỗi series_key + tần suất một đường",
