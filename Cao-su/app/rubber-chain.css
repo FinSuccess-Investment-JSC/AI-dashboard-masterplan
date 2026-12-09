@@ -115,7 +115,7 @@
 .rc-tip b{color:#fff}
 
 /* màn hẹp: xếp dọc, mũi tên dọc giữa các khâu, ẩn đường SVG */
-@media (max-width:900px){.rc-flowL{grid-template-columns:minmax(130px,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);column-gap:26px}.rc-flow5,.rc-lane{column-gap:26px}}
+@media (max-width:900px){.rc-node,.rc-grp{min-width:0;overflow-wrap:anywhere}.rc-flowL{grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);column-gap:26px}.rc-flow5,.rc-lane{column-gap:26px}}
 @media (max-width:760px){
   .rc{padding:16px}
   .rc-flow5{grid-template-columns:1fr;row-gap:22px}

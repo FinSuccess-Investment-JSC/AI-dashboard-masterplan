@@ -1,0 +1,67 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/pangasius/market/warehouse.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Importer-reported UN Comtrade monthly flows (fetch_comtrade_whitefish.py): each reporter publishes with its own lag (China ends 2024-12 in the preview API; US to 2026-09, Colombia 2026-04, Singapore 2026-03); the script stores only published periods and rechecks the last 3 months. Last fetched 2026-12-05.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/pangasius/world/noaa_us_imports.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "NOAA trade records are one row per (product, country, month) with shipments only; a month without a row means no imports from that origin, not missing data.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/pangasius/world/noaa_us_imports_2015_2020.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Historical archive (2015-2020 by name); newer months live in noaa_us_imports.json. Sparse product-origin rows as above.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/pangasius/chain/nso_output.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Pangasius output/exports YTD points come from NSO/customs articles that quote catfish only in some months; months not quoted stay empty (kind=ytd rows).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/pangasius/web/chain.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Pangasius output/exports YTD points come from NSO/customs articles that quote catfish only in some months; months not quoted stay empty (kind=ytd rows).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/pangasius/web/overview.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Pangasius output/exports YTD points come from NSO/customs articles that quote catfish only in some months; months not quoted stay empty (kind=ytd rows).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/pangasius/industry_exports.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Point-in-time snapshot records from a VASEP article dated 2025-06-12 (source_date per record); not a refreshed feed.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

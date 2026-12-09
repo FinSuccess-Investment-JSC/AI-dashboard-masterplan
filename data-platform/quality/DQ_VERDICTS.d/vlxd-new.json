@@ -1,0 +1,62 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/vlxd-trade.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "File's own coverage block: comtrade_vn_end=2023-12; sources[comtrade_vn].lag 'rất lớn (~36 tháng so với Hải quan)', auto_update probes the next month each run; annual NSO table ends at the latest published year; in-span gaps are listed per series in coverage.*.missing (source has no record). Source-side lag, documented on the page.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/xd-glass-dash.json",
+    "series_prefix": "data/xd-glass-dash.json#$.trade"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Trade block derived from vlxd-trade.json (Comtrade/NSO). File's own coverage block: comtrade_vn_end=2023-12; sources[comtrade_vn].lag 'rất lớn (~36 tháng so với Hải quan)', auto_update probes the next month each run; annual NSO table ends at the latest published year; in-span gaps are listed per series in coverage.*.missing (source has no record). Source-side lag, documented on the page.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/xd-asphalt-dash.json",
+    "series_prefix": "data/xd-asphalt-dash.json#$.trade"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Trade block derived from vlxd-trade.json. File's own coverage block: comtrade_vn_end=2023-12; sources[comtrade_vn].lag 'rất lớn (~36 tháng so với Hải quan)', auto_update probes the next month each run; annual NSO table ends at the latest published year; in-span gaps are listed per series in coverage.*.missing (source has no record). Source-side lag, documented on the page.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/xd-asphalt-dash.json",
+    "series_prefix": "data/xd-asphalt-dash.json#$.domestic"
+   },
+   "verdict": "EXPECTED",
+   "reason": "vlxd-domestic-prices.json limitations[]: monthly asphalt bulletins on the media.vatlieuxaydung.org.vn mirror only cover Hải Phòng T4–T8 and Khánh Hòa T1–T8/2026; IVC regional quarterly last published Q4/2025 (checked live by triage 2026-12-09). Recheck the Sở XD bulletins monthly.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/vlxd-domestic-prices.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "vlxd-domestic-prices.json limitations[]: monthly asphalt bulletins on the media.vatlieuxaydung.org.vn mirror only cover Hải Phòng T4–T8 and Khánh Hòa T1–T8/2026; IVC regional quarterly last published Q4/2025 (checked live by triage 2026-12-09). Recheck the Sở XD bulletins monthly.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/xd-glass-dash.json",
+    "series_prefix": "data/xd-glass-dash.json#$.apartments"
+   },
+   "verdict": "EXPECTED",
+   "reason": "WiData macro 74977 (Căn hộ thương mại hoàn thành, Bộ Xây dựng) queried 2026-12-09: latest 2026Q2 (10,954); Q3/2026 not yet published at source.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  }
+ ]
+}

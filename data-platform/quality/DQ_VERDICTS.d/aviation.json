@@ -1,0 +1,62 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/aviation-data.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "fx.daily is the NHNN central rate on business days: only 27 of 502 business days missing, all VN holidays (Tet, 30/4-1/5, 2/9) plus a few single days; longest gap 6 = Tet. Engine calendar counts weekends/holidays as missing.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/aviation-data.json",
+    "check": "stale"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "dom_share series identity includes source_name/page: 2017-2024 come from BCTN Vietjet 2024 (CAAV table) and the 2025 point (44.1) sits in a separate series from BCTN Vietjet 2025. Latest year 2025 is present.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/aviation/domestic-share.csv",
+    "check": "stale"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Same dom_share split by Source/Source_Page as aviation-data.json; the 2025 value lives in aviation-data.json/observations under the BCTN 2025 source.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/aviation/observations.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Series identity includes scope/source text: acv_pax 2019 and caa_pax_carried_mkt variants are separate series per scope; the union of variants covers 2019-2025 (ACV pax 2023-2025 present in sibling series).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/aviation-financials.json",
+    "series_prefix": "data/aviation-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "$.checks.cf_year_mismatch is a QA diagnostic block, not a time series.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/aviation-financials.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items (da, cfo, chg_*, capex, cfi, cff...) are nulled by the builder when the 4 quarters do not sum to the VNDirect annual figure (>5%) or VNDirect has no quarterly CF; annual CF is kept in cf_annual (checks.cf_year_mismatch lists them). P&L and balance sheet are complete to 2026Q3.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

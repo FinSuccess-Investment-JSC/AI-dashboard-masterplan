@@ -116,7 +116,7 @@ function finTab(pane1) {
   new MutationObserver(() => { if (!mp.hidden) { run(cur); refit(P2[cur]); } }).observe(mp, {attributes: true, attributeFilter: ['hidden', 'class']});
   addEventListener('popstate', () => { if (location.hash === '#mt14') show(new URL(location.href).searchParams.get('fin') || 'fin', false); });
   document.addEventListener('click', e => { const a = e.target.closest('[data-ov-fin]'); if (!a) return; e.preventDefault(); open(a.dataset.ovFin); });
-  const setTop = () => { const t = document.querySelector('.majortabs'), cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+  const setTop = () => { const t = document.querySelector('.majortabs'), cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' ? (innerWidth > 700 ? t.getBoundingClientRect().height + 8 : (parseFloat(cs.top) || 0) + t.getBoundingClientRect().height + 4) + 'px' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   const u = new URL(location.href);
   show(location.hash === '#mt14' ? u.searchParams.get('fin') || 'fin' : 'fin', false); // tham số của tab lớn khác không đổi đích
@@ -176,7 +176,7 @@ function build() {
   if (s0) window.showMajorTab?.('mt1');
   select(s0 || 'map', false);
   addEventListener('popstate', () => { if (mine()) select(new URL(location.href).searchParams.get('ov') || 'map', false); });
-  const setTop = () => { const t = document.querySelector('.majortabs'), cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+  const setTop = () => { const t = document.querySelector('.majortabs'), cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' ? (innerWidth > 700 ? t.getBoundingClientRect().height + 8 : (parseFloat(cs.top) || 0) + t.getBoundingClientRect().height + 4) + 'px' : '0px'; };
   setTop(); addEventListener('resize', setTop);
 
   document.documentElement.dataset.ovReady = '1';

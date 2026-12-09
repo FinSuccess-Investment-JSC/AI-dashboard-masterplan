@@ -1,0 +1,126 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/auto-financials.json",
+    "series_prefix": "data/auto-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QA log block (checks.*: tickers/years that failed reconciliation), not a time series; the years listed are just the mismatching years.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto-financials.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto-financials.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT. Remaining stale items are single cash-flow/working-capital lines (e.g. chg_inventory) that a company reports only in some quarters or years; core P&L and balance-sheet series are current to 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto-sales.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Brand 'Daewoo Bus' ended 2026-07: discontinued/irregular model line; all other brand series reach 2026-10 and the VAMA total reaches 2026-10.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto-sales.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Sparse press-quoted observations (tier C, registry auto.sales): hyundai.total, imports.units, VAMA commercial/passenger/hybrid splits and imports by country only exist for months a press article or company bulletin cites them; nulls kept per script rule 'Thieu la null'. VAMA total (reported) is current to 2026-10; the 2026-10 segment split failed the validation check (components sum 30,957 vs total 28,957) and is held back.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/dlkt_series.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw/bronze scrape of dulieukinhte.com per-model monthly series (models appear and disappear; per-series gaps are model lifecycles); processed auto-sales.json brands block is current to 2026-10.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/github_vn_maker.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw copy of third-party GitHub repo Zephyr-Song/sea-auto-market-data (last data 2026-07); processed auto-sales.json is current to 2026-10 from VAMA/dulieukinhte and some makers (bus lines) ceased.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/github_vn_model.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw copy of third-party GitHub repo (model level, last data 2026-07, quarterly for older models); discontinued models/makers end earlier; processed brands block is current to 2026-10.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/press_customs.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw table of press-quoted customs figures, one row per article, not a continuous series; processed imports.usd is current to 2026-10 via WiData.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/press_vama.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw table of press-quoted VAMA/brand numbers, irregular by design (one row per article); the official VAMA series is in vama_official.csv and auto-sales.json to 2026-10.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/press_vinfast.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw press-quoted VinFast model numbers, only months a bulletin cites a model; vinfast.month reaches 2026-10 in auto-sales.json.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/tc_hyundai.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw Thanh Cong (Hyundai) bulletins: model lines appear/disappear (export line only some months); hyundai_tc_total reaches 2026-09 and processed hyundai.total also reaches 2026-09.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/auto/sales/raw/vama_official.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw VAMA cover-letter table: segment split rows (commercial/passenger/special) are extracted only when the PDF sentence parses (validation 'fail' for 2026-10); the market total is current to 2026-10.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

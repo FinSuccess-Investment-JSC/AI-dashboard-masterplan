@@ -1,0 +1,1284 @@
+{
+ "version": "20261209T003946Z-platform-sync",
+ "viewport": "1440x900",
+ "seconds": 363,
+ "totals": {
+  "pass": 187,
+  "fail": 0,
+  "skip": 25
+ },
+ "routes": [
+  {
+   "route": "home",
+   "checks": [
+    {
+     "check": "all",
+     "status": "skip",
+     "detail": "iframe embed"
+    }
+   ],
+   "js_errors": []
+  },
+  {
+   "route": "oil",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "5 tabs"
+    },
+    {
+     "check": "legend[chartjs,2 series] api-toggle",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[chartjs,2 series] api-toggle",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[chartjs,5 series] api-toggle",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "12/2021 · số công bố |  So cùng kỳ: -5,91% |  Dầu thô: 860,2 nghìn tấn | Nguồn: Cục Thống kê (NSO) q"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "skip",
+     "detail": "no chart-types time chart opened a .ct-menu in active tab"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "#comparison-search present but not visible (legacy comparison section hidden by design: of-hidden-legacy)"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "4 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 5
+  },
+  {
+   "route": "sugar",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "2026-09-03 | Sugar No.11 Futures: 18,07 US cent/lb"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 1517 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'QNS': 5 -> 1 rows (['QNS']), cleared -> 5"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "4 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "bank",
+   "checks": [
+    {
+     "check": "all",
+     "status": "skip",
+     "detail": "iframe embed"
+    }
+   ],
+   "js_errors": []
+  },
+  {
+   "route": "securities",
+   "checks": [
+    {
+     "check": "all",
+     "status": "skip",
+     "detail": "iframe embed"
+    }
+   ],
+   "js_errors": []
+  },
+  {
+   "route": "power",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Thủy điện: 1.058 tỷ đ | Nhiệt điện than: 3.569 tỷ đ | Nhiệt điện khí & LNG: 3.883 tỷ đ | G"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 7733 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'GEG': 18 -> 1 rows (['GEG']), cleared -> 18"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "3 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "realestate",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q1/2024 | GDP kinh doanh BĐS (nghìn tỷ): 85,9 nghìn tỷ VND"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 979 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'DIG': 13 -> 1 rows (['DIG']), cleared -> 13"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "1 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "industrial",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "2019 · 8/8 mã | Biên lợi nhuận gộp: 29,6% | Doanh thu thuần: 14.619 tỷ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "skip",
+     "detail": "no chart-types time chart opened a .ct-menu in active tab"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'KBC': 7 -> 1 rows (['KBC']), cleared -> 7"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "12 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "textile",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Sợi & xơ: 3.934 tỷ đ | Dệt nhuộm – May: 25.994 tỷ đ | Tập đoàn & đa ngành: 17.271 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 8328 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "#comparison-search present but not visible (legacy comparison section hidden by design: of-hidden-legacy)"
+    },
+    {
+     "check": "links",
+     "status": "skip",
+     "detail": "no links in source notes/cards"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "port",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2018 | Cảng biển: 3.069 tỷ đ | Vận tải container: 161 tỷ đ | Dịch vụ hàng không: 724 tỷ đ | Kho b"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 10224 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "#comparison-search present but not visible (legacy comparison section hidden by design: of-hidden-legacy)"
+    },
+    {
+     "check": "links",
+     "status": "skip",
+     "detail": "no links in source notes/cards"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "agri",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,6 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Giống & vật tư: 281 tỷ đ | Lúa gạo: 393 tỷ đ | Mía đường: 1.674 tỷ đ | Cao su: 3.991 tỷ đ "
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 9682 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "11 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "seafood",
+   "checks": [
+    {
+     "check": "all",
+     "status": "skip",
+     "detail": "stub"
+    }
+   ],
+   "js_errors": []
+  },
+  {
+   "route": "shipping",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2018 | Tàu dầu, hóa chất & khí: 1.335 tỷ đ | Container: 158 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 9599 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "#comparison-search present but not visible (legacy comparison section hidden by design: of-hidden-legacy)"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "10 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "aviation",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2018 | Hãng bay: 7.750 tỷ đ | Cảng hàng không: 6.216 tỷ đ | Nhà ga hàng hóa: 432 tỷ đ | Dịch vụ s"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 8174 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "#comparison-search present but not visible (legacy comparison section hidden by design: of-hidden-legacy)"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "16 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "steel",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Thép xây dựng & HRC: 7.806 tỷ đ | Tôn mạ & ống: 612 tỷ đ | Thương mại thép: -41 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 5891 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'NKG': 8 -> 1 rows (['NKG']), cleared -> 8"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "1 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "construction",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | CTD: 23.733 tỷ đ | HBC: 18.647 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 7129 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "1 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "materials",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q1/2022 | Xi măng (HT1, BCC): 10,7 % | Đá xây dựng (VLB, KSB, DHA): 31,9 % | Nhựa đường (PLC): 11,6 "
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 7392 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "1 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "plastic",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Nhựa xây dựng: 881 tỷ đ | Nhựa bao bì: 568 tỷ đ | Nhựa kỹ thuật, gia dụng: 53 tỷ đ | Phụ g"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 7772 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'DNP': 9 -> 1 rows (['DNP']), cleared -> 9"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "6 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "insurance",
+   "checks": [
+    {
+     "check": "all",
+     "status": "skip",
+     "detail": "iframe embed"
+    }
+   ],
+   "js_errors": []
+  },
+  {
+   "route": "retail",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Chuỗi bán lẻ hiện đại: 4.040 tỷ đ | Phân phối thiết bị công nghệ: 304 tỷ đ | Trang sức: 1."
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 7777 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'KDC': 8 -> 1 rows (['KDC']), cleared -> 8"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "6 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "livestock",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Chuỗi khép kín thức ăn – giống – heo: 305 tỷ đ | Chăn nuôi – chế biến thịt: 370 tỷ đ | Chă"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 6136 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'HAG': 5 -> 1 rows (['HAG']), cleared -> 5"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "10 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "dairy",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Sữa đa sản phẩm, nội địa + xuất khẩu: 10.554 tỷ đ | Sữa nước, sữa chua thương hiệu nội địa"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 8332 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'VNM': 2 -> 1 rows (['VNM']), cleared -> 2"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "3 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "beer",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "T12/23 | Bia: 384 triệu lít"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 1214 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'SAB': 4 -> 1 rows (['SAB']), cleared -> 4"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "7 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "auto",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Đại lý ô tô: 326 tỷ đ | Sản xuất & lắp ráp: -3 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 6826 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'SVC': 4 -> 1 rows (['SVC']), cleared -> 4"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "4 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "pharma",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Sản xuất dược: 1.559 tỷ đ | Bán lẻ dược: 204 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 8481 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'DMC': 8 -> 1 rows (['DMC']), cleared -> 8"
+    },
+    {
+     "check": "links",
+     "status": "skip",
+     "detail": "no links in source notes/cards"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "fertilizer",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Đạm urê từ khí: 821 tỷ đ | Đạm urê từ than: -638 tỷ đ | Lân & DAP: 30 tỷ đ | NPK phối trộn"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 2199 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "skip",
+     "detail": "no links in source notes/cards"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "chloralkali",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Xút thương mại: 305 tỷ đ | Dự án Nghi Sơn (DGC hợp nhất): 571 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 1802 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "skip",
+     "detail": "no links in source notes/cards"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "telecom",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,3 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2018 | Internet cố định & truyền hình: 1.160 tỷ đ | Hạ tầng, TowerCo & xây lắp: 148 tỷ đ | Viễn t"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 7272 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "1 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "rubber",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Tập đoàn GVR (hợp nhất): 2.975 tỷ đ | Trồng & khai thác mủ: 1.093 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 1966 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "skip",
+     "detail": "no #comparison-search (ticker table); #fsQuery is a sector-name nav lookup, not tested"
+    },
+    {
+     "check": "links",
+     "status": "skip",
+     "detail": "no links in source notes/cards"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "pangasius",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,2 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Cá tra: 2.209 tỷ đ | Đa ngành (thức ăn, cá tra, nông sản): 492 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 6359 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'IDI': 4 -> 1 rows (['IDI']), cleared -> 4"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "8 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  },
+  {
+   "route": "shrimp",
+   "checks": [
+    {
+     "check": "tabs",
+     "status": "pass",
+     "detail": "4 tabs"
+    },
+    {
+     "check": "legend[custom,5 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,4 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "legend[custom,6 series]",
+     "status": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tooltip",
+     "status": "pass",
+     "detail": "Q4/2019 | Tôm: 813 tỷ đ"
+    },
+    {
+     "check": "rightclick-yoy-reset",
+     "status": "pass",
+     "detail": "banner='Đang xem: %Δ cùng kỳ ↺ Toàn bộ'; 5042 numeric points all finite"
+    },
+    {
+     "check": "search",
+     "status": "pass",
+     "detail": "'MPC': 3 -> 1 rows (['MPC']), cleared -> 3"
+    },
+    {
+     "check": "links",
+     "status": "pass",
+     "detail": "9 internal (200-checked), 0 external (syntax only)"
+    }
+   ],
+   "js_errors": [],
+   "tab_count": 4
+  }
+ ]
+}

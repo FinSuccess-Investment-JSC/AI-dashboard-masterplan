@@ -1,0 +1,23 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/realestate-market/hn_series.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Series split by price_unit/basis; closed USD bases (2019, 2020-2023) end by design. The VND basis runs to 2026Q3; remaining nulls are quarters brokers did not publish new_supply/sold.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-market/hcm_series.json"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "HCMC Q3/2026 row is all null (note: CBRE Q3/2026 HCMC not found published, checked 2026-10-28) while Hanoi has Q3; USD-era series closed by design and Q1-Q2/2026 exist.",
+   "next_action": "Re-search CBRE/Savills HCMC Q3/2026 market report and fill price, new_supply, absorption with source links, then python3 scripts/build_realestate_market.py. Page Bat-dong-san/index.html (bds-08).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/moto.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Sparse press/company-quoted series (registry auto.moto): Honda Vietnam monthly retail/export, FY and year figures exist only when published or cited; VinFast global quarterly by results release. Nulls are unpublished values, not a pipeline gap; honda.year 2024 is the latest figure disclosed.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/moto/raw/honda.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw/bronze press-quoted Honda/VinFast numbers (one row per article or results release); VinFast global 2W quarterly latest is 2026Q2 until Q3 results are released; processed data/moto.json carries the same latest values.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/moto/raw/honda_press.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw/bronze press-quoted Honda/VinFast numbers (one row per article or results release); VinFast global 2W quarterly latest is 2026Q2 until Q3 results are released; processed data/moto.json carries the same latest values.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/moto/raw/vinfast.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "raw/bronze press-quoted Honda/VinFast numbers (one row per article or results release); VinFast global 2W quarterly latest is 2026Q2 until Q3 results are released; processed data/moto.json carries the same latest values.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

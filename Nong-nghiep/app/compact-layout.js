@@ -203,6 +203,7 @@
 
 
   function init() {
+    try { ofTop(); } catch (e) { console.error('[compact] of-top', e); }
     root.classList.add('fs-compact');
     try { const s = sessionStorage.getItem('fs-cl-count:' + location.pathname); if (s != null && s !== '') chosen = Number(s); } catch (_) {}
     try { idStrip(); } catch (e) { console.error('[compact] id', e); }
@@ -210,7 +211,17 @@
     try { subRows(); } catch (e) { console.error('[compact] subrow', e); }
     document.addEventListener('click', e => { if (e.target.closest?.('.majortabbtn')) setTimeout(() => { cells(); navs().forEach(syncTools); }, 60); });
   }
-  const refresh = () => { try { idStrip(); cells(); subRows(); } catch (e) { console.error('[compact]', e); } };
+  // Thanh tab con (pp-nav/ov-nav dùng top:var(--of-top)) dính ngay dưới thanh tab chính. Trang nào chưa tự đặt --of-top thì tính ở đây,
+  // nếu không thanh tab con dính ở top:0 và bị thanh tab chính che khi cuộn (09/12/2026). Trang tự đặt giá trị riêng thì giữ nguyên.
+  let clOfTop = null;
+  function ofTop() {
+    const r = document.documentElement, m = document.querySelector('nav.majortabs, .majortabs'); if (!m) return;
+    const cur = r.style.getPropertyValue('--of-top'); if (cur && cur !== clOfTop) return;
+    const cs = getComputedStyle(m), v = (cs.position === 'sticky' ? Math.round((parseFloat(cs.top) || 0) + m.offsetHeight + 4) : 0) + 'px';
+    clOfTop = v; if (cur !== v) r.style.setProperty('--of-top', v);
+  }
+  addEventListener('resize', ofTop);
+  const refresh = () => { try { ofTop(); idStrip(); cells(); subRows(); } catch (e) { console.error('[compact]', e); } };
   window.FsCompact = {refresh};
   // Một số khung (thanh tab con, câu hỏi) dựng muộn hơn mốc boot: chạy lại khi trang báo đã dựng xong.
   window.addEventListener('dien:ready', refresh);

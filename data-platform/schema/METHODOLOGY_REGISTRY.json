@@ -1,0 +1,14 @@
+{
+ "version": "1.0.0",
+ "updated": "2026-12-09",
+ "methods": [
+  {"methodology_id": "growth.yoy", "definition": "(value_t - value_{same period one year earlier}) / |value_{t-1y}| * 100", "comparison_period": "matched by period label (same month/quarter/year); never nearest available", "missing_comparison": "null", "zero_base": "null", "negative_base": "computed on |base| so loss→profit is growth (audit F-SC-01, F-CHT-03)", "implemented_in": ["assets/chart-types.js viewModel %Δ cùng kỳ", "<Sector>/app/sector-companies.js rowsOf"], "tests": "tests/platform/formula_audit.test.cjs"},
+  {"methodology_id": "growth.pop", "definition": "(value_t - value_{t-1}) / |value_{t-1}| * 100 on the immediately previous period", "missing_comparison": "null", "zero_base": "null"},
+  {"methodology_id": "ttm.sum", "definition": "sum of the last 4 consecutive quarters of a flow item", "requires": "all 4 quarters present, else null", "not_for": ["stock (balance) items", "ratios"], "implemented_in": ["sector-companies.js sum4", "industry-fin.js per(mode='ttm')"]},
+  {"methodology_id": "ratio.positive_denominator", "definition": "numerator / denominator * scale", "rule": "denominator ≤ 0 → null for equity and EBITDA denominators (ROE, net debt/EBITDA, net debt/equity, CFO/EBITDA)", "implemented_in": ["<Sector>/app/industry-fin.js ratio(opts.posDen default)"], "audit": "F-IF-03, F-CT-02/03, F-PV-01"},
+  {"methodology_id": "roe.from_valuation", "definition": "ROE ≈ P/B ÷ P/E (sector-companies scatter)", "caveat": "approximation from market multiples; undefined when P/E ≤ 0"},
+  {"methodology_id": "aggregation.group_sum", "definition": "group value = sum of members with data in the period; coverage count shown", "rule": "like-for-like for growth: only members present in both periods"},
+  {"methodology_id": "cumulative_to_period", "definition": "single-period value = cumulative_t - cumulative_{t-1} within the same year", "rule": "never average or sum cumulative (YTD) values directly"},
+  {"methodology_id": "weighted_average", "definition": "Σ(w_i x_i) / Σ w_i", "rule": "use for prices/margins across entities; simple average only when stated"}
+ ]
+}

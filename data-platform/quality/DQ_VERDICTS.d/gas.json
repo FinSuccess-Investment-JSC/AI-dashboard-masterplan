@@ -1,0 +1,31 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/gas-supply.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "records are partitioned by PGV bulletin (bulletin=Q1/2024, reported_average); a closed quarterly bulletin ends 2024-03 by definition, later bulletins are separate series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/gas/pgv_gas.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "records are partitioned by PGV bulletin (bulletin=Q1/2024, reported_average); a closed quarterly bulletin ends 2024-03 by definition, later bulletins are separate series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/gas-tracker.js"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "series key includes original_value=0, so zero-gas months form their own slice; monthly Phu My LNG consumption is continuous 2025-03..2026-10 (17 months) in the same file",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

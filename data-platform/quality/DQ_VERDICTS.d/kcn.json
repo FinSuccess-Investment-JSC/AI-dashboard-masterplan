@@ -1,0 +1,62 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/kcn-financials.json",
+    "series_prefix": "data/kcn-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "$.checks.cf_year_mismatch is a QA block and cf_annual an annual block, not quarterly series.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn-financials.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items (da, cfo, chg_*, capex, cfi, cff...) are nulled by the builder when the 4 quarters do not sum to the VNDirect annual figure (>5%) or VNDirect has no quarterly CF; annual CF is kept in cf_annual (checks.cf_year_mismatch lists them). P&L and balance sheet are complete to 2026Q3. chg_* ending 2026Q2 (SZC, LHG) or 2019 (NTC) = direct-method cash-flow reporters (da=0, chg=0, alternating None from YTD differencing).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn-market.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Series split by cohort/precision: PRE (old C&W geography) closed at 2025Q2 by design; POST rows with precision=APPROX end 2026Q1 but market rows carry stock_ha/occ to 2026Q3 under other precision. ask_usd 2026Q3 is null pending C&W Q3 release (tier C).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn-rent-history.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Built only from published broker rows (meta note: no chaining across scope changes); series split by precision/scope/rent-basis so each fragment is sparse or closed. Latest CBRE points reach 2026Q3.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn/segments.json",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Segment balances (customer prepayments, unearned revenue) for KBC/NTC/SIP end 2026Q1 (LHG 2026Q2) while kcn-financials has 2026Q3; this file is user-triggered BCTC reading (registry kcn-landbank).",
+   "next_action": "Read Q2 and Q3/2026 BCTC for KBC, NTC, SIP, LHG and append balances (ask user or fetch company PDFs). Page Bat-dong-san-KCN/index.html.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn/segments.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Balance lines exist only when the company discloses that sub-item; gaps are non-disclosure quarters (user-triggered BCTC reading).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

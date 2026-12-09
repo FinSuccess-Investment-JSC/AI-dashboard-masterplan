@@ -1,0 +1,64 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/bot-data.js",
+    "series_prefix": "data/bot-data.js#$BOT_DATA.ops"
+   },
+   "verdict": "EXPECTED",
+   "reason": "project ql51-tam-dung-thu is \"Tam dung thu tu thang 02/2023\" (DRVN sheet 2024 only): collection suspended, no later data exists",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bot/bot-data.json",
+    "series_prefix": "data/bot/bot-data.json#$.ops"
+   },
+   "verdict": "EXPECTED",
+   "reason": "project ql51-tam-dung-thu is \"Tam dung thu tu thang 02/2023\" (DRVN sheet 2024 only): collection suspended, no later data exists",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bot/sources/drvn.json",
+    "series_prefix": "data/bot/sources/drvn.json#$.bot_operations[project_id=ql51-tam-dung-thu"
+   },
+   "verdict": "EXPECTED",
+   "reason": "project ql51-tam-dung-thu: toll suspended since 02/2023 (named in the DRVN 2024 sheet only)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bot/sources/drvn.json",
+    "series_prefix": "data/bot/sources/drvn.json#$.bot_operations"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "bot_operations is partitioned by station/vat_basis/record_kind; verified project and station monthly rows of phuoc-tuong-phu-gia, chuoi-ham-deo-ca, tuyen-tranh-bien-hoa and cam-lam-vinh-hao are complete 2024-01..2026-09 (33 months, DRVN workbook Tong_hop_BOT_2026 vintage 09/2026)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bot/sources/drvn.json",
+    "series_prefix": "data/bot/sources/drvn.json#$.vintage_comparison"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "vintage_comparison is an audit table of changed-month counts per workbook sheet, not a series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/bot/sources/drvn.json",
+    "series_prefix": "data/bot/sources/drvn.json#$.data_quality_flags"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "data_quality_flags are outlier flag records, not a series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

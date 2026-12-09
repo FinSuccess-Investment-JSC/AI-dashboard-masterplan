@@ -1,0 +1,24 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/material-prices.json",
+    "series_prefix": "data/material-prices.json#$.quarterly.series.ivc"
+   },
+   "verdict": "EXPECTED",
+   "reason": "IVC quarterly regional price reports: manifest last_run ok 2026-12-08 and the kinhtexaydung.gov.vn listing checked 2026-12-09 show Q4/2025 as the newest VLXD report; no 2026 quarter published yet (registry: reports posted 1-3 months after the period)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/material-prices.json",
+    "series_prefix": "data/material-prices.json#$.brand_monthly.products"
+   },
+   "verdict": "EXPECTED",
+   "reason": "WiData commodity 205654/205656 (VJS CB240-D6, CB300-D10), queried 2026-12-09 for 2026-07-01..12-09: last quote 2026-07-29; same-table brand Pomina (205658) runs to 2026-12-08. The source stopped quoting VJS — source-side gap; page may label 'VJS: nguồn ngừng báo giá từ 08/2026'.",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

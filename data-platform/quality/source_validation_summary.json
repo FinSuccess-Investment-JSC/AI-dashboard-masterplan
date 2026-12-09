@@ -1,0 +1,15 @@
+{
+ "checked_at": "2026-12-08T17:06:08+00:00",
+ "distinct_urls": 134,
+ "registry_items": 378,
+ "items_without_url": 32,
+ "verdicts": {
+  "REACHABLE": 114,
+  "UNREACHABLE": 5,
+  "FORBIDDEN": 7,
+  "RATE_LIMITED": 1,
+  "WALL_SUSPECTED": 4,
+  "TIMEOUT": 1,
+  "NOT_FOUND": 2
+ }
+}

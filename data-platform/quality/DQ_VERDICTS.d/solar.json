@@ -1,0 +1,22 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/solar-potential.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "week26 climatology partition provisional=False is NASA POWER final radiation, which registry solar.potential documents as lagging ~3 months (ends 2026-08-23); provisional/GFS gap-fill partitions continue to the present",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/solar/potential.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "week26 climatology partition provisional=False is NASA POWER final radiation, which registry solar.potential documents as lagging ~3 months (ends 2026-08-23); provisional/GFS gap-fill partitions continue to the present",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  }
+ ]
+}

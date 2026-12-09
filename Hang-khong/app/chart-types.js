@@ -342,15 +342,28 @@
       return `<button type="button" data-ct-series="${esc(s.name)}" aria-pressed="${!off}" class="${off ? 'off' : ''}"><i style="background:${esc(s.color)}"></i>${esc(s.name)}</button>`;
     }).join('') + '</div>';
   }
-  const yoyLag = cats => /^Q/.test(String(cats[0])) ? 4 : 12;
+  // Kỳ cùng năm trước theo nhãn (audit F-CHT-01/02, 09/12/2026): năm → năm trước, quý → cùng quý, tháng → cùng tháng.
+  // Nhãn không đọc được thì giữ quy tắc cũ (Q… → 4 cột, còn lại → 12 cột).
+  const periodKey = l => { const s = String(l).trim(); let m;
+    if ((m = /^(?:Q|Quý\s*)([1-4])[\s\/.-]*(\d{2}|\d{4})$/i.exec(s))) return ['q', +m[1], +m[2] < 100 ? 2000 + +m[2] : +m[2]];
+    if ((m = /^(\d{4})\s*[-\/]?\s*Q([1-4])$/i.exec(s)) || (m = /^([1-4])Q(\d{2})$/i.exec(s))) return m[0].length > 4 && /^\d{4}/.test(s) ? ['q', +m[2], +m[1]] : ['q', +m[1], 2000 + +m[2]];
+    if ((m = /^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/.exec(s))) return [m[0].length > 7 ? null : 'm', +m[2], +m[1]];
+    if ((m = /^(?:T|Th|Tháng\s*)?(\d{1,2})[\/.-](\d{2}|\d{4})$/i.exec(s))) return ['m', +m[1], +m[2] < 100 ? 2000 + +m[2] : +m[2]];
+    if ((m = /^(\d{4})$/.exec(s))) return ['y', 0, +m[1]];
+    return null; };
+  const yoyIndex = cats => { const keys = cats.map(periodKey);
+    if (keys.some(k => !k || !k[0])) { const lag = /^Q/.test(String(cats[0])) ? 4 : 12; return i => i - lag; }
+    const at = new Map(keys.map((k, i) => [k.join('|'), i]));
+    return i => { const k = keys[i], j = at.get([k[0], k[1], k[2] - 1].join('|')); return j == null ? -1 : j; }; };
   function viewModel(entry, width) {
     const m = entry.model, fit = fitAllowed(entry) && entry.fit, n = m.categories.length;
     const k = m.time && entry.count && entry.count < n ? entry.count : n, o0 = n - k;
     const o = entry.zoom ? entry.zoom[0] : o0, e = entry.zoom ? entry.zoom[1] + 1 : n;
     const cut = a => (a && a.length === n ? a.slice(o, e) : a);
+    let yoyAt = null;
     const calc = (vals, i) => { const c = entry.calc, v = vals[i]; if (!c || !num(v)) return v;
       if (c === 'rebase') { const b = vals.slice(o, e).find(num); return b ? v / b * 100 : null; }
-      const lag = c === 'yoy' ? yoyLag(m.categories) : 1, p = vals[i - lag]; return num(p) && p ? (v / p - 1) * 100 : null; };
+      const j = c === 'yoy' ? (yoyAt || (yoyAt = yoyIndex(m.categories)))(i) : i - 1, p = vals[j]; return j >= 0 && num(p) && p ? (v - p) / Math.abs(p) * 100 : null; };
     return {...m, width, zeroBase: !fit, offset: o, categories: cut(m.categories), tickLabels: cut(m.tickLabels),
       labels: !!entry.labels, barScale: entry.bw || 1, yMult: entry.ymult || 1,
       unit: entry.calc ? (entry.calc === 'rebase' ? 'chỉ số' : '%') : m.unit, digits: entry.calc ? 1 : m.digits, fmt: entry.calc ? null : m.fmt,

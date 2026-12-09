@@ -1,0 +1,23 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/valuation-history.json",
+    "series_prefix": "data/valuation-history.json#$.tickers.MFS."
+   },
+   "verdict": "EXPECTED",
+   "reason": "WiData fs_nonfin MFS 2024-2026 (queried 2026-12-09): only annual rows (quarter=0, audited, consolidation_id=1); VNDirect has no quarterly after 2019Q1. MFS is an annual-only discloser, so quarterly series and quarterly-TTM ratios cannot be newer. Display note suggested: 'MFS chỉ công bố BCTC năm'.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/valuation-history.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Weekly P/E, P/B <=0 are set null by build_valuation_history.py (loss-making or negative equity), plus pre-listing periods. Verified: HNG, TAR, TNH, STK, NTL, VTC, POM TTM earnings negative; POM and HVN equity negative in the null windows; DXS/VGI/MFS listed later.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/realestate-market/hcm_series.json",
+    "series_prefix": "data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Older CBRE USD/m2 (NFA) basis discontinued; the current VND/m² series (same file) is filled to Q3/2026 (MR !166). Definition changed at source — keep as separate historical series.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber/ops.json",
+    "series_prefix": "data/rubber/ops.json#$.companies"
+   },
+   "verdict": "EXPECTED",
+   "reason": "2025 rows exist for DRI and GVR (MR !166 triage); remaining null fields (KTCB/tapping area, liquidation, GVR yield) are not published in BCTN 2025 / company notes — verified by agent reading GVR BCTN 2025 text and DRI notes.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.ops.companies"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Built from data/rubber/ops.json; same reason: fields not published in 2025 reports.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-public-data.json",
+    "series_prefix": "data/port-public-data.json#$.blocks.fbx"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Freightos FBX public page shows only the latest value, no archive: missed capture days cannot be backfilled; gap is permanent and must stay null (chart should show the break).",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shipping-public-data.json",
+    "series_prefix": "data/shipping-public-data.json#$.blocks.fbx"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Same FBX source as port block: no public archive, gap permanent.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro-monitor.js",
+    "series_prefix": "data/hydro-monitor.js#$HYDRO_MONITOR"
+   },
+   "verdict": "EXPECTED",
+   "reason": "DRL (Thủy điện Đắk Rơ Sa) monthly disclosures on pc3hp.com.vn listed only to 08/2026 (checked 2026-12-09, Sep/Oct URLs 403/not posted): company has not published yet.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn/segments.json",
+    "series_prefix": "data/kcn/segments.json#$.balances"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "MR !166 added Q2 rev_cost only; balance-sheet notes (người mua trả trước, doanh thu chưa thực hiện…) for KBC Q2–Q3, NTC Q3 still missing.",
+   "next_action": "Read KBC 6M/9M and NTC 9M/2026 BCTC notes (same PDFs as rev_cost rows) and append balances in data/raw/kcn/bctc-notes-2023Q4-2026Q3.csv, then build_kcn_segments.py.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "series_prefix": "data/agri-data.json#$.fin.data.CAP",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "CAP fiscal year ends 30/09. Jul–Sep 2026 is reported inside the audited FY2026 annual statement, so VNDirect has no separate 'Q3' row; WiData fs_nonfin (queried 2026-12-09) has CAP 2026 Q3 (revenue 169.88 bn, NPAT 17.97 bn, audited) and FY2026 annual. Gap is a source/fiscal-calendar mismatch, not a missing filing.",
+   "next_action": "USER DECISION (same as NTL): allow a second source (WiData via the capture pipeline, never hand-copied) when VNDirect lacks a quarter; then add a Wi fallback in fetch_agri_financials.py with source flag per cell.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/daily-data.js",
+    "series_prefix": "data/daily-data.js#$SECTOR_DAILY.sources.vn_power_daily.records.solar"
+   },
+   "verdict": "EXPECTED",
+   "reason": "EVN daily report changed layout on 2024-06-04: single 'điện mặt trời' line replaced by solar_farm + rooftop_solar (both populated to 2026-12-02); parser in power_feeds.py handles both. Definition change, not a gap. Charts needing a continuous line must sum the two after that date.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port/corridors/hcm.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "VPA has published no 2025 yearly workbook (vpa.org.vn /statistics-2025/ 404, checked 2026-12-09); the only 2025 Cát Lái figure (6,005,844 TEU) is a secondary site that itself says VPA has not published. Recheck VPA in 2026.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-corridors.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Built from port/corridors/hcm.json; VPA 2025 workbook not published yet.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/normalized.csv"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Most 2025 values present. PLX market_share/stores_network 2025 not stated in Petrolimex BCTN 2025 (only 'số 01', +76 stores); PLX stores_direct never disclosed. OIL sales_retail/wholesale 2024–2025 need the PV OIL BCTN 2025 PDF, which returns 403 to automated fetch.",
+   "by": "night-worker",
+   "at": "2026-12-09",
+   "next_action": "Open https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf manually (pages ~26, 31) and add OIL retail/wholesale volumes; mark PLX market_share/stores 2025 'không công bố' on the page."
+  }
+ ]
+}

@@ -104,7 +104,7 @@
 :root[data-theme=dark] .fb-na li,:root[data-theme=dark] .fb-mx-tip{background:#1d2230}
 /* ---------- Tổng quan · bản đồ nhà máy, công suất (fertilizer-map.js) ---------- */
 .fb-map-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0 10px;font-size:12.5px;color:var(--ink2,#3b4256)}
-.fb-map-ctl select{font:600 12px Inter,sans-serif;padding:4px 6px;border:1px solid var(--line,#d6dbe8);border-radius:7px;background:var(--card,#fff);color:inherit;margin-left:4px}
+.fb-map-ctl label{min-width:0;max-width:100%}.fb-map-ctl select{max-width:100%;min-width:0;font:600 12px Inter,sans-serif;padding:4px 6px;border:1px solid var(--line,#d6dbe8);border-radius:7px;background:var(--card,#fff);color:inherit;margin-left:4px}
 .fb-map-tech,.fb-prod-pick{display:flex;flex-wrap:wrap;gap:6px}
 .fb-map-tech button,.fb-prod-pick button{border:1px solid var(--line,#d6dbe8);background:var(--card,#fff);color:var(--ink2,#3b4256);border-radius:7px;padding:4px 9px;font:600 12px Inter,sans-serif;cursor:pointer}
 .fb-map-tech button i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}

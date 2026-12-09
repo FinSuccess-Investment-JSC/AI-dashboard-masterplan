@@ -1,0 +1,106 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/beer-financials.json",
+    "series_prefix": "data/beer-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "QA log block (checks.*: tickers/years that failed reconciliation), not a time series; the years listed are just the mismatching years.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer-financials.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer-financials.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items are blanked on purpose by the build script when the sum of quarterly CFO does not reconcile with the annual CFO (see checks.cf_year_mismatch) or when a company does not report the line; annual cash flow is kept in cf_annual (all tickers reach 2025) and every ticker has 2026Q3 revenue/assets/NPAT. Remaining stale items are single cash-flow/working-capital lines (e.g. chg_inventory) that a company reports only in some quarters or years; core P&L and balance-sheet series are current to 2026Q3.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer-demand.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "UN Comtrade HS2203 for Vietnam: file scope states Vietnam has not filed 2024 so the series stops at 2023 (registry beer.demand: 'Comtrade khi Viet Nam nop so').",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer/demand/trade.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "UN Comtrade HS2203 for Vietnam: file scope states Vietnam has not filed 2024 so the series stops at 2023 (registry beer.demand: 'Comtrade khi Viet Nam nop so').",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer-input.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "UN Comtrade HS1107 malt imports (Vietnam-declared): Vietnam has not filed 2024, annual series stop at 2023; partner rows (Belarus, Poland ...) end earlier when the partner stopped shipping. Registry beer.input 'Comtrade hang nam'.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer/input/malt_imports.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "UN Comtrade HS1107 malt imports (Vietnam-declared): Vietnam has not filed 2024, annual series stop at 2023; partner rows (Belarus, Poland ...) end earlier when the partner stopped shipping. Registry beer.input 'Comtrade hang nam'.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer-market.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Euromonitor 'Beer in Vietnam 2025' edition (published once a year, registry beer.market): 2024 is the latest actual year of that edition; 2025 data arrives with the next edition.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer/market.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Euromonitor 'Beer in Vietnam 2025' edition (published once a year, registry beer.market): 2024 is the latest actual year of that edition; 2025 data arrives with the next edition.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer/market/channel_volume.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Euromonitor 'Beer in Vietnam 2025' edition (published once a year, registry beer.market): 2024 is the latest actual year of that edition; 2025 data arrives with the next edition.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/beer/market/company_share.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Euromonitor 'Beer in Vietnam 2025' edition (published once a year, registry beer.market): 2024 is the latest actual year of that edition; 2025 data arrives with the next edition.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}

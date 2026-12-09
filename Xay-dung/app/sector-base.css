@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 }
 body{margin:0;background:var(--page);color:var(--ink);font-family:ui-sans-serif,"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:proportional-nums}
 table{font-variant-numeric:tabular-nums}
-header{position:sticky;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header{position:relative;top:0;z-index:30;background:color-mix(in srgb, var(--bg) 90%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .container{max-width:1460px;margin:auto;padding:22px}
 .grid{display:grid;gap:14px}
 .kpis{grid-template-columns:repeat(6,minmax(150px,1fr))}

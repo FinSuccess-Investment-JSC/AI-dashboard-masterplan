@@ -1,0 +1,99 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/hydro-reservoirs-seed.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "seed/snapshot of the user-supplied EVN workbook (last_observation 2026-08-27, sha256 in file); current reservoir data live in data/hydro-reservoirs.js (last_observation 2026-12-08) and data/raw/evn-reservoirs/2026-12-08.json",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro-chp.js"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "series split by metric_definition/source_id: CHP quarter data run 2019Q1..2026Q3 and yearly 2019..2025 under other definitions/sources; the sliced FPTS-chart and S04 partitions legitimately end 2024",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro/chp.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "series split by metric_definition/source_id: CHP quarter data run 2019Q1..2026Q3 and yearly 2019..2025 under other definitions/sources; the sliced FPTS-chart and S04 partitions legitimately end 2024",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro/others_a.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "daily generation is split into one series per month/source_id; plant seb-ea-krong-rou runs 2015-11..2026-12-03 and chp-a-luoi quarter reaches 2026-09; file last_data_date 2026-12-03",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro/sbh.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "generation/hydrology are split per monthly source_id (s_YYYYMM); plant sbh-ba-ha is continuous to last_data_date 2026-12-03 (retrieved 2026-12-04); operating_capacity_mw is only filled on some days of the oldest months",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro/sba.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "rainfall_mm/operating_capacity_mw in source s_month are optional columns filled only on some days; the main level/inflow/generation series are daily to last_data_date 2026-12-03",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro/sjd.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "source is the SJD (candon.com.vn) published Google Sheet laid out as year x month; checked 2026-12-09: the Can Don tab ends at the 2025 row (no 2026 row yet), so the last month is 2025-12; it advances when SJD publishes 2026 rows",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro-monitor.js",
+    "series_prefix": "data/hydro-monitor.js#$HYDRO_MONITOR.plan"
+   },
+   "verdict": "EXPECTED",
+   "reason": "annual plan (ke hoach) for the VPD plants starts 2018 but only 6 of 8 years are disclosed; no value invented",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro-monitor.js",
+    "series_prefix": "data/hydro-monitor.js#$HYDRO_MONITOR.revenue.drl"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "DRL (Dray H'Linh 2) monthly revenue stops at 2026-08 while the other plants reach 2026-10; data/hydro/others_b.json last_data_date is 2026-08-31 (DRL monthly disclosure for Sep/Oct not ingested)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Run scripts/hydro/fetch_others_b.py (HYDRO_NO_RAW=1) and check DRL monthly disclosure for Sep/Oct 2026, then python scripts/build_hydro_monitor.py"
+  },
+  {
+   "match": {
+    "file": "data/hydro-monitor.js",
+    "series_prefix": "data/hydro-monitor.js#$HYDRO_MONITOR.avg_price.drl"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "DRL average price is derived from the same DRL monthly notice, which stops at 2026-08",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Same as DRL revenue (fetch_others_b.py then build_hydro_monitor.py)"
+  }
+ ]
+}

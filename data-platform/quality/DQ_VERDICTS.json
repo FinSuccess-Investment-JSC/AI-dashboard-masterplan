@@ -1,0 +1,12 @@
+{
+ "about": "Triage verdicts applied by scripts/platform/dq_engine.py. FALSE_POSITIVE/EXPECTED downgrade a matching issue to INFO with the reason; nothing is deleted. match keys: file, check, series_prefix (all optional, AND-ed).",
+ "verdicts": [
+  {
+   "match": {"file": "data/rubber-data.json", "series_prefix": "data/rubber-data.json#$.sources.markets.arbc.pages"},
+   "verdict": "FALSE_POSITIVE",
+   "reason": "crawler log of ARBC monthly pages (url + days fetched per crawl), not a dashboard series; repeated months are separate crawl attempts",
+   "by": "night-worker run 1",
+   "at": "2026-12-09"
+  }
+ ]
+}

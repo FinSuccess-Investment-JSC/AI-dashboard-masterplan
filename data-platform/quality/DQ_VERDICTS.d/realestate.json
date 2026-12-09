@@ -1,0 +1,73 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/realestate-market-history.js"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "Series split by price_unit/basis (USD NFA, USD excl VAT, VND mn/m2); old bases close by design (Hanoi 2019 USD, HCM USD to 2022Q3) and the VND basis continues. Same content as realestate-market/*.json.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-public-data.json",
+    "series_prefix": "data/realestate-public-data.json#$.blocks.cbond_"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cbond_issuance/cashflow are event-sparse: months with no issuance or nothing due have no value (ontime_ratio undefined when no principal/interest due; sparse before ~2013). Latest rows are 2026-11.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-public-data.json",
+    "series_prefix": "data/realestate-public-data.json#$.blocks.macro.series.deposits_total"
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-wi-data.json",
+    "series_prefix": "data/realestate-wi-data.json#$.blocks.cbond_"
+   },
+   "verdict": "EXPECTED",
+   "reason": "cbond_issuance/cashflow are event-sparse: months with no issuance or nothing due have no value (ontime_ratio undefined when no principal/interest due; sparse before ~2013). Latest rows are 2026-11.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-wi-data.json",
+    "series_prefix": "data/realestate-wi-data.json#$.blocks.macro.series.deposits_total"
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-wi-data.json",
+    "series_prefix": "data/realestate-wi-data.json#$.blocks.macro.series.credit_"
+   },
+   "verdict": "EXPECTED",
+   "reason": "SBV/NHNN monthly money and credit tables lag 1-3 months per registry (publication field); latest Aug-2026 (~99 days) is at the edge of that window, no newer month in WiData at last pull 2026-12-02. Re-check at next Wi routine; escalate if Sep/Oct still absent by mid-Dec.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/realestate-wi-data.json",
+    "series_prefix": "data/realestate-wi-data.json#$.blocks.macro.series.refi_rate"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "refi_rate is recorded only on policy-change dates (step series), so daily coverage is low by nature; latest 2026-12-02.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

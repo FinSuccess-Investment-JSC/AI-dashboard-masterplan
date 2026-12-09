@@ -1,0 +1,71 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/fuel-tracker.json",
+    "series_prefix": "data/fuel-tracker.json#$.supply.rows"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "supply.rows is partitioned by NSO status (prod_st=nso_cung_ky = same-period-last-year helper; so_bo = preliminary figure of the following month); the final series is their union, not each slice",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel-tracker.json",
+    "series_prefix": "data/fuel-tracker.json#$.world"
+   },
+   "verdict": "EXPECTED",
+   "reason": "world_price_daily exists only for the 5-7 day window printed in the BCT price-management notice appendix (2026-11-19..25); the continuous series is world_price_avg, current to 2026-12-03",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/raw/04_Gia_the_gioi.csv"
+   },
+   "verdict": "EXPECTED",
+   "reason": "world_price_daily exists only for the 5-7 day window printed in the BCT price-management notice appendix (2026-11-19..25); the continuous series is world_price_avg, current to 2026-12-03",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/normalized.csv",
+    "series_prefix": "data/fuel/normalized.csv#$[group=world"
+   },
+   "verdict": "EXPECTED",
+   "reason": "world_price_daily exists only for the 5-7 day window printed in the BCT price-management notice appendix (2026-11-19..25); the continuous series is world_price_avg, current to 2026-12-03",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/import_2015_2018.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "historical archive 2015-2018 monthly (file name states the closed range)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/nso-fuel.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "fuel_output_ly is the same-period-last-year helper derived from YoY% (status suy_tu_yoy), stored only to reconcile against preliminary figures; not a dashboard series",
+   "by": "triage-agent energy",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/normalized.csv"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "annual tracker series (market consumption, refinery output/sales, supply_traders; PLX/OIL volumes and stores) stop between 2020 and 2024: no 2025 figure in the hand-entered workbook data/fuel/raw/*.csv although BCTN 2025 / MOIT data exist (unverified whether PLX/OIL still disclose each breakdown)",
+   "by": "triage-agent energy",
+   "at": "2026-12-09",
+   "next_action": "Add 2025 annual values (MOIT, Petrolimex, OIL BCTN 2025) to data/fuel/raw/01..03 sheets, or mark the PLX/OIL sub-series discontinued if no longer disclosed; then python scripts/build_fuel_tracker.py"
+  }
+ ]
+}

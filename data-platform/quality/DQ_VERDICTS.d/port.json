@@ -1,0 +1,94 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/port-authority.json"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "$.quality.mom_scan.hits is a QA scan list (Ha Tinh month-on-month anomalies), not a time series.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-corridors.js"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Cat Lai throughput has 2021-2023 full years and 4T/2024 YTD only; no full-year 2024/2025 (other terminals have 2024/25). Source is press/SNP figures, tier C.",
+   "next_action": "Find Tan Cang-Sai Gon (SNP) / TCL annual 2024-2025 Cat Lai TEU and add rows in data/port/corridors/hcm.json (rebuild port-corridors.js). Page Cang-bien/index.html (corridor HCM).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port/corridors/hcm.json"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Cat Lai throughput has 2021-2023 full years and 4T/2024 YTD only; no full-year 2024/2025 (other terminals have 2024/25). Source is press/SNP figures, tier C.",
+   "next_action": "Find Tan Cang-Sai Gon (SNP) / TCL annual 2024-2025 Cat Lai TEU and add rows in data/port/corridors/hcm.json (rebuild port-corridors.js). Page Cang-bien/index.html (corridor HCM).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-financials.json",
+    "series_prefix": "data/port-financials.json#$.checks"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "$.checks.cf_year_mismatch and cf_annual are QA/annual blocks.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-financials.json",
+    "series_prefix": "data/port-financials.json#$.cf_annual"
+   },
+   "verdict": "FALSE_POSITIVE",
+   "reason": "cf_annual is an annual block; its chg_* nulls follow the builder rule.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-financials.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items (da, cfo, chg_*, capex, cfi, cff...) are nulled by the builder when the 4 quarters do not sum to the VNDirect annual figure (>5%) or VNDirect has no quarterly CF; annual CF is kept in cf_annual (checks.cf_year_mismatch lists them). P&L and balance sheet are complete to 2026Q3. chg_* ending 2026Q2 for PDN = direct-method CF.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-public-data.json",
+    "series_prefix": "data/port-public-data.json#$.blocks.wci."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "WCI composite has no weeks 2026-08-27 to 2026-10-01 (6 weeks); the Drewry page shows only the latest week so past weeks are unrecoverable from the site.",
+   "next_action": "Backfill 27/08-01/10/2026 from Drewry press releases/archive or mark the gap in the chart; keep weekly capture running. Page Cang-bien/index.html (WCI block).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-public-data.json",
+    "series_prefix": "data/port-public-data.json#$.blocks.fbx."
+   },
+   "verdict": "CONFIRMED",
+   "reason": "FBX snapshot days missing 2026-11-23..11-30, 12-02, 12-03 (site shows only the latest value; job did not run those days). Unrecoverable.",
+   "next_action": "Accept and label the gap; ensure daily capture runs (GitLab scheduled refresh has not committed since 2026-12-04). Page Cang-bien/index.html (FBX block).",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-public-data.json",
+    "series_prefix": "data/port-public-data.json#$.blocks.portwatch_ports."
+   },
+   "verdict": "EXPECTED",
+   "reason": "IMF PortWatch publishes weekly with ~1 week lag; latest 2026-11-27 is 11 days old. Refresh stalled since 2026-12-04; re-check after the next run.",
+   "by": "triage-agent finance",
+   "at": "2026-12-09"
+  }
+ ]
+}

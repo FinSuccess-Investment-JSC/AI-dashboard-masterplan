@@ -1,0 +1,506 @@
+{
+ "generated": "2026-12-09 00:40:15",
+ "version": "20261208T135649Z-nhua-title",
+ "viewport": "1440x900",
+ "routes": {
+  "home": {
+   "status": 200,
+   "load_ms": 1165,
+   "duration_s": 156.6,
+   "requests": 146,
+   "transferred_bytes": 18014341,
+   "dom_nodes": 23973,
+   "js_heap_bytes": 72200000,
+   "tab_switch_ms_median": 3032,
+   "tab_switch_ms_max": 3096,
+   "slowest_top_tab": [
+    531,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {
+    "http://127.0.0.1:59459/AI-dashboard-masterplan/data/site-nav.js?v=a41076d424fb": 2
+   }
+  },
+  "oil": {
+   "status": 200,
+   "load_ms": 1364,
+   "duration_s": 63.3,
+   "requests": 151,
+   "transferred_bytes": 17334004,
+   "dom_nodes": 53958,
+   "js_heap_bytes": 123000000,
+   "tab_switch_ms_median": 244,
+   "tab_switch_ms_max": 1308,
+   "slowest_top_tab": [
+    735,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {
+    "http://127.0.0.1:59459/AI-dashboard-masterplan/data/fertilizer/gas-system.json": 2
+   }
+  },
+  "sugar": {
+   "status": 200,
+   "load_ms": 881,
+   "duration_s": 72.1,
+   "requests": 92,
+   "transferred_bytes": 7648324,
+   "dom_nodes": 9147,
+   "js_heap_bytes": 31200000,
+   "tab_switch_ms_median": 183,
+   "tab_switch_ms_max": 3055,
+   "slowest_top_tab": [
+    518,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "bank": {
+   "status": 200,
+   "load_ms": 2708,
+   "duration_s": 7.0,
+   "requests": 98,
+   "transferred_bytes": 6086907,
+   "dom_nodes": 5577,
+   "js_heap_bytes": 53500000,
+   "tab_switch_ms_median": null,
+   "tab_switch_ms_max": null,
+   "slowest_top_tab": null,
+   "duplicate_request_urls": {
+    "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js": 2,
+    "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2": 2,
+    "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 2,
+    "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2": 2
+   }
+  },
+  "securities": {
+   "status": 200,
+   "load_ms": 1441,
+   "duration_s": 5.4,
+   "requests": 63,
+   "transferred_bytes": 2497096,
+   "dom_nodes": 459,
+   "js_heap_bytes": 23100000,
+   "tab_switch_ms_median": null,
+   "tab_switch_ms_max": null,
+   "slowest_top_tab": null,
+   "duplicate_request_urls": {}
+  },
+  "power": {
+   "status": 200,
+   "load_ms": 1203,
+   "duration_s": 161.2,
+   "requests": 136,
+   "transferred_bytes": 17849709,
+   "dom_nodes": 23973,
+   "js_heap_bytes": 72200000,
+   "tab_switch_ms_median": 3036,
+   "tab_switch_ms_max": 3252,
+   "slowest_top_tab": [
+    867,
+    "Bức tranh ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "realestate": {
+   "status": 200,
+   "load_ms": 1523,
+   "duration_s": 45.5,
+   "requests": 101,
+   "transferred_bytes": 8764120,
+   "dom_nodes": 20758,
+   "js_heap_bytes": 68000000,
+   "tab_switch_ms_median": 132,
+   "tab_switch_ms_max": 473,
+   "slowest_top_tab": [
+    473,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "industrial": {
+   "status": 200,
+   "load_ms": 1012,
+   "duration_s": 76.6,
+   "requests": 113,
+   "transferred_bytes": 9240958,
+   "dom_nodes": 12828,
+   "js_heap_bytes": 33100000,
+   "tab_switch_ms_median": 160,
+   "tab_switch_ms_max": 3048,
+   "slowest_top_tab": [
+    387,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "textile": {
+   "status": 200,
+   "load_ms": 1100,
+   "duration_s": 38.8,
+   "requests": 108,
+   "transferred_bytes": 8385116,
+   "dom_nodes": 19647,
+   "js_heap_bytes": 50400000,
+   "tab_switch_ms_median": 130,
+   "tab_switch_ms_max": 668,
+   "slowest_top_tab": [
+    619,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "port": {
+   "status": 200,
+   "load_ms": 1454,
+   "duration_s": 73.5,
+   "requests": 104,
+   "transferred_bytes": 9422648,
+   "dom_nodes": 19112,
+   "js_heap_bytes": 76600000,
+   "tab_switch_ms_median": 226,
+   "tab_switch_ms_max": 3076,
+   "slowest_top_tab": [
+    340,
+    "Bức tranh ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "agri": {
+   "status": 200,
+   "load_ms": 1164,
+   "duration_s": 81.5,
+   "requests": 69,
+   "transferred_bytes": 5475257,
+   "dom_nodes": 14742,
+   "js_heap_bytes": 50400000,
+   "tab_switch_ms_median": 152,
+   "tab_switch_ms_max": 3045,
+   "slowest_top_tab": [
+    633,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "seafood": {
+   "status": 200,
+   "load_ms": 15,
+   "duration_s": 2.9,
+   "requests": 1,
+   "transferred_bytes": 2935,
+   "dom_nodes": 18,
+   "js_heap_bytes": 10000000,
+   "tab_switch_ms_median": null,
+   "tab_switch_ms_max": null,
+   "slowest_top_tab": null,
+   "duplicate_request_urls": {}
+  },
+  "shipping": {
+   "status": 200,
+   "load_ms": 1091,
+   "duration_s": 41.7,
+   "requests": 100,
+   "transferred_bytes": 8329378,
+   "dom_nodes": 18515,
+   "js_heap_bytes": 60300000,
+   "tab_switch_ms_median": 113,
+   "tab_switch_ms_max": 564,
+   "slowest_top_tab": [
+    356,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "aviation": {
+   "status": 200,
+   "load_ms": 784,
+   "duration_s": 99.6,
+   "requests": 106,
+   "transferred_bytes": 8741459,
+   "dom_nodes": 12973,
+   "js_heap_bytes": 47400000,
+   "tab_switch_ms_median": 166,
+   "tab_switch_ms_max": 3057,
+   "slowest_top_tab": [
+    400,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "steel": {
+   "status": 200,
+   "load_ms": 733,
+   "duration_s": 129.4,
+   "requests": 113,
+   "transferred_bytes": 9540853,
+   "dom_nodes": 12580,
+   "js_heap_bytes": 53500000,
+   "tab_switch_ms_median": 75,
+   "tab_switch_ms_max": 292,
+   "slowest_top_tab": [
+    292,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "construction": {
+   "status": 200,
+   "load_ms": 960,
+   "duration_s": 138.3,
+   "requests": 109,
+   "transferred_bytes": 10639106,
+   "dom_nodes": 12703,
+   "js_heap_bytes": 37300000,
+   "tab_switch_ms_median": 122,
+   "tab_switch_ms_max": 3151,
+   "slowest_top_tab": [
+    316,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "materials": {
+   "status": 200,
+   "load_ms": 920,
+   "duration_s": 98.8,
+   "requests": 109,
+   "transferred_bytes": 9397660,
+   "dom_nodes": 10482,
+   "js_heap_bytes": 39600000,
+   "tab_switch_ms_median": 125,
+   "tab_switch_ms_max": 3049,
+   "slowest_top_tab": [
+    252,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "plastic": {
+   "status": 200,
+   "load_ms": 725,
+   "duration_s": 68.2,
+   "requests": 94,
+   "transferred_bytes": 8098523,
+   "dom_nodes": 9479,
+   "js_heap_bytes": 29400000,
+   "tab_switch_ms_median": 128,
+   "tab_switch_ms_max": 3052,
+   "slowest_top_tab": [
+    382,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "insurance": {
+   "status": 200,
+   "load_ms": 988,
+   "duration_s": 4.0,
+   "requests": 59,
+   "transferred_bytes": 2137861,
+   "dom_nodes": 460,
+   "js_heap_bytes": 19300000,
+   "tab_switch_ms_median": null,
+   "tab_switch_ms_max": null,
+   "slowest_top_tab": null,
+   "duplicate_request_urls": {
+    "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 2,
+    "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2": 2,
+    "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2": 2
+   }
+  },
+  "retail": {
+   "status": 200,
+   "load_ms": 849,
+   "duration_s": 101.5,
+   "requests": 109,
+   "transferred_bytes": 8838202,
+   "dom_nodes": 13569,
+   "js_heap_bytes": 42100000,
+   "tab_switch_ms_median": 122,
+   "tab_switch_ms_max": 3058,
+   "slowest_top_tab": [
+    493,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "livestock": {
+   "status": 200,
+   "load_ms": 623,
+   "duration_s": 71.0,
+   "requests": 101,
+   "transferred_bytes": 8536959,
+   "dom_nodes": 14338,
+   "js_heap_bytes": 31200000,
+   "tab_switch_ms_median": 188,
+   "tab_switch_ms_max": 3051,
+   "slowest_top_tab": [
+    603,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "dairy": {
+   "status": 200,
+   "load_ms": 1013,
+   "duration_s": 68.6,
+   "requests": 105,
+   "transferred_bytes": 8093035,
+   "dom_nodes": 11704,
+   "js_heap_bytes": 31200000,
+   "tab_switch_ms_median": 184,
+   "tab_switch_ms_max": 3059,
+   "slowest_top_tab": [
+    531,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "beer": {
+   "status": 200,
+   "load_ms": 698,
+   "duration_s": 71.4,
+   "requests": 105,
+   "transferred_bytes": 8503334,
+   "dom_nodes": 14580,
+   "js_heap_bytes": 33100000,
+   "tab_switch_ms_median": 143,
+   "tab_switch_ms_max": 3052,
+   "slowest_top_tab": [
+    521,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "auto": {
+   "status": 200,
+   "load_ms": 829,
+   "duration_s": 69.4,
+   "requests": 103,
+   "transferred_bytes": 8139481,
+   "dom_nodes": 6931,
+   "js_heap_bytes": 29400000,
+   "tab_switch_ms_median": 143,
+   "tab_switch_ms_max": 3050,
+   "slowest_top_tab": [
+    465,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "pharma": {
+   "status": 200,
+   "load_ms": 805,
+   "duration_s": 78.8,
+   "requests": 106,
+   "transferred_bytes": 9932050,
+   "dom_nodes": 15838,
+   "js_heap_bytes": 44700000,
+   "tab_switch_ms_median": 140,
+   "tab_switch_ms_max": 3050,
+   "slowest_top_tab": [
+    229,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {
+    "http://127.0.0.1:59459/AI-dashboard-masterplan/data/pharma/tender/price-index.json": 2
+   }
+  },
+  "fertilizer": {
+   "status": 200,
+   "load_ms": 661,
+   "duration_s": 32.6,
+   "requests": 76,
+   "transferred_bytes": 2954807,
+   "dom_nodes": 9829,
+   "js_heap_bytes": 31200000,
+   "tab_switch_ms_median": 98,
+   "tab_switch_ms_max": 286,
+   "slowest_top_tab": [
+    286,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "chloralkali": {
+   "status": 200,
+   "load_ms": 632,
+   "duration_s": 31.6,
+   "requests": 67,
+   "transferred_bytes": 2160897,
+   "dom_nodes": 6289,
+   "js_heap_bytes": 19300000,
+   "tab_switch_ms_median": 79,
+   "tab_switch_ms_max": 235,
+   "slowest_top_tab": [
+    235,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "telecom": {
+   "status": 200,
+   "load_ms": 720,
+   "duration_s": 32.5,
+   "requests": 67,
+   "transferred_bytes": 4548867,
+   "dom_nodes": 7193,
+   "js_heap_bytes": 24500000,
+   "tab_switch_ms_median": 77,
+   "tab_switch_ms_max": 150,
+   "slowest_top_tab": [
+    144,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "rubber": {
+   "status": 200,
+   "load_ms": 797,
+   "duration_s": 39.2,
+   "requests": 73,
+   "transferred_bytes": 4563007,
+   "dom_nodes": 8628,
+   "js_heap_bytes": 39600000,
+   "tab_switch_ms_median": 97,
+   "tab_switch_ms_max": 1458,
+   "slowest_top_tab": [
+    259,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "pangasius": {
+   "status": 200,
+   "load_ms": 883,
+   "duration_s": 116.9,
+   "requests": 117,
+   "transferred_bytes": 8468717,
+   "dom_nodes": 11507,
+   "js_heap_bytes": 37300000,
+   "tab_switch_ms_median": 136,
+   "tab_switch_ms_max": 3055,
+   "slowest_top_tab": [
+    420,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  },
+  "shrimp": {
+   "status": 200,
+   "load_ms": 741,
+   "duration_s": 68.5,
+   "requests": 100,
+   "transferred_bytes": 8173356,
+   "dom_nodes": 9220,
+   "js_heap_bytes": 31200000,
+   "tab_switch_ms_median": 97,
+   "tab_switch_ms_max": 3050,
+   "slowest_top_tab": [
+    326,
+    "Tài chính ngành"
+   ],
+   "duplicate_request_urls": {}
+  }
+ }
+}

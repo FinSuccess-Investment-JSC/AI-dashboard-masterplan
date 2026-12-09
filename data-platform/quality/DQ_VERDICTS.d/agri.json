@@ -1,0 +1,56 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "series_prefix": "data/agri-data.json#$.fin.data.LTG"
+   },
+   "verdict": "EXPECTED",
+   "reason": "LTG (Loc Troi) has no quarterly BCTC after 2024Q1 in VNDirect finfo and no closing price since 2024-09-27 (company-valuation.json errors: 'khong co gia dong cua ngay 2024-09-27'): the ticker stopped reporting/trading, nothing newer to fetch.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "series_prefix": "data/agri-data.json#$.fin.cf_annual.LTG"
+   },
+   "verdict": "EXPECTED",
+   "reason": "LTG annual cash flow ends 2023 for the same reason (stopped reporting after 2024Q1).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "series_prefix": "data/agri-data.json#$.fin.data.CAP",
+    "check": "stale"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "CAP (Lam nong san Yen Bai) revenue/assets/NPAT end 2026Q2 while the other 20 agri tickers have 2026Q3; the Q3 BCTC was due by Oct-Nov, so it is filed late or not yet picked up by the VNDirect fetch. Tier A feed agri.industry-financials; the GitLab scheduled refresh has not committed since 2026-12-04.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09",
+   "next_action": "Re-run scripts/fetch_public_fs.py (agri set) and the agri-data build after the GitLab schedule resumes. If CAP still lacks Q3, check HNX/CafeF for the filing and fill via WiData (Wifeed), or show CAP as late filer on Nong-nghiep nn-80/nn-81."
+  },
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "check": "missing_periods_gt20pct"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Quarterly cash-flow items blanked by the build script when quarterly CFO does not reconcile to annual CFO (checks.cf_year_mismatch) or not reported; annual CF kept in cf_annual (all tickers except LTG reach 2025).",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/agri-data.json",
+    "check": "stale"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Residual stale items are single cash-flow/working-capital lines (e.g. SLS chg_* items) reported only in some years/quarters; quarterly CF blanked per reconcile rule.",
+   "by": "triage-agent agri-consumer",
+   "at": "2026-12-09"
+  }
+ ]
+}
