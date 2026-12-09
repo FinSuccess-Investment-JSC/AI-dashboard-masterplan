@@ -74,13 +74,52 @@
   {
    "match": {
     "file": "data/agri-data.json",
-    "series_prefix": "data/agri-data.json#$.fin.data.CAP"
+    "series_prefix": "data/agri-data.json#$.fin.data.CAP",
+    "check": "stale"
    },
    "verdict": "CONFIRMED",
    "reason": "CAP fiscal year ends 30/09. Jul–Sep 2026 is reported inside the audited FY2026 annual statement, so VNDirect has no separate 'Q3' row; WiData fs_nonfin (queried 2026-12-09) has CAP 2026 Q3 (revenue 169.88 bn, NPAT 17.97 bn, audited) and FY2026 annual. Gap is a source/fiscal-calendar mismatch, not a missing filing.",
    "next_action": "USER DECISION (same as NTL): allow a second source (WiData via the capture pipeline, never hand-copied) when VNDirect lacks a quarter; then add a Wi fallback in fetch_agri_financials.py with source flag per cell.",
    "by": "night-worker",
    "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/daily-data.js",
+    "series_prefix": "data/daily-data.js#$SECTOR_DAILY.sources.vn_power_daily.records.solar"
+   },
+   "verdict": "EXPECTED",
+   "reason": "EVN daily report changed layout on 2024-06-04: single 'điện mặt trời' line replaced by solar_farm + rooftop_solar (both populated to 2026-12-02); parser in power_feeds.py handles both. Definition change, not a gap. Charts needing a continuous line must sum the two after that date.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port/corridors/hcm.json"
+   },
+   "verdict": "EXPECTED",
+   "reason": "VPA has published no 2025 yearly workbook (vpa.org.vn /statistics-2025/ 404, checked 2026-12-09); the only 2025 Cát Lái figure (6,005,844 TEU) is a secondary site that itself says VPA has not published. Recheck VPA in 2026.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-corridors.js"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Built from port/corridors/hcm.json; VPA 2025 workbook not published yet.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/fuel/normalized.csv"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "Most 2025 values present. PLX market_share/stores_network 2025 not stated in Petrolimex BCTN 2025 (only 'số 01', +76 stores); PLX stores_direct never disclosed. OIL sales_retail/wholesale 2024–2025 need the PV OIL BCTN 2025 PDF, which returns 403 to automated fetch.",
+   "by": "night-worker",
+   "at": "2026-12-09",
+   "next_action": "Open https://www.pvoil.com.vn/media/7/vi_baocaothuongnien_2025pdf.pdf manually (pages ~26, 31) and add OIL retail/wholesale volumes; mark PLX market_share/stores 2025 'không công bố' on the page."
   }
  ]
 }

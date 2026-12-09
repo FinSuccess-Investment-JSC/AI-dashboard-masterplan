@@ -1,6 +1,6 @@
 {
-  "run_at": "2026-12-09T00:20:02+00:00",
-  "git_commit": "5efeaadbe112cfe1cd1e5237ab109e309ff96fae",
+  "run_at": "2026-12-09T00:27:48+00:00",
+  "git_commit": "8110f178a475b0048c3703cd8e611d12087145c1",
   "as_of_date": "2026-12-08",
   "files": {
     "total_in_data": 1824,
@@ -40,10 +40,10 @@
     "total": 29086,
     "by_severity": {
       "P0": 0,
-      "P1": 122,
-      "P2": 1374,
-      "P3": 3088,
-      "INFO": 24502
+      "P1": 119,
+      "P2": 1372,
+      "P3": 3085,
+      "INFO": 24510
     },
     "by_check": {
       "INFO/all_null": 2297,
@@ -52,27 +52,27 @@
       "INFO/duplicate_period_same_value": 1,
       "INFO/missing_metadata": 23,
       "INFO/missing_periods_gt20pct": 3095,
-      "INFO/missing_unit": 51,
+      "INFO/missing_unit": 53,
       "INFO/mixed_granularity_dropped": 888,
       "INFO/non_numeric_value": 2,
       "INFO/numeric_as_string": 2,
       "INFO/out_of_order_periods": 41,
-      "INFO/outlier_signal": 5039,
-      "INFO/small_gaps": 2690,
-      "INFO/stale": 10157,
+      "INFO/outlier_signal": 5040,
+      "INFO/small_gaps": 2692,
+      "INFO/stale": 10160,
       "P1/missing_periods_gt20pct": 19,
-      "P1/stale": 103,
+      "P1/stale": 100,
       "P2/missing_metadata": 39,
       "P2/out_of_order_periods": 36,
-      "P2/small_gaps": 1299,
+      "P2/small_gaps": 1297,
       "P3/all_null": 270,
       "P3/declared_frequency_mismatch": 18,
       "P3/descending_order": 65,
       "P3/missing_periods_gt20pct": 10,
-      "P3/missing_unit": 80,
+      "P3/missing_unit": 78,
       "P3/mixed_granularity_dropped": 7,
       "P3/numeric_as_string": 5,
-      "P3/outlier_signal": 2456,
+      "P3/outlier_signal": 2455,
       "P3/stale": 177
     }
   },
@@ -234,9 +234,9 @@
       "median_coverage": 1.0,
       "stale": 38,
       "P0": 0,
-      "P1": 2,
+      "P1": 0,
       "P2": 13,
-      "P3": 34
+      "P3": 32
     },
     "kcn": {
       "page": "Bat-dong-san-KCN",
@@ -542,9 +542,9 @@
       "median_coverage": 1.0,
       "stale": 1,
       "P0": 0,
-      "P1": 1,
-      "P2": 22,
-      "P3": 51
+      "P1": 0,
+      "P2": 20,
+      "P3": 50
     },
     "insurance": {
       "page": "Bao-hiem",
