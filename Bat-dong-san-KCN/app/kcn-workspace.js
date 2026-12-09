@@ -1171,11 +1171,11 @@
     market: {M: 'Cầu thuê, cung chào thuê và giá chào đang ở đâu, theo từng vùng?'},
     data: {A: 'Số trên trang lấy từ bảng nào?', B: 'Dữ liệu đang có cảnh báo gì?', C: 'Nhận định sinh từ quy tắc nào, ngưỡng bao nhiêu?', D: 'Định nghĩa, nguồn và cách cập nhật'}
   };
-  const TITLE = {policy: 'Chính sách ngành KCN', market: 'Toàn thị trường', demand: 'Nhu cầu thuê đất & FDI', supply: 'Nguồn cung & lấp đầy', rent: 'Giá thuê & địa phương', landbank: 'Quỹ đất & doanh nghiệp', finance: 'Tài chính ngành'};
-  const SHORT = {policy: 'Chính sách', market: 'Toàn thị trường', demand: 'Nhu cầu', supply: 'Nguồn cung', rent: 'Giá thuê', landbank: 'Quỹ đất', finance: 'Tài chính ngành'};
+  const TITLE = {policy: 'Chính sách ngành KCN', market: 'Toàn thị trường', demand: 'Nhu cầu thuê đất & FDI', supply: 'Nguồn cung & lấp đầy', rent: 'Giá thuê & địa phương', landbank: 'Doanh nghiệp & Quỹ đất', finance: 'Tài chính ngành'};
+  const SHORT = {policy: 'Chính sách', market: 'Toàn thị trường', demand: 'Nhu cầu', supply: 'Nguồn cung', rent: 'Giá thuê', landbank: 'Doanh nghiệp & Quỹ đất', finance: 'Tài chính ngành'};
   const MOVE_Q = {demand: 'Các chỉ báo hằng tháng (FDI đăng ký, vốn thực hiện, IIP) đang nói gì?', supply: 'Đất cao su chuyển đổi đang ở mốc pháp lý nào?', rent: 'Giá chào thuê ở từng dự án mở bán 2026 ra sao?', landbank: 'Doanh nghiệp dự kiến ký mới bao nhiêu (dự phóng, không phải số thực hiện)?'};
   const GOAL = {policy: 'Quy định tác động vào khâu nào của dự án KCN, áp dụng cho chủ đầu tư hạ tầng hay khách thuê thứ cấp, đang áp dụng hay sắp có hiệu lực.', market: 'Cầu thuê, nguồn cung, lấp đầy và giá chào theo vùng; chọn vùng và kỳ để xem.', demand: 'Cầu thuê đất thực tế và các chỉ báo sớm: FDI chế biến chế tạo, vốn thực hiện, IIP.',
-    supply: 'Nguồn cung hiện hữu, lấp đầy và cung mới sắp vào thị trường.', rent: 'Giá chào thuê theo vùng, theo tỉnh và theo dự án mở bán.', landbank: 'Quỹ đất có thể giao → ký mới → bàn giao, doanh thu và tiền của doanh nghiệp niêm yết.'};
+    supply: 'Nguồn cung hiện hữu, lấp đầy và cung mới sắp vào thị trường.', rent: 'Giá chào thuê theo vùng, theo tỉnh và theo dự án mở bán.', landbank: 'Hồ sơ từng doanh nghiệp: vị trí dự án → quỹ đất còn lại → tiến độ → số vận hành → kết quả kinh doanh và định giá.'};
   // Ngày dữ liệu mới nhất của sub-tab: kỳ quan sát mới nhất của các chuỗi dùng trong sub-tab (không lấy ngày dựng trang).
   function asofKcn(k) {
     if (!D) return '';
@@ -1262,6 +1262,11 @@
       if (!rendered.policy) { if (window.KcnPolicy) window.KcnPolicy.build(dyn); else dyn.append(el('p', 'kc-gap', 'Không tải được dữ liệu chính sách.')); }
       rendered.policy = true; return;
     }
+    // 09/12/2026: 05 Doanh nghiệp & Quỹ đất = Company Explorer (app/kcn-explorer.js, data/kcn-explorer.js); giao diện cũ của Quỹ đất không còn dựng.
+    if (key === 'landbank' && window.KcnExplorer && window.KcnExplorer.ready()) {
+      if (!rendered.landbank) window.KcnExplorer.build(dyn);
+      rendered.landbank = true; return;
+    }
     if (key === 'finance') {
       if (!rendered.finance) { if (window.KcnFinance) window.KcnFinance.build(dyn); else dyn.append(el('p', 'kc-gap', 'Không tải được dữ liệu tài chính ngành.')); }
       rendered.finance = true; return;
@@ -1276,11 +1281,11 @@
     st.tab = key;
     $$('[data-kc-tab]', nav).forEach(b => { const on = b.dataset.kcTab === key; b.setAttribute('aria-selected', String(on)); b.classList.toggle('active', on); b.tabIndex = on ? 0 : -1; }); // .active: compact-layout.css tô tab theo lớp này (01/12/2026)
     Object.entries(panels).forEach(([k, p]) => { p.hidden = k !== key; });
-    bar.hidden = key === 'market' || key === 'policy';
+    bar.hidden = key === 'market' || key === 'policy' || key === 'landbank';
     filterBar(); renderTab(key); if (push !== false) writeUrl(push === true);
   }
   function rerender() {
-    Object.keys(rendered).forEach(k => { if (k !== 'finance' && k !== 'policy') rendered[k] = false; });
+    Object.keys(rendered).forEach(k => { if (k !== 'finance' && k !== 'policy' && k !== 'landbank') rendered[k] = false; });
     renderTab(st.tab, true);
     Object.entries(ext).forEach(([k, o]) => renderInto(k, o.box, o.prefix, o.start));
     if (location.hash === '#mt2') writeUrl();

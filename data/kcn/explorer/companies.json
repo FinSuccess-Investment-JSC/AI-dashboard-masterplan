@@ -1,0 +1,215 @@
+{
+ "table": "companies",
+ "rows": [
+  {
+   "ticker": "GVR",
+   "name": "Tập đoàn Công nghiệp Cao su Việt Nam",
+   "exchange": "HOSE",
+   "group": "rubber",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": null
+  },
+  {
+   "ticker": "PHR",
+   "name": "CTCP Cao su Phước Hòa",
+   "exchange": "HOSE",
+   "group": "rubber",
+   "parent_ticker": "GVR",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "GVR sở hữu 66,62% (tỷ lệ lợi ích, BCTC HN 2025 tr.123)"
+  },
+  {
+   "ticker": "DPR",
+   "name": "CTCP Cao su Đồng Phú",
+   "exchange": "HOSE",
+   "group": "rubber",
+   "parent_ticker": "GVR",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "GVR sở hữu 55,24% (tỷ lệ lợi ích, BCTC HN 2025 tr.124)"
+  },
+  {
+   "ticker": "SNZ",
+   "name": "Tổng Công ty Sonadezi",
+   "exchange": "HOSE",
+   "group": "holding",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": null
+  },
+  {
+   "ticker": "SZL",
+   "name": "CTCP Sonadezi Long Thành",
+   "exchange": null,
+   "group": "south",
+   "parent_ticker": "SNZ",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": null
+  },
+  {
+   "ticker": "SZG",
+   "name": "CTCP Sonadezi Giang Điền",
+   "exchange": null,
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Không có công ty con/liên kết (BCTN 2025 tr.14); quan hệ với SNZ chưa xác minh"
+  },
+  {
+   "ticker": "ITA",
+   "name": "Tập đoàn Tân Tạo (Tan Tao Investment & Industry)",
+   "exchange": "HOSE",
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "KCN Tân Tạo (TP.HCM) và KCN Tân Đức (Tây Ninh). Đang tranh chấp thuế/phong tỏa hóa đơn (CBTT 19/11/2026)."
+  },
+  {
+   "ticker": "TID",
+   "name": "Tổng Công ty Tín Nghĩa",
+   "exchange": "UPCoM",
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Công ty mẹ của TIP (56,74%). Ownership chỉ ghi tới dự án/pháp nhân KCN theo BCTN 2025; dự án do TIP trực tiếp đứng tên cần nhóm TIP bổ sung. Slug dự án G4 có thể trùng/khác slug nhóm TIP, cần đối chiếu."
+  },
+  {
+   "ticker": "HPI",
+   "name": "CTCP Khu công nghiệp Hiệp Phước (HIPC)",
+   "exchange": "UPCoM",
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "KCN Hiệp Phước GĐ1 và GĐ2 (TP.HCM, Nhà Bè cũ). BCTN 2025 ghi HĐQT đã lập hội đồng thanh lý CTCP KCN Hiệp Phước (NQ 15/2025, 01/08/2025) - chưa rõ pháp nhân liên quan."
+  },
+  {
+   "ticker": "IDV",
+   "name": "CTCP Phát triển hạ tầng Vĩnh Phúc (VPID)",
+   "exchange": "UPCoM",
+   "group": "north",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Năm tài chính kết thúc 30/9. KCN Khai Quang, Sông Lô II (Phú Thọ), Châu Sơn (Ninh Bình), CCN Hồng Đức (Hải Phòng)."
+  },
+  {
+   "ticker": "DTD",
+   "name": "CTCP Đầu tư Phát triển Thành Đạt",
+   "exchange": "HNX",
+   "group": "north",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Chủ yếu xây lắp; sở hữu 65% CTCP Đầu tư PT Hạ tầng KCN Đồng Văn III (Ninh Bình, Hà Nam cũ). Không còn KCN nào khác trong nguồn."
+  },
+  {
+   "ticker": "BCM",
+   "name": "Tập đoàn Đầu tư và Phát triển Công nghiệp Becamex – CTCP",
+   "exchange": "HOSE",
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "VSIP là liên doanh/liên kết (VSIP 7V 49%, VSIP Cần Thơ 40%, VSIP 25C 8%), không hợp nhất. Becamex Bình Phước 40%, Becamex Bình Định 40%, BW Industrial 23,91% là công ty liên kết, chưa gắn dự án KCN."
+  },
+  {
+   "ticker": "SIP",
+   "name": "CTCP Đầu tư Sài Gòn VRG",
+   "exchange": "HOSE",
+   "group": "rubber",
+   "parent_ticker": "GVR",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Nắm 21,75% biểu quyết NTC (liên kết); NTC nắm 9% SIP. Không cộng quỹ đất chéo."
+  },
+  {
+   "ticker": "SZC",
+   "name": "CTCP Sonadezi Châu Đức",
+   "exchange": "HOSE",
+   "group": "south",
+   "parent_ticker": "SNZ",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Công ty con Sonadezi; KCN Châu Đức dùng chung với D2D (đất thuê lại)."
+  },
+  {
+   "ticker": "NTC",
+   "name": "CTCP Khu công nghiệp Nam Tân Uyên",
+   "exchange": "HOSE",
+   "group": "rubber",
+   "parent_ticker": "GVR",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Công ty con VRG/GVR theo BCTN tr.3; HĐQT có người của PHR. Niêm yết HOSE 28/10/2025."
+  },
+  {
+   "ticker": "LHG",
+   "name": "CTCP Long Hậu",
+   "exchange": "HOSE",
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Gồm KCN, nhà xưởng xây sẵn Long Hậu, nhà xưởng CNC Đà Nẵng; Khu dân cư-TĐC Long Hậu 3 (19,13 ha) không phải KCN nên không đưa vào projects."
+  },
+  {
+   "ticker": "TIP",
+   "name": "CTCP Phát triển Khu công nghiệp Tín Nghĩa",
+   "exchange": "HOSE",
+   "group": "south",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "BCTN 2025 là bản scan; chưa trích xuất danh mục KCN đầy đủ."
+  },
+  {
+   "ticker": "D2D",
+   "name": "CTCP Phát triển Đô thị Công nghiệp số 2",
+   "exchange": "HOSE",
+   "group": "south",
+   "parent_ticker": "SNZ",
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Công ty con Sonadezi; có 04 nhà xưởng cho thuê tại KCN Châu Đức và chợ Long Thành."
+  },
+  {
+   "ticker": "KBC",
+   "name": "Tổng Công ty Phát triển Đô thị Kinh Bắc – CTCP",
+   "exchange": "HOSE",
+   "group": "north",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Quỹ đất KCN 9.230,13 ha cuối 2025 gồm cả dự án hiện hữu, mới và dự kiến (BCTN tr.34): không phải thương phẩm còn cho thuê. Mẹ–con: SCD 72,82%, SHP 89,26%, SBG 96,46%, HYG 96,28%."
+  },
+  {
+   "ticker": "IDC",
+   "name": "Tổng Công ty IDICO – CTCP",
+   "exchange": "HNX",
+   "group": "diversified",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "BCTN 2025: 14 KCN (5 lấp đầy, 5 đang cho thuê, 4 đang đầu tư hạ tầng), tổng ~4.474 ha; Nhơn Trạch 1 và V tính 2 KCN trong 14 nhưng ở đây gộp 1 dòng."
+  },
+  {
+   "ticker": "VGC",
+   "name": "Tổng Công ty Viglacera – CTCP",
+   "exchange": "HOSE",
+   "group": "north",
+   "parent_ticker": null,
+   "report": "consolidated",
+   "custom_metrics": [],
+   "note": "Công ty mẹ trực tiếp: CTCP Hạ tầng GELEX (không niêm yết cùng danh mục). BCTN 2025: \"sở hữu 17 KCN, tổng quỹ đất trên 4.500 ha\" gồm cả Cuba."
+  }
+ ]
+}

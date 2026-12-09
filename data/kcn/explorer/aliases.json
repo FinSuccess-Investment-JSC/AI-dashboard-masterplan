@@ -1,0 +1,2 @@
+{"note": "project_id trùng một KCN (do hai nguồn/nhóm đặt khác nhau) → project_id chuẩn. Áp khi --merge-staging; dòng project của mã cũ bị bỏ, quan hệ/snapshot/mốc chuyển sang mã chuẩn.",
+ "aliases": {"phuoc-an-tip": "phuoc-an"}}

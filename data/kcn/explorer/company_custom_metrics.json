@@ -1,0 +1,345 @@
+{
+ "table": "company_custom_metrics",
+ "rows": [
+  {
+   "ticker": "IDC",
+   "period": "9M2025",
+   "metric": "Doanh thu kinh doanh điện",
+   "value": 2785.922,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "IDC-5cd4c8",
+   "note": "Thuyết minh doanh thu; hợp nhất"
+  },
+  {
+   "ticker": "IDC",
+   "period": "9M2026",
+   "metric": "Doanh thu kinh doanh điện",
+   "value": 2869.499,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "IDC-5cd4c8",
+   "note": "Thuyết minh doanh thu; hợp nhất"
+  },
+  {
+   "ticker": "IDC",
+   "period": "FY2024",
+   "metric": "Doanh thu kinh doanh điện",
+   "value": 3372.688,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "IDC-0d745d",
+   "note": "Thuyết minh doanh thu; hợp nhất"
+  },
+  {
+   "ticker": "IDC",
+   "period": "FY2024",
+   "metric": "Lợi nhuận gộp kinh doanh điện",
+   "value": 318.533,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "IDC-0d745d",
+   "note": "= doanh thu điện - giá vốn điện (cùng thuyết minh)"
+  },
+  {
+   "ticker": "IDC",
+   "period": "FY2025",
+   "metric": "Doanh thu kinh doanh điện",
+   "value": 3861.649,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "IDC-0d745d",
+   "note": "Thuyết minh doanh thu; hợp nhất"
+  },
+  {
+   "ticker": "IDC",
+   "period": "FY2025",
+   "metric": "Lợi nhuận gộp kinh doanh điện",
+   "value": 451.175,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "IDC-0d745d",
+   "note": "= doanh thu điện - giá vốn điện (cùng thuyết minh)"
+  },
+  {
+   "ticker": "LHG",
+   "period": "2025Q3",
+   "metric": "Doanh thu nhà xưởng, khu lưu trú, văn phòng",
+   "value": 55.394,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "LHG-4779df",
+   "note": "Doanh thu cho thuê nhà xưởng, khu lưu trú, trung tâm thương mại"
+  },
+  {
+   "ticker": "LHG",
+   "period": "2026Q2",
+   "metric": "Doanh thu nhà xưởng, khu lưu trú, văn phòng",
+   "value": 61.865,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "LHG-98259b",
+   "note": "Doanh thu cho thuê nhà xưởng, khu lưu trú, trung tâm thương mại"
+  },
+  {
+   "ticker": "LHG",
+   "period": "2026Q3",
+   "metric": "Doanh thu nhà xưởng, khu lưu trú, văn phòng",
+   "value": 69.416,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "LHG-4779df",
+   "note": "Doanh thu cho thuê nhà xưởng, khu lưu trú, trung tâm thương mại"
+  },
+  {
+   "ticker": "LHG",
+   "period": "FY2024",
+   "metric": "Doanh thu nhà xưởng, khu lưu trú, văn phòng",
+   "value": 184.614,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "LHG-e74f3c",
+   "note": "Doanh thu cho thuê văn phòng, nhà xưởng, khu lưu trú và trung tâm dịch vụ"
+  },
+  {
+   "ticker": "LHG",
+   "period": "FY2025",
+   "metric": "Doanh thu nhà xưởng, khu lưu trú, văn phòng",
+   "value": 221.586,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "LHG-e74f3c",
+   "note": "Doanh thu cho thuê văn phòng, nhà xưởng, khu lưu trú và trung tâm dịch vụ"
+  },
+  {
+   "ticker": "SIP",
+   "period": "9M2025",
+   "metric": "Doanh thu tiện ích điện, nước KCN",
+   "value": 5185.349,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-17f847",
+   "note": "Doanh thu cung cấp dịch vụ tiện ích điện, nước KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "9M2025",
+   "metric": "Giá vốn tiện ích điện, nước KCN",
+   "value": 4745.455,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-17f847",
+   "note": "Giá vốn cung cấp dịch vụ tiện ích điện, nước KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "9M2026",
+   "metric": "Doanh thu tiện ích điện, nước KCN",
+   "value": 5730.318,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-17f847",
+   "note": "Doanh thu cung cấp dịch vụ tiện ích điện, nước KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "9M2026",
+   "metric": "Giá vốn tiện ích điện, nước KCN",
+   "value": 5233.341,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-17f847",
+   "note": "Giá vốn cung cấp dịch vụ tiện ích điện, nước KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "FY2023",
+   "metric": "Doanh thu tiện ích điện, nước KCN",
+   "value": 5674.007,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-de25e9",
+   "note": "Doanh thu dịch vụ tiện ích (điện, nước) trong kcn"
+  },
+  {
+   "ticker": "SIP",
+   "period": "FY2023",
+   "metric": "Giá vốn tiện ích điện, nước KCN",
+   "value": 5209.12,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-de25e9",
+   "note": "Giá vốn dịch vụ tiện ích (điện, nước) trong kcn"
+  },
+  {
+   "ticker": "SIP",
+   "period": "FY2024",
+   "metric": "Doanh thu tiện ích điện, nước KCN",
+   "value": 6547.507,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-99e379",
+   "note": "Doanh thu cung cấp dịch vụ tiện ích (điện, nước) trong KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "FY2024",
+   "metric": "Giá vốn tiện ích điện, nước KCN",
+   "value": 5998.947,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-99e379",
+   "note": "Giá vốn cung cấp dịch vụ tiện ích (điện, nước) trong KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "FY2025",
+   "metric": "Doanh thu tiện ích điện, nước KCN",
+   "value": 6993.511,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-99e379",
+   "note": "Doanh thu cung cấp dịch vụ tiện ích (điện, nước) trong KCN"
+  },
+  {
+   "ticker": "SIP",
+   "period": "FY2025",
+   "metric": "Giá vốn tiện ích điện, nước KCN",
+   "value": 6457.55,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SIP-99e379",
+   "note": "Giá vốn cung cấp dịch vụ tiện ích (điện, nước) trong KCN"
+  },
+  {
+   "ticker": "VGC",
+   "period": "9M2026",
+   "metric": "Doanh thu vật liệu xây dựng (kính, sứ, gạch)",
+   "value": 6898.222,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "VGC-q3-2026",
+   "note": "So sánh với doanh thu KCN (hạ tầng + dịch vụ KCN)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "9M2026",
+   "metric": "Doanh thu KCN (hạ tầng + quản lý vận hành)",
+   "value": 3860.179,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "VGC-q3-2026",
+   "note": "= hạ tầng KCN + dịch vụ quản lý vận hành (dịch vụ gồm cả khu đô thị, chung cư, khách sạn)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "9M2025",
+   "metric": "Doanh thu vật liệu xây dựng (kính, sứ, gạch)",
+   "value": 5791.628,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "VGC-q3-2026",
+   "note": "So sánh với doanh thu KCN (hạ tầng + dịch vụ KCN)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "9M2025",
+   "metric": "Doanh thu KCN (hạ tầng + quản lý vận hành)",
+   "value": 2960.102,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "VGC-q3-2026",
+   "note": "= hạ tầng KCN + dịch vụ quản lý vận hành (dịch vụ gồm cả khu đô thị, chung cư, khách sạn)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "H1/2026",
+   "metric": "Doanh thu vật liệu xây dựng (kính, sứ, gạch)",
+   "value": 4284.095,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "VGC-q2-2026",
+   "note": "So sánh với doanh thu KCN (hạ tầng + dịch vụ KCN)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "H1/2026",
+   "metric": "Doanh thu KCN (hạ tầng + quản lý vận hành)",
+   "value": 2911.709,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "VGC-q2-2026",
+   "note": "= hạ tầng KCN + dịch vụ quản lý vận hành (dịch vụ gồm cả khu đô thị, chung cư, khách sạn)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "H1/2025",
+   "metric": "Doanh thu vật liệu xây dựng (kính, sứ, gạch)",
+   "value": 3385.08,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "VGC-q2-2026",
+   "note": "So sánh với doanh thu KCN (hạ tầng + dịch vụ KCN)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "H1/2025",
+   "metric": "Doanh thu KCN (hạ tầng + quản lý vận hành)",
+   "value": 2349.053,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "VGC-q2-2026",
+   "note": "= hạ tầng KCN + dịch vụ quản lý vận hành (dịch vụ gồm cả khu đô thị, chung cư, khách sạn)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "2026Q1",
+   "metric": "Doanh thu vật liệu xây dựng (kính, sứ, gạch)",
+   "value": 2106.392,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "VGC-q1-2026",
+   "note": "So sánh với doanh thu KCN (hạ tầng + dịch vụ KCN)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "2026Q1",
+   "metric": "Doanh thu KCN (hạ tầng + quản lý vận hành)",
+   "value": 914.238,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "VGC-q1-2026",
+   "note": "= hạ tầng KCN + dịch vụ quản lý vận hành (dịch vụ gồm cả khu đô thị, chung cư, khách sạn)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "2025Q1",
+   "metric": "Doanh thu vật liệu xây dựng (kính, sứ, gạch)",
+   "value": 1359.687,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "VGC-q1-2026",
+   "note": "So sánh với doanh thu KCN (hạ tầng + dịch vụ KCN)"
+  },
+  {
+   "ticker": "VGC",
+   "period": "2025Q1",
+   "metric": "Doanh thu KCN (hạ tầng + quản lý vận hành)",
+   "value": 1376.735,
+   "unit": "tỷ đồng",
+   "data_type": "calculated",
+   "source_id": "VGC-q1-2026",
+   "note": "= hạ tầng KCN + dịch vụ quản lý vận hành (dịch vụ gồm cả khu đô thị, chung cư, khách sạn)"
+  },
+  {
+   "ticker": "IDC",
+   "period": "FY2023",
+   "metric": "Doanh thu hạ tầng KCN hạch toán một lần",
+   "value": 2580.995,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "IDC-2023-405TCT",
+   "note": "Thuyết minh 7.4 · B1, công văn 405/TCT QHCD 19/4/2024; phạm vi chỉ các KCN ghi nhận một lần. Lợi nhuận gộp tương ứng 1.362,435 tỷ, giá vốn 1.218,560 tỷ."
+  }
+ ]
+}

@@ -1,0 +1,842 @@
+{
+ "table": "data_sources",
+ "rows": [
+  {
+   "source_id": "gvr-bctn25-p22",
+   "title": "GVR - Báo cáo thường niên 2025, tr.22 (đầu tư hạ tầng KCN)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AYncDeQpFifA0u-5jFKo-w",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctn25-p51",
+   "title": "GVR - Báo cáo thường niên 2025, tr.51 (quy mô KCN, lấp đầy)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/Ac3cDeQpMydr_CBmwlSeBg",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctn25-p55",
+   "title": "GVR - Báo cáo thường niên 2025, tr.55 (kế hoạch 2026)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AePcDeQpN9uXgTNAk_sS0Q",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctn25-p30",
+   "title": "GVR - Báo cáo thường niên 2025, tr.30 (công ty liên kết)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AZjcDeQpHqfxGx-SmDxlkw",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-subs",
+   "title": "GVR - BCTC hợp nhất 2025 (bản tiếng Anh) tr.123-124, danh sách công ty con",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_nam_2025_kem_Giai_trinh_tieng_Viet_Anh__1774927152.pdf",
+   "published": "2026-03-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "rubber-land-internal",
+   "title": "Bộ dữ liệu nội bộ data/kcn-rubber-land.js (dựng từ data/rubber-map.json; nguồn báo chí/BCTC được ghi trong từng dòng)",
+   "publisher": "FinSuccess",
+   "doc_type": "news",
+   "url": "data/kcn-rubber-land.js",
+   "published": "2026-11-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "phr-bctc25-tm32",
+   "title": "PHR - BCTC hợp nhất 2025, TM32 tr.51 (VSIP III) và PHR BCTC Q3/2026 TM34 tr.50",
+   "publisher": "PHR",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PHR_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026090132.pdf",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "phr-bctc20-tm33",
+   "title": "PHR - BCTC hợp nhất 2020, TM33 tr.49 (NTC3)",
+   "publisher": "PHR",
+   "doc_type": "BCTC",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/2020/PHR_20CN_BCTC_HNKT.pdf",
+   "published": "2021-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "szl-bctn25-p60",
+   "title": "SZL - Báo cáo thường niên 2025, tr.60 (KCN Long Thành)",
+   "publisher": "SZL",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AeyCDuUtPNDr9J0P-E6_2A",
+   "published": "2026-03-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "szl-bctn21-p34",
+   "title": "SZL - Báo cáo thường niên 2021, tr.34 (CCN Long Phước 1)",
+   "publisher": "SZL",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/Afe2bKTaASIYaUOOf_fV1GU",
+   "published": "2022-03-18",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "szl-dhcd26-p85",
+   "title": "SZL - Nghị quyết ĐHĐCĐ 2026, tr.85-86 (thuê đất KCN Tân Đức)",
+   "publisher": "SZL",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AcrUwQKj-gRV3ZgNkpsk1KS6",
+   "published": "2026-04-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "szg-bctn25-p12",
+   "title": "SZG - Báo cáo thường niên 2025, tr.12-14 (dự án KCN Giang Điền, Phước Bình, Phước An)",
+   "publisher": "SZG",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AaWqQe2GAQzHkQzdSunKxyw",
+   "published": "2026-04-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "szg-dhcd26-p23",
+   "title": "SZG - Nghị quyết ĐHĐCĐ 2026, tr.23-24 (quỹ đất KCN Giang Điền)",
+   "publisher": "SZG",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AafTwAK89wQX_2kJP-rwg9ld",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "szg-dhcd-1126-p3",
+   "title": "SZG - Tài liệu họp ĐHĐCĐ 12/11/2026, tr.3 (quỹ đất còn lại ~42 ha)",
+   "publisher": "SZG",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AdDG5gLAlgYD53C5cSWH1V49",
+   "published": "2026-11-12",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "snz-bctn25-p10",
+   "title": "SNZ - Báo cáo thường niên 2025, tr.10",
+   "publisher": "SNZ",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AYPPC5ouCgN4Vz-4iPNbGQ",
+   "published": "2026-04-15",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "snz-bctn25-p93",
+   "title": "SNZ - Báo cáo thường niên 2025, tr.93 (công ty con trực tiếp, tỷ lệ lợi ích)",
+   "publisher": "SNZ",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AdDRC5ouXVsy2dHSIyYrnA",
+   "published": "2026-04-15",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "snz-bctn25-p7",
+   "title": "SNZ - Báo cáo thường niên 2025, tr.7 (lịch sử KCN Long Thành 488 ha)",
+   "publisher": "SNZ",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/Af3OC5ouB5tRmdFZ9o0IYQ",
+   "published": "2026-04-15",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "osm-nominatim",
+   "title": "OpenStreetMap Nominatim (tra cứu tọa độ theo tên KCN)",
+   "publisher": "OpenStreetMap",
+   "doc_type": "osm",
+   "url": "https://nominatim.openstreetmap.org/",
+   "published": "2026-12-09",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "ITA_DHDCD2025",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2025 (tr.64-65)",
+   "publisher": "ITA",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/Abu13QLR7gVAe675GmnklnAz",
+   "published": "2025-04-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "ITA_BCTC_Q1_2025",
+   "title": "BCTC hợp nhất Q1/2025 - cấu trúc doanh nghiệp (tr.18)",
+   "publisher": "ITA",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AfScyQKIlAUSIypamGGh7FJb",
+   "published": "2025-05-05",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "ITA_DHDCD2026",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2026 (tr.17-18, 114-115)",
+   "publisher": "ITA",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/Aa3PpALmrwRyhUrFOQ0rCMLe",
+   "published": "2026-06-10",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "HPI_DHDCD2026",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2026 (tr.21)",
+   "publisher": "HPI",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AYDLuAL54wQVeNcjY9GVw6_-",
+   "published": "2026-04-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "HPI_BCTN2025",
+   "title": "Báo cáo thường niên 2025 (tr.16-17, 25-26)",
+   "publisher": "HPI",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/Ab_XQZGHARCsnBmWAcdRQuA",
+   "published": "2026-03-16",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "HPI_BCTN2021",
+   "title": "Báo cáo thường niên 2021 (tr.15)",
+   "publisher": "HPI",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AYb-bNTaAQ9q6XT53LoiYl8",
+   "published": "2023-03-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TID_DHDCD2026",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2026 (tr.80-81)",
+   "publisher": "TID",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AYPwpALNsQRQkokXxCFjFdJG",
+   "published": "2026-06-05",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TID_BCTN2025",
+   "title": "Báo cáo thường niên 2025 (tr.5, 16-17)",
+   "publisher": "TID",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AaOGQdOGAQVMN8OJhQsxn60",
+   "published": "2026-04-21",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TID_BCTC_Q3_2025",
+   "title": "BCTC hợp nhất Q3/2025 - công ty con (tr.11)",
+   "publisher": "TID",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AfWM5QG1rwMLVJRPBZWKOo_P",
+   "published": "2025-10-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TID_BCTC_Q3_2026_ME",
+   "title": "BCTC công ty mẹ Q3/2026 - thuyết minh 24 (tr.23)",
+   "publisher": "TID",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AYDspwKAuQQX2sczRC7X5-RA",
+   "published": "2026-10-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDV_DHDCD2024",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2024 (tr.13-14, 21)",
+   "publisher": "IDV",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/Aanl8gLzvgYVjKtrLTosx8Ab",
+   "published": "2025-01-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDV_DHDCD2025",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2025 (tr.17-18)",
+   "publisher": "IDV",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AePXxwLMjQURlGXVi-dNK-Si",
+   "published": "2026-01-15",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDV_BCTN2025",
+   "title": "Báo cáo thường niên 2025 (tr.6, 8-9)",
+   "publisher": "IDV",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AYTlQZ2HAQaekNh2h4y1670",
+   "published": "2025-12-03",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDV_BCTC_ME_FY2026",
+   "title": "BCTC công ty mẹ kiểm toán năm 2026 (tr.30)",
+   "publisher": "IDV",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AcDM5gLslgYeP1zSlqYOZ0w3",
+   "published": "2026-11-12",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DTD_BCTN2025",
+   "title": "Báo cáo thường niên 2025 (tr.34-35)",
+   "publisher": "DTD",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AZCFQriHASIgblUcauUnNMM",
+   "published": "2026-04-13",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DTD_BCTC_ME_H1_2026",
+   "title": "BCTC bán niên 2026 công ty mẹ (tr.15, 31)",
+   "publisher": "DTD",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AYvdF8RYDxyCYVDNeJ4AVA",
+   "published": "2026-08-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DTD_BCTN2020",
+   "title": "Báo cáo thường niên 2020 (tr.36)",
+   "publisher": "DTD",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AZ7e0wG2hgMkRS4ytYsIhgr_",
+   "published": "2021-04-27",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "OSM",
+   "title": "OpenStreetMap Nominatim (landuse=industrial)",
+   "publisher": "OpenStreetMap",
+   "doc_type": "osm",
+   "url": "https://nominatim.openstreetmap.org",
+   "published": "2026-12-09",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "D2D-8c6b10",
+   "title": "Báo cáo tài chính quý 3 năm 2026 (D2D, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/D2D_202610202020D2D2020Bao20cao20tai20chinh20Quy20III2026_21102026094636.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "D2D-6e38da",
+   "title": "Báo cáo tài chính năm 2024 (đã kiểm toán) (D2D, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/D2D_Baocaotaichinh_2024_Kiemtoan_14032025155629.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "D2D-cb3c7e",
+   "title": "Báo cáo tài chính năm 2025 (đã kiểm toán) (D2D, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260313_-_D2D_-_Bao_cao_tai_chinh_nam_2025_1773714308.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDC-5cd4c8",
+   "title": "Báo cáo tài chính hợp nhất quý 3 năm 2026 (IDC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/IDC_000000016989520_VI_BaoCaoTaiChinhHN_Q3_2026_signed_04122026161056.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDC-0d745d",
+   "title": "BCTC hợp nhất kiểm toán 2025 đính kèm Báo cáo thường niên IDICO 2025 (IDC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://admin.idico.com.vn/uploads/VI_Annual_Report_2025_942f6f68b7.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "KBC-d38787",
+   "title": "Báo cáo tài chính hợp nhất quý 2 năm 2026 (đã soát xét) (KBC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/KBC_202608282020KBC2020Bao20cao20tai20chinh20soat20xet20ban20nien2020262020Hop20nhat_29082026093419.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "KBC-7f0706",
+   "title": "Báo cáo tài chính hợp nhất quý 3 năm 2026 (KBC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/KBC_202610122020KBC2020Bao20cao20tai20chinh20Q320262020Hop20nhat_14102026085953.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "KBC-a342c9",
+   "title": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán) (KBC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260317_-_KBC_-_Bao_cao_tai_chinh_kiem_toan_2025_-_Hop_nhat_1773741904.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LHG-4779df",
+   "title": "Báo cáo tài chính quý 3 năm 2026 (LHG, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/LHG_202610202020LHG2020BCTC20Quy20III202620kem20giai20trinh2020ky20so_21102026101729.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LHG-98259b",
+   "title": "Báo cáo tài chính quý 2 năm 2026 (LHG, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/LHG_202607182020LHG2020CBTT20BCTC20Quy20II20262020ky20so_21072026161739.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LHG-e74f3c",
+   "title": "Báo cáo tài chính năm 2025 (đã kiểm toán) (LHG, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/LHG_Baocaotaichinh_2025_Kiemtoan_21042026101112.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "NTC-1b3b5f",
+   "title": "Báo cáo tài chính quý 2 năm 2026 (đã soát xét) (NTC, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NTC_202608122020NTC2020Bao20cao20tai20chinh20giua20nien20do20nam202026_12082026155814.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "NTC-358ecb",
+   "title": "Báo cáo tài chính quý 3 năm 2026 (NTC, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/NTC_202610192020NTC2020Bao20cao20tai20chinh20Q32026_20102026100456.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "NTC-dc4bc3",
+   "title": "Báo cáo tài chính năm 2025 (đã kiểm toán) (NTC, riêng)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260313_-_NTC_-_Bao_cao_tai_chinh_kiem_toan_-_2025_1773404359.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SIP-17f847",
+   "title": "Báo cáo tài chính hợp nhất quý 3 năm 2026 (SIP, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SIP_202610302020SIP2020Bao20cao20tai20chinh20hop20nhat20Q3202026_05112026154715.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SIP-de25e9",
+   "title": "Báo cáo tài chính hợp nhất năm 2024 (đã kiểm toán) (SIP, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SIP_Baocaotaichinh_2024_Kiemtoan_Hopnhat_16042025211434.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SIP-99e379",
+   "title": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán) (SIP, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_SIP_-_Bao_cao_tai_chinh_hop_nhat_nam_2025_kiem_toan_va_giai_trinh_1774947427.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZC-ec191d",
+   "title": "Báo cáo tài chính hợp nhất quý 3 năm 2026 (SZC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SZC_202610202020SZC2020BCTC20hop20nhat20va20giai20trinh20bien20dong20LNST20Quy2032026_22102026145423.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZC-246241",
+   "title": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán) (SZC, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260318_-_SZC_-_BCTC_Hop_nhat_2025_da_kiem_toan_1773889740.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TIP-c451df",
+   "title": "Báo cáo tài chính hợp nhất quý 3 năm 2026 (TIP, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/TIP_202610232020TIP2020BCTC20HOP20NHAT20QUY20320NAM202026_24102026091941.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TIP-d49098",
+   "title": "Báo cáo tài chính hợp nhất năm 2025 (đã kiểm toán) (TIP, hợp nhất)",
+   "publisher": "CafeF/Vietstock/IR công ty",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260309_-_TIP_-_BCTC_HOP_NHAT_KIEM_TOAN_2025_1773042915.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC-q3-2026",
+   "title": "BCTC hợp nhất quý 3/2026 (VGC)",
+   "publisher": "VGC (qua Cơ sở dữ liệu thông tin của Wi)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Adbd5gHXsgMegjsqX--hXg0Y",
+   "published": "2026-10-23",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC-q2-2026",
+   "title": "BCTC hợp nhất quý 2/2026 (VGC)",
+   "publisher": "VGC (qua Cơ sở dữ liệu thông tin của Wi)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AbaqJ9Y5HaSsGkYWVfOUfA",
+   "published": "2026-07-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC-q1-2026",
+   "title": "BCTC hợp nhất quý 1/2026 (VGC)",
+   "publisher": "VGC (qua Cơ sở dữ liệu thông tin của Wi)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Ac2YNPYNHMMwefttiTxc2Q",
+   "published": "2026-04-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC-q3-2025",
+   "title": "BCTC hợp nhất quý 3/2025 (VGC) - báo cáo bộ phận",
+   "publisher": "VGC (qua Cơ sở dữ liệu thông tin của Wi)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Ab_c4wG4rAMoARcM5LYgqBJt",
+   "published": "2025-10-15",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDC-2023-405TCT",
+   "title": "Công văn 405/TCT-QHCD 19/04/2024 (IDC) giải trình",
+   "publisher": "IDC",
+   "doc_type": "CBTT",
+   "url": "(xem data/raw/kcn/bctc-notes-2023Q4-2026Q3.csv, dòng IDC 2023 item \"Doanh thu hạch toán một lần của khu công nghiệp\")",
+   "published": "2024-04-19",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM_AR25",
+   "title": "Becamex – Báo cáo thường niên 2025",
+   "publisher": "Becamex (BCM)",
+   "doc_type": "BCTN",
+   "url": "https://becamex.com.vn/wp-content/uploads/2026/04/BAO-CAO-THUONG-NIEN-NAM-2025.pdf",
+   "published": "2026-04-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM_AR25_P24",
+   "title": "Becamex BCTN 2025 – danh sách công ty con, liên kết (tr.24)",
+   "publisher": "Becamex (BCM)",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/Af-HCcArGPlsAhEK5FX0Zg",
+   "published": "2026-04-22",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SIP_AR25",
+   "title": "Sài Gòn VRG – Báo cáo thường niên 2025",
+   "publisher": "Sài Gòn VRG (SIP)",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/SIP_Baocaothuongnien_2025.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LHG_AR25",
+   "title": "Long Hậu – Báo cáo thường niên 2025",
+   "publisher": "Long Hậu (LHG)",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/LHG_Baocaothuongnien_2025.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "NTC_AR25",
+   "title": "Nam Tân Uyên – Báo cáo thường niên 2025 (bản quét OCR)",
+   "publisher": "Nam Tân Uyên (NTC)",
+   "doc_type": "BCTN",
+   "url": "https://cafef1.mediacdn.vn/download/010426/ntc-bao-cao-thuong-nien-nam-2025-0.pdf",
+   "published": "2026-04-01",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZC_AR25",
+   "title": "Sonadezi Châu Đức – BCTN 2025 (tr.34)",
+   "publisher": "Sonadezi Châu Đức (SZC)",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AfPwDZYsIoYU87I-oRyrlw",
+   "published": "2026-04-08",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "D2D_AR25",
+   "title": "D2D – BCTN 2025 (tr.25, KCN Nhơn Trạch 2)",
+   "publisher": "D2D",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AfuWDOwtGRYk9qNIVQqM-Q",
+   "published": "2026-03-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "D2D_AR25_P44",
+   "title": "D2D – BCTN 2025 (tr.44, kết quả SXKD)",
+   "publisher": "D2D",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AaqXDOwtLCBMf6bcrL7axQ",
+   "published": "2026-03-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "D2D_LANDBANK",
+   "title": "D2D – BCTN 2025 (kế thừa data/kcn-market.json)",
+   "publisher": "D2D",
+   "doc_type": "BCTN",
+   "url": "https://financialfilings.com/filings/cong-ty-co-phan-phat-trien-o-thi-cong-nghiep-so-2/annual-report/2026/45008364/",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TIP_AR25",
+   "title": "Tín Nghĩa – BCTN 2025 (tr.84, 88)",
+   "publisher": "Tín Nghĩa (TIP)",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AYajCpguVI-ThWZEPE4G_A",
+   "published": "2026-03-13",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TIP_AR25_P82",
+   "title": "Tín Nghĩa – BCTN 2025 (tr.82, hợp tác KCN Phước An)",
+   "publisher": "Tín Nghĩa (TIP)",
+   "doc_type": "BCTN",
+   "url": "https://mcp.widata.vn/nguon/AYCjCpguUuM2XZnRx6Abrw",
+   "published": "2026-03-13",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "HSC_IP_1226",
+   "title": "HSC, Sector Brief - Real Estate Development (IPs), 01/12/2026, tr.11",
+   "publisher": "HSC",
+   "doc_type": "broker",
+   "url": "https://www.hsc.com.vn/",
+   "published": "2026-12-01",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LEASE_HISTORY",
+   "title": "Kế thừa data/kcn/lease-history.json (số công bố 2023-2025, chưa có quote)",
+   "publisher": "FinSuccess (nội bộ)",
+   "doc_type": "news",
+   "url": null,
+   "published": "2026-11-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PROJECT_STATUS",
+   "title": "Kế thừa data/kcn/project-status.json (Cây Trường)",
+   "publisher": "Tạp chí Công Thương",
+   "doc_type": "news",
+   "url": "https://tapchicongthuong.vn/binh-duong--dong-tho-2-khu-cong-nghiep-theo-mo-hinh-sinh-thai--thong-minh-140556.htm",
+   "published": "2025-05-17",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "OSM_NOMINATIM",
+   "title": "OpenStreetMap Nominatim – tra cứu tọa độ KCN",
+   "publisher": "OpenStreetMap",
+   "doc_type": "osm",
+   "url": "https://nominatim.openstreetmap.org/",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "KBC_BCTN2025",
+   "title": "Kinh Bắc City (KBC), Báo cáo thường niên 2025 (bản tiếng Anh)",
+   "publisher": "KBC",
+   "doc_type": "BCTN",
+   "url": "https://kinhbaccity.vn/Pic/files/20260407-kbc-bao-cao-thuong-nien-2025-eng.pdf",
+   "published": "2026-04-07",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "KBC_BCTC_Q32026",
+   "title": "KBC, BCTC hợp nhất quý 3/2026 (Cơ sở dữ liệu thông tin của Wi, tr.56)",
+   "publisher": "KBC",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AZawct7gATjlfmiSY1z2ui4",
+   "published": "2026-10-12",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "KBC_CBTT_20260730",
+   "title": "KBC, CBTT về hoạt động đầu tư, kinh doanh nổi bật (30/07/2026)",
+   "publisher": "KBC",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AZXGkQLHhQQBf3Bys4i2FMsy",
+   "published": "2026-07-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDC_BCTN2025",
+   "title": "Tổng Công ty IDICO (IDC), Báo cáo thường niên 2025",
+   "publisher": "IDC",
+   "doc_type": "BCTN",
+   "url": "https://admin.idico.com.vn/uploads/VI_Annual_Report_2025_942f6f68b7.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC_BCTN2025",
+   "title": "Tổng Công ty Viglacera (VGC), Báo cáo thường niên 2025",
+   "publisher": "VGC",
+   "doc_type": "BCTN",
+   "url": "https://viglacera.com.vn/storage/documents/quan-he-co-dong/bao-cao-thuong-nien/2026/bctn-2025-tv.pdf",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC_BCTC_Q32026",
+   "title": "Viglacera (VGC), BCTC hợp nhất quý 3/2026, thuyết minh cấu trúc doanh nghiệp (tr.14)",
+   "publisher": "VGC",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AZHd5gHXsgMOCFRov3rBsj9u",
+   "published": "2026-10-23",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "VGC_IP_WEB",
+   "title": "ViglaceraIP, trang dự án khu công nghiệp (viglaceraip.com, đọc 09/12/2026)",
+   "publisher": "VGC",
+   "doc_type": "IR",
+   "url": "https://viglaceraip.com/vi/",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_TD3",
+   "title": "Lễ động thổ; chủ trương đầu tư: Quyết định 86/QĐ-TTg ngày 14/01/2025 (Công ty CP KCN Sài Gòn – Hải Phòng)",
+   "publisher": "Công ty CP KCN Sài Gòn – Hải Phòng",
+   "doc_type": "news",
+   "url": "https://cafeland.vn/tin-tuc/khoi-cong-khu-cong-nghiep-hon-8000-ty-dong-tai-hai-phong-138173.html",
+   "published": "2025-05-11",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_LG",
+   "title": "Cuộc họp UBND tỉnh Tây Ninh tháo gỡ vướng mắc bồi thường, GPMB; chủ trương đầu tư: Quyết định 490/QĐ-TTg ngày 19/04/2022 (UBND tỉnh Tây Ninh)",
+   "publisher": "UBND tỉnh Tây Ninh",
+   "doc_type": "news",
+   "url": "https://cafeland.vn/tin-tuc/go-vuong-boi-thuong-giai-phong-mat-bang-khu-cong-nghiep-466ha-giap-ranh-tphcm-143249.html",
+   "published": null,
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_KT2",
+   "title": "Tin cổng TTĐT TP Hải Phòng về tiến độ thu hồi đất; chủ trương đầu tư: Quyết định 211/QĐ-TTg ngày 22/01/2025 (UBND TP Hải Phòng (cổng TTĐT))",
+   "publisher": "UBND TP Hải Phòng (cổng TTĐT)",
+   "doc_type": "news",
+   "url": "https://en.haiphong.gov.vn/news/ready-to-commence-construction-of-kim-thanh-2-industrial-park-project-910153",
+   "published": "2026-05-25",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_QVMR2",
+   "title": "Hội nghị UBND tỉnh Bắc Ninh kiểm điểm tiến độ GPMB; chủ trương đầu tư: Quyết định 333/QĐ-UBND ngày 28/04/2025 (UBND tỉnh Bắc Ninh)",
+   "publisher": "UBND tỉnh Bắc Ninh",
+   "doc_type": "news",
+   "url": "https://baophapluat.vn/bac-ninh-thao-go-vuong-mac-thuc-day-tien-do-du-an-ha-tang-kcn-que-vo-mo-rong-2.html",
+   "published": "2025-11-19",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_PB",
+   "title": "Lễ khởi công; chủ trương đầu tư: Quyết định 2516/QĐ-UBND ngày 30/06/2025 (UBND tỉnh Thái Nguyên)",
+   "publisher": "UBND tỉnh Thái Nguyên",
+   "doc_type": "news",
+   "url": "https://tapchicongthuong.vn/thai-nguyen--khoi-cong-khu-cong-nghiep-phu-binh-co-quy-mo-675-ha-362323.htm",
+   "published": "2025-12-19",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_TP1",
+   "title": "Lễ động thổ thi công hạ tầng kỹ thuật; chủ trương đầu tư: Quyết định 471/QĐ-TTg ngày 31/05/2024 (Công ty CP IDICO Tiền Giang)",
+   "publisher": "Công ty CP IDICO Tiền Giang",
+   "doc_type": "news",
+   "url": "https://www.vietnamplus.vn/dong-tho-khu-cong-nghiep-tan-phuoc-1-von-dau-tu-gan-5940-ty-dong-post1136701.amp",
+   "published": "2026-09-17",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_MXB1MR",
+   "title": "Quyết định chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư số 996/QĐ-TTg (Thủ tướng Chính phủ)",
+   "publisher": "Thủ tướng Chính phủ",
+   "doc_type": "news",
+   "url": "https://vir.com.vn/idicos-12th-industrial-park-granted-investment-approval-114579.html",
+   "published": "2024-09-17",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_VQ",
+   "title": "Lễ khởi công (cùng KCN Tiên Lãng 1, Sân bay Tiên Lãng khu B); chủ trương đầu tư: Quyết định 29/QĐ-TTg ngày 05/01/2025 (UBND TP Hải Phòng)",
+   "publisher": "UBND TP Hải Phòng",
+   "doc_type": "news",
+   "url": "https://nhandan.vn/hai-phong-khoi-cong-3-khu-cong-nghiep-chao-mung-dai-hoi-lan-thu-xiv-cua-dang-post937123.html",
+   "published": "2026-01-15",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PS_PL",
+   "title": "Quyết định chấp thuận chủ trương đầu tư đồng thời chấp thuận nhà đầu tư số 252/QĐ-UBND (UBND tỉnh Ninh Bình)",
+   "publisher": "UBND tỉnh Ninh Bình",
+   "doc_type": "news",
+   "url": "https://stockbiz.vn/tin-tuc/idc-idico-ninh-binh-lap-ke-hoach-boi-thuong-giai-phong-mat-bang-cho-khu-cong-nghiep-hon-400-ha/32149856",
+   "published": "2025-03-31",
+   "accessed": "2026-12-09"
+  }
+ ]
+}

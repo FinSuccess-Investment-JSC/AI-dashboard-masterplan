@@ -1,0 +1,19 @@
+{
+ "built": "2026-12-09T13:27:06Z",
+ "issues": [
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích nguyên văn",
+   "project_id": "chau-duc-d2d",
+   "period": "FY2025"
+  },
+  {
+   "level": "warn",
+   "code": "W_QUOTE",
+   "msg": "số actual chưa có đoạn trích nguyên văn",
+   "project_id": "tin-nghia",
+   "period": "FY2025"
+  }
+ ]
+}

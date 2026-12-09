@@ -87,6 +87,8 @@ python scripts/fetch_power_cycle_market.py || true
 python scripts/build_power_cycle.py || echo "::warning::build_power_cycle lỗi; giữ data/power-cycle cũ"
 python scripts/run_power_cycle_research.py || echo "::warning::run_power_cycle_research lỗi; giữ data/power-cycle-research cũ"
 python scripts/fetch_kcn_financials.py && python scripts/build_kcn_financials.py || true
+# BĐS KCN › 05 Doanh nghiệp & Quỹ đất (Company Explorer): BCTC quý + P/E, P/B, cổ tức 21 mã, rồi ghép với bảng dự án nhập tay
+python scripts/fetch_kcn_explorer_fin.py && python scripts/build_kcn_explorer_fin.py && python scripts/build_kcn_explorer.py || true
 python scripts/fetch_xd_financials.py && python scripts/build_xd_financials.py || true
 python scripts/fetch_telecom_financials.py && python scripts/build_telecom_financials.py || true
 python scripts/fetch_oil_financials.py && python scripts/build_oil_financials.py || true
