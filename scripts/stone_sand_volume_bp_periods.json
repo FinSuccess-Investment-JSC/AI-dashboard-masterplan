@@ -1,0 +1,592 @@
+{
+ "2017_12_phobienthongtin_nam2019_thang3_san-pham.pdf": {
+  "year": 2019,
+  "month": 3,
+  "c1": "198.150",
+  "c2": "201.950",
+  "c3": "599.280",
+  "c1_label": "Thực hiện tháng 2 năm 2019",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính quý I năm 2019"
+ },
+ "2017_12_phobienthongtin_nam2019_thang4_spcn.pdf": {
+  "year": 2019,
+  "month": 4,
+  "c1": "156.760",
+  "c2": "161.775",
+  "c3": "715.865",
+  "c1_label": "Thực hiện tháng 03 năm 2019",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2017_12_phobienthongtin_nam2019_thang11_spcn.pdf": {
+  "year": 2019,
+  "month": 11,
+  "c1": "252,542",
+  "c2": "256,469",
+  "c3": "3,258,485",
+  "c1_label": "Thực hiện tháng 10 năm 2019",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2017_12_phobienthongtin_nam2019_thang12_san-pham-cong-nghiep.pdf": {
+  "year": 2019,
+  "month": 12,
+  "c1": "330,259",
+  "c2": "337,703",
+  "c3": "3,669,978",
+  "c1_label": "Thực hiện tháng 11 năm 2019",
+  "c1_kind": "prev_month",
+  "c3_label": "Năm 2019"
+ },
+ "2018_04_phobienthongtin_thang1_sanphamcn.pdf": {
+  "year": 2018,
+  "month": 1,
+  "c1": "4.468.506",
+  "c2": "195.541",
+  "c3": "195.541",
+  "c1_label": "Thực hiện 12 tháng năm 2017",
+  "c1_kind": "ytd_prev",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2018_04_phobienthongtin_thang10_spcn.pdf": {
+  "year": 2018,
+  "month": 10,
+  "c1": "3,351,358",
+  "c2": "386,602",
+  "c3": "3,737,960",
+  "c1_label": "Thực hiện 9 tháng năm 2018",
+  "c1_kind": "ytd_prev",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2018_04_phobienthongtin_thang11_spcn.pdf": {
+  "year": 2018,
+  "month": 11,
+  "c1": "3,740,202",
+  "c2": "390,901",
+  "c3": "4,131,103",
+  "c1_label": "Thực hiện 10 tháng năm 2018",
+  "c1_kind": "ytd_prev",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2018_04_phobienthongtin_thang12_spcn.pdf": {
+  "year": 2018,
+  "month": 12,
+  "c1": "390,895",
+  "c2": "398,922",
+  "c3": "4,530,019",
+  "c1_label": "Thực hiện tháng 11 năm 2018",
+  "c1_kind": "prev_month",
+  "c3_label": "Năm 2018"
+ },
+ "2020_01_phobienthongtin_san-pham-cn.pdf": {
+  "year": 2020,
+  "month": 1,
+  "c1": "338,745",
+  "c2": "261,159",
+  "c3": "261,159",
+  "c1_label": "Thực hiện 12 tháng năm 2019",
+  "c1_kind": "ambiguous",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2020_02_phobienthongtin_san-pham-cn.pdf": {
+  "year": 2020,
+  "month": 2,
+  "c1": "187.685",
+  "c2": "187.778",
+  "c3": "375.463",
+  "c1_label": "Thực hiện 01 tháng năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2020_03_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2020,
+  "month": 3,
+  "c1": "187.778",
+  "c2": "247.992",
+  "c3": "631.830",
+  "c1_label": "Thực hiện tháng 2 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính quý I năm 2020"
+ },
+ "2020_04_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2020,
+  "month": 4,
+  "c1": "255,613",
+  "c2": "184,894",
+  "c3": "824,344",
+  "c1_label": "Thực hiện 03 tháng năm 2020",
+  "c1_kind": "ambiguous",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2020_05_phobienthongtin_san-pham-cn.pdf": {
+  "year": 2020,
+  "month": 5,
+  "c1": "231,079",
+  "c2": "262,238",
+  "c3": "1,132,768",
+  "c1_label": "Thực hiện tháng 4 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn 5 tháng năm 2020"
+ },
+ "2020_08_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2020,
+  "month": 8,
+  "c1": "205.170",
+  "c2": "210.754",
+  "c3": "1.618.813",
+  "c1_label": "Thực hiện tháng 7 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 8 năm 2020"
+ },
+ "2020_09_pbtt_san-pham-cong-nghiep.pdf": {
+  "year": 2020,
+  "month": 9,
+  "c1": "211.774",
+  "c2": "210.127",
+  "c3": "1.829.960",
+  "c1_label": "Thực hiện tháng 8 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn 9 tháng năm 2020"
+ },
+ "2020_10_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2020,
+  "month": 10,
+  "c1": "218,839",
+  "c2": "196,199",
+  "c3": "2,034,871",
+  "c1_label": "Thực hiện tháng 9 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 10 năm 2020"
+ },
+ "2020_12_phobienthongtin_san-pham-cn.pdf": {
+  "year": 2020,
+  "month": 11,
+  "c1": "217.011",
+  "c2": "229.385",
+  "c3": "2.285.068",
+  "c1_label": "Thực hiện tháng 10 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 11 năm 2020"
+ },
+ "2020_12_phobientt_san-pham-cong-nghiep.pdf": {
+  "year": 2020,
+  "month": 12,
+  "c1": "230.325",
+  "c2": "231.380",
+  "c3": "2.517.389",
+  "c1_label": "Thực hiện tháng 11 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Năm 2020"
+ },
+ "2021_01_phobien_san-pham-cong-nghiep.pdf": {
+  "year": 2021,
+  "month": 1,
+  "c1": "191.459",
+  "c2": "178.566",
+  "c3": "178.566",
+  "c1_label": "Thực hiện tháng 12 năm 2020",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2021_02_pbthongtintk_san-pham-cn.pdf": {
+  "year": 2021,
+  "month": 2,
+  "c1": "178.799",
+  "c2": "176.668",
+  "c3": "355.466",
+  "c1_label": "Thực hiện tháng 01 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 02 năm 2021"
+ },
+ "2021_03_pbthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2021,
+  "month": 3,
+  "c1": "173.392",
+  "c2": "175.011",
+  "c3": "527.203",
+  "c1_label": "Thực hiện tháng 02 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính quý I năm 2021"
+ },
+ "2021_05_san-pham-cn.pdf": {
+  "year": 2021,
+  "month": 5,
+  "c1": "188.487",
+  "c2": "194.142",
+  "c3": "913.629",
+  "c1_label": "Thực hiện tháng 4 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu đến cuối tháng 5 năm 2021"
+ },
+ "2021_06_hopbao_san-pham-cong-nghiep.pdf": {
+  "year": 2021,
+  "month": 6,
+  "c1": "194.642",
+  "c2": "200.683",
+  "c3": "1.114.811",
+  "c1_label": "Thực hiện tháng 5 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính 6 tháng năm 2021"
+ },
+ "2021_07_pbthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2021,
+  "month": 7,
+  "c1": "200.247,07",
+  "c2": "187.033,74",
+  "c3": "1.301.408,87",
+  "c1_label": "Thực hiện tháng 6 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 7 năm 2021"
+ },
+ "2021_08_ngtk_phobienthongtin_sanphamcongnghiep.pdf": {
+  "year": 2021,
+  "month": 8,
+  "c1": "166.659,16",
+  "c2": "168.423,42",
+  "c3": "1.449.457,71",
+  "c1_label": "Thực hiện tháng 7 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 8 năm 2021"
+ },
+ "2021_10_phobientt_sanphamcongnghiep.pdf": {
+  "year": 2021,
+  "month": 10,
+  "c1": "155.861,45",
+  "c2": "158.950,76",
+  "c3": "1.677.223,87",
+  "c1_label": "Thực hiện tháng 9 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 10 năm 2021"
+ },
+ "2021_11_phobientt_sanphamcongnghiep.pdf": {
+  "year": 2021,
+  "month": 11,
+  "c1": "205.495,18",
+  "c2": "236.639,56",
+  "c3": "1.960.407,84",
+  "c1_label": "Thực hiện tháng 10 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 11 năm 2021"
+ },
+ "2021_12_phobientt_san-pham-cong-nghiep.pdf": {
+  "year": 2021,
+  "month": 12,
+  "c1": "234.722,69",
+  "c2": "237.021,07",
+  "c3": "2.195.512,04",
+  "c1_label": "Thực hiện tháng 11 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cả năm 2021"
+ },
+ "2022_01_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 1,
+  "c1": "213.373",
+  "c2": "207.679",
+  "c3": "207.679",
+  "c1_label": "Thực hiện tháng 12 năm 2021",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2022_02_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 2,
+  "c1": "145.499",
+  "c2": "142.201",
+  "c3": "287.700",
+  "c1_label": "Thực hiện tháng 01 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 02 năm 2022"
+ },
+ "2022_03_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 3,
+  "c1": "138.174",
+  "c2": "132.319",
+  "c3": "445.992",
+  "c1_label": "Thực hiện tháng 2 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính quý I năm 2022"
+ },
+ "2022_04_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 4,
+  "c1": "165.509,04",
+  "c2": "161.277,05",
+  "c3": "610.459,52",
+  "c1_label": "Thực hiện tháng 03 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 04 năm 2022"
+ },
+ "2022_05_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 5,
+  "c1": "175.593,98",
+  "c2": "170.293,76",
+  "c3": "795.070,20",
+  "c1_label": "Thực hiện tháng 4 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 5 năm 2022"
+ },
+ "2022_06_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 6,
+  "c1": "181.354",
+  "c2": "184.404",
+  "c3": "990.534",
+  "c1_label": "Thực hiện tháng 5 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính 6 tháng năm 2022"
+ },
+ "2022_07_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 7,
+  "c1": "138.358,44",
+  "c2": "151.146,53",
+  "c3": "1.095.635,28",
+  "c1_label": "Thực hiện tháng 6 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 7 năm 2022"
+ },
+ "2022_09_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 9,
+  "c1": "157.571,74",
+  "c2": "167.254,69",
+  "c3": "1.408.542,73",
+  "c1_label": "Thực hiện tháng 8 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn 9 tháng năm 2022"
+ },
+ "2022_10_phobientttk_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 10,
+  "c1": "141.650,61",
+  "c2": "205.992,08",
+  "c3": "1.588.930,73",
+  "c1_label": "Thực hiện tháng 9 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối tháng 10 năm 2022"
+ },
+ "2023_04_san-pham-cong-nghiep.pdf": {
+  "year": 2022,
+  "month": 12,
+  "c1": "186.531,26",
+  "c2": "193.351,95",
+  "c3": "1.964.488,90",
+  "c1_label": "Thực hiện tháng 11 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Năm 2022"
+ },
+ "2023_01_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 1,
+  "c1": "214.322,06",
+  "c2": "145.328,01",
+  "c3": "145.328,01",
+  "c1_label": "Thực hiện tháng 12 năm 2022",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_02_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 2,
+  "c1": "151.499,19",
+  "c2": "130.923,62",
+  "c3": "282.422,81",
+  "c1_label": "Thực hiện tháng 01 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_03_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 3,
+  "c1": "139.391,32",
+  "c2": "154.447,07",
+  "c3": "445.337,57",
+  "c1_label": "Thực hiện tháng 02 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính tháng quý I năm 2023"
+ },
+ "2023_04_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 4,
+  "c1": "167.012,76",
+  "c2": "167.247,25",
+  "c3": "625.150,51",
+  "c1_label": "Thực hiện tháng 3 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_05_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 5,
+  "c1": "185.442,56",
+  "c2": "198.049,19",
+  "c3": "841.395,01",
+  "c1_label": "Thực hiện tháng 4 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_06_pbtt_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 6,
+  "c1": "163.608,93",
+  "c2": "177.575,98",
+  "c3": "984.530,73",
+  "c1_label": "Thực hiện tháng 5 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_09_pbtttk_thang7_sanphamcongnghiep.pdf": {
+  "year": 2023,
+  "month": 7,
+  "c1": "171.871,91",
+  "c2": "172.831,83",
+  "c3": "1.151.658,49",
+  "c1_label": "Thực hiện tháng 6 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_09_pbtttk_thang8_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 8,
+  "c1": "174.491,87",
+  "c2": "177.038,14",
+  "c3": "1.330.356,67",
+  "c1_label": "Thực hiện tháng 7 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_09_pbtttk_thang9_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 9,
+  "c1": "168.237,32",
+  "c2": "169.759,64",
+  "c3": "1.491.315,49",
+  "c1_label": "Thực hiện tháng 8 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_10_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 10,
+  "c1": "170.504,61",
+  "c2": "190.232,48",
+  "c3": "1.682.292,95",
+  "c1_label": "Thực hiện tháng 9 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_11_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 11,
+  "c1": "191.698,60",
+  "c2": "192.205,36",
+  "c3": "1.875.964,43",
+  "c1_label": "Thực hiện tháng 10 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2023_12_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2023,
+  "month": 12,
+  "c1": "198.895,77",
+  "c2": "216.426,88",
+  "c3": "2.099.081,73",
+  "c1_label": "Thực hiện tháng 11 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Năm 2023"
+ },
+ "2024_01_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 1,
+  "c1": "219.674,39",
+  "c2": "219.920,04",
+  "c3": "219.920,04",
+  "c1_label": "Thực hiện tháng 12 năm 2023",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_02_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 2,
+  "c1": "212.710,40",
+  "c2": "180.650,40",
+  "c3": "393.360,80",
+  "c1_label": "Thực hiện tháng 01 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_03_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 3,
+  "c1": "156.570,50",
+  "c2": "175.627,47",
+  "c3": "544.908,38",
+  "c1_label": "Thực hiện tháng 2 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Ước tính tháng quý I năm 2024"
+ },
+ "2024_04_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 4,
+  "c1": "174.866,31",
+  "c2": "196.286,79",
+  "c3": "740.434,01",
+  "c1_label": "Thực hiện tháng 3 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_05_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 5,
+  "c1": "195.806,65",
+  "c2": "197.775,62",
+  "c3": "937.729,49",
+  "c1_label": "Thực hiện tháng 4 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_07_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 6,
+  "c1": "190.335,21",
+  "c2": "200.570,89",
+  "c3": "1.130.859,97",
+  "c1_label": "Thực hiện tháng 5 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_07_pbthongtin_san-pham-cn.pdf": {
+  "year": 2024,
+  "month": 7,
+  "c1": "199.830",
+  "c2": "203.223",
+  "c3": "1.333.342",
+  "c1_label": "Thực hiện tháng 6 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_08_phobienthongtin_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 8,
+  "c1": "198.250,18",
+  "c2": "199.794,84",
+  "c3": "1.528.164,30",
+  "c1_label": "Thực hiện tháng 7 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Cộng dồn từ đầu năm đến cuối kỳ báo cáo"
+ },
+ "2024_12_pbtttk_san-pham-cong-nghiep.pdf": {
+  "year": 2024,
+  "month": 12,
+  "c1": "231.156,95",
+  "c2": "237.631,49",
+  "c3": "2.410.528,08",
+  "c1_label": "Thực hiện tháng 11 năm 2024",
+  "c1_kind": "prev_month",
+  "c3_label": "Năm 2024"
+ }
+}
