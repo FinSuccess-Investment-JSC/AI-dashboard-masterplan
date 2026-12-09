@@ -24,6 +24,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a):
         pass
 
+    def do_HEAD(self):
+        # Pages probe files with HEAD (e.g. Duoc pharma-tender price index); serve headers like a static host.
+        self._head_only = True
+        self.do_GET()
+
     def do_GET(self):
         p = unquote(urlparse(self.path).path)
         if not p.startswith(PREFIX):
@@ -39,6 +44,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.send_header("Content-Type", MIME.get(f.suffix.lower(), "application/octet-stream"))
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
+        if getattr(self, "_head_only", False):
+            return
         try:
             self.wfile.write(data)
         except Exception:
@@ -224,7 +231,9 @@ def test_route(factory, base, route, folder, version, args, budget):
         if r.status >= 400:
             (rec["http_errors"] if r.url.startswith(base) else rec["external_failures"]).append({"url": r.url, "status": r.status})
     page.on("response", on_resp)
-    page.on("requestfailed", lambda r: (rec["failed_requests"] if r.url.startswith(base) else rec["external_failures"]).append({"url": r.url, "status": r.failure or "failed"}))
+    # Chromium reports ERR_ABORTED for a HEAD probe after its 200 response (no body): not a page failure.
+    page.on("requestfailed", lambda r: None if (r.method == "HEAD" and "ERR_ABORTED" in (r.failure or "")) else
+            (rec["failed_requests"] if r.url.startswith(base) else rec["external_failures"]).append({"url": r.url, "status": r.failure or "failed"}))
     page.add_init_script(INIT_JS)
     try:
         t0 = time.perf_counter()
@@ -335,7 +344,20 @@ def main():
     ap.add_argument("--routes", default="", help="comma-separated route keys")
     ap.add_argument("--no-screenshots", action="store_true")
     ap.add_argument("--timeout", type=int, default=240, help="per-route time budget in seconds")
+    ap.add_argument("--save-results", help="shard mode: write raw results JSON here instead of the reports")
+    ap.add_argument("--merge", help="comma-separated raw results JSON files from shards: merge and write the reports")
     args = ap.parse_args()
+    if args.merge:
+        version = json.loads((ROOT / "data/site-release.json").read_text(encoding="utf-8"))["version"]
+        order = list(json.loads((ROOT / "data/site-release.json").read_text(encoding="utf-8"))["routes"])
+        merged = []
+        for f in args.merge.split(","):
+            merged += json.loads(Path(f).read_text(encoding="utf-8"))
+        merged.sort(key=lambda r: order.index(r["route"]) if r["route"] in order else 999)
+        OUT.mkdir(parents=True, exist_ok=True)
+        write_outputs(merged, version)
+        print(f"merged {len(merged)} routes from {len(args.merge.split(','))} shards")
+        return
     try:
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
@@ -382,6 +404,9 @@ def main():
         except Exception:
             pass
     srv.shutdown()
+    if args.save_results:
+        Path(args.save_results).write_text(json.dumps(results, ensure_ascii=False, default=str), encoding="utf-8")
+        return
     write_outputs(results, version)
 
 

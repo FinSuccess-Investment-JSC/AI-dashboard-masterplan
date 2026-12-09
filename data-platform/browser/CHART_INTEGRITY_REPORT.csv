@@ -1,246 +1,4 @@
 ﻿route,tab_path,block_id,has_block_id,title,class,canvases,chart_instances,datasets,points,nonfinite_values,blank_canvases,svg,table,token,token_context,width,height
-home,Tổng quan ngành,dien-ov-map,True,,svg_ok,0,0,0,0,0,0,1,0,,,1114,814
-home,Tổng quan ngành,dien-ov-tech,True,Nhiệt điện than,chart_ok,2,2,5,82,0,0,0,0,,,1114,813
-home,Tổng quan ngành,dien-ov-genmix,True,Công suất đặt cuối 2025,non_chart,0,0,0,0,0,0,0,0,,,1114,321
-home,Tổng quan ngành,dien-ov-plantmap,True,440,svg_ok,0,0,0,0,0,0,3,0,,,1114,1374
-home,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,dien-ov-map,True,,svg_ok,0,0,0,0,0,0,1,0,,,1114,814
-home,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,dien-ov-tech,True,Nhiệt điện than,chart_ok,2,2,5,82,0,0,0,0,,,1114,813
-home,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,dien-ov-genmix,True,Công suất đặt cuối 2025,non_chart,0,0,0,0,0,0,0,0,,,1114,321
-home,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,dien-ov-plantmap,True,440,svg_ok,0,0,0,0,0,0,3,0,,,1114,1374
-home,"Tổng quan ngành > 01Triển vọngNguồn mới, sự kiện sắp tới",dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,"Tổng quan ngành > 01Triển vọngNguồn mới, sự kiện sắp tới",dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Tổng quan ngành > Than,dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,Tổng quan ngành > Than,dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Tổng quan ngành > Khí nội,dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,Tổng quan ngành > Khí nội,dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Tổng quan ngành > LNG,dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,Tổng quan ngành > LNG,dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Tổng quan ngành > Thủy điện,dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,Tổng quan ngành > Thủy điện,dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Tổng quan ngành > Gió,dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,Tổng quan ngành > Gió,dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Tổng quan ngành > Mặt trời,dien-ov-plan8,True,"560,4 – 624,6 tỷ kWh",non_chart,0,0,0,0,0,0,0,0,,,1114,698
-home,Tổng quan ngành > Mặt trời,dien-ov-timeline,True,Đã ban hành 12 tháng gần nhất · 11 văn bản,non_chart,0,0,0,0,0,0,0,0,,,1114,1507
-home,Bức tranh ngành,dien-mix-today,True,Cơ cấu nguồn ngày 02/12/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,160
-home,Bức tranh ngành,dien-08,True,Sản lượng toàn hệ thống — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành,dien-output-heatmap,True,Diễn biến tăng trưởng sản lượng điện theo tháng,chart_ok,1,1,3,30,0,0,0,0,,,550,529
-home,Bức tranh ngành,dien-06,True,Sản lượng điện toàn hệ thống (triệu kWh)ⓘ,chart_ok,1,1,2,240,0,0,0,0,,,550,529
-home,Bức tranh ngành,dien-pp-peak,True,"Tăng trưởng Pmax so với điện năng, so cùng kỳ (%)",chart_ok,1,1,2,46,0,0,0,1,,,1114,514
-home,Bức tranh ngành,dien-pp-lf,True,Hệ số phụ tải tháng (%),chart_ok,1,1,1,35,0,0,0,1,,,550,523
-home,Bức tranh ngành,dien-09,True,Công suất cực đại (Pmax)ⓘ,chart_ok,1,1,1,24,0,0,0,0,,,550,523
-home,Bức tranh ngành,dien-pp-mix,True,"Cơ cấu sản lượng theo nguồn, theo tháng",chart_ok,1,1,6,258,0,0,0,1,,,1114,555
-home,Bức tranh ngành,dien-pp-subst,True,"Thay đổi sản lượng so cùng kỳ theo nguồn, từng tháng",chart_ok,1,1,6,144,0,0,0,1,,,1114,514
-home,Bức tranh ngành,dien-07-imports,True,Sản lượng điện nhập khẩu — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành,dien-15,True,"Giá thị trường điện: FMP theo tháng, CAN (đ/kWh)ⓘ",chart_ok,1,1,2,80,0,0,0,0,,,535,591
-home,Bức tranh ngành,dien-14,True,"Giá bán lẻ điện bình quân — các lần điều chỉnh (đ/kWh, chưa VAT)ⓘ",chart_ok,1,1,1,6,0,0,0,0,,,535,591
-home,Bức tranh ngành,dien-04,True,ONI — chỉ số El Niño / La Niñaⓘ,chart_ok,1,1,1,202,0,0,0,0,,,1114,463
-home,Bức tranh ngành,dien-oni-gauge,True,El Niño đang ở đâu,non_chart,0,0,0,0,0,0,0,0,,,550,456
-home,Bức tranh ngành,dien-05,True,Niño 3.4 — nhiệt độ mặt biểnⓘ,chart_ok,1,1,1,104,0,0,0,0,,,550,456
-home,Bức tranh ngành,dien-10,True,Công suất nguồn cuối 2025 theo loại (MW)ⓘ,chart_ok,1,1,1,4,0,0,0,0,,,535,441
-home,Bức tranh ngành,dien-24,True,Dự án nguồn điện trong quy hoạch: mới khoảng 5% đã vận hànhⓘ,chart_ok,1,1,1,5,0,0,0,0,,,535,441
-home,Bức tranh ngành > 01Toàn hệ thống,dien-mix-today,True,Cơ cấu nguồn ngày 02/12/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,160
-home,Bức tranh ngành > 01Toàn hệ thống,dien-08,True,Sản lượng toàn hệ thống — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành > 01Toàn hệ thống,dien-output-heatmap,True,Diễn biến tăng trưởng sản lượng điện theo tháng,chart_ok,1,1,3,30,0,0,0,0,,,550,529
-home,Bức tranh ngành > 01Toàn hệ thống,dien-06,True,Sản lượng điện toàn hệ thống (triệu kWh)ⓘ,chart_ok,1,1,2,240,0,0,0,0,,,550,529
-home,Bức tranh ngành > 01Toàn hệ thống,dien-pp-peak,True,"Tăng trưởng Pmax so với điện năng, so cùng kỳ (%)",chart_ok,1,1,2,46,0,0,0,1,,,1114,514
-home,Bức tranh ngành > 01Toàn hệ thống,dien-pp-lf,True,Hệ số phụ tải tháng (%),chart_ok,1,1,1,35,0,0,0,1,,,550,523
-home,Bức tranh ngành > 01Toàn hệ thống,dien-09,True,Công suất cực đại (Pmax)ⓘ,chart_ok,1,1,1,24,0,0,0,0,,,550,523
-home,Bức tranh ngành > 01Toàn hệ thống,dien-pp-mix,True,"Cơ cấu sản lượng theo nguồn, theo tháng",chart_ok,1,1,6,258,0,0,0,1,,,1114,555
-home,Bức tranh ngành > 01Toàn hệ thống,dien-pp-subst,True,"Thay đổi sản lượng so cùng kỳ theo nguồn, từng tháng",chart_ok,1,1,6,144,0,0,0,1,,,1114,514
-home,Bức tranh ngành > 01Toàn hệ thống,dien-07-imports,True,Sản lượng điện nhập khẩu — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành > 01Toàn hệ thống,dien-15,True,"Giá thị trường điện: FMP theo tháng, CAN (đ/kWh)ⓘ",chart_ok,1,1,2,80,0,0,0,0,,,535,591
-home,Bức tranh ngành > 01Toàn hệ thống,dien-14,True,"Giá bán lẻ điện bình quân — các lần điều chỉnh (đ/kWh, chưa VAT)ⓘ",chart_ok,1,1,1,6,0,0,0,0,,,535,591
-home,Bức tranh ngành > 01Toàn hệ thống,dien-04,True,ONI — chỉ số El Niño / La Niñaⓘ,chart_ok,1,1,1,202,0,0,0,0,,,1114,463
-home,Bức tranh ngành > 01Toàn hệ thống,dien-oni-gauge,True,El Niño đang ở đâu,non_chart,0,0,0,0,0,0,0,0,,,550,456
-home,Bức tranh ngành > 01Toàn hệ thống,dien-05,True,Niño 3.4 — nhiệt độ mặt biểnⓘ,chart_ok,1,1,1,104,0,0,0,0,,,550,456
-home,Bức tranh ngành > 01Toàn hệ thống,dien-10,True,Công suất nguồn cuối 2025 theo loại (MW)ⓘ,chart_ok,1,1,1,4,0,0,0,0,,,535,441
-home,Bức tranh ngành > 01Toàn hệ thống,dien-24,True,Dự án nguồn điện trong quy hoạch: mới khoảng 5% đã vận hànhⓘ,chart_ok,1,1,1,5,0,0,0,0,,,535,441
-home,Bức tranh ngành > 02Thủy điện,dien-07,True,Sản lượng thủy điện — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành > 02Thủy điện,dien-hydro-reservoirs,True,Vị trí mực nước trong dải vận hànhⓘ,chart_ok,2,2,8,96,0,0,0,0,,,1114,1096
-home,Bức tranh ngành > 02Thủy điện,dien-hydro-rainfall,True,Lượng mưa lưu vực so với lịch sử cùng kỳ,chart_ok,2,2,8,1854,0,0,0,0,,,1114,2591
-home,Bức tranh ngành > 02Thủy điện,dien-pp-hydro-econ,True,"Thủy điện: sản lượng và giá thị trường điện, so cùng kỳ (%)",chart_ok,1,1,2,47,0,0,0,1,,,1114,514
-home,Bức tranh ngành > 03Nhiệt điện than,dien-07-coal,True,Sản lượng nhiệt điện than — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành > 03Nhiệt điện than,fast-price,True,Than Newcastle — theo dõi giá (USD/tấn)ⓘ,chart_ok,1,1,1,65,0,0,0,1,,,1114,639
-home,Bức tranh ngành > 03Nhiệt điện than,dien-12,True,Giá than nhiệt quốc tế — bình quân tháng (USD/tấn)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,550,628
-home,Bức tranh ngành > 03Nhiệt điện than,dien-pp-fuel,True,Giá nhiên liệu tham chiếu: xu hướng so sánh,chart_ok,1,1,3,108,0,0,0,1,,,550,628
-home,Bức tranh ngành > 03Nhiệt điện than,dien-pp-spread-coal,True,Giá thị trường điện (FMP) so với chi phí nhiên liệu than nhập ước tính (đ/kWh),chart_ok,1,1,2,72,0,0,0,1,,,1114,514
-home,Bức tranh ngành > 04Nhiệt điện khí,dien-07-gas,True,Sản lượng điện khí & dầu — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
-home,Bức tranh ngành > 04Nhiệt điện khí,dien-13,True,Giá khí & LNG quốc tế — bình quân tháng (USD/MMBtu)ⓘ,chart_ok,1,1,3,108,0,0,0,0,,,1114,552
-home,Bức tranh ngành > 04Nhiệt điện khí,dien-pp-spread-gas,True,Giá thị trường điện (FMP) so với chi phí nhiên liệu LNG ước tính (đ/kWh),chart_ok,1,1,2,72,0,0,0,1,,,1114,514
-home,Bức tranh ngành > 04Nhiệt điện khí,dien-pp-pipeline-cod,True,Dự án điện khí LNG theo trạng thái và năm vận hành dự kiến (MW),chart_ok,1,1,4,9,0,0,0,1,,,1114,514
-home,Bức tranh ngành > 04Nhiệt điện khí,gsm-01,True,01 · Khả năng cấp khí nội địa Đông Nam Bộ,chart_ok,1,1,2,22,0,0,0,0,,,1144,594
-home,Bức tranh ngành > 05Gió & mặt trời,dien-07-renewables,True,Sản lượng gió & mặt trời — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,507
-home,Bức tranh ngành > 05Gió & mặt trời,dien-solar-potential,True,Độ lệch tiềm năng phát điện so với lịch sử cùng kỳ,chart_ok,3,2,8,1847,0,1,0,0,,,1114,2077
-home,Bức tranh ngành > 05Gió & mặt trời,dien-pp-re-share,True,"Tỷ trọng gió & mặt trời trong sản lượng hệ thống, theo tháng (%)",chart_ok,1,1,1,42,0,0,0,1,,,1114,486
-home,Bức tranh ngành > 06Sản lượng doanh nghiệp,pco-yoy,True,Sản lượng phát theo tháng (triệu kWh),chart_ok,1,1,3,34,0,0,0,0,,,1144,567
-home,Bức tranh ngành > 06Sản lượng doanh nghiệp,gen:div.pane-subpane:nth-child(9)>div.pco-thermal:nth-child(3)>div.cm-host:nth-child(2)>div.card:nth-child(1),False,Bản đồ nhà máy nhiệt điện của POW và PGV,svg_ok,0,0,0,0,0,0,1,0,,,1144,733
-home,Bức tranh ngành > 07Chính sách,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-home,Bức tranh ngành > Nhiệt điện khí,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-home,Bức tranh ngành > Nguồn cung khí,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-home,Bức tranh ngành > 1. Quy hoạch & Đầu tư,dien-18,True,Hệ thống điện được quy hoạch như thế nào?,chart_ok,1,1,9,54,0,0,0,0,,,918,1079
-home,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > 2. Giá điện & Hợp đồng,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Tổng quan,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Tổng quan,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Tổng quan,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Tổng quan,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Nhu cầu điện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Nhu cầu điện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Nhu cầu điện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Nhu cầu điện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Nguồn điện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Nguồn điện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Nguồn điện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Nguồn điện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Dự án,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Dự án,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Dự án,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Dự án,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Lưới điện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Lưới điện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Lưới điện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Lưới điện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Vốn & thực hiện,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Vốn & thực hiện,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Vốn & thực hiện,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Vốn & thực hiện,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Bức tranh ngành > Dữ liệu hồ sơ,dien-35,True,Một kWh điện đi qua những mức giá nào từ nhà máy tới khách hàng?,table,0,0,0,0,0,0,0,1,,,918,446
-home,Bức tranh ngành > Dữ liệu hồ sơ,dien-17,True,"Khung giá phát điện là gì, và khung mới tác động tới ai?",chart_ok,1,1,2,5,0,0,0,1,,,918,775
-home,Bức tranh ngành > Dữ liệu hồ sơ,dien-36,True,Vì sao hai nhà máy cùng bán điện cho EVN lại có rủi ro doanh thu khác hẳn nhau?,svg_ok,0,0,0,0,0,0,1,1,,,918,833
-home,Bức tranh ngành > Dữ liệu hồ sơ,dien-19,True,DPPA thực chất là gì: bán điện trực tiếp hay một hợp đồng tài chính?,svg_ok,0,0,0,0,0,0,3,2,,,918,1074
-home,Tài chính ngành,dien-fin-pnl,True,Doanh thu và lợi nhuận theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,112,0,0,0,0,,,1114,611
-home,Tài chính ngành,dien-fin-season,True,Tính mùa vụ của lợi nhuận theo quý,non_chart,0,0,0,0,0,0,0,0,,,550,539
-home,Tài chính ngành,dien-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
-home,Tài chính ngành,dien-fin-margin,True,Biên lợi nhuận theo thời gian (%),chart_ok,1,1,4,112,0,0,0,0,,,550,1439
-home,Tài chính ngành,dien-fin-cost,True,Cơ cấu chi phí trên 100 đồng doanh thu,chart_ok,4,4,4,24,0,0,0,0,,,550,1439
-home,Tài chính ngành,dien-fin-capex,True,CAPEX toàn ngành theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,32,0,0,0,0,,,550,601
-home,Tài chính ngành,dien-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,142,0,0,0,0,,,550,601
-home,Tài chính ngành,dien-fin-cip,True,XDCB dở dang theo nhóm nguồn,chart_ok,1,1,4,124,0,0,0,0,,,550,591
-home,Tài chính ngành,dien-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,48,0,0,0,0,,,550,591
-home,Tài chính ngành,dien-fin-recv,True,Phải thu khách hàng theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,611
-home,Tài chính ngành,dien-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo nhóm nguồn (ngày),chart_ok,1,1,4,108,0,0,0,0,,,550,571
-home,Tài chính ngành,dien-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,84,0,0,0,0,,,550,571
-home,Tài chính ngành,dien-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,513
-home,Tài chính ngành,dien-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,121,0,0,0,0,,,550,590
-home,Tài chính ngành,dien-fin-interest,True,Chi phí vay và khả năng trả lãi,chart_ok,1,1,3,83,0,0,0,0,,,550,590
-home,Tài chính ngành,dien-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,20,0,0,0,0,,,550,539
-home,Tài chính ngành,dien-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,5,140,0,0,0,0,,,550,539
-home,Tài chính ngành,dien-fin-returns,True,"ROE, ROA, ROIC (%)",chart_ok,1,1,5,143,0,0,0,0,,,1114,549
-home,Tài chính ngành,dien-fin-dupont,True,Phân rã ROE (DuPont),chart_ok,1,1,4,108,0,0,0,0,,,550,590
-home,Tài chính ngành,dien-fin-roic-cycle,True,ROIC và chu kỳ vốn,chart_ok,1,1,3,86,0,0,0,0,,,550,590
-home,Tài chính ngành,dien-fin-map,True,Bản đồ hiệu quả vốn,svg_ok,0,0,0,0,0,0,1,0,,,550,513
-home,Tài chính ngành,dien-fin-pool,True,Vốn đầu tư so với lợi nhuận tạo ra,chart_ok,1,1,2,8,0,0,0,0,,,550,513
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-pnl,True,Doanh thu và lợi nhuận theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,112,0,0,0,0,,,1114,611
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-season,True,Tính mùa vụ của lợi nhuận theo quý,non_chart,0,0,0,0,0,0,0,0,,,550,539
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-margin,True,Biên lợi nhuận theo thời gian (%),chart_ok,1,1,4,112,0,0,0,0,,,550,1439
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-cost,True,Cơ cấu chi phí trên 100 đồng doanh thu,chart_ok,4,4,4,24,0,0,0,0,,,550,1439
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-capex,True,CAPEX toàn ngành theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,32,0,0,0,0,,,550,601
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,142,0,0,0,0,,,550,601
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-cip,True,XDCB dở dang theo nhóm nguồn,chart_ok,1,1,4,124,0,0,0,0,,,550,591
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,48,0,0,0,0,,,550,591
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-recv,True,Phải thu khách hàng theo nhóm nguồn (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,611
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo nhóm nguồn (ngày),chart_ok,1,1,4,108,0,0,0,0,,,550,571
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,84,0,0,0,0,,,550,571
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,513
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,121,0,0,0,0,,,550,590
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-interest,True,Chi phí vay và khả năng trả lãi,chart_ok,1,1,3,83,0,0,0,0,,,550,590
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,20,0,0,0,0,,,550,539
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,5,140,0,0,0,0,,,550,539
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-returns,True,"ROE, ROA, ROIC (%)",chart_ok,1,1,5,143,0,0,0,0,,,1114,549
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-dupont,True,Phân rã ROE (DuPont),chart_ok,1,1,4,108,0,0,0,0,,,550,590
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-roic-cycle,True,ROIC và chu kỳ vốn,chart_ok,1,1,3,86,0,0,0,0,,,550,590
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-map,True,Bản đồ hiệu quả vốn,svg_ok,0,0,0,0,0,0,1,0,,,550,513
-home,Tài chính ngành > 01Tài chính ngành,dien-fin-pool,True,Vốn đầu tư so với lợi nhuận tạo ra,chart_ok,1,1,2,8,0,0,0,0,,,550,513
-home,Tài chính ngành > 02Doanh nghiệp niêm yết,dien-ov-companies,True,Nhiệt điện than & khí,svg_ok,0,0,0,0,0,0,1,1,,,1114,1263
-home,Tài chính ngành > 02Doanh nghiệp niêm yết,gen:div.pane-subpane:nth-child(5)>section.ov-sec:nth-child(2)>section.financial-comparison:nth-child(2)>div.card:nth-child(2),False,Xu hướng tài chính theo kỳ,chart_ok,1,1,6,72,0,0,0,0,,,1112,732
-home,Tài chính ngành > 03Định giá,valuation-history,True,"P/E, P/B từng mã theo ngày từ 2018",chart_ok,1,1,5,5671,0,0,0,0,,,1144,722
-home,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(1),False,"P/E và EV/EBITDA: VSH P/E 10,9x, EV/EBITDA —",chart_ok,1,1,2,38,0,0,0,0,,,565,514
-home,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(2),False,P/B so với ROE: VSH đắt hơn đường xu hướng 49%,chart_ok,1,1,2,22,0,0,0,0,,,565,514
-home,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(3),False,"Lợi suất lợi nhuận (1/PE): mỗi 100 đồng giá VSH mua ~9,2 đồng lợi nhuận, ~7,7 đồng trả về bằng cổ tức tiền",chart_ok,1,1,2,40,0,0,0,0,,,565,518
-home,Tài chính ngành > 03Định giá,gen:div.of-body:nth-child(1)>section.pv-wrap:nth-child(1)>div.pv-grid:nth-child(2)>div.card:nth-child(4),False,Tiền ròng: VSH đang nợ ròng bằng 18% vốn hóa; TV2 nhiều tiền ròng nhất (110% vốn hóa),chart_ok,1,1,2,28,0,0,0,0,,,565,518
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > 04Định giá · Consensus,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Biên gộp,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Biên gộp,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Biên gộp,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Biên gộp,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Biên gộp,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Biên gộp,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Biên gộp,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Biên gộp,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Biên ròng,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Biên ròng,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Biên ròng,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Biên ròng,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Biên ròng,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Biên ròng,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Biên ròng,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Biên ròng,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Doanh thu,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Doanh thu,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Doanh thu,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Doanh thu,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Doanh thu,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Doanh thu,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Doanh thu,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Doanh thu,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Lãi gộp,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Lãi gộp,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Lãi gộp,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Lãi gộp,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Lãi gộp,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Lãi gộp,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Lãi gộp,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Lãi gộp,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Lãi ròng,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Lãi ròng,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Lãi ròng,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Lãi ròng,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Lãi ròng,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Lãi ròng,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Lãi ròng,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Lãi ròng,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Biên EBITDA,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Biên EBITDA,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Biên EBITDA,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Biên EBITDA,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Biên EBITDA,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Biên EBITDA,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Biên EBITDA,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Biên EBITDA,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > ROE (TTM),dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > ROE (TTM),dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > ROE (TTM),dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > ROE (TTM),dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > ROE (TTM),dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > ROE (TTM),dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > ROE (TTM),dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > ROE (TTM),dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Nợ vay ròng/EBITDA,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-pb,True,P/B ngành điện theo tuần,chart_ok,1,1,2,464,0,0,0,0,,,1144,578
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-upside,True,Upside theo giá mục tiêu trung vị,chart_ok,1,1,1,11,0,0,0,0,,,564,561
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-pefwd,True,P/E forward 2026 theo LNST dự phóng trung vị,chart_ok,1,1,1,10,0,0,0,0,,,564,561
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-pbtarget,True,Định giá P/B: hiện tại so với tại giá mục tiêu,chart_ok,1,1,1,18,0,0,0,0,,,564,753
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-pbgroup,True,P/B theo nhóm: hiện tại và tại giá mục tiêu,chart_ok,1,1,2,8,0,0,0,0,,,564,753
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-lnst,True,LNST 2026: dự phóng trung vị và kế hoạch ĐHĐCĐ,chart_ok,1,1,1,10,0,0,0,0,,,564,758
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,33,0,0,0,0,,,564,758
-home,Tài chính ngành > Lãi liên kết/LNTT,dien-cs-table,True,Chi tiết theo mã18 mã,table,0,0,0,0,0,0,0,12,,,1144,106
 oil,Tổng quan ngành,dau-khi-01,True,Chuỗi giá trị và hệ sinh thái ngành dầu khí Việt Nam,svg_ok,0,0,0,0,0,0,1,0,,,1144,859
 oil,Tổng quan ngành,dau-khi-oc-life,True,Vòng đời dự án dầu khí và vị trí tham gia của doanh nghiệp,non_chart,0,0,0,0,0,0,0,0,,,1144,728
 oil,"Tổng quan ngành > 00Bản đồ ngànhHệ sinh thái, vòng đời dự án",dau-khi-01,True,Chuỗi giá trị và hệ sinh thái ngành dầu khí Việt Nam,svg_ok,0,0,0,0,0,0,1,0,,,1144,859
@@ -267,7 +25,7 @@ oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chGasPm3,False,PM3 CAA: lưu lư�
 oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chGasBench,False,Giá LNG châu Á và các benchmark khíUSD/MMBtu,chart_ok,1,1,4,382,0,0,0,1,,,1114,582
 oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chTrLng,False,LNG nhập khẩu Việt Nam theo nước xuất khẩu (HS 271111)UN Comtrade,chart_ok,1,1,6,9,0,0,0,1,,,1114,644
 oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chGoPower,False,Điện khí theo tháng: nhà máy nào đang tăng hoặc giảm nhu cầu khíPGV + POW,chart_ok,1,1,7,214,0,0,0,1,,,1114,641
-oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chLpgImp,False,"Nhập khẩu khí đốt hóa lỏng (LPG, LNG) theo Hải quanHải quan",chart_ok,1,1,1,94,0,0,0,1,,,1114,564
+oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chLpgImp,False,"Nhập khẩu khí đốt hóa lỏng (LPG, LNG) theo Hải quanHải quan",chart_ok,1,1,1,95,0,0,0,1,,,1114,564
 oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chTrGasImp,False,Nhập khẩu khí đốt hóa lỏng (HS 2711) theo nướcHải quan,chart_ok,1,1,10,651,0,0,0,1,,,1114,545
 oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chTrGasHs,False,"Nhập khẩu HS 2711 theo sản phẩm: propan, butan, LNGUN Comtrade",chart_ok,1,1,4,18,0,0,0,1,,,1114,545
 oil,Bức tranh ngành > 02Khí & LNG,gen:#rfc-chGoFin,False,Kết quả kinh doanh và biên lợi nhuận GAS theo quýBCTC hợp nhất,chart_ok,1,1,1,31,0,0,0,1,,,1114,644
@@ -284,7 +42,7 @@ oil,Bức tranh ngành > 03Dầu thô toàn cầu,gen:#oc-spr,False,Kho dự tr�
 oil,Bức tranh ngành > 03Dầu thô toàn cầu,gen:#rfc-chJdStocks,False,Tồn kho dầu thô và sản phẩm cuối tháng tại các nước lớnJODI Oil,chart_ok,1,1,1,93,0,0,0,1,,,1114,679
 oil,Bức tranh ngành > 03Dầu thô toàn cầu,gen:#oc-price,False,Giá dầu Brent và WTI,chart_ok,1,1,2,122,0,0,0,1,,,535,652
 oil,Bức tranh ngành > 03Dầu thô toàn cầu,gen:#oc-cot,False,Vị thế managed money hợp đồng WTI,chart_ok,1,1,3,471,0,0,0,1,,,1114,545
-oil,Bức tranh ngành > 04Lọc dầu,gen:#rfc-chRfImport,False,Nhập khẩu dầu thô Việt Nam,chart_ok,1,1,2,188,0,0,0,1,,,1114,526
+oil,Bức tranh ngành > 04Lọc dầu,gen:#rfc-chRfImport,False,Nhập khẩu dầu thô Việt Nam,chart_ok,1,1,2,190,0,0,0,1,,,1114,526
 oil,Bức tranh ngành > 04Lọc dầu,gen:#rfc-chTrCrudeImp,False,Nhập khẩu dầu thô theo nước xuất xứHải quan,chart_ok,1,1,6,305,0,0,0,1,,,1114,545
 oil,Bức tranh ngành > 04Lọc dầu,gen:#rfc-chRfBrentDubai,False,Chênh lệch giá dầu thô Brent – DubaiGiá tham chiếu,chart_ok,1,1,2,190,0,0,0,1,,,1114,526
 oil,Bức tranh ngành > 04Lọc dầu,gen:#rfc-chRfVnOutput,False,Sản lượng xăng dầu sản xuất trong nướcCục Thống kê,chart_ok,1,1,2,170,0,0,0,1,,,1114,662
@@ -427,10 +185,10 @@ oil,Tài chính ngành > 04Định giá · Consensus,sector-cs-pbgroup,True,P/B 
 oil,Tài chính ngành > 04Định giá · Consensus,sector-cs-rec,True,Khuyến nghị theo mã,chart_ok,1,1,3,24,0,0,0,0,,,564,511
 oil,Tài chính ngành > 04Định giá · Consensus,sector-cs-table,True,Chi tiết theo mã12 mã,table,0,0,0,0,0,0,0,9,,,1144,106
 oil,Chủ đề nóng,dau-khi-38,True,Năm kênh truyền dẫn tới doanh nghiệp Việt Nam,table,0,0,0,0,0,0,0,1,,,1144,761
-sugar,Tổng quan ngành,sugar-vc,True,Chuỗi giá trị ngành đường Việt Nam,svg_empty,0,0,0,0,0,0,3,0,,,1144,583
+sugar,Tổng quan ngành,sugar-vc,True,Chuỗi giá trị ngành đường Việt Nam,svg_ok,0,0,0,0,0,0,3,0,,,1144,583
 sugar,Tổng quan ngành,sugar-vc-co,True,Doanh nghiệp niêm yết theo từng khâu,non_chart,0,0,0,0,0,0,0,0,,,1144,438
 sugar,Tổng quan ngành,sugar-01,True,Luồng hàng và cạnh tranh theo khâui,svg_ok,0,0,0,0,0,0,1,0,,,1144,577
-sugar,Tổng quan ngành > 00Bản đồ ngànhĐầu vào → sản xuất → đầu ra,sugar-vc,True,Chuỗi giá trị ngành đường Việt Nam,svg_empty,0,0,0,0,0,0,3,0,,,1144,583
+sugar,Tổng quan ngành > 00Bản đồ ngànhĐầu vào → sản xuất → đầu ra,sugar-vc,True,Chuỗi giá trị ngành đường Việt Nam,svg_ok,0,0,0,0,0,0,3,0,,,1144,583
 sugar,Tổng quan ngành > 00Bản đồ ngànhĐầu vào → sản xuất → đầu ra,sugar-vc-co,True,Doanh nghiệp niêm yết theo từng khâu,non_chart,0,0,0,0,0,0,0,0,,,1144,438
 sugar,Tổng quan ngành > 00Bản đồ ngànhĐầu vào → sản xuất → đầu ra,sugar-01,True,Luồng hàng và cạnh tranh theo khâui,svg_ok,0,0,0,0,0,0,1,0,,,1144,577
 sugar,Bức tranh ngành,fast-price,True,Giá đường thô thế giới (US cent/lb)ⓘ,chart_ok,1,1,1,63,0,0,0,1,,,1114,594
@@ -640,7 +398,7 @@ power,Bức tranh ngành > 01Toàn hệ thống,dien-10,True,Công suất nguồ
 power,Bức tranh ngành > 01Toàn hệ thống,dien-24,True,Dự án nguồn điện trong quy hoạch: mới khoảng 5% đã vận hànhⓘ,chart_ok,1,1,1,5,0,0,0,0,,,535,441
 power,Bức tranh ngành > 02Thủy điện,dien-07,True,Sản lượng thủy điện — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
 power,Bức tranh ngành > 02Thủy điện,dien-hydro-reservoirs,True,Vị trí mực nước trong dải vận hànhⓘ,chart_ok,2,2,8,96,0,0,0,0,,,1114,1096
-power,Bức tranh ngành > 02Thủy điện,dien-hydro-rainfall,True,Lượng mưa lưu vực so với lịch sử cùng kỳ,chart_ok,2,2,8,1854,0,0,0,0,,,1114,2591
+power,Bức tranh ngành > 02Thủy điện,dien-hydro-rainfall,True,Dữ liệu quá hạn.,chart_ok,2,2,8,1854,0,0,0,0,,,1114,2629
 power,Bức tranh ngành > 02Thủy điện,dien-pp-hydro-econ,True,"Thủy điện: sản lượng và giá thị trường điện, so cùng kỳ (%)",chart_ok,1,1,2,47,0,0,0,1,,,1114,514
 power,Bức tranh ngành > 03Nhiệt điện than,dien-07-coal,True,Sản lượng nhiệt điện than — so cùng tháng (tỷ kWh)ⓘ,chart_ok,1,1,3,36,0,0,0,0,,,1114,484
 power,Bức tranh ngành > 03Nhiệt điện than,fast-price,True,Than Newcastle — theo dõi giá (USD/tấn)ⓘ,chart_ok,1,1,1,65,0,0,0,1,,,1114,639
@@ -837,7 +595,7 @@ realestate,Bức tranh ngành,bds-05c,True,FDI đăng ký vào kinh doanh bất 
 realestate,Bức tranh ngành,bds-05d,True,FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ,chart_ok,1,1,5,10,0,0,0,0,,,550,521
 realestate,Bức tranh ngành,bds-05b,True,Dự án FDI lớn liên quan bất động sản — 2023 đến 9/2026 (triệu USD)ⓘ,table,0,0,0,0,0,0,0,1,,,1114,3061
 realestate,Bức tranh ngành,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(11)>div.lt-grid:nth-child(2)>div.card:nth-child(1),False,Giao dịch thành công cả nước (nghìn giao dịch)ⓘ,chart_ok,1,1,2,30,0,0,0,0,,,1118,487
-realestate,Bức tranh ngành,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(12)>div.lt-grid:nth-child(2)>div.card:nth-child(1),False,"Căn hộ mở bán mới — Hà Nội, TP.HCMⓘ",chart_ok,1,1,2,45,0,0,0,0,,,553,543
+realestate,Bức tranh ngành,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(12)>div.lt-grid:nth-child(2)>div.card:nth-child(1),False,"Căn hộ mở bán mới — Hà Nội, TP.HCMⓘ",chart_ok,1,1,2,46,0,0,0,0,,,553,543
 realestate,Bức tranh ngành,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(12)>div.lt-grid:nth-child(2)>div.card:nth-child(2),False,Căn hộ mở bán mới — so sánh nguồn Q2/2026 (kỳ gần nhất đủ CBRE và Savills)ⓘ,chart_ok,1,1,2,4,0,0,0,0,,,553,543
 realestate,Bức tranh ngành > 01Toàn thị trường,bds-04,True,"GDP hoạt động kinh doanh bất động sản (nghìn tỷ VND, giá hiện hành)ⓘ",chart_ok,1,1,1,11,0,0,0,0,,,1114,444
 realestate,Bức tranh ngành > 01Toàn thị trường,bds-05,True,FDI đăng ký vào kinh doanh bất động sản (triệu USD)ⓘ,chart_ok,1,1,1,2,0,0,0,0,,,1114,468
@@ -845,7 +603,7 @@ realestate,Bức tranh ngành > 01Toàn thị trường,bds-05c,True,FDI đăng 
 realestate,Bức tranh ngành > 01Toàn thị trường,bds-05d,True,FDI đăng ký vào các ngành gắn với bất động sản (triệu USD)ⓘ,chart_ok,1,1,5,10,0,0,0,0,,,550,521
 realestate,Bức tranh ngành > 01Toàn thị trường,bds-05b,True,Dự án FDI lớn liên quan bất động sản — 2023 đến 9/2026 (triệu USD)ⓘ,table,0,0,0,0,0,0,0,1,,,1114,3061
 realestate,Bức tranh ngành > 01Toàn thị trường,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(11)>div.lt-grid:nth-child(2)>div.card:nth-child(1),False,Giao dịch thành công cả nước (nghìn giao dịch)ⓘ,chart_ok,1,1,2,30,0,0,0,0,,,1118,487
-realestate,Bức tranh ngành > 01Toàn thị trường,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(12)>div.lt-grid:nth-child(2)>div.card:nth-child(1),False,"Căn hộ mở bán mới — Hà Nội, TP.HCMⓘ",chart_ok,1,1,2,45,0,0,0,0,,,553,543
+realestate,Bức tranh ngành > 01Toàn thị trường,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(12)>div.lt-grid:nth-child(2)>div.card:nth-child(1),False,"Căn hộ mở bán mới — Hà Nội, TP.HCMⓘ",chart_ok,1,1,2,46,0,0,0,0,,,553,543
 realestate,Bức tranh ngành > 01Toàn thị trường,gen:div.pane-subpane:nth-child(4)>section.lt-twin:nth-child(12)>div.lt-grid:nth-child(2)>div.card:nth-child(2),False,Căn hộ mở bán mới — so sánh nguồn Q2/2026 (kỳ gần nhất đủ CBRE và Savills)ⓘ,chart_ok,1,1,2,4,0,0,0,0,,,553,543
 realestate,"Bức tranh ngành > 02Đất, vốn & chi phí",bds-48,True,Đường bộ cao tốc: kế hoạch và thực tếⓘ,chart_ok,1,1,2,5,0,0,0,0,,,1114,473
 realestate,"Bức tranh ngành > 02Đất, vốn & chi phí",bds-50,True,Dự án hạ tầng trọng điểm,table,0,0,0,0,0,0,0,1,,,1114,314
@@ -861,15 +619,15 @@ realestate,"Bức tranh ngành > 02Đất, vốn & chi phí",bds-31,True,Lịch 
 realestate,"Bức tranh ngành > 02Đất, vốn & chi phí",bds-32,True,Tổ chức phát hành BĐS có gốc đến hạn lớn nhất — đến cuối 2027 (tỷ VND)ⓘ,table,0,0,0,0,0,0,0,1,,,550,540
 realestate,"Bức tranh ngành > 02Đất, vốn & chi phí",bds-14,True,Giá thép xây dựng — Hòa Phát CB300 D10 (nghìn VND/kg)ⓘ,chart_ok,1,1,1,36,0,0,0,0,,,550,435
 realestate,"Bức tranh ngành > 02Đất, vốn & chi phí",bds-15,True,"Giá xi măng bao PCB40, Hà Nội (VND/tấn, chưa VAT)ⓘ",table,0,0,0,0,0,0,0,1,,,550,435
-realestate,Bức tranh ngành > 03Nguồn cung & mở bán,bds-08b,True,"Căn hộ mở bán mới — Hà Nội, TP.HCMⓘ",chart_ok,1,1,2,45,0,0,0,0,,,550,529
+realestate,Bức tranh ngành > 03Nguồn cung & mở bán,bds-08b,True,"Căn hộ mở bán mới — Hà Nội, TP.HCMⓘ",chart_ok,1,1,2,46,0,0,0,0,,,550,529
 realestate,Bức tranh ngành > 03Nguồn cung & mở bán,bds-08,True,Căn hộ mở bán mới — so sánh nguồn Q2/2026 (kỳ gần nhất đủ CBRE và Savills)ⓘ,chart_ok,1,1,2,4,0,0,0,0,,,550,529
 realestate,Bức tranh ngành > 03Nguồn cung & mở bán,bds-08e,True,Cung mới căn hộ theo mức giá,chart_ok,1,1,4,7,0,0,0,0,,,550,499
 realestate,Bức tranh ngành > 03Nguồn cung & mở bán,bds-08c,True,Cung mới căn hộ theo khu vực,chart_ok,1,1,3,5,0,0,0,1,,,550,499
 realestate,Bức tranh ngành > 03Nguồn cung & mở bán,bds-08d,True,"Thị trường tỉnh lớn ngoài Hà Nội, TP.HCM",table,0,0,0,0,0,0,0,1,,,1114,185
 realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-07,True,Giao dịch thành công cả nước (nghìn giao dịch)ⓘ,chart_ok,1,1,2,30,0,0,0,0,,,1114,473
 realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-07b,True,Tồn kho chủ đầu tư — theo quý,chart_ok,1,1,3,36,0,0,0,1,,,1114,508
-realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-13,True,"Giá căn hộ sơ cấp — Hà Nội, TP.HCM từ 2023 (triệu đồng/m²)ⓘ",chart_ok,1,1,3,27,0,0,0,0,,,550,494
-realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-13b,True,"Giá căn hộ sơ cấp — Hà Nội, TP.HCM Q1/2019–Q3/2026ⓘ",chart_ok,1,1,5,55,0,0,0,0,,,550,494
+realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-13,True,"Giá căn hộ sơ cấp — Hà Nội, TP.HCM từ 2023 (triệu đồng/m²)ⓘ",chart_ok,1,1,3,28,0,0,0,0,,,550,494
+realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-13b,True,"Giá căn hộ sơ cấp — Hà Nội, TP.HCM Q1/2019–Q3/2026ⓘ",chart_ok,1,1,5,56,0,0,0,0,,,550,494
 realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-52,True,Giá sơ cấp so CPI nhà ở — chỉ số Q2/2023 = 100i,chart_ok,1,1,3,35,0,0,0,1,,,550,529
 realestate,"Bức tranh ngành > 04Giao dịch, giá & tồn kho",bds-06,True,CPI nhà ở & vật liệu xây dựng — so cùng kỳ (%)ⓘ,chart_ok,1,1,1,36,0,0,0,0,,,550,529
 realestate,Bức tranh ngành > 05Chính sách,bds-cs-01,True,Bảng giá đất 2026 đẩy tiền sử dụng đất của dự án lên bao nhiêu lần?,svg_ok,0,0,0,0,0,0,1,1,,,918,635
@@ -898,8 +656,8 @@ realestate,Tài chính ngành,re-fin-advance,True,Người mua trả tiền trư
 realestate,Tài chính ngành,re-fin-recv,True,Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,5,146,0,0,0,0,,,550,612
 realestate,Tài chính ngành,re-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,24,0,0,0,0,,,550,612
 realestate,Tài chính ngành,re-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,517
-realestate,Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,639
-realestate,Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,639
+realestate,Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,659
+realestate,Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,659
 realestate,Tài chính ngành,re-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,535
 realestate,Tài chính ngành,re-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,4,124,0,0,0,0,,,550,535
 realestate,Tài chính ngành,re-fin-returns,True,"ROE, ROA, ROCE (%)",chart_ok,1,1,5,139,0,0,0,0,,,1114,617
@@ -919,8 +677,8 @@ realestate,Tài chính ngành > 01Tài chính ngành,re-fin-advance,True,Ngườ
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-recv,True,Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,5,146,0,0,0,0,,,550,612
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,24,0,0,0,0,,,550,612
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,517
-realestate,Tài chính ngành > 01Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,639
-realestate,Tài chính ngành > 01Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,639
+realestate,Tài chính ngành > 01Tài chính ngành,re-fin-leverage,True,Đòn bẩy và thanh khoản (lần),chart_ok,1,1,5,155,0,0,0,0,,,550,659
+realestate,Tài chính ngành > 01Tài chính ngành,re-fin-interest,True,Lãi vay ghi vào kết quả kinh doanh ÷ nợ vay bình quân (%),chart_ok,1,1,5,126,0,0,0,0,,,550,659
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,535
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,4,124,0,0,0,0,,,550,535
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-returns,True,"ROE, ROA, ROCE (%)",chart_ok,1,1,5,139,0,0,0,0,,,1114,617
@@ -928,7 +686,7 @@ realestate,Tài chính ngành > 01Tài chính ngành,re-fin-dupont,True,Phân r�
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-pool,True,Vốn sử dụng so với lợi nhuận tạo ra,chart_ok,1,1,2,10,0,0,0,0,,,550,612
 realestate,Tài chính ngành > 01Tài chính ngành,re-fin-method,True,Phương pháp & tải dữ liệu BCTC hợp nhất · 13 doanh nghiệp · Q1/2019 – Q3/2026,non_chart,0,0,0,0,0,0,0,0,,,1144,64
 realestate,Tài chính ngành > 02Doanh nghiệp niêm yết,sector-co-dash,True,"Đại đô thị, quỹ đất lớn",svg_ok,0,0,0,0,0,0,1,1,,,1144,1683
-realestate,Tài chính ngành > 02Doanh nghiệp niêm yết,bds-03,True,Doanh nghiệp theo dõi và biến quyết định của từng nhóm (lần)iⓘ,chart_blank,1,1,9,72,0,1,0,2,,,1144,327
+realestate,Tài chính ngành > 02Doanh nghiệp niêm yết,bds-03,True,Doanh nghiệp theo dõi và biến quyết định của từng nhóm (lần)iⓘ,table,1,1,9,72,0,1,0,2,,,1144,327
 realestate,Tài chính ngành > 02Doanh nghiệp niêm yết,re-cmp-21,True,Doanh thu,chart_ok,1,1,13,272,0,0,0,0,,,535,573
 realestate,Tài chính ngành > 02Doanh nghiệp niêm yết,re-cmp-22,True,Biên gộp,chart_ok,1,1,13,272,0,0,0,0,,,535,544
 realestate,Tài chính ngành > 02Doanh nghiệp niêm yết,re-cmp-23,True,ROE,chart_ok,1,1,13,271,0,0,0,0,,,550,544
@@ -1129,7 +887,7 @@ textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-27,True,"Bán l�
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-32,True,Tồn kho / doanh số cửa hàng quần áo Mỹ (lần)ⓘ,chart_ok,1,1,1,93,0,0,0,0,,,535,529
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-28,True,Tồn kho và doanh thu nhãn hàng — quý gần nhấti,chart_ok,1,1,2,12,0,0,0,1,,,535,529
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-58,True,EU nhập khẩu may mặc từ ngoài EU,svg_ok,0,0,0,0,0,0,1,0,,,1114,531
-textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-55,True,"Xuất khẩu hàng dệt, may theo thị trường",svg_ok,0,0,0,0,0,0,1,0,,,1114,541
+textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-55,True,"Xuất khẩu hàng dệt, may theo thị trường",svg_ok,0,0,0,0,0,0,1,0,,,1114,560
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-20,True,Thị phần nhập khẩu may mặc của Mỹ (%)ⓘ,chart_ok,1,1,6,32,0,0,0,0,,,550,543
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-36,True,Thị phần Việt Nam và Trung Quốc trong nhập khẩu HS 6204 của Mỹ (% giá trị)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,550,543
 textile,Bức tranh ngành > 04Thị trường & nhãn hàng,dm-59,True,Việt Nam trong nhập khẩu may mặc của EU,svg_ok,0,0,0,0,0,0,1,0,,,1114,550
@@ -1223,14 +981,14 @@ textile,Tài chính ngành > 04Định giá · Consensus,sector-cs-table,True,Ch
 port,Tổng quan ngành,cg-70,True,01Chuỗi giá trị logistics hàng hải,svg_ok,0,0,0,0,0,0,1,0,,,1114,1416
 port,Tổng quan ngành,cg-60,True,"8,20 triệu TEU",svg_ok,0,0,0,0,0,0,1,0,,,1114,861
 port,Tổng quan ngành,cg-62,True,Công suất thiết kế và sản lượng container · Hải Phòng · 2025,chart_ok,1,1,2,4,0,0,0,0,,,1114,488
-port,Tổng quan ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,625
-port,Tổng quan ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,625
+port,Tổng quan ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,705
+port,Tổng quan ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,705
 port,Tổng quan ngành,cg-66,True,So sánh các cảng · Hải Phòng,table,0,0,0,0,0,0,0,1,,,1114,1199
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-70,True,01Chuỗi giá trị logistics hàng hải,svg_ok,0,0,0,0,0,0,1,0,,,1114,1416
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-60,True,"8,20 triệu TEU",svg_ok,0,0,0,0,0,0,1,0,,,1114,861
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-62,True,Công suất thiết kế và sản lượng container · Hải Phòng · 2025,chart_ok,1,1,2,4,0,0,0,0,,,1114,488
-port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,625
-port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,625
+port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-64,True,Công suất container mới dự kiến theo năm vận hành · Hải Phòng,chart_ok,1,1,3,7,0,0,0,0,,,535,705
+port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-65,True,Công suất và sản lượng quy theo tỷ lệ sở hữu kinh tế · Hải Phòng,chart_ok,1,1,2,7,0,0,0,0,,,535,705
 port,Tổng quan ngành > 00Bản đồ ngànhToàn cảnh ngành,cg-66,True,So sánh các cảng · Hải Phòng,table,0,0,0,0,0,0,0,1,,,1114,1199
 port,Tổng quan ngành > 01Triển vọngVị trí chu kỳ · cung – cầu cụm cảng,cg-02,True,Vị trí trong chu kỳ,non_chart,0,0,0,0,0,0,0,0,,,535,520
 port,Tổng quan ngành > 01Triển vọngVị trí chu kỳ · cung – cầu cụm cảng,cg-09,True,Cung – cầu container hai cụm cảng chính (triệu TEU/năm)ⓘ,table,0,0,0,0,0,0,0,1,,,535,520
@@ -1267,7 +1025,7 @@ port,Bức tranh ngành > 02Giá bốc xếp & cạnh tranh,cg-24,True,Giá sàn
 port,Bức tranh ngành > 02Giá bốc xếp & cạnh tranh,cg-07,True,"Chỉ số giá dịch vụ bốc xếp, kho bãi, vận tải biển (% so cùng kỳ)ⓘ",chart_ok,1,1,3,48,0,0,0,0,,,1114,567
 port,Bức tranh ngành > 02Giá bốc xếp & cạnh tranh,cg-08,True,Cạnh tranh trong cụm Cái Mép – Thị Vải (nghìn TEU tàu mẹ)ⓘ,chart_ok,1,1,1,4,0,0,0,0,,,1114,455
 port,Bức tranh ngành > 03Cước & vận tải biển,cg-14,True,Vận chuyển hàng hóa đường biển (triệu tấn)ⓘ,chart_ok,1,1,2,72,0,0,0,0,,,1114,487
-port,Bức tranh ngành > 03Cước & vận tải biển,cg-05,True,Drewry WCI tổng hợp — các tuần gần nhất (USD/FEU)ⓘ,chart_ok,1,1,1,10,0,0,0,0,,,550,536
+port,Bức tranh ngành > 03Cước & vận tải biển,cg-05,True,Drewry WCI tổng hợp — các tuần gần nhất (USD/FEU)ⓘ,chart_ok,1,1,1,16,0,0,0,0,,,550,536
 port,Bức tranh ngành > 03Cước & vận tải biển,cg-04,True,Cước container Drewry WCI — tổng hợp và theo tuyến (USD/FEU)ⓘ,chart_ok,1,1,1,5,0,0,0,0,,,550,536
 port,Bức tranh ngành > 03Cước & vận tải biển,cg-15,True,Cước container FBX theo tuyến (Freightos)ⓘ,chart_ok,1,1,1,5,0,0,0,0,,,1114,455
 port,Bức tranh ngành > 03Cước & vận tải biển,cg-16,True,Đội tàu và thị trường cho thuê tàu HAH,non_chart,0,0,0,0,0,0,0,0,,,1114,613
@@ -1546,8 +1304,8 @@ shipping,Bức tranh ngành > 02Tàu dầu thô,vt-13,True,TC 1 năm tàu dầu 
 shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-72,True,Giá tàu MR cũ và đóng mới product tanker (triệu USD)ⓘ,chart_ok,1,1,5,120,0,0,0,0,,,1114,522
 shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-70,True,BCTI — cước tàu sản phẩm (điểm)ⓘ,chart_ok,1,1,1,103,0,0,0,0,,,535,482
 shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-71,True,Thu nhập tàu sản phẩm theo tuyến Baltic (TCE USD/ngày)ⓘ,svg_ok,0,0,0,0,0,0,1,0,,,535,482
-shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-75,True,Thuê định hạn 12 tháng tàu MR và LR1 (nghìn USD/ngày)ⓘ,chart_ok,1,1,2,60,0,0,0,0,,,535,867
-shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-73,True,Thuê tàu khí LPG theo cỡ (nghìn USD/tháng)ⓘ,chart_ok,1,1,4,28,0,0,0,1,,,535,867
+shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-75,True,Thuê định hạn 12 tháng tàu MR và LR1 (nghìn USD/ngày)ⓘ,chart_ok,1,1,2,60,0,0,0,0,,,535,787
+shipping,Bức tranh ngành > 03Tàu sản phẩm & hóa chất,vt-73,True,Thuê tàu khí LPG theo cỡ (nghìn USD/tháng)ⓘ,chart_ok,1,1,4,28,0,0,0,1,,,535,787
 shipping,Bức tranh ngành > 04Hàng rời,vt-23,True,Cung – cầu hàng rời theo BIMCO (% tăng trưởng)ⓘ,chart_ok,1,1,2,6,0,0,0,0,,,1114,487
 shipping,Bức tranh ngành > 04Hàng rời,vt-65,True,Baltic Dry Index (điểm)ⓘ,chart_ok,1,1,1,103,0,0,0,0,,,550,458
 shipping,Bức tranh ngành > 04Hàng rời,vt-20,True,Baltic Dry Index (điểm)ⓘ,chart_ok,1,1,1,132,0,0,0,0,,,550,458
@@ -1810,11 +1568,11 @@ steel,Bức tranh ngành > 01Toàn ngành,th-xk-stack,True,Xuất khẩu sắt t
 steel,Bức tranh ngành > 01Toàn ngành,th-xk-mkt,True,Xuất khẩu sắt thép sang từng thị trường,chart_ok,1,1,2,116,0,0,0,0,,,1114,520
 steel,Bức tranh ngành > 01Toàn ngành,th-xk-rank,True,"Thị trường xuất khẩu sắt thép lớn nhất, 10 tháng đầu năm",chart_ok,1,1,2,24,0,0,0,0,,,1114,491
 steel,Bức tranh ngành > 02Thép xây dựng,th-rb-in,True,Nguyên liệu: xem biểu đồ giá ở Toàn ngành,non_chart,0,0,0,0,0,0,0,0,,,1144,236
-steel,Bức tranh ngành > 02Thép xây dựng,th-rb-21v,True,Sản lượng sản xuất và bán hàng thép xây dựng (nghìn tấn),chart_ok,1,1,3,15,0,0,0,0,,,564,611
-steel,Bức tranh ngành > 02Thép xây dựng,th-rb-21,True,"Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)",chart_ok,1,1,3,108,0,0,0,0,,,564,611
+steel,Bức tranh ngành > 02Thép xây dựng,th-rb-21v,True,Sản lượng sản xuất và bán hàng thép xây dựng (nghìn tấn),chart_ok,1,1,3,15,0,0,0,0,,,564,667
+steel,Bức tranh ngành > 02Thép xây dựng,th-rb-21,True,"Sản lượng thép cán, thép thanh và thép góc (nghìn tấn)",chart_ok,1,1,3,108,0,0,0,0,,,564,667
 steel,Bức tranh ngành > 02Thép xây dựng,th-34,True,Thép xây dựng: tiêu thụ và xuất khẩu,chart_ok,2,2,2,28,0,0,0,0,,,1144,509
-steel,Bức tranh ngành > 02Thép xây dựng,th-rb-22,True,Cơ cấu tiêu thụ thép xây dựng: nội địa và xuất khẩu (nghìn tấn),chart_ok,1,1,3,18,0,0,0,0,,,564,554
-steel,Bức tranh ngành > 02Thép xây dựng,th-rb-27,True,Giá thép xây dựng theo thương hiệu (nghìn đ/kg),chart_ok,1,1,9,313,0,0,0,0,,,564,554
+steel,Bức tranh ngành > 02Thép xây dựng,th-rb-22,True,Cơ cấu tiêu thụ thép xây dựng: nội địa và xuất khẩu (nghìn tấn),chart_ok,1,1,3,18,0,0,0,0,,,564,592
+steel,Bức tranh ngành > 02Thép xây dựng,th-rb-27,True,Giá thép xây dựng theo thương hiệu (nghìn đ/kg),chart_ok,1,1,9,313,0,0,0,0,,,564,592
 steel,Bức tranh ngành > 02Thép xây dựng,th-rb-28,True,Giá thép xây dựng Việt Nam và Trung Quốc,chart_ok,1,1,2,88,0,0,0,0,,,1144,534
 steel,Bức tranh ngành > 02Thép xây dựng,th-rb-213,True,Thị phần bán hàng thép xây dựng theo doanh nghiệp (%),chart_ok,1,1,8,22,0,0,0,0,,,1144,508
 steel,Bức tranh ngành > 02Thép xây dựng,th-rb-210,True,Vốn đầu tư thực hiện từ ngân sách nhà nước (nghìn tỷ đồng),chart_ok,1,1,2,120,0,0,0,0,,,1144,514
@@ -1822,7 +1580,7 @@ steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-in,True,Nguyên liệ
 steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-prod,True,Sản lượng HRC sản xuất,non_chart,0,0,0,0,0,0,0,0,,,1144,119
 steel,Bức tranh ngành > 03HRC (thép cán nóng),th-17,True,Bán hàng HRC của nhà sản xuất trong nước,chart_ok,1,1,2,34,0,0,0,0,,,564,544
 steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-hpg,True,Hòa Phát: sản lượng bán HRC nội địa và xuất khẩu,chart_ok,1,1,4,52,0,0,0,0,,,564,544
-steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-px,True,Giá HRC Việt Nam và nhập khẩu,chart_ok,1,1,4,234,0,0,0,0,,,1144,554
+steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-px,True,Giá HRC Việt Nam và nhập khẩu,chart_ok,1,1,4,232,0,0,0,0,,,1144,554
 steel,Bức tranh ngành > 03HRC (thép cán nóng),th-xk-hrcus,True,"Giá HRC Mỹ, tham chiếu quốc tế (USD/tấn ngắn)",chart_ok,1,1,1,60,0,0,0,0,,,1144,494
 steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-imp-cluster,True,Cạnh tranh nhập khẩu và xuất khẩu HRC,chart_ok,3,3,14,861,0,2,0,0,,,1144,665
 steel,Bức tranh ngành > 03HRC (thép cán nóng),th-hrc-net,True,"Nhập khẩu, xuất khẩu và nhập khẩu ròng HRC",chart_ok,1,1,3,216,0,0,0,0,,,1094,506
@@ -1892,9 +1650,9 @@ steel,Tài chính ngành,steel-fin-cip,True,XDCB dở dang theo nhóm,chart_ok,1
 steel,Tài chính ngành,steel-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,568
 steel,Tài chính ngành,steel-fin-recv,True,Phải thu khách hàng theo nhóm (tỷ đồng),chart_ok,1,1,3,93,0,0,0,0,,,1114,615
 steel,Tài chính ngành,steel-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo nhóm (ngày),chart_ok,1,1,3,81,0,0,0,0,,,550,574
-steel,Tài chính ngành,steel-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,84,0,0,0,0,,,550,574
+steel,Tài chính ngành,steel-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,83,0,0,0,0,,,550,574
 steel,Tài chính ngành,steel-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,517
-steel,Tài chính ngành,steel-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,121,0,0,0,0,,,550,612
+steel,Tài chính ngành,steel-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,120,0,0,0,0,,,550,612
 steel,Tài chính ngành,steel-fin-interest,True,Chi phí vay và khả năng trả lãi,chart_ok,1,1,3,83,0,0,0,0,,,550,612
 steel,Tài chính ngành,steel-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,543
 steel,Tài chính ngành,steel-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,5,140,0,0,0,0,,,550,543
@@ -1915,9 +1673,9 @@ steel,Tài chính ngành > 01Tài chính ngành,steel-fin-cip,True,XDCB dở dan
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,568
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-recv,True,Phải thu khách hàng theo nhóm (tỷ đồng),chart_ok,1,1,3,93,0,0,0,0,,,1114,615
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-dso,True,Số ngày thu tiền bình quân (DSO) theo nhóm (ngày),chart_ok,1,1,3,81,0,0,0,0,,,550,574
-steel,Tài chính ngành > 01Tài chính ngành,steel-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,84,0,0,0,0,,,550,574
+steel,Tài chính ngành > 01Tài chính ngành,steel-fin-conversion,True,Lợi nhuận chuyển thành tiền đến đâu?,chart_ok,1,1,3,83,0,0,0,0,,,550,574
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,1114,517
-steel,Tài chính ngành > 01Tài chính ngành,steel-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,121,0,0,0,0,,,550,612
+steel,Tài chính ngành > 01Tài chính ngành,steel-fin-leverage,True,Đòn bẩy tài chính,chart_ok,1,1,4,120,0,0,0,0,,,550,612
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-interest,True,Chi phí vay và khả năng trả lãi,chart_ok,1,1,3,83,0,0,0,0,,,550,612
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-fcf,True,Dòng tiền tự do và phân phối cho cổ đông,chart_ok,1,1,5,15,0,0,0,0,,,550,543
 steel,Tài chính ngành > 01Tài chính ngành,steel-fin-levdist,True,Phân bố doanh nghiệp theo mức đòn bẩy,chart_ok,1,1,5,140,0,0,0,0,,,550,543
@@ -1989,10 +1747,10 @@ construction,Tài chính ngành,xd-fin-dso,True,Số ngày thu tiền (DSO) theo
 construction,Tài chính ngành,xd-fin-adv,True,Ứng trước / Doanh thu TTM theo doanh nghiệp (lần),chart_ok,1,1,2,56,0,0,0,0,,,550,630
 construction,Tài chính ngành,xd-fin-dio,True,"Số ngày tồn kho, gồm dở dang (ngày)",chart_ok,1,1,2,54,0,0,0,0,,,550,630
 construction,Tài chính ngành,xd-fin-cfo,True,CFO theo doanh nghiệp (tỷ đồng),chart_ok,1,1,2,14,0,0,0,0,,,1114,576
-construction,Tài chính ngành,xd-fin-conv,True,Chuyển đổi lợi nhuận thành tiền (lần),chart_ok,1,1,2,34,0,0,0,0,,,550,582
+construction,Tài chính ngành,xd-fin-conv,True,Chuyển đổi lợi nhuận thành tiền (lần),chart_ok,1,1,2,31,0,0,0,0,,,550,582
 construction,Tài chính ngành,xd-fin-wc,True,Tiền giữ lại ở vốn lưu động (tỷ đồng),chart_ok,1,1,3,51,0,0,0,0,,,550,582
 construction,Tài chính ngành,xd-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,617
-construction,Tài chính ngành,xd-fin-lev,True,Đòn bẩy theo doanh nghiệp,chart_ok,1,1,2,26,0,0,0,0,,,550,617
+construction,Tài chính ngành,xd-fin-lev,True,Đòn bẩy theo doanh nghiệp,chart_ok,1,1,2,22,0,0,0,0,,,550,617
 construction,Tài chính ngành,xd-fin-int,True,Chi phí lãi vay và khả năng trả lãi,chart_ok,1,1,2,55,0,0,0,0,,,550,549
 construction,Tài chính ngành,xd-fin-fcf,True,Dòng tiền tự do theo doanh nghiệp (tỷ đồng),chart_ok,1,1,2,26,0,0,0,0,,,550,549
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-pnl,True,Doanh thu và lợi nhuận theo doanh nghiệp (tỷ đồng),chart_ok,1,1,2,56,0,0,0,0,,,1114,611
@@ -2003,10 +1761,10 @@ construction,Tài chính ngành > 01Tài chính ngành,xd-fin-dso,True,Số ngà
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-adv,True,Ứng trước / Doanh thu TTM theo doanh nghiệp (lần),chart_ok,1,1,2,56,0,0,0,0,,,550,630
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-dio,True,"Số ngày tồn kho, gồm dở dang (ngày)",chart_ok,1,1,2,54,0,0,0,0,,,550,630
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-cfo,True,CFO theo doanh nghiệp (tỷ đồng),chart_ok,1,1,2,14,0,0,0,0,,,1114,576
-construction,Tài chính ngành > 01Tài chính ngành,xd-fin-conv,True,Chuyển đổi lợi nhuận thành tiền (lần),chart_ok,1,1,2,34,0,0,0,0,,,550,582
+construction,Tài chính ngành > 01Tài chính ngành,xd-fin-conv,True,Chuyển đổi lợi nhuận thành tiền (lần),chart_ok,1,1,2,31,0,0,0,0,,,550,582
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-wc,True,Tiền giữ lại ở vốn lưu động (tỷ đồng),chart_ok,1,1,3,51,0,0,0,0,,,550,582
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-debt,True,Cơ cấu nợ vay (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,617
-construction,Tài chính ngành > 01Tài chính ngành,xd-fin-lev,True,Đòn bẩy theo doanh nghiệp,chart_ok,1,1,2,26,0,0,0,0,,,550,617
+construction,Tài chính ngành > 01Tài chính ngành,xd-fin-lev,True,Đòn bẩy theo doanh nghiệp,chart_ok,1,1,2,22,0,0,0,0,,,550,617
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-int,True,Chi phí lãi vay và khả năng trả lãi,chart_ok,1,1,2,55,0,0,0,0,,,550,549
 construction,Tài chính ngành > 01Tài chính ngành,xd-fin-fcf,True,Dòng tiền tự do theo doanh nghiệp (tỷ đồng),chart_ok,1,1,2,26,0,0,0,0,,,550,549
 construction,Tài chính ngành > 02Doanh nghiệp niêm yết,sector-co-dash,True,Nhà thầu dân dụng & nhà xưởng,svg_ok,0,0,0,0,0,0,1,1,,,1144,1806
@@ -2144,25 +1902,25 @@ materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:
 materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(9)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Chỉ số giá theo nhóm vật liệu,chart_ok,1,1,4,64,0,0,0,0,,,1114,485
 materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(9)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Giá so cùng kỳ năm trước,chart_ok,1,1,5,52,0,0,0,0,,,550,778
 materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(9)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,"Vùng nào đang tăng, vùng nào đang giảm?",chart_ok,1,1,1,33,0,0,0,0,,,550,778
-materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá đá xây dựng theo vùng (VND/m3),chart_ok,1,1,6,96,0,0,0,0,,,550,564
-materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Mức giá Q4/2025: vùng nào đắt nhất?,chart_ok,1,1,1,6,0,0,0,0,,,550,564
+materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá đá xây dựng theo vùng (VND/m3),chart_ok,1,1,6,96,0,0,0,0,,,550,644
+materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Mức giá Q4/2025: vùng nào đắt nhất?,chart_ok,1,1,1,6,0,0,0,0,,,550,644
 materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Đá xây dựng: khoảng giá giữa các vùng,chart_ok,1,1,5,80,0,0,0,0,,,1114,519
-materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Đá xây dựng: chênh lệch so với Vùng 2,chart_ok,1,1,5,80,0,0,0,0,,,550,521
-materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Đá xây dựng: bao nhiêu vùng tăng giá so quý trước?,chart_ok,1,1,3,45,0,0,0,0,,,550,521
-materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Thép cuộn CB240 D6: giá theo hãng (đồng/kg),chart_ok,1,1,3,177,0,0,0,0,,,550,538
-materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Chênh lệch giá so với Hòa Phát,chart_ok,1,1,2,118,0,0,0,0,,,550,538
+materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Đá xây dựng: chênh lệch so với Vùng 2,chart_ok,1,1,5,80,0,0,0,0,,,550,543
+materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Đá xây dựng: bao nhiêu vùng tăng giá so quý trước?,chart_ok,1,1,3,45,0,0,0,0,,,550,543
+materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Thép cuộn CB240 D6: giá theo hãng (đồng/kg),chart_ok,1,1,3,177,0,0,0,0,,,550,618
+materials,Bức tranh ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Chênh lệch giá so với Hòa Phát,chart_ok,1,1,2,118,0,0,0,0,,,550,618
 materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(5)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Biên gộp theo nhóm vật liệu (%),chart_ok,1,1,4,76,0,0,0,0,,,535,550
 materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(6)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Doanh thu thuần theo nhóm vật liệu (tỷ đồng),chart_ok,1,1,4,76,0,0,0,0,,,535,550
 materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(9)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Chỉ số giá theo nhóm vật liệu,chart_ok,1,1,4,64,0,0,0,0,,,1114,485
 materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(9)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Giá so cùng kỳ năm trước,chart_ok,1,1,5,52,0,0,0,0,,,550,778
 materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(9)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,"Vùng nào đang tăng, vùng nào đang giảm?",chart_ok,1,1,1,33,0,0,0,0,,,550,778
-materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá đá xây dựng theo vùng (VND/m3),chart_ok,1,1,6,96,0,0,0,0,,,550,564
-materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Mức giá Q4/2025: vùng nào đắt nhất?,chart_ok,1,1,1,6,0,0,0,0,,,550,564
+materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá đá xây dựng theo vùng (VND/m3),chart_ok,1,1,6,96,0,0,0,0,,,550,644
+materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(10)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Mức giá Q4/2025: vùng nào đắt nhất?,chart_ok,1,1,1,6,0,0,0,0,,,550,644
 materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Đá xây dựng: khoảng giá giữa các vùng,chart_ok,1,1,5,80,0,0,0,0,,,1114,519
-materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Đá xây dựng: chênh lệch so với Vùng 2,chart_ok,1,1,5,80,0,0,0,0,,,550,521
-materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Đá xây dựng: bao nhiêu vùng tăng giá so quý trước?,chart_ok,1,1,3,45,0,0,0,0,,,550,521
-materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Thép cuộn CB240 D6: giá theo hãng (đồng/kg),chart_ok,1,1,3,177,0,0,0,0,,,550,538
-materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Chênh lệch giá so với Hòa Phát,chart_ok,1,1,2,118,0,0,0,0,,,550,538
+materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Đá xây dựng: chênh lệch so với Vùng 2,chart_ok,1,1,5,80,0,0,0,0,,,550,543
+materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(11)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Đá xây dựng: bao nhiêu vùng tăng giá so quý trước?,chart_ok,1,1,3,45,0,0,0,0,,,550,543
+materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Thép cuộn CB240 D6: giá theo hãng (đồng/kg),chart_ok,1,1,3,177,0,0,0,0,,,550,618
+materials,Bức tranh ngành > 01Toàn ngành,gen:div.pane-subpane:nth-child(3)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Chênh lệch giá so với Hòa Phát,chart_ok,1,1,2,118,0,0,0,0,,,550,618
 materials,Bức tranh ngành > 02Xi măng,xd-20,True,Sản lượng xi măng (triệu tấn)ⓘ,chart_ok,1,1,1,36,0,0,0,0,,,1114,456
 materials,Bức tranh ngành > 02Xi măng,xd-21,True,Xuất khẩu clinker và xi măng (triệu USD)ⓘ,chart_ok,1,1,1,36,0,0,0,0,,,1114,456
 materials,Bức tranh ngành > 02Xi măng,gen:div.pane-subpane:nth-child(4)>section.pp-panel:nth-child(6)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Giá than Newcastle, cuối tháng (USD/tấn)",chart_ok,1,1,1,25,0,0,0,0,,,1114,473
@@ -2171,12 +1929,66 @@ materials,Bức tranh ngành > 02Xi măng,gen:div.pane-subpane:nth-child(4)>sect
 materials,Bức tranh ngành > 03Đá & cát,gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(6)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá đá 1x2 công bố theo tháng (nghìn đồng/tấn),chart_ok,1,1,1,37,0,0,0,0,,,1114,473
 materials,Bức tranh ngành > 03Đá & cát,gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(8)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Biên gộp VLB, KSB, DHA theo quý (%)",chart_ok,1,1,3,57,0,0,0,0,,,550,507
 materials,Bức tranh ngành > 03Đá & cát,gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(8)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Doanh thu thuần VLB, KSB, DHA theo quý (tỷ đồng)",chart_ok,1,1,3,57,0,0,0,0,,,550,507
-materials,Bức tranh ngành > 04Nhựa đường,xd-22,True,Giá nhựa đường và thanⓘ,chart_ok,1,1,2,61,0,0,0,0,,,1114,500
-materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(8)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Biên gộp PLC theo quý (%),chart_ok,1,1,1,19,0,0,0,0,,,550,487
-materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(8)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Doanh thu thuần PLC theo quý (tỷ đồng),chart_ok,1,1,1,19,0,0,0,0,,,550,487
+materials,Bức tranh ngành > 04Nhựa đường,xd-22,True,Giá nhựa đường và thanⓘ,chart_ok,1,1,2,61,0,0,0,0,,,550,590
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(6)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Nhựa đường SHFE, dầu nhiên liệu SHFE và Brent (chỉ số)",chart_ok,1,1,3,115,0,0,0,0,,,1114,520
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(6)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Nhựa đường SHFE quy USD và giá FOB bán sang Việt Nam (USD/tấn),chart_ok,1,1,3,99,0,0,0,0,,,550,590
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(8)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Nhập khẩu nhựa đường theo tháng (triệu USD),chart_ok,1,1,1,60,0,0,0,0,,,550,526
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(8)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Nhập khẩu nhựa đường theo năm (triệu USD),chart_ok,1,1,1,6,0,0,0,0,,,550,526
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(9)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Nhập khẩu nhựa đường theo nước (triệu USD),chart_ok,1,1,9,54,0,0,0,0,,,1114,554
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(10)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá FOB nhựa đường các nước bán sang Việt Nam (USD/tấn),chart_ok,1,1,5,327,0,0,0,0,,,1114,520
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(10)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Khối lượng các nước bán sang Việt Nam (tấn),chart_ok,1,1,5,368,0,0,0,0,,,550,546
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(10)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Singapore: kim ngạch bán sang Việt Nam đổi do lượng hay do giá? (triệu USD),chart_ok,1,1,2,14,0,0,0,0,,,550,546
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(12)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá công bố nhựa đường 60/70 (đồng/kg),chart_ok,1,1,4,130,0,0,0,0,,,550,679
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Giá PLC 60/70 xá theo kho (đồng/kg),chart_ok,1,1,4,35,0,0,0,0,,,550,679
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(13)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Vốn NSNN thực hiện theo tháng (nghìn tỷ đồng),chart_ok,1,1,1,95,0,0,0,0,,,1114,526
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(15)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Doanh thu PLC theo mảng (tỷ đồng),chart_ok,1,1,4,124,0,0,0,0,,,550,660
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(15)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Doanh thu nhựa đường PLC theo quý (tỷ đồng),chart_ok,1,1,1,31,0,0,0,0,,,550,660
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(16)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Biên gộp PLC theo mảng (%),chart_ok,1,1,4,124,0,0,0,0,,,550,626
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(16)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Lợi nhuận gộp PLC theo mảng (tỷ đồng),chart_ok,1,1,5,131,0,0,0,0,,,550,626
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(17)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Doanh thu, giá vốn, lợi nhuận gộp trên mỗi kg nhựa đường PLC (đồng/kg)",chart_ok,1,1,3,15,0,0,0,0,,,1114,520
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(17)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Sản lượng nhựa đường PLC (tấn),chart_ok,1,1,1,5,0,0,0,0,,,550,577
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(17)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Doanh thu nhựa đường đổi do sản lượng hay giá bán? (tỷ đồng),chart_ok,1,1,2,6,0,0,0,0,,,550,577
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(19)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Tồn kho, phải thu, phải trả PLC (tỷ đồng)",chart_ok,1,1,3,93,0,0,0,0,,,550,626
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(19)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Số ngày thu tiền, tồn kho, trả tiền PLC (ngày)",chart_ok,1,1,4,108,0,0,0,0,,,550,626
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(20)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Lợi nhuận sau thuế và dòng tiền kinh doanh PLC theo quý (tỷ đồng),chart_ok,1,1,2,62,0,0,0,0,,,550,657
+materials,Bức tranh ngành > 04Nhựa đường,gen:div.pane-subpane:nth-child(6)>section.pp-panel:nth-child(20)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Vay ngắn hạn và vốn lưu động thuần PLC (tỷ đồng),chart_ok,1,1,2,62,0,0,0,0,,,550,657
 materials,Bức tranh ngành > 05Kính & gạch,xd-25,True,IIP sản phẩm khoáng phi kim (% so cùng kỳ)ⓘ,chart_ok,1,1,1,24,0,0,0,0,,,1114,456
-materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(8)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Biên gộp VGC theo quý (%),chart_ok,1,1,1,19,0,0,0,0,,,550,487
-materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(8)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Doanh thu thuần VGC theo quý (tỷ đồng),chart_ok,1,1,1,19,0,0,0,0,,,550,487
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(7)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Giá soda ash giao ngay Trung Quốc, cuối quý (CNY/tấn)",chart_ok,1,1,1,20,0,0,0,0,,,1114,492
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(7)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Trị giá nhập khẩu soda ash HS 283620 của Việt Nam (triệu USD),chart_ok,1,1,1,60,0,0,0,0,,,550,537
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(7)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Nhập khẩu soda ash HS 283620 theo nước (triệu USD),chart_ok,1,1,7,35,0,0,0,0,,,550,537
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(8)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Giá năng lượng tham chiếu quốc tế, chỉ số bình quân 2024 = 100",chart_ok,1,1,4,379,0,0,0,0,,,550,591
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(8)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"LPG, dầu FO, than nhiệt cuối quý, chỉ số Q1/2022 = 100",chart_ok,1,1,3,60,0,0,0,0,,,550,591
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(12)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Trị giá nhập khẩu, xuất khẩu thủy tinh và sản phẩm thủy tinh của Việt Nam (triệu USD)",chart_ok,1,1,2,190,0,0,0,0,,,1114,554
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Trị giá xuất khẩu sản phẩm gốm, sứ của Việt Nam (triệu USD)",chart_ok,1,1,1,95,0,0,0,0,,,550,548
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(12)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Nhập khẩu thủy tinh và sản phẩm thủy tinh theo nước (triệu USD),chart_ok,1,1,4,376,0,0,0,0,,,550,548
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(13)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Trị giá nhập khẩu, xuất khẩu kính nổi HS 7005 của Việt Nam (triệu USD)",chart_ok,1,1,3,180,0,0,0,0,,,1114,554
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(13)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Kính nổi HS 7005 theo năm: nhập, xuất, nhập ròng (triệu USD)",chart_ok,1,1,3,18,0,0,0,0,,,550,565
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(13)>div.grid:nth-child(4)>div.card:nth-child(1),False,Nhập khẩu kính nổi HS 7005 theo nước (triệu USD),chart_ok,1,1,7,35,0,0,0,0,,,550,565
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(13)>div.grid:nth-child(4)>div.card:nth-child(2),False,Nhập khẩu kính nổi theo loại HS 6 số (triệu USD),chart_ok,1,1,3,18,0,0,0,0,,,550,591
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(13)>div.grid:nth-child(4)>div.card:nth-child(3),False,"Kính an toàn HS 7007 và kính hộp HS 7008: nhập, xuất theo năm (triệu USD)",chart_ok,1,1,4,24,0,0,0,0,,,550,591
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(14)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Trị giá xuất khẩu kính nổi HS 7005 sang Việt Nam do từng nước báo cáo (triệu USD),chart_ok,1,1,5,441,0,0,0,0,,,550,623
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(14)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Đơn giá FOB kính nổi HS 7005 xuất sang Việt Nam theo nước (USD/tấn),chart_ok,1,1,3,252,0,0,0,0,,,550,623
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(15)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Trị giá nhập khẩu, xuất khẩu gạch ốp lát HS 6907 của Việt Nam (triệu USD)",chart_ok,1,1,3,180,0,0,0,0,,,550,603
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(15)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Xuất khẩu gạch ốp lát theo loại HS 6 số (triệu USD),chart_ok,1,1,3,18,0,0,0,0,,,550,603
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(15)>div.grid:nth-child(4)>div.card:nth-child(1),False,Nhập khẩu gạch ốp lát HS 690721 theo nước (triệu USD),chart_ok,1,1,7,42,0,0,0,0,,,550,534
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(15)>div.grid:nth-child(4)>div.card:nth-child(2),False,Xuất khẩu gạch ốp lát HS 6907 theo thị trường (triệu USD),chart_ok,1,1,7,35,0,0,0,0,,,550,534
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(16)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Trị giá xuất khẩu gạch ốp lát HS 690721 sang Việt Nam do từng nước báo cáo (triệu USD),chart_ok,1,1,5,429,0,0,0,0,,,550,623
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(16)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Đơn giá FOB gạch ốp lát HS 690721 xuất sang Việt Nam theo nước (USD/tấn),chart_ok,1,1,3,244,0,0,0,0,,,550,623
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(17)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,"Trị giá nhập khẩu, xuất khẩu sứ vệ sinh HS 6910 của Việt Nam (triệu USD)",chart_ok,1,1,3,180,0,0,0,0,,,1114,554
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(17)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Sứ vệ sinh HS 6910 theo năm: nhập, xuất, xuất ròng (triệu USD)",chart_ok,1,1,3,18,0,0,0,0,,,550,534
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(17)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Xuất khẩu sứ vệ sinh HS 6910 theo thị trường (triệu USD),chart_ok,1,1,7,35,0,0,0,0,,,550,534
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(19)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Căn hộ thương mại hoàn thành trên cả nước (căn),chart_ok,1,1,1,26,0,0,0,0,,,1114,492
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(20)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Số ngày tồn kho theo doanh nghiệp (ngày),chart_ok,1,1,4,72,0,0,0,0,,,1114,520
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(20)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Tồn kho thuần theo doanh nghiệp (tỷ đồng),chart_ok,1,1,5,95,0,0,0,0,,,550,492
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(20)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Tồn kho thuần VGC hợp nhất (tỷ đồng),chart_ok,1,1,1,19,0,0,0,0,,,550,492
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(22)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Doanh thu VLXD của VGC theo nhóm sản phẩm (tỷ đồng),chart_ok,1,1,4,76,0,0,0,0,,,550,657
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(22)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Kính: doanh thu theo quý (tỷ đồng),chart_ok,1,1,1,19,0,0,0,0,,,550,657
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(23)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Lợi nhuận gộp theo nhóm sản phẩm VGC (tỷ đồng),chart_ok,1,1,4,76,0,0,0,0,,,1114,520
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(23)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,Thay đổi lợi nhuận gộp Q3/2026 so với Q3/2025 theo nhóm (tỷ đồng),chart_ok,1,1,1,5,0,0,0,0,,,550,485
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(23)>div.pp-sup1:nth-child(4)>div.card:nth-child(1),False,Cơ cấu lợi nhuận gộp VLXD của VGC (%),chart_ok,1,1,4,76,0,0,0,0,,,550,485
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(24)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Biên gộp mảng VLXD của VGC (%),chart_ok,1,1,1,19,0,0,0,0,,,1114,526
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(25)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Doanh thu thuần doanh nghiệp gạch niêm yết theo quý (tỷ đồng),chart_ok,1,1,5,95,0,0,0,0,,,550,657
+materials,Bức tranh ngành > 05Kính & gạch,gen:div.pane-subpane:nth-child(7)>section.pp-panel:nth-child(25)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,LNST và dòng tiền kinh doanh 4 quý Q4/2025–Q3/2026 (tỷ đồng),chart_ok,1,1,2,10,0,0,0,0,,,550,657
 materials,Bức tranh ngành > 06Chính sách,vlxd-cs-01,True,Thuế xuất khẩu clinker giảm còn 5% đến khi nào?,svg_ok,0,0,0,0,0,0,1,0,,,896,586
 materials,Bức tranh ngành > 06Chính sách,vlxd-cs-02,True,"CBAM của EU đánh vào xi măng xuất khẩu từ năm nào, nặng đến đâu?",svg_ok,0,0,0,0,0,0,1,0,,,896,680
 materials,Bức tranh ngành > 1. Xuất khẩu & thương mại,vlxd-cs-01,True,Thuế xuất khẩu clinker giảm còn 5% đến khi nào?,svg_ok,0,0,0,0,0,0,1,0,,,896,586
@@ -2310,7 +2122,7 @@ plastic,Bức tranh ngành > 01Nhựa thế giới,nh-26,True,Doanh thu nhựa b
 plastic,Bức tranh ngành > 01Nhựa thế giới,nh-27,True,Nhựa bao bì thế giới theo ứng dụng,table,0,0,0,0,0,0,0,1,,,550,307
 plastic,Bức tranh ngành > 01Nhựa thế giới,nh-29,True,Dự báo tăng trưởng ngành xây dựng theo khu vực (%/năm)ⓘ,chart_ok,1,1,1,6,0,0,0,0,,,1114,427
 plastic,Bức tranh ngành > 02Nhựa Việt Nam,nh-31,True,"Chất dẻo nguyên liệu (hạt nhựa) xuất, nhập khẩu (nghìn tấn)ⓘ",chart_ok,1,1,2,10,0,0,0,0,,,550,522
-plastic,Bức tranh ngành > 02Nhựa Việt Nam,nh-30,True,Cơ cấu tiêu thụ hạt nhựa Việt Nam,svg_empty,0,0,0,0,0,0,1,1,,,550,522
+plastic,Bức tranh ngành > 02Nhựa Việt Nam,nh-30,True,Cơ cấu tiêu thụ hạt nhựa Việt Nam,svg_ok,0,0,0,0,0,0,1,1,,,550,522
 plastic,Bức tranh ngành > 02Nhựa Việt Nam,nh-33,True,Máy móc ngành nhựa nhập khẩu theo nước (% giá trị)ⓘ,non_chart,0,0,0,0,0,0,0,0,,,1114,285
 plastic,Bức tranh ngành > 02Nhựa Việt Nam,nh-36,True,Thị phần ống nhựa Việt Nam (%)ⓘ,non_chart,0,0,0,0,0,0,0,0,,,550,263
 plastic,Bức tranh ngành > 02Nhựa Việt Nam,nh-38,True,Cơ cấu giá trị bao bì nhựa Việt Nam,table,0,0,0,0,0,0,0,1,,,550,263
@@ -3483,29 +3295,29 @@ fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-30,True,Sản lượng 
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-31,True,Sản lượng phân urê lũy kế 10 tháng đầu nămⓘ,chart_ok,1,1,1,8,0,0,0,0,,,550,457
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-32,True,"Sản lượng phân urê tăng giảm bao nhiêu so cùng kỳ, từng tháng",non_chart,0,0,0,0,0,0,0,0,,,550,457
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-u-cap,True,Công suất thiết kế Urê theo nhà máyⓘ,chart_ok,1,1,1,4,0,0,0,0,,,1114,537
-fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-10,True,Giá urê thế giới — so cùng thángⓘ,chart_ok,1,1,4,46,0,0,0,0,,,550,565
+fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-10,True,Giá urê thế giới — so cùng thángⓘ,chart_ok,1,1,4,47,0,0,0,0,,,550,565
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-13,True,"Giá urê tăng giảm bao nhiêu so cùng kỳ, từng tháng",non_chart,0,0,0,0,0,0,0,0,,,550,565
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-11,True,Urê tương lai Trịnh Châu — 1 nămⓘ,chart_ok,1,1,1,260,0,0,0,0,,,1114,537
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-c-gas-gm,True,"Biên lợi nhuận gộp DPM, DCM theo quýⓘ",chart_ok,1,1,2,46,0,0,0,0,,,550,537
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-c-gas-px,True,"Giá urê thế giới, bình quân quýⓘ",chart_ok,1,1,1,23,0,0,0,0,,,550,537
 fertilizer,Bức tranh ngành > 02Phân đạm (urê),pb-c-coal-gm,True,Biên gộp: urê từ than (DHB) so với urê từ khí (DPM + DCM)ⓘ,chart_ok,1,1,2,45,0,0,0,0,,,1114,565
-fertilizer,Bức tranh ngành > 02Phân đạm (urê),gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(7)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá khí tự nhiên theo khu vực,chart_ok,1,1,3,282,0,0,0,0,,,550,565
-fertilizer,Bức tranh ngành > 02Phân đạm (urê),gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(7)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Dầu Brent, bình quân thángⓘ",chart_ok,1,1,1,70,0,0,0,0,,,550,565
-fertilizer,Bức tranh ngành > 03Nguồn khí,pb-c-intl-gas,True,Giá khí tự nhiên theo khu vực,chart_ok,1,1,3,282,0,0,0,0,,,550,485
+fertilizer,Bức tranh ngành > 02Phân đạm (urê),gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(7)>div.pp-main:nth-child(2)>div.card:nth-child(1),False,Giá khí tự nhiên theo khu vực,chart_ok,1,1,3,285,0,0,0,0,,,550,565
+fertilizer,Bức tranh ngành > 02Phân đạm (urê),gen:div.pane-subpane:nth-child(5)>section.pp-panel:nth-child(7)>div.pp-sup1:nth-child(3)>div.card:nth-child(1),False,"Dầu Brent, bình quân thángⓘ",chart_ok,1,1,1,71,0,0,0,0,,,550,565
+fertilizer,Bức tranh ngành > 03Nguồn khí,pb-c-intl-gas,True,Giá khí tự nhiên theo khu vực,chart_ok,1,1,3,285,0,0,0,0,,,550,485
 fertilizer,Bức tranh ngành > 03Nguồn khí,pb-c-intl-heat,True,"Giá khí châu Âu tăng giảm bao nhiêu so cùng kỳ, từng tháng",non_chart,0,0,0,0,0,0,0,0,,,550,485
-fertilizer,Bức tranh ngành > 03Nguồn khí,pb-u-brent,True,"Dầu Brent, bình quân thángⓘ",chart_ok,1,1,1,70,0,0,0,0,,,550,457
+fertilizer,Bức tranh ngành > 03Nguồn khí,pb-u-brent,True,"Dầu Brent, bình quân thángⓘ",chart_ok,1,1,1,71,0,0,0,0,,,550,457
 fertilizer,Bức tranh ngành > 03Nguồn khí,pb-c-gas-brent,True,"Dầu Brent, bình quân quýⓘ",chart_ok,1,1,1,23,0,0,0,0,,,550,457
 fertilizer,Bức tranh ngành > 03Nguồn khí,pb-c-gas-map,True,Bản đồ hệ thống cung cấp khí Việt Nam,svg_ok,0,0,0,0,0,0,1,1,,,1114,2224
 fertilizer,Bức tranh ngành > 03Nguồn khí,pb-c-gas-pipes,True,So sánh các hệ thống đường ống theo bể,table,0,0,0,0,0,0,0,1,,,1064,1150
 fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-p-chain,True,Chuỗi giá trị sản xuất DAP,svg_ok,0,0,0,0,0,0,1,0,,,1114,425
-fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-c-phos-px,True,"Giá DAP, TSP và quặng phosphateⓘ",chart_ok,1,1,3,210,0,0,0,0,,,1114,565
+fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-c-phos-px,True,"Giá DAP, TSP và quặng phosphateⓘ",chart_ok,1,1,3,213,0,0,0,0,,,1114,565
 fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-p-cap,True,Công suất thiết kế phân bón gốc phosphate theo nhà máyⓘ,chart_ok,1,1,4,9,0,0,0,0,,,1114,708
-fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-15,True,Giá DAP thế giới — so cùng tháng,chart_ok,1,1,4,46,0,0,0,0,,,550,565
+fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-15,True,Giá DAP thế giới — so cùng tháng,chart_ok,1,1,4,47,0,0,0,0,,,550,565
 fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-16,True,"Giá DAP tăng giảm bao nhiêu so cùng kỳ, từng tháng",non_chart,0,0,0,0,0,0,0,0,,,550,565
 fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-c-phos-gm,True,"Biên gộp DDV, LAS, VAF, NFC theo quý",chart_ok,1,1,4,92,0,0,0,0,,,550,537
 fertilizer,Bức tranh ngành > 04Phân lân & DAP,pb-c-phos-dapq,True,"Giá DAP, bình quân quý",chart_ok,1,1,1,23,0,0,0,0,,,550,537
 fertilizer,Bức tranh ngành > 05NPK & kali,pb-n-chain,True,Chuỗi giá trị sản xuất NPK,svg_ok,0,0,0,0,0,0,1,0,,,1114,494
-fertilizer,Bức tranh ngành > 05NPK & kali,pb-17,True,Giá kali clorua thế giới — so cùng tháng,chart_ok,1,1,4,46,0,0,0,0,,,550,565
+fertilizer,Bức tranh ngành > 05NPK & kali,pb-17,True,Giá kali clorua thế giới — so cùng tháng,chart_ok,1,1,4,47,0,0,0,0,,,550,565
 fertilizer,Bức tranh ngành > 05NPK & kali,pb-18,True,"Giá kali tăng giảm bao nhiêu so cùng kỳ, từng tháng",non_chart,0,0,0,0,0,0,0,0,,,550,565
 fertilizer,Bức tranh ngành > 05NPK & kali,pb-33,True,Sản lượng phân NPK — so cùng thángⓘ,chart_ok,1,1,4,46,0,0,0,0,,,1114,499
 fertilizer,Bức tranh ngành > 05NPK & kali,pb-35,True,Sản lượng phân NPK lũy kế 10 tháng đầu nămⓘ,chart_ok,1,1,1,8,0,0,0,0,,,550,479
@@ -3630,8 +3442,8 @@ chloralkali,Tài chính ngành,xc-fin-season,True,Tính mùa vụ của lợi nh
 chloralkali,Tài chính ngành,xc-fin-breadth,True,Tăng trưởng lợi nhuận lan rộng hay tập trung?,chart_ok,1,1,5,135,0,0,0,0,,,550,539
 chloralkali,Tài chính ngành,xc-fin-margin,True,Biên lợi nhuận theo thời gian (%),chart_ok,1,1,4,112,0,0,0,0,,,550,643
 chloralkali,Tài chính ngành,xc-fin-cost,True,Cơ cấu chi phí trên 100 đồng doanh thu,chart_ok,1,1,6,12,0,0,0,0,,,550,643
-chloralkali,Tài chính ngành,xc-fin-capex,True,CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,2,49,0,0,0,0,,,550,594
-chloralkali,Tài chính ngành,xc-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,142,0,0,0,0,,,550,594
+chloralkali,Tài chính ngành,xc-fin-capex,True,CAPEX toàn ngành theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,2,49,0,0,0,0,,,550,616
+chloralkali,Tài chính ngành,xc-fin-intensity,True,Cường độ đầu tư,chart_ok,1,1,5,142,0,0,0,0,,,550,616
 chloralkali,Tài chính ngành,xc-fin-cip,True,XDCB dở dang theo nhóm doanh nghiệp,chart_ok,1,1,2,62,0,0,0,0,,,550,565
 chloralkali,Tài chính ngành,xc-fin-funding,True,CAPEX được tài trợ bằng nguồn nào? (tỷ đồng),chart_ok,1,1,6,168,0,0,0,0,,,550,565
 chloralkali,Tài chính ngành,xc-fin-recv,True,Phải thu khách hàng theo nhóm doanh nghiệp (tỷ đồng),chart_ok,1,1,2,62,0,0,0,0,,,1114,611
@@ -3796,23 +3608,23 @@ rubber,Tổng quan ngành > 00Bản đồ ngànhChuỗi giá trị · vùng tr�
 rubber,Bức tranh ngành,cs-10,True,TSR 20 và RSS 3 — bình quân thángⓘ,chart_ok,1,1,2,190,0,0,0,0,,,550,530
 rubber,Bức tranh ngành,cs-12,True,TSR 20 — so cùng tháng,chart_ok,1,1,4,47,0,0,0,0,,,550,530
 rubber,Bức tranh ngành,cs-11,True,Chênh RSS 3 − TSR 20ⓘ,chart_ok,1,1,1,95,0,0,0,0,,,1114,419
-rubber,Bức tranh ngành,cs-13,True,Giá cao su khu vực theo ngàyⓘ,chart_ok,1,1,3,725,0,0,0,0,,,1114,530
+rubber,Bức tranh ngành,cs-13,True,Giá cao su khu vực theo ngàyⓘ,chart_ok,1,1,3,722,0,0,0,0,,,1114,530
 rubber,Bức tranh ngành,cs-14,True,"SVR 10 − trung vị (STR 20, SIR 20, SMR 20)ⓘ",chart_ok,1,1,1,250,0,0,0,0,,,550,511
 rubber,Bức tranh ngành,cs-15,True,Giá khu vực — bình quân tháng,chart_ok,1,1,5,235,0,0,0,0,,,550,511
 rubber,Bức tranh ngành,cs-16,True,"SHFE RU, INE NR so với SVR 10 và TSR 20ⓘ",chart_ok,1,1,4,190,0,0,0,0,,,535,579
 rubber,Bức tranh ngành,cs-17,True,Khối lượng và vị thế mở — 1 nămⓘ,chart_ok,1,1,2,500,0,0,0,0,,,535,579
 rubber,Bức tranh ngành,cs-18,True,Cao su butadiene SHFE BR so với cao su tự nhiên SHFE RUⓘ,chart_ok,1,1,2,84,0,0,0,0,,,550,530
-rubber,Bức tranh ngành,cs-19,True,Dầu Brentⓘ,chart_ok,1,1,2,497,0,0,0,0,,,550,530
+rubber,Bức tranh ngành,cs-19,True,Dầu Brentⓘ,chart_ok,1,1,2,495,0,0,0,0,,,550,530
 rubber,Bức tranh ngành > 01Giá cao su,cs-10,True,TSR 20 và RSS 3 — bình quân thángⓘ,chart_ok,1,1,2,190,0,0,0,0,,,550,530
 rubber,Bức tranh ngành > 01Giá cao su,cs-12,True,TSR 20 — so cùng tháng,chart_ok,1,1,4,47,0,0,0,0,,,550,530
 rubber,Bức tranh ngành > 01Giá cao su,cs-11,True,Chênh RSS 3 − TSR 20ⓘ,chart_ok,1,1,1,95,0,0,0,0,,,1114,419
-rubber,Bức tranh ngành > 01Giá cao su,cs-13,True,Giá cao su khu vực theo ngàyⓘ,chart_ok,1,1,3,725,0,0,0,0,,,1114,530
+rubber,Bức tranh ngành > 01Giá cao su,cs-13,True,Giá cao su khu vực theo ngàyⓘ,chart_ok,1,1,3,722,0,0,0,0,,,1114,530
 rubber,Bức tranh ngành > 01Giá cao su,cs-14,True,"SVR 10 − trung vị (STR 20, SIR 20, SMR 20)ⓘ",chart_ok,1,1,1,250,0,0,0,0,,,550,511
 rubber,Bức tranh ngành > 01Giá cao su,cs-15,True,Giá khu vực — bình quân tháng,chart_ok,1,1,5,235,0,0,0,0,,,550,511
 rubber,Bức tranh ngành > 01Giá cao su,cs-16,True,"SHFE RU, INE NR so với SVR 10 và TSR 20ⓘ",chart_ok,1,1,4,190,0,0,0,0,,,535,579
 rubber,Bức tranh ngành > 01Giá cao su,cs-17,True,Khối lượng và vị thế mở — 1 nămⓘ,chart_ok,1,1,2,500,0,0,0,0,,,535,579
 rubber,Bức tranh ngành > 01Giá cao su,cs-18,True,Cao su butadiene SHFE BR so với cao su tự nhiên SHFE RUⓘ,chart_ok,1,1,2,84,0,0,0,0,,,550,530
-rubber,Bức tranh ngành > 01Giá cao su,cs-19,True,Dầu Brentⓘ,chart_ok,1,1,2,497,0,0,0,0,,,550,530
+rubber,Bức tranh ngành > 01Giá cao su,cs-19,True,Dầu Brentⓘ,chart_ok,1,1,2,495,0,0,0,0,,,550,530
 rubber,Bức tranh ngành > 02Xuất khẩu Việt Nam,cs-20,True,Lượng xuất khẩu cao suⓘ,chart_ok,1,1,1,95,0,0,0,0,,,1114,471
 rubber,Bức tranh ngành > 02Xuất khẩu Việt Nam,cs-24,True,Lượng xuất khẩu — so cùng tháng,chart_ok,1,1,4,47,0,0,0,0,,,550,485
 rubber,Bức tranh ngành > 02Xuất khẩu Việt Nam,cs-25,True,"Lượng xuất khẩu tăng giảm bao nhiêu so cùng kỳ, từng tháng",non_chart,0,0,0,0,0,0,0,0,,,550,485
@@ -3826,7 +3638,7 @@ rubber,Bức tranh ngành > 03Cầu Trung Quốc,cs-31,True,Xuất khẩu lốp 
 rubber,Bức tranh ngành > 03Cầu Trung Quốc,cs-32,True,Doanh số xe thương mại Trung Quốcⓘ,chart_ok,1,1,1,22,0,0,0,0,,,535,582
 rubber,Bức tranh ngành > 04Cung & tồn kho,cs-44,True,"Sản lượng, diện tích thu hoạch, năng suất theo nước",chart_ok,1,1,5,75,0,0,0,0,,,1114,649
 rubber,Bức tranh ngành > 04Cung & tồn kho,cs-43,True,Cung cầu cao su tự nhiên thế giớiⓘ,chart_ok,1,1,3,6,0,0,0,0,,,535,587
-rubber,Bức tranh ngành > 04Cung & tồn kho,cs-42,True,"Malaysia: sản lượng, tiêu thụ, xuất khẩu cao su tự nhiên",chart_ok,1,1,2,23,0,0,0,0,,,535,587
+rubber,Bức tranh ngành > 04Cung & tồn kho,cs-42,True,"Malaysia: sản lượng, tiêu thụ, xuất khẩu cao su tự nhiên",chart_ok,1,1,2,27,0,0,0,0,,,535,587
 rubber,Bức tranh ngành > 04Cung & tồn kho,cs-40,True,Tồn kho cao su trên sàn Trung Quốcⓘ,chart_ok,1,1,2,398,0,0,0,0,,,550,610
 rubber,Bức tranh ngành > 04Cung & tồn kho,cs-41,True,Tồn kho cao su tự nhiên Malaysiaⓘ,chart_ok,1,1,1,8,0,0,0,0,,,550,610
 rubber,Bức tranh ngành > 05Chính sách,cs-cs-01,True,"Đất cao su giao cho KCN, hạ tầng đem về cho GVR bao nhiêu tiền mỗi năm?",svg_ok,0,0,0,0,0,0,1,0,,,896,678
