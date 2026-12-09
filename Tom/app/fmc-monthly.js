@@ -65,6 +65,24 @@
     return {label, value, color: palette[color], type, axis, extra};
   }
 
+  // Ô sản lượng không do bản tin tháng công bố trực tiếp: phương pháp + công thức
+  const byPeriod = new Map((rows || []).map(r => [r.period, r]));
+  function methodLines(e) {
+    if (!e || !['derived', 'estimate'].includes(e.status)) return [];
+    const lines = [e.status === 'estimate' ? 'Ước tính (không phải số công bố)' : 'Tính từ quyết toán quý (BCTC hợp nhất) trừ các tháng đã công bố'];
+    if (e.quote) lines.push(e.quote);
+    if (e.notes) lines.push(e.notes);
+    return lines;
+  }
+  function yoyInputs(row, metric) {
+    if (!row || row.yoy_pct?.[metric] == null) return [];
+    const [y, m] = row.period.split('-');
+    const base = byPeriod.get(`${+y - 1}-${m}`);
+    const flag = [[row, 'kỳ này'], [base, 'kỳ gốc']].filter(([r]) => ['derived', 'estimate'].includes(r?.evidence?.[metric]?.status))
+      .map(([r, label]) => `${label} ${date(r.period)} ${r.evidence[metric].status === 'estimate' ? 'là số ước tính' : 'là số tính từ quyết toán quý'}`);
+    return flag.length ? ['Có đầu vào không công bố trực tiếp: ' + flag.join('; ')] : [];
+  }
+
   // Tooltip của cột doanh số: nhãn gốc, phạm vi, trạng thái, nguồn, ngày công bố, YoY FMC công bố
   function salesDetail(row) {
     const c = row?.chart_sales;
@@ -184,8 +202,17 @@
           options: {animation: false, responsive: true, maintainAspectRatio: false,
             interaction: {mode: 'index', intersect: false},
             plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8}},
-              tooltip: {callbacks: {label: ctx => `${ctx.dataset.label}: ${fmt(ctx.parsed.y, 2)} ${ctx.dataset.unit}`,
-                ...(opts.detail ? {afterLabel: ctx => ctx.dataset.type === 'bar' ? opts.detail(points[ctx.dataIndex]) : []} : {})}}},
+              tooltip: {callbacks: {label: ctx => {
+                  const e = ctx.dataset.metric && points[ctx.dataIndex]?.evidence?.[ctx.dataset.metric];
+                  const digits = ctx.dataset.unit === 'tấn' ? 0 : 2;   // tấn: lưu phần thập phân, chỉ làm tròn khi hiển thị
+                  return `${ctx.dataset.label}: ${e?.status === 'estimate' ? '≈' : ''}${fmt(ctx.parsed.y, digits)} ${ctx.dataset.unit}`;
+                },
+                afterLabel: ctx => {
+                  if (opts.detail && ctx.dataset.type === 'bar') return opts.detail(points[ctx.dataIndex]);
+                  if (ctx.dataset.metric) return methodLines(points[ctx.dataIndex]?.evidence?.[ctx.dataset.metric]);
+                  if (ctx.dataset.yoyOf) return yoyInputs(points[ctx.dataIndex], ctx.dataset.yoyOf);
+                  return [];
+                }}}},
             scales: {x: {ticks: {maxTicksLimit: 12, maxRotation: 0}, grid: {display: false}},
               y: {beginAtZero: opts.zero ?? false, title: {display: true, text: axis}},
               ...(opts.right ? {y1: {position: 'right', grid: {drawOnChartArea: false},
@@ -245,8 +272,8 @@
     const shrimp = section('Sản lượng và hiệu suất tiêu thụ');
     const shrimpMetric = 'shrimp_sales_tonnes';
     card(shrimp, 'volume', 'Tôm thành phẩm sản xuất và tiêu thụ', 'tấn', [
-      plot('Sản xuất', r => r.shrimp_production_tonnes, 0, 'bar'),
-      plot('Tiêu thụ', r => r.shrimp_sales_tonnes, 1, 'bar'),
+      plot('Sản xuất', r => r.shrimp_production_tonnes, 0, 'bar', 'y', {metric: 'shrimp_production_tonnes'}),
+      plot('Tiêu thụ', r => r.shrimp_sales_tonnes, 1, 'bar', 'y', {metric: 'shrimp_sales_tonnes'}),
     ], {zero: true, metric: shrimpMetric});
     card(shrimp, 'volume-yoy', 'Tăng trưởng sản lượng tôm', '%', [
       plot('Sản xuất', r => r.yoy_pct.shrimp_production_tonnes, 0),
@@ -254,9 +281,9 @@
     ], {metric: shrimpMetric});
     if (rows.some(r => r.agricultural_sales_tonnes != null)) {
       card(section('Nông sản'), 'agri', 'Nông sản thành phẩm sản xuất và tiêu thụ', 'tấn', [
-        plot('Sản xuất', r => r.agricultural_production_tonnes, 0, 'bar'),
-        plot('Tiêu thụ', r => r.agricultural_sales_tonnes, 1, 'bar'),
-        plot('Tiêu thụ YoY', r => r.yoy_pct.agricultural_sales_tonnes, 2, 'line', 'y1'),
+        plot('Sản xuất', r => r.agricultural_production_tonnes, 0, 'bar', 'y', {metric: 'agricultural_production_tonnes'}),
+        plot('Tiêu thụ', r => r.agricultural_sales_tonnes, 1, 'bar', 'y', {metric: 'agricultural_sales_tonnes'}),
+        plot('Tiêu thụ YoY', r => r.yoy_pct.agricultural_sales_tonnes, 2, 'line', 'y1', {yoyOf: 'agricultural_sales_tonnes'}),
       ], {metric: 'agricultural_sales_tonnes', zero: true, right: '% YoY'});
     }
     if (rows.some(r => r.relative_growth_pp != null)) {

@@ -3384,10 +3384,10 @@
   {
    "period": "2023-12",
    "sales_usd": null,
-   "shrimp_production_tonnes": null,
-   "shrimp_sales_tonnes": null,
-   "agricultural_production_tonnes": null,
-   "agricultural_sales_tonnes": null,
+   "shrimp_production_tonnes": 1186.19,
+   "shrimp_sales_tonnes": 1587.46,
+   "agricultural_production_tonnes": 138.96,
+   "agricultural_sales_tonnes": 74.22,
    "shrimp_revenue_usd": null,
    "agricultural_revenue_usd": null,
    "farm_harvest_tonnes": null,
@@ -3428,15 +3428,120 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": null,
-   "production_minus_sales_tonnes": null,
+   "sell_through_pct": 133.82847604515297,
+   "production_minus_sales_tonnes": -401.27,
    "production_minus_sales_ytd_tonnes": null,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
    "reference_sales_usd": null,
    "chart_sales": null,
-   "evidence": {}
+   "evidence": {
+    "agricultural_production_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 1569,07 − 1195,11 − 133 − 102 = 138,96",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 1569,07 − 1195,11 − 133 − 102 = 138,96",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf"
+       },
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/10/18/20241018_20241018___fmc___bctc_hop_nhat_quy_3_2024.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-10-dat-1845-trieu-usd-bang-95-cung-ky-post333145.html"
+       },
+       {
+        "url": "https://amp.baodautu.vn/thuc-pham-sao-ta-ghi-nhan-doanh-so-tang-truong-duong-trong-thang-112023-d204271.html"
+       }
+      ]
+     }
+    },
+    "agricultural_sales_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 1365,67 − 1041,45 − 137 − 113 = 74,22",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 1365,67 − 1041,45 − 137 − 113 = 74,22",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf"
+       },
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/10/18/20241018_20241018___fmc___bctc_hop_nhat_quy_3_2024.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-10-dat-1845-trieu-usd-bang-95-cung-ky-post333145.html"
+       },
+       {
+        "url": "https://amp.baodautu.vn/thuc-pham-sao-ta-ghi-nhan-doanh-so-tang-truong-duong-trong-thang-112023-d204271.html"
+       }
+      ]
+     }
+    },
+    "shrimp_production_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 21198,46 − 15992,27 − 2569 − 1451 = 1186,19",
+     "scope": "consolidated",
+     "label_text": "Tôm đông (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 21198,46 − 15992,27 − 2569 − 1451 = 1186,19",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf"
+       },
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/10/18/20241018_20241018___fmc___bctc_hop_nhat_quy_3_2024.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-10-dat-1845-trieu-usd-bang-95-cung-ky-post333145.html"
+       },
+       {
+        "url": "https://amp.baodautu.vn/thuc-pham-sao-ta-ghi-nhan-doanh-so-tang-truong-duong-trong-thang-112023-d204271.html"
+       }
+      ]
+     }
+    },
+    "shrimp_sales_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 17342,11 − 12471,65 − 1659 − 1624 = 1587,46",
+     "scope": "consolidated",
+     "label_text": "Hàng thủy sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Năm 2023 hợp nhất (BCTN 2023) − 9T/2023 (cột cùng kỳ, tóm lược quyết toán trang 3 BCTC hợp nhất Q3/2024) − T10/2023 − T11/2023: 17342,11 − 12471,65 − 1659 − 1624 = 1587,46",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2024/04/12/20240412_20240412_-_FMC_-_BAO_CAO_THUONG_NIEN_NAM_2023.pdf"
+       },
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/10/18/20241018_20241018___fmc___bctc_hop_nhat_quy_3_2024.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-10-dat-1845-trieu-usd-bang-95-cung-ky-post333145.html"
+       },
+       {
+        "url": "https://amp.baodautu.vn/thuc-pham-sao-ta-ghi-nhan-doanh-so-tang-truong-duong-trong-thang-112023-d204271.html"
+       }
+      ]
+     }
+    }
+   }
   },
   {
    "period": "2024-01",
@@ -3465,10 +3570,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 5.3794,
+    "shrimp_sales_tonnes": 1.6719,
+    "agricultural_production_tonnes": -53.2239,
+    "agricultural_sales_tonnes": 154.6483,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -3974,10 +4079,10 @@
   {
    "period": "2024-06",
    "sales_usd": null,
-   "shrimp_production_tonnes": null,
-   "shrimp_sales_tonnes": null,
-   "agricultural_production_tonnes": null,
-   "agricultural_sales_tonnes": null,
+   "shrimp_production_tonnes": 2192,
+   "shrimp_sales_tonnes": 1230,
+   "agricultural_production_tonnes": 47,
+   "agricultural_sales_tonnes": 125,
    "shrimp_revenue_usd": null,
    "agricultural_revenue_usd": null,
    "farm_harvest_tonnes": null,
@@ -3998,10 +4103,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": -8.2461,
+    "shrimp_sales_tonnes": -13.3192,
+    "agricultural_production_tonnes": -76.7327,
+    "agricultural_sales_tonnes": 1.626,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -4018,9 +4123,9 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": null,
-   "production_minus_sales_tonnes": null,
-   "production_minus_sales_ytd_tonnes": null,
+   "sell_through_pct": 56.11313868613139,
+   "production_minus_sales_tonnes": 962,
+   "production_minus_sales_ytd_tonnes": 2519.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/vuot-kho-nua-dau-nam-dn-xuat-khau-tom-no-luc-tang-toc-nua-cuoi-nam-31090.html",
@@ -4031,6 +4136,98 @@
     "value_usd": 13460000.0
    },
    "evidence": {
+    "agricultural_production_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-4-dat-1632-trieu-usd-giam-15-so-voi-thang-truoc-post344545.html"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-so-thang-5-cua-sao-ta-tang-43-so-voi-cung-ky-2024638423806.htm"
+       }
+      ]
+     }
+    },
+    "agricultural_sales_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-4-dat-1632-trieu-usd-giam-15-so-voi-thang-truoc-post344545.html"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-so-thang-5-cua-sao-ta-tang-43-so-voi-cung-ky-2024638423806.htm"
+       }
+      ]
+     }
+    },
+    "shrimp_production_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+     "scope": "consolidated",
+     "label_text": "Tôm đông (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-4-dat-1632-trieu-usd-giam-15-so-voi-thang-truoc-post344545.html"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-so-thang-5-cua-sao-ta-tang-43-so-voi-cung-ky-2024638423806.htm"
+       }
+      ]
+     }
+    },
+    "shrimp_sales_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+     "scope": "consolidated",
+     "label_text": "Hàng thủy sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý II/2024 (cột riêng quý, tóm lược quyết toán trang 3 BCTC hợp nhất Q2/2024) − T4/2024 − T5/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2024/7/23/20240723_20240723___fmc___bctc_q2_2024_hop_nhat.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-4-dat-1632-trieu-usd-giam-15-so-voi-thang-truoc-post344545.html"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-so-thang-5-cua-sao-ta-tang-43-so-voi-cung-ky-2024638423806.htm"
+       }
+      ]
+     }
+    },
     "reference_sales_usd": {
      "source_url": "https://tapchicongthuong.vn/thuc-pham-sao-ta--fmc-tiep-tuc-tang-truong-vuot-troi-toan-nganh--hoan-thanh-45--ke-hoach-nam-123481.htm",
      "publication_date": "2024-07-11",
@@ -4086,10 +4283,10 @@
    },
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 86.9526,
+    "shrimp_sales_tonnes": 120.5691,
+    "agricultural_production_tonnes": -57.4468,
+    "agricultural_sales_tonnes": 17.6,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -4108,7 +4305,7 @@
    },
    "sell_through_pct": 66.20302586627623,
    "production_minus_sales_tonnes": 1385,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 3904.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/thang-7-2024-xuat-khau-tom-dat-gia-tri-cao-nhat-ke-tu-dau-nam-31306.html",
@@ -4215,7 +4412,7 @@
    },
    "sell_through_pct": 79.01449275362319,
    "production_minus_sales_tonnes": 724,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 4628.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-but-toc-o-hau-het-cac-thi-truong-31538.html",
@@ -4322,7 +4519,7 @@
    },
    "sell_through_pct": 114.24859246427023,
    "production_minus_sales_tonnes": -329,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 4299.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
@@ -4429,7 +4626,7 @@
    },
    "sell_through_pct": 109.4855305466238,
    "production_minus_sales_tonnes": -177,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 4122.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/muc-tieu-xuat-khau-tom-4-ty-usd-nam-2024-nam-trong-tam-voi-32161.html",
@@ -4536,7 +4733,7 @@
    },
    "sell_through_pct": 110.08684034736137,
    "production_minus_sales_tonnes": -151,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 3971.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
@@ -4597,10 +4794,10 @@
   {
    "period": "2024-12",
    "sales_usd": null,
-   "shrimp_production_tonnes": null,
-   "shrimp_sales_tonnes": null,
-   "agricultural_production_tonnes": null,
-   "agricultural_sales_tonnes": null,
+   "shrimp_production_tonnes": 2208,
+   "shrimp_sales_tonnes": 1198,
+   "agricultural_production_tonnes": 77,
+   "agricultural_sales_tonnes": 50,
    "shrimp_revenue_usd": null,
    "agricultural_revenue_usd": null,
    "farm_harvest_tonnes": null,
@@ -4608,10 +4805,10 @@
    "bulletin_consolidated_revenue_usd": null,
    "yoy_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 86.1422,
+    "shrimp_sales_tonnes": -24.5335,
+    "agricultural_production_tonnes": -44.5884,
+    "agricultural_sales_tonnes": -32.6327,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -4621,10 +4818,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 47.495,
+    "shrimp_sales_tonnes": -27.3058,
+    "agricultural_production_tonnes": 83.3333,
+    "agricultural_sales_tonnes": -47.3684,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -4641,9 +4838,9 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": null,
-   "production_minus_sales_tonnes": null,
-   "production_minus_sales_ytd_tonnes": null,
+   "sell_through_pct": 54.257246376811594,
+   "production_minus_sales_tonnes": 1010,
+   "production_minus_sales_ytd_tonnes": 4981.0,
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
@@ -4654,6 +4851,98 @@
     "value_usd": 22440000.0
    },
    "evidence": {
+    "agricultural_production_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf"
+       },
+       {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=1&ID8=139878&ZID1=20"
+       },
+       {
+        "url": "https://mekongasean.vn/sao-ta-vuot-gan-9-ke-hoach-doanh-so-nam-trong-11-thang-36200.html"
+       }
+      ]
+     }
+    },
+    "agricultural_sales_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf"
+       },
+       {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=1&ID8=139878&ZID1=20"
+       },
+       {
+        "url": "https://mekongasean.vn/sao-ta-vuot-gan-9-ke-hoach-doanh-so-nam-trong-11-thang-36200.html"
+       }
+      ]
+     }
+    },
+    "shrimp_production_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+     "scope": "consolidated",
+     "label_text": "Tôm đông (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf"
+       },
+       {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=1&ID8=139878&ZID1=20"
+       },
+       {
+        "url": "https://mekongasean.vn/sao-ta-vuot-gan-9-ke-hoach-doanh-so-nam-trong-11-thang-36200.html"
+       }
+      ]
+     }
+    },
+    "shrimp_sales_tonnes": {
+     "source_url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+     "scope": "consolidated",
+     "label_text": "Hàng thủy sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2024 (cột quý IV, tóm lược quyết toán trang 3 BCTC hợp nhất Q4/2024) − T10/2024 − T11/2024",
+      "sources": [
+       {
+        "url": "https://static2.vietstock.vn/vietstock/2025/1/20/20250120_20250120___fmc___bctc_hop_nhat_v_quy_4_2024.pdf"
+       },
+       {
+        "url": "https://asemconnectvietnam.gov.vn/default.aspx?ID1=1&ID8=139878&ZID1=20"
+       },
+       {
+        "url": "https://mekongasean.vn/sao-ta-vuot-gan-9-ke-hoach-doanh-so-nam-trong-11-thang-36200.html"
+       }
+      ]
+     }
+    },
     "reference_sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/401-fmc-sơ-kết-hoạt-động-năm-2024-có-hợp-nhất.html",
      "publication_date": "2025-01-02",
@@ -4726,10 +5015,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": -34.6014,
+    "shrimp_sales_tonnes": 91.7362,
+    "agricultural_production_tonnes": -41.5584,
+    "agricultural_sales_tonnes": 4.0,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -5239,10 +5528,10 @@
   {
    "period": "2025-06",
    "sales_usd": null,
-   "shrimp_production_tonnes": null,
-   "shrimp_sales_tonnes": null,
-   "agricultural_production_tonnes": null,
-   "agricultural_sales_tonnes": null,
+   "shrimp_production_tonnes": 3311.81,
+   "shrimp_sales_tonnes": 1607.11,
+   "agricultural_production_tonnes": 74,
+   "agricultural_sales_tonnes": 115.12,
    "shrimp_revenue_usd": null,
    "agricultural_revenue_usd": null,
    "farm_harvest_tonnes": null,
@@ -5250,10 +5539,10 @@
    "bulletin_consolidated_revenue_usd": null,
    "yoy_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 51.0862,
+    "shrimp_sales_tonnes": 30.6593,
+    "agricultural_production_tonnes": 57.4468,
+    "agricultural_sales_tonnes": -7.904,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -5263,10 +5552,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 34.1357,
+    "shrimp_sales_tonnes": -9.7636,
+    "agricultural_production_tonnes": -9.7561,
+    "agricultural_sales_tonnes": 57.6986,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -5283,9 +5572,9 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": null,
-   "production_minus_sales_tonnes": null,
-   "production_minus_sales_ytd_tonnes": null,
+   "sell_through_pct": 48.52663649182773,
+   "production_minus_sales_tonnes": 1704.7,
+   "production_minus_sales_ytd_tonnes": 2582.7,
    "vn_shrimp_export_yoy_pct": 7.3968,
    "relative_growth_pp": null,
    "industry_source_url": null,
@@ -5296,6 +5585,125 @@
     "value_usd": 20250000.0
    },
    "evidence": {
+    "agricultural_production_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf",
+     "publication_date": null,
+     "status": "estimate",
+     "quote": "Ước tính từ YoY tháng 6/2026: 70 tấn ÷ 0,95 ≈ 73,68 → ≈74",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Ước tính từ YoY tháng 6/2026: 70 tấn ÷ 0,95 ≈ 73,68 → ≈74",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf"
+       },
+       {
+        "url": "https://fides.com.vn/vi/fides-vietnam-phan-tich-thi-truong-05-05-09-05-2025/"
+       },
+       {
+        "url": "https://www.dnse.com.vn/senses/tin-tuc/nhieu-don-hang-chua-kip-ghi-nhan-doanh-thu-thang-5-cua-sao-ta-van-tang-39-35065709?from=FMC"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-thang-thu-4-lien-tiep-202655104644484.htm"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-hai-chu-so-trong-quy-ii-202676102759592.htm"
+       }
+      ]
+     },
+     "notes": "Số ước tính, không thêm độ chính xác."
+    },
+    "agricultural_sales_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Tính từ quyết toán quý II: 243,12 (Q2/2025) − 55 (T4) − 73 (T5) = 115,12",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Tính từ quyết toán quý II: 243,12 (Q2/2025) − 55 (T4) − 73 (T5) = 115,12",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf"
+       },
+       {
+        "url": "https://fides.com.vn/vi/fides-vietnam-phan-tich-thi-truong-05-05-09-05-2025/"
+       },
+       {
+        "url": "https://www.dnse.com.vn/senses/tin-tuc/nhieu-don-hang-chua-kip-ghi-nhan-doanh-thu-thang-5-cua-sao-ta-van-tang-39-35065709?from=FMC"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-thang-thu-4-lien-tiep-202655104644484.htm"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-hai-chu-so-trong-quy-ii-202676102759592.htm"
+       }
+      ]
+     },
+     "notes": "Một số nguồn suy 55 tấn T4/2025 từ T4/2026 bán 99 tấn tăng 80%; bản tin FMC T4/2025 công bố trực tiếp 55 tấn. Đối chiếu độc lập: T6/2026 bán 106 tấn giảm 8% → nền ≈115."
+    },
+    "shrimp_production_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Tính từ quyết toán quý II: 8144,81 (Q2/2025) − 2364 (T4) − 2469 (T5) = 3311,81",
+     "scope": "consolidated",
+     "label_text": "Tôm đông (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Tính từ quyết toán quý II: 8144,81 (Q2/2025) − 2364 (T4) − 2469 (T5) = 3311,81",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf"
+       },
+       {
+        "url": "https://fides.com.vn/vi/fides-vietnam-phan-tich-thi-truong-05-05-09-05-2025/"
+       },
+       {
+        "url": "https://www.dnse.com.vn/senses/tin-tuc/nhieu-don-hang-chua-kip-ghi-nhan-doanh-thu-thang-5-cua-sao-ta-van-tang-39-35065709?from=FMC"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-thang-thu-4-lien-tiep-202655104644484.htm"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-hai-chu-so-trong-quy-ii-202676102759592.htm"
+       }
+      ]
+     },
+     "notes": "Bản tin tháng 6/2026 ghi 3.582 tấn, tăng 2,7% (hàm ý nền ≈3.488 tấn); bộ dữ liệu tái lập dùng 3.311,81."
+    },
+    "shrimp_sales_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Tính từ quyết toán quý II: 5349,11 (Q2/2025) − 1961 (T4) − 1781 (T5) = 1607,11",
+     "scope": "consolidated",
+     "label_text": "Hàng thủy sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Tính từ quyết toán quý II: 5349,11 (Q2/2025) − 1961 (T4) − 1781 (T5) = 1607,11",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/2025/07/28/20250722_-_FMC_-_BCTC_hop_nhat_V_Quy_22025_200fa90c.pdf"
+       },
+       {
+        "url": "https://fides.com.vn/vi/fides-vietnam-phan-tich-thi-truong-05-05-09-05-2025/"
+       },
+       {
+        "url": "https://www.dnse.com.vn/senses/tin-tuc/nhieu-don-hang-chua-kip-ghi-nhan-doanh-thu-thang-5-cua-sao-ta-van-tang-39-35065709?from=FMC"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-thang-thu-4-lien-tiep-202655104644484.htm"
+       },
+       {
+        "url": "https://vietnambiz.vn/doanh-thu-sao-ta-giam-hai-chu-so-trong-quy-ii-202676102759592.htm"
+       }
+      ]
+     }
+    },
     "reference_sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/422-fmc-tin-vắn-hoạt-động-06-tháng-đầu-năm-2025-có-hợp-nhất.html",
      "publication_date": "2025-07-02",
@@ -5355,10 +5763,10 @@
    },
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": 7.0412,
+    "shrimp_sales_tonnes": 80.3237,
+    "agricultural_production_tonnes": 13.5135,
+    "agricultural_sales_tonnes": -16.6088,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -5377,7 +5785,7 @@
    },
    "sell_through_pct": 81.74894217207334,
    "production_minus_sales_tonnes": 647,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 3229.7,
    "vn_shrimp_export_yoy_pct": 9.3333,
    "relative_growth_pp": 13.2267,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-7-thang-dau-nam-tang-toc-o-chau-a-chiu-suc-ep-lon-tu-my-34474.html",
@@ -5484,7 +5892,7 @@
    },
    "sell_through_pct": 102.35457063711912,
    "production_minus_sales_tonnes": -68,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 3161.7,
    "vn_shrimp_export_yoy_pct": 18.5644,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/vietnam-s-shrimp-exports-in-august-2025-sustaining-growth-momentum-preparing-for-new-challenges-34710.html",
@@ -5589,7 +5997,7 @@
    },
    "sell_through_pct": 82.98265042451088,
    "production_minus_sales_tonnes": 461,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 3622.7,
    "vn_shrimp_export_yoy_pct": 10.2151,
    "relative_growth_pp": null,
    "industry_source_url": "https://daidoanket.vn/xuat-khau-thuy-san-cuoi-nam-nhan-dien-thach-thuc.html",
@@ -5696,7 +6104,7 @@
    },
    "sell_through_pct": 83.77431906614787,
    "production_minus_sales_tonnes": 417,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 4039.7,
    "vn_shrimp_export_yoy_pct": 26.3959,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/vietnam-s-shrimp-exports-in-october-2025-hit-the-highest-level-since-the-beginning-of-the-year-35315.html",
@@ -5803,7 +6211,7 @@
    },
    "sell_through_pct": 75.1008064516129,
    "production_minus_sales_tonnes": 494,
-   "production_minus_sales_ytd_tonnes": null,
+   "production_minus_sales_ytd_tonnes": 4533.7,
    "vn_shrimp_export_yoy_pct": 13.7367,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-11-thang-cung-co-thi-truong-vung-da-tang-du-doi-dien-nhieu-ap-luc-thuong-mai-35570.html",
@@ -5864,10 +6272,10 @@
   {
    "period": "2025-12",
    "sales_usd": null,
-   "shrimp_production_tonnes": null,
-   "shrimp_sales_tonnes": null,
-   "agricultural_production_tonnes": null,
-   "agricultural_sales_tonnes": null,
+   "shrimp_production_tonnes": 1568.54,
+   "shrimp_sales_tonnes": 1326.44,
+   "agricultural_production_tonnes": 23.45,
+   "agricultural_sales_tonnes": 40.43,
    "shrimp_revenue_usd": null,
    "agricultural_revenue_usd": null,
    "farm_harvest_tonnes": null,
@@ -5875,10 +6283,10 @@
    "bulletin_consolidated_revenue_usd": null,
    "yoy_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": -28.9611,
+    "shrimp_sales_tonnes": 10.7212,
+    "agricultural_production_tonnes": -69.5455,
+    "agricultural_sales_tonnes": -19.14,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -5888,10 +6296,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": -20.9405,
+    "shrimp_sales_tonnes": -10.9772,
+    "agricultural_production_tonnes": -54.9038,
+    "agricultural_sales_tonnes": 39.4138,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -5908,9 +6316,9 @@
     "3": null,
     "12": null
    },
-   "sell_through_pct": null,
-   "production_minus_sales_tonnes": null,
-   "production_minus_sales_ytd_tonnes": null,
+   "sell_through_pct": 84.56526451349663,
+   "production_minus_sales_tonnes": 242.0999999999999,
+   "production_minus_sales_ytd_tonnes": 4775.799999999999,
    "vn_shrimp_export_yoy_pct": 3.3797,
    "relative_growth_pp": null,
    "industry_source_url": null,
@@ -5921,6 +6329,98 @@
     "value_usd": 14300000.0
    },
    "evidence": {
+    "agricultural_production_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 207,45 − 132 − 52 = 23,45",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 207,45 − 132 − 52 = 23,45",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/sao-ta-fmc-doanh-so-thang-10-dat-2647-trieu-usd-tang-138-so-voi-cung-ky-post379870.html"
+       },
+       {
+        "url": "https://baodautu.vn/doanh-thu-thuc-pham-sao-ta-giam-12-trong-thang-112025-ve-1616-trieu-usd-d447987.html"
+       }
+      ]
+     }
+    },
+    "agricultural_sales_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 211,43 − 142 − 29 = 40,43",
+     "scope": "consolidated",
+     "label_text": "Nông sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 211,43 − 142 − 29 = 40,43",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/sao-ta-fmc-doanh-so-thang-10-dat-2647-trieu-usd-tang-138-so-voi-cung-ky-post379870.html"
+       },
+       {
+        "url": "https://baodautu.vn/doanh-thu-thuc-pham-sao-ta-giam-12-trong-thang-112025-ve-1616-trieu-usd-d447987.html"
+       }
+      ]
+     }
+    },
+    "shrimp_production_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 6122,54 − 2570 − 1984 = 1568,54",
+     "scope": "consolidated",
+     "label_text": "Tôm đông (Thành phẩm chế biến)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 6122,54 − 2570 − 1984 = 1568,54",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/sao-ta-fmc-doanh-so-thang-10-dat-2647-trieu-usd-tang-138-so-voi-cung-ky-post379870.html"
+       },
+       {
+        "url": "https://baodautu.vn/doanh-thu-thuc-pham-sao-ta-giam-12-trong-thang-112025-ve-1616-trieu-usd-d447987.html"
+       }
+      ]
+     }
+    },
+    "shrimp_sales_tonnes": {
+     "source_url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf",
+     "publication_date": null,
+     "status": "derived",
+     "quote": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 4969,44 − 2153 − 1490 = 1326,44",
+     "scope": "consolidated",
+     "label_text": "Hàng thủy sản (Sản lượng tiêu thụ)",
+     "outlet": "FMC · BCTC hợp nhất (tóm lược quyết toán) trừ bản tin tháng",
+     "derivation": {
+      "formula": "Quý IV/2025 (BCTC 2025 hợp nhất) − T10/2025 − T11/2025: 4969,44 − 2153 − 1490 = 1326,44",
+      "sources": [
+       {
+        "url": "https://file.fpts.com.vn/FileStore2/File/EzIR/UploadFile/News/2026/01/21/File_1_8615_2026.01.21_BCTC_2025_HN-V.pdf"
+       },
+       {
+        "url": "https://www.tinnhanhchungkhoan.vn/sao-ta-fmc-doanh-so-thang-10-dat-2647-trieu-usd-tang-138-so-voi-cung-ky-post379870.html"
+       },
+       {
+        "url": "https://baodautu.vn/doanh-thu-thuc-pham-sao-ta-giam-12-trong-thang-112025-ve-1616-trieu-usd-d447987.html"
+       }
+      ]
+     }
+    },
     "reference_sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/435-fmc-sơ-kết-hoạt-động-năm-2025-hợp-nhất.html",
      "publication_date": "2026-01-02",
@@ -5984,10 +6484,10 @@
    "unreconciled_yoy_pct": {},
    "mom_pct": {
     "sales_usd": null,
-    "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_production_tonnes": -9.7887,
+    "shrimp_sales_tonnes": 40.4511,
+    "agricultural_production_tonnes": 83.3689,
+    "agricultural_sales_tonnes": 219.07,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
@@ -6507,16 +7007,18 @@
    "yoy_pct": {
     "sales_usd": null,
     "shrimp_production_tonnes": null,
-    "shrimp_sales_tonnes": null,
-    "agricultural_production_tonnes": null,
-    "agricultural_sales_tonnes": null,
+    "shrimp_sales_tonnes": -6.1047,
+    "agricultural_production_tonnes": -5.4054,
+    "agricultural_sales_tonnes": -7.9222,
     "shrimp_revenue_usd": null,
     "agricultural_revenue_usd": null,
     "farm_harvest_tonnes": null,
     "farm_area_ha": null,
     "bulletin_consolidated_revenue_usd": null
    },
-   "unreconciled_yoy_pct": {},
+   "unreconciled_yoy_pct": {
+    "shrimp_production_tonnes": 8.1584
+   },
    "mom_pct": {
     "sales_usd": -21.8274,
     "shrimp_production_tonnes": 23.1351,
@@ -7141,7 +7643,7 @@
   "first": "2020-01",
   "last": "2026-11",
   "target": 83,
-  "any_p0": 38,
+  "any_p0": 43,
   "all_p0": 32,
   "metrics": {
    "sales_usd": {
@@ -7202,7 +7704,7 @@
     ]
    },
    "shrimp_production_tonnes": {
-    "present": 38,
+    "present": 43,
     "first": "2021-10",
     "last": "2026-11",
     "missing": [
@@ -7245,16 +7747,11 @@
      "2023-03",
      "2023-04",
      "2023-06",
-     "2023-11",
-     "2023-12",
-     "2024-06",
-     "2024-12",
-     "2025-06",
-     "2025-12"
+     "2023-11"
     ]
    },
    "shrimp_sales_tonnes": {
-    "present": 37,
+    "present": 42,
     "first": "2021-11",
     "last": "2026-11",
     "missing": [
@@ -7298,16 +7795,11 @@
      "2023-03",
      "2023-04",
      "2023-06",
-     "2023-11",
-     "2023-12",
-     "2024-06",
-     "2024-12",
-     "2025-06",
-     "2025-12"
+     "2023-11"
     ]
    },
    "agricultural_production_tonnes": {
-    "present": 36,
+    "present": 41,
     "first": "2023-05",
     "last": "2026-11",
     "missing": [
@@ -7352,16 +7844,11 @@
      "2023-03",
      "2023-04",
      "2023-06",
-     "2023-11",
-     "2023-12",
-     "2024-06",
-     "2024-12",
-     "2025-06",
-     "2025-12"
+     "2023-11"
     ]
    },
    "agricultural_sales_tonnes": {
-    "present": 38,
+    "present": 43,
     "first": "2021-10",
     "last": "2026-11",
     "missing": [
@@ -7404,12 +7891,7 @@
      "2023-03",
      "2023-04",
      "2023-06",
-     "2023-11",
-     "2023-12",
-     "2024-06",
-     "2024-12",
-     "2025-06",
-     "2025-12"
+     "2023-11"
     ]
    },
    "shrimp_revenue_usd": {
@@ -7941,8 +8423,8 @@
     "reference": 4
    }
   },
-  "reported_observations": 211,
-  "derived_observations": 5,
+  "reported_observations": 212,
+  "derived_observations": 24,
   "cross_label_checks": [
    {
     "period": "2023-05",
