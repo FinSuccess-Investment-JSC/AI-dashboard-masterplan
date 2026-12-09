@@ -1443,6 +1443,28 @@
    "status": "automatic"
   },
   {
+   "id": "valuation.backtest",
+   "tier": "A",
+   "title": "Định giá và xác suất sinh lời: P/E, P/B tổng hợp theo ngành, percentile, xác suất thắng VN-Index theo vùng định giá, walk-forward",
+   "schedule": {
+    "type": "policy",
+    "note": "mọi lượt refresh; build_valuation_bt_input.py chạy trước, run_valuation_backtest.py sau, trong ci_public_feeds.sh"
+   },
+   "job": "scripts/ci_public_feeds.sh",
+   "publication": "Giá, vốn hóa, LNST/VCSH theo ngày công bố ước lượng; chỉ số tháng tính tới phiên cuối tháng gần nhất",
+   "source": {
+    "name": "VNDirect finfo v4 (stock_prices, ratios, financial_statements, events), VN-Index từ entrade chart-api; hiển thị là WiData",
+    "url": "https://api-finfo.vndirect.com.vn/"
+   },
+   "where": {
+    "page": "assets/valuation-backtest.js",
+    "blocks": [],
+    "note": "khu Tài chính ngành › Định giá của mọi ngành có data/valuation-backtest/<khóa>.js"
+   },
+   "how": "scripts/build_valuation_bt_input.py ghi data/valuation-backtest/input/<khóa>.json (cache thô data/raw/valuation-bt-cache gitignored); scripts/run_valuation_backtest.py (engine scripts/valuation_backtest.py) ghi data/valuation-backtest/<khóa>.json/.js. Lỗi thì giữ file cũ. Test: python -m unittest tests.test_valuation_backtest tests.test_valuation_bt_input. Phương pháp: data/valuation-backtest/METHODOLOGY.md.",
+   "status": "automatic"
+  },
+  {
    "id": "power.evn-monthly",
    "gates": [
     "Mỗi số có trích dẫn nguyên văn từ trang/tệp EVN đã mở",

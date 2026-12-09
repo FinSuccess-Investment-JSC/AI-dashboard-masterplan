@@ -52,3 +52,6 @@ fdp-export/
 # VLXD thương mại (nhựa đường, kính, gạch, soda): nguồn dựng data/vlxd-trade.json
 !data/raw/vlxd-trade/
 data/raw/vlxd-trade/.nso-*
+
+# Valuation backtest: cache thô VNDirect/entrade
+data/raw/valuation-bt-cache/

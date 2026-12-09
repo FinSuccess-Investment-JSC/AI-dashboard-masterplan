@@ -15,3 +15,5 @@ git add data/glass-tile-fin.js data/glass-tile-fin.json data/raw/glass-tile-fin 
 git add data/stone-sand.js data/stone-sand.json data/stone-sand-coverage.json
 # Phân bón (09/12/2026): bảng dựng của dashboard Phan-bon (raw nằm trong data/raw/public đã stage ở trên)
 git add data/fertilizer-data.js data/fertilizer-data.json
+# Định giá và xác suất sinh lời (09/12/2026): input theo ngành + kết quả backtest (cache thô data/raw/valuation-bt-cache bị gitignore)
+git add data/valuation-backtest

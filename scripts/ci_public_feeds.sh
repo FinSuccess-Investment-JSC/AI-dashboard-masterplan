@@ -166,3 +166,7 @@ python scripts/build_stone_sand.py || echo "::warning::build_stone_sand lỗi (s
 # Phân bón (09/12/2026): World Bank Pink Sheet + urê ZCE (Sina) rồi dựng data/fertilizer-data.js; lỗi nguồn nào giữ bản cũ của nguồn đó
 python scripts/fetch_fertilizer_markets.py || echo "::warning::fetch_fertilizer_markets lỗi, giữ data/raw/public/fertilizer-markets.json cũ"
 python scripts/build_fertilizer.py || echo "::warning::build_fertilizer lỗi, giữ data/fertilizer-data.js cũ"
+# Valuation Backtest DATA (09/12/2026): giá + vốn hóa + LNST/VCSH VNDirect -> data/valuation-backtest/input/<ngành>.json (cache thô gitignored); lỗi giữ file cũ
+timeout 1500 python scripts/build_valuation_bt_input.py || true
+# Valuation Backtest (09/12/2026): chạy SAU build_valuation_bt_input.py (DATA); đọc data/valuation-backtest/input/*.json -> data/valuation-backtest/<ngành>.json/.js
+timeout 1500 python scripts/run_valuation_backtest.py || true

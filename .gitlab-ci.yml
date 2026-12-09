@@ -43,6 +43,11 @@ default:
 refresh:
   timeout: 120m  # các lượt gần đây chạy 41–75 phút, thêm nguồn là vượt 75m
   resource_group: dashboard-data-refresh
+  cache:
+    key: valuation-bt-cache-v1
+    paths:
+      - data/raw/valuation-bt-cache/
+    when: always
   rules:
     - if: $JOB == "hydro"
       when: never
@@ -65,12 +70,13 @@ refresh:
     - python scripts/update_scheduler.py --run --watch --notify-file .notify.txt || true
     - bash scripts/ci_public_feeds.sh || true
     - |
-      if ! git diff --quiet -- 'data/*-public-data.js' data/daily-data.js data/rubber-data.js data/agri-data.js data/power-financials.js data/power-cycle.js data/power-cycle-research.js data/kcn-financials.js data/kcn-explorer.js data/construction-financials.js data/telecom-financials.js data/telecom-benchmarks.js data/oil-financials.js data/re-financials.js data/aviation-data.js data/aviation-financials.js; then
+      if ! git diff --quiet -- 'data/*-public-data.js' data/daily-data.js data/rubber-data.js data/agri-data.js data/power-financials.js data/power-cycle.js data/power-cycle-research.js 'data/valuation-backtest/*.js' data/kcn-financials.js data/kcn-explorer.js data/construction-financials.js data/telecom-financials.js data/telecom-benchmarks.js data/oil-financials.js data/re-financials.js data/aviation-data.js data/aviation-financials.js; then
         python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
       fi
     # Dựng lại các file đọc dữ liệu vĩ mô vừa cập nhật (xd-policy đọc construction-public-data.json)
     - python scripts/build_construction_policy.py
     - python -m unittest discover -s tests
+    - python -m pytest -q tests/test_valuation_bt_input.py  # hàm test kiểu pytest, unittest discover không chạy
     - node tests/data-math.test.cjs
     - node tests/financial-comparison.test.cjs
     - *push_helper
@@ -129,10 +135,10 @@ platform-tests:
       changes: [scripts/**/*, tests/**/*, data/**/*, assets/**/*, "*/app/*.js", data-platform/quality/DQ_VERDICTS*/**/*]
     - if: $CI_PIPELINE_SOURCE == "web"
   before_script:
-    - pip install --quiet pytest
+    - pip install --quiet pytest numpy scipy statsmodels pandas
     - apt-get update -qq && apt-get install -y -qq nodejs >/dev/null
   script:
-    - python -m pytest -q tests/platform
+    - python -m pytest -q tests/platform tests/test_valuation_backtest.py tests/test_valuation_bt_input.py
     - node tests/platform/formula_audit.test.cjs
     - node tests/data-math.test.cjs
     - node tests/financial-comparison.test.cjs
