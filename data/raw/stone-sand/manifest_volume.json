@@ -1,0 +1,696 @@
+{
+ "agent": "volume",
+ "generated_at": "2026-12-09",
+ "documents": [
+  {
+   "url": "https://www.nso.gov.vn/wp-content/uploads/2021/07/Nien-giam-Tom-Tat-2020Ban-quyen.pdf",
+   "published_at": "2021-07",
+   "sha256": "704366f028a39f850a5d82245e7d27781b8482eadb6fd7a5733fe01d6abb946f",
+   "pages": 488,
+   "bytes": 12663965,
+   "text_layer": null,
+   "status": "used",
+   "note": "NSO/GSO - Niên giám thống kê tóm tắt 2020, biểu 53"
+  },
+  {
+   "url": "https://www.nso.gov.vn/wp-content/uploads/2023/06/Sach-Nien-giam-TK-2022-final.pdf",
+   "published_at": "2023-06",
+   "sha256": "5196ff5341607630e3ca5e2b816a89422a573240457d35258701395e92a3bb01",
+   "pages": 1268,
+   "bytes": 15673689,
+   "text_layer": null,
+   "status": "used",
+   "note": "NSO/GSO - Niên giám thống kê 2022, biểu 114"
+  },
+  {
+   "url": "https://www.nso.gov.vn/wp-content/uploads/2025/06/NGTK-Cuc-TK-2024_BQ.pdf",
+   "published_at": "2025-06",
+   "sha256": "ab73742e1feab560305a1adac04c2e70e7435b98af53bd903d5abf0ac3e8bb85",
+   "pages": 1268,
+   "bytes": 10547856,
+   "text_layer": null,
+   "status": "used",
+   "note": "NSO - Niên giám thống kê 2024, biểu 115"
+  },
+  {
+   "url": "https://www.nso.gov.vn/wp-content/uploads/2026/07/NG-TOAN-QUOC-2025-1.pdf",
+   "published_at": "2026-07",
+   "sha256": "b79ac7e05d2815d30e87985b030f4398b67ff727075cdbe2c908a131c904c67f",
+   "pages": 1557,
+   "bytes": 15799990,
+   "text_layer": null,
+   "status": "used",
+   "note": "NSO - Niên giám thống kê 2025, biểu 103"
+  },
+  {
+   "url": "https://www.nso.gov.vn/wp-content/uploads/2026/09/Nien-giam-thong-ke-Tom-tat-2025.pdf",
+   "published_at": "2026-09",
+   "sha256": "a42d4360683d2068b5dd03db0484048ae9f7e27228b70d97fbe1fd88d692c8cf",
+   "pages": 722,
+   "bytes": 11658276,
+   "text_layer": null,
+   "status": "used",
+   "note": "NSO - Niên giám thống kê tóm tắt 2025, biểu 58"
+  },
+  {
+   "url": "https://thongke.dongnai.gov.vn/Lists/NienGiamThongKe/Attachments/30/NIEN%20GIAM%20THONG%20KE%202019.pdf",
+   "published_at": "2020",
+   "sha256": "85adb5b522566ac163f12570bec4d64cf0b601bda8baaff629a48b360d188e69",
+   "pages": 562,
+   "bytes": 5476562,
+   "text_layer": null,
+   "status": "used",
+   "note": "Cục Thống kê Đồng Nai - Niên giám thống kê Đồng Nai 2019, biểu 197"
+  },
+  {
+   "url": "https://thongke.dongnai.gov.vn/Lists/NienGiamThongKe/Attachments/36/Sach%20NG%20Dong%20Nai%202024.pdf",
+   "published_at": "2025",
+   "sha256": "6db6a5142a5421bba9fbfaed0dc6e9530a41ee264d3d0efc5e34b4703ee37e61",
+   "pages": 615,
+   "bytes": 8504554,
+   "text_layer": null,
+   "status": "used",
+   "note": "Thống kê Đồng Nai - Niên giám thống kê Đồng Nai 2024, biểu 60"
+  },
+  {
+   "url": "https://thongke.dongnai.gov.vn/Lists/NienGiamThongKe/Attachments/35/Sach%20NG%20Dong%20Nai%202023.pdf",
+   "published_at": "2024",
+   "sha256": "5f29bc06bd1f63bb90d0de20e3622db69915ad3b6758b2b0e8ebc24b2dbdd9ca",
+   "pages": 615,
+   "bytes": 8498495,
+   "text_layer": null,
+   "status": "used",
+   "note": "Cục Thống kê Đồng Nai - Niên giám thống kê Đồng Nai 2023, biểu 60"
+  },
+  {
+   "url": "https://thongke.dongnai.gov.vn/Lists/NienGiamThongKe/Attachments/37/Sach%20NGTK%20Binh%20Phuoc%202024.pdf",
+   "published_at": "2025",
+   "sha256": "7e8343f2c15ae38575df2b0d8a262d384a00b6b6cdd2e40ec3498709c88962aa",
+   "pages": 576,
+   "bytes": 7942585,
+   "text_layer": null,
+   "status": "used",
+   "note": "Thống kê Bình Phước - Niên giám thống kê Bình Phước 2024, biểu 55"
+  },
+  {
+   "url": "https://web.archive.org/web/20260813024151id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang11/spcn.pdf",
+   "published_at": "",
+   "sha256": "5769904c8a17d077a358197471edf76fed49fd00ddd6114a469a7602895fbc7d",
+   "pages": 2,
+   "bytes": 171781,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang11/spcn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617124221id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang12/san-pham-cong-nghiep.pdf",
+   "published_at": "",
+   "sha256": "4c603f95fc9502f0ee4548178b2bca80606cf9c90bced864eeef3e9bc5ae7c9a",
+   "pages": 2,
+   "bytes": 169901,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang12/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260608085516id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang3/san-pham.pdf",
+   "published_at": "",
+   "sha256": "dabbaf7e996974b3e13d081a4446a52c63d61581403d37fff4fbfc914e00eea5",
+   "pages": 2,
+   "bytes": 166569,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang3/san-pham.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617140947id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang4/spcn.pdf",
+   "published_at": "",
+   "sha256": "c3159a40884961e4e1333c2c5e11bec9d14e9a5fdbc889d610bf83b5b1763dfc",
+   "pages": 2,
+   "bytes": 167310,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2017_12/phobienthongtin/nam2019/thang4/spcn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20190917215934id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang1/sanphamcn.pdf",
+   "published_at": "",
+   "sha256": "1ff7e932c31fa82c772ddf7a51310eae621484502f1677bc7db7a0c38832a445",
+   "pages": 2,
+   "bytes": 162768,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang1/sanphamcn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260813024625id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang10/spcn.pdf",
+   "published_at": "",
+   "sha256": "87f28a5798c4100268dd48e6f76465fb46089b81cc5f9a0d86868030c9c68853",
+   "pages": 2,
+   "bytes": 85007,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang10/spcn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260813025541id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang11/spcn.pdf",
+   "published_at": "",
+   "sha256": "73c607624b35ed36e87a89d6c6b50f90663f9361c08283b7f50f8a42ce92f4b0",
+   "pages": 2,
+   "bytes": 84995,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang11/spcn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260608082158id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang12/spcn.pdf",
+   "published_at": "",
+   "sha256": "b2350f223980ac55d48a908fecb6d892064c20d9631e9d79b4ea7b55b4edd54e",
+   "pages": 2,
+   "bytes": 74120,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2018_04/phobienthongtin/thang12/spcn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617134011id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_01/phobienthongtin/san-pham-cn.pdf",
+   "published_at": "2020-01",
+   "sha256": "34c8240f60b034d1f381626a2398e71a07fb69d0f5f4cb3cddcc428b12161d70",
+   "pages": 2,
+   "bytes": 83740,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_01/phobienthongtin/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617135107id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_02/phobienthongtin/san-pham-cn.pdf",
+   "published_at": "2020-02",
+   "sha256": "d7a65c1266adfdccfb4f3c87aa1928ff531cff5849701ad42b678ed598302dc7",
+   "pages": 2,
+   "bytes": 83128,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_02/phobienthongtin/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617135341id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_03/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2020-03",
+   "sha256": "54af94f1d8c7d67be5b540a0c91cd8a66a7b035807c91846ee3b0cd1a9aaff02",
+   "pages": 2,
+   "bytes": 170933,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_03/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617140031id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_04/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2020-04",
+   "sha256": "93ebc79c69ed70fa7e9dde4b9725d0da9a26aae63b1a4862b3bfeb5faefd15be",
+   "pages": 2,
+   "bytes": 79990,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_04/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260617124255id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_05/phobienthongtin/san-pham-cn.pdf",
+   "published_at": "2020-05",
+   "sha256": "e0afe7b0d9b0a753966237c2fff136d293e741ceed25b65a8a8be9450f3d0ae5",
+   "pages": 2,
+   "bytes": 82858,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_05/phobienthongtin/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260117001459id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_08/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2020-08",
+   "sha256": "a89241ad421893d00cf9e0defc0218190112e4f1ecd82ed9aedf7e6d447a1e28",
+   "pages": 2,
+   "bytes": 171829,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_08/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260117161635id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_09/pbtt/san-pham-cong-nghiep.pdf",
+   "published_at": "2020-09",
+   "sha256": "cfb9cb54520f49cacfe75efb4daced8d91c639d2124658e6927e079c8a4724c5",
+   "pages": 2,
+   "bytes": 170334,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_09/pbtt/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20260117194243id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_10/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2020-10",
+   "sha256": "0bb5fd3b66728843c86a699499910f5b0bc8108409d04d066b57201a6bc04bfa",
+   "pages": 2,
+   "bytes": 171048,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_10/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424121658id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_12/phobienthongtin/san-pham-cn.pdf",
+   "published_at": "2020-12",
+   "sha256": "e9dd851a162217baac0825e0b9f1670ec169d1fae2b1b774ff9b040b8e6fa0f6",
+   "pages": 2,
+   "bytes": 169432,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_12/phobienthongtin/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424162145id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_12/phobientt/san-pham-cong-nghiep.pdf",
+   "published_at": "2020-12",
+   "sha256": "8e19b134111758cc68833df4b600215705c770630223a8c1ec30cfd1bb7677f0",
+   "pages": 2,
+   "bytes": 168366,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2020_12/phobientt/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424060208id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_01/phobien/san-pham-cong-nghiep.pdf",
+   "published_at": "2021-01",
+   "sha256": "1cd3f5d9ce7b0d615bab402e3b40f6613cc13d84a40929f80914cbe89d217009",
+   "pages": 2,
+   "bytes": 85791,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_01/phobien/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424173200id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_02/pbthongtintk/san-pham-cn.pdf",
+   "published_at": "2021-02",
+   "sha256": "0a06feb0296242c39a8b85086f0ce2257a129ff605aa73e4a3fbe1f76c92b10c",
+   "pages": 2,
+   "bytes": 168517,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_02/pbthongtintk/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424201537id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_03/pbthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2021-03",
+   "sha256": "0b5b195bd59dc31cd836f13a6faebd734f9d9ca4fb802fd741e22a4b3bdb96ba",
+   "pages": 2,
+   "bytes": 167811,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_03/pbthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250425030639id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_05/san-pham-cn.pdf",
+   "published_at": "2021-05",
+   "sha256": "a2ec3d4b387682c69ba7bab2e49904b905b5d1f4b42e8ee56f4adb28a20bb739",
+   "pages": 2,
+   "bytes": 168673,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_05/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250427002231id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_06/hopbao/san-pham-cong-nghiep.pdf",
+   "published_at": "2021-06",
+   "sha256": "9f6e711349876ea0d0ab81de09d5390024cde759f0361dbed6ef0080bdeec78c",
+   "pages": 2,
+   "bytes": 168909,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_06/hopbao/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424095722id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_07/pbthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2021-07",
+   "sha256": "5c16f0b610c44b80142ad3fef23ba986a32d9759d73ceae5ff41ca89860da955",
+   "pages": 2,
+   "bytes": 169839,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_07/pbthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424111102id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_08/ngtk/phobienthongtin/sanphamcongnghiep.pdf",
+   "published_at": "2021-08",
+   "sha256": "c1e832daa3070fa975dfeeed32253a58a30b0346299a00f06f8b9e64dc656f55",
+   "pages": 2,
+   "bytes": 138768,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_08/ngtk/phobienthongtin/sanphamcongnghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424113525id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_10/phobientt/sanphamcongnghiep.pdf",
+   "published_at": "2021-10",
+   "sha256": "79bf54ae60f439c7949130babcdb01abc56c5f5ebeb2f2e2b9a48177fdcfaea8",
+   "pages": 2,
+   "bytes": 139112,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_10/phobientt/sanphamcongnghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424134954id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_11/phobientt/sanphamcongnghiep.pdf",
+   "published_at": "2021-11",
+   "sha256": "ea10dbcf782e3d467a2153b3098c142bf3f61c723b47e2f5ba08768a83ab29c0",
+   "pages": 2,
+   "bytes": 439934,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_11/phobientt/sanphamcongnghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424162541id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_12/phobientt/san-pham-cong-nghiep.pdf",
+   "published_at": "2021-12",
+   "sha256": "507201accede77f4961154f7bdc44ec7b8b8d0ec353d95e7c85e958847b720f6",
+   "pages": 2,
+   "bytes": 136495,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2021_12/phobientt/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424223820id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_01/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-01",
+   "sha256": "45a438efb61eeef518414d4fc6c09e2fb8df429f4a1390e5e7f001650833f3fa",
+   "pages": 2,
+   "bytes": 283663,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_01/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424105915id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_02/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-02",
+   "sha256": "440e92782522eed7cb6cd5d3b97f665fe9ecee828cc1c3d0d5d4bb511d18bb3e",
+   "pages": 2,
+   "bytes": 138053,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_02/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424185620id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_03/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-03",
+   "sha256": "27f791060e5a39c3add1556da7b6e2efec433c20f832f5aa2c4f07aac3d4e6ff",
+   "pages": 2,
+   "bytes": 127198,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_03/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424125811id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_04/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-04",
+   "sha256": "e10830d12ddb21438635edd56a4a1b89205d9744bce10958c60d7f734ad0adbc",
+   "pages": 2,
+   "bytes": 127313,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_04/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250430181302id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_05/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-05",
+   "sha256": "bbb6d0cc13d64f3a310df8e9fa82db87a28a6b7ded6009dc046ab049be1d89d7",
+   "pages": 2,
+   "bytes": 137275,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_05/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20240610114431id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_06/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-06",
+   "sha256": "fda2d6b991f769eb1ee362cd977718afc86a2ec16695c46efe2ca479229f3be8",
+   "pages": 2,
+   "bytes": 131009,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_06/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250502212933id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_07/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-07",
+   "sha256": "d76d0c3fff3034f885f09b3087ac68eab19224a44dd8d9085180d763429c74c0",
+   "pages": 2,
+   "bytes": 143519,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_07/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250503160008id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_09/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-09",
+   "sha256": "e5f6511594d3c3807751f7107f3a86dc079daacb3eb6f17ca7d174cc9837c28f",
+   "pages": 2,
+   "bytes": 142578,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_09/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250430144338id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_10/phobientttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2022-10",
+   "sha256": "ec06cd85ae2f56bec9bdbd5f5f6179c3ab84afb1f272e0a877b0de796c201d49",
+   "pages": 2,
+   "bytes": 141825,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2022_10/phobientttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424095814id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_01/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-01",
+   "sha256": "e583ae75bd0c0a5c15fe8ad1bf23304e0849fd4c18f594e2ad115bfe45780978",
+   "pages": 1,
+   "bytes": 210188,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_01/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250403004553id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_02/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-02",
+   "sha256": "6ccc13c072ec58d590ec920dabecf71274ecacb44634975b70796c14d61aa426",
+   "pages": 1,
+   "bytes": 126105,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_02/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250427005413id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_03/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-03",
+   "sha256": "c20ca815c000a30893a7407c8d2620cb3722e0db069db4ff0f2305d8e5bfdee1",
+   "pages": 2,
+   "bytes": 134609,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_03/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250503141028id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_04/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-04",
+   "sha256": "09e2677730bdf7d15d6f02cabeca54f688240ce1985f082e11b6e759bec9c186",
+   "pages": 1,
+   "bytes": 131603,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_04/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250430090638id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_04/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-04",
+   "sha256": "d6e002e3d7dd62634e05278954cc36733d3c1417c83110ba25094ffd5bdca1c9",
+   "pages": 2,
+   "bytes": 138736,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_04/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250430080940id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_05/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-05",
+   "sha256": "f5a97393f00e436df28df9383da8496ae87353cd8523970033a7b00c31fc32fb",
+   "pages": 2,
+   "bytes": 134955,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_05/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20240224095402id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_06/pbtt/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-06",
+   "sha256": "8a54d3e7c6637f5e879c12372954c6e42a5756bad62613e0ee44b53f984b842d",
+   "pages": 2,
+   "bytes": 135527,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_06/pbtt/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20240914054008id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_09/pbtttk/thang7/sanphamcongnghiep.pdf",
+   "published_at": "2023-09",
+   "sha256": "caabdc1ea94d8694a71b35a262065e86138608418aa353f65e9dd9873744ae07",
+   "pages": 1,
+   "bytes": 133116,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_09/pbtttk/thang7/sanphamcongnghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20241005132817id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_09/pbtttk/thang8/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-09",
+   "sha256": "ee31d3767726fe66cde05e285a861ebb66a9d0fc0cac73a78b44a36cb4109465",
+   "pages": 1,
+   "bytes": 133268,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_09/pbtttk/thang8/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250318165728id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_09/pbtttk/thang9/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-09",
+   "sha256": "da843afdd177168923b54650440d145b6bee798d92065d978f509646da7d9439",
+   "pages": 1,
+   "bytes": 133584,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_09/pbtttk/thang9/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250430013007id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_10/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-10",
+   "sha256": "9a416d7d84aa06406de931e78dacf77123764dc0419fb24715e5b2ed0935f58b",
+   "pages": 2,
+   "bytes": 136097,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_10/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20240914032826id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_11/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-11",
+   "sha256": "cdf7d6bb313de6732bb1c53e395d0573312c65ab6e3f1c46b5cbcfb5b3575fc3",
+   "pages": 2,
+   "bytes": 135701,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_11/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250506143742id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_12/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2023-12",
+   "sha256": "a21c9ec4cb4744a5ca3833c1e163a50ddb55a2517c02e76850d5c877e05a2797",
+   "pages": 2,
+   "bytes": 135595,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2023_12/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250318175815id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_01/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-01",
+   "sha256": "49e1fb816f177ebd7476f13e0602c868f0c3c06ca4b06d6d7977c1d6692f2ec9",
+   "pages": 2,
+   "bytes": 130602,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_01/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250211095308id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_02/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-02",
+   "sha256": "fb483aa18a7dce02df88b36b6fb7ba2941ac68e868ae90cfab24fcc183f6f9f7",
+   "pages": 1,
+   "bytes": 212375,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_02/pbtttk/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250509010615id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_03/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-03",
+   "sha256": "3a5c5dffe0ef897eb32776c145f3f8f2d3433868d13e04fd4f00c56538ada4ae",
+   "pages": 2,
+   "bytes": 135254,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_03/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250418234250id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_04/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-04",
+   "sha256": "ef1d599979cab8c846414e1e9cde13fd7218817d784a946c51507ea09fdce6d2",
+   "pages": 1,
+   "bytes": 127612,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_04/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20240804165321id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_05/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-05",
+   "sha256": "b0262b95879b1cd77992ba1e4d168927b24c668f4155e66a6f2cfc32e1ffbf86",
+   "pages": 2,
+   "bytes": 132534,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_05/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20241005133749id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_07/pbthongtin/san-pham-cn.pdf",
+   "published_at": "2024-07",
+   "sha256": "09ae49068fb983f23e243fd8fb5b3d805dc8c38a92b3a02336c7ba795cde895e",
+   "pages": 2,
+   "bytes": 135278,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_07/pbthongtin/san-pham-cn.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250508071452id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_07/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-07",
+   "sha256": "6dea003e4a02c414cda7718df2aff0bc13bf9cc66871c3991f3a1fc33c0623eb",
+   "pages": 2,
+   "bytes": 134177,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_07/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250424213511id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_08/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-08",
+   "sha256": "d3c15a9ba34f5795ae5e5267551707cf75a9e6d2797f7bff4b27da69ab15c37f",
+   "pages": 2,
+   "bytes": 284676,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_08/phobienthongtin/san-pham-cong-nghiep.pdf"
+  },
+  {
+   "url": "https://web.archive.org/web/20250927204440id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_11/phobienthongtin/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-11",
+   "sha256": "0524caaf4c7406f034c00c970d88a5ee7f57951f5553447199f4bd6f8858112a",
+   "pages": null,
+   "bytes": 4752,
+   "text_layer": null,
+   "status": "unreadable",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_11/phobienthongtin/san-pham-cong-nghiep.pdf; bản lưu không phải PDF (No /Root object! - Is this really a PDF?)"
+  },
+  {
+   "url": "https://web.archive.org/web/20251208133609id_/https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_12/pbtttk/san-pham-cong-nghiep.pdf",
+   "published_at": "2024-12",
+   "sha256": "65ff09e7c93c68fd262d1d9d0730c3147f088f3cf41acfceede9adeeea843ef9",
+   "pages": 2,
+   "bytes": 137691,
+   "text_layer": true,
+   "status": "used",
+   "note": "original: https://binhphuoc.gov.vn/uploads/binhphuoc/ctk/2024_12/pbtttk/san-pham-cong-nghiep.pdf"
+  }
+ ]
+}
