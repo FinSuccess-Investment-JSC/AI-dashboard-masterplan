@@ -1,164 +1,264 @@
 {
   "schema_version": "1.0.0",
-  "dataset_version": "2026-12-09T0050Z-e3521f",
+  "dataset_version": "2026-12-09T0519Z-690ea2",
   "data_as_of": "2026-12-09",
-  "published_at": "2026-12-09T00:50:24Z",
-  "previous_version": null,
+  "published_at": "2026-12-09T05:19:02Z",
+  "previous_version": "2026-12-09T0050Z-e3521f",
   "files": {
     "companies/C4G": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/C4G.json",
-      "sha256": "f5646e8465f8ee1132ca02e0aedd3116c65a72393c0645ab1996dc4f0712a34d",
-      "bytes": 3084
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/C4G.json",
+      "sha256": "446a9eadbad783d562b30ad4f00ccb6957bdbea07e6bb1c3ae4038fe9b82d07b",
+      "bytes": 52175
     },
     "companies/FCN": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/FCN.json",
-      "sha256": "d29773f732e9f8e6f461966bb465eb45da2438d4b60e5d37db4f42e1b4599ef1",
-      "bytes": 5253
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/FCN.json",
+      "sha256": "7bd053e2274f0f5a968869023cda4a3cf96839d47398e16ac4093703602b9d99",
+      "bytes": 10060
     },
     "companies/HHV": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/HHV.json",
-      "sha256": "0143b08fce8f38cef4841a975c008dfb0de6a3c625c2179123fc48f2c28dadeb",
-      "bytes": 3109
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/HHV.json",
+      "sha256": "6ff459ae59ddaf3465dca89b4b30474f8b5d9664a30a413831619dc8db10e820",
+      "bytes": 24837
     },
     "companies/LCG": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/LCG.json",
-      "sha256": "aaef25b646119ca99d7e16102ad6c4f912045eb81ab0978b5b04d0fb14daf6f5",
-      "bytes": 3069
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/LCG.json",
+      "sha256": "a5954403218671fc8c526a88f38757a87c0adb458b414bd6bb6333435ae9880a",
+      "bytes": 51950
     },
     "companies/PC1": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/PC1.json",
-      "sha256": "86b9199eb56eaafde162a14041b20e4535b351d61f5619acf9c867e6c59ef590",
-      "bytes": 40171
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/PC1.json",
+      "sha256": "f05c5bc16b3e354c51a6b82912ee9c4e4ddd3febfbaaad9b3a879b34471eb0b8",
+      "bytes": 40185
     },
     "companies/PVS": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/PVS.json",
-      "sha256": "1711e3bc3b2f2a56309435bb610267cb210e947209a245f3ec5ab9da93b110ba",
-      "bytes": 3115
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/PVS.json",
+      "sha256": "aea5a94a0276fdc2c076550cfe75cfa5b5007cc076d0da7eb7af99af3da1ea63",
+      "bytes": 46693
     },
     "companies/TV2": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/TV2.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/TV2.json",
       "sha256": "b6ceaeeac0de3d071b083f41e16af50f98ccd4a3053cadd250d984991686892e",
       "bytes": 25456
     },
     "companies/VCG": {
-      "path": "versions/2026-12-09T0050Z-e3521f/companies/VCG.json",
-      "sha256": "5584c6ad4afd955381f2de54d75661f8b81db0815961fc396db8068c17270cd5",
-      "bytes": 35275
+      "path": "versions/2026-12-09T0519Z-690ea2/companies/VCG.json",
+      "sha256": "aa465495459d0dc9834fbfcbc89ee8c80e8b52afa4e3cf3db6c8fd241db64d6c",
+      "bytes": 35281
     },
     "company_index": {
-      "path": "versions/2026-12-09T0050Z-e3521f/company_index.json",
-      "sha256": "2995396ddd7449c1a97407ff70785d211c8c8a4a629c8348b7a56c45c09bbdfb",
-      "bytes": 13656
+      "path": "versions/2026-12-09T0519Z-690ea2/company_index.json",
+      "sha256": "ef33cff90f993941a772ae10858843d7b3531862e91c66a91f295b13905a28c1",
+      "bytes": 14008
     },
     "coverage": {
-      "path": "versions/2026-12-09T0050Z-e3521f/coverage.json",
-      "sha256": "1bdfe01cee9b14c7639bdad7114d45a8d2dac6b81b45f2ed9177c55fc74060da",
-      "bytes": 7237
+      "path": "versions/2026-12-09T0519Z-690ea2/coverage.json",
+      "sha256": "f0e59faf913ab7929f93968caf88118ca5b34a0fb76fe00b4917eee75f7b292e",
+      "bytes": 7296
+    },
+    "packages/C4G/2023": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/C4G/2023.json",
+      "sha256": "310783899a8707f8dd207558a624f0e41956b3013f8a23b36677f7fcccd8027c",
+      "bytes": 8378
+    },
+    "packages/C4G/2024": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/C4G/2024.json",
+      "sha256": "c71bf84bf0ceb5bef69b66d8f5721e6e3ad15f5efd05846204b85d1c0c9e74e9",
+      "bytes": 3519
+    },
+    "packages/C4G/2025": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/C4G/2025.json",
+      "sha256": "504474203387a42460a9ab88d554ea44b6d5b0fdd36dc11bb7262c625b26b1d3",
+      "bytes": 3952
+    },
+    "packages/C4G/2026": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/C4G/2026.json",
+      "sha256": "5a071e085970fe0484f808276bb388f557b99bfedcc8965d6240f460708fee53",
+      "bytes": 3899
+    },
+    "packages/C4G/undated": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/C4G/undated.json",
+      "sha256": "d46f99e07051b50b788f34ce38b07b081f0cd15933aa661eecef601d0b2f2be2",
+      "bytes": 4084
+    },
+    "packages/FCN/2023": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/FCN/2023.json",
+      "sha256": "537d76515291324bc23115edfb8edd8ffbdd38290fee8676643d083777e79508",
+      "bytes": 1984
+    },
+    "packages/FCN/2024": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/FCN/2024.json",
+      "sha256": "4711e6f431cb5a9fb2e4edf8809632aa80915a7c6a4051844a61324f101a4405",
+      "bytes": 4185
     },
     "packages/FCN/2025": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/FCN/2025.json",
-      "sha256": "09489eb7dcb84e4b4a0e8e135d4cb31a895b78f6ea9067ebfd97d9eb7ffb32cc",
-      "bytes": 1821
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/FCN/2025.json",
+      "sha256": "40bede160423b44bbb265a068fa10fa41f45b8c76ba9da1f9bad751c32917fad",
+      "bytes": 8753
+    },
+    "packages/FCN/undated": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/FCN/undated.json",
+      "sha256": "841413ddc0c18e4e7d45134140cbe8b9b98ce9664621c40d8635698d7be06c93",
+      "bytes": 3300
+    },
+    "packages/HHV/2023": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/HHV/2023.json",
+      "sha256": "8aa14383e08a10b935d32037da304147ef022896c8d24341b8b86f245a2e6da1",
+      "bytes": 8597
+    },
+    "packages/HHV/2024": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/HHV/2024.json",
+      "sha256": "ca36866cbf0841a956dcd35ed4e19777e9d500af8a96dfb30c1f69fc25a042d9",
+      "bytes": 2242
+    },
+    "packages/HHV/2025": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/HHV/2025.json",
+      "sha256": "01092ca479dac6974ec713738998f984fa1d90ae37837b621f9012902f5a62a8",
+      "bytes": 4558
+    },
+    "packages/HHV/2026": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/HHV/2026.json",
+      "sha256": "7a4e1f1aa914737aa7824ad35ef1a526f3ef5c520cbe27e1dd7dbaf2c481fadc",
+      "bytes": 6230
+    },
+    "packages/LCG/2023": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/LCG/2023.json",
+      "sha256": "09d0f3541f63ce99046e3aa4d8b5dd00b5ab982386a0be32bb41b66c30d211af",
+      "bytes": 5261
+    },
+    "packages/LCG/2024": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/LCG/2024.json",
+      "sha256": "a8df00f84a3eb9ea21a30299865e6e1400dff70e0ce603e7e883cb12c159e32e",
+      "bytes": 1712
+    },
+    "packages/LCG/2025": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/LCG/2025.json",
+      "sha256": "1f0559e479c70421931d0d383a863a4fa3e875ef5587444f2a12846759a02314",
+      "bytes": 6470
+    },
+    "packages/LCG/2026": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/LCG/2026.json",
+      "sha256": "61560707fcd2ec02bab2ffe488eef8723458a3388905cd7704d15916d373964e",
+      "bytes": 3905
     },
     "packages/PC1/2023": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2023.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PC1/2023.json",
       "sha256": "3bf53f7f2ff105e47dee55a511041ccd785a4ccbf944632f3b4ed74c5b620e7e",
       "bytes": 4863
     },
     "packages/PC1/2024": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2024.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PC1/2024.json",
       "sha256": "edfc19267e13102529c28baf8082187cfae173928a247e0428229fdddb766275",
       "bytes": 27081
     },
     "packages/PC1/2025": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2025.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PC1/2025.json",
       "sha256": "199a6470d557568cdbacc96b5b4dcf69fd701b46bc90f88b6b04f70837a05927",
       "bytes": 13267
     },
     "packages/PC1/2026": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/2026.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PC1/2026.json",
       "sha256": "7bd0718763df2da5007ba50995f61aad92889b30aab4ead4b0b237ff814dee6b",
       "bytes": 1682
     },
     "packages/PC1/undated": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/PC1/undated.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PC1/undated.json",
       "sha256": "d31bcf602016eab8e18b37514158398cbf64d9f7af58ccc4ae00b0e1d9280c6c",
       "bytes": 14649
     },
+    "packages/PVS/2023": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PVS/2023.json",
+      "sha256": "2d777a6bab44e6030e3cbf80bce0024074dd9e1e8807f2121c49796490e877c1",
+      "bytes": 11569
+    },
+    "packages/PVS/2024": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PVS/2024.json",
+      "sha256": "60d96252a90ffcd61c9e9902f70fb09be980dbb5c6c64635114e6c1d3ed9466b",
+      "bytes": 5207
+    },
+    "packages/PVS/2025": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PVS/2025.json",
+      "sha256": "783bcb0f8384acfadd215163d83113f4041edcfe2efcc876cf85b6cd65b4bcca",
+      "bytes": 2884
+    },
+    "packages/PVS/2026": {
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/PVS/2026.json",
+      "sha256": "82cd0723f3ee7bbf68e5134626233e7a2d37906ba3440728dd1e3bfb9a8b7c63",
+      "bytes": 9657
+    },
     "packages/TV2/2024": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/TV2/2024.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/TV2/2024.json",
       "sha256": "5918263483fd639bd2196848f85a953a506b5de7a16d9d9e99f1362c183d5a13",
       "bytes": 1858
     },
     "packages/TV2/2025": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/TV2/2025.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/TV2/2025.json",
       "sha256": "6db2cf662ce4374425fed37e9e9b7b8661364342e1a53e0d3136c06c020fd46e",
       "bytes": 7857
     },
     "packages/TV2/2026": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/TV2/2026.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/TV2/2026.json",
       "sha256": "2c77da9a7012998f659958d55fa1d96043558b5cf27833e94a158b9c8df41ec3",
       "bytes": 4900
     },
     "packages/VCG/2023": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2023.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/VCG/2023.json",
       "sha256": "c673e00ee13ed05f77063cf61c7b3f25f4cf16027cfc3cd45bcf23333450128c",
       "bytes": 6041
     },
     "packages/VCG/2024": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2024.json",
-      "sha256": "27b4633f0d0aa475225dc7a6124aadeb5fccb60c918a8930c5a71f9cacc7e176",
-      "bytes": 15921
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/VCG/2024.json",
+      "sha256": "0a30c28bf8f0ef2ef73d3bf953edcd1f0693e2162c2a3310b1ba8b62dec20a6a",
+      "bytes": 15894
     },
     "packages/VCG/2025": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2025.json",
-      "sha256": "a8a46d086ea3f3ddc82cc939602d8051d173ccba6d3baab3d1adb3944737ed05",
-      "bytes": 24129
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/VCG/2025.json",
+      "sha256": "f29f0dbf0b6c17e0f2cbeb91407fda3c5972cc488789f94c291885ea7a4bb799",
+      "bytes": 24075
     },
     "packages/VCG/2026": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/2026.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/VCG/2026.json",
       "sha256": "4c05b5782e6aa21cc8764d166bc6c6adb549a05d2e58be2e77674f82e97ed148",
       "bytes": 1744
     },
     "packages/VCG/undated": {
-      "path": "versions/2026-12-09T0050Z-e3521f/packages/VCG/undated.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/packages/VCG/undated.json",
       "sha256": "b9550470055220a665ef13aec2b8406ec80f8178564fcb0150e925bd0adacbda",
       "bytes": 42783
     },
     "peers/Dau-khi": {
-      "path": "versions/2026-12-09T0050Z-e3521f/peers/Dau-khi.json",
-      "sha256": "a2a34847856b436454fc539d48cbc4d03fea95bdddf5dd440ebadd785eeb9b98",
-      "bytes": 454
+      "path": "versions/2026-12-09T0519Z-690ea2/peers/Dau-khi.json",
+      "sha256": "b0c9614ffb3fb8d268958ce39426bc364a39858f64abc889dc5b767863ec974f",
+      "bytes": 2032
     },
     "peers/Dien": {
-      "path": "versions/2026-12-09T0050Z-e3521f/peers/Dien.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/peers/Dien.json",
       "sha256": "96b055cc81f74aa0692de25dc3f8abd1ce43631a082bcd869da044451f0571ab",
       "bytes": 3806
     },
     "peers/Xay-dung": {
-      "path": "versions/2026-12-09T0050Z-e3521f/peers/Xay-dung.json",
-      "sha256": "8a72165c6e759619df2e2a7d46b4b50ab748164a13eecc01f7fb7afc29c72172",
-      "bytes": 4052
+      "path": "versions/2026-12-09T0519Z-690ea2/peers/Xay-dung.json",
+      "sha256": "bf0f6089c40bc491d0256e8c1b1c289a1c9df796618b51ab02378478a4d4886f",
+      "bytes": 9875
     },
     "pipeline": {
-      "path": "versions/2026-12-09T0050Z-e3521f/pipeline.json",
-      "sha256": "3a2d514de908918bbf801fb02f39d2ed4fcb8569eab53b283d091214d66ecb9c",
-      "bytes": 4592
+      "path": "versions/2026-12-09T0519Z-690ea2/pipeline.json",
+      "sha256": "4cf23fe66aba1ec0e2e411f162287ab4c3a6663d42c3e2cdba6a54026e207766",
+      "bytes": 16925
     },
     "sectors/Dau-khi": {
-      "path": "versions/2026-12-09T0050Z-e3521f/sectors/Dau-khi.json",
-      "sha256": "b74c73a9e01b36a1e9f9c6d3788a15b740af3f1653acd29dd19b5197fec8d804",
-      "bytes": 380
+      "path": "versions/2026-12-09T0519Z-690ea2/sectors/Dau-khi.json",
+      "sha256": "1def7c1d02a184f40870c522a7b1232f8881fbc0829bc7c6432ffdbc85f1d93b",
+      "bytes": 1611
     },
     "sectors/Dien": {
-      "path": "versions/2026-12-09T0050Z-e3521f/sectors/Dien.json",
+      "path": "versions/2026-12-09T0519Z-690ea2/sectors/Dien.json",
       "sha256": "d166068a778cea93f19d2ae13ee80b5ed9eb4b1661e50f8cbb4f21e695ae95d1",
       "bytes": 1683
     },
     "sectors/Xay-dung": {
-      "path": "versions/2026-12-09T0050Z-e3521f/sectors/Xay-dung.json",
-      "sha256": "6b31c6bdf2c5b184eedb2ac9b01d58647db55f7941056ffd8b904e7df511c3bc",
-      "bytes": 1835
+      "path": "versions/2026-12-09T0519Z-690ea2/sectors/Xay-dung.json",
+      "sha256": "0feb47e5e5d9a2f4b8b0288f2bdbfba59fc0e705d9b0af6e282fb434224c92be",
+      "bytes": 1852
     }
   },
   "sources": [
