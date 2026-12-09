@@ -126,10 +126,10 @@
    "ticker": "GVR",
    "entity": "CTCP KCN Bắc Đồng Phú (qua DPR 55,24%)",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 45.1,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "gvr-bctc25-subs"
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
   },
   {
    "project_id": "bac-dong-phu-mr",
@@ -146,10 +146,10 @@
    "ticker": "GVR",
    "entity": "qua DPR",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 45.1,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
   },
   {
    "project_id": "nam-dong-phu-gd2",
@@ -166,20 +166,20 @@
    "ticker": "GVR",
    "entity": "qua DPR",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 45.1,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
   },
   {
    "project_id": "minh-hung-3-gd2",
    "ticker": "GVR",
    "entity": "CTCP KCN Cao su Bình Long",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 57.09,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
   },
   {
    "project_id": "hiep-thanh-gd1",
@@ -306,10 +306,10 @@
    "ticker": "GVR",
    "entity": "qua PHR (66,62%)",
    "relation": "subsidiary",
-   "interest_pct": null,
+   "interest_pct": 59.64,
    "consolidated": true,
-   "period": "2026",
-   "source_id": "rubber-land-internal"
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p27"
   },
   {
    "project_id": "tan-binh-binh-duong-mr",
@@ -635,7 +635,7 @@
    "interest_pct": 49,
    "consolidated": false,
    "period": "FY2025",
-   "source_id": "BCM_AR25_P24",
+   "source_id": "bcm-bctc25-w-p20",
    "note": "Tỷ lệ theo danh sách công ty liên kết BCTN 2025 tr.24 (Becamex nắm giữ)"
   },
   {
@@ -712,7 +712,7 @@
    "interest_pct": 40,
    "consolidated": false,
    "period": "FY2025",
-   "source_id": "BCM_AR25_P24",
+   "source_id": "bcm-bctc25-w-p20",
    "note": "Tỷ lệ theo danh sách công ty liên kết BCTN 2025 tr.24 (Becamex nắm giữ)"
   },
   {
@@ -1671,6 +1671,56 @@
    "period": "2026Q3",
    "source_id": "VGC_BCTC_Q32026",
    "note": "Tỷ lệ lợi ích 99,94%, biểu quyết 99,95%"
+  },
+  {
+   "project_id": "dau-giay",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Dầu Giây",
+   "relation": "subsidiary",
+   "interest_pct": 71.04,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p23"
+  },
+  {
+   "project_id": "long-khanh",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Long Khánh",
+   "relation": "subsidiary",
+   "interest_pct": 75.68,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p23"
+  },
+  {
+   "project_id": "nam-tan-uyen",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Nam Tân Uyên",
+   "relation": "subsidiary",
+   "interest_pct": 42.3,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p22"
+  },
+  {
+   "project_id": "nam-tan-uyen-mr",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Nam Tân Uyên",
+   "relation": "subsidiary",
+   "interest_pct": 42.3,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p22"
+  },
+  {
+   "project_id": "nam-tan-uyen-mr-gd2",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Nam Tân Uyên",
+   "relation": "subsidiary",
+   "interest_pct": 42.3,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p22"
   }
  ]
 }

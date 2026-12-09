@@ -2268,6 +2268,27 @@
    "quote": "Quy mô: 288 ha Thời gian dự án: 2024 - 2074 Khởi công tháng 8/2025 Đất sạch sẵn sàng",
    "page": "trang dự án viglaceraip.com",
    "note": "Chỉ nêu quy mô; Viglacera không công bố thương phẩm/đã thuê theo từng KCN trên web; BCTN 2025 chỉ nêu \"17 KCN, tổng quỹ đất trên 4.500 ha\""
+  },
+  {
+   "project_id": "tin-nghia",
+   "period": "2026-03-30",
+   "published": "2026-03-30",
+   "gross_ha": null,
+   "commercial_ha": null,
+   "leased_ha": null,
+   "remaining_ha": 2.1,
+   "occupancy": null,
+   "clean_land_ha": null,
+   "backlog_ha": null,
+   "rent_usd_m2_term": null,
+   "rent_note": null,
+   "lease_basis": "unclear",
+   "data_type": "actual",
+   "definition": "Đất công nghiệp còn lại tại KCN Tam Phước, đang lập thủ tục bồi thường GPMB (chưa phải đất sạch)",
+   "source_id": "TIP_DHDCD2026",
+   "quote": "Hiện tại Khu công nghiệp Tam Phước còn lại khoảng 2,1 ha đất công nghiệp đang lập thủ tục đền bù",
+   "page": "31",
+   "note": "Phát biểu tại ĐHĐCĐ 2026; không điền clean_land_ha vì chưa giải phóng mặt bằng"
   }
  ]
 }

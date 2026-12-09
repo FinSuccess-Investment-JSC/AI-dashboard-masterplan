@@ -1212,6 +1212,42 @@
    "source_id": "VGC_IP_WEB",
    "quote": "Quy mô: 409ha Thời gian dự án : 2026 – 2076",
    "note": "Chưa thấy số quyết định chủ trương/GCNĐKĐT; thời hạn dự án bắt đầu 2026"
+  },
+  {
+   "project_id": "long-hau-mr-gd2",
+   "milestone": "infrastructure",
+   "date": "2026",
+   "status": "planned",
+   "pct": null,
+   "doc_no": null,
+   "expected_year": null,
+   "source_id": "LHG_DHDCD2026",
+   "quote": "Triển khai KCN Long Hậu giai đoạn 2 mở rộng (90 ha) và KCN Long Hậu - Tân Tập (150 ha), tập trung hoàn thiện pháp lý và đầu tư hạ tầng đồng bộ, tạo nguồn sản phẩm sẵn sàng kinh doanh cho giai đoạn 2026-2030",
+   "note": "Nhiệm vụ trọng tâm 2026, tr.11"
+  },
+  {
+   "project_id": "long-hau-tan-tap",
+   "milestone": "infrastructure",
+   "date": "2026",
+   "status": "planned",
+   "pct": null,
+   "doc_no": null,
+   "expected_year": null,
+   "source_id": "LHG_DHDCD2026",
+   "quote": "Triển khai KCN Long Hậu giai đoạn 2 mở rộng (90 ha) và KCN Long Hậu - Tân Tập (150 ha), tập trung hoàn thiện pháp lý và đầu tư hạ tầng đồng bộ, tạo nguồn sản phẩm sẵn sàng kinh doanh cho giai đoạn 2026-2030",
+   "note": "Nhiệm vụ trọng tâm 2026, tr.11; pháp lý còn đang hoàn thiện"
+  },
+  {
+   "project_id": "ccn-long-phuoc-1",
+   "milestone": "infrastructure",
+   "date": "2026",
+   "status": "in_progress",
+   "pct": null,
+   "doc_no": null,
+   "expected_year": null,
+   "source_id": "SZL_DHDCD2026_P88",
+   "quote": "Công ty đẩy mạnh triển khai công tác xây dựng hạ tầng Cụm Công nghiệp Long Phước 1 (75ha), tiếp tục hoàn thiện các hạng mục hạ tầng cơ bản trong năm 2026",
+   "note": "Kế hoạch 2026, tr.88"
   }
  ]
 }

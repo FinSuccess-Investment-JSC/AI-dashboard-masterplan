@@ -340,6 +340,186 @@
    "data_type": "actual",
    "source_id": "IDC-2023-405TCT",
    "note": "Thuyết minh 7.4 · B1, công văn 405/TCT QHCD 19/4/2024; phạm vi chỉ các KCN ghi nhận một lần. Lợi nhuận gộp tương ứng 1.362,435 tỷ, giá vốn 1.218,560 tỷ."
+  },
+  {
+   "ticker": "BCM",
+   "period": "FY2025",
+   "metric": "Lãi từ công ty liên doanh, liên kết",
+   "value": 2633.463,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-fy2025-hn",
+   "note": "BCTC hợp nhất 2025, trang 90 (PDF), báo cáo bộ phận: Phần lãi hoặc lỗ trong công ty liên doanh, liên kết 2.633.463.462.199 đồng; hợp nhất"
+  },
+  {
+   "ticker": "BCM",
+   "period": "H1/2026",
+   "metric": "Lãi từ công ty liên doanh, liên kết",
+   "value": 733.001,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-h1-2026-seg",
+   "note": "Bán niên 2026, trang 89 (PDF): 733.000.590.786 đồng; hợp nhất"
+  },
+  {
+   "ticker": "BCM",
+   "period": "H1/2025",
+   "metric": "Lãi từ công ty liên doanh, liên kết",
+   "value": 814.527,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-h1-2025",
+   "note": "Soát xét 6T/2025, trang 80 (PDF) cột Kỳ này: 814.527.031.264 đồng; hợp nhất"
+  },
+  {
+   "ticker": "BCM",
+   "period": "H1/2024",
+   "metric": "Lãi từ công ty liên doanh, liên kết",
+   "value": 522.183,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-h1-2025",
+   "note": "Soát xét 6T/2025, trang 81 (PDF) cột kỳ trước: 522.183.146.373 đồng; hợp nhất"
+  },
+  {
+   "ticker": "BCM",
+   "period": "FY2025",
+   "metric": "Lãi từ công ty liên doanh liên kết tăng so với 2024",
+   "value": 686,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-fy2025-hn",
+   "note": "Giải trình chênh lệch BCTC 2025 (trang 3-6): \"lãi trong công ty liên doanh, liên kết tăng 686 tỷ đồng\" (không tách VSIP)"
+  },
+  {
+   "ticker": "BCM",
+   "period": "FY2025",
+   "metric": "Giá vốn kinh doanh bất động sản",
+   "value": 1864.024,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-fy2025-hn",
+   "note": "Thuyết minh giá vốn hợp nhất 2025, trang 74 (PDF); FY2024: 679,988 tỷ (không có doanh thu BĐS hợp nhất cùng thuyết minh nên chưa tính LN gộp)"
+  },
+  {
+   "ticker": "BCM",
+   "period": "FY2024",
+   "metric": "Giá vốn kinh doanh bất động sản",
+   "value": 679.988,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "BCM2-fy2025-hn",
+   "note": "Thuyết minh giá vốn hợp nhất 2025, trang 74 (PDF), cột năm trước"
+  },
+  {
+   "ticker": "SZL",
+   "period": "FY2025",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Long Thành",
+   "value": 231.453,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-fy2025",
+   "note": "Thuyết minh doanh thu, trang 42-43 (PDF); giá vốn tương ứng 67.022 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "FY2025",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Châu Đức",
+   "value": 12.014,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-fy2025",
+   "note": "Thuyết minh doanh thu, trang 42-43 (PDF); giá vốn tương ứng 11.242 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "FY2024",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Long Thành",
+   "value": 193.748,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-fy2025",
+   "note": "Thuyết minh doanh thu, trang 42-43 (PDF); giá vốn tương ứng 58.504 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "FY2024",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Châu Đức",
+   "value": 9.251,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-fy2025",
+   "note": "Thuyết minh doanh thu, trang 42-43 (PDF); giá vốn tương ứng 15.827 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "2025Q3",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Long Thành",
+   "value": 59.136,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-q3-2025",
+   "note": "Thuyết minh doanh thu, trang 28 (PDF); giá vốn tương ứng 16.647 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "2025Q3",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Châu Đức",
+   "value": 3.004,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-q3-2025",
+   "note": "Thuyết minh doanh thu, trang 28 (PDF); giá vốn tương ứng 5.166 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "2024Q3",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Long Thành",
+   "value": 49.788,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-q3-2025",
+   "note": "Thuyết minh doanh thu, trang 28 (PDF); giá vốn tương ứng 20.158 tỷ; riêng"
+  },
+  {
+   "ticker": "SZL",
+   "period": "2024Q3",
+   "metric": "Doanh thu cho thuê nhà xưởng KCN Châu Đức",
+   "value": 2.637,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "SZL2-q3-2025",
+   "note": "Thuyết minh doanh thu, trang 28 (PDF); giá vốn tương ứng 4.099 tỷ; riêng"
+  },
+  {
+   "ticker": "PHR",
+   "period": "FY2025",
+   "metric": "Thu nhập khác tăng so với 2024",
+   "value": 59.201,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "PHR2-fy2025",
+   "note": "BCTC hợp nhất 2025 trang 14 (PDF): thu nhập khác tăng 59,201 tỷ (+74,37%), chủ yếu khoản thu từ đền bù, hỗ trợ thiệt hại dự án khu GPMB đường cao tốc và các khoản bồi thường khác (TM 32); chưa lấy được số tuyệt đối từng khoản"
+  },
+  {
+   "ticker": "PHR",
+   "period": "9M2025",
+   "metric": "Cổ tức, lợi nhuận được chia (bên liên quan)",
+   "value": 309.083,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "PHR2-fy2025",
+   "note": "BCTC quý 3/2025 (PHR) trang 48 (PDF): 309.082.713.569 đồng; link doc 55206; chỉ số phụ, không phải đền bù đất"
+  },
+  {
+   "ticker": "GVR",
+   "period": "2025Q1",
+   "metric": "Thu nhập khác (hợp nhất)",
+   "value": 363.062,
+   "unit": "tỷ đồng",
+   "data_type": "actual",
+   "source_id": "GVR2-q1-2025",
+   "note": "BCTC quý 1/2025 trang 91 (PDF) báo cáo bộ phận: thu nhập khác 363.061.987.228 đồng, trong đó bộ phận mủ cao su 336,472 tỷ; chưa tách phần đền bù/chuyển đổi đất KCN"
   }
  ]
 }

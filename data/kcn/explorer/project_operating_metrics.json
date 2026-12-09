@@ -578,13 +578,13 @@
    "project_id": null,
    "period": "FY2025",
    "metric": "new_lease_ha",
-   "value": 76,
+   "value": 41.04,
    "unit": "ha",
    "basis": "mou",
    "data_type": "actual",
    "source_id": "IDC_BCTN2025",
-   "quote": "thu hút thành công 76ha đất công nghiệp (Công ty mẹ: 57ha, chiếm 75%, Công ty con: 19ha, chiếm 25%)",
-   "note": "Từ 2024 chỉ tiêu gồm MOU hoặc hợp đồng (lease-history.json); kỳ năm"
+   "quote": "KCN IDICO Hựu Thạnh và IDICO Cầu Nghìn: Đóng góp 41,04 ha (chiếm hơn 54,11% Tổng diện tích)",
+   "note": "Gộp hai KCN (project_id null), không tách được từng KCN"
   },
   {
    "ticker": "IDC",
@@ -637,6 +637,71 @@
    "source_id": "HSC_IP_1226",
    "quote": "VGC led, with net profit up 46.0% y/y as 3Q26 IP handovers reached 45 ha at a 74.9% gross margin.",
    "note": "HSC tổng hợp số doanh nghiệp công bố (tr.11)"
+  },
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 100,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "forecast",
+   "source_id": "IDC_DHDCD2026",
+   "quote": "xây dựng kế hoạch cho thuê lại đất năm 2026 của Công ty mẹ và các Công ty con với tổng diện tích cho thuê là 100 ha đối với hạ tầng khu công nghiệp (Công ty mẹ: 65%, Công ty con: 35%)",
+   "note": "Kế hoạch năm (tr.41-42), là diện tích thu hút mới 2026; MOU ký năm 2025 chuyển thành HĐ thuê lại trong 2026 không tính vào kế hoạch"
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 25,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "forecast",
+   "source_id": "SZC_DHDCD2026",
+   "quote": "Công ty dự kiến cho thuê mới thêm khoảng 25 ha đất công nghiệp và hoàn tất ký hợp đồng các thỏa thuận đã ký khoảng 9,2 ha",
+   "note": "Kế hoạch năm 2026 (tr.34-35); thuê mới thêm"
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 9.2,
+   "unit": "ha",
+   "basis": "mou",
+   "data_type": "forecast",
+   "source_id": "SZC_DHDCD2026",
+   "quote": "Công ty dự kiến cho thuê mới thêm khoảng 25 ha đất công nghiệp và hoàn tất ký hợp đồng các thỏa thuận đã ký khoảng 9,2 ha",
+   "note": "Kế hoạch 2026: 9,2 ha là các thỏa thuận (MOU) đã ký sẽ chuyển thành hợp đồng; không cộng với 25 ha thuê mới"
+  },
+  {
+   "ticker": "SIP",
+   "project_id": null,
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 60,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "forecast",
+   "source_id": "SIP_DHDCD2026",
+   "quote": "Công ty vẫn mạnh dạn đưa ra kế hoạch cho thuê đất năm 2026 tăng 15 hecta so với kế hoạch đề ra trong năm 2025",
+   "note": "calculated từ kế hoạch 2025 = 45 ha (tr.51-52, 56-57) + 15 ha = 60 ha; chưa thấy bảng kế hoạch chi tiết 2026 trong đoạn đọc được"
+  },
+  {
+   "ticker": "SIP",
+   "project_id": null,
+   "period": "2025-12-31",
+   "metric": "remaining_ha",
+   "value": 930,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "actual",
+   "source_id": "SIP_DHDCD2026",
+   "quote": "tổng diện tích các khu công nghiệp do Công ty quản lý đạt hơn 3.200 ha, trong đó diện tích thương phẩm ước khoảng 2.440 ha. Diện tích đã cho thuê ghi nhận trên 1.500 ha, trong khi quỹ đất còn lại khoảng trên 930 ha",
+   "note": "\"Trên 930 ha\" (giá trị sàn); lũy kế đến 31/12/2025 theo tài liệu ĐHĐCĐ 2026, tr.51-52"
   }
  ]
 }

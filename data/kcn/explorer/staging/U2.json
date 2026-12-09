@@ -1,0 +1,214 @@
+{
+ "projects": [
+  {
+   "project_id": "dau-giay",
+   "name": "KCN Dầu Giây",
+   "type": "KCN",
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "district_old": "huyện Thống Nhất",
+   "region": "S",
+   "category": "existing",
+   "status": "leasing",
+   "lat": null,
+   "lon": null,
+   "coord_status": "missing",
+   "coord_source": null,
+   "coord_note": null,
+   "operation_term_note": null,
+   "polygon": null,
+   "operation_term_to": null
+  },
+  {
+   "project_id": "long-khanh",
+   "name": "KCN Long Khánh",
+   "type": "KCN",
+   "province": "Đồng Nai",
+   "province_old": "Đồng Nai",
+   "district_old": "thị xã Long Khánh",
+   "region": "S",
+   "category": "existing",
+   "status": "leasing",
+   "lat": null,
+   "lon": null,
+   "coord_status": "missing",
+   "coord_source": null,
+   "coord_note": null,
+   "operation_term_note": null,
+   "polygon": null,
+   "operation_term_to": null
+  }
+ ],
+ "project_ownership": [
+  {
+   "project_id": "dau-giay",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Dầu Giây",
+   "relation": "subsidiary",
+   "interest_pct": 71.04,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p23"
+  },
+  {
+   "project_id": "long-khanh",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Long Khánh",
+   "relation": "subsidiary",
+   "interest_pct": 75.68,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p23"
+  },
+  {
+   "project_id": "bac-dong-phu",
+   "ticker": "GVR",
+   "entity": "CTCP KCN Bắc Đồng Phú (qua DPR 55,24%)",
+   "relation": "subsidiary",
+   "interest_pct": 45.1,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
+  },
+  {
+   "project_id": "bac-dong-phu-mr",
+   "ticker": "GVR",
+   "entity": "qua DPR",
+   "relation": "subsidiary",
+   "interest_pct": 45.1,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
+  },
+  {
+   "project_id": "nam-dong-phu-gd2",
+   "ticker": "GVR",
+   "entity": "qua DPR",
+   "relation": "subsidiary",
+   "interest_pct": 45.1,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
+  },
+  {
+   "project_id": "minh-hung-3-gd2",
+   "ticker": "GVR",
+   "entity": "CTCP KCN Cao su Bình Long",
+   "relation": "subsidiary",
+   "interest_pct": 57.09,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p26"
+  },
+  {
+   "project_id": "tan-binh-binh-duong",
+   "ticker": "GVR",
+   "entity": "qua PHR (66,62%)",
+   "relation": "subsidiary",
+   "interest_pct": 59.64,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p27"
+  },
+  {
+   "project_id": "nam-tan-uyen",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Nam Tân Uyên",
+   "relation": "subsidiary",
+   "interest_pct": 42.3,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p22"
+  },
+  {
+   "project_id": "nam-tan-uyen-mr",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Nam Tân Uyên",
+   "relation": "subsidiary",
+   "interest_pct": 42.3,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p22"
+  },
+  {
+   "project_id": "nam-tan-uyen-mr-gd2",
+   "ticker": "GVR",
+   "entity": "Công ty Cổ phần Khu Công nghiệp Nam Tân Uyên",
+   "relation": "subsidiary",
+   "interest_pct": 42.3,
+   "consolidated": true,
+   "period": "FY2025",
+   "source_id": "gvr-bctc25-w-p22"
+  },
+  {
+   "project_id": "vsip-binh-duong",
+   "ticker": "BCM",
+   "entity": "Công ty Liên doanh TNHH KCN Việt Nam – Singapore (VSIP 7V)",
+   "relation": "jv",
+   "interest_pct": 49,
+   "consolidated": false,
+   "period": "FY2025",
+   "source_id": "bcm-bctc25-w-p20"
+  },
+  {
+   "project_id": "vsip-can-tho",
+   "ticker": "BCM",
+   "entity": "CTCP VSIP Cần Thơ",
+   "relation": "jv",
+   "interest_pct": 40,
+   "consolidated": false,
+   "period": "FY2025",
+   "source_id": "bcm-bctc25-w-p20"
+  }
+ ],
+ "project_landbank_snapshots": [],
+ "project_legal_milestones": [],
+ "project_operating_metrics": [],
+ "data_sources": [
+  {
+   "source_id": "gvr-bctc25-w-p22",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.22 (công ty con: Nam Tân Uyên)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdKfMPEEFoPGrnbvQ2w1eA",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p23",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.23 (công ty con: KCN Dầu Giây, Long Khánh)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdOfMPEEFyuijEdJOpvQFw",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p26",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.26 (công ty con: KCN Bắc Đồng Phú, Bình Long)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdafMPEEGpknB_9uO7w9GA",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p27",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.27 (công ty con: KCN Tân Bình)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdefMPEEG8f-kYWxxyEu0w",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "bcm-bctc25-w-p20",
+   "title": "BCM - BCTC năm 2025, tr.20 (công ty liên doanh, liên kết: VSIP JV 49%, VSIP Cần Thơ 40%)",
+   "publisher": "BCM",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Af20NNMMFDTcL6v0iUFWog",
+   "published": "2026-04-01",
+   "accessed": "2026-12-09"
+  }
+ ]
+}

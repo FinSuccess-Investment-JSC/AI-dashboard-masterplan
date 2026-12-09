@@ -1,0 +1,188 @@
+{
+ "projects": [],
+ "project_ownership": [],
+ "project_landbank_snapshots": [
+  {
+   "project_id": "tin-nghia",
+   "period": "2026-03-30",
+   "published": "2026-03-30",
+   "gross_ha": null,
+   "commercial_ha": null,
+   "leased_ha": null,
+   "remaining_ha": 2.1,
+   "occupancy": null,
+   "clean_land_ha": null,
+   "backlog_ha": null,
+   "rent_usd_m2_term": null,
+   "rent_note": null,
+   "lease_basis": "unclear",
+   "data_type": "actual",
+   "definition": "Đất công nghiệp còn lại tại KCN Tam Phước, đang lập thủ tục bồi thường GPMB (chưa phải đất sạch)",
+   "source_id": "TIP_DHDCD2026",
+   "quote": "Hiện tại Khu công nghiệp Tam Phước còn lại khoảng 2,1 ha đất công nghiệp đang lập thủ tục đền bù",
+   "page": "31",
+   "note": "Phát biểu tại ĐHĐCĐ 2026; không điền clean_land_ha vì chưa giải phóng mặt bằng"
+  }
+ ],
+ "project_legal_milestones": [
+  {
+   "project_id": "long-hau-mr-gd2",
+   "milestone": "infrastructure",
+   "date": "2026",
+   "status": "planned",
+   "pct": null,
+   "doc_no": null,
+   "expected_year": null,
+   "source_id": "LHG_DHDCD2026",
+   "quote": "Triển khai KCN Long Hậu giai đoạn 2 mở rộng (90 ha) và KCN Long Hậu - Tân Tập (150 ha), tập trung hoàn thiện pháp lý và đầu tư hạ tầng đồng bộ, tạo nguồn sản phẩm sẵn sàng kinh doanh cho giai đoạn 2026-2030",
+   "note": "Nhiệm vụ trọng tâm 2026, tr.11"
+  },
+  {
+   "project_id": "long-hau-tan-tap",
+   "milestone": "infrastructure",
+   "date": "2026",
+   "status": "planned",
+   "pct": null,
+   "doc_no": null,
+   "expected_year": null,
+   "source_id": "LHG_DHDCD2026",
+   "quote": "Triển khai KCN Long Hậu giai đoạn 2 mở rộng (90 ha) và KCN Long Hậu - Tân Tập (150 ha), tập trung hoàn thiện pháp lý và đầu tư hạ tầng đồng bộ, tạo nguồn sản phẩm sẵn sàng kinh doanh cho giai đoạn 2026-2030",
+   "note": "Nhiệm vụ trọng tâm 2026, tr.11; pháp lý còn đang hoàn thiện"
+  },
+  {
+   "project_id": "ccn-long-phuoc-1",
+   "milestone": "infrastructure",
+   "date": "2026",
+   "status": "in_progress",
+   "pct": null,
+   "doc_no": null,
+   "expected_year": null,
+   "source_id": "SZL_DHDCD2026_P88",
+   "quote": "Công ty đẩy mạnh triển khai công tác xây dựng hạ tầng Cụm Công nghiệp Long Phước 1 (75ha), tiếp tục hoàn thiện các hạng mục hạ tầng cơ bản trong năm 2026",
+   "note": "Kế hoạch 2026, tr.88"
+  }
+ ],
+ "project_operating_metrics": [
+  {
+   "ticker": "IDC",
+   "project_id": null,
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 100,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "forecast",
+   "source_id": "IDC_DHDCD2026",
+   "quote": "xây dựng kế hoạch cho thuê lại đất năm 2026 của Công ty mẹ và các Công ty con với tổng diện tích cho thuê là 100 ha đối với hạ tầng khu công nghiệp (Công ty mẹ: 65%, Công ty con: 35%)",
+   "note": "Kế hoạch năm (tr.41-42), là diện tích thu hút mới 2026; MOU ký năm 2025 chuyển thành HĐ thuê lại trong 2026 không tính vào kế hoạch"
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 25,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "forecast",
+   "source_id": "SZC_DHDCD2026",
+   "quote": "Công ty dự kiến cho thuê mới thêm khoảng 25 ha đất công nghiệp và hoàn tất ký hợp đồng các thỏa thuận đã ký khoảng 9,2 ha",
+   "note": "Kế hoạch năm 2026 (tr.34-35); thuê mới thêm"
+  },
+  {
+   "ticker": "SZC",
+   "project_id": "chau-duc",
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 9.2,
+   "unit": "ha",
+   "basis": "mou",
+   "data_type": "forecast",
+   "source_id": "SZC_DHDCD2026",
+   "quote": "Công ty dự kiến cho thuê mới thêm khoảng 25 ha đất công nghiệp và hoàn tất ký hợp đồng các thỏa thuận đã ký khoảng 9,2 ha",
+   "note": "Kế hoạch 2026: 9,2 ha là các thỏa thuận (MOU) đã ký sẽ chuyển thành hợp đồng; không cộng với 25 ha thuê mới"
+  },
+  {
+   "ticker": "SIP",
+   "project_id": null,
+   "period": "FY2026",
+   "metric": "new_lease_ha",
+   "value": 60,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "forecast",
+   "source_id": "SIP_DHDCD2026",
+   "quote": "Công ty vẫn mạnh dạn đưa ra kế hoạch cho thuê đất năm 2026 tăng 15 hecta so với kế hoạch đề ra trong năm 2025",
+   "note": "calculated từ kế hoạch 2025 = 45 ha (tr.51-52, 56-57) + 15 ha = 60 ha; chưa thấy bảng kế hoạch chi tiết 2026 trong đoạn đọc được"
+  },
+  {
+   "ticker": "SIP",
+   "project_id": null,
+   "period": "2025-12-31",
+   "metric": "remaining_ha",
+   "value": 930,
+   "unit": "ha",
+   "basis": "signed",
+   "data_type": "actual",
+   "source_id": "SIP_DHDCD2026",
+   "quote": "tổng diện tích các khu công nghiệp do Công ty quản lý đạt hơn 3.200 ha, trong đó diện tích thương phẩm ước khoảng 2.440 ha. Diện tích đã cho thuê ghi nhận trên 1.500 ha, trong khi quỹ đất còn lại khoảng trên 930 ha",
+   "note": "\"Trên 930 ha\" (giá trị sàn); lũy kế đến 31/12/2025 theo tài liệu ĐHĐCĐ 2026, tr.51-52"
+  }
+ ],
+ "data_sources": [
+  {
+   "source_id": "IDC_DHDCD2026",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2026 (kế hoạch thu hút đầu tư 2026)",
+   "publisher": "IDC",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AametgLx3AQp_4Ius4OcViIJ",
+   "published": "2026-05-01",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZC_DHDCD2026",
+   "title": "Nghị quyết, Biên bản họp ĐHĐCĐ thường niên 2026 (kế hoạch SXKD 2026)",
+   "publisher": "SZC",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AcmIwgLS-wQiFAIts00YtMfH",
+   "published": "2026-04-17",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SIP_DHDCD2026",
+   "title": "Nghị quyết, Biên bản họp ĐHĐCĐ thường niên 2026 (cho thuê đất, kế hoạch 2026)",
+   "publisher": "SIP",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AYGbwAKF9gQzlt6P3UXj-YoW",
+   "published": "2026-04-23",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TIP_DHDCD2026",
+   "title": "Nghị quyết, Biên bản họp ĐHĐCĐ thường niên 2026 (quỹ đất thương phẩm)",
+   "publisher": "TIP",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AbGCxgL8hgUFgi6BZPaT_bm7",
+   "published": "2026-03-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LHG_DHDCD2026",
+   "title": "Nghị quyết và Biên bản họp ĐHĐCĐ thường niên 2026 (nhiệm vụ 2026)",
+   "publisher": "LHG",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AZqDvwKs8gQL_6ChpWSy_K4j",
+   "published": "2026-04-24",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZL_DHDCD2026_P88",
+   "title": "Nghị quyết và Biên bản họp ĐHĐCĐ thường niên 2026 (kế hoạch 2026, CCN Long Phước 1)",
+   "publisher": "SZL",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AdLUwQKj-gRY-644nwEmW4K7",
+   "published": "2026-04-20",
+   "accessed": "2026-12-09"
+  }
+ ]
+}

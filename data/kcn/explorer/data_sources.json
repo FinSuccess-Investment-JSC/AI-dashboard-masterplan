@@ -660,7 +660,7 @@
   },
   {
    "source_id": "HSC_IP_1226",
-   "title": "HSC, Sector Brief - Real Estate Development (IPs), 01/12/2026, tr.11",
+   "title": "HSC – Sector Brief Real Estate Development (IPs) 01/12/2026",
    "publisher": "HSC",
    "doc_type": "broker",
    "url": "https://www.hsc.com.vn/",
@@ -836,6 +836,312 @@
    "doc_type": "news",
    "url": "https://stockbiz.vn/tin-tuc/idc-idico-ninh-binh-lap-ke-hoach-boi-thuong-giai-phong-mat-bang-cho-khu-cong-nghiep-hon-400-ha/32149856",
    "published": "2025-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "IDC_DHDCD2026",
+   "title": "Nghị quyết ĐHĐCĐ thường niên 2026 (kế hoạch thu hút đầu tư 2026)",
+   "publisher": "IDC",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AametgLx3AQp_4Ius4OcViIJ",
+   "published": "2026-05-01",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZC_DHDCD2026",
+   "title": "Nghị quyết, Biên bản họp ĐHĐCĐ thường niên 2026 (kế hoạch SXKD 2026)",
+   "publisher": "SZC",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AcmIwgLS-wQiFAIts00YtMfH",
+   "published": "2026-04-17",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SIP_DHDCD2026",
+   "title": "Nghị quyết, Biên bản họp ĐHĐCĐ thường niên 2026 (cho thuê đất, kế hoạch 2026)",
+   "publisher": "SIP",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AYGbwAKF9gQzlt6P3UXj-YoW",
+   "published": "2026-04-23",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "TIP_DHDCD2026",
+   "title": "Nghị quyết, Biên bản họp ĐHĐCĐ thường niên 2026 (quỹ đất thương phẩm)",
+   "publisher": "TIP",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AbGCxgL8hgUFgi6BZPaT_bm7",
+   "published": "2026-03-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "LHG_DHDCD2026",
+   "title": "Nghị quyết và Biên bản họp ĐHĐCĐ thường niên 2026 (nhiệm vụ 2026)",
+   "publisher": "LHG",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AZqDvwKs8gQL_6ChpWSy_K4j",
+   "published": "2026-04-24",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZL_DHDCD2026_P88",
+   "title": "Nghị quyết và Biên bản họp ĐHĐCĐ thường niên 2026 (kế hoạch 2026, CCN Long Phước 1)",
+   "publisher": "SZL",
+   "doc_type": "CBTT",
+   "url": "https://mcp.widata.vn/nguon/AdLUwQKj-gRY-644nwEmW4K7",
+   "published": "2026-04-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-q3-2026",
+   "title": "BCTC hợp nhất quý 3/2026 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdrOsQLd0QQyu_ztrBr48147",
+   "published": "2026-10-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-q3-2026-me",
+   "title": "BCTC công ty mẹ quý 3/2026 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Af3PsQLe0QQsD5VP2BgSqkLq",
+   "published": "2026-10-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-q2-2026",
+   "title": "BCTC hợp nhất quý 2/2026 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AZf8I4hAMUO-I9wwffkglA",
+   "published": "2026-07-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-q1-2026",
+   "title": "BCTC hợp nhất quý 1/2026 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AY_IN-sPMVhyG97xBjm-Pg",
+   "published": "2026-05-03",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-q1-2025",
+   "title": "BCTC hợp nhất quý 1/2025 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdnS1gH_jgMvr-6Xp_2Yzl6s",
+   "published": "2025-04-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-q3-2025",
+   "title": "BCTC hợp nhất quý 3/2025 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AZzi5AGergMxhRZfqjA52O9m",
+   "published": "2025-10-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-h1-2026",
+   "title": "BCTC hợp nhất bán niên 2026 (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AerYG5VaRDSTvPx3x8FJMw",
+   "published": "2026-09-03",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-h1-2026-seg",
+   "title": "BCTC hợp nhất bán niên 2026 - báo cáo bộ phận (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdXZG5VaWfN9tDBV2If-5Q",
+   "published": "2026-09-03",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-h1-2025",
+   "title": "BCTC hợp nhất soát xét 6T/2025 - báo cáo bộ phận (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AevxpQGEqwJQJkyrTQEN2Qtl",
+   "published": "2025-08-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-fy2025-me",
+   "title": "BCTC tổng hợp (công ty mẹ) năm 2025 kiểm toán (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AbW3NNMMQId0pPVJlBQlRg",
+   "published": "2026-04-01",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "BCM2-fy2025-hn",
+   "title": "BCTC hợp nhất năm 2025 kiểm toán (BCM)",
+   "publisher": "BCM / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AbmONv8PWsd4_e4KW_DOGA",
+   "published": "2026-04-01",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZL2-fy2025",
+   "title": "BCTC năm 2025 kiểm toán (SZL)",
+   "publisher": "SZL / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AejsNMwNKqiFKQHnm732Kg",
+   "published": "2026-03-10",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZL2-fy2025-gv",
+   "title": "BCTC năm 2025 kiểm toán - giá vốn (SZL)",
+   "publisher": "SZL / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AersNMwNK96ZAWEahC6Ncg",
+   "published": "2026-03-10",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZL2-q3-2025",
+   "title": "BCTC quý 3/2025 (SZL)",
+   "publisher": "SZL / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AczR-wHZ3QMc_j1VkwK7hPwM",
+   "published": "2025-10-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "SZL2-q3-2025-gv",
+   "title": "BCTC quý 3/2025 - giá vốn (SZL)",
+   "publisher": "SZL / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Ac3R-wHZ3QMcM2Op1nz6JqUw",
+   "published": "2025-10-20",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PHR2-h1-2025",
+   "title": "BCTC hợp nhất soát xét 6T/2025 (PHR)",
+   "publisher": "PHR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AeqppwG1rgI2Fm_RpfTkrD-G",
+   "published": "2025-08-27",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "PHR2-fy2025",
+   "title": "BCTC hợp nhất năm 2025 (PHR)",
+   "publisher": "PHR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AYrYMrcIDpQ-6-Dgjk2F4Q",
+   "published": "2026-03-30",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "GVR2-q3-2025",
+   "title": "BCTC hợp nhất quý 3/2025 (GVR)",
+   "publisher": "GVR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Aeb35AHVrgNOfzvCBJMMZPZV",
+   "published": "2025-10-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "GVR2-q1-2025",
+   "title": "BCTC hợp nhất quý 1/2025 (GVR)",
+   "publisher": "GVR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AZbV1gGBjwNb7Ii2FrobwP2r",
+   "published": "2025-04-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DPR2-q1-2025",
+   "title": "BCTC hợp nhất quý 1/2025 (DPR)",
+   "publisher": "DPR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AaGd1wHtjwMf32sTh698QaxD",
+   "published": "2025-04-29",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DPR2-q3-2025",
+   "title": "BCTC hợp nhất quý 3/2025 (DPR)",
+   "publisher": "DPR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Ad6X5QHIrwMfkMqnlQxtDs4y",
+   "published": "2025-10-28",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DPR2-h1-2025",
+   "title": "BCTC hợp nhất soát xét 6T/2025 (DPR)",
+   "publisher": "DPR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AZeKpwHUrQIz70LxYv0mUhB_",
+   "published": "2025-08-12",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "DPR2-fy2025",
+   "title": "BCTC hợp nhất năm 2025 (DPR)",
+   "publisher": "DPR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Ae3APswJNSF_ByYdV8V3tg",
+   "published": "2026-03-25",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p22",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.22 (công ty con: Nam Tân Uyên)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdKfMPEEFoPGrnbvQ2w1eA",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p23",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.23 (công ty con: KCN Dầu Giây, Long Khánh)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdOfMPEEFyuijEdJOpvQFw",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p26",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.26 (công ty con: KCN Bắc Đồng Phú, Bình Long)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdafMPEEGpknB_9uO7w9GA",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p27",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.27 (công ty con: KCN Tân Bình)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/AdefMPEEG8f-kYWxxyEu0w",
+   "published": "2026-03-31",
+   "accessed": "2026-12-09"
+  },
+  {
+   "source_id": "bcm-bctc25-w-p20",
+   "title": "BCM - BCTC năm 2025, tr.20 (công ty liên doanh, liên kết: VSIP JV 49%, VSIP Cần Thơ 40%)",
+   "publisher": "BCM",
+   "doc_type": "BCTC",
+   "url": "https://mcp.widata.vn/nguon/Af20NNMMFDTcL6v0iUFWog",
+   "published": "2026-04-01",
    "accessed": "2026-12-09"
   }
  ]

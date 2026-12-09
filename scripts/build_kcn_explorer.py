@@ -91,8 +91,8 @@ def merge_staging():
                     cur[k] = {**{x: y for x, y in b.items() if y not in (None, '', [])}, **{x: y for x, y in a.items() if y not in (None, '', [])}}
                     for x in set(a) | set(b):
                         cur[k].setdefault(x, None)
-                elif score(r) > score(old):
-                    cur[k] = r
+                else:  # cùng khóa: bổ sung trường còn trống, số mới (khác null) ghi đè (ví dụ thêm interest_pct cho dòng sở hữu cũ)
+                    cur[k] = {**old, **{x: y for x, y in r.items() if y not in (None, '', [])}}
         save(t, list(cur.values()))
         print(f'{t}: {len(cur)} dòng')
 
