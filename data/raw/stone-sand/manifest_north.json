@@ -601,6 +601,96 @@
    "text_layer": true,
    "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
    "note": "Văn bản 4390/SXD (bản đã phát hành, trùng byte với file 052025.pdf). Các dòng STT hiển thị \"#####\" là dòng bổ sung trong bảng, vẫn có giá in. Khối mỏ Mả Vối thứ nhất ghi \"mỏ... của Công ty TNHH đá Việt Hồng Quang\", cột Nhà sản xuất ghi DNTN Hệ Dưỡng -> xếp vào chuỗi DNTN Hệ Dưỡng."
+  },
+  "ninh_binh-2026-01": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t1_2026.pdf",
+   "published_at": "",
+   "sha256": "fa9d2eb4a3a8312ca71f82c44dd9d41a53bf62132d82f1cac2eb6f05f92db2ea",
+   "pages": 323,
+   "bytes": 2727278,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-02": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t2_2026.pdf",
+   "published_at": "",
+   "sha256": "2509214e333cb569a1ad41e3235a981ac019b28b561e75cb081464c669009b94",
+   "pages": 322,
+   "bytes": 2721845,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-03": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t3_2026.pdf",
+   "published_at": "",
+   "sha256": "89df1e1bba4644e7af8fecbe857cf43f4664923fc71cb0b363aec36ab1b33e37",
+   "pages": 372,
+   "bytes": 2767524,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-04": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t4_2026.pdf",
+   "published_at": "",
+   "sha256": "627e089ec804307972ae3f99c695209325e139ecc20a52b136ab18ad43b01c4e",
+   "pages": 435,
+   "bytes": 2942693,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-05": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t5_2026.pdf",
+   "published_at": "",
+   "sha256": "7214ba413ae0c485fa6f900956c9881ea5a88e54a675f65dfe806e48f9f546ff",
+   "pages": 449,
+   "bytes": 1892792,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-06": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t6_2026.pdf",
+   "published_at": "",
+   "sha256": "9b97351e7a8f1fcde21c0b3d508aa9a6a3209e4aa6590d1a2ddd97eecc0f385f",
+   "pages": 458,
+   "bytes": 1934090,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-07": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t7_2026.pdf",
+   "published_at": "",
+   "sha256": "52f037d8a57962faa71fdfe941f94e0b99d5b020fbb9a4387fc642ead62ffbde",
+   "pages": 620,
+   "bytes": 2595658,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-08": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t8_2026.pdf",
+   "published_at": "",
+   "sha256": "13f3ceb029dd1cc67210f84834b934d8768c5b6f5a93ebb05c4b56bd623c5033",
+   "pages": 640,
+   "bytes": 2684279,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
+  },
+  "ninh_binh-2026-09": {
+   "url": "https://media.vatlieuxaydung.org.vn/media/gia-vlxd/2026/sxd_ninh_binh_gia_vlxd_t9_2026.pdf",
+   "published_at": "",
+   "sha256": "ca0d585262aa59410d9334988fa32ce57957e71df0b452787a28f1c83b5283f3",
+   "pages": 671,
+   "bytes": 2787049,
+   "text_layer": true,
+   "status": "đã đọc nhóm IV Đá xây dựng + V Cát xây dựng (lớp chữ, theo vị trí cột)",
+   "note": "Ninh Bình mới (sáp nhập Hà Nam, Nam Định từ 07/2025); 6 khu vực KV1-KV6. Trang bìa là ảnh scan, số/ngày văn bản chưa ghi."
   }
  }
 }
