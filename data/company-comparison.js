@@ -20221,7 +20221,7 @@ window.COMPANY_COMPARISON = {
       "sector": "plastic",
       "symbol": "HCD",
       "exchange": "hose",
-      "group": "Nhựa xây dựng",
+      "group": "Phụ gia, hạt nhựa",
       "year": {
         "end": "2025-12-31",
         "label": "FY 2025",

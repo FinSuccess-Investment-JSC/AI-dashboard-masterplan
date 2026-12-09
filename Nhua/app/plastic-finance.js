@@ -1,6 +1,6 @@
 /* Nhựa · tab Tài chính ngành (#mt14, sub-tab 01 Tài chính ngành; 28/11/2026). Chép từ Chan-nuoi/app/livestock-finance.js ← Duoc/app/pharma-finance.js, số từ window.PLASTIC_FIN
    (BCTC hợp nhất quý, VNDirect finfo; scripts/build_plastic_financials.py), tổng hợp bằng window.IndustryFin (app/industry-fin.js).
-   Nhóm theo mô hình (Tổng quan › Mô hình kinh doanh): Nhựa xây dựng (BMP, NTP, DNP, HCD) · Nhựa bao bì (AAA, TDP, TPP) · Nhựa kỹ thuật, gia dụng (NHH, VTZ) · Phụ gia, hạt nhựa (HII, PLP). Tỷ số nhóm = tổng tử số ÷ tổng mẫu số. Chỉ mô tả dữ liệu; nguồn hiện dưới mọi chart. */
+   Nhóm theo mô hình (Tổng quan › Mô hình kinh doanh): Nhựa xây dựng (BMP, NTP, DNP) · Nhựa bao bì (AAA, TDP, TPP) · Nhựa kỹ thuật, gia dụng (NHH, VTZ) · Phụ gia, hạt nhựa (HII, PLP, HCD; HCD chuyển nhóm 09/12/2026). Tỷ số nhóm = tổng tử số ÷ tổng mẫu số. Chỉ mô tả dữ liệu; nguồn hiện dưới mọi chart. */
 (() => {
 'use strict';
 const D = window.PLASTIC_FIN;

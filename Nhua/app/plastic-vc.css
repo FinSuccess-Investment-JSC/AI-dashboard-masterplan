@@ -144,3 +144,7 @@ html[data-theme=dark] .pvn [data-g=pack],html[data-theme=dark] .pvn [data-hl=pac
 html[data-theme=dark] .pvn [data-g=build],html[data-theme=dark] .pvn [data-hl=build]{--c:#D46A9C!important}
 html[data-theme=dark] .pvn-pt>b,html[data-theme=dark] .pvn-pt em{filter:none}
 html[data-theme=dark] .pvn [data-g=pack] .pvn-tk{--c:#7D8BE8!important}html[data-theme=dark] .pvn [data-g=build] .pvn-tk{--c:#D46A9C!important}
+/* nh-05 Mô hình kinh doanh: 4 nhóm (thêm Phụ gia, phân phối hạt nhựa 09/12/2026) */
+#chNhModels.rf-models{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1200px){#chNhModels.rf-models{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){#chNhModels.rf-models{grid-template-columns:minmax(0,1fr)}}

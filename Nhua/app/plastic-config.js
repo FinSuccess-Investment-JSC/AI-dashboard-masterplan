@@ -47,9 +47,11 @@ window.PKG = {
       src: [['BCTC doanh nghiệp niêm yết', '#rf-q-compare'], FS]},
     {id: 'chNhMixVN', type: 'donut', items: [['Nhựa bao bì', 35, C.ink], ['Nhựa xây dựng', 25, C.red], ['Nhựa gia dụng', 22, C.sky], ['Nhựa kỹ thuật', 18, C.teal]], digits: 0, total: 'Tổng sản lượng 2024: 11,65 triệu tấn', table: 'tbl-nh-mixvn', src: [VPA, FS]},
     {id: 'chNhModels', type: 'models', items: [
-      ['Nhựa xây dựng: ống, phụ kiện', 'BMP · NTP · DNP · HCD', 'Ống uPVC, PP-R cho nhà ở qua đại lý; ống HDPE cho cấp thoát nước, hạ tầng qua đấu thầu', 'Giá PVC, HDPE; xây dựng nhà ở và giải ngân đầu tư công; chiết khấu đại lý', [['#rf-q-pipe', 'Thị phần ống'], ['#rf-q-gm', 'Biên gộp']]],
+      ['Nhựa xây dựng: ống, phụ kiện', 'BMP · NTP · DNP', 'Ống uPVC, PP-R cho nhà ở qua đại lý; ống HDPE cho cấp thoát nước, hạ tầng qua đấu thầu', 'Giá PVC, HDPE; xây dựng nhà ở và giải ngân đầu tư công; chiết khấu đại lý', [['#rf-q-pipe', 'Thị phần ống'], ['#rf-q-gm', 'Biên gộp']]],
       ['Nhựa bao bì', 'AAA · TDP · TPP', 'Túi màng đơn xuất khẩu (EU, Nhật, Mỹ); bao bì màng phức, chai cho thực phẩm, đồ uống trong nước', 'Giá PE, PP; giá bán chốt theo giá hạt; thuế đối ứng, quy định nhựa dùng một lần', [['#rf-q-bag', 'Xuất khẩu'], ['#rf-q-gm', 'Biên gộp']]],
-      ['Nhựa kỹ thuật, gia dụng', 'NHH · VTZ', 'Linh kiện xe máy, ô tô, điện tử; đồ gia dụng', 'Giá hạt kỹ thuật; sản lượng xe, điện tử; sức mua nội địa', [['#rf-q-rev2', 'Doanh thu'], ['#rf-q-gm', 'Biên gộp']]]],
+      ['Nhựa kỹ thuật, gia dụng', 'NHH · VTZ', 'Linh kiện xe máy, ô tô, điện tử; đồ gia dụng', 'Giá hạt kỹ thuật; sản lượng xe, điện tử; sức mua nội địa', [['#rf-q-rev2', 'Doanh thu'], ['#rf-q-gm', 'Biên gộp']]],
+      // 09/12/2026: HCD chuyển từ Nhựa xây dựng sang đây (hồ sơ Vietcap IQ: phân phối hạt nhựa nguyên sinh và thép, không sản xuất ống).
+      ['Phụ gia, phân phối hạt nhựa', 'HII · PLP · HCD', 'Hạt phụ gia CaCO₃ (filler masterbatch), bột đá cho nhà máy nhựa trong nước và xuất khẩu; nhập khẩu, phân phối hạt nhựa nguyên sinh (HII, HCD); HCD còn kinh doanh thép', 'Giá hạt nhựa nguyên sinh và chênh lệch giá mua – bán; giá bột đá, chi phí năng lượng; nhu cầu xuất khẩu phụ gia', [['#rf-q-compare', 'So sánh doanh nghiệp']]]],
       src: [['BCTC và báo cáo thường niên doanh nghiệp', '#rf-q-compare'], FS]},
 
     /* ---------- Thế giới ---------- */
@@ -90,7 +92,7 @@ window.PKG = {
       method: 'Thị phần trong sản lượng sàn SPC Mỹ nhập khẩu năm 2024. Xuất khẩu sàn nhựa Việt Nam sang Mỹ năm 2024: 1,5 tỷ USD; 8T/2025 thị phần sàn nhựa Việt Nam 39,6% (+11,0 điểm % so với cuối 2024).'},
 
     /* ---------- Tài chính ngành ---------- */
-    {id: 'chNhRevBuild', type: 'revenue', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal], ['HCD', C.gold]], table: 'tbl-nh-rev-build', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng.'},
+    {id: 'chNhRevBuild', type: 'revenue', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal]], table: 'tbl-nh-rev-build', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng.'},
     {id: 'chNhRevPack', type: 'revenue', syms: [['AAA', C.ink], ['TDP', C.teal], ['TPP', C.gold], ['NHH', C.plum], ['VTZ', C.sky]], table: 'tbl-nh-rev-pack', src: ['cq'], method: 'BCTC hợp nhất quý từng mã, không cộng.'},
     {id: 'chNhGM', type: 'margin', syms: [['BMP', C.red], ['NTP', C.ink], ['DNP', C.teal], ['AAA', C.gold], ['TDP', C.sky]], table: 'tbl-nh-gm', src: ['cq'], method: 'Biên = lãi gộp (lãi ròng) ÷ doanh thu thuần, BCTC hợp nhất quý.'},
   ],
