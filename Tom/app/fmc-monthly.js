@@ -81,7 +81,7 @@
   function mount() {
     const root = el('div', 'fmc-monthly');
     const draws = [];
-    let range = 36;
+    const range = 36;   // 36 tháng gần nhất
     const selection = () => rows.filter(row => row.period <= latest.period).slice(-range);
     const redraw = () => draws.forEach(draw => draw(selection()));
     const ref = Object.values(latest.evidence).sort((a, b) => b.publication_date.localeCompare(a.publication_date))[0];
@@ -104,13 +104,7 @@
       tile.append(el('div', 'label', label), el('div', 'value', value), el('div', 'chart-sub', note));
       kpis.append(tile);
     }
-    const nav = el('div', 'fmc-toolbar');
-    const csv = el('a', 'axis-btn', 'Tải CSV');
-    csv.href = '../data/fmc/observations.csv';
-    csv.download = 'FMC-quan-sat-thang.csv';
-    nav.append(picker([[12, '1Y'], [36, '3Y'], [60, '5Y'], [Infinity, 'All']], range,
-      value => { range = value; redraw(); }, 'Khoảng thời gian'), csv);
-    root.append(header, kpis, nav);
+    root.append(header, kpis);
 
     function section(title) {
       const grid = el('div', 'grid two');
@@ -134,7 +128,9 @@
       canvas.setAttribute('aria-label', title);
       holder.append(canvas);
       const source = el('div', 'source-note');
-      article.append(holder, source);
+      article.append(holder);
+      if (opts.sourceExtra) article.append(el('div', 'chart-sub fmc-mixnote', opts.sourceExtra));
+      article.append(source);
       if (opts.note) {
         const details = el('details', 'note-icon');
         details.append(el('summary', '', 'ⓘ Lưu ý dữ liệu'), el('div', '', opts.note));
@@ -150,7 +146,7 @@
         const last = selected.findLast(r => r.evidence[metric]);
         const evidence = last?.evidence[metric];
         opts.onDraw?.(selected);
-        source.replaceChildren(evidence ? sourceLink(evidence.source_url, 'FMC · Bản tin') : 'FMC · Bản tin');
+        source.replaceChildren('Nguồn: ', evidence ? sourceLink(evidence.source_url, 'FMC · Bản tin') : 'FMC · Bản tin');
         if (evidence) source.append(` · Kỳ ${date(last.period)} · CB ${date(evidence.publication_date)}`);
         const industry = selected.findLast(r => r.relative_growth_pp != null && r.industry_source_url);
         if (opts.industry && industry) source.append(' · ', sourceLink(industry.industry_source_url, 'VASEP'));
@@ -202,17 +198,18 @@
     const sales = section('Doanh số và sức cầu');
     const salesNote = 'Tăng trưởng, lũy kế và rolling chỉ dùng doanh số tiêu thụ hợp nhất có cùng định nghĩa ở cả hai kỳ. Các điểm YoY chênh quá 3 điểm % so với bản tin được đưa vào danh sách đối chiếu.';
     const shown = coverage.chart_sales?.all;
-    const mixNote = 'Mỗi tháng một cột theo thứ tự: doanh số tiêu thụ hợp nhất, doanh thu hợp nhất ghi đúng nhãn bản tin FMC, doanh số tham khảo chưa rõ phạm vi (bản tin không ghi hợp nhất, báo dẫn số FMC công bố, sơ bộ hoặc ước tính). '
+    const mixNote = 'Mỗi tháng một cột, chọn theo thứ tự: doanh số tiêu thụ hợp nhất, doanh thu hợp nhất ghi đúng nhãn bản tin FMC, doanh số tham khảo chưa rõ phạm vi (báo dẫn số FMC công bố, sơ bộ, ước tính hoặc suy ra từ hai kỳ lũy kế). '
       + 'Ba nhóm khác định nghĩa nên đường YoY tự tính dừng ở tháng thiếu hoặc khác nhãn; YoY FMC công bố xem trong tooltip. '
       + (shown ? `Độ phủ: ${shown.with_bar}/${shown.months} tháng có cột (${shown.sales} doanh số hợp nhất, ${shown.consolidated_revenue} doanh thu hợp nhất, ${shown.reference} tham khảo). ` : '')
       + 'Tháng trống là chưa tìm được số riêng tháng.';
-    const bar = (group) => plot(GROUPS[group].label, r => r.chart_sales?.group === group ? millions(r.chart_sales.value_usd) : null,
-      GROUPS[group].color, 'bar', 'y', {grouped: false});
+    // Một chuỗi một màu: số FMC công bố, kèm số suy ra từ bản tin lũy kế và số báo chí dẫn ở tháng FMC chưa công bố riêng
+    const mixed = 'Bao gồm số suy ra (từ bản tin lũy kế của FMC) và số báo chí dẫn lại bên cạnh số doanh nghiệp công bố; chi tiết từng tháng xem tooltip và "Lưu ý dữ liệu".';
+    const shownValue = new Map(rows.map(r => [r.period, r.chart_sales ? r.chart_sales.value_usd : null]));
     const refList = el('div', 'fmc-refs');
     card(sales, 'sales', 'Doanh số và doanh thu công bố theo tháng', 'triệu USD', [
-      bar('sales'), bar('consolidated_revenue'), bar('reference'),
+      plot('Doanh số / doanh thu tháng', r => millions(shownValue.get(r.period)), 0, 'bar'),
       plot('YoY tự tính (doanh số hợp nhất)', r => r.yoy_pct.sales_usd, 1, 'line', 'y1'),
-    ], {right: '% YoY', zero: true, note: mixNote, noteExtra: refList, detail: salesDetail, onDraw: selected => {
+    ], {right: '% YoY', zero: true, note: mixNote, noteExtra: refList, detail: salesDetail, sourceExtra: mixed, onDraw: selected => {
       const items = selected.filter(r => r.chart_sales && r.chart_sales.group !== 'sales');
       refList.hidden = !items.length;
       const list = el('ul', '');
@@ -223,14 +220,25 @@
         if (e.publication_date) li.append(` · CB ${date(e.publication_date)}`);
         list.append(li);
       }
-      refList.replaceChildren(el('b', '', `Nguồn các cột cam và xám trong khoảng đang xem (${items.length} tháng)`), list);
+      refList.replaceChildren(el('b', '', `Các tháng không phải doanh số hợp nhất FMC công bố, trong khoảng đang xem (${items.length} tháng)`), list);
     }});
-    const windows = [3, 12].filter(n => rows.some(r => r.sales_rolling_usd[n] != null));
+    // Cộng n tháng của chuỗi đang hiển thị (cùng chuỗi chart trên); thiếu tháng nào thì cửa sổ để trống
+    const rollingShown = (period, n) => {
+      let [y, m] = period.split('-').map(Number), sum = 0;
+      for (let k = 0; k < n; k++) {
+        const v = shownValue.get(`${y}-${String(m).padStart(2, '0')}`);
+        if (v == null) return null;
+        sum += v;
+        if (--m === 0) { m = 12; y--; }
+      }
+      return sum;
+    };
+    const windows = [3, 12].filter(n => rows.some(r => rollingShown(r.period, n) != null));
     const rollingTitle = windows.length === 2 ? 'Doanh số 3 và 12 tháng gần nhất' : 'Doanh số 3 tháng gần nhất';
     card(sales, 'rolling', rollingTitle, 'triệu USD',
-      windows.map((n, i) => plot(`Rolling ${n}M`, r => millions(r.sales_rolling_usd[n]), i)),
-      {modes: windows.map((n, i) => plot(`Rolling ${n}M`, r => r.sales_rolling_yoy_pct[n], i)),
-        note: 'Mỗi cửa sổ cần đủ số liệu của tất cả các tháng. Rolling 12M xuất hiện khi có đủ 12 tháng liền nhau.'});
+      windows.map((n, i) => plot(`Rolling ${n}M`, r => millions(rollingShown(r.period, n)), i)),
+      {modes: windows.map((n, i) => plot(`Rolling ${n}M`, r => r.sales_rolling_yoy_pct[n], i)), sourceExtra: mixed,
+        note: 'Giá trị cộng các tháng của chuỗi doanh số/doanh thu trên (cần đủ mọi tháng trong cửa sổ). Chế độ so cùng kỳ chỉ dùng doanh số tiêu thụ hợp nhất ở cả hai kỳ.'});
     card(sales, 'season', 'Mùa vụ doanh số tiêu thụ', 'triệu USD',
       [plot('Doanh số', r => millions(r.sales_usd), 0)], {overlay: true, note: salesNote});
 
@@ -244,15 +252,6 @@
       plot('Sản xuất', r => r.yoy_pct.shrimp_production_tonnes, 0),
       plot('Tiêu thụ', r => r.yoy_pct.shrimp_sales_tonnes, 1),
     ], {metric: shrimpMetric});
-    card(shrimp, 'ratio', 'Tỷ lệ tôm tiêu thụ trên sản xuất', '%', [
-      plot('Tiêu thụ / sản xuất', r => r.sell_through_pct, 1),
-      plot('Mốc 100%', () => 100, 4),
-    ], {metric: shrimpMetric});
-    card(shrimp, 'gap', 'Chênh lệch sản xuất và tiêu thụ tôm', 'tấn', [
-      plot('Chênh lệch tháng', r => r.production_minus_sales_tonnes, 0, 'bar'),
-      plot('Chênh lệch lũy kế', r => r.production_minus_sales_ytd_tonnes, 1, 'line', 'y1'),
-    ], {metric: shrimpMetric, right: 'tấn YTD',
-      note: 'Chênh lệch đo mức hấp thụ sản lượng. Tồn kho thực tế còn phụ thuộc hàng đầu kỳ, mua ngoài và hao hụt.'});
     if (rows.some(r => r.agricultural_sales_tonnes != null)) {
       card(section('Nông sản'), 'agri', 'Nông sản thành phẩm sản xuất và tiêu thụ', 'tấn', [
         plot('Sản xuất', r => r.agricultural_production_tonnes, 0, 'bar'),
@@ -266,9 +265,6 @@
       card(industry, 'industry', 'Tăng trưởng FMC và kim ngạch xuất khẩu tôm', '% YoY', [
         plot('Doanh số FMC', r => r.relative_growth_pp == null ? null : r.yoy_pct.sales_usd, 0, 'bar'),
         plot('Xuất khẩu tôm Việt Nam', r => r.relative_growth_pp == null ? null : r.vn_shrimp_export_yoy_pct, 1, 'bar'),
-      ], {industry: true, matched: true, note});
-      card(industry, 'relative', 'Chênh lệch tăng trưởng FMC và ngành', 'điểm %', [
-        plot('FMC trừ ngành', r => r.relative_growth_pp, 0, 'bar'),
       ], {industry: true, matched: true, note});
     }
     const details = el('details', 'dtable fmc-coverage');
