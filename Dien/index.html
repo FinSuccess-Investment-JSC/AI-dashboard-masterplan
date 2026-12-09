@@ -48,7 +48,7 @@
 <script src="../data/company-quarterly.js?v=e397b6fe1896" defer></script>
 <script src="app/company-trend.js?v=5d532da0b784" defer></script>
 <script src="app/financial-comparison.js?v=db7f3db7126d" defer></script>
-<script src="app/research-layout.js?v=df0ba179ef3e" defer></script>
+<script src="app/research-layout.js?v=cc9b4bb7a2ce" defer></script>
 <script src="app/research-sources.js?v=2e0a8424c403" defer></script>
 <script src="app/research-editorial.js?v=86662e805e05" defer></script>
 <script src="app/pane-subtabs.js?v=5986c555cbee" defer></script>
@@ -104,6 +104,9 @@
 <script src="app/power-overview-visual.js?v=e3cbc2eb2805" defer></script>
 <script src="app/power-overview.js?v=c86af2ac4b67" defer></script>
 <script src="app/power-plant-map.js?v=bb658c9d1576" defer></script>
+<script src="../data/power-cycle.js?v=14fe57be58ab" defer></script>
+<script src="app/power-cycle-core.js?v=e4e219851669" defer></script>
+<script src="app/power-cycle.js?v=680a675a2397" defer></script>
 <script src="app/power-chart-source.js?v=d5ff98ab4457" defer></script>
 <script src="app/power-labels.js?v=6e633cf95d7c" defer></script>
 <script src="app/site-navigation.js?v=5e80dd70efe3" data-release="20261209T053723Z-ui-subnav"></script>
@@ -117,6 +120,7 @@
 <link rel="stylesheet" href="app/brand.css?v=4fab96877d3a">
 <link rel="stylesheet" href="app/power-policy.css?v=d7e870f46c55">
 <link rel="stylesheet" href="app/power-overview.css?v=906ee235a211">
+<link rel="stylesheet" href="app/power-cycle.css?v=5c4ddab7e8a5">
 <link rel="stylesheet" href="app/sector-frame.css?v=66690c6a41ea">
 <script src="app/sector-overview.js?v=a5f4e2e4867a" defer></script>
 <!-- Đánh giá ngành (DASHBOARD_WORKFLOW §52, mẫu Bán lẻ): cấu hình data/sector-assessment/power.json, đọc lúc mở trang; chỉnh bằng ?edit=1. -->
@@ -412,6 +416,9 @@
 
   <!-- Tài chính ngành (tab lớn, 25/11/2026): dựng ở app/power-overview.js -->
   <div class="majorpane" data-tab="mt14" id="pane-mt14"></div>
+
+  <!-- Chu kỳ ngành (tab lớn, 09/12/2026): dựng ở app/power-cycle.js từ data/power-cycle.js -->
+  <div class="majorpane" data-tab="mt15" id="pane-mt15"></div>
 
   <div class="majorpane" data-tab="mt4" id="pane-mt4">
   <section id="policy" class="section">

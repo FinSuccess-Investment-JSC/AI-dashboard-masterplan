@@ -81,6 +81,8 @@ python scripts/build_agri.py || true
 python scripts/build_agri_news.py || true
 python scripts/fetch_public_fs.py && python scripts/build_company_quarterly.py
 python scripts/fetch_power_financials.py && python scripts/build_power_financials.py || true
+python scripts/fetch_power_cycle_market.py || true
+python scripts/build_power_cycle.py || echo "::warning::build_power_cycle lỗi; giữ data/power-cycle cũ"
 python scripts/fetch_kcn_financials.py && python scripts/build_kcn_financials.py || true
 python scripts/fetch_xd_financials.py && python scripts/build_xd_financials.py || true
 python scripts/fetch_telecom_financials.py && python scripts/build_telecom_financials.py || true

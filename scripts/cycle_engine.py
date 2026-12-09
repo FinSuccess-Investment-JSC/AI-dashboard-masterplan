@@ -1,0 +1,285 @@
+"""Engine chu kỳ ngành dùng chung (Điện trước, Thép sau).
+
+Hàm thuần, không đọc file: nhận chuỗi đã chuẩn hóa, trả kết quả JSON-able.
+Quy ước chung (ghi lại trong meta của từng ngành):
+- Kỳ tháng 'YYYY-MM', kỳ quý 'YYYYQn', ngày 'YYYY-MM-DD'.
+- Thiếu số là None, không bao giờ thay bằng 0, không nội suy qua kỳ trống.
+- Tăng trưởng 3 tháng = tổng 3 tháng / tổng đúng 3 tháng cùng kỳ năm trước - 1; hai cửa sổ phải đủ.
+- Pha dựa trên dấu của tăng trưởng (g) và hướng thay đổi so với `lag` kỳ trước (d = g_t - g_{t-lag}).
+- Ngày tín hiệu = ngày thông tin của kỳ đủ xác nhận; vào lệnh tại giá đóng cửa phiên giao dịch đầu tiên SAU ngày đó.
+"""
+from __future__ import annotations
+
+import bisect
+import datetime as dt
+from typing import Callable, Iterable
+
+PHASES = {
+    'recovery': 'Phục hồi',
+    'expansion': 'Mở rộng',
+    'slowdown': 'Giảm tốc',
+    'contraction': 'Suy giảm',
+    'unclear': 'Chưa rõ pha',
+}
+IMPROVING = {'recovery', 'expansion'}
+WORSENING = {'slowdown', 'contraction'}
+
+
+# ---------- kỳ ----------
+def month_add(p: str, n: int) -> str:
+    y, m = map(int, p.split('-'))
+    k = y * 12 + (m - 1) + n
+    return f'{k // 12}-{k % 12 + 1:02d}'
+
+
+def q_add(q: str, n: int) -> str:
+    y, k = int(q[:4]), int(q[5]) - 1 + n
+    return f'{y + k // 4}Q{k % 4 + 1}'
+
+
+def q_end(q: str) -> str:
+    y, n = int(q[:4]), int(q[5])
+    return dt.date(y, n * 3, [31, 30, 30, 31][n - 1]).isoformat()
+
+
+def month_end(p: str) -> str:
+    y, m = map(int, p.split('-'))
+    nxt = dt.date(y + (m == 12), m % 12 + 1, 1)
+    return (nxt - dt.timedelta(days=1)).isoformat()
+
+
+def add_months_date(d: str, n: int) -> str:
+    x = dt.date.fromisoformat(d)
+    k = x.year * 12 + x.month - 1 + n
+    y, m = k // 12, k % 12 + 1
+    last = (dt.date(y + (m == 12), m % 12 + 1, 1) - dt.timedelta(days=1)).day
+    return dt.date(y, m, min(x.day, last)).isoformat()
+
+
+# ---------- tăng trưởng ----------
+def growth(cur, base, min_base=None):
+    """Tăng trưởng an toàn: None khi thiếu, nền <= 0 hoặc nền quá nhỏ."""
+    if cur is None or base is None or base <= 0:
+        return None
+    if min_base is not None and base < min_base:
+        return None
+    return cur / base - 1
+
+
+def roll_sum(series: dict, n: int, step: Callable[[str, int], str]) -> dict:
+    """Tổng n kỳ liền kề; kỳ nào thiếu thì cửa sổ đó None (không ghép qua kỳ trống)."""
+    out = {}
+    for p in series:
+        ks = [step(p, -i) for i in range(n)]
+        vals = [series.get(k) for k in ks]
+        out[p] = None if any(v is None for v in vals) else sum(vals)
+    return out
+
+
+def yoy(series: dict, lag: int, step) -> dict:
+    return {p: growth(v, series.get(step(p, -lag))) for p, v in series.items()}
+
+
+# ---------- pha ----------
+def classify(g, d, band_g=0.01, band_d=0.01):
+    """Pha từ tăng trưởng g và thay đổi d. Dao động quá nhỏ -> Chưa rõ."""
+    if g is None or d is None:
+        return 'unclear'
+    if abs(g) < band_g and abs(d) < band_d:
+        return 'unclear'
+    if g >= 0:
+        return 'expansion' if d > 0 else 'slowdown'
+    return 'recovery' if d > 0 else 'contraction'
+
+
+def regime(phase):
+    return 'up' if phase in IMPROVING else 'down' if phase in WORSENING else None
+
+
+def phase_path(periods: list, g: dict, lag: int, step, known: dict, confirm: int = 2,
+               band_g=0.01, band_d=0.01) -> tuple[list, list]:
+    """Trả (dòng pha theo kỳ, danh sách sự kiện chuyển chế độ đã xác nhận).
+
+    Chế độ 'up' = Phục hồi/Mở rộng (đà cải thiện), 'down' = Giảm tốc/Suy giảm.
+    Sự kiện chỉ ghi khi chế độ mới giữ `confirm` kỳ liên tiếp; ngày tín hiệu là ngày
+    thông tin của kỳ thứ `confirm`. Nhiều kỳ liên tiếp cùng chế độ chỉ là một sự kiện.
+    """
+    rows, events = [], []
+    cur = None  # chế độ đã xác nhận
+    run_reg, run = None, []
+    for p in periods:
+        gp = g.get(p)
+        prev = g.get(step(p, -lag))
+        d = None if gp is None or prev is None else gp - prev
+        ph = classify(gp, d, band_g, band_d)
+        rg = regime(ph)
+        if rg is None:
+            run_reg, run = None, []
+        elif rg == run_reg:
+            run.append(p)
+        else:
+            run_reg, run = rg, [p]
+        confirmed_now = False
+        if rg is not None and len(run) == confirm and rg != cur:
+            sig_p = run[-1]
+            events.append({
+                'type': 'upturn' if rg == 'up' else 'downturn',
+                'from': cur,
+                'first_period': run[0],
+                'signal_period': sig_p,
+                'signal_known': known.get(sig_p),
+                'phase_at_signal': ph,
+                'g_at_signal': gp,
+                'd_at_signal': d,
+            })
+            cur = rg
+            confirmed_now = True
+        rows.append({'p': p, 'g': gp, 'd': d, 'phase': ph, 'regime': cur,
+                     'signal': confirmed_now})
+    return rows, events
+
+
+# ---------- giá ----------
+class Prices:
+    """Chuỗi giá đóng cửa theo phiên; tra cứu theo ngày bằng bisect."""
+
+    def __init__(self, rows: Iterable):
+        rows = sorted((d, v) for d, v in rows if v is not None and v > 0)
+        self.dates = [d for d, _ in rows]
+        self.vals = [v for _, v in rows]
+        self.ix = {d: i for i, d in enumerate(self.dates)}
+
+    def on_or_before(self, d):
+        i = bisect.bisect_right(self.dates, d) - 1
+        return None if i < 0 else i
+
+    def after(self, d):
+        """Phiên đầu tiên SAU ngày d."""
+        i = bisect.bisect_right(self.dates, d)
+        return None if i >= len(self.dates) else i
+
+
+def equal_weight_basket(calendar: list, prices: dict, members: Callable[[str], list],
+                        rebalance_months=(1, 4, 7, 10), base=100.0) -> tuple[list, list]:
+    """Rổ tỷ trọng đều, tái cân bằng đầu mỗi quý theo giá đóng cửa phiên tái cân bằng.
+
+    - Giữa hai lần tái cân bằng tỷ trọng trôi theo giá (buy-and-hold số cổ phiếu).
+    - Ngày một mã không có giá (ngừng giao dịch): giữ giá đóng cửa gần nhất.
+    - Mã chỉ vào rổ ở lần tái cân bằng đầu tiên mà nó đã có giá ít nhất 20 phiên.
+    Trả (chuỗi [date, index], nhật ký tái cân bằng).
+    """
+    out, log = [], []
+    last_px = {}
+    first_seen = {}
+    shares = {}
+    nav = base
+    last_rb_key = None
+    for d in calendar:
+        for t, s in prices.items():
+            i = s.ix.get(d)
+            if i is not None:
+                last_px[t] = s.vals[i]
+                first_seen.setdefault(t, 0)
+                first_seen[t] += 1
+        if shares:
+            nav = sum(n * last_px[t] for t, n in shares.items())
+        key = (d[:4], int(d[5:7]))
+        is_rb_month = key[1] in rebalance_months
+        if (not shares) or (is_rb_month and key != last_rb_key):
+            elig = [t for t in members(d) if t in last_px and first_seen.get(t, 0) >= 20]
+            if elig:
+                w = nav / len(elig)
+                shares = {t: w / last_px[t] for t in elig}
+                log.append({'date': d, 'tickers': sorted(elig)})
+                last_rb_key = key if is_rb_month else last_rb_key
+                if not is_rb_month:
+                    last_rb_key = None
+        if shares:
+            out.append([d, round(nav, 4)])
+    return out, log
+
+
+def path_stats(idx: Prices, bench: Prices, start_d: str, months: int):
+    """Lợi suất rổ, benchmark, chênh lệch (đ.p.) và sụt giảm lớn nhất từ phiên vào lệnh.
+
+    Vào lệnh tại phiên đầu tiên SAU start_d; kết thúc tại phiên cuối cùng <= start_d + months.
+    Chưa đủ thời gian nắm giữ thì trả None (không cắt ngắn).
+    """
+    i0 = idx.after(start_d)
+    if i0 is None:
+        return None
+    entry_d = idx.dates[i0]
+    end_d = add_months_date(entry_d, months)
+    if idx.dates[-1] < end_d:
+        return None
+    i1 = idx.on_or_before(end_d)
+    b0, b1 = bench.on_or_before(entry_d), bench.on_or_before(idx.dates[i1])
+    r = idx.vals[i1] / idx.vals[i0] - 1
+    rb = None if b0 is None or b1 is None else bench.vals[b1] / bench.vals[b0] - 1
+    peak, mdd = idx.vals[i0], 0.0
+    for v in idx.vals[i0:i1 + 1]:
+        peak = max(peak, v)
+        mdd = min(mdd, v / peak - 1)
+    return {'entry': entry_d, 'end': idx.dates[i1], 'ret': r, 'bench': rb,
+            'excess_pp': None if rb is None else (r - rb) * 100, 'mdd': mdd}
+
+
+def pre_return(idx: Prices, bench: Prices, d: str, months: int = 3):
+    """Lợi suất `months` tháng TRƯỚC tín hiệu (tới phiên cuối cùng <= ngày tín hiệu)."""
+    i1 = idx.on_or_before(d)
+    i0 = idx.on_or_before(add_months_date(d, -months))
+    if i0 is None or i1 is None or i0 == i1:
+        return None
+    r = idx.vals[i1] / idx.vals[i0] - 1
+    b0 = bench.on_or_before(idx.dates[i0])
+    b1 = bench.on_or_before(idx.dates[i1])
+    rb = None if b0 is None or b1 is None else bench.vals[b1] / bench.vals[b0] - 1
+    return {'ret': r, 'bench': rb, 'excess_pp': None if rb is None else (r - rb) * 100}
+
+
+def early_vs_wait(idx: Prices, a_date: str, b_date, horizon=6, cash_rate=0.0):
+    """So sánh cùng ngày kết thúc: sớm nắm rổ từ A; chờ giữ tiền tới B rồi nắm tới A+horizon.
+
+    Nếu B không có hoặc rơi sau ngày kết thúc: chiến lược chờ giữ tiền cả kỳ.
+    cash_rate: lợi suất năm của tiền chờ (mặc định 0, không phí, cổ tức theo giá điều chỉnh).
+    """
+    i0 = idx.after(a_date)
+    if i0 is None:
+        return None
+    entry = idx.dates[i0]
+    end = add_months_date(entry, horizon)
+    if idx.dates[-1] < end:
+        return None
+    i_end = idx.on_or_before(end)
+    early = idx.vals[i_end] / idx.vals[i0] - 1
+    wait_entry = None
+    if b_date:
+        ib = idx.after(max(b_date, a_date))
+        if ib is not None and idx.dates[ib] <= idx.dates[i_end]:
+            wait_entry = idx.dates[ib]
+    if wait_entry:
+        days_cash = (dt.date.fromisoformat(wait_entry) - dt.date.fromisoformat(entry)).days
+        cash = (1 + cash_rate) ** (days_cash / 365) - 1
+        wait = (1 + cash) * (idx.vals[i_end] / idx.vals[idx.ix[wait_entry]]) - 1
+    else:
+        days_cash = (dt.date.fromisoformat(idx.dates[i_end]) - dt.date.fromisoformat(entry)).days
+        wait = (1 + cash_rate) ** (days_cash / 365) - 1
+    return {'entry': entry, 'end': idx.dates[i_end], 'wait_entry': wait_entry,
+            'early': early, 'wait': wait, 'diff_pp': (early - wait) * 100}
+
+
+def max_drawdown(vals):
+    peak, mdd = None, 0.0
+    for v in vals:
+        peak = v if peak is None else max(peak, v)
+        mdd = min(mdd, v / peak - 1)
+    return mdd
+
+
+def summarize(values):
+    xs = sorted(v for v in values if v is not None)
+    if not xs:
+        return {'n': 0}
+    n = len(xs)
+    med = xs[n // 2] if n % 2 else (xs[n // 2 - 1] + xs[n // 2]) / 2
+    return {'n': n, 'median': med, 'min': xs[0], 'max': xs[-1]}
