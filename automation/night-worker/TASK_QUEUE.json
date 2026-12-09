@@ -1518,7 +1518,7 @@
    "tab_id": null,
    "description": "Interaction tests (filters, legends, tickers, period selectors) + visual regression at 1920/1440/1366/tablet/mobile",
    "priority": "P4",
-   "status": "QUEUED",
+   "status": "COMPLETED",
    "dependencies": [
     "P0-browser-baseline"
    ],
@@ -1527,13 +1527,13 @@
     "diff tool distinguishes data vs layout change"
    ],
    "affected_files": [],
-   "checkpoint": null,
+   "checkpoint": "interaction_tests.py 187 pass/0 fail/25 skip; visual_regression.py 525 screenshots x5 viewports, non-determinism traced to site KPI race (P4-kpi-sparkline-race)",
    "completed_batches": [],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-09T02:21:17+00:00"
   },
   {
    "task_id": "P4-ci",
@@ -1542,7 +1542,7 @@
    "tab_id": null,
    "description": "Wire platform tests into GitLab CI (fast tests every push, browser suite nightly)",
    "priority": "P4",
-   "status": "QUEUED",
+   "status": "REVIEW_REQUIRED",
    "dependencies": [
     "P0-browser-baseline",
     "P0-dq-engine"
@@ -1552,13 +1552,13 @@
     "runner time budget respected"
    ],
    "affected_files": [],
-   "checkpoint": null,
+   "checkpoint": "platform-tests + platform-browser jobs added to .gitlab-ci.yml; first real run = MR pipeline of the platform branch",
    "completed_batches": [],
    "remaining_batches": [],
    "last_commit": null,
    "retry_count": 0,
    "blockers": [],
-   "updated_at": null
+   "updated_at": "2026-12-09T02:21:17+00:00"
   },
   {
    "task_id": "P5-ops-center",
@@ -1660,6 +1660,54 @@
    "retry_count": 0,
    "blockers": [],
    "updated_at": "2026-12-09T00:18:48+00:00"
+  },
+  {
+   "task_id": "P4-kpi-sparkline-race",
+   "phase": "P4",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Finance tab .kpi card renders an extra sparkline in ~1/10 loads (card 181→206px, page shifts 25px); found by visual regression determinism check",
+   "priority": "P4",
+   "status": "QUEUED",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "root cause in shared KPI/sparkline code",
+    "visual compare deterministic (0 REVIEW between identical runs)"
+   ],
+   "affected_files": [
+    "assets/*",
+    "*/app/*"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": "2026-12-09T02:21:17+00:00"
+  },
+  {
+   "task_id": "P4-layout-findings",
+   "phase": "P4",
+   "sector_id": null,
+   "tab_id": null,
+   "description": "Layout findings from visual suite: Leaflet layers overflow cards (power, steel, materials, realestate, industrial, rubber), seasonality heatmap row overflows at 375px, fertilizer/telecom overview overflow at 375px, textile overview 2 chart titles clipped, sticky bars overlap (verify on screenshots)",
+   "priority": "P4",
+   "status": "QUEUED",
+   "dependencies": [],
+   "acceptance_criteria": [
+    "each finding fixed or marked by-design after screenshot review"
+   ],
+   "affected_files": [
+    "assets/*.css"
+   ],
+   "checkpoint": null,
+   "completed_batches": [],
+   "remaining_batches": [],
+   "last_commit": null,
+   "retry_count": 0,
+   "blockers": [],
+   "updated_at": "2026-12-09T02:21:17+00:00"
   }
  ]
 }

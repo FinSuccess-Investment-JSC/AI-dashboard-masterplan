@@ -1,7 +1,7 @@
 # Báo cáo tổng kết nâng cấp nền tảng dữ liệu
 
-Sinh tự động bởi `scripts/platform/final_report.py` lúc 2026-12-09 01:33 UTC. Mọi số liệu đọc từ file trong `data-platform/`, `automation/night-worker/` và git; không có số gõ tay.
-Nhánh `data-platform-overhaul` @ `6c1447179`, base `2f70fabfd` (main 2026-12-08), **59** commit nền tảng. Hai MR sửa dữ liệu đã merge vào main: `3480f2cfb` (2026-12-09), `0f88553a1` (2026-12-09).
+Sinh tự động bởi `scripts/platform/final_report.py` lúc 2026-12-09 02:21 UTC. Mọi số liệu đọc từ file trong `data-platform/`, `automation/night-worker/` và git; không có số gõ tay.
+Nhánh `data-platform-overhaul` @ `5100aff7d`, base `2f70fabfd` (main 2026-12-08), **60** commit nền tảng. Hai MR sửa dữ liệu đã merge vào main: `3480f2cfb` (2026-12-09), `0f88553a1` (2026-12-09).
 
 ## 1. Tóm tắt
 
@@ -10,14 +10,14 @@ Nhánh `data-platform-overhaul` @ `6c1447179`, base `2f70fabfd` (main 2026-12-08
 - **Công thức:** 47 công thức audit (OK 19, RISK 11, BUG 11, DIVERGED_COPY 5, UNCLEAR 1); 5 bản ghi sửa trong DATA_CORRECTIONS.csv, mỗi bản ghi có test.
 - **Nguồn:** 134 URL riêng biệt, 114 truy cập được; 20 lỗi/chặn (UNREACHABLE 5, FORBIDDEN 7, RATE_LIMITED 1, WALL_SUSPECTED 4, TIMEOUT 1, NOT_FOUND 2).
 - **Trình duyệt (hiện tại):** 30/30 route, 113 tab, 4,057 card; JS exception: 0 trang, console error: 0 trang, thẻ NaN: 1.
-- **Hồi quy:** tương tác 28 pass / 0 fail / 4 skip; visual 525 ảnh so sánh, 20 cần review. Blocked cần người dùng: 2 task + 1 verdict chờ quyết định.
+- **Hồi quy:** tương tác 187 pass / 0 fail / 25 skip; visual 525 ảnh so sánh, 22 cần review. Blocked cần người dùng: 2 task + 1 verdict chờ quyết định.
 
 ## 2. Trước / sau
 
 | Chỉ số | Trước | Sau | Ghi chú |
 |---|---|---|---|
 | P0 (DQ engine) | 0 | 0 | before: NIGHTLY_REPORT.md run 1; after: dq_summary.json |
-| P1 (DQ engine) | 433 | 109 | after = 100% có verdict CONFIRMED + next_action |
+| P1 (DQ engine) | 433 | 109 | trước = sau lượt triage đầu (số thô lần chạy đầu tiên: 9,847, xem CHECKPOINT); sau = 100% có verdict CONFIRMED + next_action |
 | P2 / P3 | 1,648 / 2,912 | 1,370 / 3,085 |  |
 | Trang có JS exception | 0 | 0 | baseline-run1 vs data-platform/browser |
 | Trang có console error | 1 | 0 | baseline-run1 vs data-platform/browser |
@@ -46,7 +46,7 @@ Nhất quán chéo giữa module: 79 cặp so sánh (CLOSE 33, DIFFERENT 24, IDE
 
 Hồi quy giao diện/tương tác:
 
-- Interaction: 28 pass / 0 fail / 4 skip trên 4 route (viewport 1440x900), version `20261209T003946Z-platform-sync`.
+- Interaction: 187 pass / 0 fail / 25 skip trên 31 route (viewport 1440x900), version `20261209T003946Z-platform-sync`.
 - Visual: mode `current`, viewport 1920x1080, 1440x900, 1366x768, 768x1024, 375x812, 525 ảnh; overflow ngang 0, card tràn 43, chồng header/nav 565, tiêu đề cắt 20.
 
 ## 3. 20 sản phẩm bàn giao
@@ -68,7 +68,7 @@ Hồi quy giao diện/tương tác:
 | 13 | Browser suite | `scripts/platform/browser_smoke.py`, `data-platform/browser/` (30 route) | Đã triển khai và kiểm thử |
 | 14 | Regression infra | `visual_regression.py`, `interaction_tests.py`, `tests/platform/` (py + `formula_audit.test.cjs`) | Đã triển khai và kiểm thử |
 | 15 | Data Ops Center | chưa có dashboard vận hành; chỉ có `update-status.json`/NIGHTLY_REPORT.md | Đề xuất, chưa triển khai |
-| 16 | Night worker | `automation/night-worker/` + `scripts/platform/task_queue.py`; 52 task (PAUSED 33, QUEUED 11, COMPLETED 5, BLOCKED 2, REVIEW_REQUIRED 1). Chạy tự động trên cloud: `P0-cloud-execution` BLOCKED | Đã triển khai và kiểm thử |
+| 16 | Night worker | `automation/night-worker/` + `scripts/platform/task_queue.py`; 54 task (PAUSED 33, QUEUED 11, COMPLETED 6, BLOCKED 2, REVIEW_REQUIRED 2). Chạy tự động trên cloud: `P0-cloud-execution` BLOCKED | Đã triển khai và kiểm thử |
 | 17 | Migration / rollback docs | SCHEMA_SPEC.md (mục Migration path, rollback) + `MIGRATION_PARITY_REPORT.md`: values identical after mapping: 19752 (100.0000%) | Đã triển khai, chưa xác minh |
 | 18 | Before/after report | `data-platform/FINAL_REPORT.md`, `browser/PERFORMANCE_REPORT.md` (tài liệu này) | Đã triển khai, chưa xác minh |
 | 19 | PR/MR | MR dữ liệu đã merge: `3480f2cfb`, `0f88553a1`; chưa thấy bằng chứng MR cho nhánh nền tảng trong repo | Đang làm dở |
@@ -131,7 +131,7 @@ Ghi chú trạng thái: "kiểm thử" = có test tự động trong `tests/plat
 |---|---|
 | data/agri-data.json data/agri-data.json#$.fin.data.CAP | USER DECISION (same as NTL): allow a second source (WiData via the capture pipeline, never hand-copied) when VNDirect lacks a quarter; then add a Wi fallback in fetch_agri_financials.py with source flag per cell. |
 
-Cần review: `P1-cross-consistency`.
+Cần review: `P1-cross-consistency`, `P4-ci`.
 
 ## 6. Chạy lại toàn bộ
 

@@ -238,7 +238,7 @@ def build_final():
     rows = []
     if bef and dq:
         rows.append(["P0 (DQ engine)", bef[0], sev.get("P0", 0), f"before: {bsrc}; after: dq_summary.json"])
-        rows.append(["P1 (DQ engine)", f"{bef[1]:,}", f"{sev.get('P1', 0):,}", "after = 100% có verdict CONFIRMED + next_action"])
+        rows.append(["P1 (DQ engine)", f"{bef[1]:,}", f"{sev.get('P1', 0):,}", "trước = sau lượt triage đầu (số thô lần chạy đầu tiên: 9,847, xem CHECKPOINT); sau = 100% có verdict CONFIRMED + next_action"])
         rows.append(["P2 / P3", f"{bef[2]:,} / {bef[3]:,}", f"{sev.get('P2', 0):,} / {sev.get('P3', 0):,}", ""])
 
     def bcell(key, fn=lambda x: x):
