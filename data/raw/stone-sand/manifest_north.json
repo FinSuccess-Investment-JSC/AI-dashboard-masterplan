@@ -1,0 +1,346 @@
+{
+ "schema": 1,
+ "generated_from": "scripts/stone_sand_north_emit.py",
+ "docs": {
+  "ninh_binh-2020-01": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202001_vlxd.pdf",
+   "published_at": "",
+   "sha256": "8b35f125ef45c5dd2157ac8111040dd19ce928a765dd01332dff91c842017ed4",
+   "pages": 42,
+   "bytes": 19603971,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-02": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202002_vlxd.pdf",
+   "published_at": "",
+   "sha256": "a8513a0aefcb6893941a5e60c5ad42ac19ab8de08c5f613e6675135db98a7548",
+   "pages": 40,
+   "bytes": 14092306,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-03": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202003_VLXD.pdf",
+   "published_at": "",
+   "sha256": "50016ab3b26cf4c526e3d4d3a4eaf7a388cce789259a06c2074c6e17c353278a",
+   "pages": 40,
+   "bytes": 17825711,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-04": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202004_VLXD.pdf",
+   "published_at": "",
+   "sha256": "b2d86e8f257ef76bc24e32b0bbcf83c5b195784036da7bc9c50814dcc825528a",
+   "pages": 44,
+   "bytes": 19458049,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-05": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202005_VLXD.pdf",
+   "published_at": "",
+   "sha256": "111bf723db15eec13990911081f0dddb94f0833ca8b698b93c65589a5e2c7041",
+   "pages": 41,
+   "bytes": 18939076,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-06": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202006_VLXD.pdf",
+   "published_at": "",
+   "sha256": "019b0e85cb718c1aa2d0e882945cb353d6e1a3d6263acc762da3b49aacae1b2e",
+   "pages": 42,
+   "bytes": 19014663,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-07": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202007_VLXD.pdf",
+   "published_at": "",
+   "sha256": "2d856ddbfdf5a31dc001c239691aadbbc86385a88c2e04c236ef0d8046fa3a6e",
+   "pages": 42,
+   "bytes": 17897092,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-09": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202009_VLXD.pdf",
+   "published_at": "",
+   "sha256": "08f84f7d459bcfcfba263ecc9a9ffff745e8d1342060f778b08c7388bd3be8d9",
+   "pages": 41,
+   "bytes": 15168047,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-10": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202010_VLXD.pdf",
+   "published_at": "",
+   "sha256": "87a4585730ab59be46fbb221b2378b638a4c7b41b3950ccf8ba87ee6775b6350",
+   "pages": 43,
+   "bytes": 17022157,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-11": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202011_VLXD.pdf",
+   "published_at": "",
+   "sha256": "85719c06642dbd3ae3b2b50303df47614990bfc1514449ba001475eace4a1ea1",
+   "pages": 43,
+   "bytes": 15869246,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2020-12": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2020/vlxd/gia_thang/202012_VLXD.pdf",
+   "published_at": "",
+   "sha256": "5f10e1f648951e7ec60badca5644fa99ddbf55dc8abd507e29954b2ed85a53f1",
+   "pages": 43,
+   "bytes": 15356109,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-02": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD_2021-02.pdf",
+   "published_at": "",
+   "sha256": "6314f4a01b98fec5115e62e41aeda99b31c2fb83a2a12b41a288609a7a85f44c",
+   "pages": 43,
+   "bytes": 16616479,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-03": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD_2021-03.pdf",
+   "published_at": "",
+   "sha256": "4f43deb6c2a5165055d8f4caa4938689b0496cb913f99accf365bf1447838750",
+   "pages": 45,
+   "bytes": 20304457,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-04": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202104.pdf",
+   "published_at": "",
+   "sha256": "a4051fd7386fc7f90bf2e5c820cc89e1f0225b5a02b3b47dcbfcb1f5d35d2c18",
+   "pages": 55,
+   "bytes": 21620253,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-05": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202105.pdf",
+   "published_at": "",
+   "sha256": "bdbfcb4321a447c0fc6116ed74f55007f47e1ebba738787d7d390cf89be5e39a",
+   "pages": 56,
+   "bytes": 24082652,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-06": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202106.pdf",
+   "published_at": "",
+   "sha256": "8424e1907f57e5f448514db89aaa89ee5f263ae3ff2c10997288359de21caa79",
+   "pages": 56,
+   "bytes": 23705644,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-07": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202107.pdf",
+   "published_at": "",
+   "sha256": "36b4298fc1766ae120c0e2e06b144371378fc5fcdd5725c8e807e22085ab27f0",
+   "pages": 57,
+   "bytes": 22218444,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-08": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202108.pdf",
+   "published_at": "",
+   "sha256": "647d0fae69c164f8a7e7999fa33f381cd7cff077f8ebc191eebc12ef76795fea",
+   "pages": 56,
+   "bytes": 21638586,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-09": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202109.pdf",
+   "published_at": "",
+   "sha256": "725eed4a19f2254b5e6cba0b0f081fab886eed176e5fc5b5da7d1f45c3f8a6db",
+   "pages": 58,
+   "bytes": 18880269,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-10": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202110.pdf",
+   "published_at": "",
+   "sha256": "79c38df7e834c1518d4138d7d6d76e040b4e4b39ea611dd2b393b4238a67278e",
+   "pages": 48,
+   "bytes": 21811006,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-11": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/vlxd202111.pdf",
+   "published_at": "",
+   "sha256": "b2730262d1058487dcd053d1f8f238b947e5574e24d1bebdf679d6a3b8bd13b7",
+   "pages": 48,
+   "bytes": 21330560,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2021-12": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2021/vlxd/VLXD202112.pdf",
+   "published_at": "",
+   "sha256": "60df9bc628c776a306105e422e13f705746e6b4ac89907788aa2773536745933",
+   "pages": 50,
+   "bytes": 22641208,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-01": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/202201VLXD.pdf",
+   "published_at": "",
+   "sha256": "0b5a9e8249be4829877d917a787aaa9997c7d2c21e098b6c278c009b47c70c1b",
+   "pages": 50,
+   "bytes": 22178698,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-02": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/202202VLXD1.pdf",
+   "published_at": "",
+   "sha256": "4002412ad61a1d024c63aa846f7dc098468b0f760078e9b9064ec1d590e12c5a",
+   "pages": 51,
+   "bytes": 20151418,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-03": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/202203VLXD.pdf",
+   "published_at": "",
+   "sha256": "05404993d0caafe65e64f90aad907157a86eaef9f9a79c0fa46155c2a24ce853",
+   "pages": 51,
+   "bytes": 22401180,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-04": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202204.pdf",
+   "published_at": "",
+   "sha256": "255ae6188e9f9baf12ffd522ed8f2e90d5cf7a324eefec755307148b7a56b930",
+   "pages": 50,
+   "bytes": 19553832,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-05": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202205ED.pdf",
+   "published_at": "",
+   "sha256": "3217f1d5d3cd24d40846062849d2b857a09c4044feb52e8e5bcd7cf14432dc21",
+   "pages": 50,
+   "bytes": 20526155,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-06": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202206E.pdf",
+   "published_at": "",
+   "sha256": "b37ca9da5c6ea9166b3c28670ef5ca14b8a03ad655f936154a1f253332b7a880",
+   "pages": 49,
+   "bytes": 18479948,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-07": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202207.pdf",
+   "published_at": "",
+   "sha256": "a30bcb518577aeea7577309b4da184d0f6137e3ba248c809027dcc64a1b1682f",
+   "pages": 50,
+   "bytes": 22670228,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-08": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202208_1.pdf",
+   "published_at": "",
+   "sha256": "d8214ba4c38a22075014d03f553166c0bc606f9ca2ef2e0642bc60b52439552a",
+   "pages": 51,
+   "bytes": 24500048,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-09": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202209.pdf",
+   "published_at": "",
+   "sha256": "44b8019cfe249459d14a82b3f53d0dfbd143dce136a996c1141c2c95d6b7711d",
+   "pages": 60,
+   "bytes": 27793131,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": "Công bố 2855/CB-SXD ngày 07/10/2022 về giá tháng 09/2022, nhưng tiêu đề và cột giá Phụ lục III vẫn ghi \"tháng 8/2022\" (\"ban hành kèm Công bố 2855 ngày 07/09/2022\"); số liệu đá trùng khớp bản tháng 8/2022 -> khả năng Sở chép lại bảng tháng 8."
+  },
+  "ninh_binh-2022-10": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202210.pdf",
+   "published_at": "",
+   "sha256": "07e0933d2c7d5b244795850b16f63864d84f39df5231e2a2ee37e867c83e81b0",
+   "pages": 49,
+   "bytes": 22067748,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-11": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202211.pdf",
+   "published_at": "",
+   "sha256": "ed11fef3877481d8c16479521ab991b859510e3fb0589d60e0be62a6e55bda7c",
+   "pages": 49,
+   "bytes": 21509638,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  },
+  "ninh_binh-2022-12": {
+   "url": "https://soxaydung.ninhbinh.gov.vn/uploads/images/2022/vlxd/VLXD202212.pdf",
+   "published_at": "",
+   "sha256": "7aa5f96712581fa29a20035b4a18c7ef4e27a8bee44339f05a97fe5bd4640384",
+   "pages": 47,
+   "bytes": 18089059,
+   "text_layer": false,
+   "status": "đã đọc bảng đá tại mỏ + cát theo khu vực",
+   "note": ""
+  }
+ }
+}
