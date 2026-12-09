@@ -75,7 +75,7 @@
   const parseVi = t => { const m = String(t).match(/-?\d[\d.]*(?:,\d+)?/); return m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null; };
   function kpiSparks() {
     document.querySelectorAll('.kpi').forEach(k => {
-      if (k.dataset.fsvSpark) return; k.dataset.fsvSpark = '1';
+      if (k.dataset.fsvSpark || k.closest('.pf-kpis') || k.querySelector('.pf-spark')) return; k.dataset.fsvSpark = '1';  // ô Tài chính ngành tự có sparkline (.pf-spark) và dựng muộn: không ghép thêm chuỗi thị trường
       // Ô KPI do pkg-dashboard.js vẽ sparkline riêng (window.PKG.kpis) → không vẽ thêm lớp thứ hai.
       if ((window.PKG?.kpis || []).some(x => k.querySelector('#' + x.spark))) return;
       const v = parseVi(k.querySelector('.value')?.textContent); if (v == null || !v) return;

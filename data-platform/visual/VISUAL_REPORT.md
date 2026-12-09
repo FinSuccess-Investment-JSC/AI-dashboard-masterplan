@@ -1,6 +1,6 @@
 # Visual regression report
 
-Release `20261209T003946Z-platform-sync` · mode `current` · 647s · viewports 1920x1080, 1440x900, 1366x768, 768x1024, 375x812
+Release `20261209T044853Z-ui-layout` · mode `current` · 715s · viewports 1920x1080, 1440x900, 1366x768, 768x1024, 375x812
 
 Run: `python scripts/platform/visual_regression.py --baseline` then `python scripts/platform/visual_regression.py` (screenshots are git-ignored; baseline must be regenerated per machine).
 
@@ -10,70 +10,130 @@ Screenshots: 525 ok, 0 errors · routes 26 · tabs 105 route-tabs
 
 ## Comparison vs baseline
 
-525 compared · 22 REVIEW (>2.0% pixels) · max change 24.933% · 22 above 0.5%
+525 compared · 46 REVIEW (>2.0% pixels) · max change 24.933% · 48 above 0.5%
 
 | Viewport | Route | Tab | % changed | Status | Note |
 |---|---|---|---|---|---|
 | 1920x1080 | auto | 01-Bức-tranh-ngành | 24.933 | REVIEW | size 1920x5928 -> 1920x5389 |
-| 375x812 | textile | 02-Tài-chính-ngành | 19.045 | REVIEW |  |
-| 375x812 | realestate | 02-Tài-chính-ngành | 18.372 | REVIEW |  |
-| 375x812 | livestock | 02-Tài-chính-ngành | 17.06 | REVIEW |  |
-| 375x812 | beer | 02-Tài-chính-ngành | 16.653 | REVIEW |  |
-| 375x812 | auto | 02-Tài-chính-ngành | 16.058 | REVIEW |  |
-| 375x812 | shipping | 02-Tài-chính-ngành | 15.701 | REVIEW |  |
+| 1366x768 | auto | 01-Bức-tranh-ngành | 23.421 | REVIEW | size 1366x5417 -> 1366x5906 |
+| 768x1024 | rubber | 00-Tổng-quan-ngành | 21.366 | REVIEW | size 768x7107 -> 768x7763 |
+| 375x812 | textile | 02-Tài-chính-ngành | 19.225 | REVIEW |  |
+| 375x812 | livestock | 02-Tài-chính-ngành | 17.238 | REVIEW |  |
+| 375x812 | materials | 02-Tài-chính-ngành | 16.291 | REVIEW | size 375x10904 -> 375x10864 |
 | 1920x1080 | textile | 02-Tài-chính-ngành | 14.182 | REVIEW | size 1920x7912 -> 1920x7872 |
-| 1366x768 | livestock | 02-Tài-chính-ngành | 13.405 | REVIEW | size 1366x9081 -> 1366x9121 |
+| 375x812 | fertilizer | 02-Tài-chính-ngành | 13.959 | REVIEW |  |
+| 375x812 | realestate | 02-Tài-chính-ngành | 13.723 | REVIEW |  |
+| 375x812 | port | 02-Tài-chính-ngành | 13.471 | REVIEW |  |
+| 1440x900 | livestock | 02-Tài-chính-ngành | 13.444 | REVIEW | size 1440x9052 -> 1440x9012 |
+| 375x812 | agri | 02-Tài-chính-ngành | 13.4 | REVIEW |  |
+| 375x812 | chloralkali | 02-Tài-chính-ngành | 13.293 | REVIEW |  |
+| 1920x1080 | port | 02-Tài-chính-ngành | 13.278 | REVIEW | size 1920x8934 -> 1920x8894 |
+| 375x812 | power | 02-Tài-chính-ngành | 13.247 | REVIEW |  |
+| 375x812 | pharma | 02-Tài-chính-ngành | 13.22 | REVIEW |  |
+| 1920x1080 | livestock | 02-Tài-chính-ngành | 13.219 | REVIEW | size 1920x8841 -> 1920x8823 |
+| 375x812 | retail | 02-Tài-chính-ngành | 13.158 | REVIEW |  |
+| 375x812 | steel | 02-Tài-chính-ngành | 13.12 | REVIEW |  |
+| 375x812 | rubber | 02-Tài-chính-ngành | 13.114 | REVIEW |  |
+| 375x812 | sugar | 02-Tài-chính-ngành | 13.107 | REVIEW |  |
+| 1366x768 | textile | 02-Tài-chính-ngành | 13.009 | REVIEW | size 1366x8438 -> 1366x8413 |
+| 375x812 | plastic | 02-Tài-chính-ngành | 12.962 | REVIEW |  |
+| 375x812 | pangasius | 02-Tài-chính-ngành | 12.962 | REVIEW |  |
+| 375x812 | dairy | 02-Tài-chính-ngành | 12.863 | REVIEW |  |
+| 1920x1080 | steel | 02-Tài-chính-ngành | 12.845 | REVIEW | size 1920x8891 -> 1920x8873 |
+| 375x812 | telecom | 02-Tài-chính-ngành | 12.833 | REVIEW |  |
 | 1440x900 | realestate | 02-Tài-chính-ngành | 12.794 | REVIEW | size 1440x9449 -> 1440x9424 |
-| 1440x900 | port | 02-Tài-chính-ngành | 12.745 | REVIEW | size 1440x9103 -> 1440x9137 |
-| 1920x1080 | sugar | 01-Bức-tranh-ngành | 12.663 | REVIEW | size 1920x3482 -> 1920x3562 |
+| 375x812 | beer | 02-Tài-chính-ngành | 12.708 | REVIEW |  |
+| 375x812 | shrimp | 02-Tài-chính-ngành | 12.707 | REVIEW |  |
+| 375x812 | auto | 02-Tài-chính-ngành | 12.62 | REVIEW |  |
 | 1366x768 | shipping | 02-Tài-chính-ngành | 12.573 | REVIEW | size 1366x9088 -> 1366x9048 |
-| 1440x900 | plastic | 02-Tài-chính-ngành | 12.449 | REVIEW | size 1440x9145 -> 1440x9170 |
-| 1440x900 | pangasius | 02-Tài-chính-ngành | 11.845 | REVIEW | size 1440x9644 -> 1440x9669 |
-| 1440x900 | shipping | 02-Tài-chính-ngành | 11.776 | REVIEW | size 1440x8766 -> 1440x8791 |
-| 1366x768 | textile | 02-Tài-chính-ngành | 11.563 | REVIEW | size 1366x8438 -> 1366x8453 |
+| 1920x1080 | pangasius | 02-Tài-chính-ngành | 12.498 | REVIEW | size 1920x9499 -> 1920x9481 |
+| 1920x1080 | materials | 02-Tài-chính-ngành | 12.431 | REVIEW | size 1920x5823 -> 1920x5783 |
+| 1440x900 | materials | 02-Tài-chính-ngành | 12.42 | REVIEW | size 1440x5976 -> 1440x5936 |
+| 1366x768 | materials | 02-Tài-chính-ngành | 11.995 | REVIEW | size 1366x6080 -> 1366x6062 |
 | 768x1024 | realestate | 02-Tài-chính-ngành | 11.525 | REVIEW |  |
-| 768x1024 | retail | 02-Tài-chính-ngành | 11.297 | REVIEW |  |
+| 768x1024 | livestock | 02-Tài-chính-ngành | 11.47 | REVIEW |  |
 | 768x1024 | steel | 02-Tài-chính-ngành | 10.83 | REVIEW |  |
-| 768x1024 | shrimp | 02-Tài-chính-ngành | 10.19 | REVIEW |  |
+| 375x812 | telecom | 00-Tổng-quan-ngành | 10.74 | REVIEW | size 375x2885 -> 375x3116 |
+| 1440x900 | shipping | 02-Tài-chính-ngành | 10.726 | REVIEW | size 1440x8766 -> 1440x8867 |
+| 768x1024 | materials | 02-Tài-chính-ngành | 10.344 | REVIEW | size 768x9795 -> 768x9800 |
+| 1440x900 | port | 02-Tài-chính-ngành | 7.905 | REVIEW | size 1440x9103 -> 1440x9112 |
+| 1366x768 | plastic | 02-Tài-chính-ngành | 4.941 | REVIEW | size 1366x9215 -> 1366x9228 |
 | 375x812 | steel | 01-Bức-tranh-ngành | 4.452 | REVIEW | size 375x8263 -> 375x7918 |
-| 1920x1080 | plastic | 02-Tài-chính-ngành | 0.423 | ok | size 1920x8937 -> 1920x8969 |
-| 1920x1080 | steel | 02-Tài-chính-ngành | 0.35 | ok | size 1920x8891 -> 1920x8913 |
-| 1440x900 | shrimp | 02-Tài-chính-ngành | 0.336 | ok | size 1440x9540 -> 1440x9517 |
-| 1920x1080 | livestock | 02-Tài-chính-ngành | 0.332 | ok | size 1920x8841 -> 1920x8863 |
-| 1920x1080 | beer | 02-Tài-chính-ngành | 0.322 | ok | size 1920x8837 -> 1920x8815 |
-| 1440x900 | steel | 02-Tài-chính-ngành | 0.322 | ok | size 1440x9050 -> 1440x9029 |
-| 1366x768 | realestate | 02-Tài-chính-ngành | 0.321 | ok | size 1366x9549 -> 1366x9527 |
+| 1440x900 | port | 00-Tổng-quan-ngành | 3.85 | REVIEW | size 1440x5545 -> 1440x5465 |
+| 1920x1080 | plastic | 02-Tài-chính-ngành | 0.878 | ok | size 1920x8937 -> 1920x8980 |
+| 768x1024 | telecom | 00-Tổng-quan-ngành | 0.797 | ok | size 768x2601 -> 768x2604 |
+| 1366x768 | sugar | 02-Tài-chính-ngành | 0.345 | ok | size 1366x9073 -> 1366x9095 |
+| 1366x768 | pangasius | 02-Tài-chính-ngành | 0.342 | ok | size 1366x9752 -> 1366x9774 |
+| 1366x768 | beer | 02-Tài-chính-ngành | 0.341 | ok | size 1366x9081 -> 1366x9103 |
+| 1366x768 | dairy | 02-Tài-chính-ngành | 0.338 | ok | size 1366x9166 -> 1366x9188 |
+| 1366x768 | auto | 02-Tài-chính-ngành | 0.338 | ok | size 1366x9056 -> 1366x9078 |
+| 1366x768 | livestock | 02-Tài-chính-ngành | 0.337 | ok | size 1366x9081 -> 1366x9103 |
+| 1366x768 | retail | 02-Tài-chính-ngành | 0.336 | ok | size 1366x9118 -> 1366x9140 |
+| 1366x768 | oil | 03-Tài-chính-ngành | 0.334 | ok | size 1366x8769 -> 1366x8791 |
+| 1366x768 | pharma | 02-Tài-chính-ngành | 0.325 | ok | size 1366x9079 -> 1366x9100 |
+| 1440x900 | aviation | 02-Tài-chính-ngành | 0.324 | ok | size 1440x9640 -> 1440x9663 |
 | 1920x1080 | auto | 02-Tài-chính-ngành | 0.319 | ok | size 1920x8797 -> 1920x8819 |
-| 1366x768 | pangasius | 02-Tài-chính-ngành | 0.313 | ok | size 1366x9752 -> 1366x9774 |
+| 1440x900 | oil | 03-Tài-chính-ngành | 0.319 | ok | size 1440x8697 -> 1440x8718 |
+| 1920x1080 | retail | 02-Tài-chính-ngành | 0.318 | ok | size 1920x8834 -> 1920x8856 |
 | 1440x900 | pangasius | 01-Bức-tranh-ngành | 0.309 | ok |  |
-| 1920x1080 | realestate | 02-Tài-chính-ngành | 0.307 | ok | size 1920x9164 -> 1920x9142 |
+| 1366x768 | port | 02-Tài-chính-ngành | 0.307 | ok | size 1366x9162 -> 1366x9183 |
 | 1920x1080 | pharma | 02-Tài-chính-ngành | 0.306 | ok | size 1920x8822 -> 1920x8843 |
-| 375x812 | shrimp | 01-Bức-tranh-ngành | 0.256 | ok |  |
-| 1366x768 | plastic | 02-Tài-chính-ngành | 0.206 | ok | size 1366x9215 -> 1366x9227 |
-| 375x812 | auto | 03-Chủ-đề-nóng | 0.105 | ok |  |
-| 1440x900 | materials | 03-Chủ-đề-nóng | 0.081 | ok |  |
-| 1440x900 | livestock | 03-Chủ-đề-nóng | 0.069 | ok |  |
-| 1440x900 | livestock | 02-Tài-chính-ngành | 0.067 | ok |  |
-| 375x812 | plastic | 03-Chủ-đề-nóng | 0.067 | ok |  |
+| 1920x1080 | shrimp | 02-Tài-chính-ngành | 0.306 | ok | size 1920x9342 -> 1920x9364 |
+| 1920x1080 | power | 02-Tài-chính-ngành | 0.304 | ok | size 1920x8970 -> 1920x8992 |
+| 1920x1080 | aviation | 02-Tài-chính-ngành | 0.299 | ok | size 1920x9398 -> 1920x9420 |
+| 1440x900 | plastic | 02-Tài-chính-ngành | 0.295 | ok | size 1440x9145 -> 1440x9164 |
+| 1366x768 | materials | 03-Chủ-đề-nóng | 0.186 | ok |  |
+| 375x812 | shrimp | 00-Tổng-quan-ngành | 0.13 | ok |  |
+| 1366x768 | livestock | 00-Tổng-quan-ngành | 0.106 | ok |  |
+| 1440x900 | materials | 03-Chủ-đề-nóng | 0.102 | ok |  |
+| 375x812 | livestock | 00-Tổng-quan-ngành | 0.1 | ok |  |
+| 768x1024 | construction | 00-Tổng-quan-ngành | 0.099 | ok |  |
+| 375x812 | fertilizer | 00-Tổng-quan-ngành | 0.098 | ok |  |
+| 375x812 | industrial | 03-Chủ-đề-nóng | 0.097 | ok |  |
+| 375x812 | construction | 01-Bức-tranh-ngành | 0.094 | ok |  |
+| 375x812 | pangasius | 03-Chủ-đề-nóng | 0.091 | ok |  |
+| 375x812 | agri | 03-Chủ-đề-nóng | 0.09 | ok |  |
+| 375x812 | shrimp | 03-Chủ-đề-nóng | 0.089 | ok |  |
+| 1366x768 | aviation | 00-Tổng-quan-ngành | 0.087 | ok |  |
+| 375x812 | industrial | 00-Tổng-quan-ngành | 0.085 | ok |  |
+| 1440x900 | construction | 03-Chủ-đề-nóng | 0.083 | ok |  |
+| 375x812 | power | 03-Chủ-đề-nóng | 0.082 | ok |  |
+| 1366x768 | construction | 03-Chủ-đề-nóng | 0.08 | ok |  |
+| 375x812 | industrial | 01-Bức-tranh-ngành | 0.08 | ok |  |
+| 1366x768 | construction | 00-Tổng-quan-ngành | 0.071 | ok |  |
+| 375x812 | sugar | 00-Tổng-quan-ngành | 0.068 | ok |  |
+| 1366x768 | aviation | 01-Bức-tranh-ngành | 0.061 | ok |  |
+| 375x812 | telecom | 03-Chủ-đề-nóng | 0.061 | ok |  |
+| 375x812 | construction | 00-Tổng-quan-ngành | 0.06 | ok |  |
+| 1920x1080 | livestock | 00-Tổng-quan-ngành | 0.058 | ok |  |
+| 375x812 | materials | 00-Tổng-quan-ngành | 0.058 | ok |  |
+| 375x812 | chloralkali | 00-Tổng-quan-ngành | 0.055 | ok |  |
+| 1366x768 | pangasius | 01-Bức-tranh-ngành | 0.054 | ok |  |
+| 1366x768 | pangasius | 03-Chủ-đề-nóng | 0.054 | ok |  |
 | 375x812 | auto | 00-Tổng-quan-ngành | 0.053 | ok |  |
-| 375x812 | plastic | 00-Tổng-quan-ngành | 0.048 | ok |  |
-| 375x812 | plastic | 01-Bức-tranh-ngành | 0.048 | ok |  |
-| 1440x900 | materials | 01-Bức-tranh-ngành | 0.046 | ok |  |
-| 1920x1080 | pangasius | 02-Tài-chính-ngành | 0.045 | ok |  |
-| 375x812 | auto | 01-Bức-tranh-ngành | 0.042 | ok |  |
-| 1440x900 | livestock | 00-Tổng-quan-ngành | 0.04 | ok |  |
-| 1440x900 | materials | 00-Tổng-quan-ngành | 0.038 | ok |  |
-| 1920x1080 | industrial | 00-Tổng-quan-ngành | 0.037 | ok |  |
-| 1920x1080 | port | 02-Tài-chính-ngành | 0.036 | ok |  |
-| 1920x1080 | industrial | 02-Tài-chính-ngành | 0.033 | ok |  |
-| 1440x900 | livestock | 01-Bức-tranh-ngành | 0.031 | ok |  |
-| 375x812 | plastic | 02-Tài-chính-ngành | 0.029 | ok |  |
-| 1920x1080 | industrial | 01-Bức-tranh-ngành | 0.027 | ok |  |
-| 1920x1080 | industrial | 03-Chủ-đề-nóng | 0.027 | ok |  |
-| 1440x900 | materials | 02-Tài-chính-ngành | 0.026 | ok |  |
-| 1366x768 | materials | 02-Tài-chính-ngành | 0.019 | ok |  |
-| 768x1024 | livestock | 02-Tài-chính-ngành | 0.01 | ok |  |
-| 1440x900 | fertilizer | 01-Bức-tranh-ngành | 0.001 | ok |  |
+| 375x812 | chloralkali | 03-Chủ-đề-nóng | 0.053 | ok |  |
+| 1920x1080 | retail | 00-Tổng-quan-ngành | 0.052 | ok |  |
+| 1920x1080 | construction | 00-Tổng-quan-ngành | 0.05 | ok |  |
+| 1440x900 | retail | 00-Tổng-quan-ngành | 0.049 | ok |  |
+| 1920x1080 | shrimp | 01-Bức-tranh-ngành | 0.048 | ok |  |
+| 1366x768 | materials | 01-Bức-tranh-ngành | 0.048 | ok |  |
+| 1366x768 | retail | 00-Tổng-quan-ngành | 0.048 | ok |  |
+| 1366x768 | telecom | 00-Tổng-quan-ngành | 0.048 | ok |  |
+| 1366x768 | chloralkali | 03-Chủ-đề-nóng | 0.047 | ok |  |
+| 375x812 | sugar | 03-Chủ-đề-nóng | 0.047 | ok |  |
+| 375x812 | auto | 03-Chủ-đề-nóng | 0.047 | ok |  |
+| 375x812 | fertilizer | 03-Chủ-đề-nóng | 0.047 | ok |  |
+| 375x812 | dairy | 03-Chủ-đề-nóng | 0.046 | ok |  |
+| 1366x768 | aviation | 03-Chủ-đề-nóng | 0.045 | ok |  |
+| 1920x1080 | shipping | 01-Bức-tranh-ngành | 0.044 | ok |  |
+| 1366x768 | sugar | 03-Chủ-đề-nóng | 0.044 | ok |  |
+| 1366x768 | materials | 00-Tổng-quan-ngành | 0.044 | ok |  |
+| 375x812 | beer | 03-Chủ-đề-nóng | 0.044 | ok |  |
+| 768x1024 | industrial | 00-Tổng-quan-ngành | 0.043 | ok |  |
+| 375x812 | realestate | 03-Chủ-đề-nóng | 0.043 | ok |  |
+| 375x812 | port | 03-Chủ-đề-nóng | 0.043 | ok |  |
+| 375x812 | beer | 00-Tổng-quan-ngành | 0.043 | ok |  |
+| 375x812 | rubber | 03-Chủ-đề-nóng | 0.043 | ok |  |
 
 (Rows with 0% change omitted.)
 
@@ -81,148 +141,100 @@ Screenshots: 525 ok, 0 errors · routes 26 · tabs 105 route-tabs
 
 ### 1920x1080 · 105 route-tabs checked
 
-- horizontal page overflow: **0**  · card overflow: **6** · header/nav overlap: **76** · clipped titles: **1**
+- horizontal page overflow: **0**  · card overflow: **0** · header/nav overlap: **17** · clipped titles: **0**
 
-  - CARD `power` 00-Tổng-quan-ngành: div.card "Trạng tháiĐang vận hànhĐang xây dựngQuy " contains svg.leaflet-zoom-animated (+23px)
-  - CARD `realestate` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+81px)
-  - CARD `industrial` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+81px)
-  - CARD `steel` 00-Tổng-quan-ngành: div.card "Bản đồ phân bổ năng lực sản xuất thép Vi" contains svg.leaflet-zoom-animated (+70px)
-  - CARD `materials` 00-Tổng-quan-ngành: div.card "Toàn ngànhXi măngĐá & cátNhựa đườngKính " contains svg.leaflet-zoom-animated (+78px)
-  - CARD `rubber` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+73px)
-  - BAR `oil` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pp-ph \"1.1Các dự án dầu khí mới đưa dòng dầu, d\"", "overlap_px": 18}
-  - BAR `oil` 02-Chính-sách: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.op-mh \"1.1Luật Dầu khí ưu đãi nhà thầu bao nhiê\"", "overlap_px": 17}
-  - BAR `oil` 04-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `sugar` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-head \"00Bản đồ ngànhMía và đường thô nhập → nh\"", "overlap_px": 23}
-  - BAR `sugar` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Giá đường thế giới đang tăng hay giảm\"", "overlap_px": 18}
-  - BAR `sugar` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `power` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Điện đi từ đâu, tiền đi qua ai, ai qu\"", "overlap_px": 17}
-  - BAR `power` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "div.pp-nav \"01Toàn hệ thống02Thủy điện03Nhiệt điện t\"", "b": "header.pp-ph \"1.1Nhu cầu điện đang tăng tốc hay giảm t\"", "overlap_px": 24}
-  - BAR `power` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 25/11/2026\"", "overlap_px": 41}
-  - BAR `realestate` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Kinh doanh BĐS đóng góp vào GDP đang \"", "overlap_px": 18}
-  - BAR `realestate` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `industrial` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Chuỗi giá trị ngành BĐS khu công nghi\"", "overlap_px": 17}
-  - BAR `industrial` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "div.pp-nav \"01Toàn thị trường02Nhu cầu03Nguồn cung04\"", "b": "header.pp-ph \"1.1Cầu thuê, cung chào thuê và giá chào \"", "overlap_px": 26}
-  - BAR `industrial` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 26/11/2026\"", "overlap_px": 41}
-  - BAR `textile` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-merge-h \"0.1Chuỗi giá trị ngành dệt may\"", "overlap_px": 19}
-  - TITLE `textile` 00-Tổng-quan-ngành: div.chart-title "Chuỗi giá trị ngành dệt may" (width-clipped); div.chart-title "Cấu trúc xuất nhập khẩu" (width-clipped)
+  - BAR `agri` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · ai trả tiề\"", "overlap_px": 36}
+  - BAR `agri` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"", "overlap_px": 36}
+  - BAR `agri` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `construction` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "div.pp-nav \"01Toàn thị trường02Dân dụng & nhà xưởng0\"", "b": "div.cl-tools \"Dữ liệu mới nhất: GDP xây dựng 9T/2026 ·\"", "overlap_px": 32}
+  - BAR `materials` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "div.pp-nav \"01Toàn ngành02Xi măng03Đá & cát04Nhựa đư\"", "b": "div.cl-tools \"Dữ liệu mới nhất: sản lượng xi măng T11/\"", "overlap_px": 32}
+  - BAR `fertilizer` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"", "overlap_px": 36}
+  - BAR `fertilizer` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"", "overlap_px": 36}
+  - BAR `fertilizer` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `chloralkali` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"", "overlap_px": 36}
+  - BAR `chloralkali` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"", "overlap_px": 36}
+  - BAR `chloralkali` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `telecom` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"", "overlap_px": 36}
+  - BAR `telecom` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"", "overlap_px": 36}
+  - BAR `telecom` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 36}
+  - BAR `rubber` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"", "overlap_px": 36}
 
 ### 1440x900 · 105 route-tabs checked
 
-- horizontal page overflow: **0**  · card overflow: **6** · header/nav overlap: **75** · clipped titles: **1**
+- horizontal page overflow: **0**  · card overflow: **0** · header/nav overlap: **15** · clipped titles: **0**
 
-  - CARD `power` 00-Tổng-quan-ngành: div.card "Trạng tháiĐang vận hànhĐang xây dựngQuy " contains svg.leaflet-zoom-animated (+9px)
-  - CARD `realestate` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+50px)
-  - CARD `industrial` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+50px)
-  - CARD `steel` 00-Tổng-quan-ngành: div.card "Bản đồ phân bổ năng lực sản xuất thép Vi" contains svg.leaflet-zoom-animated (+42px)
-  - CARD `materials` 00-Tổng-quan-ngành: div.card "Toàn ngànhXi măngĐá & cátNhựa đườngKính " contains svg.leaflet-zoom-animated (+47px)
-  - CARD `rubber` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+44px)
-  - BAR `oil` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pp-ph \"1.1Các dự án dầu khí mới đưa dòng dầu, d\"", "overlap_px": 18}
-  - BAR `oil` 02-Chính-sách: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.op-mh \"1.1Luật Dầu khí ưu đãi nhà thầu bao nhiê\"", "overlap_px": 17}
-  - BAR `oil` 04-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `sugar` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-head \"00Bản đồ ngànhMía và đường thô nhập → nh\"", "overlap_px": 23}
-  - BAR `sugar` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Giá đường thế giới đang tăng hay giảm\"", "overlap_px": 18}
-  - BAR `sugar` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `power` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Điện đi từ đâu, tiền đi qua ai, ai qu\"", "overlap_px": 17}
-  - BAR `power` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 25/11/2026\"", "overlap_px": 41}
-  - BAR `realestate` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Kinh doanh BĐS đóng góp vào GDP đang \"", "overlap_px": 18}
-  - BAR `realestate` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `industrial` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Chuỗi giá trị ngành BĐS khu công nghi\"", "overlap_px": 17}
-  - BAR `industrial` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Cầu thuê, cung chào thuê và giá chào \"", "overlap_px": 18}
-  - BAR `industrial` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 26/11/2026\"", "overlap_px": 41}
-  - BAR `textile` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-merge-h \"0.1Chuỗi giá trị ngành dệt may\"", "overlap_px": 19}
-  - BAR `textile` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Kim ngạch xuất khẩu dệt may tăng bao \"", "overlap_px": 18}
-  - TITLE `textile` 00-Tổng-quan-ngành: div.chart-title "Chuỗi giá trị ngành dệt may" (width-clipped); div.chart-title "Cấu trúc xuất nhập khẩu" (width-clipped)
+  - BAR `agri` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · ai trả tiề\"", "overlap_px": 36}
+  - BAR `agri` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"", "overlap_px": 36}
+  - BAR `agri` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"", "overlap_px": 30}
+  - BAR `fertilizer` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"", "overlap_px": 36}
+  - BAR `fertilizer` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"", "overlap_px": 36}
+  - BAR `fertilizer` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"", "overlap_px": 30}
+  - BAR `chloralkali` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"", "overlap_px": 36}
+  - BAR `chloralkali` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"", "overlap_px": 36}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.cl-tools \"Dữ liệu mới nhất: giá P4 01/12/2026 (Sun\"", "overlap_px": 30}
+  - BAR `chloralkali` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"", "overlap_px": 30}
+  - BAR `telecom` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"", "overlap_px": 36}
+  - BAR `telecom` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"", "overlap_px": 36}
+  - BAR `telecom` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 36}
+  - BAR `rubber` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"", "overlap_px": 36}
+  - BAR `rubber` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"", "overlap_px": 36}
+  - BAR `rubber` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.cl-tools \"Dữ liệu mới nhất: BCTC đến Q3/2026 · tải\"", "overlap_px": 30}
 
 ### 1366x768 · 105 route-tabs checked
 
-- horizontal page overflow: **0**  · card overflow: **6** · header/nav overlap: **75** · clipped titles: **1**
+- horizontal page overflow: **0**  · card overflow: **0** · header/nav overlap: **15** · clipped titles: **0**
 
-  - CARD `power` 00-Tổng-quan-ngành: div.card "Trạng tháiĐang vận hànhĐang xây dựngQuy " contains svg.leaflet-zoom-animated (+6px)
-  - CARD `realestate` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+44px)
-  - CARD `industrial` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+44px)
-  - CARD `steel` 00-Tổng-quan-ngành: div.card "Bản đồ phân bổ năng lực sản xuất thép Vi" contains svg.leaflet-zoom-animated (+37px)
-  - CARD `materials` 00-Tổng-quan-ngành: div.card "Toàn ngànhXi măngĐá & cátNhựa đườngKính " contains svg.leaflet-zoom-animated (+43px)
-  - CARD `rubber` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+39px)
-  - BAR `oil` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pp-ph \"1.1Các dự án dầu khí mới đưa dòng dầu, d\"", "overlap_px": 18}
-  - BAR `oil` 02-Chính-sách: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.op-mh \"1.1Luật Dầu khí ưu đãi nhà thầu bao nhiê\"", "overlap_px": 17}
-  - BAR `oil` 04-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `sugar` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-head \"00Bản đồ ngànhMía và đường thô nhập → nh\"", "overlap_px": 23}
-  - BAR `sugar` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Giá đường thế giới đang tăng hay giảm\"", "overlap_px": 18}
-  - BAR `sugar` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `power` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Điện đi từ đâu, tiền đi qua ai, ai qu\"", "overlap_px": 17}
-  - BAR `power` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 25/11/2026\"", "overlap_px": 41}
-  - BAR `realestate` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Kinh doanh BĐS đóng góp vào GDP đang \"", "overlap_px": 18}
-  - BAR `realestate` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 41}
-  - BAR `industrial` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Chuỗi giá trị ngành BĐS khu công nghi\"", "overlap_px": 17}
-  - BAR `industrial` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Cầu thuê, cung chào thuê và giá chào \"", "overlap_px": 18}
-  - BAR `industrial` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 26/11/2026\"", "overlap_px": 41}
-  - BAR `textile` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-merge-h \"0.1Chuỗi giá trị ngành dệt may\"", "overlap_px": 19}
-  - BAR `textile` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Kim ngạch xuất khẩu dệt may tăng bao \"", "overlap_px": 18}
-  - TITLE `textile` 00-Tổng-quan-ngành: div.chart-title "Chuỗi giá trị ngành dệt may" (width-clipped); div.chart-title "Cấu trúc xuất nhập khẩu" (width-clipped)
+  - BAR `agri` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · ai trả tiề\"", "overlap_px": 36}
+  - BAR `agri` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"", "overlap_px": 36}
+  - BAR `agri` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `fertilizer` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"", "overlap_px": 36}
+  - BAR `fertilizer` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"", "overlap_px": 36}
+  - BAR `fertilizer` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `chloralkali` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"", "overlap_px": 36}
+  - BAR `chloralkali` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"", "overlap_px": 36}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.cl-tools \"Dữ liệu mới nhất: giá P4 01/12/2026 (Sun\"", "overlap_px": 30}
+  - BAR `chloralkali` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `telecom` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"", "overlap_px": 36}
+  - BAR `telecom` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"", "overlap_px": 36}
+  - BAR `telecom` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 36}
+  - BAR `rubber` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"", "overlap_px": 36}
+  - BAR `rubber` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"", "overlap_px": 36}
+  - BAR `rubber` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
 
 ### 768x1024 · 105 route-tabs checked
 
-- horizontal page overflow: **0**  · card overflow: **6** · header/nav overlap: **65** · clipped titles: **1**
+- horizontal page overflow: **0**  · card overflow: **0** · header/nav overlap: **14** · clipped titles: **0**
 
-  - CARD `power` 00-Tổng-quan-ngành: div.card "Trạng tháiĐang vận hànhĐang xây dựngQuy " contains svg.leaflet-zoom-animated (+17px)
-  - CARD `realestate` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+18px)
-  - CARD `industrial` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+18px)
-  - CARD `steel` 00-Tổng-quan-ngành: div.card "Bản đồ phân bổ năng lực sản xuất thép Vi" contains svg.leaflet-zoom-animated (+20px)
-  - CARD `materials` 00-Tổng-quan-ngành: div.card "Toàn ngànhXi măngĐá & cátNhựa đườngKính " contains svg.leaflet-zoom-animated (+17px)
-  - CARD `rubber` 00-Tổng-quan-ngành: div.card "Khai thác giá trị tài sản vườn cây Vườn " contains div.rc-node "Phát triển khu công nghiệpGVR1.152,8PHR9" (+14px); div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+18px)
-  - BAR `oil` 02-Chính-sách: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.op-mh \"1.1Luật Dầu khí ưu đãi nhà thầu bao nhiê\"", "overlap_px": 68}
-  - BAR `oil` 04-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 74}
-  - BAR `sugar` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-head \"00Bản đồ ngànhMía và đường thô nhập → nh\"", "overlap_px": 23}
-  - BAR `sugar` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 39}
-  - BAR `power` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Điện đi từ đâu, tiền đi qua ai, ai qu\"", "overlap_px": 17}
-  - BAR `power` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 25/11/2026\"", "overlap_px": 39}
-  - BAR `realestate` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "div.pp-nav \"01Toàn thị trường02Đất, vốn & chi phí03N\"", "b": "header.pp-ph \"1.1Kinh doanh BĐS đóng góp vào GDP đang \"", "overlap_px": 26}
-  - BAR `realestate` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 39}
-  - BAR `industrial` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-sh \"0.1Chuỗi giá trị ngành BĐS khu công nghi\"", "overlap_px": 17}
-  - BAR `industrial` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"1.1Cầu thuê, cung chào thuê và giá chào \"", "overlap_px": 8}; {"type": "bars-overlap", "a": "div.pp-nav \"01Toàn thị trường02Nhu cầu03Nguồn cung04\"", "b": "header.pp-ph \"1.1Cầu thuê, cung chào thuê và giá chào \"", "overlap_px": 39}
-  - BAR `industrial` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 26/11/2026\"", "overlap_px": 39}
-  - BAR `textile` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.ov-merge-h \"0.1Chuỗi giá trị ngành dệt may\"", "overlap_px": 19}
-  - BAR `textile` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 39}
-  - BAR `port` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-head \"00Bản đồ ngànhHàng hóa đi qua những khâu\"", "overlap_px": 23}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pp-ph \"0.1Hàng hóa đi qua ngành cảng biển như t\"", "overlap_px": 18}
-  - BAR `port` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 39}
-  - TITLE `textile` 00-Tổng-quan-ngành: div.chart-title "Chuỗi giá trị ngành dệt may" (width-clipped); div.chart-title "Cấu trúc xuất nhập khẩu" (width-clipped)
+  - BAR `agri` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"", "overlap_px": 36}
+  - BAR `agri` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `fertilizer` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"", "overlap_px": 36}
+  - BAR `fertilizer` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"", "overlap_px": 36}
+  - BAR `fertilizer` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `chloralkali` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"", "overlap_px": 36}
+  - BAR `chloralkali` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"", "overlap_px": 36}
+  - BAR `chloralkali` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
+  - BAR `telecom` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"", "overlap_px": 36}
+  - BAR `telecom` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"", "overlap_px": 36}
+  - BAR `telecom` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 36}
+  - BAR `rubber` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"", "overlap_px": 36}
+  - BAR `rubber` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Giá cao su 02Xuất khẩu Việt Nam 03Cầu \"", "overlap_px": 36}
+  - BAR `rubber` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngành Bức tranh ngành Tài chín\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 36}
 
 ### 375x812 · 105 route-tabs checked
 
-- horizontal page overflow: **0**  · card overflow: **18** · header/nav overlap: **73** · clipped titles: **1**
+- horizontal page overflow: **0**  · card overflow: **0** · header/nav overlap: **17** · clipped titles: **0**
 
-  - CARD `power` 00-Tổng-quan-ngành: div.card "Trạng tháiĐang vận hànhĐang xây dựngQuy " contains svg.leaflet-zoom-animated (+11px)
-  - CARD `power` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `realestate` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+12px)
-  - CARD `industrial` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+12px)
-  - CARD `agri` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `steel` 00-Tổng-quan-ngành: div.card "Bản đồ phân bổ năng lực sản xuất thép Vi" contains svg.leaflet-zoom-animated (+13px)
-  - CARD `materials` 00-Tổng-quan-ngành: div.card "Toàn ngànhXi măngĐá & cátNhựa đườngKính " contains svg.leaflet-zoom-animated (+11px)
-  - CARD `retail` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+16px)
-  - CARD `livestock` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `dairy` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `beer` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `fertilizer` 00-Tổng-quan-ngành: div.card "Bản đồ nhà máy và vùng nguyên liệu Sản p" contains label "Doanh nghiệp Tất cảBFCCTCP DAP số 2 – Vi" (+4px)
-  - CARD `fertilizer` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `chloralkali` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - CARD `telecom` 00-Tổng-quan-ngành: div.card "Triển khai 5GFTTHARPUSố trạm BTSTenancyC" contains span "MobiFone, VinaPhone chọn thuê thay vì tự" (+18px)
-  - CARD `telecom` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+16px)
-  - CARD `rubber` 00-Tổng-quan-ngành: div.card "Phóng toGhépChia sẻ ảnh Quần đảo Hoàng S" contains canvas.leaflet-zoom-animated (+12px)
-  - CARD `rubber` 02-Tài-chính-ngành: div.card "Tính mùa vụ của lợi nhuận theo quýBảng n" contains div.pf-hm-r "Q1Q2Q3Q4Năm" (+8px)
-  - BAR `oil` 02-Chính-sách: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.op-mh \"1.1Luật Dầu khí ưu đãi nhà thầu bao nhiê\"", "overlap_px": 48}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.op-mh \"1.1Luật Dầu khí ưu đãi nhà thầu bao nhiê\"", "overlap_px": 39}
-  - BAR `oil` 04-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 57}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhChính sách\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 34}
-  - BAR `sugar` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhĐầu vào → sản xuất → đầu r\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.pp-head \"00Bản đồ ngànhMía và đường thô nhập → nh\"", "overlap_px": 31}
-  - BAR `sugar` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Toàn ngành02Thị trường thế giới03Việt \"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "button#sg-mt2-policy-tab \"04Chính sách\"", "overlap_px": 36}
-  - BAR `sugar` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 44}
-  - BAR `sugar` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 95}
-  - BAR `power` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhToàn cảnh ngành01Triển vọn\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.ov-sh \"0.1Điện đi từ đâu, tiền đi qua ai, ai qu\"", "overlap_px": 46}
+  - BAR `power` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhToàn cảnh ngành01Triển vọn\"", "overlap_px": 44}
   - BAR `power` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Toàn hệ thống02Thủy điện03Nhiệt điện t\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "button#mt2-pp-policy-tab \"07Chính sách\"", "overlap_px": 36}
   - BAR `power` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 44}
-  - BAR `power` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 25/11/2026\"", "overlap_px": 57}; {"type": "bars-overlap", "a": "nav.majortabs \"Tổng quan ngànhBức tranh ngànhTài chính \"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 25/11/2026\"", "overlap_px": 34}
-  - BAR `realestate` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 28/11/2026\"", "overlap_px": 95}
-  - BAR `industrial` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị ngành01Triển\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.ov-sh \"0.1Chuỗi giá trị ngành BĐS khu công nghi\"", "overlap_px": 46}
-  - BAR `industrial` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Toàn thị trường02Nhu cầu03Nguồn cung04\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "button#mt2-pp-policy-tab \"06Chính sách\"", "overlap_px": 36}
-  - BAR `industrial` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 44}
-  - BAR `industrial` 03-Chủ-đề-nóng: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "header.pn-header \"Chủ đề nóngCập nhật nội dung 26/11/2026\"", "overlap_px": 95}
-  - TITLE `textile` 00-Tổng-quan-ngành: div.chart-title "Chuỗi giá trị ngành dệt may" (width-clipped); div.chart-title "Cấu trúc xuất nhập khẩu" (width-clipped)
+  - BAR `agri` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Toàn ngành 02Sản xuất & vùng 03Giá & đ\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "button.tabbtn \"07Chính sách\"", "overlap_px": 36}
+  - BAR `agri` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 44}
+  - BAR `fertilizer` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · nhà máy · \"", "overlap_px": 44}
+  - BAR `fertilizer` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Toàn ngành 02Phân đạm (urê) 03Nguồn kh\"", "overlap_px": 44}
+  - BAR `fertilizer` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 44}
+  - BAR `chloralkali` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị P4, xút, clo\"", "overlap_px": 44}
+  - BAR `chloralkali` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01P4 – Phospho 02Xút (NaOH) 03Clo & sản \"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "button.tabbtn \"04Chính sách\"", "overlap_px": 36}
+  - BAR `chloralkali` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành 02Doanh nghiệp niêm yế\"", "overlap_px": 44}
+  - BAR `telecom` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhHệ sinh thái · mức liên qu\"", "overlap_px": 44}
+  - BAR `telecom` 01-Bức-tranh-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Toàn thị trường02Di động & 5G03Interne\"", "overlap_px": 44}; {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "button#mt2-policy-tab \"05Chính sách\"", "overlap_px": 36}
+  - BAR `telecom` 02-Tài-chính-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.pp-nav \"01Tài chính ngành02Doanh nghiệp niêm yết\"", "overlap_px": 44}
+  - BAR `rubber` 00-Tổng-quan-ngành: {"type": "bars-overlap", "a": "nav.fs-strip \"Ngân hàngChứng khoánBảo hiểmThépBất động\"", "b": "div.ov-nav \"00Bản đồ ngànhChuỗi giá trị · vùng trồng\"", "overlap_px": 44}
 

@@ -379,7 +379,7 @@ function nav() {
 }
 // Thanh sub-tab dính ngay dưới thanh tab chính khi cuộn.
 function stickySub() {
-  const set = () => { const m = $('nav.majortabs'); if (!m) return; const cs = getComputedStyle(m); const top = cs.position === 'sticky' && innerWidth > 700 ? (parseFloat(cs.top) || 0) + m.offsetHeight + 4 : 0; document.documentElement.style.setProperty('--of-top', top + 'px'); };
+  const set = () => { const m = $('nav.majortabs'); if (!m) return; const cs = getComputedStyle(m); const top = cs.position === 'sticky' ? (parseFloat(cs.top) || 0) + m.offsetHeight + 4 : 0; document.documentElement.style.setProperty('--of-top', top + 'px'); };
   set(); window.addEventListener('resize', set); setTimeout(set, 1500);
 }
 

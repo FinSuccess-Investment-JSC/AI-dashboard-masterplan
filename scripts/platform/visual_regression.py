@@ -36,7 +36,7 @@ LAYOUT_JS = r"""
     let worst = 0; document.querySelectorAll('body *').forEach(e => { if (!vis(e)) return; const r = e.getBoundingClientRect(); if (r.right > innerWidth + 1 && r.right > worst) { const cs = getComputedStyle(e); if (cs.position === 'fixed') return; worst = r.right; culprit = desc(e); } });
     out.hscroll = {scrollWidth: de.scrollWidth, innerWidth, culprit, right: Math.round(worst)};
   }
-  const scrollable = (el, stop) => { for (let a = el.parentElement; a && a !== stop.parentElement; a = a.parentElement) { const o = getComputedStyle(a); if (/(auto|scroll)/.test(o.overflowX) && a.scrollWidth > a.clientWidth + 1) return true; } return false; };
+  const scrollable = (el, stop) => { for (let a = el.parentElement; a && a !== stop.parentElement; a = a.parentElement) { const o = getComputedStyle(a); if (/(auto|scroll)/.test(o.overflowX) && a.scrollWidth > a.clientWidth + 1) return true; if (a !== stop && /(hidden|clip)/.test(o.overflowX)) return true; } return false; };  // clipped inside the card (e.g. Leaflet pane) is not a visible overflow
   const pane = [...document.querySelectorAll('.majorpane')].filter(vis)[0] || document.body;
   const cards = [...pane.querySelectorAll('.card,.chart-card,.compact-chart-card,.kpi,.stat')].filter(vis).slice(0, 400);
   for (const c of cards) {
@@ -66,7 +66,7 @@ LAYOUT_JS = r"""
   scrollTo(0, y0);
   const heads = [...pane.querySelectorAll('h1,h2,h3,h4,.chart-title,.card-title,.ct-title,.kpi-label,summary')].filter(vis).slice(0, 300);
   for (const h of heads) {
-    const cs = getComputedStyle(h); if (cs.display === 'inline') continue;
+    const cs = getComputedStyle(h); if (cs.display === 'inline' || h.clientWidth <= 2 && h.clientHeight <= 2) continue;  // visually-hidden (screen-reader) titles
     const ox = cs.overflowX !== 'visible' || cs.textOverflow === 'ellipsis' || cs.webkitLineClamp !== 'none' && cs.webkitLineClamp !== '';
     const clipX = h.scrollWidth > h.clientWidth + 1 && ox, clipY = h.scrollHeight > h.clientHeight + 2 && (cs.overflowY !== 'visible' || (cs.webkitLineClamp && cs.webkitLineClamp !== 'none'));
     const pr = h.parentElement && h.parentElement.getBoundingClientRect(), hr = h.getBoundingClientRect();

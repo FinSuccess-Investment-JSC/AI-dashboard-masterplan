@@ -1318,7 +1318,7 @@
     });
     bar = el('div', 'kc-filters'); bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Bộ lọc chung');
     root.append(nav, bar);
-    const setTop = () => { const t = $('.majortabs'), cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (t.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+    const setTop = () => { const t = $('.majortabs'), cs = t && getComputedStyle(t); nav.style.top = cs && cs.position === 'sticky' ? (innerWidth > 700 ? t.getBoundingClientRect().height + 8 : (parseFloat(cs.top) || 0) + t.getBoundingClientRect().height + 4) + 'px' : '0px'; };
     setTop(); addEventListener('resize', setTop);
     BAR_TABS.forEach((k, i) => {
       const p = el('div', 'pane-subpane pp-pane'); p.id = 'mt2-pp-' + k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'mt2-pp-' + k + '-tab'); p.hidden = true;

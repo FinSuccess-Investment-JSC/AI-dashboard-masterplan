@@ -706,7 +706,7 @@ function tabset(pane, major, param, defs, kind) {
     show(key) { if (!keys.includes(key)) key = keys[0]; keys.forEach(k => { const on = k === key; P[k].hidden = !on; B[k].setAttribute('aria-selected', String(on)); B[k].tabIndex = on ? 0 : -1; B[k].classList.toggle('active', on); }); t.cur = key; if (t.onShow) t.onShow(key); refit(P[key]); setTimeout(() => dispatchEvent(new Event('pv:toc')), 80); }};
   nav.addEventListener('click', e => { const b = e.target.closest('[data-xd-tab]'); if (b) navigate(`?${param}=${b.dataset.xdTab}#${major}`, true, true); });
   nav.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (!d) return; e.preventDefault(); const i = keys.indexOf(t.cur), n = keys[(i + d + keys.length) % keys.length]; navigate(`?${param}=${n}#${major}`, true, true); B[n].focus(); });
-  const setTop = () => { const m = $('.majortabs'), cs = m && getComputedStyle(m); nav.style.top = cs && cs.position === 'sticky' && innerWidth > 700 ? (m.getBoundingClientRect().height + 8) + 'px' : '0px'; };
+  const setTop = () => { const m = $('.majortabs'), cs = m && getComputedStyle(m); nav.style.top = cs && cs.position === 'sticky' ? (innerWidth > 700 ? m.getBoundingClientRect().height + 8 : (parseFloat(cs.top) || 0) + m.getBoundingClientRect().height + 4) + 'px' : '0px'; };
   setTop(); addEventListener('resize', setTop);
   TABS[major] = t; return t;
 }
