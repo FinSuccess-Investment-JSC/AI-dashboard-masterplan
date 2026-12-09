@@ -87,7 +87,8 @@ def merge_staging():
                 if old is None:
                     cur[k] = r
                 elif t == 'projects':  # cùng dự án từ hai nhóm: giữ bản có tọa độ xác minh, bổ sung trường còn trống
-                    a, b = (r, old) if (r.get('coord_status') == 'verified' and old.get('coord_status') != 'verified') else (old, r)
+                    rk = {'verified': 2, 'unverified': 1}  # bản có tọa độ tốt hơn thắng (verified > unverified > missing)
+                    a, b = (r, old) if rk.get(r.get('coord_status'), 0) > rk.get(old.get('coord_status'), 0) else (old, r)
                     cur[k] = {**{x: y for x, y in b.items() if y not in (None, '', [])}, **{x: y for x, y in a.items() if y not in (None, '', [])}}
                     for x in set(a) | set(b):
                         cur[k].setdefault(x, None)

@@ -1178,6 +1178,9 @@
     supply: 'Nguồn cung hiện hữu, lấp đầy và cung mới sắp vào thị trường.', rent: 'Giá chào thuê theo vùng, theo tỉnh và theo dự án mở bán.', landbank: 'Hồ sơ từng doanh nghiệp: vị trí dự án → quỹ đất còn lại → tiến độ → số vận hành → kết quả kinh doanh và định giá.'};
   // Ngày dữ liệu mới nhất của sub-tab: kỳ quan sát mới nhất của các chuỗi dùng trong sub-tab (không lấy ngày dựng trang).
   function asofKcn(k) {
+    // 10/12/2026: 05 Doanh nghiệp & Quỹ đất lấy kỳ từ data/kcn-explorer.js (BCTC quý mới nhất).
+    const XE = window.KCN_EXPLORER;
+    if (k === 'landbank' && XE && XE.fin && XE.fin.periods) { const q = XE.fin.periods[XE.fin.periods.length - 1], m = /^(\d{4})Q([1-4])$/.exec(q || ''); return m ? `Dữ liệu mới nhất: BCTC Q${m[2]}/${m[1]}` : ''; }
     if (!D) return '';
     const lastQ = arr => arr.filter(p => /^\d{4}Q[1-4]$/.test(p)).sort((a, b) => K.qk(a) - K.qk(b)).pop();
     const mk = f => lastQ(D.market.filter(f).map(m => m.period)), cb = lastQ(SERIES.filter(s => s.reporter === 'CBRE').flatMap(s => s.points.filter(p => fin(p.value)).map(p => p.period)));

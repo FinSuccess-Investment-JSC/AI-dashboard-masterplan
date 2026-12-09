@@ -1,0 +1,60 @@
+{
+ "projects": [
+  {
+   "project_id": "nam-tan-uyen-mr",
+   "lat": 11.101144,
+   "lon": 106.78835,
+   "coord_status": "unverified",
+   "coord_source": "https://www.openstreetmap.org/node/4317981796",
+   "coord_note": "Nominatim: KCN Nam Tân Uyên mở rộng (ký hiệu tại Đường N4), Phường Tân Uyên, TP. Hồ Chí Minh — cần kiểm lại: đối tượng OSM là điểm ký hiệu, không phải ranh khu"
+  },
+  {
+   "project_id": "vsip-bac-ninh",
+   "lat": 21.079921,
+   "lon": 105.980715,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/642274405",
+   "coord_note": "Nominatim: Khu công nghiệp VSIP Bắc Ninh, Từ Sơn, Bắc Ninh"
+  },
+  {
+   "project_id": "vsip-hai-phong",
+   "lat": 20.909567,
+   "lon": 106.72318,
+   "coord_status": "unverified",
+   "coord_source": "https://www.openstreetmap.org/way/631139841",
+   "coord_note": "Nominatim: Khu công nghiệp VSIP, Hậu Long, Nam Triệu, Hải Phòng — cần kiểm lại: tên OSM không ghi địa danh"
+  },
+  {
+   "project_id": "vsip-hai-duong",
+   "lat": 20.93389,
+   "lon": 106.173046,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/1157356622",
+   "coord_note": "Nominatim: Khu công nghiệp VSIP Hải Dương, Mao Điền, Hải Phòng"
+  },
+  {
+   "project_id": "vsip-quang-ngai",
+   "lat": 15.210388,
+   "lon": 108.7763,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/1567866859",
+   "coord_note": "Nominatim: Khu công nghiệp VSIP Quảng Ngãi, Thọ Phong, Quảng Ngãi"
+  },
+  {
+   "project_id": "dau-giay",
+   "lat": 10.920947,
+   "lon": 107.134161,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/631548585",
+   "coord_note": "Nominatim: Khu công nghiệp Dầu Giây, Dầu Giây, Thành phố Đồng Nai"
+  },
+  {
+   "project_id": "long-khanh",
+   "lat": 10.968584,
+   "lon": 107.224781,
+   "coord_status": "verified",
+   "coord_source": "https://www.openstreetmap.org/way/714064293",
+   "coord_note": "Nominatim: Khu công nghiệp Long Khánh, Bình Lộc, Long Khánh, Đồng Nai"
+  }
+ ]
+}

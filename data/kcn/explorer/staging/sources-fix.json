@@ -1,0 +1,194 @@
+{
+ "data_sources": [
+  {
+   "source_id": "gvr-bctn25-p22",
+   "title": "GVR - Báo cáo thường niên 2025, tr.22 (đầu tư hạ tầng KCN)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/GVR_Baocaothuongnien_2025.pdf",
+   "published": "2026-04-21",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AYncDeQpFifA0u-5jFKo-w"
+  },
+  {
+   "source_id": "gvr-bctn25-p51",
+   "title": "GVR - Báo cáo thường niên 2025, tr.51 (quy mô KCN, lấp đầy)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/GVR_Baocaothuongnien_2025.pdf",
+   "published": "2026-04-21",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/Ac3cDeQpMydr_CBmwlSeBg"
+  },
+  {
+   "source_id": "gvr-bctn25-p55",
+   "title": "GVR - Báo cáo thường niên 2025, tr.55 (kế hoạch 2026)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/GVR_Baocaothuongnien_2025.pdf",
+   "published": "2026-04-21",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AePcDeQpN9uXgTNAk_sS0Q"
+  },
+  {
+   "source_id": "gvr-bctn25-p30",
+   "title": "GVR - Báo cáo thường niên 2025, tr.30 (công ty liên kết)",
+   "publisher": "GVR",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/GVR_Baocaothuongnien_2025.pdf",
+   "published": "2026-04-21",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AZjcDeQpHqfxGx-SmDxlkw"
+  },
+  {
+   "source_id": "szl-bctn25-p60",
+   "title": "SZL - Báo cáo thường niên 2025, tr.60 (KCN Long Thành)",
+   "publisher": "SZL",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/SZL_Baocaothuongnien_2025.pdf",
+   "published": "2026-03-28",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AeyCDuUtPNDr9J0P-E6_2A"
+  },
+  {
+   "source_id": "szl-bctn21-p34",
+   "title": "SZL - Báo cáo thường niên 2021, tr.34 (CCN Long Phước 1)",
+   "publisher": "SZL",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2021/BCTN/VN/SZL_Baocaothuongnien_2021.pdf",
+   "published": "2022-03-18",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/Afe2bKTaASIYaUOOf_fV1GU"
+  },
+  {
+   "source_id": "HPI_BCTN2021",
+   "title": "Báo cáo thường niên 2021 (tr.15)",
+   "publisher": "HPI",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HNX/2021/BCTN/VN/HPI_Baocaothuongnien_2021.pdf",
+   "published": "2023-03-29",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AYb-bNTaAQ9q6XT53LoiYl8"
+  },
+  {
+   "source_id": "DTD_BCTN2020",
+   "title": "Báo cáo thường niên 2020 (tr.36)",
+   "publisher": "DTD",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HNX/2020/BCTN/VN/DTD_Baocaothuongnien_2020.pdf",
+   "published": "2021-04-27",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AZ7e0wG2hgMkRS4ytYsIhgr_"
+  },
+  {
+   "source_id": "BCM_AR25_P24",
+   "title": "Becamex BCTN 2025 – danh sách công ty con, liên kết (tr.24)",
+   "publisher": "Becamex (BCM)",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/BCM_Baocaothuongnien_2025.pdf",
+   "published": "2026-04-22",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/Af-HCcArGPlsAhEK5FX0Zg"
+  },
+  {
+   "source_id": "D2D_AR25",
+   "title": "D2D – BCTN 2025 (tr.25, KCN Nhơn Trạch 2)",
+   "publisher": "D2D",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/D2D_Baocaothuongnien_2025.pdf",
+   "published": "2026-03-28",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AfuWDOwtGRYk9qNIVQqM-Q"
+  },
+  {
+   "source_id": "D2D_AR25_P44",
+   "title": "D2D – BCTN 2025 (tr.44, kết quả SXKD)",
+   "publisher": "D2D",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/D2D_Baocaothuongnien_2025.pdf",
+   "published": "2026-03-28",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AaqXDOwtLCBMf6bcrL7axQ"
+  },
+  {
+   "source_id": "TIP_AR25",
+   "title": "Tín Nghĩa – BCTN 2025 (tr.84, 88)",
+   "publisher": "Tín Nghĩa (TIP)",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/TIP_Baocaothuongnien_2025.pdf",
+   "published": "2026-03-13",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AYajCpguVI-ThWZEPE4G_A"
+  },
+  {
+   "source_id": "TIP_AR25_P82",
+   "title": "Tín Nghĩa – BCTN 2025 (tr.82, hợp tác KCN Phước An)",
+   "publisher": "Tín Nghĩa (TIP)",
+   "doc_type": "BCTN",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/TIP_Baocaothuongnien_2025.pdf",
+   "published": "2026-03-13",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AYCjCpguUuM2XZnRx6Abrw"
+  },
+  {
+   "source_id": "KBC_BCTC_Q32026",
+   "title": "KBC, BCTC hợp nhất quý 3/2026 (Cơ sở dữ liệu thông tin của Wi, tr.56)",
+   "publisher": "KBC",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/KBC_202610122020KBC2020Bao20cao20tai20chinh20Q320262020Hop20nhat_14102026085953.pdf",
+   "published": "2026-10-12",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AZawct7gATjlfmiSY1z2ui4"
+  },
+  {
+   "source_id": "PHR2-fy2025",
+   "title": "BCTC hợp nhất năm 2025 (PHR)",
+   "publisher": "PHR / WiData document miner (BCTC doanh nghiệp công bố)",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/PHR_Baocaotaichinh_2025_Kiemtoan_Hopnhat_21042026090132.pdf",
+   "published": "2026-03-30",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AYrYMrcIDpQ-6-Dgjk2F4Q"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p22",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.22 (công ty con: Nam Tân Uyên)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_nam_2025_kem_Giai_trinh_tieng_Viet_Anh__1774927152.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AdKfMPEEFoPGrnbvQ2w1eA"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p23",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.23 (công ty con: KCN Dầu Giây, Long Khánh)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_nam_2025_kem_Giai_trinh_tieng_Viet_Anh__1774927152.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AdOfMPEEFyuijEdJOpvQFw"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p26",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.26 (công ty con: KCN Bắc Đồng Phú, Bình Long)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_nam_2025_kem_Giai_trinh_tieng_Viet_Anh__1774927152.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AdafMPEEGpknB_9uO7w9GA"
+  },
+  {
+   "source_id": "gvr-bctc25-w-p27",
+   "title": "GVR - BCTC hợp nhất năm 2025, tr.27 (công ty con: KCN Tân Bình)",
+   "publisher": "GVR",
+   "doc_type": "BCTC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/20260330_-_GVR_-_CBTT_Bao_cao_tai_chinh_hop_nhat_nam_2025_kem_Giai_trinh_tieng_Viet_Anh__1774927152.pdf",
+   "published": "2026-03-31",
+   "accessed": "2026-12-10",
+   "via": "https://mcp.widata.vn/nguon/AdefMPEEG8f-kYWxxyEu0w"
+  }
+ ]
+}

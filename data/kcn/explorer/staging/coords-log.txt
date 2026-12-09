@@ -1,0 +1,99 @@
+nhon-trach-2 | không khớp: kết quả là KCN Nhơn Trạch (không số); dự án có số 2
+nam-tan-uyen-mr | verified (node/4317981796)
+nam-tan-uyen-mr-gd2 | không khớp: chỉ có điểm KCN Nam Tân Uyên mở rộng (không giai đoạn II/NTC3)
+tan-binh-binh-duong | không khớp: Nominatim không trả kết quả (đã thử lại)
+tan-binh-binh-duong-mr | không khớp: kết quả là KCN Đại Đăng, khác tên
+vsip-3 | không khớp: không có kết quả KCN trùng tên
+bac-tan-uyen-1-co-khi | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tan-lap-1 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+bac-tan-uyen-2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+lai-hung | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+rach-bap-mr | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+bac-dong-phu-mr | không khớp: kết quả KCN Bắc Đồng Phú (khu A/B, không giai đoạn 2)
+nam-dong-phu-gd2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+minh-hung-3-gd2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+hiep-thanh-gd1 | không khớp: không có KCN trùng tên (dự án có giai đoạn 1)
+bau-can-tan-hiep-gd1 | không khớp: không có KCN trùng tên
+xuan-que-song-nhan-gd1 | không khớp: không có KCN trùng tên
+long-duc-3 | không khớp: kết quả là KCN Long Đức (không số 3)
+nam-pleiku | không khớp: kết quả là đường (tertiary), không phải khu công nghiệp
+ccn-long-phuoc-1 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+phuoc-binh-dong-nai | không khớp: kết quả là KCN Tam Phước, khác tên
+phuoc-an | không khớp: chỉ có điểm doanh nghiệp trong KCN Long Thành
+tan-tao-mr | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+chau-son-phu-ly | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+song-lo-2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+hong-duc | không khớp: không có CCN trùng tên
+an-phuoc | không khớp: chỉ có điểm doanh nghiệp trong KCN Long Thành
+ong-keo | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tan-phu-dn | không khớp: kết quả là KCN Bắc Đồng Phú, khác tên
+nhon-trach-3 | không khớp: kết quả là KCN Nhơn Trạch (không số); dự án có số 3
+nhon-trach-6d | không khớp: Nominatim không trả kết quả (đã thử lại)
+my-phuoc-2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+bau-bang-mr | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+thoi-hoa | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+cay-truong | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+bau-bang-mr-gd2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+vsip-binh-duong | không khớp: chỉ có điểm VSIP I (Linfox, Box-Pak) không phải polygon KCN VSIP Bình Dương
+vsip-bac-ninh | verified (way/642274405)
+vsip-hai-phong | verified (way/631139841)
+vsip-hai-duong | verified (way/1157356622)
+vsip-nghe-an | không khớp: có 3 polygon KCN VSIP Nghệ An khác nhau, không chọn được một điểm
+vsip-quang-ngai | verified (way/1567866859)
+vsip-binh-dinh | không khớp: kết quả là điểm ở VSIP I Bình Dương (sai tỉnh)
+vsip-can-tho | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+vsip-bac-ninh-2 | không khớp: kết quả là KCN Yên Phong II, không phải VSIP Bắc Ninh II
+vsip-nghe-an-2 | không khớp: kết quả trùng KCN VSIP Nghệ An (3 polygon), không tách được KCN II
+kcn-quang-tri | không khớp: không có KCN Quảng Trị trùng tên (chỉ có KCN Bắc/Tây Bắc Đồng Hới...)
+vsip-lang-son | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+vsip-hung-yen | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+vsip-lam-dong | không khớp: Nominatim không trả kết quả (đã thử lại)
+vsip-ha-tinh | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+dong-nam-cu-chi | không khớp: kết quả là trạm xe buýt, không phải điểm khu công nghiệp
+le-minh-xuan-3 | không khớp: kết quả là KCN Lê Minh Xuân (không số 3)
+long-duc-2 | không khớp: kết quả là KCN Long Đức (không giai đoạn 2)
+long-hau | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+long-hau-mr | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+long-hau-mr-gd2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+long-hau-tan-tap | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+lhg-nxxs-long-hau | không khớp: không phải khu công nghiệp có tên trong kết quả
+lhg-long-hau-leed-park | không khớp: không phải khu công nghiệp có tên trong kết quả
+lhg-cnc-da-nang | không khớp: không phải khu công nghiệp có tên trong kết quả
+chau-duc-d2d | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tin-nghia | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+trang-due-1 | không khớp: kết quả là KCN Tràng Duệ (không số 1); tên dự án có số
+trang-due-2 | không khớp: kết quả là KCN Tràng Duệ (không số 2); tên dự án có số
+trang-due-3 | không khớp: kết quả là KCN Tràng Duệ (không số 3); tên dự án có số
+phu-binh | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+kim-thanh-2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+loc-giang | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+hung-yen-ccn | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+trang-due-ic | không khớp: CCN phụ trợ không có kết quả trùng tên
+binh-giang | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tan-dan | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+song-hau-2 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tan-tap-phuoc-vinh-dong-ic | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tan-tap-ip | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+trung-lap-ip-gd1 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+le-minh-xuan-2 | không khớp: kết quả là KCN Lê Minh Xuân (không số 2)
+nhon-hoi | không khớp: Nominatim không trả kết quả (đã thử lại)
+chan-may-hue | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+hoa-khanh-mr | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+phu-my-2-mr | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+nhon-trach-1-v | không khớp: không có KCN trùng tên trong kết quả
+tan-phuoc-1 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+my-xuan-b1-mr | không khớp: không có KCN trùng tên
+vinh-quang | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+phu-long | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+yen-phong | không khớp: nhiều phân khu (GĐ1, mở rộng, II), không chọn được một điểm đại diện
+thuan-thanh | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+song-cong-2-gd2 | không khớp: kết quả là KCN Sông Công II (không giai đoạn 2)
+tay-pho-yen | không khớp: chỉ có KCN Điềm Thụy/Yên Bình khác tên
+phu-ha | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+phu-ninh | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+tran-yen-gd1 | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+yen-my | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+green-one | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+doc-da-trang | không khớp: không có khu công nghiệp trùng tên trong kết quả Nominatim
+dau-giay | verified (way/631548585)
+long-khanh | verified (way/714064293)
