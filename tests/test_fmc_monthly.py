@@ -121,6 +121,8 @@ class Build(unittest.TestCase):
 
     def test_values_and_evidence_come_from_verified(self):
         for o in self.verified:
+            if o['metric'] == 'reference_sales_usd':
+                continue
             r = self.rows[o['period']]
             self.assertTrue(F.same(r[o['metric']], o['value']))
             self.assertEqual(r['evidence'][o['metric']]['source_url'], o['source_url'])
@@ -135,6 +137,46 @@ class Build(unittest.TestCase):
                 d = r['evidence'].get(m, {}).get('disclosed_yoy_pct')
                 if d is not None:
                     self.assertLessEqual(abs(y - d), F.YOY_TOL, f'{p} {m}')
+
+
+class ChartGroups(unittest.TestCase):
+    """Cột doanh số: ưu tiên hợp nhất › doanh thu hợp nhất › tham khảo; tham khảo không vào tăng trưởng."""
+    def obs(self, period, metric, value, url, **kw):
+        return {'period': period, 'metric': metric, 'value': value, 'source_url': url, 'publication_date': kw.pop('pub', '2025-01-01'),
+                'scope': kw.pop('scope', 'consolidated'), 'status': kw.pop('status', 'reported'), **kw}
+
+    def test_priority_alternates_and_no_growth_from_reference(self):
+        v = [self.obs('2024-01', 'reference_sales_usd', 10e6, 'u1', scope='unclear', status='estimate', pub='2024-02-01'),
+             self.obs('2024-01', 'reference_sales_usd', 11e6, 'u2', scope='unclear', status='reported', pub='2024-02-05'),
+             self.obs('2025-01', 'sales_usd', 12e6, 'u3'),
+             self.obs('2025-01', 'reference_sales_usd', 9e6, 'u4', scope='unclear'),
+             self.obs('2025-02', 'bulletin_consolidated_revenue_usd', 13e6, 'u5')]
+        d = F.build(v, last='2025-02', vn=({}, {}))
+        rows = {r['period']: r for r in d['rows']}
+        self.assertEqual(rows['2024-01']['chart_sales'], {'group': 'reference', 'metric': 'reference_sales_usd', 'value_usd': 11e6})
+        self.assertEqual(rows['2024-01']['evidence']['reference_sales_usd']['source_url'], 'u2')   # đã công bố trước ước tính
+        self.assertEqual(rows['2024-01']['evidence']['reference_sales_usd']['alternates'][0]['source_url'], 'u1')
+        self.assertEqual(rows['2025-01']['chart_sales']['group'], 'sales')
+        self.assertEqual(rows['2025-02']['chart_sales']['group'], 'consolidated_revenue')
+        self.assertIsNone(rows['2025-01']['yoy_pct']['sales_usd'])   # kỳ gốc chỉ có số tham khảo
+        c = d['coverage']['chart_sales']['all']
+        self.assertEqual((c['sales'], c['consolidated_revenue'], c['reference'], c['with_bar']), (1, 1, 1, 3))
+
+    def test_cross_label_check(self):
+        v = [self.obs('2025-08', 'bulletin_consolidated_revenue_usd', 40.16e6, 'a'),
+             self.obs('2026-08', 'sales_usd', 32.10e6, 'b', disclosed_yoy_pct=-13.0)]
+        d = F.build(v, last='2026-08', vn=({}, {}))
+        x = d['coverage']['cross_label_checks']
+        self.assertEqual(len(x), 1)
+        self.assertEqual((x[0]['period'], x[0]['base_metric'], x[0]['implied_yoy_pct']), ('2026-08', 'bulletin_consolidated_revenue_usd', -20.07))
+        self.assertIsNone({r['period']: r for r in d['rows']}['2026-08']['yoy_pct']['sales_usd'])
+
+    def test_repo_targets(self):
+        """Mốc nghiệm thu đếm từ dataset: 01/2024–nay 32/35 tháng có cột."""
+        d = F.build(json.loads((ROOT / 'data/fmc/verified.json').read_text(encoding='utf-8')))
+        c = d['coverage']['chart_sales']
+        self.assertGreaterEqual(c['since_2024']['with_bar'], 32)
+        self.assertEqual(c['all']['sales'], d['coverage']['metrics']['sales_usd']['present'])
 
 
 if __name__ == '__main__':

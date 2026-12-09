@@ -1,5 +1,6 @@
 /* Tôm › Bức tranh ngành › Sản lượng doanh nghiệp (08/12/2026): bản tin hoạt động tháng của FMC (Sao Ta) từ window.FMC_MONTHLY
-   (data/fmc-monthly.js, nạp từ gói bàn giao người dùng cung cấp; mỗi số có URL, ngày công bố, câu trích). app/seafood-frame.js gọi FMCMonthlyDashboard.mount(). */
+   (data/fmc-monthly.js do scripts/update_fmc_monthly.py dựng; mỗi số có URL, ngày công bố, câu trích). app/seafood-frame.js gọi FMCMonthlyDashboard.mount().
+   Chart doanh số: mỗi tháng một cột theo ưu tiên doanh số tiêu thụ hợp nhất › doanh thu hợp nhất theo bản tin › doanh số tham khảo (row.chart_sales). */
 (() => {
   'use strict';
   const {rows, coverage} = window.FMC_MONTHLY || {};
@@ -10,7 +11,14 @@
   const pct = value => value == null ? '—' : `${value > 0 ? '+' : ''}${fmt(value)}%`;
   const millions = value => value == null ? null : value / 1e6;
   const date = value => value?.split('-').reverse().join('/');
-  const palette = ['#2938a8', '#118075', '#bd7618', '#ba4867', '#69768c'];
+  const palette = ['#2938a8', '#118075', '#bd7618', '#ba4867', '#69768c', '#9aa3b2'];
+  const GROUPS = {
+    sales: {label: 'Doanh số tiêu thụ hợp nhất', metric: 'sales_usd', color: 0},
+    consolidated_revenue: {label: 'Doanh thu hợp nhất theo bản tin', metric: 'bulletin_consolidated_revenue_usd', color: 2},
+    reference: {label: 'Doanh số tham khảo · chưa rõ phạm vi', metric: 'reference_sales_usd', color: 5},
+  };
+  const SCOPE = {consolidated: 'Hợp nhất', unclear: 'Chưa rõ phạm vi', parent: 'Công ty mẹ'};
+  const STATUS = {reported: 'Đã công bố', preliminary: 'Sơ bộ', estimate: 'Ước tính', derived: 'Suy ra từ hai kỳ lũy kế'};
   const labels = [
     'Doanh số tiêu thụ', 'Tôm sản xuất', 'Tôm tiêu thụ', 'Nông sản sản xuất', 'Nông sản tiêu thụ',
     'Doanh số riêng mảng tôm', 'Doanh số riêng mảng nông sản', 'Tôm tự nuôi thu hoạch',
@@ -53,8 +61,21 @@
     return bar;
   }
 
-  function plot(label, value, color, type = 'line', axis = 'y') {
-    return {label, value, color: palette[color], type, axis};
+  function plot(label, value, color, type = 'line', axis = 'y', extra = {}) {
+    return {label, value, color: palette[color], type, axis, extra};
+  }
+
+  // Tooltip của cột doanh số: nhãn gốc, phạm vi, trạng thái, nguồn, ngày công bố, YoY FMC công bố
+  function salesDetail(row) {
+    const c = row?.chart_sales;
+    const e = c && row.evidence[c.metric];
+    if (!e) return [];
+    const lines = [`Nhãn: ${e.label_text || GROUPS[c.group].label}`, `Phạm vi: ${SCOPE[e.scope] || (c.group === 'reference' ? SCOPE.unclear : SCOPE.consolidated)}`,
+      `Trạng thái: ${STATUS[e.status] || e.status}`];
+    lines.push(`Nguồn: ${e.outlet || 'FMC · bản tin tháng'}${e.publication_date ? ` · CB ${date(e.publication_date)}` : ''}`);
+    if (e.disclosed_yoy_pct != null) lines.push(`YoY FMC công bố: ${e.disclosed_yoy_qualifier ? e.disclosed_yoy_qualifier + ' ' : ''}${pct(e.disclosed_yoy_pct)}`);
+    if (e.alternates?.length) lines.push(`Nguồn khác: ${e.alternates.map(a => `${fmt(millions(a.value), 2)} (${a.outlet || 'không rõ'})`).join('; ')}`);
+    return lines;
   }
 
   function mount() {
@@ -117,6 +138,7 @@
       if (opts.note) {
         const details = el('details', 'note-icon');
         details.append(el('summary', '', 'ⓘ Lưu ý dữ liệu'), el('div', '', opts.note));
+        if (opts.noteExtra) details.append(opts.noteExtra);
         article.append(details);
       }
       parent.append(article);
@@ -127,6 +149,7 @@
         const metric = opts.metric || 'sales_usd';
         const last = selected.findLast(r => r.evidence[metric]);
         const evidence = last?.evidence[metric];
+        opts.onDraw?.(selected);
         source.replaceChildren(evidence ? sourceLink(evidence.source_url, 'FMC · Bản tin') : 'FMC · Bản tin');
         if (evidence) source.append(` · Kỳ ${date(last.period)} · CB ${date(evidence.publication_date)}`);
         const industry = selected.findLast(r => r.relative_growth_pp != null && r.industry_source_url);
@@ -160,12 +183,13 @@
             backgroundColor: spec.type === 'bar' ? spec.color + 'b3' : spec.color,
             borderColor: spec.color, borderWidth: spec.type === 'bar' ? 0 : 2,
             pointRadius: ticks.length > 45 ? 1 : 2, spanGaps: false,
-            unit: spec.axis === 'y1' ? opts.right : axis,
+            unit: spec.axis === 'y1' ? opts.right : axis, ...spec.extra,
           }))},
           options: {animation: false, responsive: true, maintainAspectRatio: false,
             interaction: {mode: 'index', intersect: false},
             plugins: {legend: {position: 'bottom', labels: {usePointStyle: true, boxWidth: 8}},
-              tooltip: {callbacks: {label: ctx => `${ctx.dataset.label}: ${fmt(ctx.parsed.y, 2)} ${ctx.dataset.unit}`}}},
+              tooltip: {callbacks: {label: ctx => `${ctx.dataset.label}: ${fmt(ctx.parsed.y, 2)} ${ctx.dataset.unit}`,
+                ...(opts.detail ? {afterLabel: ctx => ctx.dataset.type === 'bar' ? opts.detail(points[ctx.dataIndex]) : []} : {})}}},
             scales: {x: {ticks: {maxTicksLimit: 12, maxRotation: 0}, grid: {display: false}},
               y: {beginAtZero: opts.zero ?? false, title: {display: true, text: axis}},
               ...(opts.right ? {y1: {position: 'right', grid: {drawOnChartArea: false},
@@ -176,11 +200,31 @@
     }
 
     const sales = section('Doanh số và sức cầu');
-    const salesNote = 'Bản tin ghi “doanh thu hợp nhất” có cột riêng trong CSV. Tăng trưởng tính từ hai kỳ có cùng định nghĩa. Các điểm YoY chênh quá 3 điểm % so với bản tin được đưa vào danh sách đối chiếu.';
-    card(sales, 'sales', 'Doanh số tiêu thụ theo tháng', 'triệu USD', [
-      plot('Doanh số tiêu thụ', r => millions(r.sales_usd), 0, 'bar'),
-      plot('YoY tính từ số tháng', r => r.yoy_pct.sales_usd, 1, 'line', 'y1'),
-    ], {right: '% YoY', zero: true, note: salesNote});
+    const salesNote = 'Tăng trưởng, lũy kế và rolling chỉ dùng doanh số tiêu thụ hợp nhất có cùng định nghĩa ở cả hai kỳ. Các điểm YoY chênh quá 3 điểm % so với bản tin được đưa vào danh sách đối chiếu.';
+    const shown = coverage.chart_sales?.all;
+    const mixNote = 'Mỗi tháng một cột theo thứ tự: doanh số tiêu thụ hợp nhất, doanh thu hợp nhất ghi đúng nhãn bản tin FMC, doanh số tham khảo chưa rõ phạm vi (bản tin không ghi hợp nhất, báo dẫn số FMC công bố, sơ bộ hoặc ước tính). '
+      + 'Ba nhóm khác định nghĩa nên đường YoY tự tính dừng ở tháng thiếu hoặc khác nhãn; YoY FMC công bố xem trong tooltip. '
+      + (shown ? `Độ phủ: ${shown.with_bar}/${shown.months} tháng có cột (${shown.sales} doanh số hợp nhất, ${shown.consolidated_revenue} doanh thu hợp nhất, ${shown.reference} tham khảo). ` : '')
+      + 'Tháng trống là chưa tìm được số riêng tháng.';
+    const bar = (group) => plot(GROUPS[group].label, r => r.chart_sales?.group === group ? millions(r.chart_sales.value_usd) : null,
+      GROUPS[group].color, 'bar', 'y', {grouped: false});
+    const refList = el('div', 'fmc-refs');
+    card(sales, 'sales', 'Doanh số và doanh thu công bố theo tháng', 'triệu USD', [
+      bar('sales'), bar('consolidated_revenue'), bar('reference'),
+      plot('YoY tự tính (doanh số hợp nhất)', r => r.yoy_pct.sales_usd, 1, 'line', 'y1'),
+    ], {right: '% YoY', zero: true, note: mixNote, noteExtra: refList, detail: salesDetail, onDraw: selected => {
+      const items = selected.filter(r => r.chart_sales && r.chart_sales.group !== 'sales');
+      refList.hidden = !items.length;
+      const list = el('ul', '');
+      for (const r of items.slice().reverse()) {
+        const e = r.evidence[r.chart_sales.metric];
+        const li = el('li', '', `${date(r.period)} · ${fmt(millions(r.chart_sales.value_usd), 2)} triệu USD · ${GROUPS[r.chart_sales.group].label} · ${STATUS[e.status] || e.status} · `);
+        li.append(sourceLink(e.source_url, e.outlet || 'Bản tin FMC'));
+        if (e.publication_date) li.append(` · CB ${date(e.publication_date)}`);
+        list.append(li);
+      }
+      refList.replaceChildren(el('b', '', `Nguồn các cột cam và xám trong khoảng đang xem (${items.length} tháng)`), list);
+    }});
     const windows = [3, 12].filter(n => rows.some(r => r.sales_rolling_usd[n] != null));
     const rollingTitle = windows.length === 2 ? 'Doanh số 3 và 12 tháng gần nhất' : 'Doanh số 3 tháng gần nhất';
     card(sales, 'rolling', rollingTitle, 'triệu USD',
@@ -240,9 +284,18 @@
       const missing = stats.missing.length === coverage.target ? 'Toàn bộ kỳ mục tiêu' : stats.missing.join(', ');
       for (const value of [labels[i], `${stats.present}/${coverage.target}`, stats.first, stats.last, missing]) row.append(el('td', '', value || '—'));
     });
+    if (coverage.reference?.present) {
+      const stats = coverage.reference, row = body.insertRow();
+      for (const value of ['Doanh số tham khảo · chưa rõ phạm vi (không tính tăng trưởng)', `${stats.present}/${coverage.target}`, stats.first, stats.last, stats.missing.join(', ')])
+        row.append(el('td', '', value || '—'));
+    }
     const wrap = el('div', 'tablewrap');
     wrap.append(table);
-    details.append(el('summary', '', `Độ phủ · ${coverage.any_p0}/${coverage.target} tháng có chỉ tiêu chính`), wrap);
+    const reviewNote = coverage.cross_label_checks?.filter(x => Math.abs(x.gap_pp) > 3)
+      .map(x => `${date(x.period)}: FMC công bố ${pct(x.disclosed_yoy_pct)}, so với ${date(x.base_period)} (khác nhãn) ra ${pct(x.implied_yoy_pct)}`);
+    details.append(el('summary', '', `Độ phủ · ${coverage.any_p0}/${coverage.target} tháng có chỉ tiêu chính hợp nhất`
+      + (shown ? ` · ${shown.with_bar}/${shown.months} tháng có cột doanh số` : '')), wrap);
+    if (reviewNote?.length) details.append(el('p', 'chart-sub', 'Chờ đối chiếu định nghĩa (chưa tính YoY): ' + reviewNote.join('; ') + '.'));
     root.append(details);
     const observer = new ResizeObserver(entries => {
       if (entries[0].contentRect.width <= 0) return;

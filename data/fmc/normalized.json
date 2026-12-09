@@ -53,6 +53,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -108,6 +110,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -163,6 +167,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -218,7 +224,37 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 11200000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 11200000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://tapchicongthuong.vn/hau-covid-19--doanh-nghiep-thuy-san-phuc-hoi-nho-thi-truong-chau-au-72006.htm",
+     "publication_date": "2020-05-26",
+     "status": "reported",
+     "quote": "Doanh số chung là 11,2 triệu USD, tăng 15% so với tháng 4/2019",
+     "disclosed_yoy_pct": 15,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh số chung",
+     "outlet": "Tạp chí Công Thương",
+     "value_text": "11,2 triệu USD",
+     "notes": "Bài nói về FMC/Sao Ta (\"thị trường chủ lực của FMC\"). Không ghi hợp nhất/công ty mẹ hay sơ bộ.",
+     "attributed_to_fmc": true,
+     "alternates": [
+      {
+       "value": 11200000.0,
+       "status": "reported",
+       "outlet": "Vietfish Magazine (VASEP, English)",
+       "source_url": "https://vietfishmagazine.com/?p=2447",
+       "publication_date": null
+      }
+     ]
+    }
+   }
   },
   {
    "period": "2020-05",
@@ -273,7 +309,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 15300000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 15300000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/fimex-s-may-production-sales-value-soar-from-april-16332.html",
+     "publication_date": "2020-12-06",
+     "status": "reported",
+     "quote": "The revenue of the company in May reached US$15.3 million, much higher than that of April 2020 but equalling to 96% compared to the same period of the previous year.",
+     "disclosed_yoy_pct": -4,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Revenue",
+     "outlet": "VASEP (seafood.vasep.com.vn, English)",
+     "value_text": "US$15.3 million",
+     "notes": "Bài tiếng Anh về Fimex (Sao Ta). Ngày trên trang hiển thị '09:27 06/12/2020' (dd/mm theo định dạng site → 06/12/2020; có thể là ngày di chuyển dữ liệu, bài gốc nhiều khả năng đăng tháng 6/2020). 'equalling to 96%' → -4%. Câu được ghép từ hai trích đoạn liền nhau do công cụ đọc trang giới hạn độ dài trích.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2020-06",
@@ -328,6 +385,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -383,7 +442,35 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 20300000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 20300000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://vietnambiz.vn/sao-ta-gop-180-ti-dong-lap-cong-ty-con-cung-nganh-nhung-khong-canh-tranh-truc-tiep-20200821120819764.htm",
+     "publication_date": "2020-08-21",
+     "status": "reported",
+     "quote": "trong tháng 7, sản lượng tôm chế biến của doanh nghiệp là 2.268 tấn và doanh số đạt 20,3 triệu USD, đây là tháng xuất khẩu tôm đạt doanh số cao nhất lịch sử.",
+     "scope": "unclear",
+     "label_text": "Doanh số",
+     "outlet": "VietnamBiz (dẫn Doanh Nghiệp & Kinh Doanh)",
+     "value_text": "20,3 triệu USD",
+     "notes": "Câu không ghi năm nhưng bài đăng 21/08/2020 về Sao Ta (FMC). Không ghi hợp nhất/sơ bộ/ước. Cùng bài: 'Lũy kế 6 tháng, Sao Ta có doanh số tiêu thụ 68,4 triệu USD' (6T/2020).",
+     "attributed_to_fmc": true,
+     "alternates": [
+      {
+       "value": 20300000.0,
+       "status": "reported",
+       "outlet": "VietnamBiz (dẫn Doanh Nghiệp & Kinh Doanh)",
+       "source_url": "https://vietnambiz.vn/sao-ta-muon-xay-nha-may-moi-tren-200-ti-dong-sau-thong-tin-doanh-so-thang-8-dat-ki-luc-20201003095312086.htm",
+       "publication_date": "2020-10-03"
+      }
+     ]
+    }
+   }
   },
   {
    "period": "2020-08",
@@ -438,7 +525,26 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 23600000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 23600000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://nhadautu.vn/thuc-pham-sao-ta-bao-doanh-thu-ky-luc-d42279.html",
+     "publication_date": "2020-09-04",
+     "status": "reported",
+     "quote": "Cụ thể chế biến tôm 2.468 tấn, tiêu thụ 2.195 tấn, doanh số chung 23,6 triệu USD.",
+     "scope": "unclear",
+     "label_text": "doanh số chung",
+     "outlet": "Nhà Đầu Tư (nhadautu.vn)",
+     "value_text": "23,6 triệu USD",
+     "notes": "Bài viết: FMC 'vừa công bố kết quả kinh doanh 8 tháng 2020'; gọi là 'doanh số kỷ lục mới'. Không ghi hợp nhất/sơ bộ/ước tính. Không có % YoY cho tháng 8; lũy kế 8T2020 120,6 triệu USD, +12,5% YoY.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2020-09",
@@ -493,6 +599,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -548,6 +656,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -603,6 +713,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -658,6 +770,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -713,6 +827,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -768,7 +884,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 11100000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 11100000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://vietstock.vn/2021/03/doanh-so-tieu-thu-cua-fmc-uoc-dat-255-ty-dong-trong-thang-2-tang-10-737-831533.htm",
+     "publication_date": "2021-03-04",
+     "status": "estimate",
+     "quote": "doanh số tiêu thụ đạt 11.1 triệu USD, tương đương 255 tỷ đồng (tạm tính 1 USD = 23,000 đồng).",
+     "disclosed_yoy_pct": 10,
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated",
+     "label_text": "Doanh số tiêu thụ",
+     "outlet": "Vietstock",
+     "value_text": "11.1 triệu USD, tương đương 255 tỷ đồng",
+     "notes": "Tiêu đề: 'Doanh số tiêu thụ của FMC ước đạt 255 tỷ đồng trong tháng 2, tăng 10%' ('ước' ở tiêu đề → estimate; tăng 10% lấy từ tiêu đề). Thân bài: số liệu 'đã tính chung cho cả Công ty thành viên Khang An Foods (FMC sở hữu 77.09% vốn)' — không dùng chữ 'hợp nhất' nhưng gộp công ty con, nên ghi consolidated. Tháng chỉ 19 ngày làm việc do Tết. Lưu ý mâu thuẫn: TNCK (04/03/2022) ghi tháng 2/2022 đạt 11,3 triệu USD 'tăng 19% so cùng kỳ', không khớp với 11,1 triệu USD tháng 2/2021 (chỉ ~+2%).",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2021-03",
@@ -823,6 +960,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -878,6 +1017,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -933,6 +1074,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -988,6 +1131,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -1043,7 +1188,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 22100000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 22100000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://cafef.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-7-tang-9-len-muc-518-ty-dong-20210806091752043.chn",
+     "publication_date": "2021-08-07",
+     "status": "reported",
+     "quote": "doanh số tiêu thụ chung đạt 22,1 triệu USD (tươn đương 518 tỷ đồng), tăng 9% so với cùng kỳ năm ngoái.",
+     "disclosed_yoy_pct": 9,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh số tiêu thụ chung tháng 7/2021",
+     "outlet": "CafeF",
+     "value_text": "22,1 triệu USD (tương đương 518 tỷ đồng)",
+     "notes": "Bài dẫn công bố kết quả tháng 7 của FMC. Không ghi hợp nhất/công ty mẹ (thời kỳ này số liệu tháng gồm cả Khang An theo các bài khác). Lỗi chính tả 'tươn' có trong bản gốc. Đối chiếu: 6T/2021 99,1 + T7 22,1 + T8 11,1 = 132,3, khớp với lũy kế 8T 'gần 132 triệu USD'.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2021-08",
@@ -1098,7 +1264,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 11100000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 11100000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://cafef.vn/thuc-pham-sao-ta-fmc-tieu-thu-tom-trong-thang-8-2021-giam-manh-56-mot-so-nha-may-phai-dong-cua-vi-covid-19-20210903100421677.chn",
+     "publication_date": "2021-09-03",
+     "status": "reported",
+     "quote": "Lượng tiêu thụ cũng giảm mạnh 56% xuống còn 11,1 triệu USD, tương đương 259 tỷ đồng.",
+     "disclosed_yoy_pct": -56,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Tiêu thụ tôm / lượng tiêu thụ tháng 8/2021",
+     "outlet": "CafeF",
+     "value_text": "11,1 triệu USD (tương đương 259 tỷ đồng)",
+     "notes": "Cùng số trên Doanh nghiệp Hội nhập (03/09/2021, https://doanhnghiephoinhap.vn/muc-tieu-thu-tom-thang-8-cua-thuc-pham-sao-ta-giam-56-56653.html): 'tiêu thụ tôm đạt 11,1 triệu USD, giảm 56%'. Nhãn là 'tiêu thụ tôm', có thể chỉ mảng tôm (không gồm nông sản) – khác nhãn 'doanh số tiêu thụ chung' các tháng khác. Tháng bị ảnh hưởng giãn cách COVID-19. Bài nói FMC 'vừa công bố tình hình kinh doanh tháng 8/2021'.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2021-09",
@@ -1153,7 +1340,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 21700000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 21700000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://baodauthau.vn/fmc-doanh-thu-tieu-thu-thang-9-tang-212-post113992.html",
+     "publication_date": "2021-10-04",
+     "status": "reported",
+     "quote": "trong tháng 9/2021 với doanh thu tiêu thụ đạt 21,7 triệu USD, tăng 21,2% so với cùng kỳ 2020.",
+     "disclosed_yoy_pct": 21.2,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh thu tiêu thụ",
+     "outlet": "Báo Đấu thầu",
+     "value_text": "21,7 triệu USD",
+     "notes": "Trích đoạn câu (công cụ đọc trang chỉ trả phần câu). Không ghi hợp nhất/sơ bộ/ước. Cùng bài: 'Lũy kế 9 tháng đầu năm 2021, doanh thu tiêu thụ của FMC đạt 154,6 triệu USD, tăng 11,9% so cùng kỳ' (77,3% kế hoạch năm).",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2021-10",
@@ -1208,12 +1416,19 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 23900000.0
+   },
    "evidence": {
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/260-tin-vắn-tóm-tắt-hoạt-động-tháng-10-2021-đã-hợp-nhất.html",
      "publication_date": "2021-11-01",
      "status": "reported",
-     "quote": "- Điểm khá khả quan là việc tiêu thụ nông sản tăng hơn gấp đôi cùng kỳ năm trước (cụ thể là 157 tấn so với năm rồi 64 tấn)."
+     "quote": "- Điểm khá khả quan là việc tiêu thụ nông sản tăng hơn gấp đôi cùng kỳ năm trước (cụ thể là 157 tấn so với năm rồi 64 tấn).",
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/260-tin-vắn-tóm-tắt-hoạt-động-tháng-10-2021-đã-hợp-nhất.html",
@@ -1221,7 +1436,8 @@
      "status": "reported",
      "quote": "- Doanh số tiêu thụ chung: 23,9 triệu USD, bằng 105% so cùng kỳ năm 2020.",
      "disclosed_yoy_pct": 5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/260-tin-vắn-tóm-tắt-hoạt-động-tháng-10-2021-đã-hợp-nhất.html",
@@ -1229,7 +1445,8 @@
      "status": "reported",
      "quote": "- Sản xuất tôm thành phẩm: 2.507 tấn, bằng 118% so cùng kỳ năm 2020.",
      "disclosed_yoy_pct": 18.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -1286,6 +1503,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 20300000.0
+   },
    "evidence": {
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/269-tin-vắn-sơ-kết-hoạt-động-tháng-11-2021-đã-hợp-nhất.html",
@@ -1293,7 +1516,8 @@
      "status": "reported",
      "quote": "Trong tháng FMC đã chế biến được 2.360 tấn tôm đông lạnh thành phẩm, bằng 122% so cùng kỳ năm trước. Sản lượng tôm tiêu thụ 1.697 tấn, bằng 107% so cùng kỳ năm trước. Chỉ có nông sản chỉ đạt mức tiêu thụ 106 tấn, bằng 68% so cùng kỳ năm rồi. Doanh số chung đạt 20,3 triệu USD, tăng 14% so cùng kỳ năm rồi.",
      "disclosed_yoy_pct": -32.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/269-tin-vắn-sơ-kết-hoạt-động-tháng-11-2021-đã-hợp-nhất.html",
@@ -1301,7 +1525,8 @@
      "status": "reported",
      "quote": "Trong tháng FMC đã chế biến được 2.360 tấn tôm đông lạnh thành phẩm, bằng 122% so cùng kỳ năm trước. Sản lượng tôm tiêu thụ 1.697 tấn, bằng 107% so cùng kỳ năm trước. Chỉ có nông sản chỉ đạt mức tiêu thụ 106 tấn, bằng 68% so cùng kỳ năm rồi. Doanh số chung đạt 20,3 triệu USD, tăng 14% so cùng kỳ năm rồi.",
      "disclosed_yoy_pct": 14.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/269-tin-vắn-sơ-kết-hoạt-động-tháng-11-2021-đã-hợp-nhất.html",
@@ -1309,7 +1534,8 @@
      "status": "reported",
      "quote": "Trong tháng FMC đã chế biến được 2.360 tấn tôm đông lạnh thành phẩm, bằng 122% so cùng kỳ năm trước. Sản lượng tôm tiêu thụ 1.697 tấn, bằng 107% so cùng kỳ năm trước. Chỉ có nông sản chỉ đạt mức tiêu thụ 106 tấn, bằng 68% so cùng kỳ năm rồi. Doanh số chung đạt 20,3 triệu USD, tăng 14% so cùng kỳ năm rồi.",
      "disclosed_yoy_pct": 22.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/269-tin-vắn-sơ-kết-hoạt-động-tháng-11-2021-đã-hợp-nhất.html",
@@ -1317,7 +1543,8 @@
      "status": "reported",
      "quote": "Trong tháng FMC đã chế biến được 2.360 tấn tôm đông lạnh thành phẩm, bằng 122% so cùng kỳ năm trước. Sản lượng tôm tiêu thụ 1.697 tấn, bằng 107% so cùng kỳ năm trước. Chỉ có nông sản chỉ đạt mức tiêu thụ 106 tấn, bằng 68% so cùng kỳ năm rồi. Doanh số chung đạt 20,3 triệu USD, tăng 14% so cùng kỳ năm rồi.",
      "disclosed_yoy_pct": 7.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -1374,6 +1601,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -1429,7 +1658,37 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 28900000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 28900000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://baodautu.vn/sao-ta-vinh-hoan-tang-truong-lac-quan-nganh-thuy-san-sang-cua-nam-2022-d161347.html",
+     "publication_date": "2022-02-27",
+     "status": "reported",
+     "quote": "doanh số tiêu thụ Công ty trong tháng đạt 28,9 triệu USD, tương đương 659 tỷ đồng",
+     "disclosed_yoy_pct": 90,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh số tiêu thụ",
+     "outlet": "Báo Đầu tư (baodautu.vn)",
+     "value_text": "28,9 triệu USD, tương đương 659 tỷ đồng",
+     "notes": "Bài ghi 'báo cáo kết quả kinh doanh tháng 1/2021' nhưng tiêu đề/ngữ cảnh (lô hàng cuối 2021 chỉnh sang tiêu thụ 2022; VHC tháng 1/2022) cho thấy là tháng 1/2022 — lỗi đánh máy năm trong nguồn. Tăng 90% so cùng kỳ (theo bài). Doanh số bao gồm Khang An (đơn vị thành viên). Không ghi hợp nhất/sơ bộ.",
+     "attributed_to_fmc": true,
+     "alternates": [
+      {
+       "value": 29000000.0,
+       "status": "reported",
+       "outlet": "VASEP (vasep.com.vn)",
+       "source_url": "https://vasep.com.vn/san-pham-xuat-khau/hai-san-khac/doanh-nghiep/hai-ong-lon-nganh-thuy-san-thang-dam-24347.html",
+       "publication_date": "2022-04-20"
+      }
+     ]
+    }
+   }
   },
   {
    "period": "2022-02",
@@ -1484,7 +1743,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 11300000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 11300000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://www.tinnhanhchungkhoan.vn/sao-ta-fmc-ghi-nhan-doanh-so-tieu-thu-thang-2-dat-113-trieu-usd-tang-19-post292221.html",
+     "publication_date": "2022-03-04",
+     "status": "reported",
+     "quote": "Cụ thể, Sao Ta ghi nhận doanh số tiêu thụ tháng 2 đạt 11,3 triệu USD, tăng 19% so cùng kỳ.",
+     "disclosed_yoy_pct": 19,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh số tiêu thụ",
+     "outlet": "Tin nhanh Chứng khoán",
+     "value_text": "11,3 triệu USD",
+     "notes": "Bài nói FMC 'đã công bố kết quả kinh doanh tháng 2/2022'. Không ghi hợp nhất/sơ bộ/ước. Cùng bài nhắc tháng 1: 'doanh số tiêu thụ của Sao Ta đạt 28,9 triệu USD, tương đương 659 tỷ đồng'. Mức +19% không khớp với 11,1 triệu USD tháng 2/2021 (Vietstock) — ghi nhận mâu thuẫn, không tự điều chỉnh. Tham chiếu: TNCK 03/03/2023 ghi tháng 2/2023 13,4 triệu USD tăng 18,6%, nhất quán với 11,3.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2022-03",
@@ -1539,7 +1819,26 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 18500000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 18500000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://vietfishmagazine.com/?p=4783",
+     "publication_date": null,
+     "status": "reported",
+     "quote": "has just announced its revenue in March of USD 18.5 million",
+     "scope": "unclear",
+     "label_text": "Revenue",
+     "outlet": "Vietfish Magazine (VASEP, English)",
+     "value_text": "USD 18.5 million",
+     "notes": "Trích đoạn (câu đầy đủ dài hơn). Trang không hiển thị ngày đăng; năm 2022 suy từ ngữ cảnh: cùng bài 'accumulated revenue of the first three months reached USD 58.7 million' (khớp quý 1/2022 VASEP) và mục tiêu 2022 'USD 230 million'. Tiêu đề bài: 'Revenues of some aquatic companies increase by nearly 40% in quarter I'. Không ghi hợp nhất/sơ bộ.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2022-04",
@@ -1594,6 +1893,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -1649,7 +1950,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 22200000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 22200000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://baodauthau.vn/thuc-pham-sao-ta-uoc-doanh-thu-5-thang-tang-truong-31-post124546.html",
+     "publication_date": "2022-06-03",
+     "status": "estimate",
+     "quote": "Doanh số tiêu thụ chung ghi nhận 22,2 triệu USD, khoảng 510 tỷ đồng, tăng trưởng 35%.",
+     "disclosed_yoy_pct": 35,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh số tiêu thụ chung",
+     "outlet": "Báo Đấu thầu",
+     "value_text": "22,2 triệu USD, khoảng 510 tỷ đồng",
+     "notes": "Câu không nêu tháng nhưng đoạn trước nói về tháng 5; tiêu đề 'Thực phẩm Sao Ta ước doanh thu 5 tháng tăng trưởng 31%' (chữ 'ước' chỉ có ở tiêu đề → status estimate; thân bài dùng 'ghi nhận'). Cùng bài: 'Lũy kế 5 tháng, doanh số tiêu thụ chung đạt gần 100 triệu USD, xấp xỉ 2.295 tỷ đồng, tăng 31%'. Bài ghi 'Thực phẩm Sao Ta', không nêu mã FMC.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2022-06",
@@ -1704,6 +2026,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -1759,6 +2083,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -1814,7 +2140,26 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 21900000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 21900000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://trungtamwto.vn/chuyen-de/21532-xuat-khau-tang-cao-doanh-nghiep-lap-dinh-doanh-thu",
+     "publication_date": "2022-09-09",
+     "status": "reported",
+     "quote": "trong tháng 8, doanh số tiêu thụ của công ty đạt 21,9 triệu USD",
+     "scope": "unclear",
+     "label_text": "Doanh số tiêu thụ",
+     "outlet": "Trung tâm WTO (VCCI), dẫn Tạp chí Hải quan Online",
+     "value_text": "21,9 triệu USD",
+     "notes": "Công ty = Công ty CP Thực phẩm Sao Ta ('Theo thông tin từ' công ty). Bài nói gần gấp đôi tháng 8/2021 (không có % cụ thể). Lũy kế: 'Tính chung doanh số tiêu thụ trong 8 tháng năm 2022 đạt 161,9 triệu USD' (tăng gần 22%, 70,4% kế hoạch). Không ghi hợp nhất/sơ bộ.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2022-09",
@@ -1869,7 +2214,26 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 20100000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 20100000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-tieu-thu-9-thang-dat-1817-trieu-usd-tang-175-post307015.html",
+     "publication_date": "2022-10-03",
+     "status": "reported",
+     "quote": "Riêng tháng 9, doanh số đạt 20,1 triệu USD, Công ty đánh giá là không bằng tháng 8 và cùng kỳ năm ngoái.",
+     "scope": "unclear",
+     "label_text": "Doanh số tháng 9/2022",
+     "outlet": "Tin nhanh Chứng khoán",
+     "value_text": "20,1 triệu USD",
+     "notes": "Cùng bài: 'doanh số tiêu thụ chung đạt 181,7 triệu USD, tăng 17,5% so cùng kỳ' (9T/2022). Người Quan Sát (https://nguoiquansat.vn/sao-ta-fimex-fmc-doanh-thu-thang-9-2022-boc-hoi-10-66720.html) cũng nêu tháng 9/2022 khoảng 20,1 triệu USD (~476 tỷ đồng), giảm 10% so với tháng 8 (giảm so với tháng trước, không phải so với cùng kỳ).",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2022-10",
@@ -1924,6 +2288,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -1979,6 +2345,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -2034,6 +2402,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -2089,7 +2459,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 15200000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 15200000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-thang-12023-doanh-so-giam-474-ve-con-152-trieu-usd-post314781.html",
+     "publication_date": "2023-02-08",
+     "status": "estimate",
+     "quote": "Cụ thể, trong tháng 1/2023, Công ty ước tính doanh số 15,2 triệu USD, giảm 47,4% so với cùng kỳ.",
+     "disclosed_yoy_pct": -47.4,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "doanh số",
+     "outlet": "Tin nhanh Chứng khoán (tinnhanhchungkhoan.vn)",
+     "value_text": "15,2 triệu USD",
+     "notes": "Bài nói FMC 'công bố ước tính tình hình kinh doanh trong tháng 1/2023'. Báo dùng chữ 'ước tính', không phải 'sơ bộ' như kỳ vọng. Sản lượng tiêu thụ tôm 1.111 tấn, -53% YoY.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2023-02",
@@ -2144,7 +2535,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 13400000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 13400000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://mekongasean.vn/doanh-thu-thang-2-cua-sao-ta-khoi-sac-tro-lai-3148.html",
+     "publication_date": "2023-03-02",
+     "status": "reported",
+     "quote": "Doanh số chung trong tháng 2 của Sao Ta đạt 13,4 triệu USD, tăng 18,5% so với cùng kỳ năm 2022.",
+     "disclosed_yoy_pct": 18.5,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "doanh số chung",
+     "outlet": "Mekong ASEAN (mekongasean.vn)",
+     "value_text": "13,4 triệu USD",
+     "notes": "Nguồn: 'Theo báo cáo hoạt động tháng 2/2023 của CTCP Thực phẩm Sao Ta (HoSE: FMC)'. Sapo ghi 'tăng khoảng 18%'. Sao Ta giải thích chênh lệch do Tết Nguyên đán rơi vào tháng 2/2022.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2023-03",
@@ -2199,7 +2611,28 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 14600000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 14600000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://mekongasean.vn/kinh-doanh-cua-sao-ta-tiep-tuc-di-xuong-trong-thang-3-3930.html",
+     "publication_date": "2023-04-03",
+     "status": "reported",
+     "quote": "Trong tháng 3, Sao Ta thu về 14,6 triệu USD, giảm 21% so với cùng kỳ năm 2022.",
+     "disclosed_yoy_pct": -21.0,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "doanh thu (thu về)",
+     "outlet": "Mekong ASEAN (mekongasean.vn)",
+     "value_text": "14,6 triệu USD",
+     "notes": "Nguồn: 'Theo báo cáo kinh doanh tháng 3/2023 của Sao Ta công bố ngày 3/4'. Sapo: 'thu về hơn 14 triệu USD doanh thu, giảm 21%'.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2023-04",
@@ -2254,6 +2687,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -2309,6 +2744,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 10900000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
@@ -2316,7 +2757,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 123 tấn, bằng 39% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -61.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
@@ -2324,7 +2766,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 115 tấn, bằng 81% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -19.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
@@ -2332,7 +2775,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 10,9 triệu USD, bằng 56% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -44.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
@@ -2340,7 +2784,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.761 tấn, bằng 138% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 38.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
@@ -2348,7 +2793,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 948 tấn, bằng 61% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -39.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -2405,7 +2851,26 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 18600000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 18600000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://vietnambiz.vn/doanh-so-tieu-thu-thang-6-cua-sao-ta-cao-nhat-tu-dau-nam-20237371113703.htm",
+     "publication_date": "2023-07-03",
+     "status": "estimate",
+     "quote": "Doanh số tiêu thụ tháng 6 của Sao Ta ước đạt 443 tỷ đồng, xấp xỉ so với cùng kỳ năm trước. | Tính riêng tháng 6, doanh số tiêu thu đạt 18,6 triệu USD (443 tỷ đồng) xấp xỉ so với cùng kỳ",
+     "scope": "unclear",
+     "label_text": "doanh số tiêu thụ",
+     "outlet": "VietnamBiz (đăng lại từ Doanh Nghiệp & Kinh Doanh)",
+     "value_text": "18,6 triệu USD",
+     "notes": "Sapo dùng 'ước đạt' (443 tỷ đồng). YoY chỉ ghi 'xấp xỉ', không có %. Bài nói công ty 'vừa công bố kết quả kinh doanh 6 tháng đầu năm': 6T2023 khoảng 86,7 triệu USD (2.063 tỷ đồng), -20% YoY. Bài ghi 'tiêu thu' (sai chính tả của báo, giữ nguyên).",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2023-07",
@@ -2460,6 +2925,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 21300000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/351-fmc-tin-vắn-hoạt-động-tháng-7-2023-hợp-nhất.html",
@@ -2467,7 +2938,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 66 tấn, bằng 54% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -46.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/351-fmc-tin-vắn-hoạt-động-tháng-7-2023-hợp-nhất.html",
@@ -2475,13 +2947,15 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 187 tấn, bằng 89% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -11.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/351-fmc-tin-vắn-hoạt-động-tháng-7-2023-hợp-nhất.html",
      "publication_date": "2023-08-01",
      "status": "reported",
-     "quote": "+ Doanh số chung tháng 7 đạt 21,3 triệu USD, tương đương cùng kỳ năm trước, nhưng tăng 18% so tháng 6/2023, cho thấy xu thế đang phục hồi."
+     "quote": "+ Doanh số chung tháng 7 đạt 21,3 triệu USD, tương đương cùng kỳ năm trước, nhưng tăng 18% so tháng 6/2023, cho thấy xu thế đang phục hồi.",
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/351-fmc-tin-vắn-hoạt-động-tháng-7-2023-hợp-nhất.html",
@@ -2489,7 +2963,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.338 tấn, bằng 109% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 9.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/351-fmc-tin-vắn-hoạt-động-tháng-7-2023-hợp-nhất.html",
@@ -2497,7 +2972,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.953 tấn, bằng 119 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 19.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -2554,6 +3030,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 22400000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
@@ -2561,7 +3043,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 75 tấn, bằng 54% so cùng kỳ năm trước, nhưng tăng 14% so với tháng trước.",
      "disclosed_yoy_pct": -46.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
@@ -2569,13 +3052,15 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 85 tấn, bằng 33% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -67.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
      "publication_date": "2023-09-02",
      "status": "reported",
-     "quote": "+ Doanh số chung tháng 8 đạt 22,4 triệu USD, nhỉnh hơn một chút so cùng kỳ năm trước là 22,1 triệu USD."
+     "quote": "+ Doanh số chung tháng 8 đạt 22,4 triệu USD, nhỉnh hơn một chút so cùng kỳ năm trước là 22,1 triệu USD.",
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
@@ -2583,7 +3068,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 1.981 tấn, bằng 105% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/353-fmc-thông-tin-cơ-bản-hoạt-động-tháng-08-2023-đã-hợp-nhất.html",
@@ -2591,7 +3077,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.008 tấn, bằng 115% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 15.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -2648,6 +3135,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 20300000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
@@ -2655,7 +3148,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 85 tấn, bằng 74% so cùng kỳ năm trước, nhưng tăng 13% so với tháng trước.",
      "disclosed_yoy_pct": -26.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
@@ -2663,7 +3157,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 128 tấn, bằng 193% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 93.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
@@ -2671,7 +3166,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung tháng 9 đạt 20.3 triệu USD, bằng 125% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 25.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
@@ -2679,7 +3175,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.339 tấn, bằng 157% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 57.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
@@ -2687,7 +3184,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.799 tấn, bằng 139% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 39.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -2744,6 +3242,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 18450000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/359-fmc-thông-tin-cơ-bản-hoạt-động-tháng-10-2023-đã-hợp-nhất.html",
@@ -2751,7 +3255,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 133 tấn, bằng 135% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 35.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/359-fmc-thông-tin-cơ-bản-hoạt-động-tháng-10-2023-đã-hợp-nhất.html",
@@ -2759,7 +3264,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 137 tấn, bằng 67% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -33.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/359-fmc-thông-tin-cơ-bản-hoạt-động-tháng-10-2023-đã-hợp-nhất.html",
@@ -2767,7 +3273,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung tháng 10 đạt 18,45 triệu USD, bằng 95% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/359-fmc-thông-tin-cơ-bản-hoạt-động-tháng-10-2023-đã-hợp-nhất.html",
@@ -2775,7 +3282,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.569 tấn, bằng 144% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 44.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/359-fmc-thông-tin-cơ-bản-hoạt-động-tháng-10-2023-đã-hợp-nhất.html",
@@ -2783,7 +3291,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.659 tấn, bằng 111% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 11.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -2840,7 +3349,37 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 17400000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 17400000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://doanhnhan.baophapluat.vn/doanh-so-thang-112023-cua-thuc-pham-sao-ta-fmc-tang-25-so-voi-cung-ky-64567.html",
+     "publication_date": "2023-12-02",
+     "status": "reported",
+     "quote": "Xét tổng thể, FMC ghi nhận doanh số chung đạt 17,4 triệu USD trong tháng 11/2023, tăng 25% so với cùng kỳ.",
+     "disclosed_yoy_pct": 25,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "Doanh số chung",
+     "outlet": "Doanh nhân - Báo Pháp luật VN",
+     "value_text": "17,4 triệu USD",
+     "notes": "Nguồn thứ hai, cùng con số. Không ghi hợp nhất/sơ bộ/ước.",
+     "attributed_to_fmc": true,
+     "alternates": [
+      {
+       "value": 17400000.0,
+       "status": "reported",
+       "outlet": "Người Quan Sát",
+       "source_url": "https://nguoiquansat.vn/thuc-pham-sao-ta-fmc-doanh-so-thang-11-2023-tang-25-cung-ky-102352.html",
+       "publication_date": "2023-12-03"
+      }
+     ]
+    }
+   }
   },
   {
    "period": "2023-12",
@@ -2895,6 +3434,8 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": null,
    "evidence": {}
   },
   {
@@ -2950,6 +3491,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-mo-man-nam-2024-tang-71-30005.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 19200000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
@@ -2957,7 +3504,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 65 tấn, bằng 80 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -20.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
@@ -2965,7 +3513,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 189 tấn, bằng 116 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 16.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
@@ -2973,13 +3522,15 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 19,2 triệu USD, bằng 126 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 26.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
      "publication_date": "2024-02-02",
      "status": "reported",
-     "quote": "+ Sản xuất tôm thành phẩm 1.250 tấn, tăng hơn gấp đôi so cùng kỳ năm trước."
+     "quote": "+ Sản xuất tôm thành phẩm 1.250 tấn, tăng hơn gấp đôi so cùng kỳ năm trước.",
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
@@ -2987,7 +3538,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.614 tấn, bằng 145 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 45.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3044,6 +3596,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-2-thang-dau-nam-thi-truong-trung-quoc-va-my-the-hien-suc-hut-30183.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 11300000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/378-fmc-tin-vắn-hoạt-động-tháng-02-2024-có-hợp-nhất.html",
@@ -3051,7 +3609,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 63 tấn, bằng 31 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -69.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/378-fmc-tin-vắn-hoạt-động-tháng-02-2024-có-hợp-nhất.html",
@@ -3059,7 +3618,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 87 tấn, bằng 79 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -21.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/378-fmc-tin-vắn-hoạt-động-tháng-02-2024-có-hợp-nhất.html",
@@ -3067,7 +3627,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 11,3 triệu USD, bằng 84 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -16.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/378-fmc-tin-vắn-hoạt-động-tháng-02-2024-có-hợp-nhất.html",
@@ -3075,7 +3636,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 931 tấn, bằng 92% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -8.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/378-fmc-tin-vắn-hoạt-động-tháng-02-2024-có-hợp-nhất.html",
@@ -3083,7 +3645,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 982 tấn, bằng 91 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -9.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3140,6 +3703,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/-buc-tranh-xuat-khau-tom-quy-i-2024-va-nhung-manh-ghep-30412.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 19170000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
@@ -3147,7 +3716,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 112 tấn, bằng 47% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -53.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
@@ -3155,7 +3725,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 59 tấn, bằng 43 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -57.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
@@ -3163,7 +3734,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 19,17 triệu USD, bằng 132 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 32.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
@@ -3171,7 +3743,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.000 tấn, bằng 174% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 74.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
@@ -3179,7 +3752,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.693 tấn, bằng 142% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 42.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3236,12 +3810,19 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/shrimp-exports-in-april-2024-signs-of-recovery-from-the-eu-market-30613.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 16320000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/382-fmc-tin-vắn-hoạt-động-tháng-4-2024-hợp-nhất.html",
      "publication_date": "2024-05-02",
      "status": "reported",
-     "quote": "+ Sản xuất nông sản thành phẩm 216 tấn, tương đương cùng kỳ năm trước."
+     "quote": "+ Sản xuất nông sản thành phẩm 216 tấn, tương đương cùng kỳ năm trước.",
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/382-fmc-tin-vắn-hoạt-động-tháng-4-2024-hợp-nhất.html",
@@ -3249,7 +3830,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 42 tấn, bằng 45 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -55.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/382-fmc-tin-vắn-hoạt-động-tháng-4-2024-hợp-nhất.html",
@@ -3257,7 +3839,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 16,32 triệu USD, bằng 117 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 17.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/382-fmc-tin-vắn-hoạt-động-tháng-4-2024-hợp-nhất.html",
@@ -3265,7 +3848,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.130 tấn, bằng 150 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 50.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/382-fmc-tin-vắn-hoạt-động-tháng-4-2024-hợp-nhất.html",
@@ -3273,7 +3857,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.435 tấn, bằng 122 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 22.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3332,6 +3917,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-kho-dat-muc-tieu-10-ty-usd-30717.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 15550000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/383-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2024-có-hợp-nhất.html",
@@ -3339,7 +3930,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 202 tấn, bằng 165% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 65.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/383-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2024-có-hợp-nhất.html",
@@ -3347,7 +3939,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 123 tấn, bằng 107 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 7.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/383-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2024-có-hợp-nhất.html",
@@ -3355,7 +3948,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 15,55 triệu USD, bằng 143 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 43.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/383-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2024-có-hợp-nhất.html",
@@ -3363,7 +3957,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.389 tấn, bằng 87 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -13.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/383-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2024-có-hợp-nhất.html",
@@ -3371,7 +3966,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.419 tấn, bằng 153 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 53.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3428,7 +4024,37 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/vuot-kho-nua-dau-nam-dn-xuat-khau-tom-no-luc-tang-toc-nua-cuoi-nam-31090.html",
-   "evidence": {}
+   "reference_sales_usd": 13460000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 13460000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://tapchicongthuong.vn/thuc-pham-sao-ta--fmc-tiep-tuc-tang-truong-vuot-troi-toan-nganh--hoan-thanh-45--ke-hoach-nam-123481.htm",
+     "publication_date": "2024-07-11",
+     "status": "estimate",
+     "quote": "Tính riêng tháng 6, doanh số tiêu thụ của Thực phẩm Sao Ta ước đạt 13,46 triệu USD, giảm 28% so với cùng kỳ.",
+     "disclosed_yoy_pct": -28.0,
+     "disclosed_yoy_qualifier": null,
+     "scope": "unclear",
+     "label_text": "doanh số tiêu thụ",
+     "outlet": "Tạp chí Công Thương (tapchicongthuong.vn)",
+     "value_text": "13,46 triệu USD",
+     "notes": "Bài nói FMC 'vừa công bố doanh số tiêu thụ 6 tháng đầu năm đạt 95 triệu USD, tăng 17% so với cùng kỳ', hoàn thành 45% kế hoạch năm. Không nêu tên văn bản công bố cụ thể.",
+     "attributed_to_fmc": true,
+     "alternates": [
+      {
+       "value": 13460000.0,
+       "status": "derived",
+       "outlet": "FMC · bản tin 6 tháng 2024 trừ T1–T5",
+       "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/385-tin-vắn-hoạt-động-6-tháng-đầu-năm-2024.html",
+       "publication_date": "2024-07-01"
+      }
+     ]
+    }
+   }
   },
   {
    "period": "2024-07",
@@ -3486,6 +4112,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/thang-7-2024-xuat-khau-tom-dat-gia-tri-cao-nhat-ke-tu-dau-nam-31306.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 31250000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/389-fmc-tin-vắn-hoạt-động-tháng-07-2024-có-hợp-nhất.html",
@@ -3493,7 +4125,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 20 tấn, bằng 30 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -70.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/389-fmc-tin-vắn-hoạt-động-tháng-07-2024-có-hợp-nhất.html",
@@ -3501,7 +4134,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 147 tấn, bằng 78 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -22.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/389-fmc-tin-vắn-hoạt-động-tháng-07-2024-có-hợp-nhất.html",
@@ -3509,7 +4143,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 31,25 triệu USD, bằng 108,5 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 8.5,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/389-fmc-tin-vắn-hoạt-động-tháng-07-2024-có-hợp-nhất.html",
@@ -3517,7 +4152,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 4.098 tấn, bằng 175 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 75.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/389-fmc-tin-vắn-hoạt-động-tháng-07-2024-có-hợp-nhất.html",
@@ -3525,7 +4161,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.713 tấn, bằng 107 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 7.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3582,6 +4219,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-but-toc-o-hau-het-cac-thi-truong-31538.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 30380000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/391-fmc-tin-vắn-hoạt-động-tháng-08-2024-có-hợp-nhất.html",
@@ -3589,7 +4232,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 44 tấn, bằng 58 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -42.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/391-fmc-tin-vắn-hoạt-động-tháng-08-2024-có-hợp-nhất.html",
@@ -3597,7 +4241,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 116 tấn, bằng 137 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 37.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/391-fmc-tin-vắn-hoạt-động-tháng-08-2024-có-hợp-nhất.html",
@@ -3605,7 +4250,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 30,38 triệu USD, bằng 135,7 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 35.69999999999999,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/391-fmc-tin-vắn-hoạt-động-tháng-08-2024-có-hợp-nhất.html",
@@ -3613,7 +4259,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 3.450 tấn, bằng 174 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 74.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/391-fmc-tin-vắn-hoạt-động-tháng-08-2024-có-hợp-nhất.html",
@@ -3621,7 +4268,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.726 tấn, bằng 136 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 36.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3678,6 +4326,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 30160000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/395-fmc-tin-vắn-hoạt-động-tháng-9-2024-có-hợp-nhất.html",
@@ -3685,7 +4339,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 77 tấn, bằng 90 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -10.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/395-fmc-tin-vắn-hoạt-động-tháng-9-2024-có-hợp-nhất.html",
@@ -3693,7 +4348,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 126 tấn, bằng 98 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -2.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/395-fmc-tin-vắn-hoạt-động-tháng-9-2024-có-hợp-nhất.html",
@@ -3701,7 +4357,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 30,16 triệu USD, bằng 148,5 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 48.5,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/395-fmc-tin-vắn-hoạt-động-tháng-9-2024-có-hợp-nhất.html",
@@ -3709,7 +4366,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.309 tấn, bằng 99 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -1.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/395-fmc-tin-vắn-hoạt-động-tháng-9-2024-có-hợp-nhất.html",
@@ -3717,7 +4375,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.638 tấn, bằng 147 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 47.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3774,6 +4433,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/muc-tieu-xuat-khau-tom-4-ty-usd-nam-2024-nam-trong-tam-voi-32161.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 23250000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/397-fmc-tin-vắn-hoạt-động-tháng-10-2024-có-hợp-nhất.html",
@@ -3781,7 +4446,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 75 tấn, bằng 56 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -44.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/397-fmc-tin-vắn-hoạt-động-tháng-10-2024-có-hợp-nhất.html",
@@ -3789,7 +4455,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 122 tấn, bằng 89 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -11.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/397-fmc-tin-vắn-hoạt-động-tháng-10-2024-có-hợp-nhất.html",
@@ -3797,7 +4464,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 23,25 triệu USD, bằng 126 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 26.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/397-fmc-tin-vắn-hoạt-động-tháng-10-2024-có-hợp-nhất.html",
@@ -3805,7 +4473,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 1.866 tấn, bằng 73 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -27.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/397-fmc-tin-vắn-hoạt-động-tháng-10-2024-có-hợp-nhất.html",
@@ -3813,7 +4482,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.043 tấn, bằng 123 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 23.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3870,6 +4540,12 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 18380000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
@@ -3877,7 +4553,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 42 tấn, bằng 41 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -59.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
@@ -3885,7 +4562,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 95 tấn, bằng 84 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -16.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
@@ -3893,7 +4571,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 18,38 triệu USD, bằng 105 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
@@ -3901,7 +4580,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 1.497 tấn, bằng 103 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 3.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
@@ -3909,7 +4589,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.648 tấn, bằng 101,5 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 1.5,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -3966,7 +4647,57 @@
    "vn_shrimp_export_yoy_pct": null,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 22440000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 22440000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/401-fmc-sơ-kết-hoạt-động-năm-2024-có-hợp-nhất.html",
+     "publication_date": "2025-01-02",
+     "status": "derived",
+     "quote": "+ Doanh số chung năm 2024 đạt 250,86 triệu USD, tăng 25 % so cùng kỳ năm trước.",
+     "scope": "unclear",
+     "label_text": "Doanh số chung",
+     "outlet": "FMC · sơ kết năm 2024 trừ 6T và T7–T11",
+     "value_text": "22,44 triệu USD (suy ra)",
+     "derivation": {
+      "formula": "250,86 (năm 2024) − 95 (6T/2024) − [31,25 + 30,38 + 30,16 + 23,25 + 18,38] (T7–T11/2024) = 22,44",
+      "sources": [
+       {
+        "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/401-fmc-sơ-kết-hoạt-động-năm-2024-có-hợp-nhất.html",
+        "quote": "+ Doanh số chung năm 2024 đạt 250,86 triệu USD, tăng 25 % so cùng kỳ năm trước.",
+        "value_text": "250,86 triệu USD",
+        "period_label": "Năm 2024"
+       },
+       {
+        "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/385-tin-vắn-hoạt-động-6-tháng-đầu-năm-2024.html",
+        "quote": "Doanh số chung: 95 triệu USD, đạt 116,6%.",
+        "value_text": "95 triệu USD",
+        "period_label": "6T/2024"
+       },
+       {
+        "url": "data/fmc/verified.json",
+        "period_label": "2024-07..2024-11",
+        "value_text": "các tháng trong chuỗi (bản tin tháng FMC)"
+       }
+      ]
+     },
+     "notes": "Dùng 6T/2024 ghi tròn 95 và không ghi hợp nhất: sai số tối đa ±0,5 triệu USD, phạm vi chưa rõ.",
+     "attributed_to_fmc": true,
+     "alternates": [
+      {
+       "value": 22860000.0,
+       "status": "derived",
+       "outlet": "Mekong ASEAN",
+       "source_url": "https://mekongasean.vn/sao-ta-vuot-19-ke-hoach-doanh-so-nam-37200.html",
+       "publication_date": "2025-01-03"
+      }
+     ]
+    }
+   }
   },
   {
    "period": "2025-01",
@@ -4021,6 +4752,12 @@
    "vn_shrimp_export_yoy_pct": 28.5124,
    "relative_growth_pp": 6.383400000000002,
    "industry_source_url": "https://www.vcci.com.vn/tin-tuc/xuat-khau-tom-sang-trung-quoc-eu-tang-manh-sang-my-giam",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 25900000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/403-fmc-tin-vắn-hoạt-động-tháng-01-2025-có-hợp-nhất.html",
@@ -4028,7 +4765,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 45 tấn, bằng 69 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -31.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/403-fmc-tin-vắn-hoạt-động-tháng-01-2025-có-hợp-nhất.html",
@@ -4036,7 +4774,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 52 tấn, bằng 28 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -72.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/403-fmc-tin-vắn-hoạt-động-tháng-01-2025-có-hợp-nhất.html",
@@ -4044,7 +4783,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung: 25,9 triệu USD, bằng 135 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 35.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/403-fmc-tin-vắn-hoạt-động-tháng-01-2025-có-hợp-nhất.html",
@@ -4052,7 +4792,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 1.444 tấn, bằng 115% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 15.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/403-fmc-tin-vắn-hoạt-động-tháng-01-2025-có-hợp-nhất.html",
@@ -4060,7 +4801,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.297 tấn, bằng 142 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 42.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4117,6 +4859,12 @@
    "vn_shrimp_export_yoy_pct": 33.7607,
    "relative_growth_pp": 52.08,
    "industry_source_url": "https://diendandoanhnghiep.vn/xuat-khau-thuy-san-vuot-song-10151180.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 21000000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/404-fmc-tin-vắn-hoạt-động-tháng-02-2025-có-hợp-nhất.html",
@@ -4124,7 +4872,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 67 tấn, bằng 106 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 6.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/404-fmc-tin-vắn-hoạt-động-tháng-02-2025-có-hợp-nhất.html",
@@ -4132,7 +4881,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 96 tấn, bằng 109 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 9.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/404-fmc-tin-vắn-hoạt-động-tháng-02-2025-có-hợp-nhất.html",
@@ -4140,7 +4890,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung xấp xỉ 21 triệu USD, bằng 185 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 85.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/404-fmc-tin-vắn-hoạt-động-tháng-02-2025-có-hợp-nhất.html",
@@ -4148,7 +4899,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 1.913 tấn, bằng 206 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 106.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/404-fmc-tin-vắn-hoạt-động-tháng-02-2025-có-hợp-nhất.html",
@@ -4156,7 +4908,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.806 tấn, bằng 184 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 84.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4213,6 +4966,12 @@
    "vn_shrimp_export_yoy_pct": 45.8136,
    "relative_growth_pp": -22.6002,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xk-tom-viet-nam-qi-2025-vuot-moc-900-trieu-usd-nhung-doi-dien-thu-thach-thue-trump-va-lan-song-canh-tranh-moi-33343.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 23620000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/406-fmc-tin-vắn-hoạt-động-tháng-03-2025-có-hợp-nhất.html",
@@ -4220,7 +4979,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 153 tấn, tăng 36 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 36.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/406-fmc-tin-vắn-hoạt-động-tháng-03-2025-có-hợp-nhất.html",
@@ -4228,7 +4988,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 89 tấn, tăng 51 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 51.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/406-fmc-tin-vắn-hoạt-động-tháng-03-2025-có-hợp-nhất.html",
@@ -4236,7 +4997,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 23,62 triệu USD, tăng 23 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 23.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/406-fmc-tin-vắn-hoạt-động-tháng-03-2025-có-hợp-nhất.html",
@@ -4244,7 +5006,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.549 tấn, tăng 27 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 27.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/406-fmc-tin-vắn-hoạt-động-tháng-03-2025-có-hợp-nhất.html",
@@ -4252,7 +5015,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 2.016 tấn, tăng 19 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 19.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4309,6 +5073,12 @@
    "vn_shrimp_export_yoy_pct": 21.9512,
    "relative_growth_pp": 24.066000000000003,
    "industry_source_url": "https://nguoiquansat.vn/tom-viet-boi-nguoc-dong-thue-quan-can-moc-hon-1-ty-usd-sau-4-thang-214799.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 23830000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/409-fmc-tin-vắn-hoạt-động-tháng-04-2025-có-hợp-nhất.html",
@@ -4316,7 +5086,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 132 tấn, bằng 61 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -39.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/409-fmc-tin-vắn-hoạt-động-tháng-04-2025-có-hợp-nhất.html",
@@ -4324,7 +5095,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 55 tấn, tăng 32 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 32.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/409-fmc-tin-vắn-hoạt-động-tháng-04-2025-có-hợp-nhất.html",
@@ -4332,7 +5104,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 23,83 triệu USD, tăng 46 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 46.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/409-fmc-tin-vắn-hoạt-động-tháng-04-2025-có-hợp-nhất.html",
@@ -4340,7 +5113,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.364 tấn, tăng 11 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 11.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/409-fmc-tin-vắn-hoạt-động-tháng-04-2025-có-hợp-nhất.html",
@@ -4348,7 +5122,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.961 tấn, tăng 37 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 37.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4407,6 +5182,12 @@
    "vn_shrimp_export_yoy_pct": 14.9584,
    "relative_growth_pp": null,
    "industry_source_url": "https://diendandoanhnghiep.vn/xuat-khau-thuy-san-tang-truong-an-tuong-vasep-kien-nghi-chinh-phu-bao-ve-10156524.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 21000000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/420-fmc-tin-vắn-hoạt-động-tháng-05-2025-có-hợp-nhất.html",
@@ -4414,7 +5195,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 82 tấn, bằng 41 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -59.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/420-fmc-tin-vắn-hoạt-động-tháng-05-2025-có-hợp-nhất.html",
@@ -4422,7 +5204,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 73 tấn, bằng 59 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -41.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/420-fmc-tin-vắn-hoạt-động-tháng-05-2025-có-hợp-nhất.html",
@@ -4430,7 +5213,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 21 triệu USD, tăng 39 % so cùng kỳ năm trước. (Thực tế doanh số của tháng 5 cao hơn 21 triệu USD nhưng nhiều lô hàng xuất Mỹ theo điều kiện DDP chưa được ghi nhận doanh thu trong tháng theo chuẩn mực kế toán Việt Nam. Những lô này sẽ được ghi nhận doanh thu vào tháng sau).",
      "disclosed_yoy_pct": 39.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/420-fmc-tin-vắn-hoạt-động-tháng-05-2025-có-hợp-nhất.html",
@@ -4438,7 +5222,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.469 tấn, tăng 3 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 3.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/420-fmc-tin-vắn-hoạt-động-tháng-05-2025-có-hợp-nhất.html",
@@ -4446,7 +5231,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.781 tấn, tăng 28 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 28.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4503,7 +5289,42 @@
    "vn_shrimp_export_yoy_pct": 7.3968,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 20250000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 20250000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/422-fmc-tin-vắn-hoạt-động-06-tháng-đầu-năm-2025-có-hợp-nhất.html",
+     "publication_date": "2025-07-02",
+     "status": "derived",
+     "quote": "+ Doanh số chung 135,6 triệu USD, tăng 43 % so cùng kỳ năm trước.",
+     "scope": "consolidated",
+     "label_text": "Doanh số chung",
+     "outlet": "FMC · bản tin 6 tháng 2025 trừ T1–T5",
+     "value_text": "20,25 triệu USD (suy ra)",
+     "derivation": {
+      "formula": "135,6 (6T/2025) − [25,90 + 21,00 + 23,62 + 23,83 + 21,00] (T1–T5/2025) = 20,25",
+      "sources": [
+       {
+        "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/422-fmc-tin-vắn-hoạt-động-06-tháng-đầu-năm-2025-có-hợp-nhất.html",
+        "quote": "+ Doanh số chung 135,6 triệu USD, tăng 43 % so cùng kỳ năm trước.",
+        "value_text": "135,6 triệu USD",
+        "period_label": "6T/2025"
+       },
+       {
+        "url": "data/fmc/verified.json",
+        "period_label": "2025-01..2025-05",
+        "value_text": "các tháng trong chuỗi (bản tin tháng FMC)"
+       }
+      ]
+     },
+     "notes": "Cùng nhãn \"doanh số chung\", cùng phạm vi hợp nhất; 6T làm tròn 0,1 nên sai số tối đa ±0,05 triệu USD. Phạm vi riêng tháng chưa được FMC công bố trực tiếp.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2025-07",
@@ -4560,6 +5381,12 @@
    "vn_shrimp_export_yoy_pct": 9.3333,
    "relative_growth_pp": 13.2267,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-7-thang-dau-nam-tang-toc-o-chau-a-chiu-suc-ep-lon-tu-my-34474.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 38300000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
@@ -4567,7 +5394,8 @@
      "status": "reported",
      "quote": "+ Sản lượng sản xuất nông sản thành phẩm đạt 84 tấn, ghi nhận mức tăng trưởng ấn tượng bằng 424% so với cùng kỳ.",
      "disclosed_yoy_pct": 324.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
@@ -4575,7 +5403,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 96 tấn, bằng 65% so với cùng kỳ.",
      "disclosed_yoy_pct": -35.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
@@ -4583,7 +5412,8 @@
      "status": "reported",
      "quote": "- Doanh số chung: Tổng doanh số trong tháng đạt 38,3 triệu USD, tương đương 123% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 23.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
@@ -4591,7 +5421,8 @@
      "status": "reported",
      "quote": "+ Sản lượng sản xuất tôm thành phẩm là 3.545 tấn, đạt 87% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": -13.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/424-fmc-tin-vắn-hoạt-động-tháng-7-2025-có-hợp-nhất.html",
@@ -4599,7 +5430,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.898 tấn, bằng 107% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 7.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4656,12 +5488,19 @@
    "vn_shrimp_export_yoy_pct": 18.5644,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/vietnam-s-shrimp-exports-in-august-2025-sustaining-growth-momentum-preparing-for-new-challenges-34710.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "consolidated_revenue",
+    "metric": "bulletin_consolidated_revenue_usd",
+    "value_usd": 40160000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html",
      "publication_date": "2025-09-03",
      "status": "reported",
-     "quote": "+ Nông sản thành phẩm: 88 tấn, tăng gấp đôi so với cùng kỳ năm trước."
+     "quote": "+ Nông sản thành phẩm: 88 tấn, tăng gấp đôi so với cùng kỳ năm trước.",
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html",
@@ -4669,7 +5508,8 @@
      "status": "reported",
      "quote": "+ Nông sản tiêu thụ: 118 tấn, tăng nhẹ 2% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 2.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "bulletin_consolidated_revenue_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html",
@@ -4677,7 +5517,8 @@
      "status": "reported",
      "quote": "• Doanh thu hợp nhất: 40,16 triệu USD, tương đương 132% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 32.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html",
@@ -4685,7 +5526,8 @@
      "status": "reported",
      "quote": "+Tôm thành phẩm: 2.888 tấn, đạt 84% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": -16.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html",
@@ -4693,7 +5535,8 @@
      "status": "reported",
      "quote": "+ Tôm thành phẩm tiêu thụ: 2.956 tấn, tăng 8% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 8.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4750,6 +5593,12 @@
    "vn_shrimp_export_yoy_pct": 10.2151,
    "relative_growth_pp": null,
    "industry_source_url": "https://daidoanket.vn/xuat-khau-thuy-san-cuoi-nam-nhan-dien-thach-thuc.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "consolidated_revenue",
+    "metric": "bulletin_consolidated_revenue_usd",
+    "value_usd": 29540000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
@@ -4757,7 +5606,8 @@
      "status": "reported",
      "quote": "+ Nông sản thành phẩm: 83 tấn, bằng 108% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 8.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
@@ -4765,7 +5615,8 @@
      "status": "reported",
      "quote": "+ Nông sản tiêu thụ: 93 tấn, bằng 74% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": -26.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "bulletin_consolidated_revenue_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
@@ -4773,7 +5624,8 @@
      "status": "reported",
      "quote": "• Doanh thu hợp nhất: 29,54 triệu USD, bằng 98% so với cùng kỳ năm trước",
      "disclosed_yoy_pct": -2.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
@@ -4781,7 +5633,8 @@
      "status": "reported",
      "quote": "+ Tôm thành phẩm: 2.709 tấn, bằng 117% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": 17.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
@@ -4789,7 +5642,8 @@
      "status": "reported",
      "quote": "+ Tôm thành phẩm tiêu thụ: 2.248 tấn, bằng 85% so với cùng kỳ năm trước.",
      "disclosed_yoy_pct": -15.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4846,6 +5700,12 @@
    "vn_shrimp_export_yoy_pct": 26.3959,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/vietnam-s-shrimp-exports-in-october-2025-hit-the-highest-level-since-the-beginning-of-the-year-35315.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "consolidated_revenue",
+    "metric": "bulletin_consolidated_revenue_usd",
+    "value_usd": 26470000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html",
@@ -4853,7 +5713,8 @@
      "status": "reported",
      "quote": "o Nông sản thành phẩm: 132 tấn, tăng 76% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 76.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html",
@@ -4861,7 +5722,8 @@
      "status": "reported",
      "quote": "o Nông sản thành phẩm tiêu thụ: 142 tấn, tăng gần 17% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 17.0,
-     "disclosed_yoy_qualifier": "gần"
+     "disclosed_yoy_qualifier": "gần",
+     "scope": "consolidated"
     },
     "bulletin_consolidated_revenue_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html",
@@ -4869,7 +5731,8 @@
      "status": "reported",
      "quote": "• Doanh thu hợp nhất: 26,47 triệu USD, tăng 13,8% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 13.8,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html",
@@ -4877,7 +5740,8 @@
      "status": "reported",
      "quote": "o Tôm thành phẩm: 2.570 tấn, tăng gần 38% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 38.0,
-     "disclosed_yoy_qualifier": "gần"
+     "disclosed_yoy_qualifier": "gần",
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html",
@@ -4885,7 +5749,8 @@
      "status": "reported",
      "quote": "o Tôm thành phẩm tiêu thụ: 2.153 tấn, tăng 5% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -4942,6 +5807,12 @@
    "vn_shrimp_export_yoy_pct": 13.7367,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-11-thang-cung-co-thi-truong-vung-da-tang-du-doi-dien-nhieu-ap-luc-thuong-mai-35570.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "consolidated_revenue",
+    "metric": "bulletin_consolidated_revenue_usd",
+    "value_usd": 16160000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/429-fmc-tin-vắn-hoạt-động-tháng-11-2025-hợp-nhất.html",
@@ -4949,7 +5820,8 @@
      "status": "reported",
      "quote": "o Nông sản thành phẩm: 52 tấn, tăng 23% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 23.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/429-fmc-tin-vắn-hoạt-động-tháng-11-2025-hợp-nhất.html",
@@ -4957,7 +5829,8 @@
      "status": "reported",
      "quote": "o Nông sản thành phẩm tiêu thụ: 29 tấn, giảm 69 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -69.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "bulletin_consolidated_revenue_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/429-fmc-tin-vắn-hoạt-động-tháng-11-2025-hợp-nhất.html",
@@ -4965,7 +5838,8 @@
      "status": "reported",
      "quote": "• Doanh thu hợp nhất: 16,16 triệu USD, giảm 12% so cùng kỳ năm trước",
      "disclosed_yoy_pct": -12.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/429-fmc-tin-vắn-hoạt-động-tháng-11-2025-hợp-nhất.html",
@@ -4973,7 +5847,8 @@
      "status": "reported",
      "quote": "o Tôm thành phẩm: 1.984 tấn, tăng 32 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 32.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/429-fmc-tin-vắn-hoạt-động-tháng-11-2025-hợp-nhất.html",
@@ -4981,7 +5856,8 @@
      "status": "reported",
      "quote": "o Tôm thành phẩm tiêu thụ: 1.490 tấn, giảm 9 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -9.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5038,7 +5914,48 @@
    "vn_shrimp_export_yoy_pct": 3.3797,
    "relative_growth_pp": null,
    "industry_source_url": null,
-   "evidence": {}
+   "reference_sales_usd": 14300000.0,
+   "chart_sales": {
+    "group": "reference",
+    "metric": "reference_sales_usd",
+    "value_usd": 14300000.0
+   },
+   "evidence": {
+    "reference_sales_usd": {
+     "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/435-fmc-sơ-kết-hoạt-động-năm-2025-hợp-nhất.html",
+     "publication_date": "2026-01-02",
+     "status": "derived",
+     "quote": "• Doanh thu hợp nhất: 300,53 triệu USD, tăng 19,8% so cùng kỳ năm trước.",
+     "scope": "unclear",
+     "label_text": "Doanh thu hợp nhất / doanh số chung",
+     "outlet": "FMC · sơ kết năm 2025 trừ 6T và T7–T11",
+     "value_text": "14,30 triệu USD (suy ra)",
+     "derivation": {
+      "formula": "300,53 (năm 2025, doanh thu hợp nhất) − 135,6 (6T/2025, doanh số chung) − [38,30 + 40,16 + 29,54 + 26,47 + 16,16] (T7–T11/2025) = 14,30",
+      "sources": [
+       {
+        "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/435-fmc-sơ-kết-hoạt-động-năm-2025-hợp-nhất.html",
+        "quote": "• Doanh thu hợp nhất: 300,53 triệu USD, tăng 19,8% so cùng kỳ năm trước.",
+        "value_text": "300,53 triệu USD",
+        "period_label": "Năm 2025"
+       },
+       {
+        "url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/422-fmc-tin-vắn-hoạt-động-06-tháng-đầu-năm-2025-có-hợp-nhất.html",
+        "quote": "+ Doanh số chung 135,6 triệu USD, tăng 43 % so cùng kỳ năm trước.",
+        "value_text": "135,6 triệu USD",
+        "period_label": "6T/2025"
+       },
+       {
+        "url": "data/fmc/verified.json",
+        "period_label": "2025-07..2025-11",
+        "value_text": "các tháng trong chuỗi (bản tin tháng FMC)"
+       }
+      ]
+     },
+     "notes": "Hai nhãn khác nhau (doanh thu hợp nhất cho năm và T8–T11; doanh số chung cho 6T và T7). FMC công bố năm 2025 tăng 19,8%, khớp 300,53/250,86 (doanh số chung 2024) nên hai nhãn được FMC nối ở cấp năm; vẫn xếp tham khảo.",
+     "attributed_to_fmc": true
+    }
+   }
   },
   {
    "period": "2026-01",
@@ -5093,6 +6010,12 @@
    "vn_shrimp_export_yoy_pct": 22.0579,
    "relative_growth_pp": null,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/shrimp-exports-in-january-2026-strong-start-to-the-year-market-sentiment-stabilizes-after-por19-36083.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "consolidated_revenue",
+    "metric": "bulletin_consolidated_revenue_usd",
+    "value_usd": 20400000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/437-fmc-tin-vắn-hoạt-động-tháng-01-2026-hợp-nhất.html",
@@ -5100,7 +6023,8 @@
      "status": "reported",
      "quote": "+ Nông sản thành phẩm: 43 tấn, giảm 5% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/437-fmc-tin-vắn-hoạt-động-tháng-01-2026-hợp-nhất.html",
@@ -5108,7 +6032,8 @@
      "status": "reported",
      "quote": "+ Nông sản thành phẩm tiêu thụ: 129 tấn, tăng 146 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 146.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "bulletin_consolidated_revenue_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/437-fmc-tin-vắn-hoạt-động-tháng-01-2026-hợp-nhất.html",
@@ -5116,7 +6041,8 @@
      "status": "reported",
      "quote": "• Doanh thu hợp nhất: 20,4 triệu USD, giảm 21% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -21.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/437-fmc-tin-vắn-hoạt-động-tháng-01-2026-hợp-nhất.html",
@@ -5124,7 +6050,8 @@
      "status": "reported",
      "quote": "+ Tôm thành phẩm: 1.415 tấn, giảm 4% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -4.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/437-fmc-tin-vắn-hoạt-động-tháng-01-2026-hợp-nhất.html",
@@ -5132,7 +6059,8 @@
      "status": "reported",
      "quote": "+ Tôm thành phẩm tiêu thụ: 1.863 tấn, giảm 19 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -19.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5189,6 +6117,12 @@
    "vn_shrimp_export_yoy_pct": 33.9637,
    "relative_growth_pp": -82.297,
    "industry_source_url": "https://seafood.vasep.com.vn/key-seafood-sectors/shrimp/news/shrimp-exports-in-the-first-two-months-of-2026-china-drives-growth-lobster-surges-36200.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 10850000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/439-fmc-tin-vắn-hoạt-động-tháng-02-2026-hợp-nhất.html",
@@ -5196,7 +6130,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 53 tấn, giảm 21% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -21.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/439-fmc-tin-vắn-hoạt-động-tháng-02-2026-hợp-nhất.html",
@@ -5204,7 +6139,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 77 tấn, giảm 19 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -19.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/439-fmc-tin-vắn-hoạt-động-tháng-02-2026-hợp-nhất.html",
@@ -5212,7 +6148,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 10,85 triệu USD, giảm 48 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -48.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/439-fmc-tin-vắn-hoạt-động-tháng-02-2026-hợp-nhất.html",
@@ -5220,7 +6157,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 898 tấn, giảm 53% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -53.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/439-fmc-tin-vắn-hoạt-động-tháng-02-2026-hợp-nhất.html",
@@ -5228,7 +6166,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 951 tấn, giảm 47% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -47.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5285,6 +6224,12 @@
    "vn_shrimp_export_yoy_pct": -4.4409,
    "relative_growth_pp": -14.9071,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/quy-i-2026-xuat-khau-tom-tang-truong-nho-trung-quoc-nhung-suc-ep-canh-tranh-va-chi-phi-van-lon-36671.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 19050000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/443-fmc-tin-vắn-hoạt-động-tháng-03-2026-hợp-nhất.html",
@@ -5292,7 +6237,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 127 tấn, giảm 17% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -17.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/443-fmc-tin-vắn-hoạt-động-tháng-03-2026-hợp-nhất.html",
@@ -5300,7 +6246,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 75 tấn, giảm 16 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -16.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/443-fmc-tin-vắn-hoạt-động-tháng-03-2026-hợp-nhất.html",
@@ -5308,7 +6255,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 19,05 triệu USD, giảm 19 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -19.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/443-fmc-tin-vắn-hoạt-động-tháng-03-2026-hợp-nhất.html",
@@ -5316,7 +6264,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.013 tấn, giảm 21% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -21.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/443-fmc-tin-vắn-hoạt-động-tháng-03-2026-hợp-nhất.html",
@@ -5324,7 +6273,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.678 tấn, giảm 17% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -17.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5381,6 +6331,12 @@
    "vn_shrimp_export_yoy_pct": 17.1429,
    "relative_growth_pp": -40.1391,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 18350000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/446-fmc-tin-vắn-hoạt-động-tháng-04-2026-hợp-nhất.html",
@@ -5388,7 +6344,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 69 tấn, giảm 47% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -47.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/446-fmc-tin-vắn-hoạt-động-tháng-04-2026-hợp-nhất.html",
@@ -5396,7 +6353,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 99 tấn, tăng 80 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 80.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/446-fmc-tin-vắn-hoạt-động-tháng-04-2026-hợp-nhất.html",
@@ -5404,7 +6362,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 18,35 triệu USD, giảm 22 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -22.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/446-fmc-tin-vắn-hoạt-động-tháng-04-2026-hợp-nhất.html",
@@ -5412,7 +6371,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm 2.769 tấn, tăng 17% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 17.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/446-fmc-tin-vắn-hoạt-động-tháng-04-2026-hợp-nhất.html",
@@ -5420,7 +6380,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.545 tấn, giảm 21% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -21.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5477,6 +6438,12 @@
    "vn_shrimp_export_yoy_pct": 1.2048,
    "relative_growth_pp": 1.9857,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 21670000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/448-fmc-tin-vắn-hoạt-động-tháng-05-2026-hợp-nhất.html",
@@ -5484,7 +6451,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm 64 tấn, giảm 23% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -23.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/448-fmc-tin-vắn-hoạt-động-tháng-05-2026-hợp-nhất.html",
@@ -5492,7 +6460,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm 72 tấn, giảm 2% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -2.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/448-fmc-tin-vắn-hoạt-động-tháng-05-2026-hợp-nhất.html",
@@ -5500,7 +6469,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung 21,67 triệu USD, tăng 4% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 4.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/448-fmc-tin-vắn-hoạt-động-tháng-05-2026-hợp-nhất.html",
@@ -5508,7 +6478,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm đạt 2.909 tấn, tăng 18% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 18.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/448-fmc-tin-vắn-hoạt-động-tháng-05-2026-hợp-nhất.html",
@@ -5516,7 +6487,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm 1.861 tấn, tăng 4,5% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 4.5,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5573,6 +6545,12 @@
    "vn_shrimp_export_yoy_pct": 23.9697,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-nua-dau-nam-tang-nhung-ap-luc-thi-truong-va-logistics-con-lon-37509.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 16940000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
@@ -5580,7 +6558,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm đạt 70 tấn, giảm 5% so với cùng kỳ.",
      "disclosed_yoy_pct": -5.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
@@ -5588,7 +6567,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 106 tấn, giảm 8% so với cùng kỳ.",
      "disclosed_yoy_pct": -8.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
@@ -5596,7 +6576,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung đạt 16,94 triệu USD, giảm 14% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -14.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
@@ -5604,7 +6585,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm đạt 3.582 tấn, tăng nhẹ 2.7% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 2.7,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
@@ -5612,7 +6594,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.509 tấn, giảm 6% so với cùng kỳ.",
      "disclosed_yoy_pct": -6.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5671,6 +6654,12 @@
    "vn_shrimp_export_yoy_pct": 10.122,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/top-5-thi-truong-nk-tom-viet-nam-7-thang-2026-dong-luc-tang-truong-dang-dich-chuyen-37958.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 35770000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/451-fmc-tin-vắn-hoạt-động-tháng-07-2026-hợp-nhất.html",
@@ -5678,7 +6667,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm đạt 45 tấn, giảm 47% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -47.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/451-fmc-tin-vắn-hoạt-động-tháng-07-2026-hợp-nhất.html",
@@ -5686,7 +6676,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 33 tấn, giảm 66% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -66.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/451-fmc-tin-vắn-hoạt-động-tháng-07-2026-hợp-nhất.html",
@@ -5694,7 +6685,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung đạt 35,77 triệu USD, giảm 2% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -2.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/451-fmc-tin-vắn-hoạt-động-tháng-07-2026-hợp-nhất.html",
@@ -5702,7 +6694,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm đạt 3.335 tấn, giảm 6% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -6.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/451-fmc-tin-vắn-hoạt-động-tháng-07-2026-hợp-nhất.html",
@@ -5710,7 +6703,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.769 tấn, giảm 4% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -4.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5767,6 +6761,12 @@
    "vn_shrimp_export_yoy_pct": -0.1044,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-8-thang-2026-tang-truong-van-tich-cuc-canh-tranh-chuyen-sang-hieu-qua-va-gia-tri-38248.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 32100000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
@@ -5774,7 +6774,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm đạt 64 tấn, giảm 27% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -27.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
@@ -5782,7 +6783,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 99 tấn, giảm 16% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -16.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
@@ -5790,7 +6792,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung đạt 32,1 triệu USD, giảm 13% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -13.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
@@ -5798,7 +6801,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm đạt 3.791 tấn, tăng 31% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": 31.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
@@ -5806,7 +6810,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.578 tấn, giảm 13% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -13.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5863,6 +6868,12 @@
    "vn_shrimp_export_yoy_pct": 14.122,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-viet-nam-truoc-nhung-bien-dong-thi-truong-cuoi-nam-38539.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 23280000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
@@ -5870,7 +6881,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm đạt 45 tấn, giảm 46% so cùng kỳ.",
      "disclosed_yoy_pct": -46.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
@@ -5878,7 +6890,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 56 tấn, giảm 40% so cùng kỳ.",
      "disclosed_yoy_pct": -40.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
@@ -5886,7 +6899,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung đạt 23,28 triệu USD, giảm 15% so cùng kỳ.",
      "disclosed_yoy_pct": -15.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
@@ -5894,7 +6908,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm đạt 2.623 tấn, giảm nhẹ gần 4% so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -4.0,
-     "disclosed_yoy_qualifier": "gần"
+     "disclosed_yoy_qualifier": "gần",
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
@@ -5902,7 +6917,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.933 tấn, giảm 14% so cùng kỳ.",
      "disclosed_yoy_pct": -14.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   },
@@ -5959,6 +6975,12 @@
    "vn_shrimp_export_yoy_pct": -6.0843,
    "relative_growth_pp": null,
    "industry_source_url": "https://vasep.com.vn/san-pham-xuat-khau/tom/xuat-nhap-khau/xuat-khau-tom-10-thang-2026-vuot-4-2-ty-usd-nhung-da-tang-tiep-tuc-cham-lai-38785.html",
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 27380000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/461-fmc-tin-vắn-hoạt-động-tháng-10-2026-hợp-nhất.html",
@@ -5966,7 +6988,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm đạt 40 tấn, giảm 70% so cùng kỳ.",
      "disclosed_yoy_pct": -70.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/461-fmc-tin-vắn-hoạt-động-tháng-10-2026-hợp-nhất.html",
@@ -5974,7 +6997,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 124 tấn, giảm 13% so cùng kỳ.",
      "disclosed_yoy_pct": -13.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/461-fmc-tin-vắn-hoạt-động-tháng-10-2026-hợp-nhất.html",
@@ -5982,7 +7006,8 @@
      "status": "reported",
      "quote": "+ Doanh số chung đạt 27,38 triệu USD, tăng hơn 6% so cùng kỳ.",
      "disclosed_yoy_pct": 6.0,
-     "disclosed_yoy_qualifier": "hơn"
+     "disclosed_yoy_qualifier": "hơn",
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/461-fmc-tin-vắn-hoạt-động-tháng-10-2026-hợp-nhất.html",
@@ -5990,7 +7015,8 @@
      "status": "reported",
      "quote": "+ Sản xuất tôm thành phẩm đạt 2.377 tấn, giảm 8 % so cùng kỳ năm trước.",
      "disclosed_yoy_pct": -8.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/461-fmc-tin-vắn-hoạt-động-tháng-10-2026-hợp-nhất.html",
@@ -5998,7 +7024,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 2.251 tấn, tăng gần 5 % so cùng kỳ.",
      "disclosed_yoy_pct": 5.0,
-     "disclosed_yoy_qualifier": "gần"
+     "disclosed_yoy_qualifier": "gần",
+     "scope": "consolidated"
     }
    }
   },
@@ -6057,6 +7084,12 @@
    "vn_shrimp_export_yoy_pct": 0.6107,
    "relative_growth_pp": null,
    "industry_source_url": null,
+   "reference_sales_usd": null,
+   "chart_sales": {
+    "group": "sales",
+    "metric": "sales_usd",
+    "value_usd": 20330000.0
+   },
    "evidence": {
     "agricultural_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
@@ -6064,7 +7097,8 @@
      "status": "reported",
      "quote": "+ Sản xuất nông sản thành phẩm đạt 50 tấn, giảm 3%.",
      "disclosed_yoy_pct": -3.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "agricultural_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
@@ -6072,7 +7106,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ nông sản thành phẩm đạt 104 tấn, tăng 252%.",
      "disclosed_yoy_pct": 252.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     },
     "sales_usd": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
@@ -6080,13 +7115,15 @@
      "status": "reported",
      "quote": "+ Doanh số chung đạt 20,33 triệu USD, tăng gần 26%.",
      "disclosed_yoy_pct": 26.0,
-     "disclosed_yoy_qualifier": "gần"
+     "disclosed_yoy_qualifier": "gần",
+     "scope": "consolidated"
     },
     "shrimp_production_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
      "publication_date": "2026-12-02",
      "status": "reported",
-     "quote": "+ Sản xuất tôm thành phẩm đạt 1.986 tấn, tương đương cùng kỳ năm trước."
+     "quote": "+ Sản xuất tôm thành phẩm đạt 1.986 tấn, tương đương cùng kỳ năm trước.",
+     "scope": "consolidated"
     },
     "shrimp_sales_tonnes": {
      "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
@@ -6094,7 +7131,8 @@
      "status": "reported",
      "quote": "+ Sản lượng tiêu thụ tôm thành phẩm đạt 1.760 tấn, tăng 18%.",
      "disclosed_yoy_pct": 18.0,
-     "disclosed_yoy_qualifier": null
+     "disclosed_yoy_qualifier": null,
+     "scope": "consolidated"
     }
    }
   }
@@ -6820,8 +7858,225 @@
     ]
    }
   },
-  "reported_observations": 187,
-  "derived_observations": 0,
+  "reference": {
+   "present": 23,
+   "first": "2020-04",
+   "last": "2025-12",
+   "missing": [
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-06",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-04",
+    "2022-06",
+    "2022-07",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-04",
+    "2023-05",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2025-01",
+    "2025-02",
+    "2025-03",
+    "2025-04",
+    "2025-05",
+    "2025-07",
+    "2025-08",
+    "2025-09",
+    "2025-10",
+    "2025-11",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11"
+   ]
+  },
+  "chart_sales": {
+   "all": {
+    "months": 83,
+    "with_bar": 61,
+    "sales": 33,
+    "consolidated_revenue": 5,
+    "reference": 23
+   },
+   "since_2024": {
+    "months": 35,
+    "with_bar": 35,
+    "sales": 26,
+    "consolidated_revenue": 5,
+    "reference": 4
+   }
+  },
+  "reported_observations": 211,
+  "derived_observations": 5,
+  "cross_label_checks": [
+   {
+    "period": "2023-05",
+    "base_period": "2022-05",
+    "value_usd": 10900000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 22200000.0,
+    "implied_yoy_pct": -50.9,
+    "disclosed_yoy_pct": -44.0,
+    "gap_pp": -6.9,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
+    "base_source_url": "https://baodauthau.vn/thuc-pham-sao-ta-uoc-doanh-thu-5-thang-tang-truong-31-post124546.html"
+   },
+   {
+    "period": "2023-09",
+    "base_period": "2022-09",
+    "value_usd": 20300000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 20100000.0,
+    "implied_yoy_pct": 0.99,
+    "disclosed_yoy_pct": 25.0,
+    "gap_pp": -24.0,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
+    "base_source_url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-tieu-thu-9-thang-dat-1817-trieu-usd-tang-175-post307015.html"
+   },
+   {
+    "period": "2024-01",
+    "base_period": "2023-01",
+    "value_usd": 19200000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 15200000.0,
+    "implied_yoy_pct": 26.32,
+    "disclosed_yoy_pct": 26.0,
+    "gap_pp": 0.32,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/372-fmc-thông-tin-cơ-bản-hoạt-động-tháng-01-2024-có-hợp-nhất.html",
+    "base_source_url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-thang-12023-doanh-so-giam-474-ve-con-152-trieu-usd-post314781.html"
+   },
+   {
+    "period": "2024-02",
+    "base_period": "2023-02",
+    "value_usd": 11300000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 13400000.0,
+    "implied_yoy_pct": -15.67,
+    "disclosed_yoy_pct": -16.0,
+    "gap_pp": 0.33,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/378-fmc-tin-vắn-hoạt-động-tháng-02-2024-có-hợp-nhất.html",
+    "base_source_url": "https://mekongasean.vn/doanh-thu-thang-2-cua-sao-ta-khoi-sac-tro-lai-3148.html"
+   },
+   {
+    "period": "2024-03",
+    "base_period": "2023-03",
+    "value_usd": 19170000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 14600000.0,
+    "implied_yoy_pct": 31.3,
+    "disclosed_yoy_pct": 32.0,
+    "gap_pp": -0.7,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/381-fmc-tin-vắn-hoạt-động-tháng-3-2024-có-hợp-nhất.html",
+    "base_source_url": "https://mekongasean.vn/kinh-doanh-cua-sao-ta-tiep-tuc-di-xuong-trong-thang-3-3930.html"
+   },
+   {
+    "period": "2024-11",
+    "base_period": "2023-11",
+    "value_usd": 18380000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 17400000.0,
+    "implied_yoy_pct": 5.63,
+    "disclosed_yoy_pct": 5.0,
+    "gap_pp": 0.63,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/400-fmc-tin-vắn-hoạt-động-tháng-11-2024-có-hợp-nhất.html",
+    "base_source_url": "https://doanhnhan.baophapluat.vn/doanh-so-thang-112023-cua-thuc-pham-sao-ta-fmc-tang-25-so-voi-cung-ky-64567.html"
+   },
+   {
+    "period": "2026-06",
+    "base_period": "2025-06",
+    "value_usd": 16940000.0,
+    "base_metric": "reference_sales_usd",
+    "base_value_usd": 20250000.0,
+    "implied_yoy_pct": -16.35,
+    "disclosed_yoy_pct": -14.0,
+    "gap_pp": -2.35,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/449-fmc-tin-vắn-hoạt-động-tháng-06-2026-hợp-nhất.html",
+    "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/422-fmc-tin-vắn-hoạt-động-06-tháng-đầu-năm-2025-có-hợp-nhất.html"
+   },
+   {
+    "period": "2026-08",
+    "base_period": "2025-08",
+    "value_usd": 32100000.0,
+    "base_metric": "bulletin_consolidated_revenue_usd",
+    "base_value_usd": 40160000.0,
+    "implied_yoy_pct": -20.07,
+    "disclosed_yoy_pct": -13.0,
+    "gap_pp": -7.07,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
+    "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html"
+   },
+   {
+    "period": "2026-09",
+    "base_period": "2025-09",
+    "value_usd": 23280000.0,
+    "base_metric": "bulletin_consolidated_revenue_usd",
+    "base_value_usd": 29540000.0,
+    "implied_yoy_pct": -21.19,
+    "disclosed_yoy_pct": -15.0,
+    "gap_pp": -6.19,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
+    "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html"
+   },
+   {
+    "period": "2026-10",
+    "base_period": "2025-10",
+    "value_usd": 27380000.0,
+    "base_metric": "bulletin_consolidated_revenue_usd",
+    "base_value_usd": 26470000.0,
+    "implied_yoy_pct": 3.44,
+    "disclosed_yoy_pct": 6.0,
+    "gap_pp": -2.56,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/461-fmc-tin-vắn-hoạt-động-tháng-10-2026-hợp-nhất.html",
+    "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/428-fmc-tin-vắn-hoạt-động-tháng-10-2025-hợp-nhất.html"
+   },
+   {
+    "period": "2026-11",
+    "base_period": "2025-11",
+    "value_usd": 20330000.0,
+    "base_metric": "bulletin_consolidated_revenue_usd",
+    "base_value_usd": 16160000.0,
+    "implied_yoy_pct": 25.8,
+    "disclosed_yoy_pct": 26.0,
+    "gap_pp": -0.2,
+    "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/466-fmc-tin-vắn-hoạt-động-tháng-11-2026-hợp-nhất.html",
+    "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/429-fmc-tin-vắn-hoạt-động-tháng-11-2025-hợp-nhất.html"
+   }
+  ],
   "metrics_any_scope": {
    "sales_usd": {
     "present": 49,
@@ -7497,6 +8752,6 @@
  "meta": {
   "source": "FMC (Thực phẩm Sao Ta) · bản tin hoạt động tháng (fimexvn.com, mục Tin Sao Ta), phạm vi hợp nhất",
   "as_of": "2026-12-02",
-  "note": "Chỉ số trong rows là phạm vi hợp nhất; mỗi số kèm URL, ngày công bố và câu trích. Cập nhật bằng scripts/update_fmc_monthly.py."
+  "note": "Các chỉ tiêu trong rows là phạm vi hợp nhất; reference_sales_usd là doanh số tham khảo chưa rõ phạm vi (chỉ hiển thị, không tính tăng trưởng). Mỗi số kèm URL, ngày công bố và câu trích. Cập nhật bằng scripts/update_fmc_monthly.py."
  }
 }
