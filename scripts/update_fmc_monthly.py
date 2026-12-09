@@ -12,7 +12,7 @@ Tệp:
 
 Chạy:
   python scripts/update_fmc_monthly.py              kiểm trang danh mục đầu tiên, đọc bản tin mới, dựng lại
-  python scripts/update_fmc_monthly.py --backfill   đọc toàn bộ danh mục
+  python scripts/update_fmc_monthly.py --backfill   đọc toàn bộ danh mục (bản tin không ghi hợp nhất vào nhóm tham khảo reference_sales_usd)
   python scripts/update_fmc_monthly.py --build-only dựng lại từ verified.json (không tải mạng)
   python scripts/update_fmc_monthly.py --scheduled  như mặc định nhưng chỉ chạy từ ngày 1 đến 15 (giờ Việt Nam)
 Lỗi mạng hoặc đổi cấu trúc trang: giữ nguyên dữ liệu đã có, ghi review.json, thoát mã 0 (không chặn CI).
@@ -54,7 +54,15 @@ METRICS = ['sales_usd', 'shrimp_production_tonnes', 'shrimp_sales_tonnes', 'agri
 P0 = ['sales_usd', 'shrimp_production_tonnes', 'shrimp_sales_tonnes']
 LABELS = {'sales_usd': ('Doanh số tiêu thụ', 'USD'), 'shrimp_production_tonnes': ('Tôm thành phẩm sản xuất', 'tấn'),
           'shrimp_sales_tonnes': ('Tôm thành phẩm tiêu thụ', 'tấn'), 'agricultural_production_tonnes': ('Nông sản sản xuất', 'tấn'),
-          'agricultural_sales_tonnes': ('Nông sản tiêu thụ', 'tấn'), 'bulletin_consolidated_revenue_usd': ('Doanh thu hợp nhất theo nhãn bản tin', 'USD')}
+          'agricultural_sales_tonnes': ('Nông sản tiêu thụ', 'tấn'), 'bulletin_consolidated_revenue_usd': ('Doanh thu hợp nhất theo nhãn bản tin', 'USD'),
+          'reference_sales_usd': ('Doanh số tham khảo · chưa rõ phạm vi', 'USD')}
+# Số tham khảo: doanh số riêng tháng chưa xác minh được phạm vi hợp nhất (bản tin FMC không ghi «hợp nhất», báo dẫn số sơ bộ/ước tính,
+# số suy ra từ hai kỳ lũy kế). Một tháng có thể có nhiều nguồn; chỉ dùng để hiển thị, không vào YoY/YTD/rolling.
+REF = 'reference_sales_usd'
+REF_RANK = {'reported': 0, 'preliminary': 1, 'estimate': 2, 'derived': 3}
+# Cột doanh số trên chart: mỗi tháng một cột theo thứ tự ưu tiên
+CHART_GROUPS = [('sales', 'sales_usd'), ('consolidated_revenue', 'bulletin_consolidated_revenue_usd'), ('reference', REF)]
+EVIDENCE_KEYS = ('scope', 'label_text', 'outlet', 'value_text', 'derivation', 'notes', 'attributed_to_fmc')
 
 
 # ---------------------------------------------------------------- đọc bản tin
@@ -247,7 +255,7 @@ def same(a, b) -> bool:
 
 def crawl(pages: int, verified: list[dict], review: list[dict]) -> int:
     """Đọc bản tin mới; thêm số mới vào verified, số mâu thuẫn vào review. Trả số quan sát thêm."""
-    have = {(o['period'], o['metric']): o for o in verified}
+    have = {(o['period'], o['metric']): o for o in verified if o['metric'] != REF}
     done = {o['source_url'] for o in verified}
     added = 0
     for url, title in listing(pages):
@@ -272,8 +280,16 @@ def crawl(pages: int, verified: list[dict], review: list[dict]) -> int:
         dump_json(raw_p, {'url': url, 'title': title, 'period': period, 'consolidated': consolidated, 'publication_date': date,
                           'fetched_at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
                           'sha256': hashlib.sha256(page.encode('utf-8')).hexdigest(), 'text': text, 'parsed': parsed})
-        if not consolidated:
-            continue   # phạm vi chưa xác minh: lưu bản tin, không đưa vào chuỗi hợp nhất
+        if not consolidated:   # phạm vi chưa xác minh: doanh số vào nhóm tham khảo, không vào chuỗi hợp nhất
+            rec = parsed.get('sales_usd')
+            if rec and not any(o['metric'] == REF and o['source_url'] == url for o in verified):
+                o = {'period': period, 'metric': REF, 'value': rec['value'], 'scope': 'unclear', 'status': 'reported', 'source_url': url,
+                     'publication_date': date, 'quote': rec['quote'], 'outlet': 'FMC · bản tin không ghi hợp nhất', 'label_text': 'Doanh số',
+                     'origin': 'crawler'}
+                if rec.get('disclosed_yoy_pct') is not None:
+                    o['disclosed_yoy_pct'] = rec['disclosed_yoy_pct']; o['disclosed_yoy_qualifier'] = rec.get('disclosed_yoy_qualifier')
+                verified.append(o); added += 1
+            continue
         if not parsed:
             review.append({'kind': 'parse_empty', 'url': url, 'title': title, 'period': period})
             continue
@@ -341,13 +357,30 @@ def vasep(path: Path = SHRIMP_MARKET) -> tuple[dict, dict]:
 
 
 def build(verified: list[dict], last: str | None = None, vn: tuple[dict, dict] | None = None) -> dict:
-    vals, ev = {}, {}
-    for o in verified:
-        vals[(o['period'], o['metric'])] = o['value']
+    vals, ev, refs_by = {}, {}, {}
+
+    def evidence(o):
         e = {'source_url': o['source_url'], 'publication_date': o.get('publication_date'), 'status': o.get('status', 'reported'), 'quote': o.get('quote')}
         if o.get('disclosed_yoy_pct') is not None:
             e['disclosed_yoy_pct'] = o['disclosed_yoy_pct']; e['disclosed_yoy_qualifier'] = o.get('disclosed_yoy_qualifier')
-        ev.setdefault(o['period'], {})[o['metric']] = e
+        e.update({k: o[k] for k in EVIDENCE_KEYS if o.get(k) not in (None, '')})
+        return e
+
+    for o in verified:
+        if o['metric'] == REF:
+            refs_by.setdefault(o['period'], []).append(o)
+            continue
+        vals[(o['period'], o['metric'])] = o['value']
+        ev.setdefault(o['period'], {})[o['metric']] = evidence(o)
+    for p, cands in refs_by.items():   # nhiều nguồn: chọn số đã công bố trước số sơ bộ/ước tính/suy ra, rồi bản đăng sớm nhất
+        cands.sort(key=lambda o: (REF_RANK.get(o.get('status'), 9), o.get('publication_date') or '9999'))
+        best = cands[0]
+        vals[(p, REF)] = best['value']
+        e = evidence(best)
+        if len(cands) > 1:
+            e['alternates'] = [{'value': o['value'], 'status': o.get('status'), 'outlet': o.get('outlet'), 'source_url': o['source_url'],
+                                'publication_date': o.get('publication_date')} for o in cands[1:]]
+        ev.setdefault(p, {})[REF] = e
     last = last or max([o['period'] for o in verified] + [START])
     ps = months(START, last)
     V, refs = vn if vn is not None else vasep()
@@ -387,22 +420,49 @@ def build(verified: list[dict], last: str | None = None, vn: tuple[dict, dict] |
         r['vn_shrimp_export_yoy_pct'] = vy
         r['relative_growth_pp'] = yoy['sales_usd'] - vy if yoy['sales_usd'] is not None and vy is not None else None
         r['industry_source_url'] = refs.get(p) if p in V else None
+        r[REF] = g(p, REF)
+        grp = next(((k, m) for k, m in CHART_GROUPS if g(p, m) is not None), None)
+        r['chart_sales'] = {'group': grp[0], 'metric': grp[1], 'value_usd': g(p, grp[1])} if grp else None
         r['evidence'] = ev.get(p, {})
         rows.append(r)
+
+    # YoY FMC công bố nhưng kỳ gốc chỉ có số khác nhãn (vd doanh số 08/2026 so doanh thu hợp nhất 08/2025): không tự tính YoY, đưa vào đối chiếu
+    cross = []
+    for p in ps:
+        d = (ev.get(p, {}).get('sales_usd') or {}).get('disclosed_yoy_pct')
+        b = shift(p, -12)
+        if d is None or g(p, 'sales_usd') is None or g(b, 'sales_usd') is not None:
+            continue
+        for k, m in CHART_GROUPS[1:]:
+            if g(b, m) is not None:
+                imp = pct(g(p, 'sales_usd'), g(b, m))
+                cross.append({'period': p, 'base_period': b, 'value_usd': g(p, 'sales_usd'), 'base_metric': m, 'base_value_usd': g(b, m),
+                              'implied_yoy_pct': round(imp, 2), 'disclosed_yoy_pct': d, 'gap_pp': round(imp - d, 2),
+                              'source_url': ev[p]['sales_usd']['source_url'], 'base_source_url': ev[b][m]['source_url']})
+                break
+
+    def display(sel):
+        n = {k: sum(1 for p in sel if (next((kk for kk, m in CHART_GROUPS if g(p, m) is not None), None)) == k) for k, _ in CHART_GROUPS}
+        return {'months': len(sel), 'with_bar': sum(n.values()), **n}
 
     def cov(m):
         have = [p for p in ps if g(p, m) is not None]
         return {'present': len(have), 'first': have[0] if have else None, 'last': have[-1] if have else None, 'missing': [p for p in ps if g(p, m) is None]}
     coverage = {'first': ps[0], 'last': ps[-1], 'target': len(ps),
                 'any_p0': sum(any(g(p, m) is not None for m in P0) for p in ps), 'all_p0': sum(all(g(p, m) is not None for m in P0) for p in ps),
-                'metrics': {m: cov(m) for m in METRICS}, 'reported_observations': len(verified), 'derived_observations': 0}
+                'metrics': {m: cov(m) for m in METRICS}, 'reference': cov(REF),
+                'chart_sales': {'all': display(ps), 'since_2024': display([p for p in ps if p >= '2024-01'])},
+                'reported_observations': sum(o.get('status') != 'derived' for o in verified),
+                'derived_observations': sum(o.get('status') == 'derived' for o in verified),
+                'cross_label_checks': cross}
     return {'rows': rows, 'coverage': coverage}
 
 
 def write_outputs(data: dict, verified: list[dict]) -> None:
     data['meta'] = {'source': 'FMC (Thực phẩm Sao Ta) · bản tin hoạt động tháng (fimexvn.com, mục Tin Sao Ta), phạm vi hợp nhất',
                     'as_of': max((o.get('publication_date') or '' for o in verified), default=None),   # ngày bản tin mới nhất: chạy lại không đổi dữ liệu thì file không đổi
-                    'note': 'Chỉ số trong rows là phạm vi hợp nhất; mỗi số kèm URL, ngày công bố và câu trích. Cập nhật bằng scripts/update_fmc_monthly.py.'}
+                    'note': 'Các chỉ tiêu trong rows là phạm vi hợp nhất; reference_sales_usd là doanh số tham khảo chưa rõ phạm vi (chỉ hiển thị, không tính tăng trưởng). '
+                            'Mỗi số kèm URL, ngày công bố và câu trích. Cập nhật bằng scripts/update_fmc_monthly.py.'}
     prev = (load_json(NORMALIZED, {}) or {}).get('coverage', {})
     if 'metrics_any_scope' in prev:   # độ phủ mọi phạm vi (gồm bản tin chưa hợp nhất) từ bàn giao 08/12/2026: giữ nguyên, không tự dựng lại
         data['coverage']['metrics_any_scope'] = prev['metrics_any_scope']
@@ -411,10 +471,16 @@ def write_outputs(data: dict, verified: list[dict]) -> None:
     dump_json(NORMALIZED, data)
     JS_OUT.write_bytes(('window.FMC_MONTHLY=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n').encode('utf-8'))
     buf = io.StringIO(); w = csv.writer(buf, lineterminator='\n')
-    w.writerow(['period', 'metric', 'label', 'value', 'unit', 'status', 'disclosed_yoy_pct', 'publication_date', 'source_url', 'quote'])
+    shown = {(r['period'], r['chart_sales']['metric']): r['evidence'][r['chart_sales']['metric']]['source_url'] for r in data['rows'] if r['chart_sales']}
+    group = {m: k for k, m in CHART_GROUPS}
+    w.writerow(['company', 'period', 'metric', 'label', 'chart_group', 'shown_on_chart', 'value', 'unit', 'scope', 'status', 'label_text', 'outlet',
+                'disclosed_yoy_pct', 'publication_date', 'source_url', 'quote', 'derivation', 'origin'])
     for o in verified:
         lab, unit = LABELS.get(o['metric'], (o['metric'], ''))
-        w.writerow([o['period'], o['metric'], lab, o['value'], unit, o.get('status'), o.get('disclosed_yoy_pct'), o.get('publication_date'), o['source_url'], o.get('quote')])
+        on = shown.get((o['period'], o['metric'])) == o['source_url']
+        w.writerow(['FMC', o['period'], o['metric'], lab, group.get(o['metric'], ''), 'yes' if on else 'no', o['value'], unit, o.get('scope'), o.get('status'),
+                    o.get('label_text'), o.get('outlet'), o.get('disclosed_yoy_pct'), o.get('publication_date'), o['source_url'], o.get('quote'),
+                    json.dumps(o['derivation'], ensure_ascii=False) if o.get('derivation') else '', o.get('origin')])
     CSV_OUT.write_bytes(('﻿' + buf.getvalue()).encode('utf-8'))
 
 
@@ -431,7 +497,7 @@ def main(argv: list[str]) -> int:
     review = load_json(REVIEW, [])
     if '--build-only' not in argv:
         try:
-            added = crawl(12 if '--backfill' in argv else 1, verified, review)
+            added = crawl(80 if '--backfill' in argv else 1, verified, review)   # --backfill: đi hết danh mục (dừng khi trang không còn bài mới)
             print(f'FMC: thêm {added} số mới.')
         except Exception as e:  # noqa: BLE001 — nguồn lỗi: giữ dữ liệu cũ
             review.append({'kind': 'listing_error', 'error': str(e)[:200], 'at': dt.date.today().isoformat()})
@@ -448,6 +514,10 @@ def main(argv: list[str]) -> int:
     dump_json(VERIFIED, verified)
     dump_json(REVIEW, uniq)
     data = build(verified)
+    for x in data['coverage']['cross_label_checks']:
+        if abs(x['gap_pp']) > YOY_TOL and not any(r.get('kind') == 'cross_label_yoy' and r.get('period') == x['period'] for r in uniq):
+            uniq.append({'kind': 'cross_label_yoy', **x, 'note': 'YoY FMC công bố lệch YoY suy từ số kỳ gốc khác nhãn; giữ trống YoY tự tính tới khi nối được định nghĩa.'})
+    dump_json(REVIEW, uniq)
     write_outputs(data, verified)
     c = data['coverage']
     print(f"FMC: {c['target']} tháng {c['first']}→{c['last']}, {c['any_p0']} tháng có chỉ tiêu chính, review {len(uniq)} mục.")

@@ -130,12 +130,16 @@ function draw() {
   }
   // Bay mượt tới phạm vi tài sản; trình duyệt tạm dừng vẽ (tab nền) thì hiệu ứng không chạy → sau 1 giây đặt thẳng khung nhìn.
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Khung bản đồ đang ẩn (tab chưa mở, kích thước 0) thì Leaflet tính ra tâm NaN → hoãn tới khi khung có kích thước.
+  let pendingGo = null;
+  const mapHidden = () => { const c = map.getContainer(); return !c.clientWidth || !c.clientHeight; };
   function go(b, zmax) {
+    if (mapHidden()) { pendingGo = [b, zmax]; return; }
     const opt = {padding: [36, 36], maxZoom: zmax};
     if (REDUCE) { map.fitBounds(b, {...opt, animate: false}); return; }
     map.flyToBounds(b, {...opt, duration: .6});
     const want = map.getBoundsZoom(b, false, L.point(72, 72)), tgt = b.getCenter();
-    setTimeout(() => { if (Math.abs(map.getZoom() - Math.min(want, zmax)) > .6 || map.getCenter().distanceTo(tgt) > 2500) { map.stop(); map.fitBounds(b, {...opt, animate: false}); } }, 1000);
+    setTimeout(() => { if (mapHidden()) { pendingGo = [b, zmax]; return; } if (Math.abs(map.getZoom() - Math.min(want, zmax)) > .6 || map.getCenter().distanceTo(tgt) > 2500) { map.stop(); map.fitBounds(b, {...opt, animate: false}); } }, 1000);
   }
   function fitTo(list) {
     if (!list.length) return;
@@ -158,7 +162,7 @@ function draw() {
     Promise.all([load(LEAF_CSS, true), load(MC_CSS, true), load(LEAF_JS), window.GAS_BASE ? null : load('app/vn-base.js'), window.KCN_PARKS_GEO ? null : load('../data/kcn-parks-geo.js').catch(() => null)]).then(() => load(MC_JS)).then(() => {
       L = window.L;
       map = L.map(box, {zoomSnap: .25, minZoom: 5, maxZoom: 13, attributionControl: false, scrollWheelZoom: false, maxBounds: [[3, 98], [26, 118]], maxBoundsViscosity: .9});
-      map.fitBounds(VN, {padding: [6, 6]});
+      if (box.clientWidth && box.clientHeight) map.fitBounds(VN, {padding: [6, 6]}); else { map.setView([16, 106], 5); pendingGo = [L.latLngBounds(VN), 6]; }
       L.control.attribution({prefix: false}).addAttribution('Nền, ranh giới tỉnh: Natural Earth, hợp nhất theo NQ 202/2025/QH15').addTo(map);
       L.geoJSON(window.GAS_BASE, {interactive: false, style: f => { const ro = f.properties.role; return ro === 'vn' || ro === 'vn-isl' ? {color: '#b9c3d8', weight: .9, fillColor: '#ffffff', fillOpacity: 1} : {color: '#e1e5ee', weight: .6, fillColor: '#f2f4f8', fillOpacity: 1}; }}).addTo(map);
       // 03/12/2026 người dùng: chia ranh giới địa phương — 34 tỉnh/thành hiện hành (data/kcn-parks-geo.js: Natural Earth 63 tỉnh cũ hợp nhất theo NQ 202/2025/QH15).
@@ -177,7 +181,7 @@ function draw() {
         iconCreateFunction: c => { const n = c.getChildCount(), s = n < 10 ? 28 : n < 50 ? 34 : 40; return L.divIcon({className: 'am-cl', html: `<span>${n}</span>`, iconSize: [s, s]}); }}).addTo(map);
       plain = L.layerGroup().addTo(map); labels = L.layerGroup().addTo(map);
       map.on('zoomend moveend', drawLabels);
-      new ResizeObserver(() => map.invalidateSize()).observe(box);
+      new ResizeObserver(() => { map.invalidateSize(); if (pendingGo && !mapHidden()) { const g = pendingGo; pendingGo = null; go(...g); } }).observe(box);
       root._amMap = map; // để kiểm tra (console)
       ready = true; render(true);
     }).catch(() => { box.textContent = 'Không tải được thư viện bản đồ.'; });

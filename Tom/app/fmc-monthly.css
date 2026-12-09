@@ -49,3 +49,25 @@
 .fmc-monthly .note-icon { font-size: 12px; color: #596272; margin-top: 8px; }
 .fmc-monthly .source-note { font-size: 12px; color: #596272; margin-top: 8px; }
 .fmc-monthly .fmc-kpis .card.kpi .value { font-size: clamp(18px, 1.8vw, 24px) !important; line-height: 1.2 !important; }
+.fmc-monthly .fmc-refs ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  max-height: 220px;
+  overflow: auto;
+}
+.fmc-monthly .fmc-refs li {
+  margin-block: 3px;
+}
+.fmc-monthly .fmc-refs {
+  margin-top: 9px;
+  font-size: 12px;
+  color: var(--muted, #596272);
+}
+.fmc-monthly [data-block-id="fmc-sales"] .fmc-canvas {
+  height: clamp(320px, 38vw, 340px);
+}
+@media (max-width: 700px) {
+  .fmc-monthly [data-block-id="fmc-sales"] .fmc-canvas {
+    height: 380px;
+  }
+}

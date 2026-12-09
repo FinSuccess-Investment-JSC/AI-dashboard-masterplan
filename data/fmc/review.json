@@ -1,1 +1,58 @@
-[]
+[
+ {
+  "kind": "cross_label_yoy",
+  "period": "2026-08",
+  "base_period": "2025-08",
+  "value_usd": 32100000.0,
+  "base_metric": "bulletin_consolidated_revenue_usd",
+  "base_value_usd": 40160000.0,
+  "implied_yoy_pct": -20.07,
+  "disclosed_yoy_pct": -13.0,
+  "gap_pp": -7.07,
+  "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/452-fmc-tin-vắn-hoạt-động-tháng-08-2026-hợp-nhất.html",
+  "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/425-fmc-tin-vắn-hoạt-động-tháng-8-2025-hợp-nhất.html",
+  "note": "YoY FMC công bố lệch YoY suy từ số kỳ gốc khác nhãn; giữ trống YoY tự tính tới khi nối được định nghĩa."
+ },
+ {
+  "kind": "cross_label_yoy",
+  "period": "2026-09",
+  "base_period": "2025-09",
+  "value_usd": 23280000.0,
+  "base_metric": "bulletin_consolidated_revenue_usd",
+  "base_value_usd": 29540000.0,
+  "implied_yoy_pct": -21.19,
+  "disclosed_yoy_pct": -15.0,
+  "gap_pp": -6.19,
+  "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/456-fmc-tin-vắn-hoạt-động-tháng-09-2026-hợp-nhất.html",
+  "base_source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/427-fmc-tin-vắn-hoạt-động-tháng-9-2025-hợp-nhất.html",
+  "note": "YoY FMC công bố lệch YoY suy từ số kỳ gốc khác nhãn; giữ trống YoY tự tính tới khi nối được định nghĩa."
+ },
+ {
+  "kind": "cross_label_yoy",
+  "period": "2023-09",
+  "base_period": "2022-09",
+  "value_usd": 20300000.0,
+  "base_metric": "reference_sales_usd",
+  "base_value_usd": 20100000.0,
+  "implied_yoy_pct": 0.99,
+  "disclosed_yoy_pct": 25.0,
+  "gap_pp": -24.0,
+  "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/355-fmc-thông-tin-cơ-bản-hoạt-động-tháng-09-2023-đã-hợp-nhất.html",
+  "base_source_url": "https://www.tinnhanhchungkhoan.vn/thuc-pham-sao-ta-fmc-doanh-so-tieu-thu-9-thang-dat-1817-trieu-usd-tang-175-post307015.html",
+  "note": "YoY FMC công bố lệch YoY suy từ số kỳ gốc khác nhãn; giữ trống YoY tự tính tới khi nối được định nghĩa."
+ },
+ {
+  "kind": "cross_label_yoy",
+  "period": "2023-05",
+  "base_period": "2022-05",
+  "value_usd": 10900000.0,
+  "base_metric": "reference_sales_usd",
+  "base_value_usd": 22200000.0,
+  "implied_yoy_pct": -50.9,
+  "disclosed_yoy_pct": -44.0,
+  "gap_pp": -6.9,
+  "source_url": "https://www.fimexvn.com/vi/m-tin-tuc-su-kien/m-tin-sao-ta/345-fmc-thông-tin-cơ-bản-hoạt-động-tháng-05-2023-có-hợp-nhất.html",
+  "base_source_url": "https://baodauthau.vn/thuc-pham-sao-ta-uoc-doanh-thu-5-thang-tang-truong-31-post124546.html",
+  "note": "YoY FMC công bố lệch YoY suy từ số kỳ gốc khác nhãn; giữ trống YoY tự tính tới khi nối được định nghĩa."
+ }
+]
