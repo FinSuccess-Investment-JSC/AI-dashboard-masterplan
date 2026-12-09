@@ -1,6 +1,6 @@
 # Báo cáo độ phủ dữ liệu — Global Pangasius Market Intelligence
 
-Dựng lúc 2026-12-06T09:56:32Z. Level A = đúng loài cá tra, đủ lượng và trị giá; B = nhóm cá da trơn/proxy; C = chỉ tổng hợp.
+Dựng lúc 2026-12-09T10:48:17Z. Level A = đúng loài cá tra, đủ lượng và trị giá; B = nhóm cá da trơn/proxy; C = chỉ tổng hợp.
 
 | Thị trường | Level | Tháng đầu | Tháng mới nhất | Số tháng có | Số tháng thiếu | Độ trễ (tháng) | Lượng | Trị giá | Chi tiết | Tự động |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -8,7 +8,7 @@ Dựng lúc 2026-12-06T09:56:32Z. Level A = đúng loài cá tra, đủ lượng
 | Trung Quốc đại lục | B | 2016-05 | 2024-12 | 104 | 16 | 24 | có | có | HS6 | có |
 | Colombia | B | 2023-01 | 2026-04 | 40 | 96 | 8 | có | có | HS6 | có |
 | Chile | B | 2025-04 | 2026-09 | 18 | 123 | 3 | có | có | HS6 | có |
-| Thái Lan | B | 2026-02 | 2026-05 | 4 | 133 | 7 | có | có | HS6 | có |
+| Thái Lan | B | 2026-01 | 2026-05 | 5 | 132 | 7 | có | có | HS6 | có |
 | Singapore | B | 2023-01 | 2026-03 | 39 | 96 | 9 | có | có | HS6 | có |
 | Indonesia | B | 2025-06 | 2026-09 | 14 | 127 | 3 | có | có | HS6 | có |
 | Hà Lan | B | 2025-11 | 2026-09 | 11 | 130 | 3 | có | có | HS6; chỉ nhập từ Việt Nam/Trung Quốc (World gồm nội khối → không nạp) | có |
@@ -26,7 +26,7 @@ Dựng lúc 2026-12-06T09:56:32Z. Level A = đúng loài cá tra, đủ lượng
 | Bỉ | B | — | — | 0 | — | — | — | — | chưa dựng: chưa tải (chưa có file Comtrade) | có |
 | Ý | B | — | — | 0 | — | — | — | — | chưa dựng: chưa tải (chưa có file Comtrade) | có |
 | Pháp | B | — | — | 0 | — | — | — | — | chưa dựng: chưa tải (chưa có file Comtrade) | có |
-| Xuất khẩu Việt Nam (tổng, VASEP/Hải quan) | C | 2023-01 | 2026-10 | 42 | 4 | 1 | không | có | tổng toàn ngành theo tháng; theo thị trường chỉ theo năm | không |
+| Xuất khẩu Việt Nam (tổng, VASEP/Hải quan) | C | 2023-01 | 2026-11 | 43 | 4 | 1 | không | có | tổng toàn ngành theo tháng; theo thị trường chỉ theo năm | không |
 
 ## Chart giai đoạn 2 (EU & Anh, Mỹ Latinh, ASEAN)
 

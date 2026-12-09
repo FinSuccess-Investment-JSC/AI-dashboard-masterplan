@@ -253,6 +253,8 @@ def build():
         if l['key'] != 'mfn':
             docs.append([l['start'], 'tariff', f'{l["label"]}: {str(l["pct"]).replace(".", ",")}% có hiệu lực', l['source']])
     docs.append(['2026-02-24', 'tariff', 'Thuế đối ứng IEEPA ngừng thu', 'CBP CSMS 67834313'])
+    for x in tar.get('proposals', []):   # văn bản đề xuất: chỉ vào timeline, không thành lớp thuế (09/12/2026)
+        docs.append([x['date'], 'tariff', x['label'], x['source']])
     for e in iuu['events']:
         d = e['date'] if len(e['date']) == 10 else None
         if d:

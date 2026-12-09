@@ -70,10 +70,16 @@ def week_key(d):
 
 
 def weekly(series):
-    """Một giá trị mỗi tuần = quan sát muộn nhất trong tuần (không nội suy)."""
+    """Một giá trị mỗi tuần = quan sát muộn nhất trong tuần (không nội suy).
+    Tuần có cả quan sát thứ Hai–thứ Sáu lẫn quan sát thứ Bảy/Chủ nhật thì lấy quan sát ngày thường muộn nhất (09/12/2026):
+    WiData có lúc ghi điểm tuần vào Chủ nhật, còn bảng giá VASEP Đồng Tháp đổi kỳ vào thứ Bảy (vd 28/11–04/12), nên điểm Chủ nhật
+    29/11 (giá kỳ mới) từng ghi đè giá kỳ 21–27/11 của cùng tuần. Tuần chỉ có điểm cuối tuần thì giữ như cũ."""
     w = {}
     for d in sorted(series):
-        w[week_key(d)] = (d, series[d])
+        k = week_key(d)
+        if k in w and dt.date.fromisoformat(d).weekday() >= 5 and dt.date.fromisoformat(w[k][0]).weekday() < 5:
+            continue
+        w[k] = (d, series[d])
     return w
 
 
@@ -129,7 +135,7 @@ def main(fetch=False):
         'weeks': weeks,
         'series': {k: [W[k][w][1] if w in W[k] else None for w in weeks] for k in WI},
         'obs_date': {k: [W[k][w][0] if w in W[k] else None for w in weeks] for k in WI},
-        'units': {'raw': 'nghìn đ/kg', 'fry': 'nghìn đ/kg', 'soymeal': 'USD/tấn', 'corn': 'US cent/bushel'},
+        'units': {'raw': 'nghìn đ/kg', 'fry': 'nghìn đ/kg', 'soymeal': 'USD/short ton', 'corn': 'US cent/bushel'},
         'ids': WI,
         'note': 'WiData nén chuỗi ngày về ngày cuối tuần khi truy vấn 1 năm; mỗi tuần lấy quan sát muộn nhất.'}
 
@@ -141,11 +147,12 @@ def main(fetch=False):
     fish = fred('PFISHUSDM', fetch)
     us = noaa(fetch)['months']
     months = sorted(set(raw_m) | set(fx) | set(fish) | set(us))
-    months = [m for m in months if m >= '2019-01']
+    # Bỏ tháng đang diễn ra: bình quân tháng từ 1–2 tuần đầu không so được với các tháng đủ (09/12/2026).
+    months = [m for m in months if '2019-01' <= m < dt.date.today().strftime('%Y-%m')]
     out['blocks']['monthly'] = {
         'months': months,
         'raw_vnd': [raw_m.get(m) for m in months],          # nghìn đ/kg
-        'soymeal_usd': [soy_m.get(m) for m in months],     # USD/tấn
+        'soymeal_usd': [soy_m.get(m) for m in months],     # USD/short ton (đơn vị niêm yết CBOT, không quy đổi)
         'corn_usc': [corn_m.get(m) for m in months],       # US cent/bushel
         'fx': [round(fx[m], 2) if m in fx else None for m in months],   # VND/USD, tỷ giá trung tâm bình quân tháng
         'fishmeal_usd': [fish.get(m) for m in months],     # USD/tấn

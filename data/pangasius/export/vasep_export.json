@@ -728,6 +728,19 @@
    "source_date": "2026-11-23",
    "source_url": "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-tien-sat-moc-2-ty-usd-du-trung-quoc-va-my-giam-trong-thang-10-38864.html",
    "quote": "Riêng tháng 10, kim ngạch đạt 232 triệu USD, tăng 7% so với cùng kỳ, là tháng có kim ngạch cao nhất từ đầu năm."
+  },
+  {
+   "period": "2026-11",
+   "period_type": "M",
+   "metric": "value",
+   "market_code": "TOTAL",
+   "value_musd": 223.1,
+   "yoy_pct": 14.5,
+   "data_status": "reported",
+   "source_name": "VASEP (vasep.com.vn), số liệu Hải quan Việt Nam",
+   "source_date": "2026-12-01",
+   "source_url": "https://vasep.com.vn/san-pham-xuat-khau/tin-tong-hop/xuat-nhap-khau/xuat-khau-thuy-san-thang-11-duy-tri-da-tang-ca-nam-huong-toi-12-5-ty-usd-38886.html",
+   "quote": "(vasep.com.vn) Bảng \"Xuất khẩu thủy sản theo sản phẩm chính (triệu USD)\", dòng Cá tra: Tháng 11/2026 223,1 | +14,5 | 11 tháng 2026 2.187,4 | +10,5. Bài ghi: \"Xuất khẩu thủy sản Việt Nam tháng 11/2026 ước đạt 1,1 tỷ USD\" (số tháng 11 là số ước tính, có thể được điều chỉnh)."
   }
  ]
 }

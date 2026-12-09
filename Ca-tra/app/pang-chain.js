@@ -39,7 +39,7 @@ function drawWeekly(c, s, e, datasets, opts) {
 /* pg-301 Giá cá tra giống */
 {const F = WS.fry || [];
  if (F.filter(fin).length >= 26) {
-  const c = K.card('pg-301', 'Giá cá tra giống (nghìn đ/kg)', 'giá theo tuần · Đồng bằng sông Cửu Long · đường xám: cùng tuần năm trước');
+  const c = K.card('pg-301', 'Giá cá tra giống (nghìn đ/kg)', 'giá theo tuần · Đồng Tháp, giá thấp trong khoảng giá VASEP · đường xám: cùng tuần năm trước');
   let mode = 'time', span = '36', spanCtl = null;
   const drawTime = () => {
     const [s, e] = windowFrom(['fry'], span), idx = range(s, e);
@@ -68,26 +68,26 @@ function drawWeekly(c, s, e, datasets, opts) {
   const yr = WK.map((w, i) => w.slice(0, 4) === y ? F[i] : null).filter(fin);
   K.insight(c, `Tuần từ ${day(WK[e])}: cá giống ${nf(L, 0)} nghìn đ/kg` + (fin(P) ? ` (${sg(pct(L, P), 0)}% so cùng tuần năm trước)` : '') +
     `; từ đầu năm ${y} giá dao động ${nf(Math.min(...yr), 0)}–${nf(Math.max(...yr), 0)} nghìn đ/kg.`);
-  items.in.push({q: 'Giá cá giống đang cao hay thấp so với các năm trước?', id: 'pg-q-301', meta: `nghìn đ/kg · tuần, đến tuần ${day(WK[e])} · Đồng bằng sông Cửu Long`, take: ['pg-301']});
+  items.in.push({q: 'Giá cá giống đang cao hay thấp so với các năm trước?', id: 'pg-q-301', meta: `nghìn đ/kg · tuần, đến tuần ${day(WK[e])} · Đồng Tháp`, take: ['pg-301']});
  }}
 
 /* pg-302 Bã đậu nành và ngô CBOT */
 {const S = WS.soymeal || [], O = WS.corn || [];
  if (S.filter(fin).length >= 26) {
-  const c = K.card('pg-302', 'Giá bã đậu nành và ngô CBOT', 'hợp đồng tương lai sàn Chicago · đóng cửa cuối tuần · bã đậu nành trục trái (USD/tấn), ngô trục phải (US cent/bushel)');
+  const c = K.card('pg-302', 'Giá bã đậu nành và ngô CBOT', 'hợp đồng tương lai sàn Chicago · đóng cửa cuối tuần · bã đậu nành trục trái (USD/short ton), ngô trục phải (US cent/bushel)');
   const render = span => {
     const [s, e] = windowFrom(['soymeal', 'corn'], span), idx = range(s, e);
     drawWeekly(c, s, e, [
-      line('Bã đậu nành (USD/tấn)', idx.map(i => S[i]), C.navy, {spanGaps: true}),
+      line('Bã đậu nành (USD/short ton)', idx.map(i => S[i]), C.navy, {spanGaps: true}),
       line('Ngô (US cent/bushel)', idx.map(i => O[i]), C.gold, {spanGaps: true, yAxisID: 'y1'})],
       {plugins: {tooltip: {callbacks: {title: weekTitle, label: x => `${x.dataset.label}: ${nf(x.parsed.y, 1)}`}}},
-       scales: {x: K.xAxis(), y: K.axis('USD/tấn', {beginAtZero: false}), y1: K.axis('US cent/bushel', {position: 'right', beginAtZero: false, grid: {display: false}})}});
+       scales: {x: K.xAxis(), y: K.axis('USD/short ton', {beginAtZero: false}), y1: K.axis('US cent/bushel', {position: 'right', beginAtZero: false, grid: {display: false}})}});
   };
   K.seg(c, [['6', '6 tháng'], ['12', '1 năm'], ['36', '3 năm'], ['all', 'Tất cả']], '12', render); render('12');
   K.src(c, 'WiData (CBOT, hợp đồng tương lai bã đậu nành và ngô)');
   const e = lastIdx(S), eo = lastIdx(O);
-  K.insight(c, `Tuần từ ${day(WK[e])}: bã đậu nành ${nf(S[e], 1)} USD/tấn (${sg(pct(S[e], yearAgo(S, e)), 1)}% so cùng kỳ), ngô ${nf(O[eo], 1)} US cent/bushel (${sg(pct(O[eo], yearAgo(O, eo)), 1)}%).`);
-  items.in.push({q: 'Nguyên liệu đạm thực vật của thức ăn cá đang rẻ hay đắt?', id: 'pg-q-302', meta: `USD/tấn · US cent/bushel · tuần, đến tuần ${day(WK[e])} · CBOT`, take: ['pg-302']});
+  K.insight(c, `Tuần từ ${day(WK[e])}: bã đậu nành ${nf(S[e], 1)} USD/short ton (${sg(pct(S[e], yearAgo(S, e)), 1)}% so cùng kỳ), ngô ${nf(O[eo], 1)} US cent/bushel (${sg(pct(O[eo], yearAgo(O, eo)), 1)}%).`);
+  items.in.push({q: 'Nguyên liệu đạm thực vật của thức ăn cá đang rẻ hay đắt?', id: 'pg-q-302', meta: `USD/short ton · US cent/bushel · tuần, đến tuần ${day(WK[e])} · CBOT`, take: ['pg-302']});
  }}
 
 /* ---------- dữ liệu tháng ---------- */
@@ -143,7 +143,7 @@ items.in.push({q: 'Chi phí nuôi và thức ăn gồm những gì?', id: 'pg-q-
 /* pg-312 Giá cá tra nguyên liệu */
 {const F = WS.raw || [];
  if (F.filter(fin).length >= 26) {
-  const c = K.card('pg-312', 'Giá cá tra nguyên liệu (nghìn đ/kg)', 'cá tra thịt trắng · giá theo tuần · Đồng bằng sông Cửu Long · đường xám: cùng tuần năm trước');
+  const c = K.card('pg-312', 'Giá cá tra nguyên liệu (nghìn đ/kg)', 'cá tra thịt trắng · giá theo tuần · Đồng Tháp, giá thấp trong khoảng giá VASEP · đường xám: cùng tuần năm trước');
   const render = span => {
     const [s, e] = windowFrom(['raw'], span), idx = range(s, e);
     drawWeekly(c, s, e, [
@@ -157,7 +157,7 @@ items.in.push({q: 'Chi phí nuôi và thức ăn gồm những gì?', id: 'pg-q-
   const e = lastIdx(F), P = yearAgo(F, e), prevMax = Math.max(...F.slice(0, e).filter(fin)), first = WK[F.findIndex(fin)];
   K.insight(c, `Tuần từ ${day(WK[e])}: cá nguyên liệu ${nf(F[e], 1)} nghìn đ/kg` + (fin(P) ? ` (${sg(pct(F[e], P), 1)}% so cùng tuần năm trước)` : '') +
     (F[e] >= prevMax ? `, cao nhất kể từ ${first.slice(0, 4)}.` : `; đỉnh trước đó ${nf(prevMax, 1)} nghìn đ/kg.`));
-  items.prod.push({q: 'Giá cá nguyên liệu đang ở đâu so với cùng kỳ?', id: 'pg-q-312', meta: `nghìn đ/kg · tuần, đến tuần ${day(WK[e])} · Đồng bằng sông Cửu Long`, take: ['pg-312']});
+  items.prod.push({q: 'Giá cá nguyên liệu đang ở đâu so với cùng kỳ?', id: 'pg-q-312', meta: `nghìn đ/kg · tuần, đến tuần ${day(WK[e])} · Đồng Tháp`, take: ['pg-312']});
  }}
 // 02/12: bỏ ts-17 (cá giống dịch 7 tháng) — chuỗi dịch làm ô tóm tắt đầu tab đọc thành tháng tương lai; pg-301 đã có giá giống.
 

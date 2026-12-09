@@ -46,6 +46,7 @@ const qShow = p => String(p || '').replace(/^(\d{4})Q(\d)$/, 'Q$2/$1');
 function latest(src) {
   if (src === '@pe') { const r = SPB().sector_ratio?.by_sector?.['238']?.records; const d = r?.length ? r[r.length - 1][0] : null; return d ? {d, t: dmy(d)} : null; }
   if (src === '@fr') { const docs = SPB().federal_register?.cases?.[PANG ? 'pangasius' : 'shrimp']?.documents || []; const d = docs.map(x => x.date).filter(Boolean).sort().pop(); return d ? {d, t: dmy(d)} : null; }
+  if (src === '@pang') { const d = window.PANG_POLICY?.asof; return /^\d{4}-\d\d-\d\d$/.test(d || '') ? {d, t: dmy(d)} : null; }   // bảng văn bản cá tra (data/pangasius/policy, 09/12/2026)
   if (src === '@legal') { const d = (window.SECTOR_LEGAL?.RECENT || []).map(r => String(r[0]).split('/').reverse().join('-')).filter(x => /^\d{4}-\d\d-\d\d$/.test(x)).sort().pop(); return d ? {d, t: dmy(d)} : null; }
   if (src === '@fin') { const p = window.SEAFOOD_FIN?.periods?.at(-1); return p ? {d: qEnd(p), t: qShow(p)} : null; }
   if (src === '@cq') { const q = window.COMPANY_QUARTERLY?.quarters?.at(-1); const m = /^Q(\d)\/(\d{4})$/.exec(q || ''); return m ? {d: qEnd(`${m[2]}Q${m[1]}`), t: q} : null; }
@@ -160,7 +161,7 @@ const POLICY_SUBS = PANG ? [
     {k: 'iuu', t: 'IUU & MMPA', d: 'Thẻ vàng EU và cấm nhập theo MMPA — áp cho hải sản khai thác.', items: [Q_IUU]},
     {k: 'docs', t: 'Mới duyệt gần đây', d: 'Văn bản, kết luận 12 tháng qua, mới nhất trước.', items: []}];
 const POLICY = {k: 'policy', t: 'Chính sách', d: PANG ? 'CBPG cá tra theo doanh nghiệp → lịch POR, hoàng hôn → thuế Mỹ chung → IUU, MMPA; mỗi văn bản một mục.' : 'CBPG, CVD tôm → tổng thuế vào Mỹ → lịch POR → IUU, MMPA; mỗi văn bản một mục.',
-  asof: [['văn bản', '@fr', '@legal']], inner: POLICY_SUBS};
+  asof: [['văn bản', '@fr', '@legal', ...(PANG ? ['@pang'] : [])]], inner: POLICY_SUBS};
 const INNER = new Set(POLICY_SUBS.map(s => s.k));
 // Cá tra (02/12/2026, người dùng: dữ liệu ít, tổ chức chưa ổn → làm lại theo luồng Điện): các module app/pang-*.js
 // tự tạo card + đăng ký câu hỏi qua PangKit.section(key, items); khóa: map, outlook, world, export, chain, policy:<k>, fin, listed.
