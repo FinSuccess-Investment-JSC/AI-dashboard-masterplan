@@ -231,9 +231,6 @@
       windows.map((n, i) => plot(`Rolling ${n}M`, r => millions(r.sales_rolling_usd[n]), i)),
       {modes: windows.map((n, i) => plot(`Rolling ${n}M`, r => r.sales_rolling_yoy_pct[n], i)),
         note: 'Mỗi cửa sổ cần đủ số liệu của tất cả các tháng. Rolling 12M xuất hiện khi có đủ 12 tháng liền nhau.'});
-    card(sales, 'ytd', 'Tiến độ doanh số lũy kế qua các năm', 'triệu USD',
-      [plot('Lũy kế', r => millions(r.sales_ytd_usd), 0)], {overlay: true,
-        note: 'Lũy kế dừng ở tháng đầu tiên thiếu số liệu của từng năm.'});
     card(sales, 'season', 'Mùa vụ doanh số tiêu thụ', 'triệu USD',
       [plot('Doanh số', r => millions(r.sales_usd), 0)], {overlay: true, note: salesNote});
 
