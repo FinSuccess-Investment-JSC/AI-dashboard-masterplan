@@ -428,6 +428,8 @@ def aggregate_value(tickers: dict, members: Callable[[str], list], calendar: lis
 # ======================================================================
 LIQ_DEFAULT = {'min_value': 1e9, 'lookback': 60, 'min_freq': 0.95, 'freq_lookback': 60, 'min_listed': 120}
 
+LIQW_LOOKBACK = 60
+
 PRESETS = {
     'equal_weight': {'weighting': 'ew', 'liq_filter': None, 'cap_limit': None},
     'cap_weighted': {'weighting': 'cap', 'liq_filter': None, 'cap_limit': None},
@@ -438,7 +440,9 @@ PRESETS = {
 def _formula(weighting, liq, cap_limit, rebalance, basis, use_ff):
     w = {'ew': 'w_i = 1/N (tỷ trọng đều)',
          'cap': ('w_i = vốn hóa free-float_i / tổng' if use_ff else 'w_i = vốn hóa thường_i / tổng (giá thô × số cp lưu hành; không phải free-float)')
-         + '; thiếu số cp của bất kỳ mã nào thì cả kỳ dùng 1/N và ghi cờ'}[weighting]
+         + '; thiếu số cp của bất kỳ mã nào thì cả kỳ dùng 1/N và ghi cờ',
+         'liqw': f'w_i = trung vị GTGD khớp lệnh {LIQW_LOOKBACK} phiên_i / tổng (phiên không giao dịch tính 0 đồng; '
+                 'mã thanh khoản thấp nhận tỷ trọng nhỏ thay vì 1/N); chưa đủ dữ liệu GTGD của mọi mã thì cả kỳ dùng 1/N và ghi cờ'}[weighting]
     s = w
     if liq:
         s += (f"; chỉ mã có trung vị GTGD {liq['lookback']} phiên ≥ {liq['min_value'] / 1e9:g} tỷ đồng, "
@@ -537,6 +541,15 @@ def build_basket(calendar: list, tickers: dict, members: Callable[[str], list], 
                         cap_basis = 'free_float' if ff_ok else 'total_shares'
                         any_ff_used = any_ff_used or ff_ok
                         excl_note = []
+                elif weighting == 'liqw':
+                    mvs = {t: liquidity(tickers[t], i, (LIQW_LOOKBACK,))['median_value'].get(LIQW_LOOKBACK) for t in elig}
+                    tot = sum(x for x in mvs.values() if x)
+                    if any(x is None for x in mvs.values()) or tot <= 0:
+                        fallback = 'ew_missing_liquidity'
+                        w = {t: 1 / len(elig) for t in elig}
+                    else:
+                        w = {t: (mvs[t] or 0) / tot for t in elig}
+                    excl_note = []
                 else:
                     w = {t: 1 / len(elig) for t in elig}
                     excl_note = []

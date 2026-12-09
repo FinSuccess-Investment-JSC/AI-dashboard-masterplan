@@ -220,6 +220,7 @@ def main():
             'cap_total': cr.basket_preset(cal, TK, mem, 'cap_weighted', basis='total', start=CAP_START),
             'liq_price': cr.basket_preset(cal, TK, mem, 'liquidity_adjusted', basis='price', start=CAP_START),
             'liq_total': cr.basket_preset(cal, TK, mem, 'liquidity_adjusted', basis='total', start=CAP_START),
+            'liqw_price': cr.build_basket(cal, TK, mem, 'liqw', 'price'),
         }
         old = dict((d, x) for d, x in v['basket'])
         old_l = [old.get(d) for d in cal]
@@ -340,7 +341,10 @@ def main():
                 continue
             i0, i1 = cr._on_or_before(cal, a), cr._on_or_before(cal, b)
             tr = {t: (None if TK[t].lv_p[i0] is None or TK[t].lv_p[i1] is None else TK[t].lv_p[i1] / TK[t].lv_p[i0] - 1) for t in tick}
-            contrib[wn] = rr({'start': cb['start'], 'end': cb['end'], 'basket_ret': cb['basket_ret'], 'by_ticker': cb['by_ticker'], 'ticker_ret': tr})
+            cl = cr.contributions(B['liqw_price'], TK, a, b)
+            wl = weights_at(B['liqw_price'], TK, cl['start']) if cl else None
+            contrib[wn] = rr({'start': cb['start'], 'end': cb['end'], 'basket_ret': cb['basket_ret'], 'by_ticker': cb['by_ticker'], 'ticker_ret': tr,
+                              'liqw': cl and {'basket_ret': cl['basket_ret'], 'by_ticker': cl['by_ticker'], 'w_start': wl}})
         excl = {x['ticker'] for x in v.get('fin_excluded') or []}
         agg_t = [t for t in (v.get('fin_tickers') or tick) if t not in excl and t in tickers]
         valuation = valuation_monthly(cal, tickers, fin, mk, agg_t)

@@ -449,7 +449,8 @@ function heatmap(card, Dx) {
   const draw = () => {
     const W0 = host.clientWidth || 600, narrow = W0 < 520, ink = PH_INK();
     const Lw = narrow ? 92 : 116, top = 30, rh = narrow ? 26 : 24, gap = 3;
-    const cw = Math.max(n > 24 ? 7 : 5, (W0 - Lw - 4) / n), W = Math.ceil(Lw + cw * n + 4), H = top + ORDER.length * (rh + gap) + 2;
+    const cw = Math.max(n > 24 ? 7 : 5, (W0 - Lw - 4) / n), W = Math.ceil(Lw + cw * n + 4), yE = top + ORDER.length * (rh + gap) + 14, hE = narrow ? 54 : 62, H = yE + hE + 4;
+    const oniM = new Map(ONI.filter(r => r.known <= Dx).map(r => [r.p, r])), OMAX = 2.5, y0 = yE + hE / 2, oy = v => y0 - Math.max(-OMAX, Math.min(OMAX, v)) / OMAX * (hE / 2 - 2);
     const hatch = dark() ? '#4B5563' : '#C4CCDA';
     let s = `<svg class="chart cy-hm-svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Pha chu kỳ sản lượng theo tháng, ${n} tháng tới ${mLabel(end)}">
       <defs><pattern id="cyHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="${hatch}" stroke-width="1.3"/></pattern></defs>`;
@@ -472,13 +473,28 @@ function heatmap(card, Dx) {
         else s += `<rect ${a} fill="${phc(st0)[0]}"${PH4.includes(st0) ? '' : ' fill-opacity=".55"'}/>`;
       });
     });
+    // Dải ENSO (ONI, NOAA CPC) cùng cột tháng: ±0,5 °C là vùng trung tính; trên = El Niño (thường ít mưa), dưới = La Niña (thường mưa nhiều)
+    const oc = dark() ? '#C98BB0' : '#861C52';
+    s += `<text x="8" y="${yE + 12}" font-size="${narrow ? 11 : 12}" font-weight="600" fill="${ink.ink}">ENSO (ONI)</text>`
+      + `<text x="8" y="${yE + 27}" font-size="10" fill="${ink.mut}">°C · ↑ El Niño</text><text x="8" y="${yE + 40}" font-size="10" fill="${ink.mut}">↓ La Niña</text>`
+      + `<rect x="${Lw}" y="${oy(0.5).toFixed(1)}" width="${(cw * n).toFixed(1)}" height="${(oy(-0.5) - oy(0.5)).toFixed(1)}" fill="${dark() ? 'rgba(255,255,255,.05)' : 'rgba(29,38,120,.045)'}"/>`
+      + `<line x1="${Lw}" x2="${(Lw + cw * n).toFixed(1)}" y1="${y0}" y2="${y0}" stroke="${ink.axis}" stroke-width="1"/>`;
+    M.forEach((p, i) => {
+      const r = oniM.get(p), x = Lw + i * cw, w = Math.max(1, cw - 2).toFixed(1);
+      if (!r) return;
+      const yv = oy(r.v), strong = Math.abs(r.v) >= 0.5;
+      s += `<rect data-oni="${i}" x="${x.toFixed(1)}" y="${Math.min(yv, y0).toFixed(1)}" width="${w}" height="${Math.max(1, Math.abs(yv - y0)).toFixed(1)}" fill="${oc}" fill-opacity="${strong ? 0.9 : 0.4}"/>`
+        + `<rect data-oni="${i}" x="${x.toFixed(1)}" y="${yE}" width="${w}" height="${hE}" fill="transparent"/>`;
+    });
     const xl = Lw + (n - 1) * cw;
-    s += `<rect x="${(xl - 1.5).toFixed(1)}" y="${top - 3}" width="${(cw + 1).toFixed(1)}" height="${ORDER.length * (rh + gap) + 2}" rx="3" fill="none" stroke="${dark() ? '#F5F5F5' : '#1D2678'}" stroke-width="1.6" pointer-events="none"/></svg>`;
+    s += `<rect x="${(xl - 1.5).toFixed(1)}" y="${top - 3}" width="${(cw + 1).toFixed(1)}" height="${yE + hE - top + 5}" rx="3" fill="none" stroke="${dark() ? '#F5F5F5' : '#1D2678'}" stroke-width="1.6" pointer-events="none"/></svg>`;
     const sc = host.querySelector('.cy-hm-scroll') || host.appendChild(el('div', 'cy-hm-scroll'));
     sc.innerHTML = s; if (W > W0) sc.scrollLeft = W;
     const svg = sc.querySelector('svg');
     svg.style.setProperty('height', H + 'px', 'important'); svg.style.setProperty('width', W + 'px', 'important');  // khung chung trên mobile có quy tắc cao cho svg
     const info = t => { const j = +t.dataset.j, i = +t.dataset.i, vk = ORDER[j], p = M[i], r = rowsBy[j].known.get(p), lt = rowsBy[j].all.get(p); return {vk, p, r, lt}; };
+    const oniTip = i => { const p = M[i], r = oniM.get(p); if (!r) return null; const k = r.v >= 0.5 ? 'nghiêng El Niño (thường ít mưa, nước về hồ kém)' : r.v <= -0.5 ? 'nghiêng La Niña (thường mưa nhiều, nước về hồ tốt)' : 'trung tính';
+      return `<b>ENSO · ${mLabel(p)}</b><span>ONI${r.season ? ' (' + esc(r.season) + ')' : ''}: <b>${r.v > 0 ? '+' : ''}${nf(r.v, 2)} °C</b> – ${k}</span><span>Nguồn: NOAA CPC – Oceanic Niño Index</span>`; };
     const tipHtml = ({vk, p, r, lt}, touch) => {
       const head = `<b>${esc(vName(vk))} · ${mLabel(p)}</b>`;
       if (!r || !fin(r.g3)) return lt && fin(lt.g3) ? `${head}<span>Chưa công bố tại ${dmy(Dx)} (ngày biết ${dmy(lt.known)})</span>` : `${head}<span>Thiếu dữ liệu${r?.flag ? ': ' + esc(r.flag) : lt?.flag ? ': ' + esc(lt.flag) : ''}</span>`;
@@ -489,10 +505,11 @@ function heatmap(card, Dx) {
     };
     let ptype = 'mouse';
     svg.addEventListener('pointerdown', e => { ptype = e.pointerType; });
-    svg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const t = e.target.closest('rect[data-j]'); hmTip(t ? tipHtml(info(t)) : null, e); });
+    svg.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const o = e.target.closest('rect[data-oni]'); if (o) { hmTip(oniTip(+o.dataset.oni), e); return; } const t = e.target.closest('rect[data-j]'); hmTip(t ? tipHtml(info(t)) : null, e); });
     svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hmTip(null); });
     svg.addEventListener('click', e => {
       const lab = e.target.closest('.cy-hm-l'); if (lab) { setView(lab.dataset.view); return; }
+      const o = e.target.closest('rect[data-oni]'); if (o) { cmState.tap = null; hmTip(oniTip(+o.dataset.oni), e); return; }
       const t = e.target.closest('rect[data-j]'); if (!t) { hmTip(null); cmState.tap = null; return; }
       const c = info(t), touch = (e.pointerType || ptype) !== 'mouse', key = t.dataset.j + ':' + t.dataset.i;
       const ok = c.r && fin(c.r.g3) && c.r.known;
@@ -536,12 +553,12 @@ function cycleCluster(Dx) {
       <div class="pw-src">Nguồn: ${src}</div></div>
     <div class="card cy-card" data-block-id="cy-heatmap" id="cy-c-heatmap">
       <div class="chart-title">Pha từng tháng của các phân ngành</div>
-      <div class="chart-sub cy-howto"><b>Cách đọc:</b> mỗi ô là pha của một tháng; rê chuột/chạm để xem số, bấm ô để xem trang tại ngày số đó được biết.</div>
+      <div class="chart-sub cy-howto"><b>Cách đọc:</b> mỗi ô là pha của một tháng; rê chuột/chạm để xem số, bấm ô để xem trang tại ngày số đó được biết. Dải ENSO bên dưới cùng cột tháng: cột lên = El Niño (thường ít mưa, thủy điện yếu), cột xuống = La Niña (thường mưa nhiều); nền nhạt = vùng trung tính ±0,5 °C.</div>
       <div class="cy-ctl"><span class="cy-lb">Số tháng</span>${seg('hm', [[12, '12'], [24, '24'], [36, '36']], cmState.hm)}</div>
       <div class="cy-host" data-cm="heat" data-no-recap></div>
       <div class="cy-legend cy-hm-lg">${hmLegend()}</div>
       ${st.asof ? `<div class="cy-cm-note">Tại ${dmy(st.asof)}: chỉ tô các tháng đã công bố tới ngày đó; các tháng công bố sau không hiện.</div>` : ''}
-      <div class="pw-src">Nguồn: ${src}</div></div>
+      <div class="pw-src">Nguồn: ${src}; ENSO: NOAA CPC – Oceanic Niño Index (ONI, trung bình trượt 3 tháng, đặt ở tháng cuối mùa)</div></div>
   </div></div>`;
 }
 function drawCluster(host, Dx) {
@@ -557,23 +574,6 @@ function drawCluster(host, Dx) {
   }));
 }
 const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${Math.min(1, a).toFixed(2)})`; };
-function statusTable(Dx) {
-  const rows = ORDER.filter(hasContent).map(vk => {
-    const S = C.summary(P, vk, Dx), f = S.fin?.row, v3 = C.relView(S.px.r3), t3 = C.pxVerdict(S.px.r3), b = betaAdj(vk, Dx);
-    return `<tr data-view="${vk}" class="${vk === st.view ? 'on' : ''}" tabindex="0" aria-label="Chọn ${esc(P.views[vk].label)}">
-      <th scope="row"><i class="cy-dot" style="background:${VCOL[vk]}"></i>${esc(P.views[vk].label)}</th>
-      <td>${f ? `<b>${esc(finShort(f))}</b><small>${qLabel(f.q)} · pha lợi nhuận ${esc(f.phase === 'unclear' ? 'chưa rõ' : (C.PHASE[f.phase] || '—').toLowerCase())}</small>` : '<span class="cy-na">chưa có quý đã công bố</span>'}</td>
-      <td>${v3 ? `<b>${esc(v3.ret)}</b><small>rổ ${S.tickers.length} mã</small>` : '<span class="cy-na">chưa đủ dữ liệu</span>'}</td>
-      <td class="${toneCls(t3?.tone)}">${v3 ? `<b>${esc(v3.excess)}</b><small>${esc(t3.text)}</small>` : '<span class="cy-na">—</span>'}</td>
-      <td>${b ? esc(b) : '<span class="cy-na" title="Chưa có: engine nghiên cứu sẽ cấp">—</span>'}</td></tr>`;
-  }).join('');
-  return `<div class="card cy-card cy-wide" data-block-id="cy-status">
-    <div class="chart-title">Từng phân ngành: lợi nhuận và giá cổ phiếu đang đi đâu?</div>
-    <div class="chart-sub cy-howto"><b>Cách đọc:</b> pha sản lượng xem ở cụm trên; lợi nhuận là BCTC quý của nhóm doanh nghiệp trong mẫu; giá là rổ cổ phiếu tỷ trọng đều 3 tháng gần nhất (tuyệt đối) và chênh so VN-Index (chưa điều chỉnh rủi ro). Bấm một dòng để chuyển phân ngành.</div>
-    <div class="tbl-wrap cy-scroll"><table class="cy-tbl cy-status"><thead><tr><th>Phân ngành</th><th>LNST cổ đông mẹ quý so cùng kỳ</th><th>Giá cổ phiếu 3T</th><th>So VN-Index (chưa điều chỉnh)</th><th>Sau điều chỉnh beta</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <div class="pw-src">Nguồn: GSO (Toàn ngành), EVN (theo nguồn); ${esc(finSrc())}; ${esc(SRC.px)}; tự tính</div>
-  </div>`;
-}
 function kpis(S) {
   const vk = st.view, o = S.op, r = o?.row, f = S.fin?.row, v3 = C.relView(S.px.r3), t3 = C.pxVerdict(S.px.r3), Dx = S.D;
   const all = vk === 'all' ? null : C.summary(P, 'all', st.asof);
@@ -616,12 +616,11 @@ function afterBlock() {
 function s1(host) {
   const S = C.summary(P, st.view, st.asof);
   const ins = insight1(S);
-  const known = `${ins ? `<p class="cy-insight">${ins}</p>` : ''}${kpis(S)}${nextLine(S)}${cycleCluster(S.D)}${statusTable(S.D)}`;
+  const known = `${ins ? `<p class="cy-insight">${ins}</p>` : ''}${kpis(S)}${nextLine(S)}${cycleCluster(S.D)}`;
   host.innerHTML = st.asof
     ? `<div class="cy-then"><div class="cy-blk-h">Thông tin đã biết lúc ${dmy(st.asof)} <small>chỉ số đã công bố tới ngày này</small></div>${known}</div>${afterBlock()}`
     : known;
   drawCluster(host.querySelector('.cy-cm-wrap'), S.D);
-  host.querySelectorAll('.cy-status tr[data-view]').forEach(tr => { const go = () => setView(tr.dataset.view); tr.addEventListener('click', go); tr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } }); });
   return S;
 }
 
@@ -1164,27 +1163,31 @@ function basketsCard(grid, start, end) {
   const reb = k => use.map(i => fin(ch[k][i]) && fin(ch[k][k0]) ? +(ch[k][i] / ch[k][k0] * 100).toFixed(2) : null);
   const nb = (R.rebalance_summary?.liq_price?.n_eligible_by_rebalance || []).filter(r => r[0] >= ch.months[k0] && r[0] <= end), nNR = nb.filter(r => r[1] < NR).length, N = R.tickers.length;
   const le = liqElig(st.view, D());
-  const c = dcard('cy-s5-baskets', 'Đổi cách tính trọng số, rổ có đi khác không?', `Ba rổ price return cùng gốc 100 tại ${mLabel(ch.months[k0])} · giá trị cuối tháng`, `${SRC.px}; số cp ngầm định VNDirect; tự tính`,
-    `Rổ vốn hóa dùng vốn hóa thường (giá × số cp lưu hành), <b>không phải free-float</b>, có từ 01/2018. Rổ lọc thanh khoản: mã có trung vị GTGD 60 phiên ≥ 1 tỷ, tần suất giao dịch ≥ 95%, trần 30%/mã, phần còn lại tiền mặt 0%${nb.length ? `; ${nNR}/${nb.length} lần tái cân bằng trong khoảng có &lt; ${NR} mã đạt (không đại diện)` : ''}${le ? `; lần gần nhất ${le[1]}/${N} mã đạt` : ''}.`,
-    'ba đường cùng gốc 100; khoảng cách giữa các đường là ảnh hưởng của cách đặt trọng số. Khi rổ lọc thanh khoản có dưới 3 mã đạt, đường này chủ yếu là tiền mặt nên không dùng để kết luận.');
+  const c = dcard('cy-s5-baskets', 'Đổi cách tính trọng số, rổ có đi khác không?', `${ch.liqw_price ? 'Bốn' : 'Ba'} rổ price return cùng gốc 100 tại ${mLabel(ch.months[k0])} · giá trị cuối tháng`, `${SRC.px}; số cp ngầm định VNDirect; tự tính`,
+    `Rổ theo thanh khoản: tỷ trọng = trung vị GTGD khớp lệnh 60 phiên / tổng, đặt lại đầu mỗi quý. Rổ vốn hóa dùng vốn hóa thường (giá × số cp lưu hành), <b>không phải free-float</b>, có từ 01/2018. Rổ lọc thanh khoản: mã có trung vị GTGD 60 phiên ≥ 1 tỷ, tần suất giao dịch ≥ 95%, trần 30%/mã, phần còn lại tiền mặt 0%${nb.length ? `; ${nNR}/${nb.length} lần tái cân bằng trong khoảng có &lt; ${NR} mã đạt (không đại diện)` : ''}${le ? `; lần gần nhất ${le[1]}/${N} mã đạt` : ''}.`,
+    'các đường cùng gốc 100; khoảng cách giữa các đường là ảnh hưởng của cách đặt trọng số. Khi rổ lọc thanh khoản có dưới 3 mã đạt, đường này chủ yếu là tiền mặt nên không dùng để kết luận.');
   grid.append(c);
   if (k0 == null) { c.querySelector('.cy-host').innerHTML = '<p class="cy-empty">Chưa đủ dữ liệu trong khoảng đang chọn.</p>'; return; }
-  mountLine(c, use.map(i => mLabel(ch.months[i])), [{name: 'Tỷ trọng đều', color: COL.basket, values: reb('ew_price')}, {name: 'Vốn hóa thường', color: '#159A9C', values: reb('cap_price')}, {name: `Lọc thanh khoản${le && le[1] < NR ? ' (không đại diện)' : ''}`, color: '#D08700', values: reb('liq_price')}],
+  mountLine(c, use.map(i => mLabel(ch.months[i])), [{name: 'Tỷ trọng đều', color: COL.basket, values: reb('ew_price')}, {name: 'Vốn hóa thường', color: '#159A9C', values: reb('cap_price')}, ...(ch.liqw_price ? [{name: 'Theo thanh khoản (GTGD 60 phiên)', color: '#861C52', values: reb('liqw_price')}] : []), {name: `Lọc thanh khoản${le && le[1] < NR ? ' (không đại diện)' : ''}`, color: '#D08700', values: reb('liq_price')}],
     {unit: 'chỉ số', digits: 1, aria: 'Ba cách đặt trọng số rổ'});
 }
 function stockContribCard(grid, lateNote) {
   const R = RV(), W = R.contrib || {}, keys = ['3M', '1Y', '3Y', '5Y'].filter(k => W[k]);
   if (!keys.length) return;
   if (!W[ui6.contrib]) ui6.contrib = keys[0];
-  const X = W[ui6.contrib], ts = R.tickers.filter(t => fin(X.by_ticker[t])), up = ts.filter(t => X.ticker_ret[t] > 0).length;
+  const X0 = W[ui6.contrib], L = X0.liqw, X = L ? {...X0, basket_ret: L.basket_ret, by_ticker: L.by_ticker} : X0;
+  const ts = R.tickers.filter(t => fin(X.by_ticker[t])), up = ts.filter(t => X0.ticker_ret[t] > 0).length;
+  const wS = L?.w_start || {}, lab = t => fin(wS[t]) ? `${t} (${nf(wS[t] * 100, wS[t] < 0.01 ? 1 : 0)}%)` : t;
   const name = {'3M': '3 tháng', '1Y': '1 năm', '3Y': '3 năm', '5Y': '5 năm'};
-  const c = dcard('cy-s5-contrib', 'Mã nào kéo lợi suất rổ?', `Đóng góp từng mã vào lợi suất rổ tỷ trọng đều price return (đ.p.), ${dmy(X.start)}–${dmy(X.end)} · rổ ${pct(X.basket_ret)} · ${up}/${ts.length} mã tăng giá`, `${SRC.px}; tự tính`,
-    `Tổng các cột bằng lợi suất rổ (kể cả qua tái cân bằng).${lateNote}`, 'cột trên 0 là mã làm rổ tăng, dưới 0 là mã làm rổ giảm; độ lớn gồm cả tỷ trọng của mã trong kỳ.');
+  const thin = ts.filter(t => fin(wS[t]) && wS[t] < 0.02);
+  const c = dcard('cy-s5-contrib', 'Mã nào kéo lợi suất rổ?', `Đóng góp từng mã vào lợi suất rổ ${L ? 'tỷ trọng theo thanh khoản' : 'tỷ trọng đều'} price return (đ.p.), ${dmy(X.start)}–${dmy(X.end)} · rổ ${pct(X.basket_ret)} · ${up}/${ts.length} mã tăng giá${L ? ' · trong ngoặc: tỷ trọng đầu kỳ' : ''}`, `${SRC.px}; khớp lệnh VNDirect; tự tính`,
+    `Tổng các cột bằng lợi suất rổ (kể cả qua tái cân bằng).${L ? ` Tỷ trọng mỗi mã = trung vị GTGD khớp lệnh 60 phiên / tổng của rổ, đặt lại đầu mỗi quý bằng số đã có tới ngày đó; mã gần như không mua bán được nhận tỷ trọng rất nhỏ thay vì chia đều.${thin.length ? ` ${thin.join(', ')} dưới 2% tỷ trọng nên gần như không ảnh hưởng.` : ''} Nếu chia đều 1/N: rổ ${pct(X0.basket_ret)}.` : ''}${lateNote}`,
+    'cột trên 0 là mã làm rổ tăng, dưới 0 là mã làm rổ giảm; độ lớn gồm cả tỷ trọng thanh khoản của mã trong kỳ.');
   grid.append(c);
   const ctl = el('div', 'cy-ctl', `<div class="cy-pills cy-seg" role="group" aria-label="Cửa sổ">${keys.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === ui6.contrib}">${name[k]}</button>`).join('')}</div>`);
   c.querySelector('.chart-sub:not(.cy-howto)').after(ctl);
   ctl.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.k === ui6.contrib) return; ui6.contrib = b.dataset.k; const g = c.parentNode, nx = c.nextSibling; c.remove(); stockContribCard(g, lateNote); g.insertBefore(g.lastChild, nx); });
-  mountLine(c, ts, [{name: 'Đóng góp tăng', color: COL.up, values: ts.map(t => X.by_ticker[t] >= 0 ? p100(X.by_ticker[t]) : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ts.map(t => X.by_ticker[t] < 0 ? p100(X.by_ticker[t]) : null)}],
+  mountLine(c, ts.map(lab), [{name: 'Đóng góp tăng', color: COL.up, values: ts.map(t => X.by_ticker[t] >= 0 ? p100(X.by_ticker[t]) : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ts.map(t => X.by_ticker[t] < 0 ? p100(X.by_ticker[t]) : null)}],
     {unit: 'đ.p.', digits: 1, native: 'stack', stackable: true, zero: true, time: false, aria: 'Đóng góp lợi suất từng mã'});
 }
 function liqCards(grid, start, end, lateNote) {
