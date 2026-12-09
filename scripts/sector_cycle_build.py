@@ -76,7 +76,7 @@ def _asof_filter(rows, as_of):
 
 
 # ---------------- vận hành & pha ----------------
-def build_op(opcfg: dict, view_cfg: dict, phase_cfg: dict, mode: str, as_of=None):
+def build_op(opcfg: dict, view_cfg: dict, phase_cfg: dict, mode: str, as_of=None, regime_flags=None):
     rows = _asof_filter(_call(opcfg['adapter']), as_of)
     rows = [x for x in rows if x['p'] is not None]
     if not rows:
@@ -95,7 +95,9 @@ def build_op(opcfg: dict, view_cfg: dict, phase_cfg: dict, mode: str, as_of=None
         g1 = ce.growth(full[p], full.get(ce.month_add(p, -12)))
         flag = next((x.get('flag') for x in rows if x['p'] == p and x.get('flag')), None)
         out_rows.append({'p': p, 'v': r(full[p], 4), 'sum3': r(s3[p], 4), 'g3': r(g3[p]), 'g1': r(g1), 'd': None, 'phase': None,
-                         'regime': None, 'signal': False, 'known': known[p], 'flag': flag})
+                         'regime': None, 'signal': False, 'known': known[p], 'flag': flag,
+                         **({'excl_bt': True} if any(f.get('exclude_from_backtest') and f['from'] <= p <= f['to']
+                                                     for f in (regime_flags or {}).values()) else {})})
     events = []
     lag = phase_cfg['lag']
     if view_cfg.get('no_phase'):
@@ -166,7 +168,7 @@ def fin_aggregate(fin, mk, agg, cfg, as_of=None):
             known, basis = None, None
         s = lambda k, qq, ts: sum(val(t, k, qq) for t in ts)  # noqa: E731
         rev = s('revenue', q, have) if have else None
-        gross = s('gross', q, have) if have else None
+        gross = s('gross', q, have) if have and all(val(t, 'gross', q) is not None for t in have) else None
         npat = s('npat_parent', q, have) if have else None
         row = {'q': q, 'n': len(have), 'n_total': len(agg), 'sample': sample, 'known': known, 'known_basis': basis,
                'known_note': None if basis == 'report_date' else ('Ngày công bố ước theo hạn quy định (thiếu ngày nạp BCTC)' if basis else None),
@@ -501,7 +503,7 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
         opid = vc['op']
         opcfg = {**cfg['ops'][opid], 'id': opid}
         try:
-            o, events = build_op(opcfg, vc, ph, mode, as_of)
+            o, events = build_op(opcfg, vc, ph, mode, as_of, cfg.get('regime_flags'))
         except Exception as e:  # adapter lỗi: view không có vận hành, không đổi cả bản dựng
             raise RuntimeError(f'adapter vận hành {opid} lỗi: {e}') from e
         ops_cache[opid] = o

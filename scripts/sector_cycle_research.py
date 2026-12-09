@@ -70,6 +70,9 @@ def _sd(x):
     return math.sqrt(sum((v - m) ** 2 for v in x) / (len(x) - 1))
 
 
+EXCL_STATE = '_excl'
+
+
 def month_index(d):
     return int(d[:4]) * 12 + int(d[5:7])
 
@@ -156,6 +159,10 @@ def state_rows(rows, field='phase', skip=('unclear',), merge_gap=2):
     last_run = {}   # state -> index trong runs
     for x in seq:
         s = x.get(field)
+        if s == EXCL_STATE:   # giai đoạn bị loại (cờ regime): ngắt hẳn, không gộp episode hai bên
+            prev = object()
+            last_run.clear()
+            continue
         if s is None or s in skip:
             prev = object()
             continue
@@ -644,6 +651,8 @@ def run(cycle, mk, key, out_dir):
 
         # ---- backtest theo pha/trạng thái ----
         rows = (v.get('op') or {}).get('rows') or []
+        # giai đoạn bị cờ regime (vd Covid) bị loại khỏi backtest: che trạng thái, episode bị ngắt
+        rows = [{**x, 'phase': EXCL_STATE, 'regime': EXCL_STATE} if x.get('excl_bt') else x for x in rows]
         dims = [d for d in ('phase', 'regime') if sum(1 for x in rows if x.get(d)) >= max(1, len(rows) // 2)]
         if cycle.get('mode') == 'momentum' and 'phase' in dims and not any(x.get('phase') not in (None, 'unclear') for x in rows):
             dims.remove('phase')

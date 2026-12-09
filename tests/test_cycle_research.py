@@ -531,3 +531,12 @@ class PhaseSensitivityTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=1)
+
+
+def test_excl_state_breaks_episodes():
+    import importlib
+    R = importlib.import_module('sector_cycle_research')
+    rows = [{'p': f'2020-{m:02d}', 'known': f'2020-{m:02d}-06', 'phase': ph}
+            for m, ph in [(1, 'slowdown'), (2, 'expansion'), (3, '_excl'), (4, '_excl'), (5, 'slowdown')]]
+    out = R.state_rows(rows, 'phase', ('unclear',), 2)
+    assert [x['ep'] for x in out] == [0, 1, 2]   # slowdown sau đoạn bị loại là episode mới, không gộp với trước đó
