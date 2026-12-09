@@ -432,7 +432,7 @@ function timeChart(kind, host, spec) {
       return {label: s.label, data: s.data, type: bar ? 'bar' : 'line', yAxisID: s.yAxis || 'y', hidden: !!s.hidden, order: bar ? 2 : 1,
         borderColor: c, backgroundColor: bar ? c : (s.fill || kind === 'area') ? c + '33' : c, borderWidth: bar ? 0 : s.width || (s.baseline ? 1.4 : 1.8), borderDash: s.dash || s.baseline ? [6, 4] : [],
         pointRadius: 0, pointHoverRadius: 3, tension: 0, spanGaps: false, fill: !bar && (s.fill || kind === 'area') ? (stacked ? '-1' : 'origin') : false,
-        stack: bar && stacked ? (s.stack || 's') : undefined, barPercentage: .85, categoryPercentage: .9, _k: s.key};
+        stack: bar && stacked ? (s.stack || 's') : (kind === 'area' ? undefined : '_line' + i),  /* 09/12/2026: đường (Tổng, Cơ sở) trong chart cột chồng không cộng dồn lên nhau */ barPercentage: .85, categoryPercentage: .9, _k: s.key};
     });
     if (kind === 'area' && stacked && ds.length) ds[0].fill = 'origin';
     const axis = (id, title, pos) => ({position: pos, stacked: !!stacked, min: spec.min, max: spec.max, title: {display: !!title, text: title, color: t.text, font: {size: 11, weight: '600'}},
