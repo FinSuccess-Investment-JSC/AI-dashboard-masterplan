@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:57:41+00:00",
- "commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
+ "generated_at": "2026-12-09T00:09:50+00:00",
+ "commit": "618e6457c9fb61f009f2ba5b7455b48f3536c911",
  "edges": [
   {
    "from": "source:oil.eia-spot",
@@ -5030,6 +5030,96 @@
   {
    "from": "source:materials.wi.steel_brand",
    "to": "block:Vat-lieu-xay-dung/index.html#xd-mp-brand",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "file:data/xd-asphalt-dash.js",
+   "kind": "produces"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-r",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-imp",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-src",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-mir",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-dom",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-dem",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-fin",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-m",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-unit",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-wc",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.asphalt.dash",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-asph-cash",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.glass_tile",
+   "to": "file:data/xd-glass-dash.js",
+   "kind": "produces"
+  },
+  {
+   "from": "source:materials.glass_tile",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-glass-rev",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.glass_tile",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-glass-gp",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.glass_tile",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-glass-e",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.glass_tile",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-glass-peer",
+   "kind": "feeds_block"
+  },
+  {
+   "from": "source:materials.glass_tile",
+   "to": "block:Vat-lieu-xay-dung/index.html#xd-glass-inv",
    "kind": "feeds_block"
   },
   {
@@ -10799,6 +10889,16 @@
   },
   {
    "from": "file:data/vlxd-policy.js",
+   "to": "page:Vat-lieu-xay-dung/index.html",
+   "kind": "loaded_by"
+  },
+  {
+   "from": "file:data/xd-asphalt-dash.js",
+   "to": "page:Vat-lieu-xay-dung/index.html",
+   "kind": "loaded_by"
+  },
+  {
+   "from": "file:data/xd-glass-dash.js",
    "to": "page:Vat-lieu-xay-dung/index.html",
    "kind": "loaded_by"
   },
@@ -17877,6 +17977,42 @@
    ],
    "blocks": [],
    "sources": []
+  },
+  "data/xd-asphalt-dash.js": {
+   "pages": [
+    "Vat-lieu-xay-dung/index.html"
+   ],
+   "blocks": [
+    "xd-asph-cash",
+    "xd-asph-dem",
+    "xd-asph-dom",
+    "xd-asph-fin",
+    "xd-asph-imp",
+    "xd-asph-m",
+    "xd-asph-mir",
+    "xd-asph-r",
+    "xd-asph-src",
+    "xd-asph-unit",
+    "xd-asph-wc"
+   ],
+   "sources": [
+    "materials.asphalt.dash"
+   ]
+  },
+  "data/xd-glass-dash.js": {
+   "pages": [
+    "Vat-lieu-xay-dung/index.html"
+   ],
+   "blocks": [
+    "xd-glass-e",
+    "xd-glass-gp",
+    "xd-glass-inv",
+    "xd-glass-peer",
+    "xd-glass-rev"
+   ],
+   "sources": [
+    "materials.glass_tile"
+   ]
   },
   "data/xd-manual.js": {
    "pages": [

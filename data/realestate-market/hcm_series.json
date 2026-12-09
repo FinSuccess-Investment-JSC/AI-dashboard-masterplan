@@ -488,12 +488,25 @@
  {
   "quarter": "Q3/2026",
   "city": "HCMC",
-  "price": null,
-  "price_unit": null,
-  "new_supply": null,
+  "price": 75,
+  "price_unit": "VND mn/m2 (thong thuy, excl. VAT & maintenance)",
+  "new_supply": 3267,
   "sold": null,
-  "absorption_pct": null,
-  "note": "CBRE Q3/2026 HCMC not found published (checked 2026-10-28).",
-  "sources": []
+  "absorption_pct": 45,
+  "note": "Merged HCMC (incl. Binh Duong, BR-VT) per CBRE. -2.3% QoQ; 3,267 apartments launched (+30 land-attached, press says -53% YoY); 45% = new-launch absorption, -24 pts vs Q2 (73%). Price scope same as Q2/2026 (merged basis), NOT comparable with 2025 old-HCMC series. Figures from Vietnamese press quoting CBRE Q3/2026; CBRE original report not opened (no public PDF found).",
+  "sources": [
+   {
+    "label": "Nguoi Quan Sat (CBRE Q3/2026, 21/11/2026): price 75, absorption 45%",
+    "url": "https://nguoiquansat.vn/gia-chung-cu-tp-hcm-giam-ve-muc-binh-quan-75-trieu-dong-m2-chu-dau-tu-day-manh-uu-dai-329317.html"
+   },
+   {
+    "label": "Tien Phong (CBRE Q3/2026, 30/11/2026): price 75, absorption 45%",
+    "url": "https://tienphong.vn/gia-binh-quan-can-ho-thu-cap-ha-noi-tphcm-giam-ve-60-trieum2-post1898829.tpo"
+   },
+   {
+    "label": "Viet Bao (CBRE Q3/2026, 25/10/2026): 3,267 launches, absorption 45%",
+    "url": "https://vietbao.vn/thi-truong-nha-o-tp-hcm-ky-vong-luc-day-tu-ha-tang-va-chinh-sach-612911.html"
+   }
+  ]
  }
 ]

@@ -433,7 +433,7 @@ function asofOf(key) {
     industry: [['sản lượng xi măng', mL(lastOf(S.cem))], ['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(MAT)]],
     cement: [['than', lastOf(S.coal) ? dmy(lastOf(S.coal)) : null], ['sản lượng', mL(lastOf(S.cem))], ['', qOf(CEM)]],
     stone: [['giá đá', mL(lastOf(WIC.stone_1x2?.records))], ['', qOf(STN)]],
-    asphalt: [['SHFE', lastOf(S.asph) ? dmy(lastOf(S.asph)) : null], ['', qOf(ASP)]],
+    asphalt: [['SHFE', lastOf(S.asph) ? dmy(lastOf(S.asph)) : null], ['giá PLC', mL(window.XD_ASPHALT_DASH?.domestic?.months?.at(-1))], ['', qOf(ASP)]],
     glass: [['IIP', mL(lastOf(M.iip_nonmetal?.records))], ['', qOf(GLS)]]
   }[key] || [];
   const t = L.filter(x => x[1]).map(([l, d]) => (l ? l + ' ' : '') + d).join(' · ');
@@ -447,8 +447,8 @@ const GOALS = {
   industry: 'Bốn nhóm vật liệu cùng lúc: chuỗi số so cùng kỳ, doanh thu và biên gộp theo nhóm.',
   cement: 'HT1, BCC: giá than → sản lượng → tiêu thụ nội địa, xuất khẩu → biên gộp.',
   stone: 'VLB, KSB, DHA: công suất mỏ → giá đá → biên gộp.',
-  asphalt: 'PLC: giá nhựa đường tham chiếu quốc tế → biên gộp.',
-  glass: 'VGC: công suất → sản xuất sản phẩm khoáng phi kim → biên gộp.'
+  asphalt: 'PLC: giá nhựa đường quốc tế → nhập khẩu → giá bán trong nước → doanh thu, biên gộp, vốn lưu động.',
+  glass: 'Kính, gạch ốp lát, gạch ngói, sứ: giá đầu vào → sản xuất → xuất nhập khẩu → cung cầu → doanh thu, lợi nhuận gộp VGC theo nhóm.'
 };
 // Bảng nhiệt so cùng kỳ (sector-visuals.js dựng ở đầu tab Bức tranh cũ): mục đầu của sub-tab toàn ngành. Đặt trong câu hỏi thì
 // sector-visuals.js thấy đã có bảng, không dựng lại thẻ trôi.
@@ -554,6 +554,8 @@ function asphaltPane(p) {
   const x22 = take('xd-22'); if (x22) x22.append(el('div', 'pw-src-note', 'SHFE là giá hợp đồng tương lai nhựa đường sàn Thượng Hải (CNY/tấn), dùng làm giá tham chiếu quốc tế; không phải giá nhà thầu mua trong nước.'));
   // 26/11/2026 (người dùng): bỏ khâu "Giá mua trong nước" (bảng PLC xd-64) và "Chi phí thi công".
   block('xd-64')?.remove();
+  // 08/12/2026: nội dung tab dựng bởi xd-asphalt.js (data/xd-asphalt-dash.js); chỉ chừa thẻ SHFE + than (xd-22) để module đó dời xuống làm chart phụ của 4.1.
+  if (window.XD_ASPHALT_DASH) { if (x22) { x22.hidden = true; p.append(x22); } return; }
   p.append(kpiTiles([kAsph(), kRev(ASP, 'Doanh thu quý PLC', '?section=asphalt&g=asph-m#mt2'), kGm(ASP, 'Biên gộp PLC', '?section=asphalt&g=asph-m#mt2')]) || '',
     flow([['xd-st-asph-ref', 'Đầu vào', 'Giá tham chiếu quốc tế'], ['xd-st-asph-eff', 'Kết quả', 'Doanh thu và biên gộp PLC']]),
     stage('asph-ref', 'Đầu vào', 'Giá tham chiếu quốc tế'),
@@ -563,12 +565,15 @@ function asphaltPane(p) {
 }
 function glassPane(p) {
   block('xd-65')?.remove(); // 03/12/2026 (người dùng): bỏ bảng 5.1 "VGC: kính, gạch, sứ, kế hoạch, kết quả 6T/2026" cùng nhóm Đầu vào · Công suất
+  // 08/12/2026: tab con dựng ở app/xd-glass-tile.js (SectorBoot 960, số từ data/xd-glass-dash.js): ô số, bộ lọc nhóm sản phẩm, 5 khâu.
+  // Ở đây chỉ dời thẻ IIP (xd-25) vào câu hỏi; module xếp vào khâu Sản xuất. Thiếu dữ liệu tab con thì giữ khung cũ (ô số, biên gộp VGC hợp nhất).
+  const iip = panel('glass-s', '5.1', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính, không riêng kính, gạch; tháng 1–2 lệch do Tết.');
+  if (window.XD_GLASS_DASH) { p.append(iip); return; }
   p.append(kpiTiles([kIip(), kRev(GLS, 'Doanh thu quý VGC', '?section=glass&g=glass-eff#mt2'), kGm(GLS, 'Biên gộp VGC (hợp nhất)', '?section=glass&g=glass-eff#mt2')]) || '',
     flow([['xd-st-glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'], ['xd-st-glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC']]),
-    stage('glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'),
-    panel('glass-s', '5.1', 'Sản xuất sản phẩm khoáng phi kim đang tăng hay chậm lại?', take('xd-25'), 'IIP gộp xi măng, gạch, kính; không tách riêng kính, gạch.'),
+    stage('glass-sales', 'Sản xuất', 'Sản xuất khoáng phi kim'), iip,
     stage('glass-eff', 'Kết quả', 'Doanh thu và biên gộp VGC'),
-    panel('glass-e', '5.2', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp. Số riêng mảng vật liệu chỉ có khi doanh nghiệp công bố: doanh thu kính Q1/2026 792 tỷ đồng (+214%) theo bảng VGC.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
+    panel('glass-e', '5.2', 'Biên gộp VGC đang cải thiện hay thu hẹp?', [gmChart(GLS, 'Biên gộp VGC theo quý (%)', 'Số hợp nhất gồm cả khu công nghiệp.'), revChart(GLS, 'Doanh thu thuần VGC theo quý (tỷ đồng)', 'Gồm cả khu công nghiệp.')]));
 }
 // Chính sách (sub-tab cuối): văn bản theo nhóm khâu từ data/construction/hub.json; trang Xây dựng: giao vốn, đấu thầu & PPP.
 function policyPane(p) {

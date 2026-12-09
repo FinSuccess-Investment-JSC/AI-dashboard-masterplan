@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:57:41+00:00",
- "commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
+ "generated_at": "2026-12-09T00:09:50+00:00",
+ "commit": "618e6457c9fb61f009f2ba5b7455b48f3536c911",
  "derived_from": "updates/registry.json + data/update-status.json",
  "sources": [
   {
@@ -7618,6 +7618,80 @@
     "xd-mp-brand"
    ],
    "data_file": "data/material-prices.js",
+   "feeds": [],
+   "crawler_status": null,
+   "latest_available_period": null,
+   "last_successful_run": null,
+   "fallback_source": null,
+   "license_or_usage_restrictions": null
+  },
+  {
+   "source_id": "materials.asphalt.dash",
+   "source_name": "UN Comtrade · Cục Thống kê · BCTC PLC · Sở Xây dựng Ninh Bình, Hưng Yên, Hải Phòng · SHFE, IMF (FRED)",
+   "source_url": "https://comtradeapi.un.org/public/v1/preview/C/M/HS",
+   "domain": "comtradeapi.un.org",
+   "reliability_tier_hint": "Unverified",
+   "title": "VLXD › Nhựa đường: nhập khẩu HS 271320 (Comtrade Việt Nam, mirror nước xuất khẩu, NSO năm), PLC theo mảng và vốn lưu động, giá công bố 60/70 của Sở XD, gói dữ liệu của tab",
+   "pipeline_tier": "A",
+   "automation_class": "FULLY_AUTOMATABLE",
+   "registry_status": null,
+   "update_frequency": "daily",
+   "schedule": {
+    "type": "daily",
+    "at": "07:30"
+   },
+   "expected_publication_schedule": "Comtrade Việt Nam dừng ở T12/2023; mirror theo độ trễ từng nước (Singapore, Thái Lan, Malaysia…); BCTC quý PLC sau kỳ 20–45 ngày; Sở XD công bố giá tháng trễ ~1 tháng",
+   "access_method": "script",
+   "responsible_adapter": "python3 scripts/fetch_vlxd_trade.py --only comtrade; --only mirror → python3 scripts/build_vlxd_trade.py → python3 scripts/build_asphalt_fin.py → python3 scripts/build_vlxd_prices.py → python3 scripts/build_xd_asphalt_dash.py (cắt lát cho tab, không tải mạng); chạy trong scripts/ci_public_feeds.sh. Số giá Sở XD mới: đọc ảnh trang rồi thêm dòng vào data/raw/vlxd-prices/observations.csv.",
+   "page": "Vat-lieu-xay-dung/index.html",
+   "blocks": [
+    "xd-asph-r",
+    "xd-asph-imp",
+    "xd-asph-src",
+    "xd-asph-mir",
+    "xd-asph-dom",
+    "xd-asph-dem",
+    "xd-asph-fin",
+    "xd-asph-m",
+    "xd-asph-unit",
+    "xd-asph-wc",
+    "xd-asph-cash"
+   ],
+   "data_file": "data/xd-asphalt-dash.js",
+   "feeds": [],
+   "crawler_status": null,
+   "latest_available_period": null,
+   "last_successful_run": null,
+   "fallback_source": null,
+   "license_or_usage_restrictions": null
+  },
+  {
+   "source_id": "materials.glass_tile",
+   "source_name": "BCTC hợp nhất VGC (thuyết minh doanh thu, giá vốn) · VNDirect finfo",
+   "source_url": "https://api-finfo.vndirect.com.vn/v4/financial_statements",
+   "domain": "api-finfo.vndirect.com.vn",
+   "reliability_tier_hint": "Unverified",
+   "title": "VLXD › Kính & gạch: doanh thu, giá vốn theo nhóm sản phẩm VGC (thuyết minh BCTC quý), BCTC quý VIT, VHL, TTC, TCR, CVT; bản gọn của tab (thương mại Comtrade/NSO/mirror/WiData, giá đầu vào, căn hộ hoàn thành)",
+   "pipeline_tier": "A",
+   "automation_class": "FULLY_AUTOMATABLE",
+   "registry_status": null,
+   "update_frequency": "daily",
+   "schedule": {
+    "type": "daily",
+    "at": "07:30"
+   },
+   "expected_publication_schedule": "BCTC quý: 20–45 ngày sau quý; thuyết minh nhóm VGC chép tay vào data/raw/glass-tile-fin/vgc_notes khi có BCTC mới",
+   "access_method": "script",
+   "responsible_adapter": "python3 scripts/build_glass_tile_fin.py --fetch (BCTC nhóm so sánh; nhóm VGC dựng từ data/raw/glass-tile-fin/vgc_notes) → python3 scripts/build_xd_glass_dash.py (cắt lát từ vlxd-trade.json, glass-tile-fin.json, glass-tile-data.json, oil-gas.json, plastic-prices.json); chạy trong scripts/ci_public_feeds.sh",
+   "page": "Vat-lieu-xay-dung/index.html",
+   "blocks": [
+    "xd-glass-rev",
+    "xd-glass-gp",
+    "xd-glass-e",
+    "xd-glass-peer",
+    "xd-glass-inv"
+   ],
+   "data_file": "data/xd-glass-dash.js",
    "feeds": [],
    "crawler_status": null,
    "latest_available_period": null,

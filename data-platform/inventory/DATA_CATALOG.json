@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T17:57:41+00:00",
- "commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
+ "generated_at": "2026-12-09T00:09:50+00:00",
+ "commit": "618e6457c9fb61f009f2ba5b7455b48f3536c911",
  "files": [
   {
    "path": "data/agri/evidence.json",
@@ -77,8 +77,12 @@
    "used_by_scripts": [
     "scripts/agri_manifest.py",
     "scripts/build_agri.py",
+    "scripts/build_asphalt_fin.py",
+    "scripts/build_glass_tile_fin.py",
     "scripts/build_material_prices.py",
+    "scripts/build_vlxd_prices.py",
     "scripts/ci_public_feeds.sh",
+    "scripts/fetch_vlxd_prices.py",
     "scripts/ivc_material_prices.py",
     "scripts/gas_supply/nso_gas.py",
     "scripts/hydro/fetch_pow_hydro.py"
@@ -127,9 +131,13 @@
    "shape": null,
    "used_by_scripts": [
     "scripts/build_agri.py",
+    "scripts/build_asphalt_fin.py",
+    "scripts/build_glass_tile_fin.py",
     "scripts/build_material_prices.py",
+    "scripts/build_vlxd_prices.py",
     "scripts/ci_stage_data.sh",
     "scripts/fetch_agri_pinksheet.py",
+    "scripts/fetch_vlxd_prices.py",
     "scripts/update_fmc_monthly.py"
    ]
   },
@@ -419,6 +427,59 @@
    },
    "used_by_scripts": [
     "scripts/build_agri_wi.py"
+   ]
+  },
+  {
+   "path": "data/asphalt-fin.js",
+   "ext": "js",
+   "bytes": 100207,
+   "sha256": "68fa5376f1efb1befd42db0cb573413b78b2be27316f241ce3bb3262a39cb6a7",
+   "last_commit": null,
+   "twin": "data/asphalt-fin.json",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "js-assignment",
+   "shape": null,
+   "global": "ASPHALT_FIN",
+   "used_by_scripts": [
+    "scripts/build_asphalt_fin.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/asphalt-fin.json",
+   "ext": "json",
+   "bytes": 100185,
+   "sha256": "e610ac1a2b3bc13c52a71c4062e9aa02d2f3b64f73c04aefab4e2e3dcab043c0",
+   "last_commit": null,
+   "twin": "data/asphalt-fin.js",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 8,
+    "sample_keys": [
+     "schema",
+     "built_at",
+     "unit",
+     "periods",
+     "segment_labels",
+     "plc",
+     "coverage",
+     "sources"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_asphalt_fin.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/ci_stage_data.sh"
    ]
   },
   {
@@ -2436,7 +2497,7 @@
    "path": "data/beer-demand.js",
    "ext": "js",
    "bytes": 29147,
-   "sha256": "84aef326f0ad5147f10b0d2359b065c89282d404bec7257996581117270ed771",
+   "sha256": "8cf46ee58432228ff5e4cf15b51305513435c359a91c9661114b95f3be4629c7",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -2517,7 +2578,7 @@
    "path": "data/beer-input.js",
    "ext": "js",
    "bytes": 96390,
-   "sha256": "3489074962349b62ceb4fb395e8767aa37dbeacc9ecd035286d8128e4d438608",
+   "sha256": "95615fcc78b2847d7fe2cb04be304f63f0bc656fa0cc048ed478e74d6b3b42d8",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -2601,7 +2662,7 @@
    "path": "data/beer-overview.js",
    "ext": "js",
    "bytes": 5576,
-   "sha256": "f573f06e365e70865bb215f22527d7c6c84339203f4fff7adbb3c6d9c835be2c",
+   "sha256": "c06a3e9a6f6eefff0e9c3b40ba5a417df9786d4fde84c75243d65cc9beda85b1",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -2621,7 +2682,7 @@
    "path": "data/beer-policy.js",
    "ext": "js",
    "bytes": 66851,
-   "sha256": "4aaafe88b059e6bfb244000220bde3eb4c7c1bd46af4e2741e56a884c540435c",
+   "sha256": "c00cf71127163fd04566a584450783500d7eab40383216f4ba89d65a24523b86",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -3527,8 +3588,8 @@
   {
    "path": "data/company-valuation.js",
    "ext": "js",
-   "bytes": 278815,
-   "sha256": "0ddd1bd9ab1318b961ea6c107ea2377f5da74e0fabdc9e2827ae7859da502b65",
+   "bytes": 312533,
+   "sha256": "b022b1db8c0eaa56cfae3c754e82c2230a898fccdd4bf5dbbd79e8b9ed33e391",
    "last_commit": "2026-12-04T16:23:19+07:00",
    "twin": "data/company-valuation.json",
    "layer": "gold-wrapper",
@@ -3579,8 +3640,8 @@
   {
    "path": "data/company-valuation.json",
    "ext": "json",
-   "bytes": 489397,
-   "sha256": "d02fc17a7a47713838d738ebd3a769514af90ba128154ab31a21b1e049b67ffb",
+   "bytes": 552815,
+   "sha256": "d70652a18ca90ff124afd4275a7508263f371bbfdc11e902b4d21e303a1a313e",
    "last_commit": "2026-12-04T16:23:19+07:00",
    "twin": "data/company-valuation.js",
    "layer": "gold",
@@ -4207,6 +4268,7 @@
    "shape": null,
    "global": "XD_FIN",
    "used_by_scripts": [
+    "scripts/build_asphalt_fin.py",
     "scripts/build_xd_financials.py",
     "scripts/ci_stage_data.sh"
    ]
@@ -4242,6 +4304,7 @@
     ]
    },
    "used_by_scripts": [
+    "scripts/build_asphalt_fin.py",
     "scripts/build_xd_financials.py",
     "scripts/ci_stage_data.sh"
    ]
@@ -4292,7 +4355,8 @@
    "shape": null,
    "global": "CONSTRUCTION_PUBLIC",
    "used_by_scripts": [
-    "scripts/build_construction_policy.py"
+    "scripts/build_construction_policy.py",
+    "scripts/build_xd_asphalt_dash.py"
    ]
   },
   {
@@ -4321,7 +4385,8 @@
     ]
    },
    "used_by_scripts": [
-    "scripts/build_construction_policy.py"
+    "scripts/build_construction_policy.py",
+    "scripts/build_xd_asphalt_dash.py"
    ]
   },
   {
@@ -5194,7 +5259,7 @@
    "path": "data/dairy-overview.js",
    "ext": "js",
    "bytes": 8062,
-   "sha256": "01d1c23415f3000cbeaf01a37a8a194d65f26cb2be6f38f97c0c26227d7970ab",
+   "sha256": "a1fefdcf0833f9a97f1d4656888da95398ad624ef53c31ab2a5325496f861130",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -5214,7 +5279,7 @@
    "path": "data/dairy-policy.js",
    "ext": "js",
    "bytes": 68927,
-   "sha256": "947232bc4d8ef0434fe3f15a67c3513f4c5edec84a7bbb153ebeb47a27a255bd",
+   "sha256": "966f16fce3498bed37e9b4c82f46c91a88553f6a480c4e90a98db0f01999de8e",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -6226,8 +6291,8 @@
   {
    "path": "data/fertilizer-data.js",
    "ext": "js",
-   "bytes": 524173,
-   "sha256": "bad6036e7d40ccf90253124752feaf3942bae0f099870b72627b006a95846c22",
+   "bytes": 524553,
+   "sha256": "86cd395dd85c7565858e0fb3eee4ca3db557885ed0bf16a67eb86e041fe183d3",
    "last_commit": "2026-12-04T18:48:29+07:00",
    "twin": "data/fertilizer-data.json",
    "layer": "gold-wrapper",
@@ -6244,14 +6309,16 @@
    "shape": null,
    "global": "FERT_DATA",
    "used_by_scripts": [
-    "scripts/build_fertilizer.py"
+    "scripts/build_fertilizer.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
    ]
   },
   {
    "path": "data/fertilizer-data.json",
    "ext": "json",
-   "bytes": 524113,
-   "sha256": "db6d37285706b4fa00260f68d794bb24e1577f9b36f3f37aae13b3422cd4f611",
+   "bytes": 524493,
+   "sha256": "397aa0d9e3cd5fcc307c4d9f62cb9f2cd6130d3f4c2f150b05e3f647d1acb8a1",
    "last_commit": "2026-12-04T18:48:29+07:00",
    "twin": "data/fertilizer-data.js",
    "layer": "gold",
@@ -6277,7 +6344,8 @@
     ]
    },
    "used_by_scripts": [
-    "scripts/build_fertilizer.py"
+    "scripts/build_fertilizer.py",
+    "scripts/ci_stage_data.sh"
    ]
   },
   {
@@ -6342,9 +6410,13 @@
    "shape": null,
    "used_by_scripts": [
     "scripts/build_agri.py",
+    "scripts/build_asphalt_fin.py",
+    "scripts/build_glass_tile_fin.py",
     "scripts/build_material_prices.py",
+    "scripts/build_vlxd_prices.py",
     "scripts/ci_stage_data.sh",
     "scripts/fetch_agri_pinksheet.py",
+    "scripts/fetch_vlxd_prices.py",
     "scripts/update_fmc_monthly.py"
    ]
   },
@@ -10152,6 +10224,92 @@
    ]
   },
   {
+   "path": "data/glass-tile-data.json",
+   "ext": "json",
+   "bytes": 31668,
+   "sha256": "86f0199d85394788707e251a2e7e49a88a8b4f38f49cde15974fa2fb4aa3f96e",
+   "last_commit": null,
+   "twin": null,
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 6,
+    "sample_keys": [
+     "schema",
+     "built_at",
+     "provider",
+     "trade",
+     "demand",
+     "inputs"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_vlxd_trade.py",
+    "scripts/build_xd_glass_dash.py"
+   ]
+  },
+  {
+   "path": "data/glass-tile-fin.js",
+   "ext": "js",
+   "bytes": 172498,
+   "sha256": "402e0ac4963862ddd6764dc363806ef34ed29af0a2ac438575bdca7e1441c6d2",
+   "last_commit": null,
+   "twin": "data/glass-tile-fin.json",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "js-assignment",
+   "shape": null,
+   "global": "GLASS_TILE_FIN",
+   "used_by_scripts": [
+    "scripts/build_glass_tile_fin.py",
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/glass-tile-fin.json",
+   "ext": "json",
+   "bytes": 172473,
+   "sha256": "5ea3eed6d8dc134cebf48787c1322386a0d66e5784f8dc284e2b5755a1477f17",
+   "last_commit": null,
+   "twin": "data/glass-tile-fin.js",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 11,
+    "sample_keys": [
+     "built_at",
+     "content_hash",
+     "schema",
+     "unit",
+     "periods",
+     "method",
+     "vgc",
+     "peers",
+     "inventory",
+     "coverage",
+     "sources"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_glass_tile_fin.py",
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
    "path": "data/hydro/BRIEF_CI.md",
    "ext": "md",
    "bytes": 2053,
@@ -11589,8 +11747,8 @@
   {
    "path": "data/kcn/evidence.json",
    "ext": "json",
-   "bytes": 21591,
-   "sha256": "207000b173640680a0d3639a9321b54c754e7b2f916116988a5e44d06b5c7cd1",
+   "bytes": 23329,
+   "sha256": "0284edcc7af47acb0ce58eba7cdcf82399858a8a7082d15a4884b8377e2b3a05",
    "last_commit": "2026-12-04T16:37:49+07:00",
    "twin": null,
    "layer": "evidence",
@@ -11600,7 +11758,7 @@
    "parse": "json",
    "shape": {
     "type": "array",
-    "length": 35,
+    "length": 38,
     "item_keys": [
      "block",
      "claim",
@@ -11927,8 +12085,8 @@
   {
    "path": "data/kcn/segments.js",
    "ext": "js",
-   "bytes": 227676,
-   "sha256": "73274eac47b0d9a5f9e6d41bac05a6862b229f529453c803986e941f59238b70",
+   "bytes": 231327,
+   "sha256": "490a10729f99056b552c110dce2bdc4ef7f3a1faf2a5d43df66f0c9ce93ac46d",
    "last_commit": "2026-12-05T14:55:58+07:00",
    "twin": "data/kcn/segments.json",
    "layer": "gold-wrapper",
@@ -11947,8 +12105,8 @@
   {
    "path": "data/kcn/segments.json",
    "ext": "json",
-   "bytes": 227658,
-   "sha256": "b04e83a3fb91a4891c5abf962498d61d6a1b31dab7c3bc9245fbdf106a094afd",
+   "bytes": 231309,
+   "sha256": "16bf270fc1f17563c5043229e2a228b3b13c2c276c3ea35ce8caa6910c4b995f",
    "last_commit": "2026-12-05T14:55:58+07:00",
    "twin": "data/kcn/segments.js",
    "layer": "gold",
@@ -12629,9 +12787,13 @@
    "shape": null,
    "used_by_scripts": [
     "scripts/build_agri.py",
+    "scripts/build_asphalt_fin.py",
+    "scripts/build_glass_tile_fin.py",
     "scripts/build_material_prices.py",
+    "scripts/build_vlxd_prices.py",
     "scripts/ci_stage_data.sh",
     "scripts/fetch_agri_pinksheet.py",
+    "scripts/fetch_vlxd_prices.py",
     "scripts/update_fmc_monthly.py"
    ]
   },
@@ -12696,6 +12858,7 @@
    "global": "MATERIAL_PRICES",
    "used_by_scripts": [
     "scripts/build_material_prices.py",
+    "scripts/build_vlxd_prices.py",
     "scripts/ci_public_feeds.sh",
     "scripts/ci_stage_data.sh"
    ]
@@ -12730,6 +12893,7 @@
    },
    "used_by_scripts": [
     "scripts/build_material_prices.py",
+    "scripts/build_vlxd_prices.py",
     "scripts/ci_stage_data.sh"
    ]
   },
@@ -14179,8 +14343,8 @@
   {
    "path": "data/oil-crude-export.js",
    "ext": "js",
-   "bytes": 12756,
-   "sha256": "d86dce4ac7cedfa1f9075f996a0bd9280d57aa5840f5a1cacbbcc9270dfd5aae",
+   "bytes": 13588,
+   "sha256": "df409af05988d58168f3f2655932c4c91d6d4cbbbdde929b61b2afa95e6c7d49",
    "last_commit": "2026-12-08T15:32:28+07:00",
    "twin": "data/oil-crude-export.json",
    "layer": "gold-wrapper",
@@ -14201,8 +14365,8 @@
   {
    "path": "data/oil-crude-export.json",
    "ext": "json",
-   "bytes": 20720,
-   "sha256": "28650fc699e5c4d26d4d914bf0d108b74d4a35711093ecc248212ec4aac775c7",
+   "bytes": 21633,
+   "sha256": "e106a3fb0f65bfcfa7d812f7602f1e58fcea88b930d47256116670ff559cd8b1",
    "last_commit": "2026-12-08T15:32:28+07:00",
    "twin": "data/oil-crude-export.js",
    "layer": "gold",
@@ -14411,6 +14575,7 @@
    "global": "OIL_GAS",
    "used_by_scripts": [
     "scripts/build_oil_gas.py",
+    "scripts/build_xd_glass_dash.py",
     "scripts/ci_public_feeds.sh",
     "scripts/ci_stage_data.sh"
    ]
@@ -14440,6 +14605,8 @@
    },
    "used_by_scripts": [
     "scripts/build_oil_gas.py",
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_public_feeds.sh",
     "scripts/ci_stage_data.sh"
    ]
   },
@@ -14754,8 +14921,8 @@
   {
    "path": "data/oil-public-data.js",
    "ext": "js",
-   "bytes": 15236,
-   "sha256": "6567dd4571d12056e2391f65a2d3b482d8d8dc7a6fe9ba1b9333ea3f12cf111a",
+   "bytes": 17866,
+   "sha256": "a4a68ae1ba5bf5b9d70a360679be098f5c7c6d72d356b6b4c537665a2cd3d33e",
    "last_commit": "2026-12-04T11:11:40+07:00",
    "twin": null,
    "layer": "gold",
@@ -14798,8 +14965,8 @@
   {
    "path": "data/oil-trade.js",
    "ext": "js",
-   "bytes": 164690,
-   "sha256": "3e865576460d64ddc8e49831c65fbca6610142cc4c80b9d3e0d776be95c3ab38",
+   "bytes": 164228,
+   "sha256": "d661034a5483d9739eeb3d6d0a6882d0046e1d4147e1865ae47a7e549958fd97",
    "last_commit": "2026-12-08T16:22:10+07:00",
    "twin": "data/oil-trade.json",
    "layer": "gold-wrapper",
@@ -14820,8 +14987,8 @@
   {
    "path": "data/oil-trade.json",
    "ext": "json",
-   "bytes": 164670,
-   "sha256": "02ae9dc4f4b486f08e05e1f21be4a9fd3d4c0ed8b0794a800f6359bbd9d90c22",
+   "bytes": 164208,
+   "sha256": "1c1dff3f2c7d9af330159570e0ac800aa7cc507467e1b0ea9625deb86112333c",
    "last_commit": "2026-12-08T16:22:10+07:00",
    "twin": "data/oil-trade.js",
    "layer": "gold",
@@ -18056,7 +18223,9 @@
    "shape": null,
    "global": "PLASTIC_PRICES",
    "used_by_scripts": [
-    "scripts/build_plastic_prices.py"
+    "scripts/build_plastic_prices.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/build_xd_glass_dash.py"
    ]
   },
   {
@@ -18081,7 +18250,9 @@
     ]
    },
    "used_by_scripts": [
-    "scripts/build_plastic_prices.py"
+    "scripts/build_plastic_prices.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/build_xd_glass_dash.py"
    ]
   },
   {
@@ -18248,8 +18419,8 @@
   {
    "path": "data/port/corridors/hcm.json",
    "ext": "json",
-   "bytes": 53667,
-   "sha256": "7d63edd2be37742ca13f4ac9afb0c5e3eb53cf6d95e617cbea7af67a4ca93138",
+   "bytes": 54142,
+   "sha256": "73b61f4687c36a6b704e8f541dca04f75571b3401433327d2f627801051a02db",
    "last_commit": "2026-11-30T14:35:16+07:00",
    "twin": null,
    "layer": "silver",
@@ -18307,8 +18478,8 @@
   {
    "path": "data/port/evidence.json",
    "ext": "json",
-   "bytes": 75293,
-   "sha256": "c6c149cd493d664e5388b61083014d2ecd0b40753991e83dc35f653a27fec4e5",
+   "bytes": 81144,
+   "sha256": "c305b3f4927663fcc5f5f2251929314bd9cd15dc5fc40d092d298171e5609371",
    "last_commit": "2026-12-01T13:25:18+07:00",
    "twin": null,
    "layer": "evidence",
@@ -18318,7 +18489,7 @@
    "parse": "json",
    "shape": {
     "type": "array",
-    "length": 121,
+    "length": 128,
     "item_keys": [
      "block",
      "claim",
@@ -18679,8 +18850,8 @@
   {
    "path": "data/port-corridors.js",
    "ext": "js",
-   "bytes": 189698,
-   "sha256": "b2f0875460d56c74a69b12c5dc9cb41af5efdbc62f6dc4408b8beb62942f6126",
+   "bytes": 190117,
+   "sha256": "974a3c68e57dd0288e2dd5ebe56750e744431d3fd217c7184e47a91327a8eaad",
    "last_commit": "2026-11-30T14:35:16+07:00",
    "twin": null,
    "layer": "gold",
@@ -18837,8 +19008,8 @@
   {
    "path": "data/port-public-data.js",
    "ext": "js",
-   "bytes": 1033117,
-   "sha256": "e16fb2f7cba98aca6bb35df4b3e895e0c6ea45d842f749d89c70f2283de73ec8",
+   "bytes": 1033702,
+   "sha256": "49df4baebe61f3ef6b4a7a0a29c50e7245e4fcf3673f45bfa04143ad2ccd84e2",
    "last_commit": "2026-12-04T16:23:19+07:00",
    "twin": "data/port-public-data.json",
    "layer": "gold-wrapper",
@@ -18866,8 +19037,8 @@
   {
    "path": "data/port-public-data.json",
    "ext": "json",
-   "bytes": 1033095,
-   "sha256": "43aadb9fe517207a46b9cbc5170b5e0e54bfeb5d0f86329bc56ca285d0bc5a87",
+   "bytes": 1033680,
+   "sha256": "ec1e1afafbf88a58fc992ef8be9b3509a292ad0b72e373023445b7578f078a97",
    "last_commit": "2026-12-04T16:23:19+07:00",
    "twin": "data/port-public-data.js",
    "layer": "gold",
@@ -20833,8 +21004,8 @@
   {
    "path": "data/realestate-market/evidence.json",
    "ext": "json",
-   "bytes": 35361,
-   "sha256": "aa083c1b190c216f892c230d94c0b5a73d37e4446ce276b65bf3b61afe038380",
+   "bytes": 37673,
+   "sha256": "ea2ae9bb1891c58f2a9f0ac1f7877512cda2541b0a7da52e95d4ed2b90b1d4e3",
    "last_commit": "2026-11-18T06:04:21Z",
    "twin": null,
    "layer": "evidence",
@@ -20844,7 +21015,7 @@
    "parse": "json",
    "shape": {
     "type": "array",
-    "length": 66,
+    "length": 70,
     "item_keys": [
      "block",
      "claim",
@@ -20915,8 +21086,8 @@
   {
    "path": "data/realestate-market/hcm_series.json",
    "ext": "json",
-   "bytes": 14869,
-   "sha256": "caee9054bf5cdcc18d501d7efa3f4a2fdd1600ce89d2bda47c4cce77fd4e96a3",
+   "bytes": 15858,
+   "sha256": "ddfc3e4145d6d98ff06ff8351c8cee0b151806aed3734d9745f27b6c6bce5b30",
    "last_commit": "2026-10-28T21:31:36+07:00",
    "twin": null,
    "layer": "silver",
@@ -21075,8 +21246,8 @@
   {
    "path": "data/realestate-market-history.js",
    "ext": "js",
-   "bytes": 76325,
-   "sha256": "ad8024a4d701953aacd5d0cd7af74d4f1b1326f457123f06281c4cdfb281eded",
+   "bytes": 77252,
+   "sha256": "a01cd1eb2694962db2be64e5bb50d236112e9bf9df33f0ebb142de273a9f359e",
    "last_commit": "2026-10-28T21:31:36+07:00",
    "twin": null,
    "layer": "gold",
@@ -21856,7 +22027,7 @@
    "path": "data/retail-policy.js",
    "ext": "js",
    "bytes": 174581,
-   "sha256": "c25d9258247fbfebc67a3be0df8174921203976da91ddeb02a66b5072d03c563",
+   "sha256": "04d5fc38542a9d6cd60456d934f8b7392858e6dfc2c524b4ac8238c086a60b38",
    "last_commit": "2026-12-05T16:33:51+07:00",
    "twin": null,
    "layer": "gold",
@@ -22049,8 +22220,8 @@
   {
    "path": "data/rubber/demand.json",
    "ext": "json",
-   "bytes": 224650,
-   "sha256": "87af95ad77266abe9b59d8a2c8729d86c365bc8d057944b01d846492671dbf6d",
+   "bytes": 225658,
+   "sha256": "02b2bbb6c596d97199fbe6e95b8688e1b16371b014039ddb9809bbd3f3210310",
    "last_commit": "2026-12-02T07:58:36+07:00",
    "twin": null,
    "layer": "silver",
@@ -22145,8 +22316,8 @@
   {
    "path": "data/rubber/evidence.json",
    "ext": "json",
-   "bytes": 115742,
-   "sha256": "5cac35dfe76710e67d5f503fd11f151a8da542db9c6f7d66fda003c2b096ec1f",
+   "bytes": 117669,
+   "sha256": "d144218d88154ab407819698af595d614c309a44426db2e63470ffaa48d74326",
    "last_commit": "2026-11-30T10:35:03+07:00",
    "twin": null,
    "layer": "evidence",
@@ -22156,7 +22327,7 @@
    "parse": "json",
    "shape": {
     "type": "array",
-    "length": 210,
+    "length": 214,
     "item_keys": [
      "block",
      "claim",
@@ -22545,8 +22716,8 @@
   {
    "path": "data/rubber-data.js",
    "ext": "js",
-   "bytes": 1165132,
-   "sha256": "ceb6916446848c097a36febc567625ed05eef98eb21b32631f0d1b1eb7de7f89",
+   "bytes": 1165870,
+   "sha256": "1f38799714fac7165cf43358b1073cae55af87f90e6801a0b5dac4cfed1b1218",
    "last_commit": "2026-12-08T13:46:13+07:00",
    "twin": "data/rubber-data.json",
    "layer": "gold-wrapper",
@@ -22570,8 +22741,8 @@
   {
    "path": "data/rubber-data.json",
    "ext": "json",
-   "bytes": 1165066,
-   "sha256": "6dbff7283c00f0901af1a634e9ec5c1d61850d8a4d253611e8d61a8993c33665",
+   "bytes": 1165804,
+   "sha256": "848baa15ebbbc7ac1dd8c31dfe3fa03cdfb288c82bde132c157e1158dc7f9e13",
    "last_commit": "2026-12-08T13:46:13+07:00",
    "twin": "data/rubber-data.js",
    "layer": "gold",
@@ -24049,8 +24220,8 @@
   {
    "path": "data/shipping/evidence.json",
    "ext": "json",
-   "bytes": 193751,
-   "sha256": "d1c64dddade64b881f04f65fd0cbfe8bcd285cf73eb9fd21dd472edf8880bea7",
+   "bytes": 196163,
+   "sha256": "4d0a6977f4f8265aa9890db04fcc68d5bbe5454627a07ca3c47e4dbcdf9dc479",
    "last_commit": "2026-11-28T16:25:44+07:00",
    "twin": null,
    "layer": "evidence",
@@ -24060,7 +24231,7 @@
    "parse": "json",
    "shape": {
     "type": "array",
-    "length": 334,
+    "length": 336,
     "item_keys": [
      "block",
      "claim",
@@ -24211,8 +24382,8 @@
   {
    "path": "data/shipping-daily-public-data.js",
    "ext": "js",
-   "bytes": 226604,
-   "sha256": "7bf763c0e0d1bb131d25f0f428907ec1d4b17e147d73301c6dfc837d6c2e8c49",
+   "bytes": 227320,
+   "sha256": "dcf5f4001784028030edf1ad9bfa30c2bf526209165f497e4567faf63a6ce1d7",
    "last_commit": "2026-12-04T16:23:19+07:00",
    "twin": "data/shipping-daily-public-data.json",
    "layer": "gold-wrapper",
@@ -24237,8 +24408,8 @@
   {
    "path": "data/shipping-daily-public-data.json",
    "ext": "json",
-   "bytes": 563600,
-   "sha256": "f1494589c0f62ef676922c21c46c3c3c3a72784b1d2fc7e4f8a5bfe3fcc38c27",
+   "bytes": 569720,
+   "sha256": "912d39a084bf31a28b3b58e9d96fbd80177f82ca77a0dfd8dd4f3eb3d529d383",
    "last_commit": "2026-12-04T16:23:19+07:00",
    "twin": "data/shipping-daily-public-data.js",
    "layer": "gold",
@@ -24336,6 +24507,7 @@
    "shape": null,
    "global": "SHIPPING_PUBLIC",
    "used_by_scripts": [
+    "scripts/build_xd_asphalt_dash.py",
     "scripts/fetch_shipping_daily.py"
    ]
   },
@@ -24364,7 +24536,9 @@
      "absent"
     ]
    },
-   "used_by_scripts": []
+   "used_by_scripts": [
+    "scripts/build_xd_asphalt_dash.py"
+   ]
   },
   {
    "path": "data/shipping-wi-contract.json",
@@ -24702,8 +24876,8 @@
   {
    "path": "data/site-release.json",
    "ext": "json",
-   "bytes": 240418,
-   "sha256": "c93e2da6097abd0df5c22b48df00adc9891c5b459a1b0178379eee54b4ad1de9",
+   "bytes": 240843,
+   "sha256": "d8d44b0d6611eb6ae5f3ea78c8fde83b4c815e785a95b18abd123d41602ade16",
    "last_commit": "2026-12-09T00:43:40+07:00",
    "twin": null,
    "layer": "silver",
@@ -26958,8 +27132,8 @@
   {
    "path": "data/textile/inputs.json",
    "ext": "json",
-   "bytes": 44305,
-   "sha256": "29cfd9b2fc67825663520a569f74024c8b0eceb0f469834633de04840e6e8d44",
+   "bytes": 44800,
+   "sha256": "ed2911b92814b9308a33c56a5093b7fbc513ac2b879376a38f2dd1bff43fd886",
    "last_commit": "2026-12-03T14:37:29+07:00",
    "twin": null,
    "layer": "silver",
@@ -27382,8 +27556,8 @@
   {
    "path": "data/textile-inputs.js",
    "ext": "js",
-   "bytes": 35734,
-   "sha256": "d238a57444abc4d68b5acc02a9d602cf660d04434bf5fd2cb25ea1b4cf846562",
+   "bytes": 36185,
+   "sha256": "09e3bcb76117fa11ea71e2c0ff4d59a4cda15a5a035935d381393aad9f46a7d0",
    "last_commit": "2026-12-03T14:37:29+07:00",
    "twin": null,
    "layer": "gold",
@@ -28919,6 +29093,62 @@
    ]
   },
   {
+   "path": "data/vlxd-domestic-prices.js",
+   "ext": "js",
+   "bytes": 123194,
+   "sha256": "efb6375d82e700a557c66a7fa6af9712b5ea74129ab8765124296ce3ca4c4985",
+   "last_commit": null,
+   "twin": "data/vlxd-domestic-prices.json",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "js-assignment",
+   "shape": null,
+   "global": "VLXD_DOMESTIC_PRICES",
+   "used_by_scripts": [
+    "scripts/build_vlxd_prices.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/vlxd-domestic-prices.json",
+   "ext": "json",
+   "bytes": 148236,
+   "sha256": "a9d29db838cf86f9a3bbd9b214ba56033f564b1cd0c94085b399315da04d6b72",
+   "last_commit": null,
+   "twin": "data/vlxd-domestic-prices.js",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 11,
+    "sample_keys": [
+     "schema",
+     "built_at",
+     "as_of",
+     "rules",
+     "asphalt",
+     "glass",
+     "tile",
+     "coverage",
+     "sources",
+     "manifest_docs",
+     "limitations"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_vlxd_prices.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
    "path": "data/vlxd-policy.js",
    "ext": "js",
    "bytes": 17802,
@@ -28936,6 +29166,175 @@
    "global": "VLXD_POLICY",
    "used_by_scripts": [
     "scripts/build_vlxd_policy.py"
+   ]
+  },
+  {
+   "path": "data/vlxd-trade.js",
+   "ext": "js",
+   "bytes": 1898632,
+   "sha256": "1d593f72a6a76175a285238da8d040bd1c49ac922c64cf74b60f302333064f0c",
+   "last_commit": null,
+   "twin": "data/vlxd-trade.json",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "js-assignment",
+   "shape": null,
+   "global": "VLXD_TRADE",
+   "used_by_scripts": [
+    "scripts/build_vlxd_trade.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/vlxd-trade.json",
+   "ext": "json",
+   "bytes": 1898609,
+   "sha256": "53d1c6a7ecba0635f073a50b98841e40aad038c622005600d642221b8535fa20",
+   "last_commit": null,
+   "twin": "data/vlxd-trade.js",
+   "layer": "silver",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 17,
+    "sample_keys": [
+     "schema",
+     "generated",
+     "reference_end",
+     "comtrade_vn_end",
+     "units",
+     "hs",
+     "series",
+     "decomposition",
+     "mirror",
+     "mirror_latest_month",
+     "nso_annual",
+     "nso_vs_comtrade_check"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_vlxd_trade.py",
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/xd-asphalt-dash.js",
+   "ext": "js",
+   "bytes": 78850,
+   "sha256": "b8f7b3de8bc96e5d151a9aaed6f9daae0455855baa8adaddee034f108bff7450",
+   "last_commit": null,
+   "twin": "data/xd-asphalt-dash.json",
+   "layer": "gold-wrapper",
+   "used_by_pages": [
+    "Vat-lieu-xay-dung/index.html"
+   ],
+   "registry_items": [
+    "materials.asphalt.dash"
+   ],
+   "has_metadata_fields": true,
+   "parse": "js-assignment",
+   "shape": null,
+   "global": "XD_ASPHALT_DASH",
+   "used_by_scripts": [
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/xd-asphalt-dash.json",
+   "ext": "json",
+   "bytes": 78823,
+   "sha256": "51abddde4cfc5167730687368ddb31c2841f0071df222f5a94d91aeb26899bd8",
+   "last_commit": null,
+   "twin": "data/xd-asphalt-dash.js",
+   "layer": "gold",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 7,
+    "sample_keys": [
+     "schema",
+     "built_from",
+     "inputs",
+     "trade",
+     "domestic",
+     "fin",
+     "pub_inv_note"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_xd_asphalt_dash.py",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/xd-glass-dash.js",
+   "ext": "js",
+   "bytes": 69540,
+   "sha256": "683df3699500db0312cca3ccec65f7d9897fb093f997d8b254398f7b71f7bc54",
+   "last_commit": null,
+   "twin": "data/xd-glass-dash.json",
+   "layer": "gold-wrapper",
+   "used_by_pages": [
+    "Vat-lieu-xay-dung/index.html"
+   ],
+   "registry_items": [
+    "materials.glass_tile"
+   ],
+   "has_metadata_fields": true,
+   "parse": "js-assignment",
+   "shape": null,
+   "global": "XD_GLASS_DASH",
+   "used_by_scripts": [
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_public_feeds.sh",
+    "scripts/ci_stage_data.sh"
+   ]
+  },
+  {
+   "path": "data/xd-glass-dash.json",
+   "ext": "json",
+   "bytes": 69516,
+   "sha256": "5315859877194d938257afbd31b8a5f6ad404cf0e8778dcd3587e6c31d49052e",
+   "last_commit": null,
+   "twin": "data/xd-glass-dash.js",
+   "layer": "gold",
+   "used_by_pages": [],
+   "registry_items": [],
+   "has_metadata_fields": true,
+   "parse": "json",
+   "shape": {
+    "type": "object",
+    "keys": 8,
+    "sample_keys": [
+     "built_at",
+     "content_hash",
+     "schema",
+     "trade",
+     "fin",
+     "inputs",
+     "apartments",
+     "energy"
+    ]
+   },
+   "used_by_scripts": [
+    "scripts/build_xd_glass_dash.py",
+    "scripts/ci_stage_data.sh"
    ]
   },
   {
@@ -28983,6 +29382,11 @@
   }
  ],
  "raw_snapshots": {
+  "data/raw/asphalt-fin": {
+   "files": 3,
+   "bytes": 229291,
+   "latest": "vndirect_plc_extra"
+  },
   "data/raw/comtrade-whitefish": {
    "files": 8,
    "bytes": 195463,
@@ -28993,6 +29397,11 @@
    "bytes": 4546921,
    "latest": "2026-12-08"
   },
+  "data/raw/glass-tile-fin": {
+   "files": 24,
+   "bytes": 685883,
+   "latest": "vgc_inventory_note"
+  },
   "data/raw/ivc-material": {
    "files": 9,
    "bytes": 124746,
@@ -29000,7 +29409,7 @@
   },
   "data/raw/kcn": {
    "files": 2,
-   "bytes": 1897811,
+   "bytes": 1904281,
    "latest": "bctc-notes-2023Q4-2026Q3"
   },
   "data/raw/material-prices": {
@@ -29010,8 +29419,18 @@
   },
   "data/raw/public": {
    "files": 115,
-   "bytes": 38732278,
+   "bytes": 38739487,
    "latest": "yahoo-TTFF"
+  },
+  "data/raw/vlxd-prices": {
+   "files": 5,
+   "bytes": 236768,
+   "latest": "observations_ninhbinh_hist"
+  },
+  "data/raw/vlxd-trade": {
+   "files": 5,
+   "bytes": 2392171,
+   "latest": "wi-customs-groups"
   },
   "data/raw/wi": {
    "files": 120,

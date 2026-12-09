@@ -143,3 +143,17 @@ python scripts/electricity_consumption/build.py || true
 # Lỗi nguồn giữ dữ liệu cũ; chuỗi không đủ kỳ thì audit loại, không vẽ.
 python scripts/ivc_material_prices.py || echo "::warning::ivc_material_prices lỗi, giữ bảng cũ (xem data/raw/ivc-material/manifest.json last_run)"
 python scripts/build_material_prices.py || echo "::warning::build_material_prices lỗi, giữ data/material-prices.js cũ"
+# VLXD › Nhựa đường (08/12/2026): thương mại HS 271320 (Comtrade Việt Nam tới 2023, mirror nước xuất khẩu), PLC theo mảng, giá công bố Sở XD,
+# rồi gói gọn cho tab (data/xd-asphalt-dash.js, đọc SHFE/Brent/CNY đã cập nhật ở trên). Lỗi nguồn nào giữ dữ liệu cũ của nguồn đó.
+python scripts/fetch_vlxd_trade.py --only comtrade || echo "::warning::fetch_vlxd_trade comtrade lỗi, giữ data/raw/vlxd-trade cũ"
+python scripts/fetch_vlxd_trade.py --only mirror || echo "::warning::fetch_vlxd_trade mirror lỗi, giữ data/raw/vlxd-trade cũ"
+python scripts/build_vlxd_trade.py || echo "::warning::build_vlxd_trade lỗi, giữ data/vlxd-trade.js cũ"
+python scripts/build_asphalt_fin.py || echo "::warning::build_asphalt_fin lỗi (tổng/checkpoint lệch?), giữ data/asphalt-fin.js cũ"
+python scripts/build_vlxd_prices.py || echo "::warning::build_vlxd_prices lỗi, giữ data/vlxd-domestic-prices.js cũ"
+python scripts/build_xd_asphalt_dash.py || echo "::warning::build_xd_asphalt_dash lỗi, giữ data/xd-asphalt-dash.js cũ"
+# VLXD › Kính & gạch (08/12/2026): doanh thu, giá vốn theo nhóm VGC + nhóm so sánh (VNDirect) → data/glass-tile-fin.js; rồi cắt gọn các lát cho tab (data/xd-glass-dash.js) từ vlxd-trade.json, glass-tile-fin.json, oil-gas.json…
+python scripts/build_glass_tile_fin.py --fetch || echo "::warning::build_glass_tile_fin lỗi, giữ data/glass-tile-fin.js cũ"
+python scripts/build_xd_glass_dash.py || echo "::warning::build_xd_glass_dash lỗi, giữ data/xd-glass-dash.js cũ"
+# Phân bón (09/12/2026): World Bank Pink Sheet + urê ZCE (Sina) rồi dựng data/fertilizer-data.js; lỗi nguồn nào giữ bản cũ của nguồn đó
+python scripts/fetch_fertilizer_markets.py || echo "::warning::fetch_fertilizer_markets lỗi, giữ data/raw/public/fertilizer-markets.json cũ"
+python scripts/build_fertilizer.py || echo "::warning::build_fertilizer lỗi, giữ data/fertilizer-data.js cũ"

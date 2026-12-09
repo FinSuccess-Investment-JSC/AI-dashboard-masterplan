@@ -1,49 +1,49 @@
 {
-  "run_at": "2026-12-08T23:34:21+00:00",
-  "git_commit": "77097cb2055c4e2a09f4302b7b2613ad15207d64",
+  "run_at": "2026-12-09T00:06:27+00:00",
+  "git_commit": "618e6457c9fb61f009f2ba5b7455b48f3536c911",
   "as_of_date": "2026-12-08",
   "files": {
-    "total_in_data": 1774,
-    "raw_bronze": 718,
+    "total_in_data": 1824,
+    "raw_bronze": 755,
     "by_extension": {
-      ".js": 276,
-      ".json": 666,
+      ".js": 282,
+      ".json": 673,
       ".csv": 53,
       ".md": 56,
       ".txt": 1,
       ".geojson": 2,
       ".png": 2
     },
-    "scanned": 888,
-    "parsed": 870,
-    "js_twins_skipped": 107,
+    "scanned": 895,
+    "parsed": 876,
+    "js_twins_skipped": 113,
     "unrecognised_files": 565,
     "unrecognised_paths": 776,
-    "files_with_series": 323
+    "files_with_series": 330
   },
   "series": {
-    "profiled": 38033,
+    "profiled": 41877,
     "skipped": 3022,
     "frequency_mix": {
-      "monthly": 8007,
-      "irregular": 2372,
-      "quarterly": 15108,
-      "annual": 7158,
-      "daily": 3725,
+      "monthly": 9850,
+      "irregular": 2119,
+      "quarterly": 15407,
+      "annual": 8789,
+      "daily": 4049,
       "weekly": 1663
     },
-    "with_coverage": 33450,
+    "with_coverage": 37547,
     "median_coverage": 1.0,
-    "stale": 7157
+    "stale": 10455
   },
   "issues": {
-    "total": 24689,
+    "total": 29212,
     "by_severity": {
-      "P0": 0,
-      "P1": 202,
-      "P2": 1636,
-      "P3": 3089,
-      "INFO": 19762
+      "P0": 4,
+      "P1": 3936,
+      "P2": 1947,
+      "P3": 3567,
+      "INFO": 19758
     },
     "by_check": {
       "INFO/all_null": 2330,
@@ -51,36 +51,38 @@
       "INFO/duplicate_period_conflict": 1,
       "INFO/duplicate_period_same_value": 1,
       "INFO/missing_metadata": 23,
-      "INFO/missing_periods_gt20pct": 2614,
+      "INFO/missing_periods_gt20pct": 2618,
       "INFO/missing_unit": 51,
       "INFO/mixed_granularity_dropped": 888,
       "INFO/non_numeric_value": 2,
       "INFO/numeric_as_string": 2,
       "INFO/out_of_order_periods": 42,
-      "INFO/outlier_signal": 4642,
-      "INFO/small_gaps": 2135,
-      "INFO/stale": 6844,
-      "P1/missing_periods_gt20pct": 66,
-      "P1/stale": 136,
+      "INFO/outlier_signal": 4641,
+      "INFO/small_gaps": 2131,
+      "INFO/stale": 6841,
+      "P0/non_numeric_value": 4,
+      "P1/missing_periods_gt20pct": 499,
+      "P1/stale": 3437,
       "P2/missing_metadata": 39,
-      "P2/out_of_order_periods": 40,
-      "P2/small_gaps": 1557,
+      "P2/out_of_order_periods": 44,
+      "P2/small_gaps": 1864,
       "P3/all_null": 280,
       "P3/declared_frequency_mismatch": 18,
       "P3/descending_order": 115,
       "P3/missing_periods_gt20pct": 10,
       "P3/missing_unit": 80,
       "P3/mixed_granularity_dropped": 7,
-      "P3/numeric_as_string": 5,
-      "P3/outlier_signal": 2397,
+      "P3/numeric_as_string": 25,
+      "P3/outlier_signal": 2855,
       "P3/stale": 177
     }
   },
   "unrecognised_reasons": {
-    "no_time_series_recognised": 547,
+    "no_time_series_recognised": 546,
     "skipped_unparsed_labels": 8,
     "skipped_mixed_granularity": 768,
-    "unparsed_js": 18
+    "unparsed_js": 18,
+    "invalid_json": 1
   },
   "by_sector": {
     "steel": {
@@ -105,6 +107,17 @@
       "P2": 104,
       "P3": 397
     },
+    "vlxd": {
+      "page": "",
+      "files": 2,
+      "series": 3210,
+      "median_coverage": 1.0,
+      "stale": 3071,
+      "P0": 0,
+      "P1": 3524,
+      "P2": 507,
+      "P3": 385
+    },
     "bot": {
       "page": "",
       "files": 4,
@@ -123,9 +136,9 @@
       "median_coverage": 1.0,
       "stale": 8,
       "P0": 0,
-      "P1": 24,
-      "P2": 657,
-      "P3": 319
+      "P1": 8,
+      "P2": 421,
+      "P3": 324
     },
     "agri": {
       "page": "Nong-nghiep",
@@ -145,8 +158,8 @@
       "median_coverage": 1.0,
       "stale": 148,
       "P0": 0,
-      "P1": 6,
-      "P2": 15,
+      "P1": 0,
+      "P2": 9,
       "P3": 34
     },
     "construction": {
@@ -178,7 +191,7 @@
       "median_coverage": 1.0,
       "stale": 124,
       "P0": 0,
-      "P1": 26,
+      "P1": 24,
       "P2": 108,
       "P3": 127
     },
@@ -222,7 +235,7 @@
       "median_coverage": 1.0,
       "stale": 38,
       "P0": 0,
-      "P1": 13,
+      "P1": 12,
       "P2": 13,
       "P3": 34
     },
@@ -253,9 +266,9 @@
       "files": 11,
       "series": 791,
       "median_coverage": 1.0,
-      "stale": 27,
+      "stale": 25,
       "P0": 0,
-      "P1": 2,
+      "P1": 0,
       "P2": 13,
       "P3": 118
     },
@@ -308,11 +321,11 @@
       "files": 1,
       "series": 715,
       "median_coverage": 1.0,
-      "stale": 50,
+      "stale": 49,
       "P0": 0,
-      "P1": 1,
+      "P1": 0,
       "P2": 7,
-      "P3": 6
+      "P3": 5
     },
     "aviation": {
       "page": "Hang-khong",
@@ -413,6 +426,17 @@
       "P2": 61,
       "P3": 78
     },
+    "xd": {
+      "page": "Vat-lieu-xay-dung",
+      "files": 2,
+      "series": 367,
+      "median_coverage": 1.0,
+      "stale": 227,
+      "P0": 0,
+      "P1": 237,
+      "P2": 23,
+      "P3": 30
+    },
     "valuation": {
       "page": "",
       "files": 1,
@@ -451,7 +475,7 @@
       "files": 7,
       "series": 336,
       "median_coverage": 1.0,
-      "stale": 20,
+      "stale": 17,
       "P0": 0,
       "P1": 0,
       "P2": 10,
@@ -478,6 +502,17 @@
       "P1": 0,
       "P2": 3,
       "P3": 7
+    },
+    "glass": {
+      "page": "",
+      "files": 2,
+      "series": 187,
+      "median_coverage": 1.0,
+      "stale": 5,
+      "P0": 0,
+      "P1": 5,
+      "P2": 8,
+      "P3": 32
     },
     "shrimp": {
       "page": "Tom",
@@ -527,11 +562,11 @@
       "page": "Van-tai-bien",
       "files": 5,
       "series": 143,
-      "median_coverage": 0.9424,
+      "median_coverage": 0.941,
       "stale": 8,
       "P0": 0,
-      "P1": 15,
-      "P2": 15,
+      "P1": 10,
+      "P2": 25,
       "P3": 33
     },
     "pvd": {
@@ -555,6 +590,17 @@
       "P1": 0,
       "P2": 40,
       "P3": 87
+    },
+    "asphalt": {
+      "page": "",
+      "files": 1,
+      "series": 80,
+      "median_coverage": 1.0,
+      "stale": 4,
+      "P0": 4,
+      "P1": 4,
+      "P2": 5,
+      "P3": 28
     },
     "material": {
       "page": "Vat-lieu-xay-dung",
@@ -627,11 +673,11 @@
       "files": 3,
       "series": 35,
       "median_coverage": 0.8,
-      "stale": 16,
+      "stale": 13,
       "P0": 0,
-      "P1": 14,
+      "P1": 11,
       "P2": 4,
-      "P3": 6
+      "P3": 5
     },
     "gas-supply": {
       "page": "",

@@ -1,7 +1,7 @@
 # Baseline report (Phase 0)
 
-- Generated: 2026-12-08T17:57:41+00:00  
-- Base commit: `6c82077d37bedb47f97efbda9dc229dfb472b30f`  
+- Generated: 2026-12-09T00:09:50+00:00  
+- Base commit: `618e6457c9fb61f009f2ba5b7455b48f3536c911`  
 - Regenerate: `python scripts/platform/inventory.py`
 
 ## Counts (script-counted)
@@ -12,22 +12,22 @@
 | unrouted_pages | 3 |
 | static_tabs | 248 |
 | static_blocks | 684 |
-| registry_blocks | 1415 |
-| data_files | 1056 |
-| data_files_json | 666 |
-| data_files_js | 276 |
-| data_files_by_layer | {'evidence': 24, 'silver': 653, 'gold-wrapper': 96, 'gold': 262, 'unreferenced': 21} |
-| raw_snapshot_folders | 7 |
-| raw_snapshot_files | 718 |
-| registry_items | 378 |
-| scripts | 460 |
-| crawler_like_scripts | 106 |
-| tests | 107 |
-| app_js_modules | 1465 |
+| registry_blocks | 1431 |
+| data_files | 1069 |
+| data_files_json | 673 |
+| data_files_js | 282 |
+| data_files_by_layer | {'evidence': 24, 'silver': 662, 'gold-wrapper': 98, 'gold': 264, 'unreferenced': 21} |
+| raw_snapshot_folders | 11 |
+| raw_snapshot_files | 755 |
+| registry_items | 380 |
+| scripts | 468 |
+| crawler_like_scripts | 108 |
+| tests | 108 |
+| app_js_modules | 1467 |
 
 ## Sources by pipeline tier
 
-- A: 115
+- A: 117
 - B: 43
 - C: 197
 - D: 16
@@ -36,13 +36,13 @@
 ## Automation class
 
 - MANUAL_REVIEW_REQUIRED: 205
-- FULLY_AUTOMATABLE: 115
+- FULLY_AUTOMATABLE: 117
 - AUTHENTICATION_REQUIRED: 42
 - PARTIALLY_AUTOMATABLE: 16
 
 ## Publisher reliability hint (domain-based, to be reviewed)
 
-- Unverified: 271
+- Unverified: 273
 - Tier 1: 97
 - Tier 2: 10
 
@@ -97,7 +97,7 @@
 | aviation | `Hang-khong/index.html` | 9 | 32 | 14 |
 | steel | `Thep/index.html` | 9 | 20 | 20 |
 | construction | `Xay-dung/index.html` | 13 | 29 | 16 |
-| materials | `Vat-lieu-xay-dung/index.html` | 10 | 24 | 17 |
+| materials | `Vat-lieu-xay-dung/index.html` | 10 | 24 | 19 |
 | plastic | `Nhua/index.html` | 9 | 28 | 13 |
 | insurance | `Bao-hiem/index.html` | 0 | 0 | 1 |
 | retail | `Ban-le/index.html` | 9 | 36 | 17 |

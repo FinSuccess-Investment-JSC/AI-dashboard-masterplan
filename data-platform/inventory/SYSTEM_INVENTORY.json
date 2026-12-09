@@ -1,29 +1,29 @@
 {
- "generated_at": "2026-12-08T17:57:41+00:00",
- "commit": "6c82077d37bedb47f97efbda9dc229dfb472b30f",
+ "generated_at": "2026-12-09T00:09:50+00:00",
+ "commit": "618e6457c9fb61f009f2ba5b7455b48f3536c911",
  "counts": {
   "routed_sector_pages": 30,
   "unrouted_pages": 3,
   "static_tabs": 248,
   "static_blocks": 684,
-  "registry_blocks": 1415,
-  "data_files": 1056,
-  "data_files_json": 666,
-  "data_files_js": 276,
+  "registry_blocks": 1431,
+  "data_files": 1069,
+  "data_files_json": 673,
+  "data_files_js": 282,
   "data_files_by_layer": {
    "evidence": 24,
-   "silver": 653,
-   "gold-wrapper": 96,
-   "gold": 262,
+   "silver": 662,
+   "gold-wrapper": 98,
+   "gold": 264,
    "unreferenced": 21
   },
-  "raw_snapshot_folders": 7,
-  "raw_snapshot_files": 718,
-  "registry_items": 378,
-  "scripts": 460,
-  "crawler_like_scripts": 106,
-  "tests": 107,
-  "app_js_modules": 1465
+  "raw_snapshot_folders": 11,
+  "raw_snapshot_files": 755,
+  "registry_items": 380,
+  "scripts": 468,
+  "crawler_like_scripts": 108,
+  "tests": 108,
+  "app_js_modules": 1467
  },
  "technologies": {
   "frontend": "Static HTML + vanilla JS, Chart.js 4.4.1 (cdnjs), data as window globals (data/*.js) and JSON",
@@ -37,7 +37,7 @@
    "folder": ".",
    "file": "index.html",
    "routed": true,
-   "bytes": 6287,
+   "bytes": 6291,
    "tabs_static": [],
    "data_scripts": [
     "data/site-nav.js"
@@ -62,7 +62,7 @@
    "folder": "Dau-khi",
    "file": "Dau-khi/index.html",
    "routed": true,
-   "bytes": 161081,
+   "bytes": 161085,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -223,7 +223,7 @@
    "folder": "Sugar",
    "file": "Sugar/index.html",
    "routed": true,
-   "bytes": 103901,
+   "bytes": 103905,
    "tabs_static": [
     "'+key+'",
     "mt1",
@@ -332,7 +332,7 @@
    "folder": "Bank",
    "file": "Bank/index.html",
    "routed": true,
-   "bytes": 25056,
+   "bytes": 25060,
    "tabs_static": [
     "mt1",
     "mt2",
@@ -402,7 +402,7 @@
    "folder": "Chung-khoan",
    "file": "Chung-khoan/index.html",
    "routed": true,
-   "bytes": 1607,
+   "bytes": 1611,
    "tabs_static": [],
    "data_scripts": [
     "data/site-nav.js"
@@ -431,7 +431,7 @@
    "folder": "Dien",
    "file": "Dien/index.html",
    "routed": true,
-   "bytes": 126139,
+   "bytes": 126143,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -584,7 +584,7 @@
    "folder": "Bat-dong-san",
    "file": "Bat-dong-san/index.html",
    "routed": true,
-   "bytes": 248381,
+   "bytes": 248385,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -708,7 +708,7 @@
    "folder": "Bat-dong-san-KCN",
    "file": "Bat-dong-san-KCN/index.html",
    "routed": true,
-   "bytes": 40808,
+   "bytes": 40812,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -837,7 +837,7 @@
    "folder": "Det-may",
    "file": "Det-may/index.html",
    "routed": true,
-   "bytes": 96069,
+   "bytes": 96073,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -966,7 +966,7 @@
    "folder": "Cang-bien",
    "file": "Cang-bien/index.html",
    "routed": true,
-   "bytes": 83430,
+   "bytes": 83434,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1090,7 +1090,7 @@
    "folder": "Nong-nghiep",
    "file": "Nong-nghiep/index.html",
    "routed": true,
-   "bytes": 15065,
+   "bytes": 15069,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -1173,7 +1173,7 @@
    "folder": "Thuy-san",
    "file": "Thuy-san/index.html",
    "routed": true,
-   "bytes": 2780,
+   "bytes": 2784,
    "tabs_static": [],
    "data_scripts": [],
    "app_scripts": [],
@@ -1186,7 +1186,7 @@
    "folder": "Van-tai-bien",
    "file": "Van-tai-bien/index.html",
    "routed": true,
-   "bytes": 86457,
+   "bytes": 86461,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1308,7 +1308,7 @@
    "folder": "Hang-khong",
    "file": "Hang-khong/index.html",
    "routed": true,
-   "bytes": 50758,
+   "bytes": 50762,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1430,7 +1430,7 @@
    "folder": "Thep",
    "file": "Thep/index.html",
    "routed": true,
-   "bytes": 63620,
+   "bytes": 63624,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1559,7 +1559,7 @@
    "folder": "Xay-dung",
    "file": "Xay-dung/index.html",
    "routed": true,
-   "bytes": 69994,
+   "bytes": 69998,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1687,7 +1687,7 @@
    "folder": "Vat-lieu-xay-dung",
    "file": "Vat-lieu-xay-dung/index.html",
    "routed": true,
-   "bytes": 70815,
+   "bytes": 71090,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1716,7 +1716,9 @@
     "data/valuation-daily/construction.js",
     "data/vlxd-policy.js",
     "data/vlxd-assets.js",
+    "data/xd-asphalt-dash.js",
     "data/material-prices.js",
+    "data/xd-glass-dash.js",
     "data/site-nav.js"
    ],
    "app_scripts": [
@@ -1764,6 +1766,8 @@
     "Vat-lieu-xay-dung/app/vlxd-assetmap.js",
     "Vat-lieu-xay-dung/app/xd-frame.js",
     "Vat-lieu-xay-dung/app/xd-material-prices.js",
+    "Vat-lieu-xay-dung/app/xd-asphalt.js",
+    "Vat-lieu-xay-dung/app/xd-glass-tile.js",
     "Vat-lieu-xay-dung/app/site-navigation.js",
     "Vat-lieu-xay-dung/app/site-sidebar.js",
     "Vat-lieu-xay-dung/app/site-tidy.js",
@@ -1810,7 +1814,7 @@
    "folder": "Nhua",
    "file": "Nhua/index.html",
    "routed": true,
-   "bytes": 44010,
+   "bytes": 44014,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -1923,7 +1927,7 @@
    "folder": "Bao-hiem",
    "file": "Bao-hiem/index.html",
    "routed": true,
-   "bytes": 1643,
+   "bytes": 1647,
    "tabs_static": [],
    "data_scripts": [
     "data/site-nav.js"
@@ -1952,7 +1956,7 @@
    "folder": "Ban-le",
    "file": "Ban-le/index.html",
    "routed": true,
-   "bytes": 67166,
+   "bytes": 67170,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2073,7 +2077,7 @@
    "folder": "Chan-nuoi",
    "file": "Chan-nuoi/index.html",
    "routed": true,
-   "bytes": 46370,
+   "bytes": 46374,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2193,7 +2197,7 @@
    "folder": "Sua",
    "file": "Sua/index.html",
    "routed": true,
-   "bytes": 36871,
+   "bytes": 36875,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2317,7 +2321,7 @@
    "folder": "Bia",
    "file": "Bia/index.html",
    "routed": true,
-   "bytes": 43519,
+   "bytes": 43523,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2441,7 +2445,7 @@
    "folder": "O-to-xe-may",
    "file": "O-to-xe-may/index.html",
    "routed": true,
-   "bytes": 42314,
+   "bytes": 42318,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2563,7 +2567,7 @@
    "folder": "Duoc",
    "file": "Duoc/index.html",
    "routed": true,
-   "bytes": 59727,
+   "bytes": 59731,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -2684,7 +2688,7 @@
    "folder": "Phan-bon",
    "file": "Phan-bon/index.html",
    "routed": true,
-   "bytes": 13277,
+   "bytes": 13281,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -2772,7 +2776,7 @@
    "folder": "Xut-clo",
    "file": "Xut-clo/index.html",
    "routed": true,
-   "bytes": 13046,
+   "bytes": 13050,
    "tabs_static": [
     "input",
     "mt1",
@@ -2856,7 +2860,7 @@
    "folder": "Vien-thong",
    "file": "Vien-thong/index.html",
    "routed": true,
-   "bytes": 5958,
+   "bytes": 5962,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -2937,7 +2941,7 @@
    "folder": "Cao-su",
    "file": "Cao-su/index.html",
    "routed": true,
-   "bytes": 11984,
+   "bytes": 11988,
    "tabs_static": [
     "mt1",
     "mt14",
@@ -3020,7 +3024,7 @@
    "folder": "Ca-tra",
    "file": "Ca-tra/index.html",
    "routed": true,
-   "bytes": 66583,
+   "bytes": 66587,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -3152,7 +3156,7 @@
    "folder": "Tom",
    "file": "Tom/index.html",
    "routed": true,
-   "bytes": 66068,
+   "bytes": 66072,
    "tabs_static": [
     "'+initialTab+'",
     "'+key+'",
@@ -3286,7 +3290,7 @@
    "folder": "duong",
    "file": "duong/index.html",
    "routed": false,
-   "bytes": 635,
+   "bytes": 639,
    "tabs_static": [],
    "data_scripts": [],
    "app_scripts": [
@@ -3412,6 +3416,8 @@
   "scripts/fetch_vama.py",
   "scripts/fetch_vasep_prices.py",
   "scripts/fetch_vfa_rice.py",
+  "scripts/fetch_vlxd_prices.py",
+  "scripts/fetch_vlxd_trade.py",
   "scripts/fetch_vnd_recommendations.py",
   "scripts/fetch_xd_financials.py",
   "scripts/hydro/fetch_others_a.py",
