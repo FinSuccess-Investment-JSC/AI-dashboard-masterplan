@@ -238,8 +238,8 @@
 "final": true
 },
 "2026-12": {
-"date": "2026-12-08",
-"value": 3164,
+"date": "2026-12-09",
+"value": 3161,
 "contract": "hc2705",
 "final": false
 }
@@ -474,8 +474,8 @@
 "final": true
 },
 "2026-12": {
-"date": "2026-12-08",
-"value": 3024,
+"date": "2026-12-09",
+"value": 3022,
 "contract": "rb2705",
 "final": false
 }
@@ -710,8 +710,8 @@
 "final": true
 },
 "2026-12": {
-"date": "2026-12-08",
-"value": 4158,
+"date": "2026-12-09",
+"value": 4200,
 "contract": "bu2702",
 "final": false
 }
@@ -946,8 +946,8 @@
 "final": true
 },
 "2026-12": {
-"date": "2026-12-08",
-"value": 3874,
+"date": "2026-12-09",
+"value": 4008,
 "contract": "fu2701",
 "final": false
 }
