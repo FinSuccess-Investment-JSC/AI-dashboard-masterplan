@@ -1,6 +1,6 @@
 # Data Quality Report
 
-Run 2026-12-09T00:40:47+00:00 | commit `77847a1a95` | as-of date 2026-12-08
+Run 2026-12-09T00:58:38+00:00 | commit `123f4f494b` | as-of date 2026-12-09
 
 ## Totals
 - Files in data/: 1824 (raw bronze, inventory only: 755). Scanned JSON/JS/CSV: 895 (+113 .js twins of .json skipped), parsed: 877, file-level unrecognised/unparsed: 565, path-level unrecognised: 987

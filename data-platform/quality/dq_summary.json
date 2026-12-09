@@ -1,7 +1,7 @@
 {
-  "run_at": "2026-12-09T00:40:47+00:00",
-  "git_commit": "77847a1a95c5fdff636a2f2873afb607323e3e9d",
-  "as_of_date": "2026-12-08",
+  "run_at": "2026-12-09T00:58:38+00:00",
+  "git_commit": "123f4f494b14e5cbf1af576f8bfa98a22bf99d3a",
+  "as_of_date": "2026-12-09",
   "files": {
     "total_in_data": 1824,
     "raw_bronze": 755,
