@@ -24,7 +24,8 @@ import subprocess
 import sys
 from collections import Counter, defaultdict, namedtuple
 
-TODAY_DEFAULT = dt.date(2026, 12, 8)
+# Today in Vietnam time (the engine must age staleness on every run; tests pass an explicit date).
+TODAY_DEFAULT = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=7)).date()
 MIN_OBS = 3                       # series with fewer rows are ignored
 STALE_DAYS = {"daily": 10, "weekly": 21, "monthly": 75, "quarterly": 150, "annual": 550}
 NULL_TOKENS = {"", "-", "--", "—", "–", "nan", "null", "none", "n/a", "na", "n.a.", "n.a", "#n/a"}
@@ -1343,6 +1344,7 @@ def main(argv=None):
     ap.add_argument("--root", default=os.path.abspath(os.path.join(here, "..", "..")))
     ap.add_argument("--out", default=None)
     ap.add_argument("--today", default=TODAY_DEFAULT.isoformat())
+    ap.add_argument("--fail-on-p0", action="store_true", help="exit 1 when any P0 issue remains after triage verdicts (CI gate)")
     a = ap.parse_args(argv)
     today = dt.date.fromisoformat(a.today)
     out = a.out or os.path.join(a.root, "data-platform", "quality")
@@ -1350,6 +1352,9 @@ def main(argv=None):
     s = write_outputs(res, out)
     print(json.dumps({k: s[k] for k in ("files", "series")}, ensure_ascii=False, indent=1))
     print("issues:", s["issues"]["by_severity"])
+    if a.fail_on_p0 and s["issues"]["by_severity"].get("P0", 0):
+        print("FAIL: P0 data-quality issues present; see DATA_QUALITY_ISSUES.csv")
+        return 1
     return 0
 
 
