@@ -1,0 +1,53 @@
+{
+ "label": "Giá thuê chào KCN South (C&W)",
+ "unit": "USD/m2/chu kỳ thuê",
+ "freq": "Q",
+ "source": "Cushman & Wakefield MarketBeat",
+ "source_url": "https://www.cushmanwakefield.com/",
+ "definition": "Giá chào thuê đất KCN trung bình; phạm vi đổi 2025Q3.",
+ "role": "lagging",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 30,
+ "status": "partial",
+ "origin": "data/kcn-market.json market[]",
+ "id": "kcn_rent_south_q",
+ "fetched": "2026-12-10",
+ "rows": [
+  {
+   "p": "2024Q4",
+   "v": 176.0,
+   "known": "2025-01-30"
+  },
+  {
+   "p": "2025Q1",
+   "v": 177.0,
+   "known": "2025-04-30"
+  },
+  {
+   "p": "2025Q2",
+   "v": 179.0,
+   "known": "2025-07-30"
+  },
+  {
+   "p": "2025Q3",
+   "v": 180.0,
+   "known": "2025-10-30"
+  },
+  {
+   "p": "2025Q4",
+   "v": 185.0,
+   "known": "2026-01-30"
+  },
+  {
+   "p": "2026Q1",
+   "v": 186.6,
+   "known": "2026-04-30"
+  },
+  {
+   "p": "2026Q2",
+   "v": 186.4,
+   "known": "2026-07-30"
+  }
+ ]
+}

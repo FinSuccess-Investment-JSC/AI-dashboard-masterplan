@@ -1443,6 +1443,26 @@
    "status": "automatic"
   },
   {
+   "id": "cycle.sector-rollout",
+   "tier": "A",
+   "title": "Chu kỳ ngành: pha chu kỳ/động lượng, chỉ báo dẫn dắt, kiểm định và backtest theo pha cho 25 ngành (Điện là chuẩn)",
+   "schedule": {
+    "type": "policy",
+    "note": "mọi lượt refresh; scripts/run_sector_cycles.py chạy cuối ci_public_feeds.sh, lỗi ngành nào giữ dữ liệu cũ ngành đó"
+   },
+   "job": "scripts/ci_public_feeds.sh",
+   "publication": "Chỉ báo theo kỳ công bố ước tính (known); BCTC theo ngày nạp; giá tới phiên gần nhất",
+   "source": {
+    "name": "NSO, Hải quan, NHNN, World Bank, FRED, NOAA, Baltic Exchange, VNDirect finfo; hiển thị là WiData khi lấy qua Wi",
+    "url": "https://api-finfo.vndirect.com.vn/"
+   },
+   "where": {
+    "page": "assets/sector-cycle.js",
+    "blocks": [],
+    "note": "tab Chu kỳ ngành của mọi trang ngành có data/cycle/<khóa>.js (Bank chưa gắn UI)"
+   }
+  },
+  {
    "id": "valuation.backtest",
    "tier": "A",
    "title": "Định giá và xác suất sinh lời: P/E, P/B tổng hợp theo ngành, percentile, xác suất thắng VN-Index theo vùng định giá, walk-forward",

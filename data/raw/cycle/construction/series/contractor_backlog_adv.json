@@ -1,0 +1,175 @@
+{
+ "id": "contractor_backlog_adv",
+ "label": "Người mua trả tiền trước (ngắn + dài hạn), 7 nhà thầu",
+ "unit": "tỷ VND",
+ "definition": "Tổng người mua trả tiền trước (mã 13130 + 13311) cuối quý của CTD, HBC, VCG, FCN, DPG, C4G, LCG - proxy backlog/hợp đồng mới đã khởi công. Gồm cả tạm ứng khách hàng bất động sản của VCG/LCG/DPG (mixed).",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "yoy (tồn kho cuối quý so cùng kỳ)",
+ "formula": "sum_t(adv_customers[t] + adv_customers_lt[t]) với t in {CTD,HBC,VCG,FCN,DPG,C4G,LCG}; chỉ giữ quý đủ 7 mã",
+ "note": "Một mã đơn lẻ (CTD 2026Q3 ~9,5 nghìn tỷ) chiếm tỷ trọng lớn; cần kiểm tra độ nhạy khi bỏ từng mã. known = cuối quý + 45 ngày (hạn nộp BCTC).",
+ "freq": "Q",
+ "source": "VNDirect finfo, BCTC hợp nhất quý của 7 nhà thầu niêm yết",
+ "source_url": "https://api-finfo.vndirect.com.vn/v4/financial_statements",
+ "publication_lag_days": 45,
+ "status": "actual",
+ "origin": "data/construction-financials.json data.<mã>.adv_customers/adv_customers_lt/revenue",
+ "fetched": "2026-12-10",
+ "rows": [
+  {
+   "p": "2019Q1",
+   "v": 6640.456,
+   "known": "2019-05-15"
+  },
+  {
+   "p": "2019Q2",
+   "v": 6515.133,
+   "known": "2019-08-14"
+  },
+  {
+   "p": "2019Q3",
+   "v": 6072.848,
+   "known": "2019-11-14"
+  },
+  {
+   "p": "2019Q4",
+   "v": 3156.049,
+   "known": "2020-02-14"
+  },
+  {
+   "p": "2020Q1",
+   "v": 4156.511,
+   "known": "2020-05-15"
+  },
+  {
+   "p": "2020Q2",
+   "v": 3769.57,
+   "known": "2020-08-14"
+  },
+  {
+   "p": "2020Q3",
+   "v": 4597.085,
+   "known": "2020-11-14"
+  },
+  {
+   "p": "2020Q4",
+   "v": 6176.114,
+   "known": "2021-02-14"
+  },
+  {
+   "p": "2021Q1",
+   "v": 8548.157,
+   "known": "2021-05-15"
+  },
+  {
+   "p": "2021Q2",
+   "v": 11923.121,
+   "known": "2021-08-14"
+  },
+  {
+   "p": "2021Q3",
+   "v": 12645.179,
+   "known": "2021-11-14"
+  },
+  {
+   "p": "2021Q4",
+   "v": 11657.343,
+   "known": "2022-02-14"
+  },
+  {
+   "p": "2022Q1",
+   "v": 8170.56,
+   "known": "2022-05-15"
+  },
+  {
+   "p": "2022Q2",
+   "v": 8156.649,
+   "known": "2022-08-14"
+  },
+  {
+   "p": "2022Q3",
+   "v": 8618.685,
+   "known": "2022-11-14"
+  },
+  {
+   "p": "2022Q4",
+   "v": 7606.817,
+   "known": "2023-02-14"
+  },
+  {
+   "p": "2023Q1",
+   "v": 9146.978,
+   "known": "2023-05-15"
+  },
+  {
+   "p": "2023Q2",
+   "v": 8874.815,
+   "known": "2023-08-14"
+  },
+  {
+   "p": "2023Q3",
+   "v": 9691.174,
+   "known": "2023-11-14"
+  },
+  {
+   "p": "2023Q4",
+   "v": 11593.052,
+   "known": "2024-02-14"
+  },
+  {
+   "p": "2024Q1",
+   "v": 13891.567,
+   "known": "2024-05-15"
+  },
+  {
+   "p": "2024Q2",
+   "v": 12776.774,
+   "known": "2024-08-14"
+  },
+  {
+   "p": "2024Q3",
+   "v": 12701.914,
+   "known": "2024-11-14"
+  },
+  {
+   "p": "2024Q4",
+   "v": 12391.314,
+   "known": "2025-02-14"
+  },
+  {
+   "p": "2025Q1",
+   "v": 13047.314,
+   "known": "2025-05-15"
+  },
+  {
+   "p": "2025Q2",
+   "v": 13018.968,
+   "known": "2025-08-14"
+  },
+  {
+   "p": "2025Q3",
+   "v": 14108.915,
+   "known": "2025-11-14"
+  },
+  {
+   "p": "2025Q4",
+   "v": 18216.691,
+   "known": "2026-02-14"
+  },
+  {
+   "p": "2026Q1",
+   "v": 19323.369,
+   "known": "2026-05-15"
+  },
+  {
+   "p": "2026Q2",
+   "v": 20095.381,
+   "known": "2026-08-14"
+  },
+  {
+   "p": "2026Q3",
+   "v": 21063.779,
+   "known": "2026-11-14"
+  }
+ ]
+}

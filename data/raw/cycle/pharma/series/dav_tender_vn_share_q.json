@@ -1,0 +1,44 @@
+{
+ "id": "dav_tender_vn_share_q",
+ "fetched": "2026-12-10",
+ "label": "Tỷ trọng thuốc sản xuất trong nước trong giá trị trúng thầu",
+ "unit": "%",
+ "freq": "Q",
+ "source": "Cục Quản lý Dược - công bố kết quả trúng thầu thuốc",
+ "source_url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index",
+ "definition": "Giá trị trúng thầu nhóm nội / tổng, theo cờ xuất xứ trong dữ liệu gói thầu; cùng phạm vi công bố như dav_tender_value_q.",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 45,
+ "status": "partial",
+ "formula": "sum(by_group_origin[q][nhóm].vn.value)/quarters[q].value*100",
+ "origin": "data/raw/public/dav-tenders.json",
+ "rows": [
+  {
+   "p": "2025Q3",
+   "v": 45.76,
+   "known": "2025-11-14"
+  },
+  {
+   "p": "2025Q4",
+   "v": 42.34,
+   "known": "2026-02-14"
+  },
+  {
+   "p": "2026Q1",
+   "v": 32.64,
+   "known": "2026-05-15"
+  },
+  {
+   "p": "2026Q2",
+   "v": 39.29,
+   "known": "2026-08-14"
+  },
+  {
+   "p": "2026Q3",
+   "v": 37.83,
+   "known": "2026-11-14"
+  }
+ ]
+}

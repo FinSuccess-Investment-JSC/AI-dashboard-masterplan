@@ -24,10 +24,15 @@
    "label": "Thép",
    "priority": "A",
    "note": "pilot; có steel-wi, steel-hrc, china-steel",
-   "status": "pilot: builder xong (data/cycle/steel.json), chờ research+UI",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 0,
+   "mode": "cycle",
+   "views": 3,
+   "validation_supported": 3
   },
   {
    "page": "Cang-bien",
@@ -35,10 +40,15 @@
    "label": "Cảng biển",
    "priority": "A",
    "note": "container throughput; portwatch",
-   "status": "scout xong; impl đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 5,
+   "raw_series": 27,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 2
   },
   {
    "page": "Hang-khong",
@@ -46,10 +56,15 @@
    "label": "Hàng không",
    "priority": "A",
    "note": "hành khách, load factor, nhiên liệu",
-   "status": "scout xong; impl đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 13,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 6
   },
   {
    "page": "Van-tai-bien",
@@ -57,10 +72,15 @@
    "label": "Vận tải biển",
    "priority": "A",
    "note": "cước Drewry/FBX, đội tàu",
-   "status": "scout đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 52,
+   "mode": "cycle",
+   "views": 2,
+   "validation_supported": 5
   },
   {
    "page": "Dau-khi",
@@ -68,10 +88,15 @@
    "label": "Dầu khí",
    "priority": "A",
    "note": "Brent, upstream capex, giá khí",
-   "status": "scout xong; impl đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 13,
+   "mode": "cycle",
+   "views": 3,
+   "validation_supported": 7
   },
   {
    "page": "Phan-bon",
@@ -79,10 +104,15 @@
    "label": "Phân bón",
    "priority": "A",
    "note": "urea, DAP, giá khí; fs_fertilizer",
-   "status": "scout xong; impl đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 42,
+   "mode": "cycle",
+   "views": 3,
+   "validation_supported": 6
   },
   {
    "page": "Xut-clo",
@@ -90,10 +120,15 @@
    "label": "Hóa chất (xút-clo)",
    "priority": "B",
    "note": "chloralkali-comtrade",
-   "status": "scout đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 17,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 6
   },
   {
    "page": "Nhua",
@@ -101,10 +136,15 @@
    "label": "Nhựa",
    "priority": "A",
    "note": "PVC/PE/PP, resin spread",
-   "status": "scout xong; chờ impl",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 12,
+   "mode": "cycle",
+   "views": 4,
+   "validation_supported": 13
   },
   {
    "page": "Sugar",
@@ -112,10 +152,15 @@
    "label": "Đường",
    "priority": "A",
    "note": "giá đường, TRQ, niên vụ",
-   "status": "scout đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 12,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Cao-su",
@@ -123,10 +168,15 @@
    "label": "Cao su",
    "priority": "B",
    "note": "giá cao su, lốp xe",
-   "status": "scout đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 18,
+   "mode": "cycle",
+   "views": 2,
+   "validation_supported": 4
   },
   {
    "page": "Nong-nghiep",
@@ -134,10 +184,15 @@
    "label": "Nông nghiệp",
    "priority": "B",
    "note": "gạo, cà phê, ... (agri-pinksheet)",
-   "status": "scout đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 29,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Ca-tra",
@@ -145,10 +200,15 @@
    "label": "Cá tra",
    "priority": "B",
    "note": "giá cá, xuất khẩu",
-   "status": "scout đang chạy (Cá tra + Tôm)",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 10,
+   "raw_series": 29,
+   "mode": "cycle",
+   "views": 2,
+   "validation_supported": 7
   },
   {
    "page": "Tom",
@@ -156,10 +216,15 @@
    "label": "Tôm",
    "priority": "B",
    "note": "giá tôm, xuất khẩu",
-   "status": "scout đang chạy (Cá tra + Tôm)",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 10,
+   "raw_series": 29,
+   "mode": "cycle",
+   "views": 2,
+   "validation_supported": 7
   },
   {
    "page": "Chan-nuoi",
@@ -167,10 +232,15 @@
    "label": "Chăn nuôi",
    "priority": "A",
    "note": "giá heo (hog-prices), thức ăn",
-   "status": "scout xong; chờ impl",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 14,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 3
   },
   {
    "page": "Sua",
@@ -178,10 +248,15 @@
    "label": "Sữa",
    "priority": "C",
    "note": "tăng trưởng cấu trúc: operating momentum",
-   "status": "chưa triển khai",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 10,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 3
   },
   {
    "page": "Bia",
@@ -189,10 +264,15 @@
    "label": "Bia",
    "priority": "C",
    "note": "tiêu dùng; momentum",
-   "status": "chưa triển khai",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 10,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 2
   },
   {
    "page": "Det-may",
@@ -200,10 +280,15 @@
    "label": "Dệt may",
    "priority": "A",
    "note": "đơn hàng, xuất khẩu Mỹ, giá sợi",
-   "status": "scout xong; impl đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 26,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 7
   },
   {
    "page": "O-to-xe-may",
@@ -211,10 +296,15 @@
    "label": "Ô tô - Xe máy",
    "priority": "A",
    "note": "VAMA/TC, lãi suất, thuế",
-   "status": "scout xong; chờ impl",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 16,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 8
   },
   {
    "page": "Ban-le",
@@ -222,10 +312,15 @@
    "label": "Bán lẻ",
    "priority": "B",
    "note": "bán lẻ NSO, same-store",
-   "status": "chưa triển khai",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 16,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Duoc",
@@ -233,10 +328,15 @@
    "label": "Dược",
    "priority": "C",
    "note": "BHYT, đấu thầu; ít chu kỳ",
-   "status": "chưa triển khai",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 9,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Vien-thong",
@@ -244,10 +344,15 @@
    "label": "Viễn thông",
    "priority": "C",
    "note": "tăng trưởng cấu trúc",
-   "status": "chưa triển khai",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 23,
+   "mode": "momentum",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Xay-dung",
@@ -255,10 +360,15 @@
    "label": "Xây dựng",
    "priority": "A",
    "note": "giải ngân đầu tư công, backlog",
-   "status": "scout xong; impl đang chạy (Xây dựng)",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 6,
+   "raw_series": 7,
+   "mode": "cycle",
+   "views": 4,
+   "validation_supported": 0
   },
   {
    "page": "Vat-lieu-xay-dung",
@@ -266,10 +376,15 @@
    "label": "Vật liệu xây dựng",
    "priority": "A",
    "note": "xi măng, gạch, kính, thép xây dựng",
-   "status": "scout đang chạy",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 18,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Bat-dong-san",
@@ -277,10 +392,15 @@
    "label": "BĐS dân cư",
    "priority": "A",
    "note": "tín dụng, lãi suất, nguồn cung, mở bán",
-   "status": "scout xong; chờ impl",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 8,
+   "raw_series": 15,
+   "mode": "cycle",
+   "views": 1,
+   "validation_supported": 0
   },
   {
    "page": "Bat-dong-san-KCN",
@@ -288,10 +408,15 @@
    "label": "BĐS KCN",
    "priority": "A",
    "note": "FDI, giá thuê, hấp thụ",
-   "status": "scout xong; chờ impl",
+   "status": "hoàn thành (dữ liệu + UI + QA trình duyệt); backtest chưa đủ bằng chứng",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 12,
+   "mode": "cycle",
+   "views": 2,
+   "validation_supported": 0
   },
   {
    "page": "Bank",
@@ -299,10 +424,15 @@
    "label": "Ngân hàng",
    "priority": "B",
    "note": "tín dụng, NIM, nợ xấu; dữ liệu có thể nằm ở repo/Vercel riêng",
-   "status": "chưa triển khai",
+   "status": "dữ liệu xong; UI chưa gắn (trang Bank nhúng iframe bank-dashboard)",
    "blockers": [],
    "files": [],
-   "qa": null
+   "qa": null,
+   "indicators": 7,
+   "raw_series": 35,
+   "mode": "cycle",
+   "views": 4,
+   "validation_supported": 2
   }
  ]
 }

@@ -1,0 +1,48 @@
+{
+ "id": "nso_rev_level_firstprint",
+ "label": "Doanh thu hoạt động viễn thông quý (NSO, ước tính lần đầu)",
+ "unit": "nghìn tỷ đồng",
+ "freq": "Q",
+ "source": "Cục Thống kê (NSO) – báo cáo/thông cáo báo chí KT-XH quý (số ước tính công bố lần đầu; qua tổng hợp báo chí)",
+ "source_url": "https://www.nso.gov.vn/",
+ "definition": "Mức doanh thu quý theo giá hiện hành ở bản công bố đầu tiên; KHÔNG ghép chuỗi vì bị hiệu chỉnh giữa các vintage (Q1/2026 có nguồn ghi 102,8 và suy ra 102,9 từ lũy kế 6 tháng)",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 6,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "note": "Cảnh báo vintage; ưu tiên nso_rev_yoy",
+ "rows": [
+  {
+   "p": "2025Q1",
+   "v": 94.7,
+   "known": "2025-04-06"
+  },
+  {
+   "p": "2025Q3",
+   "v": 94.2,
+   "known": "2025-10-06"
+  },
+  {
+   "p": "2025Q4",
+   "v": 96.2,
+   "known": "2026-01-05"
+  },
+  {
+   "p": "2026Q1",
+   "v": 102.8,
+   "known": "2026-04-06"
+  },
+  {
+   "p": "2026Q2",
+   "v": 102.9,
+   "known": "2026-07-03"
+  },
+  {
+   "p": "2026Q3",
+   "v": 103.4,
+   "known": "2026-10-06"
+  }
+ ]
+}

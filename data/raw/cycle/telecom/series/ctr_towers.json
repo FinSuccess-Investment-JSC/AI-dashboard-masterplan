@@ -1,0 +1,104 @@
+{
+ "id": "ctr_towers",
+ "label": "Số trạm BTS sở hữu (TowerCo)",
+ "unit": "trạm",
+ "freq": "M",
+ "source": "ABS; BSC; Báo Pháp luật; CafeF; Thị trường Tài chính Tiền tệ; Tạp chí Công Thương; VietTimes; Vietstock",
+ "source_url": "https://mst.gov.vn/",
+ "definition": " | Chỉ lấy các điểm có tháng cụ thể, bỏ điểm cuối năm cũ.",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 30,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.ctr_towers",
+ "note": "Chuỗi KHÔNG đều: chỉ vài tháng có công bố (khoảng trống lớn 2018-2023), thiếu = không có dòng",
+ "rows": [
+  {
+   "p": "2020-09",
+   "v": 1000,
+   "known": "2021-01-19"
+  },
+  {
+   "p": "2021-12",
+   "v": 2473,
+   "known": "2025-02-24"
+  },
+  {
+   "p": "2022-12",
+   "v": 4286,
+   "known": "2025-02-24"
+  },
+  {
+   "p": "2023-12",
+   "v": 6334,
+   "known": "2025-02-24"
+  },
+  {
+   "p": "2024-05",
+   "v": 7393,
+   "known": "2024-06-15"
+  },
+  {
+   "p": "2024-12",
+   "v": 10000,
+   "known": "2025-02-24"
+  },
+  {
+   "p": "2025-01",
+   "v": 10047,
+   "known": "2025-02-17"
+  },
+  {
+   "p": "2025-02",
+   "v": 10114,
+   "known": "2025-03-22"
+  },
+  {
+   "p": "2025-03",
+   "v": 10350,
+   "known": "2025-04-16"
+  },
+  {
+   "p": "2025-06",
+   "v": 10770,
+   "known": "2025-10-28"
+  },
+  {
+   "p": "2025-09",
+   "v": 11329,
+   "known": "2025-10-28"
+  },
+  {
+   "p": "2025-11",
+   "v": 11780,
+   "known": "2025-12-17"
+  },
+  {
+   "p": "2025-12",
+   "v": 12000,
+   "known": "2026-04-17"
+  },
+  {
+   "p": "2026-03",
+   "v": 12000,
+   "known": "2026-04-17"
+  },
+  {
+   "p": "2026-05",
+   "v": 12000,
+   "known": "2026-06-18"
+  },
+  {
+   "p": "2026-06",
+   "v": 12000,
+   "known": "2026-07-21"
+  },
+  {
+   "p": "2026-10",
+   "v": 12080,
+   "known": "2026-11-17"
+  }
+ ]
+}

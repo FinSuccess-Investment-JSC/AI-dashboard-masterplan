@@ -1,0 +1,44 @@
+{
+ "id": "bts_5g",
+ "label": "Số trạm 5G toàn quốc",
+ "unit": "trạm",
+ "freq": "M",
+ "source": "Báo Mới; Báo Đầu tư; Bộ KH&CN; VnEconomy",
+ "source_url": "https://mst.gov.vn/",
+ "definition": "Trạm thu phát sóng 5G đã phát sóng. | Chỉ lấy các điểm có tháng cụ thể, bỏ điểm cuối năm cũ.",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 30,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.bts_5g",
+ "note": "Chuỗi KHÔNG đều: chỉ vài tháng có công bố (khoảng trống lớn 2018-2023), thiếu = không có dòng",
+ "rows": [
+  {
+   "p": "2025-05",
+   "v": 11591,
+   "known": "2025-06-30"
+  },
+  {
+   "p": "2025-07",
+   "v": 11000,
+   "known": "2025-07-08"
+  },
+  {
+   "p": "2025-10",
+   "v": 16737,
+   "known": "2025-11-15"
+  },
+  {
+   "p": "2025-12",
+   "v": 35304,
+   "known": "2026-01-12"
+  },
+  {
+   "p": "2026-03",
+   "v": 40000,
+   "known": "2026-04-23"
+  }
+ ]
+}

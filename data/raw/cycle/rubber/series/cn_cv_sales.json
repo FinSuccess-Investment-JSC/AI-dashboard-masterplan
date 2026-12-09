@@ -1,0 +1,151 @@
+{
+ "id": "cn_cv_sales",
+ "label": "Doanh số xe thương mại Trung Quốc (CAAM/MIIT)",
+ "unit": "vạn xe",
+ "freq": "M",
+ "source": "MIIT/CAAM",
+ "source_url": "https://www.miit.gov.cn/jgsj/zbys/qcgy/index.html",
+ "definition": "Doanh số xe thương mại (xe tải/khách): đại diện cầu lốp OE nặng",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 12,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/rubber-data.json#demand.series.cn_cv_sales",
+ "note": "Chỉ từ 2025-01 (22 tháng) -> chưa đủ để tính yoy trên chuỗi; dùng yoy_pub làm đối chiếu",
+ "rows": [
+  {
+   "p": "2025-01",
+   "v": 29.0,
+   "known": "2025-02-17",
+   "yoy_pub": -10.3
+  },
+  {
+   "p": "2025-02",
+   "v": 31.3,
+   "known": "2025-03-11",
+   "yoy_pub": 25.0
+  },
+  {
+   "p": "2025-03",
+   "v": 44.7,
+   "known": "2025-04-11",
+   "yoy_pub": -2.4
+  },
+  {
+   "p": "2025-04",
+   "v": 36.7,
+   "known": "2025-05-12",
+   "yoy_pub": 2.7
+  },
+  {
+   "p": "2025-05",
+   "v": 33.5,
+   "known": "2025-06-16",
+   "yoy_pub": -2.0
+  },
+  {
+   "p": "2025-06",
+   "v": 36.9,
+   "known": "2025-07-10",
+   "yoy_pub": 9.5
+  },
+  {
+   "p": "2025-07",
+   "v": 30.6,
+   "known": "2025-08-14",
+   "yoy_pub": 14.1
+  },
+  {
+   "p": "2025-08",
+   "v": 31.6,
+   "known": "2025-09-15",
+   "yoy_pub": 16.3
+  },
+  {
+   "p": "2025-09",
+   "v": 36.8,
+   "known": "2025-10-14",
+   "yoy_pub": 29.6
+  },
+  {
+   "p": "2025-10",
+   "v": 36.1,
+   "known": "2025-11-12",
+   "yoy_pub": 21.0
+  },
+  {
+   "p": "2025-11",
+   "v": 39.2,
+   "known": "2025-12-16",
+   "yoy_pub": 24.4
+  },
+  {
+   "p": "2025-12",
+   "v": 42.5,
+   "known": "2026-01-14",
+   "yoy_pub": 15.3
+  },
+  {
+   "p": "2026-01",
+   "v": 35.9,
+   "known": "2026-02-11",
+   "yoy_pub": 23.5
+  },
+  {
+   "p": "2026-02",
+   "v": 26.9,
+   "known": "2026-03-13",
+   "yoy_pub": -14.0
+  },
+  {
+   "p": "2026-03",
+   "v": 48.7,
+   "known": "2026-04-10",
+   "yoy_pub": 8.9
+  },
+  {
+   "p": "2026-04",
+   "v": 39.7,
+   "known": "2026-05-12",
+   "yoy_pub": 8.1
+  },
+  {
+   "p": "2026-05",
+   "v": 37.6,
+   "known": "2026-06-10",
+   "yoy_pub": 12.5
+  },
+  {
+   "p": "2026-06",
+   "v": 40.9,
+   "known": "2026-07-09",
+   "yoy_pub": 10.7
+  },
+  {
+   "p": "2026-07",
+   "v": 31.7,
+   "known": "2026-08-12",
+   "yoy_pub": 3.5
+  },
+  {
+   "p": "2026-08",
+   "v": 32.8,
+   "known": "2026-09-10",
+   "yoy_pub": 3.8
+  },
+  {
+   "p": "2026-09",
+   "v": 36.9,
+   "known": "2026-10-12",
+   "yoy_pub": 0.2
+  },
+  {
+   "p": "2026-10",
+   "v": 35.4,
+   "known": "2026-11-11",
+   "yoy_pub": -1.8
+  }
+ ]
+}

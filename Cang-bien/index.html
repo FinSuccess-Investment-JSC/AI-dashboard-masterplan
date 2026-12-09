@@ -81,7 +81,7 @@
 <script src="../data/port-policy.js?v=ca581af84c4a" defer></script>
 <script src="app/port-policy.js?v=4db0d61a98e8" defer></script>
 <link rel="stylesheet" href="app/port-policy.css?v=ee43c288e12d">
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T172943Z-ree"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T183751Z-cycle"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -111,6 +111,7 @@
 <script src="app/port-listed.js?v=73f47e37d073" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=83069620729b" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=c4fe3470de01">
 </head>
 <body data-sector="port">
 <nav data-site-navigation="port"><a data-site-route="home" href="../">Trang tổng</a><a data-site-route="oil" href="../Dau-khi/">Dầu khí</a><a data-site-route="sugar" href="../Sugar/">Đường</a><a data-site-route="bank" href="../Bank/">Ngân hàng</a><a data-site-route="power" href="../Dien/">Điện</a><a data-site-route="realestate" href="../Bat-dong-san/">Bất động sản</a><a data-site-route="textile" href="../Det-may/">Dệt may</a><a data-site-route="port" href="./" aria-current="page">Cảng &amp; kho bãi</a><a data-site-route="seafood" href="../Thuy-san/">Thủy sản</a></nav>
@@ -820,5 +821,10 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
+<script src="../data/cycle/port.js?v=27fa0954f61b" defer></script>
+<script src="../data/cycle/port-research.js?v=3b78f42cf20c" defer></script>
+<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script>window.SECTOR_CYCLE_KEY='port';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=1751e396e53e" defer></script>
 </body>
 </html>

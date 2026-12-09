@@ -38,7 +38,7 @@ CONFIG = {
     'key': 'rubber', 'page': 'Cao-su', 'label': 'Cao su', 'benchmark': 'VNINDEX',
     'mode': 'cycle',
     'mode_reason': 'Cao su thiên nhiên là hàng hóa chu kỳ: giá TSR20 đảo chiều rõ (suy giảm 2019, 2022-23; phục hồi 2024-26) và quyết định biên gộp mảng mủ vì chi phí khai thác gần như cố định.',
-    'phase': {'transform': 'yoy3m', 'lag': 1, 'confirm': 2, 'band_g': 0.03, 'band_d': 0.02},
+    'phase': {'transform': 'yoy3m', 'lag': 1, 'confirm': 3, 'band_g': 0.05, 'band_d': 0.03},
     'fin': {'obj': fin_obj()},
     'market': {'path': 'data/raw/cycle/rubber/market.json'},
     'ops': {
@@ -76,7 +76,7 @@ CONFIG = {
          'source': 'Cục Hải quan - thống kê xuất nhập khẩu hằng tháng', 'source_url': None,
          'note': 'Khối lượng bán ra theo mùa cạo mủ; số tháng gần nhất là sơ bộ (known ước ngày 6, có thể có điều chỉnh nhỏ).'},
         {'id': 'oni', 'label': 'Chỉ số ENSO (ONI), 3 tháng trượt', 'unit': 'độ C', 'freq': 'M', 'role': 'leading', 'direction': 1, 'transform': 'level',
-         'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 38, 'lag_range': [3, 12], 'adapter': ser('oni'),
+         'season': False, 'views': ['all'], 'status': 'actual', 'known_lag_days': 38, 'lag_range': [3, 15], 'adapter': ser('oni'),
          'source': 'NOAA Climate Prediction Center', 'source_url': 'https://origin.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ONI_v5.php',
          'note': 'p = tháng giữa của mùa 3 tháng, công bố ~2 tháng sau. Giả thuyết: El Niño làm giảm sản lượng sau 6-12 tháng nên đẩy giá lên; kiểm định quyết định, không mặc định dẫn dắt.'},
         {'id': 'cn_import', 'label': 'Nhập khẩu cao su thiên nhiên + tổng hợp của Trung Quốc', 'unit': 'nghìn tấn/tháng', 'freq': 'M', 'role': 'leading',

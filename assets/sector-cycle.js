@@ -24,21 +24,25 @@ const FALLBACK = ['#1D2678', '#2938A8', '#3d4653', '#c98a00', '#2a9fa3', '#861C5
 const vcol = vk => P.views[vk]?.color || FALLBACK[Math.max(0, ORDER.indexOf(vk)) % FALLBACK.length];
 const SRC = {fin: P.meta?.sources?.financials || 'BCTC hợp nhất quý (WiData)', px: P.meta?.sources?.prices || 'Giá điều chỉnh (WiData) · VN-Index'};
 const finSrc = () => SRC.fin.replace(/, \d{4}-\d\d-\d\d$/, '');
-const st = {view: ORDER[0] || 'all', asof: null, range: '5y', mode: {}, q: null, win: '3M'};
+const st = {view: (ORDER.includes(window.SECTOR_CYCLE_VIEW) ? window.SECTOR_CYCLE_VIEW : ORDER[0]) || 'all', asof: null, range: '5y', mode: {}, q: null, win: '3M'};
 const V = () => P.views[st.view];
 const D = () => st.asof || LATEST;
-const tick = p => !p ? '' : /^\d{4}Q\d$/.test(p) ? qLabel(p) : p.length >= 7 ? p.slice(5, 7) + '/' + p.slice(0, 4) : p;
+const tick = p => !p ? '' : /^\d{4}Q\d$/.test(p) ? qLabel(p) : /^\d{4}-\d\d/.test(p) ? p.slice(5, 7) + '/' + p.slice(0, 4) : p;
 const charts = {pm: [], ind: [], q: [], px: [], bt: []};
 const dark = () => document.documentElement.dataset.theme === 'dark';
 const ID = 'sector-cycle';
 let root = null, built = false, lastKey = '';
+// Địa chỉ lúc mở trang: router riêng của một số trang (vd. Viễn thông) ghi đè #<tab> lạ về #mt1 trước khi tab này gắn; lấy lại từ Navigation Timing.
+const NAV0 = (() => { try { return new URL(performance.getEntriesByType('navigation')[0]?.name || location.href); } catch (e) { return new URL(location.href); } })();
+const WANT = NAV0.hash === '#' + TAB; let userNav = false;
 const kill = bag => { bag.splice(0).forEach(c => { try { c.destroy(); } catch (e) { /* đã hủy */ } }); };
 const killIn = host => host.querySelectorAll('canvas').forEach(c => window.Chart?.getChart(c)?.destroy());
 
 /* ---------- URL ---------- */
+let built0 = false;
 function readUrl() {
-  const u = new URL(location.href), v = u.searchParams.get('cy'), a = u.searchParams.get('asof');
-  st.view = VIEWS.some(x => x[0] === v) && hasContent(v) ? v : (ORDER.find(hasContent) || ORDER[0]);
+  const u = !built0 && WANT && !new URL(location.href).searchParams.get('cy') ? NAV0 : new URL(location.href), v = u.searchParams.get('cy'), a = u.searchParams.get('asof'); built0 = true;
+  const dv = window.SECTOR_CYCLE_VIEW; st.view = VIEWS.some(x => x[0] === v) && hasContent(v) ? v : (VIEWS.some(x => x[0] === dv) && hasContent(dv) ? dv : (ORDER.find(hasContent) || ORDER[0]));
   st.asof = /^\d{4}-\d\d-\d\d$/.test(a || '') && a < LATEST ? a : null;
   st.q = null;
 }
@@ -48,7 +52,7 @@ function writeUrl(push) {
   if (st.asof) u.searchParams.set('asof', st.asof); else u.searchParams.delete('asof');
   const url = u.pathname + u.search + '#' + TAB;
   if (url === location.pathname + location.search + location.hash) return;
-  history[push ? 'pushState' : 'replaceState']({cy: st.view}, '', url);
+  history[push ? 'pushState' : 'replaceState']({sc: TAB, cy: st.view, url}, '', url);
   lastKey = location.search;
 }
 function setView(v) { if (!hasContent(v) || v === st.view) return; st.view = v; st.q = null; writeUrl(true); render(); }
@@ -126,7 +130,7 @@ function mountLine(c, categories, series, o = {}) {
   const ds = series.map(s => bar ? {type: 'bar', label: s.name, data: s.values, backgroundColor: s.color, borderRadius: 3, categoryPercentage: 0.9, barPercentage: 0.85, maxBarThickness: 26, stack: o.native === 'stack' ? 's' : undefined}
     : {type: 'line', label: s.name, data: s.values, borderColor: s.color, backgroundColor: s.color, borderWidth: s.w || 2, borderDash: s.dash, pointRadius: categories.length > 60 ? 0 : 2.5, pointHoverRadius: 4, tension: 0, spanGaps: false});
   const d = o.digits ?? 1;
-  const opts = baseOpts(categories, {unit: o.unit, digits: d, zero: !!o.zero, tick: o.tickFn, maxTicks: o.maxTicks, cb: {label: x => `${x.dataset.label}: ${nf(x.raw, Math.max(d, 1))} ${o.unit || ''}`.trim()}});
+  const opts = baseOpts(categories, {unit: o.unit, digits: d, zero: !!o.zero, tick: o.tickFn || (o.time === false ? (l => l) : undefined), maxTicks: o.maxTicks, cb: {label: x => `${x.dataset.label}: ${nf(x.raw, Math.max(d, 1))} ${o.unit || ''}`.trim()}});
   if (o.native === 'stack') { opts.scales.x.stacked = true; opts.scales.y.stacked = true; }
   if (series.length > 1) opts.plugins.legend = {display: true, labels: {boxWidth: 12, color: dark() ? '#C7CDD8' : '#475569', font: {size: 12, weight: '600'}}};
   const ch = mk(host, {type: bar ? 'bar' : 'line', data: {labels: categories, datasets: ds}, options: opts, aria: o.aria || c.dataset.blockId}, o.bag || charts.q, o.cy || null, o.h || 260);
@@ -356,7 +360,7 @@ function heatmap(card, Dx) {
   const oniS = ENSO ? C.indSeries(P, ENSO, Dx).pts.filter(x => fin(x.v)) : [];
   const draw = () => {
     const W0 = host.clientWidth || 600, narrow = W0 < 520, ink = PH_INK(), hasE = oniS.length > 0;
-    const Lw = narrow ? 92 : 116, top = 30, rh = narrow ? 26 : 24, gap = 3;
+    const Lw = Math.max(narrow ? 92 : 116, Math.min(narrow ? 120 : 170, Math.max(...ORDER.map(v => vName(v).length)) * (narrow ? 6.2 : 6.6) + 18)), top = 30, rh = narrow ? 26 : 24, gap = 3;
     const cw = Math.max(n > 24 ? 7 : 5, (W0 - Lw - 4) / n), W = Math.ceil(Lw + cw * n + 4), yE = top + ORDER.length * (rh + gap) + 14, hE = hasE ? (narrow ? 54 : 62) : 0, H = (hasE ? yE + hE : yE - 10) + 4;
     const oniM = new Map(oniS.map(r => [r.p, r])), OMAX = 2.5, y0 = yE + hE / 2, oy = v => y0 - Math.max(-OMAX, Math.min(OMAX, v)) / OMAX * (hE / 2 - 2);
     const hatch = dark() ? '#4B5563' : '#C4CCDA', uid = 'cyHatch' + (host.dataset.u = host.dataset.u || Math.random().toString(36).slice(2, 7));
@@ -370,7 +374,7 @@ function heatmap(card, Dx) {
     ORDER.forEach((vk, j) => {
       const y = top + j * (rh + gap), sel = vk === st.view, R = rowsBy[j];
       if (sel) s += `<rect x="0" y="${y - 1}" width="${W}" height="${rh + 2}" fill="${dark() ? 'rgba(255,255,255,.05)' : 'rgba(29,38,120,.05)'}"/><rect x="0" y="${y - 1}" width="2.5" height="${rh + 2}" fill="${dark() ? '#F5F5F5' : '#1D2678'}"/>`;
-      s += `<text class="cy-hm-l" data-view="${vk}" x="8" y="${y + rh / 2 + 4}" font-size="${narrow ? 11 : 12}" font-weight="${sel ? 700 : 600}" fill="${sel ? (dark() ? '#F5F5F5' : '#1D2678') : ink.ink}" style="cursor:pointer">${esc(vName(vk).slice(0, narrow ? 14 : 18))}</text>`;
+      s += `<text class="cy-hm-l" data-view="${vk}" x="8" y="${y + rh / 2 + 4}" font-size="${narrow ? 11 : 12}" font-weight="${sel ? 700 : 600}" fill="${sel ? (dark() ? '#F5F5F5' : '#1D2678') : ink.ink}" style="cursor:pointer">${esc(vName(vk).slice(0, narrow ? 19 : 26))}</text>`;
       M.forEach((p, i) => {
         const x = Lw + i * cw, r = R.known.get(p), later = !r && R.all.get(p);
         const st0 = r && fin(r.g3) ? phKey(vk, r) : later && fin(later.g3) ? 'later' : 'miss';
@@ -439,7 +443,7 @@ function cycleCluster(Dx) {
   <div class="card cy-card cy-wide" data-block-id="cy-monitor" id="cy-c-monitor">
     <div class="chart-title">${MOMENTUM ? 'Động lượng vận hành từng phân ngành đang thế nào?' : 'Mỗi phân ngành đang ở pha nào của chu kỳ?'}</div>
     <div class="chart-sub cy-howto"><b>Cách đọc:</b> thanh = ${esc(opName('' + ORDER[0]))} 3 tháng so cùng kỳ năm trước, màu = ${what}; bấm một dòng để chọn phân ngành.</div>
-    <div class="chart-sub">${esc(P.views[ORDER[0]]?.op?.label || '')} · số đã biết tại ${dmy(Dx)}${MOMENTUM ? ' · ngành tăng trưởng cấu trúc: ' + esc(P.meta?.mode_reason || 'không ép 4 pha chu kỳ') : ''}</div>
+    <div class="chart-sub">${esc(P.views[ORDER[0]]?.op?.label || '')} · số đã biết tại ${dmy(Dx)}${MOMENTUM ? ' · ' + esc(P.meta?.mode_reason || 'ngành tăng trưởng cấu trúc, không ép 4 pha chu kỳ') : ''}</div>
     <div class="cy-host" data-cm="monitor" data-no-recap></div><div class="pw-src">Nguồn: ${src}</div></div>
   <div class="cy-cm-pair">
     <div class="card cy-card" data-block-id="cy-posmap" id="cy-c-posmap">
@@ -602,7 +606,12 @@ function insight3() {
 function s3(host) {
   killIn(host); host.innerHTML = ''; kill(charts.ind);
   const inds = C.indsFor(P, st.view).slice(0, 8);
-  if (!inds.length) { host.innerHTML = none('Chưa có chỉ báo dẫn dắt cho phân ngành này.'); return; }
+  if (!inds.length) {
+    const lbl = VIEWS.find(x => x[0] === st.view)?.[1] || '', home = ORDER[0];
+    host.innerHTML = none(`Phân ngành${lbl ? ' “' + esc(lbl) + '”' : ''} chưa có chỉ báo dẫn dắt riêng (không liên quan tới ngày đang chọn). Chỉ báo của cả ngành xem ở phân ngành khác.`);
+    if (home && home !== st.view && hasContent(home)) { const b = el('button', 'cy-btn', 'Xem chỉ báo ' + esc(VIEWS.find(x => x[0] === home)?.[1] || 'toàn ngành')); b.type = 'button'; b.addEventListener('click', () => setView(home)); host.append(b); }
+    return;
+  }
   const ins = insight3(); if (ins) host.append(el('p', 'cy-insight', esc(ins)));
   const grid = el('div', 'cy-grid2'); host.append(grid);
   const main = inds.slice(0, 6), more = inds.slice(6);
@@ -686,7 +695,9 @@ function s4(host) {
     mountLine(q3, lab, [{name: 'Biên gộp', color: COL.rev, values: Q.map(r => fin(r.gm) ? +(r.gm * 100).toFixed(2) : null)}, {name: 'Cùng kỳ năm trước', color: COL.prev, values: Q.map(r => fin(r.gm_prev) ? +(r.gm_prev * 100).toFixed(2) : null)}], {unit: '%', aria: 'Biên lợi nhuận gộp'});
     const q4 = dcard('q-npat', 'LNST cổ đông mẹ quý này so với cùng quý năm trước?', sub, `${finSrc()}; tự tính`, '', 'cột đậm là LNST cổ đông mẹ quý này, cột nhạt là cùng quý năm trước, trên cùng mẫu doanh nghiệp có số ở cả hai kỳ.'); grid.append(q4);
     mountLine(q4, lab, [{name: 'Quý này', color: COL.npat, values: Q.map(r => fin(r.npat_base) && fin(r.npat_chg) ? +(r.npat_base + r.npat_chg).toFixed(1) : null)}, {name: 'Cùng kỳ năm trước', color: COL.prev, values: Q.map(r => fin(r.npat_base) ? r.npat_base : null)}], {unit: 'tỷ đồng', digits: 0, native: 'bar', zero: true, aria: 'LNST cổ đông mẹ quý'});
-    if ((v.fin_excluded || []).length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ công ty con khi công ty mẹ cùng mẫu: ${esc(v.fin_excluded.map(x => x.parent + ' ⊃ ' + x.ticker).join(', '))}.`));
+    const fx = v.fin_excluded || [], fxp = fx.filter(x => x.parent), fxr = fx.filter(x => !x.parent);
+    if (fxp.length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ công ty con khi công ty mẹ cùng mẫu: ${esc(fxp.map(x => x.parent + ' ⊃ ' + x.ticker).join(', '))}.`));
+    if (fxr.length) grid.after(el('p', 'cy-foot', `Cộng gộp bỏ các mã thiếu báo cáo tài chính: ${esc(fxr.map(x => x.ticker + (x.reason ? ' (' + x.reason + ')' : '')).join(', '))}.`));
   }
   const cb = el('div', 'cy-contrib'); host.append(cb);
   let out = null; try { out = contribCard(cb); } catch (e) { console.error('[sector-cycle] contrib', e); }
@@ -798,7 +809,7 @@ function groupCard(grid) {
   if (common.length < 2) return;
   const maps = vks.map((vk, i) => new Map(rows[i])), d0 = common[0], labels = common;
   const idx = vk => { const m = maps[vks.indexOf(vk)], b = m.get(d0); return labels.map(d => { const v = m.get(d); return fin(v) && fin(b) && b > 0 ? +(v / b * 100).toFixed(2) : null; }); };
-  const c = dcard('cy-s5-group', `${vName(st.view)} mạnh hay yếu hơn ${C.lc(vName(ref))}?`, `Chỉ số giá rổ từng phân ngành (tỷ trọng đều) và sức mạnh tương đối so ${esc(C.lc(vName(ref)))}, gốc 100 tại ${dmy(d0)}`, `${SRC.px}; tự tính`, '', 'chart trên là chỉ số giá từng nhóm cùng gốc 100; chart dưới trên 100 là nhóm đang chọn mạnh hơn cả ngành kể từ ngày gốc.');
+  const c = dcard('cy-s5-group', st.view === ref ? `Các phân ngành mạnh hay yếu hơn ${C.lc(vName(ref))}?` : `${vName(st.view)} mạnh hay yếu hơn ${C.lc(vName(ref))}?`, `Chỉ số giá rổ từng phân ngành (tỷ trọng đều) và sức mạnh tương đối so ${esc(C.lc(vName(ref)))}, gốc 100 tại ${dmy(d0)}`, `${SRC.px}; tự tính`, '', 'chart trên là chỉ số giá từng nhóm cùng gốc 100; chart dưới trên 100 là nhóm đang chọn mạnh hơn cả ngành kể từ ngày gốc.');
   c.classList.add('cy-wide'); grid.append(c);
   const host = c.querySelector('.cy-host'); host.innerHTML = '<div class="cy-ch"><div class="cy-ch-t">Chỉ số giá các phân ngành <small>(gốc 100)</small></div><div class="cy-host" data-h="g1"></div></div><div class="cy-ch"><div class="cy-ch-t">Sức mạnh tương đối so toàn ngành <small>(100 = bằng ngành)</small></div><div class="cy-host" data-h="g2"></div></div>';
   const ln = (n, data, color, w) => ({type: 'line', label: n, data, borderColor: color, backgroundColor: color, borderWidth: w, pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: true});
@@ -898,9 +909,9 @@ function setActive(on) {
   }
 }
 function openTab(push) {
-  const u = new URL(location.href); u.searchParams.set('cy', st.view || ORDER[0]); u.searchParams.delete('sub');
+  const u = new URL(location.href), cy0 = u.searchParams.get('cy'), dv = window.SECTOR_CYCLE_VIEW; u.searchParams.set('cy', !built && VIEWS.some(x => x[0] === cy0) ? cy0 : (st.view || (VIEWS.some(x => x[0] === dv) ? dv : ORDER[0]))); u.searchParams.delete('sub');
   const url = u.pathname + u.search + '#' + TAB;
-  if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState']({cy: st.view}, '', url);
+  if (url !== location.pathname + location.search + location.hash) history[push ? 'pushState' : 'replaceState']({sc: TAB, cy: st.view, url}, '', url);
   setActive(true);
 }
 function mountTab() {
@@ -923,8 +934,9 @@ function mountTab() {
   if (!mountTab.done) {
     mountTab.done = true;
     // Chọn tab khác (trang tự xử lý) thì tắt tab này; kể cả khi router của trang không biết tab này.
-    bar.addEventListener('click', e => { const b = e.target.closest('.majortabbtn'); if (b && b !== btn) setActive(false); }, true);
-    const sync = () => { if (location.hash === '#' + TAB) setTimeout(() => { setActive(true); if (built) { const k = location.search; if (k !== lastKey) { lastKey = k; readUrl(); render(); } } }, 0); else setActive(false); };
+    bar.addEventListener('click', e => { userNav = true; const b = e.target.closest('.majortabbtn'); if (b && b !== btn) setActive(false); }, true);
+    const sync = e => { const own = e?.type === 'popstate' && e.state?.sc === TAB && e.state.url;  // router riêng của trang có thể đã ghi đè #<tab> lạ về #mt1: khôi phục từ state của mục lịch sử
+      if (location.hash === '#' + TAB || own) setTimeout(() => { if (own && location.hash !== '#' + TAB) history.replaceState(e.state, '', own); setActive(true); if (built) { const k = location.search; if (k !== lastKey) { lastKey = k; readUrl(); render(); } } }, 0); else setActive(false); };
     addEventListener('hashchange', sync); addEventListener('popstate', sync);
     const prev = window.showMajorTab;
     window.showMajorTab = k => { if (k === TAB) { openTab(true); return k; } setActive(false); return prev ? prev(k) : k; };
@@ -934,7 +946,21 @@ function mountTab() {
     // Đổi giao diện sáng/tối: vẽ lại (màu pha, chart lấy màu theo theme lúc vẽ).
     new MutationObserver(() => { const p = document.getElementById('pane-' + TAB); if (built && p && !p.hidden) render(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   }
-  if (location.hash === '#' + TAB && !pane.classList.contains('active')) setTimeout(() => setActive(true), 0);
+  const again = () => { if (!userNav && (WANT || location.hash === '#' + TAB) && !pane.classList.contains('active')) openTab(false); };
+  setTimeout(again, 0); addEventListener('load', () => setTimeout(again, 400), {once: true});
+  // Tải lạnh trực tiếp vào #<tab>: sector-overview.js / khung ngành bấm thử các nút Tổng quan (~1,5-3 s) làm khung chuyển về mt1 dù hash vẫn là #<tab>.
+  // Trong ~8 s đầu, nếu pane khác bật lên mà người dùng chưa thao tác thì mở lại tab này (không đụng thao tác thật: userNav, hoặc hash đã đổi).
+  if (WANT && !mountTab.guard) {
+    mountTab.guard = true; const t0 = performance.now(); let q = false;
+    const mo = new MutationObserver(() => {
+      if (userNav || performance.now() - t0 > 8000) { mo.disconnect(); return; }
+      if (q || location.hash !== '#' + TAB) return;
+      const p = document.getElementById('pane-' + TAB); if (!p || p.classList.contains('active')) return;
+      q = true; setTimeout(() => { q = false; if (!userNav && location.hash === '#' + TAB && !p.classList.contains('active')) setActive(true); }, 60);
+    });
+    allPanes().forEach(x => mo.observe(x, {attributes: true, attributeFilter: ['class', 'hidden']}));
+    setTimeout(() => mo.disconnect(), 8000);
+  }
   return true;
 }
 // Trang tự dựng thanh tab: thử lại tới khi có (research-layout.js có thể chạy sau); dừng sau ~6 giây.

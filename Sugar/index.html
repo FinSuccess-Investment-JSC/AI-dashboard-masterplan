@@ -69,7 +69,7 @@
 <script src="app/sugar-finance.js?v=16b7c8c7b3d2" defer></script>
 <script src="../data/sugar-news.js?v=798a9c2372a1" defer></script>
 <script src="app/sugar-news.js?v=871360b6799f" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T172943Z-ree"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T183751Z-cycle"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -100,6 +100,7 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=c4fe3470de01">
 </head>
 <body>
 <div class="site-navigation-shell"><div class="site-navigation-inner"><nav data-site-navigation="sugar"><a href="../">Trang tổng</a><a href="../Dau-khi/">Dầu khí</a><a href="../Sugar/">Đường</a><a href="../Bank/">Ngân hàng</a><a href="../Dien/">Điện</a></nav><p class="site-release-note" data-release-label></p></div></div>
@@ -966,5 +967,10 @@ function selectScenario(key, elx) {
   document.getElementById('scenarioDetail').innerHTML=scenarioText[key];
 }
 </script>
+<script src="../data/cycle/sugar.js?v=e297c8604fcd" defer></script>
+<script src="../data/cycle/sugar-research.js?v=9bdac1a96524" defer></script>
+<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script>window.SECTOR_CYCLE_KEY='sugar';window.SECTOR_CYCLE_TAB='mt15'</script>
+<script src="app/sector-cycle.js?v=1751e396e53e" defer></script>
 </body>
 </html>

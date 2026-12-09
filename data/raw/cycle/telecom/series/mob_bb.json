@@ -1,0 +1,69 @@
+{
+ "id": "mob_bb",
+ "label": "Thuê bao băng rộng di động (3G/4G/5G) (Bộ TT&TT/Bộ KH&CN)",
+ "unit": "triệu thuê bao",
+ "freq": "M",
+ "source": "Bộ KH&CN; Trung tâm WTO; VietNamNet; VnEconomy",
+ "source_url": "https://mst.gov.vn/",
+ "definition": "Thuê bao Internet băng rộng di động mặt đất đang hoạt động (chuẩn Bộ: phát sinh lưu lượng trong 01 tháng). | Chỉ lấy các điểm có tháng cụ thể, bỏ điểm cuối năm cũ.",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 30,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.mob_bb",
+ "note": "Chuỗi KHÔNG đều: chỉ vài tháng có công bố (khoảng trống lớn 2018-2023), thiếu = không có dòng",
+ "rows": [
+  {
+   "p": "2020-06",
+   "v": 65.67,
+   "known": "2020-08-10"
+  },
+  {
+   "p": "2023-09",
+   "v": 85.6,
+   "known": "2023-11-13"
+  },
+  {
+   "p": "2024-01",
+   "v": 89.77,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-02",
+   "v": 91.31,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-03",
+   "v": 92.55,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-04",
+   "v": 91.54,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-05",
+   "v": 92.04,
+   "known": "2024-06-21"
+  },
+  {
+   "p": "2025-06",
+   "v": 104.74,
+   "known": "2025-07-16"
+  },
+  {
+   "p": "2026-04",
+   "v": 110.5,
+   "known": "2026-04-29"
+  },
+  {
+   "p": "2026-07",
+   "v": 131.7,
+   "known": "2026-08-28"
+  }
+ ]
+}

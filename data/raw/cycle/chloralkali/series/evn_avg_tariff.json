@@ -1,0 +1,54 @@
+{
+ "id": "evn_avg_tariff",
+ "label": "Giá bán lẻ điện bình quân EVN (theo quyết định BCT)",
+ "unit": "đ/kWh",
+ "freq": "D",
+ "source": "Bộ Công Thương (QĐ 4495/2017, 648/2019, 1062/2023, 2941/2023, 2699/2024, 1279/2025, 2892/2026)",
+ "source_url": "https://luatvietnam.vn/",
+ "definition": "Giá bán lẻ bình quân từng quyết định, ghi tại ngày hiệu lực; chuỗi bậc thang (7 điểm), điện chiếm khoảng 50% giá thành xút",
+ "role": "lagging",
+ "direction": -1,
+ "transform_hint": "level (step), forward-fill",
+ "publication_lag_days": 0,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/chloralkali/inputs.json tariffs",
+ "note": "QĐ 2892/2026 chỉ có từ báo (SGGP/LSVN), giá bình quân 2159,9 thấp hơn 2204,1 của 2025: chưa xác minh định nghĩa; không dùng làm chỉ báo điều khiển.",
+ "rows": [
+  {
+   "p": "2017-12-01",
+   "v": 1720.65,
+   "known": "2017-11-30"
+  },
+  {
+   "p": "2019-03-20",
+   "v": 1864.44,
+   "known": "2019-03-20"
+  },
+  {
+   "p": "2023-05-04",
+   "v": 1920.3732,
+   "known": "2023-05-04"
+  },
+  {
+   "p": "2023-11-09",
+   "v": 2006.79,
+   "known": "2023-11-08"
+  },
+  {
+   "p": "2024-10-11",
+   "v": 2103.1159,
+   "known": "2024-10-11"
+  },
+  {
+   "p": "2025-05-10",
+   "v": 2204.0655,
+   "known": "2025-05-09"
+  },
+  {
+   "p": "2026-11-01",
+   "v": 2159.9037,
+   "known": "2026-10-31"
+  }
+ ]
+}

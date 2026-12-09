@@ -1,0 +1,98 @@
+{
+ "id": "lldpe_china_q_2017_2020",
+ "label": "Giá hạt nhựa LLDPE (CN), cuối quý 2017-2020",
+ "freq": "Q",
+ "definition": "Giá spot cuối quý (Wi chỉ trả nén quý cho 2017-2020). KHÔNG ghép với chuỗi tháng.",
+ "status": "partial",
+ "rows": [
+  {
+   "p": "2017Q1",
+   "v": 9245,
+   "known": "2017-03-30"
+  },
+  {
+   "p": "2017Q2",
+   "v": 8985,
+   "known": "2017-06-30"
+  },
+  {
+   "p": "2017Q3",
+   "v": 9415,
+   "known": "2017-09-28"
+  },
+  {
+   "p": "2017Q4",
+   "v": 9770,
+   "known": "2017-12-29"
+  },
+  {
+   "p": "2018Q1",
+   "v": 9405,
+   "known": "2018-03-30"
+  },
+  {
+   "p": "2018Q2",
+   "v": 9266.67,
+   "known": "2018-06-29"
+  },
+  {
+   "p": "2018Q3",
+   "v": 9722.22,
+   "known": "2018-09-28"
+  },
+  {
+   "p": "2018Q4",
+   "v": 9250,
+   "known": "2018-12-31"
+  },
+  {
+   "p": "2019Q1",
+   "v": 8600,
+   "known": "2019-03-29"
+  },
+  {
+   "p": "2019Q2",
+   "v": 7900,
+   "known": "2019-06-28"
+  },
+  {
+   "p": "2019Q3",
+   "v": 7616.67,
+   "known": "2019-09-30"
+  },
+  {
+   "p": "2019Q4",
+   "v": 7350,
+   "known": "2019-12-31"
+  },
+  {
+   "p": "2020Q1",
+   "v": 6100,
+   "known": "2020-03-31"
+  },
+  {
+   "p": "2020Q2",
+   "v": 6933.33,
+   "known": "2020-06-30"
+  },
+  {
+   "p": "2020Q3",
+   "v": 7400,
+   "known": "2020-09-30"
+  },
+  {
+   "p": "2020Q4",
+   "v": 7883.33,
+   "known": "2020-12-31"
+  }
+ ],
+ "source": "WiData (Wi commodity; giá spot hạt nhựa Trung Quốc)",
+ "source_url": "wi_data_commodity indicator_id=203203",
+ "unit": "CNY/tấn",
+ "role": "leading",
+ "direction": -1,
+ "transform_hint": "yoy / mom; chi phí đầu vào nhưng giá bán bám theo, đo biên qua spread",
+ "publication_lag_days": 0,
+ "fetched": "2026-12-10",
+ "wi_indicator_id": 203203
+}

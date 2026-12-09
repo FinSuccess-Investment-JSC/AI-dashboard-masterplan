@@ -82,7 +82,7 @@
 <script src="../data/xd-glass-dash.js?v=4460d7265235" defer></script>
 <script src="app/xd-glass-tile.js?v=e83f0d1e9959" defer></script>
 <script src="app/xd-stone.js?v=9707aad716d9" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T172943Z-ree"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T183751Z-cycle"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -116,6 +116,7 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=c4fe3470de01">
 </head>
 <body data-sector="construction" data-xd-variant="materials">
 <nav data-site-navigation="materials" aria-label="Điều hướng dashboard ngành"></nav>
@@ -698,5 +699,10 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
+<script src="../data/cycle/construction_materials.js?v=26ab19e34f62" defer></script>
+<script src="../data/cycle/construction_materials-research.js?v=d789f9ce2dcd" defer></script>
+<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script>window.SECTOR_CYCLE_KEY='construction_materials';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=1751e396e53e" defer></script>
 </body>
 </html>

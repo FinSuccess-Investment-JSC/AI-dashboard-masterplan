@@ -1,0 +1,34 @@
+{
+ "id": "subs_5g",
+ "label": "Thuê bao 5G toàn quốc",
+ "unit": "triệu thuê bao",
+ "freq": "M",
+ "source": "Bộ KH&CN; VnEconomy",
+ "source_url": "https://mst.gov.vn/",
+ "definition": "Thuê bao sử dụng 5G (định nghĩa không công bố thống nhất). | Chỉ lấy các điểm có tháng cụ thể, bỏ điểm cuối năm cũ.",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 30,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.subs_5g",
+ "note": "Chuỗi KHÔNG đều: chỉ vài tháng có công bố (khoảng trống lớn 2018-2023), thiếu = không có dòng",
+ "rows": [
+  {
+   "p": "2025-09",
+   "v": 14,
+   "known": "2026-10-05"
+  },
+  {
+   "p": "2026-03",
+   "v": 22.4,
+   "known": "2026-04-23"
+  },
+  {
+   "p": "2026-08",
+   "v": 27.2,
+   "known": "2026-10-05"
+  }
+ ]
+}

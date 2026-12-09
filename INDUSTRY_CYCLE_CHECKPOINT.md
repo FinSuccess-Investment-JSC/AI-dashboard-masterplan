@@ -11,3 +11,8 @@
 - Đang chạy: E2 (market+backtest), U1 (UI), impl port/aviation/oil/fertilizer/construction/textile, scout ship/sugar/construction_materials/rubber/chloralkali/agri/seafood.
 - Việc điều phối: có 2 script fetch trùng (`fetch_sector_cycle_market.py` của E1, `fetch_cycle_market.py` của E2) → chọn 1 sau khi E2 xong. Inbox WiData dùng chung ở repo chính (`AI-dashboard-masterplan/data/raw/wi/.inbox/`).
 - Next: impl livestock/plastic/re/auto/kcn khi có slot; scout nhóm B/C còn lại (Bán lẻ, Ngân hàng, Sữa, Bia, Dược, Viễn thông); gắn UI vào 26 trang khi U1 xong; chạy research; QA; prepare_release; Draft MR.
+
+
+## 10/12/2026 (cuối đợt)
+- 26 trang/25 cấu hình có dữ liệu chu kỳ thật; UI chung gắn 25 trang (Bank: blocker iframe).
+- Việc tiếp: chạy prepare_release, commit, Draft MR (không merge khi chưa duyệt); sau MR: Hàng không regime_flags, builder gross null, bảng mục 05, UI Bank ở repo bank-dashboard.

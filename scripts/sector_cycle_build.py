@@ -494,6 +494,10 @@ def build(cfg: dict, as_of: str | None = None, now: str | None = None) -> dict:
     for vk in cfg['view_order']:
         vc = cfg['views'][vk]
         tick, agg, excl = fin_members(fin, vc.get('groups'), vc.get('tickers'))
+        fe = vc.get('fin_exclude') or {}  # {ticker: lý do}: mã vẫn hiển thị/backtest nhưng không vào tổng hợp BCTC (thiếu số liệu)
+        if fe:
+            excl = excl + [{'ticker': t, 'parent': None, 'reason': fe[t]} for t in agg if t in fe]
+            agg = [t for t in agg if t not in fe]
         opid = vc['op']
         opcfg = {**cfg['ops'][opid], 'id': opid}
         try:

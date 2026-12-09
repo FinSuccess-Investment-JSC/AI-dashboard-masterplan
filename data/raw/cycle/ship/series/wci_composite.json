@@ -1,0 +1,99 @@
+{
+ "id": "wci_composite",
+ "label": "Drewry World Container Index (composite)",
+ "unit": "USD/FEU",
+ "freq": "D",
+ "source": "Drewry (qua Hellenic Shipping News)",
+ "source_url": "https://www.drewry.co.uk/supply-chain-advisors/supply-chain-expertise/world-container-index-assessed-by-drewry",
+ "definition": "Cuoc container spot tong hop 8 tuyen chinh, hang tuan (thu Nam)",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 0,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/raw/public/drewry-wci-weekly.json",
+ "note": "Chi co 16 tuan (08-12/2026): khong du lich su; Drewry/FBX khong co lich su mien phi trong repo, SCFI/CCFI khong lay duoc.",
+ "rows": [
+  {
+   "p": "2026-08-20",
+   "v": 4526,
+   "known": "2026-08-20"
+  },
+  {
+   "p": "2026-08-27",
+   "v": 4473,
+   "known": "2026-08-27"
+  },
+  {
+   "p": "2026-09-03",
+   "v": 4465,
+   "known": "2026-09-03"
+  },
+  {
+   "p": "2026-09-10",
+   "v": 4476,
+   "known": "2026-09-10"
+  },
+  {
+   "p": "2026-09-17",
+   "v": 4500,
+   "known": "2026-09-17"
+  },
+  {
+   "p": "2026-09-24",
+   "v": 4468,
+   "known": "2026-09-24"
+  },
+  {
+   "p": "2026-10-01",
+   "v": 4434,
+   "known": "2026-10-01"
+  },
+  {
+   "p": "2026-10-08",
+   "v": 4351,
+   "known": "2026-10-08"
+  },
+  {
+   "p": "2026-10-15",
+   "v": 4485,
+   "known": "2026-10-15"
+  },
+  {
+   "p": "2026-10-22",
+   "v": 4585,
+   "known": "2026-10-22"
+  },
+  {
+   "p": "2026-10-29",
+   "v": 4429,
+   "known": "2026-10-29"
+  },
+  {
+   "p": "2026-11-05",
+   "v": 4389,
+   "known": "2026-11-05"
+  },
+  {
+   "p": "2026-11-12",
+   "v": 4305,
+   "known": "2026-11-12"
+  },
+  {
+   "p": "2026-11-19",
+   "v": 4176,
+   "known": "2026-11-19"
+  },
+  {
+   "p": "2026-11-26",
+   "v": 4032,
+   "known": "2026-11-26"
+  },
+  {
+   "p": "2026-12-03",
+   "v": 4308,
+   "known": "2026-12-03"
+  }
+ ]
+}

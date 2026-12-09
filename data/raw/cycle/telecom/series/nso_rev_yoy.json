@@ -1,0 +1,48 @@
+{
+ "id": "nso_rev_yoy",
+ "label": "Doanh thu hoạt động viễn thông quý, tăng so với cùng kỳ (NSO, lần đầu)",
+ "unit": "% yoy",
+ "freq": "Q",
+ "source": "Cục Thống kê (NSO) – báo cáo/thông cáo báo chí KT-XH quý (số ước tính công bố lần đầu; qua tổng hợp báo chí)",
+ "source_url": "https://www.nso.gov.vn/du-lieu-va-so-lieu-thong-ke/2026/10/thong-cao-bao-chi-tinh-hinh-kinh-te-xa-hoi-quy-iii-va-9-thang-nam-2026/",
+ "definition": "Tăng trưởng doanh thu hoạt động viễn thông (VSIC 61) theo giá hiện hành so với cùng kỳ, theo báo cáo quý đầu tiên công bố. Thiếu Q2/2025 và mọi quý trước 2025 (chưa thu thập)",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 6,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "note": "Mỗi quý lấy theo bản công bố đầu tiên nên không ghép được thành mức; chỉ dùng tăng trưởng đã công bố. Mức quý bị NSO hiệu chỉnh giữa các kỳ (vd Q1/2026 +6,3% ngụ ý Q1/2025 ~96,7 so với 94,7 công bố lần đầu)",
+ "rows": [
+  {
+   "p": "2025Q1",
+   "v": 5.1,
+   "known": "2025-04-06"
+  },
+  {
+   "p": "2025Q3",
+   "v": 6.5,
+   "known": "2025-10-06"
+  },
+  {
+   "p": "2025Q4",
+   "v": 6.7,
+   "known": "2026-01-05"
+  },
+  {
+   "p": "2026Q1",
+   "v": 6.3,
+   "known": "2026-04-06"
+  },
+  {
+   "p": "2026Q2",
+   "v": 7.1,
+   "known": "2026-07-03"
+  },
+  {
+   "p": "2026Q3",
+   "v": 8.0,
+   "known": "2026-10-06"
+  }
+ ]
+}

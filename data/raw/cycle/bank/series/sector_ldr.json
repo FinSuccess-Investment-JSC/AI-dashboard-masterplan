@@ -1,0 +1,68 @@
+{
+"id": "sector_ldr",
+"label": "LDR toàn ngành",
+"unit": "%",
+"freq": "Q",
+"source": "Wi tổng hợp sector 107 (BCTC NH niêm yết)",
+"source_url": "data/raw/wi/sector_ratio_bank_107.json",
+"definition": "Tổng hợp toàn ngành sector 107 theo Wi; chỉ vài quý gần nhất.",
+"role": "coincident",
+"direction": 1,
+"transform_hint": "level / thay đổi 4 quý",
+"publication_lag_days": 45,
+"status": "partial",
+"fetched": "2026-12-10",
+"origin": "data/raw/wi/sector_ratio_bank_107.json",
+"rows": [
+{
+"p": "2024Q1",
+"v": 82.9422,
+"known": "2024-05-15"
+},
+{
+"p": "2024Q2",
+"v": 83.245,
+"known": "2024-08-14"
+},
+{
+"p": "2024Q3",
+"v": 82.8145,
+"known": "2024-11-14"
+},
+{
+"p": "2024Q4",
+"v": 81.7167,
+"known": "2025-02-14"
+},
+{
+"p": "2025Q1",
+"v": 82.8256,
+"known": "2025-05-15"
+},
+{
+"p": "2025Q2",
+"v": 82.5688,
+"known": "2025-08-14"
+},
+{
+"p": "2025Q3",
+"v": 83.0381,
+"known": "2025-11-14"
+},
+{
+"p": "2025Q4",
+"v": 80.8569,
+"known": "2026-02-14"
+},
+{
+"p": "2026Q1",
+"v": 82.6409,
+"known": "2026-05-15"
+},
+{
+"p": "2026Q2",
+"v": 83.0061,
+"known": "2026-08-14"
+}
+]
+}

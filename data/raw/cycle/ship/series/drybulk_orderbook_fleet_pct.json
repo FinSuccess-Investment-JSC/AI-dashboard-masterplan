@@ -1,0 +1,28 @@
+{
+ "id": "drybulk_orderbook_fleet_pct",
+ "label": "Orderbook / doi tau hang roi (DWT, tau tren 10.000 DWT)",
+ "unit": "%",
+ "freq": "M",
+ "source": "Breakwave Advisors (bai 09/12/2026)",
+ "source_url": "https://www.breakwaveadvisors.com/insights/2026/12/9/dry-bulk-fleet-expansion-can-recycling-offset-the-upcoming-delivery-wave",
+ "definition": "Tong DWT dang dong moi / tong DWT doi tau hang roi >10k DWT, cuoi thang",
+ "role": "leading",
+ "direction": -1,
+ "transform_hint": "level",
+ "publication_lag_days": 9,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "note": "Chi 2 diem (11/2025: 11,0%; 11/2026: 16,1% - doi tau 15.219 tau, 1,106 ty DWT, so lieu 30/11/2026). Doi chieu: BRS 11,8% theo so tau. Khong co chuoi lich su mien phi; tanker/container chua tim duoc.",
+ "rows": [
+  {
+   "p": "2025-11",
+   "v": 11.0,
+   "known": "2026-12-09"
+  },
+  {
+   "p": "2026-11",
+   "v": 16.1,
+   "known": "2026-12-09"
+  }
+ ]
+}

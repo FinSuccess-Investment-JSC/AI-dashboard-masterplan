@@ -1,0 +1,64 @@
+{
+ "id": "mob_subs_annual",
+ "label": "Thuê bao di động cuối năm (Cục Thống kê, số công bố lần đầu)",
+ "unit": "triệu thuê bao",
+ "freq": "A",
+ "source": "Cục Thống kê",
+ "source_url": "https://www.nso.gov.vn/",
+ "definition": "Thuê bao di động phát sinh lưu lượng hai chiều + bị khóa một chiều, cuối kỳ (số liệu do Sở/Bộ TT&TT cung cấp).",
+ "role": "lagging",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 75,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.mob_subs",
+ "note": "Tần suất năm (không đủ cho chu kỳ tháng/quý); chỉ để đối chiếu",
+ "rows": [
+  {
+   "p": "2015",
+   "v": 127,
+   "known": "2016-03-31"
+  },
+  {
+   "p": "2017",
+   "v": 119.7,
+   "known": "2018-03-31"
+  },
+  {
+   "p": "2018",
+   "v": 125.6,
+   "known": "2019-03-31"
+  },
+  {
+   "p": "2019",
+   "v": 129.5,
+   "known": "2019-12-27"
+  },
+  {
+   "p": "2021",
+   "v": 127.2,
+   "known": "2022-03-31"
+  },
+  {
+   "p": "2022",
+   "v": 127.2,
+   "known": "2023-03-31"
+  },
+  {
+   "p": "2023",
+   "v": 124.2,
+   "known": "2024-03-31"
+  },
+  {
+   "p": "2024",
+   "v": 118.4,
+   "known": "2025-03-31"
+  },
+  {
+   "p": "2025",
+   "v": 121.3,
+   "known": "2026-01-05"
+  }
+ ]
+}

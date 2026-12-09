@@ -1,0 +1,124 @@
+{
+ "id": "fbx_global",
+ "label": "Freightos Baltic Index (FBX toan cau)",
+ "unit": "USD/FEU",
+ "freq": "D",
+ "source": "Freightos FBX (trang cong khai, script doc gia tri moi nhat)",
+ "source_url": "https://www.freightos.com/enterprise/terminal/freightos-baltic-index-global-container-pricing-index/",
+ "definition": "Cuoc container FBX tong hop toan cau",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "level",
+ "publication_lag_days": 0,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/raw/public/fbx.json",
+ "note": "Chi 21 anh chup (11-12/2026); ngay = ngay script doc trang.",
+ "rows": [
+  {
+   "p": "2026-11-05",
+   "v": 3513,
+   "known": "2026-11-05"
+  },
+  {
+   "p": "2026-11-06",
+   "v": 3513,
+   "known": "2026-11-06"
+  },
+  {
+   "p": "2026-11-07",
+   "v": 3513,
+   "known": "2026-11-07"
+  },
+  {
+   "p": "2026-11-08",
+   "v": 3452,
+   "known": "2026-11-08"
+  },
+  {
+   "p": "2026-11-09",
+   "v": 3452,
+   "known": "2026-11-09"
+  },
+  {
+   "p": "2026-11-10",
+   "v": 3452,
+   "known": "2026-11-10"
+  },
+  {
+   "p": "2026-11-11",
+   "v": 3452,
+   "known": "2026-11-11"
+  },
+  {
+   "p": "2026-11-12",
+   "v": 3452,
+   "known": "2026-11-12"
+  },
+  {
+   "p": "2026-11-13",
+   "v": 3452,
+   "known": "2026-11-13"
+  },
+  {
+   "p": "2026-11-14",
+   "v": 3488,
+   "known": "2026-11-14"
+  },
+  {
+   "p": "2026-11-15",
+   "v": 3485,
+   "known": "2026-11-15"
+  },
+  {
+   "p": "2026-11-16",
+   "v": 3485,
+   "known": "2026-11-16"
+  },
+  {
+   "p": "2026-11-17",
+   "v": 3485,
+   "known": "2026-11-17"
+  },
+  {
+   "p": "2026-11-18",
+   "v": 3485,
+   "known": "2026-11-18"
+  },
+  {
+   "p": "2026-11-19",
+   "v": 3485,
+   "known": "2026-11-19"
+  },
+  {
+   "p": "2026-11-20",
+   "v": 3485,
+   "known": "2026-11-20"
+  },
+  {
+   "p": "2026-11-21",
+   "v": 3487,
+   "known": "2026-11-21"
+  },
+  {
+   "p": "2026-11-22",
+   "v": 3487,
+   "known": "2026-11-22"
+  },
+  {
+   "p": "2026-12-01",
+   "v": 3395,
+   "known": "2026-12-01"
+  },
+  {
+   "p": "2026-12-04",
+   "v": 3395,
+   "known": "2026-12-04"
+  },
+  {
+   "p": "2026-12-09",
+   "v": 3436,
+   "known": "2026-12-09"
+  }
+ ]
+}

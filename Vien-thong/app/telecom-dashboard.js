@@ -30,7 +30,7 @@ const benchOk = s => { const v = s?.data?.VNM || {}; return Object.keys(v).filte
 const TODAY = new Date().toISOString().slice(0, 10);
 
 /* ================= Định tuyến ================= */
-const TABS = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng']];
+const TABS = [['mt1', 'Tổng quan ngành'], ['mt2', 'Bức tranh ngành'], ['mt14', 'Tài chính ngành'], ['mt7', 'Chủ đề nóng'], ['mt15', 'Chu kỳ ngành']];
 const PARAM = {mt1: 'ov', mt2: 'section', mt14: 'fin'};
 const DEF = {mt1: 'map', mt2: 'market', mt14: 'fin'};
 // Khóa tab con cũ → [tab con mới, khâu]

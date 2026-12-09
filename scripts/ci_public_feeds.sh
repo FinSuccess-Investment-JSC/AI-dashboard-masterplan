@@ -170,3 +170,5 @@ python scripts/build_fertilizer.py || echo "::warning::build_fertilizer lỗi, g
 timeout 1500 python scripts/build_valuation_bt_input.py || true
 # Valuation Backtest (09/12/2026): chạy SAU build_valuation_bt_input.py (DATA); đọc data/valuation-backtest/input/*.json -> data/valuation-backtest/<ngành>.json/.js
 timeout 1500 python scripts/run_valuation_backtest.py || true
+# Industry Cycle Rollout (10/12/2026): tab Chu kỳ ngành mọi ngành (build -> giá -> backtest, từng ngành độc lập, lỗi ngành nào giữ dữ liệu cũ ngành đó)
+timeout 2400 python scripts/run_sector_cycles.py || true

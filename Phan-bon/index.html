@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="app/site-navigation.css?v=0aa68a6982f7">
 <link rel="stylesheet" href="app/site-sidebar.css?v=dbd8253cb88d">
 <link rel="stylesheet" href="app/site-tidy.css?v=b637f1e84edb">
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T172943Z-ree"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T183751Z-cycle"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -78,6 +78,7 @@
 <script src="app/source-label.js?v=449e17c569b3" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=c4fe3470de01">
 </head>
 <!-- Trang Phân bón theo khung trang Điện (25/11/2026), viết sẵn bố cục cuối (không có "tab nền" để dời DOM).
      app/fertilizer.js dựng nội dung Tổng quan + Bức tranh ngành; app/fertilizer-finance.js dựng tab Tài chính ngành.
@@ -165,5 +166,10 @@
 
 </div>
 <script src="app/chart-source.js?v=20de8094fc85" defer></script>
+<script src="../data/cycle/fertilizer.js?v=5da924caf2d6" defer></script>
+<script src="../data/cycle/fertilizer-research.js?v=14f01dac4ab0" defer></script>
+<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script>window.SECTOR_CYCLE_KEY='fertilizer';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=1751e396e53e" defer></script>
 </body>
 </html>

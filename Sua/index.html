@@ -79,7 +79,7 @@
 <script src="../data/dairy-news.js?v=9174d2aec51c" defer></script>
 <script src="app/dairy-news.js?v=e6c1f42a8c2c" defer></script>
 <link rel="stylesheet" href="app/dairy-news.css?v=fe53b642a944">
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T172943Z-ree"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T183751Z-cycle"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -112,6 +112,7 @@
 <link rel="stylesheet" href="app/policy-monitor.css?v=a9b92c44bafc">
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=c4fe3470de01">
 </head>
 <body data-sector="retail" data-pkg="dairy">
 <nav data-site-navigation="dairy" aria-label="Điều hướng dashboard ngành"></nav>
@@ -592,5 +593,10 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
+<script src="../data/cycle/dairy.js?v=aaeaeb4ea214" defer></script>
+<script src="../data/cycle/dairy-research.js?v=3345ac0f80a1" defer></script>
+<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script>window.SECTOR_CYCLE_KEY='dairy';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=1751e396e53e" defer></script>
 </body>
 </html>

@@ -1,0 +1,43 @@
+{
+ "id": "dav_tender_value_q",
+ "fetched": "2026-12-10",
+ "label": "Giá trị trúng thầu thuốc công bố trên cổng Cục Quản lý Dược",
+ "unit": "tỷ đồng",
+ "freq": "Q",
+ "source": "Cục Quản lý Dược - công bố kết quả trúng thầu thuốc",
+ "source_url": "https://dichvucong.dav.gov.vn/congbotrungthauthuoc/index",
+ "definition": "Tổng thành tiền các gói đã công bố theo quý công bố kết quả (không phải quý thực hiện); chỉ từ 2025-05-23, chỉ quý đủ tháng. Lịch công bố thầu không đều nên không dùng suy ra nhu cầu; chỉ ngữ cảnh.",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "level (quá ngắn cho yoy)",
+ "publication_lag_days": 45,
+ "status": "partial",
+ "origin": "data/raw/public/dav-tenders.json#quarters",
+ "rows": [
+  {
+   "p": "2025Q3",
+   "v": 15710.3,
+   "known": "2025-11-14"
+  },
+  {
+   "p": "2025Q4",
+   "v": 12226.5,
+   "known": "2026-02-14"
+  },
+  {
+   "p": "2026Q1",
+   "v": 10191.5,
+   "known": "2026-05-15"
+  },
+  {
+   "p": "2026Q2",
+   "v": 6806.4,
+   "known": "2026-08-14"
+  },
+  {
+   "p": "2026Q3",
+   "v": 3629.6,
+   "known": "2026-11-14"
+  }
+ ]
+}

@@ -122,7 +122,7 @@ CONFIG = {
          'transform': 'diff3m', 'season': False, 'views': ['lan'], 'status': 'proxy', 'known_lag_days': 3, 'lag_range': [0, 6],
          'formula': 'DAP (USD/tấn) - 1,7 x quặng phốt phát (USD/tấn); 1,7 = 0,46 P2O5 trong DAP / 0,30 P2O5 trong quặng / 0,9 hiệu suất thu hồi; chưa tính amoniac, lưu huỳnh',
          'adapter': ind_dap_spread, 'source': 'World Bank Pink Sheet (DAP, quặng phốt phát)', 'source_url': None,
-         'note': 'Biên tham chiếu cho nhà sản xuất lân; không phải chi phí thực của từng doanh nghiệp.'},
+         'note': 'Biên tham chiếu cho nhà sản xuất lân; không phải chi phí thực của từng doanh nghiệp. Vai trò dẫn dắt là giả thuyết, xem kiểm định.'},
         {'id': 'brent_wb', 'label': 'Dầu Brent (proxy chi phí khí đầu vào)', 'unit': 'USD/thùng', 'freq': 'M', 'role': 'leading', 'direction': -1,
          'targets': ['gm_chg'], 'transform': 'yoy3m', 'season': False, 'views': ['dam'], 'status': 'proxy', 'known_lag_days': 3, 'lag_range': [0, 6],
          'formula': 'Brent bình quân tháng làm đại diện giá khí neo dầu/FO của DPM, DCM; không phải giá khí thực của nhà máy',
@@ -139,7 +139,7 @@ CONFIG = {
         {'id': 'rice5', 'label': 'Giá gạo 5% tấm An Giang', 'unit': 'VND/kg', 'freq': 'M', 'role': 'leading', 'direction': 1,
          'targets': ['revenue_yoy'], 'transform': 'yoy3m', 'season': False, 'views': ['all', 'lan'], 'status': 'actual', 'known_lag_days': 30,
          'lag_range': [0, 6], 'adapter': s('rice5_angiang'), 'source': 'FAO GIEWS FPMA (giá bán buôn)', 'source_url': None,
-         'note': 'Đại diện thu nhập nông dân/cầu phân bón; giả thuyết dẫn dắt cầu lân và NPK nội địa.'},
+         'note': 'Đại diện thu nhập nông dân/cầu phân bón; giả thuyết dẫn dắt cầu lân và NPK nội địa (xem kiểm định).'},
     ],
     'drivers': [
         {'id': 'd_demand', 'stage': 'economic', 'label': 'Cầu nông nghiệp và cung biên thế giới',

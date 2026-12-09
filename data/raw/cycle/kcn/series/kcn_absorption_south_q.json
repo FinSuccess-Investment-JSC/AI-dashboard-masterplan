@@ -1,0 +1,113 @@
+{
+ "label": "Hấp thụ ròng đất KCN miền Nam (CBRE Tier-1)",
+ "unit": "ha",
+ "freq": "Q",
+ "source": "CBRE Research qua Vietcap, báo cáo ngành BĐS KCN 03/11/2026, Hình 9",
+ "source_url": "https://finance.vietstock.vn/downloadedoc/22917#page=10",
+ "definition": "Thị trường cấp 1 do CBRE theo dõi. Miền Bắc: Hà Nội, Hải Phòng, Bắc Ninh, Hưng Yên, Hải Dương. Miền Nam: TP.HCM, Đồng Nai, Bình Dương, Long An, Bà Rịa – Vũng Tàu (địa giới trước sáp nhập 7/2025). Dựa trên thay đổi tỷ lệ lấp đầy của các KCN được chọn, không gồm MOU.",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "ttm_sum_yoy",
+ "publication_lag_days": 35,
+ "status": "actual",
+ "origin": "data/kcn/cbre-absorption.json (số đọc từ biểu đồ, làm tròn 0,1 ha; không gồm MOU)",
+ "id": "kcn_absorption_south_q",
+ "fetched": "2026-12-10",
+ "rows": [
+  {
+   "p": "2022Q1",
+   "v": 98.5,
+   "known": "2022-05-05"
+  },
+  {
+   "p": "2022Q2",
+   "v": 82.1,
+   "known": "2022-08-04"
+  },
+  {
+   "p": "2022Q3",
+   "v": 97.3,
+   "known": "2022-11-04"
+  },
+  {
+   "p": "2022Q4",
+   "v": 117.8,
+   "known": "2023-02-04"
+  },
+  {
+   "p": "2023Q1",
+   "v": 285.7,
+   "known": "2023-05-05"
+  },
+  {
+   "p": "2023Q2",
+   "v": 47.0,
+   "known": "2023-08-04"
+  },
+  {
+   "p": "2023Q3",
+   "v": 171.3,
+   "known": "2023-11-04"
+  },
+  {
+   "p": "2023Q4",
+   "v": 43.8,
+   "known": "2024-02-04"
+  },
+  {
+   "p": "2024Q1",
+   "v": 52.8,
+   "known": "2024-05-05"
+  },
+  {
+   "p": "2024Q2",
+   "v": 120.4,
+   "known": "2024-08-04"
+  },
+  {
+   "p": "2024Q3",
+   "v": 86.8,
+   "known": "2024-11-04"
+  },
+  {
+   "p": "2024Q4",
+   "v": 5.4,
+   "known": "2025-02-04"
+  },
+  {
+   "p": "2025Q1",
+   "v": 44.6,
+   "known": "2025-05-05"
+  },
+  {
+   "p": "2025Q2",
+   "v": 10.1,
+   "known": "2025-08-04"
+  },
+  {
+   "p": "2025Q3",
+   "v": 50.2,
+   "known": "2025-11-04"
+  },
+  {
+   "p": "2025Q4",
+   "v": 57.5,
+   "known": "2026-02-04"
+  },
+  {
+   "p": "2026Q1",
+   "v": 56.9,
+   "known": "2026-05-05"
+  },
+  {
+   "p": "2026Q2",
+   "v": 66.0,
+   "known": "2026-08-04"
+  },
+  {
+   "p": "2026Q3",
+   "v": 40.0,
+   "known": "2026-11-04"
+  }
+ ]
+}

@@ -1,0 +1,109 @@
+{
+"id": "policy_refinancing_rate",
+"label": "Lãi suất tái cấp vốn NHNN",
+"unit": "%/năm",
+"freq": "Q",
+"source": "NHNN qua WiData",
+"source_url": "id 276208",
+"definition": "Lãi suất tái cấp vốn (quý, lần đổi gần nhất).",
+"role": "leading",
+"direction": -1,
+"transform_hint": "level",
+"publication_lag_days": 1,
+"status": "partial",
+"fetched": "2026-12-10",
+"origin": "data/raw/wi/macro_deposit_rates_groups.json",
+"note": "Chỉ 2022Q1-2026Q2 trong repo; ngày quyết định chính xác cần đối chiếu văn bản NHNN.",
+"rows": [
+{
+"p": "2022Q1",
+"v": 4,
+"known": "2022-03-01"
+},
+{
+"p": "2022Q2",
+"v": 4,
+"known": "2022-06-01"
+},
+{
+"p": "2022Q3",
+"v": 5,
+"known": "2022-09-01"
+},
+{
+"p": "2022Q4",
+"v": 6,
+"known": "2022-12-01"
+},
+{
+"p": "2023Q1",
+"v": 6,
+"known": "2023-03-01"
+},
+{
+"p": "2023Q2",
+"v": 4.5,
+"known": "2023-06-01"
+},
+{
+"p": "2023Q3",
+"v": 4.5,
+"known": "2023-09-01"
+},
+{
+"p": "2023Q4",
+"v": 4.5,
+"known": "2023-12-01"
+},
+{
+"p": "2024Q1",
+"v": 4.5,
+"known": "2024-03-01"
+},
+{
+"p": "2024Q2",
+"v": 4.5,
+"known": "2024-06-01"
+},
+{
+"p": "2024Q3",
+"v": 4.5,
+"known": "2024-09-01"
+},
+{
+"p": "2024Q4",
+"v": 4.5,
+"known": "2024-12-01"
+},
+{
+"p": "2025Q1",
+"v": 4.5,
+"known": "2025-03-01"
+},
+{
+"p": "2025Q2",
+"v": 4.5,
+"known": "2025-06-01"
+},
+{
+"p": "2025Q3",
+"v": 4.5,
+"known": "2025-09-01"
+},
+{
+"p": "2025Q4",
+"v": 4.5,
+"known": "2025-12-01"
+},
+{
+"p": "2026Q1",
+"v": 4.5,
+"known": "2026-03-01"
+},
+{
+"p": "2026Q2",
+"v": 4.5,
+"known": "2026-06-01"
+}
+]
+}

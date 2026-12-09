@@ -70,7 +70,7 @@ refresh:
     - python scripts/update_scheduler.py --run --watch --notify-file .notify.txt || true
     - bash scripts/ci_public_feeds.sh || true
     - |
-      if ! git diff --quiet -- 'data/*-public-data.js' data/daily-data.js data/rubber-data.js data/agri-data.js data/power-financials.js data/power-cycle.js data/power-cycle-research.js 'data/valuation-backtest/*.js' data/kcn-financials.js data/kcn-explorer.js data/construction-financials.js data/telecom-financials.js data/telecom-benchmarks.js data/oil-financials.js data/re-financials.js data/aviation-data.js data/aviation-financials.js; then
+      if ! git diff --quiet -- 'data/*-public-data.js' data/daily-data.js data/rubber-data.js data/agri-data.js data/power-financials.js data/power-cycle.js data/power-cycle-research.js 'data/valuation-backtest/*.js' 'data/cycle/*.js' data/kcn-financials.js data/kcn-explorer.js data/construction-financials.js data/telecom-financials.js data/telecom-benchmarks.js data/oil-financials.js data/re-financials.js data/aviation-data.js data/aviation-financials.js; then
         python scripts/prepare_release.py --version "$(date -u +%Y%m%dT%H%M%SZ)-data"
       fi
     # Dựng lại các file đọc dữ liệu vĩ mô vừa cập nhật (xd-policy đọc construction-public-data.json)

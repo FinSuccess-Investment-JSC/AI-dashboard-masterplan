@@ -1,0 +1,144 @@
+{
+ "id": "bhyt_kcb_visits_ytd",
+ "fetched": "2026-12-10",
+ "label": "Lượt khám chữa bệnh BHYT lũy kế từ đầu năm",
+ "unit": "triệu lượt",
+ "freq": "M",
+ "source": "BHXH Việt Nam (giao ban) qua báo chí/Bộ Tài chính; chép tay có trích dẫn",
+ "source_url": "https://baohiemxahoi.gov.vn/",
+ "definition": "Lượt KCB BHYT lũy kế từ 1/1 đến cuối tháng p (không phải số tháng). Mốc thưa (kỳ 2023-06 trở đi, không đều); thang lũy kế nên chỉ so cùng tháng năm trước (cùng mốc YTD). Một số số \"trên/hơn\" (lower_bound).",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "yoy theo cùng mốc YTD (không nội suy mốc thiếu)",
+ "publication_lag_days": 15,
+ "status": "partial",
+ "origin": "data/pharma/social/kcb-demand.json",
+ "rows": [
+  {
+   "p": "2023-06",
+   "v": 83.0,
+   "known": "2023-08-05",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2024-06",
+   "v": 88.0,
+   "known": "2024-07-22",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2025-03",
+   "v": 47.14,
+   "known": "2025-04-08",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2025-06",
+   "v": 94.730851,
+   "known": "2025-07-18",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2025-08",
+   "v": 127.94,
+   "known": "2025-09-12",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2025-09",
+   "v": 144.28,
+   "known": "2025-11-04",
+   "lower_bound": true,
+   "prelim": false
+  },
+  {
+   "p": "2025-10",
+   "v": 161.6,
+   "known": "2025-11-17",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2025-11",
+   "v": 177.8,
+   "known": "2025-12-11",
+   "lower_bound": true,
+   "prelim": false
+  },
+  {
+   "p": "2026-02",
+   "v": 27.5,
+   "known": "2026-03-17",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-03",
+   "v": 44.839,
+   "known": "2026-04-17",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-04",
+   "v": 61.12,
+   "known": "2026-05-22",
+   "lower_bound": true,
+   "prelim": false
+  },
+  {
+   "p": "2026-05",
+   "v": 78.0,
+   "known": "2026-06-19",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-06",
+   "v": 94.4,
+   "known": "2026-07-30",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-07",
+   "v": 113.35,
+   "known": "2026-08-28",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-08",
+   "v": 130.7,
+   "known": "2026-09-22",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2026-09",
+   "v": 147.7,
+   "known": "2026-11-03",
+   "lower_bound": true,
+   "prelim": false
+  },
+  {
+   "p": "2026-10",
+   "v": 168.1,
+   "known": "2026-11-15",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2026-11",
+   "v": 187.001,
+   "known": "2026-12-02",
+   "lower_bound": false,
+   "prelim": true
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "id": "bhyt_kcb_cost_ytd",
+ "fetched": "2026-12-10",
+ "label": "Chi phí KCB BHYT (đề nghị thanh toán) lũy kế từ đầu năm",
+ "unit": "nghìn tỷ đồng",
+ "freq": "M",
+ "source": "BHXH Việt Nam qua Bộ Tài chính/báo chí; chép tay có trích dẫn",
+ "source_url": "https://baohiemxahoi.gov.vn/",
+ "definition": "Chi phí KCB BHYT loại \"đề nghị thanh toán\" lũy kế từ 1/1. Chi phí thuốc chiếm ~30-35% (chỉ một vài mốc có cơ cấu). Thưa; chỉ so cùng mốc YTD.",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "yoy theo cùng mốc YTD",
+ "publication_lag_days": 15,
+ "status": "partial",
+ "origin": "data/pharma/social/kcb-demand.json",
+ "rows": [
+  {
+   "p": "2024-06",
+   "v": 66.299,
+   "known": "2024-07-22",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2025-09",
+   "v": 119.715,
+   "known": "2026-11-03",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2025-10",
+   "v": 134.618,
+   "known": "2026-11-14",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2026-03",
+   "v": 37.2,
+   "known": "2026-04-07",
+   "lower_bound": true,
+   "prelim": false
+  },
+  {
+   "p": "2026-06",
+   "v": 84.7658,
+   "known": "2026-09-11",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-07",
+   "v": 101.915,
+   "known": "2026-08-28",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-09",
+   "v": 133.418,
+   "known": "2026-11-03",
+   "lower_bound": false,
+   "prelim": false
+  },
+  {
+   "p": "2026-10",
+   "v": 150.6,
+   "known": "2026-11-15",
+   "lower_bound": false,
+   "prelim": true
+  },
+  {
+   "p": "2026-11",
+   "v": 166.814,
+   "known": "2026-12-02",
+   "lower_bound": false,
+   "prelim": true
+  }
+ ]
+}

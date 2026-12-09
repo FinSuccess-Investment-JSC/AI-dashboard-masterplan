@@ -36,6 +36,7 @@ Nguồn tham chiếu tên khóa: `data/power-cycle.json` (Điện). Builder: `py
 
 ## View (`views[vk]`)
 `{no_phase:bool, no_phase_reason:str|null, label, color:"#hex"|null, tickers:[], fin_tickers:[], fin_excluded:[{ticker,parent}], op, fin:[FinRow], basket:[[date,idx]], rebalance:[{date,tickers}], events:[Event]}`
+- `fin_exclude` (tùy chọn, ở CONFIG view): `{ticker: lý do}` giữ mã trong danh sách/backtest giá nhưng bỏ khỏi tổng hợp BCTC; kết quả ở `fin_excluded[{ticker,parent,reason}]` (`parent` có thể `null`).
 - `no_phase=true`: view không có pha/sự kiện (thiếu dữ liệu/ít mã); UI hiện `no_phase_reason`, vẫn vẽ chỉ báo vận hành.
 - `op` (chuỗi vận hành điều khiển pha): `{id,label,unit,scope,source,freq:"Tháng",note,phase_note?,rows:[OpRow]}`
 - `OpRow`: `{p, v, sum3, g3, g1, d, phase, regime, signal, known, flag}`
@@ -107,3 +108,16 @@ Cell = {n_obs, n_episodes, n_nonoverlap, horizon_m, mean_ret, median_ret, mean_e
 - `investable` (mỗi ô trạng thái x horizon): `true` rổ liq còn bằng chứng và dương sau chi phí; `false` + `investable_reason` khi lợi thế ở rổ ew/ff mà rổ liq không còn (lợi thế dồn ở mã kém thanh khoản) hoặc bị chi phí xóa; `null` khi không có lợi thế ở ew hoặc chưa kiểm chứng được trên liq. UI: `false` phải hiện "không khả thi đầu tư".
 - `walk_forward`: train mở rộng chỉ gồm quan sát cùng trạng thái đã KẾT THÚC trước ngày vào lệnh; test ngoài mẫu; `verdict` tương tự (insufficient -> số null).
 - `survivorship`: rổ EW và rổ có lọc thanh khoản của góc nhìn đầu tiên, có/không mã hủy niêm yết (`data/raw/cycle/<key>/market.json` khối `delisted`); không có mã hủy niêm yết đã tải thì `rows:[]` + ghi chú.
+
+## Gắn vào trang (UI chung, U1)
+Bản gốc: `assets/sector-cycle-core.js`, `assets/sector-cycle.js`, `assets/sector-cycle.css` (test: `node tests/sector-cycle.test.cjs`). prepare_release băm theo file trong `<Trang>/app/`: CHÉP 3 file vào `<Trang>/app/` (`cp assets/sector-cycle*.{js,css} <Trang>/app/`), sửa bản gốc rồi chép lại.
+Trong `<Trang>/index.html` thêm (sau các script chung và dữ liệu của trang; KHÔNG sửa research-layout.js, tab tự gắn):
+```html
+<link rel="stylesheet" href="app/sector-cycle.css?v=...">   <!-- cuối cụm CSS, sau fin-success-theme.css -->
+<script src="../data/cycle/<key>.js?v=..." defer></script>
+<script src="../data/cycle/<key>-research.js?v=..." defer></script>   <!-- tùy chọn: thiếu thì mục 05 báo chưa có nghiên cứu -->
+<script src="app/sector-cycle-core.js?v=..." defer></script>
+<script>window.SECTOR_CYCLE_KEY='<key>';window.SECTOR_CYCLE_TAB='mt15'</script>  <!-- Thép: dùng 'mtcy' vì #mt15 là alias cũ Thép Trung Quốc -->
+<script src="app/sector-cycle.js?v=..." defer></script>
+```
+Tab "Chu kỳ ngành" tự thêm sau "Tài chính ngành" (mt14) hoặc cuối thanh tab, tự tạo `#pane-<tab>`, đánh lại số thứ tự nếu thanh tab có "n. tên". Hoạt động với research-layout.js, steel-frame, tab dựng sẵn (Cao-su, Viễn thông). Vien-thong: `telecom-dashboard.js` addIndex tra TABS theo `.majorpane`, cần thêm `['mt15','Chu kỳ ngành']` vào TABS để chỉ mục Tìm nhanh không báo lỗi. UI đọc: `indicators[].rows[].known`, `validation.items`, `views[vk].op.rows[].momentum*`, `research.phase_backtest.views[vk].dims.{phase|regime}`.

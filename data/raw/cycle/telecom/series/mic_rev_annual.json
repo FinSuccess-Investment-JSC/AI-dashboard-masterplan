@@ -1,0 +1,44 @@
+{
+ "id": "mic_rev_annual",
+ "label": "Tổng doanh thu dịch vụ viễn thông (Bộ TT&TT/Bộ KH&CN)",
+ "unit": "nghìn tỷ đồng",
+ "freq": "A",
+ "source": "An ninh Thủ đô; Báo SGGP; Bộ KH&CN; Trung tâm WTO",
+ "source_url": "https://www.nso.gov.vn/",
+ "definition": "Doanh thu dịch vụ viễn thông theo báo cáo DN gửi Bộ (khái niệm hẹp: chỉ doanh thu dịch vụ viễn thông, không gồm bán thiết bị/dịch vụ số khác).",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 75,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.rev_mic",
+ "note": "Tần suất năm (không đủ cho chu kỳ tháng/quý); chỉ để đối chiếu",
+ "rows": [
+  {
+   "p": "2017",
+   "v": 131.844,
+   "known": "2018-03-31"
+  },
+  {
+   "p": "2020",
+   "v": 130,
+   "known": "2021-01-08"
+  },
+  {
+   "p": "2022",
+   "v": 138,
+   "known": "2022-12-29"
+  },
+  {
+   "p": "2023",
+   "v": 139.26,
+   "known": "2024-01-10"
+  },
+  {
+   "p": "2024",
+   "v": 147,
+   "known": "2024-12-29"
+  }
+ ]
+}

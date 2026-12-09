@@ -1,0 +1,44 @@
+{
+ "id": "nso_rev_annual",
+ "label": "Doanh thu hoạt động viễn thông (Cục Thống kê, số ước tính công bố lần đầu)",
+ "unit": "nghìn tỷ đồng",
+ "freq": "A",
+ "source": "Cục Thống kê",
+ "source_url": "https://www.nso.gov.vn/",
+ "definition": "Doanh thu hoạt động viễn thông theo giá hiện hành, ước tính tại báo cáo KT-XH quý IV hằng năm của Tổng cục/Cục Thống kê (khái niệm rộng: dịch vụ viễn thông, Internet và dịch vụ khác của DN viễn thông).",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 75,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.rev",
+ "note": "Tần suất năm (không đủ cho chu kỳ tháng/quý); chỉ để đối chiếu",
+ "rows": [
+  {
+   "p": "2021",
+   "v": 314.8,
+   "known": "2022-03-31"
+  },
+  {
+   "p": "2022",
+   "v": 333.9,
+   "known": "2023-03-31"
+  },
+  {
+   "p": "2023",
+   "v": 338.5,
+   "known": "2024-03-31"
+  },
+  {
+   "p": "2024",
+   "v": 355.4,
+   "known": "2025-03-31"
+  },
+  {
+   "p": "2025",
+   "v": 380.0,
+   "known": "2026-01-05"
+  }
+ ]
+}

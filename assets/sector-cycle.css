@@ -388,3 +388,5 @@ td.cy-pos b{color:#0c6f71}
 :root[data-theme=dark] .cy-neg{color:#F4A6AC}:root[data-theme=dark] td.cy-pos b{color:#5fd3d5}
 .cy-chain-x{min-width:0}
 @media (max-width:760px){.cy-chain-x{flex-direction:column;align-items:stretch;min-width:0}.cy-chain-x .cy-dcol{max-width:none}.cy-chain-x .cy-arrow{transform:rotate(90deg);align-self:center}.cy-ci{width:80px}.cy-vt,.cy-bt{font-size:12px}.cy-drv{overflow-x:visible}}
+.cy-cm-k{min-width:0;overflow:hidden}
+.cy-cm-k small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

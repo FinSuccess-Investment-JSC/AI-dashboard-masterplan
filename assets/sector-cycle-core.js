@@ -206,7 +206,7 @@
   const VERDICT = {supported: 'Được ủng hộ', weak: 'Yếu', insufficient: 'Chưa đủ bằng chứng'};
   const TARGET = {revenue_yoy: 'Doanh thu so cùng kỳ', npat_yoy: 'LNST so cùng kỳ', gm_chg: 'Thay đổi biên gộp'};
   const targetLabel = t => TARGET[t] || t || '—';
-  const validationItems = (P, vk) => (Array.isArray(P.validation?.items) ? P.validation.items : []).filter(v => !vk || !v.view || v.view === vk || v.view === 'all').map(v => ({...v, verdict: VERDICT[v.verdict] ? v.verdict : 'insufficient'}));
+  const validationItems = (P, vk) => (Array.isArray(P.validation?.items) ? P.validation.items : []).filter(v => !vk || !v.view || v.view === vk).map(v => ({...v, verdict: VERDICT[v.verdict] ? v.verdict : 'insufficient'}));
   // Chuỗi tăng trưởng hiển thị của một chỉ báo, tính trên chuỗi đã biết tại D. `unit` = '%' (tỷ lệ) hoặc đơn vị gốc (diff3m).
   function growthOf(ind, S) {
     const f = S.freq, m = new Map(S.pts.map(x => [x.p, x.v]));

@@ -1,0 +1,54 @@
+{
+ "id": "mob_traffic_subs",
+ "label": "Thuê bao di động phát sinh lưu lượng (Bộ TT&TT/Cục Viễn thông)",
+ "unit": "triệu thuê bao",
+ "freq": "M",
+ "source": "Bộ KH&CN; Trung tâm WTO",
+ "source_url": "https://mst.gov.vn/",
+ "definition": "Thuê bao di động (điện thoại + datacard) đang hoạt động có phát sinh lưu lượng trong 01 tháng trước thời điểm thống kê (chuẩn của Bộ). | Chỉ lấy các điểm có tháng cụ thể, bỏ điểm cuối năm cũ.",
+ "role": "coincident",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 30,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.mob_traffic_subs",
+ "note": "Chuỗi KHÔNG đều: chỉ vài tháng có công bố (khoảng trống lớn 2018-2023), thiếu = không có dòng",
+ "rows": [
+  {
+   "p": "2019-06",
+   "v": 133.7817,
+   "known": "2019-07-30"
+  },
+  {
+   "p": "2023-08",
+   "v": 125.5487,
+   "known": "2023-09-01"
+  },
+  {
+   "p": "2023-10",
+   "v": 125.0861,
+   "known": "2023-11-28"
+  },
+  {
+   "p": "2024-01",
+   "v": 123.89,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-02",
+   "v": 123.6,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-03",
+   "v": 124.0,
+   "known": "2024-05-27"
+  },
+  {
+   "p": "2024-04",
+   "v": 121.5,
+   "known": "2024-05-27"
+  }
+ ]
+}

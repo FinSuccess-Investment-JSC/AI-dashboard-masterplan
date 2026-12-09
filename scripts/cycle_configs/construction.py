@@ -186,6 +186,7 @@ CONFIG = {
     'meta_notes': [
         'Chỉ báo điều khiển pha: vốn NSNN thực hiện (NSO, tháng, yoy 3 tháng). Doanh thu và LNST nhà thầu là xác nhận (trễ 2-6 quý), nằm ở bảng quý, không điều khiển pha.',
         'Không dùng doanh thu 7 nhà thầu làm chỉ báo riêng: trùng với bảng tài chính quý của dashboard.',
+        'Độ nhạy khi bỏ CTD (data/raw/cycle/construction/sensitivity_ex_ctd.json): backlog 7 mã 2026Q3 tăng 49,3% YoY, bỏ CTD còn 31,1%; doanh thu quý 2026Q3 tăng 29,3% còn 11,5%. Số pha và số sự kiện không đổi (9 sự kiện, pha hiện tại Mở rộng) và mọi kiểm định vẫn ở mức Yếu, nên kết luận định tính không phụ thuộc CTD nhưng mức tăng trưởng gần đây phụ thuộc nhiều vào CTD.',
         'Giải ngân đầu tư công % kế hoạch (Bộ Tài chính) chưa có chuỗi lịch sử đủ dài nên chưa đưa vào.',
     ],
     'notes': [

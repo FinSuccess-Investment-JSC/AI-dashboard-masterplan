@@ -689,7 +689,7 @@ def run(cycle, mk, key, out_dir):
     notes = ['Thanh khoản = khối lượng/GTGD khớp lệnh (không gồm thỏa thuận).',
              'Số cổ phiếu = số ngầm định vốn hóa/giá của VNDirect, có từ 12/2017; rổ vốn hóa và liquidity-adjusted bắt đầu ' + P['cap_start'] + '.',
              ('Free-float: có dữ liệu cho mọi mã của góc nhìn nào thì mới dựng rổ ff_*; góc nhìn khác để null.' if ff_available else
-              'Không có free-float lịch sử: rổ free-float = null, rổ vốn hóa là vốn hóa thường.'),
+              'Không có free-float lịch sử: chưa có rổ free-float; rổ vốn hóa là vốn hóa thường.'),
              'Events VNDirect chỉ phủ khoảng 2022 trở đi; trước đó sự kiện suy ra từ bước nhảy adClose/close (loại tiền/cổ phiếu là suy luận).',
              'Thành viên rổ theo views[vk].rebalance (point-in-time) khi có, nếu không là danh sách mã hiện tại (thiên lệch sống sót; xem survivorship).']
     assumptions = {**cr.ASSUMPTIONS,

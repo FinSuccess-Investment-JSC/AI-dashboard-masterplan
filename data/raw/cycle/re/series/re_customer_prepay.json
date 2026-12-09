@@ -1,0 +1,94 @@
+{
+ "id": "re_customer_prepay",
+ "label": "Người mua trả tiền trước (11 DN BĐS dân cư)",
+ "unit": "tỷ VND",
+ "freq": "Q",
+ "source": "BCTC hợp nhất qua VNDirect finfo",
+ "source_url": "https://finfo.vndirect.com.vn",
+ "definition": "Tổng khoản người mua trả tiền trước (ngắn+dài hạn) của 11 mã ['AGG', 'CEO', 'DIG', 'DXG', 'KDH', 'NLG', 'NTL', 'NVL', 'PDR', 'TCH', 'VHM']; chỉ quý có đủ mã",
+ "formula": "sum(customer_prepay_st+customer_prepay_lt) trên các mã",
+ "role": "leading",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 45,
+ "status": "actual",
+ "origin": "data/realestate-backlog.js",
+ "rows": [
+  {
+   "p": "2023Q1",
+   "v": 88810.5,
+   "known": "2023-05-15"
+  },
+  {
+   "p": "2023Q2",
+   "v": 81237.9,
+   "known": "2023-08-14"
+  },
+  {
+   "p": "2023Q3",
+   "v": 68754.7,
+   "known": "2023-11-14"
+  },
+  {
+   "p": "2023Q4",
+   "v": 87901.4,
+   "known": "2024-03-30"
+  },
+  {
+   "p": "2024Q1",
+   "v": 76232.3,
+   "known": "2024-05-15"
+  },
+  {
+   "p": "2024Q2",
+   "v": 81068.2,
+   "known": "2024-08-14"
+  },
+  {
+   "p": "2024Q3",
+   "v": 83051.4,
+   "known": "2024-11-14"
+  },
+  {
+   "p": "2024Q4",
+   "v": 75693.3,
+   "known": "2025-03-31"
+  },
+  {
+   "p": "2025Q1",
+   "v": 76820.7,
+   "known": "2025-05-15"
+  },
+  {
+   "p": "2025Q2",
+   "v": 86067.3,
+   "known": "2025-08-14"
+  },
+  {
+   "p": "2025Q3",
+   "v": 139368.9,
+   "known": "2025-11-14"
+  },
+  {
+   "p": "2025Q4",
+   "v": 133114.3,
+   "known": "2026-03-31"
+  },
+  {
+   "p": "2026Q1",
+   "v": 157236.1,
+   "known": "2026-05-15"
+  },
+  {
+   "p": "2026Q2",
+   "v": 197558.2,
+   "known": "2026-08-14"
+  },
+  {
+   "p": "2026Q3",
+   "v": 182818.0,
+   "known": "2026-11-14"
+  }
+ ],
+ "fetched": "2026-12-10"
+}

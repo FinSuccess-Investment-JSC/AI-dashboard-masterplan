@@ -17,3 +17,4 @@ git add data/stone-sand.js data/stone-sand.json data/stone-sand-coverage.json
 git add data/fertilizer-data.js data/fertilizer-data.json
 # Định giá và xác suất sinh lời (09/12/2026): input theo ngành + kết quả backtest (cache thô data/raw/valuation-bt-cache bị gitignore)
 git add data/valuation-backtest
+git add data/cycle

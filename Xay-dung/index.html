@@ -82,7 +82,7 @@
 <script src="../Dau-thau/app/procurement.js?v=46ec736cb469" defer></script>
 <link rel="stylesheet" href="../Dau-thau/app/procurement.css?v=fa90c7f65635">
 <script src="app/xd-frame.js?v=187531cf8993" defer></script>
-<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T172943Z-ree"></script>
+<script src="app/site-navigation.js?v=0b0f1aac78c0" data-release="20261209T183751Z-cycle"></script>
 <script src="../data/site-nav.js?v=a41076d424fb"></script>
 <script src="app/site-sidebar.js?v=2ffd0e469761"></script>
 <script src="app/site-tidy.js?v=8e40e5d32bce"></script>
@@ -116,6 +116,7 @@
 <script src="app/source-label.js?v=93a87b6f8027" defer></script>
 <link rel="stylesheet" href="app/tab-recap.css?v=3ce6066238b6">
 <script src="app/tab-recap.js?v=a7c87b46a5e3" defer></script>
+<link rel="stylesheet" href="app/sector-cycle.css?v=c4fe3470de01">
 </head>
 <body data-sector="construction" data-xd-variant="contractor">
 <nav data-site-navigation="construction" aria-label="Điều hướng dashboard ngành"></nav>
@@ -716,5 +717,10 @@ window.addEventListener("hashchange", () => {
   if(document.querySelector('.majorpane[data-tab="'+nextTab+'"]')) showMajorTab(nextTab);
 });
 </script>
+<script src="../data/cycle/construction.js?v=98b4431b329c" defer></script>
+<script src="../data/cycle/construction-research.js?v=7fe79954a475" defer></script>
+<script src="app/sector-cycle-core.js?v=29d8f11743cd" defer></script>
+<script>window.SECTOR_CYCLE_KEY='construction';window.SECTOR_CYCLE_TAB='mt15';</script>
+<script src="app/sector-cycle.js?v=1751e396e53e" defer></script>
 </body>
 </html>

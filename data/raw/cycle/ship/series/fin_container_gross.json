@@ -1,0 +1,195 @@
+{
+ "id": "fin_container_gross",
+ "label": "Loi nhuan gop nhom container (HAH)",
+ "unit": "ty VND",
+ "freq": "Q",
+ "source": "BCTC hop nhat theo quy (VNDirect finfo)",
+ "source_url": "https://api-finfo.vndirect.com.vn/v4/financial_statements",
+ "definition": "Tong Loi nhuan gop quy cua HAH",
+ "role": "lagging",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 30,
+ "status": "actual",
+ "fetched": "2026-12-10",
+ "origin": "data/ship-financials.json data.<ticker>.gross",
+ "formula": "sum(HAH).gross theo quy; chi giu quy du so lieu moi ma",
+ "note": "Loai PVP khoi nhom tanker vi PVT hop nhat PVP (tranh tinh trung). GSP: PVT co lien ket/hop nhat chua doi chieu -> kiem tra truoc khi dung. Ngay cong bo = cuoi quy + 30 ngay (uoc luong bao thu, chua co ngay thuc te).",
+ "rows": [
+  {
+   "p": "2018Q1",
+   "v": 53.432,
+   "known": "2018-04-30"
+  },
+  {
+   "p": "2018Q2",
+   "v": 41.915,
+   "known": "2018-07-30"
+  },
+  {
+   "p": "2018Q3",
+   "v": 55.349,
+   "known": "2018-10-30"
+  },
+  {
+   "p": "2018Q4",
+   "v": 68.608,
+   "known": "2019-01-30"
+  },
+  {
+   "p": "2019Q1",
+   "v": 52.658,
+   "known": "2019-04-30"
+  },
+  {
+   "p": "2019Q2",
+   "v": 64.879,
+   "known": "2019-07-30"
+  },
+  {
+   "p": "2019Q3",
+   "v": 45.848,
+   "known": "2019-10-30"
+  },
+  {
+   "p": "2019Q4",
+   "v": 55.901,
+   "known": "2020-01-30"
+  },
+  {
+   "p": "2020Q1",
+   "v": 53.807,
+   "known": "2020-04-30"
+  },
+  {
+   "p": "2020Q2",
+   "v": 60.263,
+   "known": "2020-07-30"
+  },
+  {
+   "p": "2020Q3",
+   "v": 44.703,
+   "known": "2020-10-30"
+  },
+  {
+   "p": "2020Q4",
+   "v": 80.61,
+   "known": "2021-01-30"
+  },
+  {
+   "p": "2021Q1",
+   "v": 96.771,
+   "known": "2021-04-30"
+  },
+  {
+   "p": "2021Q2",
+   "v": 141.279,
+   "known": "2021-07-30"
+  },
+  {
+   "p": "2021Q3",
+   "v": 139.835,
+   "known": "2021-10-30"
+  },
+  {
+   "p": "2021Q4",
+   "v": 336.559,
+   "known": "2022-01-30"
+  },
+  {
+   "p": "2022Q1",
+   "v": 339.98,
+   "known": "2022-04-30"
+  },
+  {
+   "p": "2022Q2",
+   "v": 434.016,
+   "known": "2022-07-30"
+  },
+  {
+   "p": "2022Q3",
+   "v": 376.873,
+   "known": "2022-10-30"
+  },
+  {
+   "p": "2022Q4",
+   "v": 270.876,
+   "known": "2023-01-30"
+  },
+  {
+   "p": "2023Q1",
+   "v": 192.455,
+   "known": "2023-04-30"
+  },
+  {
+   "p": "2023Q2",
+   "v": 147.195,
+   "known": "2023-07-30"
+  },
+  {
+   "p": "2023Q3",
+   "v": 158.224,
+   "known": "2023-10-30"
+  },
+  {
+   "p": "2023Q4",
+   "v": 113.147,
+   "known": "2024-01-30"
+  },
+  {
+   "p": "2024Q1",
+   "v": 106.244,
+   "known": "2024-04-30"
+  },
+  {
+   "p": "2024Q2",
+   "v": 249.891,
+   "known": "2024-07-30"
+  },
+  {
+   "p": "2024Q3",
+   "v": 392.355,
+   "known": "2024-10-30"
+  },
+  {
+   "p": "2024Q4",
+   "v": 518.215,
+   "known": "2025-01-30"
+  },
+  {
+   "p": "2025Q1",
+   "v": 384.841,
+   "known": "2025-04-30"
+  },
+  {
+   "p": "2025Q2",
+   "v": 566.521,
+   "known": "2025-07-30"
+  },
+  {
+   "p": "2025Q3",
+   "v": 495.937,
+   "known": "2025-10-30"
+  },
+  {
+   "p": "2025Q4",
+   "v": 517.423,
+   "known": "2026-01-30"
+  },
+  {
+   "p": "2026Q1",
+   "v": 494.63,
+   "known": "2026-04-30"
+  },
+  {
+   "p": "2026Q2",
+   "v": 635.618,
+   "known": "2026-07-30"
+  },
+  {
+   "p": "2026Q3",
+   "v": 504.294,
+   "known": "2026-10-30"
+  }
+ ]
+}

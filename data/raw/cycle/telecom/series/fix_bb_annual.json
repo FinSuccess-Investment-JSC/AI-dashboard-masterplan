@@ -1,0 +1,59 @@
+{
+ "id": "fix_bb_annual",
+ "label": "Thuê bao Internet băng rộng cố định cuối năm (Cục Thống kê)",
+ "unit": "triệu thuê bao",
+ "freq": "A",
+ "source": "Cục Thống kê",
+ "source_url": "https://www.nso.gov.vn/",
+ "definition": "Thuê bao truy nhập Internet băng rộng cố định đang duy trì dịch vụ cuối kỳ.",
+ "role": "lagging",
+ "direction": 1,
+ "transform_hint": "yoy",
+ "publication_lag_days": 75,
+ "status": "partial",
+ "fetched": "2026-12-10",
+ "origin": "data/telecom-industry.json series.fix_bb",
+ "note": "Tần suất năm (không đủ cho chu kỳ tháng/quý); chỉ để đối chiếu",
+ "rows": [
+  {
+   "p": "2017",
+   "v": 10.8,
+   "known": "2018-03-31"
+  },
+  {
+   "p": "2018",
+   "v": 13.0,
+   "known": "2019-03-31"
+  },
+  {
+   "p": "2019",
+   "v": 14.8,
+   "known": "2019-12-27"
+  },
+  {
+   "p": "2021",
+   "v": 19.3,
+   "known": "2022-03-31"
+  },
+  {
+   "p": "2022",
+   "v": 21.0,
+   "known": "2023-03-31"
+  },
+  {
+   "p": "2023",
+   "v": 22.7,
+   "known": "2024-03-31"
+  },
+  {
+   "p": "2024",
+   "v": 23.9,
+   "known": "2025-03-31"
+  },
+  {
+   "p": "2025",
+   "v": 25.1,
+   "known": "2026-01-05"
+  }
+ ]
+}
