@@ -3,26 +3,91 @@
  "unit": "% giá trị (ad valorem), cộng thêm ngoài CBPG",
  "notes": "Mỗi lớp thuế có ngày bắt đầu/kết thúc theo văn bản gốc. CBPG (USD/kg) tính riêng, không cộng vào %. Danh mục miễn của Mục 122 (U.S. note 2(aa)(ii)-(iii), chương 99) và Mục 301 (U.S. note 52(b)-(k)) không có phân nhóm 0304.62: trong toàn bộ chương 99 HTSUS Revision 23 (2026), 0304.62.00 chỉ xuất hiện ở danh mục Mục 301 với Trung Quốc (U.S. note 20(f)). Ngày kết thúc lớp 10% IEEPA (06/08/2025) là ngày trước khi mức 20% (HTSUS 9903.02.69) có hiệu lực.",
  "layers": [
-  {"key": "mfn", "label": "Thuế MFN (cột 1)", "pct": 0, "start": "2025-01-01", "end": null,
-   "source": "USITC HTS", "url": "https://hts.usitc.gov/reststop/search?keyword=0304.62",
-   "quote": "\"htsno\":\"0304.62.00\" … \"description\":\"Catfish (Pangasius spp., Silurus spp., Clarias spp., Ictalurus spp.)\" … \"general\":\"Free\""},
-  {"key": "ieepa", "label": "Thuế đối ứng IEEPA (mức chung)", "pct": 10, "start": "2025-04-05", "end": "2025-04-08",
-   "source": "Sắc lệnh 14257, FR 2025-06063", "url": "https://www.federalregister.gov/d/2025-06063",
-   "quote": "subject to an additional ad valorem rate of duty of 10 percent. Such rates of duty shall apply with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01 a.m. eastern daylight time on April 5, 2025"},
-  {"key": "ieepa", "label": "Thuế đối ứng IEEPA (mức riêng Việt Nam)", "pct": 46, "start": "2025-04-09", "end": "2025-04-09",
-   "source": "Sắc lệnh 14257, FR 2025-06063; HTSUS chương 99", "url": "https://www.federalregister.gov/d/2025-06063",
-   "quote": "at 12:01 a.m. eastern daylight time on April 9, 2025, all articles from trading partners enumerated in Annex I to this order … subject to the country-specific ad valorem rates of duty specified in Annex I · HTSUS chương 99: \"(55) Vietnam, subject to an additional duty of 46%\""},
-  {"key": "ieepa", "label": "Thuế đối ứng IEEPA (tạm hoãn mức riêng, áp 10%)", "pct": 10, "start": "2025-04-10", "end": "2025-08-06",
-   "source": "FR 2025-06462; gia hạn FR 2025-12962", "url": "https://www.federalregister.gov/d/2025-06462",
-   "quote": "Effective at 12:01 a.m. eastern daylight time on April 10, 2025, and until 12:01 a.m. eastern daylight time on July 9, 2025, all articles imported into the customs territory of the United States from the trading partners enumerated in Annex I to Executive Order 14257 shall be, consistent with law, subject to an additional ad valorem rate of duty of 10 percent · FR 2025-12962: \"until 12:01 a.m. eastern daylight time on August 1, 2025\""},
-  {"key": "ieepa", "label": "Thuế đối ứng IEEPA (mức riêng Việt Nam)", "pct": 20, "start": "2025-08-07", "end": "2026-02-23",
-   "source": "Sắc lệnh 14326, FR 2025-15010; HTSUS 9903.02.69; CBP CSMS 67834313", "url": "https://www.federalregister.gov/d/2025-15010",
-   "quote": "HTSUS 9903.02.69: \"Except for goods loaded onto a vessel … before 12:01 a.m. eastern daylight time on August 7, 2025 … articles the product of Vietnam … The duty provided in the applicable subheading + 20%\" · CBP CSMS 67834313: \"will no longer be in effect and will no longer be collected for goods entered for consumption or withdrawn from warehouse for consumption, on or after 12:00 a.m. eastern time on February 24, 2026\""},
-  {"key": "s122", "label": "Phụ thu Mục 122", "pct": 10, "start": "2026-02-24", "end": "2026-07-23",
-   "source": "Tuyên bố ngày 20/02/2026, FR 2026-03824", "url": "https://www.federalregister.gov/d/2026-03824",
-   "quote": "all articles imported into the United States shall be subject to a 10 percent ad valorem duty rate. … on or after 12:01 a.m. eastern standard time on February 24, 2026, and shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026"},
-  {"key": "s301", "label": "Mục 301 (lao động cưỡng bức)", "pct": 12.5, "start": "2026-07-24", "end": null,
-   "source": "USTR, FR 2026-15181; HTSUS 9903.05.84", "url": "https://www.federalregister.gov/d/2026-15181",
-   "quote": "the Trade Representative has determined to impose 12.5 percent tariffs on products of Vietnam, except as provided in Annex I and Annex II, Part A, of this Notice · on or after 12:01 a.m. eastern time on July 24, 2026"}
+  {
+   "key": "mfn",
+   "label": "Thuế MFN (cột 1)",
+   "pct": 0,
+   "start": "2025-01-01",
+   "end": null,
+   "source": "USITC HTS",
+   "url": "https://hts.usitc.gov/reststop/search?keyword=0304.62",
+   "quote": "\"htsno\":\"0304.62.00\" … \"description\":\"Catfish (Pangasius spp., Silurus spp., Clarias spp., Ictalurus spp.)\" … \"general\":\"Free\""
+  },
+  {
+   "key": "ieepa",
+   "label": "Thuế đối ứng IEEPA (mức chung)",
+   "pct": 10,
+   "start": "2025-04-05",
+   "end": "2025-04-08",
+   "source": "Sắc lệnh 14257, FR 2025-06063",
+   "url": "https://www.federalregister.gov/d/2025-06063",
+   "quote": "subject to an additional ad valorem rate of duty of 10 percent. Such rates of duty shall apply with respect to goods entered for consumption, or withdrawn from warehouse for consumption, on or after 12:01 a.m. eastern daylight time on April 5, 2025"
+  },
+  {
+   "key": "ieepa",
+   "label": "Thuế đối ứng IEEPA (mức riêng Việt Nam)",
+   "pct": 46,
+   "start": "2025-04-09",
+   "end": "2025-04-09",
+   "source": "Sắc lệnh 14257, FR 2025-06063; HTSUS chương 99",
+   "url": "https://www.federalregister.gov/d/2025-06063",
+   "quote": "at 12:01 a.m. eastern daylight time on April 9, 2025, all articles from trading partners enumerated in Annex I to this order … subject to the country-specific ad valorem rates of duty specified in Annex I · HTSUS chương 99: \"(55) Vietnam, subject to an additional duty of 46%\""
+  },
+  {
+   "key": "ieepa",
+   "label": "Thuế đối ứng IEEPA (tạm hoãn mức riêng, áp 10%)",
+   "pct": 10,
+   "start": "2025-04-10",
+   "end": "2025-08-06",
+   "source": "FR 2025-06462; gia hạn FR 2025-12962",
+   "url": "https://www.federalregister.gov/d/2025-06462",
+   "quote": "Effective at 12:01 a.m. eastern daylight time on April 10, 2025, and until 12:01 a.m. eastern daylight time on July 9, 2025, all articles imported into the customs territory of the United States from the trading partners enumerated in Annex I to Executive Order 14257 shall be, consistent with law, subject to an additional ad valorem rate of duty of 10 percent · FR 2025-12962: \"until 12:01 a.m. eastern daylight time on August 1, 2025\""
+  },
+  {
+   "key": "ieepa",
+   "label": "Thuế đối ứng IEEPA (mức riêng Việt Nam)",
+   "pct": 20,
+   "start": "2025-08-07",
+   "end": "2026-02-23",
+   "source": "Sắc lệnh 14326, FR 2025-15010; HTSUS 9903.02.69; CBP CSMS 67834313",
+   "url": "https://www.federalregister.gov/d/2025-15010",
+   "quote": "HTSUS 9903.02.69: \"Except for goods loaded onto a vessel … before 12:01 a.m. eastern daylight time on August 7, 2025 … articles the product of Vietnam … The duty provided in the applicable subheading + 20%\" · CBP CSMS 67834313: \"will no longer be in effect and will no longer be collected for goods entered for consumption or withdrawn from warehouse for consumption, on or after 12:00 a.m. eastern time on February 24, 2026\""
+  },
+  {
+   "key": "s122",
+   "label": "Phụ thu Mục 122",
+   "pct": 10,
+   "start": "2026-02-24",
+   "end": "2026-07-23",
+   "source": "Tuyên bố ngày 20/02/2026, FR 2026-03824",
+   "url": "https://www.federalregister.gov/d/2026-03824",
+   "quote": "all articles imported into the United States shall be subject to a 10 percent ad valorem duty rate. … on or after 12:01 a.m. eastern standard time on February 24, 2026, and shall continue in effect through 12:01 a.m. eastern daylight time on July 24, 2026"
+  },
+  {
+   "key": "s301",
+   "label": "Mục 301 (lao động cưỡng bức)",
+   "pct": 12.5,
+   "start": "2026-07-24",
+   "end": null,
+   "source": "USTR, FR 2026-15181; HTSUS 9903.05.84",
+   "url": "https://www.federalregister.gov/d/2026-15181",
+   "quote": "the Trade Representative has determined to impose 12.5 percent tariffs on products of Vietnam, except as provided in Annex I and Annex II, Part A, of this Notice · on or after 12:01 a.m. eastern time on July 24, 2026"
+  }
+ ],
+ "proposals": [
+  {
+   "date": "2026-12-03",
+   "status": "proposed",
+   "label": "USTR đề xuất thuế Mục 301 (dư thừa công suất sản xuất) tới 35% với hàng Việt Nam — chưa có hiệu lực",
+   "pct_max": 35,
+   "effective": null,
+   "hearing": "2027-01-25",
+   "request_to_appear_by": "2027-01-05",
+   "scope_note": "Áp cho \"all goods of Vietnam\" trừ danh mục loại trừ (Annex in dạng ảnh trong bản Federal Register): chưa xác minh được 0304.62 có nằm trong danh mục loại trừ hay không.",
+   "source": "USTR, FR 2026-24545 (91 FR 78392), Docket USTR-2026-0740/0741",
+   "url": "https://www.federalregister.gov/d/2026-24545",
+   "quote": "the Trade Representative proposes to determine that action is appropriate and that appropriate action to obtain the elimination of the acts, policies, and practices includes considering to apply tariffs of up to 35 percent, net of existing Section 301 tariffs, on all goods of Vietnam, with exemptions for certain goods identified below.",
+   "checked": "2026-12-09"
+  }
  ]
 }

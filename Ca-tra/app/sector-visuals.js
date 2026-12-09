@@ -164,7 +164,8 @@
     requestAnimationFrame(loop);
   }
 
-  function run() { ticker(); kpiSparks(); heatmap(); flow(); }
+  // Cá tra: bỏ heatmap tăng trưởng YoY theo yêu cầu người dùng (09/12/2026).
+  function run() { ticker(); kpiSparks(); flow(); }
   SectorBoot.add(400, run); // sector-boot.js
-  document.addEventListener('click', e => { if (e.target.closest('.majortabbtn, .tabbtn')) setTimeout(() => { kpiSparks(); heatmap(); flow(); }, 350); });
+  document.addEventListener('click', e => { if (e.target.closest('.majortabbtn, .tabbtn')) setTimeout(() => { kpiSparks(); flow(); }, 350); });
 })();

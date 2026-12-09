@@ -1,5 +1,5 @@
 {
- "built_at": "2026-12-02T02:23Z",
+ "built_at": "2026-12-09T10:44Z",
  "exports": {
   "fy": [
    [
@@ -108,6 +108,13 @@
     10,
     "Kim ngạch lũy kế hiện chỉ còn cách mốc 2 tỷ USD 36 triệu USD, khả năng cao có thể chạm mốc này trong cuối năm.",
     "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-tien-sat-moc-2-ty-usd-du-trung-quoc-va-my-giam-trong-thang-10-38864.html"
+   ],
+   [
+    "2026-11",
+    2187,
+    10.5,
+    "Bảng \"Xuất khẩu thủy sản theo sản phẩm chính (triệu USD)\", dòng Cá tra: Tháng 11/2026 223,1 | +14,5 | 11 tháng 2026 2.187,4 | +10,5",
+    "https://vasep.com.vn/san-pham-xuat-khau/tin-tong-hop/xuat-nhap-khau/xuat-khau-thuy-san-thang-11-duy-tri-da-tang-ca-nam-huong-toi-12-5-ty-usd-38886.html"
    ]
   ],
   "mkt_ytd": {
@@ -162,6 +169,13 @@
       1964,
       "Kim ngạch lũy kế hiện chỉ còn cách mốc 2 tỷ USD 36 triệu USD, khả năng cao có thể chạm mốc này trong cuối năm.",
       "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-tien-sat-moc-2-ty-usd-du-trung-quoc-va-my-giam-trong-thang-10-38864.html"
+     ],
+     [
+      "2026-11",
+      10.5,
+      2187,
+      "Bảng \"Xuất khẩu thủy sản theo sản phẩm chính (triệu USD)\", dòng Cá tra: Tháng 11/2026 223,1 | +14,5 | 11 tháng 2026 2.187,4 | +10,5",
+      "https://vasep.com.vn/san-pham-xuat-khau/tin-tong-hop/xuat-nhap-khau/xuat-khau-thuy-san-thang-11-duy-tri-da-tang-ca-nam-huong-toi-12-5-ty-usd-38886.html"
      ]
     ]
    },
@@ -280,6 +294,13 @@
       144,
       "Brazil đứng thứ ba với 144 triệu USD trong 9 tháng, tăng 15%.",
       "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/ca-tra-viet-nam-tim-dong-luc-tang-truong-tu-anh-nhat-ban-va-eu-38555.html"
+     ],
+     [
+      "2026-10",
+      19,
+      167,
+      "Trong 10 tháng đầu năm 2026, xuất khẩu cá tra Việt Nam sang Brazil đạt 167 triệu USD, tăng 19% so với cùng kỳ năm 2025 và chiếm 9% tổng kim ngạch xuất khẩu cá tra.",
+      "https://vasep.com.vn/san-pham-xuat-khau/ca-tra/xuat-nhap-khau/xuat-khau-ca-tra-sang-brazil-giu-da-tang-thang-10-dat-muc-cao-nhat-tu-dau-nam-38909.html"
      ]
     ]
    }
@@ -1505,6 +1526,14 @@
   [
    "2026-11-27",
    35.0
+  ],
+  [
+   "2026-11-29",
+   35.0
+  ],
+  [
+   "2026-12-04",
+   35.0
   ]
  ],
  "fish_m": [
@@ -1866,7 +1895,12 @@
   [
    "2026-11",
    35.0,
-   5
+   6
+  ],
+  [
+   "2026-12",
+   35.0,
+   1
   ]
  ],
  "eu_0304": [

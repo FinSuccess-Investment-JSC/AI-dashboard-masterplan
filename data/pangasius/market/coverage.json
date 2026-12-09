@@ -260,10 +260,10 @@
  {
   "market": "th",
   "label": "Thái Lan",
-  "first_month": "2026-02",
+  "first_month": "2026-01",
   "last_month": "2026-05",
-  "months_available": 4,
-  "months_missing": 133,
+  "months_available": 5,
+  "months_missing": 132,
   "missing_list": [
    "2015-01",
    "2015-02",
@@ -344,7 +344,7 @@
   "backfill_target": "2015-01",
   "backfill_complete": false,
   "status": "built",
-  "months_with_vn_catfish": 4
+  "months_with_vn_catfish": 5
  },
  {
   "market": "sg",
@@ -873,8 +873,8 @@
   "market": "vn_export_total",
   "label": "Xuất khẩu Việt Nam (tổng, VASEP/Hải quan)",
   "first_month": "2023-01",
-  "last_month": "2026-10",
-  "months_available": 42,
+  "last_month": "2026-11",
+  "months_available": 43,
   "months_missing": 4,
   "publication_lag_months": 1,
   "has_volume": false,
