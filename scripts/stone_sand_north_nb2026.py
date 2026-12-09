@@ -105,8 +105,6 @@ def parse_doc(path, month):
         fr = [0, .0384, .0835, .184, .221, .275, .326, .390, .441, .497, .581, .665, .748, .832, .916, 1.0]
         X = [left + f * W for f in fr]
         # section headings (roman numerals) switch group
-        for r in sorted(rs, key=lambda r: -r[3]):
-            pass
         block_y = sorted({round(y, 1) for l, rr, y in hl if l < X[1] - 2}, reverse=True)
         item_y = sorted({round(y, 1) for l, rr, y in hl if l < X[2] + 3 and rr > X[3] - 4}, reverse=True)
         row_y = sorted({round(y, 1) for l, rr, y in hl if l < X[3] + 3 and rr > X[4] - 4}, reverse=True)
@@ -147,12 +145,11 @@ def parse_doc(path, month):
                 elif v:
                     rows.append(dict(month=month, page=pno + 1, block=bstt, group=group, supplier=sup, delivery=dlv,
                                      price_type=ptype, item=item, unit=unit, kv=f'KV{k + 1}', value='?' + v))
-        if group and re.search(r'^\s*VI\b', full) is None and 'Vữa xây dựng' in full and pno > 5:
-            pass
     return rows
 
 
 def main():
+    sys.stdout.reconfigure(encoding='utf-8')
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--pdf-dir', required=True)
     ap.add_argument('--out', default=str(Path(__file__).resolve().parents[1] / 'data/raw/stone-sand/parsed_north_nb2026.csv'))
