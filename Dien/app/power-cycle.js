@@ -1026,6 +1026,7 @@ function readout(box, p, opBy, fq) {
    Rổ tỷ trọng đều price return (giá thô điều chỉnh chia tách/thưởng/quyền, không cộng cổ tức) mới so được với VN-Index (chỉ số giá);
    total return chỉ dùng để đo phần cổ tức. Mọi số đọc từ dữ liệu, không nhập tay. */
 const RS = window.POWER_CYCLE_RESEARCH || null;
+const NSECT = () => ((RS && RS.views && RS.views.all && RS.views.all.tickers) || []).length;
 const RD = RS?.daily_dates || [], RVN = RS?.daily_vnindex || [];
 const RV = vk => RS?.views?.[vk || st.view] || null;
 const iOn = d => { let lo = 0, hi = RD.length - 1, k = -1; while (lo <= hi) { const m = (lo + hi) >> 1; if (RD[m] <= d) { k = m; lo = m + 1; } else hi = m - 1; } return k; };
@@ -1105,7 +1106,7 @@ function s5Stock(host) {
   const v = V(), R = RV();
   if (!R || !RD.length) { host.innerHTML = '<p class="cy-empty">Chưa nạp dữ liệu nghiên cứu cổ phiếu (data/power-cycle-research.js).</p>'; return; }
   const Dx = D(), {start, end} = priceWindow(), S = stockStatus(st.view, Dx);
-  // Khung ngắn riêng cho chart nhóm so ngành (12/2026): ngành = 15 mã, tỷ trọng theo thanh khoản 60 phiên, không trần
+  // Khung ngắn riêng cho chart nhóm so ngành (12/2026): ngành = mọi mã view all, tỷ trọng theo thanh khoản 60 phiên, không trần
   const SEC = RS.views?.all?.daily?.l || [], cut = st.asof ? st.asof : RD[RD.length - 1];
   let i1 = iOn(cut); while (i1 > 0 && !fin(SEC[i1])) i1--;
   const wS = s5WinStart(RD[i1], s5w.win), i0 = Math.max(0, iOn(wS));
@@ -1138,7 +1139,7 @@ function s5Stock(host) {
   <div class="card cy-card cy-wide" data-block-id="cy-price" data-update-kind="public" data-cadence="daily">
     <div class="chart-title">${vks.length === 1 ? `${esc(v.label)} mạnh hay yếu hơn ngành điện?` : 'Nhóm nào mạnh hơn ngành điện?'} (gốc 100 tại ${dmy(labels[k0])})</div>
     <div class="chart-sub cy-howto"><b>Cách đọc:</b> chart trên là chỉ số giá ${vks.length === 1 ? 'của nhóm' : 'từng nhóm'} và của ngành điện cùng gốc 100; chart dưới trên 100 là nhóm mạnh hơn ngành kể từ ngày gốc; chạm/bấm mốc A, B để mở sự kiện.</div>
-    <div class="chart-sub">Ngành điện = 15 mã điện niêm yết; nhóm và ngành cùng cách tính: tỷ trọng ∝ trung vị GTGD khớp lệnh 60 phiên (không trần, đặt lại đầu quý), price return</div>
+    <div class="chart-sub">Ngành điện = ${NSECT()} mã điện niêm yết (gồm REE, HDG xếp thủy điện); nhóm và ngành cùng cách tính: tỷ trọng ∝ trung vị GTGD khớp lệnh 60 phiên (không trần, đặt lại đầu quý), price return</div>
     <div class="cy-ctl"><div class="cy-pills cy-seg" role="group" aria-label="Khung thời gian" data-s5w>${Object.entries(winLab).map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${k === s5w.win}">${t.charAt(0).toUpperCase() + t.slice(1)}</button>`).join('')}</div>
       <span class="cy-legend cy-legend-i"><span class="cy-key"><i style="background:${VCOL.all}"></i>Ngành điện</span>${grp.map(g => `<span class="cy-key"><i style="background:${VCOL[g.k]}"></i>${esc(vName(g.k, true))}</span>`).join('')}${marks.length ? '<span class="cy-key"><b class="cy-ab">A</b><b class="cy-ab cy-ab-b">B</b>bấm mốc để xem sự kiện</span>' : ''}</span></div>
     <div class="cy-ch"><div class="cy-ch-t">Chỉ số giá ${vks.length === 1 ? 'nhóm' : 'các nhóm'} và ngành điện <small>(gốc 100)</small></div><div class="cy-host" data-h="px"></div></div>
@@ -1210,7 +1211,7 @@ function stockContribCard(grid, lateNote) {
   mountLine(c, ts.map(lab), [{name: 'Đóng góp tăng', color: COL.up, values: ts.map(t => X.by_ticker[t] >= 0 ? p100(X.by_ticker[t]) : null)}, {name: 'Đóng góp giảm', color: COL.neg, values: ts.map(t => X.by_ticker[t] < 0 ? p100(X.by_ticker[t]) : null)}],
     {unit: 'đ.p.', digits: 1, native: 'stack', stackable: true, zero: true, time: false, aria: 'Đóng góp lợi suất từng mã'});
 }
-/* Từng mã so chỉ số ngành điện (15 mã, tỷ trọng theo thanh khoản 60 phiên): khung, cơ sở và mã chọn riêng; trạng thái giữ khi vẽ lại.
+/* Từng mã so chỉ số ngành điện (mọi mã view all, tỷ trọng theo thanh khoản 60 phiên): khung, cơ sở và mã chọn riêng; trạng thái giữ khi vẽ lại.
    Khung kết thúc ở phiên cuối ≤ "Tại thời điểm" có chỉ số ngành; mã thiếu giá ở đầu/cuối khung thì bỏ, không nội suy. */
 const svsUi = {win: '3M', basis: 'p', sel: null, view: null};
 const SVS_WIN = [['1M', '1 tháng', 1], ['3M', '3 tháng', 3], ['6M', '6 tháng', 6], ['1Y', '1 năm', 12], ['YTD', 'Từ đầu năm', 0]];
@@ -1239,9 +1240,9 @@ function stockVsSectorCard(grid) {
   const sub = ok && fin(rI) ? `Lợi suất mã trừ lợi suất chỉ số ngành điện (đ.p.), ${dmy(RD[i0])}–${dmy(RD[i1])} · ngành ${pct(rI)} · theo ${bName}` : 'Chưa đủ dữ liệu chỉ số ngành tại thời điểm đang chọn';
   const strong = rows.filter(x => x.ex > 0).length;
   const note = [rows.length ? `${strong}/${rows.length} mã đã chọn mạnh hơn ngành.` : '', miss.length ? `Không đủ dữ liệu: ${esc(miss.join(', '))}.` : '',
-    'Chỉ số ngành = 15 mã điện, tỷ trọng = trung vị GTGD khớp lệnh 60 phiên / tổng, đặt lại đầu mỗi quý, không trần. GTGD trong bảng là trung vị 60 phiên mới nhất (' + dmy(RS.asof) + ').'].filter(Boolean).join(' ');
+    'Chỉ số ngành = ' + NSECT() + ' mã điện, tỷ trọng = trung vị GTGD khớp lệnh 60 phiên / tổng, đặt lại đầu mỗi quý, không trần. GTGD trong bảng là trung vị 60 phiên mới nhất (' + dmy(RS.asof) + ').'].filter(Boolean).join(' ');
   const c = dcard('cy-s5-svs', 'Từng cổ phiếu mạnh hay yếu hơn ngành điện?', sub, `${SRC.px}; khớp lệnh VNDirect; tự tính`, note,
-    'cột trên 0 là mã mạnh hơn ngành trong khung đã chọn; chỉ số ngành = 15 mã điện, tỷ trọng theo thanh khoản 60 phiên.');
+    'cột trên 0 là mã mạnh hơn ngành trong khung đã chọn; chỉ số ngành = ' + NSECT() + ' mã điện, tỷ trọng theo thanh khoản 60 phiên.');
   c.classList.add('cy-svs');
   grid.append(c);
   const ctl = el('div', 'cy-ctl cy-svs-ctl', `<div class="cy-pills cy-seg" role="group" aria-label="Khung thời gian">${SVS_WIN.map(([k, n]) => `<button type="button" data-w="${k}" aria-pressed="${k === svsUi.win}">${n}</button>`).join('')}</div>
