@@ -38,3 +38,8 @@ Resume: read `NIGHT_WORKER_RULES.md`, then `python scripts/platform/task_queue.p
 - 2026-12-09 07:40: new VLXD files triaged (P1-dq-new-vlxd-files done); post-MR !166 verdicts (after-mr166.json).
   DQ now P0 0 / P1 122, all CONFIRMED with next_action: agri CAP Q3 (46), KCN balances Q2–Q3 (20), steel rebar monitor (20),
   fuel annual 2025 (12), HRC premium (8), NTL Q3 (8, source decision), HCMC USD-basis remnants (4), Cát Lái 2025, vn_power_daily solar.
+- 2026-12-09 08:00: P1 batch 2 → MR !167 (p1-data-fixes-2, not merged): KCN balances KBC/NTC/LHG/SIP, VSA T4–T6/2026,
+  input prices T5/2026, HRC premium T9–T10/2026. Verdicts: EVN solar split (definition change), VPA 2025 not published,
+  fuel 2025 not disclosed / PV OIL PDF 403, CAP fiscal-year mismatch. DQ P1 119 before !167.
+- Open: user decision on second source (WiData via capture) for CAP/NTL; VSA T7–T11 reports; HRC Nov (paywall);
+  PV OIL BCTN 2025 manual read; GitLab refresh schedule still stopped since 2026-12-04.
