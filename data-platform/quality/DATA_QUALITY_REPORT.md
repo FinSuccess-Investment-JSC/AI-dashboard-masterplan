@@ -1,42 +1,41 @@
 # Data Quality Report
 
-Run 2026-12-09T00:06:27+00:00 | commit `618e6457c9` | as-of date 2026-12-08
+Run 2026-12-09T00:18:46+00:00 | commit `f2be0a68dc` | as-of date 2026-12-08
 
 ## Totals
-- Files in data/: 1824 (raw bronze, inventory only: 755). Scanned JSON/JS/CSV: 895 (+113 .js twins of .json skipped), parsed: 876, file-level unrecognised/unparsed: 565, path-level unrecognised: 776
-- Series profiled: 41877 (skipped as too short/unparseable: 3022); frequency mix: quarterly 15407, monthly 9850, annual 8789, daily 4049, irregular 2119, weekly 1663
-- Median coverage (series with an expectation): 1.0; stale series: 10455
-- Issues: P0 4, P1 3936, P2 1947, P3 3567, INFO (triaged) 19758
+- Files in data/: 1824 (raw bronze, inventory only: 755). Scanned JSON/JS/CSV: 895 (+113 .js twins of .json skipped), parsed: 877, file-level unrecognised/unparsed: 565, path-level unrecognised: 987
+- Series profiled: 41686 (skipped as too short/unparseable: 3002); frequency mix: quarterly 15359, monthly 9790, annual 8742, daily 4049, irregular 2083, weekly 1663
+- Median coverage (series with an expectation): 1.0; stale series: 10437
+- Issues: P0 0, P1 167, P2 1413, P3 3145, INFO (triaged) 24361
 
 ## Issues by check
-- INFO `all_null`: 2330
-- INFO `descending_order`: 187
+- INFO `all_null`: 2293
+- INFO `descending_order`: 165
 - INFO `duplicate_period_conflict`: 1
 - INFO `duplicate_period_same_value`: 1
 - INFO `missing_metadata`: 23
-- INFO `missing_periods_gt20pct`: 2618
+- INFO `missing_periods_gt20pct`: 3078
 - INFO `missing_unit`: 51
 - INFO `mixed_granularity_dropped`: 888
 - INFO `non_numeric_value`: 2
 - INFO `numeric_as_string`: 2
-- INFO `out_of_order_periods`: 42
-- INFO `outlier_signal`: 4641
-- INFO `small_gaps`: 2131
-- INFO `stale`: 6841
-- P0 `non_numeric_value`: 4
-- P1 `missing_periods_gt20pct`: 499
-- P1 `stale`: 3437
+- INFO `out_of_order_periods`: 35
+- INFO `outlier_signal`: 5036
+- INFO `small_gaps`: 2657
+- INFO `stale`: 10129
+- P1 `missing_periods_gt20pct`: 36
+- P1 `stale`: 131
 - P2 `missing_metadata`: 39
-- P2 `out_of_order_periods`: 44
-- P2 `small_gaps`: 1864
-- P3 `all_null`: 280
+- P2 `out_of_order_periods`: 42
+- P2 `small_gaps`: 1332
+- P3 `all_null`: 274
 - P3 `declared_frequency_mismatch`: 18
 - P3 `descending_order`: 115
 - P3 `missing_periods_gt20pct`: 10
 - P3 `missing_unit`: 80
 - P3 `mixed_granularity_dropped`: 7
-- P3 `numeric_as_string`: 25
-- P3 `outlier_signal`: 2855
+- P3 `numeric_as_string`: 5
+- P3 `outlier_signal`: 2459
 - P3 `stale`: 177
 
 ## Coverage by sector (top 40 by series count)
@@ -44,10 +43,10 @@ Run 2026-12-09T00:06:27+00:00 | commit `618e6457c9` | as-of date 2026-12-08
 |---|---|---|---|---|---|---|---|---|
 | steel | Thep | 12 | 4159 | 1.0 | 2697 | 0 | 28 | 47 |
 | hydro | Dien | 21 | 4115 | 1.0 | 1524 | 0 | 2 | 104 |
-| vlxd |  | 2 | 3210 | 1.0 | 3071 | 0 | 3524 | 507 |
-| bot |  | 4 | 2710 | 1.0 | 48 | 0 | 0 | 2 |
+| vlxd |  | 2 | 3210 | 1.0 | 3071 | 0 | 0 | 0 |
+| bot |  | 4 | 2698 | 1.0 | 44 | 0 | 0 | 2 |
 | company | Ca-tra | 3 | 2050 | 1.0 | 8 | 0 | 8 | 421 |
-| agri | Nong-nghiep | 6 | 1701 | 1.0 | 109 | 0 | 46 | 154 |
+| agri | Nong-nghiep | 6 | 1620 | 1.0 | 109 | 0 | 46 | 154 |
 | oil | Dau-khi | 13 | 1395 | 1.0 | 148 | 0 | 0 | 9 |
 | construction | Xay-dung | 4 | 1384 | 1.0 | 22 | 0 | 0 | 7 |
 | power | Dien | 6 | 1303 | 1.0 | 28 | 0 | 0 | 3 |
@@ -64,30 +63,29 @@ Run 2026-12-09T00:06:27+00:00 | commit `618e6457c9` | as-of date 2026-12-08
 | pharma | Duoc | 12 | 749 | 1.0 | 6 | 0 | 0 | 35 |
 | electricity-consumption |  | 2 | 734 | 0.8333 | 87 | 0 | 0 | 0 |
 | fertilizer | Phan-bon | 1 | 715 | 1.0 | 49 | 0 | 0 | 7 |
-| aviation | Hang-khong | 4 | 688 | 1.0 | 20 | 0 | 0 | 22 |
+| aviation | Hang-khong | 4 | 645 | 1.0 | 20 | 0 | 0 | 21 |
 | solar | Dien | 2 | 612 | 1.0 | 136 | 0 | 0 | 0 |
-| pangasius |  | 17 | 571 | 0.9855 | 238 | 0 | 0 | 13 |
+| pangasius |  | 17 | 570 | 0.9855 | 238 | 0 | 0 | 13 |
 | retail | Ban-le | 7 | 547 | 1.0 | 9 | 0 | 0 | 29 |
 | seafood | Ca-tra | 3 | 530 | 1.0 | 18 | 0 | 0 | 14 |
 | ship |  | 1 | 491 | 1.0 | 8 | 0 | 0 | 0 |
 | offshore-rigs |  | 5 | 448 | 0.898 | 35 | 0 | 0 | 0 |
 | valuation-daily |  | 21 | 436 | 0.9527 | 12 | 0 | 0 | 45 |
 | dairy | Sua | 9 | 395 | 1.0 | 32 | 0 | 0 | 61 |
-| xd | Vat-lieu-xay-dung | 2 | 367 | 1.0 | 227 | 0 | 237 | 23 |
+| xd | Vat-lieu-xay-dung | 2 | 367 | 1.0 | 227 | 0 | 0 | 4 |
 | valuation |  | 1 | 366 | 0.9893 | 8 | 0 | 0 | 0 |
 | electricity | Dien | 1 | 353 | 0.7826 | 147 | 0 | 0 | 0 |
 | sugar | Sugar | 3 | 347 | 1.0 | 9 | 0 | 0 | 14 |
 | realestate | Bat-dong-san | 7 | 336 | 1.0 | 17 | 0 | 0 | 10 |
 | bank | Bank | 2 | 325 | 1.0 | 246 | 0 | 0 | 9 |
 | chloralkali | Xut-clo | 7 | 226 | 1.0 | 11 | 0 | 0 | 3 |
-| glass |  | 2 | 187 | 1.0 | 5 | 0 | 5 | 8 |
 | shrimp | Tom | 6 | 183 | 1.0 | 18 | 0 | 0 | 3 |
+| fuel |  | 8 | 182 | 1.0 | 33 | 0 | 12 | 13 |
 
 ## Files with lowest median coverage (>=3 series)
 - `data/oil-crude-export.json` median coverage 0.40 over 4 series
 - `data/steel/hrc/hrc-monitor.js` median coverage 0.45 over 84 series
 - `data/oil-output/conflicts.csv` median coverage 0.52 over 6 series
-- `data/pangasius/chain/nso_output.json` median coverage 0.53 over 3 series
 - `data/auto/sales/raw/press_vama.csv` median coverage 0.59 over 9 series
 - `data/fmc/verified.json` median coverage 0.59 over 12 series
 - `data/shrimp/vn_exports.json` median coverage 0.60 over 24 series
@@ -99,34 +97,31 @@ Run 2026-12-09T00:06:27+00:00 | commit `618e6457c9` | as-of date 2026-12-08
 - `data/auto/sales/raw/press_vinfast.csv` median coverage 0.71 over 9 series
 - `data/offshore-rigs/processed/rig_contracting_activity.json` median coverage 0.73 over 7 series
 - `data/offshore-rigs/processed/global_offshore_weekly.json` median coverage 0.75 over 16 series
+- `data/electricity-consumption.js` median coverage 0.78 over 199 series
 
 ## Top issues
-- **P0** `data/asphalt-fin.json#$.plc.segments_ytd_source.asphalt.revenue.page` non_numeric_value: 6 non-numeric value(s) in numeric series (2025-Q1='25-26'; 2025-Q2='25-26'; 2025-Q3='25-26')
-- **P0** `data/asphalt-fin.json#$.plc.segments_ytd_source.chemicals.revenue.page` non_numeric_value: 6 non-numeric value(s) in numeric series (2025-Q1='25-26'; 2025-Q2='25-26'; 2025-Q3='25-26')
-- **P0** `data/asphalt-fin.json#$.plc.segments_ytd_source.lubricants.revenue.page` non_numeric_value: 6 non-numeric value(s) in numeric series (2025-Q1='25-26'; 2025-Q2='25-26'; 2025-Q3='25-26')
-- **P0** `data/asphalt-fin.json#$.plc.segments_ytd_source.other.revenue.page` non_numeric_value: 6 non-numeric value(s) in numeric series (2025-Q1='25-26'; 2025-Q2='25-26'; 2025-Q3='25-26')
-- P1 `data/vlxd-trade.json#$.mirror.690740.reporters.458.value_usd` missing_periods_gt20pct: 82/87 expected periods missing (94%); longest gap 48
-- P1 `data/vlxd-trade.json#$.mirror.7004.reporters.699.value_usd` missing_periods_gt20pct: 80/90 expected periods missing (89%); longest gap 42
-- P1 `data/vlxd-trade.json#$.mirror.7008.reporters.392.net_kg` missing_periods_gt20pct: 77/80 expected periods missing (96%); longest gap 42
-- P1 `data/vlxd-trade.json#$.mirror.7008.reporters.392.tonnes` missing_periods_gt20pct: 77/80 expected periods missing (96%); longest gap 42
-- P1 `data/vlxd-trade.json#$.mirror.7008.reporters.392.unit_price` missing_periods_gt20pct: 77/80 expected periods missing (96%); longest gap 42
-- P1 `data/vlxd-trade.json#$.mirror.7008.reporters.392.value_usd` missing_periods_gt20pct: 77/80 expected periods missing (96%); longest gap 42
-- P1 `data/vlxd-trade.json#$.mirror.7003.reporters.392.net_kg` missing_periods_gt20pct: 76/91 expected periods missing (84%); longest gap 66
-- P1 `data/vlxd-trade.json#$.mirror.7003.reporters.392.tonnes` missing_periods_gt20pct: 76/91 expected periods missing (84%); longest gap 66
-- P1 `data/vlxd-trade.json#$.mirror.7003.reporters.392.unit_price` missing_periods_gt20pct: 76/91 expected periods missing (84%); longest gap 66
-- P1 `data/vlxd-trade.json#$.mirror.7003.reporters.392.value_usd` missing_periods_gt20pct: 76/91 expected periods missing (84%); longest gap 66
-- P1 `data/vlxd-trade.json#$.mirror.7003.reporters.702.value_usd` missing_periods_gt20pct: 76/85 expected periods missing (89%); longest gap 39
-- P1 `data/vlxd-trade.json#$.mirror.700530.reporters.392.value_usd` missing_periods_gt20pct: 74/88 expected periods missing (84%); longest gap 24
-- P1 `data/vlxd-trade.json#$.mirror.690723.reporters.458.value_usd` missing_periods_gt20pct: 73/93 expected periods missing (78%); longest gap 28
-- P1 `data/vlxd-trade.json#$.mirror.7008.reporters.764.net_kg` missing_periods_gt20pct: 73/87 expected periods missing (84%); longest gap 33
-- P1 `data/vlxd-trade.json#$.mirror.7008.reporters.764.tonnes` missing_periods_gt20pct: 73/87 expected periods missing (84%); longest gap 33
+- P1 `data/steel/rebar/rebar-monitor.js#$STEEL_REBAR.meta.vsa.sales.month.v` missing_periods_gt20pct: 35/74 expected periods missing (47%); longest gap 11
+- P1 `data/port-public-data.json#$.blocks.fbx.changes.FBX` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.changes.FBX01` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.changes.FBX03` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.changes.FBX11` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.changes.FBX13` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX01` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX03` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX11` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/port-public-data.json#$.blocks.fbx.days.FBX13` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/shipping-public-data.json#$.blocks.fbx.changes.FBX` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/shipping-public-data.json#$.blocks.fbx.changes.FBX01` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/shipping-public-data.json#$.blocks.fbx.changes.FBX03` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
+- P1 `data/shipping-public-data.json#$.blocks.fbx.changes.FBX11` missing_periods_gt20pct: 10/30 expected periods missing (33%); longest gap 8
 
 ## Unrecognised / unparsed
 - skipped_mixed_granularity: 768 (see UNRECOGNISED.csv)
-- no_time_series_recognised: 546 (see UNRECOGNISED.csv)
+- no_time_series_recognised: 547 (see UNRECOGNISED.csv)
+- metadata_field: 211 (see UNRECOGNISED.csv)
 - unparsed_js: 18 (see UNRECOGNISED.csv)
 - skipped_unparsed_labels: 8 (see UNRECOGNISED.csv)
-- invalid_json: 1 (see UNRECOGNISED.csv)
 
 ## Method notes
 - Daily series without weekend observations assume Mon-Fri (`calendar=assumed_business_days`); holiday-sized gaps (<=6% missing, run <=6) are not raised as issues. Daily series observed on weekends use all days.

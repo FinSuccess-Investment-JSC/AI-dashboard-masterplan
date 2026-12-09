@@ -1070,6 +1070,10 @@ def _has_numeric_arrays(payload):
     return w(payload)
 
 
+# Leaves that describe where a number came from, never a measurement (e.g. "page": "25-26").
+METADATA_LEAVES = {"page", "pages", "url", "report", "column", "months", "row", "locator", "source_page", "doc", "sheet"}
+
+
 def load_verdicts(root):
     """DQ_VERDICTS.json plus one file per sector in DQ_VERDICTS.d/ (parallel triage without conflicts)."""
     base = os.path.join(root, "data-platform", "quality")
@@ -1152,6 +1156,9 @@ def run(root, today=TODAY_DEFAULT):
         file_series = 0
         for rs in raw_series:
             sid = "%s#%s" % (rel, rs.path)
+            if rs.path.rsplit(".", 1)[-1].lower() in METADATA_LEAVES:
+                unrecog.append((rel, rs.path, "metadata_field", "source locator, not a measurement"))
+                continue
             prof, iss, miss = analyze_series(sid, rel, rs.labels, rs.values, today, rs.declared, text_source=(kind == "csv"), bronze=bronze,
                                           multi_source="multi_source" in rs.flags)
             prof.update({"sector": sec, "page": page, "detector": rs.detector, "tier": tier,
