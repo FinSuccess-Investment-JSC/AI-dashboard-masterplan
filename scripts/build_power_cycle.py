@@ -15,6 +15,7 @@ import calendar
 import collections
 import datetime as dt
 import json
+import re
 import statistics as st
 import sys
 from pathlib import Path
@@ -95,6 +96,54 @@ def evn_yoy3(records, key, months):
         cov = matched / cal
         out[m] = {'g': ce.growth(cur, base) if cov >= CONFIG['evn_min_cov'] else None, 'cov': r(cov, 3),
                   'sum3': r(cur, 1) if cov >= CONFIG['evn_min_cov'] else None}
+    return out
+
+
+# ---------------- vận hành: EVN báo cáo tháng ----------------
+def evn_report_monthly(path: Path):
+    """Số tháng theo nguồn từ báo cáo EVN. Ưu tiên số tháng ghi trực tiếp; không có thì hiệu lũy kế hai tháng
+    liền kề cùng năm (tháng 1 = lũy kế tháng 1). Mỗi giá trị lấy bản công bố sớm nhất. Ngày biết = ngày đăng."""
+    if not path.exists():
+        return {}
+    recs = [x for x in json.loads(path.read_text(encoding='utf-8'))
+            if not x.get('missing') and x.get('value_mkwh') is not None and x.get('basis') in ('month', 'ytd')]
+    for x in recs:
+        # PDF "Thông tin thị trường điện" ghi ngày lùi: lấy cuối tháng của thư mục tải lên làm ngày biết (bảo thủ)
+        kn = x.get('published')
+        m = re.search(r'/files/(\d{4})/(\d{1,2})/', x.get('source_file') or '')
+        if m and x.get('published_note'):
+            up = ce.month_end(f'{m.group(1)}-{int(m.group(2)):02d}')
+            kn = max(kn or up, up)
+        x['_known'] = kn
+    first = {}
+    for x in recs:
+        k = (x['source_key'], x['period'], x['basis'])
+        pub = x['_known'] or '9999'
+        if k not in first or pub < (first[k]['_known'] or '9999'):
+            first[k] = x
+    out = collections.defaultdict(dict)
+    keys = {k[0] for k in first}
+    for (key, m, basis), x in first.items():
+        if basis == 'ytd':
+            out['_ytd_' + key][m] = {'v': x['value_mkwh'], 'known': x['_known']}
+    periods = sorted({k[1] for k in first})
+    for key in keys:
+        for m in periods:
+            mo = first.get((key, m, 'month'))
+            if mo:
+                out[key][m] = {'v': mo['value_mkwh'], 'how': 'month', 'known': mo['_known'], 'url': mo.get('url')}
+                continue
+            y = first.get((key, m, 'ytd'))
+            if not y:
+                continue
+            if m.endswith('-01'):
+                out[key][m] = {'v': y['value_mkwh'], 'how': 'ytd_jan', 'known': y['_known'], 'url': y.get('url')}
+                continue
+            y0 = first.get((key, ce.month_add(m, -1), 'ytd'))
+            if y0:
+                v = y['value_mkwh'] - y0['value_mkwh']
+                if v > 0:
+                    out[key][m] = {'v': v, 'how': 'ytd_diff', 'known': y['_known'], 'url': y.get('url')}
     return out
 
 
@@ -271,26 +320,80 @@ def main():
         'note': 'Tháng 1/2018–2023 bị loại vì lệch tổng quý; cửa sổ 3 tháng kết thúc tháng 3 dùng số Q1 chính thức. '
                 'Ngày biết theo quy ước ngày 6 tháng sau; số hiện tại có thể đã được điều chỉnh sau lần công bố đầu.',
     }
+    rep = evn_report_monthly(ROOT / 'data/raw/evn-monthly/evn-monthly-source.json')
     for v, key, lab in (('hydro', 'hydro', 'Sản lượng thủy điện'), ('gas', 'gas', 'Sản lượng tua-bin khí (gồm dầu DO)'),
                         ('coal', 'coal', 'Sản lượng nhiệt điện than')):
         y3 = evn_yoy3(evn, key, evn_months)
-        g = {k: y3[k]['g'] for k in evn_months}
+        R = rep.get(key, {})
+        rsum3 = ce.roll_sum({m: x['v'] for m, x in R.items()}, 3, ce.month_add)
+        Y = rep.get('_ytd_' + key, {})
+        def cum(y, mo):
+            if mo == 0:
+                return 0.0
+            x = Y.get(f'{y}-{mo:02d}')
+            if x is None and mo == 12 and f'{y}-12' in R and Y.get(f'{y}-11'):
+                return Y[f'{y}-11']['v'] + R[f'{y}-12']['v']
+            return None if x is None else x['v']
+        rkn = {}
+        for m in sorted(set(Y) | set(R)):
+            y, mo = int(m[:4]), int(m[5:])
+            if rsum3.get(m) is None:
+                if mo >= 3:
+                    a, b = cum(y, mo), cum(y, mo - 3)
+                    val = None if a is None or b is None else a - b
+                else:
+                    a, c, d = cum(y, mo), cum(y - 1, 12), cum(y - 1, 9 + mo)
+                    val = None if None in (a, c, d) else a + c - d
+                if val is not None and val > 0:
+                    rsum3[m] = val
+            kn = (Y.get(m) or R.get(m) or {}).get('known')
+            rkn[m] = kn
+        R = {**{m: {'v': None, 'how': 'ytd', 'known': rkn.get(m)} for m in rsum3 if rsum3.get(m) is not None}, **R}
+        months = sorted(set(evn_months) | {m for m in R if m >= '2017-01'})
+        g, known, rows = {}, {}, []
+        for k in months:
+            d_ok = k in em and k in y3 and y3[k]['g'] is not None
+            gr = ce.growth(rsum3.get(k), rsum3.get(ce.month_add(k, -12)))
+            use_d = d_ok
+            g[k] = y3[k]['g'] if use_d else gr
+            days = calendar.monthrange(int(k[:4]), int(k[5:]))[1]
+            daily_level = k in em and em[k]['days'] >= 0.7 * em[k]['cal']
+            known[k] = (em[k]['known'] if use_d or (gr is None and k in em) else (R[k]['known'] if k in R else None))
+            flags = []
+            if k in em and em[k]['days'] < em[k]['cal']:
+                flags.append(f"{em[k]['days']}/{em[k]['cal']} ngày có bản tin")
+            if not use_d and gr is not None and k in R and R[k]['how'] != 'month':
+                flags.append('Số tháng/3 tháng suy từ lũy kế EVN công bố')
+            if not use_d and gr is not None and k in R and not R[k]['known']:
+                flags.append('Thiếu ngày đăng báo cáo – không dùng cho lợi suất')
+            rows.append({'p': k,
+                         'v': r(em[k][key], 2) if daily_level else (r(R[k]['v'] / days, 2) if R.get(k, {}).get('v') else None),
+                         'v_report': r(R[k]['v'] / days, 2) if R.get(k, {}).get('v') else None,
+                         'sum3': y3[k]['sum3'] if use_d else r(rsum3.get(k), 1),
+                         'g3': r(g[k]), 'g3_report': r(gr), 'g3_daily': r(y3[k]['g']) if k in y3 else None,
+                         'cov3': y3[k]['cov'] if k in y3 else None,
+                         'src': 'daily' if use_d else ('report' if gr is not None else None),
+                         'g1': None, 'days': em[k]['days'] if k in em else None, 'cal': days, 'known': known[k],
+                         'flag': '; '.join(flags) or None})
         op[v] = {
             'id': f'evn_{key}', 'label': lab, 'unit': 'triệu kWh/ngày (bình quân tháng)', 'scope': 'Toàn hệ thống – theo nguồn phát',
-            'source': 'EVN – bản tin vận hành hệ thống điện hằng ngày', 'freq': 'Tháng (cộng từ bản tin ngày)',
-            'months': evn_months, 'g': g, 'known': {k: em[k]['known'] for k in evn_months},
-            'rows': [{'p': k, 'v': r(em[k][key], 2), 'sum3': y3[k]['sum3'], 'g3': r(g[k]), 'cov3': y3[k]['cov'],
-                      'g1': None, 'days': em[k]['days'], 'cal': em[k]['cal'], 'known': em[k]['known'],
-                      'flag': (f"{em[k]['days']}/{em[k]['cal']} ngày có bản tin" if em[k]['days'] < em[k]['cal'] else None)}
-                     for k in evn_months],
-            'note': 'Tăng trưởng 3 tháng chỉ cộng các ngày có bản tin EVN ở cả hai năm (≥70% số ngày); bản tin bắt đầu 30/05/2023 nên tăng trưởng có từ giữa 2024.',
+            'source': 'EVN – báo cáo tình hình hoạt động tháng (đến giữa 2024) và bản tin vận hành hằng ngày (từ 30/05/2023)',
+            'freq': 'Tháng',
+            'months': months, 'g': g, 'known': known, 'rows': rows,
+            'note': 'Tăng trưởng 3 tháng: hai cửa sổ luôn cùng một nguồn. Có đủ bản tin ngày ở cả hai năm (≥70% số ngày) thì dùng bản tin ngày; '
+                    'trước đó dùng số tháng EVN công bố trong báo cáo tình hình hoạt động (số tháng ghi trực tiếp, hoặc hiệu lũy kế hai tháng liền kề cùng năm). '
+                    'Ngày biết của số báo cáo = ngày đăng bài EVN.',
         }
     # tăng trưởng 1 tháng EVN (bình quân ngày)
     for v, key in (('hydro', 'hydro'), ('gas', 'gas'), ('coal', 'coal')):
         for row in op[v]['rows']:
             p0 = ce.month_add(row['p'], -12)
-            if p0 in em and em[p0]['days'] >= 0.7 * em[p0]['cal'] and row['days'] >= 0.7 * row['cal']:
+            if row['src'] == 'daily' and p0 in em and em[p0]['days'] >= 0.7 * em[p0]['cal'] and (row['days'] or 0) >= 0.7 * row['cal']:
                 row['g1'] = r(ce.growth(em[row['p']][key], em[p0][key]))
+            elif row.get('v_report') is not None:
+                b = next((x for x in op[v]['rows'] if x['p'] == p0), None)
+                if b and b.get('v_report'):
+                    row['g1'] = r(ce.growth(row['v_report'] * row['cal'], b['v_report'] * b['cal']))
 
     # --- giá ---
     vn = ce.Prices((d, c) for d, c in mk['index']['VNINDEX'])

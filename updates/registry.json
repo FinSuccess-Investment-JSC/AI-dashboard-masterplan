@@ -1420,6 +1420,31 @@
    "status": "manual"
   },
   {
+   "id": "power.evn-monthly",
+   "gates": [
+    "Mỗi số có trích dẫn nguyên văn từ trang/tệp EVN đã mở",
+    "Ghi rõ basis tháng/lũy kế; không nội suy tháng thiếu",
+    "tests/test_cycle_engine.py qua"
+   ],
+   "tier": "C",
+   "title": "Sản lượng điện theo nguồn từ báo cáo tháng EVN (2017–2024, bổ sung trước bản tin ngày)",
+   "schedule": {
+    "type": "none",
+    "note": "Chuỗi lịch sử, đã đủ từ khi có bản tin ngày 05/2023; chỉ sửa khi phát hiện sai"
+   },
+   "publication": "EVN đăng bài tình hình cung cấp điện hằng tháng",
+   "source": {
+    "name": "EVN · tin tình hình cung cấp điện tháng, Thông tin thị trường điện",
+    "url": "https://www.evn.com.vn/"
+   },
+   "where": {
+    "page": "Dien/index.html",
+    "blocks": []
+   },
+   "how": "Ghi data/raw/evn-monthly/evn-monthly-source.json (source_key, period, basis month/ytd, value_mkwh, quote, url, published), chạy scripts/build_power_cycle.py.",
+   "status": "manual"
+  },
+  {
    "id": "power.picture-derived",
    "tier": "A",
    "title": "Bức tranh ngành Điện 01–06: cơ cấu nguồn, đóng góp tăng trưởng, áp lực nhu cầu, kinh tế đơn vị, máy tính kịch bản, pipeline LNG theo COD, nhận định theo quy tắc",
