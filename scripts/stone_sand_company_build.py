@@ -20,3 +20,11 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 with open(OUT, 'w', encoding='utf-8', newline='') as f:
     w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(rows)
 print(len(rows), 'rows ->', OUT)
+import json
+seen = {}
+for r in rows:
+    u = r['source_url']
+    if u not in seen:
+        seen[u] = {'url': u, 'name': r['source_name'], 'published_at': r['published_at'], 'pages': None, 'sha256': None, 'bytes': None, 'text_layer': True, 'status': 'read_via_wi_text_extract', 'note': 'Đọc qua WiData document_miner (trang xem của Wi, không phải PDF gốc); không tải PDF nên không có sha256/số trang tổng. Trang nguồn ghi ở obs.source_page.'}
+with open(os.path.join(os.path.dirname(OUT), 'manifest_company.json'), 'w', encoding='utf-8') as f:
+    json.dump({'agent': 'company', 'retrieved_at': RETR, 'documents': list(seen.values())}, f, ensure_ascii=False, indent=1)
