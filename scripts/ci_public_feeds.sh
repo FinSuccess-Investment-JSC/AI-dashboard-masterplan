@@ -154,6 +154,8 @@ python scripts/build_xd_asphalt_dash.py || echo "::warning::build_xd_asphalt_das
 # VLXD › Kính & gạch (08/12/2026): doanh thu, giá vốn theo nhóm VGC + nhóm so sánh (VNDirect) → data/glass-tile-fin.js; rồi cắt gọn các lát cho tab (data/xd-glass-dash.js) từ vlxd-trade.json, glass-tile-fin.json, oil-gas.json…
 python scripts/build_glass_tile_fin.py --fetch || echo "::warning::build_glass_tile_fin lỗi, giữ data/glass-tile-fin.js cũ"
 python scripts/build_xd_glass_dash.py || echo "::warning::build_xd_glass_dash lỗi, giữ data/xd-glass-dash.js cũ"
+# VLXD › Đá & cát (09/12/2026, §70): gom mọi data/raw/stone-sand/obs_*.csv → data/stone-sand.js (không tải mạng; lỗi schema/trùng record_id → giữ bản cũ)
+python scripts/build_stone_sand.py || echo "::warning::build_stone_sand lỗi (schema hoặc record_id trùng khác nội dung), giữ data/stone-sand.js cũ"
 # Phân bón (09/12/2026): World Bank Pink Sheet + urê ZCE (Sina) rồi dựng data/fertilizer-data.js; lỗi nguồn nào giữ bản cũ của nguồn đó
 python scripts/fetch_fertilizer_markets.py || echo "::warning::fetch_fertilizer_markets lỗi, giữ data/raw/public/fertilizer-markets.json cũ"
 python scripts/build_fertilizer.py || echo "::warning::build_fertilizer lỗi, giữ data/fertilizer-data.js cũ"
