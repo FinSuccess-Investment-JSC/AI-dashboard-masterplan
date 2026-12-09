@@ -1,0 +1,308 @@
+{
+ "updated": "2026-12-10",
+ "branch": "industry-cycle-rollout",
+ "worktree": "D:/Github/Repo-phan-tich-nganh/wt-cycle-rollout",
+ "reference": "Dien (power-cycle*.js, build_power_cycle.py, run_power_cycle_research.py, cycle_engine.py, cycle_research.py)",
+ "out_of_scope": {
+  "Bao-hiem": "stub chuyển hướng sang dashboard riêng (Vercel/repo khác), chưa có dữ liệu trong repo",
+  "Chung-khoan": "stub chuyển hướng sang dashboard riêng",
+  "Thuy-san": "stub, tách thành Ca-tra và Tom",
+  "Dau-thau": "không phải ngành",
+  "Dau-tu-cong": "không phải ngành (dữ liệu dùng cho Xây dựng)",
+  "duong": "stub trùng Sugar",
+  "Masterplan": "trang tổng hợp"
+ },
+ "phases": {
+  "A": "nền tảng chung (engine + UI + pilot Thép)",
+  "B": "triển khai ngành song song",
+  "C": "audit tổng thể + QA + MR"
+ },
+ "sectors": [
+  {
+   "page": "Thep",
+   "key": "steel",
+   "label": "Thép",
+   "priority": "A",
+   "note": "pilot; có steel-wi, steel-hrc, china-steel",
+   "status": "pilot: builder xong (data/cycle/steel.json), chờ research+UI",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Cang-bien",
+   "key": "port",
+   "label": "Cảng biển",
+   "priority": "A",
+   "note": "container throughput; portwatch",
+   "status": "scout xong; impl đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Hang-khong",
+   "key": "aviation",
+   "label": "Hàng không",
+   "priority": "A",
+   "note": "hành khách, load factor, nhiên liệu",
+   "status": "scout xong; impl đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Van-tai-bien",
+   "key": "ship",
+   "label": "Vận tải biển",
+   "priority": "A",
+   "note": "cước Drewry/FBX, đội tàu",
+   "status": "scout đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Dau-khi",
+   "key": "oil",
+   "label": "Dầu khí",
+   "priority": "A",
+   "note": "Brent, upstream capex, giá khí",
+   "status": "scout xong; impl đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Phan-bon",
+   "key": "fertilizer",
+   "label": "Phân bón",
+   "priority": "A",
+   "note": "urea, DAP, giá khí; fs_fertilizer",
+   "status": "scout xong; impl đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Xut-clo",
+   "key": "chloralkali",
+   "label": "Hóa chất (xút-clo)",
+   "priority": "B",
+   "note": "chloralkali-comtrade",
+   "status": "scout đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Nhua",
+   "key": "plastic",
+   "label": "Nhựa",
+   "priority": "A",
+   "note": "PVC/PE/PP, resin spread",
+   "status": "scout xong; chờ impl",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Sugar",
+   "key": "sugar",
+   "label": "Đường",
+   "priority": "A",
+   "note": "giá đường, TRQ, niên vụ",
+   "status": "scout đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Cao-su",
+   "key": "rubber",
+   "label": "Cao su",
+   "priority": "B",
+   "note": "giá cao su, lốp xe",
+   "status": "scout đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Nong-nghiep",
+   "key": "agri",
+   "label": "Nông nghiệp",
+   "priority": "B",
+   "note": "gạo, cà phê, ... (agri-pinksheet)",
+   "status": "scout đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Ca-tra",
+   "key": "seafood",
+   "label": "Cá tra",
+   "priority": "B",
+   "note": "giá cá, xuất khẩu",
+   "status": "scout đang chạy (Cá tra + Tôm)",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Tom",
+   "key": "seafood",
+   "label": "Tôm",
+   "priority": "B",
+   "note": "giá tôm, xuất khẩu",
+   "status": "scout đang chạy (Cá tra + Tôm)",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Chan-nuoi",
+   "key": "livestock",
+   "label": "Chăn nuôi",
+   "priority": "A",
+   "note": "giá heo (hog-prices), thức ăn",
+   "status": "scout xong; chờ impl",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Sua",
+   "key": "dairy",
+   "label": "Sữa",
+   "priority": "C",
+   "note": "tăng trưởng cấu trúc: operating momentum",
+   "status": "chưa triển khai",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Bia",
+   "key": "beer",
+   "label": "Bia",
+   "priority": "C",
+   "note": "tiêu dùng; momentum",
+   "status": "chưa triển khai",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Det-may",
+   "key": "textile",
+   "label": "Dệt may",
+   "priority": "A",
+   "note": "đơn hàng, xuất khẩu Mỹ, giá sợi",
+   "status": "scout xong; impl đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "O-to-xe-may",
+   "key": "auto",
+   "label": "Ô tô - Xe máy",
+   "priority": "A",
+   "note": "VAMA/TC, lãi suất, thuế",
+   "status": "scout xong; chờ impl",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Ban-le",
+   "key": "retail",
+   "label": "Bán lẻ",
+   "priority": "B",
+   "note": "bán lẻ NSO, same-store",
+   "status": "chưa triển khai",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Duoc",
+   "key": "pharma",
+   "label": "Dược",
+   "priority": "C",
+   "note": "BHYT, đấu thầu; ít chu kỳ",
+   "status": "chưa triển khai",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Vien-thong",
+   "key": "telecom",
+   "label": "Viễn thông",
+   "priority": "C",
+   "note": "tăng trưởng cấu trúc",
+   "status": "chưa triển khai",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Xay-dung",
+   "key": "construction",
+   "label": "Xây dựng",
+   "priority": "A",
+   "note": "giải ngân đầu tư công, backlog",
+   "status": "scout xong; impl đang chạy (Xây dựng)",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Vat-lieu-xay-dung",
+   "key": "construction_materials",
+   "label": "Vật liệu xây dựng",
+   "priority": "A",
+   "note": "xi măng, gạch, kính, thép xây dựng",
+   "status": "scout đang chạy",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Bat-dong-san",
+   "key": "re",
+   "label": "BĐS dân cư",
+   "priority": "A",
+   "note": "tín dụng, lãi suất, nguồn cung, mở bán",
+   "status": "scout xong; chờ impl",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Bat-dong-san-KCN",
+   "key": "kcn",
+   "label": "BĐS KCN",
+   "priority": "A",
+   "note": "FDI, giá thuê, hấp thụ",
+   "status": "scout xong; chờ impl",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  },
+  {
+   "page": "Bank",
+   "key": "bank",
+   "label": "Ngân hàng",
+   "priority": "B",
+   "note": "tín dụng, NIM, nợ xấu; dữ liệu có thể nằm ở repo/Vercel riêng",
+   "status": "chưa triển khai",
+   "blockers": [],
+   "files": [],
+   "qa": null
+  }
+ ]
+}
