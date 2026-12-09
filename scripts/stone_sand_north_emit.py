@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'data/raw/stone-sand'
 NB_MAN = ROOT / 'data/raw/vlxd-prices/manifest_ninhbinh_hist.json'
 RETRIEVED = '2026-12-09'
-VERIF = {}  # doc key -> 'text' when values were taken from a checked text layer
+VERIF = {k: 'text' for k in ['2024-07','2024-08','2024-10','2024-11','2024-12','2025-01','2025-02','2025-03','2025-05']}  # doc key -> 'text' when values were taken from a checked text layer
 
 MINES = {  # code: (mine_name, supplier, location)
  'TTD_TT': ('mỏ đá vôi Thung Trẽ Dưới', 'DNTN Tuấn Thành', 'xã Ninh Vân, huyện Hoa Lư'),
@@ -31,6 +31,7 @@ MINES = {  # code: (mine_name, supplier, location)
  'NH_KP': ('mỏ đá vôi núi Hủng', 'Công ty TNHH Đầu tư xây dựng Kim Phát', 'xã Yên Lâm và xã Yên Thái, huyện Yên Mô'),
  'NM_TAGS': ('mỏ đá vôi núi Mư, Hang Trắng, núi Võng Quốc', 'Công ty TNHH Thảo Anh Gia Sinh', 'xã Gia Minh, huyện Gia Viễn'),
  'NHo_PL': ('mỏ đá vôi núi Hống', 'Công ty TNHH Phúc Lộc', 'xã Gia Thanh, huyện Gia Viễn'),
+ 'TC_X': ('mỏ đá núi Thung Chuông (khối ghi "của Công ty TNHH An Thành Long")', '', 'xã Đức Long, huyện Nho Quan'),
  'NHo_TCT': ('mỏ đá núi Hống', 'CTCP - Tổng công ty xây dựng và lắp máy Việt Nam', 'xã Gia Thanh, huyện Gia Viễn'),
 }
 ITEMS = {  # code: (group, material_type, printed spec)
@@ -39,6 +40,8 @@ ITEMS = {  # code: (group, material_type, printed spec)
  '4x6': ('STONE', 'da_4x6', 'Đá 4x6'), '4x8': ('STONE', 'da_4x8', 'Đá 4x8'), '5x8': ('STONE', 'da_5x8', 'Đá 5x8'),
  'cp1': ('STONE', 'cap_phoi_loai1', 'Cấp phối đá dăm loại 1'), 'cp2': ('STONE', 'cap_phoi_loai2', 'Cấp phối đá dăm loại 2'),
  'capphoi': ('STONE', 'cap_phoi_khong_ghi_loai', 'Đá cấp phối (không ghi loại)'),
+ '1x1': ('STONE', 'da_1x1', 'Đá 1x1'), '2x3': ('STONE', 'da_2x3', 'Đá 2x3'), '05x1': ('STONE', 'da_0_5x1', 'Đá 0,5x1'), '05': ('STONE', 'da_0_5', 'Đá 0,5'),
+ 'nguyenkhai': ('STONE', 'da_nguyen_khai', 'Đá nguyên khai'), 'xobo': ('STONE', 'da_xo_bo', 'Đá xô bồ'),
  'dam': ('STONE', 'da_dam', 'Đá dăm'), 'mat': ('STONE', 'da_mat', 'Đá mạt'),
  'base': ('STONE', 'da_base', 'Đá base'), 'baseA': ('STONE', 'da_base_a', 'Đá base A'), 'baseB': ('STONE', 'da_base_b', 'Đá base B'),
  'bayA': ('STONE', 'da_bay_a', 'Đá bây A'), 'bayB': ('STONE', 'da_bay_b', 'Đá bây B'), 'bayBmay': ('STONE', 'da_bay_b_may', 'Đá bây B máy'),
@@ -102,9 +105,10 @@ def main():
     man = json.loads(NB_MAN.read_text(encoding='utf-8'))['docs']
     out, prev = [], {}
     docs, order = load(OUT / 'readings_north_ninhbinh.txt')
-    for key in sorted(order):
+    for key in sorted(order, key=lambda k: k.replace('-Q1', '-03z')):
         d = docs[key]; md = man['ninh_binh-hist-' + key]
-        period = key[:7]
+        quarterly = '-Q' in key
+        period = key.replace('-Q', 'Q') if quarterly else key[:7]
         for kind, code, page, vals, src in d['rows']:
             for it, v in vals:
                 grp, mtype, spec = ITEMS[it]
@@ -119,12 +123,13 @@ def main():
                 pk = (skey,)
                 notes = [geo_note]
                 if src: notes.append(f'Bảng in lại đúng các số như bản {src} (đã đối chiếu ảnh trang).')
+                if quarterly: notes.append('Sở XD Ninh Bình chỉ công bố theo quý cho quý I/2024 (không có bản tháng 1-3/2024).')
                 if prev.get(pk) == v: notes.append('Giá không đổi so với kỳ công bố trước, nhưng được in trong văn bản kỳ này.')
                 if d['note']: notes.append(d['note'])
                 prev[pk] = v
                 rid = f'north-nb-{key}-{code}-{it}'.lower()
                 out.append(dict(record_id=rid, series_key=skey, material_group=grp, material_type=mtype,
-                    product_specification=spec, metric='published_price', frequency='M', period=period, value=v,
+                    product_specification=spec, metric='published_price', frequency='Q' if quarterly else 'M', period=period, value=v,
                     original_value=f'{v:,}', unit='dong_per_m3', original_unit='đ/m3', province='Ninh Bình',
                     geography_version='pre_2025_07', mine_name=mine_full, supplier_name=sup, company_ticker='',
                     price_type='công bố giá VLXD của Sở XD', delivery_terms=delivery, vat_status='chưa VAT',
@@ -138,7 +143,7 @@ def main():
     with open(OUT / 'obs_north.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.DictWriter(f, COLS); w.writeheader(); w.writerows(out)
     docs_man = {}
-    for key in sorted(order):
+    for key in sorted(order, key=lambda k: k.replace('-Q1', '-03z')):
         md = man['ninh_binh-hist-' + key]
         docs_man['ninh_binh-' + key] = dict(url=md['url'], published_at=md.get('published_at', ''), sha256=md['sha256'], pages=md['pages'],
             bytes=md['bytes'], text_layer=md['text_layer'], status='đã đọc bảng đá tại mỏ + cát theo khu vực', note=docs[key]['note'])
