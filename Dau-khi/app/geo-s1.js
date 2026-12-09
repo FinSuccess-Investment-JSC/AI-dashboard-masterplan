@@ -258,8 +258,8 @@ G.register('s1', (root, ctx) => {
   const PRIO = ['hormuz', 'bab_el_mandeb', 'suez', 'malacca', 'cape_good_hope', 'bosporus', 'panama'];
   const VTYPES = [['n_tanker', 'Tàu tanker'], ['n_total', 'Tất cả loại tàu'], ['n_container', 'Container'], ['n_dry_bulk', 'Hàng rời khô'], ['n_general_cargo', 'Hàng tổng hợp'], ['n_roro', 'Ro-Ro']];
   const PERS = [['d', 'Ngày'], ['ma7', 'MA7'], ['ma30', 'MA30'], ['w', 'Tuần'], ['m', 'Tháng']];
-  const TANKER_NOTE = 'Tàu tanker = mọi tàu chở hàng lỏng theo phân loại PortWatch (không tách dầu thô, sản phẩm dầu, hóa chất, LPG/LNG).';
-  const L = {mIdx: 'idx', mIdxN: 7, tKey: 'hormuz', tType: 'n_tanker', tPer: 'ma7', vKey: 'hormuz', vMet: 'vol', vPer: 'ma7', rMode: 'abs', rType: 'n_tanker', rPer: 'ma7',
+  const TANKER_NOTE = 'Tàu tanker = mọi tàu chở hàng lỏng theo PortWatch (dầu thô, sản phẩm dầu, hóa chất, LPG/LNG).';
+  const L = {mIdx: 'idx', mIdxN: 7, tKey: 'hormuz', tType: 'n_total', tPer: 'ma7', vKey: 'hormuz', vMet: 'vol', vPer: 'ma7', rMode: 'abs', rType: 'n_tanker', rPer: 'ma7',
     dKey: 'hormuz', dMet: 'dev', dPer: 'ma7', dFrom: '', pKey: 'singapore', pMet: 'portcalls_tanker', pPer: 'ma7', vnKey: 'vn_dung_quat', vnMet: 'portcalls_tanker', vnPer: 'ma30'};
   const nameOf = k => (CH().points[k] || {}).vi || k;
   const shortName = k => nameOf(k).replace(/^(Eo biển|Eo|Kênh đào|Kênh) /, '').replace(/ \(.*\)/, '');
@@ -277,8 +277,8 @@ G.register('s1', (root, ctx) => {
   }
   const perLabel = per => per === 'w' ? 'bình quân/ngày theo tuần' : per === 'm' ? 'bình quân/ngày theo tháng' : per === 'd' ? 'theo ngày' : per.toUpperCase();
   const baseNote = () => { const m = state.baselineMode || 'avg', ex = (state.excludedYears || []).length ? ' (bỏ năm ' + state.excludedYears.join(', ') + ')' : '';
-    return 'Cơ sở: ' + ({avg: 'trung bình cùng ngày lịch ±3 ngày của các năm trước năm quan sát, từ 2019' + ex, median: 'trung vị cùng ngày lịch ±3 ngày của các năm trước năm quan sát, từ 2019' + ex,
-      prev: 'cùng ngày lịch ±3 ngày năm trước', trailing: 'trung bình 90 ngày liền trước'}[m] || m) + '; chỉ dùng dữ liệu trước ngày quan sát.'; };
+    return 'Cơ sở = ' + ({avg: 'trung bình cùng ngày lịch (±3 ngày) các năm trước, từ 2019' + ex, median: 'trung vị cùng ngày lịch (±3 ngày) các năm trước, từ 2019' + ex,
+      prev: 'cùng ngày lịch (±3 ngày) năm trước', trailing: 'trung bình 90 ngày liền trước'}[m] || m) + '.'; };
   const noteEl = (card, html) => { const p = ui.el('p', 'chart-caveat gf-mnote', html); card.el.insertBefore(p, card.foot); return p; };
   function fieldCalc(key, field) {   // {dates, A, B} cho một trường bất kỳ của eo (n_*, capacity_*), baseline theo bộ lọc chung
     const ck = ['f', key, field, state.baselineMode, (state.excludedYears || []).join(','), meta().asof].join('|'); if (calcCache.has(ck)) return calcCache.get(ck);
@@ -315,18 +315,24 @@ G.register('s1', (root, ctx) => {
   function transitCard() {
     const ks = sortedKeys(); if (!ks.includes(L.tKey)) L.tKey = ks[0];
     const types = VTYPES.filter(([f]) => hasField(L.tKey, f)); if (!types.some(t => t[0] === L.tType)) L.tType = types[0][0];
-    const tName = (VTYPES.find(t => t[0] === L.tType) || [])[1], c = fieldCalc(L.tKey, L.tType);
-    const card = ui.card('Lượt tàu qua eo biển', `${nameOf(L.tKey)} · ${tName.toLowerCase()} · lượt/ngày (${perLabel(L.tPer)}) · nét đứt = cơ sở`, portSrc(c.dates[lastIdx(c.A)]), {span: 12});
+    const tName = (VTYPES.find(t => t[0] === L.tType) || [])[1], c = fieldCalc(L.tKey, L.tType), p = CH().points[L.tKey];
+    // 09/12/2026 (người dùng): cột chồng theo loại tàu khi chọn "Tất cả loại tàu" (đỉnh cột = tổng, đường đen = tổng), một loại thì cột đơn; nét đứt = cơ sở.
+    const X = L.tType === 'n_total' ? xData(p) : null, stack = !!(X && X.comps.length);
+    const card = ui.card('Lượt tàu qua eo biển', `${nameOf(L.tKey)} · ${tName.toLowerCase()} · lượt/ngày (${perLabel(L.tPer)}) · ${stack ? 'cột chồng theo loại tàu' : 'cột'} · nét đứt = cơ sở`, portSrc(c.dates[lastIdx(c.A)]), {span: 12});
     card.el.id = 'geo-transit'; HOST.append(card.el);
     ctlRow(card, selC('Eo biển', ks.map(k => [k, nameOf(k)]), L.tKey, v => { L.tKey = v; render(); }),
       selC('Loại tàu', types, L.tType, v => { L.tType = v; render(); }),
       segC(PERS, L.tPer, v => { L.tPer = v; render(); }, 'Kỳ'));
-    const d = disp(c.dates, [c.A, c.B], L.tPer), fm = v => num(v, L.tPer === 'd' ? 0 : 1);
-    live.push(charts.line(card.body, {id: 'geo-s1-transit', labels: d.labels, freq: d.freq, height: 320, group: 'geo-s1-transit', format: fm, yTitle: 'lượt/ngày',
-      series: [{key: 'act', label: 'Thực tế', data: d.vals[0], color: L.tType === 'n_tanker' ? colors.crude : '#2938A8', width: 2, format: v => fm(v) + ' lượt/ngày'},
-        {key: 'base', label: 'Cơ sở', data: d.vals[1], baseline: true, format: v => fm(v) + ' lượt/ngày'}]}));
-    noteEl(card, 'Transit call = một lần tàu đi qua ranh giới điểm nghẽn (tàu ở lại nhiều ngày tính một lần, cùng tàu qua lại trong 48 giờ không tính lại); PortWatch không có chiều đi/về. '
-      + (L.tType === 'n_tanker' ? TANKER_NOTE + ' ' : '') + baseNote() + (d.freq !== 'D' ? ' Kỳ cuối có thể chưa đủ ngày.' : ''));
+    const cols = stack ? [...X.comps.map(([k]) => p.f[k]), ...(X.hasOther ? [X.other] : []), c.A, c.B] : [c.A, c.B];
+    const d = disp(c.dates, cols, L.tPer), fm = v => num(v, L.tPer === 'd' ? 0 : 1), f = v => fm(v) + ' lượt/ngày', nb = cols.length - 2;
+    const tc = XT.find(t => t[0] === L.tType);
+    const bars = stack ? [...X.comps.map((t, i) => ({key: t[0], label: t[1], data: d.vals[i], type: 'bar', color: t[2], format: f})),
+        ...(X.hasOther ? [{key: 'other', label: 'Khác', data: d.vals[nb - 1], type: 'bar', color: '#B8BECC', format: f}] : []),
+        {key: 'act', label: 'Tổng', data: d.vals[nb], type: 'line', color: isDark() ? '#F3F4F8' : '#0B0B0F', width: 1.6, format: f}]
+      : [{key: 'act', label: 'Thực tế', data: d.vals[0], type: 'bar', color: tc ? tc[2] : '#2938A8', format: f}];
+    live.push(charts.stacked(card.body, {id: 'geo-s1-transit', labels: d.labels, freq: d.freq, height: 320, group: 'geo-s1-transit', format: fm, yTitle: 'lượt/ngày',
+      series: [...bars, {key: 'base', label: 'Cơ sở', data: d.vals[nb + 1], type: 'line', baseline: true, width: 1.6, format: f}]}));
+    noteEl(card, 'Lượt tàu = số lần tàu qua ranh giới eo theo AIS (không có chiều đi/về). ' + (L.tType === 'n_tanker' ? TANKER_NOTE + ' ' : '') + baseNote() + (d.freq !== 'D' ? ' Kỳ cuối có thể chưa đủ ngày.' : ''));
   }
 
   /* ---------- 7.4 Khối lượng hàng ước tính trên tàu tanker (PortWatch capacity_tanker) ---------- */

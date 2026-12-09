@@ -134,7 +134,7 @@
       bar.append(el('span', '', '·'));
       seg(bar, [[2015, 'Từ 2015'], [2019, 'Từ 2019'], [2023, 'Từ 2023']], from, y => { from = y; draw(); }, '#3a8f92');
     };
-    pgNote(c, 'Đơn giá = trị giá ÷ lượng của cả nhóm xăng dầu, phụ thuộc cơ cấu sản phẩm từng tháng; không phải giá vốn của doanh nghiệp. 2015–2018: lượng suy từ trị giá và giá bình quân (WiData).');
+    pgNote(c, 'Đơn giá = trị giá ÷ lượng cả nhóm xăng dầu, không phải giá vốn doanh nghiệp. 2015–2018: lượng suy từ trị giá (WiData).');
     if (window.Chart) draw();
     return c;
   }
@@ -175,8 +175,8 @@
       if (mode !== 'y') { bar.append(el('span', '', '·')); seg(bar, [[2019, 'Từ 2019'], [2023, 'Từ 2023']], from, y => { from = y; draw(); }, '#3a8f92'); }
     };
     const ro = rows('market').find(r => r.metric === 'refinery_output' && r.unit === 'triệu tấn'), roY = ro && R.filter(r => r.m.slice(0, 4) === ro.period && r.prod != null);
-    const roTxt = ro && roY.length === 12 ? ` Sản lượng NSO năm ${ro.period} (${nf(sum(roY.map(r => r.prod)) / 1000, 2)} triệu tấn) cao hơn số hai nhà máy lọc dầu Bộ Công Thương báo cáo (${nf(ro.value, 2)} triệu tấn, ${ro.flag || 'công bố'}), tức phạm vi rộng hơn: không dùng thay cho sản lượng BSR, NSRP.` : '';
-    pgNote(c, `Nguồn cung ròng = sản xuất + nhập khẩu − xuất khẩu, không phải tiêu thụ thực tế: chưa trừ thay đổi tồn kho (không có số công bố theo tháng). Sản xuất là dòng "Xăng, dầu" trong sản phẩm công nghiệp chủ yếu của NSO: tháng đã có biểu năm sau dùng mức cùng kỳ NSO tính lại (suy từ cột % so cùng kỳ), 12 tháng gần nhất dùng số sơ bộ, tháng mới nhất là ước tính; tháng mà hai số lệch quá 15% hoặc biểu chép lặp số tháng trước thì để trống. Nhập khẩu theo Hải quan. Xuất khẩu theo số sơ bộ biểu Hàng hóa xuất khẩu của NSO, chỉ dùng khi lượng nhập khẩu cùng biểu khớp số Hải quan (±3%). Tháng thiếu một vế thì không tính nguồn cung ròng.${roTxt}`);
+    const roTxt = ro && roY.length === 12 ? ` Sản lượng NSO ${ro.period} (${nf(sum(roY.map(r => r.prod)) / 1000, 2)} triệu tấn) rộng hơn số hai nhà máy lọc dầu (${nf(ro.value, 2)} triệu tấn).` : '';
+    pgNote(c, `Nguồn cung ròng = sản xuất + nhập khẩu − xuất khẩu, chưa trừ tồn kho. Sản xuất theo NSO (tháng mới nhất là ước tính), nhập khẩu theo Hải quan; thiếu một vế thì để trống.${roTxt}`);
     if (window.Chart) draw(); return c;
   }
 
@@ -196,7 +196,7 @@
       bar.innerHTML = ''; keys.forEach(k => bar.append(chip(DEM_SHORT[k] || D[k].name, !!on[k], () => { on[k] = on[k] ? 0 : 1; draw(); }, DEM_COL[k] || C.ink)));
       bar.append(el('span', '', '·')); seg(bar, [[2019, 'Từ 2019'], [2023, 'Từ 2023'], [2025, 'Từ 2025']], from, y => { from = y; draw(); }, '#3a8f92');
     };
-    pgNote(c, 'Vận tải đường bộ và IIP: % so cùng kỳ NSO công bố cho tháng báo cáo (số ước tính). Khách hàng không và doanh số ô tô: tính từ số tháng cùng nguồn; doanh số VAMA chỉ gồm doanh nghiệp báo cáo cho VAMA, thành phần thay đổi theo thời gian. Không dùng các chỉ báo này để suy ra lượng xăng dầu tiêu thụ.');
+    pgNote(c, '% so cùng kỳ theo NSO và VAMA (số ước tính); không dùng để suy ra lượng xăng dầu tiêu thụ.');
     if (window.Chart) draw(); return c;
   }
 
@@ -220,7 +220,7 @@
       bar.innerHTML = ''; seg(bar, [['gm', 'Biên gộp quý'], ['ttm', 'Biên gộp 12 tháng'], ['gp', 'Lợi nhuận gộp']], mode, k => { mode = k; draw(); }, C.plx);
       bar.append(el('span', '', '·')); seg(bar, [[2018, 'Từ 2018'], [2022, 'Từ 2022']], from, y => { from = y; draw(); }, '#3a8f92');
     };
-    pgNote(c, 'Biên gộp hợp nhất chịu ảnh hưởng của lãi/lỗ tồn kho khi giá dầu biến động và của các mảng khác (hóa dầu, vận tải, bảo hiểm với Petrolimex). Không chia lợi nhuận gộp cho sản lượng thành "lãi gộp/lít" vì doanh thu, giá vốn hợp nhất và sản lượng công bố không cùng phạm vi kinh doanh xăng dầu.');
+    pgNote(c, 'Biên gộp hợp nhất gồm lãi/lỗ tồn kho và các mảng ngoài xăng dầu; không quy ra lãi gộp/lít.');
     if (window.Chart) draw(); return c;
   }
   function bogBalanceCard() {
@@ -228,7 +228,7 @@
     const L = b.periods.map(p => `Q${p.slice(5)}/${p.slice(2, 4)}`), k = b.periods.length - 1;
     const c = card('fuel-bogbal', 'Số dư Quỹ bình ổn giá tại Petrolimex và PVOIL', `tỷ đồng, cuối quý · ${L[k]}: Petrolimex ${nf(b.PLX[k])}, PVOIL ${nf(b.OIL[k])}; số âm là quỹ đã chi vượt phần trích lập`, 'WiData · BCTC hợp nhất, khoản mục Quỹ bình ổn giá', 300);
     if (window.Chart) new Chart(c.querySelector('canvas'), {type: 'bar', data: {labels: L, datasets: [['PLX', 'Petrolimex', C.plx], ['OIL', 'PVOIL', C.oil]].map(([t, n, col]) => ({label: n, data: b[t], backgroundColor: col, borderWidth: 0}))}, options: opts({d: 0, u: 'tỷ đồng', t: 'tỷ đồng', ticks: 12})});
-    pgNote(c, 'Số dư cuối kỳ trên bảng cân đối của từng doanh nghiệp, không phải số dư Quỹ toàn quốc, và không tách trích lập, chi sử dụng trong kỳ (nguồn chỉ có số dư). Mức trích lập, chi theo kỳ điều hành gần nhất xem thẻ trích lập Quỹ bình ổn giá.');
+    pgNote(c, 'Số dư cuối kỳ trên bảng cân đối từng doanh nghiệp, không phải số dư Quỹ toàn quốc.');
     return c;
   }
 
@@ -259,7 +259,7 @@
       }
       bar.innerHTML = ''; seg(bar, [['y25', 'Năm 2025 chi tiết'], ['hist', 'Các kỳ']], mode, k => { mode = k; draw(); }, C.ink); csvBtn(bar, 'fuel_market', 'market');
     };
-    pgNote(c, 'Phân biệt: tiêu thụ nội địa (số Bộ báo cáo, phần lớn là ước thực hiện), tổng nguồn thương nhân đầu mối đã cung ứng, và tổng nguồn theo phương pháp vật chất. Bộ dữ liệu chưa có tổng nguồn tối thiểu được phân giao (kế hoạch) theo năm; tiêu thụ biểu kiến chưa tính được vì không có tồn kho đầu, cuối kỳ cùng phạm vi.');
+    pgNote(c, 'Ba chỉ tiêu khác phạm vi (tiêu thụ nội địa là ước thực hiện), không cộng với nhau; chưa có số kế hoạch phân giao và tồn kho.');
     if (window.Chart) draw(); return c;
   }
 
@@ -331,7 +331,7 @@
       bar.innerHTML = ''; seg(bar, [['lvl', 'Số cửa hàng'], ['net', 'Tăng ròng']], mode, k => { mode = k; draw(); }, C.oil); csvBtn(bar, 'fuel_stores', 'stores');
     };
     const plx = rows('stores').filter(r => r.entity === 'PLX'), pn = plx.filter(r => r.metric === 'stores_new').map(r => `${r.period}: ${nf(r.value)}`).join(', '), pt = plx.find(r => r.metric === 'stores_network');
-    pgNote(c, `Petrolimex chưa công bố chuỗi số cửa hàng theo năm cùng phạm vi: ${pt ? `mạng lưới toàn quốc ${pt.period} "hơn ${nf(pt.value)}" cửa hàng (cận dưới, chưa tách sở hữu/nhượng quyền)` : ''}${pn ? `; cửa hàng đầu tư mới đưa vào hoạt động ${pn}` : ''}. Năng suất bán lẻ/cửa hàng chưa tính: chưa có sản lượng bán lẻ cùng phạm vi với số cửa hàng trực thuộc.`);
+    pgNote(c, `Petrolimex chưa công bố chuỗi số cửa hàng cùng phạm vi${pt ? ` (${pt.period}: hơn ${nf(pt.value)} cửa hàng toàn quốc)` : ''}${pn ? `; cửa hàng mới ${pn}` : ''}.`);
     if (window.Chart) draw(); return c;
   }
   function netCard() {
@@ -405,6 +405,8 @@
 
   function mount(host) {
     if (!host || !F() || host.querySelector('#fuel-imp-card')) return;
+    // 09/12/2026: ghi chú ngắn một hai dòng; khung chart giãn theo chiều cao thẻ để hai thẻ cùng hàng khớp đáy
+    if (!document.getElementById('fuel-style')) document.head.append(Object.assign(el('style'), {id: 'fuel-style', textContent: 'html.fs-compact .card[id^="fuel-"]>.ct-canvas{flex:1 1 auto;min-height:260px}'}));
     const wrap = el('div', 'fuel-cards'); wrap.style.display = 'none'; host.append(wrap);
     [supplyCard(), importPriceCard(), importCard(), priceCard(), balCard(), demandCard(), volCard(), mixCard(), storeCard(), netCard(), worldCard(), retailCard(), marginCard(), bogBalanceCard(), bogCard()].forEach(x => x && wrap.append(x));
   }

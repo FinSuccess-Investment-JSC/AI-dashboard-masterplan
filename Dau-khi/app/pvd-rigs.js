@@ -444,6 +444,7 @@ function mount(host) {
   if (!host || $('#pvd-gantt')) return;
   style();
   const g = mkCard('pvd-gantt', 'Lịch hợp đồng giàn khoan PVD', true), c = mkCard('pvd-cover', 'Tỷ lệ công suất đã có hợp đồng', true);
+  g.classList.add('cl-wide-src');  // 09/12/2026: Gantt trải cả hàng (compact-layout không ghép câu hỏi 2.3 với câu bên cạnh thành nửa hàng)
   host.append(g, c);
   gantt(g);
   if (!window.Chart) return;
