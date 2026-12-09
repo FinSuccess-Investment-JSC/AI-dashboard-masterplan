@@ -35,3 +35,6 @@ Resume: read `NIGHT_WORKER_RULES.md`, then `python scripts/platform/task_queue.p
 - After MR !166 merges: rebase this branch on main, rerun dq_engine.py, close verdicts that are now fixed.
 - 2026-12-09 07:10: MR !166 merged into main (0f88553a, user request), synced to GitHub and live (release 20261208T234612Z-p1-data).
   Platform branch merged main (6e8e091). DQ after merge: P0 4 / P1 3,936 — almost all from new VLXD files on main, queued as P1-dq-new-vlxd-files.
+- 2026-12-09 07:40: new VLXD files triaged (P1-dq-new-vlxd-files done); post-MR !166 verdicts (after-mr166.json).
+  DQ now P0 0 / P1 122, all CONFIRMED with next_action: agri CAP Q3 (46), KCN balances Q2–Q3 (20), steel rebar monitor (20),
+  fuel annual 2025 (12), HRC premium (8), NTL Q3 (8, source decision), HCMC USD-basis remnants (4), Cát Lái 2025, vn_power_daily solar.

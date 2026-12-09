@@ -1,0 +1,75 @@
+{
+ "verdicts": [
+  {
+   "match": {
+    "file": "data/realestate-market/hcm_series.json",
+    "series_prefix": "data/realestate-market/hcm_series.json#$[city=HCMC|price_unit=USD/m2"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Older CBRE USD/m2 (NFA) basis discontinued; the current VND/m² series (same file) is filled to Q3/2026 (MR !166). Definition changed at source — keep as separate historical series.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber/ops.json",
+    "series_prefix": "data/rubber/ops.json#$.companies"
+   },
+   "verdict": "EXPECTED",
+   "reason": "2025 rows exist for DRI and GVR (MR !166 triage); remaining null fields (KTCB/tapping area, liquidation, GVR yield) are not published in BCTN 2025 / company notes — verified by agent reading GVR BCTN 2025 text and DRI notes.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/rubber-data.json",
+    "series_prefix": "data/rubber-data.json#$.ops.companies"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Built from data/rubber/ops.json; same reason: fields not published in 2025 reports.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/port-public-data.json",
+    "series_prefix": "data/port-public-data.json#$.blocks.fbx"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Freightos FBX public page shows only the latest value, no archive: missed capture days cannot be backfilled; gap is permanent and must stay null (chart should show the break).",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/shipping-public-data.json",
+    "series_prefix": "data/shipping-public-data.json#$.blocks.fbx"
+   },
+   "verdict": "EXPECTED",
+   "reason": "Same FBX source as port block: no public archive, gap permanent.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/hydro-monitor.js",
+    "series_prefix": "data/hydro-monitor.js#$HYDRO_MONITOR"
+   },
+   "verdict": "EXPECTED",
+   "reason": "DRL (Thủy điện Đắk Rơ Sa) monthly disclosures on pc3hp.com.vn listed only to 08/2026 (checked 2026-12-09, Sep/Oct URLs 403/not posted): company has not published yet.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  },
+  {
+   "match": {
+    "file": "data/kcn/segments.json",
+    "series_prefix": "data/kcn/segments.json#$.balances"
+   },
+   "verdict": "CONFIRMED",
+   "reason": "MR !166 added Q2 rev_cost only; balance-sheet notes (người mua trả trước, doanh thu chưa thực hiện…) for KBC Q2–Q3, NTC Q3 still missing.",
+   "next_action": "Read KBC 6M/9M and NTC 9M/2026 BCTC notes (same PDFs as rev_cost rows) and append balances in data/raw/kcn/bctc-notes-2023Q4-2026Q3.csv, then build_kcn_segments.py.",
+   "by": "night-worker",
+   "at": "2026-12-09"
+  }
+ ]
+}
