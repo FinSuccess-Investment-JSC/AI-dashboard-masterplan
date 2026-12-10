@@ -28,9 +28,10 @@ with sync_playwright() as p:
         for t in (UNIVERSE if w == 1440 else UNIVERSE[:3]):
             errs.clear()
             pg.click(f'[data-kx-tk="{t}"]'); pg.wait_for_timeout(300)
-            h = pg.evaluate('document.documentElement.scrollHeight')
-            for y in range(0, h + 900, 500):
-                pg.evaluate(f'window.scrollTo(0,{y})'); pg.wait_for_timeout(120)
+            for _ in range(2):  # trang dài thêm khi chart vẽ lười: cuộn hai lượt, đọc lại chiều cao mỗi bước
+                y = 0
+                while y <= pg.evaluate('document.documentElement.scrollHeight') + 900:
+                    pg.evaluate(f'window.scrollTo(0,{y})'); pg.wait_for_timeout(120); y += 500
             pg.wait_for_timeout(500)
             info = pg.evaluate(r"""() => { const r = document.querySelector('#mt2-pp-landbank'), sp = r.querySelector('.kx-split');
               return {sel: r.querySelector('[data-kx-tk][aria-selected=true]')?.dataset.kxTk, kpis: r.querySelectorAll('.kx-kpi').length, table: !!r.querySelector('.kx-proj'),
