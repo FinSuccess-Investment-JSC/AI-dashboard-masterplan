@@ -632,10 +632,15 @@
    "handover_expected_year": null,
    "as_of": null,
    "source_ids": [
-    "NLG_PROJ"
+    "NLG_PROJ",
+    "vndirect-nlg-gdv-20260406"
    ],
    "display_group": "housing",
-   "note": "Không gộp với Nam Long Đại Phước."
+   "note": "Không gộp với Nam Long Đại Phước.",
+   "gdv_bn": 71884,
+   "gdv_data_type": "estimate",
+   "gdv_source_id": "vndirect-nlg-gdv-20260406",
+   "gdv_as_of": "2026-04-06"
   },
   {
    "project_id": "nlg-mizuki",
@@ -669,10 +674,15 @@
    "handover_expected_year": null,
    "as_of": null,
    "source_ids": [
-    "NLG_PROJ"
+    "NLG_PROJ",
+    "vndirect-nlg-gdv-20260406"
    ],
    "display_group": "housing",
-   "note": "Trellia Cove và Flora Mizuki thuộc dự án mẹ theo danh mục."
+   "note": "Trellia Cove và Flora Mizuki thuộc dự án mẹ theo danh mục.",
+   "gdv_bn": 15081,
+   "gdv_data_type": "estimate",
+   "gdv_source_id": "vndirect-nlg-gdv-20260406",
+   "gdv_as_of": "2026-04-06"
   },
   {
    "project_id": "nlg-akari",
@@ -706,10 +716,15 @@
    "handover_expected_year": null,
    "as_of": null,
    "source_ids": [
-    "NLG_PROJ"
+    "NLG_PROJ",
+    "vndirect-nlg-gdv-20260406"
    ],
    "display_group": "housing",
-   "note": "Tách giai đoạn khi có nguồn riêng về bàn giao và số căn."
+   "note": "Tách giai đoạn khi có nguồn riêng về bàn giao và số căn.",
+   "gdv_bn": 16184,
+   "gdv_data_type": "estimate",
+   "gdv_source_id": "vndirect-nlg-gdv-20260406",
+   "gdv_as_of": "2026-04-06"
   },
   {
    "project_id": "nlg-can-tho",
@@ -743,10 +758,15 @@
    "handover_expected_year": null,
    "as_of": null,
    "source_ids": [
-    "NLG_PROJ"
+    "NLG_PROJ",
+    "vndirect-nlg-gdv-20260406"
    ],
    "display_group": "housing",
-   "note": "GĐ2, GĐ3 và EHomeS Cần Thơ hiển thị dưới dự án mẹ."
+   "note": "GĐ2, GĐ3 và EHomeS Cần Thơ hiển thị dưới dự án mẹ.",
+   "gdv_bn": 4151,
+   "gdv_data_type": "estimate",
+   "gdv_source_id": "vndirect-nlg-gdv-20260406",
+   "gdv_as_of": "2026-04-06"
   },
   {
    "project_id": "nlg-dai-phuoc",
@@ -780,10 +800,15 @@
    "handover_expected_year": null,
    "as_of": null,
    "source_ids": [
-    "NLG_PROJ"
+    "NLG_PROJ",
+    "vndirect-nlg-gdv-20260406"
    ],
    "display_group": "housing",
-   "note": "Giữ quan hệ với khu vực Đại Phước để đối chiếu DIG. Không cộng trùng phần đất đã chuyển giao."
+   "note": "Giữ quan hệ với khu vực Đại Phước để đối chiếu DIG. Không cộng trùng phần đất đã chuyển giao.",
+   "gdv_bn": 13775,
+   "gdv_data_type": "estimate",
+   "gdv_source_id": "vndirect-nlg-gdv-20260406",
+   "gdv_as_of": "2026-04-06"
   },
   {
    "project_id": "nlg-trellia",
@@ -854,10 +879,15 @@
    "handover_expected_year": null,
    "as_of": null,
    "source_ids": [
-    "NLG_PROJ"
+    "NLG_PROJ",
+    "vndirect-nlg-gdv-20260406"
    ],
    "display_group": "housing",
-   "note": "Phân khu NOXH, lọc được theo phân khúc."
+   "note": "Phân khu NOXH, lọc được theo phân khúc.",
+   "gdv_bn": 1389,
+   "gdv_data_type": "estimate",
+   "gdv_source_id": "vndirect-nlg-gdv-20260406",
+   "gdv_as_of": "2026-04-06"
   },
   {
    "project_id": "nlg-an-zen",
@@ -1255,7 +1285,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 13173,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": 10.8449,
@@ -1265,10 +1295,11 @@
    "coord_note": "Chưa xác minh toàn dự án: place=square, quảng trường bên trong Aqua City; chỉ xác nhận vị trí khu, không phải ranh dự án. Tọa độ là tâm khung bao đối tượng OSM này.",
    "location_precision": "osm_component",
    "handover_expected_year": null,
-   "as_of": "2025-12",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_IR",
-    "NVL_Q3"
+    "NVL_Q3",
+    "NVL_NOV"
    ],
    "display_group": "housing",
    "note": "Dùng project cluster, không cộng tổng cụm với phân khu. Xem cập nhật quý III/2026 trước khi gắn mốc mới."
@@ -1293,7 +1324,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 18597,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": 10.83025,
@@ -1303,9 +1334,10 @@
    "coord_note": "Chưa xác minh toàn dự án: sân golf nằm trong NovaWorld Phan Thiết; chỉ là hợp phần, chưa phải ranh toàn dự án. Tọa độ là tâm khung bao đối tượng OSM này.",
    "location_precision": "osm_component",
    "handover_expected_year": null,
-   "as_of": "2025-12",
+   "as_of": "2026-09-30",
    "source_ids": [
-    "NVL_IR"
+    "NVL_IR",
+    "NVL_NOV"
    ],
    "display_group": "hospitality_mixed",
    "note": "IR ghi 1486 sản phẩm bàn giao lũy kế cuối 2025. Riêng lớp nghỉ dưỡng, không tính vào bộ đếm nhà ở thương mại."
@@ -1330,7 +1362,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 4215,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": 10.53505,
@@ -1340,9 +1372,10 @@
    "coord_note": "Chưa xác minh toàn dự án: resort ~115 ha nằm trong NovaWorld Hồ Tràm; chỉ là hợp phần, chưa phải ranh toàn dự án. Tọa độ là tâm khung bao đối tượng OSM này.",
    "location_precision": "osm_component",
    "handover_expected_year": null,
-   "as_of": "2025-12",
+   "as_of": "2026-09-30",
    "source_ids": [
-    "NVL_IR"
+    "NVL_IR",
+    "NVL_NOV"
    ],
    "display_group": "hospitality_mixed",
    "note": "Tropicana, Wonderland, Habana, Morito là phạm vi con theo IR. Không cộng chồng với cụm."
@@ -1367,7 +1400,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 1946,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -1377,9 +1410,10 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2025-12",
+   "as_of": "2026-09-30",
    "source_ids": [
-    "NVL_IR"
+    "NVL_IR",
+    "NVL_NOV"
    ],
    "display_group": "hospitality_mixed",
    "note": "303 sản phẩm bàn giao lũy kế cuối 2025 theo IR."
@@ -1404,7 +1438,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 271,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -1414,9 +1448,10 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2025-12",
+   "as_of": "2026-09-30",
    "source_ids": [
-    "NVL_IR"
+    "NVL_IR",
+    "NVL_NOV"
    ],
    "display_group": "hospitality_mixed",
    "note": "164 sản phẩm bàn giao lũy kế cuối 2025 theo IR. Không trùng Vũng Tàu Wonderland của HDC."
@@ -1628,7 +1663,7 @@
    "land_ha": 43.1,
    "area_scope": "Quy mô xấp xỉ theo BCTN",
    "area_source_id": "PDR_AR",
-   "units_total": null,
+   "units_total": 1422,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -1641,7 +1676,8 @@
    "as_of": "2025-12",
    "source_ids": [
     "PDR_AR",
-    "PDR_Q3"
+    "PDR_Q3",
+    "pdr-quy-nhon-iconic-project"
    ],
    "display_group": "housing",
    "note": "Một tên thương mại và một tên hồ sơ, dùng chung khóa."
@@ -3642,7 +3678,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 1378,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": 10.7637,
@@ -3652,7 +3688,7 @@
    "coord_note": "Tâm khung bao đa giác OSM; landuse=construction, ~1,4 ha",
    "location_precision": "osm_polygon",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV",
     "NVL_AGM"
@@ -3680,7 +3716,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 1206,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -3690,7 +3726,7 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV",
     "NVL_AGM"
@@ -3718,7 +3754,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 3222,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": 10.72265,
@@ -3728,7 +3764,7 @@
    "coord_note": "Tâm khung bao đa giác OSM; landuse=residential, ~2,8 ha; chỉ là Khu G của dự án",
    "location_precision": "osm_polygon",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV",
     "NVL_AGM"
@@ -3793,7 +3829,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 2586,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -3803,7 +3839,7 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV",
     "NVL_AGM"
@@ -3831,7 +3867,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 1807,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -3841,7 +3877,7 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV",
     "NVL_AGM"
@@ -3869,7 +3905,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 761,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -3879,7 +3915,7 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV"
    ],
@@ -3906,7 +3942,7 @@
    "land_ha": null,
    "area_scope": null,
    "area_source_id": null,
-   "units_total": null,
+   "units_total": 5931,
    "nsa_m2": null,
    "gfa_m2": null,
    "lat": null,
@@ -3916,7 +3952,7 @@
    "coord_note": "Bản đồ chỉ xác nhận cấp tỉnh (location_precision=province_only), chưa xác minh vị trí chính xác",
    "location_precision": "province_only",
    "handover_expected_year": null,
-   "as_of": "2026-11-06",
+   "as_of": "2026-09-30",
    "source_ids": [
     "NVL_NOV"
    ],

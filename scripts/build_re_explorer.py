@@ -14,6 +14,9 @@ Bảng thiếu/rỗng được chấp nhận (do agent khác sở hữu). Có l�
 import argparse, datetime as dt, json, math, re, sys, unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import re_explorer_overlay as overlay  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 DIR = ROOT / 'data/realestate/explorer'
 OUT = ROOT / 'data/re-explorer.js'
@@ -24,7 +27,7 @@ LISTING = ROOT / 'data/realestate/map/listing.json'
 TABLES = ['companies', 'projects', 'project_ownership', 'project_inventory_snapshots', 'project_legal_milestones',
           'project_sales_metrics', 'company_financials', 'company_segment_financials', 'company_debt_schedule',
           'company_market_metrics', 'data_sources', 'company_custom_metrics']
-AUTO_TABLES = {'company_financials', 'company_market_metrics'}  # sinh tự động, không gộp từ staging
+AUTO_TABLES = {'company_financials', 'company_market_metrics'}  # sinh tự động: staging chỉ nạp cột nhập tay qua overlay (scripts/re_explorer_overlay.py)
 KEYS = {
     'companies': ('ticker',), 'projects': ('project_id',), 'project_ownership': ('project_id', 'ticker', 'entity'),
     'project_inventory_snapshots': ('project_id', 'period', 'source_id', 'definition'),
@@ -317,26 +320,71 @@ def seed(force=False):
 
 
 # ---------- gộp staging ----------
-def merge_staging(d=None):
+def _merge_row(t, old, new):
+    """Gộp một dòng staging vào dòng cũ cùng khóa: trường mới khác rỗng ghi đè; projects.source_ids hợp (union) chứ không ghi đè."""
+    if old is None:
+        return new
+    m = {**old, **{x: y for x, y in new.items() if y not in (None, '', [])}}
+    if t == 'projects':
+        ids = list(old.get('source_ids') or [])
+        ids += [i for i in (new.get('source_ids') or []) if i not in ids]
+        if ids:
+            m['source_ids'] = ids
+    return m
+
+
+def _dedupe_debt(rows, new_rows):
+    """Dòng trái phiếu mới có mã thay dòng tổng hợp cũ (code null) trùng ticker, loại công cụ, tháng đáo hạn, dư nợ (sai số 0,5%) và tiền tệ."""
+    drop = set()
+    for n in new_rows:
+        if not n.get('code') or n.get('outstanding_bn') is None:
+            continue
+        for i, r in enumerate(rows):
+            if r is n or r.get('code') or r.get('ticker') != n.get('ticker') or r.get('instrument') != n.get('instrument'):
+                continue
+            if str(r.get('maturity_date'))[:7] != str(n.get('maturity_date'))[:7] or (r.get('currency') or 'VND') != (n.get('currency') or 'VND'):
+                continue
+            a, b = r.get('outstanding_bn'), n['outstanding_bn']
+            if a is not None and abs(a - b) <= 0.005 * abs(b):
+                drop.add(i)
+    return [r for i, r in enumerate(rows) if i not in drop], len(drop)
+
+
+def merge_staging(d=None, tables=None, only=None):
     d = d or DIR
-    files = sorted((d / 'staging').glob('*.json'))
+    files = sorted(f for f in (d / 'staging').glob('*.json') if not only or f.name in only)
     if not files:
         print('Không có file staging.')
         return
     for t in TABLES:
-        if t in AUTO_TABLES:
+        if tables and t not in tables:
+            continue
+        if t in AUTO_TABLES:  # nạp qua overlay (re_explorer_overlay), không ghi đè bảng sinh tự động
+            staged = []
+            for f in files:
+                j = json.loads(f.read_text(encoding='utf-8'))
+                staged += j.get(t) or []
+            if staged:
+                ok, skipped = overlay.merge_staged(t, staged, d)
+                n = overlay.apply_to_file(t, d)
+                print(f'{t}: overlay nạp {ok}, bỏ qua {len(skipped)} {skipped if skipped else ""}; bảng {n} dòng')
             continue
         cur = {tuple(str(r.get(k)) for k in KEYS[t]): r for r in load(t, d)}
+        newr = []
         for f in files:
             j = json.loads(f.read_text(encoding='utf-8'))
             src = j.get(t) or (j.get('rows') if j.get('table') == t else None) or []
             for r in src:
                 k = tuple(str(r.get(x)) for x in KEYS[t])
-                old = cur.get(k)
-                cur[k] = r if old is None else {**old, **{x: y for x, y in r.items() if y not in (None, '', [])}}
+                cur[k] = _merge_row(t, cur.get(k), r)
+                newr.append(cur[k])
+        rows = list(cur.values())
+        if t == 'company_debt_schedule':
+            rows, n_drop = _dedupe_debt(rows, newr)
+            print(f'{t}: loại {n_drop} dòng tổng hợp cũ trùng dòng có mã')
         if cur or (d / f'{t}.json').exists():
-            save(t, list(cur.values()), d)
-        print(f'{t}: {len(cur)} dòng')
+            save(t, rows, d)
+        print(f'{t}: {len(rows)} dòng')
 
 
 # ---------- QA + build ----------
@@ -599,7 +647,7 @@ def build(check_only=False, d=None, out=None, qa_out=None):
         chk_period(r, 'company_financials')
         need_src(r, 'company_financials', required=False)
         chk_nums(r, FIN_NUM, 'company_financials', signed=FIN_SIGNED)
-        if fin(r.get('revenue_bn')) and r['revenue_bn'] < 0:
+        if fin(r.get('revenue_bn')) and r['revenue_bn'] < 0 and 'revenue_bn' not in (r.get('manual_cols') or []):  # đã đối chiếu BCTC gốc qua overlay thì không cảnh báo
             warn('W_NEG_REV', 'doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn', row=ident(r))
     for r in T['company_segment_financials']:
         if r.get('segment') not in SEG_NAMES:
@@ -687,13 +735,15 @@ if __name__ == '__main__':
     ap.add_argument('--seed', action='store_true')
     ap.add_argument('--derive-custom', action='store_true', help='dựng company_custom_metrics từ các bảng đã có')
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--only', help='chỉ gộp các file staging này (tên file, phân tách bằng dấu phẩy)')
+    ap.add_argument('--tables', help='chỉ gộp các bảng này (phân tách bằng dấu phẩy) khi --merge-staging')
     a = ap.parse_args()
     if a.seed:
         rc = seed(a.force)
         if rc:
             sys.exit(rc)
     if a.merge_staging:
-        merge_staging()
+        merge_staging(tables=set(a.tables.split(',')) if a.tables else None, only=set(a.only.split(',')) if a.only else None)
     if a.derive_custom:
         derive_custom_metrics()
     sys.exit(build(a.check))

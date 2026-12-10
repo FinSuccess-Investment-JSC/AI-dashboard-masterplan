@@ -290,5 +290,106 @@ class GdvAndCustomMetrics(unittest.TestCase):
             shutil.rmtree(tmp, ignore_errors=True)
 
 
+class OverlayAndMerge(unittest.TestCase):
+    """Cột nhập tay của bảng sinh tự động (overlay), gộp source_ids, thay dòng nợ trùng."""
+
+    def _dir(self):
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        (tmp / 'staging').mkdir()
+        return tmp
+
+    def test_overlay_survives_regeneration(self):
+        import re_explorer_overlay as O
+        d = self._dir()
+        staged = [{'ticker': 'VHM', 'period': '2026-Q3', 'basis': 'Q', 'source_id': 'x-src', 'published': '2026-10-30', 'note': 'TM 9: «1 / 2 / 3»',
+                   'inv_wip_bn': 1.5, 'inv_finished_bn': 2.5, 'inventory_bn': 4.0},
+                  {'ticker': 'VHM', 'period': '2026-Q3', 'basis': '9M', 'source_id': 'x-src', 'capitalized_interest_bn': 5744},
+                  {'ticker': 'NVL', 'period': '2026-Q3', 'basis': 'Q', 'source_id': 'x-src'}]
+        ok, skipped = O.merge_staged('company_financials', staged, d)
+        self.assertEqual((ok, len(skipped)), (2, 1))
+        # bảng do fetch dựng lại: cột thuyết minh null, kỳ dạng không gạch
+        regen = [{'ticker': 'VHM', 'period': '2026Q3', 'basis': 'Q', 'inventory_bn': 9.9, 'inv_wip_bn': None, 'inv_finished_bn': None, 'capitalized_interest_bn': None, 'source_id': 'VNDIRECT_FINFO_FS'}]
+        out = O.apply_overlay('company_financials', regen, d)
+        self.assertEqual(len(out), 2)
+        q = [r for r in out if r['basis'] == 'Q'][0]
+        self.assertEqual((q['inv_wip_bn'], q['inv_finished_bn'], q['inventory_bn']), (1.5, 2.5, 4.0))
+        self.assertEqual(q['source_id'], 'VNDIRECT_FINFO_FS')
+        self.assertEqual(q['manual_source_id'], 'x-src')
+        y = [r for r in out if r['basis'] == 'YTD'][0]
+        self.assertEqual(y['capitalized_interest_bn'], 5744)
+        # áp lần hai không nhân đôi dòng
+        self.assertEqual(len(O.apply_overlay('company_financials', out, d)), 2)
+
+    def test_fetch_script_applies_overlay(self):
+        import fetch_re_explorer_fin as F
+        self.assertTrue(hasattr(F, 'overlay'))
+        self.assertIn("overlay.apply_overlay('company_financials'", (ROOT / 'scripts/fetch_re_explorer_fin.py').read_text(encoding='utf-8'))
+        self.assertIn("overlay.apply_overlay('company_market_metrics'", (ROOT / 'scripts/fetch_re_explorer_fin.py').read_text(encoding='utf-8'))
+
+    def test_dividend_overlay_matches_by_ex_date(self):
+        import re_explorer_overlay as O
+        d = self._dir()
+        O.merge_staged('company_market_metrics', [{'ticker': 'DPG', 'as_of': '2026-06-11', 'cash_dps_vnd': 600, 'ex_date': '2026-06-11', 'source_id': 'vsdc-x', 'note': 'q'},
+                                                  {'ticker': 'NLG', 'as_of': '2026-12-17', 'cash_dps_vnd': 250, 'ex_date': '2026-12-17', 'source_id': 'vsdc-y'}], d)
+        rows = [{'ticker': 'DPG', 'period': '2026Q2', 'as_of': None, 'cash_dps_vnd': 600.0, 'ex_date': '2026-06-11', 'source_id': 'VNDIRECT_FINFO_EVENTS'},
+                {'ticker': 'DPG', 'period': '2026Q2', 'as_of': '2026-06-30', 'pe_ttm': 9.0, 'source_id': 'VALUATION_DAILY_RE'}]
+        out = O.apply_overlay('company_market_metrics', rows, d)
+        self.assertEqual(len(out), 3)
+        self.assertEqual(out[0]['source_id'], 'vsdc-x')
+        self.assertIsNone(out[1]['cash_dps_vnd'] if 'cash_dps_vnd' in out[1] else None)
+        self.assertIsNone(out[2]['as_of'])  # cổ tức tương lai: as_of null
+
+    def test_projects_source_ids_union(self):
+        d = self._dir()
+        B.save('projects', [{'project_id': 'p1', 'source_ids': ['A', 'B'], 'units_total': None}], d)
+        (d / 'staging' / 's.json').write_text(json.dumps({'projects': [{'project_id': 'p1', 'source_ids': ['B', 'C'], 'units_total': 10}]}), encoding='utf-8')
+        B.merge_staging(d)
+        r = B.load('projects', d)[0]
+        self.assertEqual(r['source_ids'], ['A', 'B', 'C'])
+        self.assertEqual(r['units_total'], 10)
+
+    def test_debt_code_row_replaces_aggregate_row(self):
+        d = self._dir()
+        agg = {'ticker': 'NVL', 'instrument': 'bond', 'code': None, 'maturity_date': '2028-07-31', 'outstanding_bn': 1300, 'period': '2026-Q3', 'source_id': 'a', 'currency': 'VND'}
+        usd = {**agg, 'outstanding_bn': None, 'currency': 'USD', 'maturity_date': '2028-07-31'}
+        other = {**agg, 'maturity_date': '2032-05-31', 'outstanding_bn': 3428}
+        B.save('company_debt_schedule', [agg, usd, other], d)
+        new = {'ticker': 'NVL', 'instrument': 'bond', 'code': 'NVLB2123012', 'maturity_date': '2028-07-20', 'outstanding_bn': 1300, 'restructured': True, 'period': '2026-Q3', 'source_id': 'b'}
+        (d / 'staging' / 's.json').write_text(json.dumps({'company_debt_schedule': [new]}), encoding='utf-8')
+        B.merge_staging(d)
+        rows = B.load('company_debt_schedule', d)
+        self.assertEqual(sorted((r['code'] or '', r['maturity_date']) for r in rows), [('', '2028-07-31'), ('', '2032-05-31'), ('NVLB2123012', '2028-07-20')])
+        self.assertEqual(len([r for r in rows if r.get('outstanding_bn') == 1300]), 1)  # không đếm đôi 1.300 tỷ
+
+    def test_tables_option_limits_merge(self):
+        d = self._dir()
+        B.save('projects', [{'project_id': 'p1', 'units_total': 1}], d)
+        (d / 'staging' / 's.json').write_text(json.dumps({'projects': [{'project_id': 'p1', 'units_total': 9}], 'data_sources': [{'source_id': 'z', 'url': 'https://x'}]}), encoding='utf-8')
+        B.merge_staging(d, tables={'data_sources'})
+        self.assertEqual(B.load('projects', d)[0]['units_total'], 1)
+        self.assertEqual(B.load('data_sources', d)[0]['source_id'], 'z')
+
+    def test_backfill_values_in_real_build(self):
+        T = load_js()['tables']
+        fin_ = {(r['ticker'], r['period'], r.get('basis')): r for r in T['company_financials']}
+        v = fin_[('VHM', '2026-Q3', 'Q')]
+        self.assertEqual((v['inv_wip_bn'], v['inv_finished_bn'], v['inventory_bn']), (211079.295, 5136.504, 247408.218))
+        n = fin_[('NVL', '2026-Q3', 'Q')]
+        self.assertAlmostEqual(n['debt_bank_bn'], 32888.923539487, 4)
+        self.assertAlmostEqual(n['debt_bond_bn'], 22068.536927755, 4)
+        self.assertEqual(fin_[('VHM', '2026-Q3', 'YTD')]['capitalized_interest_bn'], 5744)
+        self.assertAlmostEqual(fin_[('LDG', '2024-Q1', 'Q')]['revenue_bn'], -130.169215071, 6)
+        for r in T['company_financials']:
+            if r.get('manual_cols'):
+                self.assertTrue(r.get('manual_source_id'))
+        bonds = [r for r in T['company_debt_schedule'] if r.get('code') == 'NVLB2123012']
+        self.assertEqual(len(bonds), 1)
+        self.assertEqual((bonds[0]['maturity_date'], bonds[0]['outstanding_bn'], bonds[0]['restructured']), ('2028-07-20', 1300, True))
+        div = [r for r in T['company_market_metrics'] if r['ticker'] == 'VHM' and r.get('ex_date') == '2026-06-29']
+        self.assertEqual(len(div), 1)
+        self.assertEqual((div[0]['cash_dps_vnd'], div[0]['source_id']), (6000, 'vsdc-vhm-cash-2025'))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

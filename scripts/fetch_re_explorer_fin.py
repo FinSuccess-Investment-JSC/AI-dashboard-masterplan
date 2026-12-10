@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import fetch_power_financials as fpf  # noqa: E402
 from re_fin_items import ITEMS as BASE_ITEMS  # noqa: E402
+import re_explorer_overlay as overlay  # noqa: E402
 
 TICKERS = ['VHM', 'NVL', 'KDH', 'NLG', 'DXG', 'PDR', 'DIG', 'CEO', 'HDG', 'HDC', 'NTL', 'TCH', 'VPI', 'AGG', 'TAL', 'KOS',
            'NRC', 'SCR', 'LDG', 'DPG', 'NBB', 'SJS', 'IJC', 'KHG', 'HQC', 'QCG', 'HPX', 'NHA', 'TIG', 'CRE', 'DXS', 'VRE']
@@ -294,8 +295,9 @@ def main():
     q, an, errs = load_fs(a.offline, a.since)
     frows, fmiss = mk_fin(q, an)
     frows, fdefs = wide_fin(frows)
+    frows = overlay.apply_overlay('company_financials', frows, OUT)  # giữ cột nhập tay (thuyết minh) đã nạp từ staging
     mrows, mmiss, mstale = mk_market(a.offline)
-    mrows = wide_mk(mrows)
+    mrows = overlay.apply_overlay('company_market_metrics', wide_mk(mrows), OUT)  # cổ tức/P-RNAV nhập tay
     cap = dt.date.today().isoformat()
     srcs = [{'source_id': SRC_FS, 'title': 'VNDirect finfo financial_statements (BCTC hợp nhất theo quý)', 'publisher': 'VNDirect', 'doc_type': 'BCTC', 'url': BASE + 'financial_statements', 'accessed': cap},
             {'source_id': SRC_RT, 'title': 'VNDirect finfo ratios (P/E 51006, P/B 51012, vốn hóa 51003)', 'publisher': 'VNDirect', 'doc_type': 'IR', 'url': BASE + 'ratios', 'accessed': cap},

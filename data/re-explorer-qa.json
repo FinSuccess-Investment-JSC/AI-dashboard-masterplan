@@ -1,20 +1,20 @@
 {
- "built": "2026-12-10T06:06:45Z",
+ "built": "2026-12-10T06:58:46Z",
  "errors": 0,
- "warnings": 47,
+ "warnings": 35,
  "counts": {
   "companies": 38,
   "projects": 110,
   "project_ownership": 111,
-  "project_inventory_snapshots": 4,
-  "project_legal_milestones": 29,
-  "project_sales_metrics": 31,
-  "company_financials": 845,
-  "company_segment_financials": 57,
-  "company_debt_schedule": 26,
+  "project_inventory_snapshots": 17,
+  "project_legal_milestones": 35,
+  "project_sales_metrics": 142,
+  "company_financials": 846,
+  "company_segment_financials": 58,
+  "company_debt_schedule": 27,
   "company_market_metrics": 904,
-  "data_sources": 107,
-  "company_custom_metrics": 12
+  "data_sources": 152,
+  "company_custom_metrics": 24
  },
  "issues": [
   {
@@ -200,72 +200,6 @@
   },
   {
    "level": "warn",
-   "code": "W_QUOTE",
-   "msg": "số actual chưa có đoạn trích",
-   "row": {
-    "project_id": "nvl-aqua-city",
-    "ticker": "NVL",
-    "period": "2026-Q3",
-    "metric": "handover_units"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_QUOTE",
-   "msg": "số actual chưa có đoạn trích",
-   "row": {
-    "project_id": "nvl-aqua-city",
-    "ticker": "NVL",
-    "period": "2026-Q3",
-    "metric": "cash_collected_bn"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_QUOTE",
-   "msg": "số actual chưa có đoạn trích",
-   "row": {
-    "project_id": "nvl-ho-tram",
-    "ticker": "NVL",
-    "period": "2026-Q3",
-    "metric": "handover_units"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_QUOTE",
-   "msg": "số actual chưa có đoạn trích",
-   "row": {
-    "project_id": "nvl-ho-tram",
-    "ticker": "NVL",
-    "period": "2026-Q3",
-    "metric": "cash_collected_bn"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_QUOTE",
-   "msg": "số actual chưa có đoạn trích",
-   "row": {
-    "project_id": "nvl-phan-thiet",
-    "ticker": "NVL",
-    "period": "2026-Q3",
-    "metric": "handover_units"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_QUOTE",
-   "msg": "số actual chưa có đoạn trích",
-   "row": {
-    "project_id": "nvl-phan-thiet",
-    "ticker": "NVL",
-    "period": "2026-Q3",
-    "metric": "cash_collected_bn"
-   }
-  },
-  {
-   "level": "warn",
    "code": "W_NEG_REV",
    "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
    "row": {
@@ -288,15 +222,6 @@
    "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
    "row": {
     "ticker": "LDG",
-    "period": "2023-Q3"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_NEG_REV",
-   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
-   "row": {
-    "ticker": "LDG",
     "period": "2023-Q4"
    }
   },
@@ -306,25 +231,7 @@
    "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
    "row": {
     "ticker": "LDG",
-    "period": "2024-Q1"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_NEG_REV",
-   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
-   "row": {
-    "ticker": "LDG",
     "period": "2024-Q2"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_NEG_REV",
-   "msg": "doanh thu quý âm (thường do tách quý từ lũy kế hoặc điều chỉnh): kiểm lại nguồn",
-   "row": {
-    "ticker": "LDG",
-    "period": "2024-Q3"
    }
   },
   {
@@ -379,36 +286,6 @@
    "row": {
     "ticker": "HQC",
     "period": "2025-Q2"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_CM_QUOTE",
-   "msg": "số actual nên có page hoặc quote",
-   "row": {
-    "project_id": "nvl-aqua-city",
-    "ticker": "NVL",
-    "period": "2026-Q3"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_CM_QUOTE",
-   "msg": "số actual nên có page hoặc quote",
-   "row": {
-    "project_id": "nvl-ho-tram",
-    "ticker": "NVL",
-    "period": "2026-Q3"
-   }
-  },
-  {
-   "level": "warn",
-   "code": "W_CM_QUOTE",
-   "msg": "số actual nên có page hoặc quote",
-   "row": {
-    "project_id": "nvl-phan-thiet",
-    "ticker": "NVL",
-    "period": "2026-Q3"
    }
   }
  ]
