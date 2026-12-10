@@ -333,6 +333,7 @@ html[data-theme="dark"] #sector-cycle :is(.chart-title,.card>h3):not(#fs-x){colo
 .cy-root .pp-head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:2px 0 12px;flex-wrap:wrap}
 .cy-root .pp-head h2{display:block;margin:0;font:700 19px/1.3 Inter,system-ui,sans-serif}
 .cy-root .pp-head p{margin:4px 0 0;color:var(--ink2,#3b4256);font-size:13.5px}
+html[data-theme="dark"] .cy-root .pp-head h2{color:#e8ecf6;-webkit-text-fill-color:#e8ecf6;background-image:none}
 .cy-root .pp-k{font:600 12px Inter,sans-serif;color:var(--muted,#7a8399);letter-spacing:.04em}
 .cy-root .pp-asof{font-size:12px;color:var(--muted,#7a8399)}
 .cy-root .pp-panel{margin:0 0 22px;padding:14px 14px 10px;border:1px solid var(--line,#e3e7f0);border-radius:14px;background:color-mix(in srgb,var(--card,#fff) 92%,#2938A8 3%)}
