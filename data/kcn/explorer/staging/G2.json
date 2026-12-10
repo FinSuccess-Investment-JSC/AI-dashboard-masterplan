@@ -1172,8 +1172,8 @@
   {
    "project_id": "vsip-lam-dong",
    "ticker": "BCM",
-   "entity": "Liên doanh VSIP",
-   "relation": "jv",
+   "entity": "CTCP Đầu tư và Phát triển Công nghiệp Đông Sài Gòn",
+   "relation": "associate",
    "interest_pct": null,
    "consolidated": false,
    "period": "FY2025",

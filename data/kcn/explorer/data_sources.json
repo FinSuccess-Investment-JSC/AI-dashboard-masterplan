@@ -3088,6 +3088,249 @@
    "published": "2026-12-10",
    "doc_type": "khac",
    "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtm-tan-dan",
+   "title": "Báo cáo ĐTM KCN Tân Dân",
+   "publisher": "CTCP Tập đoàn Đầu tư và Phát triển Hưng Yên",
+   "url": "https://thamvan.mae.gov.vn/Uploads/02042026/MVBCTH%20DTM%20KCN%20TAN%20DAN.pdf",
+   "published": "2026-04-02",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-tan-dan",
+   "title": "Quyết định 16/QĐ-UBND, bản đính kèm hồ sơ ĐTM KCN Tân Dân",
+   "publisher": "UBND tỉnh Hưng Yên",
+   "url": "https://thamvan.mae.gov.vn/Uploads/20042026/BCTH%20DTM%20KCN%20TAN%20DAN%20P2.pdf#page=3",
+   "published": "2026-02-02",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtm-phu-binh",
+   "title": "Báo cáo ĐTM KCN Phú Bình, tháng 9/2025",
+   "publisher": "Tổng Công ty Phát triển Đô thị Kinh Bắc",
+   "url": "https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/NHDT/thang-9/ngay-20/khu-cong-nghiep-phu-binh.pdf",
+   "published": null,
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtm-my-xuan-b1-mr",
+   "title": "Báo cáo ĐTM KCN Mỹ Xuân B1-CONAC mở rộng",
+   "publisher": "CTCP Đầu tư Xây dựng Dầu khí IDICO",
+   "url": "https://thamvan.mae.gov.vn/Uploads/05092025/JYDTM_KCN%20Conac%20My%20Xuan%20B1%20mo%20rong.pdf#page=51",
+   "published": "2025-09-05",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gpmt-vsip-bn2",
+   "title": "Báo cáo đề xuất cấp GPMT KCN, thương mại và dịch vụ VSIP Bắc Ninh II, điều chỉnh",
+   "publisher": "Công ty TNHH VSIP Bắc Ninh",
+   "url": "https://thamvan.mae.gov.vn/Uploads/25032024/2Z1.%20BC%20GPMT%20KCN%20VSIP%20BN%20II.pdf",
+   "published": "2024-03-25",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gpmt-lmx3",
+   "title": "Báo cáo đề xuất cấp GPMT KCN Lê Minh Xuân 3, diện tích 231,25 ha, giai đoạn I",
+   "publisher": "CTCP Đầu tư Sài Gòn VRG",
+   "url": "https://thamvan.mae.gov.vn/Uploads/19092023/3JBC_GPMT_KCN%20LMX%202808_in.pdf",
+   "published": "2023-09-19",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gpmt-ong-keo",
+   "title": "Báo cáo đề xuất cấp GPMT KCN Ông Kèo",
+   "publisher": "CTCP Tổng Công ty Tín Nghĩa",
+   "url": "https://thamvan.mae.gov.vn/Uploads/17012025/TN3.%20B%C3%A1o%20c%C3%A1o%20%C3%94ng%20K%C3%A8o.pdf",
+   "published": "2025-01-17",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dtm-phuoc-an",
+   "title": "Báo cáo ĐTM KCN Phước An, tháng 9/2025",
+   "publisher": "CTCP Dầu khí Đầu tư Khai thác Cảng Phước An",
+   "url": "https://cdn.thuviennhadat.vn/upload/hinh-anh-bai-viet/TTTP/thang-9-2025/DTM-KCN-PHUOC-AN.pdf",
+   "published": null,
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "gvr-mbs26-b6",
+   "title": "Báo cáo cổ phiếu GVR",
+   "publisher": "MBS",
+   "url": "https://cafef1.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/GVR_20260613103816_6ea8bea3e5e145deb20d9530.pdf#page=7",
+   "published": "2026-06-10",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-bctc-q125",
+   "title": "Báo cáo tài chính tổng hợp quý I/2025",
+   "publisher": "Becamex IDC",
+   "url": "https://becamex.com.vn/wp-content/uploads/2025/04/20250428-BCM-BAO-CAO-TAI-CHINH-TONG-HOP-QUY-I-2025.pdf#page=13",
+   "published": "2025-04-28",
+   "doc_type": "BCTC",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-son-my2",
+   "title": "Chấp thuận chủ trương đầu tư KCN Sơn Mỹ 2 giai đoạn 1, Quyết định 1002/QĐ-TTg",
+   "publisher": "Báo Chính phủ",
+   "url": "https://baochinhphu.vn/chap-thuan-chu-truong-dau-tu-kinh-doanh-ket-cau-ha-tang-kcn-son-my-2-binh-thuan-102230828222459825.htm",
+   "published": "2023-08-28",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "bcm-acbs26",
+   "title": "BCM Flash Note – Outperform",
+   "publisher": "ACBS",
+   "url": "https://acbs.com.vn/acbsmedia/2026/02/BCM_Flash-note_9.2.2026-1.pdf",
+   "published": "2026-02-09",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc-fpts25",
+   "title": "Báo cáo định giá lần đầu NTC",
+   "publisher": "FPTS",
+   "url": "https://file.fpts.com.vn/FileStore2/File/2025/01/10/NTCBao_cao_dinh_gia_lan_dauNguyetNA_494eba45.pdf#page=13",
+   "published": "2025-01-10",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-bvsc25",
+   "title": "Báo cáo lần đầu LHG",
+   "publisher": "BVSC",
+   "url": "https://static1.vietstock.vn/edocs/Files/2025/03/19/lhg-khuyen-nghi-outperform-voi-gia-muc-tieu-43-049-dong-co-phieu_20250319164524.pdf#page=6",
+   "published": "2025-03-19",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "lhg-dsc25",
+   "title": "LHG – Cập nhật kết quả kinh doanh quý 2/2025",
+   "publisher": "DSC",
+   "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/PhanTichBaoCao/LHG_Q2_2025_012a31f24505082025162534.pdf#page=1",
+   "published": "2025-07-30",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hepza-tan-tao",
+   "title": "Khu công nghiệp Tân Tạo",
+   "publisher": "HEPZA",
+   "url": "https://hepza.gvbsoft.vn/IndustrialContents.aspx?id=205",
+   "published": null,
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "hepza-lap-day",
+   "title": "Bảng tỷ lệ lấp đầy các KCN",
+   "publisher": "HEPZA",
+   "url": "https://hepza.gvbsoft.vn/IndustrialContents.aspx?categoryid=21&id=204",
+   "published": null,
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "dau-giay-cdt",
+   "title": "Giới thiệu Công ty Cổ phần KCN Dầu Giây",
+   "publisher": "CTCP KCN Dầu Giây",
+   "url": "https://kcndaugiay.vn/gioi-thieu-cong-ty-cp-kcn-dau-giay/",
+   "published": null,
+   "doc_type": "web-KCN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "tip-bctn25",
+   "title": "Báo cáo thường niên 2025",
+   "publisher": "CTCP Phát triển Khu công nghiệp Tín Nghĩa",
+   "url": "https://static2.vietstock.vn/data/HOSE/2025/BCTN/VN/TIP_Baocaothuongnien_2025.pdf",
+   "published": null,
+   "doc_type": "BCTN",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vci-kcn-9m26",
+   "title": "Báo cáo ngành Bất động sản Khu công nghiệp",
+   "publisher": "Vietcap",
+   "url": "https://static1.vietstock.vn/edocs/22917/NganhBDSKCN_20261102.pdf#page=3",
+   "published": "2026-11-03",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "mas-idc-1126",
+   "title": "Tổng công ty IDICO – Tăng tỷ trọng",
+   "publisher": "Mirae Asset Việt Nam",
+   "url": "https://smoney.com.vn/media/analyst_reports/2026/12/20261130_tong_cong_ty_idico_ctcp_idc_vn_tang_ty_trong_gmt_41_900_9GpWg01.pdf",
+   "published": "2026-11-30",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "sip-bcb23",
+   "title": "Bản cáo bạch niêm yết",
+   "publisher": "CTCP Đầu tư Sài Gòn VRG",
+   "url": "https://api.vcbs.com.vn/storage/upload/media/20230703-1-sip-bcb-niem-yet.pdf#page=105",
+   "published": "2023-07-03",
+   "doc_type": "khac",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-bau-xeo",
+   "title": "Điều chỉnh Quyết định số 258/QĐ-UBND ngày 16/01/2008",
+   "publisher": "Cổng thông tin điện tử Đồng Nai",
+   "url": "https://dongnai.gov.vn/vi/wcag/Tin-chi-dao-dieu-hanh/dieu-chinh-quyet-dinh-so-258-qd-ubnd-ngay-16-01-2008-cua-ubnd-tinh-3159.html",
+   "published": null,
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-ong-keo",
+   "title": "Cho Tổng Công ty Tín Nghĩa thuê đất thực hiện dự án KCN Ông Kèo, đợt 8",
+   "publisher": "Cổng thông tin điện tử Đồng Nai",
+   "url": "https://dongnai.gov.vn/vi/wcag/Tin-chi-dao-dieu-hanh/quyet-dinh-ve-viec-cho-cong-ty-co-phan-tong-cong-ty-tin-nghia-thue-dat-de-thuc-hien-du-an-dau-tu-kinh-doanh-ha-tang-khu-cong-nghiep-ong-keo-tai-xa-phuoc-khanh-huyen-nhon-trach-dot-8-8585.html",
+   "published": "2024-05-09",
+   "doc_type": "quyet-dinh",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "qd-que-vo-mr2",
+   "title": "Dự án KCN Quế Võ mở rộng 2 được chấp thuận chủ trương đầu tư",
+   "publisher": "Tổng Công ty Phát triển Đô thị Kinh Bắc",
+   "url": "https://kinhbaccity.vn/du-an-kcn-que-vo-mo-rong-2-duoc-chap-thuan-chu-truong-dau-tu.htm",
+   "published": "2025-05-06",
+   "doc_type": "CBTT",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "ntc2-kis26",
+   "title": "PHR – Mảng KCN yếu, không có tiền đền bù từ VSIP III",
+   "publisher": "KIS Việt Nam",
+   "url": "https://stockkisvn.vn/wp-content/uploads/2026/02/PHR-Tin-van-Khong-xep-hang-Mang-KCN-yeu-khong-co-tien-den-bu-tu-VSIP-III.pdf#page=3",
+   "published": null,
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
+  },
+  {
+   "source_id": "vci-kbc-q326",
+   "title": "KBC – LNST sau lợi ích CĐTS quý 3 tăng gấp 3 lần YoY nhờ đẩy nhanh bàn giao đất KCN",
+   "publisher": "Vietcap",
+   "url": "https://www.vietcap.com.vn/trung-tam-phan-tich/kbc-lnst-sau-loi-ich-cdts-quy-3-tang-gap-3-lan-yoy-nho-day-nhanh-ban-giao-dat-kcn-bao-cao-kqkd",
+   "published": "2026-10-12",
+   "doc_type": "bao-cao-CTCK",
+   "accessed": "2026-12-10"
   }
  ]
 }
