@@ -86,6 +86,9 @@ python scripts/fetch_power_financials.py && python scripts/build_power_financial
 python scripts/fetch_power_cycle_market.py || true
 python scripts/build_power_cycle.py || echo "::warning::build_power_cycle lỗi; giữ data/power-cycle cũ"
 python scripts/run_power_cycle_research.py || echo "::warning::run_power_cycle_research lỗi; giữ data/power-cycle-research cũ"
+python scripts/power_backtest_bench.py || echo "::warning::power_backtest_bench lỗi; giữ data/power-backtest-bench cũ"
+python scripts/power_backtest_nav.py || echo "::warning::power_backtest_nav lỗi; giữ data/power-backtest-nav cũ"
+python scripts/power_backtest_evt.py || echo "::warning::power_backtest_evt lỗi; giữ data/power-backtest-evt cũ"
 python scripts/fetch_kcn_financials.py && python scripts/build_kcn_financials.py || true
 # BĐS KCN › 05 Doanh nghiệp & Quỹ đất (Company Explorer): BCTC quý + P/E, P/B, cổ tức 21 mã, rồi ghép với bảng dự án nhập tay
 python scripts/fetch_kcn_explorer_fin.py && python scripts/build_kcn_explorer_fin.py && python scripts/build_kcn_explorer.py || true
