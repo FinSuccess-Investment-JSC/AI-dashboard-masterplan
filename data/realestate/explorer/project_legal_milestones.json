@@ -464,6 +464,84 @@
    "data_type": "actual",
    "definition": "Mốc pháp lý theo trạng thái nêu trong hồ sơ nguồn; không suy ra mốc khác.",
    "note": "Số lượng bàn giao ghi ở quote; dự án đã bàn giao một phần, chưa hết."
+  },
+  {
+   "project_id": "pdr-bac-ha-thanh",
+   "ticker": "PDR",
+   "milestone": "master_plan_1_500",
+   "date": "2024-02-01",
+   "status": "done",
+   "doc_no": "429/QĐ-UBND",
+   "expected_year": null,
+   "published": "2024-02-01",
+   "source_id": "pdr-gov-429-2024",
+   "quote": "429/QĐ-UBND",
+   "note": "PDF tr. 1. Điều chỉnh cục bộ Quyết định 82/QĐ-UBND ngày 08/01/2020."
+  },
+  {
+   "project_id": "pdr-bac-ha-thanh",
+   "ticker": "PDR",
+   "milestone": "land_allocation",
+   "date": "2023-09-15",
+   "status": "done",
+   "doc_no": "3419/QĐ-UBND",
+   "expected_year": null,
+   "published": "2023-09-15",
+   "source_id": "pdr-gov-3419-2023",
+   "quote": "3419/QĐ-UBND",
+   "note": "PDF tr. 1. Phạm vi đợt 1."
+  },
+  {
+   "project_id": "pdr-bac-ha-thanh",
+   "ticker": "PDR",
+   "milestone": "land_allocation",
+   "date": "2024-06-27",
+   "status": "done",
+   "doc_no": "2291/QĐ-UBND",
+   "expected_year": null,
+   "published": "2024-06-27",
+   "source_id": "pdr-gov-2291-2024",
+   "quote": "2291/QĐ-UBND",
+   "note": "PDF tr. 1. Phạm vi hạ tầng tái định cư và nhà ở xã hội."
+  },
+  {
+   "project_id": "pdr-bac-ha-thanh",
+   "ticker": "PDR",
+   "milestone": "land_allocation",
+   "date": "2024-08-13",
+   "status": "done",
+   "doc_no": "2889/QĐ-UBND",
+   "expected_year": null,
+   "published": "2024-08-13",
+   "source_id": "pdr-gov-2889-2024",
+   "quote": "2889/QĐ-UBND",
+   "note": "PDF tr. 1. Phạm vi đợt 3."
+  },
+  {
+   "project_id": "pdr-bac-ha-thanh",
+   "ticker": "PDR",
+   "milestone": "eligible_to_sell",
+   "date": "2024-12-02",
+   "status": "done",
+   "doc_no": "4469/SXD-QLN&PTĐT",
+   "expected_year": null,
+   "published": "2024-12-02",
+   "source_id": "pdr-gov-4469-2024",
+   "quote": "92 căn",
+   "note": "PDF tr. 1. Chỉ 92 căn giai đoạn 1 được nêu trong văn bản."
+  },
+  {
+   "project_id": "pdr-bac-ha-thanh",
+   "ticker": "PDR",
+   "milestone": "land_levy",
+   "date": "2025-10-20",
+   "status": "done",
+   "doc_no": null,
+   "expected_year": null,
+   "published": "2025-10-20",
+   "source_id": "pdr-quy-nhon-iconic-land-levy",
+   "quote": "hoàn tất nộp vào ngân sách Nhà nước",
+   "note": "Thân bài; xác nhận của doanh nghiệp về tiền sử dụng đất theo các quyết định hiện có."
   }
  ]
 }
