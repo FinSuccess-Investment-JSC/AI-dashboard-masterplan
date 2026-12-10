@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>DEV · SI ext flow (không phải trang thật)</title>
+<link rel="stylesheet" href="../../assets/dashboard-ui.css"><link rel="stylesheet" href="../../assets/fin-success-theme.css"><link rel="stylesheet" href="../app/si.css">
+<style>body{margin:12px;background:#f4f5fa}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid2 .w-full{grid-column:1/-1}</style></head>
+<body><div class="si-app" id="siApp"><div id="grid" class="grid2"></div></div>
+<script src="../../data/sector-intel/sector-intel.js"></script>
+<script src="../app/si-core.js"></script><script src="../app/si-draw.js"></script>
+<script src="../../data/sector-intel/derived.js"></script><script src="../../data/sector-intel/smoothing-backtest.js"></script>
+<script src="../../data/sector-intel/flowbreadth.js" onerror="void 0"></script>
+<script src="../app/ext/si-x-loader.js"></script><script src="../app/ext/si-x-insight.js"></script><script src="../app/ext/si-x-flow.js"></script>
+<script>
+(function(){
+ var SI=window.SI, g=document.getElementById('grid'), esc=SI.esc;
+ var ids=(new URLSearchParams(location.search).get('ids')||'').split(',').filter(Boolean);
+ SI.charts=[];
+ window.SI_EXT.specs.filter(function(sp){return !ids.length||ids.indexOf(sp.id)>=0;}).forEach(function(sp){
+  var card=document.createElement('div'); card.className='card si-card '+(sp.w==='full'?'w-full':'w-half'); card.id=sp.id;
+  card.innerHTML='<div class="chart-title"><span><span class="id">'+sp.id+'</span> '+esc(sp.title)+'</span><span class="si-tools"><button class="ic" data-a="csv">CSV</button><button class="ic" data-a="png">Tải ảnh</button><button class="ic" data-a="fs">Phóng to</button></span></div><div class="chart-sub">'+esc(sp.unit)+'</div>'+((sp.controls||[]).length?'<div class="si-ctls">'+sp.controls.map(function(k){return '<label class="ctl"><span>'+esc(k.label)+'</span><select data-c="'+k.id+'"></select></label>';}).join('')+'</div>':'')+'<div class="si-legend"></div><div class="si-plot"></div><div class="chart-footer"><div class="chart-source-line"><span>Nguồn: '+esc(sp.src)+'</span></div></div>';
+  g.appendChild(card); var ch=new SI.Chart(sp,card); card._ch=ch; SI.charts.push(ch);
+  (sp.controls||[]).forEach(function(k){var s=card.querySelector('select[data-c="'+k.id+'"]'),o=k.opts(); if(!o.some(function(x){return String(x[0])===String(ch.ctl[k.id]);})) ch.ctl[k.id]=k.def?k.def():(o[0]||[])[0]; s.innerHTML=o.map(function(x){return '<option value="'+esc(x[0])+'"'+(String(x[0])===String(ch.ctl[k.id])?' selected':'')+'>'+esc(x[1])+'</option>';}).join(''); s.onchange=function(){ch.ctl[k.id]=s.value;ch.render();};});
+  ch.render();
+ });
+ card_ready=1; window.__READY=1;
+})();
+</script></body></html>

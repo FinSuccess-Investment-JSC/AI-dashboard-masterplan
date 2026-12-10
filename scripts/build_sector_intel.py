@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SI = DATA / "sector-intel"
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 PARAMS = {
     "min_history_weeks": 26,
@@ -225,7 +225,7 @@ def sector_excluded_fundamentals(key, label):
 
 # ---------------------------------------------------------------- loi
 class Engine:
-    def __init__(self, wk, params=None, quarterly=None, free_float=None):
+    def __init__(self, wk, params=None, quarterly=None, free_float=None, financials=None):
         self.p = dict(PARAMS)
         if params:
             self.p.update(params)
@@ -244,6 +244,7 @@ class Engine:
                         for s in self.sectors}
         self.bench_name = "VNINDEX"
         self.quarterly = quarterly
+        self.financials = financials  # list cac file *-financials.json da nap
         self.ff = {t: (v['ratio'] if isinstance(v, dict) else v) for t, v in (free_float or {}).items()
                    if isnum(v['ratio'] if isinstance(v, dict) else v) and 0 < (v['ratio'] if isinstance(v, dict) else v) <= 1}
         self.ff_raw = free_float or {}
@@ -561,6 +562,7 @@ class Engine:
                 if isnum(share[k][t]) and isnum(share[k][t - 4]):
                     chg[k][t] = share[k][t] - share[k][t - 4]
         S["liq_share_chg"] = chg
+        self._negotiated(val_w, v4)
         # relative trading value: ADTV4W / ADTV13W lien truoc (t-16..t-4), dieu chinh so phien
         rtv = {k: self.nones() for k in self.keys}
         for k in self.keys:
@@ -646,6 +648,56 @@ class Engine:
         S["mf_score"] = sc
         S["mf_rank"] = rk
         S["mf_rank_chg"] = {str(n): {k: self.rank_chg(rk[k], n) for k in self.keys} for n in (1, 4, 13)}
+
+    def _negotiated(self, val_w, v4):
+        """MF12: GTGD thoa thuan (ptval) theo primary_sector. Tuan t chi co gia tri khi MOI ma primary co GTGD khop lenh
+        (val) tai t deu co ptval (thieu = null, khong coi la 0). Khong vao Money Flow Score."""
+        S = self.series
+        has = any(any(isnum(x) for x in (st.get("ptval") or [])) for st in self.stocks.values())
+        if not has:
+            S["negotiated"] = None
+            self.limitations.append("GTGD thỏa thuận (MF12): null do weekly-stocks không có ptval.")
+            return
+        pw = {k: self.nones() for k in self.keys}
+        for k in self.keys:
+            for t in range(self.Lc + 1):
+                tot, ok, n = 0.0, True, 0
+                for s in self.primary[k]:
+                    if not isnum(self._val[s][t]):
+                        continue
+                    pv = self.arr(s, "ptval")[t]
+                    if not isnum(pv):
+                        ok = False
+                        break
+                    tot += pv
+                    n += 1
+                if ok and n:
+                    pw[k][t] = tot
+        p4 = {k: self.nones() for k in self.keys}
+        for k in self.keys:
+            for t in range(3, self.Lc + 1):
+                w = pw[k][t - 3:t + 1]
+                if all(isnum(x) for x in w):
+                    p4[k][t] = sum(w)
+        share = {k: self.nones() for k in self.keys}
+        pct = {k: self.nones() for k in self.keys}
+        for t in range(3, self.Lc + 1):
+            tot = sum(p4[k][t] for k in self.keys if isnum(p4[k][t]))
+            nvalid = sum(1 for k in self.keys if isnum(p4[k][t]))
+            if tot > 0 and nvalid >= 3:
+                for k in self.keys:
+                    if isnum(p4[k][t]):
+                        share[k][t] = p4[k][t] / tot * 100.0
+            for k in self.keys:
+                if isnum(p4[k][t]) and isnum(v4[k][t]) and v4[k][t] + p4[k][t] > 0:
+                    pct[k][t] = p4[k][t] / (v4[k][t] + p4[k][t]) * 100.0
+        S["negotiated"] = {
+            "value_weekly": pw, "value_4w": p4, "share_4w": share, "pct_of_sector_trading_4w": pct,
+            "note": "GTGD thỏa thuận (ptval) các mã primary_sector. share_4w = tỷ trọng ngành trong tổng thỏa thuận 4W các ngành "
+                    "(tổng 100%); pct_of_sector_trading_4w = thỏa thuận / (khớp lệnh + thỏa thuận) của ngành. null khi thiếu "
+                    "ptval của bất kỳ mã có GTGD khớp lệnh trong tuần, hoặc tuần chưa hoàn chỉnh. Không vào Money Flow Score. "
+                    "Thỏa thuận thường là giao dịch lớn rời rạc (block), một tuần có thể bị chi phối bởi vài thương vụ.",
+        }
 
     def _turnover(self):
         """GTGD 4W / von hoa free-float (cac ma co ty le) khi co free-float; neu khong thi von hoa toan bo."""
@@ -1050,6 +1102,97 @@ class Engine:
         self.limitations.append(
             f"Fundamentals dùng ngày khả dụng giả định = cuối quý + {lag} ngày vì company-quarterly.json không có ngày công bố thực.")
 
+    # --- FV15: ROE, don bay tai chinh theo nganh
+    def compute_fund_extra(self):
+        """ROE (TTM LNST cong ty me / von chu so huu binh quan, khong gom NCI) va No vay / Von chu (ca NCI) theo nganh,
+        tu BCTC quy trong data/*-financials.json. Chi co cho nganh co file BCTC; ngan hang/chung khoan/bao hiem:
+        unavailable (ROE/don bay khong so sanh duoc voi doanh nghiep phi tai chinh, va khong co BCTC trong nguon)."""
+        from datetime import timedelta
+        lag = self.p["fundamental_publication_lag_days"]
+        unav = {}
+        fins = self.financials or []
+        if not fins:
+            self.fund_extra = {"unavailable": True, "reason": "Không đọc được data/*-financials.json."}
+            self.limitations.append("ROE và nợ/vốn chủ (FV15): unavailable do không đọc được data/*-financials.json.")
+            return
+        # ticker -> (periods, series) ; lay ban dau tien neu trung
+        tk = {}
+        for f in fins:
+            per = f.get("periods") or []
+            for t, d in (f.get("data") or {}).items():
+                tk.setdefault(t, (per, d))
+        wend = [datetime.fromisoformat(w["end"]).date() for w in self.weeks]
+
+        def pend(pid):
+            yr, q = int(pid[:4]), int(pid[-1])
+            m = q * 3
+            return datetime(yr, m, {3: 31, 6: 30, 9: 30, 12: 31}[m]).date()
+
+        roe = {k: self.nones() for k in self.keys}
+        de = {k: self.nones() for k in self.keys}
+        ntk = {k: 0 for k in self.keys}
+        for k in self.keys:
+            if sector_excluded_fundamentals(k, self.label[k]):
+                unav[k] = ("Ngân hàng/chứng khoán/bảo hiểm: ROE và nợ/vốn chủ không so sánh được với doanh nghiệp phi tài chính "
+                           "(đòn bẩy đặc thù ngành) và không có BCTC trong nguồn; không tính ROIC/op margin.")
+                continue
+            names = [t for t in self.primary[k] if t in tk]
+            ntk[k] = len(names)
+            if len(names) < 2:
+                unav[k] = f"Chỉ {len(names)} mã primary có BCTC quý trong data/*-financials.json (cần >= 2)."
+                continue
+            for t in range(self.Lc + 1):
+                ni_s = eq_s = eq_p = debt = eq_d = 0.0
+                n_roe = n_de = 0
+                for s in names:
+                    per, d = tk[s]
+                    last = None
+                    for qi, pid in enumerate(per):
+                        if pend(pid) + timedelta(days=lag) <= wend[t]:
+                            last = qi
+                    if last is None or last < 4:
+                        continue
+                    g = lambda f, i: (d.get(f) or [None] * len(per))[i]
+                    nis = [g("npat_parent", i) for i in range(last - 3, last + 1)]
+                    e1, e0, nc1, nc0 = g("equity", last), g("equity", last - 4), g("nci", last), g("nci", last - 4)
+                    if all(isnum(x) for x in nis) and all(isnum(x) for x in (e1, e0)):
+                        o1 = e1 - (nc1 if isnum(nc1) else 0.0)
+                        o0 = e0 - (nc0 if isnum(nc0) else 0.0)
+                        if o1 > 0 and o0 > 0:  # von chu am: loai
+                            ni_s += sum(nis)
+                            eq_s += (o1 + o0) / 2
+                            n_roe += 1
+                    sd, ld = g("st_debt", last), g("lt_debt", last)
+                    if isnum(sd) and isnum(ld) and isnum(e1) and e1 > 0:
+                        debt += sd + ld
+                        eq_d += e1
+                        n_de += 1
+                if n_roe >= 2 and eq_s > 0:
+                    roe[k][t] = ni_s / eq_s * 100.0
+                if n_de >= 2 and eq_d > 0:
+                    de[k][t] = debt / eq_d
+        for k in self.keys:
+            if k not in unav and not any(isnum(x) for x in roe[k] + de[k]):
+                unav[k] = "Chưa đủ lịch sử BCTC quý khả dụng (cần >= 5 quý)."
+        if all(k in unav for k in self.keys):
+            self.fund_extra = {"unavailable": True, "reason": "Không ngành nào đủ dữ liệu ROE/nợ vốn chủ.", "by_sector": unav}
+            return
+        self.fund_extra = {
+            "method": "ROE = tổng LNST thuộc cổ đông công ty mẹ 4 quý gần nhất / vốn chủ sở hữu bình quân (cuối kỳ và cùng kỳ năm "
+                      "trước, đã trừ lợi ích CĐ không kiểm soát), cộng gộp các mã primary có đủ dữ liệu (pooled, không phải "
+                      "trung bình ROE từng mã), đơn vị %. Nợ vay/vốn chủ = (vay ngắn hạn + dài hạn) / vốn chủ cuối kỳ (gồm NCI), lần. "
+                      "Loại mã có vốn chủ <= 0; cần >= 2 mã. Quý khả dụng sau "
+                      f"{lag} ngày kể từ cuối quý (giả định, không phải ngày công bố thực). Chỉ mã primary_sector trong từng ngành.",
+            "publication_date_source": "assumed_lag", "lag_days": lag,
+            "roe_pct": {k: rl(v, 2) for k, v in roe.items()},
+            "debt_to_equity": {k: rl(v, 3) for k, v in de.items()},
+            "n_tickers": ntk,
+            "unavailable_by_sector": unav,
+        }
+        self.limitations.append(
+            "ROE và nợ/vốn chủ (FV15) chỉ có cho ngành có BCTC trong data/*-financials.json (không gồm ngân hàng/chứng khoán/bảo hiểm); "
+            "ngày khả dụng giả định = cuối quý + %d ngày; chỉ gồm mã primary_sector nên có thể lệch so với rổ đầy đủ." % lag)
+
     # --- forward returns
     def fwd(self, k, t, h, lag=0):
         s = t + lag
@@ -1346,7 +1489,119 @@ class Engine:
                     "boot_ci95": [r4(x) for x in (block_bootstrap_ci(xs, p["bootstrap_block"], p["bootstrap_n"], p["bootstrap_seed"]) or [])] or None,
                 } if xs else {"n": 0, "mean": None}
             res["event_study"][tid] = row
+        res["weekly_series"] = {
+            "note": "Chuỗi tuần cho UI. Mảng song song theo `weeks` (= tuần THỰC HIỆN: lợi suất kiếm được trong tuần đó; "
+                    "tín hiệu lấy ở `signal_weeks` = trước 2 tuần, vào lệnh cuối tuần t+1). Mỗi giá trị tại tuần e chỉ dùng "
+                    "tín hiệu và lợi suất đến hết e (không look-ahead). Tuần thiếu quan sát = null (đường cong nối tiếp, "
+                    "không điền 0); các chỉ số rolling chỉ có khi đủ cửa sổ liên tiếp. Chỉ tuần hoàn chỉnh. "
+                    "Lợi suất = tương đối so với VNINDEX, tuần (h=1), cộng dồn bằng nhân gộp (xấp xỉ, không tái cân bằng danh mục).",
+            "params": {"horizon_weeks": 1, "exec_lag_weeks": lag, "cost_per_side": rt / 2,
+                       "turnover_cost": "chi phí tuần = 2 x (cost+slippage một chiều) x (tỷ lệ mã mới vào top + tỷ lệ mã mới vào bottom)"},
+            "by_score": {},
+        }
+        for score in ("rs_score", "ms_score"):
+            ws = self._weekly_series(score, valid_t, lag, rt / 2)
+            res["weekly_series"]["by_score"][score] = ws.pop("series")
+            if "weeks" not in res["weekly_series"]:
+                res["weekly_series"]["weeks"] = ws["weeks"]
+                res["weekly_series"]["signal_weeks"] = ws["signal_weeks"]
         self.backtest = res
+
+    def _weekly_series(self, score, valid_t, lag, cost_side):
+        """Chuoi tuan (h=1) theo luoi tuan thuc hien e = t + lag + 1."""
+        S = self.series
+        p = self.p
+        e0 = valid_t[0] + lag + 1
+        G = max(0, self.Lc - e0 + 1)
+        N = lambda: [None] * G
+        names = ["q1", "q2", "q3", "q4"]
+        qret = {n: N() for n in names}
+        spread, ic, tturn, bturn, cost = N(), N(), N(), N(), N()
+        prev = None
+        c_one = cost_side
+        for t in valid_t:
+            e = t + lag + 1
+            if e > self.Lc:
+                prev = None
+                continue
+            sc = {k: S[score][k][t] for k in self.keys}
+            f = {k: self.fwd(k, t, 1, lag) for k in self.keys}
+            ks = [k for k in self.keys if isnum(sc[k]) and isnum(f[k])]
+            i = e - e0
+            if len(ks) < self.p["backtest_min_sectors"]:
+                prev = None
+                continue
+            order = sorted(ks, key=lambda k: -sc[k])
+            n = len(order)
+            b = [n * j // 4 for j in range(5)]
+            groups = [order[b[j]:b[j + 1]] for j in range(4)]
+            for nm, g in zip(names, groups):
+                qret[nm][i] = mean([f[k] for k in g])
+            top, bot = set(groups[0]), set(groups[3])
+            spread[i] = qret["q1"][i] - qret["q4"][i]
+            ic[i] = spearman([sc[k] for k in ks], [f[k] for k in ks])
+            if prev is not None and prev[0] == t - 1:
+                tt = 1 - len(top & prev[1]) / len(top)
+                bt = 1 - len(bot & prev[2]) / len(bot)
+                tturn[i], bturn[i] = tt, bt
+                cost[i] = 2 * c_one * (tt + bt)
+            prev = (t, top, bot)
+        net = [spread[i] - cost[i] if isnum(spread[i]) and isnum(cost[i]) else None for i in range(G)]
+
+        def cum(xs):
+            w, out = 1.0, N()
+            for i, x in enumerate(xs):
+                if isnum(x):
+                    w *= 1 + x
+                    out[i] = w - 1
+            return out
+
+        def dd(xs):
+            w, pk, out = 1.0, 1.0, N()
+            for i, x in enumerate(xs):
+                if isnum(x):
+                    w *= 1 + x
+                    pk = max(pk, w)
+                    out[i] = w / pk - 1
+            return out
+
+        def roll(xs, n, fn):
+            out = N()
+            for i in range(n - 1, G):
+                w = xs[i - n + 1:i + 1]
+                if all(isnum(x) for x in w):
+                    out[i] = fn(w)
+            return out
+
+        def ir(w, ann=1.0):
+            sd = stdev(w)
+            return mean(w) / sd * ann if sd else None
+
+        gross_c, net_c = cum(spread), cum(net)
+        # chi phi tich luy tren cung tap tuan co net (de gross-net nhat quan)
+        both = [spread[i] if isnum(net[i]) else None for i in range(G)]
+        gross_cmp = cum(both)
+        cost_drag = [gross_cmp[i] - net_c[i] if isnum(gross_cmp[i]) and isnum(net_c[i]) else None for i in range(G)]
+        rl4 = lambda a: rl(a, 4)
+        series = {
+            "quartile_cum_excess": {n: rl4(cum(qret[n])) for n in names},          # BT01 (q1 = top, q4 = bottom)
+            "quartile_weekly_excess": {n: rl4(qret[n]) for n in names},
+            "spread_weekly": rl4(spread),                                         # BT02 top - bottom
+            "spread_cum_gross": rl4(gross_c),
+            "spread_cum_net": rl4(net_c),                                         # sau chi phi (tu tuan co turnover)
+            "win_rate_roll_26": rl(roll(spread, 26, lambda w: sum(1 for x in w if x > 0) / len(w)), 3),   # BT03
+            "win_rate_roll_52": rl(roll(spread, 52, lambda w: sum(1 for x in w if x > 0) / len(w)), 3),   # BT04
+            "ic_weekly": rl4(ic),
+            "ic_roll_26": rl4(roll(ic, 26, mean)),                                # BT05
+            "ic_roll_52": rl4(roll(ic, 52, mean)),
+            "ic_ir_roll_26": rl4(roll(ic, 26, ir)),                               # BT06 (mean IC / std IC)
+            "spread_ir_roll_26_ann": rl4(roll(spread, 26, lambda w: ir(w, math.sqrt(52)))),
+            "drawdown_gross": rl4(dd(spread)),                                    # BT07
+            "drawdown_net": rl4(dd(net)),
+            "turnover_top": rl(tturn, 3), "turnover_bottom": rl(bturn, 3),        # BT08
+            "cost_weekly": rl(cost, 5), "cost_cum_drag": rl4(cost_drag),          # BT09
+        }
+        return {"weeks": self.ids[e0:e0 + G], "signal_weeks": self.ids[valid_t[0]:valid_t[0] + G], "series": series}
 
     # --- quality
     def compute_quality(self):
@@ -1407,6 +1662,7 @@ class Engine:
         self.compute_market()
         self.compute_valuation()
         self.compute_fundamentals()
+        self.compute_fund_extra()
         self.compute_signals()
         self.compute_insights()
         self.compute_backtest()
@@ -1429,6 +1685,8 @@ class Engine:
             "rel_trading_value": keep2(S["rel_trading_value"], 3),
             "turnover": (keep2(S["turnover"], 5) if S["turnover"] else None),
             "turnover_pct_52w": (keep2(S["turnover_pct_52w"], 1) if S["turnover_pct_52w"] else None),
+            "negotiated": ({k: (keep2(v, 3) if k != "note" else v) for k, v in S["negotiated"].items()}
+                           if S.get("negotiated") else None),
             "foreign": ({k: (keep2(v, 2) if k != "note" else v) for k, v in S["foreign"].items()} if S["foreign"] else None),
             "br_score": keep2(S["br_score"], 2), "br_rank": S["br_rank"],
             "pct_above_ma10": keep2(S["pct_above_ma10"], 2), "pct_above_ma40": keep2(S["pct_above_ma40"], 2),
@@ -1474,7 +1732,7 @@ class Engine:
             "market": self.market,
             "signals": [{k: v for k, v in e.items() if k != "week_index"} for e in self.signals],
             "insights": self.insights, "insights_history": self.insights_history,
-            "fundamentals": self.fund, "valuation": self.valuation,
+            "fundamentals": self.fund, "fundamentals_extra": self.fund_extra, "valuation": self.valuation,
             "backtest": self.backtest, "provisional": self.provisional(),
             "quality": self.quality,
         }
@@ -1491,7 +1749,8 @@ def main():
     q = load_json(a.quarterly) if Path(a.quarterly).exists() else None
     ffp = Path(a.free_float)
     ff = load_json(ffp).get("tickers") if ffp.exists() else None
-    out = Engine(wk, quarterly=q, free_float=ff).run()
+    fins = [load_json(f) for f in sorted(DATA.glob("*-financials.json"))]
+    out = Engine(wk, quarterly=q, free_float=ff, financials=fins).run()
     od = Path(a.output_dir)
     od.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(out, ensure_ascii=False, separators=(",", ":"))

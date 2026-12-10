@@ -3901,40 +3901,40 @@
  "indicators": {
   "price_ohlc_adclose": {
    "status": "available",
-   "source": "finfo v4/stock_prices",
+   "source": "Widata v4/stock_prices",
    "pct_weeks": 1.0
   },
   "trading_value_nm_pt": {
    "status": "available",
-   "source": "finfo v4/stock_prices (nmValue, ptValue tách riêng)",
+   "source": "Widata v4/stock_prices (nmValue, ptValue tách riêng)",
    "pct_weeks": 1.0
   },
   "pe": {
    "status": "available",
-   "source": "data/valuation-daily + data/sector-intel/valuation-extra.json (VNDirect ratios 51006)",
+   "source": "data/valuation-daily + data/sector-intel/valuation-extra.json (Widata ratios 51006)",
    "pct_weeks": 0.9263,
    "note": "null khi lỗ/thiếu số; không điền 0"
   },
   "pb": {
    "status": "available",
-   "source": "data/valuation-daily + data/sector-intel/valuation-extra.json (VNDirect ratios 51012)",
+   "source": "data/valuation-daily + data/sector-intel/valuation-extra.json (Widata ratios 51012)",
    "pct_weeks": 0.9871
   },
   "market_cap": {
    "status": "available",
-   "source": "finfo v4/ratios itemCode 51003 (MARKETCAP, VND), quan sát cuối tuần",
+   "source": "Widata v4/ratios itemCode 51003 (MARKETCAP, VND), quan sát cuối tuần",
    "pct_weeks": 0.9979,
    "note": "Có vốn hóa thật -> có thể dựng Market-cap-weighted (chưa phải free-float)."
   },
   "foreign_flow": {
    "status": "available",
-   "source": "finfo v4/foreigns (buyVal/sellVal/netVal, room), tổng tuần",
+   "source": "Widata v4/foreigns (buyVal/sellVal/netVal, room), tổng tuần",
    "pct_weeks": 0.9359,
    "note": "Dữ liệu ngày có từ khoảng 2018; một số mã/thời kỳ trống -> null."
   },
   "free_float": {
    "status": "unavailable",
-   "reason": "finfo không có endpoint free-float (free_float, stocks, ratios không có itemCode tỷ lệ tự do chuyển nhượng); chỉ có room ngoại (totalRoom/currentRoom) không đồng nghĩa free-float. Không ước lượng."
+   "reason": "Widata không có endpoint free-float (free_float, stocks, ratios không có itemCode tỷ lệ tự do chuyển nhượng); chỉ có room ngoại (totalRoom/currentRoom) không đồng nghĩa free-float. Không ước lượng."
   },
   "index_trading_value": {
    "status": "unavailable",

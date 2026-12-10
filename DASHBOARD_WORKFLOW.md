@@ -1000,3 +1000,16 @@ Tab lớn Tài chính ngành của mọi ngành (trừ Ngân hàng, Chứng kho�
 - Ghi chú phương pháp cho người dùng: `AI_WORKSPACE/dien-backtest-06-note.md`.
 - **Cập nhật thực tế (11/12/2026):** benchmark trên giao diện hiện chỉ có VN-Index (price return, nhãn đúng "price", không gồm cổ tức) và Buy & Hold rổ ngành; `power-backtest-bench.js` có VN-Index và VNAllshare (TCBS mã ALL, giá; 2689/2696 ngày, 7 ngày lỗi nguồn để null, không nội suy); VN-Index total return không có nguồn nào (`unavailable`). Engine NAV/event study vẫn tính theo VN-Index, giao diện chưa cho chọn VNAllshare (cần tính lại excess theo benchmark đó). NAV rổ là total return nên có `benchmark_mismatch` so với VN-Index price. Win rate và so sánh Early vs Confirmation chỉ tính sự kiện đi lên (long-only). Hạn chế đã biết: ngày B là `createdDate` VNDirect (xấp xỉ), có hai ca B trước A (Toàn ngành 2026-10 giảm, Than 2022-07 giảm), rổ là danh sách mã hiện tại (mã đã hủy niêm yết chỉ có biến thể cho Toàn ngành), chi phí rebalance nội bộ hằng tháng chưa tính, mẫu ≤5 cặp A+B nên chỉ mang tính mô tả. Chart 03 hiện "Data Unavailable" khi chọn As-of sớm hơn ngày dựng dữ liệu nếu có cặp chưa biết B tại ngày đó.
 - **Bỏ chart 06 (win rate) khỏi giao diện (11/12/2026, người dùng yêu cầu):** mẫu chỉ 5 sự kiện, chart chỉ có 1–2 điểm nên không đọc được. Dữ liệu `winrate` vẫn nằm trong `power-backtest-evt.js` (backend giữ nguyên), nút lọc Holding cũng bỏ; mục 06 còn 8 chart (01, 02, 03, 04A, 04B, 05, 07, 08).
+
+## 83. Sector Intelligence (trang tổng ngành, weekly)
+
+- Vị trí: trang `Sector-Intelligence/`; dữ liệu `data/sector-intel/`; pipeline `scripts/build_sector_weekly.py` -> `scripts/build_sector_intel.py`, chạy bằng `update_sector_intel.sh`. Lịch và cách chạy: `scripts/SECTOR_INTEL_UPDATE.md`.
+- Quy tắc bắt buộc:
+  - Dữ liệu theo tuần (weekly); thiếu dữ liệu là `null`, không được thay bằng 0.
+  - Tuần chưa hoàn thành chỉ là provisional, không đưa vào thống kê/tín hiệu như tuần đã chốt.
+  - Không dùng dữ liệu giả hay số điền tạm.
+  - Chỉ số ngành mặc định equal-weight (EW).
+  - Free-float là giá trị hiện tại (Vietcap IQ `ffp`), không point-in-time; phải ghi rõ giới hạn này trên trang.
+  - Tín hiệu là exploratory, không trình bày như khuyến nghị hay edge đã kiểm chứng.
+- Thêm ngành mới: thêm vào site-nav, thêm mã vào `data/sector-intel/baskets-extra.json` và `free-float.json`, rồi chạy pipeline. Trang mới nào cũng phải thêm vào `PAGES` của `scripts/prepare_release.py`.
+- Nơi chạy cập nhật: máy có IP Việt Nam (nguồn chặn IP nước ngoài), lịch thứ Sáu 16:15 và thứ Bảy 08:30 (xem `scripts/SECTOR_INTEL_UPDATE.md`).

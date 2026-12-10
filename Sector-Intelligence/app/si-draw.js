@@ -23,6 +23,7 @@
     }
     return out;
   }
+  function thinTicks(all, w) { const k = Math.max(1, Math.ceil(all.length * 56 / Math.max(1, w))); return all.filter((t, n) => n % k === 0); }
   function box(W, H, m, i0, i1) {
     const b = Object.assign({l: 50, r: 16, t: 12, b: 26}, m); b.W = W; b.H = H; b.w = W - b.l - b.r; b.h = H - b.t - b.b; b.i0 = i0; b.i1 = i1;
     b.x = i => b.l + (i1 === i0 ? b.w / 2 : (i - i0) / (i1 - i0) * b.w); return b;
@@ -35,12 +36,13 @@
     for (let i = i0; i <= i1; i++) { const v = arr[i]; if (!isNum(v)) { pen = false; continue; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; }
     return d;
   }
-  function endLabels(items, b, gap = 12.5) {
+  function endLabels(items, b, gap = 13.5) {
+    const avail = Math.max(6, Math.floor(((b.W || 0) - (b.l + b.w) - 12) / 6.3));
     const L = items.slice().sort((a, c) => a.y - c.y); let last = -1e9;
     L.forEach(o => { o.ly = Math.max(o.y, last + gap); last = o.ly; });
     const over = L.length ? L[L.length - 1].ly - (b.t + b.h + 4) : 0; if (over > 0) { let nxt = 1e9; for (let k = L.length - 1; k >= 0; k--) { L[k].ly = Math.min(L[k].ly, nxt - gap); nxt = L[k].ly; } }
     return L.map(o => {
-      const href = SI.hrefOf(o.key), name = o.label.length > 17 ? o.label.slice(0, 16) + '…' : o.label;
+      const href = SI.hrefOf(o.key), sfx = o.suffix ? o.suffix.length + 1 : 0, mxn = Math.max(5, Math.min(24, avail - sfx)), name = o.label.length > mxn ? o.label.slice(0, mxn - 1) + '…' : o.label;
       const txt = `<text x="${(b.l + b.w + 8).toFixed(1)}" y="${(o.ly + 4).toFixed(1)}" font-size="11.5" font-weight="650" fill="${o.color}" style="pointer-events:auto;cursor:${href ? 'pointer' : 'default'}">${esc(name)}${o.suffix ? `<tspan font-weight="500" fill="${MUTE}"> ${esc(o.suffix)}</tspan>` : ''}</text>`;
       return (Math.abs(o.ly - o.y) > 2 ? `<path d="M${(b.l + b.w).toFixed(1)} ${o.y.toFixed(1)}L${(b.l + b.w + 6).toFixed(1)} ${o.ly.toFixed(1)}" stroke="${o.color}" stroke-width="1" opacity=".5" fill="none"/>` : '') + (href ? `<a href="${esc(href)}"><title>Mở dashboard ${esc(o.label)}</title>${txt}</a>` : txt);
     }).join('');
@@ -52,15 +54,18 @@
   const noData = 'Không có điểm dữ liệu trong khoảng thời gian đã chọn.';
   const legendOf = list => list.map(s => ({key: s.key, label: s.label, color: s.color, dash: s.dash}));
 
+  SI.nice = nice;
   const draw = SI.draw = {};
   // Tên hàng: cờ ⚠ khi ngành ít mã; "chưa đủ mã" khi không có điểm nào trong khoảng xem.
-  const rowName = (r, i0, i1) => { let any = false; for (let i = i0; i <= i1 && !any; i++) if (r.v[i] != null) any = true; const base = (r.tag ? r.tag : '') + SI.label(r.key) + (SI.lowCov(r.key) ? ' ⚠' : ''); const t = any ? base : base + ' · chưa đủ mã'; return t.length > 26 ? t.slice(0, 25) + '…' : t; };
+  const rowName = (r, i0, i1, ch = 26) => { let any = false; for (let i = i0; i <= i1 && !any; i++) if (r.v[i] != null) any = true; const base = (r.tag ? r.tag : '') + SI.label(r.key) + (SI.lowCov(r.key) ? ' ⚠' : ''); const t = any ? base : base + ' · chưa đủ mã'; return t.length > ch ? t.slice(0, ch - 1) + '…' : t; };
+  // Lề trái động theo nhãn dài nhất (không để nhãn bị cắt mép); hẹp thì rút nhãn theo lề.
+  const labelBox = (rows, i0, i1, W, base) => { const mx = Math.max(0, ...rows.map(r => rowName(r, i0, i1, 99).length)), cap = W < 500 ? Math.round(W * .4) : 210, l = Math.max(Math.min(base, cap), Math.min(Math.ceil(mx * 6.5) + 16, cap)); return {l, ch: Math.max(8, Math.floor((l - 14) / 6.5))}; };
 
   // ---- Line / base 100 / băng percentile / đánh dấu tín hiệu ----
   draw.line = (c, o) => {
     const [i0, i1] = SI.view(), W = c.width(), H = c.H(o.h || 300);
     const list = o.series.filter(s => s.v && (!c.iso || s.key === c.iso));
-    const b = box(W, H, {l: o.l || 52, r: o.endLabels ? 128 : (o.y2 ? 56 : 16)}, i0, i1);
+    const b = box(W, H, {l: o.l || 52, r: o.endLabels ? (W < 500 ? 84 : 156) : (o.y2 ? 56 : 16)}, i0, i1);
     let lo = Infinity, hi = -Infinity;
     const scan = a => { for (let i = i0; i <= i1; i++) { const v = a[i]; if (isNum(v)) { if (v < lo) lo = v; if (v > hi) hi = v; } } };
     list.forEach(s => scan(s.v)); if (o.band) { scan(o.band.lo); scan(o.band.hi); }
@@ -73,7 +78,7 @@
     sc.t.forEach(v => { s += `<line x1="${b.l}" x2="${b.l + b.w}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="${GRID}" stroke-width="1"/>` + T(b.l - 7, Y(v) + 4, fmt(v), {a: 'end'}); });
     s += xAxis(b);
     if (o.unitLabel) s += T(b.l + 8, b.t + 12, o.unitLabel, {a: 'start', s: 10.5, c: INK, extra: ' stroke="var(--si-card)" stroke-width="3" paint-order="stroke"'});
-    (o.ref || []).forEach(r => { if (isNum(r.y)) s += `<line x1="${b.l}" x2="${b.l + b.w}" y1="${Y(r.y).toFixed(1)}" y2="${Y(r.y).toFixed(1)}" stroke="${r.color || INK}" stroke-width="1" stroke-dasharray="4 3" opacity=".75"/>` + T(b.l + b.w - 3, Y(r.y) - 4, r.label || '', {a: 'end', s: 10.5, c: r.color || MUTE}); });
+    (o.ref || []).forEach(r => { if (isNum(r.y)) s += `<line x1="${b.l}" x2="${b.l + b.w}" y1="${Y(r.y).toFixed(1)}" y2="${Y(r.y).toFixed(1)}" stroke="${r.color || INK}" stroke-width="1" stroke-dasharray="4 3" opacity=".75"/>` + T(b.l + 4, Y(r.y) - 4, r.label || '', {a: 'start', s: 10.5, c: r.color || MUTE}); });
     if (o.zero && sc.lo < 0 && sc.hi > 0) s += `<line x1="${b.l}" x2="${b.l + b.w}" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}" stroke="${INK}" stroke-width="1.2" opacity=".55"/>`;
     if (o.band) {
       let d = '', run = [];
@@ -111,7 +116,7 @@
 
   // ---- Bump chart hạng ----
   draw.bump = (c, o) => {
-    const [i0, i1] = SI.view(), W = c.width(), H = c.H(o.h || 500), b = box(W, H, {l: 40, r: 142, t: 16, b: 28}, i0, i1);
+    const [i0, i1] = SI.view(), W = c.width(), H = c.H(o.h || 500), b = box(W, H, {l: 40, r: W < 500 ? 84 : 156, t: 16, b: 28}, i0, i1);
     let N = 0; for (let i = i0; i <= i1; i++) N = Math.max(N, o.n[i] || 0); if (!N) return {empty: noData};
     const Y = r => b.t + (N === 1 ? .5 : (r - 1) / (N - 1)) * b.h, q = Math.max(1, Math.ceil(N * .25)), step = N > 20 ? 5 : N > 10 ? 2 : 1;
     let s = `<rect x="${b.l}" y="${(Y(1) - 8).toFixed(1)}" width="${b.w}" height="${(Y(q) - Y(1) + 16).toFixed(1)}" fill="#2E9E5B" opacity=".10"/><rect x="${b.l}" y="${(Y(N - q + 1) - 8).toFixed(1)}" width="${b.w}" height="${(Y(N) - Y(N - q + 1) + 16).toFixed(1)}" fill="#D64545" opacity=".09"/>`;
@@ -146,12 +151,13 @@
   draw.heat = (c, o) => {
     const [i0, i1] = SI.view(), W = c.width(), rows = o.rows, n = i1 - i0 + 1, rh = o.rh || (rows.length > 22 ? 16 : 20), b = {l: o.left || 124, r: 12, t: 8, bb: 28};
     if (!rows.length) return {empty: 'Chưa chọn ngành nào hiển thị.'};
+    const lb = labelBox(rows, i0, i1, W, b.l); b.l = lb.l;
     const w = W - b.l - b.r, H = c.H(b.t + rows.length * rh + b.bb), cw = w / n;
     let sc = o.scale;
     if (!sc) { const a = []; rows.forEach(r => { for (let i = i0; i <= i1; i++) if (isNum(r.v[i])) a.push(Math.abs(r.v[i])); }); a.sort((x, y) => x - y); sc = {mode: 'div', abs: a.length ? a[Math.floor(a.length * .92)] || a[a.length - 1] : 1}; }
     let s = '';
     rows.forEach((r, ri) => {
-      const y = b.t + ri * rh, href = SI.hrefOf(r.key), nm = rowName(r, i0, i1);
+      const y = b.t + ri * rh, href = SI.hrefOf(r.key), nm = rowName(r, i0, i1, lb.ch);
       const t = `<text x="${b.l - 7}" y="${(y + rh / 2 + 4).toFixed(1)}" font-size="11.5" font-weight="600" fill="${INK}" text-anchor="end" style="pointer-events:auto;cursor:${href ? 'pointer' : 'default'}">${esc(nm)}</text>`;
       s += href ? `<a href="${esc(href)}"><title>Mở dashboard ${esc(r.label)}</title>${t}</a>` : t;
       let run = '', prevCol = null, runX = 0;
@@ -161,7 +167,7 @@
       }
     });
     const bx = i => b.l + (i - i0 + .5) * cw;
-    xTicks(i0, i1).forEach(t => { s += T(bx(t.i), b.t + rows.length * rh + 16, t.label); });
+    thinTicks(xTicks(i0, i1), w).forEach(t => { s += T(bx(t.i), b.t + rows.length * rh + 16, t.label); });
     return {
       svg: s, H, W, i0, i1, cells: [{l: b.l + cw / 2, w: w - cw, t: b.t, h: rows.length * rh, rx: b.l, rw: w}], legend: [],
       csv: () => ({head: ['Tuần'].concat(rows.map(r => r.label)), rows: Array.from({length: n}, (_, k) => [SI.weeks[i0 + k]].concat(rows.map(r => isNum(r.v[i0 + k]) ? +r.v[i0 + k].toFixed(4) : '')))}),
@@ -197,15 +203,16 @@
   draw.regime = (c, o) => {
     const [i0, i1] = SI.view(), W = c.width(), rows = o.rows, n = i1 - i0 + 1, rh = o.rh || (rows.length > 22 ? 15 : 19), b = {l: 124, r: 12, t: 6, bb: 28};
     if (!rows.length) return {empty: 'Chưa chọn ngành nào hiển thị.'};
+    const lb = labelBox(rows, i0, i1, W, b.l); b.l = lb.l;
     const w = W - b.l - b.r, H = c.H(b.t + rows.length * rh + b.bb), cw = w / n; let s = '';
     rows.forEach((r, ri) => {
-      const y = b.t + ri * rh, href = SI.hrefOf(r.key), nm = rowName(r, i0, i1);
+      const y = b.t + ri * rh, href = SI.hrefOf(r.key), nm = rowName(r, i0, i1, lb.ch);
       const t = `<text x="${b.l - 7}" y="${(y + rh / 2 + 4).toFixed(1)}" font-size="11.5" font-weight="600" fill="${INK}" text-anchor="end" style="pointer-events:auto;cursor:${href ? 'pointer' : 'default'}">${esc(nm)}</text>`;
       s += href ? `<a href="${esc(href)}">${t}</a>` : t;
       let prev, runX = 0;
       for (let i = i0; i <= i1 + 1; i++) { const st = i <= i1 ? (r.v[i] || null) : undefined; if (st !== prev || i === i0) { if (prev !== undefined && i > i0) s += `<rect x="${(b.l + runX * cw).toFixed(2)}" y="${y}" width="${((i - i0 - runX) * cw + .4).toFixed(2)}" height="${rh - 1.5}" fill="${SI.STATE_COLORS[prev] || SI.MISSING}"/>`; prev = st; runX = i - i0; } }
     });
-    xTicks(i0, i1).forEach(t => { s += T(b.l + (t.i - i0 + .5) * cw, b.t + rows.length * rh + 16, t.label); });
+    thinTicks(xTicks(i0, i1), w).forEach(t => { s += T(b.l + (t.i - i0 + .5) * cw, b.t + rows.length * rh + 16, t.label); });
     return {
       svg: s, H, W, i0, i1, cells: [{l: b.l + cw / 2, w: w - cw, t: b.t, h: rows.length * rh, rx: b.l, rw: w}],
       legend: Object.keys(SI.STATE_COLORS).map(k => ({key: 'st' + k, label: SI.STATE_NAMES[k], color: SI.STATE_COLORS[k], static: true})).concat([{key: 'st-', label: 'Thiếu dữ liệu', color: SI.MISSING, static: true}]),
@@ -220,15 +227,15 @@
     const [i0, i1] = SI.view(), W = c.width(); let t = SI.state.hover; if (t == null || t < i0 || t > i1) t = i1;
     let rows = o.rows.map(r => ({r, v: r.v[t]})); let tt = t; if (!rows.some(x => isNum(x.v))) { for (let k = t; k >= i0; k--) if (o.rows.some(r => isNum(r.v[k]))) { tt = k; break; } rows = o.rows.map(r => ({r, v: r.v[tt]})); }
     rows = rows.filter(x => isNum(x.v)).sort((a, z) => z.v - a.v); if (!rows.length) return {empty: noData};
-    const rh = 18, b = {l: 128, r: 60, t: 22, bb: 8}, H = c.H(b.t + rows.length * rh + b.bb), w = W - b.l - b.r, mx = Math.max(...rows.map(x => Math.abs(x.v))) || 1, mid = b.l + w / 2, f = o.fmt || (v => SI.pf(v));
+    const narrow = W < 500, rh = 18, b = {l: narrow ? 100 : 128, r: narrow ? 74 : 60, t: 22, bb: 8}, H = c.H(b.t + rows.length * rh + b.bb), w = W - b.l - b.r, mx = Math.max(...rows.map(x => Math.abs(x.v))) || 1, mid = b.l + w / 2, f = o.fmt || (v => SI.pf(v));
     let s = T(b.l, 13, 'Tuần ' + SI.weekLabel(tt) + (SI.state.hover == null ? ' · rê chuột lên chart khác để đổi tuần' : ''), {a: 'start', s: 11, c: MUTE});
     s += `<line x1="${mid}" x2="${mid}" y1="${b.t}" y2="${b.t + rows.length * rh}" stroke="${INK}" stroke-width="1" opacity=".5"/>`;
     rows.forEach((x, k) => {
-      const y = b.t + k * rh, len = Math.abs(x.v) / mx * (w / 2 - 4), href = SI.hrefOf(x.r.key), nm = x.r.label.length > 19 ? x.r.label.slice(0, 18) + '…' : x.r.label;
+      const y = b.t + k * rh, len = Math.abs(x.v) / mx * (w / 2 - 4), href = SI.hrefOf(x.r.key), mxc = narrow ? 15 : 19, nm = x.r.label.length > mxc ? x.r.label.slice(0, mxc - 1) + '…' : x.r.label;
       const t = `<text x="${b.l - 7}" y="${y + 13}" font-size="11.5" font-weight="600" fill="${INK}" text-anchor="end" style="pointer-events:auto;cursor:${href ? 'pointer' : 'default'}">${esc(nm)}</text>`;
       s += href ? `<a href="${esc(href)}">${t}</a>` : t;
       s += `<rect x="${(x.v >= 0 ? mid : mid - len).toFixed(1)}" y="${y + 2}" width="${len.toFixed(1)}" height="${rh - 5}" rx="2" fill="${x.v >= 0 ? '#2938A8' : '#D64545'}"/>`;
-      s += T(x.v >= 0 ? mid + len + 4 : mid - len - 4, y + 13, f(x.v), {a: x.v >= 0 ? 'start' : 'end', s: 10.5, c: INK});
+      s += narrow ? T(W - 4, y + 13, f(x.v), {a: 'end', s: 10.5, c: INK}) : T(x.v >= 0 ? mid + len + 4 : mid - len - 4, y + 13, f(x.v), {a: x.v >= 0 ? 'start' : 'end', s: 10.5, c: INK});
     });
     return {svg: s, H, W, i0, i1, cells: [], legend: [], csv: () => ({head: ['Ngành', 'Giá trị tuần ' + SI.weeks[tt]], rows: rows.map(x => [x.r.label, +x.v.toFixed(4)])}), tip: null};
   };
@@ -332,7 +339,7 @@
       if (!this.svg) return; const s = this.svg.cloneNode(true); s.querySelectorAll('.si-ov,.si-xh,.si-sel').forEach(n => n.remove());
       const W = +s.getAttribute('width'), H = +s.getAttribute('height'), top = 44;
       let str = new XMLSerializer().serializeToString(s).replace(/<svg[^>]*>/, m => m.replace(/height="\d+"/, `height="${H + top + 20}"`).replace(/viewBox="[^"]*"/, `viewBox="0 0 ${W} ${H + top + 20}"`));
-      str = str.replace(/(<svg[^>]*>)/, `$1<rect width="${W}" height="${H + top + 20}" fill="#fff"/><text x="4" y="18" font-size="15" font-weight="700" fill="#1D2678">${esc(this.spec.title)}</text><text x="4" y="34" font-size="11" fill="#596272">${esc((this.spec.unit || '') + ' · ' + SI.benchName())}</text><g transform="translate(0 ${top})">`).replace(/<\/svg>$/, `</g><text x="4" y="${H + top + 14}" font-size="10.5" fill="#596272">FinSuccess Sector Intelligence · ${esc(this.spec.src || 'VNDirect (finfo); FinSuccess tính')}</text></svg>`);
+      str = str.replace(/(<svg[^>]*>)/, `$1<rect width="${W}" height="${H + top + 20}" fill="#fff"/><text x="4" y="18" font-size="15" font-weight="700" fill="#1D2678">${esc(this.spec.title)}</text><text x="4" y="34" font-size="11" fill="#596272">${esc((this.spec.unit || '') + ' · ' + SI.benchName())}</text><g transform="translate(0 ${top})">`).replace(/<\/svg>$/, `</g><text x="4" y="${H + top + 14}" font-size="10.5" fill="#596272">FinSuccess Sector Intelligence · ${esc(this.spec.src || 'Widata; FinSuccess tính')}</text></svg>`);
       str = resolveVars(str);
       const img = new Image(), url = URL.createObjectURL(new Blob([str], {type: 'image/svg+xml;charset=utf-8'}));
       img.onload = () => { const cv = document.createElement('canvas'); cv.width = W * 2; cv.height = (H + top + 20) * 2; const x = cv.getContext('2d'); x.scale(2, 2); x.drawImage(img, 0, 0); URL.revokeObjectURL(url); cv.toBlob(b => download(b, this.spec.id + '.png')); };
