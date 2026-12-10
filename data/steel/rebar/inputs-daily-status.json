@@ -1,11 +1,11 @@
 {
- "checked_at": "2026-12-09",
+ "checked_at": "2026-12-10",
  "digest": "a205363253e2253b",
  "series": {
   "ore_dce": {
    "last_obs": "2026-12-04",
-   "age_days": 5,
-   "stale": false,
+   "age_days": 6,
+   "stale": true,
    "n_obs": 1667,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "Dalian Commodity Exchange Iron Ore Futures (I), chuỗi liên tục do nhà cung cấp dựng",
@@ -56,8 +56,8 @@
   },
   "ore_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 5,
-   "stale": false,
+   "age_days": 6,
+   "stale": true,
    "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "China Iron Ore (Spot), giá đánh giá hằng ngày",
@@ -75,8 +75,8 @@
   },
   "coal_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 5,
-   "stale": false,
+   "age_days": 6,
+   "stale": true,
    "n_obs": 1784,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "China Coking Coal (Spot), giá đánh giá hằng ngày",
@@ -90,8 +90,8 @@
   },
   "scrap_lme": {
    "last_obs": "2026-12-04",
-   "age_days": 5,
-   "stale": false,
+   "age_days": 6,
+   "stale": true,
    "n_obs": 1741,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "LME Steel Scrap CFR Turkey (Platts) Futures (mã SC), chuỗi liên tục do nhà cung cấp dựng",
@@ -130,8 +130,8 @@
   },
   "rebar_spot": {
    "last_obs": "2026-12-04",
-   "age_days": 5,
-   "stale": false,
+   "age_days": 6,
+   "stale": true,
    "n_obs": 1808,
    "source": "WiData (nhà cung cấp Sunsir / LME) qua WiMCP",
    "benchmark": "China Rebar (Spot), giá đánh giá hằng ngày",
@@ -140,7 +140,7 @@
   },
   "rb_shfe": {
    "last_obs": "2026-12-09",
-   "age_days": 0,
+   "age_days": 1,
    "stale": false,
    "n_obs": 1681,
    "source": "Shanghai Futures Exchange (SHFE), file dữ liệu ngày công khai",

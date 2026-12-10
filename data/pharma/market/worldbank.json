@@ -280,7 +280,7 @@
   "last": "2025",
   "n": 66,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "SP.POP.65UP.TO": {
   "series_id": "SP.POP.65UP.TO",
@@ -563,7 +563,7 @@
   "last": "2025",
   "n": 66,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "SP.POP.65UP.TO.ZS": {
   "series_id": "SP.POP.65UP.TO.ZS",
@@ -846,7 +846,7 @@
   "last": "2025",
   "n": 66,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "SH.XPD.CHEX.PC.CD": {
   "series_id": "SH.XPD.CHEX.PC.CD",
@@ -961,7 +961,7 @@
   "last": "2023",
   "n": 24,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "SH.XPD.CHEX.PP.CD": {
   "series_id": "SH.XPD.CHEX.PP.CD",
@@ -1076,7 +1076,7 @@
   "last": "2023",
   "n": 24,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "SH.XPD.CHEX.GD.ZS": {
   "series_id": "SH.XPD.CHEX.GD.ZS",
@@ -1191,7 +1191,7 @@
   "last": "2023",
   "n": 24,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  },
  "SH.XPD.OOPC.CH.ZS": {
   "series_id": "SH.XPD.OOPC.CH.ZS",
@@ -1306,6 +1306,6 @@
   "last": "2023",
   "n": 24,
   "fetch_status": "ok",
-  "last_updated": "2026-12-09"
+  "last_updated": "2026-12-10"
  }
 }

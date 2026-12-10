@@ -1,20 +1,20 @@
-# Lịch cập nhật — 09/12/2026 15:53
+# Lịch cập nhật — 10/12/2026 07:43
 
 - ⚠️ watcher pvn.news: HTTP 200
 - ⚠️ watcher fr.vn-seafood: không thấy mục nào trên trang
-- 🆕 news.public-investment: 10 mục mới — Gia Lai làm rõ nguyên nhân, trách nhiệm giải ngân vốn đầu tư - Laodong.vn — https://news.google.com/rss/articles/CBMingFBVV95cUxQTXVVYWY1T3FGNTgxWGtNcXVodTFoY1REMGtwZlRGZzBZTTFKNFpFYk5QeFF1UTFtYUJ5eGQ5N1JMR2tNeEJHRVAyVjVHSkh1ODlhdlhnaV9nQXFOcjlwS1F3R2UzRHhjS3MwYTRtUVN5S2o4MmVOVmI1bXgwbnFRS3UyMUpkUVBsbWxtc3lIX1I5WWRjNXJsN1UyaTdfZw?oc=5; Hải Phòng giải ngân vốn đầu tư công đạt kết quả nổi bật - Báo Nhân Dân điện tử — https://news.google.com/rss/articles/CBMilgFBVV95cUxOSW5feXlJRzFGRGF1SW9kUGtxOWtHTmc4OTVyRzF4dV9rTDhkcnlheHZLUGJDbmRHYjdJQTA4aWRSQW5VNDM3VlZVanhzZVBFYmpyUHRNNDBSdmdaM0xwa1NWUjEwMmRKZE0wdGJCQWZydTY4ZjFxOWxiWkhLcHFUcUh3aG5POU9QOEIxSTFGQkl5RVdLUnc?oc=5; Hưng Yên tăng tốc giải ngân vốn đầu tư công, hướng tới mục tiêu 100% - Thuonghieucongluan.com.vn — https://news.google.com/rss/articles/CBMiswFBVV95cUxPQ1EyaXNNVWN2SGljY25uWmtuSU5veE5MMkZiTlhHX2loWm5nd0I2amhpamh1ZDI3M2dpalAxcFZvX2U1WTNGV2h5MXhZR0V4cU1ielBreENYY01nS3labFd5ZENJQ3dIVFF1enBWQ3Jyc3J2TjVPZmpvZjhYR0RnZGkwRzFUTm1MTkJEcTdfRW5FTWtIWlE2bFQtWVZfMHp4UDdQMzhBMGM4TklfazNQamowNA?oc=5
-- 🆕 news.power-prices: 1 mục mới — Cập nhật khung giá phát điện nhiệt điện than mới nhất - Tạp chí Nhịp sống thị trường — https://news.google.com/rss/articles/CBMikgFBVV95cUxQVUpjYy10T3NCcDE3aGJKRDBfMjFzRDVaSFVOYXBmUHBZcDdFMGt1UHpGeENkUU8wa0d0WVdQeGl5S2dSeVhrNm1ZVl9VOUE5bllqcjNUZE42dTEtTkktSTdYcE9sSFVVek5MRmhZYl9TQ09pZzlzTTNaWFVBNk1ETEo3UDdvclhsNkdPcnNQUGJ0UQ?oc=5
-- 🆕 news.pharma: 7 mục mới — Long Châu đề xuất giải pháp giảm thiểu tử vong do hen phế quản tại hội nghị y khoa quốc tế - Laodong.vn — https://news.google.com/rss/articles/CBMixAFBVV95cUxPNzNTRHJkUklsUTI1c3RtSVhYajhBMFpCX29IbjBJV0dCY2xERnJtT0xmcjc4SDNVLXo5R3QyZ2lYMVU4cHpTNzMyRmRFck53TWUwdlphdHAwVDhxQWNMRThTbFAxWmtTN2VxWTlUVHBjbGtKQ21hQzR4R1VnX2NiUi1LcWdxemhYSi1KclRRQ0JTVDh3QzROY0VxWkwwcXo5dS1jbG5QZVhwTElFVjNTQ09MLUpwak11cVF5b3Zqb3N3aVlr?oc=5; Long Châu hai năm liên tiếp được vinh danh Doanh nghiệp xuất sắc Châu Á - Báo Công an nhân dân — https://news.google.com/rss/articles/CBMipgFBVV95cUxOcG1keUlnQkJ4U1BvT0JmRTlLR1RZaWxhODNTd3Q4c0FETDZOMjgyRDhLa2pQMDRDS1dId0xkNFVxSUNYNndDSkdQOElNakJYNGRIS0VRUGF1OWJGSy1OTXpqN3FfRGZBY3k0YXNUd0k2NEExUjh2cENQXzduVF81b0JrbWd5a1JPaVFuTDFMQ2hjMmZUYUxfSnRIR1RBNm5rTm5ZNnp3?oc=5; Long Châu đồng hành Hội nghị Thần kinh Quốc tế 2026, hé lộ bước đi mới trong tiếp cận thuốc hiếm điều trị bệnh thần kinh - Tạp chí Thương tr — https://news.google.com/rss/articles/CBMi9wFBVV95cUxOaVhFajhwekM3Z0NkbWtXTVlYMkt6SXpzaGxvcTlndWlkVE9KQ3RxWjRNbWtySFNmOWhmTktUa003MzhEUmxjUW5UbVZWdENTYVRvWm90VVVrWVVmUmFZSWlQSFR1eVVGN1R1NWwzVEd2Y2ZFTjJ4RmpxSWVBSU5WRFROTTExTXloSTNCNHpGUUtXY1pzdFpKSGJNb0FWVHNzY2pINE5MeU1MTnRMUnFvZjZzRUdaNlNZRU1IdmhvLW1CT2JoaXBmX2xzeTJySmFNdG5LcTNPWHlyUDZVdFNtWnNMYW9fSnBnVkRGSDE2V2ZjeHdpczVv?oc=5
-- → hàng chờ [B] bank.wi.daily: lịch 09/12 07:00
+- 🆕 news.vasep: 1 mục mới — Quý I/2026: Xuất khẩu tôm tăng trưởng nhờ Trung Quốc, nhưng sức ép cạnh tranh và chi phí vẫn lớn - Vasep — https://news.google.com/rss/articles/CBMi9wFBVV95cUxQd2VUVGRqUzNPYWV3VU51SGFKZFZZLTZXWU1lX0RTdFFsT25NYVM2R2N3SVVjNlpqNTBZUzhNVFBILU5pb0JZQlpDMnJ0dklSOFlqTlVsWkhkQjE4MGNmTW1nZjdEWDV6T3A4U21sQ3pNMFZsVXFIa29IZm54aXZ3UEFfX1VSeUZqa3lzdGVQaWExeUpGZjE2T1NDRWpzSzl6U0p3SERVWXJTT2llY21uUXYzY3VUSnJ1S1pYb0hmeUUzM2lXYlk5T25fNm5UZmp1am1fLWFVNVdLYmh2bzJsd3p4dFpBQ0YzRnY4aDJqTXBUZnlOTUtv0gHKAUFVX3lxTE5iZ3loN3RtWGhkcWVVZFNmYmt5LUk3Q0ZOS09LMkRLcXJDYzVXWVdPNTc2aDViR2FNWEktOXlZc210dkN2UmlBNmRCYkFScnkyV0tyWUlrdHJoejg2LXFDQk9SOG9GR21kLXpzSTNLUHlzTVpBMjlqekZlNmcydXJOU05mRmVVWS1jVVdBT1F2MGhxX09peXB3WVVVQzZmM2hxYkpvMmt2U3lzWXh3WHNYOHdDSC1SeDBIekFVZjBRb3JWbmd1b296TkE?oc=5
+- 🆕 news.public-investment: 25 mục mới — Giải ngân vốn đầu tư công của TP Hồ Chí Minh ước đạt 109% kế hoạch - VTV.vn — https://news.google.com/rss/articles/CBMipgFBVV95cUxOdVdmZW90bUkyclRZdGtfMk83LTREclR2dUl5d2I2ajgzUWdXWHBTRldJbGZySnFSVmx5aXRpdkVjVUNScnhFeGdjUXBabTNqV2NPRGFhakhUcTQxSFVyYlpvNFlpNkVQNDZ3dzJqb2tWMkhYREJBQXpoaDdpR1JETXRlaTNsa21fanNobUJ2Ym14bEVrTGZkNzdNRFcwZWhuSFBpNjJ3?oc=5; Chờ cả tuần mới có một xe đá, làm sao để giải ngân đầu tư công? - Báo Dân trí — https://news.google.com/rss/articles/CBMiswFBVV95cUxQekZUaDdwUFBzSmJWTVRzZUgxRzIzQWFsR2laZjBLMHE3WVBrLXZveHVDVjJFZy0wRFItSmhvejJzNzMwRUxlX3NNbDJ5dHJHX3dVQnBHN05OTEMxaFRwNTVUQXROOGVDTEt2UThpcDg0M0JDVlRhd0V1LTVneFZfb1czT2ZiNHVLOGFrdG93TC1nY1pFVk5oZTU0ZlFMWGstYnQxZ2pFczNVWEgwRkRsZ2ZjYw?oc=5; Quảng Trị gỡ vướng mặt bằng, gấp rút giải ngân vốn đầu tư công - Bnews.vn — https://news.google.com/rss/articles/CBMilAFBVV95cUxQVG10VXVSdFBkZVJOeUhzTGZhaDJhOEtsME5od20yTG9oUl81ek5LNXJDcHkzcWRHbm9tQnpfdzluVUFGclNtRmlBOF84cHIxQXpNcEdfSUR3bUpWOWtxT2RhZDFWc2tjOXJJdVI2RWIwSzB5ZjJyTFNDZFR5LVV6amRzVmVDcmN3Tm9JeVVPY2FGQTNU?oc=5
+- 🆕 news.pharma: 7 mục mới — Long Châu trình bày sáng kiến phòng và quản lý bệnh hen tại hội nghị APAAACI 2026 - Giáo dục Việt Nam — https://news.google.com/rss/articles/CBMiugFBVV95cUxNcDRubmI3Tnl0Q205cW4zOEVJdEU0NFd5Qi01Nm5hcjZOaVdVaTBFd2lsRmd4bXVKb1hLNFRndlAyYllpWFl5UzRjSl9oTTVBZDdIaE9YRml5Qm83LWM3NzExUFRqYzhOdURIS21ocDZMazdDa2dDcTltNTlWUkU1M0tOcTRiQUR3Z05STTZMTzU3QWtOMjlHcWRFeURuUkNDVFpiTWV0bzBPY1lCMWdXQzJGUmp1X1duQUE?oc=5; Long Châu và hành trình gần một thập kỷ chăm sóc sức khỏe hơn 39 triệu người Việt - BÁO SÀI GÒN GIẢI PHÓNG — https://news.google.com/rss/articles/CBMivgFBVV95cUxQMUVfcy1kZlBUY0tXWUtWa2oxUGk2czU1MGJhVWJTUDJmTjk5OU54M2Z2VFBaYUxqYmxBQW9odVpDNzNlLUxNS0pLejZCeHZNbFB4UGQxVndOeFZuV1Q4YWRmZjBhdnRnel9HQkFBZ3hLOHZJN1d6Qld3c0NtaWdJZkkwcUxvNzU0QVR4S3pyT2VkTVdCaTNLSG1YT2tpRW1hTmRFUkN5LU5lRlJIbEhfNnBMZEtCR1RHTlpWZ2VB?oc=5; Long Châu góp sáng kiến hướng đến giảm tử vong do hen phế quản tại APAAACI 2026 - Báo Dân trí — https://news.google.com/rss/articles/CBMizAFBVV95cUxQcFEzWFJmWWlrOFZELXJ0ZDNQVEFYQ252N0dqZ2J2VV9TWm1LYVFfdlpsU3ZfclNLdTRRMnVUb1hoMW5XVEx1N2NyTjBUb2duQjVhdTBrb19iMjJoczFoU1FXTE5oNzd0azkxNHc4WEVmVEZwSHhwODZENk5TQTVuY3dFa3JkWWdsaXBNZlptNjZEeHlyTF8xM09aQjZXZm5mLXRZQ2NUcW1QazFGNUU2d0IwNlBzVmxZV1JpMDN5a1A4cm5ubG1GTzlsQmw?oc=5
+- → hàng chờ [B] bank.wi.daily: lịch 10/12 07:00
 - → hàng chờ [B] bank.wi.monthly: lịch 07/12 07:00
 - → hàng chờ [C] oil.supply-news: lịch 01/12 07:00
 - → hàng chờ [C] oil.price-policy: lịch 01/12 07:00
 - → hàng chờ [C] sugar.domestic: lịch 01/12 07:00
 - → hàng chờ [C] bank.policy: lịch 07/12 07:00
-- → hàng chờ [D] oil.ai.cycle: đổi đáng kể: brent.value: 115.22 → 98.28
+- → hàng chờ [D] oil.ai.cycle: đổi đáng kể: brent.value: 115.22 → 101.36
 - → hàng chờ [D] oil.ai.balance: đổi đáng kể: world_balance.balance@2023-12-31: 1.03 → 0.2; world_balance.balance@2024-12-31: 0.05 → -0.71; world_balance.balance@2026-12-31: -1.3 → -0.55; world_balance.balance@2027-12-31: 4.89 → 3.8
-- → hàng chờ [D] oil.ai.regime: đổi đáng kể: brent.value: 115.22 → 98.28; singapore_cracks.gasoil_crack: 64.69 → 43.42
-- → hàng chờ [D] oil.ai.channels: đổi đáng kể: brent.value: 115.22 → 98.28; singapore_cracks.gasoil_crack: 64.69 → 43.42; singapore_cracks.gasoline_crack: 27.49 → 11.21; retail_fuel.ron95: 24910 → 18580
+- → hàng chờ [D] oil.ai.regime: đổi đáng kể: brent.value: 115.22 → 101.36; singapore_cracks.gasoil_crack: 64.69 → 43.55
+- → hàng chờ [D] oil.ai.channels: đổi đáng kể: brent.value: 115.22 → 101.36; singapore_cracks.gasoil_crack: 64.69 → 43.55; singapore_cracks.gasoline_crack: 27.49 → 11; retail_fuel.ron95: 24910 → 18580
 - → hàng chờ [D] sugar.ai.cycle: đổi đáng kể: sugar_futures.value: 19.2 → 17.58
 - → hàng chờ [D] bank.ai.read: sau bank.wi.daily, bank.wi.monthly
 - → hàng chờ [C] power.evn-reservoirs: lịch 07/12 07:00
@@ -34,13 +34,13 @@
 - → hàng chờ [C] textile.policy-tab: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] textile.hot-topics: lịch 07/12 07:00
 - → hàng chờ [C] port.freight: lịch 07/12 07:00
-- → hàng chờ [C] port.throughput: lịch 09/12 07:00
+- → hàng chờ [C] port.throughput: lịch 10/12 07:00
 - → hàng chờ [C] port.policy: lịch 01/12 07:00
 - → hàng chờ [C] port.projects: lịch 07/12 07:00
 - → hàng chờ [C] port.corridors: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] port.hah: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] port.hot-topics: lịch 07/12 07:00
-- → hàng chờ [C] seafood.trade: lịch 20/11 07:00
+- → hàng chờ [C] seafood.trade: lịch 10/12 07:00
 - → hàng chờ [C] seafood.group-margin: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] seafood.hot-topics: lịch 07/12 07:00
 - → hàng chờ [C] shipping.outlook: lịch 07/12 07:00
@@ -50,15 +50,15 @@
 - → hàng chờ [C] steel.policy: watcher báo có công bố mới
 - → hàng chờ [C] steel.hot-topics: lịch 07/12 07:00
 - → hàng chờ [B] steel.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] steel.wi.monthly: lịch 09/12 07:00
-- → hàng chờ [C] construction.disbursement: lịch 09/12 07:00
+- → hàng chờ [B] steel.wi.monthly: lịch 10/12 07:00
+- → hàng chờ [C] construction.disbursement: lịch 10/12 07:00
 - → hàng chờ [C] construction.policy: watcher báo có công bố mới
 - → hàng chờ [C] construction.prices: lịch 07/12 07:00
 - → hàng chờ [C] construction.hot-topics: lịch 07/12 07:00
 - → hàng chờ [C] construction.industry-financials: lần đầu: rà soát số đang hiển thị
-- → hàng chờ [C] insurance.market: lịch 09/12 07:00
+- → hàng chờ [C] insurance.market: lịch 10/12 07:00
 - → hàng chờ [C] insurance.hot-topics: lịch 07/12 07:00
-- → hàng chờ [C] retail.market: lịch 09/12 07:00
+- → hàng chờ [C] retail.market: lịch 10/12 07:00
 - → hàng chờ [C] retail.hot-topics: lịch 07/12 07:00
 - → hàng chờ [C] power.industry-financials: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] telecom.industry-financials: lần đầu: rà soát số đang hiển thị
@@ -77,45 +77,45 @@
 - → hàng chờ [C] telecom.benchmarks: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] telecom.industry-manual: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] realestate.infrastructure: lịch 01/12 07:00
-- → hàng chờ [C] pharma.market: lịch 10/11 07:00
+- → hàng chờ [C] pharma.market: lịch 10/12 07:00
 - → hàng chờ [C] pharma.policy: watcher báo có công bố mới
 - → hàng chờ [C] pharma.hot-topics: lịch 07/12 07:00
-- → hàng chờ [B] realestate.wi.daily: lịch 09/12 07:00
+- → hàng chờ [B] realestate.wi.daily: lịch 10/12 07:00
 - → hàng chờ [B] realestate.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] textile.wi.daily: lịch 09/12 07:00
+- → hàng chờ [B] textile.wi.daily: lịch 10/12 07:00
 - → hàng chờ [B] textile.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] port.wi.monthly: lịch 09/12 07:00
+- → hàng chờ [B] port.wi.monthly: lịch 10/12 07:00
 - → hàng chờ [B] port.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] agri.wi.monthly: lịch 09/12 07:00
+- → hàng chờ [B] agri.wi.monthly: lịch 10/12 07:00
 - → hàng chờ [B] agri.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] seafood.wi.monthly: lịch 09/12 07:00
+- → hàng chờ [B] seafood.wi.monthly: lịch 10/12 07:00
 - → hàng chờ [B] seafood.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] port.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] agri.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] seafood.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] shipping.wi.daily: lịch 09/12 07:00
+- → hàng chờ [B] port.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] agri.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] seafood.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] shipping.wi.daily: lịch 10/12 07:00
 - → hàng chờ [B] shipping.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] shipping.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] construction.wi.monthly: lịch 09/12 07:00
+- → hàng chờ [B] shipping.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] construction.wi.monthly: lịch 10/12 07:00
 - → hàng chờ [B] construction.wi.weekly: lịch 07/12 07:00
 - → hàng chờ [B] materials.wi.steel_brand: lần đầu: rà soát số đang hiển thị
-- → hàng chờ [B] construction.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] insurance.wi.quarterly: lịch 09/12 07:00
-- → hàng chờ [B] insurance.wi.monthly: lịch 09/12 07:00
+- → hàng chờ [B] construction.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] insurance.wi.quarterly: lịch 10/12 07:00
+- → hàng chờ [B] insurance.wi.monthly: lịch 10/12 07:00
 - → hàng chờ [B] insurance.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] insurance.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] retail.wi.monthly: lịch 09/12 07:00
+- → hàng chờ [B] insurance.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] retail.wi.monthly: lịch 10/12 07:00
 - → hàng chờ [B] retail.wi.weekly: lịch 07/12 07:00
-- → hàng chờ [B] retail.wi.valuation: lịch 09/12 07:00
-- → hàng chờ [B] pharma.wi.monthly: lịch 09/12 07:00
-- → hàng chờ [B] pharma.wi.valuation: lịch 09/12 07:00
+- → hàng chờ [B] retail.wi.valuation: lịch 10/12 07:00
+- → hàng chờ [B] pharma.wi.monthly: lịch 10/12 07:00
+- → hàng chờ [B] pharma.wi.valuation: lịch 10/12 07:00
 - → hàng chờ [C] livestock.policy: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.hot-topics: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.nso.supply: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] livestock.moit.import: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] construction.disbursement-race: lịch 07/12 07:00
 - → hàng chờ [C] construction.province-index-bot: lịch 09/12 13:00
-- → hàng chờ [B] insurance.wi.ratio: lịch 09/12 07:00
+- → hàng chờ [B] insurance.wi.ratio: lịch 10/12 07:00
 - → hàng chờ [B] retail.wi.gold: lịch 07/12 07:00
 - → hàng chờ [C] retail.calendar: lịch 07/12 07:00
 - → hàng chờ [C] retail.bizmap: lần đầu: rà soát số đang hiển thị
@@ -130,7 +130,7 @@
 - → hàng chờ [C] auto.hot-topics: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [B] pharma.production.monthly: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [C] pharma.calendar: lịch 07/12 08:30
-- → hàng chờ [B] port.wi.portwatch: lịch 09/12 07:00
+- → hàng chờ [B] port.wi.portwatch: lịch 10/12 07:00
 - → hàng chờ [C] port.price-margin: lịch 01/12 07:00
 - → hàng chờ [B] shipping.wi.fearnleys: lịch 07/12 07:00
 - → hàng chờ [C] shipping.derived: lịch 07/12 07:00
@@ -191,3 +191,8 @@
 - → hàng chờ [C] aviation.domshare: lần đầu: rà soát số đang hiển thị
 - → hàng chờ [B] steel.wi.daily: lần đầu: rà soát số đang hiển thị
 - Hàng chờ Claude: 197 mục — shipping.policy, construction.disbursement, construction.policy, insurance.market, insurance.policy, retail.market, retail.policy, pharma.market, pharma.policy, power.policy
+
+## Cảnh báo
+
+- ⚠️ Watcher pvn.news không đọc được trang (HTTP 200)
+- ⚠️ Watcher fr.vn-seafood: trang không còn mục nào khớp, kiểm lại cấu hình

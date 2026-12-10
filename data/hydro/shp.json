@@ -4,8 +4,8 @@
  "tickers": [
   "SHP"
  ],
- "retrieved_at": "2026-12-09T16:36:29+07:00",
- "last_data_date": "2026-10-31",
+ "retrieved_at": "2026-12-10T08:26:01+07:00",
+ "last_data_date": "2026-11-30",
  "plants": [
   {
    "plant_id": "shp-da-siat",
@@ -5392,6 +5392,82 @@
    "orig_value": 91.604,
    "orig_unit": "triệu kWh",
    "source_id": "m202610"
+  },
+  {
+   "plant_id": "shp-da-dang-2",
+   "frequency": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "generation_gwh": 16.202,
+   "kind": "commercial",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": 154.86,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "prev_year_gwh": 23.98,
+   "prev_year_ytd_gwh": 176.345,
+   "orig_value": 16.202,
+   "orig_unit": "triệu kWh",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-da-mbri",
+   "frequency": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "generation_gwh": 30.624,
+   "kind": "commercial",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": 329.946,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "prev_year_gwh": 43.182,
+   "prev_year_ytd_gwh": 374.633,
+   "orig_value": 30.624,
+   "orig_unit": "triệu kWh",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-da-siat",
+   "frequency": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "generation_gwh": 7.409,
+   "kind": "commercial",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": 60.748,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "prev_year_gwh": 8.915,
+   "prev_year_ytd_gwh": 63.569,
+   "orig_value": 7.409,
+   "orig_unit": "triệu kWh",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-total",
+   "frequency": "month",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "generation_gwh": 54.235,
+   "kind": "commercial",
+   "status": "actual",
+   "mtd_gwh": null,
+   "qtd_gwh": null,
+   "ytd_gwh": 545.554,
+   "plan_gwh": null,
+   "qc_gwh": null,
+   "prev_year_gwh": 76.077,
+   "prev_year_ytd_gwh": 614.547,
+   "orig_value": 54.235,
+   "orig_unit": "triệu kWh",
+   "source_id": "m202611"
   },
   {
    "plant_id": "shp-da-dang-2",
@@ -10847,6 +10923,70 @@
   },
   {
    "plant_id": "shp-da-dang-2",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "frequency": "month",
+   "revenue_vnd": 13933000000,
+   "ytd_revenue_vnd": 126029000000,
+   "prev_year_revenue_vnd": 21672000000,
+   "prev_year_ytd_revenue_vnd": 141500000000,
+   "definition": "Doanh thu phát điện theo bản tin SHP (không nêu rõ phạm vi)",
+   "vat_basis": "không rõ",
+   "status": "actual",
+   "orig_value": 13.933,
+   "orig_unit": "Tỷ đồng",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-da-mbri",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "frequency": "month",
+   "revenue_vnd": 34404000000,
+   "ytd_revenue_vnd": 391308000000,
+   "prev_year_revenue_vnd": 36894000000,
+   "prev_year_ytd_revenue_vnd": 380924000000,
+   "definition": "Doanh thu phát điện theo bản tin SHP (không nêu rõ phạm vi)",
+   "vat_basis": "không rõ",
+   "status": "actual",
+   "orig_value": 34.404,
+   "orig_unit": "Tỷ đồng",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-da-siat",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "frequency": "month",
+   "revenue_vnd": 9549000000,
+   "ytd_revenue_vnd": 71963000000,
+   "prev_year_revenue_vnd": 10906000000,
+   "prev_year_ytd_revenue_vnd": 74603000000,
+   "definition": "Doanh thu phát điện theo bản tin SHP (không nêu rõ phạm vi)",
+   "vat_basis": "không rõ",
+   "status": "actual",
+   "orig_value": 9.549,
+   "orig_unit": "Tỷ đồng",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-total",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "frequency": "month",
+   "revenue_vnd": 57886000000,
+   "ytd_revenue_vnd": 589300000000,
+   "prev_year_revenue_vnd": 69472000000,
+   "prev_year_ytd_revenue_vnd": 597027000000,
+   "definition": "Doanh thu phát điện theo bản tin SHP (không nêu rõ phạm vi)",
+   "vat_basis": "không rõ",
+   "status": "actual",
+   "orig_value": 57.886,
+   "orig_unit": "Tỷ đồng",
+   "source_id": "m202611"
+  },
+  {
+   "plant_id": "shp-da-dang-2",
    "period_start": "2011-01-01",
    "period_end": "2011-12-31",
    "frequency": "year",
@@ -12431,6 +12571,18 @@
   },
   {
    "plant_id": "shp-da-siat",
+   "frequency": "month",
+   "period": "2026-11",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "n_months": 1,
+   "revenue_vnd": 9549000000,
+   "generation_gwh": 7.409,
+   "avg_price_vnd_per_kwh": 1288.8,
+   "status": "calculated"
+  },
+  {
+   "plant_id": "shp-da-siat",
    "frequency": "quarter",
    "period": "2021Q1",
    "period_start": "2021-01-01",
@@ -13603,6 +13755,18 @@
    "revenue_vnd": 21983000000,
    "generation_gwh": 25.587,
    "avg_price_vnd_per_kwh": 859.1,
+   "status": "calculated"
+  },
+  {
+   "plant_id": "shp-da-dang-2",
+   "frequency": "month",
+   "period": "2026-11",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "n_months": 1,
+   "revenue_vnd": 13933000000,
+   "generation_gwh": 16.202,
+   "avg_price_vnd_per_kwh": 860.0,
    "status": "calculated"
   },
   {
@@ -14783,6 +14947,18 @@
   },
   {
    "plant_id": "shp-da-mbri",
+   "frequency": "month",
+   "period": "2026-11",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "n_months": 1,
+   "revenue_vnd": 34404000000,
+   "generation_gwh": 30.624,
+   "avg_price_vnd_per_kwh": 1123.4,
+   "status": "calculated"
+  },
+  {
+   "plant_id": "shp-da-mbri",
    "frequency": "quarter",
    "period": "2021Q1",
    "period_start": "2021-01-01",
@@ -15959,6 +16135,18 @@
   },
   {
    "plant_id": "shp-total",
+   "frequency": "month",
+   "period": "2026-11",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "n_months": 1,
+   "revenue_vnd": 57886000000,
+   "generation_gwh": 54.235,
+   "avg_price_vnd_per_kwh": 1067.3,
+   "status": "calculated"
+  },
+  {
+   "plant_id": "shp-total",
    "frequency": "quarter",
    "period": "2021Q1",
    "period_start": "2021-01-01",
@@ -16746,7 +16934,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/list_pNN.html"
   },
   {
@@ -16756,7 +16944,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/annual.html"
   },
   {
@@ -16766,7 +16954,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/plant_shp-da-siat.html"
   },
   {
@@ -16776,7 +16964,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/plant_shp-da-dang-2.html"
   },
   {
@@ -16786,7 +16974,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": null,
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/plant_shp-da-mbri.html"
   },
   {
@@ -17476,7 +17664,7 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": "2026-10-05",
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/2026-09_202610054129.html"
   },
   {
@@ -17486,8 +17674,18 @@
    "page": null,
    "extraction_method": "html_parser",
    "publication_date": "2026-11-06",
-   "retrieved_at": "2026-12-09T16:36:29+07:00",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
    "raw_file": "data/raw/hydro/shp/2026-10_202611064131.html"
+  },
+  {
+   "source_id": "m202611",
+   "url": "https://www.shp.vn/tin-tuc/202612094134/san-luong-dien-thuong-pham-va-doanh-thu-phat-dien.aspx",
+   "document": "Sản lượng điện thương phẩm và doanh thu phát điện tháng 11/2026",
+   "page": null,
+   "extraction_method": "html_parser",
+   "publication_date": "2026-12-09",
+   "retrieved_at": "2026-12-10T08:26:01+07:00",
+   "raw_file": "data/raw/hydro/shp/2026-11_202612094134.html"
   }
  ],
  "coverage": [
@@ -17495,8 +17693,8 @@
    "plant_id": "shp-da-siat",
    "frequency": "month",
    "first": "2021-01",
-   "last": "2026-10",
-   "n_obs": 70,
+   "last": "2026-11",
+   "n_obs": 71,
    "missing_periods": []
   },
   {
@@ -17511,8 +17709,8 @@
    "plant_id": "shp-da-dang-2",
    "frequency": "month",
    "first": "2021-01",
-   "last": "2026-10",
-   "n_obs": 70,
+   "last": "2026-11",
+   "n_obs": 71,
    "missing_periods": []
   },
   {
@@ -17527,8 +17725,8 @@
    "plant_id": "shp-da-mbri",
    "frequency": "month",
    "first": "2021-01",
-   "last": "2026-10",
-   "n_obs": 70,
+   "last": "2026-11",
+   "n_obs": 71,
    "missing_periods": []
   },
   {
@@ -17543,8 +17741,8 @@
    "plant_id": "shp-total",
    "frequency": "month",
    "first": "2021-01",
-   "last": "2026-10",
-   "n_obs": 70,
+   "last": "2026-11",
+   "n_obs": 71,
    "missing_periods": []
   },
   {

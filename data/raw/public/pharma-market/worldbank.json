@@ -6,7 +6,7 @@
 "unit":"người",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.TOTL",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "1960":32531933,
@@ -82,7 +82,7 @@
 "unit":"người",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.65UP.TO",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "1960":1568795,
@@ -158,7 +158,7 @@
 "unit":"%",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SP.POP.65UP.TO.ZS",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "1960":4.82232334611042,
@@ -234,7 +234,7 @@
 "unit":"USD/người",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.XPD.CHEX.PC.CD",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "2000":21.0719223,
@@ -268,7 +268,7 @@
 "unit":"USD PPP/người",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.XPD.CHEX.PP.CD",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "2000":107.375613486923,
@@ -302,7 +302,7 @@
 "unit":"%",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.XPD.CHEX.GD.ZS",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "2000":4.10752726,
@@ -336,7 +336,7 @@
 "unit":"%",
 "url":"https://api.worldbank.org/v2/country/VNM/indicator/SH.XPD.OOPC.CH.ZS",
 "lastupdated":"2026-11-11",
-"fetched_at":"2026-12-09T09:05:21Z",
+"fetched_at":"2026-12-10T00:56:09Z",
 "status":"ok",
 "records":{
 "2000":34.58065033,

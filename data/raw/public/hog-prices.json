@@ -963,6 +963,23 @@
     "long-an",
     "tien-giang"
    ]
+  },
+  {
+   "at": "2026-12-10",
+   "ok": true,
+   "source": "baohatinh",
+   "provinces": 13,
+   "latest": "2026-12-09",
+   "errors": [
+    "nhachannuoi: SSLError"
+   ],
+   "skipped": [
+    "bac-giang",
+    "binh-dinh",
+    "binh-duong",
+    "long-an",
+    "tien-giang"
+   ]
   }
  ],
  "sources": {
