@@ -18,6 +18,7 @@
   const version = script.dataset.release;
   const routes = {
     home: {path: '', label: 'Trang tổng'},
+    sectorintel: {path: 'Sector-Intelligence/', label: 'Sector Intelligence'},
     oil: {path: 'Dau-khi/', label: 'Dầu khí'},
     sugar: {path: 'Sugar/', label: 'Đường'},
     bank: {path: 'Bank/', label: 'Ngân hàng'},

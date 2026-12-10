@@ -1,0 +1,2712 @@
+{
+ "schema": 1,
+ "generated": "2026-12-10",
+ "note": "Free-float thật từ Vietcap IQ. Snapshot hiện tại, không point-in-time.",
+ "coverage": {
+  "n_tickers": 300,
+  "n_with_ratio": 300,
+  "missing": []
+ },
+ "tickers": {
+  "AAA": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 196871365,
+   "shares": 393742730,
+   "exchange": "HOSE"
+  },
+  "AAS": {
+   "ratio": 1.0,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 229999521,
+   "shares": 229999521,
+   "exchange": "UPCOM"
+  },
+  "ABB": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1691943497,
+   "shares": 2602989995,
+   "exchange": "UPCOM"
+  },
+  "ABC": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15291750,
+   "shares": 20389000,
+   "exchange": "UPCOM"
+  },
+  "ABI": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 35471671,
+   "shares": 101347632,
+   "exchange": "UPCOM"
+  },
+  "ABW": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 76537450,
+   "shares": 306149800,
+   "exchange": "UPCOM"
+  },
+  "ACB": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4933758663,
+   "shares": 5804421957,
+   "exchange": "HOSE"
+  },
+  "ACV": {
+   "ratio": 0.046,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 164935822,
+   "shares": 3582324023,
+   "exchange": "UPCOM"
+  },
+  "ADS": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 38197363,
+   "shares": 76394727,
+   "exchange": "HOSE"
+  },
+  "AGG": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 99758990,
+   "shares": 181379982,
+   "exchange": "HOSE"
+  },
+  "AGR": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 72602023,
+   "shares": 242006746,
+   "exchange": "HOSE"
+  },
+  "AIC": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15000000,
+   "shares": 100000000,
+   "exchange": "UPCOM"
+  },
+  "ANV": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 79876725,
+   "shares": 266255750,
+   "exchange": "HOSE"
+  },
+  "APG": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 167716456,
+   "shares": 223621942,
+   "exchange": "HOSE"
+  },
+  "APS": {
+   "ratio": 0.9,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 74700000,
+   "shares": 83000000,
+   "exchange": "HNX"
+  },
+  "ART": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 92076383,
+   "shares": 96922509,
+   "exchange": "UPCOM"
+  },
+  "ASM": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 183237382,
+   "shares": 407194183,
+   "exchange": "HOSE"
+  },
+  "AST": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 10799985,
+   "shares": 53999929,
+   "exchange": "HOSE"
+  },
+  "BAB": {
+   "ratio": 0.9,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1037295644,
+   "shares": 1152550716,
+   "exchange": "HNX"
+  },
+  "BAF": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 288612104,
+   "shares": 412303006,
+   "exchange": "HOSE"
+  },
+  "BCC": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 36962944,
+   "shares": 123209812,
+   "exchange": "HNX"
+  },
+  "BCM": {
+   "ratio": 0.0338,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 34983000,
+   "shares": 1035000000,
+   "exchange": "HOSE"
+  },
+  "BFC": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 17150397,
+   "shares": 57167993,
+   "exchange": "HOSE"
+  },
+  "BHI": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15000000,
+   "shares": 100000000,
+   "exchange": "UPCOM"
+  },
+  "BHN": {
+   "ratio": 0.007,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1622600,
+   "shares": 231800000,
+   "exchange": "HOSE"
+  },
+  "BIC": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 30310058,
+   "shares": 202067057,
+   "exchange": "HOSE"
+  },
+  "BID": {
+   "ratio": 0.06,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 550528770,
+   "shares": 9175479501,
+   "exchange": "HOSE"
+  },
+  "BLI": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 11999895,
+   "shares": 59999474,
+   "exchange": "UPCOM"
+  },
+  "BMI": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 49680191,
+   "shares": 165600639,
+   "exchange": "HOSE"
+  },
+  "BMP": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 28651328,
+   "shares": 81860938,
+   "exchange": "HOSE"
+  },
+  "BMS": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 53787009,
+   "shares": 215148036,
+   "exchange": "UPCOM"
+  },
+  "BRR": {
+   "ratio": 0.0253,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2847600,
+   "shares": 112500000,
+   "exchange": "UPCOM"
+  },
+  "BSH": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4500000,
+   "shares": 18000000,
+   "exchange": "UPCOM"
+  },
+  "BSI": {
+   "ratio": 0.14,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 37786216,
+   "shares": 269901549,
+   "exchange": "HOSE"
+  },
+  "BSL": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15750000,
+   "shares": 45000000,
+   "exchange": "UPCOM"
+  },
+  "BSP": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5625000,
+   "shares": 12500000,
+   "exchange": "UPCOM"
+  },
+  "BSQ": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15750000,
+   "shares": 45000000,
+   "exchange": "UPCOM"
+  },
+  "BSR": {
+   "ratio": 0.08,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 400583974,
+   "shares": 5007299686,
+   "exchange": "HOSE"
+  },
+  "BTP": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 12097120,
+   "shares": 60485600,
+   "exchange": "HOSE"
+  },
+  "BVB": {
+   "ratio": 0.797,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 774602626,
+   "shares": 971897900,
+   "exchange": "HOSE"
+  },
+  "BVH": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 74232276,
+   "shares": 742322764,
+   "exchange": "HOSE"
+  },
+  "BVS": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 32490065,
+   "shares": 72200145,
+   "exchange": "HNX"
+  },
+  "C4G": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 303705641,
+   "shares": 357300754,
+   "exchange": "UPCOM"
+  },
+  "CAP": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 8398480,
+   "shares": 15269965,
+   "exchange": "HNX"
+  },
+  "CDN": {
+   "ratio": 0.0472,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4669400,
+   "shares": 99000000,
+   "exchange": "HNX"
+  },
+  "CEO": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 506409391,
+   "shares": 595775755,
+   "exchange": "HNX"
+  },
+  "CHP": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 47297422,
+   "shares": 157658076,
+   "exchange": "HOSE"
+  },
+  "CII": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 638386026,
+   "shares": 671985291,
+   "exchange": "HOSE"
+  },
+  "CMX": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 40759596,
+   "shares": 101898990,
+   "exchange": "HOSE"
+  },
+  "CNG": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 10529789,
+   "shares": 35099298,
+   "exchange": "HOSE"
+  },
+  "CSI": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 7560000,
+   "shares": 16800000,
+   "exchange": "UPCOM"
+  },
+  "CSM": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 36268841,
+   "shares": 103625262,
+   "exchange": "HOSE"
+  },
+  "CSV": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 38674968,
+   "shares": 110499910,
+   "exchange": "HOSE"
+  },
+  "CTD": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 61502771,
+   "shares": 111823220,
+   "exchange": "HOSE"
+  },
+  "CTF": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 43044236,
+   "shares": 95653859,
+   "exchange": "HOSE"
+  },
+  "CTG": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1165041695,
+   "shares": 7766944637,
+   "exchange": "HOSE"
+  },
+  "CTR": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 44838336,
+   "shares": 128109533,
+   "exchange": "HOSE"
+  },
+  "CTS": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 68061234,
+   "shares": 272244939,
+   "exchange": "HOSE"
+  },
+  "D2D": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 13616883,
+   "shares": 30259742,
+   "exchange": "HOSE"
+  },
+  "DBC": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 301732549,
+   "shares": 431046499,
+   "exchange": "HOSE"
+  },
+  "DBD": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 66142483,
+   "shares": 94489262,
+   "exchange": "HOSE"
+  },
+  "DCM": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 132350000,
+   "shares": 529400000,
+   "exchange": "HOSE"
+  },
+  "DDV": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 58443960,
+   "shares": 146109900,
+   "exchange": "UPCOM"
+  },
+  "DGC": {
+   "ratio": 0.6041,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 229424139,
+   "shares": 379778413,
+   "exchange": "HOSE"
+  },
+  "DGW": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 111680500,
+   "shares": 223361000,
+   "exchange": "HOSE"
+  },
+  "DHA": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5888429,
+   "shares": 14721073,
+   "exchange": "HOSE"
+  },
+  "DHB": {
+   "ratio": 0.0234,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 6369000,
+   "shares": 272200000,
+   "exchange": "UPCOM"
+  },
+  "DHG": {
+   "ratio": 0.06,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 7844764,
+   "shares": 130746071,
+   "exchange": "HOSE"
+  },
+  "DIG": {
+   "ratio": 1.0,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 844192763,
+   "shares": 844192763,
+   "exchange": "HOSE"
+  },
+  "DMC": {
+   "ratio": 0.135,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4688208,
+   "shares": 34727465,
+   "exchange": "HOSE"
+  },
+  "DNP": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 70483018,
+   "shares": 140966036,
+   "exchange": "HNX"
+  },
+  "DPG": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 65222902,
+   "shares": 118587096,
+   "exchange": "HOSE"
+  },
+  "DPM": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 271970008,
+   "shares": 679925021,
+   "exchange": "HOSE"
+  },
+  "DPR": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 78197339,
+   "shares": 173771864,
+   "exchange": "HOSE"
+  },
+  "DRC": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 77214641,
+   "shares": 154429283,
+   "exchange": "HOSE"
+  },
+  "DRG": {
+   "ratio": 0.0106,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1658400,
+   "shares": 155800000,
+   "exchange": "UPCOM"
+  },
+  "DRI": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 40260000,
+   "shares": 73200000,
+   "exchange": "UPCOM"
+  },
+  "DSC": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 41754414,
+   "shares": 278362761,
+   "exchange": "HOSE"
+  },
+  "DSE": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 107062451,
+   "shares": 428249806,
+   "exchange": "HOSE"
+  },
+  "DTK": {
+   "ratio": 0.0073,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4958975,
+   "shares": 682767475,
+   "exchange": "HNX"
+  },
+  "DVN": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 82950000,
+   "shares": 237000000,
+   "exchange": "UPCOM"
+  },
+  "DVP": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 10000000,
+   "shares": 40000000,
+   "exchange": "HOSE"
+  },
+  "DXG": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 951078723,
+   "shares": 1268104965,
+   "exchange": "HOSE"
+  },
+  "DXS": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 231641249,
+   "shares": 579103124,
+   "exchange": "HOSE"
+  },
+  "EIB": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1490176485,
+   "shares": 1862720607,
+   "exchange": "HOSE"
+  },
+  "ELC": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 76536270,
+   "shares": 117748108,
+   "exchange": "HOSE"
+  },
+  "EVS": {
+   "ratio": 0.9,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 148320556,
+   "shares": 164800618,
+   "exchange": "HNX"
+  },
+  "FCN": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 102335353,
+   "shares": 157439005,
+   "exchange": "HOSE"
+  },
+  "FMC": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 13077777,
+   "shares": 65388889,
+   "exchange": "HOSE"
+  },
+  "FOX": {
+   "ratio": 0.0417,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 35423001,
+   "shares": 849577982,
+   "exchange": "UPCOM"
+  },
+  "FRT": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 98348279,
+   "shares": 178815054,
+   "exchange": "HOSE"
+  },
+  "FTS": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 152366318,
+   "shares": 380915795,
+   "exchange": "HOSE"
+  },
+  "GAS": {
+   "ratio": 0.05,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 120647487,
+   "shares": 2412949756,
+   "exchange": "HOSE"
+  },
+  "GEG": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 112866157,
+   "shares": 376220525,
+   "exchange": "HOSE"
+  },
+  "GEX": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 915929950,
+   "shares": 1308471358,
+   "exchange": "HOSE"
+  },
+  "GIL": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 81276974,
+   "shares": 101596218,
+   "exchange": "HOSE"
+  },
+  "GMD": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 616870522,
+   "shares": 649337392,
+   "exchange": "HOSE"
+  },
+  "GSP": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 22280526,
+   "shares": 74268420,
+   "exchange": "HOSE"
+  },
+  "GVR": {
+   "ratio": 0.04,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 160000000,
+   "shares": 4000000000,
+   "exchange": "HOSE"
+  },
+  "HAC": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 32294098,
+   "shares": 129176390,
+   "exchange": "UPCOM"
+  },
+  "HAD": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1800000,
+   "shares": 4000000,
+   "exchange": "HNX"
+  },
+  "HAG": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 697069605,
+   "shares": 1267399283,
+   "exchange": "HOSE"
+  },
+  "HAH": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 86328180,
+   "shares": 191840401,
+   "exchange": "HOSE"
+  },
+  "HAT": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1093050,
+   "shares": 3123000,
+   "exchange": "HNX"
+  },
+  "HAX": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 59091824,
+   "shares": 107439681,
+   "exchange": "HOSE"
+  },
+  "HBC": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 318906013,
+   "shares": 398632516,
+   "exchange": "UPCOM"
+  },
+  "HBS": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 9899994,
+   "shares": 32999980,
+   "exchange": "HNX"
+  },
+  "HCD": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 28551128,
+   "shares": 71377821,
+   "exchange": "HOSE"
+  },
+  "HCM": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 754570210,
+   "shares": 1371945838,
+   "exchange": "HOSE"
+  },
+  "HDB": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5205487375,
+   "shares": 6506859219,
+   "exchange": "HOSE"
+  },
+  "HDG": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 203478666,
+   "shares": 406957333,
+   "exchange": "HOSE"
+  },
+  "HHV": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 488335104,
+   "shares": 574511888,
+   "exchange": "HOSE"
+  },
+  "HII": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 33148357,
+   "shares": 73663016,
+   "exchange": "HOSE"
+  },
+  "HND": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 50000000,
+   "shares": 500000000,
+   "exchange": "UPCOM"
+  },
+  "HNG": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 831415421,
+   "shares": 1108553895,
+   "exchange": "UPCOM"
+  },
+  "HNM": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 11100000,
+   "shares": 44400000,
+   "exchange": "UPCOM"
+  },
+  "HPA": {
+   "ratio": 0.12,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 34200000,
+   "shares": 285000000,
+   "exchange": "HOSE"
+  },
+  "HPG": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5065778712,
+   "shares": 8442964520,
+   "exchange": "HOSE"
+  },
+  "HRC": {
+   "ratio": 0.11,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 3322728,
+   "shares": 30206622,
+   "exchange": "HOSE"
+  },
+  "HSG": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 484357622,
+   "shares": 807262704,
+   "exchange": "HOSE"
+  },
+  "HT1": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 95397477,
+   "shares": 381589911,
+   "exchange": "HOSE"
+  },
+  "HTG": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15120837,
+   "shares": 43202392,
+   "exchange": "HOSE"
+  },
+  "HUT": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 801214185,
+   "shares": 1068285581,
+   "exchange": "HNX"
+  },
+  "HVN": {
+   "ratio": 0.0785,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 244252610,
+   "shares": 3111498211,
+   "exchange": "HOSE"
+  },
+  "HVT": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 9614516,
+   "shares": 27470046,
+   "exchange": "HNX"
+  },
+  "ICT": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 14483250,
+   "shares": 32185000,
+   "exchange": "HOSE"
+  },
+  "IDC": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 292212804,
+   "shares": 417446864,
+   "exchange": "HNX"
+  },
+  "IDI": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 122927700,
+   "shares": 273172668,
+   "exchange": "HOSE"
+  },
+  "IDP": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15451118,
+   "shares": 61804472,
+   "exchange": "UPCOM"
+  },
+  "IMP": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15400896,
+   "shares": 154008962,
+   "exchange": "HOSE"
+  },
+  "IVS": {
+   "ratio": 1.0,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 104923336,
+   "shares": 104923336,
+   "exchange": "HNX"
+  },
+  "KAI": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 600000000,
+   "shares": 750000000,
+   "exchange": "UPCOM"
+  },
+  "KBC": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 612140593,
+   "shares": 941754759,
+   "exchange": "HOSE"
+  },
+  "KDC": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 138172650,
+   "shares": 276345300,
+   "exchange": "HOSE"
+  },
+  "KDH": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 747178622,
+   "shares": 1245297704,
+   "exchange": "HOSE"
+  },
+  "KLB": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 449393002,
+   "shares": 748988337,
+   "exchange": "HOSE"
+  },
+  "KSB": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 85832777,
+   "shares": 114443703,
+   "exchange": "HOSE"
+  },
+  "KTS": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4056000,
+   "shares": 5070000,
+   "exchange": "HNX"
+  },
+  "LAS": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 39499740,
+   "shares": 112856400,
+   "exchange": "HNX"
+  },
+  "LCG": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 196272022,
+   "shares": 206602129,
+   "exchange": "HOSE"
+  },
+  "LHG": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 25006005,
+   "shares": 50012010,
+   "exchange": "HOSE"
+  },
+  "LPB": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2539189785,
+   "shares": 2987282100,
+   "exchange": "HOSE"
+  },
+  "LPS": {
+   "ratio": 0.2067,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 291171676,
+   "shares": 1408668000,
+   "exchange": "HOSE"
+  },
+  "LSS": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 36010636,
+   "shares": 90026592,
+   "exchange": "HOSE"
+  },
+  "LTG": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 45333659,
+   "shares": 100741465,
+   "exchange": "OTC"
+  },
+  "MBB": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5134315300,
+   "shares": 10268630600,
+   "exchange": "HOSE"
+  },
+  "MBS": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 350326693,
+   "shares": 1000933410,
+   "exchange": "HNX"
+  },
+  "MCM": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 38500000,
+   "shares": 110000000,
+   "exchange": "HOSE"
+  },
+  "MFS": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4590936,
+   "shares": 7062979,
+   "exchange": "UPCOM"
+  },
+  "MIG": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 52875865,
+   "shares": 211503463,
+   "exchange": "HOSE"
+  },
+  "MML": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 34510943,
+   "shares": 345109429,
+   "exchange": "UPCOM"
+  },
+  "MPC": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 140382550,
+   "shares": 401093000,
+   "exchange": "UPCOM"
+  },
+  "MSB": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 3042000000,
+   "shares": 4680000000,
+   "exchange": "HOSE"
+  },
+  "MSH": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 45008408,
+   "shares": 112521020,
+   "exchange": "HOSE"
+  },
+  "MSN": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 876224766,
+   "shares": 1460374611,
+   "exchange": "HOSE"
+  },
+  "MWG": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1106770564,
+   "shares": 1475694086,
+   "exchange": "HOSE"
+  },
+  "NAB": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1834998939,
+   "shares": 2158822282,
+   "exchange": "HOSE"
+  },
+  "NCT": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 7849719,
+   "shares": 26165732,
+   "exchange": "HOSE"
+  },
+  "NFC": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 3146252,
+   "shares": 15731260,
+   "exchange": "HNX"
+  },
+  "NHH": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 28241000,
+   "shares": 112964000,
+   "exchange": "HOSE"
+  },
+  "NKG": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 344626772,
+   "shares": 492323961,
+   "exchange": "HOSE"
+  },
+  "NLG": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 388077906,
+   "shares": 485097383,
+   "exchange": "HOSE"
+  },
+  "NSC": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 3514903,
+   "shares": 17574516,
+   "exchange": "HOSE"
+  },
+  "NT2": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 86362808,
+   "shares": 287876029,
+   "exchange": "HOSE"
+  },
+  "NTC": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 7199994,
+   "shares": 23999980,
+   "exchange": "HOSE"
+  },
+  "NTL": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 73187940,
+   "shares": 121979900,
+   "exchange": "HOSE"
+  },
+  "NTP": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 51311301,
+   "shares": 205245204,
+   "exchange": "HNX"
+  },
+  "NVB": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1316084738,
+   "shares": 2924632751,
+   "exchange": "HNX"
+  },
+  "NVL": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2245091592,
+   "shares": 3207273704,
+   "exchange": "HOSE"
+  },
+  "OCB": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1071878544,
+   "shares": 3062510126,
+   "exchange": "HOSE"
+  },
+  "OIL": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 206845900,
+   "shares": 1034229500,
+   "exchange": "UPCOM"
+  },
+  "ORS": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 311965452,
+   "shares": 623930904,
+   "exchange": "HOSE"
+  },
+  "PAN": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 112802924,
+   "shares": 250673166,
+   "exchange": "HOSE"
+  },
+  "PC1": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 212838310,
+   "shares": 472974024,
+   "exchange": "HOSE"
+  },
+  "PDN": {
+   "ratio": 0.14,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 7779214,
+   "shares": 55565820,
+   "exchange": "HOSE"
+  },
+  "PDR": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 598685627,
+   "shares": 997809379,
+   "exchange": "HOSE"
+  },
+  "PET": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 100583443,
+   "shares": 154743759,
+   "exchange": "HOSE"
+  },
+  "PGB": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 485486230,
+   "shares": 882702236,
+   "exchange": "UPCOM"
+  },
+  "PGI": {
+   "ratio": 0.1665,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 18464317,
+   "shares": 110896796,
+   "exchange": "HOSE"
+  },
+  "PGV": {
+   "ratio": 0.0079,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 9585425,
+   "shares": 1213344881,
+   "exchange": "HOSE"
+  },
+  "PHP": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 32696000,
+   "shares": 326960000,
+   "exchange": "UPCOM"
+  },
+  "PHR": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 85364229,
+   "shares": 243897799,
+   "exchange": "HOSE"
+  },
+  "PHS": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 37501399,
+   "shares": 250009329,
+   "exchange": "UPCOM"
+  },
+  "PLC": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 20199391,
+   "shares": 80797566,
+   "exchange": "HNX"
+  },
+  "PLP": {
+   "ratio": 0.4749,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 42740927,
+   "shares": 89999847,
+   "exchange": "HOSE"
+  },
+  "PLX": {
+   "ratio": 0.11,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 142326588,
+   "shares": 1293878081,
+   "exchange": "HOSE"
+  },
+  "PNJ": {
+   "ratio": 0.8,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 409377567,
+   "shares": 511721959,
+   "exchange": "HOSE"
+  },
+  "POM": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 167126128,
+   "shares": 278543546,
+   "exchange": "UPCOM"
+  },
+  "POT": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4857502,
+   "shares": 19430006,
+   "exchange": "HNX"
+  },
+  "POW": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 613569137,
+   "shares": 3067845688,
+   "exchange": "HOSE"
+  },
+  "PPC": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 96183916,
+   "shares": 320613054,
+   "exchange": "HOSE"
+  },
+  "PRE": {
+   "ratio": 0.11,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 11484000,
+   "shares": 104400000,
+   "exchange": "HNX"
+  },
+  "PSI": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 23936520,
+   "shares": 59841300,
+   "exchange": "HNX"
+  },
+  "PTB": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 55223890,
+   "shares": 100407074,
+   "exchange": "HOSE"
+  },
+  "PTI": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 54266458,
+   "shares": 120592129,
+   "exchange": "HNX"
+  },
+  "PVB": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 10799999,
+   "shares": 21599998,
+   "exchange": "HNX"
+  },
+  "PVD": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 463871095,
+   "shares": 927742191,
+   "exchange": "HOSE"
+  },
+  "PVI": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 64416243,
+   "shares": 257664972,
+   "exchange": "HNX"
+  },
+  "PVP": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 36295858,
+   "shares": 103702452,
+   "exchange": "HOSE"
+  },
+  "PVS": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 306849658,
+   "shares": 613699317,
+   "exchange": "HNX"
+  },
+  "PVT": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 258459469,
+   "shares": 516918938,
+   "exchange": "HOSE"
+  },
+  "QNS": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 275736115,
+   "shares": 367648153,
+   "exchange": "UPCOM"
+  },
+  "QTP": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 90000000,
+   "shares": 450000000,
+   "exchange": "UPCOM"
+  },
+  "REE": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 218189662,
+   "shares": 623399036,
+   "exchange": "HOSE"
+  },
+  "RTB": {
+   "ratio": 0.0154,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1354447,
+   "shares": 87945000,
+   "exchange": "UPCOM"
+  },
+  "SAB": {
+   "ratio": 0.11,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 141081860,
+   "shares": 1282562372,
+   "exchange": "HOSE"
+  },
+  "SAS": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 20017787,
+   "shares": 133451910,
+   "exchange": "UPCOM"
+  },
+  "SBA": {
+   "ratio": 0.5493,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 34886292,
+   "shares": 63510454,
+   "exchange": "HOSE"
+  },
+  "SBL": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 6606600,
+   "shares": 12012000,
+   "exchange": "UPCOM"
+  },
+  "SBS": {
+   "ratio": 0.9,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 140496840,
+   "shares": 156107600,
+   "exchange": "UPCOM"
+  },
+  "SBT": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 420585369,
+   "shares": 934634155,
+   "exchange": "HOSE"
+  },
+  "SCS": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 43158456,
+   "shares": 95907682,
+   "exchange": "HOSE"
+  },
+  "SFG": {
+   "ratio": 0.2494,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 11945595,
+   "shares": 47897333,
+   "exchange": "HOSE"
+  },
+  "SGB": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 90204933,
+   "shares": 360819732,
+   "exchange": "UPCOM"
+  },
+  "SGN": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 6699718,
+   "shares": 33498591,
+   "exchange": "HOSE"
+  },
+  "SGP": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 21629496,
+   "shares": 216294961,
+   "exchange": "UPCOM"
+  },
+  "SGT": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 37000802,
+   "shares": 148003208,
+   "exchange": "HOSE"
+  },
+  "SHB": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4007777878,
+   "shares": 5343703838,
+   "exchange": "HOSE"
+  },
+  "SHP": {
+   "ratio": 0.2411,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 24400851,
+   "shares": 101206352,
+   "exchange": "HOSE"
+  },
+  "SHS": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 854489109,
+   "shares": 899462220,
+   "exchange": "HNX"
+  },
+  "SIP": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 108950824,
+   "shares": 242112943,
+   "exchange": "HOSE"
+  },
+  "SLS": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4895972,
+   "shares": 9791945,
+   "exchange": "HNX"
+  },
+  "SMB": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 10446326,
+   "shares": 29846648,
+   "exchange": "HOSE"
+  },
+  "SMC": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 60725640,
+   "shares": 110410256,
+   "exchange": "HOSE"
+  },
+  "SRC": {
+   "ratio": 0.14,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5107441,
+   "shares": 36481727,
+   "exchange": "HOSE"
+  },
+  "SSB": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1907840000,
+   "shares": 3468800000,
+   "exchange": "HOSE"
+  },
+  "SSC": {
+   "ratio": 0.0359,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 476457,
+   "shares": 13271785,
+   "exchange": "HOSE"
+  },
+  "SSI": {
+   "ratio": 0.7,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2100350583,
+   "shares": 3000500833,
+   "exchange": "HOSE"
+  },
+  "STB": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1790954930,
+   "shares": 1885215716,
+   "exchange": "HOSE"
+  },
+  "STG": {
+   "ratio": 0.0059,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 579695,
+   "shares": 98253357,
+   "exchange": "HOSE"
+  },
+  "STK": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 46240506,
+   "shares": 154135020,
+   "exchange": "HOSE"
+  },
+  "SVC": {
+   "ratio": 0.06,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5596067,
+   "shares": 93267789,
+   "exchange": "HOSE"
+  },
+  "SZC": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 71994345,
+   "shares": 179985863,
+   "exchange": "HOSE"
+  },
+  "TAR": {
+   "ratio": 0.9,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 70487799,
+   "shares": 78319777,
+   "exchange": "UPCOM"
+  },
+  "TCB": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5846145546,
+   "shares": 10629355539,
+   "exchange": "HOSE"
+  },
+  "TCH": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 601987684,
+   "shares": 1003312808,
+   "exchange": "HOSE"
+  },
+  "TCI": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 34686289,
+   "shares": 115620964,
+   "exchange": "HOSE"
+  },
+  "TCL": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 13571296,
+   "shares": 30158436,
+   "exchange": "HOSE"
+  },
+  "TCM": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 52937382,
+   "shares": 117638627,
+   "exchange": "HOSE"
+  },
+  "TCX": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 499400973,
+   "shares": 3329339823,
+   "exchange": "HOSE"
+  },
+  "TDP": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 36074283,
+   "shares": 103069382,
+   "exchange": "HOSE"
+  },
+  "THB": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 3998600,
+   "shares": 11424570,
+   "exchange": "HNX"
+  },
+  "TIP": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 19502357,
+   "shares": 65007857,
+   "exchange": "HOSE"
+  },
+  "TLH": {
+   "ratio": 0.65,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 73008011,
+   "shares": 112320017,
+   "exchange": "HOSE"
+  },
+  "TMP": {
+   "ratio": 0.06,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4200000,
+   "shares": 70000000,
+   "exchange": "HOSE"
+  },
+  "TMT": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 7375596,
+   "shares": 36877980,
+   "exchange": "HOSE"
+  },
+  "TNC": {
+   "ratio": 0.1256,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2417800,
+   "shares": 19250000,
+   "exchange": "HOSE"
+  },
+  "TNG": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 77238759,
+   "shares": 128731266,
+   "exchange": "HNX"
+  },
+  "TNH": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 82863471,
+   "shares": 165726943,
+   "exchange": "HOSE"
+  },
+  "TPB": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1595067448,
+   "shares": 3190134896,
+   "exchange": "HOSE"
+  },
+  "TPP": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 31443141,
+   "shares": 62886282,
+   "exchange": "HNX"
+  },
+  "TRA": {
+   "ratio": 0.12,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 9948129,
+   "shares": 82901080,
+   "exchange": "HOSE"
+  },
+  "TRC": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 36000000,
+   "shares": 120000000,
+   "exchange": "HOSE"
+  },
+  "TTA": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 62495680,
+   "shares": 178559087,
+   "exchange": "HOSE"
+  },
+  "TTN": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 14691000,
+   "shares": 36727500,
+   "exchange": "UPCOM"
+  },
+  "TV2": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 30386774,
+   "shares": 67526165,
+   "exchange": "HOSE"
+  },
+  "TVB": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 21824303,
+   "shares": 109121519,
+   "exchange": "HOSE"
+  },
+  "TVN": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 67800000,
+   "shares": 678000000,
+   "exchange": "UPCOM"
+  },
+  "TVS": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 110089564,
+   "shares": 244643477,
+   "exchange": "HOSE"
+  },
+  "UPS": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4808565,
+   "shares": 32057100,
+   "exchange": "UPCOM"
+  },
+  "VAB": {
+   "ratio": 0.85,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 766763784,
+   "shares": 902075041,
+   "exchange": "HOSE"
+  },
+  "VAF": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 4143188,
+   "shares": 41431882,
+   "exchange": "UPCOM"
+  },
+  "VBB": {
+   "ratio": 0.2016,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 298515824,
+   "shares": 1480733255,
+   "exchange": "HOSE"
+  },
+  "VCB": {
+   "ratio": 0.11,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 919124260,
+   "shares": 8355675094,
+   "exchange": "HOSE"
+  },
+  "VCG": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 383996934,
+   "shares": 698176245,
+   "exchange": "HOSE"
+  },
+  "VCI": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 864173943,
+   "shares": 1152231925,
+   "exchange": "HOSE"
+  },
+  "VCK": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 608729926,
+   "shares": 2434919704,
+   "exchange": "HOSE"
+  },
+  "VDS": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 119680000,
+   "shares": 299200000,
+   "exchange": "HOSE"
+  },
+  "VEA": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 199320000,
+   "shares": 1328800000,
+   "exchange": "UPCOM"
+  },
+  "VFS": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 132238545,
+   "shares": 293863435,
+   "exchange": "HNX"
+  },
+  "VGC": {
+   "ratio": 0.12,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 53802000,
+   "shares": 448350000,
+   "exchange": "HOSE"
+  },
+  "VGG": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 15435000,
+   "shares": 44100000,
+   "exchange": "UPCOM"
+  },
+  "VGI": {
+   "ratio": 0.0097,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 29598800,
+   "shares": 3043811200,
+   "exchange": "UPCOM"
+  },
+  "VGS": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 33838285,
+   "shares": 61524155,
+   "exchange": "HNX"
+  },
+  "VGT": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 175000000,
+   "shares": 500000000,
+   "exchange": "UPCOM"
+  },
+  "VHC": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 83781263,
+   "shares": 209453159,
+   "exchange": "HOSE"
+  },
+  "VHM": {
+   "ratio": 0.3,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2464447202,
+   "shares": 8214824008,
+   "exchange": "HOSE"
+  },
+  "VIB": {
+   "ratio": 0.6,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2241231751,
+   "shares": 3735386252,
+   "exchange": "HOSE"
+  },
+  "VIG": {
+   "ratio": 1.0,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 45133300,
+   "shares": 45133300,
+   "exchange": "HNX"
+  },
+  "VIP": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 34235470,
+   "shares": 68470941,
+   "exchange": "HOSE"
+  },
+  "VIX": {
+   "ratio": 1.0,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2572788533,
+   "shares": 2572788533,
+   "exchange": "HOSE"
+  },
+  "VJC": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 384546480,
+   "shares": 769092961,
+   "exchange": "HOSE"
+  },
+  "VLB": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 9344112,
+   "shares": 46720560,
+   "exchange": "UPCOM"
+  },
+  "VNA": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5099994,
+   "shares": 33999960,
+   "exchange": "UPCOM"
+  },
+  "VND": {
+   "ratio": 0.75,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1141724931,
+   "shares": 1522299908,
+   "exchange": "HOSE"
+  },
+  "VNM": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 835982178,
+   "shares": 2089955445,
+   "exchange": "HOSE"
+  },
+  "VNR": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 42132254,
+   "shares": 210661274,
+   "exchange": "HNX"
+  },
+  "VOS": {
+   "ratio": 0.5,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 70000000,
+   "shares": 140000000,
+   "exchange": "HOSE"
+  },
+  "VPB": {
+   "ratio": 0.55,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 5500000000,
+   "shares": 10000000000,
+   "exchange": "HOSE"
+  },
+  "VPX": {
+   "ratio": 0.2,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 543749603,
+   "shares": 2718748019,
+   "exchange": "HOSE"
+  },
+  "VRE": {
+   "ratio": 0.4,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 908927364,
+   "shares": 2272318410,
+   "exchange": "HOSE"
+  },
+  "VSC": {
+   "ratio": 0.95,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 355651843,
+   "shares": 374370362,
+   "exchange": "HOSE"
+  },
+  "VSF": {
+   "ratio": 0.25,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 125000000,
+   "shares": 500000000,
+   "exchange": "UPCOM"
+  },
+  "VSH": {
+   "ratio": 0.1666,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 39357792,
+   "shares": 236241246,
+   "exchange": "HOSE"
+  },
+  "VTC": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 1864663,
+   "shares": 5327610,
+   "exchange": "HNX"
+  },
+  "VTO": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 35939999,
+   "shares": 79866666,
+   "exchange": "HOSE"
+  },
+  "VTZ": {
+   "ratio": 0.35,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 26655941,
+   "shares": 76159833,
+   "exchange": "HNX"
+  },
+  "VUA": {
+   "ratio": 0.1,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 20000000,
+   "shares": 200000000,
+   "exchange": "UPCOM"
+  },
+  "WSB": {
+   "ratio": 0.15,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 2175000,
+   "shares": 14500000,
+   "exchange": "UPCOM"
+  },
+  "WSS": {
+   "ratio": 0.45,
+   "source": "Vietcap IQ (public_info_get_company_information.ffp)",
+   "as_of": "2026-12-10",
+   "method": "Tỷ lệ free-float hiện tại do Vietcap IQ công bố (ffp/100); không có lịch sử, áp dụng cho toàn bộ lịch sử (không point-in-time)",
+   "ff_shares": 22635000,
+   "shares": 50300000,
+   "exchange": "HNX"
+  }
+ }
+}

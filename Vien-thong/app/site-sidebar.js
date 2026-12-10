@@ -37,6 +37,8 @@
     const m = all.find(x => x.it.key === cur.key && x.it.sub && x.it.sub === cur.sub) || all.find(x => x.it.key === cur.key && !x.it.sub);
     return m ? {hit: m.it, path: m.path} : {hit: null, path: []};
   }
+  // Tiêu đề nhóm đầu ("Ngành") có thể là mục bấm được (NAV.groups[0].key, vd. sectorintel): bấm chữ mở trang tổng quan, chevron riêng mở/đóng danh sách.
+  const ROOT_ID = 'root', rootKey = NAV.groups[0].key || '';
   const groupId = it => 'g-' + it.label.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
   // Biểu tượng đường nét (kiểu Lucide, ISC) nhúng sẵn, không tải từ ngoài.
@@ -93,6 +95,7 @@
   // Điện thoại: dải ngang. Hàng 1 là ngành và nhóm; chạm nhóm thì hàng 2 hiện ngành con.
   function stripHtml(act) {
     const top = NAV.groups[0].items.filter(it => !it.soon);
+    const lead = rootKey ? `<a class="fs-sbchip lead${act.root ? ' on' : ''}" href="${esc(hrefOf({key: rootKey}) || '#')}"${act.root ? ' aria-current="page"' : ''}>${esc(NAV.groups[0].short || NAV.groups[0].title)}</a>` : '';
     const chip = (it, extra) => {
       const on = it === act.hit || (it.children && act.path.includes(it));
       if (it.children) return `<button type="button" class="fs-sbchip grp${on ? ' on' : ''}" data-g="${groupId(it)}" aria-expanded="false">${esc(it.label)}<b class="fs-sb-chev" aria-hidden="true"></b></button>`;
@@ -102,19 +105,27 @@
       const kids = it.children.filter(c => !c.soon), all = it.key ? [chip({key: it.key, label: 'Toàn ngành'}, 'Toàn ngành')] : [];
       return `<div class="fs-strip-sub" data-g="${groupId(it)}" hidden>${all.join('')}${kids.map(c => chip(c)).join('')}</div>`;
     }).join('');
-    return `<div class="fs-strip-row">${top.map(it => chip(it)).join('')}</div>${subs}`;
+    return `<div class="fs-strip-row">${lead}${top.map(it => chip(it)).join('')}</div>${subs}`;
   }
 
   function build() {
     if (document.querySelector('.fs-sb')) return;
     const cur = current(), act = activeItem(cur);
+    act.root = !!rootKey && cur.key === rootKey;
+    const rootOpen = opened[ROOT_ID] !== false;
+    const groupHead = (g, gi) => {
+      const ico = gi ? '' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 12V7M8 12V3M12 12V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+      if (gi || !rootKey) return `<div class="fs-sb-h${gi ? ' sub' : ''}">${ico}${esc(g.title)}</div>`;
+      const h = hrefOf({key: rootKey}) || '#';
+      return `<div class="fs-sb-h link${act.root ? ' on' : ''}"><a class="fs-sb-hlink" href="${esc(h)}" title="${esc(g.hint || g.title)}"${act.root ? ' aria-current="page"' : ''}>${ico}${esc(g.title)}</a><button type="button" class="fs-sb-tog" data-g="${ROOT_ID}" aria-expanded="${rootOpen}" aria-controls="fs-sb-${ROOT_ID}" aria-label="Mở hoặc đóng danh sách ngành"></button></div>`;
+    };
     const homeA = document.querySelector('.fs-brandbar a[data-site-route="home"]'), logo = homeA?.querySelector('img');
     const sb = document.createElement('aside'); sb.className = 'fs-sb'; sb.setAttribute('aria-label', 'Danh mục ngành');
     sb.innerHTML = `<div class="fs-sb-top"><a class="fs-sb-logo" href="${esc(homeA?.href || hrefOf({key: 'home'}) || '../')}" aria-label="FinSuccess · trang tổng">${logo ? `<img src="${esc(logo.src)}" alt="FinSuccess">` : 'FinSuccess'}</a>`
       + '<button type="button" class="fs-sb-fold" aria-controls="fs-sb-body"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>'
       + '<button type="button" class="fs-sb-rail" aria-label="Mở thanh ngành"><span>Ngành</span></button>'
       + '<div class="fs-sb-search"></div><nav class="fs-sb-tree" id="fs-sb-body" aria-label="Ngành">'
-      + NAV.groups.map((g, gi) => `<div class="fs-sb-h${gi ? ' sub' : ''}">${gi ? '' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14h12M4 12V7M8 12V3M12 12V9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>'}${esc(g.title)}</div><ul>${g.items.map(it => itemHtml(it, act, 0)).join('')}</ul>`).join('')
+      + NAV.groups.map((g, gi) => groupHead(g, gi) + `<ul${!gi && rootKey ? ` id="fs-sb-${ROOT_ID}"${rootOpen ? '' : ' hidden'}` : ''}>${g.items.map(it => itemHtml(it, act, 0)).join('')}</ul>`).join('')
       + '</nav>';
     document.body.prepend(sb);
     const strip = document.createElement('nav'); strip.className = 'fs-strip'; strip.setAttribute('aria-label', 'Danh mục ngành'); strip.innerHTML = stripHtml(act);

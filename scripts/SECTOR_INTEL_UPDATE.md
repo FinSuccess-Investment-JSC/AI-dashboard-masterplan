@@ -1,0 +1,36 @@
+# Cập nhật Sector Intelligence (hàng tuần)
+
+## Chạy tay
+- macOS/Linux: `sh scripts/update_sector_intel.sh`
+- Windows: `powershell -File scripts\update_sector_intel.ps1`
+- Chỉ dựng lại từ cache, không gọi API: thêm `--no-fetch`; bỏ test: `--skip-tests`.
+- Chạy ở máy/runner **ở Việt Nam**: API VNDirect (`api-finfo.vndirect.com.vn`, `dchart-api`) có thể chặn IP nước ngoài (giống hồ EVN), nên không đưa vào GitHub/GitLab runner cloud.
+
+## Các bước (`scripts/update_sector_intel.py`)
+1. `build_sector_weekly.py` – tải gia tăng giá/khối ngoại/vốn hóa/chỉ số, ghi `weekly-stocks.json`, `coverage.json`.
+2. `build_sector_valuation_extra.py` – chỉ chạy nếu file tồn tại.
+3. `build_sector_intel.py` – ghi `sector-intel.json|js`.
+4. `tests/sector-intel.test.py` (25 test).
+5. Sanity: ≥100 tuần, không giảm so với trước, danh sách tuần engine = weekly, `last_complete_week` đúng và không cũ quá 14 ngày, không NaN/Inf, độ dài mảng = số tuần, ≥10 ngành.
+6. Ghi `data/sector-intel/data-quality.json` (ngày tải cuối, phiên mới nhất, tuần hoàn chỉnh cuối, coverage, mã stale/không có giá, lỗi tải).
+
+Lỗi ở bất kỳ bước nào: khôi phục toàn bộ `data/sector-intel/` từ bản sao lưu trong thư mục tạm (đường dẫn in ra), mã thoát 1. Script **không chạy git**; commit/publish theo quy trình GitLab (nhánh riêng + MR, `pull --rebase` trước khi push).
+
+## Lịch (sau phiên giao dịch cuối tuần)
+VN = UTC+7. Chạy thứ Sáu sau 16:00 và thứ Bảy sáng (bù nếu thứ Sáu API lỗi). Tuần hiện tại luôn `complete=false` cho tới khi sang tuần mới; bảng xếp hạng dùng tuần hoàn chỉnh cuối.
+
+Cron mẫu (Mac/Linux ở VN, giờ máy = giờ VN):
+```
+15 16 * * 5  cd ~/FinSuccess-runner/AI-dashboard-masterplan && sh scripts/update_sector_intel.sh >> ~/FinSuccess-runner/sector-intel.log 2>&1
+30 8  * * 6  cd ~/FinSuccess-runner/AI-dashboard-masterplan && sh scripts/update_sector_intel.sh >> ~/FinSuccess-runner/sector-intel.log 2>&1
+```
+launchd (runner Mac hiện có `com.finsuccess.sector.vn-runner`): thêm `StartCalendarInterval` Weekday=5 Hour=16 Minute=15 và Weekday=6 Hour=8 Minute=30 cho một plist mới trỏ tới `scripts/update_sector_intel.sh`, hoặc gọi script này từ `scripts/hydro_capture_run.sh` (chưa sửa file đó). Windows: Task Scheduler, trigger thứ Sáu 16:15 + thứ Bảy 08:30, hành động `powershell -File ...\update_sector_intel.ps1`.
+
+Sau khi chạy OK: kiểm tra `git status data/sector-intel`, mở trang `Sector-Intelligence/`, rồi commit trên nhánh riêng và tạo MR.
+
+## Kiểm tra / xử lý lỗi
+- `data-quality.json`: `last_complete_week`, `stale_tickers`, `fetch_errors`. Mã stale (không có phiên mới nhất) là bình thường nếu mã bị tạm ngừng/hủy niêm yết.
+- Lỗi mạng/timeout: chạy lại (tải gia tăng, chỉ tải phần thiếu). `--no-fetch` để dựng lại từ cache.
+- "sanity thất bại": đọc danh sách lỗi; dữ liệu cũ đã được khôi phục, không cần dọn.
+- Cache thô: `data/raw/sector-intel/*.json` (theo loại/mã). Xóa file của một mã để tải lại toàn bộ lịch sử mã đó.
+- Ngày/tuần lễ: tuần lễ nghỉ dài không có phiên bị loại (`holiday_weeks_dropped` trong coverage).
